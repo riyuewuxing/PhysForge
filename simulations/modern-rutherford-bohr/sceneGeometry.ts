@@ -3,6 +3,9 @@ import {bohrEnergyEv,NUCLEAR_SCALE,PHOTON_INPUT_TOLERANCE_EV,RUTHERFORD_DEMO_DUR
 type Tone='ink'|'grid'|'path'|'sample'|'nucleus'|'force'|'velocity'|'energy'|'uv'|'ir'|'visible'|'alert';
 export interface AtomicMark{primitive:DiagramPrimitive;tone:Tone;hex?:string}
 export const ATOMIC_BOUNDS={minX:-2.58,minY:-1.60,maxX:2.42,maxY:1.58};
+// Separate scattering bounds leave space for the legend above the reference
+// circle and tick labels on the opposite side of the interactive rail.
+export const RUTHERFORD_BOUNDS={minX:-2.80,minY:-1.60,maxX:2.55,maxY:1.95};
 export const IMPACT_RAIL_X=-160/65;
 export const PROBE_RAIL={x:.43,y:-1.19,w:1.72,min:5,max:15};
 export const atomicPoint=(r:RutherfordTrajectoryResult,p:{x:number;y:number})=>({x:-.64+1.37*p.x/r.viewRadiusFm,y:1.37*p.y/r.viewRadiusFm});
@@ -16,8 +19,8 @@ export function atomicGeometry(s:RutherfordBohrState,p:RutherfordBohrParams){
   const circle=(cx:number,cy:number,r:number,tone:Tone,fill=false)=>push({kind:'circle',cx,cy,r,fill},tone);
   if(s.mode==='rutherford'){
     const r=s.rutherford,O=atomicPoint(r,{x:0,y:0}),P=(q:{x:number;y:number})=>atomicPoint(r,q);
-    text(-.64,1.46,'固定重靶核 · 库仑排斥散射');
-    text(-.64,1.29,'实线：RK45 轨迹；虚线：解析渐近线');
+    text(-.64,1.80,'固定重靶核 · 库仑排斥散射');
+    text(-.64,1.55,'实线：RK45 轨迹；虚线：解析渐近线');
     circle(O.x,O.y,1.37,'grid');
     const b=p.impactParamFm,theta=(b<0?-1:1)*r.analyticalAngleDeg*Math.PI/180,ux=Math.cos(theta),uy=b===0?0:Math.sin(theta),R=r.viewRadiusFm;
     const drawAsymptote=(a:{x:number;y:number},c:{x:number;y:number})=>{const v=P(a),w=P(c);line(v.x,v.y,w.x,w.y,'grid',true);};
@@ -36,7 +39,7 @@ export function atomicGeometry(s:RutherfordBohrState,p:RutherfordBohrParams){
     text(-.64,-1.45,'绘图标尺：圆半径 '+R.toFixed(1)+' fm；点核符号不按半径绘制');
     // Independent parameter rail keeps the historic impact handle contract.
     line(IMPACT_RAIL_X,-80/65,IMPACT_RAIL_X,80/65,'grid');
-    for(const v of [-80,-40,0,40,80]){line(IMPACT_RAIL_X-.035,v/65,IMPACT_RAIL_X+.035,v/65);text(IMPACT_RAIL_X+.09,v/65,String(v),'ink','start');}
+    for(const v of [-80,-40,0,40,80]){line(IMPACT_RAIL_X-.035,v/65,IMPACT_RAIL_X+.035,v/65);text(IMPACT_RAIL_X-.09,v/65,String(v),'ink','end');}
     text(IMPACT_RAIL_X+.07,-1.40,'b 调节轨','ink','start');
     const dist=Math.hypot(s.sample.x,s.sample.y),force=NUCLEAR_SCALE.forceUnit*r.kappaDimless/(dist*dist);
     text(1.60,1.43,'独立数值与解析核验');
