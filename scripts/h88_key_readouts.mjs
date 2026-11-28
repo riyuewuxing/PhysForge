@@ -83,7 +83,7 @@ try{
     let jump=null;
     if(role==='candidate'){
      await page.getByTestId('btn-panel-detail-readouts').click();
-     await page.waitForFunction(({prefix})=>{const s=document.querySelector('[data-testid="right-control-panel"]').firstElementChild,d=document.querySelector('[data-testid="'+prefix+'-readouts"]');return s.scrollTop>0&&d.getBoundingClientRect().top<s.getBoundingClientRect().bottom-30;},params);
+     await page.waitForFunction(({prefix})=>{const s=document.querySelector('[data-testid="right-control-panel"]').firstElementChild,d=document.querySelector('[data-testid="'+prefix+'-readouts"]');return (s.scrollTop>0||s.scrollHeight<=s.clientHeight+2)&&d.getBoundingClientRect().top<s.getBoundingClientRect().bottom-30;},params);
      jump=await snap();if(!jump.readouts.some(r=>r.visible))throw Error('jump shows no detailed values');
      await page.screenshot({path:path.join(out,key+'-jump.png')});
      await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.wheel(0,-3000);await page.waitForFunction(()=>document.querySelector('[data-testid="right-control-panel"]').firstElementChild.scrollTop<=1);
@@ -110,6 +110,9 @@ try{
     const edited=await snap();assertSummary(edited,keys,g.prefix,false);
     await slider.press(delta>0?'ArrowLeft':'ArrowRight');await page.waitForFunction(({dataKey,slider,before})=>Math.abs(Number(JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[dataKey]||'null')?.[slider])-before)<1e-8,{dataKey:g.dataKey,slider:g.slider,before});
     report.cases.push({key,initial,jump,bottom,end,edited,seen:[...seen],before,expected,restored:Number(await slider.inputValue()),layerRestored:await layer.isChecked()===checked});
+    // Each next preset starts with the same collapsed details baseline.
+    if(await details.evaluate(e=>e.open))await more.click();
+    await page.waitForFunction(()=>!document.querySelector('[data-testid="right-control-panel"] details').open);
    }
   }catch(e){report.errors.push([g.id,width,String(e)].join(':'));await page.screenshot({path:path.join(out,[g.id,width,'error'].join('-')+'.png')}).catch(()=>{})}
   finally{await ctx.close()}
