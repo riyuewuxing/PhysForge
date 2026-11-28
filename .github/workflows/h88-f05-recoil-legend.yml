@@ -1,0 +1,62 @@
+name: H88 F05 actual recoil stroke and legend separation
+on:
+  pull_request:
+    branches: ['polish/v31-h88-f05-recoil-legend']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.event.pull_request.head.ref == 'audit/h88-f05-recoil-legend'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - role: parent
+            sha: 59ba2e2f669f8825439bfd1c80d1e79c4ffaaed3
+          - role: candidate
+            sha: e9615eda197fd87ecdd3a88408a6a4406a881b33
+    env:
+      SOURCE_HEAD: ${{ matrix.sha }}
+      SOURCE_ROLE: ${{ matrix.role }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: audit
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          path: source
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          package_json_file: source/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: source/pnpm-lock.yaml
+      - run: |
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_HEAD"
+          cp audit/scripts/h88_f05_recoil_legend.mjs source/scripts/
+          git -C source diff --exit-code
+      - run: pnpm install --frozen-lockfile
+        working-directory: source
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: source
+      - run: pnpm build
+        working-directory: source
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - run: node scripts/h88_f05_recoil_legend.mjs
+        working-directory: source
+        timeout-minutes: 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h88-f05-recoil-legend-${{ matrix.role }}
+          path: source/evidence/h88-f05-recoil-legend/
+          if-no-files-found: error
+          retention-days: 7
