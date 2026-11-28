@@ -138,6 +138,29 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
     );
   };
 
+  // The long parameter and detailed readout sections remain intact.
+  // These two dense panels alone get a compact, mode-specific teaching
+  // summary above the fold, sourced from the same telemetry snapshot.
+  const isCapacitorPanel = plugin.meta.id === 'em-capacitor-millikan';
+  const isWirePanel = plugin.meta.id === 'em-wireframe-rotation';
+  const keyReadouts: readonly (readonly [string, string, string])[] = isCapacitorPanel
+    ? params.oilDropEnabled === true
+      ? [['dropHeightMm','油滴高度','mm'],['dropVyMmS','有向速度','mm/s'],['dropAcceleration','有向加速度','m/s²'],['fieldEy','有向场强 Eᵧ','V/m']]
+      : [['capacitancePF','电容 C','pF'],['chargeNC','有符号电荷 Q','nC'],['voltageV','电压 U','V'],['fieldEy','有向场强 Eᵧ','V/m']]
+    : isWirePanel
+      ? [['fluxWb','磁通 Φ','Wb'],['emfV','感应电动势','V'],['currentA','有向电流 I','A'],
+         params.mode === 'wireframe-gravity-fall' ? ['ampereForceN','有向安培力','N'] : ['emTorqueNm','制动力矩','N·m']]
+      : [];
+  const revealDetailedReadouts = (button: HTMLButtonElement) => {
+    const panel = button.closest('aside');
+    const scroller = panel?.querySelector<HTMLElement>('[data-testid="right-control-scroll"]');
+    const detail = panel?.querySelector<HTMLElement>(isCapacitorPanel ? '[data-testid="capacitor-readouts"]' : '[data-testid="wire-readouts"]');
+    if (scroller && detail) scroller.scrollTo({
+      top: scroller.scrollTop + detail.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 8,
+      behavior: 'auto'
+    });
+  };
+
   const isCircuit = plugin.meta.id === 'builder-circuit-mna' || plugin.meta.id === 'circuit-dc-capacitor-mna';
   const emf = typeof params.emf === 'number' ? params.emf : 12;
   const divider = isCircuit && params.topology==='divider-lamp';
@@ -169,7 +192,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       className="pf-floating-glass absolute right-3 top-[22px] z-20 flex max-h-[calc(100%-34px)] w-[272px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-white/10 text-slate-100 shadow-2xl"
       style={{ borderColor: 'var(--pf-border)' }}
     >
-      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5">
+      <div data-testid={keyReadouts.length ? "right-control-scroll" : undefined} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5">
         <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-slate-950/45 px-2.5 py-1.5">
           <label htmlFor="preset-select" className="shrink-0 text-[11px] font-medium text-slate-400">预设</label>
           <select
@@ -189,6 +212,29 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           </select>
           {activePresetId && <span data-testid="active-preset-description" className="sr-only">{plugin.presets.find((preset) => preset.id === activePresetId)?.description}</span>}
         </div>
+
+        {keyReadouts.length > 0 && (
+          <section data-testid="panel-key-readouts" data-sample-time={telemetry.t}
+            className="space-y-1.5 rounded-xl border px-2.5 py-2" style={{borderColor:'var(--pf-border)',color:'var(--pf-text)'}}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold">核心读数</span>
+              <button type="button" data-testid="btn-panel-detail-readouts" aria-label="查看下方完整实验读数"
+                className="rounded px-1.5 py-1 text-[10px] font-medium text-sky-400 hover:bg-sky-500/10 focus-visible:outline focus-visible:outline-2"
+                onClick={event => revealDetailedReadouts(event.currentTarget)}>完整读数 ↓</button>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {keyReadouts.map(([key,label,unit]) => {
+                const v = telemetry.observables[key];
+                return <div key={key} className="min-w-0 rounded-lg border px-1.5 py-1" style={{borderColor:'var(--pf-border)'}}>
+                  <div className="text-[10px]" style={{color:'var(--pf-text-muted)'}}>{label}</div>
+                  <div data-testid={'panel-key-'+key} className="break-words text-xs font-medium tabular-nums">
+                    {typeof v === 'number' && Number.isFinite(v) ? v.toFixed(isCapacitorPanel ? 3 : 4)+' '+unit : '—'}
+                  </div>
+                </div>;
+              })}
+            </div>
+          </section>
+        )}
 
         <section className="space-y-1.5">{coreFields.map(renderField)}</section>
 
