@@ -42,6 +42,11 @@ const paramSchema: readonly ParamFieldSpec<NuclearRecoilDecayParams>[] = [
   { key: 'controlRodAbsorption', kind: 'number', label: '抽象移除比例', defaultValue: 0.545, min: 0, max: 0.85, step: 0.02 }
 ];
 
+// Recoil tracks are bounded by radius 1.2 drawing units. The shared
+// legend lives below that envelope, for either field polarity or B=0.
+const RECOIL_LEGEND_POSITION={x:0.55,y:-1.43} as const;
+const RECOIL_EXPORT_BOUNDS={minX:-2.4,minY:-1.84,maxX:2.4,maxY:1.6} as const;
+
 function recoilScale(state: NuclearRecoilDecayState): number {
   return 1.2 / Math.max(1, ...state.recoil.emittedTrackCm.map(p => Math.hypot(p.x,p.y)),
     ...state.recoil.daughterTrackCm.map(p => Math.hypot(p.x,p.y)));
@@ -136,8 +141,8 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
         {kind:'polyline',points:g.daughter,dashed:true},
         {kind:'circle',cx:0,cy:0,r:0.009,fill:false},
         {kind:'text',x:0,y:1.45,text:params.decayKind==='alpha'?'α 二体理想化':'β⁻ 端点理想化（反中微子能量趋零）',align:'middle'},
-        {kind:'text',x:0,y:-1.45,text:params.magneticFieldT===0?'B=0：无有限曲率半径；同一比例':'同一比例的轨迹截段；非同时刻',align:'middle'},
-        {kind:'text',x:0.55,y:1.12,text:'实线：出射粒子；虚线：反冲子核',align:'middle'});
+        {kind:'text',x:0,y:-1.69,text:params.magneticFieldT===0?'B=0：无有限曲率半径；同一比例':'同一比例的轨迹截段；非同时刻',align:'middle'},
+        {kind:'text',...RECOIL_LEGEND_POSITION,text:'实线：出射粒子；虚线：反冲子核',align:'middle'});
       if(g.inset)primitives.push(
         {kind:'rect',x:-1.85,y:-0.81,width:1.60,height:1.62,dashed:true},
         {kind:'polyline',points:g.inset.points,dashed:true},
@@ -171,7 +176,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     return {
       width: 680,
       height: 400,
-      viewBox: { minX: -2.4, minY: -1.6, maxX: 2.4, maxY: 1.6 },
+      viewBox: params.mode==='cloud-chamber-recoil'?RECOIL_EXPORT_BOUNDS:{ minX: -2.4, minY: -1.6, maxX: 2.4, maxY: 1.6 },
       title: '云室衰变径迹与核反应配图',
       primitives
     };
@@ -231,7 +236,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
           {id:'daughter-inset-factor',...m.toScreen(-1.05,-1.02),text:'×'+g.inset.factor.toPrecision(4)+'（相对主图）',color:ink,font:'12px ui-sans-serif, system-ui'}
         );
       }
-      labels.push({id:'recoil-legend',...m.toScreen(.55,1.12),text:'实线：出射粒子；虚线：反冲子核',color:ink,font:'12px ui-sans-serif, system-ui'});
+      labels.push({id:'recoil-legend',...m.toScreen(RECOIL_LEGEND_POSITION.x,RECOIL_LEGEND_POSITION.y),text:'实线：出射粒子；虚线：反冲子核',color:ink,font:'12px ui-sans-serif, system-ui'});
 
       labels.push(
         { id: 'cloud-chamber-summary', ...m.toScreen(-0.1, 1.55), text: `${params.decayKind === 'alpha' ? 'α 二体理想化' : 'β⁻ 端点理想化'} | Q = ${state.recoil.qValueMev.toFixed(3)} MeV`, color: ink, font: 'bold 14px ui-sans-serif, system-ui' },
