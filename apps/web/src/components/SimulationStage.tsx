@@ -56,6 +56,7 @@ import type {WaveFdtdState} from '../../../../simulations/wave-2d-ripple-fdtd/en
 type RippleStagePlugin=typeof import('../../../../simulations/wave-2d-ripple-fdtd/plugin.js').wave2dRippleFdtdPlugin;
 import type {TransformerGridParams} from '../../../../simulations/em-transformer-grid/engine.js';
 type TransformerStagePlugin=typeof import('../../../../simulations/em-transformer-grid/plugin.js').emTransformerGridPlugin;
+import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
 import type {PhotoelectricComptonState} from '../../../../simulations/modern-photoelectric-compton/engine.js';
 import type {ThermoCycleMdState} from '../../../../simulations/thermo-cycles-kinetic-md/engine.js';
 import type {ThermoGasState} from '../../../../simulations/thermo-piston-gas-laws/engine.js';
@@ -453,6 +454,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const m10BinarySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10HohmannSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const o01FitKeyRef=useRef('');
+  const rutherfordFitKeyRef=useRef('');
   const b1FitAtRef=useRef(-Infinity);
   const b1FitKey=(vp:Viewport)=>{const cur=latestRef.current;return JSON.stringify([cur.resetNonce,vp.width,vp.height,cur.presentationMode,cur.oscilloscopeCollapsed,cur.params.mode,cur.params.fieldScale,cur.params.coilHalfSpanM,cur.params.majorRadiusM,cur.params.mirrorLengthM,cur.params.safetyFactorQ]);};
   const applyDefaultCameraView = (width: number, height: number) => {
@@ -461,7 +463,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     baseScaleRef.current = Math.max(1e-6, initialCamera.scale);
     userTransformedViewRef.current = false;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
-    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;o01FitKeyRef.current='';
+    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';
     cameraRef.current = initialCamera;
     viewportRef.current = {
       ...viewportRef.current,
@@ -1238,6 +1240,39 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+    // F04 scattering has a finite reference circle, physical trajectory,
+    // rail and numerical ledger. Reserve the normal workbench's actual panel
+    // and dock; never fit the teacher's manual/replay/story/reference view.
+    const rutherfordAutomatic=p.meta.id==='modern-rutherford-bohr'&&pm.mode==='rutherford'&&
+      !latestRef.current.presentationMode&&!showThreeRef.current&&!userTransformedViewRef.current&&
+      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    if(rutherfordAutomatic&&drawState!==null){
+      const cur=latestRef.current,v=viewportRef.current,box=canvas.getBoundingClientRect();
+      const panel=document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect();
+      const dock=document.querySelector('[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+      const panelEdge=cur.rightSidebarOpen?Math.min(v.width-284,panel&&panel.width>0?panel.left-box.left:v.width-284):v.width;
+      // Reserve the expanded dock before its first samples arrive, preventing
+      // the camera from jumping when the initially empty chart fills.
+      const dockEdge=Math.min(v.height-(cur.oscilloscopeCollapsed?76:166),
+        dock&&dock.height>0?dock.top-box.top:v.height);
+      const safe={left:22,right:Math.floor(panelEdge)-16,top:24,bottom:Math.floor(dockEdge)-12};
+      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,safe]);
+      if(rutherfordFitKeyRef.current!==key){
+        const {minX,maxX,minY,maxY}=RUTHERFORD_BOUNDS;
+        const initial={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
+        const unit={...v,scale:1,offsetX:0,offsetY:0},unitPpm=getPixelsPerMeter(unit);
+        const ppm=Math.min(getPixelsPerMeter(initial),(safe.right-safe.left)/(maxX-minX),(safe.bottom-safe.top)/(maxY-minY));
+        if(safe.right-safe.left>=120&&safe.bottom-safe.top>=120&&Number.isFinite(ppm)&&ppm>0&&unitPpm>0){
+          const anchor=worldToScreen(0,0,unit);
+          const clamp=(x:number,lo:number,hi:number)=>lo<=hi?Math.min(hi,Math.max(lo,x)):(lo+hi)/2;
+          const next={...v,scale:ppm/unitPpm,
+            offsetX:clamp(initial.offsetX,safe.left-anchor.x-minX*ppm,safe.right-anchor.x-maxX*ppm),
+            offsetY:clamp(initial.offsetY,safe.top-anchor.y+maxY*ppm,safe.bottom-anchor.y+minY*ppm)};
+          rutherfordFitKeyRef.current=key;cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;
+          setOverlayViewport(next);setZoomPercent(100);
+        }
+      }
+    }
     // Keep real teaching geometry in the uncovered stage, without altering
     // state, story camera ownership or a teacher's manual pan/zoom.
     const orbitCompareAutomatic=p.meta.id==='stse-gravity-assist-rendezvous'&&!userTransformedViewRef.current&&
@@ -1893,13 +1928,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
   useEffect(()=>{if(waveOpticsStage){o01FitKeyRef.current='';renderFrameToCanvas();}},[waveOpticsStage,rightSidebarOpen,presentationMode]);
 
+  useEffect(()=>{if(atomicStage&&!atomicStaticStage){rutherfordFitKeyRef.current='';renderFrameToCanvas();}},[atomicStage,atomicStaticStage,rightSidebarOpen,oscilloscopeCollapsed,presentationMode]);
+
   // 模型切换、预设切换和手动复位统一回到插件声明的初始取景
   useEffect(() => {
     storyCameraTweenRef.current = null;
     storySpatialCommandRef.current = null;
     applyDefaultCameraView(viewportRef.current.width, viewportRef.current.height);
     renderFrameToCanvas();
-  }, [plugin.meta.id, resetViewNonce, plugin.meta.id==='builder-circuit-mna'?params.topology:undefined, plugin.meta.id==='builder-optics-ray'?params.sceneMode:undefined, plugin.meta.id==='builder-mechanics-lab'?params.scenario:undefined]);
+  }, [plugin.meta.id, resetViewNonce, plugin.meta.id==='builder-circuit-mna'?params.topology:undefined, plugin.meta.id==='builder-optics-ray'?params.sceneMode:undefined, plugin.meta.id==='builder-mechanics-lab'?params.scenario:undefined,atomicStage?params.mode:undefined]);
 
   // 鼠标滚轮以指针为锚点缩放 (0.1x ~ 20x)
   useEffect(() => {
@@ -2295,7 +2332,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   };
                   dragModeRef.current = null;
                   hoveredHandleIdRef.current = null;
-                  if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||waveOpticsStage){userTransformedViewRef.current=true;renderFrameToCanvas();}
+                  if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
                   canvas.style.cursor = 'grabbing';
                   return;
                 }
@@ -2321,7 +2358,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               // Like OrbitControls' start, pointer-down establishes camera
               // ownership before the first movement; a resize/fit cannot race
               // the teacher between gesture start and its first delta.
-              if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||waveOpticsStage){userTransformedViewRef.current=true;renderFrameToCanvas();}
+              if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
               canvas.style.cursor = 'grabbing';
             }}
             onPointerMove={(e) => {

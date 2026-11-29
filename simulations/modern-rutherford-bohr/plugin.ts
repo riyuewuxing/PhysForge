@@ -1,6 +1,6 @@
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { rutherfordBohrPresets } from './presets.js';
-import {atomicGeometry,ATOMIC_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint} from './sceneGeometry.js';
+import {atomicGeometry,ATOMIC_BOUNDS,RUTHERFORD_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint} from './sceneGeometry.js';
 import {
   NUCLEAR_SCALE,
   solveBohrTransitions,
@@ -82,7 +82,7 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
     exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'modern-rutherford-bohr',title:'卢瑟福散射与氢原子能级',params}),
     importScene:dsl=>dsl.params as Partial<RutherfordBohrParams>
   },
-  exportDiagramIR:(s,p)=>({width:1060,height:690,viewBox:ATOMIC_BOUNDS,title:s.mode==='rutherford'?'真实核尺度散射轨迹与数值账本':'氢原子能级与实际选中谱线',primitives:atomicGeometry(s,p).marks.map(m=>m.primitive)}),
+  exportDiagramIR:(s,p)=>({width:1060,height:690,viewBox:s.mode==='rutherford'?RUTHERFORD_BOUNDS:ATOMIC_BOUNDS,title:s.mode==='rutherford'?'真实核尺度散射轨迹与数值账本':'氢原子能级与实际选中谱线',primitives:atomicGeometry(s,p).marks.map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,viewport,layers)=>{
     if(!layers.has('main'))return;
     const m=createWorldMapper(viewport),paper=viewport.theme==='projector';
