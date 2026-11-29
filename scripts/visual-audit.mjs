@@ -2431,7 +2431,8 @@ async function auditDensePanelReachability(page,detailId,stateAttribute,prefix){
   await page.screenshot({path:path.join(OUT_DIR,prefix+'_details_visible.png')});
   // The formula precedes the detailed readouts. Scroll the actual panel with
   // a user wheel event; no programmatic scrollIntoView or injected state.
-  await wheel(opened.formula.top-8);
+  const formulaAccess=opened.formula.top>=-2&&opened.formula.bottom<=opened.clientHeight+2?'already-visible-after-detail-jump':'wheel-required';
+  if(formulaAccess==='wheel-required')await wheel(opened.formula.top-8);
   await page.waitForFunction(()=>{
     const s=document.querySelector('[data-testid="right-control-scroll"]'),f=document.querySelector('[data-testid="formula-card"]');
     if(!s||!f)return false;const q=s.getBoundingClientRect(),r=f.getBoundingClientRect();
@@ -2443,7 +2444,73 @@ async function auditDensePanelReachability(page,detailId,stateAttribute,prefix){
   await page.waitForFunction(()=>document.querySelector('[data-testid="right-control-scroll"]')?.scrollTop<=1);
   const returned=await sample();
   if(returned.key.top<0||returned.key.bottom>returned.clientHeight+1||returned.keyTime!==returned.detailTime||await canvas.getAttribute(stateAttribute)!==state)throw Error(prefix+' return or state mismatch');
-  return {before,opened,formulaVisible,returned,pausedStateUnchanged:true};
+  return {before,opened,formulaVisible,formulaAccess,returned,pausedStateUnchanged:true};
+}
+
+// A fitting outer card does not imply that the rendered KaTeX is readable.
+async function auditE05FormulaWidths(page,prefix,ids){
+  const canvas=page.getByTestId('simulation-canvas'),state=await canvas.getAttribute('data-wire-rendered');
+  if(!state)throw Error(prefix+' missing paused state');
+  const scroller=page.getByTestId('right-control-scroll'),toggle=page.getByTestId('btn-toggle-formula-values');
+  const makeVisible=async()=>{
+    const bounds=await scroller.boundingBox();
+    if(!bounds)throw Error(prefix+' missing scroller');
+    const pos=await page.evaluate(()=>{
+      const s=document.querySelector('[data-testid="right-control-scroll"]'),f=document.querySelector('[data-testid="formula-card"]');
+      if(!s||!f)throw Error('E05 missing formula card');
+      const q=s.getBoundingClientRect(),r=f.getBoundingClientRect();
+      return {top:r.top-q.top,bottom:r.bottom-q.top,clientHeight:s.clientHeight,height:r.height};
+    });
+    if(pos.height>pos.clientHeight+1)throw Error(prefix+' formula card taller than viewport '+JSON.stringify(pos));
+    if(pos.top<-1||pos.bottom>pos.clientHeight+1){
+      // Aim at panel padding, never at a slider or a horizontal formula scroller.
+      await page.mouse.move(bounds.x+5,bounds.y+bounds.height/2);
+      await page.mouse.wheel(0,pos.top-8);
+    }
+    await page.waitForFunction(()=>{
+      const s=document.querySelector('[data-testid="right-control-scroll"]'),f=document.querySelector('[data-testid="formula-card"]');
+      if(!s||!f)return false;
+      const q=s.getBoundingClientRect(),r=f.getBoundingClientRect();
+      return r.top>=q.top-2&&r.bottom<=q.bottom+2;
+    },null,{timeout:5000});
+  };
+  const measure=async numeric=>{
+    const report=await page.evaluate(({ids,numeric})=>{
+      const root=document.querySelector('[data-testid="formula-card"]');
+      if(!root)throw Error('E05 no formula card');
+      const items=[...root.querySelectorAll('[data-formula-id]')];
+      const rows=items.flatMap(item=>[...item.children].filter(el=>el.querySelector('.katex')).map(el=>{
+        const r=el.getBoundingClientRect(),k=el.querySelector('.katex-html'),q=k?.getBoundingClientRect();
+        return {id:item.dataset.formulaId,clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,
+          contentLeft:q?q.left-r.left:null,contentRight:q?q.right-r.left:null,scrollLeft:el.scrollLeft,
+          tex:el.querySelector('annotation[encoding="application/x-tex"]')?.textContent??''};
+      }));
+      return {ids:items.map(e=>e.dataset.formulaId),rows,errors:root.querySelectorAll('.katex-error').length,numeric};
+    },{ids,numeric});
+    if(JSON.stringify(report.ids)!==JSON.stringify(ids)||report.errors||report.rows.length!==ids.length*(numeric?2:1))throw Error(prefix+' missing rendered equations '+JSON.stringify(report));
+    for(const r of report.rows){
+      if(!r.tex||r.clientWidth<=0||r.scrollWidth>r.clientWidth+1||r.scrollLeft!==0||
+         r.contentLeft===null||r.contentRight===null||r.contentLeft<-1||r.contentRight>r.clientWidth+1)throw Error(prefix+' clipped KaTeX row '+JSON.stringify(r));
+    }
+    if(await canvas.getAttribute('data-wire-rendered')!==state)throw Error(prefix+' formula access changed paused state');
+    await page.screenshot({path:path.join(OUT_DIR,prefix+(numeric?'_numeric':'_symbolic')+'.png')});
+    return report;
+  };
+  if(await toggle.getAttribute('aria-pressed')==='true')await toggle.click();
+  await page.getByTestId('btn-panel-detail-readouts').click();
+  await makeVisible();
+  const symbolic=await measure(false);
+  await toggle.click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid="btn-toggle-formula-values"]')?.getAttribute('aria-pressed')==='true');
+  await makeVisible();
+  const numeric=await measure(true);
+  await toggle.click();
+  const box=await scroller.boundingBox();
+  if(!box)throw Error(prefix+' missing scroller on return');
+  await page.mouse.move(box.x+5,box.y+box.height/2);await page.mouse.wheel(0,-10000);
+  await page.waitForFunction(()=>document.querySelector('[data-testid="right-control-scroll"]')?.scrollTop<=1);
+  if(await canvas.getAttribute('data-wire-rendered')!==state)throw Error(prefix+' formula toggle changed paused state');
+  return {symbolic,numeric,pausedStateUnchanged:true};
 }
 
 async function auditE05Wireframe(page,origin){
@@ -2489,8 +2556,13 @@ async function auditE05Wireframe(page,origin){
   const compact=await select('dual-opposite-field-2x-emf','wireframe-gravity-fall','fluxWb','emfV');
   await page.waitForFunction(()=>document.querySelector('[data-testid="simulation-canvas"]')?.getBoundingClientRect().width<1025);
   const panelReachability=await auditDensePanelReachability(page,'wire-readouts','data-wire-rendered','H88_E05_compact');
+  const formulaWidths={fall:await auditE05FormulaWidths(page,'H88_E05_fall_formula',['wireframe-emf','wire-force'])};
+  await select('rotating-rod-cutting','rotating-rod','emfV','emTorqueNm');
+  formulaWidths.rod=await auditE05FormulaWidths(page,'H88_E05_rod_formula',['rot-emf','rot-power']);
+  await select('disk-driven-power','faraday-disk','emfV','emTorqueNm');
+  formulaWidths.disk=await auditE05FormulaWidths(page,'H88_E05_disk_formula',['rot-emf','rot-power','disk-flux']);
   await page.setViewportSize(VIEWPORT);
-  const report={initial,offgrid,dual,triangle,circle,disk0,disk,rev,rod,compact,panelReachability};console.log('H34 E05 online '+JSON.stringify(report));return report;
+  const report={initial,offgrid,dual,triangle,circle,disk0,disk,rev,rod,compact,panelReachability,formulaWidths};console.log('H34 E05 online '+JSON.stringify(report));return report;
 }
 
 async function auditE03AcScope(page,origin){
