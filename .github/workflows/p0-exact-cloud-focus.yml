@@ -1,0 +1,51 @@
+name: P0 exact candidate focused audit
+on:
+  pull_request:
+    branches: [local/v4-delivery]
+permissions:
+  contents: read
+jobs:
+  focus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        focus: [P0, FORMULA]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a0353953aaa2ac132062d65f58dd05d69bb9b86e
+          persist-credentials: false
+      - name: Bind evidence to exact source
+        run: |
+          test "$(git rev-parse HEAD)" = "a0353953aaa2ac132062d65f58dd05d69bb9b86e"
+          mkdir -p artifacts/ui-audit
+          git rev-parse HEAD > artifacts/ui-audit/source-sha.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - name: Run focused browser audit
+        env:
+          PHYSFORGE_VISUAL_FOCUS: ${{ matrix.focus }}
+          PHYSFORGE_VISUAL_PHASE: online
+        run: node scripts/visual-audit.mjs
+      - name: Hash actual output
+        if: always()
+        run: |
+          cd artifacts/ui-audit
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0-exact-${{ matrix.focus }}-a035395
+          path: artifacts/ui-audit/
+          if-no-files-found: error
+          retention-days: 14
