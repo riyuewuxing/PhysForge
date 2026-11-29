@@ -118,6 +118,15 @@ describe('Vault lesson persistence and all-or-nothing archives', () => {
     await expect(store.importZipBytes(archive([record('first'), lesson]))).rejects.toThrow(/2.1/);
     expect((await store.listAll()).some(r => r.id === 'first')).toBe(false);
   });
+  it('prevents stale drafts from silently replacing the latest revision', async () => {
+    const store = new WorkspaceVaultStore({ validateLesson: validator });
+    await store.saveLesson(sample());
+    await expect(store.saveLesson(sample())).rejects.toThrow(/revision conflict/);
+    const edited = { ...sample(), title: '新版课件', revision: 2 };
+    await store.saveLesson(edited, 1);
+    await expect(store.saveLesson({ ...sample(), revision: 2 }, 1)).rejects.toThrow(/revision conflict/);
+    expect((await store.readLesson(sample().id))?.title).toBe('新版课件');
+  });
   it('keeps legacy 2.0 archives, avoids colliding sanitized filenames, and imports the same backup idempotently', async () => {
     const store = new WorkspaceVaultStore();
     await store.put(record('a:b')); await store.put(record('a_b'));

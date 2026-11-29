@@ -1,14 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Archive, FolderSync, Plus, Search, Upload, X } from 'lucide-react';
+import { validateLessonForUse } from '../lessons/lessonValidation.js';
 import { simulationCatalog } from '@physforge/simulations/catalog';
-import type { ParamRecord } from '@physforge/sim-sdk';
+import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
 import {
   WorkspaceVaultStore,
   searchGlobalEntries,
   type BuiltinPresetAsset,
   type DirectoryHandleLike,
   type GlobalSearchEntry,
-  type VaultRecord
+  type VaultRecord,
+  type LessonDocumentV1
 } from '@physforge/workspace-vault';
 
 interface RawContentPresetJson {
@@ -57,6 +59,9 @@ interface CommandPaletteProps {
   readonly currentModelId: string;
   readonly currentModelTitle: string;
   readonly currentParams: ParamRecord;
+  readonly currentLayers: readonly string[];
+  readonly currentFrameId: string;
+  readonly currentPresetId: string | null;
   readonly onSelectModelPreset: (
     modelId: string,
     presetId?: string,
@@ -65,27 +70,35 @@ interface CommandPaletteProps {
   readonly onClose: () => void;
 }
 
-const sharedVaultStore = new WorkspaceVaultStore();
+const sharedVaultStore = new WorkspaceVaultStore({ validateLesson: validateLessonForUse });
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
   currentModelId,
   currentModelTitle,
   currentParams,
+  currentLayers,
+  currentFrameId,
+  currentPresetId,
   onSelectModelPreset,
   onClose
 }) => {
   const [query, setQuery] = useState('');
   const [vaultRecords, setVaultRecords] = useState<VaultRecord[]>([]);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [activeLesson, setActiveLesson] = useState<LessonDocumentV1 | null>(null);
+  const [lessonTitle, setLessonTitle] = useState('');
+  const [lessonBusy, setLessonBusy] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const refreshVault = async () => {
     await sharedVaultStore.mergeBuiltinAssets(builtinVaultAssets);
     const list = await sharedVaultStore.listAll();
     setVaultRecords(list);
+    if (sharedVaultStore.rejectedRecordCount) setErrorMsg(`已隔离 ${sharedVaultStore.rejectedRecordCount} 条损坏记录，未覆盖原数据。`);
   };
 
   useEffect(() => {
-    void refreshVault();
+    void refreshVault().catch(error => setErrorMsg(error instanceof Error ? error.message : String(error)));
   }, []);
 
   const searchEntries: GlobalSearchEntry[] = useMemo(() => {
@@ -107,7 +120,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         modelId: rec.modelId,
         record: rec,
         title: rec.title,
-        subtitle: `${rec.source === 'builtin' ? '仓库内置 JSON' : '个人 Vault 收藏'} · ${rec.modelId}`,
+        subtitle: rec.kind === 'lesson' ? `课件 · ${rec.payload.lesson?.segments.length ?? 0} 个实验` : `${rec.source === 'builtin' ? '仓库内置 JSON' : '个人 Vault 收藏'} · ${rec.modelId}`,
         keywords: [...rec.tags, rec.payload.notes ?? '']
       });
     }
@@ -132,8 +145,52 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       }
     });
     await refreshVault();
-    setStatusMsg('已保存当前参数场景至本地 Vault（IndexedDB）');
+    setStatusMsg('已收藏当前参数场景至 Vault');
   };
+
+  const runLessonAction = async (action: () => Promise<void>) => {
+    setLessonBusy(true); setErrorMsg(null); setStatusMsg(null);
+    try { await action(); }
+    catch (error) { setErrorMsg(error instanceof Error ? error.message : String(error)); }
+    finally { setLessonBusy(false); }
+  };
+
+  const captureScene = (): SceneDSL => ({
+    schemaVersion: '2.0', modelId: currentModelId, title: currentModelTitle,
+    params: { ...currentParams }, visibleLayers: [...currentLayers], activeFrameId: currentFrameId,
+    ...(currentPresetId ? { presetId: currentPresetId } : {})
+  });
+  const captureSegment = () => ({ id: crypto.randomUUID(), label: currentModelTitle, scene: captureScene() });
+  const openLesson = async (record: VaultRecord) => {
+    await runLessonAction(async () => {
+      const id = record.payload.lesson?.id;
+      if (!id) throw new Error('课件记录损坏。');
+      const lesson = await sharedVaultStore.readLesson(id);
+      if (!lesson) throw new Error('找不到课件。');
+      setActiveLesson(lesson); setLessonTitle(lesson.title);
+    });
+  };
+  const persistLesson = async (draft: LessonDocumentV1, expectedRevision: number | null) => {
+    const saved = await sharedVaultStore.saveLesson(draft, expectedRevision);
+    const lesson = saved.record.payload.lesson!;
+    setActiveLesson(lesson); setLessonTitle(lesson.title);
+    await refreshVault();
+    setStatusMsg(saved.persistence === 'indexeddb' ? '课件已保存，可重新打开' : '课件仅保存于内存，关闭页面前请导出');
+  };
+  const handleNewLesson = () => runLessonAction(async () => {
+    const title = currentModelTitle + ' · 课件';
+    await persistLesson({ schemaVersion: '1.0', id: crypto.randomUUID(), title, revision: 1,
+      objectives: [], segments: [captureSegment()] }, null);
+  });
+  const handleAppendScene = () => runLessonAction(async () => {
+    if (!activeLesson) return;
+    await persistLesson({ ...activeLesson, title: lessonTitle, revision: activeLesson.revision + 1,
+      segments: [...activeLesson.segments, captureSegment()] }, activeLesson.revision);
+  });
+  const handleRenameLesson = () => runLessonAction(async () => {
+    if (!activeLesson) return;
+    await persistLesson({ ...activeLesson, title: lessonTitle, revision: activeLesson.revision + 1 }, activeLesson.revision);
+  });
 
   const handleExportZip = async () => {
     const bytes = await sharedVaultStore.exportZipBytes();
@@ -152,10 +209,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const handleImportZip = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const buf = new Uint8Array(await file.arrayBuffer());
-    const imported = await sharedVaultStore.importZipBytes(buf);
-    await refreshVault();
-    setStatusMsg(`已从 ZIP 恢复 ${imported.length} 条 Vault 记录`);
+    e.target.value = '';
+    await runLessonAction(async () => {
+      const buf = new Uint8Array(await file.arrayBuffer());
+      const imported = await sharedVaultStore.importZipBytes(buf);
+      await refreshVault();
+      setStatusMsg(`已从 ZIP 恢复 ${imported.length} 条 Vault 记录`);
+    });
   };
 
   const handleSyncDirectory = async () => {
@@ -215,6 +275,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <Plus className="w-3.5 h-3.5" />
             <span>收藏当前场景</span>
           </button>
+          <button type="button" data-testid="btn-lesson-new" disabled={lessonBusy} onClick={handleNewLesson}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer disabled:opacity-50"
+            style={{ borderColor: 'var(--pf-border)' }}>新建课件</button>
           <button
             type="button"
             data-testid="btn-vault-export-zip"
@@ -242,16 +305,37 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <FolderSync className="w-3.5 h-3.5" />
             <span>目录同步</span>
           </button>
-          {statusMsg && <span className="text-emerald-300 font-semibold ml-auto">{statusMsg}</span>}
+          {statusMsg && <span data-testid="vault-status" className="text-emerald-300 font-semibold ml-auto">{statusMsg}</span>}
+          {errorMsg && <span role="alert" data-testid="vault-error" className="text-rose-400 font-semibold break-words max-w-full">{errorMsg}</span>}
         </div>
 
+        {activeLesson && <section data-testid="lesson-draft-panel" className="px-4 py-3 border-b flex flex-col gap-2 shrink-0" style={{ borderColor: 'var(--pf-border)' }}>
+          <div className="flex items-center gap-2">
+            <input aria-label="课件标题" data-testid="lesson-title" value={lessonTitle} onChange={e => setLessonTitle(e.target.value)}
+              className="min-w-0 flex-1 bg-transparent border rounded px-2 py-1" style={{ borderColor: 'var(--pf-border)' }} />
+            <span className="text-xs opacity-70">版本 {activeLesson.revision}</span>
+            <button type="button" onClick={() => setActiveLesson(null)} className="text-xs">收起</button>
+          </div>
+          <ol className="max-h-32 overflow-auto text-xs flex flex-col gap-1">
+            {activeLesson.segments.map((segment, index) => <li key={segment.id} data-testid="lesson-segment">
+              {index + 1}. {segment.label} <span className="opacity-60">· {segment.scene.modelId}</span>
+            </li>)}
+          </ol>
+          <div className="flex gap-2 flex-wrap text-xs">
+            <button type="button" data-testid="btn-lesson-append" disabled={lessonBusy} onClick={handleAppendScene} className="border rounded px-2 py-1 disabled:opacity-50">加入当前实验</button>
+            <button type="button" data-testid="btn-lesson-rename" disabled={lessonBusy || !lessonTitle.trim() || lessonTitle === activeLesson.title}
+              onClick={handleRenameLesson} className="border rounded px-2 py-1 disabled:opacity-50">保存标题</button>
+          </div>
+        </section>}
         <div className="overflow-y-auto divide-y" style={{ borderColor: 'var(--pf-border)' }}>
           {ranked.map(({ entry }) => (
             <button
               key={entry.id}
               type="button"
               data-testid={`palette-item-${entry.id}`}
+              disabled={lessonBusy}
               onClick={() => {
+                if (entry.kind === 'vault' && entry.record.kind === 'lesson') { void openLesson(entry.record); return; }
                 if (entry.kind === 'model') {
                   onSelectModelPreset(entry.modelId);
                 } else if (entry.kind === 'preset') {

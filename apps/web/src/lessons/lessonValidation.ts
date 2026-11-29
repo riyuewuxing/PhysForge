@@ -1,0 +1,57 @@
+import { auditSceneHeadless } from '@physforge/ai-copilot';
+import { loadSimulationById } from '@physforge/simulations/catalog';
+import { parseLessonDocument, validateLessonModels, type LessonDocumentV1, type LessonModel } from '@physforge/workspace-vault';
+import type { SceneDSL } from '@physforge/sim-sdk';
+
+/** Validate each distinct scene/beat endpoint once in this app session. Runtime
+ * playback and event reachability are separate acceptance gates. */
+const accepted = new Map<string, LessonDocumentV1>();
+
+export async function validateLessonForUse(raw: unknown): Promise<LessonDocumentV1> {
+  const parsed = parseLessonDocument(raw);
+  const key = JSON.stringify(parsed);
+  const cached = accepted.get(key);
+  if (cached) return structuredClone(cached);
+  const models = new Map<string, LessonModel>();
+  const resolve = async (modelId: string) => {
+    const existing = models.get(modelId);
+    if (existing) return existing;
+    const model = await loadSimulationById(modelId);
+    if (model) models.set(modelId, model);
+    return model;
+  };
+  const lesson = await validateLessonModels(parsed, resolve);
+  const audited = new Map<string, Awaited<ReturnType<typeof auditSceneHeadless>>>();
+  const audit = async (scene: SceneDSL) => {
+    const sceneKey = JSON.stringify([scene.modelId, Object.entries(scene.params).sort(([a], [b]) => a.localeCompare(b))]);
+    let result = audited.get(sceneKey);
+    if (!result) {
+      if (audited.size >= 128) throw new Error('课件中不同参数状态过多，请拆分课件。');
+      result = await auditSceneHeadless(scene, { pluginResolver: resolve });
+      if (!result.passed || !result.scene) throw new Error(`物理场景验算失败 ${scene.modelId}: ${result.errors.join('; ')}`);
+      audited.set(sceneKey, result);
+    }
+    return result;
+  };
+  for (const segment of lesson.segments) {
+    const model = await resolve(segment.scene.modelId);
+    if (!model) throw new Error('模型不存在。');
+    let params = { ...segment.scene.params };
+    await audit(segment.scene);
+    for (const beat of segment.deck?.beats ?? []) {
+      params = { ...params, ...beat.paramPatch };
+      const result = await audit({ ...segment.scene, params });
+      if (beat.autoFreeze && !Object.hasOwn(result.finalObservables, beat.autoFreeze.observableKey)) throw new Error(`无效定格量: ${beat.autoFreeze.observableKey}`);
+      const formula = beat.layerOverrides?.highlightFormulaId;
+      if (formula) {
+        const initial = model.engine.createInitialState(params);
+        try {
+          if (!model.formatFormulas?.(initial, params).some(item => item.id === formula)) throw new Error(`无效公式 ID: ${formula}`);
+        } finally { model.engine.disposeState?.(initial); }
+      }
+    }
+  }
+  if (accepted.size >= 8) accepted.delete(accepted.keys().next().value!);
+  accepted.set(key, structuredClone(lesson));
+  return lesson;
+}

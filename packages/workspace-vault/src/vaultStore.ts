@@ -189,12 +189,21 @@ export class WorkspaceVaultStore {
   }
 
   /** Write only after validation; resolve on transaction completion, not on request success. */
-  private async writeBatch(records: readonly VaultRecord[], rejectConflicts = false): Promise<VaultPersistence> {
+  private async writeBatch(records: readonly VaultRecord[], rejectConflicts = false, expectedLessonRevision?: number | null): Promise<VaultPersistence> {
+    const checkConflict = (record: VaultRecord, previous: VaultRecord | null, exists: boolean) => {
+      if (expectedLessonRevision !== undefined) {
+        if (expectedLessonRevision === null ? exists : previous?.kind !== 'lesson' || previous.source !== 'user' || previous.payload.lesson?.revision !== expectedLessonRevision) {
+          throw new Error('Lesson revision conflict; reopen the latest draft.');
+        }
+      } else if (rejectConflicts && exists && (!previous || !sameRecord(previous, record))) {
+        throw new Error('Vault ID conflict: ' + record.id);
+      }
+    };
     const db = await openVaultDb().catch(() => null);
     if (!db) {
-      if (rejectConflicts) for (const record of records) {
+      for (const record of records) {
         const previous = this.memoryCache.get(record.id);
-        if (previous && !sameRecord(previous, record)) throw new Error('Vault ID conflict: ' + record.id);
+        checkConflict(record, previous ?? null, previous !== undefined);
       }
       for (const record of records) this.memoryCache.set(record.id, structuredClone(record));
       return 'memory';
@@ -208,19 +217,17 @@ export class WorkspaceVaultStore {
         tx.onabort = () => reject(conflict ?? tx.error ?? new Error('Vault write aborted.'));
         tx.onerror = () => reject(conflict ?? tx.error ?? new Error('Vault write failed.'));
         for (const record of records) {
-          if (!rejectConflicts) { store.put(record); continue; }
+          if (!rejectConflicts && expectedLessonRevision === undefined) { store.put(record); continue; }
           const req = store.get(record.id);
           req.onsuccess = () => {
             if (conflict) return;
-            if (req.result !== undefined) {
-              const previous = normalizeRecord(req.result);
-              if (!previous || !sameRecord(previous, record)) {
-                conflict = new Error('Vault ID conflict: ' + record.id);
-                tx.abort();
-                return;
-              }
+            try {
+              checkConflict(record, req.result === undefined ? null : normalizeRecord(req.result), req.result !== undefined);
+              store.put(record);
+            } catch (error) {
+              conflict = error instanceof Error ? error : new Error(String(error));
+              tx.abort();
             }
-            store.put(record);
           };
         }
       });
@@ -230,17 +237,19 @@ export class WorkspaceVaultStore {
   }
 
   async put(record: VaultRecord): Promise<void> {
+    if (record.kind === 'lesson') throw new Error('Use saveLesson for revision-safe lesson writes.');
     await this.writeBatch([await this.validateRecord(record)]);
   }
 
   /** Save a lesson with explicit persistence result. Draft IDs and revision are caller-owned. */
-  async saveLesson(raw: unknown): Promise<{ record: VaultRecord; persistence: VaultPersistence }> {
+  async saveLesson(raw: unknown, expectedRevision: number | null = null): Promise<{ record: VaultRecord; persistence: VaultPersistence }> {
     const document = parseLessonDocument(raw);
+    if (document.revision !== (expectedRevision === null ? 1 : expectedRevision + 1)) throw new Error('Invalid next lesson revision.');
     const record = await this.validateRecord({
       id: 'lesson:' + document.id, kind: 'lesson', modelId: document.segments[0]!.scene.modelId,
       title: document.title, source: 'user', tags: ['lesson'], updatedAt: new Date().toISOString(), payload: { lesson: document }
     });
-    const persistence = await this.writeBatch([record]);
+    const persistence = await this.writeBatch([record], false, expectedRevision);
     return { record: structuredClone(record), persistence };
   }
 

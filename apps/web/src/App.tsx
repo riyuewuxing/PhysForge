@@ -907,6 +907,9 @@ const ClassroomApp: React.FC = () => {
             currentModelId={plugin.meta.id}
             currentModelTitle={plugin.meta.title}
             currentParams={store.params}
+            currentLayers={store.activeLayers}
+            currentFrameId={store.activeFrameId}
+            currentPresetId={store.activePresetId}
             onSelectModelPreset={(modelId, presetId, overrideParams) =>
               store.applyExternalState(modelId, presetId, overrideParams)
             }
