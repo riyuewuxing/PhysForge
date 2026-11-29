@@ -33,6 +33,8 @@
 
 ## 二、GitHub PR 协作与门禁铁律（GPT-6.2 Sol 必守）
 
+> 2026-11-29 起，日常 PR 粒度与门禁频率按 AGENTS.md §8 分级验证执行：同一影响域批量开发，非必要重复任务取消；下列完整流程保留用于版本封板及必要高风险验证。不降低任何质量门槛。
+
 1. **分支隔离**：严禁直推 `main`。每个原子 PR 单独拉短分支，**单 PR 修改文件数 $\le 12$ 个**。
 2. **严禁触碰清单**：
    - 严禁修改或削弱既有 `simulations/*/engine.ts` 物理方程、任何 `engine.test.ts` 守恒阈值、`coordinate-alignment.test.ts` 与 `wave-c-interaction.test.ts` 门禁；
