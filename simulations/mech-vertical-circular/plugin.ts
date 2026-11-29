@@ -242,6 +242,15 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
       }
       ctx.restore();
     }
+    // A late free-flight camera can legitimately omit the release point.
+    // Name the lost context, without changing the physical trail or SVG export.
+    if(s.derailed&&s.release){
+      const ball=m.toScreen(s.x,s.y),release=m.toScreen(s.release.x,s.release.y);
+      if(ball.x>=0&&ball.x<=vp.width&&ball.y>=30&&ball.y<=vp.height&&
+        (release.x<0||release.x>vp.width||release.y<0||release.y>vp.height)){
+        labels.push({id:'local-flight-context',x:ball.x,y:ball.y-27,text:'局部视野：脱轨点在画面外',color:palette.ink,font:'bold 13px sans-serif'});
+      }
+    }
     resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height),vp.width,vp.height);
   }
 }), { storyDecks: verticalCircularStoryDecks, liveFormulas,fitVerticalViewport,verticalBoundsFit });
