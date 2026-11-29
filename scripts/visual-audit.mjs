@@ -3265,6 +3265,32 @@ async function runWaveCInteractionAudit(page, origin) {
   {
     const model = 'modern-rutherford-bohr';
     const issues = [];
+    // Observe the actual drawn handle, not an assumed default camera. This
+    // probe never supplies product state, changes the canvas, or invokes drag.
+    await page.addInitScript(() => {
+      const proto = CanvasRenderingContext2D.prototype;
+      const arc = proto.arc, fillText = proto.fillText;
+      const candidates = new WeakMap();
+      const isTarget = ctx => ctx.canvas.dataset.testid === 'simulation-canvas';
+      proto.arc = function(x, y, r, ...rest) {
+        const result = Reflect.apply(arc, this, [x, y, r, ...rest]);
+        if (isTarget(this) && (r === 7 || r === 9) &&
+            this.fillStyle === '#38bdf8' && this.strokeStyle === '#ffffff' && this.lineWidth === 2) {
+          const t = this.getTransform();
+          candidates.set(this, { x: t.a*x+t.c*y+t.e, y: t.b*x+t.d*y+t.f });
+        }
+        return result;
+      };
+      proto.fillText = function(value, x, y, ...rest) {
+        const result = Reflect.apply(fillText, this, [value, x, y, ...rest]);
+        const candidate = candidates.get(this);
+        if (isTarget(this) && candidate && /^b=-?\d+ fm$/.test(String(value))) {
+          window.__auditRutherfordHandle = { ...candidate, label: String(value) };
+          candidates.delete(this);
+        }
+        return result;
+      };
+    });
     await openModel(model);
     const selectedPreset = await selectPreset(page, 'rutherford-gold-foil-scatter', true);
     const valueNode = page.locator('[data-testid="param-value-impactParamFm"]');
@@ -3272,30 +3298,56 @@ async function runWaveCInteractionAudit(page, origin) {
     const beforePixels = await canvasFingerprint(page);
     let afterValue = beforeValue;
     let canvasChanged = false;
-    const handlePoint = await page.evaluate(() => {
-      const canvas = document.querySelector('[data-testid="simulation-canvas"]');
-      if (!(canvas instanceof HTMLCanvasElement)) return null;
-      const rect = canvas.getBoundingClientRect();
-      const ppm = Math.min(rect.width, rect.height) * 0.24;
-      const b = Number.parseFloat(document.querySelector('[data-testid="param-value-impactParamFm"]')?.textContent ?? '25');
-      return { x: rect.left + rect.width * 0.45 - (160 / 65) * ppm, y: rect.top + rect.height * 0.5 - (b / 65) * ppm, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
-    });
-    if (!handlePoint || handlePoint.x < handlePoint.left || handlePoint.x > handlePoint.right || handlePoint.y < handlePoint.top || handlePoint.y > handlePoint.bottom) {
+    const readPhysical = () => page.locator('[data-testid="simulation-canvas"]').evaluate(c => JSON.parse(c.dataset.atomicRendered || 'null'));
+    const beforePhysical = await readPhysical();
+    let afterPhysical = null;
+    let handlePoint = null;
+    try {
+      await page.waitForFunction(() => {
+        const c = document.querySelector('[data-testid="simulation-canvas"]');
+        const p = JSON.parse(c?.dataset.atomicRendered || 'null');
+        const h = window.__auditRutherfordHandle;
+        return p?.mode === 'rutherford' && h?.label === 'b='+Number(p.impactParamFm).toFixed(0)+' fm';
+      }, null, { timeout: 5000 });
+      handlePoint = await page.evaluate(() => {
+        const c = document.querySelector('[data-testid="simulation-canvas"]');
+        const h = window.__auditRutherfordHandle;
+        const rect = c.getBoundingClientRect();
+        const x = rect.left + h.x * rect.width / c.width;
+        const y = rect.top + h.y * rect.height / c.height;
+        return { x, y, label: h.label, left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
+          exposed: document.elementFromPoint(x, y) === c };
+      });
+    } catch (error) {
+      issues.push('Rutherford actual painted handle unavailable: '+String(error));
+    }
+    if (!handlePoint || !handlePoint.exposed || handlePoint.x < handlePoint.left || handlePoint.x > handlePoint.right ||
+        handlePoint.y < handlePoint.top || handlePoint.y > handlePoint.bottom) {
       issues.push(`Rutherford impact handle is outside the visible canvas: ${JSON.stringify(handlePoint)}`);
     } else {
       await page.mouse.move(handlePoint.x, handlePoint.y);
+      const cursor = await page.locator('[data-testid="simulation-canvas"]').evaluate(c => c.style.cursor);
+      if (cursor !== 'pointer') issues.push('Rutherford painted handle did not hit-test as a handle: '+cursor);
       await page.mouse.down();
       await page.mouse.move(handlePoint.x, handlePoint.y - 55, { steps: 10 });
       await page.mouse.up();
       await page.waitForTimeout(250);
       afterValue = (await valueNode.innerText()).trim();
+      afterPhysical = await readPhysical();
       const afterPixels = await canvasFingerprint(page);
       canvasChanged = Boolean(beforePixels && afterPixels && beforePixels.hash !== afterPixels.hash);
       if (beforeValue === afterValue) issues.push(`Rutherford handle did not change impactParamFm (${beforeValue})`);
       if (!canvasChanged) issues.push('Rutherford canvas did not change after dragging the impact parameter');
+      const b0 = Number.parseFloat(beforeValue), b1 = Number.parseFloat(afterValue);
+      if (!Number.isFinite(b0) || !Number.isFinite(b1) || b1 <= b0 || b1 > 80 || b1 % 5 !== 0 ||
+          beforePhysical?.impactParamFm !== b0 || afterPhysical?.impactParamFm !== b1 ||
+          !Number.isFinite(beforePhysical?.analyticalAngleDeg) || !Number.isFinite(afterPhysical?.analyticalAngleDeg) ||
+          !(afterPhysical.analyticalAngleDeg < beforePhysical.analyticalAngleDeg)) {
+        issues.push('Rutherford drag parameter/painted physics did not synchronize: '+JSON.stringify({b0,b1,beforePhysical,afterPhysical}));
+      }
     }
     await page.screenshot({ path: path.join(OUT_DIR, 'WaveC_Rutherford_Handle.png') });
-    report.push({ model, selectedPreset, beforeValue, afterValue, canvasChanged, issues });
+    report.push({ model, selectedPreset, beforeValue, afterValue, canvasChanged, handlePoint, beforePhysical, afterPhysical, issues });
   }
 
   {
