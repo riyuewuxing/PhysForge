@@ -2394,6 +2394,58 @@ async function auditE06Eddy(page,origin){
   const report={initial,ramp,outside,negative,pure,neutral,damp0,damp,zero};console.log('H35 E06 online '+JSON.stringify(report));return report;
 }
 
+// H88: independently check the visible scroll viewport, not only DOM presence.
+async function auditDensePanelReachability(page,detailId,stateAttribute,prefix){
+  const scroller=page.getByTestId('right-control-scroll'),canvas=page.getByTestId('simulation-canvas');
+  const detail=page.getByTestId(detailId),key=page.getByTestId('panel-key-readouts'),formula=page.getByTestId('formula-card');
+  const state=await canvas.getAttribute(stateAttribute);
+  if(!state)throw Error(prefix+' missing rendered state');
+  const scrollBox=await scroller.boundingBox();
+  if(!scrollBox)throw Error(prefix+' missing control viewport');
+  const wheel=async dy=>{await page.mouse.move(scrollBox.x+scrollBox.width/2,scrollBox.y+scrollBox.height/2);await page.mouse.wheel(0,dy);};
+  const sample=()=>page.evaluate(id=>{
+    const s=document.querySelector('[data-testid="right-control-scroll"]');
+    const k=document.querySelector('[data-testid="panel-key-readouts"]');
+    const d=document.querySelector('[data-testid="'+id+'"]');
+    const f=document.querySelector('[data-testid="formula-card"]');
+    if(!s||!k||!d||!f||!d.firstElementChild)throw Error('dense panel elements missing');
+    const q=s.getBoundingClientRect();
+    const span=e=>{const r=e.getBoundingClientRect();return {top:r.top-q.top,bottom:r.bottom-q.top,height:r.height};};
+    return {scrollTop:s.scrollTop,scrollHeight:s.scrollHeight,clientHeight:s.clientHeight,
+      key:span(k),header:span(d.firstElementChild),formula:span(f),
+      keyTime:k.dataset.sampleTime,detailTime:d.dataset.sampleTime};
+  },detailId);
+  await wheel(-10000);
+  await page.waitForFunction(()=>document.querySelector('[data-testid="right-control-scroll"]')?.scrollTop<=1);
+  const before=await sample();
+  if(before.key.top<0||before.key.bottom>before.clientHeight+1||before.scrollHeight<=before.clientHeight)throw Error(prefix+' compact initial panel '+JSON.stringify(before));
+  await page.getByTestId('btn-panel-detail-readouts').click();
+  await page.waitForFunction(id=>{
+    const s=document.querySelector('[data-testid="right-control-scroll"]'),d=document.querySelector('[data-testid="'+id+'"]')?.firstElementChild;
+    if(!s||!d||s.scrollTop<=1)return false;
+    const q=s.getBoundingClientRect(),r=d.getBoundingClientRect();
+    return r.top>=q.top-1&&r.bottom<=q.bottom+1;
+  },detailId,{timeout:5000});
+  const opened=await sample();
+  if(opened.keyTime!==opened.detailTime||await canvas.getAttribute(stateAttribute)!==state)throw Error(prefix+' detail navigation changed paused data');
+  await page.screenshot({path:path.join(OUT_DIR,prefix+'_details_visible.png')});
+  // The formula precedes the detailed readouts. Scroll the actual panel with
+  // a user wheel event; no programmatic scrollIntoView or injected state.
+  await wheel(opened.formula.top-8);
+  await page.waitForFunction(()=>{
+    const s=document.querySelector('[data-testid="right-control-scroll"]'),f=document.querySelector('[data-testid="formula-card"]');
+    if(!s||!f)return false;const q=s.getBoundingClientRect(),r=f.getBoundingClientRect();
+    return r.top>=q.top-2&&r.bottom<=q.bottom+2;
+  },null,{timeout:5000});
+  const formulaVisible=await sample();
+  await page.screenshot({path:path.join(OUT_DIR,prefix+'_formula_visible.png')});
+  await wheel(-10000);
+  await page.waitForFunction(()=>document.querySelector('[data-testid="right-control-scroll"]')?.scrollTop<=1);
+  const returned=await sample();
+  if(returned.key.top<0||returned.key.bottom>returned.clientHeight+1||returned.keyTime!==returned.detailTime||await canvas.getAttribute(stateAttribute)!==state)throw Error(prefix+' return or state mismatch');
+  return {before,opened,formulaVisible,returned,pausedStateUnchanged:true};
+}
+
 async function auditE05Wireframe(page,origin){
   const url=new URL(origin);url.searchParams.set('model','em-wireframe-rotation');
   await page.goto(url.toString(),{waitUntil:'networkidle'});
@@ -2433,7 +2485,12 @@ async function auditE05Wireframe(page,origin){
   const disk=await runTo(.5);check(disk.fluxWb,2*Math.PI,'unchanged disk flux');check(disk.driveWorkJ,4.5*disk.t,'drive work');check(disk.jouleHeatJ,disk.driveWorkJ,'Joule heat');await photo('disk');
   const rev=await select('disk-reverse-drive','faraday-disk','emfV','emTorqueNm');check(rev.emfV,-3,'reverse emf');check(rev.emTorqueNm,1.5,'reverse torque');check(rev.drivePowerW,4.5,'reverse power');await photo('reverse');
   const rod=await select('rotating-rod-cutting','rotating-rod','emfV','emTorqueNm');if('fluxWb'in rod)throw Error('E05 invented rod flux');check(rod.emfV,3,'rod emf');await photo('rod');
-  const report={initial,offgrid,dual,triangle,circle,disk0,disk,rev,rod};console.log('H34 E05 online '+JSON.stringify(report));return report;
+  await page.setViewportSize({width:1024,height:768});
+  const compact=await select('dual-opposite-field-2x-emf','wireframe-gravity-fall','fluxWb','emfV');
+  await page.waitForFunction(()=>document.querySelector('[data-testid="simulation-canvas"]')?.getBoundingClientRect().width<1025);
+  const panelReachability=await auditDensePanelReachability(page,'wire-readouts','data-wire-rendered','H88_E05_compact');
+  await page.setViewportSize(VIEWPORT);
+  const report={initial,offgrid,dual,triangle,circle,disk0,disk,rev,rod,compact,panelReachability};console.log('H34 E05 online '+JSON.stringify(report));return report;
 }
 
 async function auditE03AcScope(page,origin){
@@ -2627,7 +2684,9 @@ async function auditE02Capacitor(page,origin){
   if(after.automatic||after.scale!==manual.scale||after.offsetX!==manual.offsetX||after.offsetY!==manual.offsetY)throw Error('E02 manual camera overwritten');
   await page.getByTestId('btn-reset-view').click();
   await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.capacitorView||'null')?.automatic===true);
+  await page.waitForFunction(()=>document.querySelector('[data-testid="viewport-zoom-badge"]')?.textContent?.trim()==='100%',null,{timeout:5000});
   await photo('compact_min_gap');
+  const panelReachability=await auditDensePanelReachability(page,'capacitor-readouts','data-capacitor-rendered','H88_E02_compact');
   const was=await page.evaluate(()=>document.documentElement.getAttribute('data-theme'));
   if(was!=='projector'){
     if(!await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();
@@ -2636,6 +2695,7 @@ async function auditE02Capacitor(page,origin){
     if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();
   }
   await photo('compact_projector');
+  const projectorPanelReachability=await auditDensePanelReachability(page,'capacitor-readouts','data-capacitor-rendered','H88_E02_projector');
   await page.getByTestId('btn-fullscreen-speech').click();await page.waitForSelector('[data-testid="fullscreen-controls"]');
   await page.waitForTimeout(250);await photo('compact_fullscreen_projector');
   await page.getByTestId('btn-exit-fullscreen-speech').click();
@@ -2646,7 +2706,7 @@ async function auditE02Capacitor(page,origin){
   }
   await page.setViewportSize(VIEWPORT);await page.waitForTimeout(200);
   const expand=page.getByTestId('btn-expand-oscilloscope');if(await expand.isVisible())await expand.click();
-  const report={open,openRun,top,closed,reversed,balance,balanced,fall,rise};
+  const report={open,openRun,top,closed,reversed,balance,balanced,fall,rise,panelReachability,projectorPanelReachability};
   console.log('H31 E02 online '+JSON.stringify(report));return report;
 }
 
