@@ -233,7 +233,7 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
       latex:'P_{\\rm req}\\leq U_{\\rm send}^2/R',
       substitutedLatex:(c.requestedPowerW/1000).toFixed(2)+'>'+ (c.maxPowerW/1000).toFixed(2)+'\\;\\mathrm{kW}'}];
     return grid?[
-      {id:'grid-line',label:'恒功率送端与线损',latex:'U_s=kU_0,\\quad I=P/U_s,\\quad \\Delta P=I^2 R',substitutedLatex:'I='+c.lineCurrentA.toFixed(2)+'\\,\\mathrm A,\\;\\Delta P='+c.pLineLossW.toFixed(1)+'\\,\\mathrm W'},
+      {id:'grid-line',label:'恒功率送端与线损',latex:'\\begin{aligned}U_s&=kU_0\\\\I&=P/U_s\\\\\\Delta P&=I^2R\\end{aligned}',substitutedLatex:'I='+c.lineCurrentA.toFixed(2)+'\\,\\mathrm A,\\;\\Delta P='+c.pLineLossW.toFixed(1)+'\\,\\mathrm W'},
       {id:'grid-recv',label:'无源受端 · 理想可调变压器',latex:'U_r=U_s-IR,\\quad P_r=U_r I',substitutedLatex:'U_r='+c.u2.toFixed(1)+'\\,\\mathrm V'},
       {id:'grid-power',label:'电源功率账本',latex:'P=P_r+\\Delta P',substitutedLatex:c.pInW.toFixed(1)+'='+c.pUserW.toFixed(1)+'+'+c.pLineLossW.toFixed(1)+'\\;\\mathrm W'}
     ]:[

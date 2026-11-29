@@ -225,7 +225,7 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       latex:isGeneratorLoad(p)?'\\Phi=BS\\cos\\theta,\\quad e=NBS\\omega\\sin\\theta':'A=NBS\\omega\\;\\text{(幅值标定)}',
       substitutedLatex:(isGeneratorLoad(p)?'e='+s.sourceEmfV.toFixed(2)+'\\,\\mathrm V,\\;E_m=':'A=')+s.uPeakV.toFixed(2)+'\\,\\mathrm V'},
     {id:'ac-rms-heat',label:'纯电阻负载 · 一参考周期热效应',
-      latex:p.freqHz>0?'U_{\\rm rms}=\\sqrt{\\frac1T\\int_0^T u^2dt},\\quad P_{\\rm avg}=\\frac{U_{\\rm rms}^2}{R}':'f=0,\\quad U_{\\rm rms}=|u|,\\quad P=u^2/R',
+      latex:p.freqHz>0?'\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}':'f=0,\\quad U_{\\rm rms}=|u|,\\quad P=u^2/R',
       substitutedLatex:'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V,\\;P_{\\rm avg}='+s.pAvgW.toFixed(2)+'\\,\\mathrm W'},
     {id:'ac-rms-load',label:'实际累计热量（非平均功率乘任意时刻）',
       latex:'i=u/R,\\quad Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau',

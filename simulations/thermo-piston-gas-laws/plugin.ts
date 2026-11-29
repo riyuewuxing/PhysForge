@@ -156,8 +156,8 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
   formatFormulas:(s,p)=>{
     const read='P='+ (s.pressurePa/1000).toFixed(3)+'\\,\\mathrm{kPa},\\quad V='+(s.volumeM3*1000).toFixed(3)+'\\,\\mathrm{L}';
     if(p.mode==='stop-pin-cylinder')return [
-      {id:'pin-critical',label:'无摩擦准静态 · 下卡口临界',latex:'P_e=P_0+mg/S,\\quad T_c=P_eV_0/(nR)',substitutedLatex:'T_c='+s.criticalTempK!.toFixed(4)+'\\,\\mathrm K,\\quad P_e='+ (s.equilibriumPressurePa!/1000).toFixed(3)+'\\,\\mathrm{kPa}'},
-      {id:'ideal-gas-law',label:s.mode==='pinned'?'等容 · 限位支持':'等压 · 活塞浮起',latex:'PV=nRT,\\quad W_{\\rm gas}=P_e(V-V_i)',substitutedLatex:read+',\\quad W='+(s.workByGasJ??0).toFixed(3)+'\\,\\mathrm J'}
+      {id:'pin-critical',label:'无摩擦准静态 · 下卡口临界',latex:'\\begin{aligned}P_e&=P_0+mg/S\\\\T_c&=P_eV_0/(nR)\\end{aligned}',substitutedLatex:'T_c='+s.criticalTempK!.toFixed(4)+'\\,\\mathrm K,\\quad P_e='+ (s.equilibriumPressurePa!/1000).toFixed(3)+'\\,\\mathrm{kPa}'},
+      {id:'ideal-gas-law',label:s.mode==='pinned'?'等容 · 限位支持':'等压 · 活塞浮起',latex:'\\begin{aligned}PV&=nRT\\\\W_{\\rm gas}&=P_e(V-V_i)\\end{aligned}',substitutedLatex:read+',\\quad W='+(s.workByGasJ??0).toFixed(3)+'\\,\\mathrm J'}
     ];
     if(p.mode==='mercury-tube-tilt')return [{id:'ideal-gas-law',label:'同一水平参考 · 等温独立平衡',latex:'P=P_0(1+h\\sin\\theta/76),\\quad Pl=P_0l_0',substitutedLatex:read+',\\quad h='+s.mercuryColumnCm.toFixed(3)+'\\,\\mathrm{cm}'}];
     return [{id:'ideal-gas-law',label:'定容等温 · 变质量操作',latex:p.pumpDirection==='extract'?'P_k=P_0[V/(V+\\Delta V)]^k':'P_k=P_0(1+k\\Delta V/V)',substitutedLatex:read+',\\quad n='+s.molesN.toFixed(5)+'\\,\\mathrm{mol}'}];
