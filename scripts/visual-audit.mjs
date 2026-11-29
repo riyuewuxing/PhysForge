@@ -93,6 +93,7 @@ function startDistServer() {
 
 async function launchBrowser() {
   const configuredPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?.trim();
+  const headless = process.env.PHYSFORGE_VISUAL_HEADFUL !== '1';
   const attempts = [
     configuredPath ? { executablePath: configuredPath } : null,
     { channel: 'chrome' },
@@ -102,7 +103,7 @@ async function launchBrowser() {
   let lastError;
   for (const options of attempts) {
     try {
-      return await chromium.launch({ ...options, headless: true });
+      return await chromium.launch({ ...options, headless });
     } catch (error) {
       lastError = error;
     }
@@ -1223,8 +1224,8 @@ async function syncF04(page,offline,expected){
  }
  return s;
 }
-async function auditF04Cases(page,offline,select){
- const out={},prefix=offline?'H48_F04_offline_':'H48_F04_',input=key=>page.getByTestId((offline?'sf-param-':'param-slider-')+key);
+async function auditF04Cases(page,offline,select,screenshotPrefix){
+ const out={},prefix=screenshotPrefix??(offline?'H48_F04_offline_':'H48_F04_'),input=key=>page.getByTestId((offline?'sf-param-':'param-slider-')+key);
  const selectField=(key,value)=>page.locator(offline?'[data-testid="sf-param-'+key+'"]':'#param-'+key).selectOption(value);
  const save=async(name,expected)=>{const s=await syncF04(page,offline,expected);out[name]=s;await page.screenshot({path:path.join(OUT_DIR,prefix+name+'.png')});return s;};
  const play=offline?page.getByTestId('sf-play-pause'):page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
@@ -4166,6 +4167,607 @@ async function auditV3StoryAndFormula(page, origin, screenshot) {
   }
 }
 
+async function auditP0Focus(browser, origin, consoleErrors, pageErrors, failedResponses, externalRequests) {
+  const viewport = { width: 1024, height: 576 };
+  const report = {
+    focus: 'P0',
+    startedAt: new Date().toISOString(),
+    browserVersion: browser.version(),
+    headless: process.env.PHYSFORGE_VISUAL_HEADFUL !== '1',
+    screenshots: [],
+    goldScenarios: {},
+    f04Viewports: {},
+    gpuPerformance: null,
+    errors: null
+  };
+  const progressPath = path.join(OUT_DIR, 'summary-p0-focus.progress.json');
+  const saveProgress = () => fs.writeFileSync(progressPath, JSON.stringify(report, null, 2));
+  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('response', (response) => { if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`); });
+  page.on('request', (request) => {
+    const requestUrl = request.url();
+    if (/^https?:/i.test(requestUrl) && !requestUrl.startsWith(origin)) externalRequests.push(requestUrl);
+  });
+  const openModel = async (id) => {
+    const url = new URL(origin);
+    url.searchParams.set('model', id);
+    await page.goto(url.toString(), { waitUntil: 'networkidle' });
+    await page.waitForFunction((modelId) => document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id') === modelId, id, { timeout: 20000 });
+    await page.waitForSelector('[data-testid="right-control-panel"]', { timeout: 10000 });
+  };
+  const runToTime = async (target) => {
+    await page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]').click();
+    await page.waitForFunction((time) => {
+      const match = document.querySelector('[data-testid="topbar"]')?.textContent?.match(/t\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);
+      return match ? Number(match[1]) >= time : false;
+    }, target, { timeout: 10000 });
+    await page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]').click();
+    return readDisplayedTime(page);
+  };
+  const setRangeByKeyboard = async (key, target) => {
+    const slider = page.getByTestId(`param-slider-${key}`);
+    const spec = await slider.evaluate((node) => ({ min: Number(node.min), max: Number(node.max), step: Number(node.step), value: Number(node.value) }));
+    if (!Number.isFinite(spec.step) || spec.step <= 0 || target < spec.min || target > spec.max) throw new Error(`Invalid P0 range target ${key}=${target}: ${JSON.stringify(spec)}`);
+    const count = Math.round((target - spec.value) / spec.step);
+    if (Math.abs(spec.value + count * spec.step - target) > 1e-8) throw new Error(`P0 range target is not representable: ${key}=${target}, ${JSON.stringify(spec)}`);
+    await slider.focus();
+    for (let index = 0; index < Math.abs(count); index++) await slider.press(count > 0 ? 'ArrowRight' : 'ArrowLeft');
+    const actual = Number(await slider.inputValue());
+    if (Math.abs(actual - target) > 1e-8) throw new Error(`P0 range did not reach target: ${key} ${actual} != ${target}`);
+    return actual;
+  };
+
+  try {
+    await page.bringToFront();
+
+    await openModel('em-induction-double-rod');
+    await selectPreset(page, 'single-rod-battery-drive');
+    const e04Preset = await page.locator('[data-testid="preset-select"]').inputValue();
+    if (e04Preset !== 'single-rod-battery-drive') throw new Error(`P0 E04 preset mismatch: ${e04Preset}`);
+    const e04Time = await runToTime(1.42);
+    const e04 = await page.evaluate(() => ({
+      modelId: document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id'),
+      timeText: document.querySelector('[data-testid="topbar"]')?.textContent?.match(/t\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i)?.[0] ?? null,
+      inputs: [...document.querySelectorAll('[data-testid^="param-slider-"]')].map((node) => ({ id: node.getAttribute('data-testid'), value: Number(node.value) })),
+      energies: Object.fromEntries(['kineticEnergy', 'jouleHeat', 'sourceWork'].map((key) => [key, document.querySelector(`[data-testid="e04-energy-${key}"]`)?.textContent?.trim() ?? null])),
+      scopeUnits: document.querySelector('[data-testid="floating-scope-dock"]')?.getAttribute('data-scope-units'),
+      canvas: (() => { const node = document.querySelector('[data-testid="simulation-canvas"]'); return node ? { width: node.width, height: node.height } : null; })()
+    }));
+    if (e04.modelId !== 'em-induction-double-rod' || e04Time === null || e04Time < 1.42 || e04.scopeUnits !== 'separate') throw new Error(`P0 E04 measured state invalid: ${JSON.stringify({ e04Time, e04 })}`);
+    for (const value of Object.values(e04.energies)) if (!value || !/^\d+\.\d{3} J$/.test(value) || Number.parseFloat(value) <= 0) throw new Error(`P0 E04 energy readout invalid: ${JSON.stringify(e04.energies)}`);
+    const e04Path = path.join(OUT_DIR, 'P0_GOLD_E04_single_rod_1024x576.png');
+    await page.screenshot({ path: e04Path });
+    report.goldScenarios.E04 = { presetId: e04Preset, timeSeconds: e04Time, state: e04, screenshot: e04Path };
+    report.screenshots.push(e04Path);
+
+    await openModel('builder-optics-ray');
+    await selectPreset(page, 'tir-water-air');
+    await page.waitForFunction(() => {
+      const result = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.getAttribute('data-b3-rendered') ?? 'null');
+      const reflectance = Number.parseFloat(document.querySelector('[data-testid="b3-interface-R"]')?.textContent ?? '');
+      const transmittance = Number.parseFloat(document.querySelector('[data-testid="b3-interface-T"]')?.textContent ?? '');
+      return result && Number.isFinite(reflectance) && Number.isFinite(transmittance) && reflectance + transmittance > 99.8 && reflectance + transmittance < 100.2;
+    }, undefined, { timeout: 10000 });
+    const b3 = await page.evaluate(() => ({
+      presetId: document.querySelector('[data-testid="preset-select"]')?.value,
+      rendered: JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.getAttribute('data-b3-rendered') ?? 'null'),
+      sliders: [...document.querySelectorAll('[data-testid^="param-slider-"]')].map((node) => ({ id: node.getAttribute('data-testid'), value: Number(node.value) })),
+      reflectance: document.querySelector('[data-testid="b3-interface-R"]')?.textContent?.trim(),
+      transmittance: document.querySelector('[data-testid="b3-interface-T"]')?.textContent?.trim()
+    }));
+    if (b3.presetId !== 'tir-water-air' || !b3.rendered) throw new Error(`P0 B3 refracted-ray state missing: ${JSON.stringify(b3)}`);
+    const b3Path = path.join(OUT_DIR, 'P0_GOLD_B3_refracted_ray_1024x576.png');
+    await page.screenshot({ path: b3Path });
+    report.goldScenarios.B3 = { presetId: b3.presetId, state: b3, screenshot: b3Path };
+    report.screenshots.push(b3Path);
+
+    await openModel('builder-circuit-mna');
+    await selectPreset(page, 'divider-lamp-measurement');
+    const b2PresetId = await page.locator('[data-testid="preset-select"]').inputValue();
+    const b2SliderR = await setRangeByKeyboard('sliderR', 10.5);
+    const b2InternalR = await setRangeByKeyboard('internalR', 1.4);
+    const b2Time = await runToTime(1.42);
+    const b2 = await page.evaluate(() => {
+      const keys = ['sourceTerminalVoltage', 'lampVoltage', 'lampCurrent', 'outputPower'];
+      return {
+        presetId: document.querySelector('[data-testid="preset-select"]')?.value,
+        inputs: Object.fromEntries(['emf', 'sliderR', 'internalR'].map((key) => [key, Number(document.querySelector(`[data-testid="param-slider-${key}"]`)?.value)])),
+        readouts: Object.fromEntries(keys.map((key) => [key, Number.parseFloat(document.querySelector(`[data-testid="b2-${key}"]`)?.textContent ?? '')])),
+        rendered: JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.getAttribute('data-b2-rendered') ?? 'null')
+      };
+    });
+    if (b2PresetId !== 'divider-lamp-measurement' || b2.inputs.sliderR !== 10.5 || b2.inputs.internalR !== 1.4 || b2Time === null || b2Time < 1.42) throw new Error(`P0 B2 parameter/time mismatch: ${JSON.stringify({ b2PresetId, b2Time, b2 })}`);
+    if (!(b2.readouts.sourceTerminalVoltage > b2.readouts.lampVoltage && b2.readouts.lampVoltage > 0 && b2.readouts.lampCurrent > 0) || Math.abs(b2.readouts.outputPower - b2.readouts.lampVoltage * b2.readouts.lampCurrent) > 0.015) throw new Error(`P0 B2 independent power/readout check failed: ${JSON.stringify(b2.readouts)}`);
+    const b2Path = path.join(OUT_DIR, 'P0_GOLD_B2_mna_1024x576.png');
+    await page.screenshot({ path: b2Path });
+    report.goldScenarios.B2 = { presetId: b2PresetId, timeSeconds: b2Time, sliderR: b2SliderR, internalR: b2InternalR, state: b2, screenshot: b2Path };
+    report.screenshots.push(b2Path);
+
+    await openModel('em-3d-magnetic-fields');
+    await page.waitForSelector('[data-testid="three-stage-container"] canvas', { timeout: 15000 });
+    await selectPreset(page, 'finite-solenoid-3d');
+    const e10PresetId = await page.locator('[data-testid="preset-select"]').inputValue();
+    await page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]').click();
+    await page.waitForFunction(() => {
+      const stage = document.querySelector('[data-testid="three-stage-container"]');
+      return Number(stage?.getAttribute('data-sim-time')) >= 0.8 && Number(stage?.getAttribute('data-trail-points')) >= 10
+        && stage?.getAttribute('data-velocity-arrow-visible') === 'true' && stage?.getAttribute('data-force-arrow-visible') === 'true';
+    }, undefined, { timeout: 10000 });
+    await page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]').click();
+    await page.getByTestId('btn-fullscreen-speech').click();
+    await page.waitForSelector('[data-testid="fullscreen-controls"]', { timeout: 5000 });
+    await page.getByTestId('e10-frame-body').click();
+    await page.waitForFunction(() => {
+      const stage = document.querySelector('[data-testid="three-stage-container"]');
+      const bounds = JSON.parse(stage?.getAttribute('data-e10-solenoid-bounds') ?? 'null');
+      return bounds?.mode === 'body';
+    }, undefined, { timeout: 10000 });
+    await page.waitForFunction(() => {
+      const stage = document.querySelector('[data-testid="three-stage-container"]');
+      return Number(stage?.getAttribute('data-field-line-count')) === 33 && Number(stage?.getAttribute('data-conductor-count')) === 10;
+    }, undefined, { timeout: 10000 });
+    const e10Path = path.join(OUT_DIR, 'P0_GOLD_E10_fullscreen_3d_1024x576.png');
+    await page.screenshot({ path: e10Path });
+    const e10 = await page.evaluate(() => {
+      const canvas = document.querySelector('[data-testid="three-stage-container"] canvas');
+      const stage = document.querySelector('[data-testid="three-stage-container"]');
+      const gl = canvas?.getContext('webgl2') ?? canvas?.getContext('webgl');
+      const extension = gl?.getExtension('WEBGL_debug_renderer_info');
+      const labels = [...document.querySelectorAll('.pf-3d-label')].map((node) => {
+        const rect = node.getBoundingClientRect();
+        return { text: node.textContent?.trim() ?? '', left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, visible: rect.width > 0 && rect.height > 0 && getComputedStyle(node).visibility !== 'hidden' };
+      });
+      let labelsDisjoint = true;
+      for (let first = 0; first < labels.length; first++) for (let second = first + 1; second < labels.length; second++) {
+        const a = labels[first], b = labels[second];
+        if (a.visible && b.visible && a.right + 4 > b.left && b.right + 4 > a.left && a.bottom + 2 > b.top && b.bottom + 2 > a.top) labelsDisjoint = false;
+      }
+      return {
+        stage: document.querySelector('[data-testid="three-stage-container"]')?.dataset,
+        focusBounds: JSON.parse(stage?.getAttribute('data-e10-solenoid-bounds') ?? 'null'),
+        magneticState: JSON.parse(document.querySelector('[data-testid="three-stage-container"]')?.getAttribute('data-magnetic-rendered') ?? 'null'),
+        renderer: gl && extension ? gl.getParameter(extension.UNMASKED_RENDERER_WEBGL) : null,
+        vendor: gl && extension ? gl.getParameter(extension.UNMASKED_VENDOR_WEBGL) : null,
+        webglVersion: gl?.getParameter(gl.VERSION) ?? null,
+        pixelRatio: devicePixelRatio,
+        labels,
+        labelsDisjoint
+      };
+    });
+    const bodyBounds=e10.focusBounds?.body,safeBounds=e10.focusBounds?.safe;
+    const bodyFits=Boolean(bodyBounds?.visible&&safeBounds&&bodyBounds.left>=safeBounds.left-1&&bodyBounds.right<=safeBounds.right+1&&bodyBounds.top>=safeBounds.top-1&&bodyBounds.bottom<=safeBounds.bottom+1);
+    if (e10PresetId !== 'finite-solenoid-3d' || e10.magneticState?.geometryType !== 'finite-solenoid' || !e10.renderer || !e10.labelsDisjoint || e10.focusBounds?.mode !== 'body' || !bodyFits || e10.focusBounds.fitOverlaps !== 0 || !['v', 'a洛', 'B'].every((text) => e10.labels.some((label) => label.text === text && label.visible))) throw new Error(`P0 E10 render/label check failed: ${JSON.stringify({ presetId: e10PresetId, ...e10 })}`);
+    report.goldScenarios.E10 = { presetId: e10PresetId, state: e10, screenshot: e10Path };
+    report.screenshots.push(e10Path);
+
+    await page.getByTestId('btn-exit-fullscreen-speech').click();
+    await page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]').click();
+    const frameTimes = await page.evaluate(async () => {
+      const values = [];
+      await new Promise((resolve) => {
+        let previous = null;
+        const sample = (now) => {
+          if (previous !== null) values.push(now - previous);
+          previous = now;
+          if (values.length < 600) requestAnimationFrame(sample);
+          else resolve(undefined);
+        };
+        requestAnimationFrame(sample);
+      });
+      const sorted = [...values].sort((a, b) => a - b);
+      const percentile = (fraction) => sorted[Math.min(sorted.length - 1, Math.floor((sorted.length - 1) * fraction))] ?? null;
+      return { samples: values.length, elapsedMs: values.reduce((sum, value) => sum + value, 0), p50Ms: percentile(0.5), p95Ms: percentile(0.95), over33ms: values.filter((value) => value > 33.33).length };
+    });
+    const memory = await page.evaluate(() => ({
+      jsHeapUsedBytes: 'memory' in performance ? performance.memory.usedJSHeapSize : null,
+      measureUserAgentSpecificMemoryAvailable: typeof performance.measureUserAgentSpecificMemory === 'function'
+    }));
+    report.gpuPerformance = {
+      renderer: e10.renderer,
+      vendor: e10.vendor,
+      webglVersion: e10.webglVersion,
+      pixelRatio: e10.pixelRatio,
+      frameTimes,
+      memory,
+      physicalNvidiaRendererVerified: /nvidia/i.test(e10.renderer),
+      gpuMemory: 'NOT_RUN: browser API did not expose dedicated GPU allocation counters'
+    };
+    saveProgress();
+
+    for (const size of [{ width: 1024, height: 768 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+      await page.setViewportSize(size);
+      await openModel('modern-rutherford-bohr');
+      const prefix = `P0_F04_${size.width}x${size.height}_`;
+      const scenarioReport = await auditF04Cases(page, false, (id) => selectPreset(page, id, true), prefix);
+      await selectPreset(page, 'bohr-balmer-ensemble-vs-single', true);
+      const probeSlider = page.getByTestId('param-slider-probeEnergyEv');
+      if (!(await probeSlider.count())) throw new Error(`P0 F04 probe-energy control missing at ${size.width}x${size.height}`);
+      if (!(await probeSlider.isVisible())) {
+        const section = page.locator('details').filter({ has: probeSlider }).first();
+        if (await section.count()) await section.locator('summary').click();
+      }
+      await probeSlider.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('[data-testid="simulation-canvas"]');
+        const fit = JSON.parse(canvas?.getAttribute('data-atomic-fit') ?? 'null');
+        const handles = JSON.parse(canvas?.getAttribute('data-atomic-handles') ?? '[]');
+        const state = JSON.parse(canvas?.getAttribute('data-atomic-rendered') ?? 'null');
+        return fit?.automatic === true && fit.status === 'fit' && state?.mode === 'bohr' && handles.some((handle) => handle.id === 'probe-energy');
+      }, undefined, { timeout: 10000 });
+      const start = await page.evaluate(() => {
+        const canvas = document.querySelector('[data-testid="simulation-canvas"]');
+        const panel = document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const dock = document.querySelector('[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+        const view = JSON.parse(canvas?.getAttribute('data-atomic-view') ?? 'null');
+        const handles = JSON.parse(canvas?.getAttribute('data-atomic-handles') ?? '[]');
+        const state = JSON.parse(canvas?.getAttribute('data-atomic-rendered') ?? 'null');
+        const handle = handles.find((item) => item.id === 'probe-energy');
+        const rect = canvas?.getBoundingClientRect();
+        if (!canvas || !rect || !view || !handle || !state) return null;
+        const context = canvas.getContext('2d');
+        if (!context) return null;
+        context.save(); context.font = 'bold 11px sans-serif';
+        const labelWidth = context.measureText(handle.label).width;
+        const targetLabelWidth = context.measureText('E=14.60 eV').width;
+        context.restore();
+        const pixelsPerWorld = Math.min(view.width, view.height) * 0.24 * view.scale;
+        const x = rect.left + handle.screen.x, y = rect.top + handle.screen.y;
+        const targetX = x + (14.6 - state.probeEnergyEv) * (1.72 / 10) * pixelsPerWorld;
+        const overlaps = (a, b) => Boolean(a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top);
+        const startHandle = { left: x - 15, right: x + 10 + labelWidth, top: y - 15, bottom: y + 15 };
+        const targetHandle = { left: targetX - 15, right: targetX + 10 + targetLabelWidth, top: y - 15, bottom: y + 15 };
+        return {
+          state, view, label: handle.label, startPoint: { x, y }, targetPoint: { x: targetX, y }, pixelsPerWorld,
+          canvas: { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height },
+          panel: panel ? { left: panel.left, right: panel.right, top: panel.top, bottom: panel.bottom } : null,
+          dock: dock && dock.height > 20 ? { left: dock.left, right: dock.right, top: dock.top, bottom: dock.bottom } : null,
+          probeControl: (() => { const slider = document.querySelector('[data-testid="param-slider-probeEnergyEv"]')?.getBoundingClientRect(); return slider ? { left: slider.left, right: slider.right, top: slider.top, bottom: slider.bottom } : null; })(),
+          startHandle, targetHandle,
+          startBlocked: overlaps(startHandle, panel) || overlaps(startHandle, dock),
+          targetBlocked: overlaps(targetHandle, panel) || overlaps(targetHandle, dock),
+          documentWidth: document.documentElement.scrollWidth
+        };
+      });
+      if (!start || start.startBlocked || start.targetBlocked || start.startPoint.x < start.canvas.left || start.targetPoint.x > start.canvas.right
+        || start.startPoint.y < start.canvas.top || start.startPoint.y > start.canvas.bottom || start.targetPoint.y < start.canvas.top || start.targetPoint.y > start.canvas.bottom
+        || !start.probeControl || start.documentWidth > size.width + 2) throw new Error(`P0 F04 probe handle is obscured or clipped at ${size.width}x${size.height}: ${JSON.stringify(start)}`);
+      await page.mouse.move(start.startPoint.x, start.startPoint.y);
+      await page.waitForFunction(() => document.querySelector('[data-testid="simulation-canvas"]')?.style.cursor === 'pointer', undefined, { timeout: 3000 });
+      await page.mouse.down();
+      await page.mouse.move(start.targetPoint.x, start.targetPoint.y, { steps: 12 });
+      await page.mouse.up();
+      const probe = await syncF04(page, false, { mode: 'bohr', probeEnergyEv: 14.6, probeKind: 'photon', ionized: 1 });
+      const probePath = path.join(OUT_DIR, `${prefix}probe_drag_ionization.png`);
+      await page.screenshot({ path: probePath });
+      const bounds = await page.evaluate(() => {
+        const canvas = document.querySelector('[data-testid="simulation-canvas"]')?.getBoundingClientRect();
+        const panel = document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const slider = document.querySelector('[data-testid="param-slider-probeEnergyEv"]')?.getBoundingClientRect();
+        const dock = document.querySelector('[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+        const handles = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.getAttribute('data-atomic-handles') ?? '[]');
+        const handle = handles.find((item) => item.id === 'probe-energy');
+        return {
+          viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
+          documentWidth: document.documentElement.scrollWidth,
+          canvas: canvas ? { left: canvas.left, right: canvas.right, top: canvas.top, bottom: canvas.bottom, width: canvas.width, height: canvas.height } : null,
+          panel: panel ? { left: panel.left, right: panel.right, top: panel.top, bottom: panel.bottom, width: panel.width, height: panel.height } : null,
+          dock: dock && dock.height > 20 ? { left: dock.left, right: dock.right, top: dock.top, bottom: dock.bottom } : null,
+          probeControl: slider ? { left: slider.left, right: slider.right, top: slider.top, bottom: slider.bottom, width: slider.width, height: slider.height } : null,
+          probeHandle: handle ? { id: handle.id, label: handle.label, screen: handle.screen } : null,
+          atomicFit: JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.getAttribute('data-atomic-fit') ?? 'null')
+        };
+      });
+      if (bounds.documentWidth > size.width + 2 || !bounds.canvas || !bounds.panel || !bounds.probeControl
+        || bounds.panel.left < 0 || bounds.panel.right > size.width + 1 || bounds.probeControl.left < bounds.panel.left || bounds.probeControl.right > bounds.panel.right + 1
+        || bounds.probeControl.top < bounds.panel.top || bounds.probeControl.bottom > bounds.panel.bottom + 1) throw new Error(`P0 F04 viewport/probe boundary failed: ${JSON.stringify(bounds)}`);
+      report.f04Viewports[`${size.width}x${size.height}`] = { scenarios: scenarioReport, realProbeDrag: probe, bounds, screenshot: probePath };
+      report.screenshots.push(probePath);
+      saveProgress();
+    }
+    await page.setViewportSize({ width: 1024, height: 576 });
+    await openModel('stse-tokamak-magnetic-mirror');
+    if (await page.locator('html').getAttribute('data-theme') !== 'projector') {
+      await page.getByTestId('btn-tools-menu').click();
+      await page.getByTestId('btn-theme').click();
+      await page.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'projector');
+      if (await page.getByTestId('tools-menu').isVisible()) await page.getByTestId('btn-tools-menu').click();
+    }
+    await page.getByTestId('btn-fullscreen-speech').click();
+    await page.waitForSelector('[data-testid="fullscreen-controls"]', { timeout: 5000 });
+    const s01View3d = page.getByTestId('btn-view-3d-fullscreen');
+    if ((await s01View3d.textContent())?.includes('3D 空间')) await s01View3d.click();
+    await page.waitForFunction(() => {
+      const stage = document.querySelector('[data-testid="three-stage-container"]');
+      return stage?.getAttribute('data-morph-t') === '0' && Boolean(JSON.parse(stage.getAttribute('data-s01-rendered') ?? 'null'));
+    }, undefined, { timeout: 15000 });
+    const s01Projector = await page.evaluate(() => {
+      const stage = document.querySelector('[data-testid="three-stage-container"]');
+      const canvas = stage?.querySelector('canvas');
+      const gl = canvas?.getContext('webgl2') ?? canvas?.getContext('webgl');
+      return {
+        theme: document.documentElement.getAttribute('data-theme'),
+        modelId: document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id'),
+        morphT: stage?.getAttribute('data-morph-t'),
+        state: JSON.parse(stage?.getAttribute('data-s01-rendered') ?? 'null'),
+        pixelRatio: devicePixelRatio,
+        webglVersion: gl?.getParameter(gl.VERSION) ?? null,
+        canvasSize: canvas ? { width: canvas.clientWidth, height: canvas.clientHeight } : null,
+        bounds: JSON.parse(stage?.getAttribute('data-s01-screen-bounds') ?? 'null')
+      };
+    });
+    const s01Path = path.join(OUT_DIR, 'P0_S01_projector_fullscreen_3d_1024x576.png');
+    await page.screenshot({ path: s01Path });
+    if (s01Projector.theme !== 'projector' || s01Projector.modelId !== 'stse-tokamak-magnetic-mirror' || s01Projector.morphT !== '0' || !s01Projector.state || !s01Projector.webglVersion || Math.abs((s01Projector.canvasSize?.width ?? 0) - 1024) > 2 || Math.abs((s01Projector.canvasSize?.height ?? 0) - 576) > 2) {
+      throw new Error(`P0 S01 projector 3D palette failed: ${JSON.stringify(s01Projector)}`);
+    }
+    report.s01Projector3d = { ...s01Projector, screenshot: s01Path };
+    report.screenshots.push(s01Path);
+    report.errors = { consoleErrors, pageErrors, failedResponses, externalRequests };
+    if (consoleErrors.length || pageErrors.length || failedResponses.length || externalRequests.length) throw new Error(`P0 browser errors: ${JSON.stringify(report.errors)}`);
+    report.finishedAt = new Date().toISOString();
+    const output = path.join(OUT_DIR, 'summary-p0-focus.json');
+    fs.writeFileSync(output, JSON.stringify(report, null, 2));
+    fs.writeFileSync(progressPath, JSON.stringify(report, null, 2));
+    console.log(JSON.stringify({ ...report, summary: output }, null, 2));
+    console.log('VISUAL_P0_FOCUS: PASS');
+  } catch (error) {
+    report.finishedAt = new Date().toISOString();
+    report.failure = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+    report.errors = { consoleErrors, pageErrors, failedResponses, externalRequests };
+    saveProgress();
+    throw error;
+  } finally {
+    await context.close();
+  }
+}
+
+async function auditP0FormulaFocus(browser, origin, consoleErrors, pageErrors, failedResponses, externalRequests) {
+  const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, deviceScaleFactor: 1, serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const report = { viewport: { width: 1024, height: 768 }, formulas: {}, formulaFailures: [], waveProbeLabels: null, gravityAssistProbeLabels: null, m07CanvasLabels: null };
+  page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('response', (response) => { if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`); });
+  page.on('request', (request) => {
+    if (/^https?:/i.test(request.url()) && !request.url().startsWith(origin)) externalRequests.push(request.url());
+  });
+  await page.addInitScript(() => {
+    const marks = [];
+    window.__pfP0LabelMarks = marks;
+    const simulationCanvasMarks = [];
+    window.__pfSimulationCanvasTextMarks = simulationCanvasMarks;
+    const originalRequestAnimationFrame = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (callback) => originalRequestAnimationFrame((timestamp) => {
+      window.__pfP0RafTimestamp = timestamp;
+      callback.call(window, timestamp);
+    });
+    const original = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText = function (text, x, y, ...rest) {
+      if (typeof text === 'string' && this.canvas?.dataset.testid === 'simulation-canvas') {
+        const metrics = this.measureText(text);
+        const textWidth = metrics.width;
+        const left = this.textAlign === 'center' ? x - metrics.actualBoundingBoxLeft
+          : this.textAlign === 'right' || this.textAlign === 'end' ? x - metrics.actualBoundingBoxRight
+            : x - metrics.actualBoundingBoxLeft;
+        const right = this.textAlign === 'center' ? x + metrics.actualBoundingBoxRight
+          : this.textAlign === 'right' || this.textAlign === 'end' ? x + metrics.actualBoundingBoxLeft
+            : x + metrics.actualBoundingBoxRight;
+        const ascent = metrics.actualBoundingBoxAscent;
+        const descent = metrics.actualBoundingBoxDescent;
+        const fontAscent = metrics.fontBoundingBoxAscent ?? ascent;
+        const fontDescent = metrics.fontBoundingBoxDescent ?? descent;
+        const middleOffset = this.textBaseline === 'middle' ? (fontAscent - fontDescent) * 0.5 : 0;
+        const top = this.textBaseline === 'middle' ? y + middleOffset - ascent : y - ascent;
+        const bottom = this.textBaseline === 'middle' ? y + middleOffset + descent : y + descent;
+        const canvasRect = this.canvas.getBoundingClientRect();
+        simulationCanvasMarks.push({
+          text,
+          left: canvasRect.left + left,
+          right: canvasRect.left + right,
+          top: canvasRect.top + top,
+          bottom: canvasRect.top + bottom,
+          x: canvasRect.left + x,
+          y: canvasRect.top + y,
+          width: textWidth,
+          font: this.font,
+          textAlign: this.textAlign,
+          textBaseline: this.textBaseline,
+          frameTime: window.__pfP0RafTimestamp ?? performance.now()
+        });
+        if (simulationCanvasMarks.length > 3000) simulationCanvasMarks.splice(0, simulationCanvasMarks.length - 3000);
+      }
+      if (typeof text === 'string' && (text.startsWith('P · y=') || text.startsWith('探针 Px=') || text === '探测器' || text.startsWith('b='))) {
+        const metrics = this.measureText(text);
+        marks.push({
+          text,
+          left: x - metrics.actualBoundingBoxLeft,
+          right: x + metrics.actualBoundingBoxRight,
+          top: y - metrics.actualBoundingBoxAscent,
+          bottom: y + metrics.actualBoundingBoxDescent,
+          x,
+          y,
+          font: this.font,
+          canvasWidth: this.canvas.width
+        });
+        if (marks.length > 200) marks.splice(0, marks.length - 200);
+      }
+      return original.call(this, text, x, y, ...rest);
+    };
+  });
+  const cases = [
+    { id: 'E02-drop-quantum', model: 'em-capacitor-millikan', preset: 'millikan-oil-drop-balance', formula: 'drop-quantum' },
+    { id: 'E07-rms-power', model: 'em-ac-generator-rms', preset: 'dc-ac-superposition', formula: 'ac-rms-heat' },
+    { id: 'M08-separated-acceleration', model: 'mech-spring-separation', preset: 'external-pull-early-sep', formula: 'contact' },
+    { id: 'E08-grid-line-loss', model: 'em-transformer-grid', preset: 'grid-10x-reference', formula: 'grid-line' },
+    { id: 'F01-piston-critical', model: 'thermo-piston-gas-laws', preset: 'cylinder-cooling-hit-pin', formula: 'pin-critical' },
+    { id: 'F01-ideal-gas-work', model: 'thermo-piston-gas-laws', preset: 'cylinder-cooling-hit-pin', formula: 'ideal-gas-law' }
+  ];
+  try {
+    for (const item of cases) {
+      const url = new URL(origin);
+      url.searchParams.set('model', item.model);
+      await page.goto(url.toString(), { waitUntil: 'networkidle' });
+      await page.waitForFunction((modelId) => document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id') === modelId, item.model, { timeout: 20000 });
+      await selectPreset(page, item.preset, true);
+      if (item.model === 'mech-spring-separation') {
+        const play = page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
+        await play.click();
+        await page.waitForFunction(() => {
+          const rendered = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.springRendered ?? 'null');
+          return rendered?.separated === 1 && rendered.t >= 0.35;
+        }, undefined, { timeout: 10000 });
+        await play.click();
+        await page.waitForFunction(() => {
+          const tex = document.querySelector('[data-testid="formula-card"] [data-formula-id="contact"] annotation[encoding="application/x-tex"]')?.textContent ?? '';
+          return tex.includes('begin{aligned}');
+        }, undefined, { timeout: 5000 });
+      }
+      const row = page.locator(`[data-testid="formula-card"] [data-formula-id="${item.formula}"] .pf-right-formula`).first();
+      await row.waitFor({ state: 'visible', timeout: 10000 });
+      const formulaItem = page.locator('[data-testid="formula-card"] [data-formula-id="' + item.formula + '"]');
+      const toggle = page.getByTestId('btn-toggle-formula-values');
+      const originallyShowingValues = await toggle.getAttribute('aria-pressed') === 'true';
+      const measureRows = async () => formulaItem.evaluate((itemNode) => ({
+        rows: [...itemNode.querySelectorAll('.overflow-x-auto')].filter((node) => node.querySelector('.katex')).map((node) => ({
+          availablePx: node.clientWidth,
+          contentPx: node.scrollWidth,
+          tex: node.querySelector('annotation[encoding="application/x-tex"]')?.textContent ?? ''
+        })),
+        katexErrors: document.querySelectorAll('[data-testid="formula-card"] .katex-error').length
+      }));
+      if (originallyShowingValues) await toggle.click();
+      await page.waitForFunction(() => document.querySelector('[data-testid="btn-toggle-formula-values"]')?.getAttribute('aria-pressed') === 'false');
+      await row.scrollIntoViewIfNeeded();
+      const symbolic = await measureRows();
+      report.formulas[item.id] = { symbolic };
+      if (symbolic.rows.length !== 1 || symbolic.katexErrors || symbolic.rows.some((measurement) =>
+        !measurement.tex || measurement.contentPx > measurement.availablePx + 1)) {
+        report.formulaFailures.push({ id: item.id + '-symbolic', ...symbolic });
+      }
+      await page.screenshot({ path: path.join(OUT_DIR, 'P0_formula_' + item.id + '_symbolic_1024x768.png') });
+      await toggle.click();
+      await page.waitForFunction(() => document.querySelector('[data-testid="btn-toggle-formula-values"]')?.getAttribute('aria-pressed') === 'true');
+      await row.scrollIntoViewIfNeeded();
+      const numeric = await measureRows();
+      report.formulas[item.id].numeric = numeric;
+      if (numeric.rows.length !== 2 || numeric.katexErrors || numeric.rows.some((measurement) =>
+        !measurement.tex || measurement.contentPx > measurement.availablePx + 1)) {
+        report.formulaFailures.push({ id: item.id + '-numeric', ...numeric });
+      }
+      await page.screenshot({ path: path.join(OUT_DIR, 'P0_formula_' + item.id + '_numeric_1024x768.png') });
+      if (!originallyShowingValues) {
+        await toggle.click();
+        await page.waitForFunction(() => document.querySelector('[data-testid="btn-toggle-formula-values"]')?.getAttribute('aria-pressed') === 'false');
+      }
+      await row.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(OUT_DIR, `P0_formula_${item.id}_1024x768.png`) });
+    }
+
+    const waveUrl = new URL(origin);
+    waveUrl.searchParams.set('model', 'wave-vibration-coupling');
+    await page.goto(waveUrl.toString(), { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id') === 'wave-vibration-coupling', undefined, { timeout: 20000 });
+    await selectPreset(page, 'causal-wavefront-left', true);
+    const play = page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
+    await play.click();
+    await page.waitForFunction(() => {
+      const rendered = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.waveRendered ?? 'null');
+      return rendered?.mode === 'transverse' && rendered?.probeX === -2.4 && rendered.t >= 1.35;
+    }, undefined, { timeout: 10000 });
+    await play.click();
+    const labels = await page.evaluate(() => {
+      const marks = window.__pfP0LabelMarks ?? [];
+      const probe = [...marks].reverse().find((mark) => mark.text.startsWith('P · y='));
+      const handle = [...marks].reverse().find((mark) => mark.text.startsWith('探针 Px='));
+      if (!probe || !handle) return { probe, handle, overlap: null };
+      return { probe, handle, overlap: probe.left < handle.right && probe.right > handle.left && probe.top < handle.bottom && probe.bottom > handle.top };
+    });
+    report.waveProbeLabels = labels;
+    if (!labels.probe || !labels.handle || labels.overlap !== false) {
+      report.formulaFailures.push({ id: 'W01-wave-probe-labels', ...labels });
+    }
+    await page.screenshot({ path: path.join(OUT_DIR, 'P0_formula_W01_wave-probe_1024x768.png') });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const orbitUrl = new URL(origin);
+    orbitUrl.searchParams.set('model', 'stse-gravity-assist-rendezvous');
+    await page.goto(orbitUrl.toString(), { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id') === 'stse-gravity-assist-rendezvous', undefined, { timeout: 20000 });
+    await selectPreset(page, 'slingshot-trailing-speedup', true);
+    await page.waitForFunction(() => {
+      const marks = window.__pfP0LabelMarks ?? [];
+      return marks.some((mark) => mark.text === '探测器') && marks.some((mark) => mark.text.startsWith('b='));
+    }, undefined, { timeout: 5000 });
+    const orbitLabels = await page.evaluate(() => {
+      const marks = window.__pfP0LabelMarks ?? [];
+      const craft = [...marks].reverse().find((mark) => mark.text === '探测器');
+      const handle = [...marks].reverse().find((mark) => mark.text.startsWith('b='));
+      if (!craft || !handle) return { craft, handle, overlap: null };
+      return { craft, handle, overlap: craft.left < handle.right && craft.right > handle.left && craft.top < handle.bottom && craft.bottom > handle.top };
+    });
+    report.gravityAssistProbeLabels = orbitLabels;
+    if (!orbitLabels.craft || !orbitLabels.handle || orbitLabels.overlap !== false) {
+      report.formulaFailures.push({ id: 'F07-gravity-assist-probe-labels', ...orbitLabels });
+    }
+    await page.screenshot({ path: path.join(OUT_DIR, 'P0_F07_probe-label-bounds_1440x900.png') });
+
+    const turntableUrl = new URL(origin);
+    turntableUrl.searchParams.set('model', 'mech-conical-turntable');
+    await page.goto(turntableUrl.toString(), { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id') === 'mech-conical-turntable', undefined, { timeout: 20000 });
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await selectPreset(page, 'turntable-a-dominant', true);
+    await page.waitForFunction(() => {
+      const state = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.turntableRendered ?? 'null');
+      return state?.mode === 'turntable-dual' && state.t === 0;
+    }, undefined, { timeout: 10000 });
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const m07Labels = await page.evaluate(() => {
+      const allMarks = window.__pfSimulationCanvasTextMarks ?? [];
+      const lastFrame = Math.max(...allMarks.map((mark) => mark.frameTime));
+      const frameMarks = allMarks.filter((mark) => mark.frameTime === lastFrame);
+      const labels = [...new Map(frameMarks.map((mark) => [
+        [mark.text, mark.left, mark.right, mark.top, mark.bottom].join('|'),
+        mark
+      ])).values()];
+      const intersections = [];
+      for (let i = 0; i < labels.length; i += 1) {
+        for (let j = i + 1; j < labels.length; j += 1) {
+          const a = labels[i];
+          const b = labels[j];
+          if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) {
+            intersections.push({ first: a, second: b });
+          }
+        }
+      }
+      return { frameTime: lastFrame, labels, intersections };
+    });
+    report.m07CanvasLabels = m07Labels;
+    if (!m07Labels.labels.length || m07Labels.intersections.length) {
+      report.formulaFailures.push({ id: 'M07-turntable-canvas-labels', labels: m07Labels.labels, intersections: m07Labels.intersections });
+    }
+    await page.screenshot({ path: path.join(OUT_DIR, 'P0_M07_turntable-label-bounds_1440x900.png') });
+    if (consoleErrors.length || pageErrors.length || failedResponses.length || externalRequests.length) {
+      throw new Error(`P0 formula focus browser errors: ${JSON.stringify({ consoleErrors, pageErrors, failedResponses, externalRequests })}`);
+    }
+    if (report.formulaFailures.length) {
+      const failedOutput = path.join(OUT_DIR, 'summary-p0-formula-focus.failed.json');
+      fs.writeFileSync(failedOutput, JSON.stringify(report, null, 2));
+      throw new Error(`P0 formula focus failures: ${JSON.stringify(report.formulaFailures)}`);
+    }
+    report.errors = { consoleErrors, pageErrors, failedResponses, externalRequests };
+    const output = path.join(OUT_DIR, 'summary-p0-formula-focus.json');
+    fs.writeFileSync(output, JSON.stringify(report, null, 2));
+    console.log(JSON.stringify({ ...report, summary: output }, null, 2));
+    console.log('VISUAL_P0_FORMULA_FOCUS: PASS');
+  } finally {
+    await context.close();
+  }
+}
+
 async function main() {
   if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
     throw new Error('apps/web/dist/index.html is missing. Run `pnpm build` before the visual audit.');
@@ -4186,7 +4788,17 @@ async function main() {
   try {
     browser = await launchBrowser();
     const focus=process.env.PHYSFORGE_VISUAL_FOCUS??'';
-    if(focus&&!['F11','F12'].includes(focus))throw Error('Unknown visual focus '+focus);
+    if(focus&&!['F11','F12','P0','FORMULA'].includes(focus))throw Error('Unknown visual focus '+focus);
+    if(focus==='P0'){
+      if(phase==='offline')throw Error('P0 focus requires online local-browser scenarios');
+      await auditP0Focus(browser,origin,consoleErrors,pageErrors,failedResponses,externalRequests);
+      return;
+    }
+    if(focus==='FORMULA'){
+      if(phase==='offline')throw Error('Formula focus requires online local-browser scenarios');
+      await auditP0FormulaFocus(browser,origin,consoleErrors,pageErrors,failedResponses,externalRequests);
+      return;
+    }
     if(focus==='F12'){
       if(phase!=='offline'){
         const context=await browser.newContext({viewport:VIEWPORT,deviceScaleFactor:1,serviceWorkers:'block'}),page=await context.newPage();

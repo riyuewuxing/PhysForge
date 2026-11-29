@@ -276,7 +276,7 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
       {id:'cap-field',label:'向上为正；U=φ上−φ下',latex:'E_y=-\\frac{U}{d},\\quad\\varphi_P=\\varphi_{\\rm bot}+Uf_P',substitutedLatex:'E_y='+m.fieldEy.toFixed(1)+'\\,\\mathrm{V/m},\\quad\\varphi_P='+m.phiPV.toFixed(2)+'\\,\\mathrm V'}
     ];
     if(p.oilDropEnabled)items.push(
-      {id:'drop-quantum',label:'真实元电荷 · 示教质量与线性阻尼',latex:'q=-ne,\\quad e=1.602176634\\times10^{-19}\\,\\mathrm C',substitutedLatex:'q=-'+o.dropChargeSteps+'e'},
+      {id:'drop-quantum',label:'真实元电荷 · 示教质量与线性阻尼',latex:'\\begin{aligned}q&=-ne\\\\e&=1.602176634\\times10^{-19}\\,\\mathrm C\\end{aligned}',substitutedLatex:'q=-'+o.dropChargeSteps+'e'},
       {id:'drop-dynamics',label:state.terminal?'首次触板，碰撞前终止':'有向油滴运动方程',latex:'\\dot v=qE_y/m-g-\\beta v',substitutedLatex:'v='+o.dropVyMmS!.toFixed(3)+'\\,\\mathrm{mm/s},\\quad a='+o.dropAcceleration!.toFixed(3)+'\\,\\mathrm{m/s^2}'});
     return items;
   }

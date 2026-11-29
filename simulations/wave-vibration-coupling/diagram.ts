@@ -65,7 +65,7 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
     line=(a:Point,b:Point,tone:Tone,dashed=false)=>add({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,dashed},tone),
     arrow=(a:Point,b:Point,tone:Tone)=>{if(Math.hypot(a.x-b.x,a.y-b.y)>1e-8)add({kind:'arrow',x1:a.x,y1:a.y,x2:b.x,y2:b.y},tone);},
     circle=(q:Point,r:number,tone:Tone,fill=false)=>add({kind:'circle',cx:q.x,cy:q.y,r,fill},tone,fill),
-    text=(x:number,y:number,str:string,tone:Tone='ink')=>add({kind:'text',x,y,text:str,align:'middle'},tone),
+    text=(x:number,y:number,str:string,tone:Tone='ink',align:'start'|'middle'|'end'='middle')=>add({kind:'text',x,y,text:str,align},tone),
     poly=(points:Point[],tone:Tone,dashed=false)=>{if(points.length>=2)add({kind:'polyline',points,dashed},tone);},
     c=computeWaveSpeed(p),obs=computeObservables(s,p);
   if(lineMode(p)){
@@ -101,7 +101,7 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
       const pos=point(p.probeX,s.probeDisplacement),eq=point(p.probeX,0),v=s.probeVelocityY;
       line(point(p.probeX,-a-.09),point(p.probeX,a+.09),'probe',true);circle(eq,.045,'probe');circle(pos,.065,'probe',true);
       if(Math.abs(v)>1e-8)arrow(pos,point(pos.x,pos.y+Math.sign(v)*Math.min(.45,Math.max(.13,Math.abs(v)*.065))),'velocity');
-      text(pos.x,pos.y+.22,'P · y='+s.probeDisplacement.toFixed(2)+' m','probe');
+      text(pos.x-.16,pos.y+.22,'P · y='+s.probeDisplacement.toFixed(2)+' m','probe','end');
     }
     if(layers.has('vibrationGraph')){
       const left=-3.7,right=3.7,bottom=-a-1.78,top=-a-.68,mid=(bottom+top)/2,span=top-bottom,
@@ -142,7 +142,7 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
     if(layers.has('antinodeCurves'))for(const f of interferenceFringes(p,s.t))poly(f.points,f.node?'node':'antinode',f.node);
     for(const [j,x] of [-h,h].entries()){circle(point(x,0),.067,'source',true);text(x,-.23,'S'+(j+1),'source');}
     if(layers.has('probeParticle')){
-      const P=point(p.probeX,p.probeY);line(point(-h,0),P,'muted',true);line(point(h,0),P,'muted',true);circle(P,.074,'probe',true);text(P.x,P.y+.2,'P · y='+s.probeDisplacement.toFixed(2)+' m','probe');
+      const P=point(p.probeX,p.probeY);line(point(-h,0),P,'muted',true);line(point(h,0),P,'muted',true);circle(P,.074,'probe',true);text(P.x-.16,P.y+.2,'P · y='+s.probeDisplacement.toFixed(2)+' m','probe','end');
       const o=obs; text(0,-2.72,'r₂−r₁='+((o.signedPathDifference??0).toFixed(2))+' m · 合振幅 '+(o.analyticalAmplitude??0).toFixed(2)+' m','ink');
     }
     text(0,2.68,'实线：加强　虚线：减弱　细线：源等相位线','muted');
