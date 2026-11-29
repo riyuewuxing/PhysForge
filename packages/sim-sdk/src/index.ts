@@ -130,6 +130,8 @@ export interface Viewport {
   observationFrameId?: string;
   /** Host-reserved screen-space region for readouts; never affects physical coordinates. */
   presentationReadoutArea?: { left: number; right: number; top: number };
+  /** Canvas-local CSS pixel rectangles occupied by visible host controls. Presentation only. */
+  backgroundSymbolOcclusions?: readonly { left: number; right: number; top: number; bottom: number }[];
   width: number;
   height: number;
   dpr: number;
