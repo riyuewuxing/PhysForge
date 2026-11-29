@@ -1,0 +1,30 @@
+name: V4 lesson impact tests
+on:
+  pull_request:
+    branches: [local/v4-delivery]
+    paths:
+      - 'packages/workspace-vault/**'
+      - 'apps/web/src/lessons/**'
+      - 'apps/web/src/components/CommandPalette.tsx'
+      - '.github/workflows/v4-lesson-impact.yml'
+permissions:
+  contents: read
+jobs:
+  lesson-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/workspace-vault typecheck
+      - run: pnpm exec vitest run packages/workspace-vault/src/vault.test.ts packages/workspace-vault/src/lessonDocument.test.ts
