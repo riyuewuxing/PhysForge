@@ -428,6 +428,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const baseScaleRef = useRef<number>(1);
   const userTransformedViewRef = useRef<boolean>(false);
   const b1FitKeyRef=useRef('');
+  const b1BackgroundOcclusionsRef = useRef<NonNullable<Viewport['backgroundSymbolOcclusions']>>([]);
   const chaseSafeRef=useRef<{key:string;safe:ChaseSafeRect}|null>(null);
   const cradleSafeRef=useRef<{key:string;safe:CradleSafeRect}|null>(null);
   const constrainedFitKeyRef=useRef('');
@@ -1336,7 +1337,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const presentationReadoutArea = p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
         : undefined;
-      p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea, ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}) }, layerSet);
+      p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea, ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}) }, layerSet);
 
       // An acknowledgement is produced only after the real selector drawing call.
       if (p.meta.id === 'stse-em-devices-suite' && pm.device === 'velocity-selector' &&
@@ -2017,6 +2018,55 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     return () => ro.disconnect();
   }, [showThree]);
 
+  // Only B1's decorative field marks use these measured host-control rectangles.
+  // Observe layout changes, not the physics/render loop; a paused canvas also redraws.
+  useEffect(() => {
+    if (plugin.meta.id !== 'builder-composite-em-field' || showThree) return;
+    const canvas = canvasRef.current;
+    const shell = canvas?.closest('[data-testid="app-shell"]');
+    if (!canvas || !shell) return;
+    const selectors = presentationMode
+      ? ['fullscreen-title', 'fullscreen-formula', 'fullscreen-controls']
+      : ['right-control-panel', 'floating-scope-dock', 'btn-expand-oscilloscope', 'stage-tool-dock'];
+    const controls = selectors.flatMap(id => {
+      const node = shell.querySelector('[data-testid="'+id+'"]');
+      return node ? [node] : [];
+    });
+    const update = () => {
+      if (canvasRef.current !== canvas || latestRef.current.plugin.meta.id !== 'builder-composite-em-field') return;
+      const box = canvas.getBoundingClientRect();
+      if (box.width <= 0 || box.height <= 0) return;
+      const vp = viewportRef.current;
+      const sx = vp.width / box.width, sy = vp.height / box.height;
+      const next = controls.flatMap(node => {
+        const r = node.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0 || r.right <= box.left ||
+            r.left >= box.right || r.bottom <= box.top || r.top >= box.bottom) return [];
+        return [{
+          left: Math.max(0,(r.left-box.left-2)*sx),
+          right: Math.min(vp.width,(r.right-box.left+2)*sx),
+          top: Math.max(0,(r.top-box.top-2)*sy),
+          bottom: Math.min(vp.height,(r.bottom-box.top+2)*sy)
+        }];
+      });
+      const prev = b1BackgroundOcclusionsRef.current;
+      if (prev.length === next.length && next.every((r,i) => {
+        const p = prev[i];
+        return p && r.left===p.left && r.right===p.right && r.top===p.top && r.bottom===p.bottom;
+      })) return;
+      b1BackgroundOcclusionsRef.current = next;
+      renderFrameToCanvas();
+    };
+    const ro = new ResizeObserver(update);
+    ro.observe(canvas);
+    controls.forEach(node => ro.observe(node));
+    update();
+    return () => {
+      ro.disconnect();
+      b1BackgroundOcclusionsRef.current = [];
+    };
+  }, [plugin.meta.id, showThree, presentationMode, rightSidebarOpen, oscilloscopeCollapsed]);
+
   // 主 60fps requestAnimationFrame 固定物理步长循环
   useEffect(() => {
     let rafId = 0;
@@ -2487,7 +2537,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
         {!presentationMode && (
           <>
-            <div className="absolute bottom-3 left-3 z-10 flex flex-col items-start gap-1.5">
+            <div data-testid="stage-tool-dock" className="absolute bottom-3 left-3 z-10 flex flex-col items-start gap-1.5">
               {(plugin.meta.id === 'builder-circuit-mna' || plugin.meta.id === 'circuit-dc-capacitor-mna') && (
                 <div data-testid="b2-potential-scale" className="pf-floating-glass flex items-center gap-2.5 rounded-xl border border-white/10 px-3 py-1.5 font-mono text-[10px] text-slate-300 shadow-xl">
                   <span>0V / {Number(params.emf ?? 12).toFixed(0)}V</span>

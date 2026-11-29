@@ -1,5 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { magneticStoryDecks } from './storyDecks.js';
+import { backgroundSymbolVisible, electricMarkBounds, magneticMarkBounds } from './backgroundSymbolOcclusion.js';
 import { defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem, type Viewport, createWorldMapper } from '@physforge/sim-sdk';
 import {
   checkInvariants,
@@ -722,6 +723,7 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
         ctx.lineWidth = 1.4;
         for(const {x:wx,y:wy} of b1FieldSampleWindow(state,params).points){
               const p=toScreen(wx,wy);
+              if (!backgroundSymbolVisible(magneticMarkBounds(p.sx,p.sy), viewport.backgroundSymbolOcclusions)) continue;
               ctx.beginPath();
               ctx.arc(p.sx, p.sy, 6, 0, Math.PI * 2);
               ctx.stroke();
@@ -746,6 +748,7 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
         for(const {x,y} of b1FieldSampleWindow(state,params).electricCenters){
           const base=toScreen(x,y-.35*sgn);
           const tip=toScreen(x,y+.35*sgn);
+          if (!backgroundSymbolVisible(electricMarkBounds(base.sx,base.sy,tip.sy), viewport.backgroundSymbolOcclusions)) continue;
           drawArrow(ctx, base.sx, base.sy, tip.sx, tip.sy, paper?'#92400e':'rgba(251, 191, 36, 0.78)', 'E');
         }
       }
