@@ -3206,6 +3206,7 @@ async function runWaveBCoordinateAudit(page, origin) {
     if (!bounds) throw new Error(`${testCase.name}: simulation canvas has no bounding box`);
     await page.waitForTimeout(180);
     const beforeZoom = await canvasFingerprint(page);
+    const rippleBefore=testCase.id==='wave-2d-ripple-fdtd'?await canvas.getAttribute('data-ripple-rendered'):null;
     await page.mouse.move(bounds.x + bounds.width * 0.5, bounds.y + bounds.height * 0.5);
     await page.mouse.wheel(0, -300);
     await page.waitForTimeout(120);
@@ -3233,6 +3234,12 @@ async function runWaveBCoordinateAudit(page, origin) {
     await page.waitForTimeout(200);
     const afterPan = await canvasFingerprint(page);
     if (!beforePan || !afterPan || beforePan.hash === afterPan.hash) issues.push('Canvas fingerprint did not change after +100px/+60px pan');
+    if(testCase.id==='wave-2d-ripple-fdtd'){
+      const view=JSON.parse(await canvas.getAttribute('data-ripple-view')||'null');
+      const reset=page.getByTestId('btn-reset-view');
+      if(!view||view.automatic!==false||await reset.getAttribute('data-ripple-manual-crop')!=='true'||!(await reset.innerText()).includes('完整取景'))issues.push('W02 cropped manual view lacks explicit recovery control');
+      if(!rippleBefore||await canvas.getAttribute('data-ripple-rendered')!==rippleBefore)issues.push('W02 camera gesture changed paused physical state');
+    }
     if (testCase.id in screenshots) await page.screenshot({ path: path.join(OUT_DIR, screenshots[testCase.id]) });
 
     await page.locator('[data-testid="btn-reset-view"]').click();
@@ -3246,6 +3253,11 @@ async function runWaveBCoordinateAudit(page, origin) {
     }
     const resetZoom = Number.parseFloat((await zoomBadge.innerText()).replace('%', '').trim());
     if (resetZoom !== 100) issues.push(`Reset zoom is ${resetZoom}%, expected 100%`);
+    if(testCase.id==='wave-2d-ripple-fdtd'){
+      const view=JSON.parse(await canvas.getAttribute('data-ripple-view')||'null');
+      if(!view?.automatic||await page.getByTestId('btn-reset-view').getAttribute('data-ripple-manual-crop')!=='false')issues.push('W02 reset did not restore automatic complete view');
+      if(await canvas.getAttribute('data-ripple-rendered')!==rippleBefore)issues.push('W02 view reset changed paused physical state');
+    }
     report.push({ model: testCase.id, initialZoom, zoomedValue, resetZoom, issues });
   }
   return report;

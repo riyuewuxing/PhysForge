@@ -414,6 +414,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   else if (!showThree) initialFlatViewportRef.current = undefined;
 
   const [zoomPercent, setZoomPercent] = useState<number>(100);
+  const [rippleManualCrop,setRippleManualCrop]=useState(false);
+  const rippleManualCropRef=useRef(false);
   const [fbdCount, setFbdCount] = useState<number>(0);
   const fbdCountRef = useRef<number>(0);
   const [overlayViewport, setOverlayViewport] = useState<Viewport>({
@@ -1109,7 +1111,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     const rippleAutomatic=p.meta.id==='wave-2d-ripple-fdtd'&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
-    if(rippleAutomatic&&drawState!==null){
+    if(p.meta.id==='wave-2d-ripple-fdtd'&&drawState!==null){
       const model=p as unknown as RippleStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       const fresh=rippleSafeRef.current?.key!==key;
@@ -1122,11 +1124,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         rippleSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
       }
       const safe=rippleSafeRef.current!.safe;
-      if(fresh||!model.rippleBoundsFit(v,safe)){
+      if(rippleAutomatic&&(fresh||!model.rippleBoundsFit(v,safe))){
         const next=model.fitRippleViewport(v,safe);
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
+    const rippleCrop=p.meta.id==='wave-2d-ripple-fdtd'&&drawState!==null&&userTransformedViewRef.current&&!latestRef.current.presentationMode&&
+      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!!rippleSafeRef.current&&
+      !(p as unknown as RippleStagePlugin).rippleBoundsFit(viewportRef.current,rippleSafeRef.current.safe);
+    if(rippleCrop!==rippleManualCropRef.current){rippleManualCropRef.current=rippleCrop;setRippleManualCrop(rippleCrop);}
     const transformerAutomatic=p.meta.id==='em-transformer-grid'&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(transformerAutomatic&&drawState!==null){
@@ -2592,11 +2598,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 type="button"
                 data-testid="btn-reset-view"
                 aria-label="居中复位"
-                title="居中复位视口"
+                title={rippleStage&&rippleManualCrop?'手动取景超出完整安全区，点击恢复完整图':'居中复位视口'}
+                data-ripple-manual-crop={rippleStage?String(rippleManualCrop):undefined}
+                style={rippleStage&&rippleManualCrop?{color:theme==='projector'?'#92400e':'#fbbf24'}:undefined}
                 onClick={onResetView}
                 className="pf-touch-target grid place-items-center rounded-xl border border-transparent px-2 text-slate-300 transition hover:bg-white/10 hover:text-sky-200"
               >
-                <RotateCcw className="h-4 w-4" />
+                {rippleStage&&rippleManualCrop?<span className="whitespace-nowrap text-[11px]">完整取景</span>:<RotateCcw className="h-4 w-4" />}
               </button>
               <span data-testid="viewport-zoom-badge" className="pr-1 font-mono text-[11px] text-slate-400">
                 {zoomPercent}%
