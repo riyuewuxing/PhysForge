@@ -21,13 +21,19 @@ function baseBounds(p:VerticalCircularParams,s:VerticalCircularState,local:boole
   if(s.release){minX=Math.min(minX,s.release.x);maxX=Math.max(maxX,s.release.x);minY=Math.min(minY,s.release.y);maxY=Math.max(maxY,s.release.y);}
   return {minX:minX-.85*R,maxX:maxX+.85*R,minY:minY-.85*R,maxY:maxY+.85*R};
 }
+// Prefer the full physical history while it fits at a useful teaching scale.
+function cameraBounds(p:VerticalCircularParams,s:VerticalCircularState,safe:VerticalSafeRect):Bounds{
+  const full=baseBounds(p,s,false);
+  const ppm=.88*Math.min((safe.right-safe.left)/(full.maxX-full.minX),(safe.bottom-safe.top)/(full.maxY-full.minY));
+  return ppm>=16?full:baseBounds(p,s,true);
+}
 export function verticalBoundsFit(s:VerticalCircularState,p:VerticalCircularParams,v:Viewport,safe:VerticalSafeRect){
-  const b=baseBounds(p,s,true),ppm=.24*Math.min(v.width,v.height)*v.scale,ox=.45*v.width+v.offsetX,oy=.5*v.height+v.offsetY;
+  const b=cameraBounds(p,s,safe),ppm=.24*Math.min(v.width,v.height)*v.scale,ox=.45*v.width+v.offsetX,oy=.5*v.height+v.offsetY;
   return ox+b.minX*ppm>=safe.left&&ox+b.maxX*ppm<=safe.right&&oy-b.maxY*ppm>=safe.top&&oy-b.minY*ppm<=safe.bottom;
 }
 export function fitVerticalViewport(s:VerticalCircularState,p:VerticalCircularParams,v:Viewport,safe:VerticalSafeRect):Viewport|null{
   if(safe.right-safe.left<70||safe.bottom-safe.top<70)return null;
-  const b=baseBounds(p,s,true),ppm=.88*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
+  const b=cameraBounds(p,s,safe),ppm=.88*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }

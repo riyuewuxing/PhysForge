@@ -119,6 +119,29 @@ describe('H25 M06 geometric and near-critical contracts',()=>{
     expect(s.normalForceN).toBeLessThan(-.1);expect(f).toBeDefined();
     expect(f!.force.x*s.x+f!.force.y*s.y).toBeCloseTo(-s.normalForceN*q.radius,10);
   });
+  it('retains the release and track in a useful full view before switching to long-flight follow',()=>{
+    const q={...p,vLaunch:5};
+    const v={width:1440,height:900,dpr:1,scale:1,offsetX:0,offsetY:0},safe={left:30,right:1100,top:28,bottom:690};
+    const s=stepVerticalCircular(createInitialState(q),q,2.15).nextState;
+    const fit=fitVerticalViewport(s,q,v,safe)!;
+    const ppm=.24*Math.min(v.width,v.height)*fit.scale;
+    expect(s.derailed).toBe(true);expect(Math.hypot(s.x,s.y)).toBeGreaterThan(6*q.radius);
+    expect(ppm).toBeGreaterThanOrEqual(16);
+    const ox=.45*v.width+fit.offsetX,oy=.5*v.height+fit.offsetY;
+    for(const pt of [{x:-q.radius,y:0},{x:q.radius,y:0},{x:0,y:q.radius},s.release!,...s.trail,{x:s.x,y:s.y}]){
+      expect(ox+pt.x*ppm).toBeGreaterThanOrEqual(safe.left);
+      expect(ox+pt.x*ppm).toBeLessThanOrEqual(safe.right);
+      expect(oy-pt.y*ppm).toBeGreaterThanOrEqual(safe.top);
+      expect(oy-pt.y*ppm).toBeLessThanOrEqual(safe.bottom);
+    }
+    expect(verticalBoundsFit(s,q,fit,safe)).toBe(true);
+    const late=stepVerticalCircular(s,q,6-s.t).nextState;
+    const local=fitVerticalViewport(late,q,v,safe)!;
+    const lp=.24*Math.min(v.width,v.height)*local.scale;
+    expect(lp).toBeGreaterThanOrEqual(16);
+    expect(verticalBoundsFit(late,q,local,safe)).toBe(true);
+    expect(.5*v.height+local.offsetY-late.release!.y*lp).toBeLessThan(safe.top);
+  });
   it('keeps late projectile geometry visible without moving the physical ball',()=>{
     const s=stepVerticalCircular(createInitialState({...p,vLaunch:5}),{...p,vLaunch:5},6).nextState;
     const v={width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0},safe={left:30,right:960,top:28,bottom:550};
