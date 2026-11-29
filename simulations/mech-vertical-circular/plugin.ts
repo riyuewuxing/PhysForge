@@ -1,7 +1,8 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { verticalCircularStoryDecks } from './storyDecks.js';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { verticalDiagram,verticalForceVectors,verticalInitialView,fitVerticalViewport,verticalBoundsFit,type VerticalRole } from './diagram.js';
+import { flightSegmentBox,placeFlightContext,type FlightBox } from './flightContext.js';
 import { verticalCircularPresets } from './presets.js';
 import {
   checkInvariants,
@@ -242,16 +243,43 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
       }
       ctx.restore();
     }
-    // A late free-flight camera can legitimately omit the release point.
-    // Name the lost context, without changing the physical trail or SVG export.
+    const visibleLabels=labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height);
+    resolveAndDrawLabels(ctx,visibleLabels,vp.width,vp.height);
+    // Keep the optional local-view hint out of physical strokes and ordinary labels.
     if(s.derailed&&s.release){
       const ball=m.toScreen(s.x,s.y),release=m.toScreen(s.release.x,s.release.y);
-      if(ball.x>=0&&ball.x<=vp.width&&ball.y>=30&&ball.y<=vp.height&&
+      if(ball.x>=0&&ball.x<=vp.width&&ball.y>=0&&ball.y<=vp.height&&
         (release.x<0||release.x>vp.width||release.y<0||release.y>vp.height)){
-        labels.push({id:'local-flight-context',x:ball.x,y:ball.y-27,text:'局部视野：脱轨点在画面外',color:palette.ink,font:'bold 13px sans-serif'});
+        ctx.save();
+        const obstacles:FlightBox[]=resolveLabelBoxes(visibleLabels,(text,font)=>{
+          ctx.font=font??'600 13px system-ui, sans-serif';return ctx.measureText(text).width;
+        },vp.width,vp.height).map(q=>({...q,width:q.width+8,height:q.height+8}));
+        for(const {primitive:q,layer} of d.items){
+          if(layer!=='always'&&!layers.has(layer))continue;
+          if(q.kind==='line'||q.kind==='arrow'){
+            obstacles.push(flightSegmentBox(m.toScreen(q.x1,q.y1),m.toScreen(q.x2,q.y2),q.kind==='arrow'?12:5));
+          }else if(q.kind==='trajectory'){
+            for(let i=1;i<q.points.length;i++){
+              const a=q.points[i-1]!,b=q.points[i]!;
+              obstacles.push(flightSegmentBox(m.toScreen(a.x,a.y),m.toScreen(b.x,b.y),5));
+            }
+          }else if(q.kind==='circle'||q.kind==='arc'){
+            const c=m.toScreen(q.cx,q.cy),r=Math.max(3,m.len(q.r))+6;
+            obstacles.push({...c,width:2*r,height:2*r});
+          }
+        }
+        const text='局部视野：脱轨点在画面外';
+        ctx.font='600 13px sans-serif';
+        const box=placeFlightContext(ball,Math.ceil(ctx.measureText(text).width)+16,24,vp,obstacles);
+        if(box){
+          ctx.beginPath();ctx.roundRect(box.x-box.width/2,box.y-box.height/2,box.width,box.height,5);
+          ctx.fillStyle=paper?'#f1f5f9':'#172233';ctx.fill();
+          ctx.strokeStyle=paper?'#94a3b8':'#475569';ctx.lineWidth=1;ctx.stroke();
+          ctx.fillStyle=palette.ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,box.x,box.y);
+        }
+        ctx.restore();
       }
     }
-    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height),vp.width,vp.height);
   }
 }), { storyDecks: verticalCircularStoryDecks, liveFormulas,fitVerticalViewport,verticalBoundsFit });
 
