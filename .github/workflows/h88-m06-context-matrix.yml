@@ -1,0 +1,62 @@
+name: H88 M06 flight context matrix
+on:
+  pull_request:
+    branches: ['polish/v31-h88-m06-context-fit']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.event.pull_request.head.ref == 'audit/h88-m06-context-matrix'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - role: parent
+            sha: 37cc29823153f3fd184224af95ff588ae01d412b
+          - role: candidate
+            sha: 53bc984dc5a7923f5e83fa35303c3c478c6b1b8f
+    env:
+      SOURCE_HEAD: ${{ matrix.sha }}
+      SOURCE_ROLE: ${{ matrix.role }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: audit
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+          path: source
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          package_json_file: source/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: source/pnpm-lock.yaml
+      - run: |
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_HEAD"
+          cp audit/scripts/h88_m06_context_matrix.mjs source/scripts/
+          git -C source diff --exit-code
+      - run: pnpm install --frozen-lockfile
+        working-directory: source
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: source
+      - run: pnpm build
+        working-directory: source
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - run: node scripts/h88_m06_context_matrix.mjs
+        working-directory: source
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h88-m06-context-matrix-${{ matrix.role }}
+          path: source/evidence/h88-m06-context-matrix/
+          if-no-files-found: error
+          retention-days: 7
