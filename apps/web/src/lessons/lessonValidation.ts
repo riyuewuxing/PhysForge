@@ -6,6 +6,8 @@ import type { SceneDSL } from '@physforge/sim-sdk';
 /** Validate each distinct scene/beat endpoint once in this app session. Runtime
  * playback and event reachability are separate acceptance gates. */
 const accepted = new Map<string, LessonDocumentV1>();
+const acceptedEndpoints = new Map<string, Awaited<ReturnType<typeof auditSceneHeadless>>>();
+const ENDPOINT_CACHE_LIMIT = 128;
 
 export async function validateLessonForUse(raw: unknown): Promise<LessonDocumentV1> {
   const parsed = parseLessonDocument(raw);
@@ -24,13 +26,17 @@ export async function validateLessonForUse(raw: unknown): Promise<LessonDocument
   const audited = new Map<string, Awaited<ReturnType<typeof auditSceneHeadless>>>();
   const audit = async (scene: SceneDSL) => {
     const sceneKey = JSON.stringify([scene.modelId, Object.entries(scene.params).sort(([a], [b]) => a.localeCompare(b))]);
-    let result = audited.get(sceneKey);
+    const prior = audited.get(sceneKey);
+    if (prior) return prior;
+    if (audited.size >= ENDPOINT_CACHE_LIMIT) throw new Error('课件中不同参数状态过多，请拆分课件。');
+    let result = acceptedEndpoints.get(sceneKey);
     if (!result) {
-      if (audited.size >= 128) throw new Error('课件中不同参数状态过多，请拆分课件。');
       result = await auditSceneHeadless(scene, { pluginResolver: resolve });
       if (!result.passed || !result.scene) throw new Error(`物理场景验算失败 ${scene.modelId}: ${result.errors.join('; ')}`);
-      audited.set(sceneKey, result);
+      if (acceptedEndpoints.size >= ENDPOINT_CACHE_LIMIT) acceptedEndpoints.delete(acceptedEndpoints.keys().next().value!);
+      acceptedEndpoints.set(sceneKey, result);
     }
+    audited.set(sceneKey, result);
     return result;
   };
   for (const segment of lesson.segments) {
