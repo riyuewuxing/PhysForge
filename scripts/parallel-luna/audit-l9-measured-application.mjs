@@ -73,7 +73,7 @@ try{
     let sse=0;
     for(let i=0;i<count;i++){
       const sample=record.fit.samples[i],row=data[i];
-      assert.equal(sample.record,i+2);assert.equal(sample.x,row[1]);assert.equal(sample.y,row[2]);
+      assert.equal(sample.record,i+2);assert(sample.x===row[1]&&sample.y===row[2],'numeric source row mismatch at '+(i+1)); // JSON numeric -0 and +0 are equivalent; rawCsv retains exact text.
       let prediction;
       if(kind==='linear')prediction=record.fit.params[0]*sample.x+record.fit.params[1];
       else{const [A,gamma,omega,phi,offset]=record.fit.params,u=sample.x-record.fit.xOrigin;prediction=A*Math.exp(-gamma*u)*Math.cos(omega*u+phi)+offset;}
