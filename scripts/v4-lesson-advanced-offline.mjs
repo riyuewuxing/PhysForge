@@ -338,7 +338,7 @@ try{
     assert.equal(rects.layout,'docked');
     assert(rects.stage.right<=rects.formula.left+1||rects.stage.bottom<=rects.formula.top+1,'formula occludes stage');
     assert(rects.formula.right<=rects.viewport.width+1&&rects.formula.bottom<=rects.caption.top+1,'formula outside available stage row');
-    assert(rects.stage.width>=rects.viewport.width*.60,'stage too narrow');
+    assert(rects.stage.width>=rects.viewport.width*.72,'stage occupies less than 72% of viewport width');
     if(rects.viewport.height>rects.viewport.width)assert(rects.stage.bottom<=rects.formula.top+1&&rects.stage.width>=rects.viewport.width*.95,'portrait formula did not stack');
     assert(rects.stage.bottom<=rects.caption.top+1&&rects.caption.bottom<=rects.controls.top+1&&rects.controls.bottom<=rects.viewport.height+1,'caption or controls overlap');
     return rects;
@@ -364,6 +364,12 @@ try{
   };
   const compactReplay=await verifyPaintedResize();
   await page.screenshot({path:artifacts+'/captured-3d-compact.png'});
+  const compactReadouts=await page.getByTestId('stage-formula-values').evaluate(e=>({count:e.querySelectorAll('[data-readout-id]').length,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight}));
+  assert(compactReadouts.count>1,'missing readouts');
+  const lastReadout=page.getByTestId('stage-formula-values').locator('[data-readout-id]').last();
+  await lastReadout.scrollIntoViewIfNeeded();
+  assert(await lastReadout.evaluate(e=>{const b=e.getBoundingClientRect(),p=e.closest('[data-testid=stage-formula-values]').getBoundingClientRect(),card=e.closest('[data-testid=fullscreen-formula]').getBoundingClientRect();return b.top>=Math.max(p.top,card.top)-1&&b.bottom<=Math.min(p.bottom,card.bottom)+1&&b.bottom<=innerHeight+1;}),'last readout not reachable within card');
+  await page.screenshot({path:artifacts+'/captured-3d-compact-readouts.png'});
   await page.setViewportSize({width:768,height:1024});
   const spatialPortraitDock=await assertFormulaDock();
   const portraitReplay=await verifyPaintedResize();
@@ -381,7 +387,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='studio');
   await fresh.close();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,flatCapture,spatialBefore,spatialCapture,spatialReplay,spatialDock,spatialCompactDock,spatialPortraitDock,compactReplay,portraitReplay,presenterReconnect:true,blackoutAcrossSegment:true,laser:true,blackoutKeyboard:true,angleDelta,errors,external},null,2));
+  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,flatCapture,spatialBefore,spatialCapture,spatialReplay,spatialDock,spatialCompactDock,spatialPortraitDock,compactReplay,portraitReplay,compactReadouts,presenterReconnect:true,blackoutAcrossSegment:true,laser:true,blackoutKeyboard:true,angleDelta,errors,external},null,2));
   console.log('V4_LESSON_ADVANCED_OFFLINE: PASS',gzipKB);
 }catch(e){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(e),gzipKB,errors,external},null,2));throw e;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
