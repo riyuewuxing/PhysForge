@@ -57,5 +57,5 @@ The four CSV files under `tests/parallel-luna/fixtures/` are explicitly document
 ## Freeze record
 
 L6 T1 (references reviewed and targeted validator complete): `2026-11-30T17:31:27.9760297+08:00`.
-L6 T2 (handoff/remote SHA verification): pending.
-L6 commit SHA and remote branch SHA: pending.
+L6 substantive freeze SHA: `193f9ddd7ff4d36e9c6cbfeb455b97823f533b72`.
+L6 T2 (push and remote SHA verification): `2026-11-30T17:33:12.2103172+08:00`; `git ls-remote` returned `193f9ddd7ff4d36e9c6cbfeb455b97823f533b72` for `refs/heads/local/luna-v4-parallel-20261130`. The terminal timing-record follow-up is a separate documentation-only commit.
