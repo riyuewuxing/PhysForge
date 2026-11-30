@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {compileModelIntent,exampleIntent,INTENT_TEMPLATES,intentKinds,parseStructuredIntentText,
-  type IntentKind,type IntentProposal,type IntentVerificationResult,type ModelIntent} from '@physforge/ai-copilot';
+  compareIntentReplay,exportIntentEvidence,readIntentEvidence,MAX_INTENT_EVIDENCE_BYTES,
+  type ImportedIntentEvidence,type IntentKind,type IntentProposal,type IntentVerificationResult,type ModelIntent} from '@physforge/ai-copilot';
 import type {SceneDSL} from '@physforge/sim-sdk';
 import {verifyIntentInWorker} from '../workers/aiAuditTask.js';
 
@@ -19,9 +20,11 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
   const [unresolved,setUnresolved]=useState<readonly string[]>([]);
   const [error,setError]=useState('');
   const [result,setResult]=useState<IntentVerificationResult|null>(null);
+  const [replay,setReplay]=useState<ImportedIntentEvidence|null>(null);
+  const [replayMatched,setReplayMatched]=useState(false);
   const task=useRef<AbortController|null>(null);
   const revision=useRef(0);
-  const clear=()=>{revision.current++;setConfirmed(false);setResult(null);setError('');};
+  const clear=()=>{revision.current++;setConfirmed(false);setResult(null);setError('');setReplay(null);setReplayMatched(false);};
   useEffect(()=>{
     clear();setKind('');setDraft({});setUnresolved([]);setSource('手动填写');
   },[prompt]);
@@ -38,10 +41,10 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
     setSource('内置教学示例（非题干提取）');setUnresolved([]);
   };
   const edit=(key:string,patch:Partial<Draft[string]>)=>{
-    clear();setDraft(previous=>({...previous,[key]:{...previous[key]!,...patch}}));
+    clear();setSource('已手动编辑（须重新确认）');setDraft(previous=>({...previous,[key]:{...previous[key]!,...patch}}));
   };
   const run=async<T,>(action:(signal:AbortSignal)=>Promise<T>,accept:(value:T)=>void)=>{
-    setError('');setResult(null);
+    setError('');setResult(null);setReplayMatched(false);
     const rev=++revision.current;
     let controller:AbortController|undefined;
     try{
@@ -65,6 +68,16 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
       })));
     });
   };
+  const importEvidence=(file:File)=>{
+    clear();setKind('');setDraft({});setUnresolved([]);setSource('导入历史证据（须重新确认）');
+    void run(async()=>{
+      if(file.size>MAX_INTENT_EVIDENCE_BYTES)throw Error('证据文件超过 256 KiB。');
+      return readIntentEvidence(await file.text());
+    },evidence=>{
+      setReplay(evidence);setKind(evidence.intent.kind);
+      setDraft(Object.fromEntries(Object.entries(evidence.intent.quantities).map(([key,q])=>[key,{value:String(q.value),unit:q.unit}])));
+    });
+  };
   const verify=()=>{
     setError('');setResult(null);
     try{
@@ -77,14 +90,22 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
       }));
       const intent:ModelIntent={schemaVersion:'1.0',kind,quantities,confirmed:true};
       compileModelIntent(intent);
-      void run(signal=>verifyIntentInWorker(intent,signal),setResult);
+      void run(signal=>verifyIntentInWorker(intent,signal),fresh=>{
+        if(replay){
+          const comparison=compareIntentReplay(replay,fresh);
+          if(!comparison.matched){setConfirmed(false);setError(comparison.reason);return;}
+          setReplayMatched(true);
+        }
+        setResult(fresh);
+      });
     }catch(err){setError(err instanceof Error?err.message:'条件不完整。');}
   };
   const downloadEvidence=()=>{
     if(!result||result.status!=='verified'||!result.compiled||!result.scene)return;
     // The record contains the confirmed input and actual solver evidence only.
     // Prompt text, API config and raw provider output never enter the file.
-    const content=JSON.stringify({kind:'controlled-intent-verification',schemaVersion:'1.0',record:result},null,2);
+    let content:string;
+    try{content=exportIntentEvidence(result);}catch(err){setError(err instanceof Error?err.message:'导出失败。');return;}
     const url=URL.createObjectURL(new Blob([content],{type:'application/json'}));
     const a=document.createElement('a');a.href=url;a.download='physforge-verified-intent.json';a.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -94,6 +115,16 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
     <p className="opacity-80">仅支持下列明确物理条件。AI 只能提取候选，必须由你核对；本地独立公式和实际时刻/事件校验不由 AI 决定。不能保证自由题干的完整语义。</p>
     <button type="button" data-testid="btn-extract-intent" disabled={busy||!prompt.trim()} onClick={extract}
       className="rounded-lg border px-3 py-2 disabled:opacity-40">{online?'在线提取候选条件（1 次 API 请求）':'离线提取明确格式条件'}</button>
+    <label className="flex flex-col gap-1">导入历史验证证据 JSON（仅恢复待确认条件）
+      <input data-testid="intent-evidence-import" type="file" accept=".json,application/json" disabled={busy}
+        onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)importEvidence(file);}}
+        className="max-w-full min-w-0 rounded border p-1"/>
+    </label>
+    {replay&&<div data-testid="intent-replay-state" className="rounded border p-2 space-y-1">
+      <div>{replayMatched?'历史证据重放一致（不证明文件来源）':'历史记录未被信任：须确认条件并重新运行独立验证。'}</div>
+      <button type="button" data-testid="btn-discard-intent-replay" disabled={busy} onClick={()=>{clear();setSource('历史条件转为手动草稿（须重新确认）');}}
+        className="rounded border px-2 py-1">放弃历史比对，保留条件</button>
+    </div>}
     <details className="opacity-80"><summary className="cursor-pointer">离线逐行格式示例</summary><pre className="whitespace-pre-wrap">{'kind=horizontal-conveyor\nmassBlock=2 kg\nmuBlockCarrier=0.25 1\nbeltVelocity=4 m/s\nblockInitialV=0 m/s\ntime=250 ms'}</pre></details>
     <label className="flex flex-col gap-1">验证模板
       <select data-testid="intent-kind" value={kind} disabled={busy} onChange={e=>setTemplate(e.target.value as IntentKind|'')}
@@ -102,7 +133,7 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
         {intentKinds.map(k=><option key={k} value={k}>{INTENT_TEMPLATES[k].title}</option>)}
       </select>
     </label>
-    {template&&<><div className="flex justify-between items-center gap-2"><span data-testid="intent-source">{source}</span>
+    {template&&<><div className="flex justify-between items-center gap-2"><span data-testid="intent-source">{source} · {confirmed?'用户已确认条件':'待用户确认'}</span>
       <button type="button" data-testid="btn-intent-example" disabled={busy} onClick={loadExample} className="rounded border px-2 py-1">载入示例</button></div>
       <div className="rounded border p-2 space-y-1" data-testid="intent-assumptions">{template.assumptions.map(t=><div key={t}>{t}</div>)}</div>
       <div className="grid gap-2">{template.fields.map(f=><label key={f.key} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_70px] items-center gap-2">
@@ -114,7 +145,7 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
       </label>)}</div>
       {unresolved.length>0&&<div data-testid="intent-unresolved" className="rounded border p-2 text-amber-400">提取时发现的问题（须核对和解决）：{unresolved.map((x,i)=><div key={i}>{x}</div>)}</div>}
       <label className="flex items-start gap-2"><input data-testid="intent-confirmed" type="checkbox" checked={confirmed} disabled={busy}
-        onChange={e=>{setConfirmed(e.target.checked);setResult(null);setError('');}}/>
+        onChange={e=>{setConfirmed(e.target.checked);setResult(null);setError('');setReplayMatched(false);}}/>
         <span>我已核对全部数值、原始单位和模型假设，已解决缺项或矛盾。不是由 AI 代为确认。</span></label>
       <button type="button" data-testid="btn-verify-intent" disabled={busy||!confirmed} onClick={verify} className="rounded-lg px-3 py-2 bg-sky-500 text-slate-950 font-semibold disabled:opacity-40">独立物理验证</button>
     </>}

@@ -126,6 +126,34 @@ try{
   assert(Math.abs(evidence.record.actualTimeSeconds-.5)<1e-9);
   assert(Math.abs(evidence.record.checks.find(c=>c.observable==='capVoltage').actual-12*(1-Math.exp(-1)))<1e-8);
   await writeFile(out+'/verified-intent.json',text);
+  // Import must never certify the file itself; require confirmation and a fresh Worker.
+  const importer=page.getByTestId('intent-evidence-import');
+  const importText=content=>importer.setInputFiles({name:'evidence.json',mimeType:'application/json',buffer:Buffer.from(content)});
+  await importText(text);
+  await page.getByTestId('intent-replay-state').waitFor();
+  assert.equal(await confirm.isChecked(),false);
+  assert(await verify.isDisabled());
+  assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);
+  assert.equal(await page.getByTestId('intent-unit-capacitance').inputValue(),'mF');
+  await confirm.check();await verify.click();await valid();
+  await page.getByTestId('intent-replay-state').filter({hasText:'重放一致'}).waitFor();
+  assert.equal(calls.length,1);
+  await page.getByTestId('intent-replay-state').scrollIntoViewIfNeeded();
+  await page.screenshot({path:out+'/evidence-replayed.png'});
+  const changed=JSON.parse(text);changed.record.checks[0].actual=999;
+  await importText(JSON.stringify(changed));await page.getByTestId('intent-replay-state').filter({hasText:'未被信任'}).waitFor();
+  await confirm.check();await verify.click();
+  await page.getByTestId('intent-error').filter({hasText:'不一致'}).waitFor();
+  assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);
+  assert.equal(await confirm.isChecked(),false);
+  const stale=JSON.parse(text);stale.record.modelVersion='different-version';
+  await importText(JSON.stringify(stale));await page.getByTestId('intent-replay-state').waitFor();
+  await confirm.check();await verify.click();
+  await page.getByTestId('intent-error').filter({hasText:'版本已变化'}).waitFor();
+  await page.getByTestId('btn-discard-intent-replay').click();
+  assert(await verify.isDisabled());
+  await confirm.check();await verify.click();await valid();
+  assert.equal(calls.length,1);
   proposal={...proposal,confirmed:true};
   await page.getByTestId('btn-extract-intent').click();
   await page.getByTestId('intent-error').filter({hasText:'受控条件格式'}).waitFor();
@@ -133,7 +161,7 @@ try{
   assert.equal(calls.length,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,onlineProposalCalls:2,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,onlineProposalCalls:2,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
