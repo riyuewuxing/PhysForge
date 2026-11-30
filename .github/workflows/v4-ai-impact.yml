@@ -15,6 +15,7 @@ on:
       - 'apps/web/src/components/ControlledIntentPanel.tsx'
       - 'apps/web/src/workers/aiAudit*'
       - 'scripts/v4-controlled-ai-browser.mjs'
+      - 'scripts/run-intent-benchmark.*'
       - '.github/workflows/v4-ai-impact.yml'
 permissions:
   contents: read
@@ -37,7 +38,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/ai-copilot typecheck
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts
+      - run: pnpm exec tsc -p scripts/tsconfig.json --noEmit
+      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts scripts/run-intent-benchmark.test.ts
   ai-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12
