@@ -1154,8 +1154,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             magneticScenePoints=[...magneticBodyPoints];
             for(const line of getMagneticDisplayFieldLines(p))for(const q of line)magneticScenePoints.push(mapMagneticPoint(q));
           }
-          const compactPresentation=b1Policy.presentation&&((rw<600&&rh>rw)||rh<440);
-          const mode:E10FrameMode=solenoid?(e10ModeRequest.current.mode??(compactPresentation?'body':'domain')):'domain';
+          const compactStage=(rw<600&&rh>rw)||rh<440;
+          const compactPresentation=b1Policy.presentation&&compactStage;
+          const mode:E10FrameMode=solenoid?(e10ModeRequest.current.mode??(compactStage?'body':'domain')):'domain';
           if(solenoid&&mode!==lastE10EffectiveMode){lastE10EffectiveMode=mode;setE10Mode(mode);}
           const fitPoints=e10FrameSamples(mode,magneticBodyPoints,magneticScenePoints);
           const key=JSON.stringify([geometryKey,rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,mode,solenoid?magneticLayoutKey:null]);
@@ -1177,9 +1178,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 // Docked formula/controls are outside this stage. Do not reserve
                 // their old overlay footprint again; keep the axis widget clear.
                 const dockedPortrait=compactPresentation&&rh>rw&&!panel&&!dock;
-                const bottom=dock?Math.min(rh-24,dock.top-12):dockedPortrait?rh-80:conservative.bottom;
+                const bottom=dock?Math.min(rh-24,dock.top-12):dockedPortrait||!b1Policy.presentation?rh-80:conservative.bottom;
                 const top=b1Policy.presentation?54:38;
-                const right=b1Policy.presentation?rw-24:panel?panel.left-12:conservative.right;
+                const right=b1Policy.presentation||!panel?rw-24:panel.left-12;
                 const broad={left:30,right,top,bottom};
                 const belowLegend={...broad,top:Math.max(top,(legend?.bottom??top)+12)};
                 const middle={...belowLegend,right:(right+conservative.right)/2};

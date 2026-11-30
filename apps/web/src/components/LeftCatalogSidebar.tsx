@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Activity, BookOpen, Bot, Layers, Maximize2, Menu, Search, Settings, SunMoon, X } from 'lucide-react';
+import { Activity, BookOpen, Bot, Layers, Maximize2, Menu, Search, Settings, SlidersHorizontal, SunMoon, X } from 'lucide-react';
 import { simulationCatalog, type SimulationCatalogEntry } from '@physforge/simulations/catalog';
 import type { CurriculumTag, DifficultyLevel } from '@physforge/sim-sdk';
 import type { ClassroomTheme } from '../store/useClassroomStore.js';
@@ -9,6 +9,8 @@ interface LeftCatalogSidebarProps {
   isOpen: boolean;
   theme: ClassroomTheme;
   bigScreenMode: boolean;
+  rightSidebarOpen: boolean;
+  onToggleRightSidebar: () => void;
   onSelectPlugin: (id: string) => void;
   onOpen: () => void;
   onClose: () => void;
@@ -48,6 +50,8 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
   isOpen,
   theme,
   bigScreenMode,
+  rightSidebarOpen,
+  onToggleRightSidebar,
   onSelectPlugin,
   onOpen,
   onClose,
@@ -108,18 +112,19 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
         className="relative z-30 flex h-full w-12 shrink-0 flex-col items-center justify-between border-r py-2"
         style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-rail-bg)' }}
       >
-        <div className="flex flex-col items-center">
+        <div className="flex min-h-0 flex-col items-center overflow-y-auto [scrollbar-width:none]">
           <button
             type="button"
             data-testid="rail-btn-catalog"
             aria-label={isOpen ? '收起物理模型目录' : '展开物理模型目录'}
             title="物理模型目录"
             onClick={isOpen ? onClose : onOpen}
-            className={`grid h-10 w-12 place-items-center transition cursor-pointer ${isOpen ? 'text-sky-400' : 'text-slate-300 hover:text-white'}`}
+            className={`grid h-10 w-12 shrink-0 place-items-center transition cursor-pointer ${isOpen ? 'text-sky-400' : 'text-slate-300 hover:text-white'}`}
           >
             <Menu className="h-4 w-4" />
           </button>
-          <div className="mt-4 flex flex-col items-center gap-1.5">
+          <button type="button" data-testid="rail-btn-parameters" aria-label={rightSidebarOpen?'收起参数栏':'展开参数栏'} aria-expanded={rightSidebarOpen} aria-controls="workbench-parameter-panel" title={rightSidebarOpen?'收起参数栏':'展开参数栏'} onClick={onToggleRightSidebar} className={`grid h-10 w-12 shrink-0 place-items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400 ${rightSidebarOpen?'text-sky-400':'text-slate-300 hover:text-white'}`}><SlidersHorizontal className="h-4 w-4"/></button>
+          <div className="mt-2 flex shrink-0 flex-col items-center gap-1.5">
             {railButton('rail-btn-stages', '仿真舞台', <Layers className="h-4 w-4" />, isOpen ? onClose : onOpen, true)}
             {railButton('btn-command-palette', '全局检索 Ctrl+K', <Search className="h-4 w-4" />, onOpenCommandPalette)}
             {railButton('btn-teaching-pack', '教研导学案', <BookOpen className="h-4 w-4" />, onOpenTeachingPack)}
@@ -128,7 +133,7 @@ export const LeftCatalogSidebar: React.FC<LeftCatalogSidebarProps> = ({
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative shrink-0">
           {railButton('btn-rail-settings', '显示与主题设置', <Settings className="h-4 w-4" />, () => setSettingsOpen((open) => !open), settingsOpen)}
           {settingsOpen && (
             <div className="pf-floating-glass absolute bottom-1 left-14 z-50 w-48 space-y-1.5 rounded-xl border border-white/10 p-2 shadow-2xl">

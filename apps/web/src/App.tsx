@@ -94,6 +94,12 @@ const ClassroomApp: React.FC = () => {
   const [aiEvidenceText,setAiEvidenceText]=useState<string|null>(null);
   const [aiEvidenceRevision,setAiEvidenceRevision]=useState(0);
   const [toolsOpen, setToolsOpen] = useState(false);
+  // A compact workbench opens on the experiment, not on a covering inspector.
+  // This is an initial layout choice only; subsequent rotation and model changes
+  // must not override the teacher's explicit panel preference.
+  useEffect(()=>{
+    if(window.matchMedia('(max-width: 600px), (max-height: 440px)').matches) useClassroomStore.getState().setRightSidebarOpen(false);
+  },[]);
   const [portraitViewport,setPortraitViewport]=useState(()=>window.matchMedia('(orientation: portrait)').matches);
   useEffect(()=>{
     const query=window.matchMedia('(orientation: portrait)');
@@ -741,16 +747,17 @@ const ClassroomApp: React.FC = () => {
             <span>教研导学案</span>
           </button>
 
-          {!store.rightSidebarOpen && (
-            <button
-              type="button"
-              onClick={() => store.setRightSidebarOpen(true)}
-              className="pf-touch-target px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
-              style={{ borderColor: 'var(--pf-border)' }}
-            >
-              参数栏
-            </button>
-          )}
+          <button
+            type="button"
+            data-testid="btn-tools-parameter-panel"
+            aria-expanded={store.rightSidebarOpen}
+            aria-controls="workbench-parameter-panel"
+            onClick={() => {store.setRightSidebarOpen(!store.rightSidebarOpen);setToolsOpen(false);}}
+            className="pf-touch-target px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
+            style={{ borderColor: 'var(--pf-border)' }}
+          >
+            {store.rightSidebarOpen?'收起参数栏':'展开参数栏'}
+          </button>
             </div>
           </div>
         )}
@@ -764,6 +771,8 @@ const ClassroomApp: React.FC = () => {
             isOpen={store.leftSidebarOpen}
             theme={store.theme}
             bigScreenMode={store.bigScreenMode}
+            rightSidebarOpen={store.rightSidebarOpen}
+            onToggleRightSidebar={()=>store.setRightSidebarOpen(!store.rightSidebarOpen)}
             onSelectPlugin={store.selectPlugin}
             onOpen={() => store.setLeftSidebarOpen(true)}
             onClose={() => store.setLeftSidebarOpen(false)}

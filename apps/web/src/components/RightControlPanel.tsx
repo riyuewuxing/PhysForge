@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { X } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import type { TelemetrySummary } from '../store/useClassroomStore.js';
@@ -35,7 +36,8 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   telemetry,
   onApplyPreset,
   onUpdateParam,
-  onToggleLayer
+  onToggleLayer,
+  onClose
 }) => {
   const [showLiveSubstituted, setShowLiveSubstituted] = useState(false);
   const x01 = plugin.meta.id==='exp-mechanics-error-lab';
@@ -195,10 +197,16 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
 
   return (
     <aside
+      id="workbench-parameter-panel"
       data-testid="right-control-panel"
+      aria-label="实验参数栏"
       className="pf-floating-glass absolute right-3 top-[22px] z-20 flex max-h-[calc(100%-34px)] w-[272px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-white/10 text-slate-100 shadow-2xl"
       style={{ borderColor: 'var(--pf-border)' }}
     >
+      <div className="flex shrink-0 items-center justify-between gap-2 border-b px-3" style={{borderColor:'var(--pf-border)',color:'var(--pf-text)'}}>
+        <span className="text-xs font-semibold">实验参数</span>
+        <button type="button" data-testid="btn-close-parameter-panel" aria-label="收起参数栏" title="收起参数栏，查看完整舞台" onClick={onClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"><X className="h-4 w-4"/></button>
+      </div>
       <div data-testid={keyReadouts.length ? "right-control-scroll" : undefined} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5">
         <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-slate-950/45 px-2.5 py-1.5">
           <label htmlFor="preset-select" className="shrink-0 text-[11px] font-medium text-slate-400">预设</label>
