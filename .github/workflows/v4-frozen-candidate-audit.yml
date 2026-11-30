@@ -1,11 +1,11 @@
-name: V4 frozen oracle gate (schema-correct independent scopes)
+name: V4 frozen candidate four golden scenarios
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
 permissions:
   contents: read
 jobs:
-  frozen-oracles:
+  gold-p0:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -13,7 +13,6 @@ jobs:
         with:
           ref: b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1
           persist-credentials: false
-          fetch-depth: 0
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -21,43 +20,22 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - name: Verify exact candidate identity
+      - name: Exact frozen source
         run: |
           test "$(git rev-parse HEAD)" = "b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1"
           test "$(git rev-parse HEAD^{tree})" = "fce39dfbf771e11bb990c790d8c22708a791166a"
           test -z "$(git status --porcelain)"
-          mkdir -p artifacts/final-gate
-          git rev-parse HEAD HEAD^{tree} > artifacts/final-gate/source.txt
+          mkdir -p artifacts/ui-audit
+          git rev-parse HEAD HEAD^{tree} > artifacts/ui-audit/source.txt
       - run: pnpm install --frozen-lockfile
-      - name: Frozen data integrity and independent application runner
-        run: |
-          test "$(git rev-parse HEAD:content/benchmarks/l3-physics-intent-v1.json)" = "5c6f5e89c1b5ce4aa49766e04cbb51fbff804d02"
-          node scripts/parallel-luna/validate-l3-benchmarks.mjs
-          node scripts/parallel-luna/verify-l3-reference-values.mjs
-          node scripts/parallel-luna/verify-l6-references.mjs
-          node scripts/parallel-luna/verify-l9-dataset.mjs artifacts/final-gate/l9-data.json
-          echo "902fc6f177b97391c0752032b22e2b619189c3c5d6afab613cf25303861b212c  content/benchmarks/l3-physics-intent-v1.json" | sha256sum -c -
-          pnpm exec vitest run scripts/l3-m11-b2-physics.test.ts scripts/l3-optics-experiments-physics.test.ts scripts/l3-intent-boundaries.test.ts --reporter=json --outputFile=artifacts/final-gate/l3-script-tests.json
-          node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import {readFileSync,writeFileSync} from 'node:fs';
-          import {basename} from 'node:path';
-          const r=JSON.parse(readFileSync('artifacts/final-gate/l3-script-tests.json','utf8'));
-          const expected={'l3-m11-b2-physics.test.ts':10,'l3-optics-experiments-physics.test.ts':17,'l3-intent-boundaries.test.ts':16};
-          for(const [name,min] of Object.entries(expected)){
-            const t=r.testResults.find(x=>basename(x.name)===name);
-            assert(t&&t.status==='passed'&&t.assertionResults.length>=min&&t.assertionResults.every(a=>a.status==='passed'),name+' not actually discovered/passed');
-          }
-          writeFileSync('artifacts/final-gate/l3-scope.json',JSON.stringify({sourceHead:'b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1',sourcePackSha256:'902fc6f177b97391c0752032b22e2b619189c3c5d6afab613cf25303861b212c',referencePreflight:'PASS',structuredPhysicsAndBoundaries:'PASS',scriptAssertions:r.numPassedTests,realProviderPromptExtraction:'NOT_RUN',formalAdmission:false},null,2));
-          NODE
-          node scripts/run-intent-benchmark.mjs content/benchmarks/l6-c3-independent-v1.json 8c70c16bd531cd64ff8b4d787723f7bd6ee3b8f0d303ca25f3fc370d8b11ae31 artifacts/final-gate/l6-core.json
-          node scripts/run-intent-benchmark.mjs content/benchmarks/l6-cloud-template-extension-v1.json d45e40ca3e672749a74313615d0af9c8021a70b4fcd6d82f38cc4278cd715ede artifacts/final-gate/l6-extension.json
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - name: Existing gold scenario and F04/S01 browser gate
+        run: PHYSFORGE_VISUAL_FOCUS=P0 PHYSFORGE_VISUAL_PHASE=online timeout 300s node scripts/visual-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-frozen-oracles
-          path: |
-            artifacts/final-gate/
+          name: v4-frozen-golden
+          path: artifacts/ui-audit/
           if-no-files-found: error
           retention-days: 14
-
