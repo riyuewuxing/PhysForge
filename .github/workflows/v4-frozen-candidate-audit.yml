@@ -1,18 +1,19 @@
-name: V4 integrated L9 measured application
+name: V4 current model inventory and viewport acceptance
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
 permissions:
   contents: read
 jobs:
-  measured-application:
+  inventory-and-viewport:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           ref: 326f7d6af3afe8940e2b4f0d897275a16552aa89
           persist-credentials: false
+          fetch-depth: 0
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -24,14 +25,85 @@ jobs:
           test "$(git rev-parse HEAD)" = "326f7d6af3afe8940e2b4f0d897275a16552aa89"
           test "$(git rev-parse HEAD^{tree})" = "6d669036b58c3856cbf70714104e94cf4c2bdae8"
           test -z "$(git status --porcelain)"
+      - name: Exact Git blob inventory for all canonical models
+        run: |
+          mkdir -p artifacts/v4-l7-preflight
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          const candidate='326f7d6af3afe8940e2b4f0d897275a16552aa89';
+          const git=(args)=>execFileSync('git',args,{maxBuffer:32*1024*1024});
+          const file=path=>{const bytes=git(['show',candidate+':'+path]);return {path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),gitBlob:git(['rev-parse',candidate+':'+path]).toString().trim()};};
+          const catalog=git(['show',candidate+':simulations/catalog.ts']).toString();
+          const ids=[...catalog.matchAll(/meta:\s*\{\s*id:\s*'([^']+)'/g)].map(m=>m[1]);
+          const loaders=new Map([...catalog.matchAll(/'([^']+)':\s*async\s*\(\)\s*=>\s*erasePluginType\(\(await import\('\.\/([^']+)'\)\)/g)].map(m=>[m[1],'simulations/'+m[2].replace(/\.js$/,'.ts')]));
+          assert.equal(ids.length,43);assert.equal(new Set(ids).size,43);assert.equal(loaders.size,43);
+          const models=ids.map(id=>{const plugin=loaders.get(id);assert(plugin,id);return {canonicalId:id,pluginInventory:file(plugin)};});
+          const e02=models.find(m=>m.canonicalId==='em-capacitor-millikan').pluginInventory;
+          assert.equal(e02.gitBlob,'3b184d4c08d65508b1dc1b43ff656b2c8ea95179');assert.equal(e02.bytes,17448);assert.equal(e02.sha256,'6df7031b77f86141d3c3e53b16e7e58ea3112ccce882a53618acebaa6efe56a6');
+          const changes=git(['diff','--name-only','d9c28e102c9cf05ff1f6aaadb2f63697a5f5da8c',candidate]).toString().trim().split(/\r?\n/).filter(Boolean);
+          assert(changes.every(p=>p.startsWith('content/benchmarks/l9-real-pendulum-v1/')||p.startsWith('docs/parallel-luna/')||p.startsWith('scripts/parallel-luna/')),'unexpected production change');
+          fs.writeFileSync('artifacts/v4-l7-preflight/model-source-inventory.json',JSON.stringify({sourceHead:candidate,tree:git(['rev-parse','HEAD^{tree}']).toString().trim(),catalog:file('simulations/catalog.ts'),models,e02ErratumRechecked:true,changesFromRepairedRuntime:changes,scope:'Git blob identities only, not evidence of physical or visual acceptance.'},null,2));
+          NODE
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - run: node scripts/parallel-luna/audit-l9-measured-application.mjs
+      - name: Tablet and narrow viewport real-browser interactions
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {chromium} from 'playwright';
+          import {spawn} from 'node:child_process';
+          import {setTimeout as delay} from 'node:timers/promises';
+          import assert from 'node:assert/strict';
+          const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/v4-l7-preflight';
+          const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
+          let browser;
+          const report={sourceHead:'326f7d6af3afe8940e2b4f0d897275a16552aa89',environment:'Chromium viewport emulation, NOT real iPad or GPU acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
+          try{
+            let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
+            browser=await chromium.launch();report.browser=browser.version();
+            for(const viewport of [{width:768,height:1024},{width:390,height:844}]){
+              const context=await browser.newContext({viewport,deviceScaleFactor:1,serviceWorkers:'block'});
+              try{
+                await context.route('**/*',r=>{const u=r.request().url();if(/^https?:/.test(u)&&!u.startsWith('http://127.0.0.1:4173/')){report.external.push(u);return r.abort();}return r.continue();});
+                const page=await context.newPage();
+                page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.badResponses.push(r.status()+' '+r.url());});
+                for(const [model,preset] of [['exp-mechanics-error-lab','af-under-compensated-f-intercept'],['em-3d-magnetic-fields','finite-solenoid-3d']]){
+                  const record={viewport,model,checks:{},geometry:null};report.cases.push(record);
+                  const u=new URL(root);u.searchParams.set('model',model);u.searchParams.set('preset',preset);
+                  await page.goto(u.toString());await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
+                  const stage=page.getByTestId(model==='em-3d-magnetic-fields'?'three-stage-container':'simulation-canvas');
+                  await stage.waitFor({state:'visible',timeout:20000});
+                  const key=viewport.width+'-'+model;
+                  const geometry=()=>page.evaluate(()=>{
+                    const ids=['topbar','btn-play-pause','btn-step','btn-reset','btn-tools-menu','btn-export-studio','btn-fullscreen-speech','right-control-panel','fullscreen-controls','fullscreen-formula','btn-exit-fullscreen-speech'];
+                    return Object.fromEntries(ids.map(id=>{
+                      const el=[...document.querySelectorAll('[data-testid="'+id+'"]')].find(n=>n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0);if(!el)return [id,null];
+                      const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,hit=document.elementFromPoint(x,y);
+                      return [id,{rect:r.toJSON(),inViewport:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,centerHit:hit===el||el.contains(hit),hitTestId:hit?.closest('[data-testid]')?.dataset.testid??null}];
+                    }));
+                  });
+                  record.geometry=await geometry();await page.screenshot({path:out+'/'+key+'-initial.png'});
+                  const attempt=async(name,fn)=>{try{await fn();record.checks[name]='PASS';}catch(e){record.checks[name]=String(e).slice(0,650);}};
+                  await attempt('step',async()=>{const step=page.locator('[data-testid="topbar"] [data-testid="btn-step"]');await step.click({timeout:2500});});
+                  await attempt('play-pause',async()=>{const play=page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');await play.click({timeout:2500});assert.equal(await play.getAttribute('aria-label'),'暂停');await play.click({timeout:2500});assert.equal(await play.getAttribute('aria-label'),'运行');});
+                  await attempt('tools',async()=>{const tools=page.getByTestId('btn-tools-menu');await tools.click({timeout:2500});assert.equal(await tools.getAttribute('aria-expanded'),'true');await tools.click({timeout:2500});});
+                  await attempt('presentation',async()=>{await page.getByTestId('btn-fullscreen-speech').click({timeout:2500});await page.getByTestId('fullscreen-formula').waitFor({state:'visible',timeout:7000});record.fullscreenGeometry=await geometry();await page.screenshot({path:out+'/'+key+'-fullscreen.png'});await page.getByTestId('btn-exit-fullscreen-speech').click({timeout:2500});});
+                }
+              }finally{await context.close();}
+            }
+            report.pass=report.cases.every(c=>Object.values(c.checks).every(s=>s==='PASS'))&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
+            console.log('VIEWPORT_ACCEPTANCE',JSON.stringify(report));
+            assert(report.pass,'Viewport acceptance has measured failures; inspect result.json');
+          }finally{fs.writeFileSync(out+'/viewport-result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-l9-measured-application
-          path: artifacts/l9-measured-browser/
+          name: v4-l7-inventory-and-viewport
+          path: artifacts/v4-l7-preflight/
           if-no-files-found: error
           retention-days: 14
