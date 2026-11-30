@@ -191,8 +191,8 @@ const ClassroomApp: React.FC = () => {
   };
   const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
   // Keep the formula card outside graph-rich 2D stages; an overlay hides actual plotted data.
-  const densePresentationLayout = ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
-  const reservePresentationTitle = ['em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const densePresentationLayout = ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const reservePresentationTitle = ['em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
   const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
   const portraitDockedControls=portraitViewport&&dockPresentationFormula;

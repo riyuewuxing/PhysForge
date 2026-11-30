@@ -3,7 +3,7 @@ import {H_OVER_E,computePhotocurrentMa,solvePhotoelectric,type ComptonSolution,t
 
 type Tone='ink'|'grid'|'beam'|'cathode'|'anode'|'electron'|'current'|'reference'|'active'|'incident'|'scattered'|'recoil'|'alert';
 export interface QuantumMark {primitive:DiagramPrimitive;tone:Tone;layer:'apparatus'|'characteristic'}
-export const QUANTUM_BOUNDS={minX:-2.42,minY:-1.82,maxX:2.42,maxY:1.66};
+export { QUANTUM_BOUNDS } from './sceneBounds.js';
 export const IV_PLOT={x:.18,y:.26,width:2.06,height:.98,uMin:-7,uMax:6,iMax:7.5};
 export const EK_PLOT={x:.18,y:-1.36,width:2.06,height:.91,fMax:16,kMax:6};
 export const graphX=(u:number)=>IV_PLOT.x+(u-IV_PLOT.uMin)/(IV_PLOT.uMax-IV_PLOT.uMin)*IV_PLOT.width;

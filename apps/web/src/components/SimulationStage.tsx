@@ -91,6 +91,7 @@ import {
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
+import { fitPresentationDiagram, presentationDiagramBounds } from '../stage/presentationCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView, storyCameraDuration,
@@ -494,7 +495,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const b1FitKey=(vp:Viewport)=>{const cur=latestRef.current;return JSON.stringify([cur.resetNonce,vp.width,vp.height,cur.presentationMode,cur.oscilloscopeCollapsed,cur.params.mode,cur.params.fieldScale,cur.params.coilHalfSpanM,cur.params.majorRadiusM,cur.params.mirrorLengthM,cur.params.safetyFactorQ]);};
   const applyDefaultCameraView = (width: number, height: number) => {
     const v2 = latestRef.current.plugin as SimulationPluginV2<ParamRecord, unknown>;
-    const initialCamera = resolveInitialCameraTransform(v2, latestRef.current.params, width, height);
+    const cur = latestRef.current;
+    const naturalCamera = resolveInitialCameraTransform(v2, cur.params, width, height);
+    const fit = cur.presentationMode && !showThreeRef.current && !requestedStoryDeckRef.current && cur.activeFrameId === 'ground' && cur.scrubTime === null
+      ? fitPresentationDiagram(v2.meta.id, cur.params, { ...viewportRef.current, width, height, ...naturalCamera }) : null;
+    const initialCamera = fit ? { scale: fit.camera.scale, offsetX: fit.camera.offsetX, offsetY: fit.camera.offsetY } : naturalCamera;
     baseScaleRef.current = Math.max(1e-6, initialCamera.scale);
     userTransformedViewRef.current = false;
     workbenchFitKeyRef.current='';workbenchLaneRef.current=null;
@@ -1415,11 +1420,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fresh=orbitCompareSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const panelNode=document.querySelector<HTMLElement>(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const panel=panelNode?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-72:v.width-356):v.width-72;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-48:v.height-210):v.height-80;
-        orbitCompareSafeRef.current={key,safe:{left:72,right,top:104,bottom}};
+        const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
+        const right=docked?v.width-48:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-72:v.width-356):v.width-72;
+        const bottom=docked?v.height-36:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-48:v.height-210):v.height-80;
+        orbitCompareSafeRef.current={key,safe:{left:docked?48:72,right,top:104,bottom}};
       }
       const safe=orbitCompareSafeRef.current!.safe;
       const points=[{x:s.pos.x-origin.x,y:s.pos.y-origin.y},{x:s.planetPos.x-origin.x,y:s.planetPos.y-origin.y},
@@ -1457,6 +1464,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
 
     const { effectiveVp: vp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);
+    const presentationBounds=latestRef.current.presentationMode?presentationDiagramBounds(p.meta.id,pm):null;
+    if(presentationBounds){
+      const a=worldToScreen(presentationBounds.minX,presentationBounds.maxY,vp),b=worldToScreen(presentationBounds.maxX,presentationBounds.minY,vp);
+      canvas.dataset.presentationFit=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,left:a.x,top:a.y,right:b.x,bottom:b.y,manual:userTransformedViewRef.current});
+    }else delete canvas.dataset.presentationFit;
     if(atomicStage){
       const atomicPlugin=p as SimulationPluginV2<ParamRecord,unknown>;
       const handles=drawState===null?[]:atomicPlugin.getControlHandles?.(drawState,pm)??[];

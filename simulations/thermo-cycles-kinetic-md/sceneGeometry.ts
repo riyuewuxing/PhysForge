@@ -10,7 +10,7 @@ const niceMax=(v:number)=>{
   const s=10**Math.floor(Math.log10(v)),r=v/s;
   return s*(r<=1?1:r<=2?2:r<=5?5:10);
 };
-export const THERMAL_BOUNDS={minX:-2.42,minY:-1.42,maxX:2.42,maxY:1.52};
+export { THERMAL_BOUNDS } from './sceneBounds.js';
 export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
   const marks:ThermalMark[]=[];
   const push=(primitive:DiagramPrimitive,tone:Tone='ink')=>marks.push({primitive,tone});
