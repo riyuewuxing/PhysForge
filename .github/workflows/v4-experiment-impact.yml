@@ -9,6 +9,8 @@ on:
       - 'apps/web/src/components/CommandPalette.tsx'
       - 'apps/web/src/App.tsx'
       - 'apps/web/src/components/AnalysisLabDrawer.tsx'
+      - 'apps/web/src/components/FitResidualPanel.tsx'
+      - 'apps/web/src/components/SimulationStage.tsx'
       - 'apps/web/src/workers/sweep*'
       - 'scripts/v4-experiment-browser.mjs'
       - '.github/workflows/v4-experiment-impact.yml'
@@ -34,7 +36,7 @@ jobs:
       - run: pnpm --filter @physforge/analysis-lab typecheck
       - run: pnpm --filter @physforge/workspace-vault typecheck
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run packages/analysis-lab/src/analysis-lab.test.ts apps/web/src/workers/sweepTask.test.ts packages/workspace-vault/src/experimentDocument.test.ts
+      - run: pnpm exec vitest run packages/analysis-lab/src/analysis-lab.test.ts packages/analysis-lab/src/experimentReport.test.ts apps/web/src/workers/sweepTask.test.ts packages/workspace-vault/src/experimentDocument.test.ts
   experiment-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12

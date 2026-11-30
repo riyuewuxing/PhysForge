@@ -6,7 +6,7 @@
 export const EXPERIMENT_EVIDENCE_MAX_BYTES = 2 * 1024 * 1024;
 export const CSV_EXPERIMENT_MODEL_ID = 'experiment:csv';
 
-export type ExperimentEvidenceKind = 'csv-fit' | 'parameter-sweep';
+export type ExperimentEvidenceKind = 'csv-fit' | 'parameter-sweep' | 'fft-spectrum';
 export interface ExperimentDocumentV1 {
   readonly schemaVersion: '1.0';
   readonly id: string;
@@ -40,7 +40,7 @@ export function parseExperimentDocument(raw:unknown):ExperimentDocumentV1 {
   if(!plain(raw)||Object.keys(raw).length!==fields.length||!fields.every(key=>Object.hasOwn(raw,key))||
     raw.schemaVersion!=='1.0'||!validId(raw.id)||!validText(raw.title,160)||!validText(raw.createdAt,40)||
     !Number.isFinite(Date.parse(raw.createdAt))||new Date(raw.createdAt).toISOString()!==raw.createdAt||
-    (raw.evidenceKind!=='csv-fit'&&raw.evidenceKind!=='parameter-sweep')||!validText(raw.modelId,128)||
+    (raw.evidenceKind!=='csv-fit'&&raw.evidenceKind!=='parameter-sweep'&&raw.evidenceKind!=='fft-spectrum')||!validText(raw.modelId,128)||
     (raw.evidenceKind==='csv-fit'?raw.modelId!==CSV_EXPERIMENT_MODEL_ID:!validId(raw.modelId))||
     !boundedEvidence(raw.evidenceJson)||!validHash(raw.evidenceSha256)||!validHash(raw.inputSha256))
     throw new Error('Invalid or oversized experiment document.');
@@ -64,6 +64,18 @@ function evidenceIdentity(evidence:unknown):{kind:ExperimentEvidenceKind;modelId
     if(typeof evidence.rawCsv!=='string'||evidence.rawCsv.length>1_000_000||!plain(evidence.source)||
       !plain(evidence.selection)||!plain(evidence.fit))throw new Error('Invalid CSV evidence envelope.');
     return {kind:'csv-fit',modelId:CSV_EXPERIMENT_MODEL_ID,input:evidence.rawCsv};
+  }
+  if(evidence.kind==='fft-spectrum'){
+    const input=evidence.input;
+    if(evidence.source!=='simulation-telemetry'||evidence.algorithmVersion!=='calibrated-fft-1'||!plain(input)||
+      !validId(input.modelId)||!validText(input.modelVersion,128)||!validText(input.channel,128)||
+      !Array.isArray(input.samples)||input.samples.length<8||input.samples.length>8192||
+      !input.samples.every(s=>plain(s)&&Object.keys(s).length===2&&typeof s.t==='number'&&Number.isFinite(s.t)&&s.t>=0&&typeof s.value==='number'&&Number.isFinite(s.value))||
+      !plain(evidence.spectrum))throw new Error('Invalid FFT evidence envelope.');
+    // Canonical input field order, including the original sequence and settings.
+    return {kind:'fft-spectrum',modelId:input.modelId,input:JSON.stringify({
+      modelId:input.modelId,modelVersion:input.modelVersion,channel:input.channel,unit:input.unit,
+      samples:input.samples.map(s=>({t:s.t,value:s.value})),window:input.window,removeDc:input.removeDc,configuration:input.configuration})};
   }
   if(evidence.source==='simulation'&&validId(evidence.modelId)&&validText(evidence.modelVersion,128)&&
     validText(evidence.paramKey,128)&&plain(evidence.baseParams)&&Array.isArray(evidence.requestedValues)&&

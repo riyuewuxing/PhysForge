@@ -397,7 +397,7 @@ export class WorkspaceVaultStore {
       'manifest.json': strToU8(
         JSON.stringify(
           {
-            schemaVersion: selected.some(r => r.kind === 'experiment') ? '2.2' : selected.some(r => r.kind === 'lesson') ? '2.1' : '2.0',
+            schemaVersion: selected.some(r => r.payload.experiment?.evidenceKind==='fft-spectrum') ? '2.3' : selected.some(r => r.kind === 'experiment') ? '2.2' : selected.some(r => r.kind === 'lesson') ? '2.1' : '2.0',
             exportedAt: new Date().toISOString(),
             recordCount: selected.length
           },
@@ -438,13 +438,14 @@ export class WorkspaceVaultStore {
     const manifestBytes = extracted['manifest.json'];
     if (!manifestBytes) throw new Error('Missing Vault manifest.');
     const manifest: unknown = JSON.parse(strFromU8(manifestBytes));
-    if (!plain(manifest) || (manifest.schemaVersion !== '2.0' && manifest.schemaVersion !== '2.1' && manifest.schemaVersion !== '2.2') ||
+    if (!plain(manifest) || (manifest.schemaVersion !== '2.0' && manifest.schemaVersion !== '2.1' && manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3') ||
       typeof manifest.recordCount !== 'number' || !Number.isSafeInteger(manifest.recordCount) || manifest.recordCount < 0 ||
       manifest.recordCount !== names.size - 1) throw new Error('Invalid Vault manifest/count.');
     const rawRecords = Object.entries(extracted).filter(([name]) => name !== 'manifest.json').map(([, bytes]) => JSON.parse(strFromU8(bytes)) as unknown);
     const records = await this.validateImport(rawRecords);
     if (manifest.schemaVersion === '2.0' && records.some(r => r.kind === 'lesson')) throw new Error('Lesson requires Vault archive 2.1 or later.');
-    if (manifest.schemaVersion !== '2.2' && records.some(r => r.kind === 'experiment')) throw new Error('Experiment requires Vault archive 2.2.');
+    if (manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3' && records.some(r => r.kind === 'experiment')) throw new Error('Experiment requires Vault archive 2.2 or later.');
+    if (manifest.schemaVersion !== '2.3' && records.some(r=>r.payload.experiment?.evidenceKind==='fft-spectrum')) throw new Error('FFT evidence requires Vault archive 2.3.');
     await this.writeBatch(records, true);
     return records;
   }

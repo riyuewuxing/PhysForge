@@ -75,7 +75,8 @@ function radix2FftInPlace(re: Float64Array, im: Float64Array): void {
 }
 
 /**
- * 计算实数时域序列的单边幅值频谱与前 K 个主频峰值（抛物线插值亚 bin 精化）
+ * Legacy analysis-lab-1 initializer; keep its numerical behavior for saved damped fits.
+ * New evidence and UI must use computeCalibratedSpectrum below.
  */
 export function computeFftSpectrum(
   samples: readonly number[],
@@ -188,4 +189,76 @@ export function requireUniformSampleInterval(times: readonly number[], maxRelati
       throw new Error('Nonuniform sampling: explicit resampling is required before FFT or damped harmonic initialization.');
   }
   return dt;
+}
+
+
+export const FFT_EVIDENCE_MAX_SAMPLES=8192;
+export const FFT_INTERVAL_TOLERANCE=0.01;
+export interface CalibratedFftSpectrum extends FftSpectrumResult {
+  readonly sampleCount:number;
+  readonly dtSeconds:number;
+  readonly durationSeconds:number;
+  readonly nyquistHz:number;
+  readonly binSpacingHz:number;
+  /** 1/(N dt), not the spacing of a zero-padded spectrum. */
+  readonly rayleighHz:number;
+  /** Equivalent noise bandwidth, not a promise of two-tone resolving power. */
+  readonly equivalentNoiseBandwidthHz:number;
+  readonly coherentGain:number;
+  readonly window:FftWindowKind;
+  readonly removeDc:boolean;
+  readonly removedMean:number;
+}
+
+/** One-sided sinusoidal amplitude, including undoubled DC and Nyquist bins.
+ * No PSD or RMS claim. Peak amplitude is the bin amplitude, not a fitted value. */
+export function computeCalibratedSpectrum(samples:readonly number[],dt:number,
+  window:FftWindowKind='hann',removeDc=true):CalibratedFftSpectrum {
+  if(!Number.isFinite(dt)||dt<=0||!Number.isFinite(1/dt)||samples.length<4||
+    samples.length>FFT_EVIDENCE_MAX_SAMPLES||samples.some(v=>!Number.isFinite(v))||
+    (window!=='hann'&&window!=='rectangular')||typeof removeDc!=='boolean')
+    throw new Error('Invalid or oversized calibrated FFT input.');
+  const n=samples.length;
+  const origin=samples[0]!;
+  const mean=removeDc?origin+samples.reduce((sum,v)=>sum+(v-origin)/n,0):0;
+  if(!Number.isFinite(mean))throw new Error('FFT mean overflow.');
+  let size=64;while(size<n)size*=2;
+  const re=new Float64Array(size),im=new Float64Array(size);
+  let weightSum=0,weightSq=0;
+  for(let i=0;i<n;i++){
+    const w=window==='hann'?.5*(1-Math.cos(2*Math.PI*i/(n-1))):1;
+    re[i]=(samples[i]!-mean)*w;weightSum+=w;weightSq+=w*w;
+  }
+  radix2FftInPlace(re,im);
+  const sampleRate=1/dt,nyquistHz=sampleRate/2,binSpacingHz=sampleRate/size;
+  const frequencies:number[]=[],magnitudes:number[]=[],phases:number[]=[];
+  let maximum=0;
+  for(let k=0;k<=size/2;k++){
+    const mag=Math.hypot(re[k]!,im[k]!)/weightSum*(k===0||k===size/2?1:2);
+    if(!Number.isFinite(mag))throw new Error('FFT spectrum overflow.');
+    frequencies.push(k*binSpacingHz);magnitudes.push(mag);phases.push(Math.atan2(im[k]!,re[k]!));
+    maximum=Math.max(maximum,mag);
+  }
+  const candidates:FftPeak[]=[];
+  // Relative numerical floor preserves genuinely small signals. DC is not a
+  // periodic peak; Nyquist is a boundary bin, not an interpolated interior one.
+  const floor=maximum*1e-10;
+  for(let k=1;k<magnitudes.length;k++){
+    const cur=magnitudes[k]!,prev=magnitudes[k-1]!,next=magnitudes[k+1];
+    if(!(cur>floor&&cur>=prev&&(next===undefined||cur>next)))continue;
+    let delta=0;
+    if(next!==undefined){
+      const denom=(prev/cur)-2+(next/cur);
+      if(Math.abs(denom)>1e-14)delta=Math.max(-.5,Math.min(.5,.5*(prev/cur-next/cur)/denom));
+    }
+    candidates.push({frequency:(k+delta)*binSpacingHz,magnitude:cur,binIndex:k});
+  }
+  candidates.sort((a,b)=>b.magnitude-a.magnitude);
+  const result={frequencies,magnitudes,phases,sampleRate,binCount:size,peaks:candidates.slice(0,3),
+    sampleCount:n,dtSeconds:dt,durationSeconds:(n-1)*dt,nyquistHz,binSpacingHz,
+    rayleighHz:sampleRate/n,equivalentNoiseBandwidthHz:sampleRate*weightSq/(weightSum*weightSum),
+    coherentGain:weightSum/n,window,removeDc,removedMean:mean};
+  if(![result.durationSeconds,result.rayleighHz,result.equivalentNoiseBandwidthHz,result.binSpacingHz].every(Number.isFinite))
+    throw new Error('FFT timing metadata overflow.');
+  return result;
 }

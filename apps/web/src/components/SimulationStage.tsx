@@ -147,16 +147,24 @@ function getDefaultScopeChannels(
   return [defaultA ?? channels[0]?.key ?? '', defaultB ?? defaultA ?? channels[1]?.key ?? ''];
 }
 
+export interface SampleContext {
+  readonly modelId:string;
+  readonly modelVersion:string;
+  readonly params:Readonly<ParamRecord>;
+  readonly units:Readonly<Record<string,string|null>>;
+}
 interface SnapshotFrame {
   t: number;
   state: unknown;
   observables: Record<string, number>;
+  context?:SampleContext;
 }
 
 export interface RecordedTelemetryFrame {
   t: number;
   state?: unknown;
   observables: Record<string, number>;
+  context?:SampleContext;
 }
 
 export interface StoryNavigation {
@@ -401,6 +409,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const initialStateRef = useRef<unknown>(null);
   const eventsRef = useRef<PhysicsEvent[]>([]);
   const snapshotsRef = useRef<SnapshotFrame[]>([]);
+  // Share metadata among snapshots that use the same immutable parameter object.
+  // Never infer historical parameters from the currently selected controls.
+  const sampleContextRef=useRef<{plugin:AnySimulationPlugin;params:ParamRecord;context:SampleContext}|null>(null);
+  const captureSampleContext=(p:AnySimulationPlugin,pm:ParamRecord):SampleContext=>{
+    const cached=sampleContextRef.current;
+    if(cached?.plugin===p&&cached.params===pm)return cached.context;
+    const context:SampleContext={modelId:p.meta.id,modelVersion:p.meta.version,params:{...pm},
+      units:Object.fromEntries((p.getTelemetryChannels?.(pm)??p.telemetryChannels).map(ch=>[ch.key,ch.unit??null]))};
+    sampleContextRef.current={plugin:p,params:pm,context};
+    return context;
+  };
   const lastSnapshotTRef = useRef<number>(-1);
   const simulationTimeRef = useRef(0);
   const accumulatorRef = useRef<number>(0);
@@ -608,7 +627,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
   useEffect(() => {
     onRegisterSnapshotsGetter?.(() =>
-      snapshotsRef.current.map((s) => ({ t: s.t, state: s.state, observables: s.observables }))
+      simStateModelIdRef.current===latestRef.current.plugin.meta.id&&simStateResetNonceRef.current===latestRef.current.resetNonce
+        ? snapshotsRef.current.map(s=>({t:s.t,state:s.state,observables:s.observables,context:s.context}))
+        : []
     );
   }, [onRegisterSnapshotsGetter]);
 
@@ -1786,7 +1807,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     simStateModelIdRef.current = p.meta.id;
     simStateResetNonceRef.current = latestRef.current.resetNonce;
     eventsRef.current = [];
-    snapshotsRef.current = [{ t: 0, state: init, observables: obs0 }];
+    snapshotsRef.current = [{ t: 0, state: init, observables: obs0, context:captureSampleContext(p,pm) }];
     lastSnapshotTRef.current = 0;
     simulationTimeRef.current = 0;
     accumulatorRef.current = 0;
@@ -1961,7 +1982,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(current.scrubTime===null&&simStateModelIdRef.current===current.plugin.meta.id&&
       simStateResetNonceRef.current===current.resetNonce&&simStateRef.current!==null&&simulationTimeRef.current>lastSnapshotTRef.current){
       const state=simStateRef.current,t=simulationTimeRef.current;
-      snapshotsRef.current.push({t,state,observables:current.plugin.engine.computeObservables(state,current.params)});
+      snapshotsRef.current.push({t,state,observables:current.plugin.engine.computeObservables(state,current.params),context:captureSampleContext(current.plugin,current.params)});
       if(snapshotsRef.current.length>snapshotLimit(latestRef.current.plugin.meta.id))snapshotsRef.current.shift();
       lastSnapshotTRef.current=t;
     }
@@ -1979,7 +2000,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           simStateResetNonceRef.current === current.resetNonce && simStateRef.current !== null &&
           simulationTimeRef.current > lastSnapshotTRef.current) {
         const state = simStateRef.current, t = simulationTimeRef.current;
-        snapshotsRef.current.push({ t, state, observables: current.plugin.engine.computeObservables(state, current.params) });
+        snapshotsRef.current.push({ t, state, observables: current.plugin.engine.computeObservables(state, current.params), context:captureSampleContext(current.plugin,current.params) });
         if (snapshotsRef.current.length > snapshotLimit(latestRef.current.plugin.meta.id)) snapshotsRef.current.shift();
         lastSnapshotTRef.current = t;
       }
@@ -2007,8 +2028,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     simulationTimeRef.current = stepT;
     simStateRef.current = cur;
     const obs = plugin.engine.computeObservables(cur, params);
-    if(stepT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:stepT,state:cur,observables:obs};
-    else snapshotsRef.current.push({ t: stepT, state: cur, observables: obs });
+    if(stepT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:stepT,state:cur,observables:obs,context:captureSampleContext(plugin,params)};
+    else snapshotsRef.current.push({ t: stepT, state: cur, observables: obs, context:captureSampleContext(plugin,params) });
     if (snapshotsRef.current.length > snapshotLimit(latestRef.current.plugin.meta.id)) {
       snapshotsRef.current.shift();
     }
@@ -2241,8 +2262,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(res.halt){latestRef.current.isPlaying=false;storyCallbacksRef.current.onStoryPlaying?.(false);}
         if (freezeHit || simT - lastSnapshotTRef.current >= snapshotInterval(p.meta.id)-1e-10) {
           const obs = armedObs ?? p.engine.computeObservables(cur, pm);
-          if(simT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:simT,state:cur,observables:obs};
-          else snapshotsRef.current.push({ t: simT, state: cur, observables: obs });
+          if(simT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:simT,state:cur,observables:obs,context:captureSampleContext(p,pm)};
+          else snapshotsRef.current.push({ t: simT, state: cur, observables: obs, context:captureSampleContext(p,pm) });
           if (snapshotsRef.current.length > snapshotLimit(latestRef.current.plugin.meta.id)) {
             snapshotsRef.current.shift();
           }

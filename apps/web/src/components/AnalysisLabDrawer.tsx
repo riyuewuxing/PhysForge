@@ -2,14 +2,17 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, FileSpreadsheet, Play, SlidersHorizontal, X } from 'lucide-react';
 import {
   PhaseXYPlotter,
-  computeFftSpectrum,
+  buildSpectrumEvidence,
+  replaySpectrumEvidence,
+  buildExperimentReport,
+  type SpectrumEvidence,
+  type ExperimentReportEvidence,
   buildCsvExperiment,
   replayCsvExperiment,
   EXPERIMENT_JSON_MAX_BYTES,
   csvSourceLabel,
   SYNTHETIC_DAMPED_CSV,
   CSV_LIMITS,
-  requireUniformSampleInterval,
   parsePhysicsCsv,
   type CsvSource,
   type PhaseXYPoint
@@ -20,10 +23,8 @@ import { SweepTaskController, type SweepTaskState } from '../workers/sweepTask.j
 import { createExperimentDocument, EXPERIMENT_EVIDENCE_MAX_BYTES, type ExperimentDocumentV1, type VaultRecord } from '@physforge/workspace-vault';
 import { sharedVaultStore } from '../lessons/workspaceVault.js';
 
-export interface RecordedTelemetryFrame {
-  readonly t: number;
-  readonly observables: Readonly<Record<string, number>>;
-}
+import type { RecordedTelemetryFrame } from './SimulationStage.js';
+import { FitResidualPanel } from './FitResidualPanel.js';
 
 interface AnalysisLabDrawerProps {
   readonly plugin: AnySimulationPlugin;
@@ -43,6 +44,16 @@ function downloadExperiment(record: unknown, filename: string) {
   const a = document.createElement('a');
   a.href=url; a.download=filename; a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function downloadReport(evidence:ExperimentReportEvidence,title:string){
+  const html=buildExperimentReport(evidence,{title,exportedAt:new Date().toISOString()});
+  const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='physforge-experiment-report.html';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function formatEvidenceKind(kind:ExperimentDocumentV1['evidenceKind']){
+  return kind==='csv-fit'?'CSV 拟合':kind==='fft-spectrum'?'FFT 频谱':'参数扫描';
 }
 
 export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
@@ -110,6 +121,9 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   // FFT state
   const [fftChannel, setFftChannel] = useState<string>(channels[0]?.key ?? '');
   const [fftWindow, setFftWindow] = useState<'hann' | 'rectangular'>('hann');
+  const [fftRemoveDc,setFftRemoveDc]=useState(true);
+  const [reopenedSpectrum,setReopenedSpectrum]=useState<SpectrumEvidence|null>(null);
+  const [fftImportError,setFftImportError]=useState<string|null>(null);
 
   // Parameter sweep state
   const numericParams = useMemo(
@@ -173,15 +187,30 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   },[parsedCsv,csvText,csvInput.source,effectiveCsvX,effectiveCsvY,fitKind]);
 
   const fft = useMemo(()=>{
+    if(reopenedSpectrum)return {ok:true as const,evidence:reopenedSpectrum};
     if(frames.length<8||!fftChannel)return {ok:false as const,error:'请先运行仿真，累计至少 8 帧有效采样。'};
-    const samples=frames.map(f=>f.observables[fftChannel]);
-    if(!samples.every((v):v is number=>typeof v==='number'&&Number.isFinite(v)))return {ok:false as const,error:'所选通道存在缺值，不以零补齐。'};
-    try {
-      const dt=requireUniformSampleInterval(frames.map(f=>f.t));
-      return {ok:true as const,spectrum:computeFftSpectrum(samples,dt,{window:fftWindow,removeDc:true,topPeaks:3}),dt};
+    try{
+      const first=frames[0]?.context;
+      if(!first||first.modelId!==plugin.meta.id||first.modelVersion!==plugin.meta.version||
+        frames.some(f=>!f.context||f.context.modelId!==first.modelId||f.context.modelVersion!==first.modelVersion))
+        throw new Error('采样来源不完整或模型不一致，请重新运行当前模型。');
+      const unit=first.units[fftChannel]??null;
+      if(frames.some(f=>(f.context?.units[fftChannel]??null)!==unit))throw new Error('所选通道在采样过程中单位发生改变。');
+      const baseline=JSON.stringify(Object.entries(first.params).sort(([a],[b])=>a.localeCompare(b)));
+      const configuration=frames.every(f=>JSON.stringify(Object.entries(f.context!.params).sort(([a],[b])=>a.localeCompare(b)))===baseline)
+        ?'constant-at-samples' as const:'varied-at-samples' as const;
+      const samples=frames.map(f=>{
+        const value=f.observables[fftChannel];
+        if(typeof value!=='number'||!Number.isFinite(value))throw new Error('所选通道存在缺值，不以零补齐。');
+        return {t:f.t,value};
+      });
+      const evidence=buildSpectrumEvidence({modelId:first.modelId,modelVersion:first.modelVersion,channel:fftChannel,unit,
+        configuration,samples,window:fftWindow,removeDc:fftRemoveDc});
+      return {ok:true as const,evidence};
     }catch(error){return {ok:false as const,error:error instanceof Error?error.message:String(error)};}
-  },[frames,fftChannel,fftWindow]);
-  const fftSpectrum=fft.ok?fft.spectrum:null;
+  },[frames,fftChannel,fftWindow,fftRemoveDc,reopenedSpectrum,plugin.meta.id,plugin.meta.version]);
+  const fftEvidence=fft.ok?fft.evidence:null;
+  const fftSpectrum=fftEvidence?.spectrum??null;
 
   const handleRunSweep=()=>{
     if(!validSweep||!sweepField||sweepBusy)return;
@@ -243,6 +272,10 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
       setCsvXCol(record.selection.x.header);setCsvYCol(record.selection.y.header);setFitKind(record.fit.kind);
       setTab('csv');
       setAssetNotice('已重新计算保存的 CSV 证据 · '+document.title+'（不证明测量来源真实性）'+location);
+    }else if(document.evidenceKind==='fft-spectrum'){
+      const spectrum=replaySpectrumEvidence(evidence);
+      sweepTask.cancel();setReopenedSpectrum(spectrum);setFftImportError(null);setTab('fft');
+      setAssetNotice('已从保留的原始采样重新计算 FFT · '+document.title+location);
     }else{
       setSweepReplayDoc(document);
       setTab('sweep');
@@ -268,6 +301,17 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
     setSweepReplayDoc({title:file.name});
     setAssetNotice('已读取扫描 JSON · '+file.name);
     sweepTask.replay(evidence);
+  });
+  const importSpectrum=(file:File)=>runAssetAction(async current=>{
+    setFftImportError(null);
+    try{
+      if(file.size>EXPERIMENT_EVIDENCE_MAX_BYTES)throw new Error('FFT 证据文件超过 2 MiB。');
+      const text=await file.text();
+      if(!current())return;
+      const record=replaySpectrumEvidence(JSON.parse(text));
+      setReopenedSpectrum(record);
+      setAssetNotice('已从原始采样重新计算 FFT · '+file.name);
+    }catch(error){if(current())setFftImportError(error instanceof Error?error.message:String(error));}
   });
   useEffect(()=>{
     if(initialExperimentId)void openSaved(initialExperimentId);
@@ -339,7 +383,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
             {assetBusy&&<div role="status">正在读取或保存本地实验证据…</div>}
             {assetNotice&&<div data-testid="lab-asset-notice" data-experiment-id={lastSavedId??undefined} role="status" className="text-emerald-300 break-words">{assetNotice}</div>}
             {assetError&&<div data-testid="lab-asset-error" role="alert" className="text-rose-400 break-words">{assetError}</div>}
-            {(tab==='csv'||tab==='sweep')&&<label className="flex flex-wrap items-center gap-2">
+            {(tab==='csv'||tab==='sweep'||tab==='fft')&&<label className="flex flex-wrap items-center gap-2">
               <span>新快照标题（可选）</span>
               <input data-testid="lab-asset-title" value={assetTitle} disabled={assetBusy} maxLength={160} onChange={e=>setAssetTitle(e.target.value)}
                 className="rounded border bg-transparent px-2 py-1 flex-1 min-w-32" placeholder="留空使用默认标题"/>
@@ -360,7 +404,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 <button type="button" data-testid={'lab-asset-'+doc.id} disabled={assetBusy}
                   onClick={()=>void openSaved(doc.id)} className="flex-1 min-w-0 text-left cursor-pointer space-y-1">
                   <div className="font-semibold text-sm break-words">{doc.title}</div>
-                  <div className="text-xs text-slate-400">{doc.evidenceKind==='csv-fit'?'CSV 拟合':doc.modelId+' · 扫描'} · {doc.createdAt}</div>
+                  <div className="text-xs text-slate-400">{formatEvidenceKind(doc.evidenceKind)} · {doc.modelId} · {doc.createdAt}</div>
                   <div className="text-xs font-mono text-slate-400">输入 SHA-256: {doc.inputSha256.slice(0,16)}… · 待复算</div>
                 </button>
                 <button type="button" data-testid={'lab-asset-backup-'+doc.id} disabled={assetBusy}
@@ -561,10 +605,13 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                       <button type="button" data-testid="btn-lab-save-csv" disabled={assetBusy}
                         onClick={()=>void saveAsset(csvFit.record,'CSV 拟合 · '+csvFit.record.selection.y.header)}
                         className="rounded-lg border px-3 py-1.5 cursor-pointer">保存实验快照</button>
+                      <button type="button" data-testid="btn-lab-report-csv" onClick={()=>downloadReport(csvFit.record,assetTitle.trim()||'CSV 拟合实验报告')}
+                        className="rounded-lg border px-3 py-1.5 cursor-pointer">导出可打印报告 HTML</button>
                     </div>
                   </div>
                   <PhaseXYPlotter
                     points={csvFit.record.fit.samples.map(s=>({x:s.x,y:s.y}))}
+                    pointMode="scatter" testId="lab-fit-plot"
                     fittedCurve={[...csvFit.record.fit.samples].sort((a,b)=>a.x-b.x).map(s=>({x:s.x,y:s.predicted}))}
                     xLabel={effectiveCsvX}
                     yLabel={effectiveCsvY}
@@ -573,6 +620,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     width={760}
                     height={250}
                   />
+                  <FitResidualPanel record={csvFit.record} darkTheme={theme==='chalkboard'}/>
                 </div>
               ) : (
                 <div data-testid="lab-fit-error" role="alert" className="text-rose-400 text-sm">{csvFit.error}</div>
@@ -583,63 +631,71 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
           {tab === 'fft' && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3 text-sm">
-                <label className="flex items-center gap-1.5">
-                  <span>信号通道:</span>
-                  <select
-                    value={fftChannel}
-                    onChange={(e) => setFftChannel(e.target.value)}
-                    className="rounded border px-2 py-1"
-                    style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
-                  >
-                    {channels.map((ch) => (
-                      <option key={ch.key} value={ch.key}>
-                        {ch.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="flex items-center gap-1.5">
-                  <span>窗函数:</span>
-                  <select
-                    value={fftWindow}
-                    onChange={(e) => setFftWindow(e.target.value as 'hann' | 'rectangular')}
-                    className="rounded border px-2 py-1"
-                    style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
-                  >
-                    <option value="hann">Hann 窗</option>
-                    <option value="rectangular">矩形窗</option>
-                  </select>
+                {!reopenedSpectrum&&<>
+                  <label className="flex items-center gap-1.5">
+                    <span>信号通道:</span>
+                    <select data-testid="lab-fft-channel" value={fftChannel}
+                      onChange={e=>setFftChannel(e.target.value)} className="rounded border px-2 py-1"
+                      style={{backgroundColor:'var(--pf-surface-elevated)',borderColor:'var(--pf-border)'}}>
+                      {channels.map(ch=><option key={ch.key} value={ch.key}>{ch.label}</option>)}
+                    </select>
+                  </label>
+                  <label className="flex items-center gap-1.5">
+                    <span>窗函数:</span>
+                    <select data-testid="lab-fft-window" value={fftWindow} onChange={e=>setFftWindow(e.target.value as 'hann'|'rectangular')}
+                      className="rounded border px-2 py-1" style={{backgroundColor:'var(--pf-surface-elevated)',borderColor:'var(--pf-border)'}}>
+                      <option value="hann">Hann 窗</option><option value="rectangular">矩形窗</option>
+                    </select>
+                  </label>
+                  <label className="flex items-center gap-1"><input type="checkbox" data-testid="lab-fft-remove-dc" checked={fftRemoveDc} onChange={e=>setFftRemoveDc(e.target.checked)}/>去均值</label>
+                </>}
+                {reopenedSpectrum&&<button type="button" data-testid="btn-lab-fft-current" onClick={()=>{setReopenedSpectrum(null);setFftImportError(null);}}
+                  className="rounded border px-2 py-1">返回当前仿真采样</button>}
+                <label className="rounded border px-2 py-1 cursor-pointer">打开 FFT 证据 JSON
+                  <input type="file" accept=".json,application/json" data-testid="lab-fft-evidence-file" className="hidden" disabled={assetBusy}
+                    onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void importSpectrum(file);}}/>
                 </label>
               </div>
-              {fftSpectrum ? (
-                <div className="space-y-2">
-                  <div className="flex flex-wrap gap-2 text-xs font-mono">
-                    {fftSpectrum.peaks.map((pk, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2.5 py-1 rounded-lg border border-sky-400/50 bg-sky-500/10 text-sky-300"
-                      >
-                        峰值 #{idx + 1}: {pk.frequency.toFixed(3)} Hz (|A|={pk.magnitude.toFixed(3)})
-                      </span>
-                    ))}
+              {fftImportError&&<div role="alert" data-testid="lab-fft-import-error" className="text-rose-400 text-sm">{fftImportError}</div>}
+              {fftSpectrum&&fftEvidence ? (
+                <div className="space-y-3" data-testid="lab-fft-result">
+                  <div data-testid="lab-fft-source" className="text-xs">
+                    {reopenedSpectrum?'已从保存序列复算':'当前保留的仿真采样'}（非实测） · {fftEvidence.input.modelId} v{fftEvidence.input.modelVersion} · {fftEvidence.input.channel} [{fftEvidence.input.unit??'单位未知'}]
+                    <div className="text-slate-400">{fftEvidence.input.configuration==='constant-at-samples'?'采样点参数一致，不保证间隔内无变化':fftEvidence.input.configuration==='varied-at-samples'?'采样点参数曾变化':'历史配置未知'}</div>
                   </div>
-                  <PhaseXYPlotter
-                    points={fftSpectrum.frequencies.slice(0, Math.min(128, fftSpectrum.frequencies.length)).map((f, i) => ({
-                      x: f,
-                      y: fftSpectrum.magnitudes[i] ?? 0
-                    }))}
-                    xLabel="Frequency (Hz)"
-                    yLabel="Amplitude"
-                    title={`单边幅值频谱 (${fftSpectrum.binCount}-point Radix-2 FFT)`}
-                    darkTheme={theme === 'chalkboard'}
-                    width={760}
-                    height={260}
-                  />
+                  <dl data-testid="lab-fft-metadata" className="grid grid-cols-2 sm:grid-cols-3 gap-2 rounded-xl border p-3 text-xs font-mono">
+                    {[
+                      ['样本数 / FFT 长度',fftSpectrum.sampleCount+' / '+fftSpectrum.binCount],
+                      ['采样间隔 Δt',fftSpectrum.dtSeconds.toPrecision(5)+' s'],
+                      ['记录时间跨度',fftSpectrum.durationSeconds.toPrecision(5)+' s'],
+                      ['采样率',fftSpectrum.sampleRate.toPrecision(5)+' Hz'],
+                      ['Nyquist 频率',fftSpectrum.nyquistHz.toPrecision(5)+' Hz'],
+                      ['频点间隔',fftSpectrum.binSpacingHz.toPrecision(5)+' Hz'],
+                      ['1/(NΔt)',fftSpectrum.rayleighHz.toPrecision(5)+' Hz'],
+                      ['等效噪声带宽',fftSpectrum.equivalentNoiseBandwidthHz.toPrecision(5)+' Hz'],
+                      ['窗函数 / 相干增益',fftSpectrum.window+' / '+fftSpectrum.coherentGain.toPrecision(5)],
+                      ['去均值',fftSpectrum.removeDc?'是，移除 '+fftSpectrum.removedMean.toPrecision(5):'否'],
+                      ['最大间隔偏差',(fftEvidence.maxRelativeIntervalDeviation*100).toPrecision(3)+'%（容差 1%）']
+                    ].map(([label,value])=><div key={label}><dt className="text-slate-400">{label}</dt><dd className="break-words">{value}</dd></div>)}
+                  </dl>
+                  <div className="flex flex-wrap gap-2 text-xs font-mono">
+                    {fftSpectrum.peaks.map((pk,idx)=><span key={pk.binIndex} className="px-2.5 py-1 rounded-lg border border-sky-400/50">
+                      峰值 #{idx+1}: {pk.frequency.toPrecision(6)} Hz（频点幅值 {pk.magnitude.toPrecision(6)} {fftEvidence.input.unit??'单位未知'}）
+                    </span>)}
+                    {!fftSpectrum.peaks.length&&<span>无可分辨的非直流峰。</span>}
+                  </div>
+                  <PhaseXYPlotter points={fftSpectrum.frequencies.map((f,i)=>({x:f,y:fftSpectrum.magnitudes[i]!}))}
+                    xLabel="频率 (Hz)" yLabel={'单边幅值 ('+(fftEvidence.input.unit??'未知')+')'} zeroBaseline
+                    title="完整频谱 · DC 至 Nyquist" testId="lab-fft-plot" darkTheme={theme==='chalkboard'} width={760} height={260}/>
+                  <p className="text-xs text-slate-400">单边幅值，非 RMS/PSD；零填充仅缩小频点间隔，不增加真实分辨能力。峰值插值不是独立测量。复算仅处理保存序列，不重演原仿真。</p>
+                  <div className="flex flex-wrap gap-2 text-xs">
+                    <button type="button" data-testid="btn-lab-export-fft" onClick={()=>downloadExperiment(fftEvidence,'physforge-fft.json')} className="rounded-lg border px-3 py-1.5">导出 FFT 证据 JSON</button>
+                    <button type="button" data-testid="btn-lab-save-fft" disabled={assetBusy} onClick={()=>void saveAsset(fftEvidence,fftEvidence.input.modelId+' · '+fftEvidence.input.channel+' FFT')} className="rounded-lg border px-3 py-1.5">保存实验快照</button>
+                    <button type="button" data-testid="btn-lab-report-fft" onClick={()=>downloadReport(fftEvidence,assetTitle.trim()||'FFT 实验报告')} className="rounded-lg border px-3 py-1.5">导出可打印报告 HTML</button>
+                  </div>
                 </div>
               ) : (
-                <div className="text-sm text-amber-300">
-                  {fft.ok?'无频谱':fft.error}
-                </div>
+                <div data-testid="lab-fft-error" role="alert" className="text-sm text-amber-300">{fft.ok?'无频谱':fft.error}</div>
               )}
             </div>
           )}
@@ -722,6 +778,8 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     <button type="button" data-testid="btn-lab-save-sweep" disabled={assetBusy}
                       onClick={()=>void saveAsset(sweepResult,sweepResult.modelId+' · '+sweepResult.paramKey+' 参数扫描')}
                       className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">保存实验快照</button>
+                    <button type="button" data-testid="btn-lab-report-sweep" onClick={()=>downloadReport(sweepResult,assetTitle.trim()||'参数扫描实验报告')}
+                      className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">导出可打印报告 HTML</button>
                   </div>
                   <div className="max-h-60 overflow-auto rounded-xl border text-xs font-mono" style={{ borderColor: 'var(--pf-border)' }}>
                     <table className="w-full text-left border-collapse">

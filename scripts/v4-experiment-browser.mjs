@@ -37,7 +37,18 @@ try{
   await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='mech-block-conveyor');
   const openLab=async()=>{await page.getByTestId('btn-tools-menu').click();await page.getByTestId('btn-analysis-lab-menu').click();await page.getByTestId('analysis-lab-drawer').waitFor();};
   const closeLab=async()=>{await page.getByTestId('btn-close-analysis-lab').click();await page.getByTestId('analysis-lab-drawer').waitFor({state:'hidden'});};
-  const download=async(id)=>{const pending=page.waitForEvent('download');await page.getByTestId(id).click();const d=await pending;return JSON.parse(await readFile(await d.path(),'utf8'));};
+  const downloadText=async(id)=>{const pending=page.waitForEvent('download');await page.getByTestId(id).click();const d=await pending;return await readFile(await d.path(),'utf8');};
+  const download=async(id)=>JSON.parse(await downloadText(id));
+  const checkReport=async(id,evidence,filename)=>{
+    const html=await downloadText(id);
+    assert(html.includes('Content-Security-Policy'));
+    assert(!/<script\b/i.test(html));
+    const report=await page.context().newPage();
+    await report.setContent(html,{waitUntil:'domcontentloaded'});
+    assert.deepEqual(JSON.parse(await report.locator('#evidence-json').innerText()),evidence);
+    await writeFile(artifacts+'/'+filename,html);
+    await report.close();
+  };
   await openLab();
   await page.getByTestId('tab-lab-csv').click();
   assert((await page.getByTestId('lab-csv-source').innerText()).includes('非实测'));
@@ -65,6 +76,12 @@ try{
   assert.deepEqual(imported.fit.parameterUnits,['cm/(s)','cm']);
   assert.equal(imported.fit.linearStandardErrors.residualDegreesOfFreedom,1);
   await page.screenshot({path:artifacts+'/imported-fit.png'});
+  await page.getByTestId('lab-residual-row-4').click();
+  assert((await page.getByTestId('lab-residual-selected').innerText()).includes('记录 4'));
+  await page.getByTestId('lab-residual-panel').scrollIntoViewIfNeeded();
+  await page.screenshot({path:artifacts+'/residual-linked-row.png'});
+  await checkReport('btn-lab-report-csv',imported,'csv-report.html');
+
   await page.getByTestId('lab-asset-title').fill('Turn4 CSV fixture');
   await page.getByTestId('btn-lab-save-csv').click();
   const savedNotice=page.getByTestId('lab-asset-notice');
@@ -131,6 +148,7 @@ try{
   assert(velocities.every(v=>Math.abs(v-velocities[0])<1e-10));
   assert(velocities.every(v=>Math.abs(v-.25*9.8*.25)<1e-10));
   await page.screenshot({path:artifacts+'/sweep-success.png'});
+  await checkReport('btn-lab-report-sweep',sweep,'sweep-report.html');
   await page.getByTestId('lab-asset-title').fill('Turn4 Sweep fixture');
   await page.getByTestId('btn-lab-save-sweep').click();
   await savedNotice.filter({hasText:'Turn4 Sweep fixture'}).waitFor();
@@ -267,11 +285,74 @@ try{
   await page.getByTestId('lab-asset-'+csvId).waitFor();
   assert.equal(await page.getByTestId('lab-asset-'+sweepId).count(),0);
   await closeLab();
+  // Capture actual uniformly spaced stage samples with deterministic UI steps.
+  await openPalette();
+  await page.getByTestId('command-palette-input').fill('mech-block-conveyor');
+  await page.getByTestId('palette-item-model:mech-block-conveyor').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='mech-block-conveyor');
+  await page.getByTestId('btn-reset').click();
+  for(let i=0;i<31;i++)await page.getByTestId('btn-step').click();
+  await openLab();
+  await page.getByTestId('tab-lab-fft').click();
+  await page.getByTestId('lab-fft-channel').selectOption('vBlock');
+  await page.getByTestId('lab-fft-window').selectOption('rectangular');
+  await page.getByTestId('lab-fft-remove-dc').uncheck();
+  await page.getByTestId('lab-fft-result').waitFor();
+  const fft=await download('btn-lab-export-fft');
+  assert.equal(fft.source,'simulation-telemetry');
+  assert.equal(fft.input.modelId,'mech-block-conveyor');
+  assert.equal(fft.input.unit,'m/s');
+  assert.equal(fft.input.configuration,'constant-at-samples');
+  assert.equal(fft.input.samples.length,32);
+  assert.equal(fft.spectrum.sampleCount,32);
+  assert(Math.abs(fft.spectrum.dtSeconds-1/60)<1e-12);
+  assert(Math.abs(fft.spectrum.nyquistHz-30)<1e-9);
+  assert.equal(fft.spectrum.binCount,64);
+  assert.equal(fft.spectrum.frequencies.length,33);
+  assert(Math.abs(fft.spectrum.frequencies.at(-1)-30)<1e-9);
+  assert(Math.abs(fft.spectrum.rayleighHz-60/32)<1e-9);
+  const samples=fft.input.samples;
+  for(const sample of samples)assert(Math.abs(sample.value-.25*9.8*sample.t)<1e-9);
+  for(let k=0;k<=32;k++){
+    let re=0,im=0;for(let j=0;j<samples.length;j++){
+      const phase=-2*Math.PI*k*j/64;
+      re+=samples[j].value*Math.cos(phase);im+=samples[j].value*Math.sin(phase);
+    }
+    const expected=Math.hypot(re,im)/samples.length*(k===0||k===32?1:2);
+    assert(Math.abs(fft.spectrum.magnitudes[k]-expected)<1e-10);
+  }
+  await page.getByTestId('lab-fft-metadata').scrollIntoViewIfNeeded();
+  await page.screenshot({path:artifacts+'/fft-calibrated.png'});
+  await checkReport('btn-lab-report-fft',fft,'fft-report.html');
+  const fftFile=page.getByTestId('lab-fft-evidence-file');
+  await fftFile.setInputFiles({name:'spectrum.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fft))});
+  await page.getByTestId('lab-fft-source').filter({hasText:'已从保存序列复算'}).waitFor();
+  assert.deepEqual(await download('btn-lab-export-fft'),fft);
+  await fftFile.setInputFiles({name:'bad-spectrum.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...fft,spectrum:{...fft.spectrum,nyquistHz:999}}))});
+  await page.getByTestId('lab-fft-import-error').filter({hasText:'differs from recomputation'}).waitFor();
+  assert.deepEqual(await download('btn-lab-export-fft'),fft);
+  await page.getByTestId('lab-asset-title').fill('Turn5 FFT fixture');
+  await page.getByTestId('btn-lab-save-fft').click();
+  await savedNotice.filter({hasText:'Turn5 FFT fixture'}).waitFor();
+  const fftId=await savedNotice.getAttribute('data-experiment-id');
+  assert(fftId);
+  await closeLab();
+  await page.reload();
+  await page.getByTestId('app-shell').waitFor({timeout:60000});
+  await openFromPalette(fftId,'Turn5 FFT fixture');
+  await page.getByTestId('lab-asset-notice').filter({hasText:'已从保留的原始采样重新计算 FFT'}).waitFor();
+  assert.deepEqual(await download('btn-lab-export-fft'),fft);
+  await page.getByTestId('tab-lab-saved').click();
+  const fftZipPending=page.waitForEvent('download');
+  await page.getByTestId('lab-asset-backup-'+fftId).click();
+  const fftZip=await fftZipPending;
+  await writeFile(artifacts+'/fft-evidence-backup.zip',await readFile(await fftZip.path()));
+  await closeLab();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,syntheticRows:synthetic.fit.samples.length,
     imported:{source:imported.source,units:imported.selection,excluded:imported.excludedRecords,params:imported.fit.params},
     sweep:{modelId:sweep.modelId,paramUnit:sweep.paramUnit,values:sweep.requestedValues,velocities,times:sweep.points.map(p=>p.finalTime)},
-    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,immutableVaultSnapshots:true,indexedDbReload:true,zipRestore:true,sweepRecompute:true,rehashTamperRejected:true,digestMismatchRejected:true,damagedBackupRejected:true,unaffectedRecordReopened:true,standaloneSweepReplay:true,invalidReplayBudgetRejected:true,selectiveRecovery:true,errors,external},null,2));
+    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,immutableVaultSnapshots:true,indexedDbReload:true,zipRestore:true,sweepRecompute:true,rehashTamperRejected:true,digestMismatchRejected:true,damagedBackupRejected:true,unaffectedRecordReopened:true,standaloneSweepReplay:true,invalidReplayBudgetRejected:true,selectiveRecovery:true,residualRowLink:true,reportsExactEvidence:true,fft:{samples:fft.input.samples.length,dt:fft.spectrum.dtSeconds,nyquistHz:fft.spectrum.nyquistHz,unit:fft.input.unit,allBinsIndependentDft:true,replay:true,derivedTamperRejected:true,indexedDbReload:true},errors,external},null,2));
   console.log('V4_EXPERIMENT_BROWSER: PASS');
 }catch(error){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(error),errors,external},null,2));throw error;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
