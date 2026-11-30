@@ -11,7 +11,7 @@ const entry=html.match(/src="[^"]*assets\/(index-[^"]+\.js)"/)?.[1];
 assert(entry);
 const gzipKB=gzipSync(await readFile('apps/web/dist/assets/'+entry)).length/1024;
 assert(gzipKB<350);
-const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:process.platform!=='win32'});
+const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:process.platform!=='win32',env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
 let browser,page;
 const errors=[],external=[],calls=[];
 const result={pass:false,gzipKB};
@@ -20,7 +20,7 @@ try{
   for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('Preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}
   assert(ready);
   browser=await chromium.launch({headless:true});
-  const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',acceptDownloads:true});
   const fixture='https://fixture-physforge.example/v1/chat/completions',key='fixture-controlled-intent-not-real';
   let proposal={schemaVersion:'1.0',status:'candidate',kind:'rc-charge',quantities:{
     emf:{value:12,unit:'V'},internalR:{value:1,unit:'Ω'},r1:{value:9,unit:'Ω'},capacitance:{value:50,unit:'mF'},time:{value:500,unit:'ms'}
@@ -53,7 +53,6 @@ try{
   const kind=page.getByTestId('intent-kind'),confirm=page.getByTestId('intent-confirmed'),verify=page.getByTestId('btn-verify-intent');
   const valid=()=>page.locator('[data-testid=intent-verification-result][data-verification-status=verified]').waitFor({timeout:40000});
   await prompt.fill('kind=horizontal-conveyor\nmassBlock=2 kg\nmuBlockCarrier=0.25 1\nbeltVelocity=4 m/s\nblockInitialV=0 m/s\ntime=250 ms');
-  await page.getByTestId('btn-extract-intent').click();
   await kind.selectOption('horizontal-conveyor'); // explicit manual draft starts empty
   assert.equal(await page.getByTestId('intent-value-massBlock').inputValue(),'');
   await confirm.check();await verify.click();
@@ -115,6 +114,18 @@ try{
   assert(rcChecks.includes('7.5854467'));
   await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();
   await page.screenshot({path:out+'/rc-confirmed-verified.png'});
+  const pending=page.waitForEvent('download');
+  await page.getByTestId('btn-export-verified-intent').click();
+  const downloaded=await pending;
+  const text=await readFile(await downloaded.path(),'utf8');
+  assert(!text.includes(key)&&!text.includes('fixture-physforge.example')&&!text.includes(calls[0].prompt));
+  const evidence=JSON.parse(text);
+  assert.equal(evidence.record.status,'verified');
+  assert.equal(evidence.record.compiled.intent.quantities.capacitance.unit,'mF');
+  assert.equal(evidence.record.scene.params.capacitance,.05);
+  assert(Math.abs(evidence.record.actualTimeSeconds-.5)<1e-9);
+  assert(Math.abs(evidence.record.checks.find(c=>c.observable==='capVoltage').actual-12*(1-Math.exp(-1)))<1e-8);
+  await writeFile(out+'/verified-intent.json',text);
   proposal={...proposal,confirmed:true};
   await page.getByTestId('btn-extract-intent').click();
   await page.getByTestId('intent-error').filter({hasText:'受控条件格式'}).waitFor();
@@ -122,7 +133,7 @@ try{
   assert.equal(calls.length,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,onlineProposalCalls:2,verificationCalls:0,selfConfirmRejected:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,onlineProposalCalls:2,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

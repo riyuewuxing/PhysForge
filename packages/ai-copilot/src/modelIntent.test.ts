@@ -1,9 +1,13 @@
 import {describe,it,expect,vi,afterEach} from 'vitest';
 import {loadSimulationById} from '@physforge/simulations/catalog';
 import {compileModelIntent,exampleIntent,intentKinds,parseIntentProposal,parseStructuredIntentText,verifyModelIntent,
-  requestByokIntentProposal,auditSceneHeadless,runGenerateThenRefine} from './index.js';
+  requestByokIntentProposal,auditSceneHeadless,runGenerateThenRefine,routePhysicsProblemPrompt,requestByokSceneCandidate} from './index.js';
 
 describe('application-owned intent verification',()=>{
+  it('does not route orbital Lagrange points to an arbitrary ODE or confuse pendulum with a generic preset',()=>{
+    expect(routePhysicsProblemPrompt('拉格朗日点').modelId).toBe('astro-orbital-mechanics');
+    expect(routePhysicsProblemPrompt('单摆周期').modelId).toBe('mech-shm-resonance');
+  });
   for(const kind of intentKinds){
     it('verifies '+kind+' with actual engine and independent reference',async()=>{
       const result=await verifyModelIntent(exampleIntent(kind));
@@ -84,6 +88,12 @@ describe('application-owned intent verification',()=>{
   });
 });
 describe('untrusted online extraction',()=>{
+  it('rejects credential text hidden behind JSON unicode escapes in old scene mode',async()=>{
+    const config={baseUrl:'https://example.test/v1',apiKey:'fixture-hidden-key',model:'fixture'};
+    const content='{"schemaVersion":"2.0","modelId":"mech-block-conveyor","params":{},"title":"\\u0066ixture-hidden-key"}';
+    vi.stubGlobal('fetch',vi.fn(async()=>new Response(JSON.stringify({choices:[{message:{content}}]}))));
+    await expect(requestByokSceneCandidate(config,'传送带')).rejects.toMatchObject({code:'INVALID_JSON'});
+  });
   afterEach(()=>vi.unstubAllGlobals());
   const config={baseUrl:'https://example.test/v1',apiKey:'fixture-intent-key-not-real',model:'fixture'};
   it('makes one request for a partial draft, rejects self-confirmation and oversized response',async()=>{
@@ -93,6 +103,8 @@ describe('untrusted online extraction',()=>{
     expect(await requestByokIntentProposal(config,'水平传送带，250 ms')).toEqual(proposal);
     expect(mock).toHaveBeenCalledOnce();
     mock.mockImplementation(async()=>response({...proposal,confirmed:true}));
+    await expect(requestByokIntentProposal(config,'题干')).rejects.toMatchObject({code:'INVALID_JSON'});
+    mock.mockImplementation(async()=>new Response(JSON.stringify({choices:[{message:{content:JSON.stringify(proposal)+' '+JSON.stringify(proposal)}}]})));
     await expect(requestByokIntentProposal(config,'题干')).rejects.toMatchObject({code:'INVALID_JSON'});
     mock.mockImplementation(async()=>new Response('x'.repeat(600_000)));
     await expect(requestByokIntentProposal(config,'题干')).rejects.toMatchObject({code:'INVALID_JSON'});

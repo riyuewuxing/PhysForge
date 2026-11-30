@@ -80,6 +80,15 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
       void run(signal=>verifyIntentInWorker(intent,signal),setResult);
     }catch(err){setError(err instanceof Error?err.message:'条件不完整。');}
   };
+  const downloadEvidence=()=>{
+    if(!result||result.status!=='verified'||!result.compiled||!result.scene)return;
+    // The record contains the confirmed input and actual solver evidence only.
+    // Prompt text, API config and raw provider output never enter the file.
+    const content=JSON.stringify({kind:'controlled-intent-verification',schemaVersion:'1.0',record:result},null,2);
+    const url=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='physforge-verified-intent.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
   return <section data-testid="controlled-intent-panel" className="rounded-xl border p-3 space-y-3 text-xs" style={{borderColor:'var(--pf-border)'}}>
     <div className="font-bold text-sm">受控建模 · 独立物理验证</div>
     <p className="opacity-80">仅支持下列明确物理条件。AI 只能提取候选，必须由你核对；本地独立公式和实际时刻/事件校验不由 AI 决定。不能保证自由题干的完整语义。</p>
@@ -126,7 +135,9 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
       <button type="button" data-testid="btn-apply-verified-intent" disabled={busy||!confirmed||result.status!=='verified'||!result.scene}
         onClick={()=>{if(result.status==='verified'&&result.scene&&confirmed)onApply(result.scene);}}
         className="rounded-lg bg-emerald-500 px-3 py-2 text-slate-950 font-semibold disabled:opacity-40">载入已验证场景初态</button>
-      <div className="opacity-80">载入的是场景初态，并非验证结束时刻。通过仅针对上表所列条件、目标和参考值。</div>
+      {result.status==='verified'&&<button type="button" data-testid="btn-export-verified-intent" disabled={busy}
+        onClick={downloadEvidence} className="rounded border px-3 py-2 ml-2">导出独立验证证据 JSON</button>}
+      <div className="opacity-80">载入的是场景初态，并非验证结束时刻。通过仅针对上表所列条件、目标和参考值；导出记录不包含题干或 API 密钥，不等于题意认证。</div>
     </div>}
   </section>;
 }

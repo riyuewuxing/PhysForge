@@ -206,6 +206,28 @@ function fetchByokJson(
   }, timeoutMs, fetchImpl);
 }
 
+/** Inspect decoded keys and string leaves, not just raw JSON escapes.
+ * Bound nesting and node count independently of the HTTP byte cap. */
+function inspectCandidate(value:unknown,secret:string):void{
+  const stack:{value:unknown;depth:number}[]=[{value,depth:0}];
+  let count=0;
+  while(stack.length){
+    const item=stack.pop()!;
+    if(++count>20000||item.depth>32)throw new ByokClientError('INVALID_JSON','候选结构超过安全预算。');
+    if(typeof item.value==='string'&&item.value.includes(secret))throw new ByokClientError('INVALID_JSON','模型响应包含敏感内容，已拒绝显示。');
+    if(item.value!==null&&typeof item.value==='object'){
+      for(const [key,child] of Object.entries(item.value)){
+        if(key.includes(secret)||['__proto__','prototype','constructor'].includes(key))throw new ByokClientError('INVALID_JSON','候选包含敏感或不安全字段。');
+        stack.push({value:child,depth:item.depth+1});
+      }
+    }
+  }
+}
+function singleIntentJson(content:string):unknown{
+  if(content.length>64000)throw Error('Oversized intent.');
+  const text=content.trim(),fence=text.match(/^\x60\x60\x60(?:json)?\s*([\s\S]*?)\x60\x60\x60$/i);
+  return JSON.parse(fence?fence[1]!:text) as unknown;
+}
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -323,7 +345,9 @@ export async function requestByokSceneCandidate(
   if (typeof rawContent === 'string' && rawContent.includes(config.apiKey.trim())) {
     throw new ByokClientError('INVALID_JSON', '模型响应包含敏感内容，已拒绝显示。');
   }
-  return extractJsonFromLlmOutput(typeof rawContent === 'string' ? rawContent : '');
+  const candidate=extractJsonFromLlmOutput(typeof rawContent==='string'?rawContent:'');
+  inspectCandidate(candidate,config.apiKey.trim());
+  return candidate;
 }
 
 
@@ -351,8 +375,9 @@ export async function requestByokIntentProposal(config:ByokConfig,prompt:string,
   if(!isRecord(choice)||choice.finish_reason==='length'||typeof content!=='string'||content.includes(config.apiKey.trim()))
     throw new ByokClientError('INVALID_JSON','候选条件不完整或含敏感内容，已拒绝。');
   try{
-    const proposal=parseIntentProposal(extractJsonFromLlmOutput(content));
-    if(JSON.stringify(proposal).includes(config.apiKey.trim()))throw Error('Sensitive output');
+    const raw=singleIntentJson(content);
+    inspectCandidate(raw,config.apiKey.trim());
+    const proposal=parseIntentProposal(raw);
     return proposal;
   }catch{
     throw new ByokClientError('INVALID_JSON','模型未返回受控条件格式，已拒绝；请手动填写或调整题干。');

@@ -152,6 +152,7 @@ export async function auditSceneHeadless(
 
   try {
   const finalObservables = plugin.engine.computeObservables(state, resolvedParams);
+  if(finalObservables.solutionDefined===0)errors.push('The physical solution is undefined.');
   for (const [k, v] of Object.entries(finalObservables)) {
     if (!Number.isFinite(v)) {
       errors.push(`Observable "${k}" became non-finite (${v}) during headless run.`);
