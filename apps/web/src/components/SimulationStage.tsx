@@ -63,7 +63,7 @@ import type {ThermoCycleMdState} from '../../../../simulations/thermo-cycles-kin
 import type {ThermoGasState} from '../../../../simulations/thermo-piston-gas-laws/engine.js';
 import type {GravityAssistRendezvousState} from '../../../../simulations/stse-gravity-assist-rendezvous/engine.js';
 import type { ClassroomTheme, TelemetrySummary } from '../store/useClassroomStore.js';
-import { isSimulationPluginV3, resolvePluginParams } from '@physforge/sim-sdk';
+import { isSimulationPluginV3, resolvePluginParams, resolveAndDrawLabels, type CanvasLabel } from '@physforge/sim-sdk';
 import type {
   StoryDeck,
   StoryRunner,
@@ -1416,16 +1416,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     if (drawState !== null) {
       const layerSet = readDisplayedLayers();
+      const contactSharedLabels: CanvasLabel[] | undefined = p.meta.id === 'mech-block-conveyor' && showFbd && !masked ? [] : undefined;
       // The S02 readout is screen-space, not world-space. Keep it below the
       // fullscreen title and left of the formula card using the shell's layout
       // (left 68px, top 24px, formula width min(320px,38vw), right 24px).
       const presentationReadoutArea = p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
         : undefined;
-      if (p.meta.id === 'mech-block-conveyor' && showFbd && !masked) {
+      if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
-        (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true);
+        (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels);
       } else {
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea, ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}) }, layerSet);
       }
@@ -1469,9 +1470,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors')){
           renderAutoFbdToCanvas(ctx, {
             vectors,
-            viewport: vp,
+            viewport: contactSharedLabels ? { ...vp, theme: currentTheme } : vp,
             frameOrigin: { x: 0, y: 0 },
-            showComponents: showFbdComp
+            showComponents: showFbdComp,
+            ...(contactSharedLabels ? { sharedLabels: contactSharedLabels } : {})
           });
         }
         if (vectors.length !== fbdCountRef.current) {
@@ -1482,6 +1484,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         fbdCountRef.current = 0;
         setFbdCount(0);
       }
+
+      if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height);
 
       // V2 画布直操手柄渲染
       if (!masked && v2.getControlHandles) {

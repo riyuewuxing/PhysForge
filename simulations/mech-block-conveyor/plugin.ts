@@ -192,7 +192,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
     }
   }
 ];
-function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p:BlockConveyorParams,vp:Viewport,layers:ReadonlySet<string>,autoFbd=false){
+function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p:BlockConveyorParams,vp:Viewport,layers:ReadonlySet<string>,autoFbd=false,sharedLabels?:CanvasLabel[]){
     // Auto-FBD owns the block friction arrow when it can actually draw it.
     const mg=p.massBlock*CLASSROOM_GRAVITY;
     const magnitude=Math.abs(s.frictionOnBlockN);
@@ -221,7 +221,8 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
       }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});}
       ctx.restore();
     }
-    resolveAndDrawLabels(ctx,labels,vp.width,vp.height);
+    if(sharedLabels)sharedLabels.push(...labels);
+    else resolveAndDrawLabels(ctx,labels,vp.width,vp.height);
 }
 
 export const mechBlockConveyorPlugin = Object.assign(defineSimulationPlugin<
