@@ -866,7 +866,7 @@ const ClassroomApp: React.FC = () => {
                 style={{ maxWidth: hasPresentationFormula && !dockPresentationFormula
                   ? 'min(620px, calc(100% - min(320px, 38vw) - 108px))'
                   : 'min(620px, calc(100% - 92px))' }}>
-                <div className="truncate text-2xl font-semibold tracking-tight">{storyDeck?.title ?? (plugin.meta.id === 'em-induction-double-rod' && store.params.rodMode === 'double' ? '电磁感应·双杆切割' : (plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title)}</div>
+                <div className={`${reservePresentationTitle && portraitViewport ? "break-words" : "truncate"} text-2xl font-semibold tracking-tight`}>{storyDeck?.title ?? (plugin.meta.id === 'em-induction-double-rod' && store.params.rodMode === 'double' ? '电磁感应·双杆切割' : (plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title)}</div>
                 <div className="mt-1 text-xs tracking-wide text-slate-400">{store.lessonPresentation ? (store.isLessonTransitioning ? '正在切换实验…' : (store.lessonPresentation.preview ? '单实验预览' : '整课演说')) : store.appMode === 'story' ? '分镜讲课模式' : '全屏课堂演说模式'}</div>
               </div>
               {laserPointer && !store.isBlackout && <div data-testid="stage-laser-pointer" aria-hidden="true" className="pointer-events-none absolute z-40 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-500 shadow-[0_0_14px_5px_rgba(239,68,68,0.7)]" style={{ left: `${laserPointer.x * 100}%`, top: `${laserPointer.y * 100}%` }} />}
