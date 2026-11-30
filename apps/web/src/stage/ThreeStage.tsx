@@ -585,7 +585,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let lastE10ModeNonce=e10ModeRequest.current.nonce;
     let lastE10EffectiveMode:E10FrameMode|null=null;
     let lastE10Automatic=initialB1AutoFit&&b1PolicyRef.current.allowed;
-    let magneticLayoutKey='',magneticLayoutAt=-Infinity;
+    let magneticLayoutKey='',magneticLayoutViewportKey='',magneticLayoutAt=-Infinity;
     const measureE10Overlays=(presentation:boolean)=>{
       const box=container.getBoundingClientRect();
       const localRect=(selector:string):E10ScreenRect|null=>{
@@ -1063,7 +1063,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           lastE10ModeNonce=request.nonce;
           if(b1Policy.allowed){b1AutoFit=true;magneticSceneFitKey='';lastMagneticShapeLayout='';lastMagneticProjectionKey='';dirty=true;}
         }
-        if(b1AutoFit&&b1Policy.allowed&&(now-magneticLayoutAt>=250||!magneticSceneFitKey)){
+        const layoutViewportKey=JSON.stringify([container.clientWidth,container.clientHeight,b1Policy.presentation,b1Policy.scopeCollapsed]);
+        if(b1AutoFit&&b1Policy.allowed&&(layoutViewportKey!==magneticLayoutViewportKey||now-magneticLayoutAt>=250||!magneticSceneFitKey)){
+          magneticLayoutViewportKey=layoutViewportKey;
           magneticLayoutAt=now;
           magneticLayout=measureE10Overlays(b1Policy.presentation);
           const layoutKey=JSON.stringify(magneticLayout);
@@ -1192,7 +1194,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 const shortStage=rh<440;
                 const rightOfLegend={...broad,left:Math.max(broad.left,(legend?.right??broad.left)+12)};
                 const leftOfDock={...belowLegend,right:Math.min(right,(dock?.left??right)-12),bottom:rh-24};
-                const trials=shortStage?[rightOfLegend,leftOfDock,broad,belowLegend,middle,narrow,fallback]:[broad,belowLegend,middle,narrow,fallback];
+                const rightOfDock={...broad,left:Math.max(broad.left,(dock?.right??broad.left)+12,(legend?.right??broad.left)+12),bottom:rh-80};
+                const trials=shortStage?[...(dock?[rightOfDock]:[]),rightOfLegend,leftOfDock,broad,belowLegend,middle,narrow,fallback]:[broad,belowLegend,middle,narrow,fallback];
                 let accepted=false;
                 for(const trial of trials){
                   const minimum=shortStage?120:150;
@@ -1231,7 +1234,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             }
           }
         }else{
-          magneticSceneFitKey='';lastMagneticSceneKey='';lastMagneticProjectionKey='';lastMagneticShapeLayout='';magneticSceneSafe=null;magneticSceneObstacles=[];magneticScenePoints=[];magneticBodyPoints=[];magneticLayoutKey='';magneticLayoutAt=-Infinity;
+          magneticSceneFitKey='';lastMagneticSceneKey='';lastMagneticProjectionKey='';lastMagneticShapeLayout='';magneticSceneSafe=null;magneticSceneObstacles=[];magneticScenePoints=[];magneticBodyPoints=[];magneticLayoutKey='';magneticLayoutViewportKey='';magneticLayoutAt=-Infinity;
           delete container.dataset.e10WireBounds;delete container.dataset.e10SolenoidBounds;
         }
       }
