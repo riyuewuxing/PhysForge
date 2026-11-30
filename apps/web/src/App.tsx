@@ -94,6 +94,13 @@ const ClassroomApp: React.FC = () => {
   const [aiEvidenceText,setAiEvidenceText]=useState<string|null>(null);
   const [aiEvidenceRevision,setAiEvidenceRevision]=useState(0);
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [portraitViewport,setPortraitViewport]=useState(()=>window.matchMedia('(orientation: portrait)').matches);
+  useEffect(()=>{
+    const query=window.matchMedia('(orientation: portrait)');
+    const sync=()=>setPortraitViewport(query.matches);
+    sync();query.addEventListener('change',sync);
+    return ()=>query.removeEventListener('change',sync);
+  },[]);
   const [labFrames, setLabFrames] = useState<readonly RecordedTelemetryFrame[]>([]);
   const [presenterSession, setPresenterSession] = useState(() => new URLSearchParams(window.location.search).get('session'));
   const [presenterError, setPresenterError] = useState<string | null>(null);
@@ -158,7 +165,8 @@ const ClassroomApp: React.FC = () => {
   };
   const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
-  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && ((store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields');
+  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && ((store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
+  const portraitDockedControls=portraitViewport&&dockPresentationFormula;
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
   const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
     ? store.telemetry.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
@@ -877,7 +885,7 @@ const ClassroomApp: React.FC = () => {
                   onNext={() => navigatePresentation('next')} onGoTo={(index) => { if (!useClassroomStore.getState().isLessonTransitioning) storyNavigationRef.current?.goTo(index); }}
                   onUnblackout={store.toggleBlackout} />
               </Suspense>
-              <div data-testid="fullscreen-controls" inert={store.isBlackout} className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${store.appMode === 'story' ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'}` }>
+              <div data-testid="fullscreen-controls" inert={store.isBlackout} className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${store.appMode === 'story' || portraitDockedControls ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} ${portraitDockedControls?'[&>button]:whitespace-nowrap [&>button]:shrink-0 max-sm:[&>button]:px-2 max-sm:gap-1 max-sm:p-1.5':''}` }>
                 <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
                   {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 </button>

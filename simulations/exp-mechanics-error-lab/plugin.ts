@@ -189,7 +189,12 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       });
       ctx.setLineDash([]);
     }
+    if(viewport.width<600){
+      const compactSummary=state.syntheticTapeOnly?['合成纸带（非实测） · 指定 a='+state.aTrueMps2.toFixed(4)+' m/s²']:['a 真='+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²','拟合 F 截距='+state.interceptFitF.toFixed(4)+' N'];
+      compactSummary.forEach((text,i)=>labels.push({id:'mechanics-error-summary-'+i,x:viewport.width*.5,y:86+16*i,text,color:ink,font:'bold 11px ui-sans-serif, system-ui'}));
+    }else{
     labels.push({id:'mechanics-error-summary',x:viewport.width*.45,y:26,text:state.syntheticTapeOnly?'合成纸带 · 指定 a='+state.aTrueMps2.toFixed(4)+' m/s²':'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',color:ink,font:'bold 13px ui-sans-serif, system-ui'});
+    }
     resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
     const tape=tapeGeometry(state,params);
     if(state.syntheticTapeOnly){if(ctx.canvas?.dataset)ctx.canvas.dataset.mechanicsErrorRendered=JSON.stringify({t:state.t,scenario:params.scenario,syntheticTapeOnly:true,aTrue:state.aTrueMps2,aDiff:state.aDiffMeasuredMps2,dots:tape.dots,rawDots:state.tapeDots,layers:[...activeLayers]});return;}
