@@ -126,6 +126,7 @@ try{
     ['optics-newton-first-dark','0.0010853570','l3-optics-newton'],
     ['ripple-field-clock','240.00000','l3-ripple-clock'],
     ['cart-force-balance','3.0949231','l3-cart-force'],
+    ['synthetic-ticker-tape','0.54000000','l3-synthetic-tape'],
     ['emf-voltmeter-loading','11.952191','l3-emf-loading'],
     ['half-bias-exact','117.60000','l3-half-bias']
   ]){

@@ -11,9 +11,9 @@ type Case={id:string;parameters:{name:string;value:number;unit:string}[];expecte
 const bytes=readFileSync(new URL('../content/benchmarks/l3-physics-intent-v1.json',import.meta.url));
 const frozen=JSON.parse(bytes.toString('utf8')) as {cases:Case[]};
 const get=(id:string)=>{const c=frozen.cases.find(c=>c.id==='PF-L3-'+id);if(!c)throw Error('Missing frozen case '+id);return c;};
-const kinds:readonly [string,IntentKind][]=[['011','optics-grating-first-order'],['012','optics-wedge-spacing'],['013','optics-newton-first-dark'],['016','ripple-grid-geometry'],['017','ripple-si-frequency'],['018','ripple-field-clock'],['021','cart-force-balance'],['022','cart-force-balance'],['025','cart-force-balance'],['026','emf-voltmeter-loading'],['027','emf-ammeter-loading'],['028','half-bias-exact'],['032','optics-newton-first-dark']];
+const kinds:readonly [string,IntentKind][]=[['011','optics-grating-first-order'],['012','optics-wedge-spacing'],['013','optics-newton-first-dark'],['016','ripple-grid-geometry'],['017','ripple-si-frequency'],['018','ripple-field-clock'],['021','cart-force-balance'],['022','cart-force-balance'],['023','synthetic-ticker-tape'],['025','cart-force-balance'],['026','emf-voltmeter-loading'],['027','emf-ammeter-loading'],['028','half-bias-exact'],['032','optics-newton-first-dark']];
 const make=(id:string,kind:IntentKind):ModelIntent=>({schemaVersion:'1.0',kind,confirmed:true,quantities:Object.fromEntries(get(id).parameters.map(p=>[p.name,{value:p.value,unit:p.unit}]))});
-const obsMap:Record<string,string>={normalizedIntensity:'firstOrderIntensity',fringeSpacing:'fringeSpacingM',firstDarkRadius:'firstDarkRadiusM',acceleration:'aTrueMps2',measuredEmf:'eFittedV',measuredInternalResistance:'rFittedOhm',seriesResistanceR1:'rSeriesR1Ohm',halfBiasShuntR2:'rgMeasuredOhm'};
+const obsMap:Record<string,string>={normalizedIntensity:'firstOrderIntensity',fringeSpacing:'fringeSpacingM',firstDarkRadius:'firstDarkRadiusM',acceleration:'aTrueMps2',differenceAcceleration:'aDiffMeasuredMps2',positionAt0p6s:'tapeEndpointM',measuredEmf:'eFittedV',measuredInternalResistance:'rFittedOhm',seriesResistanceR1:'rSeriesR1Ohm',halfBiasShuntR2:'rgMeasuredOhm'};
 describe('L3 O01/W02/X01/X02 frozen physics subset only',()=>{
   it('preserves the original oracle bytes',()=>{
     expect(createHash('sha256').update(bytes).digest('hex')).toBe('902fc6f177b97391c0752032b22e2b619189c3c5d6afab613cf25303861b212c');
@@ -36,6 +36,15 @@ describe('L3 O01/W02/X01/X02 frozen physics subset only',()=>{
       expect(Math.abs(check!.expected!-x.value)).toBeLessThanOrEqual(x.tolerance);
     }
     if(id==='025')expect(r.scene?.params.hangerMassKg).toBe(0);
+    if(id==='023'){
+      expect(r.scene?.params.scenario).toBe('synthetic-tape');
+      const p=await loadSimulationById('exp-mechanics-error-lab');if(!p||!r.scene)throw Error('missing X01');
+      const params=resolvePluginParams(p.paramSchema,r.scene.params),state=p.engine.createInitialState(params);
+      const obs=p.engine.computeObservables(state,params);
+      expect(obs).not.toHaveProperty('interceptFitA');expect(obs).not.toHaveProperty('rSquared');
+      expect(p.engine.step(state,params,1)).toMatchObject({advancedTime:0,halt:true});
+      expect(p.exportDiagramIR!(state,params).title).toContain('合成纸带');
+    }
   });
   it('rejects zero wedge, overlapping grating, missing tilt/friction and missing voltmeter resistance',()=>{
     expect(()=>compileModelIntent(make('014','optics-wedge-spacing'))).toThrow('范围');

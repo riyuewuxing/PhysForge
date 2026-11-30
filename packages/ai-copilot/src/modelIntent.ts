@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import type {ParamRecord,SceneDSL} from '@physforge/sim-sdk';
 
-export const intentKinds=['horizontal-conveyor','rc-charge','rc-discharge','small-angle-pendulum','photoelectric','two-car-kinematics','incline-projectile-impact','ac-sine-resistive','ac-half-wave-resistive','compton-free-electron','lc-undamped','pendulum-period','pendulum-first-upward','rc-lab-charge','rc-lab-equivalent-charge','rc-lab-discharge','optics-grating-first-order','optics-wedge-spacing','optics-newton-first-dark','ripple-grid-geometry','ripple-si-frequency','ripple-field-clock','cart-force-balance','emf-voltmeter-loading','emf-ammeter-loading','half-bias-exact'] as const;
+export const intentKinds=['horizontal-conveyor','rc-charge','rc-discharge','small-angle-pendulum','photoelectric','two-car-kinematics','incline-projectile-impact','ac-sine-resistive','ac-half-wave-resistive','compton-free-electron','lc-undamped','pendulum-period','pendulum-first-upward','rc-lab-charge','rc-lab-equivalent-charge','rc-lab-discharge','optics-grating-first-order','optics-wedge-spacing','optics-newton-first-dark','ripple-grid-geometry','ripple-si-frequency','ripple-field-clock','cart-force-balance','emf-voltmeter-loading','emf-ammeter-loading','half-bias-exact','synthetic-ticker-tape'] as const;
 export type IntentKind=typeof intentKinds[number];
 export interface IntentField{
   readonly key:string;readonly label:string;readonly unit:string;readonly min:number;readonly max:number;
@@ -68,6 +68,9 @@ export const INTENT_TEMPLATES:Readonly<Record<IntentKind,IntentTemplate>>={
   'ripple-field-clock':{title:'W02 · 实际内部步数与场时钟',modelId:'wave-2d-ripple-fdtd',
     fields:[field('requestedTime','实际推进时长','s',1/240,5,1),field('outerTick','固定外部物理 tick','s',1/240,1/240,1/240)],
     assumptions:['固定 240 Hz 外部物理 tick；采用 10 格波长、2 m/s、30 格中心距、5 格宽、振幅 1 的示例双缝。','此工况无需 CFL 进一步细分；实际内部步数和场时钟来自 FDTD 状态，而非示波器采样。','仅接受整 tick 时长，不认证屏峰或远场公式。']},
+  'synthetic-ticker-tape':{title:'50 Hz 合成纸带 · 六段逐差',modelId:'exp-mechanics-error-lab',fields:[
+    field('initialSpeed','固定初速度','m/s',.15,.15,.15),field('acceleration','给定匀加速度','m/s²',0,5,2.5),field('interval','每五点固定间隔','s',.1,.1,.1),field('targetTime','末点时刻','s',.6,.6,.6),field('readingNoise','零读数噪声','m',0,0,0)],
+    assumptions:['七个合成理论点，六个区间；v₀=0.15 m/s，50 Hz 每 5 tick 取一点，T=0.1 s。','无噪声；仅验证六段逐差与实际末点，不推断物体质量、力或真实测量。']},
   'cart-force-balance':{title:'小车—悬挂物 · 已正向运动的加速度',modelId:'exp-mechanics-error-lab',
     fields:[field('cartMass','小车质量','kg',.1,1.5,.5),field('hangerMass','悬挂物质量','kg',0,.5,.2),field('trackTilt','正向下倾角','°',0,10,3),field('frictionForce','恒定反向阻力','N',0,.3,.05),field('gravity','固定课堂重力加速度','m/s²',9.8,9.8,9.8)],
     assumptions:['小车已沿正方向运动，理想轻绳、滑轮；轨道正方向下倾，恒阻力反向。','本模型 g=9.8 m/s²；负加速度保留符号，不是静止释放、静摩擦模型。纸带为零噪声合成演示。']},
@@ -239,6 +242,12 @@ export function compileModelIntent(raw:unknown):CompiledIntent{
       check('frequency',c/(cells*dx),'Hz',1e-12,'f=c/λ');
       check('screenDistance',110*dx,'m',1e-12,'L=(178−68)DX');
     }
+  }else if(intent.kind==='synthetic-ticker-tape'){
+    const a=get('acceleration'),v=get('initialSpeed'),t=get('targetTime');
+    params={scenario:'synthetic-tape',syntheticAccelerationMps2:a,readingNoiseMm:0,rulerOffsetCm:0,phyphoxOverlayCsv:''};
+    target={kind:'initial'};
+    check('aDiffMeasuredMps2',a,'m/s²',1e-10,'六段逐差，T=0.1 s');
+    check('tapeEndpointM',v*t+.5*a*t*t,'m',1e-12,'x=v₀t+½at²');
   }else if(intent.kind==='cart-force-balance'){
     const M=get('cartMass'),mass=get('hangerMass'),theta=get('trackTilt'),f=get('frictionForce'),g=get('gravity');
     const a=(mass*g+M*g*Math.sin(theta*Math.PI/180)-f)/(M+mass);

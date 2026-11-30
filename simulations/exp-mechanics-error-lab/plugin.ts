@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { mechanicsErrorPresets } from './presets.js';
 import { afGeometry, graphItems, tapeGeometry, tapeY, type GraphRole } from './geometry.js';
 import {
@@ -21,7 +21,8 @@ const paramSchema: readonly ParamFieldSpec<MechanicsErrorParams>[] = [
       { value: 'ideal-compensated', label: '恰当平衡阻力（小质量近似过原点）' },
       { value: 'under-compensated', label: '平衡不足/水平阻力 (正 F 截距)' },
       { value: 'over-compensated', label: '过度平衡倾角过大 (正 a 截距)' },
-      { value: 'heavy-hanger-bend', label: '钩码质量过大 m≈M (末端弯曲)' }
+      { value: 'heavy-hanger-bend', label: '钩码质量过大 m≈M (末端弯曲)' },
+      { value: 'synthetic-tape', label: '独立合成运动学纸带（非实测）' }
     ]
   },
   { key: 'cartMassKg', kind: 'number', label: '小车质量 M', unit: 'kg', defaultValue: 0.4, min: 0.1, max: 1.5, step: 0.05 },
@@ -30,6 +31,7 @@ const paramSchema: readonly ParamFieldSpec<MechanicsErrorParams>[] = [
   { key: 'frictionForceN', kind: 'number', label: '轨道阻力 f', unit: 'N', defaultValue: 0.06, min: 0, max: 0.3, step: 0.01 },
   { key: 'readingNoiseMm', kind: 'number', label: '刻度读数高斯噪声 σ', unit: 'mm', defaultValue: 0, min: 0, max: 0.8, step: 0.05 },
   { key: 'seed', kind: 'number', label: 'PRNG 随机种子', defaultValue: 20261122, min: 1, max: 99999999, step: 1 },
+  { key: 'syntheticAccelerationMps2', kind: 'number', label: '指定匀加速度 a', unit: 'm/s²', defaultValue: 2.5, min: 0, max: 5, step: .1 },
   { key: 'rulerOffsetCm', kind: 'number', label: '纸带刻度尺零点偏移', unit: 'cm', defaultValue: 0, min: -5, max: 20, step: 0.1 },
   {
     key: 'phyphoxOverlayCsv',
@@ -43,6 +45,31 @@ const paramSchema: readonly ParamFieldSpec<MechanicsErrorParams>[] = [
   }
 ];
 
+const standardChannels:readonly TelemetryChannelSpec[]=[
+    { key: 'aTrueMps2', label: '真实加速度 a_true', unit: 'm/s²', color: '#4ade80' },
+    { key: 'aDiffMeasuredMps2', label: '逐差法测得加速度', unit: 'm/s²', color: '#38bdf8' },
+    { key: 'interceptFitA', label: '拟合 a 轴截距', unit: 'm/s²', color: '#f59e0b' },
+    { key: 'rSquared', label: '线性拟合决定系数 R²', unit: '', color: '#a855f7' }
+];
+const tapeChannels:readonly TelemetryChannelSpec[]=[
+  {key:'aTrueMps2',label:'指定合成加速度',unit:'m/s²',color:'#4ade80'},
+  {key:'aDiffMeasuredMps2',label:'六段逐差加速度',unit:'m/s²',color:'#38bdf8'},
+  {key:'tapeEndpointM',label:'末点 x(0.6 s)',unit:'m',color:'#fbbf24'}
+];
+function syntheticTapeIR(state:MechanicsErrorState,params:MechanicsErrorParams){
+  const tape=tapeGeometry(state,params);
+  const primitives:DiagramPrimitive[]=[
+    {kind:'line',x1:-1.75,y1:0,x2:1.75,y2:0},
+    {kind:'text',x:0,y:.72,text:'50 Hz 合成纸带 · T=0.10 s · 非实测',align:'middle'},
+    {kind:'text',x:0,y:-.74,text:'x(0.6 s)='+ (state.tapeDots[6]!.posCm*.01).toFixed(4)+' m',align:'middle'}
+  ];
+  for(const dot of tape.dots){
+    primitives.push({kind:'circle',cx:dot.x,cy:0,r:.022,fill:true},
+      {kind:'line',x1:dot.x,y1:0,x2:dot.x,y2:dot.index%2?.22:-.22},
+      {kind:'text',x:-1.75+3.5*(dot.index+.5)/7,y:-.48,text:'x'+dot.index+'='+dot.reading.toFixed(2),align:'middle'});
+  }
+  return {width:760,height:310,viewBox:{minX:-2,minY:-.95,maxX:2,maxY:.95},title:'合成纸带 · 读数 cm',primitives};
+}
 export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorParams, MechanicsErrorState>({
   meta: {
     id: 'exp-mechanics-error-lab',
@@ -54,6 +81,9 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
   },
   paramSchema,
   presets: mechanicsErrorPresets,
+  timeSemantics:params=>params.scenario==='synthetic-tape'?'static-analytic':'evolving',
+  getParamFields:params=>paramSchema.filter(f=>params.scenario==='synthetic-tape'?['scenario','syntheticAccelerationMps2','rulerOffsetCm'].includes(f.key):f.key!=='syntheticAccelerationMps2'),
+  getTelemetryChannels:params=>params.scenario==='synthetic-tape'?tapeChannels:standardChannels,
   engine: {
     createInitialState,
     step: stepMechanicsErrorLab,
@@ -64,12 +94,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     { id: 'tape', label: '50Hz 打点纸带缩放刻度', defaultVisible: true },
     { id: 'afCurve', label: 'a-F 拟合曲线与 CSV 实验叠加', defaultVisible: true }
   ],
-  telemetryChannels: [
-    { key: 'aTrueMps2', label: '真实加速度 a_true', unit: 'm/s²', color: '#4ade80' },
-    { key: 'aDiffMeasuredMps2', label: '逐差法测得加速度', unit: 'm/s²', color: '#38bdf8' },
-    { key: 'interceptFitA', label: '拟合 a 轴截距', unit: 'm/s²', color: '#f59e0b' },
-    { key: 'rSquared', label: '线性拟合决定系数 R²', unit: '', color: '#a855f7' }
-  ],
+  telemetryChannels: standardChannels,
   defaultView: { scale: .78, offsetRatioY: -.045 },
   getControlHandles: (state, params) => {
     const g=tapeGeometry(state,params);
@@ -91,7 +116,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     }),
     importScene: (dsl) => dsl.params as Partial<MechanicsErrorParams>
   },
-  exportDiagramIR: (state,params) => ({
+  exportDiagramIR: (state,params) => state.syntheticTapeOnly?syntheticTapeIR(state,params):({
     width: 760, height: 460,
     viewBox: {minX:-2.3,minY:-1.75,maxX:2.2,maxY:.92},
     title:'a-F 实验：精确理论、拟合与测点',
@@ -133,9 +158,14 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         anchored(cx,tapeY-.40,'x'+d.index+'='+d.reading.toFixed(2),'center',Math.min(10,Math.max(6,cellPx/6.2)));
       }
       ctx.strokeStyle='#d97706';ctx.lineWidth=2;line(g.zeroX,tapeY+.14,g.zeroX,tapeY-.32);
-      put('tape-note',0,1.57,'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
+      put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
     }
-    if(activeLayers.has('afCurve')){
+    if(state.syntheticTapeOnly){
+      put('tape-law',0,.23,'x(t) = 0.15t + ½at² · SI',ink,'bold 16px ui-sans-serif, system-ui');
+      put('tape-end',0,-.16,'末点 x(0.6 s) = '+(state.tapeDots[6]!.posCm*.01).toFixed(4)+' m');
+      put('tape-diff',0,-.54,'六段逐差 a = '+state.aDiffMeasuredMps2.toFixed(4)+' m/s²');
+      put('tape-no-force',0,-.90,'不给定小车质量或受力 · 不生成 a-F 拟合');
+    }else if(activeLayers.has('afCurve')){
       const colors:Record<GraphRole,string>={axis:ink,tick:ink,theory:projector?'#075985':'#38bdf8',fit:projector?'#6d28d9':'#c4b5fd',measured:projector?'#92400e':'#fbbf24',overlay:projector?'#be123c':'#f43f5e',legend:projector?'#92400e':'#fbbf24'};
       graphItems(state,params).forEach(({role,primitive:p},idx)=>{
         const color=colors[role];ctx.strokeStyle=color;ctx.fillStyle=color;
@@ -159,12 +189,14 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       });
       ctx.setLineDash([]);
     }
-    labels.push({id:'mechanics-error-summary',x:viewport.width*.45,y:26,text:'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',color:ink,font:'bold 13px ui-sans-serif, system-ui'});
+    labels.push({id:'mechanics-error-summary',x:viewport.width*.45,y:26,text:state.syntheticTapeOnly?'合成纸带 · 指定 a='+state.aTrueMps2.toFixed(4)+' m/s²':'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',color:ink,font:'bold 13px ui-sans-serif, system-ui'});
     resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
-    const tape=tapeGeometry(state,params),graph=afGeometry(state,params);
+    const tape=tapeGeometry(state,params);
+    if(state.syntheticTapeOnly){if(ctx.canvas?.dataset)ctx.canvas.dataset.mechanicsErrorRendered=JSON.stringify({t:state.t,scenario:params.scenario,syntheticTapeOnly:true,aTrue:state.aTrueMps2,aDiff:state.aDiffMeasuredMps2,dots:tape.dots,rawDots:state.tapeDots,layers:[...activeLayers]});return;}
+    const graph=afGeometry(state,params);
     if(ctx.canvas?.dataset)ctx.canvas.dataset.mechanicsErrorRendered=JSON.stringify({t:state.t,scenario:params.scenario,M:params.cartMassKg,m:params.hangerMassKg,theta:params.trackTiltDeg,f:params.frictionForceN,noise:params.readingNoiseMm,aTrue:state.aTrueMps2,aDiff:state.aDiffMeasuredMps2,fitA:state.interceptFitA,fitF:state.interceptFitF,rSquared:state.rSquared,analyticA:state.analyticInterceptA,analyticF:state.analyticInterceptF,offset:tape.offset,zeroX:tape.zeroX,scale:tape.scale,dots:tape.dots,rawDots:state.tapeDots,curve:state.afCurve,graphZero:graph.map(0,0),graphBounds:graph.bounds,graphRange:{fMax:graph.fMax,aMin:graph.aMin,aMax:graph.aMax},measured:graph.data.measured.map(q=>graph.map(q.f,q.a)),screenBounds:[toScreen(-1.75,1.34),toScreen(1.75,-1.10)],layers:[...activeLayers]});
   },
-  formatFormulas: (state) => [
+  formatFormulas: (state) => state.syntheticTapeOnly?[{id:'synthetic-tape-motion',label:'无噪声合成纸带（非实测）',latex:'x(t)=0.15t+\\\\tfrac12 at^2',substitutedLatex:`x(0.6)=${(state.tapeDots[6]!.posCm*.01).toFixed(4)}\\\\text{ m}`},{id:'synthetic-tape-diff',label:'六段逐差（T=0.10 s）',latex:'a=\\\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}',substitutedLatex:`a=${state.aDiffMeasuredMps2.toFixed(4)}\\\\text{ m/s}^2`}]:[
     {
       id: 'mechanics-error-diff',
       label: '预先向正方向运动：恒阻力加速度',
