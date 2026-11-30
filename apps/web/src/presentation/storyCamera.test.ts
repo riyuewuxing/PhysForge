@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createWorldMapper, type Spatial3DFlattenSpec, type Viewport } from '@physforge/sim-sdk';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView,
-  storyCameraDuration, storyViewToCamera, validStoryView2D, validStoryView3D } from './storyCamera.js';
+  spatialViewFromOrbit, storyCameraDuration, storyViewToCamera, validStoryView2D, validStoryView3D } from './storyCamera.js';
 
 const viewport = (width = 1200, height = 800): Viewport => ({ width, height, dpr: 2, scale: 1, offsetX: 0, offsetY: 0 });
 const spatial = (flattenPlane: Spatial3DFlattenSpec['flattenPlane']): Spatial3DFlattenSpec =>
@@ -49,4 +49,15 @@ describe('authored camera keyframes', () => {
     expect(storyCameraDuration(undefined)).toBe(750);
     expect(storyCameraDuration(-1)).toBe(0);
   });
+});
+
+it('captures actual orbit geometry including nonzero target and rejects degenerate views', () => {
+  const view = spatialViewFromOrbit([4, 6, 3], [1, 2, 3], 90)!;
+  expect(view.target).toEqual([1, 2, 3]);
+  expect(view.azimuthRad).toBeCloseTo(Math.PI / 2);
+  expect(view.polarRad).toBeCloseTo(Math.acos(0.8));
+  expect(view.visibleHeight).toBeCloseTo(10);
+  expect(view.morphT).toBe(0);
+  expect(spatialViewFromOrbit([1, 2, 3], [1, 2, 3], 45)).toBeNull();
+  expect(spatialViewFromOrbit([1, 2, 3], [0, 0, 0], 180)).toBeNull();
 });

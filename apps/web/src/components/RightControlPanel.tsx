@@ -38,10 +38,17 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   onToggleLayer
 }) => {
   const [showLiveSubstituted, setShowLiveSubstituted] = useState(false);
+  const x01 = plugin.meta.id==='exp-mechanics-error-lab';
+  const x01Synthetic = x01&&params.scenario==='synthetic-tape';
+  const x01ZeroNoise = x01Synthetic||Number(params.readingNoiseMm)===0;
+  const visibleLayers = x01Synthetic?plugin.layers.filter(layer=>layer.id==='tape'):plugin.layers;
+  const x01DiffError = telemetry.observables.diffErrorMps2;
 
   const { coreFields, extraFields } = useMemo(() => {
-    if(plugin.getParamFields&&!(plugin.meta.id==='stse-em-launch-regen-brake'&&params.mode!=='regen-brake')){const fields=plugin.getParamFields(params);const core=[...fields.filter(f=>f.kind!=='number'),...fields.filter(f=>f.kind==='number').slice(0,plugin.meta.id==='modern-photoelectric-compton'?4:plugin.meta.id==='thermo-cycles-kinetic-md'?4:plugin.meta.id==='thermo-piston-gas-laws'?5:plugin.meta.id==='optics-wave-interference'?4:3)];const keys=new Set(core.map(f=>f.key));return {coreFields:core,extraFields:fields.filter(f=>!keys.has(f.key))};}
     const circuit=plugin.meta.id==='builder-circuit-mna'||plugin.meta.id==='circuit-dc-capacitor-mna';
+    const x01Legacy=plugin.meta.id==='exp-mechanics-error-lab'&&params.scenario!=='synthetic-tape';
+    if(!circuit&&!x01Legacy&&plugin.getParamFields&&!(plugin.meta.id==='stse-em-launch-regen-brake'&&params.mode!=='regen-brake')){const fields=plugin.getParamFields(params);const core=[...fields.filter(f=>f.kind!=='number'),...fields.filter(f=>f.kind==='number').slice(0,plugin.meta.id==='modern-photoelectric-compton'?4:plugin.meta.id==='thermo-cycles-kinetic-md'?4:plugin.meta.id==='thermo-piston-gas-laws'?5:plugin.meta.id==='optics-wave-interference'?4:3)];const keys=new Set(core.map(f=>f.key));return {coreFields:core,extraFields:fields.filter(f=>!keys.has(f.key))};}
+    const displayFields=circuit||x01Legacy?(plugin.getParamFields?.(params)??plugin.paramSchema):plugin.paramSchema;
     const circuitFields:Record<string,string[]>={
       'divider-lamp':['emf','sliderR','internalR','topology'],
       'closed-power':['emf','sliderR','internalR','topology'],
@@ -71,19 +78,19 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
     const preferred = valid ?? (plugin.meta.id === 'modern-photoelectric-compton'
       ? params.mode === 'compton' ? ['xrayWavelengthNm', 'scatterAngleDeg'] : ['wavelengthNm', 'intensityRel', 'anodeVoltageV']
       : CONTEXT_CORE_KEYS[plugin.meta.id]);
-    const numericFields = plugin.paramSchema.filter((field) => field.kind === 'number');
+    const numericFields = displayFields.filter((field) => field.kind === 'number');
     const core = preferred
       ? preferred.flatMap((key) => {
-          const field = plugin.paramSchema.find((candidate) => candidate.key === key);
+          const field = displayFields.find((candidate) => candidate.key === key);
           return field?.kind === 'number' ? [field] : [];
         }).slice(0, 3)
       : numericFields.slice(0, 3);
     const coreKeys = new Set(core.map((field) => field.key));
     return {
       coreFields: core,
-      extraFields: plugin.paramSchema.filter((field) => !coreKeys.has(field.key) && (!valid||valid.includes(field.key)))
+      extraFields: displayFields.filter((field) => !coreKeys.has(field.key) && (!valid||valid.includes(field.key)))
     };
-  }, [plugin, params.mode, params.topology, params.sceneMode, params.scenario, params.template,params.radiusM,params.anchorHeightM,params.systemMode,params.trackMode,params.switchMode,params.oilDropEnabled,params.geometryType,params.slitCountN,params.cathodeMetal,params.freezeRefEnabled]);
+  }, [plugin, params.mode, params.topology, params.sceneMode, params.scenario, params.template,params.radiusM,params.anchorHeightM,params.systemMode,params.trackMode,params.switchMode,params.oilDropEnabled,params.geometryType,params.slitCountN,params.cathodeMetal,params.freezeRefEnabled,params.internalR,params.r1,params.capacitance,params.slitWidthMicron,params.gratingPitchMicron,params.emfVolts]);
 
   const renderField = (field: (typeof plugin.paramSchema)[number]) => {
     const value = params[field.key] ?? field.defaultValue;
@@ -99,7 +106,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           <div className="flex items-baseline justify-between gap-2 text-[11px] font-medium">
             <label htmlFor={`param-${field.key}`} className="min-w-0 truncate text-slate-300">{shortLabel}</label>
             <span data-testid={`param-value-${field.key}`} className="shrink-0 font-mono tabular-nums text-slate-100">
-              {numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}
+              {plugin.meta.id==='builder-circuit-mna'&&field.key==='capacitance'&&numberValue<.01?numberValue.toPrecision(6):numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}
             </span>
           </div>
           <input
@@ -264,7 +271,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
             </section>}
             {!divider&&<section data-testid="b2-topology-readouts" data-sample-time={telemetry.t} className="space-y-1.5" style={{color:'var(--pf-text-muted)'}}>
               {telemetry.observables.solutionDefined===0&&<div data-testid="b2-invalid" className="text-xs text-rose-400">{params.topology==='nonlinear-lamp-diode'?'超出模型适用范围':emf===0?'理想零阻回路：电流不唯一':'理想短路：无有限解'}</div>}
-              {(circuitReadouts[String(params.topology)]??[]).map(({key,label,unit})=>{const value=telemetry.observables[key];return <div key={key} className="flex justify-between gap-2 text-xs"><span>{label}</span><span data-testid={'b2-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{telemetry.observables.solutionDefined!==0&&typeof value==='number'&&Number.isFinite(value)?value.toFixed(3)+' '+unit:'—'}</span></div>;})}
+              {(circuitReadouts[String(params.topology)]??[]).map(({key,label,unit})=>{const value=telemetry.observables[key];return <div key={key} className="flex justify-between gap-2 text-xs"><span>{label}</span><span data-testid={'b2-'+key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{telemetry.observables.solutionDefined!==0&&typeof value==='number'&&Number.isFinite(value)?((Number(params.capacitance)<.01||Number(params.r1)>20||Number(params.internalR)>5)&&key==='capCurrent'?(value*1000).toPrecision(4)+' mA':(Number(params.capacitance)<.01||Number(params.r1)>20||Number(params.internalR)>5)&&key==='capCharge'?(value*1e6).toPrecision(4)+' µC':value.toFixed(3)+' '+unit):'—'}</span></div>;})}
             </section>}
             <div className="flex justify-between font-mono text-[10px]" style={{color:'var(--pf-text-muted)'}}><span>0V</span><span>电势分布</span><span>{emf.toFixed(0)}V</span></div>
             <div data-testid="b2-inspector-potential" data-divider-palette={divider?(emf===0?'zero':'range'):undefined} className="h-1.5 w-full rounded-full bg-gradient-to-r from-sky-400 via-amber-300 to-rose-400 shadow-[0_0_8px_rgba(56,189,248,0.4)]" />
@@ -413,7 +420,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           <section data-testid="f06-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">等效再生制动 · 能量分账</div>{plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex justify-between gap-2"><span>{c.label}</span><span data-testid={'f06-'+c.key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(c.key==='ledgerResidualJ'?v.toExponential(3):v.toFixed(3))+(c.unit?' '+c.unit:''):'—'}</span></div>;})}<div className="text-[10px]">等效负载能量不等于真实电池储能；纯电磁阻尼仅渐近趋零。</div></section>
         ) : plugin.meta.id==='modern-nuclear-recoil-decay' && plugin.getTelemetryChannels ? (
           <section data-testid="f05-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>{plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex justify-between gap-2"><span>{c.label}</span><span data-testid={'f05-'+c.key} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?(Math.abs(v)>0&&Math.abs(v)<.001?v.toExponential(4):v.toFixed(3))+(c.unit?' '+c.unit:''):'—'}</span></div>;})}<div className="text-[10px]">{params.mode==='cloud-chamber-recoil'?(params.decayKind==='beta-minus'?'β⁻：反中微子能量趋零的端点理想化。':'α：理想静止母核二体运动。')+' 半径为数值拟合；示意标记不按实物尺寸。':params.mode==='half-life-mc'?'样本数与理论期望不同；固定种子可复现。':'仅抽象期望示意。'}</div></section>
-        ) : plugin.getTelemetryChannels&&plugin.meta.id!=='stse-em-launch-regen-brake' ? (
+        ) : plugin.getTelemetryChannels&&plugin.meta.id!=='stse-em-launch-regen-brake'&&!(plugin.meta.id==='exp-mechanics-error-lab'&&params.scenario!=='synthetic-tape') ? (
           <section data-testid="ode-readouts" className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>{telemetry.observables.solverValid===0&&<div data-testid="ode-invalid" className="text-rose-400">方程未定义或积分失败 · 已停止</div>}{plugin.getTelemetryChannels(params).map(c=>{const v=telemetry.observables[c.key];return <div key={c.key} className="flex justify-between gap-2"><span>{c.label}</span><span className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(3)+' '+c.unit:'—'}</span></div>;})}</section>
         ) : hasEnergyMetrics ? (
           <div className="space-y-2 pt-0.5">
@@ -428,16 +435,21 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           </div>
         ) : null}
 
-        {(extraFields.length > 0 || telemetry.invariants.length > 0 || plugin.layers.length > 0) && (
+        {(extraFields.length > 0 || telemetry.invariants.length > 0 || visibleLayers.length > 0) && (
           <details className="rounded-xl border border-white/10 bg-slate-950/35 px-2.5">
             <summary className="cursor-pointer list-none py-2 text-[11px] font-medium text-slate-400 hover:text-slate-200">更多参数与图层 <span className="float-right">⌄</span></summary>
             <div className="space-y-2.5 pb-3">
               {extraFields.map(renderField)}
-              {['mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-transformer-grid','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd'].includes(plugin.meta.id)?<div className="space-y-1 text-xs">{telemetry.invariants.map(i=><div key={i.name} className={i.passed?'text-emerald-400':'text-rose-400'}>{i.name}：{i.measuredError.toExponential(2)} {i.unit??''}</div>)}</div>:<EnergyBarChart observables={telemetry.observables} invariants={telemetry.invariants} />}
+              {x01?<section data-testid="x01-diagnostics" data-mode={x01Synthetic?'synthetic-tape':x01ZeroNoise?'zero-noise':'noisy'} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
+                <div className="font-semibold">纸带逐差误差</div>
+                <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5"><span>绝对误差 |a逐差 − a真|</span><span data-testid="x01-diff-error" data-value={Number.isFinite(x01DiffError)?x01DiffError:undefined} className="tabular-nums" style={{color:'var(--pf-text)'}}>{Number.isFinite(x01DiffError)?x01DiffError!.toExponential(3)+' m/s²':'—'}</span></div>
+                {x01ZeroNoise?telemetry.invariants.map(i=><div key={i.name} data-testid="x01-zero-noise-check" data-passed={i.passed} className={i.passed?'text-emerald-400':'text-rose-400'}>零噪声一致性：{i.passed?'通过':'未通过'}（容差 {i.tolerance.toExponential(0)} m/s²）</div>):<div>非零读数噪声：逐差值可以偏离理论值，不以零噪声容差判定。</div>}
+                <div>{x01Synthetic?'独立合成运动学纸带 · 非实测；无受力或 a-F 拟合。':'仿真测点与理论值比较；CSV 教学样例并非已核实实测。'}</div>
+              </section>:['mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-transformer-grid','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd'].includes(plugin.meta.id)?<div className="space-y-1 text-xs">{telemetry.invariants.map(i=><div key={i.name} className={i.passed?'text-emerald-400':'text-rose-400'}>{i.name}：{i.measuredError.toExponential(2)} {i.unit??''}</div>)}</div>:<EnergyBarChart observables={telemetry.observables} invariants={telemetry.invariants} />}
               <div className="space-y-1 pt-1">
-                {plugin.layers.map((layer) => (
+                {visibleLayers.map((layer) => (
                   <label key={layer.id} className="flex cursor-pointer items-center gap-2 rounded px-1 py-1 text-[11px] text-slate-300 hover:bg-white/5">
-                    <input type="checkbox" data-testid={plugin.meta.id==='mech-dynamic-equilibrium'?'equilibrium-layer-'+layer.id:undefined} checked={activeLayers.includes(layer.id)} onChange={() => onToggleLayer(layer.id)} className="h-3.5 w-3.5 accent-sky-400" />
+                    <input type="checkbox" data-testid={x01?'x01-layer-'+layer.id:plugin.meta.id==='mech-dynamic-equilibrium'?'equilibrium-layer-'+layer.id:undefined} checked={activeLayers.includes(layer.id)} onChange={() => onToggleLayer(layer.id)} className="h-3.5 w-3.5 accent-sky-400" />
                     <span>{layer.label}</span>
                   </label>
                 ))}

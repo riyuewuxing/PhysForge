@@ -1,0 +1,67 @@
+name: V4 lesson impact tests
+on:
+  pull_request:
+    branches: [local/v4-delivery]
+    paths:
+      - 'packages/workspace-vault/**'
+      - 'apps/web/src/lessons/**'
+      - 'apps/web/src/components/CommandPalette.tsx'
+      - 'apps/web/src/App.tsx'
+      - 'apps/web/src/index.css'
+      - 'simulations/mech-block-conveyor/**'
+      - 'apps/web/src/store/useClassroomStore*'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'apps/web/src/stage/ThreeStage.tsx'
+      - 'apps/web/src/stage/inductionSpatialFrame*'
+      - 'apps/web/src/presentation/**'
+      - 'scripts/v4-lesson-browser.mjs'
+      - 'scripts/v4-lesson-advanced-offline.mjs'
+      - '.github/workflows/v4-lesson-impact.yml'
+permissions:
+  contents: read
+jobs:
+  lesson-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/workspace-vault typecheck
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run packages/workspace-vault/src/vault.test.ts packages/workspace-vault/src/lessonDocument.test.ts apps/web/src/lessons/lessonEditing.test.ts apps/web/src/store/useClassroomStore.test.ts apps/web/src/presentation/triMode.test.ts apps/web/src/presentation/presenterSync.test.ts packages/sim-sdk/src/storyRunner.test.ts packages/workspace-vault/src/lessonExchange.test.ts apps/web/src/lessons/lessonBeatSettings.test.ts apps/web/src/lessons/lessonDemos.test.ts apps/web/src/presentation/storyCamera.test.ts apps/web/src/stage/inductionSpatialFrame.test.ts simulations/mech-block-conveyor/engine.test.ts
+  lesson-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - run: node scripts/v4-lesson-advanced-offline.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-lesson-browser
+          path: artifacts/lesson-impact/
+          if-no-files-found: warn
+          retention-days: 14

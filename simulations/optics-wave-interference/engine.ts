@@ -23,6 +23,8 @@ export interface OpticsMetrics {
   missingOrder: number | undefined;
   gratingValid: boolean;
   gratingMaxOrder: number | undefined;
+  firstOrderQ?: number;
+  firstOrderIntensity?: number;
   missingOrders: number[];
 }
 export interface WaveOpticsState {
@@ -83,7 +85,9 @@ export function computeKeyOpticsMetrics(p:WaveOpticsParams):OpticsMetrics {
       if(Math.round(m)>0&&Math.abs(m-Math.round(m))<=1e-10)missingOrders.push(k);
     }
   }
-  return {wedgeSpacingMm,newtonR1Mm,missingOrder:ratio,gratingValid,gratingMaxOrder:kMax,missingOrders};
+  const firstOrderQ=multi&&kMax!==undefined&&kMax>=1?p.wavelengthNm*1e-3/p.gratingPitchMicron:undefined;
+  const firstOrderIntensity=firstOrderQ===undefined?undefined:evalFraunhoferGratingIntensity(firstOrderQ,p);
+  return {wedgeSpacingMm,newtonR1Mm,missingOrder:ratio,gratingValid,gratingMaxOrder:kMax,missingOrders,...(firstOrderQ!==undefined&&firstOrderIntensity!==undefined?{firstOrderQ,firstOrderIntensity}:{})};
 }
 export function createInitialState(p:WaveOpticsParams):WaveOpticsState {
   return {t:0,rgbHex:wavelengthToRgb(p.wavelengthNm).hex,mode:p.mode,metrics:computeKeyOpticsMetrics(p),
@@ -96,10 +100,11 @@ export function stepWaveOptics(_state:WaveOpticsState,p:WaveOpticsParams,dt:numb
 export function computeObservables(s:WaveOpticsState):Record<string,number>{
   const m=s.metrics,o:Record<string,number>={t:0};
   if(s.centerIntensity!==undefined)o.centerIntensity=s.centerIntensity;
-  if(s.mode==='thin-film-wedge'&&m.wedgeSpacingMm!==undefined)o.wedgeFringeSpacingMm=m.wedgeSpacingMm;
-  if(s.mode==='newtons-rings'&&m.newtonR1Mm!==undefined)o.newtonFirstDarkMm=m.newtonR1Mm;
+  if(s.mode==='thin-film-wedge'&&m.wedgeSpacingMm!==undefined){o.wedgeFringeSpacingMm=m.wedgeSpacingMm;o.fringeSpacingM=m.wedgeSpacingMm*1e-3;}
+  if(s.mode==='newtons-rings'&&m.newtonR1Mm!==undefined){o.newtonFirstDarkMm=m.newtonR1Mm;o.firstDarkRadiusM=m.newtonR1Mm*1e-3;}
   if(s.mode==='single-slit-grating'){
     o.gratingValid=m.gratingValid?1:0;
+    if(m.firstOrderQ!==undefined&&m.firstOrderIntensity!==undefined){o.firstOrderQ=m.firstOrderQ;o.firstOrderIntensity=m.firstOrderIntensity;}
     if(m.missingOrder!==undefined)o.missingOrderRatio=m.missingOrder;
     if(m.gratingMaxOrder!==undefined){o.gratingMaxOrder=m.gratingMaxOrder;o.missingOrderCount=m.missingOrders.length;}
     if(m.missingOrders[0]!==undefined)o.firstMissingOrder=m.missingOrders[0];

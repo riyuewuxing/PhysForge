@@ -272,12 +272,12 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
     const m=computeCapacitorMetrics(p),o=computeObservables(state,p);
     const items=[
       {id:'cap-main',label:'平行板电容（忽略边缘）',latex:'C=\\frac{\\varepsilon_0\\varepsilon_r S}{d}',substitutedLatex:'C='+o.capacitancePF!.toFixed(3)+'\\,\\mathrm{pF}'},
-      {id:'cap-mode',label:p.switchMode==='open-const-q'?'固定断开前参考电荷':'恒压电源',latex:p.switchMode==='open-const-q'?'Q=Q_{\\rm ref}=C_{\\rm ref}U_{\\rm ref},\\quad U=Q/C':'U=U_0,\\quad Q=CU_0',substitutedLatex:'Q='+o.chargeNC!.toFixed(3)+'\\,\\mathrm{nC},\\quad U='+m.voltageV.toFixed(2)+'\\,\\mathrm V'},
-      {id:'cap-field',label:'向上为正；U=φ上−φ下',latex:'E_y=-\\frac{U}{d},\\quad\\varphi_P=\\varphi_{\\rm bot}+Uf_P',substitutedLatex:'E_y='+m.fieldEy.toFixed(1)+'\\,\\mathrm{V/m},\\quad\\varphi_P='+m.phiPV.toFixed(2)+'\\,\\mathrm V'}
+      {id:'cap-mode',label:p.switchMode==='open-const-q'?'固定断开前参考电荷':'恒压电源',latex:p.switchMode==='open-const-q'?'\\begin{aligned}Q&=Q_{\\rm ref}=C_{\\rm ref}U_{\\rm ref}\\\\U&=Q/C\\end{aligned}':'\\begin{aligned}U&=U_0\\\\Q&=CU_0\\end{aligned}',substitutedLatex:'\\begin{aligned}Q&='+o.chargeNC!.toFixed(3)+'\\,\\mathrm{nC}\\\\U&='+m.voltageV.toFixed(2)+'\\,\\mathrm V\\end{aligned}'},
+      {id:'cap-field',label:'向上为正；U=φ上−φ下',latex:'\\begin{aligned}E_y&=-\\frac{U}{d}\\\\\\varphi_P&=\\varphi_{\\rm bot}+Uf_P\\end{aligned}',substitutedLatex:'\\begin{aligned}E_y&='+m.fieldEy.toFixed(1)+'\\,\\mathrm{V/m}\\\\\\varphi_P&='+m.phiPV.toFixed(2)+'\\,\\mathrm V\\end{aligned}'}
     ];
     if(p.oilDropEnabled)items.push(
       {id:'drop-quantum',label:'真实元电荷 · 示教质量与线性阻尼',latex:'\\begin{aligned}q&=-ne\\\\e&=1.602176634\\times10^{-19}\\,\\mathrm C\\end{aligned}',substitutedLatex:'q=-'+o.dropChargeSteps+'e'},
-      {id:'drop-dynamics',label:state.terminal?'首次触板，碰撞前终止':'有向油滴运动方程',latex:'\\dot v=qE_y/m-g-\\beta v',substitutedLatex:'v='+o.dropVyMmS!.toFixed(3)+'\\,\\mathrm{mm/s},\\quad a='+o.dropAcceleration!.toFixed(3)+'\\,\\mathrm{m/s^2}'});
+      {id:'drop-dynamics',label:state.terminal?'首次触板，碰撞前终止':'有向油滴运动方程',latex:'\\dot v=qE_y/m-g-\\beta v',substitutedLatex:'\\begin{aligned}v&='+o.dropVyMmS!.toFixed(3)+'\\,\\mathrm{mm/s}\\\\a&='+o.dropAcceleration!.toFixed(3)+'\\,\\mathrm{m/s^2}\\end{aligned}'});
     return items;
   }
 }), { liveFormulas,capacitorLayout,capacitorContentBounds,fitCapacitorViewport,capacitorBoundsFit,displayLengthPerM:DISPLAY_LENGTH_PER_M });

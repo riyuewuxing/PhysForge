@@ -163,10 +163,14 @@ export function stepShmResonance(
       });
       if (hit) {
         const tCross = hit.time;
+        if(lastUpCross===null&&params.mode==='pendulum-compare'){
+          events.push({id:'first-upward-zero',time:tCross,label:'首次向上穿零 (θ=0↑)',
+            position:{x:0,y:-params.lengthL},metrics:{upwardZeroCrossingTime:tCross}});
+        }
         if (lastUpCross !== null && tCross - lastUpCross > 0.05) {
           measuredPeriod = tCross - lastUpCross;
           const ev: PhysicsEvent = {
-            id: `period-${state.events.length + events.length}`,
+            id: `period-${[...state.events,...events].filter(e=>e.id.startsWith('period-')).length}`,
             time: tCross,
             label: '相邻向上穿零间隔 (θ=0↑)',
             position: { x: 0, y: -params.lengthL },
@@ -233,6 +237,7 @@ export function computeObservables(
     tensionN: tension,
     ...(circle ? { referenceCircleX: circle.x, referenceCircleY: circle.y, referenceCircleRadius: circle.radius } : {}),
     ...(params.mode==='forced-resonance'?{linearResponseDefined:response===null?0:1,...(response===null?{}:{linearResponseAmplitude:response})}:{}),
+    ...(state.lastUpwardCrossT!==null?{upwardZeroCrossingTime:state.lastUpwardCrossT}:{}),
     measuredPeriod: state.measuredPeriod ?? 0,
     w0: computeNaturalOmega(params)
   };

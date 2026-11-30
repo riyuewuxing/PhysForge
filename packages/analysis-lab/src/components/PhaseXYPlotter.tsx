@@ -20,6 +20,10 @@ export interface PhaseXYPlotterProps {
   readonly height?: number;
   readonly activeIndex?: number | null;
   readonly onHoverIndex?: (index: number | null) => void;
+  readonly pointMode?: 'line'|'scatter';
+  readonly zeroBaseline?:boolean;
+  readonly nonnegativeSpectrum?:boolean;
+  readonly testId?:string;
 }
 
 function interpolateTimeColor(fraction: number): string {
@@ -45,7 +49,7 @@ export function PhaseXYPlotter({
   width = 480,
   height = 280,
   activeIndex = null,
-  onHoverIndex
+  onHoverIndex,pointMode='line',zeroBaseline=false,nonnegativeSpectrum=false,testId
 }: PhaseXYPlotterProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -73,24 +77,25 @@ export function PhaseXYPlotter({
       if (p.y < yMin) yMin = p.y;
       if (p.y > yMax) yMax = p.y;
     }
-    const padX = Math.max(1e-6, (xMax - xMin) * 0.1 || 1);
-    const padY = Math.max(1e-6, (yMax - yMin) * 0.1 || 1);
+    if(zeroBaseline){yMin=Math.min(0,yMin);yMax=Math.max(0,yMax);}
+    const axisPad=(lo:number,hi:number)=>hi>lo?(hi-lo)*.1:Math.max(Math.abs(lo)*.1,1e-12);
+    const padX=axisPad(xMin,xMax),padY=axisPad(yMin,yMax);
     return {
-      xMin: xMin - padX,
-      xMax: xMax + padX,
-      yMin: yMin - padY,
+      xMin: nonnegativeSpectrum ? 0 : xMin - padX,
+      xMax: nonnegativeSpectrum ? Math.max(xMax,Number.MIN_VALUE) : xMax + padX,
+      yMin: nonnegativeSpectrum ? 0 : yMin - padY,
       yMax: yMax + padY
     };
-  }, [points, fittedCurve]);
+  }, [points, fittedCurve,zeroBaseline,nonnegativeSpectrum]);
 
-  const pad = { left: 52, right: 20, top: 28, bottom: 38 };
+  const pad = { left: 88, right: 42, top: 28, bottom: 38 };
   const plotW = Math.max(40, width - pad.left - pad.right);
   const plotH = Math.max(40, height - pad.top - pad.bottom);
 
   const mapX = (x: number) =>
-    pad.left + ((x - bounds.xMin) / Math.max(1e-12, bounds.xMax - bounds.xMin)) * plotW;
+    pad.left + ((x - bounds.xMin) / Math.max(Number.MIN_VALUE, bounds.xMax - bounds.xMin)) * plotW;
   const mapY = (y: number) =>
-    pad.top + plotH - ((y - bounds.yMin) / Math.max(1e-12, bounds.yMax - bounds.yMin)) * plotH;
+    pad.top + plotH - ((y - bounds.yMin) / Math.max(Number.MIN_VALUE, bounds.yMax - bounds.yMin)) * plotH;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -156,7 +161,10 @@ export function PhaseXYPlotter({
     }
 
     // Main phase trajectory with time gradient ribbon
-    if (points.length >= 2) {
+    if(pointMode==='scatter'){
+      ctx.fillStyle=darkTheme?'#38bdf8':'#0369a1';
+      for(const p of points){ctx.beginPath();ctx.arc(mapX(p.x),mapY(p.y),2.6,0,Math.PI*2);ctx.fill();}
+    }else if (points.length >= 2) {
       ctx.lineWidth = 2.2;
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1]!;
@@ -207,7 +215,7 @@ export function PhaseXYPlotter({
     ctx.textAlign = 'center';
     ctx.fillText(bounds.xMin.toPrecision(3), pad.left, height - 18);
     ctx.fillText(bounds.xMax.toPrecision(3), pad.left + plotW, height - 18);
-    ctx.fillText(xLabel, pad.left + plotW / 2, height - 6);
+    ctx.fillText(xLabel, pad.left + plotW / 2, height - 6,plotW);
 
     ctx.textAlign = 'right';
     ctx.fillText(bounds.yMax.toPrecision(3), pad.left - 6, pad.top + 8);
@@ -217,24 +225,25 @@ export function PhaseXYPlotter({
     ctx.translate(14, pad.top + plotH / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.textAlign = 'center';
-    ctx.fillText(yLabel, 0, 0);
+    ctx.fillText(yLabel, 0, 0,plotH);
     ctx.restore();
 
     if (title || fittedLabel) {
       ctx.textAlign = 'left';
       ctx.fillStyle = darkTheme ? '#e2e8f0' : '#0f172a';
       ctx.font = '600 12px sans-serif';
-      ctx.fillText(title ?? fittedLabel ?? '', pad.left, 18);
+      ctx.fillText(title ?? fittedLabel ?? '', pad.left, 18,plotW);
     }
 
     ctx.restore();
-  }, [points, fittedCurve, bounds, width, height, darkTheme, hoveredIdx, activeIndex, showLoopArea, xLabel, yLabel, title, fittedLabel]);
+  }, [points, fittedCurve, bounds, width, height, darkTheme, hoveredIdx, activeIndex, showLoopArea, xLabel, yLabel, title, fittedLabel,pointMode,zeroBaseline]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (points.length === 0) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
+    if(!rect.width||!rect.height)return;
+    const px = (e.clientX - rect.left)*width/rect.width;
+    const py = (e.clientY - rect.top)*height/rect.height;
     let bestIdx = -1;
     let bestDistSq = 24 * 24;
     for (let i = 0; i < points.length; i++) {
@@ -255,7 +264,9 @@ export function PhaseXYPlotter({
     <div className="flex flex-col gap-1">
       <canvas
         ref={canvasRef}
-        style={{ width, height }}
+        data-testid={testId}
+        aria-label={title??fittedLabel??(xLabel+' / '+yLabel)}
+        style={{ width,maxWidth:'100%',height:'auto',aspectRatio:width+'/'+height }}
         className="rounded-lg border border-slate-700/60 cursor-crosshair"
         onPointerMove={handlePointerMove}
         onPointerLeave={() => {

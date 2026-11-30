@@ -1,5 +1,5 @@
 import Papa from 'papaparse';
-import { computeFftSpectrum } from './fftAnalyzer.js';
+import { computeFftSpectrum, requireUniformSampleInterval } from './fftAnalyzer.js';
 
 export type CsvDialect =
   | 'standard-csv'
@@ -7,11 +7,27 @@ export type CsvDialect =
   | 'phyphox-tab'
   | 'tracker-multirow';
 
+export const CSV_LIMITS = { characters: 1_000_000, rows: 10000, columns: 64, cells: 200000, issues: 20000 } as const;
+
+export interface CsvColumn {
+  readonly header: string;
+  readonly unit: string | null;
+}
+export interface CsvIssue {
+  /** Logical CSV record index after empty records and comment records are removed. */
+  readonly record: number;
+  readonly column: string;
+  readonly reason: 'missing' | 'invalid';
+}
 export interface ParsedPhysicsCsv {
   readonly headers: readonly string[];
+  readonly columns: readonly CsvColumn[];
   readonly rows: readonly Record<string, number>[];
+  readonly rowRecords: readonly number[];
   readonly rawRowCount: number;
   readonly detectedDialect: CsvDialect;
+  readonly issues: readonly CsvIssue[];
+  readonly headerRecord: number;
 }
 
 export interface CurveFitResult {
@@ -24,111 +40,70 @@ export interface CurveFitResult {
   readonly evaluate: (x: number) => number;
 }
 
-function parseLocaleFloat(raw: string, commaDecimals: boolean): number {
+function parseLocaleFloat(raw: string, allowCommaDecimals: boolean): number {
   const trimmed = raw.trim();
-  if (!trimmed) return Number.NaN;
-  const normalized = commaDecimals ? trimmed.replace(/,/g, '.') : trimmed;
+  const normalized = allowCommaDecimals ? trimmed.replace(',', '.') : trimmed;
+  // Number('0x10') and Number(' ') are not measurements. Reject non-decimal tokens.
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized)) return Number.NaN;
   const val = Number(normalized);
   return Number.isFinite(val) ? val : Number.NaN;
 }
 
-function isNumericCell(raw: string, commaDecimals: boolean): boolean {
-  const n = parseLocaleFloat(raw, commaDecimals);
-  return Number.isFinite(n);
+/** Preserve actual header units without guessing, converting or inferring SI. */
+function columnUnit(header: string): string | null {
+  const match = header.match(/(?:\(([^()]+)\)|\[([^\[\]]+)\])\s*$/);
+  return (match?.[1] ?? match?.[2])?.trim() || null;
 }
 
-/**
- * 兼容标准 CSV、Phyphox (分号 `;` / 制表符 `\t` + 欧式逗号小数) 与 Tracker 多表头 CSV 的通用解析器
- */
 export function parsePhysicsCsv(text: string): ParsedPhysicsCsv {
-  const cleanedLines = text
-    .replace(/\r\n/g, '\n')
-    .replace(/\r/g, '\n')
-    .split('\n')
-    .filter((line) => line.trim().length > 0 && !line.trim().startsWith('#'));
-
-  if (cleanedLines.length < 2) {
-    throw new Error('CSV input must contain at least a header row and one data row.');
-  }
-
-  // Detect delimiter from first 5 non-empty lines
-  const sampleBlock = cleanedLines.slice(0, Math.min(5, cleanedLines.length)).join('\n');
-  const semicolonCount = (sampleBlock.match(/;/g) ?? []).length;
-  const tabCount = (sampleBlock.match(/\t/g) ?? []).length;
-  const commaCount = (sampleBlock.match(/,/g) ?? []).length;
-
-  let delimiter = ',';
-  if (tabCount >= semicolonCount && tabCount > 0 && tabCount >= cleanedLines.slice(0, 5).length) {
-    delimiter = '\t';
-  } else if (semicolonCount > 0 && semicolonCount >= cleanedLines.slice(0, 5).length) {
-    delimiter = ';';
-  } else if (commaCount === 0 && semicolonCount > 0) {
-    delimiter = ';';
-  }
-
-  // Check if decimal comma is used when delimiter is ';' or '\t'
-  const commaDecimals =
-    delimiter !== ',' && /^-?\d+,\d+/.test(cleanedLines[cleanedLines.length - 1]!.trim());
-
-  const parsed = Papa.parse<string[]>(cleanedLines.join('\n'), {
-    delimiter,
-    skipEmptyLines: true
+  if (typeof text !== 'string' || text.length > CSV_LIMITS.characters) throw new Error('CSV exceeds input size limit.');
+  const parsed = Papa.parse<string[]>(text.replace(/^\uFEFF/, ''), {
+    delimitersToGuess: [',', ';', '\t'], comments: '#', skipEmptyLines: 'greedy'
   });
-
-  const grid = parsed.data
-    .map((row) => row.map((cell) => cell.trim()))
-    .filter((row) => row.some((c) => c.length > 0));
-
-  // Locate first row whose cells are predominantly numeric (handles Tracker multi-row title headers)
-  let firstDataRowIdx = -1;
-  for (let r = 0; r < grid.length; r++) {
-    const row = grid[r]!;
-    const nonEmpty = row.filter((c) => c.length > 0);
-    if (nonEmpty.length >= 2 && nonEmpty.every((c) => isNumericCell(c, commaDecimals))) {
-      firstDataRowIdx = r;
-      break;
-    }
-  }
-
-  if (firstDataRowIdx <= 0) {
-    throw new Error('Unable to locate numeric data rows preceded by column headers in CSV.');
-  }
-
-  const headerRow = grid[firstDataRowIdx - 1]!;
-  const detectedDialect: CsvDialect =
-    firstDataRowIdx >= 2
-      ? 'tracker-multirow'
-      : delimiter === ';'
-        ? 'phyphox-semicolon'
-        : delimiter === '\t'
-          ? 'phyphox-tab'
-          : 'standard-csv';
-
-  const headers = headerRow.map((h, idx) => (h.length > 0 ? h : `col_${idx}`));
+  if (parsed.errors.length) throw new Error('Malformed CSV: ' + parsed.errors[0]!.message);
+  const delimiter = parsed.meta.delimiter;
+  const commaDecimals = delimiter === ';' || delimiter === '\t';
+  const grid = parsed.data.map(row => row.map(cell => cell.trim()));
+  if (grid.length < 2) throw new Error('CSV requires a header and at least one data row.');
+  if (grid.length > CSV_LIMITS.rows + 8 || grid.some(row => row.length > CSV_LIMITS.columns))
+    throw new Error('CSV exceeds row or column limit.');
+  // Tracker commonly places a single track-name record before the actual header.
+  // Keep the header position explicit; never move it past a malformed data row.
+  let headerIndex = 0;
+  while (headerIndex < grid.length - 1 && grid[headerIndex]!.filter(Boolean).length < 2) headerIndex++;
+  const headerRow = grid[headerIndex]!;
+  if (headerRow.length < 2 || headerRow.some(cell => Number.isFinite(parseLocaleFloat(cell, commaDecimals))))
+    throw new Error('CSV must declare column headers before numeric data.');
+  const headers = headerRow.map((h, idx) => h || 'col_' + idx);
+  if (new Set(headers).size !== headers.length || headers.some(h => ['__proto__', 'prototype', 'constructor'].includes(h)))
+    throw new Error('Duplicate or unsafe CSV column header.');
+  const detectedDialect: CsvDialect = headerIndex > 0 ? 'tracker-multirow'
+    : delimiter === ';' ? 'phyphox-semicolon' : delimiter === '\t' ? 'phyphox-tab' : 'standard-csv';
   const rows: Record<string, number>[] = [];
-
-  for (let r = firstDataRowIdx; r < grid.length; r++) {
+  const rowRecords: number[] = [];
+  const issues: CsvIssue[] = [];
+  const rawRowCount = grid.length - headerIndex - 1;
+  if (rawRowCount > CSV_LIMITS.rows || rawRowCount * headers.length > CSV_LIMITS.cells) throw new Error('CSV exceeds row or cell limit.');
+  for (let r = headerIndex + 1; r < grid.length; r++) {
     const cells = grid[r]!;
-    const record: Record<string, number> = {};
-    let hasValid = false;
+    if (cells.length > headers.length) throw new Error('CSV record ' + (r+1) + ' has extra columns.');
+    const entries: [string, number][] = [];
     for (let c = 0; c < headers.length; c++) {
-      const val = parseLocaleFloat(cells[c] ?? '', commaDecimals);
-      if (Number.isFinite(val)) {
-        record[headers[c]!] = val;
-        hasValid = true;
+      const raw = cells[c] ?? '';
+      const val = parseLocaleFloat(raw, commaDecimals);
+      if (Number.isFinite(val)) entries.push([headers[c]!, val]);
+      else {
+        if(issues.length>=CSV_LIMITS.issues)throw new Error('CSV exceeds invalid-cell limit.');
+        issues.push({record: r + 1, column: headers[c]!, reason: raw ? 'invalid' : 'missing'});
       }
     }
-    if (hasValid) {
-      rows.push(record);
-    }
+    // Preserve even entirely invalid rows so exclusions are auditable.
+    rows.push(Object.fromEntries(entries));
+    rowRecords.push(r + 1);
   }
-
-  return {
-    headers,
-    rows,
-    rawRowCount: grid.length - firstDataRowIdx,
-    detectedDialect
-  };
+  if (!rows.some(row => Object.keys(row).length > 0)) throw new Error('CSV contains no finite numeric data.');
+  return {headers, columns: headers.map(header => ({header, unit: columnUnit(header)})), rows, rowRecords,
+    rawRowCount, detectedDialect, issues, headerRecord: headerIndex + 1};
 }
 
 function solveLinearSystem(A: number[][], b: number[]): number[] {
@@ -169,68 +144,57 @@ function solveLinearSystem(A: number[][], b: number[]): number[] {
   return mat.map((row) => row[n]!);
 }
 
+function finitePairs(xs:readonly number[],ys:readonly number[],minimum:number) {
+  if(xs.length!==ys.length||xs.length<minimum||xs.some(x=>!Number.isFinite(x))||ys.some(y=>!Number.isFinite(y)))
+    throw new Error('Fit requires matching finite numeric samples.');
+}
+function centeredMean(values:readonly number[]):number {
+  const origin=values[0]!;
+  return origin+values.reduce((sum,value)=>sum+(value-origin)/values.length,0);
+}
 function computeFitMetrics(ys: readonly number[], predicted: readonly number[]): {
-  rSquared: number;
-  rmse: number;
+  rSquared: number; rmse: number;
 } {
-  const n = ys.length;
-  let meanY = 0;
-  for (let i = 0; i < n; i++) meanY += ys[i]!;
-  meanY /= n;
-
-  let ssRes = 0;
-  let ssTot = 0;
-  for (let i = 0; i < n; i++) {
-    const err = ys[i]! - predicted[i]!;
-    ssRes += err * err;
-    const dev = ys[i]! - meanY;
-    ssTot += dev * dev;
+  finitePairs(ys,predicted,1);
+  const meanY=centeredMean(ys);
+  let scale=0;
+  for(let i=0;i<ys.length;i++)scale=Math.max(scale,Math.abs(ys[i]!-meanY),Math.abs(ys[i]!-predicted[i]!));
+  if(!Number.isFinite(scale))throw new Error('Fit residual overflow.');
+  if(scale===0)return {rSquared:1,rmse:0};
+  let ssRes=0,ssTot=0;
+  for(let i=0;i<ys.length;i++){
+    ssRes+=((ys[i]!-predicted[i]!)/scale)**2;
+    ssTot+=((ys[i]!-meanY)/scale)**2;
   }
-
-  const rmse = Math.sqrt(ssRes / n);
-  const rSquared = ssTot > 1e-15 ? Math.max(0, 1 - ssRes / ssTot) : ssRes < 1e-12 ? 1 : 0;
-  return { rSquared, rmse };
+  // Retain actual negative R² for poor fits. The legacy numeric convention
+  // for constant Y is not used by the experiment record (which stores null).
+  return {rSquared:ssTot>0?1-ssRes/ssTot:0,rmse:scale*Math.sqrt(ssRes/ys.length)};
 }
 
-/**
- * 最小二乘线性拟合 y = k*x + b
- */
+/** Center and scale the independent variable before evaluating least squares.
+ * Avoid cancellation in n*sum(x²)-sum(x)² and arbitrary absolute thresholds. */
 export function fitLinear(xs: readonly number[], ys: readonly number[]): CurveFitResult {
-  if (xs.length !== ys.length || xs.length < 2) {
-    throw new Error('fitLinear requires matching xs/ys arrays with at least 2 points.');
+  finitePairs(xs,ys,2);
+  const meanX=centeredMean(xs),meanY=centeredMean(ys);
+  let scaleX=0,scaleY=0;
+  for(let i=0;i<xs.length;i++){
+    scaleX=Math.max(scaleX,Math.abs(xs[i]!-meanX));
+    scaleY=Math.max(scaleY,Math.abs(ys[i]!-meanY));
   }
-  const n = xs.length;
-  let sumX = 0;
-  let sumY = 0;
-  let sumXX = 0;
-  let sumXY = 0;
-  for (let i = 0; i < n; i++) {
-    const x = xs[i]!;
-    const y = ys[i]!;
-    sumX += x;
-    sumY += y;
-    sumXX += x * x;
-    sumXY += x * y;
+  if(!(scaleX>0)||!Number.isFinite(scaleX)||!Number.isFinite(scaleY))
+    throw new Error('Linear fit requires a finite nonzero X range.');
+  let variance=0,covariance=0;
+  for(let i=0;i<xs.length;i++){
+    const dx=(xs[i]!-meanX)/scaleX,dy=scaleY===0?0:(ys[i]!-meanY)/scaleY;
+    variance+=dx*dx;covariance+=dx*dy;
   }
-  const denom = n * sumXX - sumX * sumX;
-  const slope = Math.abs(denom) > 1e-14 ? (n * sumXY - sumX * sumY) / denom : 0;
-  const intercept = (sumY - slope * sumX) / n;
-
-  const evaluate = (x: number) => slope * x + intercept;
-  const { rSquared, rmse } = computeFitMetrics(
-    ys,
-    xs.map((x) => evaluate(x))
-  );
-
-  return {
-    kind: 'linear',
-    params: [slope, intercept],
-    paramLabels: ['k', 'b'],
-    rSquared,
-    rmse,
-    formulaLatex: `y = ${slope.toFixed(4)}x ${intercept >= 0 ? '+' : '-'} ${Math.abs(intercept).toFixed(4)}`,
-    evaluate
-  };
+  const slope=scaleY===0?0:(covariance/variance)*(scaleY/scaleX);
+  const intercept=meanY-slope*meanX;
+  if(!Number.isFinite(slope)||!Number.isFinite(intercept))throw new Error('Linear fit parameter overflow.');
+  const evaluate=(x:number)=>meanY+slope*(x-meanX);
+  const {rSquared,rmse}=computeFitMetrics(ys,xs.map(evaluate));
+  return {kind:'linear',params:[slope,intercept],paramLabels:['k','b'],rSquared,rmse,
+    formulaLatex:'y = '+slope.toPrecision(6)+'x '+(intercept>=0?'+ ':'- ')+Math.abs(intercept).toPrecision(6),evaluate};
 }
 
 /**
@@ -241,6 +205,8 @@ export function fitPolynomial(
   ys: readonly number[],
   degree = 2
 ): CurveFitResult {
+  if (!Number.isSafeInteger(degree) || degree < 1 || degree > 10) throw new Error('Polynomial degree must be an integer from 1 to 10.');
+  finitePairs(xs,ys,degree+1);
   if (xs.length !== ys.length || xs.length <= degree) {
     throw new Error(`fitPolynomial degree ${degree} requires at least ${degree + 1} points.`);
   }
@@ -389,6 +355,7 @@ function runLevenbergMarquardt(
  * 指数衰减/增长 LM 拟合：y = a * exp(b * x) + c
  */
 export function fitExponential(xs: readonly number[], ys: readonly number[]): CurveFitResult {
+  finitePairs(xs,ys,3);
   if (xs.length !== ys.length || xs.length < 3) {
     throw new Error('fitExponential requires at least 3 data points.');
   }
@@ -430,6 +397,7 @@ export function fitExponential(xs: readonly number[], ys: readonly number[]): Cu
  * 阻尼简谐振动 LM 拟合：y(t) = A * exp(-gamma * t) * cos(omega * t + phi) + y0
  */
 export function fitDampedHarmonic(ts: readonly number[], ys: readonly number[]): CurveFitResult {
+  finitePairs(ts,ys,6);
   if (ts.length !== ys.length || ts.length < 6) {
     throw new Error('fitDampedHarmonic requires at least 6 data points.');
   }
@@ -447,7 +415,7 @@ export function fitDampedHarmonic(ts: readonly number[], ys: readonly number[]):
   yMean /= n;
   const y0Guess = 0.5 * (yMin + yMax);
   const ampGuess = Math.max(1e-6, 0.5 * (yMax - yMin));
-  const dtAvg = (ts[n - 1]! - ts[0]!) / Math.max(1, n - 1);
+  const dtAvg = requireUniformSampleInterval(ts);
 
   // Estimate dominant angular frequency from FFT spectrum
   let omegaGuess = 2 * Math.PI / Math.max(dtAvg * 8, ts[n - 1]! - ts[0]!);
@@ -503,7 +471,7 @@ export function fitDampedHarmonic(ts: readonly number[], ys: readonly number[]):
     paramLabels: ['A', 'gamma', 'omega', 'phi', 'y_0'],
     rSquared,
     rmse,
-    formulaLatex: `y(t) = ${fitted[0]!.toFixed(3)} e^{-${fitted[1]!.toFixed(4)}t}\\cos(${fitted[2]!.toFixed(3)}t ${fitted[3]! >= 0 ? '+' : '-'} ${Math.abs(fitted[3]!).toFixed(3)})`,
+    formulaLatex: 'y = '+fitted[0]!.toPrecision(6)+' e^{'+(-fitted[1]!).toPrecision(6)+'u}\\cos('+fitted[2]!.toPrecision(6)+'u '+(fitted[3]!>=0?'+ ':'- ')+Math.abs(fitted[3]!).toPrecision(6)+') '+(fitted[4]!>=0?'+ ':'- ')+Math.abs(fitted[4]!).toPrecision(6)+',\\quad u=x-('+ts[0]!.toPrecision(10)+')',
     evaluate
   };
 }

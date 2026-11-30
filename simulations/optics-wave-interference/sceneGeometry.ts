@@ -7,7 +7,7 @@ export function makeOpticsProfile(p:WaveOpticsParams):Profile{
   const key=JSON.stringify(p);if(profileCache?.key===key)return profileCache.value;
   const m=computeKeyOpticsMetrics(p),lambda=p.wavelengthNm*1e-3;
   const wedge=p.mode==='thin-film-wedge',ring=p.mode==='newtons-rings';
-  const max=wedge?20:ring?Math.min(5,p.lensRadiusR*100):Math.min(1,Math.max(.25,2.2*lambda/p.slitWidthMicron));
+  const max=wedge?20:ring?Math.min(5,p.lensRadiusR*100):Math.min(1,Math.max(p.slitWidthMicron>12||p.gratingPitchMicron>30?.005:.25,2.2*lambda/p.slitWidthMicron,(p.slitWidthMicron>12||p.gratingPitchMicron>30)&&p.slitCountN>1?2*lambda/p.gratingPitchMicron:0));
   const min=wedge?0:-max,span=max-min;
   const evaluator=(x:number)=>wedge?evalThinFilmIntensity(x,p):ring?evalNewtonRingIntensity(x,p):evalFraunhoferGratingIntensity(x,p);
   const points:Sample[]=[],marks:{u:number}[]=[];
@@ -25,7 +25,7 @@ export function makeOpticsProfile(p:WaveOpticsParams):Profile{
   }
   for(const mark of marks){const v=evaluator(min+span*mark.u);if(v!==undefined)points.push({u:mark.u,intensity:v});}
   points.sort((a,b)=>a.u-b.u);
-  const ticks=Array.from({length:5},(_,i)=>{const u=i/4,v=min+span*u;return {u,label:wedge||ring?v.toFixed(1):v.toFixed(2)}});
+  const ticks=Array.from({length:5},(_,i)=>{const u=i/4,v=min+span*u;return {u,label:wedge||ring?v.toFixed(1):v.toFixed(max<.05?4:2)}});
   const value={min,max,axis:wedge?'x / mm':ring?'径向截面 / mm':'sin θ',points,ticks,marks};
   profileCache={key,value};return value;
 }

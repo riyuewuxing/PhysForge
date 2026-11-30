@@ -63,7 +63,7 @@ import type {ThermoCycleMdState} from '../../../../simulations/thermo-cycles-kin
 import type {ThermoGasState} from '../../../../simulations/thermo-piston-gas-laws/engine.js';
 import type {GravityAssistRendezvousState} from '../../../../simulations/stse-gravity-assist-rendezvous/engine.js';
 import type { ClassroomTheme, TelemetrySummary } from '../store/useClassroomStore.js';
-import { isSimulationPluginV3, resolvePluginParams } from '@physforge/sim-sdk';
+import { isSimulationPluginV3, resolvePluginParams, resolveAndDrawLabels, type CanvasLabel } from '@physforge/sim-sdk';
 import type {
   StoryDeck,
   StoryRunner,
@@ -90,7 +90,7 @@ import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } 
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView, storyCameraDuration,
-  storyViewToCamera, validStoryView2D, validStoryView3D, type StorySpatialCommand, type StoryView2D } from '../presentation/storyCamera.js';
+  storyViewToCamera, validStoryView2D, validStoryView3D, type StorySpatialCommand, type StoryView2D, type StoryCameraCapture, type PaintedSpatialCamera } from '../presentation/storyCamera.js';
 
 const LazyThreeStage = React.lazy(() =>
   import('../stage/ThreeStage.js').then((m) => ({ default: m.ThreeStage }))
@@ -147,16 +147,24 @@ function getDefaultScopeChannels(
   return [defaultA ?? channels[0]?.key ?? '', defaultB ?? defaultA ?? channels[1]?.key ?? ''];
 }
 
+export interface SampleContext {
+  readonly modelId:string;
+  readonly modelVersion:string;
+  readonly params:Readonly<ParamRecord>;
+  readonly units:Readonly<Record<string,string|null>>;
+}
 interface SnapshotFrame {
   t: number;
   state: unknown;
   observables: Record<string, number>;
+  context?:SampleContext;
 }
 
 export interface RecordedTelemetryFrame {
   t: number;
   state?: unknown;
   observables: Record<string, number>;
+  context?:SampleContext;
 }
 
 export interface StoryNavigation {
@@ -197,6 +205,7 @@ interface SimulationStageProps {
   onTelemetryUpdate: (summary: TelemetrySummary) => void;
   storyDeck?: StoryDeck;
   storyNavigationRef?: React.RefObject<StoryNavigation | null>;
+  storyCameraCaptureRef?: React.RefObject<StoryCameraCapture | null>;
   onStoryParams?: (modelId: string, params: ParamRecord) => void;
   onStoryBeat?: (index: number) => void;
   onStoryFreeze?: (badge: string) => void;
@@ -286,12 +295,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   onScrubTime,
   onTogglePoeMask,
   onTelemetryUpdate,
-  storyDeck, storyNavigationRef, onStoryParams, onStoryBeat, onStoryFreeze, onStoryPlaying, onStoryFbd, onStoryFrame,
+  storyDeck, storyNavigationRef, storyCameraCaptureRef, onStoryParams, onStoryBeat, onStoryFreeze, onStoryPlaying, onStoryFbd, onStoryFrame,
   onStoryLayers, onStoryView3d, onMorphProgress, onWebGLFallback
 }) => {
   const internalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasRef = canvasRefExternal ?? internalCanvasRef;
   const paintedSelectorRef = useRef<{ canvas: HTMLCanvasElement; state: unknown; params: ParamRecord; values: NonNullable<TelemetrySummary['paintedSelector']> } | null>(null);
+  const paintedFlatCameraRef = useRef<{ modelId: string; frameId: string; params: ParamRecord; canvas: HTMLCanvasElement; view: StoryView2D } | null>(null);
+  const paintedSpatialCameraRef = useRef<PaintedSpatialCamera | null>(null);
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
   const spatial = isSimulationPluginV3(plugin) ? plugin.spatial3D : undefined;
   const [heldThreeId, setHeldThreeId] = useState<string | null>(() => view3dEnabled ? plugin.meta.id : null);
@@ -330,6 +341,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const quantumStaticStage=plugin.meta.id==='modern-photoelectric-compton';
   const atomicStage=plugin.meta.id==='modern-rutherford-bohr',atomicStaticStage=atomicStage&&params.mode==='bohr';
   const nuclearStage=plugin.meta.id==='modern-nuclear-recoil-decay',nuclearStaticStage=nuclearStage&&params.mode!=='half-life-mc';
+  const mechanicsTapeStaticStage=plugin.meta.id==='exp-mechanics-error-lab'&&params.scenario==='synthetic-tape';
   const thermoStaticStage=(thermoStage&&params.mode!=='stop-pin-cylinder')||(thermalCycleStage&&params.mode!=='kinetic-md-box')||quantumStaticStage||atomicStaticStage||nuclearStaticStage||relativityStaticStage;
   const shmCameraKeyRef=useRef('');
   const morphInThisView=Boolean((presentationMode||autoFrameStage)&&spatial);
@@ -398,6 +410,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const initialStateRef = useRef<unknown>(null);
   const eventsRef = useRef<PhysicsEvent[]>([]);
   const snapshotsRef = useRef<SnapshotFrame[]>([]);
+  // Share metadata among snapshots that use the same immutable parameter object.
+  // Never infer historical parameters from the currently selected controls.
+  const sampleContextRef=useRef<{plugin:AnySimulationPlugin;params:ParamRecord;context:SampleContext}|null>(null);
+  const captureSampleContext=(p:AnySimulationPlugin,pm:ParamRecord):SampleContext=>{
+    const cached=sampleContextRef.current;
+    if(cached?.plugin===p&&cached.params===pm)return cached.context;
+    const context:SampleContext={modelId:p.meta.id,modelVersion:p.meta.version,params:{...pm},
+      units:Object.fromEntries((p.getTelemetryChannels?.(pm)??p.telemetryChannels).map(ch=>[ch.key,ch.unit??null]))};
+    sampleContextRef.current={plugin:p,params:pm,context};
+    return context;
+  };
   const lastSnapshotTRef = useRef<number>(-1);
   const simulationTimeRef = useRef(0);
   const accumulatorRef = useRef<number>(0);
@@ -605,9 +628,30 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
   useEffect(() => {
     onRegisterSnapshotsGetter?.(() =>
-      snapshotsRef.current.map((s) => ({ t: s.t, state: s.state, observables: s.observables }))
+      simStateModelIdRef.current===latestRef.current.plugin.meta.id&&simStateResetNonceRef.current===latestRef.current.resetNonce
+        ? snapshotsRef.current.map(s=>({t:s.t,state:s.state,observables:s.observables,context:s.context}))
+        : []
     );
   }, [onRegisterSnapshotsGetter]);
+
+  useEffect(() => {
+    if (!storyCameraCaptureRef) return;
+    storyCameraCaptureRef.current = (modelId, frameId) => {
+      const current = latestRef.current;
+      if (current.plugin.meta.id !== modelId || current.activeFrameId !== frameId ||
+          current.presentationMode || current.scrubTime !== null) return null;
+      if (showThreeRef.current) {
+        const painted = paintedSpatialCameraRef.current;
+        return frameId === 'ground' && painted?.modelId === modelId && painted.params === current.params
+          ? { view3D: structuredClone(painted.view), durationMs: 0 } : null;
+      }
+      const painted = paintedFlatCameraRef.current;
+      return painted && painted.canvas === canvasRef.current && painted.modelId === modelId &&
+        painted.frameId === frameId && painted.params === current.params
+        ? { view2D: { ...painted.view }, durationMs: 0 } : null;
+    };
+    return () => { storyCameraCaptureRef.current = null; };
+  }, [storyCameraCaptureRef, canvasRef]);
 
   const readDisplayedFrame = (expectedModelId = latestRef.current.plugin.meta.id) => {
     if (latestRef.current.plugin.meta.id !== expectedModelId) return null;
@@ -809,9 +853,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fresh=inductionSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const panelNode=document.querySelector<HTMLElement>(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const panel=panelNode?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
+        const right=panelNode?.dataset.layout==='docked'?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const controlBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const bottom=hudTop===null?controlBottom:Math.min(controlBottom,hudTop-14);
         inductionSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
@@ -1394,13 +1439,20 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     if (drawState !== null) {
       const layerSet = readDisplayedLayers();
+      const contactSharedLabels: CanvasLabel[] | undefined = p.meta.id === 'mech-block-conveyor' && showFbd && !masked ? [] : undefined;
       // The S02 readout is screen-space, not world-space. Keep it below the
       // fullscreen title and left of the formula card using the shell's layout
       // (left 68px, top 24px, formula width min(320px,38vw), right 24px).
       const presentationReadoutArea = p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
         : undefined;
-      p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea, ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}) }, layerSet);
+      if (contactSharedLabels) {
+        // Preserve the velocity and ground-friction layers; only the block
+        // friction vector is already owned by the generic FBD overlay.
+        (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels);
+      } else {
+        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea, ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}) }, layerSet);
+      }
 
       // An acknowledgement is produced only after the real selector drawing call.
       if (p.meta.id === 'stse-em-devices-suite' && pm.device === 'velocity-selector' &&
@@ -1441,9 +1493,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors')){
           renderAutoFbdToCanvas(ctx, {
             vectors,
-            viewport: vp,
+            viewport: contactSharedLabels ? { ...vp, theme: currentTheme } : vp,
             frameOrigin: { x: 0, y: 0 },
-            showComponents: showFbdComp
+            showComponents: showFbdComp,
+            ...(contactSharedLabels ? { sharedLabels: contactSharedLabels } : {})
           });
         }
         if (vectors.length !== fbdCountRef.current) {
@@ -1454,6 +1507,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         fbdCountRef.current = 0;
         setFbdCount(0);
       }
+
+      if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height);
 
       // V2 画布直操手柄渲染
       if (!masked && v2.getControlHandles) {
@@ -1564,6 +1619,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
 
     ctx.restore();
+    if (storyCameraCaptureRef) {
+      const view = cameraToStoryView(cameraRef.current, baseVp, baseScaleRef.current);
+      paintedFlatCameraRef.current = drawState !== null && validStoryView2D(view) && view.zoom >= 0.0001 && view.zoom <= 20
+        ? { modelId: p.meta.id, frameId: latestRef.current.activeFrameId, params: pm, canvas, view } : null;
+    }
     if(p.meta.id==='builder-optics-ray'&&frame&&drawState!==null){
       canvas.dataset.b3Rendered=JSON.stringify({t:frame.t,mode:pm.sceneMode,...p.engine.computeObservables(drawState,pm)});
     }
@@ -1682,7 +1742,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const { channelA: chA, channelB: chB } = latestRef.current;
     const ts: number[] = new Array(snaps.length);
     const circuit=latestRef.current.plugin.meta.id==='builder-circuit-mna';
-    const mechanics=['comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','builder-mechanics-lab','mech-kinematics-chase','mech-dynamic-equilibrium','mech-constrained-velocity','mech-projectile-coupling','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd','thermo-piston-gas-laws','thermo-cycles-kinetic-md','modern-rutherford-bohr','modern-nuclear-recoil-decay'].includes(latestRef.current.plugin.meta.id)||latestRef.current.plugin.meta.id==='builder-custom-ode-lab'||latestRef.current.plugin.meta.id==='stse-gravity-assist-rendezvous'||(latestRef.current.plugin.meta.id==='stse-em-launch-regen-brake'&&latestRef.current.params.mode==='regen-brake');
+    const x01Scope=latestRef.current.plugin.meta.id==='exp-mechanics-error-lab'&&latestRef.current.params.scenario!=='synthetic-tape';
+    const mechanics=x01Scope||['comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','builder-mechanics-lab','mech-kinematics-chase','mech-dynamic-equilibrium','mech-constrained-velocity','mech-projectile-coupling','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd','thermo-piston-gas-laws','thermo-cycles-kinetic-md','modern-rutherford-bohr','modern-nuclear-recoil-decay'].includes(latestRef.current.plugin.meta.id)||latestRef.current.plugin.meta.id==='builder-custom-ode-lab'||latestRef.current.plugin.meta.id==='stse-gravity-assist-rendezvous'||(latestRef.current.plugin.meta.id==='stse-em-launch-regen-brake'&&latestRef.current.params.mode==='regen-brake');
     const seriesA: (number|null)[] = new Array(snaps.length);
     const seriesB: (number|null)[] = new Array(snaps.length);
     for (let i = 0; i < snaps.length; i++) {
@@ -1699,6 +1760,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       uplotWrapRef.current.dataset.sampleCount = String(plot.data[0].length);
       uplotWrapRef.current.dataset.plotChannelA = chA;
       uplotWrapRef.current.dataset.plotChannelB = chB;
+      if(x01Scope)uplotWrapRef.current.dataset.x01LastSample=JSON.stringify({t:plot.data[0].at(-1)??null,a:plot.data[1]?.at(-1)??null,b:plot.data[2]?.at(-1)??null});
       const emptyCircuit = (mechanics||(circuit && latestRef.current.params.topology !== 'divider-lamp')) && snaps.length < 2;
       uplotWrapRef.current.style.visibility = emptyCircuit ? 'hidden' : '';
       if (circuitScopeEmptyRef.current) circuitScopeEmptyRef.current.style.display = emptyCircuit ? 'grid' : 'none';
@@ -1748,7 +1810,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     simStateModelIdRef.current = p.meta.id;
     simStateResetNonceRef.current = latestRef.current.resetNonce;
     eventsRef.current = [];
-    snapshotsRef.current = [{ t: 0, state: init, observables: obs0 }];
+    snapshotsRef.current = [{ t: 0, state: init, observables: obs0, context:captureSampleContext(p,pm) }];
     lastSnapshotTRef.current = 0;
     simulationTimeRef.current = 0;
     accumulatorRef.current = 0;
@@ -1783,12 +1845,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   useEffect(() => {
     if (!storyDeck || storyDeck.modelId !== plugin.meta.id) return;
     let disposed = false;
+    const isCurrent = () => !disposed && requestedStoryDeckRef.current === storyDeck && latestRef.current.plugin.meta.id === storyDeck.modelId;
     storyOwnerRef.current = storyDeck;
     storyParamsRef.current = latestRef.current.params;
     storyLastSyncRef.current = -Infinity;
     const navigate = (action: (runner: StoryRunner, now: number) => boolean) => {
       const runner = storyRunnerRef.current;
-      if (!runner || disposed) return false;
+      if (!runner || !isCurrent()) return false;
       const now = performance.now();
       const changed = action(runner, now);
       if (changed) {
@@ -1799,12 +1862,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       return changed;
     };
     void import('../presentation/StoryStageHud.js').then(({ createStoryRunner }) => {
-      if (disposed) return;
+      if (!isCurrent()) return;
       const runner = createStoryRunner(storyDeck, {
         getCurrentParams: () => latestRef.current.params,
         applyParamsImperative: (patch) => {
           const { plugin: p, params: pm } = latestRef.current;
-          if (p.meta.id !== storyDeck.modelId) return;
+          if (!isCurrent() || p.meta.id !== storyDeck.modelId) return;
           const merged: ParamRecord = { ...pm };
           for (const [key, value] of Object.entries(patch)) {
             if (typeof value === 'number' || typeof value === 'string' || typeof value === 'boolean') merged[key] = value;
@@ -1895,7 +1958,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       };
       navigate((r, now) => r.next(now));
     }).catch(() => {
-      if (!disposed) storyCallbacksRef.current.onStoryFreeze?.('分镜模块加载失败，请重新进入分镜模式');
+      if (isCurrent()) storyCallbacksRef.current.onStoryFreeze?.('分镜模块加载失败，请重新进入分镜模式');
     });
     return () => {
       disposed = true;
@@ -1914,15 +1977,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     };
   }, [storyDeck, plugin.meta.id, storyNavigationRef]);
 
-  // M03 uses the same measured-sample contract as the other analytical models.
+  // M03 and X01 use the same measured-sample contract as the other analytical models.
   // Publish its paused frame before paint, without changing continuous cadence.
   useLayoutEffect(()=>{
     const current=latestRef.current;
-    if(!['comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','mech-constrained-velocity','mech-projectile-coupling','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd','thermo-piston-gas-laws','thermo-cycles-kinetic-md','modern-rutherford-bohr','modern-nuclear-recoil-decay'].includes(current.plugin.meta.id)&&current.plugin.meta.id!=='stse-gravity-assist-rendezvous'&&!(current.plugin.meta.id==='stse-em-launch-regen-brake'&&current.params.mode==='regen-brake')||isPlaying)return;
+    if(!['comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','mech-constrained-velocity','mech-projectile-coupling','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd','thermo-piston-gas-laws','thermo-cycles-kinetic-md','modern-rutherford-bohr','modern-nuclear-recoil-decay'].includes(current.plugin.meta.id)&&current.plugin.meta.id!=='stse-gravity-assist-rendezvous'&&!(current.plugin.meta.id==='stse-em-launch-regen-brake'&&current.params.mode==='regen-brake')&&!(current.plugin.meta.id==='exp-mechanics-error-lab'&&current.params.scenario!=='synthetic-tape')||isPlaying)return;
     if(current.scrubTime===null&&simStateModelIdRef.current===current.plugin.meta.id&&
       simStateResetNonceRef.current===current.resetNonce&&simStateRef.current!==null&&simulationTimeRef.current>lastSnapshotTRef.current){
       const state=simStateRef.current,t=simulationTimeRef.current;
-      snapshotsRef.current.push({t,state,observables:current.plugin.engine.computeObservables(state,current.params)});
+      snapshotsRef.current.push({t,state,observables:current.plugin.engine.computeObservables(state,current.params),context:captureSampleContext(current.plugin,current.params)});
       if(snapshotsRef.current.length>snapshotLimit(latestRef.current.plugin.meta.id))snapshotsRef.current.shift();
       lastSnapshotTRef.current=t;
     }
@@ -1940,7 +2003,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           simStateResetNonceRef.current === current.resetNonce && simStateRef.current !== null &&
           simulationTimeRef.current > lastSnapshotTRef.current) {
         const state = simStateRef.current, t = simulationTimeRef.current;
-        snapshotsRef.current.push({ t, state, observables: current.plugin.engine.computeObservables(state, current.params) });
+        snapshotsRef.current.push({ t, state, observables: current.plugin.engine.computeObservables(state, current.params), context:captureSampleContext(current.plugin,current.params) });
         if (snapshotsRef.current.length > snapshotLimit(latestRef.current.plugin.meta.id)) snapshotsRef.current.shift();
         lastSnapshotTRef.current = t;
       }
@@ -1968,15 +2031,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     simulationTimeRef.current = stepT;
     simStateRef.current = cur;
     const obs = plugin.engine.computeObservables(cur, params);
-    if(stepT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:stepT,state:cur,observables:obs};
-    else snapshotsRef.current.push({ t: stepT, state: cur, observables: obs });
+    if(stepT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:stepT,state:cur,observables:obs,context:captureSampleContext(plugin,params)};
+    else snapshotsRef.current.push({ t: stepT, state: cur, observables: obs, context:captureSampleContext(plugin,params) });
     if (snapshotsRef.current.length > snapshotLimit(latestRef.current.plugin.meta.id)) {
       snapshotsRef.current.shift();
     }
     lastSnapshotTRef.current = stepT;
 
     renderFrameToCanvas();
-    syncUPlotData(['comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd'].includes(latestRef.current.plugin.meta.id));
+    syncUPlotData(latestRef.current.plugin.meta.id==='exp-mechanics-error-lab'||['comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd'].includes(latestRef.current.plugin.meta.id));
     emitTelemetrySummary(true);
   }, [stepOnceNonce]);
 
@@ -2202,8 +2265,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(res.halt){latestRef.current.isPlaying=false;storyCallbacksRef.current.onStoryPlaying?.(false);}
         if (freezeHit || simT - lastSnapshotTRef.current >= snapshotInterval(p.meta.id)-1e-10) {
           const obs = armedObs ?? p.engine.computeObservables(cur, pm);
-          if(simT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:simT,state:cur,observables:obs};
-          else snapshotsRef.current.push({ t: simT, state: cur, observables: obs });
+          if(simT===lastSnapshotTRef.current)snapshotsRef.current[snapshotsRef.current.length-1]={t:simT,state:cur,observables:obs,context:captureSampleContext(p,pm)};
+          else snapshotsRef.current.push({ t: simT, state: cur, observables: obs, context:captureSampleContext(p,pm) });
           if (snapshotsRef.current.length > snapshotLimit(latestRef.current.plugin.meta.id)) {
             snapshotsRef.current.shift();
           }
@@ -2249,7 +2312,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const equilibriumScope=plugin.meta.id==='mech-dynamic-equilibrium';
   const constrainedScope=plugin.meta.id==='mech-constrained-velocity';
   const projectileScope=plugin.meta.id==='mech-projectile-coupling';
-  const measuredScope=circuitScope||mechanicsScope||odeScope||chaseScope||equilibriumScope||constrainedScope||projectileScope||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||electroStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||magneticStage||waveStage||rippleStage||thermoStage||thermalCycleStage||atomicStage||nuclearStage||orbitCompareStage;
+  const x01Scope=plugin.meta.id==='exp-mechanics-error-lab'&&!mechanicsTapeStaticStage;
+  const measuredScope=x01Scope||circuitScope||mechanicsScope||odeScope||chaseScope||equilibriumScope||constrainedScope||projectileScope||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||electroStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||magneticStage||waveStage||rippleStage||thermoStage||thermalCycleStage||atomicStage||nuclearStage||orbitCompareStage;
   const contactPair=contactStage&&((channelA==='vBlock'&&channelB==='vCarrier')||(channelA==='vCarrier'&&channelB==='vBlock'));
   const semanticScope=heroScope||measuredScope;
   const splitScopeUnits = semanticScope && !!specA && !!specB && (specA.unit !== specB.unit||(orbitScope&&params.mode==='binary-lagrange'&&specA.key!==specB.key));
@@ -2379,6 +2443,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       <div
         ref={stageBoxRef}
         data-testid="stage-canvas-box"
+        data-viewport-zoom-percent={zoomPercent}
         className="absolute inset-0 min-h-0 rounded-xl overflow-hidden border"
         style={{
           borderColor: 'var(--pf-border)',
@@ -2401,6 +2466,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               params={params}
               getFrameParams={() => latestRef.current.params}
               storyCameraCommandRef={storySpatialCommandRef}
+              paintedCameraRef={paintedSpatialCameraRef}
               activeLayers={threeLayers}
               getFrameLayers={readDisplayedLayers}
               presentationMode={presentationMode}
@@ -2698,10 +2764,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         )}
       </div>
 
-      {!presentationMode && !oscilloscopeCollapsed && !transformerStage && !waveOpticsStage && !thermoStaticStage && (
+      {!presentationMode && !oscilloscopeCollapsed && !transformerStage && !waveOpticsStage && !thermoStaticStage && !mechanicsTapeStaticStage && (
         <div data-testid="floating-scope-dock" data-scope-units={splitScopeUnits ? 'separate' : 'shared'} className={`pf-floating-glass pf-compact-scope absolute bottom-3 left-1/2 z-10 w-[min(410px,calc(100%-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 px-3 pt-2 shadow-2xl ${heroScope ? 'pf-hero-scope' : ''}`}>
           <div className="mb-1 flex h-7 items-center justify-between gap-2 text-xs">
-            <span className="shrink-0 font-semibold" style={{color:equilibriumScope?'var(--pf-text-muted)':undefined}} title={equilibriumScope?'准静态参数扫描时间，不是物体运动时间':undefined}>{equilibriumScope?'示波器 · 演示':'示波器'}</span>
+            <span className="shrink-0 font-semibold" style={{color:equilibriumScope?'var(--pf-text-muted)':undefined}} title={x01Scope?'运行采样时间，不是纸带各测点的打点时刻':equilibriumScope?'准静态参数扫描时间，不是物体运动时间':undefined}>{x01Scope||equilibriumScope?'示波器 · 演示':'示波器'}</span>
             <div className="flex min-w-0 items-center gap-1.5">
               <button
                 type="button"
@@ -2751,7 +2817,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           <div className={`relative overflow-hidden ${heroScope ? 'pf-hero-scope-chart' : measuredScope ? 'h-[104px]' : 'h-[76px]'}`}>
             <div ref={uplotWrapRef} data-testid="uplot-container" className="w-full" />
             {heroScope && <div data-testid="scope-empty" className="pf-scope-empty absolute inset-0 place-items-center text-xs" style={{color:'var(--pf-text-muted)'}}>运行或单步后显示真实采样曲线</div>}
-            {measuredScope && <div ref={circuitScopeEmptyRef} data-testid={relativityStage?'f12-scope-empty':advancedStage?'f11-scope-empty':rollingStage?'f10-scope-empty':atomicStage?'f04-scope-empty':thermalCycleStage?'f02-scope-empty':thermoStage?'f01-scope-empty':rippleStage?'ripple-scope-empty':waveStage?'wave-scope-empty':magneticStage?'magnetic-scope-empty':lcStage?'lc-scope-empty':generatorStage?'generator-scope-empty':eddyStage?'eddy-scope-empty':wireStage?'wire-scope-empty':acStage?'ac-scope-empty':capacitorStage?'capacitor-scope-empty':electroStage?'electro-scope-empty':shmStage?'shm-scope-empty':collisionStage?'collision-scope-empty':springStage?'spring-scope-empty':turntableStage?'turntable-scope-empty':verticalStage?'vertical-scope-empty':contactStage?'contact-scope-empty':equilibriumScope?'equilibrium-scope-empty':constrainedScope?'constrained-scope-empty':projectileScope?'projectile-scope-empty':chaseScope?'chase-scope-empty':odeScope?'ode-scope-empty':mechanicsScope?'b4-scope-empty':'b2-scope-empty'} className="absolute inset-0 place-items-center text-xs" style={{display:'grid',color:'var(--pf-text-muted)'}}>运行或单步后显示真实采样曲线</div>}
+            {measuredScope && <div ref={circuitScopeEmptyRef} data-testid={x01Scope?'x01-scope-empty':relativityStage?'f12-scope-empty':advancedStage?'f11-scope-empty':rollingStage?'f10-scope-empty':atomicStage?'f04-scope-empty':thermalCycleStage?'f02-scope-empty':thermoStage?'f01-scope-empty':rippleStage?'ripple-scope-empty':waveStage?'wave-scope-empty':magneticStage?'magnetic-scope-empty':lcStage?'lc-scope-empty':generatorStage?'generator-scope-empty':eddyStage?'eddy-scope-empty':wireStage?'wire-scope-empty':acStage?'ac-scope-empty':capacitorStage?'capacitor-scope-empty':electroStage?'electro-scope-empty':shmStage?'shm-scope-empty':collisionStage?'collision-scope-empty':springStage?'spring-scope-empty':turntableStage?'turntable-scope-empty':verticalStage?'vertical-scope-empty':contactStage?'contact-scope-empty':equilibriumScope?'equilibrium-scope-empty':constrainedScope?'constrained-scope-empty':projectileScope?'projectile-scope-empty':chaseScope?'chase-scope-empty':odeScope?'ode-scope-empty':mechanicsScope?'b4-scope-empty':'b2-scope-empty'} className="absolute inset-0 place-items-center text-xs" style={{display:'grid',color:'var(--pf-text-muted)'}}>运行或单步后显示真实采样曲线</div>}
             {poeMasked && (
               <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-slate-950/85 text-xs font-semibold text-amber-300">
                 示波器曲线已在 POE 预测阶段遮蔽
@@ -2760,7 +2826,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           </div>
         </div>
       )}
-      {!presentationMode && oscilloscopeCollapsed && !transformerStage && !waveOpticsStage && !thermoStaticStage && (
+      {!presentationMode && oscilloscopeCollapsed && !transformerStage && !waveOpticsStage && !thermoStaticStage && !mechanicsTapeStaticStage && (
         <button
           type="button"
           data-testid="btn-expand-oscilloscope"

@@ -44,6 +44,7 @@ export interface StageSnapshotPayload {
   paramSchema: readonly AnyParamFieldSpec[];
   canMorph: boolean;
   freezeBadge: string | null;
+  lessonProgress?: { index: number; count: number; preview: boolean; transitioning: boolean };
 }
 
 export type SyncEnvelope =
@@ -80,6 +81,11 @@ function isParamField(value: unknown): value is AnyParamFieldSpec {
     value.options.every((option: unknown) => isRecord(option) && typeof option.label === 'string' && typeof option.value === 'string');
 }
 
+function validLessonProgress(value: unknown): boolean {
+  if (value === undefined) return true;
+  return isRecord(value) && nonnegativeInteger(value.index) && nonnegativeInteger(value.count) &&
+    value.count > 0 && value.index < value.count && typeof value.preview === 'boolean' && typeof value.transitioning === 'boolean';
+}
 export function isStageSnapshotPayload(value: unknown): value is StageSnapshotPayload {
   if (!isRecord(value)) return false;
   return typeof value.modelId === 'string' && typeof value.modelTitle === 'string' &&
@@ -92,7 +98,7 @@ export function isStageSnapshotPayload(value: unknown): value is StageSnapshotPa
     isRecord(value.observables) && Object.values(value.observables).every(finite) &&
     isRecord(value.params) && Object.values(value.params).every(paramValue) &&
     Array.isArray(value.paramSchema) && value.paramSchema.every(isParamField) &&
-    typeof value.canMorph === 'boolean' && nullableString(value.freezeBadge);
+    typeof value.canMorph === 'boolean' && nullableString(value.freezeBadge) && validLessonProgress(value.lessonProgress);
 }
 
 export function parseSyncEnvelope(value: unknown, sessionId: string, receiver: 'stage' | 'presenter'): SyncEnvelope | null {

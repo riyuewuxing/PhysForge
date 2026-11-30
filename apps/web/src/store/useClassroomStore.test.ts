@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { resolvePluginParams } from '@physforge/sim-sdk';
+import { loadSimulationById } from '@physforge/simulations/catalog';
+import type { LessonDocumentV1 } from '@physforge/workspace-vault';
 import { useClassroomStore } from './useClassroomStore.js';
 
 describe('external scene preset identity', () => {
@@ -36,5 +38,96 @@ describe('external scene preset identity', () => {
     get().applyPreset(presetId);
     expect(get().activePresetId).toBe(presetId);
     expect(get().params).toEqual(exact);
+  });
+});
+
+describe('lesson presentation isolates scene and workbench contexts', () => {
+  const get = useClassroomStore.getState;
+  const initial = get();
+  afterEach(() => { get().setAppMode('studio'); useClassroomStore.setState(initial); });
+  async function sample(): Promise<LessonDocumentV1> {
+    const first = initial.loadedPlugin;
+    const second = await loadSimulationById('mech-block-conveyor');
+    if (!second) throw new Error('missing model');
+    return { schemaVersion: '1.0', id: 'test-lesson', title: '课堂', revision: 1, objectives: [],
+      segments: [
+        { id: 'first', label: '第一段', scene: { schemaVersion: '2.0', modelId: first.meta.id, params: { ...initial.params }, visibleLayers: [], activeFrameId: 'ground' } },
+        { id: 'second', label: '第二段', scene: { schemaVersion: '2.0', modelId: second.meta.id, params: resolvePluginParams(second.paramSchema, second.presets[0]?.params), visibleLayers: second.layers.filter(l=>l.defaultVisible).map(l=>l.id), activeFrameId: 'ground' } }
+      ] };
+  }
+  it('switches complete snapshots and restores workbench on exit', async () => {
+    const doc = await sample();
+    await get().applyExternalState('modern-photoelectric-compton', undefined, { wavelengthNm: 400 });
+    const origin = { model: get().selectedPluginId, params: { ...get().params }, layers: [...get().activeLayers] };
+    expect(await get().startLesson(doc)).toBe(true);
+    const firstDeck = get().activeDeckId;
+    expect(get().params).toEqual(doc.segments[0]!.scene.params);
+    expect(get().activeLayers).toEqual([]);
+    expect(get().isPlaying).toBe(false);
+    expect(await get().navigateLesson(1)).toBe(true);
+    expect(get().activeDeckId).not.toBe(firstDeck);
+    expect(get().selectedPluginId).toBe('mech-block-conveyor');
+    expect(get().params).toEqual(doc.segments[1]!.scene.params);
+    get().syncStoryParams(doc.segments[0]!.scene.modelId, doc.segments[0]!.scene.params);
+    expect(get().params).toEqual(doc.segments[1]!.scene.params);
+    expect(get().telemetry.t).toBe(0);
+    expect(await get().navigateLesson(1)).toBe(false);
+    get().setAppMode('studio');
+    expect(get().lessonPresentation).toBeNull();
+    expect(get().selectedPluginId).toBe(origin.model);
+    expect(get().params).toEqual(origin.params);
+    expect(get().activeLayers).toEqual(origin.layers);
+    expect(get().isPlaying).toBe(false);
+  });
+  it('keeps blackout across forward and backward lesson activation, clearing it on exit', async () => {
+    const doc = await sample();
+    expect(await get().startLesson(doc)).toBe(true);
+    expect(get().isBlackout).toBe(false);
+    get().toggleBlackout();
+    expect(await get().navigateLesson(1)).toBe(true);
+    expect(get().isBlackout).toBe(true);
+    expect(await get().navigateLesson(-1)).toBe(true);
+    expect(get().isBlackout).toBe(true);
+    get().setAppMode('studio');
+    expect(get().isBlackout).toBe(false);
+  });
+  it('does not advance a preview and rejects a superseded launch', async () => {
+    const doc = await sample();
+    expect(await get().startLesson(doc, 'second')).toBe(true);
+    expect(get().lessonPresentation?.preview).toBe(true);
+    expect(await get().navigateLesson(-1)).toBe(false);
+    get().setAppMode('studio');
+    const pending = get().startLesson(doc);
+    get().setAppMode('studio');
+    expect(await pending).toBe(false);
+    expect(get().appMode).toBe('studio');
+    expect(get().isLessonTransitioning).toBe(false);
+    expect(get().lessonPresentation).toBeNull();
+  });
+});
+
+
+describe('X01 synthetic tape has no elapsed-time controls', () => {
+  const get=useClassroomStore.getState;
+  const initial=get();
+  afterEach(()=>useClassroomStore.setState(initial));
+  it('restores the scope through scene changes, undo and redo and blocks static playback', async()=>{
+    await get().applyExternalState('exp-mechanics-error-lab',undefined,{scenario:'synthetic-tape'});
+    expect(get().oscilloscopeCollapsed).toBe(true);
+    const nonce=get().stepOnceNonce;
+    get().setPlaying(true);get().togglePlaying();get().triggerStepOnce();
+    expect(get().isPlaying).toBe(false);expect(get().stepOnceNonce).toBe(nonce);
+    get().applyPreset('af-under-compensated-f-intercept');
+    expect(get().oscilloscopeCollapsed).toBe(false);
+    get().setPlaying(true);expect(get().isPlaying).toBe(true);
+    get().updateParam('scenario','synthetic-tape');
+    expect(get().isPlaying).toBe(false);expect(get().oscilloscopeCollapsed).toBe(true);
+    get().undoParam();expect(get().oscilloscopeCollapsed).toBe(false);
+    get().redoParam();expect(get().oscilloscopeCollapsed).toBe(true);
+    get().updateParam('scenario','under-compensated');
+    expect(get().oscilloscopeCollapsed).toBe(false);
+    get().setOscilloscopeCollapsed(true);
+    get().updateParam('rulerOffsetCm',2);
+    get().undoParam();expect(get().oscilloscopeCollapsed).toBe(true);
   });
 });

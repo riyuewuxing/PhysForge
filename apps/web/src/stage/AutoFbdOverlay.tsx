@@ -1,5 +1,5 @@
 import React from 'react';
-import type { ForceVectorItem, Viewport } from '@physforge/sim-sdk';
+import type { CanvasLabel, ForceVectorItem, Viewport } from '@physforge/sim-sdk';
 import { worldToScreen } from './ViewportController.js';
 
 interface AutoFbdOverlayProps {
@@ -7,6 +7,8 @@ interface AutoFbdOverlayProps {
   readonly viewport: Viewport;
   readonly frameOrigin: { x: number; y: number };
   readonly showComponents: boolean;
+  /** Optional common label pass for a model that supplies native labels. */
+  readonly sharedLabels?: CanvasLabel[];
 }
 
 interface PlacedLabel {
@@ -73,7 +75,8 @@ export function renderAutoFbdToCanvas(
     const dxPx = item.force.x * pxPerForceUnit;
     const dyPx = -item.force.y * pxPerForceUnit;
     const end = { x: start.x + dxPx, y: start.y + dyPx };
-    const color = item.color ?? '#f43f5e';
+    const paperColor = item.id === 'gravity' ? '#92400e' : item.id === 'normal' ? '#0369a1' : item.id === 'friction' ? '#9d174d' : '#be123c';
+    const color = props.sharedLabels && viewport.theme === 'projector' ? paperColor : item.color ?? '#f43f5e';
 
     if (showComponents && Math.abs(dxPx) > 8 && Math.abs(dyPx) > 8) {
       ctx.save();
@@ -104,6 +107,16 @@ export function renderAutoFbdToCanvas(
     });
   }
 
+  if (props.sharedLabels) {
+    const font = 'bold 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = font;
+    for (const label of labels) props.sharedLabels.push({
+      ...label, id: 'fbd-' + label.id, x: label.x + ctx.measureText(label.text).width / 2,
+      y: label.y - 5, font, bgColor: viewport.theme === 'projector' ? 'rgba(255,255,255,.94)' : 'rgba(15,23,42,.85)'
+    });
+    ctx.restore();
+    return;
+  }
   // Iterative vertical/horizontal label collision repulsion
   for (let iter = 0; iter < 8; iter++) {
     for (let i = 0; i < labels.length; i++) {

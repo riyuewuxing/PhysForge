@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildPresenterWindowUrl, isPresenterCommand, parseSyncEnvelope, PresenterSyncBridge, commandMatchesStage, scopePresenterAction, type StageSnapshotPayload, type SyncEnvelope } from './presenterSync.js';
+import { buildPresenterWindowUrl, isStageSnapshotPayload, isPresenterCommand, parseSyncEnvelope, PresenterSyncBridge, commandMatchesStage, scopePresenterAction, type StageSnapshotPayload, type SyncEnvelope } from './presenterSync.js';
 
 const snapshot: StageSnapshotPayload = {
   modelId: 'demo', modelTitle: 'Demo', appMode: 'story', isPlaying: false, isBlackout: false,
@@ -46,6 +46,13 @@ describe('PresenterSyncBridge', () => {
     expect(commandMatchesStage(scopePresenterAction({ type: 'CMD_NEXT_BEAT' }, previous), snapshot)).toBe(true);
     expect(commandMatchesStage(scopePresenterAction({ type: 'CMD_SET_PARAM', paramKey: 'speed', value: 2 }, snapshot), snapshot)).toBe(true);
     expect(isPresenterCommand({ type: 'CMD_SET_PARAM', modelId: 'demo', deckId: 'deck', paramKey: 'speed', value: 2 })).toBe(false);
+  });
+  it('validates lesson progress and rejects a stale activation of the same model', () => {
+    const lesson = { ...snapshot, deckId: 'lesson-run:first', lessonProgress: { index: 0, count: 2, preview: false, transitioning: false } };
+    expect(isStageSnapshotPayload(lesson)).toBe(true);
+    expect(isStageSnapshotPayload({ ...lesson, lessonProgress: { ...lesson.lessonProgress, index: 2 } })).toBe(false);
+    const old = scopePresenterAction({ type: 'CMD_NEXT_BEAT' }, lesson);
+    expect(commandMatchesStage(old, { ...lesson, deckId: 'lesson-run:second' })).toBe(false);
   });
   it('exchanges real BroadcastChannel messages, throttles snapshots, and closes the channel', async () => {
     const session = crypto.randomUUID();

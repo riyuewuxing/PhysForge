@@ -6,7 +6,7 @@ import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRe
 import { getPixelsPerMeter, isSimulationPluginV3, type ParamRecord, type SimulationPluginV2, type ThreeSceneBridge, type Viewport } from '@physforge/sim-sdk';
 import { DynamicTubeTrail } from './dynamicTubeTrail.js';
 import { CameraMorphController, alignedCanvasViewport, liftPoint, projectCameraDirection, separateScreenLabelBoxes } from './cameraMorphController.js';
-import type { StorySpatialCommand } from '../presentation/storyCamera.js';
+import { spatialViewFromOrbit, type StorySpatialCommand, type PaintedSpatialCamera } from '../presentation/storyCamera.js';
 import { brushedCopperMaterial, magneticFluxMaterial, dielectricGlassMaterial, coilCopperMaterial, coilFluxCoreMaterial, coilFluxHaloMaterial, createParticleGlow, applyFluxEndpointFade, createMagneticBackdrop, e10ConductorRadius, e10CopperMaterial, e10FluxCoreMaterial, e10FluxHaloMaterial, e10GridLineGeometry } from './spatialMaterials.js';
 import { fitFusionSpatialFrame,projectFusionFrame } from './fusionFraming.js';
 import { inductionOpeningPoints, inductionOpeningSafeRect } from './inductionSpatialFrame.js';
@@ -48,6 +48,7 @@ interface ThreeStageProps {
   readonly params: ParamRecord;
   readonly getFrameParams?: () => ParamRecord;
   readonly storyCameraCommandRef?: React.RefObject<StorySpatialCommand | null>;
+  readonly paintedCameraRef?: React.RefObject<PaintedSpatialCamera | null>;
   readonly activeLayers: ReadonlySet<string>;
   readonly getFrameLayers?: () => ReadonlySet<string>;
   readonly presentationMode?: boolean;
@@ -256,7 +257,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   getFrameLayers,
   presentationMode = false,
   theme = 'chalkboard',
-  morphTarget = 0, initialFlatViewport, getFrameParams, storyCameraCommandRef, onMorphProgress, onMorphFlat, onWebGLFallback,
+  morphTarget = 0, initialFlatViewport, getFrameParams, storyCameraCommandRef, paintedCameraRef, onMorphProgress, onMorphFlat, onWebGLFallback,
   initialB1AutoFit=true,b1AutoFitAllowed=true,b1ResetViewNonce=0,b1ScopeCollapsed=false
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -286,6 +287,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
+    if (paintedCameraRef) paintedCameraRef.current = null;
     // A null result from the owner-checked getter is intentional; never fall back to a previous model.
     const readState = () => getFrameState ? getFrameState() : simStateRef ? simStateRef.current : latestStateRef.current;
     const readLayers = () => getFrameLayers?.() ?? latestLayersRef.current;
@@ -383,6 +385,25 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     controls.target.copy(orbitTarget);
     if (!morph || !initialViewport) controls.update();
     else controls.enabled = false;
+
+    // A completed morph/keyframe owns the perspective pose. OrbitControls may
+    // retain damping from a prior manual gesture even while it is disabled.
+    // Flush on the handoff, not just before starting a keyframe, and restore
+    // the authoritative pose before synchronizing the controller.
+    const transferOrbitFromMorph = () => {
+      if (!morph) return;
+      const position = camera.position.clone(), rotation = camera.quaternion.clone();
+      const target = morph.getOrbitTarget();
+      const damping = controls.enableDamping;
+      controls.enableDamping = false;
+      controls.target.copy(target);
+      controls.update();
+      camera.position.copy(position);
+      camera.quaternion.copy(rotation);
+      controls.target.copy(target);
+      controls.update();
+      controls.enableDamping = damping;
+    };
 
     const grid = createRadialGrid(isMag3d);
     const ambient = new THREE.HemisphereLight(0xc7e7ff, 0x101826, isMag3d||isDeviceStage ? 0.72 : 1.05);
@@ -568,7 +589,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         const node=document.querySelector(selector);
         if(!node)return null;
         const r=node.getBoundingClientRect(),style=getComputedStyle(node);
-        if(r.width<=0||r.height<=0||style.visibility==='hidden'||style.display==='none')return null;
+        if(r.width<=0||r.height<=0||style.visibility==='hidden'||style.display==='none'||r.right<=box.left||r.left>=box.right||r.bottom<=box.top||r.top>=box.bottom)return null;
         // Quarter-pixel quantization prevents insignificant layout jitter
         // from initiating repeated automatic camera fits.
         const q=(v:number)=>Math.round(v*4)/4;
@@ -989,10 +1010,12 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           if(isBoundedStage||isTokamak3d||isMag3d)b1AutoFit=false;
           cancelFusionOrbitSettle();
           if(isInductionStage){
-            inductionOpeningAuto=command.view.morphT===0&&b1PolicyRef.current.presentation;
+            // An explicit authored keyframe owns the camera. Auto-fit is reserved for un-authored openings.
+            inductionOpeningAuto=false;
             inductionOpeningKey='';inductionOpeningCheckedAt=-Infinity;inductionSafe=null;
           }
           morph.startKeyframe(command.view, now, command.durationMs);
+          if (isInductionStage) container.dataset.storyCameraApplied = JSON.stringify(command.view);
           if (storyCameraCommandRef) storyCameraCommandRef.current = null;
           lastMorphTarget = target;
           flatNotified = false;
@@ -1012,8 +1035,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if (morph.update(now)) dirty = true;
         controls.enabled = morph.getMorphT() === 0 && !morph.isAnimating;
         if (controls.enabled) {
-          if (!wasEnabled || authored) controls.target.copy(morph.getOrbitTarget());
-          updateOrbitControls();
+          if (!wasEnabled || authored) transferOrbitFromMorph();
+          else updateOrbitControls();
         }
         const progress = morph.getMorphT();
         container.dataset.morphT = String(progress);
@@ -1178,7 +1201,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             const bounds=projectFusionFrame(magneticScenePoints,view,rw,rh);
             if(solenoid){
               const body=projectFusionFrame(magneticBodyPoints,view,rw,rh);
-              container.dataset.e10SolenoidBounds=JSON.stringify({bounds,body,safe,mode,samples:magneticScenePoints.length,bodySamples:magneticBodyPoints.length,fitSamples:fitPoints.length,overlays:magneticSceneObstacles,overlaps:magneticSceneObstacles.filter(r=>e10ProjectedCloudOverlaps(magneticScenePoints,view,rw,rh,r,15)).length,fitOverlaps:magneticSceneObstacles.filter(r=>e10ProjectedCloudOverlaps(fitPoints,view,rw,rh,r,15)).length});
+              container.dataset.e10SolenoidBounds=JSON.stringify({viewport:{width:rw,height:rh},bounds,body,safe,mode,samples:magneticScenePoints.length,bodySamples:magneticBodyPoints.length,fitSamples:fitPoints.length,overlays:magneticSceneObstacles,overlaps:magneticSceneObstacles.filter(r=>e10ProjectedCloudOverlaps(magneticScenePoints,view,rw,rh,r,15)).length,fitOverlaps:magneticSceneObstacles.filter(r=>e10ProjectedCloudOverlaps(fitPoints,view,rw,rh,r,15)).length});
               delete container.dataset.e10WireBounds;
             }else{
               container.dataset.e10WireBounds=JSON.stringify({bounds,safe});
@@ -1212,11 +1235,18 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       if (magneticAxisWidget) updateMagneticAxisWidget(magneticAxisWidget,renderCamera,isBoundedStage,isTokamak3d?(frameParams as TokamakMirrorParams).mode:undefined);
       renderer.render(scene, renderCamera);
       cssRenderer.render(scene, renderCamera);
+      if (paintedCameraRef) {
+        const view = morph && morph.getMorphT() === 0 && !morph.isAnimating && renderCamera === camera && latestState != null
+          ? spatialViewFromOrbit(camera.position.toArray(), controls.target.toArray(), camera.getEffectiveFOV()) : null;
+        paintedCameraRef.current = view ? { modelId: plugin.meta.id, params: frameParams, view } : null;
+        if (b1Policy.presentation && view) container.dataset.paintedStoryCamera = JSON.stringify(view);
+        else delete container.dataset.paintedStoryCamera;
+      }
       if(isTokamak3d&&lastFusionPalette)container.dataset.s01Palette=lastFusionPalette;
       if(isInductionStage){
         const root=scene.getObjectByName('physforge-flagship-em-induction-double-rod');
         const points=root?inductionOpeningPoints(root):[];
-        if(points.length)container.dataset.inductionSpatialBounds=JSON.stringify({bounds:projectFusionFrame(points,renderCamera,rw,rh),safe:inductionSafe,points:points.length,automatic:inductionOpeningAuto,animating:morph?.isAnimating??false});
+        if(points.length)container.dataset.inductionSpatialBounds=JSON.stringify({bounds:projectFusionFrame(points,renderCamera,rw,rh),safe:inductionSafe,viewport:{width:rw,height:rh},points:points.length,automatic:inductionOpeningAuto,animating:morph?.isAnimating??false});
         else delete container.dataset.inductionSpatialBounds;
       }
       if(isOrbitStage&&latestState){
@@ -1261,6 +1291,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     rafId = requestAnimationFrame(renderLoop);
 
     return () => {
+      if (paintedCameraRef) paintedCameraRef.current = null;
       resizeObserver.disconnect();
       bridgeRef.current?.dispose();
       bridgeRef.current = null;

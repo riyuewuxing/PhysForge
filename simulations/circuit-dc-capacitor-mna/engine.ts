@@ -52,6 +52,7 @@ export interface CircuitState {
   readonly capCurrent: number;
   readonly capCharge: number;
   readonly capEnergy: number;
+  readonly rcTimeConstant?: number;
   readonly divider?: DividerReadouts;
   /** No finite/unique current exists for an all-ideal short. Numeric fields are safe placeholders, not measurements. */
   readonly idealShort?: boolean;
@@ -185,7 +186,7 @@ function solveTopology(
       nodeVoltages:[0,vDrive,uC,sourceTerminal],totalCurrent:iC,branchCurrent1:iC,branchCurrent2:0,
       terminalVoltage:uC,sourceTerminalVoltage:sourceTerminal,sourceCurrent:params.switchClosed?iC:0,
       outputPower:iC*iC*R1,efficiency:0,capVoltage:uC,capCurrent:iC,
-      capCharge:C*uC,capEnergy:.5*C*uC*uC
+      capCharge:C*uC,capEnergy:.5*C*uC*uC,rcTimeConstant:rEff*C
     };
   }
 
@@ -345,6 +346,7 @@ export function computeObservables(state: CircuitState): Record<string, number> 
     capCurrent: state.capCurrent,
     capCharge: state.capCharge,
     capacitorEnergy: state.capEnergy,
+    ...(state.rcTimeConstant!==undefined?{timeConstant:state.rcTimeConstant}:{}),
     solutionDefined:state.idealShort?0:1,
     ...(state.sourceTerminalVoltage!==undefined?{sourceTerminalVoltage:state.sourceTerminalVoltage,sourceCurrent:state.sourceCurrent??0}:{}),
     ...(state.divider ? {

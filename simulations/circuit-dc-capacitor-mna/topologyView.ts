@@ -70,7 +70,7 @@ export function topologyEdges(s:CircuitState,q:CircuitParams):Edge[]{
       resist(id+'-bottom',p(x,-.20),p(x,-.91),n,0,idown,q.r2,'R₂',p(x+(x<0?-.36:-.44),-.55));
       wire(id+'-lower',p(x,-.91),p(x,B),0,idown);
     }
-    add('C','capacitor',p(-.22,0),p(R,0),3,4,s.capCurrent,'C '+q.capacitance+' F',p(.74,.19));
+    add('C','capacitor',p(-.22,0),p(R,0),3,4,s.capCurrent,'C '+(q.capacitance<.01?Number((q.capacitance*1e6).toPrecision(6))+' µF':q.capacitance+' F'),p(.74,.19));
     bottom([L,-.22,R],[I,lowerR]);
   }else if(q.topology==='rc-transient'){
     if(q.switchClosed){
@@ -84,7 +84,7 @@ export function topologyEdges(s:CircuitState,q:CircuitParams):Edge[]{
       wire('load-top',p(.65,T),p(R,T),2,I);
     }
     wire('cap-upper',p(R,T),p(R,.36),2,I);
-    add('C','capacitor',p(R,.36),p(R,-.36),2,0,I,'C '+q.capacitance+' F',p(R-.49,.03));
+    add('C','capacitor',p(R,.36),p(R,-.36),2,0,I,'C '+(q.capacitance<.01?Number((q.capacitance*1e6).toPrecision(6))+' µF':q.capacitance+' F'),p(R-.49,.03));
     wire('cap-lower',p(R,-.36),p(R,B),0,I);
     bottom([L,R],[I]);
   }else if(q.topology==='nonlinear-lamp-diode'){
@@ -208,7 +208,7 @@ export function renderTopology(ctx:CanvasRenderingContext2D,s:CircuitState,q:Cir
     if(s.modelError)label(p(0,-.73),'直连二极管超出模型适用范围',paper?'#b91c1c':'#fda4af');
     else if(s.idealShort)label(p(0,-.73),q.emf===0?'理想零阻回路：电流不唯一':'理想短路：无有限解',paper?'#b91c1c':'#fda4af');
     else if(q.topology==='rc-transient'||q.topology==='rc-bridge-charge'){
-      label(p(-.9,-1.46),'U꜀ '+f(s.capVoltage)+' V');label(p(.83,-1.46),'I꜀ '+f(s.capCurrent)+' A');
+      label(p(-.9,-1.46),'U꜀ '+f(s.capVoltage)+' V');label(p(.83,-1.46),'I꜀ '+(q.capacitance<.01||q.r1>20||q.internalR>5?(s.capCurrent*1000).toPrecision(3)+' mA':f(s.capCurrent)+' A'));
     }else if(q.topology==='series-parallel-dynamic'){
       label(p(-1.0,-1.46),'I '+f(s.totalCurrent)+' A');label(p(.55,-1.46),'I₂ '+f(s.branchCurrent1)+' A · Iₚ '+f(s.branchCurrent2)+' A');
     }else{

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "suiteId": "physforge-l6-cloud-template-extension-v1",
+  "source": "independent-declared",
+  "cases": [
+    {
+      "id": "L6-C3X-01",
+      "reference": "90° 非线性单摆完整周期以 K(k)=π/[2 AGM(1,√(1−k²))] 独立求值；事件时间为连续两个同向过零的 7T/4。参考与本地椭圆积分规格书相符。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"pendulum-period","confirmed":true,"quantities":{"lengthL":{"value":1,"unit":"m"},"gravityG":{"value":9.8,"unit":"m/s²"},"initialAngleDeg":{"value":90,"unit":"°"}}},
+      "expected": {"status":"verified","physics":{"modelId":"mech-shm-resonance","target":{"kind":"event","idPrefix":"period-","seconds":4.145837013806853,"absTolerance":4e-6},"references":[{"observable":"measuredPeriod","unit":"s","value":2.3690497221753444,"absTolerance":2e-6}]}}
+    },
+    {
+      "id": "L6-C3X-02",
+      "reference": "30° 单摆首次向上过零：完整非线性周期用 AGM 椭圆积分，事件时间为 3T/4；这不是 5° 小角估计。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"pendulum-first-upward","confirmed":true,"quantities":{"lengthL":{"value":1,"unit":"m"},"gravityG":{"value":9.8,"unit":"m/s²"},"initialAngleDeg":{"value":30,"unit":"°"}}},
+      "expected": {"status":"verified","physics":{"modelId":"mech-shm-resonance","target":{"kind":"event","idPrefix":"first-upward-zero","seconds":1.5315232090376791,"absTolerance":4e-6},"references":[{"observable":"upwardZeroCrossingTime","unit":"s","value":1.5315232090376791,"absTolerance":2e-6}]}}
+    },
+    {
+      "id": "L6-C3X-03",
+      "reference": "实验量程 RC 充电：τ=(r+R)C，Uc=E(1−e^(−t/τ))，Ic=E e^(−t/τ)/(r+R)，Q=CUc。R 与 C 用 kΩ、μF 输入换算。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"rc-lab-charge","confirmed":true,"quantities":{"emf":{"value":9,"unit":"V"},"internalR":{"value":100,"unit":"Ω"},"r1":{"value":2,"unit":"kΩ"},"capacitance":{"value":100,"unit":"μF"},"time":{"value":20,"unit":"ms"}}},
+      "expected": {"status":"verified","physics":{"modelId":"builder-circuit-mna","target":{"kind":"time","seconds":0.02,"absTolerance":1e-9},"references":[{"observable":"timeConstant","unit":"s","value":0.21,"absTolerance":1e-12},{"observable":"capVoltage","unit":"V","value":0.8175920141095823,"absTolerance":1e-8},{"observable":"capCurrent","unit":"A","value":0.003896384755185913,"absTolerance":1e-10},{"observable":"capCharge","unit":"C","value":0.00008175920141095823,"absTolerance":1e-9}]}}
+    },
+    {
+      "id": "L6-C3X-04",
+      "reference": "已知等效串联电阻的 RC 充电：内阻为 0，τ=R总C；此模型只核验端口 Uc、I、Q，不反推实际电源内阻。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"rc-lab-equivalent-charge","confirmed":true,"quantities":{"emf":{"value":6,"unit":"V"},"totalResistance":{"value":3,"unit":"kΩ"},"capacitance":{"value":20,"unit":"μF"},"time":{"value":30,"unit":"ms"}}},
+      "expected": {"status":"verified","physics":{"modelId":"builder-circuit-mna","target":{"kind":"time","seconds":0.03,"absTolerance":1e-9},"references":[{"observable":"timeConstant","unit":"s","value":0.06,"absTolerance":1e-12},{"observable":"capVoltage","unit":"V","value":2.3608160417241995,"absTolerance":1e-8},{"observable":"capCurrent","unit":"A","value":0.001213061319425267,"absTolerance":1e-10},{"observable":"capCharge","unit":"C","value":0.00004721632083448399,"absTolerance":1e-9}]}}
+    },
+    {
+      "id": "L6-C3X-05",
+      "reference": "断源 RC 放电：τ=RC，Uc=U0e^(−t/τ)，以流入电容为正向时 Ic<0；电源断开，源电流严格为 0。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"rc-lab-discharge","confirmed":true,"quantities":{"initialCapVoltage":{"value":5,"unit":"V"},"r1":{"value":500,"unit":"Ω"},"capacitance":{"value":50,"unit":"μF"},"time":{"value":10,"unit":"ms"}}},
+      "expected": {"status":"verified","physics":{"modelId":"builder-circuit-mna","target":{"kind":"time","seconds":0.01,"absTolerance":1e-9},"references":[{"observable":"timeConstant","unit":"s","value":0.025,"absTolerance":1e-12},{"observable":"capVoltage","unit":"V","value":3.351600230178197,"absTolerance":1e-8},{"observable":"capCurrent","unit":"A","value":-0.006703200460356394,"absTolerance":1e-10},{"observable":"capCharge","unit":"C","value":0.00016758001150890984,"absTolerance":1e-9},{"observable":"sourceCurrent","unit":"A","value":0,"absTolerance":0}]}}
+    }
+  ]
+}

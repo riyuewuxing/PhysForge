@@ -1,0 +1,122 @@
+name: V4 AI impact tests
+on:
+  pull_request:
+    branches: [local/v4-delivery]
+    paths:
+      - 'packages/ai-copilot/**'
+      - 'simulations/mech-shm-resonance/**'
+      - 'simulations/circuit-dc-capacitor-mna/**'
+      - 'simulations/optics-wave-interference/**'
+      - 'simulations/wave-2d-ripple-fdtd/**'
+      - 'simulations/exp-mechanics-error-lab/**'
+      - 'simulations/exp-electrical-error-lab/**'
+      - 'scripts/l3-optics-experiments-physics.test.ts'
+      - 'scripts/l3-intent-boundaries.test.ts'
+      - 'scripts/l3-provider-capture*'
+      - 'scripts/capture-l3-provider.mjs'
+      - 'vitest.config.ts'
+      - 'content/benchmarks/l6-c3-independent-v1.json'
+      - 'content/benchmarks/l6-cloud-template-extension-v1.json'
+      - 'scripts/parallel-luna/verify-l6-references.mjs'
+      - 'apps/web/src/components/RightControlPanel.tsx'
+      - 'scripts/l3-m11-b2-physics.test.ts'
+      - 'packages/workspace-vault/src/intentEvidenceDocument*'
+      - 'packages/workspace-vault/src/vaultStore.ts'
+      - 'apps/web/src/lessons/workspaceVault.ts'
+      - 'apps/web/src/lessons/intentLessonDraft*'
+      - 'apps/web/src/components/AnalysisLabDrawer.tsx'
+      - 'apps/web/src/components/CommandPalette.tsx'
+      - 'apps/web/src/App.tsx'
+      - 'apps/web/src/components/AiCopilotDrawer.tsx'
+      - 'apps/web/src/components/ControlledIntentPanel.tsx'
+      - 'apps/web/src/workers/aiAudit*'
+      - 'scripts/v4-controlled-ai-browser.mjs'
+      - 'scripts/run-intent-benchmark.*'
+      - 'scripts/fixtures/intent-benchmark-adapter-smoke.json'
+      - '.github/workflows/v4-ai-impact.yml'
+permissions:
+  contents: read
+jobs:
+  ai-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/ai-copilot typecheck
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec tsc -p scripts/tsconfig.json --noEmit
+      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts simulations/mech-shm-resonance simulations/circuit-dc-capacitor-mna simulations/optics-wave-interference simulations/wave-2d-ripple-fdtd simulations/exp-mechanics-error-lab simulations/exp-electrical-error-lab
+      - name: Verify actual script test discovery and execute each regression once
+        run: |
+          mkdir -p "$RUNNER_TEMP/physforge-l6"
+          pnpm exec vitest run scripts --reporter=json --outputFile="$RUNNER_TEMP/physforge-l6/script-tests.json"
+          node --input-type=module - "$RUNNER_TEMP/physforge-l6/script-tests.json" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {basename} from 'node:path';
+          const report=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          const required=['run-intent-benchmark.test.ts','l3-m11-b2-physics.test.ts','l3-optics-experiments-physics.test.ts','l3-intent-boundaries.test.ts','l3-provider-capture.test.ts'];
+          for(const file of required){
+            const item=report.testResults.find(r=>basename(r.name)===file);
+            if(!item||item.status!=='passed'||!item.assertionResults.length||item.assertionResults.some(a=>a.status!=='passed'))throw Error('Missing or incomplete test discovery: '+file);
+            console.log(file+': '+item.assertionResults.length+' passed');
+          }
+          console.log('Script tests actually executed: '+report.numPassedTests);
+          NODE
+          node scripts/capture-l3-provider.mjs
+      - name: Exercise actual frozen benchmark CLI (synthetic only)
+        run: |
+          suite=scripts/fixtures/intent-benchmark-adapter-smoke.json
+          digest=$(sha256sum "$suite" | cut -d' ' -f1)
+          node scripts/run-intent-benchmark.mjs "$suite" "$digest" "$RUNNER_TEMP/physforge-intent-benchmark-smoke.json"
+          cat "$RUNNER_TEMP/physforge-intent-benchmark-smoke.json"
+      - name: Independent Luna L6 frozen references and real application runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/physforge-l6"
+          node scripts/parallel-luna/verify-l6-references.mjs
+          node scripts/run-intent-benchmark.mjs content/benchmarks/l6-c3-independent-v1.json 8c70c16bd531cd64ff8b4d787723f7bd6ee3b8f0d303ca25f3fc370d8b11ae31 "$RUNNER_TEMP/physforge-l6/core.json"
+          node scripts/run-intent-benchmark.mjs content/benchmarks/l6-cloud-template-extension-v1.json d45e40ca3e672749a74313615d0af9c8021a70b4fcd6d82f38cc4278cd715ede "$RUNNER_TEMP/physforge-l6/extension.json"
+          cat "$RUNNER_TEMP/physforge-l6/core.json" "$RUNNER_TEMP/physforge-l6/extension.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-l6-frozen-application-reports
+          path: ${{ runner.temp }}/physforge-l6/
+          if-no-files-found: warn
+          retention-days: 14
+  ai-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - run: node scripts/v4-controlled-ai-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-controlled-ai-browser
+          path: artifacts/controlled-ai/
+          if-no-files-found: warn
+          retention-days: 14

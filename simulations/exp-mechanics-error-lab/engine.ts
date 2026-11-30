@@ -5,7 +5,8 @@ export type MechanicsErrorScenario =
   | 'ideal-compensated'
   | 'under-compensated'
   | 'over-compensated'
-  | 'heavy-hanger-bend';
+  | 'heavy-hanger-bend'
+  | 'synthetic-tape';
 
 export type MechanicsErrorParams = {
   scenario: MechanicsErrorScenario;
@@ -17,6 +18,7 @@ export type MechanicsErrorParams = {
   seed: number;
   phyphoxOverlayCsv: string;
   rulerOffsetCm?: number;
+  syntheticAccelerationMps2?: number;
 };
 
 export interface TapePoint {
@@ -33,6 +35,7 @@ export interface AfSweepPoint {
 
 export interface MechanicsErrorState {
   readonly t: number;
+  readonly syntheticTapeOnly?: true;
   readonly aTrueMps2: number;
   readonly aDiffMeasuredMps2: number;
   readonly diffErrorMps2: number;
@@ -101,6 +104,15 @@ function parseOverlayCsv(csvText = ''): { fAppN: number; a: number }[] {
 }
 
 export function solveMechanicsErrorAnalysis(params: MechanicsErrorParams): Omit<MechanicsErrorState, 't'> {
+  if(params.scenario==='synthetic-tape'){
+    // Dedicated motion-law sample, not an invented cart/force experiment.
+    const a=params.syntheticAccelerationMps2??2.5;
+    if(!Number.isFinite(a)||a<0||a>5)throw Error('Synthetic tape acceleration outside [0,5] m/s².');
+    const {dots,aDiff}=generateTickerAndDiffAccel(a,0,params.seed);
+    return {syntheticTapeOnly:true,aTrueMps2:a,aDiffMeasuredMps2:aDiff,diffErrorMps2:Math.abs(aDiff-a),
+      slopeFit:0,interceptFitA:0,interceptFitF:0,analyticInterceptA:0,analyticInterceptF:0,rSquared:0,
+      tapeDots:dots,afCurve:[],csvOverlayPoints:[]};
+  }
   const M = Math.max(0.05, params.cartMassKg);
   const mActive = Math.max(0, params.hangerMassKg);
   const aTrue = computeTrueCartAcceleration(M, mActive, params.trackTiltDeg, params.frictionForceN);
@@ -179,6 +191,7 @@ export function stepMechanicsErrorLab(
   dt: number
 ): StepResult<MechanicsErrorState> {
   if (!Number.isFinite(dt) || dt < 0) throw new Error(`Invalid dt: ${dt}`);
+  if(params.scenario==='synthetic-tape')return {nextState:createInitialState(params),events:[],advancedTime:0,halt:true};
   if (dt === 0) return { nextState: state, events: [] };
   return {
     nextState: { t: state.t + dt, ...solveMechanicsErrorAnalysis(params) },
@@ -187,6 +200,8 @@ export function stepMechanicsErrorLab(
 }
 
 export function computeObservables(state: MechanicsErrorState): Record<string, number> {
+  if(state.syntheticTapeOnly)return {t:state.t,aTrueMps2:state.aTrueMps2,aDiffMeasuredMps2:state.aDiffMeasuredMps2,
+    diffErrorMps2:state.diffErrorMps2,tapeEndpointM:state.tapeDots[6]!.posCm*.01};
   return {
     t: state.t,
     aTrueMps2: state.aTrueMps2,
@@ -199,7 +214,7 @@ export function computeObservables(state: MechanicsErrorState): Record<string, n
 }
 
 export function checkInvariants(state: MechanicsErrorState, _i: MechanicsErrorState, params: MechanicsErrorParams): InvariantReport[] {
-  const err = params.readingNoiseMm === 0 ? state.diffErrorMps2 : 0;
+  const err = state.syntheticTapeOnly||params.readingNoiseMm === 0 ? state.diffErrorMps2 : 0;
   return [
     {
       name: '零噪声 50Hz 纸带逐差法绝对误差 (m/s²)',

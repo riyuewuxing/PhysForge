@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
 import { incline,world,blockCenter,contactDiagram,contactInitialView,contactBoundsFit,fitContactViewport,drawRelativeVelocityBand,type ContactRole } from './diagram.js';
 import {
@@ -192,6 +192,39 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
     }
   }
 ];
+function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p:BlockConveyorParams,vp:Viewport,layers:ReadonlySet<string>,autoFbd=false,sharedLabels?:CanvasLabel[]){
+    // Auto-FBD owns the block friction arrow when it can actually draw it.
+    const mg=p.massBlock*CLASSROOM_GRAVITY;
+    const magnitude=Math.abs(s.frictionOnBlockN);
+    const covered=autoFbd&&magnitude>=Math.max(mg,magnitude)*1e-6;
+    const d=contactDiagram(s,p,covered),m=createWorldMapper(vp),paper=vp.theme==='projector';
+    const colors:Record<ContactRole,string>=paper?{support:'#334155',block:'#0369a1',trace:'#9d174d',velocity:'#166534',friction:'#9d174d',ink:'#0f172a',event:'#b91c1c'}:{support:'#94a3b8',block:'#38bdf8',trace:'#f472b6',velocity:'#4ade80',friction:'#fbbf24',ink:'#e2e8f0',event:'#fb7185'};
+    const labels:CanvasLabel[]=[];
+    for(const [i,{primitive:q,role,layer}] of d.items.entries()){
+      if(!layers.has(layer))continue;
+      const color=colors[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=role==='trace'?5:2;
+      if(q.kind==='line'||q.kind==='arrow'){
+        const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
+        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+        if(q.kind==='arrow'){
+          const ang=Math.atan2(b.y-a.y,b.x-a.x);
+          if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-9*Math.cos(ang-.4),b.y-9*Math.sin(ang-.4));ctx.lineTo(b.x-9*Math.cos(ang+.4),b.y-9*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
+          if(q.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*17,y:(a.y+b.y)/2-Math.cos(ang)*17,text:q.label,color,font:'bold 13px sans-serif'});
+        }
+      }else if(q.kind==='polyline'){
+        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();q.points.forEach((p,i)=>{const c=m.toScreen(p.x,p.y);if(i===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});if(q.closed)ctx.closePath();ctx.stroke();
+      }else if(q.kind==='circle'){
+        const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,Math.max(2,m.len(q.r)),0,Math.PI*2);if(q.fill)ctx.fill();else ctx.stroke();
+      }else if(q.kind==='block'){
+        const c=m.toScreen(q.cx,q.cy);ctx.translate(c.x,c.y);ctx.rotate(-(q.angleDeg??0)*Math.PI/180);
+        ctx.globalAlpha=.25;ctx.fillRect(-m.len(q.width)/2,-m.len(q.height)/2,m.len(q.width),m.len(q.height));ctx.globalAlpha=1;ctx.strokeRect(-m.len(q.width)/2,-m.len(q.height)/2,m.len(q.width),m.len(q.height));
+      }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});}
+      ctx.restore();
+    }
+    if(sharedLabels)sharedLabels.push(...labels);
+    else resolveAndDrawLabels(ctx,labels,vp.width,vp.height);
+}
+
 export const mechBlockConveyorPlugin = Object.assign(defineSimulationPlugin<
   BlockConveyorParams,
   BlockConveyorState
@@ -329,32 +362,6 @@ export const mechBlockConveyorPlugin = Object.assign(defineSimulationPlugin<
       {id:'m05-ledger',label:'真实功能关系',latex:'\\Delta E+Q_1+Q_2=W',substitutedLatex:pair('Q_2='+n(s.groundHeat,'J'),'W='+n(s.carrierWork,'J'))},
       ...(s.terminal?[{id:'m05-terminal',label:'到达承载边界 · 保留接触前瞬时值',latex:'t='+n(s.t,'s')}]:[])];
   },
-  renderCanvas:(ctx,s,p,vp,layers)=>{
-    const d=contactDiagram(s,p),m=createWorldMapper(vp),paper=vp.theme==='projector';
-    const colors:Record<ContactRole,string>=paper?{support:'#334155',block:'#0369a1',trace:'#9d174d',velocity:'#166534',friction:'#9d174d',ink:'#0f172a',event:'#b91c1c'}:{support:'#94a3b8',block:'#38bdf8',trace:'#f472b6',velocity:'#4ade80',friction:'#fbbf24',ink:'#e2e8f0',event:'#fb7185'};
-    const labels:CanvasLabel[]=[];
-    for(const [i,{primitive:q,role,layer}] of d.items.entries()){
-      if(!layers.has(layer))continue;
-      const color=colors[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=role==='trace'?5:2;
-      if(q.kind==='line'||q.kind==='arrow'){
-        const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
-        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
-        if(q.kind==='arrow'){
-          const ang=Math.atan2(b.y-a.y,b.x-a.x);
-          if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-9*Math.cos(ang-.4),b.y-9*Math.sin(ang-.4));ctx.lineTo(b.x-9*Math.cos(ang+.4),b.y-9*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
-          if(q.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*17,y:(a.y+b.y)/2-Math.cos(ang)*17,text:q.label,color,font:'bold 13px sans-serif'});
-        }
-      }else if(q.kind==='polyline'){
-        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();q.points.forEach((p,i)=>{const c=m.toScreen(p.x,p.y);if(i===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});if(q.closed)ctx.closePath();ctx.stroke();
-      }else if(q.kind==='circle'){
-        const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,Math.max(2,m.len(q.r)),0,Math.PI*2);if(q.fill)ctx.fill();else ctx.stroke();
-      }else if(q.kind==='block'){
-        const c=m.toScreen(q.cx,q.cy);ctx.translate(c.x,c.y);ctx.rotate(-(q.angleDeg??0)*Math.PI/180);
-        ctx.globalAlpha=.25;ctx.fillRect(-m.len(q.width)/2,-m.len(q.height)/2,m.len(q.width),m.len(q.height));ctx.globalAlpha=1;ctx.strokeRect(-m.len(q.width)/2,-m.len(q.height)/2,m.len(q.width),m.len(q.height));
-      }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});}
-      ctx.restore();
-    }
-    resolveAndDrawLabels(ctx,labels,vp.width,vp.height);
-  }
-}),{liveFormulas,contactBoundsFit,fitContactViewport,drawRelativeVelocityBand});
+  renderCanvas:(ctx,s,p,vp,layers)=>renderContactCanvas(ctx,s,p,vp,layers)
+}),{liveFormulas,contactBoundsFit,fitContactViewport,drawRelativeVelocityBand,renderContactCanvas});
 export default mechBlockConveyorPlugin;

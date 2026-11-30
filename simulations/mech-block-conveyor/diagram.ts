@@ -15,7 +15,7 @@ export function contactSupport(s:BlockConveyorState,p:BlockConveyorParams){
   return {finite,left:center-(finite?L/2:3),right:center+(finite?L/2:3),center};
 }
 export const blockCenter=(s:BlockConveyorState,p:BlockConveyorParams)=>world(p,s.xBlock,.21);
-export function contactDiagram(s:BlockConveyorState,p:BlockConveyorParams){
+export function contactDiagram(s:BlockConveyorState,p:BlockConveyorParams,hideBlockFriction=false){
   const items:Item[]=[],sup=contactSupport(s,p),a=incline(p),B=blockCenter(s,p);
   const push=(primitive:DiagramPrimitive,role:ContactRole,layer:Layer)=>items.push({primitive,role,layer});
   const line=(a:Point,b:Point,role:ContactRole,layer:Layer,dashed=false)=>push({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,dashed},role,layer);
@@ -39,7 +39,7 @@ export function contactDiagram(s:BlockConveyorState,p:BlockConveyorParams){
   const vK=.3,fK=.55/Math.max(1,Math.abs(s.frictionOnBlockN),Math.abs(s.groundFrictionN));
   if(Math.abs(s.vBlock)>1e-10)arrow(world(p,s.xBlock,.63),world(p,s.xBlock+vK*s.vBlock,.63),'v₁='+s.vBlock.toFixed(2),'velocity');
   if(Math.abs(s.vCarrier)>1e-10)arrow(world(p,sup.center,-depth-.62),world(p,sup.center+vK*s.vCarrier,-depth-.62),'v₂='+s.vCarrier.toFixed(2),'velocity');
-  if(Math.abs(s.frictionOnBlockN)>1e-10)arrow(B,world(p,s.xBlock+fK*s.frictionOnBlockN,.21),'f₁='+s.frictionOnBlockN.toFixed(2)+' N','friction');
+  if(!hideBlockFriction&&Math.abs(s.frictionOnBlockN)>1e-10)arrow(B,world(p,s.xBlock+fK*s.frictionOnBlockN,.21),'f₁='+s.frictionOnBlockN.toFixed(2)+' N','friction');
   if(p.systemMode==='plank'&&Math.abs(s.groundFrictionN)>1e-10)arrow(world(p,sup.center,-depth),world(p,sup.center+fK*s.groundFrictionN,-depth),'f地='+s.groundFrictionN.toFixed(2)+' N','friction');
   if(s.terminal)label(world(p,s.xBlock,1.0),'边界 · 接触段结束','event','eventPins');
   const phase=s.coMovingLocked?'共速锁定':'相对滑动';

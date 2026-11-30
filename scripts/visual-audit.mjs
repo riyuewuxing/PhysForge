@@ -1612,8 +1612,8 @@ async function auditF10Rolling(page,offline,select){
    if(JSON.stringify(actual)!==JSON.stringify(ids))throw Error('F10 formula mode '+actual.join(','));
    const overflow=()=>card.locator('[data-formula-id] .overflow-x-auto').evaluateAll(nodes=>nodes.map(n=>({id:n.parentElement?.dataset.formulaId,w:n.clientWidth,sw:n.scrollWidth})).filter(x=>x.sw>x.w+1));
    const on=await toggle.getAttribute('aria-pressed')==='true';if(on)await toggle.click();
-   let bad=await overflow();if(bad.length)throw Error('F10 symbolic formula clipping '+JSON.stringify(bad));
-   await toggle.click();bad=await overflow();if(bad.length)throw Error('F10 numeric formula clipping '+JSON.stringify(bad));if(!on)await toggle.click();
+   let bad=await overflow();if(bad.length||await card.locator('.katex-error').count())throw Error('F10 symbolic formula clipping or invalid KaTeX '+JSON.stringify(bad));
+   await toggle.click();bad=await overflow();if(bad.length||await card.locator('.katex-error').count())throw Error('F10 numeric formula clipping or invalid KaTeX '+JSON.stringify(bad));if(!on)await toggle.click();
  };
  const exported=async(name,labels)=>{
    if(offline)return;
@@ -4768,6 +4768,257 @@ async function auditP0FormulaFocus(browser, origin, consoleErrors, pageErrors, f
   }
 }
 
+
+async function auditV4VisualClosure(browser,origin,phase){
+  const report={phase,browserVersion:browser.version(),online:{},offline:{}};
+  const shot=(page,name)=>page.screenshot({path:path.join(OUT_DIR,'V4_'+name+'.png')});
+  const openModel=async(page,id)=>{
+    const url=new URL(origin);url.searchParams.set('model',id);
+    await page.goto(url.toString(),{waitUntil:'networkidle'});
+    await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,id,{timeout:20000});
+  };
+  const checkedContext=async(offline,run)=>{
+    const context=await browser.newContext({viewport:VIEWPORT,offline,deviceScaleFactor:1,serviceWorkers:'block'});
+    const page=await context.newPage(),errors=[],requests=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
+    page.on('request',r=>{if(/^https?:/i.test(r.url())&&(offline||!r.url().startsWith(origin)))requests.push(r.url());});
+    try{
+      const data=await run(page);
+      if(errors.length||requests.length)throw Error('V4 visual browser errors '+JSON.stringify({errors,requests}));
+      return {data,errors,requests};
+    }finally{await context.close();}
+  };
+  const formulaWidths=async(page)=>{
+    const card=page.locator('[data-formula-id="wave-optics-eq"]');
+    await card.waitFor({state:'visible'});
+    await card.scrollIntoViewIfNeeded();
+    await page.evaluate(()=>document.fonts.ready);
+    const rows=await card.locator('.overflow-x-auto').evaluateAll(nodes=>nodes.map(n=>({available:n.clientWidth,required:n.scrollWidth,math:n.querySelectorAll('.katex').length})));
+    if(!rows.length||rows.some(x=>!x.math||x.available<1||x.required>x.available+1)||await card.locator('.katex-error').count())throw Error('O01 formula clipping or invalid KaTeX '+JSON.stringify(rows));
+    return rows;
+  };
+  const optics=async(page,offline)=>{
+    const results={};
+    const ids=['air-wedge-flat-fringes','newtons-rings-standard','newton-bright-center','grating-missing-order-3','grating-single-slit'];
+    for(const id of ids){
+      const expected=o01Cases.find(row=>row[0]===id)[1];
+      if(offline)await page.getByTestId('sf-o01-presets').selectOption(id);
+      else await selectPreset(page,id,true);
+      await syncO01(page,offline,expected);
+      const key=(offline?'offline_':'online_')+id;
+      if(offline){
+        if(await page.getByTestId('sf-uplot').isVisible())throw Error('O01 offline false time scope');
+        results[id]={rows:await formulaWidths(page)};
+        await shot(page,'O01_'+key);
+      }else{
+        const toggle=page.getByTestId('btn-toggle-formula-values');
+        if(await toggle.getAttribute('aria-pressed')==='true')await toggle.click();
+        const symbolic=await formulaWidths(page);
+        await toggle.click();
+        await page.waitForFunction(()=>document.querySelector('[data-testid="btn-toggle-formula-values"]')?.getAttribute('aria-pressed')==='true');
+        results[id]={symbolic,substituted:await formulaWidths(page)};
+        await shot(page,'O01_'+key);
+        await toggle.click();
+      }
+    }
+    return results;
+  };
+  const tape=async(page,offline)=>{
+    const canvas=page.getByTestId(offline?'sf-canvas':'simulation-canvas');
+    const selector=offline?page.getByTestId('sf-param-scenario'):page.locator('#param-scenario');
+    const play=offline?page.getByTestId('sf-play-pause'):page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
+    const step=offline?page.getByRole('button',{name:'单步',exact:true}):page.locator('[data-testid="topbar"] [data-testid="btn-step"]');
+    const sync=async scenario=>{
+      await page.waitForFunction(({id,scenario})=>JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.mechanicsErrorRendered||'null')?.scenario===scenario,{id:offline?'sf-canvas':'simulation-canvas',scenario},{timeout:10000});
+      return JSON.parse(await canvas.getAttribute('data-mechanics-error-rendered'));
+    };
+    const diagnostics=async(state,mode)=>{
+      const section=page.getByTestId('x01-diagnostics');
+      if(!await section.isVisible())await page.locator('details').filter({has:section}).locator('summary').click({timeout:5000});
+      await section.waitFor({state:'visible',timeout:5000});
+      await section.scrollIntoViewIfNeeded();
+      const panelBounds=await section.evaluate(el=>{
+        const a=el.getBoundingClientRect(),b=el.closest('[data-testid="right-control-panel"]').getBoundingClientRect();
+        return {visible:a.top>=Math.max(0,b.top)-1&&a.bottom<=Math.min(innerHeight,b.bottom)+1&&a.left>=b.left-1&&a.right<=b.right+1,top:a.top,bottom:a.bottom};
+      });
+      if(!panelBounds.visible)throw Error('X01 diagnostics screenshot would be clipped '+JSON.stringify(panelBounds));
+      const expected=Math.abs(state.aTrue-state.aDiff);
+      await page.waitForFunction(({mode,expected})=>{
+        const root=document.querySelector('[data-testid="x01-diagnostics"]');
+        const el=root?.querySelector('[data-testid="x01-diff-error"]');
+        const raw=el?.getAttribute('data-value');
+        return root?.dataset.mode===mode&&raw!==null&&raw!==undefined&&Math.abs(Number(raw)-expected)<1e-10;
+      },{mode,expected},{timeout:5000});
+      const tapeLayer=page.getByTestId('x01-layer-tape'),fitLayer=page.getByTestId('x01-layer-afCurve'),zero=page.getByTestId('x01-zero-noise-check');
+      if(!await tapeLayer.isVisible())throw Error('X01 tape layer unavailable');
+      if(mode==='synthetic-tape'?await fitLayer.count()!==0:!await fitLayer.isVisible())throw Error('X01 incorrect a-F layer availability');
+      if(mode==='noisy'?await zero.count()!==0:await zero.getAttribute('data-passed')!=='true')throw Error('X01 incorrect zero-noise status');
+      const panelText=await page.getByTestId('right-control-panel').innerText();
+      if(/能量转化实时柱状图|当前波动模型/.test(panelText))throw Error('X01 unrelated energy/wave diagnostic');
+      return {mode,error:Number(await page.getByTestId('x01-diff-error').getAttribute('data-value')),fitLayer:await fitLayer.count(),tapeChecked:await tapeLayer.isChecked(),zeroNoiseCheck:await zero.count(),panelBounds};
+    };
+    const staticCheck=async()=>{
+      const state=await sync('synthetic-tape');
+      if(state.t!==0||!state.syntheticTapeOnly||!Number.isFinite(state.aTrue)||Math.abs(state.aTrue-state.aDiff)>1e-9||state.rawDots.length!==7||!await play.isDisabled()||!await step.isDisabled())throw Error('X01 invalid synthetic tape '+JSON.stringify(state));
+      if(offline){if(await page.getByTestId('sf-uplot').isVisible())throw Error('X01 offline fake scope');}
+      else if(await page.getByTestId('floating-scope-dock').count()||await page.getByTestId('btn-expand-oscilloscope').count())throw Error('X01 online fake scope');
+      return state;
+    };
+    const selectScenario=async value=>{
+      if(!offline&&!await selector.isVisible())await page.locator('details').filter({has:selector}).locator('summary').click({timeout:5000});
+      await selector.selectOption(value,{timeout:5000});
+    };
+    const scope=page.getByTestId(offline?'sf-uplot':'uplot-container');
+    const waitDynamic=async()=>{
+      await page.waitForFunction(({canvasId,scopeId})=>{
+        const s=JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.mechanicsErrorRendered||'null');
+        const plot=document.querySelector('[data-testid="'+scopeId+'"]');
+        return s?.scenario==='under-compensated'&&s.t>.15&&Number(plot?.dataset.sampleCount)>2;
+      },{canvasId:offline?'sf-canvas':'simulation-canvas',scopeId:offline?'sf-uplot':'uplot-container'},{timeout:10000});
+      await scope.waitFor({state:'visible'});
+    };
+    const scopeEmpty=async()=>{
+      const empty=page.getByTestId(offline?'sf-scope-empty':'x01-scope-empty');
+      await empty.waitFor({state:'visible',timeout:5000});
+      if(await scope.isVisible())throw Error('X01 plotted a curve before samples exist');
+    };
+    await sync('under-compensated');await scopeEmpty();
+    await play.click();await waitDynamic();
+    await selectScenario('synthetic-tape');
+    const initial=await staticCheck(),panelEvidence={};
+    if(!offline)panelEvidence.static=await diagnostics(initial,'synthetic-tape');
+    await shot(page,'X01_'+(offline?'offline':'online')+'_static');
+    if(!offline){
+      const history=async action=>{
+        await page.getByTestId('btn-tools-menu').click();
+        await page.getByTestId(action).click({timeout:5000});
+        await page.getByTestId('btn-tools-menu').click();
+      };
+      await history('btn-undo');const undoState=await sync('under-compensated');
+      await page.getByTestId('floating-scope-dock').waitFor({state:'visible'});
+      panelEvidence.undo=await diagnostics(undoState,'zero-noise');
+      await history('btn-redo');panelEvidence.redo=await diagnostics(await staticCheck(),'synthetic-tape');
+    }
+    await selectScenario('under-compensated');
+    const restored=await sync('under-compensated');
+    if(await play.isDisabled()||await step.isDisabled())throw Error('X01 dynamic controls not restored');
+    await scopeEmpty();
+    const scopeArgs={canvasId:offline?'sf-canvas':'simulation-canvas',scopeId:offline?'sf-uplot':'uplot-container',offline};
+    const failureEvidence=async error=>{
+      const actual=await page.evaluate(({canvasId,scopeId})=>({state:JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.mechanicsErrorRendered||'null'),scope:{...document.querySelector('[data-testid="'+scopeId+'"]')?.dataset}}),scopeArgs);
+      await shot(page,'X01_'+(offline?'offline':'online')+'_scope_failure');
+      throw Error('X01 sample/clock contract failed: '+JSON.stringify(actual)+'; '+String(error));
+    };
+    await step.click();
+    try{
+      await page.waitForFunction(({canvasId,scopeId})=>{
+        const s=JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.mechanicsErrorRendered||'null');
+        const d=document.querySelector('[data-testid="'+scopeId+'"]')?.dataset;
+        return s&&d&&Math.abs(s.t-1/60)<1e-9&&Math.abs(Number(d.lastSampleT)-s.t)<1e-9&&Number(d.sampleCount)===2&&d.scopeTimeType==='elapsed';
+      },scopeArgs,{timeout:5000});
+    }catch(error){await failureEvidence(error);}
+    const singleStep=await sync('under-compensated');
+    await play.click();await waitDynamic();await play.click();
+    try{await page.waitForFunction(({canvasId,scopeId,offline})=>{
+      const s=JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.mechanicsErrorRendered||'null');
+      const d=document.querySelector('[data-testid="'+scopeId+'"]')?.dataset;
+      if(!s||!d||s.t<=.15||d.scopeTimeType!=='elapsed'||Math.abs(Number(d.lastSampleT)-s.t)>1e-9||Math.abs(Number(d.scopeMax)-s.t)>1e-9)return false;
+      if(offline)return true;
+      const sample=JSON.parse(d.x01LastSample||'null');
+      return sample&&d.plotChannelA==='aTrueMps2'&&d.plotChannelB==='aDiffMeasuredMps2'&&Math.abs(sample.t-s.t)<1e-9&&typeof sample.a==='number'&&typeof sample.b==='number'&&Math.abs(sample.a-s.aTrue)<1e-9&&Math.abs(sample.b-s.aDiff)<1e-9;
+    },scopeArgs,{timeout:10000});}catch(error){await failureEvidence(error);}
+    const running=await sync('under-compensated'),sampleCount=Number(await scope.getAttribute('data-sample-count'));
+    const scopeEvidence={lastSampleT:Number(await scope.getAttribute('data-last-sample-t')),scopeMax:Number(await scope.getAttribute('data-scope-max')),scopeTimeType:await scope.getAttribute('data-scope-time-type'),lastSample:offline?null:JSON.parse(await scope.getAttribute('data-x01-last-sample'))};
+    if(!offline)panelEvidence.restored=await diagnostics(running,'zero-noise');
+    await shot(page,'X01_'+(offline?'offline':'online')+'_restored');
+    if(!offline){
+      const noise=page.getByTestId('param-slider-readingNoiseMm');
+      await noise.waitFor({state:'visible',timeout:5000});await noise.fill('0.5');
+      await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null')?.noise===.5,null,{timeout:5000});
+      const noisy=await sync('under-compensated');await scopeEmpty();
+      panelEvidence.noisy=await diagnostics(noisy,'noisy');
+      await shot(page,'X01_online_noisy');
+      await noise.fill('0');
+      await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null')?.noise===0,null,{timeout:5000});
+      panelEvidence.noiseReset=await diagnostics(await sync('under-compensated'),'zero-noise');
+    }
+    return {initial,restored,singleStep,running,sampleCount,panelEvidence,scopeEvidence};
+  };
+  const magnetic=async page=>{
+    await openModel(page,'em-3d-magnetic-fields');
+    const stage=page.getByTestId('three-stage-container'),play=page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
+    await stage.waitFor({state:'visible',timeout:20000});
+    await selectPreset(page,'finite-solenoid-3d',true);
+    await play.click();
+    await page.waitForFunction(()=>Number(document.querySelector('[data-testid="three-stage-container"]')?.dataset.simTime)>=.8,null,{timeout:15000});
+    await play.click();
+    await page.getByTestId('btn-fullscreen-speech').click();
+    await page.getByTestId('fullscreen-formula').waitFor({state:'visible'});
+    await page.getByTestId('e10-frame-body').click();
+    const result={};
+    for(const viewport of [{width:1440,height:900},{width:1024,height:576}]){
+      await page.setViewportSize(viewport);
+      await page.waitForFunction(()=>{
+        const stage=document.querySelector('[data-testid="three-stage-container"]'),formula=document.querySelector('[data-testid="fullscreen-formula"]');
+        const f=JSON.parse(stage?.dataset.e10SolenoidBounds||'null'),b=f?.body,s=f?.safe;
+        if(!stage||!formula||!b?.visible||!s)return false;
+        const a=stage.getBoundingClientRect(),p=formula.getBoundingClientRect();
+        const canvas=stage.querySelector('canvas');
+        if(!canvas||!f.viewport||f.viewport.width!==canvas.clientWidth||f.viewport.height!==canvas.clientHeight||Math.abs(canvas.clientWidth-a.width)>2||Math.abs(canvas.clientHeight-a.height)>2)return false;
+        const overlays=['[data-testid="fullscreen-formula"]','[data-testid="fullscreen-controls"]','[data-testid="e10-legend-stack"]'].flatMap(sel=>{
+          const el=document.querySelector(sel);if(!el)return [];
+          const r=el.getBoundingClientRect(),style=getComputedStyle(el);
+          if(!r.width||!r.height||style.display==='none'||style.visibility==='hidden'||r.right<=a.left||r.left>=a.right||r.bottom<=a.top||r.top>=a.bottom)return [];
+          return [{left:r.left-a.left,right:r.right-a.left,top:r.top-a.top,bottom:r.bottom-a.top}];
+        });
+        if(overlays.length!==f.overlays.length||overlays.some((r,i)=>Object.keys(r).some(k=>Math.abs(r[k]-f.overlays[i][k])>1)))return false;
+        const labels=[...stage.querySelectorAll('.pf-3d-label')].filter(n=>getComputedStyle(n).visibility!=='hidden'&&n.getBoundingClientRect().width>0).map(n=>({text:n.textContent?.trim(),r:n.getBoundingClientRect()}));
+        if(!['v','a洛','B'].every(t=>labels.some(n=>n.text===t)))return false;
+        for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){
+          const u=labels[i].r,v=labels[j].r;if(u.right+4>v.left&&v.right+4>u.left&&u.bottom+2>v.top&&v.bottom+2>u.top)return false;
+        }
+        return formula.dataset.layout==='docked'&&p.width>0&&p.height>0&&(a.right<=p.left+1||p.right<=a.left+1||a.bottom<=p.top+1||p.bottom<=a.top+1)&&f.mode==='body'&&f.fitOverlaps===0&&s.left>=0&&s.top>=0&&s.right<=canvas.clientWidth&&s.bottom<=canvas.clientHeight&&b.left>=s.left-1&&b.right<=s.right+1&&b.top>=s.top-1&&b.bottom<=s.bottom+1;
+      },null,{timeout:15000});
+      const evidence=await page.evaluate(()=>{
+        const stage=document.querySelector('[data-testid="three-stage-container"]'),formula=document.querySelector('[data-testid="fullscreen-formula"]');
+        const gl=stage.querySelector('canvas')?.getContext('webgl2')??stage.querySelector('canvas')?.getContext('webgl');
+        const ext=gl?.getExtension('WEBGL_debug_renderer_info');
+        const labels=[...stage.querySelectorAll('.pf-3d-label')].filter(n=>getComputedStyle(n).visibility!=='hidden'&&n.getBoundingClientRect().width>0).map(n=>({text:n.textContent?.trim(),rect:n.getBoundingClientRect().toJSON()}));
+        return {stage:stage.getBoundingClientRect().toJSON(),formula:formula.getBoundingClientRect().toJSON(),layout:formula.dataset.layout,focus:JSON.parse(stage.dataset.e10SolenoidBounds),physics:JSON.parse(stage.dataset.magneticRendered),renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null,labels,fieldLineCount:Number(stage.dataset.fieldLineCount),conductorCount:Number(stage.dataset.conductorCount)};
+      });
+      checkE10(evidence.physics);
+      if(!evidence.renderer||evidence.fieldLineCount!==33||evidence.conductorCount!==10)throw Error('E10 missing real WebGL geometry '+JSON.stringify(evidence));
+      for(const label of ['v','a洛','B'])if(!evidence.labels.some(l=>l.text===label))throw Error('E10 missing vector label '+label);
+      const key=viewport.width+'x'+viewport.height;
+      result[key]=evidence;await shot(page,'E10_docked_'+key);
+    }
+    return result;
+  };
+  const exportFile=(model,preset,name)=>{
+    const file=path.join(OUT_DIR,name+'.html');
+    execFileSync(process.execPath,[path.resolve(SCRIPT_DIR,'../apps/singlefile-exporter/export.mjs'),'--model',model,'--preset',preset,'--out',file],{stdio:'inherit'});
+    return pathToFileURL(file).href;
+  };
+  try{
+    if(phase!=='offline'){
+      report.online.O01=await checkedContext(false,async page=>{await openModel(page,'optics-wave-interference');return optics(page,false);});
+      report.online.X01=await checkedContext(false,async page=>{await openModel(page,'exp-mechanics-error-lab');await selectPreset(page,'af-under-compensated-f-intercept',true);return tape(page,false);});
+      report.online.E10=await checkedContext(false,magnetic);
+    }
+    if(phase!=='online'){
+      const opticsUrl=exportFile('optics-wave-interference','air-wedge-flat-fringes','V4_O01_offline');
+      report.offline.O01=await checkedContext(true,async page=>{await page.goto(opticsUrl);return optics(page,true);});
+      const tapeUrl=exportFile('exp-mechanics-error-lab','af-under-compensated-f-intercept','V4_X01_offline');
+      report.offline.X01=await checkedContext(true,async page=>{await page.goto(tapeUrl);return tape(page,true);});
+    }
+    report.status='PASS';
+  }catch(error){report.status='FAIL';report.failure=String(error);throw error;}
+  finally{fs.writeFileSync(path.join(OUT_DIR,'summary-v4-visual-closure.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));}
+  console.log('VISUAL_V4_CLOSURE: PASS');
+}
+
 async function main() {
   if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
     throw new Error('apps/web/dist/index.html is missing. Run `pnpm build` before the visual audit.');
@@ -4788,7 +5039,8 @@ async function main() {
   try {
     browser = await launchBrowser();
     const focus=process.env.PHYSFORGE_VISUAL_FOCUS??'';
-    if(focus&&!['F11','F12','P0','FORMULA'].includes(focus))throw Error('Unknown visual focus '+focus);
+    if(focus&&!['F10','F11','F12','P0','FORMULA','V4VISUAL'].includes(focus))throw Error('Unknown visual focus '+focus);
+    if(focus==='V4VISUAL'){await auditV4VisualClosure(browser,origin,phase);return;}
     if(focus==='P0'){
       if(phase==='offline')throw Error('P0 focus requires online local-browser scenarios');
       await auditP0Focus(browser,origin,consoleErrors,pageErrors,failedResponses,externalRequests);
@@ -4798,6 +5050,36 @@ async function main() {
       if(phase==='offline')throw Error('Formula focus requires online local-browser scenarios');
       await auditP0FormulaFocus(browser,origin,consoleErrors,pageErrors,failedResponses,externalRequests);
       return;
+    }
+    if(focus==='F10'){
+      if(phase!=='offline'){
+        const context=await browser.newContext({viewport:VIEWPORT,deviceScaleFactor:1,serviceWorkers:'block'}),page=await context.newPage();
+        page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});page.on('pageerror',e=>pageErrors.push(e.message));
+        page.on('response',r=>{if(r.status()>=400)failedResponses.push(r.status()+' '+r.url());});
+        page.on('request',r=>{if(/^https?:/i.test(r.url())&&!r.url().startsWith(origin))externalRequests.push(r.url());});
+        try{
+          const url=new URL(origin);url.searchParams.set('model','comp-rigid-rolling-slip');
+          await page.goto(url.toString(),{waitUntil:'networkidle'});
+          await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='comp-rigid-rolling-slip',null,{timeout:20000});
+          combined.f10Report=await auditF10Rolling(page,false,id=>selectPreset(page,id,true));
+        }finally{await context.close();}
+        if(consoleErrors.length||pageErrors.length||failedResponses.length||externalRequests.length)throw Error('F10 online errors '+JSON.stringify({consoleErrors,pageErrors,failedResponses,externalRequests}));
+      }
+      if(phase!=='online'){
+        const file=path.join(OUT_DIR,'H60_F10_offline.html');
+        execFileSync(process.execPath,[path.resolve(SCRIPT_DIR,'../apps/singlefile-exporter/export.mjs'),'--model','comp-rigid-rolling-slip','--preset','solid-sphere-slip-to-roll','--out',file],{stdio:'inherit'});
+        const context=await browser.newContext({viewport:VIEWPORT,offline:true}),page=await context.newPage(),errors=[],network=[];
+        page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+        page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url());});
+        try{
+          await page.goto(pathToFileURL(file).href);
+          const result=await auditF10Rolling(page,true,id=>page.locator('[data-preset-id="'+id+'"]').click());
+          if(errors.length||network.length)throw Error('F10 offline errors '+JSON.stringify({errors,network}));
+          combined.f10OfflineReport={...result,errors,network};
+        }finally{await context.close();}
+      }
+      fs.writeFileSync(path.join(OUT_DIR,'summary-f10-focus.json'),JSON.stringify(combined,null,2));
+      console.log(JSON.stringify(combined,null,2));console.log('VISUAL_F10_FOCUS: PASS');return;
     }
     if(focus==='F12'){
       if(phase!=='offline'){
