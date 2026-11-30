@@ -11,6 +11,10 @@
     "./sweep": {
       "types": "./src/sweepRunner.ts",
       "default": "./src/sweepRunner.ts"
+    },
+    "./csv": {
+      "types": "./src/csvFitting.ts",
+      "default": "./src/csvFitting.ts"
     }
   },
   "dependencies": {

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CSV_LIMITS, parsePhysicsCsv } from '@physforge/analysis-lab';
+import { CSV_LIMITS, parsePhysicsCsv } from '@physforge/analysis-lab/csv';
 
 const fixture = (name: string) => readFileSync(new URL(`../../tests/parallel-luna/fixtures/${name}`, import.meta.url), 'utf8');
 
