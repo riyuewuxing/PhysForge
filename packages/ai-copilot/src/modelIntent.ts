@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import type {ParamRecord,SceneDSL} from '@physforge/sim-sdk';
 
-export const intentKinds=['horizontal-conveyor','rc-charge','rc-discharge','small-angle-pendulum','photoelectric','two-car-kinematics','incline-projectile-impact','ac-sine-resistive','ac-half-wave-resistive','compton-free-electron','lc-undamped','pendulum-period','pendulum-first-upward','rc-lab-charge','rc-lab-equivalent-charge','rc-lab-discharge'] as const;
+export const intentKinds=['horizontal-conveyor','rc-charge','rc-discharge','small-angle-pendulum','photoelectric','two-car-kinematics','incline-projectile-impact','ac-sine-resistive','ac-half-wave-resistive','compton-free-electron','lc-undamped','pendulum-period','pendulum-first-upward','rc-lab-charge','rc-lab-equivalent-charge','rc-lab-discharge','optics-grating-first-order','optics-wedge-spacing','optics-newton-first-dark','ripple-grid-geometry','ripple-si-frequency','ripple-field-clock','cart-force-balance','emf-voltmeter-loading','emf-ammeter-loading','half-bias-exact'] as const;
 export type IntentKind=typeof intentKinds[number];
 export interface IntentField{
   readonly key:string;readonly label:string;readonly unit:string;readonly min:number;readonly max:number;
@@ -15,6 +15,11 @@ const rcFields=[field('emf','电源电动势','V',0,24,12),field('internalR','�
   field('r1','电阻','Ω',1,20,9),field('capacitance','电容','F',.01,.5,.05),field('time','目标时刻','s',.001,20,.5)];
 const pendulumFields=[field('lengthL','摆长','m',.4,3,1),field('gravityG','重力加速度','m/s²',1.6,20,9.8),field('initialAngleDeg','初始摆角','°',.1,90,60)];
 const labC=field('capacitance','电容','F',1e-6,.5,10e-6),labR=field('r1','外接电阻','Ω',1,10000,1000),labT=field('time','目标时刻','s',.001,20,.01);
+const visibleWavelength=field('wavelength','入射波长','nm',400,700,589);
+const filmIndex=field('refractiveIndex','薄膜折射率','1',1,1.8,1);
+const gridSpacing=field('gridSpacing','固定网格步长','m',.05,.05,.05);
+const waveSpeed=field('waveSpeed','波速','m/s',.5,2,2);
+const emfFields=[field('emf','电源真电动势','V',1.5,12,12),field('internalResistance','电源真内阻','Ω',.2,4,4)];
 const acFields=[field('turnsN','线圈匝数','匝',1,30,10),field('magneticB','磁感应强度','T',0,2,.5),
   field('coilAreaS','线圈面积','m²',.05,.5,.2),field('freqHz','旋转频率','Hz',.01,5,2),
   field('loadR','负载电阻','Ω',2,30,10),field('time','目标时刻','s',.001,20,.375)];
@@ -45,6 +50,36 @@ export const INTENT_TEMPLATES:Readonly<Record<IntentKind,IntentTemplate>>={
   'rc-lab-discharge':{title:'RC 实验量程 · 电容初压放电',modelId:'builder-circuit-mna',
     fields:[field('initialCapVoltage','电容初始电压','V',0,24,5),{...labR,example:2000},labC,labT],
     assumptions:['电源断开，电容通过外阻放电；场景的 emf 字段仅存储初始电容电压，源电流必须为零。','以流入电容为电流正方向；不把负放电电流改成绝对值。']},
+  'optics-grating-first-order':{title:'夫琅禾费光栅 · 第一主极大',modelId:'optics-wave-interference',
+    fields:[{...visibleWavelength,example:500},field('slitWidth','单缝宽度','μm',1,50,50),field('gratingPitch','光栅节距','μm',4,200,200),field('slitCount','相干缝数','1',2,12,4)],
+    assumptions:['等宽、等间距、等振幅相干缝，d≥a，传播级次 |sinθ|≤1；q=sinθ。','只验证一级相位同向位置和归一化光强；不是有限距离屏照度，不保证一级未被单缝包络消光。']},
+  'optics-wedge-spacing':{title:'平面劈尖 · 理想暗纹间距',modelId:'optics-wave-interference',
+    fields:[visibleWavelength,field('wedgeAngle','正楔角','°',.000001,.03,.01),filmIndex],
+    assumptions:['平面薄膜、近法线、等幅反射、相对半波损失 π；不含凹凸缺陷。','零楔角没有有限周期条纹间距。']},
+  'optics-newton-first-dark':{title:'牛顿环 · 第一正半径暗环',modelId:'optics-wave-interference',
+    fields:[visibleWavelength,field('lensRadius','曲率半径','m',.5,5,2),filmIndex],
+    assumptions:['近法线反射、相对半波损失 π、中心接触；第一正暗环 h=λ/(2n)，采用球面精确弓高。','空气膜 n=1 也须核对，不把近轴近似写成严格恒等式。']},
+  'ripple-grid-geometry':{title:'W02 双缝 · 网格几何与入射频率',modelId:'wave-2d-ripple-fdtd',
+    fields:[field('wavelengthCells','波长网格数','1',6,20,10),gridSpacing,waveSpeed,field('slitSeparationCells','双缝中心距网格数','1',14,52,30)],
+    assumptions:['固定 DX=0.05 m，屏与障碍相距 110 格；只校验初态几何、入射波长和频率。','开口宽 5 格与振幅 1 是演示设置，不是题干测得值；不认证屏强度或远场峰。']},
+  'ripple-si-frequency':{title:'W02 入射波 · SI 波长与频率',modelId:'wave-2d-ripple-fdtd',
+    fields:[field('wavelength','SI 波长','m',.3,1,.5),waveSpeed,gridSpacing],
+    assumptions:['固定 DX=0.05 m，波长必须是合法整数格倍数；用示例双缝 30 格中心距、5 格宽与振幅 1 承载入射波。','只验证入射频率、波长，非屏强度。']},
+  'ripple-field-clock':{title:'W02 · 实际内部步数与场时钟',modelId:'wave-2d-ripple-fdtd',
+    fields:[field('requestedTime','实际推进时长','s',1/240,5,1),field('outerTick','固定外部物理 tick','s',1/240,1/240,1/240)],
+    assumptions:['固定 240 Hz 外部物理 tick；采用 10 格波长、2 m/s、30 格中心距、5 格宽、振幅 1 的示例双缝。','此工况无需 CFL 进一步细分；实际内部步数和场时钟来自 FDTD 状态，而非示波器采样。','仅接受整 tick 时长，不认证屏峰或远场公式。']},
+  'cart-force-balance':{title:'小车—悬挂物 · 已正向运动的加速度',modelId:'exp-mechanics-error-lab',
+    fields:[field('cartMass','小车质量','kg',.1,1.5,.5),field('hangerMass','悬挂物质量','kg',0,.5,.2),field('trackTilt','正向下倾角','°',0,10,3),field('frictionForce','恒定反向阻力','N',0,.3,.05),field('gravity','固定课堂重力加速度','m/s²',9.8,9.8,9.8)],
+    assumptions:['小车已沿正方向运动，理想轻绳、滑轮；轨道正方向下倾，恒阻力反向。','本模型 g=9.8 m/s²；负加速度保留符号，不是静止释放、静摩擦模型。纸带为零噪声合成演示。']},
+  'emf-voltmeter-loading':{title:'测电源 E/r · 电压表并接电源',modelId:'exp-electrical-error-lab',
+    fields:[...emfFields,field('voltmeterResistance','电压表内阻','Ω',20,3000,1000)],
+    assumptions:['电压表并接电源，电流表读外负载支路电流；实际 MNA 多负载拟合与独立截距/斜率对照。','未给电流表内阻采用演示值 0.4 Ω，不影响该接法的理想 U-I 截距与斜率。']},
+  'emf-ammeter-loading':{title:'测电源 E/r · 电流表串入主回路',modelId:'exp-electrical-error-lab',
+    fields:[...emfFields,field('ammeterResistance','电流表内阻','Ω',.05,2,.5)],
+    assumptions:['电流表串在源总回路，电压表测外部并联负载电压；拟合 E 与 r+RA。','未给电压表内阻采用演示值 150 Ω，不影响该接法的理想 U-I 截距与斜率。']},
+  'half-bias-exact':{title:'电流表半偏法 · 精确 R₁ 与 R₂',modelId:'exp-electrical-error-lab',
+    fields:[field('supplyVoltage','理想电源电压','V',1.5,12,6),field('fullScaleCurrent','固定满偏电流','A',.001,.001,.001),field('galvanometerResistance','表头真内阻','Ω',20,300,120)],
+    assumptions:['理想电源、满偏电流固定 1 mA；先开 S₂ 满偏，保持 R₁ 不变，闭合 R₂ 后表头电流为一半。','真实 MNA 半偏求根与 R₁=E/If−Rg、R₂=R₁Rg/(R₁+Rg) 对照；不是 R₂≈Rg。']},
   photoelectric:{title:'光电效应 · 静态解析',modelId:'modern-photoelectric-compton',fields:[
     field('wavelengthNm','入射波长','nm',200,750,405),field('customWorkFunctionEv','逸出功','eV',1,6.5,2.36)
   ],assumptions:['单色光、给定逸出功；相对光强取正值 1，仅验证阈值、最大初动能与遏止电压。','阈下不提供遏止电压数值，不把经验光电流当作独立解析答案。']},
@@ -80,7 +115,7 @@ export const ModelIntentSchema=z.strictObject({
 export type ModelIntent=z.infer<typeof ModelIntentSchema>;
 export interface VerificationSpec{
   readonly version:'1.0';
-  readonly target:{readonly kind:'time';readonly seconds:number}|{readonly kind:'event';readonly eventPrefix:'period-'|'m04-impact'|'first-upward-zero';readonly deadlineSeconds:number;readonly expectedEventTimeSeconds?:number;readonly eventTimeToleranceSeconds?:number}|{readonly kind:'static'};
+  readonly target:{readonly kind:'time';readonly seconds:number}|{readonly kind:'event';readonly eventPrefix:'period-'|'m04-impact'|'first-upward-zero';readonly deadlineSeconds:number;readonly expectedEventTimeSeconds?:number;readonly eventTimeToleranceSeconds?:number}|{readonly kind:'static'}|{readonly kind:'initial'};
   readonly dtSeconds:number;
   readonly checks:readonly {readonly observable:string;readonly expected:number|null;readonly unit:string;readonly tolerance:number;readonly formula:string;readonly eventValue?:'time'|'position-x'|'position-y'}[];
 }
@@ -93,9 +128,9 @@ function convert(value:number,unit:string,want:string):number{
   if(unit===want)return value;
   // Small explicit dimensional vocabulary, not inferred from magnitudes.
   const factors:Readonly<Record<string,Readonly<Record<string,number>>>>={
-    m:{cm:.01,mm:.001},kg:{g:.001},s:{ms:.001},F:{mF:.001,'μF':1e-6,'µF':1e-6,uF:1e-6},
+    m:{cm:.01,mm:.001,'μm':1e-6,'µm':1e-6,nm:1e-9},'μm':{m:1e6,mm:1000,'µm':1,nm:.001},kg:{g:.001},s:{ms:.001},F:{mF:.001,'μF':1e-6,'µF':1e-6,uF:1e-6},
     'Ω':{'kΩ':1000,'mΩ':.001},nm:{m:1e9,'μm':1000,'µm':1000,pm:.001},'m/s':{'km/h':1/3.6},
-    '°':{rad:180/Math.PI},eV:{J:1/1.602176634e-19},V:{mV:.001},
+    '°':{rad:180/Math.PI},eV:{J:1/1.602176634e-19},V:{mV:.001},A:{mA:.001,'μA':1e-6,'µA':1e-6},
     'm/s²':{'m/s^2':1,'cm/s²':.01},'m²':{'cm²':.0001,'mm²':.000001,'m^2':1,'cm^2':.0001},T:{mT:.001},'匝':{'1':1},H:{mH:.001},C:{mC:.001,'μC':1e-6,'µC':1e-6,uC:1e-6}
   };
   const table=factors[want];
@@ -164,6 +199,68 @@ export function compileModelIntent(raw:unknown):CompiledIntent{
         expectedEventTimeSeconds:1.75*period,eventTimeToleranceSeconds:4e-6};
       check('measuredPeriod',period,'s',2e-6,'T=4√(L/g) K(sin(θ₀/2))');
     }
+  }else if(intent.kind==='optics-grating-first-order'){
+    const lambda=get('wavelength'),a=get('slitWidth'),d=get('gratingPitch'),N=get('slitCount');
+    if(!Number.isInteger(N)||d<a)throw Error('无效光栅几何：缝数须为整数且节距 d≥a。');
+    const q=lambda*1e-3/d,beta=Math.PI*a/d;
+    if(q>1)throw Error('第一主极大不在传播角域。');
+    params={mode:'single-slit-grating',wavelengthNm:lambda,slitWidthMicron:a,gratingPitchMicron:d,slitCountN:N};
+    target={kind:'initial'};
+    check('firstOrderQ',q,'1',1e-12,'q=λ/d');
+    check('firstOrderIntensity',(Math.sin(beta)/beta)**2,'1',1e-12,'I/I₀=sinc²(πa/d)');
+  }else if(intent.kind==='optics-wedge-spacing'||intent.kind==='optics-newton-first-dark'){
+    const lambda=get('wavelength'),n=get('refractiveIndex'),wedge=intent.kind==='optics-wedge-spacing';
+    target={kind:'initial'};
+    if(wedge){
+      const angle=get('wedgeAngle');
+      params={mode:'thin-film-wedge',wavelengthNm:lambda,refractiveIndexN2:n,wedgeAngleDeg:angle,defectMode:'flat',halfWaveLoss:true};
+      check('fringeSpacingM',lambda*1e-9/(2*n*Math.tan(angle*Math.PI/180)),'m',1.7e-9,'Δx=λ/(2n tanα)');
+    }else{
+      const R=get('lensRadius'),h=lambda*1e-9/(2*n);
+      params={mode:'newtons-rings',wavelengthNm:lambda,refractiveIndexN2:n,lensRadiusR:R,halfWaveLoss:true};
+      check('firstDarkRadiusM',Math.sqrt(h*(2*R-h)),'m',1.1e-9,'r₁=√(2Rh−h²), h=λ/(2n)');
+    }
+  }else if(intent.kind==='ripple-grid-geometry'||intent.kind==='ripple-si-frequency'||intent.kind==='ripple-field-clock'){
+    const clock=intent.kind==='ripple-field-clock',grid=intent.kind==='ripple-grid-geometry',dx=.05;
+    const rawCells=clock?10:grid?get('wavelengthCells'):get('wavelength')/dx,c=clock?2:get('waveSpeed'),sep=grid?get('slitSeparationCells'):30;
+    const cells=Math.round(rawCells);
+    if(Math.abs(cells-rawCells)>1e-12||cells<6||cells>20||!Number.isInteger(sep)||sep<=5)throw Error('波长和中心距必须为合法整数网格；双缝不能重叠。');
+    params={mode:'double-slit',wavelengthCells:cells,waveSpeed:c,slitSepCells:sep,slitWidthCells:5,amplitude:1};
+    if(clock){
+      const time=get('requestedTime'),h=get('outerTick'),ticks=Math.round(time/h);
+      if(Math.abs(time-ticks*h)>1e-12)throw Error('目标时长须为 240 Hz 物理 tick 的整数倍。');
+      target={kind:'time',seconds:ticks*h};
+      check('stepsRun',ticks,'1',0,'实际内部步数（此 CFL 无细分）');
+      check('fieldTime',ticks*h,'s',1e-12,'t场=N步Δt');
+      check('solverDt',h,'s',1e-12,'Δt=1/240 s');
+    }else{
+      target={kind:'initial'};
+      check('incidentWavelength',cells*dx,'m',1e-12,'λ=Nλ DX');
+      check('frequency',c/(cells*dx),'Hz',1e-12,'f=c/λ');
+      check('screenDistance',110*dx,'m',1e-12,'L=(178−68)DX');
+    }
+  }else if(intent.kind==='cart-force-balance'){
+    const M=get('cartMass'),mass=get('hangerMass'),theta=get('trackTilt'),f=get('frictionForce'),g=get('gravity');
+    const a=(mass*g+M*g*Math.sin(theta*Math.PI/180)-f)/(M+mass);
+    params={scenario:'heavy-hanger-bend',cartMassKg:M,hangerMassKg:mass,trackTiltDeg:theta,frictionForceN:f,readingNoiseMm:0};
+    target={kind:'initial'};
+    check('aTrueMps2',a,'m/s²',1e-12,'a=(mg+Mg sinθ−f)/(M+m)');
+    check('aDiffMeasuredMps2',a,'m/s²',1e-10,'零噪声六段逐差');
+  }else if(intent.kind==='emf-voltmeter-loading'||intent.kind==='emf-ammeter-loading'){
+    const E=get('emf'),r=get('internalResistance'),across=intent.kind==='emf-voltmeter-loading';
+    const R=across?get('voltmeterResistance'):get('ammeterResistance');
+    params={mode:'emf-inner-outer',emfWiring:across?'voltmeter-across-source':'ammeter-in-series',emfVolts:E,rInternalOhm:r,
+      rAmmeterOhm:across?.4:R,rVoltmeterOhm:across?R:150};
+    target={kind:'initial'};
+    check('eFittedV',across?E*R/(R+r):E,'V',1e-9,across?'E测=E RV/(RV+r)':'E测=E');
+    check('rFittedOhm',across?r*R/(R+r):r+R,'Ω',1e-9,across?'r测=r RV/(RV+r)':'r测=r+RA');
+  }else if(intent.kind==='half-bias-exact'){
+    const E=get('supplyVoltage'),I=get('fullScaleCurrent'),Rg=get('galvanometerResistance'),R1=E/I-Rg;
+    if(R1<10)throw Error('满偏条件超出半偏法有效串阻范围。');
+    params={mode:'half-bias-rg',halfBiasSupplyV:E,rgTrueOhm:Rg};
+    target={kind:'initial'};
+    check('rSeriesR1Ohm',R1,'Ω',1e-8,'R₁=E/If−Rg');
+    check('rgMeasuredOhm',R1*Rg/(R1+Rg),'Ω',1e-8,'R₂=R₁Rg/(R₁+Rg)');
   }else if(intent.kind==='two-car-kinematics'){
     const t=get('time'),delay=get('reactionTime'),xB0=get('xB0'),vA0=get('vA0'),vB0=get('vB0'),aA=get('aA'),aB=get('aB');
     // Independent displacement from reaction interval + signed change in speed.
@@ -263,7 +360,7 @@ export function compileModelIntent(raw:unknown):CompiledIntent{
     check('maxKineticEv',excess>0?excess:null,'eV',1e-9,'Ekm=hν−W₀；阈下未定义');
   }
   return {intent,scene:{schemaVersion:'2.0',modelId:template.modelId,title:template.title,params},
-    verification:{version:'1.0',target,dtSeconds:1/120,checks},assumptions:template.assumptions};
+    verification:{version:'1.0',target,dtSeconds:intent.kind==='ripple-field-clock'?1/240:1/120,checks},assumptions:template.assumptions};
 }
 
 export function exampleIntent(kind:IntentKind):ModelIntent{

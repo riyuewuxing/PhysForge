@@ -38,8 +38,8 @@ const paramSchema: readonly ParamFieldSpec<WaveOpticsParams>[] = [
     ]
   },
   { key: 'lensRadiusR', kind: 'number', label: '牛顿环透镜曲率半径 R', unit: 'm', min: 0.5, max: 5, step: 0.25, defaultValue: 2.0 },
-  { key: 'slitWidthMicron', kind: 'number', label: '单缝宽度 a', unit: 'μm', min: 1, max: 12, step: 0.5, defaultValue: 4 },
-  { key: 'gratingPitchMicron', kind: 'number', label: '光栅常数 d', unit: 'μm', min: 4, max: 30, step: 1, defaultValue: 12 },
+  { key: 'slitWidthMicron', kind: 'number', label: '单缝宽度 a', unit: 'μm', min: 1, max: 50, step: 0.5, defaultValue: 4 },
+  { key: 'gratingPitchMicron', kind: 'number', label: '光栅常数 d', unit: 'μm', min: 4, max: 200, step: 1, defaultValue: 12 },
   { key: 'slitCountN', kind: 'number', label: '相干狭缝数 N', unit: '条', min: 1, max: 12, step: 1, defaultValue: 6 },
   { key: 'halfWaveLoss', kind: 'boolean', label: '两反射束相对相移 π', defaultValue: true }
 ];
@@ -220,7 +220,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
   paramSchema,
   presets: waveOpticsPresets,
   defaultView:{scale:0.85},
-  getParamFields:(p)=>paramSchema.filter(f=>['mode','wavelengthNm',...(p.mode==='thin-film-wedge'?['refractiveIndexN2','wedgeAngleDeg','defectMode','halfWaveLoss']:p.mode==='newtons-rings'?['refractiveIndexN2','lensRadiusR','halfWaveLoss']:['slitWidthMicron','slitCountN',...(p.slitCountN>1?['gratingPitchMicron']:[])])].includes(f.key)),
+  getParamFields:(p)=>paramSchema.filter(f=>['mode','wavelengthNm',...(p.mode==='thin-film-wedge'?['refractiveIndexN2','wedgeAngleDeg','defectMode','halfWaveLoss']:p.mode==='newtons-rings'?['refractiveIndexN2','lensRadiusR','halfWaveLoss']:['slitWidthMicron','slitCountN',...(p.slitCountN>1?['gratingPitchMicron']:[])])].includes(f.key)).map(f=>f.kind==='number'&&f.key==='slitWidthMicron'&&p.slitWidthMicron<=12?{...f,max:12}:f.kind==='number'&&f.key==='gratingPitchMicron'&&p.gratingPitchMicron<=30?{...f,max:30}:f),
   engine: {
     createInitialState,
     step: stepWaveOptics,

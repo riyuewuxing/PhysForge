@@ -10,6 +10,7 @@ const quantities=z.record(name,z.strictObject({value:z.number().finite(),unit:z.
 const reference=z.strictObject({observable:name,unit:z.string().min(1).max(32),value:z.number().finite().nullable(),absTolerance:z.number().finite().nonnegative()});
 const target=z.discriminatedUnion('kind',[
   z.strictObject({kind:z.literal('static')}),
+  z.strictObject({kind:z.literal('initial')}),
   z.strictObject({kind:z.literal('time'),seconds:z.number().finite().positive(),absTolerance:z.number().finite().nonnegative()}),
   z.strictObject({kind:z.literal('event'),idPrefix:name,seconds:z.number().finite().positive(),absTolerance:z.number().finite().nonnegative()})
 ]);
@@ -62,7 +63,8 @@ function checkPhysics(actual:IntentVerificationResult,expected:Physics):string[]
   if(actual.scene.modelId!==expected.modelId)errors.push('Model differs from frozen reference.');
   const t=expected.target;
   if(actual.compiled.verification.target.kind!==t.kind)errors.push('Target kind differs from frozen reference.');
-  if(t.kind==='static'&&actual.actualTimeSeconds!==0)errors.push('Static target advanced time.');
+  if((t.kind==='static'||t.kind==='initial')&&actual.actualTimeSeconds!==0)errors.push('Zero-time target advanced time.');
+  if(t.kind==='initial'&&actual.steps!==0)errors.push('Initial target unexpectedly stepped.');
   if(t.kind==='time'&&!close(actual.actualTimeSeconds,t.seconds,t.absTolerance))errors.push('Actual time differs from frozen reference.');
   if(t.kind==='event'&&(!actual.event||!actual.event.id.startsWith(t.idPrefix)||!close(actual.event.time,t.seconds,t.absTolerance)))errors.push('Event differs from frozen reference.');
   if(!sameSet(actual.checks.map(c=>c.observable),expected.references.map(r=>r.observable)))errors.push('Independent reference coverage differs from actual checks.');

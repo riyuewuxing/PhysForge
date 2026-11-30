@@ -52,7 +52,7 @@ export async function verifyModelIntent(raw:unknown,
     defaults=Object.fromEntries(Object.entries(params).filter(([key])=>!Object.hasOwn(requested,key)));
     const target=compiled.verification.target,dt=compiled.verification.dtSeconds;
     const staticModel=(typeof plugin.timeSemantics==='function'?plugin.timeSemantics(params):plugin.timeSemantics)==='static-analytic';
-    if(staticModel!==(target.kind==='static'))throw Error('模型时间语义与目标不一致。');
+    if(target.kind!=='initial'&&staticModel!==(target.kind==='static'))throw Error('模型时间语义与目标不一致。');
     scene={...compiled.scene,params};
     const initial=plugin.engine.createInitialState(params);
     let state=initial;
@@ -64,7 +64,9 @@ export async function verifyModelIntent(raw:unknown,
     };
     try{
       observe();
-      if(target.kind==='static'){
+      if(target.kind==='initial'){
+        // Observe genuine initialized state; no invented elapsed time.
+      }else if(target.kind==='static'){
         const next=plugin.engine.step(state,params,dt);state=next.nextState;steps=1;
         if(next.advancedTime!==0||next.halt!==true||next.events.length!==0)throw Error('静态模型错误推进时间。');
       }else{

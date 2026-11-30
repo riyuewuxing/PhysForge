@@ -227,6 +227,7 @@ export function ControlledIntentPanel({prompt,busy,online,initialEvidenceText,be
       <div className={result.status==='verified'?'text-emerald-400 font-bold':'text-rose-400 font-bold'}>
         {result.status==='verified'?'已确认条件的独立校验通过':'独立校验未通过'}</div>
       <div>模型 {result.scene?.modelId??'未选定'} v{result.modelVersion??'未知'} · 实际演化 {result.actualTimeSeconds.toPrecision(7)} s · {result.steps} 步</div>
+      {result.compiled?.verification.target.kind==='initial'&&<div data-testid="intent-initial-target">初态观测：直接计算已确认条件，不推进仿真时钟。</div>}
       {result.event&&<div data-testid="intent-event">目标事件 {result.event.label} · t={result.event.time.toPrecision(7)} s</div>}
       {result.compiled?.verification.target.kind==='event'&&result.compiled.verification.target.expectedEventTimeSeconds!==undefined&&<div data-testid="intent-event-reference">独立事件时刻参考：{result.compiled.verification.target.expectedEventTimeSeconds.toPrecision(7)} s · 容差 {result.compiled.verification.target.eventTimeToleranceSeconds?.toExponential(2)} s</div>}
       <div className="overflow-x-auto"><table className="w-full text-left" data-testid="intent-checks"><thead><tr><th>物理量</th><th>独立参考</th><th>引擎实算</th><th>单位</th><th>容差</th></tr></thead>

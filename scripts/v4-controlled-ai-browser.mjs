@@ -119,6 +119,22 @@ try{
   await confirm.check();await verify.click();await valid();
   assert((await page.getByTestId('intent-event').innerText()).includes('首次向上穿零'));
   await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/l3-pendulum-first-upward.png'});
+  // New domains: actual Worker verification, not provider claims.
+  for(const [template,expected,shot] of [
+    ['optics-grating-first-order','0.81056947','l3-optics-grating'],
+    ['optics-wedge-spacing','0.0016873607','l3-optics-wedge'],
+    ['optics-newton-first-dark','0.0010853570','l3-optics-newton'],
+    ['ripple-field-clock','240.00000','l3-ripple-clock'],
+    ['cart-force-balance','3.0949231','l3-cart-force'],
+    ['emf-voltmeter-loading','11.952191','l3-emf-loading'],
+    ['half-bias-exact','117.60000','l3-half-bias']
+  ]){
+    await kind.selectOption(template);await page.getByTestId('btn-intent-example').click();
+    await confirm.check();await verify.click();await valid();
+    assert((await page.getByTestId('intent-checks').innerText()).includes(expected),template+' missing actual result '+expected);
+    if(template!=='ripple-field-clock')await page.getByTestId('intent-initial-target').waitFor();
+    await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/'+shot+'.png'});
+  }
   // New controlled domains: exact reaction/lock, a real terminal event, and rectified AC.
   await kind.selectOption('two-car-kinematics');await page.getByTestId('btn-intent-example').click();
   await confirm.check();await verify.click();await valid();
@@ -404,7 +420,7 @@ try{
   assert.equal(calls.length,3);assert.equal(legacyCalls,1);assert.equal(diagnosticCalls,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,linkedSweepSelectiveRestore:true,linkedSourceReconfirmed:true,l3PendulumFiniteAngle:true,l3FirstUpwardEvent:true,l3RcExactScene:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,linkedSweepSelectiveRestore:true,linkedSourceReconfirmed:true,l3PendulumFiniteAngle:true,l3FirstUpwardEvent:true,l3RcExactScene:true,l3OpticsAndExperiments:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

@@ -25,7 +25,7 @@ const paramSchema: readonly ParamFieldSpec<MechanicsErrorParams>[] = [
     ]
   },
   { key: 'cartMassKg', kind: 'number', label: '小车质量 M', unit: 'kg', defaultValue: 0.4, min: 0.1, max: 1.5, step: 0.05 },
-  { key: 'hangerMassKg', kind: 'number', label: '当前悬挂钩码 m', unit: 'kg', defaultValue: 0.04, min: 0.01, max: 0.5, step: 0.01 },
+  { key: 'hangerMassKg', kind: 'number', label: '当前悬挂钩码 m', unit: 'kg', defaultValue: 0.04, min: 0, max: 0.5, step: 0.01 },
   { key: 'trackTiltDeg', kind: 'number', label: '木板倾角 θ', unit: '°', defaultValue: 0, min: 0, max: 10, step: 0.5 },
   { key: 'frictionForceN', kind: 'number', label: '轨道阻力 f', unit: 'N', defaultValue: 0.06, min: 0, max: 0.3, step: 0.01 },
   { key: 'readingNoiseMm', kind: 'number', label: '刻度读数高斯噪声 σ', unit: 'mm', defaultValue: 0, min: 0, max: 0.8, step: 0.05 },

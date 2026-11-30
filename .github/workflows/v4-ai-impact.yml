@@ -6,6 +6,11 @@ on:
       - 'packages/ai-copilot/**'
       - 'simulations/mech-shm-resonance/**'
       - 'simulations/circuit-dc-capacitor-mna/**'
+      - 'simulations/optics-wave-interference/**'
+      - 'simulations/wave-2d-ripple-fdtd/**'
+      - 'simulations/exp-mechanics-error-lab/**'
+      - 'simulations/exp-electrical-error-lab/**'
+      - 'scripts/l3-optics-experiments-physics.test.ts'
       - 'apps/web/src/components/RightControlPanel.tsx'
       - 'scripts/l3-m11-b2-physics.test.ts'
       - 'packages/workspace-vault/src/intentEvidenceDocument*'
@@ -44,7 +49,7 @@ jobs:
       - run: pnpm --filter @physforge/ai-copilot typecheck
       - run: pnpm --filter @physforge/web typecheck
       - run: pnpm exec tsc -p scripts/tsconfig.json --noEmit
-      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts scripts/run-intent-benchmark.test.ts scripts/l3-m11-b2-physics.test.ts simulations/mech-shm-resonance simulations/circuit-dc-capacitor-mna
+      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts scripts/run-intent-benchmark.test.ts scripts/l3-m11-b2-physics.test.ts scripts/l3-optics-experiments-physics.test.ts simulations/mech-shm-resonance simulations/circuit-dc-capacitor-mna simulations/optics-wave-interference simulations/wave-2d-ripple-fdtd simulations/exp-mechanics-error-lab simulations/exp-electrical-error-lab
       - name: Exercise actual frozen benchmark CLI (synthetic only)
         run: |
           suite=scripts/fixtures/intent-benchmark-adapter-smoke.json

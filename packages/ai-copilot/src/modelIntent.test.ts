@@ -35,6 +35,8 @@ describe('application-owned intent verification',()=>{
       }else if(kind==='two-car-kinematics')expect(result.actualTimeSeconds).toBeCloseTo(5,12);
       else if(kind==='ac-sine-resistive'||kind==='ac-half-wave-resistive')expect(result.actualTimeSeconds).toBeCloseTo(.375,12);
       else if(kind.startsWith('rc-lab-'))expect(result.actualTimeSeconds).toBeCloseTo(kind==='rc-lab-equivalent-charge'?.02:.01,12);
+      else if(kind==='ripple-field-clock')expect(result.actualTimeSeconds).toBeCloseTo(1,12);
+      else if(result.compiled?.verification.target.kind==='initial'){expect(result.actualTimeSeconds).toBe(0);expect(result.steps).toBe(0);}
       else expect(result.actualTimeSeconds).toBeCloseTo(kind==='horizontal-conveyor'?.25:.5,12);
     });
   }
