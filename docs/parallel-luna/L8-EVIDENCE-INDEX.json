@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "physforge-l8-delivery-evidence/v1",
+  "evidenceKind": "selected-historical-review-material",
+  "sourceCandidateSha": "60c2980db2a98119cb060679e01f605cdb7f604b",
+  "frozenIndexes": [
+    {
+      "package": "L1",
+      "path": "artifacts/local-delivery/L1/60c2980/evidence-index.json",
+      "deliveredCopyPath": "docs/parallel-luna/evidence/L8/source-indexes/L1-evidence-index.json",
+      "indexedFiles": 756,
+      "indexSha256": "8648958d73cb3b0b395f927fee014551e5d5600cc43a7ecb604c33d913f41562"
+    },
+    {
+      "package": "L2",
+      "path": "artifacts/local-delivery/L2/568004a/evidence-index.json",
+      "deliveredCopyPath": "docs/parallel-luna/evidence/L8/source-indexes/L2-evidence-index.json",
+      "indexedFiles": 17,
+      "indexSha256": "d4e40c0fc3fe7351ef03c836c78f2a9d36ef9e26b99fdbbb7678964a3a641f71"
+    },
+    {
+      "package": "L3",
+      "path": "artifacts/local-delivery/L3/65adf41/evidence-index.json",
+      "deliveredCopyPath": "docs/parallel-luna/evidence/L8/source-indexes/L3-evidence-index.json",
+      "indexedFiles": 12,
+      "indexSha256": "04dab91adc47c1c11498aeaf14d27b2373a84474b4659e5a2281958eebc2b57c"
+    }
+  ],
+  "selectedEvidence": [
+    {
+      "path": "docs/parallel-luna/evidence/L8/E02-formula-visible-L1-60c2980.png",
+      "sourcePath": "artifacts/local-delivery/L1/60c2980/screenshots/e02-focus/V3_E02_oil_projector_formula_visible.png",
+      "sourceEvidenceIndexCopy": "docs/parallel-luna/evidence/L8/source-indexes/L1-evidence-index.json",
+      "sourceEvidenceIndexPath": "screenshots/e02-focus/V3_E02_oil_projector_formula_visible.png",
+      "bytes": 129565,
+      "sha256": "c90b80032e25f86a60e8c6edb148b2465094ea9bc60ed3c1e52184b63b1343b0",
+      "reviewLabel": "historical focused E02 screenshot; formula rows visible"
+    },
+    {
+      "path": "docs/parallel-luna/evidence/L8/E10-fullscreen-obstruction-L1-60c2980.png",
+      "sourcePath": "artifacts/local-delivery/L1/60c2980/screenshots/online-full/E10_04_fullscreen_3d.png",
+      "sourceEvidenceIndexCopy": "docs/parallel-luna/evidence/L8/source-indexes/L1-evidence-index.json",
+      "sourceEvidenceIndexPath": "screenshots/online-full/E10_04_fullscreen_3d.png",
+      "bytes": 377586,
+      "sha256": "e724b17ea26755fcd478d52dc975e44b82c6183a2f2d5cad0120723c043cb0b1",
+      "reviewLabel": "historical full-screen capture; formula card obscures part of the right-side field"
+    },
+    {
+      "path": "docs/parallel-luna/evidence/L8/F10-historical-initial-L1-60c2980.png",
+      "sourcePath": "artifacts/local-delivery/L1/60c2980/screenshots/online-full/H60_F10_backspin_initial.png",
+      "sourceEvidenceIndexCopy": "docs/parallel-luna/evidence/L8/source-indexes/L1-evidence-index.json",
+      "sourceEvidenceIndexPath": "screenshots/online-full/H60_F10_backspin_initial.png",
+      "bytes": 490120,
+      "sha256": "3f8627324ea5bee8b4d129847907393e77f857b27d0fb28ad7521bacb5949581",
+      "reviewLabel": "historical initial-state image; does not itself prove or disprove formula clipping"
+    },
+    {
+      "path": "docs/parallel-luna/evidence/L8/F10-L1-log-excerpt.txt",
+      "sourcePath": "artifacts/local-delivery/L1/60c2980/logs/l1-online-full.log",
+      "sourceEvidenceIndexCopy": "docs/parallel-luna/evidence/L8/source-indexes/L1-evidence-index.json",
+      "sourceEvidenceIndexPath": "logs/l1-online-full.log",
+      "bytes": 468,
+      "sha256": "f2b9850dd22a5a272225ca9038a8762b7910d81dda1577e8df856aab34223b48",
+      "sourceLine": 48,
+      "sourceBytes": 142907,
+      "sourceSha256": "e080ede1ca144c5a546dcc76007494586fbbdcaed29fdb036c73f6b1e3aa93ff",
+      "copyMode": "verbatim-diagnostic-line-excerpt",
+      "reviewLabel": "small diagnostic excerpt; complete frozen log retained unchanged locally"
+    }
+  ],
+  "sourceReview": "L5 screenshot and source inventory review: docs/parallel-luna/L5-MODEL-GAP-REVIEW.md",
+  "historicalResultsWereModified": false,
+  "screenshotSelection": "3 representative images; the full 666-image L1 corpus is not copied into this package"
+}

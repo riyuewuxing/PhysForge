@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "package": "L3",
+  "testedCodeSha": "65adf4118b77c714be26b9fc7bd541db05236426",
+  "indexedFileCount": 12,
+  "selfExcluded": true,
+  "files": [
+    {
+      "scope": "artifact",
+      "path": "gate-results.json",
+      "bytes": 1705,
+      "sha256": "ef4a999e37d701956514d43d18b1f38cbf6b78407dbad1229503c526a55e022c"
+    },
+    {
+      "scope": "artifact",
+      "path": "logs/run-timing.json",
+      "bytes": 873,
+      "sha256": "848c04dd3d04afda42dacf42d51193667f59c0a9edae334b4d17d1b6b89f8c6c"
+    },
+    {
+      "scope": "artifact",
+      "path": "logs/validate-l3-benchmarks-result.log",
+      "bytes": 1015,
+      "sha256": "4390c6f0ea6c38adb99e0e9f785ba787eaf63452329b74166eb7b2c1ceda1b51"
+    },
+    {
+      "scope": "artifact",
+      "path": "logs/validate-l3-benchmarks.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "scope": "artifact",
+      "path": "logs/verify-l3-reference-values-result.log",
+      "bytes": 196,
+      "sha256": "c88cae8fa5373bb60fa08506c5527b3b1979d3d55ddd61db9f060cea5ff732f7"
+    },
+    {
+      "scope": "artifact",
+      "path": "logs/verify-l3-reference-values.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "scope": "artifact",
+      "path": "manifest.json",
+      "bytes": 1972,
+      "sha256": "606460159999661d4b1e8241c3b94d85949953efbbec74ab69c1258925fd56d0"
+    },
+    {
+      "scope": "repository",
+      "path": "content/benchmarks/l3-physics-intent-v1.json",
+      "bytes": 37138,
+      "sha256": "902fc6f177b97391c0752032b22e2b619189c3c5d6afab613cf25303861b212c"
+    },
+    {
+      "scope": "repository",
+      "path": "scripts/parallel-luna/validate-l3-benchmarks.mjs",
+      "bytes": 9093,
+      "sha256": "4b22faef4b799b2639706af9a8d8b32f2fcf4517cc66f28a2e6eda67537b91d7"
+    },
+    {
+      "scope": "repository",
+      "path": "scripts/parallel-luna/verify-l3-reference-values.mjs",
+      "bytes": 8108,
+      "sha256": "926c9febf689dcc960e8d45fc1a7c7c437e2535a123cc63135e0de6fc015390a"
+    },
+    {
+      "scope": "repository",
+      "path": "docs/parallel-luna/L3-REGRESSION-GUIDE.md",
+      "bytes": 3852,
+      "sha256": "8f8f9f3abc10bfcc5b67f8ba4649c26fb8882a06cc8d69ee7aed866058e17c23"
+    },
+    {
+      "scope": "repository",
+      "path": "docs/parallel-luna/L3-HANDOFF.md",
+      "bytes": 4301,
+      "sha256": "012cfbd437234be101368901dc30d2e84dd27b923b99a86e7fc84d68fa1ed331"
+    }
+  ]
+}
