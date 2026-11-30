@@ -12,6 +12,9 @@ on:
       - 'simulations/exp-electrical-error-lab/**'
       - 'scripts/l3-optics-experiments-physics.test.ts'
       - 'scripts/l3-intent-boundaries.test.ts'
+      - 'scripts/l3-provider-capture*'
+      - 'scripts/capture-l3-provider.mjs'
+      - 'vitest.config.ts'
       - 'content/benchmarks/l6-c3-independent-v1.json'
       - 'content/benchmarks/l6-cloud-template-extension-v1.json'
       - 'scripts/parallel-luna/verify-l6-references.mjs'
@@ -53,7 +56,24 @@ jobs:
       - run: pnpm --filter @physforge/ai-copilot typecheck
       - run: pnpm --filter @physforge/web typecheck
       - run: pnpm exec tsc -p scripts/tsconfig.json --noEmit
-      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts scripts/run-intent-benchmark.test.ts scripts/l3-m11-b2-physics.test.ts scripts/l3-optics-experiments-physics.test.ts scripts/l3-intent-boundaries.test.ts simulations/mech-shm-resonance simulations/circuit-dc-capacitor-mna simulations/optics-wave-interference simulations/wave-2d-ripple-fdtd simulations/exp-mechanics-error-lab simulations/exp-electrical-error-lab
+      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts simulations/mech-shm-resonance simulations/circuit-dc-capacitor-mna simulations/optics-wave-interference simulations/wave-2d-ripple-fdtd simulations/exp-mechanics-error-lab simulations/exp-electrical-error-lab
+      - name: Verify actual script test discovery and execute each regression once
+        run: |
+          mkdir -p "$RUNNER_TEMP/physforge-l6"
+          pnpm exec vitest run scripts --reporter=json --outputFile="$RUNNER_TEMP/physforge-l6/script-tests.json"
+          node --input-type=module - "$RUNNER_TEMP/physforge-l6/script-tests.json" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {basename} from 'node:path';
+          const report=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          const required=['run-intent-benchmark.test.ts','l3-m11-b2-physics.test.ts','l3-optics-experiments-physics.test.ts','l3-intent-boundaries.test.ts','l3-provider-capture.test.ts'];
+          for(const file of required){
+            const item=report.testResults.find(r=>basename(r.name)===file);
+            if(!item||item.status!=='passed'||!item.assertionResults.length||item.assertionResults.some(a=>a.status!=='passed'))throw Error('Missing or incomplete test discovery: '+file);
+            console.log(file+': '+item.assertionResults.length+' passed');
+          }
+          console.log('Script tests actually executed: '+report.numPassedTests);
+          NODE
+          node scripts/capture-l3-provider.mjs
       - name: Exercise actual frozen benchmark CLI (synthetic only)
         run: |
           suite=scripts/fixtures/intent-benchmark-adapter-smoke.json

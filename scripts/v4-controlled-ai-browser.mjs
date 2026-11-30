@@ -256,6 +256,17 @@ try{
   assert.equal(diagnosticCalls,2);assert.equal(await kind.inputValue(),'');
   await page.getByTestId('byok-model').fill('fixture-next');assert.equal(await diagnostic.count(),0);
   await page.getByTestId('byok-model').fill('fixture');
+  // A provider can omit its unresolved list; local review must still show missing g.
+  proposal={schemaVersion:'1.0',status:'candidate',kind:'pendulum-period',
+    quantities:{lengthL:{value:1,unit:'m'},initialAngleDeg:{value:5,unit:'°'}},unresolved:[]};
+  await prompt.fill('我的单摆长 1 m，初角 5°，它的周期是多少？');
+  await page.getByTestId('btn-extract-intent').click();
+  await page.getByTestId('intent-unresolved').filter({hasText:'缺少 重力加速度'}).waitFor();
+  assert.equal(await page.getByTestId('intent-value-gravityG').inputValue(),'');assert(await verify.isDisabled());
+  await confirm.check();await verify.click();
+  await page.getByTestId('intent-error').filter({hasText:'缺少必要条件'}).waitFor();
+  assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);assert.equal(calls.length,4);
+  await page.getByTestId('intent-unresolved').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/l3-local-missing-review.png'});
   await page.setViewportSize({width:390,height:844});
   await kind.selectOption('rc-charge');await page.getByTestId('btn-intent-example').click();await confirm.check();await verify.click();await valid();
   const panel=page.getByTestId('controlled-intent-panel');const rect=await panel.boundingBox();assert(rect&&rect.x>=0&&rect.x+rect.width<=391);
@@ -441,10 +452,10 @@ try{
       assert.equal(Number(await E.getAttribute('max')),12);await page.screenshot({path:out+'/l3-emf-applied.png'});
     }
   }
-  assert.equal(calls.length,3);assert.equal(legacyCalls,1);assert.equal(diagnosticCalls,2);
+  assert.equal(calls.length,4);assert.equal(legacyCalls,1);assert.equal(diagnosticCalls,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,linkedSweepSelectiveRestore:true,linkedSourceReconfirmed:true,l3PendulumFiniteAngle:true,l3FirstUpwardEvent:true,l3RcExactScene:true,l3OpticsAndExperiments:true,l3SceneApply:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:4,localMissingReview:true,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,linkedSweepSelectiveRestore:true,linkedSourceReconfirmed:true,l3PendulumFiniteAngle:true,l3FirstUpwardEvent:true,l3RcExactScene:true,l3OpticsAndExperiments:true,l3SceneApply:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
