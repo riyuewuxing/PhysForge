@@ -1,17 +1,17 @@
-name: V4 portrait fullscreen formula visibility repair
+name: V4 E10 portrait camera targeted audit
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
 permissions:
   contents: read
 jobs:
-  inventory-and-viewport:
+  e10-camera:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7
+          ref: 53b0be10db4e4dc66c4674311b715ae993e65162
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
@@ -22,37 +22,16 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7"
-          test "$(git rev-parse HEAD^{tree})" = "b7031bc4ede199e388813418065836356752e395"
+          test "$(git rev-parse HEAD)" = "53b0be10db4e4dc66c4674311b715ae993e65162"
+          test "$(git rev-parse HEAD^{tree})" = "3459d1462bf811f994d82c3c0a964e92de14fa22"
           test -z "$(git status --porcelain)"
-      - name: Exact Git blob inventory for all canonical models
-        run: |
-          mkdir -p artifacts/v4-l7-preflight
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          import assert from 'node:assert/strict';
-          import {execFileSync} from 'node:child_process';
-          import {createHash} from 'node:crypto';
-          const candidate='e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7';
-          const git=(args)=>execFileSync('git',args,{maxBuffer:32*1024*1024});
-          const file=path=>{const bytes=git(['show',candidate+':'+path]);return {path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),gitBlob:git(['rev-parse',candidate+':'+path]).toString().trim()};};
-          const catalog=git(['show',candidate+':simulations/catalog.ts']).toString();
-          const ids=[...catalog.matchAll(/meta:\s*\{\s*id:\s*'([^']+)'/g)].map(m=>m[1]);
-          const loaders=new Map([...catalog.matchAll(/'([^']+)':\s*async\s*\(\)\s*=>\s*erasePluginType\(\(await import\('\.\/([^']+)'\)\)/g)].map(m=>[m[1],'simulations/'+m[2].replace(/\.js$/,'.ts')]));
-          assert.equal(ids.length,43);assert.equal(new Set(ids).size,43);assert.equal(loaders.size,43);
-          const models=ids.map(id=>{const plugin=loaders.get(id);assert(plugin,id);return {canonicalId:id,pluginInventory:file(plugin)};});
-          const e02=models.find(m=>m.canonicalId==='em-capacitor-millikan').pluginInventory;
-          assert.equal(e02.gitBlob,'3b184d4c08d65508b1dc1b43ff656b2c8ea95179');assert.equal(e02.bytes,17448);assert.equal(e02.sha256,'6df7031b77f86141d3c3e53b16e7e58ea3112ccce882a53618acebaa6efe56a6');
-          const changes=git(['diff','--name-only','d9c28e102c9cf05ff1f6aaadb2f63697a5f5da8c',candidate]).toString().trim().split(/\r?\n/).filter(Boolean);
-          assert(changes.every(p=>p==='apps/web/src/App.tsx'||p==='simulations/exp-mechanics-error-lab/plugin.ts'||p.startsWith('content/benchmarks/l9-real-pendulum-v1/')||p.startsWith('docs/parallel-luna/')||p.startsWith('scripts/parallel-luna/')),'unexpected production change');
-          fs.writeFileSync('artifacts/v4-l7-preflight/model-source-inventory.json',JSON.stringify({sourceHead:candidate,tree:git(['rev-parse','HEAD^{tree}']).toString().trim(),catalog:file('simulations/catalog.ts'),models,e02ErratumRechecked:true,changesFromRepairedRuntime:changes,scope:'Git blob identities only, not evidence of physical or visual acceptance.'},null,2));
-          NODE
+          test "$(git diff --name-only e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7 HEAD)" = "apps/web/src/stage/ThreeStage.tsx"
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm exec vitest run simulations/exp-mechanics-error-lab/engine.test.ts apps/web/src/store/useClassroomStore.test.ts
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run simulations/em-3d-magnetic-fields/engine.test.ts simulations/em-3d-magnetic-fields/plugin.test.ts apps/web/src/stage/cameraMorphController.test.ts apps/web/src/stage/fusionProjection.test.ts
       - run: pnpm exec playwright install --with-deps chromium
       - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - name: Tablet and narrow viewport real-browser interactions
+      - name: Actual E10 camera and controls in both orientations
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -60,61 +39,84 @@ jobs:
           import {spawn} from 'node:child_process';
           import {setTimeout as delay} from 'node:timers/promises';
           import assert from 'node:assert/strict';
-          const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/v4-l7-preflight';
+          const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/e10-portrait';
+          fs.mkdirSync(out,{recursive:true});
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
+          const report={sourceHead:'53b0be10db4e4dc66c4674311b715ae993e65162',tree:'3459d1462bf811f994d82c3c0a964e92de14fa22',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
           let browser;
-          const report={sourceHead:'e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7',environment:'Chromium viewport emulation, NOT real iPad or GPU acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
-          try{
+          try {
             let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
             browser=await chromium.launch();report.browser=browser.version();
-            for(const viewport of [{width:768,height:1024},{width:390,height:844}]){
+            for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1024,height:768},{width:844,height:390}]){
+              const record={viewport,checks:{},frames:{}};report.cases.push(record);
               const context=await browser.newContext({viewport,deviceScaleFactor:1,serviceWorkers:'block'});
               try{
                 await context.route('**/*',r=>{const u=r.request().url();if(/^https?:/.test(u)&&!u.startsWith('http://127.0.0.1:4173/')){report.external.push(u);return r.abort();}return r.continue();});
-                const page=await context.newPage();
-                page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.badResponses.push(r.status()+' '+r.url());});
-                for(const [model,preset] of [['exp-mechanics-error-lab','af-under-compensated-f-intercept'],['em-3d-magnetic-fields','finite-solenoid-3d']]){
-                  const record={viewport,model,checks:{},geometry:null};report.cases.push(record);
-                  const u=new URL(root);u.searchParams.set('model',model);u.searchParams.set('preset',preset);
-                  await page.goto(u.toString());await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
-                  const stage=page.getByTestId(model==='em-3d-magnetic-fields'?'three-stage-container':'simulation-canvas');
-                  await stage.waitFor({state:'visible',timeout:20000});
-                  const key=viewport.width+'-'+model;
-                  const geometry=()=>page.evaluate(()=>{
-                    const ids=['topbar','btn-play-pause','btn-step','btn-reset','btn-tools-menu','btn-export-studio','btn-fullscreen-speech','right-control-panel','fullscreen-controls','fullscreen-formula','btn-exit-fullscreen-speech'];
-                    return Object.fromEntries(ids.map(id=>{
-                      const el=[...document.querySelectorAll('[data-testid="'+id+'"]')].find(n=>n.getBoundingClientRect().width>0&&n.getBoundingClientRect().height>0);if(!el)return [id,null];
-                      const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,hit=document.elementFromPoint(x,y);
-                      return [id,{rect:r.toJSON(),inViewport:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,centerHit:hit===el||el.contains(hit),hitTestId:hit?.closest('[data-testid]')?.dataset.testid??null}];
-                    }));
-                  });
-                  record.geometry=await geometry();await page.screenshot({path:out+'/'+key+'-initial.png'});
-                  const attempt=async(name,fn)=>{try{await fn();record.checks[name]='PASS';}catch(e){record.checks[name]=String(e).slice(0,650);}};
-                  await attempt('step',async()=>{const step=page.locator('[data-testid="topbar"] [data-testid="btn-step"]');await step.click({timeout:2500});});
-                  await attempt('play-pause',async()=>{const play=page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');await play.click({timeout:2500});assert.equal(await play.getAttribute('aria-label'),'暂停');await play.click({timeout:2500});assert.equal(await play.getAttribute('aria-label'),'运行');});
-                  await attempt('tools',async()=>{const tools=page.getByTestId('btn-tools-menu');await tools.click({timeout:2500});assert.equal(await tools.getAttribute('aria-expanded'),'true');await tools.click({timeout:2500});});
-                  await attempt('presentation',async()=>{await page.getByTestId('btn-fullscreen-speech').click({timeout:2500});await page.getByTestId('fullscreen-formula').waitFor({state:'visible',timeout:7000});record.fullscreenGeometry=await geometry();
-                  await page.waitForFunction(()=>{
-                    const f=document.querySelector('[data-testid="fullscreen-formula"]'),c=document.querySelector('[data-testid="fullscreen-controls"]'),s=document.querySelector('[data-testid="presentation-stage-area"]');if(!f||!c||!s)return false;
-                    const r=f.getBoundingClientRect(),b=c.getBoundingClientRect(),a=s.getBoundingClientRect();
-                    return f.dataset.layout==='docked'&&a.bottom<=r.top+1&&r.bottom<=b.top+1&&r.width>0&&b.left>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1;
-                  },null,{timeout:5000});
-                  const formulaCheck=await page.getByTestId('fullscreen-formula').evaluate(el=>({rect:el.getBoundingClientRect().toJSON(),rows:[...el.querySelectorAll('[data-formula-id] .overflow-x-auto,[data-readout-id]')].map(n=>({width:n.clientWidth,required:n.scrollWidth})),scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,hasKatexError:!!el.querySelector('.katex-error')}));
-                  assert(!formulaCheck.hasKatexError&&formulaCheck.rows.length&&formulaCheck.rows.every(r=>r.width>0&&r.required<=r.width+1),'formula row clips '+JSON.stringify(formulaCheck));
-                  record.formulaCheck=formulaCheck;
-                  await page.screenshot({path:out+'/'+key+'-fullscreen.png'});await page.getByTestId('btn-exit-fullscreen-speech').click({timeout:2500});});
+                const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.badResponses.push(r.status()+' '+r.url());});
+                const u=new URL(root);u.searchParams.set('model','em-3d-magnetic-fields');u.searchParams.set('preset','finite-solenoid-3d');
+                await page.goto(u.toString());await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='em-3d-magnetic-fields');
+                const stage=page.getByTestId('three-stage-container');
+                await stage.waitFor({state:'visible',timeout:20000});
+                const capture=async(name,mode)=>{
+                  await page.waitForFunction(mode=>{
+                    const el=document.querySelector('[data-testid="three-stage-container"]');
+                    if(!el?.dataset.e10SolenoidBounds)return false;
+                    const b=JSON.parse(el.dataset.e10SolenoidBounds),button=document.querySelector('[data-testid="e10-frame-'+mode+'"]');
+                    return b.mode===mode&&el.dataset.e10AutoFit==='true'&&button?.getAttribute('aria-pressed')==='true'&&Math.abs(b.viewport.width-Math.max(320,el.clientWidth))<=2&&Math.abs(b.viewport.height-Math.max(240,el.clientHeight))<=2;
+                  },mode,{timeout:12000});
+                  const frame=await stage.evaluate(el=>JSON.parse(el.dataset.e10SolenoidBounds));
+                  record.frames[name]=frame;
+                  await page.screenshot({path:out+'/'+viewport.width+'x'+viewport.height+'-'+name+'.png'});
+                  assert(frame.bodySamples>0&&frame.samples>=frame.bodySamples,'missing physical geometry');
+                  assert(frame.body.visible&&frame.body.right>frame.body.left&&frame.body.bottom>frame.body.top,'body not visible');
+                  return frame;
+                };
+                await capture('workbench','domain');
+                await page.getByTestId('btn-fullscreen-speech').click({timeout:2500});
+                await page.getByTestId('fullscreen-formula').waitFor({state:'visible',timeout:8000});
+                const defaultMode=viewport.width===390?'body':'domain';
+                const initial=await capture('presentation-default',defaultMode);
+                record.checks.defaultMode='PASS';
+                if(viewport.width===390){
+                  const fraction=(initial.body.right-initial.body.left)/initial.viewport.width;
+                  assert(fraction>=.45,'portrait body too small '+fraction);
+                  assert(initial.fitOverlaps===0,'portrait body intersects overlays '+JSON.stringify(initial));
+                  assert(initial.body.left>=0&&initial.body.right<=initial.viewport.width&&initial.body.top>=0&&initial.body.bottom<=initial.viewport.height,'body outside stage');
+                  const formula=await page.getByTestId('fullscreen-formula').evaluate(el=>({layout:el.dataset.layout,rect:el.getBoundingClientRect().toJSON(),error:!!el.querySelector('.katex-error'),rows:[...el.querySelectorAll('[data-formula-id] .overflow-x-auto,[data-readout-id]')].map(n=>({width:n.clientWidth,required:n.scrollWidth}))}));
+                  const control=await page.getByTestId('fullscreen-controls').boundingBox(),area=await page.getByTestId('presentation-stage-area').boundingBox();
+                  assert(formula.layout==='docked'&&area.y+area.height<=formula.rect.top+1&&formula.rect.bottom<=control.y+1&&!formula.error&&formula.rows.length&&formula.rows.every(r=>r.width>0&&r.required<=r.width+1),'formula/control regression');
+                  record.checks.portraitBodyAndFormula='PASS';
                 }
-              }finally{await context.close();}
+                await page.getByTestId('e10-frame-domain').click({timeout:3000});
+                const domain=await capture('explicit-domain','domain');
+                await page.getByTestId('e10-frame-body').click({timeout:3000});
+                const body=await capture('explicit-body','body');
+                assert(domain.samples===body.samples&&domain.bodySamples===body.bodySamples&&domain.fitSamples===domain.samples&&body.fitSamples===body.bodySamples,'frame choice changed sampled geometry');
+                assert(body.body.right-body.body.left>domain.body.right-domain.body.left,'close-up did not enlarge conductor');
+                assert(body.fitOverlaps===0,'close-up overlaps overlays');
+                record.checks.explicitModes='PASS';
+                if(viewport.width===390){
+                  await page.getByTestId('e10-frame-domain').click({timeout:3000});
+                  await capture('explicit-domain-restored','domain');
+                  await page.setViewportSize({width:844,height:390});
+                  await capture('rotated-explicit-domain','domain');
+                  await page.setViewportSize(viewport);
+                  await capture('returned-explicit-domain','domain');
+                  record.checks.explicitChoiceSurvivesRotation='PASS';
+                }
+                await page.getByTestId('btn-exit-fullscreen-speech').click({timeout:3000});
+                record.checks.exit='PASS';
+              }catch(e){record.error=String(e).slice(0,1800);}finally{await context.close();}
             }
-            report.pass=report.cases.every(c=>Object.values(c.checks).every(s=>s==='PASS'))&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
-            console.log('VIEWPORT_ACCEPTANCE',JSON.stringify(report));
-            assert(report.pass,'Viewport acceptance has measured failures; inspect result.json');
-          }finally{fs.writeFileSync(out+'/viewport-result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
+            report.pass=report.cases.every(c=>!c.error&&c.checks.defaultMode==='PASS'&&c.checks.explicitModes==='PASS'&&c.checks.exit==='PASS')&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
+            console.log('E10_PORTRAIT_ACCEPTANCE',JSON.stringify(report));
+            assert(report.pass,'E10 measured failures; see artifact');
+          }finally{fs.writeFileSync(out+'/e10-result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-l7-inventory-and-viewport
-          path: artifacts/v4-l7-preflight/
+          name: e10-portrait-camera
+          path: artifacts/e10-portrait/
           if-no-files-found: error
           retention-days: 14
