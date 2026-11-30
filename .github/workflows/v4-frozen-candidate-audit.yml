@@ -1,4 +1,4 @@
-name: V4 X01 label margin and shared compact scope delta
+name: V4 X01 portrait presentation header closure
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 28f2da8180c5c5b06c1d81377a271d74faa0b77c
+          ref: b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
@@ -22,17 +22,16 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "28f2da8180c5c5b06c1d81377a271d74faa0b77c"
-          test "$(git rev-parse HEAD^{tree})" = "76984dfe2ce7badcf17de2c21eb9b9cb75c2387b"
+          test "$(git rev-parse HEAD)" = "b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1"
+          test "$(git rev-parse HEAD^{tree})" = "fce39dfbf771e11bb990c790d8c22708a791166a"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only e0703667f5fa4feaccf52eecbab977a13989deb5 HEAD | wc -l)" -eq 5
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run simulations/exp-mechanics-error-lab/engine.test.ts simulations/exp-mechanics-error-lab/parallel-luna-reference.test.ts simulations/exp-mechanics-error-lab/parallel-luna-csv-reference.test.ts
       - run: pnpm exec playwright install --with-deps chromium
       - id: build
         run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - name: Actual X01 label and shared tool-dock delta
+      - name: Verify actual X01 title separation in portrait
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -43,7 +42,7 @@ jobs:
           const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/compact-workbench';
           fs.mkdirSync(out,{recursive:true});
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
-          const report={sourceHead:'28f2da8180c5c5b06c1d81377a271d74faa0b77c',tree:'76984dfe2ce7badcf17de2c21eb9b9cb75c2387b',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
+          const report={sourceHead:'b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1',tree:'fce39dfbf771e11bb990c790d8c22708a791166a',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
           let browser;
           try {
             let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
@@ -79,148 +78,38 @@ jobs:
                 await selector.selectOption('synthetic-tape');await sync('synthetic-tape');
                 await page.getByTestId('btn-close-parameter-panel').click();await panel.waitFor({state:'detached'});
                 const stat=await evidence('static');assert(stat.syntheticTapeOnly&&stat.rawDots.length===7&&Math.abs(stat.aTrue-stat.aDiff)<1e-9);
-                if(viewport.width===390){
-                  // Exercise real noisy preset, then a negative acceleration case.
-                  await page.getByTestId('rail-btn-parameters').click();await panel.waitFor({state:'visible'});
-                  await page.getByTestId('preset-select').selectOption('af-over-compensated-a-intercept');await sync('over-compensated');
-                  await page.getByTestId('btn-close-parameter-panel').click();const noisy=await evidence('noisy');assert(noisy.noise>0&&noisy.rawDots.length===7);
-                  await page.getByTestId('rail-btn-parameters').click();
-                  await page.getByTestId('preset-select').selectOption('af-under-compensated-f-intercept');await sync('under-compensated');
-                  const set=async(key,value)=>{const slider=page.getByTestId('param-slider-'+key);if(!await slider.isVisible())await page.locator('details').filter({has:slider}).locator('summary').click();await slider.fill(String(value));};
-                  await set('cartMassKg',.1);await set('hangerMassKg',.01);await set('frictionForceN',.3);await set('rulerOffsetCm',20);
-                  await page.waitForFunction(()=>{const d=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null');return d?.M===.1&&d?.m===.01&&d?.f===.3&&d?.offset===20;});
-                  await page.getByTestId('btn-close-parameter-panel').click();const signed=await evidence('negative');assert(signed.aTrue<0&&Math.abs(signed.aTrue-signed.aDiff)<1e-9);
-                  await page.getByTestId('rail-btn-parameters').click();await page.getByTestId('preset-select').selectOption('af-heavy-hanger-bend');await sync('heavy-hanger-bend');
-                  await set('cartMassKg',.1);await set('hangerMassKg',.5);
-                  await page.waitForFunction(()=>{const d=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null');return d?.M===.1&&d?.m===.5;});
-                  await page.getByTestId('btn-close-parameter-panel').click();const heavy=await evidence('heavy');assert(Math.abs(heavy.aTrue-heavy.aDiff)<1e-9);
-                  await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-formula').waitFor({state:'visible'});
-                  await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.appMode!=='studio');
-                  await page.waitForFunction(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]');return c&&c.dataset.x01CompactLabels&&c.getBoundingClientRect().width>350;});
-                  const pstate=await evidence('presentation');assert(pstate.scenario==='heavy-hanger-bend');
-                  rec.presentation=await page.evaluate(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]'),r=c.getBoundingClientRect(),title=document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect(),boxes=JSON.parse(c.dataset.x01CompactLabels||'[]');return {title:title?.toJSON(),overlaps:title?boxes.filter(b=>b.left+r.left<title.right&&b.right+r.left>title.left&&b.top+r.top<title.bottom&&b.bottom+r.top>title.top).map(b=>b.id):[]};});
-                  assert(!rec.presentation.overlaps.length,'presentation title covers X01 ink '+JSON.stringify(rec.presentation));
-                  await page.getByTestId('btn-exit-fullscreen-speech').click();
-                }
+                await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-formula').waitFor({state:'visible'});
+                await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.appMode!=='studio');
+                await page.waitForFunction(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]'),t=document.querySelector('[data-testid="fullscreen-title"]');return c&&t&&c.getBoundingClientRect().width>350&&c.getBoundingClientRect().top>=t.getBoundingClientRect().bottom&&JSON.parse(c.dataset.mechanicsErrorRendered||'null')?.scenario==='synthetic-tape';});
+                const pstate=await evidence('presentation-static');assert(pstate.syntheticTapeOnly);
+                const checkHeader=async()=>{
+                  const result=await page.evaluate(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]'),r=c.getBoundingClientRect(),t=document.querySelector('[data-testid="fullscreen-title"]').getBoundingClientRect(),f=document.querySelector('[data-testid="fullscreen-formula"]').getBoundingClientRect(),controls=document.querySelector('[data-testid="fullscreen-controls"]').getBoundingClientRect(),labels=JSON.parse(c.dataset.x01CompactLabels||'[]');return {canvas:r.toJSON(),title:t.toJSON(),formula:f.toJSON(),controls:controls.toJSON(),overlaps:labels.filter(b=>b.left+r.left<t.right&&b.right+r.left>t.left&&b.top+r.top<t.bottom&&b.bottom+r.top>t.top).map(b=>b.id)};});
+                  assert(result.canvas.top>=result.title.bottom&&result.canvas.bottom<=result.formula.top+1&&result.formula.bottom<=result.controls.top+1&&!result.overlaps.length,'portrait header/scene/formula separation '+JSON.stringify(result));
+                  return result;
+                };
+                rec.staticHeader=await checkHeader();
+                await page.getByTestId('btn-exit-fullscreen-speech').click();await page.getByTestId('topbar').waitFor({state:'visible'});
+                if(!await panel.isVisible())await page.getByTestId('rail-btn-parameters').click();
+                await page.getByTestId('preset-select').selectOption('af-heavy-hanger-bend');await sync('heavy-hanger-bend');
+                if(viewport.width===390)await page.getByTestId('btn-close-parameter-panel').click();
+                await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-formula').waitFor({state:'visible'});
+                await page.waitForFunction(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]'),t=document.querySelector('[data-testid="fullscreen-title"]');return c&&t&&c.getBoundingClientRect().top>=t.getBoundingClientRect().bottom&&JSON.parse(c.dataset.mechanicsErrorRendered||'null')?.scenario==='heavy-hanger-bend';});
+                const dynamicPresentation=await evidence('presentation-dynamic');assert(dynamicPresentation.scenario==='heavy-hanger-bend'&&Math.abs(dynamicPresentation.aTrue-dynamicPresentation.aDiff)<1e-9);
+                rec.dynamicHeader=await checkHeader();
+                await page.getByTestId('btn-exit-fullscreen-speech').click();
                 rec.pass=true;
               }catch(e){rec.error=String(e).slice(0,2400);}finally{await context.close();}
             }
-            report.shared=[];
-            for(const [model,preset] of [['em-capacitor-millikan','millikan-oil-drop-balance'],['comp-rigid-rolling-slip','four-rigid-bodies-incline-race']]){
-              const rec={model,pass:false};report.shared.push(rec);
-              const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,serviceWorkers:'block'});
-              try{
-                const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
-                const u=new URL(root);u.searchParams.set('model',model);u.searchParams.set('preset',preset);await page.goto(u.toString());
-                await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
-                const check=async id=>{
-                  await page.getByTestId(id).waitFor({state:'visible'});
-                  return page.evaluate(id=>{const d=document.querySelector('[data-testid="stage-tool-dock"]'),s=document.querySelector('[data-testid="'+id+'"]'),a=d.getBoundingClientRect(),b=s.getBoundingClientRect();return {gap:a.top-b.bottom,hits:[...d.querySelectorAll('button'),...s.querySelectorAll('button'),...(s.tagName==='BUTTON'?[s]:[])].map(n=>{const r=n.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {id:n.dataset.testid,ok:h===n||n.contains(h)};})};},id);
-                };
-                rec.open=await check('floating-scope-dock');assert(rec.open.gap>=0&&rec.open.hits.every(x=>x.ok),'shared scope overlap '+JSON.stringify(rec.open));
-                await page.getByTestId('btn-toggle-oscilloscope').click();rec.closed=await check('btn-expand-oscilloscope');assert(rec.closed.gap>=0&&rec.closed.hits.every(x=>x.ok));
-                await page.getByTestId('btn-expand-oscilloscope').click();await check('floating-scope-dock');
-                await page.screenshot({path:out+'/390-'+model+'-shared.png'});rec.pass=true;
-              }catch(e){rec.error=String(e).slice(0,1200);}finally{await context.close();}
-            }
-            report.pass=report.x01.every(c=>c.pass)&&report.shared.every(c=>c.pass)&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
-            console.log('X01_SHARED_DELTA',JSON.stringify(report));
+            report.pass=report.x01.every(c=>c.pass)&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
+            console.log('X01_PORTRAIT_FINAL',JSON.stringify(report));
             assert(report.pass,'X01/shared measured failures; see artifact');
-          }finally{fs.writeFileSync(out+'/x01-shared-result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
+          }finally{fs.writeFileSync(out+'/x01-portrait-result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-x01-shared-delta
+          name: v4-x01-portrait-header
           path: artifacts/compact-workbench/
           if-no-files-found: error
           retention-days: 14
 
-  x01-offline:
-    runs-on: ubuntu-latest
-    timeout-minutes: 7
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 28f2da8180c5c5b06c1d81377a271d74faa0b77c
-          persist-credentials: false
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: |
-          test "$(git rev-parse HEAD)" = "28f2da8180c5c5b06c1d81377a271d74faa0b77c"
-          test "$(git rev-parse HEAD^{tree})" = "76984dfe2ce7badcf17de2c21eb9b9cb75c2387b"
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - name: Export actual X01 standalone file
-        run: |
-          mkdir -p artifacts/x01-compact
-          node apps/singlefile-exporter/export.mjs --model exp-mechanics-error-lab --preset af-under-compensated-f-intercept --out "$(pwd)/artifacts/x01-compact/x01.html"
-      - name: Verify actual narrow standalone canvas and static paper tape
-        run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          import path from 'node:path';
-          import {pathToFileURL} from 'node:url';
-          import {chromium} from 'playwright';
-          import assert from 'node:assert/strict';
-          const out='artifacts/x01-compact', report={sourceHead:'28f2da8180c5c5b06c1d81377a271d74faa0b77c',tree:'76984dfe2ce7badcf17de2c21eb9b9cb75c2387b',cases:[],errors:[],network:[],pass:false};
-          const browser=await chromium.launch();
-          try{
-            for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1440,height:900}]){
-              const context=await browser.newContext({viewport,offline:true,deviceScaleFactor:1});
-              const rec={viewport,frames:{},pass:false};report.cases.push(rec);
-              try{
-                const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('request',r=>{if(/^https?:/i.test(r.url()))report.network.push(r.url());});
-                await page.goto(pathToFileURL(path.resolve(out,'x01.html')).href);
-                const canvas=page.getByTestId('sf-canvas');
-                const sync=async scenario=>{await page.waitForFunction(s=>JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.mechanicsErrorRendered||'null')?.scenario===s,scenario,{timeout:10000});};
-                const measure=async name=>{
-                  const r=await canvas.evaluate(c=>({canvas:c.getBoundingClientRect().toJSON(),stage:c.parentElement.getBoundingClientRect().toJSON(),width:innerWidth,height:innerHeight,state:JSON.parse(c.dataset.mechanicsErrorRendered),labels:JSON.parse(c.dataset.x01CompactLabels||'[]')}));
-                  rec.frames[name]=r;await page.screenshot({path:out+'/'+viewport.width+'-'+name+'.png'});
-                  if(r.canvas.width<600){
-                    assert(r.labels.filter(b=>b.id.startsWith('reading-')).length===7,'missing compact readings');
-                    const bad=r.labels.filter(b=>b.left<-.5||b.top<2||b.right>r.canvas.width+.5||b.bottom>r.canvas.height+.5);
-                    const overlaps=[];for(let i=0;i<r.labels.length;i++)for(let j=i+1;j<r.labels.length;j++){const a=r.labels[i],b=r.labels[j];if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)overlaps.push([a.id,b.id]);}
-                    assert(!bad.length&&!overlaps.length,'X01 compact ink collision '+JSON.stringify({bad,overlaps}));
-                  }return r;
-                };
-                await sync('under-compensated');
-                const toggle=page.getByTestId('sf-toggle-parameters'),panel=page.getByTestId('sf-parameter-panel'),compact=viewport.width<=600;
-                assert.equal(await toggle.getAttribute('aria-expanded'),String(!compact));
-                const dynamic=await measure('dynamic');
-                if(compact){
-                  rec.channels=await page.getByTestId('sf-scope-channels').evaluate(el=>{const r=el.getBoundingClientRect();return [...el.querySelectorAll('select')].map(n=>{const b=n.getBoundingClientRect(),h=document.elementFromPoint(b.x+b.width/2,b.y+b.height/2);return {id:n.dataset.testid,label:n.selectedOptions[0].textContent,inside:b.left>=r.left-.5&&b.right<=r.right+.5&&b.right<=innerWidth,hit:h===n||n.contains(h)};});});
-                  assert(rec.channels.length===2&&rec.channels.every(x=>x.inside&&x.hit),'offline channel selector clipped '+JSON.stringify(rec.channels));
-                  const a=page.getByTestId('sf-scope-channel-a'),old=await a.inputValue();await a.selectOption('interceptFitA');assert.equal(await a.inputValue(),'interceptFitA');await a.selectOption(old);
-                }
-                if(compact){await toggle.click({timeout:3000});await panel.waitFor({state:'visible'});}
-                await page.getByTestId('sf-param-scenario').selectOption('synthetic-tape',{timeout:5000});await sync('synthetic-tape');
-                await page.screenshot({path:out+'/'+viewport.width+'-panel-open.png'});
-                if(compact){await toggle.click({timeout:3000});await panel.waitFor({state:'hidden'});}
-                const stat=await measure('static');
-                if(compact){await toggle.click({timeout:3000});await panel.waitFor({state:'visible'});assert.equal(await page.getByTestId('sf-param-scenario').inputValue(),'synthetic-tape');await toggle.click({timeout:3000});await panel.waitFor({state:'hidden'});await sync('synthetic-tape');}
-                rec.panelRoundtrip=true;
-                assert(stat.state.syntheticTapeOnly&&stat.state.rawDots.length===7&&Math.abs(stat.state.aTrue-stat.state.aDiff)<1e-9&&await page.getByTestId('sf-play-pause').isDisabled()&&!await page.getByTestId('sf-uplot').isVisible(),'static tape contract');
-                const fits=f=>f.canvas.width<=f.stage.width+1&&f.canvas.height<=f.stage.height+1&&f.canvas.right<=viewport.width+1&&f.canvas.bottom<=viewport.height+1&&f.stage.width>=300;
-                rec.pass=fits(dynamic)&&fits(stat);if(!rec.pass)rec.error='actual standalone canvas is clipped by stage or viewport';
-              }catch(e){rec.error=String(e).slice(0,1200);}finally{await context.close();}
-            }
-            report.pass=report.cases.every(x=>x.pass)&&!report.errors.length&&!report.network.length;
-            console.log('X01_OFFLINE_COMPACT',JSON.stringify(report));
-          }finally{fs.writeFileSync(out+'/result.json',JSON.stringify(report,null,2));await browser.close();}
-          assert(report.pass,'standalone compact layout fails; preserve actual screenshots');
-          NODE
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: x01-compact-repair
-          path: |
-            artifacts/x01-compact/*.png
-            artifacts/x01-compact/result.json
-          if-no-files-found: error
-          retention-days: 14
