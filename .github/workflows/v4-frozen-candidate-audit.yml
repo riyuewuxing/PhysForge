@@ -1,13 +1,17 @@
-name: V4 integrated L9 measured application
+name: V4 integrated full visual release gap
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
 permissions:
   contents: read
 jobs:
-  measured-application:
+  visual-release:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [online, offline]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,11 +31,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - run: node scripts/parallel-luna/audit-l9-measured-application.mjs
+      - name: Complete canonical visual audit
+        run: node scripts/visual-audit.mjs
+        env:
+          PHYSFORGE_VISUAL_PHASE: ${{ matrix.phase }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-l9-measured-application
-          path: artifacts/l9-measured-browser/
+          name: v4-integrated-visual-${{ matrix.phase }}
+          path: artifacts/ui-audit/
           if-no-files-found: error
           retention-days: 14
