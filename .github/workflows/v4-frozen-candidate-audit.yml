@@ -1,4 +1,4 @@
-name: V4 E10 compact workbench and lesson/offline delta
+name: V4 compact transport and standalone repair acceptance
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 73ba270ae4995b58ab25170cfc72ca132a07e0a2
+          ref: e0703667f5fa4feaccf52eecbab977a13989deb5
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
@@ -22,10 +22,10 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "73ba270ae4995b58ab25170cfc72ca132a07e0a2"
-          test "$(git rev-parse HEAD^{tree})" = "628c4e025a49c845f4ba01e09d5fd7ee9c42293b"
+          test "$(git rev-parse HEAD)" = "e0703667f5fa4feaccf52eecbab977a13989deb5"
+          test "$(git rev-parse HEAD^{tree})" = "02797fd43917ecd46920b5bfd9c0d46a4193bcba"
           test -z "$(git status --porcelain)"
-          test "$(git diff --name-only 954509ba58cb35b180267f77b88d6f3bc2bfadbb HEAD | wc -l)" -eq 4
+          test "$(git diff --name-only 954509ba58cb35b180267f77b88d6f3bc2bfadbb HEAD | wc -l)" -eq 6
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/web typecheck
       - run: pnpm exec vitest run simulations/em-3d-magnetic-fields/engine.test.ts simulations/em-3d-magnetic-fields/plugin.test.ts apps/web/src/stage/cameraMorphController.test.ts apps/web/src/stage/fusionProjection.test.ts
@@ -43,7 +43,7 @@ jobs:
           const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/compact-workbench';
           fs.mkdirSync(out,{recursive:true});
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
-          const report={sourceHead:'73ba270ae4995b58ab25170cfc72ca132a07e0a2',tree:'628c4e025a49c845f4ba01e09d5fd7ee9c42293b',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
+          const report={sourceHead:'e0703667f5fa4feaccf52eecbab977a13989deb5',tree:'02797fd43917ecd46920b5bfd9c0d46a4193bcba',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
           let browser;
           try {
             let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
@@ -86,6 +86,18 @@ jobs:
                 await rail.waitFor({state:'visible'});
                 await page.waitForFunction(compact=>!!document.querySelector('[data-testid="right-control-panel"]')!==compact,compact);
                 assert.equal(await rail.getAttribute('aria-expanded'),String(!compact));
+                if(viewport.width===390){
+                  const topbar=page.getByTestId('topbar');
+                  const top=await topbar.evaluate(el=>{
+                    const t=el.querySelector('[data-testid="topbar-transport"]').getBoundingClientRect(),a=el.querySelector('[data-testid="topbar-actions"]').getBoundingClientRect();
+                    const ids=['btn-play-pause','btn-step','btn-reset','btn-tools-menu','btn-export-studio','btn-fullscreen-speech'];
+                    return {transport:t.toJSON(),actions:a.toJSON(),targets:ids.map(id=>{const node=el.querySelector('[data-testid="'+id+'"]'),r=node.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {id,ok:(hit===node||node.contains(hit))&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight};})};
+                  });
+                  assert(top.actions.bottom<=top.transport.top+1&&top.targets.every(t=>t.ok),'compact header overlap '+JSON.stringify(top));record.header=top;
+                  await topbar.getByTestId('btn-step').click({timeout:3000});
+                  await topbar.getByTestId('btn-reset').click({timeout:3000});
+                  record.checks.transport='PASS';
+                }
                 await capture('workbench',compact?'body':'domain');
                 if(compact)await rail.click({timeout:3000});
                 await panel.waitFor({state:'visible'});
@@ -170,23 +182,13 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Existing advanced lesson and E04 spatial replay
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: node scripts/v4-lesson-advanced-offline.mjs
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        with:
-          name: v4-lesson-layout-delta
-          path: artifacts/lesson-impact/
-          if-no-files-found: error
-          retention-days: 14
   x01-offline:
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 73ba270ae4995b58ab25170cfc72ca132a07e0a2
+          ref: e0703667f5fa4feaccf52eecbab977a13989deb5
           persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
@@ -196,15 +198,15 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "73ba270ae4995b58ab25170cfc72ca132a07e0a2"
-          test "$(git rev-parse HEAD^{tree})" = "628c4e025a49c845f4ba01e09d5fd7ee9c42293b"
+          test "$(git rev-parse HEAD)" = "e0703667f5fa4feaccf52eecbab977a13989deb5"
+          test "$(git rev-parse HEAD^{tree})" = "02797fd43917ecd46920b5bfd9c0d46a4193bcba"
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - name: Export actual X01 standalone file
         run: |
           mkdir -p artifacts/x01-compact
           node apps/singlefile-exporter/export.mjs --model exp-mechanics-error-lab --preset af-under-compensated-f-intercept --out "$(pwd)/artifacts/x01-compact/x01.html"
-      - name: Diagnose actual narrow standalone canvas and static paper tape
+      - name: Verify actual narrow standalone canvas and static paper tape
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -212,7 +214,7 @@ jobs:
           import {pathToFileURL} from 'node:url';
           import {chromium} from 'playwright';
           import assert from 'node:assert/strict';
-          const out='artifacts/x01-compact', report={sourceHead:'73ba270ae4995b58ab25170cfc72ca132a07e0a2',tree:'628c4e025a49c845f4ba01e09d5fd7ee9c42293b',cases:[],errors:[],network:[],pass:false};
+          const out='artifacts/x01-compact', report={sourceHead:'e0703667f5fa4feaccf52eecbab977a13989deb5',tree:'02797fd43917ecd46920b5bfd9c0d46a4193bcba',cases:[],errors:[],network:[],pass:false};
           const browser=await chromium.launch();
           try{
             for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1440,height:900}]){
@@ -227,8 +229,17 @@ jobs:
                   const r=await canvas.evaluate(c=>({canvas:c.getBoundingClientRect().toJSON(),stage:c.parentElement.getBoundingClientRect().toJSON(),width:innerWidth,height:innerHeight,state:JSON.parse(c.dataset.mechanicsErrorRendered)}));
                   rec.frames[name]=r;await page.screenshot({path:out+'/'+viewport.width+'-'+name+'.png'});return r;
                 };
-                await sync('under-compensated');const dynamic=await measure('dynamic');
-                await page.getByTestId('sf-param-scenario').selectOption('synthetic-tape',{timeout:5000});await sync('synthetic-tape');const stat=await measure('static');
+                await sync('under-compensated');
+                const toggle=page.getByTestId('sf-toggle-parameters'),panel=page.getByTestId('sf-parameter-panel'),compact=viewport.width<=600;
+                assert.equal(await toggle.getAttribute('aria-expanded'),String(!compact));
+                const dynamic=await measure('dynamic');
+                if(compact){await toggle.click({timeout:3000});await panel.waitFor({state:'visible'});}
+                await page.getByTestId('sf-param-scenario').selectOption('synthetic-tape',{timeout:5000});await sync('synthetic-tape');
+                await page.screenshot({path:out+'/'+viewport.width+'-panel-open.png'});
+                if(compact){await toggle.click({timeout:3000});await panel.waitFor({state:'hidden'});}
+                const stat=await measure('static');
+                if(compact){await toggle.click({timeout:3000});await panel.waitFor({state:'visible'});assert.equal(await page.getByTestId('sf-param-scenario').inputValue(),'synthetic-tape');await toggle.click({timeout:3000});await panel.waitFor({state:'hidden'});await sync('synthetic-tape');}
+                rec.panelRoundtrip=true;
                 assert(stat.state.syntheticTapeOnly&&stat.state.rawDots.length===7&&Math.abs(stat.state.aTrue-stat.state.aDiff)<1e-9&&await page.getByTestId('sf-play-pause').isDisabled()&&!await page.getByTestId('sf-uplot').isVisible(),'static tape contract');
                 const fits=f=>f.canvas.width<=f.stage.width+1&&f.canvas.height<=f.stage.height+1&&f.canvas.right<=viewport.width+1&&f.canvas.bottom<=viewport.height+1&&f.stage.width>=300;
                 rec.pass=fits(dynamic)&&fits(stat);if(!rec.pass)rec.error='actual standalone canvas is clipped by stage or viewport';
@@ -242,7 +253,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: x01-compact-diagnostic
+          name: x01-compact-repair
           path: |
             artifacts/x01-compact/*.png
             artifacts/x01-compact/result.json
