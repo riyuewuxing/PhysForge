@@ -76,7 +76,7 @@ try{
   await page.getByTestId('btn-segment-preview').click();
   await page.getByTestId('story-freeze-badge').filter({hasText:badge}).waitFor({timeout:30000});
   assert.equal(await shell.getAttribute('data-model-id'),'mech-block-conveyor');
-  assert.equal(await page.getByTestId('btn-play-pause').getAttribute('aria-label'),'运行');
+  assert.equal(await page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause').getAttribute('aria-label'),'运行');
   await page.locator('[data-formula-id="m05-force"][data-highlighted="true"]').first().waitFor();
   assert.equal(await page.getByText(notes,{exact:true}).count(),0);
   await page.screenshot({path:artifacts+'/freeze-stage.png'});
