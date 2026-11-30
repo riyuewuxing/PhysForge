@@ -263,7 +263,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [e10Mode,setE10Mode]=useState<E10FrameMode>('domain');
   const [e10Automatic,setE10Automatic]=useState(initialB1AutoFit&&b1AutoFitAllowed);
-  const e10ModeRequest=useRef<{mode:E10FrameMode;nonce:number}>({mode:'domain',nonce:0});
+  // A teacher's explicit choice survives layout changes. The untouched default
+  // can favor the conductor in a narrow portrait presentation.
+  const e10ModeRequest=useRef<{mode:E10FrameMode|null;nonce:number}>({mode:null,nonce:0});
   const selectE10Mode=(mode:E10FrameMode)=>{
     if(!b1AutoFitAllowed||morphTarget!==0)return;
     e10ModeRequest.current={mode,nonce:e10ModeRequest.current.nonce+1};
@@ -581,6 +583,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let lastMagneticSceneKey='',lastMagneticProjectionKey='';
     let lastMagneticShapeLayout='',magneticSceneSafe:E10ScreenRect|null=null,magneticSceneObstacles:E10ScreenRect[]=[];
     let lastE10ModeNonce=e10ModeRequest.current.nonce;
+    let lastE10EffectiveMode:E10FrameMode='domain';
     let lastE10Automatic=initialB1AutoFit&&b1PolicyRef.current.allowed;
     let magneticLayoutKey='',magneticLayoutAt=-Infinity;
     const measureE10Overlays=(presentation:boolean)=>{
@@ -1151,7 +1154,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             magneticScenePoints=[...magneticBodyPoints];
             for(const line of getMagneticDisplayFieldLines(p))for(const q of line)magneticScenePoints.push(mapMagneticPoint(q));
           }
-          const mode:E10FrameMode=solenoid?e10ModeRequest.current.mode:'domain';
+          const compactPresentation=b1Policy.presentation&&rw<600&&rh>rw;
+          const mode:E10FrameMode=solenoid?(e10ModeRequest.current.mode??(compactPresentation?'body':'domain')):'domain';
+          if(solenoid&&mode!==lastE10EffectiveMode){lastE10EffectiveMode=mode;setE10Mode(mode);}
           const fitPoints=e10FrameSamples(mode,magneticBodyPoints,magneticScenePoints);
           const key=JSON.stringify([geometryKey,rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,mode,solenoid?magneticLayoutKey:null]);
           const conservative=fusionSafeRect(rw,rh,b1Policy.presentation,!b1Policy.scopeCollapsed);
@@ -1169,14 +1174,17 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 // A fullscreen formula card occupies only a corner, not an
                 // entire vertical strip. Try the larger real available stage
                 // first, then a narrower fit, then the established safe area.
-                const bottom=dock?Math.min(rh-24,dock.top-12):conservative.bottom;
+                // Docked formula/controls are outside this stage. Do not reserve
+                // their old overlay footprint again; keep the axis widget clear.
+                const dockedPortrait=compactPresentation&&!panel&&!dock;
+                const bottom=dock?Math.min(rh-24,dock.top-12):dockedPortrait?rh-80:conservative.bottom;
                 const top=b1Policy.presentation?54:38;
                 const right=b1Policy.presentation?rw-24:panel?panel.left-12:conservative.right;
                 const broad={left:30,right,top,bottom};
                 const belowLegend={...broad,top:Math.max(top,(legend?.bottom??top)+12)};
                 const middle={...belowLegend,right:(right+conservative.right)/2};
                 const narrow={...belowLegend,right:panel?Math.min(right,panel.left-16):conservative.right};
-                const fallback={...conservative,top:Math.max(conservative.top,belowLegend.top),bottom:Math.min(conservative.bottom,bottom)};
+                const fallback=dockedPortrait?belowLegend:{...conservative,top:Math.max(conservative.top,belowLegend.top),bottom:Math.min(conservative.bottom,bottom)};
                 let accepted=false;
                 for(const trial of [broad,belowLegend,middle,narrow,fallback]){
                   if(trial.right-trial.left<150||trial.bottom-trial.top<150)continue;
