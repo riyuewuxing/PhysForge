@@ -2,17 +2,17 @@ import { z } from 'zod';
 import type { SceneDSL } from '@physforge/sim-sdk';
 import { resolveCanonicalModelId } from '@physforge/simulations/catalog';
 
-export const ParamValueSchema = z.union([z.number().finite(), z.boolean(), z.string()]);
+export const ParamValueSchema = z.union([z.number().finite(), z.boolean(), z.string().max(4096)]);
 
-export const SceneDSLSchema = z.object({
+export const SceneDSLSchema = z.strictObject({
   schemaVersion: z.literal('2.0'),
-  modelId: z.string().trim().min(1, 'SceneDSL 必须指定 modelId'),
+  modelId: z.string().trim().min(1, 'SceneDSL 必须指定 modelId').max(128),
   presetId: z.string().trim().min(1).optional(),
   title: z.string().trim().min(1).optional(),
-  params: z.record(z.string(), ParamValueSchema),
+  params: z.record(z.string().min(1).max(128).refine(k=>!['__proto__','prototype','constructor'].includes(k)), ParamValueSchema).refine(p=>Object.keys(p).length<=512),
   visibleLayers: z.array(z.string().trim().min(1)).optional(),
   activeFrameId: z.string().trim().min(1).optional(),
-  notes: z.string().optional()
+  notes: z.string().max(6000).optional()
 });
 
 export const LegacyPresetFileSchema = z.object({
@@ -21,7 +21,7 @@ export const LegacyPresetFileSchema = z.object({
     id: z.string().trim().min(1),
     name: z.string().trim().min(1),
     description: z.string().optional(),
-    params: z.record(z.string(), ParamValueSchema),
+    params: z.record(z.string().min(1).max(128).refine(k=>!['__proto__','prototype','constructor'].includes(k)), ParamValueSchema).refine(p=>Object.keys(p).length<=512),
     visibleLayers: z.array(z.string().trim().min(1)).optional()
   })
 });

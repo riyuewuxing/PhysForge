@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Bot, CheckCircle2, Play, Sparkles, X } from 'lucide-react';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import {
-  auditSceneHeadless,
+  requestByokIntentProposal,
   describeByokError,
   listByokModels,
   validateByokConfig,
@@ -15,6 +15,8 @@ import {
 } from '@physforge/ai-copilot';
 
 import { AiVaultPanel } from './AiVaultPanel.js';
+import { ControlledIntentPanel } from './ControlledIntentPanel.js';
+import { auditSceneInWorker } from '../workers/aiAuditTask.js';
 import {
   getActiveAiConfig, setActiveAiConfig, isAiOnlineEnabled, setAiOnlineEnabled, lockAiVault
 } from '../security/aiVaultSession.js';
@@ -64,7 +66,19 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
   const busy = running || probing || vaultBusy;
   const [probeMsg, setProbeMsg] = useState('');
 
-  const invalidateResult = () => { setResult(null); setStatusMsg(''); };
+  const invalidateResult=()=>{setResult(null);setStatusMsg('');};
+  const beginTask=()=>{
+    if(activeRequest.current)throw Error('已有任务正在执行。');
+    const controller=new AbortController();
+    activeRequest.current=controller;setRunning(true);invalidateResult();return controller;
+  };
+  const endTask=(controller:AbortController)=>{
+    if(activeRequest.current===controller){activeRequest.current=null;setRunning(false);setProbing(false);}
+  };
+  const cancelTask=()=>{
+    const active=activeRequest.current;activeRequest.current=null;active?.abort();
+    setRunning(false);setProbing(false);setResult(null);setStatusMsg('任务已取消，不采用迟到结果。');
+  };
   const clearKey = () => {
     setActiveAiConfig(null);
     setAiOnlineEnabled(false);
@@ -75,7 +89,7 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
     invalidateResult();
   };
   const clearAllKeys = (disableOnline = false) => {
-    activeRequest.current?.abort();
+    activeRequest.current?.abort();activeRequest.current=null;
     setRunning(false); setProbing(false);
     lockAiVault();
     clearKey();
@@ -103,6 +117,7 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
     }
   };
   const handleProbe = async () => {
+    if(activeRequest.current)return;
     const controller = new AbortController();
     activeRequest.current = controller;
     setProbing(true);
@@ -124,6 +139,7 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
   };
 
   const handleRun = async () => {
+    if(activeRequest.current)return;
     const controller = new AbortController();
     activeRequest.current = controller;
     setRunning(true);
@@ -135,14 +151,14 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
         validateByokConfig(config);
         const res = await runGenerateThenRefine(
           (_round, feedback) => requestByokSceneCandidate(config, prompt, feedback, controller.signal),
-          { maxRounds: 3, steps: 30, dt: 0.02 }
+          { maxRounds:3,signal:controller.signal,auditCandidate:candidate=>auditSceneInWorker(candidate,controller.signal) }
         );
         if (controller.signal.aborted) return;
         setResult(res);
-        setStatusMsg(res.accepted ? `BYOK 第 ${res.attempts} 轮通过短程物理审计（不保证题意完全正确）` : `BYOK ${res.attempts} 轮后仍未通过校验`);
+        setStatusMsg(res.accepted ? `BYOK 第 ${res.attempts} 轮通过短程物理审计（仅演示候选，未验证题意）` : `BYOK ${res.attempts} 轮后仍未通过校验`);
       } else {
         const synth = await synthesizeSceneFromPrompt(prompt);
-        const audit = await auditSceneHeadless(synth.scene, { steps: 30, dt: 0.02 });
+        const audit = await auditSceneInWorker(synth.scene,controller.signal);
         if (controller.signal.aborted) return;
         setResult({
           accepted: audit.passed,
@@ -151,7 +167,7 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
           lastAudit: audit,
           history: [{ round: 1, errors: audit.errors }]
         });
-        setStatusMsg(`本地三层路由 → ${route.matchedRule}，无头物理内核审计 ${audit.passed ? '通过' : '未通过'}`);
+        setStatusMsg(`本地三层路由 → ${route.matchedRule}，无头物理内核审计 ${audit.passed ? '通过' : '未通过'}（仅默认预设演示，未提取题干数值）`);
       }
     } catch (err) {
       if (!controller.signal.aborted) setStatusMsg(describeByokError(err));
@@ -209,7 +225,7 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
             value={prompt}
             disabled={busy}
             onChange={(e) => { setPrompt(e.target.value); invalidateResult(); }}
-            rows={3}
+            rows={3} maxLength={6000}
             className="w-full rounded-xl border p-3 text-sm"
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface-elevated)' }}
             placeholder="输入物理题干、实验描述或自定义 ODE 公式..."
@@ -322,6 +338,13 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
           )}
         </div>
 
+        <ControlledIntentPanel prompt={prompt} busy={busy} online={useByok}
+          beginTask={beginTask} endTask={endTask}
+          extractOnline={(text,signal)=>requestByokIntentProposal(config,text,signal)}
+          onApply={scene=>{onApplyScene(scene.modelId,scene.presetId,scene.params);onClose();}}/>
+        {(running||probing)&&<button type="button" data-testid="btn-cancel-ai-task" onClick={cancelTask}
+          className="rounded-lg border px-3 py-2 text-sm">取消当前 AI / 物理任务</button>}
+        <div className="text-xs opacity-80">通用演示模式：离线默认预设或在线 SceneDSL 候选，仅检查短程引擎可运行性，未进行题干独立校验。</div>
         <button
           type="button"
           data-testid="btn-run-ai-copilot"
@@ -330,7 +353,7 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
           className="pf-touch-target inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold text-sm bg-sky-500 text-slate-950 cursor-pointer disabled:opacity-50"
         >
           <Sparkles className="w-4 h-4" />
-          <span>{running ? '正在无头物理验算与自修正...' : useByok ? '在线生成 + 物理审计（消耗 API 额度）' : '离线生成 SceneDSL + 物理审计'}</span>
+          <span>{running ? '正在无头物理验算与自修正...' : useByok ? '在线生成 + 物理审计（消耗 API 额度）' : '离线生成默认演示 + 运行审计'}</span>
         </button>
 
         {useByok && !apiKey.trim() && <div className="text-xs opacity-80">请输入 API Key，或取消在线模式使用离线建模。</div>}
@@ -366,7 +389,7 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
                 className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-semibold cursor-pointer disabled:opacity-50"
               >
                 <Play className="w-3.5 h-3.5" />
-                <span>一键载入工作台</span>
+                <span>作为未验证题意的演示载入</span>
               </button>
             </div>
             <pre className="p-2 rounded-lg overflow-x-auto max-h-48 bg-slate-950/50">

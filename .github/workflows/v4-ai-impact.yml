@@ -1,0 +1,59 @@
+name: V4 AI impact tests
+on:
+  pull_request:
+    branches: [local/v4-delivery]
+    paths:
+      - 'packages/ai-copilot/**'
+      - 'apps/web/src/components/AiCopilotDrawer.tsx'
+      - 'apps/web/src/components/ControlledIntentPanel.tsx'
+      - 'apps/web/src/workers/aiAudit*'
+      - 'scripts/v4-controlled-ai-browser.mjs'
+      - '.github/workflows/v4-ai-impact.yml'
+permissions:
+  contents: read
+jobs:
+  ai-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/ai-copilot typecheck
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts
+  ai-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - run: node scripts/v4-controlled-ai-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-controlled-ai-browser
+          path: artifacts/controlled-ai/
+          if-no-files-found: warn
+          retention-days: 14
