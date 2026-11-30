@@ -1,17 +1,17 @@
-name: V4 repaired candidate browser gates
+name: V4 integrated L9 measured application
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
 permissions:
   contents: read
 jobs:
-  subpath-and-formula-ranges:
+  measured-application:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d9c28e102c9cf05ff1f6aaadb2f63697a5f5da8c
+          ref: 24d2ab5cb7a003bc6d0f3c03a6581a05c67c03df
           persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
@@ -21,100 +21,17 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "d9c28e102c9cf05ff1f6aaadb2f63697a5f5da8c"
-          test "$(git rev-parse HEAD^{tree})" = "19aa988d2e8a9c7f0962a6c7378cb3150df9d8f1"
+          test "$(git rev-parse HEAD)" = "24d2ab5cb7a003bc6d0f3c03a6581a05c67c03df"
+          test "$(git rev-parse HEAD^{tree})" = "1f2b977f88a9fc18c98022e6bd624715fd8c4563"
           test -z "$(git status --porcelain)"
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - name: Targeted real-browser formula range regression
-        run: |
-          mkdir -p artifacts/v4-formula-ranges
-          node --input-type=module <<'NODE'
-          import {chromium} from 'playwright';
-          import {spawn} from 'node:child_process';
-          import {setTimeout as delay} from 'node:timers/promises';
-          import fs from 'node:fs';
-          import assert from 'node:assert/strict';
-          const origin='http://127.0.0.1:4173',root=origin+'/PhysForge/',out='artifacts/v4-formula-ranges';
-          const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
-          let browser;
-          const report={sourceHead:'d9c28e102c9cf05ff1f6aaadb2f63697a5f5da8c',cases:[],errors:[],external:[],badResponses:[],pass:false};
-          try{
-            let ready=false;
-            for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}
-            assert(ready);
-            browser=await chromium.launch();
-            report.browserVersion=browser.version();
-            const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
-            const page=await context.newPage();
-            page.on('pageerror',e=>report.errors.push(e.message));
-            page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
-            page.on('response',r=>{if(r.status()>=400)report.badResponses.push(r.status()+' '+r.url());});
-            await context.route('**/*',r=>{const url=r.request().url();if(/^https?:/.test(url)&&!url.startsWith(origin+'/')){report.external.push(url);return r.abort();}return r.continue();});
-            await page.goto(root);
-            await page.getByTestId('app-shell').waitFor({timeout:30000});
-            const apply=async(kind,model,values=[])=>{
-              await page.getByTestId('btn-tools-menu').click();
-              await page.getByTestId('btn-ai-copilot-menu').click();
-              await page.getByTestId('controlled-intent-panel').waitFor();
-              await page.getByTestId('intent-kind').selectOption(kind);
-              await page.getByTestId('btn-intent-example').click();
-              for(const [key,value,unit] of values){await page.getByTestId('intent-value-'+key).fill(value);await page.getByTestId('intent-unit-'+key).fill(unit);}
-              await page.getByTestId('intent-confirmed').check();
-              await page.getByTestId('btn-verify-intent').click();
-              await page.locator('[data-testid=intent-verification-result][data-verification-status=verified]').waitFor({timeout:40000});
-              await page.getByTestId('btn-apply-verified-intent').click();
-              await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
-            };
-            const drag=async({formula,key,before,min,max,step,dx,label})=>{
-              const slider=page.getByTestId('param-slider-'+key);
-              await slider.waitFor({state:'attached'});
-              assert(Math.abs(Number(await slider.inputValue())-before)<1e-10);
-              assert.equal(Number(await slider.getAttribute('min')),min);
-              assert.equal(Number(await slider.getAttribute('max')),max);
-              assert.equal(Number(await slider.getAttribute('step')),step);
-              await page.getByTestId('btn-fullscreen-speech').click();
-              const token=page.locator('[data-testid="live-formula-'+formula+'"] [data-param="'+key+'"]').first();
-              await token.waitFor({state:'visible'});
-              await token.scrollIntoViewIfNeeded();
-              const rect=await token.boundingBox();assert(rect);
-              await token.evaluate(el=>{window.__rangeAuditToken=el;});
-              const x=Math.round(rect.x+rect.width/2),y=Math.round(rect.y+rect.height/2);
-              assert(x+dx>0&&x+dx<1440);
-              const expected=Math.max(min,Math.min(max,Number((min+Math.round((Math.max(min,Math.min(max,before+dx*(max-min)/240))-min)/step)*step).toPrecision(15))));
-              await page.mouse.move(x,y);await page.mouse.down();
-              let hud;
-              try{
-                await page.mouse.move(x+dx,y,{steps:1});
-                const liveHud=page.locator('[data-testid="live-formula-hud"]:not([hidden])');
-                await liveHud.waitFor({state:'visible'});
-                hud=await liveHud.innerText();
-                assert(await token.evaluate(el=>el===window.__rangeAuditToken),'token remounted during gesture');
-                await page.screenshot({path:out+'/'+label+'-drag.png'});
-              }finally{await page.mouse.up();}
-              await page.getByTestId('btn-exit-fullscreen-speech').click();
-              await page.waitForFunction(({key,expected})=>Math.abs(Number(document.querySelector('[data-testid="param-slider-'+key+'"]')?.value)-expected)<1e-10,{key,expected},{timeout:8000});
-              const after=Number(await slider.inputValue());
-              assert(Math.abs(after-expected)<1e-10);
-              await page.screenshot({path:out+'/'+label+'-committed.png'});
-              report.cases.push({label,key,before,after,expected,min,max,step,hud,tokenIdentityPreserved:true});
-            };
-            await apply('rc-lab-charge','builder-circuit-mna',[['internalR','1','kΩ'],['r1','1','kΩ'],['capacitance','10','µF'],['time','10','ms']]);
-            await drag({formula:'capacitor-charge',key:'capacitance',before:1e-5,min:1e-6,max:.01,step:1e-6,dx:3,label:'rc-microfarad'});
-            await apply('optics-grating-first-order','optics-wave-interference');
-            await drag({formula:'single-slit-minimum',key:'slitWidthMicron',before:50,min:1,max:50,step:.5,dx:-24,label:'optics-slit-extended'});
-            await drag({formula:'grating-principal-maximum',key:'gratingPitchMicron',before:200,min:4,max:200,step:1,dx:-24,label:'optics-pitch-extended'});
-            assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);assert.deepEqual(report.badResponses,[]);
-            report.pass=true;console.log('V4_FORMULA_RANGE_BROWSER: PASS',JSON.stringify(report));
-          }catch(e){report.failure=String(e);throw e;}
-          finally{fs.writeFileSync(out+'/result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
-          NODE
-      - run: pnpm test:e2e:subpath
+      - run: node scripts/parallel-luna/audit-l9-measured-application.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-repaired-formula-ranges
-          path: artifacts/v4-formula-ranges/
+          name: v4-l9-measured-application
+          path: artifacts/l9-measured-browser/
           if-no-files-found: error
           retention-days: 14
