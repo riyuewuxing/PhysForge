@@ -1154,7 +1154,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             magneticScenePoints=[...magneticBodyPoints];
             for(const line of getMagneticDisplayFieldLines(p))for(const q of line)magneticScenePoints.push(mapMagneticPoint(q));
           }
-          const compactPresentation=b1Policy.presentation&&rw<600&&rh>rw;
+          const compactPresentation=b1Policy.presentation&&((rw<600&&rh>rw)||rh<440);
           const mode:E10FrameMode=solenoid?(e10ModeRequest.current.mode??(compactPresentation?'body':'domain')):'domain';
           if(solenoid&&mode!==lastE10EffectiveMode){lastE10EffectiveMode=mode;setE10Mode(mode);}
           const fitPoints=e10FrameSamples(mode,magneticBodyPoints,magneticScenePoints);
@@ -1176,7 +1176,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 // first, then a narrower fit, then the established safe area.
                 // Docked formula/controls are outside this stage. Do not reserve
                 // their old overlay footprint again; keep the axis widget clear.
-                const dockedPortrait=compactPresentation&&!panel&&!dock;
+                const dockedPortrait=compactPresentation&&rh>rw&&!panel&&!dock;
                 const bottom=dock?Math.min(rh-24,dock.top-12):dockedPortrait?rh-80:conservative.bottom;
                 const top=b1Policy.presentation?54:38;
                 const right=b1Policy.presentation?rw-24:panel?panel.left-12:conservative.right;
@@ -1185,15 +1185,28 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 const middle={...belowLegend,right:(right+conservative.right)/2};
                 const narrow={...belowLegend,right:panel?Math.min(right,panel.left-16):conservative.right};
                 const fallback=dockedPortrait?belowLegend:{...conservative,top:Math.max(conservative.top,belowLegend.top),bottom:Math.min(conservative.bottom,bottom)};
+                // Short landscape stages cannot fit below a tall legend and above
+                // the dock simultaneously. Use the free side of the actual
+                // legend/dock before considering the old vertical fallback.
+                const shortStage=rh<440;
+                const rightOfLegend={...broad,left:Math.max(broad.left,(legend?.right??broad.left)+12)};
+                const leftOfDock={...belowLegend,right:Math.min(right,(dock?.left??right)-12),bottom:rh-24};
+                const trials=shortStage?[rightOfLegend,leftOfDock,broad,belowLegend,middle,narrow,fallback]:[broad,belowLegend,middle,narrow,fallback];
                 let accepted=false;
-                for(const trial of [broad,belowLegend,middle,narrow,fallback]){
-                  if(trial.right-trial.left<150||trial.bottom-trial.top<150)continue;
+                for(const trial of trials){
+                  const minimum=shortStage?120:150;
+                  if(trial.right-trial.left<minimum||trial.bottom-trial.top<minimum)continue;
                   const bounds=fitFusionSpatialFrame(morph,fitPoints,rw,rh,trial);
                   const view=morph.getActiveCamera();
                   if(!fusionScreenFits(bounds,trial,24)||magneticSceneObstacles.some(r=>e10ProjectedCloudOverlaps(fitPoints,view,rw,rh,r,15)))continue;
                   magneticSceneSafe=trial;accepted=true;break;
                 }
-                if(!accepted){magneticSceneSafe=fallback;fitFusionSpatialFrame(morph,fitPoints,rw,rh,fallback);}
+                if(!accepted){
+                  // Never force a sub-pixel model into an exhausted strip.
+                  const usable=trials.filter(r=>r.right-r.left>=100&&r.bottom-r.top>=100).sort((a,b)=>Math.min(b.right-b.left,b.bottom-b.top)-Math.min(a.right-a.left,a.bottom-a.top))[0];
+                  magneticSceneSafe=usable??fallback;
+                  if(usable)fitFusionSpatialFrame(morph,fitPoints,rw,rh,usable);
+                }
               }else fitFusionSpatialFrame(morph,magneticScenePoints,rw,rh,conservative);
               controls.target.copy(morph.getOrbitTarget());controls.update();
             }
