@@ -183,6 +183,7 @@ export const stseEmLaunchRegenBrakePlugin = defineSimulationPlugin<EmLaunchRegen
     }
 
     const legacyMode: string = params.mode;
+    const summaryInk = viewport.theme === 'projector' ? '#1e293b' : '#e2e8f0';
     // Top track & sliding armature/vehicle
     const trackLeft = m.toScreen(-2.2, 0.45);
     const trackRight = m.toScreen(2.2, 0.45);
@@ -220,8 +221,8 @@ export const stseEmLaunchRegenBrakePlugin = defineSimulationPlugin<EmLaunchRegen
     });
 
     labels.push(
-      { id: 'launch-state-summary', ...m.toScreen(0, 0.95), text: `t=${state.t.toFixed(2)}s | x=${state.x.toFixed(2)}m | v=${state.v.toFixed(2)}m/s | 账本残差=${state.ledgerResidualJ.toExponential(2)} J`, color: '#e2e8f0', font: 'bold 13px ui-sans-serif, system-ui' },
-      { id: 'launch-energy-summary', ...m.toScreen(-1.95, -0.45), text: `能量流账本占比（总投入 ${(total / 1000).toFixed(2)} kJ）`, color: '#e2e8f0', font: '12px ui-sans-serif, system-ui' }
+      { id: 'launch-state-summary', ...m.toScreen(0, 0.95), text: `t=${state.t.toFixed(2)}s | x=${state.x.toFixed(2)}m | v=${state.v.toFixed(2)}m/s | 账本残差=${state.ledgerResidualJ.toExponential(2)} J`, color: summaryInk, font: 'bold 13px ui-sans-serif, system-ui' },
+      { id: 'launch-energy-summary', ...m.toScreen(-1.95, -0.45), text: `能量流账本占比（总投入 ${(total / 1000).toFixed(2)} kJ）`, color: summaryInk, font: '12px ui-sans-serif, system-ui' }
     );
     resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height);
     ctx.restore();
