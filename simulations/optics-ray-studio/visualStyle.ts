@@ -36,32 +36,35 @@ export function heroBeamStyle(power:number,scale:number,paper:boolean) {
 export function drawTirMediumWindow(ctx:CanvasRenderingContext2D,left:number,right:number,top:number,bottom:number,hit:Point,paper:boolean){
   if(![left,right,top,bottom,hit.x,hit.y].every(Number.isFinite)||right<=left||top>=hit.y||bottom<=hit.y)return;
   const w=right-left;
+  // The reference glass tint is a shallow viewing band. Leave the physical
+  // half spaces, ray endpoints, camera bounds and the sole interface unchanged.
+  const tintTop=hit.y+(top-hit.y)*.56,tintBottom=hit.y+(bottom-hit.y)*.56;
   ctx.save();
-  const upper=ctx.createLinearGradient(0,top,0,hit.y);
+  const upper=ctx.createLinearGradient(0,tintTop,0,hit.y);
   // A short feather at the top keeps this a viewing window, not a
   // second optical interface. The rest reads as continuous glass rather
   // than a dark empty half-plane; projector contrast remains unchanged.
-  upper.addColorStop(0,paper?'rgba(56,189,248,.035)':'rgba(58,122,168,.035)');
-  upper.addColorStop(.12,paper?'rgba(56,189,248,.05)':'rgba(80,150,201,.17)');
-  upper.addColorStop(.42,paper?'rgba(56,189,248,.10)':'rgba(91,164,211,.25)');
-  upper.addColorStop(.77,paper?'rgba(56,189,248,.16)':'rgba(108,181,229,.30)');
-  upper.addColorStop(1,paper?'rgba(56,189,248,.20)':'rgba(133,201,241,.36)');
+  upper.addColorStop(0,paper?'rgba(56,189,248,.035)':'rgba(99,159,205,.09)');
+  upper.addColorStop(.12,paper?'rgba(56,189,248,.05)':'rgba(99,159,205,.30)');
+  upper.addColorStop(.42,paper?'rgba(56,189,248,.10)':'rgba(112,178,220,.35)');
+  upper.addColorStop(.77,paper?'rgba(56,189,248,.16)':'rgba(108,181,229,.38)');
+  upper.addColorStop(1,paper?'rgba(56,189,248,.20)':'rgba(133,201,241,.42)');
   ctx.fillStyle=upper;
-  ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(right,top);ctx.lineTo(right,hit.y);ctx.lineTo(left,hit.y);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(left,tintTop);ctx.lineTo(right,tintTop);ctx.lineTo(right,hit.y);ctx.lineTo(left,hit.y);ctx.closePath();ctx.fill();
   // A soft local specular wash provides glass-like depth without extra walls.
   if(!paper){
     // Reuse the exact same world-space polygon for the second material layer.
-    const wash=ctx.createRadialGradient(hit.x,hit.y,0,hit.x,hit.y,Math.max(w*.54,hit.y-top));
+    const wash=ctx.createRadialGradient(hit.x,hit.y,0,hit.x,hit.y,Math.max(w*.54,hit.y-tintTop));
     wash.addColorStop(0,'rgba(151,213,245,.13)');
     wash.addColorStop(.48,'rgba(106,176,221,.055)');wash.addColorStop(1,'rgba(72,139,184,0)');
     ctx.fillStyle=wash;ctx.fill();
   }
-  const lower=ctx.createLinearGradient(0,hit.y,0,bottom);
+  const lower=ctx.createLinearGradient(0,hit.y,0,tintBottom);
   lower.addColorStop(0,paper?'rgba(100,116,139,.07)':'rgba(112,138,167,.13)');
   lower.addColorStop(.24,paper?'rgba(100,116,139,.035)':'rgba(112,138,167,.045)');
   lower.addColorStop(1,'rgba(100,116,139,0)');
   ctx.fillStyle=lower;
-  ctx.beginPath();ctx.moveTo(left,hit.y);ctx.lineTo(right,hit.y);ctx.lineTo(right,bottom);ctx.lineTo(left,bottom);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(left,hit.y);ctx.lineTo(right,hit.y);ctx.lineTo(right,tintBottom);ctx.lineTo(left,tintBottom);ctx.closePath();ctx.fill();
   // Only this horizontal line is the actual material interface.
   ctx.strokeStyle=paper?'#64748b':'rgba(143,212,250,.72)';ctx.lineWidth=1.5;
   if(!paper){ctx.shadowColor='#78c9ec';ctx.shadowBlur=9;}

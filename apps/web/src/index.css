@@ -444,11 +444,11 @@ input[type="range"].pf-slider::-moz-range-thumb {
    rendered stage. A projector 2D canvas (including the lazy-stage fallback)
    is white; the mounted Three.js canvas retains a dark scene. Keep the
    original dark-scene typography and do not recolor physical primitives. */
-[data-theme="projector"] section:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] {
+[data-theme="projector"] [data-testid="presentation-stage-area"]:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] {
   color: var(--pf-text);
   filter: none;
 }
-[data-theme="projector"] section:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] > div:nth-child(2) {
+[data-theme="projector"] [data-testid="presentation-stage-area"]:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] > div:nth-child(2) {
   color: var(--pf-text-muted);
 }
 
@@ -468,11 +468,11 @@ input[type="range"].pf-slider::-moz-range-thumb {
 
 /* S01 only: a true paper palette in the mounted 3D scene. Other 3D
    scenes retain the established dark-stage projection treatment. */
-[data-theme="projector"] section:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] {
+[data-theme="projector"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] {
   color: var(--pf-text);
   filter: none;
 }
-[data-theme="projector"] section:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] > div:nth-child(2) {
+[data-theme="projector"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] > div:nth-child(2) {
   color: var(--pf-text-muted);
 }
 [data-s01-palette="projector"] [data-testid="mirror-loss-cone"],

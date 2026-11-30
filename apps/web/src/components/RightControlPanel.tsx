@@ -49,7 +49,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   const { coreFields, extraFields } = useMemo(() => {
     const circuit=plugin.meta.id==='builder-circuit-mna'||plugin.meta.id==='circuit-dc-capacitor-mna';
     const x01Legacy=plugin.meta.id==='exp-mechanics-error-lab'&&params.scenario!=='synthetic-tape';
-    if(!circuit&&!x01Legacy&&plugin.getParamFields&&!(plugin.meta.id==='stse-em-launch-regen-brake'&&params.mode!=='regen-brake')){const fields=plugin.getParamFields(params);const core=[...fields.filter(f=>f.kind!=='number'),...fields.filter(f=>f.kind==='number').slice(0,plugin.meta.id==='modern-photoelectric-compton'?4:plugin.meta.id==='thermo-cycles-kinetic-md'?4:plugin.meta.id==='thermo-piston-gas-laws'?5:plugin.meta.id==='optics-wave-interference'?4:3)];const keys=new Set(core.map(f=>f.key));return {coreFields:core,extraFields:fields.filter(f=>!keys.has(f.key))};}
+    if(!circuit&&!x01Legacy&&plugin.getParamFields){const fields=plugin.getParamFields(params);const core=[...fields.filter(f=>f.kind!=='number'),...fields.filter(f=>f.kind==='number').slice(0,plugin.meta.id==='modern-photoelectric-compton'?4:plugin.meta.id==='thermo-cycles-kinetic-md'?4:plugin.meta.id==='thermo-piston-gas-laws'?5:plugin.meta.id==='optics-wave-interference'?4:3)];const keys=new Set(core.map(f=>f.key));return {coreFields:core,extraFields:fields.filter(f=>!keys.has(f.key))};}
     const displayFields=circuit||x01Legacy?(plugin.getParamFields?.(params)??plugin.paramSchema):plugin.paramSchema;
     const circuitFields:Record<string,string[]>={
       'divider-lamp':['emf','sliderR','internalR','topology'],
@@ -92,7 +92,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       coreFields: core,
       extraFields: displayFields.filter((field) => !coreKeys.has(field.key) && (!valid||valid.includes(field.key)))
     };
-  }, [plugin, params.mode, params.topology, params.sceneMode, params.scenario, params.template,params.radiusM,params.anchorHeightM,params.systemMode,params.trackMode,params.switchMode,params.oilDropEnabled,params.geometryType,params.slitCountN,params.cathodeMetal,params.freezeRefEnabled,params.internalR,params.r1,params.capacitance,params.slitWidthMicron,params.gratingPitchMicron,params.emfVolts]);
+  }, [plugin, params.mode, params.driveMode, params.topology, params.sceneMode, params.scenario, params.template,params.radiusM,params.anchorHeightM,params.systemMode,params.trackMode,params.switchMode,params.oilDropEnabled,params.geometryType,params.slitCountN,params.cathodeMetal,params.freezeRefEnabled,params.internalR,params.r1,params.capacitance,params.slitWidthMicron,params.gratingPitchMicron,params.emfVolts]);
 
   const renderField = (field: (typeof plugin.paramSchema)[number]) => {
     const value = params[field.key] ?? field.defaultValue;

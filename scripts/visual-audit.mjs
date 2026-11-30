@@ -5087,6 +5087,69 @@ async function auditFormulaLayout(browser,origin){
   console.log('VISUAL_FORMULA_LAYOUT: PASS '+results.length+' scenarios');
 }
 
+// H81 regression: the fullscreen title must contrast with the actual
+// mounted scene, not just the selected global theme.
+async function auditProjectorTitle(browser,origin){
+  const report={scope:'projector title contrast in actual 2D, paper 3D and dark 3D stages',cases:[]};
+  const output=path.join(OUT_DIR,'summary-projector-title.json');
+  const save=()=>fs.writeFileSync(output,JSON.stringify(report,null,2));
+  for(const item of [
+    {model:'builder-optics-ray',preset:'tir-water-air',paper:true,spatial:false},
+    {model:'stse-tokamak-magnetic-mirror',preset:'mirror-trapped-bounce',paper:true,spatial:true},
+    {model:'em-3d-magnetic-fields',preset:'finite-solenoid-3d',paper:false,spatial:true}
+  ]){
+    const context=await browser.newContext({viewport:{width:1024,height:576},deviceScaleFactor:1,serviceWorkers:'block'});
+    const page=await context.newPage(),errors=[],requests=[];
+    page.setDefaultTimeout(12000);
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+    page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+    page.on('request',r=>{if(/^https?:/i.test(r.url())&&!r.url().startsWith(origin))requests.push(r.url())});
+    const result={...item,status:'NOT_RUN',views:[]};
+    try{
+      const url=new URL(origin);url.searchParams.set('model',item.model);
+      await page.goto(url.toString(),{waitUntil:'networkidle'});
+      await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,item.model);
+      await selectPreset(page,item.preset);
+      if(await page.locator('html').getAttribute('data-theme')!=='projector'){
+        await page.getByTestId('btn-tools-menu').click();
+        await page.getByTestId('btn-theme').click();
+        await page.waitForFunction(()=>document.documentElement.dataset.theme==='projector');
+        if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();
+      }
+      await page.getByTestId('btn-fullscreen-speech').click();
+      await page.getByTestId('fullscreen-title').waitFor({state:'visible'});
+      if(item.spatial){
+        const toggle=page.getByTestId('btn-view-3d-fullscreen');
+        if((await toggle.textContent())?.includes('3D 空间'))await toggle.click();
+        await page.waitForSelector('[data-testid="three-stage-container"] canvas',{timeout:15000});
+        if(item.model==='stse-tokamak-magnetic-mirror')await page.waitForSelector('[data-testid="three-stage-container"][data-s01-palette="projector"] canvas');
+      }else await page.getByTestId('simulation-canvas').waitFor({state:'visible'});
+      for(const viewport of [{width:1024,height:576},{width:768,height:1024}]){
+        await page.setViewportSize(viewport);
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        const state=await page.getByTestId('fullscreen-title').evaluate(n=>{
+          const sub=n.children[1],s=getComputedStyle(n),a=getComputedStyle(sub);
+          const ref=document.createElement('span');ref.style.color='var(--pf-text)';n.append(ref);
+          const paperColor=getComputedStyle(ref).color;ref.style.color='var(--pf-text-muted)';const paperMuted=getComputedStyle(ref).color;
+          ref.className='text-slate-100';ref.style.color='';const darkColor=getComputedStyle(ref).color;
+          ref.className='text-slate-400';const darkMuted=getComputedStyle(ref).color;ref.remove();
+          return {color:s.color,muted:a.color,filter:s.filter,paperColor,paperMuted,darkColor,darkMuted,parent:n.parentElement?.dataset.testid,theme:document.documentElement.dataset.theme};
+        });
+        const correct=state.parent==='presentation-stage-area'&&state.theme==='projector'&&(item.paper?state.color===state.paperColor&&state.muted===state.paperMuted&&state.filter==='none':state.color===state.darkColor&&state.muted===state.darkMuted&&state.filter!=='none');
+        result.views.push({viewport,...state,correct});
+        await page.screenshot({path:path.join(OUT_DIR,item.model+'-'+viewport.width+'x'+viewport.height+'.png')});
+        if(!correct)throw Error('Projector title contrast regression '+JSON.stringify(state));
+      }
+      if(errors.length||requests.length)throw Error('Projector title browser errors '+JSON.stringify({errors,requests}));
+      result.status='PASS';
+    }catch(error){result.status='FAIL';result.error=String(error)}
+    finally{result.errors=errors;result.requests=requests;report.cases.push(result);save();await context.close()}
+  }
+  if(report.cases.length!==3||report.cases.some(c=>c.status!=='PASS'))throw Error('Projector title regression: '+JSON.stringify(report.cases));
+  console.log('VISUAL_PROJECTOR_TITLE: PASS');
+}
+
 async function main() {
   if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
     throw new Error('apps/web/dist/index.html is missing. Run `pnpm build` before the visual audit.');
@@ -5107,6 +5170,10 @@ async function main() {
   try {
     browser = await launchBrowser();
     const focus=process.env.PHYSFORGE_VISUAL_FOCUS??'';
+    if(focus==='PROJECTORTITLE'){
+      if(phase==='offline')throw Error('Projector title focus requires online local-browser scenarios');
+      await auditProjectorTitle(browser,origin);return;
+    }
     if(focus==='FORMULALAYOUT'){
       if(phase==='offline')throw Error('Formula layout focus requires online local-browser scenarios');
       await auditFormulaLayout(browser,origin);return;
