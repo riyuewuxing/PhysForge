@@ -30,6 +30,17 @@ try{
   const shell=page.getByTestId('app-shell');
   await shell.waitFor({timeout:60000});
   const open=async()=>{await page.keyboard.press('Control+k');await page.getByTestId('command-palette-modal').waitFor();};
+  const assertDocked=async()=>{
+    const rects=await page.evaluate(()=>{
+      const rect=id=>{const node=document.querySelector('[data-testid="'+id+'"]');if(!node)throw Error('missing '+id);const r=node.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height};};
+      return {stage:rect('stage-canvas-box'),caption:rect('story-hud'),controls:rect('fullscreen-controls'),windowHeight:innerHeight};
+    });
+    assert(rects.stage.bottom<=rects.caption.top+1,'caption covers simulation canvas');
+    assert(rects.caption.bottom<=rects.controls.top+1,'caption overlaps controls');
+    assert(rects.controls.bottom<=rects.windowHeight+1,'controls below viewport');
+    assert(rects.stage.height>rects.windowHeight*.72,'simulation stage too short');
+    return rects;
+  };
   const close=async()=>{await page.getByTestId('command-palette-modal').click({position:{x:5,y:5}});await page.getByTestId('command-palette-modal').waitFor({state:'hidden'});};
   const waitRevision=async n=>{
     await page.waitForFunction(n=>document.querySelector('[data-testid=vault-error]')||
@@ -79,6 +90,7 @@ try{
   assert.equal(await page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause').getAttribute('aria-label'),'运行');
   await page.locator('[data-formula-id="m05-force"][data-highlighted="true"]').first().waitFor();
   assert.equal(await page.getByText(notes,{exact:true}).count(),0);
+  const mechanicsDock=await assertDocked();
   await page.screenshot({path:artifacts+'/freeze-stage.png'});
   const zoom=await page.getByTestId('stage-canvas-box').getAttribute('data-viewport-zoom-percent');
   assert.equal(zoom,'80','authored 2D zoom did not persist');
@@ -158,6 +170,7 @@ try{
   await page.screenshot({path:artifacts+'/induction-spatial.png'});
   await step('em-induction-double-rod','2/2');
   await step('em-eddy-vortex-field','1/2');
+  const inductionDock=await assertDocked();
   await page.screenshot({path:artifacts+'/induction-third-model.png'});
   await page.getByTestId('btn-story-prev').click();
   await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='em-induction-double-rod');
@@ -174,11 +187,25 @@ try{
   await page.getByTestId('btn-lesson-present').click();
   await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='builder-optics-ray'&&document.querySelector('[data-testid=story-progress]')?.textContent==='1/2');
   await step('builder-optics-ray','2/2'); await step('optics-wave-interference','1/2'); await step('optics-wave-interference','2/2');
+  const opticsDock=await assertDocked();
   await page.screenshot({path:artifacts+'/optics-demo.png'});
   await page.getByTestId('btn-exit-fullscreen-speech').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='studio');
+  await page.setViewportSize({width:1024,height:600});
+  await open();
+  await page.getByText('三套示范课（创建独立可编辑副本）',{exact:true}).click();
+  await page.getByTestId('demo-lesson-optics-ray-wave').click();
+  await waitRevision(1);
+  await page.getByTestId('lesson-select-1').click();
+  await page.getByTestId('beat-advanced').locator('summary').click();
+  await page.getByLabel('启用二维镜头').check();
+  await page.getByLabel('缩放倍率').fill('0.9');
+  await page.getByTestId('btn-beat-advanced-save').click();
+  await waitRevision(2);
+  await page.screenshot({path:artifacts+'/compact-editor.png'});
   await fresh.close();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,errors,external},null,2));
+  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,errors,external},null,2));
   console.log('V4_LESSON_ADVANCED_OFFLINE: PASS',gzipKB);
 }catch(e){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(e),gzipKB,errors,external},null,2));throw e;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

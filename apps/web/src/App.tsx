@@ -742,6 +742,7 @@ const ClassroomApp: React.FC = () => {
         )}
 
         <section className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+          <div data-testid="presentation-stage-area" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
           <SimulationStage
             plugin={plugin}
             params={store.params}
@@ -810,7 +811,39 @@ const ClassroomApp: React.FC = () => {
                   {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} />}
                 </div>
               )}
-              <div data-testid="fullscreen-controls" className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl">
+              {laserPointer && !store.isBlackout && <div data-testid="stage-laser-pointer" aria-hidden="true" className="pointer-events-none absolute z-40 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-500 shadow-[0_0_14px_5px_rgba(239,68,68,0.7)]" style={{ left: `${laserPointer.x * 100}%`, top: `${laserPointer.y * 100}%` }} />}
+              {presenterError && <div role="status" className="absolute left-1/2 top-14 z-30 -translate-x-1/2 rounded-xl bg-slate-950 p-3 text-xs text-amber-300">{presenterError} {presenterSession && <a className="underline" href={buildPresenterWindowUrl(presenterSession, plugin.meta.id)} target="_blank" rel="noreferrer">手动打开副屏</a>}</div>}
+              {store.lessonError && <div role="alert" className="absolute left-1/2 top-20 z-40 -translate-x-1/2 rounded-xl bg-slate-950 p-3 text-amber-300 text-sm">{store.lessonError} · 请退出后重新打开课件</div>}
+            </>
+          )}
+
+          {store.annotationOpen && (
+            <Suspense
+              fallback={
+                <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/70 text-amber-300 font-semibold">
+                  正在加载离线 Excalidraw 板书层...
+                </div>
+              }
+            >
+              <LazyExcalidrawOverlay
+                modelId={plugin.meta.id}
+                theme={store.theme}
+                simCanvasRef={simCanvasRef}
+                onClose={store.toggleAnnotation}
+              />
+            </Suspense>
+          )}
+          </div>
+          {store.fullscreenPresentation && <>
+              <Suspense fallback={null}>
+                <LazyStoryStageHud deck={storyDeck} index={store.storyBeatIndex} blackout={store.isBlackout}
+                  freezeBadge={store.autoFreezeBadge}
+                  lessonProgress={store.lessonPresentation ? { index: store.lessonPresentation.index, count: store.lessonPresentation.document.segments.length, preview: store.lessonPresentation.preview, transitioning: store.isLessonTransitioning } : undefined}
+                  onPrev={() => navigatePresentation('prev')}
+                  onNext={() => navigatePresentation('next')} onGoTo={(index) => { if (!useClassroomStore.getState().isLessonTransitioning) storyNavigationRef.current?.goTo(index); }}
+                  onUnblackout={store.toggleBlackout} />
+              </Suspense>
+              <div data-testid="fullscreen-controls" className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${store.appMode === 'story' ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'}` }>
                 <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
                   {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 </button>
@@ -840,36 +873,7 @@ const ClassroomApp: React.FC = () => {
                 <button type="button" data-testid="btn-presenter" disabled={store.isLessonTransitioning} onClick={openPresenter} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">副屏</button>
                 <button type="button" data-testid="btn-exit-fullscreen-speech" onClick={store.toggleFullscreenPresentation} className="rounded-full border border-white/10 px-3 py-2 text-xs hover:bg-white/10">退出全屏</button>
               </div>
-              {laserPointer && !store.isBlackout && <div data-testid="stage-laser-pointer" aria-hidden="true" className="pointer-events-none absolute z-40 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-500 shadow-[0_0_14px_5px_rgba(239,68,68,0.7)]" style={{ left: `${laserPointer.x * 100}%`, top: `${laserPointer.y * 100}%` }} />}
-              {presenterError && <div role="status" className="absolute left-1/2 top-14 z-30 -translate-x-1/2 rounded-xl bg-slate-950 p-3 text-xs text-amber-300">{presenterError} {presenterSession && <a className="underline" href={buildPresenterWindowUrl(presenterSession, plugin.meta.id)} target="_blank" rel="noreferrer">手动打开副屏</a>}</div>}
-              {store.lessonError && <div role="alert" className="absolute left-1/2 top-20 z-40 -translate-x-1/2 rounded-xl bg-slate-950 p-3 text-amber-300 text-sm">{store.lessonError} · 请退出后重新打开课件</div>}
-              <Suspense fallback={null}>
-                <LazyStoryStageHud deck={storyDeck} index={store.storyBeatIndex} blackout={store.isBlackout}
-                  freezeBadge={store.autoFreezeBadge}
-                  lessonProgress={store.lessonPresentation ? { index: store.lessonPresentation.index, count: store.lessonPresentation.document.segments.length, preview: store.lessonPresentation.preview, transitioning: store.isLessonTransitioning } : undefined}
-                  onPrev={() => navigatePresentation('prev')}
-                  onNext={() => navigatePresentation('next')} onGoTo={(index) => { if (!useClassroomStore.getState().isLessonTransitioning) storyNavigationRef.current?.goTo(index); }}
-                  onUnblackout={store.toggleBlackout} />
-              </Suspense>
-            </>
-          )}
-
-          {store.annotationOpen && (
-            <Suspense
-              fallback={
-                <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-950/70 text-amber-300 font-semibold">
-                  正在加载离线 Excalidraw 板书层...
-                </div>
-              }
-            >
-              <LazyExcalidrawOverlay
-                modelId={plugin.meta.id}
-                theme={store.theme}
-                simCanvasRef={simCanvasRef}
-                onClose={store.toggleAnnotation}
-              />
-            </Suspense>
-          )}
+          </>}
         </section>
 
         {store.rightSidebarOpen && !store.fullscreenPresentation && (

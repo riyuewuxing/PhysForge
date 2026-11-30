@@ -295,11 +295,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   return (
     <div
       data-testid="command-palette-modal"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 bg-slate-950/70 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/70 backdrop-blur-xs p-4"
       onClick={requestClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border shadow-2xl overflow-hidden flex flex-col max-h-[78vh]"
+        className="w-full max-w-2xl rounded-2xl border shadow-2xl overflow-y-auto flex flex-col max-h-[calc(100dvh-2rem)]"
         style={{
           borderColor: 'var(--pf-border)',
           backgroundColor: 'var(--pf-surface)',
@@ -307,7 +307,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2 px-4 py-3 border-b" style={{ borderColor: 'var(--pf-border)' }}>
+        <div className="flex shrink-0 items-center gap-2 px-4 py-3 border-b" style={{ borderColor: 'var(--pf-border)' }}>
           <Search className="w-4 h-4 text-sky-400 shrink-0" />
           <input
             type="text"
@@ -325,7 +325,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
         {/* Vault 工具栏 */}
         <div
-          className="flex flex-wrap items-center gap-2 px-4 py-2 border-b text-xs"
+          className="flex shrink-0 flex-wrap items-center gap-2 px-4 py-2 border-b text-xs"
           style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface-elevated)' }}
         >
           <button
