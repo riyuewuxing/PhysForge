@@ -80,7 +80,7 @@ export async function verifyModelIntent(raw:unknown,
           observe();
           if(next.events.some(e=>!Number.isFinite(e.time)||e.time<before-1e-8||e.time>actualTimeSeconds+1e-8))throw Error('事件时间越界。');
           if(target.kind==='event'){
-            event=next.events.find(e=>target.eventPrefix==='m04-impact'?e.id===target.eventPrefix:e.id.startsWith(target.eventPrefix))??null;
+            event=next.events.find(e=>target.eventPrefix==='period-'?e.id.startsWith(target.eventPrefix):e.id===target.eventPrefix)??null;
             if(event){
               if(target.eventPrefix==='m04-impact'&&(next.halt!==true||Math.abs(event.time-actualTimeSeconds)>1e-9))
                 throw Error('撞击事件未在实际终止时刻发生。');

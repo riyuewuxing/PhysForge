@@ -17,9 +17,12 @@ describe('application-owned intent verification',()=>{
       expect(result.checks.every(c=>c.passed)).toBe(true);
       expect(result.invariants.length).toBeGreaterThan(0);
       expect(result.modelVersion).toBeTruthy();
-      if(kind==='small-angle-pendulum'){
+      if(kind==='small-angle-pendulum'||kind==='pendulum-period'){
         expect(result.event?.id).toMatch(/^period-/);
-        expect(result.checks[0]?.actual).toBeCloseTo(2.007,2);
+        expect(result.checks[0]?.actual).toBeCloseTo(kind==='small-angle-pendulum'?2.007:2.15397279,2);
+      }else if(kind==='pendulum-first-upward'){
+        expect(result.event?.id).toBe('first-upward-zero');
+        expect(result.event?.time).toBeCloseTo(1.506,2);
       }else if(kind==='photoelectric'){
         expect(result.actualTimeSeconds).toBe(0);
         expect(result.checks.find(c=>c.observable==='stoppingVoltageV')?.actual).toBeCloseTo(.7013,3);
@@ -31,6 +34,7 @@ describe('application-owned intent verification',()=>{
         expect(result.event?.time).toBeCloseTo(12/9.8,7);
       }else if(kind==='two-car-kinematics')expect(result.actualTimeSeconds).toBeCloseTo(5,12);
       else if(kind==='ac-sine-resistive'||kind==='ac-half-wave-resistive')expect(result.actualTimeSeconds).toBeCloseTo(.375,12);
+      else if(kind.startsWith('rc-lab-'))expect(result.actualTimeSeconds).toBeCloseTo(kind==='rc-lab-equivalent-charge'?.02:.01,12);
       else expect(result.actualTimeSeconds).toBeCloseTo(kind==='horizontal-conveyor'?.25:.5,12);
     });
   }

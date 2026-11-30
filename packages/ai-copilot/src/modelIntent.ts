@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import type {ParamRecord,SceneDSL} from '@physforge/sim-sdk';
 
-export const intentKinds=['horizontal-conveyor','rc-charge','rc-discharge','small-angle-pendulum','photoelectric','two-car-kinematics','incline-projectile-impact','ac-sine-resistive','ac-half-wave-resistive','compton-free-electron','lc-undamped'] as const;
+export const intentKinds=['horizontal-conveyor','rc-charge','rc-discharge','small-angle-pendulum','photoelectric','two-car-kinematics','incline-projectile-impact','ac-sine-resistive','ac-half-wave-resistive','compton-free-electron','lc-undamped','pendulum-period','pendulum-first-upward','rc-lab-charge','rc-lab-equivalent-charge','rc-lab-discharge'] as const;
 export type IntentKind=typeof intentKinds[number];
 export interface IntentField{
   readonly key:string;readonly label:string;readonly unit:string;readonly min:number;readonly max:number;
@@ -13,6 +13,8 @@ export interface IntentTemplate{
 const field=(key:string,label:string,unit:string,min:number,max:number,example:number):IntentField=>({key,label,unit,min,max,example});
 const rcFields=[field('emf','电源电动势','V',0,24,12),field('internalR','电源内阻','Ω',0,5,1),
   field('r1','电阻','Ω',1,20,9),field('capacitance','电容','F',.01,.5,.05),field('time','目标时刻','s',.001,20,.5)];
+const pendulumFields=[field('lengthL','摆长','m',.4,3,1),field('gravityG','重力加速度','m/s²',1.6,20,9.8),field('initialAngleDeg','初始摆角','°',.1,90,60)];
+const labC=field('capacitance','电容','F',1e-6,.5,10e-6),labR=field('r1','外接电阻','Ω',1,10000,1000),labT=field('time','目标时刻','s',.001,20,.01);
 const acFields=[field('turnsN','线圈匝数','匝',1,30,10),field('magneticB','磁感应强度','T',0,2,.5),
   field('coilAreaS','线圈面积','m²',.05,.5,.2),field('freqHz','旋转频率','Hz',.01,5,2),
   field('loadR','负载电阻','Ω',2,30,10),field('time','目标时刻','s',.001,20,.375)];
@@ -30,6 +32,19 @@ export const INTENT_TEMPLATES:Readonly<Record<IntentKind,IntentTemplate>>={
     field('lengthL','摆长','m',.4,3,1),field('gravityG','重力加速度','m/s²',1.6,20,9.8),
     field('massM','摆球质量','kg',.5,5,1),field('initialAngleDeg','初始摆角','°',.1,10,5)
   ],assumptions:['从静止释放；无阻尼、无驱动；0.1° ≤ θ₀ ≤ 10°。','用有限振幅椭圆积分周期作独立参考，并等待相邻同向过零事件；不是把小角近似冒充精确周期。']},
+  'pendulum-period':{title:'非线性无阻尼单摆 · 实测周期',modelId:'mech-shm-resonance',fields:pendulumFields,
+    assumptions:['正初角、从静止释放、无阻尼无驱动，0.1° ≤ θ₀ ≤ 90°；采用理想刚性杆单摆。','摆球质量固定为 1 kg，仅用于能量审计，不影响角运动或周期；不声称题干提供了质量。','用完整椭圆积分参考与相邻向上过零实测周期互校。']},
+  'pendulum-first-upward':{title:'非线性无阻尼单摆 · 首次向上过零',modelId:'mech-shm-resonance',fields:pendulumFields.map(f=>f.key==='initialAngleDeg'?{...f,example:5}:f),
+    assumptions:['从正初角静止释放，无阻尼无驱动；向上穿零定义为 θ=0 且角速度为正，不是首次向下穿零。','质量固定 1 kg，仅用于能量审计；精确参考为 3T/4，其中 T 取完整椭圆积分。']},
+  'rc-lab-charge':{title:'RC 实验量程 · 电源内阻与外阻串联充电',modelId:'builder-circuit-mna',
+    fields:[field('emf','电源电动势','V',0,24,9),field('internalR','电源内阻','Ω',0,10000,1000),labR,labC,labT],
+    assumptions:['理想线性电容，从零电压充电；电源内阻与外阻均明确给出，R总=r+R₁。','支持微法和千欧量程，所有参数归一为 SI 后载入原 B2 引擎。']},
+  'rc-lab-equivalent-charge':{title:'RC 实验量程 · 已知总串联电阻充电',modelId:'builder-circuit-mna',
+    fields:[field('emf','电源电动势','V',0,24,9),field('totalResistance','总串联电阻','Ω',1,10000,2000),labC,{...labT,example:.02}],
+    assumptions:['从零电压充电；总电阻作为一个等效串联电阻，场景 r=0、R₁=R总，仅为等效表示。','不推断实际电源内阻、路端电压或单个元件功率。']},
+  'rc-lab-discharge':{title:'RC 实验量程 · 电容初压放电',modelId:'builder-circuit-mna',
+    fields:[field('initialCapVoltage','电容初始电压','V',0,24,5),{...labR,example:2000},labC,labT],
+    assumptions:['电源断开，电容通过外阻放电；场景的 emf 字段仅存储初始电容电压，源电流必须为零。','以流入电容为电流正方向；不把负放电电流改成绝对值。']},
   photoelectric:{title:'光电效应 · 静态解析',modelId:'modern-photoelectric-compton',fields:[
     field('wavelengthNm','入射波长','nm',200,750,405),field('customWorkFunctionEv','逸出功','eV',1,6.5,2.36)
   ],assumptions:['单色光、给定逸出功；相对光强取正值 1，仅验证阈值、最大初动能与遏止电压。','阈下不提供遏止电压数值，不把经验光电流当作独立解析答案。']},
@@ -65,7 +80,7 @@ export const ModelIntentSchema=z.strictObject({
 export type ModelIntent=z.infer<typeof ModelIntentSchema>;
 export interface VerificationSpec{
   readonly version:'1.0';
-  readonly target:{readonly kind:'time';readonly seconds:number}|{readonly kind:'event';readonly eventPrefix:'period-'|'m04-impact';readonly deadlineSeconds:number;readonly expectedEventTimeSeconds?:number;readonly eventTimeToleranceSeconds?:number}|{readonly kind:'static'};
+  readonly target:{readonly kind:'time';readonly seconds:number}|{readonly kind:'event';readonly eventPrefix:'period-'|'m04-impact'|'first-upward-zero';readonly deadlineSeconds:number;readonly expectedEventTimeSeconds?:number;readonly eventTimeToleranceSeconds?:number}|{readonly kind:'static'};
   readonly dtSeconds:number;
   readonly checks:readonly {readonly observable:string;readonly expected:number|null;readonly unit:string;readonly tolerance:number;readonly formula:string;readonly eventValue?:'time'|'position-x'|'position-y'}[];
 }
@@ -79,7 +94,7 @@ function convert(value:number,unit:string,want:string):number{
   // Small explicit dimensional vocabulary, not inferred from magnitudes.
   const factors:Readonly<Record<string,Readonly<Record<string,number>>>>={
     m:{cm:.01,mm:.001},kg:{g:.001},s:{ms:.001},F:{mF:.001,'μF':1e-6,'µF':1e-6,uF:1e-6},
-    'Ω':{'kΩ':1000},nm:{m:1e9,'μm':1000,'µm':1000,pm:.001},'m/s':{'km/h':1/3.6},
+    'Ω':{'kΩ':1000,'mΩ':.001},nm:{m:1e9,'μm':1000,'µm':1000,pm:.001},'m/s':{'km/h':1/3.6},
     '°':{rad:180/Math.PI},eV:{J:1/1.602176634e-19},V:{mV:.001},
     'm/s²':{'m/s^2':1,'cm/s²':.01},'m²':{'cm²':.0001,'mm²':.000001,'m^2':1,'cm^2':.0001},T:{mT:.001},'匝':{'1':1},H:{mH:.001},C:{mC:.001,'μC':1e-6,'µC':1e-6,uC:1e-6}
   };
@@ -117,18 +132,22 @@ export function compileModelIntent(raw:unknown):CompiledIntent{
     target={kind:'time',seconds:t};
     check('vBlock',speed,'m/s',1e-8,'v=v₀+a·min(t,t共速)');
     check('xBlock',position,'m',1e-8,'分段积分：滑动阶段匀变速，共速后匀速');
-  }else if(intent.kind==='rc-charge'||intent.kind==='rc-discharge'){
-    const charge=intent.kind==='rc-charge',E=get('emf'),R=get('r1'),r=charge?get('internalR'):0,C=get('capacitance'),t=get('time');
+  }else if(intent.kind==='rc-charge'||intent.kind==='rc-discharge'||intent.kind==='rc-lab-charge'||intent.kind==='rc-lab-equivalent-charge'||intent.kind==='rc-lab-discharge'){
+    const lab=intent.kind.startsWith('rc-lab-'),equivalent=intent.kind==='rc-lab-equivalent-charge';
+    const charge=intent.kind==='rc-charge'||intent.kind==='rc-lab-charge'||equivalent;
+    const E=get(intent.kind==='rc-lab-discharge'?'initialCapVoltage':'emf'),R=get(equivalent?'totalResistance':'r1'),r=charge&&!equivalent?get('internalR'):0,C=get('capacitance'),t=get('time');
     const tau=(R+r)*C,factor=Math.exp(-t/tau),u=charge?E*(-Math.expm1(-t/tau)):E*factor;
     const current=(charge?1:-1)*E*factor/(R+r);
     params={topology:'rc-transient',switchClosed:charge,emf:E,internalR:r,r1:R,capacitance:C};
     target={kind:'time',seconds:t};
-    check('capVoltage',u,'V',1e-8,'U=U∞+(U₀−U∞)exp(−t/RC)');
-    check('capCurrent',current,'A',1e-8,'I=(U∞−U)/(R+r)');
-    check('capCharge',C*u,'C',1e-8,'Q=CU');
-  }else if(intent.kind==='small-angle-pendulum'){
+    if(lab)check('timeConstant',tau,'s',1e-12,'τ=(R+r)C；放电 r=0');
+    check('capVoltage',u,'V',lab?1e-9:1e-8,'U=U∞+(U₀−U∞)exp(−t/RC)');
+    check('capCurrent',current,'A',lab?1e-12:1e-8,'I=(U∞−U)/(R+r)');
+    check('capCharge',C*u,'C',lab?1e-9:1e-8,'Q=CU');
+    if(intent.kind==='rc-lab-discharge')check('sourceCurrent',0,'A',0,'断开电源，I源=0');
+  }else if(intent.kind==='small-angle-pendulum'||intent.kind==='pendulum-period'||intent.kind==='pendulum-first-upward'){
     const L=get('lengthL'),g=get('gravityG'),angle=get('initialAngleDeg');
-    params={mode:'pendulum-compare',lengthL:L,gravityG:g,massM:get('massM'),initialAngleDeg:angle,dampingGamma:0,driveAccelAmp:0};
+    params={mode:'pendulum-compare',lengthL:L,gravityG:g,massM:intent.kind==='small-angle-pendulum'?get('massM'):1,initialAngleDeg:angle,dampingGamma:0,driveAccelAmp:0};
     // Composite Simpson integration of complete elliptic K(k), independent of
     // the simulation's RK4 and zero-crossing code.
     const k=Math.sin(angle*Math.PI/360),n=256,h=Math.PI/(2*n);
@@ -136,9 +155,15 @@ export function compileModelIntent(raw:unknown):CompiledIntent{
     const period=4*Math.sqrt(L/g)*sum*h/3;
     // From rest at positive amplitude, the first upward zero is 3T/4;
     // the second (period measurement event) is 7T/4.
-    target={kind:'event',eventPrefix:'period-',deadlineSeconds:2.1*period,
-      expectedEventTimeSeconds:1.75*period,eventTimeToleranceSeconds:4e-6};
-    check('measuredPeriod',period,'s',2e-6,'T=4√(L/g) K(sin(θ₀/2))');
+    if(intent.kind==='pendulum-first-upward'){
+      target={kind:'event',eventPrefix:'first-upward-zero',deadlineSeconds:period,
+        expectedEventTimeSeconds:.75*period,eventTimeToleranceSeconds:4e-6};
+      check('upwardZeroCrossingTime',.75*period,'s',2e-6,'t=3T/4，T=4√(L/g) K(sin(θ₀/2))','time');
+    }else{
+      target={kind:'event',eventPrefix:'period-',deadlineSeconds:2.1*period,
+        expectedEventTimeSeconds:1.75*period,eventTimeToleranceSeconds:4e-6};
+      check('measuredPeriod',period,'s',2e-6,'T=4√(L/g) K(sin(θ₀/2))');
+    }
   }else if(intent.kind==='two-car-kinematics'){
     const t=get('time'),delay=get('reactionTime'),xB0=get('xB0'),vA0=get('vA0'),vB0=get('vB0'),aA=get('aA'),aB=get('aB');
     // Independent displacement from reaction interval + signed change in speed.

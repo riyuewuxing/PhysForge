@@ -208,7 +208,7 @@ export function renderTopology(ctx:CanvasRenderingContext2D,s:CircuitState,q:Cir
     if(s.modelError)label(p(0,-.73),'直连二极管超出模型适用范围',paper?'#b91c1c':'#fda4af');
     else if(s.idealShort)label(p(0,-.73),q.emf===0?'理想零阻回路：电流不唯一':'理想短路：无有限解',paper?'#b91c1c':'#fda4af');
     else if(q.topology==='rc-transient'||q.topology==='rc-bridge-charge'){
-      label(p(-.9,-1.46),'U꜀ '+f(s.capVoltage)+' V');label(p(.83,-1.46),'I꜀ '+f(s.capCurrent)+' A');
+      label(p(-.9,-1.46),'U꜀ '+f(s.capVoltage)+' V');label(p(.83,-1.46),'I꜀ '+(q.capacitance<.01||q.r1>20||q.internalR>5?(s.capCurrent*1000).toPrecision(3)+' mA':f(s.capCurrent)+' A'));
     }else if(q.topology==='series-parallel-dynamic'){
       label(p(-1.0,-1.46),'I '+f(s.totalCurrent)+' A');label(p(.55,-1.46),'I₂ '+f(s.branchCurrent1)+' A · Iₚ '+f(s.branchCurrent2)+' A');
     }else{

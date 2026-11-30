@@ -40,8 +40,9 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   const [showLiveSubstituted, setShowLiveSubstituted] = useState(false);
 
   const { coreFields, extraFields } = useMemo(() => {
-    if(plugin.getParamFields&&!(plugin.meta.id==='stse-em-launch-regen-brake'&&params.mode!=='regen-brake')){const fields=plugin.getParamFields(params);const core=[...fields.filter(f=>f.kind!=='number'),...fields.filter(f=>f.kind==='number').slice(0,plugin.meta.id==='modern-photoelectric-compton'?4:plugin.meta.id==='thermo-cycles-kinetic-md'?4:plugin.meta.id==='thermo-piston-gas-laws'?5:plugin.meta.id==='optics-wave-interference'?4:3)];const keys=new Set(core.map(f=>f.key));return {coreFields:core,extraFields:fields.filter(f=>!keys.has(f.key))};}
     const circuit=plugin.meta.id==='builder-circuit-mna'||plugin.meta.id==='circuit-dc-capacitor-mna';
+    if(!circuit&&plugin.getParamFields&&!(plugin.meta.id==='stse-em-launch-regen-brake'&&params.mode!=='regen-brake')){const fields=plugin.getParamFields(params);const core=[...fields.filter(f=>f.kind!=='number'),...fields.filter(f=>f.kind==='number').slice(0,plugin.meta.id==='modern-photoelectric-compton'?4:plugin.meta.id==='thermo-cycles-kinetic-md'?4:plugin.meta.id==='thermo-piston-gas-laws'?5:plugin.meta.id==='optics-wave-interference'?4:3)];const keys=new Set(core.map(f=>f.key));return {coreFields:core,extraFields:fields.filter(f=>!keys.has(f.key))};}
+    const displayFields=circuit?(plugin.getParamFields?.(params)??plugin.paramSchema):plugin.paramSchema;
     const circuitFields:Record<string,string[]>={
       'divider-lamp':['emf','sliderR','internalR','topology'],
       'closed-power':['emf','sliderR','internalR','topology'],
@@ -71,19 +72,19 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
     const preferred = valid ?? (plugin.meta.id === 'modern-photoelectric-compton'
       ? params.mode === 'compton' ? ['xrayWavelengthNm', 'scatterAngleDeg'] : ['wavelengthNm', 'intensityRel', 'anodeVoltageV']
       : CONTEXT_CORE_KEYS[plugin.meta.id]);
-    const numericFields = plugin.paramSchema.filter((field) => field.kind === 'number');
+    const numericFields = displayFields.filter((field) => field.kind === 'number');
     const core = preferred
       ? preferred.flatMap((key) => {
-          const field = plugin.paramSchema.find((candidate) => candidate.key === key);
+          const field = displayFields.find((candidate) => candidate.key === key);
           return field?.kind === 'number' ? [field] : [];
         }).slice(0, 3)
       : numericFields.slice(0, 3);
     const coreKeys = new Set(core.map((field) => field.key));
     return {
       coreFields: core,
-      extraFields: plugin.paramSchema.filter((field) => !coreKeys.has(field.key) && (!valid||valid.includes(field.key)))
+      extraFields: displayFields.filter((field) => !coreKeys.has(field.key) && (!valid||valid.includes(field.key)))
     };
-  }, [plugin, params.mode, params.topology, params.sceneMode, params.scenario, params.template,params.radiusM,params.anchorHeightM,params.systemMode,params.trackMode,params.switchMode,params.oilDropEnabled,params.geometryType,params.slitCountN,params.cathodeMetal,params.freezeRefEnabled]);
+  }, [plugin, params.mode, params.topology, params.sceneMode, params.scenario, params.template,params.radiusM,params.anchorHeightM,params.systemMode,params.trackMode,params.switchMode,params.oilDropEnabled,params.geometryType,params.slitCountN,params.cathodeMetal,params.freezeRefEnabled,params.internalR,params.r1,params.capacitance]);
 
   const renderField = (field: (typeof plugin.paramSchema)[number]) => {
     const value = params[field.key] ?? field.defaultValue;
@@ -99,7 +100,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           <div className="flex items-baseline justify-between gap-2 text-[11px] font-medium">
             <label htmlFor={`param-${field.key}`} className="min-w-0 truncate text-slate-300">{shortLabel}</label>
             <span data-testid={`param-value-${field.key}`} className="shrink-0 font-mono tabular-nums text-slate-100">
-              {numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}
+              {plugin.meta.id==='builder-circuit-mna'&&field.key==='capacitance'&&numberValue<.01?numberValue.toPrecision(6):numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}
             </span>
           </div>
           <input

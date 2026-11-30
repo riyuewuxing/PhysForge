@@ -110,6 +110,15 @@ try{
   await page.getByTestId('intent-event-reference').waitFor();
   await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();
   await page.screenshot({path:out+'/pendulum-event.png'});
+  // L3 physics subset: finite-angle period and the first upward crossing are distinct.
+  await kind.selectOption('pendulum-period');await page.getByTestId('btn-intent-example').click();
+  await confirm.check();await verify.click();await valid();
+  assert((await page.getByTestId('intent-checks').innerText()).includes('2.1539728'));
+  await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/l3-pendulum-period.png'});
+  await kind.selectOption('pendulum-first-upward');await page.getByTestId('btn-intent-example').click();
+  await confirm.check();await verify.click();await valid();
+  assert((await page.getByTestId('intent-event').innerText()).includes('首次向上穿零'));
+  await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/l3-pendulum-first-upward.png'});
   // New controlled domains: exact reaction/lock, a real terminal event, and rectified AC.
   await kind.selectOption('two-car-kinematics');await page.getByTestId('btn-intent-example').click();
   await confirm.check();await verify.click();await valid();
@@ -138,6 +147,30 @@ try{
   await confirm.check();await verify.click();await valid();
   assert((await page.getByTestId('intent-checks').innerText()).includes('1.2500000'));
   await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/lc-verified.png'});
+  // Actual SI scene load: do not silently clamp a 10 µF, 1 kΩ + 1 kΩ RC.
+  await kind.selectOption('rc-lab-charge');await page.getByTestId('btn-intent-example').click();
+  for(const [name,value,unit] of [['internalR','1','kΩ'],['r1','1','kΩ'],['capacitance','10','µF'],['time','10','ms']]){
+    await page.getByTestId('intent-value-'+name).fill(value);await page.getByTestId('intent-unit-'+name).fill(unit);
+  }
+  await confirm.check();await verify.click();await valid();
+  assert((await page.getByTestId('intent-checks').innerText()).includes('3.5412241'));
+  const labPending=page.waitForEvent('download');await page.getByTestId('btn-export-verified-intent').click();
+  const labText=await readFile(await (await labPending).path(),'utf8'),labEvidence=JSON.parse(labText);
+  assert.equal(labEvidence.record.scene.params.r1,1000);
+  assert.equal(labEvidence.record.scene.params.internalR,1000);
+  assert(Math.abs(labEvidence.record.scene.params.capacitance-1e-5)<1e-15);
+  assert(Math.abs(labEvidence.record.actualTimeSeconds-.01)<1e-10);
+  await writeFile(out+'/l3-rc-evidence.json',labText);
+  await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/l3-rc-verified.png'});
+  await page.getByTestId('btn-apply-verified-intent').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='builder-circuit-mna');
+  const labSlider=page.getByTestId('param-slider-capacitance');
+  await labSlider.waitFor();assert(Math.abs(Number(await labSlider.inputValue())-1e-5)<1e-15);
+  assert.equal(await labSlider.getAttribute('min'),'0.000001');
+  assert.equal(await page.getByTestId('param-slider-r1').inputValue(),'1000');
+  assert((await page.getByTestId('param-value-capacitance').innerText()).includes('0.000010'));
+  await page.screenshot({path:out+'/l3-rc-applied.png'});
+  await open();
   // Online extraction is a single explicitly authorized, intercepted fixture.
   await page.getByTestId('byok-enabled').check();
   await page.getByTestId('byok-base-url').fill('https://fixture-physforge.example/v1');
@@ -369,7 +402,7 @@ try{
   assert.equal(calls.length,3);assert.equal(legacyCalls,1);assert.equal(diagnosticCalls,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,linkedSweepSelectiveRestore:true,linkedSourceReconfirmed:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,linkedSweepSelectiveRestore:true,linkedSourceReconfirmed:true,l3PendulumFiniteAngle:true,l3FirstUpwardEvent:true,l3RcExactScene:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

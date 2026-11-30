@@ -4,6 +4,10 @@ on:
     branches: [local/v4-delivery]
     paths:
       - 'packages/ai-copilot/**'
+      - 'simulations/mech-shm-resonance/**'
+      - 'simulations/circuit-dc-capacitor-mna/**'
+      - 'apps/web/src/components/RightControlPanel.tsx'
+      - 'scripts/l3-m11-b2-physics.test.ts'
       - 'packages/workspace-vault/src/intentEvidenceDocument*'
       - 'packages/workspace-vault/src/vaultStore.ts'
       - 'apps/web/src/lessons/workspaceVault.ts'
@@ -40,7 +44,7 @@ jobs:
       - run: pnpm --filter @physforge/ai-copilot typecheck
       - run: pnpm --filter @physforge/web typecheck
       - run: pnpm exec tsc -p scripts/tsconfig.json --noEmit
-      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts scripts/run-intent-benchmark.test.ts
+      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts scripts/run-intent-benchmark.test.ts scripts/l3-m11-b2-physics.test.ts simulations/mech-shm-resonance simulations/circuit-dc-capacitor-mna
       - name: Exercise actual frozen benchmark CLI (synthetic only)
         run: |
           suite=scripts/fixtures/intent-benchmark-adapter-smoke.json

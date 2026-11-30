@@ -170,7 +170,7 @@ const paramSchema: readonly ParamFieldSpec<CircuitParams>[] = [
     label: '电源内阻 r',
     unit: 'Ω',
     min: 0,
-    max: 5,
+    max: 10000,
     step: 0.2,
     defaultValue: 1
   },
@@ -180,7 +180,7 @@ const paramSchema: readonly ParamFieldSpec<CircuitParams>[] = [
     label: '定值电阻 R₁',
     unit: 'Ω',
     min: 1,
-    max: 20,
+    max: 10000,
     step: 1,
     defaultValue: 9
   },
@@ -209,7 +209,7 @@ const paramSchema: readonly ParamFieldSpec<CircuitParams>[] = [
     kind: 'number',
     label: '电容器电容 C',
     unit: 'F',
-    min: 0.01,
+    min: 0.000001,
     max: 0.5,
     step: 0.01,
     defaultValue: 0.05
@@ -464,6 +464,14 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
   },
   exportDiagramIR: (state, params) => params.topology==='divider-lamp' ? exportDividerDiagram(params) : exportTopologyDiagram(state,params),
   paramSchema,
+  // Persist exact SI values while preserving ordinary classroom slider ranges.
+  getParamFields: p=>paramSchema.map(f=>{
+    if(f.kind!=='number')return f;
+    if(f.key==='internalR')return {...f,max:p.internalR<=5?5:10000,step:p.internalR<=5?.2:1};
+    if(f.key==='r1')return {...f,max:p.r1<=20?20:10000};
+    if(f.key==='capacitance')return p.capacitance<.01?{...f,min:1e-6,max:.01,step:.000001}:{...f,min:.01};
+    return f;
+  }),
   presets: [
     {
       id: 'divider-lamp-measurement',
@@ -626,7 +634,7 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
         id: 'cap-charge',
         label: '电容电量与储能方程（一阶 RC 等效）',
         latex: 'Q = C \\cdot U_C, \\quad E_C = \\frac{1}{2} C U_C^2',
-        substitutedLatex: `U_C = ${state.capVoltage.toFixed(2)}\\text{ V},\\; Q = ${state.capCharge.toFixed(3)}\\text{ C},\\; I_C = ${state.capCurrent.toFixed(3)}\\text{ A}`
+        substitutedLatex: `U_C = ${state.capVoltage.toFixed(2)}\\text{ V},\\; Q = ${(params.capacitance<.01?state.capCharge.toExponential(3):state.capCharge.toFixed(3))}\\text{ C},\\; I_C = ${(params.capacitance<.01||params.r1>20||params.internalR>5?state.capCurrent.toExponential(3):state.capCurrent.toFixed(3))}\\text{ A}`
       }
     ];
   },
