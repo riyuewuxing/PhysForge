@@ -1,4 +1,5 @@
 import { LESSON_LIMITS, parseLessonDocument, type LessonDocumentV1, type LessonSegment } from '@physforge/workspace-vault';
+import type { BeatSettings } from './lessonBeatSettings.js';
 import type { SceneDSL, StoryBeat, StoryDeck } from '@physforge/sim-sdk';
 
 export type LessonEdit =
@@ -10,6 +11,7 @@ export type LessonEdit =
   | { kind: 'remove-segment'; segmentId: string }
   | { kind: 'capture-beat'; segmentId: string; beatId: string; scene: SceneDSL }
   | { kind: 'edit-beat'; segmentId: string; beatId: string; title: string; caption: string; speakerNotes: string; simAction: NonNullable<StoryBeat['simAction']> }
+  | { kind: 'advanced-beat'; segmentId: string; beatId: string; settings: BeatSettings }
   | { kind: 'move-beat'; segmentId: string; beatId: string; delta: -1 | 1 }
   | { kind: 'copy-beat'; segmentId: string; beatId: string; newId: string }
   | { kind: 'remove-beat'; segmentId: string; beatId: string };
@@ -93,6 +95,20 @@ export function applyLessonEdit(current: LessonDocumentV1, command: LessonEdit):
         const i = requireIndex(deck.beats, command.beatId);
         deck.beats[i] = { ...deck.beats[i]!, title: command.title, caption: command.caption,
           speakerNotes: command.speakerNotes, simAction: command.simAction };
+        break;
+      }
+      case 'advanced-beat': {
+        const deck = segment.deck;
+        if (!deck) throw new Error('尚未创建分镜。');
+        const i = requireIndex(deck.beats, command.beatId);
+        const beat = deck.beats[i]!;
+        const { camera, autoFreeze, paramTweenMs, showFbd, highlightFormulaId } = command.settings;
+        if (camera) beat.camera = structuredClone(camera); else delete beat.camera;
+        if (autoFreeze) beat.autoFreeze = structuredClone(autoFreeze); else delete beat.autoFreeze;
+        beat.paramTweenMs = paramTweenMs;
+        beat.layerOverrides = { ...beat.layerOverrides, showFbd };
+        if (highlightFormulaId) beat.layerOverrides.highlightFormulaId = highlightFormulaId;
+        else delete beat.layerOverrides.highlightFormulaId;
         break;
       }
       case 'move-beat': case 'copy-beat': case 'remove-beat': {
