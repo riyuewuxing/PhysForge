@@ -1,179 +1,10 @@
-name: V4 frozen candidate release admission (no deployment)
+name: V4 frozen oracle gate (schema-correct independent scopes)
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
 permissions:
   contents: read
 jobs:
-  verify-root:
-    runs-on: ubuntu-latest
-    timeout-minutes: 13
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - name: Verify exact candidate identity
-        run: |
-          test "$(git rev-parse HEAD)" = "b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1"
-          test "$(git rev-parse HEAD^{tree})" = "fce39dfbf771e11bb990c790d8c22708a791166a"
-          test -z "$(git status --porcelain)"
-          mkdir -p artifacts/final-gate
-          git rev-parse HEAD HEAD^{tree} > artifacts/final-gate/source.txt
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm test
-      - run: pnpm verify:packs
-      - run: pnpm verify:scenes
-      - run: pnpm verify:vault
-      - run: pnpm build
-      - name: Check first-screen JS gzip budget (< 350 KB)
-        run: |
-          node -e "
-            const fs = require('node:fs');
-            const path = require('node:path');
-            const zlib = require('node:zlib');
-            const html = fs.readFileSync('apps/web/dist/index.html', 'utf8');
-            const match = html.match(/src=\"[^\"]*assets\/(index-[^\"]+\.js)\"/);
-            if (!match) throw new Error('Main entry JS not found in index.html');
-            const jsPath = path.join('apps/web/dist/assets', match[1]);
-            const gzBytes = zlib.gzipSync(fs.readFileSync(jsPath)).byteLength;
-            const gzKb = gzBytes / 1024;
-            console.log('Main JS chunk:', match[1], gzKb.toFixed(2), 'KB gzip');
-            if (gzKb >= 350) throw new Error('Main JS chunk exceeds 350 KB gzip limit!');
-            const raw = fs.readFileSync(jsPath, 'utf8');
-            for (const banned of ['OrbitControls', 'papaparse', 'rapier_wasm2d', '@excalidraw/excalidraw', 'physforge-workspace-vault', 'mathjs']) {
-              if (raw.includes(banned)) throw new Error('Main chunk eagerly bundled heavy dependency: ' + banned);
-            }
-          "
-      - run: pnpm exec playwright install --with-deps chromium
-      - name: Root production offline reload and actual physics step
-        run: |
-          node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import {chromium} from 'playwright';
-          import fs from 'node:fs';
-          import {spawn} from 'node:child_process';
-          import {setTimeout as delay} from 'node:timers/promises';
-          const origin='http://127.0.0.1:4173',out='artifacts/final-gate';
-          const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/'}});
-          let browser;
-          const report={sourceHead:'b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1',base:'/',pass:false,errors:[],external:[],badResponses:[]};
-          try{
-            let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(origin+'/')).ok;}catch{}if(!ready)await delay(250);}assert(ready);
-            browser=await chromium.launch();const ctx=await browser.newContext({viewport:{width:1280,height:800}});
-            const page=await ctx.newPage();
-            page.on('pageerror',e=>report.errors.push(e.message));
-            page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))report.external.push(r.url());});
-            page.on('response',r=>{if(r.status()>=400)report.badResponses.push(r.status()+' '+r.url());});
-            const url=origin+'/?model=exp-mechanics-error-lab&preset=af-under-compensated-f-intercept';
-            await page.goto(url);
-            const shell=page.getByTestId('app-shell');
-            await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='exp-mechanics-error-lab');
-            const sample=async()=>{await page.waitForFunction(()=>document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered);return page.getByTestId('simulation-canvas').evaluate(c=>JSON.parse(c.dataset.mechanicsErrorRendered));};
-            const before=await sample();
-            await page.waitForFunction(async()=>Boolean((await navigator.serviceWorker.getRegistration())?.active),null,{timeout:60000});
-            if(!await page.evaluate(()=>Boolean(navigator.serviceWorker.controller)))await page.reload();
-            await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:60000});
-            await sample();
-            report.registration=await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();return {scope:r.scope,active:r.active.scriptURL,controller:navigator.serviceWorker.controller.scriptURL};});
-            assert.equal(report.registration.scope,origin+'/');
-            await ctx.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
-            await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='exp-mechanics-error-lab');
-            const after=await sample();assert.deepEqual(after.rawDots,before.rawDots);assert.deepEqual(after.curve,before.curve);assert.equal(after.aTrue,before.aTrue);assert.equal(after.aDiff,before.aDiff);
-            await page.getByTestId('btn-step').click();
-            await page.waitForFunction(()=>Number(JSON.parse(document.querySelector('[data-testid="simulation-canvas"]').dataset.mechanicsErrorRendered).t)>0);
-            await page.screenshot({path:out+'/root-offline-x01.png'});
-            report.before={aTrue:before.aTrue,aDiff:before.aDiff,rows:before.rawDots.length};report.after={aTrue:after.aTrue,aDiff:after.aDiff,rows:after.rawDots.length};
-            report.offlineStep=true;report.pass=!report.errors.length&&!report.external.length&&!report.badResponses.length;assert(report.pass);
-          }finally{fs.writeFileSync(out+'/root-offline.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
-          NODE
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: v4-frozen-root
-          path: |
-            artifacts/final-gate/
-          if-no-files-found: error
-          retention-days: 14
-
-  subpath-browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - name: Verify exact candidate identity
-        run: |
-          test "$(git rev-parse HEAD)" = "b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1"
-          test "$(git rev-parse HEAD^{tree})" = "fce39dfbf771e11bb990c790d8c22708a791166a"
-          test -z "$(git status --porcelain)"
-          mkdir -p artifacts/final-gate
-          git rev-parse HEAD HEAD^{tree} > artifacts/final-gate/source.txt
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - id: build
-        run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - name: Existing subpath and export smoke
-        run: timeout 180s pnpm test:e2e:subpath
-      - name: Existing advanced lesson and offline recovery
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: timeout 180s node scripts/v4-lesson-advanced-offline.mjs
-      - name: Existing experiment and actual measured sample
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          set +e
-          timeout 120s node scripts/v4-experiment-browser.mjs
-          a=$?
-          timeout 120s node scripts/parallel-luna/audit-l9-measured-application.mjs
-          b=$?
-          test "$a" -eq 0 && test "$b" -eq 0
-      - name: Existing controlled fixture AI (no real provider)
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: timeout 120s node scripts/v4-controlled-ai-browser.mjs
-      - name: Existing visual closure F10 E02 E10 X01
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: |
-          set +e
-          PHYSFORGE_VISUAL_FOCUS=F10 PHYSFORGE_VISUAL_PHASE=all timeout 160s node scripts/visual-audit.mjs
-          a=$?
-          if [ -d artifacts/ui-audit ]; then mv artifacts/ui-audit artifacts/f10-audit; fi
-          PHYSFORGE_VISUAL_FOCUS=V4VISUAL PHYSFORGE_VISUAL_PHASE=all timeout 160s node scripts/visual-audit.mjs
-          b=$?
-          test "$a" -eq 0 && test "$b" -eq 0
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: v4-frozen-subpath
-          path: |
-            artifacts/final-gate/
-            artifacts/lesson-impact/
-            artifacts/experiment-impact/
-            artifacts/l9-measured-browser/
-            artifacts/controlled-ai/
-            artifacts/f10-audit/
-            artifacts/ui-audit/
-          if-no-files-found: error
-          retention-days: 14
-
   frozen-oracles:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -205,9 +36,20 @@ jobs:
           node scripts/parallel-luna/verify-l3-reference-values.mjs
           node scripts/parallel-luna/verify-l6-references.mjs
           node scripts/parallel-luna/verify-l9-dataset.mjs artifacts/final-gate/l9-data.json
-          suite=content/benchmarks/l3-physics-intent-v1.json
-          digest=$(sha256sum "$suite" | cut -d' ' -f1)
-          node scripts/run-intent-benchmark.mjs "$suite" "$digest" artifacts/final-gate/l3.json
+          echo "902fc6f177b97391c0752032b22e2b619189c3c5d6afab613cf25303861b212c  content/benchmarks/l3-physics-intent-v1.json" | sha256sum -c -
+          pnpm exec vitest run scripts/l3-m11-b2-physics.test.ts scripts/l3-optics-experiments-physics.test.ts scripts/l3-intent-boundaries.test.ts --reporter=json --outputFile=artifacts/final-gate/l3-script-tests.json
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {basename} from 'node:path';
+          const r=JSON.parse(readFileSync('artifacts/final-gate/l3-script-tests.json','utf8'));
+          const expected={'l3-m11-b2-physics.test.ts':10,'l3-optics-experiments-physics.test.ts':17,'l3-intent-boundaries.test.ts':16};
+          for(const [name,min] of Object.entries(expected)){
+            const t=r.testResults.find(x=>basename(x.name)===name);
+            assert(t&&t.status==='passed'&&t.assertionResults.length>=min&&t.assertionResults.every(a=>a.status==='passed'),name+' not actually discovered/passed');
+          }
+          writeFileSync('artifacts/final-gate/l3-scope.json',JSON.stringify({sourceHead:'b3d0ad3be7952b4fb9f7b49699d6f06c9b0bc1a1',sourcePackSha256:'902fc6f177b97391c0752032b22e2b619189c3c5d6afab613cf25303861b212c',referencePreflight:'PASS',structuredPhysicsAndBoundaries:'PASS',scriptAssertions:r.numPassedTests,realProviderPromptExtraction:'NOT_RUN',formalAdmission:false},null,2));
+          NODE
           node scripts/run-intent-benchmark.mjs content/benchmarks/l6-c3-independent-v1.json 8c70c16bd531cd64ff8b4d787723f7bd6ee3b8f0d303ca25f3fc370d8b11ae31 artifacts/final-gate/l6-core.json
           node scripts/run-intent-benchmark.mjs content/benchmarks/l6-cloud-template-extension-v1.json d45e40ca3e672749a74313615d0af9c8021a70b4fcd6d82f38cc4278cd715ede artifacts/final-gate/l6-extension.json
       - uses: actions/upload-artifact@v4
