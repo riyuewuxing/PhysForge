@@ -268,13 +268,16 @@ try{
   await page.screenshot({path:artifacts+'/captured-3d-editor.png'});
   await page.getByTestId('btn-segment-preview').click();
   await page.waitForFunction(()=>{const e=document.querySelector('[data-testid=three-stage-container]');return document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='story'&&e?.getAttribute('data-morph-t')==='0'&&Boolean(e.getAttribute('data-induction-spatial-bounds'));},null,{timeout:30000});
-  await page.waitForFunction(expected=>{
+  try { await page.waitForFunction(expected=>{
     const raw=document.querySelector('[data-testid=three-stage-container]')?.getAttribute('data-painted-story-camera');
     if(!raw)return false;
     const view=JSON.parse(raw);
     return ['azimuthRad','polarRad','visibleHeight','morphT'].every(k=>Math.abs(view[k]-expected[k])<1e-5)
       && view.target.every((n,i)=>Math.abs(n-expected.target[i])<1e-5);
-  },spatialCapture.view3D,{timeout:30000});
+  },spatialCapture.view3D,{timeout:10000}); } catch (error) {
+    const observed=await three.getAttribute('data-painted-story-camera');
+    throw Error('Actual replay pose differs: expected='+JSON.stringify(spatialCapture.view3D)+' observed='+observed+'; '+error);
+  }
   const spatialReplay=JSON.parse(await three.getAttribute('data-painted-story-camera'));
   await page.screenshot({path:artifacts+'/captured-3d-replay.png'});
   await fresh.close();

@@ -986,6 +986,13 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if (command && command.modelId === plugin.meta.id &&
             target === (command.view.morphT === 1 ? 1 : 0)) {
           if (morph.getMorphT() === 0 && !morph.isAnimating) {
+            // Flush the previous manual orbit's damping before the authored pose
+            // takes ownership. Otherwise residual spherical deltas change the
+            // camera immediately after the keyframe has been applied.
+            const damping = controls.enableDamping;
+            controls.enableDamping = false;
+            controls.update();
+            controls.enableDamping = damping;
             morph.syncFromOrbitPosition(camera.position, controls.target, camera.fov);
           }
           if(isBoundedStage||isTokamak3d||isMag3d)b1AutoFit=false;
