@@ -25,5 +25,18 @@ describe('L2 X01 independent mechanics measurement references', () => {
       expect(dot.posCm).toBeCloseTo(expectedPositionCm, 12);
     }
     expect(aDiff).toBeCloseTo(accelerationMps2, 12);
+
+    const noisyA = generateTickerAndDiffAccel(accelerationMps2, 0.15, 20261130);
+    const noisyRepeat = generateTickerAndDiffAccel(accelerationMps2, 0.15, 20261130);
+    const noisyDifferentSeed = generateTickerAndDiffAccel(accelerationMps2, 0.15, 20261131);
+    expect(noisyRepeat).toEqual(noisyA);
+    expect(noisyDifferentSeed.dots).not.toEqual(noisyA.dots);
+  });
+
+  it('keeps a negative-acceleration tape moving forward under the documented opposing-friction assumption', () => {
+    const { dots, aDiff } = generateTickerAndDiffAccel(-0.5, 0, 20261130);
+
+    expect(dots.every((dot, index) => index === 0 || dot.posCm > dots[index - 1]!.posCm)).toBe(true);
+    expect(aDiff).toBeCloseTo(-0.5, 12);
   });
 });
