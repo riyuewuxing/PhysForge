@@ -145,8 +145,12 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const compactText=(id:string,text:string,x:number,y:number,color=ink,size=11,align:CanvasTextAlign='center')=>{
       ctx.save();ctx.fillStyle=color;ctx.font=size+'px ui-sans-serif, system-ui';ctx.textAlign=align;ctx.textBaseline='middle';
       const metrics=ctx.measureText(text),width=metrics.width;
-      const left=align==='left'?x:align==='right'?x-width:x-width/2;
-      compactBoxes.push({id,text,left,right:left+width,top:y-size/2,bottom:y+size/2});
+      const fallbackLeft=align==='left'?x:align==='right'?x-width:x-width/2;
+      const left=Number.isFinite(metrics.actualBoundingBoxLeft)?x-metrics.actualBoundingBoxLeft:fallbackLeft;
+      const right=Number.isFinite(metrics.actualBoundingBoxRight)?x+metrics.actualBoundingBoxRight:fallbackLeft+width;
+      const top=Number.isFinite(metrics.actualBoundingBoxAscent)?y-metrics.actualBoundingBoxAscent:y-size/2;
+      const bottom=Number.isFinite(metrics.actualBoundingBoxDescent)?y+metrics.actualBoundingBoxDescent:y+size/2;
+      compactBoxes.push({id,text,left,right,top,bottom});
       ctx.fillText(text,x,y);ctx.restore();
     };
     const tapeTop=toScreen(0,tapeY+.14).y,graphBottom=toScreen(0,-1.10).y;
@@ -218,7 +222,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     if(compact){
       const mid=viewport.width/2;
       compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65);
-      compactText('summary-acceleration','a 真='+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²',mid,tapeTop-51);
+      compactText('summary-acceleration',(state.syntheticTapeOnly?'a 指定=':'a 真=')+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²',mid,tapeTop-51);
       if(!state.syntheticTapeOnly)compactText('summary-intercept','拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',mid,tapeTop-37);
       if(compactGraph){
         const yAxis=toScreen(-1.75,.52);

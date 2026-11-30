@@ -1,4 +1,4 @@
-import { createWorldMapper, resolvePluginParams, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
+import { createWorldMapper, resolveInitialCameraTransform, resolvePluginParams, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { expMechanicsErrorLabPlugin } from './plugin.js';
 import { mechanicsErrorPresets } from './presets.js';
@@ -185,5 +185,30 @@ describe('F08 black-and-white export discrimination',()=>{
     expect(g.some(q=>q.role==='theory'&&q.primitive.kind==='line'&&!q.primitive.dashed)).toBe(true);
     expect(g.some(q=>q.role==='fit'&&q.primitive.kind==='line'&&q.primitive.dashed)).toBe(true);
     expect(g.some(q=>q.role==='legend'&&q.primitive.kind==='circle'&&q.primitive.fill)).toBe(true);
+  });
+});
+
+describe('compact X01 keeps raw readings and graph coordinates separate from annotation layout',()=>{
+  it.each([{width:340,height:754},{width:370,height:309},{width:428,height:630}])('retains all seven readings and the same graph/tape model at $width × $height',size=>{
+    const p={...getPreset(0),readingNoiseMm:0},state=createInitialState(p);
+    const camera=resolveInitialCameraTransform(expMechanicsErrorLabPlugin,p,size.width,size.height);
+    const vp:Viewport={...size,...camera,dpr:1};
+    const dataset:Record<string,string>={};
+    const target={textAlign:'left',textBaseline:'alphabetic',canvas:{width:vp.width,height:vp.height,dataset},
+      measureText:(text:string)=>({width:text.length*5.5}),fillText:()=>undefined};
+    const ctx=new Proxy(target,{get:(o,k)=>Reflect.has(o,k)?Reflect.get(o,k):()=>undefined}) as unknown as CanvasRenderingContext2D;
+    expMechanicsErrorLabPlugin.renderCanvas(ctx,state,p,vp,new Set(['tape','afCurve']));
+    const labels=JSON.parse(dataset.x01CompactLabels!) as {id:string;text:string;left:number;right:number;top:number;bottom:number}[];
+    const readings=labels.filter(x=>x.id.startsWith('reading-'));
+    expect(readings.map(x=>x.text)).toEqual(tapeGeometry(state,p).dots.map(d=>'x'+d.index+'='+d.reading.toFixed(2)));
+    expect(readings.every(b=>b.left>=0&&b.right<=vp.width&&b.top>=0&&b.bottom<=vp.height)).toBe(true);
+    const rendered=JSON.parse(dataset.mechanicsErrorRendered!);
+    expect(rendered.rawDots).toEqual(state.tapeDots);
+    expect(rendered.curve).toEqual(state.afCurve);
+    expect(rendered.aTrue).toBe(state.aTrueMps2);
+    expect(rendered.fitF).toBe(state.interceptFitF);
+    const full=graphItems(state,p),compact=graphItems(state,p,false);
+    expect(full.slice(0,compact.length)).toEqual(compact);
+    expect(full.length).toBeGreaterThan(compact.length);
   });
 });
