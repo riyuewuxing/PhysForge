@@ -42,6 +42,9 @@ export async function validateLessonForUse(raw: unknown): Promise<LessonDocument
   for (const segment of lesson.segments) {
     const model = await resolve(segment.scene.modelId);
     if (!model) throw new Error('模型不存在。');
+    // Resolve omitted presentation defaults into the saved snapshot, so beat order changes cannot inherit another beat's layers.
+    segment.scene.visibleLayers ??= model.layers.filter(layer => layer.defaultVisible).map(layer => layer.id);
+    segment.scene.activeFrameId ??= 'ground';
     let params = { ...segment.scene.params };
     await audit(segment.scene);
     for (const beat of segment.deck?.beats ?? []) {

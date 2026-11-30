@@ -33,7 +33,7 @@ export function materializeLessonDeck(segment: LessonSegment): StoryDeck | undef
   let params = { ...segment.scene.params };
   let layers = segment.scene.visibleLayers?.slice();
   let frame = segment.scene.activeFrameId ?? 'ground';
-  let fbd: boolean | undefined;
+  let fbd = false;
   const deck = structuredClone(segment.deck);
   deck.beats = deck.beats.map(beat => {
     params = { ...params, ...beat.paramPatch };

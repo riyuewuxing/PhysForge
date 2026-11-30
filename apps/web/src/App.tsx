@@ -921,7 +921,7 @@ const ClassroomApp: React.FC = () => {
         </Suspense>
       )}
 
-      {commandPaletteOpen && (
+      {commandPaletteOpen && !store.fullscreenPresentation && (
         <Suspense
           fallback={
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 text-sky-300 font-semibold">

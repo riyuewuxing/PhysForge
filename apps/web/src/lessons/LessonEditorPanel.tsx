@@ -48,7 +48,7 @@ export const LessonEditorPanel: React.FC<Props> = ({ lesson, currentScene, busy,
     setTitle(lesson.title); setObjectives(lesson.objectives.join('\n')); setCurriculum(lesson.curriculumRef ?? '');
     setLabel(segment.label); setBeatTitle(beat?.title ?? ''); setCaption(beat?.caption ?? ''); setNotes(beat?.speakerNotes ?? ''); setAction(beat?.simAction ?? 'keep');
   };
-  return <section data-testid="lesson-draft-panel" className="px-4 py-3 border-b flex flex-col gap-2 overflow-y-auto max-h-[55vh] shrink-0" style={{ borderColor: 'var(--pf-border)' }}>
+  return <section data-testid="lesson-draft-panel" className="px-4 py-3 border-b block space-y-2 overflow-y-auto max-h-[55vh] shrink-0" style={{ borderColor: 'var(--pf-border)' }}>
     <div className="flex items-center gap-2">
       <input aria-label="课件标题" data-testid="lesson-title" value={title} disabled={busy || labelDirty || beatDirty} onChange={e => setTitle(e.target.value)} className={input}/>
       <span className="text-xs whitespace-nowrap opacity-70">版本 {lesson.revision}</span>
@@ -67,9 +67,9 @@ export const LessonEditorPanel: React.FC<Props> = ({ lesson, currentScene, busy,
       {dirty && <button type="button" disabled={busy} className={button} onClick={discard}>放弃未保存文字</button>}
       {dirty && <span className="text-xs text-amber-400 self-center">文字尚未保存</span>}
     </div>
-    <ol className="max-h-28 overflow-y-auto text-xs flex flex-col gap-1">
+    <ol className="max-h-28 overflow-y-auto text-xs space-y-1">
       {lesson.segments.map((s, index) => <li key={s.id} data-testid="lesson-segment">
-        <button type="button" data-testid={'lesson-select-' + index} className={'w-full text-left rounded px-2 py-1 border ' + (s.id === segment.id ? 'border-sky-400 bg-sky-500/10' : 'border-transparent')} disabled={locked} onClick={() => { setSelected(s.id); setSelectedBeat(null); }}>
+        <button type="button" data-testid={'lesson-select-' + index} className={'block w-full text-left rounded px-2 py-1 border ' + (s.id === segment.id ? 'border-sky-400 bg-sky-500/10' : 'border-transparent')} disabled={locked} onClick={() => { setSelected(s.id); setSelectedBeat(null); }}>
           {index + 1}. {s.label} <span className="opacity-60">· {s.scene.modelId} · {s.deck?.beats.length ?? 0} 镜</span>
         </button>
       </li>)}
