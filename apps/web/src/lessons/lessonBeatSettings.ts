@@ -1,4 +1,4 @@
-import { isSimulationPluginV3, selectLiveFormulas, type StoryBeat, type StoryCameraKeyframe } from '@physforge/sim-sdk';
+import { isSimulationPluginV2, isSimulationPluginV3, selectLiveFormulas, type StoryBeat, type StoryCameraKeyframe } from '@physforge/sim-sdk';
 import { loadSimulationById } from '@physforge/simulations/catalog';
 import type { LessonSegment } from '@physforge/workspace-vault';
 
@@ -101,7 +101,7 @@ export async function getBeatCapabilities(segment: LessonSegment, beatId: string
     if (isSimulationPluginV3(model)) for (const item of selectLiveFormulas(model.liveFormulas, params)) formulaMap.set(item.id, item.title ?? item.id);
     return {
       hasSpatialCamera: isSimulationPluginV3(model) && Boolean(model.spatial3D),
-      hasFbd: Boolean(model.getForceVectors),
+      hasFbd: isSimulationPluginV2(model) && Boolean(model.getForceVectors),
       canFreeze: (typeof model.timeSemantics === 'function' ? model.timeSemantics(params) : model.timeSemantics) !== 'static-analytic',
       observations, formulas: [...formulaMap].map(([id, label]) => ({ id, label }))
     };
