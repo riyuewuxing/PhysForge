@@ -1,21 +1,17 @@
-name: V4 integrated full visual release gap
+name: V4 integrated L9 measured application
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
 permissions:
   contents: read
 jobs:
-  visual-release:
+  measured-application:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
-    strategy:
-      fail-fast: false
-      matrix:
-        phase: [online, offline]
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 24d2ab5cb7a003bc6d0f3c03a6581a05c67c03df
+          ref: 326f7d6af3afe8940e2b4f0d897275a16552aa89
           persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
@@ -25,20 +21,17 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "24d2ab5cb7a003bc6d0f3c03a6581a05c67c03df"
-          test "$(git rev-parse HEAD^{tree})" = "1f2b977f88a9fc18c98022e6bd624715fd8c4563"
+          test "$(git rev-parse HEAD)" = "326f7d6af3afe8940e2b4f0d897275a16552aa89"
+          test "$(git rev-parse HEAD^{tree})" = "6d669036b58c3856cbf70714104e94cf4c2bdae8"
           test -z "$(git status --porcelain)"
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - name: Complete canonical visual audit
-        run: node scripts/visual-audit.mjs
-        env:
-          PHYSFORGE_VISUAL_PHASE: ${{ matrix.phase }}
+      - run: node scripts/parallel-luna/audit-l9-measured-application.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-integrated-visual-${{ matrix.phase }}
-          path: artifacts/ui-audit/
+          name: v4-l9-measured-application
+          path: artifacts/l9-measured-browser/
           if-no-files-found: error
           retention-days: 14
