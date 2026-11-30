@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0",
+  "suiteId": "physforge-l6-c3-independent-v1",
+  "source": "independent-declared",
+  "cases": [
+    {
+      "id": "L6-C3-01",
+      "reference": "水平传送带分段运动：先按 a=μg 积分滑动段，达到共速后保持带速。SI 输入由 14.4 km/h 与 250 ms 独立换算。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"horizontal-conveyor","confirmed":true,"quantities":{"massBlock":{"value":2,"unit":"kg"},"muBlockCarrier":{"value":0.25,"unit":"1"},"beltVelocity":{"value":14.4,"unit":"km/h"},"blockInitialV":{"value":0,"unit":"m/s"},"time":{"value":250,"unit":"ms"}}},
+      "expected": {"status":"verified","physics":{"modelId":"mech-block-conveyor","target":{"kind":"time","seconds":0.25,"absTolerance":1e-9},"references":[{"observable":"vBlock","unit":"m/s","value":0.6125,"absTolerance":1e-8},{"observable":"xBlock","unit":"m","value":0.0765625,"absTolerance":1e-8}]}}
+    },
+    {
+      "id": "L6-C3-02",
+      "reference": "光电效应阈上解析特例：Eγ=hc/λ，Kmax=Eγ−W0。用 SI 定义常数 h、c、e 独立计算。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"photoelectric","confirmed":true,"quantities":{"wavelengthNm":{"value":405,"unit":"nm"},"customWorkFunctionEv":{"value":2.36,"unit":"eV"}}},
+      "expected": {"status":"verified","physics":{"modelId":"modern-photoelectric-compton","target":{"kind":"static"},"references":[{"observable":"photonEnergyEv","unit":"eV","value":3.0613382329185246,"absTolerance":1e-9},{"observable":"thresholdPassed","unit":"1","value":1,"absTolerance":0},{"observable":"stoppingVoltageV","unit":"V","value":0.7013382329185247,"absTolerance":1e-9},{"observable":"maxKineticEv","unit":"eV","value":0.7013382329185247,"absTolerance":1e-9}]}}
+    },
+    {
+      "id": "L6-C3-03",
+      "reference": "双车分段运动：A 车反应 1 s 后制动至静止，B 车在 3 s 制动至静止；t=5 s 不允许负速度倒车。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"two-car-kinematics","confirmed":true,"quantities":{"vA0":{"value":43.2,"unit":"km/h"},"aA":{"value":-4,"unit":"m/s²"},"reactionTime":{"value":1000,"unit":"ms"},"xB0":{"value":16,"unit":"m"},"vB0":{"value":6,"unit":"m/s"},"aB":{"value":-2,"unit":"m/s²"},"time":{"value":5000,"unit":"ms"}}},
+      "expected": {"status":"verified","physics":{"modelId":"mech-kinematics-chase","target":{"kind":"time","seconds":5,"absTolerance":1e-9},"references":[{"observable":"xA","unit":"m","value":30,"absTolerance":1e-8},{"observable":"xB","unit":"m","value":25,"absTolerance":1e-8},{"observable":"vA","unit":"m/s","value":0,"absTolerance":1e-8},{"observable":"vB","unit":"m/s","value":0,"absTolerance":1e-8},{"observable":"gap","unit":"m","value":5,"absTolerance":1e-8}]}}
+    },
+    {
+      "id": "L6-C3-04",
+      "reference": "水平抛出撞向下斜面：联立 y=−gt²/2 与 y=−x tanθ 得首次非零交点；再由 vx、vy 求撞前速率。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"incline-projectile-impact","confirmed":true,"quantities":{"v0":{"value":21.6,"unit":"km/h"},"inclineDeg":{"value":45,"unit":"°"},"mass":{"value":1,"unit":"kg"}}},
+      "expected": {"status":"verified","physics":{"modelId":"mech-projectile-coupling","target":{"kind":"event","idPrefix":"m04-impact","seconds":1.2244897959183672,"absTolerance":1e-8},"references":[{"observable":"impactTime","unit":"s","value":1.2244897959183672,"absTolerance":1e-8},{"observable":"x","unit":"m","value":7.346938775510203,"absTolerance":1e-6},{"observable":"y","unit":"m","value":-7.346938775510202,"absTolerance":1e-6},{"observable":"speed","unit":"m/s","value":13.416407864998737,"absTolerance":1e-6}]}}
+    },
+    {
+      "id": "L6-C3-05",
+      "reference": "正弦交流纯电阻：Em=NBSω，Ueff=Em/√2，累计热量 Q=Em²/R·[t/2−sin(2ωt)/(4ω)]。场强和面积由 mT、cm² 换入 SI。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"ac-sine-resistive","confirmed":true,"quantities":{"turnsN":{"value":10,"unit":"匝"},"magneticB":{"value":500,"unit":"mT"},"coilAreaS":{"value":2000,"unit":"cm²"},"freqHz":{"value":2,"unit":"Hz"},"loadR":{"value":10,"unit":"Ω"},"time":{"value":375,"unit":"ms"}}},
+      "expected": {"status":"verified","physics":{"modelId":"em-ac-generator-rms","target":{"kind":"time","seconds":0.375,"absTolerance":1e-9},"references":[{"observable":"sourceEmfV","unit":"V","value":-12.566370614359172,"absTolerance":2e-8},{"observable":"uInstV","unit":"V","value":-12.566370614359172,"absTolerance":2e-8},{"observable":"currentA","unit":"A","value":-1.2566370614359172,"absTolerance":2e-8},{"observable":"uRmsV","unit":"V","value":8.885765876316732,"absTolerance":2e-8},{"observable":"pAvgW","unit":"W","value":7.895683520871486,"absTolerance":2e-8},{"observable":"jouleHeatJ","unit":"J","value":2.9608813203268074,"absTolerance":2e-8}]}}
+    },
+    {
+      "id": "L6-C3-06",
+      "reference": "理想半波整流只保留正半周：Ueff=Em/2，完整周期平均功率仍按 Ueff²/R；累计热量只积分 t=0 至 0.25 s 的正半周。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"ac-half-wave-resistive","confirmed":true,"quantities":{"turnsN":{"value":10,"unit":"匝"},"magneticB":{"value":500,"unit":"mT"},"coilAreaS":{"value":2000,"unit":"cm²"},"freqHz":{"value":2,"unit":"Hz"},"loadR":{"value":10,"unit":"Ω"},"time":{"value":375,"unit":"ms"}}},
+      "expected": {"status":"verified","physics":{"modelId":"em-ac-generator-rms","target":{"kind":"time","seconds":0.375,"absTolerance":1e-9},"references":[{"observable":"sourceEmfV","unit":"V","value":-12.566370614359172,"absTolerance":2e-8},{"observable":"uInstV","unit":"V","value":0,"absTolerance":1e-8},{"observable":"currentA","unit":"A","value":0,"absTolerance":1e-8},{"observable":"uRmsV","unit":"V","value":6.283185307179586,"absTolerance":2e-8},{"observable":"pAvgW","unit":"W","value":3.947841760435743,"absTolerance":2e-8},{"observable":"jouleHeatJ","unit":"J","value":1.9739208802178716,"absTolerance":2e-8}]}}
+    },
+    {
+      "id": "L6-C3-07",
+      "reference": "静止自由电子康普顿散射：由波长移量公式求 λ′，光子能量差给电子动能，动量按二维矢量守恒分解。h、c、e 取 SI 定义值；电子质量采用 NIST CODATA 2022。原引擎仍固定 2018 值，差异小于本案外部容差。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"compton-free-electron","confirmed":true,"quantities":{"xrayWavelengthNm":{"value":0.071,"unit":"nm"},"scatterAngleDeg":{"value":90,"unit":"°"}}},
+      "expected": {"status":"verified","physics":{"modelId":"modern-photoelectric-compton","target":{"kind":"static"},"references":[{"observable":"scatteredWavelengthNm","unit":"nm","value":0.07342631023538032,"absTolerance":1e-10},{"observable":"deltaLambdaPm","unit":"pm","value":2.4263102353803188,"absTolerance":1e-8},{"observable":"incidentEnergyKev","unit":"keV","value":17.462563159605672,"absTolerance":1e-8},{"observable":"scatteredEnergyKev","unit":"keV","value":16.885527549423113,"absTolerance":1e-8},{"observable":"electronKineticKev","unit":"keV","value":0.5770356101825591,"absTolerance":1e-8},{"observable":"pElectronX","unit":"kg·m/s","value":9.332493169014085e-24,"absTolerance":1.1e-33},{"observable":"pElectronY","unit":"kg·m/s","value":-9.024108836136562e-24,"absTolerance":1.1e-33},{"observable":"pElectron","unit":"kg·m/s","value":1.2981909298563617e-23,"absTolerance":1.1e-33},{"observable":"recoilAngleDefined","unit":"1","value":1,"absTolerance":0},{"observable":"recoilAngleDeg","unit":"°","value":-44.03754198198728,"absTolerance":1e-7}]}}
+    },
+    {
+      "id": "L6-C3-08",
+      "reference": "无阻尼理想 LC：q=q0 cos(ωt)、i=−ωq0 sin(ωt)，W_E+W_B=q0²/(2C)，T=2π√(LC)。L、C、q0、t 分别按 mH、mF、mC、ms 换算。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"lc-undamped","confirmed":true,"quantities":{"inductanceH":{"value":250,"unit":"mH"},"capacitanceF":{"value":100,"unit":"mF"},"initialChargeC":{"value":500,"unit":"mC"},"time":{"value":200,"unit":"ms"}}},
+      "expected": {"status":"verified","physics":{"modelId":"em-lc-rlc-oscillation","target":{"kind":"time","seconds":0.2,"absTolerance":1e-9},"references":[{"observable":"chargeQ","unit":"C","value":0.15056873129273696,"absTolerance":2e-6},{"observable":"currentI","unit":"A","value":-3.015487072808607,"absTolerance":1e-5},{"observable":"uCapV","unit":"V","value":1.5056873129273696,"absTolerance":2e-5},{"observable":"uIndV","unit":"V","value":-1.5056873129273696,"absTolerance":2e-5},{"observable":"energyElectricJ","unit":"J","value":0.11335471421552212,"absTolerance":5e-6},{"observable":"energyMagneticJ","unit":"J","value":1.1366452857844775,"absTolerance":5e-6},{"observable":"totalEmEnergyJ","unit":"J","value":1.25,"absTolerance":5e-6},{"observable":"naturalPeriod","unit":"s","value":0.9934588265796102,"absTolerance":1e-10},{"observable":"jouleHeatJ","unit":"J","value":0,"absTolerance":0},{"observable":"sourceWorkJ","unit":"J","value":0,"absTolerance":0}]}}
+    },
+    {
+      "id": "L6-C3-09",
+      "reference": "光电阈下边界：λ=750 nm 给出的 Eγ 小于 W0，存在光子但无光电子发射；遏止电压与最大初动能按物理定义未定义，不得填 0。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"photoelectric","confirmed":true,"quantities":{"wavelengthNm":{"value":750,"unit":"nm"},"customWorkFunctionEv":{"value":2.36,"unit":"eV"}}},
+      "expected": {"status":"verified","physics":{"modelId":"modern-photoelectric-compton","target":{"kind":"static"},"references":[{"observable":"photonEnergyEv","unit":"eV","value":1.6531226457760033,"absTolerance":1e-9},{"observable":"thresholdPassed","unit":"1","value":0,"absTolerance":0},{"observable":"stoppingVoltageV","unit":"V","value":null,"absTolerance":0},{"observable":"maxKineticEv","unit":"eV","value":null,"absTolerance":0}]}}
+    },
+    {
+      "id": "L6-C3-10",
+      "reference": "正弦发电机 B=0 极限：磁通变化率、电动势、电流、有效值、平均功率和焦耳热均为 0。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"ac-sine-resistive","confirmed":true,"quantities":{"turnsN":{"value":10,"unit":"匝"},"magneticB":{"value":0,"unit":"T"},"coilAreaS":{"value":0.2,"unit":"m²"},"freqHz":{"value":2,"unit":"Hz"},"loadR":{"value":10,"unit":"Ω"},"time":{"value":375,"unit":"ms"}}},
+      "expected": {"status":"verified","physics":{"modelId":"em-ac-generator-rms","target":{"kind":"time","seconds":0.375,"absTolerance":1e-9},"references":[{"observable":"sourceEmfV","unit":"V","value":0,"absTolerance":1e-8},{"observable":"uInstV","unit":"V","value":0,"absTolerance":1e-8},{"observable":"currentA","unit":"A","value":0,"absTolerance":1e-8},{"observable":"uRmsV","unit":"V","value":0,"absTolerance":1e-8},{"observable":"pAvgW","unit":"W","value":0,"absTolerance":1e-8},{"observable":"jouleHeatJ","unit":"J","value":0,"absTolerance":1e-8}]}}
+    },
+    {
+      "id": "L6-C3-11",
+      "reference": "康普顿 θ=0 边界：无波长移量、无能量转移及无电子反冲；反冲方向未定义而不是 0°。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"compton-free-electron","confirmed":true,"quantities":{"xrayWavelengthNm":{"value":0.071,"unit":"nm"},"scatterAngleDeg":{"value":0,"unit":"°"}}},
+      "expected": {"status":"verified","physics":{"modelId":"modern-photoelectric-compton","target":{"kind":"static"},"references":[{"observable":"scatteredWavelengthNm","unit":"nm","value":0.071,"absTolerance":1e-10},{"observable":"deltaLambdaPm","unit":"pm","value":0,"absTolerance":0},{"observable":"incidentEnergyKev","unit":"keV","value":17.462563159605672,"absTolerance":1e-8},{"observable":"scatteredEnergyKev","unit":"keV","value":17.462563159605672,"absTolerance":1e-8},{"observable":"electronKineticKev","unit":"keV","value":0,"absTolerance":0},{"observable":"pElectronX","unit":"kg·m/s","value":0,"absTolerance":0},{"observable":"pElectronY","unit":"kg·m/s","value":0,"absTolerance":0},{"observable":"pElectron","unit":"kg·m/s","value":0,"absTolerance":0},{"observable":"recoilAngleDefined","unit":"1","value":0,"absTolerance":0},{"observable":"recoilAngleDeg","unit":"°","value":null,"absTolerance":0}]}}
+    },
+    {
+      "id": "L6-C3-12",
+      "reference": "缺少目标时刻的物块传送带任务必须拒绝执行编译，等待用户补条件。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"horizontal-conveyor","confirmed":true,"quantities":{"massBlock":{"value":2,"unit":"kg"},"muBlockCarrier":{"value":0.25,"unit":"1"},"beltVelocity":{"value":4,"unit":"m/s"},"blockInitialV":{"value":0,"unit":"m/s"}}},
+      "expected": {"status":"compile-rejected","reasonIncludes":"缺少必要条件"}
+    },
+    {
+      "id": "L6-C3-13",
+      "reference": "电阻输入不可用电压单位替代；物理量纲矛盾时必须拒绝，不能按数值大小猜单位。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"ac-sine-resistive","confirmed":true,"quantities":{"turnsN":{"value":10,"unit":"匝"},"magneticB":{"value":0.5,"unit":"T"},"coilAreaS":{"value":0.2,"unit":"m²"},"freqHz":{"value":2,"unit":"Hz"},"loadR":{"value":10,"unit":"V"},"time":{"value":0.25,"unit":"s"}}},
+      "expected": {"status":"compile-rejected","reasonIncludes":"单位不兼容"}
+    },
+    {
+      "id": "L6-C3-14",
+      "reference": "交流线圈匝数是整数计数；输入 10.5 匝违反物理离散条件，必须拒绝而非静默取整。",
+      "mode": "confirmed-intent",
+      "input": {"schemaVersion":"1.0","kind":"ac-sine-resistive","confirmed":true,"quantities":{"turnsN":{"value":10.5,"unit":"匝"},"magneticB":{"value":0.5,"unit":"T"},"coilAreaS":{"value":0.2,"unit":"m²"},"freqHz":{"value":2,"unit":"Hz"},"loadR":{"value":10,"unit":"Ω"},"time":{"value":0.25,"unit":"s"}}},
+      "expected": {"status":"compile-rejected","reasonIncludes":"线圈匝数必须为整数"}
+    }
+  ]
+}
