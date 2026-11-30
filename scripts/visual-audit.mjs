@@ -4838,6 +4838,12 @@ async function auditV4VisualClosure(browser,origin,phase){
       const section=page.getByTestId('x01-diagnostics');
       if(!await section.isVisible())await page.locator('details').filter({has:section}).locator('summary').click({timeout:5000});
       await section.waitFor({state:'visible',timeout:5000});
+      await section.scrollIntoViewIfNeeded();
+      const panelBounds=await section.evaluate(el=>{
+        const a=el.getBoundingClientRect(),b=el.closest('[data-testid="right-control-panel"]').getBoundingClientRect();
+        return {visible:a.top>=Math.max(0,b.top)-1&&a.bottom<=Math.min(innerHeight,b.bottom)+1&&a.left>=b.left-1&&a.right<=b.right+1,top:a.top,bottom:a.bottom};
+      });
+      if(!panelBounds.visible)throw Error('X01 diagnostics screenshot would be clipped '+JSON.stringify(panelBounds));
       const expected=Math.abs(state.aTrue-state.aDiff);
       await page.waitForFunction(({mode,expected})=>{
         const root=document.querySelector('[data-testid="x01-diagnostics"]');
@@ -4851,7 +4857,7 @@ async function auditV4VisualClosure(browser,origin,phase){
       if(mode==='noisy'?await zero.count()!==0:await zero.getAttribute('data-passed')!=='true')throw Error('X01 incorrect zero-noise status');
       const panelText=await page.getByTestId('right-control-panel').innerText();
       if(/能量转化实时柱状图|当前波动模型/.test(panelText))throw Error('X01 unrelated energy/wave diagnostic');
-      return {mode,error:Number(await page.getByTestId('x01-diff-error').getAttribute('data-value')),fitLayer:await fitLayer.count(),tapeChecked:await tapeLayer.isChecked(),zeroNoiseCheck:await zero.count()};
+      return {mode,error:Number(await page.getByTestId('x01-diff-error').getAttribute('data-value')),fitLayer:await fitLayer.count(),tapeChecked:await tapeLayer.isChecked(),zeroNoiseCheck:await zero.count(),panelBounds};
     };
     const staticCheck=async()=>{
       const state=await sync('synthetic-tape');
@@ -4873,7 +4879,12 @@ async function auditV4VisualClosure(browser,origin,phase){
       },{canvasId:offline?'sf-canvas':'simulation-canvas',scopeId:offline?'sf-uplot':'uplot-container'},{timeout:10000});
       await scope.waitFor({state:'visible'});
     };
-    await sync('under-compensated');
+    const scopeEmpty=async()=>{
+      const empty=page.getByTestId(offline?'sf-scope-empty':'x01-scope-empty');
+      await empty.waitFor({state:'visible',timeout:5000});
+      if(await scope.isVisible())throw Error('X01 plotted a curve before samples exist');
+    };
+    await sync('under-compensated');await scopeEmpty();
     await play.click();await waitDynamic();
     await selectScenario('synthetic-tape');
     const initial=await staticCheck(),panelEvidence={};
@@ -4893,22 +4904,32 @@ async function auditV4VisualClosure(browser,origin,phase){
     await selectScenario('under-compensated');
     const restored=await sync('under-compensated');
     if(await play.isDisabled()||await step.isDisabled())throw Error('X01 dynamic controls not restored');
+    await scopeEmpty();
     await play.click();await waitDynamic();await play.click();
+    await page.waitForFunction(({canvasId,scopeId,offline})=>{
+      const s=JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.mechanicsErrorRendered||'null');
+      const d=document.querySelector('[data-testid="'+scopeId+'"]')?.dataset;
+      if(!s||!d||s.t<=.15||d.scopeTimeType!=='elapsed'||Math.abs(Number(d.lastSampleT)-s.t)>1e-9||Math.abs(Number(d.scopeMax)-s.t)>1e-9)return false;
+      if(offline)return true;
+      const sample=JSON.parse(d.x01LastSample||'null');
+      return sample&&d.plotChannelA==='aTrueMps2'&&d.plotChannelB==='aDiffMeasuredMps2'&&Math.abs(sample.t-s.t)<1e-9&&typeof sample.a==='number'&&typeof sample.b==='number'&&Math.abs(sample.a-s.aTrue)<1e-9&&Math.abs(sample.b-s.aDiff)<1e-9;
+    },{canvasId:offline?'sf-canvas':'simulation-canvas',scopeId:offline?'sf-uplot':'uplot-container',offline},{timeout:10000});
     const running=await sync('under-compensated'),sampleCount=Number(await scope.getAttribute('data-sample-count'));
+    const scopeEvidence={lastSampleT:Number(await scope.getAttribute('data-last-sample-t')),scopeMax:Number(await scope.getAttribute('data-scope-max')),scopeTimeType:await scope.getAttribute('data-scope-time-type'),lastSample:offline?null:JSON.parse(await scope.getAttribute('data-x01-last-sample'))};
     if(!offline)panelEvidence.restored=await diagnostics(running,'zero-noise');
     await shot(page,'X01_'+(offline?'offline':'online')+'_restored');
     if(!offline){
       const noise=page.getByTestId('param-slider-readingNoiseMm');
       await noise.waitFor({state:'visible',timeout:5000});await noise.fill('0.5');
       await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null')?.noise===.5,null,{timeout:5000});
-      const noisy=await sync('under-compensated');
+      const noisy=await sync('under-compensated');await scopeEmpty();
       panelEvidence.noisy=await diagnostics(noisy,'noisy');
       await shot(page,'X01_online_noisy');
       await noise.fill('0');
       await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null')?.noise===0,null,{timeout:5000});
       panelEvidence.noiseReset=await diagnostics(await sync('under-compensated'),'zero-noise');
     }
-    return {initial,restored,running,sampleCount,panelEvidence};
+    return {initial,restored,running,sampleCount,panelEvidence,scopeEvidence};
   };
   const magnetic=async page=>{
     await openModel(page,'em-3d-magnetic-fields');
