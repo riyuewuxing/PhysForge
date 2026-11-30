@@ -117,7 +117,7 @@ export function ControlledIntentPanel({prompt,busy,online,initialEvidenceText,be
         }
         setResult(fresh);
       });
-    }catch(err){setError(err instanceof Error?err.message:'条件不完整。');}
+    }catch(err){setConfirmed(false);setError(err instanceof Error?err.message:'条件不完整。');}
   };
   const saveEvidence=async()=>{
     if(!confirmed||!result||result.status!=='verified'||!result.compiled||!result.scene||saveLock.current||busy||savedNotice)return;

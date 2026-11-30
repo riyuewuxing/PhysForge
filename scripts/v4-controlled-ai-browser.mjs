@@ -265,6 +265,8 @@ try{
   assert.equal(await page.getByTestId('intent-value-gravityG').inputValue(),'');assert(await verify.isDisabled());
   await confirm.check();await verify.click();
   await page.getByTestId('intent-error').filter({hasText:'缺少必要条件'}).waitFor();
+  assert.equal(await confirm.isChecked(),false);assert(await verify.isDisabled());
+  assert((await page.getByTestId('intent-unresolved').innerText()).includes('须核对和解决'));
   assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);assert.equal(calls.length,4);
   await page.getByTestId('intent-unresolved').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/l3-local-missing-review.png'});
   await page.setViewportSize({width:390,height:844});
