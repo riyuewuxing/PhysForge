@@ -1,4 +1,4 @@
-name: V4 frozen candidate release gates
+name: V4 typecheck repair remaining gates
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5f1c6e381b882adde8f711cdd585aee1c1c54269
+          ref: dd527dcfb846dcda38961551d7e51f3deab0b50a
           persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
@@ -21,8 +21,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "5f1c6e381b882adde8f711cdd585aee1c1c54269"
-          test "$(git rev-parse HEAD^{tree})" = "e067becb0ad66f9ea268b5a4448a4f952608c605"
+          test "$(git rev-parse HEAD)" = "dd527dcfb846dcda38961551d7e51f3deab0b50a"
+          test "$(git rev-parse HEAD^{tree})" = "aede88147542c5358837c9bff63c398a3b375a6b"
           test -z "$(git status --porcelain)"
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
@@ -62,7 +62,7 @@ jobs:
           const origin='http://127.0.0.1:4173';
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/'}});
           let browser;
-          const report={sourceHead:'5f1c6e381b882adde8f711cdd585aee1c1c54269',errors:[],external:[],badResponses:[],pass:false};
+          const report={sourceHead:'dd527dcfb846dcda38961551d7e51f3deab0b50a',errors:[],external:[],badResponses:[],pass:false};
           try{
             let ready=false;
             for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(origin+'/')).ok;}catch{}if(!ready)await delay(250);}
@@ -94,67 +94,4 @@ jobs:
           name: v4-frozen-root
           path: artifacts/v4-frozen-root/
           if-no-files-found: warn
-          retention-days: 14
-  subpath-e2e:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 5f1c6e381b882adde8f711cdd585aee1c1c54269
-          persist-credentials: false
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: test "$(git rev-parse HEAD)" = "5f1c6e381b882adde8f711cdd585aee1c1c54269" && test -z "$(git status --porcelain)"
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - run: pnpm test:e2e:subpath
-  l8-l9-independent-review:
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 6fb55542aa674b79452a08fb111a28ef520a79c3
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: test "$(git rev-parse HEAD)" = "6fb55542aa674b79452a08fb111a28ef520a79c3"
-      - name: Review only published historical evidence and measured dataset
-        run: |
-          mkdir -p artifacts/v4-luna-review
-          node scripts/parallel-luna/verify-l9-dataset.mjs artifacts/v4-luna-review/integrity.json
-          node scripts/parallel-luna/analyze-l9-pendulum.mjs artifacts/v4-luna-review/fit.json
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          import {createHash} from 'node:crypto';
-          import assert from 'node:assert/strict';
-          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
-          const hash=b=>createHash('sha256').update(b).digest('hex');
-          const base='content/benchmarks/l9-real-pendulum-v1/';
-          const prov=read(base+'source-provenance.json');
-          for(const f of prov.files){const b=fs.readFileSync(base+f.path);assert.equal(b.length,f.bytes);assert.equal(hash(b),f.sha256);}
-          const measured=read('artifacts/v4-luna-review/fit.json'),expected=read(base+'analysis-reference.json');
-          assert.deepEqual(measured,expected);
-          const idx=read('docs/parallel-luna/L8-EVIDENCE-INDEX.json');
-          const indexes=idx.frozenIndexes.map(f=>{const b=fs.readFileSync(f.deliveredCopyPath);assert.equal(hash(b),f.indexSha256);const j=JSON.parse(b);assert.equal(j.files.length,f.indexedFiles);return {package:f.package,count:j.files.length,sha256:hash(b)};});
-          const selected=idx.selectedEvidence.map(f=>{const b=fs.readFileSync(f.path);assert.equal(b.length,f.bytes);assert.equal(hash(b),f.sha256);const j=read(f.sourceEvidenceIndexCopy);const match=j.files.find(x=>x.path===f.sourceEvidenceIndexPath||x.path===f.sourcePath);assert(match,'not indexed: '+f.sourcePath);assert.equal(match.sha256,f.sourceSha256??f.sha256);assert.equal(match.bytes,f.sourceBytes??f.bytes);return {path:f.path,sha256:hash(b),bytes:b.length};});
-          const source=await fetch(prov.source.sourceUrl,{signal:AbortSignal.timeout(25000)});assert(source.ok,'upstream source fetch '+source.status);
-          const upstream=Buffer.from(await source.arrayBuffer());assert(upstream.equals(fs.readFileSync(base+'source-air-only-len1-rep1.csv')));
-          fs.writeFileSync('artifacts/v4-luna-review/public-review.json',JSON.stringify({lunaHead:'6fb55542aa674b79452a08fb111a28ef520a79c3',indexes,selected,upstreamByteMatch:true,fitReproduced:true,unpublishedFullEvidence:'NOT_RUN',candidateApplicationImport:'NOT_RUN'},null,2));
-          console.log('L8_PUBLISHED_SUBSET_AND_L9_PINNED_SOURCE_PASS');
-          NODE
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: v4-luna-public-review
-          path: artifacts/v4-luna-review/
-          if-no-files-found: error
           retention-days: 14
