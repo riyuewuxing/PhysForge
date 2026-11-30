@@ -5,7 +5,7 @@ Branch: `local/luna-v4-parallel-20261130`
 L5 T0: `2026-11-30T16:48:25.0253079+08:00`  
 L5 T1 (evidence review complete): `2026-11-30T17:08:16.4628295+08:00`  
 Candidate reviewed: L1 frozen code SHA `60c2980db2a98119cb060679e01f605cdb7f604b`  
-L5 freeze SHA: the commit that records this handoff; see Git metadata.
+L5 substantive review freeze SHA: `502ea58e87e9bca863eb4db84382c42a04a2cff5`.
 
 ## Scope and decision
 
@@ -42,4 +42,4 @@ This is an inventory-provenance defect, not a missing screenshot or a failed E02
 - Reviewed `git diff 60c2980..HEAD -- simulations`: changes after the L1 freeze are confined to Luna reference tests; the six model implementation files have not changed.
 - No new credential or personal data was added; this document contains only repository-relative paths, public commit IDs, local evidence hashes, and review observations.
 
-T2 (handoff completion) and the frozen commit SHA are recorded in Git metadata. No C-line-owned files were edited.
+T2 (handoff completion and remote verification): `2026-11-30T17:10:19.7044739+08:00`. `git ls-remote` confirmed the independent Luna branch at `502ea58e87e9bca863eb4db84382c42a04a2cff5`. This time records completion before the terminal time-record follow-up commit. No C-line-owned files were edited.
