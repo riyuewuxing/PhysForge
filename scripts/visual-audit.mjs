@@ -4834,6 +4834,25 @@ async function auditV4VisualClosure(browser,origin,phase){
       await page.waitForFunction(({id,scenario})=>JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.mechanicsErrorRendered||'null')?.scenario===scenario,{id:offline?'sf-canvas':'simulation-canvas',scenario},{timeout:10000});
       return JSON.parse(await canvas.getAttribute('data-mechanics-error-rendered'));
     };
+    const diagnostics=async(state,mode)=>{
+      const section=page.getByTestId('x01-diagnostics');
+      if(!await section.isVisible())await page.locator('details').filter({has:section}).locator('summary').click({timeout:5000});
+      await section.waitFor({state:'visible',timeout:5000});
+      const expected=Math.abs(state.aTrue-state.aDiff);
+      await page.waitForFunction(({mode,expected})=>{
+        const root=document.querySelector('[data-testid="x01-diagnostics"]');
+        const el=root?.querySelector('[data-testid="x01-diff-error"]');
+        const raw=el?.getAttribute('data-value');
+        return root?.dataset.mode===mode&&raw!==null&&raw!==undefined&&Math.abs(Number(raw)-expected)<1e-10;
+      },{mode,expected},{timeout:5000});
+      const tapeLayer=page.getByTestId('x01-layer-tape'),fitLayer=page.getByTestId('x01-layer-afCurve'),zero=page.getByTestId('x01-zero-noise-check');
+      if(!await tapeLayer.isVisible())throw Error('X01 tape layer unavailable');
+      if(mode==='synthetic-tape'?await fitLayer.count()!==0:!await fitLayer.isVisible())throw Error('X01 incorrect a-F layer availability');
+      if(mode==='noisy'?await zero.count()!==0:await zero.getAttribute('data-passed')!=='true')throw Error('X01 incorrect zero-noise status');
+      const panelText=await page.getByTestId('right-control-panel').innerText();
+      if(/能量转化实时柱状图|当前波动模型/.test(panelText))throw Error('X01 unrelated energy/wave diagnostic');
+      return {mode,error:Number(await page.getByTestId('x01-diff-error').getAttribute('data-value')),fitLayer:await fitLayer.count(),tapeChecked:await tapeLayer.isChecked(),zeroNoiseCheck:await zero.count()};
+    };
     const staticCheck=async()=>{
       const state=await sync('synthetic-tape');
       if(state.t!==0||!state.syntheticTapeOnly||!Number.isFinite(state.aTrue)||Math.abs(state.aTrue-state.aDiff)>1e-9||state.rawDots.length!==7||!await play.isDisabled()||!await step.isDisabled())throw Error('X01 invalid synthetic tape '+JSON.stringify(state));
@@ -4857,7 +4876,8 @@ async function auditV4VisualClosure(browser,origin,phase){
     await sync('under-compensated');
     await play.click();await waitDynamic();
     await selectScenario('synthetic-tape');
-    const initial=await staticCheck();
+    const initial=await staticCheck(),panelEvidence={};
+    if(!offline)panelEvidence.static=await diagnostics(initial,'synthetic-tape');
     await shot(page,'X01_'+(offline?'offline':'online')+'_static');
     if(!offline){
       const history=async action=>{
@@ -4865,16 +4885,30 @@ async function auditV4VisualClosure(browser,origin,phase){
         await page.getByTestId(action).click({timeout:5000});
         await page.getByTestId('btn-tools-menu').click();
       };
-      await history('btn-undo');await sync('under-compensated');
+      await history('btn-undo');const undoState=await sync('under-compensated');
       await page.getByTestId('floating-scope-dock').waitFor({state:'visible'});
-      await history('btn-redo');await staticCheck();
+      panelEvidence.undo=await diagnostics(undoState,'zero-noise');
+      await history('btn-redo');panelEvidence.redo=await diagnostics(await staticCheck(),'synthetic-tape');
     }
     await selectScenario('under-compensated');
     const restored=await sync('under-compensated');
     if(await play.isDisabled()||await step.isDisabled())throw Error('X01 dynamic controls not restored');
     await play.click();await waitDynamic();await play.click();
+    const running=await sync('under-compensated'),sampleCount=Number(await scope.getAttribute('data-sample-count'));
+    if(!offline)panelEvidence.restored=await diagnostics(running,'zero-noise');
     await shot(page,'X01_'+(offline?'offline':'online')+'_restored');
-    return {initial,restored,running:await sync('under-compensated'),sampleCount:Number(await scope.getAttribute('data-sample-count'))};
+    if(!offline){
+      const noise=page.getByTestId('param-slider-readingNoiseMm');
+      await noise.waitFor({state:'visible',timeout:5000});await noise.fill('0.5');
+      await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null')?.noise===.5,null,{timeout:5000});
+      const noisy=await sync('under-compensated');
+      panelEvidence.noisy=await diagnostics(noisy,'noisy');
+      await shot(page,'X01_online_noisy');
+      await noise.fill('0');
+      await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null')?.noise===0,null,{timeout:5000});
+      panelEvidence.noiseReset=await diagnostics(await sync('under-compensated'),'zero-noise');
+    }
+    return {initial,restored,running,sampleCount,panelEvidence};
   };
   const magnetic=async page=>{
     await openModel(page,'em-3d-magnetic-fields');

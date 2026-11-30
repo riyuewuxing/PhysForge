@@ -38,6 +38,11 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   onToggleLayer
 }) => {
   const [showLiveSubstituted, setShowLiveSubstituted] = useState(false);
+  const x01 = plugin.meta.id==='exp-mechanics-error-lab';
+  const x01Synthetic = x01&&params.scenario==='synthetic-tape';
+  const x01ZeroNoise = x01Synthetic||Number(params.readingNoiseMm)===0;
+  const visibleLayers = x01Synthetic?plugin.layers.filter(layer=>layer.id==='tape'):plugin.layers;
+  const x01DiffError = telemetry.observables.diffErrorMps2;
 
   const { coreFields, extraFields } = useMemo(() => {
     const circuit=plugin.meta.id==='builder-circuit-mna'||plugin.meta.id==='circuit-dc-capacitor-mna';
@@ -430,16 +435,21 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           </div>
         ) : null}
 
-        {(extraFields.length > 0 || telemetry.invariants.length > 0 || plugin.layers.length > 0) && (
+        {(extraFields.length > 0 || telemetry.invariants.length > 0 || visibleLayers.length > 0) && (
           <details className="rounded-xl border border-white/10 bg-slate-950/35 px-2.5">
             <summary className="cursor-pointer list-none py-2 text-[11px] font-medium text-slate-400 hover:text-slate-200">更多参数与图层 <span className="float-right">⌄</span></summary>
             <div className="space-y-2.5 pb-3">
               {extraFields.map(renderField)}
-              {['mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-transformer-grid','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd'].includes(plugin.meta.id)?<div className="space-y-1 text-xs">{telemetry.invariants.map(i=><div key={i.name} className={i.passed?'text-emerald-400':'text-rose-400'}>{i.name}：{i.measuredError.toExponential(2)} {i.unit??''}</div>)}</div>:<EnergyBarChart observables={telemetry.observables} invariants={telemetry.invariants} />}
+              {x01?<section data-testid="x01-diagnostics" data-mode={x01Synthetic?'synthetic-tape':x01ZeroNoise?'zero-noise':'noisy'} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}>
+                <div className="font-semibold">纸带逐差误差</div>
+                <div className="flex flex-wrap justify-between gap-x-2 gap-y-0.5"><span>绝对误差 |a逐差 − a真|</span><span data-testid="x01-diff-error" data-value={Number.isFinite(x01DiffError)?x01DiffError:undefined} className="tabular-nums" style={{color:'var(--pf-text)'}}>{Number.isFinite(x01DiffError)?x01DiffError!.toExponential(3)+' m/s²':'—'}</span></div>
+                {x01ZeroNoise?telemetry.invariants.map(i=><div key={i.name} data-testid="x01-zero-noise-check" data-passed={i.passed} className={i.passed?'text-emerald-400':'text-rose-400'}>零噪声一致性：{i.passed?'通过':'未通过'}（容差 {i.tolerance.toExponential(0)} m/s²）</div>):<div>非零读数噪声：逐差值可以偏离理论值，不以零噪声容差判定。</div>}
+                <div>{x01Synthetic?'独立合成运动学纸带 · 非实测；无受力或 a-F 拟合。':'仿真测点与理论值比较；CSV 教学样例并非已核实实测。'}</div>
+              </section>:['mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-transformer-grid','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd'].includes(plugin.meta.id)?<div className="space-y-1 text-xs">{telemetry.invariants.map(i=><div key={i.name} className={i.passed?'text-emerald-400':'text-rose-400'}>{i.name}：{i.measuredError.toExponential(2)} {i.unit??''}</div>)}</div>:<EnergyBarChart observables={telemetry.observables} invariants={telemetry.invariants} />}
               <div className="space-y-1 pt-1">
-                {plugin.layers.map((layer) => (
+                {visibleLayers.map((layer) => (
                   <label key={layer.id} className="flex cursor-pointer items-center gap-2 rounded px-1 py-1 text-[11px] text-slate-300 hover:bg-white/5">
-                    <input type="checkbox" data-testid={plugin.meta.id==='mech-dynamic-equilibrium'?'equilibrium-layer-'+layer.id:undefined} checked={activeLayers.includes(layer.id)} onChange={() => onToggleLayer(layer.id)} className="h-3.5 w-3.5 accent-sky-400" />
+                    <input type="checkbox" data-testid={x01?'x01-layer-'+layer.id:plugin.meta.id==='mech-dynamic-equilibrium'?'equilibrium-layer-'+layer.id:undefined} checked={activeLayers.includes(layer.id)} onChange={() => onToggleLayer(layer.id)} className="h-3.5 w-3.5 accent-sky-400" />
                     <span>{layer.label}</span>
                   </label>
                 ))}
