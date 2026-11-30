@@ -1,5 +1,5 @@
-import { runParameterSweep, type ParameterSweepSpec } from '@physforge/analysis-lab';
-import { getSimulationById } from '@physforge/simulations/registry';
+import { runParameterSweep, type ParameterSweepSpec } from '@physforge/analysis-lab/sweep';
+import { loadSimulationById } from '@physforge/simulations/catalog';
 import type { ParamRecord } from '@physforge/sim-sdk';
 
 export interface SweepWorkerRequest {
@@ -15,10 +15,10 @@ export interface SweepWorkerResponse {
   readonly error?: string;
 }
 
-self.onmessage = (ev: MessageEvent<SweepWorkerRequest>) => {
+self.onmessage = async (ev: MessageEvent<SweepWorkerRequest>) => {
   const { requestId, modelId, spec } = ev.data;
   try {
-    const plugin = getSimulationById(modelId);
+    const plugin = await loadSimulationById(modelId);
     if (!plugin) {
       throw new Error(`Simulation plugin "${modelId}" not found in worker.`);
     }

@@ -7,11 +7,27 @@ export type CsvDialect =
   | 'phyphox-tab'
   | 'tracker-multirow';
 
+export const CSV_LIMITS = { characters: 1_000_000, rows: 10000, columns: 64 } as const;
+
+export interface CsvColumn {
+  readonly header: string;
+  readonly unit: string | null;
+}
+export interface CsvIssue {
+  /** Logical CSV record index after empty records and comment records are removed. */
+  readonly record: number;
+  readonly column: string;
+  readonly reason: 'missing' | 'invalid';
+}
 export interface ParsedPhysicsCsv {
   readonly headers: readonly string[];
+  readonly columns: readonly CsvColumn[];
   readonly rows: readonly Record<string, number>[];
+  readonly rowRecords: readonly number[];
   readonly rawRowCount: number;
   readonly detectedDialect: CsvDialect;
+  readonly issues: readonly CsvIssue[];
+  readonly headerRecord: number;
 }
 
 export interface CurveFitResult {
@@ -24,111 +40,67 @@ export interface CurveFitResult {
   readonly evaluate: (x: number) => number;
 }
 
-function parseLocaleFloat(raw: string, commaDecimals: boolean): number {
+function parseLocaleFloat(raw: string, allowCommaDecimals: boolean): number {
   const trimmed = raw.trim();
-  if (!trimmed) return Number.NaN;
-  const normalized = commaDecimals ? trimmed.replace(/,/g, '.') : trimmed;
+  const normalized = allowCommaDecimals ? trimmed.replace(',', '.') : trimmed;
+  // Number('0x10') and Number(' ') are not measurements. Reject non-decimal tokens.
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized)) return Number.NaN;
   const val = Number(normalized);
   return Number.isFinite(val) ? val : Number.NaN;
 }
 
-function isNumericCell(raw: string, commaDecimals: boolean): boolean {
-  const n = parseLocaleFloat(raw, commaDecimals);
-  return Number.isFinite(n);
+/** Preserve actual header units without guessing, converting or inferring SI. */
+function columnUnit(header: string): string | null {
+  const match = header.match(/(?:\(([^()]+)\)|\[([^\[\]]+)\])\s*$/);
+  return (match?.[1] ?? match?.[2])?.trim() || null;
 }
 
-/**
- * 兼容标准 CSV、Phyphox (分号 `;` / 制表符 `\t` + 欧式逗号小数) 与 Tracker 多表头 CSV 的通用解析器
- */
 export function parsePhysicsCsv(text: string): ParsedPhysicsCsv {
-  const cleanedLines = text
-    .replace(/\r\n/g, '\n')
-    .replace(/\r/g, '\n')
-    .split('\n')
-    .filter((line) => line.trim().length > 0 && !line.trim().startsWith('#'));
-
-  if (cleanedLines.length < 2) {
-    throw new Error('CSV input must contain at least a header row and one data row.');
-  }
-
-  // Detect delimiter from first 5 non-empty lines
-  const sampleBlock = cleanedLines.slice(0, Math.min(5, cleanedLines.length)).join('\n');
-  const semicolonCount = (sampleBlock.match(/;/g) ?? []).length;
-  const tabCount = (sampleBlock.match(/\t/g) ?? []).length;
-  const commaCount = (sampleBlock.match(/,/g) ?? []).length;
-
-  let delimiter = ',';
-  if (tabCount >= semicolonCount && tabCount > 0 && tabCount >= cleanedLines.slice(0, 5).length) {
-    delimiter = '\t';
-  } else if (semicolonCount > 0 && semicolonCount >= cleanedLines.slice(0, 5).length) {
-    delimiter = ';';
-  } else if (commaCount === 0 && semicolonCount > 0) {
-    delimiter = ';';
-  }
-
-  // Check if decimal comma is used when delimiter is ';' or '\t'
-  const commaDecimals =
-    delimiter !== ',' && /^-?\d+,\d+/.test(cleanedLines[cleanedLines.length - 1]!.trim());
-
-  const parsed = Papa.parse<string[]>(cleanedLines.join('\n'), {
-    delimiter,
-    skipEmptyLines: true
+  if (typeof text !== 'string' || text.length > CSV_LIMITS.characters) throw new Error('CSV exceeds input size limit.');
+  const parsed = Papa.parse<string[]>(text.replace(/^\uFEFF/, ''), {
+    delimitersToGuess: [',', ';', '\t'], comments: '#', skipEmptyLines: 'greedy'
   });
-
-  const grid = parsed.data
-    .map((row) => row.map((cell) => cell.trim()))
-    .filter((row) => row.some((c) => c.length > 0));
-
-  // Locate first row whose cells are predominantly numeric (handles Tracker multi-row title headers)
-  let firstDataRowIdx = -1;
-  for (let r = 0; r < grid.length; r++) {
-    const row = grid[r]!;
-    const nonEmpty = row.filter((c) => c.length > 0);
-    if (nonEmpty.length >= 2 && nonEmpty.every((c) => isNumericCell(c, commaDecimals))) {
-      firstDataRowIdx = r;
-      break;
-    }
-  }
-
-  if (firstDataRowIdx <= 0) {
-    throw new Error('Unable to locate numeric data rows preceded by column headers in CSV.');
-  }
-
-  const headerRow = grid[firstDataRowIdx - 1]!;
-  const detectedDialect: CsvDialect =
-    firstDataRowIdx >= 2
-      ? 'tracker-multirow'
-      : delimiter === ';'
-        ? 'phyphox-semicolon'
-        : delimiter === '\t'
-          ? 'phyphox-tab'
-          : 'standard-csv';
-
-  const headers = headerRow.map((h, idx) => (h.length > 0 ? h : `col_${idx}`));
+  if (parsed.errors.length) throw new Error('Malformed CSV: ' + parsed.errors[0]!.message);
+  const delimiter = parsed.meta.delimiter;
+  const commaDecimals = delimiter === ';' || delimiter === '\t';
+  const grid = parsed.data.map(row => row.map(cell => cell.trim()));
+  if (grid.length < 2) throw new Error('CSV requires a header and at least one data row.');
+  if (grid.length > CSV_LIMITS.rows + 8 || grid.some(row => row.length > CSV_LIMITS.columns))
+    throw new Error('CSV exceeds row or column limit.');
+  // Tracker commonly places a single track-name record before the actual header.
+  // Keep the header position explicit; never move it past a malformed data row.
+  let headerIndex = 0;
+  while (headerIndex < grid.length - 1 && grid[headerIndex]!.filter(Boolean).length < 2) headerIndex++;
+  const headerRow = grid[headerIndex]!;
+  if (headerRow.length < 2 || headerRow.some(cell => Number.isFinite(parseLocaleFloat(cell, commaDecimals))))
+    throw new Error('CSV must declare column headers before numeric data.');
+  const headers = headerRow.map((h, idx) => h || 'col_' + idx);
+  if (new Set(headers).size !== headers.length || headers.some(h => ['__proto__', 'prototype', 'constructor'].includes(h)))
+    throw new Error('Duplicate or unsafe CSV column header.');
+  const detectedDialect: CsvDialect = headerIndex > 0 ? 'tracker-multirow'
+    : delimiter === ';' ? 'phyphox-semicolon' : delimiter === '\t' ? 'phyphox-tab' : 'standard-csv';
   const rows: Record<string, number>[] = [];
-
-  for (let r = firstDataRowIdx; r < grid.length; r++) {
+  const rowRecords: number[] = [];
+  const issues: CsvIssue[] = [];
+  const rawRowCount = grid.length - headerIndex - 1;
+  if (rawRowCount > CSV_LIMITS.rows) throw new Error('CSV exceeds row limit.');
+  for (let r = headerIndex + 1; r < grid.length; r++) {
     const cells = grid[r]!;
-    const record: Record<string, number> = {};
-    let hasValid = false;
+    if (cells.length > headers.length) throw new Error('CSV record ' + (r+1) + ' has extra columns.');
+    const entries: [string, number][] = [];
     for (let c = 0; c < headers.length; c++) {
-      const val = parseLocaleFloat(cells[c] ?? '', commaDecimals);
-      if (Number.isFinite(val)) {
-        record[headers[c]!] = val;
-        hasValid = true;
-      }
+      const raw = cells[c] ?? '';
+      const val = parseLocaleFloat(raw, commaDecimals);
+      if (Number.isFinite(val)) entries.push([headers[c]!, val]);
+      else issues.push({record: r + 1, column: headers[c]!, reason: raw ? 'invalid' : 'missing'});
     }
-    if (hasValid) {
-      rows.push(record);
-    }
+    // Preserve even entirely invalid rows so exclusions are auditable.
+    rows.push(Object.fromEntries(entries));
+    rowRecords.push(r + 1);
   }
-
-  return {
-    headers,
-    rows,
-    rawRowCount: grid.length - firstDataRowIdx,
-    detectedDialect
-  };
+  if (!rows.some(row => Object.keys(row).length > 0)) throw new Error('CSV contains no finite numeric data.');
+  return {headers, columns: headers.map(header => ({header, unit: columnUnit(header)})), rows, rowRecords,
+    rawRowCount, detectedDialect, issues, headerRecord: headerIndex + 1};
 }
 
 function solveLinearSystem(A: number[][], b: number[]): number[] {

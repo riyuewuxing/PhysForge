@@ -1,21 +1,20 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, FileSpreadsheet, Play, SlidersHorizontal, X } from 'lucide-react';
 import {
   PhaseXYPlotter,
   computeFftSpectrum,
-  fitDampedHarmonic,
-  fitExponential,
-  fitLinear,
-  fitPolynomial,
+  buildCsvExperiment,
+  csvSourceLabel,
+  SYNTHETIC_DAMPED_CSV,
+  CSV_LIMITS,
+  requireUniformSampleInterval,
   parsePhysicsCsv,
-  runParameterSweep,
-  type CurveFitResult,
-  type ParameterSweepResult,
+  type CsvSource,
   type PhaseXYPoint
 } from '@physforge/analysis-lab';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
-import type { SweepWorkerRequest, SweepWorkerResponse } from '../workers/sweep.worker.js';
+import { SweepTaskController, type SweepTaskState } from '../workers/sweepTask.js';
 
 export interface RecordedTelemetryFrame {
   readonly t: number;
@@ -34,14 +33,12 @@ interface AnalysisLabDrawerProps {
 type LabTab = 'phase' | 'csv' | 'fft' | 'sweep';
 type FitKind = 'linear' | 'polynomial' | 'exponential' | 'damped-harmonic';
 
-const SAMPLE_PHYPHOX_DAMPED = [
-  'Time (s);Velocity x (m/s)',
-  ...Array.from({ length: 80 }, (_, idx) => {
-    const t = idx * 0.05;
-    const v = 2.4 * Math.exp(-0.18 * t) * Math.cos(3.8 * t + 0.25);
-    return `${t.toFixed(3).replace('.', ',')};${v.toFixed(4).replace('.', ',')}`;
-  })
-].join('\n');
+function downloadExperiment(record: unknown, filename: string) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(record,null,2)], {type:'application/json'}));
+  const a = document.createElement('a');
+  a.href=url; a.download=filename; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 
 export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   plugin,
@@ -58,7 +55,33 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   const [showLoopArea, setShowLoopArea] = useState(false);
 
   // CSV & Curve Fitting state
-  const [csvText, setCsvText] = useState(SAMPLE_PHYPHOX_DAMPED);
+  const [csvInput, setCsvInput] = useState<{text:string;source:CsvSource}>({
+    text:SYNTHETIC_DAMPED_CSV, source:{kind:'synthetic',generator:'damped-oscillator-v1'}
+  });
+  const csvText = csvInput.text;
+  const [csvImportError,setCsvImportError]=useState<string|null>(null);
+  const csvReadSequence=useRef(0);
+  useEffect(()=>()=>{csvReadSequence.current++;},[]);
+  const editCsv=(text:string)=>{
+    csvReadSequence.current++;
+    setCsvImportError(null);
+    setCsvInput(previous=>({text,source:{kind:'manual',editedFrom:previous.source.kind==='manual'?previous.source.editedFrom:previous.source.kind}}));
+  };
+  const loadDemo=()=>{
+    csvReadSequence.current++;
+    setCsvImportError(null);
+    setCsvInput({text:SYNTHETIC_DAMPED_CSV,source:{kind:'synthetic',generator:'damped-oscillator-v1'}});
+  };
+  const importCsv=async(file:File)=>{
+    const request=++csvReadSequence.current;
+    setCsvImportError(null);
+    try{
+      if(file.size>CSV_LIMITS.characters*4)throw new Error('文件超过大小限制。');
+      const text=await file.text();
+      if(text.length>CSV_LIMITS.characters)throw new Error('文件超过字符数限制。');
+      if(request===csvReadSequence.current)setCsvInput({text,source:{kind:'imported',filename:file.name}});
+    }catch(error){if(request===csvReadSequence.current)setCsvImportError(error instanceof Error?error.message:String(error));}
+  };
   const [csvXCol, setCsvXCol] = useState<string>('');
   const [csvYCol, setCsvYCol] = useState<string>('');
   const [fitKind, setFitKind] = useState<FitKind>('damped-harmonic');
@@ -75,10 +98,18 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   const [sweepParamKey, setSweepParamKey] = useState<string>(numericParams[0]?.key ?? '');
   const [sweepSteps, setSweepSteps] = useState<number>(8);
   const [sweepSimSteps, setSweepSimSteps] = useState<number>(180);
-  const [sweepResult, setSweepResult] = useState<ParameterSweepResult | null>(null);
-  const [sweepBusy, setSweepBusy] = useState(false);
-  const [sweepError, setSweepError] = useState<string | null>(null);
-  const sweepReqIdRef = useRef(0);
+  const [sweepState, setSweepState] = useState<SweepTaskState>({status:'idle'});
+  const sweepTask = useMemo(()=>new SweepTaskController(
+    ()=>new Worker(new URL('../workers/sweep.worker.ts',import.meta.url),{type:'module'}),setSweepState),[]);
+  useEffect(()=>()=>sweepTask.dispose(),[sweepTask]);
+  // An open drawer must not publish a previous model's result into a new context.
+  const sweepContext=JSON.stringify([plugin.meta.id,params]);
+  useEffect(()=>{sweepTask.reset();},[sweepTask,sweepContext]);
+  const sweepBusy=sweepState.status==='running';
+  const sweepResult=sweepState.status==='success'?sweepState.result:null;
+  const sweepError=sweepState.status==='error'?sweepState.error:null;
+  const sweepField=numericParams.find(f=>f.key===sweepParamKey);
+  const validSweep=Boolean(sweepField&&sweepField.max>sweepField.min&&Number.isInteger(sweepSteps)&&sweepSteps>=3&&sweepSteps<=25&&Number.isInteger(sweepSimSteps)&&sweepSimSteps>=30&&sweepSimSteps<=1200);
 
   const phasePoints: PhaseXYPoint[] = useMemo(
     () =>
@@ -111,91 +142,30 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
         ? (parsedCsv.data.headers[1] ?? parsedCsv.data.headers[0] ?? '')
         : '';
 
-  const csvFit: { ok: true; result: CurveFitResult; xs: number[]; ys: number[] } | { ok: false; error: string } =
-    useMemo(() => {
-      if (!parsedCsv.ok) return { ok: false, error: parsedCsv.error };
-      if (!effectiveCsvX || !effectiveCsvY) return { ok: false, error: '请选择有效 X/Y 列' };
-      const xs: number[] = [];
-      const ys: number[] = [];
-      for (const row of parsedCsv.data.rows) {
-        const xv = row[effectiveCsvX];
-        const yv = row[effectiveCsvY];
-        if (typeof xv === 'number' && typeof yv === 'number') {
-          xs.push(xv);
-          ys.push(yv);
-        }
-      }
-      try {
-        let res: CurveFitResult;
-        if (fitKind === 'linear') res = fitLinear(xs, ys);
-        else if (fitKind === 'polynomial') res = fitPolynomial(xs, ys, 2);
-        else if (fitKind === 'exponential') res = fitExponential(xs, ys);
-        else res = fitDampedHarmonic(xs, ys);
-        return { ok: true, result: res, xs, ys };
-      } catch (err) {
-        return { ok: false, error: err instanceof Error ? err.message : String(err) };
-      }
-    }, [parsedCsv, effectiveCsvX, effectiveCsvY, fitKind]);
+  const csvFit = useMemo(()=>{
+    if(!parsedCsv.ok)return {ok:false as const,error:parsedCsv.error};
+    try{
+      const fit=buildCsvExperiment(csvText,csvInput.source,{x:effectiveCsvX,y:effectiveCsvY},fitKind,parsedCsv.data);
+      return {ok:true as const,...fit};
+    }catch(error){return {ok:false as const,error:error instanceof Error?error.message:String(error)};}
+  },[parsedCsv,csvText,csvInput.source,effectiveCsvX,effectiveCsvY,fitKind]);
 
-  const fftSpectrum = useMemo(() => {
-    if (frames.length < 8 || !fftChannel) return null;
-    const samples = frames.map((f) => f.observables[fftChannel]);
-    if(!samples.every((v):v is number=>typeof v==='number'&&Number.isFinite(v)))return null;
-    const dt =
-      frames.length > 1
-        ? Math.max(1e-4, (frames[frames.length - 1]!.t - frames[0]!.t) / (frames.length - 1))
-        : 1 / 60;
-    return computeFftSpectrum(samples, dt, { window: fftWindow, removeDc: true, topPeaks: 3 });
-  }, [frames, fftChannel, fftWindow]);
+  const fft = useMemo(()=>{
+    if(frames.length<8||!fftChannel)return {ok:false as const,error:'请先运行仿真，累计至少 8 帧有效采样。'};
+    const samples=frames.map(f=>f.observables[fftChannel]);
+    if(!samples.every((v):v is number=>typeof v==='number'&&Number.isFinite(v)))return {ok:false as const,error:'所选通道存在缺值，不以零补齐。'};
+    try {
+      const dt=requireUniformSampleInterval(frames.map(f=>f.t));
+      return {ok:true as const,spectrum:computeFftSpectrum(samples,dt,{window:fftWindow,removeDc:true,topPeaks:3}),dt};
+    }catch(error){return {ok:false as const,error:error instanceof Error?error.message:String(error)};}
+  },[frames,fftChannel,fftWindow]);
+  const fftSpectrum=fft.ok?fft.spectrum:null;
 
-  const handleRunSweep = () => {
-    const field = numericParams.find((f) => f.key === sweepParamKey);
-    if (!field || field.kind !== 'number') return;
-
-    const count = Math.max(3, Math.min(25, sweepSteps));
-    const values = Array.from(
-      { length: count },
-      (_, i) => field.min + ((field.max - field.min) * i) / (count - 1)
-    );
-    const spec = {
-      paramKey: field.key,
-      values,
-      baseParams: params,
-      steps: sweepSimSteps,
-      dt: 1 / 120
-    };
-
-    setSweepBusy(true);
-    setSweepError(null);
-    const requestId = ++sweepReqIdRef.current;
-
-    if (typeof Worker !== 'undefined') {
-      const worker = new Worker(new URL('../workers/sweep.worker.ts', import.meta.url), {
-        type: 'module'
-      });
-      worker.onmessage = (ev: MessageEvent<SweepWorkerResponse>) => {
-        if (ev.data.requestId !== requestId) return;
-        setSweepBusy(false);
-        if (ev.data.ok && ev.data.result) {
-          setSweepResult(ev.data.result);
-        } else {
-          setSweepError(ev.data.error ?? 'Worker sweep failed');
-        }
-        worker.terminate();
-      };
-      worker.onerror = () => {
-        worker.terminate();
-        const fallback = runParameterSweep(plugin, spec);
-        setSweepResult(fallback);
-        setSweepBusy(false);
-      };
-      const req: SweepWorkerRequest = { requestId, modelId: plugin.meta.id, spec };
-      worker.postMessage(req);
-    } else {
-      const result = runParameterSweep(plugin, spec);
-      setSweepResult(result);
-      setSweepBusy(false);
-    }
+  const handleRunSweep=()=>{
+    if(!validSweep||!sweepField||sweepBusy)return;
+    const {min,max,key}=sweepField;
+    const values=Array.from({length:sweepSteps},(_,i)=>i===0?min:i===sweepSteps-1?max:min+(max-min)*i/(sweepSteps-1));
+    sweepTask.start(plugin.meta.id,{paramKey:key,values,baseParams:{...params},steps:sweepSimSteps,dt:1/120});
   };
 
   return (
@@ -333,27 +303,31 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                       type="file"
                       accept=".csv,.txt,.tsv"
                       className="hidden"
-                      onChange={async (e) => {
-                        const file = e.target.files?.[0];
-                        if (file) setCsvText(await file.text());
+                      data-testid="lab-csv-file"
+                      onChange={(e) => {
+                        const file=e.currentTarget.files?.[0];
+                        e.currentTarget.value='';
+                        if(file)void importCsv(file);
                       }}
                     />
                   </label>
                   <button
                     type="button"
-                    onClick={() => setCsvText(SAMPLE_PHYPHOX_DAMPED)}
+                    data-testid="btn-lab-synthetic-csv" onClick={loadDemo}
                     className="px-3 py-1 rounded-lg border text-xs cursor-pointer"
                     style={{ borderColor: 'var(--pf-border)' }}
                   >
-                    载入 Phyphox 阻尼振子样本
+                    载入合成阻尼振子样本
                   </button>
                 </div>
               </div>
 
+              <div data-testid="lab-csv-source" className="text-xs text-sky-300 break-all">{csvSourceLabel(csvInput.source)}</div>
+              {csvImportError&&<div role="alert" data-testid="lab-csv-import-error" className="text-xs text-rose-400">{csvImportError}</div>}
               <textarea
                 data-testid="csv-input-textarea"
                 value={csvText}
-                onChange={(e) => setCsvText(e.target.value)}
+                onChange={(e) => editCsv(e.target.value)}
                 rows={4}
                 className="w-full rounded-xl border p-2.5 font-mono text-xs"
                 style={{
@@ -367,7 +341,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   <label className="flex items-center gap-1">
                     <span>X 列:</span>
                     <select
-                      value={effectiveCsvX}
+                      data-testid="lab-csv-x" value={effectiveCsvX}
                       onChange={(e) => setCsvXCol(e.target.value)}
                       className="rounded border px-2 py-1"
                       style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
@@ -382,7 +356,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   <label className="flex items-center gap-1">
                     <span>Y 列:</span>
                     <select
-                      value={effectiveCsvY}
+                      data-testid="lab-csv-y" value={effectiveCsvY}
                       onChange={(e) => setCsvYCol(e.target.value)}
                       className="rounded border px-2 py-1"
                       style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
@@ -412,28 +386,35 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 </div>
               )}
 
+              {parsedCsv.ok&&<div data-testid="lab-csv-quality" className="text-xs text-slate-400">
+                原始数据记录 {parsedCsv.data.rawRowCount} · 无效或缺失单元格 {parsedCsv.data.issues.length} · 保留源单位，不自动换算
+              </div>}
               {csvFit.ok ? (
-                <div className="space-y-2">
+                <div className="space-y-2" data-testid="lab-csv-fit">
                   <div className="rounded-xl border p-2.5 text-xs font-mono space-y-1" style={{ borderColor: 'var(--pf-border)' }}>
                     <div>
                       R² = <span className="text-emerald-400 font-bold">{csvFit.result.rSquared.toFixed(6)}</span> · RMSE ={' '}
                       {csvFit.result.rmse.toExponential(3)}
                     </div>
                     <div className="text-sky-300">{csvFit.result.formulaLatex}</div>
+                    <div data-testid="lab-fit-units">X: {csvFit.record.selection.x.unit??'未知'} · Y / RMSE: {csvFit.record.selection.y.unit??'未知'}</div>
+                    <div data-testid="lab-fit-sample-count">拟合使用 {csvFit.record.fit.samples.length} 条 · 排除 {csvFit.record.excludedRecords.length} 条</div>
+                    <button type="button" data-testid="btn-lab-export-csv-fit" onClick={()=>downloadExperiment(csvFit.record,'physforge-csv-fit.json')}
+                      className="rounded-lg border px-3 py-1.5 cursor-pointer">导出原始数据与拟合证据 JSON</button>
                   </div>
                   <PhaseXYPlotter
-                    points={csvFit.xs.map((x, i) => ({ x, y: csvFit.ys[i]! }))}
-                    fittedCurve={csvFit.xs.map((x) => ({ x, y: csvFit.result.evaluate(x) }))}
+                    points={csvFit.record.fit.samples.map(s=>({x:s.x,y:s.y}))}
+                    fittedCurve={[...csvFit.record.fit.samples].sort((a,b)=>a.x-b.x).map(s=>({x:s.x,y:s.predicted}))}
                     xLabel={effectiveCsvX}
                     yLabel={effectiveCsvY}
-                    fittedLabel={`实测曲线 vs LM 拟合 (R²=${csvFit.result.rSquared.toFixed(4)})`}
+                    fittedLabel={`输入数据 vs ${csvFit.result.kind} 拟合 (R²=${csvFit.result.rSquared.toFixed(4)})`}
                     darkTheme={theme === 'chalkboard'}
                     width={760}
                     height={250}
                   />
                 </div>
               ) : (
-                <div className="text-rose-400 text-sm">{csvFit.error}</div>
+                <div data-testid="lab-fit-error" role="alert" className="text-rose-400 text-sm">{csvFit.error}</div>
               )}
             </div>
           )}
@@ -496,7 +477,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 </div>
               ) : (
                 <div className="text-sm text-amber-300">
-                  请先点击“运行”累计至少 8 帧有效采样；所选通道若缺值，不以零补齐进行 FFT。
+                  {fft.ok?'无频谱':fft.error}
                 </div>
               )}
             </div>
@@ -509,7 +490,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 <label className="flex items-center gap-1">
                   <span>扫描参数:</span>
                   <select
-                    value={sweepParamKey}
+                    data-testid="lab-sweep-param" disabled={sweepBusy} value={sweepParamKey}
                     onChange={(e) => setSweepParamKey(e.target.value)}
                     className="rounded border px-2 py-1"
                     style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
@@ -527,7 +508,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     type="number"
                     min={3}
                     max={25}
-                    value={sweepSteps}
+                    data-testid="lab-sweep-count" disabled={sweepBusy} value={sweepSteps}
                     onChange={(e) => setSweepSteps(Number(e.target.value))}
                     className="w-16 rounded border px-2 py-1"
                     style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
@@ -539,7 +520,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     type="number"
                     min={30}
                     max={1200}
-                    value={sweepSimSteps}
+                    data-testid="lab-sweep-steps" disabled={sweepBusy} value={sweepSimSteps}
                     onChange={(e) => setSweepSimSteps(Number(e.target.value))}
                     className="w-20 rounded border px-2 py-1"
                     style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
@@ -547,25 +528,33 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 </label>
                 <button
                   type="button"
-                  onClick={handleRunSweep}
-                  disabled={sweepBusy}
+                  data-testid="btn-lab-sweep-run" onClick={handleRunSweep}
+                  disabled={sweepBusy||!validSweep}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold cursor-pointer disabled:opacity-50"
                 >
                   <Play className="w-4 h-4" />
                   <span>{sweepBusy ? 'Worker 计算中...' : '后台执行参数扫描'}</span>
                 </button>
+                <button type="button" data-testid="btn-lab-sweep-cancel" disabled={!sweepBusy} onClick={()=>sweepTask.cancel()}
+                  className="rounded-lg border px-3 py-1.5 cursor-pointer disabled:opacity-50">取消扫描</button>
               </div>
-              {sweepError && <div className="text-rose-400 text-sm">{sweepError}</div>}
+              <div data-testid="lab-sweep-status" className="text-xs text-slate-400" role="status">{sweepState.status==='running'?'Worker 串行求值中':sweepState.status==='cancelled'?'已取消，未保存部分结果':sweepState.status==='success'?'扫描完成':sweepState.status==='error'?'扫描失败':'尚未运行'}</div>
+              {!validSweep&&<div className="text-xs text-amber-300">请选择有效参数及整数点数 3–25、步数 30–1200。</div>}
+              {sweepError && <div role="alert" data-testid="lab-sweep-error" className="text-rose-400 text-sm">{sweepError}</div>}
               {sweepResult && (
-                <div className="space-y-2">
+                <div className="space-y-2" data-testid="lab-sweep-result">
                   <div className="text-xs text-emerald-300 font-mono">
-                    扫描完成：{sweepResult.points.length} 组参数并行求值耗时 {sweepResult.durationMs.toFixed(1)} ms
+                    仿真生成 · {sweepResult.modelId} v{sweepResult.modelVersion} · {sweepResult.points.length} 组串行求值 · {sweepResult.durationMs.toFixed(1)} ms
                   </div>
+                  <div className="text-xs">请求 {sweepResult.requestedSteps} 步 / 每步 {sweepResult.dtSeconds.toPrecision(4)} s；静态解析点不推进时间。</div>
+                  <button type="button" data-testid="btn-lab-export-sweep" onClick={()=>downloadExperiment(sweepResult,'physforge-sweep.json')}
+                    className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">导出扫描证据 JSON</button>
                   <div className="max-h-60 overflow-auto rounded-xl border text-xs font-mono" style={{ borderColor: 'var(--pf-border)' }}>
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b bg-slate-900/50" style={{ borderColor: 'var(--pf-border)' }}>
-                          <th className="p-2">{sweepResult.paramKey}</th>
+                          <th className="p-2">{sweepResult.paramKey} ({sweepResult.paramUnit??'单位未知'})</th>
+                          <th className="p-2">实际演化时间 (s)</th>
                           <th className="p-2">事件数</th>
                           <th className="p-2">末态观测摘要</th>
                         </tr>
@@ -573,12 +562,13 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                       <tbody>
                         {sweepResult.points.map((pt, i) => (
                           <tr key={i} className="border-b" style={{ borderColor: 'var(--pf-border)' }}>
-                            <td className="p-2 font-bold">{pt.paramValue.toFixed(3)}</td>
+                            <td className="p-2 font-bold">{pt.paramValue.toPrecision(6)}</td>
+                            <td className="p-2">{pt.timeSemantics==='static-analytic'?'静态':pt.finalTime.toPrecision(6)}{pt.halted?' · 终止':''}</td>
                             <td className="p-2">{pt.eventCount}</td>
                             <td className="p-2 truncate max-w-md">
                               {Object.entries(pt.finalObservables)
                                 .slice(0, 4)
-                                .map(([k, v]) => `${k}=${v.toFixed(3)}`)
+                                .map(([k,v])=>k+'='+v.toPrecision(5)+' '+(pt.observableUnits[k]??'(单位未知)'))
                                 .join(' · ')}
                             </td>
                           </tr>

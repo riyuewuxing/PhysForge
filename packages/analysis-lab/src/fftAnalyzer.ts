@@ -85,6 +85,7 @@ export function computeFftSpectrum(
   if (!Number.isFinite(dt) || dt <= 0) {
     throw new Error(`computeFftSpectrum requires positive finite dt, got ${dt}.`);
   }
+  if (samples.length > 1_048_576 || samples.some(value => !Number.isFinite(value))) throw new Error('FFT requires bounded finite samples.');
   if (samples.length < 4) {
     throw new Error(`computeFftSpectrum requires at least 4 samples, got ${samples.length}.`);
   }
