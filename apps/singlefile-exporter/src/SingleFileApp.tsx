@@ -979,30 +979,32 @@ export const SingleFileApp: React.FC = () => {
             hidden={opticalSlice||transformerSlice||waveOpticsSlice||thermoStaticSlice||(staticDivider&&!dividerScopeOpen)}
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface)' }}
           >
-            <div className="flex items-center gap-2 text-xs mb-1">
+            <div data-testid="sf-scope-channels" className={`items-center gap-2 text-xs mb-1 ${compactLayout?'grid grid-cols-2':'flex'}`}>
               <select
+                aria-label="示波器通道 A"
                 data-testid="sf-scope-channel-a"
                 value={channelA}
                 onChange={(e) => setChannelA(e.target.value)}
-                className="rounded border px-2 py-1"
+                className={`rounded border px-2 py-1 ${compactLayout?'w-full min-w-0':''}`}
                 style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface-elevated)' }}
               >
                 {channels.map((c) => (
                   <option key={c.key} value={c.key}>
-                    {c.label}{measuredScope&&c.unit?' ('+c.unit+')':''}
+                    {compactLayout&&mechanicsErrorSlice?({aTrueMps2:'a 真',aDiffMeasuredMps2:'a 逐差',interceptFitA:'拟合 a 截距',rSquared:'R²',tapeEndpointM:'末点 x'} as Record<string,string>)[c.key]??c.label:c.label}{measuredScope&&c.unit?' ('+c.unit+')':''}
                   </option>
                 ))}
               </select>
               <select
+                aria-label="示波器通道 B"
                 data-testid="sf-scope-channel-b"
                 value={channelB}
                 onChange={(e) => setChannelB(e.target.value)}
-                className="rounded border px-2 py-1"
+                className={`rounded border px-2 py-1 ${compactLayout?'w-full min-w-0':''}`}
                 style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface-elevated)' }}
               >
                 {channels.map((c) => (
                   <option key={c.key} value={c.key}>
-                    {c.label}{measuredScope&&c.unit?' ('+c.unit+')':''}
+                    {compactLayout&&mechanicsErrorSlice?({aTrueMps2:'a 真',aDiffMeasuredMps2:'a 逐差',interceptFitA:'拟合 a 截距',rSquared:'R²',tapeEndpointM:'末点 x'} as Record<string,string>)[c.key]??c.label:c.label}{measuredScope&&c.unit?' ('+c.unit+')':''}
                   </option>
                 ))}
               </select>

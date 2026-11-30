@@ -517,3 +517,11 @@ input[type="range"].pf-slider::-moz-range-thumb {
   [data-testid="tools-menu"] { top: 88px; right: 8px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 96px); }
   [data-testid="left-catalog-sidebar"] { top: 88px; }
 }
+
+/* Keep the narrow workbench's ordinary measurement tools reachable in both
+   scope states. The multi-row B2 instrument dock has a separate layout. */
+@media (max-width: 600px) {
+  [data-testid="app-shell"]:not(:has([data-testid="b2-component-toolbar"])) [data-testid="floating-scope-dock"],
+  [data-testid="app-shell"]:not(:has([data-testid="b2-component-toolbar"])) [data-testid="btn-expand-oscilloscope"] { bottom: 76px; }
+  [data-testid="app-shell"] [data-testid="stage-tool-dock"] { max-width: calc(100% - 24px); }
+}
