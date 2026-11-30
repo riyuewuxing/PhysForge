@@ -180,7 +180,7 @@ export class WorkspaceVaultStore {
   private async validateRecord(raw: unknown): Promise<VaultRecord> {
     const record = strictRecord(raw);
     if (record.kind === 'experiment') {
-      await readExperimentEvidence(record.payload.experiment);
+      await readExperimentEvidence(record.payload.experiment,this.options.validateIntentEvidence);
       return record;
     }
     if(record.kind==='intent-evidence'){
@@ -370,7 +370,7 @@ export class WorkspaceVaultStore {
     const record=strictRecord(raw);
     if(record.kind!=='experiment'||!record.payload.experiment)throw new Error('Invalid experiment record.');
     const document=record.payload.experiment;
-    const evidence=await readExperimentEvidence(document);
+    const evidence=await readExperimentEvidence(document,this.options.validateIntentEvidence);
     return {document,evidence,persistence};
   }
 
@@ -457,7 +457,7 @@ export class WorkspaceVaultStore {
       'manifest.json': strToU8(
         JSON.stringify(
           {
-            schemaVersion: selected.some(r=>r.kind==='intent-evidence') ? '2.4' : selected.some(r => r.payload.experiment?.evidenceKind==='fft-spectrum') ? '2.3' : selected.some(r => r.kind === 'experiment') ? '2.2' : selected.some(r => r.kind === 'lesson') ? '2.1' : '2.0',
+            schemaVersion: selected.some(r=>r.payload.experiment?.sourceIntent) ? '2.5' : selected.some(r=>r.kind==='intent-evidence') ? '2.4' : selected.some(r => r.payload.experiment?.evidenceKind==='fft-spectrum') ? '2.3' : selected.some(r => r.kind === 'experiment') ? '2.2' : selected.some(r => r.kind === 'lesson') ? '2.1' : '2.0',
             exportedAt: new Date().toISOString(),
             recordCount: selected.length
           },
@@ -469,7 +469,7 @@ export class WorkspaceVaultStore {
 
     let total = 0;
     for (const [index, rec] of selected.entries()) {
-      if (rec.kind === 'experiment') await readExperimentEvidence(rec.payload.experiment);
+      if (rec.kind === 'experiment') await readExperimentEvidence(rec.payload.experiment,this.options.validateIntentEvidence);
       if(rec.kind==='intent-evidence')await this.validateStoredIntent(rec.payload.intentEvidence);
       const bytes = strToU8(JSON.stringify(rec, null, 2));
       total += bytes.byteLength;
@@ -499,15 +499,16 @@ export class WorkspaceVaultStore {
     const manifestBytes = extracted['manifest.json'];
     if (!manifestBytes) throw new Error('Missing Vault manifest.');
     const manifest: unknown = JSON.parse(strFromU8(manifestBytes));
-    if (!plain(manifest) || (manifest.schemaVersion !== '2.0' && manifest.schemaVersion !== '2.1' && manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4') ||
+    if (!plain(manifest) || (manifest.schemaVersion !== '2.0' && manifest.schemaVersion !== '2.1' && manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4' && manifest.schemaVersion !== '2.5') ||
       typeof manifest.recordCount !== 'number' || !Number.isSafeInteger(manifest.recordCount) || manifest.recordCount < 0 ||
       manifest.recordCount !== names.size - 1) throw new Error('Invalid Vault manifest/count.');
     const rawRecords = Object.entries(extracted).filter(([name]) => name !== 'manifest.json').map(([, bytes]) => JSON.parse(strFromU8(bytes)) as unknown);
     const records = await this.validateImport(rawRecords);
     if (manifest.schemaVersion === '2.0' && records.some(r => r.kind === 'lesson')) throw new Error('Lesson requires Vault archive 2.1 or later.');
-    if (manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4' && records.some(r => r.kind === 'experiment')) throw new Error('Experiment requires Vault archive 2.2 or later.');
-    if (manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4' && records.some(r=>r.payload.experiment?.evidenceKind==='fft-spectrum')) throw new Error('FFT evidence requires Vault archive 2.3.');
-    if(manifest.schemaVersion!=='2.4'&&records.some(r=>r.kind==='intent-evidence'))throw Error('AI evidence requires Vault archive 2.4.');
+    if (manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4' && manifest.schemaVersion !== '2.5' && records.some(r => r.kind === 'experiment')) throw new Error('Experiment requires Vault archive 2.2 or later.');
+    if (manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4' && manifest.schemaVersion !== '2.5' && records.some(r=>r.payload.experiment?.evidenceKind==='fft-spectrum')) throw new Error('FFT evidence requires Vault archive 2.3.');
+    if(manifest.schemaVersion!=='2.4'&&manifest.schemaVersion!=='2.5'&&records.some(r=>r.kind==='intent-evidence'))throw Error('AI evidence requires Vault archive 2.4.');
+    if(manifest.schemaVersion!=='2.5'&&records.some(r=>r.payload.experiment?.sourceIntent))throw Error('Linked AI sweep requires Vault archive 2.5.');
     await this.writeBatch(records, true);
     return records;
   }
@@ -519,7 +520,7 @@ export class WorkspaceVaultStore {
     const all = await this.listAll();
     if(this.rejectedRecords)throw new Error('Complete backup blocked: isolated malformed Vault records remain.');
     for (const record of all){
-      if(record.kind==='experiment')await readExperimentEvidence(record.payload.experiment);
+      if(record.kind==='experiment')await readExperimentEvidence(record.payload.experiment,this.options.validateIntentEvidence);
       if(record.kind==='intent-evidence')await this.validateStoredIntent(record.payload.intentEvidence);
     }
     const fileHandle = await dirHandle.getFileHandle('physforge-vault-snapshot.json', {

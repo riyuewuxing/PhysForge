@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bot, CheckCircle2, Play, Sparkles, X } from 'lucide-react';
 import type { ParamRecord,SceneDSL } from '@physforge/sim-sdk';
+import type { IntentEvidenceDocumentV1 } from '@physforge/workspace-vault';
 import {
   requestByokIntentProposal,
   runByokProviderCheck,type ProviderCheckReceipt,
@@ -26,7 +27,7 @@ import type { AiVaultProfile } from '../security/aiVault.js';
 interface AiCopilotDrawerProps {
   initialEvidenceText?:string|null;
   onApplyScene: (modelId: string, presetId: string | undefined, params: ParamRecord) => void;
-  onOpenAnalysis:(scene:SceneDSL,modelVersion:string)=>Promise<void>;
+  onOpenAnalysis:(scene:SceneDSL,modelVersion:string,source:IntentEvidenceDocumentV1)=>Promise<void>;
   onClose: () => void;
 }
 

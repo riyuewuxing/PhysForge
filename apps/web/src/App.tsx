@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { isSimulationPluginV3, selectLiveFormulas, type ParamRecord, type SceneDSL, type SimulationPluginV2 } from '@physforge/sim-sdk';
 import { getStoryDecks, resolvePresentationHotkey, useClassroomStore } from './store/useClassroomStore.js';
+import type { IntentEvidenceDocumentV1 } from '@physforge/workspace-vault';
 import type { StoryCameraCapture } from './presentation/storyCamera.js';
 import { SimulationStage, type RecordedTelemetryFrame, type StoryNavigation } from './components/SimulationStage.js';
 import { LeftCatalogSidebar } from './components/LeftCatalogSidebar.js';
@@ -86,7 +87,7 @@ const ClassroomApp: React.FC = () => {
   const [teachingPackOpen, setTeachingPackOpen] = useState(false);
   const [analysisLabOpen, setAnalysisLabOpen] = useState(false);
   const [labExperimentId,setLabExperimentId]=useState<string|null>(null);
-  const [labIntentBaseline,setLabIntentBaseline]=useState<{modelId:string;modelVersion:string;params:ParamRecord}|null>(null);
+  const [labIntentBaseline,setLabIntentBaseline]=useState<{modelId:string;modelVersion:string;params:ParamRecord;source:IntentEvidenceDocumentV1}|null>(null);
   const [exportStudioOpen, setExportStudioOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [aiCopilotOpen, setAiCopilotOpen] = useState(false);
@@ -99,14 +100,14 @@ const ClassroomApp: React.FC = () => {
   const [laserPointer, setLaserPointer] = useState<{ x: number; y: number } | null>(null);
   const laserLastAtRef = useRef(-Infinity);
 
-  const openIntentAnalysis=async(scene:SceneDSL,modelVersion:string)=>{
+  const openIntentAnalysis=async(scene:SceneDSL,modelVersion:string,source:IntentEvidenceDocumentV1)=>{
     const before=useClassroomStore.getState().resetNonce;
     await useClassroomStore.getState().applyExternalState(scene.modelId,scene.presetId,scene.params);
     const now=useClassroomStore.getState();
     if(now.resetNonce===before||now.loadedPlugin.meta.id!==scene.modelId||now.loadedPlugin.meta.version!==modelVersion||
       Object.keys(now.params).length!==Object.keys(scene.params).length||Object.entries(scene.params).some(([key,value])=>now.params[key]!==value))
       throw Error('实际载入的模型、版本或参数与验证初态不一致；未打开扫描。');
-    setLabFrames([]);setLabExperimentId(null);setLabIntentBaseline({modelId:scene.modelId,modelVersion,params:{...scene.params}});
+    setLabFrames([]);setLabExperimentId(null);setLabIntentBaseline({modelId:scene.modelId,modelVersion,params:{...scene.params},source});
     setAiCopilotOpen(false);setAiEvidenceText(null);setAnalysisLabOpen(true);
   };
   const handleRegisterSnapshotsGetter = useCallback(
@@ -954,6 +955,7 @@ const ClassroomApp: React.FC = () => {
             onScrubTime={store.setScrubTime}
             initialExperimentId={labExperimentId}
             intentBaseline={labIntentBaseline}
+            onOpenIntentSource={text=>{setAnalysisLabOpen(false);setLabExperimentId(null);setLabIntentBaseline(null);setAiEvidenceText(text);setAiEvidenceRevision(n=>n+1);setAiCopilotOpen(true);}}
             onClose={() => {setAnalysisLabOpen(false);setLabExperimentId(null);setLabIntentBaseline(null);}}
           />
         </Suspense>

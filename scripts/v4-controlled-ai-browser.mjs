@@ -329,12 +329,47 @@ try{
   assert.equal(sweep.requestedSteps,60);assert.equal(sweep.points.length,3);
   assert(!sweepText.includes(key)&&!sweepText.includes('fixture-physforge.example'));
   await writeFile(out+'/intent-sweep.json',sweepText);
+  await page.getByTestId('lab-sweep-source-intent').filter({hasText:'不继承验证状态'}).waitFor();
   await page.screenshot({path:out+'/intent-sweep-handoff.png'});
+  await page.getByTestId('lab-asset-title').fill('AI 初态来源 · RC 扫描');
+  await page.getByTestId('btn-lab-save-sweep').click();
+  const notice=page.getByTestId('lab-asset-notice').filter({hasText:'已保存独立实验快照'});
+  await notice.waitFor();
+  const linkedId=await notice.getAttribute('data-experiment-id');assert(linkedId);
+  await page.getByTestId('tab-lab-saved').click();
+  const linked=page.getByTestId('lab-asset-'+linkedId);await linked.waitFor();
+  assert((await linked.innerText()).includes('含独立历史 AI 来源'));
+  const linkedPending=page.waitForEvent('download');await page.getByTestId('lab-asset-backup-'+linkedId).click();
+  const linkedBytes=await readFile(await (await linkedPending).path());await writeFile(out+'/intent-linked-sweep.zip',linkedBytes);
   await page.getByTestId('btn-close-analysis-lab').click();
+  // The selective archive contains only the sweep; its source is embedded.
+  const linkedContext=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});
+  const linkedPage=await linkedContext.newPage();linkedPage.on('pageerror',e=>errors.push(e.message));
+  await linkedContext.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
+  await linkedPage.goto(root);await linkedPage.getByTestId('app-shell').waitFor({timeout:60000});
+  const beforeLinked=await linkedPage.getByTestId('app-shell').getAttribute('data-model-id');
+  await linkedPage.keyboard.press('Control+k');await linkedPage.getByTestId('command-palette-input').fill('AI 初态来源');
+  await linkedPage.locator('input[accept=".zip"]').setInputFiles({name:'linked.zip',mimeType:'application/zip',buffer:linkedBytes});
+  await linkedPage.getByTestId('vault-status').filter({hasText:'已从 ZIP 恢复 1 条'}).waitFor();
+  await linkedPage.getByTestId('palette-item-vault:experiment:'+linkedId).click();
+  await linkedPage.locator('[data-testid=lab-sweep-replay][data-replay-status=success]').waitFor({timeout:40000});
+  await linkedPage.getByTestId('lab-sweep-source-intent').waitFor();
+  assert.equal(await linkedPage.getByTestId('app-shell').getAttribute('data-model-id'),beforeLinked);
+  await linkedPage.getByTestId('lab-sweep-source-intent').scrollIntoViewIfNeeded();
+  await linkedPage.screenshot({path:out+'/intent-linked-sweep-restored.png'});
+  await linkedPage.getByTestId('btn-lab-reopen-intent-source').click();
+  await linkedPage.getByTestId('intent-replay-state').waitFor();
+  assert.equal(await linkedPage.getByTestId('intent-confirmed').isChecked(),false);
+  assert.equal(await linkedPage.getByTestId('btn-apply-verified-intent').count(),0);
+  assert.equal(await linkedPage.getByTestId('intent-unit-capacitance').inputValue(),'mF');
+  await linkedPage.getByTestId('intent-confirmed').check();await linkedPage.getByTestId('btn-verify-intent').click();
+  await linkedPage.getByTestId('intent-replay-state').filter({hasText:'重放一致'}).waitFor({timeout:40000});
+  await linkedPage.screenshot({path:out+'/intent-linked-source-reverified.png'});
+  await linkedContext.close();
   assert.equal(calls.length,3);assert.equal(legacyCalls,1);assert.equal(diagnosticCalls,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,linkedSweepSelectiveRestore:true,linkedSourceReconfirmed:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

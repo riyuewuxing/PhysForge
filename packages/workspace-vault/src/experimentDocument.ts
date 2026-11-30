@@ -1,3 +1,5 @@
+import {parseIntentEvidenceDocument,readIntentEvidenceDocument,type IntentEvidenceDocumentV1,type IntentEvidenceValidator} from './intentEvidenceDocument.js';
+
 /**
  * Immutable evidence envelope. This package owns storage/integrity only.
  * Model/algorithm replay is performed on explicit open at the application boundary.
@@ -8,7 +10,9 @@ export const CSV_EXPERIMENT_MODEL_ID = 'experiment:csv';
 
 export type ExperimentEvidenceKind = 'csv-fit' | 'parameter-sweep' | 'fft-spectrum';
 export interface ExperimentDocumentV1 {
-  readonly schemaVersion: '1.0';
+  readonly schemaVersion: '1.0'|'1.1';
+  /** Historical input provenance only, never inherited validation of sweep results. */
+  readonly sourceIntent?:IntentEvidenceDocumentV1;
   readonly id: string;
   readonly title: string;
   readonly createdAt: string;
@@ -37,16 +41,20 @@ function boundedEvidence(text:unknown):text is string {
     new TextEncoder().encode(text).byteLength<=EXPERIMENT_EVIDENCE_MAX_BYTES;
 }
 export function parseExperimentDocument(raw:unknown):ExperimentDocumentV1 {
-  if(!plain(raw)||Object.keys(raw).length!==fields.length||!fields.every(key=>Object.hasOwn(raw,key))||
-    raw.schemaVersion!=='1.0'||!validId(raw.id)||!validText(raw.title,160)||!validText(raw.createdAt,40)||
+  if(!plain(raw)||!fields.every(key=>Object.hasOwn(raw,key))||
+    (raw.schemaVersion!=='1.0'&&raw.schemaVersion!=='1.1')||
+    Object.keys(raw).length!==fields.length+(raw.schemaVersion==='1.1'?1:0)||
+    (raw.schemaVersion==='1.1'?!Object.hasOwn(raw,'sourceIntent')||raw.evidenceKind!=='parameter-sweep':Object.hasOwn(raw,'sourceIntent'))||!validId(raw.id)||!validText(raw.title,160)||!validText(raw.createdAt,40)||
     !Number.isFinite(Date.parse(raw.createdAt))||new Date(raw.createdAt).toISOString()!==raw.createdAt||
     (raw.evidenceKind!=='csv-fit'&&raw.evidenceKind!=='parameter-sweep'&&raw.evidenceKind!=='fft-spectrum')||!validText(raw.modelId,128)||
     (raw.evidenceKind==='csv-fit'?raw.modelId!==CSV_EXPERIMENT_MODEL_ID:!validId(raw.modelId))||
     !boundedEvidence(raw.evidenceJson)||!validHash(raw.evidenceSha256)||!validHash(raw.inputSha256))
     throw new Error('Invalid or oversized experiment document.');
-  return {schemaVersion:'1.0',id:raw.id,title:raw.title,createdAt:raw.createdAt,
+  const sourceIntent=raw.schemaVersion==='1.1'?parseIntentEvidenceDocument(raw.sourceIntent):undefined;
+  if(sourceIntent&&sourceIntent.modelId!==raw.modelId)throw Error('AI source model identity mismatch.');
+  return {schemaVersion:raw.schemaVersion,id:raw.id,title:raw.title,createdAt:raw.createdAt,
     evidenceKind:raw.evidenceKind,modelId:raw.modelId,evidenceJson:raw.evidenceJson,
-    evidenceSha256:raw.evidenceSha256,inputSha256:raw.inputSha256};
+    evidenceSha256:raw.evidenceSha256,inputSha256:raw.inputSha256,...(sourceIntent?{sourceIntent}:{})};
 }
 
 async function sha256(text:string):Promise<string> {
@@ -102,20 +110,43 @@ function evidenceIdentity(evidence:unknown):{kind:ExperimentEvidenceKind;modelId
   throw new Error('Invalid parameter sweep evidence envelope.');
 }
 
-export async function createExperimentDocument(identity:{id:string;title:string;createdAt:string},evidence:unknown):Promise<ExperimentDocumentV1>{
+/** Bind the entire historical source envelope to the input digest. A linked
+ * asset is self-contained; no second record or current scene is needed on restore.
+ * The app validator checks strict historical intent structure, not physics replay. */
+async function linkedInput(input:string,evidence:unknown,source:IntentEvidenceDocumentV1|undefined,validate?:IntentEvidenceValidator):Promise<string>{
+  if(!source)return input;
+  if(!validate)throw Error('AI source validator is required.');
+  const doc=await readIntentEvidenceDocument(source,validate);
+  const raw:unknown=JSON.parse(doc.evidenceJson);
+  if(!plain(raw)||!plain(raw.record)||!plain(raw.record.scene)||!plain(raw.record.scene.params)||
+    !plain(evidence)||!plain(evidence.baseParams)||evidence.modelId!==doc.modelId||
+    evidence.modelVersion!==doc.modelVersion||raw.record.scene.modelId!==doc.modelId||
+    raw.record.modelVersion!==doc.modelVersion||
+    Object.keys(raw.record.scene.params).length!==Object.keys(evidence.baseParams).length)
+    throw Error('AI source and sweep input identity mismatch.');
+  const base=evidence.baseParams;
+  if(Object.entries(raw.record.scene.params).some(([key,value])=>!Object.hasOwn(base,key)||base[key]!==value))
+    throw Error('AI source and sweep baseline parameters mismatch.');
+  return JSON.stringify({input,sourceIntent:doc});
+}
+export async function createExperimentDocument(identity:{id:string;title:string;createdAt:string},evidence:unknown,
+  sourceIntent?:IntentEvidenceDocumentV1,validate?:IntentEvidenceValidator):Promise<ExperimentDocumentV1>{
   const evidenceJson=JSON.stringify(evidence);
   if(!boundedEvidence(evidenceJson))throw new Error('Experiment evidence exceeds 2 MiB storage limit.');
-  const meta=evidenceIdentity(JSON.parse(evidenceJson));
-  return parseExperimentDocument({schemaVersion:'1.0',...identity,evidenceKind:meta.kind,modelId:meta.modelId,
-    evidenceJson,evidenceSha256:await sha256(evidenceJson),inputSha256:await sha256(meta.input)});
+  const parsed:unknown=JSON.parse(evidenceJson),meta=evidenceIdentity(parsed);
+  const source=sourceIntent?parseIntentEvidenceDocument(sourceIntent):undefined;
+  if(source&&meta.kind!=='parameter-sweep')throw Error('AI source only applies to parameter sweeps.');
+  const input=await linkedInput(meta.input,parsed,source,validate);
+  return parseExperimentDocument({schemaVersion:source?'1.1':'1.0',...identity,evidenceKind:meta.kind,modelId:meta.modelId,
+    evidenceJson,evidenceSha256:await sha256(evidenceJson),inputSha256:await sha256(input),...(source?{sourceIntent:source}:{})});
 }
 
-export async function readExperimentEvidence(raw:unknown):Promise<unknown>{
+export async function readExperimentEvidence(raw:unknown,validate?:IntentEvidenceValidator):Promise<unknown>{
   const doc=parseExperimentDocument(raw);
   if(await sha256(doc.evidenceJson)!==doc.evidenceSha256)throw new Error('Experiment evidence SHA-256 mismatch.');
   const evidence:unknown=JSON.parse(doc.evidenceJson);
   const meta=evidenceIdentity(evidence);
-  if(meta.kind!==doc.evidenceKind||meta.modelId!==doc.modelId||await sha256(meta.input)!==doc.inputSha256)
+  if(meta.kind!==doc.evidenceKind||meta.modelId!==doc.modelId||await sha256(await linkedInput(meta.input,evidence,doc.sourceIntent,validate))!==doc.inputSha256)
     throw new Error('Experiment input identity or SHA-256 mismatch.');
   return evidence;
 }

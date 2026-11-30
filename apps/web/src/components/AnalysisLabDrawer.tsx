@@ -21,7 +21,7 @@ import {
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import { SweepTaskController, type SweepTaskState } from '../workers/sweepTask.js';
-import { createExperimentDocument, EXPERIMENT_EVIDENCE_MAX_BYTES, type ExperimentDocumentV1, type VaultRecord } from '@physforge/workspace-vault';
+import { createExperimentDocument, EXPERIMENT_EVIDENCE_MAX_BYTES, type ExperimentDocumentV1, type IntentEvidenceDocumentV1, type VaultRecord } from '@physforge/workspace-vault';
 import { sharedVaultStore } from '../lessons/workspaceVault.js';
 
 import type { RecordedTelemetryFrame } from './SimulationStage.js';
@@ -34,7 +34,8 @@ interface AnalysisLabDrawerProps {
   readonly theme: 'chalkboard' | 'projector';
   readonly onScrubTime: (t: number | null) => void;
   readonly initialExperimentId?:string|null;
-  readonly intentBaseline?:{modelId:string;modelVersion:string;params:ParamRecord}|null;
+  readonly intentBaseline?:{modelId:string;modelVersion:string;params:ParamRecord;source:IntentEvidenceDocumentV1}|null;
+  readonly onOpenIntentSource?:(text:string)=>void;
   readonly onClose: () => void;
 }
 
@@ -64,7 +65,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   frames,
   theme,
   onScrubTime,
-  initialExperimentId,intentBaseline,
+  initialExperimentId,intentBaseline,onOpenIntentSource,
   onClose
 }) => {
   const [tab, setTab] = useState<LabTab>(initialExperimentId?'saved':intentBaseline?'sweep':'phase');
@@ -136,13 +137,14 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   const [sweepSteps, setSweepSteps] = useState<number>(8);
   const [sweepSimSteps, setSweepSimSteps] = useState<number>(180);
   const [sweepState, setSweepState] = useState<SweepTaskState>({status:'idle'});
+  const [sweepSource,setSweepSource]=useState<IntentEvidenceDocumentV1|undefined>(undefined);
   const [sweepReplayDoc,setSweepReplayDoc]=useState<Pick<ExperimentDocumentV1,'title'>|null>(null);
   const sweepTask = useMemo(()=>new SweepTaskController(
     ()=>new Worker(new URL('../workers/sweep.worker.ts',import.meta.url),{type:'module'}),setSweepState),[]);
   useEffect(()=>()=>sweepTask.dispose(),[sweepTask]);
   // An open drawer must not publish a previous model's result into a new context.
   const sweepContext=JSON.stringify([plugin.meta.id,params]);
-  useEffect(()=>{sweepTask.reset();setSweepReplayDoc(null);},[sweepTask,sweepContext]);
+  useEffect(()=>{sweepTask.reset();setSweepReplayDoc(null);setSweepSource(undefined);},[sweepTask,sweepContext]);
   const sweepBusy=sweepState.status==='running';
   const sweepResult=sweepState.status==='success'?sweepState.result:null;
   const sweepError=sweepState.status==='error'?sweepState.error:null;
@@ -230,7 +232,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
     if(!validSweep||!sweepField||sweepBusy)return;
     const {min,max,key}=sweepField;
     const values=Array.from({length:sweepSteps},(_,i)=>i===0?min:i===sweepSteps-1?max:min+(max-min)*i/(sweepSteps-1));
-    setSweepReplayDoc(null);
+    setSweepReplayDoc(null);setSweepSource(intentBaseline?.source);
     sweepTask.start(plugin.meta.id,{paramKey:key,values,baseParams:{...(intentBaseline?.params??params)},steps:sweepSimSteps,dt:1/120});
   };
 
@@ -262,9 +264,13 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   });
   const saveAsset=(evidence:unknown,defaultTitle:string)=>runAssetAction(async current=>{
     const title=(assetTitle.trim()||defaultTitle).slice(0,160);
-    const document=await createExperimentDocument({id:crypto.randomUUID(),title,createdAt:new Date().toISOString()},evidence);
+    const source=evidence===sweepResult?sweepSource:undefined;
+    const validate=source?(await import('@physforge/ai-copilot')).readIntentEvidence:undefined;
+    const document=await createExperimentDocument({id:crypto.randomUUID(),title,createdAt:new Date().toISOString()},evidence,source,validate);
     if(!current())return;
     const saved=await sharedVaultStore.saveExperiment(document);
+    const opened=await sharedVaultStore.openExperiment(document.id);
+    if(!opened||opened.persistence!==saved.persistence||JSON.stringify(opened.document)!==JSON.stringify(document))throw Error('实验保存后回读不一致。');
     if(current()){
       setLastSavedId(document.id);
       setAssetTitle('');
@@ -291,7 +297,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
       sweepTask.cancel();setReopenedSpectrum(spectrum);setFftImportError(null);setTab('fft');
       setAssetNotice('已从保留的原始采样重新计算 FFT · '+document.title+location);
     }else{
-      setSweepReplayDoc(document);
+      setSweepReplayDoc(document);setSweepSource(document.sourceIntent);
       setTab('sweep');
       sweepTask.replay(evidence);
       setAssetNotice('已读取原始快照 · '+document.title+location);
@@ -307,7 +313,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
     setAssetNotice('已导出单条实验备份（含原始数据） · '+title);
   });
   const importSweep=(file:File)=>runAssetAction(async current=>{
-    sweepTask.reset();setSweepReplayDoc(null);
+    sweepTask.reset();setSweepReplayDoc(null);setSweepSource(undefined);
     if(file.size>EXPERIMENT_EVIDENCE_MAX_BYTES)throw new Error('扫描证据文件超过 2 MiB。');
     const text=await file.text();
     if(!current())return;
@@ -420,6 +426,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   onClick={()=>void openSaved(doc.id)} className="flex-1 min-w-0 text-left cursor-pointer space-y-1">
                   <div className="font-semibold text-sm break-words">{doc.title}</div>
                   <div className="text-xs text-slate-400">{formatEvidenceKind(doc.evidenceKind)} · {doc.modelId} · {doc.createdAt}</div>
+                  {doc.sourceIntent&&<div className="text-xs">含独立历史 AI 来源 · 待复算</div>}
                   <div className="text-xs font-mono text-slate-400">输入 SHA-256: {doc.inputSha256.slice(0,16)}… · 待复算</div>
                 </button>
                 <button type="button" data-testid={'lab-asset-backup-'+doc.id} disabled={assetBusy}
@@ -788,13 +795,14 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
               {sweepError && <div role="alert" data-testid="lab-sweep-error" className="text-rose-400 text-sm">{sweepError}</div>}
               {sweepResult && (
                 <div className="space-y-2" data-testid="lab-sweep-result">
+                  {sweepSource&&<div data-testid="lab-sweep-source-intent" className="rounded border p-2 text-xs break-words space-y-1"><div>历史 AI 初态来源 · 新扫描不继承验证状态；保存快照及 ZIP 时一并保存完整源证据。</div><div>源证据 SHA-256：{sweepSource.evidenceSha256}</div><button type="button" data-testid="btn-lab-reopen-intent-source" disabled={assetBusy||!onOpenIntentSource} className="rounded border px-2 py-1" onClick={()=>onOpenIntentSource?.(sweepSource.evidenceJson)}>打开源条件（须重新确认及复算）</button></div>}
                   <div className="text-xs text-emerald-300 font-mono">
                     仿真生成 · {sweepResult.modelId} v{sweepResult.modelVersion} · {sweepResult.points.length} 组串行求值 · {sweepResult.durationMs.toFixed(1)} ms
                   </div>
                   <div className="text-xs">请求 {sweepResult.requestedSteps} 步 / 每步 {sweepResult.dtSeconds.toPrecision(4)} s；静态解析点不推进时间。</div>
                   <div className="flex flex-wrap gap-2">
                     <button type="button" data-testid="btn-lab-export-sweep" onClick={()=>downloadExperiment(sweepResult,'physforge-sweep.json')}
-                      className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">导出扫描证据 JSON</button>
+                      className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">导出扫描证据 JSON（不含来源封套）</button>
                     <button type="button" data-testid="btn-lab-save-sweep" disabled={assetBusy}
                       onClick={()=>void saveAsset(sweepResult,sweepResult.modelId+' · '+sweepResult.paramKey+' 参数扫描')}
                       className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">保存实验快照</button>

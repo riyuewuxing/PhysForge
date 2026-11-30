@@ -14,7 +14,7 @@ interface Props{
   beginTask:()=>AbortController;endTask:(c:AbortController)=>void;
   extractOnline:(prompt:string,signal:AbortSignal)=>Promise<IntentProposal>;
   onApply:(scene:SceneDSL)=>void;
-  onOpenAnalysis:(scene:SceneDSL,modelVersion:string)=>Promise<void>;
+  onOpenAnalysis:(scene:SceneDSL,modelVersion:string,source:IntentEvidenceDocumentV1)=>Promise<void>;
 }
 export function ControlledIntentPanel({prompt,busy,online,initialEvidenceText,beginTask,endTask,extractOnline,onApply,onOpenAnalysis}:Props){
   const [kind,setKind]=useState<IntentKind|''>('');
@@ -158,7 +158,11 @@ export function ControlledIntentPanel({prompt,busy,online,initialEvidenceText,be
     if(!confirmed||!result||result.status!=='verified'||!result.scene||!result.modelVersion||saveLock.current||busy)return;
     saveLock.current=true;setSaving(true);setError('');
     const rev=revision.current;
-    try{await onOpenAnalysis(structuredClone(result.scene),result.modelVersion);}
+    try{
+      const source=savedEvidence.current??await createIntentEvidenceDocument({id:crypto.randomUUID(),title:INTENT_TEMPLATES[result.compiled!.intent.kind].title+' · AI 验证证据',createdAt:new Date().toISOString()},exportIntentEvidence(result),readIntentEvidence);
+      if(rev!==revision.current)return;
+      await onOpenAnalysis(structuredClone(result.scene),result.modelVersion,source);
+    }
     catch(err){if(rev===revision.current)setError(err instanceof Error?err.message:'实验分析未打开。');}
     finally{saveLock.current=false;setSaving(false);}
   };
