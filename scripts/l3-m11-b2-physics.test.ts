@@ -2,8 +2,8 @@ import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {compileModelIntent,verifyModelIntent,exampleIntent,type IntentKind,type ModelIntent} from '../packages/ai-copilot/src/index.js';
-import {loadSimulationById} from '@physforge/simulations/catalog';
-import {resolvePluginParams} from '@physforge/sim-sdk';
+import {loadSimulationById} from '../simulations/catalog.js';
+import {resolvePluginParams} from '../packages/sim-sdk/src/index.js';
 
 interface FrozenCase {
   id:string;parameters:{name:string;value:number;unit:string}[];
