@@ -250,16 +250,19 @@ const onlineGate = focusResult('online-full');
 const offlineGate = focusResult('offline-full');
 const e02Summary = exists(e02SummaryPath) ? readJson(e02SummaryPath) : null;
 const e02WidthsPass = e02Summary?.focus === 'E02' && [...(e02Summary.symbolicWidths ?? []), ...(e02Summary.numericWidths ?? [])].every(row => row.scrollWidth <= row.clientWidth + 1);
-const rootHtml = readText(path.join(repositoryRoot, 'apps', 'web', 'dist', 'index.html'));
-const rootEntryName = rootHtml.match(/src="[^"]*assets\/(index-[^"]+\.js)"/)?.[1];
-const rootEntryBuildLine = rootEntryName && readText(rootBuildLog).split(/\r?\n/).find(line => line.includes(rootEntryName));
-const rootGzipMatch = rootEntryBuildLine?.match(/gzip:\s*([\d.]+) kB/);
+const rootIndexBundles = readText(rootBuildLog).split(/\r?\n/).flatMap(line => {
+  const file = line.match(/dist[\\/]assets[\\/](index-[^\s]+\.js)/)?.[1];
+  const gzip = line.match(/gzip:\s*([\d.]+) kB/i)?.[1];
+  return file && gzip ? [{ file, gzipKB: Number(gzip) }] : [];
+}).sort((a, b) => b.gzipKB - a.gzipKB);
+const rootMainBundle = rootIndexBundles[0];
+const rootGzipKB = rootMainBundle?.gzipKB;
 const gateResults = {
   candidateHead,
   gates: [
     { name: 'six assigned-model Vitest', command: 'node_modules/.bin/vitest.cmd run simulations/em-wireframe-rotation simulations/em-capacitor-millikan simulations/em-3d-magnetic-fields simulations/modern-rutherford-bohr simulations/em-bounded-magnetic-field simulations/wave-2d-ripple-fdtd', status: /Test Files\s+\d+ passed/.test(readText(sixModelLog)) ? 'PASS' : exists(sixModelLog) ? 'FAIL' : 'NOT_RUN', log: exists(sixModelLog) ? relative(sixModelLog) : null },
     { name: 'M05 changed-candidate engine test', command: 'node_modules/.bin/vitest.cmd run simulations/mech-block-conveyor/engine.test.ts', status: /Test Files\s+1 passed/.test(readText(m05Log)) ? 'PASS' : exists(m05Log) ? 'FAIL' : 'NOT_RUN', log: exists(m05Log) ? relative(m05Log) : null },
-    { name: 'Web root build', command: 'apps/web/node_modules/.bin/vite.cmd build', status: /✓ built in/.test(readText(rootBuildLog)) && /EXIT=0/.test(readText(rootBuildLog)) ? 'PASS' : exists(rootBuildLog) ? 'FAIL' : 'NOT_RUN', log: exists(rootBuildLog) ? relative(rootBuildLog) : null, mainGzipKB: rootGzipMatch ? Number(rootGzipMatch[1]) : null, mainGzipUnder350KB: rootGzipMatch ? Number(rootGzipMatch[1]) < 350 : null },
+    { name: 'Web root build', command: 'apps/web/node_modules/.bin/vite.cmd build', status: /✓ built in/.test(readText(rootBuildLog)) && /EXIT=0/.test(readText(rootBuildLog)) && rootMainBundle ? 'PASS' : exists(rootBuildLog) ? 'FAIL' : 'NOT_RUN', log: exists(rootBuildLog) ? relative(rootBuildLog) : null, mainBundleFile: rootMainBundle?.file ?? null, mainGzipKB: rootGzipKB ?? null, mainGzipUnder350KB: rootGzipKB === undefined ? null : rootGzipKB < 350 },
     { name: 'Web /PhysForge/ subpath build', command: 'VITE_BASE_PATH=/PhysForge/ apps/web/node_modules/.bin/vite.cmd build', status: /✓ built in/.test(readText(subpathBuildLog)) && /EXIT=0/.test(readText(subpathBuildLog)) ? 'PASS' : exists(subpathBuildLog) ? 'FAIL' : 'NOT_RUN', log: exists(subpathBuildLog) ? relative(subpathBuildLog) : null },
     { name: 'P0/F04 focused real-browser audit', ...focusResult('p0-focus') },
     { name: 'B1 focused real-browser audit', ...focusResult('b1-focus') },
