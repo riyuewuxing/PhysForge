@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 53b0be10db4e4dc66c4674311b715ae993e65162
+          ref: 954509ba58cb35b180267f77b88d6f3bc2bfadbb
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
@@ -22,8 +22,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "53b0be10db4e4dc66c4674311b715ae993e65162"
-          test "$(git rev-parse HEAD^{tree})" = "3459d1462bf811f994d82c3c0a964e92de14fa22"
+          test "$(git rev-parse HEAD)" = "954509ba58cb35b180267f77b88d6f3bc2bfadbb"
+          test "$(git rev-parse HEAD^{tree})" = "9554c65ee9dbcfdf0e70ea596edacfa956e40a6e"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7 HEAD)" = "apps/web/src/stage/ThreeStage.tsx"
       - run: pnpm install --frozen-lockfile
@@ -42,7 +42,7 @@ jobs:
           const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/e10-portrait';
           fs.mkdirSync(out,{recursive:true});
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
-          const report={sourceHead:'53b0be10db4e4dc66c4674311b715ae993e65162',tree:'3459d1462bf811f994d82c3c0a964e92de14fa22',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
+          const report={sourceHead:'954509ba58cb35b180267f77b88d6f3bc2bfadbb',tree:'9554c65ee9dbcfdf0e70ea596edacfa956e40a6e',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
           let browser;
           try {
             let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
@@ -69,14 +69,20 @@ jobs:
                   await page.screenshot({path:out+'/'+viewport.width+'x'+viewport.height+'-'+name+'.png'});
                   assert(frame.bodySamples>0&&frame.samples>=frame.bodySamples,'missing physical geometry');
                   assert(frame.body.visible&&frame.body.right>frame.body.left&&frame.body.bottom>frame.body.top,'body not visible');
+                  const width=frame.body.right-frame.body.left,height=frame.body.bottom-frame.body.top;
+                  if(name!=='workbench'){
+                    assert(width>=40&&height>=25,'unreadably small presentation conductor '+name+' '+width+'x'+height);
+                    assert(frame.fitOverlaps===0,'fit overlaps overlays '+name);
+                  }
                   return frame;
                 };
                 await capture('workbench','domain');
                 await page.getByTestId('btn-fullscreen-speech').click({timeout:2500});
                 await page.getByTestId('fullscreen-formula').waitFor({state:'visible',timeout:8000});
-                const defaultMode=viewport.width===390?'body':'domain';
+                const defaultMode=viewport.width===390||viewport.height===390?'body':'domain';
                 const initial=await capture('presentation-default',defaultMode);
                 record.checks.defaultMode='PASS';
+                if(viewport.height===390)assert(initial.body.right-initial.body.left>=90,'landscape close-up too small');
                 if(viewport.width===390){
                   const fraction=(initial.body.right-initial.body.left)/initial.viewport.width;
                   assert(fraction>=.45,'portrait body too small '+fraction);
