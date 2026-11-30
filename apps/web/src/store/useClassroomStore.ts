@@ -283,6 +283,8 @@ async function activateLessonSegment(set: ClassroomSet, document: LessonDocument
     ...update(state),
     lessonPresentation: { document, index, preview, deck, origin },
     isLessonTransitioning: false, lessonError: null,
+    // A teacher may prepare the next experiment behind the blackout. Only an explicit reveal or exit clears it.
+    isBlackout: state.appMode !== 'studio' && state.isBlackout,
     appMode: 'story', fullscreenPresentation: true, activeDeckId: deck.id,
     activeLayers: scene.visibleLayers === undefined ? getDefaultLayers(plugin!) : [...scene.visibleLayers],
     activeFrameId: scene.activeFrameId ?? 'ground',

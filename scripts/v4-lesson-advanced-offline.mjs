@@ -279,10 +279,44 @@ try{
     throw Error('Actual replay pose differs: expected='+JSON.stringify(spatialCapture.view3D)+' observed='+observed+'; '+error);
   }
   const spatialReplay=JSON.parse(await three.getAttribute('data-painted-story-camera'));
+  const assertFormulaDock=async()=>{
+    await page.getByTestId('fullscreen-formula').waitFor();
+    const rects=await page.evaluate(()=>{
+      const r=id=>{const e=document.querySelector('[data-testid="'+id+'"]');const b=e.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height};};
+      return {stage:r('stage-canvas-box'),formula:r('fullscreen-formula'),caption:r('story-hud'),controls:r('fullscreen-controls'),layout:document.querySelector('[data-testid=fullscreen-formula]').dataset.layout,viewport:{width:innerWidth,height:innerHeight}};
+    });
+    assert.equal(rects.layout,'docked');
+    assert(rects.stage.right<=rects.formula.left+1||rects.stage.bottom<=rects.formula.top+1,'formula occludes stage');
+    assert(rects.formula.right<=rects.viewport.width+1&&rects.formula.bottom<=rects.caption.top+1,'formula outside available stage row');
+    assert(rects.stage.width>=rects.viewport.width*.60,'stage too narrow');
+    assert(rects.stage.bottom<=rects.caption.top+1&&rects.caption.bottom<=rects.controls.top+1&&rects.controls.bottom<=rects.viewport.height+1,'caption or controls overlap');
+    return rects;
+  };
+  const spatialDock=await assertFormulaDock();
   await page.screenshot({path:artifacts+'/captured-3d-replay.png'});
+  await page.setViewportSize({width:1024,height:600});
+  await page.waitForFunction(()=>document.querySelector('[data-testid=stage-canvas-box]').getBoundingClientRect().width<900);
+  const spatialCompactDock=await assertFormulaDock();
+  await page.waitForFunction(expected=>{
+    const e=document.querySelector('[data-testid=three-stage-container]');const raw=e?.getAttribute('data-painted-story-camera');
+    if(!raw)return false;const v=JSON.parse(raw);
+    return ['azimuthRad','polarRad','visibleHeight','morphT'].every(k=>Math.abs(v[k]-expected[k])<1e-5)&&v.target.every((n,i)=>Math.abs(n-expected.target[i])<1e-5);
+  },spatialCapture.view3D,{timeout:10000});
+  await page.screenshot({path:artifacts+'/captured-3d-compact.png'});
+  await page.keyboard.down('b');await page.keyboard.down('b');await page.keyboard.up('b');
+  await page.getByTestId('story-blackout').waitFor();
+  assert(await page.getByTestId('presentation-stage-layout').evaluate(e=>e.inert));
+  assert(await page.getByTestId('fullscreen-controls').evaluate(e=>e.inert));
+  assert(await page.getByTestId('story-hud').evaluate(e=>e.inert));
+  assert(await page.getByTestId('story-blackout').evaluate(e=>{const b=e.getBoundingClientRect();return document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)===e;}));
+  await page.keyboard.press('.');
+  await page.getByTestId('story-blackout').waitFor({state:'hidden'});
+  assert(!(await page.getByTestId('presentation-stage-layout').evaluate(e=>e.inert)));
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='studio');
   await fresh.close();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,flatCapture,spatialBefore,spatialCapture,spatialReplay,angleDelta,errors,external},null,2));
+  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,flatCapture,spatialBefore,spatialCapture,spatialReplay,spatialDock,spatialCompactDock,blackoutKeyboard:true,angleDelta,errors,external},null,2));
   console.log('V4_LESSON_ADVANCED_OFFLINE: PASS',gzipKB);
 }catch(e){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(e),gzipKB,errors,external},null,2));throw e;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

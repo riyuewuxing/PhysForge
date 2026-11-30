@@ -22,7 +22,7 @@ export const StoryStageHud: React.FC<StoryStageHudProps> = ({ deck, index, black
   const canPrevSegment = Boolean(lessonProgress && !lessonProgress.preview && lessonProgress.index > 0 && !lessonProgress.transitioning);
   const canNextSegment = Boolean(lessonProgress && !lessonProgress.preview && lessonProgress.index < lessonProgress.count - 1 && !lessonProgress.transitioning);
   return <>
-    {(deck || lessonProgress?.transitioning) && <div className="pf-story-caption pf-story-caption--docked" data-testid="story-hud">
+    {(deck || lessonProgress?.transitioning) && <div className="pf-story-caption pf-story-caption--docked" data-testid="story-hud" inert={blackout}>
       {lessonProgress && <div data-testid="lesson-stage-progress" className="text-xs text-sky-200 mb-1">{lessonProgress.preview ? '单实验预览' : `实验 ${lessonProgress.index + 1}/${lessonProgress.count}`}{lessonProgress.transitioning ? ' · 正在加载' : ''}</div>}
       {beat && deck ? <>
         <div className="pf-story-caption-text" data-testid="story-caption">{beat.caption}</div>

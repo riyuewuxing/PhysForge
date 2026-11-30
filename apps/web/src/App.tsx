@@ -140,6 +140,9 @@ const ClassroomApp: React.FC = () => {
     if (direction === 'next') storyNavigationRef.current?.next();
     else storyNavigationRef.current?.prev();
   };
+  const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
+  // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
+  const dockInductionFormula = store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod' && hasPresentationFormula;
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
   const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
     ? store.telemetry.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
@@ -244,22 +247,25 @@ const ClassroomApp: React.FC = () => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target instanceof HTMLElement ? e.target : null;
-      if (target?.closest('input, select, textarea, [contenteditable="true"]')) return;
+      if (e.defaultPrevented || e.isComposing || target?.closest('input, select, textarea, [contenteditable="true"]')) return;
       if (store.annotationOpen || commandPaletteOpen || teachingPackOpen || analysisLabOpen || exportStudioOpen || aiCopilotOpen) return;
       if (!e.ctrlKey && !e.metaKey && !e.altKey && e.shiftKey && e.key === 'F5') {
         e.preventDefault();
-        store.setAppMode('story', decks[0]?.id);
+        if (!e.repeat) store.setAppMode('story', decks[0]?.id);
         return;
       }
       if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key === 'F11') {
         e.preventDefault();
-        store.setAppMode(store.appMode === 'studio' ? 'stage' : 'studio');
+        if (!e.repeat) store.setAppMode(store.appMode === 'studio' ? 'stage' : 'studio');
         return;
       }
       if (store.appMode !== 'studio' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         const command = resolvePresentationHotkey(store.appMode, e.key);
         if (command) {
+          // Keep native Space activation on focused buttons; held keys must not toggle or skip repeatedly.
+          if (e.key === ' ' && target?.closest('button, [role="button"]')) return;
           e.preventDefault();
+          if (e.repeat) return;
           if (useClassroomStore.getState().isLessonTransitioning && command !== 'exit') return;
           if (command === 'next') navigatePresentation('next');
           else if (command === 'prev') navigatePresentation('prev');
@@ -744,6 +750,7 @@ const ClassroomApp: React.FC = () => {
         )}
 
         <section className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+          <div data-testid="presentation-stage-layout" inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockInductionFormula ? "flex-row max-sm:flex-col" : "flex-col"}`}>
           <div data-testid="presentation-stage-area" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
           <SimulationStage
             plugin={plugin}
@@ -793,27 +800,12 @@ const ClassroomApp: React.FC = () => {
           {store.fullscreenPresentation && (
             <>
               <div data-testid="fullscreen-title" className="pointer-events-none absolute left-[68px] top-6 z-20 text-slate-100 drop-shadow-lg"
-                style={{ maxWidth: store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0
+                style={{ maxWidth: hasPresentationFormula && !dockInductionFormula
                   ? 'min(620px, calc(100% - min(320px, 38vw) - 108px))'
                   : 'min(620px, calc(100% - 92px))' }}>
                 <div className="truncate text-2xl font-semibold tracking-tight">{storyDeck?.title ?? (plugin.meta.id === 'em-induction-double-rod' && store.params.rodMode === 'double' ? '电磁感应·双杆切割' : (plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title)}</div>
                 <div className="mt-1 text-xs tracking-wide text-slate-400">{store.lessonPresentation ? (store.isLessonTransitioning ? '正在切换实验…' : (store.lessonPresentation.preview ? '单实验预览' : '整课演说')) : store.appMode === 'story' ? '分镜讲课模式' : '全屏课堂演说模式'}</div>
               </div>
-              {(store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0) && (
-                <div data-testid="fullscreen-formula" className="pf-presentation-formula absolute right-6 top-6 z-20 w-[min(320px,38vw)] max-h-[65vh] overflow-y-auto rounded-2xl border border-white/15 bg-slate-950/75 p-4 text-slate-100 shadow-2xl backdrop-blur-xl">
-                  {liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
-                    <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} highlightedId={highlightedFormulaId}
-                      showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
-                      paintedSelector={store.telemetry.paintedSelector}
-                      onBegin={(key) => store.beginLiveFormula(plugin.meta.id, key, store.paramContextEpoch)}
-                      onChange={(key, value) => store.updateLiveFormula(plugin.meta.id, key, value, store.paramContextEpoch)}
-                      onEnd={(key) => store.endLiveFormula(plugin.meta.id, key, store.paramContextEpoch)} />
-                    {plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
-                    {highlightedReadOnly.length > 0 && <KatexFormulaCard items={highlightedReadOnly} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} />}
-                </div>
-              )}
               {laserPointer && !store.isBlackout && <div data-testid="stage-laser-pointer" aria-hidden="true" className="pointer-events-none absolute z-40 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-500 shadow-[0_0_14px_5px_rgba(239,68,68,0.7)]" style={{ left: `${laserPointer.x * 100}%`, top: `${laserPointer.y * 100}%` }} />}
               {presenterError && <div role="status" className="absolute left-1/2 top-14 z-30 -translate-x-1/2 rounded-xl bg-slate-950 p-3 text-xs text-amber-300">{presenterError} {presenterSession && <a className="underline" href={buildPresenterWindowUrl(presenterSession, plugin.meta.id)} target="_blank" rel="noreferrer">手动打开副屏</a>}</div>}
               {store.lessonError && <div role="alert" className="absolute left-1/2 top-20 z-40 -translate-x-1/2 rounded-xl bg-slate-950 p-3 text-amber-300 text-sm">{store.lessonError} · 请退出后重新打开课件</div>}
@@ -837,6 +829,22 @@ const ClassroomApp: React.FC = () => {
             </Suspense>
           )}
           </div>
+              {store.fullscreenPresentation && hasPresentationFormula && (
+                <div data-testid="fullscreen-formula" data-layout={dockInductionFormula ? "docked" : "overlay"} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 p-4 text-slate-100 shadow-2xl backdrop-blur-xl ${dockInductionFormula ? "m-2 w-[320px] max-w-[36%] shrink-0 max-sm:mt-0 max-sm:w-auto max-sm:max-w-none max-sm:max-h-[25vh]" : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
+                  {liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
+                    <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} highlightedId={highlightedFormulaId}
+                      showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
+                      paintedSelector={store.telemetry.paintedSelector}
+                      onBegin={(key) => store.beginLiveFormula(plugin.meta.id, key, store.paramContextEpoch)}
+                      onChange={(key, value) => store.updateLiveFormula(plugin.meta.id, key, value, store.paramContextEpoch)}
+                      onEnd={(key) => store.endLiveFormula(plugin.meta.id, key, store.paramContextEpoch)} />
+                    {plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
+                    {highlightedReadOnly.length > 0 && <KatexFormulaCard items={highlightedReadOnly} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
+                  </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
+                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} />}
+                </div>
+              )}
+          </div>
           {store.fullscreenPresentation && <>
               <Suspense fallback={null}>
                 <LazyStoryStageHud deck={storyDeck} index={store.storyBeatIndex} blackout={store.isBlackout}
@@ -846,7 +854,7 @@ const ClassroomApp: React.FC = () => {
                   onNext={() => navigatePresentation('next')} onGoTo={(index) => { if (!useClassroomStore.getState().isLessonTransitioning) storyNavigationRef.current?.goTo(index); }}
                   onUnblackout={store.toggleBlackout} />
               </Suspense>
-              <div data-testid="fullscreen-controls" className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${store.appMode === 'story' ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'}` }>
+              <div data-testid="fullscreen-controls" inert={store.isBlackout} className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${store.appMode === 'story' ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'}` }>
                 <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
                   {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 </button>

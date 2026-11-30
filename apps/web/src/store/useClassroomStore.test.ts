@@ -79,6 +79,18 @@ describe('lesson presentation isolates scene and workbench contexts', () => {
     expect(get().activeLayers).toEqual(origin.layers);
     expect(get().isPlaying).toBe(false);
   });
+  it('keeps blackout across forward and backward lesson activation, clearing it on exit', async () => {
+    const doc = await sample();
+    expect(await get().startLesson(doc)).toBe(true);
+    expect(get().isBlackout).toBe(false);
+    get().toggleBlackout();
+    expect(await get().navigateLesson(1)).toBe(true);
+    expect(get().isBlackout).toBe(true);
+    expect(await get().navigateLesson(-1)).toBe(true);
+    expect(get().isBlackout).toBe(true);
+    get().setAppMode('studio');
+    expect(get().isBlackout).toBe(false);
+  });
   it('does not advance a preview and rejects a superseded launch', async () => {
     const doc = await sample();
     expect(await get().startLesson(doc, 'second')).toBe(true);
