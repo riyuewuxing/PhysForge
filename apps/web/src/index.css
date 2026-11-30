@@ -411,6 +411,30 @@ input[type="range"].pf-slider::-moz-range-thumb {
 @media (max-height: 720px) { .pf-hero-scope-chart { height: 110px; } }
 [data-theme="projector"] .pf-hero-scope .text-sky-200 { color: #075985; }
 
+/* Compact reference-workbench inspector on short mouse-driven displays.
+   Do not reduce touch targets on touch/hybrid devices or in big-screen mode.
+   The same controls, physical readouts and formula font sizes are retained. */
+@media (min-width: 900px) and (max-height: 720px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-scroll {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-scroll > * {
+    flex-shrink: 0;
+    margin-block: 0;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    min-height: 30px;
+    height: 30px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="btn-close-parameter-panel"] {
+    width: 32px;
+    height: 32px;
+  }
+}
+
 /* Instrument ticks use numeric labels; units stay in the channel headers.
    A single sample is not a time series: show an honest empty-state instead
    of uPlot's fallback 0–100 axes. Keep the actual canvas in the layout. */

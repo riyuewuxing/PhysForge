@@ -12,8 +12,8 @@ const f=(v:number)=>v.toFixed(2);
 export function sliderRange(params:CircuitParams):[number,number]{
   return params.topology==='rc-bridge-charge'?[.20,.91]:[-.7,.7];
 }
-export function topologyCamera(width:number,height:number,reserveInspector=true){
-  const base=Math.max(1,Math.min(width,height)*.24),usable=width-(reserveInspector&&width>=900?300:0);
+export function topologyCamera(width:number,height:number,reserveInspector=true,usableWidth?:number){
+  const base=Math.max(1,Math.min(width,height)*.24),usable=usableWidth===undefined?width-(reserveInspector&&width>=900?300:0):Math.max(1,Math.min(width,usableWidth));
   const scale=Math.max(.1,Math.min(1.12,(usable-36)/(4.9*base),(height-135)/(3.65*base)));
   return {scale,offsetRatioX:usable/(2*Math.max(1,width))-.45,offsetRatioY:-.035};
 }

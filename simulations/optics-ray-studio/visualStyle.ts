@@ -7,14 +7,14 @@ export const TIR_WINDOW = { halfWidth: 2.55, halfHeight: 2.42 };
 /** The standalone canvas is already to the left of its inspector. Do not
  * reserve the floating workbench inspector a second time. Keep an isotropic
  * world-to-screen scale; no model coordinates or physical angles change. */
-export function resolveOpticsSliceCamera(params: OpticsParams, width: number, height: number) {
-  const w=Math.max(1,width),h=Math.max(1,height),base=Math.min(w,h)*.24;
+export function resolveOpticsSliceCamera(params: OpticsParams, width: number, height: number, usableWidth=width) {
+  const w=Math.max(1,width),h=Math.max(1,height),base=Math.min(w,h)*.24,lane=Math.max(1,Math.min(w,usableWidth));
   const isInterface=params.sceneMode==='tir-interface';
   const bounds=isInterface
     ? {minX:-TIR_WINDOW.halfWidth,maxX:TIR_WINDOW.halfWidth,minY:-TIR_WINDOW.halfHeight,maxY:TIR_WINDOW.halfHeight}
     : opticalScene(createInitialState(params),params).bounds;
-  const scale=Math.max(.1,Math.min(1.3,(w-36)/((bounds.maxX-bounds.minX)*base),(h-(isInterface?84:70))/((bounds.maxY-bounds.minY)*base)));
-  return {scale,offsetX:w*.05-(bounds.minX+bounds.maxX)*.5*base*scale,
+  const scale=Math.max(.1,Math.min(1.3,(lane-36)/((bounds.maxX-bounds.minX)*base),(h-(isInterface?84:70))/((bounds.maxY-bounds.minY)*base)));
+  return {scale,offsetX:lane*.5-w*.45-(bounds.minX+bounds.maxX)*.5*base*scale,
     offsetY:isInterface?-.025*h:(bounds.minY+bounds.maxY)*.5*base*scale};
 }
 

@@ -40,6 +40,20 @@ describe('B3 hero presentation geometry',()=>{
       }
     }
   });
+  it('fits all optical presets within a measured portrait inspector lane',()=>{
+    for(const preset of opticsRayStudioPlugin.presets){
+      const p=resolvePluginParams<OpticsParams>(opticsRayStudioPlugin.paramSchema,preset.params);
+      const b=p.sceneMode==='tir-interface'?{minX:-TIR_WINDOW.halfWidth,maxX:TIR_WINDOW.halfWidth,minY:-TIR_WINDOW.halfHeight,maxY:TIR_WINDOW.halfHeight}:opticalScene(createInitialState(p),p).bounds;
+      for(const [width,height,lane] of [[720,976,419],[976,528,675],[796,342,495]]){
+        const m=createWorldMapper({width,height,dpr:1,...resolveOpticsSliceCamera(p,width,height,lane)});
+        expect(m.toX(b.minX)).toBeGreaterThan(12);
+        expect(m.toX(b.maxX)).toBeLessThan(lane-12);
+        expect(m.toY(b.maxY)).toBeGreaterThan(12);
+        expect(m.toY(b.minY)).toBeLessThan(height-12);
+        expect(m.toX(1)-m.toX(0)).toBeCloseTo(m.toY(0)-m.toY(1),10);
+      }
+    }
+  });
   it('has no visual beam for zero/nonfinite power and preserves monotonic compressed brightness',()=>{
     expect(heroBeamStyle(0,1,false)).toBeNull();
     expect(heroBeamStyle(NaN,1,false)).toBeNull();

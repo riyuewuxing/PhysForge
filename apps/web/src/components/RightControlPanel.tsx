@@ -207,7 +207,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
         <span className="text-xs font-semibold">实验参数</span>
         <button type="button" data-testid="btn-close-parameter-panel" aria-label="收起参数栏" title="收起参数栏，查看完整舞台" onClick={onClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-lg hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400"><X className="h-4 w-4"/></button>
       </div>
-      <div data-testid={keyReadouts.length ? "right-control-scroll" : undefined} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5">
+      <div data-testid={keyReadouts.length ? "right-control-scroll" : undefined} className="pf-parameter-scroll min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5">
         <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-slate-950/45 px-2.5 py-1.5">
           <label htmlFor="preset-select" className="shrink-0 text-[11px] font-medium text-slate-400">预设</label>
           <select
@@ -251,7 +251,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
           </section>
         )}
 
-        <section className="space-y-1.5">{coreFields.map(renderField)}</section>
+        <section className="pf-parameter-core space-y-1.5">{coreFields.map(renderField)}</section>
 
         <section data-testid="formula-card" className="relative rounded-xl border border-white/10 bg-slate-950/75 px-3 pb-3 pt-7 shadow-inner">
           <button

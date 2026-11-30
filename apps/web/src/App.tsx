@@ -98,7 +98,9 @@ const ClassroomApp: React.FC = () => {
   // This is an initial layout choice only; subsequent rotation and model changes
   // must not override the teacher's explicit panel preference.
   useEffect(()=>{
-    if(window.matchMedia('(max-width: 600px), (max-height: 440px)').matches) useClassroomStore.getState().setRightSidebarOpen(false);
+    const current=useClassroomStore.getState();
+    if(window.matchMedia('(max-width: 600px), (max-height: 440px)').matches) current.setRightSidebarOpen(false);
+    if(window.matchMedia('(max-height: 440px)').matches&&current.selectedPluginId==='em-induction-double-rod')current.setOscilloscopeCollapsed(true);
   },[]);
   const [portraitViewport,setPortraitViewport]=useState(()=>window.matchMedia('(orientation: portrait)').matches);
   useEffect(()=>{
@@ -131,6 +133,24 @@ const ClassroomApp: React.FC = () => {
   );
 
   const plugin = store.loadedPlugin;
+  // In a very short E04 workbench, expose either inspector or scope, not
+  // two overlapping floating instruments. Both remain one-click reachable.
+  const shortInductionWorkbench=()=>plugin.meta.id==='em-induction-double-rod'&&!store.fullscreenPresentation&&window.matchMedia('(max-height: 440px)').matches;
+  const toggleWorkbenchInspector=()=>{
+    const open=!store.rightSidebarOpen;
+    if(open&&shortInductionWorkbench())store.setOscilloscopeCollapsed(true);
+    store.setRightSidebarOpen(open);
+  };
+  const toggleWorkbenchScope=()=>{
+    const open=store.oscilloscopeCollapsed;
+    if(open&&shortInductionWorkbench())store.setRightSidebarOpen(false);
+    store.setOscilloscopeCollapsed(!open);
+  };
+  useEffect(()=>{
+    const q=window.matchMedia('(max-height: 440px)');
+    const sync=()=>{if(q.matches&&plugin.meta.id==='em-induction-double-rod'&&!store.fullscreenPresentation&&store.rightSidebarOpen&&!store.oscilloscopeCollapsed)store.setOscilloscopeCollapsed(true);};
+    sync();q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync);
+  },[plugin.meta.id,store.fullscreenPresentation,store.rightSidebarOpen,store.oscilloscopeCollapsed,store.setOscilloscopeCollapsed]);
   const thermalCycle=plugin.meta.id==='thermo-cycles-kinetic-md';
   const quantumStatic=plugin.meta.id==='modern-photoelectric-compton';
   const atomic=plugin.meta.id==='modern-rutherford-bohr',atomicStatic=atomic&&store.params.mode==='bohr';
@@ -752,7 +772,7 @@ const ClassroomApp: React.FC = () => {
             data-testid="btn-tools-parameter-panel"
             aria-expanded={store.rightSidebarOpen}
             aria-controls="workbench-parameter-panel"
-            onClick={() => {store.setRightSidebarOpen(!store.rightSidebarOpen);setToolsOpen(false);}}
+            onClick={() => {toggleWorkbenchInspector();setToolsOpen(false);}}
             className="pf-touch-target px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
             style={{ borderColor: 'var(--pf-border)' }}
           >
@@ -772,7 +792,7 @@ const ClassroomApp: React.FC = () => {
             theme={store.theme}
             bigScreenMode={store.bigScreenMode}
             rightSidebarOpen={store.rightSidebarOpen}
-            onToggleRightSidebar={()=>store.setRightSidebarOpen(!store.rightSidebarOpen)}
+            onToggleRightSidebar={toggleWorkbenchInspector}
             onSelectPlugin={store.selectPlugin}
             onOpen={() => store.setLeftSidebarOpen(true)}
             onClose={() => store.setLeftSidebarOpen(false)}
@@ -815,7 +835,7 @@ const ClassroomApp: React.FC = () => {
             scrubTime={store.scrubTime}
             canvasRefExternal={simCanvasRef}
             onResetView={store.triggerResetView}
-            onToggleOscilloscope={() => store.setOscilloscopeCollapsed(!store.oscilloscopeCollapsed)}
+            onToggleOscilloscope={toggleWorkbenchScope}
             onToggleMeasureTool={toggleMeasureTool}
             onUpdateParamsBatch={store.updateParamsBatch}
             onRegisterSnapshotsGetter={handleRegisterSnapshotsGetter}

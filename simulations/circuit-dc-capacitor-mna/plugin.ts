@@ -413,6 +413,14 @@ export function resolveCircuitSliceCamera(params:CircuitParams,width:number,heig
   return {scale:camera.scale,offsetX:camera.offsetRatioX*width,offsetY:camera.offsetRatioY*height};
 }
 
+/** The web workbench overlays its inspector; fit the measured unobscured
+ * lane without changing the canvas, world coordinates or standalone camera. */
+export function resolveCircuitWorkbenchCamera(params:CircuitParams,width:number,height:number,usableWidth:number){
+  const reserve=usableWidth<width;
+  const camera=params.topology==='divider-lamp'?dividerDefaultCamera(width,height,reserve,usableWidth):topologyCamera(width,height,reserve,usableWidth);
+  return {scale:camera.scale,offsetX:camera.offsetRatioX*width,offsetY:camera.offsetRatioY*height};
+}
+
 export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<CircuitParams, CircuitState>({
   meta: {
     id: 'builder-circuit-mna',
@@ -642,6 +650,6 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
     if(params.topology==='divider-lamp'){renderDivider(ctx,state,params,viewport,activeLayers);return;}
     renderTopology(ctx,state,params,viewport,activeLayers);
   }
-}), { liveFormulas,resolveCircuitSliceCamera });
+}), { liveFormulas,resolveCircuitSliceCamera,resolveCircuitWorkbenchCamera });
 
 export default circuitDcCapacitorMnaPlugin;

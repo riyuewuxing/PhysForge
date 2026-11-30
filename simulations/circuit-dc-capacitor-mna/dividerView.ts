@@ -21,9 +21,9 @@ export const dividerWiperX=X_WIPER;
 export function dividerWiperLabelAnchor(sliderR:number):Point {
   return pt(X_WIPER-.35,Math.max(Y_BOTTOM+.28,Math.min(Y_TOP-.28,dividerWiperY(sliderR))));
 }
-export function dividerDefaultCamera(width:number,height:number,reserveInspector=true):{scale:number;offsetRatioX:number;offsetRatioY:number} {
+export function dividerDefaultCamera(width:number,height:number,reserveInspector=true,usableWidth?:number):{scale:number;offsetRatioX:number;offsetRatioY:number} {
   const base=Math.max(1,Math.min(width,height)*.24);
-  const usable=width-(reserveInspector&&width>=900?300:0);
+  const usable=usableWidth===undefined?width-(reserveInspector&&width>=900?300:0):Math.max(1,Math.min(width,usableWidth));
   const scale=Math.max(.1,Math.min(1.05,(usable-36)/(5.0*base),(height-125)/(3.6*base)));
   return {scale,offsetRatioX:(usable/2-(reserveInspector?.10:.075)*base*scale)/Math.max(1,width)-.45,offsetRatioY:-.035};
 }

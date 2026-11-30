@@ -4,6 +4,10 @@ import { ChevronDown, Crosshair, MoveDiagonal2, RotateCcw, Ruler } from 'lucide-
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { BoundedMagneticParams,BoundedMagneticState } from '../../../../simulations/em-bounded-magnetic-field/engine.js';
 type B1StagePlugin=typeof import('../../../../simulations/em-bounded-magnetic-field/plugin.js').emBoundedMagneticFieldPlugin;
+import type { CircuitParams } from '../../../../simulations/circuit-dc-capacitor-mna/engine.js';
+type CircuitStagePlugin=typeof import('../../../../simulations/circuit-dc-capacitor-mna/plugin.js').circuitDcCapacitorMnaPlugin;
+import type { OpticsParams } from '../../../../simulations/optics-ray-studio/engine.js';
+type OpticsStagePlugin=typeof import('../../../../simulations/optics-ray-studio/plugin.js').opticsRayStudioPlugin;
 import type { TokamakMirrorState,TokamakMirrorParams } from '../../../../simulations/stse-tokamak-magnetic-mirror/engine.js';
 type FusionStagePlugin=typeof import('../../../../simulations/stse-tokamak-magnetic-mirror/plugin.js').stseTokamakMagneticMirrorPlugin;
 import type { AstroOrbitalState,AstroOrbitalParams } from '../../../../simulations/astro-orbital-mechanics/engine.js';
@@ -485,12 +489,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const rutherfordFitKeyRef=useRef('');
   const atomicFitKeyRef=useRef('');
   const b1FitAtRef=useRef(-Infinity);
+  const workbenchFitKeyRef=useRef('');
+  const workbenchLaneRef=useRef<number|null>(null);
   const b1FitKey=(vp:Viewport)=>{const cur=latestRef.current;return JSON.stringify([cur.resetNonce,vp.width,vp.height,cur.presentationMode,cur.oscilloscopeCollapsed,cur.params.mode,cur.params.fieldScale,cur.params.coilHalfSpanM,cur.params.majorRadiusM,cur.params.mirrorLengthM,cur.params.safetyFactorQ]);};
   const applyDefaultCameraView = (width: number, height: number) => {
     const v2 = latestRef.current.plugin as SimulationPluginV2<ParamRecord, unknown>;
     const initialCamera = resolveInitialCameraTransform(v2, latestRef.current.params, width, height);
     baseScaleRef.current = Math.max(1e-6, initialCamera.scale);
     userTransformedViewRef.current = false;
+    workbenchFitKeyRef.current='';workbenchLaneRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
     cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
     cameraRef.current = initialCamera;
@@ -715,6 +722,29 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const frame=readDisplayedFrame(p.meta.id);
     const drawState=frame?.state??null;
+    const workbenchAutomatic=['builder-circuit-mna','builder-optics-ray'].includes(p.meta.id)&&!userTransformedViewRef.current&&
+      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
+    if(workbenchAutomatic&&drawState!==null){
+      const cur=latestRef.current,v=viewportRef.current;
+      const key=JSON.stringify([p.meta.id,v.width,v.height,pm.topology,pm.sceneMode,cur.presentationMode,cur.rightSidebarOpen,cur.resetNonce]);
+      if(key!==workbenchFitKeyRef.current){
+        workbenchFitKeyRef.current=key;
+        let next;
+        if(cur.presentationMode){
+          workbenchLaneRef.current=null;
+          next=resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height);
+        }else{
+          const panel=cur.rightSidebarOpen?document.querySelector<HTMLElement>('[data-testid="right-control-panel"]')?.getBoundingClientRect():undefined;
+          const box=canvas.getBoundingClientRect();
+          const usable=cur.rightSidebarOpen?Math.max(1,Math.min(v.width,panel&&panel.width>0?panel.left-box.left-16:v.width-300)):v.width;
+          workbenchLaneRef.current=usable;
+          next=p.meta.id==='builder-circuit-mna'?(p as unknown as CircuitStagePlugin).resolveCircuitWorkbenchCamera(pm as CircuitParams,v.width,v.height,usable):(p as unknown as OpticsStagePlugin).resolveOpticsSliceCamera(pm as OpticsParams,v.width,v.height,usable);
+        }
+        cameraRef.current=next;viewportRef.current={...v,...next};
+        baseScaleRef.current=Math.max(1e-6,next.scale);
+        setOverlayViewport(viewportRef.current);setZoomPercent(100);
+      }
+    }
     const b1Automatic=p.meta.id==='builder-composite-em-field'&&!userTransformedViewRef.current&&
        !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     if(b1Automatic&&drawState!==null){
@@ -1626,7 +1656,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     if(p.meta.id==='builder-optics-ray'&&frame&&drawState!==null){
       canvas.dataset.b3Rendered=JSON.stringify({t:frame.t,mode:pm.sceneMode,...p.engine.computeObservables(drawState,pm)});
+      canvas.dataset.b3View=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,automatic:workbenchAutomatic,usableWidth:workbenchLaneRef.current});
     }
+    else delete canvas.dataset.b3View;
     if(p.meta.id==='mech-kinematics-chase'&&frame&&drawState!==null){canvas.dataset.chaseRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.chaseViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.chaseAutoFit=String(chaseAutomatic);}
     if(p.meta.id==='mech-dynamic-equilibrium'&&frame&&drawState!==null){const layers=readDisplayedLayers();canvas.dataset.equilibriumRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.equilibriumView=layers.has('angle-curve')?'angle-curve':layers.has('aux-circle')?'aux-circle':layers.has('triangle')?'triangle':'none';canvas.dataset.equilibriumViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
     if(p.meta.id==='mech-projectile-coupling'&&frame&&drawState!==null){canvas.dataset.projectileRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.projectileViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.projectileAutoFit=String(projectileAutomatic);}
@@ -1710,7 +1742,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     if(p.meta.id==='builder-circuit-mna'&&frame&&drawState!==null){
       canvas.dataset.b2Rendered=JSON.stringify({t:frame.t,topology:pm.topology,...p.engine.computeObservables(drawState,pm)});
+      canvas.dataset.b2View=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,automatic:workbenchAutomatic,usableWidth:workbenchLaneRef.current});
     }
+    else delete canvas.dataset.b2View;
     if(p.meta.id==='astro-orbital-mechanics'&&frame&&drawState!==null){
       const model=p as unknown as OrbitStagePlugin;
       canvas.dataset.m10Rendered=JSON.stringify(model.orbitRenderSnapshot(drawState as AstroOrbitalState,pm as AstroOrbitalParams,readDisplayedLayers()));
@@ -2051,6 +2085,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
   useEffect(()=>{if(cradleStage){cradleSafeRef.current=null;renderFrameToCanvas();}else if(chaseStage){chaseSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='mech-constrained-velocity'){constrainedFitKeyRef.current='';renderFrameToCanvas();}else if(plugin.meta.id==='mech-projectile-coupling'){projectileSafeRef.current=null;renderFrameToCanvas();}else if(inductionStage){inductionSafeRef.current=null;renderFrameToCanvas();}else if(contactStage){contactSafeRef.current=null;renderFrameToCanvas();}else if(verticalStage){verticalSafeRef.current=null;renderFrameToCanvas();}else if(turntableStage){turntableSafeRef.current=null;renderFrameToCanvas();}else if(springStage){springSafeRef.current=null;renderFrameToCanvas();}else if(collisionStage){collisionSafeRef.current=null;renderFrameToCanvas();}else if(rollingStage){rollingFitKeyRef.current='';renderFrameToCanvas();}else if(advancedStage){advancedSafeRef.current=null;renderFrameToCanvas();}else if(capacitorStage){capacitorSafeRef.current=null;renderFrameToCanvas();}else if(acStage){acSafeRef.current=null;renderFrameToCanvas();}else if(wireStage){wireSafeRef.current=null;renderFrameToCanvas();}else if(eddyStage){eddySafeRef.current=null;renderFrameToCanvas();}else if(generatorStage){generatorSafeRef.current=null;renderFrameToCanvas();}else if(lcStage){lcSafeRef.current=null;renderFrameToCanvas();}else if(waveStage){waveSafeRef.current=null;renderFrameToCanvas();}else if(rippleStage){rippleSafeRef.current=null;renderFrameToCanvas();}else if(transformerStage){transformerSafeRef.current=null;renderFrameToCanvas();}else if(orbitCompareStage){orbitCompareSafeRef.current=null;renderFrameToCanvas();}},[orbitCompareStage,chaseStage,cradleStage,inductionStage,contactStage,verticalStage,turntableStage,springStage,collisionStage,rollingStage,advancedStage,capacitorStage,acStage,wireStage,eddyStage,generatorStage,lcStage,waveStage,rippleStage,transformerStage,plugin.meta.id,rightSidebarOpen,oscilloscopeCollapsed,presentationMode]);
 
+  useEffect(()=>{if(['builder-circuit-mna','builder-optics-ray'].includes(plugin.meta.id)){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[plugin.meta.id,rightSidebarOpen,presentationMode]);
+  useEffect(()=>{
+    if(inductionStage&&!presentationMode&&window.matchMedia('(max-height: 440px)').matches&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'){
+      // A mutually exclusive instrument can free substantial vertical space.
+      // Refit from the plugin's natural scale, not from a previously shrunken view.
+      applyDefaultCameraView(viewportRef.current.width,viewportRef.current.height);
+      renderFrameToCanvas();
+    }
+  },[inductionStage,presentationMode,rightSidebarOpen,oscilloscopeCollapsed]);
   useEffect(()=>{if(m10BinaryStage||m10HohmannStage){m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;renderFrameToCanvas();}},[m10BinaryStage,m10HohmannStage,rightSidebarOpen,oscilloscopeCollapsed,presentationMode,activeLayers]);
 
   useEffect(()=>{if(waveOpticsStage){o01FitKeyRef.current='';renderFrameToCanvas();}},[waveOpticsStage,rightSidebarOpen,presentationMode]);
