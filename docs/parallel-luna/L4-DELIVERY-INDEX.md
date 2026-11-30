@@ -44,6 +44,12 @@ All 785 indexed files were rechecked against their recorded byte sizes and SHA25
 
 `cloud/v4-development` advanced from the L1–L3 base `744254990001d7e1e0236e1e316d20ad1c72e5ff` to `e0039fcfb9fa536f29848751713afa2257284106` (19 commits). Its changed paths are AI, experiment/Vault, analysis, shared UI/workers, and the C3 benchmark adapter. No `simulations/**` paths changed in that range. The adapter document explicitly distinguishes its synthetic smoke fixture from Luna's frozen oracle. Keep those cloud-owned paths untouched; L5/L6 work should remain in Luna-owned model/evidence directories and use the C adapter as read-only context.
 
+### Follow-up check during L5, 2026-11-30 16:56 +08:00
+
+- Latest fetched Cloud head: `f53d902644bc443bbfeeb2143b8873a85c20a693`. Its first parent `9104226` is a Cloud-authored integration commit whose second parent is the pushed Luna head `b2ac1efb3f2cc17085e6fdf96e424a5ea24e3856`; Git ancestry confirms the L1–L4 branch is contained in Cloud. Luna did not perform that merge.
+- The subsequent Cloud-only `f53d902` change is limited to `simulations/comp-rigid-rolling-slip/plugin.ts` and `scripts/visual-audit.mjs`; it reformats the C01/F10 rolling-energy relation and records a focused check while preserving the Luna oracle. Luna leaves this C-owned file untouched and does not repeat its six-model suite.
+- L5 later found one matrix metadata issue not detected by the evidence-index file audit: the frozen E02 `pluginInventory` row retains a pre-fix source hash. The index and frozen matrix hashes remain valid; the precise stale/current file hashes and candidate-manifest cross-check are recorded in `L5-MODEL-GAP-REVIEW.md`. This is a provenance discrepancy, not an evidence-index file mismatch.
+
 ## Time record
 
 The initial L4 inspection and push completed before a dedicated wall-clock T0/T1 record was captured. Those timestamps are marked missing rather than inferred. The first explicit post-push evidence-index review timestamp was `2026-11-30T16:46:15.1148650+08:00`; final L4 evidence-map commit time is available from Git metadata. L5 and L6 will record T0 before their first edits and T1/T2 at freeze and handoff.
