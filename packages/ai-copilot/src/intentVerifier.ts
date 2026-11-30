@@ -4,7 +4,7 @@ import {compileModelIntent,type CompiledIntent,type VerificationSpec} from './mo
 
 export interface VerifiedCheck{
   readonly observable:string;readonly expected:number|null;readonly actual:number|null;readonly unit:string;
-  readonly tolerance:number;readonly formula:string;readonly passed:boolean;
+  readonly tolerance:number;readonly formula:string;readonly passed:boolean;readonly eventValue?:VerificationSpec['checks'][number]['eventValue'];
 }
 export interface IntentVerificationResult{
   readonly schemaVersion:'1.0';readonly status:'verified'|'rejected';
@@ -80,8 +80,12 @@ export async function verifyModelIntent(raw:unknown,
           observe();
           if(next.events.some(e=>!Number.isFinite(e.time)||e.time<before-1e-8||e.time>actualTimeSeconds+1e-8))throw Error('事件时间越界。');
           if(target.kind==='event'){
-            event=next.events.find(e=>e.id.startsWith(target.eventPrefix))??null;
-            if(event)break;
+            event=next.events.find(e=>target.eventPrefix==='m04-impact'?e.id===target.eventPrefix:e.id.startsWith(target.eventPrefix))??null;
+            if(event){
+              if(target.eventPrefix==='m04-impact'&&(next.halt!==true||Math.abs(event.time-actualTimeSeconds)>1e-9))
+                throw Error('撞击事件未在实际终止时刻发生。');
+              break;
+            }
           }
           if(next.halt)break;
         }
@@ -95,7 +99,9 @@ export async function verifyModelIntent(raw:unknown,
         inv.measuredError<0||inv.tolerance<0||inv.measuredError>inv.tolerance)errors.push('引擎不变量失败：'+inv.name);
       checks=compiled.verification.checks.map(check=>{
         const present=Object.hasOwn(obs,check.observable),actual=present?obs[check.observable]!:null;
-        const eventMatch=target.kind!=='event'||(event?.metrics?.[check.observable]===actual);
+        const eventActual=check.eventValue==='time'?event?.time:check.eventValue==='position-x'?event?.position?.x:
+          check.eventValue==='position-y'?event?.position?.y:event?.metrics?.[check.observable];
+        const eventMatch=target.kind!=='event'||(eventActual!==undefined&&eventActual===actual);
         const passed=eventMatch&&(check.expected===null?!present:actual!==null&&Number.isFinite(actual)&&Math.abs(actual-check.expected)<=check.tolerance);
         if(!passed)errors.push('独立物理校验失败：'+check.observable);
         return {...check,actual,passed};

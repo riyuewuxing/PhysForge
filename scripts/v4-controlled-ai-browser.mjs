@@ -96,6 +96,24 @@ try{
   await page.getByTestId('intent-event').waitFor();
   await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();
   await page.screenshot({path:out+'/pendulum-event.png'});
+  // New controlled domains: exact reaction/lock, a real terminal event, and rectified AC.
+  await kind.selectOption('two-car-kinematics');await page.getByTestId('btn-intent-example').click();
+  await confirm.check();await verify.click();await valid();
+  const chaseChecks=await page.getByTestId('intent-checks').innerText();
+  assert(chaseChecks.includes('30.000000')&&chaseChecks.includes('25.000000')&&chaseChecks.includes('5.0000000'));
+  await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();
+  await page.screenshot({path:out+'/chase-verified.png'});
+  await kind.selectOption('incline-projectile-impact');await page.getByTestId('btn-intent-example').click();
+  await confirm.check();await verify.click();await valid();
+  assert((await page.getByTestId('intent-event').innerText()).includes('撞击'));
+  await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();
+  await page.screenshot({path:out+'/projectile-impact-verified.png'});
+  await kind.selectOption('ac-half-wave-resistive');await page.getByTestId('btn-intent-example').click();
+  await confirm.check();await verify.click();await valid();
+  const acChecks=await page.getByTestId('intent-checks').innerText();
+  assert(acChecks.includes('6.2831853')&&acChecks.includes('1.9739209'));
+  await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();
+  await page.screenshot({path:out+'/ac-half-wave-verified.png'});
   // Online extraction is a single explicitly authorized, intercepted fixture.
   await page.getByTestId('byok-enabled').check();
   await page.getByTestId('byok-base-url').fill('https://fixture-physforge.example/v1');
@@ -161,7 +179,7 @@ try{
   assert.equal(calls.length,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,onlineProposalCalls:2,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:2,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
