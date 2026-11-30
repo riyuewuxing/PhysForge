@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 68d58ab46ee893106a81424a95cf08e6a70c16b6
+          ref: d8ebb9f3b81e4654c7b30c545a6fbfb8a7cdf5b1
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
@@ -22,8 +22,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "68d58ab46ee893106a81424a95cf08e6a70c16b6"
-          test "$(git rev-parse HEAD^{tree})" = "69fafcf52f89ede1fef8b7d3d6b0455e5c5b1682"
+          test "$(git rev-parse HEAD)" = "d8ebb9f3b81e4654c7b30c545a6fbfb8a7cdf5b1"
+          test "$(git rev-parse HEAD^{tree})" = "195d47667b8e190ce3b2f198938edf615a4c526a"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only 954509ba58cb35b180267f77b88d6f3bc2bfadbb HEAD | wc -l)" -eq 4
       - run: pnpm install --frozen-lockfile
@@ -42,7 +42,7 @@ jobs:
           const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/compact-workbench';
           fs.mkdirSync(out,{recursive:true});
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
-          const report={sourceHead:'68d58ab46ee893106a81424a95cf08e6a70c16b6',tree:'69fafcf52f89ede1fef8b7d3d6b0455e5c5b1682',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
+          const report={sourceHead:'d8ebb9f3b81e4654c7b30c545a6fbfb8a7cdf5b1',tree:'195d47667b8e190ce3b2f198938edf615a4c526a',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
           let browser;
           try {
             let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
@@ -62,7 +62,11 @@ jobs:
                     const el=document.querySelector('[data-testid="three-stage-container"]');
                     if(!el?.dataset.e10SolenoidBounds)return false;
                     const b=JSON.parse(el.dataset.e10SolenoidBounds),button=document.querySelector('[data-testid="e10-frame-'+mode+'"]');
-                    return b.mode===mode&&el.dataset.e10AutoFit==='true'&&button?.getAttribute('aria-pressed')==='true'&&Math.abs(b.viewport.width-Math.max(320,el.clientWidth))<=2&&Math.abs(b.viewport.height-Math.max(240,el.clientHeight))<=2;
+                    const box=el.getBoundingClientRect(),q=v=>Math.round(v*4)/4;
+                    const fullscreen=!!document.querySelector('[data-testid="fullscreen-formula"]');
+                    const ids=fullscreen?['fullscreen-formula','fullscreen-controls','e10-legend-stack']:['right-control-panel','floating-scope-dock','e10-legend-stack'];
+                    const actual=ids.flatMap(id=>{const node=document.querySelector('[data-testid="'+id+'"]');if(!node)return [];const r=node.getBoundingClientRect(),style=getComputedStyle(node);if(r.width<=0||r.height<=0||style.visibility==='hidden'||style.display==='none'||r.right<=box.left||r.left>=box.right||r.bottom<=box.top||r.top>=box.bottom)return [];return [{left:q(r.left-box.left),right:q(r.right-box.left),top:q(r.top-box.top),bottom:q(r.bottom-box.top)}];});
+                    return b.mode===mode&&el.dataset.e10AutoFit==='true'&&button?.getAttribute('aria-pressed')==='true'&&Math.abs(b.viewport.width-Math.max(320,el.clientWidth))<=2&&Math.abs(b.viewport.height-Math.max(240,el.clientHeight))<=2&&JSON.stringify(actual)===JSON.stringify(b.overlays);
                   },mode,{timeout:12000});
                   const frame=await stage.evaluate(el=>JSON.parse(el.dataset.e10SolenoidBounds));
                   record.frames[name]=frame;
@@ -195,6 +199,6 @@ jobs:
         if: always()
         with:
           name: v4-compact-workbench
-          path: artifacts/e10-portrait/
+          path: artifacts/compact-workbench/
           if-no-files-found: error
           retention-days: 14
