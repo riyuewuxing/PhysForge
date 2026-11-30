@@ -11,6 +11,7 @@ on:
       - 'apps/web/src/components/SimulationStage.tsx'
       - 'apps/web/src/presentation/**'
       - 'scripts/v4-lesson-browser.mjs'
+      - 'scripts/v4-lesson-advanced-offline.mjs'
       - '.github/workflows/v4-lesson-impact.yml'
 permissions:
   contents: read
@@ -33,10 +34,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/workspace-vault typecheck
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run packages/workspace-vault/src/vault.test.ts packages/workspace-vault/src/lessonDocument.test.ts apps/web/src/lessons/lessonEditing.test.ts apps/web/src/store/useClassroomStore.test.ts apps/web/src/presentation/triMode.test.ts apps/web/src/presentation/presenterSync.test.ts packages/sim-sdk/src/storyRunner.test.ts
+      - run: pnpm exec vitest run packages/workspace-vault/src/vault.test.ts packages/workspace-vault/src/lessonDocument.test.ts apps/web/src/lessons/lessonEditing.test.ts apps/web/src/store/useClassroomStore.test.ts apps/web/src/presentation/triMode.test.ts apps/web/src/presentation/presenterSync.test.ts packages/sim-sdk/src/storyRunner.test.ts packages/workspace-vault/src/lessonExchange.test.ts apps/web/src/lessons/lessonBeatSettings.test.ts apps/web/src/lessons/lessonDemos.test.ts apps/web/src/presentation/storyCamera.test.ts
   lesson-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,7 +52,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      - run: node scripts/v4-lesson-browser.mjs
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - run: node scripts/v4-lesson-advanced-offline.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -37,7 +37,7 @@ export function draftBeatSettings(beat: StoryBeat): BeatSettingsDraft {
     azimuth: val(b?.azimuthRad, 0.7), polar: val(b?.polarRad, 1.1),
     targetX: val(b?.target[0], 0), targetY: val(b?.target[1], 0), targetZ: val(b?.target[2], 0),
     height: val(b?.visibleHeight, 10), morph: val(b?.morphT, 0),
-    cameraMs: val(beat.camera?.durationMs, 450), tweenMs: val(beat.paramTweenMs, 450),
+    cameraMs: val(beat.camera?.durationMs, 750), tweenMs: val(beat.paramTweenMs, 450),
     freeze: Boolean(beat.autoFreeze), observable: beat.autoFreeze?.observableKey ?? '',
     operator: beat.autoFreeze?.operator ?? '>=', threshold: val(beat.autoFreeze?.threshold, 0), badge: beat.autoFreeze?.badgeText ?? '',
     fbd: beat.layerOverrides?.showFbd ?? false, formula: beat.layerOverrides?.highlightFormulaId ?? ''
@@ -97,7 +97,7 @@ export async function getBeatCapabilities(segment: LessonSegment, beatId: string
       return { key, label: channel?.label ?? key, unit: channel?.unit ?? '', initial };
     });
     const formulaMap = new Map<string, string>();
-    for (const item of model.formatFormulas?.(state, params) ?? []) formulaMap.set(item.id, item.id);
+    for (const item of model.formatFormulas?.(state, params) ?? []) formulaMap.set(item.id, item.label);
     if (isSimulationPluginV3(model)) for (const item of selectLiveFormulas(model.liveFormulas, params)) formulaMap.set(item.id, item.title ?? item.id);
     return {
       hasSpatialCamera: isSimulationPluginV3(model) && Boolean(model.spatial3D),

@@ -2380,6 +2380,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       <div
         ref={stageBoxRef}
         data-testid="stage-canvas-box"
+        data-viewport-zoom-percent={zoomPercent}
         className="absolute inset-0 min-h-0 rounded-xl overflow-hidden border"
         style={{
           borderColor: 'var(--pf-border)',
