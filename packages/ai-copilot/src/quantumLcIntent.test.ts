@@ -14,7 +14,8 @@ describe('Compton and ideal LC independent reference expansion',()=>{
       const z=await verifyModelIntent({...base,quantities:{...base.quantities,scatterAngleDeg:{value:angle,unit:'°'}}});
       expect(z.status).toBe('verified');
       if(angle===0){expect(get(z,'recoilAngleDeg')).toBeNull();expect(get(z,'pElectron')).toBe(0);}
-      if(angle===180){expect(get(z,'deltaLambdaPm')).toBeCloseTo(4.85262048,7);expect(get(z,'pElectronY')).toBe(0);}
+      if(angle===180){expect(get(z,'deltaLambdaPm')).toBeCloseTo(4.85262048,7);// IEEE signed zeros represent the same exact physical transverse momentum.
+        expect(Math.abs(get(z,'pElectronY')!)).toBe(0);}
     }
     expect(compileModelIntent({...base,quantities:{...base.quantities,xrayWavelengthNm:{value:71,unit:'pm'}}}).scene.params.xrayWavelengthNm).toBeCloseTo(.071,12);
   });
