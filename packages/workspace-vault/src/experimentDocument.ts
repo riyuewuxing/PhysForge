@@ -1,0 +1,106 @@
+/**
+ * Immutable evidence envelope. This package owns storage/integrity only.
+ * Model/algorithm replay is performed on explicit open at the application boundary.
+ * A valid digest is NOT evidence of measurement authenticity or physical correctness.
+ */
+export const EXPERIMENT_EVIDENCE_MAX_BYTES = 2 * 1024 * 1024;
+export const CSV_EXPERIMENT_MODEL_ID = 'experiment:csv';
+
+export type ExperimentEvidenceKind = 'csv-fit' | 'parameter-sweep';
+export interface ExperimentDocumentV1 {
+  readonly schemaVersion: '1.0';
+  readonly id: string;
+  readonly title: string;
+  readonly createdAt: string;
+  readonly evidenceKind: ExperimentEvidenceKind;
+  readonly modelId: string;
+  readonly evidenceJson: string;
+  readonly evidenceSha256: string;
+  readonly inputSha256: string;
+}
+const fields = ['schemaVersion','id','title','createdAt','evidenceKind','modelId','evidenceJson','evidenceSha256','inputSha256'];
+function plain(value:unknown): value is Record<string,unknown> {
+  return value!==null&&typeof value==='object'&&!Array.isArray(value)&&
+    (Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null);
+}
+function validText(value:unknown,max:number):value is string {
+  return typeof value==='string'&&value.length<=max&&!!value.trim();
+}
+function validId(value:unknown):value is string {
+  return typeof value==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(value);
+}
+function validHash(value:unknown):value is string {
+  return typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
+}
+function boundedEvidence(text:unknown):text is string {
+  return typeof text==='string'&&text.length<=EXPERIMENT_EVIDENCE_MAX_BYTES&&
+    new TextEncoder().encode(text).byteLength<=EXPERIMENT_EVIDENCE_MAX_BYTES;
+}
+export function parseExperimentDocument(raw:unknown):ExperimentDocumentV1 {
+  if(!plain(raw)||Object.keys(raw).length!==fields.length||!fields.every(key=>Object.hasOwn(raw,key))||
+    raw.schemaVersion!=='1.0'||!validId(raw.id)||!validText(raw.title,160)||!validText(raw.createdAt,40)||
+    !Number.isFinite(Date.parse(raw.createdAt))||new Date(raw.createdAt).toISOString()!==raw.createdAt||
+    (raw.evidenceKind!=='csv-fit'&&raw.evidenceKind!=='parameter-sweep')||!validText(raw.modelId,128)||
+    (raw.evidenceKind==='csv-fit'?raw.modelId!==CSV_EXPERIMENT_MODEL_ID:!validId(raw.modelId))||
+    !boundedEvidence(raw.evidenceJson)||!validHash(raw.evidenceSha256)||!validHash(raw.inputSha256))
+    throw new Error('Invalid or oversized experiment document.');
+  return {schemaVersion:'1.0',id:raw.id,title:raw.title,createdAt:raw.createdAt,
+    evidenceKind:raw.evidenceKind,modelId:raw.modelId,evidenceJson:raw.evidenceJson,
+    evidenceSha256:raw.evidenceSha256,inputSha256:raw.inputSha256};
+}
+
+async function sha256(text:string):Promise<string> {
+  if(!globalThis.crypto?.subtle)throw new Error('SHA-256 requires a secure browser context.');
+  const bytes=new TextEncoder().encode(text);
+  const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest),value=>value.toString(16).padStart(2,'0')).join('');
+}
+
+/** Hash exact raw CSV characters as UTF-8. For a simulation, hash its explicit
+ * input configuration with sorted parameter keys; runtime duration is excluded. */
+function evidenceIdentity(evidence:unknown):{kind:ExperimentEvidenceKind;modelId:string;input:string} {
+  if(!plain(evidence)||evidence.schemaVersion!=='1.0')throw new Error('Unsupported experiment evidence.');
+  if(evidence.kind==='csv-fit'){
+    if(typeof evidence.rawCsv!=='string'||evidence.rawCsv.length>1_000_000||!plain(evidence.source)||
+      !plain(evidence.selection)||!plain(evidence.fit))throw new Error('Invalid CSV evidence envelope.');
+    return {kind:'csv-fit',modelId:CSV_EXPERIMENT_MODEL_ID,input:evidence.rawCsv};
+  }
+  if(evidence.source==='simulation'&&validId(evidence.modelId)&&validText(evidence.modelVersion,128)&&
+    validText(evidence.paramKey,128)&&plain(evidence.baseParams)&&Array.isArray(evidence.requestedValues)&&
+    evidence.requestedValues.length>=1&&evidence.requestedValues.length<=100&&
+    evidence.requestedValues.every(value=>typeof value==='number'&&Number.isFinite(value))&&
+    typeof evidence.requestedSteps==='number'&&Number.isSafeInteger(evidence.requestedSteps)&&
+    evidence.requestedSteps>=1&&evidence.requestedSteps<=10000&&evidence.requestedSteps*evidence.requestedValues.length<=100000&&
+    typeof evidence.dtSeconds==='number'&&Number.isFinite(evidence.dtSeconds)&&evidence.dtSeconds>0&&
+    (evidence.metricKeys===null||(Array.isArray(evidence.metricKeys)&&evidence.metricKeys.length<=512&&evidence.metricKeys.every(key=>validText(key,128))))&&
+    Array.isArray(evidence.points)&&evidence.points.length===evidence.requestedValues.length){
+    const entries=Object.entries(evidence.baseParams);
+    if(entries.length>512||entries.some(([key,value])=>!validText(key,128)||['__proto__','prototype','constructor'].includes(key)||
+      !(typeof value==='boolean'||typeof value==='string'||(typeof value==='number'&&Number.isFinite(value)))))
+      throw new Error('Invalid experiment input parameters.');
+    const baseParams=Object.fromEntries(entries.sort(([a],[b])=>a<b?-1:a>b?1:0));
+    return {kind:'parameter-sweep',modelId:evidence.modelId,input:JSON.stringify({
+      modelId:evidence.modelId,modelVersion:evidence.modelVersion,paramKey:evidence.paramKey,
+      baseParams,requestedValues:evidence.requestedValues,requestedSteps:evidence.requestedSteps,
+      dtSeconds:evidence.dtSeconds,metricKeys:evidence.metricKeys})};
+  }
+  throw new Error('Invalid parameter sweep evidence envelope.');
+}
+
+export async function createExperimentDocument(identity:{id:string;title:string;createdAt:string},evidence:unknown):Promise<ExperimentDocumentV1>{
+  const evidenceJson=JSON.stringify(evidence);
+  if(!boundedEvidence(evidenceJson))throw new Error('Experiment evidence exceeds 2 MiB storage limit.');
+  const meta=evidenceIdentity(JSON.parse(evidenceJson));
+  return parseExperimentDocument({schemaVersion:'1.0',...identity,evidenceKind:meta.kind,modelId:meta.modelId,
+    evidenceJson,evidenceSha256:await sha256(evidenceJson),inputSha256:await sha256(meta.input)});
+}
+
+export async function readExperimentEvidence(raw:unknown):Promise<unknown>{
+  const doc=parseExperimentDocument(raw);
+  if(await sha256(doc.evidenceJson)!==doc.evidenceSha256)throw new Error('Experiment evidence SHA-256 mismatch.');
+  const evidence:unknown=JSON.parse(doc.evidenceJson);
+  const meta=evidenceIdentity(evidence);
+  if(meta.kind!==doc.evidenceKind||meta.modelId!==doc.modelId||await sha256(meta.input)!==doc.inputSha256)
+    throw new Error('Experiment input identity or SHA-256 mismatch.');
+  return evidence;
+}

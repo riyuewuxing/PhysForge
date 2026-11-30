@@ -46,6 +46,21 @@ describe('sweep task ownership',()=>{
     expect(states.at(-1)?.status).toBe('error');
     expect(worker.terminate).toHaveBeenCalledOnce();
   });
+  it('uses Worker replay with bounded original inputs rather than accepting stored output',()=>{
+    const w=new FakeWorker(),states:SweepTaskState[]=[];
+    const controller=new SweepTaskController(()=>w,s=>states.push(s));
+    controller.replay({...result(),requestedSteps:1000000});
+    expect(states.at(-1)?.status).toBe('error');
+    expect(w.request).toBeUndefined();
+    const evidence=result();
+    controller.replay(evidence);
+    expect(states.at(-1)?.status).toBe('running');
+    expect(w.request?.replayEvidence).toEqual(evidence);
+    expect(w.request?.spec.baseParams).toEqual(evidence.baseParams);
+    w.onmessage!(message({requestId:w.request!.requestId,ok:false,error:'Saved sweep differs'}));
+    expect(states.at(-1)).toEqual({status:'error',error:'Saved sweep differs'});
+    expect(w.terminate).toHaveBeenCalledOnce();
+  });
   it('enforces timeout and clears timer on cancellation and disposal',()=>{
     vi.useFakeTimers();
     const workers:FakeWorker[]=[],states:SweepTaskState[]=[];

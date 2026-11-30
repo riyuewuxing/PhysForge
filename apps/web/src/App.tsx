@@ -85,6 +85,7 @@ const ClassroomApp: React.FC = () => {
   const snapshotsGetterRef = useRef<() => readonly RecordedTelemetryFrame[]>(() => []);
   const [teachingPackOpen, setTeachingPackOpen] = useState(false);
   const [analysisLabOpen, setAnalysisLabOpen] = useState(false);
+  const [labExperimentId,setLabExperimentId]=useState<string|null>(null);
   const [exportStudioOpen, setExportStudioOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [aiCopilotOpen, setAiCopilotOpen] = useState(false);
@@ -650,6 +651,7 @@ const ClassroomApp: React.FC = () => {
             onClick={() => {
               setToolsOpen(false);
               setLabFrames(snapshotsGetterRef.current());
+              setLabExperimentId(null);
               setAnalysisLabOpen(true);
             }}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
@@ -746,6 +748,7 @@ const ClassroomApp: React.FC = () => {
             onOpenTeachingPack={() => setTeachingPackOpen(true)}
             onOpenAnalysisLab={() => {
               setLabFrames(snapshotsGetterRef.current());
+              setLabExperimentId(null);
               setAnalysisLabOpen(true);
             }}
             onOpenAiCopilot={() => setAiCopilotOpen(true)}
@@ -936,7 +939,8 @@ const ClassroomApp: React.FC = () => {
             frames={labFrames}
             theme={store.theme}
             onScrubTime={store.setScrubTime}
-            onClose={() => setAnalysisLabOpen(false)}
+            initialExperimentId={labExperimentId}
+            onClose={() => {setAnalysisLabOpen(false);setLabExperimentId(null);}}
           />
         </Suspense>
       )}
@@ -960,6 +964,7 @@ const ClassroomApp: React.FC = () => {
             onSelectModelPreset={(modelId, presetId, overrideParams) =>
               store.applyExternalState(modelId, presetId, overrideParams)
             }
+            onOpenExperiment={id=>{setLabFrames(snapshotsGetterRef.current());setLabExperimentId(id);setAnalysisLabOpen(true);}}
             onLaunchLesson={async (document, previewSegmentId) => {
               const started = await useClassroomStore.getState().startLesson(document, previewSegmentId);
               if (!started && useClassroomStore.getState().lessonError) throw new Error(useClassroomStore.getState().lessonError!);

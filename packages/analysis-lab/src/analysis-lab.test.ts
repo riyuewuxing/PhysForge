@@ -8,7 +8,7 @@ import {
   fitLinear,
   fitPolynomial,
   parsePhysicsCsv,
-  runParameterSweep,
+  runParameterSweep, replayParameterSweep, readSweepReplaySpec,
   buildCsvExperiment, SYNTHETIC_DAMPED_CSV, csvSourceLabel, requireUniformSampleInterval, replayCsvExperiment
 } from './index.js';
 
@@ -137,6 +137,12 @@ describe('analysis-lab algorithms', () => {
     expect(()=>runParameterSweep(plugin,{paramKey:'k',values:[1],steps:1,dt:NaN})).toThrow('limits');
     expect(()=>runParameterSweep(plugin,{paramKey:'k',values:[1],steps:1,dt:.1,baseParams:{k:NaN}})).toThrow('clamped');
     expect(()=>runParameterSweep(plugin,{paramKey:'k',values:[1],steps:1,dt:.1,metricKeys:['unknown']})).toThrow('Missing');
+    const restored=replayParameterSweep(plugin,JSON.parse(JSON.stringify(result)));
+    expect(restored.points).toEqual(result.points);
+    const damaged={...result,points:result.points.map((p,i)=>i===0?{...p,finalObservables:{v:999}}:p)};
+    expect(()=>replayParameterSweep(plugin,damaged)).toThrow('differs');
+    expect(()=>replayParameterSweep(plugin,{...result,modelVersion:'older'})).toThrow('version');
+    expect(()=>readSweepReplaySpec({...result,requestedSteps:1000000})).toThrow('Invalid');
     expect(result.points.map((pt) => pt.finalObservables['v'])).toEqual([
       expect.closeTo(1, 10),
       expect.closeTo(2, 10),

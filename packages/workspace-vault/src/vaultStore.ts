@@ -2,7 +2,9 @@ import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
 import { parseLessonDocument, migrateLegacySceneToLesson, type LessonDocumentV1, type LessonModelResolver } from './lessonDocument.js';
 
-export type VaultItemKind = 'preset' | 'scene' | 'csv' | 'note' | 'lesson';
+import { parseExperimentDocument, readExperimentEvidence, type ExperimentDocumentV1 } from './experimentDocument.js';
+
+export type VaultItemKind = 'preset' | 'scene' | 'csv' | 'note' | 'lesson' | 'experiment';
 
 export interface VaultRecord {
   readonly id: string;
@@ -19,6 +21,7 @@ export interface VaultRecord {
     readonly notes?: string;
     readonly textbookRef?: string;
     readonly lesson?: LessonDocumentV1;
+    readonly experiment?: ExperimentDocumentV1;
   };
 }
 
@@ -92,7 +95,9 @@ function normalizeRecord(raw: unknown): VaultRecord | null {
   const kind = raw.kind;
   if (typeof raw.id !== 'string' || !raw.id.trim() || typeof raw.modelId !== 'string' || !raw.modelId.trim() ||
       typeof raw.title !== 'string' || !raw.title.trim() ||
-      (kind !== 'preset' && kind !== 'scene' && kind !== 'csv' && kind !== 'note' && kind !== 'lesson')) return null;
+      (kind !== 'preset' && kind !== 'scene' && kind !== 'csv' && kind !== 'note' && kind !== 'lesson' && kind !== 'experiment')) return null;
+  // Reserve the immutable experiment namespace even for legacy generic put/import.
+  if (raw.id.startsWith('experiment:') !== (kind === 'experiment')) return null;
   const payload = raw.payload === undefined ? {} : raw.payload;
   if (!plain(payload)) return null;
   if (payload.params !== undefined && !safeParams(payload.params)) return null;
@@ -107,13 +112,19 @@ function normalizeRecord(raw: unknown): VaultRecord | null {
     if (raw.id !== 'lesson:' + lesson.id || raw.modelId !== lesson.segments[0]?.scene.modelId || raw.title !== lesson.title ||
       payload.scene !== undefined || payload.params !== undefined) return null;
   } else if (payload.lesson !== undefined) return null;
+  let experiment: ExperimentDocumentV1 | undefined;
+  if (kind === 'experiment') {
+    try { experiment = parseExperimentDocument(payload.experiment); } catch { return null; }
+    if (raw.source !== 'user' || raw.id !== 'experiment:' + experiment.id || raw.modelId !== experiment.modelId ||
+      raw.title !== experiment.title || raw.updatedAt !== experiment.createdAt || Object.keys(payload).length !== 1) return null;
+  } else if (payload.experiment !== undefined) return null;
   if (raw.tags !== undefined && (!Array.isArray(raw.tags) || raw.tags.some(tag => typeof tag !== 'string'))) return null;
   return {
     id: raw.id, kind, modelId: raw.modelId, title: raw.title,
     tags: Array.isArray(raw.tags) ? [...raw.tags] as string[] : [],
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : '1970-01-01T00:00:00.000Z',
     source: raw.source === 'builtin' ? 'builtin' : 'user',
-    payload: { ...(structuredClone(payload) as VaultRecord['payload']), ...(lesson ? { lesson } : {}) }
+    payload: { ...(structuredClone(payload) as VaultRecord['payload']), ...(lesson ? { lesson } : {}), ...(experiment ? { experiment } : {}) }
   };
 }
 function strictRecord(raw: unknown): VaultRecord {
@@ -152,6 +163,10 @@ export class WorkspaceVaultStore {
 
   private async validateRecord(raw: unknown): Promise<VaultRecord> {
     const record = strictRecord(raw);
+    if (record.kind === 'experiment') {
+      await readExperimentEvidence(record.payload.experiment);
+      return record;
+    }
     if (record.kind !== 'lesson') return record;
     if (!this.options.validateLesson) throw new Error('Lesson model validator is required.');
     const lesson = await this.options.validateLesson(record.payload.lesson);
@@ -238,6 +253,7 @@ export class WorkspaceVaultStore {
 
   async put(record: VaultRecord): Promise<void> {
     if (record.kind === 'lesson') throw new Error('Use saveLesson for revision-safe lesson writes.');
+    if (record.kind === 'experiment') throw new Error('Use saveExperiment for immutable experiment writes.');
     await this.writeBatch([await this.validateRecord(record)]);
   }
 
@@ -257,6 +273,23 @@ export class WorkspaceVaultStore {
     const record = (await this.listAll()).find(r => r.id === 'lesson:' + id && r.kind === 'lesson');
     if (!record) return null;
     return (await this.validateRecord(record)).payload.lesson ?? null;
+  }
+
+  /** Immutable experiment snapshot. A conflicting ID never overwrites existing evidence. */
+  async saveExperiment(raw: unknown): Promise<{record:VaultRecord;persistence:VaultPersistence}> {
+    const document=parseExperimentDocument(raw);
+    const record=await this.validateRecord({
+      id:'experiment:'+document.id,kind:'experiment',modelId:document.modelId,title:document.title,
+      source:'user',tags:['experiment',document.evidenceKind],updatedAt:document.createdAt,payload:{experiment:document}
+    });
+    const persistence=await this.writeBatch([record],true);
+    return {record:structuredClone(record),persistence};
+  }
+
+  async readExperiment(id:string):Promise<ExperimentDocumentV1|null>{
+    const record=(await this.listAll()).find(item=>item.id==='experiment:'+id&&item.kind==='experiment');
+    if(!record)return null;
+    return (await this.validateRecord(record)).payload.experiment??null;
   }
 
   private async validateImport(rawRecords: readonly unknown[]): Promise<VaultRecord[]> {
@@ -336,7 +369,7 @@ export class WorkspaceVaultStore {
       'manifest.json': strToU8(
         JSON.stringify(
           {
-            schemaVersion: selected.some(r => r.kind === 'lesson') ? '2.1' : '2.0',
+            schemaVersion: selected.some(r => r.kind === 'experiment') ? '2.2' : selected.some(r => r.kind === 'lesson') ? '2.1' : '2.0',
             exportedAt: new Date().toISOString(),
             recordCount: selected.length
           },
@@ -348,6 +381,7 @@ export class WorkspaceVaultStore {
 
     let total = 0;
     for (const [index, rec] of selected.entries()) {
+      if (rec.kind === 'experiment') await readExperimentEvidence(rec.payload.experiment);
       const bytes = strToU8(JSON.stringify(rec, null, 2));
       total += bytes.byteLength;
       if (bytes.byteLength > MAX_ENTRY_BYTES || total > MAX_EXPANDED_BYTES) throw new Error('Vault export exceeds size limit.');
@@ -376,12 +410,13 @@ export class WorkspaceVaultStore {
     const manifestBytes = extracted['manifest.json'];
     if (!manifestBytes) throw new Error('Missing Vault manifest.');
     const manifest: unknown = JSON.parse(strFromU8(manifestBytes));
-    if (!plain(manifest) || (manifest.schemaVersion !== '2.0' && manifest.schemaVersion !== '2.1') ||
+    if (!plain(manifest) || (manifest.schemaVersion !== '2.0' && manifest.schemaVersion !== '2.1' && manifest.schemaVersion !== '2.2') ||
       typeof manifest.recordCount !== 'number' || !Number.isSafeInteger(manifest.recordCount) || manifest.recordCount < 0 ||
       manifest.recordCount !== names.size - 1) throw new Error('Invalid Vault manifest/count.');
     const rawRecords = Object.entries(extracted).filter(([name]) => name !== 'manifest.json').map(([, bytes]) => JSON.parse(strFromU8(bytes)) as unknown);
     const records = await this.validateImport(rawRecords);
-    if (manifest.schemaVersion === '2.0' && records.some(r => r.kind === 'lesson')) throw new Error('Lesson requires Vault archive 2.1.');
+    if (manifest.schemaVersion === '2.0' && records.some(r => r.kind === 'lesson')) throw new Error('Lesson requires Vault archive 2.1 or later.');
+    if (manifest.schemaVersion !== '2.2' && records.some(r => r.kind === 'experiment')) throw new Error('Experiment requires Vault archive 2.2.');
     await this.writeBatch(records, true);
     return records;
   }
@@ -391,6 +426,7 @@ export class WorkspaceVaultStore {
    */
   async syncToDirectoryHandle(dirHandle: DirectoryHandleLike): Promise<number> {
     const all = await this.listAll();
+    for (const record of all) if(record.kind==='experiment') await readExperimentEvidence(record.payload.experiment);
     const fileHandle = await dirHandle.getFileHandle('physforge-vault-snapshot.json', {
       create: true
     });

@@ -17,6 +17,8 @@ import {
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import { SweepTaskController, type SweepTaskState } from '../workers/sweepTask.js';
+import { createExperimentDocument, readExperimentEvidence, type ExperimentDocumentV1, type VaultRecord } from '@physforge/workspace-vault';
+import { sharedVaultStore } from '../lessons/workspaceVault.js';
 
 export interface RecordedTelemetryFrame {
   readonly t: number;
@@ -29,10 +31,11 @@ interface AnalysisLabDrawerProps {
   readonly frames: readonly RecordedTelemetryFrame[];
   readonly theme: 'chalkboard' | 'projector';
   readonly onScrubTime: (t: number | null) => void;
+  readonly initialExperimentId?:string|null;
   readonly onClose: () => void;
 }
 
-type LabTab = 'phase' | 'csv' | 'fft' | 'sweep';
+type LabTab = 'phase' | 'csv' | 'fft' | 'sweep' | 'saved';
 type FitKind = 'linear' | 'polynomial' | 'exponential' | 'damped-harmonic';
 
 function downloadExperiment(record: unknown, filename: string) {
@@ -48,9 +51,10 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   frames,
   theme,
   onScrubTime,
+  initialExperimentId,
   onClose
 }) => {
-  const [tab, setTab] = useState<LabTab>('phase');
+  const [tab, setTab] = useState<LabTab>(initialExperimentId?'saved':'phase');
   const channels = plugin.getTelemetryChannels?.(params) ?? plugin.telemetryChannels;
   const [phaseXKey, setPhaseXKey] = useState<string>(channels[0]?.key ?? 't');
   const [phaseYKey, setPhaseYKey] = useState<string>(channels[1]?.key ?? channels[0]?.key ?? 't');
@@ -116,12 +120,13 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   const [sweepSteps, setSweepSteps] = useState<number>(8);
   const [sweepSimSteps, setSweepSimSteps] = useState<number>(180);
   const [sweepState, setSweepState] = useState<SweepTaskState>({status:'idle'});
+  const [sweepReplayDoc,setSweepReplayDoc]=useState<ExperimentDocumentV1|null>(null);
   const sweepTask = useMemo(()=>new SweepTaskController(
     ()=>new Worker(new URL('../workers/sweep.worker.ts',import.meta.url),{type:'module'}),setSweepState),[]);
   useEffect(()=>()=>sweepTask.dispose(),[sweepTask]);
   // An open drawer must not publish a previous model's result into a new context.
   const sweepContext=JSON.stringify([plugin.meta.id,params]);
-  useEffect(()=>{sweepTask.reset();},[sweepTask,sweepContext]);
+  useEffect(()=>{sweepTask.reset();setSweepReplayDoc(null);},[sweepTask,sweepContext]);
   const sweepBusy=sweepState.status==='running';
   const sweepResult=sweepState.status==='success'?sweepState.result:null;
   const sweepError=sweepState.status==='error'?sweepState.error:null;
@@ -182,7 +187,72 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
     if(!validSweep||!sweepField||sweepBusy)return;
     const {min,max,key}=sweepField;
     const values=Array.from({length:sweepSteps},(_,i)=>i===0?min:i===sweepSteps-1?max:min+(max-min)*i/(sweepSteps-1));
+    setSweepReplayDoc(null);
     sweepTask.start(plugin.meta.id,{paramKey:key,values,baseParams:{...params},steps:sweepSimSteps,dt:1/120});
+  };
+
+  const [assetRecords,setAssetRecords]=useState<VaultRecord[]>([]);
+  const [assetTitle,setAssetTitle]=useState('');
+  const [assetBusy,setAssetBusy]=useState(false);
+  const [assetNotice,setAssetNotice]=useState<string|null>(null);
+  const [assetError,setAssetError]=useState<string|null>(null);
+  const [lastSavedId,setLastSavedId]=useState<string|null>(null);
+  const assetSequence=useRef(0);
+  const assetLock=useRef(false);
+  useEffect(()=>()=>{assetSequence.current++;assetLock.current=false;},[]);
+  const runAssetAction=async(action:(current:()=>boolean)=>Promise<void>)=>{
+    if(assetLock.current)return;
+    assetLock.current=true;
+    const sequence=++assetSequence.current;
+    const current=()=>sequence===assetSequence.current;
+    setAssetBusy(true);setAssetError(null);setAssetNotice(null);
+    try{await action(current);}
+    catch(error){if(current())setAssetError(error instanceof Error?error.message:String(error));}
+    finally{if(current()){assetLock.current=false;setAssetBusy(false);}}
+  };
+  const refreshAssets=()=>runAssetAction(async current=>{
+    const records=await sharedVaultStore.listAll();
+    if(current())setAssetRecords(records.filter(record=>record.kind==='experiment'));
+  });
+  const saveAsset=(evidence:unknown,defaultTitle:string)=>runAssetAction(async current=>{
+    const title=(assetTitle.trim()||defaultTitle).slice(0,160);
+    const document=await createExperimentDocument({id:crypto.randomUUID(),title,createdAt:new Date().toISOString()},evidence);
+    if(!current())return;
+    const saved=await sharedVaultStore.saveExperiment(document);
+    if(current()){
+      setLastSavedId(document.id);
+      setAssetTitle('');
+      setAssetNotice(saved.persistence==='indexeddb'?'已保存独立实验快照 · '+title:'仅保存于本页会话内存，刷新前请导出 · '+title);
+    }
+  });
+  const openSaved=(id:string)=>runAssetAction(async current=>{
+    const document=await sharedVaultStore.readExperiment(id);
+    if(!document)throw new Error('找不到实验资产。');
+    const evidence=await readExperimentEvidence(document);
+    if(!current())return;
+    if(document.evidenceKind==='csv-fit'){
+      const record=replayCsvExperiment(evidence);
+      csvReadSequence.current++;
+      sweepTask.cancel();
+      setCsvImportError(null);setCsvReplayNotice(true);
+      setCsvInput({text:record.rawCsv,source:record.source});
+      setCsvXCol(record.selection.x.header);setCsvYCol(record.selection.y.header);setFitKind(record.fit.kind);
+      setTab('csv');
+      setAssetNotice('已重新计算保存的 CSV 证据 · '+document.title+'（不证明测量来源真实性）');
+    }else{
+      setSweepReplayDoc(document);
+      setTab('sweep');
+      sweepTask.replay(evidence);
+      setAssetNotice('已读取快照，等待 Worker 复算 · '+document.title);
+    }
+  });
+  useEffect(()=>{
+    if(initialExperimentId)void openSaved(initialExperimentId);
+  },[initialExperimentId]);
+  const selectTab=(next:LabTab)=>{
+    if(assetBusy)return;
+    setTab(next);
+    if(next==='saved')void refreshAssets();
   };
 
   return (
@@ -221,14 +291,16 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
               { id: 'phase', label: 'X-Y 相图与环路面积' },
               { id: 'csv', label: 'Phyphox / Tracker CSV 拟合' },
               { id: 'fft', label: 'Radix-2 FFT 频谱分析' },
-              { id: 'sweep', label: 'Web Worker 多参数扫描' }
+              { id: 'sweep', label: 'Web Worker 多参数扫描' },
+              { id: 'saved', label: '实验资产库' }
             ] as const
           ).map((t) => (
             <button
               key={t.id}
               type="button"
               data-testid={`tab-lab-${t.id}`}
-              onClick={() => setTab(t.id)}
+              disabled={assetBusy}
+              onClick={() => selectTab(t.id)}
               className={`px-3 py-1.5 rounded-xl text-sm font-semibold border cursor-pointer ${
                 tab === t.id ? 'bg-sky-500 text-slate-950 border-sky-400' : ''
               }`}
@@ -240,6 +312,36 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
         </div>
 
         <div className="p-4 overflow-y-auto flex-1 space-y-4">
+          <div className="space-y-1 text-xs">
+            {assetBusy&&<div role="status">正在读取或保存本地实验证据…</div>}
+            {assetNotice&&<div data-testid="lab-asset-notice" data-experiment-id={lastSavedId??undefined} role="status" className="text-emerald-300 break-words">{assetNotice}</div>}
+            {assetError&&<div data-testid="lab-asset-error" role="alert" className="text-rose-400 break-words">{assetError}</div>}
+            {(tab==='csv'||tab==='sweep')&&<label className="flex flex-wrap items-center gap-2">
+              <span>新快照标题（可选）</span>
+              <input data-testid="lab-asset-title" value={assetTitle} maxLength={160} onChange={e=>setAssetTitle(e.target.value)}
+                className="rounded border bg-transparent px-2 py-1 flex-1 min-w-32" placeholder="留空使用默认标题"/>
+            </label>}
+          </div>
+          {tab==='saved'&&<section data-testid="lab-asset-list" className="space-y-3">
+            <div className="flex justify-between items-center gap-2">
+              <div className="text-sm">不可覆盖的实验快照 · 打开时重新计算，不改变当前课堂</div>
+              <button type="button" data-testid="btn-lab-refresh-assets" disabled={assetBusy} onClick={()=>void refreshAssets()}
+                className="rounded-lg border px-3 py-1.5 text-xs cursor-pointer">刷新</button>
+            </div>
+            <p className="text-xs text-slate-400">原始输入与证据均有 SHA-256；导入/备份在本地 Ctrl+K 资产库完成。哈希一致不代表物理或测量结论已验真。</p>
+            {!assetRecords.length&&<div className="text-sm text-slate-400">暂无已列出的实验资产，保存后可在此打开。</div>}
+            {assetRecords.map(record=>{
+              const doc=record.payload.experiment;
+              if(!doc)return null;
+              return <button key={doc.id} type="button" data-testid={'lab-asset-'+doc.id} disabled={assetBusy}
+                onClick={()=>void openSaved(doc.id)} className="w-full rounded-lg border p-3 text-left cursor-pointer space-y-1">
+                <div className="font-semibold text-sm break-words">{doc.title}</div>
+                <div className="text-xs text-slate-400">{doc.evidenceKind==='csv-fit'?'CSV 拟合':doc.modelId+' · 扫描'} · {doc.createdAt}</div>
+                <div className="text-xs font-mono text-slate-400">输入 SHA-256: {doc.inputSha256.slice(0,16)}… · 待复算</div>
+              </button>;
+            })}
+          </section>}
+
           {tab === 'phase' && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3 text-sm">
@@ -424,8 +526,13 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     <div data-testid="lab-fit-sample-count">拟合使用 {csvFit.record.fit.samples.length} 条 · 排除 {csvFit.record.excludedRecords.length} 条</div>
                     <div data-testid="lab-fit-parameters" className="flex flex-wrap gap-2">{csvFit.record.fit.params.map((value,i)=><span key={i}>{csvFit.record.fit.paramLabels[i]} = {value.toPrecision(6)} ({csvFit.record.fit.parameterUnits[i]??'单位未知'})</span>)}</div>
                     {csvFit.record.fit.linearStandardErrors&&<div data-testid="lab-fit-standard-errors" className="text-slate-400">OLS 条件标准误（独立同方差残差假设）：k {csvFit.record.fit.linearStandardErrors.slope.toExponential(3)} · b {csvFit.record.fit.linearStandardErrors.intercept.toExponential(3)}；非仪器不确定度。</div>}
-                    <button type="button" data-testid="btn-lab-export-csv-fit" onClick={()=>downloadExperiment(csvFit.record,'physforge-csv-fit.json')}
-                      className="rounded-lg border px-3 py-1.5 cursor-pointer">导出原始数据与拟合证据 JSON</button>
+                    <div className="flex flex-wrap gap-2">
+                      <button type="button" data-testid="btn-lab-export-csv-fit" onClick={()=>downloadExperiment(csvFit.record,'physforge-csv-fit.json')}
+                        className="rounded-lg border px-3 py-1.5 cursor-pointer">导出原始数据与拟合证据 JSON</button>
+                      <button type="button" data-testid="btn-lab-save-csv" disabled={assetBusy}
+                        onClick={()=>void saveAsset(csvFit.record,'CSV 拟合 · '+csvFit.record.selection.y.header)}
+                        className="rounded-lg border px-3 py-1.5 cursor-pointer">保存实验快照</button>
+                    </div>
                   </div>
                   <PhaseXYPlotter
                     points={csvFit.record.fit.samples.map(s=>({x:s.x,y:s.y}))}
@@ -513,7 +620,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
               <div className="flex flex-wrap items-center gap-3 text-sm">
                 <SlidersHorizontal className="w-4 h-4 text-sky-400" />
                 <label className="flex items-center gap-1">
-                  <span>扫描参数:</span>
+                  <span>当前模型 {plugin.meta.id} · 新扫描参数:</span>
                   <select
                     data-testid="lab-sweep-param" disabled={sweepBusy} value={sweepParamKey}
                     onChange={(e) => setSweepParamKey(e.target.value)}
@@ -554,7 +661,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 <button
                   type="button"
                   data-testid="btn-lab-sweep-run" onClick={handleRunSweep}
-                  disabled={sweepBusy||!validSweep}
+                  disabled={assetBusy||sweepBusy||!validSweep}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold cursor-pointer disabled:opacity-50"
                 >
                   <Play className="w-4 h-4" />
@@ -565,6 +672,9 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
               </div>
               <div data-testid="lab-sweep-status" className="text-xs text-slate-400" role="status">{sweepState.status==='running'?'Worker 串行求值中':sweepState.status==='cancelled'?'已取消，未保存部分结果':sweepState.status==='success'?'扫描完成':sweepState.status==='error'?'扫描失败':'尚未运行'}</div>
               {!validSweep&&<div className="text-xs text-amber-300">请选择有效参数及整数点数 3–25、步数 30–1200。</div>}
+              {sweepReplayDoc&&<div data-testid="lab-sweep-replay" className="text-xs text-sky-300" data-replay-status={sweepState.status}>
+                {sweepState.status==='success'?'已按原始模型版本和参数重新计算并核对证据':sweepState.status==='running'?'正在 Worker 中复算原始实验':sweepState.status==='cancelled'?'复算取消':sweepState.status==='error'?'复算失败，未采用保存的派生结果':'等待复算'} · {sweepReplayDoc.title}（不改变当前课堂）
+              </div>}
               {sweepError && <div role="alert" data-testid="lab-sweep-error" className="text-rose-400 text-sm">{sweepError}</div>}
               {sweepResult && (
                 <div className="space-y-2" data-testid="lab-sweep-result">
@@ -572,8 +682,13 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     仿真生成 · {sweepResult.modelId} v{sweepResult.modelVersion} · {sweepResult.points.length} 组串行求值 · {sweepResult.durationMs.toFixed(1)} ms
                   </div>
                   <div className="text-xs">请求 {sweepResult.requestedSteps} 步 / 每步 {sweepResult.dtSeconds.toPrecision(4)} s；静态解析点不推进时间。</div>
-                  <button type="button" data-testid="btn-lab-export-sweep" onClick={()=>downloadExperiment(sweepResult,'physforge-sweep.json')}
-                    className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">导出扫描证据 JSON</button>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" data-testid="btn-lab-export-sweep" onClick={()=>downloadExperiment(sweepResult,'physforge-sweep.json')}
+                      className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">导出扫描证据 JSON</button>
+                    <button type="button" data-testid="btn-lab-save-sweep" disabled={assetBusy}
+                      onClick={()=>void saveAsset(sweepResult,sweepResult.modelId+' · '+sweepResult.paramKey+' 参数扫描')}
+                      className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">保存实验快照</button>
+                  </div>
                   <div className="max-h-60 overflow-auto rounded-xl border text-xs font-mono" style={{ borderColor: 'var(--pf-border)' }}>
                     <table className="w-full text-left border-collapse">
                       <thead>

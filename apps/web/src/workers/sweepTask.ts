@@ -1,4 +1,4 @@
-import type { ParameterSweepResult, ParameterSweepSpec } from '@physforge/analysis-lab/sweep';
+import { readSweepReplaySpec, type ParameterSweepResult, type ParameterSweepSpec } from '@physforge/analysis-lab/sweep';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import type { SweepWorkerRequest, SweepWorkerResponse } from './sweep.worker.js';
 
@@ -37,7 +37,16 @@ export class SweepTaskController {
   cancel() { if (this.active) { this.stop(); this.publish({status:'cancelled'}); } }
   dispose() { this.stop(); }
 
-  start(modelId: string, spec: ParameterSweepSpec<ParamRecord>) {
+  replay(raw:unknown){
+    try{
+      const {modelId,spec}=readSweepReplaySpec(raw);
+      this.start(modelId,spec,raw);
+    }catch(error){
+      this.stop();
+      this.publish({status:'error',error:error instanceof Error?error.message:String(error)});
+    }
+  }
+  start(modelId: string, spec: ParameterSweepSpec<ParamRecord>, replayEvidence?:unknown) {
     this.stop();
     const requestId = ++this.sequence;
     this.publish({status:'running'});
@@ -64,7 +73,7 @@ export class SweepTaskController {
       worker.onerror = event => finish({status:'error',error:event.message || 'Worker execution failed.'});
       worker.onmessageerror = () => finish({status:'error',error:'Worker response could not be decoded.'});
       task.timer = setTimeout(() => finish({status:'error',error:'扫描超时，Worker 已终止。'}),this.timeoutMs);
-      worker.postMessage({requestId,modelId,spec});
+      worker.postMessage({requestId,modelId,spec,...(replayEvidence!==undefined?{replayEvidence}:{})});
     } catch (err) {
       this.stop();
       this.publish({status:'error',error:err instanceof Error ? err.message : String(err)});

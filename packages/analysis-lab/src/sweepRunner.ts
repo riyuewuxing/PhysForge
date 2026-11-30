@@ -149,3 +149,67 @@ export function runParameterSweep<TParams extends ParamRecord, TState>(
     metricKeys: spec.metricKeys ? [...spec.metricKeys] : null, points,
     durationMs: Math.max(0, performance.now() - startMs) };
 }
+
+
+function plainEvidence(raw:unknown):raw is Record<string,unknown>{
+  return raw!==null&&typeof raw==='object'&&!Array.isArray(raw)&&
+    (Object.getPrototypeOf(raw)===Object.prototype||Object.getPrototypeOf(raw)===null);
+}
+/** Only validated, bounded input fields are allowed to reach the engine. */
+export function readSweepReplaySpec(raw:unknown):{
+  modelId:string;modelVersion:string;spec:ParameterSweepSpec<ParamRecord>
+}{
+  if(!plainEvidence(raw)||raw.schemaVersion!=='1.0'||raw.source!=='simulation'||
+    typeof raw.modelId!=='string'||!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(raw.modelId)||
+    typeof raw.modelVersion!=='string'||!raw.modelVersion.trim()||raw.modelVersion.length>128||
+    typeof raw.paramKey!=='string'||!plainEvidence(raw.baseParams)||
+    !Array.isArray(raw.requestedValues)||!raw.requestedValues.length||raw.requestedValues.length>SWEEP_LIMITS.points||
+    !raw.requestedValues.every(v=>typeof v==='number'&&Number.isFinite(v))||
+    new Set(raw.requestedValues).size!==raw.requestedValues.length||
+    typeof raw.requestedSteps!=='number'||!Number.isSafeInteger(raw.requestedSteps)||raw.requestedSteps<1||
+    raw.requestedSteps>SWEEP_LIMITS.stepsPerPoint||raw.requestedSteps*raw.requestedValues.length>SWEEP_LIMITS.totalSteps||
+    typeof raw.dtSeconds!=='number'||!Number.isFinite(raw.dtSeconds)||raw.dtSeconds<=0||
+    !Number.isFinite(raw.dtSeconds*raw.requestedSteps)||
+    !(raw.metricKeys===null||(Array.isArray(raw.metricKeys)&&raw.metricKeys.length>0&&raw.metricKeys.length<=512&&raw.metricKeys.every(k=>typeof k==='string')))||
+    !Array.isArray(raw.points)||raw.points.length!==raw.requestedValues.length||
+    typeof raw.durationMs!=='number'||!Number.isFinite(raw.durationMs)||raw.durationMs<0)
+    throw new Error('Invalid or unsupported sweep evidence.');
+  requireKey(raw.paramKey);
+  const entries=Object.entries(raw.baseParams);
+  if(entries.length>512)throw new Error('Too many sweep parameters.');
+  for(const [key,value] of entries){
+    requireKey(key);
+    if(!(typeof value==='boolean'||typeof value==='string'||(typeof value==='number'&&Number.isFinite(value))))
+      throw new Error('Invalid replay base parameter: '+key);
+  }
+  const metrics=raw.metricKeys as string[]|null;
+  if(metrics){metrics.forEach(requireKey);if(new Set(metrics).size!==metrics.length)throw new Error('Duplicate metric keys.');}
+  return {modelId:raw.modelId,modelVersion:raw.modelVersion,spec:{
+    paramKey:raw.paramKey,baseParams:Object.fromEntries(entries) as ParamRecord,
+    values:[...raw.requestedValues] as number[],steps:raw.requestedSteps,dt:raw.dtSeconds,
+    ...(metrics?{metricKeys:[...metrics]}:{})}};
+}
+function sameSweep(expected:unknown,provided:unknown,derived=false):boolean{
+  if(typeof expected==='number'){
+    if(typeof provided!=='number'||!Number.isFinite(provided))return false;
+    return derived?Math.abs(expected-provided)<=1e-12+1e-10*Math.max(Math.abs(expected),Math.abs(provided)):expected===provided;
+  }
+  if(Array.isArray(expected))return Array.isArray(provided)&&expected.length===provided.length&&expected.every((v,i)=>sameSweep(v,provided[i],derived));
+  if(plainEvidence(expected)){
+    if(!plainEvidence(provided)||Object.keys(expected).length!==Object.keys(provided).length)return false;
+    return Object.keys(expected).every(key=>Object.hasOwn(provided,key)&&sameSweep(expected[key],provided[key],
+      derived||['finalTime','finalObservables','maxObservables','minObservables'].includes(key)));
+  }
+  return expected===provided;
+}
+/** Recompute with saved version and exact inputs. Runtime duration alone is
+ * excluded from comparison; a different model version is not a replay. */
+export function replayParameterSweep<TParams extends ParamRecord,TState>(plugin:SimulationPlugin<TParams,TState>,raw:unknown):ParameterSweepResult{
+  const {modelId,modelVersion,spec}=readSweepReplaySpec(raw);
+  if(plugin.meta.id!==modelId||plugin.meta.version!==modelVersion)
+    throw new Error('Saved sweep model or version does not match the available engine.');
+  const fresh=runParameterSweep(plugin,spec as ParameterSweepSpec<TParams>);
+  if(!plainEvidence(raw)||!sameSweep({...fresh,durationMs:raw.durationMs},raw))
+    throw new Error('Saved sweep evidence differs from recomputation.');
+  return fresh;
+}

@@ -4,6 +4,10 @@ on:
     branches: [local/v4-delivery]
     paths:
       - 'packages/analysis-lab/**'
+      - 'packages/workspace-vault/**'
+      - 'apps/web/src/lessons/workspaceVault.ts'
+      - 'apps/web/src/components/CommandPalette.tsx'
+      - 'apps/web/src/App.tsx'
       - 'apps/web/src/components/AnalysisLabDrawer.tsx'
       - 'apps/web/src/workers/sweep*'
       - 'scripts/v4-experiment-browser.mjs'
@@ -28,8 +32,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/analysis-lab typecheck
+      - run: pnpm --filter @physforge/workspace-vault typecheck
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run packages/analysis-lab/src/analysis-lab.test.ts apps/web/src/workers/sweepTask.test.ts
+      - run: pnpm exec vitest run packages/analysis-lab/src/analysis-lab.test.ts apps/web/src/workers/sweepTask.test.ts packages/workspace-vault/src/experimentDocument.test.ts
   experiment-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12

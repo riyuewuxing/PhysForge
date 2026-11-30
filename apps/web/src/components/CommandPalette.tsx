@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Archive, FolderSync, Plus, Search, Upload, X } from 'lucide-react';
 import { validateLessonForUse } from '../lessons/lessonValidation.js';
+import { sharedVaultStore } from '../lessons/workspaceVault.js';
 import { LessonEditorPanel } from '../lessons/LessonEditorPanel.js';
 import { createDemoLesson, lessonDemoCatalog } from '../lessons/lessonDemos.js';
 import { applyLessonEdit, emptyLessonHistory, recordLessonEdit, lessonHistoryStep, type LessonEdit } from '../lessons/lessonEditing.js';
@@ -8,7 +9,6 @@ import { simulationCatalog } from '@physforge/simulations/catalog';
 import type { StoryCameraCapture } from '../presentation/storyCamera.js';
 import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
 import {
-  WorkspaceVaultStore,
   encodeLessonExchange, decodeLessonExchange, copyImportedLesson, LESSON_EXCHANGE_MAX_BYTES,
   type LessonVisibility,
   searchGlobalEntries,
@@ -75,10 +75,9 @@ interface CommandPaletteProps {
     overrideParams?: ParamRecord
   ) => void;
   readonly onLaunchLesson: (lesson: LessonDocumentV1, previewSegmentId?: string) => Promise<boolean>;
+  readonly onOpenExperiment: (id:string) => void;
   readonly onClose: () => void;
 }
-
-const sharedVaultStore = new WorkspaceVaultStore({ validateLesson: validateLessonForUse });
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
   currentModelId,
@@ -90,6 +89,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onCaptureStoryCamera,
   onSelectModelPreset,
   onLaunchLesson,
+  onOpenExperiment,
   onClose
 }) => {
   const [query, setQuery] = useState('');
@@ -135,7 +135,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         modelId: rec.modelId,
         record: rec,
         title: rec.title,
-        subtitle: rec.kind === 'lesson' ? `课件 · ${rec.payload.lesson?.segments.length ?? 0} 个实验` : `${rec.source === 'builtin' ? '仓库内置 JSON' : '个人 Vault 收藏'} · ${rec.modelId}`,
+        subtitle: rec.kind === 'experiment' ? `实验资产 · ${rec.payload.experiment?.evidenceKind==='csv-fit'?'CSV 拟合':'参数扫描'} · 打开时复算` : rec.kind === 'lesson' ? `课件 · ${rec.payload.lesson?.segments.length ?? 0} 个实验` : `${rec.source === 'builtin' ? '仓库内置 JSON' : '个人 Vault 收藏'} · ${rec.modelId}`,
         keywords: [...rec.tags, rec.payload.notes ?? '']
       });
     }
@@ -402,6 +402,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               disabled={lessonBusy || editorDirty}
               onClick={() => {
                 if (entry.kind === 'vault' && entry.record.kind === 'lesson') { void openLesson(entry.record); return; }
+                if (entry.kind === 'vault' && entry.record.kind === 'experiment') {
+                  const id=entry.record.payload.experiment?.id;
+                  if(id){onOpenExperiment(id);onClose();}else setErrorMsg('实验记录损坏。');
+                  return;
+                }
                 if (entry.kind === 'model') {
                   onSelectModelPreset(entry.modelId);
                 } else if (entry.kind === 'preset') {

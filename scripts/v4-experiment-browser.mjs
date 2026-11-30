@@ -65,6 +65,13 @@ try{
   assert.deepEqual(imported.fit.parameterUnits,['cm/(s)','cm']);
   assert.equal(imported.fit.linearStandardErrors.residualDegreesOfFreedom,1);
   await page.screenshot({path:artifacts+'/imported-fit.png'});
+  await page.getByTestId('lab-asset-title').fill('Turn4 CSV fixture');
+  await page.getByTestId('btn-lab-save-csv').click();
+  const savedNotice=page.getByTestId('lab-asset-notice');
+  await savedNotice.filter({hasText:'已保存独立实验快照'}).waitFor();
+  const csvId=await savedNotice.getAttribute('data-experiment-id');
+  assert(csvId);
+
   await page.getByTestId('csv-input-textarea').fill('t,x\n1,2\n1,3');
   await page.getByTestId('lab-fit-error').waitFor();
   assert((await page.getByTestId('lab-csv-source').innerText()).includes('手动'));
@@ -124,6 +131,12 @@ try{
   assert(velocities.every(v=>Math.abs(v-velocities[0])<1e-10));
   assert(velocities.every(v=>Math.abs(v-.25*9.8*.25)<1e-10));
   await page.screenshot({path:artifacts+'/sweep-success.png'});
+  await page.getByTestId('lab-asset-title').fill('Turn4 Sweep fixture');
+  await page.getByTestId('btn-lab-save-sweep').click();
+  await savedNotice.filter({hasText:'Turn4 Sweep fixture'}).waitFor();
+  const sweepId=await savedNotice.getAttribute('data-experiment-id');
+  assert(sweepId&&sweepId!==csvId);
+
   await page.getByTestId('lab-sweep-count').fill('0');
   assert(await page.getByTestId('btn-lab-sweep-run').isDisabled());
   await closeLab();
@@ -131,11 +144,80 @@ try{
   await page.getByTestId('tab-lab-sweep').click();
   assert.equal(await page.getByTestId('lab-sweep-result').count(),0);
   await closeLab();
+  await page.reload();
+  await page.getByTestId('app-shell').waitFor({timeout:60000});
+  const classroomBefore=await page.getByTestId('app-shell').getAttribute('data-model-id');
+  const openPalette=async()=>{await page.keyboard.press('Control+k');await page.getByTestId('command-palette-modal').waitFor();};
+  const openFromPalette=async(id,title)=>{
+    await openPalette();
+    await page.getByTestId('command-palette-input').fill(title);
+    await page.getByTestId('palette-item-vault:experiment:'+id).click();
+    await page.getByTestId('analysis-lab-drawer').waitFor();
+  };
+  await openFromPalette(csvId,'Turn4 CSV fixture');
+  await page.getByTestId('lab-asset-notice').filter({hasText:'已重新计算保存的 CSV'}).waitFor();
+  assert.deepEqual(await download('btn-lab-export-csv-fit'),imported);
+  assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),classroomBefore);
+  await page.screenshot({path:artifacts+'/vault-csv-reopened.png'});
+  await page.getByTestId('tab-lab-saved').click();
+  await page.getByTestId('lab-asset-'+sweepId).click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=lab-sweep-replay]')?.getAttribute('data-replay-status')==='success',{},{timeout:40000});
+  const sweepReplayed=await download('btn-lab-export-sweep');
+  assert.deepEqual({...sweepReplayed,durationMs:0},{...sweep,durationMs:0});
+  assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),classroomBefore);
+  await page.screenshot({path:artifacts+'/vault-sweep-reopened.png'});
+  await closeLab();
+  await openPalette();
+  // Export genuine UI-generated ZIP, then restore in an isolated browser context.
+  const zipPending=page.waitForEvent('download');
+  await page.getByTestId('btn-vault-export-zip').click();
+  const zipDownload=await zipPending;
+  const zipBytes=await readFile(await zipDownload.path());
+  assert(zipBytes.length>100);
+  await writeFile(artifacts+'/experiment-backup.zip',zipBytes);
+  const fresh=await browser.newContext({viewport:{width:1280,height:800},acceptDownloads:true,serviceWorkers:'block'});
+  fresh.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
+  await fresh.route('**/*',route=>/^https?:/.test(route.request().url())&&!route.request().url().startsWith(origin+'/')?route.abort():route.continue());
+  page=await fresh.newPage();
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(root);
+  await page.getByTestId('app-shell').waitFor({timeout:60000});
+  await openPalette();
+  await page.locator('input[type=file][accept=".zip"]').setInputFiles({name:'experiment-backup.zip',mimeType:'application/zip',buffer:zipBytes});
+  await page.getByTestId('vault-status').filter({hasText:'已从 ZIP 恢复'}).waitFor();
+  await page.getByTestId('command-palette-input').fill('Turn4 Sweep fixture');
+  await page.getByTestId('palette-item-vault:experiment:'+sweepId).click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=lab-sweep-replay]')?.getAttribute('data-replay-status')==='success',{},{timeout:40000});
+  assert.deepEqual({...await download('btn-lab-export-sweep'),durationMs:0},{...sweep,durationMs:0});
+  await closeLab();
+  // Tamper with a derived value and recompute its digest: hash integrity alone
+  // is insufficient; actual Worker recomputation must reject it.
+  await page.evaluate(async id=>{
+    const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('physforge-workspace-vault-v2',1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    const record=await new Promise((resolve,reject)=>{const tx=db.transaction('records','readonly');const req=tx.objectStore('records').get('experiment:'+id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    const doc=record.payload.experiment;
+    const evidence=JSON.parse(doc.evidenceJson);
+    evidence.points[0].finalObservables.vBlock=999;
+    doc.evidenceJson=JSON.stringify(evidence);
+    doc.evidenceSha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(doc.evidenceJson))),v=>v.toString(16).padStart(2,'0')).join('');
+    await new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);tx.objectStore('records').put(record);});
+    db.close();
+  },sweepId);
+  await openFromPalette(sweepId,'Turn4 Sweep fixture');
+  await page.getByTestId('lab-sweep-error').filter({hasText:'differs from recomputation'}).waitFor({timeout:40000});
+  assert.equal(await page.getByTestId('lab-sweep-result').count(),0);
+  await page.screenshot({path:artifacts+'/vault-sweep-tampered-rejected.png'});
+  await closeLab();
+  // Another record is intact after rejection; independent CSV still replays.
+  await openFromPalette(csvId,'Turn4 CSV fixture');
+  await page.getByTestId('lab-asset-notice').filter({hasText:'已重新计算保存的 CSV'}).waitFor();
+  assert.deepEqual(await download('btn-lab-export-csv-fit'),imported);
+  await closeLab();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,syntheticRows:synthetic.fit.samples.length,
     imported:{source:imported.source,units:imported.selection,excluded:imported.excludedRecords,params:imported.fit.params},
     sweep:{modelId:sweep.modelId,paramUnit:sweep.paramUnit,values:sweep.requestedValues,velocities,times:sweep.points.map(p=>p.finalTime)},
-    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,errors,external},null,2));
+    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,immutableVaultSnapshots:true,indexedDbReload:true,zipRestore:true,sweepRecompute:true,rehashTamperRejected:true,unaffectedRecordReopened:true,errors,external},null,2));
   console.log('V4_EXPERIMENT_BROWSER: PASS');
 }catch(error){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(error),errors,external},null,2));throw error;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
