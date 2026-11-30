@@ -117,12 +117,12 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
   formatFormulas:(s,p)=>{
     if(p.mode==='kinetic-md-box'){
       const o=computeObservables(s,p);
-      return [{id:'thermo-first-law',label:'二维硬盘 · 约化单位 · 无热浴',latex:'E^*=\\sum_i m_i^* v_i^{*2}/2,\\quad P^*=I_{\\rm wall}^*/(4L^*t^*)',substitutedLatex:'N='+o.gasCount+',\\quad E^*='+s.kineticEnergy.toFixed(3)+(s.t>0?',\\quad P^*='+s.wallPressure.toFixed(3):'')},
-      {id:'speed-statistics',label:'气体样本，不含花粉；拟合 CDF 距离',latex:'F(v)=1-e^{-v^2/\\langle v^2\\rangle},\\quad k_BT^*=\\langle v^{*2}\\rangle/2',substitutedLatex:'v_{\\rm rms}^*='+o.rmsSpeed!.toFixed(3)+',\\quad D='+o.maxwellKs!.toFixed(4)}];
+      return [{id:'thermo-first-law',label:'二维硬盘 · 约化单位 · 无热浴',latex:'\\begin{gathered}E^*=\\sum_i m_i^* v_i^{*2}/2\\\\P^*=I_{\\rm wall}^*/(4L^*t^*)\\end{gathered}',substitutedLatex:'N='+o.gasCount+',\\quad E^*='+s.kineticEnergy.toFixed(3)+(s.t>0?',\\quad P^*='+s.wallPressure.toFixed(3):'')},
+      {id:'speed-statistics',label:'气体样本，不含花粉；拟合 CDF 距离',latex:'\\begin{gathered}F(v)=1-e^{-v^2/\\langle v^2\\rangle}\\\\k_BT^*=\\langle v^{*2}\\rangle/2\\end{gathered}',substitutedLatex:'v_{\\rm rms}^*='+o.rmsSpeed!.toFixed(3)+',\\quad D='+o.maxwellKs!.toFixed(4)}];
     }
     if(!s.cycle.valid)return [{id:'thermo-first-law',label:'无有效循环：不改写输入温度',latex:'T_H>T_C>0'}];
     const c=s.cycle;
-    return [{id:'thermo-first-law',label:'单原子理想气体 · 静态解析循环',latex:'\\Delta U=Q-W,\\quad \\eta=W_{\\rm net}/Q_{\\rm in}',substitutedLatex:'W_{\\rm net}='+c.sumWJ.toFixed(2)+'\\,\\mathrm J,\\quad \\eta='+ (100*c.efficiency).toFixed(2)+'\\%'},
+    return [{id:'thermo-first-law',label:'单原子理想气体 · 静态解析循环',latex:'\\begin{gathered}\\Delta U=Q-W\\\\\\eta=W_{\\rm net}/Q_{\\rm in}\\end{gathered}',substitutedLatex:'W_{\\rm net}='+c.sumWJ.toFixed(2)+'\\,\\mathrm J,\\quad \\eta='+ (100*c.efficiency).toFixed(2)+'\\%'},
       {id:'cycle-limit',label:p.mode==='cycle-carnot'?'理想卡诺两热源':'矩形循环实际温区上限比较',latex:'\\eta_C=1-T_{\\min}/T_{\\max}',substitutedLatex:'T_{\\min}='+c.minTemperatureK.toFixed(1)+'\\,\\mathrm K,\\quad T_{\\max}='+c.maxTemperatureK.toFixed(1)+'\\,\\mathrm K'}];
   }
 });

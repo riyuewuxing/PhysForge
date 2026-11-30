@@ -239,7 +239,7 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
     ]:[
       {id:'grid-ratio',label:'理想多副线圈 · 有效值',latex:'U_1/n_1=U_2/n_2=U_3/n_3',substitutedLatex:'U_1='+c.u1.toFixed(1)+'\\,\\mathrm V,\\;U_2='+c.u2.toFixed(1)+'\\,\\mathrm V'},
       {id:'grid-kvl',label:'原边串联电阻',latex:'U_0=U_1+I_1R_0',substitutedLatex:c.uSourceV.toFixed(1)+'='+c.u1.toFixed(1)+'+'+c.voltageDropV.toFixed(1)+'\\;\\mathrm V'},
-      {id:'grid-power',label:'电源功率与理想变压器功率分开',latex:'P_0=I_1^2R_0+P_1,\\quad P_1=P_2+P_3',substitutedLatex:c.pInW.toFixed(1)+'='+c.pLineLossW.toFixed(1)+'+'+c.pTransformerInW.toFixed(1)+'\\;\\mathrm W'}
+      {id:'grid-power',label:'电源功率与理想变压器功率分开',latex:'\\begin{gathered}P_0=I_1^2R_0+P_1\\\\P_1=P_2+P_3\\end{gathered}',substitutedLatex:c.pInW.toFixed(1)+'='+c.pLineLossW.toFixed(1)+'+'+c.pTransformerInW.toFixed(1)+'\\;\\mathrm W'}
     ];
   }
 }),{transformerDiagramBounds,fitTransformerViewport,transformerBoundsFit});

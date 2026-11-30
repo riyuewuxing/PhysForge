@@ -707,7 +707,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         latex: 'r=\\frac{mv}{|q|B_2}',
         substitutedLatex: `r=${scientificLatex(state.spectrometerRadiusM)}\\text{ m}` }];
       case 'cyclotron': return [{ id, label: '理想经典上限 / 当前动能 / 终止预测（有限装置）',
-        latex: 'K_{\\mathrm{lim}}=\\frac{q^2B^2R^2}{2m},\\quad \\Delta K=qU\\cos\\phi',
+        latex: '\\begin{gathered}K_{\\mathrm{lim}}=\\frac{q^2B^2R^2}{2m}\\\\\\Delta K=qU\\cos\\phi\\end{gathered}',
         substitutedLatex: `\\begin{aligned}K_{\\mathrm{lim}}&=${scientificLatex(state.cyclotronAnalyticalEnergyJ)}\\text{ J},\\\\K_{\\mathrm{now}}&=${scientificLatex(state.cyclotron?.energyJ??0)}\\text{ J},\\\\K_{\\mathrm{end}}&=${scientificLatex(state.cyclotronMaxEnergyJ)}\\text{ J},\\\\\\phi&=${(state.cyclotron?.phaseSlip??0).toFixed(3)}\\text{ rad}\\end{aligned}` }];
       case 'hall-sensor': return [{ id, label: '霍尔电势差 U_H=V下−V上（载流子电荷含符号）',
         latex: 'U_H=\\frac{IB}{nq_cd}',

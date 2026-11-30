@@ -345,7 +345,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
       {
         id: 'sandbox-momentum',
         label: `碰撞动量与能量监测（${state.terminal==='engine-unavailable'?'加载失败，请复位重试':state.rapierActive ? 'Rapier2D WASM 已接管' : '正在按需加载 WASM，物理时间暂停'}）`,
-        latex: 'p_x = \\sum m_i v_{ix}, \\quad E_k = \\sum (\\frac{1}{2}m_i v_i^2+\\frac{1}{2}I_i\\omega_i^2)',
+        latex: '\\begin{gathered}p_x = \\sum m_i v_{ix}\\\\E_k = \\sum (\\frac{1}{2}m_i v_i^2+\\frac{1}{2}I_i\\omega_i^2)\\end{gathered}',
         substitutedLatex: `p_x = ${(obs.totalMomentumX ?? 0).toFixed(2)}\\text{ kg}\\cdot\\text{m/s},\\; E_k = ${(obs.kineticEnergy ?? 0).toFixed(2)}\\text{ J}`
       }
     ];

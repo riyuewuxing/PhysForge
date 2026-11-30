@@ -123,11 +123,11 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
   formatFormulas:(s,p)=>{
     if(s.mode==='rutherford'){
       const r=s.rutherford;
-      return [{id:'rutherford-bohr',label:'固定重靶核、经典点库仑近似',latex:'a=\\frac{k_e Z_1Z_2e^2}{2K_\\alpha},\\quad\\theta=2\\operatorname{atan2}(a,|b|)',substitutedLatex:'\\theta='+r.analyticalAngleDeg.toFixed(4)+'^\\circ'},
-      {id:'rutherford-distance',label:'最近距离与真实数值轨迹',latex:'r_{\\min}=a+\\sqrt{a^2+b^2},\\quad E=K+U',substitutedLatex:'r_{\\min}='+r.minDistanceFm.toFixed(4)+'\\,\\mathrm{fm}'}];
+      return [{id:'rutherford-bohr',label:'固定重靶核、经典点库仑近似',latex:'\\begin{gathered}a=\\frac{k_e Z_1Z_2e^2}{2K_\\alpha}\\\\\\theta=2\\operatorname{atan2}(a,|b|)\\end{gathered}',substitutedLatex:'\\theta='+r.analyticalAngleDeg.toFixed(4)+'^\\circ'},
+      {id:'rutherford-distance',label:'最近距离与真实数值轨迹',latex:'\\begin{gathered}r_{\\min}=a+\\sqrt{a^2+b^2}\\\\E=K+U\\end{gathered}',substitutedLatex:'r_{\\min}='+r.minDistanceFm.toFixed(4)+'\\,\\mathrm{fm}'}];
     }
     const b=s.bohr;
-    return [{id:'rutherford-bohr',label:'氢原子 n-only 能级（模型，不是电子路径）',latex:'E_n=-13.6/n^2\\,\\mathrm{eV},\\quad\\lambda=hc/\\Delta E',substitutedLatex:'n='+p.excitedLevelN+',\\quad N_{\\rm shown}='+b.spectralLines.length},
+    return [{id:'rutherford-bohr',label:'氢原子 n-only 能级（模型，不是电子路径）',latex:'\\begin{gathered}E_n=-13.6/n^2\\,\\mathrm{eV}\\\\\\lambda=hc/\\Delta E\\end{gathered}',substitutedLatex:'n='+p.excitedLevelN+',\\quad N_{\\rm shown}='+b.spectralLines.length},
       {id:'bohr-population',label:p.populationMode==='ensemble'?'多原子全部可选 n 对':'一个原子的最大条数级联示例',latex:p.populationMode==='ensemble'?'N_{\\rm max}=n(n-1)/2':'N_{\\rm max}=n-1',substitutedLatex:'N_{\\rm max}='+ (p.populationMode==='ensemble'?b.totalCombinationLines:b.maxSingleAtomLines)}];
   }
 });

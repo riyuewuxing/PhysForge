@@ -72,7 +72,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     return [
       {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:'F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N,\\quad a_1='+o.a1!.toFixed(3)+',\\quad a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}'},
       {id:'critical',label:'真正越界时的临界位置（不是必然分离）',latex:'s_c=-\\frac{m_1F}{m_2k}',substitutedLatex:'s_c='+(-p.mass1*f/(p.mass2*p.springK)).toFixed(3)+'\\,\\mathrm m'},
-      {id:'energy',label:'实际机械能与外力功',latex:'E=K+U_s+U_g,\\quad E-E_0=W',substitutedLatex:'E-E_0='+(o.energy!-s.initialEnergy).toFixed(3)+',\\quad W='+s.externalWork.toFixed(3)+'\\,\\mathrm J'}
+      {id:'energy',label:'实际机械能与外力功',latex:'\\begin{gathered}E=K+U_s+U_g\\\\E-E_0=W\\end{gathered}',substitutedLatex:'E-E_0='+(o.energy!-s.initialEnergy).toFixed(3)+',\\quad W='+s.externalWork.toFixed(3)+'\\,\\mathrm J'}
     ];
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{

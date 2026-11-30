@@ -138,7 +138,7 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
     return [{id:'einstein-compton',label:pe.stoppingDefined?'爱因斯坦光电效应方程':p.intensityRel===0?'关光 · 无电流':'低于或等于阈频 · 无逸出',
       latex:pe.stoppingDefined?'h\\nu-W_0=eU_c':p.intensityRel===0?'P=0,\\quad I=0':'h\\nu\\le W_0,\\quad I=0',
       substitutedLatex:pe.stoppingDefined?'U_c='+pe.stoppingVoltageV.toFixed(3)+'\\,\\mathrm V,\\quad U_{AK}='+p.anodeVoltageV.toFixed(2)+'\\,\\mathrm V,\\quad I='+pe.currentMa.toFixed(3)+'\\,\\mathrm{mA}':'h\\nu='+pe.photonEnergyEv.toFixed(3)+'\\,\\mathrm{eV},\\quad I=0'},
-      {id:'frequency-energy',label:'阈上理论最大初动能；不是阈下负动能',latex:'E_{km}=h\\nu-W_0\\quad(\\nu>\\nu_0),\\quad \\nu_0=W_0/h',
+      {id:'frequency-energy',label:'阈上理论最大初动能；不是阈下负动能',latex:'\\begin{gathered}E_{km}=h\\nu-W_0\\quad(\\nu>\\nu_0)\\\\\\nu_0=W_0/h\\end{gathered}',
       substitutedLatex:'\\nu_0='+ (pe.cutoffFreqHz/1e14).toFixed(4)+'\\times10^{14}\\,\\mathrm{Hz}'+(pe.thresholdPassed?',\\quad E_{km}='+pe.maxKineticEv.toFixed(4)+'\\,\\mathrm{eV}':'')}];
   }
 });

@@ -485,7 +485,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     const normalized=params.mode==='dipole-point-charges';
     return [
       {id:'electrostatic-state',label:normalized?'归一化场强与电势（δ=0.01m）':'匀强场电势梯度',
-        latex:normalized?'\\varphi^*=\\sum_i\\frac{q_i^*}{\\sqrt{r_i^2+\\delta^2}},\\quad\\mathbf E^*=-\\nabla\\varphi^*':'\\mathbf E=-\\nabla\\varphi',
+        latex:normalized?'\\begin{gathered}\\varphi^*=\\sum_i\\frac{q_i^*}{\\sqrt{r_i^2+\\delta^2}}\\\\\\mathbf E^*=-\\nabla\\varphi^*\\end{gathered}':'\\mathbf E=-\\nabla\\varphi',
         substitutedLatex:(normalized?'\\varphi^*=':'\\varphi=')+o.phi!.toFixed(3)+(normalized?'':'\\,\\mathrm V')+',\\quad '+(normalized?'|E^*|=':'|E|=')+o.eMag!.toFixed(3)+(normalized?'':'\\,\\mathrm{V/m}')},
       {id:'electrostatic-energy',label:'单位质量试探粒子能量守恒',
         latex:normalized?'K+\\eta\\varphi^*=\\mathrm{const}':'K+q\\varphi=\\mathrm{const}',substitutedLatex:'E_{\\rm tot}='+o.totalEnergy!.toFixed(4)+'\\,\\mathrm J'}

@@ -5019,6 +5019,74 @@ async function auditV4VisualClosure(browser,origin,phase){
   console.log('VISUAL_V4_CLOSURE: PASS');
 }
 
+// Lightweight formula layout gate, separate from the full physics/visual audit.
+// Default: one initial preset per catalog model. Scope via PHYSFORGE_FORMULA_MODELS;
+// opt into all presets only for impacted models with PHYSFORGE_FORMULA_ALL_PRESETS=1.
+async function auditFormulaLayout(browser,origin){
+  const {simulationCatalog}=await import(pathToFileURL(path.resolve(SCRIPT_DIR,'../simulations/catalog.ts')).href);
+  const ids=simulationCatalog.map(entry=>entry.meta.id);
+  const requested=(process.env.PHYSFORGE_FORMULA_MODELS??'').split(',').map(s=>s.trim()).filter(Boolean);
+  if(requested.some(id=>!ids.includes(id))||new Set(requested).size!==requested.length)throw Error('Unknown or duplicate formula model');
+  const models=requested.length?requested:ids,allPresets=process.env.PHYSFORGE_FORMULA_ALL_PRESETS==='1';
+  if(allPresets&&!requested.length)throw Error('All-preset formula layout audit requires explicit impacted models');
+  const viewport={width:1024,height:768},results=[],inventory=[];
+  const context=await browser.newContext({viewport,deviceScaleFactor:1,serviceWorkers:'block'});
+  const page=await context.newPage();
+  page.setDefaultTimeout(8000);
+  let errors=[],externalRequests=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
+  page.on('request',r=>{if(/^https?:/i.test(r.url())&&!r.url().startsWith(origin))externalRequests.push(r.url())});
+  const measure=()=>page.getByTestId('formula-card').evaluate(card=>({
+    items:[...card.querySelectorAll('[data-formula-id]')].map(item=>({id:item.dataset.formulaId,rows:[...item.querySelectorAll(':scope > .overflow-x-auto')].map(n=>({available:n.clientWidth,required:n.scrollWidth,tex:n.querySelector('annotation[encoding="application/x-tex"]')?.textContent??'',rendered:!!n.querySelector('.katex')}))})),
+    katexErrors:card.querySelectorAll('.katex-error').length
+  }));
+  const save=()=>fs.writeFileSync(path.join(OUT_DIR,'summary-formula-layout.json'),JSON.stringify({viewport,models,allPresets,inventory,results,scope:'right control formula layout; not physical equation certification'},null,2));
+  try{
+    for(const model of models){
+      errors=[];externalRequests=[];
+      const url=new URL(origin);url.searchParams.set('model',model);
+      await page.goto(url.toString(),{waitUntil:'domcontentloaded',timeout:12000});
+      await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
+      const card=page.getByTestId('formula-card'),toggle=page.getByTestId('btn-toggle-formula-values'),select=page.getByTestId('preset-select');
+      await card.waitFor({state:'visible'});await page.evaluate(()=>document.fonts.ready);
+      const initial=await select.inputValue(),presets=allPresets?await select.locator('option').evaluateAll(ns=>ns.map(n=>n.value).filter(Boolean)):[initial];
+      if(!initial||!presets.includes(initial))throw Error('Missing initial preset '+model);
+      inventory.push({model,presets});
+      for(const preset of presets){
+        const result={model,preset,status:'NOT_RUN'};
+        try{
+          if(await select.inputValue()!==preset)await selectPreset(page,preset,true);
+          if(await toggle.getAttribute('aria-pressed')==='true')await toggle.click();
+          await page.waitForFunction(()=>document.querySelector('[data-testid="btn-toggle-formula-values"]')?.getAttribute('aria-pressed')==='false');
+          await card.scrollIntoViewIfNeeded();
+          result.symbolic=await measure();
+          await toggle.click();
+          await page.waitForFunction(()=>document.querySelector('[data-testid="btn-toggle-formula-values"]')?.getAttribute('aria-pressed')==='true');
+          result.numeric=await measure();
+          result.issues=[];
+          for(const mode of ['symbolic','numeric']){
+            const m=result[mode];
+            if(!m.items.length||m.katexErrors)result.issues.push(mode+': missing formulas or KaTeX error');
+            for(const f of m.items){
+              if(!f.rows.length)result.issues.push(mode+': no rows '+f.id);
+              for(const row of f.rows)if(!row.rendered||!row.tex||row.available<1||row.required>row.available+1)result.issues.push(mode+': '+f.id+' '+row.available+'/'+row.required);
+            }
+          }
+          result.status=result.issues.length||errors.length||externalRequests.length?'FAIL':'PASS';
+        }catch(error){result.status='FAIL';result.error=String(error)}
+        result.errors=[...errors];result.externalRequests=[...externalRequests];
+        results.push(result);save();
+        if(result.status==='FAIL')await page.screenshot({path:path.join(OUT_DIR,model+'-'+preset+'-formula-failure.png'),timeout:4000}).catch(()=>{});
+        console.log(JSON.stringify({model,preset,status:result.status,issues:result.issues,error:result.error}));
+      }
+    }
+  }finally{save();await context.close()}
+  if(results.length!==inventory.reduce((n,r)=>n+r.presets.length,0)||inventory.length!==models.length||results.some(r=>r.status!=='PASS'))throw Error('Formula layout gate failed; see summary-formula-layout.json');
+  console.log('VISUAL_FORMULA_LAYOUT: PASS '+results.length+' scenarios');
+}
+
 async function main() {
   if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
     throw new Error('apps/web/dist/index.html is missing. Run `pnpm build` before the visual audit.');
@@ -5039,6 +5107,10 @@ async function main() {
   try {
     browser = await launchBrowser();
     const focus=process.env.PHYSFORGE_VISUAL_FOCUS??'';
+    if(focus==='FORMULALAYOUT'){
+      if(phase==='offline')throw Error('Formula layout focus requires online local-browser scenarios');
+      await auditFormulaLayout(browser,origin);return;
+    }
     if(focus&&!['F10','F11','F12','P0','FORMULA','V4VISUAL'].includes(focus))throw Error('Unknown visual focus '+focus);
     if(focus==='V4VISUAL'){await auditV4VisualClosure(browser,origin,phase);return;}
     if(focus==='P0'){

@@ -79,7 +79,7 @@ export const wave2dRippleFdtdPlugin = Object.assign(defineSimulationPlugin<WaveF
   renderCanvas:renderRipple,
   formatFormulas:(s,p)=>{
     const o=computeObservables(s,p),f=(n:number|undefined,d=3)=>n===undefined?'\\text{—}':n.toFixed(d),c=p.waveSpeed,lambda=p.wavelengthCells*DX;
-    const common=[{id:'fdtd-cfl',label:'实际物理步长与 CFL',latex:'r=c_0\\Delta t/\\Delta x<1/\\sqrt2',substitutedLatex:'\\begin{aligned}\\Delta t&='+s.fdtdRef.dt.toFixed(5)+'\\text{ s}\\\\r&='+s.courantNumber.toFixed(3)+'\\\\t_{\\rm field}&='+s.fieldTime.toFixed(3)+'\\text{ s}\\end{aligned}'},{id:'fdtd-screen',label:'实际时间窗内均方位移（非能流）',latex:'\\langle u^2\\rangle_j=\\frac1N\\sum_{k=1}^N u^2(x_S,y_j,t_k)',substitutedLatex:'\\begin{aligned}N&='+s.screenAverageSamples+'\\\\\\langle u^2\\rangle_0&='+f(o.centerScreenIntensity,5)+'\\end{aligned}'}];
+    const common=[{id:'fdtd-cfl',label:'实际物理步长与 CFL',latex:'r=c_0\\Delta t/\\Delta x<1/\\sqrt2',substitutedLatex:'\\begin{aligned}\\Delta t&='+s.fdtdRef.dt.toFixed(5)+'\\text{ s}\\\\r&='+s.courantNumber.toFixed(3)+'\\\\t_{\\rm field}&='+s.fieldTime.toFixed(3)+'\\text{ s}\\end{aligned}'},{id:'fdtd-screen',label:'实际时间窗内均方位移（非能流）',latex:'\\begin{gathered}\\langle u^2\\rangle_j=\\\\\\frac1N\\sum_{k=1}^N u^2(x_S,y_j,t_k)\\end{gathered}',substitutedLatex:'\\begin{aligned}N&='+s.screenAverageSamples+'\\\\\\langle u^2\\rangle_0&='+f(o.centerScreenIntensity,5)+'\\end{aligned}'}];
     if(!s.geometry.valid)return [...common,{id:'invalid',label:'请求不可实现',latex:'a<d',substitutedLatex:'\\text{开口重叠，请调整参数}'}];
     if(p.mode==='double-slit'){
       const d=s.geometry.separationCells*DX,L=(s.screenI-s.wallI)*DX,first=d>lambda?lambda/2*Math.sqrt(1+4*L*L/(d*d-lambda*lambda)):undefined;

@@ -122,9 +122,9 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     return {width:900,height:440,viewBox:{minX:-margin,maxX:span+margin+Math.max(s.vA,s.vB)*.5,minY:-lane*2.9,maxY:lane*2.9},title:'一维质点追及相遇（分行仅为示意）',primitives};
   },
   formatFormulas:(s,p)=>[
-    {id:'chase-eq',label:'有向位置差与相对速度',latex:String.raw`\Delta x=x_B-x_A,\quad\dot{\Delta x}=v_B-v_A`,substitutedLatex:`\\Delta x=${(s.xB-s.xA).toFixed(3)}\\,\\mathrm m`},
+    {id:'chase-eq',label:'有向位置差与相对速度',latex:String.raw`\begin{gathered}\Delta x=x_B-x_A\\\dot{\Delta x}=v_B-v_A\end{gathered}`,substitutedLatex:`\\Delta x=${(s.xB-s.xA).toFixed(3)}\\,\\mathrm m`},
     {id:'chase-kinematics',label:'每个恒加速度段独立求解；停止后 a=0',latex:String.raw`x=x_s+v_s\tau+\tfrac12a\tau^2`,substitutedLatex:`v_A=${s.vA.toFixed(2)},\\;v_B=${s.vB.toFixed(2)}\\,\\mathrm{m/s}`},
-    {id:'chase-gap',label:'实际间距与历史最小间距',latex:String.raw`d=|\Delta x|,\quad d_{\min}=\min_{0\le u\le t}d(u)`,substitutedLatex:`d_{\\min}=${s.minGap.toFixed(3)}\\,\\mathrm m`}
+    {id:'chase-gap',label:'实际间距与历史最小间距',latex:String.raw`\begin{gathered}d=|\Delta x|\\d_{\min}=\min_{0\le u\le t}d(u)\end{gathered}`,substitutedLatex:`d_{\\min}=${s.minGap.toFixed(3)}\\,\\mathrm m`}
   ],
   renderCanvas:(ctx,s,p,vp,layers)=>{
     const m=createWorldMapper(vp),paper=vp.theme==='projector',{extent,lane,maxX:span}=chaseSceneLayout(s,p);
