@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Archive, FolderSync, Plus, Search, Upload, X } from 'lucide-react';
 import { validateLessonForUse } from '../lessons/lessonValidation.js';
 import { LessonEditorPanel } from '../lessons/LessonEditorPanel.js';
+import { createDemoLesson, lessonDemoCatalog } from '../lessons/lessonDemos.js';
 import { applyLessonEdit, emptyLessonHistory, recordLessonEdit, lessonHistoryStep, type LessonEdit } from '../lessons/lessonEditing.js';
 import { simulationCatalog } from '@physforge/simulations/catalog';
 import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
@@ -196,6 +197,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       objectives: [], segments: [captureSegment()] }, null);
     setHistory(emptyLessonHistory()); setEditorDirty(false);
   });
+  const handleCreateDemo = (id: string) => runLessonAction(async () => {
+    if (editorDirty) return;
+    const lesson = await createDemoLesson(id, crypto.randomUUID());
+    await persistLesson(lesson, null);
+    setHistory(emptyLessonHistory()); setEditorDirty(false);
+    setStatusMsg('已创建示范课独立副本，可直接修改或演说');
+  });
   const handleEdit = (edit: LessonEdit) => runLessonAction(async () => {
     if (!activeLesson) return;
     const next = applyLessonEdit(activeLesson, edit);
@@ -371,6 +379,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {errorMsg && <span role="alert" data-testid="vault-error" className="text-rose-400 font-semibold break-words max-w-full">{errorMsg}</span>}
         </div>
 
+        <details className="px-4 py-2 border-b text-xs shrink-0" style={{ borderColor: 'var(--pf-border)' }}>
+          <summary className="cursor-pointer">三套示范课（创建独立可编辑副本）</summary>
+          <div className="mt-2 flex flex-wrap gap-2">{lessonDemoCatalog.map(d=><button type="button" key={d.id} data-testid={'demo-lesson-' + d.id}
+            className="border rounded px-2 py-1 hover:bg-sky-500/10 disabled:opacity-40" disabled={lessonBusy || editorDirty}
+            onClick={()=>void handleCreateDemo(d.id)}>{d.title}</button>)}</div>
+        </details>
         {activeLesson && <LessonEditorPanel key={activeLesson.id} lesson={activeLesson} currentScene={captureScene()}
           busy={lessonBusy} canUndo={history.past.length > 0} canRedo={history.future.length > 0}
           onEdit={handleEdit} onUndo={() => void handleHistory('undo')} onRedo={() => void handleHistory('redo')}
