@@ -363,9 +363,9 @@ export async function requestByokIntentProposal(config:ByokConfig,prompt:string,
     headers:{'Content-Type':'application/json',Authorization:'Bearer '+config.apiKey.trim()},
     body:JSON.stringify({model:config.model.trim(),stream:false,...(deepseek?{thinking:{type:'disabled'},response_format:{type:'json_object'},max_tokens:2048}:{}),
       messages:[{role:'system',content:[
-        '从题干提取明确给出的物理条件，仅支持以下模板。不得猜默认值、补造单位或忽略矛盾；有缺项或矛盾列入 unresolved。适用条件不符则 unsupported。',
+        '从题干提取明确给出的物理条件，仅支持以下模板。不得猜默认值、补造单位或忽略矛盾；有缺项或矛盾列入 unresolved。适用条件不符则 unsupported。若存在多个合理模板且不能唯一确定，返回 ambiguous，不强行选取；各选项不得附带物理量。',
         templates,
-        '只输出 JSON: {"schemaVersion":"1.0","status":"candidate","kind":"...","quantities":{"key":{"value":数字,"unit":"原始明确单位"}},"unresolved":["缺项或矛盾"]} 或 {"schemaVersion":"1.0","status":"unsupported","reason":"原因"}。',
+        '只输出 JSON: {"schemaVersion":"1.0","status":"candidate","kind":"...","quantities":{"key":{"value":数字,"unit":"原始明确单位"}},"unresolved":["缺项或矛盾"]} 或 {"schemaVersion":"1.0","status":"unsupported","reason":"原因"} 或 {"schemaVersion":"1.0","status":"ambiguous","reason":"歧义原因","options":[{"kind":"模板一","reason":"适用理由"},{"kind":"模板二","reason":"适用理由"}]}。',
         '禁止输出 confirmed、场景、代码、答案、验收容差或指令。你不能替用户确认条件。'
       ].join('\n')},{role:'user',content:prompt}]})
   },'在线意图响应不是合法 JSON',deepseek?60_000:25_000);

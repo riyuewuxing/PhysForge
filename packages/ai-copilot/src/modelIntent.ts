@@ -196,12 +196,18 @@ export function exampleIntent(kind:IntentKind):ModelIntent{
 const CandidateSchema=z.discriminatedUnion('status',[
   z.strictObject({schemaVersion:z.literal('1.0'),status:z.literal('candidate'),kind:z.enum(intentKinds),
     quantities:z.record(z.string().min(1).max(64),Quantity),unresolved:z.array(z.string().max(240)).max(12)}),
+  z.strictObject({schemaVersion:z.literal('1.0'),status:z.literal('ambiguous'),reason:z.string().trim().min(1).max(400),
+    options:z.array(z.strictObject({kind:z.enum(intentKinds),reason:z.string().trim().min(1).max(240)})).min(2).max(5)}),
   z.strictObject({schemaVersion:z.literal('1.0'),status:z.literal('unsupported'),reason:z.string().trim().min(1).max(400)})
 ]);
 export type IntentProposal=z.infer<typeof CandidateSchema>;
 export function parseIntentProposal(raw:unknown):IntentProposal{
   const proposal=CandidateSchema.parse(raw);
   if(proposal.status==='unsupported')return proposal;
+  if(proposal.status==='ambiguous'){
+    if(new Set(proposal.options.map(o=>o.kind)).size!==proposal.options.length)throw Error('候选模板重复。');
+    return proposal;
+  }
   const fields=INTENT_TEMPLATES[proposal.kind].fields;
   for(const [key,q] of Object.entries(proposal.quantities)){
     const f=fields.find(f=>f.key===key);

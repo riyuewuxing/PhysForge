@@ -184,7 +184,7 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl h-full border-l p-5 flex flex-col gap-4 overflow-y-auto"
+        className="w-full max-w-xl h-full border-l p-5 flex flex-col gap-4 min-w-0 overflow-x-hidden overflow-y-auto"
         style={{ backgroundColor: 'var(--pf-bg)', borderColor: 'var(--pf-border)', color: 'var(--pf-text)' }}
         onClick={(e) => e.stopPropagation()}
       >

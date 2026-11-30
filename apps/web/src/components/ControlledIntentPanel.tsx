@@ -19,12 +19,14 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
   const [source,setSource]=useState('手动填写');
   const [unresolved,setUnresolved]=useState<readonly string[]>([]);
   const [error,setError]=useState('');
+  const [ambiguity,setAmbiguity]=useState<Extract<IntentProposal,{status:'ambiguous'}>|null>(null);
+  const [rejected,setRejected]=useState(false);
   const [result,setResult]=useState<IntentVerificationResult|null>(null);
   const [replay,setReplay]=useState<ImportedIntentEvidence|null>(null);
   const [replayMatched,setReplayMatched]=useState(false);
   const task=useRef<AbortController|null>(null);
   const revision=useRef(0);
-  const clear=()=>{revision.current++;setConfirmed(false);setResult(null);setError('');setReplay(null);setReplayMatched(false);};
+  const clear=()=>{revision.current++;setConfirmed(false);setResult(null);setError('');setReplay(null);setReplayMatched(false);setAmbiguity(null);setRejected(false);};
   useEffect(()=>{
     clear();setKind('');setDraft({});setUnresolved([]);setSource('手动填写');
   },[prompt]);
@@ -41,7 +43,7 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
     setSource('内置教学示例（非题干提取）');setUnresolved([]);
   };
   const edit=(key:string,patch:Partial<Draft[string]>)=>{
-    clear();setSource('已手动编辑（须重新确认）');setDraft(previous=>({...previous,[key]:{...previous[key]!,...patch}}));
+    clear();setSource('已手动编辑');setDraft(previous=>({...previous,[key]:{...previous[key]!,...patch}}));
   };
   const run=async<T,>(action:(signal:AbortSignal)=>Promise<T>,accept:(value:T)=>void)=>{
     setError('');setResult(null);setReplayMatched(false);
@@ -58,9 +60,10 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
     }
   };
   const extract=()=>{
-    clear();setKind('');setDraft({});setUnresolved([]);setSource(online?'在线 AI 候选（未确认）':'离线精确提取（未确认）');
+    clear();setKind('');setDraft({});setUnresolved([]);setSource(online?'在线 AI 候选':'离线精确提取');
     void run(async signal=>online?extractOnline(prompt,signal):parseStructuredIntentText(prompt),proposal=>{
       if(proposal.status==='unsupported'){setError(proposal.reason);return;}
+      if(proposal.status==='ambiguous'){setAmbiguity(proposal);return;}
       setKind(proposal.kind);setUnresolved(proposal.unresolved);
       const fields=INTENT_TEMPLATES[proposal.kind].fields;
       setDraft(Object.fromEntries(fields.map(f=>{
@@ -68,8 +71,9 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
       })));
     });
   };
+  const rejectDraft=()=>{clear();setKind('');setDraft({});setUnresolved([]);setSource('手动填写');setRejected(true);};
   const importEvidence=(file:File)=>{
-    clear();setKind('');setDraft({});setUnresolved([]);setSource('导入历史证据（须重新确认）');
+    clear();setKind('');setDraft({});setUnresolved([]);setSource('导入历史证据');
     void run(async()=>{
       if(file.size>MAX_INTENT_EVIDENCE_BYTES)throw Error('证据文件超过 256 KiB。');
       return readIntentEvidence(await file.text());
@@ -110,7 +114,7 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
     const a=document.createElement('a');a.href=url;a.download='physforge-verified-intent.json';a.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
-  return <section data-testid="controlled-intent-panel" className="rounded-xl border p-3 space-y-3 text-xs" style={{borderColor:'var(--pf-border)'}}>
+  return <section data-testid="controlled-intent-panel" className="min-w-0 rounded-xl border p-3 space-y-3 text-xs break-words" style={{borderColor:'var(--pf-border)'}}>
     <div className="font-bold text-sm">受控建模 · 独立物理验证</div>
     <p className="opacity-80">仅支持下列明确物理条件。AI 只能提取候选，必须由你核对；本地独立公式和实际时刻/事件校验不由 AI 决定。不能保证自由题干的完整语义。</p>
     <button type="button" data-testid="btn-extract-intent" disabled={busy||!prompt.trim()} onClick={extract}
@@ -122,18 +126,25 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
     </label>
     {replay&&<div data-testid="intent-replay-state" className="rounded border p-2 space-y-1">
       <div>{replayMatched?'历史证据重放一致（不证明文件来源）':'历史记录未被信任：须确认条件并重新运行独立验证。'}</div>
-      <button type="button" data-testid="btn-discard-intent-replay" disabled={busy} onClick={()=>{clear();setSource('历史条件转为手动草稿（须重新确认）');}}
+      <button type="button" data-testid="btn-discard-intent-replay" disabled={busy} onClick={()=>{clear();setSource('历史条件转为手动草稿');}}
         className="rounded border px-2 py-1">放弃历史比对，保留条件</button>
     </div>}
     <details className="opacity-80"><summary className="cursor-pointer">离线逐行格式示例</summary><pre className="whitespace-pre-wrap">{'kind=horizontal-conveyor\nmassBlock=2 kg\nmuBlockCarrier=0.25 1\nbeltVelocity=4 m/s\nblockInitialV=0 m/s\ntime=250 ms'}</pre></details>
+    {ambiguity&&<div data-testid="intent-ambiguity" className="rounded border p-2 space-y-2 break-words">
+      <div className="font-semibold text-amber-400">存在多个可能模板，尚未选择</div><div>{ambiguity.reason}</div>
+      {ambiguity.options.map(o=><div key={o.kind}><button type="button" data-testid={'intent-option-'+o.kind} disabled={busy} className="rounded border px-2 py-1 text-left" onClick={()=>{setTemplate(o.kind);setSource('用户选择候选模板（空草稿）');}}>{INTENT_TEMPLATES[o.kind].title}</button><div>{o.reason}</div></div>)}
+      <div>选择只会打开空白草稿；须自行核对物理量和模型假设。</div>
+    </div>}
+    {(template||ambiguity)&&<button type="button" data-testid="btn-reject-intent" disabled={busy} onClick={rejectDraft} className="rounded border px-2 py-1">拒绝候选 / 清空条件</button>}
+    {rejected&&<div data-testid="intent-rejected" role="status">已拒绝，未保留候选条件或验证结果。</div>}
     <label className="flex flex-col gap-1">验证模板
       <select data-testid="intent-kind" value={kind} disabled={busy} onChange={e=>setTemplate(e.target.value as IntentKind|'')}
-        className="rounded-lg border p-2" style={{background:'var(--pf-surface-elevated)'}}>
+        className="min-w-0 max-w-full rounded-lg border p-2" style={{background:'var(--pf-surface-elevated)'}}>
         <option value="">选择受控模型（无默认猜测）</option>
         {intentKinds.map(k=><option key={k} value={k}>{INTENT_TEMPLATES[k].title}</option>)}
       </select>
     </label>
-    {template&&<><div className="flex justify-between items-center gap-2"><span data-testid="intent-source">{source} · {confirmed?'用户已确认条件':'待用户确认'}</span>
+    {template&&<><div className="flex flex-wrap justify-between items-center gap-2"><span data-testid="intent-source">{source} · {confirmed?'用户已确认条件':'待用户确认'}</span>
       <button type="button" data-testid="btn-intent-example" disabled={busy} onClick={loadExample} className="rounded border px-2 py-1">载入示例</button></div>
       <div className="rounded border p-2 space-y-1" data-testid="intent-assumptions">{template.assumptions.map(t=><div key={t}>{t}</div>)}</div>
       <div className="grid gap-2">{template.fields.map(f=><label key={f.key} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_70px] items-center gap-2">
@@ -143,7 +154,7 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
         <input data-testid={'intent-unit-'+f.key} aria-label={f.label+'单位'} value={draft[f.key]?.unit??f.unit} disabled={busy}
           onChange={e=>edit(f.key,{unit:e.target.value})} className="min-w-0 border rounded p-1.5"/>
       </label>)}</div>
-      {unresolved.length>0&&<div data-testid="intent-unresolved" className="rounded border p-2 text-amber-400">提取时发现的问题（须核对和解决）：{unresolved.map((x,i)=><div key={i}>{x}</div>)}</div>}
+      {unresolved.length>0&&<div data-testid="intent-unresolved" className="rounded border p-2 text-amber-400">{confirmed?'提取时记录的问题（用户声明已处理）：':'提取时发现的问题（须核对和解决）：'}{unresolved.map((x,i)=><div key={i}>{x}</div>)}</div>}
       <label className="flex items-start gap-2"><input data-testid="intent-confirmed" type="checkbox" checked={confirmed} disabled={busy}
         onChange={e=>{setConfirmed(e.target.checked);setResult(null);setError('');setReplayMatched(false);}}/>
         <span>我已核对全部数值、原始单位和模型假设，已解决缺项或矛盾。不是由 AI 代为确认。</span></label>
@@ -167,7 +178,7 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
         onClick={()=>{if(result.status==='verified'&&result.scene&&confirmed)onApply(result.scene);}}
         className="rounded-lg bg-emerald-500 px-3 py-2 text-slate-950 font-semibold disabled:opacity-40">载入已验证场景初态</button>
       {result.status==='verified'&&<button type="button" data-testid="btn-export-verified-intent" disabled={busy}
-        onClick={downloadEvidence} className="rounded border px-3 py-2 ml-2">导出独立验证证据 JSON</button>}
+        onClick={downloadEvidence} className="rounded border px-3 py-2 mt-1">导出独立验证证据 JSON</button>}
       <div className="opacity-80">载入的是场景初态，并非验证结束时刻。通过仅针对上表所列条件、目标和参考值；导出记录不包含题干或 API 密钥，不等于题意认证。</div>
     </div>}
   </section>;

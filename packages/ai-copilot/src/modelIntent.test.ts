@@ -44,6 +44,15 @@ describe('application-owned intent verification',()=>{
     expect(parseStructuredIntentText('解释相对论')).toMatchObject({status:'unsupported'});
     expect(parseStructuredIntentText('kind=horizontal-conveyor\ntime=250 ms')).toMatchObject({status:'candidate',unresolved:expect.any(Array)});
   });
+  it('requires distinct known options and forbids quantities in ambiguous responses',()=>{
+    const proposal={schemaVersion:'1.0',status:'ambiguous',reason:'充放电未说明',options:[{kind:'rc-charge',reason:'充电'},{kind:'rc-discharge',reason:'放电'}]};
+    expect(parseIntentProposal(proposal)).toEqual(proposal);
+    expect(()=>parseIntentProposal({...proposal,confirmed:true})).toThrow();
+    expect(()=>parseIntentProposal({...proposal,options:[proposal.options[0],proposal.options[0]]})).toThrow('重复');
+    expect(()=>parseIntentProposal({...proposal,options:[proposal.options[0]]})).toThrow();
+    expect(()=>parseIntentProposal({...proposal,options:[proposal.options[0],{kind:'unknown',reason:'未知'}]})).toThrow();
+    expect(()=>parseIntentProposal({...proposal,options:[proposal.options[0],{...proposal.options[1],quantities:{}}]})).toThrow();
+  });
   it('rejects AI self-confirmation and cannot accept its own answer as reference',()=>{
     const intent=exampleIntent('rc-charge');
     const candidate={schemaVersion:'1.0',status:'candidate',kind:intent.kind,quantities:intent.quantities,unresolved:[]};

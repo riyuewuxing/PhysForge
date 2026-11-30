@@ -22,6 +22,8 @@ try{
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',acceptDownloads:true});
   const fixture='https://fixture-physforge.example/v1/chat/completions',key='fixture-controlled-intent-not-real';
+  let legacyCalls=0;
+  const legacyScene={schemaVersion:'2.0',modelId:'modern-photoelectric-compton',params:{mode:'photoelectric',cathodeMetal:'custom',customWorkFunctionEv:2.36,wavelengthNm:405,intensityRel:1,freezeRefEnabled:false}};
   let proposal={schemaVersion:'1.0',status:'candidate',kind:'rc-charge',quantities:{
     emf:{value:12,unit:'V'},internalR:{value:1,unit:'Ω'},r1:{value:9,unit:'Ω'},capacitance:{value:50,unit:'mF'},time:{value:500,unit:'ms'}
   },unresolved:[]};
@@ -31,6 +33,10 @@ try{
     if(url===fixture&&req.method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'authorization, content-type'}});
     if(url===fixture&&req.method()==='POST'){
       const body=req.postDataJSON();
+      if(!body.messages[0].content.includes('禁止输出 confirmed')){
+        assert(body.messages[0].content.includes('SceneDSL'));assert.equal(req.headers().authorization,'Bearer '+key);legacyCalls++;
+        return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':origin},body:JSON.stringify({choices:[{finish_reason:'stop',message:{content:JSON.stringify(legacyScene)}}]})});
+      }
       calls.push({model:body.model,prompt:body.messages.at(-1).content,authorization:req.headers().authorization===('Bearer '+key)});
       assert.equal(body.stream,false);
       assert(body.messages[0].content.includes('禁止输出 confirmed'));
@@ -177,9 +183,31 @@ try{
   await page.getByTestId('intent-error').filter({hasText:'受控条件格式'}).waitFor();
   assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);
   assert.equal(calls.length,2);
+  proposal={schemaVersion:'1.0',status:'ambiguous',reason:'缺少电容初态和开关条件',options:[{kind:'rc-charge',reason:'可能为充电'},{kind:'rc-discharge',reason:'可能为放电'}]};
+  await prompt.fill('RC 电路 500 ms，未说明电容初态');
+  await page.getByTestId('btn-extract-intent').click();
+  await page.getByTestId('intent-ambiguity').waitFor();
+  assert.equal(await kind.inputValue(),'');assert.equal(await verify.count(),0);
+  await page.getByTestId('intent-ambiguity').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/ambiguous-intent.png'});
+  await page.getByTestId('intent-option-rc-discharge').click();
+  assert.equal(await page.getByTestId('intent-value-time').inputValue(),'');assert.equal(await confirm.isChecked(),false);
+  await page.getByTestId('btn-reject-intent').click();await page.getByTestId('intent-rejected').waitFor();assert.equal(await kind.inputValue(),'');
+  assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);assert.equal(calls.length,3);
+  await page.setViewportSize({width:390,height:844});
+  await kind.selectOption('rc-charge');await page.getByTestId('btn-intent-example').click();await confirm.check();await verify.click();await valid();
+  const panel=page.getByTestId('controlled-intent-panel');const rect=await panel.boundingBox();assert(rect&&rect.x>=0&&rect.x+rect.width<=391);
+  await page.getByTestId('btn-apply-verified-intent').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/narrow-verified.png'});
+  await confirm.uncheck();assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);
+  await page.setViewportSize({width:1280,height:900});
+  await prompt.fill('光电效应演示');await page.getByTestId('btn-run-ai-copilot').click();
+  await page.getByTestId('byok-run-status').filter({hasText:'仅演示候选，未验证题意'}).waitFor({timeout:40000});
+  assert.equal(legacyCalls,1);assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);
+  assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),'mech-block-conveyor');
+  await page.getByTestId('btn-apply-ai-scene').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='modern-photoelectric-compton');
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:2,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:3,legacyCalls,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
