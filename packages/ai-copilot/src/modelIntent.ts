@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import type {ParamRecord,SceneDSL} from '@physforge/sim-sdk';
 
-export const intentKinds=['horizontal-conveyor','rc-charge','rc-discharge','small-angle-pendulum','photoelectric','two-car-kinematics','incline-projectile-impact','ac-sine-resistive','ac-half-wave-resistive'] as const;
+export const intentKinds=['horizontal-conveyor','rc-charge','rc-discharge','small-angle-pendulum','photoelectric','two-car-kinematics','incline-projectile-impact','ac-sine-resistive','ac-half-wave-resistive','compton-free-electron','lc-undamped'] as const;
 export type IntentKind=typeof intentKinds[number];
 export interface IntentField{
   readonly key:string;readonly label:string;readonly unit:string;readonly min:number;readonly max:number;
@@ -46,7 +46,14 @@ export const INTENT_TEMPLATES:Readonly<Record<IntentKind,IntentTemplate>>={
   'ac-sine-resistive':{title:'正弦交流发电 · 纯电阻',modelId:'em-ac-generator-rms',fields:acFields,
     assumptions:['理想线圈从中性面开始匀速转动，匀强磁场，纯电阻负载，无内阻和其他能量损耗。','验证指定时刻电动势、电压、电流，以及完整周期有效值和从零开始的累计焦耳热。']},
   'ac-half-wave-resistive':{title:'正弦发电半波整流 · 纯电阻',modelId:'em-ac-generator-rms',fields:acFields,
-    assumptions:['理想线圈从中性面开始匀速转动；理想半波整流仅保留正半周期，无整流损耗。','发电机电动势与负载电压不同；有效值基于完整周期，累计热量从零时刻积分。']}
+    assumptions:['理想线圈从中性面开始匀速转动；理想半波整流仅保留正半周期，无整流损耗。','发电机电动势与负载电压不同；有效值基于完整周期，累计热量从零时刻积分。']},
+  'compton-free-electron':{title:'康普顿散射 · 静止自由电子',modelId:'modern-photoelectric-compton',fields:[
+    field('xrayWavelengthNm','入射光子波长','nm',.01,.2,.071),field('scatterAngleDeg','光子散射角','°',0,180,90)
+  ],assumptions:['单个光子与初始静止的自由电子弹性散射，入射方向 +x、散射光子沿 +y 半平面；不考虑束缚能与介质。','独立检查波长、能量、反冲动量与有向角；零角散射无反冲，反冲方向未定义。']},
+  'lc-undamped':{title:'理想 LC 自由振荡 · 指定时刻',modelId:'em-lc-rlc-oscillation',fields:[
+    field('inductanceH','电感','H',.05,1,.25),field('capacitanceF','电容','F',.02,.5,.1),
+    field('initialChargeC','上极板初始有向电荷','C',-1,1,.5),field('time','目标时刻','s',.001,5,.2)
+  ],assumptions:['理想串联 LC，初始电流为零，无电阻、无外部电源，电流正方向定义为 dq/dt。','参考解为 q=q₀cos(ωt)、i=−ωq₀sin(ωt)，检查电压、能量和自然周期；不认证实际电路损耗或受迫响应。']}
 };
 
 const Quantity=z.strictObject({value:z.number().finite(),unit:z.string().max(32)});
@@ -72,9 +79,9 @@ function convert(value:number,unit:string,want:string):number{
   // Small explicit dimensional vocabulary, not inferred from magnitudes.
   const factors:Readonly<Record<string,Readonly<Record<string,number>>>>={
     m:{cm:.01,mm:.001},kg:{g:.001},s:{ms:.001},F:{mF:.001,'μF':1e-6,'µF':1e-6,uF:1e-6},
-    'Ω':{'kΩ':1000},nm:{m:1e9,'μm':1000,'µm':1000},'m/s':{'km/h':1/3.6},
+    'Ω':{'kΩ':1000},nm:{m:1e9,'μm':1000,'µm':1000,pm:.001},'m/s':{'km/h':1/3.6},
     '°':{rad:180/Math.PI},eV:{J:1/1.602176634e-19},V:{mV:.001},
-    'm/s²':{'m/s^2':1,'cm/s²':.01},'m²':{'cm²':.0001,'mm²':.000001,'m^2':1,'cm^2':.0001},T:{mT:.001},'匝':{'1':1}
+    'm/s²':{'m/s^2':1,'cm/s²':.01},'m²':{'cm²':.0001,'mm²':.000001,'m^2':1,'cm^2':.0001},T:{mT:.001},'匝':{'1':1},H:{mH:.001},C:{mC:.001,'μC':1e-6,'µC':1e-6,uC:1e-6}
   };
   const table=factors[want];
   if(!table||!Object.hasOwn(table,unit))throw Error('单位不兼容：'+unit+' → '+want);
@@ -176,6 +183,49 @@ export function compileModelIntent(raw:unknown):CompiledIntent{
     check('uRmsV',rms,'V',eps(rms),half?'U=Em/2':'U=Em/√2');
     check('pAvgW',power,'W',eps(power),'P=U²/R');
     check('jouleHeatJ',heat,'J',eps(heat),half?'Q=Em²/R·[nT/4+∫₀^min(τ,T/2) sin²(ωt)dt]':'Q=Em²/R·[t/2−sin(2ωt)/(4ω)]');
+  }else if(intent.kind==='compton-free-electron'){
+    const lambda=get('xrayWavelengthNm'),angle=get('scatterAngleDeg'),theta=angle*Math.PI/180;
+    const h=6.62607015e-34,c=299792458,e=1.602176634e-19,me=9.1093837015e-31;
+    const shift=2*h/(me*c)*Math.sin(theta/2)**2*1e9,scattered=lambda+shift;
+    const incomingEnergy=h*c/(lambda*1e-9*e*1000),outgoingEnergy=h*c/(scattered*1e-9*e*1000);
+    const p0=h/(lambda*1e-9),p1=h/(scattered*1e-9);
+    // Independent vector closure: p_e = p_gamma - p'_gamma.
+    // The half-angle expression avoids cancellation in the recoil direction.
+    const longitudinal=2*Math.sin(theta/2)**2*(1+h/(me*c*lambda*1e-9));
+    const transverse=angle===0||angle===180?0:-Math.sin(theta);
+    const px=p1*longitudinal,py=p1*transverse;
+    const recoil=angle===0?null:Math.atan2(transverse,longitudinal)*180/Math.PI;
+    params={mode:'compton',xrayWavelengthNm:lambda,scatterAngleDeg:angle};
+    check('scatteredWavelengthNm',scattered,'nm',1e-10,'λ′=λ+(h/mₑc)(1−cosθ)');
+    check('deltaLambdaPm',shift*1000,'pm',1e-8,'Δλ=2(h/mₑc)sin²(θ/2)');
+    check('incidentEnergyKev',incomingEnergy,'keV',1e-8,'E=hc/λ');
+    check('scatteredEnergyKev',outgoingEnergy,'keV',1e-8,'E′=hc/λ′');
+    check('electronKineticKev',incomingEnergy-outgoingEnergy,'keV',1e-8,'Kₑ=E−E′');
+    const pTolerance=1e-34+1e-10*p0;
+    check('pElectronX',px,'kg·m/s',pTolerance,'pₑx=p−p′cosθ');
+    check('pElectronY',py,'kg·m/s',pTolerance,'pₑy=−p′sinθ');
+    check('pElectron',Math.hypot(px,py),'kg·m/s',pTolerance,'pₑ=√(pₑx²+pₑy²)');
+    check('recoilAngleDefined',angle===0?0:1,'1',0,'θ=0 时无反冲方向');
+    check('recoilAngleDeg',recoil,'°',1e-7,'φ=atan2(pₑy,pₑx)；零角未定义');
+  }else if(intent.kind==='lc-undamped'){
+    const L=get('inductanceH'),C=get('capacitanceF'),q0=get('initialChargeC'),t=get('time');
+    const omega=1/Math.sqrt(L*C),q=q0*Math.cos(omega*t),i=-q0*omega*Math.sin(omega*t),E0=q0*q0/(2*C);
+    params={mode:'lc-undamped',inductanceH:L,capacitanceF:C,initialChargeC:q0,resistanceR:0,driveVoltAmpUm:0};
+    target={kind:'time',seconds:t};
+    // RK4 engine uses substeps ≤ min(.002,T/250). Scale-aware engineering
+    // numerical tolerance bounded by the full signal amplitude, including zeros.
+    // No change to the engine's existing conservation gate.
+    const eps=(scale:number)=>1e-9+3e-6*Math.abs(scale);
+    check('chargeQ',q,'C',eps(q0),'q=q₀cos(ωt)');
+    check('currentI',i,'A',eps(q0*omega),'i=dq/dt=−ωq₀sin(ωt)');
+    check('uCapV',q/C,'V',eps(q0/C),'U_C=q/C');
+    check('uIndV',-q/C,'V',eps(q0/C),'U_L=−U_C');
+    check('energyElectricJ',q*q/(2*C),'J',eps(E0),'W_E=q²/(2C)');
+    check('energyMagneticJ',L*i*i/2,'J',eps(E0),'W_B=Li²/2');
+    check('totalEmEnergyJ',E0,'J',eps(E0),'W_E+W_B=q₀²/(2C)');
+    check('naturalPeriod',2*Math.PI/omega,'s',1e-10,'T=2π√(LC)');
+    check('jouleHeatJ',0,'J',0,'R=0，无焦耳热');
+    check('sourceWorkJ',0,'J',0,'无外部驱动，源功为零');
   }else{
     const lambda=get('wavelengthNm'),work=get('customWorkFunctionEv');
     params={mode:'photoelectric',cathodeMetal:'custom',customWorkFunctionEv:work,wavelengthNm:lambda,intensityRel:1,freezeRefEnabled:false};

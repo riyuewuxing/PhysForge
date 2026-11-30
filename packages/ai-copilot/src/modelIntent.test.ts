@@ -23,7 +23,10 @@ describe('application-owned intent verification',()=>{
       }else if(kind==='photoelectric'){
         expect(result.actualTimeSeconds).toBe(0);
         expect(result.checks.find(c=>c.observable==='stoppingVoltageV')?.actual).toBeCloseTo(.7013,3);
-      }else if(kind==='incline-projectile-impact'){
+      }else if(kind==='compton-free-electron'){
+        expect(result.actualTimeSeconds).toBe(0);expect(result.checks.find(c=>c.observable==='deltaLambdaPm')?.actual).toBeCloseTo(2.4263,4);
+      }else if(kind==='lc-undamped')expect(result.actualTimeSeconds).toBeCloseTo(.2,12);
+      else if(kind==='incline-projectile-impact'){
         expect(result.event?.id).toBe('m04-impact');
         expect(result.event?.time).toBeCloseTo(12/9.8,7);
       }else if(kind==='two-car-kinematics')expect(result.actualTimeSeconds).toBeCloseTo(5,12);

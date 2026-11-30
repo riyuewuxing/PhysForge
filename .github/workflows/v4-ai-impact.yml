@@ -16,6 +16,7 @@ on:
       - 'apps/web/src/workers/aiAudit*'
       - 'scripts/v4-controlled-ai-browser.mjs'
       - 'scripts/run-intent-benchmark.*'
+      - 'scripts/fixtures/intent-benchmark-adapter-smoke.json'
       - '.github/workflows/v4-ai-impact.yml'
 permissions:
   contents: read
@@ -40,6 +41,12 @@ jobs:
       - run: pnpm --filter @physforge/web typecheck
       - run: pnpm exec tsc -p scripts/tsconfig.json --noEmit
       - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts scripts/run-intent-benchmark.test.ts
+      - name: Exercise actual frozen benchmark CLI (synthetic only)
+        run: |
+          suite=scripts/fixtures/intent-benchmark-adapter-smoke.json
+          digest=$(sha256sum "$suite" | cut -d' ' -f1)
+          node scripts/run-intent-benchmark.mjs "$suite" "$digest" "$RUNNER_TEMP/physforge-intent-benchmark-smoke.json"
+          cat "$RUNNER_TEMP/physforge-intent-benchmark-smoke.json"
   ai-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12
