@@ -401,6 +401,30 @@ export function parseIntentProposal(raw:unknown):IntentProposal{
   return proposal;
 }
 
+/** Review supplied conditions locally, independently of the provider's
+ * unresolved array. Does not complete missing quantities, confirm, or solve.
+ * Keep the original parsed proposal intact for extraction evidence. */
+export function reviewIntentProposal(proposal:Extract<IntentProposal,{status:'candidate'}>):readonly string[]{
+  const template=INTENT_TEMPLATES[proposal.kind],missing:string[]=[],invalid:string[]=[];
+  const values:Record<string,number>=Object.create(null);
+  for(const field of template.fields){
+    const quantity=proposal.quantities[field.key];
+    if(!quantity){missing.push('缺少 '+field.label);continue;}
+    try{
+      const value=convert(quantity.value,quantity.unit,field.unit);
+      if(value<field.min||value>field.max)invalid.push(field.label+' 超出受控范围 ['+field.min+', '+field.max+'] '+field.unit);
+      else values[field.key]=value;
+    }catch(error){invalid.push(error instanceof Error?error.message:'物理量无效：'+field.label);}
+  }
+  if(proposal.kind==='optics-grating-first-order'&&values.slitWidth!==undefined&&values.gratingPitch!==undefined&&values.gratingPitch<values.slitWidth)
+    invalid.push('无效光栅几何：节距 d 必须大于或等于缝宽 a。');
+  if(!missing.length&&!invalid.length){
+    try{compileModelIntent({schemaVersion:'1.0',kind:proposal.kind,quantities:proposal.quantities,confirmed:true});}
+    catch(error){invalid.push(error instanceof Error?error.message:'受控条件无效。');}
+  }
+  return [...new Set([...proposal.unresolved,...missing,...invalid])];
+}
+
 export function parseStructuredIntentText(input:string):IntentProposal{
   if(input.length>6000)throw Error('输入过长。');
   const lines=input.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);

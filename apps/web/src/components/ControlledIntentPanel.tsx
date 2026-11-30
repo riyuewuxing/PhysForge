@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {compileModelIntent,exampleIntent,INTENT_TEMPLATES,intentKinds,parseStructuredIntentText,
+import {compileModelIntent,exampleIntent,INTENT_TEMPLATES,intentKinds,parseStructuredIntentText,reviewIntentProposal,
   compareIntentReplay,exportIntentEvidence,readIntentEvidence,MAX_INTENT_EVIDENCE_BYTES,
   type ImportedIntentEvidence,type IntentKind,type IntentProposal,type IntentVerificationResult,type ModelIntent} from '@physforge/ai-copilot';
 import type {SceneDSL} from '@physforge/sim-sdk';
@@ -82,7 +82,7 @@ export function ControlledIntentPanel({prompt,busy,online,initialEvidenceText,be
     void run(async signal=>online?extractOnline(prompt,signal):parseStructuredIntentText(prompt),proposal=>{
       if(proposal.status==='unsupported'){setError(proposal.reason);return;}
       if(proposal.status==='ambiguous'){setAmbiguity(proposal);return;}
-      setKind(proposal.kind);setUnresolved(proposal.unresolved);
+      setKind(proposal.kind);setUnresolved(reviewIntentProposal(proposal));
       const fields=INTENT_TEMPLATES[proposal.kind].fields;
       setDraft(Object.fromEntries(fields.map(f=>{
         const q=proposal.quantities[f.key];return [f.key,{value:q?String(q.value):'',unit:q?.unit??f.unit}];
