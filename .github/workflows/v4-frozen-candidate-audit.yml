@@ -1,4 +1,4 @@
-name: V4 current model inventory and viewport acceptance
+name: V4 portrait fullscreen formula visibility repair
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 326f7d6af3afe8940e2b4f0d897275a16552aa89
+          ref: e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
@@ -22,8 +22,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "326f7d6af3afe8940e2b4f0d897275a16552aa89"
-          test "$(git rev-parse HEAD^{tree})" = "6d669036b58c3856cbf70714104e94cf4c2bdae8"
+          test "$(git rev-parse HEAD)" = "e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7"
+          test "$(git rev-parse HEAD^{tree})" = "b7031bc4ede199e388813418065836356752e395"
           test -z "$(git status --porcelain)"
       - name: Exact Git blob inventory for all canonical models
         run: |
@@ -33,7 +33,7 @@ jobs:
           import assert from 'node:assert/strict';
           import {execFileSync} from 'node:child_process';
           import {createHash} from 'node:crypto';
-          const candidate='326f7d6af3afe8940e2b4f0d897275a16552aa89';
+          const candidate='e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7';
           const git=(args)=>execFileSync('git',args,{maxBuffer:32*1024*1024});
           const file=path=>{const bytes=git(['show',candidate+':'+path]);return {path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),gitBlob:git(['rev-parse',candidate+':'+path]).toString().trim()};};
           const catalog=git(['show',candidate+':simulations/catalog.ts']).toString();
@@ -44,10 +44,12 @@ jobs:
           const e02=models.find(m=>m.canonicalId==='em-capacitor-millikan').pluginInventory;
           assert.equal(e02.gitBlob,'3b184d4c08d65508b1dc1b43ff656b2c8ea95179');assert.equal(e02.bytes,17448);assert.equal(e02.sha256,'6df7031b77f86141d3c3e53b16e7e58ea3112ccce882a53618acebaa6efe56a6');
           const changes=git(['diff','--name-only','d9c28e102c9cf05ff1f6aaadb2f63697a5f5da8c',candidate]).toString().trim().split(/\r?\n/).filter(Boolean);
-          assert(changes.every(p=>p.startsWith('content/benchmarks/l9-real-pendulum-v1/')||p.startsWith('docs/parallel-luna/')||p.startsWith('scripts/parallel-luna/')),'unexpected production change');
+          assert(changes.every(p=>p==='apps/web/src/App.tsx'||p==='simulations/exp-mechanics-error-lab/plugin.ts'||p.startsWith('content/benchmarks/l9-real-pendulum-v1/')||p.startsWith('docs/parallel-luna/')||p.startsWith('scripts/parallel-luna/')),'unexpected production change');
           fs.writeFileSync('artifacts/v4-l7-preflight/model-source-inventory.json',JSON.stringify({sourceHead:candidate,tree:git(['rev-parse','HEAD^{tree}']).toString().trim(),catalog:file('simulations/catalog.ts'),models,e02ErratumRechecked:true,changesFromRepairedRuntime:changes,scope:'Git blob identities only, not evidence of physical or visual acceptance.'},null,2));
           NODE
       - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm exec vitest run simulations/exp-mechanics-error-lab/engine.test.ts apps/web/src/store/useClassroomStore.test.ts
       - run: pnpm exec playwright install --with-deps chromium
       - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
       - name: Tablet and narrow viewport real-browser interactions
@@ -61,7 +63,7 @@ jobs:
           const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/v4-l7-preflight';
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
           let browser;
-          const report={sourceHead:'326f7d6af3afe8940e2b4f0d897275a16552aa89',environment:'Chromium viewport emulation, NOT real iPad or GPU acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
+          const report={sourceHead:'e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7',environment:'Chromium viewport emulation, NOT real iPad or GPU acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
           try{
             let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
             browser=await chromium.launch();report.browser=browser.version();
@@ -91,7 +93,16 @@ jobs:
                   await attempt('step',async()=>{const step=page.locator('[data-testid="topbar"] [data-testid="btn-step"]');await step.click({timeout:2500});});
                   await attempt('play-pause',async()=>{const play=page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');await play.click({timeout:2500});assert.equal(await play.getAttribute('aria-label'),'暂停');await play.click({timeout:2500});assert.equal(await play.getAttribute('aria-label'),'运行');});
                   await attempt('tools',async()=>{const tools=page.getByTestId('btn-tools-menu');await tools.click({timeout:2500});assert.equal(await tools.getAttribute('aria-expanded'),'true');await tools.click({timeout:2500});});
-                  await attempt('presentation',async()=>{await page.getByTestId('btn-fullscreen-speech').click({timeout:2500});await page.getByTestId('fullscreen-formula').waitFor({state:'visible',timeout:7000});record.fullscreenGeometry=await geometry();await page.screenshot({path:out+'/'+key+'-fullscreen.png'});await page.getByTestId('btn-exit-fullscreen-speech').click({timeout:2500});});
+                  await attempt('presentation',async()=>{await page.getByTestId('btn-fullscreen-speech').click({timeout:2500});await page.getByTestId('fullscreen-formula').waitFor({state:'visible',timeout:7000});record.fullscreenGeometry=await geometry();
+                  await page.waitForFunction(()=>{
+                    const f=document.querySelector('[data-testid="fullscreen-formula"]'),c=document.querySelector('[data-testid="fullscreen-controls"]'),s=document.querySelector('[data-testid="presentation-stage-area"]');if(!f||!c||!s)return false;
+                    const r=f.getBoundingClientRect(),b=c.getBoundingClientRect(),a=s.getBoundingClientRect();
+                    return f.dataset.layout==='docked'&&a.bottom<=r.top+1&&r.bottom<=b.top+1&&r.width>0&&b.left>=-1&&b.right<=innerWidth+1&&b.bottom<=innerHeight+1;
+                  },null,{timeout:5000});
+                  const formulaCheck=await page.getByTestId('fullscreen-formula').evaluate(el=>({rect:el.getBoundingClientRect().toJSON(),rows:[...el.querySelectorAll('[data-formula-id] .overflow-x-auto,[data-readout-id]')].map(n=>({width:n.clientWidth,required:n.scrollWidth})),scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,hasKatexError:!!el.querySelector('.katex-error')}));
+                  assert(!formulaCheck.hasKatexError&&formulaCheck.rows.length&&formulaCheck.rows.every(r=>r.width>0&&r.required<=r.width+1),'formula row clips '+JSON.stringify(formulaCheck));
+                  record.formulaCheck=formulaCheck;
+                  await page.screenshot({path:out+'/'+key+'-fullscreen.png'});await page.getByTestId('btn-exit-fullscreen-speech').click({timeout:2500});});
                 }
               }finally{await context.close();}
             }
