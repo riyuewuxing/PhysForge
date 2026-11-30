@@ -205,9 +205,51 @@ try{
   assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),'mech-block-conveyor');
   await page.getByTestId('btn-apply-ai-scene').click();
   await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='modern-photoelectric-compton');
+  // Real IndexedDB write/read, reload, palette route and re-confirmation.
+  await open();await kind.selectOption('rc-charge');await page.getByTestId('btn-intent-example').click();
+  await page.getByTestId('intent-value-capacitance').fill('50');await page.getByTestId('intent-unit-capacitance').fill('mF');
+  await confirm.check();await verify.click();await valid();
+  await page.getByTestId('btn-save-intent-vault').click();
+  await page.getByTestId('intent-vault-saved').filter({hasText:'已保存至 Vault，并已回读'}).waitFor();
+  await page.getByTestId('intent-vault-saved').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/vault-intent-saved.png'});
+  await page.reload();await page.getByTestId('app-shell').waitFor({timeout:60000});
+  const modelBeforeVault=await page.getByTestId('app-shell').getAttribute('data-model-id');
+  await page.keyboard.press('Control+k');await page.getByTestId('command-palette-input').fill('AI 验证证据');
+  const stored=page.locator('[data-testid^="palette-item-vault:intent-evidence:"]');
+  await stored.waitFor();assert.equal(await stored.count(),1);
+  const zipPending=page.waitForEvent('download');await page.getByTestId('btn-vault-export-zip').click();
+  const zipDownload=await zipPending;const zipBytes=await readFile(await zipDownload.path());
+  assert(zipBytes.byteLength>100);await writeFile(out+'/intent-vault-backup.zip',zipBytes);
+  await stored.click();await page.getByTestId('intent-replay-state').waitFor();
+  assert.equal(await confirm.isChecked(),false);assert(await verify.isDisabled());
+  assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);
+  assert.equal(await page.getByTestId('intent-unit-capacitance').inputValue(),'mF');
+  assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),modelBeforeVault);
+  await confirm.check();await verify.click();await valid();
+  await page.getByTestId('intent-replay-state').filter({hasText:'重放一致'}).waitFor();
+  await page.getByTestId('intent-replay-state').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/vault-intent-reopened.png'});
+  // A second origin storage context is initially empty; restore actual ZIP then replay.
+  const restoredContext=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block'});
+  const restoredPage=await restoredContext.newPage();restoredPage.on('pageerror',e=>errors.push(e.message));
+  await restoredContext.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
+  await restoredPage.goto(root);await restoredPage.getByTestId('app-shell').waitFor({timeout:60000});
+  await restoredPage.keyboard.press('Control+k');await restoredPage.getByTestId('command-palette-input').fill('AI 验证证据');
+  const restoredItem=restoredPage.locator('[data-testid^="palette-item-vault:intent-evidence:"]');
+  assert.equal(await restoredItem.count(),0);
+  await restoredPage.locator('input[accept=".zip"]').setInputFiles({name:'backup.zip',mimeType:'application/zip',buffer:zipBytes});
+  await restoredPage.getByTestId('vault-status').filter({hasText:'已从 ZIP 恢复'}).waitFor();
+  await restoredItem.click();await restoredPage.getByTestId('intent-replay-state').waitFor();
+  assert.equal(await restoredPage.getByTestId('intent-confirmed').isChecked(),false);
+  assert.equal(await restoredPage.getByTestId('btn-apply-verified-intent').count(),0);
+  await restoredPage.getByTestId('intent-confirmed').check();await restoredPage.getByTestId('btn-verify-intent').click();
+  await restoredPage.locator('[data-testid=intent-verification-result][data-verification-status=verified]').waitFor({timeout:40000});
+  await restoredPage.getByTestId('intent-replay-state').filter({hasText:'重放一致'}).waitFor();
+  await restoredPage.getByTestId('intent-replay-state').scrollIntoViewIfNeeded();await restoredPage.screenshot({path:out+'/vault-intent-zip-restored.png'});
+  await restoredContext.close();
+  assert.equal(calls.length,3);assert.equal(legacyCalls,1);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:3,legacyCalls,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:3,legacyCalls,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

@@ -76,6 +76,7 @@ interface CommandPaletteProps {
   ) => void;
   readonly onLaunchLesson: (lesson: LessonDocumentV1, previewSegmentId?: string) => Promise<boolean>;
   readonly onOpenExperiment: (id:string) => void;
+  readonly onOpenIntentEvidence:(text:string)=>void;
   readonly onClose: () => void;
 }
 
@@ -90,6 +91,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onSelectModelPreset,
   onLaunchLesson,
   onOpenExperiment,
+  onOpenIntentEvidence,
   onClose
 }) => {
   const [query, setQuery] = useState('');
@@ -135,7 +137,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         modelId: rec.modelId,
         record: rec,
         title: rec.title,
-        subtitle: rec.kind === 'experiment' ? `实验资产 · ${rec.payload.experiment?.evidenceKind==='csv-fit'?'CSV 拟合':rec.payload.experiment?.evidenceKind==='fft-spectrum'?'FFT 频谱':'参数扫描'} · 打开时复算` : rec.kind === 'lesson' ? `课件 · ${rec.payload.lesson?.segments.length ?? 0} 个实验` : `${rec.source === 'builtin' ? '仓库内置 JSON' : '个人 Vault 收藏'} · ${rec.modelId}`,
+        subtitle: rec.kind==='intent-evidence' ? 'AI 历史验证证据 · 重新确认后复算' : rec.kind === 'experiment' ? `实验资产 · ${rec.payload.experiment?.evidenceKind==='csv-fit'?'CSV 拟合':rec.payload.experiment?.evidenceKind==='fft-spectrum'?'FFT 频谱':'参数扫描'} · 打开时复算` : rec.kind === 'lesson' ? `课件 · ${rec.payload.lesson?.segments.length ?? 0} 个实验` : `${rec.source === 'builtin' ? '仓库内置 JSON' : '个人 Vault 收藏'} · ${rec.modelId}`,
         keywords: [...rec.tags, rec.payload.notes ?? '']
       });
     }
@@ -349,7 +351,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="button"
             data-testid="btn-vault-export-zip"
             disabled={lessonBusy || editorDirty}
-            title="教师完整备份（含课件私密提词与实验原始数据，不应直接公开分享）"
+            title="教师完整备份（含课件私密提词、实验原始数据及 AI 验证条件，不应直接公开分享）"
             onClick={handleExportZip}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer"
             style={{ borderColor: 'var(--pf-border)' }}
@@ -403,6 +405,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               disabled={lessonBusy || editorDirty}
               onClick={() => {
                 if (entry.kind === 'vault' && entry.record.kind === 'lesson') { void openLesson(entry.record); return; }
+                if(entry.kind==='vault'&&entry.record.kind==='intent-evidence'){
+                  void runLessonAction(async()=>{
+                    const id=entry.record.payload.intentEvidence?.id;
+                    if(!id)throw Error('AI 证据记录损坏。');
+                    const opened=await sharedVaultStore.openIntentEvidence(id);
+                    if(!opened)throw Error('找不到 AI 证据记录。');
+                    onOpenIntentEvidence(opened.document.evidenceJson);onClose();
+                  });return;
+                }
                 if (entry.kind === 'vault' && entry.record.kind === 'experiment') {
                   const id=entry.record.payload.experiment?.id;
                   if(id){onOpenExperiment(id);onClose();}else setErrorMsg('实验记录损坏。');

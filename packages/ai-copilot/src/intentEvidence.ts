@@ -5,6 +5,7 @@ export const MAX_INTENT_EVIDENCE_BYTES=256*1024;
 export interface ImportedIntentEvidence{
   readonly intent:ModelIntent;
   readonly modelVersion:string;
+  readonly modelId:string;
   /** Opaque untrusted historical snapshot; never treated as a new verification. */
   readonly canonicalRecord:string;
 }
@@ -38,9 +39,9 @@ export function readIntentEvidence(text:string):ImportedIntentEvidence{
     typeof record.modelVersion!=='string'||!record.modelVersion||record.modelVersion.length>128)
     throw Error('证据缺少原始通过记录或模型版本。');
   const canonicalRecord=canonical(record);
-  let intent:ModelIntent;
-  try{intent=compileModelIntent(record.compiled.intent).intent;}catch{throw Error('证据中的物理条件非法或不受支持。');}
-  return {intent,modelVersion:record.modelVersion,canonicalRecord};
+  let intent:ModelIntent,modelId:string;
+  try{const compiled=compileModelIntent(record.compiled.intent);intent=compiled.intent;modelId=compiled.scene.modelId;}catch{throw Error('证据中的物理条件非法或不受支持。');}
+  return {intent,modelId,modelVersion:record.modelVersion,canonicalRecord};
 }
 /** A matching snapshot is reproducible, not authenticated: the old file may
  * have been created by anyone. Only the fresh result can be applied. */

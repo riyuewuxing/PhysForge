@@ -4,15 +4,17 @@ import {compileModelIntent,exampleIntent,INTENT_TEMPLATES,intentKinds,parseStruc
   type ImportedIntentEvidence,type IntentKind,type IntentProposal,type IntentVerificationResult,type ModelIntent} from '@physforge/ai-copilot';
 import type {SceneDSL} from '@physforge/sim-sdk';
 import {verifyIntentInWorker} from '../workers/aiAuditTask.js';
+import {createIntentEvidenceDocument} from '@physforge/workspace-vault';
+import {sharedVaultStore} from '../lessons/workspaceVault.js';
 
 type Draft=Record<string,{value:string;unit:string}>;
 interface Props{
-  prompt:string;busy:boolean;online:boolean;
+  prompt:string;busy:boolean;online:boolean;initialEvidenceText?:string|null;
   beginTask:()=>AbortController;endTask:(c:AbortController)=>void;
   extractOnline:(prompt:string,signal:AbortSignal)=>Promise<IntentProposal>;
   onApply:(scene:SceneDSL)=>void;
 }
-export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extractOnline,onApply}:Props){
+export function ControlledIntentPanel({prompt,busy,online,initialEvidenceText,beginTask,endTask,extractOnline,onApply}:Props){
   const [kind,setKind]=useState<IntentKind|''>('');
   const [draft,setDraft]=useState<Draft>({});
   const [confirmed,setConfirmed]=useState(false);
@@ -24,13 +26,25 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
   const [result,setResult]=useState<IntentVerificationResult|null>(null);
   const [replay,setReplay]=useState<ImportedIntentEvidence|null>(null);
   const [replayMatched,setReplayMatched]=useState(false);
+  const [savedNotice,setSavedNotice]=useState('');
+  const [saving,setSaving]=useState(false);
+  const saveLock=useRef(false);
   const task=useRef<AbortController|null>(null);
   const revision=useRef(0);
-  const clear=()=>{revision.current++;setConfirmed(false);setResult(null);setError('');setReplay(null);setReplayMatched(false);setAmbiguity(null);setRejected(false);};
+  const clear=()=>{revision.current++;setConfirmed(false);setResult(null);setError('');setReplay(null);setReplayMatched(false);setAmbiguity(null);setRejected(false);setSavedNotice('');};
   useEffect(()=>{
     clear();setKind('');setDraft({});setUnresolved([]);setSource('手动填写');
   },[prompt]);
+  useEffect(()=>{
+    if(!initialEvidenceText)return;
+    clear();setKind('');setDraft({});setUnresolved([]);setSource('Vault 历史证据');
+    try{restoreEvidence(readIntentEvidence(initialEvidenceText));}catch(err){setError(err instanceof Error?err.message:'证据无法读取。');}
+  },[initialEvidenceText]);
   useEffect(()=>()=>{revision.current++;task.current?.abort();},[]);
+  function restoreEvidence(evidence:ImportedIntentEvidence){
+    setReplay(evidence);setKind(evidence.intent.kind);
+    setDraft(Object.fromEntries(Object.entries(evidence.intent.quantities).map(([key,q])=>[key,{value:String(q.value),unit:q.unit}])));
+  }
   const template=kind?INTENT_TEMPLATES[kind]:null;
   const setTemplate=(next:IntentKind|'')=>{
     clear();setKind(next);setDraft(next?Object.fromEntries(INTENT_TEMPLATES[next].fields.map(f=>[f.key,{value:'',unit:f.unit}])):{});
@@ -46,7 +60,7 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
     clear();setSource('已手动编辑');setDraft(previous=>({...previous,[key]:{...previous[key]!,...patch}}));
   };
   const run=async<T,>(action:(signal:AbortSignal)=>Promise<T>,accept:(value:T)=>void)=>{
-    setError('');setResult(null);setReplayMatched(false);
+    setError('');setResult(null);setReplayMatched(false);setSavedNotice('');
     const rev=++revision.current;
     let controller:AbortController|undefined;
     try{
@@ -77,10 +91,7 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
     void run(async()=>{
       if(file.size>MAX_INTENT_EVIDENCE_BYTES)throw Error('证据文件超过 256 KiB。');
       return readIntentEvidence(await file.text());
-    },evidence=>{
-      setReplay(evidence);setKind(evidence.intent.kind);
-      setDraft(Object.fromEntries(Object.entries(evidence.intent.quantities).map(([key,q])=>[key,{value:String(q.value),unit:q.unit}])));
-    });
+    },restoreEvidence);
   };
   const verify=()=>{
     setError('');setResult(null);
@@ -103,6 +114,23 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
         setResult(fresh);
       });
     }catch(err){setError(err instanceof Error?err.message:'条件不完整。');}
+  };
+  const saveEvidence=async()=>{
+    if(!confirmed||!result||result.status!=='verified'||!result.compiled||!result.scene||saveLock.current||busy||savedNotice)return;
+    saveLock.current=true;setSaving(true);setError('');
+    const rev=revision.current;
+    // A save is an explicit local transaction; unlike an AI request, once
+    // submitted it is not cancelled by closing the drawer.
+    try{
+      const evidenceJson=exportIntentEvidence(result);
+      const doc=await createIntentEvidenceDocument({id:crypto.randomUUID(),title:INTENT_TEMPLATES[result.compiled.intent.kind].title+' · AI 验证证据',
+        createdAt:new Date().toISOString()},evidenceJson,readIntentEvidence);
+      const saved=await sharedVaultStore.saveIntentEvidence(doc);
+      const opened=await sharedVaultStore.openIntentEvidence(doc.id);
+      if(!opened||opened.document.evidenceSha256!==doc.evidenceSha256||opened.persistence!==saved.persistence)throw Error('保存后回读不一致，不能确认持久化。');
+      if(rev===revision.current)setSavedNotice(saved.persistence==='indexeddb'?'已保存至 Vault，并已回读；再次打开须重新确认和复算。':'仅保存于会话内存；刷新前请导出 JSON 或 ZIP。');
+    }catch(err){if(rev===revision.current)setError(err instanceof Error?err.message:'证据保存失败。');}
+    finally{saveLock.current=false;setSaving(false);}
   };
   const downloadEvidence=()=>{
     if(!result||result.status!=='verified'||!result.compiled||!result.scene)return;
@@ -156,7 +184,7 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
       </label>)}</div>
       {unresolved.length>0&&<div data-testid="intent-unresolved" className="rounded border p-2 text-amber-400">{confirmed?'提取时记录的问题（用户声明已处理）：':'提取时发现的问题（须核对和解决）：'}{unresolved.map((x,i)=><div key={i}>{x}</div>)}</div>}
       <label className="flex items-start gap-2"><input data-testid="intent-confirmed" type="checkbox" checked={confirmed} disabled={busy}
-        onChange={e=>{setConfirmed(e.target.checked);setResult(null);setError('');setReplayMatched(false);}}/>
+        onChange={e=>{setConfirmed(e.target.checked);setResult(null);setError('');setReplayMatched(false);setSavedNotice('');}}/>
         <span>我已核对全部数值、原始单位和模型假设，已解决缺项或矛盾。不是由 AI 代为确认。</span></label>
       <button type="button" data-testid="btn-verify-intent" disabled={busy||!confirmed} onClick={verify} className="rounded-lg px-3 py-2 bg-sky-500 text-slate-950 font-semibold disabled:opacity-40">独立物理验证</button>
     </>}
@@ -174,11 +202,14 @@ export function ControlledIntentPanel({prompt,busy,online,beginTask,endTask,extr
       {result.invariants.length>0&&<div>引擎守恒律：{result.invariants.filter(i=>i.passed).length}/{result.invariants.length} 通过</div>}
       {result.errors.map((e,i)=><div key={i} className="text-rose-400">{e}</div>)}
       {result.scene&&<details><summary>实际场景与未参与独立条件的引擎默认值</summary><pre className="whitespace-pre-wrap break-all">{JSON.stringify({scene:result.scene,defaults:result.defaults},null,2)}</pre></details>}
-      <button type="button" data-testid="btn-apply-verified-intent" disabled={busy||!confirmed||result.status!=='verified'||!result.scene}
+      <button type="button" data-testid="btn-apply-verified-intent" disabled={busy||saving||!confirmed||result.status!=='verified'||!result.scene}
         onClick={()=>{if(result.status==='verified'&&result.scene&&confirmed)onApply(result.scene);}}
         className="rounded-lg bg-emerald-500 px-3 py-2 text-slate-950 font-semibold disabled:opacity-40">载入已验证场景初态</button>
       {result.status==='verified'&&<button type="button" data-testid="btn-export-verified-intent" disabled={busy}
         onClick={downloadEvidence} className="rounded border px-3 py-2 mt-1">导出独立验证证据 JSON</button>}
+      {result.status==='verified'&&<button type="button" data-testid="btn-save-intent-vault" disabled={busy||saving||!confirmed||!!savedNotice}
+        onClick={()=>void saveEvidence()} className="rounded border px-3 py-2 mt-1">{saving?'正在写入并回读…':'收藏当前验证证据至 Vault'}</button>}
+      {savedNotice&&<div data-testid="intent-vault-saved" role="status" className="opacity-90">{savedNotice}</div>}
       <div className="opacity-80">载入的是场景初态，并非验证结束时刻。通过仅针对上表所列条件、目标和参考值；导出记录不包含题干或 API 密钥，不等于题意认证。</div>
     </div>}
   </section>;

@@ -23,6 +23,7 @@ import {
 import type { AiVaultProfile } from '../security/aiVault.js';
 
 interface AiCopilotDrawerProps {
+  initialEvidenceText?:string|null;
   onApplyScene: (modelId: string, presetId: string | undefined, params: ParamRecord) => void;
   onClose: () => void;
 }
@@ -42,7 +43,7 @@ const BYOK_PROVIDERS = [
 ] as const;
 
 
-export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, onClose }) => {
+export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, onClose, initialEvidenceText }) => {
   const [prompt, setPrompt] = useState<string>(SAMPLE_PROMPTS[0]);
   const [useByok, setUseByok] = useState(() => isAiOnlineEnabled() && getActiveAiConfig() !== null);
   const [baseUrl, setBaseUrl] = useState(() => getActiveAiConfig()?.baseUrl ?? BYOK_PROVIDERS[0].baseUrl);
@@ -338,7 +339,7 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
           )}
         </div>
 
-        <ControlledIntentPanel prompt={prompt} busy={busy} online={useByok}
+        <ControlledIntentPanel prompt={prompt} busy={busy} online={useByok} initialEvidenceText={initialEvidenceText}
           beginTask={beginTask} endTask={endTask}
           extractOnline={(text,signal)=>requestByokIntentProposal(config,text,signal)}
           onApply={scene=>{onApplyScene(scene.modelId,scene.presetId,scene.params);onClose();}}/>

@@ -4,7 +4,9 @@ import { parseLessonDocument, migrateLegacySceneToLesson, type LessonDocumentV1,
 
 import { parseExperimentDocument, readExperimentEvidence, type ExperimentDocumentV1 } from './experimentDocument.js';
 
-export type VaultItemKind = 'preset' | 'scene' | 'csv' | 'note' | 'lesson' | 'experiment';
+import {parseIntentEvidenceDocument,readIntentEvidenceDocument,type IntentEvidenceDocumentV1,type IntentEvidenceValidator} from './intentEvidenceDocument.js';
+
+export type VaultItemKind = 'preset' | 'scene' | 'csv' | 'note' | 'lesson' | 'experiment' | 'intent-evidence';
 
 export interface VaultRecord {
   readonly id: string;
@@ -22,6 +24,7 @@ export interface VaultRecord {
     readonly textbookRef?: string;
     readonly lesson?: LessonDocumentV1;
     readonly experiment?: ExperimentDocumentV1;
+    readonly intentEvidence?: IntentEvidenceDocumentV1;
   };
 }
 
@@ -84,6 +87,8 @@ const MAX_EXPANDED_BYTES = 64 * 1024 * 1024;
 export interface VaultStoreOptions {
   /** Must include model-domain and required physics validation at the application boundary. */
   validateLesson?: (raw: unknown) => Promise<LessonDocumentV1>;
+  /** Parse historical intent and identify its model; never certify a saved result. */
+  validateIntentEvidence?: IntentEvidenceValidator;
 }
 export type VaultPersistence = 'indexeddb' | 'memory';
 function plain(raw: unknown): raw is Record<string, unknown> {
@@ -100,9 +105,9 @@ function normalizeRecord(raw: unknown): VaultRecord | null {
   const kind = raw.kind;
   if (typeof raw.id !== 'string' || !raw.id.trim() || typeof raw.modelId !== 'string' || !raw.modelId.trim() ||
       typeof raw.title !== 'string' || !raw.title.trim() ||
-      (kind !== 'preset' && kind !== 'scene' && kind !== 'csv' && kind !== 'note' && kind !== 'lesson' && kind !== 'experiment')) return null;
+      (kind !== 'preset' && kind !== 'scene' && kind !== 'csv' && kind !== 'note' && kind !== 'lesson' && kind !== 'experiment' && kind !== 'intent-evidence')) return null;
   // Reserve the immutable experiment namespace even for legacy generic put/import.
-  if (raw.id.startsWith('experiment:') !== (kind === 'experiment')) return null;
+  if (raw.id.startsWith('experiment:') !== (kind === 'experiment') || raw.id.startsWith('intent-evidence:') !== (kind === 'intent-evidence')) return null;
   const payload = raw.payload === undefined ? {} : raw.payload;
   if (!plain(payload)) return null;
   if (payload.params !== undefined && !safeParams(payload.params)) return null;
@@ -123,13 +128,19 @@ function normalizeRecord(raw: unknown): VaultRecord | null {
     if (raw.source !== 'user' || raw.id !== 'experiment:' + experiment.id || raw.modelId !== experiment.modelId ||
       raw.title !== experiment.title || raw.updatedAt !== experiment.createdAt || Object.keys(payload).length !== 1) return null;
   } else if (payload.experiment !== undefined) return null;
+  let intentEvidence:IntentEvidenceDocumentV1|undefined;
+  if(kind==='intent-evidence'){
+    try{intentEvidence=parseIntentEvidenceDocument(payload.intentEvidence);}catch{return null;}
+    if(raw.source!=='user'||raw.id!=='intent-evidence:'+intentEvidence.id||raw.modelId!==intentEvidence.modelId||
+      raw.title!==intentEvidence.title||raw.updatedAt!==intentEvidence.createdAt||Object.keys(payload).length!==1)return null;
+  }else if(payload.intentEvidence!==undefined)return null;
   if (raw.tags !== undefined && (!Array.isArray(raw.tags) || raw.tags.some(tag => typeof tag !== 'string'))) return null;
   return {
     id: raw.id, kind, modelId: raw.modelId, title: raw.title,
     tags: Array.isArray(raw.tags) ? [...raw.tags] as string[] : [],
     updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : '1970-01-01T00:00:00.000Z',
     source: raw.source === 'builtin' ? 'builtin' : 'user',
-    payload: { ...(structuredClone(payload) as VaultRecord['payload']), ...(lesson ? { lesson } : {}), ...(experiment ? { experiment } : {}) }
+    payload: { ...(structuredClone(payload) as VaultRecord['payload']), ...(lesson ? { lesson } : {}), ...(experiment ? { experiment } : {}), ...(intentEvidence ? {intentEvidence} : {}) }
   };
 }
 function strictRecord(raw: unknown): VaultRecord {
@@ -172,10 +183,19 @@ export class WorkspaceVaultStore {
       await readExperimentEvidence(record.payload.experiment);
       return record;
     }
+    if(record.kind==='intent-evidence'){
+      await this.validateStoredIntent(record.payload.intentEvidence);
+      return record;
+    }
     if (record.kind !== 'lesson') return record;
     if (!this.options.validateLesson) throw new Error('Lesson model validator is required.');
     const lesson = await this.options.validateLesson(record.payload.lesson);
     return strictRecord({ ...record, payload: { ...record.payload, lesson } });
+  }
+
+  private async validateStoredIntent(raw:unknown):Promise<IntentEvidenceDocumentV1>{
+    if(!this.options.validateIntentEvidence)throw Error('AI evidence validator is required.');
+    return readIntentEvidenceDocument(raw,this.options.validateIntentEvidence);
   }
 
   async listAll(): Promise<VaultRecord[]> {
@@ -257,6 +277,7 @@ export class WorkspaceVaultStore {
   async put(record: VaultRecord): Promise<void> {
     if (record.kind === 'lesson') throw new Error('Use saveLesson for revision-safe lesson writes.');
     if (record.kind === 'experiment') throw new Error('Use saveExperiment for immutable experiment writes.');
+    if(record.kind==='intent-evidence')throw Error('Use saveIntentEvidence for immutable AI evidence writes.');
     await this.writeBatch([await this.validateRecord(record)]);
   }
 
@@ -289,29 +310,49 @@ export class WorkspaceVaultStore {
     return {record:structuredClone(record),persistence};
   }
 
+  /** Save a new historical snapshot, never replace an existing ID. */
+  async saveIntentEvidence(raw:unknown):Promise<{record:VaultRecord;persistence:VaultPersistence}>{
+    const document=parseIntentEvidenceDocument(raw);
+    const record=await this.validateRecord({
+      id:'intent-evidence:'+document.id,kind:'intent-evidence',modelId:document.modelId,title:document.title,
+      source:'user',tags:['AI','独立验证证据'],updatedAt:document.createdAt,payload:{intentEvidence:document}
+    });
+    const persistence=await this.writeBatch([record],true);
+    return {record:structuredClone(record),persistence};
+  }
+
+  private async readRawRecord(key:string):Promise<{raw:unknown;persistence:VaultPersistence}>{
+    const db=await openVaultDb().catch(()=>null);
+    if(!db)return {raw:this.memoryCache.get(key),persistence:'memory'};
+    try{
+      const raw=await new Promise<unknown>((resolve,reject)=>{
+        const tx=db.transaction(STORE_NAME,'readonly');
+        const req=tx.objectStore(STORE_NAME).get(key);
+        tx.oncomplete=()=>resolve(req.result);
+        tx.onabort=()=>reject(tx.error??new Error('Vault record read aborted.'));
+        tx.onerror=()=>reject(tx.error??new Error('Vault record read failed.'));
+      });
+      return {raw,persistence:'indexeddb'};
+    }finally{db.close();}
+  }
+  async openIntentEvidence(id:string):Promise<{document:IntentEvidenceDocumentV1;persistence:VaultPersistence}|null>{
+    const {raw,persistence}=await this.readRawRecord('intent-evidence:'+id);
+    if(raw===undefined)return null;
+    const record=strictRecord(raw);
+    if(record.kind!=='intent-evidence'||!record.payload.intentEvidence)throw Error('Invalid AI evidence record.');
+    return {document:await this.validateStoredIntent(record.payload.intentEvidence),persistence};
+  }
+
   /** Read only the requested snapshot. Integrity is checked once, before use.
    * A fallback cache read is explicitly identified as memory, not disk. */
   async openExperiment(id:string):Promise<{document:ExperimentDocumentV1;evidence:unknown;persistence:VaultPersistence}|null>{
-    const key='experiment:'+id;
-    const db=await openVaultDb().catch(()=>null);
-    let raw:unknown;
-    if(db){
-      try{
-        raw=await new Promise<unknown>((resolve,reject)=>{
-          const tx=db.transaction(STORE_NAME,'readonly');
-          const req=tx.objectStore(STORE_NAME).get(key);
-          tx.oncomplete=()=>resolve(req.result);
-          tx.onabort=()=>reject(tx.error??new Error('Experiment read aborted.'));
-          tx.onerror=()=>reject(tx.error??new Error('Experiment read failed.'));
-        });
-      }finally{db.close();}
-    }else raw=this.memoryCache.get(key);
+    const {raw,persistence}=await this.readRawRecord('experiment:'+id);
     if(raw===undefined)return null;
     const record=strictRecord(raw);
     if(record.kind!=='experiment'||!record.payload.experiment)throw new Error('Invalid experiment record.');
     const document=record.payload.experiment;
     const evidence=await readExperimentEvidence(document);
-    return {document,evidence,persistence:db?'indexeddb':'memory'};
+    return {document,evidence,persistence};
   }
 
   async readExperiment(id:string):Promise<ExperimentDocumentV1|null>{
@@ -397,7 +438,7 @@ export class WorkspaceVaultStore {
       'manifest.json': strToU8(
         JSON.stringify(
           {
-            schemaVersion: selected.some(r => r.payload.experiment?.evidenceKind==='fft-spectrum') ? '2.3' : selected.some(r => r.kind === 'experiment') ? '2.2' : selected.some(r => r.kind === 'lesson') ? '2.1' : '2.0',
+            schemaVersion: selected.some(r=>r.kind==='intent-evidence') ? '2.4' : selected.some(r => r.payload.experiment?.evidenceKind==='fft-spectrum') ? '2.3' : selected.some(r => r.kind === 'experiment') ? '2.2' : selected.some(r => r.kind === 'lesson') ? '2.1' : '2.0',
             exportedAt: new Date().toISOString(),
             recordCount: selected.length
           },
@@ -410,6 +451,7 @@ export class WorkspaceVaultStore {
     let total = 0;
     for (const [index, rec] of selected.entries()) {
       if (rec.kind === 'experiment') await readExperimentEvidence(rec.payload.experiment);
+      if(rec.kind==='intent-evidence')await this.validateStoredIntent(rec.payload.intentEvidence);
       const bytes = strToU8(JSON.stringify(rec, null, 2));
       total += bytes.byteLength;
       if (bytes.byteLength > MAX_ENTRY_BYTES || total > MAX_EXPANDED_BYTES) throw new Error('Vault export exceeds size limit.');
@@ -438,14 +480,15 @@ export class WorkspaceVaultStore {
     const manifestBytes = extracted['manifest.json'];
     if (!manifestBytes) throw new Error('Missing Vault manifest.');
     const manifest: unknown = JSON.parse(strFromU8(manifestBytes));
-    if (!plain(manifest) || (manifest.schemaVersion !== '2.0' && manifest.schemaVersion !== '2.1' && manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3') ||
+    if (!plain(manifest) || (manifest.schemaVersion !== '2.0' && manifest.schemaVersion !== '2.1' && manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4') ||
       typeof manifest.recordCount !== 'number' || !Number.isSafeInteger(manifest.recordCount) || manifest.recordCount < 0 ||
       manifest.recordCount !== names.size - 1) throw new Error('Invalid Vault manifest/count.');
     const rawRecords = Object.entries(extracted).filter(([name]) => name !== 'manifest.json').map(([, bytes]) => JSON.parse(strFromU8(bytes)) as unknown);
     const records = await this.validateImport(rawRecords);
     if (manifest.schemaVersion === '2.0' && records.some(r => r.kind === 'lesson')) throw new Error('Lesson requires Vault archive 2.1 or later.');
-    if (manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3' && records.some(r => r.kind === 'experiment')) throw new Error('Experiment requires Vault archive 2.2 or later.');
-    if (manifest.schemaVersion !== '2.3' && records.some(r=>r.payload.experiment?.evidenceKind==='fft-spectrum')) throw new Error('FFT evidence requires Vault archive 2.3.');
+    if (manifest.schemaVersion !== '2.2' && manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4' && records.some(r => r.kind === 'experiment')) throw new Error('Experiment requires Vault archive 2.2 or later.');
+    if (manifest.schemaVersion !== '2.3' && manifest.schemaVersion !== '2.4' && records.some(r=>r.payload.experiment?.evidenceKind==='fft-spectrum')) throw new Error('FFT evidence requires Vault archive 2.3.');
+    if(manifest.schemaVersion!=='2.4'&&records.some(r=>r.kind==='intent-evidence'))throw Error('AI evidence requires Vault archive 2.4.');
     await this.writeBatch(records, true);
     return records;
   }
@@ -456,7 +499,10 @@ export class WorkspaceVaultStore {
   async syncToDirectoryHandle(dirHandle: DirectoryHandleLike): Promise<number> {
     const all = await this.listAll();
     if(this.rejectedRecords)throw new Error('Complete backup blocked: isolated malformed Vault records remain.');
-    for (const record of all) if(record.kind==='experiment') await readExperimentEvidence(record.payload.experiment);
+    for (const record of all){
+      if(record.kind==='experiment')await readExperimentEvidence(record.payload.experiment);
+      if(record.kind==='intent-evidence')await this.validateStoredIntent(record.payload.intentEvidence);
+    }
     const fileHandle = await dirHandle.getFileHandle('physforge-vault-snapshot.json', {
       create: true
     });
