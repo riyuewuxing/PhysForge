@@ -100,6 +100,7 @@ try{
   await kind.selectOption('small-angle-pendulum');await page.getByTestId('btn-intent-example').click();
   await confirm.check();await verify.click();await valid();
   await page.getByTestId('intent-event').waitFor();
+  await page.getByTestId('intent-event-reference').waitFor();
   await page.getByTestId('intent-verification-result').scrollIntoViewIfNeeded();
   await page.screenshot({path:out+'/pendulum-event.png'});
   // New controlled domains: exact reaction/lock, a real terminal event, and rectified AC.
@@ -164,6 +165,9 @@ try{
   assert.equal(calls.length,1);
   await page.getByTestId('intent-replay-state').scrollIntoViewIfNeeded();
   await page.screenshot({path:out+'/evidence-replayed.png'});
+  const duplicate=text.replace('"value": 12','"value": 999, "value": 12');assert.notEqual(duplicate,text);
+  await importText(duplicate);await page.getByTestId('intent-error').filter({hasText:'重复字段'}).waitFor();
+  assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);
   const changed=JSON.parse(text);changed.record.checks[0].actual=999;
   await importText(JSON.stringify(changed));await page.getByTestId('intent-replay-state').filter({hasText:'未被信任'}).waitFor();
   await confirm.check();await verify.click();
@@ -249,7 +253,7 @@ try{
   assert.equal(calls.length,3);assert.equal(legacyCalls,1);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:3,legacyCalls,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,verificationCalls:0,selfConfirmRejected:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:3,legacyCalls,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

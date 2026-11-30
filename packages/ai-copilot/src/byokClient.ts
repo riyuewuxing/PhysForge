@@ -2,6 +2,7 @@ import type { AnyParamFieldSpec } from '@physforge/sim-sdk';
 import { loadSimulationById, simulationCatalog } from '@physforge/simulations/catalog';
 import { routePhysicsProblemPrompt } from './router.js';
 import { INTENT_TEMPLATES, parseIntentProposal, type IntentProposal } from './modelIntent.js';
+import {parseUniqueJson} from './uniqueJson.js';
 
 export interface ByokConfig {
   readonly baseUrl: string;
@@ -178,7 +179,8 @@ function fetchByokJson(
   init: RequestInit,
   invalidJsonMessage: string,
   timeoutMs = 25_000,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  parse:(text:string)=>unknown=JSON.parse
 ): Promise<unknown> {
   return withByokResponse(url, init, async response => {
     try {
@@ -198,7 +200,7 @@ function fetchByokJson(
         }
         text+=decoder.decode();
       }finally{reader.releaseLock();}
-      return JSON.parse(text) as unknown;
+      try{return parse(text);}catch{throw new ByokClientError('INVALID_JSON',invalidJsonMessage);}
     } catch (error) {
       if (error instanceof SyntaxError) throw new ByokClientError('INVALID_JSON', invalidJsonMessage);
       throw error;
@@ -226,7 +228,7 @@ function inspectCandidate(value:unknown,secret:string):void{
 function singleIntentJson(content:string):unknown{
   if(content.length>64000)throw Error('Oversized intent.');
   const text=content.trim(),fence=text.match(/^\x60\x60\x60(?:json)?\s*([\s\S]*?)\x60\x60\x60$/i);
-  return JSON.parse(fence?fence[1]!:text) as unknown;
+  return parseUniqueJson(fence?fence[1]!:text);
 }
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -368,11 +370,11 @@ export async function requestByokIntentProposal(config:ByokConfig,prompt:string,
         '只输出 JSON: {"schemaVersion":"1.0","status":"candidate","kind":"...","quantities":{"key":{"value":数字,"unit":"原始明确单位"}},"unresolved":["缺项或矛盾"]} 或 {"schemaVersion":"1.0","status":"unsupported","reason":"原因"} 或 {"schemaVersion":"1.0","status":"ambiguous","reason":"歧义原因","options":[{"kind":"模板一","reason":"适用理由"},{"kind":"模板二","reason":"适用理由"}]}。',
         '禁止输出 confirmed、场景、代码、答案、验收容差或指令。你不能替用户确认条件。'
       ].join('\n')},{role:'user',content:prompt}]})
-  },'在线意图响应不是合法 JSON',deepseek?60_000:25_000);
-  const choice=isRecord(data)&&Array.isArray(data.choices)?data.choices[0]:undefined;
+  },'在线意图响应不是合法或唯一的 JSON',deepseek?60_000:25_000,fetch,parseUniqueJson);
+  const choice=isRecord(data)&&Array.isArray(data.choices)&&data.choices.length===1?data.choices[0]:undefined;
   const message=isRecord(choice)?choice.message:undefined;
   const content=isRecord(message)?message.content:undefined;
-  if(!isRecord(choice)||choice.finish_reason==='length'||typeof content!=='string'||content.includes(config.apiKey.trim()))
+  if(!isRecord(choice)||(choice.finish_reason!==undefined&&choice.finish_reason!=='stop')||typeof content!=='string'||content.includes(config.apiKey.trim()))
     throw new ByokClientError('INVALID_JSON','候选条件不完整或含敏感内容，已拒绝。');
   try{
     const raw=singleIntentJson(content);

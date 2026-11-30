@@ -86,6 +86,23 @@ describe('application-owned intent verification',()=>{
     const period=await verifyModelIntent(exampleIntent('small-angle-pendulum'),{pluginResolver:async()=>noEvents});
     expect(period.status).toBe('rejected');expect(period.errors.join(' ')).toContain('目标事件');
   });
+  it('rejects a period event whose time is forged inside a valid step',async()=>{
+    const base=(await loadSimulationById('mech-shm-resonance'))!;
+    const forged={...base,engine:{...base.engine,step:(...args:Parameters<typeof base.engine.step>)=>{
+      const r=base.engine.step(...args);
+      const t=(args[0] as {t:number}).t;
+      return {...r,events:r.events.map(e=>e.id.startsWith('period-')?{...e,time:t}:e)};
+    }}};
+    const intent=exampleIntent('small-angle-pendulum');
+    const r=await verifyModelIntent(intent);
+    expect(r.status).toBe('verified');expect(r.event?.time).toBeCloseTo(1.75*r.checks[0]!.expected!,5);
+    const bad=await verifyModelIntent(intent,{pluginResolver:async()=>forged});
+    expect(bad.status).toBe('rejected');expect(bad.errors.join(' ')).toContain('独立目标事件时刻');
+    for(const angle of [.1,10]){
+      const edge=await verifyModelIntent({...intent,quantities:{...intent.quantities,initialAngleDeg:{value:angle,unit:'°'},lengthL:{value:3,unit:'m'},gravityG:{value:1.6,unit:'m/s²'}}});
+      expect(edge.status).toBe('verified');
+    }
+  });
   it('keeps threshold undefined rather than assigning a zero stopping voltage',async()=>{
     const intent=exampleIntent('photoelectric');
     const result=await verifyModelIntent({...intent,quantities:{...intent.quantities,wavelengthNm:{value:750,unit:'nm'}}});
@@ -110,6 +127,25 @@ describe('untrusted online extraction',()=>{
   });
   afterEach(()=>vi.unstubAllGlobals());
   const config={baseUrl:'https://example.test/v1',apiKey:'fixture-intent-key-not-real',model:'fixture'};
+  it('rejects duplicate candidate fields, duplicate response keys, competing choices and unfinished responses',async()=>{
+    const proposal={schemaVersion:'1.0',status:'candidate',kind:'rc-charge',quantities:{time:{value:250,unit:'ms'}},unresolved:[]};
+    const content=JSON.stringify(proposal);
+    const choice={message:{content},finish_reason:'stop'};
+    const mock=vi.fn<typeof fetch>();vi.stubGlobal('fetch',mock);
+    const duplicate=content.replace('"time":','"ti\\u006de":{"value":999,"unit":"s"},"time":');
+    mock.mockImplementation(async()=>new Response(JSON.stringify({choices:[{...choice,message:{content:duplicate}}]})));
+    await expect(requestByokIntentProposal(config,'题干')).rejects.toMatchObject({code:'INVALID_JSON'});
+    mock.mockImplementation(async()=>new Response('{"choices":[],"cho\\u0069ces":'+JSON.stringify([choice])+'}'));
+    await expect(requestByokIntentProposal(config,'题干')).rejects.toMatchObject({code:'INVALID_JSON'});
+    mock.mockImplementation(async()=>new Response(JSON.stringify({choices:[choice,choice]})));
+    await expect(requestByokIntentProposal(config,'题干')).rejects.toMatchObject({code:'INVALID_JSON'});
+    for(const finish_reason of ['length','tool_calls','content_filter',null]){
+      mock.mockImplementation(async()=>new Response(JSON.stringify({choices:[{...choice,finish_reason}]})));
+      await expect(requestByokIntentProposal(config,'题干')).rejects.toMatchObject({code:'INVALID_JSON'});
+    }
+    mock.mockImplementation(async()=>new Response(JSON.stringify({choices:[choice]})));
+    expect(await requestByokIntentProposal(config,'题干')).toEqual(proposal);
+  });
   it('makes one request for a partial draft, rejects self-confirmation and oversized response',async()=>{
     const proposal={schemaVersion:'1.0',status:'candidate',kind:'horizontal-conveyor',quantities:{time:{value:250,unit:'ms'}},unresolved:['缺少质量']};
     const response=(raw:unknown)=>new Response(JSON.stringify({choices:[{message:{content:JSON.stringify(raw)}}]}));

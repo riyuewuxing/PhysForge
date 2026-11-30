@@ -91,6 +91,9 @@ export async function verifyModelIntent(raw:unknown,
         }
         if(target.kind==='time'&&Math.abs(actualTimeSeconds-target.seconds)>1e-9)throw Error('未到达指定物理时刻。');
         if(target.kind==='event'&&!event)throw Error('在预算时间内未观察到目标事件。');
+        if(target.kind==='event'&&target.expectedEventTimeSeconds!==undefined&&
+          (!event||Math.abs(event.time-target.expectedEventTimeSeconds)>(target.eventTimeToleranceSeconds??0)))
+          throw Error('独立目标事件时刻校验失败。');
       }
       const obs=observe();
       invariants=plugin.engine.checkInvariants?.(state,initial,params)??[];

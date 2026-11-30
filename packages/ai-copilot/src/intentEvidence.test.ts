@@ -31,6 +31,15 @@ describe('untrusted verification evidence replay',()=>{
     expect(compareIntentReplay(readIntentEvidence(text),other).matched).toBe(false);
     expect(()=>exportIntentEvidence(other)).toThrow();
   });
+  it('rejects contradictory duplicate JSON members before restoring any physical conditions',async()=>{
+    const text=exportIntentEvidence(await verifyModelIntent(exampleIntent('rc-charge')));
+    const duplicated=text.replace('"value": 12','"value": 999, "val\\u0075e": 12');
+    expect(duplicated).not.toBe(text);
+    expect(()=>readIntentEvidence(duplicated)).toThrow('重复');
+    const poisoned=text.replace('"defaults": {','"defaults": {"__proto__": {},');
+    expect(poisoned).not.toBe(text);
+    expect(()=>readIntentEvidence(poisoned)).toThrow('不安全');
+  });
   it('fails closed on unconfirmed conditions, unknown envelope, oversize and deep payload',async()=>{
     const fresh=await verifyModelIntent(exampleIntent('photoelectric'));
     const text=exportIntentEvidence(fresh);

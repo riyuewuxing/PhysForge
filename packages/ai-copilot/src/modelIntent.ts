@@ -58,7 +58,7 @@ export const ModelIntentSchema=z.strictObject({
 export type ModelIntent=z.infer<typeof ModelIntentSchema>;
 export interface VerificationSpec{
   readonly version:'1.0';
-  readonly target:{readonly kind:'time';readonly seconds:number}|{readonly kind:'event';readonly eventPrefix:'period-'|'m04-impact';readonly deadlineSeconds:number}|{readonly kind:'static'};
+  readonly target:{readonly kind:'time';readonly seconds:number}|{readonly kind:'event';readonly eventPrefix:'period-'|'m04-impact';readonly deadlineSeconds:number;readonly expectedEventTimeSeconds?:number;readonly eventTimeToleranceSeconds?:number}|{readonly kind:'static'};
   readonly dtSeconds:number;
   readonly checks:readonly {readonly observable:string;readonly expected:number|null;readonly unit:string;readonly tolerance:number;readonly formula:string;readonly eventValue?:'time'|'position-x'|'position-y'}[];
 }
@@ -127,7 +127,10 @@ export function compileModelIntent(raw:unknown):CompiledIntent{
     const k=Math.sin(angle*Math.PI/360),n=256,h=Math.PI/(2*n);
     let sum=0;for(let i=0;i<=n;i++)sum+=(i===0||i===n?1:i%2?4:2)/Math.sqrt(1-k*k*Math.sin(i*h)**2);
     const period=4*Math.sqrt(L/g)*sum*h/3;
-    target={kind:'event',eventPrefix:'period-',deadlineSeconds:2.1*period};
+    // From rest at positive amplitude, the first upward zero is 3T/4;
+    // the second (period measurement event) is 7T/4.
+    target={kind:'event',eventPrefix:'period-',deadlineSeconds:2.1*period,
+      expectedEventTimeSeconds:1.75*period,eventTimeToleranceSeconds:4e-6};
     check('measuredPeriod',period,'s',2e-6,'T=4√(L/g) K(sin(θ₀/2))');
   }else if(intent.kind==='two-car-kinematics'){
     const t=get('time'),delay=get('reactionTime'),xB0=get('xB0'),vA0=get('vA0'),vB0=get('vB0'),aA=get('aA'),aB=get('aB');

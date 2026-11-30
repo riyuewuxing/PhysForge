@@ -1,5 +1,6 @@
 import {compileModelIntent,type ModelIntent} from './modelIntent.js';
 import type {IntentVerificationResult} from './intentVerifier.js';
+import {parseUniqueJson} from './uniqueJson.js';
 
 export const MAX_INTENT_EVIDENCE_BYTES=256*1024;
 export interface ImportedIntentEvidence{
@@ -31,7 +32,7 @@ export function readIntentEvidence(text:string):ImportedIntentEvidence{
   if(text.length>MAX_INTENT_EVIDENCE_BYTES||new TextEncoder().encode(text).length>MAX_INTENT_EVIDENCE_BYTES)
     throw Error('证据文件超过 256 KiB。');
   let envelope:unknown;
-  try{envelope=JSON.parse(text);}catch{throw Error('证据文件不是有效 JSON。');}
+  try{envelope=parseUniqueJson(text);}catch(err){if(err instanceof SyntaxError)throw Error('证据文件不是有效 JSON。');throw err;}
   if(!object(envelope)||Object.keys(envelope).length!==3||envelope.kind!=='controlled-intent-verification'||envelope.schemaVersion!=='1.0'||!object(envelope.record))
     throw Error('不支持的证据文件格式。');
   const record=envelope.record;
