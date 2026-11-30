@@ -203,9 +203,75 @@ try{
   await page.getByTestId('btn-beat-advanced-save').click();
   await waitRevision(2);
   await page.screenshot({path:artifacts+'/compact-editor.png'});
+  await close();
+  await page.setViewportSize({width:1280,height:800});
+  const selectModel=async(id)=>{
+    await open();
+    await page.getByTestId('command-palette-input').fill(id);
+    await page.getByTestId('palette-item-model:'+id).click();
+    await page.waitForFunction(id=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')===id,id,{timeout:30000});
+    await page.getByTestId('command-palette-modal').waitFor({state:'hidden'});
+  };
+  const captureCamera=async()=>{
+    await open();
+    await page.getByTestId('btn-lesson-new').click();
+    await waitRevision(1);
+    await page.getByTestId('btn-beat-capture-camera').click();
+    await waitRevision(2);
+    await page.getByText('课件分享与备份',{exact:true}).click();
+    const doc=JSON.parse(await getDownload('btn-lesson-share-student'));
+    const camera=doc.lesson.segments[0].deck.beats[0].camera;
+    assert(camera,'captured beat has no persisted camera');
+    assert.equal(camera.durationMs,0);
+    return camera;
+  };
+  await selectModel('mech-block-conveyor');
+  const canvas=page.getByTestId('simulation-canvas');
+  await canvas.waitFor();
+  await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=simulation-canvas]')?.getAttribute('data-contact-viewport')));
+  const stage=page.getByTestId('stage-canvas-box');
+  const oldZoom=await stage.getAttribute('data-viewport-zoom-percent');
+  const box=await canvas.boundingBox();assert(box);
+  await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);
+  await page.mouse.wheel(0,-250);
+  await page.waitForFunction(old=>document.querySelector('[data-testid=stage-canvas-box]')?.getAttribute('data-viewport-zoom-percent')!==old,oldZoom);
+  const changedZoom=Number(await stage.getAttribute('data-viewport-zoom-percent'));
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const flatCapture=await captureCamera();
+  assert(flatCapture.view2D && !flatCapture.view3D);
+  assert(Math.abs(flatCapture.view2D.zoom*100-changedZoom)<=1,'captured zoom differs from current camera');
+  await page.screenshot({path:artifacts+'/captured-2d-editor.png'});
+  await page.getByTestId('btn-segment-preview').click();
+  await page.waitForFunction(z=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='story'&&Math.abs(Number(document.querySelector('[data-testid=stage-canvas-box]')?.getAttribute('data-viewport-zoom-percent'))-z)<=1,changedZoom,{timeout:30000});
+  await page.screenshot({path:artifacts+'/captured-2d-replay.png'});
+  await page.getByTestId('btn-exit-fullscreen-speech').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='studio');
+  await selectModel('em-induction-double-rod');
+  if(!(await page.getByTestId('three-stage-container').isVisible())){
+    await page.getByTestId('btn-tools-menu').click();
+    await page.getByTestId('btn-view-3d').click();
+  }
+  const three=page.getByTestId('three-stage-container');
+  await three.waitFor({timeout:30000});
+  await page.waitForFunction(()=>{const e=document.querySelector('[data-testid=three-stage-container]');return e?.getAttribute('data-morph-t')==='0'&&Boolean(e.getAttribute('data-induction-spatial-bounds'));},null,{timeout:30000});
+  const spatialBefore=await captureCamera();
+  assert(spatialBefore.view3D && !spatialBefore.view2D);
+  await close();
+  const threeBox=await three.locator('canvas').first().boundingBox();assert(threeBox);
+  const x=threeBox.x+threeBox.width*.5,y=threeBox.y+threeBox.height*.5;
+  await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+90,y+30,{steps:12});await page.mouse.up();
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const spatialCapture=await captureCamera();
+  assert(spatialCapture.view3D && !spatialCapture.view2D);
+  const angleDelta=Math.abs(spatialCapture.view3D.azimuthRad-spatialBefore.view3D.azimuthRad)+Math.abs(spatialCapture.view3D.polarRad-spatialBefore.view3D.polarRad);
+  assert(angleDelta>.02,'3D drag not captured');
+  await page.screenshot({path:artifacts+'/captured-3d-editor.png'});
+  await page.getByTestId('btn-segment-preview').click();
+  await page.waitForFunction(()=>{const e=document.querySelector('[data-testid=three-stage-container]');return document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='story'&&e?.getAttribute('data-morph-t')==='0'&&Boolean(e.getAttribute('data-induction-spatial-bounds'));},null,{timeout:30000});
+  await page.screenshot({path:artifacts+'/captured-3d-replay.png'});
   await fresh.close();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,errors,external},null,2));
+  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,flatCapture,spatialBefore,spatialCapture,angleDelta,errors,external},null,2));
   console.log('V4_LESSON_ADVANCED_OFFLINE: PASS',gzipKB);
 }catch(e){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(e),gzipKB,errors,external},null,2));throw e;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
