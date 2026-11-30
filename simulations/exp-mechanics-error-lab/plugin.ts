@@ -13,7 +13,7 @@ import {
 
 // Preserve a common world transform for graph, paper tape and draggable ruler.
  // Compact labels reserve measured screen margins; the wide layout is unchanged.
-function compactPpm(width:number,height:number){return Math.max(8,Math.min((width-74)/3.8,(height-166)/2.44));}
+function compactPpm(width:number,height:number){return Math.max(8,Math.min((width-74)/3.8,(height-172)/2.44));}
 const paramSchema: readonly ParamFieldSpec<MechanicsErrorParams>[] = [
   {
     key: 'scenario',
@@ -104,7 +104,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     offsetRatioY: (_p,v)=>{
       if(v.width>=600)return -.045;
       const ppm=compactPpm(v.width,v.height);
-      const origin=Math.max(72+1.34*ppm,Math.min(v.height*.40,v.height-94-1.1*ppm));
+      const origin=Math.max(78+1.34*ppm,Math.min(v.height*.40,v.height-94-1.1*ppm));
       return origin/v.height-.5;
     }
   },
