@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "physforge-l9-independent-fit/v1",
+  "dataset": {
+    "sourceFile": "content/benchmarks/l9-real-pendulum-v1/source-air-only-len1-rep1.csv",
+    "sourceRows": 6000,
+    "inputColumns": [
+      "time (s)",
+      "angle (rad)",
+      "angular velocity (rad/s)",
+      "upstream-derived is_peak"
+    ],
+    "sourceLengthMeters": 0.236,
+    "dampingCondition": "air only",
+    "fitWindowSeconds": [
+      0,
+      20
+    ],
+    "sampleIntervalSeconds": 0.009999999999999787
+  },
+  "method": {
+    "turningPoint": "linearly interpolate measured angular-velocity crossings from >=0 to <0 while angle > 0",
+    "fit": "ordinary least-squares t_n = intercept + n * period over all detected positive turning points in the window",
+    "upstreamIsPeakUsed": false,
+    "originalObservationsRemoved": false
+  },
+  "fit": {
+    "positiveTurningPoints": 20,
+    "initialPositiveAmplitudeRad": 0.76,
+    "initialPositiveAmplitudeDeg": 43.54479242994257,
+    "periodSeconds": 1.0264872611464966,
+    "periodRegressionStandardErrorSeconds": 0.0004531289076085112,
+    "residualRmsSeconds": 0.011085463248593804,
+    "interceptSeconds": 0.5019554140127411
+  },
+  "theory": {
+    "referenceGravityMetersPerSecondSquared": 9.799,
+    "smallAnglePeriodSeconds": 0.9750906476123976,
+    "finiteAmplitudeFormula": "T = 4 sqrt(L/g) K(sin(theta0/2)); K computed independently by AGM",
+    "finiteAmplitudePeriodSeconds": 1.0115023372661538,
+    "measuredMinusTheorySeconds": 0.014984923880342782,
+    "relativeDifference": 0.01481452224899787,
+    "apparentGravityFromMeasuredPeriodMetersPerSecondSquared": 9.51499163361477,
+    "applicability": "ideal planar pendulum, fixed length, gravity only, amplitude held constant; the measured air-only trial damps slowly, so this is a reference comparison rather than an exact dissipative fit"
+  },
+  "metrology": {
+    "angleResolutionDegrees": 0.18,
+    "angleResolutionSource": "PASCO PS-3220 product specification; resolution is not accuracy",
+    "samplingIntervalSeconds": 0.009999999999999787,
+    "timingAccuracy": "not reported by dataset or sensor page reviewed",
+    "lengthUncertainty": "not reported",
+    "totalMeasurementUncertainty": "not reported; regression standard error is not a total uncertainty budget"
+  },
+  "flaggedObservations": {
+    "policy": "flag only; do not delete source rows",
+    "angularPeaksNotCorroboratedByMeasuredVelocityCrossing": [
+      {
+        "sourceRow": 567,
+        "timeSeconds": 5.66,
+        "angleRad": 0.71,
+        "nearestVelocityCrossingOffsetSeconds": 0.020000000000000462,
+        "review": "flag only; original observation retained"
+      },
+      {
+        "sourceRow": 1286,
+        "timeSeconds": 12.85,
+        "angleRad": 0.663,
+        "nearestVelocityCrossingOffsetSeconds": 0.019999999999999574,
+        "review": "flag only; original observation retained"
+      }
+    ]
+  }
+}
