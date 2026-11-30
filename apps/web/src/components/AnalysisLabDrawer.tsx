@@ -34,6 +34,7 @@ interface AnalysisLabDrawerProps {
   readonly theme: 'chalkboard' | 'projector';
   readonly onScrubTime: (t: number | null) => void;
   readonly initialExperimentId?:string|null;
+  readonly intentBaseline?:{modelId:string;modelVersion:string;params:ParamRecord}|null;
   readonly onClose: () => void;
 }
 
@@ -63,10 +64,10 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   frames,
   theme,
   onScrubTime,
-  initialExperimentId,
+  initialExperimentId,intentBaseline,
   onClose
 }) => {
-  const [tab, setTab] = useState<LabTab>(initialExperimentId?'saved':'phase');
+  const [tab, setTab] = useState<LabTab>(initialExperimentId?'saved':intentBaseline?'sweep':'phase');
   const channels = plugin.getTelemetryChannels?.(params) ?? plugin.telemetryChannels;
   const [phaseXKey, setPhaseXKey] = useState<string>(channels[0]?.key ?? 't');
   const [phaseYKey, setPhaseYKey] = useState<string>(channels[1]?.key ?? channels[0]?.key ?? 't');
@@ -146,7 +147,9 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   const sweepResult=sweepState.status==='success'?sweepState.result:null;
   const sweepError=sweepState.status==='error'?sweepState.error:null;
   const sweepField=numericParams.find(f=>f.key===sweepParamKey);
-  const validSweep=Boolean(sweepField&&sweepField.max>sweepField.min&&Number.isInteger(sweepSteps)&&sweepSteps>=3&&sweepSteps<=25&&Number.isInteger(sweepSimSteps)&&sweepSimSteps>=30&&sweepSimSteps<=1200);
+  const intentBaselineMatches=!intentBaseline||(plugin.meta.id===intentBaseline.modelId&&plugin.meta.version===intentBaseline.modelVersion&&
+    Object.keys(params).length===Object.keys(intentBaseline.params).length&&Object.entries(intentBaseline.params).every(([key,value])=>params[key]===value));
+  const validSweep=Boolean(intentBaselineMatches&&sweepField&&sweepField.max>sweepField.min&&Number.isInteger(sweepSteps)&&sweepSteps>=3&&sweepSteps<=25&&Number.isInteger(sweepSimSteps)&&sweepSimSteps>=30&&sweepSimSteps<=1200);
 
   const phasePoints: PhaseXYPoint[] = useMemo(
     () =>
@@ -228,7 +231,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
     const {min,max,key}=sweepField;
     const values=Array.from({length:sweepSteps},(_,i)=>i===0?min:i===sweepSteps-1?max:min+(max-min)*i/(sweepSteps-1));
     setSweepReplayDoc(null);
-    sweepTask.start(plugin.meta.id,{paramKey:key,values,baseParams:{...params},steps:sweepSimSteps,dt:1/120});
+    sweepTask.start(plugin.meta.id,{paramKey:key,values,baseParams:{...(intentBaseline?.params??params)},steps:sweepSimSteps,dt:1/120});
   };
 
   const [assetRecords,setAssetRecords]=useState<VaultRecord[]>([]);
@@ -391,6 +394,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
 
         <div className="p-4 overflow-y-auto flex-1 space-y-4">
           <div className="space-y-1 text-xs">
+            {intentBaseline&&<div data-testid="lab-intent-baseline" className="rounded border p-2 text-xs break-words">{intentBaselineMatches?'来自当前独立验证的场景初态':'当前模型或参数已变化，不能继续使用原验证初态扫描。'} · {intentBaseline.modelId} v{intentBaseline.modelVersion}。未导入旧采样；扫参结果是新的仿真实验，不继承 AI 验证结论。</div>}
             {assetBusy&&<div role="status">正在读取或保存本地实验证据…</div>}
             {assetNotice&&<div data-testid="lab-asset-notice" data-experiment-id={lastSavedId??undefined} role="status" className="text-emerald-300 break-words">{assetNotice}</div>}
             {assetError&&<div data-testid="lab-asset-error" role="alert" className="text-rose-400 break-words">{assetError}</div>}

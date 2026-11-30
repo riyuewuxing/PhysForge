@@ -239,9 +239,38 @@ try{
   await page.getByTestId('btn-save-intent-vault').click();
   await page.getByTestId('intent-vault-saved').filter({hasText:'已保存至 Vault，并已回读'}).waitFor();
   await page.getByTestId('intent-vault-saved').scrollIntoViewIfNeeded();await page.screenshot({path:out+'/vault-intent-saved.png'});
+  // An existing saved evidence must be reused, not duplicated by the lesson handoff.
+  await page.getByTestId('btn-intent-create-lesson').click();
+  await page.getByTestId('intent-lesson-saved').filter({hasText:'已创建独立课件草稿与源证据并回读'}).waitFor({timeout:40000});
+  assert(await page.getByTestId('btn-intent-create-lesson').isDisabled());
+  await page.getByTestId('intent-lesson-saved').scrollIntoViewIfNeeded();
+  await page.screenshot({path:out+'/intent-lesson-created.png'});
   await page.reload();await page.getByTestId('app-shell').waitFor({timeout:60000});
   const modelBeforeVault=await page.getByTestId('app-shell').getAttribute('data-model-id');
   await page.keyboard.press('Control+k');await page.getByTestId('command-palette-input').fill('AI 验证证据');
+  await page.getByTestId('command-palette-input').fill('AI 来源课件草稿');
+  const lessonItem=page.locator('[data-testid^="palette-item-vault:lesson:"]').filter({hasText:'AI 来源课件草稿'});
+  await lessonItem.click();
+  const lessonEditor=page.getByTestId('lesson-draft-panel');await lessonEditor.waitFor();
+  await page.getByTestId('lesson-private-scene-notes').locator('summary').click();
+  const notes=await page.getByTestId('lesson-private-scene-notes').innerText();
+  assert(notes.includes('历史来源，不是课件认证')&&notes.includes('证据 SHA-256'));
+  await page.getByTestId('lesson-private-scene-notes').scrollIntoViewIfNeeded();
+  await page.screenshot({path:out+'/intent-lesson-teacher-notes.png'});
+  await lessonEditor.locator('summary').filter({hasText:'课件分享与备份'}).click();
+  const studentPending=page.waitForEvent('download');await page.getByTestId('btn-lesson-share-student').click();
+  const studentText=await readFile(await (await studentPending).path(),'utf8');
+  assert(!studentText.includes('证据 SHA-256')&&!studentText.includes('intent-evidence:'));
+  const studentLesson=JSON.parse(studentText).lesson;
+  assert.equal(studentLesson.segments[0].scene.modelId,'builder-circuit-mna');
+  assert.equal(studentLesson.segments[0].scene.params.capacitance,.05);
+  await page.getByLabel('确认导出私密教师版').check();
+  const teacherPending=page.waitForEvent('download');await page.getByTestId('btn-lesson-share-teacher').click();
+  const teacherText=await readFile(await (await teacherPending).path(),'utf8');
+  assert(teacherText.includes('证据 SHA-256')&&teacherText.includes('intent-evidence:'));
+  assert(!teacherText.includes(key)&&!teacherText.includes('fixture-physforge.example'));
+  await writeFile(out+'/intent-lesson-student.json',studentText);await writeFile(out+'/intent-lesson-teacher.json',teacherText);
+  await page.getByTestId('command-palette-input').fill('AI 验证证据');
   const stored=page.locator('[data-testid^="palette-item-vault:intent-evidence:"]');
   await stored.waitFor();assert.equal(await stored.count(),1);
   const zipPending=page.waitForEvent('download');await page.getByTestId('btn-vault-export-zip').click();
@@ -274,10 +303,28 @@ try{
   await restoredPage.getByTestId('intent-replay-state').filter({hasText:'重放一致'}).waitFor();
   await restoredPage.getByTestId('intent-replay-state').scrollIntoViewIfNeeded();await restoredPage.screenshot({path:out+'/vault-intent-zip-restored.png'});
   await restoredContext.close();
+  // Explicit handoff from the fresh RC verification: no previous telemetry.
+  await page.getByTestId('btn-intent-open-analysis').click();
+  await page.getByTestId('analysis-lab-drawer').waitFor({timeout:40000});
+  assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),'builder-circuit-mna');
+  await page.getByTestId('lab-intent-baseline').filter({hasText:'不继承 AI 验证结论'}).waitFor();
+  assert.equal(await page.getByTestId('lab-sweep-result').count(),0);
+  await page.getByTestId('lab-sweep-param').selectOption('r1');
+  await page.getByTestId('lab-sweep-count').fill('3');await page.getByTestId('lab-sweep-steps').fill('60');
+  await page.getByTestId('btn-lab-sweep-run').click();
+  await page.getByTestId('lab-sweep-result').waitFor({timeout:40000});
+  const sweepPending=page.waitForEvent('download');await page.getByTestId('btn-lab-export-sweep').click();
+  const sweepText=await readFile(await (await sweepPending).path(),'utf8'),sweep=JSON.parse(sweepText);
+  assert.equal(sweep.modelId,'builder-circuit-mna');assert.equal(sweep.baseParams.capacitance,.05);
+  assert.equal(sweep.requestedSteps,60);assert.equal(sweep.points.length,3);
+  assert(!sweepText.includes(key)&&!sweepText.includes('fixture-physforge.example'));
+  await writeFile(out+'/intent-sweep.json',sweepText);
+  await page.screenshot({path:out+'/intent-sweep-handoff.png'});
+  await page.getByTestId('btn-close-analysis-lab').click();
   assert.equal(calls.length,3);assert.equal(legacyCalls,1);assert.equal(diagnosticCalls,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

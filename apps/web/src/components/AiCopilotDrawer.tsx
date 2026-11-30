@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Bot, CheckCircle2, Play, Sparkles, X } from 'lucide-react';
-import type { ParamRecord } from '@physforge/sim-sdk';
+import type { ParamRecord,SceneDSL } from '@physforge/sim-sdk';
 import {
   requestByokIntentProposal,
   runByokProviderCheck,type ProviderCheckReceipt,
@@ -26,6 +26,7 @@ import type { AiVaultProfile } from '../security/aiVault.js';
 interface AiCopilotDrawerProps {
   initialEvidenceText?:string|null;
   onApplyScene: (modelId: string, presetId: string | undefined, params: ParamRecord) => void;
+  onOpenAnalysis:(scene:SceneDSL,modelVersion:string)=>Promise<void>;
   onClose: () => void;
 }
 
@@ -44,7 +45,7 @@ const BYOK_PROVIDERS = [
 ] as const;
 
 
-export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, onClose, initialEvidenceText }) => {
+export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, onClose, initialEvidenceText,onOpenAnalysis }) => {
   const [prompt, setPrompt] = useState<string>(initialEvidenceText?'':SAMPLE_PROMPTS[0]);
   const [useByok, setUseByok] = useState(() => isAiOnlineEnabled() && getActiveAiConfig() !== null);
   const [baseUrl, setBaseUrl] = useState(() => getActiveAiConfig()?.baseUrl ?? BYOK_PROVIDERS[0].baseUrl);
@@ -370,7 +371,8 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
         <ControlledIntentPanel prompt={prompt} busy={busy} online={useByok} initialEvidenceText={initialEvidenceText}
           beginTask={beginTask} endTask={endTask}
           extractOnline={(text,signal)=>requestByokIntentProposal(config,text,signal)}
-          onApply={scene=>{onApplyScene(scene.modelId,scene.presetId,scene.params);onClose();}}/>
+          onApply={scene=>{onApplyScene(scene.modelId,scene.presetId,scene.params);onClose();}}
+          onOpenAnalysis={onOpenAnalysis}/>
         {(running||probing)&&<button type="button" data-testid="btn-cancel-ai-task" onClick={cancelTask}
           className="rounded-lg border px-3 py-2 text-sm">取消当前 AI / 物理任务</button>}
         <div className="text-xs opacity-80">通用演示模式：离线默认预设或在线 SceneDSL 候选，仅检查短程引擎可运行性，未进行题干独立校验。</div>

@@ -89,6 +89,7 @@ export const LessonEditorPanel: React.FC<Props> = ({ lesson, currentScene, onCap
         </button>
       </li>)}
     </ol>
+    {segment.scene.notes&&<details data-testid="lesson-private-scene-notes" className="border rounded p-2 text-xs"><summary className="cursor-pointer">教师场景备注（学生版不含）</summary><pre className="whitespace-pre-wrap break-all">{segment.scene.notes}</pre></details>}
     <div className="border rounded-lg p-2 flex flex-col gap-2" style={{ borderColor: 'var(--pf-border)' }}>
       <div className="flex gap-1 flex-wrap">
         <button type="button" data-testid="btn-segment-up" disabled={locked || segIndex === 0} className={button} onClick={() => onEdit({ kind: 'move-segment', segmentId: segment.id, delta: -1 })}>上移</button>

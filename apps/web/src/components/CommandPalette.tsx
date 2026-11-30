@@ -138,7 +138,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         record: rec,
         title: rec.title,
         subtitle: rec.kind==='intent-evidence' ? 'AI 历史验证证据 · 重新确认后复算' : rec.kind === 'experiment' ? `实验资产 · ${rec.payload.experiment?.evidenceKind==='csv-fit'?'CSV 拟合':rec.payload.experiment?.evidenceKind==='fft-spectrum'?'FFT 频谱':'参数扫描'} · 打开时复算` : rec.kind === 'lesson' ? `课件 · ${rec.payload.lesson?.segments.length ?? 0} 个实验` : `${rec.source === 'builtin' ? '仓库内置 JSON' : '个人 Vault 收藏'} · ${rec.modelId}`,
-        keywords: [...rec.tags, rec.payload.notes ?? '']
+        keywords: [...rec.tags, rec.id, rec.payload.notes ?? '']
       });
     }
     return list;

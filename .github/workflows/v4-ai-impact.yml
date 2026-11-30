@@ -7,6 +7,8 @@ on:
       - 'packages/workspace-vault/src/intentEvidenceDocument*'
       - 'packages/workspace-vault/src/vaultStore.ts'
       - 'apps/web/src/lessons/workspaceVault.ts'
+      - 'apps/web/src/lessons/intentLessonDraft*'
+      - 'apps/web/src/components/AnalysisLabDrawer.tsx'
       - 'apps/web/src/components/CommandPalette.tsx'
       - 'apps/web/src/App.tsx'
       - 'apps/web/src/components/AiCopilotDrawer.tsx'
@@ -35,7 +37,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/ai-copilot typecheck
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts
+      - run: pnpm exec vitest run packages/ai-copilot/src apps/web/src/workers/aiAuditTask.test.ts packages/workspace-vault/src/intentEvidenceDocument.test.ts apps/web/src/lessons/intentLessonDraft.test.ts
   ai-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12

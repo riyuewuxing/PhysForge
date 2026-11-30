@@ -310,6 +310,25 @@ export class WorkspaceVaultStore {
     return {record:structuredClone(record),persistence};
   }
 
+  /** Store a fresh editable lesson and its historical input evidence together.
+   * Both are validated before the transaction. Storage does not certify the lesson
+   * or assert that its subsequent revisions match the source. */
+  async saveIntentLessonPair(rawLesson:unknown,rawEvidence:unknown):Promise<{lesson:LessonDocumentV1;evidence:IntentEvidenceDocumentV1;persistence:VaultPersistence}>{
+    const lesson=parseLessonDocument(rawLesson),evidence=parseIntentEvidenceDocument(rawEvidence);
+    if(lesson.revision!==1||lesson.segments.length!==1||lesson.segments[0]!.scene.modelId!==evidence.modelId)
+      throw Error('AI lesson source identity or initial revision mismatch.');
+    const lessonRecord=await this.validateRecord({
+      id:'lesson:'+lesson.id,kind:'lesson',modelId:evidence.modelId,title:lesson.title,
+      source:'user',tags:['lesson'],updatedAt:evidence.createdAt,payload:{lesson}
+    });
+    const evidenceRecord=await this.validateRecord({
+      id:'intent-evidence:'+evidence.id,kind:'intent-evidence',modelId:evidence.modelId,title:evidence.title,
+      source:'user',tags:['AI','独立验证证据'],updatedAt:evidence.createdAt,payload:{intentEvidence:evidence}
+    });
+    const persistence=await this.writeBatch([lessonRecord,evidenceRecord],true);
+    return {lesson:structuredClone(lessonRecord.payload.lesson!),evidence:structuredClone(evidence),persistence};
+  }
+
   /** Save a new historical snapshot, never replace an existing ID. */
   async saveIntentEvidence(raw:unknown):Promise<{record:VaultRecord;persistence:VaultPersistence}>{
     const document=parseIntentEvidenceDocument(raw);
