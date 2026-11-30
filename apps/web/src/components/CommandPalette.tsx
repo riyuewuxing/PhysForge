@@ -5,6 +5,7 @@ import { LessonEditorPanel } from '../lessons/LessonEditorPanel.js';
 import { createDemoLesson, lessonDemoCatalog } from '../lessons/lessonDemos.js';
 import { applyLessonEdit, emptyLessonHistory, recordLessonEdit, lessonHistoryStep, type LessonEdit } from '../lessons/lessonEditing.js';
 import { simulationCatalog } from '@physforge/simulations/catalog';
+import type { StoryCameraCapture } from '../presentation/storyCamera.js';
 import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
 import {
   WorkspaceVaultStore,
@@ -67,6 +68,7 @@ interface CommandPaletteProps {
   readonly currentLayers: readonly string[];
   readonly currentFrameId: string;
   readonly currentPresetId: string | null;
+  readonly onCaptureStoryCamera: StoryCameraCapture;
   readonly onSelectModelPreset: (
     modelId: string,
     presetId?: string,
@@ -85,6 +87,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   currentLayers,
   currentFrameId,
   currentPresetId,
+  onCaptureStoryCamera,
   onSelectModelPreset,
   onLaunchLesson,
   onClose
@@ -385,7 +388,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             className="border rounded px-2 py-1 hover:bg-sky-500/10 disabled:opacity-40" disabled={lessonBusy || editorDirty}
             onClick={()=>void handleCreateDemo(d.id)}>{d.title}</button>)}</div>
         </details>
-        {activeLesson && <LessonEditorPanel key={activeLesson.id} lesson={activeLesson} currentScene={captureScene()}
+        {activeLesson && <LessonEditorPanel key={activeLesson.id} lesson={activeLesson} currentScene={captureScene()} onCaptureCamera={onCaptureStoryCamera}
           busy={lessonBusy} canUndo={history.past.length > 0} canRedo={history.future.length > 0}
           onEdit={handleEdit} onUndo={() => void handleHistory('undo')} onRedo={() => void handleHistory('redo')}
           onPreview={segmentId => void handleLaunch(segmentId)} onPresent={() => void handleLaunch()} onShare={handleShareLesson}

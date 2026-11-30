@@ -58,3 +58,13 @@ describe('lesson editing and history', () => {
     expect(fallback.beats[0]?.paramPatch).toEqual({ voltage: 5 });
   });
 });
+
+it('persists captured camera independently of the caller and rejects invalid zoom', () => {
+  const original = sample(), scene = original.segments[0]!.scene;
+  const camera = { view2D: { centerX: 2, centerY: -1, zoom: 1.25 }, durationMs: 0 };
+  const result = applyLessonEdit(original, { kind: 'capture-beat', segmentId: 's1', beatId: 'new', scene, camera });
+  camera.view2D.zoom = 2;
+  expect(result.segments[0]?.deck?.beats[2]?.camera?.view2D?.zoom).toBe(1.25);
+  expect(() => applyLessonEdit(original, { kind: 'capture-beat', segmentId: 's1', beatId: 'bad', scene,
+    camera: { view2D: { centerX: 0, centerY: 0, zoom: -1 } } })).toThrow();
+});

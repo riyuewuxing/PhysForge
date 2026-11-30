@@ -90,7 +90,7 @@ import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } 
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView, storyCameraDuration,
-  storyViewToCamera, validStoryView2D, validStoryView3D, type StorySpatialCommand, type StoryView2D } from '../presentation/storyCamera.js';
+  storyViewToCamera, validStoryView2D, validStoryView3D, type StorySpatialCommand, type StoryView2D, type StoryCameraCapture, type PaintedSpatialCamera } from '../presentation/storyCamera.js';
 
 const LazyThreeStage = React.lazy(() =>
   import('../stage/ThreeStage.js').then((m) => ({ default: m.ThreeStage }))
@@ -197,6 +197,7 @@ interface SimulationStageProps {
   onTelemetryUpdate: (summary: TelemetrySummary) => void;
   storyDeck?: StoryDeck;
   storyNavigationRef?: React.RefObject<StoryNavigation | null>;
+  storyCameraCaptureRef?: React.RefObject<StoryCameraCapture | null>;
   onStoryParams?: (modelId: string, params: ParamRecord) => void;
   onStoryBeat?: (index: number) => void;
   onStoryFreeze?: (badge: string) => void;
@@ -286,12 +287,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   onScrubTime,
   onTogglePoeMask,
   onTelemetryUpdate,
-  storyDeck, storyNavigationRef, onStoryParams, onStoryBeat, onStoryFreeze, onStoryPlaying, onStoryFbd, onStoryFrame,
+  storyDeck, storyNavigationRef, storyCameraCaptureRef, onStoryParams, onStoryBeat, onStoryFreeze, onStoryPlaying, onStoryFbd, onStoryFrame,
   onStoryLayers, onStoryView3d, onMorphProgress, onWebGLFallback
 }) => {
   const internalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasRef = canvasRefExternal ?? internalCanvasRef;
   const paintedSelectorRef = useRef<{ canvas: HTMLCanvasElement; state: unknown; params: ParamRecord; values: NonNullable<TelemetrySummary['paintedSelector']> } | null>(null);
+  const paintedFlatCameraRef = useRef<{ modelId: string; frameId: string; params: ParamRecord; canvas: HTMLCanvasElement; view: StoryView2D } | null>(null);
+  const paintedSpatialCameraRef = useRef<PaintedSpatialCamera | null>(null);
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
   const spatial = isSimulationPluginV3(plugin) ? plugin.spatial3D : undefined;
   const [heldThreeId, setHeldThreeId] = useState<string | null>(() => view3dEnabled ? plugin.meta.id : null);
@@ -608,6 +611,25 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       snapshotsRef.current.map((s) => ({ t: s.t, state: s.state, observables: s.observables }))
     );
   }, [onRegisterSnapshotsGetter]);
+
+  useEffect(() => {
+    if (!storyCameraCaptureRef) return;
+    storyCameraCaptureRef.current = (modelId, frameId) => {
+      const current = latestRef.current;
+      if (current.plugin.meta.id !== modelId || current.activeFrameId !== frameId ||
+          current.presentationMode || current.scrubTime !== null) return null;
+      if (showThreeRef.current) {
+        const painted = paintedSpatialCameraRef.current;
+        return frameId === 'ground' && painted?.modelId === modelId && painted.params === current.params
+          ? { view3D: structuredClone(painted.view), durationMs: 0 } : null;
+      }
+      const painted = paintedFlatCameraRef.current;
+      return painted && painted.canvas === canvasRef.current && painted.modelId === modelId &&
+        painted.frameId === frameId && painted.params === current.params
+        ? { view2D: { ...painted.view }, durationMs: 0 } : null;
+    };
+    return () => { storyCameraCaptureRef.current = null; };
+  }, [storyCameraCaptureRef, canvasRef]);
 
   const readDisplayedFrame = (expectedModelId = latestRef.current.plugin.meta.id) => {
     if (latestRef.current.plugin.meta.id !== expectedModelId) return null;
@@ -1570,6 +1592,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
 
     ctx.restore();
+    if (storyCameraCaptureRef) {
+      const view = cameraToStoryView(cameraRef.current, baseVp, baseScaleRef.current);
+      paintedFlatCameraRef.current = drawState !== null && validStoryView2D(view) && view.zoom >= 0.0001 && view.zoom <= 20
+        ? { modelId: p.meta.id, frameId: latestRef.current.activeFrameId, params: pm, canvas, view } : null;
+    }
     if(p.meta.id==='builder-optics-ray'&&frame&&drawState!==null){
       canvas.dataset.b3Rendered=JSON.stringify({t:frame.t,mode:pm.sceneMode,...p.engine.computeObservables(drawState,pm)});
     }
@@ -2409,6 +2436,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               params={params}
               getFrameParams={() => latestRef.current.params}
               storyCameraCommandRef={storySpatialCommandRef}
+              paintedCameraRef={paintedSpatialCameraRef}
               activeLayers={threeLayers}
               getFrameLayers={readDisplayedLayers}
               presentationMode={presentationMode}

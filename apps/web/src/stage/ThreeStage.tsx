@@ -6,7 +6,7 @@ import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRe
 import { getPixelsPerMeter, isSimulationPluginV3, type ParamRecord, type SimulationPluginV2, type ThreeSceneBridge, type Viewport } from '@physforge/sim-sdk';
 import { DynamicTubeTrail } from './dynamicTubeTrail.js';
 import { CameraMorphController, alignedCanvasViewport, liftPoint, projectCameraDirection, separateScreenLabelBoxes } from './cameraMorphController.js';
-import type { StorySpatialCommand } from '../presentation/storyCamera.js';
+import { spatialViewFromOrbit, type StorySpatialCommand, type PaintedSpatialCamera } from '../presentation/storyCamera.js';
 import { brushedCopperMaterial, magneticFluxMaterial, dielectricGlassMaterial, coilCopperMaterial, coilFluxCoreMaterial, coilFluxHaloMaterial, createParticleGlow, applyFluxEndpointFade, createMagneticBackdrop, e10ConductorRadius, e10CopperMaterial, e10FluxCoreMaterial, e10FluxHaloMaterial, e10GridLineGeometry } from './spatialMaterials.js';
 import { fitFusionSpatialFrame,projectFusionFrame } from './fusionFraming.js';
 import { inductionOpeningPoints, inductionOpeningSafeRect } from './inductionSpatialFrame.js';
@@ -48,6 +48,7 @@ interface ThreeStageProps {
   readonly params: ParamRecord;
   readonly getFrameParams?: () => ParamRecord;
   readonly storyCameraCommandRef?: React.RefObject<StorySpatialCommand | null>;
+  readonly paintedCameraRef?: React.RefObject<PaintedSpatialCamera | null>;
   readonly activeLayers: ReadonlySet<string>;
   readonly getFrameLayers?: () => ReadonlySet<string>;
   readonly presentationMode?: boolean;
@@ -256,7 +257,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   getFrameLayers,
   presentationMode = false,
   theme = 'chalkboard',
-  morphTarget = 0, initialFlatViewport, getFrameParams, storyCameraCommandRef, onMorphProgress, onMorphFlat, onWebGLFallback,
+  morphTarget = 0, initialFlatViewport, getFrameParams, storyCameraCommandRef, paintedCameraRef, onMorphProgress, onMorphFlat, onWebGLFallback,
   initialB1AutoFit=true,b1AutoFitAllowed=true,b1ResetViewNonce=0,b1ScopeCollapsed=false
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -286,6 +287,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
+    if (paintedCameraRef) paintedCameraRef.current = null;
     // A null result from the owner-checked getter is intentional; never fall back to a previous model.
     const readState = () => getFrameState ? getFrameState() : simStateRef ? simStateRef.current : latestStateRef.current;
     const readLayers = () => getFrameLayers?.() ?? latestLayersRef.current;
@@ -1212,6 +1214,11 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       if (magneticAxisWidget) updateMagneticAxisWidget(magneticAxisWidget,renderCamera,isBoundedStage,isTokamak3d?(frameParams as TokamakMirrorParams).mode:undefined);
       renderer.render(scene, renderCamera);
       cssRenderer.render(scene, renderCamera);
+      if (paintedCameraRef) {
+        const view = morph && morph.getMorphT() === 0 && !morph.isAnimating && renderCamera === camera && latestState != null
+          ? spatialViewFromOrbit(camera.position.toArray(), controls.target.toArray(), camera.getEffectiveFOV()) : null;
+        paintedCameraRef.current = view ? { modelId: plugin.meta.id, params: frameParams, view } : null;
+      }
       if(isTokamak3d&&lastFusionPalette)container.dataset.s01Palette=lastFusionPalette;
       if(isInductionStage){
         const root=scene.getObjectByName('physforge-flagship-em-induction-double-rod');
@@ -1261,6 +1268,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     rafId = requestAnimationFrame(renderLoop);
 
     return () => {
+      if (paintedCameraRef) paintedCameraRef.current = null;
       resizeObserver.disconnect();
       bridgeRef.current?.dispose();
       bridgeRef.current = null;

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { LESSON_LIMITS, type LessonDocumentV1 } from '@physforge/workspace-vault';
+import type { StoryCameraCapture } from '../presentation/storyCamera.js';
 import type { SceneDSL, StoryBeat } from '@physforge/sim-sdk';
 import { canCaptureLessonBeat, type LessonEdit } from './lessonEditing.js';
 import { BeatAdvancedFields } from './BeatAdvancedFields.js';
@@ -7,6 +8,7 @@ import { BeatAdvancedFields } from './BeatAdvancedFields.js';
 interface Props {
   lesson: LessonDocumentV1;
   currentScene: SceneDSL;
+  onCaptureCamera: StoryCameraCapture;
   busy: boolean;
   canUndo: boolean;
   canRedo: boolean;
@@ -21,7 +23,7 @@ interface Props {
 }
 const button = 'border rounded px-2 py-1 text-xs hover:bg-sky-500/10 disabled:opacity-40 disabled:cursor-not-allowed';
 const input = 'min-w-0 w-full bg-transparent border rounded px-2 py-1 text-sm';
-export const LessonEditorPanel: React.FC<Props> = ({ lesson, currentScene, busy, canUndo, canRedo, onEdit, onUndo, onRedo, onPreview, onPresent, onShare, onClose, onDirty }) => {
+export const LessonEditorPanel: React.FC<Props> = ({ lesson, currentScene, onCaptureCamera, busy, canUndo, canRedo, onEdit, onUndo, onRedo, onPreview, onPresent, onShare, onClose, onDirty }) => {
   const [selected, setSelected] = useState(lesson.segments[0]!.id);
   const segment = lesson.segments.find(s => s.id === selected) ?? lesson.segments[0]!;
   const [selectedBeat, setSelectedBeat] = useState<string | null>(null);
@@ -43,6 +45,7 @@ export const LessonEditorPanel: React.FC<Props> = ({ lesson, currentScene, busy,
   const beatDirty = Boolean(beat && (beatTitle !== beat.title || caption !== beat.caption || notes !== beat.speakerNotes || action !== (beat.simAction ?? 'keep')));
   const [advancedDirty, setAdvancedDirty] = useState(false);
   const [teacherExport, setTeacherExport] = useState(false);
+  const [captureError, setCaptureError] = useState('');
   const dirty = metaDirty || labelDirty || beatDirty || advancedDirty;
   useEffect(() => { onDirty(dirty); return () => onDirty(false); }, [dirty, onDirty]);
   const locked = busy || dirty;
@@ -100,7 +103,14 @@ export const LessonEditorPanel: React.FC<Props> = ({ lesson, currentScene, busy,
       </div>
       <div className="flex items-center gap-2 flex-wrap text-xs">
         <button type="button" data-testid="btn-beat-capture" disabled={locked || !canCaptureLessonBeat(segment, currentScene)} className={button} onClick={() => onEdit({ kind: 'capture-beat', segmentId: segment.id, beatId: crypto.randomUUID(), scene: currentScene })}>捕获当前分镜</button>
-        <span className="opacity-70">{segment.scene.modelId === currentScene.modelId ? '保存当前参数、图层及参考系' : '切换到本实验模型后可捕获'}</span>
+        <button type="button" data-testid="btn-beat-capture-camera" disabled={locked || !canCaptureLessonBeat(segment, currentScene)} className={button} onClick={() => {
+          const camera = onCaptureCamera(currentScene.modelId, currentScene.activeFrameId ?? 'ground');
+          if (!camera) { setCaptureError('当前镜头尚未绘制、正在切换或不支持捕获。请返回工作台稳定视角后重试。'); return; }
+          setCaptureError('');
+          onEdit({ kind: 'capture-beat', segmentId: segment.id, beatId: crypto.randomUUID(), scene: currentScene, camera });
+        }}>连同当前镜头捕获</button>
+        <span className="opacity-70">{segment.scene.modelId === currentScene.modelId ? '保存当前参数、图层及参考系；镜头捕获不保存运行中的物理状态' : '切换到本实验模型后可捕获'}</span>
+        {captureError && <span role="alert" className="text-rose-300">{captureError}</span>}
       </div>
       {segment.deck && beat && <>
         <div className="flex flex-wrap gap-1">{segment.deck.beats.map((b, i) => <button key={b.id} type="button" data-testid={'lesson-beat-' + i} disabled={locked} onClick={() => setSelectedBeat(b.id)} className={button + (b.id === beat.id ? ' border-sky-400' : '')}>{i + 1}. {b.title}</button>)}</div>

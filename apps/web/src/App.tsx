@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { isSimulationPluginV3, selectLiveFormulas, type ParamRecord, type SimulationPluginV2 } from '@physforge/sim-sdk';
 import { getStoryDecks, resolvePresentationHotkey, useClassroomStore } from './store/useClassroomStore.js';
+import type { StoryCameraCapture } from './presentation/storyCamera.js';
 import { SimulationStage, type RecordedTelemetryFrame, type StoryNavigation } from './components/SimulationStage.js';
 import { LeftCatalogSidebar } from './components/LeftCatalogSidebar.js';
 import { RightControlPanel } from './components/RightControlPanel.js';
@@ -111,6 +112,7 @@ const ClassroomApp: React.FC = () => {
   const v2Plugin = plugin as SimulationPluginV2<ParamRecord, unknown>;
   const liveFormulas = selectLiveFormulas(isSimulationPluginV3(plugin) ? plugin.liveFormulas : undefined, store.params);
   const storyNavigationRef = useRef<StoryNavigation | null>(null);
+  const storyCameraCaptureRef = useRef<StoryCameraCapture | null>(null);
   const morphProgressRef = useRef(store.view3dEnabled ? 0 : 1);
   const decks = useMemo(() => getStoryDecks(plugin, store.lessonPresentation?.deck), [plugin, store.lessonPresentation?.deck]);
   const storyDeck = store.appMode === 'story' ? decks.find((deck) => deck.id === store.activeDeckId) : undefined;
@@ -775,6 +777,7 @@ const ClassroomApp: React.FC = () => {
             onTelemetryUpdate={store.setTelemetry}
             storyDeck={storyDeck}
             storyNavigationRef={storyNavigationRef}
+            storyCameraCaptureRef={storyCameraCaptureRef}
             onStoryParams={store.syncStoryParams}
             onStoryBeat={store.setStoryBeat}
             onStoryFreeze={store.setAutoFreezeBadge}
@@ -940,6 +943,7 @@ const ClassroomApp: React.FC = () => {
             currentLayers={store.activeLayers}
             currentFrameId={store.activeFrameId}
             currentPresetId={store.activePresetId}
+            onCaptureStoryCamera={(modelId, frameId) => storyCameraCaptureRef.current?.(modelId, frameId) ?? null}
             onSelectModelPreset={(modelId, presetId, overrideParams) =>
               store.applyExternalState(modelId, presetId, overrideParams)
             }

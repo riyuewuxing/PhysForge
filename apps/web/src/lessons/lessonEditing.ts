@@ -9,7 +9,7 @@ export type LessonEdit =
   | { kind: 'move-segment'; segmentId: string; delta: -1 | 1 }
   | { kind: 'copy-segment'; segmentId: string; newId: string }
   | { kind: 'remove-segment'; segmentId: string }
-  | { kind: 'capture-beat'; segmentId: string; beatId: string; scene: SceneDSL }
+  | { kind: 'capture-beat'; segmentId: string; beatId: string; scene: SceneDSL; camera?: StoryBeat['camera'] }
   | { kind: 'edit-beat'; segmentId: string; beatId: string; title: string; caption: string; speakerNotes: string; simAction: NonNullable<StoryBeat['simAction']> }
   | { kind: 'advanced-beat'; segmentId: string; beatId: string; settings: BeatSettings }
   | { kind: 'move-beat'; segmentId: string; beatId: string; delta: -1 | 1 }
@@ -85,6 +85,7 @@ export function applyLessonEdit(current: LessonDocumentV1, command: LessonEdit):
         deck.beats.push({ id: command.beatId, title: '分镜 ' + (deck.beats.length + 1),
           caption: segment.label, speakerNotes: '', paramPatch: { ...command.scene.params },
           paramTweenMs: 0, simAction: 'reset-pause',
+          ...(command.camera ? { camera: structuredClone(command.camera) } : {}),
           layerOverrides: { visibleLayerIds: command.scene.visibleLayers?.slice(), referenceFrameId: command.scene.activeFrameId ?? 'ground' } });
         segment.deck = deck;
         break;
