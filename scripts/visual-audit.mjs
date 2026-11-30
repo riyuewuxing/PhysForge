@@ -4905,15 +4905,30 @@ async function auditV4VisualClosure(browser,origin,phase){
     const restored=await sync('under-compensated');
     if(await play.isDisabled()||await step.isDisabled())throw Error('X01 dynamic controls not restored');
     await scopeEmpty();
+    const scopeArgs={canvasId:offline?'sf-canvas':'simulation-canvas',scopeId:offline?'sf-uplot':'uplot-container',offline};
+    const failureEvidence=async error=>{
+      const actual=await page.evaluate(({canvasId,scopeId})=>({state:JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.mechanicsErrorRendered||'null'),scope:{...document.querySelector('[data-testid="'+scopeId+'"]')?.dataset}}),scopeArgs);
+      await shot(page,'X01_'+(offline?'offline':'online')+'_scope_failure');
+      throw Error('X01 sample/clock contract failed: '+JSON.stringify(actual)+'; '+String(error));
+    };
+    await step.click();
+    try{
+      await page.waitForFunction(({canvasId,scopeId})=>{
+        const s=JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.mechanicsErrorRendered||'null');
+        const d=document.querySelector('[data-testid="'+scopeId+'"]')?.dataset;
+        return s&&d&&Math.abs(s.t-1/60)<1e-9&&Math.abs(Number(d.lastSampleT)-s.t)<1e-9&&Number(d.sampleCount)===2&&d.scopeTimeType==='elapsed';
+      },scopeArgs,{timeout:5000});
+    }catch(error){await failureEvidence(error);}
+    const singleStep=await sync('under-compensated');
     await play.click();await waitDynamic();await play.click();
-    await page.waitForFunction(({canvasId,scopeId,offline})=>{
+    try{await page.waitForFunction(({canvasId,scopeId,offline})=>{
       const s=JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.mechanicsErrorRendered||'null');
       const d=document.querySelector('[data-testid="'+scopeId+'"]')?.dataset;
       if(!s||!d||s.t<=.15||d.scopeTimeType!=='elapsed'||Math.abs(Number(d.lastSampleT)-s.t)>1e-9||Math.abs(Number(d.scopeMax)-s.t)>1e-9)return false;
       if(offline)return true;
       const sample=JSON.parse(d.x01LastSample||'null');
       return sample&&d.plotChannelA==='aTrueMps2'&&d.plotChannelB==='aDiffMeasuredMps2'&&Math.abs(sample.t-s.t)<1e-9&&typeof sample.a==='number'&&typeof sample.b==='number'&&Math.abs(sample.a-s.aTrue)<1e-9&&Math.abs(sample.b-s.aDiff)<1e-9;
-    },{canvasId:offline?'sf-canvas':'simulation-canvas',scopeId:offline?'sf-uplot':'uplot-container',offline},{timeout:10000});
+    },scopeArgs,{timeout:10000});}catch(error){await failureEvidence(error);}
     const running=await sync('under-compensated'),sampleCount=Number(await scope.getAttribute('data-sample-count'));
     const scopeEvidence={lastSampleT:Number(await scope.getAttribute('data-last-sample-t')),scopeMax:Number(await scope.getAttribute('data-scope-max')),scopeTimeType:await scope.getAttribute('data-scope-time-type'),lastSample:offline?null:JSON.parse(await scope.getAttribute('data-x01-last-sample'))};
     if(!offline)panelEvidence.restored=await diagnostics(running,'zero-noise');
@@ -4929,7 +4944,7 @@ async function auditV4VisualClosure(browser,origin,phase){
       await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null')?.noise===0,null,{timeout:5000});
       panelEvidence.noiseReset=await diagnostics(await sync('under-compensated'),'zero-noise');
     }
-    return {initial,restored,running,sampleCount,panelEvidence,scopeEvidence};
+    return {initial,restored,singleStep,running,sampleCount,panelEvidence,scopeEvidence};
   };
   const magnetic=async page=>{
     await openModel(page,'em-3d-magnetic-fields');
