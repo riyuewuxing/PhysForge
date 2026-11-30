@@ -241,6 +241,9 @@ export const SingleFileApp: React.FC = () => {
   const [poeMasked, setPoeMasked] = useState(false);
   const [theme, setTheme] = useState<'chalkboard' | 'projector'>('chalkboard');
   const [bigScreen, setBigScreen] = useState(false);
+  const [compactLayout,setCompactLayout]=useState(()=>window.matchMedia('(max-width: 600px)').matches);
+  const [parameterPanelOpen,setParameterPanelOpen]=useState(()=>!window.matchMedia('(max-width: 600px)').matches);
+  useEffect(()=>{const q=window.matchMedia('(max-width: 600px)');const sync=()=>setCompactLayout(q.matches);sync();q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync);},[]);
   const [dividerScopeOpen,setDividerScopeOpen]=useState(false);
   const staticDivider=circuitSlice&&params.topology==='divider-lamp';
   // A topology switch resets only the presentation preference. The sampled
@@ -835,11 +838,14 @@ export const SingleFileApp: React.FC = () => {
         className="shrink-0 border-b px-3 py-2 flex flex-wrap items-center justify-between gap-2"
         style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface)' }}
       >
-        <div>
+        <div className="flex min-w-0 items-start gap-2">
+          <div className="min-w-0">
           <div className="font-bold text-base">{targetPlugin.meta.title}</div>
           <div className="text-xs" data-testid="sf-summary-clock" data-sample-time={summary.t} style={{ color: 'var(--pf-text-muted)' }}>
             离线课堂单文件切片 · {targetPlugin.meta.textbookRef} · {thermoStaticSlice?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativitySlice?'静态洛伦兹事件 · 调参比较':nuclearSlice?'静态理想化 · 调参比较':atomicSlice?'静态能级与谱线比较':quantumSlice?'静态量子实验 · 调参比较':thermalCycleSlice?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomicSlice?`演示时间 ${summary.t.toFixed(3)} s`:thermalCycleSlice||orbitCompareSlice||relativitySlice?`t* = ${summary.t.toFixed(3)}（约化）`:waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':astroScope?`演示时间 ${summary.t.toFixed(3)} s · t* = ${(summary.observables.tNorm??0).toFixed(3)}（约化）`:deviceScope?`演示时间 ${summary.t.toFixed(3)} s（非物理飞行时间）`:`t = ${summary.t.toFixed(3)} s`}
           </div>
+          </div>
+          <button type="button" data-testid="sf-toggle-parameters" aria-expanded={parameterPanelOpen} aria-controls="sf-parameter-panel" onClick={()=>setParameterPanelOpen(v=>!v)} className="pf-touch-target shrink-0 rounded-lg border px-2 py-1 text-xs" style={{borderColor:'var(--pf-border)',color:'var(--pf-text)'}}>{parameterPanelOpen?'收起参数':'展开参数'}</button>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           {orbitCompareSlice&&params.mode==='gravity-assist'&&<select aria-label="观察参考系" data-testid="sf-orbit-frame" value={orbitFrame} onChange={e=>setOrbitFrame(e.target.value==='planet-frame'?'planet-frame':'ground')}><option value="ground">局部惯性系</option><option value="planet-frame">行星平移系</option></select>}
@@ -938,7 +944,7 @@ export const SingleFileApp: React.FC = () => {
         </div>
       </header>
 
-      <main className="flex-1 flex min-h-0 overflow-hidden">
+      <main className="relative flex-1 flex min-h-0 overflow-hidden">
         <section className="flex-1 flex flex-col min-w-0 p-2.5 gap-2">
           <div
             ref={stageBoxRef}
@@ -1009,7 +1015,8 @@ export const SingleFileApp: React.FC = () => {
         </section>
 
         <aside
-          className="w-80 shrink-0 border-l p-3 overflow-y-auto space-y-3"
+          id="sf-parameter-panel" data-testid="sf-parameter-panel" aria-label="离线实验参数及公式" hidden={!parameterPanelOpen}
+          className={`shrink-0 border-l p-3 overflow-y-auto space-y-3 ${compactLayout?'absolute inset-y-0 right-0 z-20 w-[min(320px,100%)] shadow-xl':'w-80'}`}
           style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface)' }}
         >
           {(equilibriumSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice)&&<section className="space-y-1 text-xs" data-testid={nuclearSlice?'sf-f05-layers':atomicSlice?'sf-f04-layers':quantumSlice?'sf-f03-layers':thermalCycleSlice?'sf-f02-layers':thermoSlice?'sf-f01-layers':waveOpticsSlice?'sf-o01-layers':rippleSlice?'sf-ripple-layers':waveSlice?'sf-wave-layers':magneticSlice?'sf-magnetic-layers':lcSlice?'sf-lc-layers':transformerSlice?'sf-transformer-layers':generatorSlice?'sf-generator-layers':eddySlice?'sf-eddy-layers':wireSlice?'sf-wire-layers':acSlice?'sf-ac-layers':capacitorSlice?'sf-capacitor-layers':electroSlice?'sf-electro-layers':shmSlice?'sf-shm-layers':collisionSlice?'sf-collision-layers':springSlice?'sf-spring-layers':turntableSlice?'sf-turntable-layers':verticalSlice?'sf-vertical-layers':contactSlice?'sf-contact-layers':equilibriumSlice?'sf-equilibrium-layers':'sf-projectile-layers'}><div className="font-semibold">图解视图（不复位）</div>{targetPlugin.layers.map(layer=><label key={layer.id} className="flex gap-2 items-center"><input type="checkbox" data-testid={'sf-layer-'+layer.id} checked={activeLayers.includes(layer.id)} onChange={()=>setActiveLayers(ls=>ls.includes(layer.id)?ls.filter(id=>id!==layer.id):[...ls,layer.id])}/>{layer.label}</label>)}</section>}

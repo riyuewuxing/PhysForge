@@ -403,7 +403,7 @@ const ClassroomApp: React.FC = () => {
           </div>
         </div>
 
-        <div className="pf-floating-glass absolute left-1/2 flex h-9 -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 p-1">
+        <div data-testid="topbar-transport" className="pf-floating-glass absolute left-1/2 flex h-9 -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 p-1">
           <button
             type="button"
             data-testid="btn-play-pause"
@@ -421,13 +421,13 @@ const ClassroomApp: React.FC = () => {
         </div>
 
         <div data-testid="topbar-actions" className="relative flex shrink-0 items-center gap-2">
-          <button type="button" data-testid="btn-tools-menu" aria-expanded={toolsOpen} onClick={() => setToolsOpen((open) => !open)} className="pf-top-pill">
+          <button type="button" data-testid="btn-tools-menu" aria-label="工具" aria-expanded={toolsOpen} onClick={() => setToolsOpen((open) => !open)} className="pf-top-pill">
             <Wrench className="h-4 w-4" /> <span>工具</span> <ChevronDown className="h-3 w-3 text-slate-500" />
           </button>
-          <button type="button" data-testid="btn-export-studio" onClick={() => setExportStudioOpen(true)} className="pf-top-pill">
+          <button type="button" data-testid="btn-export-studio" aria-label="导出" onClick={() => setExportStudioOpen(true)} className="pf-top-pill">
             <ImageIcon className="h-4 w-4" /> <span>导出</span>
           </button>
-          <button type="button" data-testid="btn-fullscreen-speech" onClick={store.toggleFullscreenPresentation} className="pf-top-pill pf-top-pill-primary">
+          <button type="button" data-testid="btn-fullscreen-speech" aria-label="全屏演说" onClick={store.toggleFullscreenPresentation} className="pf-top-pill pf-top-pill-primary">
             <Maximize2 className="h-4 w-4" /> <span>全屏演说</span>
           </button>
         </div>

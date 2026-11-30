@@ -502,3 +502,18 @@ input[type="range"].pf-slider::-moz-range-thumb {
 [data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [stroke="#94a3b8"] { stroke:#475569; }
 [data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [fill="#86efac"] { fill:#166534; }
 [data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [fill="#cbd5e1"] { fill:#475569; }
+
+/* Compact workbench: transport and action controls occupy separate rows.
+   Fullscreen presentation still owns its own layout. */
+@media (max-width: 600px) {
+  header[data-testid="topbar"]:not(.hidden) {
+    display: grid; height: 88px; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) 36px; gap: 2px 6px;
+    padding: 4px 8px 4px 56px; align-items: center;
+  }
+  [data-testid="topbar"] > div:first-child { max-width: none; min-width: 0; }
+  [data-testid="topbar-transport"] { position: static; translate: none; transform: none; grid-row: 2; grid-column: 1 / -1; justify-self: center; }
+  [data-testid="topbar-actions"] { grid-row: 1; grid-column: 2; }
+  [data-testid="tools-menu"] { top: 88px; right: 8px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 96px); }
+  [data-testid="left-catalog-sidebar"] { top: 88px; }
+}
