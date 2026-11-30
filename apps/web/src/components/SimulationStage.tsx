@@ -1783,12 +1783,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   useEffect(() => {
     if (!storyDeck || storyDeck.modelId !== plugin.meta.id) return;
     let disposed = false;
+    const isCurrent = () => !disposed && requestedStoryDeckRef.current === storyDeck && latestRef.current.plugin.meta.id === storyDeck.modelId;
     storyOwnerRef.current = storyDeck;
     storyParamsRef.current = latestRef.current.params;
     storyLastSyncRef.current = -Infinity;
     const navigate = (action: (runner: StoryRunner, now: number) => boolean) => {
       const runner = storyRunnerRef.current;
-      if (!runner || disposed) return false;
+      if (!runner || !isCurrent()) return false;
       const now = performance.now();
       const changed = action(runner, now);
       if (changed) {
@@ -1799,12 +1800,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       return changed;
     };
     void import('../presentation/StoryStageHud.js').then(({ createStoryRunner }) => {
-      if (disposed) return;
+      if (!isCurrent()) return;
       const runner = createStoryRunner(storyDeck, {
         getCurrentParams: () => latestRef.current.params,
         applyParamsImperative: (patch) => {
           const { plugin: p, params: pm } = latestRef.current;
-          if (p.meta.id !== storyDeck.modelId) return;
+          if (!isCurrent() || p.meta.id !== storyDeck.modelId) return;
           const merged: ParamRecord = { ...pm };
           for (const [key, value] of Object.entries(patch)) {
             if (typeof value === 'number' || typeof value === 'string' || typeof value === 'boolean') merged[key] = value;
@@ -1895,7 +1896,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       };
       navigate((r, now) => r.next(now));
     }).catch(() => {
-      if (!disposed) storyCallbacksRef.current.onStoryFreeze?.('分镜模块加载失败，请重新进入分镜模式');
+      if (isCurrent()) storyCallbacksRef.current.onStoryFreeze?.('分镜模块加载失败，请重新进入分镜模式');
     });
     return () => {
       disposed = true;

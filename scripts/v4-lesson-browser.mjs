@@ -71,6 +71,94 @@ try {
   await waitLesson(2);
   assert.match(await page.getByTestId('vault-status').innerText(), /可重新打开/);
   await page.screenshot({ path: artifacts + '/lesson-draft.png' });
+  const waitRevision = async (revision) => {
+    await page.waitForFunction(n => document.querySelector('[data-testid=vault-error]') ||
+      (document.querySelector('[data-testid=lesson-draft-panel]')?.textContent.includes('版本 ' + n) &&
+        document.querySelector('[data-testid=btn-lesson-append]')?.disabled === false), revision, { timeout: 60000 });
+    if (await page.getByTestId('vault-error').isVisible()) throw new Error(await page.getByTestId('vault-error').innerText());
+  };
+  await page.getByTestId('lesson-select-1').click();
+  await page.getByTestId('btn-beat-capture').click();
+  await waitRevision(4);
+  const publicCaption = '公开字幕：第二实验';
+  const privateNotes = '教师专用提词-不应在主屏显示';
+  await page.getByLabel('公开字幕').fill(publicCaption);
+  await page.getByLabel('教师私密提词').fill(privateNotes);
+  await page.getByTestId('btn-beat-save').click();
+  await waitRevision(5);
+  await page.getByTestId('btn-beat-capture').click();
+  await waitRevision(6);
+  await page.getByTestId('btn-segment-up').click();
+  await waitRevision(7);
+  assert.match(await page.getByTestId('lesson-select-0').innerText(), /mech-block-conveyor/);
+  await page.getByTestId('btn-lesson-undo').click();
+  await waitRevision(8);
+  assert.match(await page.getByTestId('lesson-select-1').innerText(), /mech-block-conveyor/);
+  await page.getByTestId('btn-lesson-redo').click();
+  await waitRevision(9);
+  assert.match(await page.getByTestId('lesson-select-0').innerText(), /mech-block-conveyor/);
+  await page.getByTestId('btn-lesson-undo').click();
+  await waitRevision(10);
+  await page.getByTestId('btn-segment-copy').click();
+  await waitRevision(11);
+  assert.equal(await page.getByTestId('lesson-segment').count(), 3);
+  await page.getByTestId('lesson-select-2').click();
+  await page.getByTestId('btn-segment-delete').click();
+  await waitRevision(12);
+  assert.equal(await page.getByTestId('lesson-segment').count(), 2);
+  await page.getByTestId('lesson-select-1').click();
+  await page.getByLabel('教师私密提词').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: artifacts + '/lesson-editor.png' });
+  await page.getByTestId('btn-segment-preview').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=lesson-stage-progress]')?.textContent.includes('单实验预览') &&
+    document.querySelector('[data-testid=story-progress]')?.textContent === '1/2');
+  assert.equal(await shell.getAttribute('data-model-id'), 'mech-block-conveyor');
+  assert.equal(await page.getByTestId('story-caption').innerText(), publicCaption);
+  assert.equal(await page.getByText(privateNotes, { exact: true }).count(), 0);
+  assert.equal(await page.getByTestId('btn-story-prev').isDisabled(), true);
+  await page.getByTestId('btn-story-next').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=story-progress]')?.textContent === '2/2');
+  assert.equal(await page.getByTestId('btn-story-next').isDisabled(), true);
+  await page.getByTestId('btn-exit-fullscreen-speech').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode') === 'studio');
+  assert.equal(await shell.getAttribute('data-model-id'), 'mech-block-conveyor');
+  await open();
+  await page.getByTestId('command-palette-input').fill(title);
+  await page.getByTestId(/^palette-item-vault:lesson:/).filter({ hasText: title }).click({ timeout: 30000 });
+  await waitRevision(12);
+  await page.getByTestId('btn-lesson-present').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=lesson-stage-progress]')?.textContent.includes('实验 1/2') &&
+    document.querySelector('[data-testid=story-progress]')?.textContent === '1/1');
+  assert.equal(await shell.getAttribute('data-model-id'), firstModel);
+  await page.screenshot({ path: artifacts + '/lesson-stage-first.png' });
+  const popupPromise = page.waitForEvent('popup');
+  await page.getByTestId('btn-presenter').click();
+  const presenter = await popupPromise;
+  presenter.on('pageerror', error => errors.push(error.message));
+  presenter.on('request', request => { if (/^https?:/.test(request.url()) && !request.url().startsWith(root + '/')) external.push(request.url()); });
+  await presenter.getByTestId('presenter-connection').filter({ hasText: '主屏已连接' }).waitFor({ timeout: 60000 });
+  await presenter.getByTestId('presenter-next').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=lesson-stage-progress]')?.textContent.includes('实验 2/2') &&
+    document.querySelector('[data-testid=story-progress]')?.textContent === '1/2');
+  assert.equal(await shell.getAttribute('data-model-id'), 'mech-block-conveyor');
+  assert.equal(await page.getByTestId('story-caption').innerText(), publicCaption);
+  await presenter.getByTestId('presenter-notes').filter({ hasText: privateNotes }).waitFor({ timeout: 30000 });
+  assert.equal(await page.getByText(privateNotes, { exact: true }).count(), 0);
+  await page.screenshot({ path: artifacts + '/lesson-stage-second.png' });
+  await presenter.screenshot({ path: artifacts + '/lesson-presenter.png' });
+  await presenter.getByTestId('presenter-next').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=story-progress]')?.textContent === '2/2');
+  await presenter.waitForFunction(() => document.querySelector('[data-testid=presenter-beat]')?.textContent.startsWith('2/2'));
+  await presenter.getByTestId('presenter-prev').click();
+  await presenter.waitForFunction(() => document.querySelector('[data-testid=presenter-beat]')?.textContent.startsWith('1/2'));
+  await presenter.getByTestId('presenter-prev').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=lesson-stage-progress]')?.textContent.includes('实验 1/2') &&
+    document.querySelector('[data-testid=story-progress]')?.textContent === '1/1');
+  assert.equal(await shell.getAttribute('data-model-id'), firstModel);
+  await page.getByTestId('btn-exit-fullscreen-speech').click();
+  await page.waitForFunction(() => document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode') === 'studio');
+  assert.equal(await shell.getAttribute('data-model-id'), 'mech-block-conveyor');
+  await presenter.close();
   await page.reload({ waitUntil: 'domcontentloaded' });
   await shell.waitFor({ timeout: 60000 });
   const saved = await page.evaluate(() => new Promise((resolve, reject) => {
@@ -84,12 +172,14 @@ try {
     };
   }));
   assert.equal(saved?.title, title);
-  assert.equal(saved?.payload.lesson.revision, 3);
+  assert.equal(saved?.payload.lesson.revision, 12);
+  assert.equal(saved?.payload.lesson.segments[1].deck.beats[0].speakerNotes, privateNotes);
+  assert.equal(saved?.payload.lesson.segments[1].deck.beats.length, 2);
   assert.deepEqual(saved?.payload.lesson.segments.map(s => s.scene.modelId), [firstModel, 'mech-block-conveyor']);
   assert.equal(new Set(saved.payload.lesson.segments.map(s => s.id)).size, 2);
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
-  await writeFile(artifacts + '/result.json', JSON.stringify({ pass: true, title, modelIds: saved.payload.lesson.segments.map(s => s.scene.modelId), revision: 3, errors, external }, null, 2));
+  await writeFile(artifacts + '/result.json', JSON.stringify({ pass: true, title, modelIds: saved.payload.lesson.segments.map(s => s.scene.modelId), revision: 12, editor: 'PASS', crossModelPresentation: 'PASS', previewIsolation: 'PASS', privateNotesOnPresenterOnly: true, errors, external }, null, 2));
   console.log('V4_LESSON_BROWSER: PASS');
 } catch (error) {
   if (page) await page.screenshot({ path: artifacts + '/failure.png' }).catch(() => {});

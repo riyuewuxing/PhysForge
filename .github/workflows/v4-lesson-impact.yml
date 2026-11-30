@@ -7,6 +7,9 @@ on:
       - 'apps/web/src/lessons/**'
       - 'apps/web/src/components/CommandPalette.tsx'
       - 'apps/web/src/App.tsx'
+      - 'apps/web/src/store/useClassroomStore*'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'apps/web/src/presentation/**'
       - 'scripts/v4-lesson-browser.mjs'
       - '.github/workflows/v4-lesson-impact.yml'
 permissions:
@@ -30,7 +33,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/workspace-vault typecheck
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run packages/workspace-vault/src/vault.test.ts packages/workspace-vault/src/lessonDocument.test.ts
+      - run: pnpm exec vitest run packages/workspace-vault/src/vault.test.ts packages/workspace-vault/src/lessonDocument.test.ts apps/web/src/lessons/lessonEditing.test.ts apps/web/src/store/useClassroomStore.test.ts apps/web/src/presentation/triMode.test.ts apps/web/src/presentation/presenterSync.test.ts packages/sim-sdk/src/storyRunner.test.ts
   lesson-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 8

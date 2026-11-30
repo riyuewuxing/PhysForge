@@ -97,7 +97,7 @@ export const PresenterView: React.FC<Props> = ({ sessionId }) => {
             </select>
           </label>}
           <div className="mt-4 grid grid-cols-2 gap-2">
-            <button className={control} data-testid="presenter-prev" disabled={!enabled || snapshot.appMode !== 'story' || (snapshot.beatIndex <= 0 && !canPrevSegment)} onClick={() => send({ type: 'CMD_PREV_BEAT' })}>{snapshot.beatIndex === 0 && canPrevSegment ? "上一实验" : "上一镜"}</button>
+            <button className={control} data-testid="presenter-prev" disabled={!enabled || snapshot.appMode !== 'story' || snapshot.beatIndex < 0 || (snapshot.beatIndex <= 0 && !canPrevSegment)} onClick={() => send({ type: 'CMD_PREV_BEAT' })}>{snapshot.beatIndex === 0 && canPrevSegment ? "上一实验" : "上一镜"}</button>
             <button className={control} data-testid="presenter-next" disabled={!enabled || snapshot.appMode !== 'story' || snapshot.beatIndex < 0 || (snapshot.beatIndex >= snapshot.totalBeats - 1 && !canNextSegment)} onClick={() => send({ type: 'CMD_NEXT_BEAT' })}>{snapshot.beatIndex === snapshot.totalBeats - 1 && canNextSegment ? "下一实验" : "下一镜"}</button>
             <button className={control} data-testid="presenter-play" disabled={!enabled} onClick={() => send({ type: 'CMD_TOGGLE_PLAY' })}>{snapshot.isPlaying ? '暂停' : '播放'}</button>
             <button className={control} disabled={!enabled} onClick={() => send({ type: 'CMD_RESET_SIM' })}>复位</button>
