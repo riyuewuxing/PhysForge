@@ -3,6 +3,8 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {compileModelIntent,verifyModelIntent,exampleIntent,type IntentKind,type ModelIntent} from '../packages/ai-copilot/src/index.js';
 import {loadSimulationById} from '../simulations/catalog.js';
+import {expMechanicsErrorLabPlugin} from '../simulations/exp-mechanics-error-lab/plugin.js';
+import type {MechanicsErrorParams} from '../simulations/exp-mechanics-error-lab/engine.js';
 import {resolvePluginParams} from '../packages/sim-sdk/src/index.js';
 import {makeOpticsProfile} from '../simulations/optics-wave-interference/sceneGeometry.js';
 import type {WaveOpticsParams} from '../simulations/optics-wave-interference/engine.js';
@@ -38,8 +40,8 @@ describe('L3 O01/W02/X01/X02 frozen physics subset only',()=>{
     if(id==='025')expect(r.scene?.params.hangerMassKg).toBe(0);
     if(id==='023'){
       expect(r.scene?.params.scenario).toBe('synthetic-tape');
-      const p=await loadSimulationById('exp-mechanics-error-lab');if(!p||!r.scene)throw Error('missing X01');
-      const params=resolvePluginParams(p.paramSchema,r.scene.params),state=p.engine.createInitialState(params);
+      const p=expMechanicsErrorLabPlugin;if(!r.scene)throw Error('missing X01');
+      const params=resolvePluginParams<MechanicsErrorParams>(p.paramSchema,r.scene.params as Partial<MechanicsErrorParams>),state=p.engine.createInitialState(params);
       const obs=p.engine.computeObservables(state,params);
       expect(obs).not.toHaveProperty('interceptFitA');expect(obs).not.toHaveProperty('rSquared');
       expect(p.engine.step(state,params,1)).toMatchObject({advancedTime:0,halt:true});

@@ -418,10 +418,33 @@ try{
   assert.equal(await page.getByTestId('b2-capCurrent').innerText(),'4.500 mA');
   assert.equal(await page.getByTestId('b2-capCharge').innerText(),'0.000 µC');
   await page.screenshot({path:out+'/l3-rc-applied.png'});
+  // Apply the newly verified scenes to the real workbench, not just Worker output.
+  for(const [template,model] of [['optics-grating-first-order','optics-wave-interference'],['synthetic-ticker-tape','exp-mechanics-error-lab'],['emf-voltmeter-loading','exp-electrical-error-lab']]){
+    await open();await kind.selectOption(template);await page.getByTestId('btn-intent-example').click();
+    await confirm.check();await verify.click();await valid();
+    await page.getByTestId('btn-apply-verified-intent').click();
+    await page.waitForFunction(id=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')===id,model);
+    if(template==='optics-grating-first-order'){
+      const a=page.getByTestId('param-slider-slitWidthMicron'),d=page.getByTestId('param-slider-gratingPitchMicron');
+      await a.waitFor();assert.equal(Number(await a.inputValue()),50);assert.equal(Number(await d.inputValue()),200);
+      assert.equal(Number(await a.getAttribute('max')),50);assert.equal(Number(await d.getAttribute('max')),200);
+      await page.screenshot({path:out+'/l3-optics-grating-applied.png'});
+    }else if(template==='synthetic-ticker-tape'){
+      const a=page.getByTestId('param-slider-syntheticAccelerationMps2');await a.waitFor();assert.equal(Number(await a.inputValue()),2.5);
+      const canvas=page.locator('canvas[data-mechanics-error-rendered]');
+      await page.waitForFunction(()=>{try{const v=JSON.parse(document.querySelector('canvas[data-mechanics-error-rendered]')?.getAttribute('data-mechanics-error-rendered')||'null');return v?.syntheticTapeOnly===true&&v.rawDots?.length===7;}catch{return false;}});
+      const tape=JSON.parse(await canvas.getAttribute('data-mechanics-error-rendered'));
+      assert(Math.abs(tape.rawDots[6].posCm-54)<1e-10);assert(!('fitA' in tape)&&!('curve' in tape));
+      await page.screenshot({path:out+'/l3-synthetic-tape-applied.png'});
+    }else{
+      const E=page.getByTestId('param-slider-emfVolts');await E.waitFor();assert.equal(Number(await E.inputValue()),12);
+      assert.equal(Number(await E.getAttribute('max')),12);await page.screenshot({path:out+'/l3-emf-applied.png'});
+    }
+  }
   assert.equal(calls.length,3);assert.equal(legacyCalls,1);assert.equal(diagnosticCalls,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,linkedSweepSelectiveRestore:true,linkedSourceReconfirmed:true,l3PendulumFiniteAngle:true,l3FirstUpwardEvent:true,l3RcExactScene:true,l3OpticsAndExperiments:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,comptonVerified:true,comptonUndefinedZeroAngle:true,lcVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,lessonPairReadback:true,lessonPrivateEvidenceRedaction:true,analysisInitialStateHandoff:true,linkedSweepSelectiveRestore:true,linkedSourceReconfirmed:true,l3PendulumFiniteAngle:true,l3FirstUpwardEvent:true,l3RcExactScene:true,l3OpticsAndExperiments:true,l3SceneApply:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
