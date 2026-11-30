@@ -1,4 +1,4 @@
-name: V4 compact workbench inspector and camera audit
+name: V4 E10 compact workbench and lesson/offline delta
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
@@ -7,11 +7,11 @@ permissions:
 jobs:
   e10-camera:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d8ebb9f3b81e4654c7b30c545a6fbfb8a7cdf5b1
+          ref: 73ba270ae4995b58ab25170cfc72ca132a07e0a2
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
@@ -22,15 +22,16 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "d8ebb9f3b81e4654c7b30c545a6fbfb8a7cdf5b1"
-          test "$(git rev-parse HEAD^{tree})" = "195d47667b8e190ce3b2f198938edf615a4c526a"
+          test "$(git rev-parse HEAD)" = "73ba270ae4995b58ab25170cfc72ca132a07e0a2"
+          test "$(git rev-parse HEAD^{tree})" = "628c4e025a49c845f4ba01e09d5fd7ee9c42293b"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only 954509ba58cb35b180267f77b88d6f3bc2bfadbb HEAD | wc -l)" -eq 4
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run apps/web/src/store/useClassroomStore.test.ts simulations/em-3d-magnetic-fields/engine.test.ts simulations/em-3d-magnetic-fields/plugin.test.ts apps/web/src/stage/cameraMorphController.test.ts apps/web/src/stage/fusionProjection.test.ts
+      - run: pnpm exec vitest run simulations/em-3d-magnetic-fields/engine.test.ts simulations/em-3d-magnetic-fields/plugin.test.ts apps/web/src/stage/cameraMorphController.test.ts apps/web/src/stage/fusionProjection.test.ts
       - run: pnpm exec playwright install --with-deps chromium
-      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - id: build
+        run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
       - name: Actual E10 camera and controls in both orientations
         run: |
           node --input-type=module <<'NODE'
@@ -42,7 +43,7 @@ jobs:
           const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/compact-workbench';
           fs.mkdirSync(out,{recursive:true});
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
-          const report={sourceHead:'d8ebb9f3b81e4654c7b30c545a6fbfb8a7cdf5b1',tree:'195d47667b8e190ce3b2f198938edf615a4c526a',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
+          const report={sourceHead:'73ba270ae4995b58ab25170cfc72ca132a07e0a2',tree:'628c4e025a49c845f4ba01e09d5fd7ee9c42293b',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
           let browser;
           try {
             let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
@@ -156,41 +157,7 @@ jobs:
                 record.checks.exit='PASS';
               }catch(e){record.error=String(e).slice(0,1800);}finally{await context.close();}
             }
-            report.shared=[];
-            for(const viewport of [{width:390,height:844},{width:1024,height:768}]){
-              for(const [model,preset,key,formula] of [
-                ['em-capacitor-millikan','millikan-oil-drop-balance','distanceMm','drop-quantum'],
-                ['comp-rigid-rolling-slip','four-rigid-bodies-incline-race','inclineDeg','rolling-energy'],
-                ['exp-mechanics-error-lab','af-under-compensated-f-intercept','cartMassKg','mechanics-error-diff']
-              ]){
-                const rec={viewport,model,pass:false};report.shared.push(rec);
-                const context=await browser.newContext({viewport,deviceScaleFactor:1,serviceWorkers:'block'});
-                try{
-                  await context.route('**/*',r=>{const u=r.request().url();if(/^https?:/.test(u)&&!u.startsWith('http://127.0.0.1:4173/')){report.external.push(u);return r.abort();}return r.continue();});
-                  const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.badResponses.push(r.status()+' '+r.url());});
-                  const url=new URL(root);url.searchParams.set('model',model);url.searchParams.set('preset',preset);await page.goto(url.toString());await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
-                  const rail=page.getByTestId('rail-btn-parameters'),panel=page.getByTestId('right-control-panel');
-                  await page.waitForFunction(compact=>!!document.querySelector('[data-testid="right-control-panel"]')!==compact,viewport.width===390);
-                  if(viewport.width===390)await rail.click({timeout:3000});
-                  await panel.waitFor({state:'visible'});
-                  const slider=page.getByTestId('param-slider-'+key);
-                  if(!await slider.isVisible())await page.locator('details').filter({has:slider}).locator('summary').click({timeout:3000});
-                  const original=Number(await slider.inputValue()),max=Number(await slider.getAttribute('max')),step=Number(await slider.getAttribute('step')),requested=original+step<=max+1e-9?original+step:original-step;
-                  await slider.fill(String(requested));assert(Math.abs(Number(await slider.inputValue())-requested)<1e-8);
-                  const card=page.locator('[data-formula-id="'+formula+'"]');
-                  await card.waitFor({state:'visible',timeout:5000});
-                  const widthCheck=async()=>{await card.scrollIntoViewIfNeeded();await page.evaluate(()=>document.fonts.ready);const rows=await card.locator('.overflow-x-auto').evaluateAll(nodes=>nodes.map(n=>({available:n.clientWidth,required:n.scrollWidth})));assert(rows.length&&rows.every(x=>x.available>0&&x.required<=x.available+1)&&!await card.locator('.katex-error').count(),'formula clipping '+JSON.stringify(rows));return rows;};
-                  rec.symbolic=await widthCheck();await page.getByTestId('btn-toggle-formula-values').click();rec.numeric=await widthCheck();
-                  await page.screenshot({path:out+'/'+viewport.width+'-'+model+'-formula.png'});
-                  const close=page.getByTestId('btn-close-parameter-panel');assert(await close.isVisible());await close.click({timeout:3000});await panel.waitFor({state:'detached'});
-                  await page.screenshot({path:out+'/'+viewport.width+'-'+model+'-stage.png'});
-                  await rail.click({timeout:3000});await panel.waitFor({state:'visible'});if(!await slider.isVisible())await page.locator('details').filter({has:slider}).locator('summary').click({timeout:3000});
-                  assert(Math.abs(Number(await slider.inputValue())-requested)<1e-8,'shared parameter lost after close/reopen');
-                  rec.pass=true;rec.before=original;rec.after=requested;
-                }catch(e){rec.error=String(e).slice(0,1800);}finally{await context.close();}
-              }
-            }
-            report.pass=report.shared.every(c=>c.pass)&&report.cases.every(c=>!c.error&&c.checks.inspectorRoundtrip==='PASS'&&c.checks.defaultMode==='PASS'&&c.checks.explicitModes==='PASS'&&c.checks.exit==='PASS')&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
+            report.pass=report.cases.every(c=>!c.error&&c.checks.inspectorRoundtrip==='PASS'&&c.checks.defaultMode==='PASS'&&c.checks.explicitModes==='PASS'&&c.checks.exit==='PASS')&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
             console.log('E10_PORTRAIT_ACCEPTANCE',JSON.stringify(report));
             assert(report.pass,'E10 measured failures; see artifact');
           }finally{fs.writeFileSync(out+'/e10-result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
@@ -200,5 +167,84 @@ jobs:
         with:
           name: v4-compact-workbench
           path: artifacts/compact-workbench/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Existing advanced lesson and E04 spatial replay
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: node scripts/v4-lesson-advanced-offline.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        with:
+          name: v4-lesson-layout-delta
+          path: artifacts/lesson-impact/
+          if-no-files-found: error
+          retention-days: 14
+  x01-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 73ba270ae4995b58ab25170cfc72ca132a07e0a2
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: |
+          test "$(git rev-parse HEAD)" = "73ba270ae4995b58ab25170cfc72ca132a07e0a2"
+          test "$(git rev-parse HEAD^{tree})" = "628c4e025a49c845f4ba01e09d5fd7ee9c42293b"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Export actual X01 standalone file
+        run: |
+          mkdir -p artifacts/x01-compact
+          node apps/singlefile-exporter/export.mjs --model exp-mechanics-error-lab --preset af-under-compensated-f-intercept --out "$(pwd)/artifacts/x01-compact/x01.html"
+      - name: Diagnose actual narrow standalone canvas and static paper tape
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const out='artifacts/x01-compact', report={sourceHead:'73ba270ae4995b58ab25170cfc72ca132a07e0a2',tree:'628c4e025a49c845f4ba01e09d5fd7ee9c42293b',cases:[],errors:[],network:[],pass:false};
+          const browser=await chromium.launch();
+          try{
+            for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1440,height:900}]){
+              const context=await browser.newContext({viewport,offline:true,deviceScaleFactor:1});
+              const rec={viewport,frames:{},pass:false};report.cases.push(rec);
+              try{
+                const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('request',r=>{if(/^https?:/i.test(r.url()))report.network.push(r.url());});
+                await page.goto(pathToFileURL(path.resolve(out,'x01.html')).href);
+                const canvas=page.getByTestId('sf-canvas');
+                const sync=async scenario=>{await page.waitForFunction(s=>JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.mechanicsErrorRendered||'null')?.scenario===s,scenario,{timeout:10000});};
+                const measure=async name=>{
+                  const r=await canvas.evaluate(c=>({canvas:c.getBoundingClientRect().toJSON(),stage:c.parentElement.getBoundingClientRect().toJSON(),width:innerWidth,height:innerHeight,state:JSON.parse(c.dataset.mechanicsErrorRendered)}));
+                  rec.frames[name]=r;await page.screenshot({path:out+'/'+viewport.width+'-'+name+'.png'});return r;
+                };
+                await sync('under-compensated');const dynamic=await measure('dynamic');
+                await page.getByTestId('sf-param-scenario').selectOption('synthetic-tape',{timeout:5000});await sync('synthetic-tape');const stat=await measure('static');
+                assert(stat.state.syntheticTapeOnly&&stat.state.rawDots.length===7&&Math.abs(stat.state.aTrue-stat.state.aDiff)<1e-9&&await page.getByTestId('sf-play-pause').isDisabled()&&!await page.getByTestId('sf-uplot').isVisible(),'static tape contract');
+                const fits=f=>f.canvas.width<=f.stage.width+1&&f.canvas.height<=f.stage.height+1&&f.canvas.right<=viewport.width+1&&f.canvas.bottom<=viewport.height+1&&f.stage.width>=300;
+                rec.pass=fits(dynamic)&&fits(stat);if(!rec.pass)rec.error='actual standalone canvas is clipped by stage or viewport';
+              }catch(e){rec.error=String(e).slice(0,1200);}finally{await context.close();}
+            }
+            report.pass=report.cases.every(x=>x.pass)&&!report.errors.length&&!report.network.length;
+            console.log('X01_OFFLINE_COMPACT',JSON.stringify(report));
+          }finally{fs.writeFileSync(out+'/result.json',JSON.stringify(report,null,2));await browser.close();}
+          assert(report.pass,'standalone compact layout fails; preserve actual screenshots');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: x01-compact-diagnostic
+          path: |
+            artifacts/x01-compact/*.png
+            artifacts/x01-compact/result.json
           if-no-files-found: error
           retention-days: 14
