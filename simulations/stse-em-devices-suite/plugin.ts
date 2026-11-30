@@ -543,6 +543,11 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       ctx.fillStyle=terminal?(projector?'#0f172a':'#f8fafc'):annotation;
       ctx.font=terminal?'bold 14px system-ui, sans-serif':'12px system-ui, sans-serif';
       let baseline=p.y;
+      // Keep the cyclotron hardware caption separate from the two live readout lines.
+      // This is a Canvas-only placement; the shared 3D/export geometry stays unchanged.
+      if(params.device==='cyclotron'&&label.text.startsWith('D 形盒')&&viewport.presentationReadoutArea){
+        baseline=Math.max(baseline,viewport.presentationReadoutArea.top+48);
+      }
       if(params.device==='mhd-generator'&&label.text.startsWith('下 ')){
         // Clear the actual lower electrode and its conductor, in CSS pixels.
         // Leave the shared world geometry (including 3D and DiagramIR) intact.
