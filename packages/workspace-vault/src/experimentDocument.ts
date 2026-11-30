@@ -71,11 +71,14 @@ function evidenceIdentity(evidence:unknown):{kind:ExperimentEvidenceKind;modelId
       !validId(input.modelId)||!validText(input.modelVersion,128)||!validText(input.channel,128)||
       !Array.isArray(input.samples)||input.samples.length<8||input.samples.length>8192||
       !input.samples.every(s=>plain(s)&&Object.keys(s).length===2&&typeof s.t==='number'&&Number.isFinite(s.t)&&s.t>=0&&typeof s.value==='number'&&Number.isFinite(s.value))||
+      !Array.isArray(input.parameterRuns)||input.parameterRuns.length>input.samples.length||
+      !input.parameterRuns.every(run=>plain(run)&&Number.isSafeInteger(run.startIndex)&&plain(run.params))||
       !plain(evidence.spectrum))throw new Error('Invalid FFT evidence envelope.');
     // Canonical input field order, including the original sequence and settings.
     return {kind:'fft-spectrum',modelId:input.modelId,input:JSON.stringify({
       modelId:input.modelId,modelVersion:input.modelVersion,channel:input.channel,unit:input.unit,
-      samples:input.samples.map(s=>({t:s.t,value:s.value})),window:input.window,removeDc:input.removeDc,configuration:input.configuration})};
+      samples:input.samples.map(s=>({t:s.t,value:s.value})),window:input.window,removeDc:input.removeDc,configuration:input.configuration,
+      parameterRuns:input.parameterRuns.map(run=>({startIndex:run.startIndex,params:Object.fromEntries(Object.entries(run.params).sort(([a],[b])=>a<b?-1:a>b?1:0))}))})};
   }
   if(evidence.source==='simulation'&&validId(evidence.modelId)&&validText(evidence.modelVersion,128)&&
     validText(evidence.paramKey,128)&&plain(evidence.baseParams)&&Array.isArray(evidence.requestedValues)&&

@@ -31,7 +31,7 @@ describe('calibrated FFT, residual diagnostics and reports',()=>{
     expect(s.peaks[0]?.frequency).toBeCloseTo(10,0);
   });
   it('replays captured raw samples, rejects modified spectrum, and refuses irregular timestamps',()=>{
-    const input={modelId:'test',modelVersion:'1',channel:'x',unit:'m',configuration:'constant-at-samples' as const,
+    const input={modelId:'test',modelVersion:'1',channel:'x',unit:'m',configuration:'constant-at-samples' as const,parameterRuns:[{startIndex:0,params:{mass:2}}],
       window:'rectangular' as const,removeDc:true,samples:Array.from({length:64},(_,i)=>({t:i/64,value:Math.cos(2*Math.PI*8*i/64)}))};
     const e=buildSpectrumEvidence(input);
     expect(e.spectrum.peaks[0]?.frequency).toBeCloseTo(8,10);
@@ -39,6 +39,11 @@ describe('calibrated FFT, residual diagnostics and reports',()=>{
     expect(()=>replaySpectrumEvidence({...e,spectrum:{...e.spectrum,nyquistHz:999}})).toThrow('differs');
     expect(()=>buildSpectrumEvidence({...input,samples:input.samples.map((s,i)=>i===10?{...s,t:s.t+.01}:s)})).toThrow('Nonuniform');
     expect(buildExperimentReport(e,title)).toContain('Nyquist');
+    const tiny=buildSpectrumEvidence({...input,samples:input.samples.map(s=>({...s,value:s.value*1e-15}))});
+    expect(()=>replaySpectrumEvidence({...tiny,spectrum:{...tiny.spectrum,magnitudes:tiny.spectrum.magnitudes.map((v,i)=>i===8?1e-13:v)}})).toThrow('differs');
+    const varied=buildSpectrumEvidence({...input,configuration:'varied-at-samples',parameterRuns:[{startIndex:0,params:{mass:2}},{startIndex:16,params:{mass:3}}]});
+    expect(varied.input.parameterRuns[1]?.params.mass).toBe(3);
+    expect(()=>buildSpectrumEvidence({...input,parameterRuns:[{startIndex:0,params:{mass:2}},{startIndex:16,params:{mass:3}}]})).toThrow('classification');
   });
   it('reports actual residuals, row numbers and untrusted HTML as inert escaped text',()=>{
     const raw='t (s),x [m],note\n0,1,bad\n1,2,bad\n2,2,bad\n3,4,bad';

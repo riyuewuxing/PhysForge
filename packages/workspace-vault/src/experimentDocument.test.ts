@@ -64,12 +64,14 @@ describe('immutable experiment Vault snapshots',()=>{
 describe('FFT experiment archive compatibility',()=>{
   it('preserves exact sampled input and uses archive 2.3 only when FFT assets exist',async()=>{
     const input={modelId:'model',modelVersion:'1',channel:'x',unit:'m',
-      samples:Array.from({length:8},(_,i)=>({t:i/8,value:i})),window:'hann',removeDc:true,configuration:'constant-at-samples'};
+      samples:Array.from({length:8},(_,i)=>({t:i/8,value:i})),window:'hann',removeDc:true,configuration:'constant-at-samples',parameterRuns:[{startIndex:0,params:{mass:2}}]};
     const evidence={schemaVersion:'1.0',kind:'fft-spectrum',source:'simulation-telemetry',algorithmVersion:'calibrated-fft-1',input,spectrum:{}};
     const doc=await createExperimentDocument(identity,evidence);
     expect(doc.evidenceKind).toBe('fft-spectrum');
     const altered=await createExperimentDocument({...identity,id:'new'},{...evidence,input:{...input,samples:input.samples.map((s,i)=>i===1?{...s,value:9}:s)}});
     expect(altered.inputSha256).not.toBe(doc.inputSha256);
+    const changedParams=await createExperimentDocument({...identity,id:'changed-params'},{...evidence,input:{...input,parameterRuns:[{startIndex:0,params:{mass:3}}]}});
+    expect(changedParams.inputSha256).not.toBe(doc.inputSha256);
     const store=new WorkspaceVaultStore(),saved=await store.saveExperiment(doc);
     const archive=await store.exportZipBytes();
     expect(JSON.parse(strFromU8(unzipSync(archive)['manifest.json']!)).schemaVersion).toBe('2.3');

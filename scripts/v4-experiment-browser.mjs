@@ -303,6 +303,9 @@ try{
   assert.equal(fft.input.modelId,'mech-block-conveyor');
   assert.equal(fft.input.unit,'m/s');
   assert.equal(fft.input.configuration,'constant-at-samples');
+  assert.equal(fft.input.parameterRuns.length,1);
+  assert.equal(fft.input.parameterRuns[0].startIndex,0);
+  assert.equal(fft.input.parameterRuns[0].params.muBlockCarrier,.25);
   assert.equal(fft.input.samples.length,32);
   assert.equal(fft.spectrum.sampleCount,32);
   assert(Math.abs(fft.spectrum.dtSeconds-1/60)<1e-12);
@@ -333,8 +336,9 @@ try{
   assert.deepEqual(await download('btn-lab-export-fft'),fft);
   await page.getByTestId('lab-asset-title').fill('Turn5 FFT fixture');
   await page.getByTestId('btn-lab-save-fft').click();
-  await savedNotice.filter({hasText:'Turn5 FFT fixture'}).waitFor();
-  const fftId=await savedNotice.getAttribute('data-experiment-id');
+  const fftSavedNotice=page.getByTestId('lab-asset-notice');
+  await fftSavedNotice.filter({hasText:'Turn5 FFT fixture'}).waitFor();
+  const fftId=await fftSavedNotice.getAttribute('data-experiment-id');
   assert(fftId);
   await closeLab();
   await page.reload();

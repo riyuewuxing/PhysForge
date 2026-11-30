@@ -60,6 +60,7 @@ export function buildExperimentReport(evidence:ExperimentReportEvidence,options:
     body='<h2>来源与频谱设置</h2>'+table(['项目','记录'],[
       ['来源','仿真保留的时间序列（非仪器实测）'],['模型/版本',input.modelId+' / '+input.modelVersion],
       ['信号通道/单位',input.channel+' / '+(input.unit??'未知')],['参数记录',configurationLabel(input.configuration)],
+      ['参数记录段数',input.parameterRuns.length],
       ['算法',evidence.algorithmVersion],['样本数 / FFT 长度',s.sampleCount+' / '+s.binCount],
       ['实际起止时刻 (s)',fmt(input.samples[0]!.t)+' / '+fmt(input.samples.at(-1)!.t)],
       ['时间跨度 (s)',fmt(s.durationSeconds)],['采样间隔 (s)',fmt(s.dtSeconds)],
@@ -69,7 +70,8 @@ export function buildExperimentReport(evidence:ExperimentReportEvidence,options:
       ['去均值 / 移除量',String(s.removeDc)+' / '+fmt(s.removedMean)],
       ['实际最大采样间隔偏差 / 容差',fmt(evidence.maxRelativeIntervalDeviation*100)+'% / '+fmt(evidence.allowedRelativeIntervalDeviation*100)+'%']
     ])+'<h2>主要非直流峰</h2>'+table(['估计频率 (Hz)','频点幅值（源单位）','频点编号'],s.peaks.map(p=>[fmt(p.frequency),fmt(p.magnitude),p.binIndex]))+
-      '<p>单边正弦幅值（非 RMS、非功率谱密度）。直流与 Nyquist 不倍增。零填充缩小频点间隔，不提高真实分辨能力；峰值插值不是独立频率测量。不重采样；仅分析保存的序列，不重演原仿真过程。</p>';
+      '<h2>实际采样参数（前 20 段）</h2>'+table(['起始样本索引（从0）','实际参数'],input.parameterRuns.slice(0,20).map(run=>[run.startIndex,JSON.stringify(run.params)]))+
+      '<p>完整参数记录及采样序列见证据 JSON。单边正弦幅值（非 RMS、非功率谱密度）。直流与 Nyquist 不倍增。零填充缩小频点间隔，不提高真实分辨能力；峰值插值不是独立频率测量。不重采样；仅分析保存的序列，不重演原仿真过程。</p>';
   }else{
     const s=evidence as ParameterSweepResult;
     body='<h2>仿真扫描设置</h2>'+table(['项目','记录'],[

@@ -6,6 +6,7 @@ import {
   replaySpectrumEvidence,
   buildExperimentReport,
   type SpectrumEvidence,
+  type SpectrumParameterRun,
   type ExperimentReportEvidence,
   buildCsvExperiment,
   replayCsvExperiment,
@@ -196,16 +197,26 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
         throw new Error('采样来源不完整或模型不一致，请重新运行当前模型。');
       const unit=first.units[fftChannel]??null;
       if(frames.some(f=>(f.context?.units[fftChannel]??null)!==unit))throw new Error('所选通道在采样过程中单位发生改变。');
-      const baseline=JSON.stringify(Object.entries(first.params).sort(([a],[b])=>a.localeCompare(b)));
-      const configuration=frames.every(f=>JSON.stringify(Object.entries(f.context!.params).sort(([a],[b])=>a.localeCompare(b)))===baseline)
-        ?'constant-at-samples' as const:'varied-at-samples' as const;
+      const parameterRuns:SpectrumParameterRun[]=[];
+      let previousKey:string|null=null,previousContext:RecordedTelemetryFrame['context'];
+      frames.forEach((f,index)=>{
+        const context=f.context!;
+        if(context===previousContext)return;
+        previousContext=context;
+        const entries=Object.entries(context.params).sort(([a],[b])=>a<b?-1:a>b?1:0);
+        const key=JSON.stringify(entries);
+        if(key===previousKey)return;
+        previousKey=key;
+        parameterRuns.push({startIndex:index,params:Object.fromEntries(entries)});
+      });
+      const configuration=parameterRuns.length===1?'constant-at-samples' as const:'varied-at-samples' as const;
       const samples=frames.map(f=>{
         const value=f.observables[fftChannel];
         if(typeof value!=='number'||!Number.isFinite(value))throw new Error('所选通道存在缺值，不以零补齐。');
         return {t:f.t,value};
       });
       const evidence=buildSpectrumEvidence({modelId:first.modelId,modelVersion:first.modelVersion,channel:fftChannel,unit,
-        configuration,samples,window:fftWindow,removeDc:fftRemoveDc});
+        configuration,parameterRuns,samples,window:fftWindow,removeDc:fftRemoveDc});
       return {ok:true as const,evidence};
     }catch(error){return {ok:false as const,error:error instanceof Error?error.message:String(error)};}
   },[frames,fftChannel,fftWindow,fftRemoveDc,reopenedSpectrum,plugin.meta.id,plugin.meta.version]);
@@ -675,9 +686,14 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                       ['等效噪声带宽',fftSpectrum.equivalentNoiseBandwidthHz.toPrecision(5)+' Hz'],
                       ['窗函数 / 相干增益',fftSpectrum.window+' / '+fftSpectrum.coherentGain.toPrecision(5)],
                       ['去均值',fftSpectrum.removeDc?'是，移除 '+fftSpectrum.removedMean.toPrecision(5):'否'],
-                      ['最大间隔偏差',(fftEvidence.maxRelativeIntervalDeviation*100).toPrecision(3)+'%（容差 1%）']
+                      ['最大间隔偏差',(fftEvidence.maxRelativeIntervalDeviation*100).toPrecision(3)+'%（容差 1%）'],
+                      ['参数记录段',String(fftEvidence.input.parameterRuns.length)]
                     ].map(([label,value])=><div key={label}><dt className="text-slate-400">{label}</dt><dd className="break-words">{value}</dd></div>)}
                   </dl>
+                  {fftEvidence.input.parameterRuns.length>0&&<details className="rounded border p-2 text-xs">
+                    <summary className="cursor-pointer">实际采样参数记录（{fftEvidence.input.parameterRuns.length} 段；完整历史见 JSON）</summary>
+                    <pre className="whitespace-pre-wrap break-all max-h-36 overflow-auto">{JSON.stringify(fftEvidence.input.parameterRuns.slice(0,20),null,2)}{fftEvidence.input.parameterRuns.length>20?'\n…其余段见 JSON':''}</pre>
+                  </details>}
                   <div className="flex flex-wrap gap-2 text-xs font-mono">
                     {fftSpectrum.peaks.map((pk,idx)=><span key={pk.binIndex} className="px-2.5 py-1 rounded-lg border border-sky-400/50">
                       峰值 #{idx+1}: {pk.frequency.toPrecision(6)} Hz（频点幅值 {pk.magnitude.toPrecision(6)} {fftEvidence.input.unit??'单位未知'}）
