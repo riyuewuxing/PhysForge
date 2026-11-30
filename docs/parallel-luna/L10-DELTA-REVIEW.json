@@ -22,78 +22,78 @@
   "delta": [
     {
       "kind": "optics-grating-first-order",
-      "parameters": "wavelength nm; slit width and pitch μm; slit count",
-      "outputs": "first-order q and normalized intensity",
+      "parameters": "wavelength 400–700 nm (default 589); slitWidth 1–50 μm (default 50); gratingPitch 4–200 μm (default 200); slitCount integer 2–12 (default 4)",
+      "outputs": "firstOrderQ (1); firstOrderIntensity (1)",
       "independentReference": "L3 PF-L3-011",
       "coverage": "existing exact grating geometry/intensity reference; tested boundaries retained"
     },
     {
       "kind": "optics-wedge-spacing",
-      "parameters": "wavelength nm; positive wedge angle degrees; refractive index",
-      "outputs": "fringeSpacingM",
+      "parameters": "wavelength 400–700 nm (default 589); wedgeAngle 0.000001–0.03° (default 0.01); refractiveIndex 1–1.8 (default 1)",
+      "outputs": "fringeSpacingM (m)",
       "independentReference": "L3 PF-L3-012: 0.0016873606895269588 m for the frozen case; PF-L3-014 covers zero-angle refusal",
       "coverage": "existing formula and invalid-boundary reference"
     },
     {
       "kind": "optics-newton-first-dark",
-      "parameters": "wavelength nm; radius m; refractive index",
-      "outputs": "firstDarkRadiusM",
+      "parameters": "wavelength 400–700 nm (default 589); lensRadius 0.5–5 m (default 2); refractiveIndex 1–1.8 (default 1)",
+      "outputs": "firstDarkRadiusM (m)",
       "independentReference": "L3 PF-L3-013: 0.0010853570441425024 m for the frozen case",
       "coverage": "existing Newton-ring reference"
     },
     {
       "kind": "ripple-grid-geometry",
-      "parameters": "wavelength in cells; fixed grid spacing 0.05 m; wave speed m/s; slit separation in cells",
-      "outputs": "SI wavelength, frequency, and screen distance",
+      "parameters": "wavelengthCells integer 6–20 (default 10); fixed gridSpacing 0.05 m; waveSpeed 0.5–2 m/s (default 2); slitSeparationCells integer 14–52 (default 30; must exceed 5)",
+      "outputs": "incidentWavelength (m); frequency (Hz); screenDistance (m)",
       "independentReference": "L2 W02 ripple geometry/CFL references",
       "coverage": "existing grid-to-SI and geometry references"
     },
     {
       "kind": "ripple-si-frequency",
-      "parameters": "wavelength m; speed m/s; grid spacing m",
-      "outputs": "frequency Hz, wavelength in cells, screen distance",
+      "parameters": "wavelength 0.3–1 m (default 0.5; must be an integer multiple of 0.05 m); waveSpeed 0.5–2 m/s (default 2); fixed gridSpacing 0.05 m",
+      "outputs": "incidentWavelength (m); frequency (Hz); screenDistance (m)",
       "independentReference": "L2 W02 SI conversion/CFL references",
       "coverage": "existing dimensional conversion references"
     },
     {
       "kind": "ripple-field-clock",
-      "parameters": "requested time s; fixed field tick 1/240 s",
-      "outputs": "integer steps, realized field time, solver dt",
+      "parameters": "requestedTime 1/240–5 s (default 1; integer 1/240 s ticks only); fixed outerTick 1/240 s; other geometry is fixed by the template",
+      "outputs": "stepsRun (1); fieldTime (s); solverDt (s)",
       "independentReference": "L2 W02 clock/CFL references",
       "coverage": "existing fixed-step and stability references"
     },
     {
       "kind": "synthetic-ticker-tape",
-      "parameters": "initial speed m/s; acceleration m/s²; interval s; target time s; declared reading noise m",
-      "outputs": "differenced acceleration and tape endpoint",
+      "parameters": "initialSpeed fixed 0.15 m/s; acceleration 0–5 m/s² (default 2.5); interval fixed 0.1 s; targetTime fixed 0.6 s; readingNoise fixed 0 m",
+      "outputs": "aDiffMeasuredMps2 (m/s²); tapeEndpointM (m)",
       "independentReference": "L2 X01 ticker-tape references",
       "coverage": "existing kinematic and differencing references; noise remains explicit input"
     },
     {
       "kind": "cart-force-balance",
-      "parameters": "cart mass kg; hanger mass kg; track angle degrees; friction N; gravity m/s²",
-      "outputs": "theoretical and differenced acceleration",
+      "parameters": "cartMass 0.1–1.5 kg (default 0.5); hangerMass 0–0.5 kg (default 0.2); trackTilt 0–10° (default 3); frictionForce 0–0.3 N (default 0.05); gravity fixed 9.8 m/s²",
+      "outputs": "aTrueMps2 (m/s²); aDiffMeasuredMps2 (m/s²)",
       "independentReference": "L2 X01 force-balance references",
       "coverage": "existing force sign, mass, and acceleration cases"
     },
     {
       "kind": "emf-voltmeter-loading",
-      "parameters": "source emf V; internal resistance Ω; voltmeter resistance Ω",
-      "outputs": "fitted emf V and internal resistance Ω",
+      "parameters": "emf 1.5–12 V (default 12); internalResistance 0.2–4 Ω (default 4); voltmeterResistance 20–3000 Ω (default 1000)",
+      "outputs": "eFittedV (V); rFittedOhm (Ω)",
       "independentReference": "L2 X02 voltmeter-loading references",
       "coverage": "existing loaded/unloaded circuit reference cases"
     },
     {
       "kind": "emf-ammeter-loading",
-      "parameters": "source emf V; internal resistance Ω; ammeter resistance Ω",
-      "outputs": "fitted emf V and internal resistance Ω",
+      "parameters": "emf 1.5–12 V (default 12); internalResistance 0.2–4 Ω (default 4); ammeterResistance 0.05–2 Ω (default 0.5)",
+      "outputs": "eFittedV (V); rFittedOhm (Ω)",
       "independentReference": "L2 X02 ammeter-loading references",
       "coverage": "existing loading and sign convention reference cases"
     },
     {
       "kind": "half-bias-exact",
-      "parameters": "supply voltage V; full-scale current A; galvanometer resistance Ω",
-      "outputs": "exact shunt/series resistances R1 and R2 in Ω",
+      "parameters": "supplyVoltage 1.5–12 V (default 6); fullScaleCurrent fixed 0.001 A; galvanometerResistance 20–300 Ω (default 120)",
+      "outputs": "rSeriesR1Ohm (Ω); rgMeasuredOhm (Ω)",
       "independentReference": "L2 X02 half-bias references",
       "coverage": "existing exact half-bias bridge formula and boundary cases"
     }
@@ -137,6 +137,13 @@
     "Voltmeter and ammeter loading use different wiring/output formulas; undeclared meter resistance is explicitly identified as a demonstration default in template assumptions.",
     "Half-bias compares the exact circuit solve against R1=E/If−Rg and R2=R1Rg/(R1+Rg), not the approximation R2≈Rg.",
     "Synthetic ticker tape is a zero-noise generated sample, not measured data; real-measurement claims remain outside this intent and are separately addressed by L9."
+  ],
+  "explicitUnitConversionsReviewed": [
+    "Wavelength targets in nm accept m, μm/µm or pm; slit dimensions target μm and accept m, mm, µm or nm.",
+    "Degree targets accept rad and convert radians to degrees; speed m/s accepts km/h; time s accepts ms.",
+    "Length m accepts cm/mm/μm/µm/nm; area m² accepts cm²/mm²; field T accepts mT.",
+    "Resistance Ω accepts kΩ/mΩ; voltage V accepts mV; current A accepts mA/μA/µA.",
+    "Acceleration m/s² accepts cm/s² or m/s^2; unitless cell counts and refractive index do not infer conversion from magnitude."
   ],
   "decision": "Close L10 with no benchmark expansion; all 11 new kinds map to existing independent references and no uncovered physical capability was found. The 3 most recent Cloud commits add no modelIntent kinds or benchmark files.",
   "scope": "No AI compiler, shared contract, Provider, BYOK, or cloud solver files modified."
