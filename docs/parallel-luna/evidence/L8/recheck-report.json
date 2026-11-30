@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "physforge-l8-evidence-recheck/v1",
+  "totalIndexedFiles": 785,
+  "totalWarnings": 2,
+  "totalMismatches": 0,
+  "deliveredEvidenceIndexCopies": [
+    {
+      "package": "L1",
+      "deliveredCopyPath": "docs/parallel-luna/evidence/L8/source-indexes/L1-evidence-index.json",
+      "bytes": 170059,
+      "sha256": "8648958d73cb3b0b395f927fee014551e5d5600cc43a7ecb604c33d913f41562",
+      "matches": true
+    },
+    {
+      "package": "L2",
+      "deliveredCopyPath": "docs/parallel-luna/evidence/L8/source-indexes/L2-evidence-index.json",
+      "bytes": 3294,
+      "sha256": "d4e40c0fc3fe7351ef03c836c78f2a9d36ef9e26b99fdbbb7678964a3a641f71",
+      "matches": true
+    },
+    {
+      "package": "L3",
+      "deliveredCopyPath": "docs/parallel-luna/evidence/L8/source-indexes/L3-evidence-index.json",
+      "bytes": 2615,
+      "sha256": "04dab91adc47c1c11498aeaf14d27b2373a84474b4659e5a2281958eebc2b57c",
+      "matches": true
+    }
+  ],
+  "selectedEvidenceChecks": [
+    {
+      "path": "docs/parallel-luna/evidence/L8/E02-formula-visible-L1-60c2980.png",
+      "sourcePath": "artifacts/local-delivery/L1/60c2980/screenshots/e02-focus/V3_E02_oil_projector_formula_visible.png",
+      "bytes": 129565,
+      "sha256": "c90b80032e25f86a60e8c6edb148b2465094ea9bc60ed3c1e52184b63b1343b0",
+      "matches": true
+    },
+    {
+      "path": "docs/parallel-luna/evidence/L8/E10-fullscreen-obstruction-L1-60c2980.png",
+      "sourcePath": "artifacts/local-delivery/L1/60c2980/screenshots/online-full/E10_04_fullscreen_3d.png",
+      "bytes": 377586,
+      "sha256": "e724b17ea26755fcd478d52dc975e44b82c6183a2f2d5cad0120723c043cb0b1",
+      "matches": true
+    },
+    {
+      "path": "docs/parallel-luna/evidence/L8/F10-historical-initial-L1-60c2980.png",
+      "sourcePath": "artifacts/local-delivery/L1/60c2980/screenshots/online-full/H60_F10_backspin_initial.png",
+      "bytes": 490120,
+      "sha256": "3f8627324ea5bee8b4d129847907393e77f857b27d0fb28ad7521bacb5949581",
+      "matches": true
+    }
+  ],
+  "logExcerptCheck": {
+    "path": "docs/parallel-luna/evidence/L8/F10-L1-log-excerpt.txt",
+    "bytes": 468,
+    "sha256": "f2b9850dd22a5a272225ca9038a8762b7910d81dda1577e8df856aab34223b48",
+    "sourceSha256": "e080ede1ca144c5a546dcc76007494586fbbdcaed29fdb036c73f6b1e3aa93ff",
+    "diagnosticMatchesSourceLine": true,
+    "sourceHasFailedExit": true
+  },
+  "erratumCheck": {
+    "matrixStaleEntryMatches": true,
+    "gitTreeBytes": 17448,
+    "gitTreeSha256": "6df7031b77f86141d3c3e53b16e7e58ea3112ccce882a53618acebaa6efe56a6",
+    "workingTreeBytes": 17733,
+    "workingTreeSha256": "20d50d13fbf45d89943b14c775fbd6833e310cd68197cf5d81661d2404e0cc21",
+    "candidateSourceGitBlobSha": "3b184d4c08d65508b1dc1b43ff656b2c8ea95179",
+    "matches": true
+  },
+  "packages": [
+    {
+      "package": "L1",
+      "candidateHead": "60c2980db2a98119cb060679e01f605cdb7f604b",
+      "indexedFiles": 756,
+      "verifiedFiles": 756,
+      "evidenceIndexSha256": "8648958d73cb3b0b395f927fee014551e5d5600cc43a7ecb604c33d913f41562",
+      "warnings": [],
+      "mismatches": []
+    },
+    {
+      "package": "L2",
+      "candidateHead": "568004a4a8681fe24ec290b82800d2cc13d8833c",
+      "indexedFiles": 17,
+      "verifiedFiles": 17,
+      "evidenceIndexSha256": "d4e40c0fc3fe7351ef03c836c78f2a9d36ef9e26b99fdbbb7678964a3a641f71",
+      "warnings": [],
+      "mismatches": []
+    },
+    {
+      "package": "L3",
+      "candidateHead": "65adf4118b77c714be26b9fc7bd541db05236426",
+      "indexedFiles": 12,
+      "verifiedFiles": 12,
+      "evidenceIndexSha256": "04dab91adc47c1c11498aeaf14d27b2373a84474b4659e5a2281958eebc2b57c",
+      "warnings": [
+        {
+          "type": "absent-from-tested-commit; current-delivery-copy-checked",
+          "path": "docs/parallel-luna/L3-REGRESSION-GUIDE.md",
+          "sha256": "8f8f9f3abc10bfcc5b67f8ba4649c26fb8882a06cc8d69ee7aed866058e17c23"
+        },
+        {
+          "type": "absent-from-tested-commit; current-delivery-copy-checked",
+          "path": "docs/parallel-luna/L3-HANDOFF.md",
+          "sha256": "012cfbd437234be101368901dc30d2e84dd27b923b99a86e7fc84d68fa1ed331"
+        }
+      ],
+      "mismatches": []
+    }
+  ]
+}

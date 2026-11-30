@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "physforge-l9-dataset-integrity/v1",
+  "sourceBytes": 125070,
+  "sourceSha256": "febcfc04fc04da952f2ee7a1c6575590c5f1523835f0b089b8c8ad305706fa78",
+  "normalizedBytes": 153993,
+  "normalizedSha256": "7aead2273d986ff4245715d6d4801052fcab9a34123c6cfba8d575b3c987e733",
+  "observationRows": 6000,
+  "numericAndLabelFieldsPreserved": true,
+  "automaticObservationDeletion": false
+}
