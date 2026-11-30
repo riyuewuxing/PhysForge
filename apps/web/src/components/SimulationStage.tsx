@@ -831,9 +831,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fresh=inductionSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const panelNode=document.querySelector<HTMLElement>(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const panel=panelNode?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
+        const right=panelNode?.dataset.layout==='docked'?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const controlBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const bottom=hudTop===null?controlBottom:Math.min(controlBottom,hudTop-14);
         inductionSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};

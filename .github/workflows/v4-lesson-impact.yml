@@ -11,6 +11,8 @@ on:
       - 'simulations/mech-block-conveyor/**'
       - 'apps/web/src/store/useClassroomStore*'
       - 'apps/web/src/components/SimulationStage.tsx'
+      - 'apps/web/src/stage/ThreeStage.tsx'
+      - 'apps/web/src/stage/inductionSpatialFrame*'
       - 'apps/web/src/presentation/**'
       - 'scripts/v4-lesson-browser.mjs'
       - 'scripts/v4-lesson-advanced-offline.mjs'
@@ -36,7 +38,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/workspace-vault typecheck
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run packages/workspace-vault/src/vault.test.ts packages/workspace-vault/src/lessonDocument.test.ts apps/web/src/lessons/lessonEditing.test.ts apps/web/src/store/useClassroomStore.test.ts apps/web/src/presentation/triMode.test.ts apps/web/src/presentation/presenterSync.test.ts packages/sim-sdk/src/storyRunner.test.ts packages/workspace-vault/src/lessonExchange.test.ts apps/web/src/lessons/lessonBeatSettings.test.ts apps/web/src/lessons/lessonDemos.test.ts apps/web/src/presentation/storyCamera.test.ts simulations/mech-block-conveyor/engine.test.ts
+      - run: pnpm exec vitest run packages/workspace-vault/src/vault.test.ts packages/workspace-vault/src/lessonDocument.test.ts apps/web/src/lessons/lessonEditing.test.ts apps/web/src/store/useClassroomStore.test.ts apps/web/src/presentation/triMode.test.ts apps/web/src/presentation/presenterSync.test.ts packages/sim-sdk/src/storyRunner.test.ts packages/workspace-vault/src/lessonExchange.test.ts apps/web/src/lessons/lessonBeatSettings.test.ts apps/web/src/lessons/lessonDemos.test.ts apps/web/src/presentation/storyCamera.test.ts apps/web/src/stage/inductionSpatialFrame.test.ts simulations/mech-block-conveyor/engine.test.ts
   lesson-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 12

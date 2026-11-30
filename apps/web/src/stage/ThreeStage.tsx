@@ -386,6 +386,25 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     if (!morph || !initialViewport) controls.update();
     else controls.enabled = false;
 
+    // A completed morph/keyframe owns the perspective pose. OrbitControls may
+    // retain damping from a prior manual gesture even while it is disabled.
+    // Flush on the handoff, not just before starting a keyframe, and restore
+    // the authoritative pose before synchronizing the controller.
+    const transferOrbitFromMorph = () => {
+      if (!morph) return;
+      const position = camera.position.clone(), rotation = camera.quaternion.clone();
+      const target = morph.getOrbitTarget();
+      const damping = controls.enableDamping;
+      controls.enableDamping = false;
+      controls.target.copy(target);
+      controls.update();
+      camera.position.copy(position);
+      camera.quaternion.copy(rotation);
+      controls.target.copy(target);
+      controls.update();
+      controls.enableDamping = damping;
+    };
+
     const grid = createRadialGrid(isMag3d);
     const ambient = new THREE.HemisphereLight(0xc7e7ff, 0x101826, isMag3d||isDeviceStage ? 0.72 : 1.05);
     const keyLight = new THREE.DirectionalLight(0xffe1b1, isMag3d||isDeviceStage ? 2.0 : 3.1);
@@ -986,13 +1005,6 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if (command && command.modelId === plugin.meta.id &&
             target === (command.view.morphT === 1 ? 1 : 0)) {
           if (morph.getMorphT() === 0 && !morph.isAnimating) {
-            // Flush the previous manual orbit's damping before the authored pose
-            // takes ownership. Otherwise residual spherical deltas change the
-            // camera immediately after the keyframe has been applied.
-            const damping = controls.enableDamping;
-            controls.enableDamping = false;
-            controls.update();
-            controls.enableDamping = damping;
             morph.syncFromOrbitPosition(camera.position, controls.target, camera.fov);
           }
           if(isBoundedStage||isTokamak3d||isMag3d)b1AutoFit=false;
@@ -1003,6 +1015,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             inductionOpeningKey='';inductionOpeningCheckedAt=-Infinity;inductionSafe=null;
           }
           morph.startKeyframe(command.view, now, command.durationMs);
+          if (isInductionStage) container.dataset.storyCameraApplied = JSON.stringify(command.view);
           if (storyCameraCommandRef) storyCameraCommandRef.current = null;
           lastMorphTarget = target;
           flatNotified = false;
@@ -1022,8 +1035,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if (morph.update(now)) dirty = true;
         controls.enabled = morph.getMorphT() === 0 && !morph.isAnimating;
         if (controls.enabled) {
-          if (!wasEnabled || authored) controls.target.copy(morph.getOrbitTarget());
-          updateOrbitControls();
+          if (!wasEnabled || authored) transferOrbitFromMorph();
+          else updateOrbitControls();
         }
         const progress = morph.getMorphT();
         container.dataset.morphT = String(progress);
@@ -1233,7 +1246,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       if(isInductionStage){
         const root=scene.getObjectByName('physforge-flagship-em-induction-double-rod');
         const points=root?inductionOpeningPoints(root):[];
-        if(points.length)container.dataset.inductionSpatialBounds=JSON.stringify({bounds:projectFusionFrame(points,renderCamera,rw,rh),safe:inductionSafe,points:points.length,automatic:inductionOpeningAuto,animating:morph?.isAnimating??false});
+        if(points.length)container.dataset.inductionSpatialBounds=JSON.stringify({bounds:projectFusionFrame(points,renderCamera,rw,rh),safe:inductionSafe,viewport:{width:rw,height:rh},points:points.length,automatic:inductionOpeningAuto,animating:morph?.isAnimating??false});
         else delete container.dataset.inductionSpatialBounds;
       }
       if(isOrbitStage&&latestState){

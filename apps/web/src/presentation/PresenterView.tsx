@@ -12,8 +12,8 @@ export const PresenterView: React.FC<Props> = ({ sessionId }) => {
   const lastSnapshotAt = useRef(-Infinity);
   const laserAt = useRef(-Infinity);
   const send = (action: PresenterAction) => {
-    if (action.type === 'CMD_REQUEST_SYNC' || action.type === 'CMD_LASER_POINTER') bridgeRef.current?.sendCommand(action);
-    else if (snapshot && !snapshot.lessonProgress?.transitioning && snapshot.appMode !== 'studio' && connection === '主屏已连接' && performance.now() - lastSnapshotAt.current <= 1500)
+    if (action.type === 'CMD_REQUEST_SYNC' || (action.type === 'CMD_LASER_POINTER' && !action.active)) bridgeRef.current?.sendCommand(action);
+    else if (snapshot && !snapshot.lessonProgress?.transitioning && snapshot.appMode !== 'studio' && connection === '主屏已连接' && performance.now() - lastSnapshotAt.current <= 1500 && (action.type !== 'CMD_LASER_POINTER' || !snapshot.isBlackout))
       bridgeRef.current?.sendCommand(scopePresenterAction(action, snapshot));
   };
 
@@ -54,6 +54,7 @@ export const PresenterView: React.FC<Props> = ({ sessionId }) => {
   }, [sessionId, startedAt]);
 
   const enabled = snapshot !== null && connection === '主屏已连接' && snapshot.appMode !== 'studio' && !snapshot.lessonProgress?.transitioning;
+  const laserEnabled = enabled && !snapshot?.isBlackout;
   const lesson = snapshot?.lessonProgress;
   const canPrevSegment = Boolean(lesson && !lesson.preview && lesson.index > 0);
   const canNextSegment = Boolean(lesson && !lesson.preview && lesson.index < lesson.count - 1);
@@ -81,6 +82,7 @@ export const PresenterView: React.FC<Props> = ({ sessionId }) => {
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <section className="rounded-2xl bg-slate-900 p-5">
           <h2 className="text-xl font-semibold">{snapshot.modelTitle}</h2>
+          {connection !== '主屏已连接' && <p data-testid="presenter-stale-snapshot" className="mt-2 text-amber-300 text-sm">上次快照 · 等待主屏重新同步，暂不可操作</p>}
           <div className="mt-2 text-sm text-slate-400">主屏：{snapshot.appMode} · t = {snapshot.simTime.toFixed(2)} s · {snapshot.isPlaying ? '运行' : '暂停'}</div>
           {lesson && <div data-testid="presenter-lesson-progress" className="mt-2 text-sm text-sky-300">{lesson.preview ? "单实验预览" : `实验 ${lesson.index + 1}/${lesson.count}`}{lesson.transitioning ? " · 正在加载" : ""}</div>}
           <div data-testid="presenter-beat" className="mt-4 text-lg font-bold text-sky-300">{snapshot.totalBeats > 0 ? `${Math.max(0, snapshot.beatIndex + 1)}/${snapshot.totalBeats} ${snapshot.currentCaption}` : '自由演说'}</div>
@@ -125,13 +127,13 @@ export const PresenterView: React.FC<Props> = ({ sessionId }) => {
             })}
           </div>
           <h2 className="mb-2 mt-5 text-lg font-semibold">激光笔触控区</h2>
-          <div data-testid="presenter-laser-pad" className="grid aspect-video touch-none place-items-center rounded-xl border border-slate-600 bg-slate-950 text-sm text-slate-400"
-            onPointerDown={(event) => { if (!enabled) return; event.currentTarget.setPointerCapture(event.pointerId); pointer(event, true, true); }}
-            onPointerMove={(event) => { if (enabled && event.currentTarget.hasPointerCapture(event.pointerId)) pointer(event, true); }}
+          <div data-testid="presenter-laser-pad" aria-disabled={!laserEnabled} className="grid aspect-video touch-none place-items-center rounded-xl border border-slate-600 bg-slate-950 text-sm text-slate-400"
+            onPointerDown={(event) => { if (!laserEnabled) return; event.currentTarget.setPointerCapture(event.pointerId); pointer(event, true, true); }}
+            onPointerMove={(event) => { if (laserEnabled && event.currentTarget.hasPointerCapture(event.pointerId)) pointer(event, true); }}
             onPointerUp={(event) => pointer(event, false, true)}
             onPointerCancel={(event) => pointer(event, false, true)}
             onLostPointerCapture={(event) => pointer(event, false, true)}>
-            按住移动：主屏显示激光红点
+            {laserEnabled ? '按住移动：主屏显示激光红点' : '主屏未就绪或黑屏，激光笔暂停'}
           </div>
         </section>
       </div>}

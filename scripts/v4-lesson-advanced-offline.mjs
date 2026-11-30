@@ -169,13 +169,63 @@ try{
   await page.waitForFunction(()=>Number(document.querySelector('[data-testid=three-stage-container]')?.getAttribute('data-morph-t')??'NaN')===0,null,{timeout:30000});
   await page.screenshot({path:artifacts+'/induction-spatial.png'});
   await step('em-induction-double-rod','2/2');
-  await step('em-eddy-vortex-field','1/2');
+  const popupPending=page.waitForEvent('popup');
+  await page.getByTestId('btn-presenter').click();
+  const presenter=await popupPending;
+  presenter.on('pageerror',e=>errors.push(e.message));
+  presenter.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
+  const connected=()=>presenter.getByTestId('presenter-connection').filter({hasText:'主屏已连接'}).waitFor({timeout:30000});
+  await connected();
+  await presenter.getByTestId('presenter-beat').filter({hasText:'2/2'}).waitFor();
+  const laserPad=presenter.getByTestId('presenter-laser-pad');
+  const pad=await laserPad.boundingBox();assert(pad);
+  await presenter.mouse.move(pad.x+pad.width/2,pad.y+pad.height/2);await presenter.mouse.down();
+  await page.getByTestId('stage-laser-pointer').waitFor();
+  await presenter.mouse.up();
+  await page.getByTestId('stage-laser-pointer').waitFor({state:'hidden'});
+  await presenter.getByTestId('presenter-blackout').click();
+  await page.getByTestId('story-blackout').waitFor();
+  await presenter.waitForFunction(()=>document.querySelector('[data-testid=presenter-laser-pad]')?.getAttribute('aria-disabled')==='true');
+  await presenter.getByTestId('presenter-next').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='em-eddy-vortex-field'&&document.querySelector('[data-testid=story-progress]')?.textContent==='1/2',null,{timeout:30000});
+  await page.getByTestId('story-blackout').waitFor();
+  assert(await page.getByTestId('presentation-stage-layout').evaluate(e=>e.inert));
+  await presenter.getByTestId('presenter-lesson-progress').filter({hasText:'实验 3/3'}).waitFor();
+  await presenter.reload({waitUntil:'domcontentloaded'});
+  await connected();
+  await presenter.getByTestId('presenter-blackout').filter({hasText:'解除黑屏'}).waitFor();
+  await presenter.screenshot({path:artifacts+'/presenter-reconnected-blackout.png'});
+  await presenter.getByTestId('presenter-blackout').click();
+  await page.getByTestId('story-blackout').waitFor({state:'hidden'});
+  await page.bringToFront();
   const inductionDock=await assertDocked();
   await page.screenshot({path:artifacts+'/induction-third-model.png'});
   await page.getByTestId('btn-story-prev').click();
   await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='em-induction-double-rod');
   await page.getByTestId('btn-exit-fullscreen-speech').click();
   await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='studio');
+  const stageUrl=page.url();
+  assert(new URL(stageUrl).searchParams.get('session'));
+  await page.close();
+  await presenter.getByTestId('presenter-connection').filter({hasText:'等待主屏同步'}).waitFor({timeout:15000});
+  await presenter.getByTestId('presenter-stale-snapshot').waitFor();
+  assert(await presenter.getByTestId('presenter-play').isDisabled());
+  assert(await presenter.getByTestId('presenter-blackout').isDisabled());
+  page=await fresh.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
+  await page.goto(stageUrl);await page.getByTestId('app-shell').waitFor({timeout:60000});
+  await connected();
+  assert(await presenter.getByTestId('presenter-play').isDisabled(),'studio must not accept presenter commands');
+  await page.keyboard.press('F11');
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='stage');
+  await presenter.getByTestId('presenter-play').waitFor();
+  await presenter.getByTestId('presenter-blackout').click();
+  await page.getByTestId('story-blackout').waitFor();
+  await page.bringToFront();await page.keyboard.press('Escape');
+  await page.getByTestId('story-blackout').waitFor({state:'hidden'});
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='studio');
+  await presenter.close();
   await open();
   await page.getByText('三套示范课（创建独立可编辑副本）',{exact:true}).click();
   await page.getByTestId('demo-lesson-optics-ray-wave').click();
@@ -276,7 +326,7 @@ try{
       && view.target.every((n,i)=>Math.abs(n-expected.target[i])<1e-5);
   },spatialCapture.view3D,{timeout:10000}); } catch (error) {
     const observed=await three.getAttribute('data-painted-story-camera');
-    throw Error('Actual replay pose differs: expected='+JSON.stringify(spatialCapture.view3D)+' observed='+observed+'; '+error);
+    throw Error('Actual replay pose differs: expected='+JSON.stringify(spatialCapture.view3D)+' observed='+observed+' applied='+await three.getAttribute('data-story-camera-applied')+'; '+error);
   }
   const spatialReplay=JSON.parse(await three.getAttribute('data-painted-story-camera'));
   const assertFormulaDock=async()=>{
@@ -289,6 +339,7 @@ try{
     assert(rects.stage.right<=rects.formula.left+1||rects.stage.bottom<=rects.formula.top+1,'formula occludes stage');
     assert(rects.formula.right<=rects.viewport.width+1&&rects.formula.bottom<=rects.caption.top+1,'formula outside available stage row');
     assert(rects.stage.width>=rects.viewport.width*.60,'stage too narrow');
+    if(rects.viewport.height>rects.viewport.width)assert(rects.stage.bottom<=rects.formula.top+1&&rects.stage.width>=rects.viewport.width*.95,'portrait formula did not stack');
     assert(rects.stage.bottom<=rects.caption.top+1&&rects.caption.bottom<=rects.controls.top+1&&rects.controls.bottom<=rects.viewport.height+1,'caption or controls overlap');
     return rects;
   };
@@ -297,12 +348,26 @@ try{
   await page.setViewportSize({width:1024,height:600});
   await page.waitForFunction(()=>document.querySelector('[data-testid=stage-canvas-box]').getBoundingClientRect().width<900);
   const spatialCompactDock=await assertFormulaDock();
-  await page.waitForFunction(expected=>{
-    const e=document.querySelector('[data-testid=three-stage-container]');const raw=e?.getAttribute('data-painted-story-camera');
-    if(!raw)return false;const v=JSON.parse(raw);
-    return ['azimuthRad','polarRad','visibleHeight','morphT'].every(k=>Math.abs(v[k]-expected[k])<1e-5)&&v.target.every((n,i)=>Math.abs(n-expected.target[i])<1e-5);
-  },spatialCapture.view3D,{timeout:10000});
+  const verifyPaintedResize=async()=>{
+    await page.waitForFunction(expected=>{
+      const e=document.querySelector('[data-testid=three-stage-container]');const raw=e?.getAttribute('data-painted-story-camera'),bounds=e?.getAttribute('data-induction-spatial-bounds');
+      if(!raw||!bounds)return false;const v=JSON.parse(raw),size=JSON.parse(bounds).viewport,canvas=e.querySelector('canvas');
+      return size?.width===canvas?.clientWidth&&size?.height===canvas?.clientHeight&&size.width===e.clientWidth&&size.height===e.clientHeight
+        && ['azimuthRad','polarRad','visibleHeight','morphT'].every(k=>Math.abs(v[k]-expected[k])<1e-5)&&v.target.every((n,i)=>Math.abs(n-expected.target[i])<1e-5);
+    },spatialCapture.view3D,{timeout:10000});
+    // Check the final painted pose again after additional animation frames,
+    // not just the first moment at which the expected pose appears.
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))));
+    const actual=JSON.parse(await three.getAttribute('data-painted-story-camera'));
+    assert(['azimuthRad','polarRad','visibleHeight','morphT'].every(k=>Math.abs(actual[k]-spatialCapture.view3D[k])<1e-5)&&actual.target.every((n,i)=>Math.abs(n-spatialCapture.view3D.target[i])<1e-5),'pose drift after resize');
+    return actual;
+  };
+  const compactReplay=await verifyPaintedResize();
   await page.screenshot({path:artifacts+'/captured-3d-compact.png'});
+  await page.setViewportSize({width:768,height:1024});
+  const spatialPortraitDock=await assertFormulaDock();
+  const portraitReplay=await verifyPaintedResize();
+  await page.screenshot({path:artifacts+'/captured-3d-portrait.png'});
   await page.keyboard.down('b');await page.keyboard.down('b');await page.keyboard.up('b');
   await page.getByTestId('story-blackout').waitFor();
   assert(await page.getByTestId('presentation-stage-layout').evaluate(e=>e.inert));
@@ -316,7 +381,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='studio');
   await fresh.close();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,flatCapture,spatialBefore,spatialCapture,spatialReplay,spatialDock,spatialCompactDock,blackoutKeyboard:true,angleDelta,errors,external},null,2));
+  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,flatCapture,spatialBefore,spatialCapture,spatialReplay,spatialDock,spatialCompactDock,spatialPortraitDock,compactReplay,portraitReplay,presenterReconnect:true,blackoutAcrossSegment:true,laser:true,blackoutKeyboard:true,angleDelta,errors,external},null,2));
   console.log('V4_LESSON_ADVANCED_OFFLINE: PASS',gzipKB);
 }catch(e){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(e),gzipKB,errors,external},null,2));throw e;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

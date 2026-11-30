@@ -222,7 +222,7 @@ const ClassroomApp: React.FC = () => {
           }
           case 'CMD_LASER_POINTER':
             laserLastAtRef.current = performance.now();
-            setLaserPointer(cmd.active ? { x: cmd.normX, y: cmd.normY } : null);
+            setLaserPointer(cmd.active && !state.isBlackout ? { x: cmd.normX, y: cmd.normY } : null);
             break;
         }
       });
@@ -237,6 +237,11 @@ const ClassroomApp: React.FC = () => {
     bridge.broadcastSnapshot(snapshot(), true);
     return () => { window.clearInterval(timer); bridge.close(); setLaserPointer(null); };
   }, [presenterSession]);
+
+  // Blackout, lesson transitions and exit invalidate a laser gesture from the previous stage.
+  useEffect(() => {
+    if (store.isBlackout || store.isLessonTransitioning || store.appMode === 'studio') setLaserPointer(null);
+  }, [store.isBlackout, store.isLessonTransitioning, store.appMode, plugin.meta.id]);
 
   // 同步文档主题属性
   useEffect(() => {
@@ -750,7 +755,7 @@ const ClassroomApp: React.FC = () => {
         )}
 
         <section className="relative flex min-h-0 min-w-0 flex-1 flex-col">
-          <div data-testid="presentation-stage-layout" inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockInductionFormula ? "flex-row max-sm:flex-col" : "flex-col"}`}>
+          <div data-testid="presentation-stage-layout" inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockInductionFormula ? "flex-row max-sm:flex-col portrait:flex-col" : "flex-col"}`}>
           <div data-testid="presentation-stage-area" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
           <SimulationStage
             plugin={plugin}
@@ -830,7 +835,7 @@ const ClassroomApp: React.FC = () => {
           )}
           </div>
               {store.fullscreenPresentation && hasPresentationFormula && (
-                <div data-testid="fullscreen-formula" data-layout={dockInductionFormula ? "docked" : "overlay"} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 p-4 text-slate-100 shadow-2xl backdrop-blur-xl ${dockInductionFormula ? "m-2 w-[320px] max-w-[36%] shrink-0 max-sm:mt-0 max-sm:w-auto max-sm:max-w-none max-sm:max-h-[25vh]" : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
+                <div data-testid="fullscreen-formula" data-layout={dockInductionFormula ? "docked" : "overlay"} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 p-4 text-slate-100 shadow-2xl backdrop-blur-xl ${dockInductionFormula ? "m-2 w-[320px] max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none max-sm:max-h-[25vh] max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:max-h-[25vh] portrait:self-stretch" : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
                   {liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
                     <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} highlightedId={highlightedFormulaId}
                       showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
