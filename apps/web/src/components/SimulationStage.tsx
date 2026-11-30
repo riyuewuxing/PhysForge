@@ -819,13 +819,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fresh=cradleSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const panelNode=document.querySelector<HTMLElement>(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const panel=panelNode?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+        const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const fallbackRight=v.width-(cur.presentationMode?Math.min(320,v.width*.38)+24:284)-16;
         const fallbackBottom=v.height-(cur.presentationMode?100:180);
-        const right=cur.presentationMode||cur.rightSidebarOpen?Math.min(fallbackRight,panel&&panel.width>0?panel.left-box.left-16:fallbackRight):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(fallbackBottom,dock&&dock.height>0?dock.top-box.top-14:fallbackBottom):v.height-76;
-        cradleSafeRef.current={key,safe:{left:28,right,top:cur.presentationMode?90:28,bottom}};
+        const right=docked?v.width-28:cur.presentationMode||cur.rightSidebarOpen?Math.min(fallbackRight,panel&&panel.width>0?panel.left-box.left-16:fallbackRight):v.width-26;
+        const bottom=docked?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(fallbackBottom,dock&&dock.height>0?dock.top-box.top-14:fallbackBottom):v.height-76;
+        cradleSafeRef.current={key,safe:{left:28,right,top:docked?28:cur.presentationMode?90:28,bottom}};
       }
       const safe=cradleSafeRef.current!.safe;
       ctx.save();ctx.font='bold 13px system-ui, sans-serif';
