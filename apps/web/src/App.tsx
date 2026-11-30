@@ -90,6 +90,7 @@ const ClassroomApp: React.FC = () => {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [aiCopilotOpen, setAiCopilotOpen] = useState(false);
   const [aiEvidenceText,setAiEvidenceText]=useState<string|null>(null);
+  const [aiEvidenceRevision,setAiEvidenceRevision]=useState(0);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [labFrames, setLabFrames] = useState<readonly RecordedTelemetryFrame[]>([]);
   const [presenterSession, setPresenterSession] = useState(() => new URLSearchParams(window.location.search).get('session'));
@@ -966,7 +967,7 @@ const ClassroomApp: React.FC = () => {
               store.applyExternalState(modelId, presetId, overrideParams)
             }
             onOpenExperiment={id=>{setLabFrames(snapshotsGetterRef.current());setLabExperimentId(id);setAnalysisLabOpen(true);}}
-            onOpenIntentEvidence={text=>{setAiEvidenceText(text);setAiCopilotOpen(true);}}
+            onOpenIntentEvidence={text=>{setAiEvidenceText(text);setAiEvidenceRevision(n=>n+1);setAiCopilotOpen(true);}}
             onLaunchLesson={async (document, previewSegmentId) => {
               const started = await useClassroomStore.getState().startLesson(document, previewSegmentId);
               if (!started && useClassroomStore.getState().lessonError) throw new Error(useClassroomStore.getState().lessonError!);
@@ -1008,6 +1009,7 @@ const ClassroomApp: React.FC = () => {
           }
         >
           <LazyAiCopilotDrawer
+            key={aiEvidenceRevision}
             initialEvidenceText={aiEvidenceText}
             onApplyScene={(modelId, presetId, params) =>
               store.applyExternalState(modelId, presetId, params)

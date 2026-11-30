@@ -3,6 +3,7 @@ import { Bot, CheckCircle2, Play, Sparkles, X } from 'lucide-react';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import {
   requestByokIntentProposal,
+  runByokProviderCheck,type ProviderCheckReceipt,
   describeByokError,
   listByokModels,
   validateByokConfig,
@@ -44,7 +45,7 @@ const BYOK_PROVIDERS = [
 
 
 export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, onClose, initialEvidenceText }) => {
-  const [prompt, setPrompt] = useState<string>(SAMPLE_PROMPTS[0]);
+  const [prompt, setPrompt] = useState<string>(initialEvidenceText?'':SAMPLE_PROMPTS[0]);
   const [useByok, setUseByok] = useState(() => isAiOnlineEnabled() && getActiveAiConfig() !== null);
   const [baseUrl, setBaseUrl] = useState(() => getActiveAiConfig()?.baseUrl ?? BYOK_PROVIDERS[0].baseUrl);
   const [apiKey, setApiKey] = useState(() => getActiveAiConfig()?.apiKey ?? '');
@@ -66,6 +67,8 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
   const [vaultLockRevision, setVaultLockRevision] = useState(0);
   const busy = running || probing || vaultBusy;
   const [probeMsg, setProbeMsg] = useState('');
+  const [providerCheck,setProviderCheck]=useState<ProviderCheckReceipt|null>(null);
+  useEffect(()=>{setProviderCheck(null);},[useByok,baseUrl,apiKey,modelName]);
 
   const invalidateResult=()=>{setResult(null);setStatusMsg('');};
   const beginTask=()=>{
@@ -139,6 +142,22 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
     }
   };
 
+  const handleProviderCheck=async()=>{
+    if(!useByok||activeRequest.current)return;
+    const controller=new AbortController();activeRequest.current=controller;
+    setProbing(true);setProbeMsg('');setProviderCheck(null);
+    try{
+      const receipt=await runByokProviderCheck(config,controller.signal);
+      if(activeRequest.current===controller&&!controller.signal.aborted)setProviderCheck(receipt);
+    }catch(err){if(activeRequest.current===controller&&!controller.signal.aborted)setProbeMsg(describeByokError(err));}
+    finally{endTask(controller);}
+  };
+  const downloadProviderCheck=()=>{
+    if(!providerCheck||busy)return;
+    const url=URL.createObjectURL(new Blob([JSON.stringify(providerCheck,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='physforge-provider-check.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
   const handleRun = async () => {
     if(activeRequest.current)return;
     const controller = new AbortController();
@@ -335,6 +354,15 @@ export const AiCopilotDrawer: React.FC<AiCopilotDrawerProps> = ({ onApplyScene, 
                 {probing ? '正在测试连通性...' : '测试连通性'}
               </button>
               {probeMsg && <div role="status" data-testid="byok-probe-status">{probeMsg}</div>}
+              <button type="button" data-testid="btn-provider-fixture-check" disabled={busy||!baseUrl.trim()||!apiKey.trim()||!modelName.trim()}
+                onClick={()=>void handleProviderCheck()} className="rounded-lg border px-2.5 py-1.5 disabled:opacity-40">执行固定 RC 题干自检（1 次 API 请求）</button>
+              <p className="opacity-80">仅在点击后发送内置虚构题干，不发送上方题干、不修改场景、不自动重试；可能产生 API 费用。仅校验该题的候选提取与原始单位，不等于通用物理解题能力。</p>
+              {providerCheck&&<div data-testid="provider-fixture-result" data-check-status={providerCheck.status} className="rounded border p-2 space-y-1">
+                <div className={providerCheck.status==='matched'?'text-emerald-400':'text-amber-400'}>{providerCheck.status==='matched'?'固定样例候选提取匹配':providerCheck.status==='mismatch'?'固定样例候选提取不匹配':'请求未成功：'+providerCheck.failureCode}</div>
+                {providerCheck.checks&&<div>模板 {providerCheck.checks.correctTemplate?'匹配':'不匹配'} · 条件 {providerCheck.checks.completeFields?'完整':'不完整'} · 数值 {providerCheck.checks.originalValues?'匹配':'不匹配'} · 原始单位 {providerCheck.checks.originalUnits?'匹配':'不匹配'} · 未决项 {providerCheck.checks.noUnresolved?'无':'有'}</div>}
+                <div>仅针对所配置端点与本题，不认证服务商身份；导出不含密钥、URL、模型名或原始响应。</div>
+                <button type="button" data-testid="btn-export-provider-check" disabled={busy} onClick={downloadProviderCheck} className="rounded border px-2 py-1">导出非敏感自检结果 JSON</button>
+              </div>}
             </div>
           )}
         </div>

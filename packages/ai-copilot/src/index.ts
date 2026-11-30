@@ -7,3 +7,5 @@ export * from './modelIntent.js';
 export * from './intentVerifier.js';
 
 export * from './intentEvidence.js';
+
+export * from './providerCheck.js';

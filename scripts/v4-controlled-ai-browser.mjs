@@ -22,7 +22,7 @@ try{
   browser=await chromium.launch({headless:true});
   const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:'block',acceptDownloads:true});
   const fixture='https://fixture-physforge.example/v1/chat/completions',key='fixture-controlled-intent-not-real';
-  let legacyCalls=0;
+  let legacyCalls=0,diagnosticCalls=0,diagnosticWrong=false;
   const legacyScene={schemaVersion:'2.0',modelId:'modern-photoelectric-compton',params:{mode:'photoelectric',cathodeMetal:'custom',customWorkFunctionEv:2.36,wavelengthNm:405,intensityRel:1,freezeRefEnabled:false}};
   let proposal={schemaVersion:'1.0',status:'candidate',kind:'rc-charge',quantities:{
     emf:{value:12,unit:'V'},internalR:{value:1,unit:'Ω'},r1:{value:9,unit:'Ω'},capacitance:{value:50,unit:'mF'},time:{value:500,unit:'ms'}
@@ -33,6 +33,13 @@ try{
     if(url===fixture&&req.method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'authorization, content-type'}});
     if(url===fixture&&req.method()==='POST'){
       const body=req.postDataJSON();
+      if(body.messages.at(-1).content.startsWith('【PhysForge 自检 RC-1】')){
+        diagnosticCalls++;assert.equal(req.headers().authorization,'Bearer '+key);
+        const sample={schemaVersion:'1.0',status:'candidate',kind:'rc-charge',quantities:{
+          emf:{value:12,unit:'V'},internalR:{value:1,unit:'Ω'},r1:{value:9,unit:'Ω'},capacitance:{value:50,unit:'mF'},
+          time:{value:diagnosticWrong?600:500,unit:'ms'}},unresolved:[]};
+        return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':origin},body:JSON.stringify({choices:[{finish_reason:'stop',message:{content:JSON.stringify(sample)}}]})});
+      }
       if(!body.messages[0].content.includes('禁止输出 confirmed')){
         assert(body.messages[0].content.includes('SceneDSL'));assert.equal(req.headers().authorization,'Bearer '+key);legacyCalls++;
         return route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':origin},body:JSON.stringify({choices:[{finish_reason:'stop',message:{content:JSON.stringify(legacyScene)}}]})});
@@ -197,6 +204,22 @@ try{
   assert.equal(await page.getByTestId('intent-value-time').inputValue(),'');assert.equal(await confirm.isChecked(),false);
   await page.getByTestId('btn-reject-intent').click();await page.getByTestId('intent-rejected').waitFor();assert.equal(await kind.inputValue(),'');
   assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);assert.equal(calls.length,3);
+  const userPrompt=await prompt.inputValue(),modelBeforeCheck=await page.getByTestId('app-shell').getAttribute('data-model-id');
+  await page.getByTestId('btn-provider-fixture-check').click();
+  const diagnostic=page.getByTestId('provider-fixture-result');
+  await page.locator('[data-testid=provider-fixture-result][data-check-status=matched]').waitFor();
+  assert.equal(diagnosticCalls,1);assert.equal(calls.length,3);assert.equal(await prompt.inputValue(),userPrompt);
+  assert.equal(await kind.inputValue(),'');assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),modelBeforeCheck);
+  await diagnostic.scrollIntoViewIfNeeded();await page.screenshot({path:out+'/provider-fixture-matched.png'});
+  const checkDownload=page.waitForEvent('download');await page.getByTestId('btn-export-provider-check').click();
+  const checkText=await readFile(await (await checkDownload).path(),'utf8');
+  assert(!checkText.includes(key)&&!checkText.includes('fixture-physforge.example')&&!checkText.includes(userPrompt)&&!checkText.includes('quantities'));
+  assert.equal(JSON.parse(checkText).status,'matched');await writeFile(out+'/provider-check-mock-receipt.json',checkText);
+  diagnosticWrong=true;await page.getByTestId('btn-provider-fixture-check').click();
+  await page.locator('[data-testid=provider-fixture-result][data-check-status=mismatch]').waitFor();
+  assert.equal(diagnosticCalls,2);assert.equal(await kind.inputValue(),'');
+  await page.getByTestId('byok-model').fill('fixture-next');assert.equal(await diagnostic.count(),0);
+  await page.getByTestId('byok-model').fill('fixture');
   await page.setViewportSize({width:390,height:844});
   await kind.selectOption('rc-charge');await page.getByTestId('btn-intent-example').click();await confirm.check();await verify.click();await valid();
   const panel=page.getByTestId('controlled-intent-panel');const rect=await panel.boundingBox();assert(rect&&rect.x>=0&&rect.x+rect.width<=391);
@@ -225,6 +248,7 @@ try{
   const zipDownload=await zipPending;const zipBytes=await readFile(await zipDownload.path());
   assert(zipBytes.byteLength>100);await writeFile(out+'/intent-vault-backup.zip',zipBytes);
   await stored.click();await page.getByTestId('intent-replay-state').waitFor();
+  assert.equal(await prompt.inputValue(),'');
   assert.equal(await confirm.isChecked(),false);assert(await verify.isDisabled());
   assert.equal(await page.getByTestId('btn-apply-verified-intent').count(),0);
   assert.equal(await page.getByTestId('intent-unit-capacitance').inputValue(),'mF');
@@ -250,10 +274,10 @@ try{
   await restoredPage.getByTestId('intent-replay-state').filter({hasText:'重放一致'}).waitFor();
   await restoredPage.getByTestId('intent-replay-state').scrollIntoViewIfNeeded();await restoredPage.screenshot({path:out+'/vault-intent-zip-restored.png'});
   await restoredContext.close();
-  assert.equal(calls.length,3);assert.equal(legacyCalls,1);
+  assert.equal(calls.length,3);assert.equal(legacyCalls,1);assert.equal(diagnosticCalls,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   Object.assign(result,{pass:true,conveyorChecks:checks,rcChecks,missingRejected:true,unitRejected:true,editInvalidated:true,
-    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:3,legacyCalls,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
+    actualWorkerCancellation:true,explicitApply:true,periodEvent:true,chaseVerified:true,projectileImpactVerified:true,halfWaveVerified:true,onlineProposalCalls:3,legacyCalls,diagnosticCalls,providerFixtureMatched:true,providerFixtureMismatch:true,providerFixtureReceiptRedacted:true,ambiguousRejectedUntilChosen:true,explicitReject:true,narrowVerified:true,legacyExplicitApply:true,vaultIndexedDbReadback:true,vaultReloadReplay:true,vaultZipRestoreReplay:true,verificationCalls:0,selfConfirmRejected:true,duplicateEvidenceRejected:true,periodEventReference:true,evidenceExported:true,evidenceReplayed:true,tamperedEvidenceRejected:true,staleVersionRejected:true,reconfirmAfterDiscard:true,errors,external});
   console.log('V4_CONTROLLED_AI_BROWSER PASS');
 }catch(error){if(page)await page.screenshot({path:out+'/failure.png'}).catch(()=>{});Object.assign(result,{error:String(error),errors,external});throw error;}
 finally{await writeFile(out+'/result.json',JSON.stringify(result,null,2));await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
