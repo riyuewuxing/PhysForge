@@ -991,7 +991,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           if(isBoundedStage||isTokamak3d||isMag3d)b1AutoFit=false;
           cancelFusionOrbitSettle();
           if(isInductionStage){
-            inductionOpeningAuto=command.view.morphT===0&&b1PolicyRef.current.presentation;
+            // An explicit authored keyframe owns the camera. Auto-fit is reserved for un-authored openings.
+            inductionOpeningAuto=false;
             inductionOpeningKey='';inductionOpeningCheckedAt=-Infinity;inductionSafe=null;
           }
           morph.startKeyframe(command.view, now, command.durationMs);
@@ -1218,6 +1219,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         const view = morph && morph.getMorphT() === 0 && !morph.isAnimating && renderCamera === camera && latestState != null
           ? spatialViewFromOrbit(camera.position.toArray(), controls.target.toArray(), camera.getEffectiveFOV()) : null;
         paintedCameraRef.current = view ? { modelId: plugin.meta.id, params: frameParams, view } : null;
+        if (b1Policy.presentation && view) container.dataset.paintedStoryCamera = JSON.stringify(view);
+        else delete container.dataset.paintedStoryCamera;
       }
       if(isTokamak3d&&lastFusionPalette)container.dataset.s01Palette=lastFusionPalette;
       if(isInductionStage){

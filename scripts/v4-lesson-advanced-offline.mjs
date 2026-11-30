@@ -268,10 +268,18 @@ try{
   await page.screenshot({path:artifacts+'/captured-3d-editor.png'});
   await page.getByTestId('btn-segment-preview').click();
   await page.waitForFunction(()=>{const e=document.querySelector('[data-testid=three-stage-container]');return document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='story'&&e?.getAttribute('data-morph-t')==='0'&&Boolean(e.getAttribute('data-induction-spatial-bounds'));},null,{timeout:30000});
+  await page.waitForFunction(expected=>{
+    const raw=document.querySelector('[data-testid=three-stage-container]')?.getAttribute('data-painted-story-camera');
+    if(!raw)return false;
+    const view=JSON.parse(raw);
+    return ['azimuthRad','polarRad','visibleHeight','morphT'].every(k=>Math.abs(view[k]-expected[k])<1e-5)
+      && view.target.every((n,i)=>Math.abs(n-expected.target[i])<1e-5);
+  },spatialCapture.view3D,{timeout:30000});
+  const spatialReplay=JSON.parse(await three.getAttribute('data-painted-story-camera'));
   await page.screenshot({path:artifacts+'/captured-3d-replay.png'});
   await fresh.close();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,flatCapture,spatialBefore,spatialCapture,angleDelta,errors,external},null,2));
+  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,mechanicsDock,inductionDock,opticsDock,compactEditor:true,flatCapture,spatialBefore,spatialCapture,spatialReplay,angleDelta,errors,external},null,2));
   console.log('V4_LESSON_ADVANCED_OFFLINE: PASS',gzipKB);
 }catch(e){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(e),gzipKB,errors,external},null,2));throw e;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
