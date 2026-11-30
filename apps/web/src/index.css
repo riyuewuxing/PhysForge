@@ -525,3 +525,12 @@ input[type="range"].pf-slider::-moz-range-thumb {
   [data-testid="app-shell"]:not(:has([data-testid="b2-component-toolbar"])) [data-testid="btn-expand-oscilloscope"] { bottom: 76px; }
   [data-testid="app-shell"] [data-testid="stage-tool-dock"] { max-width: calc(100% - 24px); }
 }
+
+/* In X01 portrait presentation, allocate a real header row. A floating
+   title over the paper/graph would invalidate the compact text layout. */
+@media (orientation: portrait) {
+  [data-testid="app-shell"][data-model-id="exp-mechanics-error-lab"] [data-testid="presentation-stage-area"] > [data-testid="fullscreen-title"] {
+    position: relative; top: auto; left: auto; order: -1; flex-shrink: 0;
+    margin: 16px 24px 8px 68px;
+  }
+}
