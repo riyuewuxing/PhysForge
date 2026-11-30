@@ -1192,10 +1192,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 // the dock simultaneously. Use the free side of the actual
                 // legend/dock before considering the old vertical fallback.
                 const shortStage=rh<440;
-                const rightOfLegend={...broad,left:Math.max(broad.left,(legend?.right??broad.left)+12)};
+                const rightOfLegend={...broad,left:Math.max(broad.left,(legend?.right??broad.left)+12),top:b1Policy.presentation?broad.top:12};
                 const leftOfDock={...belowLegend,right:Math.min(right,(dock?.left??right)-12),bottom:rh-24};
                 const rightOfDock={...broad,left:Math.max(broad.left,(dock?.right??broad.left)+12,(legend?.right??broad.left)+12),bottom:rh-80};
-                const trials=shortStage?[...(dock?[rightOfDock]:[]),rightOfLegend,leftOfDock,broad,belowLegend,middle,narrow,fallback]:[broad,belowLegend,middle,narrow,fallback];
+                const trials=shortStage?[rightOfLegend,...(dock?[rightOfDock]:[]),leftOfDock,broad,belowLegend,middle,narrow,fallback]:[broad,belowLegend,middle,narrow,fallback];
                 let accepted=false;
                 for(const trial of trials){
                   const minimum=shortStage?120:150;
