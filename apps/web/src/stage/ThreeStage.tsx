@@ -583,7 +583,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let lastMagneticSceneKey='',lastMagneticProjectionKey='';
     let lastMagneticShapeLayout='',magneticSceneSafe:E10ScreenRect|null=null,magneticSceneObstacles:E10ScreenRect[]=[];
     let lastE10ModeNonce=e10ModeRequest.current.nonce;
-    let lastE10EffectiveMode:E10FrameMode='domain';
+    let lastE10EffectiveMode:E10FrameMode|null=null;
     let lastE10Automatic=initialB1AutoFit&&b1PolicyRef.current.allowed;
     let magneticLayoutKey='',magneticLayoutAt=-Infinity;
     const measureE10Overlays=(presentation:boolean)=>{
