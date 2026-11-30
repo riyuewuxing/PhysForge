@@ -7,6 +7,8 @@ import { simulationCatalog } from '@physforge/simulations/catalog';
 import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
 import {
   WorkspaceVaultStore,
+  encodeLessonExchange, decodeLessonExchange, copyImportedLesson, LESSON_EXCHANGE_MAX_BYTES,
+  type LessonVisibility,
   searchGlobalEntries,
   type BuiltinPresetAsset,
   type DirectoryHandleLike,
@@ -219,6 +221,31 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     onClose();
   };
 
+  const handleShareLesson = (visibility: LessonVisibility) => runLessonAction(async () => {
+    if (!activeLesson || editorDirty) return;
+    const json = encodeLessonExchange(activeLesson, visibility);
+    const url = URL.createObjectURL(new Blob([json], { type: 'application/json;charset=utf-8' }));
+    try {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'physforge-lesson-' + visibility + '.json';
+      a.click();
+      setStatusMsg(visibility === 'student' ? '已导出学生版（不含私密提词及场景备注）' : '已导出教师版（含明文私密内容）');
+    } finally { window.setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  });
+  const handleImportLesson = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file || editorDirty) return;
+    await runLessonAction(async () => {
+      if (file.size > LESSON_EXCHANGE_MAX_BYTES) throw new Error('课件文件超过大小限制。');
+      const exchange = decodeLessonExchange(await file.text());
+      const copy = copyImportedLesson(exchange, crypto.randomUUID());
+      await persistLesson(copy, null);
+      setHistory(emptyLessonHistory()); setEditorDirty(false);
+      setStatusMsg(exchange.visibility === 'teacher' ? '已导入独立教师课件副本（含私密讲稿）' : '已导入独立学生课件副本');
+    });
+  };
   const handleExportZip = async () => {
     const bytes = await sharedVaultStore.exportZipBytes();
     const copy = new Uint8Array(bytes.byteLength);
@@ -316,8 +343,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             style={{ borderColor: 'var(--pf-border)' }}
           >
             <Archive className="w-3.5 h-3.5" />
-            <span>导出 ZIP 备份</span>
+            <span>教师完整 ZIP 备份</span>
           </button>
+          <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer" style={{ borderColor: 'var(--pf-border)' }}>
+            <Upload className="w-3.5 h-3.5"/><span>导入课件 JSON</span>
+            <input data-testid="lesson-import-json" type="file" accept=".json,application/json" disabled={lessonBusy || editorDirty} className="hidden" onChange={handleImportLesson}/>
+          </label>
           <label
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer"
             style={{ borderColor: 'var(--pf-border)' }}
@@ -343,7 +374,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         {activeLesson && <LessonEditorPanel key={activeLesson.id} lesson={activeLesson} currentScene={captureScene()}
           busy={lessonBusy} canUndo={history.past.length > 0} canRedo={history.future.length > 0}
           onEdit={handleEdit} onUndo={() => void handleHistory('undo')} onRedo={() => void handleHistory('redo')}
-          onPreview={segmentId => void handleLaunch(segmentId)} onPresent={() => void handleLaunch()}
+          onPreview={segmentId => void handleLaunch(segmentId)} onPresent={() => void handleLaunch()} onShare={handleShareLesson}
           onClose={() => { setActiveLesson(null); setHistory(emptyLessonHistory()); setEditorDirty(false); }} onDirty={setEditorDirty} />}
         <div className="overflow-y-auto min-h-[72px] divide-y" style={{ borderColor: 'var(--pf-border)' }}>
           {ranked.map(({ entry }) => (

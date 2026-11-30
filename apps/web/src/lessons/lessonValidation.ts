@@ -1,7 +1,7 @@
 import { auditSceneHeadless } from '@physforge/ai-copilot';
 import { loadSimulationById } from '@physforge/simulations/catalog';
 import { parseLessonDocument, validateLessonModels, type LessonDocumentV1, type LessonModel } from '@physforge/workspace-vault';
-import type { SceneDSL } from '@physforge/sim-sdk';
+import { isSimulationPluginV3, selectLiveFormulas, type SceneDSL } from '@physforge/sim-sdk';
 
 /** Validate each distinct scene/beat endpoint once in this app session. Runtime
  * playback and event reachability are separate acceptance gates. */
@@ -50,12 +50,16 @@ export async function validateLessonForUse(raw: unknown): Promise<LessonDocument
     for (const beat of segment.deck?.beats ?? []) {
       params = { ...params, ...beat.paramPatch };
       const result = await audit({ ...segment.scene, params });
-      if (beat.autoFreeze && !Object.hasOwn(result.finalObservables, beat.autoFreeze.observableKey)) throw new Error(`无效定格量: ${beat.autoFreeze.observableKey}`);
+      const timeSemantics = typeof model.timeSemantics === 'function' ? model.timeSemantics(params) : model.timeSemantics;
+      if (beat.autoFreeze && (timeSemantics === 'static-analytic' || !Object.hasOwn(result.finalObservables, beat.autoFreeze.observableKey))) throw new Error(`无效定格量或静态实验: ${beat.autoFreeze.observableKey}`);
+      if (beat.camera?.view3D && (!isSimulationPluginV3(model) || !model.spatial3D)) throw new Error('模型没有空间镜头契约。');
+      if (beat.layerOverrides?.showFbd && !model.getForceVectors) throw new Error('模型不支持受力图。');
       const formula = beat.layerOverrides?.highlightFormulaId;
       if (formula) {
         const initial = model.engine.createInitialState(params);
         try {
-          if (!model.formatFormulas?.(initial, params).some(item => item.id === formula)) throw new Error(`无效公式 ID: ${formula}`);
+          const live = isSimulationPluginV3(model) ? selectLiveFormulas(model.liveFormulas, params) : [];
+          if (!model.formatFormulas?.(initial, params).some(item => item.id === formula) && !live.some(item => item.id === formula)) throw new Error(`无效公式 ID: ${formula}`);
         } finally { model.engine.disposeState?.(initial); }
       }
     }
