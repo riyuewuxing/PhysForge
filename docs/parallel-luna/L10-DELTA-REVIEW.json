@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "physforge-l10-ai-intent-delta-review/v1",
+  "baseline": {
+    "frozenCoreReferenceCount": 50,
+    "frozenExtensionReferenceCount": 5,
+    "frozenTotal": 55,
+    "source": "L6 handoff; existing baselines retained without duplication"
+  },
+  "candidate": {
+    "branch": "cloud/v4-development",
+    "sha": "5f1c6e381b882adde8f711cdd585aee1c1c54269",
+    "pullRequest": 216,
+    "status": "latest observed draft Cloud PR head; not an L7 integration candidate",
+    "deltaBase": "975aa675d40536fb46586e0a9be1b9f345a53864",
+    "commitsAheadOfDeltaBase": 13,
+    "previousObservedHead": "4f42e2b28008293588a359fc81a9f6c4610429ad",
+    "lastCommitFiles": [
+      "apps/web/src/components/SimulationStage.tsx",
+      "scripts/visual-audit.mjs"
+    ]
+  },
+  "delta": [
+    {
+      "kind": "optics-grating-first-order",
+      "parameters": "wavelength nm; slit width and pitch μm; slit count",
+      "outputs": "first-order q and normalized intensity",
+      "independentReference": "L3 PF-L3-011",
+      "coverage": "existing exact grating geometry/intensity reference; tested boundaries retained"
+    },
+    {
+      "kind": "optics-wedge-spacing",
+      "parameters": "wavelength nm; positive wedge angle degrees; refractive index",
+      "outputs": "fringeSpacingM",
+      "independentReference": "L3 PF-L3-012: 0.0016873606895269588 m for the frozen case; PF-L3-014 covers zero-angle refusal",
+      "coverage": "existing formula and invalid-boundary reference"
+    },
+    {
+      "kind": "optics-newton-first-dark",
+      "parameters": "wavelength nm; radius m; refractive index",
+      "outputs": "firstDarkRadiusM",
+      "independentReference": "L3 PF-L3-013: 0.0010853570441425024 m for the frozen case",
+      "coverage": "existing Newton-ring reference"
+    },
+    {
+      "kind": "ripple-grid-geometry",
+      "parameters": "wavelength in cells; fixed grid spacing 0.05 m; wave speed m/s; slit separation in cells",
+      "outputs": "SI wavelength, frequency, and screen distance",
+      "independentReference": "L2 W02 ripple geometry/CFL references",
+      "coverage": "existing grid-to-SI and geometry references"
+    },
+    {
+      "kind": "ripple-si-frequency",
+      "parameters": "wavelength m; speed m/s; grid spacing m",
+      "outputs": "frequency Hz, wavelength in cells, screen distance",
+      "independentReference": "L2 W02 SI conversion/CFL references",
+      "coverage": "existing dimensional conversion references"
+    },
+    {
+      "kind": "ripple-field-clock",
+      "parameters": "requested time s; fixed field tick 1/240 s",
+      "outputs": "integer steps, realized field time, solver dt",
+      "independentReference": "L2 W02 clock/CFL references",
+      "coverage": "existing fixed-step and stability references"
+    },
+    {
+      "kind": "synthetic-ticker-tape",
+      "parameters": "initial speed m/s; acceleration m/s²; interval s; target time s; declared reading noise m",
+      "outputs": "differenced acceleration and tape endpoint",
+      "independentReference": "L2 X01 ticker-tape references",
+      "coverage": "existing kinematic and differencing references; noise remains explicit input"
+    },
+    {
+      "kind": "cart-force-balance",
+      "parameters": "cart mass kg; hanger mass kg; track angle degrees; friction N; gravity m/s²",
+      "outputs": "theoretical and differenced acceleration",
+      "independentReference": "L2 X01 force-balance references",
+      "coverage": "existing force sign, mass, and acceleration cases"
+    },
+    {
+      "kind": "emf-voltmeter-loading",
+      "parameters": "source emf V; internal resistance Ω; voltmeter resistance Ω",
+      "outputs": "fitted emf V and internal resistance Ω",
+      "independentReference": "L2 X02 voltmeter-loading references",
+      "coverage": "existing loaded/unloaded circuit reference cases"
+    },
+    {
+      "kind": "emf-ammeter-loading",
+      "parameters": "source emf V; internal resistance Ω; ammeter resistance Ω",
+      "outputs": "fitted emf V and internal resistance Ω",
+      "independentReference": "L2 X02 ammeter-loading references",
+      "coverage": "existing loading and sign convention reference cases"
+    },
+    {
+      "kind": "half-bias-exact",
+      "parameters": "supply voltage V; full-scale current A; galvanometer resistance Ω",
+      "outputs": "exact shunt/series resistances R1 and R2 in Ω",
+      "independentReference": "L2 X02 half-bias references",
+      "coverage": "existing exact half-bias bridge formula and boundary cases"
+    }
+  ],
+  "independentReferenceAudit": {
+    "newKinds": 11,
+    "uncoveredNewKinds": [],
+    "newBaselinesAdded": 0,
+    "basis": "Compared the latest modelIntent kind list against the 975aa base, checked all 11 added templates, unit fields and independent output formulas, and compared candidate L6 benchmark files by exact byte hash against the frozen L6 handoff. The Cloud copies of both L6 files are exact copies, not a new set of reference IDs.",
+    "candidateCopiesOfFrozenReferenceFiles": [
+      {
+        "path": "content/benchmarks/l6-c3-independent-v1.json",
+        "cases": 14,
+        "sha256": "8c70c16bd531cd64ff8b4d787723f7bd6ee3b8f0d303ca25f3fc370d8b11ae31"
+      },
+      {
+        "path": "content/benchmarks/l6-cloud-template-extension-v1.json",
+        "cases": 5,
+        "sha256": "d45e40ca3e672749a74313615d0af9c8021a70b4fcd6d82f38cc4278cd715ede"
+      }
+    ],
+    "candidateTests": "packages/ai-copilot/src/modelIntent.test.ts loops through every intent kind, verifies actual-engine outputs against independent references and checks invariants. At current head 5f1c, remote V4 AI impact run 30, V4 lesson impact run 56, V4 experiment impact run 39 and V4 dual-track integration run 17 all completed successfully. No local rerun in this Luna turn.",
+    "latestWorkflowSnapshot": {
+      "headSha": "5f1c6e381b882adde8f711cdd585aee1c1c54269",
+      "runs": [
+        {"name": "V4 AI impact tests", "run": 30, "status": "completed", "conclusion": "success"},
+        {"name": "V4 lesson impact tests", "run": 56, "status": "completed", "conclusion": "success"},
+        {"name": "V4 experiment impact tests", "run": 39, "status": "completed", "conclusion": "success"},
+        {"name": "V4 dual-track integration", "run": 17, "status": "completed", "conclusion": "success"}
+      ]
+    },
+    "admissionLimit": "PR #216 remains draft. Its description says application editor, actual browser IndexedDB, and full physics/lesson playback acceptance remain pending. Workflow success does not establish real Provider or BYOK admission.",
+    "reviewLimit": "Source/reference audit of 5f1c only; the last commit adds no intent or benchmark changes. Not full provider/BYOK, L7 integration, or production acceptance."
+  },
+  "physicalSemanticsReviewed": [
+    "Grating: nm and μm are converted to the dimensionless q=λ/d; require d≥a and propagating q≤1; compare normalized sinc-squared intensity.",
+    "Wedge: convert wavelength nm to metres and wedge degrees to radians; compare Δx=λ/(2n tan α); the template excludes zero angle.",
+    "Newton rings: first dark film height λ/(2n), exact spherical sag r=√(2Rh−h²); compare SI radius.",
+    "Ripple grid: enforce integer cell geometry and fixed DX=0.05 m; derive frequency from c/λ; clock intent accepts integer 1/240 s ticks and reads solver steps/time.",
+    "Cart: positive direction is down the tilted track; gravity components drive, declared friction opposes; keep acceleration sign. This is an already-moving/noise-free scenario.",
+    "Voltmeter and ammeter loading use different wiring/output formulas; undeclared meter resistance is explicitly identified as a demonstration default in template assumptions.",
+    "Half-bias compares the exact circuit solve against R1=E/If−Rg and R2=R1Rg/(R1+Rg), not the approximation R2≈Rg.",
+    "Synthetic ticker tape is a zero-noise generated sample, not measured data; real-measurement claims remain outside this intent and are separately addressed by L9."
+  ],
+  "decision": "Close L10 with no benchmark expansion; all 11 new kinds map to existing independent references and no uncovered physical capability was found. The 3 most recent Cloud commits add no modelIntent kinds or benchmark files.",
+  "scope": "No AI compiler, shared contract, Provider, BYOK, or cloud solver files modified."
+}
