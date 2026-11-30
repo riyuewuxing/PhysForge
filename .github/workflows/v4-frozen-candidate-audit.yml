@@ -1,4 +1,4 @@
-name: V4 E10 portrait camera targeted audit
+name: V4 compact workbench inspector and camera audit
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
@@ -7,11 +7,11 @@ permissions:
 jobs:
   e10-camera:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 954509ba58cb35b180267f77b88d6f3bc2bfadbb
+          ref: 68d58ab46ee893106a81424a95cf08e6a70c16b6
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
@@ -22,13 +22,13 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "954509ba58cb35b180267f77b88d6f3bc2bfadbb"
-          test "$(git rev-parse HEAD^{tree})" = "9554c65ee9dbcfdf0e70ea596edacfa956e40a6e"
+          test "$(git rev-parse HEAD)" = "68d58ab46ee893106a81424a95cf08e6a70c16b6"
+          test "$(git rev-parse HEAD^{tree})" = "69fafcf52f89ede1fef8b7d3d6b0455e5c5b1682"
           test -z "$(git status --porcelain)"
-          test "$(git diff --name-only e16bb789e343e5cf6b4996b7fbdee9a42e61bdd7 HEAD)" = "apps/web/src/stage/ThreeStage.tsx"
+          test "$(git diff --name-only 954509ba58cb35b180267f77b88d6f3bc2bfadbb HEAD | wc -l)" -eq 4
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run simulations/em-3d-magnetic-fields/engine.test.ts simulations/em-3d-magnetic-fields/plugin.test.ts apps/web/src/stage/cameraMorphController.test.ts apps/web/src/stage/fusionProjection.test.ts
+      - run: pnpm exec vitest run apps/web/src/store/useClassroomStore.test.ts simulations/em-3d-magnetic-fields/engine.test.ts simulations/em-3d-magnetic-fields/plugin.test.ts apps/web/src/stage/cameraMorphController.test.ts apps/web/src/stage/fusionProjection.test.ts
       - run: pnpm exec playwright install --with-deps chromium
       - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
       - name: Actual E10 camera and controls in both orientations
@@ -39,10 +39,10 @@ jobs:
           import {spawn} from 'node:child_process';
           import {setTimeout as delay} from 'node:timers/promises';
           import assert from 'node:assert/strict';
-          const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/e10-portrait';
+          const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/compact-workbench';
           fs.mkdirSync(out,{recursive:true});
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
-          const report={sourceHead:'954509ba58cb35b180267f77b88d6f3bc2bfadbb',tree:'9554c65ee9dbcfdf0e70ea596edacfa956e40a6e',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
+          const report={sourceHead:'68d58ab46ee893106a81424a95cf08e6a70c16b6',tree:'69fafcf52f89ede1fef8b7d3d6b0455e5c5b1682',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
           let browser;
           try {
             let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
@@ -76,7 +76,45 @@ jobs:
                   }
                   return frame;
                 };
-                await capture('workbench','domain');
+                const compact=viewport.width<=600||viewport.height<=440;
+                const rail=page.getByTestId('rail-btn-parameters'),panel=page.getByTestId('right-control-panel');
+                await rail.waitFor({state:'visible'});
+                await page.waitForFunction(compact=>!!document.querySelector('[data-testid="right-control-panel"]')!==compact,compact);
+                assert.equal(await rail.getAttribute('aria-expanded'),String(!compact));
+                await capture('workbench',compact?'body':'domain');
+                if(compact)await rail.click({timeout:3000});
+                await panel.waitFor({state:'visible'});
+                const slider=page.getByTestId('param-slider-currentI');
+                await slider.waitFor({state:'visible'});
+                const original=Number(await slider.inputValue()),max=Number(await slider.getAttribute('max')),step=Number(await slider.getAttribute('step'));
+                const requested=original+step<=max+1e-9?original+step:original-step;
+                await slider.fill(String(requested));
+                assert(Math.abs(Number(await slider.inputValue())-requested)<1e-8,'E10 parameter input did not change');
+                await page.screenshot({path:out+'/'+viewport.width+'x'+viewport.height+'-inspector-edit.png'});
+                await page.getByTestId('btn-close-parameter-panel').click({timeout:3000});
+                await panel.waitFor({state:'detached'});
+                assert.equal(await rail.getAttribute('aria-expanded'),'false');
+                await page.waitForFunction(()=>{
+                  const el=document.querySelector('[data-testid="three-stage-container"]');
+                  if(!el?.dataset.e10SolenoidBounds)return false;
+                  const b=JSON.parse(el.dataset.e10SolenoidBounds);
+                  return b.overlays.length<=2&&b.fitOverlaps===0;
+                },null,{timeout:10000});
+                const cleared=await capture('workbench-inspector-closed',compact?'body':'domain');
+                if(compact){
+                  const w=cleared.body.right-cleared.body.left,h=cleared.body.bottom-cleared.body.top;
+                  assert(w>=90&&h>=45,'compact workbench remains unreadable '+w+'x'+h);
+                }
+                await rail.click({timeout:3000});await panel.waitFor({state:'visible'});
+                assert(Math.abs(Number(await slider.inputValue())-requested)<1e-8,'E10 edited parameter lost on reopening');
+                await slider.fill(String(original));
+                await page.getByTestId('btn-close-parameter-panel').click({timeout:3000});
+                await page.getByTestId('btn-tools-menu').click({timeout:3000});
+                await page.getByTestId('btn-tools-parameter-panel').click({timeout:3000});
+                await panel.waitFor({state:'visible'});
+                assert(Math.abs(Number(await slider.inputValue())-original)<1e-8,'E10 restored parameter lost');
+                await page.getByTestId('btn-close-parameter-panel').click({timeout:3000});
+                record.checks.inspectorRoundtrip='PASS';
                 await page.getByTestId('btn-fullscreen-speech').click({timeout:2500});
                 await page.getByTestId('fullscreen-formula').waitFor({state:'visible',timeout:8000});
                 const defaultMode=viewport.width===390||viewport.height===390?'body':'domain';
@@ -114,7 +152,41 @@ jobs:
                 record.checks.exit='PASS';
               }catch(e){record.error=String(e).slice(0,1800);}finally{await context.close();}
             }
-            report.pass=report.cases.every(c=>!c.error&&c.checks.defaultMode==='PASS'&&c.checks.explicitModes==='PASS'&&c.checks.exit==='PASS')&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
+            report.shared=[];
+            for(const viewport of [{width:390,height:844},{width:1024,height:768}]){
+              for(const [model,preset,key,formula] of [
+                ['em-capacitor-millikan','millikan-oil-drop-balance','distanceMm','drop-quantum'],
+                ['comp-rigid-rolling-slip','four-rigid-bodies-incline-race','inclineDeg','rolling-energy'],
+                ['exp-mechanics-error-lab','af-under-compensated-f-intercept','cartMassKg','mechanics-error-diff']
+              ]){
+                const rec={viewport,model,pass:false};report.shared.push(rec);
+                const context=await browser.newContext({viewport,deviceScaleFactor:1,serviceWorkers:'block'});
+                try{
+                  await context.route('**/*',r=>{const u=r.request().url();if(/^https?:/.test(u)&&!u.startsWith('http://127.0.0.1:4173/')){report.external.push(u);return r.abort();}return r.continue();});
+                  const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.badResponses.push(r.status()+' '+r.url());});
+                  const url=new URL(root);url.searchParams.set('model',model);url.searchParams.set('preset',preset);await page.goto(url.toString());await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
+                  const rail=page.getByTestId('rail-btn-parameters'),panel=page.getByTestId('right-control-panel');
+                  await page.waitForFunction(compact=>!!document.querySelector('[data-testid="right-control-panel"]')!==compact,viewport.width===390);
+                  if(viewport.width===390)await rail.click({timeout:3000});
+                  await panel.waitFor({state:'visible'});
+                  const slider=page.getByTestId('param-slider-'+key);
+                  if(!await slider.isVisible())await page.locator('details').filter({has:slider}).locator('summary').click({timeout:3000});
+                  const original=Number(await slider.inputValue()),max=Number(await slider.getAttribute('max')),step=Number(await slider.getAttribute('step')),requested=original+step<=max+1e-9?original+step:original-step;
+                  await slider.fill(String(requested));assert(Math.abs(Number(await slider.inputValue())-requested)<1e-8);
+                  const card=page.locator('[data-formula-id="'+formula+'"]');
+                  await card.waitFor({state:'visible',timeout:5000});
+                  const widthCheck=async()=>{await card.scrollIntoViewIfNeeded();await page.evaluate(()=>document.fonts.ready);const rows=await card.locator('.overflow-x-auto').evaluateAll(nodes=>nodes.map(n=>({available:n.clientWidth,required:n.scrollWidth})));assert(rows.length&&rows.every(x=>x.available>0&&x.required<=x.available+1)&&!await card.locator('.katex-error').count(),'formula clipping '+JSON.stringify(rows));return rows;};
+                  rec.symbolic=await widthCheck();await page.getByTestId('btn-toggle-formula-values').click();rec.numeric=await widthCheck();
+                  await page.screenshot({path:out+'/'+viewport.width+'-'+model+'-formula.png'});
+                  const close=page.getByTestId('btn-close-parameter-panel');assert(await close.isVisible());await close.click({timeout:3000});await panel.waitFor({state:'detached'});
+                  await page.screenshot({path:out+'/'+viewport.width+'-'+model+'-stage.png'});
+                  await rail.click({timeout:3000});await panel.waitFor({state:'visible'});if(!await slider.isVisible())await page.locator('details').filter({has:slider}).locator('summary').click({timeout:3000});
+                  assert(Math.abs(Number(await slider.inputValue())-requested)<1e-8,'shared parameter lost after close/reopen');
+                  rec.pass=true;rec.before=original;rec.after=requested;
+                }catch(e){rec.error=String(e).slice(0,1800);}finally{await context.close();}
+              }
+            }
+            report.pass=report.shared.every(c=>c.pass)&&report.cases.every(c=>!c.error&&c.checks.inspectorRoundtrip==='PASS'&&c.checks.defaultMode==='PASS'&&c.checks.explicitModes==='PASS'&&c.checks.exit==='PASS')&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
             console.log('E10_PORTRAIT_ACCEPTANCE',JSON.stringify(report));
             assert(report.pass,'E10 measured failures; see artifact');
           }finally{fs.writeFileSync(out+'/e10-result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
@@ -122,7 +194,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: e10-portrait-camera
+          name: v4-compact-workbench
           path: artifacts/e10-portrait/
           if-no-files-found: error
           retention-days: 14
