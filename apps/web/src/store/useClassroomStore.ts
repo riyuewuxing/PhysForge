@@ -527,11 +527,11 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
         : [...s.activeLayers, layerId]
     })),
 
-  setPlaying: (playing) => set((s) => ({ isPlaying: (s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:playing, scrubTime: playing ? null : s.scrubTime,
+  setPlaying: (playing) => set((s) => ({ isPlaying: (s.isLessonTransitioning||s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:playing, scrubTime: playing ? null : s.scrubTime,
     autoFreezeBadge: playing ? null : s.autoFreezeBadge })),
   togglePlaying: () =>
     set((s) => ({
-      isPlaying: (s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:!s.isPlaying,
+      isPlaying: (s.isLessonTransitioning||s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:!s.isPlaying,
       scrubTime: !s.isPlaying ? null : s.scrubTime,
       autoFreezeBadge: !s.isPlaying ? null : s.autoFreezeBadge
     })),

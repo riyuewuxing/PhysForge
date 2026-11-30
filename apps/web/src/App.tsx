@@ -112,13 +112,31 @@ const ClassroomApp: React.FC = () => {
   const liveFormulas = selectLiveFormulas(isSimulationPluginV3(plugin) ? plugin.liveFormulas : undefined, store.params);
   const storyNavigationRef = useRef<StoryNavigation | null>(null);
   const morphProgressRef = useRef(store.view3dEnabled ? 0 : 1);
-  const decks = useMemo(() => getStoryDecks(plugin), [plugin]);
+  const decks = useMemo(() => getStoryDecks(plugin, store.lessonPresentation?.deck), [plugin, store.lessonPresentation?.deck]);
   const storyDeck = store.appMode === 'story' ? decks.find((deck) => deck.id === store.activeDeckId) : undefined;
   const resetPresentation = () => {
     const state = useClassroomStore.getState();
+    if (state.isLessonTransitioning) return;
     if (state.appMode === 'story' && state.storyBeatIndex >= 0 &&
         storyNavigationRef.current?.goTo(state.storyBeatIndex)) return;
     state.triggerReset();
+  };
+  // Read the current store at invocation; presenter effects and keyboard listeners
+  // must not keep a stale lesson or segment in a closure.
+  const navigatePresentation = (direction: 'next' | 'prev') => {
+    const state = useClassroomStore.getState();
+    if (state.appMode !== 'story' || state.isLessonTransitioning || state.storyBeatIndex < 0) return;
+    const run = state.lessonPresentation;
+    if (run && !run.preview) {
+      if (direction === 'next' && state.storyBeatIndex === run.deck.beats.length - 1 && run.index < run.document.segments.length - 1) {
+        void state.navigateLesson(1); return;
+      }
+      if (direction === 'prev' && state.storyBeatIndex === 0 && run.index > 0) {
+        void state.navigateLesson(-1); return;
+      }
+    }
+    if (direction === 'next') storyNavigationRef.current?.next();
+    else storyNavigationRef.current?.prev();
   };
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
   const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
@@ -154,14 +172,16 @@ const ClassroomApp: React.FC = () => {
       const state = useClassroomStore.getState();
       const p = state.loadedPlugin;
       const v2 = p as SimulationPluginV2<ParamRecord, unknown>;
-      const deck = state.appMode === 'story' ? getStoryDecks(p).find((d) => d.id === state.activeDeckId) : undefined;
+      const deck = state.appMode === 'story' ? getStoryDecks(p, state.lessonPresentation?.deck).find((d) => d.id === state.activeDeckId) : undefined;
       const beat = deck?.beats[state.storyBeatIndex];
+      const run = state.lessonPresentation;
       const observables = Object.fromEntries(Object.entries(state.telemetry.observables).filter(([, value]) => Number.isFinite(value)));
       return { modelId: p.meta.id, modelTitle: p.meta.title, appMode: state.appMode,
         isPlaying: state.isPlaying, isBlackout: state.isBlackout, morphT: morphProgressRef.current,
         simTime: state.telemetry.t, deckId: deck?.id ?? null, beatIndex: deck ? state.storyBeatIndex : -1,
         paramContextEpoch: state.paramContextEpoch, totalBeats: deck?.beats.length ?? 0, currentCaption: beat?.caption ?? '', speakerNotes: beat?.speakerNotes ?? '',
-        nextBeatTitle: deck?.beats[state.storyBeatIndex + 1]?.title ?? null, observables, params: state.params,
+        nextBeatTitle: deck?.beats[state.storyBeatIndex + 1]?.title ?? (run && !run.preview ? run.document.segments[run.index + 1]?.label : undefined) ?? null, observables, params: state.params,
+        ...(run ? { lessonProgress: { index: run.index, count: run.document.segments.length, preview: run.preview, transitioning: state.isLessonTransitioning } } : {}),
         paramSchema: p.paramSchema, canMorph: v2.renderMode === 'three3d' || v2.renderMode === 'hybrid' || Boolean(v2.mountThreeScene),
         freezeBadge: state.autoFreezeBadge };
     };
@@ -171,15 +191,15 @@ const ClassroomApp: React.FC = () => {
         const cmd = envelope.msg;
         if (cmd.type === 'CMD_REQUEST_SYNC') { bridge.broadcastSnapshot(snapshot(), true); return; }
         const state = useClassroomStore.getState();
-        if (state.appMode === 'studio') return;
+        if (state.appMode === 'studio' || state.isLessonTransitioning) return;
         if (!commandMatchesStage(cmd, { modelId: state.loadedPlugin.meta.id,
           deckId: state.appMode === 'story' ? state.activeDeckId : null, paramContextEpoch: state.paramContextEpoch })) {
           bridge.broadcastSnapshot(snapshot(), true);
           return;
         }
         switch (cmd.type) {
-          case 'CMD_NEXT_BEAT': if (state.appMode === 'story') storyNavigationRef.current?.next(); break;
-          case 'CMD_PREV_BEAT': if (state.appMode === 'story') storyNavigationRef.current?.prev(); break;
+          case 'CMD_NEXT_BEAT': navigatePresentation('next'); break;
+          case 'CMD_PREV_BEAT': navigatePresentation('prev'); break;
           case 'CMD_GOTO_BEAT': if (state.appMode === 'story') storyNavigationRef.current?.goTo(cmd.index); break;
           case 'CMD_TOGGLE_PLAY': state.togglePlaying(); break;
           case 'CMD_RESET_SIM': resetPresentation(); break;
@@ -238,8 +258,9 @@ const ClassroomApp: React.FC = () => {
         const command = resolvePresentationHotkey(store.appMode, e.key);
         if (command) {
           e.preventDefault();
-          if (command === 'next') storyNavigationRef.current?.next();
-          else if (command === 'prev') storyNavigationRef.current?.prev();
+          if (useClassroomStore.getState().isLessonTransitioning && command !== 'exit') return;
+          if (command === 'next') navigatePresentation('next');
+          else if (command === 'prev') navigatePresentation('prev');
           else if (command === 'play-toggle') store.togglePlaying();
           else if (command === 'blackout') store.toggleBlackout();
           else if (command === 'mirror' && has3dView) store.toggleView3d();
@@ -311,6 +332,8 @@ const ClassroomApp: React.FC = () => {
       data-testid="app-shell"
       data-model-id={plugin.meta.id}
       data-app-mode={store.appMode}
+      data-lesson-segment={store.lessonPresentation ? store.lessonPresentation.index : undefined}
+      data-lesson-transitioning={store.isLessonTransitioning ? 'true' : undefined}
       className={`h-screen w-screen flex flex-col overflow-hidden select-none ${
         store.bigScreenMode ? 'big-screen-mode' : ''
       }`}
@@ -754,7 +777,7 @@ const ClassroomApp: React.FC = () => {
             onStoryParams={store.syncStoryParams}
             onStoryBeat={store.setStoryBeat}
             onStoryFreeze={store.setAutoFreezeBadge}
-            onStoryPlaying={(playing) => { store.setScrubTime(null); store.setPlaying(playing); }}
+            onStoryPlaying={(playing) => { if (!useClassroomStore.getState().isLessonTransitioning) { store.setScrubTime(null); store.setPlaying(playing); } }}
             onStoryFbd={(enabled) => { if (useClassroomStore.getState().autoFbdEnabled !== enabled) store.toggleAutoFbd(); }}
             onStoryFrame={store.setActiveFrameId}
             onStoryLayers={store.setStoryLayers}
@@ -770,7 +793,7 @@ const ClassroomApp: React.FC = () => {
                   ? 'min(620px, calc(100% - min(320px, 38vw) - 108px))'
                   : 'min(620px, calc(100% - 92px))' }}>
                 <div className="truncate text-2xl font-semibold tracking-tight">{storyDeck?.title ?? (plugin.meta.id === 'em-induction-double-rod' && store.params.rodMode === 'double' ? '电磁感应·双杆切割' : (plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title)}</div>
-                <div className="mt-1 text-xs tracking-wide text-slate-400">{store.appMode === 'story' ? '分镜讲课模式' : '全屏课堂演说模式'}</div>
+                <div className="mt-1 text-xs tracking-wide text-slate-400">{store.lessonPresentation ? (store.isLessonTransitioning ? '正在切换实验…' : (store.lessonPresentation.preview ? '单实验预览' : '整课演说')) : store.appMode === 'story' ? '分镜讲课模式' : '全屏课堂演说模式'}</div>
               </div>
               {(store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0) && (
                 <div data-testid="fullscreen-formula" className="pf-presentation-formula absolute right-6 top-6 z-20 w-[min(320px,38vw)] max-h-[65vh] overflow-y-auto rounded-2xl border border-white/15 bg-slate-950/75 p-4 text-slate-100 shadow-2xl backdrop-blur-xl">
@@ -788,10 +811,10 @@ const ClassroomApp: React.FC = () => {
                 </div>
               )}
               <div data-testid="fullscreen-controls" className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl">
-                <button type="button" data-testid="btn-play-pause" disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
+                <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
                   {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 </button>
-                <button type="button" data-testid="btn-reset" onClick={resetPresentation} className="grid h-9 w-9 place-items-center rounded-full text-slate-200 hover:bg-white/10" aria-label="复位" title="复位"><RotateCcw className="h-4 w-4" /></button>
+                <button type="button" data-testid="btn-reset" disabled={store.isLessonTransitioning} onClick={resetPresentation} className="grid h-9 w-9 place-items-center rounded-full text-slate-200 hover:bg-white/10" aria-label="复位" title="复位"><RotateCcw className="h-4 w-4" /></button>
                 {has3dView && (
                   <button type="button" data-testid="btn-view-3d-fullscreen" onClick={store.toggleView3d} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">
                     {store.view3dEnabled ? '2D 剖面' : '3D 空间'}
@@ -810,19 +833,22 @@ const ClassroomApp: React.FC = () => {
                   className="max-w-[140px] rounded-full bg-slate-800 px-2 py-1 text-xs text-slate-100">
                   {decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.title}</option>)}
                 </select>}
-                <button type="button" data-testid="btn-toggle-story" disabled={!decks.length} onClick={() => store.setAppMode(store.appMode === 'story' ? 'stage' : 'story', decks[0]?.id)} className="rounded-full px-3 py-2 text-xs hover:bg-white/10 disabled:opacity-40">
+                {!store.lessonPresentation && <button type="button" data-testid="btn-toggle-story" disabled={!decks.length} onClick={() => store.setAppMode(store.appMode === 'story' ? 'stage' : 'story', decks[0]?.id)} className="rounded-full px-3 py-2 text-xs hover:bg-white/10 disabled:opacity-40">
                   {store.appMode === 'story' ? '自由演说' : '分镜讲课'}
-                </button>
+                </button>}
                 <button type="button" data-testid="btn-stage-blackout" onClick={store.toggleBlackout} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">黑屏</button>
-                <button type="button" data-testid="btn-presenter" onClick={openPresenter} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">副屏</button>
+                <button type="button" data-testid="btn-presenter" disabled={store.isLessonTransitioning} onClick={openPresenter} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">副屏</button>
                 <button type="button" data-testid="btn-exit-fullscreen-speech" onClick={store.toggleFullscreenPresentation} className="rounded-full border border-white/10 px-3 py-2 text-xs hover:bg-white/10">退出全屏</button>
               </div>
               {laserPointer && !store.isBlackout && <div data-testid="stage-laser-pointer" aria-hidden="true" className="pointer-events-none absolute z-40 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-500 shadow-[0_0_14px_5px_rgba(239,68,68,0.7)]" style={{ left: `${laserPointer.x * 100}%`, top: `${laserPointer.y * 100}%` }} />}
               {presenterError && <div role="status" className="absolute left-1/2 top-14 z-30 -translate-x-1/2 rounded-xl bg-slate-950 p-3 text-xs text-amber-300">{presenterError} {presenterSession && <a className="underline" href={buildPresenterWindowUrl(presenterSession, plugin.meta.id)} target="_blank" rel="noreferrer">手动打开副屏</a>}</div>}
+              {store.lessonError && <div role="alert" className="absolute left-1/2 top-20 z-40 -translate-x-1/2 rounded-xl bg-slate-950 p-3 text-amber-300 text-sm">{store.lessonError} · 请退出后重新打开课件</div>}
               <Suspense fallback={null}>
                 <LazyStoryStageHud deck={storyDeck} index={store.storyBeatIndex} blackout={store.isBlackout}
-                  freezeBadge={store.autoFreezeBadge} onPrev={() => storyNavigationRef.current?.prev()}
-                  onNext={() => storyNavigationRef.current?.next()} onGoTo={(index) => storyNavigationRef.current?.goTo(index)}
+                  freezeBadge={store.autoFreezeBadge}
+                  lessonProgress={store.lessonPresentation ? { index: store.lessonPresentation.index, count: store.lessonPresentation.document.segments.length, preview: store.lessonPresentation.preview, transitioning: store.isLessonTransitioning } : undefined}
+                  onPrev={() => navigatePresentation('prev')}
+                  onNext={() => navigatePresentation('next')} onGoTo={(index) => { if (!useClassroomStore.getState().isLessonTransitioning) storyNavigationRef.current?.goTo(index); }}
                   onUnblackout={store.toggleBlackout} />
               </Suspense>
             </>
@@ -913,6 +939,12 @@ const ClassroomApp: React.FC = () => {
             onSelectModelPreset={(modelId, presetId, overrideParams) =>
               store.applyExternalState(modelId, presetId, overrideParams)
             }
+            onLaunchLesson={async (document, previewSegmentId) => {
+              const started = await useClassroomStore.getState().startLesson(document, previewSegmentId);
+              if (!started && useClassroomStore.getState().lessonError) throw new Error(useClassroomStore.getState().lessonError!);
+              if (started) setToolsOpen(false);
+              return started;
+            }}
             onClose={() => setCommandPaletteOpen(false)}
           />
         </Suspense>
