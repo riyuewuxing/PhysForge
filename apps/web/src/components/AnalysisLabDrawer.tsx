@@ -17,7 +17,7 @@ import {
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import { SweepTaskController, type SweepTaskState } from '../workers/sweepTask.js';
-import { createExperimentDocument, type ExperimentDocumentV1, type VaultRecord } from '@physforge/workspace-vault';
+import { createExperimentDocument, EXPERIMENT_EVIDENCE_MAX_BYTES, type ExperimentDocumentV1, type VaultRecord } from '@physforge/workspace-vault';
 import { sharedVaultStore } from '../lessons/workspaceVault.js';
 
 export interface RecordedTelemetryFrame {
@@ -120,7 +120,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   const [sweepSteps, setSweepSteps] = useState<number>(8);
   const [sweepSimSteps, setSweepSimSteps] = useState<number>(180);
   const [sweepState, setSweepState] = useState<SweepTaskState>({status:'idle'});
-  const [sweepReplayDoc,setSweepReplayDoc]=useState<ExperimentDocumentV1|null>(null);
+  const [sweepReplayDoc,setSweepReplayDoc]=useState<Pick<ExperimentDocumentV1,'title'>|null>(null);
   const sweepTask = useMemo(()=>new SweepTaskController(
     ()=>new Worker(new URL('../workers/sweep.worker.ts',import.meta.url),{type:'module'}),setSweepState),[]);
   useEffect(()=>()=>sweepTask.dispose(),[sweepTask]);
@@ -250,6 +250,25 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
       setAssetNotice('已读取原始快照 · '+document.title+location);
     }
   });
+  const backupAsset=(id:string,title:string)=>runAssetAction(async current=>{
+    const bytes=await sharedVaultStore.exportZipBytes(new Set(['experiment:'+id]));
+    if(!current())return;
+    const copy=new Uint8Array(bytes.byteLength);copy.set(bytes);
+    const url=URL.createObjectURL(new Blob([copy],{type:'application/zip'}));
+    const a=document.createElement('a');a.href=url;a.download='physforge-experiment-'+id+'.zip';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    setAssetNotice('已导出单条实验备份（含原始数据） · '+title);
+  });
+  const importSweep=(file:File)=>runAssetAction(async current=>{
+    sweepTask.reset();setSweepReplayDoc(null);
+    if(file.size>EXPERIMENT_EVIDENCE_MAX_BYTES)throw new Error('扫描证据文件超过 2 MiB。');
+    const text=await file.text();
+    if(!current())return;
+    const evidence:unknown=JSON.parse(text);
+    setSweepReplayDoc({title:file.name});
+    setAssetNotice('已读取扫描 JSON · '+file.name);
+    sweepTask.replay(evidence);
+  });
   useEffect(()=>{
     if(initialExperimentId)void openSaved(initialExperimentId);
   },[initialExperimentId]);
@@ -337,12 +356,18 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
             {assetRecords.map(record=>{
               const doc=record.payload.experiment;
               if(!doc)return null;
-              return <button key={doc.id} type="button" data-testid={'lab-asset-'+doc.id} disabled={assetBusy}
-                onClick={()=>void openSaved(doc.id)} className="w-full rounded-lg border p-3 text-left cursor-pointer space-y-1">
-                <div className="font-semibold text-sm break-words">{doc.title}</div>
-                <div className="text-xs text-slate-400">{doc.evidenceKind==='csv-fit'?'CSV 拟合':doc.modelId+' · 扫描'} · {doc.createdAt}</div>
-                <div className="text-xs font-mono text-slate-400">输入 SHA-256: {doc.inputSha256.slice(0,16)}… · 待复算</div>
-              </button>;
+              return <div key={doc.id} className="w-full rounded-lg border p-3 flex flex-wrap items-center gap-2">
+                <button type="button" data-testid={'lab-asset-'+doc.id} disabled={assetBusy}
+                  onClick={()=>void openSaved(doc.id)} className="flex-1 min-w-0 text-left cursor-pointer space-y-1">
+                  <div className="font-semibold text-sm break-words">{doc.title}</div>
+                  <div className="text-xs text-slate-400">{doc.evidenceKind==='csv-fit'?'CSV 拟合':doc.modelId+' · 扫描'} · {doc.createdAt}</div>
+                  <div className="text-xs font-mono text-slate-400">输入 SHA-256: {doc.inputSha256.slice(0,16)}… · 待复算</div>
+                </button>
+                <button type="button" data-testid={'lab-asset-backup-'+doc.id} disabled={assetBusy}
+                  onClick={()=>void backupAsset(doc.id,doc.title)} className="rounded-lg border px-3 py-1.5 text-xs cursor-pointer">
+                  单条 ZIP 备份
+                </button>
+              </div>;
             })}
           </section>}
 
@@ -673,6 +698,11 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 </button>
                 <button type="button" data-testid="btn-lab-sweep-cancel" disabled={!sweepBusy} onClick={()=>sweepTask.cancel()}
                   className="rounded-lg border px-3 py-1.5 cursor-pointer disabled:opacity-50">取消扫描</button>
+                <label className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">
+                  打开扫描证据 JSON
+                  <input type="file" accept=".json,application/json" data-testid="lab-sweep-evidence-file" className="hidden"
+                    disabled={assetBusy||sweepBusy} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void importSweep(file);}}/>
+                </label>
               </div>
               <div data-testid="lab-sweep-status" className="text-xs text-slate-400" role="status">{sweepState.status==='running'?'Worker 串行求值中':sweepState.status==='cancelled'?'已取消，未保存部分结果':sweepState.status==='success'?'扫描完成':sweepState.status==='error'?'扫描失败':'尚未运行'}</div>
               {!validSweep&&<div className="text-xs text-amber-300">请选择有效参数及整数点数 3–25、步数 30–1200。</div>}

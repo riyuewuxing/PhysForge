@@ -166,6 +166,16 @@ try{
   assert.deepEqual({...sweepReplayed,durationMs:0},{...sweep,durationMs:0});
   assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),classroomBefore);
   await page.screenshot({path:artifacts+'/vault-sweep-reopened.png'});
+  // Standalone evidence is useful without a Vault or ZIP.
+  const sweepFile=page.getByTestId('lab-sweep-evidence-file');
+  await sweepFile.setInputFiles({name:'sweep-standalone.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(sweep))});
+  await page.getByTestId('lab-sweep-replay').filter({hasText:'sweep-standalone.json'}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=lab-sweep-replay]')?.getAttribute('data-replay-status')==='success',{},{timeout:40000});
+  assert.deepEqual({...await download('btn-lab-export-sweep'),durationMs:0},{...sweep,durationMs:0});
+  await sweepFile.setInputFiles({name:'sweep-oversized-work.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...sweep,requestedSteps:99999999}))});
+  await page.getByTestId('lab-sweep-replay').filter({hasText:'sweep-oversized-work.json'}).waitFor();
+  await page.getByTestId('lab-sweep-error').filter({hasText:'Invalid or unsupported sweep evidence'}).waitFor();
+  assert.equal(await page.getByTestId('lab-sweep-result').count(),0);
   await closeLab();
   await openPalette();
   // Export genuine UI-generated ZIP, then restore in an isolated browser context.
@@ -230,12 +240,38 @@ try{
   await openFromPalette(csvId,'Turn4 CSV fixture');
   await page.getByTestId('lab-asset-notice').filter({hasText:'已重新计算保存的 CSV'}).waitFor();
   assert.deepEqual(await download('btn-lab-export-csv-fit'),imported);
+  await page.getByTestId('tab-lab-saved').click();
+  const selectivePending=page.waitForEvent('download');
+  await page.getByTestId('lab-asset-backup-'+csvId).click();
+  const selective=await selectivePending;
+  const selectiveBytes=await readFile(await selective.path());
+  await page.getByTestId('lab-asset-notice').filter({hasText:'已导出单条实验备份'}).waitFor();
+  await writeFile(artifacts+'/experiment-selective-recovery.zip',selectiveBytes);
+  await page.screenshot({path:artifacts+'/vault-selective-backup.png'});
+  await closeLab();
+  const recovery=await browser.newContext({viewport:{width:1280,height:800},acceptDownloads:true,serviceWorkers:'block'});
+  recovery.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
+  await recovery.route('**/*',route=>/^https?:/.test(route.request().url())&&!route.request().url().startsWith(origin+'/')?route.abort():route.continue());
+  page=await recovery.newPage();
+  page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(root);
+  await page.getByTestId('app-shell').waitFor({timeout:60000});
+  await openPalette();
+  await page.locator('input[type=file][accept=".zip"]').setInputFiles({name:'selective.zip',mimeType:'application/zip',buffer:selectiveBytes});
+  await page.getByTestId('vault-status').filter({hasText:'已从 ZIP 恢复 1 条'}).waitFor();
+  await page.getByTestId('command-palette-input').fill('Turn4 CSV fixture');
+  await page.getByTestId('palette-item-vault:experiment:'+csvId).click();
+  await page.getByTestId('lab-asset-notice').filter({hasText:'已重新计算保存的 CSV'}).waitFor();
+  assert.deepEqual(await download('btn-lab-export-csv-fit'),imported);
+  await page.getByTestId('tab-lab-saved').click();
+  await page.getByTestId('lab-asset-'+csvId).waitFor();
+  assert.equal(await page.getByTestId('lab-asset-'+sweepId).count(),0);
   await closeLab();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,syntheticRows:synthetic.fit.samples.length,
     imported:{source:imported.source,units:imported.selection,excluded:imported.excludedRecords,params:imported.fit.params},
     sweep:{modelId:sweep.modelId,paramUnit:sweep.paramUnit,values:sweep.requestedValues,velocities,times:sweep.points.map(p=>p.finalTime)},
-    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,immutableVaultSnapshots:true,indexedDbReload:true,zipRestore:true,sweepRecompute:true,rehashTamperRejected:true,digestMismatchRejected:true,damagedBackupRejected:true,unaffectedRecordReopened:true,errors,external},null,2));
+    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,immutableVaultSnapshots:true,indexedDbReload:true,zipRestore:true,sweepRecompute:true,rehashTamperRejected:true,digestMismatchRejected:true,damagedBackupRejected:true,unaffectedRecordReopened:true,standaloneSweepReplay:true,invalidReplayBudgetRejected:true,selectiveRecovery:true,errors,external},null,2));
   console.log('V4_EXPERIMENT_BROWSER: PASS');
 }catch(error){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(error),errors,external},null,2));throw error;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}
