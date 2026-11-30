@@ -1,17 +1,17 @@
-name: V4 compact tool reachability and X01 annotation acceptance
+name: V4 X01 label margin and shared compact scope delta
 on:
   push:
     branches: [audit/v4-frozen-5f1c6e3]
 permissions:
   contents: read
 jobs:
-  e10-camera:
+  compact-online:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c709b77e8b60a0a642f4419fc3cd97edb112f896
+          ref: 28f2da8180c5c5b06c1d81377a271d74faa0b77c
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
@@ -22,17 +22,17 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "c709b77e8b60a0a642f4419fc3cd97edb112f896"
-          test "$(git rev-parse HEAD^{tree})" = "ab93518eda0a5874e764b21bf3434c5c7f7e5a19"
+          test "$(git rev-parse HEAD)" = "28f2da8180c5c5b06c1d81377a271d74faa0b77c"
+          test "$(git rev-parse HEAD^{tree})" = "76984dfe2ce7badcf17de2c21eb9b9cb75c2387b"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only e0703667f5fa4feaccf52eecbab977a13989deb5 HEAD | wc -l)" -eq 5
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm exec vitest run simulations/exp-mechanics-error-lab/engine.test.ts simulations/em-3d-magnetic-fields/engine.test.ts simulations/em-3d-magnetic-fields/plugin.test.ts apps/web/src/stage/cameraMorphController.test.ts apps/web/src/stage/fusionProjection.test.ts
+      - run: pnpm exec vitest run simulations/exp-mechanics-error-lab/engine.test.ts simulations/exp-mechanics-error-lab/parallel-luna-reference.test.ts simulations/exp-mechanics-error-lab/parallel-luna-csv-reference.test.ts
       - run: pnpm exec playwright install --with-deps chromium
       - id: build
         run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - name: Actual E10 camera and controls in both orientations
+      - name: Actual X01 label and shared tool-dock delta
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -43,155 +43,13 @@ jobs:
           const root='http://127.0.0.1:4173/PhysForge/',out='artifacts/compact-workbench';
           fs.mkdirSync(out,{recursive:true});
           const server=spawn('pnpm',['--filter','@physforge/web','preview','--host','127.0.0.1','--port','4173','--strictPort'],{stdio:'inherit',detached:true,env:{...process.env,VITE_BASE_PATH:'/PhysForge/'}});
-          const report={sourceHead:'c709b77e8b60a0a642f4419fc3cd97edb112f896',tree:'ab93518eda0a5874e764b21bf3434c5c7f7e5a19',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
+          const report={sourceHead:'28f2da8180c5c5b06c1d81377a271d74faa0b77c',tree:'76984dfe2ce7badcf17de2c21eb9b9cb75c2387b',environment:'Chromium viewport emulation, NOT hardware acceptance',cases:[],errors:[],external:[],badResponses:[],pass:false};
           let browser;
           try {
             let ready=false;for(let i=0;i<120&&!ready;i++){if(server.exitCode!==null)throw Error('preview exited');try{ready=(await fetch(root)).ok;}catch{}if(!ready)await delay(250);}assert(ready);
             browser=await chromium.launch();report.browser=browser.version();
-            for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1024,height:768},{width:844,height:390}]){
-              const record={viewport,checks:{},frames:{}};report.cases.push(record);
-              const context=await browser.newContext({viewport,deviceScaleFactor:1,serviceWorkers:'block'});
-              try{
-                await context.route('**/*',r=>{const u=r.request().url();if(/^https?:/.test(u)&&!u.startsWith('http://127.0.0.1:4173/')){report.external.push(u);return r.abort();}return r.continue();});
-                const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)report.badResponses.push(r.status()+' '+r.url());});
-                const u=new URL(root);u.searchParams.set('model','em-3d-magnetic-fields');u.searchParams.set('preset','finite-solenoid-3d');
-                await page.goto(u.toString());await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='em-3d-magnetic-fields');
-                const stage=page.getByTestId('three-stage-container');
-                await stage.waitFor({state:'visible',timeout:20000});
-                const capture=async(name,mode)=>{
-                  await page.waitForFunction(mode=>{
-                    const el=document.querySelector('[data-testid="three-stage-container"]');
-                    if(!el?.dataset.e10SolenoidBounds)return false;
-                    const b=JSON.parse(el.dataset.e10SolenoidBounds),button=document.querySelector('[data-testid="e10-frame-'+mode+'"]');
-                    const box=el.getBoundingClientRect(),q=v=>Math.round(v*4)/4;
-                    const fullscreen=!!document.querySelector('[data-testid="fullscreen-formula"]');
-                    const ids=fullscreen?['fullscreen-formula','fullscreen-controls','e10-legend-stack']:['right-control-panel','floating-scope-dock','e10-legend-stack'];
-                    const actual=ids.flatMap(id=>{const node=document.querySelector('[data-testid="'+id+'"]');if(!node)return [];const r=node.getBoundingClientRect(),style=getComputedStyle(node);if(r.width<=0||r.height<=0||style.visibility==='hidden'||style.display==='none'||r.right<=box.left||r.left>=box.right||r.bottom<=box.top||r.top>=box.bottom)return [];return [{left:q(r.left-box.left),right:q(r.right-box.left),top:q(r.top-box.top),bottom:q(r.bottom-box.top)}];});
-                    return b.mode===mode&&el.dataset.e10AutoFit==='true'&&button?.getAttribute('aria-pressed')==='true'&&Math.abs(b.viewport.width-Math.max(320,el.clientWidth))<=2&&Math.abs(b.viewport.height-Math.max(240,el.clientHeight))<=2&&JSON.stringify(actual)===JSON.stringify(b.overlays);
-                  },mode,{timeout:12000});
-                  const frame=await stage.evaluate(el=>JSON.parse(el.dataset.e10SolenoidBounds));
-                  record.frames[name]=frame;
-                  await page.screenshot({path:out+'/'+viewport.width+'x'+viewport.height+'-'+name+'.png'});
-                  assert(frame.bodySamples>0&&frame.samples>=frame.bodySamples,'missing physical geometry');
-                  assert(frame.body.visible&&frame.body.right>frame.body.left&&frame.body.bottom>frame.body.top,'body not visible');
-                  const width=frame.body.right-frame.body.left,height=frame.body.bottom-frame.body.top;
-                  if(name!=='workbench'){
-                    assert(width>=40&&height>=25,'unreadably small presentation conductor '+name+' '+width+'x'+height);
-                    assert(frame.fitOverlaps===0,'fit overlaps overlays '+name);
-                  }
-                  return frame;
-                };
-                const compact=viewport.width<=600||viewport.height<=440;
-                const rail=page.getByTestId('rail-btn-parameters'),panel=page.getByTestId('right-control-panel');
-                await rail.waitFor({state:'visible'});
-                await page.waitForFunction(compact=>!!document.querySelector('[data-testid="right-control-panel"]')!==compact,compact);
-                assert.equal(await rail.getAttribute('aria-expanded'),String(!compact));
-                if(viewport.width===390){
-                  const topbar=page.getByTestId('topbar');
-                  const top=await topbar.evaluate(el=>{
-                    const t=el.querySelector('[data-testid="topbar-transport"]').getBoundingClientRect(),a=el.querySelector('[data-testid="topbar-actions"]').getBoundingClientRect();
-                    const ids=['btn-play-pause','btn-step','btn-reset','btn-tools-menu','btn-export-studio','btn-fullscreen-speech'];
-                    return {transport:t.toJSON(),actions:a.toJSON(),targets:ids.map(id=>{const node=el.querySelector('[data-testid="'+id+'"]'),r=node.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {id,ok:(hit===node||node.contains(hit))&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight};})};
-                  });
-                  assert(top.actions.bottom<=top.transport.top+1&&top.targets.every(t=>t.ok),'compact header overlap '+JSON.stringify(top));record.header=top;
-                  await topbar.getByTestId('btn-step').click({timeout:3000});
-                  await topbar.getByTestId('btn-reset').click({timeout:3000});
-                  record.checks.transport='PASS';
-                }
-                await capture('workbench',compact?'body':'domain');
-                if(viewport.width===390){
-                  const checkTools=async scopeId=>{
-                    const evidence=await page.evaluate(id=>{
-                      const tool=document.querySelector('[data-testid="stage-tool-dock"]'),scope=document.querySelector('[data-testid="'+id+'"]');
-                      const a=tool.getBoundingClientRect(),b=scope.getBoundingClientRect(),intersects=(r,q)=>Math.min(r.right,q.right)>Math.max(r.left,q.left)&&Math.min(r.bottom,q.bottom)>Math.max(r.top,q.top);
-                      const buttons=[...tool.querySelectorAll('button'),...scope.querySelectorAll('button'),...(scope.tagName==='BUTTON'?[scope]:[])];
-                      return {tool:a.toJSON(),scope:b.toJSON(),intersects:intersects(a,b),hits:buttons.map(n=>{const r=n.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {id:n.dataset.testid,ok:(h===n||n.contains(h))&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight};})};
-                    },scopeId);
-                    assert(!evidence.intersects&&evidence.hits.every(x=>x.ok),'scope/tool obstruction '+JSON.stringify(evidence));return evidence;
-                  };
-                  record.scopeOpen=await checkTools('floating-scope-dock');
-                  await page.getByTestId('btn-toggle-oscilloscope').click({timeout:3000});
-                  await page.getByTestId('btn-expand-oscilloscope').waitFor({state:'visible'});
-                  record.scopeClosed=await checkTools('btn-expand-oscilloscope');
-                  await page.getByTestId('btn-reset-view').click({timeout:3000});
-                  await page.screenshot({path:out+'/390-scope-collapsed.png'});
-                  await page.getByTestId('btn-expand-oscilloscope').click({timeout:3000});
-                  await page.getByTestId('floating-scope-dock').waitFor({state:'visible'});
-                  await checkTools('floating-scope-dock');
-                  record.checks.toolScopeRoundtrip='PASS';
-                }
-                if(compact)await rail.click({timeout:3000});
-                await panel.waitFor({state:'visible'});
-                const slider=page.getByTestId('param-slider-currentI');
-                await slider.waitFor({state:'visible'});
-                const original=Number(await slider.inputValue()),max=Number(await slider.getAttribute('max')),step=Number(await slider.getAttribute('step'));
-                const requested=original+step<=max+1e-9?original+step:original-step;
-                await slider.fill(String(requested));
-                assert(Math.abs(Number(await slider.inputValue())-requested)<1e-8,'E10 parameter input did not change');
-                await page.screenshot({path:out+'/'+viewport.width+'x'+viewport.height+'-inspector-edit.png'});
-                await page.getByTestId('btn-close-parameter-panel').click({timeout:3000});
-                await panel.waitFor({state:'detached'});
-                assert.equal(await rail.getAttribute('aria-expanded'),'false');
-                await page.waitForFunction(()=>{
-                  const el=document.querySelector('[data-testid="three-stage-container"]');
-                  if(!el?.dataset.e10SolenoidBounds)return false;
-                  const b=JSON.parse(el.dataset.e10SolenoidBounds);
-                  return b.overlays.length<=2&&b.fitOverlaps===0;
-                },null,{timeout:10000});
-                const cleared=await capture('workbench-inspector-closed',compact?'body':'domain');
-                if(compact){
-                  const w=cleared.body.right-cleared.body.left,h=cleared.body.bottom-cleared.body.top;
-                  assert(w>=90&&h>=45,'compact workbench remains unreadable '+w+'x'+h);
-                }
-                await rail.click({timeout:3000});await panel.waitFor({state:'visible'});
-                assert(Math.abs(Number(await slider.inputValue())-requested)<1e-8,'E10 edited parameter lost on reopening');
-                await slider.fill(String(original));
-                await page.getByTestId('btn-close-parameter-panel').click({timeout:3000});
-                await page.getByTestId('btn-tools-menu').click({timeout:3000});
-                await page.getByTestId('btn-tools-parameter-panel').click({timeout:3000});
-                await panel.waitFor({state:'visible'});
-                assert(Math.abs(Number(await slider.inputValue())-original)<1e-8,'E10 restored parameter lost');
-                await page.getByTestId('btn-close-parameter-panel').click({timeout:3000});
-                record.checks.inspectorRoundtrip='PASS';
-                await page.getByTestId('btn-fullscreen-speech').click({timeout:2500});
-                await page.getByTestId('fullscreen-formula').waitFor({state:'visible',timeout:8000});
-                const defaultMode=viewport.width===390||viewport.height===390?'body':'domain';
-                const initial=await capture('presentation-default',defaultMode);
-                record.checks.defaultMode='PASS';
-                if(viewport.height===390)assert(initial.body.right-initial.body.left>=90,'landscape close-up too small');
-                if(viewport.width===390){
-                  const fraction=(initial.body.right-initial.body.left)/initial.viewport.width;
-                  assert(fraction>=.45,'portrait body too small '+fraction);
-                  assert(initial.fitOverlaps===0,'portrait body intersects overlays '+JSON.stringify(initial));
-                  assert(initial.body.left>=0&&initial.body.right<=initial.viewport.width&&initial.body.top>=0&&initial.body.bottom<=initial.viewport.height,'body outside stage');
-                  const formula=await page.getByTestId('fullscreen-formula').evaluate(el=>({layout:el.dataset.layout,rect:el.getBoundingClientRect().toJSON(),error:!!el.querySelector('.katex-error'),rows:[...el.querySelectorAll('[data-formula-id] .overflow-x-auto,[data-readout-id]')].map(n=>({width:n.clientWidth,required:n.scrollWidth}))}));
-                  const control=await page.getByTestId('fullscreen-controls').boundingBox(),area=await page.getByTestId('presentation-stage-area').boundingBox();
-                  assert(formula.layout==='docked'&&area.y+area.height<=formula.rect.top+1&&formula.rect.bottom<=control.y+1&&!formula.error&&formula.rows.length&&formula.rows.every(r=>r.width>0&&r.required<=r.width+1),'formula/control regression');
-                  record.checks.portraitBodyAndFormula='PASS';
-                }
-                await page.getByTestId('e10-frame-domain').click({timeout:3000});
-                const domain=await capture('explicit-domain','domain');
-                await page.getByTestId('e10-frame-body').click({timeout:3000});
-                const body=await capture('explicit-body','body');
-                assert(domain.samples===body.samples&&domain.bodySamples===body.bodySamples&&domain.fitSamples===domain.samples&&body.fitSamples===body.bodySamples,'frame choice changed sampled geometry');
-                assert(body.body.right-body.body.left>domain.body.right-domain.body.left,'close-up did not enlarge conductor');
-                assert(body.fitOverlaps===0,'close-up overlaps overlays');
-                record.checks.explicitModes='PASS';
-                if(viewport.width===390){
-                  await page.getByTestId('e10-frame-domain').click({timeout:3000});
-                  await capture('explicit-domain-restored','domain');
-                  await page.setViewportSize({width:844,height:390});
-                  await capture('rotated-explicit-domain','domain');
-                  await page.setViewportSize(viewport);
-                  await capture('returned-explicit-domain','domain');
-                  record.checks.explicitChoiceSurvivesRotation='PASS';
-                }
-                await page.getByTestId('btn-exit-fullscreen-speech').click({timeout:3000});
-                record.checks.exit='PASS';
-              }catch(e){record.error=String(e).slice(0,1800);}finally{await context.close();}
-            }
             report.x01=[];
-            for(const viewport of [{width:390,height:844},{width:1024,height:768}]){
+            for(const viewport of [{width:390,height:844},{width:768,height:1024}]){
               const rec={viewport,pass:false};report.x01.push(rec);
               const context=await browser.newContext({viewport,deviceScaleFactor:1,serviceWorkers:'block'});
               try{
@@ -205,7 +63,7 @@ jobs:
                   await page.screenshot({path:out+'/'+viewport.width+'-x01-'+name+'.png'});rec[name]=result;
                   if(result.rect.width<600){
                     assert(result.labels.filter(b=>b.id.startsWith('reading-')).length===7,'missing compact readings');
-                    const bad=result.labels.filter(b=>b.left<-.5||b.top<-.5||b.right>result.rect.width+.5||b.bottom>result.rect.height+.5);
+                    const bad=result.labels.filter(b=>b.left<-.5||b.top<2||b.right>result.rect.width+.5||b.bottom>result.rect.height+.5);
                     const overlaps=[];for(let i=0;i<result.labels.length;i++)for(let j=i+1;j<result.labels.length;j++){const a=result.labels[i],b=result.labels[j];if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)overlaps.push([a.id,b.id]);}
                     const scope=result.scope,covered=scope?result.labels.filter(b=>b.bottom+result.rect.top>scope.top&&b.top+result.rect.top<scope.bottom&&b.right+result.rect.left>scope.left&&b.left+result.rect.left<scope.right):[];
                     assert(!bad.length&&!overlaps.length&&!covered.length,'X01 compact ink collision '+JSON.stringify({bad,overlaps,covered}));
@@ -221,18 +79,59 @@ jobs:
                 await selector.selectOption('synthetic-tape');await sync('synthetic-tape');
                 await page.getByTestId('btn-close-parameter-panel').click();await panel.waitFor({state:'detached'});
                 const stat=await evidence('static');assert(stat.syntheticTapeOnly&&stat.rawDots.length===7&&Math.abs(stat.aTrue-stat.aDiff)<1e-9);
+                if(viewport.width===390){
+                  // Exercise real noisy preset, then a negative acceleration case.
+                  await page.getByTestId('rail-btn-parameters').click();await panel.waitFor({state:'visible'});
+                  await page.getByTestId('preset-select').selectOption('af-over-compensated-a-intercept');await sync('over-compensated');
+                  await page.getByTestId('btn-close-parameter-panel').click();const noisy=await evidence('noisy');assert(noisy.noise>0&&noisy.rawDots.length===7);
+                  await page.getByTestId('rail-btn-parameters').click();
+                  await page.getByTestId('preset-select').selectOption('af-under-compensated-f-intercept');await sync('under-compensated');
+                  const set=async(key,value)=>{const slider=page.getByTestId('param-slider-'+key);if(!await slider.isVisible())await page.locator('details').filter({has:slider}).locator('summary').click();await slider.fill(String(value));};
+                  await set('cartMassKg',.1);await set('hangerMassKg',.01);await set('frictionForceN',.3);await set('rulerOffsetCm',20);
+                  await page.waitForFunction(()=>{const d=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null');return d?.M===.1&&d?.m===.01&&d?.f===.3&&d?.offset===20;});
+                  await page.getByTestId('btn-close-parameter-panel').click();const signed=await evidence('negative');assert(signed.aTrue<0&&Math.abs(signed.aTrue-signed.aDiff)<1e-9);
+                  await page.getByTestId('rail-btn-parameters').click();await page.getByTestId('preset-select').selectOption('af-heavy-hanger-bend');await sync('heavy-hanger-bend');
+                  await set('cartMassKg',.1);await set('hangerMassKg',.5);
+                  await page.waitForFunction(()=>{const d=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.mechanicsErrorRendered||'null');return d?.M===.1&&d?.m===.5;});
+                  await page.getByTestId('btn-close-parameter-panel').click();const heavy=await evidence('heavy');assert(Math.abs(heavy.aTrue-heavy.aDiff)<1e-9);
+                  await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-formula').waitFor({state:'visible'});
+                  await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.appMode!=='studio');
+                  await page.waitForFunction(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]');return c&&c.dataset.x01CompactLabels&&c.getBoundingClientRect().width>350;});
+                  const pstate=await evidence('presentation');assert(pstate.scenario==='heavy-hanger-bend');
+                  rec.presentation=await page.evaluate(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]'),r=c.getBoundingClientRect(),title=document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect(),boxes=JSON.parse(c.dataset.x01CompactLabels||'[]');return {title:title?.toJSON(),overlaps:title?boxes.filter(b=>b.left+r.left<title.right&&b.right+r.left>title.left&&b.top+r.top<title.bottom&&b.bottom+r.top>title.top).map(b=>b.id):[]};});
+                  assert(!rec.presentation.overlaps.length,'presentation title covers X01 ink '+JSON.stringify(rec.presentation));
+                  await page.getByTestId('btn-exit-fullscreen-speech').click();
+                }
                 rec.pass=true;
               }catch(e){rec.error=String(e).slice(0,2400);}finally{await context.close();}
             }
-            report.pass=report.x01.every(c=>c.pass)&&report.cases.every(c=>!c.error&&c.checks.inspectorRoundtrip==='PASS'&&c.checks.defaultMode==='PASS'&&c.checks.explicitModes==='PASS'&&c.checks.exit==='PASS')&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
-            console.log('E10_PORTRAIT_ACCEPTANCE',JSON.stringify(report));
-            assert(report.pass,'E10 measured failures; see artifact');
-          }finally{fs.writeFileSync(out+'/e10-result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
+            report.shared=[];
+            for(const [model,preset] of [['em-capacitor-millikan','millikan-oil-drop-balance'],['comp-rigid-rolling-slip','four-rigid-bodies-incline-race']]){
+              const rec={model,pass:false};report.shared.push(rec);
+              const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,serviceWorkers:'block'});
+              try{
+                const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
+                const u=new URL(root);u.searchParams.set('model',model);u.searchParams.set('preset',preset);await page.goto(u.toString());
+                await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
+                const check=async id=>{
+                  await page.getByTestId(id).waitFor({state:'visible'});
+                  return page.evaluate(id=>{const d=document.querySelector('[data-testid="stage-tool-dock"]'),s=document.querySelector('[data-testid="'+id+'"]'),a=d.getBoundingClientRect(),b=s.getBoundingClientRect();return {gap:a.top-b.bottom,hits:[...d.querySelectorAll('button'),...s.querySelectorAll('button'),...(s.tagName==='BUTTON'?[s]:[])].map(n=>{const r=n.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {id:n.dataset.testid,ok:h===n||n.contains(h)};})};},id);
+                };
+                rec.open=await check('floating-scope-dock');assert(rec.open.gap>=0&&rec.open.hits.every(x=>x.ok),'shared scope overlap '+JSON.stringify(rec.open));
+                await page.getByTestId('btn-toggle-oscilloscope').click();rec.closed=await check('btn-expand-oscilloscope');assert(rec.closed.gap>=0&&rec.closed.hits.every(x=>x.ok));
+                await page.getByTestId('btn-expand-oscilloscope').click();await check('floating-scope-dock');
+                await page.screenshot({path:out+'/390-'+model+'-shared.png'});rec.pass=true;
+              }catch(e){rec.error=String(e).slice(0,1200);}finally{await context.close();}
+            }
+            report.pass=report.x01.every(c=>c.pass)&&report.shared.every(c=>c.pass)&&!report.errors.length&&!report.external.length&&!report.badResponses.length;
+            console.log('X01_SHARED_DELTA',JSON.stringify(report));
+            assert(report.pass,'X01/shared measured failures; see artifact');
+          }finally{fs.writeFileSync(out+'/x01-shared-result.json',JSON.stringify(report,null,2));if(browser)await browser.close();try{process.kill(-server.pid,'SIGTERM');}catch{}}
           NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-compact-workbench
+          name: v4-x01-shared-delta
           path: artifacts/compact-workbench/
           if-no-files-found: error
           retention-days: 14
@@ -243,7 +142,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c709b77e8b60a0a642f4419fc3cd97edb112f896
+          ref: 28f2da8180c5c5b06c1d81377a271d74faa0b77c
           persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
@@ -253,8 +152,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: |
-          test "$(git rev-parse HEAD)" = "c709b77e8b60a0a642f4419fc3cd97edb112f896"
-          test "$(git rev-parse HEAD^{tree})" = "ab93518eda0a5874e764b21bf3434c5c7f7e5a19"
+          test "$(git rev-parse HEAD)" = "28f2da8180c5c5b06c1d81377a271d74faa0b77c"
+          test "$(git rev-parse HEAD^{tree})" = "76984dfe2ce7badcf17de2c21eb9b9cb75c2387b"
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - name: Export actual X01 standalone file
@@ -269,7 +168,7 @@ jobs:
           import {pathToFileURL} from 'node:url';
           import {chromium} from 'playwright';
           import assert from 'node:assert/strict';
-          const out='artifacts/x01-compact', report={sourceHead:'c709b77e8b60a0a642f4419fc3cd97edb112f896',tree:'ab93518eda0a5874e764b21bf3434c5c7f7e5a19',cases:[],errors:[],network:[],pass:false};
+          const out='artifacts/x01-compact', report={sourceHead:'28f2da8180c5c5b06c1d81377a271d74faa0b77c',tree:'76984dfe2ce7badcf17de2c21eb9b9cb75c2387b',cases:[],errors:[],network:[],pass:false};
           const browser=await chromium.launch();
           try{
             for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1440,height:900}]){
@@ -285,7 +184,7 @@ jobs:
                   rec.frames[name]=r;await page.screenshot({path:out+'/'+viewport.width+'-'+name+'.png'});
                   if(r.canvas.width<600){
                     assert(r.labels.filter(b=>b.id.startsWith('reading-')).length===7,'missing compact readings');
-                    const bad=r.labels.filter(b=>b.left<-.5||b.top<-.5||b.right>r.canvas.width+.5||b.bottom>r.canvas.height+.5);
+                    const bad=r.labels.filter(b=>b.left<-.5||b.top<2||b.right>r.canvas.width+.5||b.bottom>r.canvas.height+.5);
                     const overlaps=[];for(let i=0;i<r.labels.length;i++)for(let j=i+1;j<r.labels.length;j++){const a=r.labels[i],b=r.labels[j];if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)overlaps.push([a.id,b.id]);}
                     assert(!bad.length&&!overlaps.length,'X01 compact ink collision '+JSON.stringify({bad,overlaps}));
                   }return r;
