@@ -56,6 +56,7 @@ export const BeatAdvancedFields: React.FC<Props> = ({ segment, beat, busy, other
         <label className="flex gap-2 items-center"><input type="checkbox" aria-label="启用二维镜头" checked={draft.camera2d} disabled={disabled} onChange={e => change('camera2d', e.target.checked)}/>二维镜头</label>
         {draft.camera2d && <div className="grid grid-cols-3 gap-2">{number('centerX','中心 X')}{number('centerY','中心 Y')}{number('zoom','缩放倍率')}</div>}
         <label className="flex gap-2 items-center"><input type="checkbox" aria-label="启用三维镜头" checked={draft.camera3d} disabled={disabled || (!capabilities.hasSpatialCamera && !draft.camera3d)} onChange={e => change('camera3d', e.target.checked)}/>三维镜头 {capabilities.hasSpatialCamera ? '（弧度）' : '（本模型不支持）'}</label>
+        {draft.camera2d && draft.camera3d && <p className="opacity-70">同时设置时优先使用三维关键帧；压平时按模型剖面坐标换算。</p>}
         {draft.camera3d && <div className="grid grid-cols-2 gap-2">{number('azimuth','方位角 rad')}{number('polar','极角 rad')}{number('targetX','目标 X')}{number('targetY','目标 Y')}{number('targetZ','目标 Z')}{number('height','可见高度')}{number('morph','压平进度 0–1')}</div>}
         <label className="flex gap-2 items-center"><input aria-label="显示受力图" type="checkbox" checked={draft.fbd} disabled={disabled || (!capabilities.hasFbd && !draft.fbd)} onChange={e=>change('fbd', e.target.checked)}/>显示受力图</label>
         <label className="block">高亮公式<select aria-label="高亮公式" className={select} value={draft.formula} disabled={disabled} onChange={e=>change('formula', e.target.value)}>

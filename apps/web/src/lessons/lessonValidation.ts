@@ -1,4 +1,5 @@
 import { auditSceneHeadless } from '@physforge/ai-copilot';
+import { lessonCanAdvanceTime } from './lessonPlaybackCapabilities.js';
 import { loadSimulationById } from '@physforge/simulations/catalog';
 import { parseLessonDocument, validateLessonModels, type LessonDocumentV1, type LessonModel } from '@physforge/workspace-vault';
 import { isSimulationPluginV2, isSimulationPluginV3, selectLiveFormulas, type SceneDSL } from '@physforge/sim-sdk';
@@ -50,8 +51,7 @@ export async function validateLessonForUse(raw: unknown): Promise<LessonDocument
     for (const beat of segment.deck?.beats ?? []) {
       params = { ...params, ...beat.paramPatch };
       const result = await audit({ ...segment.scene, params });
-      const timeSemantics = typeof model.timeSemantics === 'function' ? model.timeSemantics(params) : model.timeSemantics;
-      if (beat.autoFreeze && (timeSemantics === 'static-analytic' || !Object.hasOwn(result.finalObservables, beat.autoFreeze.observableKey))) throw new Error(`无效定格量或静态实验: ${beat.autoFreeze.observableKey}`);
+      if (beat.autoFreeze && (!lessonCanAdvanceTime(model, params) || !Object.hasOwn(result.finalObservables, beat.autoFreeze.observableKey))) throw new Error(`无效定格量或静态实验: ${beat.autoFreeze.observableKey}`);
       if (beat.camera?.view3D && (!isSimulationPluginV3(model) || !model.spatial3D)) throw new Error('模型没有空间镜头契约。');
       if (beat.layerOverrides?.showFbd && (!isSimulationPluginV2(model) || !model.getForceVectors)) throw new Error('模型不支持受力图。');
       const formula = beat.layerOverrides?.highlightFormulaId;

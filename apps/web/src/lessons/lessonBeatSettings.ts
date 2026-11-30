@@ -1,6 +1,7 @@
 import { isSimulationPluginV2, isSimulationPluginV3, selectLiveFormulas, type StoryBeat, type StoryCameraKeyframe } from '@physforge/sim-sdk';
 import { loadSimulationById } from '@physforge/simulations/catalog';
 import type { LessonSegment } from '@physforge/workspace-vault';
+import { lessonCanAdvanceTime } from './lessonPlaybackCapabilities.js';
 
 export interface BeatSettings {
   camera?: StoryCameraKeyframe;
@@ -100,9 +101,9 @@ export async function getBeatCapabilities(segment: LessonSegment, beatId: string
     for (const item of model.formatFormulas?.(state, params) ?? []) formulaMap.set(item.id, item.label);
     if (isSimulationPluginV3(model)) for (const item of selectLiveFormulas(model.liveFormulas, params)) formulaMap.set(item.id, item.title ?? item.id);
     return {
-      hasSpatialCamera: isSimulationPluginV3(model) && Boolean(model.spatial3D),
+      hasSpatialCamera: isSimulationPluginV3(model) && Boolean(model.spatial3D) && Boolean(model.mountThreeScene || model.renderMode === 'hybrid' || model.renderMode === 'three3d'),
       hasFbd: isSimulationPluginV2(model) && Boolean(model.getForceVectors),
-      canFreeze: (typeof model.timeSemantics === 'function' ? model.timeSemantics(params) : model.timeSemantics) !== 'static-analytic',
+      canFreeze: lessonCanAdvanceTime(model, params),
       observations, formulas: [...formulaMap].map(([id, label]) => ({ id, label }))
     };
   } finally { model.engine.disposeState?.(state); }

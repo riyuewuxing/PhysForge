@@ -37,6 +37,15 @@ describe('advanced lesson settings', () => {
     expect(cleared.segments[0]?.deck?.beats[0]?.autoFreeze).toBeUndefined();
     expect(cleared.segments[0]?.deck?.beats[0]?.layerOverrides?.highlightFormulaId).toBeUndefined();
   });
+  it('accepts the built-in E04 spatial renderer without an external mount hook', async ()=>{
+    const doc=await createDemoLesson('electromagnetism-energy','spatial-test');
+    const segment=doc.segments[1]!, beat=segment.deck!.beats[0]!;
+    const caps=await getBeatCapabilities(segment,beat.id);
+    expect(caps.hasSpatialCamera).toBe(true);
+    const settings=parseBeatSettings({...draftBeatSettings(beat),camera3d:true,height:'4.8',morph:'0'},caps);
+    const changed=applyLessonEdit(doc,{kind:'advanced-beat',segmentId:segment.id,beatId:beat.id,settings});
+    expect((await validateLessonForUse(changed)).segments[1]?.deck?.beats[0]?.camera?.view3D?.visibleHeight).toBe(4.8);
+  });
   it('disables freeze for the static wave-optics model', async ()=>{
     const doc=await createDemoLesson('optics-ray-wave','static-test');
     const segment=doc.segments[1]!, beat=segment.deck!.beats[0]!;

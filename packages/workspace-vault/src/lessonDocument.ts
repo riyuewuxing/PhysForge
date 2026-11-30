@@ -1,4 +1,4 @@
-import { resolvePluginParams, type AnyParamFieldSpec, type ParamRecord, type SceneDSL, type SimulationPluginV2, type StoryBeat, type StoryCameraKeyframe, type StoryDeck } from '@physforge/sim-sdk';
+import { isSimulationPluginV3, resolvePluginParams, type AnyParamFieldSpec, type ParamRecord, type SceneDSL, type SimulationPluginV2, type StoryBeat, type StoryCameraKeyframe, type StoryDeck } from '@physforge/sim-sdk';
 
 /** V3.2: stable, self-contained scene snapshots; StoryRunner remains the only beat runner. */
 export interface LessonSegment {
@@ -218,7 +218,10 @@ export async function validateLessonModels(raw: unknown, resolveModel: LessonMod
       if (b.paramPatch) verifyParams(b.paramPatch, plugin.paramSchema, `${p}.paramPatch`, false);
       verifyLayers(b.layerOverrides?.visibleLayerIds, plugin, `${p}.layerOverrides.visibleLayerIds`);
       verifyFrame(b.layerOverrides?.referenceFrameId, plugin, `${p}.layerOverrides.referenceFrameId`);
-      if (b.camera?.view3D && !plugin.mountThreeScene) invalid(`${p}.camera.view3D`, 'model has no 3D renderer');
+      if (b.camera?.view3D && (!isSimulationPluginV3(plugin) || !plugin.spatial3D ||
+          (!plugin.mountThreeScene && plugin.renderMode !== 'hybrid' && plugin.renderMode !== 'three3d'))) {
+        invalid(`${p}.camera.view3D`, 'model has no spatial camera renderer');
+      }
     }
   }
   return document;

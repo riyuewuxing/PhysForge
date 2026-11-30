@@ -115,8 +115,70 @@ try{
   assert.equal(copy.payload.lesson.revision,1);
   assert.equal(copy.payload.lesson.segments[0].deck.beats[0].speakerNotes,'');
   assert.equal(copy.title,title);
+  // A second clean storage partition imports the exact same student file, not a
+  // preseeded database. A bad bundle must not contaminate that copy.
+  const fresh=await browser.newContext({viewport:{width:1280,height:800},acceptDownloads:true});
+  page=await fresh.newPage();
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
+  await page.goto(root); await page.getByTestId('app-shell').waitFor({timeout:60000});
+  await open();
+  await page.getByTestId('lesson-import-json').setInputFiles({name:'same-student.json',mimeType:'application/json',buffer:Buffer.from(student)});
+  await waitRevision(1);
+  assert.equal(await page.getByLabel('教师私密提词').inputValue(),'');
+  const freshDoc=await page.evaluate(()=>new Promise((resolve,reject)=>{const req=indexedDB.open('physforge-workspace-vault-v2',1);req.onerror=()=>reject(req.error);req.onsuccess=()=>{const db=req.result;const read=db.transaction('records','readonly').objectStore('records').getAll();read.onerror=()=>{db.close();reject(read.error)};read.onsuccess=()=>{db.close();resolve(read.result.filter(r=>r.kind==='lesson'))};};}));
+  assert.equal(freshDoc.length,1);
+  assert.deepEqual(freshDoc[0].payload.lesson.segments,copy.payload.lesson.segments);
+  const bad=structuredClone(pub);bad.lesson.segments[0].scene.modelId='invented-model';
+  await page.getByTestId('lesson-import-json').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bad))});
+  await page.getByTestId('vault-error').waitFor();
+  assert.equal(await page.getByTestId('lesson-title').inputValue(),title);
+  // The three-model induction lesson exercises the existing built-in spatial renderer.
+  await page.getByText('三套示范课（创建独立可编辑副本）',{exact:true}).click();
+  await page.getByTestId('demo-lesson-electromagnetism-energy').click();
+  await page.waitForFunction(()=>document.querySelectorAll('[data-testid=lesson-segment]').length===3&&!document.querySelector('[data-testid=btn-lesson-append]')?.disabled);
+  await page.getByTestId('lesson-select-1').click();
+  await page.getByTestId('beat-advanced').locator('summary').click();
+  await page.getByLabel('启用三维镜头').check();
+  await page.getByLabel('可见高度').fill('4.8');
+  await page.getByLabel('压平进度 0–1').fill('0');
+  await page.getByLabel('镜头过渡 ms').fill('0');
+  await page.getByTestId('btn-beat-advanced-save').click();
+  await waitRevision(2);
+  await page.getByTestId('btn-lesson-present').click();
+  const step=async (model,progress)=>{
+    await page.getByTestId('btn-story-next').click();
+    await page.waitForFunction(([m,p])=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')===m&&document.querySelector('[data-testid=story-progress]')?.textContent===p,[model,progress],{timeout:30000});
+  };
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='em-wireframe-rotation'&&document.querySelector('[data-testid=story-progress]')?.textContent==='1/2');
+  await step('em-wireframe-rotation','2/2');
+  await step('em-induction-double-rod','1/2');
+  await page.getByTestId('three-stage-container').waitFor({timeout:30000});
+  await page.waitForFunction(()=>Number(document.querySelector('[data-testid=three-stage-container]')?.getAttribute('data-morph-t')??'NaN')===0,null,{timeout:30000});
+  await page.screenshot({path:artifacts+'/induction-spatial.png'});
+  await step('em-induction-double-rod','2/2');
+  await step('em-eddy-vortex-field','1/2');
+  await page.screenshot({path:artifacts+'/induction-third-model.png'});
+  await page.getByTestId('btn-story-prev').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='em-induction-double-rod');
+  await page.getByTestId('btn-exit-fullscreen-speech').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-app-mode')==='studio');
+  await open();
+  await page.getByText('三套示范课（创建独立可编辑副本）',{exact:true}).click();
+  await page.getByTestId('demo-lesson-optics-ray-wave').click();
+  await waitRevision(1);
+  await page.getByTestId('lesson-select-1').click();
+  await page.getByTestId('beat-advanced').locator('summary').click();
+  await page.getByText('自动定格 （静态实验不可用）',{exact:false}).waitFor();
+  assert(await page.getByLabel('启用自动定格').isDisabled());
+  await page.getByTestId('btn-lesson-present').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.getAttribute('data-model-id')==='builder-optics-ray'&&document.querySelector('[data-testid=story-progress]')?.textContent==='1/2');
+  await step('builder-optics-ray','2/2'); await step('optics-wave-interference','1/2'); await step('optics-wave-interference','2/2');
+  await page.screenshot({path:artifacts+'/optics-demo.png'});
+  await page.getByTestId('btn-exit-fullscreen-speech').click();
+  await fresh.close();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,errors,external},null,2));
+  await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,zoom,freeze:badge,studentRedaction:true,teacherPreserved:true,offlineCrossModel:true,independentImport:true,secondFreshImport:true,badBundleRejected:true,threeModelInduction:true,spatialCamera:true,opticsDemo:true,staticFreezeDisabled:true,errors,external},null,2));
   console.log('V4_LESSON_ADVANCED_OFFLINE: PASS',gzipKB);
 }catch(e){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(e),gzipKB,errors,external},null,2));throw e;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

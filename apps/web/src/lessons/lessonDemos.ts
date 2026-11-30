@@ -23,15 +23,19 @@ const specs: readonly DemoSpec[] = [
         { presetId: 'inner-loop-critical', title: '临界完整圆周', caption: '最高点恰好零反力，不等于必然脱离。', notes: '用机械能守恒与最高点向心力条件推导最低点临界速度。' }
       ]}
     ]},
-  { id: 'electromagnetism-energy', title: '示范课 · 电磁相互作用与能量',
-    objectives: ['区分磁场力改变方向与电场做功', '比较感应电流、机械能和电路能量转移'], segments: [
-      { modelId: 'builder-composite-em-field', label: '带电粒子的运动', beats: [
-        { presetId: 'misconception-lorentz-work', title: '纯磁场', caption: '磁力垂直于瞬时速度，不做功。', notes: '要求学生同时观察轨迹方向和动能，区分速度与速率。' },
-        { presetId: 'crossed-eb-cycloid', title: '正交复合场', caption: '电场可改变动能；磁场改变运动方向。', notes: '观察漂移与回旋的合成，明确这是非相对论模型。' }
+  { id: 'electromagnetism-energy', title: '示范课 · 电磁感应与能量',
+    objectives: ['从磁通变化解释感应电动势', '比较感应电流、机械能和电路能量转移', '辨析感生电场与电磁阻尼'], segments: [
+      { modelId: 'em-wireframe-rotation', label: '磁通变化与感应', beats: [
+        { presetId: 'wireframe-offgrid-flux', title: '线框进出磁场', caption: '有向磁通变化率决定感应电动势。', notes: '先选定回路正方向，比较部分进入和完全进入的磁通及电动势。' },
+        { presetId: 'triangle-loop-linear-emf', title: '改变线框形状', caption: '切割有效宽度随位置变化，电动势也会改变。', notes: '比较同一位置的有效宽度；实际速度由动力学决定，不把宽度与实际电动势简单等同。' }
       ]},
       { modelId: 'em-induction-double-rod', label: '感应与电路能量', beats: [
         { presetId: 'double-rod-momentum-conservation', title: '双杆感应', caption: '等宽光滑导轨上，双杆相互作用并产生焦耳热。', notes: '选定双杆系统，讨论动量守恒和机械能减少的条件。' },
         { presetId: 'single-rod-capacitor', title: '电容储能', caption: '感应电流把机械能转移至电路，电容器储存电能。', notes: '对照电阻负载，解释电场能和焦耳热的区别。' }
+      ]},
+      { modelId: 'em-eddy-vortex-field', label: '感生电场与阻尼', beats: [
+        { presetId: 'betatron-vortex-acceleration', title: '感生涡旋电场', caption: '变化的磁场产生环向感生电场。', notes: '讨论环向电场的环量与磁通变化率，并区分感生电场做功和磁力不做功。' },
+        { presetId: 'eddy-solid-vs-slotted-pendulum', title: '电磁阻尼对照', caption: '等效阻尼越强，机械能耗散越快。', notes: '比较同初态整块铜板与开槽铜板的模拟；此处采用等效阻尼模型，不是直接求解全部涡流分布。' }
       ]}
     ]},
   { id: 'optics-ray-wave', title: '示范课 · 从光线到波动光学',
