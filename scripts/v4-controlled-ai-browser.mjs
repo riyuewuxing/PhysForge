@@ -398,6 +398,8 @@ try{
   assert.equal(await labSlider.getAttribute('min'),'0.000001');
   assert.equal(await page.getByTestId('param-slider-r1').inputValue(),'1000');
   assert((await page.getByTestId('param-value-capacitance').innerText()).includes('0.000010'));
+  assert.equal(await page.getByTestId('b2-capCurrent').innerText(),'4.500 mA');
+  assert.equal(await page.getByTestId('b2-capCharge').innerText(),'0.000 µC');
   await page.screenshot({path:out+'/l3-rc-applied.png'});
   assert.equal(calls.length,3);assert.equal(legacyCalls,1);assert.equal(diagnosticCalls,2);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);

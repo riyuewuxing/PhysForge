@@ -634,7 +634,7 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
         id: 'cap-charge',
         label: '电容电量与储能方程（一阶 RC 等效）',
         latex: 'Q = C \\cdot U_C, \\quad E_C = \\frac{1}{2} C U_C^2',
-        substitutedLatex: `U_C = ${state.capVoltage.toFixed(2)}\\text{ V},\\; Q = ${(params.capacitance<.01?state.capCharge.toExponential(3):state.capCharge.toFixed(3))}\\text{ C},\\; I_C = ${(params.capacitance<.01||params.r1>20||params.internalR>5?state.capCurrent.toExponential(3):state.capCurrent.toFixed(3))}\\text{ A}`
+        substitutedLatex: (params.capacitance<.01||params.r1>20||params.internalR>5)?`\\begin{aligned}U_C&=${state.capVoltage.toFixed(2)}\\,\\mathrm V\\\\Q&=${(state.capCharge*1e6).toPrecision(4)}\\,\\mu\\mathrm C\\\\I_C&=${(state.capCurrent*1e3).toPrecision(4)}\\,\\mathrm{mA}\\end{aligned}`:`U_C = ${state.capVoltage.toFixed(2)}\\text{ V},\\; Q = ${state.capCharge.toFixed(3)}\\text{ C},\\; I_C = ${state.capCurrent.toFixed(3)}\\text{ A}`
       }
     ];
   },
