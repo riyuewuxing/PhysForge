@@ -4841,25 +4841,40 @@ async function auditV4VisualClosure(browser,origin,phase){
       else if(await page.getByTestId('floating-scope-dock').count()||await page.getByTestId('btn-expand-oscilloscope').count())throw Error('X01 online fake scope');
       return state;
     };
+    const selectScenario=async value=>{
+      if(!offline&&!await selector.isVisible())await page.locator('details').filter({has:selector}).locator('summary').click({timeout:5000});
+      await selector.selectOption(value,{timeout:5000});
+    };
+    const scope=page.getByTestId(offline?'sf-uplot':'uplot-container');
+    const waitDynamic=async()=>{
+      await page.waitForFunction(({canvasId,scopeId})=>{
+        const s=JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.mechanicsErrorRendered||'null');
+        const plot=document.querySelector('[data-testid="'+scopeId+'"]');
+        return s?.scenario==='under-compensated'&&s.t>.15&&Number(plot?.dataset.sampleCount)>2;
+      },{canvasId:offline?'sf-canvas':'simulation-canvas',scopeId:offline?'sf-uplot':'uplot-container'},{timeout:10000});
+      await scope.waitFor({state:'visible'});
+    };
     await sync('under-compensated');
-    await selector.selectOption('synthetic-tape');
+    await play.click();await waitDynamic();
+    await selectScenario('synthetic-tape');
     const initial=await staticCheck();
     await shot(page,'X01_'+(offline?'offline':'online')+'_static');
     if(!offline){
-      await page.getByTestId('btn-undo').click();await sync('under-compensated');
+      const history=async action=>{
+        await page.getByTestId('btn-tools-menu').click();
+        await page.getByTestId(action).click({timeout:5000});
+        await page.getByTestId('btn-tools-menu').click();
+      };
+      await history('btn-undo');await sync('under-compensated');
       await page.getByTestId('floating-scope-dock').waitFor({state:'visible'});
-      await page.getByTestId('btn-redo').click();await staticCheck();
+      await history('btn-redo');await staticCheck();
     }
-    await selector.selectOption('under-compensated');
+    await selectScenario('under-compensated');
     const restored=await sync('under-compensated');
     if(await play.isDisabled()||await step.isDisabled())throw Error('X01 dynamic controls not restored');
-    const scope=page.getByTestId(offline?'sf-uplot':'uplot-container');
-    await scope.waitFor({state:'attached'});
-    await play.click();
-    await page.waitForFunction(id=>Number(document.querySelector('[data-testid="'+id+'"]')?.dataset.lastSampleT)>.15,offline?'sf-uplot':'uplot-container',{timeout:10000});
-    await play.click();
+    await play.click();await waitDynamic();await play.click();
     await shot(page,'X01_'+(offline?'offline':'online')+'_restored');
-    return {initial,restored,lastSampleT:await scope.getAttribute('data-last-sample-t')};
+    return {initial,restored,running:await sync('under-compensated'),sampleCount:Number(await scope.getAttribute('data-sample-count'))};
   };
   const magnetic=async page=>{
     await openModel(page,'em-3d-magnetic-fields');
