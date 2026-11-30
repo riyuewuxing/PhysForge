@@ -19,6 +19,9 @@ describe('immutable experiment Vault snapshots',()=>{
     expect(saved.persistence).toBe('memory');
     expect(saved.record.id).toBe('experiment:test-id');
     expect(await store.readExperiment(doc.id)).toEqual(doc);
+    expect(await store.openExperiment(doc.id)).toEqual({document:doc,evidence,persistence:'memory'});
+    expect(await store.openExperiment('missing')).toBeNull();
+    await expect(store.exportZipBytes(new Set(['missing']))).rejects.toThrow('missing');
     const archive=await store.exportZipBytes();
     expect(JSON.parse(strFromU8(unzipSync(archive)['manifest.json']!)).schemaVersion).toBe('2.2');
     const restored=new WorkspaceVaultStore();

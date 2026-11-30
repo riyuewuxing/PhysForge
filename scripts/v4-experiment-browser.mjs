@@ -208,6 +208,24 @@ try{
   assert.equal(await page.getByTestId('lab-sweep-result').count(),0);
   await page.screenshot({path:artifacts+'/vault-sweep-tampered-rejected.png'});
   await closeLab();
+  // Corrupt the envelope digest itself, then exercise the UI backup error.
+  await page.evaluate(async id=>{
+    const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('physforge-workspace-vault-v2',1);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    const record=await new Promise((resolve,reject)=>{const tx=db.transaction('records','readonly');const req=tx.objectStore('records').get('experiment:'+id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+    record.payload.experiment.evidenceSha256='0'.repeat(64);
+    await new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);tx.objectStore('records').put(record);});
+    db.close();
+  },sweepId);
+  await openFromPalette(sweepId,'Turn4 Sweep fixture');
+  await page.getByTestId('lab-asset-error').filter({hasText:'SHA-256 mismatch'}).waitFor();
+  assert.equal(await page.getByTestId('lab-sweep-result').count(),0);
+  await closeLab();
+  await openPalette();
+  await page.getByTestId('btn-vault-export-zip').click();
+  await page.getByTestId('vault-error').filter({hasText:'SHA-256 mismatch'}).waitFor();
+  await page.screenshot({path:artifacts+'/vault-backup-rejected.png'});
+  await page.getByTestId('command-palette-modal').click({position:{x:4,y:4}});
+  await page.getByTestId('command-palette-modal').waitFor({state:'hidden'});
   // Another record is intact after rejection; independent CSV still replays.
   await openFromPalette(csvId,'Turn4 CSV fixture');
   await page.getByTestId('lab-asset-notice').filter({hasText:'已重新计算保存的 CSV'}).waitFor();
@@ -217,7 +235,7 @@ try{
   await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,syntheticRows:synthetic.fit.samples.length,
     imported:{source:imported.source,units:imported.selection,excluded:imported.excludedRecords,params:imported.fit.params},
     sweep:{modelId:sweep.modelId,paramUnit:sweep.paramUnit,values:sweep.requestedValues,velocities,times:sweep.points.map(p=>p.finalTime)},
-    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,immutableVaultSnapshots:true,indexedDbReload:true,zipRestore:true,sweepRecompute:true,rehashTamperRejected:true,unaffectedRecordReopened:true,errors,external},null,2));
+    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,immutableVaultSnapshots:true,indexedDbReload:true,zipRestore:true,sweepRecompute:true,rehashTamperRejected:true,digestMismatchRejected:true,damagedBackupRejected:true,unaffectedRecordReopened:true,errors,external},null,2));
   console.log('V4_EXPERIMENT_BROWSER: PASS');
 }catch(error){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(error),errors,external},null,2));throw error;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

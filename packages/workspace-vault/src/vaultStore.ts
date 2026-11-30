@@ -66,13 +66,18 @@ function openVaultDb(): Promise<IDBDatabase | null> {
         db.createObjectStore(STORE_NAME, { keyPath: 'id' });
       }
     };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error ?? new Error('Failed to open IndexedDB vault.'));
+    let settled=false;
+    req.onsuccess = () => {
+      if(settled){req.result.close();return;}
+      settled=true;resolve(req.result);
+    };
+    req.onerror = () => {settled=true;reject(req.error ?? new Error('Failed to open IndexedDB vault.'));};
+    req.onblocked = () => {settled=true;reject(new Error('IndexedDB Vault is blocked by another connection.'));};
   });
 }
 
 const MAX_RECORDS = 1000;
-const MAX_ZIP_BYTES = 32 * 1024 * 1024;
+export const VAULT_ZIP_MAX_BYTES = 32 * 1024 * 1024;
 const MAX_ENTRY_BYTES = 8 * 1024 * 1024;
 const MAX_EXPANDED_BYTES = 64 * 1024 * 1024;
 
@@ -181,26 +186,24 @@ export class WorkspaceVaultStore {
       );
     }
 
-    const records = await new Promise<VaultRecord[]>((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.getAll();
-      req.onsuccess = () => {
-        const list = (req.result as unknown[])
-          .map(normalizeRecord)
-          .filter((item): item is VaultRecord => item !== null);
-        this.rejectedRecords = (req.result as unknown[]).length - list.length;
-        resolve(list);
-      };
-      req.onerror = () => reject(req.error ?? new Error('Failed to read IndexedDB vault.'));
-    });
-
-    this.memoryCache.clear();
-    for (const r of records) {
-      this.memoryCache.set(r.id, r);
-    }
-    db.close();
-    return records.map(r => structuredClone(r)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    try {
+      const records=await new Promise<VaultRecord[]>((resolve,reject)=>{
+        const tx=db.transaction(STORE_NAME,'readonly');
+        const req=tx.objectStore(STORE_NAME).getAll();
+        tx.oncomplete=()=>{
+          try{
+            const list=(req.result as unknown[]).map(normalizeRecord).filter((item):item is VaultRecord=>item!==null);
+            this.rejectedRecords=(req.result as unknown[]).length-list.length;
+            resolve(list);
+          }catch(error){reject(error);}
+        };
+        tx.onabort=()=>reject(tx.error??new Error('Vault read aborted.'));
+        tx.onerror=()=>reject(tx.error??new Error('Failed to read IndexedDB vault.'));
+      });
+      this.memoryCache.clear();
+      for(const record of records)this.memoryCache.set(record.id,record);
+      return records.map(r=>structuredClone(r)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+    }finally{db.close();}
   }
 
   /** Write only after validation; resolve on transaction completion, not on request success. */
@@ -286,10 +289,33 @@ export class WorkspaceVaultStore {
     return {record:structuredClone(record),persistence};
   }
 
+  /** Read only the requested snapshot. Integrity is checked once, before use.
+   * A fallback cache read is explicitly identified as memory, not disk. */
+  async openExperiment(id:string):Promise<{document:ExperimentDocumentV1;evidence:unknown;persistence:VaultPersistence}|null>{
+    const key='experiment:'+id;
+    const db=await openVaultDb().catch(()=>null);
+    let raw:unknown;
+    if(db){
+      try{
+        raw=await new Promise<unknown>((resolve,reject)=>{
+          const tx=db.transaction(STORE_NAME,'readonly');
+          const req=tx.objectStore(STORE_NAME).get(key);
+          tx.oncomplete=()=>resolve(req.result);
+          tx.onabort=()=>reject(tx.error??new Error('Experiment read aborted.'));
+          tx.onerror=()=>reject(tx.error??new Error('Experiment read failed.'));
+        });
+      }finally{db.close();}
+    }else raw=this.memoryCache.get(key);
+    if(raw===undefined)return null;
+    const record=strictRecord(raw);
+    if(record.kind!=='experiment'||!record.payload.experiment)throw new Error('Invalid experiment record.');
+    const document=record.payload.experiment;
+    const evidence=await readExperimentEvidence(document);
+    return {document,evidence,persistence:db?'indexeddb':'memory'};
+  }
+
   async readExperiment(id:string):Promise<ExperimentDocumentV1|null>{
-    const record=(await this.listAll()).find(item=>item.id==='experiment:'+id&&item.kind==='experiment');
-    if(!record)return null;
-    return (await this.validateRecord(record)).payload.experiment??null;
+    return (await this.openExperiment(id))?.document??null;
   }
 
   private async validateImport(rawRecords: readonly unknown[]): Promise<VaultRecord[]> {
@@ -362,7 +388,9 @@ export class WorkspaceVaultStore {
    */
   async exportZipBytes(filterIds?: ReadonlySet<string>): Promise<Uint8Array> {
     const all = await this.listAll();
+    if(!filterIds&&this.rejectedRecords)throw new Error('Complete backup blocked: isolated malformed Vault records remain.');
     const selected = filterIds ? all.filter((r) => filterIds.has(r.id)) : all;
+    if(filterIds&&selected.length!==filterIds.size)throw new Error('Selected Vault records are missing or malformed.');
 
     if (selected.length > MAX_RECORDS) throw new Error('Vault record count exceeds limit.');
     const files: Record<string, Uint8Array> = {
@@ -388,7 +416,7 @@ export class WorkspaceVaultStore {
       files[`records/${String(index).padStart(6, '0')}.json`] = bytes;
     }
     const zip = zipSync(files, { level: 6 });
-    if (zip.byteLength > MAX_ZIP_BYTES) throw new Error('Vault ZIP exceeds compressed size limit.');
+    if (zip.byteLength > VAULT_ZIP_MAX_BYTES) throw new Error('Vault ZIP exceeds compressed size limit.');
     return zip;
   }
 
@@ -396,7 +424,7 @@ export class WorkspaceVaultStore {
    * 解析 fflate ZIP 压缩包并合并恢复进入 Vault
    */
   async importZipBytes(zipBytes: Uint8Array): Promise<VaultRecord[]> {
-    if (zipBytes.byteLength > MAX_ZIP_BYTES) throw new Error('Vault ZIP exceeds compressed size limit.');
+    if (zipBytes.byteLength > VAULT_ZIP_MAX_BYTES) throw new Error('Vault ZIP exceeds compressed size limit.');
     const names = new Set<string>();
     let expanded = 0;
     const extracted = unzipSync(zipBytes, { filter: file => {
@@ -426,6 +454,7 @@ export class WorkspaceVaultStore {
    */
   async syncToDirectoryHandle(dirHandle: DirectoryHandleLike): Promise<number> {
     const all = await this.listAll();
+    if(this.rejectedRecords)throw new Error('Complete backup blocked: isolated malformed Vault records remain.');
     for (const record of all) if(record.kind==='experiment') await readExperimentEvidence(record.payload.experiment);
     const fileHandle = await dirHandle.getFileHandle('physforge-vault-snapshot.json', {
       create: true

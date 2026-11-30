@@ -9,7 +9,7 @@ import { simulationCatalog } from '@physforge/simulations/catalog';
 import type { StoryCameraCapture } from '../presentation/storyCamera.js';
 import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
 import {
-  encodeLessonExchange, decodeLessonExchange, copyImportedLesson, LESSON_EXCHANGE_MAX_BYTES,
+  encodeLessonExchange, decodeLessonExchange, copyImportedLesson, LESSON_EXCHANGE_MAX_BYTES, VAULT_ZIP_MAX_BYTES,
   type LessonVisibility,
   searchGlobalEntries,
   type BuiltinPresetAsset,
@@ -257,7 +257,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       setStatusMsg(exchange.visibility === 'teacher' ? '已导入独立教师课件副本（含私密讲稿）' : '已导入独立学生课件副本');
     });
   };
-  const handleExportZip = async () => {
+  const handleExportZip = () => runLessonAction(async () => {
     const bytes = await sharedVaultStore.exportZipBytes();
     const copy = new Uint8Array(bytes.byteLength);
     copy.set(bytes);
@@ -267,15 +267,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     a.href = url;
     a.download = 'physforge-vault-backup.zip';
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
     setStatusMsg(`已打包导出 ${(bytes.byteLength / 1024).toFixed(1)} KB ZIP 资产包`);
-  };
+  });
 
   const handleImportZip = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = '';
     await runLessonAction(async () => {
+      if(file.size>VAULT_ZIP_MAX_BYTES)throw new Error('ZIP 超过压缩文件大小限制。');
       const buf = new Uint8Array(await file.arrayBuffer());
       const imported = await sharedVaultStore.importZipBytes(buf);
       await refreshVault();
@@ -283,7 +284,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     });
   };
 
-  const handleSyncDirectory = async () => {
+  const handleSyncDirectory = () => runLessonAction(async () => {
     const picker = (window as unknown as { showDirectoryPicker?: () => Promise<DirectoryHandleLike> })
       .showDirectoryPicker;
     if (!picker) {
@@ -293,7 +294,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     const dir = await picker();
     const count = await sharedVaultStore.syncToDirectoryHandle(dir);
     setStatusMsg(`已同步 ${count} 条记录至本地文件夹 "${dir.name}"`);
-  };
+  });
 
   return (
     <div
@@ -348,7 +349,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="button"
             data-testid="btn-vault-export-zip"
             disabled={lessonBusy || editorDirty}
-            title="教师完整备份（含课件私密提词）"
+            title="教师完整备份（含课件私密提词与实验原始数据，不应直接公开分享）"
             onClick={handleExportZip}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer"
             style={{ borderColor: 'var(--pf-border)' }}

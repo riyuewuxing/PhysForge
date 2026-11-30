@@ -17,7 +17,7 @@ import {
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import { SweepTaskController, type SweepTaskState } from '../workers/sweepTask.js';
-import { createExperimentDocument, readExperimentEvidence, type ExperimentDocumentV1, type VaultRecord } from '@physforge/workspace-vault';
+import { createExperimentDocument, type ExperimentDocumentV1, type VaultRecord } from '@physforge/workspace-vault';
 import { sharedVaultStore } from '../lessons/workspaceVault.js';
 
 export interface RecordedTelemetryFrame {
@@ -205,14 +205,17 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
     assetLock.current=true;
     const sequence=++assetSequence.current;
     const current=()=>sequence===assetSequence.current;
-    setAssetBusy(true);setAssetError(null);setAssetNotice(null);
+    setAssetBusy(true);setAssetError(null);setAssetNotice(null);setLastSavedId(null);
     try{await action(current);}
     catch(error){if(current())setAssetError(error instanceof Error?error.message:String(error));}
     finally{if(current()){assetLock.current=false;setAssetBusy(false);}}
   };
   const refreshAssets=()=>runAssetAction(async current=>{
     const records=await sharedVaultStore.listAll();
-    if(current())setAssetRecords(records.filter(record=>record.kind==='experiment'));
+    if(current()){
+      setAssetRecords(records.filter(record=>record.kind==='experiment'));
+      if(sharedVaultStore.rejectedRecordCount)setAssetError('已隔离 '+sharedVaultStore.rejectedRecordCount+' 条结构损坏的资产，原记录未修改。');
+    }
   });
   const saveAsset=(evidence:unknown,defaultTitle:string)=>runAssetAction(async current=>{
     const title=(assetTitle.trim()||defaultTitle).slice(0,160);
@@ -226,10 +229,11 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
     }
   });
   const openSaved=(id:string)=>runAssetAction(async current=>{
-    const document=await sharedVaultStore.readExperiment(id);
-    if(!document)throw new Error('找不到实验资产。');
-    const evidence=await readExperimentEvidence(document);
+    const opened=await sharedVaultStore.openExperiment(id);
+    if(!opened)throw new Error('找不到实验资产。');
     if(!current())return;
+    const {document,evidence,persistence}=opened;
+    const location=persistence==='memory'?'（会话内存读取，不能确认磁盘持久化）':'';
     if(document.evidenceKind==='csv-fit'){
       const record=replayCsvExperiment(evidence);
       csvReadSequence.current++;
@@ -238,12 +242,12 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
       setCsvInput({text:record.rawCsv,source:record.source});
       setCsvXCol(record.selection.x.header);setCsvYCol(record.selection.y.header);setFitKind(record.fit.kind);
       setTab('csv');
-      setAssetNotice('已重新计算保存的 CSV 证据 · '+document.title+'（不证明测量来源真实性）');
+      setAssetNotice('已重新计算保存的 CSV 证据 · '+document.title+'（不证明测量来源真实性）'+location);
     }else{
       setSweepReplayDoc(document);
       setTab('sweep');
       sweepTask.replay(evidence);
-      setAssetNotice('已读取快照，等待 Worker 复算 · '+document.title);
+      setAssetNotice('已读取原始快照 · '+document.title+location);
     }
   });
   useEffect(()=>{
@@ -318,7 +322,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
             {assetError&&<div data-testid="lab-asset-error" role="alert" className="text-rose-400 break-words">{assetError}</div>}
             {(tab==='csv'||tab==='sweep')&&<label className="flex flex-wrap items-center gap-2">
               <span>新快照标题（可选）</span>
-              <input data-testid="lab-asset-title" value={assetTitle} maxLength={160} onChange={e=>setAssetTitle(e.target.value)}
+              <input data-testid="lab-asset-title" value={assetTitle} disabled={assetBusy} maxLength={160} onChange={e=>setAssetTitle(e.target.value)}
                 className="rounded border bg-transparent px-2 py-1 flex-1 min-w-32" placeholder="留空使用默认标题"/>
             </label>}
           </div>
