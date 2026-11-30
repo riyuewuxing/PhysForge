@@ -698,10 +698,10 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     {fftSpectrum.peaks.map((pk,idx)=><span key={pk.binIndex} className="px-2.5 py-1 rounded-lg border border-sky-400/50">
                       峰值 #{idx+1}: {pk.frequency.toPrecision(6)} Hz（频点幅值 {pk.magnitude.toPrecision(6)} {fftEvidence.input.unit??'单位未知'}）
                     </span>)}
-                    {!fftSpectrum.peaks.length&&<span>无可分辨的非直流峰。</span>}
+                    {!fftSpectrum.peaks.length&&<span>未检测到非直流局部峰值。</span>}
                   </div>
                   <PhaseXYPlotter points={fftSpectrum.frequencies.map((f,i)=>({x:f,y:fftSpectrum.magnitudes[i]!}))}
-                    xLabel="频率 (Hz)" yLabel={'单边幅值 ('+(fftEvidence.input.unit??'未知')+')'} zeroBaseline
+                    xLabel="频率 (Hz)" yLabel={'单边幅值 ('+(fftEvidence.input.unit??'未知')+')'} zeroBaseline nonnegativeSpectrum
                     title="完整频谱 · DC 至 Nyquist" testId="lab-fft-plot" darkTheme={theme==='chalkboard'} width={760} height={260}/>
                   <p className="text-xs text-slate-400">单边幅值，非 RMS/PSD；零填充仅缩小频点间隔，不增加真实分辨能力。峰值插值不是独立测量。复算仅处理保存序列，不重演原仿真。</p>
                   <div className="flex flex-wrap gap-2 text-xs">

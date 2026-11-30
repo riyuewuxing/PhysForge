@@ -80,6 +80,23 @@ try{
   assert((await page.getByTestId('lab-residual-selected').innerText()).includes('记录 4'));
   await page.getByTestId('lab-residual-panel').scrollIntoViewIfNeeded();
   await page.screenshot({path:artifacts+'/residual-linked-row.png'});
+  await page.setViewportSize({width:768,height:1024});
+  const residualCanvas=page.getByTestId('lab-residual-plot');
+  await residualCanvas.scrollIntoViewIfNeeded();
+  const canvasBounds=await residualCanvas.boundingBox(),panelBounds=await page.getByTestId('lab-residual-panel').boundingBox();
+  assert(canvasBounds&&panelBounds&&canvasBounds.x>=panelBounds.x-1&&canvasBounds.x+canvasBounds.width<=panelBounds.x+panelBounds.width+1);
+  // Click the row, then hover its matching actual scaled canvas coordinate.
+  const logicalWidth=760,logicalHeight=220,plotLeft=88,plotWidth=logicalWidth-88-42,plotTop=28,plotHeight=logicalHeight-28-38;
+  // Imported valid samples have X=0,2,4 and residual exactly 0; row 6 is the last point.
+  const xPx=plotLeft+(4+.4)/4.8*plotWidth;
+  const yPx=plotTop+plotHeight/2;
+  await page.getByTestId('lab-residual-row-4').click();
+  await residualCanvas.scrollIntoViewIfNeeded();
+  const rect=await residualCanvas.boundingBox();
+  await page.mouse.move(rect.x+xPx*rect.width/logicalWidth,rect.y+yPx*rect.height/logicalHeight);
+  await page.getByTestId('lab-residual-selected').filter({hasText:'记录 6'}).waitFor();
+  await page.screenshot({path:artifacts+'/residual-compact-linked.png'});
+  await page.setViewportSize({width:1280,height:800});
   await checkReport('btn-lab-report-csv',imported,'csv-report.html');
 
   await page.getByTestId('lab-asset-title').fill('Turn4 CSV fixture');
@@ -356,7 +373,7 @@ try{
   await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,syntheticRows:synthetic.fit.samples.length,
     imported:{source:imported.source,units:imported.selection,excluded:imported.excludedRecords,params:imported.fit.params},
     sweep:{modelId:sweep.modelId,paramUnit:sweep.paramUnit,values:sweep.requestedValues,velocities,times:sweep.points.map(p=>p.finalTime)},
-    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,immutableVaultSnapshots:true,indexedDbReload:true,zipRestore:true,sweepRecompute:true,rehashTamperRejected:true,digestMismatchRejected:true,damagedBackupRejected:true,unaffectedRecordReopened:true,standaloneSweepReplay:true,invalidReplayBudgetRejected:true,selectiveRecovery:true,residualRowLink:true,reportsExactEvidence:true,fft:{samples:fft.input.samples.length,dt:fft.spectrum.dtSeconds,nyquistHz:fft.spectrum.nyquistHz,unit:fft.input.unit,allBinsIndependentDft:true,replay:true,derivedTamperRejected:true,indexedDbReload:true},errors,external},null,2));
+    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,immutableVaultSnapshots:true,indexedDbReload:true,zipRestore:true,sweepRecompute:true,rehashTamperRejected:true,digestMismatchRejected:true,damagedBackupRejected:true,unaffectedRecordReopened:true,standaloneSweepReplay:true,invalidReplayBudgetRejected:true,selectiveRecovery:true,residualRowLink:true,compactResidualHover:true,reportsExactEvidence:true,fft:{samples:fft.input.samples.length,dt:fft.spectrum.dtSeconds,nyquistHz:fft.spectrum.nyquistHz,unit:fft.input.unit,allBinsIndependentDft:true,replay:true,derivedTamperRejected:true,indexedDbReload:true},errors,external},null,2));
   console.log('V4_EXPERIMENT_BROWSER: PASS');
 }catch(error){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(error),errors,external},null,2));throw error;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

@@ -22,6 +22,7 @@ export interface PhaseXYPlotterProps {
   readonly onHoverIndex?: (index: number | null) => void;
   readonly pointMode?: 'line'|'scatter';
   readonly zeroBaseline?:boolean;
+  readonly nonnegativeSpectrum?:boolean;
   readonly testId?:string;
 }
 
@@ -48,7 +49,7 @@ export function PhaseXYPlotter({
   width = 480,
   height = 280,
   activeIndex = null,
-  onHoverIndex,pointMode='line',zeroBaseline=false,testId
+  onHoverIndex,pointMode='line',zeroBaseline=false,nonnegativeSpectrum=false,testId
 }: PhaseXYPlotterProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -80,14 +81,14 @@ export function PhaseXYPlotter({
     const axisPad=(lo:number,hi:number)=>hi>lo?(hi-lo)*.1:Math.max(Math.abs(lo)*.1,1e-12);
     const padX=axisPad(xMin,xMax),padY=axisPad(yMin,yMax);
     return {
-      xMin: xMin - padX,
-      xMax: xMax + padX,
-      yMin: yMin - padY,
+      xMin: nonnegativeSpectrum ? 0 : xMin - padX,
+      xMax: nonnegativeSpectrum ? Math.max(xMax,Number.MIN_VALUE) : xMax + padX,
+      yMin: nonnegativeSpectrum ? 0 : yMin - padY,
       yMax: yMax + padY
     };
-  }, [points, fittedCurve,zeroBaseline]);
+  }, [points, fittedCurve,zeroBaseline,nonnegativeSpectrum]);
 
-  const pad = { left: 52, right: 20, top: 28, bottom: 38 };
+  const pad = { left: 88, right: 42, top: 28, bottom: 38 };
   const plotW = Math.max(40, width - pad.left - pad.right);
   const plotH = Math.max(40, height - pad.top - pad.bottom);
 
@@ -214,7 +215,7 @@ export function PhaseXYPlotter({
     ctx.textAlign = 'center';
     ctx.fillText(bounds.xMin.toPrecision(3), pad.left, height - 18);
     ctx.fillText(bounds.xMax.toPrecision(3), pad.left + plotW, height - 18);
-    ctx.fillText(xLabel, pad.left + plotW / 2, height - 6);
+    ctx.fillText(xLabel, pad.left + plotW / 2, height - 6,plotW);
 
     ctx.textAlign = 'right';
     ctx.fillText(bounds.yMax.toPrecision(3), pad.left - 6, pad.top + 8);
@@ -224,14 +225,14 @@ export function PhaseXYPlotter({
     ctx.translate(14, pad.top + plotH / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.textAlign = 'center';
-    ctx.fillText(yLabel, 0, 0);
+    ctx.fillText(yLabel, 0, 0,plotH);
     ctx.restore();
 
     if (title || fittedLabel) {
       ctx.textAlign = 'left';
       ctx.fillStyle = darkTheme ? '#e2e8f0' : '#0f172a';
       ctx.font = '600 12px sans-serif';
-      ctx.fillText(title ?? fittedLabel ?? '', pad.left, 18);
+      ctx.fillText(title ?? fittedLabel ?? '', pad.left, 18,plotW);
     }
 
     ctx.restore();
