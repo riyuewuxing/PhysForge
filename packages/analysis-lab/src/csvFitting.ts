@@ -1,5 +1,5 @@
 import Papa from 'papaparse';
-import { computeFftSpectrum } from './fftAnalyzer.js';
+import { computeFftSpectrum, requireUniformSampleInterval } from './fftAnalyzer.js';
 
 export type CsvDialect =
   | 'standard-csv'
@@ -141,68 +141,57 @@ function solveLinearSystem(A: number[][], b: number[]): number[] {
   return mat.map((row) => row[n]!);
 }
 
+function finitePairs(xs:readonly number[],ys:readonly number[],minimum:number) {
+  if(xs.length!==ys.length||xs.length<minimum||xs.some(x=>!Number.isFinite(x))||ys.some(y=>!Number.isFinite(y)))
+    throw new Error('Fit requires matching finite numeric samples.');
+}
+function centeredMean(values:readonly number[]):number {
+  const origin=values[0]!;
+  return origin+values.reduce((sum,value)=>sum+(value-origin)/values.length,0);
+}
 function computeFitMetrics(ys: readonly number[], predicted: readonly number[]): {
-  rSquared: number;
-  rmse: number;
+  rSquared: number; rmse: number;
 } {
-  const n = ys.length;
-  let meanY = 0;
-  for (let i = 0; i < n; i++) meanY += ys[i]!;
-  meanY /= n;
-
-  let ssRes = 0;
-  let ssTot = 0;
-  for (let i = 0; i < n; i++) {
-    const err = ys[i]! - predicted[i]!;
-    ssRes += err * err;
-    const dev = ys[i]! - meanY;
-    ssTot += dev * dev;
+  finitePairs(ys,predicted,1);
+  const meanY=centeredMean(ys);
+  let scale=0;
+  for(let i=0;i<ys.length;i++)scale=Math.max(scale,Math.abs(ys[i]!-meanY),Math.abs(ys[i]!-predicted[i]!));
+  if(!Number.isFinite(scale))throw new Error('Fit residual overflow.');
+  if(scale===0)return {rSquared:1,rmse:0};
+  let ssRes=0,ssTot=0;
+  for(let i=0;i<ys.length;i++){
+    ssRes+=((ys[i]!-predicted[i]!)/scale)**2;
+    ssTot+=((ys[i]!-meanY)/scale)**2;
   }
-
-  const rmse = Math.sqrt(ssRes / n);
-  const rSquared = ssTot > 1e-15 ? Math.max(0, 1 - ssRes / ssTot) : ssRes < 1e-12 ? 1 : 0;
-  return { rSquared, rmse };
+  // Retain actual negative R² for poor fits. The legacy numeric convention
+  // for constant Y is not used by the experiment record (which stores null).
+  return {rSquared:ssTot>0?1-ssRes/ssTot:0,rmse:scale*Math.sqrt(ssRes/ys.length)};
 }
 
-/**
- * 最小二乘线性拟合 y = k*x + b
- */
+/** Center and scale the independent variable before evaluating least squares.
+ * Avoid cancellation in n*sum(x²)-sum(x)² and arbitrary absolute thresholds. */
 export function fitLinear(xs: readonly number[], ys: readonly number[]): CurveFitResult {
-  if (xs.length !== ys.length || xs.length < 2) {
-    throw new Error('fitLinear requires matching xs/ys arrays with at least 2 points.');
+  finitePairs(xs,ys,2);
+  const meanX=centeredMean(xs),meanY=centeredMean(ys);
+  let scaleX=0,scaleY=0;
+  for(let i=0;i<xs.length;i++){
+    scaleX=Math.max(scaleX,Math.abs(xs[i]!-meanX));
+    scaleY=Math.max(scaleY,Math.abs(ys[i]!-meanY));
   }
-  const n = xs.length;
-  let sumX = 0;
-  let sumY = 0;
-  let sumXX = 0;
-  let sumXY = 0;
-  for (let i = 0; i < n; i++) {
-    const x = xs[i]!;
-    const y = ys[i]!;
-    sumX += x;
-    sumY += y;
-    sumXX += x * x;
-    sumXY += x * y;
+  if(!(scaleX>0)||!Number.isFinite(scaleX)||!Number.isFinite(scaleY))
+    throw new Error('Linear fit requires a finite nonzero X range.');
+  let variance=0,covariance=0;
+  for(let i=0;i<xs.length;i++){
+    const dx=(xs[i]!-meanX)/scaleX,dy=scaleY===0?0:(ys[i]!-meanY)/scaleY;
+    variance+=dx*dx;covariance+=dx*dy;
   }
-  const denom = n * sumXX - sumX * sumX;
-  const slope = Math.abs(denom) > 1e-14 ? (n * sumXY - sumX * sumY) / denom : 0;
-  const intercept = (sumY - slope * sumX) / n;
-
-  const evaluate = (x: number) => slope * x + intercept;
-  const { rSquared, rmse } = computeFitMetrics(
-    ys,
-    xs.map((x) => evaluate(x))
-  );
-
-  return {
-    kind: 'linear',
-    params: [slope, intercept],
-    paramLabels: ['k', 'b'],
-    rSquared,
-    rmse,
-    formulaLatex: `y = ${slope.toFixed(4)}x ${intercept >= 0 ? '+' : '-'} ${Math.abs(intercept).toFixed(4)}`,
-    evaluate
-  };
+  const slope=scaleY===0?0:(covariance/variance)*(scaleY/scaleX);
+  const intercept=meanY-slope*meanX;
+  if(!Number.isFinite(slope)||!Number.isFinite(intercept))throw new Error('Linear fit parameter overflow.');
+  const evaluate=(x:number)=>meanY+slope*(x-meanX);
+  const {rSquared,rmse}=computeFitMetrics(ys,xs.map(evaluate));
+  return {kind:'linear',params:[slope,intercept],paramLabels:['k','b'],rSquared,rmse,
+    formulaLatex:'y = '+slope.toPrecision(6)+'x '+(intercept>=0?'+ ':'- ')+Math.abs(intercept).toPrecision(6),evaluate};
 }
 
 /**
@@ -213,6 +202,8 @@ export function fitPolynomial(
   ys: readonly number[],
   degree = 2
 ): CurveFitResult {
+  if (!Number.isSafeInteger(degree) || degree < 1 || degree > 10) throw new Error('Polynomial degree must be an integer from 1 to 10.');
+  finitePairs(xs,ys,degree+1);
   if (xs.length !== ys.length || xs.length <= degree) {
     throw new Error(`fitPolynomial degree ${degree} requires at least ${degree + 1} points.`);
   }
@@ -361,6 +352,7 @@ function runLevenbergMarquardt(
  * 指数衰减/增长 LM 拟合：y = a * exp(b * x) + c
  */
 export function fitExponential(xs: readonly number[], ys: readonly number[]): CurveFitResult {
+  finitePairs(xs,ys,3);
   if (xs.length !== ys.length || xs.length < 3) {
     throw new Error('fitExponential requires at least 3 data points.');
   }
@@ -402,6 +394,7 @@ export function fitExponential(xs: readonly number[], ys: readonly number[]): Cu
  * 阻尼简谐振动 LM 拟合：y(t) = A * exp(-gamma * t) * cos(omega * t + phi) + y0
  */
 export function fitDampedHarmonic(ts: readonly number[], ys: readonly number[]): CurveFitResult {
+  finitePairs(ts,ys,6);
   if (ts.length !== ys.length || ts.length < 6) {
     throw new Error('fitDampedHarmonic requires at least 6 data points.');
   }
@@ -419,7 +412,7 @@ export function fitDampedHarmonic(ts: readonly number[], ys: readonly number[]):
   yMean /= n;
   const y0Guess = 0.5 * (yMin + yMax);
   const ampGuess = Math.max(1e-6, 0.5 * (yMax - yMin));
-  const dtAvg = (ts[n - 1]! - ts[0]!) / Math.max(1, n - 1);
+  const dtAvg = requireUniformSampleInterval(ts);
 
   // Estimate dominant angular frequency from FFT spectrum
   let omegaGuess = 2 * Math.PI / Math.max(dtAvg * 8, ts[n - 1]! - ts[0]!);
@@ -475,7 +468,7 @@ export function fitDampedHarmonic(ts: readonly number[], ys: readonly number[]):
     paramLabels: ['A', 'gamma', 'omega', 'phi', 'y_0'],
     rSquared,
     rmse,
-    formulaLatex: `y(t) = ${fitted[0]!.toFixed(3)} e^{-${fitted[1]!.toFixed(4)}t}\\cos(${fitted[2]!.toFixed(3)}t ${fitted[3]! >= 0 ? '+' : '-'} ${Math.abs(fitted[3]!).toFixed(3)})`,
+    formulaLatex: 'y = '+fitted[0]!.toPrecision(6)+' e^{'+(-fitted[1]!).toPrecision(6)+'u}\\cos('+fitted[2]!.toPrecision(6)+'u '+(fitted[3]!>=0?'+ ':'- ')+Math.abs(fitted[3]!).toPrecision(6)+') '+(fitted[4]!>=0?'+ ':'- ')+Math.abs(fitted[4]!).toPrecision(6)+',\\quad u=x-('+ts[0]!.toPrecision(10)+')',
     evaluate
   };
 }

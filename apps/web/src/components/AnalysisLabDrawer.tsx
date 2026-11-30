@@ -145,7 +145,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   const csvFit = useMemo(()=>{
     if(!parsedCsv.ok)return {ok:false as const,error:parsedCsv.error};
     try{
-      const fit=buildCsvExperiment(csvText,csvInput.source,{x:effectiveCsvX,y:effectiveCsvY},fitKind,parsedCsv.data);
+      const fit=buildCsvExperiment(csvText,csvInput.source,{x:effectiveCsvX,y:effectiveCsvY},fitKind);
       return {ok:true as const,...fit};
     }catch(error){return {ok:false as const,error:error instanceof Error?error.message:String(error)};}
   },[parsedCsv,csvText,csvInput.source,effectiveCsvX,effectiveCsvY,fitKind]);
@@ -393,12 +393,14 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 <div className="space-y-2" data-testid="lab-csv-fit">
                   <div className="rounded-xl border p-2.5 text-xs font-mono space-y-1" style={{ borderColor: 'var(--pf-border)' }}>
                     <div>
-                      R² = <span className="text-emerald-400 font-bold">{csvFit.result.rSquared.toFixed(6)}</span> · RMSE ={' '}
+                      R² = <span className="text-emerald-400 font-bold">{csvFit.record.fit.rSquared===null?'未定义（Y 恒定）':csvFit.record.fit.rSquared.toFixed(6)}</span> · RMSE ={' '}
                       {csvFit.result.rmse.toExponential(3)}
                     </div>
                     <div className="text-sky-300">{csvFit.result.formulaLatex}</div>
                     <div data-testid="lab-fit-units">X: {csvFit.record.selection.x.unit??'未知'} · Y / RMSE: {csvFit.record.selection.y.unit??'未知'}</div>
                     <div data-testid="lab-fit-sample-count">拟合使用 {csvFit.record.fit.samples.length} 条 · 排除 {csvFit.record.excludedRecords.length} 条</div>
+                    <div data-testid="lab-fit-parameters" className="flex flex-wrap gap-2">{csvFit.record.fit.params.map((value,i)=><span key={i}>{csvFit.record.fit.paramLabels[i]} = {value.toPrecision(6)} ({csvFit.record.fit.parameterUnits[i]??'单位未知'})</span>)}</div>
+                    {csvFit.record.fit.linearStandardErrors&&<div data-testid="lab-fit-standard-errors" className="text-slate-400">OLS 条件标准误（独立同方差残差假设）：k {csvFit.record.fit.linearStandardErrors.slope.toExponential(3)} · b {csvFit.record.fit.linearStandardErrors.intercept.toExponential(3)}；非仪器不确定度。</div>}
                     <button type="button" data-testid="btn-lab-export-csv-fit" onClick={()=>downloadExperiment(csvFit.record,'physforge-csv-fit.json')}
                       className="rounded-lg border px-3 py-1.5 cursor-pointer">导出原始数据与拟合证据 JSON</button>
                   </div>
@@ -407,7 +409,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     fittedCurve={[...csvFit.record.fit.samples].sort((a,b)=>a.x-b.x).map(s=>({x:s.x,y:s.predicted}))}
                     xLabel={effectiveCsvX}
                     yLabel={effectiveCsvY}
-                    fittedLabel={`输入数据 vs ${csvFit.result.kind} 拟合 (R²=${csvFit.result.rSquared.toFixed(4)})`}
+                    fittedLabel={`输入数据 vs ${csvFit.result.kind} 拟合 (R²=${csvFit.record.fit.rSquared?.toFixed(4)??'未定义'})`}
                     darkTheme={theme === 'chalkboard'}
                     width={760}
                     height={250}

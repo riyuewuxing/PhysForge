@@ -219,3 +219,41 @@ describe('experiment evidence and input honesty',()=>{
     expect(()=>computeFftSpectrum([0,1,NaN,0],.01)).toThrow('finite');
   });
 });
+
+
+describe('scientific fit evidence',()=>{
+  it('fits tiny physical coordinates and large time offsets without a zero-slope shortcut',()=>{
+    const tiny=[0,1e-9,2e-9,3e-9],small=fitLinear(tiny,tiny.map(x=>2e6*x+1e-3));
+    expect(small.params[0]).toBeCloseTo(2e6,6);
+    const shifted=[1e9,1e9+1,1e9+2,1e9+3];
+    const fit=fitLinear(shifted,[2,5,8,11]);
+    expect(fit.params[0]).toBeCloseTo(3,10);
+    expect(fit.evaluate(1e9+2)).toBeCloseTo(8,10);
+    expect(()=>fitLinear([1,1],[1,2])).toThrow('range');
+  });
+  it('reports null R² for constant Y, units for coefficients, and OLS standard errors with actual degrees of freedom',()=>{
+    const source={kind:'manual',editedFrom:'manual'} as const;
+    const constant=buildCsvExperiment('t (s),x (m)\n0,2\n1,2\n2,2',source,{x:'t (s)',y:'x (m)'},'linear').record;
+    expect(constant.fit.rSquared).toBeNull();
+    expect(constant.fit.parameterUnits).toEqual(['m/(s)','m']);
+    expect(constant.fit.linearStandardErrors).toEqual({slope:0,intercept:0,residualDegreesOfFreedom:1});
+    const noisy=buildCsvExperiment('t (s),x (m)\n0,1\n1,2\n2,2\n3,4',source,{x:'t (s)',y:'x (m)'},'linear').record;
+    expect(noisy.fit.linearStandardErrors?.residualDegreesOfFreedom).toBe(2);
+    const sse=noisy.fit.samples.reduce((a,r)=>a+r.residual*r.residual,0);
+    expect(noisy.fit.linearStandardErrors?.slope).toBeCloseTo(Math.sqrt(sse/2/5),12);
+    expect(noisy.fit.linearStandardErrors?.intercept).toBeCloseTo(Math.sqrt(sse/2*(.25+2.25/5)),12);
+  });
+  it('does not certify arbitrary raw input as the built-in synthetic generator',()=>{
+    expect(()=>buildCsvExperiment('t,x\n0,1\n1,2',{kind:'synthetic',generator:'damped-oscillator-v1'},{x:'t',y:'x'},'linear')).toThrow('generator');
+  });
+  it('records the actual time origin and offset of a shifted damped oscillator',()=>{
+    const ts=Array.from({length:200},(_,i)=>10+i*.02);
+    const raw=['t (s),x (m)',...ts.map(t=>t+','+(2.5*Math.exp(-.18*(t-10))*Math.cos(4.2*(t-10)+.4)+.3))].join('\n');
+    const {record}=buildCsvExperiment(raw,{kind:'manual',editedFrom:'manual'},{x:'t (s)',y:'x (m)'},'damped-harmonic');
+    expect(record.fit.xOrigin).toBe(10);
+    expect(record.fit.params[4]).toBeCloseTo(.3,2);
+    expect(record.fit.formulaLatex).toContain('u=x-(');
+    expect(record.fit.parameterUnits).toEqual(['m','1/(s)','rad/(s)','rad','m']);
+    expect(record.fit.rSquared).toBeGreaterThan(.999);
+  });
+});

@@ -1,4 +1,5 @@
-import { fitDampedHarmonic, fitExponential, fitLinear, fitPolynomial, parsePhysicsCsv, type CsvColumn, type CsvDialect, type CsvIssue, type CurveFitResult, type ParsedPhysicsCsv } from './csvFitting.js';
+import { requireUniformSampleInterval } from './fftAnalyzer.js';
+import { fitDampedHarmonic, fitExponential, fitLinear, fitPolynomial, parsePhysicsCsv, type CsvColumn, type CsvDialect, type CsvIssue, type CurveFitResult } from './csvFitting.js';
 
 export type CsvSource =
   | { readonly kind: 'synthetic'; readonly generator: 'damped-oscillator-v1' }
@@ -47,8 +48,11 @@ export interface CsvExperimentRecord {
     readonly algorithmVersion: 'analysis-lab-1';
     readonly params: readonly number[];
     readonly paramLabels: readonly string[];
-    readonly rSquared: number;
+    readonly rSquared: number | null;
     readonly rmse: number;
+    readonly parameterUnits: readonly (string | null)[];
+    readonly xOrigin: number;
+    readonly linearStandardErrors: { readonly slope: number; readonly intercept: number; readonly residualDegreesOfFreedom: number } | null;
     readonly formulaLatex: string;
     readonly samples: readonly FitSample[];
   };
@@ -56,7 +60,11 @@ export interface CsvExperimentRecord {
 
 /** Fit in the explicitly declared input units. Unknown units stay unknown. */
 export function buildCsvExperiment(rawCsv: string, source: CsvSource, selection: { x: string; y: string },
-  kind: CurveFitResult['kind'], parsed: ParsedPhysicsCsv = parsePhysicsCsv(rawCsv)): { record: CsvExperimentRecord; result: CurveFitResult } {
+  kind: CurveFitResult['kind']): { record: CsvExperimentRecord; result: CurveFitResult } {
+  if(source.kind==='synthetic' && (source.generator!=='damped-oscillator-v1'||rawCsv!==SYNTHETIC_DAMPED_CSV))
+    throw new Error('Synthetic generator does not match raw input.');
+  if(source.kind==='imported'&&!source.filename.trim())throw new Error('Imported source needs a filename.');
+  const parsed=parsePhysicsCsv(rawCsv);
   const x = parsed.columns.find(c => c.header === selection.x), y = parsed.columns.find(c => c.header === selection.y);
   if (!x || !y || x.header === y.header) throw new Error('Choose two distinct CSV columns.');
   const rows: { record: number; x: number; y: number }[] = [];
@@ -68,11 +76,16 @@ export function buildCsvExperiment(rawCsv: string, source: CsvSource, selection:
     else excludedRecords.push(record);
   });
   const xs = rows.map(r => r.x), ys = rows.map(r => r.y);
-  const minimum = kind === 'linear' ? 2 : kind === 'damped-harmonic' ? 5 : 3;
+  const minimum = kind === 'linear' ? 2 : kind === 'damped-harmonic' ? 6 : 3;
+  if((kind==='exponential'||kind==='damped-harmonic')&&rows.length>2000)throw new Error('Nonlinear interactive fits are limited to 2000 rows; preserve the full raw file and choose a documented subset before fitting.');
   if (rows.length < minimum || new Set(xs).size < minimum) throw new Error('Insufficient distinct finite X values for the selected fit.');
   if (kind === 'damped-harmonic') requireUniformSampleInterval(xs);
   const result = kind === 'linear' ? fitLinear(xs,ys) : kind === 'polynomial' ? fitPolynomial(xs,ys,2)
     : kind === 'exponential' ? fitExponential(xs,ys) : fitDampedHarmonic(xs,ys);
+  const xOrigin=kind==='damped-harmonic'?xs[0]!:0;
+  if(kind==='exponential'&&xs.some(v=>Math.abs(result.params[1]!*v)>50)||
+     kind==='damped-harmonic'&&xs.some(v=>Math.abs(result.params[1]!*(v-xOrigin))>30))
+    throw new Error('Fit exceeded the analytic exponent domain; clipped numerical values cannot be reported as an analytic fit.');
   const samples = rows.map(row => {
     const predicted = result.evaluate(row.x);
     return {...row, predicted, residual: row.y-predicted};
@@ -80,26 +93,27 @@ export function buildCsvExperiment(rawCsv: string, source: CsvSource, selection:
   if (![...result.params, result.rSquared, result.rmse].every(Number.isFinite) ||
       samples.some(s => !Number.isFinite(s.predicted) || !Number.isFinite(s.residual)))
     throw new Error('Fit produced a non-finite result.');
+  const ratio=(numerator:string|null,denominator:string|null,power=1):string|null=>
+    numerator===null||denominator===null?null:numerator+'/('+denominator+')'+(power===1?'':'^'+power);
+  const parameterUnits=kind==='linear'?[ratio(y.unit,x.unit),y.unit]:kind==='polynomial'?[y.unit,ratio(y.unit,x.unit),ratio(y.unit,x.unit,2)]
+    :kind==='exponential'?[y.unit,ratio('1',x.unit),y.unit]:[y.unit,ratio('1',x.unit),ratio('rad',x.unit),'rad',y.unit];
+  // These are ordinary least-squares conditional standard errors, not
+  // instrument uncertainties or confidence intervals; n>2 is required.
+  let linearStandardErrors:CsvExperimentRecord['fit']['linearStandardErrors']=null;
+  if(kind==='linear'&&samples.length>2){
+    const n=samples.length,mean=xs[0]!+xs.reduce((sum,v)=>sum+(v-xs[0]!)/n,0);
+    let scale=0;for(const v of xs)scale=Math.max(scale,Math.abs(v-mean));
+    const variance=xs.reduce((sum,v)=>sum+((v-mean)/scale)**2,0);
+    const sigma=result.rmse*Math.sqrt(n/(n-2));
+    const slope=(sigma/scale)/Math.sqrt(variance);
+    const intercept=Math.hypot(sigma/Math.sqrt(n),mean*slope);
+    if(Number.isFinite(slope)&&Number.isFinite(intercept))linearStandardErrors={slope,intercept,residualDegreesOfFreedom:n-2};
+  }
   const record: CsvExperimentRecord = {schemaVersion:'1.0', kind:'csv-fit', source:{...source}, rawCsv,
     detectedDialect:parsed.detectedDialect, headerRecord:parsed.headerRecord, columns:parsed.columns,
     rawRowCount:parsed.rawRowCount, issues:parsed.issues, selection:{x,y}, excludedRecords,
     fit:{kind, algorithmVersion:'analysis-lab-1', params:result.params, paramLabels:result.paramLabels,
-      rSquared:result.rSquared, rmse:result.rmse, formulaLatex:result.formulaLatex, samples}};
+      rSquared:ys.every(value=>value===ys[0])?null:result.rSquared, rmse:result.rmse, parameterUnits, xOrigin, linearStandardErrors, formulaLatex:result.formulaLatex, samples}};
   return {record,result};
 }
 
-/** An FFT requires strictly increasing, approximately uniform sampling.
- * 1% maximum relative interval deviation is an explicit input policy, not a resampling algorithm. */
-export function requireUniformSampleInterval(times: readonly number[], maxRelativeDeviation = 0.01): number {
-  if (times.length < 2 || times.some(t=>!Number.isFinite(t)) ||
-    !Number.isFinite(maxRelativeDeviation) || maxRelativeDeviation < 0)
-    throw new Error('Invalid sample timestamps.');
-  const dt = (times[times.length-1]! - times[0]!) / (times.length-1);
-  if (!Number.isFinite(dt) || dt <= 0) throw new Error('Sample times must strictly increase.');
-  for (let i=1;i<times.length;i++) {
-    const interval = times[i]! - times[i-1]!;
-    if (interval <= 0 || Math.abs(interval-dt) > maxRelativeDeviation*dt)
-      throw new Error('Nonuniform sampling: explicit resampling is required before FFT or damped harmonic initialization.');
-  }
-  return dt;
-}

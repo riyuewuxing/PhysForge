@@ -173,3 +173,19 @@ export function computeFftSpectrum(
     peaks: candidates.slice(0, topPeaks)
   };
 }
+
+/** An FFT requires strictly increasing, approximately uniform sampling.
+ * 1% maximum relative interval deviation is an explicit input policy, not a resampling algorithm. */
+export function requireUniformSampleInterval(times: readonly number[], maxRelativeDeviation = 0.01): number {
+  if (times.length < 2 || times.some(t=>!Number.isFinite(t)) ||
+    !Number.isFinite(maxRelativeDeviation) || maxRelativeDeviation < 0)
+    throw new Error('Invalid sample timestamps.');
+  const dt = (times[times.length-1]! - times[0]!) / (times.length-1);
+  if (!Number.isFinite(dt) || dt <= 0) throw new Error('Sample times must strictly increase.');
+  for (let i=1;i<times.length;i++) {
+    const interval = times[i]! - times[i-1]!;
+    if (interval <= 0 || Math.abs(interval-dt) > maxRelativeDeviation*dt)
+      throw new Error('Nonuniform sampling: explicit resampling is required before FFT or damped harmonic initialization.');
+  }
+  return dt;
+}
