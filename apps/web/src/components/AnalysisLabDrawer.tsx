@@ -4,6 +4,8 @@ import {
   PhaseXYPlotter,
   computeFftSpectrum,
   buildCsvExperiment,
+  replayCsvExperiment,
+  EXPERIMENT_JSON_MAX_BYTES,
   csvSourceLabel,
   SYNTHETIC_DAMPED_CSV,
   CSV_LIMITS,
@@ -60,21 +62,22 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   });
   const csvText = csvInput.text;
   const [csvImportError,setCsvImportError]=useState<string|null>(null);
+  const [csvReplayNotice,setCsvReplayNotice]=useState(false);
   const csvReadSequence=useRef(0);
   useEffect(()=>()=>{csvReadSequence.current++;},[]);
   const editCsv=(text:string)=>{
     csvReadSequence.current++;
-    setCsvImportError(null);
+    setCsvImportError(null);setCsvReplayNotice(false);
     setCsvInput(previous=>({text,source:{kind:'manual',editedFrom:previous.source.kind==='manual'?previous.source.editedFrom:previous.source.kind}}));
   };
   const loadDemo=()=>{
     csvReadSequence.current++;
-    setCsvImportError(null);
+    setCsvImportError(null);setCsvReplayNotice(false);
     setCsvInput({text:SYNTHETIC_DAMPED_CSV,source:{kind:'synthetic',generator:'damped-oscillator-v1'}});
   };
   const importCsv=async(file:File)=>{
     const request=++csvReadSequence.current;
-    setCsvImportError(null);
+    setCsvImportError(null);setCsvReplayNotice(false);
     try{
       if(file.size>CSV_LIMITS.characters*4)throw new Error('文件超过大小限制。');
       const text=await file.text();
@@ -85,6 +88,20 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   const [csvXCol, setCsvXCol] = useState<string>('');
   const [csvYCol, setCsvYCol] = useState<string>('');
   const [fitKind, setFitKind] = useState<FitKind>('damped-harmonic');
+  const importEvidence=async(file:File)=>{
+    const request=++csvReadSequence.current;
+    setCsvImportError(null);setCsvReplayNotice(false);
+    try{
+      if(file.size>EXPERIMENT_JSON_MAX_BYTES)throw new Error('证据文件超过大小限制。');
+      const text=await file.text();
+      if(request!==csvReadSequence.current)return;
+      const record=replayCsvExperiment(JSON.parse(text));
+      if(request!==csvReadSequence.current)return;
+      setCsvInput({text:record.rawCsv,source:record.source});
+      setCsvXCol(record.selection.x.header);setCsvYCol(record.selection.y.header);setFitKind(record.fit.kind);
+      setCsvReplayNotice(true);
+    }catch(error){if(request===csvReadSequence.current)setCsvImportError(error instanceof Error?error.message:String(error));}
+  };
 
   // FFT state
   const [fftChannel, setFftChannel] = useState<string>(channels[0]?.key ?? '');
@@ -311,6 +328,11 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                       }}
                     />
                   </label>
+                  <label className="px-3 py-1 rounded-lg border cursor-pointer text-xs" style={{borderColor:'var(--pf-border)'}}>
+                    打开拟合证据 JSON
+                    <input type="file" accept=".json,application/json" className="hidden" data-testid="lab-csv-evidence-file"
+                      onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void importEvidence(file);}}/>
+                  </label>
                   <button
                     type="button"
                     data-testid="btn-lab-synthetic-csv" onClick={loadDemo}
@@ -324,6 +346,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
 
               <div data-testid="lab-csv-source" className="text-xs text-sky-300 break-all">{csvSourceLabel(csvInput.source)}</div>
               {csvImportError&&<div role="alert" data-testid="lab-csv-import-error" className="text-xs text-rose-400">{csvImportError}</div>}
+              {csvReplayNotice&&<div data-testid="lab-csv-replay" role="status" className="text-xs text-emerald-300">已从原始 CSV 重新计算并核对证据；来源真实性仍未核实。</div>}
               <textarea
                 data-testid="csv-input-textarea"
                 value={csvText}
@@ -342,7 +365,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     <span>X 列:</span>
                     <select
                       data-testid="lab-csv-x" value={effectiveCsvX}
-                      onChange={(e) => setCsvXCol(e.target.value)}
+                      onChange={(e) => {setCsvReplayNotice(false);setCsvXCol(e.target.value);}}
                       className="rounded border px-2 py-1"
                       style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
                     >
@@ -357,7 +380,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     <span>Y 列:</span>
                     <select
                       data-testid="lab-csv-y" value={effectiveCsvY}
-                      onChange={(e) => setCsvYCol(e.target.value)}
+                      onChange={(e) => {setCsvReplayNotice(false);setCsvYCol(e.target.value);}}
                       className="rounded border px-2 py-1"
                       style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
                     >
@@ -373,7 +396,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     <select
                       data-testid="select-fit-kind"
                       value={fitKind}
-                      onChange={(e) => setFitKind(e.target.value as FitKind)}
+                      onChange={(e) => {setCsvReplayNotice(false);setFitKind(e.target.value as FitKind);}}
                       className="rounded border px-2 py-1"
                       style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
                     >

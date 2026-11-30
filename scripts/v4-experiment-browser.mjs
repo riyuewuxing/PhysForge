@@ -62,6 +62,8 @@ try{
   assert(Math.abs(imported.fit.params[0]-2)<1e-10);
   assert(Math.abs(imported.fit.params[1]-1.25)<1e-10);
   assert(imported.fit.samples.every(s=>Math.abs(s.residual)<1e-10));
+  assert.deepEqual(imported.fit.parameterUnits,['cm/(s)','cm']);
+  assert.equal(imported.fit.linearStandardErrors.residualDegreesOfFreedom,1);
   await page.screenshot({path:artifacts+'/imported-fit.png'});
   await page.getByTestId('csv-input-textarea').fill('t,x\n1,2\n1,3');
   await page.getByTestId('lab-fit-error').waitFor();
@@ -69,6 +71,17 @@ try{
   assert.equal(await page.getByTestId('btn-lab-export-csv-fit').count(),0);
   await page.getByTestId('btn-lab-synthetic-csv').click();
   await page.getByTestId('lab-csv-source').filter({hasText:'非实测'}).waitFor();
+  const evidenceFile=page.getByTestId('lab-csv-evidence-file');
+  await evidenceFile.setInputFiles({name:'fit.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(imported))});
+  await page.getByTestId('lab-csv-replay').waitFor();
+  assert.equal(await page.getByTestId('csv-input-textarea').inputValue(),raw);
+  const replay=await download('btn-lab-export-csv-fit');
+  assert.deepEqual(replay,imported);
+  const damaged={...imported,fit:{...imported.fit,params:[99,1.25]}};
+  await evidenceFile.setInputFiles({name:'damaged.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(damaged))});
+  await page.getByTestId('lab-csv-import-error').filter({hasText:'recomputation'}).waitFor();
+  assert.equal(await page.getByTestId('csv-input-textarea').inputValue(),raw);
+  await page.screenshot({path:artifacts+'/replay-rejected.png'});
   await page.getByTestId('tab-lab-sweep').click();
   await page.getByTestId('lab-sweep-param').selectOption('massBlock');
   await page.getByTestId('lab-sweep-count').fill('3');
@@ -109,6 +122,7 @@ try{
   assert.equal(sweep.baseParams.blockInitialV,0);
   const velocities=sweep.points.map(p=>p.finalObservables.vBlock);
   assert(velocities.every(v=>Math.abs(v-velocities[0])<1e-10));
+  assert(velocities.every(v=>Math.abs(v-.25*9.8*.25)<1e-10));
   await page.screenshot({path:artifacts+'/sweep-success.png'});
   await page.getByTestId('lab-sweep-count').fill('0');
   assert(await page.getByTestId('btn-lab-sweep-run').isDisabled());
@@ -121,7 +135,7 @@ try{
   await writeFile(artifacts+'/result.json',JSON.stringify({pass:true,gzipKB,syntheticRows:synthetic.fit.samples.length,
     imported:{source:imported.source,units:imported.selection,excluded:imported.excludedRecords,params:imported.fit.params},
     sweep:{modelId:sweep.modelId,paramUnit:sweep.paramUnit,values:sweep.requestedValues,velocities,times:sweep.points.map(p=>p.finalTime)},
-    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,errors,external},null,2));
+    actualWorkerCancellation:true,restart:true,invalidInputRejected:true,evidenceReplay:true,tamperedEvidenceRejected:true,errors,external},null,2));
   console.log('V4_EXPERIMENT_BROWSER: PASS');
 }catch(error){if(page)await page.screenshot({path:artifacts+'/failure.png'}).catch(()=>{});await writeFile(artifacts+'/result.json',JSON.stringify({pass:false,error:String(error),errors,external},null,2));throw error;}
 finally{await browser?.close();if(server.pid&&process.platform!=='win32'){try{process.kill(-server.pid,'SIGTERM')}catch{}}else server.kill();}

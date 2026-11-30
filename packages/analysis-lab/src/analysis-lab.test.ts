@@ -9,7 +9,7 @@ import {
   fitPolynomial,
   parsePhysicsCsv,
   runParameterSweep,
-  buildCsvExperiment, SYNTHETIC_DAMPED_CSV, csvSourceLabel, requireUniformSampleInterval
+  buildCsvExperiment, SYNTHETIC_DAMPED_CSV, csvSourceLabel, requireUniformSampleInterval, replayCsvExperiment
 } from './index.js';
 
 describe('analysis-lab algorithms', () => {
@@ -255,5 +255,18 @@ describe('scientific fit evidence',()=>{
     expect(record.fit.formulaLatex).toContain('u=x-(');
     expect(record.fit.parameterUnits).toEqual(['m','1/(s)','rad/(s)','rad','m']);
     expect(record.fit.rSquared).toBeGreaterThan(.999);
+  });
+});
+
+describe('CSV experiment evidence replay',()=>{
+  it('recomputes the evidence from original samples and rejects changed raw or derived data',()=>{
+    const record=buildCsvExperiment('t (s),x (m)\n0,1\n1,3\n2,5',{kind:'imported',filename:'test.csv'},{x:'t (s)',y:'x (m)'},'linear').record;
+    const copy=JSON.parse(JSON.stringify(record));
+    expect(replayCsvExperiment(copy)).toEqual(record);
+    expect(()=>replayCsvExperiment({...copy,fit:{...copy.fit,params:[99,1]}})).toThrow('recomputation');
+    expect(()=>replayCsvExperiment({...copy,rawCsv:copy.rawCsv.replace('1,3','1,30')})).toThrow('recomputation');
+    expect(()=>replayCsvExperiment({...copy,fit:{...copy.fit,algorithmVersion:'unknown'}})).toThrow('algorithm');
+    expect(()=>replayCsvExperiment({...copy,source:{kind:'synthetic',generator:'damped-oscillator-v1'}})).toThrow('generator');
+    expect(()=>replayCsvExperiment({...copy,unrecognized:{nested:{}}})).toThrow('recomputation');
   });
 });

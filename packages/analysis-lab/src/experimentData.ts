@@ -117,3 +117,50 @@ export function buildCsvExperiment(rawCsv: string, source: CsvSource, selection:
   return {record,result};
 }
 
+
+export const EXPERIMENT_JSON_MAX_BYTES = 16 * 1024 * 1024;
+
+function objectRecord(value:unknown):value is Record<string,unknown>{
+  return value!==null&&typeof value==='object'&&!Array.isArray(value)&&
+    (Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null);
+}
+function readSource(raw:unknown):CsvSource{
+  if(!objectRecord(raw))throw new Error('Missing experiment source.');
+  if(raw.kind==='synthetic'&&raw.generator==='damped-oscillator-v1')return {kind:'synthetic',generator:raw.generator};
+  if(raw.kind==='imported'&&typeof raw.filename==='string'&&raw.filename.trim()&&raw.filename.length<=1024)
+    return {kind:'imported',filename:raw.filename};
+  if(raw.kind==='manual'&&(raw.editedFrom==='manual'||raw.editedFrom==='imported'||raw.editedFrom==='synthetic'))
+    return {kind:'manual',editedFrom:raw.editedFrom};
+  throw new Error('Invalid experiment source.');
+}
+/** Compare expected shape only, so unknown nested payloads are never traversed.
+ * Exact nonnumeric fields and raw CSV; explicit small tolerance only for
+ * recalculated floating-point outputs, never for original samples. */
+function sameEvidence(expected:unknown,provided:unknown,derived=false):boolean{
+  if(typeof expected==='number'){
+    if(typeof provided!=='number'||!Number.isFinite(provided))return false;
+    return derived?Math.abs(expected-provided)<=1e-12+1e-10*Math.max(Math.abs(expected),Math.abs(provided)):expected===provided;
+  }
+  if(Array.isArray(expected))return Array.isArray(provided)&&expected.length===provided.length&&expected.every((v,i)=>sameEvidence(v,provided[i],derived));
+  if(objectRecord(expected)){
+    if(!objectRecord(provided)||Object.keys(expected).length!==Object.keys(provided).length)return false;
+    return Object.keys(expected).every(key=>Object.hasOwn(provided,key)&&sameEvidence(expected[key],provided[key],
+      derived||['params','rSquared','rmse','predicted','residual','linearStandardErrors'].includes(key)));
+  }
+  return expected===provided;
+}
+
+/** Import is a replay, never a trust-on-first-use of stored derived values.
+ * Returns freshly computed evidence; integrity is consistency, not proof of measurement origin. */
+export function replayCsvExperiment(raw:unknown):CsvExperimentRecord{
+  if(!objectRecord(raw)||raw.schemaVersion!=='1.0'||raw.kind!=='csv-fit'||typeof raw.rawCsv!=='string'||
+     !objectRecord(raw.selection)||!objectRecord(raw.selection.x)||!objectRecord(raw.selection.y)||
+     typeof raw.selection.x.header!=='string'||typeof raw.selection.y.header!=='string'||!objectRecord(raw.fit))
+    throw new Error('Invalid or unsupported CSV experiment evidence.');
+  if(raw.fit.algorithmVersion!=='analysis-lab-1')throw new Error('Unsupported experiment algorithm version.');
+  const kind=raw.fit.kind;
+  if(kind!=='linear'&&kind!=='polynomial'&&kind!=='exponential'&&kind!=='damped-harmonic')throw new Error('Unsupported fit model.');
+  const expected=buildCsvExperiment(raw.rawCsv,readSource(raw.source),{x:raw.selection.x.header,y:raw.selection.y.header},kind).record;
+  if(!sameEvidence(expected,raw))throw new Error('Stored experiment evidence does not match recomputation.');
+  return expected;
+}

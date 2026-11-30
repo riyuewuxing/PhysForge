@@ -7,7 +7,7 @@ export type CsvDialect =
   | 'phyphox-tab'
   | 'tracker-multirow';
 
-export const CSV_LIMITS = { characters: 1_000_000, rows: 10000, columns: 64 } as const;
+export const CSV_LIMITS = { characters: 1_000_000, rows: 10000, columns: 64, cells: 200000, issues: 20000 } as const;
 
 export interface CsvColumn {
   readonly header: string;
@@ -83,7 +83,7 @@ export function parsePhysicsCsv(text: string): ParsedPhysicsCsv {
   const rowRecords: number[] = [];
   const issues: CsvIssue[] = [];
   const rawRowCount = grid.length - headerIndex - 1;
-  if (rawRowCount > CSV_LIMITS.rows) throw new Error('CSV exceeds row limit.');
+  if (rawRowCount > CSV_LIMITS.rows || rawRowCount * headers.length > CSV_LIMITS.cells) throw new Error('CSV exceeds row or cell limit.');
   for (let r = headerIndex + 1; r < grid.length; r++) {
     const cells = grid[r]!;
     if (cells.length > headers.length) throw new Error('CSV record ' + (r+1) + ' has extra columns.');
@@ -92,7 +92,10 @@ export function parsePhysicsCsv(text: string): ParsedPhysicsCsv {
       const raw = cells[c] ?? '';
       const val = parseLocaleFloat(raw, commaDecimals);
       if (Number.isFinite(val)) entries.push([headers[c]!, val]);
-      else issues.push({record: r + 1, column: headers[c]!, reason: raw ? 'invalid' : 'missing'});
+      else {
+        if(issues.length>=CSV_LIMITS.issues)throw new Error('CSV exceeds invalid-cell limit.');
+        issues.push({record: r + 1, column: headers[c]!, reason: raw ? 'invalid' : 'missing'});
+      }
     }
     // Preserve even entirely invalid rows so exclusions are auditable.
     rows.push(Object.fromEntries(entries));
