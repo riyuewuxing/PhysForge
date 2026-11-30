@@ -1,0 +1,4 @@
+# Synthetic Phyphox-style decimal-comma example
+Time (s);Acceleration x (m/s^2);Temperature (°C)
+0,000;0,125;20,5
+0,020;0,250;20,6
