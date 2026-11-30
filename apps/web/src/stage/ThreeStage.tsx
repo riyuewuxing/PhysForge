@@ -589,7 +589,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         const node=document.querySelector(selector);
         if(!node)return null;
         const r=node.getBoundingClientRect(),style=getComputedStyle(node);
-        if(r.width<=0||r.height<=0||style.visibility==='hidden'||style.display==='none')return null;
+        if(r.width<=0||r.height<=0||style.visibility==='hidden'||style.display==='none'||r.right<=box.left||r.left>=box.right||r.bottom<=box.top||r.top>=box.bottom)return null;
         // Quarter-pixel quantization prevents insignificant layout jitter
         // from initiating repeated automatic camera fits.
         const q=(v:number)=>Math.round(v*4)/4;

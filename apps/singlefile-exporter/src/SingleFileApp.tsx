@@ -225,7 +225,8 @@ export const SingleFileApp: React.FC = () => {
     )
   );
   const measuredScope=baseMeasuredScope||(regenSlice&&params.mode==='regen-brake');
-  const thermoStaticSlice=(thermoSlice&&params.mode!=='stop-pin-cylinder')||(thermalCycleSlice&&params.mode!=='kinetic-md-box')||quantumSlice||(atomicSlice&&params.mode==='bohr')||(nuclearSlice&&params.mode!=='half-life-mc')||(relativitySlice&&params.mode==='minkowski-relativity');
+  const mechanicsTapeStatic=mechanicsErrorSlice&&params.scenario==='synthetic-tape';
+  const thermoStaticSlice=mechanicsTapeStatic||(thermoSlice&&params.mode!=='stop-pin-cylinder')||(thermalCycleSlice&&params.mode!=='kinetic-md-box')||quantumSlice||(atomicSlice&&params.mode==='bohr')||(nuclearSlice&&params.mode!=='half-life-mc')||(relativitySlice&&params.mode==='minkowski-relativity');
   const [activeLayers, setActiveLayers] = useState<string[]>(() =>
     __INITIAL_PRESET_DATA__?.visibleLayers?.length
       ? [...__INITIAL_PRESET_DATA__.visibleLayers]
@@ -753,7 +754,7 @@ export const SingleFileApp: React.FC = () => {
 
   useEffect(() => {
     const wrap = uplotWrapRef.current;
-    if (!wrap) return;
+    if (!wrap||mechanicsTapeStatic) return;
     const specA = channels.find((c) => c.key === channelA) ?? channels[0];
     const specB = channels.find((c) => c.key === channelB) ?? channels[1] ?? channels[0];
     const split=measuredScope&&specA?.unit!==specB?.unit;
@@ -821,7 +822,7 @@ export const SingleFileApp: React.FC = () => {
       plot.destroy();
       uplotRef.current = null;
     };
-  }, [channelA, channelB, theme,channels,measuredScope]);
+  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic]);
 
   return (
     <div
@@ -837,7 +838,7 @@ export const SingleFileApp: React.FC = () => {
         <div>
           <div className="font-bold text-base">{targetPlugin.meta.title}</div>
           <div className="text-xs" data-testid="sf-summary-clock" data-sample-time={summary.t} style={{ color: 'var(--pf-text-muted)' }}>
-            离线课堂单文件切片 · {targetPlugin.meta.textbookRef} · {thermoStaticSlice?(relativitySlice?'静态洛伦兹事件 · 调参比较':nuclearSlice?'静态理想化 · 调参比较':atomicSlice?'静态能级与谱线比较':quantumSlice?'静态量子实验 · 调参比较':thermalCycleSlice?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomicSlice?`演示时间 ${summary.t.toFixed(3)} s`:thermalCycleSlice||orbitCompareSlice||relativitySlice?`t* = ${summary.t.toFixed(3)}（约化）`:waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':astroScope?`演示时间 ${summary.t.toFixed(3)} s · t* = ${(summary.observables.tNorm??0).toFixed(3)}（约化）`:deviceScope?`演示时间 ${summary.t.toFixed(3)} s（非物理飞行时间）`:`t = ${summary.t.toFixed(3)} s`}
+            离线课堂单文件切片 · {targetPlugin.meta.textbookRef} · {thermoStaticSlice?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativitySlice?'静态洛伦兹事件 · 调参比较':nuclearSlice?'静态理想化 · 调参比较':atomicSlice?'静态能级与谱线比较':quantumSlice?'静态量子实验 · 调参比较':thermalCycleSlice?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomicSlice?`演示时间 ${summary.t.toFixed(3)} s`:thermalCycleSlice||orbitCompareSlice||relativitySlice?`t* = ${summary.t.toFixed(3)}（约化）`:waveOpticsSlice?'静态归一化光强 · 调参比较':transformerSlice?'稳态有效值 · 调参比较':astroScope?`演示时间 ${summary.t.toFixed(3)} s · t* = ${(summary.observables.tNorm??0).toFixed(3)}（约化）`:deviceScope?`演示时间 ${summary.t.toFixed(3)} s（非物理飞行时间）`:`t = ${summary.t.toFixed(3)} s`}
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -1125,6 +1126,7 @@ export const SingleFileApp: React.FC = () => {
           {summary.formulas.map((f) => (
             <div
               key={f.id}
+              data-formula-id={f.id}
               className="rounded-xl border p-2.5 text-xs space-y-1"
               style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface-elevated)' }}
             >
@@ -1200,7 +1202,7 @@ export const SingleFileApp: React.FC = () => {
               <div key={field.key} className="text-xs space-y-1">
                 <span>{field.label}</span>
                 <select
-                  data-testid={legacyScope||relativitySlice||advancedSlice||rollingSlice||electricalErrorSlice||atomicSlice||nuclearSlice||regenSlice||orbitCompareSlice?'sf-param-'+field.key:undefined}
+                  data-testid={legacyScope||relativitySlice||advancedSlice||rollingSlice||electricalErrorSlice||mechanicsErrorSlice||atomicSlice||nuclearSlice||regenSlice||orbitCompareSlice?'sf-param-'+field.key:undefined}
                   value={typeof val === 'string' ? val : field.defaultValue}
                   onChange={(e) => {
                     setParams(
@@ -1209,7 +1211,7 @@ export const SingleFileApp: React.FC = () => {
                         [field.key]: e.target.value
                       })
                     );
-                    if(legacyScope){setActivePresetId(null);}if(legacyScope||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&(params.mode==='regen-brake'||(field.key==='mode'&&e.target.value==='regen-brake')))){setIsPlaying(false);setScrubTime(null);}
+                    if(legacyScope||mechanicsErrorSlice){setActivePresetId(null);}if(legacyScope||mechanicsErrorSlice||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&(params.mode==='regen-brake'||(field.key==='mode'&&e.target.value==='regen-brake')))){setIsPlaying(false);setScrubTime(null);}
                     setResetNonce((n) => n + 1);
                   }}
                   className="w-full rounded border px-2 py-1.5"

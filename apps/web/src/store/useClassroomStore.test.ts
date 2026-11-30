@@ -105,3 +105,29 @@ describe('lesson presentation isolates scene and workbench contexts', () => {
     expect(get().lessonPresentation).toBeNull();
   });
 });
+
+
+describe('X01 synthetic tape has no elapsed-time controls', () => {
+  const get=useClassroomStore.getState;
+  const initial=get();
+  afterEach(()=>useClassroomStore.setState(initial));
+  it('restores the scope through scene changes, undo and redo and blocks static playback', async()=>{
+    await get().applyExternalState('exp-mechanics-error-lab',undefined,{scenario:'synthetic-tape'});
+    expect(get().oscilloscopeCollapsed).toBe(true);
+    const nonce=get().stepOnceNonce;
+    get().setPlaying(true);get().togglePlaying();get().triggerStepOnce();
+    expect(get().isPlaying).toBe(false);expect(get().stepOnceNonce).toBe(nonce);
+    get().applyPreset('af-under-compensated-f-intercept');
+    expect(get().oscilloscopeCollapsed).toBe(false);
+    get().setPlaying(true);expect(get().isPlaying).toBe(true);
+    get().updateParam('scenario','synthetic-tape');
+    expect(get().isPlaying).toBe(false);expect(get().oscilloscopeCollapsed).toBe(true);
+    get().undoParam();expect(get().oscilloscopeCollapsed).toBe(false);
+    get().redoParam();expect(get().oscilloscopeCollapsed).toBe(true);
+    get().updateParam('scenario','under-compensated');
+    expect(get().oscilloscopeCollapsed).toBe(false);
+    get().setOscilloscopeCollapsed(true);
+    get().updateParam('rulerOffsetCm',2);
+    get().undoParam();expect(get().oscilloscopeCollapsed).toBe(true);
+  });
+});

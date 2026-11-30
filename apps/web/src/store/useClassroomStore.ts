@@ -186,6 +186,7 @@ const NON_TIME_SERIES_MODEL_IDS = new Set([
 
 export function isNonTimeSeriesModel(modelId: string, params: ParamRecord): boolean {
   if (NON_TIME_SERIES_MODEL_IDS.has(modelId)) return true;
+  if(modelId==='exp-mechanics-error-lab')return params.scenario==='synthetic-tape';
   if(modelId==='thermo-piston-gas-laws')return params.mode!=='stop-pin-cylinder';
   if(modelId==='thermo-cycles-kinetic-md')return params.mode!=='kinetic-md-box';
   if(modelId==='modern-photoelectric-compton')return true;
@@ -475,7 +476,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
       autoFreezeBadge: null,
       paramContextEpoch: s.paramContextEpoch + (contextChanged ? 1 : 0),
       ...((plugin.getParamFields||plugin.meta.id==='mech-kinematics-chase')?{isPlaying:false}:{}),
-      ...(Object.prototype.hasOwnProperty.call(patch, 'topology')||((plugin.meta.id==='thermo-piston-gas-laws'||plugin.meta.id==='thermo-cycles-kinetic-md'||plugin.meta.id==='modern-rutherford-bohr'||plugin.meta.id==='comp-relativity-quantum-tunneling')&&Object.prototype.hasOwnProperty.call(patch,'mode'))
+      ...((plugin.meta.id==='exp-mechanics-error-lab'&&cur.params.scenario!==resolved.scenario)||Object.prototype.hasOwnProperty.call(patch, 'topology')||((plugin.meta.id==='thermo-piston-gas-laws'||plugin.meta.id==='thermo-cycles-kinetic-md'||plugin.meta.id==='modern-rutherford-bohr'||plugin.meta.id==='comp-relativity-quantum-tunneling')&&Object.prototype.hasOwnProperty.call(patch,'mode'))
         ? { oscilloscopeCollapsed: isNonTimeSeriesModel(plugin.meta.id, resolved) }
         : {}),
       canUndo: !cur.lessonPresentation && paramCommandStack.canUndo(plugin.meta.id),
@@ -493,6 +494,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       activePresetId: null,
       params: entry.beforeParams,
+      ...(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario!==entry.beforeParams.scenario?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.beforeParams)}:{}),
       ...((s.loadedPlugin.meta.id==='thermo-piston-gas-laws'||s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'||s.loadedPlugin.meta.id==='modern-rutherford-bohr'||s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling')?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.beforeParams)}:{}),
       scrubTime: null,
       autoFreezeBadge: null,
@@ -512,6 +514,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       activePresetId: null,
       params: entry.afterParams,
+      ...(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario!==entry.afterParams.scenario?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.afterParams)}:{}),
       ...((s.loadedPlugin.meta.id==='thermo-piston-gas-laws'||s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'||s.loadedPlugin.meta.id==='modern-rutherford-bohr'||s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling')?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.afterParams)}:{}),
       scrubTime: null,
       autoFreezeBadge: null,
@@ -529,11 +532,11 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
         : [...s.activeLayers, layerId]
     })),
 
-  setPlaying: (playing) => set((s) => ({ isPlaying: (s.isLessonTransitioning||s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:playing, scrubTime: playing ? null : s.scrubTime,
+  setPlaying: (playing) => set((s) => ({ isPlaying: (s.isLessonTransitioning||s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario==='synthetic-tape')||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:playing, scrubTime: playing ? null : s.scrubTime,
     autoFreezeBadge: playing ? null : s.autoFreezeBadge })),
   togglePlaying: () =>
     set((s) => ({
-      isPlaying: (s.isLessonTransitioning||s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:!s.isPlaying,
+      isPlaying: (s.isLessonTransitioning||s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario==='synthetic-tape')||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?false:!s.isPlaying,
       scrubTime: !s.isPlaying ? null : s.scrubTime,
       autoFreezeBadge: !s.isPlaying ? null : s.autoFreezeBadge
     })),
@@ -587,7 +590,8 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
   syncStoryParams: (modelId, params) => {
     if (get().isLessonTransitioning || get().selectedPluginId !== modelId || get().params === params) return;
     // Already normalized by the imperative stage; no reset/undo entry per animation frame.
-    set({ params, activePresetId: null, scrubTime: null });
+    set(s=>({ params, activePresetId: null, scrubTime: null,
+      ...(modelId==='exp-mechanics-error-lab'&&s.params.scenario!==params.scenario?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(modelId,params)}:{}) }));
   },
   setStoryLayers: (modelId, layerIds) => {
     const state = get();
@@ -653,7 +657,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       isPlaying: false,
       scrubTime: null,
-      stepOnceNonce: (s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?s.stepOnceNonce:s.stepOnceNonce + 1
+      stepOnceNonce: (s.loadedPlugin.meta.id==='optics-wave-interference'||(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario==='synthetic-tape')||(s.loadedPlugin.meta.id==='thermo-piston-gas-laws'&&s.params.mode!=='stop-pin-cylinder')||(s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'&&s.params.mode!=='kinetic-md-box')||s.loadedPlugin.meta.id==='modern-photoelectric-compton'||(s.loadedPlugin.meta.id==='modern-rutherford-bohr'&&s.params.mode==='bohr')||(s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling'&&s.params.mode==='minkowski-relativity'))?s.stepOnceNonce:s.stepOnceNonce + 1
     })),
   setScrubTime: (t) => set({ scrubTime: t }),
   setTelemetry: (telemetry) => set({ telemetry })

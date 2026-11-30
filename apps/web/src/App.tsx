@@ -123,7 +123,8 @@ const ClassroomApp: React.FC = () => {
   const atomic=plugin.meta.id==='modern-rutherford-bohr',atomicStatic=atomic&&store.params.mode==='bohr';
   const relativityModel=plugin.meta.id==='comp-relativity-quantum-tunneling',relativityStatic=relativityModel&&store.params.mode==='minkowski-relativity';
   const nuclearStatic=plugin.meta.id==='modern-nuclear-recoil-decay'&&store.params.mode!=='half-life-mc';
-  const thermoStatic=(plugin.meta.id==='thermo-piston-gas-laws'&&store.params.mode!=='stop-pin-cylinder')||(thermalCycle&&store.params.mode!=='kinetic-md-box')||quantumStatic||atomicStatic||nuclearStatic||relativityStatic;
+  const mechanicsTapeStatic=plugin.meta.id==='exp-mechanics-error-lab'&&store.params.scenario==='synthetic-tape';
+  const thermoStatic=mechanicsTapeStatic||(plugin.meta.id==='thermo-piston-gas-laws'&&store.params.mode!=='stop-pin-cylinder')||(thermalCycle&&store.params.mode!=='kinetic-md-box')||quantumStatic||atomicStatic||nuclearStatic||relativityStatic;
   const v2Plugin = plugin as SimulationPluginV2<ParamRecord, unknown>;
   const liveFormulas = selectLiveFormulas(isSimulationPluginV3(plugin) ? plugin.liveFormulas : undefined, store.params);
   const storyNavigationRef = useRef<StoryNavigation | null>(null);
@@ -157,7 +158,7 @@ const ClassroomApp: React.FC = () => {
   };
   const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
-  const dockInductionFormula = store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod' && hasPresentationFormula;
+  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && ((store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields');
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
   const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
     ? store.telemetry.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
@@ -384,7 +385,7 @@ const ClassroomApp: React.FC = () => {
             {(plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title.replace(/\s*\([A-Z]\d+\)$/, '')}
           </div>
           <div className="font-mono text-[11px] tabular-nums text-slate-400">
-            {thermoStatic?(relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${store.telemetry.t.toFixed(2)} s`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${store.telemetry.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':`t = ${store.telemetry.t.toFixed(2)} s`}
+            {thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${store.telemetry.t.toFixed(2)} s`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${store.telemetry.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':`t = ${store.telemetry.t.toFixed(2)} s`}
           </div>
         </div>
 
@@ -772,7 +773,7 @@ const ClassroomApp: React.FC = () => {
         )}
 
         <section className="relative flex min-h-0 min-w-0 flex-1 flex-col">
-          <div data-testid="presentation-stage-layout" inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockInductionFormula ? "flex-row max-sm:flex-col portrait:flex-col" : "flex-col"}`}>
+          <div data-testid="presentation-stage-layout" inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockPresentationFormula ? "flex-row max-sm:flex-col portrait:flex-col" : "flex-col"}`}>
           <div data-testid="presentation-stage-area" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
           <SimulationStage
             plugin={plugin}
@@ -822,7 +823,7 @@ const ClassroomApp: React.FC = () => {
           {store.fullscreenPresentation && (
             <>
               <div data-testid="fullscreen-title" className="pointer-events-none absolute left-[68px] top-6 z-20 text-slate-100 drop-shadow-lg"
-                style={{ maxWidth: hasPresentationFormula && !dockInductionFormula
+                style={{ maxWidth: hasPresentationFormula && !dockPresentationFormula
                   ? 'min(620px, calc(100% - min(320px, 38vw) - 108px))'
                   : 'min(620px, calc(100% - 92px))' }}>
                 <div className="truncate text-2xl font-semibold tracking-tight">{storyDeck?.title ?? (plugin.meta.id === 'em-induction-double-rod' && store.params.rodMode === 'double' ? '电磁感应·双杆切割' : (plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title)}</div>
@@ -852,7 +853,7 @@ const ClassroomApp: React.FC = () => {
           )}
           </div>
               {store.fullscreenPresentation && hasPresentationFormula && (
-                <div data-testid="fullscreen-formula" data-layout={dockInductionFormula ? "docked" : "overlay"} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 p-4 text-slate-100 shadow-2xl backdrop-blur-xl ${dockInductionFormula ? "m-2 w-[min(320px,25vw)] max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none max-sm:max-h-[25vh] max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:max-h-[25vh] portrait:self-stretch" : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
+                <div data-testid="fullscreen-formula" data-layout={dockPresentationFormula ? "docked" : "overlay"} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 p-4 text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? "m-2 w-[min(320px,25vw)] max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none max-sm:max-h-[25vh] max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:max-h-[25vh] portrait:self-stretch" : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
                   {liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
                     <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} highlightedId={highlightedFormulaId}
                       showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}

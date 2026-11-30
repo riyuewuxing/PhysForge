@@ -44,7 +44,7 @@ let isolatedSource = source
   .replace(outputDirectoryDeclaration, `const OUT_DIR = ${JSON.stringify(outputDirectory)};`);
 let focusExtension = null;
 if (['B1', 'E02'].includes(focus)) {
-  const allowedFocus = "if(focus&&!['F11','F12','P0','FORMULA'].includes(focus))throw Error('Unknown visual focus '+focus);";
+  const allowedFocus = "if(focus&&!['F10','F11','F12','P0','FORMULA','V4VISUAL'].includes(focus))throw Error('Unknown visual focus '+focus);";
   const f12Branch = "    if(focus==='F12'){";
   const b1FocusBranch = `    if(focus==='B1'){
       if(phase==='offline')throw Error('B1 focus requires online local-browser scenarios');
@@ -110,7 +110,7 @@ if (['B1', 'E02'].includes(focus)) {
     throw new Error('The visual focus dispatch changed; update the isolated model entry point after review.');
   }
   isolatedSource = isolatedSource
-    .replace(allowedFocus, "if(focus&&!['F11','F12','P0','FORMULA','B1','E02'].includes(focus))throw Error('Unknown visual focus '+focus);")
+    .replace(allowedFocus, "if(focus&&!['F10','F11','F12','P0','FORMULA','V4VISUAL','B1','E02'].includes(focus))throw Error('Unknown visual focus '+focus);")
     .replace(f12Branch, `${b1FocusBranch}${e02FocusBranch}${f12Branch}`);
   focusExtension = `isolated ${focus} entry point invoking the canonical ${focus === 'B1' ? 'auditB1Physics' : 'auditE02Capacitor'} helper`;
 }
