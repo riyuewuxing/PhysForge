@@ -141,7 +141,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "单缝宽度 a",
         "unit": "μm",
         "min": 1,
-        "max": 12,
+        "max": 50,
         "step": 0.5,
         "precision": 2
       },
@@ -173,7 +173,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "光栅常数 d",
         "unit": "μm",
         "min": 4,
-        "max": 30,
+        "max": 200,
         "step": 1,
         "precision": 0
       },

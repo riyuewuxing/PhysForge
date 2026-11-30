@@ -1,12 +1,13 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import type { AnyParamFieldSpec, LiveFormulaSpec, ParamRecord } from '@physforge/sim-sdk';
-import { attachFormulaScrubber, formatLiveFormulaValue, renderInteractiveLatex, type ScrubVisualState } from './liveFormulaEngine.js';
+import { attachFormulaScrubber, formatLiveFormulaValue, renderInteractiveLatex, resolveLiveFormulaBinding, type ScrubVisualState } from './liveFormulaEngine.js';
 
 interface Props {
   specs: readonly LiveFormulaSpec[];
   params: ParamRecord;
   schema: readonly AnyParamFieldSpec[];
+  interactionFields?: readonly AnyParamFieldSpec[];
   highlightedId?: string;
   showPaintedSelector?: boolean;
   paintedSelector?: Readonly<{ eFieldVPerM: number; bFieldT: number }>;
@@ -83,6 +84,7 @@ const FormulaTile: React.FC<Omit<Props, 'specs'> & { spec: LiveFormulaSpec }> = 
       lastLatex.current = spec.latex;
     }
     return attachFormulaScrubber(container, spec, {
+      resolveBinding: binding => resolveLiveFormulaBinding(binding,latest.current.interactionFields),
       getParamValue: (key) => {
         const value = latest.current.params[key];
         return typeof value === 'number' ? value : NaN;

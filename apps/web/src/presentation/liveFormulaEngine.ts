@@ -1,5 +1,5 @@
 import katex from 'katex';
-import type { LiveFormulaSpec, LiveFormulaVarBinding } from '@physforge/sim-sdk';
+import type { AnyParamFieldSpec, LiveFormulaSpec, LiveFormulaVarBinding } from '@physforge/sim-sdk';
 
 export function renderInteractiveLatex(latex: string): string {
   return katex.renderToString(latex, {
@@ -51,7 +51,17 @@ export function formatLiveFormulaValue(value: number, precision = 3): string {
     : value.toFixed(digits);
 }
 
+/** Use the current classroom slider domain for the next gesture, while
+ * the declaration retains the full canonical engine domain. */
+export function resolveLiveFormulaBinding(binding: LiveFormulaVarBinding, fields?: readonly AnyParamFieldSpec[]): LiveFormulaVarBinding {
+  const field=fields?.find(item=>item.key===binding.paramKey);
+  if(field?.kind!=='number')return binding;
+  const precision=Math.min(12,Math.max(binding.precision??3,Math.ceil(-Math.log10(field.step))));
+  return {...binding,min:field.min,max:field.max,step:field.step,precision};
+}
+
 export interface FormulaScrubberHooks {
+  resolveBinding?: (binding: LiveFormulaVarBinding) => LiveFormulaVarBinding;
   getParamValue: (key: string) => number;
   getDefaultValue: (key: string) => number;
   onParamChange: (key: string, value: number) => void;
@@ -82,7 +92,7 @@ export function attachFormulaScrubber(container: HTMLElement, spec: LiveFormulaS
     const token = target.closest<HTMLElement>('[data-param]') ?? wrapper?.querySelector<HTMLElement>('[data-param]');
     if (!token || !container.contains(token)) return null;
     const binding = bindings.get(token.dataset.param ?? '');
-    return binding ? { element: wrapper && container.contains(wrapper) ? wrapper : token, binding } : null;
+    return binding ? { element: wrapper && container.contains(wrapper) ? wrapper : token, binding:hooks.resolveBinding?.(binding)??binding } : null;
   };
   const flush = (now: number) => {
     if (!pending) return;

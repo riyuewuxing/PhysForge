@@ -245,7 +245,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "电源内阻 r",
         "unit": "Ω",
         "min": 0,
-        "max": 5,
+        "max": 10000,
         "step": 0.2,
         "precision": 2
       }
@@ -288,7 +288,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "电源内阻 r",
         "unit": "Ω",
         "min": 0,
-        "max": 5,
+        "max": 10000,
         "step": 0.2,
         "precision": 2
       }
@@ -310,7 +310,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "定值电阻 R₁",
         "unit": "Ω",
         "min": 1,
-        "max": 20,
+        "max": 10000,
         "step": 1,
         "precision": 2
       },
@@ -351,7 +351,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "paramKey": "capacitance",
         "label": "电容 C",
         "unit": "F",
-        "min": 0.01,
+        "min": 0.000001,
         "max": 0.5,
         "step": 0.01,
         "precision": 3
@@ -385,7 +385,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "电源内阻 r",
         "unit": "Ω",
         "min": 0,
-        "max": 5,
+        "max": 10000,
         "step": 0.2,
         "precision": 2
       },
