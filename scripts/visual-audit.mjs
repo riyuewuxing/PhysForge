@@ -4895,7 +4895,21 @@ async function auditV4VisualClosure(browser,origin,phase){
         const f=JSON.parse(stage?.dataset.e10SolenoidBounds||'null'),b=f?.body,s=f?.safe;
         if(!stage||!formula||!b?.visible||!s)return false;
         const a=stage.getBoundingClientRect(),p=formula.getBoundingClientRect();
-        return formula.dataset.layout==='docked'&&p.width>0&&p.height>0&&(a.right<=p.left+1||p.right<=a.left+1||a.bottom<=p.top+1||p.bottom<=a.top+1)&&f.mode==='body'&&f.fitOverlaps===0&&b.left>=s.left-1&&b.right<=s.right+1&&b.top>=s.top-1&&b.bottom<=s.bottom+1;
+        const canvas=stage.querySelector('canvas');
+        if(!canvas||!f.viewport||f.viewport.width!==canvas.clientWidth||f.viewport.height!==canvas.clientHeight||Math.abs(canvas.clientWidth-a.width)>2||Math.abs(canvas.clientHeight-a.height)>2)return false;
+        const overlays=['[data-testid="fullscreen-formula"]','[data-testid="fullscreen-controls"]','[data-testid="e10-legend-stack"]'].flatMap(sel=>{
+          const el=document.querySelector(sel);if(!el)return [];
+          const r=el.getBoundingClientRect(),style=getComputedStyle(el);
+          if(!r.width||!r.height||style.display==='none'||style.visibility==='hidden'||r.right<=a.left||r.left>=a.right||r.bottom<=a.top||r.top>=a.bottom)return [];
+          return [{left:r.left-a.left,right:r.right-a.left,top:r.top-a.top,bottom:r.bottom-a.top}];
+        });
+        if(overlays.length!==f.overlays.length||overlays.some((r,i)=>Object.keys(r).some(k=>Math.abs(r[k]-f.overlays[i][k])>1)))return false;
+        const labels=[...stage.querySelectorAll('.pf-3d-label')].filter(n=>getComputedStyle(n).visibility!=='hidden'&&n.getBoundingClientRect().width>0).map(n=>({text:n.textContent?.trim(),r:n.getBoundingClientRect()}));
+        if(!['v','a洛','B'].every(t=>labels.some(n=>n.text===t)))return false;
+        for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){
+          const u=labels[i].r,v=labels[j].r;if(u.right+4>v.left&&v.right+4>u.left&&u.bottom+2>v.top&&v.bottom+2>u.top)return false;
+        }
+        return formula.dataset.layout==='docked'&&p.width>0&&p.height>0&&(a.right<=p.left+1||p.right<=a.left+1||a.bottom<=p.top+1||p.bottom<=a.top+1)&&f.mode==='body'&&f.fitOverlaps===0&&s.left>=0&&s.top>=0&&s.right<=canvas.clientWidth&&s.bottom<=canvas.clientHeight&&b.left>=s.left-1&&b.right<=s.right+1&&b.top>=s.top-1&&b.bottom<=s.bottom+1;
       },null,{timeout:15000});
       const evidence=await page.evaluate(()=>{
         const stage=document.querySelector('[data-testid="three-stage-container"]'),formula=document.querySelector('[data-testid="fullscreen-formula"]');

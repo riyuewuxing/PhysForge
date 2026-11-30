@@ -1201,7 +1201,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             const bounds=projectFusionFrame(magneticScenePoints,view,rw,rh);
             if(solenoid){
               const body=projectFusionFrame(magneticBodyPoints,view,rw,rh);
-              container.dataset.e10SolenoidBounds=JSON.stringify({bounds,body,safe,mode,samples:magneticScenePoints.length,bodySamples:magneticBodyPoints.length,fitSamples:fitPoints.length,overlays:magneticSceneObstacles,overlaps:magneticSceneObstacles.filter(r=>e10ProjectedCloudOverlaps(magneticScenePoints,view,rw,rh,r,15)).length,fitOverlaps:magneticSceneObstacles.filter(r=>e10ProjectedCloudOverlaps(fitPoints,view,rw,rh,r,15)).length});
+              container.dataset.e10SolenoidBounds=JSON.stringify({viewport:{width:rw,height:rh},bounds,body,safe,mode,samples:magneticScenePoints.length,bodySamples:magneticBodyPoints.length,fitSamples:fitPoints.length,overlays:magneticSceneObstacles,overlaps:magneticSceneObstacles.filter(r=>e10ProjectedCloudOverlaps(magneticScenePoints,view,rw,rh,r,15)).length,fitOverlaps:magneticSceneObstacles.filter(r=>e10ProjectedCloudOverlaps(fitPoints,view,rw,rh,r,15)).length});
               delete container.dataset.e10WireBounds;
             }else{
               container.dataset.e10WireBounds=JSON.stringify({bounds,safe});
