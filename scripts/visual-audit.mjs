@@ -1612,8 +1612,8 @@ async function auditF10Rolling(page,offline,select){
    if(JSON.stringify(actual)!==JSON.stringify(ids))throw Error('F10 formula mode '+actual.join(','));
    const overflow=()=>card.locator('[data-formula-id] .overflow-x-auto').evaluateAll(nodes=>nodes.map(n=>({id:n.parentElement?.dataset.formulaId,w:n.clientWidth,sw:n.scrollWidth})).filter(x=>x.sw>x.w+1));
    const on=await toggle.getAttribute('aria-pressed')==='true';if(on)await toggle.click();
-   let bad=await overflow();if(bad.length)throw Error('F10 symbolic formula clipping '+JSON.stringify(bad));
-   await toggle.click();bad=await overflow();if(bad.length)throw Error('F10 numeric formula clipping '+JSON.stringify(bad));if(!on)await toggle.click();
+   let bad=await overflow();if(bad.length||await card.locator('.katex-error').count())throw Error('F10 symbolic formula clipping or invalid KaTeX '+JSON.stringify(bad));
+   await toggle.click();bad=await overflow();if(bad.length||await card.locator('.katex-error').count())throw Error('F10 numeric formula clipping or invalid KaTeX '+JSON.stringify(bad));if(!on)await toggle.click();
  };
  const exported=async(name,labels)=>{
    if(offline)return;
@@ -4788,7 +4788,7 @@ async function main() {
   try {
     browser = await launchBrowser();
     const focus=process.env.PHYSFORGE_VISUAL_FOCUS??'';
-    if(focus&&!['F11','F12','P0','FORMULA'].includes(focus))throw Error('Unknown visual focus '+focus);
+    if(focus&&!['F10','F11','F12','P0','FORMULA'].includes(focus))throw Error('Unknown visual focus '+focus);
     if(focus==='P0'){
       if(phase==='offline')throw Error('P0 focus requires online local-browser scenarios');
       await auditP0Focus(browser,origin,consoleErrors,pageErrors,failedResponses,externalRequests);
@@ -4798,6 +4798,36 @@ async function main() {
       if(phase==='offline')throw Error('Formula focus requires online local-browser scenarios');
       await auditP0FormulaFocus(browser,origin,consoleErrors,pageErrors,failedResponses,externalRequests);
       return;
+    }
+    if(focus==='F10'){
+      if(phase!=='offline'){
+        const context=await browser.newContext({viewport:VIEWPORT,deviceScaleFactor:1,serviceWorkers:'block'}),page=await context.newPage();
+        page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});page.on('pageerror',e=>pageErrors.push(e.message));
+        page.on('response',r=>{if(r.status()>=400)failedResponses.push(r.status()+' '+r.url());});
+        page.on('request',r=>{if(/^https?:/i.test(r.url())&&!r.url().startsWith(origin))externalRequests.push(r.url());});
+        try{
+          const url=new URL(origin);url.searchParams.set('model','comp-rigid-rolling-slip');
+          await page.goto(url.toString(),{waitUntil:'networkidle'});
+          await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='comp-rigid-rolling-slip',null,{timeout:20000});
+          combined.f10Report=await auditF10Rolling(page,false,id=>selectPreset(page,id,true));
+        }finally{await context.close();}
+        if(consoleErrors.length||pageErrors.length||failedResponses.length||externalRequests.length)throw Error('F10 online errors '+JSON.stringify({consoleErrors,pageErrors,failedResponses,externalRequests}));
+      }
+      if(phase!=='online'){
+        const file=path.join(OUT_DIR,'H60_F10_offline.html');
+        execFileSync(process.execPath,[path.resolve(SCRIPT_DIR,'../apps/singlefile-exporter/export.mjs'),'--model','comp-rigid-rolling-slip','--preset','solid-sphere-slip-to-roll','--out',file],{stdio:'inherit'});
+        const context=await browser.newContext({viewport:VIEWPORT,offline:true}),page=await context.newPage(),errors=[],network=[];
+        page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+        page.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url());});
+        try{
+          await page.goto(pathToFileURL(file).href);
+          const result=await auditF10Rolling(page,true,id=>page.locator('[data-preset-id="'+id+'"]').click());
+          if(errors.length||network.length)throw Error('F10 offline errors '+JSON.stringify({errors,network}));
+          combined.f10OfflineReport={...result,errors,network};
+        }finally{await context.close();}
+      }
+      fs.writeFileSync(path.join(OUT_DIR,'summary-f10-focus.json'),JSON.stringify(combined,null,2));
+      console.log(JSON.stringify(combined,null,2));console.log('VISUAL_F10_FOCUS: PASS');return;
     }
     if(focus==='F12'){
       if(phase!=='offline'){
