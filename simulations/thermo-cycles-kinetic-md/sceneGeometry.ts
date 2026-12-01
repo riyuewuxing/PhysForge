@@ -11,6 +11,13 @@ const niceMax=(v:number)=>{
   return s*(r<=1?1:r<=2?2:r<=5?5:10);
 };
 export { THERMAL_BOUNDS } from './sceneBounds.js';
+// Control rails are shared by authored geometry and inverse drag mappings.
+export const MD_SPEED_RAIL={x:-2.34,y0:-.83,y1:.72,min:.5,max:2};
+export const CARNOT_T_RAIL={x0:-1.85,x1:-.25,y:-1.66,min:400,max:900};
+export const INVALID_T_AXIS={x0:-1.5,width:3,maxK:1000,yHot:.54,yCold:.02};
+export const mdSpeedRailY=(speed:number)=>MD_SPEED_RAIL.y0+(speed-MD_SPEED_RAIL.min)/(MD_SPEED_RAIL.max-MD_SPEED_RAIL.min)*(MD_SPEED_RAIL.y1-MD_SPEED_RAIL.y0);
+export const carnotRailX=(temp:number)=>CARNOT_T_RAIL.x0+(temp-CARNOT_T_RAIL.min)/(CARNOT_T_RAIL.max-CARNOT_T_RAIL.min)*(CARNOT_T_RAIL.x1-CARNOT_T_RAIL.x0);
+export const invalidTemperatureX=(temp:number)=>INVALID_T_AXIS.x0+INVALID_T_AXIS.width*temp/INVALID_T_AXIS.maxK;
 export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
   const marks:ThermalMark[]=[];
   const push=(primitive:DiagramPrimitive,tone:Tone='ink',textSlot?:AnchoredDiagramTextSlot)=>marks.push({primitive,tone,...(textSlot?{textSlot}:{})});
@@ -25,6 +32,8 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
     for(const q of s.particles){const a=map(q);circle(a.x,a.y,q.radius*w/L,q.mass>2?'pollen':'gas');}
     text(x+w/2,-1.23,'总动能 '+num(s.kineticEnergy)+'（约化单位）');
     text(x+w/2,-1.43,'初速倍率 '+p.mdSpeedScale.toFixed(2)+'×（非温度倍率）','ink','middle',{widthWorld:2.12,compactText:'初速 '+p.mdSpeedScale.toFixed(2)+'×（非温度倍率）'});
+    line(MD_SPEED_RAIL.x,MD_SPEED_RAIL.y0,MD_SPEED_RAIL.x,MD_SPEED_RAIL.y1,'grid');
+    circle(MD_SPEED_RAIL.x,mdSpeedRailY(p.mdSpeedScale),.035,'work');
     const stats=computeSpeedStatistics(s.particles),top=stats.bins.at(-1)!.hi;
     const hx=.32,hy=-.95,hw=1.92,hh=1.75;
     const ymax=niceMax(Math.max(.01,...stats.bins.map(b=>Math.max(b.fraction,b.expectedFraction)))*1.05);
@@ -50,13 +59,13 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
   if(!c.valid){
     text(0,1.24,'当前参数无有效热机循环','alert','middle',{widthWorld:4.4});
     text(0,1.02,'卡诺要求 T_H > T_C > 0；体积比 > 1','alert','middle',{widthWorld:4.4});
-    const hi=niceMax(Math.max(1,p.tHotK,p.tColdK)*1.05),x0=-1.50,w=3.00;
-    const X=(t:number)=>x0+w*t/hi;
+    const {maxK:hi,x0,width:w,yHot,yCold}=INVALID_T_AXIS;
+    const X=invalidTemperatureX;
     line(x0,-.55,x0+w,-.55);
     for(let i=0;i<=4;i++){const x=x0+w*i/4;line(x,-.55,x,-.60);text(x,-.74,num(hi*i/4),'ink','middle',{widthWorld:.66});}
     text(0,-.96,'请求温度 / K');
-    line(x0,.54,X(p.tHotK),.54,'heat');circle(X(p.tHotK),.54,.035,'heat');text(x0,.70,'T_H = '+num(p.tHotK)+' K','heat','start');
-    line(x0,.02,X(p.tColdK),.02,'cool');circle(X(p.tColdK),.02,.035,'cool');text(x0,.18,'T_C = '+num(p.tColdK)+' K','cool','start');
+    line(x0,yHot,X(p.tHotK),yHot,'heat');circle(X(p.tHotK),yHot,.035,'heat');text(x0,.70,'T_H = '+num(p.tHotK)+' K','heat','start');
+    line(x0,yCold,X(p.tColdK),yCold,'cool');circle(X(p.tColdK),yCold,.035,'cool');text(x0,.18,'T_C = '+num(p.tColdK)+' K','cool','start');
     text(0,-1.20,'保留请求参数 · 不生成 P–V 路径或效率','alert','middle',{widthWorld:4.4});
     return {marks,stats:null};
   }
@@ -72,7 +81,11 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
     if(i>0){line(x0,Y,x1,Y,'grid',true);}
   }
   text((x0+x1)/2,-1.27,'V / L  ·  顺时针净功为正');
-  if(p.mode==='cycle-carnot')text((x0+x1)/2,-1.45,'T_H = '+num(p.tHotK)+' K','heat','middle',{widthWorld:2.12});
+  if(p.mode==='cycle-carnot'){
+    text((x0+x1)/2,-1.45,'T_H = '+num(p.tHotK)+' K','heat','middle',{widthWorld:2.12});
+    line(CARNOT_T_RAIL.x0,CARNOT_T_RAIL.y,CARNOT_T_RAIL.x1,CARNOT_T_RAIL.y,'grid');
+    circle(carnotRailX(p.tHotK),CARNOT_T_RAIL.y,.035,'heat');
+  }
   const tones:Tone[]=['heat','work','cool','adiabat'];
   c.segments.forEach((seg,i)=>{
     const points=seg.points.map(map),tone=tones[i]!;

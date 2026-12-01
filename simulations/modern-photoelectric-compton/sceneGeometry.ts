@@ -57,7 +57,7 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
    }
    circle(o.x,o.y,.029,'ink',true);
    text(o.x-v.incident.x*.55,.12,'pγ','incident','middle',{widthWorld:.38});
-   text(o.x+v.scattered.x*.67,v.scattered.y*.67+.14,'p′γ','scattered','middle',{widthWorld:.40});
+   text(o.x+v.scattered.x*.67,v.scattered.y*.67+(p.scatterAngleDeg>150?-.16:.14),'p′γ','scattered','middle',{widthWorld:.40});
    if(p.scatterAngleDeg>0){
      push({kind:'arc',cx:o.x,cy:o.y,r:.26,startAngle:0,endAngle:p.scatterAngleDeg*Math.PI/180},'scattered');
      const t=p.scatterAngleDeg*Math.PI/360;text(o.x+.34*Math.cos(t),o.y+.34*Math.sin(t),'θ','scattered');
@@ -116,16 +116,15 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  poly(curves.live.map(q=>({x:graphX(q.voltageV),y:graphY(q.currentMa)})),'current');
  if(pe.stoppingDefined){
    const stop=graphX(-pe.stoppingVoltageV);circle(stop,y,.025,'current');
-   line(stop,y,stop,y+.14,'current',true);text(stop,y+.19,'−Uc','current');
+   line(stop,y,stop,y+.14,'current',true);text(stop-.035,y+.20,'−Uc','current','end',{widthWorld:.40});
  }
  circle(graphX(p.anodeVoltageV),graphY(pe.currentMa),.033,'active',true);
  text(1.21,-.012,'U_AK（V） · 实点为当前值');
  const q=EK_PLOT;
- text(1.21,-.20,'最大初动能–频率（能量许可）');
+ text(1.21,-.20,'最大初动能–频率（纵轴 eV；能量许可）','ink','middle',{widthWorld:2.16,compactText:'最大初动能(eV)–频率'});
  line(q.x,q.y,q.x+q.width,q.y);line(q.x,q.y,q.x,q.y+q.height);
  for(const f of [0,4,8,12,16]){line(ekX(f),q.y,ekX(f),q.y-.027);text(ekX(f),q.y-.10,String(f),'ink','middle',{widthWorld:.42});}
  for(const k of [2,4,6]){line(q.x,ekY(k),q.x+q.width,ekY(k),'grid',true);text(q.x-.055,ekY(k),String(k),'ink','end',{widthWorld:.32});}
- text(q.x-.055,q.y+q.height+.07,'eV','ink','end',{widthWorld:.32});
  if(curves.energyLine.length)poly(curves.energyLine.map(a=>({x:ekX(a.frequency14),y:ekY(a.kineticEv)})),'current');
  if(curves.cutoff14<=q.fMax){const cx=ekX(curves.cutoff14);circle(cx,q.y,.023,'current');line(cx,q.y,cx,q.y+.14,'current',true);text(cx,q.y+.19,'ν₀','current');}
  if(curves.kinematicPoint){const a=curves.kinematicPoint;circle(ekX(a.frequency14),ekY(a.kineticEv),.030,'active',pe.emissionActive);}

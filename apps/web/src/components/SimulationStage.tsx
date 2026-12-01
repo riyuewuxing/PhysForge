@@ -1630,10 +1630,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (p.meta.id === 'astro-orbital-mechanics' && h.id === 'periapsis-speed' && latestRef.current.presentationMode &&
               document.querySelector('[data-testid="fullscreen-formula"]')?.getAttribute('data-layout') !== 'docked');
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
-          // Compact classroom diagrams already have these numerical readouts.
+          // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
-          const compactClassroom = latestRef.current.presentationMode && getPixelsPerMeter(vp) < 95;
-          const redundantCompactLabel = compactClassroom && (
+          const redundantAnchoredLabel = (
             (p.meta.id === 'modern-photoelectric-compton' && ['anode-voltage-point','incident-wavelength','compton-scatter-angle'].includes(h.id) && readDisplayedLayers().has('apparatus')) ||
             (p.meta.id === 'thermo-cycles-kinetic-md' && ['md-speed-scale','carnot-t-hot'].includes(h.id) && readDisplayedLayers().has('mainView'))
           );
@@ -1650,7 +1649,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.textBaseline = 'middle';
             ctx.fillText(h.label, labelX + 7, labelY - 2);
             ctx.textBaseline = 'alphabetic';
-          } else if (showHandle && !redundantCompactLabel) {
+          } else if (showHandle && !redundantAnchoredLabel) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
             const isPhotoelectricSample = plugin.meta.id === 'modern-photoelectric-compton' && h.id === 'anode-voltage-point';
             const textWidth = ctx.measureText(h.label).width;

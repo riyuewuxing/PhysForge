@@ -36,6 +36,18 @@ describe('N01 physically anchored classroom labels',()=>{
       expect(modernPhotoelectricComptonPlugin.exportDiagramIR!(s,p).primitives).toEqual(g.marks.map(m=>m.primitive));
     }
   });
+  it('separates antiparallel momentum labels and states the energy-axis unit in the title',()=>{
+    const p2=resolvePluginParams(modernPhotoelectricComptonPlugin.paramSchema,photoelectricComptonPresets[7]!.params);
+    expect(p2.scatterAngleDeg).toBe(180);
+    const marks=quantumGeometry(createInitialState(p2),p2).marks;
+    const a=marks.find(m=>m.primitive.kind==='text'&&m.primitive.text==='pγ')?.primitive;
+    const b=marks.find(m=>m.primitive.kind==='text'&&m.primitive.text==='p′γ')?.primitive;
+    if(a?.kind!=='text'||b?.kind!=='text')throw Error('missing momentum label');
+    expect(narrow.toY(b.y)-narrow.toY(a.y)).toBeGreaterThan(12);
+    const title=quantumGeometry(s,p).marks.find(m=>m.primitive.kind==='text'&&m.primitive.text.includes('最大初动能–频率'));
+    expect(title?.textSlot?.compactText).toContain('eV');
+    expect(title?.primitive.kind==='text'&&title.primitive.text).toContain('纵轴 eV');
+  });
   it('retains the measured wavelength when the light is closed or ultraviolet',()=>{
     for(const p2 of [{...p,intensityRel:0},{...p,wavelengthNm:200}]){
       const text=quantumGeometry(createInitialState(p2),p2).marks.find(m=>m.primitive.kind==='text'&&m.primitive.x===-1.20&&m.primitive.y===1.28);

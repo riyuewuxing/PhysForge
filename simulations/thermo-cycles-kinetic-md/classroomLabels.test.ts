@@ -3,12 +3,29 @@ import { anchoredDiagramTextLayout, createWorldMapper, resolvePluginParams } fro
 import { createInitialState } from './engine.js';
 import { thermoCyclesKineticMdPlugin } from './plugin.js';
 import { thermoCycleMdPresets } from './presets.js';
-import { thermalGeometry } from './sceneGeometry.js';
+import { thermalGeometry, MD_SPEED_RAIL, CARNOT_T_RAIL, INVALID_T_AXIS, mdSpeedRailY, carnotRailX, invalidTemperatureX } from './sceneGeometry.js';
 
 const signed=(v:number)=>(v>0?'+':'')+(Math.abs(v)>=1000?v.toFixed(0):v.toFixed(1));
 const mapper=createWorldMapper({width:390,height:460,dpr:1,scale:.75,offsetX:19.5,offsetY:0});
 
 describe('T02 thermal ledger anchored classroom rendering',()=>{
+  it('keeps MD and both Carnot handle paths on their authored rails with exact inverse mappings',()=>{
+    const params=(i:number)=>resolvePluginParams(thermoCyclesKineticMdPlugin.paramSchema,thermoCycleMdPresets[i]!.params);
+    const md=params(0),m=thermoCyclesKineticMdPlugin.getControlHandles!(createInitialState(md),md)[0]!;
+    expect(m.position).toEqual({x:MD_SPEED_RAIL.x,y:mdSpeedRailY(md.mdSpeedScale)});
+    expect(m.onDrag(m.position)).toEqual({mdSpeedScale:1});
+    expect(m.onDrag({x:MD_SPEED_RAIL.x,y:MD_SPEED_RAIL.y1})).toEqual({mdSpeedScale:2});
+    const valid=params(1),v=thermoCyclesKineticMdPlugin.getControlHandles!(createInitialState(valid),valid)[0]!;
+    expect(v.position).toEqual({x:carnotRailX(valid.tHotK),y:CARNOT_T_RAIL.y});
+    expect(v.onDrag(v.position)).toEqual({tHotK:600});
+    expect(v.onDrag({x:carnotRailX(900),y:CARNOT_T_RAIL.y})).toEqual({tHotK:900});
+    const invalid=params(5),state=createInitialState(invalid),h=thermoCyclesKineticMdPlugin.getControlHandles!(state,invalid)[0]!;
+    expect(state.cycle.valid).toBe(false);
+    expect(h.position).toEqual({x:invalidTemperatureX(invalid.tHotK),y:INVALID_T_AXIS.yHot});
+    expect(h.onDrag(h.position)).toEqual({tHotK:400});
+    const next={...invalid,...h.onDrag({x:invalidTemperatureX(600),y:INVALID_T_AXIS.yHot})};
+    expect(next.tHotK).toBe(600);expect(createInitialState(next).cycle.valid).toBe(true);
+  });
   it.each([1,2,6])('retains every ledger sign and number in the matching row/column for preset %s',idx=>{
     const p=resolvePluginParams(thermoCyclesKineticMdPlugin.paramSchema,thermoCycleMdPresets[idx]!.params);
     const s=createInitialState(p),g=thermalGeometry(s,p),c=s.cycle;
