@@ -32,7 +32,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   getControlHandles:(s,p)=>{
     if(s.t>0)return [];
     const {point,t}=springCoordinates(p);
-    return [{id:'initial-compression',label:'x₀='+p.initialComp.toFixed(1)+'m',position:point(s.s1,BLOCK_HEIGHT/2),handleKind:'point',color:'#38bdf8',onDrag:wp=>({initialComp:Number(Math.max(0,Math.min(1.8,-(wp.x*t.x+wp.y*t.y))).toFixed(1))})}];
+    return [{id:'initial-compression',label:'x₀='+p.initialComp.toFixed(1)+'m',position:point(s.s1,BLOCK_HEIGHT+.16),handleKind:'point',color:'#38bdf8',onDrag:wp=>({initialComp:Number(Math.max(0,Math.min(1.8,-(wp.x*t.x+wp.y*t.y))).toFixed(1))})}];
   },
   getForceVectors:springForceVectors,
   referenceFrames: [

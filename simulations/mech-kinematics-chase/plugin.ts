@@ -138,7 +138,11 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     const tick=tickStep(span);
     for(let x=0;x<=span;x+=tick){line(x,-lane*.10,x,lane*.10,axis,1);text(x,-lane*.27,String(Number(x.toPrecision(5))),ink);}
     text(span,0,'x / m',ink,'left');
-    text(-extent*.055,lane*1.55,'A',blue,'left');text(-extent*.055,-lane*1.55,'B',pink,'left');
+    // When the cars are visible their own letters identify the lanes. A second
+    // fixed letter can collide with a car's position/speed readout near x=0.
+    if(!layers.has('cars')){
+      text(-extent*.055,lane*1.55,'A',blue,'left');text(-extent*.055,-lane*1.55,'B',pink,'left');
+    }
     if(layers.has('cars')){
       const size=Math.max(10,Math.min(30,m.len(extent*.035))),height=size*.62;
       for(const car of [{name:'A',x:s.xA,v:s.vA,a:s.aACurrent,y:lane,c:blue},{name:'B',x:s.xB,v:s.vB,a:s.aBCurrent,y:-lane,c:pink}]){

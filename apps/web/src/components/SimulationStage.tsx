@@ -1571,7 +1571,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 ? '#075985'
                 : p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field'
                   ? '#92400e'
-                  : undefined
+                  : p.meta.id === 'astro-orbital-mechanics' && h.id === 'periapsis-speed'
+                    ? '#166534'
+                    : p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression'
+                      ? '#075985'
+                      : undefined
             : undefined;
           // S02 uses matching magnetic/electric cue colors on white Canvas.
           // The hover tooltip retains its bright semantic text on its dark card.
@@ -1608,7 +1612,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           }
           // S02's electric handle lies to the left of the chamber. Put its
           // label outside the field region, without changing the drag anchor.
-          const labelOutsideLeft = p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field';
+          const labelOutsideLeft = (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') ||
+            (p.meta.id === 'astro-orbital-mechanics' && h.id === 'periapsis-speed' && latestRef.current.presentationMode);
+          const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           if (showHandle && hovered) {
             const labelWidth = ctx.measureText(h.label).width + 14;
             const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14;
@@ -1625,8 +1631,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           } else if (showHandle) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
             const isPhotoelectricSample = plugin.meta.id === 'modern-photoelectric-compton' && h.id === 'anode-voltage-point';
-            const labelX = labelOutsideLeft ? Math.max(6, sPos.x - 10 - ctx.measureText(h.label).width) : sPos.x + 10;
-            ctx.fillText(h.label, labelX, sPos.y + (isPhotoelectricSample ? -12 : 4));
+            const textWidth = ctx.measureText(h.label).width;
+            const labelX = springCompressionLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
+              labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10;
+            ctx.fillText(h.label, labelX, sPos.y + (isPhotoelectricSample || springCompressionLabel ? -12 : 4));
           }
         }
         ctx.restore();
