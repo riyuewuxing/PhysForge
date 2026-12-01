@@ -32,7 +32,7 @@ describe('B2 presentation-only camera and lamp material',()=>{
   it('fits every preset in the measured portrait workbench lane without rescaling either axis independently',()=>{
     for(const preset of circuitDcCapacitorMnaPlugin.presets){
       const p=resolvePluginParams<CircuitParams>(circuitDcCapacitorMnaPlugin.paramSchema,preset.params);
-      for(const [width,height,lane] of [[720,976,419],[976,528,675],[1392,852,1091],[796,342,495]]){
+      for(const [width,height,lane] of [[720,976,419],[976,528,675],[1392,852,1091],[796,342,495]] as const){
         const vp={width,height,dpr:1,...resolveCircuitWorkbenchCamera(p,width,height,lane)};
         const m=createWorldMapper(vp),divider=p.topology==='divider-lamp';
         const left=divider?-2.30:-2.05,right=divider?2.45:2.05;

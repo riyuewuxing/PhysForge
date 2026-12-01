@@ -101,7 +101,9 @@ describe('S03 mode-specific control consistency',()=>{
       const fields=stseEmLaunchRegenBrakePlugin.getParamFields!(p);
       for(const f of fields){
         if(f.kind!=='number'||f.min===undefined||f.step===undefined||f.max===undefined)continue;
-        const value=Number(p[f.key]);
+        if(!Object.prototype.hasOwnProperty.call(p,f.key))throw Error('Missing numeric preset field '+f.key);
+        const value=p[f.key as keyof EmLaunchRegenParams];
+        if(typeof value!=='number')throw Error('Non-numeric preset field '+f.key);
         expect(value).toBeGreaterThanOrEqual(f.min);
         expect(value).toBeLessThanOrEqual(f.max);
         const k=(value-f.min)/f.step;

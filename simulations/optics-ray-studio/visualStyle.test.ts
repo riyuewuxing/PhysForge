@@ -44,7 +44,7 @@ describe('B3 hero presentation geometry',()=>{
     for(const preset of opticsRayStudioPlugin.presets){
       const p=resolvePluginParams<OpticsParams>(opticsRayStudioPlugin.paramSchema,preset.params);
       const b=p.sceneMode==='tir-interface'?{minX:-TIR_WINDOW.halfWidth,maxX:TIR_WINDOW.halfWidth,minY:-TIR_WINDOW.halfHeight,maxY:TIR_WINDOW.halfHeight}:opticalScene(createInitialState(p),p).bounds;
-      for(const [width,height,lane] of [[720,976,419],[976,528,675],[796,342,495]]){
+      for(const [width,height,lane] of [[720,976,419],[976,528,675],[796,342,495]] as const){
         const m=createWorldMapper({width,height,dpr:1,...resolveOpticsSliceCamera(p,width,height,lane)});
         expect(m.toX(b.minX)).toBeGreaterThan(12);
         expect(m.toX(b.maxX)).toBeLessThan(lane-12);
