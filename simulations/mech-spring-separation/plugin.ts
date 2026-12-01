@@ -2,7 +2,7 @@ import { degToRad } from '@physforge/physics-core';
 import { createWorldMapper,defineSimulationPlugin,resolveAndDrawLabels,type ParamFieldSpec } from '@physforge/sim-sdk';
 import { springSepPresets } from './presets.js';
 import { checkInvariants,computeObservables,createInitialState,stepSpringSeparation,type SpringSepParams,type SpringSepState } from './engine.js';
-import { springDiagram,springForceVectors,springCoordinates,springInitialView,fitSpringViewport,springBoundsFit,BLOCK_HEIGHT,type SpringRole } from './diagram.js';
+import { springDiagram,springForceVectors,springCoordinates,springInitialView,fitSpringViewport,springBoundsFit,BLOCK_HEIGHT,BLOCK_WIDTH,type SpringRole } from './diagram.js';
 const paramSchema: readonly ParamFieldSpec<SpringSepParams>[] = [
   { key: 'mass1', kind: 'number', label: '连簧物块 m₁', unit: 'kg', min: 0.5, max: 5, step: 0.5, defaultValue: 1 },
   { key: 'mass2', kind: 'number', label: '接触物块 m₂', unit: 'kg', min: 0.5, max: 5, step: 0.5, defaultValue: 2 },
@@ -102,7 +102,13 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
       }else if(q.kind==='arc'){
         const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,m.len(q.r),-q.startAngle,-q.endAngle,true);ctx.stroke();
       }else if(q.kind==='text'){
-        const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});
+        const c=m.toScreen(q.x,q.y);
+        // A block identifier belongs to its own block, not an arbitrary free label slot.
+        if(q.text==='m₁'||q.text==='m₂'){
+          const fontSize=Math.min(13,Math.max(8,m.len(BLOCK_HEIGHT)*.68));
+          ctx.font=fontSize+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+          ctx.fillText(q.text,c.x,c.y,Math.max(1,m.len(BLOCK_WIDTH)*.8));
+        }else labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});
       }
       ctx.restore();
     }

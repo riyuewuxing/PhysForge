@@ -73,8 +73,8 @@ export function chaseFitViewport(s:KinematicsChaseState,p:KinematicsChaseParams,
     offsetX:(left+right)/2-.45*v.width-(b.minX+b.maxX)*ppm/2,
     offsetY:(top+bottom)/2-.5*v.height+(b.minY+b.maxY)*ppm/2};
 }
-function tickStep(span:number):number{
-  const raw=span/8,pow=10**Math.floor(Math.log10(raw)),r=raw/pow;
+function tickStep(span:number,minimumStep=0):number{
+  const raw=Math.max(span/8,minimumStep),pow=10**Math.floor(Math.log10(raw)),r=raw/pow;
   return (r<=1?1:r<=2?2:r<=5?5:10)*pow;
 }
 export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<KinematicsChaseParams,KinematicsChaseState>({
@@ -135,7 +135,10 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     line(-extent*.08,0,span,0,axis,1.5);
     line(-extent*.08,lane,span,lane,axis,1,true);
     line(-extent*.08,-lane,span,-lane,axis,1,true);
-    const tick=tickStep(span);
+    // Keep physical tick spacing readable at narrow widths or long-run zoom.
+    ctx.font='12px system-ui';
+    const minTickPx=Math.max(26,ctx.measureText(String(Number(span.toPrecision(5)))).width+10);
+    const tick=tickStep(span,minTickPx/Math.max(1e-9,m.ppm));
     for(let x=0;x<=span;x+=tick){line(x,-lane*.10,x,lane*.10,axis,1);text(x,-lane*.27,String(Number(x.toPrecision(5))),ink);}
     text(span,0,'x / m',ink,'left');
     // When the cars are visible their own letters identify the lanes. A second

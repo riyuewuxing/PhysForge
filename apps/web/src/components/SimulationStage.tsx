@@ -1619,7 +1619,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           // S02's electric handle lies to the left of the chamber. Put its
           // label outside the field region, without changing the drag anchor.
           const labelOutsideLeft = (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') ||
-            (p.meta.id === 'astro-orbital-mechanics' && h.id === 'periapsis-speed' && latestRef.current.presentationMode);
+            (p.meta.id === 'astro-orbital-mechanics' && h.id === 'periapsis-speed' && latestRef.current.presentationMode &&
+              document.querySelector('[data-testid="fullscreen-formula"]')?.getAttribute('data-layout') !== 'docked');
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           if (showHandle && hovered) {
             const labelWidth = ctx.measureText(h.label).width + 14;
