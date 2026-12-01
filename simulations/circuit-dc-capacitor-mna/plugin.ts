@@ -629,8 +629,8 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
     }
     if(params.topology==='series-parallel-dynamic')return [{
       id:'parallel-kcl',label:'并联分流与等效电阻',
-      latex:'I=I_2+I_p,\\quad R_{eq}=R_1+\\frac{R_2R_p}{R_2+R_p}',
-      substitutedLatex:`I=${state.totalCurrent.toFixed(3)}\\text{ A},\\quad I_2=${state.branchCurrent1.toFixed(3)}\\text{ A},\\quad I_p=${state.branchCurrent2.toFixed(3)}\\text{ A}`
+      latex:'\\begin{gathered}I=I_2+I_p\\\\ R_{eq}=R_1+\\frac{R_2R_p}{R_2+R_p}\\end{gathered}',
+      substitutedLatex:`\\begin{aligned}I&=${state.totalCurrent.toFixed(3)}\\text{ A}\\\\ I_2&=${state.branchCurrent1.toFixed(3)}\\text{ A}\\\\ I_p&=${state.branchCurrent2.toFixed(3)}\\text{ A}\\end{aligned}`
     }];
     if(params.topology==='nonlinear-lamp-diode')return [{
       id:'nonlinear-load',label:params.switchClosed?'肖克利二极管（指数限幅近似）':'小灯泡幂律近似',

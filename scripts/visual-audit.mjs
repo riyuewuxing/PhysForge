@@ -5107,7 +5107,7 @@ async function auditFormulaLayout(browser,origin){
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
   page.on('request',r=>{if(/^https?:/i.test(r.url())&&!r.url().startsWith(origin))externalRequests.push(r.url())});
   const measure=()=>page.getByTestId('formula-card').evaluate(card=>({
-    items:[...card.querySelectorAll('[data-formula-id]')].map(item=>({id:item.dataset.formulaId,rows:[...item.querySelectorAll(':scope > .overflow-x-auto')].map(n=>({available:n.clientWidth,required:n.scrollWidth,tex:n.querySelector('annotation[encoding="application/x-tex"]')?.textContent??'',rendered:!!n.querySelector('.katex')}))})),
+    items:[...card.querySelectorAll('[data-formula-id]')].map(item=>({id:item.dataset.formulaId,rows:[...item.querySelectorAll(':scope > .overflow-x-auto')].map(n=>({available:n.clientWidth,required:n.scrollWidth,availableHeight:n.clientHeight,requiredHeight:n.scrollHeight,tex:n.querySelector('annotation[encoding="application/x-tex"]')?.textContent??'',rendered:!!n.querySelector('.katex')}))})),
     katexErrors:card.querySelectorAll('.katex-error').length
   }));
   const save=()=>fs.writeFileSync(path.join(OUT_DIR,'summary-formula-layout.json'),JSON.stringify({viewport,models,allPresets,inventory,results,scope:'right control formula layout; not physical equation certification'},null,2));
@@ -5139,7 +5139,10 @@ async function auditFormulaLayout(browser,origin){
             if(!m.items.length||m.katexErrors)result.issues.push(mode+': missing formulas or KaTeX error');
             for(const f of m.items){
               if(!f.rows.length)result.issues.push(mode+': no rows '+f.id);
-              for(const row of f.rows)if(!row.rendered||!row.tex||row.available<1||row.required>row.available+1)result.issues.push(mode+': '+f.id+' '+row.available+'/'+row.required);
+              for(const row of f.rows){
+                if(!row.rendered||!row.tex||row.available<1||row.required>row.available+1)result.issues.push(mode+': '+f.id+' '+row.available+'/'+row.required);
+                if(['builder-circuit-mna','builder-optics-ray'].includes(model)&&(row.availableHeight<1||row.requiredHeight>row.availableHeight))result.issues.push(mode+': '+f.id+' vertical '+row.availableHeight+'/'+row.requiredHeight);
+              }
             }
           }
           result.status=result.issues.length||errors.length||externalRequests.length?'FAIL':'PASS';
