@@ -9,7 +9,7 @@ export function inductionVisualPalette(projector: boolean) {
     rod: '#0369a1', rodCore: '#bae6fd', rod2: '#86198f', rod2Core: '#f5d0fe',
     rod2Label: '#86198f', note: '#475569'
   } : {
-    field: '#94a3b8', fieldAlpha: .62,
+    field: '#94a3b8', fieldAlpha: .46,
     load: '#fbbf24', loadLabel: '#fcd34d',
     current: '#f59e0b', currentLabel: '#fbbf24',
     force: '#ff8177', velocity: '#67e8f9', external: '#4ade80',
@@ -70,17 +70,21 @@ export function drawInductionRod(
   if(Math.abs(extent)>.5&&h>10){
     ctx.save();
     const edge=x+extent;
-    const g=ctx.createLinearGradient(x,0,edge,0);
-    g.addColorStop(0,tint+(projector?'26':'66'));
-    g.addColorStop(.46,tint+(projector?'0e':'30'));
-    g.addColorStop(1,tint+'00');
-    ctx.fillStyle=g;
-    ctx.fillRect(Math.min(edge,x),yTop+4,Math.abs(extent),h-8);
-    // A second soft elliptical layer avoids the flat rectangular impression.
+    if(projector){
+      const g=ctx.createLinearGradient(x,0,edge,0);
+      g.addColorStop(0,tint+'26');g.addColorStop(.46,tint+'0e');g.addColorStop(1,tint+'00');
+      ctx.fillStyle=g;ctx.fillRect(Math.min(edge,x),yTop+4,Math.abs(extent),h-8);
+    }
+    // Elliptical, feathered wake instead of a glowing rectangle. Negative
+    // extent mirrors it behind rightward motion; endpoints and vector signs
+    // are still supplied by the same physical model.
     ctx.translate(x,(yTop+yBot)/2);
-    ctx.scale(extent,h*.46);
+    ctx.scale(extent,h*.52);
     const soft=ctx.createRadialGradient(0,0,0,0,0,1);
-    soft.addColorStop(0,tint+(projector?'14':'38'));soft.addColorStop(1,tint+'00');
+    soft.addColorStop(0,tint+(projector?'14':'79'));
+    soft.addColorStop(.42,tint+(projector?'0c':'32'));
+    soft.addColorStop(.76,tint+(projector?'03':'0a'));
+    soft.addColorStop(1,tint+'00');
     ctx.fillStyle=soft;ctx.fillRect(0,-1,1,2);
     ctx.restore();
   }

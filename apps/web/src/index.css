@@ -633,3 +633,61 @@ input[type="range"].pf-slider::-moz-range-thumb {
     margin: 16px 24px 8px 68px;
   }
 }
+
+/* Reference-grade flagship material pass. Only the dark four-flagship shell
+   inherits these finishes. Keep the 48px/272px geometry, touch targets,
+   formula contents, and projector theme unchanged. */
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) {
+  --pf-glass-gradient: radial-gradient(ellipse at 12% 0%, rgba(238,244,255,.10), transparent 66%), linear-gradient(157deg, rgba(66,71,80,.88) 0%, rgba(44,48,56,.90) 45%, rgba(36,40,47,.93) 100%);
+  --pf-glass-shadow: 0 10px 28px rgba(0,0,0,.46), inset 0 1px 1px rgba(255,255,255,.23), inset 0 0 0 1px rgba(204,219,235,.035), inset 0 -1px 0 rgba(255,255,255,.07);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) :is([data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-formula"]) {
+  border-color: rgba(193,203,215,.22) !important;
+  border-radius: 13px;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="formula-card"] {
+  background: radial-gradient(ellipse at 48% 0%, rgba(140,151,168,.07), transparent 75%), linear-gradient(155deg, #16191f, #22262d);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.48), 0 1px 0 rgba(238,245,255,.05);
+  border-color: rgba(193,203,215,.15);
+  border-radius: 8px;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill {
+  background: linear-gradient(155deg, rgba(90,95,104,.62), rgba(41,45,52,.87));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 7px rgba(0,0,0,.2);
+  border-radius: 8px;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill:hover,
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill[aria-expanded="true"] {
+  background: linear-gradient(155deg, rgba(116,127,140,.70), rgba(52,60,70,.95));
+  border-color: rgba(103,232,249,.43);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button[aria-pressed="false"],
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button:not([aria-pressed]) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button:not([aria-pressed]):not(:hover) {
+  background-image: linear-gradient(150deg, rgba(255,255,255,.045), transparent);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="b2-potential-scale"] {
+  border-radius: 9px;
+  border-color: rgba(193,203,215,.22);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="b2-component-toolbar"] button[aria-pressed="true"] {
+  box-shadow: 0 0 10px rgba(34,211,238,.12), inset 0 1px 0 rgba(148,231,250,.16);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
+  background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
+  box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
+  background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
+  box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
+}
+[data-theme="chalkboard"] [data-e10-solenoid-presentation="true"] .pf-3d-label {
+  background: rgba(11,15,23,.56);
+  text-shadow: 0 1px 2px #080c12, 0 0 10px #080c12, 0 0 16px rgba(0,0,0,.82);
+}
+[data-theme="chalkboard"] [data-e10-solenoid-presentation="true"] :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+  background: linear-gradient(155deg, rgba(32,42,53,.82), rgba(10,16,25,.78));
+  border-color: rgba(160,188,209,.20);
+}

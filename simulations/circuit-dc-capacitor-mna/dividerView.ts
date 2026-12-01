@@ -92,7 +92,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
     }
     ctx.strokeStyle=paint;ctx.beginPath();ctx.moveTo(first.x,first.y);
     for(const p of ps.slice(1))ctx.lineTo(p.x,p.y);
-    if(!paper){ctx.shadowColor=from;ctx.shadowBlur=17;ctx.lineWidth=width*1.40;ctx.globalAlpha=.18;ctx.stroke();}
+    if(!paper){ctx.shadowColor=from;ctx.shadowBlur=19;ctx.lineWidth=width*1.55;ctx.globalAlpha=.21;ctx.stroke();}
     ctx.shadowBlur=paper?0:5;ctx.globalAlpha=1;ctx.lineWidth=width;ctx.stroke();
     if(!paper){ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.19)';ctx.lineWidth=Math.max(.6,width*.32);ctx.stroke();}
     ctx.restore();
@@ -177,7 +177,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   }
   // Actual I(U) law and operating point, in a dedicated lane inside the loop.
   const c1=s(pt(.70,-.02)),c2=s(pt(2.12,-.90)),w=c2.x-c1.x,h=c2.y-c1.y;
-  const card=ctx.createLinearGradient(c1.x,c1.y,c2.x,c2.y);card.addColorStop(0,paper?'#fff':'#394049');card.addColorStop(1,paper?'#eef2f6':'#20262e');
+  const card=ctx.createLinearGradient(c1.x,c1.y,c2.x,c2.y);card.addColorStop(0,paper?'#fff':'#4b525c');card.addColorStop(.38,paper?'#f8fafc':'#333a44');card.addColorStop(1,paper?'#eef2f6':'#222831');
   ctx.fillStyle=card;ctx.strokeStyle=paper?'#94a3b8':'#5c6570';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(c1.x,c1.y,w,h,Math.max(3,len(.06)));ctx.fill();ctx.stroke();
   const plotLeft=c1.x+w*.20,plotRight=c1.x+w*.90,plotTop=c1.y+h*.28,plotBottom=c1.y+h*.78;
   const maxU=Math.max(1,params.emf),samples=sampleDividerLampIvCurve(maxU,48),maxI=Math.max(.001,samples.at(-1)!.i);
@@ -186,7 +186,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   const curve=ctx.createLinearGradient(plotLeft,plotBottom,plotRight,plotTop);curve.addColorStop(0,low);curve.addColorStop(.5,dividerPotentialColor(maxU*.5,maxU,paper));curve.addColorStop(1,dividerPotentialColor(maxU,maxU,paper));
   const area=ctx.createLinearGradient(0,plotTop,0,plotBottom);area.addColorStop(0,paper?'rgba(146,64,14,.15)':'rgba(255,155,106,.22)');area.addColorStop(1,'rgba(103,232,249,.035)');
   ctx.fillStyle=area;ctx.beginPath();ctx.moveTo(plotLeft,plotBottom);samples.forEach(p=>{const q=cp(p.u,p.i);ctx.lineTo(q.x,q.y);});ctx.lineTo(plotRight,plotBottom);ctx.closePath();ctx.fill();
-  ctx.strokeStyle=curve;ctx.lineWidth=Math.max(1.5,len(.015));ctx.beginPath();samples.forEach((p,i)=>{const q=cp(p.u,p.i);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();
+  ctx.strokeStyle=curve;ctx.lineWidth=Math.max(1.5,len(.015));ctx.beginPath();samples.forEach((p,i)=>{const q=cp(p.u,p.i);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(!paper){ctx.shadowColor='#f0b18a';ctx.shadowBlur=7;}ctx.stroke();ctx.shadowBlur=0;
   const op=cp(lamp,state.branchCurrent2);ctx.fillStyle=warm;ctx.beginPath();ctx.arc(op.x,op.y,Math.max(2,len(.023)),0,Math.PI*2);ctx.fill();
   ctx.font='500 '+Math.max(8,Math.min(12,len(.065)))+'px system-ui, sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=ink;
   ctx.fillText('I–U 模型曲线',c1.x+w*.10,c1.y+h*.11);ctx.fillText('I/A',c1.x+w*.025,plotTop-h*.08);ctx.fillText(maxI.toFixed(2),c1.x+w*.025,plotTop);

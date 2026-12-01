@@ -23,10 +23,10 @@ export function resolveOpticsSliceCamera(params: OpticsParams, width: number, he
 export function heroBeamStyle(power:number,scale:number,paper:boolean) {
   if(!Number.isFinite(power)||power<=1e-12||!Number.isFinite(scale)||scale<=0)return null;
   const strength=Math.sqrt(Math.min(1,power));
-  return {outerWidth:(22+14*strength)*scale,outerAlpha:.006+.014*strength,
-    transitionWidth:(16+9*strength)*scale,transitionAlpha:.012+.021*strength,
-    middleWidth:(11+5*strength)*scale,middleAlpha:.02+.039*strength,
-    innerWidth:(7+4*strength)*scale,innerAlpha:.03+.05*strength,
+  return {outerWidth:(26+15*strength)*scale,outerAlpha:.009+.021*strength,
+    transitionWidth:(17+12*strength)*scale,transitionAlpha:.016+.034*strength,
+    middleWidth:(11+7*strength)*scale,middleAlpha:.024+.051*strength,
+    innerWidth:(7+5*strength)*scale,innerAlpha:.04+.065*strength,
     coreWidth:(3.3+2*strength)*scale,coreAlpha:paper?.55+.45*strength:.30+.70*strength,
     highlightWidth:(.8+1.2*strength)*scale,highlightAlpha:.15+.54*strength};
 }
@@ -55,8 +55,8 @@ export function drawTirMediumWindow(ctx:CanvasRenderingContext2D,left:number,rig
   if(!paper){
     // Reuse the exact same world-space polygon for the second material layer.
     const wash=ctx.createRadialGradient(hit.x,hit.y,0,hit.x,hit.y,Math.max(w*.54,hit.y-tintTop));
-    wash.addColorStop(0,'rgba(151,213,245,.13)');
-    wash.addColorStop(.48,'rgba(106,176,221,.055)');wash.addColorStop(1,'rgba(72,139,184,0)');
+    wash.addColorStop(0,'rgba(151,213,245,.19)');
+    wash.addColorStop(.48,'rgba(106,176,221,.075)');wash.addColorStop(1,'rgba(72,139,184,0)');
     ctx.fillStyle=wash;ctx.fill();
   }
   const lower=ctx.createLinearGradient(0,hit.y,0,tintBottom);
@@ -87,7 +87,7 @@ export function drawTirHeroRay(ctx:CanvasRenderingContext2D,from:Point,to:Point,
   if(!paper){
     // Keep each broad halo faint: the bright, softly blurred core supplies
     // the light, rather than an opaque-looking wide rectangular stripe.
-    ctx.globalAlpha=style.outerAlpha;ctx.lineWidth=style.outerWidth;ctx.shadowColor=color;ctx.shadowBlur=22*scale;ctx.stroke();
+    ctx.globalAlpha=style.outerAlpha;ctx.lineWidth=style.outerWidth;ctx.shadowColor=color;ctx.shadowBlur=25*scale;ctx.stroke();
     ctx.shadowBlur=0;ctx.globalAlpha=style.transitionAlpha;ctx.lineWidth=style.transitionWidth;ctx.stroke();
     ctx.globalAlpha=style.middleAlpha;ctx.lineWidth=style.middleWidth;ctx.stroke();
     ctx.globalAlpha=style.innerAlpha;ctx.lineWidth=style.innerWidth;ctx.stroke();
