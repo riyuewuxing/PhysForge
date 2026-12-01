@@ -4259,6 +4259,34 @@ async function auditP0Focus(browser, origin, consoleErrors, pageErrors, failedRe
       transmittance: document.querySelector('[data-testid="b3-interface-T"]')?.textContent?.trim()
     }));
     if (b3.presetId !== 'tir-water-air' || !b3.rendered) throw new Error(`P0 B3 refracted-ray state missing: ${JSON.stringify(b3)}`);
+    // A tall aligned equation must not create a nested vertical scrollbar.
+    // Check both symbolic and substituted rows; outer panel scroll is allowed.
+    const panelFormulaMetrics = async () => {
+      await page.evaluate(() => document.fonts.ready);
+      return page.getByTestId('formula-card').evaluate(card => ({
+        rows: [...card.querySelectorAll('[data-formula-id] .overflow-x-auto')].map(row => ({
+          width: row.clientWidth, height: row.clientHeight,
+          scrollWidth: row.scrollWidth, scrollHeight: row.scrollHeight,
+          math: row.querySelectorAll('.katex').length
+        })),
+        errors: card.querySelectorAll('.katex-error').length
+      }));
+    };
+    const formulaToggle = page.getByTestId('btn-toggle-formula-values');
+    const b3Symbolic = await panelFormulaMetrics();
+    await formulaToggle.click();
+    const b3Numeric = await panelFormulaMetrics();
+    await formulaToggle.click();
+    for (const metrics of [b3Symbolic, b3Numeric]) {
+      if (metrics.errors || !metrics.rows.length || metrics.rows.some(row =>
+        !row.math || row.width < 1 || row.height < 1 ||
+        row.scrollWidth > row.width + 1 || row.scrollHeight > row.height)) {
+        throw Error('B3 nested formula overflow: ' + JSON.stringify(metrics));
+      }
+    }
+    if (b3Numeric.rows.length <= b3Symbolic.rows.length) throw Error('B3 substituted formulas missing');
+    b3.formulaLayout = { symbolic: b3Symbolic, numeric: b3Numeric };
+    await page.locator('[data-testid="right-control-panel"] .pf-parameter-scroll').evaluate(node => { node.scrollTop = 0; });
     const b3Path = path.join(OUT_DIR, 'P0_GOLD_B3_refracted_ray_1024x576.png');
     await page.screenshot({ path: b3Path });
     report.goldScenarios.B3 = { presetId: b3.presetId, state: b3, screenshot: b3Path };
@@ -4281,6 +4309,26 @@ async function auditP0Focus(browser, origin, consoleErrors, pageErrors, failedRe
     });
     if (b2PresetId !== 'divider-lamp-measurement' || b2.inputs.sliderR !== 10.5 || b2.inputs.internalR !== 1.4 || b2Time === null || b2Time < 1.42) throw new Error(`P0 B2 parameter/time mismatch: ${JSON.stringify({ b2PresetId, b2Time, b2 })}`);
     if (!(b2.readouts.sourceTerminalVoltage > b2.readouts.lampVoltage && b2.readouts.lampVoltage > 0 && b2.readouts.lampCurrent > 0) || Math.abs(b2.readouts.outputPower - b2.readouts.lampVoltage * b2.readouts.lampCurrent) > 0.015) throw new Error(`P0 B2 independent power/readout check failed: ${JSON.stringify(b2.readouts)}`);
+    // Preserve all data and the expandable parameters. Verify reachability,
+    // rather than requiring a content-hiding, scrollbar-free inspector.
+    const b2Panel = page.getByTestId('right-control-panel');
+    const b2Scroll = b2Panel.locator('.pf-parameter-scroll');
+    const moreParameters = b2Panel.locator('details > summary').last();
+    await moreParameters.scrollIntoViewIfNeeded();
+    const b2Reachable = await moreParameters.evaluate(node => {
+      const p = node.closest('.pf-parameter-scroll');
+      const a = node.getBoundingClientRect(), b = p.getBoundingClientRect();
+      return a.top >= b.top - 1 && a.bottom <= b.bottom + 1 &&
+        a.left >= b.left - 1 && a.right <= b.right + 1;
+    });
+    if (!b2Reachable) throw Error('B2 extra parameters no longer reachable');
+    b2.panelLayout = await b2Scroll.evaluate(node => ({
+      clientHeight: node.clientHeight, scrollHeight: node.scrollHeight,
+      scrollbarWidth: getComputedStyle(node).scrollbarWidth,
+      sliders: [...node.querySelectorAll('section.pf-parameter-core input[type="range"]')].map(n => n.getBoundingClientRect().height)
+    }));
+    if (b2.panelLayout.sliders.some(height => height < 29)) throw Error('B2 compact slider hit area regressed');
+    await b2Scroll.evaluate(node => { node.scrollTop = 0; });
     const b2Path = path.join(OUT_DIR, 'P0_GOLD_B2_mna_1024x576.png');
     await page.screenshot({ path: b2Path });
     report.goldScenarios.B2 = { presetId: b2PresetId, timeSeconds: b2Time, sliderR: b2SliderR, internalR: b2InternalR, state: b2, screenshot: b2Path };
