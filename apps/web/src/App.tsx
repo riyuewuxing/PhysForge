@@ -133,24 +133,27 @@ const ClassroomApp: React.FC = () => {
   );
 
   const plugin = store.loadedPlugin;
-  // In a very short E04 workbench, expose either inspector or scope, not
-  // two overlapping floating instruments. Both remain one-click reachable.
-  const shortInductionWorkbench=()=>plugin.meta.id==='em-induction-double-rod'&&!store.fullscreenPresentation&&window.matchMedia('(max-height: 440px)').matches;
+  // E04 short workbenches and T02 tablet workbenches expose either inspector
+  // or scope when their floating instruments cannot coexist without occlusion.
+  const tabletThermalMd=plugin.meta.id==='thermo-cycles-kinetic-md'&&store.params.mode==='kinetic-md-box';
+  const workbenchInstrumentConflict=()=>!store.fullscreenPresentation&&(
+    (plugin.meta.id==='em-induction-double-rod'&&window.matchMedia('(max-height: 440px)').matches)||
+    (tabletThermalMd&&window.matchMedia('(min-width: 768px) and (max-width: 1023px)').matches));
   const toggleWorkbenchInspector=()=>{
     const open=!store.rightSidebarOpen;
-    if(open&&shortInductionWorkbench())store.setOscilloscopeCollapsed(true);
+    if(open&&workbenchInstrumentConflict())store.setOscilloscopeCollapsed(true);
     store.setRightSidebarOpen(open);
   };
   const toggleWorkbenchScope=()=>{
     const open=store.oscilloscopeCollapsed;
-    if(open&&shortInductionWorkbench())store.setRightSidebarOpen(false);
+    if(open&&workbenchInstrumentConflict())store.setRightSidebarOpen(false);
     store.setOscilloscopeCollapsed(!open);
   };
   useEffect(()=>{
-    const q=window.matchMedia('(max-height: 440px)');
-    const sync=()=>{if(q.matches&&plugin.meta.id==='em-induction-double-rod'&&!store.fullscreenPresentation&&store.rightSidebarOpen&&!store.oscilloscopeCollapsed)store.setOscilloscopeCollapsed(true);};
-    sync();q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync);
-  },[plugin.meta.id,store.fullscreenPresentation,store.rightSidebarOpen,store.oscilloscopeCollapsed,store.setOscilloscopeCollapsed]);
+    const queries=[window.matchMedia('(max-height: 440px)'),window.matchMedia('(min-width: 768px) and (max-width: 1023px)')];
+    const sync=()=>{if(workbenchInstrumentConflict()&&store.rightSidebarOpen&&!store.oscilloscopeCollapsed)store.setOscilloscopeCollapsed(true);};
+    sync();queries.forEach(q=>q.addEventListener('change',sync));return()=>queries.forEach(q=>q.removeEventListener('change',sync));
+  },[plugin.meta.id,tabletThermalMd,store.fullscreenPresentation,store.rightSidebarOpen,store.oscilloscopeCollapsed,store.setOscilloscopeCollapsed]);
   const thermalCycle=plugin.meta.id==='thermo-cycles-kinetic-md';
   const quantumStatic=plugin.meta.id==='modern-photoelectric-compton';
   const atomic=plugin.meta.id==='modern-rutherford-bohr',atomicStatic=atomic&&store.params.mode==='bohr';
