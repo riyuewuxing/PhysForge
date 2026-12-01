@@ -541,7 +541,7 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="btn-annotation"
-            onClick={store.toggleAnnotation}
+            onClick={() => { setToolsOpen(false); store.toggleAnnotation(); }}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
             style={{
               borderColor: store.annotationOpen ? '#fbbf24' : 'var(--pf-border)',
