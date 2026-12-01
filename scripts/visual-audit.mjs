@@ -5141,7 +5141,7 @@ async function auditFormulaLayout(browser,origin){
               if(!f.rows.length)result.issues.push(mode+': no rows '+f.id);
               for(const row of f.rows){
                 if(!row.rendered||!row.tex||row.available<1||row.required>row.available+1)result.issues.push(mode+': '+f.id+' '+row.available+'/'+row.required);
-                if(['builder-circuit-mna','builder-optics-ray'].includes(model)&&(row.availableHeight<1||row.requiredHeight>row.availableHeight))result.issues.push(mode+': '+f.id+' vertical '+row.availableHeight+'/'+row.requiredHeight);
+                if(row.availableHeight<1||row.requiredHeight>row.availableHeight)result.issues.push(mode+': '+f.id+' vertical '+row.availableHeight+'/'+row.requiredHeight);
               }
             }
           }

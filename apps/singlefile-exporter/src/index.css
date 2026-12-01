@@ -34,6 +34,19 @@ body,
   font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
+/* Match the web formula row's real descent allowance. Long equations
+   remain horizontally scrollable instead of having their ink clipped. */
+.pf-katex-row { padding-block: 2px 6px; }
+
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (forced-colors: none) {
+  :root { --pf-formula-scroll-thumb: rgba(176, 186, 199, .55); }
+  [data-theme="projector"] { --pf-formula-scroll-thumb: rgba(71, 85, 105, .60); }
+  .pf-katex-row {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pf-formula-scroll-thumb) transparent;
+  }
+}
+
 .big-screen-mode {
   font-size: 18px;
 }

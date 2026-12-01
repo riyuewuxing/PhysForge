@@ -435,31 +435,25 @@ input[type="range"].pf-slider::-moz-range-thumb {
   }
 }
 
-/* B2/B3 fractions need real vertical breathing room. Keep horizontal
-   overflow available for longer expressions; never hide ink. */
-[data-model-id="builder-circuit-mna"] [data-testid="formula-card"] .pf-right-formula {
-  padding-block: 3px 5px;
-}
-[data-model-id="builder-optics-ray"] [data-testid="formula-card"] [data-formula-id] .overflow-x-auto {
-  padding-block: 5px 7px;
+/* KaTeX tall glyphs/struts can extend below the line box by several pixels.
+   Allocate real bottom space before the overflow boundary, not hidden ink.
+   Do not change math font sizes or the live-variable hit-testing subtree. */
+.pf-katex-row {
+  padding-block: 2px 6px;
 }
 
-/* B2/B3: reclaim spacing, not content or touch target size. The full
-   inspector remains scrollable when the available height is insufficient. */
+/* Preserve native scrollbar affordances for touch and forced-colors.
+   Dense inspectors and classroom readouts may still need genuine scrolling. */
 @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (forced-colors: none) {
-  [data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"],
-  [data-model-id="builder-optics-ray"] [data-testid="right-control-panel"] {
-    --pf-inspector-scroll-thumb: rgba(176, 186, 199, .55);
-  }
-  [data-theme="projector"] :is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"],
-  [data-theme="projector"]:is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] {
-    --pf-inspector-scroll-thumb: rgba(71, 85, 105, .60);
-  }
-  :is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] :is(.pf-parameter-scroll, [data-formula-id] .overflow-x-auto) {
+  :root { --pf-inspector-scroll-thumb: rgba(176, 186, 199, .55); }
+  [data-theme="projector"] { --pf-inspector-scroll-thumb: rgba(71, 85, 105, .60); }
+  :is(.pf-parameter-scroll, .pf-presentation-formula, [data-testid="stage-formula-values"], .pf-katex-row) {
     scrollbar-width: thin;
     scrollbar-color: var(--pf-inspector-scroll-thumb) transparent;
   }
 }
+
+/* B2/B3: reclaim spacing, not content or touch target size. */
 @media (min-width: 900px) and (max-height: 720px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
   [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-scroll {
     padding: 9px; gap: 6px;
@@ -622,6 +616,8 @@ input[type="range"].pf-slider::-moz-range-thumb {
     gap: 4px; margin-bottom: 2px;
   }
   [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] button { padding: 3px 7px; }
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (forced-colors: none) {
   [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-formula"],
   [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-formula"] .overflow-x-auto,
   [data-e10-solenoid-presentation="true"] [data-testid="stage-formula-values"] {
