@@ -1,0 +1,4 @@
+# Frozen reference inputs and delivered evidence are byte-addressed by SHA-256.
+# Preserve the exact Git blob on checkout, including original LF or CRLF bytes.
+content/benchmarks/** -text
+docs/parallel-luna/evidence/L8/** -text
