@@ -793,12 +793,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fresh=chaseSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const panelNode=document.querySelector<HTMLElement>(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const panel=panelNode?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+        const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const panelOn=cur.presentationMode||cur.rightSidebarOpen;
-        const right=panelOn?(panel&&panel.width>0?panel.left-box.left-10:v.width-(cur.presentationMode?Math.min(320,v.width*.38)+24:284)-10):undefined;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-12:v.height-(cur.presentationMode?100:170)):v.height-76;
-        chaseSafeRef.current={key,safe:model.chaseSafeRect(v.width,v.height,{right,bottom,top:cur.presentationMode?90:20})};
+        const right=docked?v.width-12:panelOn?(panel&&panel.width>0?panel.left-box.left-10:v.width-(cur.presentationMode?Math.min(320,v.width*.38)+24:284)-10):undefined;
+        const bottom=docked?v.height-20:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-12:v.height-(cur.presentationMode?100:170)):v.height-76;
+        chaseSafeRef.current={key,safe:model.chaseSafeRect(v.width,v.height,{right,bottom,top:docked?20:cur.presentationMode?90:20})};
       }
       const safe=chaseSafeRef.current!.safe;
       if(fresh||!model.chaseBoundsInViewport(state,params,v,safe)){
@@ -976,11 +978,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fresh=springSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const panelNode=document.querySelector<HTMLElement>(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const panel=panelNode?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        springSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
+        const right=docked?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
+        const bottom=docked?v.height-28:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        springSafeRef.current={key,safe:{left:30,right,top:docked?28:cur.presentationMode?90:28,bottom}};
       }
       const safe=springSafeRef.current!.safe;
       if(fresh||!model.springBoundsFit(ss,pp,v,safe)){
@@ -1280,10 +1284,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fresh=m10HohmannSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const panelNode=document.querySelector<HTMLElement>(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const panel=panelNode?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-340):v.width-26;
-        const bottom=dock&&dock.height>0?dock.top-box.top-16:cur.presentationMode||cur.oscilloscopeCollapsed?v.height-84:v.height-220;
+        const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
+        const right=docked?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-340):v.width-26;
+        const bottom=docked?v.height-28:dock&&dock.height>0?dock.top-box.top-16:cur.presentationMode||cur.oscilloscopeCollapsed?v.height-84:v.height-220;
         m10HohmannSafeRef.current={key,safe:{left:30,right,top:112,bottom}};
       }
       const safe=m10HohmannSafeRef.current!.safe,margin=28;

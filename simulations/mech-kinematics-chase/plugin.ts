@@ -152,8 +152,15 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
         ctx.fillStyle=paper?'#fff':'#0f172a';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(car.name,q.x,q.y+4);
         ctx.fillStyle=car.c;ctx.font='12px ui-monospace,monospace';ctx.fillText(carText(car.x,car.v),q.x,q.y+(car.name==='A'?-height*.5-10:height*.5+16));
       }
-      if(Math.abs(s.xB-s.xA)>0)line(Math.min(s.xA,s.xB),lane*2,Math.max(s.xA,s.xB),lane*2,amber,2);
-      text((s.xA+s.xB)/2,lane*2.25,`d = ${Math.abs(s.xB-s.xA).toFixed(2)} m`,amber);
+      // The vertical distance marker is schematic, not a second physical coordinate.
+      // Keep a fixed pixel gap above A's speed readout even at very small zoom.
+      const gapY=Math.min(m.toY(lane*2),m.toY(lane)-height*.5-28);
+      const gapLeft=m.toX(Math.min(s.xA,s.xB)),gapRight=m.toX(Math.max(s.xA,s.xB));
+      if(gapRight>gapLeft){
+        ctx.strokeStyle=amber;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gapLeft,gapY);ctx.lineTo(gapRight,gapY);ctx.stroke();
+      }
+      ctx.fillStyle=amber;ctx.font='12px system-ui';ctx.textAlign='center';
+      ctx.fillText(`d = ${Math.abs(s.xB-s.xA).toFixed(2)} m`,(gapLeft+gapRight)/2,gapY-7);
     }
     if(layers.has('eventPins')){
       // Same-instant events are distinct records; combine their labels into one readable pin.
