@@ -386,7 +386,7 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
       const vPerp = Math.hypot(state.velocity.x, state.velocity.y);
       const gyration = omega > 0 && vPerp > 1e-12
         ? `\\begin{aligned}R&=${(vPerp / omega).toFixed(3)}\\text{ m}\\\\ T&=${(2 * Math.PI / omega).toFixed(3)}\\text{ s}\\end{aligned}`
-        : '\\text{零磁力：直线运动或静止，无实际回旋}';
+        : '\\begin{gathered}\\text{零磁力：直线运动或静止，}\\\\\\text{无实际回旋}\\end{gathered}';
       return [{
         id: 'uniform-helix-state', label: '均匀磁场中的实际速度与回旋参数',
         latex: '\\omega_c=|qB_z/m|,\\quad R=v_\\perp/\\omega_c',
