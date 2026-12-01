@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
 import { worldToScreen, screenToWorld } from './ViewportController.js';
-import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds } from './presentationCamera.js';
+import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds } from './presentationCamera.js';
 
 const cases: [string, ParamRecord][] = [
   ['modern-photoelectric-compton', {mode:'photoelectric'}],
@@ -63,5 +63,49 @@ describe('scoped classroom diagram framing', () => {
     const vp:Viewport={width:390,height:460,dpr:1,scale:1,offsetX:0,offsetY:0};
     expect(fitPresentationDiagram('builder-optics-ray',{},vp)).toBeNull();
     expect(fitPresentationDiagram('em-electrostatic-field',{mode:'dipole-point-charges'},{...vp,width:40})).toBeNull();
+  });
+});
+
+describe('finite workbench diagram lanes',()=>{
+  const targets:[string,ParamRecord][]=[
+    ['thermo-piston-gas-laws',{mode:'stop-pin-cylinder'}],
+    ['exp-electrical-error-lab',{mode:'emf-inner-outer'}],
+    ['modern-nuclear-recoil-decay',{mode:'cloud-chamber-recoil'}],
+    ['stse-em-devices-suite',{device:'cyclotron'}],
+    ['stse-em-launch-regen-brake',{mode:'railgun',driveMode:'capacitor-pulse'}],
+    ['em-electrostatic-field',{mode:'dipole-point-charges'}],
+    ['exp-mechanics-error-lab',{}],
+  ];
+  it.each(targets)('fits authored %s bounds and fixed-pixel handle envelopes', (id,params)=>{
+    const bounds=workbenchDiagramBounds(id,params)!;
+    expect(bounds).not.toBeNull();
+    const handle={x:bounds.maxX-.15,y:bounds.minY+.1,leftPx:-15,rightPx:86,topPx:-16,bottomPx:16};
+    for(const [width,height,panelLeft,dockTop] of [[976,720,692,507],[1392,852,1108,650],[720,976,436,770]] as const){
+      const natural:Viewport={width,height,dpr:2,scale:1.02,offsetX:0,offsetY:0};
+      const fit=fitWorkbenchDiagram(natural,bounds,panelLeft,dockTop,[handle]);
+      expect(fit).not.toBeNull();
+      const {camera,contentBounds}=fit!;
+      expect(contentBounds.left).toBeGreaterThanOrEqual(24-1e-6);
+      expect(contentBounds.right).toBeLessThanOrEqual(panelLeft-32+1e-6);
+      expect(contentBounds.top).toBeGreaterThanOrEqual(24-1e-6);
+      expect(contentBounds.bottom).toBeLessThanOrEqual(dockTop-24+1e-6);
+      expect(camera.scale).toBeLessThanOrEqual(natural.scale);
+      const mark=worldToScreen(handle.x,handle.y,camera);
+      expect(mark.x+handle.rightPx).toBeLessThanOrEqual(panelLeft-32+1e-6);
+      const inverse=screenToWorld(mark.x,mark.y,camera);
+      expect(inverse.x).toBeCloseTo(handle.x,8);
+      expect(inverse.y).toBeCloseTo(handle.y,8);
+      expect(natural.scale).toBe(1.02);
+    }
+  });
+  it('reserves the screen-space orbital legend and declines impossible or unrelated fits',()=>{
+    const natural:Viewport={width:976,height:720,dpr:1,scale:1,offsetX:0,offsetY:0};
+    const bounds={minX:-3,maxX:1,minY:-2,maxY:2};
+    const fit=fitWorkbenchDiagram(natural,bounds,692,507,[],112);
+    expect(fit?.contentBounds.top).toBeGreaterThanOrEqual(112-1e-6);
+    expect(fitWorkbenchDiagram(natural,bounds,120,507)).toBeNull();
+    expect(workbenchDiagramBounds('stse-em-devices-suite',{device:'velocity-selector'})).toBeNull();
+    expect(workbenchDiagramBounds('em-electrostatic-field',{mode:'uniform-three-point'})).toBeNull();
+    expect(workbenchDiagramBounds('builder-optics-ray',{})).toBeNull();
   });
 });

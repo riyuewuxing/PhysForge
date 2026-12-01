@@ -523,6 +523,6 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
     }
     return items;
   }
-}), { orbitRenderSnapshot,binaryRocheFrameRadius,binaryRocheViewportFits,fitBinaryRocheViewport,storyDecks: orbitalStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 8.5, sceneDepthRadius: 8, default3DAzimuthRad: 0.5, default3DPolarRad: 0.92 } });
+}), { orbitAnalyticalGuide,orbitRenderSnapshot,binaryRocheFrameRadius,binaryRocheViewportFits,fitBinaryRocheViewport,storyDecks: orbitalStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 8.5, sceneDepthRadius: 8, default3DAzimuthRad: 0.5, default3DPolarRad: 0.92 } });
 
 export default astroOrbitalMechanicsPlugin;

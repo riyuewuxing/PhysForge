@@ -91,7 +91,7 @@ import {
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
-import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds } from '../stage/presentationCamera.js';
+import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds } from '../stage/presentationCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView, storyCameraDuration,
@@ -771,6 +771,49 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const next=fit?.camera??natural;
         cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;
         setOverlayViewport(next);setZoomPercent(100);
+      }
+    }
+    // Opt-in finite workbench diagrams. Retain natural scale when possible;
+    // neither this fit nor the measured handle margins owns manual/story/replay cameras.
+    const finiteWorkbenchAutomatic=!latestRef.current.presentationMode&&!showThreeRef.current&&
+      !userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    if(finiteWorkbenchAutomatic&&drawState!==null){
+      const cur=latestRef.current,v=viewportRef.current;
+      const kepler=p.meta.id==='astro-orbital-mechanics'&&pm.mode==='kepler-ellipse'&&readDisplayedLayers().has('orbit');
+      let bounds=workbenchDiagramBounds(p.meta.id,pm);
+      if(kepler){
+        const guide=(p as unknown as OrbitStagePlugin).orbitAnalyticalGuide(pm as AstroOrbitalParams);
+        if(guide?.closed&&guide.points.length){
+          bounds={minX:Math.min(0,...guide.points.map(q=>q.x)),maxX:Math.max(1,...guide.points.map(q=>q.x)),
+            minY:Math.min(-.2,...guide.points.map(q=>q.y)),maxY:Math.max(.45,...guide.points.map(q=>q.y))};
+        }
+      }
+      if(bounds&&v.width>=600){
+        const box=canvas.getBoundingClientRect();
+        const panel=cur.rightSidebarOpen?document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect():undefined;
+        const dock=!cur.oscilloscopeCollapsed?document.querySelector('[data-testid="floating-scope-dock"]')?.getBoundingClientRect():undefined;
+        const panelLeft=cur.rightSidebarOpen?Math.min(v.width-284,panel&&panel.width>0?panel.left-box.left:v.width-284):v.width;
+        const scopeExpected=!cur.oscilloscopeCollapsed&&!(p.meta.id==='thermo-piston-gas-laws'&&pm.mode!=='stop-pin-cylinder')&&
+          !(p.meta.id==='modern-nuclear-recoil-decay'&&pm.mode!=='half-life-mc')&&
+          !(p.meta.id==='exp-mechanics-error-lab'&&pm.scenario==='synthetic-tape');
+        const dockTop=Math.min(v.height-52,scopeExpected?Math.min(v.height-166,dock&&dock.height>0?dock.top-box.top:v.height):v.height);
+        const key=JSON.stringify([p.meta.id,pm.mode,pm.device,pm.scenario,v.width,v.height,cur.resetNonce,
+          cur.rightSidebarOpen,cur.oscilloscopeCollapsed,Math.round(panelLeft),Math.round(dockTop),bounds]);
+        if(key!==workbenchFitKeyRef.current){
+          // Measure fixed-pixel handle text only when the automatic camera is recomputed.
+          const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[];
+          ctx.save();ctx.font='bold 12px sans-serif';
+          const content=handles.map(h=>({x:h.position.x,y:h.position.y,leftPx:-15,
+            rightPx:15+ctx.measureText(h.label).width,topPx:-16,bottomPx:16}));
+          ctx.restore();
+          const natural={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
+          // The analytical-orbit legend is screen-space at y=94; keep the guide below it.
+          const fit=fitWorkbenchDiagram(natural,bounds,panelLeft,dockTop,content,kepler?112:24);
+          if(fit){
+            workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;
+            baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);
+          }
+        }
       }
     }
     const b1Automatic=p.meta.id==='builder-composite-em-field'&&!userTransformedViewRef.current&&
@@ -1657,7 +1700,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           // Preserve the marker and full hover tooltip, not the duplicate label.
           const redundantAnchoredLabel = (
             (p.meta.id === 'modern-photoelectric-compton' && ['anode-voltage-point','incident-wavelength','compton-scatter-angle'].includes(h.id) && readDisplayedLayers().has('apparatus')) ||
-            (p.meta.id === 'thermo-cycles-kinetic-md' && ['md-speed-scale','carnot-t-hot'].includes(h.id) && readDisplayedLayers().has('mainView'))
+            (p.meta.id === 'thermo-cycles-kinetic-md' && ['md-speed-scale','carnot-t-hot'].includes(h.id) && readDisplayedLayers().has('mainView')) ||
+            (p.meta.id === 'thermo-piston-gas-laws' && h.id === 'thermo-control') ||
+            (p.meta.id === 'em-electrostatic-field' && pm.mode === 'dipole-point-charges' && ['q1-pos','q2-pos'].includes(h.id))
           );
           if (showHandle && hovered) {
             const labelWidth = ctx.measureText(h.label).width + 14;
@@ -2152,7 +2197,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   useEffect(()=>{if(cradleStage){cradleSafeRef.current=null;renderFrameToCanvas();}else if(chaseStage){chaseSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='mech-constrained-velocity'){constrainedFitKeyRef.current='';renderFrameToCanvas();}else if(plugin.meta.id==='mech-projectile-coupling'){projectileSafeRef.current=null;renderFrameToCanvas();}else if(inductionStage){inductionSafeRef.current=null;renderFrameToCanvas();}else if(contactStage){contactSafeRef.current=null;renderFrameToCanvas();}else if(verticalStage){verticalSafeRef.current=null;renderFrameToCanvas();}else if(turntableStage){turntableSafeRef.current=null;renderFrameToCanvas();}else if(springStage){springSafeRef.current=null;renderFrameToCanvas();}else if(collisionStage){collisionSafeRef.current=null;renderFrameToCanvas();}else if(rollingStage){rollingFitKeyRef.current='';renderFrameToCanvas();}else if(advancedStage){advancedSafeRef.current=null;renderFrameToCanvas();}else if(capacitorStage){capacitorSafeRef.current=null;renderFrameToCanvas();}else if(acStage){acSafeRef.current=null;renderFrameToCanvas();}else if(wireStage){wireSafeRef.current=null;renderFrameToCanvas();}else if(eddyStage){eddySafeRef.current=null;renderFrameToCanvas();}else if(generatorStage){generatorSafeRef.current=null;renderFrameToCanvas();}else if(lcStage){lcSafeRef.current=null;renderFrameToCanvas();}else if(waveStage){waveSafeRef.current=null;renderFrameToCanvas();}else if(rippleStage){rippleSafeRef.current=null;renderFrameToCanvas();}else if(transformerStage){transformerSafeRef.current=null;renderFrameToCanvas();}else if(orbitCompareStage){orbitCompareSafeRef.current=null;renderFrameToCanvas();}},[orbitCompareStage,chaseStage,cradleStage,inductionStage,contactStage,verticalStage,turntableStage,springStage,collisionStage,rollingStage,advancedStage,capacitorStage,acStage,wireStage,eddyStage,generatorStage,lcStage,waveStage,rippleStage,transformerStage,plugin.meta.id,rightSidebarOpen,oscilloscopeCollapsed,presentationMode]);
 
   useEffect(()=>{if(['builder-circuit-mna','builder-optics-ray'].includes(plugin.meta.id)){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[plugin.meta.id,rightSidebarOpen,presentationMode]);
-  useEffect(()=>{if(thermalCycleStage||quantumStaticStage){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[thermalCycleStage,quantumStaticStage,rightSidebarOpen,presentationMode,oscilloscopeCollapsed]);
+  useEffect(()=>{if(thermalCycleStage||quantumStaticStage||workbenchDiagramBounds(plugin.meta.id,params)||plugin.meta.id==='astro-orbital-mechanics'){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[thermalCycleStage,quantumStaticStage,plugin.meta.id,params.mode,params.device,params.scenario,rightSidebarOpen,presentationMode,oscilloscopeCollapsed]);
   useEffect(()=>{
     if(inductionStage&&!presentationMode&&window.matchMedia('(max-height: 440px)').matches&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'){
       // A mutually exclusive instrument can free substantial vertical space.

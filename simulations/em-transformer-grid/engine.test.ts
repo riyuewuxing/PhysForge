@@ -137,3 +137,21 @@ it('does not publish invalid numeric sentinels or undefined efficiency as observ
   expect(idle.operatingPointValid).toBe(1);expect(idle.pInW).toBe(0);
   expect(idle.efficiencyDefined).toBe(0);expect(idle.efficiencyPct).toBeUndefined();expect(idle.efficiency).toBeUndefined();
 });
+
+it('E08 multi-winding power ledger and adjustment rail occupy distinct authored rows',()=>{
+  const p=getPreset(0),s=createInitialState(p),layers=new Set(['topology','powerWaterfall']);
+  const marks=transformerScene(s,p,layers).map(m=>m.primitive);
+  const text=marks.filter(q=>q.kind==='text');
+  const bar=marks.find(q=>q.kind==='rect'&&q.width===5.6&&q.height===.16);
+  const total=text.find(q=>q.text.startsWith('电源 '));
+  const efficiency=text.find(q=>q.text.startsWith('效率 '));
+  const secondary3=text.find(q=>q.text.startsWith('I₃='));
+  const rail=emTransformerGridPlugin.getControlHandles!(s,p)[0]!;
+  expect(bar?.kind).toBe('rect');
+  if(!bar||bar.kind!=='rect'||!total||!efficiency||!secondary3)throw Error('missing teaching marks');
+  expect(total.y).toBeGreaterThan(bar.y+bar.height+.1);
+  expect(secondary3.y).toBeGreaterThan(total.y+.4);
+  expect(efficiency.y).toBeLessThan(bar.y-.1);
+  expect(rail.position.y).toBeLessThan(efficiency.y-.2);
+  expect(total.text).toContain(s.current.pInW.toFixed(1));
+});

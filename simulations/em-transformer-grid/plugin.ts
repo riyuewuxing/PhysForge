@@ -2,6 +2,7 @@ import {
   createWorldMapper,
   defineSimulationPlugin,
   resolveAndDrawLabels,
+  drawAnchoredDiagramText,
   type CanvasLabel,
   type DiagramPrimitive,
   type ParamFieldSpec,
@@ -51,8 +52,8 @@ type Point={x:number;y:number};
 type Tone='ink'|'muted'|'source'|'load'|'heat'|'gold'|'core';
 type Mark={primitive:DiagramPrimitive;tone:Tone;solid?:boolean};
 type SafeRect={left:number;right:number;top:number;bottom:number};
-const bounds={minX:-3.15,maxX:3.15,minY:-1.66,maxY:1.65};
-const rail={left:-2.25,right:2.25,y:-1.38};
+const bounds={minX:-3.15,maxX:3.15,minY:-2.45,maxY:1.72};
+const rail={left:-2.25,right:2.25,y:-2.22};
 const pos=(p:TransformerGridParams)=>rail.left+(rail.right-rail.left)*(p.mode==='long-distance-grid'?(p.stepUpRatioK1-5)/35:p.primaryR0/30);
 const power=(w:number,grid:boolean)=>grid?(w/1000).toFixed(2)+' kW':w.toFixed(1)+' W';
 export function transformerDiagramBounds(){return bounds;}
@@ -62,7 +63,7 @@ export function fitTransformerViewport(v:Viewport,safe:SafeRect):Viewport|null{
   const ppm=Math.min((w-70)/(bounds.maxX-bounds.minX),(h-54)/(bounds.maxY-bounds.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-.45*v.width,
-    offsetY:(safe.top+safe.bottom)/2-.5*v.height};
+    offsetY:(safe.top+safe.bottom)/2-.5*v.height+(bounds.minY+bounds.maxY)*ppm/2};
 }
 export function transformerBoundsFit(v:Viewport,safe:SafeRect){
   const m=createWorldMapper(v);
@@ -91,37 +92,37 @@ export function transformerScene(s:TransformerGridState,p:TransformerGridParams,
   const value=(v:number,u:string,d=1)=>v.toFixed(d)+' '+u;
   if(layers.has('topology')){
     if(!grid){
-      label(0,1.52,'理想多副线圈 · 有效值稳态','ink');
+      label(0,1.57,'理想多副线圈 · 有效值稳态','ink');
       // Three electrically isolated circuits; the core is not an electrical conductor between them.
-      const top=.94,bot=-.64,left=-2.8,pri=-.66;
+      const top=1.10,bot=-1.06,left=-2.8,pri=-.66;
       sine(left,.15,.24,'source');
       line(left,.39,left,top,'source');line(left,top,-2.25,top,'source');
       rect(-2.25,top-.10,.58,.20,'heat');
       line(-1.67,top,pri,top,'source');coil(pri,top,bot,p.n1Ratio,-1,'source');
       line(pri,bot,left,bot,'source');line(left,bot,left,-.09,'source');
       rect(-.43,bot-.05,.10,top-bot+.10,'core',true);rect(-.25,bot-.05,.10,top-bot+.10,'core',true);
-      label(-.28,1.17,'铁芯','muted');
-      label(-1.96,1.13,'R₀='+p.primaryR0+' Ω','heat');
+      label(-.28,1.32,'铁芯','muted');
+      label(-1.96,1.34,'R₀='+p.primaryR0+' Ω','heat');
       label(-1.72,.55,'U₀='+value(c.uSourceV,'V'),'source');
       label(-1.72,.28,'U₁='+value(c.u1,'V')+trend(c.u1,b.u1),'source');
       label(-1.72,.02,'I₁='+value(c.i1,'A',2)+trend(c.i1,b.i1),'source');
       label(-1.72,-.25,'n₁='+p.n1Ratio+' · P₁='+power(c.pTransformerInW,false),'muted');
-      const right=2.75,sx=.10,t2=.94,b2=.24,t3=-.06,b3=-.76;
+      const right=2.75,sx=.10,t2=1.10,b2=.05,t3=-.22,b3=-1.12;
       coil(sx,t2,b2,p.n2Ratio,1,'load');if(p.parallelUsersCount>0)line(sx,t2,right,t2,'load');else{line(sx,t2,1.16,t2,'load');dot(1.16,t2,'load');dot(1.66,t2,'load');line(1.16,t2,1.66,t2+.14,'gold');line(1.66,t2,right,t2,'load');}
       line(right,t2,right,.72,'load');rect(right-.09,.43,.18,.29,'load');line(right,.43,right,b2,'load');line(right,b2,sx,b2,'load');
       if(p.parallelUsersCount===0){ // represent the open load on the upper rail, not a short.
-        label(1.62,.80,'副路2 · 无接入用户','muted');
-      }else label(1.62,.80,'副路2 · '+p.parallelUsersCount+' 户并联','load');
-      label(1.5,.57,'U₂='+value(c.u2,'V')+trend(c.u2,b.u2),'load');
-      label(1.5,.35,'I₂='+value(c.i2,'A',2)+trend(c.i2,b.i2)+' · n₂='+p.n2Ratio,'load');
-      label(1.45,1.16,'等效 R₂/N · '+(p.parallelUsersCount>0?(p.loadR2/p.parallelUsersCount).toFixed(1)+' Ω':'开路'),'muted');
+        label(1.50,.88,'副路2 · 无接入用户','muted');
+      }else label(1.50,.88,'副路2 · '+p.parallelUsersCount+' 户并联','load');
+      label(1.5,.58,'U₂='+value(c.u2,'V')+trend(c.u2,b.u2),'load');
+      label(1.5,.28,'I₂='+value(c.i2,'A',2)+trend(c.i2,b.i2)+' · n₂='+p.n2Ratio,'load');
+      label(1.45,1.34,'等效 R₂/N · '+(p.parallelUsersCount>0?(p.loadR2/p.parallelUsersCount).toFixed(1)+' Ω':'开路'),'muted');
       coil(sx,t3,b3,p.n3Ratio,1,'load');line(sx,t3,1.16,t3,'load');dot(1.16,t3,'load');dot(1.66,t3,'load');
       line(1.16,t3,1.66,t3+(p.branch3Closed?0:.20),p.branch3Closed?'load':'gold');
-      line(1.66,t3,right,t3,'load');line(right,t3,right,-.25,'load');rect(right-.09,-.55,.18,.30,'load');line(right,-.55,right,b3,'load');line(right,b3,sx,b3,'load');
-      label(1.41,.13,p.branch3Closed?'S 闭合':'S 断开','gold');
-      label(1.52,-.29,'U₃='+value(c.u3,'V')+' · n₃='+p.n3Ratio,'load');
-      label(1.52,-.55,'I₃='+value(c.i3,'A',2)+' · R₃='+p.loadR3+' Ω','load');
-      label(-1.72,-.84,'基准：'+p.baselineParallelUsers+' 户，S 断开','muted');
+      line(1.66,t3,right,t3,'load');line(right,t3,right,-.48,'load');rect(right-.09,-.78,.18,.30,'load');line(right,-.78,right,b3,'load');line(right,b3,sx,b3,'load');
+      label(1.41,-.40,p.branch3Closed?'S 闭合':'S 断开','gold');
+      label(1.52,-.64,'U₃='+value(c.u3,'V')+' · n₃='+p.n3Ratio,'load');
+      label(1.52,-.88,'I₃='+value(c.i3,'A',2)+' · R₃='+p.loadR3+' Ω','load');
+      label(-1.72,-.70,'基准：'+p.baselineParallelUsers+' 户，S 断开','muted');
     }else{
       const valid=c.operatingPointValid===1;
       label(0,1.52,'恒送端功率 · 理想升压 / 可调受端变压器','ink');
@@ -156,7 +157,7 @@ export function transformerScene(s:TransformerGridState,p:TransformerGridParams,
     }
   }
   if(layers.has('powerWaterfall')){
-    const y=grid?-.76:-1.12,barLeft=-2.8,barWidth=5.6,barH=.16;
+    const y=grid?-.76:-1.76,barLeft=-2.8,barWidth=5.6,barH=.16;
     if(c.operatingPointValid!==1){
       label(0,y,'未建立工作点，不显示伪造的功率分配','heat');
     }else if(c.pInW>0){
@@ -165,7 +166,7 @@ export function transformerScene(s:TransformerGridState,p:TransformerGridParams,
       if(lossW>0)rect(barLeft+userW,y,lossW,barH,'heat',true);
       rect(barLeft,y,barWidth,barH,'muted');
       label(0,y+.31,'电源 '+power(c.pInW,grid)+' = 用户 '+power(c.pUserW,grid)+' + 损耗 '+power(c.pLineLossW,grid),'ink');
-      label(0,y-.14,'效率 '+(c.efficiency*100).toFixed(2)+'%'+(grid&&b.operatingPointValid===1?' · k=10 基准线损 '+power(b.pLineLossW,true):''),'gold');
+      label(0,y-.19,'效率 '+(c.efficiency*100).toFixed(2)+'%'+(grid&&b.operatingPointValid===1?' · k=10 基准线损 '+power(b.pLineLossW,true):''),'gold');
     }else{
       rect(barLeft,y,barWidth,barH,'muted');label(0,y+.27,'零输入功率 · 效率未定义','muted');
     }
@@ -213,7 +214,17 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
     ctx.save();
     transformerScene(s,p,layers).forEach(({primitive:q,tone,solid},index)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='core'?3:2;
-      if(q.kind==='text'){const a=m.toScreen(q.x,q.y);labels.push({id:'e08-'+index,x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px sans-serif':'12px sans-serif'});return;}
+      if(q.kind==='text'){
+        if(p.mode==='multi-tap-transformer'){
+          // Circuit labels and the ledger have authored, non-interchangeable slots.
+          // Do not let the generic collision solver move a current value onto a wire or bar.
+          const widthWorld=q.x<-1?1.82:q.x>.9?2.22:q.x<-.1?.50:5.6;
+          drawAnchoredDiagramText(ctx,m,q,{widthWorld,fontPx:m.ppm<80?10:tone==='ink'?13:12},color);
+        }else{
+          const a=m.toScreen(q.x,q.y);labels.push({id:'e08-'+index,x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px sans-serif':'12px sans-serif'});
+        }
+        return;
+      }
       if(q.kind==='line'||q.kind==='arrow'){
         const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
         if(q.kind==='arrow'){const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n>1){const u=dx/n,w=dy/n;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-8*u+4*w,b.y-8*w-4*u);ctx.lineTo(b.x-8*u-4*w,b.y-8*w+4*u);ctx.closePath();ctx.fill();}}

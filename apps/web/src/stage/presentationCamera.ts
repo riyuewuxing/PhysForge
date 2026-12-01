@@ -23,6 +23,32 @@ export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCam
   }
 }
 
+/** Known finite diagrams that need their entire teaching content in the ordinary workbench.
+ * Keep this separate from presentation framing: classroom layouts already have independent fits.
+ */
+export function workbenchDiagramBounds(id: string, p: ParamRecord): AtomicCameraWorldBounds | null {
+  switch(id) {
+    case 'em-electrostatic-field':
+      return p.mode==='dipole-point-charges' ? presentationDiagramBounds(id,p) : null;
+    case 'stse-em-launch-regen-brake': return presentationDiagramBounds(id,p);
+    case 'thermo-piston-gas-laws': return {minX:-2.38,maxX:2.38,minY:-1.45,maxY:1.57};
+    case 'exp-electrical-error-lab': return {minX:-2.25,maxX:2.25,minY:-2,maxY:1.76};
+    case 'exp-mechanics-error-lab': return {minX:-2.3,maxX:2.3,minY:-1.75,maxY:1.65};
+    case 'modern-nuclear-recoil-decay': return {minX:-2.4,maxX:2.4,minY:-1.84,maxY:1.6};
+    case 'stse-em-devices-suite':
+      return p.device==='cyclotron' ? {minX:-1.35,maxX:1.55,minY:-1.20,maxY:1.36} : null;
+    default: return null;
+  }
+}
+export function fitWorkbenchDiagram(viewport:Viewport,bounds:AtomicCameraWorldBounds,
+  panelLeft:number,dockTop:number,content:Parameters<typeof fitAtomicCamera>[2]=[],topInset=24) {
+  if(!Number.isFinite(panelLeft)||!Number.isFinite(dockTop))return null;
+  const safe={left:24,right:Math.min(viewport.width,panelLeft)-32,
+    top:topInset,bottom:Math.min(viewport.height,dockTop)-24};
+  if(safe.right-safe.left<180||safe.bottom-safe.top<140)return null;
+  return fitAtomicCamera(viewport,bounds,content,safe);
+}
+
 /** Only graph-rich T02/N01 opt in to this normal-workbench framing.
  * Reserve measured floating instruments without changing the canvas or physics.
  * A tiny remaining lane cannot honestly display the teaching diagram; leave the
