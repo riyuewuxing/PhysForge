@@ -1,7 +1,7 @@
-import type {DiagramPrimitive} from '@physforge/sim-sdk';
+import type {DiagramPrimitive,AnchoredDiagramTextSlot} from '@physforge/sim-sdk';
 import {computeSpeedStatistics,type ThermoCycleMdParams,type ThermoCycleMdState} from './engine.js';
 type Tone='ink'|'grid'|'gas'|'pollen'|'heat'|'work'|'cool'|'adiabat'|'sample'|'theory'|'alert';
-export interface ThermalMark{primitive:DiagramPrimitive;tone:Tone}
+export interface ThermalMark{primitive:DiagramPrimitive;tone:Tone;textSlot?:AnchoredDiagramTextSlot}
 const P=(x:number,y:number)=>({x,y});
 const num=(v:number)=>Math.abs(v)>=1000?v.toFixed(0):v.toFixed(1);
 const signed=(v:number)=>(v>0?'+':'')+num(v);
@@ -13,50 +13,51 @@ const niceMax=(v:number)=>{
 export { THERMAL_BOUNDS } from './sceneBounds.js';
 export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
   const marks:ThermalMark[]=[];
-  const push=(primitive:DiagramPrimitive,tone:Tone='ink')=>marks.push({primitive,tone});
+  const push=(primitive:DiagramPrimitive,tone:Tone='ink',textSlot?:AnchoredDiagramTextSlot)=>marks.push({primitive,tone,...(textSlot?{textSlot}:{})});
   const line=(x1:number,y1:number,x2:number,y2:number,tone:Tone='ink',dashed=false)=>push({kind:'line',x1,y1,x2,y2,dashed},tone);
-  const text=(x:number,y:number,text:string,tone:Tone='ink',align:'start'|'middle'|'end'='middle')=>push({kind:'text',x,y,text,align},tone);
+  const text=(x:number,y:number,text:string,tone:Tone='ink',align:'start'|'middle'|'end'='middle',slot:AnchoredDiagramTextSlot={widthWorld:2.12})=>push({kind:'text',x,y,text,align},tone,slot);
   const circle=(x:number,y:number,r:number,tone:Tone)=>push({kind:'circle',cx:x,cy:y,r,fill:true},tone);
   if(p.mode==='kinetic-md-box'){
     const x=-2.2,y=-1.08,w=2.12,L=s.boxSize,map=(q:{x:number;y:number})=>P(x+q.x*w/L,y+q.y*w/L);
     push({kind:'rect',x,y,width:w,height:w},'grid');
-    text(x+w/2,1.36,'二维硬盘 · 绝热反射盒');text(x+w/2,1.18,'气体 '+s.particles.filter(q=>q.mass===1).length+' 个'+(p.brownianPollen?' · 花粉 1 个':''));
+    text(x+w/2,1.36,'二维硬盘 · 绝热反射盒');text(x+w/2,1.18,'气体 '+s.particles.filter(q=>q.mass===1).length+' 个'+(p.brownianPollen?' · 花粉 1 个':''),'ink','middle',{widthWorld:2.12});
     if(s.brownianTrail.length>1)push({kind:'trajectory',points:s.brownianTrail.map(map),strokeWidth:1.5},'pollen');
     for(const q of s.particles){const a=map(q);circle(a.x,a.y,q.radius*w/L,q.mass>2?'pollen':'gas');}
     text(x+w/2,-1.23,'总动能 '+num(s.kineticEnergy)+'（约化单位）');
+    text(x+w/2,-1.43,'初速倍率 '+p.mdSpeedScale.toFixed(2)+'×（非温度倍率）','ink','middle',{widthWorld:2.12,compactText:'初速 '+p.mdSpeedScale.toFixed(2)+'×（非温度倍率）'});
     const stats=computeSpeedStatistics(s.particles),top=stats.bins.at(-1)!.hi;
     const hx=.32,hy=-.95,hw=1.92,hh=1.75;
     const ymax=niceMax(Math.max(.01,...stats.bins.map(b=>Math.max(b.fraction,b.expectedFraction)))*1.05);
     const mx=(v:number)=>hx+hw*v/top,my=(v:number)=>hy+hh*v/ymax;
-    text(hx+hw/2,1.36,'实测速率分布 · N='+stats.count);text(hx+hw/2,1.18,'样本拟合二维参考，非显著性检验');
+    text(hx+hw/2,1.36,'实测速率分布 · N='+stats.count);text(hx+hw/2,1.18,'样本拟合二维参考，非显著性检验','ink','middle',{widthWorld:2.20,compactText:'二维样本拟合（非显著性检验）'});
     line(hx,hy,hx+hw,hy);line(hx,hy,hx,hy+hh);
     for(let i=0;i<=4;i++){
-      const q=ymax*i/4,Y=my(q);line(hx-.035,Y,hx,Y);text(hx-.07,Y,(q*100).toFixed(0)+'%','ink','end');
+      const q=ymax*i/4,Y=my(q);line(hx-.035,Y,hx,Y);text(hx-.07,Y,(q*100).toFixed(0)+'%','ink','end',{widthWorld:.34});
       if(i>0)line(hx,Y,hx+hw,Y,'grid',true);
-      const v=top*i/4,X=mx(v);line(X,hy,X,hy-.035);text(X,hy-.12,num(v));
+      const v=top*i/4,X=mx(v);line(X,hy,X,hy-.035);text(X,hy-.12,num(v),'ink','middle',{widthWorld:.44});
     }
-    text(hx+hw/2,-1.2,'速率 v*（约化）');text(hx,1.00,'每箱比例','ink','start');
+    text(hx+hw/2,-1.2,'速率 v*（约化）');text(hx-.07,1.00,'每箱比例','ink','end',{widthWorld:.34,compactText:'比例'});
     for(const b of stats.bins){
       const lo=mx(b.lo)+.006,hi=mx(b.hi)-.006;
       push({kind:'rect',x:lo,y:hy,width:Math.max(.001,hi-lo),height:Math.max(0,my(b.fraction)-hy)},'sample');
       line(lo,my(b.expectedFraction),hi,my(b.expectedFraction),'theory',true);
     }
-    text(hx+hw/2,.98,'实测柱 · 拟合期望虚线','theory');
+    text(hx+hw/2,.98,'实测柱 · 拟合期望虚线','theory','middle',{widthWorld:1.92,compactText:'实测柱 · 拟合虚线'});
     text(hx+hw/2,-1.37,'D='+stats.cdfDistance.toFixed(3)+' · 理论尾部 '+(stats.theoreticalTail*100).toFixed(3)+'%');
     return {marks,stats};
   }
   const c=s.cycle;
   if(!c.valid){
-    text(0,1.24,'当前参数无有效热机循环','alert');
-    text(0,1.02,'卡诺要求 T_H > T_C > 0；体积比 > 1','alert');
+    text(0,1.24,'当前参数无有效热机循环','alert','middle',{widthWorld:4.4});
+    text(0,1.02,'卡诺要求 T_H > T_C > 0；体积比 > 1','alert','middle',{widthWorld:4.4});
     const hi=niceMax(Math.max(1,p.tHotK,p.tColdK)*1.05),x0=-1.50,w=3.00;
     const X=(t:number)=>x0+w*t/hi;
     line(x0,-.55,x0+w,-.55);
-    for(let i=0;i<=4;i++){const x=x0+w*i/4;line(x,-.55,x,-.60);text(x,-.74,num(hi*i/4));}
+    for(let i=0;i<=4;i++){const x=x0+w*i/4;line(x,-.55,x,-.60);text(x,-.74,num(hi*i/4),'ink','middle',{widthWorld:.66});}
     text(0,-.96,'请求温度 / K');
     line(x0,.54,X(p.tHotK),.54,'heat');circle(X(p.tHotK),.54,.035,'heat');text(x0,.70,'T_H = '+num(p.tHotK)+' K','heat','start');
     line(x0,.02,X(p.tColdK),.02,'cool');circle(X(p.tColdK),.02,.035,'cool');text(x0,.18,'T_C = '+num(p.tColdK)+' K','cool','start');
-    text(0,-1.20,'保留请求参数 · 不生成 P–V 路径或效率','alert');
+    text(0,-1.20,'保留请求参数 · 不生成 P–V 路径或效率','alert','middle',{widthWorld:4.4});
     return {marks,stats:null};
   }
   const all=c.segments.flatMap(q=>q.points),x0=-2.16,x1=.10,y0=-1.02,y1=1.04;
@@ -67,10 +68,11 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
   text(x0,1.19,'P / kPa','ink','start');line(x0,y0,x1,y0);line(x0,y0,x0,y1);
   for(let i=0;i<=4;i++){
     const v=vmax*i/4,X=mx(v),pv=pmax*i/4,Y=my(pv);
-    line(X,y0,X,y0-.035);text(X,y0-.13,num(v));line(x0-.035,Y,x0,Y);text(x0-.075,Y,num(pv),'ink','end');
+    line(X,y0,X,y0-.035);text(X,y0-.13,num(v),'ink','middle',{widthWorld:.50});line(x0-.035,Y,x0,Y);text(x0-.075,Y,num(pv),'ink','end',{widthWorld:.50});
     if(i>0){line(x0,Y,x1,Y,'grid',true);}
   }
   text((x0+x1)/2,-1.27,'V / L  ·  顺时针净功为正');
+  if(p.mode==='cycle-carnot')text((x0+x1)/2,-1.45,'T_H = '+num(p.tHotK)+' K','heat','middle',{widthWorld:2.12});
   const tones:Tone[]=['heat','work','cool','adiabat'];
   c.segments.forEach((seg,i)=>{
     const points=seg.points.map(map),tone=tones[i]!;
@@ -82,20 +84,23 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
       push({kind:'arrow',x1:q.x-u*.06,y1:q.y-v*.06,x2:q.x+u*.06,y2:q.y+v*.06},tone);
     }
     const corner=points[0]!;
-    circle(corner.x,corner.y,.024,tone);text(corner.x+(i===0||i===3?-.06:.07),corner.y+(i===0||i===1 ? .09 : -.10),'ABCD'[i]!,tone,i===0||i===3?'end':'start');
+    circle(corner.x,corner.y,.024,tone);text(corner.x+(i===0||i===3?-.06:.07),corner.y+(i===0||i===1 ? .09 : -.10),'ABCD'[i]!,tone,i===0||i===3?'end':'start',{widthWorld:.30});
   });
   const x=[.51,1.10,1.65,2.21],top=1.02;
+  // Every cell is tied to its own row and column. The text slot may compress
+  // typography, but never relocate, truncate, round further or reorder a value.
+  const cell:AnchoredDiagramTextSlot={widthWorld:.52};
   text(1.36,1.38,'逐段热量、功、内能（J）');
-  text(1.36,1.19,'Q>0 吸热 · W>0 对外做功');
-  for(const [i,h] of ['段','Q','W','ΔU'].entries())text(x[i]!,top,h);
+  text(1.36,1.19,'Q>0 吸热 · W>0 对外做功','ink','middle',{widthWorld:2.10,compactText:'Q>0吸热 · W>0对外功'});
+  for(const [i,h] of ['段','Q','W','ΔU'].entries())text(x[i]!,top,h,'ink','middle',cell);
   line(.38,.90,2.39,.90,'grid');
   c.segments.forEach((seg,i)=>{
     const y=.70-i*.32,tone=tones[i]!;
-    text(x[0]!,y,'ABCD'[i]+'→'+'BCDA'[i],tone);
-    text(x[1]!,y,signed(seg.qJ));text(x[2]!,y,signed(seg.wJ));text(x[3]!,y,signed(seg.duJ));
+    text(x[0]!,y,'ABCD'[i]+'→'+'BCDA'[i],tone,'middle',cell);
+    text(x[1]!,y,signed(seg.qJ),'ink','middle',cell);text(x[2]!,y,signed(seg.wJ),'ink','middle',cell);text(x[3]!,y,signed(seg.duJ),'ink','middle',cell);
   });
   line(.38,-.39,2.39,-.39,'grid');
-  text(x[0]!,-.56,'合计');text(x[1]!,-.56,signed(c.sumQJ));text(x[2]!,-.56,signed(c.sumWJ));text(x[3]!,-.56,signed(c.sumDuJ));
+  text(x[0]!,-.56,'合计','ink','middle',cell);text(x[1]!,-.56,signed(c.sumQJ),'ink','middle',cell);text(x[2]!,-.56,signed(c.sumWJ),'ink','middle',cell);text(x[3]!,-.56,signed(c.sumDuJ),'ink','middle',cell);
   text(1.36,-.82,'吸热 '+num(c.qInJ)+' J · 放热 '+num(c.qOutJ)+' J');
   text(1.36,-1.04,'η = '+(100*c.efficiency).toFixed(2)+'% · 上限 '+(100*c.carnotEfficiency).toFixed(2)+'%','gas');
   text(1.36,-1.27,'实际温区 '+num(c.minTemperatureK)+'–'+num(c.maxTemperatureK)+' K');

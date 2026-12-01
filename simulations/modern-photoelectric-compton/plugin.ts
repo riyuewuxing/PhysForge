@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { photoelectricComptonPresets } from './presets.js';
 import {quantumGeometry,QUANTUM_BOUNDS,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors} from './sceneGeometry.js';
 export {comptonMomentumVectors} from './sceneGeometry.js';
@@ -87,16 +87,15 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
     const m=createWorldMapper(viewport),paper=viewport.theme==='projector';
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',beam:p.wavelengthNm<380?'#7e22ce':s.beamHex,cathode:'#1d4ed8',anode:'#b91c1c',electron:'#0369a1',current:'#0369a1',reference:'#475569',active:'#92400e',incident:'#0369a1',scattered:'#7e22ce',recoil:'#92400e',alert:'#be123c'}:
       {ink:'#e2e8f0',grid:'#64748b',beam:s.beamHex,cathode:'#60a5fa',anode:'#fb7185',electron:'#67e8f9',current:'#22d3ee',reference:'#94a3b8',active:'#fbbf24',incident:'#38bdf8',scattered:'#c084fc',recoil:'#fbbf24',alert:'#fb7185'};
-    const labels:CanvasLabel[]=[];ctx.save();
+    const labels:Array<()=>void>=[];ctx.save();
     const line=(x1:number,y1:number,x2:number,y2:number,w:number)=>{
       ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(m.toX(x1),m.toY(y1));ctx.lineTo(m.toX(x2),m.toY(y2));ctx.stroke();
     };
-    quantumGeometry(s,p).marks.forEach(({primitive:v,tone,layer},i)=>{
+    quantumGeometry(s,p).marks.forEach(({primitive:v,tone,layer,textSlot})=>{
       if(!layers.has(layer))return;
       const color=palette[tone];ctx.strokeStyle=color;ctx.fillStyle=color;
       if(v.kind==='text'){
-        const q=m.toScreen(v.x,v.y);ctx.font='12px sans-serif';const w=ctx.measureText(v.text).width;
-        labels.push({id:'quantum-'+i,x:q.x+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text:v.text,color,font:'12px sans-serif'});
+        labels.push(()=>drawAnchoredDiagramText(ctx,m,v,textSlot??{widthWorld:2},color));
       }else if(v.kind==='line'){
         ctx.setLineDash(v.dashed?[4,4]:[]);line(v.x1,v.y1,v.x2,v.y2,tone==='grid'?1.1:1.8);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){
@@ -115,7 +114,7 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
         const q=m.toScreen(v.cx,v.cy);ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(q.x,q.y,m.len(v.r),-v.startAngle,-v.endAngle,true);ctx.stroke();
       }
     });
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    for(const draw of labels)draw();ctx.restore();
   },
   getControlHandles:(s,p)=>{
     if(p.mode==='compton'){

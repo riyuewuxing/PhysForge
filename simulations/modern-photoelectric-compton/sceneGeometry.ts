@@ -1,8 +1,8 @@
-import type {DiagramPrimitive} from '@physforge/sim-sdk';
+import type {DiagramPrimitive,AnchoredDiagramTextSlot} from '@physforge/sim-sdk';
 import {H_OVER_E,computePhotocurrentMa,solvePhotoelectric,type ComptonSolution,type PhotoelectricComptonState,type PhotoelectricComptonParams} from './engine.js';
 
 type Tone='ink'|'grid'|'beam'|'cathode'|'anode'|'electron'|'current'|'reference'|'active'|'incident'|'scattered'|'recoil'|'alert';
-export interface QuantumMark {primitive:DiagramPrimitive;tone:Tone;layer:'apparatus'|'characteristic'}
+export interface QuantumMark {primitive:DiagramPrimitive;tone:Tone;layer:'apparatus'|'characteristic';textSlot?:AnchoredDiagramTextSlot}
 export { QUANTUM_BOUNDS } from './sceneBounds.js';
 export const IV_PLOT={x:.18,y:.26,width:2.06,height:.98,uMin:-7,uMax:6,iMax:7.5};
 export const EK_PLOT={x:.18,y:-1.36,width:2.06,height:.91,fMax:16,kMax:6};
@@ -33,8 +33,9 @@ export function photoelectricCurves(s:PhotoelectricComptonState,p:PhotoelectricC
 }
 export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricComptonParams){
  const marks:QuantumMark[]=[];let layer:'apparatus'|'characteristic'='apparatus';
- const push=(primitive:DiagramPrimitive,tone:Tone='ink')=>marks.push({primitive,tone,layer});
- const text=(x:number,y:number,text:string,tone:Tone='ink',align:'start'|'middle'|'end'='middle')=>push({kind:'text',x,y,text,align},tone);
+ const push=(primitive:DiagramPrimitive,tone:Tone='ink',textSlot?:AnchoredDiagramTextSlot)=>marks.push({primitive,tone,layer,...(textSlot?{textSlot}:{})});
+ const text=(x:number,y:number,text:string,tone:Tone='ink',align:'start'|'middle'|'end'='middle',slot?:AnchoredDiagramTextSlot)=>
+   push({kind:'text',x,y,text,align},tone,slot??{widthWorld:p.mode==='compton'?(layer==='apparatus'?2.8:1.48):2.16});
  const line=(x1:number,y1:number,x2:number,y2:number,tone:Tone='ink',dashed=false)=>push({kind:'line',x1,y1,x2,y2,dashed},tone);
  const rect=(x:number,y:number,width:number,height:number,tone:Tone='grid')=>push({kind:'rect',x,y,width,height},tone);
  const circle=(cx:number,cy:number,r:number,tone:Tone='ink',fill=false)=>push({kind:'circle',cx,cy,r,fill},tone);
@@ -44,24 +45,24 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
    const c=s.compton,o=COMPTON_ORIGIN,v=comptonMomentumVectors(c,p.scatterAngleDeg);
    const at=(q:{x:number;y:number})=>({x:o.x+q.x,y:o.y+q.y});
    const a=at(v.scattered),b=at(v.recoil),sum=at(v.incident);
-   text(-.60,1.47,'康普顿散射 · 共同动量标尺');
+   text(-.60,1.47,'康普顿散射 · 共同动量标尺','ink','middle',{widthWorld:2.65,compactText:'康普顿散射 · 同一动量标尺'});
    text(-.60,1.27,'静止自由电子 · 单次散射');
    arrow(o.x-v.incident.x,o.y,o.x,o.y,'incident','pγ');
    arrow(o.x,o.y,a.x,a.y,'scattered','p′γ');
    if(c.recoilAngleDefined){
      arrow(o.x,o.y,b.x,b.y,'recoil','pe');line(a.x,a.y,sum.x,sum.y,'grid',true);line(b.x,b.y,sum.x,sum.y,'grid',true);
-     text(o.x+v.recoil.x*.64,o.y+v.recoil.y*.64-.13,'pe','recoil');
+     text(o.x+v.recoil.x*.64,o.y+v.recoil.y*.64-.13,'pe','recoil','middle',{widthWorld:.42});
    }else{
      text(o.x,-.28,'pₑ = 0；反冲方向未定义','recoil');
    }
    circle(o.x,o.y,.029,'ink',true);
-   text(o.x-v.incident.x*.55,.12,'pγ','incident');
-   text(o.x+v.scattered.x*.67,v.scattered.y*.67+.14,'p′γ','scattered');
+   text(o.x-v.incident.x*.55,.12,'pγ','incident','middle',{widthWorld:.38});
+   text(o.x+v.scattered.x*.67,v.scattered.y*.67+.14,'p′γ','scattered','middle',{widthWorld:.40});
    if(p.scatterAngleDeg>0){
      push({kind:'arc',cx:o.x,cy:o.y,r:.26,startAngle:0,endAngle:p.scatterAngleDeg*Math.PI/180},'scattered');
      const t=p.scatterAngleDeg*Math.PI/360;text(o.x+.34*Math.cos(t),o.y+.34*Math.sin(t),'θ','scattered');
    }
-   text(-.80,-1.16,'θ = '+p.scatterAngleDeg.toFixed(0)+'° · 方向采用有符号平面角');
+   text(-.80,-1.16,'θ = '+p.scatterAngleDeg.toFixed(0)+'° · 方向采用有符号平面角','ink','middle',{widthWorld:2.8,compactText:'θ='+p.scatterAngleDeg.toFixed(0)+'° · 有符号平面角'});
    text(-.80,-1.37,'归一化箭长 ∝ 动量；虚线为平行四边形');
    layer='characteristic';
    text(1.64,1.47,'光子与电子能量账本');
@@ -81,11 +82,11 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  }
  const pe=s.photoelectric,curves=photoelectricCurves(s,p);
  text(-1.20,1.48,'真空光电管 · 示意装置');
- text(-1.20,1.28,p.intensityRel===0?'光源关闭':p.wavelengthNm<380?'紫外光：颜色仅示意':'入射 λ = '+p.wavelengthNm.toFixed(0)+' nm','beam');
+ text(-1.20,1.28,p.intensityRel===0?'光源关闭 · λ='+p.wavelengthNm.toFixed(0)+' nm':p.wavelengthNm<380?'紫外 λ='+p.wavelengthNm.toFixed(0)+' nm · 色示意':'入射 λ = '+p.wavelengthNm.toFixed(0)+' nm','beam','middle',{widthWorld:2.16});
  circle(-1.22,.43,.70,'grid');
  line(-2.28,-.15,-2.28,.65,'grid');
  line(-1.55,.72,-1.55,.14,'cathode');line(-.82,.67,-.82,.19,'anode');
- text(-1.55,.91,'K','cathode');text(-.82,.86,'A','anode');
+ text(-1.55,.91,'K','cathode','middle',{widthWorld:.35});text(-.82,.86,'A','anode','middle',{widthWorld:.35});
  if(p.intensityRel>0)for(let k=-1;k<=1;k++)arrow(-2.29,.92+k*.10,-1.57,.46+k*.10,'beam');
  if(pe.emissionActive){
    circle(-1.42,.45,.026,'electron',true);
@@ -95,22 +96,22 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  // Real schematic connections to adjustable supply and ammeter.
  line(-1.55,.14,-1.55,-.30,'cathode');line(-.82,.19,-.82,-.30,'anode');
  line(-1.55,-.30,-1.92,-.30);line(-1.92,-.30,-1.92,-.76);
- line(-.82,-.30,-.46,-.30);line(-.46,-.30,-.46,-.43);circle(-.46,-.57,.14);text(-.46,-.57,'A');
+ line(-.82,-.30,-.46,-.30);line(-.46,-.30,-.46,-.43);circle(-.46,-.57,.14);text(-.46,-.57,'A','ink','middle',{widthWorld:.26});
  line(-.46,-.71,-.46,-.76);line(-.46,-.76,-.83,-.76);
- rect(-1.56,-.90,.73,.28);text(-1.195,-.76,'可调 U');
+ rect(-1.56,-.90,.73,.28);text(-1.195,-.76,'可调 U','ink','middle',{widthWorld:.70});
  line(-1.92,-.76,-1.56,-.76);
- text(-1.20,-1.07,'U_AK = '+p.anodeVoltageV.toFixed(2)+' V · I = '+pe.currentMa.toFixed(3)+' mA');
+ text(-1.20,-1.07,'U_AK = '+p.anodeVoltageV.toFixed(2)+' V · I = '+pe.currentMa.toFixed(3)+' mA','ink','middle',{widthWorld:2.16,compactText:'U_AK='+p.anodeVoltageV.toFixed(2)+' V · I='+pe.currentMa.toFixed(3)+' mA'});
  text(-1.20,-1.28,'W₀ = '+pe.workFunctionEv.toFixed(2)+' eV · hν = '+pe.photonEnergyEv.toFixed(3)+' eV');
  text(-1.20,-1.48,pe.stoppingDefined?'遏止电压幅值 '+pe.stoppingVoltageV.toFixed(3)+' V':p.intensityRel===0?'未测得遏止电压（无光）':'未过阈，不存在遏止电压测量','alert');
  layer='characteristic';
  text(1.21,1.49,'I–U 经验伏安特性（mA / V）');
  const {x,y,width,height,uMin,uMax,iMax}=IV_PLOT;
  line(x,y,x+width,y);line(graphX(0),y,graphX(0),y+height);
- for(const u of [-7,-3,0,3,6]){line(graphX(u),y,graphX(u),y-.027);text(graphX(u),y-.105,String(u));}
- for(const i of [2.5,5,7.5]){line(x,graphY(i),x+width,graphY(i),'grid',true);text(x-.06,graphY(i),String(i),'ink','end');}
+ for(const u of [-7,-3,0,3,6]){line(graphX(u),y,graphX(u),y-.027);text(graphX(u),y-.105,String(u),'ink','middle',{widthWorld:.41});}
+ for(const i of [2.5,5,7.5]){line(x,graphY(i),x+width,graphY(i),'grid',true);text(x-.06,graphY(i),String(i),'ink','end',{widthWorld:.36});}
  if(curves.reference){
    poly(curves.reference.map(q=>({x:graphX(q.voltageV),y:graphY(q.currentMa)})),'reference',true);
-   text(1.21,1.30,'虚线：同材料 λ_ref='+p.refWavelengthNm.toFixed(0)+' nm, P_ref='+p.refIntensityRel.toFixed(1),'reference');
+   text(1.21,1.30,'虚线：同材料 λ_ref='+p.refWavelengthNm.toFixed(0)+' nm, P_ref='+p.refIntensityRel.toFixed(1),'reference','middle',{widthWorld:2.2,compactText:'虚线同材 '+p.refWavelengthNm.toFixed(0)+' nm · P='+p.refIntensityRel.toFixed(1)});
  }
  poly(curves.live.map(q=>({x:graphX(q.voltageV),y:graphY(q.currentMa)})),'current');
  if(pe.stoppingDefined){
@@ -122,9 +123,9 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  const q=EK_PLOT;
  text(1.21,-.20,'最大初动能–频率（能量许可）');
  line(q.x,q.y,q.x+q.width,q.y);line(q.x,q.y,q.x,q.y+q.height);
- for(const f of [0,4,8,12,16]){line(ekX(f),q.y,ekX(f),q.y-.027);text(ekX(f),q.y-.10,String(f));}
- for(const k of [2,4,6]){line(q.x,ekY(k),q.x+q.width,ekY(k),'grid',true);text(q.x-.055,ekY(k),String(k),'ink','end');}
- text(q.x-.055,q.y+q.height+.07,'eV','ink','end');
+ for(const f of [0,4,8,12,16]){line(ekX(f),q.y,ekX(f),q.y-.027);text(ekX(f),q.y-.10,String(f),'ink','middle',{widthWorld:.42});}
+ for(const k of [2,4,6]){line(q.x,ekY(k),q.x+q.width,ekY(k),'grid',true);text(q.x-.055,ekY(k),String(k),'ink','end',{widthWorld:.32});}
+ text(q.x-.055,q.y+q.height+.07,'eV','ink','end',{widthWorld:.32});
  if(curves.energyLine.length)poly(curves.energyLine.map(a=>({x:ekX(a.frequency14),y:ekY(a.kineticEv)})),'current');
  if(curves.cutoff14<=q.fMax){const cx=ekX(curves.cutoff14);circle(cx,q.y,.023,'current');line(cx,q.y,cx,q.y+.14,'current',true);text(cx,q.y+.19,'ν₀','current');}
  if(curves.kinematicPoint){const a=curves.kinematicPoint;circle(ekX(a.frequency14),ekY(a.kineticEv),.030,'active',pe.emissionActive);}

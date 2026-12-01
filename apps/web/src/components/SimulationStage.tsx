@@ -1581,7 +1581,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                     ? '#166534'
                     : p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression'
                       ? '#075985'
-                      : undefined
+                      : p.meta.id === 'modern-photoelectric-compton' && h.id === 'anode-voltage-point'
+                        ? '#92400e'
+                        : p.meta.id === 'modern-photoelectric-compton' && h.id === 'compton-scatter-angle'
+                          ? '#7e22ce'
+                          : p.meta.id === 'thermo-cycles-kinetic-md' && h.id === 'md-speed-scale'
+                            ? '#92400e'
+                            : p.meta.id === 'thermo-cycles-kinetic-md' && h.id === 'carnot-t-hot'
+                              ? '#b91c1c'
+                              : undefined
             : undefined;
           // S02 uses matching magnetic/electric cue colors on white Canvas.
           // The hover tooltip retains its bright semantic text on its dark card.
@@ -1622,6 +1630,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (p.meta.id === 'astro-orbital-mechanics' && h.id === 'periapsis-speed' && latestRef.current.presentationMode &&
               document.querySelector('[data-testid="fullscreen-formula"]')?.getAttribute('data-layout') !== 'docked');
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
+          // Compact classroom diagrams already have these numerical readouts.
+          // Preserve the marker and full hover tooltip, not the duplicate label.
+          const compactClassroom = latestRef.current.presentationMode && getPixelsPerMeter(vp) < 95;
+          const redundantCompactLabel = compactClassroom && (
+            (p.meta.id === 'modern-photoelectric-compton' && ['anode-voltage-point','incident-wavelength','compton-scatter-angle'].includes(h.id) && readDisplayedLayers().has('apparatus')) ||
+            (p.meta.id === 'thermo-cycles-kinetic-md' && ['md-speed-scale','carnot-t-hot'].includes(h.id) && readDisplayedLayers().has('mainView'))
+          );
           if (showHandle && hovered) {
             const labelWidth = ctx.measureText(h.label).width + 14;
             const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14;
@@ -1635,7 +1650,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.textBaseline = 'middle';
             ctx.fillText(h.label, labelX + 7, labelY - 2);
             ctx.textBaseline = 'alphabetic';
-          } else if (showHandle) {
+          } else if (showHandle && !redundantCompactLabel) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
             const isPhotoelectricSample = plugin.meta.id === 'modern-photoelectric-compton' && h.id === 'anode-voltage-point';
             const textWidth = ctx.measureText(h.label).width;

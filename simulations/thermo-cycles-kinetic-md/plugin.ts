@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { thermoCycleMdPresets } from './presets.js';
 import {thermalGeometry,THERMAL_BOUNDS} from './sceneGeometry.js';
 import {
@@ -71,13 +71,13 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
     const mapper=createWorldMapper(viewport),paper=viewport.theme==='projector';
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',gas:'#075985',pollen:'#a16207',heat:'#b91c1c',work:'#92400e',cool:'#0369a1',adiabat:'#166534',sample:'#0284c7',theory:'#9a3412',alert:'#be123c'}:
       {ink:'#e2e8f0',grid:'#475569',gas:'#67e8f9',pollen:'#fbbf24',heat:'#fb7185',work:'#fbbf24',cool:'#38bdf8',adiabat:'#4ade80',sample:'#38bdf8',theory:'#fbbf24',alert:'#fb7185'};
-    const labels:CanvasLabel[]=[];
+    const labels:Array<()=>void>=[];
     const line=(x1:number,y1:number,x2:number,y2:number,width:number)=>{
       ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(mapper.toX(x1),mapper.toY(y1));ctx.lineTo(mapper.toX(x2),mapper.toY(y2));ctx.stroke();
     };
     ctx.save();
     const g=thermalGeometry(s,p);
-    g.marks.forEach(({primitive:v,tone},i)=>{
+    g.marks.forEach(({primitive:v,tone,textSlot})=>{
       const side=v.kind==='rect'?v.x+v.width/2:v.kind==='circle'?v.cx:v.kind==='text'?v.x:v.kind==='line'||v.kind==='arrow'?(v.x1+v.x2)/2:v.kind==='trajectory'||v.kind==='polyline'?(v.points[0]?.x??0):0;
       if(s.cycle.valid||p.mode==='kinetic-md-box'){
         if(side<.2&&!layers.has('mainView')&&v.kind!=='trajectory')return;
@@ -85,9 +85,7 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
       }
       const color=palette[tone];ctx.strokeStyle=color;ctx.fillStyle=color;
       if(v.kind==='text'){
-        const q=mapper.toScreen(v.x,v.y);ctx.font='12px sans-serif';
-        const w=ctx.measureText(v.text).width;
-        labels.push({id:'thermal-'+i,x:q.x+(v.align==='end'?-w/2:v.align==='start'?w/2:0),y:q.y,text:v.text,color,font:'12px sans-serif'});
+        labels.push(()=>drawAnchoredDiagramText(ctx,mapper,v,textSlot??{widthWorld:2},color));
       }else if(v.kind==='line'){
         ctx.setLineDash(v.dashed?[4,4]:[]);line(v.x1,v.y1,v.x2,v.y2,tone==='theory'?2:1.2);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){
@@ -105,7 +103,7 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
         if(v.kind==='polyline'&&v.closed)ctx.closePath();ctx.stroke();ctx.setLineDash([]);
       }
     });
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    for(const draw of labels)draw();ctx.restore();
   },
   getControlHandles:(_s,p)=>p.mode==='kinetic-md-box'?[{
     id:'md-speed-scale',label:'初速 '+p.mdSpeedScale.toFixed(2)+'×',position:{x:.09,y:-.83+(p.mdSpeedScale-.5)/1.5*1.55},handleKind:'point',color:'#fbbf24',
