@@ -5890,6 +5890,41 @@ async function main() {
 
     // V3.1 targeted N01: the actual displayed symbolic formula, mode-specific
     // controls and visual changes are checked on three real browser presets.
+    // Observe the actual painted angle handle and its dashed radial segment.
+    // Do not duplicate the default camera: safe framing, zoom and DPR may change.
+    // This read-only drawing probe never provides physical state or invokes drag.
+    await page.addInitScript(() => {
+      if(new URL(location.href).searchParams.get('model')!=='modern-photoelectric-compton')return;
+      const proto=CanvasRenderingContext2D.prototype,move=proto.moveTo,line=proto.lineTo,arc=proto.arc;
+      const segments=new WeakMap();
+      const target=c=>c.canvas.dataset.testid==='simulation-canvas'&&document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='modern-photoelectric-compton';
+      const purple=c=>['#c084fc','#7e22ce'].includes(c);
+      const radial=c=>target(c)&&purple(c.strokeStyle)&&Math.abs(c.lineWidth-1.6)<.02&&c.getLineDash().join(',')==='4,3';
+      const point=(c,x,y)=>{const t=c.getTransform();return {x:t.a*x+t.c*y+t.e,y:t.b*x+t.d*y+t.f};};
+      proto.moveTo=function(x,y,...rest){
+        const result=Reflect.apply(move,this,[x,y,...rest]);
+        if(radial(this))segments.set(this,{origin:point(this,x,y)});
+        return result;
+      };
+      proto.lineTo=function(x,y,...rest){
+        const result=Reflect.apply(line,this,[x,y,...rest]),s=segments.get(this);
+        if(s&&radial(this))s.end=point(this,x,y);
+        return result;
+      };
+      proto.arc=function(x,y,r,...rest){
+        const result=Reflect.apply(arc,this,[x,y,r,...rest]),s=segments.get(this);
+        if(target(this)&&s?.end&&(r===7||r===9)&&purple(this.fillStyle)&&this.strokeStyle==='#ffffff'&&this.lineWidth===2){
+          const p=point(this,x,y);
+          if(Math.hypot(s.end.x-p.x,s.end.y-p.y)<.01){
+            const rect=this.canvas.getBoundingClientRect();
+            const css=q=>({x:rect.left+q.x*rect.width/this.canvas.width,y:rect.top+q.y*rect.height/this.canvas.height});
+            window.__auditComptonHandle={origin:css(s.origin),handle:css(p)};
+            segments.delete(this);
+          }
+        }
+        return result;
+      };
+    });
     const n01Url = new URL(origin);
     n01Url.searchParams.set('model','modern-photoelectric-compton');
     await page.goto(n01Url.toString(), {waitUntil:'networkidle'});
@@ -5927,24 +5962,33 @@ async function main() {
     // Direct drag from the signed scattered momentum endpoint (physical p is
     // ~10^-23 kg m/s, not a value that may be clamped to a generic 10^-9).
     await selectPreset(page,'compton-molybdenum-90deg');
+    const initialCompton=await syncF03(page,false,{mode:'compton',scatterAngleDeg:90,recoilAngleDefined:1});
     const handlePoint=await page.evaluate(() => {
-      const canvas=document.querySelector('[data-testid="simulation-canvas"]');
-      if (!(canvas instanceof HTMLCanvasElement)) return null;
-      const rect=canvas.getBoundingClientRect();
-      const ppm=Math.min(rect.width,rect.height)*0.24;
-      const ratio=0.071/(0.071+0.00242631024);
-      const cx=rect.left+rect.width*0.40-0.8*ppm;
-      const cy=rect.top+rect.height*0.5;
-      const r=0.95*ratio*ppm;
-      return { x:cx, y:cy-r, tx:cx+r/Math.sqrt(2), ty:cy-r/Math.sqrt(2) };
+      const canvas=document.querySelector('[data-testid="simulation-canvas"]'),paint=window.__auditComptonHandle;
+      if (!(canvas instanceof HTMLCanvasElement)||!paint) return null;
+      const {origin,handle}=paint;
+      const r=Math.hypot(handle.x-origin.x,handle.y-origin.y);
+      return {origin,handle,r,exposed:document.elementFromPoint(handle.x,handle.y)===canvas,
+        tx:origin.x+r/Math.sqrt(2),ty:origin.y-r/Math.sqrt(2)};
     });
-    if (!handlePoint) throw new Error('Compton canvas missing');
-    await page.mouse.move(handlePoint.x,handlePoint.y);
+    if(!handlePoint||!handlePoint.exposed||!Number.isFinite(handlePoint.r)||handlePoint.r<=20||
+       Math.abs(handlePoint.origin.x-handlePoint.handle.x)>=1||handlePoint.origin.y<=handlePoint.handle.y)
+      throw Error('Compton 90-degree painted momentum endpoint unavailable: '+JSON.stringify(handlePoint));
+    const beforeDragPixels=await canvasFingerprint(page);
+    await page.mouse.move(handlePoint.handle.x,handlePoint.handle.y);
+    if(await page.getByTestId('simulation-canvas').evaluate(c=>c.style.cursor)!=='pointer')
+      throw Error('Compton painted handle does not hit-test');
     await page.mouse.down();
     await page.mouse.move(handlePoint.tx,handlePoint.ty,{steps:10});
     await page.mouse.up();
-    await page.waitForTimeout(200);
-    if (Math.abs(Number(await angleSlider.inputValue())-45)>5) throw new Error('Compton canvas handle does not follow momentum endpoint');
+    const changedCompton=await syncF03(page,false,{mode:'compton',scatterAngleDeg:45,recoilAngleDefined:1});
+    if(Number(await angleSlider.inputValue())!==45)throw Error('Compton canvas handle does not follow momentum endpoint');
+    const afterPaint=await page.evaluate(()=>window.__auditComptonHandle);
+    const visualAngle=afterPaint?Math.atan2(afterPaint.origin.y-afterPaint.handle.y,afterPaint.handle.x-afterPaint.origin.x)*180/Math.PI:NaN;
+    const afterDragPixels=await canvasFingerprint(page);
+    if(!Number.isFinite(visualAngle)||Math.abs(visualAngle-45)>=.1||!beforeDragPixels||!afterDragPixels||beforeDragPixels.hash===afterDragPixels.hash)
+      throw Error('Compton painted endpoint did not rotate to 45 degrees');
+    fs.writeFileSync(path.join(OUT_DIR,'N01_06_compton_direct_drag.json'),JSON.stringify({initialAngle:initialCompton.scatterAngleDeg,finalAngle:changedCompton.scatterAngleDeg,visualAngle,handlePoint,afterPaint,conservation:{momentum:changedCompton.momentumResidualRel,massShell:changedCompton.massShellResidualRel,energy:changedCompton.energyResidualRel}},null,2));
     await page.screenshot({path:path.join(OUT_DIR,'N01_06_compton_direct_drag.png')});
     const b4AnalyticReport=await auditB4Analytic(page,origin);
     const b5OdeReport=await auditB5Ode(page,origin);
