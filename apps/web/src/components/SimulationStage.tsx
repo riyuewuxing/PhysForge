@@ -91,7 +91,7 @@ import {
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
-import { fitPresentationDiagram, presentationDiagramBounds } from '../stage/presentationCamera.js';
+import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds } from '../stage/presentationCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView, storyCameraDuration,
@@ -748,6 +748,29 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         cameraRef.current=next;viewportRef.current={...v,...next};
         baseScaleRef.current=Math.max(1e-6,next.scale);
         setOverlayViewport(viewportRef.current);setZoomPercent(100);
+      }
+    }
+    // T02/N01 contain full-width graphs. Keep their teaching-world bounds out
+    // of the actual floating inspector and scope in the automatic workbench.
+    // The classroom has its own docked fit; manual/story/replay cameras own their pose.
+    const denseWorkbenchAutomatic=(p.meta.id==='thermo-cycles-kinetic-md'||p.meta.id==='modern-photoelectric-compton')&&
+      !latestRef.current.presentationMode&&!showThreeRef.current&&!userTransformedViewRef.current&&
+      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    if(denseWorkbenchAutomatic&&drawState!==null){
+      const cur=latestRef.current,v=viewportRef.current;
+      const key=JSON.stringify([p.meta.id,pm.mode,v.width,v.height,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce]);
+      if(key!==workbenchFitKeyRef.current){
+        workbenchFitKeyRef.current=key;
+        const box=canvas.getBoundingClientRect();
+        const panel=cur.rightSidebarOpen?document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect():undefined;
+        const dock=!cur.oscilloscopeCollapsed?document.querySelector('[data-testid="floating-scope-dock"]')?.getBoundingClientRect():undefined;
+        const panelLeft=cur.rightSidebarOpen?Math.min(v.width-284,panel&&panel.width>0?panel.left-box.left:v.width-284):v.width;
+        const dockTop=cur.oscilloscopeCollapsed?v.height:Math.min(v.height-166,dock&&dock.height>0?dock.top-box.top:v.height);
+        const natural={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
+        const fit=fitDenseWorkbenchDiagram(p.meta.id,pm,natural,panelLeft,dockTop);
+        const next=fit?.camera??natural;
+        cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;
+        setOverlayViewport(next);setZoomPercent(100);
       }
     }
     const b1Automatic=p.meta.id==='builder-composite-em-field'&&!userTransformedViewRef.current&&
@@ -2129,6 +2152,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   useEffect(()=>{if(cradleStage){cradleSafeRef.current=null;renderFrameToCanvas();}else if(chaseStage){chaseSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='mech-constrained-velocity'){constrainedFitKeyRef.current='';renderFrameToCanvas();}else if(plugin.meta.id==='mech-projectile-coupling'){projectileSafeRef.current=null;renderFrameToCanvas();}else if(inductionStage){inductionSafeRef.current=null;renderFrameToCanvas();}else if(contactStage){contactSafeRef.current=null;renderFrameToCanvas();}else if(verticalStage){verticalSafeRef.current=null;renderFrameToCanvas();}else if(turntableStage){turntableSafeRef.current=null;renderFrameToCanvas();}else if(springStage){springSafeRef.current=null;renderFrameToCanvas();}else if(collisionStage){collisionSafeRef.current=null;renderFrameToCanvas();}else if(rollingStage){rollingFitKeyRef.current='';renderFrameToCanvas();}else if(advancedStage){advancedSafeRef.current=null;renderFrameToCanvas();}else if(capacitorStage){capacitorSafeRef.current=null;renderFrameToCanvas();}else if(acStage){acSafeRef.current=null;renderFrameToCanvas();}else if(wireStage){wireSafeRef.current=null;renderFrameToCanvas();}else if(eddyStage){eddySafeRef.current=null;renderFrameToCanvas();}else if(generatorStage){generatorSafeRef.current=null;renderFrameToCanvas();}else if(lcStage){lcSafeRef.current=null;renderFrameToCanvas();}else if(waveStage){waveSafeRef.current=null;renderFrameToCanvas();}else if(rippleStage){rippleSafeRef.current=null;renderFrameToCanvas();}else if(transformerStage){transformerSafeRef.current=null;renderFrameToCanvas();}else if(orbitCompareStage){orbitCompareSafeRef.current=null;renderFrameToCanvas();}},[orbitCompareStage,chaseStage,cradleStage,inductionStage,contactStage,verticalStage,turntableStage,springStage,collisionStage,rollingStage,advancedStage,capacitorStage,acStage,wireStage,eddyStage,generatorStage,lcStage,waveStage,rippleStage,transformerStage,plugin.meta.id,rightSidebarOpen,oscilloscopeCollapsed,presentationMode]);
 
   useEffect(()=>{if(['builder-circuit-mna','builder-optics-ray'].includes(plugin.meta.id)){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[plugin.meta.id,rightSidebarOpen,presentationMode]);
+  useEffect(()=>{if(thermalCycleStage||quantumStaticStage){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[thermalCycleStage,quantumStaticStage,rightSidebarOpen,presentationMode,oscilloscopeCollapsed]);
   useEffect(()=>{
     if(inductionStage&&!presentationMode&&window.matchMedia('(max-height: 440px)').matches&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'){
       // A mutually exclusive instrument can free substantial vertical space.

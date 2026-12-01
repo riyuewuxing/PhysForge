@@ -23,6 +23,24 @@ export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCam
   }
 }
 
+/** Only graph-rich T02/N01 opt in to this normal-workbench framing.
+ * Reserve measured floating instruments without changing the canvas or physics.
+ * A tiny remaining lane cannot honestly display the teaching diagram; leave the
+ * ordinary view available behind the closable inspector in that case.
+ */
+export function fitDenseWorkbenchDiagram(id: string, p: ParamRecord, viewport: Viewport,
+  panelLeft: number, dockTop: number) {
+  if (id !== 'modern-photoelectric-compton' && id !== 'thermo-cycles-kinetic-md') return null;
+  const bounds = presentationDiagramBounds(id, p);
+  if (!bounds || !Number.isFinite(panelLeft) || !Number.isFinite(dockTop)) return null;
+  const safe = {
+    left: 24, right: Math.min(viewport.width, panelLeft) - 32,
+    top: 24, bottom: Math.min(viewport.height, dockTop) - 32
+  };
+  if (safe.right - safe.left < 180 || safe.bottom - safe.top < 140) return null;
+  return fitAtomicCamera(viewport, bounds, [], safe);
+}
+
 /** The shell reserves the title, formula and controls outside these canvases.
  * Fit the diagram in the actual stage, using the same transform for handles and physics.
  * A fixed pixel margin also protects strokes and the ordinary label hit targets.
