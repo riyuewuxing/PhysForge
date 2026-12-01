@@ -4309,6 +4309,26 @@ async function auditP0Focus(browser, origin, consoleErrors, pageErrors, failedRe
       const stage = document.querySelector('[data-testid="three-stage-container"]');
       return Number(stage?.getAttribute('data-field-line-count')) === 33 && Number(stage?.getAttribute('data-conductor-count')) === 10;
     }, undefined, { timeout: 10000 });
+    // The hero layout must use the reclaimed space for the real coil, not
+    // just shrink its formula card. Keep all physical caveats/readouts.
+    await page.waitForFunction(() => {
+      const shell = document.querySelector('[data-testid="app-shell"]');
+      const stage = document.querySelector('[data-testid="three-stage-container"]');
+      const legend = document.querySelector('[data-testid="e10-legend-stack"]');
+      const title = document.querySelector('[data-testid="fullscreen-title"]');
+      const card = document.querySelector('[data-testid="fullscreen-formula"]');
+      const b = JSON.parse(stage?.dataset.e10SolenoidBounds || 'null');
+      if (shell?.dataset.e10SolenoidPresentation !== 'true' || !stage || !legend || !title || !card || !b?.body?.visible) return false;
+      const s = stage.getBoundingClientRect(), l = legend.getBoundingClientRect(), t = title.getBoundingClientRect(), c = card.getBoundingClientRect();
+      const canvas = stage.querySelector('canvas');
+      return b.mode === 'body' && b.fitOverlaps === 0 &&
+        b.viewport?.width === canvas?.clientWidth && b.viewport?.height === canvas?.clientHeight &&
+        l.height <= 64 && t.bottom <= l.top + 1 && c.width <= 230 &&
+        card.scrollWidth <= card.clientWidth + 1 && b.body.right - b.body.left >= 0.43 * s.width &&
+        Boolean(card.querySelector('[data-formula-id="local-helical-motion"] .katex')) &&
+        Boolean(card.querySelector('[data-readout-id="biot-savart-lorentz"] .katex')) &&
+        !card.querySelector('.katex-error') && legend.textContent.includes('非场强');
+    }, undefined, { timeout: 10000 });
     const e10Path = path.join(OUT_DIR, 'P0_GOLD_E10_fullscreen_3d_1024x576.png');
     await page.screenshot({ path: e10Path });
     const e10 = await page.evaluate(() => {

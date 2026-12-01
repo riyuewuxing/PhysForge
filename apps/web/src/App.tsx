@@ -399,6 +399,7 @@ const ClassroomApp: React.FC = () => {
       data-testid="app-shell"
       data-model-id={plugin.meta.id}
       data-app-mode={store.appMode}
+      data-e10-solenoid-presentation={store.appMode === 'stage' && store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' ? 'true' : undefined}
       data-lesson-segment={store.lessonPresentation ? store.lessonPresentation.index : undefined}
       data-lesson-transitioning={store.isLessonTransitioning ? 'true' : undefined}
       className={`h-screen w-screen flex flex-col overflow-hidden select-none ${
