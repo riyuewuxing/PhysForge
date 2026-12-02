@@ -10,7 +10,10 @@ import { simulationCatalog } from '../simulations/catalog.ts';
 import { startDistServer, launchBrowser } from './visual-audit.mjs';
 
 const shard = Number(process.env.SHARD);
-assert.ok(Number.isInteger(shard) && shard >= 0 && shard < 6);
+const matrixMode = process.env.V4_QUAL_LAYOUT_MATRIX === '1';
+const shardCount = matrixMode ? Number(process.env.V4_QUAL_LAYOUT_PARTS) : 6;
+assert.ok(Number.isInteger(shardCount) && shardCount > 0);
+assert.ok(Number.isInteger(shard) && shard >= 0 && shard < shardCount);
 const ids = simulationCatalog.map(p => p.meta.id);
 assert.equal(ids.length, 43);
 assert.equal(new Set(ids).size, 43);
@@ -18,20 +21,30 @@ const key = ['em-induction-double-rod','builder-optics-ray','builder-circuit-mna
   'em-3d-magnetic-fields','mech-block-conveyor','stse-gravity-assist-rendezvous'];
 const regular = [1920,1080];
 const sizes = [[1280,720],[2560,1440],[3840,2160]];
-const slate = ids.filter((_,i)=>i%6===shard).map(model=>({model,size:regular}));
-for(const size of sizes) slate.push({model:key[shard],size,representative:true});
-if(shard<4) slate.push({model:key[shard],size:[1024,576],gold:true,representative:true});
-if(shard<3) slate.push({model:key[shard],size:[[1024,768],[820,1180],[760,600]][shard],representative:true});
-if(shard===3) slate.push({model:key[3],size:[1440,900],benchmark:true,representative:true});
-if(shard===5) slate.push({model:key[5],size:[1920,1080],dpr:2,representative:true});
+const originalSlate = ids.filter((_,i)=>i%6===shard).map(model=>({model,size:regular}));
+for(const size of sizes) originalSlate.push({model:key[shard],size,representative:true});
+if(shard<4) originalSlate.push({model:key[shard],size:[1024,576],gold:true,representative:true});
+if(shard<3) originalSlate.push({model:key[shard],size:[[1024,768],[820,1180],[760,600]][shard],representative:true});
+if(shard===3) originalSlate.push({model:key[3],size:[1440,900],benchmark:true,representative:true});
+if(shard===5) originalSlate.push({model:key[5],size:[1920,1080],dpr:2,representative:true});
+// Rotate ordering so each shard has a balanced mixture of resolutions.
+const slate = matrixMode ? ids.flatMap((model,i)=>[regular,...sizes].map((_,k)=>({
+  model, size:[regular,...sizes][(k+i)%4],
+}))).filter((_,i)=>i%shardCount===shard) : originalSlate;
 const expected = slate.map(({model,size,dpr=1})=>[model,...size,dpr].join(':'));
 assert.equal(new Set(expected).size, expected.length);
-const out = path.resolve('artifacts/requalification-t02',String(shard));
+const out = path.resolve(matrixMode ? 'artifacts/requalification-t08-matrix' : 'artifacts/requalification-t02',String(shard));
 fs.mkdirSync(out,{recursive:true});
 const hash = bytes=>createHash('sha256').update(bytes).digest('hex');
 const brain = JSON.parse(fs.readFileSync('apps/web/dist/t02-build-provenance.json','utf8'));
 const here = execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-assert.equal(brain.source, here);
+const product = matrixMode ? process.env.PHYSFORGE_PRODUCT_SHA : here;
+assert.equal(brain.source, product);
+if(product!==here){
+  assert.equal(execFileSync('git',['merge-base',product,here],{encoding:'utf8'}).trim(),product);
+  const changes=execFileSync('git',['diff','--name-only',product,here],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  assert.ok(changes.every(x=>/^(?:scripts\/|docs\/|\.github\/workflows\/)/.test(x)),'old dist must not qualify runtime changes');
+}
 assert.equal(brain.indexSha256,hash(fs.readFileSync('apps/web/dist/index.html')));
 const distRoot = 'apps/web/dist';
 function hashDist(dir) {
@@ -40,7 +53,7 @@ function hashDist(dir) {
       e.name==='t02-build-provenance.json'?[]:[[path.relative(distRoot,p),hash(fs.readFileSync(p))]];});
 }
 assert.equal(brain.distSha256,hash(JSON.stringify(hashDist(distRoot))));
-const report={scope:'T02 default public UI only; no full-preset or hardware sign-off',
+const report={scope:matrixMode?'T08 default or civilian public UI, no visual sign-off':'T02 default public UI only; no full-preset or hardware sign-off',product,
   sourceSha:here,dist:brain,shard,expected,rows:[],errors:[],
   environment:{os:os.release(),process:process.version,locale:process.env.LANG,
     font:execFileSync('fc-match',['-f','%{family} [%{lang}]','sans-serif:lang=zh-cn'],{encoding:'utf8'})}};
@@ -215,7 +228,7 @@ async function inspect(browser,origin,entry){
     if(!row.preset)row.issues.push('default preset missing');
     if(shard===0&&!report.fontProbe)await probeFonts(ctx,page);
     await capture(page,row,'studio');
-    const risk=['mech-block-conveyor','stse-gravity-assist-rendezvous'].includes(entry.model)&&width===1920&&dpr===1;
+    const risk=!matrixMode&&['mech-block-conveyor','stse-gravity-assist-rendezvous'].includes(entry.model)&&width===1920&&dpr===1;
     const doRun=risk||entry.gold===true;
     const play=by(page,'topbar').getByTestId('btn-play-pause');
     if(doRun&&await play.isEnabled()){
