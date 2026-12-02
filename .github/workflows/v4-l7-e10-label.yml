@@ -1,0 +1,47 @@
+name: E10 planar label targeted gate
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-final']
+    paths: ['.github/workflows/v4-l7-e10-label.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v4-l7-e10-label
+  cancel-in-progress: true
+jobs:
+  focused:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-e10-label'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run simulations/em-3d-magnetic-fields/engine.test.ts
+      - run: pnpm --filter @physforge/web build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Actual planar canvas and morph
+        timeout-minutes: 4
+        run: |
+          pnpm --filter @physforge/web preview --host 127.0.0.1 --port 4173 > /tmp/e10-preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null
+          AUDIT_ORIGIN=http://127.0.0.1:4173 node scripts/e10-label-focus.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e10-label-focus
+          path: artifacts/e10-label-focus
+          if-no-files-found: warn
