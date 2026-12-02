@@ -1,0 +1,246 @@
+name: V4 L7 exact cumulative candidate delivery
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-e04-pause-sync']
+    paths: ['.github/workflows/v4-l7-final-delivery-evidence.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v4-l7-final-delivery-evidence
+  cancel-in-progress: true
+jobs:
+  path-gate:
+    if: github.event.pull_request.head.ref == 'audit/v4-l7-final-delivery-evidence'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        base: ['/', '/PhysForge/']
+    env:
+      VITE_BASE_PATH: ${{ matrix.base }}
+      CANDIDATE_SHA: fdbabacdddb23fcbb16f6cbdd701ff9387399af8
+      EVIDENCE_SHA: ${{ github.event.pull_request.head.sha }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      SCOPED_RUNTIME: fdbabacdddb23fcbb16f6cbdd701ff9387399af8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact runtime and prevent evidence reuse across production edits
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$BASE_SHA" = "$CANDIDATE_SHA"
+          git merge-base --is-ancestor "$CANDIDATE_SHA" "$EVIDENCE_SHA"
+          test "$(git diff --name-only "$CANDIDATE_SHA" "$EVIDENCE_SHA")" = ".github/workflows/v4-l7-final-delivery-evidence.yml"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Strict static mount, actual PWA scope and offline reload
+        timeout-minutes: 5
+        run: |
+          mkdir -p artifacts/release-path
+          node --input-type=module <<'JS'
+          import http from 'node:http';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {chromium} from 'playwright';
+          const base=process.env.VITE_BASE_PATH, dist=path.resolve('apps/web/dist');
+          const manifest=JSON.parse(fs.readFileSync(path.join(dist,'manifest.webmanifest'),'utf8'));
+          assert.equal(manifest.start_url,base);assert.equal(manifest.scope,base);
+          const html=fs.readFileSync(path.join(dist,'index.html'));
+          const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.wasm':'application/wasm'};
+          const server=http.createServer((req,res)=>{
+            const url=new URL(req.url,'http://localhost');
+            if(!url.pathname.startsWith(base)){res.writeHead(404);res.end();return;}
+            const file=path.resolve(dist,decodeURIComponent(url.pathname.slice(base.length))||'index.html');
+            if(!file.startsWith(dist+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
+            res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','X-Content-Type-Options':'nosniff','Permissions-Policy':'unload=()'});
+            fs.createReadStream(file).pipe(res);
+          });
+          await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+          const origin='http://127.0.0.1:'+server.address().port;
+          const errors=[],bad=[],external=[],rows=[];
+          let browser;
+          try{
+            if(base!=='/')assert.equal((await fetch(origin+'/index.html')).status,404);
+            browser=await chromium.launch({headless:true});
+            const context=await browser.newContext({viewport:{width:1440,height:900}});
+            const page=await context.newPage();
+            page.on('pageerror',e=>errors.push(e.message));
+            page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            context.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()]);});
+            context.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+base))external.push(r.url());});
+            const url=origin+base+'?model=em-3d-magnetic-fields';
+            await page.goto(url,{waitUntil:'load'});
+            await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='em-3d-magnetic-fields',null,{timeout:30000});
+            await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});
+            const sw=await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;return {scope:reg.scope,script:reg.active.scriptURL,controller:navigator.serviceWorker.controller.scriptURL};});
+            assert.equal(sw.scope,origin+base);assert.equal(sw.script,origin+base+'sw.js');assert.equal(sw.controller,sw.script);
+            rows.push({phase:'online',model:'em-3d-magnetic-fields',sw});
+            await page.screenshot({path:'artifacts/release-path/online.png'});
+            await context.setOffline(true);
+            await page.reload({waitUntil:'load',timeout:30000});
+            await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='em-3d-magnetic-fields',null,{timeout:30000});
+            await page.locator('[data-testid="simulation-canvas"], [data-testid="three-stage-container"]').first().waitFor({state:'visible',timeout:30000});
+            rows.push({phase:'offline-reload',model:'em-3d-magnetic-fields',controller:await page.evaluate(()=>navigator.serviceWorker.controller?.scriptURL)});
+            await page.screenshot({path:'artifacts/release-path/offline.png'});
+            // E04 is the only changed application behavior since the earlier dual-path proof.
+            await context.setOffline(false);
+            const e04Url=origin+base+'?model=em-induction-double-rod';
+            for(const phase of ['online-e04','offline-e04']){
+              if(phase==='offline-e04'){await context.setOffline(true);await page.reload({waitUntil:'load',timeout:30000});}
+              else await page.goto(e04Url,{waitUntil:'load'});
+              await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='em-induction-double-rod',null,{timeout:30000});
+              await page.waitForFunction(()=>!!document.querySelector('canvas[data-induction-rendered]'));
+              await page.getByTestId('preset-select').selectOption('single-rod-battery-drive');
+              const play=page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
+              await play.click();
+              await page.waitForFunction(()=>JSON.parse(document.querySelector('canvas[data-induction-rendered]')?.dataset.inductionRendered??'null')?.t>=.5);
+              await play.click();
+              const read=()=>page.evaluate(()=>{
+                const frame=JSON.parse(document.querySelector('canvas[data-induction-rendered]').dataset.inductionRendered);
+                const wrap=document.querySelector('[data-testid="uplot-container"]');
+                return {frame,plot:JSON.parse(wrap?.dataset.e04LastSample??'null'),controller:navigator.serviceWorker.controller?.scriptURL,
+                  a:wrap?.dataset.plotChannelA,b:wrap?.dataset.plotChannelB,
+                  clock:Number(document.querySelector('[data-testid="topbar"]').textContent.match(/t\s*=\s*([0-9.]+)\s*s/i)?.[1])};
+              });
+              const verify=s=>{
+                const t=s.frame.t;
+                assert(Number.isFinite(t)&&t>=.5&&Math.abs(s.clock-t)<=.005001);
+                assert.equal(s.controller,sw.script);assert.equal(s.a,'current');assert.equal(s.b,'v1');
+                assert(s.plot&&Math.abs(s.plot.t-t)<=1e-10);
+                assert(Math.abs(s.plot.a-s.frame.current)<=1e-10&&Math.abs(s.plot.b-s.frame.v1)<=1e-10);
+                assert(Math.abs(s.frame.current-3*Math.exp(-t/4))<=1e-8);
+                assert(Math.abs(s.frame.v1-4*(1-Math.exp(-t/4)))<=1e-8);
+              };
+              const paused=await read();verify(paused);
+              await page.locator('[data-testid="topbar"] [data-testid="btn-step"]').click();
+              await page.waitForFunction(t=>JSON.parse(document.querySelector('canvas[data-induction-rendered]').dataset.inductionRendered).t>t,paused.frame.t);
+              const stepped=await read();verify(stepped);
+              assert(Math.abs(stepped.frame.t-paused.frame.t-1/60)<=1e-10);
+              rows.push({phase,model:'em-induction-double-rod',paused,stepped});
+              await page.screenshot({path:'artifacts/release-path/'+phase+'.png'});
+            }
+            assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);assert.deepEqual(external,[]);
+            const report={candidate:process.env.CANDIDATE_SHA,evidence:process.env.EVIDENCE_SHA,runtime:process.env.SCOPED_RUNTIME,base,indexSha256:createHash('sha256').update(html).digest('hex'),manifest,rows,errors,bad,external,pass:true};
+            fs.writeFileSync('artifacts/release-path/report.json',JSON.stringify(report,null,2));
+            console.log(JSON.stringify(report,null,2));
+          }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+          JS
+      - name: Existing subpath and actual exports acceptance
+        if: matrix.base == '/PhysForge/'
+        timeout-minutes: 5
+        env:
+          PHYSFORGE_DELIVERY_REPORT: artifacts/release-path/e2e.json
+        run: pnpm test:e2e:subpath
+      - name: E04 single-file offline physics and sampled-clock parity (all six presets)
+        if: matrix.base == '/'
+        timeout-minutes: 5
+        run: |
+          mkdir -p artifacts/release-path
+          node apps/singlefile-exporter/export.mjs --model em-induction-double-rod --preset single-rod-battery-drive --out artifacts/release-path/e04-singlefile.html
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from 'playwright';
+          const dir='artifacts/release-path',file=path.resolve(dir,'e04-singlefile.html');
+          const bytes=fs.readFileSync(file),rows=[],errors=[],requests=[];
+          const cases=[
+            {id:'double-rod-momentum-conservation',mode:'double',B:1.5,L1:1,L2:1,m1:2,m2:1,R:2.5,F:0,u1:6,u2:0},
+            {id:'single-rod-capacitor',mode:'single',kind:'capacitor'},
+            {id:'double-rod-constant-force',mode:'double',B:1.5,L1:1,L2:1,m1:2,m2:1,R:2.5,F:6,u1:0,u2:0},
+            {id:'single-rod-ideal-cap-constant-force',mode:'single',kind:'ideal'},
+            {id:'unequal-double-rod-momentum',mode:'double',B:1.5,L1:1.2,L2:.6,m1:2,m2:1,R:2.5,F:0,u1:4,u2:0},
+            {id:'single-rod-battery-drive',mode:'single',kind:'battery'}
+          ];
+          const oracle=(c,t)=>{
+            if(c.kind==='battery')return {v1:4*(1-Math.exp(-t/4)),v2:0,current:3*Math.exp(-t/4)};
+            if(c.kind==='capacitor')return {v1:2+2*Math.exp(-8*t),v2:0,current:8*Math.exp(-8*t)};
+            if(c.kind==='ideal')return {v1:2*t,v2:0,current:1};
+            const k=c.B*c.B/c.R,lambda=k*(c.L1*c.L1/c.m1+c.L2*c.L2/c.m2);
+            const d0=c.L1*c.u1-c.L2*c.u2,dInf=c.L1*c.F/c.m1/lambda;
+            const d=dInf+(d0-dInf)*Math.exp(-lambda*t);
+            const integrated=dInf*t+(d0-dInf)*(1-Math.exp(-lambda*t))/lambda;
+            return {v1:c.u1+c.F/c.m1*t-k*c.L1/c.m1*integrated,v2:c.u2+k*c.L2/c.m2*integrated,current:c.B*d/c.R};
+          };
+          let browser,context,pass=false,error=null;
+          try{
+            assert(bytes.length<2500000,'singlefile size budget');
+            browser=await chromium.launch({headless:true});
+            context=await browser.newContext({viewport:{width:1440,height:900},offline:true,serviceWorkers:'block'});
+            const page=await context.newPage();page.setDefaultTimeout(10000);
+            page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
+            await page.goto(pathToFileURL(file).href);
+            await page.getByTestId('sf-canvas').waitFor({state:'visible'});
+            const play=page.getByTestId('sf-play-pause'),step=page.getByRole('button',{name:'单步',exact:true});
+            const scope=page.getByTestId('sf-uplot'),empty=page.getByTestId('sf-scope-empty');
+            const read=()=>page.evaluate(()=>{
+              const wrap=document.querySelector('[data-testid="sf-uplot"]');
+              return {frame:JSON.parse(document.querySelector('[data-testid="sf-canvas"]').dataset.inductionRendered),
+                clock:Number(document.querySelector('[data-testid="sf-summary-clock"]').dataset.sampleTime),
+                plotTime:Number(wrap.dataset.lastSampleT),count:Number(wrap.dataset.sampleCount),
+                units:wrap.dataset.scopeUnits,timeType:wrap.dataset.scopeTimeType,
+                a:document.querySelector('[data-testid="sf-scope-channel-a"]').value,
+                b:document.querySelector('[data-testid="sf-scope-channel-b"]').value};
+            });
+            const waitTime=t=>page.waitForFunction(target=>JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.inductionRendered??'null')?.t>=target,t);
+            for(const c of cases){
+              const b=c.mode==='single'?'current':'v2';
+              await page.locator('[data-preset-id="'+c.id+'"]').click();
+              await page.waitForFunction(({mode,b})=>{
+                const frame=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.inductionRendered??'null');
+                const wrap=document.querySelector('[data-testid="sf-uplot"]');
+                return frame?.rodMode===mode&&frame.t===0&&wrap?.dataset.lastSampleT==='0'&&document.querySelector('[data-testid="sf-scope-channel-a"]')?.value==='v1'&&document.querySelector('[data-testid="sf-scope-channel-b"]')?.value===b;
+              },{mode:c.mode,b});
+              const initial=await read(),initialEmpty=await empty.isVisible(),initialPlotVisible=await scope.isVisible();
+              await play.click();await waitTime(.42);await play.click();
+              const paused=await read(),sampledVisible=await scope.isVisible(),sampledEmpty=await empty.isVisible();
+              await page.waitForTimeout(150);const stable=await read();
+              await step.click();await waitTime(paused.frame.t+.01);const stepped=await read();
+              const row={case:c,initial,initialEmpty,initialPlotVisible,paused,sampledVisible,sampledEmpty,stable,stepped};
+              rows.push(row);
+              await page.screenshot({path:dir+'/singlefile-'+c.id+'.png'});
+              for(const s of [initial,paused,stable,stepped]){
+                const t=s.frame.t,expected=oracle(c,t);
+                assert(Number.isFinite(t)&&Math.abs(s.clock-t)<=1e-10&&Math.abs(s.plotTime-t)<=1e-10,c.id+' clock');
+                assert.equal(s.a,'v1');assert.equal(s.b,b);
+                assert.equal(s.units,c.mode==='single'?'separate':'shared');
+                assert.equal(s.timeType,'elapsed');
+                for(const k of ['v1','v2','current'])assert(Math.abs(s.frame[k]-expected[k])<=1e-6,c.id+' analytic '+k);
+              }
+              assert(initialEmpty&&!initialPlotVisible&&initial.count===1,c.id+' truthful reset');
+              assert(sampledVisible&&!sampledEmpty&&paused.count>=2,c.id+' real sample');
+              assert.deepEqual(paused,stable,c.id+' stable pause');
+              assert(Math.abs(stepped.frame.t-paused.frame.t-1/60)<=1e-10&&stepped.count===paused.count+1,c.id+' single-step');
+            }
+            assert.equal(rows.length,6);assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+            pass=true;
+          }catch(e){error=String(e);throw e;}
+          finally{
+            if(context)await context.close();if(browser)await browser.close();
+            const report={candidate:process.env.CANDIDATE_SHA,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,rows,errors,requests,pass,error,chartValuesDirectlyRead:false};
+            fs.writeFileSync(dir+'/e04-singlefile-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-release-path-${{ matrix.base == '/' && 'root' || 'subpath' }}
+          path: artifacts/release-path/
+          if-no-files-found: warn
