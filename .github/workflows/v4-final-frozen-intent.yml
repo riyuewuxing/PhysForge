@@ -1,0 +1,67 @@
+name: V4 final frozen intent references
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-e04-pause-sync']
+    paths: ['.github/workflows/v4-final-frozen-intent.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v4-final-frozen-intent
+  cancel-in-progress: true
+env:
+  SOURCE_SHA: dedad9454d23edf5e39d0a027a8818a8d517a121
+jobs:
+  frozen-references:
+    if: github.event.pull_request.head.ref == 'audit/v4-final-frozen-intent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact source and evidence-only delta
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVIDENCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$BASE_SHA" = "$SOURCE_SHA"
+          test "$(git diff --name-only "$SOURCE_SHA" "$EVIDENCE_SHA")" = ".github/workflows/v4-final-frozen-intent.yml"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Original L6 reference checker and application-owned CLI
+        timeout-minutes: 3
+        run: |
+          mkdir -p artifacts/final-intent
+          node scripts/parallel-luna/verify-l6-references.mjs
+          node scripts/run-intent-benchmark.mjs content/benchmarks/l6-c3-independent-v1.json 8c70c16bd531cd64ff8b4d787723f7bd6ee3b8f0d303ca25f3fc370d8b11ae31 artifacts/final-intent/core.json
+          node scripts/run-intent-benchmark.mjs content/benchmarks/l6-cloud-template-extension-v1.json d45e40ca3e672749a74313615d0af9c8021a70b4fcd6d82f38cc4278cd715ede artifacts/final-intent/extension.json
+      - name: Assert exact counts and provider-free scope
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const reports={};
+          for(const [id,n] of [['core',14],['extension',5]]){
+            const r=JSON.parse(fs.readFileSync('artifacts/final-intent/'+id+'.json','utf8'));
+            assert.equal(r.total,n);assert.equal(r.passed,n);assert(r.allMatched);assert.equal(r.providerRequests,0);assert.equal(r.formalAdmission,false);
+            assert.equal(r.cases.length,n);assert(r.cases.every(c=>c.pass&&c.errors.length===0));reports[id]=r;
+          }
+          const result={candidate:process.env.SOURCE_SHA,scope:'existing L6 frozen 14+5 structured or captured-candidate cases; no live provider, not L3 original-prompt extraction',scriptSha256:createHash('sha256').update(fs.readFileSync('scripts/run-intent-benchmark.mjs')).digest('hex'),reports};
+          fs.writeFileSync('artifacts/final-intent/provenance.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-frozen-intent
+          path: artifacts/final-intent/
+          if-no-files-found: warn
