@@ -1,4 +1,4 @@
-name: V4 L7 existing evidence readback
+name: V4 L7 frozen online representative screenshot readback
 on:
   pull_request:
     branches: ['cloud/v4-l7-final']
@@ -10,86 +10,80 @@ concurrency:
   group: v4-l7-evidence-readback
   cancel-in-progress: true
 jobs:
-  readback:
+  representative:
     if: github.event.pull_request.head.ref == 'cloud/v4-l7-reverse-exit-diagnostic'
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ad3d613b8a60c1a58f332ddabd2a0a5813badbec
           persist-credentials: false
-      - name: Read exact existing public evidence ZIPs
-        timeout-minutes: 3
+      - name: Download existing final online archive (no rebuild)
+        timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = ad3d613b8a60c1a58f332ddabd2a0a5813badbec
-          for id in 15578635782 15574674637; do
-            gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$id" --jq '{id,expired,digest,workflow_run}'
-            gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip"
-          done
-          printf '%s  %s\n' '7e8e1fc44beebadc9b6913518bca5397554d527f05fc9f3dc7de73862d2f577f' "$RUNNER_TEMP/15578635782.zip" 'c6c7f355a8bcc4992b03a71f2f5f8d96f1f5c05b56dd2d9ac45e6e0d789a2b62' "$RUNNER_TEMP/15574674637.zip" | sha256sum -c -
-      - name: Verify every ZIP entry and emit bounded visual readback
+          gh api repos/riyuewuxing/PhysForge/actions/artifacts/15578635782/zip > "$RUNNER_TEMP/final-online.zip"
+          printf '%s  %s\n' '7e8e1fc44beebadc9b6913518bca5397554d527f05fc9f3dc7de73862d2f577f' "$RUNNER_TEMP/final-online.zip" | sha256sum -c -
+      - name: 43-model contact sheets and evidence index
         timeout-minutes: 3
         run: |
           python -c 'from PIL import Image' || python -m pip install --disable-pip-version-check --break-system-packages Pillow
-          mkdir -p evidence-readback
+          mkdir -p representative
           python - <<'PY'
-          import base64, hashlib, io, json, os, pathlib, zipfile
-          from PIL import Image, ImageDraw
-          tmp=pathlib.Path(os.environ['RUNNER_TEMP'])
-          out=pathlib.Path('evidence-readback')
-          sources={15578635782:'7e8e1fc44beebadc9b6913518bca5397554d527f05fc9f3dc7de73862d2f577f',15574674637:'c6c7f355a8bcc4992b03a71f2f5f8d96f1f5c05b56dd2d9ac45e6e0d789a2b62'}
-          report={'production':'ad3d613b8a60c1a58f332ddabd2a0a5813badbec','onlineCandidate':'9468591ef4e8716ecfa947aa71af42b7a18b87a4','archives':{},'pairs':[],'scope':'readback only; not gold signoff'}
-          for ident,expected in sources.items():
-              with zipfile.ZipFile(tmp/f'{ident}.zip') as z:
-                  names=z.namelist()
-                  assert len(set(names))==len(names),'duplicate paths'
-                  bad=z.testzip()
-                  assert bad is None,bad
-                  report['archives'][str(ident)]={'sha256':expected,'crc':'PASS','entries':len(names),'png':sum(n.lower().endswith('.png') for n in names),'summaries':[n for n in names if 'summary' in n and n.endswith('.json')]}
-                  print('ZIP_READBACK',ident,json.dumps(report['archives'][str(ident)]))
-                  if ident==15578635782:
-                      (out/'online-inventory.txt').write_text('\n'.join(names))
-                      hits=[n for n in names if pathlib.PurePosixPath(n).name=='summary-online.json']
-                      assert len(hits)==1,hits
-                      summary=json.loads(z.read(hits[0]))
-                      assert summary.get('presentationRendererExit',{}).get('pass') is True
-                      print('ONLINE_SUMMARY_KEYS',json.dumps(sorted(summary)))
-                      (out/'summary-online.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
-          pairs=[('E04','01_workbench_em.png','P0_GOLD_E04_single_rod_1024x576.png'),('B3','02_optics_clean.png','P0_GOLD_B3_refracted_ray_1024x576.png'),('B2','03_circuit_mna.png','P0_GOLD_B2_mna_1024x576.png'),('E10','04_fullscreen_3d.png','P0_GOLD_E10_fullscreen_3d_1024x576.png')]
-          with zipfile.ZipFile(tmp/'15574674637.zip') as z:
-              for code,reference,capture in pairs:
-                  matches=[n for n in z.namelist() if pathlib.PurePosixPath(n).name==capture]
-                  assert len(matches)==1,(code,matches)
-                  gold=pathlib.Path('docs/ui-benchmark')/reference
-                  raw=z.read(matches[0])
-                  a=Image.open(gold).convert('RGB')
-                  b=Image.open(io.BytesIO(raw)).convert('RGB')
-                  assert b.size==(1024,576),(code,b.size)
-                  row={'id':code,'reference':reference,'referenceSha256':hashlib.sha256(gold.read_bytes()).hexdigest(),'referenceSize':a.size,'capture':matches[0],'captureSha256':hashlib.sha256(raw).hexdigest(),'captureSize':b.size}
-                  report['pairs'].append(row)
-                  print('PAIR_METADATA',json.dumps(row))
-                  # Full composition, no crop or altered color; both normalized to 1024px width.
-                  a=a.resize((1024,round(a.height*1024/a.width)),Image.Resampling.LANCZOS)
-                  sheet=Image.new('RGB',(2048,max(a.height,b.height)+24),'#171717')
-                  d=ImageDraw.Draw(sheet)
-                  d.text((8,5),f'{code} / ORIGINAL GOLD',fill='white')
-                  d.text((1032,5),f'{code} / FROZEN PRODUCTION CAPTURE',fill='white')
-                  sheet.paste(a,(0,24));sheet.paste(b,(1024,24))
-                  sheet.save(out/f'{code}-comparison.jpg',quality=91,subsampling=0)
-                  encoded=base64.b64encode((out/f'{code}-comparison.jpg').read_bytes()).decode()
+          import base64,hashlib,io,json,os,pathlib,re,zipfile
+          from PIL import Image,ImageDraw
+          out=pathlib.Path('representative')
+          codes=['B1','B2','B3','B4','B5']+[f'M{i:02}' for i in range(1,12)]+[f'E{i:02}' for i in range(1,11)]+['W01','W02','O01','S01','S02']+[f'F{i:02}' for i in range(1,13)]
+          legacy=dict(zip([f'F{i:02}' for i in range(1,13)],'T01 T02 N01 N02 N03 S03 S04 X01 X02 C01 C02 C03'.split()))
+          preferred={'B1':'V3_B1_workbench_running.png','B2':'H3_B2_nominal.png','B3':'H2_B3_below_critical.png','B4':'H10_B4_atwood_running.png','B5':'H11_B5_custom_running.png','M01':'H12_M01_catchup_position.png','M02':'H13_M02_pulley.png','M03':'H18_M03_dual.png','M04':'H21_M04_midpoint.png','M05':'H24_M05_horizontal_slip.png','M06':'H25_M06_critical_loop.png','M07':'H26_M07_balanced.png','M08':'H27_M08_horizontal_separated.png','M09':'H28_M09_oblique_hit.png','M11':'H29_M11_large_phase.png','E01':'H30_E01_dipole.png','E02':'H31_E02_balance.png','E03':'H33_E03_crt.png','E04':'E04_02_running.png','E05':'H34_E05_disk.png','E06':'H35_E06_damping.png','E08':'H37_E08_grid_10x.png','E09':'H38_E09_lc_quarter.png','E10':'E10_04_fullscreen_3d.png','W02':'H41_W02_fdtd-double-slit-fast.png','F03':'N01_04_compton.png'}
+          records=[]
+          with zipfile.ZipFile(pathlib.Path(os.environ['RUNNER_TEMP'])/'final-online.zip') as z:
+              names=[n for n in z.namelist() if n.endswith('.png')]
+              for code in codes:
+                  tokens=[code]+([legacy[code]] if code in legacy else [])
+                  matches=[n for n in names if re.search(r'(?:^|[_/-])(?:'+ '|'.join(tokens)+r')(?:[_./-]|$)',n,re.I) and not re.search(r'failure|offline|error|invalid|zero|projector|paper|reset|singular|empty|flat',n,re.I)]
+                  def score(n):
+                      base=pathlib.PurePosixPath(n).name
+                      return (0 if base==preferred.get(code) else 1,0 if re.search(r'running|workbench|initial|init|3d',base,re.I) else 1,0 if re.match(r'H\d+_',base) else 1,base)
+                  matches.sort(key=score)
+                  if not matches:
+                      records.append({'code':code,'status':'NO_REPRESENTATIVE_MATCH'})
+                      continue
+                  name=matches[0]
+                  raw=z.read(name)
+                  im=Image.open(io.BytesIO(raw));im.load()
+                  records.append({'code':code,'file':name,'sourceSha256':hashlib.sha256(raw).hexdigest(),'size':im.size,'alternatives':matches[:6],'scope':'representative frame, not full model admission'})
+              print('REPRESENTATIVE_INDEX',json.dumps(records))
+              for start in range(0,len(records),6):
+                  rows=records[start:start+6]
+                  width,height=640,510
+                  sheet=Image.new('RGB',(width*2,height*((len(rows)+1)//2)),'#111419')
+                  draw=ImageDraw.Draw(sheet)
+                  for i,row in enumerate(rows):
+                      x,y=(i%2)*width,(i//2)*height
+                      draw.text((x+6,y+3),row['code']+' '+row.get('file','NO_MATCH'),fill='white')
+                      if 'file' not in row: continue
+                      im=Image.open(io.BytesIO(z.read(row['file']))).convert('RGB')
+                      im.thumbnail((width,height-24),Image.Resampling.LANCZOS)
+                      sheet.paste(im,(x+(width-im.width)//2,y+24))
+                  ident=f'{start//6+1:02}'
+                  path=out/f'sheet-{ident}.jpg';sheet.save(path,quality=88,subsampling=0)
+                  encoded=base64.b64encode(path.read_bytes()).decode()
                   for i in range(0,len(encoded),4000):
-                      print(f'PANEL|{code}|{i//4000:04d}|{encoded[i:i+4000]}')
-                  print(f'PANEL_END|{code}|{len(encoded)}|{hashlib.sha256((out/f"{code}-comparison.jpg").read_bytes()).hexdigest()}')
-          (out/'readback.json').write_text(json.dumps(report,indent=2))
-          print('EVIDENCE_READBACK_PASS')
+                      print(f'REPSHEET|{ident}|{i//4000:04d}|{encoded[i:i+4000]}')
+                  print(f'REPSHEET_END|{ident}|{len(encoded)}|{hashlib.sha256(path.read_bytes()).hexdigest()}')
+              report=json.loads(z.read('summary-online.json'))
+              # Only compact, actual browser evidence, not per-row admission.
+              print('PRIMARY_LAYOUT_REPORT',json.dumps(report.get('report'),ensure_ascii=False))
+              print('SUMMARY_SECTION_SHAPES',json.dumps({k:{'type':type(v).__name__,'length':len(v) if hasattr(v,'__len__') else None,'keys':list(v)[:12] if isinstance(v,dict) else None} for k,v in report.items()}))
+          (out/'representative-index.json').write_text(json.dumps({'artifact':15578635782,'production':'ad3d613b8a60c1a58f332ddabd2a0a5813badbec','records':records},indent=2))
+          print('REPRESENTATIVE_READBACK_COMPLETE',sum('file' in row for row in records),len(records))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: l7-existing-evidence-readback
-          path: evidence-readback/
+          name: l7-final-online-representative-readback
+          path: representative/
           retention-days: 7
           if-no-files-found: error
