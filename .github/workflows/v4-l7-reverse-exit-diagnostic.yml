@@ -1,4 +1,4 @@
-name: V4 L7 full renderer lifecycle verification
+name: V4 L7 trusted-pointer closure
 on:
   pull_request:
     branches: ['cloud/v4-l7-final']
@@ -13,7 +13,7 @@ jobs:
   lifecycle:
     if: github.event.pull_request.head.ref == 'cloud/v4-l7-reverse-exit-diagnostic'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,69 +48,71 @@ jobs:
           assert.equal(createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'),m.indexSha256);
           console.log('Verified frozen build:',m);
           JS
-      - name: Apply proposed deterministic regression-test correction only
+      - name: Prepare permanent test-only correction and focused execution copy
         run: |
+          mkdir -p artifacts/ui-audit
           python - <<'PY'
           from pathlib import Path
           p=Path('scripts/presentation-renderer-audit.mjs')
           s=p.read_text()
           def replace(a,b):
               global s
-              assert s.count(a)==1,(a,s.count(a))
+              assert s.count(a)==1,(a[:100],s.count(a))
               s=s.replace(a,b)
-          replace("      await installProbe(page);","      await installProbe(page);\n      if(code==='S01-reverse-exit')await page.clock.install();")
-          a="""        await page.getByTestId('btn-view-3d-fullscreen').click();
-                  await page.waitForFunction(()=>{const t=Number(document.querySelector('[data-testid="three-stage-container"]')?.dataset.morphT);return t>.005&&t<.35;});
-                  await page.keyboard.press('Escape');await waitMode(page,'studio');"""
-          # Match original indentation exactly (8 spaces).
-          a=a.replace("\n                  ","\n        ")
-          b="""        // This test targets a reversal at a specified animation state, not
-                  // runner-dependent wall-clock latency between Playwright RPCs.
-                  const poll=async(fn)=>{for(let i=0;i<100;i++){if(await page.evaluate(fn))return;await new Promise(r=>setTimeout(r,25));}throw Error('DOM state not observed while clock paused');};
-                  await page.clock.pauseAt(new Date((await page.evaluate(()=>Date.now()))+2000));
-                  await page.getByTestId('btn-view-3d-fullscreen').click({force:true});
-                  await page.clock.runFor(280);
-                  const progress=Number(await stage.getAttribute('data-morph-t'));
-                  assert(progress>.005&&progress<.35,'controlled intermediate progress '+progress);
-                  await page.keyboard.press('Escape');
-                  await poll(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='studio');"""
-          b=b.replace("\n                  ","\n        ")
-          replace(a,b)
-          replace("        await toggle.click({force:true});\n        await page.waitForFunction(id=>", "        await toggle.click({force:true});\n        await poll(()=>document.querySelector('[data-testid=btn-view-3d]')?.textContent?.includes('切回 2D'));await page.clock.resume();\n        await page.waitForFunction(id=>")
+          replace("export async function auditPresentationRendererExit(browser,origin,outDir){","// Real Playwright mouse input, with a DOM hit test and a trusted-event receipt.\nasync function hitClick(page,locator,id){\n  const point=await locator.evaluate(el=>{\n    const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;\n    const hit=document.elementFromPoint(x,y);\n    return {x,y,hit:!!hit&&el.contains(hit),disabled:!!el.disabled};\n  });\n  assert(point.hit&&!point.disabled,'pointer must hit enabled '+id+': '+JSON.stringify(point));\n  const n=await page.evaluate(()=>window.__pfPointerTrace.length);\n  await page.mouse.click(point.x,point.y);\n  const events=await page.evaluate(n=>window.__pfPointerTrace.slice(n),n);\n  assert.equal(events.length,1,'exactly one click event for '+id);\n  assert.deepEqual(events[0],{id,trusted:true});\n  return events[0];\n}\n\nexport async function auditPresentationRendererExit(browser,origin,outDir){")
+          replace("      await installProbe(page);","      await installProbe(page);\n      if(code==='S01-reverse-exit'||code==='S01-real-pointer-flat')await page.addInitScript(()=>{\n        window.__pfPointerTrace=[];\n        document.addEventListener('click',event=>{\n          const id=event.target instanceof Element?event.target.closest('[data-testid]')?.getAttribute('data-testid'):null;\n          if(id&&['btn-view-3d-fullscreen','btn-view-3d','btn-tools-menu'].includes(id))window.__pfPointerTrace.push({id,trusted:event.isTrusted});\n        },true);\n      });\n      if(code==='S01-reverse-exit')await page.clock.install();")
+          replace("      const beforeCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);\n      try{\n        await page.getByTestId('btn-view-3d-fullscreen').click();\n        await page.waitForFunction(()=>{const t=Number(document.querySelector('[data-testid=\"three-stage-container\"]')?.dataset.morphT);return t>.005&&t<.35;});\n        await page.keyboard.press('Escape');await waitMode(page,'studio');\n        const toggle=page.getByTestId('btn-view-3d'),menu=page.getByTestId('btn-tools-menu');\n        if(!await toggle.isVisible())await menu.click({force:true});","      const beforeCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);\n      let paused=false;\n      try{\n        // Exercise reversal at a known animation state instead of relying on\n        // software-renderer scheduling or multiple RPCs fitting into 750 ms.\n        const poll=async(fn)=>{for(let i=0;i<100;i++){if(await page.evaluate(fn))return;await new Promise(r=>setTimeout(r,25));}throw Error('DOM state not observed while clock paused');};\n        await page.clock.pauseAt(new Date((await page.evaluate(()=>Date.now()))+2000));\n        paused=true;\n        await hitClick(page,page.getByTestId('btn-view-3d-fullscreen'),'btn-view-3d-fullscreen');\n        await poll(()=>document.querySelector('[data-testid=btn-view-3d-fullscreen]')?.textContent?.includes('3D 空间'));\n        await page.clock.runFor(280);\n        const progress=Number(await stage.getAttribute('data-morph-t'));\n        assert(progress>.005&&progress<.35,'controlled intermediate progress '+progress);\n        await page.keyboard.press('Escape');\n        await poll(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='studio');\n        const toggle=page.getByTestId('btn-view-3d'),menu=page.getByTestId('btn-tools-menu');\n        if(!await toggle.isVisible()){\n          await hitClick(page,menu,'btn-tools-menu');\n          await poll(()=>{const b=document.querySelector('[data-testid=btn-view-3d]');return !!b&&b.getBoundingClientRect().width>0&&getComputedStyle(b).visibility!=='hidden';});\n        }")
+          replace("        await toggle.click({force:true});\n        await page.waitForFunction(id=>","        await hitClick(page,toggle,'btn-view-3d');\n        await poll(()=>document.querySelector('[data-testid=btn-view-3d]')?.textContent?.includes('切回 2D'));\n        await page.clock.resume();paused=false;\n        await page.waitForFunction(id=>")
+          replace("        return {old,replacement,atReverse,beforeCount,afterCount,retirement,before,after};\n      }finally{await page.evaluate(()=>window.__pfRendererLife.release());}","        const pointerTrace=await page.evaluate(()=>window.__pfPointerTrace);\n        return {old,replacement,atReverse,beforeCount,afterCount,retirement,before,after,pointerTrace,clock:'controlled'};\n      }finally{if(paused)await page.clock.resume();await page.evaluate(()=>window.__pfRendererLife.release());}")
+          replace("    await runCase('E10-cross-model-lesson'","    // Separate real-time user input test: do not mock the animation clock.\n    await runCase('S01-real-pointer-flat','stse-tokamak-magnetic-mirror','tokamak-helical-confinement',async page=>{\n      const old=await enterStage(page),stage=page.getByTestId(STAGE),canvas=stage.locator('canvas');\n      const rect=await canvas.boundingBox();assert(rect);\n      await page.mouse.move(rect.x+rect.width*.35,rect.y+rect.height*.44);\n      await page.mouse.down();await page.mouse.move(rect.x+rect.width*.35+70,rect.y+rect.height*.44+31,{steps:12});await page.mouse.up();\n      await page.waitForFunction(()=>{const s=document.querySelector('[data-testid=\"three-stage-container\"]');return s?.dataset.s01AutoFit==='false'&&s?.dataset.s01OrbitPhase==='idle';});\n      const before=await stage.evaluate(s=>JSON.parse(s.dataset.s01Rendered));\n      await canvas.evaluate(c=>window.__pfRendererLife.hold(c));\n      const beforeCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);\n      try{\n        await hitClick(page,page.getByTestId('btn-view-3d-fullscreen'),'btn-view-3d-fullscreen');\n        await page.waitForFunction(()=>document.querySelector('[data-testid=btn-view-3d-fullscreen]')?.textContent?.includes('3D 空间'));\n        await stage.waitFor({state:'detached',timeout:20000});\n        await page.waitForFunction(()=>document.querySelector('[data-testid=simulation-canvas]')?.dataset.s01Time!==undefined);\n        await page.waitForFunction(id=>{const r=window.__pfRendererLife.retirement();return r?.id===id&&r.isLost&&r.lost===1&&!r.connected;},old,{timeout:10000});\n        const flat=page.getByTestId('simulation-canvas');\n        const flatTime=Number(await flat.getAttribute('data-s01-time'));\n        assert(Number.isFinite(flatTime)&&Math.abs(flatTime-before.t)<1e-8);\n        assert.equal(await flat.getAttribute('data-s01-auto-fit'),'false');\n        assert.equal(await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length),beforeCount);\n        const retirement=await page.evaluate(()=>window.__pfRendererLife.retirement());\n        assert.equal(retirement.draws,retirement.drawsAtLoss);\n        await hitClick(page,page.getByTestId('btn-view-3d-fullscreen'),'btn-view-3d-fullscreen');\n        const replacement=await waitDrawing(page,old);await waitSpatial(page);\n        const after=await stage.evaluate(s=>JSON.parse(s.dataset.s01Rendered));\n        assert.deepEqual(after,before);\n        const afterCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);\n        assert.equal(afterCount,beforeCount+1);\n        const pointerTrace=await page.evaluate(()=>window.__pfPointerTrace);\n        return {old,replacement,beforeCount,afterCount,flatTime,retirement,before,after,pointerTrace,clock:'realtime'};\n      }finally{await page.evaluate(()=>window.__pfRendererLife.release());}\n    });\n    await runCase('E10-cross-model-lesson'")
+          replace("    assert.equal(report.cases.length,13);","    assert.equal(report.cases.length,14);")
           p.write_text(s)
           PY
           node --check scripts/presentation-renderer-audit.mjs
           git diff --check
-          mkdir -p artifacts/ui-audit
-          git diff -- scripts/presentation-renderer-audit.mjs | tee artifacts/ui-audit/proposed-harness.patch
+          git diff -- scripts/presentation-renderer-audit.mjs > artifacts/ui-audit/proposed-harness.patch
           cp scripts/presentation-renderer-audit.mjs artifacts/ui-audit/proposed-presentation-renderer-audit.mjs
-      - name: Run all thirteen original lifecycle scenarios, retaining original assertions
+          sha256sum artifacts/ui-audit/proposed-presentation-renderer-audit.mjs
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('scripts/presentation-renderer-audit.mjs')
+          s=p.read_text()
+          a='    const context=await browser.newContext({viewport:{width:1024,height:768},deviceScaleFactor:1,serviceWorkers:\'block\'});'
+          assert s.count(a)==1
+          s=s.replace(a,"    if(!['S01-reverse-exit','S01-real-pointer-flat'].includes(code))return;\n"+a)
+          assert s.count('    assert.equal(report.cases.length,14);')==1
+          s=s.replace('    assert.equal(report.cases.length,14);','    assert.equal(report.cases.length,2);')
+          p.write_text(s)
+          PY
+          node --check scripts/presentation-renderer-audit.mjs
+      - name: Verify trusted pointer in realtime and controlled reversal
         env:
           PHYSFORGE_VISUAL_FOCUS: PRESENTATIONEXIT
           PHYSFORGE_VISUAL_PHASE: online
         run: |
           set -o pipefail
-          node scripts/visual-audit.mjs 2>&1 | tee artifacts/ui-audit/lifecycle.log
+          node scripts/visual-audit.mjs 2>&1 | tee artifacts/ui-audit/pointer-lifecycle.log
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           const r=JSON.parse(fs.readFileSync('artifacts/ui-audit/summary-presentation-exit.json','utf8'));
           assert.equal(r.pass,true);
-          assert.equal(r.cases.length,13);
+          assert.equal(r.cases.length,2);
           assert.deepEqual(r.errors,[]);
           assert.deepEqual(r.externalRequests,[]);
-          const reverse=r.cases.find(c=>c.code==='S01-reverse-exit');
-          assert(reverse && reverse.atReverse.morph>0 && reverse.atReverse.morph<1);
-          assert.equal(reverse.retirement.lost,1);
-          assert.equal(reverse.retirement.isLost,true);
-          assert.deepEqual(reverse.before.physics,reverse.after.physics);
-          console.log('ALL_13_LIFECYCLE_CASES_PASS');
+          for(const c of r.cases){
+            assert(c.pointerTrace.length>=2&&c.pointerTrace.every(e=>e.trusted));
+            assert.equal(c.retirement.lost,1);
+            assert.equal(c.retirement.isLost,true);
+            assert.equal(c.afterCount,c.beforeCount+1);
+          }
+          console.log('S01_REAL_AND_CONTROLLED_POINTER_PASS');
           JS
-        timeout-minutes: 7
+        timeout-minutes: 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: l7-full-lifecycle-evidence
+          name: l7-trusted-pointer-evidence
           path: artifacts/ui-audit/
           retention-days: 14
           if-no-files-found: warn
