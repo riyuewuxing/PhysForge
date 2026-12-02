@@ -1,4 +1,4 @@
-// T04–T06 preset evidence sweep. Successful capture is NOT full event/physical/visual sign-off.
+// T04–T07 preset evidence sweep. Successful capture is NOT full event/physical/visual sign-off.
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -26,14 +26,25 @@ const waveOpticsThermal={
   'thermo-cycles-kinetic-md':'thermalRendered','thermo-piston-gas-laws':'thermoRendered',
   'wave-2d-ripple-fdtd':'rippleRendered','wave-vibration-coupling':'waveRendered',
 };
+const modernIntegrated={
+  'builder-custom-ode-lab':'odeRendered','builder-mechanics-lab':'b4Rendered',
+  'comp-chaos-normal-coriolis':'visibleReadout','comp-relativity-quantum-tunneling':'visibleReadout',
+  'comp-rigid-rolling-slip':'visibleReadout','exp-electrical-error-lab':'visibleReadout',
+  'exp-mechanics-error-lab':'visibleReadout','modern-nuclear-recoil-decay':'nuclearRendered',
+  'modern-photoelectric-compton':'quantumRendered','modern-rutherford-bohr':'atomicRendered',
+  'stse-em-devices-suite':'visibleReadout','stse-em-launch-regen-brake':'regenRendered',
+  'stse-gravity-assist-rendezvous':'orbitCompareRendered','stse-tokamak-magnetic-mirror':'s01Rendered',
+};
+const civilian=new Set(['ev-pure-em-regen-brake','ev-blended-regen-mech']);
 const pack=process.env.V4_QUAL_PACK||'T04';
-const config={T04:[mechanics,58],T05:[electromagnetism,92],T06:[waveOpticsThermal,51]}[pack];
+const config={T04:[mechanics,58],T05:[electromagnetism,92],T06:[waveOpticsThermal,51],T07:[modernIntegrated,57]}[pack];
 assert.ok(config,'unsupported qualification pack');
 const [signals,expected]=config;
 const inventory=new Map(fs.readFileSync('docs/v4-visual-preset-inventory.tsv','utf8').trim().split('\n').slice(1).map(line=>{
   const [model,ids]=line.split('\t');return [model,ids.split(',')];
 }));
-const order=Object.keys(signals).flatMap(model=>inventory.get(model).map(preset=>[model,preset]));
+const order=Object.keys(signals).flatMap(model=>inventory.get(model).filter(preset=>
+  model!=='stse-em-launch-regen-brake'||civilian.has(preset)).map(preset=>[model,preset]));
 assert.equal(order.length,expected);
 assert.ok(Object.keys(signals).every(id=>simulationCatalog.some(entry=>entry.meta.id===id)));
 const shard=Number(process.env.T04_SHARD||'0'), parts=Number(process.env.T04_PARTS||'6');
@@ -46,7 +57,9 @@ const extendedTargets={
   'damped-phase-spiral':12,'forced-resonance-peak':16,'undamped-resonance':16,
   'light-rod-full-loop':8,'inner-loop-critical':9,
 };
-const selected=extended?order.filter(([,preset])=>Object.hasOwn(extendedTargets,preset)):order;
+const only=process.env.V4_ONLY_PRESET;
+const selected=only?order.filter(([,preset])=>preset===only):extended?order.filter(([,preset])=>Object.hasOwn(extendedTargets,preset)):order;
+if(only)assert.equal(selected.length,1);
 const rows=selected.filter((_,i)=>i%parts===shard);
 const out=process.env.PHYSFORGE_T04_OUT||(extended?'artifacts/t04-extended/':'artifacts/'+pack.toLowerCase()+'/')+shard;
 fs.mkdirSync(out,{recursive:true});
@@ -81,9 +94,12 @@ try{
     let previous;
     const tick=()=>{
       const key=window.__pfMechanicsSignal;
-      const target=key==='magneticRendered'?'three-stage-container':'simulation-canvas';
+      const target=['magneticRendered','s01Rendered'].includes(key)?'three-stage-container':'simulation-canvas';
       const box=document.querySelector('[data-testid="'+target+'"]');
-      const raw=key&&box?.dataset[key];
+      const raw=key==='visibleReadout'&&box?JSON.stringify({
+        time:document.querySelector('[data-testid=topbar]')?.textContent?.match(/(?:t\*?\s*=|演示时间)\s*([\d.]+)/)?.[1],
+        inspector:[...document.querySelectorAll('[data-testid=right-control-panel] [data-sample-time]')].slice(0,4).map(e=>[e.dataset.sampleTime,e.textContent?.slice(0,340)]),
+      }):key&&box?.dataset[key];
       if(raw&&raw!==previous&&samples.length<600){
         const x=key==='b1Time'?{t:Number(raw),view:JSON.parse(box.dataset.b1Viewport||'null')}:JSON.parse(raw);
         samples.push({ms:performance.now(),x});
@@ -110,11 +126,22 @@ try{
       await select.selectOption(preset);
       assert.equal(await select.inputValue(),preset);
       await page.evaluate(key=>{window.__pfMechanicsSignal=key;},row.marker);
-      const stageId=row.marker==='magneticRendered'?'three-stage-container':'simulation-canvas';
+      const stageId=['magneticRendered','s01Rendered'].includes(row.marker)?'three-stage-container':'simulation-canvas';
       const stage=test(stageId),top=test('topbar'),play=top.getByTestId('btn-play-pause');
-      const marked=()=>page.waitForFunction(({key,stageId})=>!!document.querySelector('[data-testid="'+stageId+'"]')?.dataset[key],{key:row.marker,stageId});
+      const marked=()=>page.waitForFunction(({key,stageId})=>{
+        const node=document.querySelector('[data-testid="'+stageId+'"]');
+        return key==='visibleReadout'?!!node&&node.width>0&&node.height>0:!!node?.dataset[key];
+      },{key:row.marker,stageId});
       await marked();
-      const read=()=>stage.evaluate((node,key)=>key==='b1Time'?{t:Number(node.dataset[key]),view:JSON.parse(node.dataset.b1Viewport||'null')}:JSON.parse(node.dataset[key]),row.marker);
+      const read=()=>stage.evaluate((node,key)=>{
+        if(key==='visibleReadout')return {
+          observation:'visible rendered canvas and available DOM readouts; not a simulation state reporter',
+          dimensions:[node.width,node.height],
+          readout:[...document.querySelectorAll('[data-testid=right-control-panel] [data-sample-time],[data-testid=fullscreen-formula]')].slice(0,4)
+            .map(e=>[e.dataset.sampleTime??null,e.textContent?.slice(0,340)]),
+        };
+        return key==='b1Time'?{t:Number(node.dataset[key]),view:JSON.parse(node.dataset.b1Viewport||'null')}:JSON.parse(node.dataset[key]);
+      },row.marker);
       const capture=async phase=>{
         await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
         await marked();
@@ -125,33 +152,47 @@ try{
         return state;
       };
       if(await play.getAttribute('aria-label')==='暂停')await play.click();
-      await capture('initial');
+      const initial=await capture('initial');
       const clock=page=>page.evaluate(()=>{
         const s=document.querySelector('[data-testid=topbar]')?.textContent||'';
         const m=s.match(/(?:t\*?\s*=|演示时间)\s*([\d.]+)/);return m?Number(m[1]):null;
       });
-      if(await play.isEnabled()){
+      if(model==='wave-2d-ripple-fdtd'&&preset==='fdtd-overlap-invalid'){
+        assert.equal(initial.geometryValid,0);
+        assert.equal(initial.outerTime,0);
+        await top.getByTestId('btn-step').click();
+        const rejected=await capture('invalid-geometry-rejected');
+        assert.equal(rejected.geometryValid,0);
+        assert.equal(rejected.outerTime,0);
+        assert.equal(rejected.screenAverageSamples,0);
+        row.animation='INVALID_GEOMETRY_REFUSAL_OBSERVED';
+      }else if(await play.isEnabled()){
         await top.getByLabel('播放倍速',{exact:true}).selectOption('2');
         const runUntil=async target=>{
           if(await play.getAttribute('aria-label')!=='暂停')await play.click();
           await page.waitForFunction(target=>{
             const h=document.querySelector('[data-testid=topbar]');const t=h?.textContent?.match(/(?:t\*?\s*=|演示时间)\s*([\d.]+)/);
             const key=window.__pfMechanicsSignal;
-            const a=document.querySelector('[data-testid="'+(key==='magneticRendered'?'three-stage-container':'simulation-canvas')+'"]');
+            const a=document.querySelector('[data-testid="'+(['magneticRendered','s01Rendered'].includes(key)?'three-stage-container':'simulation-canvas')+'"]');
             const json=a?.dataset[key];
             const now=json&&JSON.parse(json);
-            return (t&&Number(t[1])>=target)||now?.terminal===1||now?.domainHalted===true;
+            return (t&&Number(t[1])>=target)||now?.terminal===1||now?.domainHalted===true||now?.atwoodAtLimit===1;
           },target,{timeout:Math.max(9000,1000*target+4000)});
           if(await play.getAttribute('aria-label')==='暂停')await play.click();
         };
         await runUntil(.7);
         await capture('middle');
         const middle=await read();
-        if(middle.terminal!==1&&middle.domainHalted!==true)await runUntil(extended?extendedTargets[preset]:2.8);
+        if(middle.terminal!==1&&middle.domainHalted!==true&&middle.atwoodAtLimit!==1)await runUntil(extended?extendedTargets[preset]:2.8);
         const end=await capture('observed-running-state');
         row.time=await clock(page);
-        row.animation=Number(row.time)>0||end.terminal===1||end.domainHalted===true?'CAPTURED':'NO_PROGRESS';
+        row.animation=Number(row.time)>0||end.terminal===1||end.domainHalted===true||end.atwoodAtLimit===1?'CAPTURED':'NO_PROGRESS';
         assert.equal(row.animation,'CAPTURED');
+        if(model==='builder-mechanics-lab'&&preset==='atwood-udwadia-analytical'){
+          assert.equal(end.atwoodAtLimit,1);
+          assert.equal(end.rapierActive,0);
+          row.observation='analytic Atwood stopped at first pulley contact';
+        }
         if(model==='mech-block-conveyor'&&end.coMovingLocked===1&&typeof end.vBlock==='number'&&typeof end.vCarrier==='number'){
           assert.ok(Math.abs(end.vBlock-end.vCarrier)<1e-8,'co-moving lock does not share velocity');
           row.observation='co-moving velocities agree in captured state';
