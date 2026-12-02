@@ -1,4 +1,4 @@
-name: V4 L7 E10 narrow touch gate
+name: V4 L7 existing evidence readback
 on:
   pull_request:
     branches: ['cloud/v4-l7-final']
@@ -7,10 +7,10 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: v4-l7-reverse-exit-diagnostic
+  group: v4-l7-evidence-readback
   cancel-in-progress: true
 jobs:
-  narrow-touch:
+  readback:
     if: github.event.pull_request.head.ref == 'cloud/v4-l7-reverse-exit-diagnostic'
     runs-on: ubuntu-latest
     timeout-minutes: 7
@@ -19,146 +19,77 @@ jobs:
         with:
           ref: ad3d613b8a60c1a58f332ddabd2a0a5813badbec
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: test "$(git rev-parse HEAD)" = ad3d613b8a60c1a58f332ddabd2a0a5813badbec
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - uses: actions/download-artifact@v4
-        with:
-          name: l7-frozen-web-dist
-          path: apps/web/dist
-          repository: riyuewuxing/PhysForge
-          run-id: 46820370291
-          github-token: ${{ github.token }}
-      - name: Verify frozen build
+      - name: Read exact existing public evidence ZIPs
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import assert from 'node:assert/strict';
-          import {createHash} from 'node:crypto';
-          const m=JSON.parse(fs.readFileSync('apps/web/dist/l7-build-provenance.json','utf8'));
-          assert.equal(m.source,'ad3d613b8a60c1a58f332ddabd2a0a5813badbec');
-          assert.equal(m.indexSha256,'5b1dae03f19d23d3516fcc07afbcde3ac771601eb56e81cc51cc108d3ede671f');
-          assert.equal(createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'),m.indexSha256);
-          JS
-      - name: Actual phone and tablet touch-emulation interactions
-        timeout-minutes: 5
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = ad3d613b8a60c1a58f332ddabd2a0a5813badbec
+          for id in 15578635782 15574674637; do
+            gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$id" --jq '{id,expired,digest,workflow_run}'
+            gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip"
+          done
+          printf '%s  %s\n' '7e8e1fc44beebadc9b6913518bca5397554d527f05fc9f3dc7de73862d2f577f' "$RUNNER_TEMP/15578635782.zip" 'c6c7f355a8bcc4992b03a71f2f5f8d96f1f5c05b56dd2d9ac45e6e0d789a2b62' "$RUNNER_TEMP/15574674637.zip" | sha256sum -c -
+      - name: Verify every ZIP entry and emit bounded visual readback
+        timeout-minutes: 3
         run: |
-          mkdir -p artifacts/ui-audit
+          python -c 'from PIL import Image' || python -m pip install --disable-pip-version-check --break-system-packages Pillow
+          mkdir -p evidence-readback
           python - <<'PY'
-          from pathlib import Path
-          s=Path('scripts/visual-audit.mjs').read_text()
-          marker='async function canvasFingerprint('
-          assert s.count(marker)==1
-          Path('scripts/l7-narrow-touch-audit.mjs').write_text(s[:s.index(marker)])
+          import base64, hashlib, io, json, os, pathlib, zipfile
+          from PIL import Image, ImageDraw
+          tmp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          out=pathlib.Path('evidence-readback')
+          sources={15578635782:'7e8e1fc44beebadc9b6913518bca5397554d527f05fc9f3dc7de73862d2f577f',15574674637:'c6c7f355a8bcc4992b03a71f2f5f8d96f1f5c05b56dd2d9ac45e6e0d789a2b62'}
+          report={'production':'ad3d613b8a60c1a58f332ddabd2a0a5813badbec','onlineCandidate':'9468591ef4e8716ecfa947aa71af42b7a18b87a4','archives':{},'pairs':[],'scope':'readback only; not gold signoff'}
+          for ident,expected in sources.items():
+              with zipfile.ZipFile(tmp/f'{ident}.zip') as z:
+                  names=z.namelist()
+                  assert len(set(names))==len(names),'duplicate paths'
+                  bad=z.testzip()
+                  assert bad is None,bad
+                  report['archives'][str(ident)]={'sha256':expected,'crc':'PASS','entries':len(names),'png':sum(n.lower().endswith('.png') for n in names),'summaries':[n for n in names if 'summary' in n and n.endswith('.json')]}
+                  print('ZIP_READBACK',ident,json.dumps(report['archives'][str(ident)]))
+                  if ident==15578635782:
+                      (out/'online-inventory.txt').write_text('\n'.join(names))
+                      hits=[n for n in names if pathlib.PurePosixPath(n).name=='summary-online.json']
+                      assert len(hits)==1,hits
+                      summary=json.loads(z.read(hits[0]))
+                      assert summary.get('presentationRendererExit',{}).get('pass') is True
+                      print('ONLINE_SUMMARY_KEYS',json.dumps(sorted(summary)))
+                      (out/'summary-online.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2))
+          pairs=[('E04','01_workbench_em.png','P0_GOLD_E04_single_rod_1024x576.png'),('B3','02_optics_clean.png','P0_GOLD_B3_refracted_ray_1024x576.png'),('B2','03_circuit_mna.png','P0_GOLD_B2_mna_1024x576.png'),('E10','04_fullscreen_3d.png','P0_GOLD_E10_fullscreen_3d_1024x576.png')]
+          with zipfile.ZipFile(tmp/'15574674637.zip') as z:
+              for code,reference,capture in pairs:
+                  matches=[n for n in z.namelist() if pathlib.PurePosixPath(n).name==capture]
+                  assert len(matches)==1,(code,matches)
+                  gold=pathlib.Path('docs/ui-benchmark')/reference
+                  raw=z.read(matches[0])
+                  a=Image.open(gold).convert('RGB')
+                  b=Image.open(io.BytesIO(raw)).convert('RGB')
+                  assert b.size==(1024,576),(code,b.size)
+                  row={'id':code,'reference':reference,'referenceSha256':hashlib.sha256(gold.read_bytes()).hexdigest(),'referenceSize':a.size,'capture':matches[0],'captureSha256':hashlib.sha256(raw).hexdigest(),'captureSize':b.size}
+                  report['pairs'].append(row)
+                  print('PAIR_METADATA',json.dumps(row))
+                  # Full composition, no crop or altered color; both normalized to 1024px width.
+                  a=a.resize((1024,round(a.height*1024/a.width)),Image.Resampling.LANCZOS)
+                  sheet=Image.new('RGB',(2048,max(a.height,b.height)+24),'#171717')
+                  d=ImageDraw.Draw(sheet)
+                  d.text((8,5),f'{code} / ORIGINAL GOLD',fill='white')
+                  d.text((1032,5),f'{code} / FROZEN PRODUCTION CAPTURE',fill='white')
+                  sheet.paste(a,(0,24));sheet.paste(b,(1024,24))
+                  sheet.save(out/f'{code}-comparison.jpg',quality=91,subsampling=0)
+                  encoded=base64.b64encode((out/f'{code}-comparison.jpg').read_bytes()).decode()
+                  for i in range(0,len(encoded),4000):
+                      print(f'PANEL|{code}|{i//4000:04d}|{encoded[i:i+4000]}')
+                  print(f'PANEL_END|{code}|{len(encoded)}|{hashlib.sha256((out/f"{code}-comparison.jpg").read_bytes()).hexdigest()}')
+          (out/'readback.json').write_text(json.dumps(report,indent=2))
+          print('EVIDENCE_READBACK_PASS')
           PY
-          cat >> scripts/l7-narrow-touch-audit.mjs <<'JS'
-          
-          const report={source:'ad3d613b8a60c1a58f332ddabd2a0a5813badbec',scope:'Chromium touch viewport emulation, not real iPad or phone',started:new Date().toISOString(),cases:[]};
-          fs.mkdirSync(OUT_DIR,{recursive:true});
-          const save=()=>fs.writeFileSync(path.join(OUT_DIR,'narrow-touch-report.json'),JSON.stringify(report,null,2));
-          const {server,origin}=await startDistServer();
-          let browser;
-          const assert=(await import('node:assert/strict')).default;
-          const intersect=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
-          const inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
-          try{
-           browser=await launchBrowser();
-           for(const [width,height] of [[390,844],[768,1024]]){
-            const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1,serviceWorkers:'block'});
-            const page=await context.newPage();page.setDefaultTimeout(15000);
-            const row={width,height,states:[],errors:[],requests:[],pass:false};report.cases.push(row);save();
-            try{
-             await context.route('**/*',r=>/^https?:/i.test(r.request().url())&&!r.request().url().startsWith(origin+'/')?r.abort():r.continue());
-             page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text())});
-             page.on('request',r=>{if(/^https?:/i.test(r.url())&&!r.url().startsWith(origin+'/'))row.requests.push(r.url())});
-             await page.addInitScript(()=>{window.__l7Touch=[];document.addEventListener('pointerdown',e=>{const id=e.target instanceof Element?e.target.closest('[data-testid]')?.getAttribute('data-testid'):null;if(id)window.__l7Touch.push({id,type:e.pointerType,trusted:e.isTrusted});},true);});
-             await page.goto(origin+'/PhysForge/?model=em-3d-magnetic-fields&preset=finite-solenoid-3d',{waitUntil:'domcontentloaded'});
-             await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId==='em-3d-magnetic-fields');
-             const stage=page.getByTestId('three-stage-container'),panel=page.getByTestId('right-control-panel'),preset=page.getByTestId('preset-select');
-             const menu=page.getByTestId('btn-tools-menu');
-             const openMenu=async()=>{if(await menu.getAttribute('aria-expanded')!=='true')await menu.tap();};
-             const closeMenu=async()=>{if(await menu.getAttribute('aria-expanded')==='true')await menu.tap();};
-             const openPanel=async()=>{if(!await panel.isVisible()){await openMenu();await page.getByTestId('btn-tools-parameter-panel').tap();}await preset.waitFor({state:'visible'});};
-             const open3d=async()=>{
-              if(!await stage.isVisible()){await openMenu();await page.getByTestId('btn-view-3d').tap();await closeMenu();}
-              await stage.waitFor({state:'visible'});
-              await page.waitForFunction(()=>{const n=document.querySelector('[data-testid=three-stage-container]');return n?.dataset.morphT==='0'&&Number(n.dataset.conductorCount)>0;},null,{timeout:20000});
-             };
-             const read=async(name)=>{
-              await page.waitForTimeout(300);
-              const d=await page.evaluate(()=>{
-               const n=document.querySelector('[data-testid=three-stage-container]'),rect=e=>e?.getBoundingClientRect().toJSON(),get=id=>document.querySelector('[data-testid="'+id+'"]');
-               const visible=e=>e&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0;
-               const overlays=['right-control-panel','fullscreen-formula','fullscreen-controls','fullscreen-title','floating-scope-dock','btn-expand-oscilloscope','stage-tool-dock','e10-legend-stack','three-axis-widget'].flatMap(id=>{const e=get(id);return visible(e)?[{id,rect:rect(e)}]:[]});
-               const labels=n?[...n.querySelectorAll('.pf-3d-label')].filter(visible).map(e=>({text:e.textContent.trim(),rect:rect(e)})):[];
-               return {viewport:{width:innerWidth,height:innerHeight},mode:get('app-shell')?.dataset.appMode,stage:rect(n),focus:JSON.parse(n?.dataset.e10SolenoidBounds||'null'),state:JSON.parse(n?.dataset.magneticRendered||'null'),counts:{conductors:Number(n?.dataset.conductorCount),lines:Number(n?.dataset.fieldLineCount),direction:Number(n?.dataset.currentArrowDirection)},overlays,labels};
-              });
-              const problems=[];
-              assert.equal(d.viewport.width,width,'CSS viewport width');
-              const viewport={left:0,top:0,right:width,bottom:height};
-              for(const o of d.overlays)if(['fullscreen-controls','three-axis-widget','btn-expand-oscilloscope','stage-tool-dock'].includes(o.id)&&!inside(o.rect,viewport))problems.push('control outside viewport: '+o.id);
-              if(d.focus&&d.stage){
-               const b=d.focus.mode==='body'?d.focus.body:d.focus.bounds;
-               if(!b.visible||!inside(b,d.focus.safe)||d.focus.fitOverlaps!==0)problems.push('automatic subject framing');
-               for(const l of d.labels)if(!inside(l.rect,viewport))problems.push('label outside viewport: '+l.text);
-               for(let i=0;i<d.labels.length;i++){for(let j=i+1;j<d.labels.length;j++)if(intersect(d.labels[i].rect,d.labels[j].rect))problems.push('label collision '+d.labels[i].text+'/'+d.labels[j].text);}
-               for(const l of d.labels)for(const o of d.overlays)if(intersect(l.rect,o.rect))problems.push('label occluded '+l.text+'/'+o.id);
-              }else problems.push('missing real WebGL framing data');
-              const state={name,...d,problems};row.states.push(state);save();
-              await page.screenshot({path:path.join(OUT_DIR,width+'x'+height+'-'+name+'.png')});
-              console.log('NARROW_STATE',JSON.stringify({width,height,name,problems,counts:d.counts,mode:d.mode,focus:d.focus?.mode}));
-              return state;
-             };
-             await openPanel();await preset.selectOption('finite-solenoid-3d');
-             const set=async(key,value)=>{const s=page.getByTestId('param-slider-'+key);await s.scrollIntoViewIfNeeded();await s.fill(String(value));assert.equal(Number(await s.inputValue()),value);};
-             await set('solenoidTurns',6);await set('currentI',-2);
-             await page.getByTestId('btn-close-parameter-panel').tap();await panel.waitFor({state:'detached'});
-             await open3d();
-             await page.waitForFunction(()=>{const n=document.querySelector('[data-testid=three-stage-container]');return n?.dataset.conductorCount==='6'&&n?.dataset.currentArrowDirection==='-1';},null,{timeout:20000});
-             const body=page.getByTestId('e10-frame-body');
-             if(await body.isVisible())await body.tap();
-             await read('studio');
-             const play=page.locator('[data-testid=topbar] [data-testid=btn-play-pause]');
-             await play.tap();await page.waitForFunction(()=>Number(document.querySelector('[data-testid=three-stage-container]')?.dataset.simTime)>.15,null,{timeout:20000});await play.tap();
-             await read('paused');
-             await page.getByTestId('btn-fullscreen-speech').tap();await page.getByTestId('fullscreen-controls').waitFor({state:'visible'});
-             await stage.waitFor({state:'visible'});
-             await page.waitForFunction(()=>document.querySelector('[data-testid=three-stage-container]')?.dataset.morphT==='0');
-             await read('classroom');
-             await page.getByTestId('btn-exit-fullscreen-speech').tap();await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='studio');
-             await stage.waitFor({state:'visible'});
-             await read('returned');
-             await openPanel();
-             assert.equal(Number(await page.getByTestId('param-slider-solenoidTurns').inputValue()),6);
-             assert.equal(Number(await page.getByTestId('param-slider-currentI').inputValue()),-2);
-             await page.getByTestId('btn-close-parameter-panel').tap();
-             row.touchTrace=await page.evaluate(()=>window.__l7Touch);
-             assert(row.touchTrace.some(e=>e.id==='btn-fullscreen-speech'&&e.type==='touch'&&e.trusted));
-             assert(row.touchTrace.some(e=>e.id==='btn-exit-fullscreen-speech'&&e.type==='touch'&&e.trusted));
-             assert.deepEqual(row.errors,[]);assert.deepEqual(row.requests,[]);
-             row.pass=row.states.length===4&&row.states.every(s=>s.problems.length===0);
-            }catch(e){row.failure=String(e);await page.screenshot({path:path.join(OUT_DIR,width+'x'+height+'-failure.png')}).catch(()=>{});}
-            finally{await context.close();save();}
-           }
-           report.pass=report.cases.length===2&&report.cases.every(c=>c.pass);
-          }catch(e){report.error=String(e);report.pass=false;}
-          finally{await browser?.close();await new Promise(r=>server.close(r));report.finished=new Date().toISOString();save();console.log('NARROW_TOUCH_RESULT',JSON.stringify({pass:report.pass,cases:report.cases.map(c=>({width:c.width,height:c.height,pass:c.pass,states:c.states.map(s=>({name:s.name,problems:s.problems})),failure:c.failure,errors:c.errors}))}));if(!report.pass)process.exitCode=1;}
-          JS
-          node --check scripts/l7-narrow-touch-audit.mjs
-          cp scripts/l7-narrow-touch-audit.mjs artifacts/ui-audit/
-          set -o pipefail
-          node scripts/l7-narrow-touch-audit.mjs | tee artifacts/ui-audit/narrow-touch.log
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: l7-narrow-touch-evidence
-          path: artifacts/ui-audit/
-          retention-days: 14
-          if-no-files-found: warn
+          name: l7-existing-evidence-readback
+          path: evidence-readback/
+          retention-days: 7
+          if-no-files-found: error
