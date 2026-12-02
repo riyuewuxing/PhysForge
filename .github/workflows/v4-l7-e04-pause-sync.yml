@@ -34,8 +34,8 @@ jobs:
       - run: pnpm --filter @physforge/web typecheck
       - run: pnpm --filter @physforge/web build
       - run: pnpm exec playwright install --with-deps chromium
-      - name: Compare rendered frame, energy and chart after pause and single step
-        timeout-minutes: 3
+      - name: Compare rendered frame, energy and chart across E04 presets
+        timeout-minutes: 5
         run: |
           mkdir -p artifacts/e04-sample
           pnpm --filter @physforge/web exec vite preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/pf-e04.log 2>&1 &
@@ -47,7 +47,7 @@ jobs:
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const browser=await chromium.launch({headless:true}), rows=[], errors=[],bad=[],external=[];
+          const browser=await chromium.launch({headless:true}), rows=[],modeRows=[], errors=[],bad=[],external=[];
           const dir='artifacts/e04-sample',origin='http://127.0.0.1:4173';
           try{
             for(const viewport of [{width:1024,height:576},{width:1440,height:900}]){
@@ -89,7 +89,58 @@ jobs:
               rows.push({viewport,samples,steps});
               await context.close();
             }
-            const report={candidate:process.env.CANDIDATE_SHA,runtime:process.env.SCOPED_RUNTIME,rows,errors,bad,external};
+            // The changed pause/single-step branch covers the entire E04 model.
+            // Exercise the other five presets, including actual single/double transitions.
+            const context=await browser.newContext({viewport:{width:1024,height:576},serviceWorkers:'block'});
+            const page=await context.newPage();
+            page.on('pageerror',e=>errors.push(e.message));
+            page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            page.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()]);});
+            page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
+            await page.goto(origin+'/PhysForge/?model=em-induction-double-rod');
+            await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='em-induction-double-rod');
+            const preset=page.getByTestId('preset-select');
+            const play=page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
+            const step=page.locator('[data-testid="topbar"] [data-testid="btn-step"]');
+            const cases=[
+              {id:'double-rod-momentum-conservation',mode:'double',B:1.5,L1:1,L2:1,m1:2,m2:1,R:2.5,F:0,u1:6,u2:0},
+              {id:'single-rod-capacitor',mode:'single',kind:'capacitor'},
+              {id:'double-rod-constant-force',mode:'double',B:1.5,L1:1,L2:1,m1:2,m2:1,R:2.5,F:6,u1:0,u2:0},
+              {id:'single-rod-ideal-cap-constant-force',mode:'single',kind:'ideal'},
+              {id:'unequal-double-rod-momentum',mode:'double',B:1.5,L1:1.2,L2:.6,m1:2,m2:1,R:2.5,F:0,u1:4,u2:0}
+            ];
+            const read=()=>page.evaluate(()=>{
+              const wrap=document.querySelector('[data-testid="uplot-container"]');
+              return {frame:JSON.parse(document.querySelector('canvas[data-induction-rendered]').dataset.inductionRendered),
+                clock:Number(document.querySelector('[data-testid="topbar"]').textContent.match(/t\s*=\s*([0-9.]+)\s*s/i)?.[1]),
+                scope:{last:JSON.parse(wrap?.dataset.e04LastSample??'null'),count:Number(wrap?.dataset.sampleCount),
+                  a:wrap?.dataset.plotChannelA,b:wrap?.dataset.plotChannelB,units:document.querySelector('[data-testid="floating-scope-dock"]')?.getAttribute('data-scope-units')}};
+            });
+            const waitTime=(target)=>page.waitForFunction(t=>JSON.parse(document.querySelector('canvas[data-induction-rendered]')?.dataset.inductionRendered??'null')?.t>=t,target);
+            for(const c of cases){
+              const [a,b]=c.mode==='single'?['current','v1']:['v1','v2'];
+              await preset.selectOption(c.id);
+              await page.waitForFunction(({mode,a,b})=>{
+                const frame=JSON.parse(document.querySelector('canvas[data-induction-rendered]')?.dataset.inductionRendered??'null');
+                const wrap=document.querySelector('[data-testid="uplot-container"]');
+                const point=JSON.parse(wrap?.dataset.e04LastSample??'null');
+                return frame?.rodMode===mode&&frame.t===0&&point?.t===0&&wrap?.dataset.plotChannelA===a&&wrap?.dataset.plotChannelB===b;
+              },{mode:c.mode,a,b});
+              const initial=await read();
+              await play.click();await waitTime(.42);await play.click();
+              const paused=await read();
+              await page.waitForTimeout(150);
+              const stable=await read();
+              await step.click();
+              await waitTime(paused.frame.t+.01);
+              const stepped=await read();
+              await play.click();await waitTime(stepped.frame.t+.25);await play.click();
+              const resumed=await read();
+              modeRows.push({case:c,initial,paused,stable,stepped,resumed});
+              await page.screenshot({path:dir+'/'+c.id+'.png'});
+            }
+            await context.close();
+            const report={candidate:process.env.CANDIDATE_SHA,runtime:process.env.SCOPED_RUNTIME,rows,modeRows,errors,bad,external};
             fs.writeFileSync(dir+'/report.json',JSON.stringify(report,null,2));
             console.log(JSON.stringify(report));
             assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);assert.deepEqual(external,[]);
@@ -104,6 +155,42 @@ jobs:
               assert(Math.abs(scope.last.b-4*(1-Math.exp(-0.25*scope.last.t)))<=1e-8,'chart velocity oracle');
             };
             for(const row of rows){const s=row.samples.at(-1);assert(Number.isFinite(s.frame.t)&&s.frame.t>1);assert(Math.abs(Number(s.clock)-s.frame.t)<=0.005001);for(const [k,v] of Object.entries(s.residual))assert(Math.abs(v)<=(k.startsWith('frame')?1e-8:0.000501),k+': '+v);for(const sample of row.samples){assert.equal(sample.frame.t,s.frame.t);assert.deepEqual(sample.energy,s.energy);checkScope(sample.frame,sample.scope);}for(const step of row.steps){assert(Math.abs(step.frame.t-step.before-1/60)<=1e-10,'single step dt');checkScope(step.frame,step.scope);}}
+            // Independent analytic oracles: two-rod velocity-difference ODE,
+            // RC electromechanical relaxation, ideal capacitor effective inertia.
+            const oracle=(c,t)=>{
+              if(c.kind==='capacitor')return {v1:2+2*Math.exp(-8*t),v2:0,current:8*Math.exp(-8*t)};
+              if(c.kind==='ideal')return {v1:2*t,v2:0,current:1};
+              const k=c.B*c.B/c.R,lambda=k*(c.L1*c.L1/c.m1+c.L2*c.L2/c.m2);
+              const d0=c.L1*c.u1-c.L2*c.u2,dInf=c.L1*c.F/c.m1/lambda;
+              const d=dInf+(d0-dInf)*Math.exp(-lambda*t);
+              const integrated=dInf*t+(d0-dInf)*(1-Math.exp(-lambda*t))/lambda;
+              return {v1:c.u1+c.F/c.m1*t-k*c.L1/c.m1*integrated,
+                v2:c.u2+k*c.L2/c.m2*integrated,current:c.B*d/c.R};
+            };
+            assert.equal(modeRows.length,5);
+            for(const row of modeRows){
+              const c=row.case;
+              for(const point of [row.initial,row.paused,row.stable,row.stepped,row.resumed]){
+                const {frame,clock,scope}=point,expected=oracle(c,frame.t);
+                const a=c.mode==='single'?'current':'v1',b=c.mode==='single'?'v1':'v2';
+                assert.equal(frame.rodMode,c.mode,c.id);
+                assert(Number.isFinite(frame.t)&&frame.t>=0&&Math.abs(clock-frame.t)<=.005001,c.id+' clock');
+                assert.equal(scope.a,a);assert.equal(scope.b,b);
+                assert.equal(scope.units,c.mode==='single'?'separate':'shared');
+                assert(scope.last&&[scope.last.t,scope.last.a,scope.last.b].every(Number.isFinite),c.id+' invalid chart');
+                assert(Math.abs(scope.last.t-frame.t)<=1e-10,c.id+' chart clock');
+                assert(Math.abs(scope.last.a-frame[a])<=1e-10,c.id+' chart A');
+                assert(Math.abs(scope.last.b-frame[b])<=1e-10,c.id+' chart B');
+                for(const key of ['v1','v2','current'])assert(Math.abs(frame[key]-expected[key])<=1e-6,c.id+' analytic '+key+': '+(frame[key]-expected[key]));
+              }
+              assert.equal(row.initial.frame.t,0,c.id+' reset clock');
+              assert.equal(row.initial.scope.count,1,c.id+' reset history');
+              assert(row.paused.frame.t>=.42&&row.paused.scope.count>=2,c.id+' real run');
+              assert.deepEqual(row.paused,row.stable,c.id+' stable pause');
+              assert(Math.abs(row.stepped.frame.t-row.paused.frame.t-1/60)<=1e-10,c.id+' single-step clock');
+              assert.equal(row.stepped.scope.count,row.paused.scope.count+1,c.id+' single-step history');
+              assert(row.resumed.frame.t>=row.stepped.frame.t+.25,c.id+' real resume');
+            }
           }finally{await browser.close();}
           JS
       - uses: actions/upload-artifact@v4
