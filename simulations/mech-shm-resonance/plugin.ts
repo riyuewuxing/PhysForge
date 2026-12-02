@@ -1,6 +1,7 @@
 import { degToRad, radToDeg } from '@physforge/physics-core';
-import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ForceVectorItem, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ForceVectorItem, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { shmResonancePresets } from './presets.js';
+import { PENDULUM_CARD, pendulumCardWorld } from './diagramGeometry.js';
 import {
   angularDriveAt,
   checkInvariants,
@@ -207,11 +208,12 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const pink=paper?'#be185d':'#f472b6';
     const green=paper?'#166534':'#4ade80';
     ctx.save();
-    ctx.font='13px sans-serif';
+    const mark=classroomMarkScale(viewport.width,viewport.height);
+    ctx.font=(13*mark)+'px sans-serif';
     if (activeLayers.has('pendulum')) {
-      ctx.strokeStyle=guide; ctx.lineWidth=3;
+      ctx.strokeStyle=guide; ctx.lineWidth=3*mark;
       ctx.beginPath();ctx.moveTo(m.toX(-0.324),pivotY);ctx.lineTo(m.toX(0.324),pivotY);ctx.stroke();
-      ctx.fillStyle=ink;ctx.beginPath();ctx.arc(pivotX,pivotY,4,0,2*Math.PI);ctx.fill();
+      ctx.fillStyle=ink;ctx.beginPath();ctx.arc(pivotX,pivotY,4*mark,0,2*Math.PI);ctx.fill();
       const equilibrium=m.toScreen(0,-L-0.18);
       ctx.strokeStyle=guide;ctx.lineWidth=1;ctx.setLineDash([4,4]);
       ctx.beginPath();ctx.moveTo(pivotX,pivotY);ctx.lineTo(equilibrium.x,equilibrium.y);ctx.stroke();ctx.setLineDash([]);
@@ -220,7 +222,7 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       ctx.beginPath();ctx.moveTo(pivotX,pivotY);ctx.lineTo(ghost.x,ghost.y);ctx.stroke();
       ctx.beginPath();ctx.arc(ghost.x,ghost.y,Math.max(4,m.len(0.08)),0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
       const bob=m.toScreen(L*Math.sin(state.theta),-L*Math.cos(state.theta));
-      ctx.strokeStyle=ink;ctx.lineWidth=2.2;
+      ctx.strokeStyle=ink;ctx.lineWidth=2.2*mark;
       ctx.beginPath();ctx.moveTo(pivotX,pivotY);ctx.lineTo(bob.x,bob.y);ctx.stroke();
       const radius=Math.max(4,m.len(0.06));
       ctx.save();
@@ -238,16 +240,16 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
         ctx.arc(pivotX,pivotY,Math.min(m.len(L*.25),60),Math.PI/2,Math.PI/2-theta,theta>0);ctx.stroke();
       }
       ctx.fillStyle=ink;ctx.textAlign='center';
-      ctx.fillText('理想刚性杆 · '+(params.mode==='pendulum-compare'?'无阻尼自由摆':params.mode==='damped-free'?'阻尼自由摆':'受迫阻尼摆'),pivotX,pivotY-16);
+      ctx.fillText('理想刚性杆 · '+(params.mode==='pendulum-compare'?'无阻尼自由摆':params.mode==='damped-free'?'阻尼自由摆':'受迫阻尼摆'),pivotX,pivotY-16*mark);
     }
     // Independent diagrams use a world-anchored card, preserving manual pan and zoom.
     // The phase plot is explicitly normalized, not a second world-scale pendulum.
-    const worldWidth=Math.max(1.05,1.05*L);
+    const card=pendulumCardWorld(L);
     ctx.save();
-    ctx.translate(m.toX(-L-worldWidth-0.28),m.toY(0.35*L));
-    const u=m.len(worldWidth)/238;
+    ctx.translate(m.toX(card.x),m.toY(card.y));
+    const u=m.len(card.width)/PENDULUM_CARD.width;
     ctx.scale(u,u);
-    const cardW=238,cardH=184,left=0,top=0;
+    const {width:cardW,height:cardH}=PENDULUM_CARD,left=0,top=0;
     const panel=()=>{
       ctx.fillStyle=paper?'rgba(248,250,252,.97)':'rgba(15,23,42,.9)';
       ctx.strokeStyle=paper?'#94a3b8':'rgba(148,163,184,.4)';ctx.lineWidth=1;

@@ -90,6 +90,7 @@ import {
   type CameraTransform
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
+import { fitPendulumPresentation } from '../stage/pendulumPresentation.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
@@ -913,6 +914,26 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           cameraRef.current=next;viewportRef.current=next;
           if(fresh)baseScaleRef.current=next.scale;
           setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+        }
+      }
+    }
+    const pendulumAutomatic=p.meta.id==='mech-shm-resonance'&&latestRef.current.presentationMode&&
+      !userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    if(pendulumAutomatic&&drawState!==null){
+      const cur=latestRef.current,v=viewportRef.current;
+      const key=JSON.stringify([pm.mode,pm.lengthL,v.width,v.height,cur.resetNonce]);
+      if(key!==workbenchFitKeyRef.current){
+        const box=canvas.getBoundingClientRect();
+        const readBox=(id:string)=>document.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
+        const panel=readBox('fullscreen-formula'),title=readBox('fullscreen-title'),controls=readBox('fullscreen-controls');
+        if(panel&&title&&controls&&box.width>0&&box.height>0){
+          const safe={left:24,top:Math.max(24,title.bottom-box.top+18),
+            right:Math.min(v.width-24,panel.left-box.left-24),
+            bottom:Math.min(v.height-24,controls.top-box.top-18)};
+          const fit=fitPendulumPresentation(v,Number(pm.lengthL),String(pm.mode),safe);
+          workbenchFitKeyRef.current=key;
+          if(fit){cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;
+            setOverlayViewport(fit.camera);setZoomPercent(100);}
         }
       }
     }
