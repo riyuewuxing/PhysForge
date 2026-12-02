@@ -1,12 +1,16 @@
-name: V4 L7 targeted reverse-exit diagnosis
+name: V4 L7 full renderer lifecycle verification
 on:
   pull_request:
     branches: ['cloud/v4-l7-final']
     paths: ['.github/workflows/v4-l7-reverse-exit-diagnostic.yml']
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: v4-l7-reverse-exit-diagnostic
+  cancel-in-progress: true
 jobs:
-  reverse-exit:
+  lifecycle:
     if: github.event.pull_request.head.ref == 'cloud/v4-l7-reverse-exit-diagnostic'
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -25,11 +29,26 @@ jobs:
       - run: test "$(git rev-parse HEAD)" = ad3d613b8a60c1a58f332ddabd2a0a5813badbec
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      - name: Build fixed application source
-        id: build
-        run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
-      - name: Isolate existing reversal case and instrument diagnostic only
-        id: instrument
+      - uses: actions/download-artifact@v4
+        with:
+          name: l7-frozen-web-dist
+          path: apps/web/dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46820370291
+          github-token: ${{ github.token }}
+      - name: Validate exact source and reused build hash
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const m=JSON.parse(fs.readFileSync('apps/web/dist/l7-build-provenance.json','utf8'));
+          assert.equal(m.source,'ad3d613b8a60c1a58f332ddabd2a0a5813badbec');
+          assert.equal(m.indexSha256,'5b1dae03f19d23d3516fcc07afbcde3ac771601eb56e81cc51cc108d3ede671f');
+          assert.equal(createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'),m.indexSha256);
+          console.log('Verified frozen build:',m);
+          JS
+      - name: Apply proposed deterministic regression-test correction only
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -39,78 +58,59 @@ jobs:
               global s
               assert s.count(a)==1,(a,s.count(a))
               s=s.replace(a,b)
-          replace("    const context=await browser.newContext({viewport:{width:1024,height:768},deviceScaleFactor:1,serviceWorkers:'block'});", "    if(code!=='S01-reverse-exit')return;\n    const context=await browser.newContext({viewport:{width:1024,height:768},deviceScaleFactor:1,serviceWorkers:'block'});")
-          replace("      await installProbe(page);","      await installProbe(page);\n      if(process.env.PF_DIAGNOSTIC_CLOCK==='1')await page.clock.install();")
-          replace("    }finally{await context.close();}","    }catch(error){\n      const diagnostic=await page.evaluate(()=>{const stage=document.querySelector('[data-testid=three-stage-container]');return {mode:document.querySelector('[data-testid=app-shell]')?.dataset.appMode,morph:stage?.dataset.morphT??null,stageExists:!!stage,flatExists:!!document.querySelector('[data-testid=simulation-canvas]'),records:window.__pfRendererLife?.records,toggle:document.querySelector('[data-testid=btn-view-3d]')?.textContent??null};});\n      report.diagnostic=diagnostic;save();console.log('REVERSE_EXIT_DIAGNOSTIC',JSON.stringify(diagnostic));\n      await page.screenshot({path:path.join(outDir,'reverse-exit-failure.png')}).catch(()=>{});throw error;\n    }finally{await context.close();}")
-          replace("    assert.equal(report.cases.length,13);","    assert.equal(report.cases.length,1);")
+          replace("      await installProbe(page);","      await installProbe(page);\n      if(code==='S01-reverse-exit')await page.clock.install();")
           a="""        await page.getByTestId('btn-view-3d-fullscreen').click();
                   await page.waitForFunction(()=>{const t=Number(document.querySelector('[data-testid="three-stage-container"]')?.dataset.morphT);return t>.005&&t<.35;});
                   await page.keyboard.press('Escape');await waitMode(page,'studio');"""
           # Match original indentation exactly (8 spaces).
           a=a.replace("\n                  ","\n        ")
-          b="""        const controlled=process.env.PF_DIAGNOSTIC_CLOCK==='1';
+          b="""        // This test targets a reversal at a specified animation state, not
+                  // runner-dependent wall-clock latency between Playwright RPCs.
                   const poll=async(fn)=>{for(let i=0;i<100;i++){if(await page.evaluate(fn))return;await new Promise(r=>setTimeout(r,25));}throw Error('DOM state not observed while clock paused');};
-                  if(controlled){
-                    await page.clock.pauseAt(new Date((await page.evaluate(()=>Date.now()))+2000));
-                    await page.getByTestId('btn-view-3d-fullscreen').click({force:true});
-                    await page.clock.runFor(280);
-                    const progress=Number(await stage.getAttribute('data-morph-t'));
-                    assert(progress>.005&&progress<.35,'controlled intermediate progress '+progress);
-                    await page.keyboard.press('Escape');
-                    await poll(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='studio');
-                  }else{
-                    await page.getByTestId('btn-view-3d-fullscreen').click();
-                    await page.waitForFunction(()=>{const t=Number(document.querySelector('[data-testid="three-stage-container"]')?.dataset.morphT);return t>.005&&t<.35;});
-                    await page.keyboard.press('Escape');await waitMode(page,'studio');
-                  }"""
+                  await page.clock.pauseAt(new Date((await page.evaluate(()=>Date.now()))+2000));
+                  await page.getByTestId('btn-view-3d-fullscreen').click({force:true});
+                  await page.clock.runFor(280);
+                  const progress=Number(await stage.getAttribute('data-morph-t'));
+                  assert(progress>.005&&progress<.35,'controlled intermediate progress '+progress);
+                  await page.keyboard.press('Escape');
+                  await poll(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='studio');"""
           b=b.replace("\n                  ","\n        ")
           replace(a,b)
-          replace("        await toggle.click({force:true});\n        await page.waitForFunction(id=>", "        await toggle.click({force:true});\n        if(controlled){await poll(()=>document.querySelector('[data-testid=btn-view-3d]')?.textContent?.includes('切回 2D'));await page.clock.resume();}\n        await page.waitForFunction(id=>")
+          replace("        await toggle.click({force:true});\n        await page.waitForFunction(id=>", "        await toggle.click({force:true});\n        await poll(()=>document.querySelector('[data-testid=btn-view-3d]')?.textContent?.includes('切回 2D'));await page.clock.resume();\n        await page.waitForFunction(id=>")
           p.write_text(s)
           PY
           node --check scripts/presentation-renderer-audit.mjs
+          git diff --check
           mkdir -p artifacts/ui-audit
-      - name: Original real-time isolated test
-        id: realtime
+          git diff -- scripts/presentation-renderer-audit.mjs | tee artifacts/ui-audit/proposed-harness.patch
+          cp scripts/presentation-renderer-audit.mjs artifacts/ui-audit/proposed-presentation-renderer-audit.mjs
+      - name: Run all thirteen original lifecycle scenarios, retaining original assertions
         env:
           PHYSFORGE_VISUAL_FOCUS: PRESENTATIONEXIT
           PHYSFORGE_VISUAL_PHASE: online
         run: |
-          set +e
-          node scripts/visual-audit.mjs > realtime.log 2>&1
-          rc=$?
-          cat realtime.log
-          cp realtime.log artifacts/ui-audit/
-          if test -f artifacts/ui-audit/summary-presentation-exit.json; then mv artifacts/ui-audit/summary-presentation-exit.json artifacts/ui-audit/realtime-report.json; fi
-          if test -f artifacts/ui-audit/reverse-exit-failure.png; then mv artifacts/ui-audit/reverse-exit-failure.png artifacts/ui-audit/realtime-failure.png; fi
-          exit "$rc"
-        timeout-minutes: 3
-      - name: Controlled animation-clock diagnostic (all original reversal assertions)
-        if: ${{ !cancelled() && steps.instrument.outcome == 'success' }}
-        env:
-          PF_DIAGNOSTIC_CLOCK: '1'
-          PHYSFORGE_VISUAL_FOCUS: PRESENTATIONEXIT
-          PHYSFORGE_VISUAL_PHASE: online
-        run: |
-          set +e
-          node scripts/visual-audit.mjs > controlled.log 2>&1
-          rc=$?
-          cat controlled.log
-          cp controlled.log artifacts/ui-audit/
-          if test -f artifacts/ui-audit/summary-presentation-exit.json; then mv artifacts/ui-audit/summary-presentation-exit.json artifacts/ui-audit/controlled-report.json; fi
-          exit "$rc"
-        timeout-minutes: 3
-      - name: Original flagship technical capture (not gold signoff)
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        env:
-          PHYSFORGE_VISUAL_FOCUS: P0
-          PHYSFORGE_VISUAL_PHASE: online
-        run: node scripts/visual-audit.mjs
-        timeout-minutes: 4
+          set -o pipefail
+          node scripts/visual-audit.mjs 2>&1 | tee artifacts/ui-audit/lifecycle.log
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/ui-audit/summary-presentation-exit.json','utf8'));
+          assert.equal(r.pass,true);
+          assert.equal(r.cases.length,13);
+          assert.deepEqual(r.errors,[]);
+          assert.deepEqual(r.externalRequests,[]);
+          const reverse=r.cases.find(c=>c.code==='S01-reverse-exit');
+          assert(reverse && reverse.atReverse.morph>0 && reverse.atReverse.morph<1);
+          assert.equal(reverse.retirement.lost,1);
+          assert.equal(reverse.retirement.isLost,true);
+          assert.deepEqual(reverse.before.physics,reverse.after.physics);
+          console.log('ALL_13_LIFECYCLE_CASES_PASS');
+          JS
+        timeout-minutes: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reverse-exit-diagnosis
+          name: l7-full-lifecycle-evidence
           path: artifacts/ui-audit/
-          retention-days: 7
+          retention-days: 14
           if-no-files-found: warn
