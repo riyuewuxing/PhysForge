@@ -1,4 +1,4 @@
-name: V4 L7 exact cumulative candidate delivery
+name: V4 L7 exact cumulative cloud closure
 on:
   pull_request:
     branches: ['cloud/v4-l7-e04-pause-sync']
@@ -8,9 +8,266 @@ permissions:
 concurrency:
   group: v4-l7-final-delivery-evidence
   cancel-in-progress: true
+env:
+  CANDIDATE_SHA: dedad9454d23edf5e39d0a027a8818a8d517a121
+  EVIDENCE_SHA: ${{ github.event.pull_request.head.sha }}
+  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+  VITE_BASE_PATH: /PhysForge/
 jobs:
-  path-gate:
+  evidence-scope:
     if: github.event.pull_request.head.ref == 'audit/v4-l7-final-delivery-evidence'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact frozen product source, allow only evidence workflow delta
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$BASE_SHA" = "$CANDIDATE_SHA"
+          git merge-base --is-ancestor "$CANDIDATE_SHA" "$EVIDENCE_SHA"
+          test "$(git diff --name-only "$CANDIDATE_SHA" "$EVIDENCE_SHA")" = ".github/workflows/v4-l7-final-delivery-evidence.yml"
+          printf 'candidate=%s evidence=%s\n' "$CANDIDATE_SHA" "$EVIDENCE_SHA"
+  static-gates:
+    needs: evidence-scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - name: Full Vitest suite with exact engine discovery evidence
+        run: |
+          mkdir -p artifacts/static
+          pnpm test --reporter=default --reporter=json --outputFile=artifacts/static/vitest.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const r=JSON.parse(fs.readFileSync('artifacts/static/vitest.json','utf8'));
+          const expected=execFileSync('git',['ls-files'],{encoding:'utf8'}).trim().split('\n').filter(p=>/^simulations\/[^/]+\/engine\.test\.ts$/.test(p));
+          assert.equal(expected.length,43);
+          const actual=new Map(r.testResults.map(f=>[path.relative(process.cwd(),f.name),f]));
+          const rows=expected.map(name=>{
+            const f=actual.get(name);
+            assert(f&&f.status==='passed',name+' missing or failed');
+            assert(f.assertionResults.length>0&&f.assertionResults.every(t=>t.status==='passed'),name+' assertions');
+            return {name,tests:f.assertionResults.length};
+          });
+          assert.equal(r.numFailedTests,0);
+          assert.equal(r.success,true);
+          const report={candidate:process.env.CANDIDATE_SHA,totalTests:r.numTotalTests,passedTests:r.numPassedTests,failedTests:r.numFailedTests,pendingTests:r.numPendingTests,engineFiles:rows};
+          fs.writeFileSync('artifacts/static/engine-discovery.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+          JS
+      - run: pnpm verify:packs
+      - run: pnpm verify:scenes
+      - run: pnpm verify:vault
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l7-exact-static
+          path: artifacts/static/
+          if-no-files-found: warn
+  build:
+    needs: evidence-scope
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Check entry budget and bind build to source
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { gzipSync } from 'node:zlib';
+          import { createHash } from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const dir='apps/web/dist';
+          const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+          const match=html.match(/src="[^"]*assets\/(index-[^"]+\.js)"/);
+          assert(match,'entry missing');
+          const raw=fs.readFileSync(path.join(dir,'assets',match[1]));
+          const bytes=gzipSync(raw).length;
+          assert(bytes<350*1024,'entry gzip budget');
+          for(const banned of ['OrbitControls','papaparse','rapier_wasm2d','@excalidraw/excalidraw','physforge-workspace-vault','mathjs'])assert(!raw.toString().includes(banned),'eager dependency '+banned);
+          assert(fs.existsSync(path.join(dir,'sw.js')),'PWA service worker missing');
+          const manifest={source:process.env.CANDIDATE_SHA,entry:match[1],gzipBytes:bytes,indexSha256:createHash('sha256').update(html).digest('hex')};
+          fs.writeFileSync(path.join(dir,'l7-build-provenance.json'),JSON.stringify(manifest,null,2));
+          console.log(manifest);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l7-frozen-web-dist
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 7
+  browser:
+    needs: [evidence-scope, build]
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [online, offline]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: l7-frozen-web-dist
+          path: apps/web/dist
+      - name: Verify build provenance
+        id: provenance
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const m=JSON.parse(fs.readFileSync('apps/web/dist/l7-build-provenance.json','utf8'));
+          assert.equal(m.source,process.env.CANDIDATE_SHA);
+          assert.equal(createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'),m.indexSha256);
+          console.log({candidate:process.env.CANDIDATE_SHA,build:m});
+          JS
+      - name: Original full physics browser audit
+        env:
+          PHYSFORGE_VISUAL_PHASE: ${{ matrix.phase }}
+        run: node scripts/visual-audit.mjs
+        timeout-minutes: 27
+      - name: Four flagship captures with previously reviewed evidence-only harness
+        if: ${{ always() && matrix.phase == 'online' && steps.provenance.outcome == 'success' }}
+        env:
+          PHYSFORGE_VISUAL_FOCUS: P0GOLD
+          PHYSFORGE_VISUAL_PHASE: online
+          SCOPED_RUNTIME: ${{ env.CANDIDATE_SHA }}
+        timeout-minutes: 5
+        run: |
+          test "$(git rev-parse HEAD:scripts/visual-audit.mjs)" = "94408e4eca1b2f4fa2050ceda593e7aa25d2f192"
+          test "$(git rev-parse 34c1807673b94857733c6001e2e8b2d1f1cc8ded:scripts/visual-audit.mjs)" = "98e7378943588ea76abf63f46f62230637a9fe78"
+          git show 34c1807673b94857733c6001e2e8b2d1f1cc8ded:scripts/visual-audit.mjs > scripts/.v4-gold-evidence.mjs
+          trap 'rm -f scripts/.v4-gold-evidence.mjs' EXIT
+          node scripts/.v4-gold-evidence.mjs
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && matrix.phase == 'online' }}
+        with:
+          name: l7-exact-gold-captures
+          path: |
+            artifacts/ui-audit/P0_GOLD_*.png
+            artifacts/ui-audit/summary-p0-gold-only.json
+          if-no-files-found: warn
+      - name: Complete 43-slice offline size and extra-load gate
+        if: matrix.phase == 'offline'
+        timeout-minutes: 6
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from 'playwright';
+          const dir='artifacts/ui-audit';
+          const expected='B2 B3 B4 B5 M01 M02 M03 M04 M05 M06 M07 M08 M09 M11 E01 E02 E03 E05 E06 E07 E08 E09 E10 W01 W02 O01 F01 F02 F03 F04 F05 F06 F07 F08 F09 F10 F11 F12'.split(' ');
+          const rows=[];
+          const summary=JSON.parse(fs.readFileSync(path.join(dir,'summary-offline.json'),'utf8'));
+          assert.equal(summary.phase,'offline');
+          const existing=fs.readdirSync(dir).filter(f=>/^H\d+_[A-Z]\d+_offline\.html$/.test(f));
+          assert.equal(existing.length,expected.length,'unexpected original offline count');
+          for(const code of expected){
+            const matching=existing.filter(f=>f.endsWith('_'+code+'_offline.html'));
+            assert.equal(matching.length,1,'missing/duplicate '+code);
+            rows.push({code,file:matching[0],coverage:'original-physical-audit'});
+          }
+          const extra=[
+            ['B1','builder-composite-em-field','circle-magnetic-focusing'],
+            ['E04','em-induction-double-rod','single-rod-battery-drive'],
+            ['M10','astro-orbital-mechanics',null],
+            ['S01','stse-tokamak-magnetic-mirror','tokamak-helical-confinement'],
+            ['S02','stse-em-devices-suite','cyclotron-classic-vs-rel']
+          ];
+          const browser=await chromium.launch({headless:true});
+          try{
+            for(const [code,model,preset] of extra){
+              const file=code+'-delivery.html',target=path.join(dir,file);
+              execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,...(preset?['--preset',preset]:[]),'--out',target],{stdio:'inherit',timeout:60000});
+              const context=await browser.newContext({offline:true,viewport:{width:1024,height:768}});
+              try{
+                const page=await context.newPage(),errors=[],requests=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+                page.on('request',r=>{if(/^https?:/i.test(r.url()))requests.push(r.url())});
+                await page.goto(pathToFileURL(path.resolve(target)).href,{waitUntil:'load',timeout:20000});
+                const canvas=page.getByTestId('sf-canvas');
+                await canvas.waitFor({timeout:10000});
+                const painted=await canvas.evaluate(c=>c.width>0&&c.height>0&&!!c.getContext('2d'));
+                assert(painted,code+' missing drawable canvas');
+                await page.getByTestId('sf-play-pause').click();
+                await page.waitForFunction(()=>Number(document.querySelector('[data-testid=sf-summary-clock]')?.getAttribute('data-sample-time'))>0,null,{timeout:10000});
+                await page.getByTestId('sf-play-pause').click();
+                await page.screenshot({path:path.join(dir,code+'-delivery.png')});
+                assert.deepEqual(errors,[],code+' browser errors');
+                assert.deepEqual(requests,[],code+' network requests');
+                rows.push({code,file,model,preset,coverage:'offline-load-and-run-pause-smoke'});
+              }finally{await context.close();}
+            }
+          }finally{await browser.close();}
+          for(const row of rows){
+            const buf=fs.readFileSync(path.join(dir,row.file));row.bytes=buf.length;row.sha256=createHash('sha256').update(buf).digest('hex');row.sizePass=buf.length<2500000;
+          }
+          const result={source:process.env.CANDIDATE_SHA,limitBytes:2500000,rows,pass:rows.length===43&&new Set(rows.map(r=>r.code)).size===43&&rows.every(r=>r.sizePass)};
+          fs.writeFileSync(path.join(dir,'l7-43-slice-manifest.json'),JSON.stringify(result,null,2));
+          console.log(JSON.stringify(result,null,2));assert(result.pass,'offline slice budget failed');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l7-frozen-${{ matrix.phase }}-evidence
+          path: artifacts/ui-audit/
+          if-no-files-found: warn
+          retention-days: 7
+  path-gate:
+    needs: [evidence-scope, build]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -19,10 +276,7 @@ jobs:
         base: ['/', '/PhysForge/']
     env:
       VITE_BASE_PATH: ${{ matrix.base }}
-      CANDIDATE_SHA: fdbabacdddb23fcbb16f6cbdd701ff9387399af8
-      EVIDENCE_SHA: ${{ github.event.pull_request.head.sha }}
-      BASE_SHA: ${{ github.event.pull_request.base.sha }}
-      SCOPED_RUNTIME: fdbabacdddb23fcbb16f6cbdd701ff9387399af8
+      SCOPED_RUNTIME: dedad9454d23edf5e39d0a027a8818a8d517a121
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,6 +298,23 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/web build
+        if: matrix.base == '/'
+      - uses: actions/download-artifact@v4
+        if: matrix.base == '/PhysForge/'
+        with:
+          name: l7-frozen-web-dist
+          path: apps/web/dist
+      - name: Verify reused subpath build provenance
+        if: matrix.base == '/PhysForge/'
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const m=JSON.parse(fs.readFileSync('apps/web/dist/l7-build-provenance.json','utf8'));
+          assert.equal(m.source,process.env.CANDIDATE_SHA);
+          assert.equal(m.indexSha256,createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'));
+          JS
       - run: pnpm exec playwright install --with-deps chromium
       - name: Strict static mount, actual PWA scope and offline reload
         timeout-minutes: 5
@@ -145,102 +416,9 @@ jobs:
         env:
           PHYSFORGE_DELIVERY_REPORT: artifacts/release-path/e2e.json
         run: pnpm test:e2e:subpath
-      - name: E04 single-file offline physics and sampled-clock parity (all six presets)
-        if: matrix.base == '/'
-        timeout-minutes: 5
-        run: |
-          mkdir -p artifacts/release-path
-          node apps/singlefile-exporter/export.mjs --model em-induction-double-rod --preset single-rod-battery-drive --out artifacts/release-path/e04-singlefile.html
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import path from 'node:path';
-          import assert from 'node:assert/strict';
-          import {createHash} from 'node:crypto';
-          import {pathToFileURL} from 'node:url';
-          import {chromium} from 'playwright';
-          const dir='artifacts/release-path',file=path.resolve(dir,'e04-singlefile.html');
-          const bytes=fs.readFileSync(file),rows=[],errors=[],requests=[];
-          const cases=[
-            {id:'double-rod-momentum-conservation',mode:'double',B:1.5,L1:1,L2:1,m1:2,m2:1,R:2.5,F:0,u1:6,u2:0},
-            {id:'single-rod-capacitor',mode:'single',kind:'capacitor'},
-            {id:'double-rod-constant-force',mode:'double',B:1.5,L1:1,L2:1,m1:2,m2:1,R:2.5,F:6,u1:0,u2:0},
-            {id:'single-rod-ideal-cap-constant-force',mode:'single',kind:'ideal'},
-            {id:'unequal-double-rod-momentum',mode:'double',B:1.5,L1:1.2,L2:.6,m1:2,m2:1,R:2.5,F:0,u1:4,u2:0},
-            {id:'single-rod-battery-drive',mode:'single',kind:'battery'}
-          ];
-          const oracle=(c,t)=>{
-            if(c.kind==='battery')return {v1:4*(1-Math.exp(-t/4)),v2:0,current:3*Math.exp(-t/4)};
-            if(c.kind==='capacitor')return {v1:2+2*Math.exp(-8*t),v2:0,current:8*Math.exp(-8*t)};
-            if(c.kind==='ideal')return {v1:2*t,v2:0,current:1};
-            const k=c.B*c.B/c.R,lambda=k*(c.L1*c.L1/c.m1+c.L2*c.L2/c.m2);
-            const d0=c.L1*c.u1-c.L2*c.u2,dInf=c.L1*c.F/c.m1/lambda;
-            const d=dInf+(d0-dInf)*Math.exp(-lambda*t);
-            const integrated=dInf*t+(d0-dInf)*(1-Math.exp(-lambda*t))/lambda;
-            return {v1:c.u1+c.F/c.m1*t-k*c.L1/c.m1*integrated,v2:c.u2+k*c.L2/c.m2*integrated,current:c.B*d/c.R};
-          };
-          let browser,context,pass=false,error=null;
-          try{
-            assert(bytes.length<2500000,'singlefile size budget');
-            browser=await chromium.launch({headless:true});
-            context=await browser.newContext({viewport:{width:1440,height:900},offline:true,serviceWorkers:'block'});
-            const page=await context.newPage();page.setDefaultTimeout(10000);
-            page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
-            page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
-            await page.goto(pathToFileURL(file).href);
-            await page.getByTestId('sf-canvas').waitFor({state:'visible'});
-            const play=page.getByTestId('sf-play-pause'),step=page.getByRole('button',{name:'单步',exact:true});
-            const scope=page.getByTestId('sf-uplot'),empty=page.getByTestId('sf-scope-empty');
-            const read=()=>page.evaluate(()=>{
-              const wrap=document.querySelector('[data-testid="sf-uplot"]');
-              return {frame:JSON.parse(document.querySelector('[data-testid="sf-canvas"]').dataset.inductionRendered),
-                clock:Number(document.querySelector('[data-testid="sf-summary-clock"]').dataset.sampleTime),
-                plotTime:Number(wrap.dataset.lastSampleT),count:Number(wrap.dataset.sampleCount),
-                units:wrap.dataset.scopeUnits,timeType:wrap.dataset.scopeTimeType,
-                a:document.querySelector('[data-testid="sf-scope-channel-a"]').value,
-                b:document.querySelector('[data-testid="sf-scope-channel-b"]').value};
-            });
-            const waitTime=t=>page.waitForFunction(target=>JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.inductionRendered??'null')?.t>=target,t);
-            for(const c of cases){
-              const b=c.mode==='single'?'current':'v2';
-              await page.locator('[data-preset-id="'+c.id+'"]').click();
-              await page.waitForFunction(({mode,b})=>{
-                const frame=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.inductionRendered??'null');
-                const wrap=document.querySelector('[data-testid="sf-uplot"]');
-                return frame?.rodMode===mode&&frame.t===0&&wrap?.dataset.lastSampleT==='0'&&document.querySelector('[data-testid="sf-scope-channel-a"]')?.value==='v1'&&document.querySelector('[data-testid="sf-scope-channel-b"]')?.value===b;
-              },{mode:c.mode,b});
-              const initial=await read(),initialEmpty=await empty.isVisible(),initialPlotVisible=await scope.isVisible();
-              await play.click();await waitTime(.42);await play.click();
-              const paused=await read(),sampledVisible=await scope.isVisible(),sampledEmpty=await empty.isVisible();
-              await page.waitForTimeout(150);const stable=await read();
-              await step.click();await waitTime(paused.frame.t+.01);const stepped=await read();
-              const row={case:c,initial,initialEmpty,initialPlotVisible,paused,sampledVisible,sampledEmpty,stable,stepped};
-              rows.push(row);
-              await page.screenshot({path:dir+'/singlefile-'+c.id+'.png'});
-              for(const s of [initial,paused,stable,stepped]){
-                const t=s.frame.t,expected=oracle(c,t);
-                assert(Number.isFinite(t)&&Math.abs(s.clock-t)<=1e-10&&Math.abs(s.plotTime-t)<=1e-10,c.id+' clock');
-                assert.equal(s.a,'v1');assert.equal(s.b,b);
-                assert.equal(s.units,c.mode==='single'?'separate':'shared');
-                assert.equal(s.timeType,'elapsed');
-                for(const k of ['v1','v2','current'])assert(Math.abs(s.frame[k]-expected[k])<=1e-6,c.id+' analytic '+k);
-              }
-              assert(initialEmpty&&!initialPlotVisible&&initial.count===1,c.id+' truthful reset');
-              assert(sampledVisible&&!sampledEmpty&&paused.count>=2,c.id+' real sample');
-              assert.deepEqual(paused,stable,c.id+' stable pause');
-              assert(Math.abs(stepped.frame.t-paused.frame.t-1/60)<=1e-10&&stepped.count===paused.count+1,c.id+' single-step');
-            }
-            assert.equal(rows.length,6);assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-            pass=true;
-          }catch(e){error=String(e);throw e;}
-          finally{
-            if(context)await context.close();if(browser)await browser.close();
-            const report={candidate:process.env.CANDIDATE_SHA,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,rows,errors,requests,pass,error,chartValuesDirectlyRead:false};
-            fs.writeFileSync(dir+'/e04-singlefile-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
-          }
-          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: integrated-release-path-${{ matrix.base == '/' && 'root' || 'subpath' }}
+          name: l7-exact-path-${{ matrix.base == '/' && 'root' || 'subpath' }}
           path: artifacts/release-path/
           if-no-files-found: warn

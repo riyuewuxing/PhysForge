@@ -9,7 +9,7 @@ jobs:
   probe:
     if: github.event.pull_request.head.ref == 'cloud/v4-l7-e04-pause-sync'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     env:
       VITE_BASE_PATH: /PhysForge/
       CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - run: |
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          test "$(git diff --name-only "$SCOPED_RUNTIME" HEAD)" = "$(printf '%s\n' .github/workflows/v4-l7-e04-pause-sync.yml apps/web/src/components/SimulationStage.tsx)"
+          test "$(git diff --name-only "$SCOPED_RUNTIME" HEAD)" = "$(printf '%s\n' .github/workflows/v4-l7-e04-pause-sync.yml apps/singlefile-exporter/src/SingleFileApp.tsx apps/web/src/components/RightControlPanel.tsx apps/web/src/components/SimulationStage.tsx simulations/em-induction-double-rod/plugin.ts)"
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -32,6 +32,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm --filter @physforge/singlefile-exporter typecheck
       - run: pnpm --filter @physforge/web build
       - run: pnpm exec playwright install --with-deps chromium
       - name: Compare rendered frame, energy and chart across E04 presets
@@ -47,8 +48,15 @@ jobs:
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           import {chromium} from 'playwright';
-          const browser=await chromium.launch({headless:true}), rows=[],modeRows=[], errors=[],bad=[],external=[];
+          const browser=await chromium.launch({headless:true}), rows=[],modeRows=[],customModes=[], errors=[],bad=[],external=[];
           const dir='artifacts/e04-sample',origin='http://127.0.0.1:4173';
+          const readPanel=page=>page.getByTestId('right-control-panel').evaluate(panel=>({
+            core:[...panel.querySelectorAll('.pf-parameter-core input[type="range"]')].map(el=>el.id.slice('param-'.length)),
+            all:[...panel.querySelectorAll('input[id^="param-"],select[id^="param-"]')].map(el=>el.id.slice('param-'.length))
+          }));
+          const expectedCore={double:['magneticB','resistorR','externalForce'],battery:['batteryEmf','magneticB','resistorR'],capacitor:['capacitance','magneticB','resistorR'],resistor:['magneticB','resistorR','v1Initial']};
+          const readFrameForCustom=page=>page.evaluate(()=>JSON.parse(document.querySelector('canvas[data-induction-rendered]').dataset.inductionRendered));
+          const waitPanel=(page,mode)=>page.waitForFunction(keys=>JSON.stringify([...document.querySelectorAll('[data-testid="right-control-panel"] .pf-parameter-core input[type="range"]')].map(el=>el.id.slice('param-'.length)))===JSON.stringify(keys),expectedCore[mode]);
           try{
             for(const viewport of [{width:1024,height:576},{width:1440,height:900}]){
               const context=await browser.newContext({viewport,serviceWorkers:'block'});
@@ -86,7 +94,7 @@ jobs:
                 steps.push({before:before.t,frame:await readFrame(),scope:await readScope()});
               }
               await page.screenshot({path:dir+'/stepped-'+viewport.width+'.png'});
-              rows.push({viewport,samples,steps});
+              rows.push({viewport,samples,steps,panel:await readPanel(page)});
               await context.close();
             }
             // The changed pause/single-step branch covers the entire E04 model.
@@ -136,11 +144,33 @@ jobs:
               const stepped=await read();
               await play.click();await waitTime(stepped.frame.t+.25);await play.click();
               const resumed=await read();
-              modeRows.push({case:c,initial,paused,stable,stepped,resumed});
+              modeRows.push({case:c,initial,paused,stable,stepped,resumed,panel:await readPanel(page)});
               await page.screenshot({path:dir+'/'+c.id+'.png'});
             }
+            // Actual mode/load selectors must remain reachable; changing mode
+            // must restore applicable controls, not lose model parameter state.
+            const detail=page.getByTestId('right-control-panel').locator('details').first();
+            if(await detail.getAttribute('open')===null)await detail.locator('summary').click();
+            await page.locator('#param-rodMode').selectOption('single');
+            await page.locator('#param-circuitLoad').selectOption('resistor');
+            await waitPanel(page,'resistor');
+            const speed=page.getByTestId('param-slider-v1Initial');
+            const before=Number(await speed.inputValue());
+            await speed.scrollIntoViewIfNeeded();await speed.press('ArrowRight');
+            const after=Number(await speed.inputValue());
+            assert(Math.abs(after-before-.5)<1e-10,'real initial velocity input did not advance');
+            await page.waitForFunction(v=>{const f=JSON.parse(document.querySelector('canvas[data-induction-rendered]')?.dataset.inductionRendered??'null');return f?.t===0&&Math.abs(f.v1-v)<1e-10;},after);
+            customModes.push({mode:'resistor',panel:await readPanel(page),before,after,frame:await readFrameForCustom(page)});
+            await page.getByTestId('right-control-panel').locator('.pf-parameter-core').scrollIntoViewIfNeeded();
+            await page.screenshot({path:dir+'/custom-resistor.png'});
+            await page.locator('#param-circuitLoad').selectOption('battery');await waitPanel(page,'battery');
+            customModes.push({mode:'battery',panel:await readPanel(page)});
+            await page.locator('#param-circuitLoad').selectOption('capacitor');await waitPanel(page,'capacitor');
+            customModes.push({mode:'capacitor',panel:await readPanel(page)});
+            await page.locator('#param-rodMode').selectOption('double');await waitPanel(page,'double');
+            customModes.push({mode:'double',panel:await readPanel(page)});
             await context.close();
-            const report={candidate:process.env.CANDIDATE_SHA,runtime:process.env.SCOPED_RUNTIME,rows,modeRows,errors,bad,external};
+            const report={candidate:process.env.CANDIDATE_SHA,runtime:process.env.SCOPED_RUNTIME,rows,modeRows,customModes,errors,bad,external};
             fs.writeFileSync(dir+'/report.json',JSON.stringify(report,null,2));
             console.log(JSON.stringify(report));
             assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);assert.deepEqual(external,[]);
@@ -155,6 +185,16 @@ jobs:
               assert(Math.abs(scope.last.b-4*(1-Math.exp(-0.25*scope.last.t)))<=1e-8,'chart velocity oracle');
             };
             for(const row of rows){const s=row.samples.at(-1);assert(Number.isFinite(s.frame.t)&&s.frame.t>1);assert(Math.abs(Number(s.clock)-s.frame.t)<=0.005001);for(const [k,v] of Object.entries(s.residual))assert(Math.abs(v)<=(k.startsWith('frame')?1e-8:0.000501),k+': '+v);for(const sample of row.samples){assert.equal(sample.frame.t,s.frame.t);assert.deepEqual(sample.energy,s.energy);checkScope(sample.frame,sample.scope);}for(const step of row.steps){assert(Math.abs(step.frame.t-step.before-1/60)<=1e-10,'single step dt');checkScope(step.frame,step.scope);}}
+            const assertPanel=(panel,mode)=>{
+              assert.deepEqual(panel.core,expectedCore[mode],mode+' core keys');
+              const common=['rodMode','magneticB','railWidth','inclineDeg','mass1','resistorR','rodResistance1','externalForce','frictionMu','v1Initial'];
+              const extra=mode==='double'?['railWidth2','mass2','rodResistance2','v2Initial']:['circuitLoad',...(mode==='battery'?['batteryEmf']:mode==='capacitor'?['capacitance']:[])];
+              assert.deepEqual([...panel.all].sort(),[...common,...extra].sort(),mode+' applicable fields');
+            };
+            for(const row of rows)assertPanel(row.panel,'battery');
+            for(const row of modeRows)assertPanel(row.panel,row.case.mode==='double'?'double':'capacitor');
+            assert.deepEqual(customModes.map(row=>row.mode),['resistor','battery','capacitor','double']);
+            for(const row of customModes)assertPanel(row.panel,row.mode);
             // Independent analytic oracles: two-rod velocity-difference ODE,
             // RC electromechanical relaxation, ideal capacitor effective inertia.
             const oracle=(c,t)=>{
@@ -192,6 +232,142 @@ jobs:
               assert(row.resumed.frame.t>=row.stepped.frame.t+.25,c.id+' real resume');
             }
           }finally{await browser.close();}
+          JS
+      - name: E04 single-file actual uPlot data and six-preset physics
+        timeout-minutes: 5
+        run: |
+          mkdir -p artifacts/e04-sample
+          node apps/singlefile-exporter/export.mjs --model em-induction-double-rod --preset single-rod-battery-drive --out artifacts/e04-sample/e04-singlefile.html
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from 'playwright';
+          const dir='artifacts/e04-sample',file=path.resolve(dir,'e04-singlefile.html');
+          const bytes=fs.readFileSync(file),rows=[],customModes=[],errors=[],requests=[];
+          const cases=[
+            {id:'double-rod-momentum-conservation',mode:'double',B:1.5,L1:1,L2:1,m1:2,m2:1,R:2.5,F:0,u1:6,u2:0},
+            {id:'single-rod-capacitor',mode:'single',kind:'capacitor'},
+            {id:'double-rod-constant-force',mode:'double',B:1.5,L1:1,L2:1,m1:2,m2:1,R:2.5,F:6,u1:0,u2:0},
+            {id:'single-rod-ideal-cap-constant-force',mode:'single',kind:'ideal'},
+            {id:'unequal-double-rod-momentum',mode:'double',B:1.5,L1:1.2,L2:.6,m1:2,m2:1,R:2.5,F:0,u1:4,u2:0},
+            {id:'single-rod-battery-drive',mode:'single',kind:'battery'}
+          ];
+          const oracle=(c,t)=>{
+            if(c.kind==='battery')return {v1:4*(1-Math.exp(-t/4)),v2:0,current:3*Math.exp(-t/4)};
+            if(c.kind==='capacitor')return {v1:2+2*Math.exp(-8*t),v2:0,current:8*Math.exp(-8*t)};
+            if(c.kind==='ideal')return {v1:2*t,v2:0,current:1};
+            const k=c.B*c.B/c.R,lambda=k*(c.L1*c.L1/c.m1+c.L2*c.L2/c.m2);
+            const d0=c.L1*c.u1-c.L2*c.u2,dInf=c.L1*c.F/c.m1/lambda;
+            const d=dInf+(d0-dInf)*Math.exp(-lambda*t);
+            const integrated=dInf*t+(d0-dInf)*(1-Math.exp(-lambda*t))/lambda;
+            return {v1:c.u1+c.F/c.m1*t-k*c.L1/c.m1*integrated,v2:c.u2+k*c.L2/c.m2*integrated,current:c.B*d/c.R};
+          };
+          const common=['rodMode','magneticB','railWidth','inclineDeg','mass1','resistorR','rodResistance1','externalForce','frictionMu','v1Initial'];
+          const expectedFields=mode=>[...common,...(mode==='double'?['railWidth2','mass2','rodResistance2','v2Initial']:['circuitLoad',...(mode==='battery'?['batteryEmf']:mode==='capacitor'?['capacitance']:[])])].sort();
+          let browser,context,pass=false,error=null;
+          try{
+            assert(bytes.length<2500000,'singlefile size budget');
+            browser=await chromium.launch({headless:true});
+            context=await browser.newContext({viewport:{width:1440,height:900},offline:true,serviceWorkers:'block'});
+            const page=await context.newPage();page.setDefaultTimeout(10000);
+            page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
+            await page.goto(pathToFileURL(file).href);
+            await page.getByTestId('sf-canvas').waitFor({state:'visible'});
+            const play=page.getByTestId('sf-play-pause'),step=page.getByRole('button',{name:'单步',exact:true});
+            const scope=page.getByTestId('sf-uplot'),empty=page.getByTestId('sf-scope-empty');
+            const panelFields=()=>page.getByTestId('sf-parameter-panel').evaluate(panel=>[...panel.querySelectorAll('[data-testid^="sf-param-"]')].map(el=>el.dataset.testid.slice('sf-param-'.length)).sort());
+            const waitFields=mode=>page.waitForFunction(keys=>JSON.stringify([...document.querySelectorAll('[data-testid="sf-parameter-panel"] [data-testid^="sf-param-"]')].map(el=>el.dataset.testid.slice('sf-param-'.length)).sort())===JSON.stringify(keys),expectedFields(mode));
+            const read=()=>page.evaluate(()=>{
+              const wrap=document.querySelector('[data-testid="sf-uplot"]');
+              return {frame:JSON.parse(document.querySelector('[data-testid="sf-canvas"]').dataset.inductionRendered),
+                clock:Number(document.querySelector('[data-testid="sf-summary-clock"]').dataset.sampleTime),
+                plotTime:Number(wrap.dataset.lastSampleT),count:Number(wrap.dataset.sampleCount),plot:JSON.parse(wrap.dataset.e04LastSample??'null'),
+                units:wrap.dataset.scopeUnits,timeType:wrap.dataset.scopeTimeType,
+                a:document.querySelector('[data-testid="sf-scope-channel-a"]').value,
+                b:document.querySelector('[data-testid="sf-scope-channel-b"]').value};
+            });
+            const waitTime=t=>page.waitForFunction(target=>JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.inductionRendered??'null')?.t>=target,t);
+            for(const c of cases){
+              const b=c.mode==='single'?'current':'v2';
+              await page.locator('[data-preset-id="'+c.id+'"]').click();
+              await page.waitForFunction(({mode,b})=>{
+                const frame=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.inductionRendered??'null');
+                const wrap=document.querySelector('[data-testid="sf-uplot"]');
+                return frame?.rodMode===mode&&frame.t===0&&wrap?.dataset.lastSampleT==='0'&&JSON.parse(wrap.dataset.e04LastSample??'null')?.channelB===b&&document.querySelector('[data-testid="sf-scope-channel-a"]')?.value==='v1'&&document.querySelector('[data-testid="sf-scope-channel-b"]')?.value===b;
+              },{mode:c.mode,b});
+              const mode=c.mode==='double'?'double':c.kind==='battery'?'battery':'capacitor';
+              await waitFields(mode);
+              const fields=await panelFields();
+              const initial=await read(),initialEmpty=await empty.isVisible(),initialPlotVisible=await scope.isVisible();
+              await play.click();await waitTime(.42);await play.click();
+              const paused=await read(),sampledVisible=await scope.isVisible(),sampledEmpty=await empty.isVisible();
+              await page.waitForTimeout(150);const stable=await read();
+              await step.click();await waitTime(paused.frame.t+.01);const stepped=await read();
+              const row={case:c,fields,initial,initialEmpty,initialPlotVisible,paused,sampledVisible,sampledEmpty,stable,stepped};
+              rows.push(row);
+              await page.screenshot({path:dir+'/singlefile-'+c.id+'.png'});
+              for(const s of [initial,paused,stable,stepped]){
+                const t=s.frame.t,expected=oracle(c,t);
+                assert(Number.isFinite(t)&&Math.abs(s.clock-t)<=1e-10&&Math.abs(s.plotTime-t)<=1e-10,c.id+' clock');
+                assert.equal(s.a,'v1');assert.equal(s.b,b);
+                assert.equal(s.units,c.mode==='single'?'separate':'shared');
+                assert.equal(s.timeType,'elapsed');
+                assert(s.plot&&[s.plot.t,s.plot.a,s.plot.b].every(Number.isFinite),c.id+' actual plotted sample');
+                assert.equal(s.plot.channelA,s.a);assert.equal(s.plot.channelB,s.b);
+                assert.equal(s.plot.count,s.count);
+                assert(Math.abs(s.plot.t-t)<=1e-10,c.id+' actual chart time');
+                assert(Math.abs(s.plot.a-s.frame[s.a])<=1e-10&&Math.abs(s.plot.b-s.frame[s.b])<=1e-10,c.id+' actual chart ordinates');
+                for(const k of ['v1','v2','current'])assert(Math.abs(s.frame[k]-expected[k])<=1e-6,c.id+' analytic '+k);
+              }
+              assert.deepEqual(fields,expectedFields(mode),c.id+' applicable controls');
+              assert(initialEmpty&&!initialPlotVisible&&initial.count===1,c.id+' truthful reset');
+              assert(sampledVisible&&!sampledEmpty&&paused.count>=2,c.id+' real sample');
+              assert.deepEqual(paused,stable,c.id+' stable pause');
+              assert(Math.abs(stepped.frame.t-paused.frame.t-1/60)<=1e-10&&stepped.count===paused.count+1,c.id+' single-step');
+            }
+            // Switching displayed quantities while paused must redraw the existing
+            // sampled history, not advance or reset the physical clock.
+            const beforeChannels=await read();
+            await page.getByTestId('sf-scope-channel-a').selectOption('current');
+            await page.getByTestId('sf-scope-channel-b').selectOption('kineticEnergy');
+            await page.waitForFunction(()=>{
+              const p=JSON.parse(document.querySelector('[data-testid="sf-uplot"]')?.dataset.e04LastSample??'null');
+              return p?.channelA==='current'&&p?.channelB==='kineticEnergy';
+            });
+            const alternate=await read();
+            assert.equal(alternate.frame.t,beforeChannels.frame.t);
+            assert.equal(alternate.plot.count,beforeChannels.plot.count);
+            assert.equal(alternate.plot.t,alternate.frame.t);
+            assert(Math.abs(alternate.plot.a-alternate.frame.current)<=1e-10);
+            assert(Math.abs(alternate.plot.b-2.25*alternate.frame.v1**2)<=1e-10);
+            assert.equal(alternate.units,'separate');
+            await page.screenshot({path:dir+'/singlefile-alternate-channels.png'});
+            customModes.push({mode:'battery',fields:await panelFields(),alternate});
+            // User can still switch load/rod type and drive a newly relevant slider.
+            await page.getByTestId('sf-param-circuitLoad').selectOption('resistor');await waitFields('resistor');
+            const speed=page.getByTestId('sf-param-v1Initial'),before=Number(await speed.inputValue());
+            await speed.scrollIntoViewIfNeeded();await speed.press('ArrowRight');const after=Number(await speed.inputValue());
+            assert(Math.abs(after-before-.5)<1e-10);
+            await page.waitForFunction(v=>{const f=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.inductionRendered??'null');return f?.t===0&&Math.abs(f.v1-v)<1e-10;},after);
+            customModes.push({mode:'resistor',fields:await panelFields(),before,after,frame:(await read()).frame});
+            await page.screenshot({path:dir+'/singlefile-custom-resistor.png'});
+            await page.getByTestId('sf-param-circuitLoad').selectOption('capacitor');await waitFields('capacitor');
+            customModes.push({mode:'capacitor',fields:await panelFields()});
+            await page.getByTestId('sf-param-rodMode').selectOption('double');await waitFields('double');
+            customModes.push({mode:'double',fields:await panelFields()});
+            for(const row of customModes)assert.deepEqual(row.fields,expectedFields(row.mode));
+            assert.equal(rows.length,6);assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+            pass=true;
+          }catch(e){error=String(e);throw e;}
+          finally{
+            if(context)await context.close();if(browser)await browser.close();
+            const report={candidate:process.env.CANDIDATE_SHA,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,rows,customModes,errors,requests,pass,error,chartValuesDirectlyRead:pass};
+            fs.writeFileSync(dir+'/e04-singlefile-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+          }
           JS
       - uses: actions/upload-artifact@v4
         if: always()
