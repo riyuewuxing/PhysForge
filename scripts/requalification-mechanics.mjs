@@ -58,14 +58,15 @@ const extendedTargets={
   'light-rod-full-loop':8,'inner-loop-critical':9,
 };
 const only=process.env.V4_ONLY_PRESET;
-const selected=only?order.filter(([,preset])=>preset===only):extended?order.filter(([,preset])=>Object.hasOwn(extendedTargets,preset)):order;
+const fdtdTimeline=pack==='T06'&&process.env.V4_FDTD_TIMELINE==='1';
+const selected=only?order.filter(([,preset])=>preset===only):extended?order.filter(([,preset])=>Object.hasOwn(extendedTargets,preset)):fdtdTimeline?order.filter(([model])=>model==='wave-2d-ripple-fdtd'):order;
 if(only)assert.equal(selected.length,1);
 const rows=selected.filter((_,i)=>i%parts===shard);
 const out=process.env.PHYSFORGE_T04_OUT||(extended?'artifacts/t04-extended/':'artifacts/'+pack.toLowerCase()+'/')+shard;
 fs.mkdirSync(out,{recursive:true});
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const report={source:sha,pack,shard,parts,extended,scheduled:rows.length,rows:[],errors:[],visual:'NOT_REVIEWED',status:'EVIDENCE_SWEEP_ONLY'};
+const report={source:sha,pack,shard,parts,extended,fdtdTimeline,scheduled:rows.length,rows:[],errors:[],visual:'NOT_REVIEWED',status:'EVIDENCE_SWEEP_ONLY'};
 if(process.env.GITHUB_ACTIONS==='true'){
   report.dist=JSON.parse(fs.readFileSync('apps/web/dist/t02-build-provenance.json','utf8'));
   const product=process.env.PHYSFORGE_PRODUCT_SHA||sha;
@@ -170,20 +171,41 @@ try{
         await top.getByLabel('播放倍速',{exact:true}).selectOption('2');
         const runUntil=async target=>{
           if(await play.getAttribute('aria-label')!=='暂停')await play.click();
-          await page.waitForFunction(target=>{
+          await page.waitForFunction(({target,closeAtTarget})=>{
             const h=document.querySelector('[data-testid=topbar]');const t=h?.textContent?.match(/(?:t\*?\s*=|演示时间)\s*([\d.]+)/);
             const key=window.__pfMechanicsSignal;
             const a=document.querySelector('[data-testid="'+(['magneticRendered','s01Rendered'].includes(key)?'three-stage-container':'simulation-canvas')+'"]');
             const json=a?.dataset[key];
             const now=json&&JSON.parse(json);
-            return (t&&Number(t[1])>=target)||now?.terminal===1||now?.domainHalted===true||now?.atwoodAtLimit===1;
-          },target,{timeout:Math.max(9000,1000*target+4000)});
+            const reached=(closeAtTarget ? now?.fieldTime>=target : t&&Number(t[1])>=target)||
+              now?.terminal===1||now?.domainHalted===true||now?.atwoodAtLimit===1;
+            // Pause in the same browser turn as the observed canvas sample.
+            // An awaited round-trip click may let the solver overshoot under load.
+            if(reached&&closeAtTarget)h?.querySelector('[data-testid=btn-play-pause][aria-label="暂停"]')?.click();
+            return reached;
+          },{target,closeAtTarget:fdtdTimeline},{timeout:Math.max(9000,1000*target+4000)});
           if(await play.getAttribute('aria-label')==='暂停')await play.click();
         };
         await runUntil(.7);
         await capture('middle');
         const middle=await read();
-        if(middle.terminal!==1&&middle.domainHalted!==true&&middle.atwoodAtLimit!==1)await runUntil(extended?extendedTargets[preset]:2.8);
+        if(fdtdTimeline){
+          assert.ok(initial.averageStartTime>0&&initial.stepsRun===0);
+          // Stop conservatively before the estimator threshold; a real browser
+          // may advance several fixed solver steps between RAF samples.
+          await runUntil(Math.max(.72,initial.averageStartTime-.8));
+          const before=await capture('before-screen-average');
+          assert.equal(before.screenAverageSamples,0);
+          assert.ok(before.fieldTime<initial.averageStartTime);
+          await runUntil(initial.averageStartTime+1.1);
+          const after=await capture('after-screen-average');
+          assert.ok(after.fieldTime>=initial.averageStartTime);
+          assert.ok(after.screenAverageSamples>0);
+          assert.ok(after.screenIntensity.every(x=>Number.isFinite(x)&&x>=0));
+          assert.ok(Math.max(...after.screenIntensity)>0,'no received screen signal after averaging starts');
+          row.observation={event:'screen-estimator-activation',causalGate:initial.averageStartTime,
+            beforeTime:before.fieldTime,afterTime:after.fieldTime,samples:after.screenAverageSamples};
+        }else if(middle.terminal!==1&&middle.domainHalted!==true&&middle.atwoodAtLimit!==1)await runUntil(extended?extendedTargets[preset]:2.8);
         const end=await capture('observed-running-state');
         row.time=await clock(page);
         row.animation=Number(row.time)>0||end.terminal===1||end.domainHalted===true||end.atwoodAtLimit===1?'CAPTURED':'NO_PROGRESS';

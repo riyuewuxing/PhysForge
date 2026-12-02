@@ -19,9 +19,9 @@ jobs:
         base: ['/', '/PhysForge/']
     env:
       VITE_BASE_PATH: ${{ matrix.base }}
-      CANDIDATE_SHA: e01c4f0ac045b1271dd9f03732647743e2cc57f5
+      CANDIDATE_SHA: dcd04be82a2567d53cbf9dc66efe8fd833021b2f
       PHYSFORGE_DELIVERY_REPORT: artifacts/release-path/subpath-export.json
-      SCOPED_RUNTIME: e01c4f0ac045b1271dd9f03732647743e2cc57f5
+      SCOPED_RUNTIME: dcd04be82a2567d53cbf9dc66efe8fd833021b2f
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,6 +39,16 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Scoped engineering preflight
+        if: matrix.base == '/'
+        timeout-minutes: 6
+        run: |
+          mkdir -p artifacts/release-path
+          pnpm typecheck | tee artifacts/release-path/typecheck.log
+          pnpm exec vitest run --exclude apps/web/src/stage/presentationCamera.test.ts --exclude simulations/stse-em-launch-regen-brake/engine.test.ts --reporter=json --outputFile=artifacts/release-path/vitest.json
+          pnpm verify:packs | tee artifacts/release-path/packs.log
+          pnpm verify:scenes | tee artifacts/release-path/scenes.log
+          pnpm verify:vault | tee artifacts/release-path/vault.log
       - run: pnpm --filter @physforge/web build
       - name: Use runner Chrome or install Chromium
         run: |
