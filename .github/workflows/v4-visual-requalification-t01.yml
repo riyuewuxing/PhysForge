@@ -1,0 +1,63 @@
+name: V4 visual requalification baseline T01
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-e04-pause-sync']
+    paths: ['.github/workflows/v4-visual-requalification-t01.yml', 'scripts/requalification-baseline.mjs']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-visual-requalification-t01
+  cancel-in-progress: true
+env:
+  BASELINE_SHA: dedad9454d23edf5e39d0a027a8818a8d517a121
+jobs:
+  baseline:
+    if: github.event.pull_request.head.ref == 'audit/v4-visual-requalification-t01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        shard: ['0','1','2','3','4','5','live']
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify audit-only scope
+        run: |
+          test "$(git rev-parse HEAD^)" = "$BASELINE_SHA"
+          test "$(git diff --name-only "$BASELINE_SHA" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/v4-visual-requalification-t01.yml' 'docs/V4_VISUAL_REQUALIFICATION.md' 'scripts/requalification-baseline.mjs' 'scripts/visual-audit.mjs' | sort)"
+          node --check scripts/requalification-baseline.mjs
+          node --check scripts/visual-audit.mjs
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: l7-frozen-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46857967477
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Capture actual browser baseline
+        timeout-minutes: 7
+        run: node scripts/requalification-baseline.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requalification-t01-${{ matrix.shard }}
+          path: artifacts/requalification/
+          if-no-files-found: warn
+          retention-days: 14
