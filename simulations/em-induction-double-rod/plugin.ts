@@ -346,6 +346,16 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     offsetRatioY: -0.105
   },
   paramSchema,
+  // Presentation only: the persisted schema and model values remain intact.
+  // Both the workbench and the offline slice use the same applicable fields.
+  getParamFields: p => paramSchema.filter(field => {
+    const single = p.rodMode === 'single';
+    if (['railWidth2', 'mass2', 'rodResistance2', 'v2Initial'].includes(field.key)) return !single;
+    if (field.key === 'circuitLoad') return single;
+    if (field.key === 'batteryEmf') return single && p.circuitLoad === 'battery';
+    if (field.key === 'capacitance') return single && p.circuitLoad === 'capacitor';
+    return true;
+  }),
   presets: [
     {
       id: 'double-rod-momentum-conservation',
