@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { build } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import { b4CompressionPlugin, finalizeB4Html } from './b4-compression.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../..');
@@ -142,6 +143,7 @@ async function main() {
     configFile: false,
     logLevel: 'warn',
     plugins: [
+      ...(pluginDirName === "mech-free-sandbox" ? [b4CompressionPlugin()] : []),
       react(),
       tailwindcss(),
       {
@@ -178,7 +180,8 @@ async function main() {
     throw new Error(`Expected singlefile output missing at ${builtHtmlPath}`);
   }
 
-  const html = fs.readFileSync(builtHtmlPath, 'utf8');
+  const builtHtml = fs.readFileSync(builtHtmlPath, 'utf8');
+  const html = pluginDirName === 'mech-free-sandbox' ? finalizeB4Html(builtHtml) : builtHtml;
   const distDir = path.resolve(__dirname, 'dist');
   fs.mkdirSync(distDir, { recursive: true });
   const finalOutPath = out
@@ -226,6 +229,9 @@ async function main() {
     'stse-em-devices-suite', 'stse-tokamak-magnetic-mirror', 'astro-orbital-mechanics'];
   if (flagship.some(id => isSameModelGroup(model, id)) && bytes >= 2_500_000) {
     throw new Error(`V3 flagship singlefile exceeds 2.5 MB: ${finalOutPath} (${bytes} bytes)`);
+  }
+  if (pluginDirName === 'mech-free-sandbox' && bytes >= 2_500_000) {
+    throw new Error(`B4 singlefile exceeds 2.5 MB: ${finalOutPath} (${bytes} bytes)`);
   }
   // Publish only after every isolation and size gate succeeds; a rejected build must not overwrite a previous valid export.
   fs.mkdirSync(path.dirname(finalOutPath), { recursive: true });

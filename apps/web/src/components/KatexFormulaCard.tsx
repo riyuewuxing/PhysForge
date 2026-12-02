@@ -19,7 +19,7 @@ function renderLatex(latex: string): string {
 /** Numeric values are a separate subtree. Updating telemetry cannot replace live scrub tokens. */
 const StageReadoutLine = React.memo(({ id, latex }: { id: string; latex: string }) => {
   const html = useMemo(() => renderLatex(latex), [latex]);
-  return <div data-readout-id={id} className="overflow-x-auto py-0.5 text-xs text-emerald-300"
+  return <div data-readout-id={id} className="pf-katex-row overflow-x-auto text-xs text-emerald-300"
     dangerouslySetInnerHTML={{ __html: html }} />;
 });
 export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem[] }> = ({ items }) => {
@@ -70,12 +70,12 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
           className={`space-y-1 ${highlightedId === item.id ? 'rounded-lg ring-2 ring-amber-300 bg-amber-400/10' : ''}`}>
           {!compact && <div className="text-xs" style={{ color: 'var(--pf-text-muted)' }}>{item.label}</div>}
           <div
-            className={`overflow-x-auto py-0.5 ${compact ? 'pf-right-formula text-slate-100' : 'text-sm'}`}
+            className={`pf-katex-row overflow-x-auto ${compact ? 'pf-right-formula text-slate-100' : 'text-sm'}`}
             dangerouslySetInnerHTML={{ __html: item.baseHtml }}
           />
           {showSubstituted && item.subHtml && (
             <div
-              className="overflow-x-auto py-0.5 text-[11px] text-emerald-400/95"
+              className="pf-katex-row overflow-x-auto text-[11px] text-emerald-400/95"
               dangerouslySetInnerHTML={{ __html: item.subHtml }}
             />
           )}

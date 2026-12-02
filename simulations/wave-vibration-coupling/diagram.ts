@@ -1,9 +1,9 @@
-import {createWorldMapper,resolveAndDrawLabels,drawGlowVectorArrow,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type Viewport} from '@physforge/sim-sdk';
+import {createWorldMapper,resolveAndDrawLabels,drawAnchoredDiagramText,drawGlowVectorArrow,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type Viewport} from '@physforge/sim-sdk';
 import {computeWaveSpeed,computeObservables,evaluateInterferenceAtPoint,evaluateStandingWave,evaluateTransverseWave,standingSpatialFactor,type WaveCouplingParams,type WaveCouplingState} from './engine.js';
 type Point={x:number;y:number};
 export type WaveBounds={minX:number;minY:number;maxX:number;maxY:number};
 type Tone='axis'|'ink'|'muted'|'wave'|'ghost'|'probe'|'velocity'|'source'|'node'|'antinode'|'front';
-export type WaveMark={primitive:DiagramPrimitive;tone:Tone;fill?:boolean};
+export type WaveMark={primitive:DiagramPrimitive;tone:Tone;fill?:boolean;slot?:number};
 const fieldBox:WaveBounds={minX:-3.7,maxX:3.7,minY:-2.45,maxY:2.45};
 const dopplerBox:WaveBounds={minX:-4.4,maxX:4.4,minY:-2.6,maxY:2.6};
 const point=(x:number,y:number):Point=>({x,y});
@@ -11,7 +11,7 @@ const allLayers=new Set(['waveform','slopeGhost','probeParticle','vibrationGraph
 const lineMode=(p:WaveCouplingParams)=>p.mode==='transverse'||p.mode==='standing';
 const extent=(p:WaveCouplingParams)=>Math.max(.45,(p.mode==='standing'?2:1)*p.amplitude);
 export function waveDiagramBounds(p:WaveCouplingParams):WaveBounds{
-  if(lineMode(p)){const a=extent(p);return {minX:-4.55,maxX:4.55,minY:-a-2.1,maxY:a+.95};}
+  if(lineMode(p)){const a=extent(p);return {minX:-4.55,maxX:4.55,minY:-a-2.1,maxY:a+1.45};}
   return p.mode==='interference'?{minX:-4.1,maxX:4.1,minY:-3.05,maxY:3.2}:{minX:-4.8,maxX:4.8,minY:-3.25,maxY:3.35};
 }
 const inside=(p:Point,b:WaveBounds)=>p.x>=b.minX-1e-10&&p.x<=b.maxX+1e-10&&p.y>=b.minY-1e-10&&p.y<=b.maxY+1e-10;
@@ -65,7 +65,7 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
     line=(a:Point,b:Point,tone:Tone,dashed=false)=>add({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,dashed},tone),
     arrow=(a:Point,b:Point,tone:Tone)=>{if(Math.hypot(a.x-b.x,a.y-b.y)>1e-8)add({kind:'arrow',x1:a.x,y1:a.y,x2:b.x,y2:b.y},tone);},
     circle=(q:Point,r:number,tone:Tone,fill=false)=>add({kind:'circle',cx:q.x,cy:q.y,r,fill},tone,fill),
-    text=(x:number,y:number,str:string,tone:Tone='ink',align:'start'|'middle'|'end'='middle')=>add({kind:'text',x,y,text:str,align},tone),
+    text=(x:number,y:number,str:string,tone:Tone='ink',align:'start'|'middle'|'end'='middle',slot?:number)=>{add({kind:'text',x,y,text:str,align},tone);if(slot!==undefined)marks[marks.length-1]!.slot=slot;},
     poly=(points:Point[],tone:Tone,dashed=false)=>{if(points.length>=2)add({kind:'polyline',points,dashed},tone);},
     c=computeWaveSpeed(p),obs=computeObservables(s,p);
   if(lineMode(p)){
@@ -101,17 +101,18 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
       const pos=point(p.probeX,s.probeDisplacement),eq=point(p.probeX,0),v=s.probeVelocityY;
       line(point(p.probeX,-a-.09),point(p.probeX,a+.09),'probe',true);circle(eq,.045,'probe');circle(pos,.065,'probe',true);
       if(Math.abs(v)>1e-8)arrow(pos,point(pos.x,pos.y+Math.sign(v)*Math.min(.45,Math.max(.13,Math.abs(v)*.065))),'velocity');
-      text(pos.x-.16,pos.y+.22,'P · y='+s.probeDisplacement.toFixed(2)+' m','probe','end');
+      // Probe readout owns a separate row above the spatial diagram; never paint over the waveform.
+      text(0,a+1.12,'探针 P(x='+p.probeX.toFixed(1)+' m) · y='+s.probeDisplacement.toFixed(2)+' m','probe','middle',8.5);
     }
     if(layers.has('vibrationGraph')){
       const left=-3.7,right=3.7,bottom=-a-1.78,top=-a-.68,mid=(bottom+top)/2,span=top-bottom,
         tEnd=Math.max(4,s.t),tStart=tEnd-4,pt=(t:number,y:number)=>point(left+(t-tStart)/4*(right-left),mid+y/(a)*span*.42);
       add({kind:'rect',x:left,y:bottom,width:right-left,height:span},'axis');
-      line(point(left,mid),point(right,mid),'axis');text(0,top+.22,'固定质点 P：实际采样 yP(t)','probe');
+      line(point(left,mid),point(right,mid),'axis');text(0,top+.22,'固定质点 P：实际采样 yP(t)','probe','middle',6);
       for(const sign of [-1,1]){
-        const y=pt(tStart,sign*a).y;line(point(left-.05,y),point(left+.05,y),'axis');text(left-.32,y,(sign>0?'+':'−')+a.toFixed(2),'muted');
-      }text(left-.32,top+.18,'y/m','muted');
-      for(let j=0;j<=4;j++){const x=left+j/4*(right-left);line(point(x,bottom),point(x,bottom-.045),'axis');text(x,bottom-.17,(tStart+j).toFixed(1),'muted');}text(right+.25,bottom-.17,'t/s','muted');
+        const y=pt(tStart,sign*a).y;line(point(left-.05,y),point(left+.05,y),'axis');text(left-.34,y,(sign>0?'+':'−')+a.toFixed(2),'muted','middle',.6);
+      }text(left-.34,top+.29,'y/m','muted','middle',.6);
+      for(let j=0;j<=4;j++){const x=left+j/4*(right-left);line(point(x,bottom),point(x,bottom-.045),'axis');text(x,bottom-.22,(tStart+j).toFixed(1),'muted','middle',.75);}text(right+.48,bottom-.22,'t/s','muted','middle',.35);
       const samples=s.probeHistory.filter(q=>q.x>=tStart-1e-10&&q.x<=tEnd+1e-10).map(q=>pt(q.x,q.y));
       poly(samples,'probe');if(samples.length)circle(samples.at(-1)!,.04,'probe',true);
       if(p.mode==='transverse'&&p.causalFront&&obs.arrivalTime!==undefined&&obs.arrivalTime>=tStart&&obs.arrivalTime<=tEnd){
@@ -195,12 +196,15 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
     }
   }
   const labels:CanvasLabel[]=[];
-  for(const [i,{primitive:q,tone,fill}] of waveDiagramScene(s,p,layers).entries()){
+  for(const [i,{primitive:q,tone,fill,slot}] of waveDiagramScene(s,p,layers).entries()){
     const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wave'&&lineMode(p)?2.9:tone==='axis'?1:tone==='muted'?1:1.6;
     ctx.globalAlpha=p.mode==='interference'&&tone==='wave'?.27:tone==='muted'?.8:1;
     ctx.shadowBlur=!paper&&(tone==='wave'||tone==='probe')?4:0;ctx.shadowColor=color;
     if(q.kind==='text'){
-      const a=m.toScreen(q.x,q.y);labels.push({id:'w01-'+i,x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px system-ui':'11px system-ui'});
+      if(slot!==undefined){ctx.globalAlpha=1;ctx.shadowBlur=0;drawAnchoredDiagramText(ctx,m,q,{widthWorld:slot,fontPx:tone==='probe'?12:11},color);continue;}
+      const a=m.toScreen(q.x,q.y),font=tone==='ink'?'bold 13px system-ui':'11px system-ui';
+      ctx.font=font;const w=ctx.measureText(q.text).width;
+      labels.push({id:'w01-'+i,x:a.x+(q.align==='end'?-w/2:q.align==='start'?w/2:0),y:a.y,text:q.text,color,font});
     }else if(q.kind==='line'||q.kind==='arrow'){
       const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
       if(q.kind==='arrow'&&tone!=='axis'){drawGlowVectorArrow(ctx,a.x,a.y,b.x,b.y,color,2.2,9);}

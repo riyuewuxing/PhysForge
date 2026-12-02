@@ -76,7 +76,7 @@ export function projectileDiagram(s:ProjectileCouplingState,p:ProjectileCoupling
   if(p.mode==='incline-flat'){
     const endX=Math.max(2*p.v0*p.v0*Math.tan(th)/g,s.x);
     line(O,{x:endX,y:-endX*Math.tan(th)},'surface','surface');
-    text({x:.72*endX,y:-.72*endX*Math.tan(th)-.045*span},'斜面 θ='+p.inclineDeg+'°','surface','surface');
+    text({x:.72*endX,y:-.72*endX*Math.tan(th)-.10*span},'斜面 θ='+p.inclineDeg+'°','surface','surface');
   }else if(p.mode==='semicircle-trough'){
     push({kind:'arc',cx:R,cy:0,r:R,startAngle:Math.PI,endAngle:2*Math.PI},'surface','surface');
     dot({x:R,y:0},r*.5,'ink','surface');

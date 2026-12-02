@@ -1,0 +1,99 @@
+name: V4 dual-track integration
+on:
+  pull_request:
+    branches: [local/v4-delivery]
+    paths:
+      - 'simulations/comp-rigid-rolling-slip/**'
+      - 'simulations/em-capacitor-millikan/**'
+      - 'simulations/**/parallel-luna-*.test.ts'
+      - 'content/benchmarks/l3-physics-intent-v1.json'
+      - 'scripts/parallel-luna/validate-l3-benchmarks.mjs'
+      - 'scripts/parallel-luna/verify-l3-reference-values.mjs'
+      - 'tests/parallel-luna/fixtures/**'
+      - 'scripts/visual-audit.mjs'
+      - 'simulations/optics-wave-interference/plugin.ts'
+      - 'apps/web/src/stage/ThreeStage.tsx'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'apps/web/src/store/useClassroomStore.ts'
+      - 'apps/web/src/App.tsx'
+      - 'apps/singlefile-exporter/src/SingleFileApp.tsx'
+      - '.github/workflows/v4-dual-track-integration.yml'
+permissions:
+  contents: read
+jobs:
+  independent-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsc -p simulations/tsconfig.json --noEmit --jsx react-jsx
+      - run: pnpm exec vitest run simulations/mech-shm-resonance simulations/circuit-dc-capacitor-mna simulations/optics-wave-interference simulations/wave-2d-ripple-fdtd simulations/exp-mechanics-error-lab simulations/exp-electrical-error-lab simulations/em-capacitor-millikan simulations/comp-rigid-rolling-slip
+      - name: Frozen Luna independent oracle preflight only
+        run: |
+          test "$(git rev-parse HEAD:content/benchmarks/l3-physics-intent-v1.json)" = 5c6f5e89c1b5ce4aa49766e04cbb51fbff804d02
+          sha256sum content/benchmarks/l3-physics-intent-v1.json
+          node scripts/parallel-luna/validate-l3-benchmarks.mjs
+          node scripts/parallel-luna/verify-l3-reference-values.mjs
+  f10-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - run: PHYSFORGE_VISUAL_FOCUS=F10 PHYSFORGE_VISUAL_PHASE=all node scripts/visual-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-f10-focus
+          path: artifacts/ui-audit/
+          if-no-files-found: error
+          retention-days: 14
+  visual-closure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - run: PHYSFORGE_VISUAL_FOCUS=V4VISUAL PHYSFORGE_VISUAL_PHASE=all node scripts/visual-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-visual-closure
+          path: artifacts/ui-audit/
+          if-no-files-found: error
+          retention-days: 14

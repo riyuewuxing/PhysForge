@@ -38,7 +38,7 @@ const paramSchema: readonly ParamFieldSpec<ElectricalErrorParams>[] = [
       { value: 'ammeter-in-series', label: '电流表串接电源（E_测=E, r_测=r+R_A）' }
     ]
   },
-  { key: 'emfVolts', kind: 'number', label: '电源真电动势 E', unit: 'V', defaultValue: 3.0, min: 1.5, max: 9.0, step: 0.5 },
+  { key: 'emfVolts', kind: 'number', label: '电源真电动势 E', unit: 'V', defaultValue: 3.0, min: 1.5, max: 12.0, step: 0.5 },
   { key: 'rInternalOhm', kind: 'number', label: '电源真内阻 r', unit: 'Ω', defaultValue: 1.5, min: 0.2, max: 4.0, step: 0.2 },
   { key: 'rAmmeterOhm', kind: 'number', label: '电流表内阻 R_A', unit: 'Ω', defaultValue: 0.4, min: 0.05, max: 2.0, step: 0.1 },
   { key: 'rVoltmeterOhm', kind: 'number', label: '电压表内阻 R_V', unit: 'Ω', defaultValue: 150, min: 20, max: 3000, step: 50 },
@@ -109,7 +109,7 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
       'bulb-iv-curve':['mode','bulbWiring','emfVolts','rheostatMaxOhm','rheostatTapFrac'],
       'caliper-micrometer':['mode','vernierDivisions','targetVernierMm','targetMicrometerMm']
     };
-    return keys[params.mode].map(key=>paramSchema.find(f=>f.key===key)!);
+    return keys[params.mode].map(key=>paramSchema.find(f=>f.key===key)!).map(f=>f.kind==='number'&&f.key==='emfVolts'&&params.emfVolts<=9?{...f,max:9}:f);
   },
   getTelemetryChannels: params => {
     const keys:Record<ElectricalErrorParams['mode'],readonly string[]>={

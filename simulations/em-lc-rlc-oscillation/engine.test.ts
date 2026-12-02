@@ -166,3 +166,32 @@ describe('E09 shared circuit/export and mode-specific controls',()=>{
     expect(lcScene(s,singular,layers).some(m=>m.primitive.kind==='text'&&m.primitive.text.includes('峰值标尺'))).toBe(false);
   });
 });
+
+describe('E09 label and fit regression',()=>{
+  it('reserves disjoint world rows for energy bar, summary, period, and resonance rail',()=>{
+    const layers=new Set(['circuit','energyBars','phasorPlot']);
+    for(let i=0;i<lcRlcPresets.length;i++){
+      const p=getPreset(i),s=createInitialState(p),marks=lcScene(s,p,layers);
+      const bar=marks.find(m=>m.primitive.kind==='rect'&&m.primitive.width===5.6&&m.primitive.height===.12)?.primitive;
+      const summary=marks.find(m=>m.primitive.kind==='text'&&m.primitive.text.startsWith('储能 '));
+      expect(bar?.kind).toBe('rect');expect(summary?.slot).toBe(5.6);
+      if(bar?.kind!=='rect'||summary?.primitive.kind!=='text')throw Error('missing ledger');
+      expect(bar.y-summary.primitive.y).toBeGreaterThanOrEqual(.30);
+      const period=marks.find(m=>m.primitive.kind==='text'&&m.primitive.text.startsWith('实测'));
+      if(p.mode!=='rlc-ac-resonance'){
+        expect(period?.slot).toBe(2.8);
+        if(period?.primitive.kind!=='text')throw Error('period');
+        expect(period.primitive.y-(bar.y+bar.height)).toBeGreaterThan(.25);
+      }else{
+        const handle=emLcRlcOscillationPlugin.getControlHandles!(s,p)[0]!;
+        expect(summary.primitive.y-handle.position.y).toBeGreaterThan(.4);
+      }
+      for(const [width,height] of [[1024,768],[1440,900],[768,1024]]){
+        const vp={width:width!,height:height!,dpr:1,scale:1,offsetX:0,offsetY:0};
+        const safe={left:30,right:vp.width-290,top:30,bottom:vp.height-190};
+        const fit=emLcRlcOscillationPlugin.fitLcViewport(vp,safe);
+        expect(fit).not.toBeNull();expect(emLcRlcOscillationPlugin.lcBoundsFit(fit!,safe)).toBe(true);
+      }
+    }
+  });
+});

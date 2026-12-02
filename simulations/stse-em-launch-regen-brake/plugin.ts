@@ -31,16 +31,16 @@ const paramSchema: readonly ParamFieldSpec<EmLaunchRegenParams>[] = [
       { value: 'constant-current', label: '恒流脉冲电源' }
     ]
   },
-  { key: 'massKg', kind: 'number', label: '弹体/整车质量 M', unit: 'kg', defaultValue: 2.0, min: 0.5, max: 2500, step: 5 },
+  { key: 'massKg', kind: 'number', label: '弹体/整车质量 M', unit: 'kg', defaultValue: 2.0, min: 1, max: 2500, step: 0.5 },
   { key: 'v0Mps', kind: 'number', label: '初速度 v₀', unit: 'm/s', defaultValue: 25, min: 0, max: 50, step: 1 },
   { key: 'bFieldT', kind: 'number', label: '导轨/电机等效 B', unit: 'T', defaultValue: 4.0, min: 1.0, max: 12.0, step: 0.5 },
   { key: 'trackSpanM', kind: 'number', label: '有效切割跨度 L', unit: 'm', defaultValue: 0.4, min: 0.2, max: 5.0, step: 0.1 },
-  { key: 'circuitResOhm', kind: 'number', label: '内阻 R_int', unit: 'Ω', defaultValue: 0.25, min: 0.02, max: 1.0, step: 0.02 },
-  { key: 'loadResOhm', kind: 'number', label: '储能负载 R_load', unit: 'Ω', defaultValue: 0.42, min: 0, max: 2.0, step: 0.05 },
+  { key: 'circuitResOhm', kind: 'number', label: '内阻 R_int', unit: 'Ω', defaultValue: 0.25, min: 0.02, max: 1.0, step: 0.01 },
+  { key: 'loadResOhm', kind: 'number', label: '储能负载 R_load', unit: 'Ω', defaultValue: 0.42, min: 0, max: 2.0, step: 0.01 },
   { key: 'capacitanceF', kind: 'number', label: '脉冲电容 C', unit: 'F', defaultValue: 0.2, min: 0.05, max: 2.0, step: 0.05 },
   { key: 'capVoltageV', kind: 'number', label: '电容初电压 U₀', unit: 'V', defaultValue: 800, min: 0, max: 2000, step: 50 },
   { key: 'driveCurrentA', kind: 'number', label: '恒流源电流 I', unit: 'A', defaultValue: 400, min: 50, max: 1000, step: 50 },
-  { key: 'aeroDragCoeff', kind: 'number', label: '气动阻力系数 k_d', unit: 'N·s²/m²', defaultValue: 0.02, min: 0, max: 1.0, step: 0.02 },
+  { key: 'aeroDragCoeff', kind: 'number', label: '气动阻力系数 k_d', unit: 'N·s²/m²', defaultValue: 0.02, min: 0, max: 1.0, step: 0.01 },
   { key: 'mechBrakeN', kind: 'number', label: '机械摩擦制动力', unit: 'N', defaultValue: 0, min: 0, max: 4000, step: 100 }
 ];
 
@@ -98,7 +98,10 @@ export const stseEmLaunchRegenBrakePlugin = defineSimulationPlugin<EmLaunchRegen
   },
   paramSchema,
   presets: emLaunchRegenPresets,
-  getParamFields: p=>p.mode==='regen-brake'?['mode','v0Mps','loadResOhm','mechBrakeN','aeroDragCoeff','massKg','bFieldT','trackSpanM','circuitResOhm'].flatMap(key=>paramSchema.filter(f=>f.key===key)):paramSchema,
+  getParamFields: p=>(p.mode==='regen-brake'
+    ? ['mode','v0Mps','loadResOhm','mechBrakeN','aeroDragCoeff','massKg','bFieldT','trackSpanM','circuitResOhm']
+    : ['mode','driveMode','massKg','bFieldT',...(p.driveMode==='capacitor-pulse'?['capVoltageV','capacitanceF']:['driveCurrentA']),'trackSpanM','circuitResOhm','aeroDragCoeff']
+  ).flatMap(key=>paramSchema.filter(f=>f.key===key)),
   getTelemetryChannels: p=>p.mode==='regen-brake'?[{key:'v',label:'速度 v',unit:'m/s',color:'#38bdf8'},{key:'x',label:'位移 x',unit:'m',color:'#fbbf24'},{key:'currentA',label:'等效回路电流',unit:'A',color:'#a855f7'},{key:'energyInitialKj',label:'初始动能',unit:'kJ',color:'#94a3b8'},{key:'energyKineticKj',label:'剩余动能',unit:'kJ',color:'#38bdf8'},{key:'energyRegenKj',label:'等效负载能量',unit:'kJ',color:'#4ade80'},{key:'energyJouleKj',label:'内阻热',unit:'kJ',color:'#fb923c'},{key:'energyDragMechKj',label:'机械及风阻损耗',unit:'kJ',color:'#94a3b8'},{key:'ledgerResidualJ',label:'能量残差',unit:'J',color:'#f59e0b'}]:[{key:'v',label:'速度 v',unit:'m/s',color:'#38bdf8'},{key:'x',label:'位移 x',unit:'m',color:'#fbbf24'},{key:'energyKineticKj',label:'动能 E_k',unit:'kJ',color:'#4ade80'},{key:'energyRegenKj',label:'再生回收能量',unit:'kJ',color:'#a855f7'}],
   engine: {
     createInitialState,
@@ -180,6 +183,7 @@ export const stseEmLaunchRegenBrakePlugin = defineSimulationPlugin<EmLaunchRegen
     }
 
     const legacyMode: string = params.mode;
+    const summaryInk = viewport.theme === 'projector' ? '#1e293b' : '#e2e8f0';
     // Top track & sliding armature/vehicle
     const trackLeft = m.toScreen(-2.2, 0.45);
     const trackRight = m.toScreen(2.2, 0.45);
@@ -217,8 +221,9 @@ export const stseEmLaunchRegenBrakePlugin = defineSimulationPlugin<EmLaunchRegen
     });
 
     labels.push(
-      { id: 'launch-state-summary', ...m.toScreen(0, 0.95), text: `t=${state.t.toFixed(2)}s | x=${state.x.toFixed(2)}m | v=${state.v.toFixed(2)}m/s | 账本残差=${state.ledgerResidualJ.toExponential(2)} J`, color: '#e2e8f0', font: 'bold 13px ui-sans-serif, system-ui' },
-      { id: 'launch-energy-summary', ...m.toScreen(-1.95, -0.45), text: `能量流账本占比（总投入 ${(total / 1000).toFixed(2)} kJ）`, color: '#e2e8f0', font: '12px ui-sans-serif, system-ui' }
+      { id: 'launch-state-summary', ...m.toScreen(0, 0.95), text: `t=${state.t.toFixed(2)}s | x=${state.x.toFixed(2)}m | v=${state.v.toFixed(2)}m/s | 账本残差=${state.ledgerResidualJ.toExponential(2)} J`, color: summaryInk, font: 'bold 13px ui-sans-serif, system-ui' },
+      { id: 'launch-energy-summary', ...m.toScreen(-1.95, -0.45), text: `能量流账本占比（总投入 ${(total / 1000).toFixed(2)} kJ）`, color: summaryInk, font: '12px ui-sans-serif, system-ui' },
+      ...slices.map((sl,i)=>({id:'launch-energy-'+i,...m.toScreen(i<3?-1.35+i*1.35:-.75+(i-3)*1.5,i<3?-1.04:-1.29),text:sl.name+' '+(sl.val/1000).toFixed(2)+' kJ',color:viewport.theme==='projector'?(['#075985','#92400e','#166534','#b91c1c','#475569'][i]??summaryInk):sl.col,font:'12px ui-sans-serif, system-ui'}))
     );
     resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height);
     ctx.restore();
@@ -226,6 +231,8 @@ export const stseEmLaunchRegenBrakePlugin = defineSimulationPlugin<EmLaunchRegen
   getControlHandles: (state, params) => {
     const maxVisualX = params.mode === 'railgun' ? 25 : Math.max(10, computeAnalyticPureEmStopDistance(params) * 1.15);
     if(params.mode==='regen-brake'&&state.t>0)return [];
+    // A prescribed-current handle cannot control a capacitor-driven circuit.
+    if(params.mode==='railgun'&&params.driveMode!=='constant-current')return [];
     const carX = params.mode==='regen-brake'?regenLayout(state,params).cx:-2 + Math.min(1, state.x / maxVisualX) * 4;
     return [
       params.mode === 'railgun'
@@ -256,7 +263,7 @@ export const stseEmLaunchRegenBrakePlugin = defineSimulationPlugin<EmLaunchRegen
     const forceEm = params.mode === 'railgun'
       ? params.bFieldT * params.trackSpanM * state.currentA
       : -params.bFieldT * params.trackSpanM * Math.abs(state.currentA);
-    const forceDrag = -params.aeroDragCoeff * state.v * Math.abs(state.v) - (state.v > 0 ? params.mechBrakeN : 0);
+    const forceDrag = -params.aeroDragCoeff * state.v * Math.abs(state.v) - (params.mode==='regen-brake'&&state.v>0 ? params.mechBrakeN : 0);
     return [
       { id: 'em-ampere', label: params.mode === 'railgun' ? 'F安 (发射)' : 'F安 (制动)', origin, force: { x: forceEm, y: 0 }, color: '#38bdf8', category: 'magnetic', unit: 'N' },
       ...(Math.abs(forceDrag) > 1e-3 ? [{ id: 'drag-mechanical', label: 'F阻', origin, force: { x: forceDrag, y: 0 }, color: '#f43f5e', category: 'friction' as const, unit: 'N' }] : [])

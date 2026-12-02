@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isSimulationPluginV3, resolvePluginParams, selectLiveFormulas } from '@physforge/sim-sdk';
 import { loadSimulationById } from '@physforge/simulations/catalog';
-import { clampAndQuantize, renderInteractiveLatex } from './liveFormulaEngine.js';
+import { clampAndQuantize, renderInteractiveLatex, resolveLiveFormulaBinding } from './liveFormulaEngine.js';
 import { displayLarmorCircleForTrack, emBoundedMagneticFieldPlugin } from '../../../../simulations/em-bounded-magnetic-field/plugin.js';
 import type { BoundedMagneticParams } from '../../../../simulations/em-bounded-magnetic-field/engine.js';
 
@@ -116,5 +116,32 @@ describe('crossed field display geometry uses the actual drift-relative velocity
     expect(displayLarmorCircleForTrack(rotating, { ...params, charge: 0 })).toBeNull();
     expect(displayLarmorCircleForTrack(rotating, { ...params, magneticFieldZ: 0 })).toBeNull();
     expect(rotating.state.velocity).toEqual({ x: 2, y: 1, z: 0 });
+  });
+});
+
+
+describe('expanded SI domains retain the classroom formula scrubber range',()=>{
+  it.each([
+    ['builder-circuit-mna','closed-power','topology','closed-power','internalR',1,0,5,.2],
+    ['builder-circuit-mna','closed-power','topology','closed-power','internalR',200,0,10000,1],
+    ['builder-circuit-mna','resistor-network','topology','series-parallel-dynamic','r1',9,1,20,1],
+    ['builder-circuit-mna','resistor-network','topology','series-parallel-dynamic','r1',1000,1,10000,1],
+    ['builder-circuit-mna','capacitor-charge','topology','rc-transient','capacitance',.05,.01,.5,.01],
+    ['builder-circuit-mna','capacitor-charge','topology','rc-transient','capacitance',.00005,.000001,.01,.000001],
+    ['optics-wave-interference','single-slit-minimum','mode','single-slit-grating','slitWidthMicron',4,1,12,.5],
+    ['optics-wave-interference','single-slit-minimum','mode','single-slit-grating','slitWidthMicron',25,1,50,.5],
+    ['optics-wave-interference','grating-principal-maximum','mode','single-slit-grating','gratingPitchMicron',12,4,30,1],
+    ['optics-wave-interference','grating-principal-maximum','mode','single-slit-grating','gratingPitchMicron',100,4,200,1],
+  ] as const)('%s %s %s=%s %s=%s',async(id,formula,modeKey,mode,key,value,min,max,step)=>{
+    const p=await loadSimulationById(id);
+    if(!p||!isSimulationPluginV3(p)||!p.getParamFields)throw Error('missing dynamic parameter fields');
+    const params=resolvePluginParams(p.paramSchema,{[modeKey]:mode,[key]:value});
+    const binding=selectLiveFormulas(p.liveFormulas,params).find(f=>f.id===formula)?.bindings.find(b=>b.paramKey===key);
+    if(!binding)throw Error('missing active binding');
+    const resolved=resolveLiveFormulaBinding(binding,p.getParamFields(params));
+    expect([resolved.min,resolved.max,resolved.step]).toEqual([min,max,step]);
+    expect(value>=resolved.min&&value<=resolved.max).toBe(true);
+    expect(clampAndQuantize(value,resolved.min,resolved.max,resolved.step)).toBeCloseTo(value,10);
+    if(key==='capacitance'&&value<.01)expect(resolved.precision).toBeGreaterThanOrEqual(6);
   });
 });

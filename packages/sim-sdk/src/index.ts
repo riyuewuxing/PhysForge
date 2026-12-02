@@ -132,6 +132,8 @@ export interface Viewport {
   presentationReadoutArea?: { left: number; right: number; top: number };
   /** Canvas-local CSS pixel rectangles occupied by visible host controls. Presentation only. */
   backgroundSymbolOcclusions?: readonly { left: number; right: number; top: number; bottom: number }[];
+  /** Canvas-local CSS pixel boxes of host annotations, for opt-in label placement only. */
+  hostLabelObstacles?: readonly { x: number; y: number; width: number; height: number }[];
   width: number;
   height: number;
   dpr: number;

@@ -335,6 +335,8 @@ input[type="range"].pf-slider::-moz-range-thumb {
 
 /* V3 spatial presentation; studio selectors remain unchanged. */
 .pf-story-caption { position:absolute; z-index:25; bottom:5.4rem; left:50%; transform:translateX(-50%); max-width:min(80vw,1000px); width:max-content; text-align:center; color:#f8fafc; border:1px solid rgba(255,255,255,.15); border-radius:1rem; background:rgba(2,6,23,.78); padding:.65rem 1.15rem; backdrop-filter:blur(14px); }
+.pf-story-caption--docked { position:relative; bottom:auto; left:auto; transform:none; flex-shrink:0; align-self:center; margin:.25rem .5rem 0; width:fit-content; max-width:calc(100% - 1rem); max-height:24dvh; overflow:auto; padding:.4rem .85rem; }
+.pf-story-caption--docked .pf-story-navigation { flex-wrap:wrap; }
 .pf-story-caption-text { font-size:clamp(1.1rem,2.4vw,2rem); font-weight:650; line-height:1.35; overflow-wrap:anywhere; }
 .pf-story-navigation { display:flex; align-items:center; justify-content:center; gap:.45rem; margin-top:.3rem; font-size:.75rem; }
 .pf-story-navigation button { cursor:pointer; min-width:1.5rem; min-height:1.5rem; border-radius:50%; }
@@ -409,6 +411,70 @@ input[type="range"].pf-slider::-moz-range-thumb {
 @media (max-height: 720px) { .pf-hero-scope-chart { height: 110px; } }
 [data-theme="projector"] .pf-hero-scope .text-sky-200 { color: #075985; }
 
+/* Compact reference-workbench inspector on short mouse-driven displays.
+   Do not reduce touch targets on touch/hybrid devices or in big-screen mode.
+   The same controls, physical readouts and formula font sizes are retained. */
+@media (min-width: 900px) and (max-height: 720px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-scroll {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-scroll > * {
+    flex-shrink: 0;
+    margin-block: 0;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    min-height: 30px;
+    height: 30px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="em-induction-double-rod"],[data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="btn-close-parameter-panel"] {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* KaTeX tall glyphs/struts can extend below the line box by several pixels.
+   Allocate real bottom space before the overflow boundary, not hidden ink.
+   Do not change math font sizes or the live-variable hit-testing subtree. */
+.pf-katex-row {
+  padding-block: 2px 6px;
+}
+
+/* Preserve native scrollbar affordances for touch and forced-colors.
+   Dense inspectors and classroom readouts may still need genuine scrolling. */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (forced-colors: none) {
+  :root { --pf-inspector-scroll-thumb: rgba(176, 186, 199, .55); }
+  [data-theme="projector"] { --pf-inspector-scroll-thumb: rgba(71, 85, 105, .60); }
+  :is(.pf-parameter-scroll, .pf-presentation-formula, [data-testid="stage-formula-values"], .pf-katex-row) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pf-inspector-scroll-thumb) transparent;
+  }
+}
+
+/* B2/B3: reclaim spacing, not content or touch target size. */
+@media (min-width: 900px) and (max-height: 720px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="right-control-panel"] .pf-parameter-scroll {
+    padding: 9px; gap: 6px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) .pf-parameter-core > * {
+    margin-block: 0;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode):is([data-model-id="builder-circuit-mna"],[data-model-id="builder-optics-ray"]) [data-testid="formula-card"] {
+    padding-top: 24px; padding-bottom: 8px;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="b2-divider-readouts"] > * {
+    margin-block: 0; line-height: 1.6;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-optics-ray"] [data-testid="b3-interface-power"] > * {
+    margin-block: 0;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-optics-ray"] [data-testid="b3-interface-power"] > * + * {
+    margin-top: 4px;
+  }
+}
+
 /* Instrument ticks use numeric labels; units stay in the channel headers.
    A single sample is not a time series: show an honest empty-state instead
    of uPlot's fallback 0–100 axes. Keep the actual canvas in the layout. */
@@ -442,11 +508,11 @@ input[type="range"].pf-slider::-moz-range-thumb {
    rendered stage. A projector 2D canvas (including the lazy-stage fallback)
    is white; the mounted Three.js canvas retains a dark scene. Keep the
    original dark-scene typography and do not recolor physical primitives. */
-[data-theme="projector"] section:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] {
+[data-theme="projector"] [data-testid="presentation-stage-area"]:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] {
   color: var(--pf-text);
   filter: none;
 }
-[data-theme="projector"] section:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] > div:nth-child(2) {
+[data-theme="projector"] [data-testid="presentation-stage-area"]:not(:has([data-testid="stage-canvas-box"] [data-testid="three-stage-container"] canvas)) > [data-testid="fullscreen-title"] > div:nth-child(2) {
   color: var(--pf-text-muted);
 }
 
@@ -466,11 +532,11 @@ input[type="range"].pf-slider::-moz-range-thumb {
 
 /* S01 only: a true paper palette in the mounted 3D scene. Other 3D
    scenes retain the established dark-stage projection treatment. */
-[data-theme="projector"] section:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] {
+[data-theme="projector"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] {
   color: var(--pf-text);
   filter: none;
 }
-[data-theme="projector"] section:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] > div:nth-child(2) {
+[data-theme="projector"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"][data-s01-palette="projector"] canvas) > [data-testid="fullscreen-title"] > div:nth-child(2) {
   color: var(--pf-text-muted);
 }
 [data-s01-palette="projector"] [data-testid="mirror-loss-cone"],
@@ -500,3 +566,244 @@ input[type="range"].pf-slider::-moz-range-thumb {
 [data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [stroke="#94a3b8"] { stroke:#475569; }
 [data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [fill="#86efac"] { fill:#166534; }
 [data-s01-palette="projector"] [data-testid="mirror-loss-cone"] svg [fill="#cbd5e1"] { fill:#475569; }
+
+/* Compact workbench: transport and action controls occupy separate rows.
+   Fullscreen presentation still owns its own layout. */
+@media (max-width: 600px) {
+  header[data-testid="topbar"]:not(.hidden) {
+    display: grid; height: 88px; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) 36px; gap: 2px 6px;
+    padding: 4px 8px 4px 56px; align-items: center;
+  }
+  [data-testid="topbar"] > div:first-child { max-width: none; min-width: 0; }
+  [data-testid="topbar-transport"] { position: static; translate: none; transform: none; grid-row: 2; grid-column: 1 / -1; justify-self: center; }
+  [data-testid="topbar-actions"] { grid-row: 1; grid-column: 2; }
+  [data-testid="tools-menu"] { top: 88px; right: 8px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 96px); }
+  [data-testid="left-catalog-sidebar"] { top: 88px; }
+}
+
+/* Keep the narrow workbench's ordinary measurement tools reachable in both
+   scope states. The multi-row B2 instrument dock has a separate layout. */
+@media (max-width: 600px) {
+  [data-testid="app-shell"]:not(:has([data-testid="b2-component-toolbar"])) [data-testid="floating-scope-dock"],
+  [data-testid="app-shell"]:not(:has([data-testid="b2-component-toolbar"])) [data-testid="btn-expand-oscilloscope"] { bottom: 76px; }
+  [data-testid="app-shell"] [data-testid="stage-tool-dock"] { max-width: calc(100% - 24px); }
+}
+
+/* The free E10 presentation bar floats 24px above the bottom, and its
+   36px buttons plus padding/border occupy 54px. Reserve a 12px gap for
+   the compact axis widget instead of shrinking the fitted 3D viewport.
+   Story and portrait-docked presentations keep the ordinary widget lane. */
+[data-e10-floating-controls="true"] [data-testid="three-axis-widget"] {
+  bottom: 90px;
+}
+
+/* E10 hero composition: reserve less header/legend height without hiding
+   physical caveats or changing the camera, conductor or field-line model.
+   Keep story-authored cameras, short screens and portrait layouts untouched. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-formula"] {
+    width: min(288px, 22vw); padding: 12px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-title"] { top: 14px; }
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-title"] > div:first-child {
+    font-size: 20px; line-height: 1.3;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
+    top: 64px; width: calc(100% - 24px); max-width: calc(100% - 24px);
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start; gap: 6px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="three-vector-legend"] {
+    padding: 5px 8px; column-gap: 8px; row-gap: 2px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] {
+    max-width: none; padding: 4px 8px; line-height: 1.35;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] > div {
+    gap: 4px; margin-bottom: 2px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] button { padding: 3px 7px; }
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) and (forced-colors: none) {
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-formula"],
+  [data-e10-solenoid-presentation="true"] [data-testid="fullscreen-formula"] .overflow-x-auto,
+  [data-e10-solenoid-presentation="true"] [data-testid="stage-formula-values"] {
+    scrollbar-width: thin; scrollbar-color: rgba(176, 186, 199, .42) transparent;
+  }
+}
+
+/* In X01 portrait presentation, allocate a real header row. A floating
+   title over the paper/graph would invalidate the compact text layout. */
+@media (orientation: portrait) {
+  [data-testid="app-shell"][data-model-id="exp-mechanics-error-lab"] [data-testid="presentation-stage-area"] > [data-testid="fullscreen-title"] {
+    position: relative; top: auto; left: auto; order: -1; flex-shrink: 0;
+    margin: 16px 24px 8px 68px;
+  }
+}
+
+/* Reference-grade flagship material pass. Only the dark four-flagship shell
+   inherits these finishes. Keep the 48px/272px geometry, touch targets,
+   formula contents, and projector theme unchanged. */
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) {
+  --pf-glass-gradient: radial-gradient(ellipse at 12% 0%, rgba(238,244,255,.10), transparent 66%), linear-gradient(157deg, rgba(66,71,80,.88) 0%, rgba(44,48,56,.90) 45%, rgba(36,40,47,.93) 100%);
+  --pf-glass-shadow: 0 10px 28px rgba(0,0,0,.46), inset 0 1px 1px rgba(255,255,255,.23), inset 0 0 0 1px rgba(204,219,235,.035), inset 0 -1px 0 rgba(255,255,255,.07);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) :is([data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-formula"]) {
+  border-color: rgba(193,203,215,.22) !important;
+  border-radius: 13px;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="formula-card"] {
+  background: radial-gradient(ellipse at 48% 0%, rgba(140,151,168,.07), transparent 75%), linear-gradient(155deg, #16191f, #22262d);
+  box-shadow: inset 0 1px 4px rgba(0,0,0,.48), 0 1px 0 rgba(238,245,255,.05);
+  border-color: rgba(193,203,215,.15);
+  border-radius: 8px;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill {
+  background: linear-gradient(155deg, rgba(90,95,104,.62), rgba(41,45,52,.87));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 7px rgba(0,0,0,.2);
+  border-radius: 8px;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill:hover,
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill[aria-expanded="true"] {
+  background: linear-gradient(155deg, rgba(116,127,140,.70), rgba(52,60,70,.95));
+  border-color: rgba(103,232,249,.43);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button[aria-pressed="false"],
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button:not([aria-pressed]) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button:not([aria-pressed]):not(:hover) {
+  background-image: linear-gradient(150deg, rgba(255,255,255,.045), transparent);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="b2-potential-scale"] {
+  border-radius: 9px;
+  border-color: rgba(193,203,215,.22);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="b2-component-toolbar"] button[aria-pressed="true"] {
+  box-shadow: 0 0 10px rgba(34,211,238,.12), inset 0 1px 0 rgba(148,231,250,.16);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
+  background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
+  box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
+  background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
+  box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
+}
+[data-theme="chalkboard"] [data-e10-solenoid-presentation="true"] .pf-3d-label {
+  background: rgba(11,15,23,.56);
+  text-shadow: 0 1px 2px #080c12, 0 0 10px #080c12, 0 0 16px rgba(0,0,0,.82);
+}
+[data-theme="chalkboard"] [data-e10-solenoid-presentation="true"] :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+  background: linear-gradient(155deg, rgba(32,42,53,.82), rgba(10,16,25,.78));
+  border-color: rgba(160,188,209,.20);
+}
+
+/* B2's two-row instrument dock is wider than the ordinary tool dock.
+   Keep the scope in a distinct lane, without shrinking tool hit targets. */
+@media (min-width: 600px) and (max-width: 959px) {
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: 12px; right: auto; bottom: 114px; --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 24px));
+  }
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]):has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 312px));
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    left: auto; right: 12px; --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+    width: min(410px, calc(100% - 394px));
+  }
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]):has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    right: 296px;
+    width: min(410px, calc(100% - 678px));
+  }
+}
+
+/* E04's measured stage lane on tablets: the scope belongs above the tools,
+   not across the floating inspector. Preserve the original desktop layout. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  [data-testid="app-shell"][data-model-id="em-induction-double-rod"] :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: 12px; right: auto; bottom: 76px;
+    --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-induction-double-rod"] [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 24px));
+  }
+  [data-testid="app-shell"][data-model-id="em-induction-double-rod"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 312px));
+  }
+}
+
+/* E10 workbench: the physical-axis indicator must remain visible beside
+   the inspector. Scope and tool controls have distinct, reachable lanes. */
+@media (min-width: 600px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="three-axis-widget"] {
+  right: 296px;
+  }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: 12px; right: auto; bottom: 90px;
+    --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 24px));
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 312px));
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: auto; right: 380px;
+    --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 592px));
+  }
+}
+/* Short classroom controls wrap into two rows; 90px is insufficient. */
+@media (max-width: 999px) and (orientation: landscape) {
+  [data-e10-floating-controls="true"] [data-testid="three-axis-widget"] {
+    bottom: 108px;
+  }
+}
+
+/* Use the same compact two-column legend as the large classroom view when
+   a short workbench has a sufficiently wide visible lane. No caveat is hidden. */
+@media (min-width: 960px) and (max-height: 760px) and (orientation: landscape) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start; width: min(720px, calc(100% - 24px)); max-width: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="e10-legend-stack"] {
+    width: min(720px, calc(100% - 312px));
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] {
+    max-width: none; line-height: 1.35;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] > div {
+    gap: 4px; margin-bottom: 2px;
+  }
+}
+@media (min-width: 900px) and (max-width: 999px) and (orientation: landscape) {
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start; width: calc(100% - 24px); max-width: none; gap: 6px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] {
+    max-width: none; padding: 4px 8px; line-height: 1.35;
+  }
+}
+
+/* The tablet's collapsed scope fits between the tool dock and axis widget. */
+@media (min-width: 756px) and (max-width: 959px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="btn-expand-oscilloscope"] {
+    left: auto; right: 380px; bottom: 12px;
+  }
+}

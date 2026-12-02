@@ -314,6 +314,31 @@ async function main() {
     }
 
     await page.getByTestId('btn-close-export-studio').click();
+
+    // Regression: the tools popup must not obscure the annotation toolbar.
+    await page.getByTestId('btn-tools-menu').click();
+    await page.getByTestId('btn-annotation').click();
+    const annotation = page.getByTestId('excalidraw-overlay');
+    await annotation.waitFor({ state: 'visible', timeout: 30000 });
+    await page.getByTestId('tools-menu').waitFor({ state: 'detached' });
+    if (await page.getByTestId('btn-tools-menu').getAttribute('aria-expanded') !== 'false') {
+      throw new Error('Annotation opened without closing the tools popup');
+    }
+    const annotationExport = annotation.getByTestId('export-annotated-png');
+    const [annotationDownload] = await Promise.all([
+      page.waitForEvent('download', { timeout: 30000 }),
+      annotationExport.click({ timeout: 30000 })
+    ]);
+    const annotationPng = fs.readFileSync(await annotationDownload.path());
+    if (!annotationDownload.suggestedFilename().endsWith('-annotated.png') ||
+        annotationPng.length <= 500 ||
+        !annotationPng.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
+      throw new Error('Annotation export did not produce an actual PNG');
+    }
+    await annotation.getByRole('button', { name: '退出板书', exact: true }).click();
+    await annotation.waitFor({ state: 'detached' });
+    if (await page.getByTestId('tools-menu').count()) throw new Error('Annotation exit restored the obscuring tools popup');
+    console.log('ANNOTATION_MENU_EXPORT: PASS', { pngBytes: annotationPng.length });
     await page.getByTestId('rail-btn-catalog').click();
     await page.getByTestId('model-card-stse-tokamak-magnetic-mirror').click();
     await page.waitForSelector('[data-testid="three-stage-container"]', { timeout: 15000 });

@@ -171,7 +171,7 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
       {id:'rolling-inertia',label:'转动惯量',latex:'I=cmR^2',substitutedLatex:'I='+q.I.toFixed(4)+'\\ \\mathrm{kg\\,m^2}'},
       {id:'rolling-incline',label:'静摩擦充足的纯滚加速度',latex:'a=\\frac{g\\sin\\theta}{1+c}',substitutedLatex:'a='+q.acceleration.toFixed(3)+'\\ \\mathrm{m/s^2}'},
       {id:'rolling-static',label:'静摩擦条件（不是动摩擦因数）',latex:'\\mu_s\\ge\\frac{c\\tan\\theta}{1+c}',substitutedLatex:'\\mu_s\\ge '+q.requiredStaticMu.toFixed(4)},
-      {id:'rolling-energy',label:'平动、转动及重力势能',latex:'\\frac12mv^2+\\frac12I\\omega^2-mgs\\sin\\theta=0'}
+      {id:'rolling-energy',label:'平动、转动及重力势能',latex:'\\begin{aligned}&\\frac12mv^2+\\frac12I\\omega^2\\\\&{}-mgs\\sin\\theta=0\\end{aligned}'}
     ];
     return [
       {id:'rolling-slip',label:'有向接触点速度',latex:'u=v-\\omega R',substitutedLatex:'u='+q.u.toFixed(4)+'\\ \\mathrm{m/s}'},

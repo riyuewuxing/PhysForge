@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "suiteId": "synthetic-cli-smoke",
+  "source": "synthetic",
+  "cases": [
+    {
+      "id": "partial",
+      "reference": "Synthetic line-format parser exercise, not Luna L3",
+      "mode": "offline-structured",
+      "input": "kind=horizontal-conveyor\ntime=250 ms",
+      "expected": {
+        "status": "candidate",
+        "kind": "horizontal-conveyor",
+        "quantities": {
+          "time": {
+            "value": 250,
+            "unit": "ms"
+          }
+        },
+        "unresolvedCount": 4
+      }
+    },
+    {
+      "id": "refusal",
+      "reference": "Synthetic unsupported parser exercise",
+      "mode": "offline-structured",
+      "input": "unsupported task",
+      "expected": {
+        "status": "unsupported"
+      }
+    },
+    {
+      "id": "analytic",
+      "reference": "Synthetic independent arithmetic: a=0.25*9.8; v=a*0.25; x=a*0.25^2/2",
+      "mode": "confirmed-intent",
+      "input": {
+        "schemaVersion": "1.0",
+        "kind": "horizontal-conveyor",
+        "confirmed": true,
+        "quantities": {
+          "massBlock": {
+            "value": 2,
+            "unit": "kg"
+          },
+          "muBlockCarrier": {
+            "value": 0.25,
+            "unit": "1"
+          },
+          "beltVelocity": {
+            "value": 4,
+            "unit": "m/s"
+          },
+          "blockInitialV": {
+            "value": 0,
+            "unit": "m/s"
+          },
+          "time": {
+            "value": 250,
+            "unit": "ms"
+          }
+        }
+      },
+      "expected": {
+        "status": "verified",
+        "physics": {
+          "modelId": "mech-block-conveyor",
+          "target": {
+            "kind": "time",
+            "seconds": 0.25,
+            "absTolerance": 1e-10
+          },
+          "references": [
+            {
+              "observable": "vBlock",
+              "unit": "m/s",
+              "value": 0.6125,
+              "absTolerance": 1e-8
+            },
+            {
+              "observable": "xBlock",
+              "unit": "m",
+              "value": 0.0765625,
+              "absTolerance": 1e-8
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

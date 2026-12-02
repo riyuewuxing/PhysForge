@@ -1,0 +1,65 @@
+name: V4 experiment impact tests
+on:
+  pull_request:
+    branches: [local/v4-delivery]
+    paths:
+      - 'packages/analysis-lab/**'
+      - 'packages/workspace-vault/**'
+      - 'apps/web/src/lessons/workspaceVault.ts'
+      - 'apps/web/src/components/CommandPalette.tsx'
+      - 'apps/web/src/App.tsx'
+      - 'apps/web/src/components/AnalysisLabDrawer.tsx'
+      - 'apps/web/src/components/FitResidualPanel.tsx'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'apps/web/src/workers/sweep*'
+      - 'scripts/v4-experiment-browser.mjs'
+      - '.github/workflows/v4-experiment-impact.yml'
+permissions:
+  contents: read
+jobs:
+  experiment-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/analysis-lab typecheck
+      - run: pnpm --filter @physforge/workspace-vault typecheck
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run packages/analysis-lab/src/analysis-lab.test.ts packages/analysis-lab/src/experimentReport.test.ts apps/web/src/workers/sweepTask.test.ts packages/workspace-vault/src/experimentDocument.test.ts
+  experiment-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - run: node scripts/v4-experiment-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-experiment-browser
+          path: artifacts/experiment-impact/
+          if-no-files-found: warn
+          retention-days: 14

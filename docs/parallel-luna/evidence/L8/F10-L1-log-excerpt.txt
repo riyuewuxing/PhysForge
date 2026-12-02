@@ -1,0 +1,6 @@
+Historical L1 online-full audit diagnostic (candidate 60c2980db2a98119cb060679e01f605cdb7f604b)
+Source: artifacts/local-delivery/L1/60c2980/logs/l1-online-full.log
+Source SHA256: e080ede1ca144c5a546dcc76007494586fbbdcaed29fdb036c73f6b1e3aa93ff
+Source line 48: Error: F10 symbolic formula clipping [{"id":"rolling-energy","w":186,"sw":195}]
+Audit exit code: 1 (see source line 53).
+This is a historical failure record, not a new run or a claim about a later candidate.

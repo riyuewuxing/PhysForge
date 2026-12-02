@@ -38,8 +38,8 @@ const paramSchema: readonly ParamFieldSpec<WaveOpticsParams>[] = [
     ]
   },
   { key: 'lensRadiusR', kind: 'number', label: '牛顿环透镜曲率半径 R', unit: 'm', min: 0.5, max: 5, step: 0.25, defaultValue: 2.0 },
-  { key: 'slitWidthMicron', kind: 'number', label: '单缝宽度 a', unit: 'μm', min: 1, max: 12, step: 0.5, defaultValue: 4 },
-  { key: 'gratingPitchMicron', kind: 'number', label: '光栅常数 d', unit: 'μm', min: 4, max: 30, step: 1, defaultValue: 12 },
+  { key: 'slitWidthMicron', kind: 'number', label: '单缝宽度 a', unit: 'μm', min: 1, max: 50, step: 0.5, defaultValue: 4 },
+  { key: 'gratingPitchMicron', kind: 'number', label: '光栅常数 d', unit: 'μm', min: 4, max: 200, step: 1, defaultValue: 12 },
   { key: 'slitCountN', kind: 'number', label: '相干狭缝数 N', unit: '条', min: 1, max: 12, step: 1, defaultValue: 6 },
   { key: 'halfWaveLoss', kind: 'boolean', label: '两反射束相对相移 π', defaultValue: true }
 ];
@@ -141,7 +141,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "单缝宽度 a",
         "unit": "μm",
         "min": 1,
-        "max": 12,
+        "max": 50,
         "step": 0.5,
         "precision": 2
       },
@@ -173,7 +173,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "光栅常数 d",
         "unit": "μm",
         "min": 4,
-        "max": 30,
+        "max": 200,
         "step": 1,
         "precision": 0
       },
@@ -220,7 +220,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
   paramSchema,
   presets: waveOpticsPresets,
   defaultView:{scale:0.85},
-  getParamFields:(p)=>paramSchema.filter(f=>['mode','wavelengthNm',...(p.mode==='thin-film-wedge'?['refractiveIndexN2','wedgeAngleDeg','defectMode','halfWaveLoss']:p.mode==='newtons-rings'?['refractiveIndexN2','lensRadiusR','halfWaveLoss']:['slitWidthMicron','slitCountN',...(p.slitCountN>1?['gratingPitchMicron']:[])])].includes(f.key)),
+  getParamFields:(p)=>paramSchema.filter(f=>['mode','wavelengthNm',...(p.mode==='thin-film-wedge'?['refractiveIndexN2','wedgeAngleDeg','defectMode','halfWaveLoss']:p.mode==='newtons-rings'?['refractiveIndexN2','lensRadiusR','halfWaveLoss']:['slitWidthMicron','slitCountN',...(p.slitCountN>1?['gratingPitchMicron']:[])])].includes(f.key)).map(f=>f.kind==='number'&&f.key==='slitWidthMicron'&&p.slitWidthMicron<=12?{...f,max:12}:f.kind==='number'&&f.key==='gratingPitchMicron'&&p.gratingPitchMicron<=30?{...f,max:30}:f),
   engine: {
     createInitialState,
     step: stepWaveOptics,
@@ -338,10 +338,10 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const display=averaged?bins.map(v=>({u:v.u,intensity:ringFiltered?filterNewtonDisplayMean(p,v.mean,profile.min+span*v.u,0,dx,0):v.mean})):profile.points;
       for(let i=0;i<display.length;i++){const v=display[i]!;const q=m.toScreen(-2+4*v.u,baseline+height*v.intensity);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}
       ctx.strokeStyle=accent;ctx.lineWidth=1.6;ctx.stroke();
-      label('profile-meaning',-1.25,.04,ringFiltered?'I/I₀ · 显示滤波 / 浅色物理极值':averaged?'I/I₀ · 像素均值 / 浅色极值':'I/I₀ · 中心截面');
+      label('profile-meaning',-1.22,.22,ringFiltered?'I/I₀ · 显示滤波 / 浅色物理极值':averaged?'I/I₀ · 像素均值 / 浅色极值':'I/I₀ · 中心截面');
       ctx.setLineDash([3,3]);for(const mark of profile.marks)line(-2+4*mark.u,baseline,-2+4*mark.u,baseline+height,projector?'#b45309':'#fbbf24');ctx.setLineDash([]);
       for(let i=0;i<profile.ticks.length;i++){const tick=profile.ticks[i]!;const x=-2+4*tick.u;line(x,baseline,x,baseline-.035,ink);label('tick-'+i,x,baseline-.11,tick.label);}
-      label('axis',0,-1.06,profile.axis);label('readout',0,.16,opticsReadout(state,p),accent);
+      label('axis',0,-1.06,profile.axis);label('readout',.85,.22,opticsReadout(state,p),accent);
     }
     line(-1.6,-1.28,1.6,-1.28,projector?'#92400e':'#fbbf24',2);
     label('wavelength-control-rail',0,-1.47,'波长 λ='+p.wavelengthNm+' nm',projector?'#92400e':'#fbbf24');
@@ -350,8 +350,8 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
   formatFormulas: (state,p)=>{
     const m=state.metrics,phase=p.halfWaveLoss?'\\pi':'0';
     if(p.mode==='thin-film-wedge')return [{id:'wave-optics-eq',label:'近法线、等幅双束反射 · 远离缺陷的条纹间距',latex:'I/I_0=\\cos^2(2\\pi nh/\\lambda+\\delta/2)',substitutedLatex:m.wedgeSpacingMm===undefined?'\\alpha=0,\\quad \\Delta x\\text{ undefined}':'\\Delta x='+m.wedgeSpacingMm.toFixed(4)+'\\,\\mathrm{mm},\\quad \\delta='+phase}];
-    if(p.mode==='newtons-rings')return [{id:'wave-optics-eq',label:'球面精确弓高 · 近法线双束反射',latex:'r_1=\\sqrt{2Rh_1-h_1^2},\\quad h_1=\\frac{\\lambda}{'+(p.halfWaveLoss?'2':'4')+'n}',substitutedLatex:m.newtonR1Mm===undefined?'r_1\\text{ undefined}':'r_1='+m.newtonR1Mm.toFixed(5)+'\\,\\mathrm{mm},\\quad \\delta='+phase}];
-    return [{id:'wave-optics-eq',label:!m.gratingValid?'几何无效：d<a，不求光强':p.slitCountN===1?'单缝 · 无光栅级次':'夫琅禾费远场 · 缺级为两整数条件重合',latex:p.slitCountN===1?'I/I_0=(\\sin\\beta/\\beta)^2':'I/I_0=(\\sin\\beta/\\beta)^2(\\sin N\\gamma/(N\\sin\\gamma))^2',substitutedLatex:!m.gratingValid?'d<a':p.slitCountN===1?'N=1':('d/a='+m.missingOrder!.toFixed(3)+',\\quad k_{\\max}='+m.gratingMaxOrder)}];
+    if(p.mode==='newtons-rings')return [{id:'wave-optics-eq',label:'球面精确弓高 · 近法线双束反射',latex:'\\begin{gathered}r_1=\\sqrt{2Rh_1-h_1^2}\\\\h_1=\\frac{\\lambda}{'+(p.halfWaveLoss?'2':'4')+'n}\\end{gathered}',substitutedLatex:m.newtonR1Mm===undefined?'r_1\\text{ undefined}':'r_1='+m.newtonR1Mm.toFixed(5)+'\\,\\mathrm{mm},\\quad \\delta='+phase}];
+    return [{id:'wave-optics-eq',label:!m.gratingValid?'几何无效：d<a，不求光强':p.slitCountN===1?'单缝 · 无光栅级次':'夫琅禾费远场 · 缺级为两整数条件重合',latex:p.slitCountN===1?'I/I_0=(\\sin\\beta/\\beta)^2':'\\begin{aligned}I/I_0&=(\\sin\\beta/\\beta)^2\\\\&\\quad\\times(\\sin N\\gamma/(N\\sin\\gamma))^2\\end{aligned}',substitutedLatex:!m.gratingValid?'d<a':p.slitCountN===1?'N=1':('d/a='+m.missingOrder!.toFixed(3)+',\\quad k_{\\max}='+m.gratingMaxOrder)}];
   }
 }), { liveFormulas });
 export default opticsWaveInterferencePlugin;

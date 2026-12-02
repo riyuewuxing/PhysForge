@@ -47,6 +47,20 @@ describe('em-3d-magnetic-fields 2D fallback', () => {
   });
 });
 
+describe('E10 degeneracy formula presentation',()=>{
+  for(const id of ['uniform-zero-field','uniform-parallel-only']){
+    it('keeps the full no-gyration explanation in two rows: '+id,()=>{
+      const preset=em3dMagneticFieldsPlugin.presets.find(p=>p.id===id);
+      expect(preset).toBeDefined();
+      const params=resolvePluginParams<Magnetic3dParams>(em3dMagneticFieldsPlugin.paramSchema,preset!.params);
+      const state=createInitialState(params);
+      const formula=em3dMagneticFieldsPlugin.formatFormulas?.(state,params).find(f=>f.id==='uniform-helix-state');
+      expect(formula?.substitutedLatex).toBe('\\begin{gathered}\\text{零磁力：直线运动或静止，}\\\\\\text{无实际回旋}\\end{gathered}');
+      expect(formula?.substitutedLatex).not.toMatch(/R&=|T&=/);
+    });
+  }
+});
+
 describe('E10 independent standalone framing',()=>{
   for(const geometryType of ['single-loop','helmholtz-coil','finite-solenoid','straight-wire','parallel-wires','uniform-helix'] as const){
     it('fits actual '+geometryType+' initial geometry on both canvas sizes',()=>{

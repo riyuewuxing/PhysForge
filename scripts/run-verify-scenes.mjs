@@ -1,4 +1,6 @@
 import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -9,17 +11,29 @@ const vitePath = require.resolve('vite');
 const { createServer } = await import(pathToFileURL(vitePath).href);
 
 async function main() {
-  const server = await createServer({
-    root: repoRoot,
-    server: { middlewareMode: true, hmr: false },
-    appType: 'custom',
-    logLevel: 'silent'
-  });
-
+  // This is an SSR-only verifier, not an application dev server. Do not
+  // load a frontend config, start watchers or share an optimizer cache with
+  // another browser/build task. The original verification assertions are unchanged.
+  const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'physforge-verify-scenes-'));
+  let server;
   try {
+    server = await createServer({
+      root: repoRoot,
+      configFile: false,
+      cacheDir,
+      server: { middlewareMode: true, hmr: false, watch: null },
+      optimizeDeps: { noDiscovery: true, include: [] },
+      ssr: { optimizeDeps: { noDiscovery: true, include: [] } },
+      appType: 'custom',
+      logLevel: 'warn'
+    });
     await server.ssrLoadModule('/scripts/verify-scenes.ts');
   } finally {
-    await server.close();
+    try {
+      await server?.close();
+    } finally {
+      fs.rmSync(cacheDir, { recursive: true, force: true });
+    }
   }
 }
 

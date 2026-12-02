@@ -2,7 +2,7 @@ import { degToRad } from '@physforge/physics-core';
 import { createWorldMapper,defineSimulationPlugin,resolveAndDrawLabels,type ParamFieldSpec } from '@physforge/sim-sdk';
 import { springSepPresets } from './presets.js';
 import { checkInvariants,computeObservables,createInitialState,stepSpringSeparation,type SpringSepParams,type SpringSepState } from './engine.js';
-import { springDiagram,springForceVectors,springCoordinates,springInitialView,fitSpringViewport,springBoundsFit,BLOCK_HEIGHT,type SpringRole } from './diagram.js';
+import { springDiagram,springForceVectors,springCoordinates,springInitialView,fitSpringViewport,springBoundsFit,BLOCK_HEIGHT,BLOCK_WIDTH,type SpringRole } from './diagram.js';
 const paramSchema: readonly ParamFieldSpec<SpringSepParams>[] = [
   { key: 'mass1', kind: 'number', label: '连簧物块 m₁', unit: 'kg', min: 0.5, max: 5, step: 0.5, defaultValue: 1 },
   { key: 'mass2', kind: 'number', label: '接触物块 m₂', unit: 'kg', min: 0.5, max: 5, step: 0.5, defaultValue: 2 },
@@ -32,7 +32,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   getControlHandles:(s,p)=>{
     if(s.t>0)return [];
     const {point,t}=springCoordinates(p);
-    return [{id:'initial-compression',label:'x₀='+p.initialComp.toFixed(1)+'m',position:point(s.s1,BLOCK_HEIGHT/2),handleKind:'point',color:'#38bdf8',onDrag:wp=>({initialComp:Number(Math.max(0,Math.min(1.8,-(wp.x*t.x+wp.y*t.y))).toFixed(1))})}];
+    return [{id:'initial-compression',label:'x₀='+p.initialComp.toFixed(1)+'m',position:point(s.s1,BLOCK_HEIGHT+.16),handleKind:'point',color:'#38bdf8',onDrag:wp=>({initialComp:Number(Math.max(0,Math.min(1.8,-(wp.x*t.x+wp.y*t.y))).toFixed(1))})}];
   },
   getForceVectors:springForceVectors,
   referenceFrames: [
@@ -72,7 +72,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     return [
       {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:'F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N,\\quad a_1='+o.a1!.toFixed(3)+',\\quad a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}'},
       {id:'critical',label:'真正越界时的临界位置（不是必然分离）',latex:'s_c=-\\frac{m_1F}{m_2k}',substitutedLatex:'s_c='+(-p.mass1*f/(p.mass2*p.springK)).toFixed(3)+'\\,\\mathrm m'},
-      {id:'energy',label:'实际机械能与外力功',latex:'E=K+U_s+U_g,\\quad E-E_0=W',substitutedLatex:'E-E_0='+(o.energy!-s.initialEnergy).toFixed(3)+',\\quad W='+s.externalWork.toFixed(3)+'\\,\\mathrm J'}
+      {id:'energy',label:'实际机械能与外力功',latex:'\\begin{gathered}E=K+U_s+U_g\\\\E-E_0=W\\end{gathered}',substitutedLatex:'E-E_0='+(o.energy!-s.initialEnergy).toFixed(3)+',\\quad W='+s.externalWork.toFixed(3)+'\\,\\mathrm J'}
     ];
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
@@ -102,7 +102,13 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
       }else if(q.kind==='arc'){
         const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,m.len(q.r),-q.startAngle,-q.endAngle,true);ctx.stroke();
       }else if(q.kind==='text'){
-        const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});
+        const c=m.toScreen(q.x,q.y);
+        // A block identifier belongs to its own block, not an arbitrary free label slot.
+        if(q.text==='m₁'||q.text==='m₂'){
+          const fontSize=Math.min(13,Math.max(8,m.len(BLOCK_HEIGHT)*.68));
+          ctx.font=fontSize+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+          ctx.fillText(q.text,c.x,c.y,Math.max(1,m.len(BLOCK_WIDTH)*.8));
+        }else labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});
       }
       ctx.restore();
     }

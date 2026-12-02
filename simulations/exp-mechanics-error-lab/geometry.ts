@@ -52,7 +52,7 @@ export function afGeometry(state: MechanicsErrorState, params: MechanicsErrorPar
 
 export type GraphRole='axis'|'tick'|'measured'|'theory'|'fit'|'overlay'|'legend';
 export type GraphItem={role:GraphRole;primitive:DiagramPrimitive};
-export function graphItems(state:MechanicsErrorState,params:MechanicsErrorParams):GraphItem[]{
+export function graphItems(state:MechanicsErrorState,params:MechanicsErrorParams,includeLegend=true):GraphItem[]{
   const g=afGeometry(state,params), B=g.bounds, items:GraphItem[]=[];
   const push=(role:GraphRole,primitive:DiagramPrimitive)=>items.push({role,primitive});
   const line=(role:GraphRole,x1:number,y1:number,x2:number,y2:number,dashed=false)=>push(role,{kind:'line',x1,y1,x2,y2,dashed});
@@ -73,6 +73,8 @@ export function graphItems(state:MechanicsErrorState,params:MechanicsErrorParams
   for(const p of g.data.measured){const q=g.map(p.f,p.a);push('measured',{kind:'circle',cx:q.x,cy:q.y,r:.025,fill:true});}
   for(const p of g.data.overlay){const q=g.map(p.f,p.a);push('overlay',{kind:'rect',x:q.x-.025,y:q.y-.025,width:.05,height:.05});}
   // The exported black-and-white graph must identify line styles without color.
+  // Compact Canvas supplies the same legend in a separate pixel-aligned row.
+  if(!includeLegend)return items;
   line('theory',-1.69,-1.36,-1.41,-1.36);
   text('theory',-1.34,-1.36,'精确理论曲线','start');
   line('fit',-.36,-1.36,-.08,-1.36,true);

@@ -73,8 +73,8 @@ export function chaseFitViewport(s:KinematicsChaseState,p:KinematicsChaseParams,
     offsetX:(left+right)/2-.45*v.width-(b.minX+b.maxX)*ppm/2,
     offsetY:(top+bottom)/2-.5*v.height+(b.minY+b.maxY)*ppm/2};
 }
-function tickStep(span:number):number{
-  const raw=span/8,pow=10**Math.floor(Math.log10(raw)),r=raw/pow;
+function tickStep(span:number,minimumStep=0):number{
+  const raw=Math.max(span/8,minimumStep),pow=10**Math.floor(Math.log10(raw)),r=raw/pow;
   return (r<=1?1:r<=2?2:r<=5?5:10)*pow;
 }
 export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<KinematicsChaseParams,KinematicsChaseState>({
@@ -122,9 +122,9 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     return {width:900,height:440,viewBox:{minX:-margin,maxX:span+margin+Math.max(s.vA,s.vB)*.5,minY:-lane*2.9,maxY:lane*2.9},title:'一维质点追及相遇（分行仅为示意）',primitives};
   },
   formatFormulas:(s,p)=>[
-    {id:'chase-eq',label:'有向位置差与相对速度',latex:String.raw`\Delta x=x_B-x_A,\quad\dot{\Delta x}=v_B-v_A`,substitutedLatex:`\\Delta x=${(s.xB-s.xA).toFixed(3)}\\,\\mathrm m`},
+    {id:'chase-eq',label:'有向位置差与相对速度',latex:String.raw`\begin{gathered}\Delta x=x_B-x_A\\\dot{\Delta x}=v_B-v_A\end{gathered}`,substitutedLatex:`\\Delta x=${(s.xB-s.xA).toFixed(3)}\\,\\mathrm m`},
     {id:'chase-kinematics',label:'每个恒加速度段独立求解；停止后 a=0',latex:String.raw`x=x_s+v_s\tau+\tfrac12a\tau^2`,substitutedLatex:`v_A=${s.vA.toFixed(2)},\\;v_B=${s.vB.toFixed(2)}\\,\\mathrm{m/s}`},
-    {id:'chase-gap',label:'实际间距与历史最小间距',latex:String.raw`d=|\Delta x|,\quad d_{\min}=\min_{0\le u\le t}d(u)`,substitutedLatex:`d_{\\min}=${s.minGap.toFixed(3)}\\,\\mathrm m`}
+    {id:'chase-gap',label:'实际间距与历史最小间距',latex:String.raw`\begin{gathered}d=|\Delta x|\\d_{\min}=\min_{0\le u\le t}d(u)\end{gathered}`,substitutedLatex:`d_{\\min}=${s.minGap.toFixed(3)}\\,\\mathrm m`}
   ],
   renderCanvas:(ctx,s,p,vp,layers)=>{
     const m=createWorldMapper(vp),paper=vp.theme==='projector',{extent,lane,maxX:span}=chaseSceneLayout(s,p);
@@ -135,10 +135,17 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     line(-extent*.08,0,span,0,axis,1.5);
     line(-extent*.08,lane,span,lane,axis,1,true);
     line(-extent*.08,-lane,span,-lane,axis,1,true);
-    const tick=tickStep(span);
+    // Keep physical tick spacing readable at narrow widths or long-run zoom.
+    ctx.font='12px system-ui';
+    const minTickPx=Math.max(26,ctx.measureText(String(Number(span.toPrecision(5)))).width+10);
+    const tick=tickStep(span,minTickPx/Math.max(1e-9,m.ppm));
     for(let x=0;x<=span;x+=tick){line(x,-lane*.10,x,lane*.10,axis,1);text(x,-lane*.27,String(Number(x.toPrecision(5))),ink);}
     text(span,0,'x / m',ink,'left');
-    text(-extent*.055,lane*1.55,'A',blue,'left');text(-extent*.055,-lane*1.55,'B',pink,'left');
+    // When the cars are visible their own letters identify the lanes. A second
+    // fixed letter can collide with a car's position/speed readout near x=0.
+    if(!layers.has('cars')){
+      text(-extent*.055,lane*1.55,'A',blue,'left');text(-extent*.055,-lane*1.55,'B',pink,'left');
+    }
     if(layers.has('cars')){
       const size=Math.max(10,Math.min(30,m.len(extent*.035))),height=size*.62;
       for(const car of [{name:'A',x:s.xA,v:s.vA,a:s.aACurrent,y:lane,c:blue},{name:'B',x:s.xB,v:s.vB,a:s.aBCurrent,y:-lane,c:pink}]){
@@ -148,8 +155,15 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
         ctx.fillStyle=paper?'#fff':'#0f172a';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(car.name,q.x,q.y+4);
         ctx.fillStyle=car.c;ctx.font='12px ui-monospace,monospace';ctx.fillText(carText(car.x,car.v),q.x,q.y+(car.name==='A'?-height*.5-10:height*.5+16));
       }
-      if(Math.abs(s.xB-s.xA)>0)line(Math.min(s.xA,s.xB),lane*2,Math.max(s.xA,s.xB),lane*2,amber,2);
-      text((s.xA+s.xB)/2,lane*2.25,`d = ${Math.abs(s.xB-s.xA).toFixed(2)} m`,amber);
+      // The vertical distance marker is schematic, not a second physical coordinate.
+      // Keep a fixed pixel gap above A's speed readout even at very small zoom.
+      const gapY=Math.min(m.toY(lane*2),m.toY(lane)-height*.5-28);
+      const gapLeft=m.toX(Math.min(s.xA,s.xB)),gapRight=m.toX(Math.max(s.xA,s.xB));
+      if(gapRight>gapLeft){
+        ctx.strokeStyle=amber;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gapLeft,gapY);ctx.lineTo(gapRight,gapY);ctx.stroke();
+      }
+      ctx.fillStyle=amber;ctx.font='12px system-ui';ctx.textAlign='center';
+      ctx.fillText(`d = ${Math.abs(s.xB-s.xA).toFixed(2)} m`,(gapLeft+gapRight)/2,gapY-7);
     }
     if(layers.has('eventPins')){
       // Same-instant events are distinct records; combine their labels into one readable pin.

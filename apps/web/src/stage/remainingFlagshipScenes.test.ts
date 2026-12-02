@@ -163,6 +163,76 @@ describe('remaining planar flagship projections',()=>{
   });
 });
 
+describe('S02 and M10 scene-owned resources',()=>{
+  type Resource=THREE.BufferGeometry|THREE.Material|THREE.Texture;
+  function observe(scene:THREE.Scene){
+    const disposal=new Map<Resource,number>();
+    const observeResource=(resource:Resource)=>{
+      if(disposal.has(resource))return;
+      disposal.set(resource,0);
+      resource.addEventListener('dispose',()=>disposal.set(resource,disposal.get(resource)!+1));
+    };
+    function capture(){
+      const active=new Set<Resource>();
+      scene.traverse(object=>{
+        if(object instanceof THREE.Mesh||object instanceof THREE.Line)active.add(object.geometry);
+        // Sprite geometry is a Three.js module singleton, not driver-owned.
+        if(object instanceof THREE.Mesh||object instanceof THREE.Line||object instanceof THREE.Sprite){
+          for(const material of Array.isArray(object.material)?object.material:[object.material]){
+            active.add(material);
+            for(const value of Object.values(material))if(value instanceof THREE.Texture)active.add(value);
+          }
+        }
+      });
+      for(const resource of active)observeResource(resource);
+      return new Map([...active].map(resource=>[resource,disposal.get(resource)!]));
+    }
+    function checkRetired(before:Map<Resource,number>){
+      const after=capture();
+      for(const [resource,count] of before)if(!after.has(resource)){
+        expect(disposal.get(resource),resource.type+' '+resource.uuid).toBeGreaterThan(count);
+      }
+      return after;
+    }
+    return {capture,checkRetired,disposal};
+  }
+  it('S02 releases removed geometry/material on device rebuild and owned sprite texture on exit',()=>{
+    const p=stseEmDevicesSuitePlugin,scene=new THREE.Scene(),driver=createRemainingFlagshipScene(p.meta.id,scene)!;
+    const audit=observe(scene);
+    let active=audit.capture();
+    for(const device of ['velocity-selector','mass-spectrometer','cyclotron','hall-sensor','mhd-generator','em-flowmeter','cyclotron'] as const){
+      const params=resolvePluginParams<EmDevicesParams>(p.paramSchema,{device});
+      driver.sync(p.engine.createInitialState(params),params,new Set(['main']));
+      active=audit.checkRetired(active);
+    }
+    expect([...active.keys()].filter(resource=>resource instanceof THREE.Texture)).toHaveLength(1);
+    driver.dispose();
+    expect(audit.checkRetired(active).size).toBe(0);
+    expect(scene.children.length).toBe(0);
+  });
+  it('M10 releases removed guides/contours/burns and owned stellar texture on exit',()=>{
+    const p=astroOrbitalMechanicsPlugin,scene=new THREE.Scene(),driver=createRemainingFlagshipScene(p.meta.id,scene)!;
+    const audit=observe(scene);let active=audit.capture();
+    const cases=[
+      {mode:'kepler-ellipse',v0Ratio:1.2},
+      {mode:'hohmann-transfer',r2OverR1:2.4},
+      {mode:'binary-lagrange',massRatioQ:.2},
+      {mode:'binary-lagrange',massRatioQ:.35},
+      {mode:'kepler-ellipse',v0Ratio:.9}
+    ] as const;
+    for(const overrides of cases){
+      const params=resolvePluginParams<AstroOrbitalParams>(p.paramSchema,overrides);
+      const state=p.engine.createInitialState(params);
+      driver.sync(state,params,new Set(['orbit','corotatingView','rocheIsolines','keplerSectors']));
+      active=audit.checkRetired(active);
+    }
+    expect([...active.keys()].filter(resource=>resource instanceof THREE.Texture)).toHaveLength(1);
+    driver.dispose();
+    expect(audit.checkRetired(active).size).toBe(0);
+    expect(scene.children.length).toBe(0);
+  });
+});
+
 describe('spatial physical vector projections',()=>{
   it('E10 side view is a proper rotation, not a mirror of the Lorentz cross product',()=>{
     const v=new THREE.Vector3(2,-3,1), b=new THREE.Vector3(-1,2,4);

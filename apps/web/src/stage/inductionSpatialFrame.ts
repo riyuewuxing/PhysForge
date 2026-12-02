@@ -24,6 +24,8 @@ export function inductionOpeningPoints(root:THREE.Object3D):THREE.Vector3[]{
 /** Opening story only: reserve the actual formula column and the caption /
  * control strip. A compact screen must not hide conductor or field geometry. */
 export function inductionOpeningSafeRect(w:number,h:number,panel:Rect|null,dock:Rect|null,hud:Rect|null):Rect{
-  return {left:24,right:Math.min(w-24,panel?panel.left-16:w-24),top:88,
-    bottom:Math.min(h-24,dock?dock.top-14:h-24,hud?hud.top-14:h-24)};
+  const overlaps = (r:Rect|null):r is Rect => r !== null && r.left < w && r.right > 0 && r.top < h && r.bottom > 0;
+  // A docked panel or caption is already excluded from the real canvas.
+  return {left:24,right:Math.min(w-24,overlaps(panel)?panel.left-16:w-24),top:88,
+    bottom:Math.min(h-24,overlaps(dock)?dock.top-14:h-24,overlaps(hud)?hud.top-14:h-24)};
 }

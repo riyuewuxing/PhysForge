@@ -610,6 +610,49 @@ export function resolveLabelBoxes(
   return placed;
 }
 
+/** A diagram label whose position is semantically tied to an axis, cell or apparatus.
+ * Unlike resolveLabelBoxes, this never relocates an individual number or changes its text.
+ * maxWidth is an explicitly allocated world-coordinate slot, not an inferred collision fix.
+ */
+export interface AnchoredDiagramText {
+  x: number;
+  y: number;
+  text: string;
+  align?: 'start' | 'middle' | 'end';
+}
+
+export interface AnchoredDiagramTextSlot {
+  widthWorld: number;
+  compactText?: string;
+  fontPx?: number;
+}
+
+export function anchoredDiagramTextLayout(
+  mapper: WorldMapper, mark: AnchoredDiagramText, slot: AnchoredDiagramTextSlot
+) {
+  const anchor = mapper.toScreen(mark.x, mark.y);
+  const compact = mapper.ppm < 95;
+  return {
+    ...anchor,
+    text: compact && slot.compactText !== undefined ? slot.compactText : mark.text,
+    align: mark.align === 'start' ? 'left' as const : mark.align === 'end' ? 'right' as const : 'center' as const,
+    font: (slot.fontPx ?? (compact ? 10 : 12)) + 'px sans-serif',
+    maxWidth: Math.max(1, mapper.len(slot.widthWorld) - 3)
+  };
+}
+
+/** Draw in the authored semantic slot, retaining every digit/sign of a numeric label. */
+export function drawAnchoredDiagramText(
+  ctx: CanvasRenderingContext2D, mapper: WorldMapper, mark: AnchoredDiagramText,
+  slot: AnchoredDiagramTextSlot, color: string
+) {
+  const label = anchoredDiagramTextLayout(mapper, mark, slot);
+  ctx.save();
+  ctx.font = label.font; ctx.textAlign = label.align; ctx.textBaseline = 'middle';
+  ctx.fillStyle = color; ctx.fillText(label.text, label.x, label.y, label.maxWidth);
+  ctx.restore();
+}
+
 /** Resolves collisions and draws centered canvas labels. */
 export function resolveAndDrawLabels(
   ctx: CanvasRenderingContext2D,

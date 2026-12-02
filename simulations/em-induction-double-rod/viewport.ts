@@ -1,14 +1,18 @@
 import {createWorldMapper,type Viewport} from '@physforge/sim-sdk';
 import {inductionDiagramGeometry,inductionFieldPoints,inductionLoadDimensions} from './diagramGeometry.js';
-import {getEffectiveL2,type InductionParams,type InductionState} from './engine.js';
-import {inductionArrowLength,inductionFieldLabel} from './visualStyle.js';
+import {createInitialState,getEffectiveL2,type InductionParams,type InductionState} from './engine.js';
+import {inductionArrowLength,inductionFieldLabel,inductionLabelSizes} from './visualStyle.js';
 
 export type InductionSafeRect={left:number;right:number;top:number;bottom:number};
 
 /** Conservative screen extent of the actual connected circuit and its annotations.
  * Fixed-pixel annotation margins do not scale physical geometry. The decorative
  * fading wake is intentionally not a mandatory fit constraint. */
-export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewport):InductionSafeRect{
+export function inductionAnnotationWidth(width:number,safe?:InductionSafeRect):number{
+  return safe&&safe.right>safe.left?Math.min(width,safe.right-safe.left):width;
+}
+
+export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewport,safe?:InductionSafeRect):InductionSafeRect{
   const m=createWorldMapper(v),g=inductionDiagramGeometry(s,p),h=Math.max(g.l1,g.l2)/2;
   const r:InductionSafeRect={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
   const include=(x:number,y:number,left:number,right:number,top:number,bottom:number)=>{
@@ -22,6 +26,7 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
   for(const seg of g.rails)for(const q of [seg.start,seg.end])include(m.toX(q.x),m.toY(q.y),12,12,12,12);
   const rod=(x:number,l:number)=>{include(m.toX(x),m.toY(l/2),18,18,25,12);include(m.toX(x),m.toY(-l/2),18,18,12,25);};
   const x1=m.toX(g.x1),x2=m.toX(g.x2),cy=m.toY(0);
+  const labelSizes=inductionLabelSizes(v.width,v.height),annotationWidth=inductionAnnotationWidth(v.width,safe);
   rod(g.x1,g.l1);
   if(g.double){
     rod(g.x2,g.l2);label(x2,m.toY(-g.l2/2)+31,`杆2 v₂=${s.v2.toFixed(2)} m/s`);
@@ -33,39 +38,55 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
   for(const q of inductionFieldPoints(p))include(m.toX(q.x),m.toY(q.y),6,6,6,6);
   label(m.toX(0),m.toY(h)-(g.schematicStep?76:44),inductionFieldLabel(p.magneticB));
   if(g.schematicStep)label(m.toX(0),m.toY(h)-26,'不同杆长 · 连接线为示意');
-  const speed=inductionArrowLength(s.v1,60,135);
+  const speed=inductionArrowLength(s.v1,60,135,annotationWidth);
   if(Math.abs(speed)>=6){
-    const t=`${g.double?'v₁':'v'} = ${Math.abs(s.v1).toFixed(2)} m/s`,w=textWidth(t,14);
+    const t=`${g.double?'v₁':'v'} = ${Math.abs(s.v1).toFixed(2)} m/s`,w=textWidth(t,labelSizes.velocity);
     include(x1+speed,cy+18,15,15,15,15);
-    label(x1+speed+Math.sign(speed)*(w/2+12),cy+18,t);
+    label(annotationWidth<600?x1+speed/2:x1+speed+Math.sign(speed)*(w/2+12),cy+(annotationWidth<600?44:18),t,labelSizes.velocity);
   }
-  if(Math.abs(s.current)>.02)label((x1+x2)/2,m.toY(-h)+24,`I = ${Math.abs(s.current).toFixed(2)} A`,15);
+  if(Math.abs(s.current)>.02)label((x1+x2)/2,m.toY(-h)+24,`I = ${Math.abs(s.current).toFixed(2)} A`,labelSizes.current);
   const amp=p.magneticB*p.railWidth*s.current;
   const force=!g.double&&p.circuitLoad==='battery'?amp:-amp;
   if(Math.abs(force)>.05){
-    const length=inductionArrowLength(force,35,145),size=v.width>=1100?17:15;
+    const length=inductionArrowLength(force,35,145,annotationWidth),size=labelSizes.force;
     const t=`F安 = ${Math.abs(amp).toFixed(2)} N`,w=textWidth(t,size);
-    include(x1+length,cy-18,15,15,15,15);
-    label(x1+Math.sign(length)*(w/2+14),cy-42,t,size);
+    const forceY=cy-(g.double?10:18);
+    include(x1+length,forceY,15,15,15,15);
+    label(annotationWidth<600?x1+length/2:x1+Math.sign(length)*(w/2+14),forceY+(g.double?18:-24),t,size);
   }
   if(g.double){
     const f2=p.magneticB*getEffectiveL2(p)*s.current;
     if(Math.abs(f2)>.05){
-      const length=inductionArrowLength(f2,35,145);include(x2+length,cy-18,15,15,15,15);
-      label(x2+length/2,cy-42,`F安₂ = ${Math.abs(f2).toFixed(2)} N`);
+      const length=inductionArrowLength(f2,35,145,annotationWidth);include(x2+length,cy-38,15,15,15,15);
+      label(x2+length/2,cy-58,`F安₂ = ${Math.abs(f2).toFixed(2)} N`);
     }
   }
   if(Math.abs(p.externalForce)>.05){
-    const length=inductionArrowLength(p.externalForce,24,120);
+    const length=inductionArrowLength(p.externalForce,24,120,annotationWidth);
     include(x1+length,cy+37,15,15,15,15);label(x1+length*.55,cy+57,'F外');
     if(p.externalForce>0)label(m.toX(g.x1+Math.max(.25,p.externalForce*.1)),cy-20,`F外=${p.externalForce.toFixed(1)}N`);
   }
   return r;
 }
 
+/** A single-file canvas is already separate from its parameter pane. Do not
+ * apply the workbench's additional 320px inspector reservation to it.
+ * Start centered on the actual circuit, then use the same conservative
+ * bounds and isotropic shrink-only fit as the running simulation. */
+export function resolveInductionSliceCamera(p:InductionParams,width:number,height:number){
+  const w=Math.max(1,width),h=Math.max(1,height),s=createInitialState(p);
+  const v:Viewport={width:w,height:h,dpr:1,scale:1.5,offsetX:w*.05,offsetY:0};
+  const safe={left:26,right:w-26,top:28,bottom:h-28};
+  const b=inductionScreenBounds(s,p,v,safe);
+  const centered={...v,offsetX:v.offsetX+(w-b.left-b.right)/2,offsetY:v.offsetY+(h-b.top-b.bottom)/2};
+  const fitted=fitInductionViewport(s,p,centered,safe);
+  const next=fitted??centered;
+  return {scale:next.scale,offsetX:next.offsetX,offsetY:next.offsetY};
+}
+
 const inside=(b:InductionSafeRect,s:InductionSafeRect)=>[b.left,b.right,b.top,b.bottom,s.left,s.right,s.top,s.bottom].every(Number.isFinite)&&b.left>=s.left&&b.right<=s.right&&b.top>=s.top&&b.bottom<=s.bottom;
 export function inductionBoundsFit(s:InductionState,p:InductionParams,v:Viewport,safe:InductionSafeRect):boolean{
-  return inside(inductionScreenBounds(s,p,v),safe);
+  return inside(inductionScreenBounds(s,p,v,safe),safe);
 }
 
 /** Translate first; shrink only when the actual extent cannot fit. Never
@@ -77,7 +98,7 @@ export function fitInductionViewport(s:InductionState,p:InductionParams,v:Viewpo
   const target={left:safe.left+10,right:safe.right-10,top:safe.top+10,bottom:safe.bottom-10};
   const width=target.right-target.left,height=target.bottom-target.top;
   if(width<=0||height<=0)return null;
-  const bounds=(scale:number)=>inductionScreenBounds(s,p,{...v,scale});
+  const bounds=(scale:number)=>inductionScreenBounds(s,p,{...v,scale},safe);
   const canFit=(b:InductionSafeRect)=>[b.left,b.right,b.top,b.bottom].every(Number.isFinite)&&b.right-b.left<=width&&b.bottom-b.top<=height;
   let lo=Math.min(1e-6,v.scale),hi=v.scale;
   if(!canFit(bounds(lo)))return null;

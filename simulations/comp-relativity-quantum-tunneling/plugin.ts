@@ -156,7 +156,7 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
       {id:'tdse-equation',label:'约化单位 ℏ=m=1 的含时薛定谔方程',latex:'i\\partial_t\\psi=(-\\tfrac12\\partial_x^2+V)\\psi'},
       {id:'tdse-density',label:'概率密度与归一化（离散求和）',latex:'\\rho=|\\psi|^2,\\quad N=\\sum_j\\rho_j\\Delta x',substitutedLatex:'N='+s.totalNorm.toFixed(9)},
       {id:'tdse-regions',label:'左、中、右区占据概率；非瞬时反射率/透射率',latex:'P_L+P_M+P_R=N',substitutedLatex:'\\begin{aligned}P_L&='+s.reflectionProb.toFixed(5)+'\\\\P_M&='+s.middleProb.toFixed(5)+'\\\\P_R&='+s.transmissionProb.toFixed(5)+'\\end{aligned}'},
-      {id:'tdse-energy',label:'中心动能与离散 Hamiltonian 期望（波包有展宽）',latex:'E_0=k_0^2/2,\\quad\\langle H_d\\rangle=\\psi^\\dagger H_d\\psi\\Delta x',substitutedLatex:'\\begin{aligned}E_0&='+(.5*p.waveMomentumK0**2).toFixed(4)+'\\\\\\langle H_d\\rangle&='+s.energyExpectation.toFixed(5)+'\\end{aligned}'},
+      {id:'tdse-energy',label:'中心动能与离散 Hamiltonian 期望（波包有展宽）',latex:'\\begin{aligned}E_0&=k_0^2/2\\\\\\langle H_d\\rangle&=\\psi^\\dagger H_d\\psi\\Delta x\\end{aligned}',substitutedLatex:'\\begin{aligned}E_0&='+(.5*p.waveMomentumK0**2).toFixed(4)+'\\\\\\langle H_d\\rangle&='+s.energyExpectation.toFixed(5)+'\\end{aligned}'},
       {id:'tdse-cayley',label:'Crank–Nicolson 离散幺正步进',latex:'\\begin{aligned}(I+\\tfrac{i h}{2}H_d)\\psi^{n+1}\\\\=(I-\\tfrac{i h}{2}H_d)\\psi^n\\end{aligned}',substitutedLatex:'\\delta N='+sci(s.normDrift)}
     ];
     const q=solveLorentzInterval(p.lorentzBeta,p.eventX,p.eventCt);

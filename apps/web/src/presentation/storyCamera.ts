@@ -50,3 +50,17 @@ export function spatialStoryView(view: StoryView2D, spec: Spatial3DFlattenSpec, 
     target: spec.flattenPlane === 'xy' ? [view.centerX, view.centerY, 0] : [view.centerX, 0, -view.centerY],
     visibleHeight: vp.height / ppm, morphT: 1 };
 }
+
+/** Capture only a real perspective orbit pose; no synthetic 3D fallback. */
+export function spatialViewFromOrbit(position: readonly [number, number, number],
+  target: readonly [number, number, number], fovDeg: number): StoryView3D | null {
+  if (![...position, ...target, fovDeg].every(Number.isFinite) || fovDeg <= 0 || fovDeg >= 180) return null;
+  const x = position[0] - target[0], y = position[1] - target[1], z = position[2] - target[2];
+  const radius = Math.hypot(x, y, z);
+  if (radius <= 1e-8) return null;
+  const view: StoryView3D = { azimuthRad: Math.atan2(x, z), polarRad: Math.acos(Math.max(-1, Math.min(1, y / radius))),
+    target: [...target], visibleHeight: 2 * radius * Math.tan(fovDeg * Math.PI / 360), morphT: 0 };
+  return validStoryView3D(view) ? view : null;
+}
+export type StoryCameraCapture = (modelId: string, frameId: string) => StoryCameraKeyframe | null;
+export interface PaintedSpatialCamera { modelId: string; params: object; view: StoryView3D; }

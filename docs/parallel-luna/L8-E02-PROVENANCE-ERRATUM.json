@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "physforge-evidence-erratum/v1",
+  "recordId": "L8-E02-pluginInventory-source-hash",
+  "classification": "historical-evidence-provenance-correction",
+  "status": "confirmed",
+  "candidate": {
+    "sha": "60c2980db2a98119cb060679e01f605cdb7f604b",
+    "model": "E02",
+    "modelId": "em-capacitor-millikan",
+    "sourcePath": "simulations/em-capacitor-millikan/plugin.ts"
+  },
+  "frozenEvidence": {
+    "matrixPath": "artifacts/local-delivery/L1/60c2980/matrix-43x8.json",
+    "evidenceIndexPath": "artifacts/local-delivery/L1/60c2980/evidence-index.json",
+    "evidenceIndexSha256": "8648958d73cb3b0b395f927fee014551e5d5600cc43a7ecb604c33d913f41562",
+    "stalePluginInventoryEntry": {
+      "bytes": 17563,
+      "sha256": "51b474298aeb8e0e88f4c9879c61786c23f43c5308ca6335bce04905f5bb39be"
+    }
+  },
+  "candidateSourceObserved": {
+    "gitBlobSha": "3b184d4c08d65508b1dc1b43ff656b2c8ea95179",
+    "gitTreeBytes": 17448,
+    "gitTreeSha256": "6df7031b77f86141d3c3e53b16e7e58ea3112ccce882a53618acebaa6efe56a6",
+    "l5WindowsWorkingTreeBytes": 17733,
+    "l5WindowsWorkingTreeSha256": "20d50d13fbf45d89943b14c775fbd6833e310cd68197cf5d81661d2404e0cc21",
+    "workingTreeLineEndings": "285 CRLF line endings; Git tree stores LF",
+    "sameCandidateBlob": true
+  },
+  "interpretation": {
+    "affectedRecord": "Only the E02 pluginInventory.evidence row in the historical 43x8 matrix points at prior source content. The L5 Windows working-tree byte count/SHA and raw Git tree byte count/SHA differ only by CRLF-to-LF representation; both working tree and frozen candidate resolve to the same Git blob SHA.",
+    "unaffectedEvidence": [
+      "The frozen matrix and evidence index bytes and hashes remain unchanged.",
+      "The focused E02 audit and full-online evidence retain the frozen candidate SHA.",
+      "The focused E02 formula screenshot entry matches its recorded bytes and SHA.",
+      "The L5 review found the other 11 plugin/preset source inventory entries matched."
+    ],
+    "requiredReviewerHandling": "Treat the matrix pluginInventory value as prior-content provenance. Use gitBlobSha as the canonical candidate identity; consult gitTreeSha256 or l5WindowsWorkingTreeSha256 only with its line-ending context. Do not rewrite historical test results or infer an E02 formula-test failure from this metadata discrepancy."
+  },
+  "correctionSource": "docs/parallel-luna/L5-MODEL-GAP-REVIEW.md"
+}

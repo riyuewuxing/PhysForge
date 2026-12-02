@@ -78,15 +78,17 @@ export const ExcalidrawOverlay: React.FC<ExcalidrawOverlayProps> = ({
           <button
             type="button"
             onClick={() => api?.resetScene()}
-            className="pf-touch-target px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm cursor-pointer"
+            disabled={!api}
+            className="pf-touch-target px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             清空板书
           </button>
           <button
             type="button"
             data-testid="export-annotated-png"
+            disabled={!api}
             onClick={() => void handleExportMergedPng()}
-            className="pf-touch-target px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400 text-sm cursor-pointer"
+            className="pf-touch-target px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400 text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             合成导出 PNG
           </button>

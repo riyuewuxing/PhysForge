@@ -63,7 +63,7 @@ export function eddyDiagramBounds(s:EddyVortexState,p:EddyVortexParams){
   }
   const R=rFor(p),r=Math.hypot(s.px,s.py),follow=r>4*R;
   if(follow)return {minX:s.px-1.45*R,maxX:s.px+1.45*R,minY:s.py-1.45*R,maxY:s.py+1.45*R};
-  return {minX:Math.min(-1.98*R,s.px-.35*R),maxX:Math.max(1.98*R,s.px+.35*R),minY:Math.min(-1.98*R,s.py-.35*R),maxY:Math.max(1.98*R,s.py+.35*R)};
+  return {minX:Math.min(-1.98*R,s.px-.35*R),maxX:Math.max(1.98*R,s.px+.35*R),minY:Math.min(-2.65*R,s.py-1.20*R),maxY:Math.max(1.98*R,s.py+.35*R)};
 }
 export function fitEddyViewport(s:EddyVortexState,p:EddyVortexParams,v:Viewport,safe:EddySafeRect):Viewport|null{
   const b=eddyDiagramBounds(s,p),w=safe.right-safe.left,h=safe.bottom-safe.top;
@@ -224,7 +224,9 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
       ctx.save();if(!paper){ctx.shadowColor=green;ctx.shadowBlur=13;}dot(s.px,s.py,.035*R,green);ctx.restore();
       const e=evalVortexField(s.px,s.py,R,p.bDotRate),mag=Math.hypot(e.Ex,e.Ey);
       if(mag>0)arrow(s.px,s.py,s.px+.34*R*e.Ex/mag,s.py+.34*R*e.Ey/mag,gold);
-      label('particle',s.px,s.py+.13*R,'|E|='+mag.toFixed(3)+' V/m · '+(s.particleInCore?'柱内':'柱外'),green);
+      // Keep the exact local value in a dedicated band outside the magnetic rings.
+      const readoutY=follow?s.py+.45*R:Math.min(-2.38*R,s.py-.90*R);
+      label('particle',follow?s.px:0,readoutY,'粒子处 |E|='+mag.toFixed(3)+' V/m · '+(s.particleInCore?'柱内':'柱外'),green);
       if(follow)label('follow',s.px,s.py+R,p.bDotRate===0?'磁区在视窗外，局部 B=E=0':'磁区在视窗外，B局部=0，感生电场仍存在',muted);
       if(s.boundaryAmbiguous)label('ambiguous',s.px,s.py-.24*R,'理想突变边界切向不适定 · 暂停',rose);
     }

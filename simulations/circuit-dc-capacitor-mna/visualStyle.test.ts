@@ -1,6 +1,6 @@
 import {describe,expect,it,vi} from 'vitest';
 import {createWorldMapper,resolvePluginParams} from '@physforge/sim-sdk';
-import {circuitDcCapacitorMnaPlugin,resolveCircuitSliceCamera} from './plugin.js';
+import {circuitDcCapacitorMnaPlugin,resolveCircuitSliceCamera,resolveCircuitWorkbenchCamera} from './plugin.js';
 import {lampDisplayLight,lampCrossStrokes,drawLampCross} from './visualStyle.js';
 import type {CircuitParams} from './engine.js';
 import {dividerDefaultCamera} from './dividerView.js';
@@ -29,6 +29,39 @@ describe('B2 presentation-only camera and lamp material',()=>{
       expect(fn(684,640,false).scale).toBe(fn(684,640).scale);
     }
   });
+  it('fits every preset in the measured portrait workbench lane without rescaling either axis independently',()=>{
+    for(const preset of circuitDcCapacitorMnaPlugin.presets){
+      const p=resolvePluginParams<CircuitParams>(circuitDcCapacitorMnaPlugin.paramSchema,preset.params);
+      for(const [width,height,lane] of [[720,976,419],[976,528,675],[1392,852,1091],[796,342,495]] as const){
+        const vp={width,height,dpr:1,...resolveCircuitWorkbenchCamera(p,width,height,lane)};
+        const m=createWorldMapper(vp),divider=p.topology==='divider-lamp';
+        const left=divider?-2.30:-2.05,right=divider?2.45:2.05;
+        expect(m.toX(left)).toBeGreaterThan(8);
+        expect(m.toX(right)).toBeLessThan(lane-8);
+        expect(m.toX(1)-m.toX(0)).toBeCloseTo(m.toY(0)-m.toY(1),10);
+        const full=resolveCircuitWorkbenchCamera(p,width,height,width);
+        expect(full.scale).toBeGreaterThanOrEqual(vp.scale);
+      }
+    }
+  });
+  it('reserves the measured expanded-scope boundary only when the automatic diagram would cross it',()=>{
+    for(const preset of circuitDcCapacitorMnaPlugin.presets){
+      const p=resolvePluginParams<CircuitParams>(circuitDcCapacitorMnaPlugin.paramSchema,preset.params);
+      for(const [width,height,lane,bottom] of [[720,602,419,358],[852,552,551,309],[976,528,675,386],[1392,852,1091,700]] as const){
+        const original=resolveCircuitWorkbenchCamera(p,width,height,lane);
+        const next=resolveCircuitWorkbenchCamera(p,width,height,lane,bottom);
+        const m=createWorldMapper({width,height,dpr:1,...next});
+        expect(next.scale).toBeLessThanOrEqual(original.scale);
+        expect(m.toY(1.85)).toBeGreaterThanOrEqual(16-1e-8);
+        expect(m.toY(-1.46)).toBeLessThanOrEqual(bottom+1e-8);
+        expect(m.toX(1)-m.toX(0)).toBeCloseTo(m.toY(0)-m.toY(1),10);
+        const old=createWorldMapper({width,height,dpr:1,...original});
+        if(old.toY(-1.46)<=bottom)expect(next).toEqual(original);
+        expect(resolveCircuitWorkbenchCamera(p,width,height,lane,undefined)).toEqual(original);
+      }
+    }
+  });
+
   it('has no emission at zero or invalid power and monotonic compressed brightness',()=>{
     expect(lampDisplayLight(0)).toBe(0);expect(lampDisplayLight(-1)).toBe(0);
     expect(lampDisplayLight(NaN)).toBe(0);expect(lampDisplayLight(Infinity)).toBe(0);

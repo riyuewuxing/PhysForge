@@ -94,6 +94,44 @@ describe('H52 F06 independent regenerative-braking regressions',()=>{
   });
 });
 
+describe('S03 mode-specific control consistency',()=>{
+  it('represents every visible numeric preset value on the native slider grid',()=>{
+    for(let i=0;i<emLaunchRegenPresets.length;i++){
+      const p=getPreset(i);
+      const fields=stseEmLaunchRegenBrakePlugin.getParamFields!(p);
+      for(const f of fields){
+        if(f.kind!=='number'||f.min===undefined||f.step===undefined||f.max===undefined)continue;
+        if(!Object.prototype.hasOwnProperty.call(p,f.key))throw Error('Missing numeric preset field '+f.key);
+        const value=p[f.key as keyof EmLaunchRegenParams];
+        if(typeof value!=='number')throw Error('Non-numeric preset field '+f.key);
+        expect(value).toBeGreaterThanOrEqual(f.min);
+        expect(value).toBeLessThanOrEqual(f.max);
+        const k=(value-f.min)/f.step;
+        expect(Math.abs(k-Math.round(k)),f.key+' preset '+i).toBeLessThan(1e-8);
+      }
+    }
+  });
+  it('does not expose controls or a prescribed-current handle in an incompatible mode',()=>{
+    const cap=getPreset(0),cc={...cap,driveMode:'constant-current' as const};
+    const keys=(p:EmLaunchRegenParams)=>stseEmLaunchRegenBrakePlugin.getParamFields!(p).map(f=>f.key);
+    expect(keys(cap)).toContain('capVoltageV');
+    expect(keys(cap)).not.toContain('driveCurrentA');
+    expect(keys(cap)).not.toContain('v0Mps');
+    expect(keys(cap)).not.toContain('mechBrakeN');
+    expect(keys(cap)).not.toContain('loadResOhm');
+    expect(keys(cc)).toContain('driveCurrentA');
+    expect(keys(cc)).not.toContain('capVoltageV');
+    expect(keys(cc)).not.toContain('capacitanceF');
+    expect(stseEmLaunchRegenBrakePlugin.getControlHandles!(createInitialState(cap),cap)).toEqual([]);
+    expect(stseEmLaunchRegenBrakePlugin.getControlHandles!(createInitialState(cc),cc).map(h=>h.id)).toContain('railgun-drive-current');
+  });
+  it('does not render a stale regenerative mechanical brake force in the other mode',()=>{
+    const p={...getPreset(0),aeroDragCoeff:0,mechBrakeN:1200};
+    const state={...createInitialState(p),v:2};
+    expect(stseEmLaunchRegenBrakePlugin.getForceVectors!(state,p).some(f=>f.id==='drag-mechanical')).toBe(false);
+  });
+});
+
 describe('F06 regenerative braking boundary evidence (additional coverage)',()=>{
   it('matches the finite-time exponential solution for the pure linear damping model',()=>{
     const p=getPreset(1),initial=createInitialState(p),dt=.75;

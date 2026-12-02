@@ -1,6 +1,6 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { thermoCycleMdPresets } from './presets.js';
-import {thermalGeometry,THERMAL_BOUNDS} from './sceneGeometry.js';
+import {thermalGeometry,THERMAL_BOUNDS,MD_SPEED_RAIL,CARNOT_T_RAIL,INVALID_T_AXIS,mdSpeedRailY,carnotRailX,invalidTemperatureX} from './sceneGeometry.js';
 import {
   checkInvariants,
   computeObservables,
@@ -71,13 +71,13 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
     const mapper=createWorldMapper(viewport),paper=viewport.theme==='projector';
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',gas:'#075985',pollen:'#a16207',heat:'#b91c1c',work:'#92400e',cool:'#0369a1',adiabat:'#166534',sample:'#0284c7',theory:'#9a3412',alert:'#be123c'}:
       {ink:'#e2e8f0',grid:'#475569',gas:'#67e8f9',pollen:'#fbbf24',heat:'#fb7185',work:'#fbbf24',cool:'#38bdf8',adiabat:'#4ade80',sample:'#38bdf8',theory:'#fbbf24',alert:'#fb7185'};
-    const labels:CanvasLabel[]=[];
+    const labels:Array<()=>void>=[];
     const line=(x1:number,y1:number,x2:number,y2:number,width:number)=>{
       ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(mapper.toX(x1),mapper.toY(y1));ctx.lineTo(mapper.toX(x2),mapper.toY(y2));ctx.stroke();
     };
     ctx.save();
     const g=thermalGeometry(s,p);
-    g.marks.forEach(({primitive:v,tone},i)=>{
+    g.marks.forEach(({primitive:v,tone,textSlot})=>{
       const side=v.kind==='rect'?v.x+v.width/2:v.kind==='circle'?v.cx:v.kind==='text'?v.x:v.kind==='line'||v.kind==='arrow'?(v.x1+v.x2)/2:v.kind==='trajectory'||v.kind==='polyline'?(v.points[0]?.x??0):0;
       if(s.cycle.valid||p.mode==='kinetic-md-box'){
         if(side<.2&&!layers.has('mainView')&&v.kind!=='trajectory')return;
@@ -85,9 +85,7 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
       }
       const color=palette[tone];ctx.strokeStyle=color;ctx.fillStyle=color;
       if(v.kind==='text'){
-        const q=mapper.toScreen(v.x,v.y);ctx.font='12px sans-serif';
-        const w=ctx.measureText(v.text).width;
-        labels.push({id:'thermal-'+i,x:q.x+(v.align==='end'?-w/2:v.align==='start'?w/2:0),y:q.y,text:v.text,color,font:'12px sans-serif'});
+        labels.push(()=>drawAnchoredDiagramText(ctx,mapper,v,textSlot??{widthWorld:2},color));
       }else if(v.kind==='line'){
         ctx.setLineDash(v.dashed?[4,4]:[]);line(v.x1,v.y1,v.x2,v.y2,tone==='theory'?2:1.2);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){
@@ -105,24 +103,31 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
         if(v.kind==='polyline'&&v.closed)ctx.closePath();ctx.stroke();ctx.setLineDash([]);
       }
     });
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    for(const draw of labels)draw();ctx.restore();
   },
-  getControlHandles:(_s,p)=>p.mode==='kinetic-md-box'?[{
-    id:'md-speed-scale',label:'初速 '+p.mdSpeedScale.toFixed(2)+'×',position:{x:.09,y:-.83+(p.mdSpeedScale-.5)/1.5*1.55},handleKind:'point',color:'#fbbf24',
-    onDrag:wp=>({mdSpeedScale:Math.max(.5,Math.min(2,Math.round((.5+(wp.y+.83)/1.55*1.5)*4)/4))})
+  getControlHandles:(s,p)=>p.mode==='kinetic-md-box'?[{
+    id:'md-speed-scale',label:'初速 '+p.mdSpeedScale.toFixed(2)+'×',position:{x:MD_SPEED_RAIL.x,y:mdSpeedRailY(p.mdSpeedScale)},handleKind:'point',color:'#fbbf24',
+    onDrag:wp=>({mdSpeedScale:Math.max(.5,Math.min(2,Math.round((.5+(wp.y-MD_SPEED_RAIL.y0)/(MD_SPEED_RAIL.y1-MD_SPEED_RAIL.y0)*1.5)*4)/4))})
   }]:p.mode==='cycle-carnot'?[{
-    id:'carnot-t-hot',label:'T_H='+p.tHotK.toFixed(0)+' K',position:{x:.26,y:-.82+(p.tHotK-400)/500*1.55},handleKind:'point',color:'#fb7185',
-    onDrag:wp=>({tHotK:Math.max(400,Math.min(900,Math.round((400+(wp.y+.82)/1.55*500)/50)*50))})
+    id:'carnot-t-hot',label:'T_H='+p.tHotK.toFixed(0)+' K',
+    position:s.cycle.valid?{x:carnotRailX(p.tHotK),y:CARNOT_T_RAIL.y}:{x:invalidTemperatureX(p.tHotK),y:INVALID_T_AXIS.yHot},
+    handleKind:'point',color:'#fb7185',
+    onDrag:wp=>{
+      const requested=s.cycle.valid
+        ?400+(wp.x-CARNOT_T_RAIL.x0)/(CARNOT_T_RAIL.x1-CARNOT_T_RAIL.x0)*500
+        :(wp.x-INVALID_T_AXIS.x0)/INVALID_T_AXIS.width*INVALID_T_AXIS.maxK;
+      return {tHotK:Math.max(400,Math.min(900,Math.round(requested/50)*50))};
+    }
   }]:[],
   formatFormulas:(s,p)=>{
     if(p.mode==='kinetic-md-box'){
       const o=computeObservables(s,p);
-      return [{id:'thermo-first-law',label:'二维硬盘 · 约化单位 · 无热浴',latex:'E^*=\\sum_i m_i^* v_i^{*2}/2,\\quad P^*=I_{\\rm wall}^*/(4L^*t^*)',substitutedLatex:'N='+o.gasCount+',\\quad E^*='+s.kineticEnergy.toFixed(3)+(s.t>0?',\\quad P^*='+s.wallPressure.toFixed(3):'')},
-      {id:'speed-statistics',label:'气体样本，不含花粉；拟合 CDF 距离',latex:'F(v)=1-e^{-v^2/\\langle v^2\\rangle},\\quad k_BT^*=\\langle v^{*2}\\rangle/2',substitutedLatex:'v_{\\rm rms}^*='+o.rmsSpeed!.toFixed(3)+',\\quad D='+o.maxwellKs!.toFixed(4)}];
+      return [{id:'thermo-first-law',label:'二维硬盘 · 约化单位 · 无热浴',latex:'\\begin{gathered}E^*=\\sum_i m_i^* v_i^{*2}/2\\\\P^*=I_{\\rm wall}^*/(4L^*t^*)\\end{gathered}',substitutedLatex:'N='+o.gasCount+',\\quad E^*='+s.kineticEnergy.toFixed(3)+(s.t>0?',\\quad P^*='+s.wallPressure.toFixed(3):'')},
+      {id:'speed-statistics',label:'气体样本，不含花粉；拟合 CDF 距离',latex:'\\begin{gathered}F(v)=1-e^{-v^2/\\langle v^2\\rangle}\\\\k_BT^*=\\langle v^{*2}\\rangle/2\\end{gathered}',substitutedLatex:'v_{\\rm rms}^*='+o.rmsSpeed!.toFixed(3)+',\\quad D='+o.maxwellKs!.toFixed(4)}];
     }
     if(!s.cycle.valid)return [{id:'thermo-first-law',label:'无有效循环：不改写输入温度',latex:'T_H>T_C>0'}];
     const c=s.cycle;
-    return [{id:'thermo-first-law',label:'单原子理想气体 · 静态解析循环',latex:'\\Delta U=Q-W,\\quad \\eta=W_{\\rm net}/Q_{\\rm in}',substitutedLatex:'W_{\\rm net}='+c.sumWJ.toFixed(2)+'\\,\\mathrm J,\\quad \\eta='+ (100*c.efficiency).toFixed(2)+'\\%'},
+    return [{id:'thermo-first-law',label:'单原子理想气体 · 静态解析循环',latex:'\\begin{gathered}\\Delta U=Q-W\\\\\\eta=W_{\\rm net}/Q_{\\rm in}\\end{gathered}',substitutedLatex:'W_{\\rm net}='+c.sumWJ.toFixed(2)+'\\,\\mathrm J,\\quad \\eta='+ (100*c.efficiency).toFixed(2)+'\\%'},
       {id:'cycle-limit',label:p.mode==='cycle-carnot'?'理想卡诺两热源':'矩形循环实际温区上限比较',latex:'\\eta_C=1-T_{\\min}/T_{\\max}',substitutedLatex:'T_{\\min}='+c.minTemperatureK.toFixed(1)+'\\,\\mathrm K,\\quad T_{\\max}='+c.maxTemperatureK.toFixed(1)+'\\,\\mathrm K'}];
   }
 });

@@ -1,5 +1,5 @@
 import type { SceneDSL } from '@physforge/sim-sdk';
-import { loadSimulationById, resolveCanonicalModelId, simulationCatalog } from '@physforge/simulations/catalog';
+import { loadSimulationById, resolveCanonicalModelId } from '@physforge/simulations/catalog';
 
 export type RouteTier = 'specialized' | 'builder' | 'custom-ode-fallback';
 
@@ -22,7 +22,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     tier: 'custom-ode-fallback',
     modelId: 'builder-custom-ode-lab',
-    pattern: /(d\^?2x\/dt\^?2|dv\/dt|自定义\s*ode|微分方程|拉格朗日|相轨迹自定义)/i,
+    pattern: /(d\^?2x\/dt\^?2|dv\/dt|自定义\s*ode|微分方程|拉格朗日方程|自定义拉格朗日|相轨迹自定义)/i,
     label: 'B5 自定义 ODE/拉格朗日万能兜底'
   },
   // Tier 1: Domain specialized units
@@ -146,6 +146,12 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /(霍曼转移|拉格朗日|双星|第一宇宙速度|开普勒)/i,
     label: 'M10 天体力学与拉格朗日点'
   },
+  {
+    tier: 'specialized',
+    modelId: 'mech-shm-resonance',
+    pattern: /(单摆|阻尼振动|受迫振动|共振)/i,
+    label: 'M11 单摆、阻尼与共振'
+  },
   // Tier 2: Compound open builders B1-B4
   {
     tier: 'builder',
@@ -199,7 +205,8 @@ export async function synthesizeSceneFromPrompt(promptText: string): Promise<{
 }> {
   const route = routePhysicsProblemPrompt(promptText);
   const plugin = await loadSimulationById(route.modelId);
-  const target = plugin ?? (await loadSimulationById(simulationCatalog[0]!.meta.id))!;
+  if(!plugin)throw Error('指定演示模型不可用；不使用其他模型冒充。');
+  const target=plugin;
   const preset = target.presets[0];
   const params: Record<string, number | boolean | string> = {};
   for (const field of target.paramSchema) {

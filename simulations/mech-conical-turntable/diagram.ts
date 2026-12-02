@@ -36,7 +36,7 @@ export function staticForceSweep(p:ConicalTurntableParams){
 }
 function bounds(p:ConicalTurntableParams):Bounds{
   if(p.mode==='turntable-dual'){
-    const R=diskRadius(p);return {minX:-1.17*R,maxX:4.0*R,minY:-1.22*R,maxY:1.22*R};
+    const R=diskRadius(p);return {minX:-1.17*R,maxX:4.0*R,minY:-1.55*R,maxY:1.22*R};
   }
   const L=p.pendulumLength;return {minX:-1.35*L,maxX:3.7*L,minY:1.1-1.43*L,maxY:1.1+1.02*L};
 }
@@ -78,6 +78,7 @@ export function turntableDiagram(s:ConicalTurntableState,p:ConicalTurntableParam
       const q=s.terminal==='edge-a'?s.a:s.terminal==='edge-b'?s.b:{x:(s.a.x+s.b.x)/2,y:(s.a.y+s.b.y)/2};
       dot(q,.15*R,'event','always',false);txt({x:0,y:-1.1*R},s.terminal==='slack'?'张力归零 · 停于松绳边界':'盘边事件 · 接触模型停止','event','always');
     }else txt({x:0,y:-1.1*R},s.slippingOut?'二维滑移 · 精确库仑摩擦':'共转静摩擦 · 向内为正','ink','always');
+    txt({x:0,y:-1.36*R},'rA='+p.radiusA.toFixed(1)+' m · rB='+p.radiusB.toFixed(1)+' m','ink','turntable');
     if(opts?.showVelocityVectors!==false&&s.slippingOut){
       const u=[{x:s.va.x+p.omega*s.a.y,y:s.va.y-p.omega*s.a.x},{x:s.vb.x+p.omega*s.b.y,y:s.vb.y-p.omega*s.b.x}],k=.38*R/Math.max(.1,...u.map(q=>Math.hypot(q.x,q.y)));
       for(const [i,a] of [s.a,s.b].entries()){const f=u[i]!;if(Math.hypot(f.x,f.y)>1e-6)arrow(a,f,k,i===0?'u_A':'u_B','velocity','construction');}

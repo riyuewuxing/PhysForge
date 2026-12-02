@@ -244,7 +244,9 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       g.triangle.forEach(arrow);
     }
     label({x:-1.5,y:-1.65},'准静态 · 力箭头同比例自适应','scale-note');
-    resolveAndDrawLabels(ctx,labels,vp.width,vp.height);
+    // The interactive host paints angle handles after the model. Reserve its
+    // measured annotation boxes without moving force vectors or drag anchors.
+    resolveAndDrawLabels(ctx,labels,vp.width,vp.height,vp.hostLabelObstacles);
   }
 });
 export default mechDynamicEquilibriumPlugin;

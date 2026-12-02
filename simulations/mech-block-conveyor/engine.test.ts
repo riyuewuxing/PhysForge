@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CLASSROOM_GRAVITY, degToRad } from '@physforge/physics-core';
+import { contactDiagram } from './diagram.js';
 import {
   checkInvariants,
   computeObservables,
@@ -301,4 +302,18 @@ it('integrates both sides of a velocity crossing and never invents missing sampl
   expect(strips).toHaveLength(3);
   expect(sampledSlipDistance(strips)).toBeCloseTo(4,12);
   expect(sampledSlipDistance(relativeVelocityStrips([0,1],[2,2],[1,1]))).toBeCloseTo(1,12);
+});
+
+// The native diagram still exports every vector; the workbench may suppress
+// only the block-friction arrow already drawn by its Auto-FBD overlay.
+it('keeps velocity and ground-friction arrows when Auto-FBD owns block friction',()=>{
+  const p:BlockConveyorParams={...baseParams,systemMode:'plank',muGround:.2,muBlockCarrier:.25,blockInitialV:4,plankInitialV:1};
+  const s=stepBlockConveyor(createInitialState(p),p,.05).nextState;
+  const full=contactDiagram(s,p).items;
+  const reduced=contactDiagram(s,p,true).items;
+  const labels=(items:typeof full)=>items.flatMap(i=>i.primitive.kind==='arrow'?[i.primitive.label??'']:[]);
+  expect(labels(full).some(x=>x.startsWith('f₁='))).toBe(true);
+  expect(labels(full).some(x=>x.startsWith('f地='))).toBe(true);
+  expect(labels(full).some(x=>x.startsWith('v₁='))).toBe(true);
+  expect(labels(reduced)).toEqual(labels(full).filter(x=>!x.startsWith('f₁=')));
 });

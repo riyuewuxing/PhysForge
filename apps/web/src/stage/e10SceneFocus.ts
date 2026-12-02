@@ -67,3 +67,34 @@ export type E10FrameMode='domain'|'body';
 export function e10FrameSamples<T>(mode:E10FrameMode,body:readonly T[],domain:readonly T[]):readonly T[]{
   return mode==='body'&&body.length>0?body:domain;
 }
+
+export type E10ScreenLabel={x:number;y:number;width:number;height:number};
+
+/** Nearest clear label position in the real visible stage. This is a screen
+ * annotation only: never rotate, scale or move its underlying vector. */
+export function placeE10ScreenLabels<T extends E10ScreenLabel>(labels:readonly T[],width:number,height:number,obstacles:readonly E10ScreenRect[],margin=6):T[]{
+  const occupied=[...obstacles],placed:T[]=[];
+  const intersects=(a:E10ScreenRect,b:E10ScreenRect)=>a.left<b.right+margin&&a.right>b.left-margin&&a.top<b.bottom+margin&&a.bottom>b.top-margin;
+  for(const label of labels){
+    const hw=label.width/2,hh=label.height/2;
+    const minX=hw+margin,maxX=width-hw-margin,minY=hh+margin,maxY=height-hh-margin;
+    if(maxX<minX||maxY<minY){placed.push({...label});continue;}
+    const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
+    const x0=clamp(label.x,minX,maxX),y0=clamp(label.y,minY,maxY);
+    const rect=(x:number,y:number)=>({left:x-hw,right:x+hw,top:y-hh,bottom:y+hh});
+    let best={...label,x:x0,y:y0},bestScore=Infinity;
+    const consider=(x:number,y:number)=>{
+      x=clamp(x,minX,maxX);y=clamp(y,minY,maxY);
+      const box=rect(x,y),score=(x-label.x)**2+(y-label.y)**2;
+      if(score<bestScore&&!occupied.some(o=>intersects(box,o))){best={...label,x,y};bestScore=score;}
+    };
+    consider(x0,y0);
+    if(!Number.isFinite(bestScore)){
+      const xs=[x0,minX,maxX],ys=[y0,minY,maxY];
+      for(const o of occupied){xs.push(o.left-hw-margin-.5,o.right+hw+margin+.5);ys.push(o.top-hh-margin-.5,o.bottom+hh+margin+.5);}
+      for(const x of xs)for(const y of ys)consider(x,y);
+    }
+    occupied.push(rect(best.x,best.y));placed.push(best);
+  }
+  return placed;
+}

@@ -152,6 +152,21 @@ describe('circuit-dc-capacitor-mna visual helpers', () => {
     expect(formula?.latex).not.toContain('U_C');
   });
 
+  it('keeps the mixed-circuit law and three actual branch currents in narrow multiline formulas', () => {
+    const params = resolvePluginParams<CircuitParams>(circuitDcCapacitorMnaPlugin.paramSchema, {
+      topology: 'series-parallel-dynamic', emf: 12, internalR: 2, r1: 4, r2: 6, sliderR: 3
+    });
+    // Independent reference: Rp||R2 = 2 ohms, total resistance = 8 ohms.
+    const state = createInitialState(params);
+    expect(state.totalCurrent).toBeCloseTo(1.5, 10);
+    expect(state.branchCurrent1).toBeCloseTo(0.5, 10);
+    expect(state.branchCurrent2).toBeCloseTo(1, 10);
+    const formula = circuitDcCapacitorMnaPlugin.formatFormulas?.(state, params)[0];
+    expect(formula?.id).toBe('parallel-kcl');
+    expect(formula?.latex).toBe('\\begin{gathered}I=I_2+I_p\\\\ R_{eq}=R_1+\\frac{R_2R_p}{R_2+R_p}\\end{gathered}');
+    expect(formula?.substitutedLatex).toBe('\\begin{aligned}I&=1.500\\text{ A}\\\\ I_2&=0.500\\text{ A}\\\\ I_p&=1.000\\text{ A}\\end{aligned}');
+  });
+
   it('draws current particles in the signed branch direction and skips zero current', () => {
     const forward = createMockContext();
     drawCurrentParticles(forward, 'test-forward-branch', { x: 0, y: 0 }, { x: 100, y: 0 }, 1, 0);

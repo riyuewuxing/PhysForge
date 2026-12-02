@@ -170,7 +170,7 @@ const paramSchema: readonly ParamFieldSpec<CircuitParams>[] = [
     label: '电源内阻 r',
     unit: 'Ω',
     min: 0,
-    max: 5,
+    max: 10000,
     step: 0.2,
     defaultValue: 1
   },
@@ -180,7 +180,7 @@ const paramSchema: readonly ParamFieldSpec<CircuitParams>[] = [
     label: '定值电阻 R₁',
     unit: 'Ω',
     min: 1,
-    max: 20,
+    max: 10000,
     step: 1,
     defaultValue: 9
   },
@@ -209,7 +209,7 @@ const paramSchema: readonly ParamFieldSpec<CircuitParams>[] = [
     kind: 'number',
     label: '电容器电容 C',
     unit: 'F',
-    min: 0.01,
+    min: 0.000001,
     max: 0.5,
     step: 0.01,
     defaultValue: 0.05
@@ -245,7 +245,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "电源内阻 r",
         "unit": "Ω",
         "min": 0,
-        "max": 5,
+        "max": 10000,
         "step": 0.2,
         "precision": 2
       }
@@ -288,7 +288,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "电源内阻 r",
         "unit": "Ω",
         "min": 0,
-        "max": 5,
+        "max": 10000,
         "step": 0.2,
         "precision": 2
       }
@@ -310,7 +310,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "定值电阻 R₁",
         "unit": "Ω",
         "min": 1,
-        "max": 20,
+        "max": 10000,
         "step": 1,
         "precision": 2
       },
@@ -351,7 +351,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "paramKey": "capacitance",
         "label": "电容 C",
         "unit": "F",
-        "min": 0.01,
+        "min": 0.000001,
         "max": 0.5,
         "step": 0.01,
         "precision": 3
@@ -385,7 +385,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "label": "电源内阻 r",
         "unit": "Ω",
         "min": 0,
-        "max": 5,
+        "max": 10000,
         "step": 0.2,
         "precision": 2
       },
@@ -411,6 +411,25 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
 export function resolveCircuitSliceCamera(params:CircuitParams,width:number,height:number){
   const camera=params.topology==='divider-lamp'?dividerDefaultCamera(width,height,false):topologyCamera(width,height,false);
   return {scale:camera.scale,offsetX:camera.offsetRatioX*width,offsetY:camera.offsetRatioY*height};
+}
+
+/** The web workbench overlays its inspector; fit the measured unobscured
+ * lane without changing the canvas, world coordinates or standalone camera. */
+export function resolveCircuitWorkbenchCamera(params:CircuitParams,width:number,height:number,usableWidth:number,safeBottom?:number){
+  const reserve=usableWidth<width;
+  const camera=params.topology==='divider-lamp'?dividerDefaultCamera(width,height,reserve,usableWidth):topologyCamera(width,height,reserve,usableWidth);
+  const result={scale:camera.scale,offsetX:camera.offsetRatioX*width,offsetY:camera.offsetRatioY*height};
+  // An expanded scope may cover the lower part of a compact workbench. Fit
+  // the existing conservative diagram envelope only when it actually needs it.
+  // Manual cameras and offline slices never enter this automatic adjustment.
+  if(safeBottom===undefined||!Number.isFinite(safeBottom)||safeBottom>=height)return result;
+  const top=16,bottom=Math.max(top+1,safeBottom),base=Math.max(1,Math.min(width,height)*.24);
+  const upper=1.85,lower=1.46,center=height/2+result.offsetY;
+  if(center+lower*base*result.scale<=bottom)return result;
+  const scale=Math.max(.01,Math.min(result.scale,(bottom-top)/((upper+lower)*base)));
+  const ppm=base*scale;
+  const cy=Math.max(top+upper*ppm,Math.min(center,bottom-lower*ppm));
+  return {scale,offsetX:result.offsetX,offsetY:cy-height/2};
 }
 
 export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<CircuitParams, CircuitState>({
@@ -464,6 +483,14 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
   },
   exportDiagramIR: (state, params) => params.topology==='divider-lamp' ? exportDividerDiagram(params) : exportTopologyDiagram(state,params),
   paramSchema,
+  // Persist exact SI values while preserving ordinary classroom slider ranges.
+  getParamFields: p=>paramSchema.map(f=>{
+    if(f.kind!=='number')return f;
+    if(f.key==='internalR')return {...f,max:p.internalR<=5?5:10000,step:p.internalR<=5?.2:1};
+    if(f.key==='r1')return {...f,max:p.r1<=20?20:10000};
+    if(f.key==='capacitance')return p.capacitance<.01?{...f,min:1e-6,max:.01,step:.000001}:{...f,min:.01};
+    return f;
+  }),
   presets: [
     {
       id: 'divider-lamp-measurement',
@@ -613,8 +640,8 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
     }
     if(params.topology==='series-parallel-dynamic')return [{
       id:'parallel-kcl',label:'并联分流与等效电阻',
-      latex:'I=I_2+I_p,\\quad R_{eq}=R_1+\\frac{R_2R_p}{R_2+R_p}',
-      substitutedLatex:`I=${state.totalCurrent.toFixed(3)}\\text{ A},\\quad I_2=${state.branchCurrent1.toFixed(3)}\\text{ A},\\quad I_p=${state.branchCurrent2.toFixed(3)}\\text{ A}`
+      latex:'\\begin{gathered}I=I_2+I_p\\\\ R_{eq}=R_1+\\frac{R_2R_p}{R_2+R_p}\\end{gathered}',
+      substitutedLatex:`\\begin{aligned}I&=${state.totalCurrent.toFixed(3)}\\text{ A}\\\\ I_2&=${state.branchCurrent1.toFixed(3)}\\text{ A}\\\\ I_p&=${state.branchCurrent2.toFixed(3)}\\text{ A}\\end{aligned}`
     }];
     if(params.topology==='nonlinear-lamp-diode')return [{
       id:'nonlinear-load',label:params.switchClosed?'肖克利二极管（指数限幅近似）':'小灯泡幂律近似',
@@ -626,7 +653,7 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
         id: 'cap-charge',
         label: '电容电量与储能方程（一阶 RC 等效）',
         latex: 'Q = C \\cdot U_C, \\quad E_C = \\frac{1}{2} C U_C^2',
-        substitutedLatex: `U_C = ${state.capVoltage.toFixed(2)}\\text{ V},\\; Q = ${state.capCharge.toFixed(3)}\\text{ C},\\; I_C = ${state.capCurrent.toFixed(3)}\\text{ A}`
+        substitutedLatex: (params.capacitance<.01||params.r1>20||params.internalR>5)?`\\begin{aligned}U_C&=${state.capVoltage.toFixed(2)}\\,\\mathrm V\\\\Q&=${(state.capCharge*1e6).toPrecision(4)}\\,\\mu\\mathrm C\\\\I_C&=${(state.capCurrent*1e3).toPrecision(4)}\\,\\mathrm{mA}\\end{aligned}`:`U_C = ${state.capVoltage.toFixed(2)}\\text{ V},\\; Q = ${state.capCharge.toFixed(3)}\\text{ C},\\; I_C = ${state.capCurrent.toFixed(3)}\\text{ A}`
       }
     ];
   },
@@ -634,6 +661,6 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
     if(params.topology==='divider-lamp'){renderDivider(ctx,state,params,viewport,activeLayers);return;}
     renderTopology(ctx,state,params,viewport,activeLayers);
   }
-}), { liveFormulas,resolveCircuitSliceCamera });
+}), { liveFormulas,resolveCircuitSliceCamera,resolveCircuitWorkbenchCamera });
 
 export default circuitDcCapacitorMnaPlugin;

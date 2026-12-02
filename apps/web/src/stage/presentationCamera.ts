@@ -1,0 +1,93 @@
+import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
+import { fitAtomicCamera, type AtomicCameraWorldBounds } from './atomicCamera.js';
+import { QUANTUM_BOUNDS } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
+import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
+import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
+
+/** Bounds of the teaching diagram, not a restriction on a teacher's manual view.
+ * E01's field curves can continue outside the diagram; reserve the entire potential inset
+ * and the central charge/plate construction, rather than clipping the inset itself.
+ */
+export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCameraWorldBounds | null {
+  switch (id) {
+    case 'modern-photoelectric-compton': return QUANTUM_BOUNDS;
+    case 'thermo-cycles-kinetic-md': return THERMAL_BOUNDS;
+    case 'modern-rutherford-bohr': return p.mode==='rutherford'?RUTHERFORD_BOUNDS:null;
+    case 'exp-mechanics-error-lab': return {minX:-2.3,maxX:2.3,minY:-1.75,maxY:1.65};
+    case 'em-electrostatic-field':
+      return p.mode === 'dipole-point-charges'
+        ? { minX: -3.1, maxX: 3.1, minY: -2.15, maxY: 2.15 }
+        : { minX: -2.8, maxX: 2.8, minY: -1.65, maxY: 1.65 };
+    case 'stse-em-launch-regen-brake':
+      return p.mode === 'regen-brake'
+        ? { minX: -2.35, maxX: 2.35, minY: -1.4, maxY: 1.65 }
+        : { minX: -2.25, maxX: p.driveMode === 'constant-current' ? 3.25 : 2.25, minY: -1.45, maxY: 1.1 };
+    default: return null;
+  }
+}
+
+/** Known finite diagrams that need their entire teaching content in the ordinary workbench.
+ * Keep this separate from presentation framing: classroom layouts already have independent fits.
+ */
+export function workbenchDiagramBounds(id: string, p: ParamRecord): AtomicCameraWorldBounds | null {
+  switch(id) {
+    case 'em-electrostatic-field':
+      return p.mode==='dipole-point-charges' ? presentationDiagramBounds(id,p) : null;
+    case 'stse-em-launch-regen-brake': return presentationDiagramBounds(id,p);
+    case 'mech-dynamic-equilibrium': {
+      // M02: the 1.48 m construction, 1.12 m normalized force vectors,
+      // triangle origin x=2.25, and angle-plot right edge x=3.65.
+      // Use a fixed mode envelope so the view does not chase the quasi-static sweep.
+      const sphere=p.mode==='hemisphere-suspension';
+      const rod=p.mode==='hinged-rod'||p.mode==='fixed-rod';
+      return {minX:sphere?-2.65:rod?-2.3:-1.65,maxX:3.65,minY:rod?-1.95:-1.75,maxY:sphere?2.85:1.55};
+    }
+    case 'thermo-piston-gas-laws': return {minX:-2.38,maxX:2.38,minY:-1.45,maxY:1.57};
+    case 'exp-electrical-error-lab': return {minX:-2.25,maxX:2.25,minY:-2,maxY:1.76};
+    case 'exp-mechanics-error-lab': return {minX:-2.3,maxX:2.3,minY:-1.75,maxY:1.65};
+    case 'modern-nuclear-recoil-decay': return {minX:-2.4,maxX:2.4,minY:-1.84,maxY:1.6};
+    case 'stse-em-devices-suite':
+      return p.device==='cyclotron' ? {minX:-1.35,maxX:1.55,minY:-1.20,maxY:1.36} : null;
+    default: return null;
+  }
+}
+export function fitWorkbenchDiagram(viewport:Viewport,bounds:AtomicCameraWorldBounds,
+  panelLeft:number,dockTop:number,content:Parameters<typeof fitAtomicCamera>[2]=[],topInset=24) {
+  if(!Number.isFinite(panelLeft)||!Number.isFinite(dockTop))return null;
+  const safe={left:24,right:Math.min(viewport.width,panelLeft)-32,
+    top:topInset,bottom:Math.min(viewport.height,dockTop)-24};
+  if(safe.right-safe.left<180||safe.bottom-safe.top<140)return null;
+  return fitAtomicCamera(viewport,bounds,content,safe);
+}
+
+/** Only graph-rich T02/N01 opt in to this normal-workbench framing.
+ * Reserve measured floating instruments without changing the canvas or physics.
+ * A tiny remaining lane cannot honestly display the teaching diagram; leave the
+ * ordinary view available behind the closable inspector in that case.
+ */
+export function fitDenseWorkbenchDiagram(id: string, p: ParamRecord, viewport: Viewport,
+  panelLeft: number, dockTop: number) {
+  if (id !== 'modern-photoelectric-compton' && id !== 'thermo-cycles-kinetic-md') return null;
+  const bounds = presentationDiagramBounds(id, p);
+  if (!bounds || !Number.isFinite(panelLeft) || !Number.isFinite(dockTop)) return null;
+  const safe = {
+    left: 24, right: Math.min(viewport.width, panelLeft) - 32,
+    top: 24, bottom: Math.min(viewport.height, dockTop) - 32
+  };
+  if (safe.right - safe.left < 180 || safe.bottom - safe.top < 140) return null;
+  return fitAtomicCamera(viewport, bounds, [], safe);
+}
+
+/** The shell reserves the title, formula and controls outside these canvases.
+ * Fit the diagram in the actual stage, using the same transform for handles and physics.
+ * A fixed pixel margin also protects strokes and the ordinary label hit targets.
+ */
+export function fitPresentationDiagram(id: string, p: ParamRecord, viewport: Viewport) {
+  const bounds = presentationDiagramBounds(id, p);
+  if (!bounds) return null;
+  const margin = 24;
+  return fitAtomicCamera(viewport, bounds, [], {
+    left: margin, right: viewport.width - margin,
+    top: margin, bottom: viewport.height - margin
+  });
+}

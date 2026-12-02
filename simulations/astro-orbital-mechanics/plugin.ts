@@ -507,13 +507,13 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
       latex: 'r/r_1,\\quad v/v_{c1},\\quad e',
       substitutedLatex: `\\begin{aligned}r/r_1&=${(obs.rNorm ?? 0).toFixed(4)}\\\\v/v_{c1}&=${(obs.speedNorm ?? 0).toFixed(4)}\\\\e&=${(obs.eccentricity ?? 0).toFixed(4)}\\end{aligned}` }];
     items.push({id:'orbit-integrals',label:'归一化比机械能与比角动量',
-      latex:'\\varepsilon=\\tfrac12v^2-1/r,\\quad h_z=xv_y-yv_x',
+      latex:'\\begin{gathered}\\varepsilon=\\tfrac12v^2-1/r\\\\h_z=xv_y-yv_x\\end{gathered}',
       substitutedLatex: `\\begin{aligned}\\varepsilon&=${(obs.energyNorm??0).toFixed(5)}\\\\h_z&=${(obs.angularMomNorm??0).toFixed(5)}\\end{aligned}`});
     if (params.mode === 'hohmann-transfer') {
       const dv2 = state.hohmannPhase === 'circularized'
         ? `${(state.deltaV2SI / 1000).toFixed(3)}\\text{ km/s}` : '\\text{待点火}';
       items.push({ id: 'hohmann-dv', label: '霍曼转移实际脉冲速度增量',
-        latex: '\\Delta v_1=\\sqrt{GM/r_1}\\left(\\sqrt{2r_2/(r_1+r_2)}-1\\right)',
+        latex: '\\begin{gathered}\\Delta v_1=\\sqrt{GM/r_1}\\\\\\times\\left(\\sqrt{\\frac{2r_2}{r_1+r_2}}-1\\right)\\end{gathered}',
         substitutedLatex: `\\begin{aligned}\\Delta v_1&=${(state.deltaV1SI / 1000).toFixed(3)}\\text{ km/s}\\\\\\Delta v_2&=${dv2}\\end{aligned}` });
     } else if (state.sectors.length >= 2) {
       const previous = state.sectors[state.sectors.length - 2], last = state.sectors[state.sectors.length - 1];
@@ -523,6 +523,6 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
     }
     return items;
   }
-}), { orbitRenderSnapshot,binaryRocheFrameRadius,binaryRocheViewportFits,fitBinaryRocheViewport,storyDecks: orbitalStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 8.5, sceneDepthRadius: 8, default3DAzimuthRad: 0.5, default3DPolarRad: 0.92 } });
+}), { orbitAnalyticalGuide,orbitRenderSnapshot,binaryRocheFrameRadius,binaryRocheViewportFits,fitBinaryRocheViewport,storyDecks: orbitalStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 8.5, sceneDepthRadius: 8, default3DAzimuthRad: 0.5, default3DPolarRad: 0.92 } });
 
 export default astroOrbitalMechanicsPlugin;
