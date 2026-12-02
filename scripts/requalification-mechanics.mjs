@@ -1,4 +1,4 @@
-// T04 evidence sweep. Successful capture is NOT full event/physical/visual sign-off.
+// T04–T06 preset evidence sweep. Successful capture is NOT full event/physical/visual sign-off.
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -6,31 +6,70 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { simulationCatalog } from '../simulations/catalog.ts';
 import { startDistServer, launchBrowser } from './visual-audit.mjs';
-const signals={
+const mechanics={
   'astro-orbital-mechanics':'m10Rendered','mech-block-conveyor':'contactRendered',
   'mech-collision-recoil':'collisionRendered','mech-conical-turntable':'turntableRendered',
   'mech-constrained-velocity':'constrainedRendered','mech-dynamic-equilibrium':'equilibriumRendered',
   'mech-kinematics-chase':'chaseRendered','mech-projectile-coupling':'projectileRendered',
   'mech-shm-resonance':'shmRendered','mech-spring-separation':'springRendered','mech-vertical-circular':'verticalRendered',
 };
+const electromagnetism={
+  'builder-circuit-mna':'b2Rendered','builder-composite-em-field':'b1Time',
+  'em-3d-magnetic-fields':'magneticRendered','em-ac-field-oscilloscope':'acRendered',
+  'em-ac-generator-rms':'generatorRendered','em-capacitor-millikan':'capacitorRendered',
+  'em-eddy-vortex-field':'eddyRendered','em-electrostatic-field':'electroRendered',
+  'em-induction-double-rod':'inductionRendered','em-lc-rlc-oscillation':'lcRendered',
+  'em-transformer-grid':'transformerRendered','em-wireframe-rotation':'wireRendered',
+};
+const waveOpticsThermal={
+  'builder-optics-ray':'b3Rendered','optics-wave-interference':'waveOpticsRendered',
+  'thermo-cycles-kinetic-md':'thermalRendered','thermo-piston-gas-laws':'thermoRendered',
+  'wave-2d-ripple-fdtd':'rippleRendered','wave-vibration-coupling':'waveRendered',
+};
+const pack=process.env.V4_QUAL_PACK||'T04';
+const config={T04:[mechanics,58],T05:[electromagnetism,92],T06:[waveOpticsThermal,51]}[pack];
+assert.ok(config,'unsupported qualification pack');
+const [signals,expected]=config;
 const inventory=new Map(fs.readFileSync('docs/v4-visual-preset-inventory.tsv','utf8').trim().split('\n').slice(1).map(line=>{
   const [model,ids]=line.split('\t');return [model,ids.split(',')];
 }));
 const order=Object.keys(signals).flatMap(model=>inventory.get(model).map(preset=>[model,preset]));
-assert.equal(order.length,58);
+assert.equal(order.length,expected);
 assert.ok(Object.keys(signals).every(id=>simulationCatalog.some(entry=>entry.meta.id===id)));
 const shard=Number(process.env.T04_SHARD||'0'), parts=Number(process.env.T04_PARTS||'6');
 assert.ok(Number.isInteger(shard)&&Number.isInteger(parts)&&parts>0&&shard>=0&&shard<parts);
-const rows=order.filter((_,i)=>i%parts===shard);
-const out=process.env.PHYSFORGE_T04_OUT||'artifacts/t04/'+shard;
+const extended=pack==='T04'&&process.env.T04_MODE==='extended';
+const extendedTargets={
+  'kepler-ellipse-second-law':10,'hohmann-geo-transfer':12,
+  'brake-safe-margin':12,'catchup-acceleration':12,'both-braking-lock':14,
+  'small-angle-pendulum-reference':10,'large-angle-nonisochronous':12,
+  'damped-phase-spiral':12,'forced-resonance-peak':16,'undamped-resonance':16,
+  'light-rod-full-loop':8,'inner-loop-critical':9,
+};
+const selected=extended?order.filter(([,preset])=>Object.hasOwn(extendedTargets,preset)):order;
+const rows=selected.filter((_,i)=>i%parts===shard);
+const out=process.env.PHYSFORGE_T04_OUT||(extended?'artifacts/t04-extended/':'artifacts/'+pack.toLowerCase()+'/')+shard;
 fs.mkdirSync(out,{recursive:true});
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const report={source:sha,shard,parts,scheduled:rows.length,rows:[],errors:[],visual:'NOT_REVIEWED',status:'EVIDENCE_SWEEP_ONLY'};
+const report={source:sha,pack,shard,parts,extended,scheduled:rows.length,rows:[],errors:[],visual:'NOT_REVIEWED',status:'EVIDENCE_SWEEP_ONLY'};
 if(process.env.GITHUB_ACTIONS==='true'){
   report.dist=JSON.parse(fs.readFileSync('apps/web/dist/t02-build-provenance.json','utf8'));
-  assert.equal(report.dist.source,sha);
+  const product=process.env.PHYSFORGE_PRODUCT_SHA||sha;
+  assert.equal(report.dist.source,product);
   assert.equal(report.dist.indexSha256,hash(fs.readFileSync('apps/web/dist/index.html')));
+  if(product!==sha){
+    const changes=execFileSync('git',['diff','--name-only',product,sha],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+    assert.ok(changes.every(x=>/^(?:scripts\/|docs\/|\.github\/workflows\/)/.test(x)),'cannot reuse older product dist after a runtime change');
+    assert.equal(execFileSync('git',['merge-base',product,sha],{encoding:'utf8'}).trim(),product);
+  }
+  const dir='apps/web/dist';
+  const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+    const f=path.join(p,e.name);
+    return e.isDirectory()?walk(f):f.endsWith('/t02-build-provenance.json')?[]:[[path.relative(dir,f),hash(fs.readFileSync(f))]];
+  });
+  assert.equal(report.dist.distSha256,hash(JSON.stringify(walk(dir))));
+  report.product=product;
 }
 const {server,origin}=await startDistServer();
 let browser;
@@ -41,11 +80,12 @@ try{
     const samples=[];window.__pfMechanicsSequence=samples;
     let previous;
     const tick=()=>{
-      const box=document.querySelector('[data-testid=simulation-canvas]');
       const key=window.__pfMechanicsSignal;
+      const target=key==='magneticRendered'?'three-stage-container':'simulation-canvas';
+      const box=document.querySelector('[data-testid="'+target+'"]');
       const raw=key&&box?.dataset[key];
       if(raw&&raw!==previous&&samples.length<600){
-        const x=JSON.parse(raw);
+        const x=key==='b1Time'?{t:Number(raw),view:JSON.parse(box.dataset.b1Viewport||'null')}:JSON.parse(raw);
         samples.push({ms:performance.now(),x});
         previous=raw;
       }
@@ -70,11 +110,14 @@ try{
       await select.selectOption(preset);
       assert.equal(await select.inputValue(),preset);
       await page.evaluate(key=>{window.__pfMechanicsSignal=key;},row.marker);
-      const stage=test('simulation-canvas'),top=test('topbar'),play=top.getByTestId('btn-play-pause');
-      await page.waitForFunction(key=>!!document.querySelector('[data-testid=simulation-canvas]')?.dataset[key],row.marker);
-      const read=()=>stage.evaluate((node,key)=>JSON.parse(node.dataset[key]),row.marker);
+      const stageId=row.marker==='magneticRendered'?'three-stage-container':'simulation-canvas';
+      const stage=test(stageId),top=test('topbar'),play=top.getByTestId('btn-play-pause');
+      const marked=()=>page.waitForFunction(({key,stageId})=>!!document.querySelector('[data-testid="'+stageId+'"]')?.dataset[key],{key:row.marker,stageId});
+      await marked();
+      const read=()=>stage.evaluate((node,key)=>key==='b1Time'?{t:Number(node.dataset[key]),view:JSON.parse(node.dataset.b1Viewport||'null')}:JSON.parse(node.dataset[key]),row.marker);
       const capture=async phase=>{
         await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+        await marked();
         const state=await read();
         const file=[model,preset,phase].join('--')+'.png';
         const screenshot=await page.screenshot({path:path.join(out,file)});
@@ -93,20 +136,21 @@ try{
           if(await play.getAttribute('aria-label')!=='暂停')await play.click();
           await page.waitForFunction(target=>{
             const h=document.querySelector('[data-testid=topbar]');const t=h?.textContent?.match(/(?:t\*?\s*=|演示时间)\s*([\d.]+)/);
-            const a=document.querySelector('[data-testid=simulation-canvas]');
-            const json=a?.dataset[window.__pfMechanicsSignal];
+            const key=window.__pfMechanicsSignal;
+            const a=document.querySelector('[data-testid="'+(key==='magneticRendered'?'three-stage-container':'simulation-canvas')+'"]');
+            const json=a?.dataset[key];
             const now=json&&JSON.parse(json);
-            return (t&&Number(t[1])>=target)||now?.terminal===1;
-          },target,{timeout:9000});
+            return (t&&Number(t[1])>=target)||now?.terminal===1||now?.domainHalted===true;
+          },target,{timeout:Math.max(9000,1000*target+4000)});
           if(await play.getAttribute('aria-label')==='暂停')await play.click();
         };
         await runUntil(.7);
         await capture('middle');
         const middle=await read();
-        if(middle.terminal!==1)await runUntil(2.8);
+        if(middle.terminal!==1&&middle.domainHalted!==true)await runUntil(extended?extendedTargets[preset]:2.8);
         const end=await capture('observed-running-state');
         row.time=await clock(page);
-        row.animation=Number(row.time)>0||end.terminal===1?'CAPTURED':'NO_PROGRESS';
+        row.animation=Number(row.time)>0||end.terminal===1||end.domainHalted===true?'CAPTURED':'NO_PROGRESS';
         assert.equal(row.animation,'CAPTURED');
         if(model==='mech-block-conveyor'&&end.coMovingLocked===1&&typeof end.vBlock==='number'&&typeof end.vCarrier==='number'){
           assert.ok(Math.abs(end.vBlock-end.vCarrier)<1e-8,'co-moving lock does not share velocity');
@@ -118,7 +162,19 @@ try{
         }
       } else {
         row.animation='STATIC_OR_DISABLED_UNCLASSIFIED';
-        // Disable play is an observation, not a proof this preset is static.
+        // For the independent static families exercise a real enabled slider
+        // when available, but record whether the marker responds rather than
+        // assuming a static classification from a disabled button alone.
+        const slider=page.locator('[data-testid=right-control-panel] input[type=range]:enabled').first();
+        if(await slider.isVisible()){
+          const before=await slider.inputValue();
+          await slider.focus();await slider.press('ArrowRight');
+          if(await slider.inputValue()===before)await slider.press('ArrowLeft');
+          const after=await slider.inputValue();
+          row.staticAdjustment={id:await slider.getAttribute('id'),before,after};
+          if(before!==after)await capture('parameter-boundary');
+          await select.selectOption(preset);
+        }
       }
       row.sequence=await page.evaluate(()=>window.__pfMechanicsSequence);
       if(row.animation==='CAPTURED')assert.ok(row.sequence.length>=2);
@@ -129,7 +185,7 @@ try{
       await page.screenshot({path:path.join(out,[model,preset,'error'].join('--')+'.png')});
     }catch{}}
     finally{
-      console.log('T04 EVIDENCE',model,preset,row.frames.length,row.errors.join(' | '));
+      console.log(pack+' EVIDENCE',model,preset,row.frames.length,row.errors.join(' | '));
       fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
     }
   }

@@ -1,0 +1,178 @@
+{
+  "product": "e01c4f0ac045b1271dd9f03732647743e2cc57f5",
+  "source": "Dot cloud immutable dist; GitHub same-product rerun pending",
+  "rows": [
+    {
+      "preset": "kepler-ellipse-second-law",
+      "time": 10.39,
+      "sample_count": 226,
+      "orbit_phase": "parking",
+      "orbit_events": [],
+      "meet_count": null,
+      "co_velocity_count": null,
+      "measured_period": null,
+      "derailed": null,
+      "picture": "0ca859e7eac84b811c41784ad74ed36e7e9a5d49f396fb970fc1ae38264a7730"
+    },
+    {
+      "preset": "catchup-acceleration",
+      "time": 12.46,
+      "sample_count": 355,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": 1,
+      "co_velocity_count": 1,
+      "measured_period": null,
+      "derailed": null,
+      "picture": "6c5a6b7086e45357a3401183ada695c52c779403df3049389181d51974b3ceb5"
+    },
+    {
+      "preset": "large-angle-nonisochronous",
+      "time": 12.4,
+      "sample_count": 347,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": null,
+      "co_velocity_count": null,
+      "measured_period": 2.359558973212902,
+      "derailed": null,
+      "picture": "470d03f6123735595e8c80c9c345498d45d3412fedf2b7144e0295db3a9e6bff"
+    },
+    {
+      "preset": "undamped-resonance",
+      "time": 16.44,
+      "sample_count": 468,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": null,
+      "co_velocity_count": null,
+      "measured_period": 2.30340484411753,
+      "derailed": null,
+      "picture": "fd8d372eafab722d76a9a702a09c01f4272d627c85be591d4b9e6d88f70a4ce8"
+    },
+    {
+      "preset": "hohmann-geo-transfer",
+      "time": 12.24,
+      "sample_count": 298,
+      "orbit_phase": "circularized",
+      "orbit_events": [
+        {
+          "id": "hohmann-burn-1",
+          "time": 0,
+          "label": "近地点点火 Δv₁ 进入霍曼转移椭圆",
+          "position": {
+            "x": 1,
+            "y": 0
+          },
+          "metrics": {
+            "deltaV1SI": 1419.974027697498
+          }
+        },
+        {
+          "id": "hohmann-burn-2-1",
+          "time": 6.963430649818156,
+          "label": "远地点二次点火 Δv₂ 圆化轨道",
+          "position": {
+            "x": -2.3999999996611083,
+            "y": -9.78692632871269e-10
+          },
+          "metrics": {
+            "rApoNorm": 2.3999999996611083,
+            "deltaV2SI": 1135.087378756583,
+            "tNorm": 6.963430649818838,
+            "bracketWidth": 6.208817162657587e-11
+          }
+        }
+      ],
+      "meet_count": null,
+      "co_velocity_count": null,
+      "measured_period": null,
+      "derailed": null,
+      "picture": "85c15bee7948bf5057cc75da4f1ca7c95f76ffffc2aa54215daa336c3b37f6bd"
+    },
+    {
+      "preset": "both-braking-lock",
+      "time": 14.34,
+      "sample_count": 412,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": 1,
+      "co_velocity_count": 1,
+      "measured_period": null,
+      "derailed": null,
+      "picture": "200c677f5f83b9f0fd368ddfd3a908a5d29ff2e27fb561543c44c8bf93ab5aef"
+    },
+    {
+      "preset": "damped-phase-spiral",
+      "time": 12.36,
+      "sample_count": 353,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": null,
+      "co_velocity_count": null,
+      "measured_period": 2.013899814089024,
+      "derailed": null,
+      "picture": "6c958b2d10e8b0879d2982872224d6f1089f73d0e897bf865f8fdadb249ab11b"
+    },
+    {
+      "preset": "light-rod-full-loop",
+      "time": 8.41,
+      "sample_count": 230,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": null,
+      "co_velocity_count": null,
+      "measured_period": null,
+      "derailed": 0,
+      "picture": "5ab909d77906c1d71f37de13b6a2d22c48ad923676aa81b863f598471b1570d4"
+    },
+    {
+      "preset": "brake-safe-margin",
+      "time": 12.32,
+      "sample_count": 313,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": 0,
+      "co_velocity_count": 1,
+      "measured_period": null,
+      "derailed": null,
+      "picture": "b87c25e6baa83b14f1217a2068299b6099281664f14db64ecfcc03098dc1f29d"
+    },
+    {
+      "preset": "small-angle-pendulum-reference",
+      "time": 10.35,
+      "sample_count": 290,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": null,
+      "co_velocity_count": null,
+      "measured_period": 2.0072427825380235,
+      "derailed": null,
+      "picture": "abef7a37532a42f8dd4e4a7d0d85d9e0a7a610b7f73b93759bd9e7970892f390"
+    },
+    {
+      "preset": "forced-resonance-peak",
+      "time": 16.44,
+      "sample_count": 471,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": null,
+      "co_velocity_count": null,
+      "measured_period": 2.0500549819322327,
+      "derailed": null,
+      "picture": "5899faa84a88ca83fbdad6b8753a4c0734972accaaf3c6aa4706de0a7b354248"
+    },
+    {
+      "preset": "inner-loop-critical",
+      "time": 9.12,
+      "sample_count": 258,
+      "orbit_phase": null,
+      "orbit_events": null,
+      "meet_count": null,
+      "co_velocity_count": null,
+      "measured_period": null,
+      "derailed": 0,
+      "picture": "1bb18234df35b8e5e42a82d678f2fa780bb31e75b5b20cea9720e6886f84508e"
+    }
+  ]
+}
