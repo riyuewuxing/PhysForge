@@ -120,11 +120,86 @@ function aiVaultOfflineToolPlugin(): Plugin {
   };
 }
 
+/**
+ * Temporary, version-bound SDK compatibility patch. See upstream #12679/#12684.
+ * Change only App's lifecycle registration; the helper's returned remover
+ * continues to close over the same event name and handler. Never monkey-patch
+ * browser event APIs or relax Permissions-Policy in the running application.
+ * Remove after adopting an upstream stable release with this fix.
+ */
+function excalidrawPagehidePlugin(): Plugin {
+  const root=fs.realpathSync(path.resolve(__dirname,'node_modules/@excalidraw/excalidraw'));
+  const version=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version;
+  if(version!=='0.18.1')throw new Error('Review Excalidraw pagehide patch for SDK '+version);
+  const target=/(?:[$\w]+\.UNLOAD|["']unload["'])(?:\s*\/\*[^*]*\*\/)?(?=\s*,\s*this\.onUnload\b)/g;
+  const files=new Map<string,string>();
+  function scan(dir:string):void{
+    if(!fs.existsSync(dir))return;
+    for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+      const file=path.join(dir,entry.name);
+      if(entry.isDirectory())scan(file);
+      else if(entry.isFile()&&/\.(?:m?js)$/.test(entry.name)){
+        const code=fs.readFileSync(file,'utf8'),matches=[...code.matchAll(target)];
+        if(matches.length){
+          if(matches.length!==1)throw new Error('Ambiguous Excalidraw lifecycle site: '+file);
+          files.set(fs.realpathSync(file),matches[0]![0]);
+        }
+      }
+    }
+  }
+  for(const variant of ['prod','dev']){
+    const before=files.size;
+    scan(path.join(root,'dist',variant));
+    if(variant==='prod'&&files.size-before!==1)throw new Error('Expected exactly one published SDK lifecycle site in dist/prod, found '+(files.size-before));
+    if(variant==='dev'&&fs.existsSync(path.join(root,'dist',variant))&&files.size-before!==1)throw new Error('Expected exactly one SDK lifecycle site in dist/dev, found '+(files.size-before));
+  }
+  const seen=new Set<string>();
+  const identify=(id:string)=>{
+    const filename=id.split('?')[0]!;
+    if(!filename.replace(/\\/g,'/').includes('/@excalidraw/excalidraw/')||!fs.existsSync(filename))return undefined;
+    const real=fs.realpathSync(filename);
+    return files.has(real)?real:undefined;
+  };
+  function patch(code:string,file:string):string{
+    const hits=[...code.matchAll(target)];
+    if(hits.length!==1||hits[0]![0]!==files.get(file))throw new Error('Excalidraw lifecycle source changed: '+file);
+    seen.add(file);
+    console.info('[physforge] Excalidraw 0.18.1 pagehide patch: '+path.relative(root,file));
+    return code.replace(target,'"pagehide"');
+  }
+  return {
+    name:'physforge-excalidraw-pagehide',
+    enforce:'pre',
+    // Vite dev dependency optimization otherwise bypasses ordinary transforms.
+    config(){
+      return {optimizeDeps:{esbuildOptions:{plugins:[{
+        name:'physforge-excalidraw-pagehide',
+        setup(build){
+          build.onLoad({filter:/\.(?:m?js)$/},args=>{
+            const file=identify(args.path);
+            if(!file)return undefined;
+            return {contents:patch(fs.readFileSync(file,'utf8'),file),loader:'js',resolveDir:path.dirname(file)};
+          });
+        }
+      }]}}};
+    },
+    transform(code,id){
+      const file=identify(id);
+      if(!file)return null;
+      return {code:patch(code,file),map:null};
+    },
+    buildEnd(error){
+      if(!error&&!seen.size&&this.meta.watchMode===false) this.error('Excalidraw pagehide patch did not reach the bundle');
+    }
+  };
+}
+
 export default defineConfig({
   base: normalizedBasePath,
   plugins: [
     react(),
     tailwindcss(),
+    excalidrawPagehidePlugin(),
     excalidrawOfflineAssetsPlugin(),
     aiVaultOfflineToolPlugin(),
     VitePWA({

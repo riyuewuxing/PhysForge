@@ -57,7 +57,8 @@ function startSubpathServer() {
 
       response.writeHead(200, {
         'Content-Type': mimeTypes[path.extname(filePath).toLowerCase()] ?? 'application/octet-stream',
-        'X-Content-Type-Options': 'nosniff'
+        'X-Content-Type-Options': 'nosniff',
+        'Permissions-Policy': 'unload=()'
       });
       fs.createReadStream(filePath).pipe(response);
     });
@@ -172,6 +173,17 @@ async function main() {
 
     await page.addInitScript(() => {
       window.__CAPTURED_BLOBS = [];
+      const add=EventTarget.prototype.addEventListener,remove=EventTarget.prototype.removeEventListener;
+      const rows=[];
+      window.__PF_LIFECYCLE=rows;
+      EventTarget.prototype.addEventListener=function(type,listener,...options){
+        if(this===window&&(type==='pagehide'||type==='unload'))rows.push({type,listener,active:true,stack:new Error().stack});
+        return Reflect.apply(add,this,[type,listener,...options]);
+      };
+      EventTarget.prototype.removeEventListener=function(type,listener,...options){
+        if(this===window&&(type==='pagehide'||type==='unload'))for(const row of rows)if(row.type===type&&row.listener===listener)row.active=false;
+        return Reflect.apply(remove,this,[type,listener,...options]);
+      };
       const createObjectURL = URL.createObjectURL.bind(URL);
       URL.createObjectURL = (value) => {
         if (value instanceof Blob) window.__CAPTURED_BLOBS.push(value);
@@ -179,7 +191,8 @@ async function main() {
       };
     });
 
-    await page.goto(`${origin}${basePrefix}`, { waitUntil: 'networkidle' });
+    const initialResponse=await page.goto(`${origin}${basePrefix}`, { waitUntil: 'networkidle' });
+    if(initialResponse?.headers()['permissions-policy']!=='unload=()')throw new Error('Explicit unload deny policy missing');
     await page.waitForSelector('[data-testid="simulation-canvas"]', { timeout: 15000 });
     // Start the fixed-step loop so the canvas produces advancing frames in headless browsers.
     await page.getByTestId('btn-play-pause').click();
@@ -316,10 +329,16 @@ async function main() {
     await page.getByTestId('btn-close-export-studio').click();
 
     // Regression: the tools popup must not obscure the annotation toolbar.
+    const lifecycleBefore=await page.evaluate(()=>window.__PF_LIFECYCLE.length);
     await page.getByTestId('btn-tools-menu').click();
     await page.getByTestId('btn-annotation').click();
     const annotation = page.getByTestId('excalidraw-overlay');
     await annotation.waitFor({ state: 'visible', timeout: 30000 });
+    await page.waitForFunction(before=>window.__PF_LIFECYCLE.slice(before).some(row=>row.type==='pagehide'&&row.active),lifecycleBefore);
+    const lifecycleAfter=await page.evaluate(before=>window.__PF_LIFECYCLE.slice(before).map(({type,active,stack})=>({type,active,stack})),lifecycleBefore);
+    if(lifecycleAfter.some(row=>row.type==='unload'))throw new Error('Deprecated unload registered during annotation mount');
+    // Dispatch the lifecycle callback, then verify the actual editor/export still works.
+    await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:false})));
     await page.getByTestId('tools-menu').waitFor({ state: 'detached' });
     if (await page.getByTestId('btn-tools-menu').getAttribute('aria-expanded') !== 'false') {
       throw new Error('Annotation opened without closing the tools popup');
@@ -337,6 +356,8 @@ async function main() {
     }
     await annotation.getByRole('button', { name: '退出板书', exact: true }).click();
     await annotation.waitFor({ state: 'detached' });
+    await page.waitForFunction(before=>window.__PF_LIFECYCLE.slice(before).every(row=>!row.active),lifecycleBefore);
+    console.log('ANNOTATION_LIFECYCLE: PASS',JSON.stringify(lifecycleAfter));
     if (await page.getByTestId('tools-menu').count()) throw new Error('Annotation exit restored the obscuring tools popup');
     console.log('ANNOTATION_MENU_EXPORT: PASS', { pngBytes: annotationPng.length });
     await page.getByTestId('rail-btn-catalog').click();
@@ -455,11 +476,9 @@ async function main() {
       throw new Error(JSON.stringify({ consoleErrors, pageErrors, failedResponses, externalRequests }, null, 2));
     }
 
-    console.log('E2E_SUBPATH_AND_EXPORT: PASS', {
-      directWebmBytes: directRecorderCheck.size,
-      pngBytes: pngCheck.size,
-      drawerWebmBytes: webmCheck.size
-    });
+    const report={candidate:process.env.CANDIDATE_SHA??null,directWebmBytes:directRecorderCheck.size,pngBytes:pngCheck.size,drawerWebmBytes:webmCheck.size,annotationPngBytes:annotationPng.length,morphReport,lifecycleAfter,consoleErrors,pageErrors,failedResponses,externalRequests};
+    if(process.env.PHYSFORGE_DELIVERY_REPORT){fs.mkdirSync(path.dirname(process.env.PHYSFORGE_DELIVERY_REPORT),{recursive:true});fs.writeFileSync(process.env.PHYSFORGE_DELIVERY_REPORT,JSON.stringify(report,null,2));}
+    console.log('E2E_SUBPATH_AND_EXPORT: PASS',report);
     await context.close();
   } finally {
     if (browser) await browser.close();
