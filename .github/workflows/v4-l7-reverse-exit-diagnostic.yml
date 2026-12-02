@@ -1,4 +1,4 @@
-name: V4 L7 trusted-pointer closure
+name: V4 L7 E10 narrow touch gate
 on:
   pull_request:
     branches: ['cloud/v4-l7-final']
@@ -10,10 +10,10 @@ concurrency:
   group: v4-l7-reverse-exit-diagnostic
   cancel-in-progress: true
 jobs:
-  lifecycle:
+  narrow-touch:
     if: github.event.pull_request.head.ref == 'cloud/v4-l7-reverse-exit-diagnostic'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,7 @@ jobs:
           repository: riyuewuxing/PhysForge
           run-id: 46820370291
           github-token: ${{ github.token }}
-      - name: Validate exact source and reused build hash
+      - name: Verify frozen build
         run: |
           node --input-type=module <<'JS'
           import fs from 'node:fs';
@@ -46,73 +46,119 @@ jobs:
           assert.equal(m.source,'ad3d613b8a60c1a58f332ddabd2a0a5813badbec');
           assert.equal(m.indexSha256,'5b1dae03f19d23d3516fcc07afbcde3ac771601eb56e81cc51cc108d3ede671f');
           assert.equal(createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'),m.indexSha256);
-          console.log('Verified frozen build:',m);
           JS
-      - name: Prepare permanent test-only correction and focused execution copy
+      - name: Actual phone and tablet touch-emulation interactions
+        timeout-minutes: 5
         run: |
           mkdir -p artifacts/ui-audit
           python - <<'PY'
           from pathlib import Path
-          p=Path('scripts/presentation-renderer-audit.mjs')
-          s=p.read_text()
-          def replace(a,b):
-              global s
-              assert s.count(a)==1,(a[:100],s.count(a))
-              s=s.replace(a,b)
-          replace("export async function auditPresentationRendererExit(browser,origin,outDir){","// Real Playwright mouse input, with a DOM hit test and a trusted-event receipt.\nasync function hitClick(page,locator,id){\n  const point=await locator.evaluate(el=>{\n    const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;\n    const hit=document.elementFromPoint(x,y);\n    return {x,y,hit:!!hit&&el.contains(hit),disabled:!!el.disabled};\n  });\n  assert(point.hit&&!point.disabled,'pointer must hit enabled '+id+': '+JSON.stringify(point));\n  const n=await page.evaluate(()=>window.__pfPointerTrace.length);\n  await page.mouse.click(point.x,point.y);\n  const events=await page.evaluate(n=>window.__pfPointerTrace.slice(n),n);\n  assert.equal(events.length,1,'exactly one click event for '+id);\n  assert.deepEqual(events[0],{id,trusted:true});\n  return events[0];\n}\n\nexport async function auditPresentationRendererExit(browser,origin,outDir){")
-          replace("      await installProbe(page);","      await installProbe(page);\n      if(code==='S01-reverse-exit'||code==='S01-real-pointer-flat')await page.addInitScript(()=>{\n        window.__pfPointerTrace=[];\n        document.addEventListener('click',event=>{\n          const id=event.target instanceof Element?event.target.closest('[data-testid]')?.getAttribute('data-testid'):null;\n          if(id&&['btn-view-3d-fullscreen','btn-view-3d','btn-tools-menu'].includes(id))window.__pfPointerTrace.push({id,trusted:event.isTrusted});\n        },true);\n      });\n      if(code==='S01-reverse-exit')await page.clock.install();")
-          replace("      const beforeCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);\n      try{\n        await page.getByTestId('btn-view-3d-fullscreen').click();\n        await page.waitForFunction(()=>{const t=Number(document.querySelector('[data-testid=\"three-stage-container\"]')?.dataset.morphT);return t>.005&&t<.35;});\n        await page.keyboard.press('Escape');await waitMode(page,'studio');\n        const toggle=page.getByTestId('btn-view-3d'),menu=page.getByTestId('btn-tools-menu');\n        if(!await toggle.isVisible())await menu.click({force:true});","      const beforeCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);\n      let paused=false;\n      try{\n        // Exercise reversal at a known animation state instead of relying on\n        // software-renderer scheduling or multiple RPCs fitting into 750 ms.\n        const poll=async(fn)=>{for(let i=0;i<100;i++){if(await page.evaluate(fn))return;await new Promise(r=>setTimeout(r,25));}throw Error('DOM state not observed while clock paused');};\n        await page.clock.pauseAt(new Date((await page.evaluate(()=>Date.now()))+2000));\n        paused=true;\n        await hitClick(page,page.getByTestId('btn-view-3d-fullscreen'),'btn-view-3d-fullscreen');\n        await poll(()=>document.querySelector('[data-testid=btn-view-3d-fullscreen]')?.textContent?.includes('3D 空间'));\n        await page.clock.runFor(280);\n        const progress=Number(await stage.getAttribute('data-morph-t'));\n        assert(progress>.005&&progress<.35,'controlled intermediate progress '+progress);\n        await page.keyboard.press('Escape');\n        await poll(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='studio');\n        const toggle=page.getByTestId('btn-view-3d'),menu=page.getByTestId('btn-tools-menu');\n        if(!await toggle.isVisible()){\n          await hitClick(page,menu,'btn-tools-menu');\n          await poll(()=>{const b=document.querySelector('[data-testid=btn-view-3d]');return !!b&&b.getBoundingClientRect().width>0&&getComputedStyle(b).visibility!=='hidden';});\n        }")
-          replace("        await toggle.click({force:true});\n        await page.waitForFunction(id=>","        await hitClick(page,toggle,'btn-view-3d');\n        await poll(()=>document.querySelector('[data-testid=btn-view-3d]')?.textContent?.includes('切回 2D'));\n        await page.clock.resume();paused=false;\n        await page.waitForFunction(id=>")
-          replace("        return {old,replacement,atReverse,beforeCount,afterCount,retirement,before,after};\n      }finally{await page.evaluate(()=>window.__pfRendererLife.release());}","        const pointerTrace=await page.evaluate(()=>window.__pfPointerTrace);\n        return {old,replacement,atReverse,beforeCount,afterCount,retirement,before,after,pointerTrace,clock:'controlled'};\n      }finally{if(paused)await page.clock.resume();await page.evaluate(()=>window.__pfRendererLife.release());}")
-          replace("    await runCase('E10-cross-model-lesson'","    // Separate real-time user input test: do not mock the animation clock.\n    await runCase('S01-real-pointer-flat','stse-tokamak-magnetic-mirror','tokamak-helical-confinement',async page=>{\n      const old=await enterStage(page),stage=page.getByTestId(STAGE),canvas=stage.locator('canvas');\n      const rect=await canvas.boundingBox();assert(rect);\n      await page.mouse.move(rect.x+rect.width*.35,rect.y+rect.height*.44);\n      await page.mouse.down();await page.mouse.move(rect.x+rect.width*.35+70,rect.y+rect.height*.44+31,{steps:12});await page.mouse.up();\n      await page.waitForFunction(()=>{const s=document.querySelector('[data-testid=\"three-stage-container\"]');return s?.dataset.s01AutoFit==='false'&&s?.dataset.s01OrbitPhase==='idle';});\n      const before=await stage.evaluate(s=>JSON.parse(s.dataset.s01Rendered));\n      await canvas.evaluate(c=>window.__pfRendererLife.hold(c));\n      const beforeCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);\n      try{\n        await hitClick(page,page.getByTestId('btn-view-3d-fullscreen'),'btn-view-3d-fullscreen');\n        await page.waitForFunction(()=>document.querySelector('[data-testid=btn-view-3d-fullscreen]')?.textContent?.includes('3D 空间'));\n        await stage.waitFor({state:'detached',timeout:20000});\n        await page.waitForFunction(()=>document.querySelector('[data-testid=simulation-canvas]')?.dataset.s01Time!==undefined);\n        await page.waitForFunction(id=>{const r=window.__pfRendererLife.retirement();return r?.id===id&&r.isLost&&r.lost===1&&!r.connected;},old,{timeout:10000});\n        const flat=page.getByTestId('simulation-canvas');\n        const flatTime=Number(await flat.getAttribute('data-s01-time'));\n        assert(Number.isFinite(flatTime)&&Math.abs(flatTime-before.t)<1e-8);\n        assert.equal(await flat.getAttribute('data-s01-auto-fit'),'false');\n        assert.equal(await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length),beforeCount);\n        const retirement=await page.evaluate(()=>window.__pfRendererLife.retirement());\n        assert.equal(retirement.draws,retirement.drawsAtLoss);\n        await hitClick(page,page.getByTestId('btn-view-3d-fullscreen'),'btn-view-3d-fullscreen');\n        const replacement=await waitDrawing(page,old);await waitSpatial(page);\n        const after=await stage.evaluate(s=>JSON.parse(s.dataset.s01Rendered));\n        assert.deepEqual(after,before);\n        const afterCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);\n        assert.equal(afterCount,beforeCount+1);\n        const pointerTrace=await page.evaluate(()=>window.__pfPointerTrace);\n        return {old,replacement,beforeCount,afterCount,flatTime,retirement,before,after,pointerTrace,clock:'realtime'};\n      }finally{await page.evaluate(()=>window.__pfRendererLife.release());}\n    });\n    await runCase('E10-cross-model-lesson'")
-          replace("    assert.equal(report.cases.length,13);","    assert.equal(report.cases.length,14);")
-          p.write_text(s)
+          s=Path('scripts/visual-audit.mjs').read_text()
+          marker='async function canvasFingerprint('
+          assert s.count(marker)==1
+          Path('scripts/l7-narrow-touch-audit.mjs').write_text(s[:s.index(marker)])
           PY
-          node --check scripts/presentation-renderer-audit.mjs
-          git diff --check
-          git diff -- scripts/presentation-renderer-audit.mjs > artifacts/ui-audit/proposed-harness.patch
-          cp scripts/presentation-renderer-audit.mjs artifacts/ui-audit/proposed-presentation-renderer-audit.mjs
-          sha256sum artifacts/ui-audit/proposed-presentation-renderer-audit.mjs
-          python - <<'PY'
-          from pathlib import Path
-          p=Path('scripts/presentation-renderer-audit.mjs')
-          s=p.read_text()
-          a='    const context=await browser.newContext({viewport:{width:1024,height:768},deviceScaleFactor:1,serviceWorkers:\'block\'});'
-          assert s.count(a)==1
-          s=s.replace(a,"    if(!['S01-reverse-exit','S01-real-pointer-flat'].includes(code))return;\n"+a)
-          assert s.count('    assert.equal(report.cases.length,14);')==1
-          s=s.replace('    assert.equal(report.cases.length,14);','    assert.equal(report.cases.length,2);')
-          p.write_text(s)
-          PY
-          node --check scripts/presentation-renderer-audit.mjs
-      - name: Verify trusted pointer in realtime and controlled reversal
-        env:
-          PHYSFORGE_VISUAL_FOCUS: PRESENTATIONEXIT
-          PHYSFORGE_VISUAL_PHASE: online
-        run: |
-          set -o pipefail
-          node scripts/visual-audit.mjs 2>&1 | tee artifacts/ui-audit/pointer-lifecycle.log
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import assert from 'node:assert/strict';
-          const r=JSON.parse(fs.readFileSync('artifacts/ui-audit/summary-presentation-exit.json','utf8'));
-          assert.equal(r.pass,true);
-          assert.equal(r.cases.length,2);
-          assert.deepEqual(r.errors,[]);
-          assert.deepEqual(r.externalRequests,[]);
-          for(const c of r.cases){
-            assert(c.pointerTrace.length>=2&&c.pointerTrace.every(e=>e.trusted));
-            assert.equal(c.retirement.lost,1);
-            assert.equal(c.retirement.isLost,true);
-            assert.equal(c.afterCount,c.beforeCount+1);
-          }
-          console.log('S01_REAL_AND_CONTROLLED_POINTER_PASS');
+          cat >> scripts/l7-narrow-touch-audit.mjs <<'JS'
+          
+          const report={source:'ad3d613b8a60c1a58f332ddabd2a0a5813badbec',scope:'Chromium touch viewport emulation, not real iPad or phone',started:new Date().toISOString(),cases:[]};
+          fs.mkdirSync(OUT_DIR,{recursive:true});
+          const save=()=>fs.writeFileSync(path.join(OUT_DIR,'narrow-touch-report.json'),JSON.stringify(report,null,2));
+          const {server,origin}=await startDistServer();
+          let browser;
+          const assert=(await import('node:assert/strict')).default;
+          const intersect=(a,b)=>a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom;
+          const inside=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
+          try{
+           browser=await launchBrowser();
+           for(const [width,height] of [[390,844],[768,1024]]){
+            const context=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,deviceScaleFactor:1,serviceWorkers:'block'});
+            const page=await context.newPage();page.setDefaultTimeout(15000);
+            const row={width,height,states:[],errors:[],requests:[],pass:false};report.cases.push(row);save();
+            try{
+             await context.route('**/*',r=>/^https?:/i.test(r.request().url())&&!r.request().url().startsWith(origin+'/')?r.abort():r.continue());
+             page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text())});
+             page.on('request',r=>{if(/^https?:/i.test(r.url())&&!r.url().startsWith(origin+'/'))row.requests.push(r.url())});
+             await page.addInitScript(()=>{window.__l7Touch=[];document.addEventListener('pointerdown',e=>{const id=e.target instanceof Element?e.target.closest('[data-testid]')?.getAttribute('data-testid'):null;if(id)window.__l7Touch.push({id,type:e.pointerType,trusted:e.isTrusted});},true);});
+             await page.goto(origin+'/PhysForge/?model=em-3d-magnetic-fields&preset=finite-solenoid-3d',{waitUntil:'domcontentloaded'});
+             await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId==='em-3d-magnetic-fields');
+             const stage=page.getByTestId('three-stage-container'),panel=page.getByTestId('right-control-panel'),preset=page.getByTestId('preset-select');
+             const menu=page.getByTestId('btn-tools-menu');
+             const openMenu=async()=>{if(await menu.getAttribute('aria-expanded')!=='true')await menu.tap();};
+             const closeMenu=async()=>{if(await menu.getAttribute('aria-expanded')==='true')await menu.tap();};
+             const openPanel=async()=>{if(!await panel.isVisible()){await openMenu();await page.getByTestId('btn-tools-parameter-panel').tap();}await preset.waitFor({state:'visible'});};
+             const open3d=async()=>{
+              if(!await stage.isVisible()){await openMenu();await page.getByTestId('btn-view-3d').tap();await closeMenu();}
+              await stage.waitFor({state:'visible'});
+              await page.waitForFunction(()=>{const n=document.querySelector('[data-testid=three-stage-container]');return n?.dataset.morphT==='0'&&Number(n.dataset.conductorCount)>0;},null,{timeout:20000});
+             };
+             const read=async(name)=>{
+              await page.waitForTimeout(300);
+              const d=await page.evaluate(()=>{
+               const n=document.querySelector('[data-testid=three-stage-container]'),rect=e=>e?.getBoundingClientRect().toJSON(),get=id=>document.querySelector('[data-testid="'+id+'"]');
+               const visible=e=>e&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden'&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0;
+               const overlays=['right-control-panel','fullscreen-formula','fullscreen-controls','fullscreen-title','floating-scope-dock','btn-expand-oscilloscope','stage-tool-dock','e10-legend-stack','three-axis-widget'].flatMap(id=>{const e=get(id);return visible(e)?[{id,rect:rect(e)}]:[]});
+               const labels=n?[...n.querySelectorAll('.pf-3d-label')].filter(visible).map(e=>({text:e.textContent.trim(),rect:rect(e)})):[];
+               return {viewport:{width:innerWidth,height:innerHeight},mode:get('app-shell')?.dataset.appMode,stage:rect(n),focus:JSON.parse(n?.dataset.e10SolenoidBounds||'null'),state:JSON.parse(n?.dataset.magneticRendered||'null'),counts:{conductors:Number(n?.dataset.conductorCount),lines:Number(n?.dataset.fieldLineCount),direction:Number(n?.dataset.currentArrowDirection)},overlays,labels};
+              });
+              const problems=[];
+              assert.equal(d.viewport.width,width,'CSS viewport width');
+              const viewport={left:0,top:0,right:width,bottom:height};
+              for(const o of d.overlays)if(['fullscreen-controls','three-axis-widget','btn-expand-oscilloscope','stage-tool-dock'].includes(o.id)&&!inside(o.rect,viewport))problems.push('control outside viewport: '+o.id);
+              if(d.focus&&d.stage){
+               const b=d.focus.mode==='body'?d.focus.body:d.focus.bounds;
+               if(!b.visible||!inside(b,d.focus.safe)||d.focus.fitOverlaps!==0)problems.push('automatic subject framing');
+               for(const l of d.labels)if(!inside(l.rect,viewport))problems.push('label outside viewport: '+l.text);
+               for(let i=0;i<d.labels.length;i++){for(let j=i+1;j<d.labels.length;j++)if(intersect(d.labels[i].rect,d.labels[j].rect))problems.push('label collision '+d.labels[i].text+'/'+d.labels[j].text);}
+               for(const l of d.labels)for(const o of d.overlays)if(intersect(l.rect,o.rect))problems.push('label occluded '+l.text+'/'+o.id);
+              }else problems.push('missing real WebGL framing data');
+              const state={name,...d,problems};row.states.push(state);save();
+              await page.screenshot({path:path.join(OUT_DIR,width+'x'+height+'-'+name+'.png')});
+              console.log('NARROW_STATE',JSON.stringify({width,height,name,problems,counts:d.counts,mode:d.mode,focus:d.focus?.mode}));
+              return state;
+             };
+             await openPanel();await preset.selectOption('finite-solenoid-3d');
+             const set=async(key,value)=>{const s=page.getByTestId('param-slider-'+key);await s.scrollIntoViewIfNeeded();await s.fill(String(value));assert.equal(Number(await s.inputValue()),value);};
+             await set('solenoidTurns',6);await set('currentI',-2);
+             await page.getByTestId('btn-close-parameter-panel').tap();await panel.waitFor({state:'detached'});
+             await open3d();
+             await page.waitForFunction(()=>{const n=document.querySelector('[data-testid=three-stage-container]');return n?.dataset.conductorCount==='6'&&n?.dataset.currentArrowDirection==='-1';},null,{timeout:20000});
+             const body=page.getByTestId('e10-frame-body');
+             if(await body.isVisible())await body.tap();
+             await read('studio');
+             const play=page.locator('[data-testid=topbar] [data-testid=btn-play-pause]');
+             await play.tap();await page.waitForFunction(()=>Number(document.querySelector('[data-testid=three-stage-container]')?.dataset.simTime)>.15,null,{timeout:20000});await play.tap();
+             await read('paused');
+             await page.getByTestId('btn-fullscreen-speech').tap();await page.getByTestId('fullscreen-controls').waitFor({state:'visible'});
+             await stage.waitFor({state:'visible'});
+             await page.waitForFunction(()=>document.querySelector('[data-testid=three-stage-container]')?.dataset.morphT==='0');
+             await read('classroom');
+             await page.getByTestId('btn-exit-fullscreen-speech').tap();await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='studio');
+             await stage.waitFor({state:'visible'});
+             await read('returned');
+             await openPanel();
+             assert.equal(Number(await page.getByTestId('param-slider-solenoidTurns').inputValue()),6);
+             assert.equal(Number(await page.getByTestId('param-slider-currentI').inputValue()),-2);
+             await page.getByTestId('btn-close-parameter-panel').tap();
+             row.touchTrace=await page.evaluate(()=>window.__l7Touch);
+             assert(row.touchTrace.some(e=>e.id==='btn-fullscreen-speech'&&e.type==='touch'&&e.trusted));
+             assert(row.touchTrace.some(e=>e.id==='btn-exit-fullscreen-speech'&&e.type==='touch'&&e.trusted));
+             assert.deepEqual(row.errors,[]);assert.deepEqual(row.requests,[]);
+             row.pass=row.states.length===4&&row.states.every(s=>s.problems.length===0);
+            }catch(e){row.failure=String(e);await page.screenshot({path:path.join(OUT_DIR,width+'x'+height+'-failure.png')}).catch(()=>{});}
+            finally{await context.close();save();}
+           }
+           report.pass=report.cases.length===2&&report.cases.every(c=>c.pass);
+          }catch(e){report.error=String(e);report.pass=false;}
+          finally{await browser?.close();await new Promise(r=>server.close(r));report.finished=new Date().toISOString();save();console.log('NARROW_TOUCH_RESULT',JSON.stringify({pass:report.pass,cases:report.cases.map(c=>({width:c.width,height:c.height,pass:c.pass,states:c.states.map(s=>({name:s.name,problems:s.problems})),failure:c.failure,errors:c.errors}))}));if(!report.pass)process.exitCode=1;}
           JS
-        timeout-minutes: 4
+          node --check scripts/l7-narrow-touch-audit.mjs
+          cp scripts/l7-narrow-touch-audit.mjs artifacts/ui-audit/
+          set -o pipefail
+          node scripts/l7-narrow-touch-audit.mjs | tee artifacts/ui-audit/narrow-touch.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: l7-trusted-pointer-evidence
+          name: l7-narrow-touch-evidence
           path: artifacts/ui-audit/
           retention-days: 14
           if-no-files-found: warn
