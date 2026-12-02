@@ -1,0 +1,104 @@
+name: V4 L7 exact frozen product-flow closure
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-e04-pause-sync']
+    paths: ['.github/workflows/v4-l7-product-flow-closure.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-l7-product-flow-closure
+  cancel-in-progress: true
+env:
+  CANDIDATE_SHA: dedad9454d23edf5e39d0a027a8818a8d517a121
+jobs:
+  product-flows:
+    if: github.event.pull_request.head.ref == 'audit/v4-l7-product-flow-closure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: lesson-dev
+            script: v4-lesson-browser.mjs
+            folder: lesson-impact
+          - name: lesson-offline
+            script: v4-lesson-advanced-offline.mjs
+            folder: lesson-impact
+          - name: experiment
+            script: v4-experiment-browser.mjs
+            folder: experiment-impact
+          - name: controlled-ai
+            script: v4-controlled-ai-browser.mjs
+            folder: controlled-ai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact frozen source and evidence-only delta
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVIDENCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$BASE_SHA" = "$CANDIDATE_SHA"
+          git merge-base --is-ancestor "$CANDIDATE_SHA" "$EVIDENCE_SHA"
+          test "$(git diff --name-only "$CANDIDATE_SHA" "$EVIDENCE_SHA")" = ".github/workflows/v4-l7-product-flow-closure.yml"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        if: matrix.name != 'lesson-dev'
+        with:
+          name: l7-frozen-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46857967477
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Check reused build provenance
+        if: matrix.name != 'lesson-dev'
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const m=JSON.parse(fs.readFileSync('apps/web/dist/l7-build-provenance.json','utf8'));
+          assert.equal(m.source,process.env.CANDIDATE_SHA);
+          assert.equal(m.indexSha256,createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'));
+          console.log(m);
+          JS
+      - name: Run existing independent real-browser acceptance script
+        timeout-minutes: 8
+        run: node scripts/${{ matrix.script }}
+      - name: Read actual acceptance report and bind provenance
+        env:
+          FLOW_NAME: ${{ matrix.name }}
+          FOLDER: ${{ matrix.folder }}
+          SCRIPT: ${{ matrix.script }}
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const folder='artifacts/'+process.env.FOLDER,report=JSON.parse(fs.readFileSync(folder+'/result.json','utf8'));
+          assert.equal(report.pass,true);
+          assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
+          const provenance={source:process.env.CANDIDATE_SHA,flow:process.env.FLOW_NAME,script:process.env.SCRIPT,scriptSha256:createHash('sha256').update(fs.readFileSync('scripts/'+process.env.SCRIPT)).digest('hex'),reusedBuild:process.env.FLOW_NAME==='lesson-dev'?null:15592816364,controlledFixtureOnly:process.env.FLOW_NAME==='controlled-ai'};
+          fs.writeFileSync(folder+'/provenance.json',JSON.stringify(provenance,null,2));
+          console.log(JSON.stringify({provenance,report}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l7-product-flow-${{ matrix.name }}
+          path: artifacts/${{ matrix.folder }}/
+          if-no-files-found: warn
