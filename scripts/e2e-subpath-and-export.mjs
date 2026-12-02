@@ -155,6 +155,20 @@ async function main() {
     browser = await launchBrowser();
     // This pass validates subpath routing and exports; service-worker lifecycle is exercised separately from the static preview server.
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true, serviceWorkers: 'block' });
+    // Diagnostic only: retain the original zero-console-error gate.
+    // Observe registrations without suppressing or changing browser behavior.
+    await context.addInitScript(() => {
+      const original = EventTarget.prototype.addEventListener;
+      EventTarget.prototype.addEventListener = function(type, ...args) {
+        if (type === 'unload') console.info('UNLOAD_REGISTRATION', location.href, new Error('unload registration').stack);
+        return Reflect.apply(original, this, [type, ...args]);
+      };
+    });
+    context.on('console', message => {
+      if (message.text().includes('UNLOAD_REGISTRATION') || message.text().includes('Permissions policy violation: unload')) {
+        console.log('UNLOAD_DIAGNOSTIC', JSON.stringify({type:message.type(), text:message.text(), location:message.location(), page:message.page()?.url()}));
+      }
+    });
     const page = await context.newPage();
     page.on('console', (message) => {
       if (message.type() === 'error') consoleErrors.push(message.text());
