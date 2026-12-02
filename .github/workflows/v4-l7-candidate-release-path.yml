@@ -1,0 +1,110 @@
+name: V4 L7 candidate release path gate
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-final']
+    paths: ['.github/workflows/v4-l7-candidate-release-path.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v4-l7-candidate-release-path
+  cancel-in-progress: true
+jobs:
+  path-gate:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-e10-label'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        base: ['/', '/PhysForge/']
+    env:
+      VITE_BASE_PATH: ${{ matrix.base }}
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+      SCOPED_RUNTIME: 774e01ff5de06d4e615633fc58df6375e857ff27
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact runtime and prevent evidence reuse across production edits
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git diff --name-only "$SCOPED_RUNTIME" HEAD)" = ".github/workflows/v4-l7-candidate-release-path.yml"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Strict static mount, actual PWA scope and offline reload
+        timeout-minutes: 5
+        run: |
+          mkdir -p artifacts/release-path
+          node --input-type=module <<'JS'
+          import http from 'node:http';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {chromium} from 'playwright';
+          const base=process.env.VITE_BASE_PATH, dist=path.resolve('apps/web/dist');
+          const manifest=JSON.parse(fs.readFileSync(path.join(dist,'manifest.webmanifest'),'utf8'));
+          assert.equal(manifest.start_url,base);assert.equal(manifest.scope,base);
+          const html=fs.readFileSync(path.join(dist,'index.html'));
+          const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.wasm':'application/wasm'};
+          const server=http.createServer((req,res)=>{
+            const url=new URL(req.url,'http://localhost');
+            if(!url.pathname.startsWith(base)){res.writeHead(404);res.end();return;}
+            const file=path.resolve(dist,decodeURIComponent(url.pathname.slice(base.length))||'index.html');
+            if(!file.startsWith(dist+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
+            res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','X-Content-Type-Options':'nosniff'});
+            fs.createReadStream(file).pipe(res);
+          });
+          await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+          const origin='http://127.0.0.1:'+server.address().port;
+          const errors=[],bad=[],external=[],rows=[];
+          let browser;
+          try{
+            if(base!=='/')assert.equal((await fetch(origin+'/index.html')).status,404);
+            browser=await chromium.launch({headless:true});
+            const context=await browser.newContext({viewport:{width:1440,height:900}});
+            const page=await context.newPage();
+            page.on('pageerror',e=>errors.push(e.message));
+            page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            context.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()]);});
+            context.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+base))external.push(r.url());});
+            const url=origin+base+'?model=em-3d-magnetic-fields';
+            await page.goto(url,{waitUntil:'load'});
+            await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='em-3d-magnetic-fields',null,{timeout:30000});
+            await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:60000});
+            const sw=await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;return {scope:reg.scope,script:reg.active.scriptURL,controller:navigator.serviceWorker.controller.scriptURL};});
+            assert.equal(sw.scope,origin+base);assert.equal(sw.script,origin+base+'sw.js');assert.equal(sw.controller,sw.script);
+            rows.push({phase:'online',model:'em-3d-magnetic-fields',sw});
+            await page.screenshot({path:'artifacts/release-path/online.png'});
+            await context.setOffline(true);
+            await page.reload({waitUntil:'load',timeout:30000});
+            await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='em-3d-magnetic-fields',null,{timeout:30000});
+            await page.locator('[data-testid="simulation-canvas"], [data-testid="three-stage-container"]').first().waitFor({state:'visible',timeout:30000});
+            rows.push({phase:'offline-reload',model:'em-3d-magnetic-fields',controller:await page.evaluate(()=>navigator.serviceWorker.controller?.scriptURL)});
+            await page.screenshot({path:'artifacts/release-path/offline.png'});
+            assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);assert.deepEqual(external,[]);
+            const report={candidate:process.env.CANDIDATE_SHA,runtime:process.env.SCOPED_RUNTIME,base,indexSha256:createHash('sha256').update(html).digest('hex'),manifest,rows,errors,bad,external,pass:true};
+            fs.writeFileSync('artifacts/release-path/report.json',JSON.stringify(report,null,2));
+            console.log(JSON.stringify(report,null,2));
+          }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+          JS
+      - name: Existing subpath and actual exports acceptance
+        if: matrix.base == '/PhysForge/'
+        timeout-minutes: 5
+        run: pnpm test:e2e:subpath
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-path-${{ matrix.base == '/' && 'root' || 'subpath' }}
+          path: artifacts/release-path/
+          if-no-files-found: warn
