@@ -1,0 +1,1135 @@
+{
+  "rows": [
+    {
+      "model": "builder-circuit-mna",
+      "preset": "divider-lamp-measurement",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "reported capacitor energy equals half Q times U"
+      ],
+      "failed": [],
+      "limits": [
+        "topology-specific current and switch events remain separate"
+      ]
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "closed-power-short-circuit",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "reported capacitor energy equals half Q times U"
+      ],
+      "failed": [],
+      "limits": [
+        "topology-specific current and switch events remain separate"
+      ]
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "crossed-eb-cycloid",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "actual coordinate transforms finite and isotropic"
+      ],
+      "failed": [],
+      "limits": [
+        "B1 captures viewport and rendered time only; requires separate signed trajectory/parameter verification"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-negative-charge",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "sampled purely magnetic acceleration perpendicular to velocity where field defined"
+      ],
+      "failed": [],
+      "limits": [
+        "full period, velocity/trajectory and singular-boundary interaction"
+      ]
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "oscilloscope-lissajous-2to1",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific observed AC fields or signals"
+      ],
+      "failed": [],
+      "limits": [
+        "sample phase/reference geometry independently per mode"
+      ]
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-gravity-zero",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific observed AC fields or signals"
+      ],
+      "failed": [],
+      "limits": [
+        "sample phase/reference geometry independently per mode"
+      ]
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "full-wave-rectifier-rms",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "instantaneous load power equals voltage × current",
+        "resistive load voltage equals I·R"
+      ],
+      "failed": [],
+      "limits": [
+        "independent RMS and full-cycle phase per waveform"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-free-fall",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "stored energy equals half Q times U after nC→µJ conversion"
+      ],
+      "failed": [],
+      "limits": [
+        "sample the switch and boundary events on both sides"
+      ]
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "outer-region-1overr-decay",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific particle speed or pendulum work budget"
+      ],
+      "failed": [],
+      "limits": [
+        "inside/outside transition and analytic induction field sign per mode"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "equal-same-sign-charges",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "electric field magnitude is norm of numerical vector"
+      ],
+      "failed": [],
+      "limits": [
+        "zero field and charge ordering need mode-level coverage"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-negative-charge",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "electric field magnitude is norm of numerical vector"
+      ],
+      "failed": [],
+      "limits": [
+        "zero field and charge ordering need mode-level coverage"
+      ]
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "unequal-double-rod-momentum",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "both rod positions/velocities and measured current finite"
+      ],
+      "failed": [],
+      "limits": [
+        "includes no claim for every motion event or work balance; E04 single rods separately checked"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-overdamped-decay",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "capacitor energy Q²/(2C)",
+        "inductor energy LI²/2",
+        "total electromagnetic energy is sum"
+      ],
+      "failed": [],
+      "limits": [
+        "independent full-period/forced regime and boundary; different from wake-only footage"
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "high-voltage-10x-vs-20x",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "valid supplied power equals line loss plus user power"
+      ],
+      "failed": [],
+      "limits": [
+        "complete static sensitivity sweep for each mode"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "dual-opposite-field-2x-emf",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "measured heat and field observables finite"
+      ],
+      "failed": [],
+      "limits": [
+        "physical current direction, zero crossings and mode-specific field events"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "disk-reverse-drive",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "measured heat and field observables finite"
+      ],
+      "failed": [],
+      "limits": [
+        "physical current direction, zero crossings and mode-specific field events"
+      ]
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "rc-charging-curve",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "reported capacitor energy equals half Q times U"
+      ],
+      "failed": [],
+      "limits": [
+        "topology-specific current and switch events remain separate"
+      ]
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "series-parallel-branches",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "reported capacitor energy equals half Q times U"
+      ],
+      "failed": [],
+      "limits": [
+        "topology-specific current and switch events remain separate"
+      ]
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "misconception-lorentz-work",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "actual coordinate transforms finite and isotropic"
+      ],
+      "failed": [],
+      "limits": [
+        "B1 captures viewport and rendered time only; requires separate signed trajectory/parameter verification"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-negative-field",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "sampled purely magnetic acceleration perpendicular to velocity where field defined"
+      ],
+      "failed": [],
+      "limits": [
+        "full period, velocity/trajectory and singular-boundary interaction"
+      ]
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-gravity-tilted",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific observed AC fields or signals"
+      ],
+      "failed": [],
+      "limits": [
+        "sample phase/reference geometry independently per mode"
+      ]
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-rod-compression",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific observed AC fields or signals"
+      ],
+      "failed": [],
+      "limits": [
+        "sample phase/reference geometry independently per mode"
+      ]
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "sawtooth-wave-rms",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "instantaneous load power equals voltage × current",
+        "resistive load voltage equals I·R"
+      ],
+      "failed": [],
+      "limits": [
+        "independent RMS and full-cycle phase per waveform"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-rise-contact",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "stored energy equals half Q times U after nC→µJ conversion"
+      ],
+      "failed": [],
+      "limits": [
+        "sample the switch and boundary events on both sides"
+      ]
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-negative-charge",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific particle speed or pendulum work budget"
+      ],
+      "failed": [],
+      "limits": [
+        "inside/outside transition and analytic induction field sign per mode"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-three-point-trisection",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "electric field magnitude is norm of numerical vector"
+      ],
+      "failed": [],
+      "limits": [
+        "zero field and charge ordering need mode-level coverage"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-neutral",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "electric field magnitude is norm of numerical vector"
+      ],
+      "failed": [],
+      "limits": [
+        "zero field and charge ordering need mode-level coverage"
+      ]
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-ideal-cap-constant-force",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "both rod positions/velocities and measured current finite"
+      ],
+      "failed": [],
+      "limits": [
+        "includes no claim for every motion event or work balance; E04 single rods separately checked"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-detuned-driven",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "capacitor energy Q²/(2C)",
+        "inductor energy LI²/2",
+        "total electromagnetic energy is sum"
+      ],
+      "failed": [],
+      "limits": [
+        "independent full-period/forced regime and boundary; different from wake-only footage"
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "multi-tap-dual-secondary",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "valid supplied power equals line loss plus user power"
+      ],
+      "failed": [],
+      "limits": [
+        "complete static sensitivity sweep for each mode"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "triangle-loop-linear-emf",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "measured heat and field observables finite"
+      ],
+      "failed": [],
+      "limits": [
+        "physical current direction, zero crossings and mode-specific field events"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "circle-gradient-flux",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "measured heat and field observables finite"
+      ],
+      "failed": [],
+      "limits": [
+        "physical current direction, zero crossings and mode-specific field events"
+      ]
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "rc-discharging-curve",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "reported capacitor energy equals half Q times U"
+      ],
+      "failed": [],
+      "limits": [
+        "topology-specific current and switch events remain separate"
+      ]
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "nonlinear-lamp-iv",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "reported capacitor energy equals half Q times U"
+      ],
+      "failed": [],
+      "limits": [
+        "topology-specific current and switch events remain separate"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "helmholtz-uniform-core-3d",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "sampled purely magnetic acceleration perpendicular to velocity where field defined"
+      ],
+      "failed": [],
+      "limits": [
+        "full period, velocity/trajectory and singular-boundary interaction"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-zero-field",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "sampled purely magnetic acceleration perpendicular to velocity where field defined"
+      ],
+      "failed": [],
+      "limits": [
+        "full period, velocity/trajectory and singular-boundary interaction"
+      ]
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "sine-wave-acceleration",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific observed AC fields or signals"
+      ],
+      "failed": [],
+      "limits": [
+        "sample phase/reference geometry independently per mode"
+      ]
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "sine-ac-neutral-plane",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "instantaneous load power equals voltage × current",
+        "resistive load voltage equals I·R"
+      ],
+      "failed": [],
+      "limits": [
+        "independent RMS and full-cycle phase per waveform"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "open-switch-distance-invariant",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "stored energy equals half Q times U after nC→µJ conversion"
+      ],
+      "failed": [],
+      "limits": [
+        "sample the switch and boundary events on both sides"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "capacitor-reversed-polarity",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "stored energy equals half Q times U after nC→µJ conversion"
+      ],
+      "failed": [],
+      "limits": [
+        "sample the switch and boundary events on both sides"
+      ]
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-neutral-crossing",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific particle speed or pendulum work budget"
+      ],
+      "failed": [],
+      "limits": [
+        "inside/outside transition and analytic induction field sign per mode"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-capacitor-tube",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "electric field magnitude is norm of numerical vector"
+      ],
+      "failed": [],
+      "limits": [
+        "zero field and charge ordering need mode-level coverage"
+      ]
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "double-rod-momentum-conservation",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "both rod positions/velocities and measured current finite"
+      ],
+      "failed": [],
+      "limits": [
+        "includes no claim for every motion event or work balance; E04 single rods separately checked"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-free-energy-exchange",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "capacitor energy Q²/(2C)",
+        "inductor energy LI²/2",
+        "total electromagnetic energy is sum"
+      ],
+      "failed": [],
+      "limits": [
+        "independent full-period/forced regime and boundary; different from wake-only footage"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-lossless-resonance",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "capacitor energy Q²/(2C)",
+        "inductor energy LI²/2",
+        "total electromagnetic energy is sum"
+      ],
+      "failed": [],
+      "limits": [
+        "independent full-period/forced regime and boundary; different from wake-only footage"
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-10x-reference",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "valid supplied power equals line loss plus user power"
+      ],
+      "failed": [],
+      "limits": [
+        "complete static sensitivity sweep for each mode"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "rotating-rod-cutting",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "measured heat and field observables finite"
+      ],
+      "failed": [],
+      "limits": [
+        "physical current direction, zero crossings and mode-specific field events"
+      ]
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "closed-circuit-max-power",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "reported capacitor energy equals half Q times U"
+      ],
+      "failed": [],
+      "limits": [
+        "topology-specific current and switch events remain separate"
+      ]
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "circle-magnetic-focusing",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "actual coordinate transforms finite and isotropic"
+      ],
+      "failed": [],
+      "limits": [
+        "B1 captures viewport and rendered time only; requires separate signed trajectory/parameter verification"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "single-loop-biot-savart",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "sampled purely magnetic acceleration perpendicular to velocity where field defined"
+      ],
+      "failed": [],
+      "limits": [
+        "full period, velocity/trajectory and singular-boundary interaction"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-parallel-only",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "sampled purely magnetic acceleration perpendicular to velocity where field defined"
+      ],
+      "failed": [],
+      "limits": [
+        "full period, velocity/trajectory and singular-boundary interaction"
+      ]
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-plate-contact",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific observed AC fields or signals"
+      ],
+      "failed": [],
+      "limits": [
+        "sample phase/reference geometry independently per mode"
+      ]
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "half-wave-rectifier-rms",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "instantaneous load power equals voltage × current",
+        "resistive load voltage equals I·R"
+      ],
+      "failed": [],
+      "limits": [
+        "independent RMS and full-cycle phase per waveform"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "closed-switch-const-u",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "stored energy equals half Q times U after nC→µJ conversion"
+      ],
+      "failed": [],
+      "limits": [
+        "sample the switch and boundary events on both sides"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "capacitor-reference-double-gap",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "stored energy equals half Q times U after nC→µJ conversion"
+      ],
+      "failed": [],
+      "limits": [
+        "sample the switch and boundary events on both sides"
+      ]
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-zero-ramp",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific particle speed or pendulum work budget"
+      ],
+      "failed": [],
+      "limits": [
+        "inside/outside transition and analytic induction field sign per mode"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-reordered-potential",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "electric field magnitude is norm of numerical vector"
+      ],
+      "failed": [],
+      "limits": [
+        "zero field and charge ordering need mode-level coverage"
+      ]
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "double-rod-constant-force",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "both rod positions/velocities and measured current finite"
+      ],
+      "failed": [],
+      "limits": [
+        "includes no claim for every motion event or work balance; E04 single rods separately checked"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-series-resonance-peak",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "capacitor energy Q²/(2C)",
+        "inductor energy LI²/2",
+        "total electromagnetic energy is sum"
+      ],
+      "failed": [],
+      "limits": [
+        "independent full-period/forced regime and boundary; different from wake-only footage"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-lossless-detuned",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "capacitor energy Q²/(2C)",
+        "inductor energy LI²/2",
+        "total electromagnetic energy is sum"
+      ],
+      "failed": [],
+      "limits": [
+        "independent full-period/forced regime and boundary; different from wake-only footage"
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-infeasible-request",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "valid supplied power equals line loss plus user power",
+        "infeasible request does not create pIn measurement"
+      ],
+      "failed": [],
+      "limits": [
+        "complete static sensitivity sweep for each mode"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "faraday-copper-disk",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "measured heat and field observables finite"
+      ],
+      "failed": [],
+      "limits": [
+        "physical current direction, zero crossings and mode-specific field events"
+      ]
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "bridge-capacitor-polarity",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "reported capacitor energy equals half Q times U"
+      ],
+      "failed": [],
+      "limits": [
+        "topology-specific current and switch events remain separate"
+      ]
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "halfspace-rotating-circles",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "actual coordinate transforms finite and isotropic"
+      ],
+      "failed": [],
+      "limits": [
+        "B1 captures viewport and rendered time only; requires separate signed trajectory/parameter verification"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-solenoid-3d",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "sampled purely magnetic acceleration perpendicular to velocity where field defined"
+      ],
+      "failed": [],
+      "limits": [
+        "full period, velocity/trajectory and singular-boundary interaction"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-wire-reverse",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "sampled purely magnetic acceleration perpendicular to velocity where field defined"
+      ],
+      "failed": [],
+      "limits": [
+        "full period, velocity/trajectory and singular-boundary interaction"
+      ]
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-screen-miss",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific observed AC fields or signals"
+      ],
+      "failed": [],
+      "limits": [
+        "sample phase/reference geometry independently per mode"
+      ]
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "duty-square-wave-rms",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "instantaneous load power equals voltage × current",
+        "resistive load voltage equals I·R"
+      ],
+      "failed": [],
+      "limits": [
+        "independent RMS and full-cycle phase per waveform"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-oil-drop-balance",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "stored energy equals half Q times U after nC→µJ conversion"
+      ],
+      "failed": [],
+      "limits": [
+        "sample the switch and boundary events on both sides"
+      ]
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "betatron-vortex-acceleration",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific particle speed or pendulum work budget"
+      ],
+      "failed": [],
+      "limits": [
+        "inside/outside transition and analytic induction field sign per mode"
+      ]
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "eddy-zero-damping",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific particle speed or pendulum work budget"
+      ],
+      "failed": [],
+      "limits": [
+        "inside/outside transition and analytic induction field sign per mode"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-equal-potential",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "electric field magnitude is norm of numerical vector"
+      ],
+      "failed": [],
+      "limits": [
+        "zero field and charge ordering need mode-level coverage"
+      ]
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-capacitor",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "both rod positions/velocities and measured current finite"
+      ],
+      "failed": [],
+      "limits": [
+        "includes no claim for every motion event or work balance; E04 single rods separately checked"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-damped-decay",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "capacitor energy Q²/(2C)",
+        "inductor energy LI²/2",
+        "total electromagnetic energy is sum"
+      ],
+      "failed": [],
+      "limits": [
+        "independent full-period/forced regime and boundary; different from wake-only footage"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-zero-excitation",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "capacitor energy Q²/(2C)",
+        "inductor energy LI²/2",
+        "total electromagnetic energy is sum"
+      ],
+      "failed": [],
+      "limits": [
+        "independent full-period/forced regime and boundary; different from wake-only footage"
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-zero-power",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "valid supplied power equals line loss plus user power"
+      ],
+      "failed": [],
+      "limits": [
+        "complete static sensitivity sweep for each mode"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "wireframe-offgrid-flux",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "measured heat and field observables finite"
+      ],
+      "failed": [],
+      "limits": [
+        "physical current direction, zero crossings and mode-specific field events"
+      ]
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "nonlinear-diode-iv",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "reported capacitor energy equals half Q times U"
+      ],
+      "failed": [],
+      "limits": [
+        "topology-specific current and switch events remain separate"
+      ]
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "circle-scaling-circles",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "actual coordinate transforms finite and isotropic"
+      ],
+      "failed": [],
+      "limits": [
+        "B1 captures viewport and rendered time only; requires separate signed trajectory/parameter verification"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-3d-helical-pitch",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "sampled purely magnetic acceleration perpendicular to velocity where field defined"
+      ],
+      "failed": [],
+      "limits": [
+        "full period, velocity/trajectory and singular-boundary interaction"
+      ]
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "square-wave-four-phases",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific observed AC fields or signals"
+      ],
+      "failed": [],
+      "limits": [
+        "sample phase/reference geometry independently per mode"
+      ]
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-no-acceleration",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific observed AC fields or signals"
+      ],
+      "failed": [],
+      "limits": [
+        "sample phase/reference geometry independently per mode"
+      ]
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "dc-ac-superposition",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "instantaneous load power equals voltage × current",
+        "resistive load voltage equals I·R"
+      ],
+      "failed": [],
+      "limits": [
+        "independent RMS and full-cycle phase per waveform"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "top-plate-grounded-potential",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "stored energy equals half Q times U after nC→µJ conversion"
+      ],
+      "failed": [],
+      "limits": [
+        "sample the switch and boundary events on both sides"
+      ]
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "eddy-solid-vs-slotted-pendulum",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "mode-specific particle speed or pendulum work budget"
+      ],
+      "failed": [],
+      "limits": [
+        "inside/outside transition and analytic induction field sign per mode"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "dipole-opposite-charges",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "electric field magnitude is norm of numerical vector"
+      ],
+      "failed": [],
+      "limits": [
+        "zero field and charge ordering need mode-level coverage"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-plate-contact",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "electric field magnitude is norm of numerical vector"
+      ],
+      "failed": [],
+      "limits": [
+        "zero field and charge ordering need mode-level coverage"
+      ]
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-battery-drive",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "both rod positions/velocities and measured current finite"
+      ],
+      "failed": [],
+      "limits": [
+        "includes no claim for every motion event or work balance; E04 single rods separately checked"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-critical-decay",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "capacitor energy Q²/(2C)",
+        "inductor energy LI²/2",
+        "total electromagnetic energy is sum"
+      ],
+      "failed": [],
+      "limits": [
+        "independent full-period/forced regime and boundary; different from wake-only footage"
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "primary-resistor-parallel-users",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "valid supplied power equals line loss plus user power"
+      ],
+      "failed": [],
+      "limits": [
+        "complete static sensitivity sweep for each mode"
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "multi-tap-open-load",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "valid supplied power equals line loss plus user power"
+      ],
+      "failed": [],
+      "limits": [
+        "complete static sensitivity sweep for each mode"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "disk-driven-power",
+      "passed": [
+        "actual preset studio/playback or parameter and fullscreen evidence",
+        "measured heat and field observables finite"
+      ],
+      "failed": [],
+      "limits": [
+        "physical current direction, zero crossings and mode-specific field events"
+      ]
+    }
+  ],
+  "count": 209,
+  "errors": []
+}

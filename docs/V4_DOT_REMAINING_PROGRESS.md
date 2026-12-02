@@ -60,3 +60,9 @@
 - T06 的失败是采证脚本要求特意无效的重叠双缝自行推进。定向复现：单步请求后 geometryValid=0、时刻仍为 0、接收屏采样仍为 0；修正脚本以验证真实拒绝，不降低物理阈值。GitHub 只补这一个场景，不重跑已出的 50 行。
 - T07 Dot 样本：57 个范围内预设，初跑 56 项有证据；最后一个 Atwood 的物理终点是首次接触滑轮，原通用脚本错等更大的固定时刻。改成明确识别 atwoodAtLimit=1 并确认未切到刚体内核，定向复跑通过；GitHub T07 六分片重取同产品可审计证据。混合用途模块仅核验民用制动。
 - 无中文系统字体属于确定的产品依赖风险：以仅提供 DejaVu 的 Fontconfig 在 Dot Chromium打开生产候选，工作台标题、控件及 Canvas 中文均实见方块。截图 SHA-256 `34d4917519b1d9347cffd4e5f45cc2f7823225f47e16af4ffe48c95dd13833c1`。未混淆为 CI 字体故障。后续可量化最小许可证合规静态字集及 Canvas 接入；任意用户输入仍需系统完整字体，还要复验大小、PWA 及独立离线切片。
+
+### T05 quantitative playback and T08 scoped first preflight
+
+- T05: actual Dot Chromium 92 scenes, 209 captured-trace assertions pass, see [per-preset observed results](v4-t05-observed-invariants.json). These are limited evidence (some rows only verify playback/UI; e.g. topology and detailed ray events are not implied). Reproduce with `node scripts/requalification-em-observed.mjs <report root>`.
+- [T06 targeted retry and T07 GitHub sweep 46932343808](https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808) 7/7 jobs passed; invalid-geometry refusal is explicitly accepted instead of fabricated motion. Physical-event and visual review remain separate.
+- T08 scoped preflight on production `e01c4f0`: Cloud typecheck, 131 Vitest files and 1,272 passed tests (two mixed-scope files excluded), packs/scenes/vault checks passed. This is not an unrestricted L3 pass; hardware, real BYOK, the cross-viewport model matrix, individual visual and event signoffs have not been certified. GitHub root/Pages offline and real exports are being rerun on this candidate.
