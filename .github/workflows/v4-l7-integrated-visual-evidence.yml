@@ -1,0 +1,116 @@
+name: L7 integrated four flagship evidence and dev lifecycle
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-pagehide-delivery']
+    paths: ['.github/workflows/v4-l7-integrated-visual-evidence.yml']
+permissions:
+  contents: read
+concurrency:
+  group: l7-integrated-visual-evidence
+  cancel-in-progress: true
+jobs:
+  scoped:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-integrated-visual-evidence'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+      SCOPED_RUNTIME: 073baf9eec3224c5de8c453cd6ec0310f2f8a08b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind exact product source
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git diff --name-only "$SCOPED_RUNTIME" HEAD)" = "$(printf '%s\n' .github/workflows/v4-l7-integrated-visual-evidence.yml scripts/visual-audit.mjs)"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Four real flagship captures (technical, not gold approval)
+        timeout-minutes: 4
+        env:
+          PHYSFORGE_VISUAL_FOCUS: P0GOLD
+          PHYSFORGE_VISUAL_PHASE: online
+        run: node scripts/visual-audit.mjs
+      - name: Dev dependency optimizer and annotation lifecycle
+        if: always()
+        timeout-minutes: 5
+        run: |
+          mkdir -p artifacts/dev-lifecycle
+          pnpm --filter @physforge/web dev --host 127.0.0.1 --port 4173 --strictPort --force > /tmp/pf-dev.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cp /tmp/pf-dev.log artifacts/dev-lifecycle/vite.log' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const origin='http://127.0.0.1:4173',dir='artifacts/dev-lifecycle',errors=[],bad=[],external=[];
+          const browser=await chromium.launch({headless:true});
+          try{
+            const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
+            const page=await context.newPage();
+            page.on('pageerror',e=>errors.push(e.message));
+            page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            page.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()]);});
+            page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
+            await page.route(origin+'/PhysForge/',async route=>{
+              const response=await route.fetch();
+              await route.fulfill({response,headers:{...response.headers(),'permissions-policy':'unload=()'}});
+            });
+            await page.addInitScript(()=>{
+              const add=EventTarget.prototype.addEventListener,remove=EventTarget.prototype.removeEventListener;
+              const rows=[];window.__pfLife=rows;
+              EventTarget.prototype.addEventListener=function(type,fn,...rest){
+                if(this===window&&['unload','pagehide'].includes(type))rows.push({type,fn,active:true,stack:new Error().stack});
+                return Reflect.apply(add,this,[type,fn,...rest]);
+              };
+              EventTarget.prototype.removeEventListener=function(type,fn,...rest){
+                if(this===window)for(const row of rows)if(row.type===type&&row.fn===fn)row.active=false;
+                return Reflect.apply(remove,this,[type,fn,...rest]);
+              };
+            });
+            const response=await page.goto(origin+'/PhysForge/',{waitUntil:'load',timeout:90000});
+            assert.equal(response.headers()['permissions-policy'],'unload=()');
+            await page.getByTestId('simulation-canvas').waitFor({timeout:90000});
+            const before=await page.evaluate(()=>window.__pfLife.length);
+            await page.getByTestId('btn-tools-menu').click();
+            await page.getByTestId('btn-annotation').click();
+            const board=page.getByTestId('excalidraw-overlay');
+            await board.waitFor({state:'visible',timeout:90000});
+            await page.waitForFunction(n=>window.__pfLife.slice(n).some(r=>r.type==='pagehide'&&r.active),before,{timeout:90000});
+            const registration=await page.evaluate(n=>window.__pfLife.slice(n).map(({type,active,stack})=>({type,active,stack})),before);
+            assert(registration.every(r=>r.type!=='unload'));
+            await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:false})));
+            await page.screenshot({path:dir+'/mounted.png'});
+            await board.getByRole('button',{name:'退出板书',exact:true}).click();
+            await board.waitFor({state:'detached'});
+            await page.waitForFunction(n=>window.__pfLife.slice(n).every(r=>!r.active),before);
+            await page.screenshot({path:dir+'/closed.png'});
+            const report={candidate:process.env.CANDIDATE_SHA,runtime:process.env.SCOPED_RUNTIME,registration,allRemoved:true,errors,bad,external};
+            fs.writeFileSync(dir+'/report.json',JSON.stringify(report,null,2));
+            assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);assert.deepEqual(external,[]);
+            console.log('DEV_LIFECYCLE_PASS',JSON.stringify(report));
+          }finally{await browser.close();}
+          JS
+          grep -F 'Excalidraw 0.18.1 pagehide patch:' /tmp/pf-dev.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-visual-dev-evidence
+          path: |
+            artifacts/ui-audit/
+            artifacts/dev-lifecycle/
+          if-no-files-found: warn
