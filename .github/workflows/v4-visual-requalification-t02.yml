@@ -5,6 +5,7 @@ on:
     paths:
       - 'apps/web/src/**'
       - 'scripts/requalification-layout.mjs'
+      - 'scripts/requalification-resize.mjs'
       - '.github/workflows/v4-visual-requalification-t02.yml'
 permissions:
   contents: read
@@ -28,7 +29,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: node --check scripts/requalification-layout.mjs
+      - run: node --check scripts/requalification-layout.mjs && node --check scripts/requalification-resize.mjs
       - run: pnpm --filter @physforge/web typecheck
       - name: Verify M05 co-motion and edge regression without rediscovery ambiguity
         run: |
@@ -94,7 +95,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        shard: [0,1,2,3,4,5]
+        shard: [0,1,2,3,4,5,resize]
     env:
       SHARD: ${{ matrix.shard }}
     steps:
@@ -115,6 +116,7 @@ jobs:
           name: requalification-t02-dist
           path: apps/web/dist
       - name: Inspect system font and use runner-local CJK
+        timeout-minutes: 2
         run: |
           mkdir -p artifacts/requalification-t02/"$SHARD"
           {
@@ -122,8 +124,9 @@ jobs:
             fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
             fc-list :lang=zh-cn family | sort -u
           } | tee artifacts/requalification-t02/"$SHARD"/font-before.txt
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          if ! fc-list :lang=zh-cn family | grep -q 'Noto Sans CJK'; then
+            sudo apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y --no-install-recommends fonts-noto-cjk
+          fi
           fc-cache -f
           {
             echo 'After:'
@@ -134,7 +137,12 @@ jobs:
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
       - name: Capture and check real browser layouts
         timeout-minutes: 8
-        run: node scripts/requalification-layout.mjs
+        run: |
+          if [ "$SHARD" = resize ]; then
+            PHYSFORGE_T02R_OUT=artifacts/requalification-t02/resize node scripts/requalification-resize.mjs
+          else
+            node scripts/requalification-layout.mjs
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

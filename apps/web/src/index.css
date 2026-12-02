@@ -985,3 +985,29 @@ input[type="range"].pf-slider::-moz-range-thumb {
     max-width: min(44%, 630px);
   }
 }
+
+/* UHD classroom density is tied to a large CSS viewport in both dimensions,
+   not a high backing-store DPR on a compact display. Keep a bounded stage lane. */
+@media (min-width: 3000px) and (min-height: 1600px) {
+  [data-testid="app-shell"] {
+    --pf-shell-header: clamp(90px, 3vw, 116px);
+    --pf-shell-rail: clamp(72px, 2.5vw, 98px);
+    --pf-shell-inspector: clamp(500px, 16.67vw, 668px);
+    --pf-ui-body: clamp(21px, .68vw, 29px);
+    --pf-ui-title: clamp(32px, 1.02vw, 42px);
+    --pf-ui-hit: clamp(52px, 1.7vw, 72px);
+    --pf-ui-icon: clamp(25px, .82vw, 35px);
+    --pf-control-size: clamp(60px, 1.95vw, 80px);
+    --pf-slider-thumb: clamp(30px, 1vw, 40px);
+    --pf-stage-formula-ideal: clamp(700px, 22vw, 860px);
+    --pf-stage-title: clamp(40px, 1.23vw, 53px);
+    --pf-stage-caption: clamp(25px, .83vw, 35px);
+    --pf-stage-formula-font: clamp(30px, 1.03vw, 44px);
+    --pf-stage-hit: clamp(56px, 1.95vw, 80px);
+  }
+  [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
+    width: min(clamp(720px, 31vw, 1220px), calc(100% - 2 * (var(--pf-shell-inspector) + 28px)));
+  }
+  [data-testid="app-shell"] .pf-hero-scope-chart { height: clamp(220px, 13vh, 310px); }
+  [data-testid="floating-scope-dock"] .pf-scope-plot-frame:not(.pf-hero-scope-chart) { height: clamp(170px, 10vh, 235px); }
+}

@@ -2548,121 +2548,147 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const wrap = uplotWrapRef.current;
     if (!wrap || oscilloscopeCollapsed || presentationMode) return;
 
-    const width = Math.max(1, wrap.clientWidth);
     const density = window.matchMedia('(min-width: 1600px) and (min-height: 850px)');
     const measureHeight = () => (heroScope || density.matches)
       ? (wrap.parentElement?.clientHeight || (heroScope ? 152 : 104)) : measuredScope ? 104 : 84;
-    const height = measureHeight();
-    const axisPx = density.matches ? parseFloat(getComputedStyle(wrap).fontSize) : 0;
-    const axisFont = axisPx > 0 ? {
-      font: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif',
-      labelFont: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif'
-    } : {};
-    const xAxisSize = heroScope ? Math.max(30, axisPx + 15) : measuredScope ? Math.max(24, axisPx + 10) : undefined;
-    const yAxisSize = Math.max(54, Math.ceil(axisPx * 4));
+    // uPlot has no public API to update the axis font metrics in place.
+    // Reuse its instance for geometry-only resizes; rebind the chart view (not
+    // the physics or sampling state) when the actual CSS font size changes.
+    const axisPixels = () => density.matches ? Math.round(parseFloat(getComputedStyle(wrap).fontSize)) : 0;
     const textColor = theme === 'projector' ? '#0f172a' : '#cbd5e1';
     const gridColor = theme === 'projector' ? 'rgba(15, 23, 42, 0.12)' : 'rgba(148, 163, 184, 0.16)';
+    const createPlot = (width: number, height: number, axisPx: number) => {
+      const axisFont = axisPx > 0 ? {
+        font: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif',
+        labelFont: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif'
+      } : {};
+      const xAxisSize = heroScope ? Math.max(30, axisPx + 15) : measuredScope ? Math.max(24, axisPx + 10) : undefined;
+      const yAxisSize = Math.max(54, Math.ceil(axisPx * 4));
 
-    const opts: uPlot.Options = {
-      width,
-      height,
-      cursor: {
-        drag: { x: false, y: false },
-        points: { size: 7 }
-      },
-      legend: { show: false },
-      scales: {
-        x: { time: false, ...(measuredScope ? { range: (_u: uPlot, min: number, max: number): [number,number] => {
-          const lo = Number.isFinite(min) ? min : 0;
-          return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
-        }} : {}) },
-        y: { auto: true },
-        ...(splitScopeUnits ? { y2: { auto: true } } : {})
-      },
-      axes: [
-        {
-          stroke: textColor,
-          grid: { stroke: gridColor, width: 1 },
-          values: (_u, splits) => splits.map((v) => measuredScope ? Number(v.toPrecision(4)) + (thermalCycleStage||orbitCompareStage||relativityStage?'*':'s') : `${v.toFixed(1)}s`),
-          ...(deviceScope||atomicStage ? { label: '演示时间（非物理飞行时间）', labelSize: Math.max(13, axisPx + 3) } : {}),
-          ...axisFont,
-          ...(xAxisSize !== undefined ? { size: xAxisSize } : {})
+      const opts: uPlot.Options = {
+        width,
+        height,
+        cursor: {
+          drag: { x: false, y: false },
+          points: { size: 7 }
         },
-        {
-          stroke: semanticScope ? scopeColorA : textColor,
-          grid: { stroke: gridColor, width: 1 },
-          ...axisFont,
-          ...(semanticScope ? { size: yAxisSize, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {})
+        legend: { show: false },
+        scales: {
+          x: { time: false, ...(measuredScope ? { range: (_u: uPlot, min: number, max: number): [number,number] => {
+            const lo = Number.isFinite(min) ? min : 0;
+            return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
+          }} : {}) },
+          y: { auto: true },
+          ...(splitScopeUnits ? { y2: { auto: true } } : {})
         },
-        ...(splitScopeUnits ? [{
-          scale: 'y2', side: 1 as const, stroke: scopeColorB, size: yAxisSize, ...axisFont,
-          grid: { show: false },
-          values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString())
-        }] : [])
-      ],
-      series: [
-        { label: atomicStage?'演示时间 (s)':thermalCycleStage||orbitCompareStage||relativityStage?'约化时间 t*':'时间 t (s)' },
-        {
-          label: specA ? `${specA.label} (${specA.unit})` : '通道 A',
-          stroke: scopeColorA,
-          width: 2.2,
-          fill: contactPair ? undefined : (plot) => {
-            const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
-            const color = semanticScope ? scopeColorA : '#38bdf8';
-            gradient.addColorStop(0, color + '40');
-            gradient.addColorStop(1, color + '02');
-            return gradient;
-          }
-        },
-        {
-          label: specB ? `${specB.label} (${specB.unit})` : '通道 B',
-          ...(splitScopeUnits ? { scale: 'y2' } : {}),
-          stroke: scopeColorB,
-          width: 2.0,
-          dash: channelA === channelB ? [4, 4] : undefined,
-          fill: contactPair ? undefined : (plot) => {
-            const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
-            const color = semanticScope ? scopeColorB : '#fb923c';
-            gradient.addColorStop(0, color + '32');
-            gradient.addColorStop(1, color + '02');
-            return gradient;
-          }
-        }
-      ],
-      hooks: {
-        draw: [(u) => { if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=plugin as unknown as ContactStagePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
-        setCursor: [
-          (u) => {
-            const idx = u.cursor.idx;
-            if (idx === null || idx === undefined) return;
-            if (latestRef.current.isPlaying || syncingPlotRef.current) return;
-            const tVal = u.data[0]?.[idx];
-            if (typeof tVal === 'number' && Number.isFinite(tVal)) {
-              latestRef.current.onScrubTime(tVal);
+        axes: [
+          {
+            stroke: textColor,
+            grid: { stroke: gridColor, width: 1 },
+            values: (_u, splits) => splits.map((v) => measuredScope ? Number(v.toPrecision(4)) + (thermalCycleStage||orbitCompareStage||relativityStage?'*':'s') : `${v.toFixed(1)}s`),
+            ...(deviceScope||atomicStage ? { label: '演示时间（非物理飞行时间）', labelSize: Math.max(13, axisPx + 3) } : {}),
+            ...axisFont,
+            ...(xAxisSize !== undefined ? { size: xAxisSize } : {})
+          },
+          {
+            stroke: semanticScope ? scopeColorA : textColor,
+            grid: { stroke: gridColor, width: 1 },
+            ...axisFont,
+            ...(semanticScope ? { size: yAxisSize, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {})
+          },
+          ...(splitScopeUnits ? [{
+            scale: 'y2', side: 1 as const, stroke: scopeColorB, size: yAxisSize, ...axisFont,
+            grid: { show: false },
+            values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString())
+          }] : [])
+        ],
+        series: [
+          { label: atomicStage?'演示时间 (s)':thermalCycleStage||orbitCompareStage||relativityStage?'约化时间 t*':'时间 t (s)' },
+          {
+            label: specA ? `${specA.label} (${specA.unit})` : '通道 A',
+            stroke: scopeColorA,
+            width: 2.2,
+            fill: contactPair ? undefined : (plot) => {
+              const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
+              const color = semanticScope ? scopeColorA : '#38bdf8';
+              gradient.addColorStop(0, color + '40');
+              gradient.addColorStop(1, color + '02');
+              return gradient;
+            }
+          },
+          {
+            label: specB ? `${specB.label} (${specB.unit})` : '通道 B',
+            ...(splitScopeUnits ? { scale: 'y2' } : {}),
+            stroke: scopeColorB,
+            width: 2.0,
+            dash: channelA === channelB ? [4, 4] : undefined,
+            fill: contactPair ? undefined : (plot) => {
+              const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
+              const color = semanticScope ? scopeColorB : '#fb923c';
+              gradient.addColorStop(0, color + '32');
+              gradient.addColorStop(1, color + '02');
+              return gradient;
             }
           }
-        ]
-      }
+        ],
+        hooks: {
+          draw: [(u) => { if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=plugin as unknown as ContactStagePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
+          setCursor: [
+            (u) => {
+              const idx = u.cursor.idx;
+              if (idx === null || idx === undefined) return;
+              if (latestRef.current.isPlaying || syncingPlotRef.current) return;
+              const tVal = u.data[0]?.[idx];
+              if (typeof tVal === 'number' && Number.isFinite(tVal)) {
+                latestRef.current.onScrubTime(tVal);
+              }
+            }
+          ]
+        }
+      };
+
+      return new uPlot(opts, [[0], [0], [0]], wrap);
     };
 
-    const plot = new uPlot(opts, [[0], [0], [0]], wrap);
-    uplotInstanceRef.current = plot;
-    // A new instance must receive its snapshot history even if the old one just synced.
-    syncUPlotData(true);
-
-    const ro = new ResizeObserver(() => {
-      if (!uplotWrapRef.current) return;
-      plot.setSize({
-        width: Math.max(1, uplotWrapRef.current.clientWidth),
-        height: measureHeight()
-      });
-    });
+    let plot: uPlot | null = null;
+    let previous = { width: 0, height: 0, axisPx: -1 };
+    let pending = 0;
+    const reconcile = () => {
+      pending = 0;
+      const width = wrap.clientWidth;
+      const height = measureHeight();
+      if (uplotWrapRef.current !== wrap || width < 1 || height < 1) return;
+      const axisPx = axisPixels();
+      if (!plot || axisPx !== previous.axisPx) {
+        plot?.destroy();
+        // A presentation resize does not reset the source history, simulation
+        // clock, channels, or the inspected playback sample.
+        plot = createPlot(width, height, axisPx);
+        uplotInstanceRef.current = plot;
+        syncUPlotData(true);
+      } else if (width !== previous.width || height !== previous.height) {
+        plot.setSize({ width, height });
+      }
+      wrap.dataset.scopeAxisCssPx = axisPx ? String(axisPx) : 'uplot-default';
+      wrap.dataset.scopePlotSize = [width, height].join('x');
+      previous = { width, height, axisPx };
+    };
+    const schedule = () => {
+      if (!pending) pending = requestAnimationFrame(reconcile);
+    };
+    reconcile();
+    const ro = new ResizeObserver(schedule);
     ro.observe(wrap);
     if (wrap.parentElement) ro.observe(wrap.parentElement);
+    density.addEventListener('change', schedule);
+    window.addEventListener('resize', schedule, { passive: true });
 
     return () => {
+      if (pending) cancelAnimationFrame(pending);
       ro.disconnect();
-      plot.destroy();
+      density.removeEventListener('change', schedule);
+      window.removeEventListener('resize', schedule);
+      plot?.destroy();
       uplotInstanceRef.current = null;
     };
   }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope]);
