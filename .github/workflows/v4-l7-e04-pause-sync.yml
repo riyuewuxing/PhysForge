@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
       - run: |
           test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
-          test "$(git diff --name-only "$SCOPED_RUNTIME" HEAD)" = "$(printf '%s\n' .github/workflows/v4-l7-e04-pause-sync.yml apps/web/src/components/RightControlPanel.tsx apps/web/src/components/SimulationStage.tsx simulations/em-induction-double-rod/plugin.ts)"
+          test "$(git diff --name-only "$SCOPED_RUNTIME" HEAD)" = "$(printf '%s\n' .github/workflows/v4-l7-e04-pause-sync.yml apps/singlefile-exporter/src/SingleFileApp.tsx apps/web/src/components/RightControlPanel.tsx apps/web/src/components/SimulationStage.tsx simulations/em-induction-double-rod/plugin.ts)"
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -233,7 +233,7 @@ jobs:
             }
           }finally{await browser.close();}
           JS
-      - name: E04 single-file offline physics and sampled-clock parity (all six presets)
+      - name: E04 single-file actual uPlot data and six-preset physics
         timeout-minutes: 5
         run: |
           mkdir -p artifacts/e04-sample
@@ -285,7 +285,7 @@ jobs:
               const wrap=document.querySelector('[data-testid="sf-uplot"]');
               return {frame:JSON.parse(document.querySelector('[data-testid="sf-canvas"]').dataset.inductionRendered),
                 clock:Number(document.querySelector('[data-testid="sf-summary-clock"]').dataset.sampleTime),
-                plotTime:Number(wrap.dataset.lastSampleT),count:Number(wrap.dataset.sampleCount),
+                plotTime:Number(wrap.dataset.lastSampleT),count:Number(wrap.dataset.sampleCount),plot:JSON.parse(wrap.dataset.e04LastSample??'null'),
                 units:wrap.dataset.scopeUnits,timeType:wrap.dataset.scopeTimeType,
                 a:document.querySelector('[data-testid="sf-scope-channel-a"]').value,
                 b:document.querySelector('[data-testid="sf-scope-channel-b"]').value};
@@ -297,7 +297,7 @@ jobs:
               await page.waitForFunction(({mode,b})=>{
                 const frame=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.inductionRendered??'null');
                 const wrap=document.querySelector('[data-testid="sf-uplot"]');
-                return frame?.rodMode===mode&&frame.t===0&&wrap?.dataset.lastSampleT==='0'&&document.querySelector('[data-testid="sf-scope-channel-a"]')?.value==='v1'&&document.querySelector('[data-testid="sf-scope-channel-b"]')?.value===b;
+                return frame?.rodMode===mode&&frame.t===0&&wrap?.dataset.lastSampleT==='0'&&JSON.parse(wrap.dataset.e04LastSample??'null')?.channelB===b&&document.querySelector('[data-testid="sf-scope-channel-a"]')?.value==='v1'&&document.querySelector('[data-testid="sf-scope-channel-b"]')?.value===b;
               },{mode:c.mode,b});
               const mode=c.mode==='double'?'double':c.kind==='battery'?'battery':'capacitor';
               await waitFields(mode);
@@ -316,6 +316,11 @@ jobs:
                 assert.equal(s.a,'v1');assert.equal(s.b,b);
                 assert.equal(s.units,c.mode==='single'?'separate':'shared');
                 assert.equal(s.timeType,'elapsed');
+                assert(s.plot&&[s.plot.t,s.plot.a,s.plot.b].every(Number.isFinite),c.id+' actual plotted sample');
+                assert.equal(s.plot.channelA,s.a);assert.equal(s.plot.channelB,s.b);
+                assert.equal(s.plot.count,s.count);
+                assert(Math.abs(s.plot.t-t)<=1e-10,c.id+' actual chart time');
+                assert(Math.abs(s.plot.a-s.frame[s.a])<=1e-10&&Math.abs(s.plot.b-s.frame[s.b])<=1e-10,c.id+' actual chart ordinates');
                 for(const k of ['v1','v2','current'])assert(Math.abs(s.frame[k]-expected[k])<=1e-6,c.id+' analytic '+k);
               }
               assert.deepEqual(fields,expectedFields(mode),c.id+' applicable controls');
@@ -324,6 +329,24 @@ jobs:
               assert.deepEqual(paused,stable,c.id+' stable pause');
               assert(Math.abs(stepped.frame.t-paused.frame.t-1/60)<=1e-10&&stepped.count===paused.count+1,c.id+' single-step');
             }
+            // Switching displayed quantities while paused must redraw the existing
+            // sampled history, not advance or reset the physical clock.
+            const beforeChannels=await read();
+            await page.getByTestId('sf-scope-channel-a').selectOption('current');
+            await page.getByTestId('sf-scope-channel-b').selectOption('kineticEnergy');
+            await page.waitForFunction(()=>{
+              const p=JSON.parse(document.querySelector('[data-testid="sf-uplot"]')?.dataset.e04LastSample??'null');
+              return p?.channelA==='current'&&p?.channelB==='kineticEnergy';
+            });
+            const alternate=await read();
+            assert.equal(alternate.frame.t,beforeChannels.frame.t);
+            assert.equal(alternate.plot.count,beforeChannels.plot.count);
+            assert.equal(alternate.plot.t,alternate.frame.t);
+            assert(Math.abs(alternate.plot.a-alternate.frame.current)<=1e-10);
+            assert(Math.abs(alternate.plot.b-2.25*alternate.frame.v1**2)<=1e-10);
+            assert.equal(alternate.units,'separate');
+            await page.screenshot({path:dir+'/singlefile-alternate-channels.png'});
+            customModes.push({mode:'battery',fields:await panelFields(),alternate});
             // User can still switch load/rod type and drive a newly relevant slider.
             await page.getByTestId('sf-param-circuitLoad').selectOption('resistor');await waitFields('resistor');
             const speed=page.getByTestId('sf-param-v1Initial'),before=Number(await speed.inputValue());
@@ -342,7 +365,7 @@ jobs:
           }catch(e){error=String(e);throw e;}
           finally{
             if(context)await context.close();if(browser)await browser.close();
-            const report={candidate:process.env.CANDIDATE_SHA,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,rows,customModes,errors,requests,pass,error,chartValuesDirectlyRead:false};
+            const report={candidate:process.env.CANDIDATE_SHA,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,rows,customModes,errors,requests,pass,error,chartValuesDirectlyRead:pass};
             fs.writeFileSync(dir+'/e04-singlefile-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
           }
           JS
