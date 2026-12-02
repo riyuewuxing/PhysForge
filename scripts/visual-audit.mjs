@@ -7002,7 +7002,9 @@ async function main() {
   }
 }
 
-main().catch((error) => {
+export { startDistServer, launchBrowser, readDisplayedTime, canvasFingerprint };
+
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) main().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
