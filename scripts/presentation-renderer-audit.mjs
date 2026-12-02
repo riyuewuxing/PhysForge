@@ -97,6 +97,22 @@ async function leaveStage(page,old,method='button',return3D=true){
   }finally{await page.evaluate(()=>window.__pfRendererLife.release());}
 }
 
+// Real Playwright mouse input, with a DOM hit test and a trusted-event receipt.
+async function hitClick(page,locator,id){
+  const point=await locator.evaluate(el=>{
+    const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    const hit=document.elementFromPoint(x,y);
+    return {x,y,hit:!!hit&&el.contains(hit),disabled:!!el.disabled};
+  });
+  assert(point.hit&&!point.disabled,'pointer must hit enabled '+id+': '+JSON.stringify(point));
+  const n=await page.evaluate(()=>window.__pfPointerTrace.length);
+  await page.mouse.click(point.x,point.y);
+  const events=await page.evaluate(n=>window.__pfPointerTrace.slice(n),n);
+  assert.equal(events.length,1,'exactly one click event for '+id);
+  assert.deepEqual(events[0],{id,trusted:true});
+  return events[0];
+}
+
 export async function auditPresentationRendererExit(browser,origin,outDir){
   const report={scope:'real WebGL direct-exit lifecycle and state preservation; not absolute VRAM proof',cases:[],errors:[],externalRequests:[],pass:false};
   const save=()=>fs.writeFileSync(path.join(outDir,'summary-presentation-exit.json'),JSON.stringify(report,null,2));
@@ -110,6 +126,14 @@ export async function auditPresentationRendererExit(browser,origin,outDir){
       page.on('response',r=>{if(r.status()>=400)report.errors.push({code,error:r.status()+' '+r.url()});});
       page.on('request',r=>{if(/^https?:/i.test(r.url())&&!r.url().startsWith(origin+'/'))report.externalRequests.push(r.url());});
       await installProbe(page);
+      if(code==='S01-reverse-exit'||code==='S01-real-pointer-flat')await page.addInitScript(()=>{
+        window.__pfPointerTrace=[];
+        document.addEventListener('click',event=>{
+          const id=event.target instanceof Element?event.target.closest('[data-testid]')?.getAttribute('data-testid'):null;
+          if(id&&['btn-view-3d-fullscreen','btn-view-3d','btn-tools-menu'].includes(id))window.__pfPointerTrace.push({id,trusted:event.isTrusted});
+        },true);
+      });
+      if(code==='S01-reverse-exit')await page.clock.install();
       const url=new URL(origin+'/PhysForge/');url.searchParams.set('model',model);if(preset)url.searchParams.set('preset',preset);
       await page.goto(url.href,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,model,{timeout:20000});
@@ -262,16 +286,31 @@ export async function auditPresentationRendererExit(browser,origin,outDir){
       const before=await stage.evaluate(s=>({pose:JSON.parse(s.dataset.s01CameraPose),physics:JSON.parse(s.dataset.s01Rendered)}));
       await canvas.evaluate(c=>window.__pfRendererLife.hold(c));
       const beforeCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);
+      let paused=false;
       try{
-        await page.getByTestId('btn-view-3d-fullscreen').click();
-        await page.waitForFunction(()=>{const t=Number(document.querySelector('[data-testid="three-stage-container"]')?.dataset.morphT);return t>.005&&t<.35;});
-        await page.keyboard.press('Escape');await waitMode(page,'studio');
+        // Exercise reversal at a known animation state instead of relying on
+        // software-renderer scheduling or multiple RPCs fitting into 750 ms.
+        const poll=async(fn)=>{for(let i=0;i<100;i++){if(await page.evaluate(fn))return;await new Promise(r=>setTimeout(r,25));}throw Error('DOM state not observed while clock paused');};
+        await page.clock.pauseAt(new Date((await page.evaluate(()=>Date.now()))+2000));
+        paused=true;
+        await hitClick(page,page.getByTestId('btn-view-3d-fullscreen'),'btn-view-3d-fullscreen');
+        await poll(()=>document.querySelector('[data-testid=btn-view-3d-fullscreen]')?.textContent?.includes('3D 空间'));
+        await page.clock.runFor(280);
+        const progress=Number(await stage.getAttribute('data-morph-t'));
+        assert(progress>.005&&progress<.35,'controlled intermediate progress '+progress);
+        await page.keyboard.press('Escape');
+        await poll(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='studio');
         const toggle=page.getByTestId('btn-view-3d'),menu=page.getByTestId('btn-tools-menu');
-        if(!await toggle.isVisible())await menu.click({force:true});
+        if(!await toggle.isVisible()){
+          await hitClick(page,menu,'btn-tools-menu');
+          await poll(()=>{const b=document.querySelector('[data-testid=btn-view-3d]');return !!b&&b.getBoundingClientRect().width>0&&getComputedStyle(b).visibility!=='hidden';});
+        }
         // Record the actual in-flight state at the user's reversal action.
         const atReverse=await stage.evaluate(s=>({morph:Number(s.dataset.morphT),id:window.__pfRendererLife.id(s.querySelector('canvas'))}));
         assert(atReverse.morph>0&&atReverse.morph<1&&atReverse.id===old,'reversal must occur before flat handoff');
-        await toggle.click({force:true});
+        await hitClick(page,toggle,'btn-view-3d');
+        await poll(()=>document.querySelector('[data-testid=btn-view-3d]')?.textContent?.includes('切回 2D'));
+        await page.clock.resume();paused=false;
         await page.waitForFunction(id=>{const r=window.__pfRendererLife.retirement();return r?.id===id&&r.isLost&&r.lost===1&&!r.connected;},old,{timeout:10000});
         const replacement=await waitDrawing(page,old);await waitSpatial(page);
         await page.waitForFunction(()=>document.querySelector('[data-testid="three-stage-container"]')?.dataset.s01AutoFit==='false');
@@ -282,7 +321,41 @@ export async function auditPresentationRendererExit(browser,origin,outDir){
         assert(retirement.draws===retirement.drawsAtLoss);
         const afterCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);
         assert.equal(afterCount,beforeCount+1);
-        return {old,replacement,atReverse,beforeCount,afterCount,retirement,before,after};
+        const pointerTrace=await page.evaluate(()=>window.__pfPointerTrace);
+        return {old,replacement,atReverse,beforeCount,afterCount,retirement,before,after,pointerTrace,clock:'controlled'};
+      }finally{if(paused)await page.clock.resume();await page.evaluate(()=>window.__pfRendererLife.release());}
+    });
+    // Separate real-time user input test: do not mock the animation clock.
+    await runCase('S01-real-pointer-flat','stse-tokamak-magnetic-mirror','tokamak-helical-confinement',async page=>{
+      const old=await enterStage(page),stage=page.getByTestId(STAGE),canvas=stage.locator('canvas');
+      const rect=await canvas.boundingBox();assert(rect);
+      await page.mouse.move(rect.x+rect.width*.35,rect.y+rect.height*.44);
+      await page.mouse.down();await page.mouse.move(rect.x+rect.width*.35+70,rect.y+rect.height*.44+31,{steps:12});await page.mouse.up();
+      await page.waitForFunction(()=>{const s=document.querySelector('[data-testid="three-stage-container"]');return s?.dataset.s01AutoFit==='false'&&s?.dataset.s01OrbitPhase==='idle';});
+      const before=await stage.evaluate(s=>JSON.parse(s.dataset.s01Rendered));
+      await canvas.evaluate(c=>window.__pfRendererLife.hold(c));
+      const beforeCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);
+      try{
+        await hitClick(page,page.getByTestId('btn-view-3d-fullscreen'),'btn-view-3d-fullscreen');
+        await page.waitForFunction(()=>document.querySelector('[data-testid=btn-view-3d-fullscreen]')?.textContent?.includes('3D 空间'));
+        await stage.waitFor({state:'detached',timeout:20000});
+        await page.waitForFunction(()=>document.querySelector('[data-testid=simulation-canvas]')?.dataset.s01Time!==undefined);
+        await page.waitForFunction(id=>{const r=window.__pfRendererLife.retirement();return r?.id===id&&r.isLost&&r.lost===1&&!r.connected;},old,{timeout:10000});
+        const flat=page.getByTestId('simulation-canvas');
+        const flatTime=Number(await flat.getAttribute('data-s01-time'));
+        assert(Number.isFinite(flatTime)&&Math.abs(flatTime-before.t)<1e-8);
+        assert.equal(await flat.getAttribute('data-s01-auto-fit'),'false');
+        assert.equal(await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length),beforeCount);
+        const retirement=await page.evaluate(()=>window.__pfRendererLife.retirement());
+        assert.equal(retirement.draws,retirement.drawsAtLoss);
+        await hitClick(page,page.getByTestId('btn-view-3d-fullscreen'),'btn-view-3d-fullscreen');
+        const replacement=await waitDrawing(page,old);await waitSpatial(page);
+        const after=await stage.evaluate(s=>JSON.parse(s.dataset.s01Rendered));
+        assert.deepEqual(after,before);
+        const afterCount=await page.evaluate(()=>Object.keys(window.__pfRendererLife.records).length);
+        assert.equal(afterCount,beforeCount+1);
+        const pointerTrace=await page.evaluate(()=>window.__pfPointerTrace);
+        return {old,replacement,beforeCount,afterCount,flatTime,retirement,before,after,pointerTrace,clock:'realtime'};
       }finally{await page.evaluate(()=>window.__pfRendererLife.release());}
     });
     await runCase('E10-cross-model-lesson','em-3d-magnetic-fields','uniform-negative-charge',async page=>{
@@ -310,7 +383,7 @@ export async function auditPresentationRendererExit(browser,origin,outDir){
       assert.deepEqual(restored,origin);
       return {first,preview,exit,origin,restored};
     });
-    assert.equal(report.cases.length,13);
+    assert.equal(report.cases.length,14);
     assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);
     report.pass=true;return report;
   }catch(error){report.error=String(error);throw error;}

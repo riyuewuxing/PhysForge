@@ -5,15 +5,60 @@ on:
     paths: ['.github/workflows/v4-l7-frozen-delivery.yml']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: v4-l7-frozen-delivery
   cancel-in-progress: true
 env:
-  CANDIDATE_SHA: ad3d613b8a60c1a58f332ddabd2a0a5813badbec
+  CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+  PROVEN_RUNTIME_SHA: ad3d613b8a60c1a58f332ddabd2a0a5813badbec
   VITE_BASE_PATH: /PhysForge/
 jobs:
-  static-gates:
+  evidence-scope:
     if: github.event.pull_request.head.ref == 'cloud/v4-l7-final'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      reuse: ${{ steps.scope.outputs.reuse }}
+      phases: ${{ steps.scope.outputs.phases }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify whether the previously certified production source is unchanged
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          def git(*a): return subprocess.check_output(['git',*a],text=True).strip()
+          assert git('rev-parse','HEAD')==os.environ['CANDIDATE_SHA']
+          runtime=os.environ['PROVEN_RUNTIME_SHA']
+          files=git('diff','--name-only',runtime,'HEAD').splitlines()
+          allowed={'scripts/presentation-renderer-audit.mjs','.github/workflows/v4-l7-frozen-delivery.yml'}
+          blob=git('rev-parse','HEAD:scripts/presentation-renderer-audit.mjs')
+          reuse=set(files)<=allowed and blob=='c60575a3d70dd1b74a9c4f86412cb71b33d01f4b'
+          prior=[]
+          if reuse:
+              for ident in [143252323119,143252323596,143252661720]:
+                  j=json.loads(subprocess.check_output(['gh','api',f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/jobs/{ident}'],text=True))
+                  assert j['run_id']==46820370291 and j['conclusion']=='success',j['id']
+                  prior.append({'id':j['id'],'name':j['name'],'conclusion':j['conclusion']})
+              j=json.loads(subprocess.check_output(['gh','api',f'repos/{os.environ["GITHUB_REPOSITORY"]}/actions/jobs/143258449743'],text=True))
+              assert j['run_id']==46822210922
+              assert any(s['name']=='Original flagship technical capture (not gold signoff)' and s['conclusion']=='success' for s in j['steps'])
+          record={'candidate':os.environ['CANDIDATE_SHA'],'provenRuntime':runtime,'changedPaths':files,'harnessBlob':blob,'reuse':reuse,'priorGates':prior,'priorP0Run':46822210922 if reuse else None}
+          print(json.dumps(record,indent=2))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('reuse='+str(reuse).lower()+'\n')
+              out.write('phases='+json.dumps(['online'] if reuse else ['online','offline'],separators=(',',':'))+'\n')
+          PY
+  static-gates:
+    needs: evidence-scope
+    if: needs.evidence-scope.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -36,7 +81,8 @@ jobs:
       - run: pnpm verify:scenes
       - run: pnpm verify:vault
   build:
-    if: github.event.pull_request.head.ref == 'cloud/v4-l7-final'
+    needs: evidence-scope
+    if: needs.evidence-scope.outputs.reuse != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -82,11 +128,12 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   browser:
-    needs: build
+    needs: [evidence-scope, build]
+    if: ${{ always() && needs.evidence-scope.result == 'success' && (needs.build.result == 'success' || (needs.evidence-scope.outputs.reuse == 'true' && needs.build.result == 'skipped')) }}
     strategy:
       fail-fast: false
       matrix:
-        phase: [online, offline]
+        phase: ${{ fromJSON(needs.evidence-scope.outputs.phases) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -105,18 +152,32 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - uses: actions/download-artifact@v4
+        if: needs.evidence-scope.outputs.reuse != 'true'
         with:
           name: l7-frozen-web-dist
           path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        if: needs.evidence-scope.outputs.reuse == 'true'
+        with:
+          name: l7-frozen-web-dist
+          path: apps/web/dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46820370291
+          github-token: ${{ github.token }}
       - name: Verify build provenance
+        env:
+          REUSE: ${{ needs.evidence-scope.outputs.reuse }}
         run: |
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           import {createHash} from 'node:crypto';
           const m=JSON.parse(fs.readFileSync('apps/web/dist/l7-build-provenance.json','utf8'));
-          assert.equal(m.source,process.env.CANDIDATE_SHA);
+          const reused=process.env.REUSE==='true';
+          assert.equal(m.source,reused?process.env.PROVEN_RUNTIME_SHA:process.env.CANDIDATE_SHA);
+          if(reused)assert.equal(m.indexSha256,'5b1dae03f19d23d3516fcc07afbcde3ac771601eb56e81cc51cc108d3ede671f');
           assert.equal(createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'),m.indexSha256);
+          console.log({candidate:process.env.CANDIDATE_SHA,reused,build:m});
           JS
       - name: Original full physics browser audit
         env:
@@ -124,7 +185,7 @@ jobs:
         run: node scripts/visual-audit.mjs
         timeout-minutes: 27
       - name: Four flagship reference captures (technical, not visual signoff)
-        if: matrix.phase == 'online'
+        if: matrix.phase == 'online' && needs.evidence-scope.outputs.reuse != 'true'
         env:
           PHYSFORGE_VISUAL_FOCUS: P0
           PHYSFORGE_VISUAL_PHASE: online
