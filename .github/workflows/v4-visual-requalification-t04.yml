@@ -1,0 +1,82 @@
+name: V4 T04 mechanics preset evidence
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths: ['.github/workflows/v4-visual-requalification-t04.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mechanics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0,1,2,3,4,5]
+    env:
+      T04_SHARD: ${{ matrix.shard }}
+      T04_PARTS: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e01c4f0ac045b1271dd9f03732647743e2cc57f5
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46930358860
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 46930358860
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Use available Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Verify discovered mechanics and orbit oracles
+        if: matrix.shard == 0
+        run: |
+          mkdir -p artifacts/t04/0
+          mapfile -t files < <(find simulations -maxdepth 2 -name '*.test.ts' | grep -E '^simulations/(astro-orbital-mechanics|mech-(block-conveyor|collision-recoil|conical-turntable|constrained-velocity|dynamic-equilibrium|kinematics-chase|projectile-coupling|shm-resonance|spring-separation|vertical-circular))/')
+          test "${#files[@]}" -eq 15
+          pnpm exec vitest run "${files[@]}" --reporter=json --outputFile=artifacts/t04/0/engine-oracles.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/t04/0/engine-oracles.json','utf8'));
+          assert.equal(r.testResults.length,15);
+          assert.ok(r.testResults.every(f=>f.assertionResults.length&&f.assertionResults.every(t=>t.status==='passed')));
+          console.log('Mechanics/Orbit engine oracles:',r.numPassedTests);
+          JS
+      - name: Capture actual default-preset matrix slice
+        timeout-minutes: 5
+        run: node scripts/requalification-mechanics.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-t04-shard-${{ matrix.shard }}
+          path: artifacts/t04/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+
