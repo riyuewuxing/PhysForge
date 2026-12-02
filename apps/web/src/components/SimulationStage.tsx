@@ -2549,7 +2549,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if (!wrap || oscilloscopeCollapsed || presentationMode) return;
 
     const width = Math.max(1, wrap.clientWidth);
-    const height = heroScope ? (wrap.parentElement?.clientHeight || 152) : measuredScope ? 104 : 84;
+    const density = window.matchMedia('(min-width: 1600px) and (min-height: 850px)');
+    const measureHeight = () => (heroScope || density.matches)
+      ? (wrap.parentElement?.clientHeight || (heroScope ? 152 : 104)) : measuredScope ? 104 : 84;
+    const height = measureHeight();
+    const axisPx = density.matches ? parseFloat(getComputedStyle(wrap).fontSize) : 0;
+    const axisFont = axisPx > 0 ? {
+      font: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif',
+      labelFont: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif'
+    } : {};
+    const xAxisSize = heroScope ? Math.max(30, axisPx + 15) : measuredScope ? Math.max(24, axisPx + 10) : undefined;
+    const yAxisSize = Math.max(54, Math.ceil(axisPx * 4));
     const textColor = theme === 'projector' ? '#0f172a' : '#cbd5e1';
     const gridColor = theme === 'projector' ? 'rgba(15, 23, 42, 0.12)' : 'rgba(148, 163, 184, 0.16)';
 
@@ -2574,16 +2584,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           stroke: textColor,
           grid: { stroke: gridColor, width: 1 },
           values: (_u, splits) => splits.map((v) => measuredScope ? Number(v.toPrecision(4)) + (thermalCycleStage||orbitCompareStage||relativityStage?'*':'s') : `${v.toFixed(1)}s`),
-          ...(deviceScope||atomicStage ? { label: '演示时间（非物理飞行时间）', labelSize: 13 } : {}),
-          ...(heroScope ? { size: 30 } : measuredScope ? { size: 24 } : {})
+          ...(deviceScope||atomicStage ? { label: '演示时间（非物理飞行时间）', labelSize: Math.max(13, axisPx + 3) } : {}),
+          ...axisFont,
+          ...(xAxisSize !== undefined ? { size: xAxisSize } : {})
         },
         {
           stroke: semanticScope ? scopeColorA : textColor,
           grid: { stroke: gridColor, width: 1 },
-          ...(semanticScope ? { size: 54, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {})
+          ...axisFont,
+          ...(semanticScope ? { size: yAxisSize, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {})
         },
         ...(splitScopeUnits ? [{
-          scale: 'y2', side: 1 as const, stroke: scopeColorB, size: 54,
+          scale: 'y2', side: 1 as const, stroke: scopeColorB, size: yAxisSize, ...axisFont,
           grid: { show: false },
           values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString())
         }] : [])
@@ -2642,11 +2654,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if (!uplotWrapRef.current) return;
       plot.setSize({
         width: Math.max(1, uplotWrapRef.current.clientWidth),
-        height: heroScope ? (uplotWrapRef.current.parentElement?.clientHeight || 152) : measuredScope ? 104 : 84
+        height: measureHeight()
       });
     });
     ro.observe(wrap);
-    if (heroScope && wrap.parentElement) ro.observe(wrap.parentElement);
+    if (wrap.parentElement) ro.observe(wrap.parentElement);
 
     return () => {
       ro.disconnect();
@@ -3032,7 +3044,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               <ChevronDown className="h-4 w-4" />
             </button>
           </div>
-          <div className={`relative overflow-hidden ${heroScope ? 'pf-hero-scope-chart' : measuredScope ? 'h-[104px]' : 'h-[76px]'}`}>
+          <div className={`pf-scope-plot-frame relative overflow-hidden ${heroScope ? 'pf-hero-scope-chart' : measuredScope ? 'h-[104px]' : 'h-[76px]'}`}>
             <div ref={uplotWrapRef} data-testid="uplot-container" className="w-full" />
             {heroScope && <div data-testid="scope-empty" className="pf-scope-empty absolute inset-0 place-items-center text-xs" style={{color:'var(--pf-text-muted)'}}>运行或单步后显示真实采样曲线</div>}
             {measuredScope && <div ref={circuitScopeEmptyRef} data-testid={x01Scope?'x01-scope-empty':relativityStage?'f12-scope-empty':advancedStage?'f11-scope-empty':rollingStage?'f10-scope-empty':atomicStage?'f04-scope-empty':thermalCycleStage?'f02-scope-empty':thermoStage?'f01-scope-empty':rippleStage?'ripple-scope-empty':waveStage?'wave-scope-empty':magneticStage?'magnetic-scope-empty':lcStage?'lc-scope-empty':generatorStage?'generator-scope-empty':eddyStage?'eddy-scope-empty':wireStage?'wire-scope-empty':acStage?'ac-scope-empty':capacitorStage?'capacitor-scope-empty':electroStage?'electro-scope-empty':shmStage?'shm-scope-empty':collisionStage?'collision-scope-empty':springStage?'spring-scope-empty':turntableStage?'turntable-scope-empty':verticalStage?'vertical-scope-empty':contactStage?'contact-scope-empty':equilibriumScope?'equilibrium-scope-empty':constrainedScope?'constrained-scope-empty':projectileScope?'projectile-scope-empty':chaseScope?'chase-scope-empty':odeScope?'ode-scope-empty':mechanicsScope?'b4-scope-empty':'b2-scope-empty'} className="absolute inset-0 place-items-center text-xs" style={{display:'grid',color:'var(--pf-text-muted)'}}>运行或单步后显示真实采样曲线</div>}

@@ -1,7 +1,7 @@
 name: V4 public layout requalification T02
 on:
-  pull_request:
-    branches: ['audit/v4-visual-requalification-t01']
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
     paths:
       - 'apps/web/src/**'
       - 'scripts/requalification-layout.mjs'
@@ -9,17 +9,16 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: v4-layout-t02-${{ github.event.pull_request.number }}
+  group: v4-layout-t02-dot
   cancel-in-progress: true
 jobs:
   build:
-    if: github.event.pull_request.head.ref == 'cloud/v4-visual-requalification-t02-dot' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:
@@ -43,7 +42,7 @@ jobs:
           assert.ok(f && f.status==='passed' && f.assertionResults.length>0 && f.assertionResults.every(t=>t.status==='passed'));
           console.log(f.name+': '+f.assertionResults.length+' tests passed');
           JS
-      - name: Build one fresh /PhysForge/ candidate from the PR head
+      - name: Build one fresh /PhysForge/ candidate from the pushed branch
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
@@ -101,7 +100,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: pnpm/action-setup@v4
         with:

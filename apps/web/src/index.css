@@ -955,3 +955,28 @@ input[type="range"].pf-slider::-moz-range-thumb {
     bottom: calc(54px + var(--pf-stage-hit));
   }
 }
+
+/* Let an actual chart wrapper size the plot; charts do not stretch Canvas pixels. */
+@media (min-width: 1600px) and (min-height: 850px) {
+  [data-testid="floating-scope-dock"] > div:first-child { min-height: var(--pf-ui-hit); }
+  [data-testid="floating-scope-dock"] > div:first-child button { min-height: var(--pf-ui-hit); }
+  [data-testid="floating-scope-dock"] > div:first-child :is([data-testid="scope-channel-a"], [data-testid="scope-channel-b"]) { max-width: clamp(152px, 9.5vw, 280px); }
+  [data-testid="btn-expand-oscilloscope"] { min-height: var(--pf-ui-hit); font-size: var(--pf-ui-body); }
+  [data-testid="floating-scope-dock"] .pf-scope-plot-frame:not(.pf-hero-scope-chart) { height: clamp(122px, 7.7vh, 184px); }
+  [data-testid="uplot-container"] { font-size: var(--pf-ui-body); }
+  [data-testid="three-stage-container"] :is([data-testid="three-vector-legend"], [data-testid="e10-focus-legend"], [data-testid="mirror-loss-cone"], [data-testid="b1-field-caption"], [data-testid="s01-torus-status"]) {
+    font-size: var(--pf-ui-body);
+    line-height: 1.35;
+  }
+  [data-testid="app-shell"]:not([data-e10-solenoid-presentation="true"]) [data-testid="presentation-stage-area"] [data-testid="three-vector-legend"] {
+    max-width: min(48%, 650px);
+    flex-wrap: wrap;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:not([data-e10-solenoid-presentation="true"]) [data-testid="presentation-stage-area"] [data-testid="three-vector-legend"] {
+    top: calc(34px + var(--pf-stage-title) + var(--pf-stage-caption) + 14px);
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:not([data-e10-solenoid-presentation="true"]) [data-testid="presentation-stage-area"] [data-testid="e10-focus-legend"] {
+    top: calc(72px + var(--pf-stage-title) + var(--pf-stage-caption) + 14px);
+    max-width: min(44%, 630px);
+  }
+}
