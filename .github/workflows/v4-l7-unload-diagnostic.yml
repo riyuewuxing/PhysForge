@@ -1,0 +1,35 @@
+name: L7 unload policy source diagnostic
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-e10-label']
+    paths: ['.github/workflows/v4-l7-unload-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: l7-unload-diagnostic
+  cancel-in-progress: true
+jobs:
+  diagnostic:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-unload-diagnostic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Reproduce original subpath gate with source diagnostics
+        timeout-minutes: 5
+        run: pnpm test:e2e:subpath
