@@ -4249,10 +4249,10 @@ async function auditV3StoryAndFormula(page, origin, screenshot) {
   }
 }
 
-async function auditP0Focus(browser, origin, consoleErrors, pageErrors, failedResponses, externalRequests) {
+async function auditP0Focus(browser, origin, consoleErrors, pageErrors, failedResponses, externalRequests, goldOnly=false) {
   const viewport = { width: 1024, height: 576 };
   const report = {
-    focus: 'P0',
+    focus: goldOnly?'P0GOLD':'P0',
     startedAt: new Date().toISOString(),
     browserVersion: browser.version(),
     headless: process.env.PHYSFORGE_VISUAL_HEADFUL !== '1',
@@ -4535,6 +4535,18 @@ async function auditP0Focus(browser, origin, consoleErrors, pageErrors, failedRe
     report.goldScenarios.E10 = { presetId: e10PresetId, state: e10, screenshot: e10Path };
     report.screenshots.push(e10Path);
 
+    if(goldOnly){
+      report.candidate=process.env.CANDIDATE_SHA??null;
+      report.runtime=process.env.SCOPED_RUNTIME??null;
+      report.errors={consoleErrors,pageErrors,failedResponses,externalRequests};
+      if(consoleErrors.length||pageErrors.length||failedResponses.length||externalRequests.length)throw Error('P0 gold capture browser errors '+JSON.stringify(report.errors));
+      report.finishedAt=new Date().toISOString();
+      report.technicalCaptureOnly=true;
+      const output=path.join(OUT_DIR,'summary-p0-gold-only.json');
+      fs.writeFileSync(output,JSON.stringify(report,null,2));saveProgress();
+      console.log('VISUAL_P0_GOLD_ONLY: PASS',JSON.stringify(report));
+      return;
+    }
     await page.getByTestId('btn-exit-fullscreen-speech').click();
     await page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]').click();
     const frameTimes = await page.evaluate(async () => {
@@ -5388,11 +5400,11 @@ async function main() {
       combined.labels=await auditM02HandleLabels(browser,origin);
       fs.writeFileSync(path.join(OUT_DIR,'summary-m02-focus.json'),JSON.stringify(combined,null,2));console.log('VISUAL_M02_FOCUS: PASS');return;
     }
-    if(focus&&!['F10','F11','F12','P0','FORMULA','V4VISUAL'].includes(focus))throw Error('Unknown visual focus '+focus);
+    if(focus&&!['F10','F11','F12','P0','P0GOLD','FORMULA','V4VISUAL'].includes(focus))throw Error('Unknown visual focus '+focus);
     if(focus==='V4VISUAL'){await auditV4VisualClosure(browser,origin,phase);return;}
-    if(focus==='P0'){
+    if(focus==='P0'||focus==='P0GOLD'){
       if(phase==='offline')throw Error('P0 focus requires online local-browser scenarios');
-      await auditP0Focus(browser,origin,consoleErrors,pageErrors,failedResponses,externalRequests);
+      await auditP0Focus(browser,origin,consoleErrors,pageErrors,failedResponses,externalRequests,focus==='P0GOLD');
       return;
     }
     if(focus==='FORMULA'){
