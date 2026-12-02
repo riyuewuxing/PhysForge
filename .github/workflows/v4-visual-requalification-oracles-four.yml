@@ -2,7 +2,7 @@ name: V4 follow-up circuit optics induction and device checks
 on:
   push:
     branches: ['cloud/v4-visual-requalification-t02-dot']
-    paths: ['.github/workflows/v4-visual-requalification-oracles-four.yml']
+    paths: ['.github/workflows/v4-visual-requalification-oracles-four.yml', 'scripts/requalification-missing-oracles.mjs']
 permissions:
   contents: read
   actions: read

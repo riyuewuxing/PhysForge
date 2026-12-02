@@ -60,6 +60,20 @@ export async function auditRemaining(page,origin,code,select,screenshot){
        near(x.criticalAngleDeg,degrees(Math.asin(1/1.5)),.02);
        near(x.interfaceReflectance+x.interfaceTransmittance,1);
        row.oracles.push('critical angle and interface power closure');
+       await screenshot(preset+'-below-critical');
+       if(await play.getAttribute('aria-label')!=='暂停')await play.click();
+       await page.waitForFunction(k=>{
+          const o=JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset[k]||'null');
+          return o&&o.incidentAngleDeg>o.criticalAngleDeg+2&&o.interfaceTransmittance===0;
+       },attr);
+       if(await play.getAttribute('aria-label')==='暂停')await play.click();
+       await afterFrames();
+       const y=await read();
+       assert.ok(x.incidentAngleDeg<x.criticalAngleDeg&&x.interfaceTransmittance>0);
+       assert.ok(y.incidentAngleDeg>y.criticalAngleDeg&&y.interfaceTransmittance===0&&y.interfaceReflectance===1);
+       row.afterCritical=y;
+       row.oracles.push('actual critical-angle before/after and no transmitted ray');
+       await screenshot(preset+'-above-critical');
      }
    }
    if(code==='E04'){
@@ -70,7 +84,33 @@ export async function auditRemaining(page,origin,code,select,screenshot){
      await afterFrames();const y=await read();row.paused=y;
      if(preset==='double-rod-momentum-conservation'){near(2*y.v1+y.v2,12,.002);row.oracles.push('independent equal rail longitudinal momentum');}
      if(preset==='unequal-double-rod-momentum'){near(2*.6*y.v1+1.2*y.v2,4.8,.002);row.oracles.push('independent generalized momentum');}
-     if(preset==='single-rod-battery-drive'){near(y.current,(6-1.5*y.v1)/2,.002);row.oracles.push('battery and back EMF current');}
+     if(preset==='single-rod-battery-drive'){
+       near(y.current,(6-1.5*y.v1)/2,.002);near(y.v1,4*(1-Math.exp(-y.t/4)),.002);
+       row.oracles.push('battery back EMF and analytic velocity');
+     }
+     if(preset==='double-rod-momentum-conservation'){
+       near(y.v1-y.v2,6*Math.exp(-1.35*y.t),.002);
+       row.oracles.push('exponential equal-rail velocity convergence');
+     }
+     if(preset==='unequal-double-rod-momentum'){
+       const k=((1.5*1.2)**2/2+(1.5*.6)**2)/2.5;
+       near(y.current,2.88*Math.exp(-k*y.t),.002);
+       row.oracles.push('unequal rail current exponential');
+     }
+     if(preset==='double-rod-constant-force'){
+       near(2*y.v1+y.v2,6*y.t,.002);
+       near(y.v1-y.v2,(3/1.35)*(1-Math.exp(-1.35*y.t)),.002);
+       row.oracles.push('driven momentum impulse and velocity-difference saturation');
+     }
+     if(preset==='single-rod-capacitor'){
+       near(y.current,8*Math.exp(-8*y.t),.002);
+       near(y.v1,2+2*Math.exp(-8*y.t),.002);
+       row.oracles.push('analytic resistor-capacitor transient and steady motion');
+     }
+     if(preset==='single-rod-ideal-cap-constant-force'){
+       near(y.current,1,.002);near(y.v1,2*y.t,.002);near(y.x1,1+y.t*y.t,.002);
+       row.oracles.push('ideal capacitor effective inertia and constant current');
+     }
      await page.getByTestId('btn-fullscreen-speech').click();await afterFrames();
      assert.deepEqual(await read(),y);
      await screenshot(preset+'-fullscreen');
