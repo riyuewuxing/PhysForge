@@ -1,4 +1,4 @@
-name: V4 L7 selected original screenshot detail readback
+name: V4 L7 spatial-to-planar screenshot readback
 on:
   pull_request:
     branches: ['cloud/v4-l7-final']
@@ -23,7 +23,7 @@ jobs:
           set -euo pipefail
           gh api repos/riyuewuxing/PhysForge/actions/artifacts/15578635782/zip > "$RUNNER_TEMP/final-online.zip"
           printf '%s  %s\n' '7e8e1fc44beebadc9b6913518bca5397554d527f05fc9f3dc7de73862d2f577f' "$RUNNER_TEMP/final-online.zip" | sha256sum -c -
-      - name: Correct F08 export-preview selection and inspect targeted visual details
+      - name: Read existing planar screenshots only
         timeout-minutes: 3
         run: |
           python -c 'from PIL import Image' || python -m pip install --disable-pip-version-check --break-system-packages Pillow
@@ -32,16 +32,18 @@ jobs:
           import base64,hashlib,io,json,os,pathlib,zipfile
           from PIL import Image
           out=pathlib.Path('detail')
-          selected=[
-              ('F08','H56_F08_ruler_drag.png','replace export-preview with workbench'),
-              ('F07','H53_F07_relative_paused.png','evolved reference-frame scene'),
-              ('W01','H40_W01_causal-wavefront-startup.png','evolved wavefront'),
-              ('M09','H28_M09_oblique_hit.png','inspect collision labels at original size'),
-              ('E02','H31_E02_compact_reverse.png','inspect compact control and formulas'),
-              ('F10','H60_F10_backspin_initial.png','inspect rolling energy label at original size')
-          ]
+          selected=[]
           records=[]
           with zipfile.ZipFile(pathlib.Path(os.environ['RUNNER_TEMP'])/'final-online.zip') as z:
+              names=[pathlib.PurePosixPath(n).name for n in z.namelist() if n.endswith('.png')]
+              for code in ('M10','S01','S02','E10'):
+                  candidates=[n for n in names if code in n and ('flat' in n.lower() or '2d' in n.lower())]
+                  print('FLAT_CANDIDATES',code,json.dumps(candidates))
+                  if not candidates:
+                      records.append({'code':code,'status':'NOT_FOUND'})
+                      continue
+                  candidates.sort(key=lambda n: (not n.startswith('V3_'),len(n),n))
+                  selected.append((code,candidates[0],'inspect planar presentation state'))
               for code,name,reason in selected:
                   matches=[n for n in z.namelist() if pathlib.PurePosixPath(n).name==name]
                   assert len(matches)==1,(code,matches)
@@ -64,7 +66,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: l7-selected-original-screenshot-detail
+          name: l7-planar-supplement-readback
           path: detail/
           retention-days: 7
           if-no-files-found: error
