@@ -215,7 +215,29 @@ export function magneticProjectionScene(s:Magnetic3dState,p:Magnetic3dParams,lay
       if(Math.hypot(end.x-pos.x,end.y-pos.y)<.018*R){
         const r=.07*R;circle(pos.x,pos.y,r,tone);if(v.x<0)circle(pos.x,pos.y,.02*R,tone,true);else{const h=r*.5;line({x:pos.x-h,y:pos.y-h},{x:pos.x+h,y:pos.y+h},tone);line({x:pos.x-h,y:pos.y+h},{x:pos.x+h,y:pos.y-h},tone);}
         label(pos.x+.14*R,pos.y+.14*R,name+' 垂直纸面',tone);
-      }else{arrow(pos,end,tone);label(end.x,end.y+.12*R,name,tone);}
+      }else{
+        arrow(pos,end,tone);
+        if(tone==='force'){
+          // Keep the acceleration label alongside and beyond its arrow tip,
+          // not on the shaft. Preserve the actual projected vector exactly.
+          const dx=end.x-pos.x,dy=end.y-pos.y,n2=Math.hypot(dx,dy);
+          const candidate=(sign:number)=>({x:end.x+(.08*dx-sign*.16*dy)*R/n2,y:end.y+(.08*dy+sign*.16*dx)*R/n2});
+          const clearance=(point:Point)=>{
+            let min=Infinity;
+            for(const other of [s.velocity,s.bAtParticle]){
+              const m=Math.hypot(other.x,other.y,other.z);
+              if(m<=1e-10)continue;
+              const q=side(other),ax=size*q.x/m,ay=size*q.y/m,l2=ax*ax+ay*ay;
+              const t=l2>1e-16?Math.max(0,Math.min(1,((point.x-pos.x)*ax+(point.y-pos.y)*ay)/l2)):0;
+              min=Math.min(min,Math.hypot(point.x-pos.x-t*ax,point.y-pos.y-t*ay),Math.hypot(point.x-pos.x-ax,point.y-pos.y-ay-.12*R));
+            }
+            return min;
+          };
+          const preferred=candidate(1),alternate=candidate(-1),gap=clearance(preferred);
+          const chosen=gap<.18*R&&clearance(alternate)>gap?alternate:preferred;
+          label(chosen.x,chosen.y,name,tone);
+        }else label(end.x,end.y+.12*R,name,tone);
+      }
     }
   }
   return marks;
