@@ -5,21 +5,37 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { simulationCatalog } from '../simulations/catalog.ts';
-import { startDistServer, launchBrowser, readDisplayedTime } from './visual-audit.mjs';
+import { startDistServer, launchBrowser } from './visual-audit.mjs';
 
 const sha=process.env.BASELINE_SHA;
 const shard=process.env.SHARD ?? '0';
 const live=shard==='live';
+const supplemental=shard==='ready'||shard==='clock';
 const parts=6;
 const index=Number(shard);
 const ids=simulationCatalog.map(x=>x.meta.id);
 if(ids.length!==43||new Set(ids).size!==ids.length)throw Error('catalog coverage mismatch');
-if(!live&&(!Number.isInteger(index)||index<0||index>=parts))throw Error('invalid shard');
-const targets=live?['mech-block-conveyor','stse-gravity-assist-rendezvous']:ids.filter((_,i)=>i%parts===index);
+if(!live&&!supplemental&&(!Number.isInteger(index)||index<0||index>=parts))throw Error('invalid shard');
+const targets=live?['mech-block-conveyor','stse-gravity-assist-rendezvous']:shard==='ready'?['em-3d-magnetic-fields','stse-tokamak-magnetic-mirror']:shard==='clock'?['stse-gravity-assist-rendezvous','thermo-cycles-kinetic-md','comp-relativity-quantum-tunneling','modern-rutherford-bohr']:ids.filter((_,i)=>i%parts===index);
 const out=path.resolve('artifacts/requalification',shard);
 fs.mkdirSync(out,{recursive:true});
 const report={schema:1,scope:'baseline capture and preset inventory only; no final visual pass',sourceSha:sha,headSha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),workflowEventSha:process.env.GITHUB_SHA,shard,expected:targets,rows:[],errors:[]};
 const write=()=>fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
+const clock=page=>page.getByTestId('topbar').evaluate(h=>{
+  const text=h.textContent??'';
+  const normalized=text.match(/t\*\s*=\s*([\d.]+)/);
+  const seconds=text.match(/(?:t\s*=|演示时间)\s*([\d.]+)\s*s/i);
+  return normalized?{value:Number(normalized[1]),unit:'reduced'}:seconds?{value:Number(seconds[1]),unit:'s'}:{value:null,unit:'unknown'};
+});
+const ready3D=async(page,model)=>{
+  if(!supplemental||!['em-3d-magnetic-fields','stse-tokamak-magnetic-mirror'].includes(model))return;
+  await page.waitForFunction(id=>{
+    const node=document.querySelector('[data-testid="three-stage-container"]');
+    const canvas=node?.querySelector('canvas');
+    const attr=id==='em-3d-magnetic-fields'?'data-magnetic-rendered':'data-s01-rendered';
+    return !!node?.getAttribute(attr)&&!!canvas&&canvas.width>0&&canvas.height>0&&canvas.getBoundingClientRect().width>0;
+  },model,{timeout:18000});
+};
 const risk=new Set(['mech-block-conveyor','stse-gravity-assist-rendezvous']);
 const publicOrigin='https://riyuewuxing.github.io/PhysForge/';
 const hash=x=>createHash('sha256').update(x).digest('hex');
@@ -37,6 +53,7 @@ const metrics=page=>page.evaluate(()=>{
   const boxes=Object.fromEntries(['topbar','right-control-panel','floating-scope-dock','fullscreen-title','fullscreen-formula','fullscreen-controls','presentation-stage-area','simulation-canvas','three-stage-container'].map(id=>[id,rect(get(id))]));
   const attributes={};
   for(const attr of cvs?.attributes??[])if(/^data-.*(rendered|viewport|camera|sample|time|bounds)/.test(attr.name)&&attr.value.length<16000)attributes[attr.name]=attr.value;
+  for(const attr of get('three-stage-container')?.attributes??[])if(/^data-.*(rendered|viewport|camera|sample|time|bounds)/.test(attr.name)&&attr.value.length<16000)attributes['three:'+attr.name]=attr.value;
   const actualCanvas=[...document.querySelectorAll('canvas')].map(c=>({rect:rect(c),width:c.width,height:c.height,testId:c.dataset.testid??null})).filter(c=>c.rect?.visible);
   const sliders=[...document.querySelectorAll('input[type=range]')].map(n=>({id:n.dataset.testid??n.id,rect:rect(n),value:n.value})).filter(n=>n.rect.visible);
   const labels=[...document.querySelectorAll('[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"]')].filter(n=>rect(n)?.visible);
@@ -44,6 +61,7 @@ const metrics=page=>page.evaluate(()=>{
   return {viewport:{w:innerWidth,h:innerHeight,dpr:devicePixelRatio},model:get('app-shell')?.dataset.modelId,mode:get('app-shell')?.dataset.appMode,zoom:get('viewport-zoom-badge')?.textContent??null,boxes,attributes,actualCanvas,sliders,overlaps};
 });
 async function capture(page,row,phase){
+  await ready3D(page,row.model);
   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
   const p=path.join(out,row.model+'-'+row.viewport.width+'x'+row.viewport.height+'-'+phase+'.png');
   const m=await metrics(page);
@@ -70,19 +88,21 @@ async function inspect(model,viewport,origin){
     row.initialPreset=await select.inputValue();
     row.presets=await select.locator('option').evaluateAll(ns=>ns.filter(n=>n.value&&!n.disabled).map(n=>({id:n.value,label:n.textContent?.trim()??''})));
     if(!row.initialPreset||!row.presets.some(p=>p.id===row.initialPreset))row.errors.push('initial preset missing from inventory');
+    if(supplemental){const line=fs.readFileSync('docs/v4-visual-preset-inventory.tsv','utf8').split('\n').find(x=>x.startsWith(model+'\t'));if(!line||line.split('\t')[1]!==row.presets.map(p=>p.id).join(','))row.errors.push('runtime preset inventory changed');}
     await capture(page,row,'initial');
     const play=page.getByTestId('topbar').getByTestId('btn-play-pause');
     const target=model==='stse-gravity-assist-rendezvous'?10.68:model==='mech-block-conveyor'?4.5:1.2;
     row.run.target=target;
-    const before=await readDisplayedTime(page);row.run.before=before;
+    const before=await clock(page);row.run.before=before.value;row.run.clockUnit=before.unit;
     if(await play.isVisible()&&await play.isEnabled()){
       const label=await play.getAttribute('aria-label');
       if(label!=='暂停')await play.click();
-      try{await page.waitForFunction(t=>{const h=document.querySelector('[data-testid="topbar"]');const m=h?.textContent?.match(/t\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);return m&&Number(m[1])>=t;},target,{timeout:Math.ceil(target*1000)+3500});row.run.status='TARGET_REACHED';}
+      try{await page.waitForFunction(t=>{const h=document.querySelector('[data-testid="topbar"]');const m=h?.textContent?.match(/t\*\s*=\s*([\d.]+)/)??h?.textContent?.match(/(?:t\s*=|演示时间)\s*([\d.]+)\s*s/i);return m&&Number(m[1])>=t;},target,{timeout:Math.ceil(target*1000)+3500});row.run.status='TARGET_REACHED';}
       catch{row.run.status='TARGET_NOT_REACHED';}
       if(await play.getAttribute('aria-label')==='暂停')await play.click();
-      row.run.after=await readDisplayedTime(page);
+      row.run.after=(await clock(page)).value;
     }else row.run.status='PLAY_UNAVAILABLE';
+    if(supplemental&&row.run.status!=='TARGET_REACHED')row.errors.push('supplemental target clock not reached');
     await capture(page,row,'late');
     const full=page.getByTestId('btn-fullscreen-speech');
     await full.click();
