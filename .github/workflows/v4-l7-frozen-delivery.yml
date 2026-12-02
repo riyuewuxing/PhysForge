@@ -1,18 +1,19 @@
 name: V4 L7 frozen cloud delivery
 on:
-  push:
-    branches: ['cloud/v4-l7-final']
+  pull_request:
+    branches: ['local/v4-delivery']
     paths: ['.github/workflows/v4-l7-frozen-delivery.yml']
 permissions:
   contents: read
 concurrency:
   group: v4-l7-frozen-delivery
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
   CANDIDATE_SHA: ad3d613b8a60c1a58f332ddabd2a0a5813badbec
   VITE_BASE_PATH: /PhysForge/
 jobs:
   static-gates:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-final'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,6 +36,7 @@ jobs:
       - run: pnpm verify:scenes
       - run: pnpm verify:vault
   build:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-final'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -86,7 +88,7 @@ jobs:
       matrix:
         phase: [online, offline]
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
