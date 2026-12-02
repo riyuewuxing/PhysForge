@@ -101,3 +101,5 @@
 - T04 更细验预计：四个 M05 切换、四个弹簧分离、两个竖直弧面脱离，Dot 10/10 实际拍摄事件前后，读数核对共速或摩擦反号、分离后压力零、守恒及脱离；CI 汇总在跑。原有严格 M05 定向 oracle 已在 Dot 实际跑通，包括解析有限边缘、图表/读数/Canvas 同时刻与单步不推进终止态；同候选 GitHub 将分开重跑 M05/M06/M08。
 
 - Expanded exact-candidate checks using existing independent model-specific browser oracles in separately bounded jobs, so one timing failure cannot hide which model ran. Each result still needs its actual checks and visual file tuple read before updating a preset status.
+
+- [T04 contact 46934365469](https://github.com/riyuewuxing/PhysForge/actions/runs/46934365469) **6/6** exact candidate (including independent M05/M06/M08 and three contact brackets). Listed 10 affected rows now point to event-neighbor artifact links with 60 image hashes verified. M05 independent oracle includes an actually shortened rail, finite edge at its analytical time, synchronized rendered readouts and chart, and frozen single-step after termination. The automated checks do not substitute for eye review of spring/vertical late-stage camera composition.

@@ -11,9 +11,17 @@ const names={M01:'auditM01Chase',M02:'auditM02Equilibrium',M03:'auditM03Constrai
   M10:'auditM10Physics',M11:'auditM11Shm',B1:'auditB1Physics',B4:'auditB4Analytic',B5:'auditB5Ode',
   E01:'auditE01Electrostatic',E02:'auditE02Capacitor',E03:'auditE03AcScope',E05:'auditE05Wireframe',
   E06:'auditE06Eddy',E07:'auditE07Generator',E08:'auditE08Transformer',E09:'auditE09Lc',E10:'auditE10Magnetic',
-  W01:'auditW01',W02:'auditW02',O01:'auditO01',F01:'auditF01',S01:'auditS01Physics'};
+  W01:'auditW01',W02:'auditW02',O01:'auditO01',F01:'auditF01',F02:'auditF02',S01:'auditS01Physics'};
+const specialized={
+ F03:['modern-photoelectric-compton','auditF03Cases'],F04:['modern-rutherford-bohr','auditF04Cases'],
+ F05:['modern-nuclear-recoil-decay','auditF05Cases'],
+ F06:['stse-em-launch-regen-brake','auditF06Braking'],
+ F07:['stse-gravity-assist-rendezvous','auditF07Conceptual'],F08:['exp-mechanics-error-lab','auditF08Mechanics'],
+ F09:['exp-electrical-error-lab','auditF09Electrical'],F10:['comp-rigid-rolling-slip','auditF10Rolling'],
+ F11:['comp-chaos-normal-coriolis','auditF11Advanced'],F12:['comp-relativity-quantum-tunneling','auditF12Relativity'],
+};
 const target=process.argv[2],a=Object.fromEntries(Object.entries(names).map(([k,n])=>[k,audits[n]]));
-assert.ok(Object.hasOwn(a,target));
+assert.ok(Object.hasOwn(a,target)||Object.hasOwn(specialized,target));
 const root='artifacts/ui-audit';
 fs.mkdirSync(root,{recursive:true});
 const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -40,7 +48,19 @@ try {
   const page=await context.newPage();
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
-  results=await a[target](page,origin,name=>page.screenshot({path:root+'/'+target+'-'+name+'.png'}));
+  if(Object.hasOwn(specialized,target)){
+    const [model,oracle]=specialized[target];
+    const url=new URL('/PhysForge/',origin);
+    url.searchParams.set('model',model);
+    await page.goto(url.href,{waitUntil:'domcontentloaded'});
+    await page.getByTestId('preset-select').waitFor();
+    assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),model);
+    const select=id=>{
+      if(target==='F06')assert.ok(['ev-pure-em-regen-brake','ev-blended-regen-mech'].includes(id),'only civilian mode can be tested');
+      return audits.selectPreset(page,id,true);
+    };
+    results=await audits[oracle](page,false,select);
+  }else results=await a[target](page,origin,name=>page.screenshot({path:root+'/'+target+'-'+name+'.png'}));
   assert.deepEqual(errors,[]);
   assert.deepEqual(external,[]);
 } finally {

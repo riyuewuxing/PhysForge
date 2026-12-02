@@ -275,11 +275,11 @@ try{
         }
         if(model==='mech-block-conveyor'&&end.coMovingLocked===1&&typeof end.vBlock==='number'&&typeof end.vCarrier==='number'){
           assert.ok(Math.abs(end.vBlock-end.vCarrier)<1e-8,'co-moving lock does not share velocity');
-          row.observation='co-moving velocities agree in captured state';
+          row.observation??='co-moving velocities agree in captured state';
         }
         if(model==='mech-spring-separation'&&end.separated===1){
           assert.ok(Math.abs(end.normalForceN)<1e-8,'normal force remains after separation');
-          row.observation='no normal force in captured separated state';
+          row.observation??='no normal force in captured separated state';
         }
       } else {
         row.animation='STATIC_OR_DISABLED_UNCLASSIFIED';
