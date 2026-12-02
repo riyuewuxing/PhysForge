@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
 import { worldToScreen, screenToWorld } from './ViewportController.js';
-import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds } from './presentationCamera.js';
+import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from './presentationCamera.js';
 import { equilibriumGeometry } from '../../../../simulations/mech-dynamic-equilibrium/plugin.js';
 import { angleRange, createInitialState, type EquilibriumParams } from '../../../../simulations/mech-dynamic-equilibrium/engine.js';
 import { equilibriumPresets } from '../../../../simulations/mech-dynamic-equilibrium/presets.js';
@@ -139,5 +139,17 @@ describe('finite workbench diagram lanes',()=>{
     expect(workbenchDiagramBounds('stse-em-devices-suite',{device:'velocity-selector'})).toBeNull();
     expect(workbenchDiagramBounds('em-electrostatic-field',{mode:'uniform-three-point'})).toBeNull();
     expect(workbenchDiagramBounds('builder-optics-ray',{})).toBeNull();
+  });
+});
+
+describe('measured presentation readout lane',()=>{
+  const canvas={left:20,top:100,width:1440,height:900};
+  it('does not subtract title/formula chrome docked out of the canvas',()=>{
+    const lane=resolveCanvasReadoutLane(canvas,{left:40,right:500,top:12,bottom:90},{left:1468,right:1770,top:0,bottom:240});
+    expect(lane).toEqual({left:16,right:1424,top:12});
+  });
+  it('reserves real title height and the overlay formula edge',()=>{
+    const lane=resolveCanvasReadoutLane(canvas,{left:40,right:182,top:106,bottom:170},{left:1040,right:1430,top:110,bottom:400});
+    expect(lane).toEqual({left:16,right:1004,top:80});
   });
 });

@@ -91,7 +91,7 @@ import {
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
-import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds } from '../stage/presentationCamera.js';
+import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView, storyCameraDuration,
@@ -483,6 +483,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const waveSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const rippleSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const transformerSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const orbitReadoutLaneRef=useRef<Viewport['presentationReadoutArea']>(undefined);
   const orbitCompareSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10BinarySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10HohmannSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -1517,10 +1518,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const right=docked?v.width-48:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-72:v.width-356):v.width-72;
         const bottom=docked?v.height-36:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-48:v.height-210):v.height-80;
-        orbitCompareSafeRef.current={key,safe:{left:docked?48:72,right,top:104,bottom}};
+        const readout=orbitReadoutLaneRef.current;
+        const inset=readout ? readout.top + Math.max(12,Math.min(25,v.height*.016))*4+18 : 104;
+        orbitCompareSafeRef.current={key,safe:{left:docked?48:72,right,top:Math.max(72,inset),bottom}};
       }
       const safe=orbitCompareSafeRef.current!.safe;
+      const velocity=relative?{x:s.vel.x-s.planetVel.x,y:s.vel.y-s.planetVel.y}:s.vel;
       const points=[{x:s.pos.x-origin.x,y:s.pos.y-origin.y},{x:s.planetPos.x-origin.x,y:s.planetPos.y-origin.y},
+        {x:s.pos.x-origin.x+.42*velocity.x,y:s.pos.y-origin.y+.42*velocity.y},
         ...s.trail.map(q=>({x:relative?q.x-q.px:q.x,y:relative?q.y-q.py:q.y}))];
       if(pm.mode==='rendezvous')points.push({x:-1,y:-1},{x:1,y:1});
       for(const h of (p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[])points.push({x:h.position.x-origin.x,y:h.position.y-origin.y});
@@ -1602,7 +1607,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // (left 68px, top 24px, formula width min(320px,38vw), right 24px).
       const presentationReadoutArea = p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
-        : undefined;
+        : p.meta.id === 'stse-gravity-assist-rendezvous' ? orbitReadoutLaneRef.current : undefined;
       if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
@@ -1869,7 +1874,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.lcRendered=JSON.stringify({t:frame.t,mode:pm.mode,inductanceH:pm.inductanceH,capacitanceF:pm.capacitanceF,resistanceR:pm.resistanceR,initialChargeC:pm.initialChargeC,driveVoltAmpUm:pm.driveVoltAmpUm,driveOmega:pm.driveOmega,...p.engine.computeObservables(drawState,pm)});
       canvas.dataset.lcView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:lcSafeRef.current?.safe});
     }
-    if(p.meta.id==='stse-gravity-assist-rendezvous'&&frame&&drawState!==null){canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:latestRef.current.activeFrameId,frameOrigin,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
+    if(p.meta.id==='stse-gravity-assist-rendezvous'&&frame&&drawState!==null){canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:latestRef.current.activeFrameId,frameOrigin,
+      trailCount:(drawState as GravityAssistRendezvousState).trail.length,
+      trailStart:(drawState as GravityAssistRendezvousState).trail[0]?.t,
+      readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
@@ -2362,6 +2370,31 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     return () => ro.disconnect();
   }, [showThree]);
 
+  // Recompute the readout lane when the real classroom chrome moves or
+  // changes size, not during the animation loop.
+  useEffect(() => {
+    if (!orbitCompareStage || showThree) return;
+    const canvas=canvasRef.current;
+    const shell=canvas?.closest('[data-testid="app-shell"]');
+    if(!canvas||!shell)return;
+    const title=shell.querySelector('[data-testid="fullscreen-title"]');
+    const panel=shell.querySelector(presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+    const update=()=>{
+      const next=resolveCanvasReadoutLane(canvas.getBoundingClientRect(),title?.getBoundingClientRect()??null,panel?.getBoundingClientRect()??null);
+      const previous=orbitReadoutLaneRef.current;
+      if(previous&&next.left===previous.left&&next.right===previous.right&&next.top===previous.top)return;
+      orbitReadoutLaneRef.current=next;
+      orbitCompareSafeRef.current=null;
+      renderFrameToCanvas();
+    };
+    const observer=new ResizeObserver(update);
+    observer.observe(canvas);
+    if(title)observer.observe(title);
+    if(panel)observer.observe(panel);
+    update();
+    return ()=>{observer.disconnect();orbitReadoutLaneRef.current=undefined;};
+  },[orbitCompareStage,showThree,presentationMode,rightSidebarOpen]);
+
   // Only B1's decorative field marks use these measured host-control rectangles.
   // Observe layout changes, not the physics/render loop; a paused canvas also redraws.
   useEffect(() => {
@@ -2585,7 +2618,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           {
             stroke: textColor,
             grid: { stroke: gridColor, width: 1 },
-            values: (_u, splits) => splits.map((v) => measuredScope ? Number(v.toPrecision(4)) + (thermalCycleStage||orbitCompareStage||relativityStage?'*':'s') : `${v.toFixed(1)}s`),
+            values: (_u, splits) => {
+            if(measuredScope)return splits.map(v=>Number(v.toPrecision(4))+(thermalCycleStage||orbitCompareStage||relativityStage?'*':'s'));
+            // uPlot may choose sub-tenth-second ticks after expanding the instrument.
+            // Formatting them all to tenths made different x positions look identical.
+            let spacing=Infinity;
+            for(let i=1;i<splits.length;i++){
+              const step=Math.abs(splits[i]!-splits[i-1]!);
+              if(step>0)spacing=Math.min(spacing,step);
+            }
+            const decimals=Number.isFinite(spacing)?Math.max(1,Math.min(6,Math.ceil(-Math.log10(spacing)-1e-8))):1;
+            return splits.map(v=>v.toFixed(decimals)+'s');
+          },
             ...(deviceScope||atomicStage ? { label: '演示时间（非物理飞行时间）', labelSize: Math.max(13, axisPx + 3) } : {}),
             ...axisFont,
             ...(xAxisSize !== undefined ? { size: xAxisSize } : {})

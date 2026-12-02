@@ -112,3 +112,31 @@ describe('H53 F07 independent educational state/representation regressions',()=>
     expect(frame.getVelocity!(state,a)).toEqual(state.planetVel);
   });
 });
+
+describe('S04 measured presentation trail', () => {
+  it('keeps approach and closest passage at both actual workbench step rates', () => {
+    const p=getPreset(0);
+    for(const dt of [1/120,1/240]){
+      let s=createInitialState(p), minimum=Infinity, minimumT=0;
+      while(s.t<10.68){
+        s=stepGravityAssistRendezvous(s,p,dt).nextState;
+        const r=Math.hypot(s.pos.x-s.planetPos.x,s.pos.y-s.planetPos.y);
+        if(r<minimum){minimum=r;minimumT=s.t;}
+      }
+      expect(s.trail[0]!.t).toBe(0);
+      expect(s.trail.length).toBeGreaterThan(200);
+      expect(s.trail.length).toBeLessThanOrEqual(420);
+      expect(s.trail.at(-1)!.t).toBeGreaterThan(10.62);
+      expect(s.trail.some(v=>Math.abs(v.t-minimumT)<.052)).toBe(true);
+      expect(s.trail.every((q,i,a)=>i===0||q.t-a[i-1]!.t>=.04-1e-10)).toBe(true);
+      expect(s.planetFrameSpeedRelErr).toBeLessThan(1e-5);
+    }
+  });
+  it('keeps the rendered/exported path endpoint at the actual current state', () => {
+    const p=getPreset(2), a=createInitialState(p);
+    const b=stepGravityAssistRendezvous(a,p,.015).nextState;
+    expect(b.trail).toBe(a.trail);
+    const trace=stseGravityAssistRendezvousPlugin.exportDiagramIR!(b,p).primitives.find(x=>x.kind==='trajectory');
+    expect(trace&&trace.kind==='trajectory'&&trace.points.at(-1)).toEqual(b.pos);
+  });
+});

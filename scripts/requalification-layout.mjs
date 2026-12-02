@@ -204,7 +204,14 @@ async function inspect(browser,origin,entry){
     const u=new URL('/PhysForge/',origin);u.searchParams.set('model',entry.model);
     await page.goto(u.href,{waitUntil:'domcontentloaded',timeout:18000});
     await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,entry.model,{timeout:15000});
-    const preset=by(page,'preset-select');await preset.waitFor({state:'visible'});row.preset=await preset.inputValue();
+    const preset=by(page,'preset-select');await preset.waitFor({state:'visible'});
+    // The shared-layout gate samples the civilian braking mode only for this
+    // mixed-use module; it never exercises the launch scenario.
+    if(entry.model==='stse-em-launch-regen-brake'){
+      await preset.selectOption('ev-pure-em-regen-brake');
+      row.presetPolicy='civilian-braking-only';
+    }
+    row.preset=await preset.inputValue();
     if(!row.preset)row.issues.push('default preset missing');
     if(shard===0&&!report.fontProbe)await probeFonts(ctx,page);
     await capture(page,row,'studio');

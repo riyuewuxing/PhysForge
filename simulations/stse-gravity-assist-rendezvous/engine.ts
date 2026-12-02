@@ -15,6 +15,18 @@ export type GravityAssistRendezvousParams = {
   deltaVFraction: number;
 };
 
+type TrailSample = Readonly<{ t: number; x: number; y: number; px: number; py: number }>;
+
+// The trail is a presentation record, not an integration input. Keep enough
+// measured points to show approach, encounter and departure at a small step.
+const trailSpacing = .04;
+const trailCapacity = 420;
+function retainTrail(history: readonly TrailSample[], next: TrailSample): readonly TrailSample[] {
+  const last = history.at(-1);
+  if (last && next.t - last.t < trailSpacing - 1e-10) return history;
+  return [...(history.length < trailCapacity ? history : history.slice(1)), next];
+}
+
 export interface GravityAssistRendezvousState {
   readonly t: number;
   readonly pos: { x: number; y: number };
@@ -30,7 +42,7 @@ export interface GravityAssistRendezvousState {
   readonly helioEnergyCurrent: number;
   readonly targetOrbitPeriod: number;
   readonly chaserPhaseLagAfterPeriod: number | null;
-  readonly trail: readonly { x: number; y: number; px: number; py: number }[];
+  readonly trail: readonly TrailSample[];
 }
 
 function evalPlanetAt(t: number, rP: number): {
@@ -71,7 +83,7 @@ export function createInitialState(params: GravityAssistRendezvousParams): Gravi
       helioEnergyCurrent: e0,
       targetOrbitPeriod: 2 * Math.PI,
       chaserPhaseLagAfterPeriod: null,
-      trail: [{ x: pos.x, y: pos.y, px: r0 * Math.cos(targetAng0), py: r0 * Math.sin(targetAng0) }]
+      trail: [{ t: 0, x: pos.x, y: pos.y, px: r0 * Math.cos(targetAng0), py: r0 * Math.sin(targetAng0) }]
     };
   }
 
@@ -112,7 +124,7 @@ export function createInitialState(params: GravityAssistRendezvousParams): Gravi
     helioEnergyCurrent: helioKe0,
     targetOrbitPeriod: 2 * Math.PI,
     chaserPhaseLagAfterPeriod: null,
-    trail: [{ x: helioPos0.x, y: helioPos0.y, px: p0.x, py: p0.y }]
+    trail: [{ t: 0, x: helioPos0.x, y: helioPos0.y, px: p0.x, py: p0.y }]
   };
 }
 
@@ -169,7 +181,7 @@ export function stepGravityAssistRendezvous(
         chaserAngleRad: unwrappedChaser,
         helioEnergyCurrent: eNow,
         chaserPhaseLagAfterPeriod: lag,
-        trail: [...state.trail.slice(-240), { x: pxOut, y: pyOut, px: targ.pos.x, py: targ.pos.y }]
+        trail: retainTrail(state.trail, { t: verlet.t, x: pxOut, y: pyOut, px: targ.pos.x, py: targ.pos.y })
       },
       events: []
     };
@@ -228,7 +240,7 @@ export function stepGravityAssistRendezvous(
       vInfOutPlanet: vInfAsympNow,
       planetFrameSpeedRelErr: speedRelErr,
       helioEnergyCurrent: helioKeNow,
-      trail: [...state.trail.slice(-240), { x: helioPos.x, y: helioPos.y, px: nextPPos.x, py: nextPPos.y }]
+      trail: retainTrail(state.trail, { t: verlet.t, x: helioPos.x, y: helioPos.y, px: nextPPos.x, py: nextPPos.y })
     },
     events: []
   };

@@ -91,3 +91,23 @@ export function fitPresentationDiagram(id: string, p: ParamRecord, viewport: Vie
     top: margin, bottom: viewport.height - margin
   });
 }
+
+/** Screen-space readout lane from real DOM rectangles, independent of camera and physics. */
+export function resolveCanvasReadoutLane(
+  canvas: Pick<DOMRectReadOnly, 'left' | 'top' | 'width' | 'height'>,
+  title: Pick<DOMRectReadOnly, 'left' | 'right' | 'top' | 'bottom'> | null,
+  panel: Pick<DOMRectReadOnly, 'left' | 'right' | 'top' | 'bottom'> | null,
+): NonNullable<Viewport['presentationReadoutArea']> {
+  const left=16, edge=Math.max(left, canvas.width-16);
+  const overlaps=(r: typeof title): r is NonNullable<typeof title> => !!r &&
+    r.right>canvas.left && r.left<canvas.left+canvas.width &&
+    r.bottom>canvas.top && r.top<canvas.top+canvas.height;
+  let top=overlaps(title)?Math.max(12,title.bottom-canvas.top+10):12;
+  let right=edge;
+  if(overlaps(panel)&&panel.top-canvas.top<top+80&&panel.bottom-canvas.top>top){
+    const available=panel.left-canvas.left-16;
+    if(available-left>=Math.min(280,canvas.width*.45))right=Math.min(edge,available);
+    else if(panel.bottom-canvas.top+90<canvas.height)top=panel.bottom-canvas.top+10;
+  }
+  return {left,right,top};
+}

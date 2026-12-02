@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, drawGlowVectorArrow, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { gravityAssistPresets } from './presets.js';
 import {
   checkInvariants,
@@ -134,6 +134,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const trace=state.trail.map(q=>({x:relative?q.x-q.px:q.x,y:relative?q.y-q.py:q.y}));
     const body=relative?{x:0,y:0}:state.planetPos;
     const craft=relative?{x:state.pos.x-state.planetPos.x,y:state.pos.y-state.planetPos.y}:state.pos;
+    if (state.trail.at(-1)?.t !== state.t) trace.push(craft);
     const points=[...trace,body,craft,{x:0,y:0}];
     const minX=Math.min(...points.map(q=>q.x),relative?0:-1)-.5,maxX=Math.max(...points.map(q=>q.x),relative?0:1)+.5;
     const minY=Math.min(...points.map(q=>q.y),relative?0:-1)-.55,maxY=Math.max(...points.map(q=>q.y),relative?0:1)+.55;
@@ -155,6 +156,10 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const muted=paper?'#64748b':'#94a3b8',traceColor=paper?'#0369a1':'#38bdf8',targetColor=paper?'#15803d':'#4ade80';
     const relative=params.mode==='gravity-assist'&&viewport.observationFrameId==='planet-frame';
     const labels:CanvasLabel[]=[];
+    const size=Math.max(12,Math.min(25,viewport.height*.016));
+    const weight=Math.max(2,Math.min(6,viewport.height*.003));
+    const font=size+'px system-ui, "Noto Sans CJK SC", sans-serif';
+    const clearance=Math.max(17,size*1.4);
     ctx.save();
     if(params.mode==='rendezvous'){
       const c=m.toScreen(0,0);
@@ -162,26 +167,48 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
       ctx.fillStyle=paper?'#b45309':'#fbbf24';ctx.beginPath();ctx.arc(c.x,c.y,Math.max(4,m.len(.07)),0,Math.PI*2);ctx.fill();
       labels.push({id:'central',x:c.x,y:c.y+17,text:'中心体（符号）',color:muted,font:'12px ui-sans-serif, system-ui'});
     }
-    ctx.strokeStyle=traceColor;ctx.lineWidth=2;ctx.beginPath();
+    // Every stored point is real, and the moving frame uses the planet
+    // position of that point's own instant. Append the actual current endpoint.
+    const body=m.toScreen(state.planetPos.x,state.planetPos.y),craft=m.toScreen(state.pos.x,state.pos.y);
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
     state.trail.forEach((q,i)=>{
-      // The host translates by the CURRENT origin. Add that origin back after
-      // transforming each historical point by its OWN historical planet location.
       const pt=relative?m.toScreen(q.x-q.px+state.planetPos.x,q.y-q.py+state.planetPos.y):m.toScreen(q.x,q.y);
       if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);
-    });ctx.stroke();
-    const body=m.toScreen(state.planetPos.x,state.planetPos.y),craft=m.toScreen(state.pos.x,state.pos.y);
+    });
+    ctx.lineTo(craft.x,craft.y);
+    ctx.strokeStyle=traceColor;ctx.lineWidth=weight*2.15;ctx.globalAlpha=paper?.13:.22;ctx.stroke();
+    ctx.lineWidth=weight;ctx.globalAlpha=1;ctx.stroke();
+
+    const bodyRadius=Math.max(5,Math.min(size*.9,m.len(.065)));
+    const probeRadius=Math.max(5,size*.39);
     ctx.fillStyle=params.mode==='rendezvous'?targetColor:(paper?'#b45309':'#f59e0b');
-    ctx.beginPath();ctx.arc(body.x,body.y,Math.max(4,m.len(.065)),0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle=traceColor;ctx.lineWidth=2;ctx.beginPath();ctx.arc(craft.x,craft.y,Math.max(3,m.len(.045)),0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(body.x,body.y,bodyRadius,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=traceColor;ctx.fillStyle=paper?'#e0f2fe':'#0d1a2b';ctx.lineWidth=weight;
+    ctx.beginPath();ctx.arc(craft.x,craft.y,probeRadius,0,Math.PI*2);ctx.fill();ctx.stroke();
+
+    // All velocity arrows use the same normalized display interval, rather
+    // than normalizing each vector to the same screen length.
+    const velocity=relative?{x:state.vel.x-state.planetVel.x,y:state.vel.y-state.planetVel.y}:state.vel;
+    const velocityHue=paper?'#9a3412':'#fcd34d';
+    const tip=m.toScreen(state.pos.x+.42*velocity.x,state.pos.y+.42*velocity.y);
+    const arrowLength=Math.hypot(tip.x-craft.x,tip.y-craft.y);
+    if(arrowLength>probeRadius*1.8){
+      drawGlowVectorArrow(ctx,craft.x,craft.y,tip.x,tip.y,velocityHue,Math.max(1.8,weight*.8),Math.min(size*.8,arrowLength*.27));
+      labels.push({id:'velocity',x:tip.x,y:tip.y-clearance,text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity.x,velocity.y).toFixed(3),color:velocityHue,font});
+    }
     labels.push(
-      {id:'body',x:body.x,y:body.y-18,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:ink,font:'13px ui-sans-serif, system-ui'},
-      {id:'craft',x:craft.x,y:craft.y+18,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font:'13px ui-sans-serif, system-ui'}
+      {id:'body',x:body.x,y:body.y-bodyRadius-clearance*.6,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:ink,font},
+      {id:'craft',x:craft.x,y:craft.y+probeRadius+clearance*.6,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font}
     );
     // Headers are screen anchors, not world-space data.
     const title=params.mode==='rendezvous'?'中心体惯性系 · 归一化相位比较（非对接）':relative?'行星平移系 · 局部二体近似':'局部惯性系 · 匀速平移行星、忽略太阳引力';
     const line=params.mode==='rendezvous'?'目标领先角 '+(state.targetAngleRad-state.chaserAngleRad).toFixed(3)+' rad': '比动能变化 '+(state.helioEnergyCurrent-state.helioEnergyInitial).toFixed(4)+'；等效速率残差 '+state.planetFrameSpeedRelErr.toExponential(2);
-    ctx.fillStyle=ink;ctx.font='bold 14px ui-sans-serif, system-ui';ctx.textAlign='center';ctx.fillText(title,viewport.width*.5,49);
-    ctx.fillStyle=muted;ctx.font='12px ui-sans-serif, system-ui';ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,viewport.width*.5,68);
+    const safe=viewport.presentationReadoutArea;
+    const mid=safe?(safe.left+safe.right)/2:viewport.width*.5;
+    const top=Math.max(12,safe?.top??12);
+    const width=Math.max(120,(safe?safe.right-safe.left:viewport.width)-24);
+    ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+size,width);
+    ctx.fillStyle=muted;ctx.font=font;ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,mid,top+size*2.3,width);
     resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
   },
   formatFormulas: (state, params) => params.mode==='gravity-assist'?[

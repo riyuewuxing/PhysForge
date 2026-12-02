@@ -6,6 +6,8 @@ on:
       - 'apps/web/src/**'
       - 'scripts/requalification-layout.mjs'
       - 'scripts/requalification-resize.mjs'
+      - 'scripts/requalification-s04.mjs'
+      - 'simulations/stse-gravity-assist-rendezvous/**'
       - '.github/workflows/v4-visual-requalification-t02.yml'
 permissions:
   contents: read
@@ -29,7 +31,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: node --check scripts/requalification-layout.mjs && node --check scripts/requalification-resize.mjs
+      - run: node --check scripts/requalification-layout.mjs && node --check scripts/requalification-resize.mjs && node --check scripts/requalification-s04.mjs
       - run: pnpm --filter @physforge/web typecheck
       - name: Verify M05 co-motion and edge regression without rediscovery ambiguity
         run: |
@@ -42,6 +44,19 @@ jobs:
           const f=r.testResults.find(x=>x.name.endsWith('/simulations/mech-block-conveyor/engine.test.ts'));
           assert.ok(f && f.status==='passed' && f.assertionResults.length>0 && f.assertionResults.every(t=>t.status==='passed'));
           console.log(f.name+': '+f.assertionResults.length+' tests passed');
+          JS
+      - name: Discover and verify S04 and camera lane contracts
+        run: |
+          pnpm exec vitest run simulations/stse-gravity-assist-rendezvous/engine.test.ts apps/web/src/stage/presentationCamera.test.ts --reporter=json --outputFile=artifacts/requalification-t02/build/s04-tests.json
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('artifacts/requalification-t02/build/s04-tests.json','utf8'));
+          for(const name of ['simulations/stse-gravity-assist-rendezvous/engine.test.ts','apps/web/src/stage/presentationCamera.test.ts']){
+            const f=r.testResults.find(x=>x.name.endsWith('/'+name));
+            assert.ok(f && f.status==='passed' && f.assertionResults.length>0 && f.assertionResults.every(t=>t.status==='passed'));
+            console.log(name+': '+f.assertionResults.length+' tests passed');
+          }
           JS
       - name: Build one fresh /PhysForge/ candidate from the pushed branch
         env:
@@ -95,7 +110,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        shard: [0,1,2,3,4,5,resize]
+        shard: [0,1,2,3,4,5,resize,s04,gold]
     env:
       SHARD: ${{ matrix.shard }}
     steps:
@@ -140,6 +155,10 @@ jobs:
         run: |
           if [ "$SHARD" = resize ]; then
             PHYSFORGE_T02R_OUT=artifacts/requalification-t02/resize node scripts/requalification-resize.mjs
+          elif [ "$SHARD" = s04 ]; then
+            PHYSFORGE_S04_OUT=artifacts/requalification-t02/s04 node scripts/requalification-s04.mjs
+          elif [ "$SHARD" = gold ]; then
+            PHYSFORGE_VISUAL_PHASE=online PHYSFORGE_VISUAL_FOCUS=P0 node scripts/visual-audit.mjs
           else
             node scripts/requalification-layout.mjs
           fi
@@ -147,7 +166,9 @@ jobs:
         if: always()
         with:
           name: requalification-t02-shard-${{ matrix.shard }}
-          path: artifacts/requalification-t02/
+          path: |
+            artifacts/requalification-t02/
+            artifacts/ui-audit/
           if-no-files-found: warn
           compression-level: 0
           retention-days: 14
