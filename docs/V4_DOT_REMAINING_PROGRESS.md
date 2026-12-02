@@ -99,3 +99,5 @@
 
 - [独立离线 46934189128](https://github.com/riyuewuxing/PhysForge/actions/runs/46934189128) 6/6 分片成功，实际 network-off 的 file://：42 模型打开、参数面板往返，38 项可播放预设实跑/暂停，4 项当前预设不提供播放，仅复验其参数面板。全 42 PNG 哈希核对，零外部请求和浏览器错误。文件跨度 2,140,261–2,485,590 bytes，最大 B4，未触碰 2.5 MB 已有旗舰约束；检查未产出面向用户的部署包。混合用途整文件不导出。
 - T04 更细验预计：四个 M05 切换、四个弹簧分离、两个竖直弧面脱离，Dot 10/10 实际拍摄事件前后，读数核对共速或摩擦反号、分离后压力零、守恒及脱离；CI 汇总在跑。原有严格 M05 定向 oracle 已在 Dot 实际跑通，包括解析有限边缘、图表/读数/Canvas 同时刻与单步不推进终止态；同候选 GitHub 将分开重跑 M05/M06/M08。
+
+- Expanded exact-candidate checks using existing independent model-specific browser oracles in separately bounded jobs, so one timing failure cannot hide which model ran. Each result still needs its actual checks and visual file tuple read before updating a preset status.
