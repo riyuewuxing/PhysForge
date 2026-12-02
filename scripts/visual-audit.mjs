@@ -7002,7 +7002,7 @@ async function main() {
   }
 }
 
-export { startDistServer, launchBrowser, readDisplayedTime, canvasFingerprint, auditM05Contact, auditM06Vertical, auditM08Spring, auditM01Chase, auditM02Equilibrium, auditM03Constraints, auditM04Projectile, auditM07Turntable, auditM09Collision, auditM10Physics, auditM11Shm, auditB1Physics, auditB4Analytic, auditB5Ode, auditE01Electrostatic, auditE02Capacitor, auditE03AcScope, auditE05Wireframe, auditE06Eddy, auditE07Generator, auditE08Transformer, auditE09Lc, auditE10Magnetic, auditW01, auditW02, auditO01, auditF01, auditF02, auditS01Physics, selectPreset, auditF03Cases, auditF04Cases, auditF05Cases, auditF06Braking, auditF07Conceptual, auditF08Mechanics, auditF09Electrical, auditF10Rolling, auditF11Advanced, auditF12Relativity };
+export { startDistServer, launchBrowser, readDisplayedTime, canvasFingerprint, auditM05Contact, auditM06Vertical, auditM08Spring, auditM01Chase, auditM02Equilibrium, auditM03Constraints, auditM04Projectile, auditM07Turntable, auditM09Collision, auditM10Physics, auditM11Shm, auditB1Physics, auditB4Analytic, auditB5Ode, auditE01Electrostatic, auditE02Capacitor, auditE03AcScope, auditE05Wireframe, auditE06Eddy, auditE07Generator, auditE08Transformer, auditE09Lc, auditE10Magnetic, auditW01, auditW02, auditO01, auditF01, auditF02, auditS01Physics, selectPreset, auditF03Cases, auditF04Cases, auditF05Cases, auditF06Braking, auditF07Conceptual, auditF08Mechanics, auditF09Electrical, auditF10Rolling, auditF11Advanced, auditF12Relativity, auditV3DeviceGeometry };
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) main().catch((error) => {
   console.error(error);
