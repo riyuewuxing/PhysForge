@@ -120,6 +120,25 @@ try{
     page.on('pageerror',e=>errors.push(String(e)));
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
     page.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('offline external '+r.url());});
+    await page.addInitScript(()=>{
+      const p=CanvasRenderingContext2D.prototype,frames=new WeakMap(),target=c=>c.canvas.dataset.testid==='sf-canvas';
+      const fresh=()=>({path:[],segments:[]});
+      const frame=c=>{if(!frames.has(c))frames.set(c,fresh());return frames.get(c);};
+      const wrap=(name,fn)=>{const original=p[name];p[name]=function(...args){if(target(this))fn(this,args);return Reflect.apply(original,this,args);};};
+      const reset=(c,[x,y,w,h])=>{if(x===0&&y===0&&w>=c.canvas.width-1&&h>=c.canvas.height-1){frames.set(c,fresh());window.__e10OfflineForce=null;}};
+      wrap('fillRect',reset);wrap('clearRect',reset);
+      wrap('beginPath',c=>frame(c).path=[]);
+      wrap('moveTo',(c,[x,y])=>frame(c).path.push({x,y,move:true}));
+      wrap('lineTo',(c,[x,y])=>frame(c).path.push({x,y}));
+      wrap('stroke',c=>{if(['#67e8f9','#0369a1','#fb7185','#be123c','#fbbf24','#92400e','#b45309'].includes(c.strokeStyle)){const f=frame(c);for(let i=1;i<f.path.length;i++){if(!f.path[i].move)f.segments.push([f.path[i-1].x,f.path[i-1].y,f.path[i].x,f.path[i].y,c.strokeStyle]);}}});
+      wrap('fillText',(c,[text,x,y])=>{
+        if(text!=='a洛')return;
+        const m=c.measureText(text),box={left:x-m.actualBoundingBoxLeft,right:x+m.actualBoundingBoxRight,top:y-m.actualBoundingBoxAscent,bottom:y+m.actualBoundingBoxDescent};
+        const segments=frame(c).segments;
+        const cross=([x,y,X,Y])=>{const dx=X-x,dy=Y-y;let lo=0,hi=1;for(const [p,q] of [[-dx,x-box.left],[dx,box.right-x],[-dy,y-box.top],[dy,box.bottom-y]]){if(Math.abs(p)<1e-12){if(q<0)return false;continue;}const a=q/p;if(p<0)lo=Math.max(lo,a);else hi=Math.min(hi,a);if(lo>hi)return false;}return true;};
+        window.__e10OfflineForce={box,segments:segments.length,intersections:segments.filter(cross)};
+      });
+    });
     await page.goto(pathToFileURL(process.cwd()+'/'+file).href);
     const states={};
     for(const [id,geometry,qm] of [['uniform-negative-charge','uniform-helix',-4],['uniform-zero-field','uniform-helix',1],['finite-wire-reverse','straight-wire',1.2]]){
@@ -132,6 +151,12 @@ try{
       await page.waitForFunction(()=>{const s=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.magneticRendered||'null'),p=Number(document.querySelector('[data-testid="sf-uplot"]')?.dataset.lastSampleT),t=Number(document.querySelector('[data-testid="sf-magnetic-readouts"]')?.dataset.sampleTime);return s&&Math.abs(s.t-t)<1e-9&&Math.abs(s.t-p)<1e-9;});
       states[id]=checkE10(JSON.parse(await page.getByTestId('sf-canvas').getAttribute('data-magnetic-rendered')));
       await page.screenshot({path:dir+'/offline-'+id+'.png'});
+      if(id!=='uniform-zero-field'){
+        const f=await page.evaluate(()=>window.__e10OfflineForce);
+        assert(f&&f.segments>0,'missing actual offline acceleration label or strokes');
+        console.log('E10_OFFLINE_FORCE',JSON.stringify({id,...f}));
+        assert.equal(f.intersections.length,0,'offline acceleration label crosses physical vector or field line');
+      }
     }
     results.push({name:'offline',bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex'),states});
     console.log('E10_OFFLINE',JSON.stringify(results.at(-1)));
