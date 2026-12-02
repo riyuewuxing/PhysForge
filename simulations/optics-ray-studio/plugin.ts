@@ -21,7 +21,8 @@ import {
 type Point = { x: number; y: number };
 type Segment = { a: Point; b: Point };
 type LabelBox = Point & { w: number; h: number };
-type OpticalLabel = Point & { text: string; color: string; font: string; minY?: number; maxY?: number };
+type AngleSector = { origin: Point; direction: number; halfAngle: number; maxRadius: number };
+type OpticalLabel = Point & { text: string; color: string; font: string; minY?: number; maxY?: number; angleSector?: AngleSector };
 type OpticalViewport = Viewport & { opticalLabelRight?: number };
 
 function intersectsLabel(s: Segment, box: LabelBox): boolean {
@@ -55,7 +56,26 @@ function drawInterfaceLabels(ctx:CanvasRenderingContext2D,labels:OpticalLabel[],
     const candidates=[box(label.x,label.y)];
     for(let d=24;d<=120;d+=24) for(const [dx,dy] of [[0,-d],[0,d],[-d,0],[d,0],[-d,-d],[d,-d],[-d,d],[d,d]] as const) candidates.push(box(label.x+dx,label.y+dy));
     const clear=(b:LabelBox)=>!obstacles.some(s=>intersectsLabel(s,b))&&!placed.some(q=>Math.abs(q.x-b.x)<(q.w+b.w)/2+4&&Math.abs(q.y-b.y)<(q.h+b.h)/2+4);
-    let found=candidates.find(clear);
+    // An angle value belongs to the wedge between the actual ray and normal.
+    // Try moving outwards along its bisector before the ordinary rectangular
+    // avoidance search. At zero/grazing incidence or a tight crop the wedge
+    // may not fit the text; retain the existing bounded, legible fallback.
+    let found:LabelBox|undefined;
+    const sector=label.angleSector;
+    if(sector&&sector.halfAngle>1e-5){
+      const ux=Math.cos(sector.direction),uy=Math.sin(sector.direction),slope=Math.tan(sector.halfAngle);
+      const within=(b:LabelBox)=>[-1,1].every(sx=>[-1,1].every(sy=>{
+        const x=b.x+sx*b.w/2-sector.origin.x,y=b.y+sy*b.h/2-sector.origin.y;
+        const longitudinal=x*ux+y*uy,transverse=Math.abs(-x*uy+y*ux);
+        return longitudinal>0&&transverse<=longitudinal*slope;
+      }));
+      const start=Math.hypot(label.x-sector.origin.x,label.y-sector.origin.y);
+      for(let r=start;r<=sector.maxRadius+1e-6;r+=8){
+        const b=box(sector.origin.x+r*ux,sector.origin.y+r*uy);
+        if(within(b)&&clear(b)){found=b;break;}
+      }
+    }
+    found??=candidates.find(clear);
     // A bounded fallback searches the rest of the correct half-space, never
     // the other medium or the floating parameter inspector.
     if(!found&&(label.minY!==undefined||label.maxY!==undefined)){
@@ -100,7 +120,7 @@ function renderTirInterface(ctx:CanvasRenderingContext2D,state:OpticsState,param
   const fontScale=Math.max(.82,Math.min(scale,(viewport.opticalLabelRight??viewport.width)/650));
   const font='500 '+Math.round(17*fontScale)+'px system-ui, sans-serif';
   const labels:OpticalLabel[]=[],obstacles:Segment[]=[];
-  const add=(text:string,color:string,x:number,y:number,side:'upper'|'lower')=>labels.push({text,color,x,y,font,...(side==='upper'?{maxY:p.y-5}:{minY:p.y+5})});
+  const add=(text:string,color:string,x:number,y:number,side:'upper'|'lower',angleSector?:AngleSector)=>labels.push({text,color,x,y,font,angleSector,...(side==='upper'?{maxY:p.y-5}:{minY:p.y+5})});
   const left=m.toX(-TIR_WINDOW.halfWidth),right=m.toX(TIR_WINDOW.halfWidth),top=m.toY(TIR_WINDOW.halfHeight),bottom=m.toY(-TIR_WINDOW.halfHeight);
   ctx.save();
   if(layers.has('medium')) {
@@ -115,12 +135,12 @@ function renderTirInterface(ctx:CanvasRenderingContext2D,state:OpticsState,param
     const radius=m.len(.49),theta1=degToRad(state.activeAngleDeg),a1=-Math.PI/2-theta1/2;
     ctx.strokeStyle=warm;ctx.lineWidth=1.6;
     if(theta1>1e-5){ctx.beginPath();ctx.arc(p.x,p.y,radius,-Math.PI/2-theta1,-Math.PI/2);ctx.stroke();}
-    add('θ₁ = '+state.activeAngleDeg.toFixed(1)+'°',warm,p.x+(radius+32)*Math.cos(a1),p.y+(radius+32)*Math.sin(a1),'upper');
+    add('θ₁ = '+state.activeAngleDeg.toFixed(1)+'°',warm,p.x+(radius+32)*Math.cos(a1),p.y+(radius+32)*Math.sin(a1),'upper',{origin:p,direction:a1,halfAngle:theta1/2,maxRadius:m.len(2.14)});
     if(state.refractedAngleDeg!==null) {
       const theta2=degToRad(state.refractedAngleDeg),a2=Math.PI/2-theta2/2;
       ctx.strokeStyle=cool;
       if(theta2>1e-5){ctx.beginPath();ctx.arc(p.x,p.y,radius,Math.PI/2-theta2,Math.PI/2);ctx.stroke();}
-      add('θ₂ = '+state.refractedAngleDeg.toFixed(1)+'°',cool,p.x+(radius+33)*Math.cos(a2),p.y+(radius+33)*Math.sin(a2),'lower');
+      add('θ₂ = '+state.refractedAngleDeg.toFixed(1)+'°',cool,p.x+(radius+33)*Math.cos(a2),p.y+(radius+33)*Math.sin(a2),'lower',{origin:p,direction:a2,halfAngle:theta2/2,maxRadius:m.len(2.14)});
     }
   }
   if(layers.has('rays')) {

@@ -1,0 +1,149 @@
+name: B3 optical angle label scoped gate
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-e10-label']
+    paths: ['.github/workflows/v4-l7-b3-angle-label.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v4-l7-b3-angle-label
+  cancel-in-progress: true
+jobs:
+  focus:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-b3-angle-label'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm renderer-only scope
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          git diff --name-only 3e3546a4eae698ee7e84872d370ebc75cdcbf0f7 HEAD
+          test "$(git diff --name-only 3e3546a4eae698ee7e84872d370ebc75cdcbf0f7 HEAD)" = "$(printf '%s\n' .github/workflows/v4-l7-b3-angle-label.yml simulations/optics-ray-studio/plugin.ts)"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run simulations/optics-ray-studio/engine.test.ts
+      - run: pnpm --filter @physforge/web build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Actual canvas angle labels, independent Snell check and offline slice
+        timeout-minutes: 5
+        run: |
+          pnpm --filter @physforge/web preview --host 127.0.0.1 --port 4173 > /tmp/b3-preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null
+          mkdir -p artifacts/b3-angle-label
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {pathToFileURL} from 'node:url';
+          import {createHash} from 'node:crypto';
+          import {chromium} from 'playwright';
+          const dir='artifacts/b3-angle-label',origin='http://127.0.0.1:4173/PhysForge/',rows=[],errors=[];
+          const browser=await chromium.launch({headless:true});
+          const install=async page=>{
+            page.on('pageerror',e=>errors.push(String(e)));
+            page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+            page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
+            page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin))errors.push('external '+r.url());});
+            await page.addInitScript(()=>{
+              const proto=CanvasRenderingContext2D.prototype,frames=new WeakMap();
+              const target=c=>['simulation-canvas','sf-canvas'].includes(c.canvas.dataset.testid);
+              const f=c=>{if(!frames.has(c))frames.set(c,[]);return frames.get(c);};
+              const wrap=(name,observe)=>{const original=proto[name];proto[name]=function(...args){if(target(this))observe(this,args);return Reflect.apply(original,this,args);};};
+              const reset=(c,[x,y,w,h])=>{if(x===0&&y===0&&w>=c.canvas.width-1&&h>=c.canvas.height-1)frames.set(c,[]);};
+              wrap('fillRect',reset);wrap('clearRect',reset);
+              wrap('arc',(c,[x,y,r,a,b])=>{const d=b-a;if(d>1e-5&&d<=Math.PI/2+1e-5&&r>5){f(c).push({x,y,r,a,b});if(f(c).length>40)f(c).shift();}});
+              wrap('fillText',(c,[text,x,y])=>{
+                if(!/^θ[₁₂] = /.test(text))return;
+                const which=text[1]==='₁'?'incident':'refracted',m=c.measureText(text);
+                const arc=f(c).findLast(v=>which==='incident'?v.a<0&&v.b<0:v.a>=0&&v.b>0);
+                const box={left:x-m.actualBoundingBoxLeft,right:x+m.actualBoundingBoxRight,top:y-m.actualBoundingBoxAscent,bottom:y+m.actualBoundingBoxDescent};
+                if(which==='incident')window.__b3Angles={};
+                (window.__b3Angles??={})[which]={text,x,y,box,arc,width:c.canvas.width,height:c.canvas.height};
+              });
+            });
+          };
+          const inspect=async(page,name,deg,requireSector)=>{
+            const expected2=1.5*Math.sin(deg*Math.PI/180),tir=expected2>=1;
+            const angle2=tir?null:Math.asin(expected2)*180/Math.PI;
+            await page.waitForFunction(({deg,angle2,tir})=>{
+              const f=window.__b3Angles;
+              return f?.incident?.text==='θ₁ = '+deg.toFixed(1)+'°'&&(tir?!f.refracted:f.refracted?.text==='θ₂ = '+angle2.toFixed(1)+'°');
+            },{deg,angle2,tir},{timeout:12000});
+            const frame=await page.evaluate(()=>window.__b3Angles);
+            const sectors={};
+            for(const [kind,label] of Object.entries(frame)){
+              const expected=kind==='incident'?deg:angle2;
+              assert(label.box.left>=0&&label.box.right<=label.width&&label.box.top>=0&&label.box.bottom<=label.height,'clipped '+kind);
+              if(expected>0){
+                assert(label.arc,'missing actual painted arc');
+                const {x,y,a,b}=label.arc;
+                assert(Math.abs((b-a)*180/Math.PI-expected)<1e-7,'painted arc differs from physical angle');
+                const mid=(a+b)/2,ux=Math.cos(mid),uy=Math.sin(mid),slope=Math.tan((b-a)/2);
+                const corners=[label.box.left,label.box.right].flatMap(X=>[label.box.top,label.box.bottom].map(Y=>[X-x,Y-y]));
+                const inside=corners.every(([X,Y])=>X*ux+Y*uy>0&&Math.abs(-X*uy+Y*ux)<=(X*ux+Y*uy)*slope+1e-6);
+                sectors[kind]=inside;
+                if(requireSector)assert(inside,'actual angle text not inside physical sector '+kind+' '+JSON.stringify(label));
+              }
+            }
+            await page.screenshot({path:dir+'/'+name+'.png'});
+            rows.push({name,deg,angle2,tir,sectors,frame});
+            console.log('B3_ANGLE',JSON.stringify(rows.at(-1)));
+          };
+          try{
+            for(const [width,height] of [[1024,576],[1440,900]]){
+              const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,serviceWorkers:'block'});
+              try{
+                const page=await context.newPage();await install(page);
+                await page.goto(origin+'?model=builder-optics-ray',{waitUntil:'networkidle'});
+                await page.getByTestId('preset-select').selectOption('tir-water-air');
+                const slider=page.getByTestId('param-slider-incidentAngleDeg');
+                assert.equal(Number(await slider.inputValue()),35);
+                await inspect(page,width+'-35',35,true);
+                if(width===1440){
+                  await slider.focus();for(let i=0;i<5;i++)await slider.press('ArrowRight');
+                  await inspect(page,width+'-40',40,true);
+                  for(let i=0;i<10;i++)await slider.press('ArrowRight');
+                  await inspect(page,width+'-50',50,false);
+                  await slider.press('Home');await inspect(page,width+'-0',0,false);
+                }
+              }finally{await context.close();}
+            }
+            const file=dir+'/B3-offline.html';
+            execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model','builder-optics-ray','--preset','tir-water-air','--out',file],{stdio:'inherit',timeout:90000});
+            const bytes=fs.readFileSync(file);assert(bytes.length<2500000);
+            const context=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,offline:true});
+            try{
+              const page=await context.newPage();await install(page);
+              await page.goto(pathToFileURL(process.cwd()+'/'+file).href);
+              await inspect(page,'offline-35',35,true);
+            }finally{await context.close();}
+            assert.deepEqual(errors,[]);
+            const report={candidate:process.env.CANDIDATE_SHA,rows,offlineBytes:bytes.length,offlineSha256:createHash('sha256').update(bytes).digest('hex'),errors,pass:true};
+            fs.writeFileSync(dir+'/report.json',JSON.stringify(report,null,2));
+            console.log('B3_ANGLE_GATE_PASS',JSON.stringify({cases:rows.length,offlineBytes:bytes.length}));
+          }finally{await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b3-angle-label
+          path: artifacts/b3-angle-label
+          if-no-files-found: warn
