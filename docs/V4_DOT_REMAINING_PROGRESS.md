@@ -87,3 +87,10 @@
 - [M11 exact-commit GitHub 46933699078](https://github.com/riyuewuxing/PhysForge/actions/runs/46933699078) passed; [shared UI/flagship regression 46933699060](https://github.com/riyuewuxing/PhysForge/actions/runs/46933699060) also scheduled against the updated production source.
 - Retargeted the 43 × 4 × 2 matrix and scoped release-path build/offline/export to `dcd04be82a2567d53cbf9dc66efe8fd833021b2f`. Preflight gains directly archived scoped typecheck/test/Vault/pack/scene results.
 - T06 FDTD follow-up: the first sweep did not reach the estimator's physical start. The pilot initially overshot a before-event stop through end-to-end click latency; the probe now pauses within the same browser turn as the observed Canvas field-time threshold. The 6-preset continuation captures before/after the estimator starts for five valid geometries, plus the real refusal on invalid overlap. This is an estimator-onset test, not strict diffraction-angle or steady-state verification.
+
+### Focus tests and separate offline inventory
+
+- Same production candidate `dcd04be`: shared layout/flagship 11/11, four size matrix 12/12, route/PWA+exports 2/2. Exact matrix archives downloaded, 43 entries at each size, 172 unique routes and all 344 image hashes checked. Scoped engineering shows 132 test files and all 1274 assertions passing.
+- FDTD all 6 with cloud [3/3](https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530), 33 archived frames checked. Actual five valid before/after windows and invalid-refusal row now point at focused artifacts.
+- B4 measured pre/post chain impact with analytic equal masses: initial $p_x=3$ kg·m/s and kinetic energy 4.5 J, continued after transfer with the last ball at 3 m/s; finite rail exit kept separate. [Definitive focused run](https://github.com/riyuewuxing/PhysForge/actions/runs/46934092359).
+- Start separate build/open of 42 individual singlefiles with network truly disabled. Test output archives original screen, file and gzip sizes and hashes, not public deployment binaries.
