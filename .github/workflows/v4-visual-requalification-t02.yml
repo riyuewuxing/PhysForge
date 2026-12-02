@@ -1,0 +1,146 @@
+name: V4 public layout requalification T02
+on:
+  pull_request:
+    branches: ['audit/v4-visual-requalification-t01']
+    paths:
+      - 'apps/web/src/**'
+      - 'scripts/requalification-layout.mjs'
+      - '.github/workflows/v4-visual-requalification-t02.yml'
+permissions:
+  contents: read
+concurrency:
+  group: v4-layout-t02-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.event.pull_request.head.ref == 'cloud/v4-visual-requalification-t02-dot' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --check scripts/requalification-layout.mjs
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Verify M05 co-motion and edge regression without rediscovery ambiguity
+        run: |
+          mkdir -p artifacts/requalification-t02/build
+          pnpm exec vitest run simulations/mech-block-conveyor/engine.test.ts --reporter=json --outputFile=artifacts/requalification-t02/build/m05-tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/requalification-t02/build/m05-tests.json','utf8'));
+          const f=r.testResults.find(x=>x.name.endsWith('/simulations/mech-block-conveyor/engine.test.ts'));
+          assert.ok(f && f.status==='passed' && f.assertionResults.length>0 && f.assertionResults.every(t=>t.status==='passed'));
+          console.log(f.name+': '+f.assertionResults.length+' tests passed');
+          JS
+      - name: Build one fresh /PhysForge/ candidate from the PR head
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Bind provenance to exact SHA and complete dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          function walk(dir){
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+              .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          }
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!js)throw Error('No bundled entry on /PhysForge/');
+          const {gzipSync}=await import('node:zlib');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+            run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const json=JSON.stringify(provenance,null,2);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
+          fs.writeFileSync('artifacts/requalification-t02/build/provenance.json',json);
+          console.log(json);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requalification-t02-build-evidence
+          path: artifacts/requalification-t02/build
+          if-no-files-found: warn
+          retention-days: 14
+  layout:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0,1,2,3,4,5]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - name: Inspect system font and use runner-local CJK
+        run: |
+          mkdir -p artifacts/requalification-t02/"$SHARD"
+          {
+            echo 'Before:'
+            fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+            fc-list :lang=zh-cn family | sort -u
+          } | tee artifacts/requalification-t02/"$SHARD"/font-before.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fc-cache -f
+          {
+            echo 'After:'
+            fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+            fc-list :lang=zh-cn family | sort -u
+          } | tee artifacts/requalification-t02/"$SHARD"/font-after.txt
+      - name: Start browser-capable environment
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Capture and check real browser layouts
+        timeout-minutes: 8
+        run: node scripts/requalification-layout.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requalification-t02-shard-${{ matrix.shard }}
+          path: artifacts/requalification-t02/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14

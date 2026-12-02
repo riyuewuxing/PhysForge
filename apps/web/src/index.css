@@ -43,7 +43,7 @@ body,
   margin: 0;
   background-color: var(--pf-bg);
   color: var(--pf-text);
-  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -805,5 +805,153 @@ input[type="range"].pf-slider::-moz-range-thumb {
 @media (min-width: 756px) and (max-width: 959px) {
   [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="btn-expand-oscilloscope"] {
     left: auto; right: 380px; bottom: 12px;
+  }
+}
+
+/* T02: CSS viewport density. Retain the original compact/benchmark geometry.
+   Do not scale the whole stage: the canvas viewport and pointer mapping keep
+   their own CSS-pixel geometry. Floating reserves are measured by the stage. */
+[data-testid="app-shell"] {
+  --pf-shell-header: 48px;
+  --pf-shell-rail: 48px;
+  --pf-shell-inspector: 272px;
+  --pf-stage-formula-ideal: 320px;
+}
+@media (min-width: 1600px) and (min-height: 850px) {
+  [data-testid="app-shell"] {
+    --pf-shell-header: clamp(58px, 3.2vw, 88px);
+    --pf-shell-rail: clamp(52px, 3vw, 80px);
+    --pf-shell-inspector: clamp(304px, 17.5vw, 480px);
+    --pf-ui-body: clamp(14px, .79vw, 20px);
+    --pf-ui-title: clamp(20px, 1.2vw, 32px);
+    --pf-ui-hit: clamp(36px, 2vw, 54px);
+    --pf-ui-icon: clamp(17px, 1vw, 26px);
+    --pf-control-size: clamp(44px, 2.65vw, 62px);
+    --pf-slider-thumb: clamp(22px, 1.36vw, 33px);
+    --pf-slider-track: clamp(8px, .5vw, 12px);
+    --pf-stage-formula-ideal: clamp(352px, 23vw, 720px);
+    --pf-stage-title: clamp(28px, 1.7vw, 42px);
+    --pf-stage-caption: clamp(18px, 1.15vw, 26px);
+    --pf-stage-formula-font: clamp(20px, 1.26vw, 32px);
+    --pf-stage-hit: clamp(44px, 2.5vw, 56px);
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] {
+    height: var(--pf-shell-header);
+    padding-inline-start: calc(var(--pf-shell-rail) + 20px);
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] > div:first-child {
+    max-width: 32%;
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] > div:first-child > div:first-child {
+    font-size: var(--pf-ui-title);
+    line-height: 1.17;
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] > div:first-child > div:nth-child(2),
+  [data-testid="app-shell"] [data-testid="topbar"] :is(.pf-top-pill, [data-testid="topbar-transport"] > :is(button, select)) {
+    font-size: var(--pf-ui-body);
+    line-height: 1.22;
+  }
+  [data-testid="topbar-transport"] { height: calc(var(--pf-ui-hit) + 10px); }
+  [data-testid="app-shell"] [data-testid="topbar"] :is(.pf-top-pill, [data-testid="topbar-transport"] > :is(button, select)),
+  [data-testid="left-catalog-rail"] button {
+    min-height: var(--pf-ui-hit);
+    min-width: var(--pf-ui-hit);
+  }
+  [data-testid="topbar-transport"] > [data-testid="btn-play-pause"] { width: var(--pf-ui-hit); }
+  [data-testid="app-shell"] [data-testid="tools-menu"] {
+    top: var(--pf-shell-header);
+    width: clamp(340px, 22vw, 510px);
+    max-height: calc(100dvh - var(--pf-shell-header) - 16px);
+  }
+  [data-testid="tools-menu"] :is(button, select) { min-height: var(--pf-ui-hit); font-size: var(--pf-ui-body); }
+  [data-testid="left-catalog-rail"],
+  [data-testid="left-catalog-rail"] button { width: var(--pf-shell-rail); }
+  [data-testid="left-catalog-rail"] :is(svg),
+  [data-testid="topbar"] :is(button, label) > svg:first-child { width: var(--pf-ui-icon); height: var(--pf-ui-icon); }
+  [data-testid="app-shell"] [data-testid="left-catalog-sidebar"] {
+    top: var(--pf-shell-header);
+    left: var(--pf-shell-rail);
+    width: clamp(350px, 23vw, 560px);
+    max-width: calc(100% - var(--pf-shell-rail));
+  }
+  [data-testid="left-catalog-sidebar"] :is(button, select, input) {
+    font-size: var(--pf-ui-body);
+    min-height: var(--pf-ui-hit);
+  }
+  [data-testid="left-catalog-sidebar"] button :where([class*="text-"]) { font-size: inherit; }
+  [data-testid="app-shell"] [data-testid="right-control-panel"] {
+    width: var(--pf-shell-inspector);
+  }
+  [data-testid="app-shell"] [data-testid="right-control-panel"] :is(label, select, input:not([type="range"]), textarea, summary, button, [data-testid^="param-value-"], .pf-parameter-scroll [class*="text-[10px]"], .pf-parameter-scroll [class*="text-[11px]"], .pf-parameter-scroll .text-xs) {
+    font-size: var(--pf-ui-body);
+    line-height: 1.35;
+  }
+  [data-testid="right-control-panel"] .pf-parameter-scroll { padding: clamp(14px, .9vw, 23px); }
+  [data-testid="right-control-panel"] :is(label[for^="param-"], [data-testid^="param-value-"]) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  [data-testid="right-control-panel"] [data-testid^="param-value-"] { max-width: 48%; text-align: end; }
+  [data-testid="right-control-panel"] :is(select, summary, [data-testid="btn-close-parameter-panel"]) { min-height: var(--pf-ui-hit); }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider {
+    height: var(--pf-control-size);
+    min-height: var(--pf-control-size);
+  }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-runnable-track { height: var(--pf-slider-track); }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
+    width: var(--pf-slider-thumb);
+    height: var(--pf-slider-thumb);
+    margin-top: calc((var(--pf-slider-track) - var(--pf-slider-thumb)) / 2);
+  }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-track,
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-progress { height: var(--pf-slider-track); }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
+    width: var(--pf-slider-thumb);
+    height: var(--pf-slider-thumb);
+  }
+  [data-testid="right-control-panel"] .pf-katex-row { font-size: clamp(15px, .94vw, 24px); }
+  .pf-katex-row:has(.katex) { max-width: 100%; }
+  [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
+    width: min(clamp(486px, 31vw, 970px), calc(100% - 2 * (var(--pf-shell-inspector) + 28px)));
+  }
+  [data-testid="app-shell"] .pf-hero-scope-chart { height: clamp(156px, 10vw, 260px); }
+  [data-testid="floating-scope-dock"] :is(button, select, label, [class*="text-[10px]"], [class*="text-[11px]"], .text-xs),
+  [data-testid="stage-tool-dock"] button { font-size: var(--pf-ui-body); }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="three-axis-widget"] {
+    right: calc(var(--pf-shell-inspector) + 24px);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-title"] > div:first-child {
+    font-size: var(--pf-stage-title);
+    line-height: 1.16;
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-title"] > div:nth-child(2) {
+    font-size: var(--pf-stage-caption);
+    line-height: 1.22;
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    width: min(var(--pf-stage-formula-ideal), 38vw);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"][data-layout="docked"] {
+    width: min(var(--pf-stage-formula-ideal), 25vw);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"] :is(.pf-katex-row, .pf-live-formula-markup) .katex {
+    font-size: var(--pf-stage-formula-font);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"] :is(button, select, summary) {
+    min-height: var(--pf-stage-hit);
+    font-size: var(--pf-stage-caption);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-controls"] {
+    max-width: calc(100% - 32px);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-controls"] > :is(button, select) {
+    min-height: var(--pf-stage-hit);
+    min-width: var(--pf-stage-hit);
+    font-size: var(--pf-stage-caption);
+  }
+  [data-testid="app-shell"][data-e10-floating-controls="true"] [data-testid="three-axis-widget"] {
+    bottom: calc(54px + var(--pf-stage-hit));
   }
 }
