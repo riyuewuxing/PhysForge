@@ -1,0 +1,561 @@
+{
+  "pack": "T07",
+  "presets": 57,
+  "product": "e01c4f0ac045b1271dd9f03732647743e2cc57f5",
+  "level": "OBSERVED_ASSERTIONS_ONLY",
+  "counts": {
+    "passed": 23,
+    "failed": 0,
+    "pending": 57
+  },
+  "results": [
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "harmonic-undamped",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "kepler-elliptical-orbit",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "lagrangian-driven-pendulum",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "nonlinear-duffing-expr",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "atwood-udwadia-analytical",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "elastic-equal-mass",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "ideal-spring-oscillator",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "incline-slide-impact",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "inelastic-collision",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "newtons-cradle-chain",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "chaos-double-pendulum",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "coriolis-rotating-disk",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "coupled-normal-modes-beat",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "minkowski-lorentz-twins",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "tdse-double-barrier-resonance",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "tdse-sub-barrier-tunneling",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "bowling-backspin-return",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "four-rigid-bodies-incline-race",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "solid-sphere-slip-to-roll",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "bulb-divider-vs-limit",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "caliper-micrometer-drill",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "emf-voltmeter-across-source",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "half-bias-rg-bias",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-heavy-hanger-bend",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-ideal-compensated-origin",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-over-compensated-a-intercept",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-under-compensated-f-intercept",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "chain-fission-control-rod",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "cloud-chamber-alpha-external",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "cloud-chamber-beta-internal",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "half-life-mc-ensemble",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-backscatter",
+      "passed": [
+        "analytic Compton wavelength shift from actual observed scattering angle",
+        "momentum, energy, and mass shell close"
+      ],
+      "failed": [],
+      "pending": [
+        "Visual semantic label verification, control sweep and calibrated extremes."
+      ]
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-forward-zero",
+      "passed": [
+        "analytic Compton wavelength shift from actual observed scattering angle",
+        "momentum, energy, and mass shell close"
+      ],
+      "failed": [],
+      "pending": [
+        "Visual semantic label verification, control sweep and calibrated extremes."
+      ]
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-molybdenum-90deg",
+      "passed": [
+        "analytic Compton wavelength shift from actual observed scattering angle",
+        "momentum, energy, and mass shell close"
+      ],
+      "failed": [],
+      "pending": [
+        "Visual semantic label verification, control sweep and calibrated extremes."
+      ]
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-short-xray",
+      "passed": [
+        "analytic Compton wavelength shift from actual observed scattering angle",
+        "momentum, energy, and mass shell close"
+      ],
+      "failed": [],
+      "pending": [
+        "Visual semantic label verification, control sweep and calibrated extremes."
+      ]
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-high-energy-stopped",
+      "passed": [
+        "photoelectric threshold matches photon energy and work function",
+        "no collected current without emission; zero current at retarding stop",
+        "emission without collected current at high retardation"
+      ],
+      "failed": [],
+      "pending": [
+        "Visual semantic label verification, control sweep and calibrated extremes."
+      ]
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-red-below-cutoff",
+      "passed": [
+        "photoelectric threshold matches photon energy and work function",
+        "no collected current without emission; zero current at retarding stop"
+      ],
+      "failed": [],
+      "pending": [
+        "Visual semantic label verification, control sweep and calibrated extremes."
+      ]
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-same-frequency-bright",
+      "passed": [
+        "photoelectric threshold matches photon energy and work function",
+        "no collected current without emission; zero current at retarding stop"
+      ],
+      "failed": [],
+      "pending": [
+        "Visual semantic label verification, control sweep and calibrated extremes."
+      ]
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-shutter-closed",
+      "passed": [
+        "photoelectric threshold matches photon energy and work function",
+        "no collected current without emission; zero current at retarding stop"
+      ],
+      "failed": [],
+      "pending": [
+        "Visual semantic label verification, control sweep and calibrated extremes."
+      ]
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-sodium-violet",
+      "passed": [
+        "photoelectric threshold matches photon energy and work function",
+        "no collected current without emission; zero current at retarding stop"
+      ],
+      "failed": [],
+      "pending": [
+        "Visual semantic label verification, control sweep and calibrated extremes."
+      ]
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "bohr-balmer-ensemble-vs-single",
+      "passed": [
+        "single atom visible lines never exceed ensemble combinations"
+      ],
+      "failed": [],
+      "pending": [
+        "Frame-neighbor/transition and visual checks."
+      ]
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "bohr-photon-vs-electron-excitation",
+      "passed": [
+        "single atom visible lines never exceed ensemble combinations"
+      ],
+      "failed": [],
+      "pending": [
+        "Frame-neighbor/transition and visual checks."
+      ]
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "rutherford-gold-foil-scatter",
+      "passed": [
+        "elastic central event conserves energy and angular momentum",
+        "displayed angular result agrees with analytical scattering angle"
+      ],
+      "failed": [],
+      "pending": [
+        "Frame-neighbor/transition and visual checks."
+      ]
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "cyclotron-classic-vs-rel",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "cyclotron-gap-classroom",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "flowmeter-open-circuit",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "hall-electron-vs-hole",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "mhd-peak-power",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "velocity-selector-spectrometer",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-em-launch-regen-brake",
+      "preset": "ev-blended-regen-mech",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-em-launch-regen-brake",
+      "preset": "ev-pure-em-regen-brake",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "rendezvous-prograde-paradox",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "slingshot-leading-braking",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "slingshot-trailing-speedup",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-loss-cone-escape",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "tokamak-helical-confinement",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "No additional physical oracle in this trace audit."
+      ]
+    }
+  ]
+}

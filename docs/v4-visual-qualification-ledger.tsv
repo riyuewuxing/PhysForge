@@ -3,131 +3,131 @@ T04	astro-orbital-mechanics	kepler-ellipse-second-law	BROWSER_CAPTURED_CI	TRACE_
 T04	astro-orbital-mechanics	hohmann-geo-transfer	BROWSER_CAPTURED_CI	TRACE_ASSERTIONS_PASS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46930691732/artifacts/15634286837
 T04	astro-orbital-mechanics	solar-escape-velocity	BROWSER_CAPTURED_CI	TRACE_ASSERTIONS_PASS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46930691732/artifacts/15632643204
 T04	astro-orbital-mechanics	binary-lagrange-roche	BROWSER_CAPTURED_CI	TRACE_ASSERTIONS_PASS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46930691732/artifacts/15632748207
-T05	builder-circuit-mna	divider-lamp-measurement	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-circuit-mna	rc-charging-curve	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-circuit-mna	rc-discharging-curve	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-circuit-mna	closed-circuit-max-power	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-circuit-mna	bridge-capacitor-polarity	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-circuit-mna	nonlinear-diode-iv	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-circuit-mna	closed-power-short-circuit	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-circuit-mna	series-parallel-branches	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-circuit-mna	nonlinear-lamp-iv	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-composite-em-field	circle-magnetic-focusing	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-composite-em-field	halfspace-rotating-circles	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-composite-em-field	circle-scaling-circles	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-composite-em-field	crossed-eb-cycloid	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	builder-composite-em-field	misconception-lorentz-work	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-custom-ode-lab	harmonic-undamped	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-custom-ode-lab	nonlinear-duffing-expr	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-custom-ode-lab	kepler-elliptical-orbit	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-custom-ode-lab	lagrangian-driven-pendulum	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-mechanics-lab	elastic-equal-mass	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-mechanics-lab	inelastic-collision	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-mechanics-lab	incline-slide-impact	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-mechanics-lab	newtons-cradle-chain	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-mechanics-lab	atwood-udwadia-analytical	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	builder-mechanics-lab	ideal-spring-oscillator	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	builder-optics-ray	tir-water-air	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	builder-optics-ray	parallel-glass-slab	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	builder-optics-ray	prism-dispersion	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	builder-optics-ray	optical-fiber	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	builder-optics-ray	double-slit-interference	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	builder-optics-ray	thin-lens-real-image	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	comp-chaos-normal-coriolis	chaos-double-pendulum	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	comp-chaos-normal-coriolis	coupled-normal-modes-beat	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	comp-chaos-normal-coriolis	coriolis-rotating-disk	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	comp-relativity-quantum-tunneling	tdse-sub-barrier-tunneling	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	comp-relativity-quantum-tunneling	tdse-double-barrier-resonance	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	comp-relativity-quantum-tunneling	minkowski-lorentz-twins	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	comp-rigid-rolling-slip	solid-sphere-slip-to-roll	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	comp-rigid-rolling-slip	bowling-backspin-return	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	comp-rigid-rolling-slip	four-rigid-bodies-incline-race	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-3d-magnetic-fields	helmholtz-uniform-core-3d	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-3d-magnetic-fields	single-loop-biot-savart	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-3d-magnetic-fields	finite-solenoid-3d	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-3d-magnetic-fields	uniform-3d-helical-pitch	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-3d-magnetic-fields	uniform-negative-charge	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-3d-magnetic-fields	uniform-negative-field	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-3d-magnetic-fields	uniform-zero-field	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-3d-magnetic-fields	uniform-parallel-only	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-3d-magnetic-fields	finite-wire-reverse	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-field-oscilloscope	square-wave-four-phases	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-field-oscilloscope	oscilloscope-lissajous-2to1	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-field-oscilloscope	equivalent-gravity-tilted	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-field-oscilloscope	sine-wave-acceleration	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-field-oscilloscope	crt-plate-contact	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-field-oscilloscope	crt-screen-miss	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-field-oscilloscope	crt-no-acceleration	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-field-oscilloscope	equivalent-gravity-zero	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-field-oscilloscope	equivalent-rod-compression	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-generator-rms	sine-ac-neutral-plane	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-generator-rms	half-wave-rectifier-rms	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-generator-rms	duty-square-wave-rms	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-generator-rms	dc-ac-superposition	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-generator-rms	full-wave-rectifier-rms	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-ac-generator-rms	sawtooth-wave-rms	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-capacitor-millikan	open-switch-distance-invariant	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-capacitor-millikan	closed-switch-const-u	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-capacitor-millikan	millikan-oil-drop-balance	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-capacitor-millikan	top-plate-grounded-potential	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-capacitor-millikan	millikan-free-fall	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-capacitor-millikan	millikan-rise-contact	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-capacitor-millikan	capacitor-reversed-polarity	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-capacitor-millikan	capacitor-reference-double-gap	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-eddy-vortex-field	betatron-vortex-acceleration	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-eddy-vortex-field	eddy-solid-vs-slotted-pendulum	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-eddy-vortex-field	outer-region-1overr-decay	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-eddy-vortex-field	vortex-negative-charge	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-eddy-vortex-field	vortex-neutral-crossing	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-eddy-vortex-field	vortex-zero-ramp	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-eddy-vortex-field	eddy-zero-damping	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-electrostatic-field	dipole-opposite-charges	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-electrostatic-field	equal-same-sign-charges	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-electrostatic-field	uniform-three-point-trisection	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-electrostatic-field	deflection-capacitor-tube	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-electrostatic-field	uniform-reordered-potential	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-electrostatic-field	uniform-equal-potential	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-electrostatic-field	deflection-plate-contact	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-electrostatic-field	deflection-negative-charge	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-electrostatic-field	deflection-neutral	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-induction-double-rod	double-rod-momentum-conservation	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-induction-double-rod	double-rod-constant-force	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-induction-double-rod	single-rod-capacitor	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-induction-double-rod	single-rod-battery-drive	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-induction-double-rod	unequal-double-rod-momentum	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-induction-double-rod	single-rod-ideal-cap-constant-force	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-lc-rlc-oscillation	lc-free-energy-exchange	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-lc-rlc-oscillation	rlc-series-resonance-peak	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-lc-rlc-oscillation	rlc-damped-decay	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-lc-rlc-oscillation	rlc-critical-decay	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-lc-rlc-oscillation	rlc-overdamped-decay	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-lc-rlc-oscillation	rlc-detuned-driven	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-lc-rlc-oscillation	lc-lossless-resonance	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-lc-rlc-oscillation	lc-lossless-detuned	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-lc-rlc-oscillation	lc-zero-excitation	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-transformer-grid	primary-resistor-parallel-users	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-transformer-grid	high-voltage-10x-vs-20x	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-transformer-grid	multi-tap-dual-secondary	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-transformer-grid	grid-10x-reference	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-transformer-grid	grid-infeasible-request	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-transformer-grid	grid-zero-power	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-transformer-grid	multi-tap-open-load	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-wireframe-rotation	dual-opposite-field-2x-emf	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-wireframe-rotation	triangle-loop-linear-emf	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-wireframe-rotation	rotating-rod-cutting	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-wireframe-rotation	faraday-copper-disk	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-wireframe-rotation	wireframe-offgrid-flux	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-wireframe-rotation	disk-driven-power	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-wireframe-rotation	disk-reverse-drive	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T05	em-wireframe-rotation	circle-gradient-flux	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	exp-electrical-error-lab	emf-voltmeter-across-source	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	exp-electrical-error-lab	half-bias-rg-bias	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	exp-electrical-error-lab	bulb-divider-vs-limit	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	exp-electrical-error-lab	caliper-micrometer-drill	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	exp-mechanics-error-lab	af-under-compensated-f-intercept	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	exp-mechanics-error-lab	af-over-compensated-a-intercept	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	exp-mechanics-error-lab	af-heavy-hanger-bend	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	exp-mechanics-error-lab	af-ideal-compensated-origin	NOT_RUN	NOT_RUN	NOT_REVIEWED	
+T05	builder-circuit-mna	divider-lamp-measurement	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	builder-circuit-mna	rc-charging-curve	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	builder-circuit-mna	rc-discharging-curve	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	builder-circuit-mna	closed-circuit-max-power	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	builder-circuit-mna	bridge-capacitor-polarity	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	builder-circuit-mna	nonlinear-diode-iv	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	builder-circuit-mna	closed-power-short-circuit	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	builder-circuit-mna	series-parallel-branches	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	builder-circuit-mna	nonlinear-lamp-iv	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	builder-composite-em-field	circle-magnetic-focusing	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	builder-composite-em-field	halfspace-rotating-circles	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	builder-composite-em-field	circle-scaling-circles	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	builder-composite-em-field	crossed-eb-cycloid	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	builder-composite-em-field	misconception-lorentz-work	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T07	builder-custom-ode-lab	harmonic-undamped	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
+T07	builder-custom-ode-lab	nonlinear-duffing-expr	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	builder-custom-ode-lab	kepler-elliptical-orbit	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
+T07	builder-custom-ode-lab	lagrangian-driven-pendulum	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634514075
+T07	builder-mechanics-lab	elastic-equal-mass	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633938976
+T07	builder-mechanics-lab	inelastic-collision	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634368991
+T07	builder-mechanics-lab	incline-slide-impact	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
+T07	builder-mechanics-lab	newtons-cradle-chain	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	builder-mechanics-lab	atwood-udwadia-analytical	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
+T07	builder-mechanics-lab	ideal-spring-oscillator	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634514075
+T06	builder-optics-ray	tir-water-air	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	builder-optics-ray	parallel-glass-slab	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	builder-optics-ray	prism-dispersion	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	builder-optics-ray	optical-fiber	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	builder-optics-ray	double-slit-interference	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	builder-optics-ray	thin-lens-real-image	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T07	comp-chaos-normal-coriolis	chaos-double-pendulum	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633938976
+T07	comp-chaos-normal-coriolis	coupled-normal-modes-beat	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634368991
+T07	comp-chaos-normal-coriolis	coriolis-rotating-disk	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
+T07	comp-relativity-quantum-tunneling	tdse-sub-barrier-tunneling	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	comp-relativity-quantum-tunneling	tdse-double-barrier-resonance	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
+T07	comp-relativity-quantum-tunneling	minkowski-lorentz-twins	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634514075
+T07	comp-rigid-rolling-slip	solid-sphere-slip-to-roll	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633938976
+T07	comp-rigid-rolling-slip	bowling-backspin-return	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634368991
+T07	comp-rigid-rolling-slip	four-rigid-bodies-incline-race	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
+T05	em-3d-magnetic-fields	helmholtz-uniform-core-3d	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-3d-magnetic-fields	single-loop-biot-savart	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-3d-magnetic-fields	finite-solenoid-3d	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-3d-magnetic-fields	uniform-3d-helical-pitch	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-3d-magnetic-fields	uniform-negative-charge	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-3d-magnetic-fields	uniform-negative-field	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-3d-magnetic-fields	uniform-zero-field	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-3d-magnetic-fields	uniform-parallel-only	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-3d-magnetic-fields	finite-wire-reverse	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-ac-field-oscilloscope	square-wave-four-phases	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-ac-field-oscilloscope	oscilloscope-lissajous-2to1	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-ac-field-oscilloscope	equivalent-gravity-tilted	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-ac-field-oscilloscope	sine-wave-acceleration	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-ac-field-oscilloscope	crt-plate-contact	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-ac-field-oscilloscope	crt-screen-miss	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-ac-field-oscilloscope	crt-no-acceleration	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-ac-field-oscilloscope	equivalent-gravity-zero	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-ac-field-oscilloscope	equivalent-rod-compression	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-ac-generator-rms	sine-ac-neutral-plane	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-ac-generator-rms	half-wave-rectifier-rms	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-ac-generator-rms	duty-square-wave-rms	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-ac-generator-rms	dc-ac-superposition	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-ac-generator-rms	full-wave-rectifier-rms	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-ac-generator-rms	sawtooth-wave-rms	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-capacitor-millikan	open-switch-distance-invariant	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-capacitor-millikan	closed-switch-const-u	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-capacitor-millikan	millikan-oil-drop-balance	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-capacitor-millikan	top-plate-grounded-potential	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-capacitor-millikan	millikan-free-fall	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-capacitor-millikan	millikan-rise-contact	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-capacitor-millikan	capacitor-reversed-polarity	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-capacitor-millikan	capacitor-reference-double-gap	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-eddy-vortex-field	betatron-vortex-acceleration	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-eddy-vortex-field	eddy-solid-vs-slotted-pendulum	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-eddy-vortex-field	outer-region-1overr-decay	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-eddy-vortex-field	vortex-negative-charge	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-eddy-vortex-field	vortex-neutral-crossing	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-eddy-vortex-field	vortex-zero-ramp	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-eddy-vortex-field	eddy-zero-damping	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-electrostatic-field	dipole-opposite-charges	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-electrostatic-field	equal-same-sign-charges	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-electrostatic-field	uniform-three-point-trisection	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-electrostatic-field	deflection-capacitor-tube	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-electrostatic-field	uniform-reordered-potential	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-electrostatic-field	uniform-equal-potential	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-electrostatic-field	deflection-plate-contact	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-electrostatic-field	deflection-negative-charge	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-electrostatic-field	deflection-neutral	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-induction-double-rod	double-rod-momentum-conservation	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-induction-double-rod	double-rod-constant-force	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-induction-double-rod	single-rod-capacitor	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-induction-double-rod	single-rod-battery-drive	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-induction-double-rod	unequal-double-rod-momentum	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-induction-double-rod	single-rod-ideal-cap-constant-force	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-lc-rlc-oscillation	lc-free-energy-exchange	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-lc-rlc-oscillation	rlc-series-resonance-peak	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-lc-rlc-oscillation	rlc-damped-decay	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-lc-rlc-oscillation	rlc-critical-decay	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-lc-rlc-oscillation	rlc-overdamped-decay	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-lc-rlc-oscillation	rlc-detuned-driven	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-lc-rlc-oscillation	lc-lossless-resonance	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-lc-rlc-oscillation	lc-lossless-detuned	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-lc-rlc-oscillation	lc-zero-excitation	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-transformer-grid	primary-resistor-parallel-users	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-transformer-grid	high-voltage-10x-vs-20x	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-transformer-grid	multi-tap-dual-secondary	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-transformer-grid	grid-10x-reference	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-transformer-grid	grid-infeasible-request	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-transformer-grid	grid-zero-power	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-transformer-grid	multi-tap-open-load	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-wireframe-rotation	dual-opposite-field-2x-emf	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-wireframe-rotation	triangle-loop-linear-emf	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T05	em-wireframe-rotation	rotating-rod-cutting	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456
+T05	em-wireframe-rotation	faraday-copper-disk	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669
+T05	em-wireframe-rotation	wireframe-offgrid-flux	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580
+T05	em-wireframe-rotation	disk-driven-power	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996
+T05	em-wireframe-rotation	disk-reverse-drive	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693
+T05	em-wireframe-rotation	circle-gradient-flux	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144
+T07	exp-electrical-error-lab	emf-voltmeter-across-source	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	exp-electrical-error-lab	half-bias-rg-bias	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
+T07	exp-electrical-error-lab	bulb-divider-vs-limit	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634514075
+T07	exp-electrical-error-lab	caliper-micrometer-drill	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633938976
+T07	exp-mechanics-error-lab	af-under-compensated-f-intercept	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634368991
+T07	exp-mechanics-error-lab	af-over-compensated-a-intercept	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
+T07	exp-mechanics-error-lab	af-heavy-hanger-bend	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	exp-mechanics-error-lab	af-ideal-compensated-origin	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
 T04	mech-block-conveyor	conveyor-horizontal-startup	BROWSER_CAPTURED_CI	TRACE_ASSERTIONS_PASS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46930691732/artifacts/15633467726
 T04	mech-block-conveyor	conveyor-inclined-downward-break	BROWSER_CAPTURED_CI	TRACE_ASSERTIONS_PASS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46930691732/artifacts/15633942372
 T04	mech-block-conveyor	conveyor-misconception-positive-friction	BROWSER_CAPTURED_CI	TRACE_ASSERTIONS_PASS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46930691732/artifacts/15632413497
@@ -182,79 +182,79 @@ T04	mech-vertical-circular	light-rod-full-loop	BROWSER_CAPTURED_CI	TRACE_ASSERTI
 T04	mech-vertical-circular	inner-loop-critical	BROWSER_CAPTURED_CI	TRACE_ASSERTIONS_PASS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46930691732/artifacts/15634286837
 T04	mech-vertical-circular	outer-launch-release	BROWSER_CAPTURED_CI	TRACE_ASSERTIONS_PASS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46930691732/artifacts/15632643204
 T04	mech-vertical-circular	inner-loop-side-turn	BROWSER_CAPTURED_CI	TRACE_ASSERTIONS_PASS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46930691732/artifacts/15632748207
-T07	modern-nuclear-recoil-decay	cloud-chamber-alpha-external	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-nuclear-recoil-decay	cloud-chamber-beta-internal	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-nuclear-recoil-decay	half-life-mc-ensemble	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-nuclear-recoil-decay	chain-fission-control-rod	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-photoelectric-compton	photoelectric-sodium-violet	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-photoelectric-compton	photoelectric-red-below-cutoff	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-photoelectric-compton	compton-molybdenum-90deg	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-photoelectric-compton	photoelectric-shutter-closed	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-photoelectric-compton	photoelectric-same-frequency-bright	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-photoelectric-compton	photoelectric-high-energy-stopped	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-photoelectric-compton	compton-forward-zero	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-photoelectric-compton	compton-backscatter	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-photoelectric-compton	compton-short-xray	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-rutherford-bohr	rutherford-gold-foil-scatter	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-rutherford-bohr	bohr-balmer-ensemble-vs-single	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	modern-rutherford-bohr	bohr-photon-vs-electron-excitation	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	air-wedge-flat-fringes	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	air-wedge-concave-defect	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	newtons-rings-standard	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	grating-missing-order-3	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	wedge-zero-angle	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	wedge-convex-defect	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	newton-bright-center	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	grating-rational-missing	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	grating-single-slit	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	grating-overlap-invalid	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	optics-wave-interference	newton-dense-outer-rings	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	stse-em-devices-suite	cyclotron-classic-vs-rel	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	stse-em-devices-suite	hall-electron-vs-hole	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	stse-em-devices-suite	mhd-peak-power	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	stse-em-devices-suite	velocity-selector-spectrometer	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	stse-em-devices-suite	cyclotron-gap-classroom	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	stse-em-devices-suite	flowmeter-open-circuit	NOT_RUN	NOT_RUN	NOT_REVIEWED	
+T07	modern-nuclear-recoil-decay	cloud-chamber-alpha-external	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634514075
+T07	modern-nuclear-recoil-decay	cloud-chamber-beta-internal	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633938976
+T07	modern-nuclear-recoil-decay	half-life-mc-ensemble	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634368991
+T07	modern-nuclear-recoil-decay	chain-fission-control-rod	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
+T07	modern-photoelectric-compton	photoelectric-sodium-violet	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	modern-photoelectric-compton	photoelectric-red-below-cutoff	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
+T07	modern-photoelectric-compton	compton-molybdenum-90deg	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634514075
+T07	modern-photoelectric-compton	photoelectric-shutter-closed	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633938976
+T07	modern-photoelectric-compton	photoelectric-same-frequency-bright	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634368991
+T07	modern-photoelectric-compton	photoelectric-high-energy-stopped	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
+T07	modern-photoelectric-compton	compton-forward-zero	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	modern-photoelectric-compton	compton-backscatter	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
+T07	modern-photoelectric-compton	compton-short-xray	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634514075
+T07	modern-rutherford-bohr	rutherford-gold-foil-scatter	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633938976
+T07	modern-rutherford-bohr	bohr-balmer-ensemble-vs-single	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634368991
+T07	modern-rutherford-bohr	bohr-photon-vs-electron-excitation	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
+T06	optics-wave-interference	air-wedge-flat-fringes	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	optics-wave-interference	air-wedge-concave-defect	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	optics-wave-interference	newtons-rings-standard	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	optics-wave-interference	grating-missing-order-3	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	optics-wave-interference	wedge-zero-angle	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	optics-wave-interference	wedge-convex-defect	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	optics-wave-interference	newton-bright-center	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	optics-wave-interference	grating-rational-missing	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	optics-wave-interference	grating-single-slit	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	optics-wave-interference	grating-overlap-invalid	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	optics-wave-interference	newton-dense-outer-rings	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T07	stse-em-devices-suite	cyclotron-classic-vs-rel	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	stse-em-devices-suite	hall-electron-vs-hole	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
+T07	stse-em-devices-suite	mhd-peak-power	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634514075
+T07	stse-em-devices-suite	velocity-selector-spectrometer	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633938976
+T07	stse-em-devices-suite	cyclotron-gap-classroom	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634368991
+T07	stse-em-devices-suite	flowmeter-open-circuit	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
 T07	stse-em-launch-regen-brake	railgun-capacitor-pulse	OUT_OF_SCOPE	OUT_OF_SCOPE	OUT_OF_SCOPE	mixed-use: civilian braking only
-T07	stse-em-launch-regen-brake	ev-pure-em-regen-brake	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	stse-em-launch-regen-brake	ev-blended-regen-mech	NOT_RUN	NOT_RUN	NOT_REVIEWED	
+T07	stse-em-launch-regen-brake	ev-pure-em-regen-brake	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	stse-em-launch-regen-brake	ev-blended-regen-mech	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
 T07	stse-gravity-assist-rendezvous	slingshot-trailing-speedup	S04_TARGETED_PASS	PARTIAL_EVENT_EVIDENCE	DOT_SPOT_CHECK_ONLY	https://github.com/riyuewuxing/PhysForge/actions/runs/46929339903/artifacts/15634405448
 T07	stse-gravity-assist-rendezvous	slingshot-leading-braking	S04_TARGETED_PASS	PARTIAL_EVENT_EVIDENCE	DOT_SPOT_CHECK_ONLY	https://github.com/riyuewuxing/PhysForge/actions/runs/46929339903/artifacts/15634405448
 T07	stse-gravity-assist-rendezvous	rendezvous-prograde-paradox	S04_TARGETED_PASS	PARTIAL_EVENT_EVIDENCE	DOT_SPOT_CHECK_ONLY	https://github.com/riyuewuxing/PhysForge/actions/runs/46929339903/artifacts/15634405448
-T07	stse-tokamak-magnetic-mirror	mirror-trapped-bounce	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	stse-tokamak-magnetic-mirror	mirror-loss-cone-escape	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T07	stse-tokamak-magnetic-mirror	tokamak-helical-confinement	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-cycles-kinetic-md	kinetic-md-300-maxwell	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-cycles-kinetic-md	carnot-ideal-cycle	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-cycles-kinetic-md	rect-pv-thermo-cycle	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-cycles-kinetic-md	md-400-pollen	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-cycles-kinetic-md	md-fast-sample	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-cycles-kinetic-md	carnot-crossed-reservoirs	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-cycles-kinetic-md	rect-pv-wide	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-piston-gas-laws	cylinder-pin-detach	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-piston-gas-laws	mercury-tube-inverted-spill	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-piston-gas-laws	vacuum-pump-boyle-strokes	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-piston-gas-laws	cylinder-cooling-hit-pin	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-piston-gas-laws	mercury-spill-conserved	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-piston-gas-laws	mercury-horizontal-reference	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-piston-gas-laws	pump-injection-stages	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	thermo-piston-gas-laws	pump-zero-stroke	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-2d-ripple-fdtd	fdtd-double-slit-interference	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-2d-ripple-fdtd	fdtd-single-slit-diffraction	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-2d-ripple-fdtd	fdtd-obstacle-shadow-bend	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-2d-ripple-fdtd	fdtd-refraction-snell	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-2d-ripple-fdtd	fdtd-double-slit-fast	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-2d-ripple-fdtd	fdtd-overlap-invalid	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	transverse-slope-rule	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	causal-wavefront-startup	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	interference-in-phase	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	interference-anti-phase-misconception	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	doppler-moving-source	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	standing-wave-nodes	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	supersonic-mach-cone	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	causal-wavefront-left	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	standing-wave-node	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	interference-causal-two-arrivals	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	doppler-sonic-boundary	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	doppler-offaxis	NOT_RUN	NOT_RUN	NOT_REVIEWED	
-T06	wave-vibration-coupling	doppler-two-branches	NOT_RUN	NOT_RUN	NOT_REVIEWED	
+T07	stse-tokamak-magnetic-mirror	mirror-trapped-bounce	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15633644317
+T07	stse-tokamak-magnetic-mirror	mirror-loss-cone-escape	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632474573
+T07	stse-tokamak-magnetic-mirror	tokamak-helical-confinement	BROWSER_CAPTURED_CI	NOT_QUALIFIED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15634319301
+T06	thermo-cycles-kinetic-md	kinetic-md-300-maxwell	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	thermo-cycles-kinetic-md	carnot-ideal-cycle	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	thermo-cycles-kinetic-md	rect-pv-thermo-cycle	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	thermo-cycles-kinetic-md	md-400-pollen	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	thermo-cycles-kinetic-md	md-fast-sample	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	thermo-cycles-kinetic-md	carnot-crossed-reservoirs	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	thermo-cycles-kinetic-md	rect-pv-wide	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	thermo-piston-gas-laws	cylinder-pin-detach	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	thermo-piston-gas-laws	mercury-tube-inverted-spill	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	thermo-piston-gas-laws	vacuum-pump-boyle-strokes	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	thermo-piston-gas-laws	cylinder-cooling-hit-pin	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	thermo-piston-gas-laws	mercury-spill-conserved	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	thermo-piston-gas-laws	mercury-horizontal-reference	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	thermo-piston-gas-laws	pump-injection-stages	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	thermo-piston-gas-laws	pump-zero-stroke	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	wave-2d-ripple-fdtd	fdtd-double-slit-interference	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	wave-2d-ripple-fdtd	fdtd-single-slit-diffraction	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	wave-2d-ripple-fdtd	fdtd-obstacle-shadow-bend	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	wave-2d-ripple-fdtd	fdtd-refraction-snell	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	wave-2d-ripple-fdtd	fdtd-double-slit-fast	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	wave-2d-ripple-fdtd	fdtd-overlap-invalid	BROWSER_CAPTURED_CI	INVALID_REFUSAL_OBSERVED	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46932343808/artifacts/15632554741
+T06	wave-vibration-coupling	transverse-slope-rule	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	wave-vibration-coupling	causal-wavefront-startup	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	wave-vibration-coupling	interference-in-phase	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	wave-vibration-coupling	interference-anti-phase-misconception	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	wave-vibration-coupling	doppler-moving-source	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	wave-vibration-coupling	standing-wave-nodes	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	wave-vibration-coupling	supersonic-mach-cone	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	wave-vibration-coupling	causal-wavefront-left	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	wave-vibration-coupling	standing-wave-node	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
+T06	wave-vibration-coupling	interference-causal-two-arrivals	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744
+T06	wave-vibration-coupling	doppler-sonic-boundary	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663
+T06	wave-vibration-coupling	doppler-offaxis	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528
+T06	wave-vibration-coupling	doppler-two-branches	BROWSER_CAPTURED_CI	OBSERVED_ASSERTIONS_EVENT_PENDING	CONTACT_SHEET_SCREENED_NOT_SIGNED	https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330
