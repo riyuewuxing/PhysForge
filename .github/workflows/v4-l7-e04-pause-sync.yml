@@ -31,9 +31,10 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
       - run: pnpm --filter @physforge/web build
       - run: pnpm exec playwright install --with-deps chromium
-      - name: Compare rendered frame and energy readouts after pause
+      - name: Compare rendered frame, energy and chart after pause and single step
         timeout-minutes: 3
         run: |
           mkdir -p artifacts/e04-sample
@@ -64,22 +65,45 @@ jobs:
               await play.click();
               await page.waitForFunction(()=>{const m=document.querySelector('[data-testid="topbar"]')?.textContent?.match(/t\s*=\s*([0-9.]+)\s*s/i);return m&&Number(m[1])>=1.42;});
               await play.click();
+              const readScope=()=>page.evaluate(()=>{
+                const wrap=document.querySelector('[data-testid="uplot-container"]');
+                return {last:JSON.parse(wrap?.dataset.e04LastSample??'null'),count:Number(wrap?.dataset.sampleCount),a:wrap?.dataset.plotChannelA,b:wrap?.dataset.plotChannelB,units:document.querySelector('[data-testid="floating-scope-dock"]')?.getAttribute('data-scope-units')};
+              });
+              const readFrame=()=>page.evaluate(()=>JSON.parse(document.querySelector('canvas[data-induction-rendered]').dataset.inductionRendered));
               const samples=[];
               for(const delay of [0,100,350,1000]){
                 if(delay)await page.waitForTimeout(delay);
                 const sample=await page.evaluate(()=>({frame:JSON.parse(document.querySelector('canvas[data-induction-rendered]').dataset.inductionRendered),clock:document.querySelector('[data-testid="topbar"]').textContent.match(/t\s*=\s*([0-9.]+)\s*s/i)?.[1],energy:Object.fromEntries(['kineticEnergy','jouleHeat','sourceWork'].map(k=>[k,Number.parseFloat(document.querySelector('[data-testid="e04-energy-'+k+'"]').textContent)]))}));
                 const t=sample.frame.t,v=4*(1-Math.exp(-0.25*t)),I=3*Math.exp(-0.25*t),K=2.25*v*v,Q=36*(1-Math.exp(-0.5*t)),W=72*(1-Math.exp(-0.25*t));
-                samples.push({...sample,delay,analytic:{v,I,K,Q,W},residual:{frameV:sample.frame.v1-v,frameI:sample.frame.current-I,displayK:sample.energy.kineticEnergy-K,displayQ:sample.energy.jouleHeat-Q,displayW:sample.energy.sourceWork-W,displayKFromFrame:sample.energy.kineticEnergy-2.25*sample.frame.v1**2}});
+                samples.push({...sample,scope:await readScope(),delay,analytic:{v,I,K,Q,W},residual:{frameV:sample.frame.v1-v,frameI:sample.frame.current-I,displayK:sample.energy.kineticEnergy-K,displayQ:sample.energy.jouleHeat-Q,displayW:sample.energy.sourceWork-W,displayKFromFrame:sample.energy.kineticEnergy-2.25*sample.frame.v1**2}});
               }
               await page.screenshot({path:dir+'/paused-'+viewport.width+'.png'});
-              rows.push({viewport,samples});
+              const steps=[];
+              for(let i=0;i<2;i++){
+                const before=await readFrame();
+                await page.locator('[data-testid="topbar"] [data-testid="btn-step"]').click();
+                await page.waitForFunction(t=>JSON.parse(document.querySelector('canvas[data-induction-rendered]').dataset.inductionRendered).t>t,before.t);
+                steps.push({before:before.t,frame:await readFrame(),scope:await readScope()});
+              }
+              await page.screenshot({path:dir+'/stepped-'+viewport.width+'.png'});
+              rows.push({viewport,samples,steps});
               await context.close();
             }
             const report={candidate:process.env.CANDIDATE_SHA,runtime:process.env.SCOPED_RUNTIME,rows,errors,bad,external};
             fs.writeFileSync(dir+'/report.json',JSON.stringify(report,null,2));
             console.log(JSON.stringify(report));
             assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);assert.deepEqual(external,[]);
-            for(const row of rows){const s=row.samples.at(-1);assert(Number.isFinite(s.frame.t)&&s.frame.t>1);assert(Math.abs(Number(s.clock)-s.frame.t)<=0.005001);for(const [k,v] of Object.entries(s.residual))assert(Math.abs(v)<=(k.startsWith('frame')?1e-8:0.000501),k+': '+v);for(const sample of row.samples){assert.equal(sample.frame.t,s.frame.t);assert.deepEqual(sample.energy,s.energy);}}
+            const checkScope=(frame,scope)=>{
+              assert.equal(scope.a,'current');assert.equal(scope.b,'v1');assert.equal(scope.units,'separate');
+              assert(Number.isInteger(scope.count)&&scope.count>=2);
+              assert(scope.last&&[scope.last.t,scope.last.a,scope.last.b].every(Number.isFinite));
+              assert(Math.abs(scope.last.t-frame.t)<=1e-10,'chart time mismatch');
+              assert(Math.abs(scope.last.a-frame.current)<=1e-8,'chart current mismatch');
+              assert(Math.abs(scope.last.b-frame.v1)<=1e-8,'chart velocity mismatch');
+              assert(Math.abs(scope.last.a-3*Math.exp(-0.25*scope.last.t))<=1e-8,'chart current oracle');
+              assert(Math.abs(scope.last.b-4*(1-Math.exp(-0.25*scope.last.t)))<=1e-8,'chart velocity oracle');
+            };
+            for(const row of rows){const s=row.samples.at(-1);assert(Number.isFinite(s.frame.t)&&s.frame.t>1);assert(Math.abs(Number(s.clock)-s.frame.t)<=0.005001);for(const [k,v] of Object.entries(s.residual))assert(Math.abs(v)<=(k.startsWith('frame')?1e-8:0.000501),k+': '+v);for(const sample of row.samples){assert.equal(sample.frame.t,s.frame.t);assert.deepEqual(sample.energy,s.energy);checkScope(sample.frame,sample.scope);}for(const step of row.steps){assert(Math.abs(step.frame.t-step.before-1/60)<=1e-10,'single step dt');checkScope(step.frame,step.scope);}}
           }finally{await browser.close();}
           JS
       - uses: actions/upload-artifact@v4
