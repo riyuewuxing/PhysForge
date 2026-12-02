@@ -807,3 +807,18 @@ input[type="range"].pf-slider::-moz-range-thumb {
     left: auto; right: 380px; bottom: 12px;
   }
 }
+/* Short desktop divider workbench: fit both symbolic equation groups side by
+   side when their natural widths allow it. Numeric substitution retains the
+   original full-width rows and scroll behavior. Do not compress math ink,
+   hide readouts, or change the touch/projector accessibility contract. */
+@media (min-width: 900px) and (max-height: 720px) and (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"]:has([data-testid="b2-divider-readouts"]) [data-testid="formula-card"]:has([data-testid="btn-toggle-formula-values"][aria-pressed="false"]) > div {
+    display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"]:has([data-testid="b2-divider-readouts"]) [data-testid="formula-card"]:has([data-testid="btn-toggle-formula-values"][aria-pressed="false"]) > div > [data-formula-id] {
+    flex: 1 1 max-content; min-width: 0; margin-block: 0;
+  }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"]:has([data-testid="b2-divider-readouts"]) .pf-parameter-scroll:has([data-testid="btn-toggle-formula-values"][aria-pressed="false"]) { gap: 3px; }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"]:has([data-testid="b2-divider-readouts"]) [data-testid="b2-divider-readouts"] { padding-block: 0; }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"]:has([data-testid="b2-divider-readouts"]) [data-testid="b2-divider-readouts"] ~ div { margin-block: 3px 0; }
+}

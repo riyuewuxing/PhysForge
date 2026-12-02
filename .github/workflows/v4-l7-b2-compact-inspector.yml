@@ -1,0 +1,147 @@
+name: V4 L7 B2 compact inspector
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-e04-pause-sync']
+    paths: ['apps/web/src/index.css', '.github/workflows/v4-l7-b2-compact-inspector.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-l7-b2-compact-inspector
+  cancel-in-progress: true
+env:
+  VITE_BASE_PATH: /PhysForge/
+  BASE_SHA: dedad9454d23edf5e39d0a027a8818a8d517a121
+  CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+jobs:
+  probe:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-b2-compact-inspector'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify limited CSS and evidence-only changes
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "${{ github.event.pull_request.base.sha }}" = "$BASE_SHA"
+          test "$(git diff --name-only "$BASE_SHA" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/v4-l7-b2-compact-inspector.yml' 'apps/web/src/index.css' | sort)"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: l7-frozen-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46857967477
+          github-token: ${{ github.token }}
+          path: frozen-dist
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Compare actual baseline and candidate compact inspector
+        timeout-minutes: 5
+        run: |
+          mkdir -p artifacts/b2-compact
+          node --input-type=module <<'JS'
+          import http from 'node:http';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {chromium} from 'playwright';
+          const out='artifacts/b2-compact',base='/PhysForge/';
+          const roots={baseline:path.resolve('frozen-dist'),candidate:path.resolve('apps/web/dist')};
+          const m=JSON.parse(fs.readFileSync(roots.baseline+'/l7-build-provenance.json','utf8'));
+          assert.equal(m.source,process.env.BASE_SHA);assert.equal(m.indexSha256,createHash('sha256').update(fs.readFileSync(roots.baseline+'/index.html')).digest('hex'));
+          const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.wasm':'application/wasm'};
+          const start=async root=>{
+            const server=http.createServer((req,res)=>{
+              const u=new URL(req.url,'http://localhost');
+              if(!u.pathname.startsWith(base)){res.writeHead(404);res.end();return;}
+              const f=path.resolve(root,decodeURIComponent(u.pathname.slice(base.length))||'index.html');
+              if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return;}
+              res.writeHead(200,{'Content-Type':mime[path.extname(f)]||'application/octet-stream','Permissions-Policy':'unload=()'});
+              fs.createReadStream(f).pipe(res);
+            });await new Promise(r=>server.listen(0,'127.0.0.1',r));return server;
+          };
+          const servers={baseline:await start(roots.baseline),candidate:await start(roots.candidate)};
+          const browser=await chromium.launch({headless:true});
+          const rows=[];let failure=null;
+          try{
+            for(const [version,server] of Object.entries(servers)){
+              const origin='http://127.0.0.1:'+server.address().port;
+              for(const mode of [{name:'compact-mouse',width:1024,height:576,touch:false},{name:'wide-mouse',width:1440,height:900,touch:false},{name:'compact-touch',width:1024,height:576,touch:true}]){
+                const ctx=await browser.newContext({viewport:{width:mode.width,height:mode.height},hasTouch:mode.touch,serviceWorkers:'block'});
+                const page=await ctx.newPage(),errors=[],external=[],bad=[];
+                page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+                ctx.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+base))external.push(r.url());});
+                ctx.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()]);});
+                try{
+                  await page.goto(origin+base+'?model=builder-circuit-mna');
+                  await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='builder-circuit-mna');
+                  await page.getByTestId('preset-select').selectOption('divider-lamp-measurement');
+                  const slider=page.getByTestId('param-slider-sliderR'),internal=page.getByTestId('param-slider-internalR');
+                  await slider.fill('10.5');await internal.fill('1.4');
+                  await page.waitForFunction(()=>Math.abs(Number(document.querySelector('[data-testid="b2-lampVoltage"]')?.textContent.split(' ')[0])-3.099)<.002);
+                  const read=()=>page.evaluate(()=>{
+                    const panel=document.querySelector('[data-testid="right-control-panel"]'),scroll=panel.querySelector('.pf-parameter-scroll');
+                    const r=scroll.getBoundingClientRect(),pot=panel.querySelector('[data-testid="b2-inspector-potential"]').getBoundingClientRect(),details=panel.querySelector('details summary').getBoundingClientRect(),card=panel.querySelector('[data-testid="formula-card"]');
+                    const formulas=[...card.querySelectorAll('[data-formula-id]')].map(x=>({id:x.dataset.formulaId,latex:[...x.querySelectorAll('annotation[encoding="application/x-tex"]')].map(x=>x.textContent),rect:x.getBoundingClientRect().toJSON(),rows:[...x.querySelectorAll('.pf-katex-row')].map(r=>({w:r.clientWidth,sw:r.scrollWidth,h:r.clientHeight,sh:r.scrollHeight,ink:r.querySelector('.katex-html')?.getBoundingClientRect().toJSON()}))}));
+                    const sliders=[...panel.querySelectorAll('.pf-parameter-core input[type=range]')].map(x=>({key:x.dataset.testid,value:Number(x.value),height:x.getBoundingClientRect().height}));
+                    const readouts=Object.fromEntries([...panel.querySelectorAll('[data-testid="b2-divider-readouts"] [data-testid]')].map(x=>[x.dataset.testid,x.textContent]));
+                    return {panel:panel.getBoundingClientRect().toJSON(),scroll:r.toJSON(),scrollHeight:scroll.scrollHeight,clientHeight:scroll.clientHeight,scrollTop:scroll.scrollTop,overflow:Math.max(0,scroll.scrollHeight-scroll.clientHeight),potential:pot.toJSON(),details:details.toJSON(),formulaHeight:card.getBoundingClientRect().height,formulas,sliders,readouts,mathErrors:card.querySelectorAll('.katex-error').length,compact:matchMedia('(min-width:900px) and (max-height:720px) and (hover:hover) and (pointer:fine) and (not (any-pointer:coarse))').matches};
+                  });
+                  await page.evaluate(()=>document.fonts.ready);
+                  const symbolic=await read();
+                  await page.screenshot({path:out+'/'+version+'-'+mode.name+'-symbolic.png'});
+                  assert.equal(symbolic.mathErrors,0);assert(symbolic.formulas.length===2);
+                  await page.getByTestId('btn-toggle-formula-values').click();const numeric=await read();
+                  assert.equal(numeric.mathErrors,0);assert(numeric.formulas.every(f=>f.latex.length===2));
+                  await page.screenshot({path:out+'/'+version+'-'+mode.name+'-numeric.png'});
+                  await page.getByTestId('btn-toggle-formula-values').click();
+                  await page.locator('[data-testid="right-control-panel"] details summary').scrollIntoViewIfNeeded();
+                  await page.locator('[data-testid="right-control-panel"] details summary').click();
+                  assert(await page.locator('[data-testid="right-control-panel"] details').evaluate(x=>x.open));
+                  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(bad,[]);
+                  rows.push({version,mode,symbolic,numeric,errors,external,bad});
+                }finally{await ctx.close();}
+              }
+            }
+            const get=(v,m)=>rows.find(x=>x.version===v&&x.mode.name===m);
+            const before=get('baseline','compact-mouse'),after=get('candidate','compact-mouse');
+            assert(before.symbolic.compact&&after.symbolic.compact);
+            assert(after.symbolic.formulaHeight<before.symbolic.formulaHeight-20,'no useful formula height reduction');
+            assert(after.symbolic.overflow<before.symbolic.overflow-20,'no useful panel overflow reduction');
+            assert(after.symbolic.potential.bottom<=after.symbolic.scroll.bottom+1,'potential scale still below initial scroll');
+            assert(after.symbolic.details.bottom<=after.symbolic.scroll.bottom+1,'additional controls still below initial scroll');
+            for(const mode of ['compact-mouse','wide-mouse','compact-touch']){
+              const a=get('baseline',mode),b=get('candidate',mode);
+              for(const type of ['symbolic','numeric']){
+                assert.deepEqual(b[type].formulas.map(f=>[f.id,f.latex]),a[type].formulas.map(f=>[f.id,f.latex]));
+                assert.deepEqual(b[type].readouts,a[type].readouts);assert.deepEqual(b[type].sliders,a[type].sliders);
+                for(const f of b[type].formulas)for(const r of f.rows){assert(r.sw<=r.w+1&&r.sh<=r.h+1,'clipped math row '+JSON.stringify({mode,type,r}));}
+              }
+              if(mode!=='compact-mouse'){assert(Math.abs(a.symbolic.formulaHeight-b.symbolic.formulaHeight)<=1,'unintended layout change');}
+              assert(Math.abs(a.numeric.formulaHeight-b.numeric.formulaHeight)<=1,'numeric layout changed');
+            }
+          }catch(e){failure=String(e);throw e;}
+          finally{
+            await browser.close();await Promise.all(Object.values(servers).map(s=>new Promise(r=>s.close(r))));
+            const result={baseline:process.env.BASE_SHA,candidate:process.env.CANDIDATE_SHA,rows,pass:failure===null,failure};
+            fs.writeFileSync(out+'/report.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b2-compact-inspector
+          path: artifacts/b2-compact/
+          if-no-files-found: warn
