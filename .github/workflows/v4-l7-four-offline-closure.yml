@@ -1,0 +1,215 @@
+name: V4 L7 four remaining offline slice evidence
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-e04-pause-sync']
+    paths: ['.github/workflows/v4-l7-four-offline-closure.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-l7-four-offline-closure
+  cancel-in-progress: true
+env:
+  CANDIDATE_SHA: dedad9454d23edf5e39d0a027a8818a8d517a121
+jobs:
+  remaining-offline:
+    if: github.event.pull_request.head.ref == 'audit/v4-l7-four-offline-closure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact frozen source and evidence-only delta
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVIDENCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$BASE_SHA" = "$CANDIDATE_SHA"
+          git merge-base --is-ancestor "$CANDIDATE_SHA" "$EVIDENCE_SHA"
+          test "$(git diff --name-only "$CANDIDATE_SHA" "$EVIDENCE_SHA")" = ".github/workflows/v4-l7-four-offline-closure.yml"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: l7-frozen-offline-evidence
+          repository: riyuewuxing/PhysForge
+          run-id: 46857967477
+          github-token: ${{ github.token }}
+          path: frozen-offline
+      - name: Open existing offline HTML bytes and verify all presets
+        timeout-minutes: 7
+        run: |
+          mkdir -p artifacts/four-offline
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from 'playwright';
+          const out='artifacts/four-offline',dir='frozen-offline';
+          const manifest=JSON.parse(fs.readFileSync(dir+'/l7-43-slice-manifest.json','utf8'));
+          assert.equal(manifest.source,process.env.CANDIDATE_SHA);assert.equal(manifest.pass,true);
+          const expected={
+            B1:'8ca9ad00f1c9fc41dd3a86062bd6ae4b7af93c86be25dd5e186906203b9609b2',
+            M10:'ec7f2b9210b8ba9c3edfb272084fa7765153a3b71cc4398ced7b808e02282d0a',
+            S01:'7da0dd6d848c1c9bae67be6502c1474cc7f81eab8fc3b2d1b211fd78c4555707',
+            S02:'36547fa60533ebce8c12b9060a105a18756df1193589b5183a9bf803e14f01e6'
+          };
+          const cases={
+            B1:[['circle-magnetic-focusing',.6],['halfspace-rotating-circles',.6],['circle-scaling-circles',.6],['crossed-eb-cycloid',1.6],['misconception-lorentz-work',.7]],
+            M10:[['kepler-ellipse-second-law',1.15],['hohmann-geo-transfer',7.1],['solar-escape-velocity',.9],['binary-lagrange-roche',1.25]],
+            S01:[['mirror-trapped-bounce',1.3],['mirror-loss-cone-escape',1.05],['tokamak-helical-confinement',.8]],
+            S02:[['cyclotron-classic-vs-rel',.55],['hall-electron-vs-hole',.4],['mhd-peak-power',.4],['velocity-selector-spectrometer',.6],['cyclotron-gap-classroom',.6],['flowmeter-open-circuit',.4]]
+          };
+          const rows=[],errors=[],requests=[],files=[];
+          const close=(actual,expected,tol,label)=>assert(Number.isFinite(actual)&&Math.abs(actual-expected)<=tol,label+': '+actual+' vs '+expected);
+          function nums(s){return [...s.matchAll(/(-?\d+(?:\.\d+)?)(?:\\times10\^\{(-?\d+)\})?/g)].map(m=>Number(m[1])*10**Number(m[2]??0));}
+          function value(s,mark){const i=s.indexOf(mark);assert(i>=0,'missing '+mark+' in '+s);const m=s.slice(i+mark.length).match(/^(-?\d+(?:\.\d+)?)(?:\\times10\^\{(-?\d+)\})?/);assert(m,'missing numeric value '+mark+' in '+s);return Number(m[1])*10**Number(m[2]??0);}
+          const browser=await chromium.launch({headless:true});
+          let failure=null;
+          try{
+            for(const [code,presets] of Object.entries(cases)){
+              const file=code+'-delivery.html',bytes=fs.readFileSync(dir+'/'+file),hash=createHash('sha256').update(bytes).digest('hex');
+              const record=manifest.rows.find(x=>x.code===code);
+              assert.equal(hash,expected[code]);assert.equal(hash,record.sha256);assert.equal(bytes.length,record.bytes);assert(bytes.length<2500000);
+              files.push({code,file,hash,bytes:bytes.length});
+              const ctx=await browser.newContext({offline:true,serviceWorkers:'block',viewport:{width:1440,height:900}});
+              const page=await ctx.newPage();page.setDefaultTimeout(15000);
+              page.on('pageerror',e=>errors.push([code,e.message]));
+              page.on('console',m=>{if(m.type()==='error')errors.push([code,m.text()]);});
+              page.on('request',r=>{if(/^https?:/.test(r.url()))requests.push([code,r.url()]);});
+              const clock=page.getByTestId('sf-summary-clock'),plot=page.getByTestId('sf-uplot'),empty=page.getByTestId('sf-scope-empty'),play=page.getByTestId('sf-play-pause');
+              const read=()=>page.evaluate(()=>{
+                const w=document.querySelector('[data-testid="sf-uplot"]'),c=document.querySelector('[data-testid="sf-summary-clock"]');
+                const formulas=Object.fromEntries([...document.querySelectorAll('[data-formula-id]')].map(x=>[x.dataset.formulaId,[...x.querySelectorAll('annotation[encoding="application/x-tex"]')].at(-1)?.textContent??'']));
+                const panel=document.querySelector('[data-testid="sf-parameter-panel"]');
+                const canvas=document.querySelector('[data-testid="sf-canvas"]');
+                return {t:Number(c.dataset.sampleTime),clock:c.textContent,plotT:Number(w.dataset.lastSampleT),count:Number(w.dataset.sampleCount),units:w.dataset.scopeUnits,timeType:w.dataset.scopeTimeType,a:document.querySelector('[data-testid="sf-scope-channel-a"]').value,b:document.querySelector('[data-testid="sf-scope-channel-b"]').value,
+                  aOptions:[...document.querySelector('[data-testid="sf-scope-channel-a"]').options].map(x=>x.value),
+                  formula:formulas,mathErrors:panel.querySelectorAll('.katex-error').length,canvas:[canvas.width,canvas.height]};
+              });
+              const waitTime=t=>page.waitForFunction(t=>Number(document.querySelector('[data-testid="sf-summary-clock"]')?.dataset.sampleTime)>=t,t,{timeout:25000});
+              const check=s=>{
+                assert(Number.isFinite(s.t)&&s.t>=0);close(s.plotT,s.t,1e-10,code+' plot clock');
+                assert(s.count>=1&&s.canvas.every(x=>x>0));assert.equal(s.mathErrors,0);
+                assert(Object.keys(s.formula).length>0&&Object.values(s.formula).every(Boolean));
+                assert(s.aOptions.includes(s.a)&&s.aOptions.includes(s.b));
+              };
+              try{
+                await page.goto(pathToFileURL(path.resolve(dir,file)).href);
+                await page.getByTestId('sf-canvas').waitFor({state:'visible'});
+                const seen=await page.locator('[data-preset-id]').evaluateAll(nodes=>nodes.map(n=>n.dataset.presetId));
+                assert.deepEqual([...seen].sort(),presets.map(x=>x[0]).sort(),code+' all presets');
+                for(const [id,target] of presets){
+                  await page.locator('[data-preset-id="'+id+'"]').click();
+                  await page.waitForFunction(()=>document.querySelector('[data-testid="sf-summary-clock"]')?.dataset.sampleTime==='0'&&document.querySelector('[data-testid="sf-uplot"]')?.dataset.lastSampleT==='0');
+                  const init=await read();check(init);assert.equal(init.count,1);assert(await empty.isVisible());assert(!(await plot.isVisible()));
+                  await play.click();await waitTime(target);await play.click();
+                  const paused=await read();check(paused);assert(paused.t>=target&&paused.count>=2);assert(await plot.isVisible());assert(!(await empty.isVisible()));
+                  await page.waitForTimeout(140);assert.deepEqual(await read(),paused,code+' pause stable');
+                  await page.getByRole('button',{name:'单步',exact:true}).click();await waitTime(paused.t+.01);
+                  const stepped=await read();check(stepped);close(stepped.t-paused.t,1/60,1e-10,code+' step');assert.equal(stepped.count,paused.count+1);
+                  const f=stepped.formula;
+                  if(code==='B1'){
+                    if(id==='crossed-eb-cycloid'){close(value(f['drift-v'],'v_d='),1.5,.00051,id);close(value(f['drift-v'],'R_{\\rm rot}='),.75,.00051,id);}
+                    else if(id==='circle-magnetic-focusing')close(value(f['larmor-r'],'R='),1.2,.00051,id);
+                    else if(id==='halfspace-rotating-circles')close(value(f['larmor-r'],'R='),1.1,.00051,id);
+                    else if(id==='misconception-lorentz-work')close(value(f['larmor-r'],'R='),2/2.4,.00051,id);
+                    else assert.equal(f['larmor-r'],init.formula['larmor-r'],id+' constant pure-B radius');
+                    assert.equal(stepped.units,'separate');
+                  }
+                  if(code==='M10'){
+                    assert(stepped.clock.includes('演示时间')&&stepped.clock.includes('约化'));
+                    if(id==='binary-lagrange-roche'){
+                      close(value(f['binary-jacobi'],'C='),value(init.formula['binary-jacobi'],'C='),1.1e-6,id);
+                      assert.equal(stepped.a,'jacobiConstant');assert.equal(stepped.b,'rotatingSpeedNorm');
+                    }else{
+                      const energy=value(f['orbit-integrals'],'\\varepsilon&=');
+                      if(id==='solar-escape-velocity'){close(energy,0,.000011,id);close(value(f['orbit-state'],'e&='),1,.000051,id);}
+                      if(id==='kepler-ellipse-second-law'){close(energy,-.28,.000011,id);close(value(f['orbit-integrals'],'h_z&='),1.2,.000011,id);close(value(f['kepler-area'],'A_n/r_1^2&='),.33,.00004,id);}
+                      if(id==='hohmann-geo-transfer'){
+                        const vc=Math.sqrt(6.6743e-11*5.972e24/7e6),rho=2.4;
+                        close(value(f['hohmann-dv'],'\\Delta v_1&='),vc*(Math.sqrt(2*rho/(1+rho))-1)/1000,.00051,id);
+                        close(value(f['hohmann-dv'],'\\Delta v_2&='),vc/Math.sqrt(rho)*(1-Math.sqrt(2/(1+rho)))/1000,.00051,id);
+                      }
+                    }
+                    assert.equal(stepped.units,'shared');
+                  }
+                  if(code==='S01'){
+                    if(id==='tokamak-helical-confinement'){close(value(f['tokamak-field'],'v&='),2.2,.00051,id);assert.equal(stepped.a,'minorRadiusM');assert.equal(stepped.b,'bMagT');}
+                    else{
+                      close(value(f['magnetic-mirror-mu'],'\\theta_c&='),Math.asin(1/Math.sqrt(1+(1.5/1.2)**2))*180/Math.PI,.0051,id);
+                      const n=value(f['magnetic-mirror-mu'],'N_{\\rm ref}&='),z=value(f['magnetic-mirror-mu'],'z&=');
+                      if(id==='mirror-trapped-bounce'){assert.equal(n,1);assert(Math.abs(z)<1.5);}
+                      else {assert.equal(n,0);assert(z>1.5);}
+                    }
+                    assert.equal(stepped.units,'separate');
+                  }
+                  if(code==='S02'){
+                    const law=f['em-devices-law'];
+                    assert(stepped.clock.includes('非物理飞行时间'));
+                    if(id==='hall-electron-vs-hole')close(value(law,'U_H='),-3*.8/(2e24*1.602176634e-19*.0005)*1000,.005,id);
+                    if(id==='mhd-peak-power'){close(value(law,'P_R&='),288000,.51,id);close(value(law,'U_R&='),480,.051,id);close(value(law,'I_R&='),600,.051,id);}
+                    if(id==='velocity-selector-spectrometer')close(value(law,'v_s='),200000,.51,id);
+                    if(id==='flowmeter-open-circuit'){close(value(law,'Q&='),Math.PI,.00051,id);close(value(law,'U&='),20,.0051,id);}
+                    if(id.startsWith('cyclotron-')){const b=id==='cyclotron-gap-classroom'?.6:1.5,r=id==='cyclotron-gap-classroom'?.15:.45,lim=(1.602176634e-19*b*r)**2/(2*1.67262192369e-27);
+                      close(value(law,'K_{\\mathrm{lim}}&='),lim,lim*.00051,id);
+                      assert(value(law,'K_{\\mathrm{now}}&=')>0);}
+                  }
+                  await page.screenshot({path:out+'/'+code+'-'+id+'.png'});
+                  rows.push({code,id,init,paused,stepped});
+                  console.log('PRESET_PASS',code,id,stepped.t);
+                  await page.getByRole('button',{name:'复位',exact:true}).click();
+                  await page.waitForFunction(()=>document.querySelector('[data-testid="sf-summary-clock"]')?.dataset.sampleTime==='0'&&document.querySelector('[data-testid="sf-uplot"]')?.dataset.lastSampleT==='0');
+                  const reset=await read();check(reset);assert.equal(reset.count,1);assert.deepEqual(reset.formula,init.formula);
+                }
+                // Physical input changes must update actual numeric formulas, not just slider labels.
+                if(code==='B1'){
+                  await page.locator('[data-preset-id="crossed-eb-cycloid"]').click();
+                  const slider=page.getByTestId('sf-param-electricFieldY'),before=Number(await slider.inputValue());
+                  await slider.press('ArrowRight');const after=Number(await slider.inputValue());assert(after>before);
+                  const s=await read();check(s);close(value(s.formula['drift-v'],'v_d='),after/2,.00051,'B1 changed E');
+                  rows.push({code,id:'changed-E',before,after,state:s});
+                }
+                if(code==='S02'){
+                  await page.locator('[data-preset-id="hall-electron-vs-hole"]').click();
+                  await page.getByTestId('sf-param-carrierType').selectOption('hole');
+                  const s=await read();check(s);close(value(s.formula['em-devices-law'],'U_H='),3*.8/(2e24*1.602176634e-19*.0005)*1000,.005,'hall hole');
+                  rows.push({code,id:'hole-polarity',state:s});
+                  await page.locator('[data-preset-id="velocity-selector-spectrometer"]').click();
+                  await page.getByTestId('sf-param-device').selectOption('mass-spectrometer');
+                  const sp=await read();check(sp);
+                  close(value(sp.formula['em-devices-law'],'r='),3.34e-27*2e5/(1.602176634e-19*.5),.000051,'spectrometer radius');
+                  rows.push({code,id:'mass-spectrometer',state:sp});
+                }
+                await page.screenshot({path:out+'/'+code+'-final.png'});
+              }catch(e){await page.screenshot({path:out+'/'+code+'-failure.png'}).catch(()=>{});throw e;}
+              finally{await ctx.close();}
+            }
+            assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+            assert.equal(rows.filter(r=>r.stepped).length,18);
+          }catch(e){failure=String(e);throw e;}
+          finally{
+            await browser.close();
+            const report={candidate:process.env.CANDIDATE_SHA,sourceArtifact:15592421861,files,rows,errors,requests,pass:failure===null,failure,scope:'actual offline rendered formulas, sampled clock, all presets, pause/step/reset, selected input changes; not direct plot ordinates or real hardware'};
+            fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l7-four-offline-evidence
+          path: artifacts/four-offline/
+          if-no-files-found: warn
