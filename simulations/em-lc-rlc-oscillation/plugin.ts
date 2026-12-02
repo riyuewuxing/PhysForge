@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec, type Viewport, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, drawAnchoredDiagramText, type CanvasLabel, type LabelObstacle, type DiagramPrimitive, type ParamFieldSpec, type Viewport, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { lcRlcPresets } from './presets.js';
 import {
   checkInvariants,
@@ -34,10 +34,10 @@ const paramSchema: readonly ParamFieldSpec<LcRlcParams>[] = [
 
 type Point={x:number;y:number};
 type Tone='ink'|'muted'|'wire'|'electric'|'magnetic'|'heat'|'positive'|'negative'|'gold';
-type Mark={primitive:DiagramPrimitive;tone:Tone;solid?:boolean;glow?:boolean};
+type Mark={primitive:DiagramPrimitive;tone:Tone;solid?:boolean;glow?:boolean;slot?:number};
 type SafeRect={left:number;right:number;top:number;bottom:number};
-const bounds={minX:-3.15,maxX:3.15,minY:-1.73,maxY:1.65};
-const rail={left:-2.6,right:2.6,y:-1.59};
+const bounds={minX:-3.15,maxX:3.15,minY:-2.46,maxY:1.65};
+const rail={left:-2.6,right:2.6,y:-2.18};
 const freqX=(w:number)=>rail.left+(rail.right-rail.left)*(w-1)/34;
 const dampLabels=['无阻尼','欠阻尼','临界阻尼','过阻尼'];
 const responseLabels=['无外部驱动','有吸引的周期稳态参考','无阻尼特解参考 · 非稳态吸引','理想精确谐振 · 无有限周期稳态','零驱动 · 退化无激发'];
@@ -48,7 +48,7 @@ export function fitLcViewport(v:Viewport,safe:SafeRect):Viewport|null{
   const ppm=Math.min((w-68)/(bounds.maxX-bounds.minX),(h-44)/(bounds.maxY-bounds.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-.45*v.width,
-    offsetY:(safe.top+safe.bottom)/2-.5*v.height};
+    offsetY:(safe.top+safe.bottom)/2+(bounds.minY+bounds.maxY)*ppm/2-.5*v.height};
 }
 export function lcBoundsFit(v:Viewport,safe:SafeRect){
   const m=createWorldMapper(v);return m.toX(bounds.minX)>=safe.left+16&&m.toX(bounds.maxX)<=safe.right-16&&m.toY(bounds.maxY)>=safe.top+10&&m.toY(bounds.minY)<=safe.bottom-10;
@@ -62,14 +62,14 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
   const add=(primitive:DiagramPrimitive,tone:Tone='ink',solid=false,glow=false)=>marks.push({primitive,tone,solid,glow});
   const line=(x1:number,y1:number,x2:number,y2:number,tone:Tone='wire',dashed=false)=>add({kind:'line',x1,y1,x2,y2,dashed},tone,false,tone==='wire');
   const poly=(points:Point[],tone:Tone='wire',glow=false)=>add({kind:'polyline',points},tone,false,glow);
-  const label=(x:number,y:number,text:string,tone:Tone='ink')=>add({kind:'text',x,y,text,align:'middle'},tone);
+  const label=(x:number,y:number,text:string,tone:Tone='ink',slot?:number)=>{add({kind:'text',x,y,text,align:'middle'},tone);if(slot!==undefined)marks[marks.length-1]!.slot=slot;};
   const arrow=(x1:number,y1:number,x2:number,y2:number,tone:Tone,dashed=false)=>add({kind:'arrow',x1,y1,x2,y2,dashed},tone,false,true);
   const rect=(x:number,y:number,width:number,height:number,tone:Tone,solid=false)=>add({kind:'rect',x,y,width,height,hatch:tone==='heat'},tone,solid,solid);
   const circle=(cx:number,cy:number,r:number,tone:Tone,fill=false)=>add({kind:'circle',cx,cy,r,fill},tone,fill,true);
   const number=(v:number)=>v.toFixed(3);
   if(layers.has('circuit')){
     const left=-2.73,right=-.37,top=1.04,bot=-.72,capY=.06,gap=.09,plate=.26,center=-1.55;
-    label(-1.55,1.49,driven?'串联 RLC · 有向瞬时量':'自由 LC/RLC · '+dampLabels[s.dampingRegime],'ink');
+    label(-1.55,1.61,driven?'串联 RLC · 有向瞬时量':'自由 LC/RLC · '+dampLabels[s.dampingRegime],'ink',2.85);
     // Real gaps at the capacitor and source; no wire shorts either symbol.
     line(left,top,left,capY+gap);line(left,capY-gap,left,bot);
     const upper:Tone=s.chargeQ>1e-12?'positive':s.chargeQ< -1e-12?'negative':'muted',
@@ -78,8 +78,8 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
     if(Math.abs(s.chargeQ)>1e-12){label(left+.38,capY+.12,s.chargeQ>0?'+':'−',upper);label(left+.38,capY-.12,s.chargeQ>0?'−':'+',lower);}
     if(R>0){
       line(left,top,center-.34,top);rect(center-.34,top-.09,.68,.18,'heat');line(center+.34,top,right,top);
-      label(center,1.26,'R='+R.toFixed(2)+' Ω','heat');
-    }else{line(left,top,right,top);label(center,1.26,'R=0 · 理想导线','muted');}
+      label(center,1.29,'R='+R.toFixed(2)+' Ω','heat',1.55);
+    }else{line(left,top,right,top);label(center,1.27,'R=0 · 理想导线','muted',2.3);}
     const coilTop=.84,coilBottom=-.50;
     line(right,top,right,coilTop);line(right,coilBottom,right,bot);
     const coilPoints:Point[]=[];for(let j=0;j<=80;j++)coilPoints.push({x:right+.16*Math.sin(Math.PI*j/16),y:coilTop-(coilTop-coilBottom)*j/80});
@@ -87,38 +87,38 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
     if(driven){
       const r=.23;line(left,bot,center-r,bot);line(center+r,bot,right,bot);
       circle(center,bot,r,'gold');poly(Array.from({length:41},(_,j)=>({x:center-r*.68+1.36*r*j/40,y:bot+.26*r*Math.sin(2*Math.PI*j/40)})),'gold',true);
-      label(center,-.99,'u源='+number(s.uDriveV)+' V','gold');
+      label(center,-1.08,'u源='+number(s.uDriveV)+' V','gold',2.7);
     }else line(left,bot,right,bot);
     if(Math.abs(s.currentI)>1e-10){const a=s.currentI>0?-2.02:-2.46,b=s.currentI>0?-2.46:-2.02;arrow(a,top+.14,b,top+.14,'gold');}
-    label(-2.04,.71,'i='+number(s.currentI)+' A','gold');
-    label(-1.95,.40,'q='+number(s.chargeQ)+' C','electric');
-    label(-1.95,.11,'uC='+number(s.uCapV)+' V','electric');
-    label(-1.02,-.17,'uL='+number(s.uIndV)+' V','magnetic');
-    label(-1.92,-.45,'C='+p.capacitanceF.toFixed(2)+' F','muted');
-    label(-.95,-.45,'L='+p.inductanceH.toFixed(2)+' H','magnetic');
-    if(!driven)label(-1.55,-.96,'正向：流入上板 · 电流随符号反向','muted');
+    label(-2.04,.58,'i='+number(s.currentI)+' A','gold',1.3);
+    label(-1.95,.30,'q='+number(s.chargeQ)+' C','electric',1.35);
+    label(-1.95,.02,'uC='+number(s.uCapV)+' V','electric',1.35);
+    label(-1.02,-.17,'uL='+number(s.uIndV)+' V','magnetic',1.15);
+    label(-1.92,-.43,'C='+p.capacitanceF.toFixed(2)+' F','muted',1.25);
+    label(-.95,-.43,'L='+p.inductanceH.toFixed(2)+' H','magnetic',.98);
+    if(!driven)label(-1.55,-1.08,'正向：流入上板 · 电流随符号反向','muted',2.8);
   }
   if(layers.has('energyBars')){
     const E=s.energyElectricJ+s.energyMagneticJ,available=s.initialEnergyJ+s.sourceWorkJ,total=E+s.jouleHeatJ,
       maxE=Math.max(.001,s.initialEnergyJ,available,total);
     if(!driven){
-      label(1.52,1.49,'电磁储能与耗散 · 同一标尺','ink');
+      label(1.52,1.61,'电磁储能与耗散 · 同一标尺','ink',2.85);
       const keys=[{x:.58,v:s.energyElectricJ,t:'electric' as Tone,n:'电场能'},{x:1.48,v:s.energyMagneticJ,t:'magnetic' as Tone,n:'磁场能'},{x:2.38,v:s.jouleHeatJ,t:'heat' as Tone,n:'焦耳热'}];
-      const y=-.57,h=1.58;
-      line(.14,y,2.94,y,'muted');line(.14,y+h,2.94,y+h,'muted',true);label(1.52,1.18,'标尺 '+number(maxE)+' J','muted');
-      for(const k of keys){rect(k.x-.26,y,.52,h,'muted');if(k.v>0)rect(k.x-.26,y,.52,h*k.v/maxE,k.t,true);label(k.x,y-.12,k.n,k.t);label(k.x,y-.26,number(k.v)+' J',k.t);}
-      label(1.52,-.99,s.measuredPeriod===null?'实测周期：等待两次向上过零':'实测过零间隔 '+number(s.measuredPeriod)+' s','muted');
+      const y=-.42,h=1.43;
+      line(.14,y,2.94,y,'muted');line(.14,y+h,2.94,y+h,'muted',true);label(1.52,1.29,'标尺 '+number(maxE)+' J','muted',2.8);
+      for(const k of keys){rect(k.x-.26,y,.52,h,'muted');if(k.v>0)rect(k.x-.26,y,.52,h*k.v/maxE,k.t,true);label(k.x,y-.19,k.n,k.t,.84);label(k.x,y-.42,number(k.v)+' J',k.t,.84);}
+      label(1.52,-1.10,s.measuredPeriod===null?'实测周期：等待两次向上过零':'实测过零间隔 '+number(s.measuredPeriod)+' s','muted',2.8);
     }
     // Shared power/energy ledger. Keep the reference and stack on one scale.
-    const bx=-2.8,by=-1.35,bw=5.6,bh=.12;
+    const bx=-2.8,by=driven?-1.38:-1.50,bw=5.6,bh=.12;
     let x=bx;for(const [v,tone] of [[s.energyElectricJ,'electric'],[s.energyMagneticJ,'magnetic'],[s.jouleHeatJ,'heat']] as const){
       const len=bw*v/maxE;if(len>0){rect(x,by,len,bh,tone,true);x+=len;}
     }
     rect(bx,by,bw,bh,'muted');
     const refX=bx+bw*Math.max(0,available)/maxE;
     line(refX,by-.035,refX,by+bh+.035,'ink');
-    label(0,by+.20,'储能 '+number(E)+' + 热 '+number(s.jouleHeatJ)+' = '+number(total)+' J · 初始+源功 '+number(available)+' J','ink');
-    if(!driven)label(0,by-.13,'初始 '+number(s.initialEnergyJ)+' J · 账本残差 '+s.energyResidualJ.toExponential(1)+' J','muted');
+    label(0,by-.31,'储能 '+number(E)+' + 热 '+number(s.jouleHeatJ)+' = '+number(total)+' J · 初始+源功 '+number(available)+' J','ink',5.6);
+    if(!driven)label(0,by-.62,'初始 '+number(s.initialEnergyJ)+' J · 账本残差 '+s.energyResidualJ.toExponential(1)+' J','muted',5.6);
   }
   if(driven&&layers.has('phasorPlot')){
     label(1.52,1.49,'解析响应参考（非时域实测）','ink');
@@ -158,7 +158,7 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
     line(rail.left,rail.y,rail.right,rail.y,'gold');
     for(const w of [1,5,10,15,20,25,30,35]){const x=freqX(w);line(x,rail.y-.035,x,rail.y+.035,'gold');}
     circle(freqX(p.driveOmega),rail.y,.035,'gold',true);
-    label(freqX(p.driveOmega),rail.y+.12,'ω='+p.driveOmega.toFixed(2)+' rad/s','gold');
+    label(Math.max(-1.8,Math.min(1.8,freqX(p.driveOmega))),rail.y+.24,'ω='+p.driveOmega.toFixed(2)+' rad/s','gold',2.0);
   }
   return marks;
 }
@@ -200,13 +200,13 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     const m=createWorldMapper(v),paper=v.theme==='projector',
       colors:Record<Tone,string>=paper?{ink:'#0f172a',muted:'#475569',wire:'#0369a1',electric:'#92400e',magnetic:'#166534',heat:'#be123c',positive:'#b91c1c',negative:'#075985',gold:'#92400e'}:
         {ink:'#e2e8f0',muted:'#94a3b8',wire:'#38bdf8',electric:'#fbbf24',magnetic:'#4ade80',heat:'#fb7185',positive:'#fb7185',negative:'#38bdf8',gold:'#fbbf24'};
-    const labels:CanvasLabel[]=[];
+    const labels:CanvasLabel[]=[],reserved:LabelObstacle[]=[],anchored:{q:Extract<DiagramPrimitive,{kind:'text'}>;slot:number;color:string;fontPx:number}[]=[];
     const path=(points:readonly Point[])=>{if(!points.length)return;const a=m.toScreen(points[0]!.x,points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const q of points.slice(1)){const b=m.toScreen(q.x,q.y);ctx.lineTo(b.x,b.y);}};
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
-    lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow},i)=>{
+    lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow,slot},i)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wire'||tone==='magnetic'?2.5:1.8;
       ctx.shadowBlur=glow&&!paper?6:0;ctx.shadowColor=color;
-      if(q.kind==='text'){const a=m.toScreen(q.x,q.y);labels.push({id:'e09-'+i,x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px sans-serif':'12px sans-serif'});return;}
+      if(q.kind==='text'){const a=m.toScreen(q.x,q.y);if(slot!==undefined){const fontPx=11;ctx.font=fontPx+'px sans-serif';reserved.push({...a,width:Math.min(ctx.measureText(q.text).width,m.len(slot)-3)+6,height:16});anchored.push({q,slot,color,fontPx});}else labels.push({id:'e09-'+i,x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px sans-serif':'12px sans-serif'});return;}
       if(q.kind==='line'||q.kind==='arrow'){
         const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
         if(q.kind==='arrow'){const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n>2){const u=dx/n,w=dy/n;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-8*u+4*w,b.y-8*w-4*u);ctx.lineTo(b.x-8*u-4*w,b.y-8*w+4*u);ctx.closePath();ctx.fill();}}
@@ -216,7 +216,7 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
         if(solid){const g=ctx.createLinearGradient(a.x,a.y,a.x,b.y);g.addColorStop(0,color);g.addColorStop(1,paper?'#e2e8f0':color);ctx.fillStyle=g;ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);}
         ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
       }
-    });ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
+    });ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,reserved);for(const {q,slot,color,fontPx} of anchored)drawAnchoredDiagramText(ctx,m,q,{widthWorld:slot,fontPx},color);ctx.restore();
   },
   formatFormulas:(s,p)=>{
     const driven=p.mode==='rlc-ac-resonance',ref=computeImpedanceSummary(p),items=[

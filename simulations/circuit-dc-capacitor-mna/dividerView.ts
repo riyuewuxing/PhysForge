@@ -6,7 +6,7 @@ type Point = { x: number; y: number };
 const pt=(x:number,y:number):Point=>({x,y});
 const X_SOURCE=-2.05, X_WIPER=.17, Y_TOP=1.427, Y_BOTTOM=-1.093;
 const X_TURN=.57, Y_LAMP=.40, X_A=1.00, X_LAMP=1.77, X_POS=1.36, X_NEG=2.20, Y_V=1.02;
-const A_R=.16, L_R=.18, V_R=.16, BATTERY_Y=.167, GAP=.075;
+const A_R=.20, L_R=.18, V_R=.20, BATTERY_Y=.167, GAP=.075;
 
 /** Exact world-space slider geometry shared by Canvas, drag and DiagramIR. */
 export function dividerWiperY(sliderR:number):number {
@@ -81,7 +81,8 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   const terminal=state.divider?.sourceTerminalVoltage??(source-state.totalCurrent*params.internalR);
   const high=dividerPotentialColor(source,params.emf,paper),mid=dividerPotentialColor(terminal,params.emf,paper),tap=dividerPotentialColor(lamp,params.emf,paper),low=dividerPotentialColor(0,params.emf,paper);
   const ink=paper?'#334155':'#dce6ef',warm=paper?'#92400e':'#ffd89c';
-  const f=Math.max(10,Math.min(17,len(.085)));
+  // Main schematic labels remain readable in short classroom landscapes; compact and large caps are unchanged.
+  const f=Math.max(10,Math.min(17,len(.12)));
   const wireWidth=Math.max(2.5,Math.min(6,len(.028)));
   function trace(points:Point[],from:string,to=from,width=wireWidth) {
     const ps=points.map(s),first=ps[0]!,last=ps.at(-1)!;
@@ -92,7 +93,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
     }
     ctx.strokeStyle=paint;ctx.beginPath();ctx.moveTo(first.x,first.y);
     for(const p of ps.slice(1))ctx.lineTo(p.x,p.y);
-    if(!paper){ctx.shadowColor=from;ctx.shadowBlur=19;ctx.lineWidth=width*1.55;ctx.globalAlpha=.21;ctx.stroke();}
+    if(!paper){ctx.shadowColor=from;ctx.shadowBlur=20;ctx.lineWidth=width*1.65;ctx.globalAlpha=.26;ctx.stroke();}
     ctx.shadowBlur=paper?0:5;ctx.globalAlpha=1;ctx.lineWidth=width;ctx.stroke();
     if(!paper){ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.19)';ctx.lineWidth=Math.max(.6,width*.32);ctx.stroke();}
     ctx.restore();
@@ -116,8 +117,8 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   function meter(p:Point,r:number,value:number,unit:string,color:string) {
     const q=s(p),rr=len(r);ctx.save();
     drawCircuitMeterFace(ctx,q,rr,color,paper);
-    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=ink;ctx.font='600 '+Math.max(8,Math.min(18,rr*.54))+'px system-ui, sans-serif';
-    ctx.fillText(value.toFixed(2),q.x,q.y-rr*.13);ctx.fillStyle=color;ctx.font='500 '+Math.max(8,rr*.39)+'px system-ui, sans-serif';ctx.fillText(unit,q.x,q.y+rr*.48);ctx.restore();
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=ink;ctx.font='600 '+Math.max(8,Math.min(18,rr*.60))+'px system-ui, sans-serif';
+    ctx.fillText(value.toFixed(2),q.x,q.y-rr*.13);ctx.fillStyle=color;ctx.font='500 '+Math.max(8,rr*.42)+'px system-ui, sans-serif';ctx.fillText(unit,q.x,q.y+rr*.48);ctx.restore();
   }
   function arrow(a:Point,b:Point,current:number,color:string) {
     const d=Math.hypot(b.x-a.x,b.y-a.y);
@@ -176,20 +177,33 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
     label(pt(-.90,Y_BOTTOM-.14),'0.00 V',low);
   }
   // Actual I(U) law and operating point, in a dedicated lane inside the loop.
-  const c1=s(pt(.70,-.02)),c2=s(pt(2.12,-.90)),w=c2.x-c1.x,h=c2.y-c1.y;
+  const c1=s(pt(.70,-.02)),c2=s(pt(2.12,-.96)),w=c2.x-c1.x,h=c2.y-c1.y;
   const card=ctx.createLinearGradient(c1.x,c1.y,c2.x,c2.y);card.addColorStop(0,paper?'#fff':'#4b525c');card.addColorStop(.38,paper?'#f8fafc':'#333a44');card.addColorStop(1,paper?'#eef2f6':'#222831');
   ctx.fillStyle=card;ctx.strokeStyle=paper?'#94a3b8':'#5c6570';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(c1.x,c1.y,w,h,Math.max(3,len(.06)));ctx.fill();ctx.stroke();
-  const plotLeft=c1.x+w*.20,plotRight=c1.x+w*.90,plotTop=c1.y+h*.28,plotBottom=c1.y+h*.78;
+  const plotLeft=c1.x+w*.26,plotRight=c1.x+w*.91,plotTop=c1.y+h*.35,plotBottom=c1.y+h*.78;
+  // Quiet instrument grid, subordinate to the physical curve and point.
+  ctx.save();ctx.strokeStyle=paper?'rgba(100,116,139,.18)':'rgba(180,211,228,.11)';ctx.lineWidth=.75;
+  ctx.beginPath();for(const t of [.25,.50,.75]){
+    const x=plotLeft+(plotRight-plotLeft)*t,y=plotTop+(plotBottom-plotTop)*t;
+    ctx.moveTo(x,plotTop);ctx.lineTo(x,plotBottom);ctx.moveTo(plotLeft,y);ctx.lineTo(plotRight,y);
+  }ctx.stroke();ctx.restore();
   const maxU=Math.max(1,params.emf),samples=sampleDividerLampIvCurve(maxU,48),maxI=Math.max(.001,samples.at(-1)!.i);
   const cp=(u:number,i:number)=>pt(plotLeft+(plotRight-plotLeft)*u/maxU,plotBottom-(plotBottom-plotTop)*i/maxI);
   ctx.strokeStyle=paper?'#64748b':'#8b99a6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(plotLeft,plotTop);ctx.lineTo(plotLeft,plotBottom);ctx.lineTo(plotRight,plotBottom);ctx.stroke();
   const curve=ctx.createLinearGradient(plotLeft,plotBottom,plotRight,plotTop);curve.addColorStop(0,low);curve.addColorStop(.5,dividerPotentialColor(maxU*.5,maxU,paper));curve.addColorStop(1,dividerPotentialColor(maxU,maxU,paper));
   const area=ctx.createLinearGradient(0,plotTop,0,plotBottom);area.addColorStop(0,paper?'rgba(146,64,14,.15)':'rgba(255,155,106,.22)');area.addColorStop(1,'rgba(103,232,249,.035)');
   ctx.fillStyle=area;ctx.beginPath();ctx.moveTo(plotLeft,plotBottom);samples.forEach(p=>{const q=cp(p.u,p.i);ctx.lineTo(q.x,q.y);});ctx.lineTo(plotRight,plotBottom);ctx.closePath();ctx.fill();
-  ctx.strokeStyle=curve;ctx.lineWidth=Math.max(1.5,len(.015));ctx.beginPath();samples.forEach((p,i)=>{const q=cp(p.u,p.i);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(!paper){ctx.shadowColor='#f0b18a';ctx.shadowBlur=7;}ctx.stroke();ctx.shadowBlur=0;
+  ctx.strokeStyle=curve;ctx.lineWidth=Math.max(1.7,len(.018));ctx.beginPath();samples.forEach((p,i)=>{const q=cp(p.u,p.i);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(!paper){ctx.shadowColor='#f0b18a';ctx.shadowBlur=7;}ctx.stroke();ctx.shadowBlur=0;
   const op=cp(lamp,state.branchCurrent2);ctx.fillStyle=warm;ctx.beginPath();ctx.arc(op.x,op.y,Math.max(2,len(.023)),0,Math.PI*2);ctx.fill();
-  ctx.font='500 '+Math.max(8,Math.min(12,len(.065)))+'px system-ui, sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=ink;
-  ctx.fillText('I–U 模型曲线',c1.x+w*.10,c1.y+h*.11);ctx.fillText('I/A',c1.x+w*.025,plotTop-h*.08);ctx.fillText(maxI.toFixed(2),c1.x+w*.025,plotTop);
-  ctx.fillText('0',plotLeft-w*.07,plotBottom+h*.09);ctx.textAlign='right';ctx.fillText(maxU.toFixed(0)+' U/V',plotRight,plotBottom+h*.10);
+  // Font tracks actual card dimensions (including narrow/tablet and manual zoom),
+  // not an unrelated world-length. Cap title and tick widths independently.
+  ctx.font='500 '+Math.max(7,Math.min(13,h*.105,w*.071))+'px system-ui, sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=ink;
+  // The unit shares the title row, not the maximum tick's vertical lane.
+  // Keep each text run inside its own measured-width column at compact zooms.
+  ctx.fillText('I–U 模型曲线',c1.x+w*.07,c1.y+h*.12,w*.64);
+  ctx.textAlign='right';ctx.fillText('I/A',c1.x+w*.94,c1.y+h*.12,w*.20);
+  ctx.fillText(maxI.toFixed(2),plotLeft-w*.025,plotTop,w*.20);
+  ctx.fillText('0',plotLeft-w*.025,plotBottom+h*.10,w*.18);
+  ctx.fillText(maxU.toFixed(0)+' U/V',plotRight,plotBottom+h*.10,w*.50);
   ctx.restore();
 }

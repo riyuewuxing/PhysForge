@@ -44,6 +44,24 @@ describe('B2 presentation-only camera and lamp material',()=>{
       }
     }
   });
+  it('reserves the measured expanded-scope boundary only when the automatic diagram would cross it',()=>{
+    for(const preset of circuitDcCapacitorMnaPlugin.presets){
+      const p=resolvePluginParams<CircuitParams>(circuitDcCapacitorMnaPlugin.paramSchema,preset.params);
+      for(const [width,height,lane,bottom] of [[720,602,419,358],[852,552,551,309],[976,528,675,386],[1392,852,1091,700]] as const){
+        const original=resolveCircuitWorkbenchCamera(p,width,height,lane);
+        const next=resolveCircuitWorkbenchCamera(p,width,height,lane,bottom);
+        const m=createWorldMapper({width,height,dpr:1,...next});
+        expect(next.scale).toBeLessThanOrEqual(original.scale);
+        expect(m.toY(1.85)).toBeGreaterThanOrEqual(16-1e-8);
+        expect(m.toY(-1.46)).toBeLessThanOrEqual(bottom+1e-8);
+        expect(m.toX(1)-m.toX(0)).toBeCloseTo(m.toY(0)-m.toY(1),10);
+        const old=createWorldMapper({width,height,dpr:1,...original});
+        if(old.toY(-1.46)<=bottom)expect(next).toEqual(original);
+        expect(resolveCircuitWorkbenchCamera(p,width,height,lane,undefined)).toEqual(original);
+      }
+    }
+  });
+
   it('has no emission at zero or invalid power and monotonic compressed brightness',()=>{
     expect(lampDisplayLight(0)).toBe(0);expect(lampDisplayLight(-1)).toBe(0);
     expect(lampDisplayLight(NaN)).toBe(0);expect(lampDisplayLight(Infinity)).toBe(0);

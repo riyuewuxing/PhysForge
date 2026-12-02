@@ -76,6 +76,7 @@ const opticalSlice=targetPlugin.paramSchema.some(f=>f.key==='sceneMode'&&f.kind=
 function resolveSliceCamera(params:ParamRecord,width:number,height:number){
   if(circuitSlice)return (targetPlugin as unknown as CircuitSlicePlugin).resolveCircuitSliceCamera(params as CircuitParams,width,height);
   if(opticalSlice)return (targetPlugin as unknown as OpticsSlicePlugin).resolveOpticsSliceCamera(params as OpticsParams,width,height);
+  if(inductionScope)return (targetPlugin as unknown as InductionSlicePlugin).resolveInductionSliceCamera(params as InductionParams,width,height);
   if(magneticSlice)return (targetPlugin as unknown as MagneticSlicePlugin).resolveMagneticSliceCamera(params as Magnetic3dParams,width,height);
   return resolveInitialCameraTransform(targetPlugin as SimulationPluginV2<ParamRecord,unknown>,params,width,height);
 }
@@ -244,6 +245,17 @@ export const SingleFileApp: React.FC = () => {
   const [compactLayout,setCompactLayout]=useState(()=>window.matchMedia('(max-width: 600px)').matches);
   const [parameterPanelOpen,setParameterPanelOpen]=useState(()=>!window.matchMedia('(max-width: 600px)').matches);
   useEffect(()=>{const q=window.matchMedia('(max-width: 600px)');const sync=()=>setCompactLayout(q.matches);sync();q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync);},[]);
+  // A fixed 320px side inspector wastes nearly half of an iPad-width
+  // portrait stage. Keep phone and landscape behavior unchanged; only the
+  // three measured flagship capabilities use the non-overlapping bottom dock.
+  const tabletQuery='(min-width: 601px) and (max-width: 900px) and (min-height: 850px) and (orientation: portrait)';
+  const tabletDockEligible=inductionScope||opticalSlice||circuitSlice;
+  const [tabletPortrait,setTabletPortrait]=useState(()=>tabletDockEligible&&window.matchMedia(tabletQuery).matches);
+  useEffect(()=>{
+    if(!tabletDockEligible)return;
+    const q=window.matchMedia(tabletQuery),sync=()=>setTabletPortrait(q.matches);
+    sync();q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync);
+  },[tabletDockEligible,tabletQuery]);
   const [dividerScopeOpen,setDividerScopeOpen]=useState(false);
   const staticDivider=circuitSlice&&params.topology==='divider-lamp';
   // A topology switch resets only the presentation preference. The sampled
@@ -475,7 +487,7 @@ export const SingleFileApp: React.FC = () => {
       if(chaseSlice&&frame){canvas.dataset.chaseRendered=JSON.stringify({t:frame.t,...frame.observables});canvas.dataset.chaseViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
       if(inductionScope&&frame){const model=targetPlugin as unknown as InductionSlicePlugin,s=drawState as InductionState,p=pm as InductionParams;
         canvas.dataset.inductionRendered=JSON.stringify({t:frame.t,rodMode:p.rodMode,x1:s.x1,x2:s.x2,v1:s.v1,v2:s.v2,current:s.current,railWidth:p.railWidth,railWidth2:p.railWidth2,magneticB:p.magneticB});
-        canvas.dataset.inductionView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:model.inductionScreenBounds(s,p,vp),safe:{left:26,right:vp.width-26,top:28,bottom:vp.height-28}});}
+        canvas.dataset.inductionView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:model.inductionScreenBounds(s,p,vp,{left:26,right:vp.width-26,top:28,bottom:vp.height-28}),safe:{left:26,right:vp.width-26,top:28,bottom:vp.height-28}});}
       if(contactSlice&&frame){canvas.dataset.contactRendered=JSON.stringify({t:frame.t,mode:pm.systemMode,...frame.observables});canvas.dataset.contactViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
       if(verticalSlice&&frame){canvas.dataset.verticalRendered=JSON.stringify({t:frame.t,mode:pm.trackMode,...frame.observables});canvas.dataset.verticalViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
       if(turntableSlice&&frame){canvas.dataset.turntableRendered=JSON.stringify({t:frame.t,mode:pm.mode,...frame.observables});canvas.dataset.turntableViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
@@ -944,8 +956,8 @@ export const SingleFileApp: React.FC = () => {
         </div>
       </header>
 
-      <main className="relative flex-1 flex min-h-0 overflow-hidden">
-        <section className="flex-1 flex flex-col min-w-0 p-2.5 gap-2">
+      <main data-layout={tabletPortrait?'tablet-portrait':compactLayout?'compact':'side'} className={`relative flex-1 flex min-h-0 overflow-hidden ${tabletPortrait?'flex-col':''}`}>
+        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait?'min-h-0':''}`}>
           <div
             ref={stageBoxRef}
             className="relative flex-1 min-h-[220px] rounded-xl overflow-hidden border"
@@ -1018,7 +1030,7 @@ export const SingleFileApp: React.FC = () => {
 
         <aside
           id="sf-parameter-panel" data-testid="sf-parameter-panel" aria-label="离线实验参数及公式" hidden={!parameterPanelOpen}
-          className={`shrink-0 border-l p-3 overflow-y-auto space-y-3 ${compactLayout?'absolute inset-y-0 right-0 z-20 w-[min(320px,100%)] shadow-xl':'w-80'}`}
+          className={`shrink-0 p-3 overflow-y-auto space-y-3 ${tabletPortrait?'w-full max-h-[30vh] border-t':compactLayout?'border-l absolute inset-y-0 right-0 z-20 w-[min(320px,100%)] shadow-xl':'border-l w-80'}`}
           style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface)' }}
         >
           {(equilibriumSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice)&&<section className="space-y-1 text-xs" data-testid={nuclearSlice?'sf-f05-layers':atomicSlice?'sf-f04-layers':quantumSlice?'sf-f03-layers':thermalCycleSlice?'sf-f02-layers':thermoSlice?'sf-f01-layers':waveOpticsSlice?'sf-o01-layers':rippleSlice?'sf-ripple-layers':waveSlice?'sf-wave-layers':magneticSlice?'sf-magnetic-layers':lcSlice?'sf-lc-layers':transformerSlice?'sf-transformer-layers':generatorSlice?'sf-generator-layers':eddySlice?'sf-eddy-layers':wireSlice?'sf-wire-layers':acSlice?'sf-ac-layers':capacitorSlice?'sf-capacitor-layers':electroSlice?'sf-electro-layers':shmSlice?'sf-shm-layers':collisionSlice?'sf-collision-layers':springSlice?'sf-spring-layers':turntableSlice?'sf-turntable-layers':verticalSlice?'sf-vertical-layers':contactSlice?'sf-contact-layers':equilibriumSlice?'sf-equilibrium-layers':'sf-projectile-layers'}><div className="font-semibold">图解视图（不复位）</div>{targetPlugin.layers.map(layer=><label key={layer.id} className="flex gap-2 items-center"><input type="checkbox" data-testid={'sf-layer-'+layer.id} checked={activeLayers.includes(layer.id)} onChange={()=>setActiveLayers(ls=>ls.includes(layer.id)?ls.filter(id=>id!==layer.id):[...ls,layer.id])}/>{layer.label}</label>)}</section>}
@@ -1031,7 +1043,7 @@ export const SingleFileApp: React.FC = () => {
             }} className="w-full rounded-lg border p-2 text-xs" style={{borderColor:'var(--pf-border)',background:'var(--pf-surface-elevated)'}}>
               {!activePresetId&&<option value="">自定义参数</option>}
               {targetPlugin.presets.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>:<div className={equilibriumSlice?"grid grid-cols-2 gap-1.5":"space-y-1.5"}>
+            </select>:<div data-testid="sf-preset-list" className={tabletPortrait||equilibriumSlice?"grid grid-cols-2 gap-1.5":"space-y-1.5"}>
             {targetPlugin.presets.map((preset) => (
               <button
                 key={preset.id}

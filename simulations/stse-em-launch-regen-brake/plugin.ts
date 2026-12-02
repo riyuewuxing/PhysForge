@@ -222,7 +222,8 @@ export const stseEmLaunchRegenBrakePlugin = defineSimulationPlugin<EmLaunchRegen
 
     labels.push(
       { id: 'launch-state-summary', ...m.toScreen(0, 0.95), text: `t=${state.t.toFixed(2)}s | x=${state.x.toFixed(2)}m | v=${state.v.toFixed(2)}m/s | 账本残差=${state.ledgerResidualJ.toExponential(2)} J`, color: summaryInk, font: 'bold 13px ui-sans-serif, system-ui' },
-      { id: 'launch-energy-summary', ...m.toScreen(-1.95, -0.45), text: `能量流账本占比（总投入 ${(total / 1000).toFixed(2)} kJ）`, color: summaryInk, font: '12px ui-sans-serif, system-ui' }
+      { id: 'launch-energy-summary', ...m.toScreen(-1.95, -0.45), text: `能量流账本占比（总投入 ${(total / 1000).toFixed(2)} kJ）`, color: summaryInk, font: '12px ui-sans-serif, system-ui' },
+      ...slices.map((sl,i)=>({id:'launch-energy-'+i,...m.toScreen(i<3?-1.35+i*1.35:-.75+(i-3)*1.5,i<3?-1.04:-1.29),text:sl.name+' '+(sl.val/1000).toFixed(2)+' kJ',color:viewport.theme==='projector'?(['#075985','#92400e','#166534','#b91c1c','#475569'][i]??summaryInk):sl.col,font:'12px ui-sans-serif, system-ui'}))
     );
     resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height);
     ctx.restore();

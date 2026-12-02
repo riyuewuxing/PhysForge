@@ -10,7 +10,7 @@ import { spatialViewFromOrbit, type StorySpatialCommand, type PaintedSpatialCame
 import { brushedCopperMaterial, magneticFluxMaterial, dielectricGlassMaterial, coilCopperMaterial, coilFluxCoreMaterial, coilFluxHaloMaterial, createParticleGlow, applyFluxEndpointFade, createMagneticBackdrop, e10ConductorRadius, e10CopperMaterial, e10FluxCoreMaterial, e10FluxHaloMaterial, e10GridLineGeometry } from './spatialMaterials.js';
 import { fitFusionSpatialFrame,projectFusionFrame } from './fusionFraming.js';
 import { inductionOpeningPoints, inductionOpeningSafeRect } from './inductionSpatialFrame.js';
-import { E10ParticleProjection,e10FluxRole,e10ProjectedCloudOverlaps,e10FrameSamples,type E10FrameMode,type E10ScreenRect } from './e10SceneFocus.js';
+import { E10ParticleProjection,e10FluxRole,e10ProjectedCloudOverlaps,e10FrameSamples,placeE10ScreenLabels,type E10FrameMode,type E10ScreenRect } from './e10SceneFocus.js';
 import { createPlanarFlagshipScene,fitB1SpatialFrame,b1ProjectedBounds,b1ProjectionFits } from './planarFlagshipScenes.js';
 import { b1FieldCaption,b1StateCaption,b1FrameBounds,b1SafeRect } from '../../../../simulations/em-bounded-magnetic-field/plugin.js';
 import type { BoundedMagneticParams,BoundedMagneticState } from '../../../../simulations/em-bounded-magnetic-field/engine.js';
@@ -271,6 +271,23 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     e10ModeRequest.current={mode,nonce:e10ModeRequest.current.nonce+1};
     setE10Mode(mode);
   };
+  // A full-screen session owns a renderer lifetime. Returning to an
+  // already-enabled studio 3D view must dispose that context without
+  // toggling the user's view or resetting the host simulation.
+  const [rendererEpoch,setRendererEpoch] = useState(0);
+  const previousPresentationRef = useRef(presentationMode);
+  const pendingExitRetirementRef=useRef(false);
+  const exitCameraRef = useRef<{ modelId:string; position:THREE.Vector3; target:THREE.Vector3; fov:number; autoFit:boolean }|null>(null);
+  useEffect(() => {
+    if(previousPresentationRef.current&&!presentationMode)pendingExitRetirementRef.current=true;
+    previousPresentationRef.current=presentationMode;
+    // Custom bridges have no local morph loop. The vanilla path waits for
+    // the settled perspective pose, or lets a pending 2D morph unmount it.
+    if(plugin.mountThreeScene&&pendingExitRetirementRef.current&&morphTarget===0){
+      pendingExitRetirementRef.current=false;
+      setRendererEpoch(epoch=>epoch+1);
+    }
+  },[presentationMode,morphTarget,plugin]);
   const bridgeRef = useRef<ThreeSceneBridge<ParamRecord, unknown> | null>(null);
   const latestStateRef = useRef(simState);
   const latestParamsRef = useRef(params);
@@ -341,8 +358,17 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       camera.position.set(isMag3d ? 2.2 : 3.4, isMag3d ? 1.9 : 2.5, isMag3d ? 2.8 : 4.4);
       camera.lookAt(0, 0, 0);
     }
-    const initialViewport = initialViewportRef.current;
+    const exitCamera=exitCameraRef.current?.modelId===plugin.meta.id?exitCameraRef.current:null;
+    exitCameraRef.current=null;
+    // The flat opening viewport belongs to the first 2D -> 3D transition,
+    // not a renderer replacement while the 3D view is still enabled.
+    const initialViewport = rendererEpoch===0?initialViewportRef.current:undefined;
     const orbitTarget = new THREE.Vector3();
+    if(exitCamera){
+      orbitTarget.copy(exitCamera.target);
+      if(morph)morph.syncFromOrbitPosition(exitCamera.position,exitCamera.target,exitCamera.fov);
+      else{camera.position.copy(exitCamera.position);camera.fov=exitCamera.fov;camera.updateProjectionMatrix();camera.lookAt(orbitTarget);}
+    }
     if (morph && spatial && initialViewport) {
       const ppm = getPixelsPerMeter(initialViewport);
       orbitTarget.copy(liftPoint((initialViewport.width * 0.05 - initialViewport.offsetX) / ppm,
@@ -510,7 +536,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
     renderer.domElement.addEventListener('webglcontextrestored', onContextRestored, false);
     controls.addEventListener('change', markDirty);
-    let b1AutoFit=initialB1AutoFit,b1FramingKey='',b1FramedAt=-Infinity,b1RenderCount=0;
+    let b1AutoFit=exitCamera?.autoFit??initialB1AutoFit,b1FramingKey='',b1FramedAt=-Infinity,b1RenderCount=0;
     let b1LastPolicy=b1PolicyRef.current;
     const lockB1Camera=()=>{b1AutoFit=false;};
     if(isBoundedStage||isTokamak3d||isMag3d)controls.addEventListener('start',lockB1Camera);
@@ -586,6 +612,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     let lastE10EffectiveMode:E10FrameMode|null=null;
     let lastE10Automatic=initialB1AutoFit&&b1PolicyRef.current.allowed;
     let magneticLayoutKey='',magneticLayoutViewportKey='',magneticLayoutAt=-Infinity;
+    let e10LabelObstacles:E10ScreenRect[]=[];
     const measureE10Overlays=(presentation:boolean)=>{
       const box=container.getBoundingClientRect();
       const localRect=(selector:string):E10ScreenRect|null=>{
@@ -601,6 +628,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       const panel=localRect(presentation?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
       const dock=localRect(presentation?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]');
       const legend=localRect('[data-testid="e10-legend-stack"]');
+      e10LabelObstacles=[panel,dock,legend,...['fullscreen-title','three-axis-widget','stage-tool-dock','btn-expand-oscilloscope'].map(id=>localRect('[data-testid="'+id+'"]'))].filter((r):r is E10ScreenRect=>r!==null);
       return {panel,dock,legend};
     };
     let magneticLayout:{panel:E10ScreenRect|null;dock:E10ScreenRect|null;legend:E10ScreenRect|null}={panel:null,dock:null,legend:null};
@@ -654,7 +682,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           height: Math.max(32, rect.height, item.obj.element.offsetHeight)
         });
       }
-      const separated = separateScreenLabelBoxes(activeLabels);
+      const separated = isMag3d&&b1AutoFit&&b1PolicyRef.current.allowed&&latestParamsRef.current.geometryType==='finite-solenoid'
+        ? placeE10ScreenLabels(activeLabels,viewportWidth,viewportHeight,e10LabelObstacles)
+        : separateScreenLabelBoxes(activeLabels);
       for (let i = 0; i < activeLabels.length; i++) {
         const item = activeLabels[i]!, next = separated[i]!;
         // Exact inverse projection at the same NDC depth, including orthographic morph.
@@ -1048,6 +1078,17 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         updateOrbitControls();
       }
 
+      // A pending flat transition already owns retirement: let it complete
+      // and transfer its camera/ownership before unmounting. Never build an
+      // extra renderer only to cut to Canvas. If the teacher reverses it
+      // before unmount, retire once the restored perspective pose settles.
+      if(pendingExitRetirementRef.current&&morphPropsRef.current.morphTarget===0&&
+          (!morph||(morph.getMorphT()===0&&!morph.isAnimating))){
+        pendingExitRetirementRef.current=false;
+        setRendererEpoch(epoch=>epoch+1);
+        return;
+      }
+
       const b1Policy=b1PolicyRef.current;
       if(isBoundedStage||isTokamak3d||isMag3d){
         if(b1Policy.nonce!==b1LastPolicy.nonce){cancelFusionOrbitSettle();b1AutoFit=true;b1FramingKey='';magneticSceneFitKey='';lastMagneticProjectionKey='';lastMagneticShapeLayout='';b1FramedAt=-Infinity;dirty=true;}
@@ -1161,10 +1202,11 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           const mode:E10FrameMode=solenoid?(e10ModeRequest.current.mode??(compactStage?'body':'domain')):'domain';
           if(solenoid&&mode!==lastE10EffectiveMode){lastE10EffectiveMode=mode;setE10Mode(mode);}
           const fitPoints=e10FrameSamples(mode,magneticBodyPoints,magneticScenePoints);
-          const key=JSON.stringify([geometryKey,rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,mode,solenoid?magneticLayoutKey:null]);
+          const initialVectorKey=solenoid?[p.qOverM,p.vPerp,p.vParallel,frameLayers.has('handednessTriad')]:null;
+          const key=JSON.stringify([geometryKey,rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,mode,solenoid?magneticLayoutKey:null,initialVectorKey,solenoid?p.currentI:null]);
           const conservative=fusionSafeRect(rw,rh,b1Policy.presentation,!b1Policy.scopeCollapsed);
           if(b1AutoFit&&b1Policy.allowed&&key!==magneticSceneFitKey&&magneticScenePoints.length){
-            const shapeLayout=JSON.stringify([magneticFrameKey(p),solenoid?p.solenoidTurns:null,rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,mode,solenoid?magneticLayoutKey:null]);
+            const shapeLayout=JSON.stringify([magneticFrameKey(p),solenoid?p.solenoidTurns:null,rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,mode,solenoid?magneticLayoutKey:null,initialVectorKey]);
             // Turning current off removes curves, not the conductor or the
             // teacher's framing. Keep the previous view of this same shape.
             const holdZero=solenoid&&p.currentI===0&&lastMagneticShapeLayout===shapeLayout&&magneticSceneSafe!==null;
@@ -1196,20 +1238,27 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 const leftOfDock={...belowLegend,right:Math.min(right,(dock?.left??right)-12),bottom:rh-24};
                 const rightOfDock={...broad,left:Math.max(broad.left,(dock?.right??broad.left)+12,(legend?.right??broad.left)+12),bottom:rh-80};
                 const trials=shortStage?[rightOfLegend,...(dock?[rightOfDock]:[]),leftOfDock,broad,belowLegend,middle,narrow,fallback]:[broad,belowLegend,middle,narrow,fallback];
+                // For the reset/initial teaching frame, reserve the actual
+                // symbolic vector tips and their labels with the coil. Do not
+                // follow the moving particle or reframe on integration steps.
+                const resetAnchors=(latestState as Magnetic3dState).t===0&&mode==='body'
+                  ? [{label:velocityLabel,anchor:velocityLabelAnchor},{label:forceLabel,anchor:forceLabelAnchor},{label:fieldLabel,anchor:fieldLabelAnchor}].filter(v=>v.label.visible).map(v=>v.anchor)
+                  : [];
+                const cameraFitPoints=resetAnchors.length?[...fitPoints,...resetAnchors]:fitPoints;
                 let accepted=false;
                 for(const trial of trials){
                   const minimum=shortStage?120:150;
                   if(trial.right-trial.left<minimum||trial.bottom-trial.top<minimum)continue;
-                  const bounds=fitFusionSpatialFrame(morph,fitPoints,rw,rh,trial);
+                  const bounds=fitFusionSpatialFrame(morph,cameraFitPoints,rw,rh,trial);
                   const view=morph.getActiveCamera();
-                  if(!fusionScreenFits(bounds,trial,24)||magneticSceneObstacles.some(r=>e10ProjectedCloudOverlaps(fitPoints,view,rw,rh,r,15)))continue;
+                  if(!fusionScreenFits(bounds,trial,24)||magneticSceneObstacles.some(r=>e10ProjectedCloudOverlaps(cameraFitPoints,view,rw,rh,r,15)))continue;
                   magneticSceneSafe=trial;accepted=true;break;
                 }
                 if(!accepted){
                   // Never force a sub-pixel model into an exhausted strip.
                   const usable=trials.filter(r=>r.right-r.left>=100&&r.bottom-r.top>=100).sort((a,b)=>Math.min(b.right-b.left,b.bottom-b.top)-Math.min(a.right-a.left,a.bottom-a.top))[0];
                   magneticSceneSafe=usable??fallback;
-                  if(usable)fitFusionSpatialFrame(morph,fitPoints,rw,rh,usable);
+                  if(usable)fitFusionSpatialFrame(morph,cameraFitPoints,rw,rh,usable);
                 }
               }else fitFusionSpatialFrame(morph,magneticScenePoints,rw,rh,conservative);
               controls.target.copy(morph.getOrbitTarget());controls.update();
@@ -1234,7 +1283,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             }
           }
         }else{
-          magneticSceneFitKey='';lastMagneticSceneKey='';lastMagneticProjectionKey='';lastMagneticShapeLayout='';magneticSceneSafe=null;magneticSceneObstacles=[];magneticScenePoints=[];magneticBodyPoints=[];magneticLayoutKey='';magneticLayoutViewportKey='';magneticLayoutAt=-Infinity;
+          magneticSceneFitKey='';lastMagneticSceneKey='';lastMagneticProjectionKey='';lastMagneticShapeLayout='';magneticSceneSafe=null;magneticSceneObstacles=[];magneticScenePoints=[];magneticBodyPoints=[];magneticLayoutKey='';magneticLayoutViewportKey='';magneticLayoutAt=-Infinity;e10LabelObstacles=[];
           delete container.dataset.e10WireBounds;delete container.dataset.e10SolenoidBounds;
         }
       }
@@ -1316,12 +1365,17 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     rafId = requestAnimationFrame(renderLoop);
 
     return () => {
+      // Keep only CPU-side orbit data. Never retain any renderer, geometry
+      // or texture when the full-screen resource lifetime ends.
+      if(!contextLost&&morphPropsRef.current.morphTarget===0&&(!morph||(morph.getMorphT()===0&&!morph.isAnimating))){
+        exitCameraRef.current={modelId:plugin.meta.id,position:camera.position.clone(),target:controls.target.clone(),fov:camera.fov,autoFit:b1AutoFit};
+      }else exitCameraRef.current=null;
       if (paintedCameraRef) paintedCameraRef.current = null;
       resizeObserver.disconnect();
       bridgeRef.current?.dispose();
       bridgeRef.current = null;
     };
-  }, [plugin]);
+  }, [plugin,rendererEpoch]);
 
   useEffect(() => {
     if (plugin.mountThreeScene && simState !== null && simState !== undefined) bridgeRef.current?.sync(simState, params, activeLayers);
@@ -1412,19 +1466,19 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       {plugin.meta.id === 'astro-orbital-mechanics' && <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">轨道使用归一化长度 · 天体尺寸为示意{params.mode === 'binary-lagrange' && activeLayers.has('corotatingView') ? ' · 共转系不绘制无逐点时刻的历史轨迹' : params.mode === 'hohmann-transfer' ? ' · 橙色标记为引擎记录的点火' : ''}</div>}
       <div data-testid={e10Solenoid?'e10-legend-stack':undefined} className={e10Solenoid?`pointer-events-none absolute left-3 ${presentationMode?'top-[80px] [@media(min-height:440px)]:w-max [@media(min-height:440px)]:max-w-[calc(100%_-_24px)] [@media(min-height:440px)]:flex-row [@media(min-height:440px)]:flex-wrap':'top-3'} z-10 flex max-w-[360px] flex-col items-start gap-1`:'contents'}>
       {vectorsVisible && (
-        <div data-testid="three-vector-legend" className={`pointer-events-none ${e10Solenoid?'relative':`absolute ${presentationMode?'bottom-3 left-3':'left-3 top-3'} z-10`} ${e10Solenoid?'flex flex-wrap items-center gap-x-3 gap-y-1':'flex items-center gap-3'} rounded-lg border border-white/10 bg-slate-950/75 px-3 py-2 text-[11px] text-slate-200 shadow-lg backdrop-blur`}>
+        <div data-testid="three-vector-legend" className={`pointer-events-none ${e10Solenoid?'relative':`absolute ${presentationMode?(plugin.meta.id==='em-3d-magnetic-fields'?'top-[80px] left-3':'bottom-3 left-3'):'left-3 top-3'} z-10`} ${e10Solenoid?'flex flex-wrap items-center gap-x-2 gap-y-1 bg-slate-950/60 px-2 py-1':'flex items-center gap-3 bg-slate-950/75 px-3 py-2'} rounded-lg border border-white/10 text-[11px] text-slate-200 shadow-lg backdrop-blur`}>
           <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-amber-300" />v 速度</span>
           <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-rose-400" />aₗ 洛伦兹加速度</span>
           <span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-sky-400" />B 磁场</span>
           <span className="text-slate-400">方向示意 · 非比例</span>
         </div>
       )}
-      {plugin.meta.id==='em-3d-magnetic-fields'&&<div data-testid="e10-focus-legend" className={`pointer-events-none ${e10Solenoid?'relative':`absolute ${presentationMode?'bottom-[45px] left-3':'left-3 top-[46px]'} z-10`} max-w-[360px] rounded-md border border-white/10 bg-slate-950/85 px-2 py-1 text-[11px] font-medium leading-relaxed text-slate-200`}>
+      {plugin.meta.id==='em-3d-magnetic-fields'&&<div data-testid="e10-focus-legend" className={`pointer-events-none ${e10Solenoid?'relative':`absolute ${presentationMode?'top-[124px] left-3':'left-3 top-[46px]'} z-10`} max-w-[360px] rounded-md border border-white/10 ${e10Solenoid&&presentationMode?'bg-slate-950/65':'bg-slate-950/85'} px-2 py-1 text-[11px] font-medium leading-relaxed text-slate-200`}>
         {params.geometryType==='finite-solenoid'&&<div className="mb-1 flex flex-wrap items-center gap-1.5" role="group" aria-label="螺线管取景">
           {(['domain','body'] as const).map(mode=><button key={mode} type="button" data-testid={'e10-frame-'+mode} aria-pressed={e10Automatic&&b1AutoFitAllowed&&e10Mode===mode} disabled={!b1AutoFitAllowed||morphTarget!==0} onClick={()=>selectE10Mode(mode)} className={`pointer-events-auto rounded border px-2 py-1 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-300 disabled:opacity-40 ${e10Automatic&&b1AutoFitAllowed&&e10Mode===mode?'border-sky-300/70 bg-sky-400/20 text-sky-100':'border-white/15 text-slate-300 hover:bg-white/10'}`}>{mode==='domain'?'全域磁场':'线圈特写'}</button>)}
-          <span data-testid="e10-frame-caption" className="text-slate-300">{!b1AutoFitAllowed?'分镜 / 回放镜头':!e10Automatic?'手动视角 · 点击重取景':e10Mode==='body'?'局部取景 · 外围场线可出画':'全域取景'}</span>
+          <span data-testid="e10-frame-caption" className="text-slate-300">{!b1AutoFitAllowed?'分镜 / 回放镜头':!e10Automatic?'手动视角 · 点击重取景':e10Mode==='body'?(presentationMode?'特写 · 外围场线可出画':'局部取景 · 外围场线可出画'):'全域取景'}</span>
         </div>}
-        {params.geometryType==='finite-solenoid'&&activeLayers.has('fieldLines3d')?'亮线：z-y 观察剖面 · 淡线：其他空间采样（非场强） · ':''}虚线环：粒子中心被导体遮挡
+        {params.geometryType==='finite-solenoid'&&activeLayers.has('fieldLines3d')?(presentationMode?'亮线：z-y 剖面 · 淡线：其他空间采样（非场强） · ':'亮线：z-y 观察剖面 · 淡线：其他空间采样（非场强） · '):''}虚线环：粒子中心被导体遮挡
       </div>}
       </div>
        <div aria-hidden="true" data-testid="three-axis-widget" className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-lg border border-white/10 bg-slate-950/70 p-1 shadow-lg backdrop-blur">

@@ -415,10 +415,21 @@ export function resolveCircuitSliceCamera(params:CircuitParams,width:number,heig
 
 /** The web workbench overlays its inspector; fit the measured unobscured
  * lane without changing the canvas, world coordinates or standalone camera. */
-export function resolveCircuitWorkbenchCamera(params:CircuitParams,width:number,height:number,usableWidth:number){
+export function resolveCircuitWorkbenchCamera(params:CircuitParams,width:number,height:number,usableWidth:number,safeBottom?:number){
   const reserve=usableWidth<width;
   const camera=params.topology==='divider-lamp'?dividerDefaultCamera(width,height,reserve,usableWidth):topologyCamera(width,height,reserve,usableWidth);
-  return {scale:camera.scale,offsetX:camera.offsetRatioX*width,offsetY:camera.offsetRatioY*height};
+  const result={scale:camera.scale,offsetX:camera.offsetRatioX*width,offsetY:camera.offsetRatioY*height};
+  // An expanded scope may cover the lower part of a compact workbench. Fit
+  // the existing conservative diagram envelope only when it actually needs it.
+  // Manual cameras and offline slices never enter this automatic adjustment.
+  if(safeBottom===undefined||!Number.isFinite(safeBottom)||safeBottom>=height)return result;
+  const top=16,bottom=Math.max(top+1,safeBottom),base=Math.max(1,Math.min(width,height)*.24);
+  const upper=1.85,lower=1.46,center=height/2+result.offsetY;
+  if(center+lower*base*result.scale<=bottom)return result;
+  const scale=Math.max(.01,Math.min(result.scale,(bottom-top)/((upper+lower)*base)));
+  const ppm=base*scale;
+  const cy=Math.max(top+upper*ppm,Math.min(center,bottom-lower*ppm));
+  return {scale,offsetX:result.offsetX,offsetY:cy-height/2};
 }
 
 export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<CircuitParams, CircuitState>({

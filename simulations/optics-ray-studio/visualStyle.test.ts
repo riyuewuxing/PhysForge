@@ -3,7 +3,7 @@ import { createWorldMapper,resolvePluginParams } from '@physforge/sim-sdk';
 import { opticsRayStudioPlugin } from './plugin.js';
 import { createInitialState,type OpticsParams } from './engine.js';
 import { opticalScene } from './sceneGeometry.js';
-import { heroBeamStyle,resolveOpticsSliceCamera,TIR_WINDOW,tirCriticalEquation } from './visualStyle.js';
+import { heroBeamStyle,heroRayPaintGeometry,resolveOpticsSliceCamera,TIR_WINDOW,tirCriticalEquation } from './visualStyle.js';
 
 describe('B3 hero presentation geometry',()=>{
   it('does not reserve the inspector twice in a standalone optical slice',()=>{
@@ -54,6 +54,25 @@ describe('B3 hero presentation geometry',()=>{
       }
     }
   });
+  it('keeps precise outgoing tips and incidence contact on the physical ray centerline',()=>{
+    const from={x:320,y:220};
+    for(const length of [1,50,240])for(const angle of [-Math.PI/2,-.61,0,.95,Math.PI]){
+      const ux=Math.cos(angle),uy=Math.sin(angle),to={x:from.x+length*ux,y:from.y+length*uy};
+      for(const incident of [false,true])for(const scale of [.76,1,1.2]){
+        const g=heroRayPaintGeometry(from,to,incident,scale)!;
+        const along=(p:{x:number;y:number})=>(p.x-from.x)*ux+(p.y-from.y)*uy;
+        const cross=(p:{x:number;y:number})=>(p.x-from.x)*uy-(p.y-from.y)*ux;
+        expect(cross(g.tip)).toBeCloseTo(0,9);expect(cross(g.shaft)).toBeCloseTo(0,9);
+        expect((g.corner1.x+g.corner2.x)/2).toBeCloseTo(g.tip.x-ux*Math.min(20*scale,length*.22),9);
+        expect(cross(g.corner1)).toBeCloseTo(-cross(g.corner2),9);
+        if(incident){expect(g.shaft).toEqual(to);expect(along(g.tip)).toBeLessThan(length);}
+        else{expect(g.tip).toEqual(to);expect(along(g.shaft)).toBeLessThan(length);}
+        expect(along(g.shaft)).toBeGreaterThan(0);
+      }
+    }
+    expect(heroRayPaintGeometry(from,from,false,1)).toBeNull();
+    expect(heroRayPaintGeometry(from,{x:400,y:220},false,0)).toBeNull();
+  });
   it('has no visual beam for zero/nonfinite power and preserves monotonic compressed brightness',()=>{
     expect(heroBeamStyle(0,1,false)).toBeNull();
     expect(heroBeamStyle(NaN,1,false)).toBeNull();
@@ -76,6 +95,43 @@ describe('H73 B3 live critical-angle formula',()=>{
       expect(f?.latex).toContain(tirCriticalEquation(s.criticalAngleDeg));
       if(n1>n2){expect(s.criticalAngleDeg).toBeCloseTo(Math.asin(n2/n1)*180/Math.PI,10);expect(f?.latex).toContain(s.criticalAngleDeg!.toFixed(1)+'^\\circ');}
       else{expect(s.criticalAngleDeg).toBeNull();expect(f?.latex).toContain('无临界角');expect(f?.latex).not.toContain('C=0');}
+    }
+  });
+});
+
+describe('TIR half-space label semantics',()=>{
+  it('never moves medium, angle or propagating-ray labels into the opposite half-space or inspector',()=>{
+    // Deliberately independent approximate font metrics; real Chromium paint
+    // measurements are additionally retained in the browser acceptance matrix.
+    for(const [width,height,lane] of [[976,528,675],[720,976,419],[1392,852,1091],[684,640,684]] as const){
+      for(const [n1,n2] of [[1.5,1],[1,1.5],[1.5,1.5],[2.2,1],[1,2]] as const){
+        for(const angle of [0,5,15,27,35,41,42,60,85]){
+          const p=resolvePluginParams<OpticsParams>(opticsRayStudioPlugin.paramSchema,{sceneMode:'tir-interface',incidentAngleDeg:angle,n1,n2,animateSweep:false});
+          const state=createInitialState(p);
+          const vp={width,height,dpr:1,...resolveOpticsSliceCamera(p,width,height,lane),opticalLabelRight:lane};
+          const hit=createWorldMapper(vp).toScreen(0,0);
+          const calls:{text:string,x:number,y:number,w:number,h:number}[]=[];
+          const noop=()=>{};
+          const gradient=()=>({addColorStop:noop});
+          const ctx={
+            font:'14px sans-serif', save:noop,restore:noop,beginPath:noop,closePath:noop,moveTo:noop,lineTo:noop,arc:noop,
+            fill:noop,stroke:noop,fillRect:noop,setLineDash:noop,strokeText:noop,
+            createLinearGradient:gradient,createRadialGradient:gradient,
+            measureText(text:string){const px=Number(/([\d.]+)px/.exec(this.font)?.[1]??14);return {width:[...text].reduce((w,c)=>w+(c.charCodeAt(0)>255?px:px*.57),0),actualBoundingBoxAscent:px*.5,actualBoundingBoxDescent:px*.5};},
+            fillText(text:string,x:number,y:number){const m=this.measureText(text);calls.push({text,x,y,w:m.width,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent});}
+          };
+          opticsRayStudioPlugin.renderCanvas!(ctx as unknown as CanvasRenderingContext2D,state,p,vp,new Set(['medium','normalLine','rays']));
+          expect(calls.filter(c=>c.text.startsWith('介质 '))).toHaveLength(2);
+          expect(calls).toHaveLength(3+(state.refractedAngleDeg===null?0:1)+state.rays.filter(r=>r.intensity>1e-12&&r.label).length);
+          for(const c of calls){
+            expect(c.x-c.w/2).toBeGreaterThanOrEqual(0);
+            expect(c.x+c.w/2).toBeLessThanOrEqual(lane);
+            if(/^(介质 1|θ₁|入射光|反射光|全反射光)/.test(c.text))expect(c.y+c.h/2).toBeLessThan(hit.y);
+            else if(/^(介质 2|θ₂|折射光)/.test(c.text))expect(c.y-c.h/2).toBeGreaterThan(hit.y);
+            else throw Error('unrecognized optical label '+c.text);
+          }
+        }
+      }
     }
   });
 });

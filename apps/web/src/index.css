@@ -590,6 +590,14 @@ input[type="range"].pf-slider::-moz-range-thumb {
   [data-testid="app-shell"] [data-testid="stage-tool-dock"] { max-width: calc(100% - 24px); }
 }
 
+/* The free E10 presentation bar floats 24px above the bottom, and its
+   36px buttons plus padding/border occupy 54px. Reserve a 12px gap for
+   the compact axis widget instead of shrinking the fitted 3D viewport.
+   Story and portrait-docked presentations keep the ordinary widget lane. */
+[data-e10-floating-controls="true"] [data-testid="three-axis-widget"] {
+  bottom: 90px;
+}
+
 /* E10 hero composition: reserve less header/legend height without hiding
    physical caveats or changing the camera, conductor or field-line model.
    Keep story-authored cameras, short screens and portrait layouts untouched. */
@@ -690,4 +698,112 @@ input[type="range"].pf-slider::-moz-range-thumb {
 [data-theme="chalkboard"] [data-e10-solenoid-presentation="true"] :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
   background: linear-gradient(155deg, rgba(32,42,53,.82), rgba(10,16,25,.78));
   border-color: rgba(160,188,209,.20);
+}
+
+/* B2's two-row instrument dock is wider than the ordinary tool dock.
+   Keep the scope in a distinct lane, without shrinking tool hit targets. */
+@media (min-width: 600px) and (max-width: 959px) {
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: 12px; right: auto; bottom: 114px; --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 24px));
+  }
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]):has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 312px));
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    left: auto; right: 12px; --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+    width: min(410px, calc(100% - 394px));
+  }
+  [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]):has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    right: 296px;
+    width: min(410px, calc(100% - 678px));
+  }
+}
+
+/* E04's measured stage lane on tablets: the scope belongs above the tools,
+   not across the floating inspector. Preserve the original desktop layout. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  [data-testid="app-shell"][data-model-id="em-induction-double-rod"] :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: 12px; right: auto; bottom: 76px;
+    --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-induction-double-rod"] [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 24px));
+  }
+  [data-testid="app-shell"][data-model-id="em-induction-double-rod"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 312px));
+  }
+}
+
+/* E10 workbench: the physical-axis indicator must remain visible beside
+   the inspector. Scope and tool controls have distinct, reachable lanes. */
+@media (min-width: 600px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="three-axis-widget"] {
+  right: 296px;
+  }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: 12px; right: auto; bottom: 90px;
+    --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 24px));
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 312px));
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) :is([data-testid="floating-scope-dock"],[data-testid="btn-expand-oscilloscope"]) {
+    left: auto; right: 380px;
+    --tw-translate-x: 0px; --tw-translate-y: 0px; transform: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    width: min(410px, calc(100% - 592px));
+  }
+}
+/* Short classroom controls wrap into two rows; 90px is insufficient. */
+@media (max-width: 999px) and (orientation: landscape) {
+  [data-e10-floating-controls="true"] [data-testid="three-axis-widget"] {
+    bottom: 108px;
+  }
+}
+
+/* Use the same compact two-column legend as the large classroom view when
+   a short workbench has a sufficiently wide visible lane. No caveat is hidden. */
+@media (min-width: 960px) and (max-height: 760px) and (orientation: landscape) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start; width: min(720px, calc(100% - 24px)); max-width: none;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="e10-legend-stack"] {
+    width: min(720px, calc(100% - 312px));
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] {
+    max-width: none; line-height: 1.35;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] > div {
+    gap: 4px; margin-bottom: 2px;
+  }
+}
+@media (min-width: 900px) and (max-width: 999px) and (orientation: landscape) {
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start; width: calc(100% - 24px); max-width: none; gap: 6px;
+  }
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-focus-legend"] {
+    max-width: none; padding: 4px 8px; line-height: 1.35;
+  }
+}
+
+/* The tablet's collapsed scope fits between the tool dock and axis widget. */
+@media (min-width: 756px) and (max-width: 959px) {
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="btn-expand-oscilloscope"] {
+    left: auto; right: 380px; bottom: 12px;
+  }
 }

@@ -15,9 +15,9 @@ export function drawLampGlass(ctx:CanvasRenderingContext2D,q:Point,rr:number,pow
   ctx.save();
   if(!paper&&light>0){
     const halo=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,rr*2.65);
-    halo.addColorStop(0,'rgba(255,185,70,'+(.55*light)+')');
-    halo.addColorStop(.28,'rgba(255,201,114,'+(.38*light)+')');
-    halo.addColorStop(.58,'rgba(255,160,52,'+(.14*light)+')');
+    halo.addColorStop(0,'rgba(255,185,70,'+(.64*light)+')');
+    halo.addColorStop(.28,'rgba(255,201,114,'+(.46*light)+')');
+    halo.addColorStop(.58,'rgba(255,160,52,'+(.18*light)+')');
     halo.addColorStop(1,'rgba(255,185,70,0)');
     ctx.fillStyle=halo;ctx.beginPath();ctx.arc(q.x,q.y,rr*2.65,0,Math.PI*2);ctx.fill();
   }

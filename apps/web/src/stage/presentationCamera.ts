@@ -2,6 +2,7 @@ import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
 import { fitAtomicCamera, type AtomicCameraWorldBounds } from './atomicCamera.js';
 import { QUANTUM_BOUNDS } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
 import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
+import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
 
 /** Bounds of the teaching diagram, not a restriction on a teacher's manual view.
  * E01's field curves can continue outside the diagram; reserve the entire potential inset
@@ -11,6 +12,8 @@ export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCam
   switch (id) {
     case 'modern-photoelectric-compton': return QUANTUM_BOUNDS;
     case 'thermo-cycles-kinetic-md': return THERMAL_BOUNDS;
+    case 'modern-rutherford-bohr': return p.mode==='rutherford'?RUTHERFORD_BOUNDS:null;
+    case 'exp-mechanics-error-lab': return {minX:-2.3,maxX:2.3,minY:-1.75,maxY:1.65};
     case 'em-electrostatic-field':
       return p.mode === 'dipole-point-charges'
         ? { minX: -3.1, maxX: 3.1, minY: -2.15, maxY: 2.15 }
@@ -18,7 +21,7 @@ export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCam
     case 'stse-em-launch-regen-brake':
       return p.mode === 'regen-brake'
         ? { minX: -2.35, maxX: 2.35, minY: -1.4, maxY: 1.65 }
-        : { minX: -2.25, maxX: p.driveMode === 'constant-current' ? 3.25 : 2.25, minY: -0.9, maxY: 1.1 };
+        : { minX: -2.25, maxX: p.driveMode === 'constant-current' ? 3.25 : 2.25, minY: -1.45, maxY: 1.1 };
     default: return null;
   }
 }
@@ -31,6 +34,14 @@ export function workbenchDiagramBounds(id: string, p: ParamRecord): AtomicCamera
     case 'em-electrostatic-field':
       return p.mode==='dipole-point-charges' ? presentationDiagramBounds(id,p) : null;
     case 'stse-em-launch-regen-brake': return presentationDiagramBounds(id,p);
+    case 'mech-dynamic-equilibrium': {
+      // M02: the 1.48 m construction, 1.12 m normalized force vectors,
+      // triangle origin x=2.25, and angle-plot right edge x=3.65.
+      // Use a fixed mode envelope so the view does not chase the quasi-static sweep.
+      const sphere=p.mode==='hemisphere-suspension';
+      const rod=p.mode==='hinged-rod'||p.mode==='fixed-rod';
+      return {minX:sphere?-2.65:rod?-2.3:-1.65,maxX:3.65,minY:rod?-1.95:-1.75,maxY:sphere?2.85:1.55};
+    }
     case 'thermo-piston-gas-laws': return {minX:-2.38,maxX:2.38,minY:-1.45,maxY:1.57};
     case 'exp-electrical-error-lab': return {minX:-2.25,maxX:2.25,minY:-2,maxY:1.76};
     case 'exp-mechanics-error-lab': return {minX:-2.3,maxX:2.3,minY:-1.75,maxY:1.65};

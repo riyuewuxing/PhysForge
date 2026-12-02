@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
 import { worldToScreen, screenToWorld } from './ViewportController.js';
 import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds } from './presentationCamera.js';
+import { equilibriumGeometry } from '../../../../simulations/mech-dynamic-equilibrium/plugin.js';
+import { angleRange, createInitialState, type EquilibriumParams } from '../../../../simulations/mech-dynamic-equilibrium/engine.js';
+import { equilibriumPresets } from '../../../../simulations/mech-dynamic-equilibrium/presets.js';
 
 const cases: [string, ParamRecord][] = [
   ['modern-photoelectric-compton', {mode:'photoelectric'}],
@@ -15,6 +18,8 @@ const cases: [string, ParamRecord][] = [
   ['stse-em-launch-regen-brake', {mode:'railgun',driveMode:'capacitor-pulse'}],
   ['stse-em-launch-regen-brake', {mode:'railgun',driveMode:'constant-current'}],
   ['stse-em-launch-regen-brake', {mode:'regen-brake'}],
+  ['modern-rutherford-bohr', {mode:'rutherford'}],
+  ['exp-mechanics-error-lab', {scenario:'synthetic-tape'}],
 ];
 describe('scoped classroom diagram framing', () => {
   it.each(cases)('fits %s / %j into landscape, tablet and narrow stage without stretching geometry', (id, params) => {
@@ -75,6 +80,7 @@ describe('finite workbench diagram lanes',()=>{
     ['stse-em-launch-regen-brake',{mode:'railgun',driveMode:'capacitor-pulse'}],
     ['em-electrostatic-field',{mode:'dipole-point-charges'}],
     ['exp-mechanics-error-lab',{}],
+    ...equilibriumPresets.map(p=>['mech-dynamic-equilibrium',p.params] as [string,ParamRecord]),
   ];
   it.each(targets)('fits authored %s bounds and fixed-pixel handle envelopes', (id,params)=>{
     const bounds=workbenchDiagramBounds(id,params)!;
@@ -96,6 +102,32 @@ describe('finite workbench diagram lanes',()=>{
       expect(inverse.x).toBeCloseTo(handle.x,8);
       expect(inverse.y).toBeCloseTo(handle.y,8);
       expect(natural.scale).toBe(1.02);
+    }
+  });
+  it('contains M02 geometry throughout the angle sweep with a fixed camera envelope',()=>{
+    for(const preset of equilibriumPresets){
+      for(const dimensions of [{baseAngleDeg:15,radiusM:.5,anchorHeightM:.2,rodLengthM:.6},{baseAngleDeg:75,radiusM:1.5,anchorHeightM:1.2,rodLengthM:1.5}]){
+        const p:EquilibriumParams={mode:'dead-knot-rotate',sweepAngleDeg:37,autoSweep:false,...preset.params,...dimensions,mass:10};
+        const bounds=workbenchDiagramBounds('mech-dynamic-equilibrium',p)!;
+        const [lo,hi]=angleRange(p.mode,p);
+        for(let a=lo;a<=hi;a+=1){
+          const g=equilibriumGeometry(createInitialState({...p,sweepAngleDeg:a}));
+          const check=(x:number,y:number)=>{
+            expect(x).toBeGreaterThanOrEqual(bounds.minX-1e-9);expect(x).toBeLessThanOrEqual(bounds.maxX+1e-9);
+            expect(y).toBeGreaterThanOrEqual(bounds.minY-1e-9);expect(y).toBeLessThanOrEqual(bounds.maxY+1e-9);
+          };
+          for(const v of [...g.arrows,...g.triangle]){check(v.from.x,v.from.y);check(v.to.x,v.to.y);}
+          for(const d of g.structure){
+            if(d.kind==='line'){check(d.x1,d.y1);check(d.x2,d.y2);}
+            else if(d.kind==='circle'){check(d.cx-d.r,d.cy-d.r);check(d.cx+d.r,d.cy+d.r);}
+            else if(d.kind==='polyline')for(const q of d.points)check(q.x,q.y);
+            else if(d.kind==='text')check(d.x,d.y);
+          }
+        }
+        const vp:Viewport={width:720,height:976,dpr:1,scale:.8,offsetX:0,offsetY:0};
+        const fit=fitWorkbenchDiagram(vp,bounds,436,924,[{x:2.81,y:0,leftPx:0,rightPx:112,topPx:-18,bottomPx:18}]);
+        expect(fit).not.toBeNull();expect(worldToScreen(2.81,0,fit!.camera).x+112).toBeLessThanOrEqual(404+1e-6);
+      }
     }
   });
   it('reserves the screen-space orbital legend and declines impossible or unrelated fits',()=>{

@@ -1,8 +1,8 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import {inductionScreenBounds,inductionBoundsFit,fitInductionViewport,type InductionSafeRect} from './viewport.js';
+import {inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,inductionAnnotationWidth,type InductionSafeRect} from './viewport.js';
 import {drawInductionLabels,inductionSegmentBox,type InductionLabel} from './labelLayout.js';
 import { inductionStoryDecks } from './storyDecks.js';
-import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionVisualPalette,inductionFieldLabel } from './visualStyle.js';
+import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionVisualPalette,inductionFieldLabel,inductionLabelSizes } from './visualStyle.js';
 import { rodDisplayX, inductionDiagramGeometry, inductionDiagramCurrent, inductionFieldPoints, inductionLoadDimensions } from './diagramGeometry.js';
 export { rodDisplayX } from './diagramGeometry.js';
 import {
@@ -604,7 +604,12 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const railTopY = m.toY(g.l1/2);
     const railBotY = m.toY(-g.l1/2);
     const projector=viewport.theme==='projector',palette=inductionVisualPalette(projector);
-    const rodWidth=Math.max(10,Math.min(14,m.len(.06)));
+    const rodWidth=Math.max(projector?10:12,Math.min(14,m.len(.06)));
+    const supplied=(viewport as typeof viewport&{inductionLabelSafe?:InductionSafeRect}).inductionLabelSafe;
+    const safe=supplied&&supplied.right>supplied.left&&supplied.bottom>supplied.top?supplied:
+      {left:8,right:viewport.width-8,top:8,bottom:viewport.height-8};
+    const annotationWidth=inductionAnnotationWidth(viewport.width,supplied);
+    const labelSizes=inductionLabelSizes(viewport.width,viewport.height);
     const labels: InductionLabel[] = [];
     const obstacles: InductionSafeRect[]=[];
     const avoid=(x1:number,y1:number,x2:number,y2:number,pad:number)=>obstacles.push(inductionSegmentBox(x1,y1,x2,y2,pad));
@@ -665,13 +670,14 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       avoid(x1-rodWidth/2,railTopY-12,x1+rodWidth/2,railBotY+12,3);
       drawInductionRod(ctx, x1, railTopY, railBotY, state.v1, palette.rod, palette.rodCore, rodWidth,projector);
       if (Math.abs(state.v1) > 0.05 || params.rodMode === 'single') {
-        const velocityLength = inductionArrowLength(state.v1,60,135);
+        const velocityLength = inductionArrowLength(state.v1,60,135,annotationWidth);
         if (Math.abs(velocityLength) >= 6) {
           arrow(x1, railMidY + 18, x1 + velocityLength, railMidY + 18, palette.velocity, 5, 17);
           const velocityText = `${params.rodMode === 'double' ? 'v₁' : 'v'} = ${Math.abs(state.v1).toFixed(2)} m/s`;
-          ctx.save(); ctx.font='600 14px system-ui, sans-serif';
+          const velocityFont='600 '+labelSizes.velocity+'px system-ui, sans-serif';
+          ctx.save(); ctx.font=velocityFont;
           const labelWidth=ctx.measureText(velocityText).width; ctx.restore();
-          labels.push({id:'velocity-label',x:x1+velocityLength+Math.sign(velocityLength)*(labelWidth/2+12),y:railMidY+18,text:velocityText,color:palette.velocity,font:'600 14px system-ui, sans-serif'});
+          labels.push({id:'velocity-label',x:annotationWidth<600?x1+velocityLength/2:x1+velocityLength+Math.sign(velocityLength)*(labelWidth/2+12),y:railMidY+(annotationWidth<600?44:18),text:velocityText,color:palette.velocity,font:velocityFont});
         }
       }
     }
@@ -687,7 +693,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
         const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;
         arrow(cx-dx*scale/2,cy-dy*scale/2,cx+dx*scale/2,cy+dy*scale/2,palette.current,3.6,12);
       }
-      labels.push({id:'current-label',x:(m.toX(g.x1)+m.toX(g.x2))/2,y:m.toY(-Math.max(g.l1,g.l2)/2)+24,text:`I = ${Math.abs(state.current).toFixed(2)} A`,color:palette.currentLabel,font:'600 15px system-ui, sans-serif'});
+      labels.push({id:'current-label',x:(m.toX(g.x1)+m.toX(g.x2))/2,y:m.toY(-Math.max(g.l1,g.l2)/2)+24,text:`I = ${Math.abs(state.current).toFixed(2)} A`,color:palette.currentLabel,font:'600 '+labelSizes.current+'px system-ui, sans-serif'});
     }
 
     if (activeLayers.has('forceVectors')) {
@@ -696,19 +702,19 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       const ampereForce = bl * state.current;
       const netForce = params.rodMode === 'single' && params.circuitLoad === 'battery' ? ampereForce : -ampereForce;
       if (Math.abs(netForce) > 0.05) {
-        const length = inductionArrowLength(netForce,35,145);
-        const forceY = railMidY - 18;
+        const length = inductionArrowLength(netForce,35,145,annotationWidth);
+        const forceY = railMidY - (params.rodMode==='double'?10:18);
         arrow(x1 - 6 * Math.sign(length), forceY, x1 + length, forceY, palette.force, 5, 17);
         const forceLabel = `F安 = ${Math.abs(ampereForce).toFixed(2)} N`;
-        const forceLabelFont = viewport.width>=1100?'600 17px system-ui, sans-serif':'600 15px system-ui, sans-serif';
+        const forceLabelFont = '600 '+labelSizes.force+'px system-ui, sans-serif';
         ctx.save();
         ctx.font = forceLabelFont;
         const forceLabelWidth = ctx.measureText(forceLabel).width + 12;
         ctx.restore();
         labels.push({
           id: 'ampere-force',
-          x: x1 + Math.sign(length) * (forceLabelWidth * 0.5 + 14),
-          y: forceY - 24,
+          x: annotationWidth<600?x1+length/2:x1 + Math.sign(length) * (forceLabelWidth * 0.5 + 14),
+          y: forceY + (params.rodMode==='double'?18:-24),
           text: forceLabel,
           color: palette.force,
           font: forceLabelFont
@@ -718,24 +724,21 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
         const x2 = toX(state.x2);
         const force2 = params.magneticB * getEffectiveL2(params) * state.current;
         if (Math.abs(force2) > 0.05) {
-          const length = inductionArrowLength(force2,35,145);
-          const forceY = railMidY - 18;
+          const length = inductionArrowLength(force2,35,145,annotationWidth);
+          const forceY = railMidY - 38;
           arrow(x2 - 6 * Math.sign(length), forceY, x2 + length, forceY, palette.rod2, 5, 17);
-          labels.push({ id: 'ampere-force-2', x: x2 + length * 0.5, y: forceY - 24, text: `F安₂ = ${Math.abs(force2).toFixed(2)} N`, color: palette.rod2Label });
+          labels.push({ id: 'ampere-force-2', x: x2 + length * 0.5, y: forceY - 20, text: `F安₂ = ${Math.abs(force2).toFixed(2)} N`, color: palette.rod2Label });
         }
       }
       if (Math.abs(params.externalForce) > 0.05) {
-        const length = inductionArrowLength(params.externalForce,24,120);
+        const length = inductionArrowLength(params.externalForce,24,120,annotationWidth);
         arrow(x1, railMidY + 37, x1 + length, railMidY + 37, palette.external, 3.5, 12);
         labels.push({ id: 'external-force', x: x1 + length * 0.55, y: railMidY + 57, text: 'F外', color: palette.external });
       }
     }
 
-    const supplied=(viewport as typeof viewport&{inductionLabelSafe?:InductionSafeRect}).inductionLabelSafe;
-    const safe=supplied&&supplied.right>supplied.left&&supplied.bottom>supplied.top?supplied:
-      {left:8,right:viewport.width-8,top:8,bottom:viewport.height-8};
     drawInductionLabels(ctx,labels,obstacles,safe);
   }
-}), { inductionScreenBounds,inductionBoundsFit,fitInductionViewport,storyDecks: inductionStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 4.8, sceneDepthRadius: 6, default3DAzimuthRad: 0.65, default3DPolarRad: 0.9 } });
+}), { inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,storyDecks: inductionStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 4.8, sceneDepthRadius: 6, default3DAzimuthRad: 0.65, default3DPolarRad: 0.9 } });
 
 export default emInductionDoubleRodPlugin;

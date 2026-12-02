@@ -21,7 +21,8 @@ import {
 type Point = { x: number; y: number };
 type Segment = { a: Point; b: Point };
 type LabelBox = Point & { w: number; h: number };
-type OpticalLabel = Point & { text: string; color: string; font: string };
+type OpticalLabel = Point & { text: string; color: string; font: string; minY?: number; maxY?: number };
+type OpticalViewport = Viewport & { opticalLabelRight?: number };
 
 function intersectsLabel(s: Segment, box: LabelBox): boolean {
   let lo=0,hi=1;
@@ -40,16 +41,31 @@ function intersectsLabel(s: Segment, box: LabelBox): boolean {
 }
 
 /** Keep labels off real ray segments and the normal, at the current angle. */
-function drawInterfaceLabels(ctx:CanvasRenderingContext2D,labels:OpticalLabel[],obstacles:Segment[],viewport:Viewport):void {
+function drawInterfaceLabels(ctx:CanvasRenderingContext2D,labels:OpticalLabel[],obstacles:Segment[],viewport:OpticalViewport):void {
   const placed:LabelBox[]=[];
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowBlur=0;
   for(const label of labels) {
     ctx.font=label.font;
-    const w=ctx.measureText(label.text).width+12,h=23;
-    const box=(x:number,y:number):LabelBox=>({x:Math.max(w/2+8,Math.min(viewport.width-w/2-8,x)),y:Math.max(h/2+8,Math.min(viewport.height-h/2-8,y)),w,h});
+    const metrics=ctx.measureText(label.text),w=metrics.width+12,h=label.minY!==undefined||label.maxY!==undefined?Math.max(23,metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent+8):23;
+    const right=Math.min(viewport.width,viewport.opticalLabelRight??viewport.width);
+    const minX=w/2+8,maxX=right-w/2-8,minY=Math.max(8,label.minY??8)+h/2,maxY=Math.min(viewport.height-8,label.maxY??viewport.height-8)-h/2;
+    // A panned-away half-space is not a valid location for its medium label.
+    if(maxX<minX||maxY<minY)continue;
+    const box=(x:number,y:number):LabelBox=>({x:Math.max(minX,Math.min(maxX,x)),y:Math.max(minY,Math.min(maxY,y)),w,h});
     const candidates=[box(label.x,label.y)];
     for(let d=24;d<=120;d+=24) for(const [dx,dy] of [[0,-d],[0,d],[-d,0],[d,0],[-d,-d],[d,-d],[-d,d],[d,d]] as const) candidates.push(box(label.x+dx,label.y+dy));
-    const found=candidates.find(b=>!obstacles.some(s=>intersectsLabel(s,b))&&!placed.some(q=>Math.abs(q.x-b.x)<(q.w+b.w)/2+4&&Math.abs(q.y-b.y)<(q.h+b.h)/2+4));
+    const clear=(b:LabelBox)=>!obstacles.some(s=>intersectsLabel(s,b))&&!placed.some(q=>Math.abs(q.x-b.x)<(q.w+b.w)/2+4&&Math.abs(q.y-b.y)<(q.h+b.h)/2+4);
+    let found=candidates.find(clear);
+    // A bounded fallback searches the rest of the correct half-space, never
+    // the other medium or the floating parameter inspector.
+    if(!found&&(label.minY!==undefined||label.maxY!==undefined)){
+      let best=Infinity;
+      const xs=Math.max(1,Math.ceil((maxX-minX)/24)),ys=Math.max(1,Math.ceil((maxY-minY)/24));
+      for(let i=0;i<=xs;i++)for(let j=0;j<=ys;j++){
+        const b=box(minX+(maxX-minX)*i/xs,minY+(maxY-minY)*j/ys),d=(b.x-label.x)**2+(b.y-label.y)**2;
+        if(d<best&&clear(b)){found=b;best=d;}
+      }
+    }
     const b=found??candidates[0]!;
     if(!found){
       // Text halo, not a conditional world-space rectangle.
@@ -76,21 +92,22 @@ function drawInterfaceRay(ctx:CanvasRenderingContext2D,from:Point,to:Point,color
 }
 
 /** Two half-spaces in a finite viewing window; no extra refracting walls. */
-function renderTirInterface(ctx:CanvasRenderingContext2D,state:OpticsState,params:OpticsParams,viewport:Viewport,layers:ReadonlySet<string>):void {
+function renderTirInterface(ctx:CanvasRenderingContext2D,state:OpticsState,params:OpticsParams,viewport:OpticalViewport,layers:ReadonlySet<string>):void {
   const m=createWorldMapper(viewport),p=m.toScreen(0,0),paper=viewport.theme==='projector';
   const warm=paper?'#92400e':'#fcd58b',reflected=paper?'#9a3412':'#e8ba76',cool=paper?'#075985':'#67e8f9';
   const textColor=paper?'#334155':'#c1dce9',normal=paper?'#64748b':'rgba(170,186,204,.72)';
-  const scale=Math.max(.76,Math.min(1.2,viewport.height/850));
-  const font='500 '+Math.round(17*scale)+'px system-ui, sans-serif';
+  const scale=Math.max(.76,Math.min(1.2,viewport.height/650,viewport.width/650));
+  const fontScale=Math.max(.82,Math.min(scale,(viewport.opticalLabelRight??viewport.width)/650));
+  const font='500 '+Math.round(17*fontScale)+'px system-ui, sans-serif';
   const labels:OpticalLabel[]=[],obstacles:Segment[]=[];
-  const add=(text:string,color:string,x:number,y:number)=>labels.push({text,color,x,y,font});
+  const add=(text:string,color:string,x:number,y:number,side:'upper'|'lower')=>labels.push({text,color,x,y,font,...(side==='upper'?{maxY:p.y-5}:{minY:p.y+5})});
   const left=m.toX(-TIR_WINDOW.halfWidth),right=m.toX(TIR_WINDOW.halfWidth),top=m.toY(TIR_WINDOW.halfHeight),bottom=m.toY(-TIR_WINDOW.halfHeight);
   ctx.save();
   if(layers.has('medium')) {
     drawTirMediumWindow(ctx,left,right,top,bottom,p,paper);
     obstacles.push({a:{x:left,y:p.y},b:{x:right,y:p.y}});
-    add('介质 1 (n₁ = '+params.n1.toFixed(2)+')',textColor,right-120*scale,p.y-25*scale);
-    add('介质 2 (n₂ = '+params.n2.toFixed(2)+')',textColor,right-120*scale,p.y+25*scale);
+    add('介质 1 (n₁ = '+params.n1.toFixed(2)+')',textColor,right-120*fontScale,p.y-25*fontScale,'upper');
+    add('介质 2 (n₂ = '+params.n2.toFixed(2)+')',textColor,right-120*fontScale,p.y+25*fontScale,'lower');
   }
   if(layers.has('normalLine')) {
     const a={x:p.x,y:m.toY(2.14)},b={x:p.x,y:m.toY(-2.14)};
@@ -98,12 +115,12 @@ function renderTirInterface(ctx:CanvasRenderingContext2D,state:OpticsState,param
     const radius=m.len(.49),theta1=degToRad(state.activeAngleDeg),a1=-Math.PI/2-theta1/2;
     ctx.strokeStyle=warm;ctx.lineWidth=1.6;
     if(theta1>1e-5){ctx.beginPath();ctx.arc(p.x,p.y,radius,-Math.PI/2-theta1,-Math.PI/2);ctx.stroke();}
-    add('θ₁ = '+state.activeAngleDeg.toFixed(1)+'°',warm,p.x+(radius+32)*Math.cos(a1),p.y+(radius+32)*Math.sin(a1));
+    add('θ₁ = '+state.activeAngleDeg.toFixed(1)+'°',warm,p.x+(radius+32)*Math.cos(a1),p.y+(radius+32)*Math.sin(a1),'upper');
     if(state.refractedAngleDeg!==null) {
       const theta2=degToRad(state.refractedAngleDeg),a2=Math.PI/2-theta2/2;
       ctx.strokeStyle=cool;
       if(theta2>1e-5){ctx.beginPath();ctx.arc(p.x,p.y,radius,Math.PI/2-theta2,Math.PI/2);ctx.stroke();}
-      add('θ₂ = '+state.refractedAngleDeg.toFixed(1)+'°',cool,p.x+(radius+33)*Math.cos(a2),p.y+(radius+33)*Math.sin(a2));
+      add('θ₂ = '+state.refractedAngleDeg.toFixed(1)+'°',cool,p.x+(radius+33)*Math.cos(a2),p.y+(radius+33)*Math.sin(a2),'lower');
     }
   }
   if(layers.has('rays')) {
@@ -115,7 +132,7 @@ function renderTirInterface(ctx:CanvasRenderingContext2D,state:OpticsState,param
       drawTirHeroRay(ctx,a,b,color,ray.intensity,incident,transmit,paper,scale);
       if(ray.label) {
         const end=incident?a:b,dx=end.x-p.x,dy=end.y-p.y,len=Math.hypot(dx,dy)||1,sign=incident?-1:transmit?-1:1;
-        add(ray.label,color,p.x+dx*.72+sign*(-dy/len)*44*scale,p.y+dy*.72+sign*(dx/len)*44*scale);
+        add(ray.label,color,p.x+dx*.72+sign*(-dy/len)*44*scale,p.y+dy*.72+sign*(dx/len)*44*scale,transmit?'lower':'upper');
       }
     }
     drawTirHitRing(ctx,p,warm,paper,scale);

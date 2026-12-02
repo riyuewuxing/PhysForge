@@ -194,12 +194,13 @@ const ClassroomApp: React.FC = () => {
   };
   const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
   // Keep the formula card outside graph-rich 2D stages; an overlay hides actual plotted data.
-  const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics'].includes(plugin.meta.id);
-  const densePresentationLayout = portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium'].includes(plugin.meta.id);
+  const densePresentationLayout = portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   const reservePresentationTitle = portraitMechanicsLayout || ['em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
-  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
+  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
   const portraitDockedControls=portraitViewport&&dockPresentationFormula;
+  const dockPresentationControls=store.appMode === 'story' || portraitDockedControls || densePresentationLayout;
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
   const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
     ? store.telemetry.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
@@ -403,6 +404,7 @@ const ClassroomApp: React.FC = () => {
       data-model-id={plugin.meta.id}
       data-app-mode={store.appMode}
       data-e10-solenoid-presentation={store.appMode === 'stage' && store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' ? 'true' : undefined}
+      data-e10-floating-controls={store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id === 'em-3d-magnetic-fields' && !dockPresentationControls ? 'true' : undefined}
       data-lesson-segment={store.lessonPresentation ? store.lessonPresentation.index : undefined}
       data-lesson-transitioning={store.isLessonTransitioning ? 'true' : undefined}
       className={`h-screen w-screen flex flex-col overflow-hidden select-none ${
@@ -922,7 +924,7 @@ const ClassroomApp: React.FC = () => {
                   onNext={() => navigatePresentation('next')} onGoTo={(index) => { if (!useClassroomStore.getState().isLessonTransitioning) storyNavigationRef.current?.goTo(index); }}
                   onUnblackout={store.toggleBlackout} />
               </Suspense>
-              <div data-testid="fullscreen-controls" inert={store.isBlackout} className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${store.appMode === 'story' || portraitDockedControls || densePresentationLayout ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} ${portraitDockedControls?'[&>button]:whitespace-nowrap [&>button]:shrink-0 max-sm:[&>button]:px-2 max-sm:gap-1 max-sm:p-1.5':''}` }>
+              <div data-testid="fullscreen-controls" inert={store.isBlackout} className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${dockPresentationControls ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} ${portraitDockedControls?'[&>button]:whitespace-nowrap [&>button]:shrink-0 max-sm:[&>button]:px-2 max-sm:gap-1 max-sm:p-1.5':''}` }>
                 <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
                   {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 </button>

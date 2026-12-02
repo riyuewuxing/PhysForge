@@ -372,7 +372,7 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
       {id:'ac-wave',label:p.mode==='ac-square-wave'?'前半正、后半负':'连续正弦加速度',latex:p.mode==='ac-square-wave'?'\\begin{gathered}\\tau=t\\bmod T\\\\a(t)=\\begin{cases}a_0,&0\\le\\tau<T/2\\\\-a_0,&T/2\\le\\tau<T\\end{cases}\\end{gathered}':'a(t)=a_0\\sin(2\\pi t/T)',
         substitutedLatex:'a='+o.fieldAcceleration!.toFixed(3)+'\\,\\mathrm{m/s^2}'},
       {id:'ac-quarter',label:'四分之一周期释放',latex:'x(t_0+T)=0,\\quad v(t_0+T)=0',
-        substitutedLatex:o.xQuarter===undefined?'\\text{Not released}':'x='+o.xQuarter.toFixed(4)+'\\,\\mathrm m'}
+        substitutedLatex:o.xQuarter===undefined?'\\text{尚未释放}':'x='+o.xQuarter.toFixed(4)+'\\,\\mathrm m'}
     ];
   }
 }), {liveFormulas,fitAcScopeViewport,acScopeBoundsFit,acDiagramBounds});

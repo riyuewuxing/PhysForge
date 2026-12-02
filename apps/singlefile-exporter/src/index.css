@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "uplot/dist/uPlot.min.css";
 @import "katex/dist/katex.min.css";
+@source not "../b4-compression.mjs";
 
 :root {
   --pf-bg: #0b1628;

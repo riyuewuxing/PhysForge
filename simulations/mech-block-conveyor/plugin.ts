@@ -209,7 +209,11 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
         if(q.kind==='arrow'){
           const ang=Math.atan2(b.y-a.y,b.x-a.x);
           if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-9*Math.cos(ang-.4),b.y-9*Math.sin(ang-.4));ctx.lineTo(b.x-9*Math.cos(ang+.4),b.y-9*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
-          if(q.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*17,y:(a.y+b.y)/2-Math.cos(ang)*17,text:q.label,color,font:'bold 13px sans-serif'});
+          if(q.label){
+            const blockFriction=role==='friction'&&q.label.startsWith('f₁');
+            const normal=incline(p),gap=m.len(.21)+14;
+            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+(blockFriction?-Math.sin(normal)*gap:Math.sin(ang)*17),y:(a.y+b.y)/2-(blockFriction?Math.cos(normal)*gap:Math.cos(ang)*17),text:q.label,color,font:'bold 13px sans-serif'});
+          }
         }
       }else if(q.kind==='polyline'){
         ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();q.points.forEach((p,i)=>{const c=m.toScreen(p.x,p.y);if(i===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});if(q.closed)ctx.closePath();ctx.stroke();

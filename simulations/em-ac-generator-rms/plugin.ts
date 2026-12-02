@@ -206,8 +206,8 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       const x=phaseX(p,s.referencePhase),up=uPoint({phase:s.referencePhase,voltage:s.uInstV},s,p),pp=pPoint({phase:s.referencePhase,voltage:s.uInstV},s,p);
       ctx.setLineDash([3,4]);line([{x,y:powerBase},{x,y:voltageCenter+voltageHalf}],muted);ctx.setLineDash([]);
       for(const [q,c] of [[up,blue],[pp,rose]] as const){const pt=m.toScreen(q.x,q.y);ctx.fillStyle=c;ctx.beginPath();ctx.arc(pt.x,pt.y,4,0,2*Math.PI);ctx.fill();}
-      label('wave-title',mid,1.11,waveName[p.waveform]+(isGeneratorLoad(p)?' · 负载':' · 幅值按 NBSω 标定'),ink,'bold 14px sans-serif');
-      label('wave-voltage',mid,.94,'u / V · ±'+us.toFixed(1)+' · Urms='+s.uRmsV.toFixed(2),blue);
+      label('wave-title',mid,1.28,waveName[p.waveform]+(isGeneratorLoad(p)?' · 负载':' · 幅值按 NBSω 标定'),ink,'bold 14px sans-serif');
+      label('wave-voltage',mid,1.02,'u / V · ±'+us.toFixed(1)+' · Urms='+s.uRmsV.toFixed(2),blue);
       label('wave-power',mid,-.12,'p / W · 0–'+ps.toFixed(1)+' · Pavg='+s.pAvgW.toFixed(2),rose);
       for(const f of [0,.5,1])label('phase-'+f,phaseX(p,f),-.94,f===0?'0':f===.5?'½':'1',muted,'11px sans-serif');
       label('phase-axis',mid,p.waveform==='duty-square'?-1.33:-1.08,p.freqHz>0?'t/T · T='+ (1/p.freqHz).toFixed(2)+' s':'f=0 · 无有限周期',muted,'11px sans-serif');

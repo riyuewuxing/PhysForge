@@ -281,7 +281,9 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
           if(sign>0){ctx.beginPath();ctx.arc(pt.x,pt.y,1.2,0,Math.PI*2);ctx.fill();}
           else if(sign<0){ctx.beginPath();ctx.moveTo(pt.x-2.5,pt.y-2.5);ctx.lineTo(pt.x+2.5,pt.y+2.5);ctx.moveTo(pt.x+2.5,pt.y-2.5);ctx.lineTo(pt.x-2.5,pt.y+2.5);ctx.stroke();}
         }
-        label('zone-'+j,-1.22,(top!+bottom!)/2,p.fieldProfile==='linear-gradient'?'B(y) · '+B.toFixed(2)+' T（中点）':'B='+B.toFixed(2)+' T',color);
+        // Use the gap between glyph rows, not a field marker's center.
+        const labelY=top!+(bottom!-top!)*(p.fieldProfile==='linear-gradient'?.5:1/3);
+        label('zone-'+j,-1.22,labelY,p.fieldProfile==='linear-gradient'?'B(y) · '+B.toFixed(2)+' T（中点）':'B='+B.toFixed(2)+' T',color);
       }
     }
     if(layers.has('conductor')){

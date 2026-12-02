@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import * as THREE from 'three';
-import {e10FluxRole,E10ParticleProjection,e10ProjectedCloudOverlaps,e10FrameSamples} from './e10SceneFocus.js';
+import {e10FluxRole,E10ParticleProjection,e10ProjectedCloudOverlaps,e10FrameSamples,placeE10ScreenLabels} from './e10SceneFocus.js';
 import {getMagneticDisplayFieldLines,type Magnetic3dParams} from '@physforge/simulations/em-3d-magnetic-fields/engine';
 import {e10ConductorRadius,e10CopperMaterial,e10FluxCoreMaterial,e10FluxHaloMaterial,e10GridLineGeometry,coilCopperMaterial,applyFluxEndpointFade} from './spatialMaterials.js';
 describe('E10 visual-only geometry and materials',()=>{
@@ -126,5 +126,28 @@ describe('H72 E10 camera crop contract',()=>{
     expect(e10FrameSamples('domain',body,domain)).toBe(domain);
     expect(domain).toHaveLength(2);
     expect(e10FrameSamples('body',[],domain)).toBe(domain);
+  });
+});
+
+describe('E10 measured host-overlay label placement',()=>{
+  it('moves only obstructed labels, preserving input identity and keeping the nearest visible positions',()=>{
+    const anchors=[{id:'v',x:510,y:245,width:30,height:32},{id:'a',x:340,y:46,width:48,height:32},{id:'B',x:290,y:240,width:30,height:32}];
+    const obstacles=[{left:12,right:675,top:12,bottom:78},{left:690,right:962,top:20,bottom:515},{left:220,right:605,top:370,bottom:515},{left:610,right:680,top:445,bottom:515}];
+    const snapshot=JSON.stringify(anchors);
+    const labels=placeE10ScreenLabels(anchors,974,526,obstacles);
+    expect(JSON.stringify(anchors)).toBe(snapshot);
+    expect(labels[0]).toEqual(anchors[0]);expect(labels[2]).toEqual(anchors[2]);
+    expect(labels[1]!.id).toBe('a');
+    expect(labels[1]!.y-labels[1]!.height/2).toBeGreaterThanOrEqual(84);
+    const rect=(a:typeof labels[number])=>({left:a.x-a.width/2,right:a.x+a.width/2,top:a.y-a.height/2,bottom:a.y+a.height/2});
+    const clear=(a:ReturnType<typeof rect>,b:ReturnType<typeof rect>)=>a.right+5<=b.left||b.right+5<=a.left||a.bottom+5<=b.top||b.bottom+5<=a.top;
+    for(let i=0;i<labels.length;i++){const b=rect(labels[i]!);expect(b.left).toBeGreaterThanOrEqual(0);expect(b.top).toBeGreaterThanOrEqual(0);expect(b.right).toBeLessThanOrEqual(974);expect(b.bottom).toBeLessThanOrEqual(526);expect(obstacles.every(o=>clear(b,o))).toBe(true);for(let j=0;j<i;j++)expect(clear(b,rect(labels[j]!))).toBe(true);}
+  });
+  it('retains all three identities and clamps offscreen anchors even if all preferred positions coincide',()=>{
+    const anchors=['v','a','B'].map(id=>({id,x:250,y:-20,width:36,height:32}));
+    const labels=placeE10ScreenLabels(anchors,560,440,[{left:12,right:548,top:0,bottom:100}]);
+    expect(labels.map(v=>v.id)).toEqual(['v','a','B']);
+    expect(labels.every(v=>v.y-v.height/2>=106)).toBe(true);
+    for(let i=0;i<labels.length;i++)for(let j=0;j<i;j++){const a=labels[i]!,b=labels[j]!;expect(Math.abs(a.x-b.x)>=42||Math.abs(a.y-b.y)>=38).toBe(true);}
   });
 });

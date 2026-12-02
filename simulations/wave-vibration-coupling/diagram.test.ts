@@ -45,3 +45,20 @@ describe('W01 physical drawing and export',()=>{
     }
   });
 });
+
+describe('W01 anchored readout and time-axis regression',()=>{
+  it('places the probe above the whole physical wave and keeps each time tick tied to its actual x coordinate',()=>{
+    for(const id of ['transverse-slope-rule','standing-wave-nodes']){
+      const p=get(id),s=stepWaveCoupling(createInitialState(p),p,.32).nextState;
+      const marks=waveDiagramScene(s,p);
+      const probe=marks.find(m=>m.primitive.kind==='text'&&m.primitive.text.startsWith('探针 P('))!;
+      expect(probe.slot).toBe(8.5);
+      if(probe.primitive.kind!=='text')throw Error('missing readout');
+      expect(probe.primitive.y).toBeGreaterThan(Math.max(.45,(p.mode==='standing'?2:1)*p.amplitude)+.9);
+      expect(probe.primitive.text).toContain(s.probeDisplacement.toFixed(2));
+      const ticks=marks.filter(m=>m.primitive.kind==='text'&&/^\d+\.\d$/.test(m.primitive.text)&&m.slot===.75);
+      expect(ticks).toHaveLength(5);
+      for(let j=0;j<5;j++){const tick=ticks[j]!.primitive;if(tick.kind!=='text')throw Error('tick');expect(tick.x).toBeCloseTo(-3.7+7.4*j/4,10);expect(tick.text).toBe((Math.max(4,s.t)-4+j).toFixed(1));}
+    }
+  });
+});

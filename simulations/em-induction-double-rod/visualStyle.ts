@@ -1,4 +1,4 @@
-import { drawGlowingConductorRod, drawMetallicRail } from '@physforge/sim-sdk';
+import { drawMetallicRail } from '@physforge/sim-sdk';
 
 export function inductionVisualPalette(projector: boolean) {
   return projector ? {
@@ -13,16 +13,22 @@ export function inductionVisualPalette(projector: boolean) {
     load: '#fbbf24', loadLabel: '#fcd34d',
     current: '#f59e0b', currentLabel: '#fbbf24',
     force: '#ff8177', velocity: '#67e8f9', external: '#4ade80',
-    rod: '#38bdf8', rodCore: '#e0f2fe', rod2: '#f472b6', rod2Core: '#fbcfe8',
+    rod: '#4acbe9', rodCore: '#e8fdff', rod2: '#f472b6', rod2Core: '#fbcfe8',
     rod2Label: '#f9a8d4', note: '#94a3b8'
   };
 }
 
-/** Signed screen length. Different physical quantities use independent
- * display scales; these arrows do not claim a common force/velocity scale. */
-export function inductionArrowLength(value: number, pixelsPerUnit: number, cap: number): number {
+/** Share label typography between the renderer and the conservative camera fit. */
+export function inductionLabelSizes(width:number,height:number) {
+  const roomy=width>=900&&height>=480;
+  return {velocity:roomy?15:14,current:roomy?16:15,force:width>=1100||roomy?17:15};
+}
+
+/** Signed screen length; separate physical quantities have separate display scales. */
+export function inductionArrowLength(value: number, pixelsPerUnit: number, cap: number, viewportWidth=Infinity): number {
   if (!Number.isFinite(value) || !(pixelsPerUnit > 0) || !(cap > 0)) return 0;
-  return Math.sign(value) * Math.min(cap, Math.abs(value) * pixelsPerUnit);
+  const compactScale=Math.max(.5,Math.min(1,viewportWidth/600));
+  return Math.sign(value) * Math.min(cap, Math.abs(value) * pixelsPerUnit) * compactScale;
 }
 
 /** Decorative wake, not a sampled position history. No wake at rest. */
@@ -39,13 +45,20 @@ export function drawInductionRail(
   leftContact: number, rightContact: number, thickness: number, projector: boolean
 ): void {
   if (![x1,y,x2,leftContact,rightContact,thickness].every(Number.isFinite) || x2<=x1 || thickness<=0) return;
+  // Soft reflected light is confined to the actual connected section;
+  // the free overhang keeps its existing fade, without a rectangular halo.
+  const lo=Math.max(x1,Math.min(x2,leftContact)),hi=Math.max(lo,Math.min(x2,rightContact));
+  if(!projector&&hi-lo>1){
+    ctx.save();ctx.lineCap='round';ctx.strokeStyle='rgba(211,234,251,.22)';
+    ctx.shadowColor='rgba(206,228,255,.7)';ctx.shadowBlur=12;ctx.lineWidth=thickness*.80;
+    ctx.beginPath();ctx.moveTo(lo,y);ctx.lineTo(hi,y);ctx.stroke();ctx.restore();
+  }
   drawMetallicRail(ctx,x1,y,x2,thickness);
   ctx.save();
   if(projector){
     ctx.strokeStyle='#64748b';ctx.lineWidth=1;
     ctx.strokeRect(x1+.5,y-thickness/2+.5,x2-x1-1,thickness-1);
   } else {
-    const lo=Math.max(x1,Math.min(x2,leftContact)),hi=Math.max(lo,Math.min(x2,rightContact));
     const fade=(edge:number,inner:number)=>{
       if(Math.abs(edge-inner)<.5)return;
       const g=ctx.createLinearGradient(edge,0,inner,0);
@@ -88,8 +101,28 @@ export function drawInductionRod(
     ctx.fillStyle=soft;ctx.fillRect(0,-1,1,2);
     ctx.restore();
   }
-  // The base primitive draws the exact conductor without a duplicate wake.
-  drawGlowingConductorRod(ctx,x,yTop,yBot,0,tint,core,width);
+  // E04-specific cylindrical conductor finish. The contact coordinates and
+  // 12 CSS-pixel decorative end caps are unchanged. Paper has no neon glow.
+  const left=x-width/2,top=yTop-12,height=h+24,radius=width*.45;
+  ctx.save();
+  if(!projector){
+    // A transverse halo, clipped by its own radial falloff, not a second rod.
+    // Build in local normalized space so the ends remain softly feathered.
+    ctx.save();ctx.translate(x,(yTop+yBot)/2);ctx.scale(width*2.35,(h+24)*.54);
+    const soft=ctx.createRadialGradient(0,0,0,0,0,1);
+    soft.addColorStop(0,tint+'30');soft.addColorStop(.45,tint+'12');soft.addColorStop(1,tint+'00');
+    ctx.fillStyle=soft;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  }
+  const metal=ctx.createLinearGradient(left,0,left+width,0);
+  metal.addColorStop(0,projector?tint:tint+'bc');
+  metal.addColorStop(.20,core);metal.addColorStop(.40,tint);
+  metal.addColorStop(.76,tint);metal.addColorStop(.92,projector?tint:core+'d0');metal.addColorStop(1,tint);
+  ctx.fillStyle=metal;ctx.shadowColor=tint;ctx.shadowBlur=projector?0:15;
+  ctx.beginPath();ctx.roundRect(left,top,width,height,radius);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle=projector?'rgba(255,255,255,.48)':'rgba(231,252,255,.48)';
+  ctx.beginPath();ctx.roundRect(left+width*.17,top+3,Math.max(.8,width*.10),height-6,width*.05);ctx.fill();
+  if(projector){ctx.strokeStyle=tint;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(left+.5,top+.5,width-1,height-1,radius);ctx.stroke();}
+  ctx.restore();
 }
 
 /** Display magnitude and the sign convention shared by the actual field markers. */
