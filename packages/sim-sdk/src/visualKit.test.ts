@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { ParamRecord, Viewport } from './index.js';
 import {
   createWorldMapper,
+  classroomMarkScale,
   drawGlowVectorArrow,
   drawMetallicRail,
   getPixelsPerMeter,
@@ -140,5 +141,16 @@ describe('Canvas visual kit', () => {
     drawGlowVectorArrow(ctx, 0, 0, 20, 0, '#fff');
     expect(ctx.lineTo).toHaveBeenCalled();
     expect(ctx.fill).toHaveBeenCalledOnce();
+  });
+});
+
+describe('classroom mark density',()=>{
+  it('retains compact and narrow-height labels and grows a true UHD viewport',()=>{
+    expect(classroomMarkScale(1024,576)).toBe(1);
+    expect(classroomMarkScale(1800,719)).toBe(1);
+    expect(classroomMarkScale(1920,1080)).toBeLessThan(classroomMarkScale(3840,2160));
+    expect(classroomMarkScale(3840,2160)).toBeCloseTo(1.56);
+    expect(classroomMarkScale(7680,4320)).toBeCloseTo(1.56);
+    expect(classroomMarkScale(Infinity,2160)).toBe(1);
   });
 });

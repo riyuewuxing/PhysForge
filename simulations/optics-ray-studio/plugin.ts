@@ -4,6 +4,7 @@ import { TIR_WINDOW,drawTirMediumWindow,drawTirHeroRay,drawTirHitRing,resolveOpt
 import { degToRad } from '@physforge/physics-core';
 import {
   createWorldMapper,
+  classroomMarkScale,
   defineSimulationPlugin,
   type Viewport,
   type DiagramPrimitive,
@@ -47,7 +48,7 @@ function drawInterfaceLabels(ctx:CanvasRenderingContext2D,labels:OpticalLabel[],
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowBlur=0;
   for(const label of labels) {
     ctx.font=label.font;
-    const metrics=ctx.measureText(label.text),w=metrics.width+12,h=label.minY!==undefined||label.maxY!==undefined?Math.max(23,metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent+8):23;
+    const metrics=ctx.measureText(label.text),w=metrics.width+12,h=Math.max(23,metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent+8);
     const right=Math.min(viewport.width,viewport.opticalLabelRight??viewport.width);
     const minX=w/2+8,maxX=right-w/2-8,minY=Math.max(8,label.minY??8)+h/2,maxY=Math.min(viewport.height-8,label.maxY??viewport.height-8)-h/2;
     // A panned-away half-space is not a valid location for its medium label.
@@ -118,7 +119,8 @@ function renderTirInterface(ctx:CanvasRenderingContext2D,state:OpticsState,param
   const textColor=paper?'#334155':'#c1dce9',normal=paper?'#64748b':'rgba(170,186,204,.72)';
   const scale=Math.max(.76,Math.min(1.2,viewport.height/650,viewport.width/650));
   const fontScale=Math.max(.82,Math.min(scale,(viewport.opticalLabelRight??viewport.width)/650));
-  const font='500 '+Math.round(17*fontScale)+'px system-ui, sans-serif';
+  const markScale=classroomMarkScale(viewport.opticalLabelRight??viewport.width,viewport.height);
+  const font='500 '+Math.round(17*fontScale*markScale)+'px system-ui, sans-serif';
   const labels:OpticalLabel[]=[],obstacles:Segment[]=[];
   const add=(text:string,color:string,x:number,y:number,side:'upper'|'lower',angleSector?:AngleSector)=>labels.push({text,color,x,y,font,angleSector,...(side==='upper'?{maxY:p.y-5}:{minY:p.y+5})});
   const left=m.toX(-TIR_WINDOW.halfWidth),right=m.toX(TIR_WINDOW.halfWidth),top=m.toY(TIR_WINDOW.halfHeight),bottom=m.toY(-TIR_WINDOW.halfHeight);
@@ -168,7 +170,7 @@ function renderOpticalScene(ctx:CanvasRenderingContext2D,state:OpticsState,param
   const spectral:Record<string,string>={'#f8fafc':'#334155','#ef4444':'#b91c1c','#f97316':'#c2410c','#eab308':'#a16207','#22c55e':'#15803d','#3b82f6':'#1d4ed8','#a855f7':'#7e22ce','#60a5fa':'#1d4ed8','#4ade80':'#166534','#fbbf24':'#92400e','#f87171':'#b91c1c'};
   const color=(mark:OpticalMark)=>mark.tone==='spectral'&&mark.color?(paper?spectral[mark.color]??palette.spectral:mark.color):palette[mark.tone];
   const labels:OpticalLabel[]=[],obstacles:Segment[]=[],scale=Math.max(.72,Math.min(1.15,viewport.height/850));
-  const font='500 '+Math.round(15*scale)+'px system-ui, sans-serif';
+  const font='500 '+Math.round(15*scale*classroomMarkScale(viewport.width,viewport.height))+'px system-ui, sans-serif';
   ctx.save();
   for(const mark of scene.marks){
     if(!layers.has(mark.layer))continue;

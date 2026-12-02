@@ -209,7 +209,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const width=Math.max(120,(safe?safe.right-safe.left:viewport.width)-24);
     ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+size,width);
     ctx.fillStyle=muted;ctx.font=font;ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,mid,top+size*2.3,width);
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    resolveAndDrawLabels(ctx,labels.map(label=>({...label,height:Math.max(22,Math.ceil(size*1.25))})),viewport.width,viewport.height);ctx.restore();
   },
   formatFormulas: (state, params) => params.mode==='gravity-assist'?[
     {id:'slingshot-rendezvous',label:'局部二体近似 · 参考系速度变换',latex:'\\mathbf{v}_{\\rm local}=\\mathbf{V}_{p}+\\mathbf{v}_{\\rm rel}',substitutedLatex:'\\Delta K_{\\rm local}='+ (state.helioEnergyCurrent-state.helioEnergyInitial).toFixed(4)},

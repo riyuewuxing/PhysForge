@@ -1,4 +1,4 @@
-import { createWorldMapper, type DiagramPrimitive, type DiagramIR, type Viewport } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, type DiagramPrimitive, type DiagramIR, type Viewport } from '@physforge/sim-sdk';
 import { DIVIDER_RESISTANCE, dividerLowerResistance, sampleDividerLampIvCurve, type CircuitParams, type CircuitState } from './engine.js';
 import {drawLampGlass,drawLampCross,drawCircuitMeterFace,drawWiperContact} from './visualStyle.js';
 
@@ -81,8 +81,10 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   const terminal=state.divider?.sourceTerminalVoltage??(source-state.totalCurrent*params.internalR);
   const high=dividerPotentialColor(source,params.emf,paper),mid=dividerPotentialColor(terminal,params.emf,paper),tap=dividerPotentialColor(lamp,params.emf,paper),low=dividerPotentialColor(0,params.emf,paper);
   const ink=paper?'#334155':'#dce6ef',warm=paper?'#92400e':'#ffd89c';
-  // Main schematic labels remain readable in short classroom landscapes; compact and large caps are unchanged.
-  const f=Math.max(10,Math.min(17,len(.12)));
+  // Main schematic labels retain their legacy compact size, but readouts in
+  // true room-sized CSS viewports have a larger cap than pointer-sized labels.
+  const markScale=classroomMarkScale(viewport.width,viewport.height);
+  const f=Math.max(10,Math.min(17*markScale,len(.12)));
   const wireWidth=Math.max(2.5,Math.min(6,len(.028)));
   function trace(points:Point[],from:string,to=from,width=wireWidth) {
     const ps=points.map(s),first=ps[0]!,last=ps.at(-1)!;
@@ -117,7 +119,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   function meter(p:Point,r:number,value:number,unit:string,color:string) {
     const q=s(p),rr=len(r);ctx.save();
     drawCircuitMeterFace(ctx,q,rr,color,paper);
-    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=ink;ctx.font='600 '+Math.max(8,Math.min(18,rr*.60))+'px system-ui, sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=ink;ctx.font='600 '+Math.max(8,Math.min(18*markScale,rr*.60))+'px system-ui, sans-serif';
     ctx.fillText(value.toFixed(2),q.x,q.y-rr*.13);ctx.fillStyle=color;ctx.font='500 '+Math.max(8,rr*.42)+'px system-ui, sans-serif';ctx.fillText(unit,q.x,q.y+rr*.48);ctx.restore();
   }
   function arrow(a:Point,b:Point,current:number,color:string) {
@@ -197,7 +199,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   const op=cp(lamp,state.branchCurrent2);ctx.fillStyle=warm;ctx.beginPath();ctx.arc(op.x,op.y,Math.max(2,len(.023)),0,Math.PI*2);ctx.fill();
   // Font tracks actual card dimensions (including narrow/tablet and manual zoom),
   // not an unrelated world-length. Cap title and tick widths independently.
-  ctx.font='500 '+Math.max(7,Math.min(13,h*.105,w*.071))+'px system-ui, sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=ink;
+  ctx.font='500 '+Math.max(7,Math.min(13*markScale,h*.105,w*.071))+'px system-ui, sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=ink;
   // The unit shares the title row, not the maximum tick's vertical lane.
   // Keep each text run inside its own measured-width column at compact zooms.
   ctx.fillText('I–U 模型曲线',c1.x+w*.07,c1.y+h*.12,w*.64);

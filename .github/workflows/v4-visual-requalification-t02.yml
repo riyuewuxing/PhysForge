@@ -7,6 +7,11 @@ on:
       - 'scripts/requalification-layout.mjs'
       - 'scripts/requalification-resize.mjs'
       - 'scripts/requalification-s04.mjs'
+      - 'scripts/requalification-flagship.mjs'
+      - 'packages/sim-sdk/src/visualKit.ts'
+      - 'simulations/em-induction-double-rod/visualStyle.ts'
+      - 'simulations/circuit-dc-capacitor-mna/dividerView.ts'
+      - 'simulations/optics-ray-studio/plugin.ts'
       - 'simulations/stse-gravity-assist-rendezvous/**'
       - '.github/workflows/v4-visual-requalification-t02.yml'
 permissions:
@@ -31,7 +36,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: node --check scripts/requalification-layout.mjs && node --check scripts/requalification-resize.mjs && node --check scripts/requalification-s04.mjs
+      - run: node --check scripts/requalification-layout.mjs && node --check scripts/requalification-resize.mjs && node --check scripts/requalification-s04.mjs && node --check scripts/requalification-flagship.mjs
       - run: pnpm --filter @physforge/web typecheck
       - name: Verify M05 co-motion and edge regression without rediscovery ambiguity
         run: |
@@ -102,6 +107,25 @@ jobs:
           path: artifacts/requalification-t02/build
           if-no-files-found: warn
           retention-days: 14
+      - name: Prepare one licensed CJK font for all browser runners
+        timeout-minutes: 4
+        run: |
+          work="$(mktemp -d)"
+          out="$GITHUB_WORKSPACE/artifacts/runner-fonts"
+          mkdir -p "$out"
+          cd "$work"
+          apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 download fonts-noto-cjk
+          dpkg-deb -x fonts-noto-cjk*.deb unpacked
+          install -m 0644 unpacked/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc "$out/"
+          install -m 0644 unpacked/usr/share/doc/fonts-noto-cjk/copyright "$out/LICENSE.txt"
+          (cd "$out"; sha256sum NotoSansCJK-Regular.ttc > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
   layout:
     needs: build
     runs-on: ubuntu-latest
@@ -110,7 +134,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        shard: [0,1,2,3,4,5,resize,s04,gold]
+        shard: [0,1,2,3,4,5,resize,s04,gold,flagship]
     env:
       SHARD: ${{ matrix.shard }}
     steps:
@@ -130,8 +154,12 @@ jobs:
         with:
           name: requalification-t02-dist
           path: apps/web/dist
-      - name: Inspect system font and use runner-local CJK
-        timeout-minutes: 2
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - name: Inspect system font and apply shared runner-local CJK
+        timeout-minutes: 1
         run: |
           mkdir -p artifacts/requalification-t02/"$SHARD"
           {
@@ -139,10 +167,9 @@ jobs:
             fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
             fc-list :lang=zh-cn family | sort -u
           } | tee artifacts/requalification-t02/"$SHARD"/font-before.txt
-          if ! fc-list :lang=zh-cn family | grep -q 'Noto Sans CJK'; then
-            sudo apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 install -y --no-install-recommends fonts-noto-cjk
-          fi
-          fc-cache -f
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
           {
             echo 'After:'
             fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
@@ -157,6 +184,8 @@ jobs:
             PHYSFORGE_T02R_OUT=artifacts/requalification-t02/resize node scripts/requalification-resize.mjs
           elif [ "$SHARD" = s04 ]; then
             PHYSFORGE_S04_OUT=artifacts/requalification-t02/s04 node scripts/requalification-s04.mjs
+          elif [ "$SHARD" = flagship ]; then
+            PHYSFORGE_FLAGSHIP_OUT=artifacts/requalification-t02/flagship node scripts/requalification-flagship.mjs
           elif [ "$SHARD" = gold ]; then
             PHYSFORGE_VISUAL_PHASE=online PHYSFORGE_VISUAL_FOCUS=P0 node scripts/visual-audit.mjs
           else

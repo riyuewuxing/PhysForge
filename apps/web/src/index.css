@@ -1011,3 +1011,11 @@ input[type="range"].pf-slider::-moz-range-thumb {
   [data-testid="app-shell"] .pf-hero-scope-chart { height: clamp(220px, 13vh, 310px); }
   [data-testid="floating-scope-dock"] .pf-scope-plot-frame:not(.pf-hero-scope-chart) { height: clamp(170px, 10vh, 235px); }
 }
+
+/* The finite-solenoid legend must clear the actual large classroom title,
+   not the legacy fixed 64px header of the 1024×576 golden composition. */
+@media (min-width: 1600px) and (min-height: 850px) {
+  [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
+    top: calc(44px + 1.16 * var(--pf-stage-title) + 1.22 * var(--pf-stage-caption));
+  }
+}

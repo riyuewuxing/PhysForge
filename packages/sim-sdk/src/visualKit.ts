@@ -687,3 +687,11 @@ export function resolveAndDrawLabels(
   }
   ctx.restore();
 }
+
+/** Opt-in CSS-pixel scale for teaching marks, independent of zoom/world units
+ * and backing-store DPR. Keep legacy/short teaching windows unchanged. */
+export function classroomMarkScale(width: number, height: number): number {
+  if(!Number.isFinite(width)||!Number.isFinite(height))return 1;
+  const density=Math.min(width/1600,height/850);
+  return 1 + Math.max(0,Math.min(.56,(density-1)*.4));
+}
