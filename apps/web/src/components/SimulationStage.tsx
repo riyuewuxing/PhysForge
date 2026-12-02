@@ -1771,13 +1771,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             // E10's planar velocity handle sits on the axial field line.
             // Offset only the idle text, never the draggable point or vector.
             const magneticVelocityLabel = p.meta.id==='em-3d-magnetic-fields' && h.id==='particle-vperp';
-            const labelX = magneticVelocityLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
+            // S01 mirror spacing handle also lies on the horizontal magnetic axis.
+            const mirrorSpacingLabel = p.meta.id==='stse-tokamak-magnetic-mirror' && h.id==='mirror-coil-span';
+            const axisHandleLabel = magneticVelocityLabel || mirrorSpacingLabel;
+            const labelX = axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
               labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10;
-            const labelY = magneticVelocityLabel
+            const labelY = axisHandleLabel
               ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
               : sPos.y + (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12 : 4);
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
+            if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
             ctx.fillText(h.label, labelX, labelY);
           }
         }

@@ -1,0 +1,50 @@
+name: S01 magnetic-axis label targeted gate
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-b3-angle-label']
+    paths: ['.github/workflows/v4-l7-s01-axis-label.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v4-l7-s01-axis-label
+  cancel-in-progress: true
+jobs:
+  focused:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-s01-axis-label'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run simulations/stse-tokamak-magnetic-mirror/engine.test.ts
+      - run: pnpm --filter @physforge/web build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Actual planar canvas and morph
+        timeout-minutes: 4
+        run: |
+          pnpm --filter @physforge/web preview --host 127.0.0.1 --port 4173 > /tmp/s01-preview.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null
+          AUDIT_ORIGIN=http://127.0.0.1:4173 node scripts/s01-axis-label.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s01-axis-label
+          path: artifacts/s01-axis-label
+          if-no-files-found: warn
