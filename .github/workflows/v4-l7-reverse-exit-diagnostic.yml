@@ -1,0 +1,72 @@
+name: V4 L7 spatial-to-planar screenshot readback
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-final']
+    paths: ['.github/workflows/v4-l7-reverse-exit-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-l7-evidence-readback
+  cancel-in-progress: true
+jobs:
+  detail:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-reverse-exit-diagnostic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Download exact prior final online artifact
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/riyuewuxing/PhysForge/actions/artifacts/15578635782/zip > "$RUNNER_TEMP/final-online.zip"
+          printf '%s  %s\n' '7e8e1fc44beebadc9b6913518bca5397554d527f05fc9f3dc7de73862d2f577f' "$RUNNER_TEMP/final-online.zip" | sha256sum -c -
+      - name: Read existing planar screenshots only
+        timeout-minutes: 3
+        run: |
+          python -c 'from PIL import Image' || python -m pip install --disable-pip-version-check --break-system-packages Pillow
+          mkdir -p detail
+          python - <<'PY'
+          import base64,hashlib,io,json,os,pathlib,zipfile
+          from PIL import Image
+          out=pathlib.Path('detail')
+          selected=[]
+          records=[]
+          with zipfile.ZipFile(pathlib.Path(os.environ['RUNNER_TEMP'])/'final-online.zip') as z:
+              names=[pathlib.PurePosixPath(n).name for n in z.namelist() if n.endswith('.png')]
+              for code in ('M10','S01','S02','E10'):
+                  candidates=[n for n in names if code in n and ('flat' in n.lower() or '2d' in n.lower())]
+                  print('FLAT_CANDIDATES',code,json.dumps(candidates))
+                  if not candidates:
+                      records.append({'code':code,'status':'NOT_FOUND'})
+                      continue
+                  candidates.sort(key=lambda n: (not n.startswith('V3_'),len(n),n))
+                  selected.append((code,candidates[0],'inspect planar presentation state'))
+              for code,name,reason in selected:
+                  matches=[n for n in z.namelist() if pathlib.PurePosixPath(n).name==name]
+                  assert len(matches)==1,(code,matches)
+                  raw=z.read(matches[0])
+                  im=Image.open(io.BytesIO(raw)).convert('RGB')
+                  assert im.width>=900 and im.height>=500,(code,im.size)
+                  (out/name).write_bytes(raw)
+                  row={'code':code,'source':matches[0],'sourceSha256':hashlib.sha256(raw).hexdigest(),'size':im.size,'purpose':reason}
+                  records.append(row)
+                  print('DETAIL_RECORD',json.dumps(row))
+                  buf=io.BytesIO()
+                  im.save(buf,format='JPEG',quality=92,subsampling=0)
+                  data=buf.getvalue()
+                  encoded=base64.b64encode(data).decode()
+                  for i in range(0,len(encoded),4000):
+                      print(f'DETAIL|{code}|{i//4000:04d}|{encoded[i:i+4000]}')
+                  print(f'DETAIL_END|{code}|{len(encoded)}|{hashlib.sha256(data).hexdigest()}')
+          (out/'index.json').write_text(json.dumps({'artifact':15578635782,'production':'ad3d613b8a60c1a58f332ddabd2a0a5813badbec','records':records,'scope':'existing evidence only; no application admission'},indent=2))
+          print('DETAIL_READBACK_PASS')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l7-planar-supplement-readback
+          path: detail/
+          retention-days: 7
+          if-no-files-found: error
