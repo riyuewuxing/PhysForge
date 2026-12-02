@@ -215,7 +215,15 @@ export function magneticProjectionScene(s:Magnetic3dState,p:Magnetic3dParams,lay
       if(Math.hypot(end.x-pos.x,end.y-pos.y)<.018*R){
         const r=.07*R;circle(pos.x,pos.y,r,tone);if(v.x<0)circle(pos.x,pos.y,.02*R,tone,true);else{const h=r*.5;line({x:pos.x-h,y:pos.y-h},{x:pos.x+h,y:pos.y+h},tone);line({x:pos.x-h,y:pos.y+h},{x:pos.x+h,y:pos.y-h},tone);}
         label(pos.x+.14*R,pos.y+.14*R,name+' 垂直纸面',tone);
-      }else{arrow(pos,end,tone);label(end.x,end.y+.12*R,name,tone);}
+      }else{
+        arrow(pos,end,tone);
+        if(tone==='force'){
+          // Keep the acceleration label alongside and beyond its arrow tip,
+          // not on the shaft. Preserve the actual projected vector exactly.
+          const dx=end.x-pos.x,dy=end.y-pos.y,n2=Math.hypot(dx,dy);
+          label(end.x+(.08*dx-.16*dy)*R/n2,end.y+(.08*dy+.16*dx)*R/n2,name,tone);
+        }else label(end.x,end.y+.12*R,name,tone);
+      }
     }
   }
   return marks;
