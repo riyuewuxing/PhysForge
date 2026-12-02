@@ -1,0 +1,83 @@
+name: V4 final presentation failure isolation
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-b2-compact-inspector']
+    paths: ['.github/workflows/v4-final-presentation-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-final-presentation-recovery
+  cancel-in-progress: true
+jobs:
+  presentation:
+    if: github.event.pull_request.head.ref == 'audit/v4-final-presentation-recovery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - source: dedad9454d23edf5e39d0a027a8818a8d517a121
+            run: 46857967477
+            label: prior
+          - source: 126aeef97c2f43b7a6013c15d0e0cca0a885e565
+            run: 46867463025
+            label: compact
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.source }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact source and evidence isolation
+        env:
+          SOURCE: ${{ matrix.source }}
+          EVIDENCE_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$BASE_SHA" = "126aeef97c2f43b7a6013c15d0e0cca0a885e565"
+          test "$(git diff --name-only "$BASE_SHA" "$EVIDENCE_SHA")" = ".github/workflows/v4-final-presentation-recovery.yml"
+          test "$(git rev-parse HEAD:scripts/visual-audit.mjs)" = "94408e4eca1b2f4fa2050ceda593e7aa25d2f192"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: l7-frozen-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Verify frozen build
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const m=JSON.parse(fs.readFileSync('apps/web/dist/l7-build-provenance.json','utf8'));
+          assert.equal(m.source,process.env.SOURCE);
+          assert.equal(m.indexSha256,createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'));
+          console.log(m);
+          JS
+      - name: Original presentation-exit focus, unchanged timeouts and assertions
+        timeout-minutes: 8
+        env:
+          PHYSFORGE_VISUAL_PHASE: online
+          PHYSFORGE_VISUAL_FOCUS: PRESENTATIONEXIT
+        run: node scripts/visual-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-presentation-${{ matrix.label }}
+          path: artifacts/ui-audit/
+          if-no-files-found: warn
