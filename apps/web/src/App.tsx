@@ -871,8 +871,8 @@ const ClassroomApp: React.FC = () => {
             <>
               <div data-testid="fullscreen-title" className={`pointer-events-none z-20 text-slate-100 drop-shadow-lg ${reservePresentationTitle ? "relative order-first mt-4 mb-2 ml-[68px] shrink-0" : "absolute left-[68px] top-6"}`}
                 style={{ maxWidth: hasPresentationFormula && !dockPresentationFormula
-                  ? 'min(620px, calc(100% - min(var(--pf-stage-formula-ideal, 320px), 38vw) - 108px))'
-                  : 'min(620px, calc(100% - 92px))' }}>
+                  ? 'min(var(--pf-stage-title-cap, 620px), calc(100% - min(var(--pf-stage-formula-ideal, 320px), 38vw) - 108px))'
+                  : 'min(var(--pf-stage-title-cap, 620px), calc(100% - 92px))' }}>
                 <div className={`${reservePresentationTitle && portraitViewport ? "break-words" : "truncate"} text-2xl font-semibold tracking-tight`}>{storyDeck?.title ?? (plugin.meta.id === 'em-induction-double-rod' && store.params.rodMode === 'double' ? '电磁感应·双杆切割' : (plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title)}</div>
                 <div className="mt-1 text-xs tracking-wide text-slate-400">{store.lessonPresentation ? (store.isLessonTransitioning ? '正在切换实验…' : (store.lessonPresentation.preview ? '单实验预览' : '整课演说')) : store.appMode === 'story' ? '分镜讲课模式' : '全屏课堂演说模式'}</div>
               </div>

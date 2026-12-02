@@ -831,6 +831,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
     --pf-slider-track: clamp(8px, .5vw, 12px);
     --pf-stage-formula-ideal: clamp(352px, 23vw, 720px);
     --pf-stage-title: clamp(28px, 1.7vw, 42px);
+    --pf-stage-title-cap: clamp(780px, 53vw, 1320px);
     --pf-stage-caption: clamp(18px, 1.15vw, 26px);
     --pf-stage-formula-font: clamp(20px, 1.26vw, 32px);
     --pf-stage-hit: clamp(44px, 2.5vw, 56px);
@@ -923,6 +924,10 @@ input[type="range"].pf-slider::-moz-range-thumb {
   [data-testid="app-shell"] [data-testid="fullscreen-title"] > div:first-child {
     font-size: var(--pf-stage-title);
     line-height: 1.16;
+    /* Keep the physical model title, with a wrapped fallback for a docked lane. */
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
   }
   [data-testid="app-shell"] [data-testid="fullscreen-title"] > div:nth-child(2) {
     font-size: var(--pf-stage-caption);
