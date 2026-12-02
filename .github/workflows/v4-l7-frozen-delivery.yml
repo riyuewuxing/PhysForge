@@ -1,0 +1,201 @@
+name: V4 L7 frozen cloud delivery
+on:
+  push:
+    branches: ['cloud/v4-l7-final']
+    paths: ['.github/workflows/v4-l7-frozen-delivery.yml']
+permissions:
+  contents: read
+concurrency:
+  group: v4-l7-frozen-delivery
+  cancel-in-progress: false
+env:
+  CANDIDATE_SHA: ad3d613b8a60c1a58f332ddabd2a0a5813badbec
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  static-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm verify:packs
+      - run: pnpm verify:scenes
+      - run: pnpm verify:vault
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Check entry budget and bind build to source
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { gzipSync } from 'node:zlib';
+          import { createHash } from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const dir='apps/web/dist';
+          const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+          const match=html.match(/src="[^"]*assets\/(index-[^"]+\.js)"/);
+          assert(match,'entry missing');
+          const raw=fs.readFileSync(path.join(dir,'assets',match[1]));
+          const bytes=gzipSync(raw).length;
+          assert(bytes<350*1024,'entry gzip budget');
+          for(const banned of ['OrbitControls','papaparse','rapier_wasm2d','@excalidraw/excalidraw','physforge-workspace-vault','mathjs'])assert(!raw.toString().includes(banned),'eager dependency '+banned);
+          assert(fs.existsSync(path.join(dir,'sw.js')),'PWA service worker missing');
+          const manifest={source:process.env.CANDIDATE_SHA,entry:match[1],gzipBytes:bytes,indexSha256:createHash('sha256').update(html).digest('hex')};
+          fs.writeFileSync(path.join(dir,'l7-build-provenance.json'),JSON.stringify(manifest,null,2));
+          console.log(manifest);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l7-frozen-web-dist
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 7
+  browser:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [online, offline]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: l7-frozen-web-dist
+          path: apps/web/dist
+      - name: Verify build provenance
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const m=JSON.parse(fs.readFileSync('apps/web/dist/l7-build-provenance.json','utf8'));
+          assert.equal(m.source,process.env.CANDIDATE_SHA);
+          assert.equal(createHash('sha256').update(fs.readFileSync('apps/web/dist/index.html')).digest('hex'),m.indexSha256);
+          JS
+      - name: Original full physics browser audit
+        env:
+          PHYSFORGE_VISUAL_PHASE: ${{ matrix.phase }}
+        run: node scripts/visual-audit.mjs
+        timeout-minutes: 27
+      - name: Four flagship reference captures (technical, not visual signoff)
+        if: matrix.phase == 'online'
+        env:
+          PHYSFORGE_VISUAL_FOCUS: P0
+          PHYSFORGE_VISUAL_PHASE: online
+        run: node scripts/visual-audit.mjs
+        timeout-minutes: 5
+      - name: Complete 43-slice offline size and extra-load gate
+        if: matrix.phase == 'offline'
+        timeout-minutes: 6
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {pathToFileURL} from 'node:url';
+          import {chromium} from 'playwright';
+          const dir='artifacts/ui-audit';
+          const expected='B2 B3 B4 B5 M01 M02 M03 M04 M05 M06 M07 M08 M09 M11 E01 E02 E03 E05 E06 E07 E08 E09 E10 W01 W02 O01 F01 F02 F03 F04 F05 F06 F07 F08 F09 F10 F11 F12'.split(' ');
+          const rows=[];
+          const summary=JSON.parse(fs.readFileSync(path.join(dir,'summary-offline.json'),'utf8'));
+          assert.equal(summary.phase,'offline');
+          const existing=fs.readdirSync(dir).filter(f=>/^H\d+_[A-Z]\d+_offline\.html$/.test(f));
+          assert.equal(existing.length,expected.length,'unexpected original offline count');
+          for(const code of expected){
+            const matching=existing.filter(f=>f.endsWith('_'+code+'_offline.html'));
+            assert.equal(matching.length,1,'missing/duplicate '+code);
+            rows.push({code,file:matching[0],coverage:'original-physical-audit'});
+          }
+          const extra=[
+            ['B1','builder-composite-em-field','circle-magnetic-focusing'],
+            ['E04','em-induction-double-rod','single-rod-battery-drive'],
+            ['M10','astro-orbital-mechanics',null],
+            ['S01','stse-tokamak-magnetic-mirror','tokamak-helical-confinement'],
+            ['S02','stse-em-devices-suite','cyclotron-classic-vs-rel']
+          ];
+          const browser=await chromium.launch({headless:true});
+          try{
+            for(const [code,model,preset] of extra){
+              const file=code+'-delivery.html',target=path.join(dir,file);
+              execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,...(preset?['--preset',preset]:[]),'--out',target],{stdio:'inherit',timeout:60000});
+              const context=await browser.newContext({offline:true,viewport:{width:1024,height:768}});
+              try{
+                const page=await context.newPage(),errors=[],requests=[];
+                page.on('pageerror',e=>errors.push(e.message));
+                page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+                page.on('request',r=>{if(/^https?:/i.test(r.url()))requests.push(r.url())});
+                await page.goto(pathToFileURL(path.resolve(target)).href,{waitUntil:'load',timeout:20000});
+                const canvas=page.getByTestId('sf-canvas');
+                await canvas.waitFor({timeout:10000});
+                const painted=await canvas.evaluate(c=>c.width>0&&c.height>0&&!!c.getContext('2d'));
+                assert(painted,code+' missing drawable canvas');
+                await page.getByTestId('sf-play-pause').click();
+                await page.waitForFunction(()=>Number(document.querySelector('[data-testid=sf-summary-clock]')?.getAttribute('data-sample-time'))>0,null,{timeout:10000});
+                await page.getByTestId('sf-play-pause').click();
+                await page.screenshot({path:path.join(dir,code+'-delivery.png')});
+                assert.deepEqual(errors,[],code+' browser errors');
+                assert.deepEqual(requests,[],code+' network requests');
+                rows.push({code,file,model,preset,coverage:'offline-load-and-run-pause-smoke'});
+              }finally{await context.close();}
+            }
+          }finally{await browser.close();}
+          for(const row of rows){
+            const buf=fs.readFileSync(path.join(dir,row.file));row.bytes=buf.length;row.sha256=createHash('sha256').update(buf).digest('hex');row.sizePass=buf.length<2500000;
+          }
+          const result={source:process.env.CANDIDATE_SHA,limitBytes:2500000,rows,pass:rows.length===43&&new Set(rows.map(r=>r.code)).size===43&&rows.every(r=>r.sizePass)};
+          fs.writeFileSync(path.join(dir,'l7-43-slice-manifest.json'),JSON.stringify(result,null,2));
+          console.log(JSON.stringify(result,null,2));assert(result.pass,'offline slice budget failed');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l7-frozen-${{ matrix.phase }}-evidence
+          path: artifacts/ui-audit/
+          if-no-files-found: warn
+          retention-days: 7
