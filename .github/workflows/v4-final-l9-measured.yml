@@ -1,0 +1,70 @@
+name: V4 final L9 measured-data acceptance
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-e04-pause-sync']
+    paths: ['.github/workflows/v4-final-l9-measured.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-final-l9-measured
+  cancel-in-progress: true
+env:
+  SOURCE_SHA: dedad9454d23edf5e39d0a027a8818a8d517a121
+jobs:
+  measured:
+    if: github.event.pull_request.head.ref == 'audit/v4-final-l9-measured'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind unchanged candidate and evidence delta
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVIDENCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$BASE_SHA" = "$SOURCE_SHA"
+          test "$(git diff --name-only "$SOURCE_SHA" "$EVIDENCE_SHA")" = ".github/workflows/v4-final-l9-measured.yml"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: l7-frozen-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46857967477
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Bind original build and unchanged script
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+          const m=JSON.parse(fs.readFileSync('apps/web/dist/l7-build-provenance.json','utf8'));
+          assert.equal(m.source,process.env.SOURCE_SHA);
+          assert.equal(m.indexSha256,hash('apps/web/dist/index.html'));
+          fs.mkdirSync('artifacts/l9-measured-browser',{recursive:true});
+          fs.writeFileSync('artifacts/l9-measured-browser/provenance.json',JSON.stringify({source:m.source,indexSha256:m.indexSha256,buildArtifact:15592816364,scriptSha256:hash('scripts/parallel-luna/audit-l9-measured-application.mjs')},null,2));
+          JS
+      - name: Existing measured-data browser test
+        timeout-minutes: 5
+        run: node scripts/parallel-luna/audit-l9-measured-application.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-l9-measured
+          path: artifacts/l9-measured-browser/
+          if-no-files-found: warn
