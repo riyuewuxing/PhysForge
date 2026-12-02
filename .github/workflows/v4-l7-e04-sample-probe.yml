@@ -1,0 +1,89 @@
+name: E04 same-frame diagnostic
+on:
+  pull_request:
+    branches: ['cloud/v4-l7-pagehide-delivery']
+    paths: ['.github/workflows/v4-l7-e04-sample-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.event.pull_request.head.ref == 'cloud/v4-l7-e04-sample-probe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+      SCOPED_RUNTIME: 073baf9eec3224c5de8c453cd6ec0310f2f8a08b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.CANDIDATE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git diff --name-only "$SCOPED_RUNTIME" HEAD)" = ".github/workflows/v4-l7-e04-sample-probe.yml"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Compare rendered frame and energy readouts after pause
+        timeout-minutes: 3
+        run: |
+          mkdir -p artifacts/e04-sample
+          pnpm --filter @physforge/web exec vite preview --host 127.0.0.1 --port 4173 --strictPort > /tmp/pf-e04.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cp /tmp/pf-e04.log artifacts/e04-sample/server.log' EXIT
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/PhysForge/ >/dev/null
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const browser=await chromium.launch({headless:true}), rows=[], errors=[],bad=[],external=[];
+          const dir='artifacts/e04-sample',origin='http://127.0.0.1:4173';
+          try{
+            for(const viewport of [{width:1024,height:576},{width:1440,height:900}]){
+              const context=await browser.newContext({viewport,serviceWorkers:'block'});
+              const page=await context.newPage();
+              page.on('pageerror',e=>errors.push(e.message));
+              page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+              page.on('response',r=>{if(r.status()>=400)bad.push([r.status(),r.url()]);});
+              page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
+              await page.goto(origin+'/PhysForge/?model=em-induction-double-rod');
+              await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='em-induction-double-rod');
+              await page.getByTestId('preset-select').selectOption('single-rod-battery-drive');
+              await page.waitForFunction(()=>!!document.querySelector('canvas[data-induction-rendered]'));
+              const play=page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
+              await play.click();
+              await page.waitForFunction(()=>{const m=document.querySelector('[data-testid="topbar"]')?.textContent?.match(/t\s*=\s*([0-9.]+)\s*s/i);return m&&Number(m[1])>=1.42;});
+              await play.click();
+              const samples=[];
+              for(const delay of [0,100,350,1000]){
+                if(delay)await page.waitForTimeout(delay);
+                const sample=await page.evaluate(()=>({frame:JSON.parse(document.querySelector('canvas[data-induction-rendered]').dataset.inductionRendered),clock:document.querySelector('[data-testid="topbar"]').textContent.match(/t\s*=\s*([0-9.]+)\s*s/i)?.[1],energy:Object.fromEntries(['kineticEnergy','jouleHeat','sourceWork'].map(k=>[k,Number.parseFloat(document.querySelector('[data-testid="e04-energy-'+k+'"]').textContent)]))}));
+                const t=sample.frame.t,v=4*(1-Math.exp(-0.25*t)),I=3*Math.exp(-0.25*t),K=2.25*v*v,Q=36*(1-Math.exp(-0.5*t)),W=72*(1-Math.exp(-0.25*t));
+                samples.push({...sample,delay,analytic:{v,I,K,Q,W},residual:{frameV:sample.frame.v1-v,frameI:sample.frame.current-I,displayK:sample.energy.kineticEnergy-K,displayQ:sample.energy.jouleHeat-Q,displayW:sample.energy.sourceWork-W,displayKFromFrame:sample.energy.kineticEnergy-2.25*sample.frame.v1**2}});
+              }
+              await page.screenshot({path:dir+'/paused-'+viewport.width+'.png'});
+              rows.push({viewport,samples});
+              await context.close();
+            }
+            const report={candidate:process.env.CANDIDATE_SHA,runtime:process.env.SCOPED_RUNTIME,rows,errors,bad,external};
+            fs.writeFileSync(dir+'/report.json',JSON.stringify(report,null,2));
+            console.log(JSON.stringify(report));
+            assert.deepEqual(errors,[]);assert.deepEqual(bad,[]);assert.deepEqual(external,[]);
+            for(const row of rows){const s=row.samples.at(-1);assert(Number.isFinite(s.frame.t)&&s.frame.t>1);for(const v of Object.values(s.residual))assert(Number.isFinite(v));}
+          }finally{await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e04-sample-probe
+          path: artifacts/e04-sample/
