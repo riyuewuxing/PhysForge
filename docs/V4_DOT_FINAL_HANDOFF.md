@@ -1,0 +1,23 @@
+# PhysForge V4 · 发布候选验收交接
+
+**状态：可独立复验，未达到发布签字条件。** 生产候选 `dcd04be82a2567d53cbf9dc66efe8fd833021b2f`；施工和证据在草稿 [PR #237](https://github.com/riyuewuxing/PhysForge/pull/237)，分支 `cloud/v4-visual-requalification-t02-dot`。后续仅测试/文档提交不改变生产源码，不得把旧构建当成新运行时。详细进度见[施工台账](V4_DOT_REMAINING_PROGRESS.md)，[逐模型验收契约](V4_DOT_MODEL_VISUAL_CONTRACTS.md)与[逐预设原图台账](v4-visual-qualification-ledger.tsv)分开看。
+
+## 已实现及证实
+
+- T02-R：增强真 UHD 控件；uPlot 跨密度重排保留频道、历史和暂停时刻；E04 单杆磁场读数/KaTeX/Canvas 同步。同源 [8/8](https://github.com/riyuewuxing/PhysForge/actions/runs/46928473292)。
+- T03：S04 扩大有效历史，保留真实端点；大屏速度箭头和读数避开教学区域，不改积分器。三预设时序及 [22 张已核验原图](https://github.com/riyuewuxing/PhysForge/actions/runs/46929339903/artifacts/15634405448)。四旗舰 E04/B3/B2/E10 用真正金图对应模式；E10 修正 UHD 标题/图例冲突，E04/B3/B2 接入大屏标记尺寸。
+- T04–T07：在同一可追溯生产基线 `e01c4f0` 上对账 43 模型、259 条预设；258 项真实浏览器采证，1 项明确不验。初始/后期工作台与全屏进入目视筛查，证据链接逐行可查。不等于逐事件或严格目视签字。T04 有霍曼第二次变轨、追及和摆周期代表；T05–T07 有针对性独立物理断言，不覆盖所有模式。
+- M11：最新候选测量实际标题、公式与控件，单独适配物理摆和参考卡，手动镜头不被接管。4 个实际预设、四档视口的 [16 张 GitHub 原图和读数](https://github.com/riyuewuxing/PhysForge/actions/runs/46933699078/artifacts/15635246290) 已验 SHA；暂停进全屏状态精确一致。在 1080p 小角摆杆约 400px，4K 约 833px。
+- FDTD：最新候选 [3/3](https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530)；6 项、33 张有 SHA 的原图核实。五个有效几何实际观测接收屏开始累计前后，初次出现非零接收估计；无效重叠确实拒绝推进。不是稳态衍射角或完整波前时序认证。
+- T08 最新候选 [根路径与 Pages 2/2](https://github.com/riyuewuxing/PhysForge/actions/runs/46933851467)：两个路径实际过作用域/离线重载，真实 PNG 和 WebM，独立 B1 切片。132 个 scoped 测试文件、1274 个测试全通过，typecheck、packs/scenes/vault 通过。两份范围混合测试文件未运行，不冒称无排除全量。
+- T08 同候选 [43 × 4 × 2 自动布局矩阵](https://github.com/riyuewuxing/PhysForge/actions/runs/46933851458) 12/12。四档 CSS 视口和工作台/全屏采用默认或明确民用预设；这不是逐预设复跑，也不是全部标签已原图签字。完整页面浏览器并未使用用户真机。
+
+## 尚未签字及复验顺序
+
+1. 先用真实对应预设重看 1024 四旗舰原图、大屏/热缩放、S04 两参考系。再复核 M11 高风险长杆、受迫整周、窄视口，尤其切换后手动取景和公式不挡原图。对共享回归核对 [同候选 run](https://github.com/riyuewuxing/PhysForge/actions/runs/46933699060)，不以另一个 SHA 的绿灯替代。
+2. 逐条处理台账 EVENT_PENDING / NOT_QUALIFIED；对事件前后连续采样、独立物理 oracle 和真实图像分别签字。优先 M05 接触全边界、弹簧后期跨度和竖直圆周自由段、E04 各端态、B1 场区边界、B3 各光路、FDTD 稳态、T07 仅有 Canvas+DOM 的模式。B4 链式碰撞需清楚区分沿有限导轨的动量传递与离轨后落体；同一串短采样不能代表二者。
+3. 逐模型/预设把照片中的关键教学锚点和实际字体、标签、轨迹、遮挡复核。联系表是已看过初末帧的记录，不是逐个原图检查。对初筛疑点、金图、P0/P1 和生产修改处回看原始全分辨率；从动态短序列核对无意消失、错误方向和跳变。
+4. 系统无中文字体的环境已实际复现缺字。不能把 GitHub 的 runner 字体说成产品内置；在没有做合规最小字集、体积和 Canvas/离线验证前，保留风险；任意用户文本继续依赖系统完整字库。
+5. 未跑：真实 BYOK、实际 iPad/投影、物理 GPU/WebGL 设备性能与完整离线导出套件，不可用云端预测替代。保留不在范围的预设，不能补记为过。候选定稿后重验证据对应生产 SHA，再由 Sol 独立签字，部署前另外核对设备责任和回滚点。
+
+未使用 Work、未开 Codex 或其他施工会话；只在 Dot 云电脑与 GitHub 执行。Dot 或共享额度结算无法核实。没有合并、发布、打标签或访问真实密钥。

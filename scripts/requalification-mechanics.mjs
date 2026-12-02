@@ -59,6 +59,7 @@ const extendedTargets={
 };
 const only=process.env.V4_ONLY_PRESET;
 const fdtdTimeline=pack==='T06'&&process.env.V4_FDTD_TIMELINE==='1';
+const cradleTimeline=pack==='T07'&&only==='newtons-cradle-chain'&&process.env.V4_CRADLE_TIMELINE==='1';
 const selected=only?order.filter(([,preset])=>preset===only):extended?order.filter(([,preset])=>Object.hasOwn(extendedTargets,preset)):fdtdTimeline?order.filter(([model])=>model==='wave-2d-ripple-fdtd'):order;
 if(only)assert.equal(selected.length,1);
 const rows=selected.filter((_,i)=>i%parts===shard);
@@ -177,15 +178,29 @@ try{
             const a=document.querySelector('[data-testid="'+(['magneticRendered','s01Rendered'].includes(key)?'three-stage-container':'simulation-canvas')+'"]');
             const json=a?.dataset[key];
             const now=json&&JSON.parse(json);
-            const reached=(closeAtTarget ? now?.fieldTime>=target : t&&Number(t[1])>=target)||
+            const reached=(closeAtTarget ? (now?.fieldTime??now?.t)>=target : t&&Number(t[1])>=target)||
               now?.terminal===1||now?.domainHalted===true||now?.atwoodAtLimit===1;
             // Pause in the same browser turn as the observed canvas sample.
             // An awaited round-trip click may let the solver overshoot under load.
             if(reached&&closeAtTarget)h?.querySelector('[data-testid=btn-play-pause][aria-label="暂停"]')?.click();
             return reached;
-          },{target,closeAtTarget:fdtdTimeline},{timeout:Math.max(9000,1000*target+4000)});
+          },{target,closeAtTarget:fdtdTimeline||cradleTimeline},{timeout:Math.max(9000,1000*target+4000)});
           if(await play.getAttribute('aria-label')==='暂停')await play.click();
         };
+        if(cradleTimeline){
+          // Four equal 0.24 m balls, first spaced by 2 m, then by 0.50 m.
+          // The pre-impact non-contact interval ends near (2-2*0.24)/3 s.
+          await runUntil(.43);
+          const before=await capture('before-chain-impact');
+          assert.ok(before.t<(.5-.01)&&Math.abs(before.primaryVx-3)<.01&&Math.abs(before.lastBallVx)<.01);
+          const ke0=.5*1*3**2;
+          await runUntil(.69);
+          const after=await capture('after-chain-transfer');
+          assert.ok(after.rapierActive===1&&Math.abs(after.primaryVx)<.01&&Math.abs(after.lastBallVx-3)<.05);
+          assert.ok(Math.abs(after.totalMomentumX-3)<.01&&Math.abs(after.kineticEnergy-ke0)/ke0<.02);
+          row.observation={event:'equal-mass-chain-transfer-before-finite-rail-end',
+            beforeTime:before.t,afterTime:after.t,totalMomentumX:after.totalMomentumX,kineticEnergy:after.kineticEnergy,lastBallVx:after.lastBallVx};
+        }
         await runUntil(.7);
         await capture('middle');
         const middle=await read();
