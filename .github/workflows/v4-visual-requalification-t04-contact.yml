@@ -1,0 +1,81 @@
+name: V4 T04 contact transitions and independent oracles
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths: ['.github/workflows/v4-visual-requalification-t04-contact.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mechanics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {job: bracket-0, shard: 0}
+          - {job: bracket-1, shard: 1}
+          - {job: bracket-2, shard: 2}
+          - {job: M05, oracle: M05}
+          - {job: M06, oracle: M06}
+          - {job: M08, oracle: M08}
+    env:
+      T04_SHARD: ${{ matrix.shard }}
+      T04_PARTS: '3'
+      V4_QUAL_PACK: T04
+      V4_CONTACT_TIMELINE: '1'
+      PHYSFORGE_T04_OUT: artifacts/contact-timeline/${{ matrix.shard }}
+      ORACLE: ${{ matrix.oracle }}
+      PHYSFORGE_PRODUCT_SHA: dcd04be82a2567d53cbf9dc66efe8fd833021b2f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46933699060
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 46933699060
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Use available Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Capture actual contact bracket or run independent model oracle
+        timeout-minutes: 5
+        run: if [ -n "$ORACLE" ]; then node scripts/requalification-contact-oracles.mjs "$ORACLE"; else node scripts/requalification-mechanics.mjs; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-T04-contact-${{ matrix.job }}
+          path: |
+            artifacts/contact-timeline/
+            artifacts/ui-audit/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+

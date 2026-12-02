@@ -59,8 +59,14 @@ const extendedTargets={
 };
 const only=process.env.V4_ONLY_PRESET;
 const fdtdTimeline=pack==='T06'&&process.env.V4_FDTD_TIMELINE==='1';
+const t04ContactTimeline=pack==='T04'&&process.env.V4_CONTACT_TIMELINE==='1';
+const releaseTimes={
+  'horizontal-natural-length-sep':.497,'incline-spring-sep':.555,'external-pull-early-sep':.357,
+  'spring-recontact':.738,'smooth-dome-derail':2.029,'inner-loop-subcritical':.569,
+};
 const cradleTimeline=pack==='T07'&&only==='newtons-cradle-chain'&&process.env.V4_CRADLE_TIMELINE==='1';
-const selected=only?order.filter(([,preset])=>preset===only):extended?order.filter(([,preset])=>Object.hasOwn(extendedTargets,preset)):fdtdTimeline?order.filter(([model])=>model==='wave-2d-ripple-fdtd'):order;
+const selected=only?order.filter(([,preset])=>preset===only):extended?order.filter(([,preset])=>Object.hasOwn(extendedTargets,preset)):fdtdTimeline?order.filter(([model])=>model==='wave-2d-ripple-fdtd'):
+  t04ContactTimeline?order.filter(([model,preset])=>model==='mech-block-conveyor'||Object.hasOwn(releaseTimes,preset)):order;
 if(only)assert.equal(selected.length,1);
 const rows=selected.filter((_,i)=>i%parts===shard);
 const out=process.env.PHYSFORGE_T04_OUT||(extended?'artifacts/t04-extended/':'artifacts/'+pack.toLowerCase()+'/')+shard;
@@ -184,7 +190,7 @@ try{
             // An awaited round-trip click may let the solver overshoot under load.
             if(reached&&closeAtTarget)h?.querySelector('[data-testid=btn-play-pause][aria-label="暂停"]')?.click();
             return reached;
-          },{target,closeAtTarget:fdtdTimeline||cradleTimeline},{timeout:Math.max(9000,1000*target+4000)});
+          },{target,closeAtTarget:fdtdTimeline||cradleTimeline||t04ContactTimeline},{timeout:Math.max(9000,1000*target+4000)});
           if(await play.getAttribute('aria-label')==='暂停')await play.click();
         };
         if(cradleTimeline){
@@ -201,7 +207,44 @@ try{
           row.observation={event:'equal-mass-chain-transfer-before-finite-rail-end',
             beforeTime:before.t,afterTime:after.t,totalMomentumX:after.totalMomentumX,kineticEnergy:after.kineticEnergy,lastBallVx:after.lastBallVx};
         }
-        await runUntil(.7);
+        if(t04ContactTimeline){
+          // Spring/track brackets come from the prior browser real-event
+          // trace. Conveyor crossing uses its independent constant-a root.
+          const cross=model==='mech-block-conveyor'
+            ? (initial.vCarrier-initial.vBlock)/(initial.accelerationBlock-initial.accelerationCarrier)
+            : releaseTimes[preset];
+          assert.ok(cross>.15);
+          await runUntil(cross-.10);
+          const pre=await capture('before-contact-transition');
+          assert.ok(pre.t<cross);
+          await runUntil(cross+.12);
+          const post=await capture('after-contact-transition');
+          assert.ok(post.t>cross);
+          if(model==='mech-block-conveyor'){
+            assert.equal(pre.coMovingLocked,0);
+            if(preset==='conveyor-inclined-downward-break'){
+              assert.equal(post.coMovingLocked,0);
+              assert.ok(pre.frictionOnBlockN<0&&post.frictionOnBlockN>0);
+            }else {
+              assert.equal(post.coMovingLocked,1);
+              assert.ok(Math.abs(post.vBlock-post.vCarrier)<1e-8);
+            }
+            assert.ok(post.frictionHeat>=pre.frictionHeat);
+          }else if(model==='mech-spring-separation'){
+            assert.equal(pre.separated,0);
+            assert.equal(post.separated,1);
+            assert.ok(pre.normalForceN>0&&post.normalForceN===0&&post.gap>0);
+            assert.ok(Math.abs(post.energyResidual)<1e-6);
+          }else{
+            assert.equal(pre.derailed,0);
+            assert.equal(post.derailed,1);
+            assert.ok(pre.normalForceN>0&&post.normalForceN===0);
+            assert.ok(Math.abs(post.energy-pre.energy)<1e-5);
+          }
+          row.observation={event:'contact-transition-bracket',beforeTime:pre.t,afterTime:post.t,
+            expectedOrPriorTime:cross,eventTime:post.separationTime??post.derailTime??null};
+        }
+        if(!t04ContactTimeline)await runUntil(.7);
         await capture('middle');
         const middle=await read();
         if(fdtdTimeline){

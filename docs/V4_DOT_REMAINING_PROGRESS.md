@@ -6,9 +6,9 @@
 | 工作包 | 当前状态 | 下一步 |
 |---|---|---|
 | T02-R | 自检通过：GitHub 8/8，待 Sol 独立签字 | 保留证据；E04 大屏轴短时间重复刻度在 T03 子包补修 |
-| T03 | 施工中：S04 第一子包实现，真正浏览器已跑三预设 | 核对本 SHA 回归；四旗舰和通用镜头仍须核查 |
-| T04–T07 | NOT_RUN | 不把默认场景算作 259 个预设的动态通过 |
-| T08 | NOT_RUN | 稳定生产 SHA 后执行适用发布门禁，等 Sol 独立验收 |
+| T03 | S04 原图、四旗舰和共享布局通过云端定向回归 | Sol 独立目视签字待办 |
+| T04–T07 | 258/259 原机浏览器采证，1 项不验；多批事件专项 | 完成其余适用物理事件及画面签字 |
+| T08 | `dcd04be` 基础门禁、43×8布局和42项独立离线通过 | 结合逐事件、严格图像与暂不可用设备检查，未发布 |
 
 ## T02-R 恢复点
 
@@ -94,3 +94,8 @@
 - FDTD all 6 with cloud [3/3](https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530), 33 archived frames checked. Actual five valid before/after windows and invalid-refusal row now point at focused artifacts.
 - B4 measured pre/post chain impact with analytic equal masses: initial $p_x=3$ kg·m/s and kinetic energy 4.5 J, continued after transfer with the last ball at 3 m/s; finite rail exit kept separate. [Definitive focused run](https://github.com/riyuewuxing/PhysForge/actions/runs/46934092359).
 - Start separate build/open of 42 individual singlefiles with network truly disabled. Test output archives original screen, file and gzip sizes and hashes, not public deployment binaries.
+
+### Offline 42/42 and contact closure
+
+- [独立离线 46934189128](https://github.com/riyuewuxing/PhysForge/actions/runs/46934189128) 6/6 分片成功，实际 network-off 的 file://：42 模型打开、参数面板往返，38 项可播放预设实跑/暂停，4 项当前预设不提供播放，仅复验其参数面板。全 42 PNG 哈希核对，零外部请求和浏览器错误。文件跨度 2,140,261–2,485,590 bytes，最大 B4，未触碰 2.5 MB 已有旗舰约束；检查未产出面向用户的部署包。混合用途整文件不导出。
+- T04 更细验预计：四个 M05 切换、四个弹簧分离、两个竖直弧面脱离，Dot 10/10 实际拍摄事件前后，读数核对共速或摩擦反号、分离后压力零、守恒及脱离；CI 汇总在跑。原有严格 M05 定向 oracle 已在 Dot 实际跑通，包括解析有限边缘、图表/读数/Canvas 同时刻与单步不推进终止态；同候选 GitHub 将分开重跑 M05/M06/M08。
