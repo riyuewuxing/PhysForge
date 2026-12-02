@@ -818,6 +818,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
   [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"]:has([data-testid="b2-divider-readouts"]) [data-testid="formula-card"]:has([data-testid="btn-toggle-formula-values"][aria-pressed="false"]) > div > [data-formula-id] {
     flex: 1 1 max-content; min-width: 0; margin-block: 0;
   }
+  [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"]:has([data-testid="b2-divider-readouts"]) .pf-parameter-scroll:has([data-testid="btn-toggle-formula-values"][aria-pressed="false"]) { gap: 3px; }
   [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"]:has([data-testid="b2-divider-readouts"]) [data-testid="b2-divider-readouts"] { padding-block: 0; }
   [data-testid="app-shell"]:not(.big-screen-mode)[data-model-id="builder-circuit-mna"] [data-testid="right-control-panel"]:has([data-testid="b2-divider-readouts"]) [data-testid="b2-divider-readouts"] ~ div { margin-block: 3px 0; }
 }
