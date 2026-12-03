@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 9
     env:
-      PHYSFORGE_PRODUCT_SHA: 9eb3213c6ede4e9a0beadb3d89b682b9005ac194
+      PHYSFORGE_PRODUCT_SHA: 7339382ed35e83d857400e9cd3e3d9433162bda0
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,14 +32,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47127026280
+          run-id: 47128439485
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47127026280
+          run-id: 47128439485
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font

@@ -65,6 +65,12 @@ try{
   await open(id);assert.deepEqual(await read(),initial);
   await page.setViewportSize({width:1280,height:720});await page.getByTestId('btn-fullscreen-speech').click();await settle();
   assert.deepEqual(await read(),initial);await shot(id,'compact-full');
+  if(id.startsWith('equivalent-')){
+   const fbd=by('btn-stage-fbd'),origin=await pix();
+   await fbd.click();await settle();assert.equal(await fbd.getAttribute('aria-pressed'),'true');
+   assert.notEqual(await pix(),origin);assert.deepEqual(await read(),initial);await shot(id,'compact-force');
+   await fbd.click();await settle();assert.equal(await fbd.getAttribute('aria-pressed'),'false');
+  }
   await page.getByTestId('btn-exit-fullscreen-speech').click();await page.setViewportSize({width:1920,height:1080});await theme('projector');
   await page.getByTestId('btn-fullscreen-speech').click();await settle();
   await page.evaluate(()=>{
