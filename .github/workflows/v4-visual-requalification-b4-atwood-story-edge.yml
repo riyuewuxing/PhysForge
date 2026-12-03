@@ -1,7 +1,7 @@
-name: V4 B4 Atwood paused Story viewport edge
+name: V4 B4 Atwood corrected paused Story viewport edge
 on:
   push:
-    branches: ['cloud/verify-b4-atwood-story-edge']
+    branches: ['cloud/verify-b4-atwood-story-edge-corrected']
     paths:
       - '.github/workflows/v4-visual-requalification-b4-atwood-story-edge.yml'
       - 'scripts/requalification-b4-atwood-story-fallback-edge.mjs'
@@ -9,25 +9,26 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: v4-b4-atwood-story-edge-proof
+  group: v4-b4-atwood-story-edge-corrected-proof
   cancel-in-progress: false
 jobs:
   edge:
-    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/cloud/verify-b4-atwood-story-edge'
+    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/cloud/verify-b4-atwood-story-edge-corrected'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
         shell: bash
     env:
-      # Exact Pages dist from T02 47224874252, artifact 15784515740.
-      # This is the compiled tree digest, not the transport ZIP digest.
-      PHYSFORGE_PRODUCT_BUILD_RUN: '47224874252'
-      PHYSFORGE_PRODUCT_SHA: 'c031350ffbe67957265386a2b4aafe30667e57b3'
-      PHYSFORGE_PRODUCT_DIST_SHA256: '5f37d6e125e2927cd9c84003ca5ece3086cea4585a8a26ff528210a5871ea18e'
-      PHYSFORGE_T02_STAMP_SHA256: '178209dffd03f5920d0175a21379bf5401b2bafbb9fda8d5696054adeebdf3f1'
+      # Set all four pins on the dedicated proof ref after the corrected Pages
+      # T02 build succeeds. There is deliberately no old-candidate fallback.
+      # DIST_SHA256 is the compiled tree digest, NOT the outer artifact ZIP.
+      PHYSFORGE_PRODUCT_BUILD_RUN: '__PIN_EXACT_CORRECTED_T02_RUN_ID__'
+      PHYSFORGE_PRODUCT_SHA: '__PIN_EXACT_CORRECTED_PRODUCT_SHA__'
+      PHYSFORGE_PRODUCT_DIST_SHA256: '__PIN_EXACT_CORRECTED_DIST_SHA256__'
+      PHYSFORGE_T02_STAMP_SHA256: '__PIN_EXACT_CORRECTED_BUILD_SIDECAR_SHA256__'
       PHYSFORGE_EDGE_SCRIPT: 'scripts/requalification-b4-atwood-story-fallback-edge.mjs'
-      PHYSFORGE_EDGE_SCRIPT_SHA256: '7522ab358812a8a96ace2d9228859cad579e96409b4a7c5bedc877e69e760235'
+      PHYSFORGE_EDGE_SCRIPT_SHA256: '98a0ac4cdc5dae2898b5a690dc158fddfad9cee23b24304d1810c424b1dc8570'
       PHYSFORGE_EDGE_OUT: 'artifacts/requalification-b4-atwood-story-fallback-edge'
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +36,17 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Require the exact corrected artifact pins before installing or downloading
+        run: |
+          set -euo pipefail
+          mkdir -p "$PHYSFORGE_EDGE_OUT"
+          [[ "$PHYSFORGE_PRODUCT_BUILD_RUN" =~ ^[1-9][0-9]*$ ]]
+          [[ "$PHYSFORGE_PRODUCT_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$PHYSFORGE_PRODUCT_DIST_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$PHYSFORGE_T02_STAMP_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$PHYSFORGE_PRODUCT_SHA" HEAD
+          printf '%s  %s\n' "$PHYSFORGE_EDGE_SCRIPT_SHA256" "$PHYSFORGE_EDGE_SCRIPT" | sha256sum -c -
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -48,24 +60,20 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: requalification-t02-dist
-          run-id: 47224874252
+          run-id: ${{ env.PHYSFORGE_PRODUCT_BUILD_RUN }}
           repository: riyuewuxing/PhysForge
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
-          run-id: 47224874252
+          run-id: ${{ env.PHYSFORGE_PRODUCT_BUILD_RUN }}
           repository: riyuewuxing/PhysForge
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Validate the exact harness and Pages build stamp
+      - name: Validate the exact Pages build stamp and parse the harness
         run: |
           set -euo pipefail
-          mkdir -p "$PHYSFORGE_EDGE_OUT"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git merge-base --is-ancestor "$PHYSFORGE_PRODUCT_SHA" HEAD
-          printf '%s  %s\n' "$PHYSFORGE_EDGE_SCRIPT_SHA256" "$PHYSFORGE_EDGE_SCRIPT" | sha256sum -c -
           printf '%s  %s\n' "$PHYSFORGE_T02_STAMP_SHA256" apps/web/dist/t02-build-provenance.json | sha256sum -c -
           node --check "$PHYSFORGE_EDGE_SCRIPT"
           # The harness, not this preflight, validates the entire extracted
@@ -74,7 +82,7 @@ jobs:
         timeout-minutes: 4
         run: |
           set -euo pipefail
-          # This TTC hash is from exact T02 runner-fonts artifact 15783232900.
+          # Exact approved runner TTC fingerprint, in addition to the pinned run transfer.
           (
             cd artifacts/runner-fonts
             printf '%s  %s\n' b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a NotoSansCJK-Regular.ttc | sha256sum -c -
@@ -92,7 +100,7 @@ jobs:
           else
             pnpm exec playwright install --with-deps chromium
           fi
-      - name: Capture only the paused tall Story and natural 404 to 405 edge
+      - name: Capture only the corrected paused tall Story and former 404 to 405 seam
         id: proof
         timeout-minutes: 7
         run: |
@@ -120,7 +128,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-B4-atwood-story-fallback-edge-native-evidence
+          name: v4-B4-atwood-story-corrected-edge-native-evidence
           path: artifacts/requalification-b4-atwood-story-fallback-edge/
           if-no-files-found: error
           retention-days: 14

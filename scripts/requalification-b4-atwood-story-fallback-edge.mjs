@@ -6,7 +6,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { productPin } from './requalification-b4-atwood-controls-narrow.mjs';
 
-const PRODUCT='c031350ffbe67957265386a2b4aafe30667e57b3';
+const PRIOR_PRODUCT='c031350ffbe67957265386a2b4aafe30667e57b3';
+const CORRECTION_REVIEW='14d10f8e33b9ecb3763dbbb9e5317d340c0b2d98';
+// The integration can cherry-pick the correction. Bind both shipped blobs,
+// not the worker commit ancestry, in addition to the exact T02 dist hash.
+const CORRECTED_PRODUCT_FILES={
+  'apps/web/src/stage/b4AtwoodStoryCamera.ts':'031d6f5fae99806067bac7427ecf6173edeed45c',
+  'simulations/mech-free-sandbox/classroomView.ts':'56d670874a3e192ea9db20f89f4a316c9cffe8fb'
+};
 const MODEL='builder-mechanics-lab', PRESET='atwood-udwadia-analytical', CASE='atwood-constrained';
 const W=1024, DPR=2, OUT='artifacts/requalification-b4-atwood-story-fallback-edge';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -16,7 +23,27 @@ const inside=(x,b)=>x.l>=b.l-1&&x.r<=b.r+1&&x.u>=b.u-1&&x.b<=b.b+1;
 const overlap=(a,b)=>Math.min(a.r,b.r)-Math.max(a.l,b.l)>.5&&Math.min(a.b,b.b)-Math.max(a.u,b.u)>.5;
 const center=b=>[(b.l+b.r)/2,(b.u+b.b)/2];
 const ppm=v=>Math.min(v.width,v.height)*.24*v.scale;
-const eligible=(w,h)=>w>=660&&w<=742&&h>=330&&h<=404;
+const correctedFullFitExpected=(w,h)=>w>=660&&w<=742&&h>=330;
+const LEGACY_SHRINK_HOLD_RATIO=.85, CORRECTED_RELATIVE_JUMP_LIMIT=.01, OFFSET_JUMP_LIMIT_CSS=1.25;
+// Independent full-height oracle: start at y=.10; the pulley is centered
+// at 1.4 with radius .28. Each rising box first touches by its inner corner.
+const contactCenter=half=>1.4-Math.sqrt(.28**2-(.28-half)**2)-half;
+const envelopeBottom=Math.min(.2-contactCenter(.24)-.22,.2-contactCenter(.22)-.24);
+const effectiveEnvelopeHeight=1.4+.28-envelopeBottom;
+const expectedFullFitPpm=h=>.88*(h-42-24)/effectiveEnvelopeHeight;
+function correctedBoundaryResult(before,after,beforeView,afterView){
+  const ratio=after.observed.ppm/before.observed.ppm;
+  const expectedRatio=(afterView.height-66)/(beforeView.height-66);
+  const offsetJumpCss=[Math.abs(afterView.offsetX-beforeView.offsetX),Math.abs(afterView.offsetY-beforeView.offsetY)];
+  const conditionalCameraHold=ratio<LEGACY_SHRINK_HOLD_RATIO
+    ?'OBSERVED_SHRINK_OVER_15_PERCENT_ON_INCREASING_ONE_CSS_PX':'NO_SHRINK_OVER_15_PERCENT_OBSERVED';
+  const continuityHolds=[];
+  if(!Number.isFinite(ratio)||Math.abs(ratio-expectedRatio)>CORRECTED_RELATIVE_JUMP_LIMIT)
+    continuityHolds.push('one-CSS-px transition did not follow the corrected envelope scale');
+  if(offsetJumpCss.some(x=>!Number.isFinite(x)||x>OFFSET_JUMP_LIMIT_CSS))
+    continuityHolds.push('camera offset jumped across the former 404/405 seam');
+  return {actualAfterToBeforeLinearRatio:ratio,expectedRatio,offsetJumpCss,conditionalCameraHold,continuityHolds};
+}
 function install(){
   const id=n=>document.querySelector('[data-testid="'+n+'"]');
   const P=CanvasRenderingContext2D.prototype, frames=new WeakMap();
@@ -103,8 +130,14 @@ function geometry(f,expected){
   const reference={canvasCm:[f.view.width,f.view.height],ppm:P,leftMassCss:bodies[0].r-bodies[0].l,
     rightMassCss:bodies[1].r-bodies[1].l,apparatusCss:{w:B.r-B.l,h:B.b-B.u},safeHeightCss:safe.b-safe.u,
     apparatusHeightFraction:(B.b-B.u)/(safe.b-safe.u),bodyWithinReferenceSafe:inside(B,safe)};
-  return {observed:reference,sourceGuardMatches:eligible(f.view.width,f.view.height),holds,
-    actualFormulaGapCss:f.chrome.formula?.l-f.canvas.r,actualCaptionGapCss:f.chrome.caption?.u-f.canvas.b};
+  const fullFit=correctedFullFitExpected(f.view.width,f.view.height);
+  const expectedPpm=fullFit?expectedFullFitPpm(f.view.height):null;
+  if(!fullFit)holds.push('stage dimensions are outside the targeted corrected full-strength Story lane');
+  if(fullFit&&(!Number.isFinite(P)||Math.abs(P-expectedPpm)>.75))
+    holds.push('native ruler scale does not match the corrected full-strength Story envelope');
+  if(!reference.bodyWithinReferenceSafe)holds.push('actual apparatus left the fixed Story safe lane');
+  return {observed:reference,expectedStoryCameraLane:fullFit?'CORRECTED_FULL_SAFE_ENVELOPE':'OUTSIDE_TARGET_FULL_STRENGTH_LANE',
+    expectedPpm,holds,actualFormulaGapCss:f.chrome.formula?.l-f.canvas.r,actualCaptionGapCss:f.chrome.caption?.u-f.canvas.b};
 }
 async function boundedBoundary(sample,start,end){
   const points=new Map([[start.viewport[1],start],[end.viewport[1],end]]);
@@ -120,17 +153,25 @@ async function boundedBoundary(sample,start,end){
 }
 async function main(){
   fs.mkdirSync(OUT,{recursive:true});
-  const report={format:1,model:MODEL,preset:PRESET,scope:'One actual paused Atwood story at 1024×768/DPR2 and one natural 404/405 stage transition if reachable',
+  const report={format:2,model:MODEL,preset:PRESET,scope:'One actual paused corrected Atwood Story at 1024×768/DPR2 and the natural former 404/405 seam',
+    correctionReview:CORRECTION_REVIEW,thresholds:{legacyShrinkHoldRatio:LEGACY_SHRINK_HOLD_RATIO,
+      correctedRelativeJumpLimit:CORRECTED_RELATIVE_JUMP_LIMIT,offsetJumpLimitCss:OFFSET_JUMP_LIMIT_CSS,fullFitPpmErrorLimit:.75},
     strict:'NOT_REVIEWED',status:'INCOMPLETE',originals:[],samples:[],errors:[],external:[],pageErrors:[],
     prior:[{run:47225955448,artifact:15781924825,zipSha256:'e51d748146398c7023091ec4ab3b68a9133bd82c483602c60a772ab6a7e4a8e0',motionReused:false},
-      {run:47212756602,artifact:15779635561,zipSha256:'19f1da74645d1fbe574011aca21b703ac4d956f47600bcaec42d91a426ed891d',motionReused:true}]};
+      {run:47212756602,artifact:15779635561,zipSha256:'19f1da74645d1fbe574011aca21b703ac4d956f47600bcaec42d91a426ed891d',motionReused:true},
+      {run:47228597397,artifact:15785076766,zipSha256:'94c042b76f6c70505e49b6e5bb85ea4eaf331ba821e0806e511460a795b5f21f',
+        scope:'Historical native 404/405 shrink hold; not evidence for the corrected candidate'}]};
   let host,browser;
   try{
     report.source=git('rev-parse','HEAD');
     const pinned=productPin(report.source);
-    assert.equal(git('merge-base',PRODUCT,pinned.build.source),PRODUCT);
-    assert.ok(git('diff','--name-only',PRODUCT,pinned.build.source).split('\n').filter(Boolean)
-      .every(n=>/^(scripts\/|docs\/|\.github\/workflows\/)/.test(n)),'compiled candidate is not unchanged product c03135');
+    assert.equal(git('merge-base',PRIOR_PRODUCT,pinned.build.source),PRIOR_PRODUCT);
+    report.correctedProductBlobs={};
+    for(const [name,expected] of Object.entries(CORRECTED_PRODUCT_FILES)){
+      const actual=git('rev-parse',pinned.build.source+':'+name);
+      assert.equal(actual,expected,'exact corrected shipped source blob '+name);
+      report.correctedProductBlobs[name]=actual;
+    }
     report.product={...pinned.build,entry:pinned.entry,stampSha256:pinned.stampSha256};
     report.scriptSha256=sha(fs.readFileSync(fileURLToPath(import.meta.url)));
     const {launchBrowser,startDistServer}=await import('./visual-audit.mjs');
@@ -167,7 +208,8 @@ async function main(){
       await settle();const f=await peek();
       assert.equal(f.state.t,0);
       if(initial)assert.deepEqual(f.state,initial.state,'actual resize changed the paused story state');
-      const next={viewport:f.viewport,stage:[f.view.width,f.view.height],view:f.view,sourceGuardMatches:eligible(f.view.width,f.view.height)};
+      const next={viewport:f.viewport,stage:[f.view.width,f.view.height],view:f.view,
+        expectedCorrectedFullFit:correctedFullFitExpected(f.view.width,f.view.height)};
       report.samples.push(next);return f;
     };
     await page.goto(host.origin+'/PhysForge/?model='+MODEL+'&preset='+PRESET,{waitUntil:'domcontentloaded'});
@@ -196,6 +238,7 @@ async function main(){
         geometry:info,chrome:f.chrome,nativeLabels:f.labels});return info;
     };
     const tall=await natural(768);report.at768=await original('01-native-1024x768-atwood-story',tall);
+    if(tall.view.height<=405)report.at768.holds.push('tall Story did not exercise the stage above the former seam');
     const edge=await boundedBoundary(natural,initial,tall);
     report.boundary={reached:edge.reached,triedViewportCssHeights:edge.tried,
       nearestCanvases:[edge.lo.view,edge.hi.view],nearestViewportHeights:[edge.lo.viewport[1],edge.hi.viewport[1]]};
@@ -205,21 +248,18 @@ async function main(){
       assert.equal(a.view.height,404);
       const ia=await original('02-native-story-edge-stage-404',a), b=await natural(edge.hi.viewport[1]);
       assert.equal(b.view.height,405);assert.equal(b.view.width,a.view.width);
-      assert.ok(ia.sourceGuardMatches);
       const ib=await original('03-native-story-edge-stage-405',b);
-      assert.equal(ib.sourceGuardMatches,false);
-      const ratio=ib.observed.ppm/ia.observed.ppm;
-      Object.assign(report.boundary,{before:ia,after:ib,actualAfterToBeforeLinearRatio:ratio,
-        conditionalCameraHold:ratio<.85?'OBSERVED_SHRINK_OVER_15_PERCENT_ON_INCREASING_ONE_CSS_PX':'NO_SHRINK_OVER_15_PERCENT_OBSERVED',
+      Object.assign(report.boundary,{before:ia,after:ib,...correctedBoundaryResult(ia,ib,a.view,b.view),
         limits:'Native CSS marks and full-page originals; interpretation/strict signoff separate. No Play, hidden stepping or source simulation.'});
     }
     report.served=await Promise.all(served);
     assert.ok(report.served.every(x=>!x.error)&&report.served.some(x=>x.hasExactPreset)&&report.served.some(x=>x.file==='index.html')&&
       report.served.some(x=>x.file===pinned.entry)&&report.served.some(x=>x.file.endsWith('.css')));
     assert.deepEqual(report.external,[]);assert.deepEqual(report.pageErrors,[]);
-    report.status=edge.reached?'NATIVE_1024x768_AND_EDGE_CAPTURED_NOT_STRICT':'NATIVE_1024x768_CAPTURED_EDGE_UNATTAINED_NOT_STRICT';
+    report.status=edge.reached?'NATIVE_CORRECTED_1024x768_AND_EDGE_CAPTURED_NOT_STRICT':'NATIVE_1024x768_CAPTURED_EDGE_UNATTAINED_NOT_STRICT';
     if(!edge.reached)process.exitCode=2;
-    if(report.originals.some(x=>x.geometry.holds.length)||report.boundary.conditionalCameraHold?.startsWith('OBSERVED_')){
+    if(report.at576.holds.length||report.originals.some(x=>x.geometry.holds.length)||
+      report.boundary.conditionalCameraHold?.startsWith('OBSERVED_')||report.boundary.continuityHolds?.length){
       report.status='ACTUAL_ATWOOD_STORY_VISUAL_HOLD_NOT_STRICT';process.exitCode=2;
     }
   }catch(e){report.status='FAILED_OR_INCOMPLETE_NOT_COUNTABLE';report.errors.push(String(e.stack??e));process.exitCode=1;}
