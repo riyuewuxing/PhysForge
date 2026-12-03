@@ -1,0 +1,26 @@
+{
+  "status": "EXPECTED_MISSING_BASELINE_CONFIRMED_NOT_PRODUCT_PASS",
+  "strict": false,
+  "run": 47229055458,
+  "source": "a8d870536ed13a4b01bdf4c7239ba6cf77f50a4f",
+  "product": "c031350ffbe67957265386a2b4aafe30667e57b3",
+  "archives": [
+    {
+      "id": 15786215656,
+      "name": "v4-B4-no-system-cjk-baseline-root",
+      "digest": "sha256:b166bd9e56bd1194ae94d256022db35487b4230ebeaeb7a96000d12a8d4a909f",
+      "base": "/",
+      "reportSha256": "38b78580bb89347225ea0d0fd3cfc39ca86f9d95318ba36f6b66c232c2123c54",
+      "distSha256": "12f596d67b1186f0760a2ae194bc37e098db30997bf1da6ac34bb76b952ed788"
+    },
+    {
+      "id": 15785281869,
+      "name": "v4-B4-no-system-cjk-baseline-pages",
+      "digest": "sha256:8bf4978b32bb9f950a74eabea661210677f5df11fbbd5d3c12698a20471a3f41",
+      "base": "/PhysForge/",
+      "reportSha256": "52c33790125462a0f7c70a7e754c253f9edb0902fe572cdf2621f1307fa8b85a",
+      "distSha256": "5f37d6e125e2927cd9c84003ca5ece3086cea4585a8a26ff528210a5871ea18e"
+    }
+  ],
+  "proof": "Both root and Pages archives independently downloaded, SHA and CRC checked. Han 0/16 system witnesses. Same native cold/offline full-page SHA 2ca1f657d1270f9f50131b82e087ac2573d2927f15590c6e180418cf38aadadf and Canvas SHA 36d2f37455e203e8629973f618e80aded5aed34f7d988c3f1a8281e0586dd431. Reviewed actual boxes in both DOM and Canvas. Stopped origin, fresh Chromium with HTTP cache disabled and page-target offline navigator=false, exact scoped Worker response. Negative control, not a font remedy or standalone."
+}
