@@ -1,0 +1,49 @@
+{
+  "harness": "f1284fc67fd9b9d05815d65eff187d636d992b30",
+  "productionRuntime": "60a74d5a08bdb2f0c4da1428985cd9b5c15abbda",
+  "sharedBuild": {
+    "source": "74bdf79f4e2f7b708755ed7852303e8910afaf05",
+    "run": "47047044985",
+    "indexSha256": "6aa52ac78a78841b7c12bc8e5d88cbd196f375c35f08c1d56e79dadcae6eb131",
+    "distSha256": "a38e8581ce9a27bf0381d1019ca08fc1521fdfefa457df91764a1c1dc5fa769b",
+    "entryGzipBytes": 332096
+  },
+  "evidence": {
+    "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47047470139/artifacts/15691471107",
+    "archiveSha256": "f3026b01d3e696531e9d323611d18c1babfd8d2f08df07fe9822e6cdbf1e6503",
+    "reportSha256": "2493e371b95ca5b727f9782a4ea4fe2795a3f6c66b8714f54476d62a1914f474",
+    "pngCount": 15,
+    "pngSha256": {
+      "halfspace-rotating-circles-before-entry.png": "64fa543fd6535f70824d47826c99d9bb02bafe7dc22b34e6dd5faece848f9a19",
+      "halfspace-rotating-circles-inside-field.png": "401a926deee54cb375a6a381ef29b0a19b41f32deb2cd6b29ead8b60065fcbf5",
+      "halfspace-rotating-circles-exit-pins.png": "35a211009945f8d2548a44624d933a01c533f661151a34fed477e4fcf762f47e",
+      "halfspace-rotating-circles-field-free.png": "eea1d7516e7c760bccb14cba1a223865f7078d16252d3273a1ecb05e4d009c99",
+      "halfspace-rotating-circles-paused-flat.png": "e3fd51180d3f675315279712f9f8b2e568a60697d9de243caf9cdebd744f3550",
+      "circle-scaling-circles-before-entry.png": "238a0d2c400b665d6fd723e7fa5e3967030ff27e0a3a745b15e8fded05244c9b",
+      "circle-scaling-circles-inside-field.png": "02e5ac02ad71595bdcad67881300d496fc85cbebf5a6a5f413a4dcdf95900067",
+      "circle-scaling-circles-exit-pins.png": "8df5e8d563b93d6ad4db5723f917831fafd09c802c27c482b9a689797c63ef5f",
+      "circle-scaling-circles-field-free.png": "cd1fed7b055d1179d4fa2141934b66b7c66aa5dd8f83d9454a9434179fb0c5ba",
+      "circle-scaling-circles-paused-flat.png": "78a224e059b7aaee08cf7dc2e92c4d14d2fdc0eabb8f592caa231814fc63fe60",
+      "misconception-lorentz-work-before-entry.png": "a66716a9fc8435275b2b88e230b072feea463c19abf3b936315bdeeadc7fc968",
+      "misconception-lorentz-work-inside-field.png": "d59a25c44f03b30cbcd0b82e140ebc6cbd214304bf12013a2a045b373427a887",
+      "misconception-lorentz-work-exit-pins.png": "ddd690005bb5b22d7f102a9368538bd15280633e678cad1f152469f366d1e72d",
+      "misconception-lorentz-work-field-free.png": "684e2d84cdb8121d21095d2d6413b263a6e0d6c5cc22c0aee14f18429096edbf",
+      "misconception-lorentz-work-paused-flat.png": "a8e9e2c990b2b063b67d772a6393ed714725a6738b53d2325ce6fec764947ea3"
+    }
+  },
+  "checkpoints": {
+    "halfspace-rotating-circles": {
+      "entryTheory": 0.028481613585431532,
+      "exitPins": 5
+    },
+    "circle-scaling-circles": {
+      "entryTheory": 0.12857142857142867,
+      "exitPins": 5
+    },
+    "misconception-lorentz-work": {
+      "entryTheory": 0.11646857029613435,
+      "exitPins": 1
+    }
+  },
+  "visualStatus": "NOT_SIGNED: representative 3D foreshortening and 2D event-label crowding require review; one 1440×900 software-WebGL viewport only."
+}

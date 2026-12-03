@@ -1,6 +1,6 @@
 # PhysForge V4 · 发布候选验收交接
 
-**施工检查点，未达到 Sol 正式验收条件。** 当前已核验生产候选为 `195e1643eb53a48fa62837211d8f29fe08cfc8c1`，同运行时代码的共享布局归档源是 `30e208cdaab9d6a0160de79bc7251466842079bb`。以下历史证据保持原绑定，不用旧照片冒充最新候选。[最新 M06 证据](v4-m06-inset-evidence.json)与[最新 T08/M01 验证索引](v4-m01-t08-latest-archive-index.json)已对档；后续以[施工台账](V4_DOT_REMAINING_PROGRESS.md)、[逐模型契约](V4_DOT_MODEL_VISUAL_CONTRACTS.md)和[逐预设原图台账](v4-visual-qualification-ledger.tsv)为准。
+**施工检查点，未达到 Sol 正式验收条件。** 当前已核验生产候选为 `60a74d5a08bdb2f0c4da1428985cd9b5c15abbda`，同运行时代码的共享布局归档源为 `74bdf79f4e2f7b708755ed7852303e8910afaf05`。按版本保留[最新 T08 归档索引](v4-t08-post-w02-archive-index.json)、[单缝长时证据](v4-w02-soft-source-exact-evidence.json)、[B1 场区证据](v4-b1-boundaries-exact-evidence.json)和[历史 T08/M01 验证索引](v4-m01-t08-latest-archive-index.json)；旧图不冒充最新候选。以[施工台账](V4_DOT_REMAINING_PROGRESS.md)、[逐模型契约](V4_DOT_MODEL_VISUAL_CONTRACTS.md)和[逐预设台账](v4-visual-qualification-ledger.tsv)为准。
 
 ## 已实现及证实（含历史基线）
 
@@ -8,7 +8,10 @@
 - T03：S04 扩大有效历史，保留真实端点；大屏速度箭头和读数避开教学区域，不改积分器。三预设时序及 [22 张已核验原图](https://github.com/riyuewuxing/PhysForge/actions/runs/46929339903/artifacts/15634405448)。四旗舰 E04/B3/B2/E10 用真正金图对应模式；E10 修正 UHD 标题/图例冲突，E04/B3/B2 接入大屏标记尺寸。
 - T04–T07：在同一可追溯生产基线 `e01c4f0` 上对账 43 模型、259 条预设；258 项真实浏览器采证，1 项明确不验。初始/后期工作台与全屏进入目视筛查，证据链接逐行可查。不等于逐事件或严格目视签字。T04 有霍曼第二次变轨、追及和摆周期代表；T05–T07 有针对性独立物理断言，不覆盖所有模式。
 - M11：最新候选测量实际标题、公式与控件，单独适配物理摆和参考卡，手动镜头不被接管。4 个实际预设、四档视口的 [16 张 GitHub 原图和读数](https://github.com/riyuewuxing/PhysForge/actions/runs/46933699078/artifacts/15635246290) 已验 SHA；暂停进全屏状态精确一致。在 1080p 小角摆杆约 400px，4K 约 833px。
-- FDTD：最新候选 [3/3](https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530)；6 项、33 张有 SHA 的原图核实。五个有效几何实际观测接收屏开始累计前后，初次出现非零接收估计；无效重叠确实拒绝推进。不是稳态衍射角或完整波前时序认证。
+- FDTD：历史候选 [3/3](https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530)；6 项、33 张有 SHA 的原图核实。五个有效几何实际观测接收屏开始累计前后，初次出现非零接收估计；无效重叠确实拒绝推进。不是稳态衍射角或完整波前时序认证。
+- W02 当前候选：单缝改用加性源片后，同构建实际浏览器长时窗口末两次变化率为 0.152% 和 0.221%，核验 24 张原图；不推定真实远场衍射角。
+- T08 当前候选：主站与 Pages 双路径离线重载、导出与 1,277 项范围内测试通过；43 模型四档两视图共 344 张布局原图，另有 1 张 CJK 探针图；42 个独立页禁网操作。20 份 T08 归档已逐一比对 ZIP 摘要和内部证据，未替代严格目视或真实设备验证。
+- B1 当前候选：半平面／圆形／矩形出界补测 3 个预设，15 张 1440×900 软件 WebGL 原图摘要已核验；类投影目视尚未签字。
 - T08 历史候选 `dcd04be` [根路径与 Pages 2/2](https://github.com/riyuewuxing/PhysForge/actions/runs/46933851467)：两个路径实际过作用域/离线重载，真实 PNG 和 WebM，独立 B1 切片。132 个 scoped 测试文件、1274 个测试全通过，typecheck、packs/scenes/vault 通过。两份范围混合测试文件未运行，不冒称无排除全量。
 - T08 历史同候选 [43 × 4 × 2 自动布局矩阵](https://github.com/riyuewuxing/PhysForge/actions/runs/46933851458) 12/12。四档 CSS 视口和工作台/全屏采用默认或明确民用预设；这不是逐预设复跑，也不是全部标签已原图签字。已下载核验 172 组合、344 原图哈希、零自动布局问题；完整浏览器未使用用户真机。
 
