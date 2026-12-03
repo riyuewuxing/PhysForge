@@ -1,24 +1,18 @@
-name: V4 B2 classroom visuals and M04 lesson boundaries
+name: V4 M04 classroom boundaries (focused directed evidence)
 on:
   push:
     branches: ['cloud/v4-visual-requalification-t02-dot']
     paths:
-      - '.github/workflows/v4-visual-requalification-b2-m04.yml'
-      - 'scripts/requalification-b2-visual-closure.mjs'
       - 'scripts/requalification-m04-classroom-boundaries.mjs'
 permissions:
   contents: read
   actions: read
 jobs:
   classroom:
-    strategy:
-      fail-fast: false
-      matrix:
-        audit: [b2-visual-closure, m04-classroom-boundaries]
     runs-on: ubuntu-latest
     timeout-minutes: 9
     env:
-      PHYSFORGE_PRODUCT_SHA: 9eb3213c6ede4e9a0beadb3d89b682b9005ac194
+      PHYSFORGE_PRODUCT_SHA: 7339382ed35e83d857400e9cd3e3d9433162bda0
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,14 +31,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47127026280
+          run-id: 47128439485
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47127026280
+          run-id: 47128439485
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
@@ -57,11 +51,11 @@ jobs:
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
       - name: Record classroom interactions and applicable physical boundaries
         timeout-minutes: 5
-        run: node scripts/requalification-${{ matrix.audit }}.mjs
+        run: node scripts/requalification-m04-classroom-boundaries.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-${{ matrix.audit }}-evidence
-          path: artifacts/requalification-${{ matrix.audit }}/
+          name: v4-m04-classroom-boundaries-evidence
+          path: artifacts/requalification-m04-classroom-boundaries/
           if-no-files-found: warn
           retention-days: 14
