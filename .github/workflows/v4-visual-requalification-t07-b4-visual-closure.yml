@@ -1,4 +1,4 @@
-name: V4 B4 classroom live motion and layout closure
+name: V4 B4 caption separation three classroom reruns
 on:
   push:
     branches: ['cloud/v4-visual-requalification-t02-dot']
@@ -11,9 +11,14 @@ permissions:
 jobs:
   mechanics:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [elastic-equal-mass, inelastic-collision, incline-slide-impact]
     env:
-      PHYSFORGE_PRODUCT_SHA: 8048394782d7d4d2d924ae49f1aa91d95d7ea704
+      PHYSFORGE_B4_PRESET: ${{ matrix.preset }}
+      PHYSFORGE_PRODUCT_SHA: 386f546add0c86d5c335a25cff81be365bcf784f
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,14 +37,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47189792560
+          run-id: 47196392188
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47189792560
+          run-id: 47196392188
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
@@ -50,13 +55,13 @@ jobs:
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
       - name: Use available Chromium
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-      - name: Capture exact live motion, event originals and workbench layout for five classroom presets
+      - name: Recheck actual labels only where the presentation fix applies
         timeout-minutes: 14
         run: node scripts/requalification-b4-visual-closure.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-B4-classroom-live-motion-layout-evidence
+          name: v4-B4-label-${{ matrix.preset }}-evidence
           path: artifacts/requalification-b4-visual-closure/
           if-no-files-found: error
           retention-days: 14
