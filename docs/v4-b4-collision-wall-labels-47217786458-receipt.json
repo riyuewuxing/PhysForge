@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "run": 47217786458,
+  "artifact": 15780920062,
+  "zipSha256": "c64aa07647f753f8dddb1679e4d667120e7b8615ee20fbfe309d5e9e42555883",
+  "priorFullLane": 47214994555,
+  "scope": "Actual right-wall label and m₂ hover on both compact docked 1280×720 chalkboard presets only",
+  "proof": {
+    "reportSha": "aa7d67bb01ab9358782a64f9a9a0376ab346f2c67d0ff0832834e14e8b9513b7",
+    "source": "0ae128832a49fc879325fae432dddb9ba69296a8",
+    "product": {
+      "source": "0c8a2ed4e6b5e908eea40abf6b624d894733caa8",
+      "run": "47216474251",
+      "indexSha256": "5ecb1eaf750012904078ca34972542bc1b7aaebba2f2d29fb2e893b6e15b65c6",
+      "distSha256": "f07d352dd9884dc871dcc14d4e64bf28723b691c0655d65635e6e10225f314bd",
+      "entryGzipBytes": 336606
+    },
+    "browser": "158.0.8127.88",
+    "rows": [
+      {
+        "preset": "elastic-equal-mass",
+        "summary": {
+          "observedSamples": 109,
+          "firstLaterRightWall": {
+            "from": 1.799999999999995,
+            "to": 1.812499999999995,
+            "incoming": 2.5999999046325684,
+            "outgoing": -2.5999999046325684,
+            "rightGapM": [
+              0.023293951069480002,
+              9.622659927976167e-8
+            ]
+          },
+          "pausedT": 1.812499999999995,
+          "limits": "Right-wall native canvas and trusted mouse hover only, not a first-transfer, left-wall or full visual sign-off.",
+          "dotCanvasPx": [
+            854.1771991102001,
+            291.29909063894536
+          ],
+          "trustedHoverAtClientPx": {
+            "x": 855,
+            "y": 368
+          },
+          "hoverExitClientPx": {
+            "x": 473,
+            "y": 278
+          },
+          "minimumIdleRightClearancePx": 5.999980685077162,
+          "minimumHoverRightClearancePx": 5.999980685077162
+        }
+      },
+      {
+        "preset": "inelastic-collision",
+        "summary": {
+          "observedSamples": 238,
+          "firstLaterRightWall": {
+            "from": 3.9458333333334243,
+            "to": 3.962500000000092,
+            "incoming": 0.8666666746139526,
+            "outgoing": 0,
+            "rightGapM": [
+              0.013448402781382068,
+              -0.00006017599157736212
+            ]
+          },
+          "pausedT": 3.962500000000092,
+          "limits": "Right-wall native canvas and trusted mouse hover only, not a first-transfer, left-wall or full visual sign-off.",
+          "dotCanvasPx": [
+            854.183979372435,
+            291.2990839390815
+          ],
+          "trustedHoverAtClientPx": {
+            "x": 855,
+            "y": 368
+          },
+          "hoverExitClientPx": {
+            "x": 473,
+            "y": 278
+          },
+          "minimumIdleRightClearancePx": 5.999980685077162,
+          "minimumHoverRightClearancePx": 5.999980685077162
+        }
+      }
+    ],
+    "originals": [
+      [
+        "elastic-equal-mass--first-visible-right-wall-response.png",
+        [
+          944,
+          582
+        ],
+        "a4adcf7c90cb36e73a0e5aa8d2b1031835cca7d5bd1f8f37fdd1fd6984524f63"
+      ],
+      [
+        "elastic-equal-mass--near-right-wall-inbound.png",
+        [
+          944,
+          582
+        ],
+        "f53d9412a28ce2de3f3fd14dc64e375fd644269bb1f816325cb2b5bd69e92cc6"
+      ],
+      [
+        "elastic-equal-mass--wall-hover-full-page-1280x720.png",
+        [
+          1280,
+          720
+        ],
+        "3be6faf4ea13235a37b1e0f48464c60ce8b8e0006bb26f342c7b4912f845280d"
+      ],
+      [
+        "elastic-equal-mass--wall-paused-after-hover.png",
+        [
+          944,
+          582
+        ],
+        "a4adcf7c90cb36e73a0e5aa8d2b1031835cca7d5bd1f8f37fdd1fd6984524f63"
+      ],
+      [
+        "elastic-equal-mass--wall-paused-hover.png",
+        [
+          944,
+          582
+        ],
+        "a1cbaeb7a4b6e72f607fb1ca25db5f76f295a754d5cb2987ea0820b90f87441b"
+      ],
+      [
+        "elastic-equal-mass--wall-paused-idle.png",
+        [
+          944,
+          582
+        ],
+        "a4adcf7c90cb36e73a0e5aa8d2b1031835cca7d5bd1f8f37fdd1fd6984524f63"
+      ],
+      [
+        "inelastic-collision--first-visible-right-wall-response.png",
+        [
+          944,
+          582
+        ],
+        "c4ba2cbd675ecd8a62414c51b7ff96db937d23c799fc2a3568c829d264a1171d"
+      ],
+      [
+        "inelastic-collision--near-right-wall-inbound.png",
+        [
+          944,
+          582
+        ],
+        "150e7e1025332c818f694880aab27b69730b7d154b3a123f409d365d7b00cb79"
+      ],
+      [
+        "inelastic-collision--wall-hover-full-page-1280x720.png",
+        [
+          1280,
+          720
+        ],
+        "fb0af3b9b3dc60118dbc077b4a0d6f559298f864e45fd7bbc310f7bc14c0ca60"
+      ],
+      [
+        "inelastic-collision--wall-paused-after-hover.png",
+        [
+          944,
+          582
+        ],
+        "c4ba2cbd675ecd8a62414c51b7ff96db937d23c799fc2a3568c829d264a1171d"
+      ],
+      [
+        "inelastic-collision--wall-paused-hover.png",
+        [
+          944,
+          582
+        ],
+        "bdcd6cd86219f979398735f2fa9ecbd98ecad3f006134b9477c0ad3b1411d2b5"
+      ],
+      [
+        "inelastic-collision--wall-paused-idle.png",
+        [
+          944,
+          582
+        ],
+        "c4ba2cbd675ecd8a62414c51b7ff96db937d23c799fc2a3568c829d264a1171d"
+      ]
+    ]
+  },
+  "rootVisualReadback": "Verified 12 screenshot hashes and inspected the two real paused-hover originals. Pink speed and mass tooltip are legible and inboard of steel; close prior right-wall label hold. No claim of full model strict, actual left-wall coverage or all view modes."
+}
