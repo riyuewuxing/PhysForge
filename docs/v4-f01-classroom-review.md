@@ -1,6 +1,6 @@
 # F01 classroom visual review checkpoint
 
-Target: eight presets on the exact shared production build `e9fdce528c1aebd1e801fb43bc7727d615cbed01`. The independent physical-oracle precedent is [47087940972](https://github.com/riyuewuxing/PhysForge/actions/runs/47087940972/artifacts/15709537420). Candidate browser review used 1920×1080, both workbench and fullscreen at each identical paused physical state. The new script captures 35 pairs (70 original PNGs), compares all reported state while entering/exiting fullscreen, and tests play, pause, one step, reset and real numeric controls as applicable. GitHub reproduction is pending at this checkpoint.
+Target: eight presets on the exact shared production build `e9fdce528c1aebd1e801fb43bc7727d615cbed01`. The independent physical-oracle precedent is [47087940972](https://github.com/riyuewuxing/PhysForge/actions/runs/47087940972/artifacts/15709537420). Candidate browser review used 1920×1080, both workbench and fullscreen at each identical paused physical state. The new script captures 35 pairs (70 original PNGs), compares all reported state while entering/exiting fullscreen, and tests play, pause, one step, reset and real numeric controls as applicable. [GitHub reproduction](https://github.com/riyuewuxing/PhysForge/actions/runs/47097331802/artifacts/15714130869) passed. ZIP and all 70 source PNGs were read back, with SHA-256, dimensions and the 35 paired states verified. See `v4-f01-classroom-exact-evidence.json`.
 
 | Original master criterion | This F01 increment |
 | --- | --- |
