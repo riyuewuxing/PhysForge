@@ -3,6 +3,7 @@ import { verticalCircularStoryDecks } from './storyDecks.js';
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { verticalDiagram,verticalForceVectors,verticalInitialView,fitVerticalViewport,verticalBoundsFit,type VerticalRole } from './diagram.js';
 import { flightSegmentBox,placeFlightContext,type FlightBox } from './flightContext.js';
+import { placeReleaseInset,releaseInsetGeometry } from './releaseInset.js';
 import { verticalCircularPresets } from './presets.js';
 import {
   checkInvariants,
@@ -248,8 +249,9 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
     // Keep the optional local-view hint out of physical strokes and ordinary labels.
     if(s.derailed&&s.release){
       const ball=m.toScreen(s.x,s.y),release=m.toScreen(s.release.x,s.release.y);
-      if(ball.x>=0&&ball.x<=vp.width&&ball.y>=0&&ball.y<=vp.height&&
-        (release.x<0||release.x>vp.width||release.y<0||release.y>vp.height)){
+      const outside=release.x<0||release.x>vp.width||release.y<0||release.y>vp.height;
+      const zoom=layers.has('track')&&(outside||m.len(p.radius)<55);
+      if(zoom||(outside&&ball.x>=0&&ball.x<=vp.width&&ball.y>=0&&ball.y<=vp.height)){
         ctx.save();
         const obstacles:FlightBox[]=resolveLabelBoxes(visibleLabels,(text,font)=>{
           ctx.font=font??'600 13px system-ui, sans-serif';return ctx.measureText(text).width;
@@ -268,9 +270,30 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
             obstacles.push({...c,width:2*r,height:2*r});
           }
         }
+        const inset=zoom?placeReleaseInset(vp,{width:194,height:144},obstacles):null;
+        if(inset){
+          const {x,y,width:w,height:h}=inset;
+          ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,7);
+          ctx.fillStyle=paper?'#f1f5f9':'#172233';ctx.fill();
+          ctx.lineWidth=1;ctx.strokeStyle=paper?'#94a3b8':'#475569';ctx.stroke();
+          ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=palette.ink;
+          ctx.font='600 14px sans-serif';ctx.fillText('脱轨点局部放大',x,y-53);
+          ctx.font='12px sans-serif';ctx.fillText('仅示事件邻域 · 非主图比例',x,y+52);
+          const {track,tangent}=releaseInsetGeometry(s.release,p.trackMode==='outer-dome');
+          const cy=y-1,r=46;
+          ctx.strokeStyle=palette.track;ctx.lineWidth=3;ctx.beginPath();
+          track.forEach((point,i)=>{const u=x+r*point.x,v=cy+r*point.y;if(i===0)ctx.moveTo(u,v);else ctx.lineTo(u,v);});ctx.stroke();
+          if(tangent&&layers.has('construction')){
+            const ex=x+tangent.x*31,ey=cy+tangent.y*31,a=Math.atan2(tangent.y,tangent.x);
+            ctx.strokeStyle=palette.velocity;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,cy);ctx.lineTo(ex,ey);
+            for(const delta of [-.48,.48]){ctx.moveTo(ex,ey);ctx.lineTo(ex-8*Math.cos(a+delta),ey-8*Math.sin(a+delta));}
+            ctx.stroke();
+          }
+          ctx.strokeStyle=palette.event;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,cy,5,0,2*Math.PI);ctx.stroke();
+        }
         const text='局部视野：脱轨点在画面外';
         ctx.font='600 13px sans-serif';
-        const box=placeFlightContext(ball,Math.ceil(ctx.measureText(text).width)+16,24,vp,obstacles);
+        const box=!inset&&outside?placeFlightContext(ball,Math.ceil(ctx.measureText(text).width)+16,24,vp,obstacles):null;
         if(box){
           ctx.beginPath();ctx.roundRect(box.x-box.width/2,box.y-box.height/2,box.width,box.height,5);
           ctx.fillStyle=paper?'#f1f5f9':'#172233';ctx.fill();
