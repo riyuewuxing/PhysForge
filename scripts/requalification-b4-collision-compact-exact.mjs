@@ -11,7 +11,10 @@ const model='builder-mechanics-lab',scenario='elastic-collision';
 const presets=[{id:'elastic-equal-mass',mass2:1,restitution:1},{id:'inelastic-collision',mass2:2,restitution:0}];
 const compact={width:1280,height:720},wide={width:3840,height:2160};
 const script='scripts/requalification-b4-collision-compact-exact.mjs',helper='scripts/visual-audit.mjs';
-const out='artifacts/requalification-b4-collision-compact-exact',dist='apps/web/dist';
+const scope=process.env.V4_B4_COLLISION_SCOPE??'compact-exact';
+assert.ok(['compact-exact','wall-labels'].includes(scope),'Unknown B4 collision proof scope: '+scope);
+const wallLabels=scope==='wall-labels';
+const out='artifacts/requalification-b4-collision-'+scope,dist='apps/web/dist';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const near=(actual,expected,tolerance,label)=>assert.ok(
@@ -63,7 +66,7 @@ function wallResponse(vx,incident,restitution){
   return restitution===1?vx<-.25*incident:Math.abs(vx)<.45*incident;
 }
 
-function installPaintProbe(g,wallChanged){
+function installPaintProbe(g,wallChanged,labelsOnly){
   const get=id=>document.querySelector('[data-testid="'+id+'"]');
   const canvas=()=>get('simulation-canvas');
   const proto=CanvasRenderingContext2D.prototype,paints=new WeakMap();
@@ -71,8 +74,11 @@ function installPaintProbe(g,wallChanged){
   const allowed=['elastic-equal-mass','inelastic-collision'].includes(new URLSearchParams(location.search).get('preset'));
   const relevant=c=>allowed&&c?.dataset?.testid==='simulation-canvas'&&get('app-shell')?.dataset.modelId==='builder-mechanics-lab';
   const colors=new Map([['#38bdf8','blue'],['#f472b6','pink'],['#475569','metal']]);
-  let hookError=null;
-  for(const name of ['beginPath','arc','fill','fillRect','fillText']){
+  let hookError=null,pointer=null;
+  if(labelsOnly)window.addEventListener('pointermove',e=>{
+    if(e.target===canvas())pointer={x:e.clientX,y:e.clientY,type:e.pointerType,trusted:e.isTrusted,buttons:e.buttons};
+  },{capture:true});
+  for(const name of ['beginPath','arc','fill','fillRect','fillText',...(labelsOnly?['roundRect']:[])]){
     native[name]=proto[name];
     proto[name]=function(...args){
       const result=native[name].apply(this,args);
@@ -88,8 +94,17 @@ function installPaintProbe(g,wallChanged){
         }
         const p=paints.get(c);
         if(!p)return result;
-        const color=typeof this.fillStyle==='string'?colors.get(this.fillStyle.toLowerCase()):null;
-        if(name==='beginPath')p.arc=null;
+        const fill=typeof this.fillStyle==='string'?this.fillStyle.toLowerCase():null;
+        const color=colors.get(fill);
+        const adjacentCard=p.lastCard;
+        if(labelsOnly)p.lastCard=null;
+        if(name==='beginPath'){p.arc=null;if(labelsOnly)p.round=null;}
+        if(labelsOnly&&name==='roundRect'){
+          p.round=box([pt(x,y),pt(x+w,y),pt(x,y+h),pt(x+w,y+h)]);
+        }
+        if(labelsOnly&&name==='fill'&&p.round&&/^rgba\(11,\s*15,\s*23,\s*0\.90*\)$/.test(fill??'')){
+          p.lastCard={...p.round,fill};
+        }
         if(name==='arc'&&Math.abs(h)<1e-8&&Math.abs(args[4]-2*Math.PI)<1e-8){
           const [cx,cy]=pt(x,y),rx=w*Math.hypot(m.a,m.c),ry=w*Math.hypot(m.b,m.d);
           p.arc={kind:'disc',cx,cy,rx,ry,l:cx-rx,r:cx+rx,u:cy-ry,b:cy+ry};
@@ -98,9 +113,11 @@ function installPaintProbe(g,wallChanged){
         if(name==='fillRect'&&color==='metal')p.bodies.push({kind:'rect',color,...box([pt(x,y),pt(x+w,y),pt(x,y+h),pt(x+w,y+h)])});
         if(name==='fillText'&&typeof x==='string'&&/^(球[12]\b|m₂=|引擎状态：)/u.test(x)){
           const info=this.measureText(x),velocity=/vₓ=([-−]?\d+(?:\.\d+)?)\s*m\/s/u.exec(x)?.[1];
+          const left=y-info.actualBoundingBoxLeft,right=y+info.actualBoundingBoxRight;
+          const top=w-info.actualBoundingBoxAscent,bottom=w+info.actualBoundingBoxDescent;
           p.labels.push({text:x,font:this.font,...(velocity===undefined?{}:{velocity:Number(velocity.replace('−','-'))}),
-            ...box([pt(y-info.actualBoundingBoxLeft,w-info.actualBoundingBoxAscent),
-              pt(y+info.actualBoundingBoxRight,w+info.actualBoundingBoxDescent)])});
+            ...box([pt(left,top),pt(right,top),pt(left,bottom),pt(right,bottom)]),
+            ...(labelsOnly?{fill,card:x.startsWith('m₂=')?adjacentCard??null:null}:{})});
         }
       }catch(error){hookError=String(error);}
       return result;
@@ -121,8 +138,30 @@ function installPaintProbe(g,wallChanged){
       overlays:['fullscreen-title','fullscreen-formula','fullscreen-controls','right-control-panel','floating-scope-dock','topbar']
         .map(id=>[id,get(id)]).filter(([,element])=>element?.getClientRects().length)
         .map(([id,element])=>({id,...rect(element.getBoundingClientRect())})),
-      paint:{bodies:p.bodies,labels:p.labels}
+      paint:{bodies:p.bodies,labels:p.labels},
+      ...(labelsOnly?{pointer,cursor:c.style.cursor}:{})
     };
+  }
+  // Confirm colored ink on the original page canvas, within the actual glyph bounds.
+  // This does not claim to segment the whole scene into text and non-text pixels.
+  function pose(){
+    const c=canvas(),view=peek(),ctx=c.getContext('2d');
+    const raster=view.paint.labels.filter(q=>q.text.startsWith('m₂=')||Number.isFinite(q.velocity)).map(q=>{
+      if(!/^#[0-9a-f]{6}$/.test(q.fill??''))return {text:q.text,pixels:0};
+      const rgb=[1,3,5].map(i=>Number.parseInt(q.fill.slice(i,i+2),16));
+      const l=Math.max(0,Math.floor(q.l)),r=Math.min(c.width,Math.ceil(q.r));
+      const u=Math.max(0,Math.floor(q.u)),b=Math.min(c.height,Math.ceil(q.b));
+      if(!(r>l&&b>u))return {text:q.text,pixels:0};
+      const data=ctx.getImageData(l,u,r-l,b-u).data;
+      let n=0,minX=r,maxX=l,minY=b,maxY=u;
+      for(let i=0;i<data.length;i+=4){
+        if(data[i+3]<220||!rgb.every((ch,j)=>Math.abs(ch-data[i+j])<=14))continue;
+        const x=l+i/4%(r-l),y=u+Math.floor(i/4/(r-l));
+        n++;minX=Math.min(x,minX);maxX=Math.max(x,maxX);minY=Math.min(y,minY);maxY=Math.max(y,maxY);
+      }
+      return {text:q.text,pixels:n,bounds:n?{l:minX,r:maxX+1,u:minY,b:maxY+1}:null};
+    });
+    return {view,raster,png:c.toDataURL('image/png')};
   }
   function clonePixels(src,reuse){
     const bmp=reuse??document.createElement('canvas');
@@ -139,18 +178,19 @@ function installPaintProbe(g,wallChanged){
     const c=canvas(),v=peek();
     if(!v||v.state.t!==0||v.state.rapierActive!==1||v.mode!=='fullscreen'||v.formulaLayout!=='docked'||
       v.viewport.join('x')!=='1280x720'||v.theme!=='chalkboard')throw Error('Unbound compact collision start');
-    const r={rows:[],images:new Map(),complete:false,error:null,first:null,settled:null,inbound:null,wall:null};
+    const r={rows:[],samples:0,images:new Map(),complete:false,error:null,first:null,settled:null,inbound:null,wall:null};
     run=r;
     const capture=(name,view,pixels)=>{
       if(r.images.has(name))throw Error('Named original frame was already saved: '+name);
       r.images.set(name,{name,view,bmp:clonePixels(pixels)});
     };
     function push(view,geom){
-      r.rows.push({...view,geometry:geom,paintWallMs:performance.now()});
+      r.samples++;
+      if(!labelsOnly)r.rows.push({...view,geometry:geom,paintWallMs:performance.now()});
     }
-    let previous={view:v,bmp:clonePixels(c),geo:g(v)};
+    let previous={view:v,bmp:labelsOnly?null:clonePixels(c),geo:g(v)};
     push(v,previous.geo);
-    capture('initial',v,c);
+    if(!labelsOnly)capture('initial',v,c);
     function sample(){
       if(r.complete||r.error)return;
       try{
@@ -159,16 +199,18 @@ function installPaintProbe(g,wallChanged){
           f.viewport.join('x')!=='1280x720'||f.backing.join('x')!==v.backing.join('x'))throw Error('Route or stage changed during live capture');
         if(s.t<prior.t)throw Error('Live time regressed');
         if(s.t===prior.t)return;
-        if(s.t>6.75||r.rows.length>=730)throw Error('Bounded live wait ended without both collision brackets');
+        if(s.t>6.75||r.samples>=730)throw Error('Bounded live wait ended without both collision brackets');
         const q=g(f),vx=s.secondaryVx;
         push(f,q);
         if(r.first===null&&vx>.10&&prior.secondaryVx<=.10){
-          capture('last-no-visible-transfer',previous.view,previous.bmp);
-          capture('first-visible-transfer',f,c);
+          if(!labelsOnly){
+            capture('last-no-visible-transfer',previous.view,previous.bmp);
+            capture('first-visible-transfer',f,c);
+          }
           r.first={from:prior.t,to:s.t};
         }
         if(r.first&&r.settled===null&&s.t>=r.first.to+.14){
-          capture('isolated-after-transfer',f,c);
+          if(!labelsOnly)capture('isolated-after-transfer',f,c);
           r.settled=s.t;
         }
         if(r.settled!==null&&r.wall===null&&s.t>r.first.to+.36){
@@ -182,14 +224,14 @@ function installPaintProbe(g,wallChanged){
             r.wall={from:r.inbound.view.state.t,to:s.t};
           }
         }
-        if(r.wall&&s.t>=r.wall.to+.17){
-          capture('after-right-wall',f,c);
+        if(r.wall&&(labelsOnly||s.t>=r.wall.to+.17)){
+          if(!labelsOnly)capture('after-right-wall',f,c);
           const button=play();
           if(button?.getAttribute('aria-label')!=='暂停')throw Error('Actual fullscreen pause control was not available');
           button.click();
           r.complete=true;
         }
-        previous={view:f,geo:q,bmp:r.first?previous.bmp:clonePixels(c,previous.bmp)};
+        previous={view:f,geo:q,bmp:(labelsOnly||r.first)?previous.bmp:clonePixels(c,previous.bmp)};
       }catch(error){r.error=String(error);}
     }
     r.observer=new MutationObserver(sample);
@@ -198,10 +240,10 @@ function installPaintProbe(g,wallChanged){
   function finish(){
     if(!run)return null;
     const r=run;run=null;r.observer.disconnect();
-    return {rows:r.rows,complete:r.complete,error:r.error,first:r.first,wall:r.wall,
+    return {rows:r.rows,samples:r.samples,complete:r.complete,error:r.error,first:r.first,wall:r.wall,
       frames:Array.from(r.images.values(),({name,view,bmp})=>({name,view,png:bmp.toDataURL('image/png')}))};
   }
-  window.__pfB4CompactCollision={peek,arm,finish,finished:()=>run?.complete||run?.error};
+  window.__pfB4CompactCollision={peek,arm,finish,finished:()=>run?.complete||run?.error,...(labelsOnly?{pose}:{})};
 }
 
 const intersects=(a,b)=>Math.min(a.r,b.r)-Math.max(a.l,b.l)>2&&Math.min(a.b,b.b)-Math.max(a.u,b.u)>2;
@@ -302,6 +344,82 @@ function checkTrace(row,spec,receipt,paused){
     limits:'Observed rendered brackets, not exact contact timestamps; the finite wall can exchange horizontal momentum. No persistent weld inferred.'};
 }
 
+// Conservative rectangle separation: true by at least one measured CSS direction.
+const boxGap=(a,b)=>Math.max(a.l-b.r,b.l-a.r,a.u-b.b,b.u-a.b);
+const contains=(outer,inner,pad=0)=>inner.l>=outer.l+pad&&inner.r<=outer.r-pad&&
+  inner.u>=outer.u+pad&&inner.b<=outer.b-pad;
+const compactMassInk=v=>v?.paint.labels.find(q=>q.text.startsWith('m₂='));
+
+function checkWallLabelPaint(v,spec,hovered=false){
+  assert.equal(v.mode,'fullscreen');assert.equal(v.formulaLayout,'docked');assert.equal(v.theme,'chalkboard');
+  assert.equal(v.auto,'true');assert.equal(v.dpr,1);
+  assert.deepEqual(v.viewport,[compact.width,compact.height]);
+  near(v.canvas.r-v.canvas.l,v.backing[0],1,'Actual native/CSS stage width');
+  near(v.canvas.b-v.canvas.u,v.backing[1],1,'Actual native/CSS stage height');
+  assert.equal(v.state.rapierActive,1);
+  const arena=geometry(v),{left,right,balls,ppm}=arena;
+  const speed=[1,2].map(i=>v.paint.labels.filter(q=>q.text.startsWith('球'+i+' ')&&Number.isFinite(q.velocity)));
+  const mass=v.paint.labels.filter(q=>q.text.startsWith('m₂='));
+  assert.deepEqual([speed[0].length,speed[1].length,mass.length],[1,1,1],'Require both actual signed readouts and one mass caption');
+  const [s1,s2]=speed.map(q=>q[0]),[m]=mass;
+  assert.equal(m.text,'m₂='+spec.mass2.toFixed(1)+'kg');
+  near(s1.velocity,v.state.primaryVx,.006,'Signed ball 1 ink versus same-frame value');
+  near(s2.velocity,v.state.secondaryVx,.006,'Signed ball 2 ink versus same-frame value');
+  const bounds={l:0,r:v.backing[0],u:0,b:v.backing[1]};
+  const requireInside=(label,q)=>{
+    assert.ok(finiteBox(q)&&q.r>q.l&&q.b>q.u&&contains(bounds,q),'Clipped native canvas bounds: '+label+' '+JSON.stringify(q));
+    const clearance={leftPx:q.l-left.r,rightPx:right.l-q.r};
+    assert.ok(clearance.leftPx>=5&&clearance.rightPx>=5,
+      label+' crosses the inboard margin of actual painted steel: '+JSON.stringify(clearance));
+    assert.ok(balls.every(ball=>boxGap(q,ball)>=1),label+' intersects an actual sphere bound');
+    for(const ob of v.overlays)assert.ok(boxGap(translate(q,v.canvas),ob)>=0,label+' intersects '+ob.id);
+    return clearance;
+  };
+  const inks=[s1,s2,m],clearance=inks.map(q=>({text:q.text,...requireInside(q.text,q)}));
+  for(let i=0;i<inks.length;i++)for(let j=0;j<i;j++){
+    assert.ok(boxGap(inks[i],inks[j])>=1,'Visible labels overlap: '+inks[i].text+' / '+inks[j].text);
+  }
+  const dots=v.paint.bodies.filter(q=>q.kind==='disc'&&q.color==='pink'&&q.rx>=6&&q.rx<=10);
+  assert.equal(dots.length,1,'Expected one actual small m₂ control fill distinct from the pink sphere');
+  const [dot]=dots;
+  near(dot.rx,hovered?9:7,.12,'Rendered m₂ control radius distinguishes idle and hover');
+  near(dot.cx,balls[1].cx,.12,'Actual control preserves horizontal ball anchor');
+  near(dot.cy,balls[1].u-.5*ppm,.15,'Actual control preserves the half-meter gap above sphere top');
+  assert.ok(inks.every(q=>boxGap(q,dot)>=1),'A label crosses the actual mass control dot');
+  // The margin holds relative to both walls; this run deliberately puts the
+  // target at the RIGHT wall only, so the selected caption side is visibly left.
+  assert.ok(m.r<dot.l,'Near-right mass caption did not point inward');
+  let tooltip=null;
+  if(hovered){
+    assert.ok(m.card&&contains(m.card,m,2),'Full real rounded tooltip must enclose its ink');
+    tooltip={box:m.card,...requireInside('hover tooltip card',m.card)};
+    assert.ok(boxGap(m.card,s1)>=1&&boxGap(m.card,s2)>=1&&boxGap(m.card,dot)>=1,
+      'Actual hover card intersects speed ink or the control');
+    assert.ok(m.card.r<dot.l,'Hover tooltip did not stay on the inboard side of its real anchor');
+  }else assert.ok(!m.card,'An idle pose must not have a mass hover card');
+  return {steel:{left,right},balls,ink:inks,dot,clearance,tooltip,rightGapM:arena.rightGapM};
+}
+
+function checkWallBracket(row,spec,receipt,paused){
+  const [inbound,response]=row.keyFrames;
+  assert.deepEqual(row.keyFrames.map(f=>f.phase),['near-right-wall-inbound','first-visible-right-wall-response']);
+  const a=inbound.view.state,b=response.view.state;
+  const gap=[geometry(inbound.view).rightGapM,geometry(response.view).rightGapM];
+  const incident=oracle(spec).vx2;
+  assert.ok(receipt.complete&&receipt.first&&receipt.wall&&receipt.samples>2,'Missing actual prior transfer and wall response');
+  assert.deepEqual([a.t,b.t],[receipt.wall.from,receipt.wall.to],'Actual Canvas originals must bind the wall bracket');
+  assert.ok(a.t>receipt.first.to+.36&&b.t>a.t&&b.t-a.t<=.24,'No observed post-transfer wall bracket');
+  assert.ok(gap[0]>=-.07&&gap[0]<=.30&&gap[1]>=-.10&&gap[1]<=.21,'Event not at the painted right wall');
+  assert.ok(a.secondaryVx>.74*incident&&wallResponse(b.secondaryVx,incident,spec.restitution),
+    'Originals do not straddle the measured right-wall velocity change');
+  near(paused.state.t,b.t,.075,'Real paused hover start remains at the observed response');
+  assert.ok(Math.abs(geometry(paused).rightGapM)<=.30,'Actual paused state is no longer near the right wall');
+  row.summary={observedSamples:receipt.samples,firstLaterRightWall:{from:a.t,to:b.t,
+    incoming:a.secondaryVx,outgoing:b.secondaryVx,rightGapM:gap},pausedT:paused.state.t,
+    limits:'Right-wall native canvas and trusted mouse hover only, not a first-transfer, left-wall or full visual sign-off.'};
+  row.labelProof={inbound:checkWallLabelPaint(inbound.view,spec),response:checkWallLabelPaint(response.view,spec)};
+}
+
 function writePng(bytes,file,dimensions){
   assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a','Expected original PNG bytes');
   assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],dimensions);
@@ -310,8 +428,11 @@ function writePng(bytes,file,dimensions){
 }
 
 fs.mkdirSync(out,{recursive:true});
-const report={...checkedBuild(),browser:null,scope:'Two 1280×720 chalkboard collision traces, actual post-transfer right-wall response, and one paused elastic legacy-view comparison. Not strict visual sign-off.',
+const report={...checkedBuild(),browser:null,scope:wallLabels
+  ?'Only 1280×720 docked chalkboard right-wall steel/ball clearance, true m₂ pointer hover and frozen paused state for the two presets. Not strict sign-off.'
+  :'Two 1280×720 chalkboard collision traces, actual post-transfer right-wall response, and one paused elastic legacy-view comparison. Not strict visual sign-off.',
   rows:[],externalRequests:[]};
+const passStatus=wallLabels?'PASS_SCOPED_RIGHT_WALL_LABELS_NOT_STRICT_SIGNOFF':'PASS_SCOPED_COMPACT_COLLISION_NOT_STRICT_SIGNOFF';
 const {server,origin}=await startDistServer();
 let browser;
 const settle=page=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
@@ -413,6 +534,76 @@ async function prepareCollision(page,row,spec){
   row.startup.proof='Actual selected preset and idle t=0 recorded before preparation and ready native paint confirmed, using only the real Reset if needed.';
 }
 
+async function proveWallHover(page,row,spec,receipt,play){
+  const pause=await peek(page);
+  checkWallBracket(row,spec,receipt,pause);
+  const pose=async(phase,hovered)=>{
+    row.phase=phase;
+    await settle(page);
+    const paint=await page.evaluate(()=>window.__pfB4CompactCollision.pose());
+    const file=spec.id+'--'+phase+'.png';
+    row.keyFrames.push({phase,view:paint.view,raster:paint.raster,
+      ...writePng(Buffer.from(paint.png.split(',')[1],'base64'),file,paint.view.backing)});
+    assert.equal(await play.getAttribute('aria-label'),'运行','Actual fullscreen control must stay paused');
+    assert.deepEqual(paint.view.state,pause.state,'Real mouse movement changed paused physics');
+    assert.deepEqual(paint.view.view,pause.view,'Real mouse movement changed camera offsets or scale');
+    const metrics=checkWallLabelPaint(paint.view,spec,hovered);
+    assert.equal(paint.raster.length,3,'Corroborate each measured text with actual canvas pixels');
+    for(const q of paint.raster){
+      assert.ok(q.pixels>=10&&q.bounds,'No positive colored glyph ink on the actual canvas for '+q.text);
+    }
+    row.labelProof[phase]={...metrics,raster:paint.raster,pointer:paint.view.pointer,cursor:paint.view.cursor};
+    return {view:paint.view,metrics};
+  };
+  const idle=await pose('wall-paused-idle',false);
+  const {canvas}=idle.view,{dot}=idle.metrics;
+  const hit={x:Math.round(canvas.l+dot.cx),y:Math.round(canvas.u+dot.cy)};
+  const away={x:Math.round((canvas.l+canvas.r)/2),y:Math.round(canvas.u+dot.cy-90)};
+  const send=async point=>{
+    assert.ok(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)===document.querySelector('[data-testid="simulation-canvas"]'),point),
+      'The actual native canvas is covered at the real mouse coordinate');
+    await page.mouse.move(point.x,point.y);
+  };
+  const pointerMatched=(v,point,cursor)=>{
+    const p=v.pointer;
+    assert.ok(p?.trusted&&p.type==='mouse'&&p.buttons===0,'Expected a real trusted hover without dragging');
+    near(p.x,point.x,1,'Observed mouse x');near(p.y,point.y,1,'Observed mouse y');
+    assert.equal(v.cursor,cursor);
+  };
+  const sameGeometry=other=>{
+    const {metrics}=other;
+    assert.deepEqual(metrics.balls,idle.metrics.balls,'Paused painted spheres moved on hover');
+    assert.deepEqual(metrics.steel,idle.metrics.steel,'Paused painted walls moved on hover');
+    assert.deepEqual([metrics.dot.cx,metrics.dot.cy],[dot.cx,dot.cy],'Actual painted handle anchor moved on hover');
+    assert.deepEqual(metrics.ink.slice(0,2),idle.metrics.ink.slice(0,2),'Numeric speed ink jumped when hover opened');
+  };
+
+  row.phase='wall-trusted-hover-entry';
+  await send(hit);
+  await page.waitForFunction(()=>{
+    const v=window.__pfB4CompactCollision.peek();
+    return v?.cursor==='pointer'&&v.pointer?.trusted&&v.paint.labels.some(q=>q.text.startsWith('m₂=')&&q.card);
+  },undefined,{timeout:2200});
+  const hover=await pose('wall-paused-hover',true);
+  pointerMatched(hover.view,hit,'pointer');
+  sameGeometry(hover);
+  row.layouts.push({phase:'wall-hover-full-page',state:hover.view.state,
+    ...writePng(await page.screenshot({type:'png'}),spec.id+'--wall-hover-full-page-1280x720.png',hover.view.viewport)});
+  row.phase='wall-trusted-hover-exit';
+  await send(away);
+  await page.waitForFunction(()=>{
+    const v=window.__pfB4CompactCollision.peek();
+    return v?.cursor==='grab'&&v.pointer?.trusted&&v.paint.labels.some(q=>q.text.startsWith('m₂=')&&!q.card);
+  },undefined,{timeout:2200});
+  const after=await pose('wall-paused-after-hover',false);
+  pointerMatched(after.view,away,'grab');
+  sameGeometry(after);
+  assert.deepEqual(compactMassInk(after.view),compactMassInk(idle.view),'Idle caption did not return to its identical native pose');
+  Object.assign(row.summary,{dotCanvasPx:[dot.cx,dot.cy],trustedHoverAtClientPx:hit,hoverExitClientPx:away,
+    minimumIdleRightClearancePx:Math.min(...idle.metrics.clearance.map(q=>q.rightPx)),
+    minimumHoverRightClearancePx:Math.min(hover.metrics.tooltip.rightPx,...hover.metrics.clearance.map(q=>q.rightPx))});
+}
+
 async function runPreset(spec){
   const row={preset:spec.id,status:'RUNNING',phase:'open-page',controls:null,keyFrames:[],trace:[],layouts:[],errors:[],
     startup:{observations:[],resetAttempts:0,console:[],requestProblems:[]}};
@@ -441,7 +632,7 @@ async function runPreset(spec){
       }
       return route.continue();
     });
-    await page.addInitScript({content:'('+installPaintProbe.toString()+')('+geometry.toString()+','+wallResponse.toString()+');'});
+    await page.addInitScript({content:'('+installPaintProbe.toString()+')('+geometry.toString()+','+wallResponse.toString()+','+wallLabels+');'});
     await page.goto(origin+'/PhysForge/?model='+model+'&preset='+spec.id,{waitUntil:'domcontentloaded'});
     await prepareCollision(page,row,spec);
     row.phase='actual-controls';
@@ -470,7 +661,7 @@ async function runPreset(spec){
     await settle(page);
     const initial=await peek(page);
     assert.deepEqual(initial.state,studio.state,'Entering compact view changed initial physics');
-    checkPainted(initial,{fullArena:true});
+    if(!wallLabels)checkPainted(initial,{fullArena:true});
     const play=fullscreen.getByTestId('btn-play-pause');
     assert.equal(await play.getAttribute('aria-label'),'运行');
     const targetVx=oracle(spec).vx2;
@@ -495,6 +686,13 @@ async function runPreset(spec){
     await page.waitForFunction(()=>document.querySelector('[data-testid="fullscreen-controls"] [data-testid="btn-play-pause"]')
       ?.getAttribute('aria-label')==='运行',undefined,{timeout:1800});
     await settle(page);
+    if(wallLabels){
+      row.phase='right-wall-ink';
+      await proveWallHover(page,row,spec,receipt,play);
+      assert.deepEqual(row.errors,[],'No actual page errors');
+      row.status=passStatus;row.phase='complete';
+      return;
+    }
     const final=(await peek(page)).state;
     await page.waitForTimeout(160);
     assert.deepEqual((await peek(page)).state,final,'Paused physics did not freeze');
@@ -514,12 +712,15 @@ async function runPreset(spec){
       await recordLayout(page,row,'wide-fullscreen-legacy-paused',wide,'fullscreen',final);
     }
     assert.deepEqual(row.errors,[],'No actual page errors');
-    row.status='PASS_SCOPED_COMPACT_COLLISION_NOT_STRICT_SIGNOFF';
+    row.status=passStatus;
     row.phase='complete';
   }catch(error){
     row.errors.push(error.stack??String(error));row.status='FAIL';
     row.failure={phase:row.phase};
-    try{row.failure.actual=await readReadiness(page);}
+    try{
+      row.failure.actual=await readReadiness(page);
+      if(wallLabels)row.failure.focusedPaint=await peek(page);
+    }
     catch(debugError){row.failure.readError=String(debugError);}
     try{
       const file=spec.id+'--debug-'+row.phase+'.png',size=page.viewportSize();
@@ -541,6 +742,6 @@ try{
   entries.push([hash(fs.readFileSync(reportPath)),'report.json']);
   fs.writeFileSync(path.join(out,'SHA256SUMS'),entries.map(([sha,file])=>sha+'  '+file).join('\n')+'\n');
   for(const row of report.rows)console.log(row.preset,row.status,JSON.stringify(row.summary??{}),row.errors.join('\n'));
-  if(report.rows.length!==presets.length||report.rows.some(row=>row.status!=='PASS_SCOPED_COMPACT_COLLISION_NOT_STRICT_SIGNOFF')||
+  if(report.rows.length!==presets.length||report.rows.some(row=>row.status!==passStatus)||
     report.externalRequests.length)process.exitCode=1;
 }

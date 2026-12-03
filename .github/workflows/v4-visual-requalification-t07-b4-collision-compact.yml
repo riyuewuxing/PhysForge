@@ -1,4 +1,4 @@
-name: V4 B4 compact two-preset collision wall proof
+name: V4 B4 compact collision wall labels and actual hover
 on:
   push:
     branches: ['cloud/v4-visual-requalification-t02-dot']
@@ -13,9 +13,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      PHYSFORGE_PRODUCT_BUILD_RUN: '47212850919'
-      PHYSFORGE_PRODUCT_SHA: b78b9868aa75512adc38d24515990bd95f51633c
-      PHYSFORGE_PRODUCT_DIST_SHA256: 029d60621cb87c1be439344e54e3e38ae23a9e2048b15bb9330114c1678655e4
+      V4_B4_COLLISION_SCOPE: wall-labels
+      PHYSFORGE_PRODUCT_BUILD_RUN: '47216474251'
+      PHYSFORGE_PRODUCT_SHA: 0c8a2ed4e6b5e908eea40abf6b624d894733caa8
+      PHYSFORGE_PRODUCT_DIST_SHA256: f07d352dd9884dc871dcc14d4e64bf28723b691c0655d65635e6e10225f314bd
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,21 +34,21 @@ jobs:
       - name: Test only the compact collision camera contract on the exact branch
         run: |
           node --check scripts/requalification-b4-collision-compact-exact.mjs
-          mkdir -p artifacts/requalification-b4-collision-compact-exact
-          pnpm exec vitest run apps/web/src/stage/b4CollisionCamera.test.ts --reporter=json --outputFile=artifacts/requalification-b4-collision-compact-exact/camera-unit.json
-          node -e 'const a=require("./artifacts/requalification-b4-collision-compact-exact/camera-unit.json"); if(a.numPassedTests!==3 || !a.success)process.exit(1)'
+          mkdir -p artifacts/requalification-b4-collision-wall-labels
+          pnpm exec vitest run apps/web/src/stage/b4CollisionCamera.test.ts --reporter=json --outputFile=artifacts/requalification-b4-collision-wall-labels/camera-unit.json
+          node -e 'const a=require("./artifacts/requalification-b4-collision-wall-labels/camera-unit.json"); if(a.numPassedTests!==3 || !a.success)process.exit(1)'
       - uses: actions/download-artifact@v4
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47212850919
+          run-id: 47216474251
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47212850919
+          run-id: 47216474251
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only Chinese glyph support
@@ -58,13 +59,13 @@ jobs:
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
       - name: Select available Chromium
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-      - name: Observe initial transfer and later painted right-wall response on both collision presets
+      - name: Measure actual right-wall collision label ink before, during and after mouse hover
         timeout-minutes: 9
         run: node scripts/requalification-b4-collision-compact-exact.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-B4-collision-full-lane-native-evidence
-          path: artifacts/requalification-b4-collision-compact-exact/
+          name: v4-B4-collision-wall-labels-native-evidence
+          path: artifacts/requalification-b4-collision-wall-labels/
           if-no-files-found: error
           retention-days: 14
