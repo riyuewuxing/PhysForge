@@ -15,6 +15,7 @@ type OrbitStagePlugin=typeof import('../../../../simulations/astro-orbital-mecha
 import type { SandboxState } from '../../../../simulations/mech-free-sandbox/engine.js';
 import { B4_ATWOOD_MASS_PAPER_INK, b4AtwoodTypography } from '../../../../simulations/mech-free-sandbox/classroomView.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
+import { b4CollisionMassesFit,fitB4CollisionCompactCamera } from '../stage/b4CollisionCamera.js';
 import type { KinematicsChaseParams,KinematicsChaseState } from '../../../../simulations/mech-kinematics-chase/engine.js';
 import type { ChaseSafeRect } from '../../../../simulations/mech-kinematics-chase/plugin.js';
 type ChaseStagePlugin=typeof import('../../../../simulations/mech-kinematics-chase/plugin.js').mechKinematicsChasePlugin;
@@ -465,7 +466,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const b1FitKeyRef=useRef('');
   const b1BackgroundOcclusionsRef = useRef<NonNullable<Viewport['backgroundSymbolOcclusions']>>([]);
   const chaseSafeRef=useRef<{key:string;safe:ChaseSafeRect}|null>(null);
-  const cradleSafeRef=useRef<{key:string;safe:CradleSafeRect}|null>(null);
+  const cradleSafeRef=useRef<{key:string;safe:CradleSafeRect;collisionFixed:boolean}|null>(null);
   const constrainedFitKeyRef=useRef('');
   const rollingFitKeyRef=useRef('');
   const relativityFitKeyRef=useRef('');
@@ -904,18 +905,30 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const fallbackBottom=v.height-(cur.presentationMode?100:180);
         const right=docked?v.width-28:cur.presentationMode||cur.rightSidebarOpen?Math.min(fallbackRight,panel&&panel.width>0?panel.left-box.left-16:fallbackRight):v.width-26;
         const bottom=docked?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(fallbackBottom,dock&&dock.height>0?dock.top-box.top-14:fallbackBottom):v.height-76;
-        cradleSafeRef.current={key,safe:{left:28,right,top:docked?28:cur.presentationMode?90:28,bottom}};
+        const safe={left:28,right,top:docked?28:cur.presentationMode?90:28,bottom};
+        const fixed=pm.scenario==='elastic-collision'?fitB4CollisionCompactCamera(bodies,v,safe,docked):null;
+        cradleSafeRef.current={key,safe,collisionFixed:fixed!==null};
+        if(fixed){
+          cameraRef.current=fixed;viewportRef.current=fixed;
+          baseScaleRef.current=fixed.scale;
+          setOverlayViewport(fixed);setZoomPercent(100);
+        }
       }
-      const safe=cradleSafeRef.current!.safe;
-      ctx.save();ctx.font='bold 13px system-ui, sans-serif';
-      const halfWidth=Math.max(0,...bodies.filter(b=>b.dynamic).map(b=>ctx.measureText(b.label+' vₓ='+b.vx.toFixed(2)+' m/s').width/2));
-      ctx.restore();
-      if(!cradleBodiesFit(bodies,v,safe,halfWidth)){
-        const next=fitCradleCamera(bodies,v,safe,halfWidth);
-        if(next){
-          cameraRef.current=next;viewportRef.current=next;
-          if(fresh)baseScaleRef.current=next.scale;
-          setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+      const framing=cradleSafeRef.current!;
+      const safe=framing.safe;
+      if(framing.collisionFixed&&!b4CollisionMassesFit(bodies,viewportRef.current,safe))framing.collisionFixed=false;
+      if(!framing.collisionFixed){
+        const live=viewportRef.current;
+        ctx.save();ctx.font='bold 13px system-ui, sans-serif';
+        const halfWidth=Math.max(0,...bodies.filter(b=>b.dynamic).map(b=>ctx.measureText(b.label+' vₓ='+b.vx.toFixed(2)+' m/s').width/2));
+        ctx.restore();
+        if(!cradleBodiesFit(bodies,live,safe,halfWidth)){
+          const next=fitCradleCamera(bodies,live,safe,halfWidth);
+          if(next){
+            cameraRef.current=next;viewportRef.current=next;
+            if(fresh)baseScaleRef.current=next.scale;
+            setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+          }
         }
       }
     }
