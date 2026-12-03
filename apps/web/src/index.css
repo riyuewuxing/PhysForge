@@ -700,6 +700,44 @@ input[type="range"].pf-slider::-moz-range-thumb {
   border-color: rgba(160,188,209,.20);
 }
 
+/* Narrow B4 Atwood has its own studio instrument lane. The chart's region
+   stays anchored to the dock bottom while its replay action gets a new row. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  [data-testid="app-shell"]:has([data-testid="right-control-panel"]) [data-b4-atwood-studio] [data-testid="floating-scope-dock"] {
+    /* Inspector offset 12px plus clearance 12px, then half the 410px dock. */
+    left: min(50%, calc(100% - var(--pf-shell-inspector, 272px) - 24px - 205px));
+  }
+  [data-b4-atwood-studio] [data-b4-atwood-force-hud] > div {
+    top: var(--pf-atwood-force-hud-top, 38px);
+  }
+  [data-b4-atwood-studio] [data-b4-atwood-replay="true"] > div:first-child {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) 28px;
+    grid-template-rows: 28px 24px;
+    column-gap: 8px;
+    row-gap: 2px;
+    height: auto;
+  }
+  [data-b4-atwood-replay="true"] [data-testid="btn-toggle-oscilloscope"] { grid-area: 1 / 3; }
+  [data-b4-atwood-replay="true"] [data-testid="btn-b4-atwood-return-latest"] {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: start;
+    min-height: 24px;
+    border-radius: 6px;
+    padding-inline: 8px;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fbbf24;
+    cursor: pointer;
+  }
+  [data-theme="projector"] [data-b4-atwood-replay="true"] [data-testid="btn-b4-atwood-return-latest"] {
+    color: #92400e;
+    background-color: #fff7ed;
+  }
+}
+
 /* B2's two-row instrument dock is wider than the ordinary tool dock.
    Keep the scope in a distinct lane, without shrinking tool hit targets. */
 @media (min-width: 600px) and (max-width: 959px) {

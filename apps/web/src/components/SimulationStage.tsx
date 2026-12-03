@@ -14,6 +14,7 @@ import type { AstroOrbitalState,AstroOrbitalParams } from '../../../../simulatio
 type OrbitStagePlugin=typeof import('../../../../simulations/astro-orbital-mechanics/plugin.js').astroOrbitalMechanicsPlugin;
 import type { SandboxState } from '../../../../simulations/mech-free-sandbox/engine.js';
 import { B4_ATWOOD_MASS_PAPER_INK, b4AtwoodTypography } from '../../../../simulations/mech-free-sandbox/classroomView.js';
+import { b4AtwoodStudioHudLanes, isB4AtwoodNarrowStudio } from '../stage/b4AtwoodStudioHud.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
 import { b4CollisionMassesFit,fitB4CollisionCompactCamera } from '../stage/b4CollisionCamera.js';
 import { b4CollisionInboardLane,b4PaintedBlockBox,layoutB4CollisionMassCaption } from '../../../../simulations/mech-free-sandbox/cradleLabelLayout.js';
@@ -97,6 +98,7 @@ import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolbox
 import { fitPendulumPresentation } from '../stage/pendulumPresentation.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
+import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView, storyCameraDuration,
@@ -321,6 +323,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const autoFrameStage=b1Stage||fusionStage;
   const chaseStage=plugin.meta.id==='mech-kinematics-chase';
   const cradleStage=plugin.meta.id==='builder-mechanics-lab'&&(params.scenario==='newtons-cradle'||params.scenario==='elastic-collision');
+  const atwoodStudio = plugin.meta.id === 'builder-mechanics-lab' && params.scenario === 'atwood-constrained' && !presentationMode;
   const contactStage=plugin.meta.id==='mech-block-conveyor';
   const inductionStage=plugin.meta.id==='em-induction-double-rod';
   const verticalStage=plugin.meta.id==='mech-vertical-circular';
@@ -503,8 +506,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const v2 = latestRef.current.plugin as SimulationPluginV2<ParamRecord, unknown>;
     const cur = latestRef.current;
     const naturalCamera = resolveInitialCameraTransform(v2, cur.params, width, height);
-    const fit = cur.presentationMode && !showThreeRef.current && !requestedStoryDeckRef.current && cur.activeFrameId === 'ground' && cur.scrubTime === null
-      ? fitPresentationDiagram(v2.meta.id, cur.params, { ...viewportRef.current, width, height, ...naturalCamera }) : null;
+    const story = requestedStoryDeckRef.current;
+    const canFit = cur.presentationMode && !showThreeRef.current && cur.activeFrameId === 'ground' && cur.scrubTime === null;
+    const initialViewport = { ...viewportRef.current, width, height, ...naturalCamera };
+    const fit = !canFit ? null : !story ? fitPresentationDiagram(v2.meta.id, cur.params, initialViewport)
+      : v2.meta.id === 'builder-mechanics-lab' && cur.params.scenario === 'atwood-constrained'
+        ? fitB4AtwoodFallbackStoryCamera(v2.meta.id, cur.params, initialViewport, story, Boolean(
+          canvasRef.current?.closest('[data-testid="app-shell"]')?.querySelector('[data-testid="fullscreen-formula"][data-layout="docked"]')
+        )) : null;
     const initialCamera = fit ? { scale: fit.camera.scale, offsetX: fit.camera.offsetX, offsetY: fit.camera.offsetY } : naturalCamera;
     baseScaleRef.current = Math.max(1e-6, initialCamera.scale);
     userTransformedViewRef.current = false;
@@ -1597,6 +1606,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
 
     const { effectiveVp: vp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);
+    let atwoodHud: ReturnType<typeof b4AtwoodStudioHudLanes> | undefined;
     const presentationBounds=latestRef.current.presentationMode?presentationDiagramBounds(p.meta.id,pm):null;
     if(presentationBounds){
       const a=worldToScreen(presentationBounds.minX,presentationBounds.maxY,vp),b=worldToScreen(presentationBounds.maxX,presentationBounds.minY,vp);
@@ -1884,14 +1894,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         ctx.restore();
       }
 
+      // Atwood's engine caption is already in the first left lane. In the
+      // compact studio keep COM/replay in later lanes rather than on top of
+      // it or behind the floating inspector. These are screen-space only.
+      const hasAutoFbdBadge = !latestRef.current.presentationMode && latestRef.current.autoFbdEnabled && !latestRef.current.poeMasked && fbdCountRef.current > 0;
+      if (isB4AtwoodNarrowStudio(p.meta.id, pm.scenario, latestRef.current.presentationMode, window.innerWidth)) {
+        atwoodHud = b4AtwoodStudioHudLanes(b4AtwoodTypography(vp.width, vp.height).statusBaseline,
+          latestRef.current.activeFrameId !== 'ground', hasAutoFbdBadge);
+      }
       // 若锁定在运动随动参考系，标注无遮挡角标提示
       if (latestRef.current.activeFrameId !== 'ground') {
         const scale=p.meta.id==='em-capacitor-millikan'?(p as unknown as CapacitorStagePlugin).displayLengthPerM:1;
         const text=p.meta.id==='em-capacitor-millikan'?
           '随动参考系 · 相对板间中面 y='+(frameOrigin.y/scale*1000).toFixed(3)+' mm（水平位置仅示意）':
           p.meta.id==='stse-gravity-assist-rendezvous'?`观察参考系 · 归一化坐标 (${frameOrigin.x.toFixed(2)}, ${frameOrigin.y.toFixed(2)})`:`随动参考系锁定: (${frameOrigin.x.toFixed(2)}, ${frameOrigin.y.toFixed(2)}) m`;
-        const hasAutoFbdBadge = !latestRef.current.presentationMode && latestRef.current.autoFbdEnabled && !latestRef.current.poeMasked && fbdCountRef.current > 0;
-        const badgeY = latestRef.current.presentationMode ? vp.height - 20 : (hasAutoFbdBadge ? 56 : 24);
+        const badgeY = atwoodHud?.referenceBaseline ?? (latestRef.current.presentationMode ? vp.height - 20 : (hasAutoFbdBadge ? 56 : 24));
         ctx.save();
         ctx.font = 'bold 12px monospace';
         const textWidth = ctx.measureText(text).width;
@@ -1908,9 +1925,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     // 回放时间游标提示
     if (scrub !== null && frame) {
       ctx.save();
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.92)';
+      ctx.fillStyle = atwoodHud && currentTheme === 'projector' ? '#92400e' : 'rgba(251, 191, 36, 0.92)';
       ctx.font = 'bold 14px system-ui, sans-serif';
-      ctx.fillText(p.meta.id==='modern-rutherford-bohr'?`演示回放 ${frame.t.toFixed(3)} s`:p.meta.id==='thermo-cycles-kinetic-md'?`时间轴回放 t* = ${frame.t.toFixed(3)}（约化）`:`时间轴回放 t = ${frame.t.toFixed(3)} s`, vp.width - 210, 28);
+      ctx.fillText(p.meta.id==='modern-rutherford-bohr'?`演示回放 ${frame.t.toFixed(3)} s`:p.meta.id==='thermo-cycles-kinetic-md'?`时间轴回放 t* = ${frame.t.toFixed(3)}（约化）`:`时间轴回放 t = ${frame.t.toFixed(3)} s`, atwoodHud?.replay.x ?? vp.width - 210, atwoodHud?.replay.y ?? 28);
       ctx.restore();
     }
 
@@ -2829,7 +2846,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope]);
 
   return (
-    <div className="relative flex flex-1 min-h-0">
+    <div className="relative flex flex-1 min-h-0" data-b4-atwood-studio={atwoodStudio ? 'true' : undefined}>
       {/* 主 Canvas 画布容器 */}
       <div
         ref={stageBoxRef}
@@ -3053,7 +3070,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           frameOrigin={computeEffectiveViewport(overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).frameOrigin}
         />
 
-        {!presentationMode && <AutoFbdBadge active={autoFbdEnabled && !poeMasked} count={fbdCount} />}
+        {!presentationMode && (atwoodStudio
+          ? <div data-b4-atwood-force-hud style={{ '--pf-atwood-force-hud-top':
+              b4AtwoodStudioHudLanes(b4AtwoodTypography(overlayViewport.width, overlayViewport.height).statusBaseline, false, false).forceTop + 'px'
+            } as React.CSSProperties}><AutoFbdBadge active={autoFbdEnabled && !poeMasked} count={fbdCount} /></div>
+          : <AutoFbdBadge active={autoFbdEnabled && !poeMasked} count={fbdCount} />)}
 
         {!presentationMode && (
           <>
@@ -3156,7 +3177,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       </div>
 
       {!presentationMode && !oscilloscopeCollapsed && !transformerStage && !waveOpticsStage && !thermoStaticStage && !mechanicsTapeStaticStage && (
-        <div data-testid="floating-scope-dock" data-scope-units={splitScopeUnits ? 'separate' : 'shared'} className={`pf-floating-glass pf-compact-scope absolute bottom-3 left-1/2 z-10 w-[min(410px,calc(100%-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 px-3 pt-2 shadow-2xl ${heroScope ? 'pf-hero-scope' : ''} ${thermalCycleStage ? 'min-[768px]:max-[1023px]:left-auto min-[768px]:max-[1023px]:right-3 min-[768px]:max-[1023px]:translate-x-0' : ''}`}>
+        <div data-testid="floating-scope-dock" data-b4-atwood-replay={atwoodStudio && scrubTime !== null ? 'true' : undefined} data-scope-units={splitScopeUnits ? 'separate' : 'shared'} className={`pf-floating-glass pf-compact-scope absolute bottom-3 left-1/2 z-10 w-[min(410px,calc(100%-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 px-3 pt-2 shadow-2xl ${heroScope ? 'pf-hero-scope' : ''} ${thermalCycleStage ? 'min-[768px]:max-[1023px]:left-auto min-[768px]:max-[1023px]:right-3 min-[768px]:max-[1023px]:translate-x-0' : ''}`}>
           <div className="mb-1 flex h-7 items-center justify-between gap-2 text-xs">
             <span className="shrink-0 font-semibold" style={{color:equilibriumScope?'var(--pf-text-muted)':undefined}} title={x01Scope?'运行采样时间，不是纸带各测点的打点时刻':equilibriumScope?'准静态参数扫描时间，不是物体运动时间':undefined}>{x01Scope||equilibriumScope?'示波器 · 演示':'示波器'}</span>
             <div className="flex min-w-0 items-center gap-1.5">
@@ -3190,7 +3211,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               </button>
             </div>
             {scrubTime !== null && (
-              <button type="button" onClick={() => onScrubTime(null)} className="truncate text-[11px] text-amber-300">
+              <button type="button" data-testid={atwoodStudio ? 'btn-b4-atwood-return-latest' : undefined}
+                onClick={() => onScrubTime(null)} className="truncate text-[11px] text-amber-300">
                 回放 {scrubTime.toFixed(2)}s · 回到最新
               </button>
             )}
