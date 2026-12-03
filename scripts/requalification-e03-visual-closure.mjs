@@ -87,10 +87,15 @@ try{
    photos[f]=digest(raw);fs.writeFileSync(out+'/'+f,raw);return {f,...x};
   });
   assert.ok(trace.every((s,i)=>i===0||s.t>trace[i-1].t&&s.wall>trace[i-1].wall));
+  await page.waitForTimeout(170);assert.deepEqual(await read(),last);
   await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();assert.deepEqual(await read(),last);
+  await by('btn-play-pause').click();
+  await page.waitForFunction(t=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.acRendered||'null')?.t>=t+.12,last.t);
+  await by('btn-play-pause').click();await settle();
+  const resumed=await read();assert.ok(resumed.t>last.t);
   await by('btn-reset').click();await settle();assert.deepEqual(await read(),initial);
   await theme('chalkboard');
-  results[id]={control:key,value,trace,last};
+  results[id]={control:key,value,trace,last,resumedTime:resumed.t};
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
  fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,results,photos,errors,outside},null,2)+'\n');
