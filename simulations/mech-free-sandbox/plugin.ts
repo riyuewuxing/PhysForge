@@ -360,6 +360,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     const pxPerM = m.ppm;
     const paper=viewport.theme==='projector';
     const atwoodType=params.scenario==='atwood-constrained'?b4AtwoodTypography(viewport.width,viewport.height):null;
+    const springType=params.scenario==='spring-oscillator'?b4AtwoodTypography(viewport.width,viewport.height):null;
     const toScreen = (wx: number, wy: number) => {
       const point = m.toScreen(wx, wy);
       return { sx: point.x, sy: point.y };
@@ -444,7 +445,8 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
         if (activeLayers.has('velocityLabels') && b.dynamic) {
           ctx.save();
           ctx.fillStyle = paper?'#334155':b.color;
-          ctx.font = atwoodType ? `bold ${atwoodType.velocityPx}px system-ui, sans-serif` : 'bold 13px system-ui, sans-serif';
+          const teachingType=atwoodType??springType;
+          ctx.font = teachingType ? `bold ${teachingType.velocityPx}px system-ui, sans-serif` : 'bold 13px system-ui, sans-serif';
           ctx.textAlign=atwoodType?(b.x<0?'right':'left'):'center';
           // Both signed speed readouts stay outside their mass, away from the rope.
           const x=atwoodType?p.sx+Math.sign(b.x)*(b.halfW*pxPerM+atwoodType.speedGap):p.sx;
@@ -465,6 +467,12 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
             if(p.sx>=0&&p.sx<=viewport.width&&bottom>=0&&top<=viewport.height){
               cradleLabels.push({id:b.id,text,color:paper?'#334155':b.color,x:p.sx,top,bottom,width:ctx.measureText(text).width});
             }
+          }else if(springType){
+            // Keep actual glyph ink above the moving block without changing the fixed camera.
+            ctx.textBaseline='alphabetic';
+            const metric=ctx.measureText(text);
+            const descent=Math.max(0,metric.actualBoundingBoxDescent??springType.velocityPx/4);
+            ctx.fillText(text,x,y-descent);
           }else ctx.fillText(text,x,y);
           ctx.restore();
         }
@@ -503,11 +511,12 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
 
     ctx.save();
     ctx.fillStyle = paper?(usesAnalyticSolver(params.scenario)||state.rapierActive?'#166534':'#92400e'):(usesAnalyticSolver(params.scenario)||state.rapierActive ? '#4ade80' : '#fbbf24');
-    ctx.font = atwoodType ? `bold ${atwoodType.statusPx}px system-ui, sans-serif` : 'bold 13px system-ui, sans-serif';
+    const teachingType=atwoodType??springType;
+    ctx.font = teachingType ? `bold ${teachingType.statusPx}px system-ui, sans-serif` : 'bold 13px system-ui, sans-serif';
     ctx.fillText(
       `引擎状态：${params.scenario==='spring-oscillator'?'理想简谐运动解析流':params.scenario==='atwood-constrained'?(state.terminal==='pulley-contact'?'首次接触滑轮 · 碰撞前一瞬':'Udwadia-Kalaba 轻绳约束'):state.terminal==='engine-unavailable'?'刚体引擎加载失败 · 请复位重试':state.rapierActive?'Rapier2D WASM 刚体内核运行中':'等待 Rapier2D WASM · 物理时间暂停'}`,
       18,
-      atwoodType?.statusBaseline ?? 26
+      teachingType?.statusBaseline ?? 26
     );
     ctx.restore();
   }
