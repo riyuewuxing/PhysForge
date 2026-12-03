@@ -590,7 +590,27 @@ try{
     const original=writePng(await page.screenshot({type:'png'}),file,viewport);
     const evidence={...original,phase,view:v,visual:annotate(v,spec)};
     row.stills.push(evidence);
-    if(spec.kind==='spring')evidence.springProjection=springLayoutProof(v);
+    if(spec.kind==='spring'){
+      evidence.springProjection=springLayoutProof(v);
+      if(viewport[0]===3840){
+        const speed=v.labels.find(l=>l.text.startsWith('弹簧振子 vₓ='));
+        const status=v.labels.find(l=>l.text.startsWith('引擎状态：'));
+        const g=springPaint(v);
+        assert.ok(speed&&status,'missing live spring velocity/status');
+        near(speed.fontPx,22,.20,'actual spring 4K velocity typography');
+        near(status.fontPx,20,.20,'actual spring 4K status typography');
+        near(speed.velocity,v.state.primaryVx,.011,'spring rendered signed velocity');
+        assert.ok(speed.b<=g.mass.u-9.5,'spring label must remain above mass');
+        for(const l of [speed,status]){
+          const pageInk={l:l.l+v.canvas.l,r:l.r+v.canvas.l,u:l.u+v.canvas.u,b:l.b+v.canvas.u};
+          assert.ok(l.l>=0&&l.r<=g.width+.2&&l.u>=0&&l.b<=g.height+.2,'spring ink outside canvas');
+          for(const o of v.overlays)assert.ok(!overlap(pageInk,o),'spring type overlays '+o.id);
+        }
+        if(v.theme==='projector')assert.equal(String(speed.ink).toLowerCase(),'#334155');
+        evidence.springTypography={velocityPx:speed.fontPx,statusPx:status.fontPx,
+          gapToMassCss:g.mass.u-speed.b,color:speed.ink};
+      }
+    }
     if(spec.kind==='atwood'&&viewport[0]===3840)evidence.atwood4K=requireAtwood4K(v,{hovered:phase==='real-mass-hover'});
     assert.deepEqual((await peek()).state,state,phase+' screenshot advanced physics');
   };

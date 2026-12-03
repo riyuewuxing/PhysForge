@@ -1,4 +1,4 @@
-name: V4 B4 Atwood labels and fixed spring classroom camera
+name: V4 B4 spring typography and fixed motion envelope
 on:
   push:
     branches: ['cloud/v4-visual-requalification-t02-dot']
@@ -15,10 +15,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        preset: [atwood-udwadia-analytical, ideal-spring-oscillator]
+        preset: [ideal-spring-oscillator]
     env:
       PHYSFORGE_B4_PRESET: ${{ matrix.preset }}
-      PHYSFORGE_PRODUCT_SHA: bf26285de266ea15b8dc6168eaeb3a537ccc2713
+      PHYSFORGE_PRODUCT_SHA: 654f896c5a1fe67cb209222b582a87d549ca19fa
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,14 +37,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47197639439
+          run-id: 47201815271
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47197639439
+          run-id: 47201815271
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
@@ -55,13 +55,13 @@ jobs:
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
       - name: Use available Chromium
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-      - name: Capture actual spring fixed envelope and Atwood font/handle
+      - name: Check actual 4K spring labels while retaining stable motion
         timeout-minutes: 14
         run: node scripts/requalification-b4-visual-closure.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-B4-fixed-view-${{ matrix.preset }}-evidence
+          name: v4-B4-spring-type-evidence
           path: artifacts/requalification-b4-visual-closure/
           if-no-files-found: error
           retention-days: 14

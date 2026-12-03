@@ -1,4 +1,4 @@
-name: V4 Hall reversal and flowmeter signed direction
+name: V4 Hall thickness mm and unchanged carrier reversal
 on:
   push:
     branches: ['cloud/v4-visual-requalification-t02-dot']
@@ -13,7 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      PHYSFORGE_PRODUCT_SHA: 386f546add0c86d5c335a25cff81be365bcf784f
+      V4_ONLY_PRESET: hall-electron-vs-hole
+      PHYSFORGE_DIST_SHA256: 3b12d7e1538c742e87dc2a62b38b9b0f792ba73a3c5a06a2153924f94c389ab6
+      PHYSFORGE_PRODUCT_SHA: 654f896c5a1fe67cb209222b582a87d549ca19fa
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,14 +34,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47196392188
+          run-id: 47201815271
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47196392188
+          run-id: 47201815271
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
@@ -50,13 +52,13 @@ jobs:
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
       - name: Use available Chromium
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-      - name: Read actual Hall polarity and open-circuit flowmeter response
+      - name: Measure actual Hall display-to-SI units and unchanged carrier reversal
         timeout-minutes: 14
         run: node scripts/requalification-hall-flowmeter-directional.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-Hall-flowmeter-signed-browser-evidence
+          name: v4-Hall-thickness-mm-browser-evidence
           path: artifacts/requalification-hall-flowmeter-directional/
           if-no-files-found: error
           retention-days: 14
