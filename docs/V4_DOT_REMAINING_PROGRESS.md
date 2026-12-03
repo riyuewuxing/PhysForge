@@ -280,3 +280,7 @@
 - E08 [字号修复精确云端证据](https://github.com/riyuewuxing/PhysForge/actions/runs/47113889436/artifacts/15724620134)已回读：31 张原图和 15 项实际发现的 E08 单测；同源构建确认全屏 13/17/23/33 px 标题与 12/13/17/23 px 典型读数，较矮工作台标题按可用画布为 16 或 22 px。样本未见关键绘字溢出、相互遮挡或撞到公式、标题、控制条；不等同全操作和实际投影。候选生产 SHA `77286f1`，[构建 47113889436](https://github.com/riyuewuxing/PhysForge/actions/runs/47113889436)；E08 和 build 任务已过，其他包按实际结果计。T08 精确锁定的新 [双路径 47114130523](https://github.com/riyuewuxing/PhysForge/actions/runs/47114130523)、[独立页 47114130562](https://github.com/riyuewuxing/PhysForge/actions/runs/47114130562) 与 [四档矩阵 47114130541](https://github.com/riyuewuxing/PhysForge/actions/runs/47114130541) 已启动，待回读。
 
 - E05 六个剩余预设（GitHub 待回读）：三角线框四个面积/切割边界，矩形无重力仅跨入上边界并渐近停下；另四个转动预设扫完整周，区分真实磁通与扫掠量，校验正反向力矩和驱动功/热。Dot Chromium 对本次固定构建已通过，待原图回读后计数。
+
+- E05 [剩余六个预设真实时间轴](https://github.com/riyuewuxing/PhysForge/actions/runs/47114666674/artifacts/15724178005)已归档：897 个画布状态、26 张 PNG 全验。三角线框穿越四个磁场边界、出界磁通归零；矩形无重力只发生首次入界，之后速度指数衰减，未误报二次穿越；四种旋转完整扫一周以上，正反转的电流/力矩与功热闭合。T05 定向 76/92（82.6%），总体 189/258（73.3%）；严格签核尚无。
+
+- T08 新 E08 候选 `77286f1`：双路径重载和实际导出 2/2（1,280 项作用域内 Vitest）；独立 HTML 6/6，共 42 页；四档矩阵 12/12，43 模型、172 组合、344 张原图另附 1 张中文探针。全部 20 个 ZIP 回读，验证源、逐图哈希与实际像素尺寸。详见 `docs/v4-t08-post-e08-exact-evidence.json`；不替代严格目视、真机或完整 L3。

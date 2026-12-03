@@ -1,0 +1,108 @@
+{
+  "id": 15724178005,
+  "run": 47114666674,
+  "sha256": "00307c2f5fc082fd0f7d12e98da2a3f87fa7ba69e85ccf1986779f78e297cc9b",
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47114666674/artifacts/15724178005",
+  "workflowHead": "c481bf9e4fe8fc8e360d64fd2aafba7510677f9f",
+  "reportSha256": "f99288efe9c768abb3159c15f3477d225cfcd479b5fc3a9123b1595c39d3db5e",
+  "harnessSource": "c481bf9e4fe8fc8e360d64fd2aafba7510677f9f",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "buildArtifact": 15722203505,
+  "buildArchiveSha256": "cab850cec10dab80786748522a22bf5bce3f5aaea54168934d183302754180ae",
+  "photos": {
+    "triangle-loop-linear-emf-1.png": "be7a8a4374fd35f3478eb403ccf309c26b2a375d8d4f01c9a4f65808a1ef8649",
+    "triangle-loop-linear-emf-2.png": "3a1803ad9775a4ffda427f05b88e5a1a8f209befc1e5757df13ad2aa742f83bb",
+    "triangle-loop-linear-emf-3.png": "ece050380f8c3ecb5f2c5296e2c46c0234a1709b3575bab0e78a0f5da23a37a2",
+    "triangle-loop-linear-emf-4.png": "a7ed12fcc6dc938a7815e666d700379678108aa79a8bcef1caaeb9989324cf79",
+    "triangle-loop-linear-emf-end-full.png": "3598ae4e547fe0e97cd0a3fba3f9d7e5d7fa50c73def29dd81eee78f0cd9ec96",
+    "wireframe-offgrid-flux-1.png": "780fc4ee2ea2afe391e42f1af01f688186eb0b68d4893e881c677e9f0421234c",
+    "wireframe-offgrid-flux-2.png": "06eede9c53d234beeefb87d58c78d68458c2dc42f779ec87c026fccf7fa1a55d",
+    "wireframe-offgrid-flux-3.png": "bde00823fcabb20321454611684059418026e2ed68c476a9cea2c1fcb04b7c5c",
+    "wireframe-offgrid-flux-4.png": "be41b3851b1392b57704186635d7cda9e474ee5f3c03458b36708e0ef72b5d81",
+    "wireframe-offgrid-flux-end-full.png": "969aa5fd8bd662598cfdd2cc53b787028c1a180f0121bdbf9217a6314bc86268",
+    "rotating-rod-cutting-1.png": "a3316c1981e9da56c473ed5b46d4b94a606649c919db877fe1bdbbef5e291dcd",
+    "rotating-rod-cutting-2.png": "690a54d0dcf63dd139fd1ec82fdfffa7018de1f74a42a97e25b48b36124b8268",
+    "rotating-rod-cutting-3.png": "99579e642def59f4ce56949974874cec9640305dddeb1b062d3a2fe0aab6330e",
+    "rotating-rod-cutting-end-full.png": "22c5918814cc20ac964b4e7161a0f12a8cfcbaed8de5f945219f7e2c7671b0ce",
+    "faraday-copper-disk-1.png": "553caa8ce7b9d664eb9152d19c501312632b3159b0a176f4fd6918cbe2cf5e8e",
+    "faraday-copper-disk-2.png": "383b33abb7c659db3bcc3e6cd09736c8b11df6df3b980c4e300eae8b45fd4d56",
+    "faraday-copper-disk-3.png": "adc011334fd148b9686d77a3b9529b2e10b763f156d20543a9ad8823ae7b09be",
+    "faraday-copper-disk-end-full.png": "31ef16a8f2c9a2da2d0f95a78fd2dc34d557e3f0ce460e247ed6256e9c3d7928",
+    "disk-driven-power-1.png": "c712e21c5971ab3038eb35f3797688edca61cdf2256e4783a70258c5ba077692",
+    "disk-driven-power-2.png": "e9b451dec258b3874af60054237ab06f7e907b7ca4255656a6600939d683a279",
+    "disk-driven-power-3.png": "2cfa3a301c66954a1d16b8142652934afb89a05a90519cd73451a8e73528519c",
+    "disk-driven-power-end-full.png": "ca480235e96e6e350a0ee2e01a5ddcd6db6bdb950c9ea889a302a0c4efabaa1e",
+    "disk-reverse-drive-1.png": "09e298f12bcc15de363e990555843610a650558b600b932bda972c72a90528da",
+    "disk-reverse-drive-2.png": "f9a2f00a7da2a3928edf9a026e55342fe869fd58723394d99420f275ad2b4c9d",
+    "disk-reverse-drive-3.png": "116121d1e0dfc47e2cc6cbdf93e4b82b12a7bb0b19cb25dba544ada77dcb0891",
+    "disk-reverse-drive-end-full.png": "e959ae9344672c36aa126b0a2e6a7d9943160d62c98cfb6c66a1216ef6da36a3"
+  },
+  "cases": {
+    "triangle-loop-linear-emf": {
+      "renderedSamples": 118,
+      "elapsed": 1.9958333333333276,
+      "brackets": [
+        {
+          "boundary": 0.45,
+          "lo": 0.12916666666666665,
+          "hi": 0.15000000000000005
+        },
+        {
+          "boundary": -0.45,
+          "lo": 0.4791666666666662,
+          "hi": 0.49999999999999944
+        },
+        {
+          "boundary": -0.95,
+          "lo": 0.5958333333333324,
+          "hi": 0.612499999999999
+        },
+        {
+          "boundary": -1.8499999999999999,
+          "lo": 0.7999999999999984,
+          "hi": 0.8124999999999983
+        }
+      ]
+    },
+    "wireframe-offgrid-flux": {
+      "renderedSamples": 318,
+      "elapsed": 5.283333333333354,
+      "brackets": [
+        {
+          "boundary": 0.5,
+          "lo": 0.25000000000000033,
+          "hi": 0.26666666666666694
+        }
+      ]
+    },
+    "rotating-rod-cutting": {
+      "renderedSamples": 103,
+      "elapsed": 1.6958333333333286,
+      "brackets": []
+    },
+    "faraday-copper-disk": {
+      "renderedSamples": 88,
+      "elapsed": 1.4458333333333295,
+      "brackets": []
+    },
+    "disk-driven-power": {
+      "renderedSamples": 134,
+      "elapsed": 2.2291666666666723,
+      "brackets": []
+    },
+    "disk-reverse-drive": {
+      "renderedSamples": 136,
+      "elapsed": 2.24583333333334,
+      "brackets": []
+    }
+  },
+  "limits": [
+    "T05 directed classroom evidence, not strict visual or real hardware."
+  ]
+}
