@@ -1,4 +1,4 @@
-name: V4 B4 compact Atwood and original continuous clip
+name: V4 B4 compact Atwood native VP8 witness
 on:
   push:
     branches: ['cloud/v4-visual-requalification-t02-dot']
@@ -10,11 +10,15 @@ permissions:
   actions: read
 jobs:
   mechanics:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       PHYSFORGE_PRODUCT_BUILD_RUN: '47208916454'
       PHYSFORGE_PRODUCT_SHA: 65400adfef0466f37abe4eb51b89104a3936c70f
+      PHYSFORGE_PRODUCT_DIST_SHA256: 63792f5b53e1e5d380ef7c2a735a1a45717bc4c2aed504fb2a06c9a795b779a9
+      PHYSFORGE_B4_ATWOOD_VIDEO_ONLY: '1'
+      PHYSFORGE_FFPROBE_BIN: /usr/bin/ffprobe
+      PHYSFORGE_FFMPEG_BIN: /usr/bin/ffmpeg
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,13 +55,55 @@ jobs:
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
       - name: Use available Chromium
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-      - name: Record actual compact Atwood controls, terminal, and native continuous frames
+      - name: Install pinned real VP8 decoders and record provenance
+        shell: bash
+        timeout-minutes: 5
+        env:
+          UBUNTU_DECODER_SNAPSHOT: '20261202T000000Z'
+          UBUNTU_DECODER_PACKAGE: '7:6.1.1-3ubuntu5'
+          UBUNTU_DECODER_PACKAGE_SHA256: '1a23baace5f2688a47e28119aedae6993cd638e6279a7227dfc52d9a337a1c17'
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/artifacts/requalification-b4-atwood-compact-exact"
+          mkdir -p "$out"
+          printf 'snapshot=%s\nrequested_ffmpeg_package=%s\npackage_sha256=%s\n' \
+            "$UBUNTU_DECODER_SNAPSHOT" "$UBUNTU_DECODER_PACKAGE" "$UBUNTU_DECODER_PACKAGE_SHA256" \
+            | tee "$out/runner-decoders.txt"
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          chmod 0755 "$work"
+          cat > "$work/ubuntu.sources" <<EOF
+          Types: deb
+          URIs: https://archive.ubuntu.com/ubuntu/
+          Suites: noble noble-updates noble-security
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          Snapshot: $UBUNTU_DECODER_SNAPSHOT
+          EOF
+          apt_args=(-o "Dir::Etc::sourcelist=$work/ubuntu.sources" -o 'Dir::Etc::sourceparts=-')
+          sudo apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" -q update
+          (cd "$work"; apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" download "ffmpeg=$UBUNTU_DECODER_PACKAGE")
+          shopt -s nullglob
+          packages=("$work"/ffmpeg_*.deb)
+          test "${#packages[@]}" -eq 1
+          printf '%s  %s\n' "$UBUNTU_DECODER_PACKAGE_SHA256" "${packages[0]}" | sha256sum --check
+          sudo apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" -y --no-install-recommends install "${packages[0]}"
+          test "$(dpkg-query -W -f='${Version}' ffmpeg)" = "$UBUNTU_DECODER_PACKAGE"
+          test -x "$PHYSFORGE_FFMPEG_BIN" && test -x "$PHYSFORGE_FFPROBE_BIN"
+          {
+            "$PHYSFORGE_FFMPEG_BIN" -version | sed -n '1p'
+            "$PHYSFORGE_FFPROBE_BIN" -version | sed -n '1p'
+            dpkg-query -W ffmpeg libavcodec60 libavformat60 libavutil58
+            sha256sum "$PHYSFORGE_FFMPEG_BIN" "$PHYSFORGE_FFPROBE_BIN"
+            "$PHYSFORGE_FFMPEG_BIN" -hide_banner -decoders | grep -E '(^|[[:space:]])vp8([[:space:]]|$)'
+          } | tee -a "$out/runner-decoders.txt"
+      - name: Require decoded paused pre-play prefix and actual native half-speed terminal video
         timeout-minutes: 14
         run: node scripts/requalification-b4-atwood-compact-exact.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-B4-atwood-compact-real-evidence
+          name: v4-B4-atwood-compact-video-only-evidence
           path: artifacts/requalification-b4-atwood-compact-exact/
           if-no-files-found: error
           retention-days: 14
