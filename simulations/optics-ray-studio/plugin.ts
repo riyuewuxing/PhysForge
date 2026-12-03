@@ -170,7 +170,10 @@ function renderOpticalScene(ctx:CanvasRenderingContext2D,state:OpticsState,param
   const spectral:Record<string,string>={'#f8fafc':'#334155','#ef4444':'#b91c1c','#f97316':'#c2410c','#eab308':'#a16207','#22c55e':'#15803d','#3b82f6':'#1d4ed8','#a855f7':'#7e22ce','#60a5fa':'#1d4ed8','#4ade80':'#166534','#fbbf24':'#92400e','#f87171':'#b91c1c'};
   const color=(mark:OpticalMark)=>mark.tone==='spectral'&&mark.color?(paper?spectral[mark.color]??palette.spectral:mark.color):palette[mark.tone];
   const labels:OpticalLabel[]=[],obstacles:Segment[]=[],scale=Math.max(.72,Math.min(1.15,viewport.height/850));
-  const font='500 '+Math.round(15*scale*classroomMarkScale(viewport.width,viewport.height))+'px system-ui, sans-serif';
+  const textScale=classroomMarkScale(viewport.width,viewport.height);
+  const font=params.sceneMode==='prism-dispersion'
+    ? '600 '+Math.round(Math.max(14,16*scale)*textScale)+'px system-ui, sans-serif'
+    : '500 '+Math.round(15*scale*textScale)+'px system-ui, sans-serif';
   ctx.save();
   for(const mark of scene.marks){
     if(!layers.has(mark.layer))continue;

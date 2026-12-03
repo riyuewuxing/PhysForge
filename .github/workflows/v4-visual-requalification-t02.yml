@@ -12,6 +12,7 @@ on:
       - 'simulations/em-induction-double-rod/visualStyle.ts'
       - 'simulations/circuit-dc-capacitor-mna/dividerView.ts'
       - 'simulations/optics-ray-studio/plugin.ts'
+      - 'simulations/optics-ray-studio/sceneGeometry.ts'
       - 'simulations/stse-gravity-assist-rendezvous/**'
       - 'simulations/mech-vertical-circular/**'
       - 'simulations/wave-2d-ripple-fdtd/**'
