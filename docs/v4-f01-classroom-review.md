@@ -1,0 +1,13 @@
+# F01 classroom visual review checkpoint
+
+Target: eight presets on the exact shared production build `e9fdce528c1aebd1e801fb43bc7727d615cbed01`. The independent physical-oracle precedent is [47087940972](https://github.com/riyuewuxing/PhysForge/actions/runs/47087940972/artifacts/15709537420). Candidate browser review used 1920×1080, both workbench and fullscreen at each identical paused physical state. The new script captures 35 pairs (70 original PNGs), compares all reported state while entering/exiting fullscreen, and tests play, pause, one step, reset and real numeric controls as applicable. GitHub reproduction is pending at this checkpoint.
+
+| Original master criterion | This F01 increment |
+| --- | --- |
+| §6 A | Cylinder heating/cooling: initial, both interiors, both sides of the real transition, end. Three tilt presets and three pump presets checked default and actual parameter states; these six are analytic/step indices, not animations. Earlier no-fabricated-time and independent physical gates reused. |
+| §6 B | 1920×1080 paired images observed for all eight. Existing shared four-size exact candidate capture is reused, but key-label readability at viewer distance is open; no iPad/projector hardware sign-off. |
+| §6 C/D | No new claims. Keep the already verified shared exact candidate layout/offline artifacts and their original tested scopes; separate risks in T08 remain. |
+| §6 E | Dot looked at the static contact sheets, both event sequences and the unscaled 1080p fullscreen cylinder crop. The workbench and fullscreen preserve the distinct phase curve and plate, tilt ranges, discrete pump points and formula panel without obvious clipping in the checked frames. However the key phase captions, P–V axes and scale figures are small at native 1080p; readable close-up in the original crop is not evidence of classroom distance legibility. No continuous full-motion visual sign-off was performed. |
+| §6 F | Real pause, playback, single step, reset, entering/exiting fullscreen, preset switch, and static slider endpoints are checked here. Canvas drag, zoom/reset view, dynamic resize, alternative themes, and layers/force toggle are not claimed by this increment. |
+
+No F01 row is marked strictly passed. Do not infer timeline footage from the paired frames. Proposed next evidence: a read-only Canvas paint-metrics probe for F01 key labels to confirm the size seen in the original, capture and view continuous playback for both cylinder phases, then fix only the presentation role of the F01 labels if necessary. A product change requires a new exact candidate build and scoped layout/offline requalification. Stage geometry, physical oracles, frames, and thermal constants are not to be changed merely to improve readability.
