@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "scope": "Compact Atwood 1280×720 tested half-speed from genuine paused state to first pulley contact, witness for one preset and one exact product only. Strict ledger unchanged.",
+  "run": 47212756602,
+  "artifact": 15779635561,
+  "archiveSha256": "19f1da74645d1fbe574011aca21b703ac4d956f47600bcaec42d91a426ed891d",
+  "priorValidGeometryAndControls": "docs/v4-b4-atwood-compact-47210375237-receipt.json",
+  "rootReadback": {
+    "reportSHA": "299f81256fc16386835f944b579bfa4001a952d586b4c7a8812a35e663394db5",
+    "source": "8c9e426a0b99bbfcd22e1118e8a08698328f7959",
+    "product": {
+      "source": "65400adfef0466f37abe4eb51b89104a3936c70f",
+      "run": "47208916454",
+      "indexSha256": "16b7efdbbada9119e2ae7f2e9deb2fbc3d3bfc90035783d5a7a11918f93a129d",
+      "distSha256": "63792f5b53e1e5d380ef7c2a735a1a45717bc4c2aed504fb2a06c9a795b779a9",
+      "entryGzipBytes": 333782,
+      "entry": "assets/index-Bq-GHEYC.js",
+      "manifestSha256": "62d047b1b8d69936f693c4fdb1b16ce94590a6c002dcaabd159a18132d2b6ef9"
+    },
+    "motion": {
+      "samples": 86,
+      "physicalStartS": 0,
+      "physicalEndS": 0.7026934100999008,
+      "activeWallSec": 1.4027000000000116,
+      "observedModelToWallRatio": 0.4950168081318613,
+      "eventBracketS": [
+        0.6958333333333321,
+        0.7026934100999008
+      ],
+      "maxPaintGapS": 0.012500000000000039,
+      "exactAutoHalt": true,
+      "fixedCamera": {
+        "width": 944,
+        "height": 582,
+        "scale": 1.068934224453903,
+        "offsetX": 45.70691267528278,
+        "offsetY": 75.49380627200244
+      },
+      "massSizesCss": {
+        "left": 65.6958422875573,
+        "right": 71.66819158642619
+      }
+    },
+    "frames": 87,
+    "beforeMotionFrames": 2,
+    "verifiedPrefixPartOfFullClip": true,
+    "movingByPriorObservedIndices": {
+      "frames": 67,
+      "spanSeconds": 1.1019999999999999,
+      "maxGapSeconds": 0.020999999999999908
+    },
+    "clipSha256": "be95f48d1ad0696981ab18d4b70c308505e57bf1a51cac6423496a4a553cef93",
+    "prefixSha256": "aaa69235a8a30ccb74b92eb767442ef587241d3b2773948460709b434e0c4895",
+    "nativePngs": [
+      {
+        "file": "live-initial.png",
+        "dimensions": [
+          944,
+          582
+        ],
+        "sha256": "4d42cf41cc3b0ee18b798a2ff23a2f1995750301d6a76a11307395e9c5328791",
+        "phase": "initial"
+      },
+      {
+        "file": "live-mid-motion.png",
+        "dimensions": [
+          944,
+          582
+        ],
+        "sha256": "3f42f8815729097c500c5dd8d9d0d8dead93645438660a23a8a4af47ca6354c0",
+        "phase": "mid-motion"
+      },
+      {
+        "file": "live-last-before-first-pulley-contact.png",
+        "dimensions": [
+          944,
+          582
+        ],
+        "sha256": "b829e7be5151d7e7a3fac2f64fdd9791400699731a1255e5faedb2ffa4cb671f",
+        "phase": "last-before-first-pulley-contact"
+      },
+      {
+        "file": "live-first-pulley-contact.png",
+        "dimensions": [
+          944,
+          582
+        ],
+        "sha256": "bb20b1cb018a7e7b0bb6798edf24c06243afedb56e28cd941c3520c4fe18cee4",
+        "phase": "first-pulley-contact"
+      }
+    ]
+  },
+  "technicalNonclaims": [
+    "No claim about device playback or FPS",
+    "Does not promote complete B4 or all controls/timelines"
+  ]
+}

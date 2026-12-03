@@ -1,0 +1,70 @@
+name: V4 B4 compact two-preset collision wall proof
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-visual-requalification-t07-b4-collision-compact.yml'
+      - 'scripts/requalification-b4-collision-compact-exact.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PHYSFORGE_PRODUCT_BUILD_RUN: '47212850919'
+      PHYSFORGE_PRODUCT_SHA: b78b9868aa75512adc38d24515990bd95f51633c
+      PHYSFORGE_PRODUCT_DIST_SHA256: 029d60621cb87c1be439344e54e3e38ae23a9e2048b15bb9330114c1678655e4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Test only the compact collision camera contract on the exact branch
+        run: |
+          node --check scripts/requalification-b4-collision-compact-exact.mjs
+          mkdir -p artifacts/requalification-b4-collision-compact-exact
+          pnpm exec vitest run apps/web/src/stage/b4CollisionCamera.test.ts --reporter=json --outputFile=artifacts/requalification-b4-collision-compact-exact/camera-unit.json
+          node -e 'const a=require("./artifacts/requalification-b4-collision-compact-exact/camera-unit.json"); if(a.numPassedTests!==3 || !a.success)process.exit(1)'
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47212850919
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47212850919
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only Chinese glyph support
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Select available Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Observe initial transfer and later painted right-wall response on both collision presets
+        timeout-minutes: 9
+        run: node scripts/requalification-b4-collision-compact-exact.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-B4-collision-full-lane-native-evidence
+          path: artifacts/requalification-b4-collision-compact-exact/
+          if-no-files-found: error
+          retention-days: 14
