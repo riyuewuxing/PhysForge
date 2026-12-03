@@ -1,6 +1,7 @@
 import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { ensureRapierLoaded } from './rapierLoader.js';
-import { layoutCradleLabels, type CradleLabel } from './cradleLabelLayout.js';
+import { b4MassCaptionBounds, b4PaintedBlockBox, layoutB4ClassroomSpeeds,
+  layoutCradleLabels, type B4SpeedLabel, type CradleLabel } from './cradleLabelLayout.js';
 import {
   checkInvariants,
   computeObservables,
@@ -360,6 +361,8 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     };
 
     const cradleLabels:CradleLabel[]=[];
+    const classroom=params.scenario==='elastic-collision'||params.scenario==='incline-slide';
+    const speedLabels:B4SpeedLabel[]=[];
     if (activeLayers.has('bodies')) {
       if (params.scenario === 'atwood-constrained') {
         const pulley = state.bodies.find((b) => b.id === 'pulley');
@@ -442,7 +445,17 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
           const x=atwood?p.sx+Math.sign(b.x)*(b.halfW*pxPerM+9):p.sx;
           const y=atwood?p.sy+5:p.sy-b.halfH*pxPerM-10;
           const text=b.label+(atwood?' vᵧ='+b.vy.toFixed(2):' vₓ='+b.vx.toFixed(2))+' m/s';
-          if(params.scenario==='newtons-cradle'||params.scenario==='elastic-collision'){
+          if(classroom){
+            const body=b4PaintedBlockBox(p.sx,p.sy,b.halfW*pxPerM,b.halfH*pxPerM,b.shape==='ball'?0:b.angle);
+            if(p.sx>=0&&p.sx<=viewport.width&&body.bottom>=0&&body.top<=viewport.height){
+              ctx.textBaseline='middle';
+              const ink=ctx.measureText(text);
+              speedLabels.push({id:b.id,text,color:paper?'#334155':b.color,x:p.sx,body,
+                left:Math.max(ink.width/2,ink.actualBoundingBoxLeft),
+                right:Math.max(ink.width/2,ink.actualBoundingBoxRight),
+                ascent:Math.max(0,ink.actualBoundingBoxAscent),descent:Math.max(0,ink.actualBoundingBoxDescent)});
+            }
+          }else if(params.scenario==='newtons-cradle'){
             const top=p.sy-b.halfH*pxPerM,bottom=p.sy+b.halfH*pxPerM;
             if(p.sx>=0&&p.sx<=viewport.width&&bottom>=0&&top<=viewport.height){
               cradleLabels.push({id:b.id,text,color:paper?'#334155':b.color,x:p.sx,top,bottom,width:ctx.measureText(text).width});
@@ -451,6 +464,27 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
           ctx.restore();
         }
       }
+    }
+
+    if(speedLabels.length){
+      // The shell paints this same handle after us. Reserve its dot, idle
+      // mass caption and hover bubble without hiding/moving the actual control.
+      const target=state.bodies.find(b=>b.id===(params.scenario==='elastic-collision'?'b2':'target'));
+      ctx.save();
+      let avoid:ReturnType<typeof b4MassCaptionBounds>=[];
+      if(target){
+        const anchor=toScreen(target.x,target.y+target.halfH+.5);
+        const massText='m₂='+params.massRatio.toFixed(1)+'kg';
+        ctx.font='bold 11px sans-serif';
+        const idle=ctx.measureText(massText).width;
+        ctx.font='bold 12px sans-serif';
+        avoid=b4MassCaptionBounds(anchor.sx,anchor.sy,viewport.width,viewport.height,idle,ctx.measureText(massText).width);
+      }
+      ctx.font='bold 13px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const label of layoutB4ClassroomSpeeds(speedLabels,viewport.width,viewport.height,avoid)){
+        ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);
+      }
+      ctx.restore();
     }
 
     if(cradleLabels.length){
