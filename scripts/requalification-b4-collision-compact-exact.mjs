@@ -329,13 +329,110 @@ async function recordLayout(page,row,phase,size,mode,state){
     ...writePng(await page.screenshot({type:'png'}),file,v.viewport)});
 }
 
+// A cold B4 create starts the lazy Rapier import but immediately publishes a
+// paused snapshot whose rapierActive flag does not subscribe to module load.
+// Observe route and marker separately, then use real Reset at t=0 to pick up
+// the loaded cache. No Play/Step primer or substitute numerical state.
+const readReadiness=page=>page.evaluate(()=>{
+  const get=id=>document.querySelector('[data-testid="'+id+'"]');
+  function parse(text){
+    try{return JSON.parse(text??'null');}catch(error){return {parseError:String(error)};}
+  }
+  const canvas=get('simulation-canvas'),stage=get('app-shell'),observer=window.__pfB4CompactCollision;
+  let painted=null,paintError=null;
+  try{
+    const f=observer?.peek();
+    if(f)painted={t:f.state.t,rapierActive:f.state.rapierActive,bodies:f.paint.bodies.length,labels:f.paint.labels.length};
+  }catch(error){paintError=String(error);}
+  const top=get('topbar'),controls=get('fullscreen-controls');
+  return {
+    route:location.pathname+location.search,viewport:[innerWidth,innerHeight],
+    model:stage?.dataset.modelId??null,preset:get('preset-select')?.value??null,
+    canvas:canvas?{width:canvas.width,height:canvas.height,marker:parse(canvas.dataset.b4Rendered),camera:parse(canvas.dataset.b4Viewport)}:null,
+    probeInstalled:typeof observer?.peek==='function',painted,paintError,
+    play:(controls??top)?.querySelector('[data-testid="btn-play-pause"]')?.getAttribute('aria-label')??null,
+    reset:top?.querySelector('[data-testid="btn-reset"]')?.textContent?.trim()??null
+  };
+});
+
+async function prepareCollision(page,row,spec){
+  const note=async phase=>{
+    const read=await readReadiness(page);
+    row.startup.observations.push({phase,...read});
+    return read;
+  };
+  row.phase='route-selection';
+  await page.waitForFunction(({model,preset})=>
+    document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model&&
+    document.querySelector('[data-testid="preset-select"]')?.value===preset,
+    {model,preset:spec.id},{timeout:16000});
+  await note('route-and-preset-confirmed');
+
+  row.phase='initial-native-marker';
+  await page.waitForFunction(scenario=>{
+    const c=document.querySelector('[data-testid="simulation-canvas"]');
+    return JSON.parse(c?.dataset.b4Rendered??'null')?.scenario===scenario;
+  },scenario,{timeout:7000});
+  await settle(page);
+  const checkIdle=f=>{
+    assert.equal(f.model,model,'Warm-up never changes the model');
+    assert.equal(f.preset,spec.id,'Warm-up never changes the selected preset');
+    assert.equal(f.play,'运行','Readiness preparation must not play or advance the simulation');
+    assert.equal(f.canvas?.marker?.t,0,'Readiness preparation must stay at the true start');
+    assert.equal(f.canvas?.marker?.scenario,scenario);
+    assert.ok(f.canvas.marker.engineUnavailable!==1,'The real marker reports the WASM engine unavailable');
+  };
+  let state=await note('initial-paused-marker');
+  checkIdle(state);
+  row.phase='rapier-activation-at-zero';
+  let attempts=0;
+  if(state.canvas.marker.rapierActive!==1){
+    const reset=page.getByTestId('topbar').getByTestId('btn-reset');
+    assert.equal(state.reset,'重置','Use the actual workbench Reset control');
+    const deadline=Date.now()+7000;
+    for(;attempts<16&&Date.now()<deadline&&state.canvas.marker.rapierActive!==1;attempts++){
+      await page.waitForTimeout(200);
+      await reset.click();
+      row.startup.resetAttempts=attempts+1;
+      await settle(page);
+      state=await note('after-real-reset-'+(attempts+1));
+      checkIdle(state);
+    }
+  }
+  row.startup.resetAttempts=attempts;
+  assert.equal(state.canvas.marker.rapierActive,1,'Rapier did not publish a ready paused t=0 state after bounded real Reset attempts');
+
+  row.phase='ready-painted-start';
+  await page.waitForFunction(()=>{
+    const p=window.__pfB4CompactCollision?.peek();
+    return p?.state.t===0&&p.state.rapierActive===1;
+  },undefined,{timeout:3500});
+  state=await note('ready-zero-time-painted');
+  checkIdle(state);
+  assert.ok(state.probeInstalled&&state.painted?.rapierActive===1&&!state.paintError,'The passive native-paint probe must see the prepared t=0 state');
+  row.startup.proof='Actual selected preset and idle t=0 recorded before preparation and ready native paint confirmed, using only the real Reset if needed.';
+}
+
 async function runPreset(spec){
-  const row={preset:spec.id,status:'RUNNING',controls:null,keyFrames:[],trace:[],layouts:[],errors:[]};
+  const row={preset:spec.id,status:'RUNNING',phase:'open-page',controls:null,keyFrames:[],trace:[],layouts:[],errors:[],
+    startup:{observations:[],resetAttempts:0,console:[],requestProblems:[]}};
   report.rows.push(row);
   const page=await browser.newPage({viewport:compact,deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block'});
   try{
     page.setDefaultTimeout(17000);
     page.on('pageerror',error=>row.errors.push(String(error)));
+    page.on('console',entry=>{
+      if(['warning','error'].includes(entry.type())&&row.startup.console.length<15)
+        row.startup.console.push({type:entry.type(),text:entry.text().slice(0,500)});
+    });
+    page.on('requestfailed',req=>{
+      if(row.startup.requestProblems.length<15)
+        row.startup.requestProblems.push({path:new URL(req.url()).pathname,problem:req.failure()?.errorText??'request failed'});
+    });
+    page.on('response',response=>{
+      if(response.status()>=400&&row.startup.requestProblems.length<15)
+        row.startup.requestProblems.push({path:new URL(response.url()).pathname,status:response.status()});
+    });
     await page.route('**/*',route=>{
       const url=route.request().url();
       if(/^https?:/.test(url)&&!url.startsWith(origin+'/')){
@@ -346,10 +443,8 @@ async function runPreset(spec){
     });
     await page.addInitScript({content:'('+installPaintProbe.toString()+')('+geometry.toString()+','+wallResponse.toString()+');'});
     await page.goto(origin+'/PhysForge/?model='+model+'&preset='+spec.id,{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(({model,preset})=>
-      document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model&&
-      document.querySelector('[data-testid="preset-select"]')?.value===preset&&
-      window.__pfB4CompactCollision?.peek()?.state?.rapierActive===1,{model,preset:spec.id},{timeout:20000});
+    await prepareCollision(page,row,spec);
+    row.phase='actual-controls';
     if(await page.locator('html').getAttribute('data-theme')!=='chalkboard'){
       const menu=page.getByTestId('tools-menu');
       if(!await menu.isVisible())await page.getByTestId('btn-tools-menu').click();
@@ -369,6 +464,7 @@ async function runPreset(spec){
     await settle(page);
     const studio=await peek(page);
     assert.equal(studio.state.t,0);
+    row.phase='enter-compact-and-check-arena';
     await page.getByTestId('btn-fullscreen-speech').click();
     await fullscreen.waitFor({state:'visible'});
     await settle(page);
@@ -379,6 +475,7 @@ async function runPreset(spec){
     assert.equal(await play.getAttribute('aria-label'),'运行');
     const targetVx=oracle(spec).vx2;
     await page.evaluate(spec=>window.__pfB4CompactCollision.arm(spec),{targetVx,restitution:spec.restitution});
+    row.phase='live-collision-brackets';
     let failure;
     try{
       await play.click();
@@ -406,6 +503,7 @@ async function runPreset(spec){
     row.layouts.push({phase:'compact-paused',state:final,
       ...writePng(compactStill,spec.id+'--compact-paused-1280x720.png',[1280,720])});
     if(spec.restitution===1){
+      row.phase='paused-legacy-views';
       await page.getByTestId('btn-exit-fullscreen-speech').click();
       await page.getByTestId('preset-select').waitFor({state:'visible'});
       await recordLayout(page,row,'studio-legacy-paused',compact,'studio',final);
@@ -417,8 +515,17 @@ async function runPreset(spec){
     }
     assert.deepEqual(row.errors,[],'No actual page errors');
     row.status='PASS_SCOPED_COMPACT_COLLISION_NOT_STRICT_SIGNOFF';
+    row.phase='complete';
   }catch(error){
     row.errors.push(error.stack??String(error));row.status='FAIL';
+    row.failure={phase:row.phase};
+    try{row.failure.actual=await readReadiness(page);}
+    catch(debugError){row.failure.readError=String(debugError);}
+    try{
+      const file=spec.id+'--debug-'+row.phase+'.png',size=page.viewportSize();
+      const dimensions=row.failure.actual?.viewport??[size.width,size.height];
+      row.failureOriginal=writePng(await page.screenshot({type:'png',timeout:5000}),file,dimensions);
+    }catch(debugError){row.failure.screenshotError=String(debugError);}
   }finally{await page.close();}
 }
 
@@ -430,7 +537,7 @@ try{
   await new Promise(resolve=>server.close(resolve));
   const reportPath=path.join(out,'report.json');
   fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
-  const entries=report.rows.flatMap(row=>[...row.keyFrames,...row.layouts].map(f=>[f.sha256,f.file]));
+  const entries=report.rows.flatMap(row=>[...row.keyFrames,...row.layouts,...(row.failureOriginal?[row.failureOriginal]:[])].map(f=>[f.sha256,f.file]));
   entries.push([hash(fs.readFileSync(reportPath)),'report.json']);
   fs.writeFileSync(path.join(out,'SHA256SUMS'),entries.map(([sha,file])=>sha+'  '+file).join('\n')+'\n');
   for(const row of report.rows)console.log(row.preset,row.status,JSON.stringify(row.summary??{}),row.errors.join('\n'));
