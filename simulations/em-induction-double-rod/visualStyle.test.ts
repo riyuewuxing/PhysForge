@@ -1,5 +1,5 @@
 import { describe,expect,it,vi } from 'vitest';
-import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionFieldLabel,inductionLabelSizes,inductionVisualPalette,inductionWakeExtent } from './visualStyle.js';
+import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionFieldLabel,inductionFixedLabelSizes,inductionLabelSizes,inductionVisualPalette,inductionWakeExtent } from './visualStyle.js';
 
 function luminance(hex:string):number{
   const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
@@ -88,3 +88,10 @@ describe('E04 shared visual fit boundary',()=>{
     }
   });
 });
+
+ it('scales the field and load labels on a projection-size canvas without enlarging compact text',()=>{
+    expect(inductionFixedLabelSizes(684,650)).toEqual({field:14,load:13});
+    const p=inductionFixedLabelSizes(3840,2160);
+    expect(p.field).toBeGreaterThanOrEqual(20);
+    expect(p.load).toBeGreaterThanOrEqual(19);
+  });

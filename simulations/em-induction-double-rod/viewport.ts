@@ -1,7 +1,7 @@
 import {createWorldMapper,type Viewport} from '@physforge/sim-sdk';
 import {inductionDiagramGeometry,inductionFieldPoints,inductionLoadDimensions} from './diagramGeometry.js';
 import {createInitialState,getEffectiveL2,type InductionParams,type InductionState} from './engine.js';
-import {inductionArrowLength,inductionFieldLabel,inductionLabelSizes} from './visualStyle.js';
+import {inductionArrowLength,inductionFieldLabel,inductionLabelSizes,inductionFixedLabelSizes} from './visualStyle.js';
 
 export type InductionSafeRect={left:number;right:number;top:number;bottom:number};
 
@@ -26,6 +26,7 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
   for(const seg of g.rails)for(const q of [seg.start,seg.end])include(m.toX(q.x),m.toY(q.y),12,12,12,12);
   const rod=(x:number,l:number)=>{include(m.toX(x),m.toY(l/2),18,18,25,12);include(m.toX(x),m.toY(-l/2),18,18,12,25);};
   const x1=m.toX(g.x1),x2=m.toX(g.x2),cy=m.toY(0);
+  const fixedLabelSizes=inductionFixedLabelSizes(v.width,v.height);
   const labelSizes=inductionLabelSizes(v.width,v.height),annotationWidth=inductionAnnotationWidth(v.width,safe);
   rod(g.x1,g.l1);
   if(g.double){
@@ -33,10 +34,10 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
   }else{
     const half=m.len(inductionLoadDimensions(g.l1).halfPlateWidth);
     include(x2,cy,half+12,half+12,12,12);
-    label(x2,m.toY(-g.l1/2)+28,p.circuitLoad==='battery'?'电源 E':p.circuitLoad==='capacitor'?'电容 C':'电阻 R');
+    label(x2,m.toY(-g.l1/2)+28,p.circuitLoad==='battery'?'电源 E':p.circuitLoad==='capacitor'?'电容 C':'电阻 R',fixedLabelSizes.load);
   }
   for(const q of inductionFieldPoints(p))include(m.toX(q.x),m.toY(q.y),6,6,6,6);
-  label(m.toX(0),m.toY(h)-(g.schematicStep?76:44),inductionFieldLabel(p.magneticB));
+  label(m.toX(0),m.toY(h)-(g.schematicStep?76:44),inductionFieldLabel(p.magneticB),fixedLabelSizes.field);
   if(g.schematicStep)label(m.toX(0),m.toY(h)-26,'不同杆长 · 连接线为示意');
   const speed=inductionArrowLength(s.v1,60,135,annotationWidth);
   if(Math.abs(speed)>=6){

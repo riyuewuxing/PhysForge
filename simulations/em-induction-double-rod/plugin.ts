@@ -2,7 +2,7 @@ import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import {inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,inductionAnnotationWidth,type InductionSafeRect} from './viewport.js';
 import {drawInductionLabels,inductionSegmentBox,type InductionLabel} from './labelLayout.js';
 import { inductionStoryDecks } from './storyDecks.js';
-import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionVisualPalette,inductionFieldLabel,inductionLabelSizes } from './visualStyle.js';
+import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionVisualPalette,inductionFieldLabel,inductionLabelSizes,inductionFixedLabelSizes } from './visualStyle.js';
 import { rodDisplayX, inductionDiagramGeometry, inductionDiagramCurrent, inductionFieldPoints, inductionLoadDimensions } from './diagramGeometry.js';
 export { rodDisplayX } from './diagramGeometry.js';
 import {
@@ -620,6 +620,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       {left:8,right:viewport.width-8,top:8,bottom:viewport.height-8};
     const annotationWidth=inductionAnnotationWidth(viewport.width,supplied);
     const labelSizes=inductionLabelSizes(viewport.width,viewport.height);
+    const fixedLabelSizes=inductionFixedLabelSizes(viewport.width,viewport.height);
     const labels: InductionLabel[] = [];
     const obstacles: InductionSafeRect[]=[];
     const avoid=(x1:number,y1:number,x2:number,y2:number,pad:number)=>obstacles.push(inductionSegmentBox(x1,y1,x2,y2,pad));
@@ -638,7 +639,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
         else{ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();}
       }
       ctx.restore();
-      labels.push({id:'magnetic-field-label',x:center.x,y:m.toY(Math.max(g.l1,g.l2)/2)-(g.schematicStep?76:44),text:inductionFieldLabel(params.magneticB),color:palette.note,font:'600 14px system-ui, sans-serif'});
+      labels.push({id:'magnetic-field-label',x:center.x,y:m.toY(Math.max(g.l1,g.l2)/2)-(g.schematicStep?76:44),text:inductionFieldLabel(params.magneticB),color:palette.note,font:'600 '+fixedLabelSizes.field+'px system-ui, sans-serif'});
       if(!g.schematicStep){
         const left=m.toX(Math.min(g.x1,g.x2)),right=m.toX(Math.max(g.x1,g.x2));
         for(const rail of g.rails)drawInductionRail(ctx,m.toX(rail.start.x),m.toY(rail.start.y),m.toX(rail.end.x),left,right,9,projector);
@@ -667,7 +668,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           for(let i=1;i<=6;i++)ctx.lineTo(loadX+(i===6?0:(i%2===0?1:-1)*halfPlate*0.65),upper+(lower-upper)*i/6);
         }
         ctx.moveTo(loadX,lower);ctx.lineTo(loadX,railBotY);ctx.stroke();ctx.restore();
-        labels.push({ id: 'load-label', x: loadX, y: railBotY + 28, text: params.circuitLoad === 'battery' ? '电源 E' : params.circuitLoad === 'capacitor' ? '电容 C' : '电阻 R', color: palette.loadLabel });
+        labels.push({ id: 'load-label', x: loadX, y: railBotY + 28, text: params.circuitLoad === 'battery' ? '电源 E' : params.circuitLoad === 'capacitor' ? '电容 C' : '电阻 R', color: palette.loadLabel, font: '600 '+fixedLabelSizes.load+'px system-ui, sans-serif' });
       }
 
       if (params.rodMode === 'double') {

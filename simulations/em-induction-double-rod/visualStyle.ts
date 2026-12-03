@@ -26,6 +26,12 @@ export function inductionLabelSizes(width:number,height:number) {
   return {velocity:px(roomy?15:14),current:px(roomy?16:15),force:px(width>=1100||roomy?17:15)};
 }
 
+/** Scale field and load key labels for projection without enlarging compact controls. */
+export function inductionFixedLabelSizes(width:number,height:number) {
+  const scale=classroomMarkScale(width,height);
+  return {field:Math.round(14*scale),load:Math.round(13*scale)};
+}
+
 /** Signed screen length; separate physical quantities have separate display scales. */
 export function inductionArrowLength(value: number, pixelsPerUnit: number, cap: number, viewportWidth=Infinity): number {
   if (!Number.isFinite(value) || !(pixelsPerUnit > 0) || !(cap > 0)) return 0;
