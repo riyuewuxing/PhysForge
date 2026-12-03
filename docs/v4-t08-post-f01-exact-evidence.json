@@ -1,0 +1,789 @@
+{
+  "scope": "same-candidate T08 routine gates (automated, not strict per-preset visual)",
+  "sharedBuild": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "testHarness": "8975c7e4cf63800293bc2518a2f48c4c4d1666f7",
+  "matrixPairs": 172,
+  "screenshots": 344,
+  "CJKProbe": 1,
+  "offlineModels": 42,
+  "paths": [
+    "/PhysForge/",
+    "/"
+  ],
+  "artifacts": {
+    "release-path-subpath": {
+      "id": 15717471960,
+      "run": 47103565544,
+      "name": "release-path-subpath",
+      "sha256": "f9235375994d209ca56f136b858d455f1ec75555d157382e741f4bb915522c26",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565544/artifacts/15717471960",
+      "reportSha256": "7ab96be977ce718fdcf1f9812518a35ffc5e501fa4dd7721d96873fd24090cb8",
+      "report": {
+        "candidate": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+        "runtime": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+        "base": "/PhysForge/",
+        "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+        "manifest": {
+          "name": "PhysForge 高中物理可视化教学工作台",
+          "short_name": "PhysForge",
+          "description": "离线优先、高数值精度高中物理仿真与白板批注平台",
+          "start_url": "/PhysForge/",
+          "display": "standalone",
+          "background_color": "#0b1628",
+          "theme_color": "#0b1628",
+          "lang": "en",
+          "scope": "/PhysForge/",
+          "icons": [
+            {
+              "src": "./icon.svg",
+              "sizes": "any",
+              "type": "image/svg+xml"
+            }
+          ]
+        },
+        "rows": [
+          {
+            "phase": "online",
+            "model": "mech-block-conveyor",
+            "sw": {
+              "scope": "http://127.0.0.1:39907/PhysForge/",
+              "script": "http://127.0.0.1:39907/PhysForge/sw.js",
+              "controller": "http://127.0.0.1:39907/PhysForge/sw.js"
+            }
+          },
+          {
+            "phase": "offline-reload",
+            "model": "mech-block-conveyor",
+            "controller": "http://127.0.0.1:39907/PhysForge/sw.js"
+          }
+        ],
+        "errors": [],
+        "bad": [],
+        "external": [],
+        "pass": true
+      }
+    },
+    "release-path-root": {
+      "id": 15715029884,
+      "run": 47103565544,
+      "name": "release-path-root",
+      "sha256": "73c5beb30c80c7c688935bc6626f9d232d1a4b6ddae4be2fd1f1e759432d5501",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565544/artifacts/15715029884",
+      "reportSha256": "67881274b5de5e2cd589a95ed36d7480797b7e5b2b1bef4ba495d9ec1d7c6995",
+      "scopedVitest": 1280,
+      "report": {
+        "candidate": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+        "runtime": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+        "base": "/",
+        "indexSha256": "4f6ec4c5ac5ba19ee36cf926919bab51586d7c371e73872d144698d332d28aaf",
+        "manifest": {
+          "name": "PhysForge 高中物理可视化教学工作台",
+          "short_name": "PhysForge",
+          "description": "离线优先、高数值精度高中物理仿真与白板批注平台",
+          "start_url": "/",
+          "display": "standalone",
+          "background_color": "#0b1628",
+          "theme_color": "#0b1628",
+          "lang": "en",
+          "scope": "/",
+          "icons": [
+            {
+              "src": "./icon.svg",
+              "sizes": "any",
+              "type": "image/svg+xml"
+            }
+          ]
+        },
+        "rows": [
+          {
+            "phase": "online",
+            "model": "mech-block-conveyor",
+            "sw": {
+              "scope": "http://127.0.0.1:43373/",
+              "script": "http://127.0.0.1:43373/sw.js",
+              "controller": "http://127.0.0.1:43373/sw.js"
+            }
+          },
+          {
+            "phase": "offline-reload",
+            "model": "mech-block-conveyor",
+            "controller": "http://127.0.0.1:43373/sw.js"
+          }
+        ],
+        "errors": [],
+        "bad": [],
+        "external": [],
+        "pass": true
+      }
+    },
+    "v4-offline-inventory-3": {
+      "id": 15717615314,
+      "run": 47103565602,
+      "name": "v4-offline-inventory-3",
+      "sha256": "a0e4b3fcb8438a80bee15f1074037cdbef935a679e2ca373c96aaffc1dfa8d66",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565602/artifacts/15717615314",
+      "reportSha256": "13ca825313870f219d4c45222b1aace1feed2b48aed0328f0f03e02703c07722",
+      "models": [
+        {
+          "model": "builder-custom-ode-lab",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2148463,
+          "gzipBytes": 1160747,
+          "htmlSha256": "5b20af8d424f25a63d4f8142ad0345c0ee763c5200b842f673d314590cea437c",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "094eac9732aa1bed3aceadcd9d456bb953dea9d3845632a909d74ca3bfe1f299"
+        },
+        {
+          "model": "em-3d-magnetic-fields",
+          "preset": "finite-solenoid-3d",
+          "errors": [],
+          "external": [],
+          "bytes": 2163178,
+          "gzipBytes": 1166858,
+          "htmlSha256": "958e926cc36b1fefd3a09a979a76e73cb8e9215f71e61da7178c604428ab77ee",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "6c71c9c268cb3d4d67ffed41cea2500b3c34fc4e09cf9df3e6987a813fb1dc77"
+        },
+        {
+          "model": "em-induction-double-rod",
+          "preset": "single-rod-battery-drive",
+          "errors": [],
+          "external": [],
+          "bytes": 2167041,
+          "gzipBytes": 1167150,
+          "htmlSha256": "00b1a16a835d50c12b9f0e4c92b081a65917ddab9c936ad6c8ea9ca9f5f42946",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "a4230626eaf23b45ec9b43f0e3c87fa658f86cf9093665982fde7057516f5453"
+        },
+        {
+          "model": "mech-block-conveyor",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2152767,
+          "gzipBytes": 1162490,
+          "htmlSha256": "f1a43cbbc031c020354b2219f226a0d34f8cf6c1d0ca22133231efa77184cfc2",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "0a58c4ae60fcb00dd8d13995b4a57a3d86414bfed5954ee51a0ad507962c633b"
+        },
+        {
+          "model": "mech-projectile-coupling",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2148566,
+          "gzipBytes": 1160986,
+          "htmlSha256": "160a1d2f3ba9f8d36c06f30bbc4d6567e87eb680bed5e690bab920cf2426ca5b",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "1648c29f8d65733f4e251f135c6df58e533077f8a4eb7e22765011f62993d331"
+        },
+        {
+          "model": "modern-rutherford-bohr",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2155532,
+          "gzipBytes": 1164997,
+          "htmlSha256": "62bb1609c847fae87f83e362ec43036aa55a7f52ccb382eb325f514d94fe3c0d",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "f5c505be4d7586187d3c2fc1dcace630edb549ae8d49dda08d84a27ab1024b11"
+        },
+        {
+          "model": "thermo-piston-gas-laws",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2155819,
+          "gzipBytes": 1163961,
+          "htmlSha256": "94b4fda5d207f88c38c9a7d660800350340b4fe113f02ad88d435e50fc9069f7",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "af6ef9027904bd45d141abe38dbeb25822b7269b66c6a4a59d32611aaddc5a54"
+        }
+      ]
+    },
+    "v4-offline-inventory-5": {
+      "id": 15717032523,
+      "run": 47103565602,
+      "name": "v4-offline-inventory-5",
+      "sha256": "43fd64f19a14126d4329a64be17b7276597272dba4d4428def4d8bc9595a94ec",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565602/artifacts/15717032523",
+      "reportSha256": "2b4290e4a834de5e867b89e110e3d8c5e12c505642b4489b1716b6ee1d89ed7f",
+      "models": [
+        {
+          "model": "builder-optics-ray",
+          "preset": "tir-water-air",
+          "errors": [],
+          "external": [],
+          "bytes": 2169162,
+          "gzipBytes": 1167911,
+          "htmlSha256": "df180052b244c238a1f02c8b575a7dd9106d383299fd057be13babb827a96752",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "8a71da68afd38ba678c6c93e006c1f11cd72a417acbe309e25903e2918cc1e3a"
+        },
+        {
+          "model": "em-ac-generator-rms",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2146373,
+          "gzipBytes": 1160407,
+          "htmlSha256": "fc598fc44993550f0302bdfa72682aebff1d50c7966fe389c7cf593cfa5317a3",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "7a60c17981bdeecafeb4ac96ac776b0a56bbaa9c066c5b5c55920c503dee36ff"
+        },
+        {
+          "model": "em-transformer-grid",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2149428,
+          "gzipBytes": 1161031,
+          "htmlSha256": "0de67772362f04f25da38652d92cf72e3eef46259859a7879466ed605aa7d464",
+          "interaction": "offline parameter panel; play disabled under this preset",
+          "pngSha256": "e3dc5c631551a7595daf46be65c0e75a3db530d768ad91228d2e1828070cceb3"
+        },
+        {
+          "model": "mech-conical-turntable",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2157352,
+          "gzipBytes": 1164834,
+          "htmlSha256": "e723b1ea4ae93ba278dd464f4ce151832971433281fc612c09e6ffe99c22b5a4",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "5682b27c2a55ae94ea15f878d7de8e1cb4119fb2f172e8dbbf456f7b2ac70293"
+        },
+        {
+          "model": "mech-spring-separation",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2151873,
+          "gzipBytes": 1162865,
+          "htmlSha256": "258e06498711e2bc5eec4dbb5713e13210dac1fbbb6ddb951e2a8689c8149b22",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "f41014dc1d431bac35a3f66e57d7b9afff94b143c263b7ef446ac931714e570c"
+        },
+        {
+          "model": "stse-em-devices-suite",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2178612,
+          "gzipBytes": 1170796,
+          "htmlSha256": "ef1dfab8a710fffe2a472c1d90bc1a9ac638dc0766f4bfddf38658856e375a5d",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "ebfb27e92dce3cc9dfff4eebb0adf0b814de679772bfa32b18b257f6bb0faa5d"
+        },
+        {
+          "model": "wave-vibration-coupling",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2164942,
+          "gzipBytes": 1167184,
+          "htmlSha256": "e9ae867b8f6411003372361a3fd2958d835a269c580ad96953ba0d2352002ec8",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "22b547f4419512a9914f65e4319634a62fc6497d96fc93679137551bcbf6ee6f"
+        }
+      ]
+    },
+    "v4-offline-inventory-2": {
+      "id": 15716756823,
+      "run": 47103565602,
+      "name": "v4-offline-inventory-2",
+      "sha256": "eda507473c28edf543ee3b0c0d1a64766d1af5356f6af46ad46a03f67b77a38d",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565602/artifacts/15716756823",
+      "reportSha256": "6b4a081e2b4ddf654eb29e35ccca5a9ba5d6ae61d0c2b456763cbe12adfd9ea1",
+      "models": [
+        {
+          "model": "builder-composite-em-field",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2163028,
+          "gzipBytes": 1166558,
+          "htmlSha256": "5b297e2e346f789bfd5fb4d7c3e86ca2248ef60fe5a97d861b64e27319f6dcda",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "28d53cb9f64ab447203069a226d7c8f67cec7f9b86f869c56cc289efc0946a78"
+        },
+        {
+          "model": "comp-rigid-rolling-slip",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2149778,
+          "gzipBytes": 1162086,
+          "htmlSha256": "8fda889273829d0cf70a6837f34d0e096624ee632b239683add5d9571c3fc1e8",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "e54716ac4e34510663c2994079579d6c359406dc8d60232182ded660b2385813"
+        },
+        {
+          "model": "em-electrostatic-field",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2161275,
+          "gzipBytes": 1165873,
+          "htmlSha256": "9dec4d12bb3a6fc48a2f0c7812e5c78c00b3c04a8501d7867693c5f849fa2b5b",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "fae0675c7d1ac63a3df8afdd6e42ebcb8955c3fd6bc94a3ac93e428437ffc1e4"
+        },
+        {
+          "model": "exp-mechanics-error-lab",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2150861,
+          "gzipBytes": 1162124,
+          "htmlSha256": "eea6aebeb3f8d585f6386c15672704ec7ef614dc448e1c89adb901f2e7b4a447",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "cb12358b11678fd502291e6fb639782837d9d104aa18c6b6a09d2c3b946989cd"
+        },
+        {
+          "model": "mech-kinematics-chase",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2140261,
+          "gzipBytes": 1158656,
+          "htmlSha256": "eb274189789632241fb5a5c943d2064e72a1f9d7d74d7bc7f8741a50d6fd0d65",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "182cd19e88cdee8da8254948a1207079b8871cbaf4278a6498fe159dc7a47642"
+        },
+        {
+          "model": "modern-photoelectric-compton",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2152576,
+          "gzipBytes": 1162778,
+          "htmlSha256": "ba7d9537dce15c4ebd767e324ffb6af4c6eb70ef32eed0ed43eab2007e13f934",
+          "interaction": "offline parameter panel; play disabled under this preset",
+          "pngSha256": "e73b96ebc01713a72fa4aae26037ea2e2ab1cffc2bbd4359d0f0ac4406cadd5c"
+        },
+        {
+          "model": "thermo-cycles-kinetic-md",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2154425,
+          "gzipBytes": 1164384,
+          "htmlSha256": "7a92b0680bdbd4c1189dc70d7713e0ba2b38a5cf173ab2f3f6160bbc6f4110e7",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "1ae8815e48367b5fd7835ea4aadff08c286e617db2df39be19d3c4761003e41f"
+        }
+      ]
+    },
+    "v4-offline-inventory-1": {
+      "id": 15716247855,
+      "run": 47103565602,
+      "name": "v4-offline-inventory-1",
+      "sha256": "b22238775b3214d71c321963354f63b1bc9101d664b4f8656bd85d59d44cb900",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565602/artifacts/15716247855",
+      "reportSha256": "a1306253a0f64cac2edfe9a902142c40ae1e3a405d213236b86a65b056feab9b",
+      "models": [
+        {
+          "model": "builder-circuit-mna",
+          "preset": "divider-lamp-measurement",
+          "errors": [],
+          "external": [],
+          "bytes": 2177034,
+          "gzipBytes": 1169769,
+          "htmlSha256": "e6e4448300768c87255acfa9327799ddf26a66fa7dd18e7edf16afcc004ea4ad",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "3a9480c3e7c16dc1415fff16264a17e65e9eaa1c0bdd95a60a7b7ff770d855d6"
+        },
+        {
+          "model": "comp-relativity-quantum-tunneling",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2149834,
+          "gzipBytes": 1161920,
+          "htmlSha256": "b11b12f74e94b51c95efaf9308cb78173a1892988f011ba74f99f6bfa15cc700",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "121ddb3dbfb989ff12ab987a2f11999670722ff6f03cf3c3d21e87fdb46c3dec"
+        },
+        {
+          "model": "em-eddy-vortex-field",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2157014,
+          "gzipBytes": 1164237,
+          "htmlSha256": "3ccdb488b88084bb4640355ffbd3479dd9b6c5a425bc56501c750205fa5ec637",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "786c84ebf366e8e7cf427d6c4e0d7c1d17669fca9c753b10a0a0f850d32496ae"
+        },
+        {
+          "model": "exp-electrical-error-lab",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2157409,
+          "gzipBytes": 1164279,
+          "htmlSha256": "88e177a50d6149a1716bd36975143208ca32e4f57b319d3478a247bb76281184",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "5a573d5b707890b2efb65c8d4956d3ff1828cf7125c3145482357086ba495d28"
+        },
+        {
+          "model": "mech-dynamic-equilibrium",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2153246,
+          "gzipBytes": 1163462,
+          "htmlSha256": "7bce453b499e7c45ad84e1ee2cd9a9dd2233d34285e9d15923ae0ac6010dedeb",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "8826f29dc5807d1e6a91aabfdfaa06f0ee51c350108342563b8ecfd8fb9b2872"
+        },
+        {
+          "model": "modern-nuclear-recoil-decay",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2154297,
+          "gzipBytes": 1162921,
+          "htmlSha256": "6d0d6897bd9447f75dbd2d287bc6bcd76198c332fc2156e3902dc1b9f8bc810b",
+          "interaction": "offline parameter panel; play disabled under this preset",
+          "pngSha256": "b649654c054f0a480c3e474b5e5639cd106c6d9ed8fa05bbc7f99f6acde2af78"
+        },
+        {
+          "model": "stse-tokamak-magnetic-mirror",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2154736,
+          "gzipBytes": 1163686,
+          "htmlSha256": "6e63b95d8b9d837f2adbabad8a723b2267aef51490fc2d01cb3db447641d41a4",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "a7d6009589536e5e9d2fdaeea0599f03ea4db568f8ecea5955f82d4b45287746"
+        }
+      ]
+    },
+    "v4-offline-inventory-4": {
+      "id": 15715558739,
+      "run": 47103565602,
+      "name": "v4-offline-inventory-4",
+      "sha256": "841a7a64ac51ac0a0ae82065c51b6326f99efedc1ad397726c7d525985b0634a",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565602/artifacts/15715558739",
+      "reportSha256": "77eb1445c2d6ff55b8b6f6c32af2761e010b8485a5105c82d9a5c441214325fc",
+      "models": [
+        {
+          "model": "builder-mechanics-lab",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2485590,
+          "gzipBytes": 1437754,
+          "htmlSha256": "88e5ee90c8680322c316e4e16d7dc4f1dd533f02d5f93750c291c2e1cb157368",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "03c38a701cd9b2bde57dd8de82d9563a53023556bc7f5601413a73174803bc06"
+        },
+        {
+          "model": "em-ac-field-oscilloscope",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2158294,
+          "gzipBytes": 1164816,
+          "htmlSha256": "241525a253ed8fd7d8f4ef7b3143be672fcfd9a7de47e3e1ce4510ac69a587ad",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "d87c1d8a47422c0f6cbb9917ee8958f31b0ac0108479e87e54dd3d47f49af9df"
+        },
+        {
+          "model": "em-lc-rlc-oscillation",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2154484,
+          "gzipBytes": 1163580,
+          "htmlSha256": "615a4c22d6d2976289e4a79149fd0451f2a8790de8a84400c6a5f3c0b08d25e0",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "1e105cd457c007175ee6bf6536fedf1bd997284e9a7e626c1e00dc381f4b31a7"
+        },
+        {
+          "model": "mech-collision-recoil",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2158898,
+          "gzipBytes": 1164988,
+          "htmlSha256": "2325c06f79f4e9efd0fe4d5c2b30e30e2d22620ba8daab57c62bc6bdddaec5c9",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "7c5859f04f78c14124baba20e6eed1564c44ffa44c8de762412bb04d816ff540"
+        },
+        {
+          "model": "mech-shm-resonance",
+          "preset": "small-angle-pendulum-reference",
+          "errors": [],
+          "external": [],
+          "bytes": 2147817,
+          "gzipBytes": 1160517,
+          "htmlSha256": "e0a80272a9b91e5e2e58b48df56dccfc7c1fa96644f44f48d566b20251116551",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "4e6635c1a0e75955e32008ca54c8b477245144995b3efb389d2c42a6e3618054"
+        },
+        {
+          "model": "optics-wave-interference",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2157199,
+          "gzipBytes": 1164511,
+          "htmlSha256": "591ca161fd079d41eb2094e84ee60f49a701ea1a8878fd662689c508a9934f9e",
+          "interaction": "offline parameter panel; play disabled under this preset",
+          "pngSha256": "5441ef97ac2bfae670241be91b88930cd56015a2800547c594e1637a467c6a63"
+        },
+        {
+          "model": "wave-2d-ripple-fdtd",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2154895,
+          "gzipBytes": 1164322,
+          "htmlSha256": "79f13e477970e8fb4b911568e364dac5c1da38f42ac2b4651c3b0c94275292d7",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "4da05f3f2e39a22e12114f6d220830107f64acc0af63bf0bcf26e55a8689c03b"
+        }
+      ]
+    },
+    "v4-offline-inventory-0": {
+      "id": 15715174734,
+      "run": 47103565602,
+      "name": "v4-offline-inventory-0",
+      "sha256": "72f985a354173458cd188c31bf076cab85bcb2acc7200c7852e0abca1755ca75",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565602/artifacts/15715174734",
+      "reportSha256": "30956ca498a2fbb8c3b26c1f9f0782d465e2ac32ed096292f9d905e424ea904b",
+      "models": [
+        {
+          "model": "astro-orbital-mechanics",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2163196,
+          "gzipBytes": 1167378,
+          "htmlSha256": "ec7f2b9210b8ba9c3edfb272084fa7765153a3b71cc4398ced7b808e02282d0a",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "765cebb9a290ab49cd378b017f4f166cc7c649d3eea01bcd54b6a10d8e35548e"
+        },
+        {
+          "model": "comp-chaos-normal-coriolis",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2157336,
+          "gzipBytes": 1165319,
+          "htmlSha256": "8e61f022b0e42281e380bf6fb28130cfd5169bfb22b7e21d7f886c7414ebb99a",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "041f57b717796f0f3a9f9a90020f500e210e6184812928b8617593e585c385ba"
+        },
+        {
+          "model": "em-capacitor-millikan",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2153909,
+          "gzipBytes": 1162936,
+          "htmlSha256": "62a46afc60285c05c0b412507251220a5f087275ffd66acc993aeee0b26fb652",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "61f3f4fed848058d63d7f4b3deb3ceaa8217dadd199c42e553837861f30dce9e"
+        },
+        {
+          "model": "em-wireframe-rotation",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2156278,
+          "gzipBytes": 1163890,
+          "htmlSha256": "2be6d03528ea5720860a28d35e47a7d4ca9e8cf1f3c23e15fd81bb5941da04e3",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "daf515b446d42840cfce2b1b7a25f9cbd8bc750e8b8435768ba9c47de22e2625"
+        },
+        {
+          "model": "mech-constrained-velocity",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2147926,
+          "gzipBytes": 1160930,
+          "htmlSha256": "bb528a9708477bd32f5a9803c80709257e856e8dcce6c5dc86d850335508d3ac",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "3e284bc1fa21e19586b9d3c115a24faf96f4a800a532a58f8144e37d22ac4a60"
+        },
+        {
+          "model": "mech-vertical-circular",
+          "preset": null,
+          "errors": [],
+          "external": [],
+          "bytes": 2158106,
+          "gzipBytes": 1165196,
+          "htmlSha256": "51266dfe3b50720f66ab5db84e1d58bfa722c321912e014edba0041687c414db",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "717a75b46f452bae7c8c379af11dee70f3e780aff3c36bca8aa4d31d1eb724ef"
+        },
+        {
+          "model": "stse-gravity-assist-rendezvous",
+          "preset": "slingshot-trailing-speedup",
+          "errors": [],
+          "external": [],
+          "bytes": 2146377,
+          "gzipBytes": 1160167,
+          "htmlSha256": "1fda2a456aa7160609c7158b5905fe3029650a3d38ad8764ca63fb598fc24e8e",
+          "interaction": "offline running clock and pause",
+          "pngSha256": "7d418ceb2d4dab519ca6f5a65012a143d56c7194df61e87b729999742b5d1ee8"
+        }
+      ]
+    },
+    "v4-T08-layout-11": {
+      "id": 15718035467,
+      "run": 47103565549,
+      "name": "v4-T08-layout-11",
+      "sha256": "1daf6c50fe8350471df647dea52a6922c1b9e25b0394ec5d0ebb4352bd92e8e1",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15718035467",
+      "reportSha256": "5a7b5dbe3db61e1916a411285b22b0142adbdba0b181a0478c2546d657effbae",
+      "rows": 14,
+      "frames": 28,
+      "browser": "158.0.8127.36"
+    },
+    "v4-T08-layout-7": {
+      "id": 15717790226,
+      "run": 47103565549,
+      "name": "v4-T08-layout-7",
+      "sha256": "b31e7d786b38d82b1377e5119463f8fa4db9a648cec39640663380a755e31549",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15717790226",
+      "reportSha256": "1fa13e954c7d99bb762f0d06ed3b6c1bc15df1f505515199d126808216965525",
+      "rows": 14,
+      "frames": 28,
+      "browser": "158.0.8127.36"
+    },
+    "v4-T08-layout-3": {
+      "id": 15717342142,
+      "run": 47103565549,
+      "name": "v4-T08-layout-3",
+      "sha256": "9f0b45ec0132c6819c119cf1226b074f4a92bb8a248ddca9fb9e8df846d6d19d",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15717342142",
+      "reportSha256": "9f279669c039bcf2b129c27fdb221b04965a2e94f8ce962dbe416e90787bd2b7",
+      "rows": 15,
+      "frames": 30,
+      "browser": "158.0.8127.88"
+    },
+    "v4-T08-layout-5": {
+      "id": 15717232180,
+      "run": 47103565549,
+      "name": "v4-T08-layout-5",
+      "sha256": "adfa1deb9be5b907a1f82cf80c3ca54b117b7e8cb6e909afbeb899d008e98d7d",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15717232180",
+      "reportSha256": "8db6a1ed130f4d07e7e5cd8bdb8b1f01763cde895420cc3f8a7dd5f7e6229201",
+      "rows": 14,
+      "frames": 28,
+      "browser": "158.0.8127.36"
+    },
+    "v4-T08-layout-1": {
+      "id": 15716941483,
+      "run": 47103565549,
+      "name": "v4-T08-layout-1",
+      "sha256": "dae47be58b82aed41fc7bf617d1c4508945e2044037f5a0c4c9bbbb51448ffa1",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15716941483",
+      "reportSha256": "dabfd9540d7b2d57915c91605bfdaa07139c44b920131b9f4536a55be5093656",
+      "rows": 15,
+      "frames": 30,
+      "browser": "158.0.8127.36"
+    },
+    "v4-T08-layout-10": {
+      "id": 15716928079,
+      "run": 47103565549,
+      "name": "v4-T08-layout-10",
+      "sha256": "4273c2afecc104216f1e6edcc123ef66422befda3e99a24e8abccfd14fc9e8f1",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15716928079",
+      "reportSha256": "feb6d54b0ab71002b3157d7ed5829e53e1546977159e573c28bc6a94826d71b5",
+      "rows": 14,
+      "frames": 28,
+      "browser": "158.0.8127.36"
+    },
+    "v4-T08-layout-2": {
+      "id": 15716898019,
+      "run": 47103565549,
+      "name": "v4-T08-layout-2",
+      "sha256": "0573629619378eb537b66899c9644793a356a67aacdabd4c8ad5a5b6794ea9bf",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15716898019",
+      "reportSha256": "4790ebbcbbf2c7e11f428dd189759d0f7f581ecdcc054d1f1f1553be73c46f1f",
+      "rows": 15,
+      "frames": 30,
+      "browser": "158.0.8127.88"
+    },
+    "v4-T08-layout-4": {
+      "id": 15716718253,
+      "run": 47103565549,
+      "name": "v4-T08-layout-4",
+      "sha256": "f38920516532e9f037e570d94e5fb2705ef43d3062fdd7e8ae4ccaede0be1375",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15716718253",
+      "reportSha256": "8046e2e221044619cc33b775ab4689edfa287afdac83f06ef1a973c102cd8c38",
+      "rows": 14,
+      "frames": 28,
+      "browser": "158.0.8127.36"
+    },
+    "v4-T08-layout-0": {
+      "id": 15716693044,
+      "run": 47103565549,
+      "name": "v4-T08-layout-0",
+      "sha256": "9e6156955936a72c3cbb37873ddde7b0e3e0e6165f05f877ebe70169f35ac466",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15716693044",
+      "reportSha256": "20a8cfed125a37c6219875ac17004c147ecd306f26d326cbcd74943e94e0c118",
+      "rows": 15,
+      "frames": 30,
+      "browser": "158.0.8127.36"
+    },
+    "v4-T08-layout-6": {
+      "id": 15716304409,
+      "run": 47103565549,
+      "name": "v4-T08-layout-6",
+      "sha256": "4ba2b881f0dff314072834ef71a8daf6b445b65061337b6e76f6c4ff2d2477a3",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15716304409",
+      "reportSha256": "e0e7f392e73f8e5afe62f289adf98b557a9fff60daac1f4d3a4b7d4cd73aa82f",
+      "rows": 14,
+      "frames": 28,
+      "browser": "158.0.8127.36"
+    },
+    "v4-T08-layout-8": {
+      "id": 15716078458,
+      "run": 47103565549,
+      "name": "v4-T08-layout-8",
+      "sha256": "5d8df665f1dd4fbb4315853f267bfb3570790ddec69d4045a73e2c00c4f283f6",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15716078458",
+      "reportSha256": "b059a98ad9b7060b5e7a8a49d354d8c91eafe36e864b1dcea9466d93b67b21fc",
+      "rows": 14,
+      "frames": 28,
+      "browser": "158.0.8127.36"
+    },
+    "v4-T08-layout-9": {
+      "id": 15716053661,
+      "run": 47103565549,
+      "name": "v4-T08-layout-9",
+      "sha256": "ae263d70c7b1df336f420ad9281db8e011cc05c76977c065d3cc8285ddc6b726",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549/artifacts/15716053661",
+      "reportSha256": "3fcfa0819ba9504645ff3992608b3fa60d14d62b55eca9de44a5dc5055700e9b",
+      "rows": 14,
+      "frames": 28,
+      "browser": "158.0.8127.36"
+    }
+  },
+  "exports": {
+    "directWebmBytes": 11512,
+    "pngBytes": 122781,
+    "drawerWebmBytes": 25161,
+    "annotationPngBytes": 946041,
+    "morphCount": 6,
+    "resultSha256": "e3cf6ec8779c10cba2aee1547af854b0a5914165c8a137ea8eaec94c94b5f2eb",
+    "scope": "browser workflow recording; export bytes are validated by the workflow, archive contains telemetry not the export media"
+  }
+}

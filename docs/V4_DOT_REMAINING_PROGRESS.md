@@ -261,3 +261,6 @@
 - F01 [字号修正云端证据](https://github.com/riyuewuxing/PhysForge/actions/runs/47100761554/artifacts/15715723273)已回读；18 原图、实际字号、逐图哈希和完整 dist 均核验。T02 同运行 13/13。云端 WebM 虽可解码，但仅保留 43/18 帧，降温实录缺临界之后，不能拿 145 个状态采样当成实录帧；需独立补足实录。T08 三道门禁指向新候选复验。定向 141/258（54.7%），严格未签。
 
 - F01 连续起播原画序列补验（待云端归档）：为避免 WebM 编码器截尾，两种活塞分别在工作台和全屏实际不间断运行，按真实物理时间约 0.1 s 从已经绘制的 Canvas 直接编码 JPEG，在相变发生时另采一帧。每序列实际夹住临界，校验目标温度，保留墙钟/物理时间、阶段、压力、体积与逐图 SHA-256。该证据是有时间轴的现场采样，不宣称 30 fps 连续录像，也不替代投影读距或滚动、缩放等未签路径。
+
+- F01 [四组真实播放帧](https://github.com/riyuewuxing/PhysForge/actions/runs/47103772352/artifacts/15717645358)完成：回读 117 张实际 Canvas 原图，升/降温两方向与工作台/全屏四组都连续取样、夹住卡口分段临界并到目标温度；检查联系表见降温活塞触限后的等容段。这填补云端 WebM 截尾证据缺口，但并非新增 30 fps 连续视频或严格签核。
+- T08 同新候选 `d3573e91`：[/ 与 /PhysForge/ 双路径](https://github.com/riyuewuxing/PhysForge/actions/runs/47103565544) 2/2、断网重载、1280 作用域内测试和浏览器 PNG/WebM/批注验证；[单 HTML 离线](https://github.com/riyuewuxing/PhysForge/actions/runs/47103565602) 6/6 共 42 页；[四档 × 两种模式](https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549) 12/12，43 模型、172 对视口组合与 344 张 PNG，另 1 张 CJK 探针。20 个门禁 ZIP 均读回、来源锁定，保留逐档/逐页边界；iPad、真实投影和无中文系统字体的产品覆盖仍未签。定向 141/258（54.7%），严格 0/258。
