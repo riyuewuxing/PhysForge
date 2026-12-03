@@ -1,0 +1,126 @@
+name: V4 B4 Atwood paused Story viewport edge
+on:
+  push:
+    branches: ['cloud/verify-b4-atwood-story-edge']
+    paths:
+      - '.github/workflows/v4-visual-requalification-b4-atwood-story-edge.yml'
+      - 'scripts/requalification-b4-atwood-story-fallback-edge.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-b4-atwood-story-edge-proof
+  cancel-in-progress: false
+jobs:
+  edge:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/cloud/verify-b4-atwood-story-edge'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Exact Pages dist from T02 47224874252, artifact 15784515740.
+      # This is the compiled tree digest, not the transport ZIP digest.
+      PHYSFORGE_PRODUCT_BUILD_RUN: '47224874252'
+      PHYSFORGE_PRODUCT_SHA: 'c031350ffbe67957265386a2b4aafe30667e57b3'
+      PHYSFORGE_PRODUCT_DIST_SHA256: '5f37d6e125e2927cd9c84003ca5ece3086cea4585a8a26ff528210a5871ea18e'
+      PHYSFORGE_T02_STAMP_SHA256: '178209dffd03f5920d0175a21379bf5401b2bafbb9fda8d5696054adeebdf3f1'
+      PHYSFORGE_EDGE_SCRIPT: 'scripts/requalification-b4-atwood-story-fallback-edge.mjs'
+      PHYSFORGE_EDGE_SCRIPT_SHA256: '7522ab358812a8a96ace2d9228859cad579e96409b4a7c5bedc877e69e760235'
+      PHYSFORGE_EDGE_OUT: 'artifacts/requalification-b4-atwood-story-fallback-edge'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install the lockfile dependencies without building the product
+        timeout-minutes: 5
+        run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          run-id: 47224874252
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: 47224874252
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Validate the exact harness and Pages build stamp
+        run: |
+          set -euo pipefail
+          mkdir -p "$PHYSFORGE_EDGE_OUT"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$PHYSFORGE_PRODUCT_SHA" HEAD
+          printf '%s  %s\n' "$PHYSFORGE_EDGE_SCRIPT_SHA256" "$PHYSFORGE_EDGE_SCRIPT" | sha256sum -c -
+          printf '%s  %s\n' "$PHYSFORGE_T02_STAMP_SHA256" apps/web/dist/t02-build-provenance.json | sha256sum -c -
+          node --check "$PHYSFORGE_EDGE_SCRIPT"
+          # The harness, not this preflight, validates the entire extracted
+          # dist tree, actual served JS/CSS bytes, and exact current product.
+      - name: Check the approved ephemeral Chromium and glyph environment
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          # This TTC hash is from exact T02 runner-fonts artifact 15783232900.
+          (
+            cd artifacts/runner-fonts
+            printf '%s  %s\n' b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a NotoSansCJK-Regular.ttc | sha256sum -c -
+            sha256sum -c SHA256SUMS
+          )
+          font="$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$font"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          glyph_fonts="$(fc-list ':charset=963f' file)"
+          test -n "$glyph_fonts"
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            printf 'PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=%s\n' "$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - name: Capture only the paused tall Story and natural 404 to 405 edge
+        id: proof
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          mkdir -p "$PHYSFORGE_EDGE_OUT"
+          set +e
+          node "$PHYSFORGE_EDGE_SCRIPT" 2>&1 | tee "$PHYSFORGE_EDGE_OUT/workflow.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          printf 'harness=%s\ntee=%s\n' "${statuses[0]}" "${statuses[1]}" > "$PHYSFORGE_EDGE_OUT/exit-status.txt"
+          if (( statuses[1] != 0 )); then exit "${statuses[1]}"; fi
+          exit "${statuses[0]}"
+      - name: Preserve the workflow status even if setup or proof failed
+        if: always()
+        env:
+          EDGE_PROOF_OUTCOME: ${{ steps.proof.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PHYSFORGE_EDGE_OUT"
+          report=missing
+          if [[ -f "$PHYSFORGE_EDGE_OUT/report.json" ]]; then report=present; fi
+          printf 'run=%s\nsource=%s\nproduct=%s\nproduct_run=%s\nproof_step=%s\nnative_report=%s\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_SHA" "$PHYSFORGE_PRODUCT_SHA" "$PHYSFORGE_PRODUCT_BUILD_RUN" \
+            "$EDGE_PROOF_OUTCOME" "$report" > "$PHYSFORGE_EDGE_OUT/workflow-status.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-B4-atwood-story-fallback-edge-native-evidence
+          path: artifacts/requalification-b4-atwood-story-fallback-edge/
+          if-no-files-found: error
+          retention-days: 14
