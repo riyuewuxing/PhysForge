@@ -4,11 +4,11 @@ import { fitB4AtwoodFallbackStoryCamera } from './b4AtwoodStoryCamera.js';
 
 const model = 'builder-mechanics-lab';
 const params = { scenario: 'atwood-constrained' };
-const deck: StoryDeck = {
-  id: model + ':presets', modelId: model, title: 'B4',
-  beats: [{ id: 'atwood-udwadia-analytical', title: 'Atwood', caption: 'Atwood', speakerNotes: '',
-    paramPatch: params, simAction: 'reset-pause' }]
+const atwoodBeat: StoryDeck['beats'][number] = {
+  id: 'atwood-udwadia-analytical', title: 'Atwood', caption: 'Atwood', speakerNotes: '',
+  paramPatch: params, simAction: 'reset-pause'
 };
+const deck: StoryDeck = { id: model + ':presets', modelId: model, title: 'B4', beats: [atwoodBeat] };
 const narrow: Viewport = {width:690,height:357,dpr:2,scale:.5902360944377751,offsetX:34.5,offsetY:-21.42};
 const fitAt = (v: Viewport) => fitB4AtwoodFallbackStoryCamera(model, params, v, deck, true);
 
@@ -32,8 +32,8 @@ describe('B4 native narrow Atwood preset-story camera', () => {
     // Closest upper corner reaches the circle first. The other end of the
     // light rope moves through the opposite signed displacement.
     const high = (half: number) => circle.y - Math.sqrt(circle.r**2-(circle.r-half)**2) - half;
-    const heights = [[.1,.1],[high(.22),.2-high(.22)],[.2-high(.24),high(.24)]];
-    for (const [width,height] of [[660,330],[690,357],[742,404]]) {
+    const heights = [[.1,.1],[high(.22),.2-high(.22)],[.2-high(.24),high(.24)]] as const;
+    for (const [width,height] of [[660,330],[690,357],[742,404]] as const) {
       const {camera,contentBounds} = fitAt({ ...narrow,width,height })!;
       const map = (x: number,y: number) => worldToScreen(x,y,camera);
       const fits = (a: {x:number,y:number}, b: {x:number,y:number}) => {
@@ -64,8 +64,8 @@ describe('B4 native narrow Atwood preset-story camera', () => {
     expect(test(model,params,narrow,deck,false)).toBeNull();
     expect(test(model,params,narrow,{...deck,id:'an-authored-lesson'})).toBeNull();
     expect(test(model,params,narrow,{...deck,beats:[]})).toBeNull();
-    expect(test(model,params,narrow,{...deck,beats:[{...deck.beats[0],camera:{view2D:{centerX:0,centerY:0,zoom:1}}}]})).toBeNull();
-    for (const [width,height] of [[690,438],[944,501],[944,582],[1600,900],[320,580]]) {
+    expect(test(model,params,narrow,{...deck,beats:[{...atwoodBeat,camera:{view2D:{centerX:0,centerY:0,zoom:1}}}]})).toBeNull();
+    for (const [width,height] of [[690,438],[944,501],[944,582],[1600,900],[320,580]] as const) {
       expect(fitAt({...narrow,width,height})).toBeNull();
     }
   });
