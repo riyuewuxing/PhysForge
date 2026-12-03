@@ -5,13 +5,16 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
-// Directional check only: Hall carrier reversal and the open-circuit flowmeter.
-// The generic T07 run is baseline screenshot evidence, not this check.
-const candidate='386f546add0c86d5c335a25cff81be365bcf784f';
+// The Hall-only run adds the visible thickness/unchanged SI proof and
+// must not revisit the separately archived flowmeter directional case.
+const candidate='654f896c5a1fe67cb209222b582a87d549ca19fa';
 const script='scripts/requalification-hall-flowmeter-directional.mjs';
 const helper='scripts/visual-audit.mjs';
 const model='stse-em-devices-suite';
 const hallPreset='hall-electron-vs-hole',flowPreset='flowmeter-open-circuit';
+const onlyPreset=process.env.V4_ONLY_PRESET??'';
+assert.ok(onlyPreset===''||onlyPreset===hallPreset,'Only the named Hall preset may be selected with V4_ONLY_PRESET');
+const expectedPresets=onlyPreset?[hallPreset]:[hallPreset,flowPreset];
 const out='artifacts/requalification-hall-flowmeter-directional',dist='apps/web/dist';
 const viewport={width:1920,height:1080};
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -26,7 +29,9 @@ function checkedBuild(){
   const source=git(['rev-parse','HEAD']);
   for(const file of [script,helper])assert.deepEqual(fs.readFileSync(file),
     execFileSync('git',['show',source+':'+file]),file+' must match the committed bytes');
-  assert.equal(process.env.PHYSFORGE_PRODUCT_SHA??candidate,candidate,'Wrong pinned product revision');
+  assert.equal(process.env.PHYSFORGE_PRODUCT_SHA,candidate,'Set PHYSFORGE_PRODUCT_SHA to the exact pinned product');
+  const expectedDistSha256=process.env.PHYSFORGE_DIST_SHA256??'';
+  assert.match(expectedDistSha256,/^[a-f0-9]{64}$/,'Set PHYSFORGE_DIST_SHA256 from the archived dist provenance, not the ZIP');
   assert.equal(git(['merge-base',candidate,source]),candidate,'Product must be an ancestor of the harness');
   assert.ok(git(['diff','--name-only',candidate,source]).split('\n').filter(Boolean)
     .every(file=>/^(scripts\/|docs\/|\.github\/workflows\/)/.test(file)),'Product changed after the pinned build');
@@ -37,14 +42,15 @@ function checkedBuild(){
     return entry.isDirectory()?files(file):entry.name==='t02-build-provenance.json'?[]:[[path.relative(dist,file),hash(fs.readFileSync(file))]];
   });
   assert.equal(build.source,candidate,'Do not substitute a different product build');
-  assert.equal(build.distSha256,hash(JSON.stringify(files(dist))),'Dist tree mismatch');
+  assert.equal(build.distSha256,expectedDistSha256,'Archived dist provenance must match the pinned tree digest');
+  assert.equal(hash(JSON.stringify(files(dist))),expectedDistSha256,'Dist tree mismatch');
   assert.equal(build.indexSha256,hash(fs.readFileSync(path.join(dist,'index.html'))),'Index HTML mismatch');
-  return {source,product:candidate,scriptSha256:hash(fs.readFileSync(script)),build};
+  return {source,product:candidate,expectedDistSha256,scriptSha256:hash(fs.readFileSync(script)),build};
 }
 
 // Observe real draws; the browser wrapper does not set app/solver state or
 // substitute text/pixels. Bind a cue label to its actual stroked arrowhead.
-function installCanvasProbe(){
+function installCanvasProbe(device){
   const contexts=new WeakMap(),latest=new WeakMap();
   const proto=CanvasRenderingContext2D.prototype;
   const native={};
@@ -54,7 +60,7 @@ function installCanvasProbe(){
   function scope(ctx){
     return ctx.canvas.dataset.testid==='simulation-canvas'&&
       document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='stse-em-devices-suite'&&
-      ['hall-sensor','em-flowmeter'].includes(document.querySelector('#param-device')?.value);
+      document.querySelector('#param-device')?.value===device;
   }
   function state(ctx){
     if(!scope(ctx))return null;
@@ -141,6 +147,8 @@ function installCanvasProbe(){
 
 const sIE=1.602176634e-19;
 const hallInputs={I:3,B:0.8,n:2e24,d:0.0005};
+const hallThicknessRangeM={min:0.0002,max:0.003,step:0.0001};
+const hallSteppedThicknessM=0.0006;
 const hallMagnitudeMv=1000*hallInputs.I*hallInputs.B/(hallInputs.n*sIE*hallInputs.d);
 const flowInputs={B:1,D:0.2,v:100};
 const flowArea=Math.PI*(flowInputs.D/2)**2;
@@ -165,7 +173,7 @@ function direction(frame,label,axis,sign){
     label+' wrong rendered direction: '+JSON.stringify(delta));
 }
 
-function assertHall(frame,carrier){
+function assertHall(frame,carrier,thicknessM=hallInputs.d){
   const electron=carrier==='electron',sign=electron?-1:1;
   const m=frame.hud.text.match(hallHud);
   assert.ok(m,'Live Hall HUD was not understood: '+frame.hud.text);
@@ -173,7 +181,7 @@ function assertHall(frame,carrier){
   assert.equal(m[2],electron?'电子':'空穴');
   assert.equal(m[3],electron?'←':'→','Drift changes sign with carrier type');
   const voltageMv=number(m[4]);
-  near(voltageMv,sign*hallMagnitudeMv,0.000050001,'Signed Hall readout (mV, four decimals)');
+  near(voltageMv,sign*hallMagnitudeMv*hallInputs.d/thicknessM,0.000050001,'Signed Hall readout (mV, four decimals)');
   assert.equal(m[5],electron?'下− / 上+':'下+ / 上−','HUD must match lower-minus-upper sign');
   terminals(frame,sign);
   direction(frame,'I','x',1);
@@ -200,7 +208,9 @@ function assertFlow(frame,B){
 fs.mkdirSync(out,{recursive:true});
 const report={
   ...checkedBuild(),browser:null,viewport,locale:'zh-CN',
-  scope:'Two named 2D workbench preset directional checks only. Not continuous-animation, strict visual, whole-module, or real-device qualification.',
+  presetScope:expectedPresets,
+  scope:(onlyPreset?'Hall-only workbench thickness display and carrier reversal. ':'Two named 2D workbench directional checks, with the Hall thickness display proof. ')+
+    'Not continuous-animation, strict visual, whole-module, or real-device qualification.',
   observation:'Native Canvas calls and original browser screenshots, not simulated solver state; physical signs derived independently.',
   rows:[],externalRequests:[]
 };
@@ -253,7 +263,7 @@ async function checkPreset(preset,device,test){
       }
       return route.continue();
     });
-    await page.addInitScript(installCanvasProbe);
+    await page.addInitScript(installCanvasProbe,device);
     await page.goto(origin+'/PhysForge/?model='+model+'&preset='+preset,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(({model,preset,device})=>
       document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model&&
@@ -279,12 +289,15 @@ try{
   report.browser=browser.version();
   await checkPreset(hallPreset,'hall-sensor',async(page,panel,row)=>{
     const select=panel.getByLabel('载流子类型',{exact:true});
+    const thickness=panel.getByTestId('param-slider-hallThicknessM');
     await reveal(select);
+    await reveal(thickness);
     row.oracle={...hallInputs,elementaryChargeC:sIE,absVoltageMv:hallMagnitudeMv,
+      thicknessRangeM:hallThicknessRangeM,oneStepThicknessM:hallSteppedThicknessM,
       convention:'x right, y up, B=+Bz; I=n q v_x w d. q(E+v×B)=0 gives E_y=v_x B; U=V_lower−V_upper=E_y w=IB/(n q d).',
       expected:'I right; electron drifts left, E down, lower−/upper+; hole drifts right, E up, lower+/upper−. Magnetic force down for both.',
       limit:'Schematic drift direction only, not microscopic speed, timing, or absolute electrode potentials.'};
-    const readControls=async carrier=>{
+    const readControls=async(carrier,thicknessM,display)=>{
       assert.equal(await select.inputValue(),carrier);
       assert.equal(await panel.locator('#param-device').inputValue(),'hall-sensor');
       const B=await slider(panel,'bFieldT'),I=await slider(panel,'hallCurrentA');
@@ -294,19 +307,33 @@ try{
       // The HTML range can round an off-lattice default. Read the adjacent
       // product parameter readout for n, not a sanitized input.valueAsNumber.
       near(parseFloat(n.readout),hallInputs.n,1e11,'Hall reported n');
-      near(d.value,hallInputs.d,1e-12,'Hall d');
+      near(d.value,thicknessM,1e-12,'Actual Hall slider d (m)');
+      for(const key of ['min','max','step'])near(d[key],hallThicknessRangeM[key],1e-12,'Unchanged Hall slider '+key+' (m)');
+      assert.equal(d.readout?.trim(),display,'Hall thickness visible readout');
       return {carrier,B,I,n,d};
     };
-    const electron=await snapshot(page,'electron');
+    const baseline=await snapshot(page,'electron');
+    const baselineVoltage=assertHall(baseline,'electron');
+    await originals(page,row,'electron-0p50mm',baseline,baselineVoltage,await readControls('electron',hallInputs.d,'0.50 mm'));
+
+    // Real keyboard events on the SI slider; do not patch the DOM or app state.
+    await thickness.press('ArrowRight');
+    const stepped=await snapshot(page,'electron',baseline.serial);
+    const steppedVoltage=assertHall(stepped,'electron',hallSteppedThicknessM);
+    await originals(page,row,'electron-0p60mm-one-step',stepped,steppedVoltage,await readControls('electron',hallSteppedThicknessM,'0.60 mm'));
+    await thickness.press('ArrowLeft');
+    const electron=await snapshot(page,'electron',stepped.serial);
     const a=assertHall(electron,'electron');
-    await originals(page,row,'electron',electron,a,await readControls('electron'));
+    assert.deepEqual(a,baselineVoltage,'Restoring SI thickness must restore signed Hall voltage');
+    await originals(page,row,'electron-0p50mm-restored',electron,a,await readControls('electron',hallInputs.d,'0.50 mm'));
+
     await select.selectOption('hole');
     const hole=await snapshot(page,'hole',electron.serial);
     const b=assertHall(hole,'hole');
-    near(a.voltageMv+b.voltageMv,0,1e-8,'Voltage magnitudes after actual carrier toggle');
-    await originals(page,row,'hole',hole,b,await readControls('hole'));
+    near(a.voltageMv+b.voltageMv,0,1e-8,'Voltage magnitudes after restore and actual carrier toggle');
+    await originals(page,row,'hole-0p50mm-restored',hole,b,await readControls('hole',hallInputs.d,'0.50 mm'));
   });
-  await checkPreset(flowPreset,'em-flowmeter',async(page,panel,row)=>{
+  if(!onlyPreset)await checkPreset(flowPreset,'em-flowmeter',async(page,panel,row)=>{
     const magnetic=panel.getByTestId('param-slider-bFieldT');
     await reveal(magnetic);
     row.oracle={...flowInputs,areaM2:flowArea,volumeRateM3ps:flowQ,
@@ -349,6 +376,7 @@ try{
   entries.push([hash(fs.readFileSync(reportPath)),'report.json']);
   fs.writeFileSync(path.join(out,'SHA256SUMS'),entries.map(([sha,file])=>sha+'  '+file).join('\n')+'\n');
   for(const row of report.rows)console.log(row.preset,row.status,row.errors.join('\n'));
-  if(report.rows.length!==2||report.rows.some(row=>row.status!=='DIRECTIONAL_BROWSER_PASS')||report.externalRequests.length)
+  if(JSON.stringify(report.rows.map(row=>row.preset))!==JSON.stringify(expectedPresets)||
+    report.rows.some(row=>row.status!=='DIRECTIONAL_BROWSER_PASS')||report.externalRequests.length)
     process.exitCode=1;
 }
