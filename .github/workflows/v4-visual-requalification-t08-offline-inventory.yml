@@ -16,7 +16,7 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5]
     env:
-      PHYSFORGE_PRODUCT_SHA: 77286f1314f3e56afa823539c6e4cb2a78be9182
+      PHYSFORGE_PRODUCT_SHA: 55d9620e2093717d94e129c597c6f5114bc653ee
       PF_OFFLINE_SHARD: ${{ matrix.shard }}
       PF_OFFLINE_PARTS: '6'
     steps:
@@ -37,7 +37,7 @@ jobs:
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47113889436
+          run-id: 47124379759
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Prepare known Chromium and verify runner-local font

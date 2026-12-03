@@ -19,7 +19,7 @@ jobs:
       SHARD: ${{ matrix.shard }}
       V4_QUAL_LAYOUT_MATRIX: '1'
       V4_QUAL_LAYOUT_PARTS: '12'
-      PHYSFORGE_PRODUCT_SHA: 77286f1314f3e56afa823539c6e4cb2a78be9182
+      PHYSFORGE_PRODUCT_SHA: 55d9620e2093717d94e129c597c6f5114bc653ee
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,14 +38,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47113889436
+          run-id: 47124379759
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47113889436
+          run-id: 47124379759
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
