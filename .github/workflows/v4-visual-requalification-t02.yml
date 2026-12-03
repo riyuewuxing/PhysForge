@@ -21,6 +21,7 @@ on:
       - 'scripts/requalification-f01-type.mjs'
       - 'scripts/requalification-f01-visual-final.mjs'
       - 'simulations/em-transformer-grid/plugin.ts'
+      - 'simulations/em-ac-field-oscilloscope/plugin.ts'
       - 'scripts/requalification-e08-classroom-type.mjs'
       - '.github/workflows/v4-visual-requalification-t02.yml'
 permissions:

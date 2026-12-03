@@ -162,7 +162,10 @@ export function acDiagramBounds(s:AcScopeState,p:AcScopeParams){
 export function fitAcScopeViewport(s:AcScopeState,p:AcScopeParams,v:Viewport,safe:AcSafeRect):Viewport|null{
   const b=acDiagramBounds(s,p),w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<140||h<120)return null;
-  const ppm=Math.min((w-88)/(b.maxX-b.minX),(h-64)/(b.maxY-b.minY));
+  // Keep a compact gravity diagram's optional force arrows clear of the controls.
+  // The reserved lane is identical with or without the force overlay.
+  const forceRoom=p.mode==='equivalent-gravity'&&v.height<790?40:0;
+  const ppm=Math.min((w-88)/(b.maxX-b.minX),(h-64-forceRoom)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),
     offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,
@@ -342,10 +345,13 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
           line(-ux*e.L*1.12,-uy*e.L*1.12,ux*e.L*1.12,uy*e.L*1.12,gold,1.3,true);
           arrow(0,0,ux*e.L*.65,uy*e.L*.65,gold);
           dot(ux*e.L,uy*e.L,.035,gold);dot(-ux*e.L,-uy*e.L,.035,gold);
-          label('low',ux*e.L*1.2,uy*e.L*1.2,'等效低点',gold);
-          label('high',-ux*e.L*1.2,-uy*e.L*1.2,'等效高点',gold);
+          // The vertical net axis can coincide with a real force arrow.
+          // Keep its endpoint captions beside the axis, not over force ink.
+          const labelLane=Math.abs(ux)<.32?.36*e.L:0;
+          label('low',ux*e.L*1.2-labelLane,uy*e.L*1.2,'等效低点',gold);
+          label('high',-ux*e.L*1.2-labelLane,-uy*e.L*1.2,'等效高点',gold);
         }else label('zero-g',0,e.L*.65,'g_eff=0 · 无唯一等效轴',gold,'bold 14px sans-serif');
-        label('rod',-.78*e.L,-e.L*1.16,'刚性轻杆 · m=1kg · '+(e.rodForce<0?'受压':'向内反力'),ink);
+        label('rod',-.98*e.L,-e.L*.96,'刚性轻杆 · m=1kg · '+(e.rodForce<0?'受压':'向内反力'),ink);
       }
     }else if(layers.has('mainStage')){
       const g=acLaneGeometry(state),obs=computeObservables(state,p),a=obs.fieldAcceleration!;
