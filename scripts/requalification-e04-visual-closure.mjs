@@ -24,7 +24,7 @@ assert.equal(build.source,process.env.PHYSFORGE_PRODUCT_SHA);
 fs.mkdirSync(out,{recursive:true});
 const {server,origin}=await startDistServer();
 const viewports=[[1024,576],[1920,1080],[2560,1440],[3840,2160]];
-const report={source,build,browser:null,scope:{model,preset,claim:'E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off'},rows:[],trace:null,photos:{},errors:[],external:[]};
+const report={source,build,browser:null,scope:{model,preset,claim:'E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off'},rows:[],trace:null,photos:{},visualFindings:[],errors:[],external:[]};
 let browser;
 try{
   browser=await launchBrowser();report.browser=browser.version();
@@ -74,6 +74,7 @@ try{
   const selector=page.getByTestId('preset-select');
   await selector.selectOption(preset);
   assert.equal(await selector.inputValue(),preset);
+  await page.waitForFunction(()=>{const c=document.querySelector('[data-testid=simulation-canvas]');const s=JSON.parse(c?.dataset.inductionRendered||'null');return s?.rodMode==='single'&&s?.circuitLoad==='capacitor'&&s?.t===0;},undefined,{timeout:10000});
   const initial=await read();
   assert.ok(initial&&initial.rodMode==='single'&&initial.circuitLoad==='capacitor');
   assert.equal(initial.t,0);
@@ -134,6 +135,7 @@ try{
         const m=await metrics(mode,frame);
         const file='E04-'+width+'x'+height+'-'+mode+'-'+themeName+'.png';await shot(file);report.rows.push({width,height,mode,theme:themeName,metrics:m});
         assert.ok(m.state&&m.state.rodMode==='single'&&m.state.circuitLoad==='capacitor');assert.deepEqual(m.state,paused,'viewport/theme/fullscreen must not alter E04 physics');
+        try {
         assert.ok(m.canvas.w>=260&&m.canvas.h>=190,JSON.stringify(m.canvas));
         assert.ok(m.body&&m.body.h>=Math.max(36,m.canvas.h*.08)&&m.body.h<=m.canvas.h*.72,JSON.stringify({canvas:m.canvas,body:m.body}));
         assert.ok(m.body.x>=-3&&m.body.y>=-3&&m.body.x+m.body.w<=m.canvas.w+3&&m.body.y+m.body.h<=m.canvas.h+3,JSON.stringify(m.body));
@@ -144,11 +146,13 @@ try{
           assert.ok(l.xCss>=0&&l.xCss<=m.canvas.w&&l.yCss>=0&&l.yCss<=m.canvas.h,'clipped label '+token+': '+JSON.stringify(l));
         }
         if(mode==='fullscreen')assert.ok(m.titleFits&&m.hasFormula&&m.titleFormulaClear&&m.fullscreenOverflow,JSON.stringify(m));
+        } catch(error) {report.visualFindings.push({file,issue:String(error.message)});}
         if(mode==='fullscreen')await page.getByTestId('btn-exit-fullscreen-speech').click();
       }
     }
   }
   assert.equal(report.rows.length,16);assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
+  assert.deepEqual(report.visualFindings,[],'E04 directed visual sample has non-passing quality gates');
   report.status='PASS_DIRECTED_E04_VISUAL_SAMPLE_NOT_STRICT_SIGNOFF';
 }catch(e){report.status='FAIL';report.errors.push(String(e?.stack??e));throw e;}
 finally{
