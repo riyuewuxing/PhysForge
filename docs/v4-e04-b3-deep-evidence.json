@@ -1,0 +1,445 @@
+{
+  "E04": {
+    "artifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/46939619081/artifacts/15640225547",
+    "zipSha256": "caea857511e0fe3d00b50465a31936b8e3534d55cb1d674b536a5adb968b2ea1",
+    "reportSha256": "dafdb98abe0591e58c987392c13282364104f2d3d189dea3d7a30e39122f341c",
+    "pngs": {
+      "E04-double-rod-constant-force-fullscreen.png": {
+        "sha256": "06f7eec3f7cbde0065c419a7df214527530389df9ae82e37f82934116a0b5182",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-double-rod-constant-force-workbench.png": {
+        "sha256": "28f7c70a65fd5b503d55f231519d24729837b1ba2e1ca6eaa9c5847b347f3a42",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-double-rod-momentum-conservation-fullscreen.png": {
+        "sha256": "b3fa24a72b9ed233935564b1db15599841d175529497a24375ee5037127b3085",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-double-rod-momentum-conservation-workbench.png": {
+        "sha256": "8c58a480b44773d238ea4b3f965126a9a5a93ad50fb0a4357f28e7039a17e6b5",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-single-rod-battery-drive-fullscreen.png": {
+        "sha256": "bdf79f52b5e4cac2674851ebcbe99f3fc709d28587e5221d03727396021bbd65",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-single-rod-battery-drive-workbench.png": {
+        "sha256": "9f6dc31a09418e2f1d2a6ae591596cb2ba0c1a4782aa03c0e916b5425d805d96",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-single-rod-capacitor-fullscreen.png": {
+        "sha256": "a3476b2c8ae183bd9c783cefbff692db6c2ba60666840abb4257b97d0bb628b2",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-single-rod-capacitor-workbench.png": {
+        "sha256": "e3f123a0ac97153639ff73c07703cd78993507a9485c4ef5d12cd5e9a7801957",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-single-rod-ideal-cap-constant-force-fullscreen.png": {
+        "sha256": "9b3607255f0be768b1068b273488d237e39032ad2d3f25402199aa480d41e6a2",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-single-rod-ideal-cap-constant-force-workbench.png": {
+        "sha256": "8876be3670550c998afa2b2b9962f42acd0cfe133cb817bd3967c57ce704f8e8",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-unequal-double-rod-momentum-fullscreen.png": {
+        "sha256": "b0629c6b8aaf4c10bbeb440550a99ae51e33f70fa06be0fc51259810bbe5210a",
+        "width": 1440,
+        "height": 900
+      },
+      "E04-unequal-double-rod-momentum-workbench.png": {
+        "sha256": "f83dec9a5f66626930c83a9f1b40d67a9d131343afe2fa645fee7d5fa7f371cd",
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "report": {
+      "target": "E04",
+      "source": "670274d26b9d7aa0810e2e4646b24235de213098",
+      "build": {
+        "source": "dcd04be82a2567d53cbf9dc66efe8fd833021b2f",
+        "run": "46933699060",
+        "indexSha256": "e9f69902f30ceb482004075985de0d710928911ce0ebc99ad121843b9301fbf4",
+        "distSha256": "a1040b901cff5240820e25321621c3cb9bd72c08c60cd234beaeeee5094880ce",
+        "entryGzipBytes": 332103
+      },
+      "browser": "158.0.8127.36",
+      "errors": [],
+      "external": [],
+      "results": [
+        {
+          "preset": "double-rod-momentum-conservation",
+          "initial": {
+            "t": 0,
+            "rodMode": "double",
+            "x1": 1.5,
+            "x2": 0.3,
+            "v1": 6,
+            "v2": 0,
+            "current": 3.6,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 1.5
+          },
+          "oracles": [
+            "independent equal rail longitudinal momentum",
+            "exponential equal-rail velocity convergence"
+          ],
+          "paused": {
+            "t": 1.2291666666666636,
+            "rodMode": "double",
+            "x1": 7.61628466057631,
+            "x2": 2.8174306788473698,
+            "v1": 4.380515708221972,
+            "v2": 3.238968583556047,
+            "current": 0.6849282747995552,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 1.5
+          }
+        },
+        {
+          "preset": "double-rod-constant-force",
+          "initial": {
+            "t": 0,
+            "rodMode": "double",
+            "x1": 1.5,
+            "x2": 0.3,
+            "v1": 0,
+            "v2": 0,
+            "current": 0,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 1.5
+          },
+          "oracles": [
+            "driven momentum impulse and velocity-difference saturation"
+          ],
+          "paused": {
+            "t": 1.2291666666666636,
+            "rodMode": "double",
+            "x1": 3.4770415608976633,
+            "x2": 0.8784689615380114,
+            "v1": 3.058142330288156,
+            "v2": 1.2587153394236856,
+            "current": 1.0796561945186824,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 1.5
+          }
+        },
+        {
+          "preset": "single-rod-capacitor",
+          "initial": {
+            "t": 0,
+            "rodMode": "single",
+            "x1": 1,
+            "x2": 0.3,
+            "v1": 4,
+            "v2": 0,
+            "current": 8,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 2
+          },
+          "oracles": [
+            "analytic resistor-capacitor transient and steady motion"
+          ],
+          "paused": {
+            "t": 1.1666666666666639,
+            "rodMode": "single",
+            "x1": 3.583311226583984,
+            "x2": 0.3,
+            "v1": 2.00017685399478,
+            "v2": 0,
+            "current": 0.0007074159791202739,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 2
+          }
+        },
+        {
+          "preset": "single-rod-battery-drive",
+          "initial": {
+            "t": 0,
+            "rodMode": "single",
+            "x1": 1,
+            "x2": 0.3,
+            "v1": 0,
+            "v2": 0,
+            "current": 3,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 1.5
+          },
+          "oracles": [
+            "battery back EMF and analytic velocity"
+          ],
+          "paused": {
+            "t": 1.2333333333333303,
+            "rodMode": "single",
+            "x1": 1.6880595263012355,
+            "x2": 0.3,
+            "v1": 1.0613184517580245,
+            "v2": 0,
+            "current": 2.204011161181482,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 1.5
+          }
+        },
+        {
+          "preset": "unequal-double-rod-momentum",
+          "initial": {
+            "t": 0,
+            "rodMode": "double",
+            "x1": 1.5,
+            "x2": 0.3,
+            "v1": 4,
+            "v2": 0,
+            "current": 2.88,
+            "railWidth": 1.2,
+            "railWidth2": 0.6,
+            "magneticB": 1.5
+          },
+          "oracles": [
+            "independent generalized momentum",
+            "unequal rail current exponential"
+          ],
+          "paused": {
+            "t": 1.212499999999997,
+            "rodMode": "double",
+            "x1": 5.015913262123792,
+            "x2": 1.6340867378762107,
+            "v1": 2.1539323092156772,
+            "v2": 1.846067690784323,
+            "current": 0.8862468939529314,
+            "railWidth": 1.2,
+            "railWidth2": 0.6,
+            "magneticB": 1.5
+          }
+        },
+        {
+          "preset": "single-rod-ideal-cap-constant-force",
+          "initial": {
+            "t": 0,
+            "rodMode": "single",
+            "x1": 1,
+            "x2": 0.3,
+            "v1": 0,
+            "v2": 0,
+            "current": 1,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 2
+          },
+          "oracles": [
+            "ideal capacitor effective inertia and constant current"
+          ],
+          "paused": {
+            "t": 1.1624999999999972,
+            "rodMode": "single",
+            "x1": 2.351406249999998,
+            "x2": 0.3,
+            "v1": 2.3249999999999944,
+            "v2": 0,
+            "current": 1,
+            "railWidth": 1,
+            "railWidth2": 0,
+            "magneticB": 2
+          }
+        }
+      ]
+    }
+  },
+  "B3": {
+    "artifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/46939619081/artifacts/15640115737",
+    "zipSha256": "50a37e359dc10d445ef7b1ea193c9284c2cb745b52bd0a62bcfb1483e52ff164",
+    "reportSha256": "c25d3e39e9f83b499e1dae12476a89a65e95161904809d9382ca5f2cccb55e0d",
+    "pngs": {
+      "B3-double-slit-interference-workbench.png": {
+        "sha256": "ca1a98cc5e57fc78d7821a45c80377520a6ec41f7c8e0742d09f9f84b30d1daa",
+        "width": 1440,
+        "height": 900
+      },
+      "B3-optical-fiber-workbench.png": {
+        "sha256": "bc9a214c01aa96c8694f11b9e7cd3f3e5d0cf01e370c247785307612966387e9",
+        "width": 1440,
+        "height": 900
+      },
+      "B3-parallel-glass-slab-workbench.png": {
+        "sha256": "8677bdf189810db4aac9edf05d2acd34aa26bdb77b7cc7830c6c94f9eddbae73",
+        "width": 1440,
+        "height": 900
+      },
+      "B3-prism-dispersion-workbench.png": {
+        "sha256": "09b20d2deca0784d877669d494de41d7d69d2bbf420f9182050fa71ab6321fca",
+        "width": 1440,
+        "height": 900
+      },
+      "B3-thin-lens-real-image-workbench.png": {
+        "sha256": "ea16369c0db69747cb2ed84ff26ddb452381b6a315da5c231ed8bcf3d4274f67",
+        "width": 1440,
+        "height": 900
+      },
+      "B3-tir-water-air-above-critical.png": {
+        "sha256": "c9f56e4d1cd0c713eee5ec51ddf439185bf87b1fd971c44c9e71a93024fbb768",
+        "width": 1440,
+        "height": 900
+      },
+      "B3-tir-water-air-below-critical.png": {
+        "sha256": "8e4bcb396ceecdcb71464329f9a8c9526116176830b23c6064d82f41f87730a0",
+        "width": 1440,
+        "height": 900
+      },
+      "B3-tir-water-air-workbench.png": {
+        "sha256": "c9f56e4d1cd0c713eee5ec51ddf439185bf87b1fd971c44c9e71a93024fbb768",
+        "width": 1440,
+        "height": 900
+      }
+    },
+    "report": {
+      "target": "B3",
+      "source": "670274d26b9d7aa0810e2e4646b24235de213098",
+      "build": {
+        "source": "dcd04be82a2567d53cbf9dc66efe8fd833021b2f",
+        "run": "46933699060",
+        "indexSha256": "e9f69902f30ceb482004075985de0d710928911ce0ebc99ad121843b9301fbf4",
+        "distSha256": "a1040b901cff5240820e25321621c3cb9bd72c08c60cd234beaeeee5094880ce",
+        "entryGzipBytes": 332103
+      },
+      "browser": "158.0.8127.88",
+      "errors": [],
+      "external": [],
+      "results": [
+        {
+          "preset": "tir-water-air",
+          "initial": {
+            "t": 0,
+            "mode": "tir-interface",
+            "incidentAngleDeg": 35,
+            "refractedAngleDeg": 59.357550964153575,
+            "criticalAngleDeg": 41.810314895778596,
+            "lateralShift": 0,
+            "prismDeviationDeg": 0,
+            "fringeSpacingMm": 0,
+            "interfaceReflectance": 0.08613799146881224,
+            "interfaceTransmittance": 0.9138620085311877
+          },
+          "oracles": [
+            "critical angle and interface power closure",
+            "actual critical-angle before/after and no transmitted ray"
+          ],
+          "afterCritical": {
+            "t": 0.529166666666666,
+            "mode": "tir-interface",
+            "incidentAngleDeg": 47.829410376270026,
+            "refractedAngleDeg": 0,
+            "criticalAngleDeg": 41.810314895778596,
+            "lateralShift": 0,
+            "prismDeviationDeg": 0,
+            "fringeSpacingMm": 0,
+            "interfaceReflectance": 1,
+            "interfaceTransmittance": 0
+          }
+        },
+        {
+          "preset": "parallel-glass-slab",
+          "initial": {
+            "t": 0,
+            "mode": "parallel-slab",
+            "incidentAngleDeg": 50,
+            "refractedAngleDeg": 30.710220766102182,
+            "criticalAngleDeg": 0,
+            "lateralShift": 0.38422998459504026,
+            "slabDirectTransmittance": 0.8909568988826045,
+            "prismDeviationDeg": 0,
+            "fringeSpacingMm": 0
+          },
+          "oracles": [
+            "Snell and parallel slab lateral displacement"
+          ]
+        },
+        {
+          "preset": "prism-dispersion",
+          "initial": {
+            "t": 0,
+            "mode": "prism-dispersion",
+            "incidentAngleDeg": 45,
+            "refractedAngleDeg": 0,
+            "criticalAngleDeg": 0,
+            "lateralShift": 0,
+            "prismDeviationDeg": 39.261709172623554,
+            "fringeSpacingMm": 0
+          },
+          "oracles": []
+        },
+        {
+          "preset": "optical-fiber",
+          "initial": {
+            "t": 0,
+            "mode": "optical-fiber",
+            "incidentAngleDeg": 22,
+            "refractedAngleDeg": 0,
+            "criticalAngleDeg": 61.04497562814014,
+            "lateralShift": 0,
+            "prismDeviationDeg": 0,
+            "fringeSpacingMm": 0,
+            "fiberAcceptanceDeg": 50.76847951640779,
+            "fiberGuided": 1
+          },
+          "oracles": [
+            "fiber critical angle"
+          ]
+        },
+        {
+          "preset": "double-slit-interference",
+          "initial": {
+            "t": 0,
+            "mode": "double-slit",
+            "incidentAngleDeg": 35,
+            "refractedAngleDeg": 0,
+            "criticalAngleDeg": 0,
+            "lateralShift": 0,
+            "prismDeviationDeg": 0,
+            "fringeSpacingMm": 1.8000000000000003
+          },
+          "oracles": [
+            "double-slit fringe spacing"
+          ]
+        },
+        {
+          "preset": "thin-lens-real-image",
+          "initial": {
+            "t": 0,
+            "mode": "thin-lens-imaging",
+            "incidentAngleDeg": 35,
+            "refractedAngleDeg": 0,
+            "criticalAngleDeg": 0,
+            "lateralShift": 0,
+            "prismDeviationDeg": 0,
+            "fringeSpacingMm": 0,
+            "imageDistanceM": 1.147058823529412,
+            "magnification": -0.7647058823529412,
+            "imageAtInfinity": 0
+          },
+          "oracles": [
+            "Gaussian thin-lens equation and inversion"
+          ]
+        }
+      ]
+    }
+  }
+}
