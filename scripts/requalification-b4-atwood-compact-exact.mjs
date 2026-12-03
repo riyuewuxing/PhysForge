@@ -9,10 +9,18 @@ const PRODUCT = '65400adfef0466f37abe4eb51b89104a3936c70f';
 const DIST = 'apps/web/dist', OUT = 'artifacts/requalification-b4-atwood-compact-exact';
 const MODEL = 'builder-mechanics-lab', PRESET = 'atwood-udwadia-analytical', SCENARIO = 'atwood-constrained';
 const SIZE = [1280,720], FULL = [944,582], STUDIO = [1232,672], SPEED = .5;
+const VIDEO_ONLY = process.env.PHYSFORGE_B4_ATWOOD_VIDEO_ONLY==='1';
+const VIDEO_REQUIRED = VIDEO_ONLY || process.env.PHYSFORGE_B4_ATWOOD_REQUIRE_VIDEO==='1';
+const FFPROBE = process.env.PHYSFORGE_FFPROBE_BIN || 'ffprobe';
+const FFMPEG = process.env.PHYSFORGE_FFMPEG_BIN || 'ffmpeg';
+class VideoGateOpen extends Error {}
 const RP = .28, PY = 1.4, HALF_L = .22, HALF_R = .24, START = .10;
 const CEILING = PY-Math.sqrt(RP**2-(RP-HALF_L)**2)-HALF_L;
 const ENVELOPE = {minX:-.50,maxX:.52,minY:2*START-CEILING-HALF_R,maxY:PY+RP};
-const PRIOR = {wideAnd4K:{run:47200938010,artifact:15771497389,
+const PRIOR = {compact:{run:47210375237,artifact:15774359695,
+  product:PRODUCT,zipSha256:'a4badda0511d0ede1ee4f9f8a4993cced46f6a668cb1621ef16627b70c38f28c',
+  scope:'reuse the verified compact fit, actual force and layer controls, tooltip, exact terminal and 86 rendered states; prior VP8 was not pre-armed'},
+  wideAnd4K:{run:47200938010,artifact:15771497389,
   product:'bf26285de266ea15b8dc6168eaeb3a537ccc2713',zipSha256:'351159851c5e9cf9b3eacbea1278ad37212425c2600a4947515838caf7518787',
   scope:'unchanged wide/4K camera; scoped fonts/hover and prior real compact studio mass drag; prior small VP8 not proof of full timing'}};
 
@@ -91,8 +99,15 @@ function install(){
         const c=this.canvas;
         if(c?.dataset?.testid==='simulation-canvas'){
           const [x,y,w,h]=args, m=this.getTransform(), ink=String(this.fillStyle).toLowerCase(), color=inkMap.get(ink);
-          if(method==='fillRect'&&x===0&&y===0&&Math.abs(w*m.a-c.width)<2&&Math.abs(h*m.d-c.height)<2)frames.set(c,blank());
-          else{
+          if(method==='fillRect'&&x===0&&y===0&&Math.abs(w*m.a-c.width)<2&&Math.abs(h*m.d-c.height)<2){
+            frames.set(c,blank());
+            // Ask the real track to capture this app-owned repaint, before the
+            // canvas is painted. This also covers the app's terminal repaint.
+            if(active?.canvas===c){
+              active.coverPaints++;
+              active.track?.requestFrame?.();
+            }
+          }else{
             if(!frames.has(c))frames.set(c,blank());
             const p=frames.get(c), pt=(a,b)=>[m.a*a+m.c*b+m.e,m.b*a+m.d*b+m.f];
             if(method==='beginPath'){p.path=[];p.arc=null;}
@@ -138,12 +153,19 @@ function install(){
       titleFits:!!title&&title.scrollWidth<=title.clientWidth+2,overlays,
       bodies:p.bodies.map(map),labels:p.labels.map(map),cards:p.cards.map(map),rope:p.rope?.map(([x,y])=>[x*sx,y*sy])??null};
   }
-  async function arm({scenario,lastGate,mid}){
+  const blobData=blob=>new Promise(resolve=>{
+    const fr=new FileReader();
+    fr.onload=()=>resolve(String(fr.result).split(',')[1]);
+    fr.onerror=()=>resolve(null);
+    fr.readAsDataURL(blob);
+  });
+  function arm({scenario,lastGate,mid}){
     if(active)throw Error('recording already armed');
     const c=canvas(), first=peek();
     if(first?.mode!=='fullscreen'||first.state.scenario!==scenario||first.state.t!==0||first.play!=='运行')
       throw Error('expected actual fullscreen paused pose at physical zero');
-    const r=active={trace:[],images:new Map(),error:null,complete:false,armMs:performance.now()};
+    const r=active={canvas:c,trace:[],images:new Map(),error:null,complete:false,armMs:performance.now(),
+      coverPaints:0,pausedPaints:0,parts:[],chunks:[],bytes:0,preplay:null};
     function snap(name,v){
       const copy=r.images.get(name)?.copy||document.createElement('canvas');
       if(copy.width!==c.width||copy.height!==c.height){copy.width=c.width;copy.height=c.height;}
@@ -157,6 +179,7 @@ function install(){
         if(!s||s.scenario!==scenario||v.mode!=='fullscreen'||v.dpr!==1||v.theme!==first.theme||
           v.backing.join('x')!==first.backing.join('x')||v.viewport.join('x')!==first.viewport.join('x'))
           throw Error('capture left the exact B4 fullscreen stage');
+        if(s.t===0&&v.play==='运行')r.pausedPaints++;
         const prev=r.trace.at(-1)?.state;
         if(prev&&s.t<prev.t)throw Error('physical time went backward');
         if(prev?.t===s.t)return;
@@ -173,24 +196,60 @@ function install(){
     r.observer.observe(c,{attributes:true,attributeFilter:['data-b4-rendered']});
     try{
       const mime='video/webm;codecs=vp8';
-      if(!c.captureStream||!window.MediaRecorder||!MediaRecorder.isTypeSupported(mime))throw Error('native canvas VP8 recorder unavailable');
-      r.stream=c.captureStream(30);
+      if(!c.captureStream||!window.MediaRecorder||!MediaRecorder.isTypeSupported(mime))throw Error('native Canvas VP8 recorder unavailable');
+      r.stream=c.captureStream(0);
+      r.track=r.stream.getVideoTracks()[0];
+      r.captureMode='manual request during real app repaint';
+      if(typeof r.track?.requestFrame!=='function'){
+        r.stream.getTracks().forEach(track=>track.stop());
+        r.stream=c.captureStream(30);
+        r.track=null;
+        r.captureMode='automatic canvas track requested 30fps';
+      }
       r.rec=new MediaRecorder(r.stream,{mimeType:mime});
-      const parts=[];
-      const begun=new Promise(resolve=>{r.rec.onstart=()=>{
+      r.rec.onstart=()=>{
         const v=peek();
-        r.started={wallMs:performance.now()-r.armMs,t:v?.state.t,play:v?.play};resolve(true);
-      };});
+        r.started={wallMs:performance.now()-r.armMs,t:v?.state.t,play:v?.play};
+      };
       r.videoDone=new Promise(resolve=>{
-        r.rec.ondataavailable=e=>{if(e.data?.size)parts.push(e.data);};
-        r.rec.onstop=()=>resolve({blob:new Blob(parts,{type:'video/webm'})});
+        r.rec.ondataavailable=e=>{
+          if(!e.data?.size)return;
+          const v=peek(), bytes=e.data.size;
+          r.parts.push(e.data);
+          r.chunks.push({bytes,t:v?.state.t,play:v?.play,wallMs:performance.now()-r.armMs});
+          r.bytes+=bytes;
+        };
+        r.rec.onstop=()=>resolve({stopped:true});
         r.rec.onerror=e=>resolve({error:String(e.error?.message??e)});
       });
-      r.rec.start();
-      r.stream.getVideoTracks()[0]?.requestFrame?.();
-      r.startedBeforePlay=await Promise.race([begun,new Promise(resolve=>setTimeout(()=>resolve(false),1200))]);
+      r.rec.start(125);
     }catch(e){r.videoError=String(e);}
-    return {startedBeforePlay:r.startedBeforePlay===true,start:r.started??null,error:r.videoError??null};
+    return armState();
+  }
+  function armState(){
+    const r=active;
+    return r&&{start:r.started??null,coverPaints:r.coverPaints,pausedPaints:r.pausedPaints,bytes:r.bytes,
+      chunks:r.chunks.slice(),recorderState:r.rec?.state??null,error:r.videoError??null,captureMode:r.captureMode??null};
+  }
+  function flush(){
+    const r=active;
+    if(r?.rec?.state==='recording')r.rec.requestData();
+    return armState();
+  }
+  async function prefix(){
+    const r=active, v=peek();
+    if(!r||v?.state.t!==0||v?.play!=='运行'||!r.started||r.started.t!==0||r.started.play!=='运行')return null;
+    const metadata=armState(), parts=r.parts.slice();
+    return {...metadata,pngState:v.state,pausedPlayLabel:v.play,
+      data:parts.length?await blobData(new Blob(parts,{type:'video/webm'})):null};
+  }
+  function confirm(prelude){
+    const r=active, v=peek();
+    if(!r||r.rec?.state!=='recording'||v?.state.t!==0||v?.play!=='运行'||
+      r.started?.t!==0||r.started?.play!=='运行'||prelude.bytes<=0||r.bytes<prelude.bytes)
+      throw Error('could not bind decoded prelude to still-paused live recorder');
+    r.preplay={...prelude,confirmedWallMs:performance.now()-r.armMs};
+    return r.preplay;
   }
   async function finish(){
     const r=active;
@@ -198,30 +257,21 @@ function install(){
     r.observer.disconnect();
     let video=null,error=r.videoError??null;
     if(r.rec&&r.rec.state!=='inactive'){
-      // Capture the paused real canvas, not a synthesized final frame.
-      r.stream.getVideoTracks()[0]?.requestFrame?.();
       await new Promise(resolve=>setTimeout(resolve,155));
-      r.rec.stop();
+      if(r.rec.state!=='inactive')r.rec.stop();
     }
     if(r.videoDone){
       const result=await Promise.race([r.videoDone,new Promise(resolve=>setTimeout(()=>resolve({error:'VP8 drain timed out'}),1800))]);
       error=error??result.error??null;
-      if(result.blob?.size){
-        video=await new Promise(resolve=>{
-          const fr=new FileReader();
-          fr.onload=()=>resolve(String(fr.result).split(',')[1]);
-          fr.onerror=()=>resolve(null);
-          fr.readAsDataURL(result.blob);
-        });
-      }
+      if(r.bytes)video=await blobData(new Blob(r.parts,{type:'video/webm'}));
     }
     r.stream?.getTracks().forEach(track=>track.stop());
     const images=Array.from(r.images,([phase,k])=>({phase,view:k.v,png:k.copy.toDataURL('image/png').split(',')[1]}));
     active=null;
-    return {trace:r.trace,images,video,videoError:error,start:r.started??null,
-      startedBeforePlay:r.startedBeforePlay===true,complete:r.complete,error:r.error};
+    return {trace:r.trace,images,video,videoError:error,preplay:r.preplay,start:r.started??null,
+      chunks:r.chunks,captureMode:r.captureMode,coverPaints:r.coverPaints,complete:r.complete,error:r.error};
   }
-  window.__pfAtwoodCompact={peek,arm,finish,ready:()=>Boolean(active?.complete||active?.error)};
+  window.__pfAtwoodCompact={peek,arm,armState,flush,prefix,confirm,finish,ready:()=>Boolean(active?.complete||active?.error)};
 }
 
 const span = b=>[b.r-b.l,b.b-b.u];
@@ -348,49 +398,74 @@ function decodeCenters(rgb, width, height, g, canvas){
   for(let i=0;i<rgb.length;i+=stride)frames.push([detect(i,g.left,false),detect(i,g.right,true)]);
   return frames;
 }
-function inspectVideo(bytes,media,first,last,frameGeometry){
-  const report={status:'UNVERIFIED_MEDIA',startedBeforePlay:media.startedBeforePlay===true,
-    recorderStart:media.start,source:'native Chromium Canvas capture, independent video clock'};
+const DEC_X=236, DEC_Y=146;
+const poseMatches=(pair,expected,threshold=.042)=>Boolean(pair&&pair.every((q,i)=>Number.isFinite(q)&&Math.abs(q-expected[i])<=threshold));
+function readVideo(bytes,first,geom){
+  const metadata=JSON.parse(runBinary(FFPROBE,['-v','error','-select_streams','v:0','-show_frames','-show_streams',
+    '-show_entries','stream=codec_name,width,height:frame=best_effort_timestamp_time','-of','json','pipe:0'],bytes,2e6));
+  const [stream]=metadata.streams??[], pts=(metadata.frames??[]).map(q=>Number(q.best_effort_timestamp_time));
+  assert.ok(stream&&pts.length>0&&pts.every(Number.isFinite),'no finite decoded VP8 frame timestamps');
+  assert.equal(stream.codec_name,'vp8');
+  assert.deepEqual([stream.width,stream.height],first.backing);
+  const gaps=pts.slice(1).map((q,i)=>q-pts[i]);
+  assert.ok(gaps.every(q=>q>0),'non-increasing decoded VP8 PTS');
+  const rgb=runBinary(FFMPEG,['-v','error','-i','pipe:0','-map','0:v:0','-vf','scale=236:146:flags=area',
+    '-fps_mode','passthrough','-pix_fmt','rgb24','-f','rawvideo','pipe:1'],bytes,15e6);
+  const centers=decodeCenters(rgb,DEC_X,DEC_Y,geom,first.backing);
+  assert.equal(centers.length,pts.length,'independent raster frame count differs from timestamps');
+  return {codec:stream.codec_name,pts,centers,maxGapSec:Math.max(0,...gaps)};
+}
+function inspectPrelude(bytes,first,geom){
+  assert.equal(bytes.subarray(0,4).toString('hex'),'1a45dfa3','exact pre-Play bytes are not a native WebM prefix');
+  const media=readVideo(bytes,first,geom), expected=[first.state.primaryY,first.state.secondaryY];
+  assert.ok(media.centers.every(pair=>poseMatches(pair,expected)),
+    'pre-Play prefix lacks recognizable, stationary zero-time masses');
+  return {bytes:bytes.length,sha256:hash(bytes),codec:media.codec,frames:media.pts.length,
+    firstPtsSec:media.pts[0],lastPtsSec:media.pts.at(-1),firstPoseM:media.centers[0],lastPoseM:media.centers.at(-1)};
+}
+function inspectVideo(bytes,media,first,last,geom,preludeBytes){
+  const report={status:'UNVERIFIED_MEDIA',recorderStart:media.start,preplay:media.preplay,
+    source:'native Chromium Canvas capture, independent video clock',captureMode:media.captureMode};
   try{
-    const metadata=JSON.parse(runBinary('ffprobe',['-v','error','-select_streams','v:0','-show_frames','-show_streams',
-      '-show_entries','stream=codec_name,width,height:frame=best_effort_timestamp_time','-of','json','pipe:0'],bytes,2e6));
-    const [stream]=metadata.streams??[], pts=(metadata.frames??[]).map(x=>Number(x.best_effort_timestamp_time));
-    assert.ok(stream&&pts.length>0&&pts.every(Number.isFinite),'no finite decoded video frame timestamps');
-    assert.equal(stream.codec_name,'vp8');assert.deepEqual([stream.width,stream.height],first.backing);
-    const gaps=pts.slice(1).map((x,i)=>x-pts[i]);
-    assert.ok(gaps.every(x=>x>0),'non-increasing decoded PTS');
-    Object.assign(report,{codec:stream.codec_name,frameCount:pts.length,ptsSec:pts,
-      spanSec:pts.at(-1)-pts[0],maxGapSec:Math.max(0,...gaps)});
-    const w=236,h=146;
-    const rgb=runBinary('ffmpeg',['-v','error','-i','pipe:0','-map','0:v:0','-vf','scale=236:146:flags=area',
-      '-fps_mode','passthrough','-pix_fmt','rgb24','-f','rawvideo','pipe:1'],bytes,15e6);
-    const centers=decodeCenters(rgb,w,h,frameGeometry,first.backing);
-    assert.equal(centers.length,pts.length,'raster frame count must match decoded timing');
+    const {codec,pts,centers,maxGapSec}=readVideo(bytes,first,geom);
+    const expectedStart=[first.state.primaryY,first.state.secondaryY], expectedEnd=[last.state.primaryY,last.state.secondaryY];
+    const firstMoved=centers.findIndex((p,i)=>i>=media.preplay.frames&&p.every(Number.isFinite)&&!poseMatches(p,expectedStart,.035));
+    const reachedEnd=centers.findIndex((p,i)=>i>firstMoved&&poseMatches(p,expectedEnd));
+    const motionStart=firstMoved-1, motion=firstMoved>0&&reachedEnd>motionStart?pts.slice(motionStart,reachedEnd+1):[];
+    const gaps=motion.slice(1).map((q,i)=>q-motion[i]);
     const found=centers.filter(pair=>pair.every(Number.isFinite));
-    const endpoints=found.length>1?{first:found[0],last:found.at(-1)}:null;
-    const matches=(pair,expected)=>pair&&pair.every((q,i)=>Math.abs(q-expected[i])<=.042);
-    const startPose=matches(centers[0],[first.state.primaryY,first.state.secondaryY]);
-    const endPose=matches(centers.at(-1),[last.state.primaryY,last.state.secondaryY]);
-    let changes=0, unexpectedReversals=0;
+    let changes=0,unexpectedReversals=0;
     for(let i=1;i<found.length;i++){
       const [l,r]=found[i], [l0,r0]=found[i-1];
       if(Math.max(Math.abs(l-l0),Math.abs(r-r0))>.007)changes++;
       if(l-l0<-.035||r-r0>.035)unexpectedReversals++;
     }
-    Object.assign(report,{rasterMassEndpointsM:endpoints,decodedMassFrames:found.length,changes,unexpectedReversals,startPose,endPose,
-      criteria:'0.5x witness: ≥18 decoded frames, ≥.9 s, ≤.125 s PTS gap, ≥12 changed mass frames, both endpoint poses; not an FPS benchmark'});
-    report.status=report.startedBeforePlay&&report.recorderStart?.t===0&&pts.length>=18&&report.spanSec>=.9&&report.maxGapSec<=.125&&
-      startPose&&endPose&&found.length>=.9*pts.length&&changes>=12&&unexpectedReversals===0
-      ?'DECODED_BOUNDED_ENDPOINTS_NOT_FPS_SIGNOFF':'CLIP_WITNESS_INCOMPLETE';
+    const startPose=poseMatches(centers[0],expectedStart), endPose=poseMatches(centers.at(-1),expectedEnd);
+    assert.ok(preludeBytes&&bytes.subarray(0,preludeBytes.length).equals(preludeBytes),
+      'pre-Play media prefix did not belong to this exact original live VP8');
+    assert.equal(hash(preludeBytes),media.preplay.sha256,'confirmed prefixed stream hash');
+    const movingSpanSec=motion.length>1?motion.at(-1)-motion[0]:0;
+    const movingMaxGapSec=motion.length>1?Math.max(...gaps):null;
+    Object.assign(report,{codec,frameCount:pts.length,ptsSec:pts,spanSec:pts.at(-1)-pts[0],maxGapSec,
+      moving:{firstIndex:motion.length?motionStart:null,lastIndex:motion.length?reachedEnd:null,frames:motion.length,
+        spanSec:movingSpanSec,maxGapSec:movingMaxGapSec},
+      rasterMassEndpointsM:{first:centers[0],last:centers.at(-1)},decodedMassFrames:found.length,
+      changes,unexpectedReversals,startPose,endPose,
+      criteria:'true pre-Play decodable paused prefix; 0.5x moving witness ≥18 decoded frames, ≥.9 s and ≤.125 s PTS gap, ≥12 changed mass frames and both endpoint poses; idle prime/hold timings separately reported; not an FPS benchmark'});
+    report.status=report.recorderStart?.t===0&&report.recorderStart?.play==='运行'&&media.preplay.frames>=1&&
+      motion.length>=18&&movingSpanSec>=.9&&movingMaxGapSec<=.125&&startPose&&endPose&&found.length>=.9*pts.length&&
+      changes>=12&&unexpectedReversals===0?'DECODED_BOUNDED_ENDPOINTS_NOT_FPS_SIGNOFF':'CLIP_WITNESS_INCOMPLETE';
   }catch(e){
-    report.error=String(e.code==='ENOENT'?'ffprobe or ffmpeg unavailable':e.message||e).slice(0,500);
+    report.error=String(e.code==='ENOENT'?'pinned ffprobe or ffmpeg unavailable':e.message||e).slice(0,500);
   }
   return report;
 }
 
 async function main(){
-  const report={format:1,model:MODEL,preset:PRESET,status:'INCOMPLETE',scope:'1280x720 compact classroom only',strict:'NOT_REVIEWED',
-    prior:PRIOR,stills:[],keyFrames:[],trace:[],served:[],controls:{},errors:[],warnings:[],pageErrors:[],externalRequests:[]};
+  const report={format:2,model:MODEL,preset:PRESET,status:'INCOMPLETE',
+    scope:VIDEO_ONLY?'1280x720 native VP8 witness only; reuse exact prior compact controls/layout':'1280x720 compact classroom only',
+    strict:'NOT_REVIEWED',prior:PRIOR,stills:[],keyFrames:[],trace:[],served:[],controls:{},primerAttempts:[],
+    errors:[],warnings:[],pageErrors:[],externalRequests:[]};
   let browser,host,page,armed=false;
   fs.mkdirSync(OUT,{recursive:true});
   try{
@@ -452,58 +527,42 @@ async function main(){
       report.stills.push({...writePng(arr,phase+'.png',SIZE),phase,view:b,geometry:g});
       return b;
     };
-    const layer=right.getByRole('checkbox',{name:'瞬时速度读数标签'});
-    if(!await layer.isVisible())await right.locator('summary').filter({hasText:'更多参数与图层'}).click();
-    assert.equal(await layer.isChecked(),true);
-    const priorLayer=await peek();
-    await layer.uncheck();
-    await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.labels.every(x=>!/^m[₁₂]\s+vᵧ/.test(x.text)));
-    const hidden=await still('studio-real-velocity-layer-off',{labelsOn:false});
-    assert.deepEqual(hidden.state,priorLayer.state);
-    await layer.check();
-    await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.labels.filter(x=>/^m[₁₂]\s+vᵧ/.test(x.text)).length===2);
     const speed=top.getByLabel('播放倍速',{exact:true});
     await speed.selectOption('0.5');
     assert.equal(Number(await speed.inputValue()),SPEED);
-    const step=top.getByTestId('btn-step');
-    await step.click();
-    await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.state.t>0);
-    await settle();
-    const stepped=await peek();
-    near(stepped.state.t,1/60,1e-10,'real single-step is four fixed solver steps even at 0.5x');
-    assert.equal(stepped.play,'运行');
-    verifyFrame(stepped,params);
-    await top.getByTestId('btn-reset').click();
-    await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.state.t===0);
-    assert.equal(Number(await speed.inputValue()),SPEED);
-    const studio=await still('studio-restored-layer-zero');
-    assert.equal(studio.state.t,0);
-    report.controls={actualVelocityLayerToggle:true,scalarSpeed:SPEED,
-      singleStepPhysicalS:stepped.state.t,resetZeroBeforePresentation:true};
-    const first=await mode('fullscreen',studio.state);
-    await still('fullscreen-chalkboard-zero');
-    const fbd=full.getByTestId('btn-stage-fbd');
-    assert.equal(await fbd.getAttribute('aria-pressed'),'false');
-    await fbd.click();
-    await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.labels.filter(x=>/^(?:T|m[₁₂]g)\s*=/.test(x.text)).length===4);
-    const f=await still('fullscreen-real-force-overlay');
-    assert.deepEqual(f.state,first.state);assert.deepEqual(f.view,first.view);
-    const measured=forceLabels(f), clearFbd=[];
-    for(const l of measured){
-      const [name,val]=l.text.split('=').map(q=>q.trim());
-      const expected=name==='T' ? f.state.constraintTensionN : name==='m₁g'?params.g:params.g*params.mass;
-      near(parseFloat(val),expected,.00501,'actual rendered force '+name);
-      for(const q of [...velocityLabels(f),massLabel(f)])if(q&&overlaps(q,l))clearFbd.push({force:l.text,hit:q.text});
+    let studio;
+    if(VIDEO_ONLY){
+      await settle();studio=await peek();
+      assert.equal(studio.state.t,0);
+      report.controls={scalarSpeed:SPEED,reusedExactCompactControls:PRIOR.compact.artifact};
+    }else{
+      const layer=right.getByRole('checkbox',{name:'瞬时速度读数标签'});
+      if(!await layer.isVisible())await right.locator('summary').filter({hasText:'更多参数与图层'}).click();
+      assert.equal(await layer.isChecked(),true);
+      const priorLayer=await peek();
+      await layer.uncheck();
+      await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.labels.every(x=>!/^m[₁₂]\s+vᵧ/.test(x.text)));
+      const hidden=await still('studio-real-velocity-layer-off',{labelsOn:false});
+      assert.deepEqual(hidden.state,priorLayer.state);
+      await layer.check();
+      await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.labels.filter(x=>/^m[₁₂]\s+vᵧ/.test(x.text)).length===2);
+      const step=top.getByTestId('btn-step');
+      await step.click();
+      await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.state.t>0);
+      await settle();
+      const stepped=await peek();
+      near(stepped.state.t,1/60,1e-10,'real single-step is four fixed solver steps even at 0.5x');
+      assert.equal(stepped.play,'运行');
+      verifyFrame(stepped,params);
+      await top.getByTestId('btn-reset').click();
+      await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.state.t===0);
+      assert.equal(Number(await speed.inputValue()),SPEED);
+      studio=await still('studio-restored-layer-zero');
+      assert.equal(studio.state.t,0);
+      report.controls={actualVelocityLayerToggle:true,scalarSpeed:SPEED,
+        singleStepPhysicalS:stepped.state.t,resetZeroBeforePresentation:true};
     }
-    const forceInks=measured.map(q=>({...q,l:q.l+f.canvas.l,r:q.r+f.canvas.l,u:q.u+f.canvas.u,b:q.b+f.canvas.u}));
-    for(const ink of forceInks)for(const o of f.overlays.filter(a=>a.id.startsWith('fullscreen-')))
-      if(overlaps(o,ink))clearFbd.push({force:ink.text,hit:o.id});
-    const forceClips=measured.filter(q=>!contains({l:0,r:FULL[0],u:0,b:FULL[1]},q)).map(q=>q.text);
-    report.controls.forceOverlay={visibleNames:measured.map(l=>l.text),observedOverlap:clearFbd,clippedGlyphs:forceClips};
-    if(clearFbd.length||forceClips.length)report.warnings.push('Optional force-layer ink overlaps default labels/chrome or is clipped; retain visual hold.');
-    await fbd.click();
-    await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.labels.every(x=>!/^(?:T|m[₁₂]g)\s*=/.test(x.text)));
-    assert.equal(await fbd.getAttribute('aria-pressed'),'false');
+    const first=await mode('fullscreen',studio.state);
     async function hover(phase,state){
       const v=await peek(), geom=verifyFrame(v,params);
       assert.deepEqual(v.state,state);
@@ -517,13 +576,98 @@ async function main(){
       await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.bodies.some(b=>b.kind==='disc'&&b.color==='pink'&&Math.abs(b.rx-7)<.2));
       return {x,y,hoverGlyph:massLabel(shown),anchorPreserved:true};
     }
-    report.controls.fullscreenChalkboardHover=await hover('fullscreen-actual-hover-zero',first.state);
-    const start=await page.evaluate(o=>window.__pfAtwoodCompact.arm(o),{scenario:SCENARIO,lastGate:endTime-.10,mid:.30});
-    armed=true;report.recorderArm=start;
-    // The playback control is a real UI click; recorder start (or bounded failure)
-    // precedes it. No artificial samples/draws accelerate or extend the solver.
-    await page.waitForTimeout(125);
-    const play=full.getByTestId('btn-play-pause');
+    if(!VIDEO_ONLY){
+      await still('fullscreen-chalkboard-zero');
+      const fbd=full.getByTestId('btn-stage-fbd');
+      assert.equal(await fbd.getAttribute('aria-pressed'),'false');
+      await fbd.click();
+      await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.labels.filter(x=>/^(?:T|m[₁₂]g)\s*=/.test(x.text)).length===4);
+      const f=await still('fullscreen-real-force-overlay');
+      assert.deepEqual(f.state,first.state);assert.deepEqual(f.view,first.view);
+      const measured=forceLabels(f), clearFbd=[];
+      for(const l of measured){
+        const [name,val]=l.text.split('=').map(q=>q.trim());
+        const expected=name==='T' ? f.state.constraintTensionN : name==='m₁g'?params.g:params.g*params.mass;
+        near(parseFloat(val),expected,.00501,'actual rendered force '+name);
+        for(const q of [...velocityLabels(f),massLabel(f)])if(q&&overlaps(q,l))clearFbd.push({force:l.text,hit:q.text});
+      }
+      const forceInks=measured.map(q=>({...q,l:q.l+f.canvas.l,r:q.r+f.canvas.l,u:q.u+f.canvas.u,b:q.b+f.canvas.u}));
+      for(const ink of forceInks)for(const o of f.overlays.filter(a=>a.id.startsWith('fullscreen-')))
+        if(overlaps(o,ink))clearFbd.push({force:ink.text,hit:o.id});
+      const forceClips=measured.filter(q=>!contains({l:0,r:FULL[0],u:0,b:FULL[1]},q)).map(q=>q.text);
+      report.controls.forceOverlay={visibleNames:measured.map(l=>l.text),observedOverlap:clearFbd,clippedGlyphs:forceClips};
+      if(clearFbd.length||forceClips.length)report.warnings.push('Optional force-layer ink overlaps default labels/chrome or is clipped; retain visual hold.');
+      await fbd.click();
+      await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.labels.every(x=>!/^(?:T|m[₁₂]g)\s*=/.test(x.text)));
+      assert.equal(await fbd.getAttribute('aria-pressed'),'false');
+      report.controls.fullscreenChalkboardHover=await hover('fullscreen-actual-hover-zero',first.state);
+    }
+    const armedState=await page.evaluate(o=>window.__pfAtwoodCompact.arm(o),{scenario:SCENARIO,lastGate:endTime-.10,mid:.30});
+    armed=true;report.recorderArm=armedState;
+    await exactHost(); // Preserve exact browser provenance even if the video-only primer fails.
+    const geometry=verifyFrame(first,params);
+    const reset=full.getByTestId('btn-reset'), play=full.getByTestId('btn-play-pause');
+    const savePrefix=bytes=>{
+      const file='pre-play-native-prefix.webm';
+      fs.writeFileSync(path.join(OUT,file),bytes);
+      return {file,bytes:bytes.length,sha256:hash(bytes)};
+    };
+    let preludeBytes=null,lastCandidate=null,lastTried=0;
+    // Idle Atwood does not redraw. A real Reset at the already paused, selected
+    // zero pose causes the production app to repaint without changing physics,
+    // camera, labels, or the Play state. No hidden step or QA drawing occurs.
+    for(let attempt=1;attempt<=7&&!preludeBytes&&!armedState.error;attempt++){
+      const previous=await page.evaluate(()=>window.__pfAtwoodCompact.armState());
+      await reset.click();
+      let paintObserved=true;
+      try{
+        await page.waitForFunction(n=>window.__pfAtwoodCompact.armState()?.pausedPaints>n,previous.pausedPaints,{timeout:1000});
+      }catch{paintObserved=false;}
+      await settle();
+      const now=await peek();
+      assert.equal(now.play,'运行');
+      assert.deepEqual(now.state,first.state,'native pre-Play reset modified the zero pose');
+      assert.deepEqual(now.view,first.view,'native pre-Play reset moved the fixed camera');
+      await page.evaluate(()=>window.__pfAtwoodCompact.flush());
+      try{
+        await page.waitForFunction(n=>{
+          const r=window.__pfAtwoodCompact.armState();return r?.start?.t===0&&r.start.play==='运行'&&r.bytes>n;
+        },lastTried,{timeout:620});
+      }catch{/* The result is logged below; next genuine repaint may flush the muxer. */}
+      const sampled=await page.evaluate(()=>window.__pfAtwoodCompact.prefix());
+      const timing=await page.evaluate(()=>window.__pfAtwoodCompact.armState());
+      const record={attempt,paintObserved,coverPaints:timing.coverPaints,pausedPaints:timing.pausedPaints,
+        mediaStart:timing.start,bytes:timing.bytes,captureMode:timing.captureMode};
+      report.primerAttempts.push(record);
+      if(!paintObserved||!sampled?.data||sampled.bytes<=lastTried)continue;
+      const candidate=Buffer.from(sampled.data,'base64');
+      lastTried=sampled.bytes;
+      lastCandidate=candidate;
+      assert.equal(candidate.length,sampled.bytes,'actual MediaRecorder chunk byte count');
+      let confirmed;
+      try{confirmed=inspectPrelude(candidate,first,geometry);}
+      catch(err){record.decodeError=String(err.code==='ENOENT'?'pinned ffprobe or ffmpeg unavailable':err.message||err).slice(0,500);continue;}
+      // After the Node decode but still before the real Play click, bind these
+      // very bytes to the same recorder and re-check the paused physical state.
+      const gate=await page.evaluate(m=>window.__pfAtwoodCompact.confirm(m),confirmed);
+      preludeBytes=candidate;
+      report.preplay={...savePrefix(candidate),...gate,paintObserved,pausedPhysicalTimeS:sampled.pngState.t,
+        pausedControlLabel:sampled.pausedPlayLabel,chunks:sampled.chunks};
+    }
+    if(!preludeBytes){
+      report.recorderAfterPrime=await page.evaluate(()=>window.__pfAtwoodCompact.armState());
+      report.clip={status:'PREPLAY_NATIVE_PREFIX_UNPROVEN',recorderError:armedState.error??report.recorderAfterPrime.error};
+      if(lastCandidate){
+        const file='pre-play-unverified-muxer-bytes.webm';
+        fs.writeFileSync(path.join(OUT,file),lastCandidate);
+        report.clip.diagnosticPrefix={file,bytes:lastCandidate.length,sha256:hash(lastCandidate),eligibleForProof:false};
+      }
+      throw new VideoGateOpen('No decodable zero-pose VP8 prefix while genuinely still paused; Play was not pressed.');
+    }
+    const beforePlay=await peek();
+    assert.equal(beforePlay.play,'运行');
+    assert.deepEqual(beforePlay.state,first.state);
+    assert.deepEqual(beforePlay.view,first.view);
     await play.click();
     let waitError=null;
     try{await awaitPaint(()=>window.__pfAtwoodCompact.ready());}catch(e){waitError=e;}
@@ -531,16 +675,16 @@ async function main(){
     armed=false;
     assert.ok(capture);
     report.trace=capture.trace;
+    report.recorderEnd={captureMode:capture.captureMode,coverPaints:capture.coverPaints,chunks:capture.chunks};
     for(const {phase,png,view} of capture.images)report.keyFrames.push({
       ...writePng(Buffer.from(png,'base64'),'live-'+phase+'.png',view.backing),phase,view
     });
     const traced=capture.trace;
     if(capture.video){
       const bytes=Buffer.from(capture.video,'base64');
-      assert.equal(bytes.subarray(0,4).toString('hex'),'1a45dfa3','native WebM signature');
       const file='live-atwood-compact-vp8.webm';fs.writeFileSync(path.join(OUT,file),bytes);
       report.clip={file,bytes:bytes.length,sha256:hash(bytes),recorderError:capture.videoError,
-        ...inspectVideo(bytes,capture,traced[0],traced.at(-1),b4Geometry(first,params))};
+        ...inspectVideo(bytes,capture,traced[0],traced.at(-1),geometry,preludeBytes)};
     }else report.clip={status:'NO_CLIP',recorderError:capture.videoError};
     if(waitError)throw waitError;
     assert.ok(capture.complete&&!capture.error,capture.error||'incomplete Atwood sequence');
@@ -556,7 +700,7 @@ async function main(){
     near(terminal.state.primaryY,CEILING,2e-9,'first physical pulley contact pose');
     assert.ok(before.state.t<endTime&&endTime-before.state.t<=maxGap+1e-8);
     await awaitPaint(()=>window.__pfAtwoodCompact.peek()?.play==='运行');
-    const frozen=await still('fullscreen-real-pulley-terminal');
+    const frozen=VIDEO_ONLY?await peek():await still('fullscreen-real-pulley-terminal');
     assert.deepEqual(frozen.state,terminal.state);
     await page.waitForTimeout(160);
     assert.deepEqual((await peek()).state,frozen.state,'the model auto-stop allowed time/state to change');
@@ -566,34 +710,43 @@ async function main(){
       eventBracketS:[before.state.t,terminal.state.t],maxPaintGapS:maxGap,exactAutoHalt:true,fixedCamera:first.view,
       massSizesCss:{left:span(b4Geometry(first,params).left)[0],
         right:span(b4Geometry(first,params).right)[0]}};
-    const stageFormula=page.getByTestId('fullscreen-formula');
-    assert.ok(await stageFormula.locator('.katex-html').count()>0,'docked real formula not rendered');
-    const toggleFormula=stageFormula.getByTestId('btn-stage-readouts');
-    if(await toggleFormula.isVisible()){
-      if(await toggleFormula.getAttribute('aria-expanded')!=='true')await toggleFormula.click();
-      const readout=stageFormula.getByTestId('stage-formula-values');
-      await readout.waitFor({state:'visible'});
-      assert.match(await readout.textContent(),new RegExp(frozen.state.constraintTensionN.toFixed(3).replace('.','\\.')));
-      const live=await still('fullscreen-terminal-docked-formula-values');
-      assert.deepEqual(live.state,frozen.state);
-      await toggleFormula.click();
-    }else report.warnings.push('Optional numeric formula expansion is unavailable in the scoped terminal UI.');
-    await mode('studio',frozen.state);
-    const after=await still('studio-after-fullscreen-unchanged-terminal');
-    assert.deepEqual(after.view,studio.view);
-    await setTheme('projector');
-    await mode('fullscreen',frozen.state);
-    await still('fullscreen-projector-actual-terminal');
-    report.controls.fullscreenProjectorHover=await hover('fullscreen-projector-actual-hover',frozen.state);
-    await mode('studio',frozen.state);
+    if(!VIDEO_ONLY){
+      const stageFormula=page.getByTestId('fullscreen-formula');
+      assert.ok(await stageFormula.locator('.katex-html').count()>0,'docked real formula not rendered');
+      const toggleFormula=stageFormula.getByTestId('btn-stage-readouts');
+      if(await toggleFormula.isVisible()){
+        if(await toggleFormula.getAttribute('aria-expanded')!=='true')await toggleFormula.click();
+        const readout=stageFormula.getByTestId('stage-formula-values');
+        await readout.waitFor({state:'visible'});
+        assert.match(await readout.textContent(),new RegExp(frozen.state.constraintTensionN.toFixed(3).replace('.','\\.')));
+        const live=await still('fullscreen-terminal-docked-formula-values');
+        assert.deepEqual(live.state,frozen.state);
+        await toggleFormula.click();
+      }else report.warnings.push('Optional numeric formula expansion is unavailable in the scoped terminal UI.');
+      await mode('studio',frozen.state);
+      const after=await still('studio-after-fullscreen-unchanged-terminal');
+      assert.deepEqual(after.view,studio.view);
+      await setTheme('projector');
+      await mode('fullscreen',frozen.state);
+      await still('fullscreen-projector-actual-terminal');
+      report.controls.fullscreenProjectorHover=await hover('fullscreen-projector-actual-hover',frozen.state);
+      await mode('studio',frozen.state);
+    }
     await exactHost();
     assert.deepEqual(report.externalRequests,[]);assert.deepEqual(report.pageErrors,[]);
-    report.status=report.clip.status==='DECODED_BOUNDED_ENDPOINTS_NOT_FPS_SIGNOFF'
-      ?'COMPACT_ATWOOD_SCOPED_EVIDENCE_COMPLETE_NOT_STRICT':'COMPACT_ATWOOD_CAPTURE_COMPLETE_VIDEO_WITNESS_OPEN_NOT_STRICT';
+    const mediaPass=report.clip.status==='DECODED_BOUNDED_ENDPOINTS_NOT_FPS_SIGNOFF'&&!capture.videoError;
+    if(!mediaPass)throw new VideoGateOpen('The native VP8 did not meet the independently decoded moving/endpoint witness.');
+    report.status=VIDEO_ONLY?'COMPACT_ATWOOD_VIDEO_WITNESS_COMPLETE_NOT_STRICT':'COMPACT_ATWOOD_SCOPED_EVIDENCE_COMPLETE_NOT_STRICT';
   }catch(e){
-    report.status='FAILED_OR_INCOMPLETE_NOT_COUNTABLE';
-    report.errors.push(String(e.stack||e));
-    process.exitCode=1;
+    if(e instanceof VideoGateOpen){
+      report.status='COMPACT_ATWOOD_VIDEO_GATE_OPEN_PRIOR_EVIDENCE_UNCHANGED';
+      report.warnings.push(e.message);
+      if(VIDEO_REQUIRED)process.exitCode=1;
+    }else{
+      report.status='FAILED_OR_INCOMPLETE_NOT_COUNTABLE';
+      report.errors.push(String(e.stack||e));
+      process.exitCode=1;
+    }
   }finally{
     if(armed&&page)await page.evaluate(()=>window.__pfAtwoodCompact?.finish()).catch(()=>{});
     try{if(browser)await browser.close();}
