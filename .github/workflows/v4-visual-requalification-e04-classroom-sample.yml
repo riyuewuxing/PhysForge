@@ -17,7 +17,7 @@ jobs:
         preset: [double-rod-momentum-conservation, double-rod-constant-force, single-rod-capacitor, single-rod-battery-drive, unequal-double-rod-momentum, single-rod-ideal-cap-constant-force]
     timeout-minutes: 9
     env:
-      PHYSFORGE_PRODUCT_SHA: d1823a8253fece08e7cd11b7189e3115f98ba596
+      PHYSFORGE_PRODUCT_SHA: 947b1a7134d3161eb53d0d1518d03e17865bb129
       PHYSFORGE_E04_PRESET: ${{ matrix.preset }}
     steps:
       - uses: actions/checkout@v4
@@ -37,14 +37,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47163545874
+          run-id: 47177199542
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47163545874
+          run-id: 47177199542
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font

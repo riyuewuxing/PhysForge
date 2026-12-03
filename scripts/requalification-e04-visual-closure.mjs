@@ -204,10 +204,12 @@ try{
         assert.ok(m.canvas.w>=260&&m.canvas.h>=190,JSON.stringify(m.canvas));
         assert.ok(m.body&&m.body.h>=Math.max(36,m.canvas.h*.08)&&m.body.h<=m.canvas.h*.72,JSON.stringify({canvas:m.canvas,body:m.body}));
         assert.ok(m.body.x>=-3&&m.body.y>=-3&&m.body.x+m.body.w<=m.canvas.w+3&&m.body.y+m.body.h<=m.canvas.h+3,JSON.stringify(m.body));
-        for(const token of ['B =',...tokens]){
-          const l=m.labels.find(x=>x.text.includes(token));
+        const extra=rodMode==='double'?['F安₂']:[];
+        if(preset.includes('constant-force'))extra.push('F外');
+        for(const token of ['B =',...tokens,...extra]){
+          const l=m.labels.find(x=>token==='F外'?x.text===token:x.text.includes(token));
           assert.ok(l,'missing canvas label '+token+' at '+width+'x'+height+' '+mode+'/'+themeName);
-          const min=width===3840&&mode==='fullscreen'?(token==='B ='?20:/电容 C|电源 E/.test(token)?19:10):10;
+          const min=width===3840&&mode==='fullscreen'?(/B =|杆2 v₂|F安₂|F外|不同杆长/.test(token)?20:/电容 C|电源 E/.test(token)?19:10):10;
           assert.ok(l.fontPxCss>=min,'small label '+token+': '+l.fontPxCss+'px (expected '+min+')');
           assert.ok(l.xCss>=0&&l.xCss<=m.canvas.w&&l.yCss>=0&&l.yCss<=m.canvas.h,'clipped label '+token+': '+JSON.stringify(l));
         }
