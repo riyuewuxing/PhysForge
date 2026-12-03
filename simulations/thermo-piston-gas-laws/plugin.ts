@@ -116,7 +116,12 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
   },
   renderCanvas:(ctx,s,p,viewport,layers)=>{
     const m=createWorldMapper(viewport),projector=viewport.theme==='projector',ink=projector?'#334155':'#cbd5e1',accent=projector?'#075985':'#67e8f9';
-    const labels:CanvasLabel[]=[];
+    const labels:CanvasLabel[]=[],teachingLabels:CanvasLabel[]=[];
+    // CSS-pixel typography, independent from model coordinates and device DPR.
+    // Keep phase/axis headings readable without scaling tick labels equally.
+    const teachingPx=Math.min(34,Math.max(14,Math.round(viewport.height/55)));
+    const bodyPx=Math.min(23,Math.max(12,Math.round(viewport.height/85)));
+    const teachingFont='600 '+teachingPx+'px sans-serif',bodyFont=bodyPx+'px sans-serif';
     const line=(x1:number,y1:number,x2:number,y2:number,color:string,width=1.5)=>{
       const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     };
@@ -126,7 +131,14 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
     const draw=(items:readonly DiagramPrimitive[],prefix:string,color:string)=>{
       for(let i=0;i<items.length;i++){
         const v=items[i]!;
-        if(v.kind==='text'){const q=m.toScreen(v.x,v.y);labels.push({id:prefix+i,x:q.x,y:q.y,text:v.text,color:ink,font:'12px sans-serif'});}
+        if(v.kind==='text'){
+          const q=m.toScreen(v.x,v.y);
+          // Upper captions carry the process; axis units and stroke index
+          // are semantic labels, unlike intermediate scale numerals.
+          const isTeaching=v.y>=1 || v.text==='V / L' || v.text==='操作级次 k';
+          (isTeaching?teachingLabels:labels).push({id:prefix+i,x:q.x,y:q.y,text:v.text,
+            color:isTeaching?(projector?'#0f172a':'#e2e8f0'):ink,font:isTeaching?teachingFont:bodyFont});
+        }
         else if(v.kind==='line'){ctx.setLineDash(v.dashed?[3,4]:[]);line(v.x1,v.y1,v.x2,v.y2,v.dashed?(projector?'#cbd5e1':'#475569'):color);ctx.setLineDash([]);}
         else if(v.kind==='polyline'){ctx.setLineDash(v.dashed?[4,4]:[]);path(v.points,v.closed);ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.stroke();ctx.setLineDash([]);}
         else if(v.kind==='circle'){const q=m.toScreen(v.cx,v.cy);ctx.beginPath();ctx.arc(q.x,q.y,m.len(v.r),0,2*Math.PI);ctx.fillStyle=accent;ctx.fill();}
@@ -150,8 +162,8 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
     const control=thermoControl(p),q=m.toScreen(control.position.x,control.position.y);
     line(control.position.x,-1,control.position.x,1,projector?'#92400e':'#fbbf24',1.4);
     ctx.beginPath();ctx.arc(q.x,q.y,4,0,2*Math.PI);ctx.fillStyle=projector?'#92400e':'#fbbf24';ctx.fill();
-    const label=m.toScreen(control.position.x,-1.34);labels.push({id:'control',x:label.x,y:label.y,text:control.label,color:projector?'#92400e':'#fbbf24',font:'12px sans-serif'});
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    const label=m.toScreen(control.position.x,-1.34);labels.push({id:'control',x:label.x,y:label.y,text:control.label,color:projector?'#92400e':'#fbbf24',font:bodyFont});
+    resolveAndDrawLabels(ctx,[...teachingLabels,...labels],viewport.width,viewport.height);ctx.restore();
   },
   formatFormulas:(s,p)=>{
     const read='P='+ (s.pressurePa/1000).toFixed(3)+'\\,\\mathrm{kPa},\\quad V='+(s.volumeM3*1000).toFixed(3)+'\\,\\mathrm{L}';

@@ -17,6 +17,8 @@ on:
       - 'simulations/wave-2d-ripple-fdtd/**'
       - 'simulations/em-bounded-magnetic-field/**'
       - 'scripts/requalification-b1-callouts.mjs'
+      - 'simulations/thermo-piston-gas-laws/plugin.ts'
+      - 'scripts/requalification-f01-type.mjs'
       - '.github/workflows/v4-visual-requalification-t02.yml'
 permissions:
   contents: read
@@ -244,4 +246,50 @@ jobs:
           name: v4-B1-callout-evidence
           path: artifacts/requalification-b1-callouts/
           if-no-files-found: warn
+          retention-days: 14
+
+  f01-classroom-type:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - name: Install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - run: pnpm exec vitest run simulations/thermo-piston-gas-laws
+      - name: Verify classroom labels and record continuous cylinder motion
+        env:
+          F01_EXPECT_LARGER: '1'
+          F01_CAPTURE_MOTION: '1'
+          GITHUB_AGENT_REQUIRE_EXACT_F01_BUILD: '1'
+        run: node scripts/requalification-f01-type.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-F01-classroom-type-evidence
+          path: artifacts/requalification-f01-type/
+          if-no-files-found: error
           retention-days: 14
