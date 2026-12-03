@@ -76,6 +76,19 @@ export const B4_ATWOOD_APPARATUS = Object.freeze({
  */
 export function b4AtwoodCompactPresentationLayout(width: number, height: number) {
   if (!(width >= 680 && width <= 1040 && height >= 430 && height <= 660)) return null;
+  return b4AtwoodPresentationLayout(width, height, .76);
+}
+
+/** The narrow docked preset-story stage is smaller than the direct stage:
+ * the caption, formula and controls already have their own layout lanes.
+ * Give the apparatus a larger fraction of the remaining safe height without
+ * changing the real pulley/contact extrema or fixed-pixel label budgets. */
+export function b4AtwoodNarrowStoryLayout(width: number, height: number) {
+  if (!(width >= 660 && width <= 742 && height >= 330 && height <= 404)) return null;
+  return b4AtwoodPresentationLayout(width, height, .88);
+}
+
+function b4AtwoodPresentationLayout(width: number, height: number, apparatusFraction: number) {
   const safe = { left: 24, right: width - 24, top: 42, bottom: height - 24 };
   const text = b4AtwoodTypography(width, height);
   const apparatus = B4_ATWOOD_APPARATUS;
@@ -99,7 +112,7 @@ export function b4AtwoodCompactPresentationLayout(width: number, height: number)
       topPx: -18 - text.massHoverHeight / 2 - 3, bottomPx: 16
     }))
   ];
-  const ppm = .76 * (safe.bottom - safe.top) / (apparatus.maxY - apparatus.minY);
+  const ppm = apparatusFraction * (safe.bottom - safe.top) / (apparatus.maxY - apparatus.minY);
   const nominal = { width, height, dpr: 1, scale: 1, offsetX: 0, offsetY: 0 };
   const scale = ppm / createWorldMapper(nominal).ppm;
   return { scale, apparatus, labels, safe };

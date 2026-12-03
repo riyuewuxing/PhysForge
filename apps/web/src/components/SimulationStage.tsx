@@ -97,6 +97,7 @@ import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolbox
 import { fitPendulumPresentation } from '../stage/pendulumPresentation.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
+import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView, storyCameraDuration,
@@ -503,8 +504,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const v2 = latestRef.current.plugin as SimulationPluginV2<ParamRecord, unknown>;
     const cur = latestRef.current;
     const naturalCamera = resolveInitialCameraTransform(v2, cur.params, width, height);
-    const fit = cur.presentationMode && !showThreeRef.current && !requestedStoryDeckRef.current && cur.activeFrameId === 'ground' && cur.scrubTime === null
-      ? fitPresentationDiagram(v2.meta.id, cur.params, { ...viewportRef.current, width, height, ...naturalCamera }) : null;
+    const story = requestedStoryDeckRef.current;
+    const canFit = cur.presentationMode && !showThreeRef.current && cur.activeFrameId === 'ground' && cur.scrubTime === null;
+    const initialViewport = { ...viewportRef.current, width, height, ...naturalCamera };
+    const fit = !canFit ? null : !story ? fitPresentationDiagram(v2.meta.id, cur.params, initialViewport)
+      : v2.meta.id === 'builder-mechanics-lab' && cur.params.scenario === 'atwood-constrained'
+        ? fitB4AtwoodFallbackStoryCamera(v2.meta.id, cur.params, initialViewport, story, Boolean(
+          canvasRef.current?.closest('[data-testid="app-shell"]')?.querySelector('[data-testid="fullscreen-formula"][data-layout="docked"]')
+        )) : null;
     const initialCamera = fit ? { scale: fit.camera.scale, offsetX: fit.camera.offsetX, offsetY: fit.camera.offsetY } : naturalCamera;
     baseScaleRef.current = Math.max(1e-6, initialCamera.scale);
     userTransformedViewRef.current = false;
