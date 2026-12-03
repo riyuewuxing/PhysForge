@@ -1,0 +1,403 @@
+{
+  "harnessSource": "f81806bceca49b1b4e43c3ef19093a66d3bfbaf8",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "buildArtifact": 15722203505,
+  "buildArchiveSha256": "cab850cec10dab80786748522a22bf5bce3f5aaea54168934d183302754180ae",
+  "run": 47119412797,
+  "artifact": 15729415264,
+  "archiveSha256": "99625cd0a6d4eb41ef56232d96e4914b8f4287c6b08344609b69bc4b2f0ce7b0",
+  "reportSha256": "dcdf6f97f0dcc448e7386488988b853c93a95c53aba68833bcbfe70382681e7f",
+  "imageSize": [
+    1440,
+    900
+  ],
+  "photos": {
+    "slab-0-bench.png": "46948a5d8a91258450f4c4909aabc04023d9d38eefb7aabec3962049ac7902b0",
+    "slab-0-full.png": "639307141a045d4169ab127e378bb1bd65f7c78ef3aa901da54016f09f708622",
+    "slab-1-bench.png": "5420d80ae8d299228198c4e8d81218cb0c3d85ce65b2e5f1fd0d5434fbc08ec4",
+    "slab-2-bench.png": "24655a3b073907c8a2f57d190ae8b111047592fd13793de36d8f9a707966f465",
+    "slab-2-full.png": "7ebfac4f14cb61745e49b38e637fec389e5b5ea072c52f50d4caa0e96476d0f8",
+    "slab-3-bench.png": "716289b17479cf2982158a43df53a38b2141397d5533fcc66b296effaf280e92",
+    "slab-4-bench.png": "c88bc11e9ed006a2d1963038fe2c5ef9a42bc705f6c00176259e7db33253fa12",
+    "slab-5-bench.png": "014945b080f3b741f748f2306e140ffa6be262aa2461208f8c2bb930765a4097",
+    "slab-6-bench.png": "f7de48397335690d5f09381def8a6e801b3aac044e7912b96cb6489736318329",
+    "slab-6-full.png": "10d246f1298922f063960ffefea7e31c062ced786d562dcbca8e14511bbabd61"
+  },
+  "cases": {
+    "parallel-glass-slab": [
+      {
+        "deg": 50,
+        "n": 1.5,
+        "d": 1,
+        "s": {
+          "t": 0,
+          "mode": "parallel-slab",
+          "incidentAngleDeg": 50,
+          "refractedAngleDeg": 30.710220766102182,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0.38422998459504026,
+          "slabDirectTransmittance": 0.8909568988826045,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0
+        },
+        "paintedShift": 0.38422998459504015,
+        "strokes": [
+          {
+            "color": "#fcd58b",
+            "a": [
+              270.0969781162316,
+              166.11104954289843
+            ],
+            "b": [
+              465.7040816326531,
+              330.24489795918373
+            ]
+          },
+          {
+            "color": "#67e8f9",
+            "a": [
+              465.7040816326531,
+              330.24489795918373
+            ],
+            "b": [
+              560.5012896208609,
+              489.8367346938776
+            ]
+          },
+          {
+            "color": "#86efac",
+            "a": [
+              560.5012896208609,
+              489.8367346938776
+            ],
+            "b": [
+              780.559281076835,
+              674.4873141621986
+            ]
+          }
+        ]
+      },
+      {
+        "deg": 0,
+        "n": 1.5,
+        "d": 1,
+        "s": {
+          "t": 0,
+          "mode": "parallel-slab",
+          "incidentAngleDeg": 0,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "slabDirectTransmittance": 0.9216,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0
+        },
+        "paintedShift": 0,
+        "strokes": [
+          {
+            "color": "#fcd58b",
+            "a": [
+              465.7040816326531,
+              74.89795918367355
+            ],
+            "b": [
+              465.7040816326531,
+              330.24489795918373
+            ]
+          },
+          {
+            "color": "#67e8f9",
+            "a": [
+              465.7040816326531,
+              330.24489795918373
+            ],
+            "b": [
+              465.7040816326531,
+              489.8367346938776
+            ]
+          },
+          {
+            "color": "#86efac",
+            "a": [
+              465.7040816326531,
+              489.8367346938776
+            ],
+            "b": [
+              465.7040816326531,
+              777.1020408163265
+            ]
+          }
+        ]
+      },
+      {
+        "deg": 50,
+        "n": 1,
+        "d": 1,
+        "s": {
+          "t": 0,
+          "mode": "parallel-slab",
+          "incidentAngleDeg": 50,
+          "refractedAngleDeg": 50,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "slabDirectTransmittance": 1,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0
+        },
+        "paintedShift": 8.904499757607395e-17,
+        "strokes": [
+          {
+            "color": "#fcd58b",
+            "a": [
+              270.0969781162316,
+              166.11104954289843
+            ],
+            "b": [
+              465.7040816326531,
+              330.24489795918373
+            ]
+          },
+          {
+            "color": "#67e8f9",
+            "a": [
+              465.7040816326531,
+              330.24489795918373
+            ],
+            "b": [
+              655.898226409933,
+              489.8367346938776
+            ]
+          },
+          {
+            "color": "#86efac",
+            "a": [
+              655.898226409933,
+              489.8367346938776
+            ],
+            "b": [
+              875.9562178659072,
+              674.4873141621986
+            ]
+          }
+        ]
+      },
+      {
+        "deg": 50,
+        "n": 1.5,
+        "d": 0.5,
+        "s": {
+          "t": 0,
+          "mode": "parallel-slab",
+          "incidentAngleDeg": 50,
+          "refractedAngleDeg": 30.710220766102182,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0.19211499229752013,
+          "slabDirectTransmittance": 0.8909568988826045,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0
+        },
+        "paintedShift": 0.19211499229752013,
+        "strokes": [
+          {
+            "color": "#fcd58b",
+            "a": [
+              238.80118017489423,
+              181.01003244550046
+            ],
+            "b": [
+              456.6363636363636,
+              363.79545454545456
+            ]
+          },
+          {
+            "color": "#67e8f9",
+            "a": [
+              456.6363636363636,
+              363.79545454545456
+            ],
+            "b": [
+              509.4211726297975,
+              452.65909090909093
+            ]
+          },
+          {
+            "color": "#86efac",
+            "a": [
+              509.4211726297975,
+              452.65909090909093
+            ],
+            "b": [
+              754.4857540239506,
+              658.2926907715394
+            ]
+          }
+        ]
+      },
+      {
+        "deg": 50,
+        "n": 1.5,
+        "d": 1.8,
+        "s": {
+          "t": 0,
+          "mode": "parallel-slab",
+          "incidentAngleDeg": 50,
+          "refractedAngleDeg": 30.710220766102182,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0.6916139722710725,
+          "slabDirectTransmittance": 0.8909568988826045,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0
+        },
+        "paintedShift": 0.6916139722710726,
+        "strokes": [
+          {
+            "color": "#fcd58b",
+            "a": [
+              308.7500338192166,
+              147.70949872985994
+            ],
+            "b": [
+              476.9035087719298,
+              288.8070175438596
+            ]
+          },
+          {
+            "color": "#67e8f9",
+            "a": [
+              476.9035087719298,
+              288.8070175438596
+            ],
+            "b": [
+              623.5897148168409,
+              535.7543859649123
+            ]
+          },
+          {
+            "color": "#86efac",
+            "a": [
+              623.5897148168409,
+              535.7543859649123
+            ],
+            "b": [
+              812.7623741386433,
+              694.489094630662
+            ]
+          }
+        ]
+      },
+      {
+        "deg": 30,
+        "n": 1.55,
+        "d": 1,
+        "s": {
+          "t": 0,
+          "mode": "parallel-slab",
+          "incidentAngleDeg": 30,
+          "refractedAngleDeg": 18.819063368987937,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0.20485933194952238,
+          "slabDirectTransmittance": 0.9063702317605283,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0
+        },
+        "paintedShift": 0.20485933194952227,
+        "strokes": [
+          {
+            "color": "#fcd58b",
+            "a": [
+              338.030612244898,
+              109.10796220100218
+            ],
+            "b": [
+              465.7040816326531,
+              330.24489795918373
+            ]
+          },
+          {
+            "color": "#67e8f9",
+            "a": [
+              465.7040816326531,
+              330.24489795918373
+            ],
+            "b": [
+              520.0928340912408,
+              489.8367346938776
+            ]
+          },
+          {
+            "color": "#86efac",
+            "a": [
+              520.0928340912408,
+              489.8367346938776
+            ],
+            "b": [
+              663.7254871524651,
+              738.6157874218318
+            ]
+          }
+        ]
+      },
+      {
+        "deg": 68,
+        "n": 1.85,
+        "d": 1.4,
+        "s": {
+          "t": 0,
+          "mode": "parallel-slab",
+          "incidentAngleDeg": 68,
+          "refractedAngleDeg": 30.07812951179741,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0.9943122092692919,
+          "slabDirectTransmittance": 0.676759774362017,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0
+        },
+        "paintedShift": 0.994312209269292,
+        "strokes": [
+          {
+            "color": "#fcd58b",
+            "a": [
+              252.84104927661048,
+              219.52683590905866
+            ],
+            "b": [
+              471.72641509433964,
+              307.9622641509434
+            ]
+          },
+          {
+            "color": "#67e8f9",
+            "a": [
+              471.72641509433964,
+              307.9622641509434
+            ],
+            "b": [
+              591.3632380752658,
+              514.5283018867924
+            ]
+          },
+          {
+            "color": "#86efac",
+            "a": [
+              591.3632380752658,
+              514.5283018867924
+            ],
+            "b": [
+              837.6092746202112,
+              614.0181586589129
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Directed checks only, no actual projection or strict visual sign-off."
+  ]
+}
