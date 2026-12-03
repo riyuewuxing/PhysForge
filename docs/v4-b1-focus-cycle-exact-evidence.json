@@ -1,0 +1,98 @@
+{
+  "harnessSource": "cd298f096ffb50baa730f4714737e97606706a31",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "buildArtifact": 15722203505,
+  "buildArchiveSha256": "cab850cec10dab80786748522a22bf5bce3f5aaea54168934d183302754180ae",
+  "run": 47118757634,
+  "artifact": 15727695496,
+  "archiveSha256": "97152b5751076a54cd30e23e27f28ce143e6e0830c13bd8df2569b9bfcbc3d4f",
+  "reportSha256": "cfe8e5ccfdf70e587a102b1f34bcd481e022050186385e012115a13918b3eeff",
+  "browser": "158.0.8127.88",
+  "imageSize": [
+    1440,
+    900
+  ],
+  "photos": {
+    "circle-magnetic-focusing-initial.png": "4e6658639ef4e600d6e71197107a6b690cd475bb2573227c0bcd2de2a37e3016",
+    "circle-magnetic-focusing-1.png": "2e8e86e709eeffb0ddc83bdbfa1844cffcbdbdef09e0e703ffdea39a7d74ac0d",
+    "circle-magnetic-focusing-2.png": "07d3327501a990c69ec9d85a958a5a509e7238385a5753d14dec2ffc9a83d46a",
+    "circle-magnetic-focusing-3.png": "a01d82e8a4c2781f48fba3f7a509ec62edb486f1e48ce660f6612c9129900d39",
+    "circle-magnetic-focusing-4.png": "1dc46b9eb63dbca73a72beb0b3e2d052c10a00276f41e6fdc568475244fe84bc",
+    "circle-magnetic-focusing-5.png": "59135ee86e180dcbb7b4d2c0e13b74a243623e085bac44d3fa82f03150019eb7",
+    "circle-magnetic-focusing-orbit.png": "178c2b8d8de178976e03439a34c3591bf4510a4f17754c5d7701b2e1d5117051",
+    "circle-magnetic-focusing-flat.png": "38f806e616ac1d09faae1c36421497167e534ec4a92ae9569c6ea3cb2ab7ac97",
+    "crossed-eb-cycloid-initial.png": "4786ff772534cf79b0ac94ae24314d7ffdfc9e04fd5f16a15194788e5113df5e",
+    "crossed-eb-cycloid-1.png": "c015a75f19031aad87a3e88dc9c147fa7ff2aab53ca38d3ef8280f9343ecc9b7",
+    "crossed-eb-cycloid-2.png": "d9fb4765b8dafeb9f675fafcdd567f2c49db49fa66c51eeb80f805a3247ad1fe",
+    "crossed-eb-cycloid-3.png": "2cee622e62637cbe754b9694b5c6c4805426806693ab1c3d01715d380995be3f",
+    "crossed-eb-cycloid-4.png": "db10c261acc225643594e8ae080103ecbedc2af72da4a4032a58562a5b6e4067",
+    "crossed-eb-cycloid-5.png": "598d0f371f39549263fb392e81f4bc3ffaf07b59a4e687cd65af9ae6df6ae7f9",
+    "crossed-eb-cycloid-flat.png": "59d2ccacb96d136df8d4dfd6e2e4182752ae271f09b64445ba1322621f5ee4bc"
+  },
+  "cases": {
+    "circle-magnetic-focusing": {
+      "renderedSamples": 33,
+      "checkpointTimes": [
+        0.2625000000000003,
+        0.5791666666666658,
+        0.8291666666666649,
+        0.9666666666666645,
+        1.2291666666666636
+      ],
+      "eventBrackets": [
+        [
+          0.5124999999999994,
+          0.5550708071951542,
+          0.5624999999999992
+        ],
+        [
+          0.6624999999999989,
+          0.6842152378779667,
+          0.7124999999999987
+        ],
+        [
+          0.7624999999999985,
+          0.8053981633974483,
+          0.8124999999999983
+        ],
+        [
+          0.9166666666666646,
+          0.9265810889169299,
+          0.9666666666666645
+        ],
+        [
+          1.0499999999999976,
+          1.0557255195997424,
+          1.0999999999999974
+        ]
+      ]
+    },
+    "crossed-eb-cycloid": {
+      "renderedSamples": 84,
+      "checkpointTimes": [
+        0.44583333333333297,
+        1.6291666666666622,
+        3.0458333333333796,
+        3.329166666666727,
+        3.5791666666667394
+      ],
+      "eventBrackets": [
+        [
+          3.129166666666717,
+          3.141592653589793,
+          3.1791666666667195
+        ]
+      ]
+    }
+  },
+  "limits": [
+    "Two directed cases only. Working toolbench/viewport/hardware coverage beyond these frames not signed.",
+    "SwiftShader configured, not physical GPU."
+  ]
+}
