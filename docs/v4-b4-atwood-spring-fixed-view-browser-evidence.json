@@ -1,0 +1,625 @@
+{
+  "run": 47200938010,
+  "productBuildRun": 47197639439,
+  "source": "dfa8b25bd0836eec1c5c989e23af0223888e54a5",
+  "scope": "Only spring fixed envelope/actual full period and Atwood classroom labels/physical drag. 32 original PNGs plus 2 authentic browser videos with SHA, dimensions and product provenance verified.",
+  "closed": [
+    "Spring stage camera remained fixed for 83 actual paints over 1.4125 s; post and rail invariant, block moved ~364 px at compact without following camera.",
+    "Atwood reached exact terminal at 0.7026934101 s; two 4K full themes retain actual velocity/status 22/20, 18px mass idle and 19px hover in 29px card, trusted physical 2.0→2.5kg verification and model response 14N."
+  ],
+  "open": [
+    "Spring 4K velocity/status text still 13px, definitely a witness outside this camera repair; near compressed extrema stop spring from being zoomed arbitrarily per-frame.",
+    "Atwood compact starts with ~36% apparatus stage height and horizontal ratio ~12%, merits explicit judged framing; no overall acceptance threshold was waived.",
+    "Full B4 group/index, hardware and other themes interventions remain separate; no strict promotion."
+  ],
+  "actualIndependentRasterReview": "Reviewed comparable compact initial/motion frames and 4K projector originals for both. Spring subject visibly larger in long extension; no artifact replacement by proxies.",
+  "rows": [
+    {
+      "archive": "15771497389",
+      "zipSha256": "351159851c5e9cf9b3eacbea1278ad37212425c2600a4947515838caf7518787",
+      "reportSha256": "30b37de19f46c91c640da41083dc4343016bdcabd36e136a8ce3e77e3965b43a",
+      "product": {
+        "source": "bf26285de266ea15b8dc6168eaeb3a537ccc2713",
+        "run": "47197639439",
+        "indexSha256": "6e1d89dfa0baefb2e5e0eabd4850958d6b476d0e473d2e9676df7ac37ca727f6",
+        "distSha256": "560617acbadbececec3274380e2162317c53c6fd99289fe4fd0acfbeaafee407",
+        "entryGzipBytes": 333235
+      },
+      "preset": "atwood-udwadia-analytical",
+      "status": "CAPTURE_COMPLETE_WITH_OPEN_VISUAL_GAPS_NOT_STRICT",
+      "samples": 42,
+      "rowFields": [
+        "preset",
+        "scenario",
+        "stills",
+        "keyFrames",
+        "trace",
+        "scope",
+        "streamWarning",
+        "captureWallMsIncludingDrain",
+        "clip",
+        "interval",
+        "traceSummary",
+        "massHover4K",
+        "controls",
+        "status"
+      ],
+      "traceSummary": {
+        "renderedStates": 42,
+        "physicalStartS": 0,
+        "physicalEndS": 0.7026934100999008,
+        "maxPaintGapPhysicalS": 0.049999999999999996,
+        "runWallMsForSamples": 1250,
+        "continuityScope": "paint observations, not every physics tick and not measured fps"
+      },
+      "newProofs": {
+        "preset": "atwood-udwadia-analytical",
+        "scenario": "atwood-constrained",
+        "scope": "supplemental motion and capture only; not strict signoff",
+        "streamWarning": null,
+        "captureWallMsIncludingDrain": 1330.0999999999985,
+        "massHover4K": [
+          {
+            "theme": "chalkboard",
+            "x": 1491.06,
+            "y": 958.1213149149794,
+            "massLabel": "m₂=2.0kg",
+            "camera": {
+              "width": 2979,
+              "height": 1937,
+              "scale": 1.0798485630700396,
+              "offsetX": 8.949999999999957,
+              "offsetY": -116.22
+            },
+            "idleFont": 18,
+            "hoverFont": 19,
+            "cardHeight": 29
+          },
+          {
+            "theme": "projector",
+            "x": 1491.06,
+            "y": 958.1213149149794,
+            "massLabel": "m₂=2.0kg",
+            "camera": {
+              "width": 2979,
+              "height": 1937,
+              "scale": 1.0798485630700396,
+              "offsetX": 8.949999999999957,
+              "offsetY": -116.22
+            },
+            "idleFont": 18,
+            "hoverFont": 19,
+            "cardHeight": 29
+          }
+        ],
+        "status": "CAPTURE_COMPLETE_NOT_REVIEWED"
+      },
+      "controls": {
+        "scope": "one live handle, substituted formula, real single step and reset",
+        "oldMassKg": 2,
+        "newMassKg": 2.5,
+        "paintedTensionN": 14.000000000000002,
+        "actualDragCss": {
+          "x": 564.3599999999999,
+          "y": 226.6,
+          "dy": -36.54857142857144
+        },
+        "hover": {
+          "x": 564.3599999999999,
+          "y": 226.6,
+          "massLabel": "m₂=2.0kg",
+          "camera": {
+            "width": 1232,
+            "height": 672,
+            "scale": 0.8715986394557823,
+            "offsetX": -78.40000000000002,
+            "offsetY": -40.32
+          },
+          "idleFont": 11,
+          "hoverFont": 12,
+          "cardHeight": 22
+        },
+        "stepped": {
+          "t": 0.016666666666666666,
+          "scenario": "atwood-constrained",
+          "kineticEnergy": 0.008575,
+          "potentialEnergy": 44.581424999999996,
+          "totalMomentumX": 0,
+          "primaryX": -0.28,
+          "primaryVx": 0,
+          "primaryY": 0.10058333333333334,
+          "primaryVy": 0.07000000000000002,
+          "secondaryY": 0.09941666666666667,
+          "secondaryVy": -0.06999999999999999,
+          "constraintTensionN": 14.000000000000002,
+          "rapierActive": 0,
+          "atwoodAtLimit": 0,
+          "engineUnavailable": 0
+        },
+        "resetState": {
+          "t": 0,
+          "scenario": "atwood-constrained",
+          "kineticEnergy": 0,
+          "potentialEnergy": 44.59,
+          "totalMomentumX": 0,
+          "primaryX": -0.28,
+          "primaryVx": 0,
+          "primaryY": 0.1,
+          "primaryVy": 0,
+          "secondaryY": 0.1,
+          "secondaryVy": 0,
+          "constraintTensionN": 14.000000000000002,
+          "rapierActive": 0,
+          "atwoodAtLimit": 0,
+          "engineUnavailable": 0
+        }
+      },
+      "visualGaps": {
+        "visualHolds": [],
+        "sizeOverlapProxies": [
+          {
+            "file": "atwood-udwadia-analytical-initial-1280x720-studio-chalkboard.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.15140742116787978,
+                  0.4987134685638522
+                ]
+              }
+            ]
+          },
+          {
+            "file": "atwood-udwadia-analytical-paused-result-1280x720-fullscreen-chalkboard.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.12410412398146661,
+                  0.518338086404927
+                ]
+              }
+            ]
+          },
+          {
+            "file": "atwood-udwadia-analytical-representative-real-mass-drag-1280x720-studio-chalkboard.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.15140742116787978,
+                  0.4987134685638522
+                ]
+              }
+            ]
+          },
+          {
+            "file": "atwood-udwadia-analytical-live-initial.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.12410412398146661,
+                  0.35917525698287733
+                ]
+              }
+            ]
+          },
+          {
+            "file": "atwood-udwadia-analytical-live-mid-motion.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.12410412398146661,
+                  0.38818554465771893
+                ]
+              }
+            ]
+          },
+          {
+            "file": "atwood-udwadia-analytical-live-last-before-pulley.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.12410412398146661,
+                  0.515245586052559
+                ]
+              }
+            ]
+          },
+          {
+            "file": "atwood-udwadia-analytical-live-first-pulley-limit.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.12410412398146661,
+                  0.518338086404927
+                ]
+              }
+            ]
+          }
+        ],
+        "liveClipsMissing": [],
+        "manualReview": "NOT_RUN; exact clips and PNGs, all untested controls and hardware remain independent"
+      },
+      "png": {
+        "atwood-udwadia-analytical-initial-1280x720-studio-chalkboard.png": {
+          "sha256": "d59393f673f90f5a0958527ab3a68b3f813c30c0b2a2dfbfafb0491e29407a36",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        "atwood-udwadia-analytical-paused-result-1280x720-fullscreen-chalkboard.png": {
+          "sha256": "d188926263d1c733c0d8e8d377b5e4376d3ce16d5b39844c5450639db9a679e5",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        "atwood-udwadia-analytical-paused-result-1280x720-studio-chalkboard.png": {
+          "sha256": "3300a38594fa7f5ba3293dc316ff0e5e53d17c1918ea0842a6c551bd9c5f719a",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        "atwood-udwadia-analytical-terminal-layout-1920x1080-studio-chalkboard.png": {
+          "sha256": "73911b26a171acdaca0e1ea63580297c39df7017d61391cf6078c28a1f46a6c9",
+          "dimensions": [
+            1920,
+            1080
+          ]
+        },
+        "atwood-udwadia-analytical-terminal-layout-1920x1080-fullscreen-chalkboard.png": {
+          "sha256": "d6bbf8c3307352fa2cd17fde75f3396d6a49460e032214084abf105a6a51ef0f",
+          "dimensions": [
+            1920,
+            1080
+          ]
+        },
+        "atwood-udwadia-analytical-terminal-layout-2560x1440-studio-chalkboard.png": {
+          "sha256": "a76e54eea5cc00e7da1500faea7a0fe738ef5acb3238778ae2096d30e93658b5",
+          "dimensions": [
+            2560,
+            1440
+          ]
+        },
+        "atwood-udwadia-analytical-terminal-layout-2560x1440-fullscreen-chalkboard.png": {
+          "sha256": "7025f3b9fa5de52e68ab785420b1c4b111f93032186a0a22d47d1f4ebc4f5483",
+          "dimensions": [
+            2560,
+            1440
+          ]
+        },
+        "atwood-udwadia-analytical-terminal-layout-3840x2160-studio-chalkboard.png": {
+          "sha256": "8e81a6a1ff784570a4910a1adbde1e1d0fa15d73b0f680f80246ec0c73cbf466",
+          "dimensions": [
+            3840,
+            2160
+          ]
+        },
+        "atwood-udwadia-analytical-terminal-layout-3840x2160-fullscreen-chalkboard.png": {
+          "sha256": "674b66f416f1759c1d015624f5cc4d7816b17f75983156909397ad039ee5a61d",
+          "dimensions": [
+            3840,
+            2160
+          ]
+        },
+        "atwood-udwadia-analytical-real-mass-hover-3840x2160-fullscreen-chalkboard.png": {
+          "sha256": "7e8d2d86286300af28ffff21ed3fa3876aa02f1b3c5cd8298df92e043bb20772",
+          "dimensions": [
+            3840,
+            2160
+          ]
+        },
+        "atwood-udwadia-analytical-terminal-projection-3840x2160-fullscreen-projector.png": {
+          "sha256": "ed0748c92a5facc58b1b56f072b1ef93842c1c28ca793139efc5ac6f1b25f5b5",
+          "dimensions": [
+            3840,
+            2160
+          ]
+        },
+        "atwood-udwadia-analytical-real-mass-hover-3840x2160-fullscreen-projector.png": {
+          "sha256": "687fd8f327f3a25671e84b76d9645a652f9f0d31e26eb2f573e6ba0bcb0724f1",
+          "dimensions": [
+            3840,
+            2160
+          ]
+        },
+        "atwood-udwadia-analytical-representative-real-mass-drag-1280x720-studio-chalkboard.png": {
+          "sha256": "94b8a5c1dfdf99bd5a4e7b9c7ec0f7ffb455291daae635c195e90e7abf739743",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        "atwood-udwadia-analytical-live-initial.png": {
+          "sha256": "c94b0c6ed9aaa70a5de32f67bf20536c4c5933316719d41d30d7abe4ee50ecac",
+          "dimensions": [
+            944,
+            582
+          ]
+        },
+        "atwood-udwadia-analytical-live-mid-motion.png": {
+          "sha256": "b82cf090ea0f91164faf08c4cdd374a349964293ebb4dafea3ff120b7be230d6",
+          "dimensions": [
+            944,
+            582
+          ]
+        },
+        "atwood-udwadia-analytical-live-last-before-pulley.png": {
+          "sha256": "2d7a40ce0f118329c8f50031690f9577ce9a4d1a8146d24b3737de3612de690d",
+          "dimensions": [
+            944,
+            582
+          ]
+        },
+        "atwood-udwadia-analytical-live-first-pulley-limit.png": {
+          "sha256": "c6446611e83eac010e0a3d4a817c5e9169628e0ac084ba79df1f8f03c33aff57",
+          "dimensions": [
+            944,
+            582
+          ]
+        }
+      },
+      "clip": {
+        "file": "atwood-udwadia-analytical-live-canvas.webm",
+        "bytes": 10844,
+        "sha256": "fe5ea363eb33d04bae10d4104fa039f719b048c6cae205b9096239a36f32304f"
+      }
+    },
+    {
+      "archive": "15773775039",
+      "zipSha256": "74ce18764a3b93042a2092bccda1ef963a923246af5c28e59201a0da6c27ab85",
+      "reportSha256": "98d0db29b9b944c8a606dcb9040be0d98cb0f93d25496ec89b9ef87f18a14b6c",
+      "product": {
+        "source": "bf26285de266ea15b8dc6168eaeb3a537ccc2713",
+        "run": "47197639439",
+        "indexSha256": "6e1d89dfa0baefb2e5e0eabd4850958d6b476d0e473d2e9676df7ac37ca727f6",
+        "distSha256": "560617acbadbececec3274380e2162317c53c6fd99289fe4fd0acfbeaafee407",
+        "entryGzipBytes": 333235
+      },
+      "preset": "ideal-spring-oscillator",
+      "status": "CAPTURE_COMPLETE_WITH_OPEN_VISUAL_GAPS_NOT_STRICT",
+      "samples": 83,
+      "rowFields": [
+        "preset",
+        "scenario",
+        "stills",
+        "keyFrames",
+        "trace",
+        "scope",
+        "streamWarning",
+        "captureWallMsIncludingDrain",
+        "clip",
+        "springMotionProof",
+        "interval",
+        "traceSummary",
+        "status"
+      ],
+      "traceSummary": {
+        "renderedStates": 83,
+        "physicalStartS": 0,
+        "physicalEndS": 1.4124999999999963,
+        "maxPaintGapPhysicalS": 0.049999999999999996,
+        "runWallMsForSamples": 1720.7999999999956,
+        "continuityScope": "paint observations, not every physics tick and not measured fps"
+      },
+      "newProofs": {
+        "preset": "ideal-spring-oscillator",
+        "scenario": "spring-oscillator",
+        "scope": "supplemental motion and capture only; not strict signoff",
+        "streamWarning": null,
+        "captureWallMsIncludingDrain": 1833,
+        "springMotionProof": {
+          "camera": {
+            "width": 944,
+            "height": 582,
+            "scale": 1.0425635893975005,
+            "offsetX": 212.4846952595937,
+            "offsetY": -139.80027088036115
+          },
+          "observed": 83,
+          "travelPx": 363.9827575683594,
+          "minCoilCss": 155.8994998877173,
+          "maxCoilCss": 519.8822573363431,
+          "fixedRailTopCss": 325.9500614347092,
+          "anchorStable": true,
+          "durationPhysicalS": 1.4124999999999963,
+          "railOmittedFromSubject": true
+        },
+        "status": "CAPTURE_COMPLETE_NOT_REVIEWED"
+      },
+      "controls": null,
+      "visualGaps": {
+        "visualHolds": [],
+        "sizeOverlapProxies": [
+          {
+            "file": "ideal-spring-oscillator-spring-extended-layout-3840x2160-fullscreen-chalkboard.png",
+            "hints": [
+              {
+                "kind": "4k-small-label-review",
+                "text": "弹簧振子 vₓ=-0.19 m/s",
+                "fontPx": 13
+              },
+              {
+                "kind": "4k-small-label-review",
+                "text": "引擎状态：理想简谐运动解析流",
+                "fontPx": 13
+              }
+            ]
+          },
+          {
+            "file": "ideal-spring-oscillator-spring-extended-projector-3840x2160-fullscreen-projector.png",
+            "hints": [
+              {
+                "kind": "4k-small-label-review",
+                "text": "弹簧振子 vₓ=-0.19 m/s",
+                "fontPx": 13
+              },
+              {
+                "kind": "4k-small-label-review",
+                "text": "引擎状态：理想简谐运动解析流",
+                "fontPx": 13
+              }
+            ]
+          },
+          {
+            "file": "ideal-spring-oscillator-live-period-quarter-1.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.4808542825666962,
+                  0.3002583137464801
+                ]
+              }
+            ]
+          },
+          {
+            "file": "ideal-spring-oscillator-live-period-quarter-2.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.29792315841291245,
+                  0.3002583137464801
+                ]
+              }
+            ]
+          },
+          {
+            "file": "ideal-spring-oscillator-live-period-quarter-3.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.4981274257531038,
+                  0.3002583137464801
+                ]
+              }
+            ]
+          }
+        ],
+        "liveClipsMissing": [],
+        "manualReview": "NOT_RUN; exact clips and PNGs, all untested controls and hardware remain independent"
+      },
+      "png": {
+        "ideal-spring-oscillator-initial-1280x720-studio-chalkboard.png": {
+          "sha256": "4e7c37849b8e38b1030b53cf0a948e2f7c212a5629010cac7eeb900d3839b846",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        "ideal-spring-oscillator-paused-result-1280x720-fullscreen-chalkboard.png": {
+          "sha256": "1fb8ecece2d99a39bcb4354d993fd1aee250d5e9e0faecdb1856fed371a415d4",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        "ideal-spring-oscillator-paused-result-1280x720-studio-chalkboard.png": {
+          "sha256": "64f047b9c00b8584c78936232331d018c5f1d3f66ca04a59dfa24998b51edcf7",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        "ideal-spring-oscillator-spring-extended-layout-1920x1080-studio-chalkboard.png": {
+          "sha256": "60e078bf15e4a7053ee5860868589ff6acb6011d9d78bf47330f2d521d22e50e",
+          "dimensions": [
+            1920,
+            1080
+          ]
+        },
+        "ideal-spring-oscillator-spring-extended-layout-1920x1080-fullscreen-chalkboard.png": {
+          "sha256": "5b4cd2f92a6ca170e2abab6da74e95ab6e5709dabbce6d27d903ed2363514d7c",
+          "dimensions": [
+            1920,
+            1080
+          ]
+        },
+        "ideal-spring-oscillator-spring-extended-layout-2560x1440-studio-chalkboard.png": {
+          "sha256": "28b13c322dc05843a1bec01b483234fbcdeabb581853586720cec5538a429187",
+          "dimensions": [
+            2560,
+            1440
+          ]
+        },
+        "ideal-spring-oscillator-spring-extended-layout-2560x1440-fullscreen-chalkboard.png": {
+          "sha256": "2339043b6149e6f2a117b484f3c4c71d58a6f7e6f8bd00e650aead5061c87b9c",
+          "dimensions": [
+            2560,
+            1440
+          ]
+        },
+        "ideal-spring-oscillator-spring-extended-layout-3840x2160-studio-chalkboard.png": {
+          "sha256": "8dde758da13765e05305760fd906d149759ec47c371b24871613659c3bf29450",
+          "dimensions": [
+            3840,
+            2160
+          ]
+        },
+        "ideal-spring-oscillator-spring-extended-layout-3840x2160-fullscreen-chalkboard.png": {
+          "sha256": "789ee24b1bd55dcf69903baf34d6d90d69aee3370e96d70eff560b335ffd846f",
+          "dimensions": [
+            3840,
+            2160
+          ]
+        },
+        "ideal-spring-oscillator-spring-extended-projector-3840x2160-fullscreen-projector.png": {
+          "sha256": "65c3c0552ef4e8454b52a25e3aa4cd1405af83090c45e1f986e24f8552c32a49",
+          "dimensions": [
+            3840,
+            2160
+          ]
+        },
+        "ideal-spring-oscillator-live-initial.png": {
+          "sha256": "d84889a42df70f8c9a11650ef2c28bc9ef2bdfad32e1642660cd247b366c28b7",
+          "dimensions": [
+            944,
+            582
+          ]
+        },
+        "ideal-spring-oscillator-live-period-quarter-1.png": {
+          "sha256": "e8fb2ae3ffcfbbff59abc8dfe60048a7c05790809be269f0d63216f207360aa2",
+          "dimensions": [
+            944,
+            582
+          ]
+        },
+        "ideal-spring-oscillator-live-period-quarter-2.png": {
+          "sha256": "1a79babb114d12f1fc45e4cec6a2c77ea96b6ae1d125156f8d09eea5ab53448f",
+          "dimensions": [
+            944,
+            582
+          ]
+        },
+        "ideal-spring-oscillator-live-period-quarter-3.png": {
+          "sha256": "2c801c4feafb708fcfe9b7efb0ee660e4821a78419d01b2cb872949a57289422",
+          "dimensions": [
+            944,
+            582
+          ]
+        },
+        "ideal-spring-oscillator-live-period-quarter-4.png": {
+          "sha256": "3eb960e6f6983aec16a7502a8c631badb2f8b70a341b3ff49683860d27f80a7d",
+          "dimensions": [
+            944,
+            582
+          ]
+        }
+      },
+      "clip": {
+        "file": "ideal-spring-oscillator-live-canvas.webm",
+        "bytes": 218580,
+        "sha256": "c440c0376ad0b99e3ca63c3f78c216b2f15e67ac636b2d243165d5048626e351"
+      }
+    }
+  ]
+}
