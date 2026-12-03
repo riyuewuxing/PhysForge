@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "run": 47225552556,
+  "artifact": 15782633995,
+  "zipSha256": "ba5384dd01b7be234cb1085e50d026f4e5c5a41cf41e2f24ddcd19ed95b42cc3",
+  "sourceBuildArchive": 15784515740,
+  "sourceBuildArchiveSha256": "c29bfc4ecc3b9a44e68f56a09cddf08ad679def23a3fa07c0d7be46ebf60932e",
+  "scope": "B4 Atwood narrow studio 1024×576 DPR2 real paused steps, scope replay, COM HUD only",
+  "exact": {
+    "source": "294e1315ce04ea150a2156a7640f0931ca3eeb55",
+    "product": {
+      "source": "c031350ffbe67957265386a2b4aafe30667e57b3",
+      "run": "47224874252",
+      "indexSha256": "1cb02b2496a7bb952873108e461faf491d6fe23200bd613e21b5d384e8b92e4f",
+      "distSha256": "5f37d6e125e2927cd9c84003ca5ece3086cea4585a8a26ff528210a5871ea18e",
+      "entryGzipBytes": 337170,
+      "entry": "assets/index-DQwDsD39.js",
+      "stampSha256": "178209dffd03f5920d0175a21379bf5401b2bafbb9fda8d5696054adeebdf3f1"
+    },
+    "browser": "158.0.8127.88",
+    "reportSha": "f3b9dcc9a80b1f4fa8d7266f1e978d35663706e0e5c0779c0f477d10970481db",
+    "proof": [
+      {
+        "file": "02-narrow-scope-replay-no-occlusion.png",
+        "sha256": "05c287b09b481407b5548823c385c93b326931299b11f4a8860ca63df2f97ff3",
+        "pixels": [
+          2048,
+          1152
+        ],
+        "measured": {
+          "canvas": {
+            "engine": {
+              "text": "引擎状态：Udwadia-Kalaba 轻绳约束",
+              "color": "#166534",
+              "l": 67,
+              "r": 308.2525634765625,
+              "u": 63,
+              "b": 77
+            },
+            "replay": {
+              "text": "时间轴回放 t = 0.033 s",
+              "color": "#92400e",
+              "l": 67,
+              "r": 227.20184326171875,
+              "u": 88,
+              "b": 103
+            },
+            "scopeToInspectorCss": 12
+          },
+          "action": {
+            "ink": {
+              "l": 339,
+              "r": 464.859375,
+              "u": 436,
+              "b": 450
+            },
+            "rect": {
+              "l": 331,
+              "r": 472.859375,
+              "u": 431,
+              "b": 455
+            },
+            "text": "回放 0.03s · 回到最新",
+            "fits": true,
+            "pointerHits": true,
+            "color": "rgb(146, 64, 14)",
+            "overflow": "clip"
+          },
+          "plotBefore": {
+            "x": 385,
+            "y": 476,
+            "width": 276,
+            "height": 63
+          },
+          "plotAfter": {
+            "x": 385,
+            "y": 476,
+            "width": 276,
+            "height": 63
+          },
+          "history": {
+            "samples": 7,
+            "lastTime": 0.09999999999999999,
+            "channels": [
+              "primaryVy",
+              "constraintTensionN"
+            ],
+            "axisTimeType": "elapsed",
+            "plotHasCanvas": true
+          }
+        }
+      },
+      {
+        "file": "03-narrow-atwood-green-status-and-com-distinct.png",
+        "sha256": "6a0591a674d080983a045745f6ff25119506788fabe6b90f9db3cf1f49f64e95",
+        "pixels": [
+          2048,
+          1152
+        ],
+        "measured": {
+          "canvas": {
+            "engine": {
+              "text": "引擎状态：Udwadia-Kalaba 轻绳约束",
+              "color": "#166534",
+              "l": 67,
+              "r": 308.2525634765625,
+              "u": 63,
+              "b": 77
+            },
+            "com": {
+              "text": "随动参考系锁定: (0.09, 0.09) m",
+              "color": "rgba(56, 189, 248, 0.95)",
+              "l": 68,
+              "r": 267.3697814941406,
+              "u": 91,
+              "b": 104
+            },
+            "card": {
+              "l": 61,
+              "r": 274.5943908691406,
+              "u": 87,
+              "b": 109,
+              "fill": "rgba(11, 15, 23, 0.84)"
+            },
+            "scopeToInspectorCss": 12
+          },
+          "expectedComShiftCss": [
+            -9.280000000000001,
+            9.40152380952381
+          ]
+        }
+      }
+    ],
+    "combined": {
+      "engine": {
+        "text": "引擎状态：Udwadia-Kalaba 轻绳约束",
+        "color": "#166534",
+        "l": 67,
+        "r": 308.2525634765625,
+        "u": 63,
+        "b": 77
+      },
+      "replay": {
+        "text": "时间轴回放 t = 0.033 s",
+        "color": "#92400e",
+        "l": 67,
+        "r": 227.20184326171875,
+        "u": 152,
+        "b": 167
+      },
+      "com": {
+        "text": "随动参考系锁定: (0.09, 0.10) m",
+        "color": "rgba(56, 189, 248, 0.95)",
+        "l": 68,
+        "r": 267.3697814941406,
+        "u": 125,
+        "b": 138
+      },
+      "card": {
+        "l": 61,
+        "r": 274.5943908691406,
+        "u": 121,
+        "b": 143,
+        "fill": "rgba(11, 15, 23, 0.84)"
+      },
+      "scopeToInspectorCss": 12,
+      "force": {
+        "l": 61,
+        "r": 319.828125,
+        "u": 87,
+        "b": 113
+      }
+    },
+    "forceReferenceReplayKeepsHistory": {
+      "samples": 7,
+      "lastTime": 0.09999999999999999,
+      "channels": [
+        "primaryVy",
+        "constraintTensionN"
+      ],
+      "axisTimeType": "elapsed",
+      "plotHasCanvas": true
+    }
+  },
+  "manual": "Both 2048×1152 originals' hashes/dimensions checked. Manual crops show distinct green engine vs blue COM line, amber replay clearly before inspector, and full action 回到最新. Original scoped two holds from 47223000721 are closed. Combined COM/force/replay fixture keeps state. Story size still requires independent actual proof; no global strict change."
+}
