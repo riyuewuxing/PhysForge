@@ -1,4 +1,4 @@
-name: V4 E04 numeric force drag and hover
+name: V4 E04 numeric force and measured field separation
 on:
   push:
     branches: ['cloud/v4-visual-requalification-t02-dot']
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
-      PHYSFORGE_PRODUCT_SHA: 8048394782d7d4d2d924ae49f1aa91d95d7ea704
+      PHYSFORGE_PRODUCT_SHA: 0cab67c9400afdc1d2c0f23f37d51c8dbe519e1a
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,14 +32,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47189792560
+          run-id: 47193695494
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47189792560
+          run-id: 47193695494
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
@@ -56,7 +56,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-E04-numeric-force-real-browser-evidence
+          name: v4-E04-numeric-force-field-separation-evidence
           path: artifacts/requalification-e04-numeric-force/
           if-no-files-found: error
           retention-days: 14
