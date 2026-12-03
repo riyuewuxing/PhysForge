@@ -1,0 +1,198 @@
+{
+  "artifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/47038670243/artifacts/15686689116",
+  "archiveSHA256": "b4be135c78fcb60bdcd96e839215a9beea419eea94af090f1946cbbafed8af75",
+  "reportSHA256": "bcbb854e9e7b133e945199f6130031979e190d6fa45ebcb0b191499816e10fa7",
+  "report": {
+    "source": "32f9dddd122b8d1c668056867c22122735292daf",
+    "build": {
+      "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+      "run": "47031163874",
+      "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+      "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+      "entryGzipBytes": 332106
+    },
+    "browser": "158.0.8127.36",
+    "data": {
+      "prism": {
+        "prism": {
+          "t": 0,
+          "mode": "prism-dispersion",
+          "incidentAngleDeg": 45,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "prismDeviationDeg": 39.261709172623554,
+          "fringeSpacingMm": 0
+        },
+        "dispersed": [
+          {
+            "color": "#ef4444",
+            "lambda": 650,
+            "observed": 38.85186205625971,
+            "analytical": 38.85186205625972
+          },
+          {
+            "color": "#f97316",
+            "lambda": 610,
+            "observed": 39.1062370461565,
+            "analytical": 39.106237046156515
+          },
+          {
+            "color": "#eab308",
+            "lambda": 589,
+            "observed": 39.26170917262356,
+            "analytical": 39.26170917262356
+          },
+          {
+            "color": "#22c55e",
+            "lambda": 530,
+            "observed": 39.80598465226814,
+            "analytical": 39.80598465226811
+          },
+          {
+            "color": "#3b82f6",
+            "lambda": 470,
+            "observed": 40.594795747402586,
+            "analytical": 40.594795747402614
+          },
+          {
+            "color": "#a855f7",
+            "lambda": 420,
+            "observed": 41.54586081074301,
+            "analytical": 41.54586081074302
+          }
+        ],
+        "nonDirect": {
+          "t": 0,
+          "mode": "prism-dispersion",
+          "incidentAngleDeg": 5,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "fringeSpacingMm": 0
+        }
+      },
+      "fiber": {
+        "guided": {
+          "t": 0,
+          "mode": "optical-fiber",
+          "incidentAngleDeg": 22,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 61.04497562814014,
+          "lateralShift": 0,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0,
+          "fiberAcceptanceDeg": 50.76847951640779,
+          "fiberGuided": 1
+        },
+        "leak": {
+          "t": 0,
+          "mode": "optical-fiber",
+          "incidentAngleDeg": 60,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 61.04497562814014,
+          "lateralShift": 0,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0,
+          "fiberAcceptanceDeg": 50.76847951640779,
+          "fiberGuided": 0
+        },
+        "zero": {
+          "t": 0,
+          "mode": "optical-fiber",
+          "incidentAngleDeg": 0,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 61.04497562814014,
+          "lateralShift": 0,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0,
+          "fiberAcceptanceDeg": 50.76847951640779,
+          "fiberGuided": 1
+        }
+      },
+      "lens": {
+        "real": {
+          "t": 0,
+          "mode": "thin-lens-imaging",
+          "incidentAngleDeg": 35,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0,
+          "imageDistanceM": 1.147058823529412,
+          "magnification": -0.7647058823529412,
+          "imageAtInfinity": 0
+        },
+        "infinity": {
+          "t": 0,
+          "mode": "thin-lens-imaging",
+          "incidentAngleDeg": 35,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0,
+          "imageAtInfinity": 1
+        },
+        "virtual": {
+          "t": 0,
+          "mode": "thin-lens-imaging",
+          "incidentAngleDeg": 35,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0,
+          "imageDistanceM": -1.04,
+          "magnification": 2.6,
+          "imageAtInfinity": 0
+        }
+      },
+      "slits": {
+        "original": {
+          "t": 0,
+          "mode": "double-slit",
+          "incidentAngleDeg": 35,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 1.8000000000000003
+        },
+        "red": {
+          "t": 0,
+          "mode": "double-slit",
+          "incidentAngleDeg": 35,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 1.95
+        },
+        "closer": {
+          "t": 0,
+          "mode": "double-slit",
+          "incidentAngleDeg": 35,
+          "refractedAngleDeg": 0,
+          "criticalAngleDeg": 0,
+          "lateralShift": 0,
+          "prismDeviationDeg": 0,
+          "fringeSpacingMm": 0.975
+        }
+      }
+    },
+    "images": {
+      "prism-direct-spectrum.png": "17e7ff305cdf001319479cfb743cb5f2266df0b1498b78a45a747118aaded18c",
+      "prism-no-direct-yellow.png": "a9e03ac3d9cbde7c11d626fcbcf28e5399f3decaa736c9b9a9b4d7449f958308",
+      "fiber-beyond-acceptance.png": "e446d1c225ca3a3f031fde9566770b754a827a61878b2d1c8518de3f0d5617dc",
+      "fiber-axis.png": "1c690bf7ec28bc630d6588bb5478638fb9d314c7d9cb47a0cfb0cd2bc63a5a7c",
+      "lens-focus-parallel.png": "64fe9b09d06b6dc07611a4e4c28e40236c2f9b4b451b7e4085bddae055fe131a",
+      "lens-virtual-image.png": "45e885a0c53164490eba869447e29b2b4fe7454f1b55b3952e4b6e42d309041f",
+      "slits-longer-wavelength.png": "11d786fd81804c06e59db7fe355071312b1020d85fbdb6feb1dd789b7360efdf",
+      "slits-wider-separation.png": "fe976edd44135afe6208406dda26004ee8c1f1aea904cbb4b7c0e2b2d1166c2a"
+    },
+    "errors": [],
+    "external": []
+  }
+}
