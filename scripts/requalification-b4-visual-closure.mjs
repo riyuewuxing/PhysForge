@@ -39,7 +39,7 @@ function installPaintObserver() {
   const native=CanvasRenderingContext2D.prototype;
   const paints=new WeakMap();
   const painted=c=>{
-    if(!paints.has(c)) paints.set(c,{labels:[],bodies:[],constraints:[],line:[],arc:null});
+    if(!paints.has(c)) paints.set(c,{labels:[],bodies:[],constraints:[],readoutCards:[],line:[],arc:null});
     return paints.get(c);
   };
   const get=id=>document.querySelector('[data-testid="'+id+'"]');
@@ -49,13 +49,13 @@ function installPaintObserver() {
   const colors=new Map([
     ['#38bdf8','blue'],['#bae6fd','blue'],['#f472b6','pink'],['#fbcfe8','pink'],
     ['#fbbf24','amber'],['#fde68a','amber'],['#4ade80','green'],['#bbf7d0','green'],
-    ['#94a3b8','metal'],['#cbd5e1','metal'],['#475569','metal'],['#64748b','metal']
+    ['#94a3b8','metal'],['#cbd5e1','metal'],['#475569','metal'],['#64748b','metal'],['#9d174d','pink']
   ]);
   const velocity=/^(?:球[12]\b|滑块 [12]\b|m[₁₂]|弹簧振子).*?v[ₓᵧ]=(-?\d+(?:\.\d+)?)\s*m\/s/;
   const labelPattern=/^(?:引擎状态：|球[12]\b|滑块 [12]\b|m[₁₂]|弹簧振子)/;
   let hookError=null;
   // Observe only actual drawing calls, always forwarding unchanged args.
-  for(const method of ['beginPath','moveTo','lineTo','arc','fill','stroke','fillRect','fillText']) {
+  for(const method of ['beginPath','moveTo','lineTo','arc','fill','stroke','fillRect','roundRect','fillText']) {
     const real=native[method];
     native[method]=function (...args) {
       try {
@@ -82,11 +82,14 @@ function installPaintObserver() {
               p.bodies.push({kind:'rect',color,...shape([pt(x,y),pt(x+w,y),pt(x,y+h),pt(x+w,y+h)])});
             if(method==='stroke'&&p.line.length>=2&&[2.2,2.5].some(v=>Math.abs(v-this.lineWidth)<1e-7)&&
               ['#475569','#cbd5e1','#92400e','#fbbf24'].includes(this.strokeStyle))
-              p.constraints.push({color:this.strokeStyle,count:p.line.length,...shape(p.line)});
+              p.constraints.push({color:this.strokeStyle,count:p.line.length,...shape(p.line),
+                ends:[p.line[0],p.line.at(-1)]});
+            if(method==='roundRect'&&Number.isFinite(w)&&Number.isFinite(h))
+              p.readoutCards.push(shape([pt(x,y),pt(x+w,y),pt(x,y+h),pt(x+w,y+h)]));
             if(method==='fillText'&&labelPattern.test(String(x))) {
               // actualBoundingBox coordinates respect the painter's alignment and baseline.
               const t=String(x),q=this.measureText(t),raw=velocity.exec(t)?.[1];
-              p.labels.push({text:t,font:this.font,fontPx:Number(/\b([\d.]+)px\b/.exec(this.font)?.[1]||0)*Math.hypot(m.b,m.d),
+              p.labels.push({text:t,font:this.font,ink:typeof this.fillStyle==='string'?this.fillStyle:null,fontPx:Number(/\b([\d.]+)px\b/.exec(this.font)?.[1]||0)*Math.hypot(m.b,m.d),
                 ...(raw===undefined?{}:{velocity:Number(raw)}),
                 ...shape([pt(y-q.actualBoundingBoxLeft,w-q.actualBoundingBoxAscent),
                   pt(y+q.actualBoundingBoxRight,w+q.actualBoundingBoxDescent)])});
@@ -104,7 +107,8 @@ function installPaintObserver() {
     const r=c.getBoundingClientRect(),sx=r.width/c.width,sy=r.height/c.height;
     const scale=v=>({...v,l:v.l*sx,r:v.r*sx,u:v.u*sy,b:v.b*sy,
       ...(v.rx===undefined?{}:{cx:v.cx*sx,cy:v.cy*sy,rx:v.rx*sx,ry:v.ry*sy}),
-      ...(v.fontPx===undefined?{}:{fontPx:v.fontPx*sy})});
+      ...(v.fontPx===undefined?{}:{fontPx:v.fontPx*sy}),
+      ...(v.ends===undefined?{}:{ends:v.ends.map(([x,y])=>[x*sx,y*sy])})});
     const ids=['fullscreen-title','fullscreen-formula','fullscreen-controls','right-control-panel','floating-scope-dock','topbar'];
     const overlays=ids.map(id=>[id,get(id)]).filter(([,e])=>e?.getClientRects().length)
       .map(([id,e])=>({id,...rect(e.getBoundingClientRect())}));
@@ -120,7 +124,7 @@ function installPaintObserver() {
       formulaPresent:!!formula?.querySelector('.katex-html'),formulaLayout:formula?.dataset.layout??null,
       documentFits:document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1,
       clock:clock?Number(clock[1]):null,
-      labels:p.labels.map(scale),bodies:p.bodies.map(scale),constraints:p.constraints.map(scale)
+      labels:p.labels.map(scale),bodies:p.bodies.map(scale),constraints:p.constraints.map(scale),readoutCards:p.readoutCards.map(scale)
     };
   }
   let run=null;
@@ -154,7 +158,7 @@ function installPaintObserver() {
         if(prior?.state.t===s.t)return;
         const targetVx=spec.kind==='incline'?targetLabel(v):s.secondaryVx;
         run.rows.push({state:s,wallMs:performance.now()-run.started,view:v.view,targetVx,
-          bodies:v.bodies,labels:v.labels});
+          bodies:v.bodies,labels:v.labels,...(spec.kind==='spring'?{constraints:v.constraints,canvas:v.canvas}:{})});
         if(run.rows.length>650)throw Error('live capture exceeded bounded sample count');
         if(spec.mid!==undefined&&s.t>=spec.mid)snap('mid-motion',v,{firstRenderedAtOrAfterS:spec.mid});
         if(spec.kind==='atwood'){
@@ -254,6 +258,8 @@ function annotate(v,spec){
   if(spec.kind==='atwood')apparatus.push(...v.bodies.filter(b=>b.kind==='disc'&&b.color==='metal'&&b.rx>10));
   if(spec.kind==='incline')apparatus.push(...v.bodies.filter(b=>b.kind==='rect'&&b.color==='metal'&&
     b.r-b.l>b.b-b.u&&b.b-b.u>20&&b.r-b.l<4*(b.b-b.u)));
+  if(spec.kind==='spring')apparatus.push(...v.bodies.filter(b=>b.kind==='rect'&&b.color==='metal'&&
+    b.b-b.u>2*(b.r-b.l))); // The fixed post counts; decorative support rail does not.
   if(spec.kind==='spring'||spec.kind==='atwood')apparatus.push(...v.constraints);
   const count=semantic.filter(l=>Number.isFinite(l.velocity)).length;
   if(bodies.length!==expected||count!==expected||!status)
@@ -289,6 +295,138 @@ function annotate(v,spec){
   if(ratio&&Math.max(...ratio)<.60)hints.push({kind:'small-subject-review',apparatusRatio:ratio});
   return {blockers,hints,bounds,safeAreaProxy:[safeWidth,safeHeight],apparatusRatio:ratio};
 }
+// Read a same-paint camera projection, not a second simulation position. The
+// independent expected geometry below describes the actual classroom artifact.
+function springPaint(v) {
+  const {view,canvas,bodies,constraints,state}=v;
+  assert.ok(view&&canvas&&Number.isFinite(state.primaryX),'no bound same-frame spring scene');
+  const width=canvas.r-canvas.l,height=canvas.b-canvas.u;
+  assert.ok(width>0&&height>0&&view.width>0&&view.height>0&&view.scale>0);
+  const sx=width/view.width,sy=height/view.height;
+  const ppm=Math.min(view.width,view.height)*.24*view.scale;
+  const x=meters=>sx*(.45*view.width+view.offsetX+meters*ppm);
+  const y=meters=>sy*(.50*view.height+view.offsetY-meters*ppm);
+  const paintedMetal=bodies.filter(b=>b.kind==='rect'&&b.color==='metal');
+  const post=paintedMetal.find(b=>b.b-b.u>2*(b.r-b.l));
+  const rail=paintedMetal.find(b=>b.r-b.l>8*(b.b-b.u));
+  const mass=bodies.find(b=>b.kind==='rect'&&b.color==='green');
+  const coil=constraints.find(c=>c.count===13&&c.ends?.length===2);
+  assert.equal(paintedMetal.length,2,'fixed post and actual support rail must both paint');
+  assert.ok(post&&rail&&mass&&coil,'spring post, coil, mass, and supporting rail are required');
+  const check=(b,w,label)=>{
+    near(b.l,x(w[0]),.20,label+' left CSS');
+    near(b.r,x(w[1]),.20,label+' right CSS');
+    near(b.u,y(w[3]),.20,label+' top CSS');
+    near(b.b,y(w[2]),.20,label+' bottom CSS');
+  };
+  check(post,[-3.35,-3.05,-1.56,-.36],'fixed post');
+  check(rail,[-5,5,-1.50,-1.20],'support rail');
+  check(mass,[state.primaryX-.28,state.primaryX+.28,-1.20,-.72],'oscillator block');
+  near(mass.b,rail.u,.20,'block bottom touches visible rail top');
+  const [anchored,moving]=coil.ends;
+  near(anchored[0],post.r,.20,'fixed coil joins the post face');
+  near(moving[0],mass.l,.20,'moving coil joins the block face');
+  near(anchored[1],y(-.96),.20,'fixed spring centerline');
+  near(moving[1],anchored[1],.20,'horizontal spring attachment');
+  const physical={l:x(-3.35),r:x(1.08),u:y(-.36),b:y(-1.56)};
+  assert.ok(physical.l>=0&&physical.r<=width+.2&&physical.u>=0&&physical.b<=height+.2,
+    'full signed body travel (including its outline) must stay in the canvas');
+  return {physical,post,rail,mass,coilWidthCss:moving[0]-anchored[0],camera:view,width,height};
+}
+
+function springLayoutProof(v){
+  const g=springPaint(v);
+  // Presentation reserves the actual formula and controls outside the stage;
+  // Workbench obtains its left/top instrument margins from real DOM bounds.
+  const panel=v.overlays.find(b=>b.id==='right-control-panel');
+  const scope=v.overlays.find(b=>b.id==='floating-scope-dock');
+  const margin=24;
+  let right=g.width-margin,bottom=g.height-margin;
+  if(v.mode==='studio'&&panel)right=Math.min(right,panel.l-v.canvas.l-32);
+  if(v.mode==='studio'&&scope)bottom=Math.min(bottom,scope.u-v.canvas.u-24);
+  const safe={l:margin,r:right,u:margin,b:bottom};
+  for(const o of v.overlays){
+    if(!['fullscreen-title','fullscreen-formula','fullscreen-controls','right-control-panel','floating-scope-dock'].includes(o.id))continue;
+    const p=g.physical;
+    assert.ok(!overlap({l:p.l+v.canvas.l,r:p.r+v.canvas.l,u:p.u+v.canvas.u,b:p.b+v.canvas.u},o),
+      'spring travel envelope intersects '+o.id);
+  }
+  assert.ok(g.physical.l>=safe.l-.2&&g.physical.r<=safe.r+.2&&g.physical.u>=safe.u-.2&&g.physical.b<=safe.b+.2,
+    'fixed spring envelope leaves the measured classroom margins');
+  const ratio=(g.physical.r-g.physical.l)/(safe.r-safe.l);
+  assert.ok(ratio>=.66&&ratio<=.78,'spring true apparatus-span occupancy outside design band: '+ratio);
+  return {safe,ratio,physicalEnvelope:g.physical,blockWidthCss:g.mass.r-g.mass.l,
+    supportTopCss:g.rail.u,railOmittedFromFit:true};
+}
+function requireSpringMotion(row,frames){
+  const a=frames[0].view;
+  assert.ok(a,'missing first actual spring camera');
+  const shots=frames.map(f=>{
+    assert.deepEqual(f.view,a,'spring camera pumped within a live period');
+    const q=f.state.t*Math.sqrt(20);
+    near(f.state.primaryX,-.45+1.25*Math.cos(q),2e-8,'actual whole-period spring x');
+    near(f.state.primaryVx,-1.25*Math.sqrt(20)*Math.sin(q),2e-8,'actual whole-period spring vx');
+    return springPaint(f);
+  });
+  const floor=shots[0].rail;
+  assert.ok(shots.every(p=>Math.abs(p.rail.u-floor.u)<=.20),'a fixed rail moved while the mass oscillated');
+  const travelPx=Math.max(...shots.map(p=>p.mass.l))-Math.min(...shots.map(p=>p.mass.l));
+  near(travelPx,2.5*(shots[0].mass.r-shots[0].mass.l)/.56,1.5,'actual peak-to-peak oscillator move in CSS px');
+  const shortest=Math.min(...shots.map(p=>p.coilWidthCss)),longest=Math.max(...shots.map(p=>p.coilWidthCss));
+  const realPxPerM=(shots[0].mass.r-shots[0].mass.l)/.56;
+  near(shortest,1.07*realPxPerM,1.5,'compressed coil at fixed camera');
+  near(longest,3.57*realPxPerM,1.5,'extended coil at fixed camera');
+  row.springMotionProof={camera:a,observed:shots.length,travelPx,minCoilCss:shortest,maxCoilCss:longest,
+    fixedRailTopCss:floor.u,anchorStable:shots.every(p=>Math.abs(p.post.l-shots[0].post.l)<=.20),
+    durationPhysicalS:frames.at(-1).state.t,railOmittedFromSubject:true};
+  assert.equal(row.springMotionProof.anchorStable,true);
+}
+
+function atwoodMassVisual(v){
+  const handle=v.bodies.find(b=>b.kind==='disc'&&b.color==='pink'&&b.rx>=6&&b.rx<=10);
+  const mass=v.labels.find(l=>/^m₂=\d+\.\d+kg$/.test(l.text));
+  assert.ok(handle&&mass,'Atwood mass handle or its actual numeric label is missing');
+  assert.equal(v.state.scenario,'atwood-constrained');
+  const width=v.canvas.r-v.canvas.l,height=v.canvas.b-v.canvas.u, camera=v.view;
+  const ppm=Math.min(camera.width,camera.height)*.24*camera.scale;
+  near(handle.cx,width/camera.width*(.45*camera.width+camera.offsetX+.28*ppm),.20,'true right mass handle x');
+  near(handle.cy,height/camera.height*(.50*camera.height+camera.offsetY-(v.state.secondaryY+.24+.50)*ppm),.20,
+    'true right mass handle y');
+  return {handle,mass};
+}
+function requireAtwood4K(v,{hovered=false}={}){
+  assert.deepEqual(v.viewport,[3840,2160]);
+  const {handle,mass}=atwoodMassVisual(v);
+  const lbl1=v.labels.find(l=>l.text.startsWith('m₁ vᵧ='));
+  const lbl2=v.labels.find(l=>l.text.startsWith('m₂ vᵧ='));
+  const status=v.labels.find(l=>l.text.startsWith('引擎状态：'));
+  const bodies=v.bodies.filter(b=>b.kind==='rect'&&['blue','pink'].includes(b.color));
+  assert.ok(lbl1&&lbl2&&status&&bodies.length===2,'missing 4K Atwood primary semantic text or masses');
+  const [left,right]=bodies.slice().sort((a,b)=>a.l-b.l);
+  [lbl1,lbl2].forEach(l=>near(l.fontPx,22,.20,'actual 4K Atwood speed font'));
+  near(status.fontPx,20,.20,'actual 4K Atwood status font');
+  near(mass.fontPx,hovered?19:18,.20,'actual 4K Atwood mass font');
+  near(lbl1.velocity,v.state.primaryVy,.011,'Atwood visible signed left velocity');
+  near(lbl2.velocity,v.state.secondaryVy,.011,'Atwood visible signed right velocity');
+  assert.ok(lbl1.r<=left.l-9&&lbl2.l>=right.r+9,'scaled speed labels must extend outward from each mass');
+  let hoverBox=null;
+  if(hovered){
+    hoverBox=v.readoutCards.find(b=>b.l<=mass.l&&b.r>=mass.r&&b.u<=mass.u&&b.b>=mass.b);
+    assert.ok(hoverBox,'actual Atwood hover bubble contains the mass ink');
+    near(hoverBox.b-hoverBox.u,29,.20,'4K hover card made room for 19px text');
+  }
+  if(v.theme==='projector'&&!hovered)assert.equal(String(mass.ink).toLowerCase(),'#9d174d','painted projector mass ink');
+  for(const label of [lbl1,lbl2,status,mass]){
+    assert.ok(label.l>=0&&label.r<=v.canvas.r-v.canvas.l+.2&&label.u>=0&&label.b<=v.canvas.b-v.canvas.u+.2);
+    const page={l:label.l+v.canvas.l,r:label.r+v.canvas.l,u:label.u+v.canvas.u,b:label.b+v.canvas.u};
+    for(const panel of v.overlays)assert.ok(!overlap(page,panel),'Atwood 4K label overlaps '+panel.id);
+    for(const body of bodies)assert.ok(!overlap(label,body),'Atwood 4K label overlaps physical mass');
+  }
+  return {mode:v.mode,theme:v.theme,t:v.state.t,hovered,speedPx:[lbl1.fontPx,lbl2.fontPx],statusPx:status.fontPx,
+    massPx:mass.fontPx,massInk:mass.ink,handle:{x:handle.cx,y:handle.cy,radius:handle.rx},
+    minimumOutwardGapCss:Math.min(left.l-lbl1.r,lbl2.l-right.r),hoverBox};
+}
+
 function requireFrames(row,spec,trace,paused){
   const t=trace.rows;
   assert.equal(t[0]?.state.t,0,'first observed paint from t=0');
@@ -340,6 +478,7 @@ function requireFrames(row,spec,trace,paused){
       phases.push({q,target,actual:b.t});
     }
     assert.ok(paused.t>=PERIOD);
+    requireSpringMotion(row,t);
     row.interval={kind:'one-uninterrupted-period',periodS:PERIOD,phases,endS:paused.t};
   }else{
     phase('mid-motion');
@@ -449,31 +588,68 @@ try{
     assert.deepEqual(v.state,state,phase+' screenshot state changed');
     const file=spec.id+'-'+phase+'-'+viewport.join('x')+'-'+mode+'-'+theme+'.png';
     const original=writePng(await page.screenshot({type:'png'}),file,viewport);
-    row.stills.push({...original,phase,view:v,visual:annotate(v,spec)});
+    const evidence={...original,phase,view:v,visual:annotate(v,spec)};
+    row.stills.push(evidence);
+    if(spec.kind==='spring')evidence.springProjection=springLayoutProof(v);
+    if(spec.kind==='atwood'&&viewport[0]===3840)evidence.atwood4K=requireAtwood4K(v,{hovered:phase==='real-mass-hover'});
     assert.deepEqual((await peek()).state,state,phase+' screenshot advanced physics');
   };
+
+  async function hoverAtwoodMass(state) {
+    const canvas=page.getByTestId('simulation-canvas');
+    const initial=await peek();
+    // Start away from the actual handle, so entry has to traverse a live pointer hit.
+    await page.mouse.move(initial.canvas.l+12,initial.canvas.u+54);
+    await settle();
+    const idle=await peek(),plain=atwoodMassVisual(idle);
+    assert.deepEqual(idle.state,state,'physics advanced before hovering');
+    near(plain.handle.rx,7,.20,'idle B4 canvas handle radius');
+    const x=idle.canvas.l+plain.handle.cx,y=idle.canvas.u+plain.handle.cy;
+    assert.equal(await canvas.evaluate((c,p)=>document.elementFromPoint(p.x,p.y)===c,{x,y}),true,
+      'the measured B4 mass handle must be reachable');
+    await page.mouse.move(x,y);
+    await settle();
+    const hovered=await peek(),active=atwoodMassVisual(hovered);
+    near(active.handle.rx,9,.20,'a real pointer revealed the B4 hover handle');
+    near(active.handle.cx,plain.handle.cx,.20,'hover did not move the actual handle x');
+    near(active.handle.cy,plain.handle.cy,.20,'hover did not move the actual handle y');
+    near(active.mass.fontPx,plain.mass.fontPx+1,.20,'painted mass hover font increase');
+    assert.equal(active.mass.text,plain.mass.text,'hover preserves the numeric mass');
+    assert.deepEqual(hovered.state,state,'hover changed physics');
+    assert.deepEqual(hovered.view,idle.view,'hover shifted the Atwood camera');
+    const card=hovered.readoutCards.find(c=>c.l<=active.mass.l&&c.r>=active.mass.r&&c.u<=active.mass.u&&c.b>=active.mass.b);
+    assert.ok(card,'real hover bubble must contain the numeric mass');
+    near(card.b-card.u,active.mass.fontPx+10,.20,'actual hover bubble height');
+    return {x,y,massLabel:active.mass.text,camera:hovered.view,
+      idleFont:plain.mass.fontPx,hoverFont:active.mass.fontPx,cardHeight:card.b-card.u};
+  }
+
+  async function atwood4KHover(row,spec,theme,state){
+    const proof=await hoverAtwoodMass(state);
+    await still(row,spec,'real-mass-hover',[3840,2160],'fullscreen',theme,state);
+    (row.massHover4K??=[]).push({theme,...proof});
+  }
 
   async function representativeControls(row,spec){
     const reset=top.getByTestId('btn-reset'),step=top.getByTestId('btn-step');
     await reset.click();await page.waitForFunction(()=>window.__pfB4Closure.peek()?.state.t===0);await settle();
-    const v=await peek(),canvas=page.getByTestId('simulation-canvas');
+    const v=await peek();
     assert.equal(v.mode,'studio');assert.equal(v.state.atwoodAtLimit,0);
     near(v.state.constraintTensionN,4*9.8/3,2e-8,'initial Atwood tension before drag');
     const slider=page.getByTestId('param-slider-massRatio');
     assert.equal(Number(await slider.inputValue()),2);
-    const handle=v.bodies.find(b=>b.kind==='disc'&&b.color==='pink'&&b.rx>=6&&b.rx<=10);
     const pulley=v.bodies.find(b=>b.kind==='disc'&&b.color==='metal'&&b.rx>10);
-    assert.ok(handle&&pulley,'actual painted right mass handle and pulley');
-    const x=v.canvas.l+handle.cx,y=v.canvas.u+handle.cy,delta=.26*(pulley.r-pulley.l)/.56;
-    assert.equal(await canvas.evaluate((c,p)=>document.elementFromPoint(p.x,p.y)===c,{x,y}),true,
-      'live handle must be reachable on the workbench');
-    await page.mouse.move(x,y);await page.mouse.down();
+    assert.ok(pulley,'actual painted Atwood pulley');
+    const hover=await hoverAtwoodMass(v.state);
+    const {x,y}=hover,delta=.26*(pulley.r-pulley.l)/.56;
+    await page.mouse.down();
     try{await page.mouse.move(x,y-delta,{steps:6});}finally{await page.mouse.up();}
     await page.mouse.move(v.canvas.l+24,v.canvas.u+85);
     await page.waitForFunction(()=>Number(document.querySelector('[data-testid=param-slider-massRatio]')?.value)===2.5);
     await settle();
     const drag=await peek();
     assert.equal(drag.state.t,0,'paused drag advanced physics');
+    assert.deepEqual(drag.view,hover.camera,'dragged mass did not commandeer the Atwood camera');
     near(drag.state.constraintTensionN,14,2e-8,'painted tension with actual m2=2.5kg');
     assert.match(await page.getByTestId('param-value-massRatio').innerText(),/2\.5\s*kg/);
     assert.ok(drag.labels.some(s=>s.text==='m₂=2.5kg'),'native direct-handle label did not follow parameter');
@@ -493,7 +669,7 @@ try{
     assert.equal(resetState.atwoodAtLimit,0);assert.equal(resetState.primaryVy,0);
     row.controls={scope:'one live handle, substituted formula, real single step and reset',
       oldMassKg:2,newMassKg:2.5,paintedTensionN:drag.state.constraintTensionN,
-      actualDragCss:{x,y,dy:-delta},stepped,resetState};
+      actualDragCss:{x,y,dy:-delta},hover,stepped,resetState};
   }
   for(const spec of selected){
     const row={preset:spec.id,scenario:spec.scenario,stills:[],keyFrames:[],trace:[],
@@ -567,14 +743,31 @@ try{
           await still(row,spec,'terminal-layout',viewport,'studio','chalkboard',paused.state);
           await enter(paused.state);
           await still(row,spec,'terminal-layout',viewport,'fullscreen','chalkboard',paused.state);
+          if(viewport[0]===3840)await atwood4KHover(row,spec,'chalkboard',paused.state);
           await exit(paused.state);
         }
         await changeTheme('projector');
         const large=[3840,2160];
         await enter(paused.state);
         await still(row,spec,'terminal-projection',large,'fullscreen','projector',paused.state);
+        await atwood4KHover(row,spec,'projector',paused.state);
         await exit(paused.state);
         await resize(COMPACT);await changeTheme('chalkboard');await representativeControls(row,spec);
+      }
+      if(spec.kind==='spring'){
+        // The uninterrupted compact period above is enough; add only the
+        // larger-layout endpoints, not another run of the same physics.
+        for(const viewport of [[1920,1080],[2560,1440],[3840,2160]]){
+          await resize(viewport);
+          await still(row,spec,'spring-extended-layout',viewport,'studio','chalkboard',paused.state);
+          await enter(paused.state);
+          await still(row,spec,'spring-extended-layout',viewport,'fullscreen','chalkboard',paused.state);
+          await exit(paused.state);
+        }
+        await changeTheme('projector');
+        await enter(paused.state);
+        await still(row,spec,'spring-extended-projector',[3840,2160],'fullscreen','projector',paused.state);
+        await exit(paused.state);
       }
       if(spec.kind==='incline'){
         const projector=[1920,1080];
