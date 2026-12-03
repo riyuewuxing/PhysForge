@@ -1,0 +1,412 @@
+{
+  "candidate": "8048394782d7d4d2d924ae49f1aa91d95d7ea704",
+  "harnessSource": "df1357cd1a9a99ff13cc86b86231a1d3e2af4524",
+  "browserRun": 47191515390,
+  "archiveId": 15767333429,
+  "archiveSha256": "73b12226f7da1e40789b1982f7e59e8e6b56a1680f511c00cebb5257d146d3e9",
+  "distArchiveId": 15767052154,
+  "effect": "PASS_TARGETED_NUMERIC_LABEL_AND_DRAG_SCOPE_NOT_STRICT",
+  "checks": "24 actual browser idle/hover matrix rows; both 1080p real trusted drags with captured pointer; actual subsequent 1/60 s step matches analytic v/I; 18 originals ZIP/PNG hashes and dimensions read back.",
+  "visualHold": "Original fullscreen 4K single-rod-ideal-cap-constant-force idle in both themes: a separate small muted × crosses the final green N. Font and bounds pass does not close this occlusion; producer not yet established. Double-rod crop does not show the same collision. No E04 strict promotion.",
+  "reportSha256": "3657bff2ab5606208f7b2ea57b0fe388010c866bd82257523b67e963a3224d07",
+  "scriptSha256": "8ee2dc21227e837b43b93d00b208946c2e05a369629a682dddefdffa062f0f7f",
+  "build": {
+    "source": "8048394782d7d4d2d924ae49f1aa91d95d7ea704",
+    "run": "47189792560",
+    "indexSha256": "df1a8cfdad115a945f818356b160e7c3d55defa966b6482a38b5d7f90e4d29b0",
+    "distSha256": "4ef62350823c340cf69ebc81329a65a2e870cc36c37ee6c7e25ad6732976c214",
+    "entryGzipBytes": 332354
+  },
+  "images": {
+    "double-rod-constant-force-3840x2160-chalkboard-studio-idle.png": {
+      "sha256": "709d51553ad3eec383cd54a93c66a4e09204f3906693a23947eedd26fd51bd40",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-chalkboard-studio-hover.png": {
+      "sha256": "f1155cb64491fefae215ce8f5392446756194a9f491c491573fe9f0ee318309f",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-chalkboard-fullscreen-idle.png": {
+      "sha256": "d4666a979a832bf93ea7d119c9c7541ea7d244d388f1be2709a5a7ce69216900",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-chalkboard-fullscreen-hover.png": {
+      "sha256": "643d2cbca21d32533717775383d825d4a3b597c411675d909b8c782efe0a425a",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-projector-studio-idle.png": {
+      "sha256": "e0db5b6f1bfdfe1053a3996f79dd66a0555f19a2f81fe80070a9c2a79e952175",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-projector-studio-hover.png": {
+      "sha256": "cba96d0dc4d44e6bc6697ad1072efcf74a08dc1dc6932dadc65f8916f93227aa",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-projector-fullscreen-idle.png": {
+      "sha256": "ab8eb30b7f25a801382ddfc969a74b2deb74200bbc0879992df0e92a7a5944f6",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-projector-fullscreen-hover.png": {
+      "sha256": "dc98163f1a5fa25aa8057e53e9125ed8bc5d4afd6dd99f291f6b36a7c8de1977",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-1080p-after-real-drag.png": {
+      "sha256": "2139fca561d0c4c34f903f5ee6a11491492f0618621e48f2d4c3fbbcd1e24df6",
+      "sizePx": [
+        1920,
+        1080
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-chalkboard-studio-idle.png": {
+      "sha256": "8c6ff9ad55724f902e219ef1195f2e964cef4a7f0e863d8948c500c5e80f6dc3",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-chalkboard-studio-hover.png": {
+      "sha256": "ebe921d2eb9cc5efcf1851131d00c6e9cd6efd921b5d35cfc459224547fa222b",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-chalkboard-fullscreen-idle.png": {
+      "sha256": "d12593f9d385b7eb3da076e52984c5664b07aebbeb4ff17443f405130a2d99e7",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-chalkboard-fullscreen-hover.png": {
+      "sha256": "3a624c175e9717f443f8ad7eb1decebb3325b12743fe87ecbd9870d59865c824",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-projector-studio-idle.png": {
+      "sha256": "35fcd40574cd3239f57529a52a30a17575495a0782be00ecadc63d299ca065f9",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-projector-studio-hover.png": {
+      "sha256": "3ae57648c9e31e0892e4a05063600d4f55cfb21e8ff975d5271a43370721619f",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-projector-fullscreen-idle.png": {
+      "sha256": "5d2a5dd49c82792a2d588ae46504ef6dd5c78bb47e265b89eb0ce7e82d853a47",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-projector-fullscreen-hover.png": {
+      "sha256": "647cf197bda21126494aa1844ae5a1905e89be1e969f4aa198453c1239ca0ad5",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-1080p-after-real-drag.png": {
+      "sha256": "5c476b9704d15c3869ffee89106777f65cdf9240044d6ce89e0b7af9e8033def",
+      "sizePx": [
+        1920,
+        1080
+      ]
+    }
+  },
+  "rows": [
+    {
+      "preset": "double-rod-constant-force",
+      "width": 1280,
+      "height": 720,
+      "theme": "chalkboard",
+      "mode": "studio",
+      "fontPx": 14
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 1280,
+      "height": 720,
+      "theme": "chalkboard",
+      "mode": "fullscreen",
+      "fontPx": 14
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 1280,
+      "height": 720,
+      "theme": "projector",
+      "mode": "studio",
+      "fontPx": 14
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 1280,
+      "height": 720,
+      "theme": "projector",
+      "mode": "fullscreen",
+      "fontPx": 14
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 1920,
+      "height": 1080,
+      "theme": "chalkboard",
+      "mode": "studio",
+      "fontPx": 15
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 1920,
+      "height": 1080,
+      "theme": "chalkboard",
+      "mode": "fullscreen",
+      "fontPx": 15
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 1920,
+      "height": 1080,
+      "theme": "projector",
+      "mode": "studio",
+      "fontPx": 15
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 1920,
+      "height": 1080,
+      "theme": "projector",
+      "mode": "fullscreen",
+      "fontPx": 15
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 3840,
+      "height": 2160,
+      "theme": "chalkboard",
+      "mode": "studio",
+      "fontPx": 22
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 3840,
+      "height": 2160,
+      "theme": "chalkboard",
+      "mode": "fullscreen",
+      "fontPx": 22
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 3840,
+      "height": 2160,
+      "theme": "projector",
+      "mode": "studio",
+      "fontPx": 22
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "width": 3840,
+      "height": 2160,
+      "theme": "projector",
+      "mode": "fullscreen",
+      "fontPx": 22
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 1280,
+      "height": 720,
+      "theme": "chalkboard",
+      "mode": "studio",
+      "fontPx": 14
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 1280,
+      "height": 720,
+      "theme": "chalkboard",
+      "mode": "fullscreen",
+      "fontPx": 14
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 1280,
+      "height": 720,
+      "theme": "projector",
+      "mode": "studio",
+      "fontPx": 14
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 1280,
+      "height": 720,
+      "theme": "projector",
+      "mode": "fullscreen",
+      "fontPx": 14
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 1920,
+      "height": 1080,
+      "theme": "chalkboard",
+      "mode": "studio",
+      "fontPx": 15
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 1920,
+      "height": 1080,
+      "theme": "chalkboard",
+      "mode": "fullscreen",
+      "fontPx": 15
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 1920,
+      "height": 1080,
+      "theme": "projector",
+      "mode": "studio",
+      "fontPx": 15
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 1920,
+      "height": 1080,
+      "theme": "projector",
+      "mode": "fullscreen",
+      "fontPx": 15
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 3840,
+      "height": 2160,
+      "theme": "chalkboard",
+      "mode": "studio",
+      "fontPx": 22
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 3840,
+      "height": 2160,
+      "theme": "chalkboard",
+      "mode": "fullscreen",
+      "fontPx": 22
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 3840,
+      "height": 2160,
+      "theme": "projector",
+      "mode": "studio",
+      "fontPx": 22
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "width": 3840,
+      "height": 2160,
+      "theme": "projector",
+      "mode": "fullscreen",
+      "fontPx": 22
+    }
+  ],
+  "drags": [
+    {
+      "preset": "double-rod-constant-force",
+      "from": {
+        "x": 1138.71875,
+        "y": 464.5475
+      },
+      "to": {
+        "x": 1202.96875,
+        "y": 464.5475
+      },
+      "step": {
+        "measured": {
+          "t": 0.016666666666666666,
+          "rodMode": "double",
+          "x1": 1.500554174444277,
+          "x2": 0.3000027622225576,
+          "v1": 0.06641853116689307,
+          "v2": 0.0004962709995471836,
+          "current": 0.039553356100407534,
+          "railWidth": 1,
+          "railWidth2": 0,
+          "magneticB": 1.5
+        },
+        "expected": {
+          "v1": 0.06641853116707519,
+          "v2": 0.0004962709991829425,
+          "current": 0.03955335610073535,
+          "totalMomentum": 0.13333333333333333
+        }
+      },
+      "forceBefore": "6.0 N",
+      "forceAfter": "8.0 N",
+      "captureMoves": 4
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "from": {
+        "x": 913.84375,
+        "y": 464.5475
+      },
+      "to": {
+        "x": 978.09375,
+        "y": 464.5475
+      },
+      "step": {
+        "measured": {
+          "t": 0.016666666666666666,
+          "rodMode": "single",
+          "x1": 1.0004166666666667,
+          "x2": 0.3,
+          "v1": 0.05,
+          "v2": 0,
+          "current": 1.5,
+          "railWidth": 1,
+          "railWidth2": 0,
+          "magneticB": 2
+        },
+        "expected": {
+          "v1": 0.05,
+          "v2": 0,
+          "current": 1.5,
+          "acceleration": 3
+        }
+      },
+      "forceBefore": "4.0 N",
+      "forceAfter": "6.0 N",
+      "captureMoves": 4
+    }
+  ]
+}
