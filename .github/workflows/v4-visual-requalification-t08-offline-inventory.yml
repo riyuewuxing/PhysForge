@@ -16,7 +16,7 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5]
     env:
-      PHYSFORGE_PRODUCT_SHA: dcd04be82a2567d53cbf9dc66efe8fd833021b2f
+      PHYSFORGE_PRODUCT_SHA: 195e1643eb53a48fa62837211d8f29fe08cfc8c1
       PF_OFFLINE_SHARD: ${{ matrix.shard }}
       PF_OFFLINE_PARTS: '6'
     steps:

@@ -13,6 +13,7 @@ on:
       - 'simulations/circuit-dc-capacitor-mna/dividerView.ts'
       - 'simulations/optics-ray-studio/plugin.ts'
       - 'simulations/stse-gravity-assist-rendezvous/**'
+      - 'simulations/mech-vertical-circular/**'
       - '.github/workflows/v4-visual-requalification-t02.yml'
 permissions:
   contents: read
