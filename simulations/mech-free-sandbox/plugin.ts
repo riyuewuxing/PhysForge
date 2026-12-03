@@ -484,8 +484,13 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
       // mass caption and hover bubble without hiding/moving the actual control.
       const target=state.bodies.find(b=>b.id===(params.scenario==='elastic-collision'?'b2':'target'));
       ctx.save();
-      let avoid:ReturnType<typeof b4MassCaptionBounds>=[];
-      if(target){
+      const inboard=params.scenario==='elastic-collision'&&viewport.hostLabelObstacles?.length===3
+        ?viewport.presentationReadoutArea:undefined;
+      const hostInk=inboard?viewport.hostLabelObstacles:undefined;
+      let avoid:ReturnType<typeof b4MassCaptionBounds>=hostInk?.map(b=>({
+        left:b.x,right:b.x+b.width,top:b.y,bottom:b.y+b.height
+      }))??[];
+      if(target&&!hostInk){
         const anchor=toScreen(target.x,target.y+target.halfH+.5);
         const massText='m₂='+params.massRatio.toFixed(1)+'kg';
         ctx.font='bold 11px sans-serif';
@@ -494,7 +499,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
         avoid=b4MassCaptionBounds(anchor.sx,anchor.sy,viewport.width,viewport.height,idle,ctx.measureText(massText).width);
       }
       ctx.font='bold 13px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-      for(const label of layoutB4ClassroomSpeeds(speedLabels,viewport.width,viewport.height,avoid)){
+      for(const label of layoutB4ClassroomSpeeds(speedLabels,viewport.width,viewport.height,avoid,inboard)){
         ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);
       }
       ctx.restore();

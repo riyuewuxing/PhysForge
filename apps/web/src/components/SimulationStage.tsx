@@ -16,6 +16,7 @@ import type { SandboxState } from '../../../../simulations/mech-free-sandbox/eng
 import { B4_ATWOOD_MASS_PAPER_INK, b4AtwoodTypography } from '../../../../simulations/mech-free-sandbox/classroomView.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
 import { b4CollisionMassesFit,fitB4CollisionCompactCamera } from '../stage/b4CollisionCamera.js';
+import { b4CollisionInboardLane,b4PaintedBlockBox,layoutB4CollisionMassCaption } from '../../../../simulations/mech-free-sandbox/cradleLabelLayout.js';
 import type { KinematicsChaseParams,KinematicsChaseState } from '../../../../simulations/mech-kinematics-chase/engine.js';
 import type { ChaseSafeRect } from '../../../../simulations/mech-kinematics-chase/plugin.js';
 type ChaseStagePlugin=typeof import('../../../../simulations/mech-kinematics-chase/plugin.js').mechKinematicsChasePlugin;
@@ -1638,18 +1639,47 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
         ctx.restore();
       }
+      // Only the default compact, docked collision view reserves the real
+      // space between the two painted plates. Keep the handle point on m₂.
+      const collisionReadoutLane=(()=>{
+        if(p.meta.id!=='builder-mechanics-lab'||pm.scenario!=='elastic-collision'||!cradleAutomatic||
+          !cradleSafeRef.current?.collisionFixed||!latestRef.current.presentationMode)return undefined;
+        const bodies=(drawState as SandboxState).bodies;
+        const left=bodies.find(b=>b.id==='left-wall'&&!b.dynamic&&b.shape==='box');
+        const right=bodies.find(b=>b.id==='right-wall'&&!b.dynamic&&b.shape==='box');
+        if(!left||!right)return undefined;
+        return b4CollisionInboardLane(vp.width,worldToScreen(left.x+left.halfW,left.y,vp).x,
+          worldToScreen(right.x-right.halfW,right.y,vp).x);
+      })();
+      const collisionMassCaption=(()=>{
+        if(!collisionReadoutLane||masked)return null;
+        const mass=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)?.find(h=>h.id==='mass-ratio');
+        if(!mass)return null;
+        const anchor=worldToScreen(mass.position.x,mass.position.y,vp),ppm=getPixelsPerMeter(vp);
+        const balls=(drawState as SandboxState).bodies.filter(b=>b.dynamic&&b.shape==='ball').map(ball=>{
+          const center=worldToScreen(ball.x,ball.y,vp);
+          return b4PaintedBlockBox(center.x,center.y,ball.halfW*ppm,ball.halfH*ppm,0);
+        });
+        ctx.save();ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='bold 11px sans-serif';
+        const idle=ctx.measureText(mass.label);
+        ctx.textBaseline='middle';ctx.font='bold 12px sans-serif';
+        const hover=ctx.measureText(mass.label);
+        ctx.restore();
+        return layoutB4CollisionMassCaption(collisionReadoutLane,anchor.x,anchor.y,vp.height,idle,hover,balls);
+      })();
+      const collisionHostObstacles=collisionMassCaption?.obstacles.map(b=>({x:b.left,y:b.top,width:b.right-b.left,height:b.bottom-b.top}));
       // The S02 readout is screen-space, not world-space. Keep it below the
       // fullscreen title and left of the formula card using the shell's layout
       // (left 68px, top 24px, formula width min(320px,38vw), right 24px).
       const presentationReadoutArea = p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
-        : p.meta.id === 'stse-gravity-assist-rendezvous' ? orbitReadoutLaneRef.current : undefined;
+        : p.meta.id === 'stse-gravity-assist-rendezvous' ? orbitReadoutLaneRef.current : collisionReadoutLane;
       if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
         (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels);
       } else {
-        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea, ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...(p.meta.id==='mech-dynamic-equilibrium'?{hostLabelObstacles}:{}) }, layerSet);
+        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea, ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...(p.meta.id==='mech-dynamic-equilibrium'?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
       // An acknowledgement is produced only after the real selector drawing call.
@@ -1716,6 +1746,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const sPos = worldToScreen(h.position.x, h.position.y, vp);
           const hovered = h.id === hoveredHandleIdRef.current;
           const showHandle = h.showWhenIdle !== false || hovered;
+          const inboardCaption=h.id==='mass-ratio'?collisionMassCaption:null;
           // E04's shell handle shows the force magnitude, not the in-scene
           // arrow label. Match the scene typography and preserve its paper color.
           const inductionForceHandle = p.meta.id === 'em-induction-double-rod' && h.id === 'external-force-rod1';
@@ -1784,6 +1815,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ctx.textBaseline = 'alphabetic';
             } else {
               ctx.font = hovered ? 'bold 12px sans-serif' : 'bold 11px sans-serif';
+              if(inboardCaption){ctx.textAlign='left';ctx.textBaseline='alphabetic';}
             }
           }
           // S02's electric handle lies to the left of the chamber. Put its
@@ -1806,11 +1838,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (p.meta.id === 'optics-wave-interference' && h.id === 'wavelength-tune')
           );
           if (showHandle && hovered) {
-            const labelWidth = ctx.measureText(h.label).width + 14;
+            const labelWidth = inboardCaption?.hover.width ?? (ctx.measureText(h.label).width + 14);
             const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14;
-            const labelX = Math.max(6, Math.min(vp.width - labelWidth - 6, preferredLabelX));
-            const labelHeight = inductionForceReadout?.hoverHeight ?? atwoodMassText?.massHoverHeight ?? 22;
-            const labelCenterY = inductionForceReadout
+            const labelX = inboardCaption?.hover.left ?? Math.max(6, Math.min(vp.width - labelWidth - 6, preferredLabelX));
+            const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? atwoodMassText?.massHoverHeight ?? 22;
+            const labelCenterY = inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
               ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2,
                 sPos.y - inductionForceReadout.bottomRise - labelHeight / 2))
               : atwoodMassText
@@ -1822,7 +1854,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.fill();
             ctx.fillStyle = h.color ?? '#7dd3fc';
             ctx.textBaseline = 'middle';
-            ctx.fillText(h.label, labelX + 7, labelCenterY);
+            ctx.fillText(h.label, inboardCaption?.hover.textX ?? labelX + 7, labelCenterY);
             ctx.textBaseline = 'alphabetic';
           } else if (showHandle && !redundantAnchoredLabel) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
@@ -1846,7 +1878,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 : sPos.y + (atwoodMassText?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12 : 4));
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
-            ctx.fillText(h.label, labelX, labelY);
+            ctx.fillText(h.label, inboardCaption?.idle.x ?? labelX, inboardCaption?.idle.y ?? labelY);
           }
         }
         ctx.restore();

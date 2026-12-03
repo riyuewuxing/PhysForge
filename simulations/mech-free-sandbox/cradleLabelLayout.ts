@@ -62,16 +62,79 @@ export function b4MassCaptionBounds(x:number,y:number,width:number,height:number
   ];
 }
 
+
+/** Host-reserved lane for the compact, docked collision scene only. */
+export interface B4CollisionReadoutLane { left:number; right:number; top:number; }
+
+export function b4CollisionInboardLane(width:number,leftWallInnerX:number,rightWallInnerX:number):B4CollisionReadoutLane|undefined {
+  if(![width,leftWallInnerX,rightWallInnerX].every(Number.isFinite))return undefined;
+  const left=Math.max(6,leftWallInnerX+6),right=Math.min(width-6,rightWallInnerX-6);
+  return right-left>=250?{left,right,top:45}:undefined;
+}
+
+type CaptionInk=Pick<TextMetrics,'width'|'actualBoundingBoxLeft'|'actualBoundingBoxRight'|'actualBoundingBoxAscent'|'actualBoundingBoxDescent'>;
+interface B4CollisionMassCaption {
+  idle:{x:number;y:number};
+  hover:{left:number;centerY:number;width:number;height:number;textX:number};
+  obstacles:readonly B4LabelBox[];
+}
+
+/** Use both actual font metrics and both projected spheres. The only
+ * coordinates this function changes are the caption or tooltip ink. The
+ * real point, hit radius and drag mapping stay on the mass anchor. */
+export function layoutB4CollisionMassCaption(
+  lane:B4CollisionReadoutLane,x:number,y:number,height:number,idleInk:CaptionInk,hoverInk:CaptionInk,
+  bodyBoxes:readonly B4LabelBox[]
+):B4CollisionMassCaption|null {
+  if(![x,y,height,lane.left,lane.right,lane.top,idleInk.width,hoverInk.width].every(Number.isFinite))return null;
+  const positive=(n:number,fallback=0)=>Number.isFinite(n)?Math.max(0,n):fallback;
+  const ink=(m:CaptionInk,ascent:number,descent:number)=>({
+    left:positive(m.actualBoundingBoxLeft),right:Math.max(m.width,positive(m.actualBoundingBoxRight)),
+    ascent:positive(m.actualBoundingBoxAscent,ascent),descent:positive(m.actualBoundingBoxDescent,descent)
+  });
+  const a=ink(idleInk,10,3),b=ink(hoverInk,9,9);
+  const idleW=a.left+a.right+4,idleH=a.ascent+a.descent+4;
+  const hoverW=b.left+b.right+14,hoverH=Math.max(22,2*Math.max(b.ascent,b.descent)+6);
+  const widest=Math.max(idleW,hoverW),anchorGap=19,boxGap=3;
+  // Pick a single side for both states, so toggling hover never flips sides.
+  // A near-left point reads to its right; a near-right point mirrors inward.
+  const side=x+anchorGap+widest<=lane.right?1:x-anchorGap-widest>=lane.left?-1:0;
+  if(!side)return null;
+  const marker={left:x-16,right:x+16,top:y-16,bottom:y+16};
+  const solids=[...bodyBoxes,marker];
+  const place=(w:number,h:number,preferredTop:number):B4LabelBox|null=>{
+    const left=side>0?x+anchorGap:x-anchorGap-w,right=left+w;
+    const bottomLimit=height-8,maxTop=bottomLimit-h;
+    if(left<lane.left||right>lane.right||maxTop<lane.top)return null;
+    const horizontallyNear=solids.filter(b=>left<b.right+boxGap&&right>b.left-boxGap);
+    const target=clamp(preferredTop,lane.top,maxTop);
+    const tops=[target,lane.top,maxTop,...horizontallyNear.flatMap(b=>[b.top-boxGap-h,b.bottom+boxGap])];
+    let best:number|undefined;
+    for(const top of tops){
+      if(top<lane.top||top>maxTop||horizontallyNear.some(b=>top<b.bottom+boxGap&&top+h>b.top-boxGap))continue;
+      if(best===undefined||Math.abs(top-target)<Math.abs(best-target))best=top;
+    }
+    return best===undefined?null:{left,right,top:best,bottom:best+h};
+  };
+  const idle=place(idleW,idleH,y+4-a.ascent-2),hover=place(hoverW,hoverH,y-18-hoverH/2);
+  if(!idle||!hover)return null;
+  return {
+    idle:{x:idle.left+2+a.left,y:idle.top+2+a.ascent},
+    hover:{left:hover.left,centerY:hover.top+hoverH/2,width:hoverW,height:hoverH,textX:hover.left+7+b.left},
+    obstacles:[marker,idle,hover]
+  };
+}
+
 /** Prefer each body's own local above lane, moving only enough to clear the
  * actual ink of its neighbor and painted obstacles. No world-space camera or
  * body coordinates are changed. The status banner retains its top margin. */
 export function layoutB4ClassroomSpeeds(labels:readonly B4SpeedLabel[],width:number,height:number,
-    captionBounds:readonly B4LabelBox[]):Array<B4SpeedLabel & { x:number; y:number }> {
+    captionBounds:readonly B4LabelBox[],inboard?:B4CollisionReadoutLane):Array<B4SpeedLabel & { x:number; y:number }> {
   const obstacles:B4LabelBox[]=[...labels.map(l=>l.body),...captionBounds];
   const placed:Array<B4SpeedLabel & {x:number;y:number}>=[];
   for(const label of labels){
-    const minX=6+label.left,maxX=width-6-label.right;
-    const minY=45+label.ascent,maxY=height-8-label.descent;
+    const minX=(inboard?.left??6)+label.left,maxX=(inboard?.right??width-6)-label.right;
+    const minY=(inboard?.top??45)+label.ascent,maxY=height-8-label.descent;
     const preferY=clamp(label.body.top-label.descent-10,minY,maxY);
     const preferX=clamp(label.x,minX,maxX);
     let best:{x:number;y:number;cost:number}|null=null;
