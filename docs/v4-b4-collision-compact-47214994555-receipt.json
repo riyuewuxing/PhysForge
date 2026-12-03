@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "run": 47214994555,
+  "artifact": 15777712445,
+  "archiveSha256": "6538f8ec39156bb7fc44281cc318317e614cdd71704d9c04f309538942300bf7",
+  "buildArchive": 15779405008,
+  "buildArchiveSha256": "cbcc3d7aabc70465171a6b98c0f99261e4ebeba6a98d6b0472c28633edeaed53",
+  "priorFailedHarness": {
+    "run": 47213905983,
+    "artifact": 15777644181,
+    "archiveSha256": "6c5736f9073999f9d2369f8af2cf6605e1344e5bdf7b2e2aed7b17cff5790563",
+    "condition": "Both cold t=0 waits failed before Play and no original was able to be taken; new harness gathered state via real Reset, not physical threshold relaxation."
+  },
+  "evidence": {
+    "reportSha256": "9c3a0ff20e12c19a64896dc26a2fe3718d2f91abe7c65db6b05e4993263340bc",
+    "proofSource": "23b0b671efba1ac033e7672e01b86b64b5597db4",
+    "product": {
+      "source": "b78b9868aa75512adc38d24515990bd95f51633c",
+      "run": "47212850919",
+      "indexSha256": "22a479cd9176b0b267096088f1fbf02b36954d29e59cbb50c1e798a9b79dbe89",
+      "distSha256": "029d60621cb87c1be439344e54e3e38ae23a9e2048b15bb9330114c1678655e4",
+      "entryGzipBytes": 334399
+    },
+    "browser": "158.0.8127.88",
+    "rows": [
+      {
+        "preset": "elastic-equal-mass",
+        "status": "PASS_SCOPED_COMPACT_COLLISION_NOT_STRICT_SIGNOFF",
+        "frameEvidence": [
+          {
+            "phase": "initial",
+            "file": "elastic-equal-mass--initial.png",
+            "sha256": "54d742fa16abdbde9483e9f29366b0da1ab03b8430c42243d0a622bd05da8b9e",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "last-no-visible-transfer",
+            "file": "elastic-equal-mass--last-no-visible-transfer.png",
+            "sha256": "0f7a26c2164bb52fae5d6cfc5ce59075399d47de0ca87d3e88fe3924406fab29",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "first-visible-transfer",
+            "file": "elastic-equal-mass--first-visible-transfer.png",
+            "sha256": "163e1dd0eb7522da3de5f6dd19322ffc25732b5753426269c6031370a0daa3fa",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "isolated-after-transfer",
+            "file": "elastic-equal-mass--isolated-after-transfer.png",
+            "sha256": "60b12b771a029666c95ddc764ce6c122b621e2be6e1be2e66f56a91a8369b0e7",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "near-right-wall-inbound",
+            "file": "elastic-equal-mass--near-right-wall-inbound.png",
+            "sha256": "3567eb4daafb1f511d570e7791aa0a689e345ddcee110cdb282027c2505fabb9",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "first-visible-right-wall-response",
+            "file": "elastic-equal-mass--first-visible-right-wall-response.png",
+            "sha256": "f2a6395dce94f84bf3a2ee6740ef009ec2b97c1ee03a1fe9e4bba9f9ad1f3660",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "after-right-wall",
+            "file": "elastic-equal-mass--after-right-wall.png",
+            "sha256": "1ac8eb37782e9532e77edbe53b4feff773579f5d654cfd2195d57db93d71922e",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "compact-paused",
+            "file": "elastic-equal-mass--compact-paused-1280x720.png",
+            "sha256": "371f45c5f22f3fa52964d9cb5829e906f6de82df64b84a09c23a2d6410909fde",
+            "dimensions": [
+              1280,
+              720
+            ]
+          },
+          {
+            "phase": "studio-legacy-paused",
+            "file": "elastic-equal-mass--studio-legacy-paused--1280x720.png",
+            "sha256": "53d6c8ec0bd174e626789d4c32eb63c7290562629b79f4d2845745b65d548680",
+            "dimensions": [
+              1280,
+              720
+            ]
+          },
+          {
+            "phase": "wide-fullscreen-legacy-paused",
+            "file": "elastic-equal-mass--wide-fullscreen-legacy-paused--3840x2160.png",
+            "sha256": "9001fa7fa197b28614ef1555c4f9360cd44174e18483c263ce6e07d08cea8d18",
+            "dimensions": [
+              3840,
+              2160
+            ]
+          }
+        ],
+        "summary": {
+          "traceSamples": 119,
+          "maxObservedPhysicalTimeGapS": 0.04999999999999999,
+          "camera": {
+            "width": 944,
+            "height": 582,
+            "scale": 0.8047326982469877,
+            "offsetX": 47.19999999999999,
+            "offsetY": -22.189873417721515
+          },
+          "diameterPx": 56.20253164556962,
+          "firstTransfer": {
+            "from": 0.7291666666666653,
+            "to": 0.7458333333333319,
+            "incoming": 0,
+            "outgoing": 2.5999999046325684,
+            "independentAfter": {
+              "vx1": 0,
+              "vx2": 2.6,
+              "momentum": 2.6,
+              "kinetic": 3.3800000000000003
+            }
+          },
+          "firstLaterRightWall": {
+            "from": 1.7958333333333283,
+            "to": 1.812499999999995,
+            "incoming": 2.5999999046325684,
+            "outgoing": -2.5999999046325684,
+            "rightGapM": [
+              0.034127746538492244,
+              9.622659927976167e-8
+            ]
+          },
+          "limits": "Observed rendered brackets, not exact contact timestamps; the finite wall can exchange horizontal momentum. No persistent weld inferred."
+        }
+      },
+      {
+        "preset": "inelastic-collision",
+        "status": "PASS_SCOPED_COMPACT_COLLISION_NOT_STRICT_SIGNOFF",
+        "frameEvidence": [
+          {
+            "phase": "initial",
+            "file": "inelastic-collision--initial.png",
+            "sha256": "bde6cd3ef710d88fdccd9ac04ab39075c092628dd592c5bf8f4a84fd709db322",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "last-no-visible-transfer",
+            "file": "inelastic-collision--last-no-visible-transfer.png",
+            "sha256": "9adefae406e0762e08495d9f125f5a115ab5d257a6b00d8d4f15f9a2a6e14713",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "first-visible-transfer",
+            "file": "inelastic-collision--first-visible-transfer.png",
+            "sha256": "49da2c750c69deaade109605342766c71fe6cba382f81ebb65ef14270bb220fe",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "isolated-after-transfer",
+            "file": "inelastic-collision--isolated-after-transfer.png",
+            "sha256": "e4c56c076a626853d98605c90b77e101211cfd99e8bba4bb60db3fdbaff45e99",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "near-right-wall-inbound",
+            "file": "inelastic-collision--near-right-wall-inbound.png",
+            "sha256": "035c99d5facdcc76efaba3119661b869d84487e16dc5f5d83f507ca649a78384",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "first-visible-right-wall-response",
+            "file": "inelastic-collision--first-visible-right-wall-response.png",
+            "sha256": "5c912aa64894a0ea2da064a8bfdab2ddcc30ae4d4d4c1b5f3dded568f3f3d14c",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "after-right-wall",
+            "file": "inelastic-collision--after-right-wall.png",
+            "sha256": "621b06ac09485ebaea9f8d82928fc9d1a568fc51be1168de0fdf964bf5c55c98",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "phase": "compact-paused",
+            "file": "inelastic-collision--compact-paused-1280x720.png",
+            "sha256": "294e25e1623d9dcbfb1a14e7ec53220402d48c4ca131089b46d843c10e2f0dc9",
+            "dimensions": [
+              1280,
+              720
+            ]
+          }
+        ],
+        "summary": {
+          "traceSamples": 248,
+          "maxObservedPhysicalTimeGapS": 0.05,
+          "camera": {
+            "width": 944,
+            "height": 582,
+            "scale": 0.8047326982469877,
+            "offsetX": 47.19999999999999,
+            "offsetY": -22.189873417721515
+          },
+          "diameterPx": 56.20253164556962,
+          "firstTransfer": {
+            "from": 0.7291666666666653,
+            "to": 0.7499999999999986,
+            "incoming": 0,
+            "outgoing": 0.8666666746139526,
+            "independentAfter": {
+              "vx1": 0.8666666666666667,
+              "vx2": 0.8666666666666667,
+              "momentum": 2.6,
+              "kinetic": 1.1266666666666667
+            }
+          },
+          "firstLaterRightWall": {
+            "from": 3.9458333333334243,
+            "to": 3.962500000000092,
+            "incoming": 0.8666666746139526,
+            "outgoing": 0,
+            "rightGapM": [
+              0.013448402781382068,
+              -0.00006017599157736212
+            ]
+          },
+          "limits": "Observed rendered brackets, not exact contact timestamps; the finite wall can exchange horizontal momentum. No persistent weld inferred."
+        }
+      }
+    ],
+    "externalRequests": []
+  },
+  "rootVisualReadback": "Both wall endpoint originals and all 18 hashes/dimensions independently checked. Fixed 1280 scene retains entirety of both walls and masses through first transfer and later right wall. At right, two pink labels still overpaint steel; inboard label work and full strict remain OPEN. No claim on projection distance, painted left-wall end time, other viewport combinations or product cold-start hardening."
+}
