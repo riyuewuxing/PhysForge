@@ -14,6 +14,7 @@ on:
       - 'simulations/optics-ray-studio/plugin.ts'
       - 'simulations/stse-gravity-assist-rendezvous/**'
       - 'simulations/mech-vertical-circular/**'
+      - 'simulations/wave-2d-ripple-fdtd/**'
       - '.github/workflows/v4-visual-requalification-t02.yml'
 permissions:
   contents: read

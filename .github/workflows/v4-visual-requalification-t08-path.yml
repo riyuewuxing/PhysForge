@@ -19,9 +19,9 @@ jobs:
         base: ['/', '/PhysForge/']
     env:
       VITE_BASE_PATH: ${{ matrix.base }}
-      CANDIDATE_SHA: 195e1643eb53a48fa62837211d8f29fe08cfc8c1
+      CANDIDATE_SHA: 60a74d5a08bdb2f0c4da1428985cd9b5c15abbda
       PHYSFORGE_DELIVERY_REPORT: artifacts/release-path/subpath-export.json
-      SCOPED_RUNTIME: 195e1643eb53a48fa62837211d8f29fe08cfc8c1
+      SCOPED_RUNTIME: 60a74d5a08bdb2f0c4da1428985cd9b5c15abbda
     steps:
       - uses: actions/checkout@v4
         with:
