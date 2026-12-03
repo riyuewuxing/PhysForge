@@ -79,12 +79,12 @@ export function b4AtwoodCompactPresentationLayout(width: number, height: number)
   return b4AtwoodPresentationLayout(width, height, .76);
 }
 
-/** The narrow docked preset-story stage is smaller than the direct stage:
- * the caption, formula and controls already have their own layout lanes.
- * Give the apparatus a larger fraction of the remaining safe height without
- * changing the real pulley/contact extrema or fixed-pixel label budgets. */
+/** The docked preset-story stage has already reserved caption, formula and
+ * control lanes. Use all of the remaining usable height, rather than dropping
+ * to the studio camera at 405 CSS px. Both true first-contact endpoints and
+ * the same fixed-pixel label/handle budgets stay in the fit. */
 export function b4AtwoodNarrowStoryLayout(width: number, height: number) {
-  if (!(width >= 660 && width <= 742 && height >= 330 && height <= 404)) return null;
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 48 || height <= 66) return null;
   return b4AtwoodPresentationLayout(width, height, .88);
 }
 
