@@ -3,7 +3,7 @@ import { fitAtomicCamera, type AtomicCameraWorldBounds } from './atomicCamera.js
 import { QUANTUM_BOUNDS } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
 import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
 import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
-import { B4_SPRING_CLASSROOM_ENVELOPE } from '../../../../simulations/mech-free-sandbox/classroomView.js';
+import { B4_SPRING_CLASSROOM_ENVELOPE, b4AtwoodCompactPresentationLayout } from '../../../../simulations/mech-free-sandbox/classroomView.js';
 const F01_TEACHING_BOUNDS={minX:-2.38,maxX:2.38,minY:-1.50,maxY:1.59};
 
 /** Bounds of the teaching diagram, not a restriction on a teacher's manual view.
@@ -88,6 +88,10 @@ export function fitDenseWorkbenchDiagram(id: string, p: ParamRecord, viewport: V
  * A fixed pixel margin also protects strokes and the ordinary label hit targets.
  */
 export function fitPresentationDiagram(id: string, p: ParamRecord, viewport: Viewport) {
+  if (id === 'builder-mechanics-lab' && p.scenario === 'atwood-constrained') {
+    const compact = b4AtwoodCompactPresentationLayout(viewport.width, viewport.height);
+    return compact ? fitAtomicCamera({ ...viewport, scale: compact.scale }, compact.apparatus, compact.labels, compact.safe) : null;
+  }
   const bounds = presentationDiagramBounds(id, p);
   if (!bounds) return null;
   const margin = 24;
