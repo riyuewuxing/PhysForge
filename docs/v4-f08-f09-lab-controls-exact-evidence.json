@@ -1,0 +1,711 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47079997898/artifacts/15706476857",
+  "archiveSha256": "0f03d2222e230e9df44c3780c75b41e63b27f5083c895192b2aa82f32e6a93f6",
+  "reportSha256": "eaaa22c58da370af1589ffba8276ed7fb18a54d1e1b726b6d38b31773416221d",
+  "scope": "eight static or interactive experiment presets, 12 fullscreen stills; model-control and numerical verification only, no strict visual sign-off",
+  "source": "b6158ffa719148fcc537aa14bd0c277ac17045eb",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.88",
+  "rows": {
+    "af-under-compensated-f-intercept": {
+      "default": {
+        "aTrue": 0.7545454545454546,
+        "analyticA": -0.15,
+        "analyticF": 0.06
+      },
+      "seeded": [
+        {
+          "aTrue": 0.7545454545454546,
+          "aDiff": 0.7487018367111785,
+          "fitA": -0.109626056721009,
+          "fitF": 0.050489437844112216,
+          "rSquared": 0.9986984258716495,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.02742273004905136
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 1.891763569065805
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 4.472339705482699
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 7.911300283225782
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 12.071018825817774
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 16.962761258303118
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 22.588339826901223
+            }
+          ]
+        },
+        {
+          "aTrue": 0.7545454545454546,
+          "aDiff": 0.7559177009409992,
+          "fitA": -0.09026528619574514,
+          "fitF": 0.042394138962028795,
+          "rSquared": 0.9978797402976866,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.01415550400695743
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 1.8640035235549086
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 4.555146377703551
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 7.8907478234336095
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 12.042533245160776
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 16.930896603789964
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 22.59891045934317
+            }
+          ]
+        },
+        {
+          "aTrue": 0.7545454545454546,
+          "aDiff": 0.7487018367111785,
+          "fitA": -0.109626056721009,
+          "fitF": 0.050489437844112216,
+          "rSquared": 0.9986984258716495,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.02742273004905136
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 1.891763569065805
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 4.472339705482699
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 7.911300283225782
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 12.071018825817774
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 16.962761258303118
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 22.588339826901223
+            }
+          ]
+        }
+      ]
+    },
+    "af-over-compensated-a-intercept": {
+      "default": {
+        "aTrue": 1.3987394933567527,
+        "analyticA": 0.558613442692428,
+        "analyticF": -0.2234453770769712
+      },
+      "seeded": [
+        {
+          "aTrue": 1.3987394933567527,
+          "aDiff": 1.3928958755224754,
+          "fitA": 0.5955473749882509,
+          "fitF": -0.29511643177039226,
+          "rSquared": 0.9986745239175854,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.02742273004905136
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 2.213860588471454
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 5.760727783105295
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 10.810173457876624
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 17.22457113630816
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 25.015186743444346
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 34.183832525504585
+            }
+          ]
+        },
+        {
+          "aTrue": 1.3987394933567527,
+          "aDiff": 1.4001117397522964,
+          "fitA": 0.6149081455135144,
+          "fitF": -0.3111987838841192,
+          "rSquared": 0.997755642335009,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.01415550400695743
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 2.1861005429605576
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 5.8435344553261475
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 10.789620998084452
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 17.196085555651162
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 24.983322088931192
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 34.19440315794653
+            }
+          ]
+        },
+        {
+          "aTrue": 1.3987394933567527,
+          "aDiff": 1.3928958755224754,
+          "fitA": 0.5955473749882509,
+          "fitF": -0.29511643177039226,
+          "rSquared": 0.9986745239175854,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.02742273004905136
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 2.213860588471454
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 5.760727783105295
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 10.810173457876624
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 17.22457113630816
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 25.015186743444346
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 34.183832525504585
+            }
+          ]
+        }
+      ]
+    },
+    "af-heavy-hanger-bend": {
+      "default": {
+        "aTrue": 3.2666666666666666,
+        "analyticA": 0,
+        "analyticF": 0
+      },
+      "seeded": [
+        {
+          "aTrue": 3.2666666666666666,
+          "aDiff": 3.26082304883239,
+          "fitA": 0.7083228000944657,
+          "fitF": -0.6752187271386844,
+          "rSquared": 0.9611560725916054,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.02742273004905136
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 3.1478241751264115
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 9.496582129725123
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 19.215845737771243
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 32.167988522787475
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 48.36427640981827
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 67.80652164508305
+            }
+          ]
+        },
+        {
+          "aTrue": 3.2666666666666666,
+          "aDiff": 3.268038913062211,
+          "fitA": 0.7215673287144773,
+          "fitF": -0.6905913907932157,
+          "rSquared": 0.9608661995102457,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.01415550400695743
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 3.120064129615515
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 9.579388801945974
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 19.19529327797907
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 32.13950294213048
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 48.33241175530512
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 67.81709227752499
+            }
+          ]
+        },
+        {
+          "aTrue": 3.2666666666666666,
+          "aDiff": 3.26082304883239,
+          "fitA": 0.7083228000944657,
+          "fitF": -0.6752187271386844,
+          "rSquared": 0.9611560725916054,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.02742273004905136
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 3.1478241751264115
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 9.496582129725123
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 19.215845737771243
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 32.167988522787475
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 48.36427640981827
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 67.80652164508305
+            }
+          ]
+        }
+      ]
+    },
+    "af-ideal-compensated-origin": {
+      "default": {
+        "aTrue": 0.890909090909091,
+        "analyticA": 0,
+        "analyticF": 0
+      },
+      "seeded": [
+        {
+          "aTrue": 0.890909090909091,
+          "aDiff": 0.8850654730748148,
+          "fitA": 0.03964575832456152,
+          "fitF": -0.018536231834230185,
+          "rSquared": 0.998693774026526,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.02742273004905136
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 1.959945387247623
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 4.745066978209972
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 8.524936646862145
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 13.161927916726865
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 18.66730671284857
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 25.042885281446676
+            }
+          ]
+        },
+        {
+          "aTrue": 0.890909090909091,
+          "aDiff": 0.8922813373046351,
+          "fitA": 0.05900652884982549,
+          "fitF": -0.028141892279310573,
+          "rSquared": 0.9978555262396764,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.01415550400695743
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 1.9321853417367265
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 4.827873650430823
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 8.504384187069974
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 13.133442336069868
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 18.635442058335418
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 25.053455913888623
+            }
+          ]
+        },
+        {
+          "aTrue": 0.890909090909091,
+          "aDiff": 0.8850654730748148,
+          "fitA": 0.03964575832456152,
+          "fitF": -0.018536231834230185,
+          "rSquared": 0.998693774026526,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": -0.02742273004905136
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 1.959945387247623
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 4.745066978209972
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 8.524936646862145
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 13.161927916726865
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 18.66730671284857
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 25.042885281446676
+            }
+          ]
+        }
+      ]
+    },
+    "emf-voltmeter-across-source": [
+      {
+        "eFittedV": 2.937062937062938,
+        "rFittedOhm": 1.46853146853147,
+        "eAnalyticV": 2.937062937062937,
+        "rAnalyticOhm": 1.4685314685314685,
+        "fitError": 1.5543122344752192e-15,
+        "uiCurve": [
+          {
+            "currentA": 0.5420403949151448,
+            "voltageV": 2.1410595599148223
+          },
+          {
+            "currentA": 0.3959089409435829,
+            "voltageV": 2.355658198614319
+          },
+          {
+            "currentA": 0.28190757458804583,
+            "voltageV": 2.52307279256301
+          },
+          {
+            "currentA": 0.1904891489216955,
+            "voltageV": 2.6573236274576506
+          },
+          {
+            "currentA": 0.12541618764650558,
+            "voltageV": 2.7528853188407965
+          }
+        ]
+      },
+      {
+        "eFittedV": 3,
+        "rFittedOhm": 3.45,
+        "eAnalyticV": 3,
+        "rAnalyticOhm": 3.45,
+        "fitError": 0,
+        "uiCurve": [
+          {
+            "currentA": 0.5561277033985581,
+            "voltageV": 1.0813594232749746
+          },
+          {
+            "currentA": 0.41472071735475424,
+            "voltageV": 1.569213525126098
+          },
+          {
+            "currentA": 0.3056970819823992,
+            "voltageV": 1.9453450671607226
+          },
+          {
+            "currentA": 0.21907560780122892,
+            "voltageV": 2.2441891530857605
+          },
+          {
+            "currentA": 0.15784858228588114,
+            "voltageV": 2.45542239111371
+          }
+        ]
+      }
+    ],
+    "half-bias-rg-bias": [
+      {
+        "supply": 4.5,
+        "rgTrueOhm": 200,
+        "rgMeasuredOhm": 191.11111111111103,
+        "rSeriesR1Ohm": 4300,
+        "biasRelativeErr": 0.044444444444444856
+      },
+      {
+        "supply": 10.5,
+        "rgTrueOhm": 200,
+        "rgMeasuredOhm": 196.19047619047615,
+        "rSeriesR1Ohm": 10300,
+        "biasRelativeErr": 0.019047619047619264
+      }
+    ],
+    "bulb-divider-vs-limit": [
+      {
+        "wiring": "voltage-divider",
+        "U": 1.9586190979277263,
+        "I": 0.2123914070488512
+      },
+      {
+        "wiring": "current-limit",
+        "U": 2.6900180770547997,
+        "I": 0.25856884613502856
+      }
+    ],
+    "caliper-micrometer-drill": [
+      {
+        "v": 12.989,
+        "m": 5.994,
+        "vernierMainMm": 12,
+        "vernierCoincidentIndex": 49,
+        "vernierReadoutMm": 12.98,
+        "vernierQuantErrorMm": 0.009000000000000341,
+        "microFixedHalfMmCount": 11,
+        "microThimbleDiv": 49,
+        "microReadoutMm": 5.99,
+        "microQuantErrorMm": 0.0039999999999995595
+      },
+      {
+        "v": 12.991,
+        "m": 5.996,
+        "vernierMainMm": 13,
+        "vernierCoincidentIndex": 0,
+        "vernierReadoutMm": 13,
+        "vernierQuantErrorMm": 0.009000000000000341,
+        "microFixedHalfMmCount": 12,
+        "microThimbleDiv": 0,
+        "microReadoutMm": 6,
+        "microQuantErrorMm": 0.0039999999999995595
+      }
+    ]
+  },
+  "photos": {
+    "af-under-compensated-f-intercept-seeded-fit.png": "546877cfbf6f8c6d5c50ec1bd77ca0aea3be848e172082caa8e5d5ab909fde8f",
+    "af-over-compensated-a-intercept-seeded-fit.png": "5a44ea2656a378dbe70ba1d005c346979337c4388c24eb05261bb3fc162caddb",
+    "af-heavy-hanger-bend-seeded-fit.png": "f8290bcfb42249898156781a0676b57f8207c3912714d94b187fa0f8289acef1",
+    "af-ideal-compensated-origin-seeded-fit.png": "8db095ad08c7b8ba1f31fac0f8b89585ed5538c08b80d89f4ded4670d4b998f0",
+    "emf-voltmeter-across-source-voltmeter-across-source.png": "aa086b07da3f6b575a049d3814fae4afa956ac78e7b266fa6d6ed14302259d03",
+    "emf-voltmeter-across-source-ammeter-in-series.png": "25885fcd824ff794661b7f1c6986e090953519893f244d001ed4cacb78303b5a",
+    "half-bias-rg-bias-supply-4.5.png": "6c6006e58e9bdc7582e60321d423c5e868094c2fa294978f1fbb25a0c21be65a",
+    "half-bias-rg-bias-supply-10.5.png": "d374b2d568d61cedecb35d04f20df978c08f015c5e10578a2a56b8d5df96812c",
+    "bulb-divider-vs-limit-voltage-divider.png": "bd63c89d2acc264ec5f4a24984fa8059f2a33b270efe393b037d8538c96af547",
+    "bulb-divider-vs-limit-current-limit.png": "1e43825a8aa95c4c9c6894cc2553593647ff5bf98c7de6dbc061b9104a2e8ffc",
+    "caliper-micrometer-drill-boundary-12.989.png": "9d155f5967c8f7bd947c7e18f3e5b3f65a1490e9c0b688ff1d49710b21c3448d",
+    "caliper-micrometer-drill-boundary-12.991.png": "b28afa3371128451fb87433017eb02274332747957645f2c34d1cf4144b9152f"
+  },
+  "pageErrors": [],
+  "external": []
+}
