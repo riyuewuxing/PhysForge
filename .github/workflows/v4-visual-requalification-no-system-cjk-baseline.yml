@@ -83,6 +83,22 @@ jobs:
           printf 'FONTCONFIG_FILE=%s\n' "$dir/fonts.conf" >> "$GITHUB_ENV"
           FONTCONFIG_FILE="$dir/fonts.conf" fc-cache -f
           test -x "$(command -v google-chrome)"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .cjk-exact-harness
+          persist-credentials: false
+      - name: Bind the exact trigger-commit harness to the pinned build
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          test "$(git -C .cjk-exact-harness rev-parse HEAD)" = "$GITHUB_SHA"
+          src=scripts/requalification-b4-no-system-cjk.mjs
+          git -C .cjk-exact-harness show "HEAD:$src" | cmp - ".cjk-exact-harness/$src"
+          cp ".cjk-exact-harness/$src" "$src"
+          sha256sum "$src"
+          node --check "$src"
       - name: Capture no-system-glyph control without font injection
         timeout-minutes: 8
         shell: bash
