@@ -1,5 +1,5 @@
 import { describe,expect,it,vi } from 'vitest';
-import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionFieldLabel,inductionFixedLabelSizes,inductionLabelSizes,inductionVisualPalette,inductionWakeExtent } from './visualStyle.js';
+import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionFieldLabel,inductionFixedLabelSizes,inductionLabelSizes,inductionSecondaryLabelSize,inductionVisualPalette,inductionWakeExtent } from './visualStyle.js';
 
 function luminance(hex:string):number{
   const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
@@ -89,7 +89,13 @@ describe('E04 shared visual fit boundary',()=>{
   });
 });
 
- it('scales the field and load labels on a projection-size canvas without enlarging compact text',()=>{
+ it('scales secondary diagram labels with a size shared by rendering and conservative camera fit',()=>{
+    expect(inductionSecondaryLabelSize(684,650)).toBe(14);
+    expect(inductionSecondaryLabelSize(3840,2160)).toBe(inductionFixedLabelSizes(3840,2160).field);
+    expect(inductionSecondaryLabelSize(3840,2160)).toBeGreaterThanOrEqual(20);
+  });
+
+  it('scales the field and load labels on a projection-size canvas without enlarging compact text',()=>{
     expect(inductionFixedLabelSizes(684,650)).toEqual({field:14,load:13});
     const p=inductionFixedLabelSizes(3840,2160);
     expect(p.field).toBeGreaterThanOrEqual(20);

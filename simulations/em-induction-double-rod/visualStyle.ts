@@ -32,6 +32,11 @@ export function inductionFixedLabelSizes(width:number,height:number) {
   return {field:Math.round(14*scale),load:Math.round(13*scale)};
 }
 
+/** Shared type scale for secondary scene labels and their conservative camera fit. */
+export function inductionSecondaryLabelSize(width:number,height:number):number {
+  return Math.max(13,Math.round(14*classroomMarkScale(width,height)));
+}
+
 /** Signed screen length; separate physical quantities have separate display scales. */
 export function inductionArrowLength(value: number, pixelsPerUnit: number, cap: number, viewportWidth=Infinity): number {
   if (!Number.isFinite(value) || !(pixelsPerUnit > 0) || !(cap > 0)) return 0;

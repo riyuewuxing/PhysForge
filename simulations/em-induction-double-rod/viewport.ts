@@ -1,7 +1,7 @@
 import {createWorldMapper,type Viewport} from '@physforge/sim-sdk';
 import {inductionDiagramGeometry,inductionFieldPoints,inductionLoadDimensions} from './diagramGeometry.js';
 import {createInitialState,getEffectiveL2,type InductionParams,type InductionState} from './engine.js';
-import {inductionArrowLength,inductionFieldLabel,inductionLabelSizes,inductionFixedLabelSizes} from './visualStyle.js';
+import {inductionArrowLength,inductionFieldLabel,inductionLabelSizes,inductionFixedLabelSizes,inductionSecondaryLabelSize} from './visualStyle.js';
 
 export type InductionSafeRect={left:number;right:number;top:number;bottom:number};
 
@@ -27,10 +27,11 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
   const rod=(x:number,l:number)=>{include(m.toX(x),m.toY(l/2),18,18,25,12);include(m.toX(x),m.toY(-l/2),18,18,12,25);};
   const x1=m.toX(g.x1),x2=m.toX(g.x2),cy=m.toY(0);
   const fixedLabelSizes=inductionFixedLabelSizes(v.width,v.height);
+  const secondaryLabelSize=inductionSecondaryLabelSize(v.width,v.height);
   const labelSizes=inductionLabelSizes(v.width,v.height),annotationWidth=inductionAnnotationWidth(v.width,safe);
   rod(g.x1,g.l1);
   if(g.double){
-    rod(g.x2,g.l2);label(x2,m.toY(-g.l2/2)+31,`杆2 v₂=${s.v2.toFixed(2)} m/s`);
+    rod(g.x2,g.l2);label(x2,m.toY(-g.l2/2)+31,`杆2 v₂=${s.v2.toFixed(2)} m/s`,secondaryLabelSize);
   }else{
     const half=m.len(inductionLoadDimensions(g.l1).halfPlateWidth);
     include(x2,cy,half+12,half+12,12,12);
@@ -38,7 +39,7 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
   }
   for(const q of inductionFieldPoints(p))include(m.toX(q.x),m.toY(q.y),6,6,6,6);
   label(m.toX(0),m.toY(h)-(g.schematicStep?76:44),inductionFieldLabel(p.magneticB),fixedLabelSizes.field);
-  if(g.schematicStep)label(m.toX(0),m.toY(h)-26,'不同杆长 · 连接线为示意');
+  if(g.schematicStep)label(m.toX(0),m.toY(h)-26,'不同杆长 · 连接线为示意',secondaryLabelSize);
   const speed=inductionArrowLength(s.v1,60,135,annotationWidth);
   if(Math.abs(speed)>=6){
     const t=`${g.double?'v₁':'v'} = ${Math.abs(s.v1).toFixed(2)} m/s`,w=textWidth(t,labelSizes.velocity);
@@ -59,12 +60,12 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
     const f2=p.magneticB*getEffectiveL2(p)*s.current;
     if(Math.abs(f2)>.05){
       const length=inductionArrowLength(f2,35,145,annotationWidth);include(x2+length,cy-38,15,15,15,15);
-      label(x2+length/2,cy-58,`F安₂ = ${Math.abs(f2).toFixed(2)} N`);
+      label(x2+length/2,cy-58,`F安₂ = ${Math.abs(f2).toFixed(2)} N`,secondaryLabelSize);
     }
   }
   if(Math.abs(p.externalForce)>.05){
     const length=inductionArrowLength(p.externalForce,24,120,annotationWidth);
-    include(x1+length,cy+37,15,15,15,15);label(x1+length*.55,cy+57,'F外');
+    include(x1+length,cy+37,15,15,15,15);label(x1+length*.55,cy+57,'F外',secondaryLabelSize);
     if(p.externalForce>0)label(m.toX(g.x1+Math.max(.25,p.externalForce*.1)),cy-20,`F外=${p.externalForce.toFixed(1)}N`);
   }
   return r;
