@@ -1,0 +1,497 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47091081071/artifacts/15710798604",
+  "archiveSha256": "649cd29ce431e166165c2d757fda16d3b1708c93667f1ec2bb89c1eddc2a80e3",
+  "reportSha256": "1475e8fc35381a13dd26887ece6b268adb9f6242c364e18dbe40a4a593738bb4",
+  "scope": "three later hard-disc MD runs and four thermodynamic cycle geometry/controls, targeted evidence only",
+  "source": "9ae64c7083364bf915f1d1842bc49f9df9fbf61b",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.88",
+  "viewport": [
+    1440,
+    900
+  ],
+  "rows": {
+    "kinetic-md-300-maxwell": {
+      "mode": "kinetic-md-box",
+      "records": [
+        {
+          "t": 0,
+          "n": 300,
+          "gasE": 2272.032653071082,
+          "totalE": 2272.032653071082,
+          "minimumGap": 0.5706536728702486,
+          "impulse": 0,
+          "collisions": 0,
+          "trail": 1,
+          "median": 3.135190054753772,
+          "p90": 5.948158900578408
+        },
+        {
+          "t": 1.0124999999999977,
+          "n": 300,
+          "gasE": 2270.3892054096013,
+          "totalE": 2272.0326530710827,
+          "minimumGap": 0.0072238716869664765,
+          "impulse": 1466.8286943726775,
+          "pressure": 36.21799245364644,
+          "collisions": 1764,
+          "trail": 241,
+          "median": 3.328173228360425,
+          "p90": 5.825130783929745,
+          "intervalPressure": 36.21799245364644
+        },
+        {
+          "t": 2.5125000000000197,
+          "n": 300,
+          "gasE": 2271.086280126119,
+          "totalE": 2272.0326530710836,
+          "minimumGap": 0.0001863109221194592,
+          "impulse": 3632.7917733188583,
+          "pressure": 36.14718182406796,
+          "collisions": 4305,
+          "trail": 241,
+          "median": 3.1653447677249367,
+          "p90": 5.82066636100306,
+          "intervalPressure": 36.09938464910248
+        },
+        {
+          "t": 4.0125000000000925,
+          "n": 300,
+          "gasE": 2260.9929058198345,
+          "totalE": 2272.0326530710818,
+          "minimumGap": 0.004069622736956047,
+          "impulse": 5678.566381097964,
+          "pressure": 35.38047589469055,
+          "collisions": 6861,
+          "trail": 241,
+          "median": 3.241913865069903,
+          "p90": 5.945575237223165,
+          "intervalPressure": 34.09624346298344
+        }
+      ]
+    },
+    "md-400-pollen": {
+      "mode": "kinetic-md-box",
+      "records": [
+        {
+          "t": 0,
+          "n": 400,
+          "gasE": 2842.4706821386712,
+          "totalE": 2842.470682138671,
+          "minimumGap": 0.5410289560471262,
+          "impulse": 0,
+          "collisions": 0,
+          "trail": 1,
+          "median": 3.0915785075039,
+          "p90": 5.793871318909943
+        },
+        {
+          "t": 1.0124999999999977,
+          "n": 400,
+          "gasE": 2836.054425714848,
+          "totalE": 2842.4706821386676,
+          "minimumGap": 0.005536754981977976,
+          "impulse": 2162.1283683842703,
+          "pressure": 53.38588563911791,
+          "collisions": 3528,
+          "trail": 241,
+          "median": 3.1450751683076965,
+          "p90": 5.781640262281519,
+          "intervalPressure": 53.38588563911791
+        },
+        {
+          "t": 2.5125000000000197,
+          "n": 400,
+          "gasE": 2840.1342299829334,
+          "totalE": 2842.4706821386694,
+          "minimumGap": 0.0018305987014032021,
+          "impulse": 5229.410288241607,
+          "pressure": 52.03393321633399,
+          "collisions": 8638,
+          "trail": 241,
+          "median": 2.9935317612006145,
+          "p90": 5.752096200206789,
+          "intervalPressure": 51.121365330954866
+        },
+        {
+          "t": 4.0125000000000925,
+          "n": 400,
+          "gasE": 2842.19824115501,
+          "totalE": 2842.4706821386703,
+          "minimumGap": 0.003507377091979791,
+          "impulse": 8261.38451273444,
+          "pressure": 51.472800702394075,
+          "collisions": 13638,
+          "trail": 241,
+          "median": 3.1551044958251215,
+          "p90": 5.821239394759417,
+          "intervalPressure": 50.53290374154475
+        }
+      ]
+    },
+    "md-fast-sample": {
+      "mode": "kinetic-md-box",
+      "records": [
+        {
+          "t": 0,
+          "n": 200,
+          "gasE": 5706.879887879835,
+          "totalE": 5706.879887879835,
+          "minimumGap": 0.6146256329789758,
+          "impulse": 0,
+          "collisions": 0,
+          "trail": 0,
+          "median": 6.070567727377101,
+          "p90": 11.568030064426432
+        },
+        {
+          "t": 1.0166666666666644,
+          "n": 200,
+          "gasE": 5706.879887879834,
+          "totalE": 5706.879887879833,
+          "minimumGap": 0.01599828262796546,
+          "impulse": 3044.628665683802,
+          "pressure": 74.86791800861826,
+          "collisions": 1310,
+          "trail": 0,
+          "median": 6.349895840989864,
+          "p90": 11.894972320440028,
+          "intervalPressure": 74.86791800861826
+        },
+        {
+          "t": 2.500000000000019,
+          "n": 200,
+          "gasE": 5706.879887879834,
+          "totalE": 5706.879887879835,
+          "minimumGap": 0.028759175441020773,
+          "impulse": 7666.840071805496,
+          "pressure": 76.66840071805437,
+          "collisions": 3343,
+          "trail": 0,
+          "median": 6.154631531243926,
+          "p90": 11.792176012919898,
+          "intervalPressure": 77.9024394290162
+        },
+        {
+          "t": 4.000000000000093,
+          "n": 200,
+          "gasE": 5706.879887879834,
+          "totalE": 5706.879887879833,
+          "minimumGap": 0.014333060958835575,
+          "impulse": 12122.041254127831,
+          "pressure": 75.76275783829718,
+          "collisions": 5285,
+          "trail": 0,
+          "median": 6.320902070175093,
+          "p90": 11.328880917747787,
+          "intervalPressure": 74.2533530387019
+        }
+      ]
+    },
+    "carnot-ideal-cycle": {
+      "initial": {
+        "valid": true,
+        "W": 2285.5395112583815,
+        "Q": 2285.539511258381,
+        "Qin": 4571.079022516763,
+        "eta": 0.5,
+        "entropy": [
+          7.618465037527939,
+          -1.8461815672117775e-15,
+          -7.618465037527936,
+          0
+        ],
+        "tHotK": 600,
+        "tColdK": 300,
+        "volumeRatio": 2.5,
+        "pressureRatio": 2,
+        "points": [
+          65,
+          65,
+          65,
+          65
+        ]
+      },
+      "control": "tHotK",
+      "values": [
+        900,
+        400
+      ],
+      "records": [
+        {
+          "valid": true,
+          "W": 4571.079022516763,
+          "Q": 4571.079022516758,
+          "Qin": 6856.61853377514,
+          "eta": 0.6666666666666671,
+          "entropy": [
+            7.618465037527934,
+            -1.8461815672117775e-15,
+            -7.618465037527934,
+            0
+          ],
+          "tHotK": 900,
+          "tColdK": 300,
+          "volumeRatio": 2.5,
+          "pressureRatio": 2,
+          "points": [
+            65,
+            65,
+            65,
+            65
+          ]
+        },
+        {
+          "valid": true,
+          "W": 761.8465037527931,
+          "Q": 761.8465037527922,
+          "Qin": 3047.3860150111727,
+          "eta": 0.24999999999999997,
+          "entropy": [
+            7.61846503752793,
+            9.230907836058888e-16,
+            -7.618465037527934,
+            1.3846361754088331e-15
+          ],
+          "tHotK": 400,
+          "tColdK": 300,
+          "volumeRatio": 2.5,
+          "pressureRatio": 2,
+          "points": [
+            65,
+            65,
+            65,
+            65
+          ]
+        }
+      ]
+    },
+    "carnot-crossed-reservoirs": {
+      "initial": {
+        "valid": false,
+        "tHotK": 400,
+        "tColdK": 450
+      },
+      "control": "tHotK",
+      "values": [
+        450,
+        500
+      ],
+      "records": [
+        {
+          "valid": false,
+          "tHotK": 450,
+          "tColdK": 450
+        },
+        {
+          "valid": true,
+          "W": 380.9232518763955,
+          "Q": 380.9232518763954,
+          "Qin": 3809.232518763968,
+          "eta": 0.09999999999999966,
+          "entropy": [
+            7.618465037527936,
+            1.6154088713103052e-15,
+            -7.618465037527939,
+            3.2308177426206104e-15
+          ],
+          "tHotK": 500,
+          "tColdK": 450,
+          "volumeRatio": 2.5,
+          "pressureRatio": 2,
+          "points": [
+            65,
+            65,
+            65,
+            65
+          ]
+        }
+      ]
+    },
+    "rect-pv-thermo-cycle": {
+      "initial": {
+        "valid": true,
+        "W": 2993.206542535167,
+        "Q": 2993.2065425351666,
+        "Qin": 18707.540890844793,
+        "eta": 0.16,
+        "entropy": [
+          8.644719482465968,
+          16.38899812189126,
+          -8.644719482465968,
+          -16.388998121891262
+        ],
+        "tHotK": 600,
+        "tColdK": 300,
+        "volumeRatio": 2.2,
+        "pressureRatio": 2,
+        "points": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "control": "compressionRatioV2OverV1",
+      "values": [
+        1.4,
+        4
+      ],
+      "records": [
+        {
+          "valid": true,
+          "W": 997.7355141783883,
+          "Q": 997.7355141783883,
+          "Qin": 8730.1857490609,
+          "eta": 0.11428571428571425,
+          "entropy": [
+            8.644719482465968,
+            6.9939645835837165,
+            -8.644719482465968,
+            -6.993964583583714
+          ],
+          "tHotK": 600,
+          "tColdK": 300,
+          "volumeRatio": 1.4,
+          "pressureRatio": 2,
+          "points": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "valid": true,
+          "W": 7483.016356337916,
+          "Q": 7483.016356337917,
+          "Qin": 41156.58995985853,
+          "eta": 0.18181818181818185,
+          "entropy": [
+            8.644719482465968,
+            28.81573160821989,
+            -8.644719482465968,
+            -28.81573160821989
+          ],
+          "tHotK": 600,
+          "tColdK": 300,
+          "volumeRatio": 4,
+          "pressureRatio": 2,
+          "points": [
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "rect-pv-wide": {
+      "initial": {
+        "valid": true,
+        "W": 14966.03271267583,
+        "Q": 14966.032712675835,
+        "Qin": 63605.63902887228,
+        "eta": 0.2352941176470588,
+        "entropy": [
+          13.701556208962161,
+          28.81573160821989,
+          -13.701556208962165,
+          -28.81573160821989
+        ],
+        "tHotK": 600,
+        "tColdK": 300,
+        "volumeRatio": 4,
+        "pressureRatio": 3,
+        "points": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "control": "rectPressureRatio",
+      "values": [
+        1.4,
+        3.4
+      ],
+      "records": [
+        {
+          "valid": true,
+          "W": 2993.2065425351648,
+          "Q": 2993.2065425351648,
+          "Qin": 27687.160518450284,
+          "eta": 0.10810810810810807,
+          "entropy": [
+            4.196378750150231,
+            28.81573160821989,
+            -4.196378750150229,
+            -28.81573160821989
+          ],
+          "tHotK": 600,
+          "tColdK": 300,
+          "volumeRatio": 4,
+          "pressureRatio": 1.4,
+          "points": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "valid": true,
+          "W": 17959.239255210996,
+          "Q": 17959.23925521101,
+          "Qin": 72585.25865647779,
+          "eta": 0.2474226804123711,
+          "entropy": [
+            15.262552618854643,
+            28.81573160821989,
+            -15.262552618854643,
+            -28.81573160821989
+          ],
+          "tHotK": 600,
+          "tColdK": 300,
+          "volumeRatio": 4,
+          "pressureRatio": 3.4,
+          "points": [
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "photos": {
+    "kinetic-md-300-maxwell-t1.png": "bd4415783f7fe379cc881afd46d7d76c6eb1051b61c1ef8f8e276df295469b1a",
+    "kinetic-md-300-maxwell-t2p5.png": "20b9915d775fd623562206bfa9df22b644543c40cbfed19c79c49f37d29868ac",
+    "kinetic-md-300-maxwell-t4.png": "8ee50042a2ccab056cf8dc853fc453f9b52a1edef7bfd0148048b7ced4ef69e5",
+    "md-400-pollen-t1.png": "2f729aa390034231613e6121777df09e48e162975ce4fc891fb1e0a20686a38f",
+    "md-400-pollen-t2p5.png": "f2bf1a2f6cbfe9bf0d39e5dcbd6c78d15daa4c3a9ca68dc5944b9ae685653c5c",
+    "md-400-pollen-t4.png": "155223be02d6530346a1b2ed28775d043b8c0aff1535a9715a64b3fc10542153",
+    "md-fast-sample-t1.png": "64ccedb3f2785fc17dc508746df4290400146c5f45bffef4fdcf2c4f65a27a0e",
+    "md-fast-sample-t2p5.png": "29e7f9556808c4c44e0549582b3eb70f8530a276da218a9772c7842374ec03b5",
+    "md-fast-sample-t4.png": "6d40b09fa1f50a8aa5e1babac63d9ead8893f53e0a2f520976070a085ff7689e",
+    "carnot-ideal-cycle-default.png": "0409a4465e6ea89554828f60751c61c6419be6af7b9c19ef9f58bf762a741d1a",
+    "carnot-ideal-cycle-tHotK-900.png": "b32440a0f2e2de4c1304c2c53e81aedd9b315d1b20f3758c092637e608ee2234",
+    "carnot-ideal-cycle-tHotK-400.png": "c281db988665d90b2a38a619bb125e0679cadf71b7cb7ce9413d6542c1806285",
+    "carnot-crossed-reservoirs-default.png": "768695290f63475887468feee5495df1d0f519ebe21a96a2637125b53f0d4ca6",
+    "carnot-crossed-reservoirs-tHotK-450.png": "a359d6a8db3d614af3bbcff517f55211bc941072189f7ced110213fdbfe3b03a",
+    "carnot-crossed-reservoirs-tHotK-500.png": "6a5ffc15363331085c943f90923c15795712511b907bef779883f78974645d9b",
+    "rect-pv-thermo-cycle-default.png": "45661da91e37a28f2b7879cbb81a488fa5a2719f6f787eca0da85fb146f360a5",
+    "rect-pv-thermo-cycle-compressionRatioV2OverV1-1p4.png": "c55f7dddbbe2e4529e27057eabe1acfd9b0b6d58b683b4d12d92041907f382b4",
+    "rect-pv-thermo-cycle-compressionRatioV2OverV1-4.png": "19ae203922e70a8fa5b03405f0bd05f7a952d5db28d613f9a07d4af62d85a870",
+    "rect-pv-wide-default.png": "8c9bd046ddc76e4735422bf80311f3af7b51dae6319d2d4ffc3e23c4e7804239",
+    "rect-pv-wide-rectPressureRatio-1p4.png": "79787ddcc5edf6d84419ab9f2530e321d9f01d90598bca3a1f1ee0d71339e9ae",
+    "rect-pv-wide-rectPressureRatio-3p4.png": "94b4f079a0eb941bee2d26c76f20c29ae926126c32977e4f0fd68b001e7c6a34"
+  }
+}
