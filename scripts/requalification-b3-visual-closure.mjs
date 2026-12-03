@@ -29,6 +29,27 @@ let browser;
 try{
  browser=await launchBrowser();
  const page=await browser.newPage({viewport:{width:1920,height:1080},locale:'zh-CN',serviceWorkers:'block'});
+ await page.addInitScript(()=>{
+  const proto=CanvasRenderingContext2D.prototype,samples=new WeakMap();
+  for(const key of ['beginPath','moveTo','lineTo','closePath','stroke']){
+   const native=proto[key];
+   proto[key]=function(...args){
+    if(this.canvas.dataset.testid==='simulation-canvas'){
+     if(key==='beginPath')samples.set(this,{points:[],close:false});
+     const sample=samples.get(this);
+     if(sample){
+      if(key==='moveTo'||key==='lineTo')sample.points.push(args.slice(0,2));
+      if(key==='closePath')sample.close=true;
+      if(key==='stroke'&&sample.close&&sample.points.length===3&&['#7dd3fc','#0369a1'].includes(this.strokeStyle)){
+       const xs=sample.points.map(p=>p[0]),ys=sample.points.map(p=>p[1]);
+       window.pfPrismBody={left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys),viewport:[innerWidth,innerHeight]};
+      }
+     }
+    }
+    return native.apply(this,args);
+   };
+  }
+ });
  page.on('pageerror',e=>errors.push(e.message));
  page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))outside.push(r.url());});
  await page.goto(origin+'/PhysForge/?model='+model);
@@ -66,7 +87,14 @@ try{
   const detail=page.locator('details').filter({has:page.locator('summary').filter({hasText:'更多参数与图层'})});
   if(!await layer.isVisible()&&await detail.getAttribute('open')===null)await detail.locator('summary').click();
   const before=await pix();await layer.uncheck();await settle();assert.notEqual(await pix(),before);assert.deepEqual(await read(),after);
-  await layer.check();await settle();const frames=[...beforeFrames,await shot(id,'adjusted-studio')];
+  await layer.check();await settle();const frames=[...beforeFrames,await shot(id,'adjusted-studio')],prismBody={};
+  const measure=async(k,minWidth)=>{
+   const box=await page.evaluate(()=>window.pfPrismBody??null);
+   assert.ok(box&&box.right-box.left>=minWidth&&box.bottom>box.top,JSON.stringify(box));
+   assert.ok(Math.abs((box.right-box.left)/(box.bottom-box.top)-2*Math.tan(Math.PI/6))<.01);
+   prismBody[k]=box;
+  };
+  if(id==='prism-dispersion')await measure('workbench',185);
   const old=await view(),b=await canvas.boundingBox();assert.ok(b&&old);
   await page.mouse.move(b.x+b.width*.21,b.y+b.height*.24);await page.mouse.wheel(0,-125);await settle();const zoom=await view();
   assert.ok(zoom.scale>old.scale);await page.mouse.down();await page.mouse.move(b.x+b.width*.21+35,b.y+b.height*.24+17,{steps:8});await page.mouse.up();await settle();
@@ -79,11 +107,13 @@ try{
   }
   await page.setViewportSize({width:1280,height:720});await page.getByTestId('btn-fullscreen-speech').click();await settle();assert.deepEqual(await read(),after);
   frames.push(await shot(id,'compact-full'));
+  if(id==='prism-dispersion')await measure('compact',175);
   await page.getByTestId('btn-exit-fullscreen-speech').click();await page.setViewportSize({width:1920,height:1080});await theme('projector');
   await page.getByTestId('btn-fullscreen-speech').click();await settle();frames.push(await shot(id,'projector-initial'));
-  if(id==='tir-water-air'){
+  if(id==='prism-dispersion')await measure('projector1080p',300);
+  if(id==='tir-water-air'||id==='prism-dispersion'){
    await page.setViewportSize({width:3840,height:2160});await settle();assert.deepEqual(await read(),after);
-   frames.push(await shot(id,'projector-4k'));await page.setViewportSize({width:1920,height:1080});await settle();
+   frames.push(await shot(id,'projector-4k'));if(id==='prism-dispersion')await measure('projector4k',640);await page.setViewportSize({width:1920,height:1080});await settle();
   }
   const motion=[];let terminal=null;
   if(duration){
@@ -106,8 +136,16 @@ try{
    frames.push(await shot(id,'projector-terminal'));
   }
   await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();assert.deepEqual(await read(),terminal??after);
+  if(id==='prism-dispersion'){
+   const extras=page.getByTestId('param-slider-prismApexDeg');
+   for(const [angle,apex] of [[12,75],[81,30]]){
+    await ensure(extras);await extras.fill(String(apex));await ensure(input);await input.fill(String(angle));await settle();
+    assert.equal((await read()).incidentAngleDeg,angle);
+    frames.push(await shot(id,'edge-angle-'+angle));
+   }
+  }
   await selectPreset(page,id,true);await settle();assert.deepEqual(await read(),initial);
-  rows[id]={key,value,initial,after,frames,motion,terminal,lensDrag};
+  rows[id]={key,value,initial,after,frames,motion,terminal,lensDrag,prismBody};
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
  fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,rows,photos,errors,outside},null,2)+'\n');
