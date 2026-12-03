@@ -190,3 +190,5 @@
 
 - B1 二维标签 [同一生产 SHA 的云端回归](https://github.com/riyuewuxing/PhysForge/actions/runs/47057569600/artifacts/15694189901)通过。18 PNG 原图 SHA 和 36 标注盒逐一回读；原尺寸两调色板重看，半平面接续点、圆形出界的轨迹不再被文字压住。共同构建源 `e9fdce5`，首页 JavaScript 332,103 gzip 字节；未改变三维、引擎和物理钉点。三行仅提升为定向二维标注合格，保留完整视觉待签。
 - T08 新候选：[双路径导出/断网 2/2](https://github.com/riyuewuxing/PhysForge/actions/runs/47057641465) 含 1,280 项范围内全过；[独立页 6/6](https://github.com/riyuewuxing/PhysForge/actions/runs/47057641383) 42 页（38 动态、4 参数交互）。8 份归档与 46 张原图摘要已回读，保留在线/断网作用域、导出报告和 HTML 摘要，见 `v4-t08-post-b1-path-offline-evidence.json`。四档矩阵已改绑同一共享构建，未先签字。
+
+- T04 M03 增量（待精确 Actions 原图回读）：不重跑旧 H18/H19 早期关联速度、拉船自定义 75° 和拖拽取景。新增四项默认预设从临界前到终点的连续操作；解析给出船 80° 极限、梯上端及地、斜面端点、双绳最小安全余量 0.06 m，不把有限安全边界当成奇异点。在实际全屏核对临界时间、几何约束与来向速度；退出再点两次单步，状态读数精确保持，不据此声称骤停冲量。Dot Chromium 预检 12 张，GitHub 归档未回读。
