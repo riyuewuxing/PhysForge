@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
+import { mToMm } from '@physforge/physics-core';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import type { TelemetrySummary } from '../store/useClassroomStore.js';
@@ -108,13 +109,17 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       const max = field.max ?? 100;
       const progress = max > min ? Math.max(0, Math.min(100, ((numberValue - min) / (max - min)) * 100)) : 0;
       const decimals = String(field.step ?? '').split('.')[1]?.length ?? 1;
+      const showHallThicknessMm = plugin.meta.id === 'stse-em-devices-suite' &&
+        params.device === 'hall-sensor' && field.key === 'hallThicknessM';
       const shortLabel = plugin.meta.id==='builder-circuit-mna' && params.topology==='divider-lamp' && field.key==='sliderR' ? '滑片下段 Rₚ' : field.label.replace(/（[^）]*）/g, '');
       return (
         <div key={field.key} className="space-y-0.5">
           <div className="flex items-baseline justify-between gap-2 text-[11px] font-medium">
             <label htmlFor={`param-${field.key}`} className="min-w-0 truncate text-slate-300">{shortLabel}</label>
             <span data-testid={`param-value-${field.key}`} className="shrink-0 font-mono tabular-nums text-slate-100">
-              {plugin.meta.id==='builder-circuit-mna'&&field.key==='capacitance'&&numberValue<.01?numberValue.toPrecision(6):numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}
+              {showHallThicknessMm
+                ? `${mToMm(numberValue).toFixed(2)} mm`
+                : <>{plugin.meta.id==='builder-circuit-mna'&&field.key==='capacitance'&&numberValue<.01?numberValue.toPrecision(6):numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}</>}
             </span>
           </div>
           <input
