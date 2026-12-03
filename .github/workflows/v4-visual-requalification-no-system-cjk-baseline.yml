@@ -1,0 +1,100 @@
+name: V4 private-scope exact no-system-CJK baseline of public PhysForge
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths: ['.github/workflows/v4-visual-requalification-no-system-cjk-baseline.yml', 'scripts/requalification-b4-no-system-cjk.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: root
+            base: '/'
+          - label: pages
+            base: '/PhysForge/'
+    env:
+      PHYSFORGE_CJK_MODE: expect-missing-baseline
+      PHYSFORGE_CJK_BASE: ${{ matrix.base }}
+      PHYSFORGE_PRODUCT_SHA: c031350ffbe67957265386a2b4aafe30667e57b3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c031350ffbe67957265386a2b4aafe30667e57b3
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        if: matrix.label == 'pages'
+        with:
+          name: requalification-t02-dist
+          run-id: 47224874252
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Independently build exact root release path
+        if: matrix.label == 'root'
+        env:
+          VITE_BASE_PATH: '/'
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const root='apps/web/dist',hash=b=>createHash('sha256').update(b).digest('hex');
+          function walk(dir) {
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+              .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          }
+          const p={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,indexSha256:hash(fs.readFileSync(root+'/index.html')),distSha256:hash(JSON.stringify(walk(root)))};
+          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(p,null,2));
+          JS
+      - name: Use an explicit isolated Latin-only fontconfig inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/physforge-font-control"
+          mkdir -p "$dir/fonts" "$dir/cache"
+          cp /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf "$dir/fonts/"
+          cp /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf "$dir/fonts/"
+          cat > "$dir/fonts.conf" <<EOF
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+          <fontconfig>
+            <dir>$dir/fonts</dir>
+            <cachedir>$dir/cache</cachedir>
+          </fontconfig>
+          EOF
+          printf 'FONTCONFIG_FILE=%s\n' "$dir/fonts.conf" >> "$GITHUB_ENV"
+          FONTCONFIG_FILE="$dir/fonts.conf" fc-cache -f
+          test -x "$(command -v google-chrome)"
+      - name: Capture no-system-glyph control without font injection
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/requalification-b4-no-system-cjk
+          if [[ "${{ matrix.label }}" == pages ]]; then export PHYSFORGE_PRODUCT_DIST_SHA256=5f37d6e125e2927cd9c84003ca5ece3086cea4585a8a26ff528210a5871ea18e; fi
+          node scripts/requalification-b4-no-system-cjk.mjs 2>&1 | tee artifacts/requalification-b4-no-system-cjk/workflow.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-B4-no-system-cjk-baseline-${{ matrix.label }}
+          path: artifacts/requalification-b4-no-system-cjk/
+          if-no-files-found: error
+          retention-days: 14
