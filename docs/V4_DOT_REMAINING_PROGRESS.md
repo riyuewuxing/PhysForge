@@ -276,3 +276,7 @@
 - E08 [七预设稳态与无源受端边界](https://github.com/riyuewuxing/PhysForge/actions/runs/47113283565/artifacts/15724101012)通过：39 个真实控件状态和 38 张原图已验。含开路有压无流、并入支路、零线路电阻、并联负载与原边压降；500 V/50 Ω 的临界功率为 5 kW，10 kW 正确拒绝；改为 1000 V 后在 20 kW 再达边界、25 kW 正确拒绝、15 kW 恢复。两临界均不伪造 220 V 母线。四档实际绘字证实同一标题 13 CSS px、受端电压 12 CSS px，从 720p 到 4K 不变；4K 等比例原图中主体放大而文字过小，E08 严格目视暂未签。索引 `docs/v4-e08-grid-branch-exact-evidence.json`。T05 定向 70/92（76.1%），总体定向 183/258（70.9%），严格 0/258。
 
 - E08 大屏补修（云端待回读）：只调整 Transformer Canvas 的 CSS 像素字号与线宽，不动稳态模型、世界几何或导出语义。紧凑保持标题/正文 13/12 px；本轮云电脑实际绘字 1080p 为 17/13、1440p 为 23/17、4K 为 33/23；31 张真实工作台／全屏与投影主题原图的关键字形未重叠或进入宿主遮挡区。类型检查、构建及 E08 单文件 15 测本轮通过；这是预检，不提前签署严格视觉。新产品变更后，T08 需重新与 GitHub 固定生产 SHA 对齐。
+
+- E08 [字号修复精确云端证据](https://github.com/riyuewuxing/PhysForge/actions/runs/47113889436/artifacts/15724620134)已回读：31 张原图和 15 项实际发现的 E08 单测；同源构建确认全屏 13/17/23/33 px 标题与 12/13/17/23 px 典型读数，较矮工作台标题按可用画布为 16 或 22 px。样本未见关键绘字溢出、相互遮挡或撞到公式、标题、控制条；不等同全操作和实际投影。候选生产 SHA `77286f1`，[构建 47113889436](https://github.com/riyuewuxing/PhysForge/actions/runs/47113889436)；E08 和 build 任务已过，其他包按实际结果计。T08 精确锁定的新 [双路径 47114130523](https://github.com/riyuewuxing/PhysForge/actions/runs/47114130523)、[独立页 47114130562](https://github.com/riyuewuxing/PhysForge/actions/runs/47114130562) 与 [四档矩阵 47114130541](https://github.com/riyuewuxing/PhysForge/actions/runs/47114130541) 已启动，待回读。
+
+- E05 六个剩余预设（GitHub 待回读）：三角线框四个面积/切割边界，矩形无重力仅跨入上边界并渐近停下；另四个转动预设扫完整周，区分真实磁通与扫掠量，校验正反向力矩和驱动功/热。Dot Chromium 对本次固定构建已通过，待原图回读后计数。
