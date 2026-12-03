@@ -7,7 +7,7 @@ import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
 // Numeric force control only. The other four E04 presets and long physics
 // traces retain the existing six-preset evidence; nothing here re-signs them.
-const candidate='8048394782d7d4d2d924ae49f1aa91d95d7ea704';
+const candidate='0cab67c9400afdc1d2c0f23f37d51c8dbe519e1a';
 const script='scripts/requalification-e04-numeric-force.mjs';
 const model='em-induction-double-rod';
 const presets=[
@@ -45,13 +45,13 @@ function checkedBuild() {
   return {source,scriptSha256:digest(scriptBytes),build};
 }
 
-// Adapt the six-preset matrix's Canvas call logger: record only the two
-// force strings, the actual control marker and hover-card box per paint.
+// Adapt the six-preset matrix's Canvas logger: record the two force strings,
+// the draggable marker/card, and the magnetic glyphs the model really strokes.
 function installTrace() {
   const frames=new WeakMap();
   let serial=0;
   const p=CanvasRenderingContext2D.prototype;
-  const {fillRect,roundRect,arc,fillText}=p;
+  const {fillRect,roundRect,arc,fillText,beginPath,moveTo,lineTo,stroke}=p;
   const canvasSelector='[data-testid="simulation-canvas"]';
   const toPoint=(m,x,y)=>({x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f});
   const toBox=(m,x,y,w,h)=>{
@@ -63,9 +63,49 @@ function installTrace() {
     if(this.canvas?.dataset?.testid==='simulation-canvas'&&x===0&&y===0){
       const m=this.getTransform();
       if(Math.abs(m.a*w-this.canvas.width)<2&&Math.abs(m.d*h-this.canvas.height)<2)
-        frames.set(this.canvas,{serial:++serial,numeric:[],arrows:[],marker:null,rounded:null});
+        frames.set(this.canvas,{serial:++serial,numeric:[],arrows:[],marker:null,rounded:null,field:[],fieldPath:null});
     }
     return fillRect.apply(this,arguments);
+  };
+  // Match the E04 producer's pen and its two diagonal segments. Call through
+  // to native Canvas: the logger never paints or replaces a field mark.
+  const same=(a,b)=>Math.abs(a-b)<1e-5;
+  const isFieldPen=ctx=>ctx.lineCap==='round'&&same(ctx.lineWidth,1.4)&&
+    ((ctx.strokeStyle==='#64748b'&&same(ctx.globalAlpha,.86))||
+     (ctx.strokeStyle==='#94a3b8'&&same(ctx.globalAlpha,.46)));
+  p.beginPath=function(){
+    const f=frames.get(this.canvas);
+    if(f)f.fieldPath=isFieldPen(this)?[]:null;
+    return beginPath.apply(this,arguments);
+  };
+  const capturePoint=(ctx,op,x,y)=>{
+    const points=frames.get(ctx.canvas)?.fieldPath;
+    if(points&&points.length<5)points.push({op,x,y});
+  };
+  p.moveTo=function(x,y){
+    capturePoint(this,'M',x,y);
+    return moveTo.apply(this,arguments);
+  };
+  p.lineTo=function(x,y){
+    capturePoint(this,'L',x,y);
+    return lineTo.apply(this,arguments);
+  };
+  p.stroke=function(){
+    const result=stroke.apply(this,arguments);
+    const f=frames.get(this.canvas),points=f?.fieldPath;
+    if(!arguments.length&&points?.length===4&&isFieldPen(this)){
+      const [a,b,c,d]=points;
+      if(a.op==='M'&&b.op==='L'&&c.op==='M'&&d.op==='L'&&
+          same(b.x-a.x,8)&&same(b.y-a.y,8)&&same(c.x,b.x)&&same(c.y,a.y)&&same(d.x,a.x)&&same(d.y,b.y)){
+        const m=this.getTransform(),pad=this.lineWidth/2;
+        f.field.push({center:toPoint(m,(a.x+b.x)/2,(a.y+b.y)/2),
+          bounds:toBox(m,a.x-pad,a.y-pad,b.x-a.x+2*pad,b.y-a.y+2*pad),
+          segments:points.map(q=>({...toPoint(m,q.x,q.y),op:q.op})),style:this.strokeStyle,
+          alpha:this.globalAlpha,lineWidthBacking:this.lineWidth*Math.hypot(m.a,m.b),composite:this.globalCompositeOperation});
+      }
+    }
+    if(f)f.fieldPath=null;
+    return result;
   };
   p.arc=function(x,y,r,start,end){
     const f=frames.get(this.canvas);
@@ -113,6 +153,8 @@ function installTrace() {
         marker:point(m.marker),card:box(m.card)});
       return {serial:f.serial,state:JSON.parse(c.dataset.inductionRendered||'null'),view:JSON.parse(c.dataset.inductionView||'null'),
         autoFit:c.dataset.inductionAutoFit==='true',numeric:f.numeric.map(label),arrows:f.arrows.map(label),
+        field:f.field.map(q=>({...q,center:point(q.center),bounds:box(q.bounds),
+          segments:q.segments.map(point),lineWidthCss:q.lineWidthBacking*sx})),
         canvas:{x:rect.left,y:rect.top,width:rect.width,height:rect.height,dpr:devicePixelRatio},
         viewport:[innerWidth,innerHeight],theme:document.documentElement.dataset.theme,cursor:c.style.cursor};
     }
@@ -149,6 +191,42 @@ function contains(outer,inner,tolerance=.8) {
     inner.left>=outer.left-tolerance&&inner.right<=outer.right+tolerance&&
     inner.top>=outer.top-tolerance&&inner.bottom<=outer.bottom+tolerance;
 }
+function checkFieldClearance(f,annotation,where) {
+  assert.ok(f.state.magneticB>0,where+': these presets must show the positive-B crosses');
+  assert.equal(f.field.length,21,where+': 7 columns × 3 rows of native Canvas strokes');
+  const {width,height,scale,offsetX,offsetY}=f.view;
+  const ppm=Math.min(width,height)*.24*scale;
+  const sx=f.canvas.width/width,sy=f.canvas.height/height;
+  const high=.32*Math.max(f.state.railWidth,f.state.rodMode==='double'?(f.state.railWidth2||f.state.railWidth):f.state.railWidth);
+  const canvas={left:0,right:f.canvas.width,top:0,bottom:f.canvas.height};
+  const picked=new Set();
+  let nearest=null,reference=null,minGapCss=Infinity;
+  for(let col=-3;col<=3;col++)for(const y of [-high,0,high]){
+    const world={x:col*.6,y};
+    const xCss=(width*.45+offsetX+world.x*ppm)*sx,yCss=(height*.5+offsetY-y*ppm)*sy;
+    // The projection is an independent identity check, not a substitute
+    // for the measured stroke bounds used in the separation test below.
+    const matches=f.field.flatMap((q,i)=>Math.hypot(q.center.x-xCss,q.center.y-yCss)<=.5?[i]:[]);
+    assert.equal(matches.length,1,where+': missing/duplicate projected field mark '+JSON.stringify(world));
+    const i=matches[0],q=f.field[i];
+    assert.ok(!picked.has(i),where+': reused stroke for a second field point');
+    picked.add(i);
+    assert.ok(contains(canvas,q.bounds),where+': field stroke outside the fitted canvas');
+    assert.equal(q.style,f.theme==='projector'?'#64748b':'#94a3b8',where+': actual field pen');
+    near(q.alpha,f.theme==='projector'?.86:.46,1e-5,where+': actual field opacity');
+    near(q.lineWidthCss,1.4,.08,where+': measured stroke thickness');
+    assert.equal(q.composite,'source-over',where+': field marks must be drawn, not a knockout');
+    const dx=Math.max(0,annotation.left-q.bounds.right,q.bounds.left-annotation.right);
+    const dy=Math.max(0,annotation.top-q.bounds.bottom,q.bounds.top-annotation.bottom);
+    const gap=Math.hypot(dx,dy);
+    if(gap<minGapCss){minGapCss=gap;nearest={world,center:q.center,bounds:q.bounds};}
+    if(y===0&&col===(f.state.rodMode==='single'?1:2))reference={world,center:q.center,bounds:q.bounds};
+  }
+  assert.equal(picked.size,21,where+': not 21 unique source strokes');
+  assert.ok(minGapCss>=3,where+': closest measured field-stroke box is only '+minGapCss+' CSS px away');
+  return {count:picked.size,minGapCss,nearest,reference};
+}
+
 function checkLabel(f,n,hover,where) {
   const {width,height}=f.view;
   const density=Math.min(width/1600,height/850);
@@ -175,8 +253,25 @@ function checkLabel(f,n,hover,where) {
   }else{
     assert.equal(numeric.card,null,where+': idle should have no tooltip');
     near(numeric.anchor.x-numeric.marker.x,10,1,where+': idle horizontal offset');
-    near(numeric.anchor.y-numeric.marker.y,4,1,where+': idle baseline offset');
   }
+  const annotation=hover?numeric.card:numeric.ink;
+  assert.ok(annotation.bottom<=numeric.marker.y-7.8,where+': label/card approaches the center field row');
+  return checkFieldClearance(f,annotation,where);
+}
+
+async function referenceCrossPixels(page,f,field,where) {
+  const pixels=await page.evaluate(({x,y})=>{
+    const c=document.querySelector('[data-testid="simulation-canvas"]'),rect=c.getBoundingClientRect();
+    const ix=Math.floor(x*c.width/rect.width),iy=Math.floor(y*c.height/rect.height);
+    const rgba=c.getContext('2d').getImageData(ix-1,iy-1,3,3).data;
+    return Array.from({length:9},(_,i)=>Array.from(rgba.slice(i*4,i*4+4)));
+  },field.reference.center);
+  // These former-overlap spots have plain theme paper/background; require
+  // real blue-gray stroke pixels there as well as the native stroke record.
+  const grayHits=pixels.filter(([r,g,b,a])=>a===255&&g-r>=5&&b-g>=7&&b-r>=18&&
+    (f.theme==='projector'?r>=100&&r<200:r>38&&r<113)).length;
+  assert.ok(grayHits>=1,where+': no blue-gray field ink at the original cross center');
+  return {world:field.reference.world,canvasCenter:field.reference.center,pixels,grayHits};
 }
 
 async function changeTheme(page,target) {
@@ -205,9 +300,24 @@ async function startPausedSample(page,preset) {
   await play.click();
   await settle(page);
   assert.equal(await play.getAttribute('aria-label'),'运行');
+  const livePaused=(await readLabel(page,preset.startN,false)).state;
+  assert.ok(livePaused.t>=.45&&livePaused.v1>0);
+
+  // Reproduce the t=0.5 hold from run 47191515390 exactly. Keep the real
+  // play/pause check above; use 30 native 1/60 s UI steps for the comparison.
+  await page.getByTestId('btn-reset').click();
+  await settle(page);
+  assert.deepEqual((await readLabel(page,preset.startN,false)).state,initial.state,'Reset before the exact 4K hold');
+  const step=page.getByTestId('btn-step');
+  for(let i=1;i<=30;i++){
+    await step.click();
+    await page.waitForFunction(t=>Math.abs((window.__pfE04NumericForce.read()?.state?.t??-1)-t)<1e-7,i/60);
+  }
   const paused=(await readLabel(page,preset.startN,false)).state;
-  assert.ok(paused.t>=.45&&paused.v1>0);
-  return {initial:initial.state,paused};
+  near(paused.t,.5,1e-7,'Exact retained comparison pose');
+  const oracle=expectedStep(preset,preset.startN,.5);
+  for(const key of ['v1','v2','current'])near(paused[key],oracle[key],2e-6,'Retained comparison physics: '+key);
+  return {initial:initial.state,livePaused,paused,exactSteps:30};
 }
 
 function expectedStep(preset,F,t) {
@@ -240,7 +350,7 @@ async function dragCheck(page,preset,initial,shot,status) {
   const before=await paramValues(page);
   assert.equal(before.externalForce,preset.startN.toFixed(1)+' N');
   const held=await hoverControl(page,idle,preset.startN);
-  checkLabel(held,preset.startN,true,preset.id+' drag start');
+  status.startField=checkLabel(held,preset.startN,true,preset.id+' drag start');
   const from=center(held),{width,height,scale}=held.view;
   // This is the public 2-D ruler scale, not the drawn force-arrow length.
   const cssPxPerM=Math.min(width,height)*.24*scale*held.canvas.width/width;
@@ -275,7 +385,7 @@ async function dragCheck(page,preset,initial,shot,status) {
   near(changed.view.scale,held.view.scale,1e-6,'Handle drag is not a zoom');
   near(changed.view.offsetX,held.view.offsetX,1,'Handle drag is not a horizontal pan');
   near(changed.view.offsetY,held.view.offsetY,1,'Handle drag is not a vertical pan');
-  checkLabel(changed,preset.targetN,false,preset.id+' drag result');
+  status.resultField=checkLabel(changed,preset.targetN,false,preset.id+' drag result');
   await shot(page,preset.id+'-1080p-after-real-drag.png');
 
   await page.getByTestId('btn-step').click();
@@ -290,8 +400,11 @@ async function dragCheck(page,preset,initial,shot,status) {
 }
 
 const report={candidate,scope:{model,presets:presets.map(p=>p.id),sizes,themes,modes,
-  previousSixPresetRun:47178107220,claim:'Directed numeric force readout, tooltip and real mouse drag only. No full visual or model sign-off.'},
-  status:'NOT_RUN',browser:null,rows:[],drags:[],photos:{},errors:[],external:[],pageErrors:[]};
+  previousSixPresetRun:47178107220,previousNumericRun:47191515390,
+  fieldProducer:'em-induction-double-rod native Canvas: plugin.ts railsAndField stroke calls + diagramGeometry.ts inductionFieldPoints',
+  countScope:'21 expected only here: nonzero positive B with railsAndField active in the two fitted 2-D force presets. Count records real on-canvas stroke boxes, not a claim every mark is unobscured by all apparatus.',
+  claim:'Directed numeric readout, tooltip, field-cross clearance and real mouse drag only. No full visual or model sign-off.'},
+  status:'NOT_RUN',browser:null,samples:[],rows:[],drags:[],photos:{},errors:[],external:[],pageErrors:[]};
 let server,browser;
 const shot=async(page,name)=>{
   const png=await page.screenshot({path:path.join(out,name)});
@@ -320,6 +433,7 @@ try{
       await page.addInitScript(installTrace);
       await page.goto(origin+'/PhysForge/?model='+model);
       const baseline=await startPausedSample(page,preset);
+      report.samples.push({preset:preset.id,...baseline});
       for(const [width,height] of sizes){
         await page.setViewportSize({width,height});
         await page.getByTestId('btn-reset-view').click();
@@ -327,7 +441,7 @@ try{
           await changeTheme(page,theme);
           for(const mode of modes){
             context=[preset.id,width+'x'+height,theme,mode].join('-');
-            const row={preset:preset.id,width,height,theme,mode,idle:null,hover:null,photos:[]};
+            const row={preset:preset.id,width,height,theme,mode,idle:null,hover:null,field:{},referenceCrossPixels:{},photos:[]};
             report.rows.push(row);
             const exit=page.getByTestId('btn-exit-fullscreen-speech');
             try{
@@ -339,10 +453,14 @@ try{
               await settle(page);
               const idle=row.idle=await readLabel(page,preset.startN,false);
               if(width===3840)row.photos.push(await shot(page,context+'-idle.png'));
-              checkLabel(idle,preset.startN,false,context+' idle');
+              row.field.idle=checkLabel(idle,preset.startN,false,context+' idle');
+              if(width===3840&&mode==='fullscreen')row.referenceCrossPixels.idle=
+                await referenceCrossPixels(page,idle,row.field.idle,context+' idle');
               const hover=row.hover=await hoverControl(page,idle,preset.startN);
               if(width===3840)row.photos.push(await shot(page,context+'-hover.png'));
-              checkLabel(hover,preset.startN,true,context+' hover');
+              row.field.hover=checkLabel(hover,preset.startN,true,context+' hover');
+              if(width===3840&&mode==='fullscreen')row.referenceCrossPixels.hover=
+                await referenceCrossPixels(page,hover,row.field.hover,context+' hover');
               for(const f of [idle,hover]){
                 assert.deepEqual(f.viewport,[width,height]);
                 assert.equal(f.theme,theme);
@@ -374,11 +492,17 @@ try{
   assert.deepEqual(report.pageErrors,[]);
   assert.deepEqual(report.external,[],'Unexpected external network attempt');
   assert.equal(report.rows.length,24);
-  assert.ok(report.rows.every(r=>r.hover));
+  assert.ok(report.rows.every(r=>r.hover&&r.field.idle&&r.field.hover));
+  const focused=report.rows.filter(r=>r.width===3840&&r.mode==='fullscreen');
+  assert.equal(focused.length,4,'Both force presets in both actual 4K fullscreen themes');
+  assert.ok(focused.every(r=>r.referenceCrossPixels.idle?.grayHits&&r.referenceCrossPixels.hover?.grayHits));
+  assert.equal(report.samples.length,2);
+  report.minimumMeasuredFieldGapCss=Math.min(...report.rows.flatMap(r=>[r.field.idle.minGapCss,r.field.hover.minGapCss]));
+  report.minimumMeasured4kFullscreenFieldGapCss=Math.min(...focused.flatMap(r=>[r.field.idle.minGapCss,r.field.hover.minGapCss]));
   assert.equal(report.drags.length,2);
   assert.ok(report.drags.every(r=>r.step));
   assert.equal(Object.keys(report.photos).length,18,'16 original 4K layout images and two post-drag originals');
-  report.status='PASS_E04_NUMERIC_FORCE_BROWSER_SCOPE_ONLY_NOT_STRICT_SIGNOFF';
+  report.status='PASS_E04_NUMERIC_FORCE_AND_FIELD_CLEARANCE_BROWSER_ONLY_NOT_STRICT_SIGNOFF';
 }catch(error){
   report.status='FAIL_E04_NUMERIC_FORCE_BROWSER_SCOPE';
   report.errors.push({context:'global',error:String(error?.stack??error)});
