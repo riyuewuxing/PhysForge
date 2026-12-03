@@ -1,0 +1,651 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540",
+  "archiveSha256": "c4d31bd69b00da993250a83be929b78c6e425fe5a1d7bf543e3095ac7c737f81",
+  "reportSha256": "4835237521151c4fed6d0cb221b7e9467ffe0115b212909301962d17cfccab81",
+  "scope": "Actual browser Canvas samples covering >2 generated electrical cycles per preset, plus snapshots. Not separate visual animation clip, strict full visual or real device qualification.",
+  "source": "44279036b6dbd109f2f3ead66a554514a173bf55",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.36",
+  "summary": {
+    "sine-ac-neutral-plane": {
+      "mode": "sine",
+      "sampleCount": 63,
+      "range": [
+        0,
+        1.0624999999999976
+      ],
+      "largestGapS": 0.049999999999999996,
+      "boundaryBrackets": [],
+      "studio": {
+        "state": {
+          "t": 1.0624999999999976,
+          "waveform": "sine",
+          "freqHz": 2,
+          "dutyCycleD": 0.5,
+          "loadR": 10,
+          "fluxWb": 0.07071067811865693,
+          "fluxLinkageWbTurn": 0.7071067811865693,
+          "sourceEmfV": 8.885765876316459,
+          "uInstV": 8.885765876316459,
+          "uRmsV": 8.885765876316732,
+          "uPeakV": 12.566370614359172,
+          "loadPeakAbsV": 12.566370614359172,
+          "currentA": 0.8885765876316458,
+          "pInstW": 7.895683520871001,
+          "pAvgW": 7.895683520871486,
+          "jouleHeatJ": 8.075004475566969,
+          "referencePhase": 0.12499999999999512
+        },
+        "labels": {
+          "uInstV": "8.886 V",
+          "uRmsV": "8.886 V",
+          "currentA": "0.889 A",
+          "pInstW": "7.896 W",
+          "pAvgW": "7.896 W",
+          "jouleHeatJ": "8.075 J"
+        }
+      },
+      "photoBracket": []
+    },
+    "half-wave-rectifier-rms": {
+      "mode": "half-wave",
+      "sampleCount": 65,
+      "range": [
+        0,
+        1.0624999999999976
+      ],
+      "largestGapS": 0.020833333333333398,
+      "boundaryBrackets": [],
+      "studio": {
+        "state": {
+          "t": 1.0624999999999976,
+          "waveform": "half-wave",
+          "freqHz": 2,
+          "dutyCycleD": 0.5,
+          "loadR": 10,
+          "fluxWb": 0.07071067811865693,
+          "fluxLinkageWbTurn": 0.7071067811865693,
+          "sourceEmfV": 8.885765876316459,
+          "uInstV": 8.885765876316459,
+          "uRmsV": 6.283185307179585,
+          "uPeakV": 12.566370614359172,
+          "loadPeakAbsV": 12.566370614359172,
+          "currentA": 0.8885765876316458,
+          "pInstW": 7.895683520871001,
+          "pAvgW": 3.947841760435742,
+          "jouleHeatJ": 4.127162715131222,
+          "referencePhase": 0.12499999999999512
+        },
+        "labels": {
+          "uInstV": "8.886 V",
+          "uRmsV": "6.283 V",
+          "currentA": "0.889 A",
+          "pInstW": "7.896 W",
+          "pAvgW": "3.948 W",
+          "jouleHeatJ": "4.127 J"
+        }
+      },
+      "photoBracket": []
+    },
+    "full-wave-rectifier-rms": {
+      "mode": "full-wave",
+      "sampleCount": 65,
+      "range": [
+        0,
+        1.0624999999999976
+      ],
+      "largestGapS": 0.02083333333333326,
+      "boundaryBrackets": [],
+      "studio": {
+        "state": {
+          "t": 1.0624999999999976,
+          "waveform": "full-wave",
+          "freqHz": 2,
+          "dutyCycleD": 0.5,
+          "loadR": 10,
+          "fluxWb": 0.07071067811865693,
+          "fluxLinkageWbTurn": 0.7071067811865693,
+          "sourceEmfV": 8.885765876316459,
+          "uInstV": 8.885765876316459,
+          "uRmsV": 8.885765876316732,
+          "uPeakV": 12.566370614359172,
+          "loadPeakAbsV": 12.566370614359172,
+          "currentA": 0.8885765876316458,
+          "pInstW": 7.895683520871001,
+          "pAvgW": 7.895683520871486,
+          "jouleHeatJ": 8.075004475566969,
+          "referencePhase": 0.12499999999999512
+        },
+        "labels": {
+          "uInstV": "8.886 V",
+          "uRmsV": "8.886 V",
+          "currentA": "0.889 A",
+          "pInstW": "7.896 W",
+          "pAvgW": "7.896 W",
+          "jouleHeatJ": "8.075 J"
+        }
+      },
+      "photoBracket": []
+    },
+    "duty-square-wave-rms": {
+      "mode": "duty-square",
+      "sampleCount": 65,
+      "range": [
+        0,
+        1.0624999999999976
+      ],
+      "largestGapS": 0.020833333333333398,
+      "boundaryBrackets": [
+        {
+          "target": 0.125,
+          "direction": "fall",
+          "left": {
+            "t": 0.11666666666666665,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": 0.010452846326765368,
+            "fluxLinkageWbTurn": 0.10452846326765368,
+            "sourceEmfV": 12.497530721292657,
+            "uInstV": 12.566370614359172,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2566370614359172,
+            "pInstW": 15.791367041742973,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.8423261548700134,
+            "referencePhase": 0.2333333333333333
+          },
+          "right": {
+            "t": 0.12916666666666665,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": -0.0052335956242943625,
+            "fluxLinkageWbTurn": -0.052335956242943626,
+            "sourceEmfV": 12.549148840171048,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178718,
+            "referencePhase": 0.2583333333333333
+          }
+        },
+        {
+          "target": 0.5,
+          "direction": "rise",
+          "left": {
+            "t": 0.49999999999999944,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": 0.1,
+            "fluxLinkageWbTurn": 1,
+            "sourceEmfV": -9.236730665897584e-14,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178718,
+            "referencePhase": 0.9999999999999989
+          },
+          "right": {
+            "t": 0.516666666666666,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": 0.09781476007338073,
+            "fluxLinkageWbTurn": 0.9781476007338074,
+            "sourceEmfV": 2.6126953618739255,
+            "uInstV": 12.566370614359172,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2566370614359172,
+            "pInstW": 15.791367041742973,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 2.237110330913579,
+            "referencePhase": 0.033333333333332105
+          }
+        },
+        {
+          "target": 0.625,
+          "direction": "fall",
+          "left": {
+            "t": 0.6166666666666657,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": 0.01045284632676656,
+            "fluxLinkageWbTurn": 0.1045284632676656,
+            "sourceEmfV": 12.497530721292641,
+            "uInstV": 12.566370614359172,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2566370614359172,
+            "pInstW": 15.791367041742973,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 3.816247035087875,
+            "referencePhase": 0.2333333333333314
+          },
+          "right": {
+            "t": 0.6333333333333323,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": -0.010452846326764053,
+            "fluxLinkageWbTurn": -0.10452846326764054,
+            "sourceEmfV": 12.497530721292675,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 3.9478417604357485,
+            "referencePhase": 0.2666666666666646
+          }
+        },
+        {
+          "target": 1,
+          "direction": "rise",
+          "left": {
+            "t": 0.9999999999999977,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": 0.1,
+            "fluxLinkageWbTurn": 1,
+            "sourceEmfV": -3.713967864996664e-13,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 3.9478417604357485,
+            "referencePhase": 0.9999999999999953
+          },
+          "right": {
+            "t": 1.0166666666666644,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": 0.09781476007338116,
+            "fluxLinkageWbTurn": 0.9781476007338117,
+            "sourceEmfV": 2.6126953618736684,
+            "uInstV": 12.566370614359172,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2566370614359172,
+            "pInstW": 15.791367041742973,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 4.211031211131428,
+            "referencePhase": 0.033333333333328774
+          }
+        }
+      ],
+      "studio": {
+        "state": {
+          "t": 1.0624999999999976,
+          "waveform": "duty-square",
+          "freqHz": 2,
+          "dutyCycleD": 0.25,
+          "loadR": 10,
+          "fluxWb": 0.07071067811865693,
+          "fluxLinkageWbTurn": 0.7071067811865693,
+          "sourceEmfV": 8.885765876316459,
+          "uInstV": 12.566370614359172,
+          "uRmsV": 6.283185307179585,
+          "uPeakV": 12.566370614359172,
+          "loadPeakAbsV": 12.566370614359172,
+          "currentA": 1.2566370614359172,
+          "pInstW": 15.791367041742973,
+          "pAvgW": 3.947841760435742,
+          "jouleHeatJ": 4.934802200544647,
+          "referencePhase": 0.12499999999999512
+        },
+        "labels": {
+          "uInstV": "12.566 V",
+          "uRmsV": "6.283 V",
+          "currentA": "1.257 A",
+          "pInstW": "15.791 W",
+          "pAvgW": "3.948 W",
+          "jouleHeatJ": "4.935 J"
+        }
+      },
+      "photoBracket": [
+        {
+          "phase": "before",
+          "state": {
+            "t": 0.06666666666666667,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": 0.06691306063588583,
+            "fluxLinkageWbTurn": 0.6691306063588582,
+            "sourceEmfV": 9.338633297092201,
+            "uInstV": 12.566370614359172,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2566370614359172,
+            "pInstW": 15.791367041742973,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.0527578027828648,
+            "referencePhase": 0.13333333333333333
+          },
+          "labels": {
+            "uInstV": "12.566 V",
+            "uRmsV": "6.283 V",
+            "currentA": "1.257 A",
+            "pInstW": "15.791 W",
+            "pAvgW": "3.948 W",
+            "jouleHeatJ": "1.053 J"
+          }
+        },
+        {
+          "phase": "after",
+          "state": {
+            "t": 0.14583333333333337,
+            "waveform": "duty-square",
+            "freqHz": 2,
+            "dutyCycleD": 0.25,
+            "loadR": 10,
+            "fluxWb": -0.02588190451025211,
+            "fluxLinkageWbTurn": -0.2588190451025211,
+            "sourceEmfV": 12.138181919129549,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178718,
+            "referencePhase": 0.29166666666666674
+          },
+          "labels": {
+            "uInstV": "0.000 V",
+            "uRmsV": "6.283 V",
+            "currentA": "0.000 A",
+            "pInstW": "0.000 W",
+            "pAvgW": "3.948 W",
+            "jouleHeatJ": "1.974 J"
+          }
+        }
+      ]
+    },
+    "sawtooth-wave-rms": {
+      "mode": "sawtooth",
+      "sampleCount": 65,
+      "range": [
+        0,
+        1.0624999999999976
+      ],
+      "largestGapS": 0.020833333333333398,
+      "boundaryBrackets": [
+        {
+          "target": 0.5,
+          "direction": "fall",
+          "left": {
+            "t": 0.49999999999999944,
+            "waveform": "sawtooth",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": 0.1,
+            "fluxLinkageWbTurn": 1,
+            "sourceEmfV": -9.236730665897584e-14,
+            "uInstV": 12.566370614359144,
+            "uRmsV": 7.2551974569362665,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2566370614359144,
+            "pInstW": 15.791367041742902,
+            "pAvgW": 5.263789013913447,
+            "jouleHeatJ": 2.6318945069571535,
+            "referencePhase": 0.9999999999999989
+          },
+          "right": {
+            "t": 0.5124999999999994,
+            "waveform": "sawtooth",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": 0.0987688340595139,
+            "fluxLinkageWbTurn": 0.9876883405951389,
+            "sourceEmfV": 1.965813464554461,
+            "uInstV": -11.938052083641244,
+            "uRmsV": 7.2551974569362665,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": -1.1938052083641244,
+            "pInstW": 14.251708755173103,
+            "pAvgW": 5.263789013913447,
+            "jouleHeatJ": 2.8195814839845372,
+            "referencePhase": 0.0249999999999988
+          }
+        },
+        {
+          "target": 1,
+          "direction": "fall",
+          "left": {
+            "t": 0.995833333333331,
+            "waveform": "sawtooth",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": 0.09986295347545725,
+            "fluxLinkageWbTurn": 0.9986295347545725,
+            "sourceEmfV": -0.6576730226060803,
+            "uInstV": 12.356931104119736,
+            "uRmsV": 7.2551974569362665,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2356931104119737,
+            "pInstW": 15.26937463119618,
+            "pAvgW": 5.263789013913447,
+            "jouleHeatJ": 5.199082181603198,
+            "referencePhase": 0.991666666666662
+          },
+          "right": {
+            "t": 1.0166666666666644,
+            "waveform": "sawtooth",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": 0.09781476007338116,
+            "fluxLinkageWbTurn": 0.9781476007338117,
+            "sourceEmfV": 2.6126953618736684,
+            "uInstV": -11.728612573402009,
+            "uRmsV": 7.2551974569362665,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": -1.1728612573402009,
+            "pInstW": 13.756035289696367,
+            "pAvgW": 5.263789013913447,
+            "jouleHeatJ": 5.509822411527622,
+            "referencePhase": 0.033333333333328774
+          }
+        }
+      ],
+      "studio": {
+        "state": {
+          "t": 1.0624999999999976,
+          "waveform": "sawtooth",
+          "freqHz": 2,
+          "dutyCycleD": 0.5,
+          "loadR": 10,
+          "fluxWb": 0.07071067811865693,
+          "fluxLinkageWbTurn": 0.7071067811865693,
+          "sourceEmfV": 8.885765876316459,
+          "uInstV": -9.424777960769502,
+          "uRmsV": 7.2551974569362665,
+          "uPeakV": 12.566370614359172,
+          "loadPeakAbsV": 12.566370614359172,
+          "currentA": -0.9424777960769501,
+          "pInstW": 8.882643960980653,
+          "pAvgW": 5.263789013913447,
+          "jouleHeatJ": 6.024571019831609,
+          "referencePhase": 0.12499999999999512
+        },
+        "labels": {
+          "uInstV": "-9.425 V",
+          "uRmsV": "7.255 V",
+          "currentA": "-0.942 A",
+          "pInstW": "8.883 W",
+          "pAvgW": "5.264 W",
+          "jouleHeatJ": "6.025 J"
+        }
+      },
+      "photoBracket": [
+        {
+          "phase": "before",
+          "state": {
+            "t": 0.44583333333333297,
+            "waveform": "sawtooth",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": 0.07771459614569678,
+            "fluxLinkageWbTurn": 0.7771459614569678,
+            "sourceEmfV": -7.908273269105749,
+            "uInstV": 9.843656981248,
+            "uRmsV": 7.2551974569362665,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0.9843656981247999,
+            "pInstW": 9.689758276447247,
+            "pAvgW": 5.263789013913447,
+            "jouleHeatJ": 1.9484731409688862,
+            "referencePhase": 0.8916666666666659
+          },
+          "labels": {
+            "uInstV": "9.844 V",
+            "uRmsV": "7.255 V",
+            "currentA": "0.984 A",
+            "pInstW": "9.690 W",
+            "pAvgW": "5.264 W",
+            "jouleHeatJ": "1.948 J"
+          }
+        },
+        {
+          "phase": "after",
+          "state": {
+            "t": 0.5124999999999994,
+            "waveform": "sawtooth",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": 0.0987688340595139,
+            "fluxLinkageWbTurn": 0.9876883405951389,
+            "sourceEmfV": 1.965813464554461,
+            "uInstV": -11.938052083641244,
+            "uRmsV": 7.2551974569362665,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": -1.1938052083641244,
+            "pInstW": 14.251708755173103,
+            "pAvgW": 5.263789013913447,
+            "jouleHeatJ": 2.8195814839845372,
+            "referencePhase": 0.0249999999999988
+          },
+          "labels": {
+            "uInstV": "-11.938 V",
+            "uRmsV": "7.255 V",
+            "currentA": "-1.194 A",
+            "pInstW": "14.252 W",
+            "pAvgW": "5.264 W",
+            "jouleHeatJ": "2.820 J"
+          }
+        }
+      ]
+    },
+    "dc-ac-superposition": {
+      "mode": "dc-plus-sine",
+      "sampleCount": 65,
+      "range": [
+        0,
+        1.0624999999999976
+      ],
+      "largestGapS": 0.02083333333333333,
+      "boundaryBrackets": [],
+      "studio": {
+        "state": {
+          "t": 1.0624999999999976,
+          "waveform": "dc-plus-sine",
+          "freqHz": 2,
+          "dutyCycleD": 0.5,
+          "loadR": 10,
+          "fluxWb": 0.07071067811865693,
+          "fluxLinkageWbTurn": 0.7071067811865693,
+          "sourceEmfV": 8.885765876316459,
+          "uInstV": 18.88576587631646,
+          "uRmsV": 13.377474919009,
+          "uPeakV": 12.566370614359172,
+          "loadPeakAbsV": 22.566370614359172,
+          "currentA": 1.8885765876316458,
+          "pInstW": 35.66721527350391,
+          "pAvgW": 17.895683520871483,
+          "jouleHeatJ": 19.285790913193846,
+          "referencePhase": 0.12499999999999512
+        },
+        "labels": {
+          "uInstV": "18.886 V",
+          "uRmsV": "13.377 V",
+          "currentA": "1.889 A",
+          "pInstW": "35.667 W",
+          "pAvgW": "17.896 W",
+          "jouleHeatJ": "19.286 J"
+        }
+      },
+      "photoBracket": []
+    }
+  },
+  "photos": {
+    "sine-ac-neutral-plane-studio-cycle.png": "a97d15015c4e19a8f7c9aed77380e7b16a09daf968974167620184ab6795a08b",
+    "sine-ac-neutral-plane-fullscreen-cycle.png": "535acc97e384d7713249eb286603eda836f10468986d8fafe62626266dc80bcc",
+    "half-wave-rectifier-rms-studio-cycle.png": "5af702264d51dcc02a4d4b8a24636a3011bb7a7f488b810463b9d1f02847b983",
+    "half-wave-rectifier-rms-fullscreen-cycle.png": "47973c7d52a147050779a118f8eea04858fd6c99621625efef5a20bf9d4de288",
+    "full-wave-rectifier-rms-studio-cycle.png": "f8a82faac8e3ad7f6c6715637a189b9c8415de73d2238eb3acb4bb3783ff2f5d",
+    "full-wave-rectifier-rms-fullscreen-cycle.png": "a296d093ff12a784700323c54859d2a1a926fac8335bb2aee9fe067a864499ad",
+    "duty-square-wave-rms-studio-cycle.png": "d9e494b4af0a84f858c0f337c941be5a33a4f1e415cc429c7a768fab32472137",
+    "duty-square-wave-rms-fullscreen-cycle.png": "eca005e34daddef956c78e33c782a58cd70ca962e02a73471808d741555530da",
+    "duty-square-wave-rms-switch-before.png": "7c5d37bbf60f9471651f5eff815556d897f84d740ea4ed7ca994dd1be487063f",
+    "duty-square-wave-rms-switch-after.png": "c4dc4c29838102b179c7d98a90b11de0ad403467f6e755d0429ed4ab6305bb5d",
+    "sawtooth-wave-rms-studio-cycle.png": "8f50a0219aa0b8fbd9ac8cce9874b8b563e56a8e52140ee49e04e5e5dccc65f4",
+    "sawtooth-wave-rms-fullscreen-cycle.png": "ace228f5b15e37dfeae100005ce51e35c30869091d2f18fb76095793c37680fe",
+    "sawtooth-wave-rms-switch-before.png": "310709f9152cf8d3929e8b30969cf652692775ae1d3ee4a43b7a4f0fe2f5b707",
+    "sawtooth-wave-rms-switch-after.png": "348168fe4d91d0288778174228f13fbd8b0c6f09cea273f326950197f76f4dd1",
+    "dc-ac-superposition-studio-cycle.png": "193f41dd70ec87a88c25bc6c8cc75c7ddcfaa97726e492714a624bb5548b7128",
+    "dc-ac-superposition-fullscreen-cycle.png": "4805a4eefc28880b88929613abc935ae988051902bc3cafaebb4d0c4b41476ef"
+  }
+}
