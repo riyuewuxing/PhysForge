@@ -1,0 +1,821 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47064386987/artifacts/15699516118",
+  "archiveSha256": "14ff719438b2854777d2e0d80356e66145b37ac71195f1812b61d45d55549ebd",
+  "reportSha256": "08124dcf97580bda6e195a841b440758cbebf615e7dc6f8b8cf83f985253ca15",
+  "scope": "22 quasi-static configurations via real UI, one fullscreen viewport; not an inertial simulation or full visual sign-off",
+  "visualReview": {
+    "contactSheetCount": 22,
+    "fullResolutionSamples": [
+      "hemisphere-suspended-rope-20",
+      "active-pulley-symmetry-85",
+      "hinged-rod-compression-tension-90",
+      "dead-knot-triangle--14"
+    ],
+    "open": [
+      "hemisphere-support arrow has little upper clearance beneath the title",
+      "near-singular force triangle is nearly collinear; retain scale semantics and legibility review"
+    ]
+  },
+  "source": "7dd2e36ab75bcebbd5746f3e951644da904d7f53",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.36",
+  "rows": {
+    "dead-knot-triangle": [
+      {
+        "controls": {
+          "baseAngleDeg": 75,
+          "angle": -16
+        },
+        "expected": null,
+        "actual": {
+          "t": 0,
+          "angleDeg": -16,
+          "initialAngleDeg": -16,
+          "requestedInitialAngleDeg": -16,
+          "solutionDefined": 0,
+          "minPullForceN": 18.93214619526574
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": -16,
+          "initialAngleDeg": -16,
+          "requestedInitialAngleDeg": -16,
+          "solutionDefined": 0,
+          "minPullForceN": 18.93214619526574
+        },
+        "png": "dead-knot-triangle--16.png"
+      },
+      {
+        "controls": {
+          "baseAngleDeg": 75,
+          "angle": -15
+        },
+        "expected": null,
+        "actual": {
+          "t": 0,
+          "angleDeg": -15,
+          "initialAngleDeg": -15,
+          "requestedInitialAngleDeg": -15,
+          "solutionDefined": 0,
+          "minPullForceN": 18.93214619526574
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": -15,
+          "initialAngleDeg": -15,
+          "requestedInitialAngleDeg": -15,
+          "solutionDefined": 0,
+          "minPullForceN": 18.93214619526574
+        },
+        "png": "dead-knot-triangle--15.png"
+      },
+      {
+        "controls": {
+          "baseAngleDeg": 75,
+          "angle": -14
+        },
+        "expected": {
+          "force1": 1089.69478239872,
+          "force2": 1084.7871474515523
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": -14,
+          "initialAngleDeg": -14,
+          "requestedInitialAngleDeg": -14,
+          "solutionDefined": 1,
+          "minPullForceN": 18.93214619526574,
+          "force1": 1089.69478239872,
+          "force2": 1084.7871474515523,
+          "netResidualN": 2.404323753877496e-13
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": -14,
+          "initialAngleDeg": -14,
+          "requestedInitialAngleDeg": -14,
+          "solutionDefined": 1,
+          "minPullForceN": 18.93214619526574,
+          "force1": 1089.69478239872,
+          "force2": 1084.7871474515523,
+          "netResidualN": 2.404323753877496e-13
+        },
+        "png": "dead-knot-triangle--14.png"
+      },
+      {
+        "controls": {
+          "baseAngleDeg": 75,
+          "angle": 75
+        },
+        "expected": {
+          "force1": 5.0728532840094065,
+          "force2": 18.93214619526574
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 75,
+          "initialAngleDeg": 75,
+          "requestedInitialAngleDeg": 75,
+          "solutionDefined": 1,
+          "minPullForceN": 18.93214619526574,
+          "force1": 5.0728532840094065,
+          "force2": 18.93214619526574,
+          "netResidualN": 3.66205343881779e-15
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 75,
+          "initialAngleDeg": 75,
+          "requestedInitialAngleDeg": 75,
+          "solutionDefined": 1,
+          "minPullForceN": 18.93214619526574,
+          "force1": 5.0728532840094065,
+          "force2": 18.93214619526574,
+          "netResidualN": 3.66205343881779e-15
+        },
+        "png": "dead-knot-triangle-75.png"
+      }
+    ],
+    "active-pulley-symmetry": [
+      {
+        "controls": {
+          "angle": 10
+        },
+        "expected": {
+          "force1": 56.43595073480762,
+          "force2": 56.43595073480762
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 10,
+          "initialAngleDeg": 10,
+          "requestedInitialAngleDeg": 10,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 56.43595073480762,
+          "force2": 56.43595073480762,
+          "netResidualN": 0
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 10,
+          "initialAngleDeg": 10,
+          "requestedInitialAngleDeg": 10,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 56.43595073480762,
+          "force2": 56.43595073480762,
+          "netResidualN": 0
+        },
+        "png": "active-pulley-symmetry-10.png"
+      },
+      {
+        "controls": {
+          "angle": 50
+        },
+        "expected": {
+          "force1": 12.792991435456331,
+          "force2": 12.792991435456331
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 50,
+          "initialAngleDeg": 50,
+          "requestedInitialAngleDeg": 50,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 12.792991435456331,
+          "force2": 12.792991435456331,
+          "netResidualN": 0
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 50,
+          "initialAngleDeg": 50,
+          "requestedInitialAngleDeg": 50,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 12.792991435456331,
+          "force2": 12.792991435456331,
+          "netResidualN": 0
+        },
+        "png": "active-pulley-symmetry-50.png"
+      },
+      {
+        "controls": {
+          "angle": 85
+        },
+        "expected": {
+          "force1": 9.837434407924805,
+          "force2": 9.837434407924805
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 85,
+          "initialAngleDeg": 85,
+          "requestedInitialAngleDeg": 85,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 9.837434407924805,
+          "force2": 9.837434407924805,
+          "netResidualN": 0
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 85,
+          "initialAngleDeg": 85,
+          "requestedInitialAngleDeg": 85,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 9.837434407924805,
+          "force2": 9.837434407924805,
+          "netResidualN": 0
+        },
+        "png": "active-pulley-symmetry-85.png"
+      }
+    ],
+    "similar-triangle-support": [
+      {
+        "controls": {
+          "mass": 3.5,
+          "angle": 10
+        },
+        "expected": {
+          "force1": 34.829132787681054,
+          "force2": 6.048015438300348
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 10,
+          "initialAngleDeg": 10,
+          "requestedInitialAngleDeg": 10,
+          "solutionDefined": 1,
+          "minPullForceN": 0,
+          "force1": 34.82913278768106,
+          "force2": 6.048015438300349,
+          "netResidualN": 0
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 10,
+          "initialAngleDeg": 10,
+          "requestedInitialAngleDeg": 10,
+          "solutionDefined": 1,
+          "minPullForceN": 0,
+          "force1": 34.82913278768106,
+          "force2": 6.048015438300349,
+          "netResidualN": 0
+        },
+        "png": "similar-triangle-support-10.png"
+      },
+      {
+        "controls": {
+          "mass": 3.5,
+          "angle": 42
+        },
+        "expected": {
+          "force1": 46.155202625498696,
+          "force2": 30.883858719415908
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 42,
+          "initialAngleDeg": 42,
+          "requestedInitialAngleDeg": 42,
+          "solutionDefined": 1,
+          "minPullForceN": 0,
+          "force1": 46.1552026254987,
+          "force2": 30.883858719415915,
+          "netResidualN": 3.552713678800501e-15
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 42,
+          "initialAngleDeg": 42,
+          "requestedInitialAngleDeg": 42,
+          "solutionDefined": 1,
+          "minPullForceN": 0,
+          "force1": 46.1552026254987,
+          "force2": 30.883858719415915,
+          "netResidualN": 3.552713678800501e-15
+        },
+        "png": "similar-triangle-support-42.png"
+      },
+      {
+        "controls": {
+          "mass": 3.5,
+          "angle": 75
+        },
+        "expected": {
+          "force1": 132.52502336686018,
+          "force2": 128.0093426996125
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 75,
+          "initialAngleDeg": 75,
+          "requestedInitialAngleDeg": 75,
+          "solutionDefined": 1,
+          "minPullForceN": 0,
+          "force1": 132.5250233668602,
+          "force2": 128.00934269961252,
+          "netResidualN": 2.842170943040401e-14
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 75,
+          "initialAngleDeg": 75,
+          "requestedInitialAngleDeg": 75,
+          "solutionDefined": 1,
+          "minPullForceN": 0,
+          "force1": 132.5250233668602,
+          "force2": 128.00934269961252,
+          "netResidualN": 2.842170943040401e-14
+        },
+        "png": "similar-triangle-support-75.png"
+      }
+    ],
+    "hemisphere-suspended-rope": [
+      {
+        "controls": {
+          "radiusM": 1.5,
+          "anchorHeightM": 0.2,
+          "angle": 1
+        },
+        "expected": {
+          "ropeLengthM": 0.2019325498833821,
+          "force1": 17.294117647058826,
+          "force2": 2.3281635163025234
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 1,
+          "initialAngleDeg": 1,
+          "requestedInitialAngleDeg": 1,
+          "solutionDefined": 1,
+          "minPullForceN": 2.3058823529411767,
+          "force1": 17.294117647058826,
+          "force2": 2.3281635163025234,
+          "netResidualN": 0,
+          "ropeLengthM": 0.2019325498833821
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 1,
+          "initialAngleDeg": 1,
+          "requestedInitialAngleDeg": 1,
+          "solutionDefined": 1,
+          "minPullForceN": 2.3058823529411767,
+          "force1": 17.294117647058826,
+          "force2": 2.3281635163025234,
+          "netResidualN": 0,
+          "ropeLengthM": 0.2019325498833821
+        },
+        "png": "hemisphere-suspended-rope-1.png"
+      },
+      {
+        "controls": {
+          "radiusM": 1.5,
+          "anchorHeightM": 0.2,
+          "angle": 20
+        },
+        "expected": {
+          "ropeLengthM": 0.5895486697397146,
+          "force1": 17.294117647058826,
+          "force2": 6.797149368763769
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 20,
+          "initialAngleDeg": 20,
+          "requestedInitialAngleDeg": 20,
+          "solutionDefined": 1,
+          "minPullForceN": 2.3058823529411767,
+          "force1": 17.294117647058826,
+          "force2": 6.797149368763769,
+          "netResidualN": 0,
+          "ropeLengthM": 0.5895486697397146
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 20,
+          "initialAngleDeg": 20,
+          "requestedInitialAngleDeg": 20,
+          "solutionDefined": 1,
+          "minPullForceN": 2.3058823529411767,
+          "force1": 17.294117647058826,
+          "force2": 6.797149368763769,
+          "netResidualN": 0,
+          "ropeLengthM": 0.5895486697397146
+        },
+        "png": "hemisphere-suspended-rope-20.png"
+      },
+      {
+        "controls": {
+          "radiusM": 1.5,
+          "anchorHeightM": 0.2,
+          "angle": 28
+        },
+        "expected": {
+          "ropeLengthM": 0.7981022969641627,
+          "force1": 17.294117647058826,
+          "force2": 9.201650012057407
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 28,
+          "initialAngleDeg": 28,
+          "requestedInitialAngleDeg": 28,
+          "solutionDefined": 1,
+          "minPullForceN": 2.3058823529411767,
+          "force1": 17.294117647058826,
+          "force2": 9.201650012057407,
+          "netResidualN": 0,
+          "ropeLengthM": 0.7981022969641627
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 28,
+          "initialAngleDeg": 28,
+          "requestedInitialAngleDeg": 28,
+          "solutionDefined": 1,
+          "minPullForceN": 2.3058823529411767,
+          "force1": 17.294117647058826,
+          "force2": 9.201650012057407,
+          "netResidualN": 0,
+          "ropeLengthM": 0.7981022969641627
+        },
+        "png": "hemisphere-suspended-rope-28.png"
+      }
+    ],
+    "hinged-rod-compression-tension": [
+      {
+        "controls": {
+          "baseAngleDeg": 45,
+          "angle": 89
+        },
+        "expected": {
+          "rodAxialForceN": 0.4755293200928347,
+          "force1": 0.4755293200928347,
+          "force2": 19.266684402464104,
+          "momentResidualNm": 0
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 89,
+          "initialAngleDeg": 89,
+          "requestedInitialAngleDeg": 89,
+          "solutionDefined": 1,
+          "minPullForceN": 13.859292911256333,
+          "rodAxialForceN": 0.4755293200928347,
+          "momentResidualNm": 0,
+          "force1": 0.4755293200928347,
+          "force2": 19.266684402464104,
+          "netResidualN": 5.551115123125783e-17
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 89,
+          "initialAngleDeg": 89,
+          "requestedInitialAngleDeg": 89,
+          "solutionDefined": 1,
+          "minPullForceN": 13.859292911256333,
+          "rodAxialForceN": 0.4755293200928347,
+          "momentResidualNm": 0,
+          "force1": 0.4755293200928347,
+          "force2": 19.266684402464104,
+          "netResidualN": 5.551115123125783e-17
+        },
+        "png": "hinged-rod-compression-tension-89.png"
+      },
+      {
+        "controls": {
+          "baseAngleDeg": 45,
+          "angle": 90
+        },
+        "expected": {
+          "rodAxialForceN": 1.6972738702215667e-15,
+          "force1": 1.6972738702215667e-15,
+          "force2": 19.6,
+          "momentResidualNm": 0
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 90,
+          "initialAngleDeg": 90,
+          "requestedInitialAngleDeg": 90,
+          "solutionDefined": 1,
+          "minPullForceN": 13.859292911256333,
+          "rodAxialForceN": 1.6972738702215667e-15,
+          "momentResidualNm": 0,
+          "force1": 1.6972738702215667e-15,
+          "force2": 19.6,
+          "netResidualN": 0
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 90,
+          "initialAngleDeg": 90,
+          "requestedInitialAngleDeg": 90,
+          "solutionDefined": 1,
+          "minPullForceN": 13.859292911256333,
+          "rodAxialForceN": 1.6972738702215667e-15,
+          "momentResidualNm": 0,
+          "force1": 1.6972738702215667e-15,
+          "force2": 19.6,
+          "netResidualN": 0
+        },
+        "png": "hinged-rod-compression-tension-90.png"
+      },
+      {
+        "controls": {
+          "baseAngleDeg": 45,
+          "angle": 91
+        },
+        "expected": {
+          "rodAxialForceN": -0.49242502605235194,
+          "force1": 0.49242502605235194,
+          "force2": 19.951235744987518,
+          "momentResidualNm": 0
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 91,
+          "initialAngleDeg": 91,
+          "requestedInitialAngleDeg": 91,
+          "solutionDefined": 1,
+          "minPullForceN": 13.859292911256333,
+          "rodAxialForceN": -0.49242502605235194,
+          "momentResidualNm": 3.552713678800501e-15,
+          "force1": 0.49242502605235194,
+          "force2": 19.951235744987518,
+          "netResidualN": 7.105644194726877e-15
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 91,
+          "initialAngleDeg": 91,
+          "requestedInitialAngleDeg": 91,
+          "solutionDefined": 1,
+          "minPullForceN": 13.859292911256333,
+          "rodAxialForceN": -0.49242502605235194,
+          "momentResidualNm": 3.552713678800501e-15,
+          "force1": 0.49242502605235194,
+          "force2": 19.951235744987518,
+          "netResidualN": 7.105644194726877e-15
+        },
+        "png": "hinged-rod-compression-tension-91.png"
+      },
+      {
+        "controls": {
+          "baseAngleDeg": 45,
+          "angle": 134
+        },
+        "expected": {
+          "rodAxialForceN": -780.1390662040582,
+          "force1": 780.1390662040582,
+          "force2": 794.1193073322245,
+          "momentResidualNm": 0
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 134,
+          "initialAngleDeg": 134,
+          "requestedInitialAngleDeg": 134,
+          "solutionDefined": 1,
+          "minPullForceN": 13.859292911256333,
+          "rodAxialForceN": -780.1390662040582,
+          "momentResidualNm": 7.460698725481052e-14,
+          "force1": 780.1390662040582,
+          "force2": 794.1193073322245,
+          "netResidualN": 1.3500311979441904e-13
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 134,
+          "initialAngleDeg": 134,
+          "requestedInitialAngleDeg": 134,
+          "solutionDefined": 1,
+          "minPullForceN": 13.859292911256333,
+          "rodAxialForceN": -780.1390662040582,
+          "momentResidualNm": 7.460698725481052e-14,
+          "force1": 780.1390662040582,
+          "force2": 794.1193073322245,
+          "netResidualN": 1.3500311979441904e-13
+        },
+        "png": "hinged-rod-compression-tension-134.png"
+      },
+      {
+        "controls": {
+          "baseAngleDeg": 45,
+          "angle": 135
+        },
+        "expected": null,
+        "actual": {
+          "t": 0,
+          "angleDeg": 135,
+          "initialAngleDeg": 135,
+          "requestedInitialAngleDeg": 135,
+          "solutionDefined": 0,
+          "minPullForceN": 13.859292911256333
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 135,
+          "initialAngleDeg": 135,
+          "requestedInitialAngleDeg": 135,
+          "solutionDefined": 0,
+          "minPullForceN": 13.859292911256333
+        },
+        "png": "hinged-rod-compression-tension-135.png"
+      },
+      {
+        "controls": {
+          "baseAngleDeg": 45,
+          "angle": 136
+        },
+        "expected": null,
+        "actual": {
+          "t": 0,
+          "angleDeg": 136,
+          "initialAngleDeg": 136,
+          "requestedInitialAngleDeg": 136,
+          "solutionDefined": 0,
+          "minPullForceN": 13.859292911256333
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 136,
+          "initialAngleDeg": 136,
+          "requestedInitialAngleDeg": 136,
+          "solutionDefined": 0,
+          "minPullForceN": 13.859292911256333
+        },
+        "png": "hinged-rod-compression-tension-136.png"
+      }
+    ],
+    "fixed-rod-support-moment": [
+      {
+        "controls": {
+          "angle": 60,
+          "pull": 16.5
+        },
+        "expected": {
+          "force1": 9.811461095689323,
+          "force2": 16.5,
+          "reactionXN": 8.250000000000002,
+          "reactionYN": 5.310580837556765,
+          "supportMomentNm": 0.5689174970100002,
+          "momentResidualNm": 0
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 60,
+          "initialAngleDeg": 60,
+          "requestedInitialAngleDeg": 60,
+          "solutionDefined": 1,
+          "supportMomentNm": 0.5689174970100002,
+          "reactionXN": 8.250000000000002,
+          "reactionYN": 5.310580837556765,
+          "momentResidualNm": 3.552713678800501e-15,
+          "force1": 9.811461095689323,
+          "force2": 16.5,
+          "netResidualN": 0
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 60,
+          "initialAngleDeg": 60,
+          "requestedInitialAngleDeg": 60,
+          "solutionDefined": 1,
+          "supportMomentNm": 0.5689174970100002,
+          "reactionXN": 8.250000000000002,
+          "reactionYN": 5.310580837556765,
+          "momentResidualNm": 3.552713678800501e-15,
+          "force1": 9.811461095689323,
+          "force2": 16.5,
+          "netResidualN": 0
+        },
+        "png": "fixed-rod-support-moment-60-T-16.5.png"
+      },
+      {
+        "controls": {
+          "angle": 60,
+          "pull": 17.5
+        },
+        "expected": {
+          "force1": 9.814100723136844,
+          "force2": 17.5,
+          "reactionXN": 8.750000000000002,
+          "reactionYN": 4.444555433772326,
+          "supportMomentNm": -0.6310825029900003,
+          "momentResidualNm": 0
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 60,
+          "initialAngleDeg": 60,
+          "requestedInitialAngleDeg": 60,
+          "solutionDefined": 1,
+          "supportMomentNm": -0.63108250299,
+          "reactionXN": 8.750000000000002,
+          "reactionYN": 4.444555433772326,
+          "momentResidualNm": 0,
+          "force1": 9.814100723136844,
+          "force2": 17.5,
+          "netResidualN": 0
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 60,
+          "initialAngleDeg": 60,
+          "requestedInitialAngleDeg": 60,
+          "solutionDefined": 1,
+          "supportMomentNm": -0.63108250299,
+          "reactionXN": 8.750000000000002,
+          "reactionYN": 4.444555433772326,
+          "momentResidualNm": 0,
+          "force1": 9.814100723136844,
+          "force2": 17.5,
+          "netResidualN": 0
+        },
+        "png": "fixed-rod-support-moment-60-T-17.5.png"
+      },
+      {
+        "controls": {
+          "angle": 110,
+          "pull": 27
+        },
+        "expected": {
+          "force1": 10.88987282571264,
+          "force2": 27,
+          "reactionXN": -9.234543869793056,
+          "reactionYN": -5.7717007612195275,
+          "supportMomentNm": -0.45740105683387955,
+          "momentResidualNm": 0
+        },
+        "actual": {
+          "t": 0,
+          "angleDeg": 110,
+          "initialAngleDeg": 110,
+          "requestedInitialAngleDeg": 110,
+          "solutionDefined": 1,
+          "supportMomentNm": -0.45740105683388066,
+          "reactionXN": -9.234543869793056,
+          "reactionYN": -5.771700761219528,
+          "momentResidualNm": 3.552713678800501e-15,
+          "force1": 10.88987282571264,
+          "force2": 27,
+          "netResidualN": 0
+        },
+        "fullscreen": {
+          "t": 0,
+          "angleDeg": 110,
+          "initialAngleDeg": 110,
+          "requestedInitialAngleDeg": 110,
+          "solutionDefined": 1,
+          "supportMomentNm": -0.45740105683388066,
+          "reactionXN": -9.234543869793056,
+          "reactionYN": -5.771700761219528,
+          "momentResidualNm": 3.552713678800501e-15,
+          "force1": 10.88987282571264,
+          "force2": 27,
+          "netResidualN": 0
+        },
+        "png": "fixed-rod-support-moment-110-T-27.png"
+      }
+    ]
+  },
+  "photos": {
+    "dead-knot-triangle--16.png": "995fd2a29584298a2ddb7d2e96a7c3b23844d2d673cced188ae3c8781e77ec6b",
+    "dead-knot-triangle--15.png": "2f7cf14f5bbf0576c226092f4776fb983bc48ac593efe94cda67f21a776b0c9d",
+    "dead-knot-triangle--14.png": "2b2acc3c3ad0b188c219cca1ceb15c415977c971971536decc528f8c7d41019f",
+    "dead-knot-triangle-75.png": "c0a9004f4c3b9b96bca0a57c65f35e67a7be7e51de79731a1a9c7159dbdd1f08",
+    "active-pulley-symmetry-10.png": "5b10200ccd4ea2d937d1eb24c7000d6bac2aa653eeac2cd409f0b0310a789cca",
+    "active-pulley-symmetry-50.png": "a5f66cc61e412c9b73c650746e079b41c0097b510d30af695f168c2a05da554a",
+    "active-pulley-symmetry-85.png": "2c6d60b2f893e208b3064a545f6b1c59b1cfc39faec3e01473cc834ad0c6e996",
+    "similar-triangle-support-10.png": "a8b67bccdd5116763f5e1a7d860dd2e3be32bde3e1a3da9cf6801bc8ba8a243c",
+    "similar-triangle-support-42.png": "00ded0626d165a7e838ddc5c82676c5f66bafd1a9968018da7a40dad505872ca",
+    "similar-triangle-support-75.png": "f6fc6aff2a56fb421deeaf31795d57caca5b8f82e2b2a7dcf6cd69ce3c10a735",
+    "hemisphere-suspended-rope-1.png": "760b1ceb147f1744fc582a201c18899d2f2f4a96ad9e9462855406162ddaa8a4",
+    "hemisphere-suspended-rope-20.png": "9ec390c7d38d5aea45192b7ef77ccb1e6eb87ff304ae1fb7ea3038312b97ec24",
+    "hemisphere-suspended-rope-28.png": "7224eedd99b8fa9ab55771d9a18155766bebb5ee17f6a09a5efc61eb9f493f91",
+    "hinged-rod-compression-tension-89.png": "b1f01f901be6bd412d2d30384377c6d245d66ef7c5300420daf068fc0759b516",
+    "hinged-rod-compression-tension-90.png": "3e7aaaf2acc297575924f3e01d3df85cfc70653899ea55f3d5058535e5804936",
+    "hinged-rod-compression-tension-91.png": "cef4baf3a014c9d42107da4eabf094340d37813adc19736ad10588bb97161056",
+    "hinged-rod-compression-tension-134.png": "936baa32e877fdd40b6109c727c928cf72ee2efa7a072217683e86fefe1309d5",
+    "hinged-rod-compression-tension-135.png": "e6833cb58a1640420f05a8d80f07b3781cdd96760e874303bec3911dd17644af",
+    "hinged-rod-compression-tension-136.png": "085c4b7ff6e88078a59d8fc204df6d28145693089d7225ab0d9111aa1307ba44",
+    "fixed-rod-support-moment-60-T-16.5.png": "b8116667413d23415a42bf911abd06a40521c90d4c8b55f44ba4c4956207409d",
+    "fixed-rod-support-moment-60-T-17.5.png": "0b799e696b48854fdde73dab69996cc62901341adf9961947c499501257fc1ad",
+    "fixed-rod-support-moment-110-T-27.png": "f70895296d8f6ef5b099c14af3bb00b98ed70d0d6982817c39e0b9f0e9a8529d"
+  },
+  "pageErrors": [],
+  "external": []
+}
