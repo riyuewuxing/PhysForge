@@ -5,6 +5,19 @@ import {inductionArrowLength,inductionFieldLabel,inductionLabelSizes,inductionFi
 
 export type InductionSafeRect={left:number;right:number;top:number;bottom:number};
 
+/** Keep the numeric force readout away from the actual magnetic glyph rows.
+ * Normally place it in the gap just above the y=0 row. When zoom or a
+ * short rail makes that gap too shallow, use the space above the upper row. */
+export function inductionForceReadoutLayout(p:InductionParams,v:Viewport,fieldPoints=inductionFieldPoints(p)){
+  const fontSize=inductionSecondaryLabelSize(v.width,v.height),hoverHeight=fontSize+10,clearance=8;
+  const upperY=fieldPoints.reduce((top,point)=>Math.max(top,point.y),0);
+  const rowRise=createWorldMapper(v).len(upperY),bandHeight=hoverHeight+2*clearance;
+  const bottomRise=clearance+(rowRise<bandHeight?rowRise:0);
+  // Use a monotone envelope for the shrink-only fit's binary search.
+  const topReserve=hoverHeight+clearance+Math.min(rowRise,bandHeight);
+  return {fontSize,hoverHeight,bottomRise,topReserve};
+}
+
 /** Conservative screen extent of the actual connected circuit and its annotations.
  * Fixed-pixel annotation margins do not scale physical geometry. The decorative
  * fading wake is intentionally not a mandatory fit constraint. */
@@ -37,7 +50,8 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
     include(x2,cy,half+12,half+12,12,12);
     label(x2,m.toY(-g.l1/2)+28,p.circuitLoad==='battery'?'电源 E':p.circuitLoad==='capacitor'?'电容 C':'电阻 R',fixedLabelSizes.load);
   }
-  for(const q of inductionFieldPoints(p))include(m.toX(q.x),m.toY(q.y),6,6,6,6);
+  const fieldPoints=inductionFieldPoints(p);
+  for(const q of fieldPoints)include(m.toX(q.x),m.toY(q.y),6,6,6,6);
   label(m.toX(0),m.toY(h)-(g.schematicStep?76:44),inductionFieldLabel(p.magneticB),fixedLabelSizes.field);
   if(g.schematicStep)label(m.toX(0),m.toY(h)-26,'不同杆长 · 连接线为示意',secondaryLabelSize);
   const speed=inductionArrowLength(s.v1,60,135,annotationWidth);
@@ -69,9 +83,9 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
     if(p.externalForce>0){
       const handleX=m.toX(g.x1+Math.max(.25,p.externalForce*.1));
       const handleText=`F外=${p.externalForce.toFixed(1)}N`;
-      // The shell's idle label starts 10px right of the handle. Bound the
-      // larger hover card: 14px right, 14px horizontal padding, center y-18.
-      include(handleX,cy,15,28+textWidth(handleText,secondaryLabelSize),18+(secondaryLabelSize+10)/2,15);
+      // The hover card extends farther right and up than the idle ink.
+      const readout=inductionForceReadoutLayout(p,v,fieldPoints);
+      include(handleX,cy,15,28+textWidth(handleText,readout.fontSize),readout.topReserve,15);
     }
   }
   return r;

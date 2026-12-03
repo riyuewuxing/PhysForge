@@ -24,7 +24,7 @@ type ProjectileStagePlugin=typeof import('../../../../simulations/mech-projectil
 type ProjectileSafeRect=import('../../../../simulations/mech-projectile-coupling/diagram.js').SafeRect;
 import type { BlockConveyorParams,BlockConveyorState } from '../../../../simulations/mech-block-conveyor/engine.js';
 import type {InductionParams,InductionState} from '../../../../simulations/em-induction-double-rod/engine.js';
-import { inductionSecondaryLabelSize } from '../../../../simulations/em-induction-double-rod/visualStyle.js';
+import { inductionForceReadoutLayout } from '../../../../simulations/em-induction-double-rod/viewport.js';
 type InductionStagePlugin=typeof import('../../../../simulations/em-induction-double-rod/plugin.js').emInductionDoubleRodPlugin;
 type ContactStagePlugin=typeof import('../../../../simulations/mech-block-conveyor/plugin.js').mechBlockConveyorPlugin;
 import type { VerticalCircularParams,VerticalCircularState } from '../../../../simulations/mech-vertical-circular/engine.js';
@@ -1705,7 +1705,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           // E04's shell handle shows the force magnitude, not the in-scene
           // arrow label. Match the scene typography and preserve its paper color.
           const inductionForceHandle = p.meta.id === 'em-induction-double-rod' && h.id === 'external-force-rod1';
-          const inductionForceLabelSize = inductionForceHandle ? inductionSecondaryLabelSize(vp.width, vp.height) : null;
+          const inductionForceReadout = inductionForceHandle ? inductionForceReadoutLayout(pm as InductionParams, vp) : null;
           const paperHandleColor = currentTheme === 'projector'
             ? inductionForceHandle
               ? '#166534'
@@ -1758,8 +1758,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.arc(sPos.x, sPos.y, hovered ? 9 : 7, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-            if (inductionForceLabelSize !== null) {
-              ctx.font = `bold ${inductionForceLabelSize}px sans-serif`;
+            if (inductionForceReadout) {
+              ctx.font = `bold ${inductionForceReadout.fontSize}px sans-serif`;
               ctx.textAlign = 'left';
               ctx.textBaseline = 'alphabetic';
             } else {
@@ -1789,10 +1789,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const labelWidth = ctx.measureText(h.label).width + 14;
             const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14;
             const labelX = Math.max(6, Math.min(vp.width - labelWidth - 6, preferredLabelX));
-            const labelHeight = inductionForceLabelSize === null ? 22 : inductionForceLabelSize + 10;
-            const labelCenterY = inductionForceLabelSize === null
-              ? Math.max(18, Math.min(vp.height - 8, sPos.y - 16)) - 2
-              : Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2, sPos.y - 18));
+            const labelHeight = inductionForceReadout?.hoverHeight ?? 22;
+            const labelCenterY = inductionForceReadout
+              ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2,
+                sPos.y - inductionForceReadout.bottomRise - labelHeight / 2))
+              : Math.max(18, Math.min(vp.height - 8, sPos.y - 16)) - 2;
             ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
             ctx.beginPath();
             ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6);
@@ -1804,7 +1805,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           } else if (showHandle && !redundantAnchoredLabel) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
             const isPhotoelectricSample = plugin.meta.id === 'modern-photoelectric-compton' && h.id === 'anode-voltage-point';
-            const textWidth = ctx.measureText(h.label).width;
+            const textMetrics = ctx.measureText(h.label);
+            const textWidth = textMetrics.width;
             const launchHandleLabel = p.meta.id==='builder-composite-em-field'&&h.id==='launch-velocity';
             // E10's planar velocity handle sits on the axial field line.
             // Offset only the idle text, never the draggable point or vector.
@@ -1815,9 +1817,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const labelX = axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
               labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10;
-            const labelY = axisHandleLabel
-              ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
-              : sPos.y + (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12 : 4);
+            const labelY = inductionForceReadout
+              ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
+              : axisHandleLabel
+                ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
+                : sPos.y + (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12 : 4);
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
             ctx.fillText(h.label, labelX, labelY);
