@@ -1,0 +1,113 @@
+{
+  "status": "FOCUSED_F06_CIVILIAN_REGEN_ENERGY_ORACLE_PASS_FULL_TIMELINE_PENDING",
+  "strict": false,
+  "scope": "Two civilian regenerative braking presets only. Other modes not read/scored. Built runtime unchanged in all five same-model blobs. Record directional energy/speed/zero-load only; no final dynamics/release, strict appearance or actual drivetrain claim.",
+  "runtime": "ad3d613b8a60c1a58f332ddabd2a0a5813badbec",
+  "readBackAgainst": "c9852cbff90e8588668fd11d61f12703b4afb2fa",
+  "modelBlobLineage": [
+    [
+      "simulations/stse-em-launch-regen-brake/PHYSICS_SPEC.md",
+      "97900fe2379c0a317cc299ce7623c8e54bf5dca3"
+    ],
+    [
+      "simulations/stse-em-launch-regen-brake/engine.test.ts",
+      "2318edcac23c2e2cfcd6891eaa111b73d390628c"
+    ],
+    [
+      "simulations/stse-em-launch-regen-brake/engine.ts",
+      "3ea15b15a5dda8ede60bc5ff9bd7dd8e699c517d"
+    ],
+    [
+      "simulations/stse-em-launch-regen-brake/plugin.ts",
+      "6b4fdcc6cd49f3cf78f851f1f7af2ec9237ee117"
+    ],
+    [
+      "simulations/stse-em-launch-regen-brake/presets.ts",
+      "874057c17c01dae8157654a894e256217a897364"
+    ]
+  ],
+  "dist": {
+    "id": 15574528312,
+    "zipSha256": "aae4b9ccb60a012f4e4cc6713a4034a4b6401895d08085cae20a990cd53b1dcf",
+    "indexSha256": "5b1dae03f19d23d3516fcc07afbcde3ac771601eb56e81cc51cc108d3ede671f"
+  },
+  "online": {
+    "run": 46825396670,
+    "artifact": 15578635782,
+    "zipSha256": "7e8e1fc44beebadc9b6913518bca5397554d527f05fc9f3dc7de73862d2f577f",
+    "summaryMember": "summary-online.json",
+    "summarySha256": "b2fe91e0c201b121af06a2f73ce6cc8c8f60d5e655f8559df87fdeac27e75569",
+    "oracle": "Root read selected ZIP member with CRC; I=kv/(R_i+R_l), W_l/W_i=R_l/R_i, kinetic/three loss terms, exact two pure exponential speeds and zero-load recovered work exactly zero.",
+    "rows": [
+      {
+        "case": "pure_paused",
+        "mode": "regen-brake",
+        "v0Mps": 25,
+        "loadResOhm": 0.42,
+        "mechBrakeN": 0,
+        "aeroDragCoeff": 0,
+        "outerTime": 1.045833333333331,
+        "energyInitialKj": 375,
+        "energyJouleKj": 40.60831119381889,
+        "energyDragMechKj": 0,
+        "loadTransferFraction": 0.5685163567134639,
+        "t": 1.045833333333331,
+        "x": 19.976747474214562,
+        "v": 14.212556363924147,
+        "currentA": 511.6520291012693,
+        "energyKineticKj": 121.19805503863246,
+        "energyRegenKj": 213.19363376754896,
+        "ledgerResidualJ": 2.9103830456733704e-10
+      },
+      {
+        "case": "zero_load_paused",
+        "mode": "regen-brake",
+        "v0Mps": 25,
+        "loadResOhm": 0,
+        "mechBrakeN": 0,
+        "aeroDragCoeff": 0,
+        "outerTime": 0.2791666666666669,
+        "energyInitialKj": 375,
+        "energyJouleKj": 318.02850665556326,
+        "energyDragMechKj": 0,
+        "loadTransferFraction": 0,
+        "t": 0.2791666666666669,
+        "x": 4.520190585961229,
+        "v": 9.744356772380844,
+        "currentA": 2192.48027378569,
+        "energyKineticKj": 56.97149334446664,
+        "energyRegenKj": 0,
+        "ledgerResidualJ": 2.991873770952225e-8
+      },
+      {
+        "case": "mixed_paused",
+        "mode": "regen-brake",
+        "v0Mps": 20,
+        "loadResOhm": 0.32,
+        "mechBrakeN": 1200,
+        "aeroDragCoeff": 0.35,
+        "outerTime": 0.7999999999999984,
+        "energyInitialKj": 240,
+        "energyJouleKj": 18.650414736674826,
+        "energyDragMechKj": 17.97776623249563,
+        "loadTransferFraction": 0.31084024561124707,
+        "t": 0.7999999999999984,
+        "x": 13.76428575760233,
+        "v": 14.649810014930239,
+        "currentA": 457.80656296656997,
+        "energyKineticKj": 128.7701600841302,
+        "energyRegenKj": 74.6016589466993,
+        "ledgerResidualJ": 2.9103830456733704e-11
+      }
+    ]
+  },
+  "offline": {
+    "run": 46820370291,
+    "scopedJob": 143252661720,
+    "artifact": 15575951038,
+    "zipSha256": "c0c7f41d4675f474fcb730c65a91ff5663ec9aead900c144b268f21178e4549a",
+    "summarySha256": "7d7d54367b88aaca7d5cbb0ea0f75c55520753d58451b7001c01d22649c4ef52",
+    "evidence": "Offline job passed despite separate parent online failure, and independent archive reader verified before reuse. Six combined readouts matched separate RK4 calculation |dv|max ~1.47e-12 m/s and energy channel error ~1.72e-8 J."
+  },
+  "remaining": "Blended first stop still needs true before/after and no reversal/current/energy drift at roughly 6.166 s; pure braking approaches zero asymptotically. Latest narrow/fullscreen visual review not established."
+}
