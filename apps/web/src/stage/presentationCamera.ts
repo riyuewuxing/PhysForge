@@ -3,6 +3,7 @@ import { fitAtomicCamera, type AtomicCameraWorldBounds } from './atomicCamera.js
 import { QUANTUM_BOUNDS } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
 import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
 import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
+const F01_TEACHING_BOUNDS={minX:-2.38,maxX:2.38,minY:-1.50,maxY:1.59};
 
 /** Bounds of the teaching diagram, not a restriction on a teacher's manual view.
  * E01's field curves can continue outside the diagram; reserve the entire potential inset
@@ -12,6 +13,7 @@ export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCam
   switch (id) {
     case 'modern-photoelectric-compton': return QUANTUM_BOUNDS;
     case 'thermo-cycles-kinetic-md': return THERMAL_BOUNDS;
+    case 'thermo-piston-gas-laws': return F01_TEACHING_BOUNDS;
     case 'modern-rutherford-bohr': return p.mode==='rutherford'?RUTHERFORD_BOUNDS:null;
     case 'exp-mechanics-error-lab': return {minX:-2.3,maxX:2.3,minY:-1.75,maxY:1.65};
     case 'em-electrostatic-field':
@@ -42,7 +44,7 @@ export function workbenchDiagramBounds(id: string, p: ParamRecord): AtomicCamera
       const rod=p.mode==='hinged-rod'||p.mode==='fixed-rod';
       return {minX:sphere?-2.65:rod?-2.3:-1.65,maxX:3.65,minY:rod?-1.95:-1.75,maxY:sphere?2.85:1.55};
     }
-    case 'thermo-piston-gas-laws': return {minX:-2.38,maxX:2.38,minY:-1.45,maxY:1.57};
+    case 'thermo-piston-gas-laws': return F01_TEACHING_BOUNDS;
     case 'exp-electrical-error-lab': return {minX:-2.25,maxX:2.25,minY:-2,maxY:1.76};
     case 'exp-mechanics-error-lab': return {minX:-2.3,maxX:2.3,minY:-1.75,maxY:1.65};
     case 'modern-nuclear-recoil-decay': return {minX:-2.4,maxX:2.4,minY:-1.84,maxY:1.6};

@@ -1,0 +1,589 @@
+{
+  "harnessSource": "5a8672d486640f216fc91f3b92222f1443370e70",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "run": 47123477402,
+  "artifact": 15730684921,
+  "archiveSha256": "3146707b1c06156dc3147d0162e933a3625ea9e5e658681d08acb7c3acc8f169",
+  "reportSha256": "cb3c898e630247ddc4f4faca36435afb8809563fdad613a4a1b48c7c8556c28e",
+  "photos": {
+    "cylinder-pin-detach-dragged.png": "5794fe22adae9fae55d1f11b459ddd9a07cba3910c7d051887cf728f626bf550",
+    "cylinder-pin-detach-manual-view.png": "702d1f562589c242837925eb455de15ee5c0d9abdf339dadac087890c3d278b6",
+    "cylinder-pin-detach-compact-full.png": "044fd116535fea2518fdd1bf550af87765c6e2df5c705a0d2f9fda385e5b31f5",
+    "cylinder-pin-detach-light-full.png": "1ac8da8b7c262328be5c371d1f61259b05e6442a2bc8091625b7f77612323db7",
+    "cylinder-cooling-hit-pin-dragged.png": "d5ec3d8348a3db730c2aad42d097b6e71f8cd690b6b81064ebe40a8b16d94d4f",
+    "cylinder-cooling-hit-pin-manual-view.png": "6e01decc2cb809b7b8257654e199c0942fb489ca99961433971fe8b063feeafa",
+    "cylinder-cooling-hit-pin-compact-full.png": "8df508d51d561ecc28f35a35ec268c0f9d3914890cc5ed2ba4b1e58f929ba441",
+    "cylinder-cooling-hit-pin-light-full.png": "d15ba8f233de2ee3997d0bf3daefd30a6fe98431d6c4e1f6e36e9232f63564e6",
+    "mercury-tube-inverted-spill-dragged.png": "68b7f480aec13eca1cd08af06ecde035c32ddcc2fc545357af78cc6f578ce34a",
+    "mercury-tube-inverted-spill-manual-view.png": "fdab34972dba1999c5ca2579c9780ffb2fd34f50fa1239134574cc3cee391990",
+    "mercury-tube-inverted-spill-compact-full.png": "9c5b72e67b835969a57adf245f087ed8b7b963977b0aa03b73e9508392f64be5",
+    "mercury-tube-inverted-spill-light-full.png": "3826b9ce87e6d443bab5c3db3c22390eac67f2d0e205676ca2981b40f64245e5",
+    "mercury-spill-conserved-dragged.png": "4847e3c9329115aa5f25c5390fc576bf1663d80ec981704bf949eda690e4a102",
+    "mercury-spill-conserved-manual-view.png": "61f23b30eb5bdadeaad62b669bf8e8a1cf37e075c521ab56772ae6c9c353839b",
+    "mercury-spill-conserved-compact-full.png": "4ead4265f65dbf57c9a0806e4b21d2d754f3f25ba31cefc9991d2d50b2abb5bc",
+    "mercury-spill-conserved-light-full.png": "88e644080bc40b363ed99add7462f041931456eee7b5c1f45507865e580e8db6",
+    "mercury-horizontal-reference-dragged.png": "8dfd17c9f4b380645c31443f72ab426c035d1c42ad4a2036ba159f0b6fe4526f",
+    "mercury-horizontal-reference-manual-view.png": "c94965786ad7950bcf0c782cf3ba951af29a73ab936df2dbc71d10b8b5d73a8a",
+    "mercury-horizontal-reference-compact-full.png": "08d127b54939525956ae9ceef9f8f9761ff3269db4d335e03f714cd8c697f80c",
+    "mercury-horizontal-reference-light-full.png": "04620f8de58200aadb63217840a619bb0109d8126b2da69d25a3bfd065d8bf60",
+    "vacuum-pump-boyle-strokes-dragged.png": "ad9c0ec1681a0ca6a2eae45f86f4d41ebf816246ffb995a5e943fc1813e47af8",
+    "vacuum-pump-boyle-strokes-manual-view.png": "897b04f17207f6d178c2197acc77ec4b6afdc4ae183537b5686d3908e8fce674",
+    "vacuum-pump-boyle-strokes-compact-full.png": "edb06012d2028b63c64763cd40c3e0ee6e160998dbab252aabe895847948c55a",
+    "vacuum-pump-boyle-strokes-light-full.png": "0b34afc8eb88a14e9456ca65d78bb2d160eec28f24ce27a59256ec16855969cc",
+    "pump-injection-stages-dragged.png": "bf849cba4360bf3dc35f0add52178968a1838ec4a82220a0aa0e8ff7d0502f76",
+    "pump-injection-stages-manual-view.png": "769325bf71244639bcb3d5af2beb79295ba35ef5fe8330fed81830edd7246f70",
+    "pump-injection-stages-compact-full.png": "4667fba60b86dfef3c2fc380a88617c56aa6a7e993d5b555d199111338de7a3e",
+    "pump-injection-stages-light-full.png": "feff55d795e1038cde5d688899f69799a970cb015974ef55e711c8ea33b325fe",
+    "pump-zero-stroke-dragged.png": "0c1b54f40debba4a3ec52fc6ae7810e92b9dbe802e7a61c664625a0fc0f9f13e",
+    "pump-zero-stroke-manual-view.png": "511881124bdd9e154ae1216c01ba3007bc017377dd68b7cf6cbf8485f79a2a81",
+    "pump-zero-stroke-compact-full.png": "832e7d8dd13f2f338cfc4d94ecb7d62d2e555bbeabc81993655e6478748b58c8",
+    "pump-zero-stroke-light-full.png": "c31e042d4963278cf118eadb30c6282108c2bd1f28d21310bec3ca98990a2fa2"
+  },
+  "cases": {
+    "cylinder-pin-detach": {
+      "control": "targetTempK",
+      "initial": 420,
+      "dragged": 550,
+      "records": [
+        {
+          "name": "cylinder-pin-detach-dragged.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 398.683445,
+            "r": 609.775925,
+            "u": 428.32429300579645,
+            "b": 639.8716975
+          },
+          "issues": []
+        },
+        {
+          "name": "cylinder-pin-detach-manual-view.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 428.8367084000001,
+            "r": 665.2602860000002,
+            "u": 458.73570816649203,
+            "b": 695.6688012000001
+          },
+          "issues": []
+        },
+        {
+          "name": "cylinder-pin-detach-compact-full.png",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 195.97392000000005,
+            "r": 332.4168,
+            "u": 328.70595253714544,
+            "b": 465.44287999999995
+          },
+          "issues": []
+        },
+        {
+          "name": "cylinder-pin-detach-light-full.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "apparatus": {
+            "l": 308.05344,
+            "r": 516.6576,
+            "u": 502.5504380735081,
+            "b": 711.60416
+          },
+          "issues": []
+        }
+      ]
+    },
+    "cylinder-cooling-hit-pin": {
+      "control": "targetTempK",
+      "initial": 220,
+      "dragged": 370,
+      "records": [
+        {
+          "name": "cylinder-cooling-hit-pin-dragged.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 398.683445,
+            "r": 609.775925,
+            "u": 261.4200175000001,
+            "b": 639.8716975
+          },
+          "issues": []
+        },
+        {
+          "name": "cylinder-cooling-hit-pin-manual-view.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 428.8367084000001,
+            "r": 665.2602860000002,
+            "u": 271.80291960000005,
+            "b": 695.6688012000001
+          },
+          "issues": []
+        },
+        {
+          "name": "cylinder-cooling-hit-pin-compact-full.png",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 195.97392000000005,
+            "r": 332.4168,
+            "u": 220.82480000000004,
+            "b": 465.44287999999995
+          },
+          "issues": []
+        },
+        {
+          "name": "cylinder-cooling-hit-pin-light-full.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "apparatus": {
+            "l": 308.05344,
+            "r": 516.6576,
+            "u": 337.6136,
+            "b": 711.60416
+          },
+          "issues": []
+        }
+      ]
+    },
+    "mercury-tube-inverted-spill": {
+      "control": "tubeTiltDeg",
+      "initial": -60,
+      "dragged": 15,
+      "records": [
+        {
+          "name": "mercury-tube-inverted-spill-dragged.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 303.3832349144306,
+            "r": 621.7237515111981,
+            "u": 442.99898809192973,
+            "b": 564.9672632930206
+          },
+          "issues": []
+        },
+        {
+          "name": "mercury-tube-inverted-spill-manual-view.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 322.10047310416235,
+            "r": 678.6418516925419,
+            "u": 475.17136666296125,
+            "b": 611.775834888183
+          },
+          "issues": []
+        },
+        {
+          "name": "mercury-tube-inverted-spill-compact-full.png",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 134.3751594535318,
+            "r": 340.1394619296349,
+            "u": 294.6170490417385,
+            "b": 373.4531247611075
+          },
+          "issues": []
+        },
+        {
+          "name": "mercury-tube-inverted-spill-light-full.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "apparatus": {
+            "l": 213.87661156573398,
+            "r": 528.4645876918125,
+            "u": 450.4327527902567,
+            "b": 570.9632880086234
+          },
+          "issues": []
+        }
+      ]
+    },
+    "mercury-spill-conserved": {
+      "control": "tubeTiltDeg",
+      "initial": -90,
+      "dragged": 60,
+      "records": [
+        {
+          "name": "mercury-spill-conserved-dragged.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 383.1724657591762,
+            "r": 593.1309305972828,
+            "u": 352.84536600985314,
+            "b": 675.6049265886174
+          },
+          "issues": []
+        },
+        {
+          "name": "mercury-spill-conserved-manual-view.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 411.4644116502774,
+            "r": 646.6178922689569,
+            "u": 374.19930993103543,
+            "b": 735.6900177792515
+          },
+          "issues": []
+        },
+        {
+          "name": "mercury-spill-conserved-compact-full.png",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 185.94815935121608,
+            "r": 321.65805116209447,
+            "u": 236.34486502405042,
+            "b": 444.9654847301672
+          },
+          "issues": []
+        },
+        {
+          "name": "mercury-spill-conserved-light-full.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "apparatus": {
+            "l": 292.72530137891084,
+            "r": 500.2088137827766,
+            "u": 361.34184531032633,
+            "b": 680.296774526669
+          },
+          "issues": []
+        }
+      ]
+    },
+    "mercury-horizontal-reference": {
+      "control": "tubeTiltDeg",
+      "initial": 0,
+      "dragged": -30,
+      "records": [
+        {
+          "name": "mercury-horizontal-reference-dragged.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 318.2213984113826,
+            "r": 681.4424515886174,
+            "u": 377.3349407591762,
+            "b": 610.6538592408237
+          },
+          "issues": []
+        },
+        {
+          "name": "mercury-horizontal-reference-manual-view.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 338.71921622074854,
+            "r": 745.5267957792516,
+            "u": 401.62763365027735,
+            "b": 662.9448223497227
+          },
+          "issues": []
+        },
+        {
+          "name": "mercury-horizontal-reference-compact-full.png",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 143.9660352698328,
+            "r": 378.7395647301673,
+            "u": 252.17407935121608,
+            "b": 402.9833606487839
+          },
+          "issues": []
+        },
+        {
+          "name": "mercury-horizontal-reference-light-full.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "apparatus": {
+            "l": 228.5398654733309,
+            "r": 587.479334526669,
+            "u": 385.5427413789109,
+            "b": 616.1113386210891
+          },
+          "issues": []
+        }
+      ]
+    },
+    "vacuum-pump-boyle-strokes": {
+      "control": "pumpStrokesK",
+      "initial": 5,
+      "dragged": 8,
+      "records": [
+        {
+          "name": "vacuum-pump-boyle-strokes-dragged.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 304.131605,
+            "r": 680.140085,
+            "u": 373.056,
+            "b": 592.944
+          },
+          "issues": []
+        },
+        {
+          "name": "vacuum-pump-boyle-strokes-manual-view.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 322.9386476,
+            "r": 744.0681452000001,
+            "u": 396.83521999999994,
+            "b": 643.10978
+          },
+          "issues": []
+        },
+        {
+          "name": "vacuum-pump-boyle-strokes-compact-full.png",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 134.85888000000006,
+            "r": 377.89776,
+            "u": 249.40832,
+            "b": 391.53632
+          },
+          "issues": []
+        },
+        {
+          "name": "vacuum-pump-boyle-strokes-light-full.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "apparatus": {
+            "l": 214.61615999999998,
+            "r": 586.19232,
+            "u": 381.31424,
+            "b": 598.61024
+          },
+          "issues": []
+        }
+      ]
+    },
+    "pump-injection-stages": {
+      "control": "pumpStrokesK",
+      "initial": 5,
+      "dragged": 3,
+      "records": [
+        {
+          "name": "pump-injection-stages-dragged.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 304.131605,
+            "r": 680.140085,
+            "u": 373.056,
+            "b": 592.944
+          },
+          "issues": []
+        },
+        {
+          "name": "pump-injection-stages-manual-view.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 322.9386476,
+            "r": 744.0681452000001,
+            "u": 396.83521999999994,
+            "b": 643.10978
+          },
+          "issues": []
+        },
+        {
+          "name": "pump-injection-stages-compact-full.png",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 134.85888000000006,
+            "r": 377.89776,
+            "u": 249.40832,
+            "b": 391.53632
+          },
+          "issues": []
+        },
+        {
+          "name": "pump-injection-stages-light-full.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "apparatus": {
+            "l": 214.61615999999998,
+            "r": 586.19232,
+            "u": 381.31424,
+            "b": 598.61024
+          },
+          "issues": []
+        }
+      ]
+    },
+    "pump-zero-stroke": {
+      "control": "pumpStrokesK",
+      "initial": 0,
+      "dragged": 7,
+      "records": [
+        {
+          "name": "pump-zero-stroke-dragged.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 304.131605,
+            "r": 680.140085,
+            "u": 373.056,
+            "b": 592.944
+          },
+          "issues": []
+        },
+        {
+          "name": "pump-zero-stroke-manual-view.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 322.9386476,
+            "r": 744.0681452000001,
+            "u": 396.83521999999994,
+            "b": 643.10978
+          },
+          "issues": []
+        },
+        {
+          "name": "pump-zero-stroke-compact-full.png",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "apparatus": {
+            "l": 134.85888000000006,
+            "r": 377.89776,
+            "u": 249.40832,
+            "b": 391.53632
+          },
+          "issues": []
+        },
+        {
+          "name": "pump-zero-stroke-light-full.png",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "apparatus": {
+            "l": 214.61615999999998,
+            "r": 586.19232,
+            "u": 381.31424,
+            "b": 598.61024
+          },
+          "issues": []
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Baseline visual and interaction evidence, not latest revised F01. No physical classroom projector or hardware sign-off."
+  ]
+}

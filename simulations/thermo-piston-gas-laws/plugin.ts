@@ -61,7 +61,7 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
   },
   paramSchema,
   presets: thermoGasPresets,
-  defaultView:{scale:.9},
+  defaultView:{scale:1.12},
   getParamFields:p=>{
     const keys=p.mode==='stop-pin-cylinder'?['mode','initialTempK','targetTempK','heatingRateKPerS','pinVolumeL','molesN','pistonAreaCm2','pistonMassKg']:
       p.mode==='mercury-tube-tilt'?['mode','tubeTiltDeg','mercuryCm','tubeLengthCm','pistonAreaCm2','targetTempK']:
@@ -160,8 +160,11 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
     }
     if(layers.has('pvCurve'))draw(makeThermoPlot(s,p).primitives,'plot-',accent);
     const control=thermoControl(p),q=m.toScreen(control.position.x,control.position.y);
-    line(control.position.x,-1,control.position.x,1,projector?'#92400e':'#fbbf24',1.4);
-    ctx.beginPath();ctx.arc(q.x,q.y,4,0,2*Math.PI);ctx.fillStyle=projector?'#92400e':'#fbbf24';ctx.fill();
+    // Match the visible grasp target to the host hit radius without changing the world anchor.
+    const controlRadius=Math.min(12,Math.max(7,Math.round(viewport.height/115)));
+    line(control.position.x,-1,control.position.x,1,projector?'#92400e':'#fbbf24',Math.min(2.6,Math.max(1.6,viewport.height/660)));
+    ctx.beginPath();ctx.arc(q.x,q.y,controlRadius,0,2*Math.PI);ctx.fillStyle=projector?'#92400e':'#fbbf24';ctx.fill();
+    ctx.strokeStyle=projector?'#fff':'#111827';ctx.lineWidth=1.4;ctx.stroke();
     const label=m.toScreen(control.position.x,-1.34);labels.push({id:'control',x:label.x,y:label.y,text:control.label,color:projector?'#92400e':'#fbbf24',font:bodyFont});
     resolveAndDrawLabels(ctx,[...teachingLabels,...labels],viewport.width,viewport.height);ctx.restore();
   },
