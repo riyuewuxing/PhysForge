@@ -176,3 +176,5 @@
 
 - 2026-12-03，W02 改动后的 T08 归档回读：根路径与 Pages [2/2](https://github.com/riyuewuxing/PhysForge/actions/runs/47047044948)，同控制器断网重载、真实 PNG/WebM 和批注导出；1,277 项范围内测试通过。[布局 12/12](https://github.com/riyuewuxing/PhysForge/actions/runs/47047355247) 的 172 项四档组合、344 张工作台/全屏原图和 1 张额外 CJK 探针图均已比对；[独立页 6/6](https://github.com/riyuewuxing/PhysForge/actions/runs/47047045013) 共 42 项（38 启停、4 参数交互）。共享跑批 11/11。详见 `v4-t08-post-w02-archive-index.json`，保留精确源、报告与 ZIP 哈希。这些门禁未代替真机、投影、无系统 CJK 及逐预设签字。
 - 同一共享构建的 [B1](https://github.com/riyuewuxing/PhysForge/actions/runs/47047470139/artifacts/15691471107) 已回读校验：三个遗漏预设取得 15 张原始照片及 5／5／1 出界点；出界后速度方向和动能保持，与独立解析几何比较。只提升对应三行的物理断言状态，不予目视签字：半平面/圆形的 2D 标签密集，3D 默认取景投影可能压扁轨迹，需另核。
+
+- E06 增量（待 Actions 原图回读）：之前 H35 已覆盖预设读数、无感生场回旋、零阻尼、阻尼能量闭合及零变化率中性粒子出界，本批不重复。用真实滑块把中性粒子变化率升为 1 T/s，在柱界两侧各暂停拍图，并在另一个带电粒子预设实测柱外两个不同半径。Dot Chromium 预检通过：中性粒子约 1.73205 s 穿界，柱外 B=0 而 E 非零，内外按不同公式趋向同一边界值；带电柱外两时点满足 r|E|=0.64 和功—能闭合。等待同构建 GitHub Actions 摘要与 4 张原图，不先提升台账。
