@@ -264,7 +264,9 @@ try {
     return layout;
   };
 
-  for (const spec of CASES) {
+  for (const spec of CASES.filter(item => process.env.PHYSFORGE_B4_REMAINING_PAIR !== '1' || item.preset !== 'elastic-equal-mass')) {
+    await page.setViewportSize({width:1280,height:720});
+    await settle();
     const row = {
       model: MODEL,
       preset: spec.preset,

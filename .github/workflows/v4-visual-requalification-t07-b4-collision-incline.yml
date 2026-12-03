@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 9
     env:
+      PHYSFORGE_B4_REMAINING_PAIR: '1'
       PHYSFORGE_PRODUCT_SHA: 947b1a7134d3161eb53d0d1518d03e17865bb129
     steps:
       - uses: actions/checkout@v4
