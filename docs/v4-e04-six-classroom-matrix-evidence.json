@@ -1,0 +1,2261 @@
+{
+  "workflowRun": 47169056196,
+  "exactHarness": "c9ab1028159bb2c3fa22b6efe502a5e2b4d95fc9",
+  "exactProduct": "d1823a8253fece08e7cd11b7189e3115f98ba596",
+  "totalUnmodifiedPngs": 96,
+  "totalObservedPlaySamples": 670,
+  "rows": [
+    {
+      "id": 15755614970,
+      "head": "c9ab1028159bb2c3fa22b6efe502a5e2b4d95fc9",
+      "build": {
+        "source": "d1823a8253fece08e7cd11b7189e3115f98ba596",
+        "run": "47163545874",
+        "indexSha256": "10f79101a64a823aeaf23c9cc633d2aee57db075bebb96380d9d5549063ef18d",
+        "distSha256": "fe993f8b574e78525f5a87b8898540a0b44af54afc8917764a6c9bd838e75618",
+        "entryGzipBytes": 332241
+      },
+      "scope": {
+        "model": "em-induction-double-rod",
+        "preset": "single-rod-capacitor",
+        "claim": "E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off"
+      },
+      "reportSha256": "e54f5b656264a6ad1c22e516d435c11110d3a600bc410442871a21a1d972a141",
+      "samples": 123,
+      "photos": {
+        "E04-1024x576-studio-chalkboard.png": "7097589db24c0539d399d3b2ee5c052a00871478ab74f0a7aeb696c057c74edc",
+        "E04-1024x576-fullscreen-chalkboard.png": "148171cfe60a3abc275b43237b1c7b09331f5e3f8af5eae6ae8b80fbcb4c2cf2",
+        "E04-1024x576-studio-projector.png": "29fef0a065d1d13bee52de3becb07655b094984598b0f9773afd5e144f874935",
+        "E04-1024x576-fullscreen-projector.png": "6bab6c3cfc87519d6a242a8e6fa99a74fa775b5d86852ed8f5e7e6a3c61d65c4",
+        "E04-1920x1080-studio-chalkboard.png": "6779522fada2516f338a7696645e6e77e45ef2fd89bc3259fcf6a12466ca65d8",
+        "E04-1920x1080-fullscreen-chalkboard.png": "ccf76d0ce2d63378dec1d919fad705512531add4d93965d51330986cefe71112",
+        "E04-1920x1080-studio-projector.png": "f8d97008d63b89d09afea27fd0e4a09a2ab693623bff05623399c1fc41b5639e",
+        "E04-1920x1080-fullscreen-projector.png": "9eecdf493bed245d91e00dfac5a85d0fe6a894b8476958ec096ae42da0d10348",
+        "E04-2560x1440-studio-chalkboard.png": "041da2a5a15b28947d3abac3760b3d7c6591805b4f332e84ffcc68e057e314cf",
+        "E04-2560x1440-fullscreen-chalkboard.png": "97716672178c735b3138d92863adf551f7bb10bf4005169f0bb7c1a205670d22",
+        "E04-2560x1440-studio-projector.png": "87ecb0412d2a7dd95160186a12ab75b3e398fa36357d9ef78364c6d857eac6ef",
+        "E04-2560x1440-fullscreen-projector.png": "4f06c40c3861fbec8c9c85fd3c0063bd8033ac3f43f676dc3b88d49362ec14d4",
+        "E04-3840x2160-studio-chalkboard.png": "066838983e7652d79a0319f4cb9fa69086604cdd5e9f3d9fd987954e4fd08dac",
+        "E04-3840x2160-fullscreen-chalkboard.png": "c4394ba44321c3d4d287783b7049f6d6178611153c7793219265e4d406e9b042",
+        "E04-3840x2160-studio-projector.png": "f78ba5c2bffb64cf558a4bc57909f3c6b9c5d4551ddb57d895330f38fb712ebf",
+        "E04-3840x2160-fullscreen-projector.png": "0df2fd6bce87216c1346552b52c81a1b9751ef0eaedcdbf4c8ff0ae8a55d998d"
+      },
+      "measurement": [
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 379.9999917887428,
+            "y": 116.50510372077326,
+            "w": 12,
+            "h": 153.48979255845347
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 14,
+            "电容 C": 13,
+            "v = 2.00 m/s": 15
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 367.9999917859206,
+            "y": 220.45408331376194,
+            "w": 12,
+            "h": 148.59183337247612
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 14,
+            "电容 C": 13,
+            "v = 2.00 m/s": 15
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 380.9999917887428,
+            "y": 116.50510372077326,
+            "w": 10,
+            "h": 153.48979255845347
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 14,
+            "电容 C": 13,
+            "v = 2.00 m/s": 15
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 368.9999917859206,
+            "y": 220.45408331376194,
+            "w": 10,
+            "h": 148.59183337247612
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 14,
+            "电容 C": 13,
+            "v = 2.00 m/s": 15
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 912.5000000000001,
+            "y": 229.485,
+            "w": 14,
+            "h": 345.25
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 15,
+            "电容 C": 14,
+            "v = 2.00 m/s": 16
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 856.1004774149426,
+            "y": 370.94835071348473,
+            "w": 14,
+            "h": 339.60329857303054
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 15,
+            "电容 C": 14,
+            "v = 2.00 m/s": 16
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 912.5000000000001,
+            "y": 229.485,
+            "w": 14,
+            "h": 345.25
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 15,
+            "电容 C": 14,
+            "v = 2.00 m/s": 16
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 856.1004774149426,
+            "y": 370.94835071348473,
+            "w": 14,
+            "h": 339.60329857303054
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 15,
+            "电容 C": 14,
+            "v = 2.00 m/s": 16
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1194.4819516589132,
+            "y": 288.0685040744962,
+            "w": 14,
+            "h": 471.26924185100756
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 17,
+            "电容 C": 16,
+            "v = 2.00 m/s": 18
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1149.2689887057122,
+            "y": 489.91167535888803,
+            "w": 14,
+            "h": 453.67664928222393
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 17,
+            "电容 C": 16,
+            "v = 2.00 m/s": 19
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 1194.4819516589132,
+            "y": 288.0685040744962,
+            "w": 14,
+            "h": 471.26924185100756
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 17,
+            "电容 C": 16,
+            "v = 2.00 m/s": 18
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 1149.2689887057122,
+            "y": 489.91167535888803,
+            "w": 14,
+            "h": 453.67664928222393
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 17,
+            "电容 C": 16,
+            "v = 2.00 m/s": 19
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1830.2427661582058,
+            "y": 488.5515046851154,
+            "w": 14,
+            "h": 718.6469906297693
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 22,
+            "电容 C": 20,
+            "v = 2.00 m/s": 23
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1758.454173871549,
+            "y": 722.205656863965,
+            "w": 14,
+            "h": 690.7136862720699
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 22,
+            "电容 C": 20,
+            "v = 2.00 m/s": 23
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 1830.2427661582058,
+            "y": 488.5515046851154,
+            "w": 14,
+            "h": 718.6469906297693
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 22,
+            "电容 C": 20,
+            "v = 2.00 m/s": 23
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 1758.454173871549,
+            "y": 722.205656863965,
+            "w": 14,
+            "h": 690.7136862720699
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 22,
+            "电容 C": 20,
+            "v = 2.00 m/s": 23
+          },
+          "titleFormulaClear": true
+        }
+      ],
+      "archiveSha256": "c2020bf44269c1f450f8291e6f5a1d30b30e7c180d94214df69ca502defb27be"
+    },
+    {
+      "id": 15756867653,
+      "head": "c9ab1028159bb2c3fa22b6efe502a5e2b4d95fc9",
+      "build": {
+        "source": "d1823a8253fece08e7cd11b7189e3115f98ba596",
+        "run": "47163545874",
+        "indexSha256": "10f79101a64a823aeaf23c9cc633d2aee57db075bebb96380d9d5549063ef18d",
+        "distSha256": "fe993f8b574e78525f5a87b8898540a0b44af54afc8917764a6c9bd838e75618",
+        "entryGzipBytes": 332241
+      },
+      "scope": {
+        "model": "em-induction-double-rod",
+        "preset": "double-rod-constant-force",
+        "claim": "E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off"
+      },
+      "reportSha256": "cf06249fb61d8292a9b5bbed13b1a736678e8e7265e3906d5f635c9938e640a4",
+      "samples": 51,
+      "photos": {
+        "E04-1024x576-studio-chalkboard.png": "a4267121eea368c0d13408c38f756f54f2157a4cba6f616f95cda16f7514f61d",
+        "E04-1024x576-fullscreen-chalkboard.png": "127f7646a5b08b1bee1dc26dbe6e79a72afb1723982ac7fd1a15b64ac5e43423",
+        "E04-1024x576-studio-projector.png": "77c2d35da6955cc62bbe18523647400ebde9777a2571ade31427fa5a41b0607a",
+        "E04-1024x576-fullscreen-projector.png": "5350af2201b8bdb2f9e7aedb23e5bc15949168cd8cd813876f20eb76e17e59ad",
+        "E04-1920x1080-studio-chalkboard.png": "aa9a14526dd9535dc533403cc9e95a684838046109307c02dac27297a30e14c1",
+        "E04-1920x1080-fullscreen-chalkboard.png": "fff22da3c9ca5d3fc42ba68dc67e66a0b60c6bd7090df1b8d2cd91dbaca3a44a",
+        "E04-1920x1080-studio-projector.png": "b1b8a23c18508ae5aba0a7b77d99162e3890a8be627f437abce2d003e49526be",
+        "E04-1920x1080-fullscreen-projector.png": "31861017ddb92eba179f5af1e6257a62fd6de80019198db256ddb7241cb96332",
+        "E04-2560x1440-studio-chalkboard.png": "adb0a9a16f07beac108bff273832783908ba24ef79ab30847f86a6023417c403",
+        "E04-2560x1440-fullscreen-chalkboard.png": "c1a72907cd2e59cfe07210e6a64c7aec81f431cf7961fc3ab6018a14d843cbdd",
+        "E04-2560x1440-studio-projector.png": "a69d70fe872bf9858a9614e37ffafc4f1904029d1d254851ca5ad5a6059b1f05",
+        "E04-2560x1440-fullscreen-projector.png": "157798a46629c23271af1a677303bdcbd759003d22ce8814de4278b7be2dd44a",
+        "E04-3840x2160-studio-chalkboard.png": "395d9fc2303069992ab54da9d0a18e14a0eb1b2b6af719ce132afb1d49d78a06",
+        "E04-3840x2160-fullscreen-chalkboard.png": "6ec8619eb6c762a8ed4525eb046b53266845a53b4632516a3943f6cda2cb1b0f",
+        "E04-3840x2160-studio-projector.png": "c8a0964bceb261fa679a5e941f2ec6a201d300a2f332d20e0c054e434341f4be",
+        "E04-3840x2160-fullscreen-projector.png": "107c6452bde03ecd187bbfda2883ab0be406e0fc9167e808464d7c083fbab0c0"
+      },
+      "measurement": [
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 117.00000003510445,
+            "y": 155.2238956454805,
+            "w": 12,
+            "h": 69.10441741807796
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 15,
+            "I = 1.29 A": 16,
+            "F安 = 1.93 N": 17,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 117.00000003262554,
+            "y": 257.3046392173221,
+            "w": 12,
+            "h": 66.78144313071141
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 15,
+            "I = 1.29 A": 16,
+            "F安 = 1.93 N": 17,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 118.00000003510445,
+            "y": 155.2238956454805,
+            "w": 10,
+            "h": 69.10441741807796
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 15,
+            "I = 1.29 A": 16,
+            "F安 = 1.93 N": 17,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 118.00000003262554,
+            "y": 257.3046392173221,
+            "w": 10,
+            "h": 66.78144313071141
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 15,
+            "I = 1.29 A": 16,
+            "F安 = 1.93 N": 17,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 117.00000011907684,
+            "y": 281.0592535213427,
+            "w": 12,
+            "h": 219.55336795731455
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 16,
+            "I = 1.29 A": 17,
+            "F安 = 1.93 N": 18,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 117.00000026248722,
+            "y": 433.81121453948174,
+            "w": 12,
+            "h": 210.87757092103652
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 16,
+            "I = 1.29 A": 17,
+            "F安 = 1.93 N": 18,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 117.1333990803574,
+            "y": 281.0592535213427,
+            "w": 11.733202077438875,
+            "h": 219.55336795731455
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 16,
+            "I = 1.29 A": 17,
+            "F安 = 1.93 N": 18,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 117.39367313485613,
+            "y": 433.81121453948174,
+            "w": 11.212654255262208,
+            "h": 210.87757092103652
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 16,
+            "I = 1.29 A": 17,
+            "F安 = 1.93 N": 18,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 116.00000024022142,
+            "y": 376.1412877131014,
+            "w": 14,
+            "h": 293.1236745737972
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 18,
+            "I = 1.29 A": 20,
+            "F安 = 1.93 N": 21,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 116.00000013259,
+            "y": 574.6828341275811,
+            "w": 14,
+            "h": 282.1343317448377
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 19,
+            "I = 1.29 A": 20,
+            "F安 = 1.93 N": 21,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 116.00000024022142,
+            "y": 376.1412877131014,
+            "w": 14,
+            "h": 293.1236745737972
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 18,
+            "I = 1.29 A": 20,
+            "F安 = 1.93 N": 21,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 116.00000013259,
+            "y": 574.6828341275811,
+            "w": 14,
+            "h": 282.1343317448377
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 19,
+            "I = 1.29 A": 20,
+            "F安 = 1.93 N": 21,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 116.00000049624691,
+            "y": 624.049994070478,
+            "w": 14,
+            "h": 447.65001185904396
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 23,
+            "I = 1.29 A": 25,
+            "F安 = 1.93 N": 26,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 116.00000029078228,
+            "y": 852.4618664614554,
+            "w": 14,
+            "h": 430.20126707708914
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 23,
+            "I = 1.29 A": 25,
+            "F安 = 1.93 N": 27,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 116.00000049624691,
+            "y": 624.049994070478,
+            "w": 14,
+            "h": 447.65001185904396
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 23,
+            "I = 1.29 A": 25,
+            "F安 = 1.93 N": 26,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 116.00000029078228,
+            "y": 852.4618664614554,
+            "w": 14,
+            "h": 430.20126707708914
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "杆2 v₂=3.57 m/s": 13,
+            "v₁ = 5.72 m/s": 23,
+            "I = 1.29 A": 25,
+            "F安 = 1.93 N": 27,
+            "F安₂ = 1.93 N": 13,
+            "F外": 13,
+            "F外=6.0N": 11
+          },
+          "titleFormulaClear": true
+        }
+      ],
+      "archiveSha256": "7cf05758c9bb8a7f5e0c694d2744aee989191e405d3a7b4469718f14a271df70"
+    },
+    {
+      "id": 15757109291,
+      "head": "c9ab1028159bb2c3fa22b6efe502a5e2b4d95fc9",
+      "build": {
+        "source": "d1823a8253fece08e7cd11b7189e3115f98ba596",
+        "run": "47163545874",
+        "indexSha256": "10f79101a64a823aeaf23c9cc633d2aee57db075bebb96380d9d5549063ef18d",
+        "distSha256": "fe993f8b574e78525f5a87b8898540a0b44af54afc8917764a6c9bd838e75618",
+        "entryGzipBytes": 332241
+      },
+      "scope": {
+        "model": "em-induction-double-rod",
+        "preset": "double-rod-momentum-conservation",
+        "claim": "E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off"
+      },
+      "reportSha256": "1a8e8d44897c110a96406e24fb350f6bd09a0940bc2be7ed172c307f16dcc6ed",
+      "samples": 124,
+      "photos": {
+        "E04-1024x576-studio-chalkboard.png": "40ab69214efaffac137070eb313661bf89d341357d73304b304171e9569e0c93",
+        "E04-1024x576-fullscreen-chalkboard.png": "adf9eb1d9ef36e184a33a16fe76a98fc066d6989c852e01c25c6b5c4174deaf8",
+        "E04-1024x576-studio-projector.png": "f196c9e2ef666252fb510754250e93cdc6898726e0fd956ed62d4c1a101c8f12",
+        "E04-1024x576-fullscreen-projector.png": "1b44123554cd338be03dfd3dd78ed073067d7b4fd9ef809e15225cb3558c0631",
+        "E04-1920x1080-studio-chalkboard.png": "c670487c54ea15325d589d9b16ac4cdf7def7740db808860614925b614cf952b",
+        "E04-1920x1080-fullscreen-chalkboard.png": "b97b8663b4a239cd82c78c17ed3109d30a7191fbc5a0a199ab9ad371c08badda",
+        "E04-1920x1080-studio-projector.png": "0dceec5d5d3b448a28f548b188996fbbbf283f19563043851dff25c07de01332",
+        "E04-1920x1080-fullscreen-projector.png": "0e19055a888cd2a845c0f14e35e2cfba5b686e4d0c98f364c472d1475cf43474",
+        "E04-2560x1440-studio-chalkboard.png": "a4f3cc4e5b711dd9e6dd747b105aa5b6df4050c791b2c3c3818666999b402050",
+        "E04-2560x1440-fullscreen-chalkboard.png": "bb706bb9dc34c290613037f87184a5837b1cb5910bc3087716360d4996ff4dfc",
+        "E04-2560x1440-studio-projector.png": "02b1d39016ac07038140445711d35d4a4053fbb356e1a8da206eb1e8ca14b02c",
+        "E04-2560x1440-fullscreen-projector.png": "ec99e9879bf0261d3a966745f02e081f2ea27b3ff1ac32663787be2b9f13fc82",
+        "E04-3840x2160-studio-chalkboard.png": "74fa2de64a1d74aecc8f445008bc6cd6fbdeaa2baa9ed2dfa9e0ee44c68b63ef",
+        "E04-3840x2160-fullscreen-chalkboard.png": "955225efa2bb3dda053c6d7a7d9a58a3bc44bca1715a45c557785650baeb7932",
+        "E04-3840x2160-studio-projector.png": "d13a2c11b0b46a0e15739ed601362e29a8f014b599e9b9b27881a77b2769bd51",
+        "E04-3840x2160-fullscreen-projector.png": "2829d87bf7da66ef41e0445cb7f15b5662e1ef368a819cbdfc2665f5c22381e7"
+      },
+      "measurement": [
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 117.00000003097924,
+            "y": 157.85377633823083,
+            "w": 12,
+            "h": 67.29244732353834
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 15,
+            "I = 0.21 A": 16,
+            "F安 = 0.32 N": 17,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 117.00000006344746,
+            "y": 260.4686033142649,
+            "w": 12,
+            "h": 65.0627933714702
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 15,
+            "I = 0.21 A": 16,
+            "F安 = 0.32 N": 17,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 118.00000003097924,
+            "y": 157.85377633823083,
+            "w": 10,
+            "h": 67.29244732353834
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 15,
+            "I = 0.21 A": 16,
+            "F安 = 0.32 N": 17,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 118.00000006344746,
+            "y": 260.4686033142649,
+            "w": 10,
+            "h": 65.0627933714702
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 15,
+            "I = 0.21 A": 16,
+            "F安 = 0.32 N": 17,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 117.00000024500639,
+            "y": 284.02339982991754,
+            "w": 12,
+            "h": 213.62507534016493
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 16,
+            "I = 0.21 A": 17,
+            "F安 = 0.32 N": 18,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 117.0000000770018,
+            "y": 436.64385536485673,
+            "w": 12,
+            "h": 205.21228927028648
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 16,
+            "I = 0.21 A": 17,
+            "F安 = 0.32 N": 18,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 117.31124798480144,
+            "y": 284.02339982991754,
+            "w": 11.3775045204099,
+            "h": 213.62507534016493
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 16,
+            "I = 0.21 A": 17,
+            "F安 = 0.32 N": 18,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 117.56363139889321,
+            "y": 436.64385536485673,
+            "w": 10.8727373562172,
+            "h": 205.21228927028648
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 16,
+            "I = 0.21 A": 17,
+            "F安 = 0.32 N": 18,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 116.0000003101427,
+            "y": 380.2205932859792,
+            "w": 14,
+            "h": 284.96506342804156
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 18,
+            "I = 0.21 A": 20,
+            "F安 = 0.32 N": 21,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 116.000000150309,
+            "y": 578.5955661376629,
+            "w": 14,
+            "h": 274.3088677246742
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 19,
+            "I = 0.21 A": 20,
+            "F安 = 0.32 N": 21,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 116.0000003101427,
+            "y": 380.2205932859792,
+            "w": 14,
+            "h": 284.96506342804156
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 18,
+            "I = 0.21 A": 20,
+            "F安 = 0.32 N": 21,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 116.000000150309,
+            "y": 578.5955661376629,
+            "w": 14,
+            "h": 274.3088677246742
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 19,
+            "I = 0.21 A": 20,
+            "F安 = 0.32 N": 21,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 116.00000041548833,
+            "y": 630.4715690205911,
+            "w": 14,
+            "h": 434.80686195881765
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 23,
+            "I = 0.21 A": 25,
+            "F安 = 0.32 N": 26,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 116.00000048819129,
+            "y": 858.6189579867126,
+            "w": 14,
+            "h": 417.8870840265746
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 23,
+            "I = 0.21 A": 25,
+            "F安 = 0.32 N": 27,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 116.00000041548833,
+            "y": 630.4715690205911,
+            "w": 14,
+            "h": 434.80686195881765
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 23,
+            "I = 0.21 A": 25,
+            "F安 = 0.32 N": 26,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 116.00000048819129,
+            "y": 858.6189579867126,
+            "w": 14,
+            "h": 417.8870840265746
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "杆2 v₂=3.76 m/s": 13,
+            "v₁ = 4.12 m/s": 23,
+            "I = 0.21 A": 25,
+            "F安 = 0.32 N": 27,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        }
+      ],
+      "archiveSha256": "abeb95f0e12c9f78a59220bc9c706b6c13cb69e7146339b510018542c63f1469"
+    },
+    {
+      "id": 15757283995,
+      "head": "c9ab1028159bb2c3fa22b6efe502a5e2b4d95fc9",
+      "build": {
+        "source": "d1823a8253fece08e7cd11b7189e3115f98ba596",
+        "run": "47163545874",
+        "indexSha256": "10f79101a64a823aeaf23c9cc633d2aee57db075bebb96380d9d5549063ef18d",
+        "distSha256": "fe993f8b574e78525f5a87b8898540a0b44af54afc8917764a6c9bd838e75618",
+        "entryGzipBytes": 332241
+      },
+      "scope": {
+        "model": "em-induction-double-rod",
+        "preset": "single-rod-battery-drive",
+        "claim": "E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off"
+      },
+      "reportSha256": "701ba563bf2cabf9ab70af6911ce38193ec0447e7b745ab922582eb5ddcc7add",
+      "samples": 123,
+      "photos": {
+        "E04-1024x576-studio-chalkboard.png": "f63fa22102e1b872f84855f271d5acc016d29ef5227465f74b9eeb750d3d7493",
+        "E04-1024x576-fullscreen-chalkboard.png": "2ccba141dec4d923d2d9b046e2f03e5134f147ba92b5ca905267037dde7e3376",
+        "E04-1024x576-studio-projector.png": "b543f43dc0b1860fc3f9f5c61261ad2861e943d8b97b0a945aa873688625f719",
+        "E04-1024x576-fullscreen-projector.png": "77663466099a0c0e26e0db82d60bd61b9ce5ed3cb67ae323ace6fe24f7921467",
+        "E04-1920x1080-studio-chalkboard.png": "7d1a69b0c920db3669b4b8f61d17f3888af044d3c8b7a6cc6efa388b6c1ffed7",
+        "E04-1920x1080-fullscreen-chalkboard.png": "b927cc789e6f038f97f6d18b31402e15b006e41d0cde1534673caf07a7a02ec3",
+        "E04-1920x1080-studio-projector.png": "d681fff059163b8633470f7b2974ac1c769dda5e17e489e7f6f336e31dd81508",
+        "E04-1920x1080-fullscreen-projector.png": "22894c3d5d18da6068ef60dd6aa238f84d79ff989c73d75bef6ce8f7dbb1f6e4",
+        "E04-2560x1440-studio-chalkboard.png": "0dc294a85e611a006327c12f6d85fbe811b3d2a011cfefee9f58dc6129203b45",
+        "E04-2560x1440-fullscreen-chalkboard.png": "9e04a158a6b28f8198b6e10cfcb1c94dafdd9cc07e5ddf8e0b9e0f42164f9d84",
+        "E04-2560x1440-studio-projector.png": "507125f797186a959894aac4a42ddf1b51872b3277abfd021ad95f62cca27ab2",
+        "E04-2560x1440-fullscreen-projector.png": "a10f15bb853d8d9501818bcc2aec40525905c4faa49982ff0cf914f294292d29",
+        "E04-3840x2160-studio-chalkboard.png": "63c4710462b69056e4921f82355b2f66e42d89cb89b59d90ae937835164f7971",
+        "E04-3840x2160-fullscreen-chalkboard.png": "1b378305c1f7cd144a63bfbdc2ed1c55d8692850495394c3b054fa32bbc19ddb",
+        "E04-3840x2160-studio-projector.png": "f1fd69adb180850869123b4444498706d257ef906e11eb43fbffee348e173224",
+        "E04-3840x2160-fullscreen-projector.png": "56ecdf72d03be30e421a0060745530e51baabc1182f2dea3081a850c79bc5924"
+      },
+      "measurement": [
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 396.66666666666674,
+            "y": 128.2266666666667,
+            "w": 12,
+            "h": 160.66666666666663
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "电源 E": 13,
+            "v = 1.67 m/s": 15,
+            "I = 1.75 A": 16,
+            "F安 = 2.62 N": 17
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 387.7721956375387,
+            "y": 216.4189396668284,
+            "w": 12,
+            "h": 156.66212066634318
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "电源 E": 13,
+            "v = 1.67 m/s": 15,
+            "I = 1.75 A": 16,
+            "F安 = 2.62 N": 17
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 397.66666666666674,
+            "y": 128.2266666666667,
+            "w": 10,
+            "h": 160.66666666666663
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "电源 E": 13,
+            "v = 1.67 m/s": 15,
+            "I = 1.75 A": 16,
+            "F安 = 2.62 N": 17
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 388.7721956375387,
+            "y": 216.4189396668284,
+            "w": 10,
+            "h": 156.66212066634318
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "电源 E": 13,
+            "v = 1.67 m/s": 15,
+            "I = 1.75 A": 16,
+            "F安 = 2.62 N": 17
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 912.5000000000001,
+            "y": 229.485,
+            "w": 14,
+            "h": 345.25
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "电源 E": 14,
+            "v = 1.67 m/s": 16,
+            "I = 1.75 A": 17,
+            "F安 = 2.62 N": 18
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 856.1004774149426,
+            "y": 370.94835071348473,
+            "w": 14,
+            "h": 339.60329857303054
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "电源 E": 14,
+            "v = 1.67 m/s": 16,
+            "I = 1.75 A": 17,
+            "F安 = 2.62 N": 18
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 912.5000000000001,
+            "y": 229.485,
+            "w": 14,
+            "h": 345.25
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "电源 E": 14,
+            "v = 1.67 m/s": 16,
+            "I = 1.75 A": 17,
+            "F安 = 2.62 N": 18
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 856.1004774149426,
+            "y": 370.94835071348473,
+            "w": 14,
+            "h": 339.60329857303054
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "电源 E": 14,
+            "v = 1.67 m/s": 16,
+            "I = 1.75 A": 17,
+            "F安 = 2.62 N": 18
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1194.4819516589132,
+            "y": 288.0685040744962,
+            "w": 14,
+            "h": 471.26924185100756
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "电源 E": 16,
+            "v = 1.67 m/s": 18,
+            "I = 1.75 A": 20,
+            "F安 = 2.62 N": 21
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1149.2689887057122,
+            "y": 489.91167535888803,
+            "w": 14,
+            "h": 453.67664928222393
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "电源 E": 16,
+            "v = 1.67 m/s": 19,
+            "I = 1.75 A": 20,
+            "F安 = 2.62 N": 21
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 1194.4819516589132,
+            "y": 288.0685040744962,
+            "w": 14,
+            "h": 471.26924185100756
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "电源 E": 16,
+            "v = 1.67 m/s": 18,
+            "I = 1.75 A": 20,
+            "F安 = 2.62 N": 21
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 1149.2689887057122,
+            "y": 489.91167535888803,
+            "w": 14,
+            "h": 453.67664928222393
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "电源 E": 16,
+            "v = 1.67 m/s": 19,
+            "I = 1.75 A": 20,
+            "F安 = 2.62 N": 21
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1830.2427661582058,
+            "y": 488.5515046851154,
+            "w": 14,
+            "h": 718.6469906297693
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "电源 E": 20,
+            "v = 1.67 m/s": 23,
+            "I = 1.75 A": 25,
+            "F安 = 2.62 N": 26
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1758.454173871549,
+            "y": 722.205656863965,
+            "w": 14,
+            "h": 690.7136862720699
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "电源 E": 20,
+            "v = 1.67 m/s": 23,
+            "I = 1.75 A": 25,
+            "F安 = 2.62 N": 27
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 1830.2427661582058,
+            "y": 488.5515046851154,
+            "w": 14,
+            "h": 718.6469906297693
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "电源 E": 20,
+            "v = 1.67 m/s": 23,
+            "I = 1.75 A": 25,
+            "F安 = 2.62 N": 26
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 1758.454173871549,
+            "y": 722.205656863965,
+            "w": 14,
+            "h": 690.7136862720699
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "电源 E": 20,
+            "v = 1.67 m/s": 23,
+            "I = 1.75 A": 25,
+            "F安 = 2.62 N": 27
+          },
+          "titleFormulaClear": true
+        }
+      ],
+      "archiveSha256": "2c658f779da731c676926e6875c3abd1ec6c83f6879b474fa0fab588113d056d"
+    },
+    {
+      "id": 15757369023,
+      "head": "c9ab1028159bb2c3fa22b6efe502a5e2b4d95fc9",
+      "build": {
+        "source": "d1823a8253fece08e7cd11b7189e3115f98ba596",
+        "run": "47163545874",
+        "indexSha256": "10f79101a64a823aeaf23c9cc633d2aee57db075bebb96380d9d5549063ef18d",
+        "distSha256": "fe993f8b574e78525f5a87b8898540a0b44af54afc8917764a6c9bd838e75618",
+        "entryGzipBytes": 332241
+      },
+      "scope": {
+        "model": "em-induction-double-rod",
+        "preset": "unequal-double-rod-momentum",
+        "claim": "E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off"
+      },
+      "reportSha256": "0923044bef42fe8ada0e0359cbcb39580a1f92659bdf8a8d131f26c62dde06ea",
+      "samples": 124,
+      "photos": {
+        "E04-1024x576-studio-chalkboard.png": "889c44deebb4a423a56971eae85c73c81c44472853fb11b7f19d02cd7217c10b",
+        "E04-1024x576-fullscreen-chalkboard.png": "0fe21a9a73bcdf27499b7b6dab2f9da6f497d5573ea6b4e55a01f75a03fc6bbf",
+        "E04-1024x576-studio-projector.png": "40f1be8dbbed3b9b406f3b358260e97890e0c4b3c24d73bede533d13f755d1ae",
+        "E04-1024x576-fullscreen-projector.png": "22aab5fe268199920b622f8401042c00ea641ce57f6749217426217b36aaeaee",
+        "E04-1920x1080-studio-chalkboard.png": "12fb7d6de6f5fb7cd129b10ccd38a4a26f316a8acaea221bfc11e9cf04b45b96",
+        "E04-1920x1080-fullscreen-chalkboard.png": "fb60780cc21d90a3552e2387c7e584a93c9bea4baa09b927b67eacfc77e2b24c",
+        "E04-1920x1080-studio-projector.png": "ac03f94103fdf961cf91378cff70c50116e2792250d7d9d024b816d00d092911",
+        "E04-1920x1080-fullscreen-projector.png": "720da19257bd558e8c931f83968c0b3b532489c0434b181de13266a4115e74eb",
+        "E04-2560x1440-studio-chalkboard.png": "911aaf7d6a78d5d69e29cbd925bb61cf98aa83c927e2fbd1e4fb8fb61e14861c",
+        "E04-2560x1440-fullscreen-chalkboard.png": "36c0e7971e686e0b960eb1307e965f55e11d3b323d75cc7155e81ca8cc2ea604",
+        "E04-2560x1440-studio-projector.png": "c5f5cfed78e410ca26ae75267e76ae3dab4fb7446e40e9ec68e05cced54d844a",
+        "E04-2560x1440-fullscreen-projector.png": "a5dfed6dfb8834ec8cc1df3e8aabaa2f62f2dc50d626ca022a220bf25c325769",
+        "E04-3840x2160-studio-chalkboard.png": "b0bacb98f418e0f460fd06c59dbbc0117a6bd4b65dc3f9c29053ba0694909860",
+        "E04-3840x2160-fullscreen-chalkboard.png": "919bd315f2ccba2836cd0f892e0e2c77b5d25ad8aaac585eceb162d47735a9cb",
+        "E04-3840x2160-studio-projector.png": "c2f27ffd29dd27e809fb6b5c800e6e11c032199bf5dbf362bc52a28a3d2c6939",
+        "E04-3840x2160-fullscreen-projector.png": "283af1905f4acd3784a623c5d59cd197f57fb6a172427fb577f95a01d18c1422"
+      },
+      "measurement": [
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 385.4451406291886,
+            "y": 147.09062655234356,
+            "w": 12,
+            "h": 126.81874689531293
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 15,
+            "I = 0.35 A": 16,
+            "F安 = 0.63 N": 17,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 373.4451406290832,
+            "y": 250.88872172368087,
+            "w": 12,
+            "h": 122.22255655263814
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 15,
+            "I = 0.35 A": 16,
+            "F安 = 0.63 N": 17,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 386.4451406291886,
+            "y": 147.09062655234356,
+            "w": 10,
+            "h": 126.81874689531293
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 15,
+            "I = 0.35 A": 16,
+            "F安 = 0.63 N": 17,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 374.4451406290832,
+            "y": 250.88872172368087,
+            "w": 10,
+            "h": 122.22255655263814
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 14,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 15,
+            "I = 0.35 A": 16,
+            "F安 = 0.63 N": 17,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 983.7253914605068,
+            "y": 231.40964317183415,
+            "w": 14,
+            "h": 356.35258865633165
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 16,
+            "I = 0.35 A": 17,
+            "F安 = 0.63 N": 18,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 945.2284357743401,
+            "y": 387.1961779962934,
+            "w": 14,
+            "h": 341.6076440074132
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 16,
+            "I = 0.35 A": 17,
+            "F安 = 0.63 N": 18,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 983.7253914605068,
+            "y": 231.40964317183415,
+            "w": 14,
+            "h": 356.35258865633165
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 16,
+            "I = 0.35 A": 17,
+            "F安 = 0.63 N": 18,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 945.2284357743401,
+            "y": 387.1961779962934,
+            "w": 14,
+            "h": 341.6076440074132
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 15,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 16,
+            "I = 0.35 A": 17,
+            "F安 = 0.63 N": 18,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1310.1775706629737,
+            "y": 300.0086493142435,
+            "w": 14,
+            "h": 481.38895137151303
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 18,
+            "I = 0.35 A": 20,
+            "F安 = 0.63 N": 21,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1261.414760185336,
+            "y": 502.3939892080839,
+            "w": 14,
+            "h": 462.7120215838322
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 19,
+            "I = 0.35 A": 20,
+            "F安 = 0.63 N": 21,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 1310.1775706629737,
+            "y": 300.0086493142435,
+            "w": 14,
+            "h": 481.38895137151303
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 18,
+            "I = 0.35 A": 20,
+            "F安 = 0.63 N": 21,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 1261.414760185336,
+            "y": 502.3939892080839,
+            "w": 14,
+            "h": 462.7120215838322
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 17,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 19,
+            "I = 0.35 A": 20,
+            "F安 = 0.63 N": 21,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1996.2047482447479,
+            "y": 492.7380566712296,
+            "w": 14,
+            "h": 743.773886657541
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 23,
+            "I = 0.35 A": 25,
+            "F安 = 0.63 N": 26,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1918.4294706548526,
+            "y": 727.1329614572503,
+            "w": 14,
+            "h": 714.3590770854994
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 23,
+            "I = 0.35 A": 25,
+            "F安 = 0.63 N": 27,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 1996.2047482447479,
+            "y": 492.7380566712296,
+            "w": 14,
+            "h": 743.773886657541
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 23,
+            "I = 0.35 A": 25,
+            "F安 = 0.63 N": 26,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 1918.4294706548526,
+            "y": 727.1329614572503,
+            "w": 14,
+            "h": 714.3590770854994
+          },
+          "labels": {
+            "B = 1.5 T · 垂直纸面向里": 22,
+            "不同杆长 · 连接线为示意": 13,
+            "杆2 v₂=2.34 m/s": 13,
+            "v₁ = 1.66 m/s": 23,
+            "I = 0.35 A": 25,
+            "F安 = 0.63 N": 27,
+            "F安₂ = 0.32 N": 13
+          },
+          "titleFormulaClear": true
+        }
+      ],
+      "archiveSha256": "5c67247e17749b58e5c6d096b39b5bfa199c38c77fd2ed3c9d8499605675ab6b"
+    },
+    {
+      "id": 15757746034,
+      "head": "c9ab1028159bb2c3fa22b6efe502a5e2b4d95fc9",
+      "build": {
+        "source": "d1823a8253fece08e7cd11b7189e3115f98ba596",
+        "run": "47163545874",
+        "indexSha256": "10f79101a64a823aeaf23c9cc633d2aee57db075bebb96380d9d5549063ef18d",
+        "distSha256": "fe993f8b574e78525f5a87b8898540a0b44af54afc8917764a6c9bd838e75618",
+        "entryGzipBytes": 332241
+      },
+      "scope": {
+        "model": "em-induction-double-rod",
+        "preset": "single-rod-ideal-cap-constant-force",
+        "claim": "E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off"
+      },
+      "reportSha256": "e6b00706dfbe9fe358a70b6cde052ca59b33d1e667047bf83676057593c09bf5",
+      "samples": 125,
+      "photos": {
+        "E04-1024x576-studio-chalkboard.png": "3359eaaffe65f4436b5c10aa11718d39cac67624d8efdea27d55e7a337730e73",
+        "E04-1024x576-fullscreen-chalkboard.png": "6021b99e98b81f12f42d1ee33f4ae3d59923096d8d6b7891e58c4af3f8669596",
+        "E04-1024x576-studio-projector.png": "cda3b4c6d510c54e0d7e0cd275ec498b410d636080a46ae10eaec63ac0488909",
+        "E04-1024x576-fullscreen-projector.png": "826df1a0cb3614844b04a988e3c8c2261f4cb7a709b94b7efa7956e4a1bfd29b",
+        "E04-1920x1080-studio-chalkboard.png": "8bc6d13071882c0b1714162ec0d0ad8bf88138631b40f7160705026c9d64a04f",
+        "E04-1920x1080-fullscreen-chalkboard.png": "d35ea205c3b13e2adabad9d1b070f5a418a8221e2f3d4bfddf2c2bb4840a9860",
+        "E04-1920x1080-studio-projector.png": "8b008316cf796e69e49269640af182094ae866854008ea3e21b3d2068e24360d",
+        "E04-1920x1080-fullscreen-projector.png": "d134c7be630266ef5e4fe95f5f95676c258ae75d0491c2483f2107953cbe56d5",
+        "E04-2560x1440-studio-chalkboard.png": "ef66ebdf302172fe1af5764edd62ddf73869613216bcc637d1e666d53a431a7d",
+        "E04-2560x1440-fullscreen-chalkboard.png": "ef48ac78ddb5d4aceb88e7306ba539dc1e6f06108e192a8fbdaeb8eb27af4852",
+        "E04-2560x1440-studio-projector.png": "a69578dc0b3c405b4d6532b9d18e51c0d196244d75c5e3cad0997fc1f5c65f47",
+        "E04-2560x1440-fullscreen-projector.png": "5810331c25e071a45fd00ed47bc132115916ba5cb84cfc8ce7c19a5274c37d96",
+        "E04-3840x2160-studio-chalkboard.png": "a4f714cc20085526d9f838619ff48204563b922756d3c09d60cf83b4f2e185e3",
+        "E04-3840x2160-fullscreen-chalkboard.png": "7b29d10ebde85d463844565798a029f30ac5e9fcd8d6c0f01ee5b0261ac3242d",
+        "E04-3840x2160-studio-projector.png": "8e607fab7006dcd885fbd3c01d00175a31314770774cbc851bb4ac966d3640d1",
+        "E04-3840x2160-fullscreen-projector.png": "7361526927b14468364293605f4e64bba2c448017957ba864e3b6840fe385044"
+      },
+      "measurement": [
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 364.9999999809762,
+            "y": 119.56632653837707,
+            "w": 12,
+            "h": 147.36734692324583
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 14,
+            "电容 C": 13,
+            "v = 4.12 m/s": 15,
+            "I = 1.00 A": 16,
+            "F安 = 2.00 N": 17,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 352.9999999932726,
+            "y": 223.51530612519485,
+            "w": 12,
+            "h": 142.4693877496103
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 14,
+            "电容 C": 13,
+            "v = 4.12 m/s": 15,
+            "I = 1.00 A": 16,
+            "F安 = 2.00 N": 17,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 365.9999999809762,
+            "y": 119.56632653837707,
+            "w": 10,
+            "h": 147.36734692324583
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 14,
+            "电容 C": 13,
+            "v = 4.12 m/s": 15,
+            "I = 1.00 A": 16,
+            "F安 = 2.00 N": 17,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 353.9999999932726,
+            "y": 223.51530612519485,
+            "w": 10,
+            "h": 142.4693877496103
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 14,
+            "电容 C": 13,
+            "v = 4.12 m/s": 15,
+            "I = 1.00 A": 16,
+            "F安 = 2.00 N": 17,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 912.5000000000001,
+            "y": 229.485,
+            "w": 14,
+            "h": 345.25
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 15,
+            "电容 C": 14,
+            "v = 4.12 m/s": 16,
+            "I = 1.00 A": 17,
+            "F安 = 2.00 N": 18,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 856.1004774149426,
+            "y": 370.94835071348473,
+            "w": 14,
+            "h": 339.60329857303054
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 15,
+            "电容 C": 14,
+            "v = 4.12 m/s": 16,
+            "I = 1.00 A": 17,
+            "F安 = 2.00 N": 18,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 912.5000000000001,
+            "y": 229.485,
+            "w": 14,
+            "h": 345.25
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 15,
+            "电容 C": 14,
+            "v = 4.12 m/s": 16,
+            "I = 1.00 A": 17,
+            "F安 = 2.00 N": 18,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 856.1004774149426,
+            "y": 370.94835071348473,
+            "w": 14,
+            "h": 339.60329857303054
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 15,
+            "电容 C": 14,
+            "v = 4.12 m/s": 16,
+            "I = 1.00 A": 17,
+            "F安 = 2.00 N": 18,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1194.4819516589132,
+            "y": 288.0685040744962,
+            "w": 14,
+            "h": 471.26924185100756
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 17,
+            "电容 C": 16,
+            "v = 4.12 m/s": 18,
+            "I = 1.00 A": 20,
+            "F安 = 2.00 N": 21,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1149.2689887057122,
+            "y": 489.91167535888803,
+            "w": 14,
+            "h": 453.67664928222393
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 17,
+            "电容 C": 16,
+            "v = 4.12 m/s": 19,
+            "I = 1.00 A": 20,
+            "F安 = 2.00 N": 21,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 1194.4819516589132,
+            "y": 288.0685040744962,
+            "w": 14,
+            "h": 471.26924185100756
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 17,
+            "电容 C": 16,
+            "v = 4.12 m/s": 18,
+            "I = 1.00 A": 20,
+            "F安 = 2.00 N": 21,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 1149.2689887057122,
+            "y": 489.91167535888803,
+            "w": 14,
+            "h": 453.67664928222393
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 17,
+            "电容 C": 16,
+            "v = 4.12 m/s": 19,
+            "I = 1.00 A": 20,
+            "F安 = 2.00 N": 21,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1830.2427661582058,
+            "y": 488.5515046851154,
+            "w": 14,
+            "h": 718.6469906297693
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 22,
+            "电容 C": 20,
+            "v = 4.12 m/s": 23,
+            "I = 1.00 A": 25,
+            "F安 = 2.00 N": 26,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "chalkboard",
+          "body": {
+            "x": 1758.454173871549,
+            "y": 722.205656863965,
+            "w": 14,
+            "h": 690.7136862720699
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 22,
+            "电容 C": 20,
+            "v = 4.12 m/s": 23,
+            "I = 1.00 A": 25,
+            "F安 = 2.00 N": 27,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "studio",
+          "theme": "projector",
+          "body": {
+            "x": 1830.2427661582058,
+            "y": 488.5515046851154,
+            "w": 14,
+            "h": 718.6469906297693
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 22,
+            "电容 C": 20,
+            "v = 4.12 m/s": 23,
+            "I = 1.00 A": 25,
+            "F安 = 2.00 N": 26,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "mode": "fullscreen",
+          "theme": "projector",
+          "body": {
+            "x": 1758.454173871549,
+            "y": 722.205656863965,
+            "w": 14,
+            "h": 690.7136862720699
+          },
+          "labels": {
+            "B = 2 T · 垂直纸面向里": 22,
+            "电容 C": 20,
+            "v = 4.12 m/s": 23,
+            "I = 1.00 A": 25,
+            "F安 = 2.00 N": 27,
+            "F外": 13,
+            "F外=4.0N": 11
+          },
+          "titleFormulaClear": true
+        }
+      ],
+      "archiveSha256": "9721b351a984cac5d86861d7b8b00f056693908dd7c56e9560619d8d5367a763"
+    }
+  ],
+  "strict": false,
+  "remaining": "Secondary double-rod velocity/force and unequal-rail note at 4K remain 13px, external force annotation 11–13px. Compare actual full images plus preserve use of separate flow/interaction for final strict. No hardware claim."
+}
