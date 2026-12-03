@@ -144,3 +144,8 @@
 - Focused GitHub run will archive the original screenshots and report. The per-preset ledger retains prior evidence until its new exact-source archive is fetched.
 
 - [M10 cloud proof](https://github.com/riyuewuxing/PhysForge/actions/runs/47036606662/artifacts/15686425287) passed on exact harness `ea97e13` and shared dist `30e208c`; all 11 original PNG digests and the report were read back. [Durable evidence index](v4-m10-orbit-event-evidence.json) and four preset rows now point to that archive. Fullscreen/full-animation visual sign-off is still separate; the first transfer event has no UI pre-impulse frame.
+
+### B3 direct spectrum and optical control transitions
+
+- On exact shared dist `30e208c`, sampled the actual Canvas stroke directions for all six directly transmitted prism bands. Separate scalar two-interface Snell calculations agree with all angles, and normal dispersion increases from 38.852° (red, 650 nm) to 41.546° (violet, 420 nm). A high-apex test via actual controls shows a reflected path without a fake direct yellow deviation reading. Same runtime; no optical source changes.
+- Actual UI also samples the fiber's accepted and leaking launch, the lens real/parallel-at-focus/virtual states, and the double-slit response to longer wavelength and larger separation from independent formulas. Eight 1440×900 frames, four compositions inspected; exact-cloud archive and full visual sign-off pending. No duplication of the earlier interface critical-angle bracket.
