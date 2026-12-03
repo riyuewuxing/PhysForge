@@ -47,3 +47,60 @@ export function b4AtwoodTypography(width:number,height:number){
     massHoverHeight:massHoverPx+10
   };
 }
+
+const B4_ATWOOD_PULLEY_RADIUS = .28;
+const B4_ATWOOD_PULLEY_Y = 1.4;
+const B4_ATWOOD_START_Y = .10;
+const B4_ATWOOD_LEFT_HALF_SIZE = .22;
+const B4_ATWOOD_RIGHT_HALF_SIZE = .24;
+const b4AtwoodContactCenter = (halfSize: number) => B4_ATWOOD_PULLEY_Y
+  - Math.sqrt(B4_ATWOOD_PULLEY_RADIUS ** 2 - (B4_ATWOOD_PULLEY_RADIUS - halfSize) ** 2) - halfSize;
+const atwoodLeftUpper = b4AtwoodContactCenter(B4_ATWOOD_LEFT_HALF_SIZE);
+const atwoodRightUpper = b4AtwoodContactCenter(B4_ATWOOD_RIGHT_HALF_SIZE);
+const atwoodLeftLower = 2 * B4_ATWOOD_START_Y - atwoodRightUpper;
+const atwoodRightLower = 2 * B4_ATWOOD_START_Y - atwoodLeftUpper;
+
+/** Both directions of the real first pulley contact. The hanging masses
+ * exchange height under the light-rope constraint, not under a camera clamp. */
+export const B4_ATWOOD_APPARATUS = Object.freeze({
+  minX: -B4_ATWOOD_PULLEY_RADIUS - B4_ATWOOD_LEFT_HALF_SIZE,
+  maxX: B4_ATWOOD_PULLEY_RADIUS + B4_ATWOOD_RIGHT_HALF_SIZE,
+  minY: Math.min(atwoodLeftLower - B4_ATWOOD_LEFT_HALF_SIZE, atwoodRightLower - B4_ATWOOD_RIGHT_HALF_SIZE),
+  maxY: B4_ATWOOD_PULLEY_Y + B4_ATWOOD_PULLEY_RADIUS
+});
+
+/**
+ * Only the compact, docked presentation stage calls this fit (measured
+ * 944×582, with title above, formula right and controls below). Respect the
+ * narrow and wide fallbacks rather than applying a global B4 camera.
+ */
+export function b4AtwoodCompactPresentationLayout(width: number, height: number) {
+  if (!(width >= 680 && width <= 1040 && height >= 430 && height <= 660)) return null;
+  const safe = { left: 24, right: width - 24, top: 42, bottom: height - 24 };
+  const text = b4AtwoodTypography(width, height);
+  const apparatus = B4_ATWOOD_APPARATUS;
+  const reserveSpeed = 146;
+  const labels = [
+    // Actual compact glyphs are about 111–116 px wide. Budget 146 px for
+    // signed values, stroke, the font fallback and the two outward labels.
+    ...[atwoodLeftLower, atwoodLeftUpper].map(y => ({
+      x: apparatus.minX, y, leftPx: -text.speedGap - reserveSpeed, rightPx: 0,
+      topPx: -text.velocityPx, bottomPx: text.speedBaseline + 4
+    })),
+    ...[atwoodRightLower, atwoodRightUpper].map(y => ({
+      x: apparatus.maxX, y, leftPx: 0, rightPx: text.speedGap + reserveSpeed,
+      topPx: -text.velocityPx, bottomPx: text.speedBaseline + 4
+    })),
+    // The real anchor remains above m₂ on the rope. Reserve its idle
+    // caption, 15 px hover circle, and tooltip at (x+14, y−18).
+    ...[atwoodRightLower, atwoodRightUpper].map(y => ({
+      x: B4_ATWOOD_PULLEY_RADIUS, y: y + B4_ATWOOD_RIGHT_HALF_SIZE + .5,
+      leftPx: -16, rightPx: 92,
+      topPx: -18 - text.massHoverHeight / 2 - 3, bottomPx: 16
+    }))
+  ];
+  const ppm = .76 * (safe.bottom - safe.top) / (apparatus.maxY - apparatus.minY);
+  const nominal = { width, height, dpr: 1, scale: 1, offsetX: 0, offsetY: 0 };
+  const scale = ppm / createWorldMapper(nominal).ppm;
+  return { scale, apparatus, labels, safe };
+}
