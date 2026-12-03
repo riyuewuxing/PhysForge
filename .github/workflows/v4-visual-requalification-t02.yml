@@ -15,6 +15,8 @@ on:
       - 'simulations/stse-gravity-assist-rendezvous/**'
       - 'simulations/mech-vertical-circular/**'
       - 'simulations/wave-2d-ripple-fdtd/**'
+      - 'simulations/em-bounded-magnetic-field/**'
+      - 'scripts/requalification-b1-callouts.mjs'
       - '.github/workflows/v4-visual-requalification-t02.yml'
 permissions:
   contents: read
@@ -202,4 +204,44 @@ jobs:
             artifacts/ui-audit/
           if-no-files-found: warn
           compression-level: 0
+          retention-days: 14
+  b1-callouts:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - name: Install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - run: pnpm exec vitest run simulations/em-bounded-magnetic-field
+      - run: node scripts/requalification-b1-callouts.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-B1-callout-evidence
+          path: artifacts/requalification-b1-callouts/
+          if-no-files-found: warn
           retention-days: 14
