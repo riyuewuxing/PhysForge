@@ -192,3 +192,6 @@
 - T08 新候选：[双路径导出/断网 2/2](https://github.com/riyuewuxing/PhysForge/actions/runs/47057641465) 含 1,280 项范围内全过；[独立页 6/6](https://github.com/riyuewuxing/PhysForge/actions/runs/47057641383) 42 页（38 动态、4 参数交互）。8 份归档与 46 张原图摘要已回读，保留在线/断网作用域、导出报告和 HTML 摘要，见 `v4-t08-post-b1-path-offline-evidence.json`。四档矩阵已改绑同一共享构建，未先签字。
 
 - T04 M03 增量（待精确 Actions 原图回读）：不重跑旧 H18/H19 早期关联速度、拉船自定义 75° 和拖拽取景。新增四项默认预设从临界前到终点的连续操作；解析给出船 80° 极限、梯上端及地、斜面端点、双绳最小安全余量 0.06 m，不把有限安全边界当成奇异点。在实际全屏核对临界时间、几何约束与来向速度；退出再点两次单步，状态读数精确保持，不据此声称骤停冲量。Dot Chromium 预检 12 张，GitHub 归档未回读。
+
+- T08 在 `e9fdce5` 重新构建后的 [四档矩阵 12/12](https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941)已完成回读，43 模型 × 四档的 172 个组合、工作台/全屏 344 张原图和 1 张额外中文探针图；逐图匹配报告摘要与实际尺寸，布局脚本未报碰撞。版本化索引 `v4-t08-post-b1-layout-evidence.json` 绑定共享构建和所有 ZIP；与上一候选证据分开，不代替逐预设目视/无中文字体/真实教学设备。
+- M03 [四默认预设终点回归](https://github.com/riyuewuxing/PhysForge/actions/runs/47060327943/artifacts/15695918161)在同生产构建成功，12 张原图已读回。拉船 1.62092997 s、靠墙杆 2.45745613 s、斜面竖杆 0.75 s、双绳 0.49276695 s，均与独立课堂几何吻合；入端速度保留，两次试探单步状态精确不变。未用安全终点假装奇异时刻或冲量；四行物理仅定向相位通过。索引 `v4-m03-terminal-exact-evidence.json`。
