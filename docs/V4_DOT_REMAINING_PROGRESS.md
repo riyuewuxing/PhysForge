@@ -264,3 +264,5 @@
 
 - F01 [四组真实播放帧](https://github.com/riyuewuxing/PhysForge/actions/runs/47103772352/artifacts/15717645358)完成：回读 117 张实际 Canvas 原图，升/降温两方向与工作台/全屏四组都连续取样、夹住卡口分段临界并到目标温度；检查联系表见降温活塞触限后的等容段。这填补云端 WebM 截尾证据缺口，但并非新增 30 fps 连续视频或严格签核。
 - T08 同新候选 `d3573e91`：[/ 与 /PhysForge/ 双路径](https://github.com/riyuewuxing/PhysForge/actions/runs/47103565544) 2/2、断网重载、1280 作用域内测试和浏览器 PNG/WebM/批注验证；[单 HTML 离线](https://github.com/riyuewuxing/PhysForge/actions/runs/47103565602) 6/6 共 42 页；[四档 × 两种模式](https://github.com/riyuewuxing/PhysForge/actions/runs/47103565549) 12/12，43 模型、172 对视口组合与 344 张 PNG，另 1 张 CJK 探针。20 个门禁 ZIP 均读回、来源锁定，保留逐档/逐页边界；iPad、真实投影和无中文系统字体的产品覆盖仍未签。定向 141/258（54.7%），严格 0/258。
+
+- E09 [九种 LC/RLC 真实浏览器时域证据](https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100)通过：当前同一运行构建、1926 个已绘制状态样本、26 张 1440×900 原图，ZIP 和逐图哈希均回读。四个 LC 电荷零点落入浏览器相邻帧括区；欠阻尼有效过零，临界与过阻尼实测区间均单调不换符号；受阻谐振和失谐到后期后验证电流峰值，无损精确谐振保留增长项、无损失谐保留齐次响应、零初态零驱动严格为零。独立闭式轨迹和功热积分核对实际画布状态。详见 `docs/v4-e09-rlc-timed-exact-evidence.json`。T05 定向 37/92（40.2%），总体定向 150/258（58.1%），严格签核 0/258。
