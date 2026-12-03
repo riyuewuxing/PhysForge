@@ -1,6 +1,6 @@
 # PhysForge V4 · 发布候选验收交接
 
-**施工检查点，尚未达到 Sol 正式验收条件。** 当前已核验生产候选 `d3573e91b523fcac879ba897853921c83ea6e1bc`，仍在草稿 [PR #237](https://github.com/riyuewuxing/PhysForge/pull/237)。[T08 双路径、单 HTML 与四档矩阵](v4-t08-post-f01-exact-evidence.json)绑定这一候选；[F01 字号与连续时序](v4-f01-motion-sequence-exact-evidence.json)、[E09 LC/RLC](v4-e09-rlc-timed-exact-evidence.json)及[E01 静电场](v4-e01-field-event-exact-evidence.json)分别保留精确来源。B1 [二维标签原图](v4-b1-callouts-exact-evidence.json)及[此前离线](v4-t08-post-b1-path-offline-evidence.json)、[布局矩阵](v4-t08-post-b1-layout-evidence.json)按旧候选留档，不冒充新候选。以[施工台账](V4_DOT_REMAINING_PROGRESS.md)、[逐模型契约](V4_DOT_MODEL_VISUAL_CONTRACTS.md)和[逐预设台账](v4-visual-qualification-ledger.tsv)为准。
+**施工检查点，尚未达到 Sol 正式验收条件。** 当前已核验生产候选 `d3573e91b523fcac879ba897853921c83ea6e1bc`，仍在草稿 [PR #237](https://github.com/riyuewuxing/PhysForge/pull/237)。[T08 双路径、单 HTML 与四档矩阵](v4-t08-post-f01-exact-evidence.json)绑定这一候选；[F01 字号与连续时序](v4-f01-motion-sequence-exact-evidence.json)、[E09 LC/RLC](v4-e09-rlc-timed-exact-evidence.json)、[E01 静电场](v4-e01-field-event-exact-evidence.json)及[E03 交变场](v4-e03-ac-cycle-exact-evidence.json)分别保留精确来源。B1 [二维标签原图](v4-b1-callouts-exact-evidence.json)及[此前离线](v4-t08-post-b1-path-offline-evidence.json)、[布局矩阵](v4-t08-post-b1-layout-evidence.json)按旧候选留档，不冒充新候选。以[施工台账](V4_DOT_REMAINING_PROGRESS.md)、[逐模型契约](V4_DOT_MODEL_VISUAL_CONTRACTS.md)和[逐预设台账](v4-visual-qualification-ledger.tsv)为准。
 
 ## 已实现及证实（含历史基线）
 
