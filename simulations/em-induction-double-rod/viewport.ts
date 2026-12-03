@@ -66,7 +66,13 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
   if(Math.abs(p.externalForce)>.05){
     const length=inductionArrowLength(p.externalForce,24,120,annotationWidth);
     include(x1+length,cy+37,15,15,15,15);label(x1+length*.55,cy+57,'F外',secondaryLabelSize);
-    if(p.externalForce>0)label(m.toX(g.x1+Math.max(.25,p.externalForce*.1)),cy-20,`F外=${p.externalForce.toFixed(1)}N`);
+    if(p.externalForce>0){
+      const handleX=m.toX(g.x1+Math.max(.25,p.externalForce*.1));
+      const handleText=`F外=${p.externalForce.toFixed(1)}N`;
+      // The shell's idle label starts 10px right of the handle. Bound the
+      // larger hover card: 14px right, 14px horizontal padding, center y-18.
+      include(handleX,cy,15,28+textWidth(handleText,secondaryLabelSize),18+(secondaryLabelSize+10)/2,15);
+    }
   }
   return r;
 }

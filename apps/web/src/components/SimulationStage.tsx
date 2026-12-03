@@ -24,6 +24,7 @@ type ProjectileStagePlugin=typeof import('../../../../simulations/mech-projectil
 type ProjectileSafeRect=import('../../../../simulations/mech-projectile-coupling/diagram.js').SafeRect;
 import type { BlockConveyorParams,BlockConveyorState } from '../../../../simulations/mech-block-conveyor/engine.js';
 import type {InductionParams,InductionState} from '../../../../simulations/em-induction-double-rod/engine.js';
+import { inductionSecondaryLabelSize } from '../../../../simulations/em-induction-double-rod/visualStyle.js';
 type InductionStagePlugin=typeof import('../../../../simulations/em-induction-double-rod/plugin.js').emInductionDoubleRodPlugin;
 type ContactStagePlugin=typeof import('../../../../simulations/mech-block-conveyor/plugin.js').mechBlockConveyorPlugin;
 import type { VerticalCircularParams,VerticalCircularState } from '../../../../simulations/mech-vertical-circular/engine.js';
@@ -1701,10 +1702,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const sPos = worldToScreen(h.position.x, h.position.y, vp);
           const hovered = h.id === hoveredHandleIdRef.current;
           const showHandle = h.showWhenIdle !== false || hovered;
-          // E04's external-force control is drawn by the web shell, not the
-          // model renderer. Preserve its semantic green on white paper.
+          // E04's shell handle shows the force magnitude, not the in-scene
+          // arrow label. Match the scene typography and preserve its paper color.
+          const inductionForceHandle = p.meta.id === 'em-induction-double-rod' && h.id === 'external-force-rod1';
+          const inductionForceLabelSize = inductionForceHandle ? inductionSecondaryLabelSize(vp.width, vp.height) : null;
           const paperHandleColor = currentTheme === 'projector'
-            ? p.meta.id === 'em-induction-double-rod' && h.id === 'external-force-rod1'
+            ? inductionForceHandle
               ? '#166534'
               : p.meta.id === 'stse-em-devices-suite' && h.id === 'device-b-field'
                 ? '#075985'
@@ -1755,7 +1758,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.arc(sPos.x, sPos.y, hovered ? 9 : 7, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-            ctx.font = hovered ? 'bold 12px sans-serif' : 'bold 11px sans-serif';
+            if (inductionForceLabelSize !== null) {
+              ctx.font = `bold ${inductionForceLabelSize}px sans-serif`;
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'alphabetic';
+            } else {
+              ctx.font = hovered ? 'bold 12px sans-serif' : 'bold 11px sans-serif';
+            }
           }
           // S02's electric handle lies to the left of the chamber. Put its
           // label outside the field region, without changing the drag anchor.
@@ -1780,14 +1789,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const labelWidth = ctx.measureText(h.label).width + 14;
             const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14;
             const labelX = Math.max(6, Math.min(vp.width - labelWidth - 6, preferredLabelX));
-            const labelY = Math.max(18, Math.min(vp.height - 8, sPos.y - 16));
+            const labelHeight = inductionForceLabelSize === null ? 22 : inductionForceLabelSize + 10;
+            const labelCenterY = inductionForceLabelSize === null
+              ? Math.max(18, Math.min(vp.height - 8, sPos.y - 16)) - 2
+              : Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2, sPos.y - 18));
             ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
             ctx.beginPath();
-            ctx.roundRect(labelX, labelY - 13, labelWidth, 22, 6);
+            ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6);
             ctx.fill();
             ctx.fillStyle = h.color ?? '#7dd3fc';
             ctx.textBaseline = 'middle';
-            ctx.fillText(h.label, labelX + 7, labelY - 2);
+            ctx.fillText(h.label, labelX + 7, labelCenterY);
             ctx.textBaseline = 'alphabetic';
           } else if (showHandle && !redundantAnchoredLabel) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
