@@ -19,6 +19,8 @@ on:
       - 'scripts/requalification-b1-callouts.mjs'
       - 'simulations/thermo-piston-gas-laws/plugin.ts'
       - 'scripts/requalification-f01-type.mjs'
+      - 'simulations/em-transformer-grid/plugin.ts'
+      - 'scripts/requalification-e08-classroom-type.mjs'
       - '.github/workflows/v4-visual-requalification-t02.yml'
 permissions:
   contents: read
@@ -291,5 +293,58 @@ jobs:
         with:
           name: v4-F01-classroom-type-evidence
           path: artifacts/requalification-f01-type/
+          if-no-files-found: error
+          retention-days: 14
+
+  e08-classroom-type:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - name: Install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Discover and verify transformer engine and rendering contracts
+        run: |
+          mkdir -p artifacts/requalification-e08-classroom-type
+          pnpm exec vitest run simulations/em-transformer-grid/engine.test.ts --reporter=json --outputFile=artifacts/requalification-e08-classroom-type/engine-tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/requalification-e08-classroom-type/engine-tests.json','utf8'));
+          const f=r.testResults.find(x=>x.name.endsWith('/simulations/em-transformer-grid/engine.test.ts'));
+          assert.ok(f && f.status==='passed' && f.assertionResults.length>0 && f.assertionResults.every(t=>t.status==='passed'));
+          console.log(f.name+': '+f.assertionResults.length+' tests passed');
+          JS
+      - name: Verify actual E08 classroom Canvas label size and placement
+        run: node scripts/requalification-e08-classroom-type.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-E08-classroom-type-evidence
+          path: artifacts/requalification-e08-classroom-type/
           if-no-files-found: error
           retention-days: 14

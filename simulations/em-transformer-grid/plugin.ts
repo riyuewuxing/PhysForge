@@ -209,19 +209,27 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
     const m=createWorldMapper(v),paper=v.theme==='projector',
       colors:Record<Tone,string>=paper?{ink:'#0f172a',muted:'#475569',source:'#0369a1',load:'#166534',heat:'#be123c',gold:'#92400e',core:'#64748b'}:
         {ink:'#e2e8f0',muted:'#94a3b8',source:'#38bdf8',load:'#4ade80',heat:'#fb7185',gold:'#fbbf24',core:'#64748b'};
+    // Stable CSS-pixel type: the diagram grows with the classroom viewport,
+    // but labels stay legible independently of optical zoom and backing DPR.
+    const large=v.width>=1600&&v.height>=900;
+    const secondaryPx=large?Math.min(23,Math.max(12,Math.round(v.height/85))):12;
+    const headlinePx=large?Math.min(33,Math.max(13,Math.round(v.height/62))):13;
+    const strokeScale=large?Math.min(1.65,Math.max(1,v.height/1050)):1;
     const labels:CanvasLabel[]=[];
     const path=(points:readonly Point[])=>{if(!points.length)return;const q=m.toScreen(points[0]!.x,points[0]!.y);ctx.beginPath();ctx.moveTo(q.x,q.y);for(const point of points.slice(1)){const a=m.toScreen(point.x,point.y);ctx.lineTo(a.x,a.y);}};
     ctx.save();
     transformerScene(s,p,layers).forEach(({primitive:q,tone,solid},index)=>{
-      const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='core'?3:2;
+      const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=(tone==='core'?3:2)*strokeScale;
       if(q.kind==='text'){
+        const heading=q.y>=1.50||q.text.startsWith('无无源受端')||q.text.startsWith('电源 ');
+        const px=heading?headlinePx:secondaryPx;
         if(p.mode==='multi-tap-transformer'){
           // Circuit labels and the ledger have authored, non-interchangeable slots.
           // Do not let the generic collision solver move a current value onto a wire or bar.
           const widthWorld=q.x<-1?1.82:q.x>.9?2.22:q.x<-.1?.50:5.6;
-          drawAnchoredDiagramText(ctx,m,q,{widthWorld,fontPx:m.ppm<80?10:tone==='ink'?13:12},color);
+          drawAnchoredDiagramText(ctx,m,q,{widthWorld,fontPx:!large&&m.ppm<80?10:large?px:tone==='ink'?13:12},color);
         }else{
-          const a=m.toScreen(q.x,q.y);labels.push({id:'e08-'+index,x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px sans-serif':'12px sans-serif'});
+          const a=m.toScreen(q.x,q.y);labels.push({id:'e08-'+index,x:a.x,y:a.y,text:q.text,color,font:(heading||!large&&tone==='ink'?'bold ':'')+(large?px:tone==='ink'?13:12)+'px sans-serif'});
         }
         return;
       }
