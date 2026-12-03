@@ -2,7 +2,7 @@ import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import {inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,inductionAnnotationWidth,type InductionSafeRect} from './viewport.js';
 import {drawInductionLabels,inductionSegmentBox,type InductionLabel} from './labelLayout.js';
 import { inductionStoryDecks } from './storyDecks.js';
-import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionVisualPalette,inductionFieldLabel,inductionLabelSizes,inductionFixedLabelSizes } from './visualStyle.js';
+import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionVisualPalette,inductionFieldLabel,inductionLabelSizes,inductionFixedLabelSizes,inductionSecondaryLabelSize } from './visualStyle.js';
 import { rodDisplayX, inductionDiagramGeometry, inductionDiagramCurrent, inductionFieldPoints, inductionLoadDimensions } from './diagramGeometry.js';
 export { rodDisplayX } from './diagramGeometry.js';
 import {
@@ -621,6 +621,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const annotationWidth=inductionAnnotationWidth(viewport.width,supplied);
     const labelSizes=inductionLabelSizes(viewport.width,viewport.height);
     const fixedLabelSizes=inductionFixedLabelSizes(viewport.width,viewport.height);
+    const secondaryLabelSize=inductionSecondaryLabelSize(viewport.width,viewport.height);
+    const secondaryLabelFont='600 '+secondaryLabelSize+'px system-ui, sans-serif';
     const labels: InductionLabel[] = [];
     const obstacles: InductionSafeRect[]=[];
     const avoid=(x1:number,y1:number,x2:number,y2:number,pad:number)=>obstacles.push(inductionSegmentBox(x1,y1,x2,y2,pad));
@@ -649,7 +651,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
         ctx.strokeStyle=projector?'#cbd5e1':'#e2e8f0';ctx.lineWidth=2;
         for(const rail of g.rails){const a=m.toScreen(rail.start.x,rail.start.y),b=m.toScreen(rail.end.x,rail.end.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
         ctx.restore();
-        labels.push({id:'unequal-rail-note',x:center.x,y:m.toY(Math.max(g.l1,g.l2)/2)-26,text:'不同杆长 · 连接线为示意',color:palette.note});
+        labels.push({id:'unequal-rail-note',x:center.x,y:m.toY(Math.max(g.l1,g.l2)/2)-26,text:'不同杆长 · 连接线为示意',color:palette.note,font:secondaryLabelFont});
       }
     }
 
@@ -675,7 +677,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
         const x2 = toX(state.x2);
         avoid(x2-rodWidth/2,m.toY(g.l2/2)-12,x2+rodWidth/2,m.toY(-g.l2/2)+12,3);
         drawInductionRod(ctx, x2, m.toY(g.l2/2), m.toY(-g.l2/2), state.v2, palette.rod2, palette.rod2Core, rodWidth,projector);
-        labels.push({ id: 'rod2-label', x: x2, y: m.toY(-g.l2/2) + 31, text: `杆2 v₂=${state.v2.toFixed(2)} m/s`, color: palette.rod2Label });
+        labels.push({ id: 'rod2-label', x: x2, y: m.toY(-g.l2/2) + 31, text: `杆2 v₂=${state.v2.toFixed(2)} m/s`, color: palette.rod2Label, font: secondaryLabelFont });
       }
       const x1 = toX(state.x1);
       avoid(x1-rodWidth/2,railTopY-12,x1+rodWidth/2,railBotY+12,3);
@@ -738,13 +740,13 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           const length = inductionArrowLength(force2,35,145,annotationWidth);
           const forceY = railMidY - 38;
           arrow(x2 - 6 * Math.sign(length), forceY, x2 + length, forceY, palette.rod2, 5, 17);
-          labels.push({ id: 'ampere-force-2', x: x2 + length * 0.5, y: forceY - 20, text: `F安₂ = ${Math.abs(force2).toFixed(2)} N`, color: palette.rod2Label });
+          labels.push({ id: 'ampere-force-2', x: x2 + length * 0.5, y: forceY - 20, text: `F安₂ = ${Math.abs(force2).toFixed(2)} N`, color: palette.rod2Label, font: secondaryLabelFont });
         }
       }
       if (Math.abs(params.externalForce) > 0.05) {
         const length = inductionArrowLength(params.externalForce,24,120,annotationWidth);
         arrow(x1, railMidY + 37, x1 + length, railMidY + 37, palette.external, 3.5, 12);
-        labels.push({ id: 'external-force', x: x1 + length * 0.55, y: railMidY + 57, text: 'F外', color: palette.external });
+        labels.push({ id: 'external-force', x: x1 + length * 0.55, y: railMidY + 57, text: 'F外', color: palette.external, font: secondaryLabelFont });
       }
     }
 
