@@ -1,0 +1,156 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {launchBrowser,startDistServer} from './visual-audit.mjs';
+
+const model='em-induction-double-rod',preset='single-rod-capacitor';
+const out='artifacts/requalification-e04-visual-closure',dist='apps/web/dist';
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
+const source=git(['rev-parse','HEAD']);
+const build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+  const f=path.join(p,e.name);
+  return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(dist,f),digest(fs.readFileSync(f))]];
+});
+assert.equal(build.distSha256,digest(JSON.stringify(walk(dist))));
+assert.equal(build.indexSha256,digest(fs.readFileSync(dist+'/index.html')));
+assert.equal(git(['merge-base',build.source,source]),build.source);
+assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(p=>/^(scripts\/|docs\/|\.github\/workflows\/)/.test(p)));
+assert.match(process.env.PHYSFORGE_PRODUCT_SHA??'',/^[a-f0-9]{40}$/,'Pin the exact archived production build');
+assert.equal(build.source,process.env.PHYSFORGE_PRODUCT_SHA);
+fs.mkdirSync(out,{recursive:true});
+const {server,origin}=await startDistServer();
+const viewports=[[1024,576],[1920,1080],[2560,1440],[3840,2160]];
+const report={source,build,browser:null,scope:{model,preset,claim:'E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off'},rows:[],trace:null,photos:{},errors:[],external:[]};
+let browser;
+try{
+  browser=await launchBrowser();report.browser=browser.version();
+  const page=await browser.newPage({viewport:{width:1920,height:1080},locale:'zh-CN',serviceWorkers:'block'});
+  page.setDefaultTimeout(22000);
+  await page.addInitScript(()=>{
+    const p=CanvasRenderingContext2D.prototype;
+    window.__pfE04={pendingBodies:[],pendingLabels:[],frames:[],serial:0,observer:null};
+    const rr=p.roundRect,ft=p.fillText;
+    p.roundRect=function(x,y,w,h,...r){
+      if(this.canvas?.dataset?.testid==='simulation-canvas'&&Number.isFinite(w)&&Number.isFinite(h)){
+        const m=this.getTransform(),corners=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([a,b])=>[m.a*a+m.c*b+m.e,m.b*a+m.d*b+m.f]);
+        const xs=corners.map(v=>v[0]),ys=corners.map(v=>v[1]);
+        window.__pfE04.pendingBodies.push({x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)});
+      }
+      return rr.call(this,x,y,w,h,...r);
+    };
+    p.fillText=function(text,x,y,maxWidth){
+      if(this.canvas?.dataset?.testid==='simulation-canvas'){
+        const mtx=this.getTransform(),scale=Math.hypot(mtx.a,mtx.c),s=String(text),px=Number(/\b([\d.]+)px/.exec(this.font)?.[1]||0);
+        const m=this.measureText(s),tx=mtx.a*x+mtx.c*y+mtx.e,ty=mtx.b*x+mtx.d*y+mtx.f;
+        window.__pfE04.pendingLabels.push({text:s,x:tx,y:ty,font:this.font,fontPx:px*scale,textWidth:m.width*scale});
+      }
+      return ft.call(this,text,x,y,maxWidth);
+    };
+  });
+  page.on('pageerror',e=>report.errors.push(e.message));
+  page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))report.external.push(r.url());});
+  await page.goto(origin+'/PhysForge/?model='+model);
+  const canvas=page.getByTestId('simulation-canvas');
+  const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+  const read=async()=>JSON.parse(await canvas.getAttribute('data-induction-rendered')||'null');
+  const frameCount=()=>page.evaluate(()=>window.__pfE04.serial);
+  const waitForFrame=async n=>page.waitForFunction(x=>window.__pfE04?.serial>x,n,{timeout:12000});
+  const latestFrame=()=>page.evaluate(()=>window.__pfE04.frames.at(-1)||null);
+  const theme=async target=>{
+    if(await page.locator('html').getAttribute('data-theme')===target)return;
+    const menu=page.getByTestId('btn-tools-menu');
+    if(!await page.getByTestId('tools-menu').isVisible())await menu.click();
+    await page.getByTestId('btn-theme').click();
+    await page.waitForFunction(t=>document.documentElement.dataset.theme===t,target,{timeout:8000});
+    if(await page.getByTestId('tools-menu').isVisible())await menu.click();
+    await settle();
+  };
+  await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m&&document.querySelector('[data-testid=preset-select]'),model,{timeout:15000});
+  const selector=page.getByTestId('preset-select');
+  await selector.selectOption(preset);
+  assert.equal(await selector.inputValue(),preset);
+  const initial=await read();
+  assert.ok(initial&&initial.rodMode==='single'&&initial.circuitLoad==='capacitor');
+  assert.equal(initial.t,0);
+  await page.evaluate(()=>{
+    const c=document.querySelector('[data-testid=simulation-canvas]'),a=window.__pfE04;
+    a.pendingBodies=[];a.pendingLabels=[];a.frames=[];
+    a.observer=new MutationObserver(()=>{
+      const state=JSON.parse(c.dataset.inductionRendered||'null');
+      a.frames.push({t:state?.t,state,bodies:a.pendingBodies.splice(0),labels:a.pendingLabels.splice(0)});a.serial++;
+      if(a.frames.length>240)a.frames.shift();
+    });
+    a.observer.observe(c,{attributes:true,attributeFilter:['data-induction-rendered','data-induction-view']});
+  });
+
+  // Re-check live render/pause continuity, reusing the archived E04 physics oracle.
+  await page.evaluate(()=>{
+    const c=document.querySelector('[data-testid=simulation-canvas]'),r={frames:[],observer:null,error:null};
+    const save=()=>{try{const s=JSON.parse(c.dataset.inductionRendered);const p=r.frames.at(-1);if(!p||s.t!==p.t)r.frames.push(s);}catch(e){r.error=String(e);}};
+    save();r.observer=new MutationObserver(save);r.observer.observe(c,{attributes:true,attributeFilter:['data-induction-rendered']});window.__pfE04Trace=r;
+  });
+  const play=page.getByTestId('btn-play-pause');
+  await play.click();
+  await page.waitForFunction(()=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>=2,undefined,{timeout:12000});
+  assert.equal(await play.getAttribute('aria-label'),'暂停');
+  await play.click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=btn-play-pause]')?.getAttribute('aria-label')==='运行',undefined,{timeout:8000});
+  await settle();
+  const trace=await page.evaluate(()=>{const r=window.__pfE04Trace;r.observer.disconnect();delete window.__pfE04Trace;return r;});
+  assert.equal(trace.error,null);assert.ok(trace.frames.length>=8&&trace.frames[0].t===0&&trace.frames.at(-1).t>=2);
+  for(let i=1;i<trace.frames.length;i++)assert.ok(trace.frames[i].t>trace.frames[i-1].t);
+  const paused=await read();await page.waitForTimeout(180);assert.deepEqual(await read(),paused,'paused render state advances');
+  assert.equal(paused.rodMode,'single');assert.equal(paused.circuitLoad,'capacitor');
+  report.trace={frames:trace.frames,paused,physicsOracle:'historical exact E04 artifact reused; no new physics qualification'};
+
+  const metrics=async(mode,frame)=>page.evaluate(({mode,frame})=>{
+    const c=document.querySelector('[data-testid=simulation-canvas]'),rect=c.getBoundingClientRect();
+    const scaleX=rect.width/c.width,scaleY=rect.height/c.height,state=JSON.parse(c.dataset.inductionRendered||'null');
+    const shapes=frame.bodies.filter(v=>v.h>v.w*3&&v.w>0&&v.h>0);
+    const body=shapes.map(v=>({x:v.x*scaleX,y:v.y*scaleY,w:v.w*scaleX,h:v.h*scaleY})).sort((a,b)=>b.h-a.h)[0]||null;
+    const labels=frame.labels.map(v=>({...v,fontPxCss:v.fontPx*scaleX,textWidthCss:v.textWidth*scaleX,xCss:v.x*scaleX,yCss:v.y*scaleY}));
+    const title=document.querySelector('[data-testid=fullscreen-title]'),formula=document.querySelector('[data-testid=fullscreen-formula]');
+    const tb=title?.firstElementChild?.getBoundingClientRect(),fb=formula?.getBoundingClientRect();
+    const clear=!tb||!fb||tb.bottom<=fb.top+1||fb.bottom<=tb.top+1||tb.right<=fb.left||fb.right<=tb.left;
+    return {mode,viewport:[innerWidth,innerHeight],canvas:{x:rect.x,y:rect.y,w:rect.width,h:rect.height,pixelWidth:c.width,pixelHeight:c.height},state,body,labels,
+      hasFormula:!!formula?.querySelector('.katex-html'),titleFits:!title?.firstElementChild||title.firstElementChild.scrollWidth<=title.firstElementChild.clientWidth+2,
+      titleFormulaClear:clear,fullscreenOverflow:document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1};
+  },{mode,frame});
+  const shot=async name=>{const b=await page.screenshot({path:path.join(out,name)});report.photos[name]=digest(b);};
+  for(const [width,height] of viewports){
+    let n=await frameCount();await page.setViewportSize({width,height});await page.getByTestId('btn-reset-view').click();await waitForFrame(n);await settle();
+    for(const themeName of ['chalkboard','projector']){
+      n=await frameCount();await theme(themeName);await waitForFrame(n);
+      for(const mode of ['studio','fullscreen']){
+        if(mode==='fullscreen'){
+          n=await frameCount();await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-exit-fullscreen-speech').waitFor({state:'visible'});await waitForFrame(n);await settle();
+        }
+        const frame=await latestFrame();assert.ok(frame&&frame.bodies.length>0&&frame.labels.length>0,JSON.stringify({themeName,mode,n}));
+        const m=await metrics(mode,frame);
+        assert.ok(m.state&&m.state.rodMode==='single'&&m.state.circuitLoad==='capacitor');assert.deepEqual(m.state,paused,'viewport/theme/fullscreen must not alter E04 physics');
+        assert.ok(m.canvas.w>=260&&m.canvas.h>=190,JSON.stringify(m.canvas));
+        assert.ok(m.body&&m.body.h>=Math.max(36,m.canvas.h*.08)&&m.body.h<=m.canvas.h*.72,JSON.stringify({canvas:m.canvas,body:m.body}));
+        assert.ok(m.body.x>=-3&&m.body.y>=-3&&m.body.x+m.body.w<=m.canvas.w+3&&m.body.y+m.body.h<=m.canvas.h+3,JSON.stringify(m.body));
+        for(const token of ['B =','电容 C','v =']){
+          const l=m.labels.find(x=>x.text.includes(token));
+          assert.ok(l,'missing canvas label '+token+' at '+width+'x'+height+' '+mode+'/'+themeName);
+          assert.ok(l.fontPxCss>=10,'small label '+token+': '+l.fontPxCss+'px');
+          assert.ok(l.xCss>=0&&l.xCss<=m.canvas.w&&l.yCss>=0&&l.yCss<=m.canvas.h,'clipped label '+token+': '+JSON.stringify(l));
+        }
+        if(mode==='fullscreen')assert.ok(m.titleFits&&m.hasFormula&&m.titleFormulaClear&&m.fullscreenOverflow,JSON.stringify(m));
+        const file='E04-'+width+'x'+height+'-'+mode+'-'+themeName+'.png';await shot(file);report.rows.push({width,height,mode,theme:themeName,metrics:m});
+        if(mode==='fullscreen')await page.getByTestId('btn-exit-fullscreen-speech').click();
+      }
+    }
+  }
+  assert.equal(report.rows.length,16);assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
+  report.status='PASS_DIRECTED_E04_VISUAL_SAMPLE_NOT_STRICT_SIGNOFF';
+}catch(e){report.status='FAIL';report.errors.push(String(e?.stack??e));throw e;}
+finally{
+  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
+  try{await browser?.close();}finally{await new Promise(resolve=>server.close(resolve));}
+}
