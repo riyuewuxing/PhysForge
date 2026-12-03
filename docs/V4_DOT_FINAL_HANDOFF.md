@@ -1,6 +1,6 @@
 # PhysForge V4 · 发布候选验收交接
 
-**施工检查点，尚未达到 Sol 正式验收条件。** 草稿 [PR #237](https://github.com/riyuewuxing/PhysForge/pull/237) 当前生产候选 `77286f1314f3e56afa823539c6e4cb2a78be9182`；[E08 字号/线条证据](v4-e08-classroom-type-exact-evidence.json)已云端回读，[定向输电边界](v4-e08-grid-branch-exact-evidence.json)保留原构建独立来源。[T08 已在这一 SHA 通过双路径、42 个独立页与四档矩阵](v4-t08-post-e08-exact-evidence.json)；上一候选 `d3573e91` 的[双路径、单 HTML 和四档矩阵](v4-t08-post-f01-exact-evidence.json)不冒充现候选门禁。依据[施工台账](V4_DOT_REMAINING_PROGRESS.md)、[逐模型契约](V4_DOT_MODEL_VISUAL_CONTRACTS.md)和[逐预设台账](v4-visual-qualification-ledger.tsv)。
+**施工检查点，整项尚未交付。** [草稿 PR #237](https://github.com/riyuewuxing/PhysForge/pull/237) 当前生产候选 `55d9620e2093717d94e129c597c6f5114bc653ee`。[F01 首个模型云端视觉闭环](v4-f01-visual-closure-exact-evidence.json)、[当前 T08](v4-t08-post-f01-visual-exact-evidence.json)、[施工台账](V4_DOT_REMAINING_PROGRESS.md)与[逐预设台账](v4-visual-qualification-ledger.tsv)分开。仍有其他模型严格闭环和实际设备验证待办。
 
 ## 已实现及证实（含历史基线）
 
