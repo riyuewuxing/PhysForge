@@ -5,8 +5,73 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
-const model='em-induction-double-rod',preset='single-rod-capacitor';
-const out='artifacts/requalification-e04-visual-closure',dist='apps/web/dist';
+const model='em-induction-double-rod',preset=process.env.PHYSFORGE_E04_PRESET??'single-rod-capacitor';
+const cases={
+  "double-rod-momentum-conservation": [
+    "double",
+    6,
+    1.5,
+    1,
+    [
+      "杆2 v₂",
+      "v₁ ="
+    ]
+  ],
+  "double-rod-constant-force": [
+    "double",
+    0,
+    1.5,
+    1,
+    [
+      "杆2 v₂",
+      "v₁ ="
+    ]
+  ],
+  "single-rod-capacitor": [
+    "single",
+    4,
+    2,
+    1,
+    [
+      "电容 C",
+      "v ="
+    ]
+  ],
+  "single-rod-battery-drive": [
+    "single",
+    0,
+    1.5,
+    1,
+    [
+      "电源 E",
+      "v ="
+    ]
+  ],
+  "unequal-double-rod-momentum": [
+    "double",
+    4,
+    1.5,
+    1.2,
+    [
+      "杆2 v₂",
+      "v₁ =",
+      "不同杆长"
+    ]
+  ],
+  "single-rod-ideal-cap-constant-force": [
+    "single",
+    0,
+    2,
+    1,
+    [
+      "电容 C",
+      "v ="
+    ]
+  ]
+};
+assert.ok(Object.hasOwn(cases,preset),'Only the six E04 teaching presets are allowed');
+const [rodMode,v0,B,railWidth,tokens]=cases[preset];
+const out='artifacts/requalification-e04-visual-closure/'+preset,dist='apps/web/dist';
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const source=git(['rev-parse','HEAD']);
@@ -74,9 +139,9 @@ try{
   const selector=page.getByTestId('preset-select');
   await selector.selectOption(preset);
   assert.equal(await selector.inputValue(),preset);
-  await page.waitForFunction(()=>{const c=document.querySelector('[data-testid=simulation-canvas]');const s=JSON.parse(c?.dataset.inductionRendered||'null');return s?.rodMode==='single'&&s?.v1===4&&s?.magneticB===2&&s?.t===0;},undefined,{timeout:10000});
+  await page.waitForFunction(({rodMode,v0,B,railWidth})=>{const c=document.querySelector('[data-testid=simulation-canvas]');const s=JSON.parse(c?.dataset.inductionRendered||'null');return s?.rodMode===rodMode&&s?.v1===v0&&s?.magneticB===B&&s?.railWidth===railWidth&&s?.t===0;},{rodMode,v0,B,railWidth},{timeout:10000});
   const initial=await read();
-  assert.ok(initial&&initial.rodMode==='single'&&initial.v1===4&&initial.magneticB===2);
+  assert.ok(initial&&initial.rodMode===rodMode&&initial.v1===v0&&initial.magneticB===B&&initial.railWidth===railWidth);
   assert.equal(initial.t,0);
   await page.evaluate(()=>{
     const c=document.querySelector('[data-testid=simulation-canvas]'),a=window.__pfE04;
@@ -106,7 +171,7 @@ try{
   assert.equal(trace.error,null);assert.ok(trace.frames.length>=8&&trace.frames[0].t===0&&trace.frames.at(-1).t>=2);
   for(let i=1;i<trace.frames.length;i++)assert.ok(trace.frames[i].t>trace.frames[i-1].t);
   const paused=await read();await page.waitForTimeout(180);assert.deepEqual(await read(),paused,'paused render state advances');
-  assert.equal(paused.rodMode,'single');assert.equal(await selector.inputValue(),preset);
+  assert.equal(paused.rodMode,rodMode);assert.equal(await selector.inputValue(),preset);
   report.trace={frames:trace.frames,paused,physicsOracle:'historical exact E04 artifact reused; no new physics qualification'};
 
   const metrics=async(mode,frame)=>page.evaluate(({mode,frame})=>{
@@ -134,15 +199,16 @@ try{
         const frame=await latestFrame();assert.ok(frame&&frame.bodies.length>0&&frame.labels.length>0,JSON.stringify({themeName,mode,n}));
         const m=await metrics(mode,frame);
         const file='E04-'+width+'x'+height+'-'+mode+'-'+themeName+'.png';await shot(file);report.rows.push({width,height,mode,theme:themeName,metrics:m});
-        assert.ok(m.state&&m.state.rodMode==='single');if(mode==='studio')assert.equal(await selector.inputValue(),preset);assert.deepEqual(m.state,paused,'viewport/theme/fullscreen must not alter E04 physics');
+        assert.ok(m.state&&m.state.rodMode===rodMode);if(mode==='studio')assert.equal(await selector.inputValue(),preset);assert.deepEqual(m.state,paused,'viewport/theme/fullscreen must not alter E04 physics');
         try {
         assert.ok(m.canvas.w>=260&&m.canvas.h>=190,JSON.stringify(m.canvas));
         assert.ok(m.body&&m.body.h>=Math.max(36,m.canvas.h*.08)&&m.body.h<=m.canvas.h*.72,JSON.stringify({canvas:m.canvas,body:m.body}));
         assert.ok(m.body.x>=-3&&m.body.y>=-3&&m.body.x+m.body.w<=m.canvas.w+3&&m.body.y+m.body.h<=m.canvas.h+3,JSON.stringify(m.body));
-        for(const token of ['B =','电容 C','v =']){
+        for(const token of ['B =',...tokens]){
           const l=m.labels.find(x=>x.text.includes(token));
           assert.ok(l,'missing canvas label '+token+' at '+width+'x'+height+' '+mode+'/'+themeName);
-          assert.ok(l.fontPxCss>=10,'small label '+token+': '+l.fontPxCss+'px');
+          const min=width===3840&&mode==='fullscreen'?(token==='B ='?20:/电容 C|电源 E/.test(token)?19:10):10;
+          assert.ok(l.fontPxCss>=min,'small label '+token+': '+l.fontPxCss+'px (expected '+min+')');
           assert.ok(l.xCss>=0&&l.xCss<=m.canvas.w&&l.yCss>=0&&l.yCss<=m.canvas.h,'clipped label '+token+': '+JSON.stringify(l));
         }
         if(mode==='fullscreen')assert.ok(m.titleFits&&m.hasFormula&&m.titleFormulaClear&&m.fullscreenOverflow,JSON.stringify(m));

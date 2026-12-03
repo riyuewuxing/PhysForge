@@ -1,4 +1,4 @@
-name: V4 E04 induction classroom sample
+name: V4 E04 six-preset induction classroom matrix
 on:
   push:
     branches: ['cloud/v4-visual-requalification-t02-dot']
@@ -11,9 +11,14 @@ permissions:
 jobs:
   mechanics:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [double-rod-momentum-conservation, double-rod-constant-force, single-rod-capacitor, single-rod-battery-drive, unequal-double-rod-momentum, single-rod-ideal-cap-constant-force]
     timeout-minutes: 9
     env:
-      PHYSFORGE_PRODUCT_SHA: 4c588b0dd9bb09cf697d266e0ea5c71707feca0f
+      PHYSFORGE_PRODUCT_SHA: d1823a8253fece08e7cd11b7189e3115f98ba596
+      PHYSFORGE_E04_PRESET: ${{ matrix.preset }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,14 +37,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47139988472
+          run-id: 47163545874
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47139988472
+          run-id: 47163545874
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
@@ -50,13 +55,13 @@ jobs:
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
       - name: Use available Chromium
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-      - name: Record scoped single-rod classroom measurements
+      - name: Record scoped per-preset induction classroom measurements
         timeout-minutes: 5
         run: node scripts/requalification-e04-visual-closure.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-E04-classroom-sample-evidence
-          path: artifacts/requalification-e04-visual-closure/
+          name: v4-E04-classroom-${{ matrix.preset }}-evidence
+          path: artifacts/requalification-e04-visual-closure/${{ matrix.preset }}/
           if-no-files-found: warn
           retention-days: 14
