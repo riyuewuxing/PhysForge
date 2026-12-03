@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "run": 47225955448,
+  "artifact": 15781924825,
+  "archiveSha256": "e51d748146398c7023091ec4ab3b68a9133bd82c483602c60a772ab6a7e4a8e0",
+  "scope": "Exact narrow 1024×576 DPR2 fallback story beat for B4 Atwood only; no full motion replay",
+  "proof": {
+    "storypresses": [
+      {
+        "id": "btn-tools-menu",
+        "label": "工具",
+        "trusted": true
+      },
+      {
+        "id": "btn-theme",
+        "label": null,
+        "trusted": true
+      },
+      {
+        "id": "btn-tools-menu",
+        "label": "工具",
+        "trusted": true
+      },
+      {
+        "id": "btn-fullscreen-speech",
+        "label": "全屏演说",
+        "trusted": true
+      },
+      {
+        "id": "btn-toggle-story",
+        "label": null,
+        "trusted": true
+      },
+      {
+        "id": null,
+        "label": "第 5 镜：5. 阿特伍德机精确约束与张力求解 (Udwadia-Kalaba)",
+        "trusted": true
+      },
+      {
+        "id": "btn-stage-blackout",
+        "label": null,
+        "trusted": true
+      },
+      {
+        "id": null,
+        "label": "解除黑屏",
+        "trusted": true
+      },
+      {
+        "id": "btn-toggle-story",
+        "label": null,
+        "trusted": true
+      },
+      {
+        "id": "btn-exit-fullscreen-speech",
+        "label": null,
+        "trusted": true
+      }
+    ],
+    "geometry": {
+      "leftMassCssPx": 42.899304602707275,
+      "rightMassCssPx": 46.799241384771506,
+      "apparatusCss": {
+        "w": 99.44839408748942,
+        "h": 177.44711823031236
+      },
+      "formulaGapCssPx": 7.5625,
+      "captionGapCssPx": 3.25
+    },
+    "reveal": {
+      "leftMassCssPx": 42.899304602707275,
+      "rightMassCssPx": 46.799241384771506,
+      "apparatusCss": {
+        "w": 99.44839408748942,
+        "h": 177.44711823031236
+      },
+      "formulaGapCssPx": 7.5625,
+      "captionGapCssPx": 3.25
+    },
+    "exit": {
+      "stage": "stage",
+      "workbench": "studio",
+      "pause": "运行",
+      "time": 0
+    },
+    "product": {
+      "source": "c031350ffbe67957265386a2b4aafe30667e57b3",
+      "run": "47224874252",
+      "indexSha256": "1cb02b2496a7bb952873108e461faf491d6fe23200bd613e21b5d384e8b92e4f",
+      "distSha256": "5f37d6e125e2927cd9c84003ca5ece3086cea4585a8a26ff528210a5871ea18e",
+      "entryGzipBytes": 337170,
+      "entry": "assets/index-DQwDsD39.js"
+    },
+    "source": "68d9055eeb71a17c4cb0f5a32c63c467ae2ddc62",
+    "files": [
+      {
+        "path": "01-actual-atwood-story-beat.png",
+        "dimensions": [
+          2048,
+          1152
+        ],
+        "sha256": "ad46e8ece44514c57ca57d85cd7ea75e68b3b445e3eb1ee0e4cbcffe43003c37"
+      },
+      {
+        "path": "02-actual-atwood-story-blackout.png",
+        "dimensions": [
+          2048,
+          1152
+        ],
+        "sha256": "ad06b9b707ca976a1237a2c44fa72086fc194b0c02fd43434d13c19b4f6f23ff"
+      },
+      {
+        "path": "03-actual-atwood-workbench-return.png",
+        "dimensions": [
+          2048,
+          1152
+        ],
+        "sha256": "9db4ccd6c96962f745225aa4d63b168989c79abbdeaad1ad0c054c55594e6180"
+      }
+    ],
+    "reportSha256": "dce7e225e28bf5e7c14d41e949cf80235cecef93f32dfdaa187718a24bbf7120"
+  },
+  "manualReadback": "Archive CRC and all three native original SHA/dimensions checked. Viewed actual story image and recovered 42.90/46.80 CSS px masses versus previous 22.25/24.27, no visible formula or caption collision, blackout and workbench exit observed. 3.25 px caption gap and 7.5625 px formula gap appropriate to tested fixed fixture only; don't extrapolate other layouts.",
+  "remaining": "Story sizing hold for tested route closed. Continuity uses prior true contact recording 47212756602. This scoped proof does not alter strict ledger itself."
+}
