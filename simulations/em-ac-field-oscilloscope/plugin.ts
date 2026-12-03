@@ -289,16 +289,24 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
   renderCanvas:(ctx,state,p,viewport,layers)=>{
     const m=createWorldMapper(viewport),paper=viewport.theme==='projector',labels:CanvasLabel[]=[];
     const ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',green=paper?'#166534':'#4ade80',blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24';
-    const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{const q=m.toScreen(x,y);labels.push({id,x:q.x,y:q.y,text,color,font});};
+    // Text and ink widths are CSS-pixel marks; keep physical coordinates and
+    // screen radius fixed while growing teaching marks with the usable stage.
+    const density=Math.min(viewport.width/1240,viewport.height/670);
+    const textScale=Math.max(1.08,Math.min(2.05,Math.sqrt(density)*1.13));
+    const markScale=1+.72*(textScale-1);
+    const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{
+      const q=m.toScreen(x,y);
+      labels.push({id,x:q.x,y:q.y,text,color,font:font.replace(/(\d+)px/,(_,px)=>Math.round(Number(px)*textScale)+'px')});
+    };
     const line=(x1:number,y1:number,x2:number,y2:number,color:string,w=1.5,dash=false)=>{
-      const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+      const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=w*markScale;ctx.setLineDash(dash?[5*markScale,5*markScale]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
     };
     const arrow=(x1:number,y1:number,x2:number,y2:number,color:string)=>{
       const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2),dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n<1e-8)return;
-      line(x1,y1,x2,y2,color,2);const u=dx/n,v=dy/n,h=Math.min(9,n*.35);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-h*u+h*.45*v,b.y-h*v-h*.45*u);ctx.lineTo(b.x-h*u-h*.45*v,b.y-h*v+h*.45*u);ctx.closePath();ctx.fill();
+      line(x1,y1,x2,y2,color,2);const u=dx/n,v=dy/n,h=Math.min(10*markScale,n*.35);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-h*u+h*.45*v,b.y-h*v-h*.45*u);ctx.lineTo(b.x-h*u-h*.45*v,b.y-h*v+h*.45*u);ctx.closePath();ctx.fill();
     };
     const dot=(x:number,y:number,r:number,color:string,glow=false)=>{
-      const q=m.toScreen(x,y);ctx.save();ctx.fillStyle=color;if(glow&&!paper){ctx.shadowColor=color;ctx.shadowBlur=12;}ctx.beginPath();ctx.arc(q.x,q.y,Math.max(4,m.len(r)),0,Math.PI*2);ctx.fill();ctx.restore();
+      const q=m.toScreen(x,y);ctx.save();ctx.fillStyle=color;if(glow&&!paper){ctx.shadowColor=color;ctx.shadowBlur=12;}ctx.beginPath();ctx.arc(q.x,q.y,Math.max(4.5*markScale,m.len(r)),0,Math.PI*2);ctx.fill();ctx.restore();
     };
     ctx.save();
     if(p.mode==='oscilloscope-lissajous'){
@@ -306,13 +314,13 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
       if(layers.has('mainStage')){
         const grad=ctx.createRadialGradient(q.x-R*.2,q.y-R*.25,0,q.x,q.y,R);
         grad.addColorStop(0,paper?'#effaf3':'#124b3d');grad.addColorStop(1,paper?'#e0f1e8':'#021d1a');
-        ctx.fillStyle=grad;ctx.strokeStyle=green;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(q.x,q.y,R,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle=grad;ctx.strokeStyle=green;ctx.lineWidth=2.5*markScale;ctx.beginPath();ctx.arc(q.x,q.y,R,0,Math.PI*2);ctx.fill();ctx.stroke();
         ctx.save();ctx.clip();line(-screenR,0,screenR,0,muted,1,true);line(0,-screenR,0,screenR,muted,1,true);
         for(let k=-4;k<=4;k+=2){if(!k)continue;const x=k*cmScale;line(x,-.04,x,.04,muted,1);line(-.04,x,.04,x,muted,1);}
         if(layers.has('phosphorTrail')&&state.scopeTrail.length){
           ctx.beginPath();
           state.scopeTrail.forEach((r,i)=>{const pt=m.toScreen(r.x*cmScale,r.y*cmScale);if(i===0||r.breakBefore)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);});
-          ctx.strokeStyle=green;ctx.lineWidth=2;ctx.lineJoin='round';if(!paper){ctx.shadowBlur=10;ctx.shadowColor=green;}ctx.stroke();ctx.shadowBlur=0;
+          ctx.strokeStyle=green;ctx.lineWidth=2.15*markScale;ctx.lineJoin='round';if(!paper){ctx.shadowBlur=10;ctx.shadowColor=green;}ctx.stroke();ctx.shadowBlur=0;
         }
         if(state.screenX!==null&&state.screenY!==null)dot(state.screenX*cmScale,state.screenY*cmScale,.035,gold,true);
         ctx.restore();
@@ -323,7 +331,7 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
     }else if(p.mode==='equivalent-gravity'){
       const e=equivalentMetrics(state,p);
       if(layers.has('mainStage')){
-        const pivot=m.toScreen(0,0);ctx.strokeStyle=muted;ctx.lineWidth=1;ctx.setLineDash([4,5]);ctx.beginPath();ctx.arc(pivot.x,pivot.y,m.len(e.L),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+        const pivot=m.toScreen(0,0);ctx.strokeStyle=muted;ctx.lineWidth=1.25*markScale;ctx.setLineDash([5*markScale,5*markScale]);ctx.beginPath();ctx.arc(pivot.x,pivot.y,m.len(e.L),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
         line(-.18,0,.18,0,muted,3);line(0,0,e.x,e.y,ink,3);dot(0,0,.03,muted);dot(e.x,e.y,.075,blue,true);
       }
       if(layers.has('phosphorTrail')){
@@ -344,7 +352,7 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
         line(g.left,y,g.right,y,muted,1);
         line(0,y-.11*g.dy,0,y+.11*g.dy,muted,1);
         if(q.active){line(0,y,q.x,y,color,2);dot(q.x,y,g.dy*.075,color,true);}
-        else {const pt=m.toScreen(0,y);ctx.strokeStyle=muted;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(pt.x,pt.y,5,0,Math.PI*2);ctx.stroke();}
+        else {const pt=m.toScreen(0,y);ctx.strokeStyle=muted;ctx.lineWidth=1.5*markScale;ctx.beginPath();ctx.arc(pt.x,pt.y,5*markScale,0,Math.PI*2);ctx.stroke();}
         label('phase-'+k,(g.left+g.right)/2,y+.30*g.dy,'t₀='+phaseLabels[k]+' · '+(q.active?'x='+q.x.toFixed(3)+' m  v='+q.v.toFixed(3)+' m/s':'未释放'),color);
       }
       const center=(g.left+g.right)/2;
