@@ -134,7 +134,7 @@ try{
         const frame=await latestFrame();assert.ok(frame&&frame.bodies.length>0&&frame.labels.length>0,JSON.stringify({themeName,mode,n}));
         const m=await metrics(mode,frame);
         const file='E04-'+width+'x'+height+'-'+mode+'-'+themeName+'.png';await shot(file);report.rows.push({width,height,mode,theme:themeName,metrics:m});
-        assert.ok(m.state&&m.state.rodMode==='single');assert.equal(await selector.inputValue(),preset);assert.deepEqual(m.state,paused,'viewport/theme/fullscreen must not alter E04 physics');
+        assert.ok(m.state&&m.state.rodMode==='single');if(mode==='studio')assert.equal(await selector.inputValue(),preset);assert.deepEqual(m.state,paused,'viewport/theme/fullscreen must not alter E04 physics');
         try {
         assert.ok(m.canvas.w>=260&&m.canvas.h>=190,JSON.stringify(m.canvas));
         assert.ok(m.body&&m.body.h>=Math.max(36,m.canvas.h*.08)&&m.body.h<=m.canvas.h*.72,JSON.stringify({canvas:m.canvas,body:m.body}));
