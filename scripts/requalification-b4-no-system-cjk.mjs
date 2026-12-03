@@ -248,7 +248,18 @@ async function prepare(ctx,origin,c,phase,offline=false){
   await page.addInitScript(observe,{scenario:SCENARIO,titleSelector:TITLE});
   page.setDefaultTimeout(WAIT);
   await cdp.send('DOM.enable');await cdp.send('CSS.enable');await cdp.send('Network.enable');
-  if(offline)await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+  if(offline){
+    await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+    // The fresh persistent Chrome process did serve the Worker document on run
+    // 47227616441 after the origin stopped, but the context-wide flag did not
+    // reach this document's target (navigator.onLine stayed true). Set the
+    // target's network state as well, while preserving the independent
+    // origin-stop and CDP Worker-response requirements.
+    await cdp.send('Network.emulateNetworkConditions',{
+      offline:true,latency:0,downloadThroughput:0,uploadThroughput:0,connectionType:'none',
+    });
+    phase.targetOfflineEmulation=true;
+  }
   phase.browser=await cdp.send('Browser.getVersion');
   cdp.on('Network.responseReceived',({type,response:r})=>{
     const u=new URL(r.url);
@@ -445,7 +456,7 @@ async function main(){
     await off.setOffline(true);
     const op=await prepare(off,origin,cfg,o,true);
     assert.equal(await openCase(op.page,origin,cfg),true,'actual offline document did not come from Worker');
-    o.worker=await worker(op.page,origin,cfg);assert.equal(o.worker.online,false);
+    o.worker=await worker(op.page,origin,cfg);assert.equal(o.worker.online,false,'cached document target did not receive offline network state');
     if(cfg.present)await ready(op.page,op.cdp,cfg,pinned.font);
     const a=await sample(op.page,op.cdp,o,cfg.present?'offline-approved-font-real-dom-canvas':'offline-actual-fallback-negative');
     if(cfg.present){
