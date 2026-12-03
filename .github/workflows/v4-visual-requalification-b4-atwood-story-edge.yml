@@ -1,0 +1,134 @@
+name: V4 B4 Atwood corrected paused Story viewport edge
+on:
+  push:
+    branches: ['cloud/verify-b4-atwood-story-edge-corrected']
+    paths:
+      - '.github/workflows/v4-visual-requalification-b4-atwood-story-edge.yml'
+      - 'scripts/requalification-b4-atwood-story-fallback-edge.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-b4-atwood-story-edge-corrected-proof
+  cancel-in-progress: false
+jobs:
+  edge:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/cloud/verify-b4-atwood-story-edge-corrected'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      # Set all four pins on the dedicated proof ref after the corrected Pages
+      # T02 build succeeds. There is deliberately no old-candidate fallback.
+      # DIST_SHA256 is the compiled tree digest, NOT the outer artifact ZIP.
+      PHYSFORGE_PRODUCT_BUILD_RUN: '47230312704'
+      PHYSFORGE_PRODUCT_SHA: '4c8b029e9078b16e2b98f74bead632001680646f'
+      PHYSFORGE_PRODUCT_DIST_SHA256: '0ae0d0d0f7b60cde27d7201fc906abb8826066d5040e92fe062d213cecf4277f'
+      PHYSFORGE_T02_STAMP_SHA256: 'bd6d8391ea41f3fae15e74b879d0dfd23eeba70d2e10b3eebf1a66e5497d28c0'
+      PHYSFORGE_EDGE_SCRIPT: 'scripts/requalification-b4-atwood-story-fallback-edge.mjs'
+      PHYSFORGE_EDGE_SCRIPT_SHA256: '98a0ac4cdc5dae2898b5a690dc158fddfad9cee23b24304d1810c424b1dc8570'
+      PHYSFORGE_EDGE_OUT: 'artifacts/requalification-b4-atwood-story-fallback-edge'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require the exact corrected artifact pins before installing or downloading
+        run: |
+          set -euo pipefail
+          mkdir -p "$PHYSFORGE_EDGE_OUT"
+          [[ "$PHYSFORGE_PRODUCT_BUILD_RUN" =~ ^[1-9][0-9]*$ ]]
+          [[ "$PHYSFORGE_PRODUCT_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$PHYSFORGE_PRODUCT_DIST_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$PHYSFORGE_T02_STAMP_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git merge-base --is-ancestor "$PHYSFORGE_PRODUCT_SHA" HEAD
+          printf '%s  %s\n' "$PHYSFORGE_EDGE_SCRIPT_SHA256" "$PHYSFORGE_EDGE_SCRIPT" | sha256sum -c -
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install the lockfile dependencies without building the product
+        timeout-minutes: 5
+        run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          run-id: ${{ env.PHYSFORGE_PRODUCT_BUILD_RUN }}
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: ${{ env.PHYSFORGE_PRODUCT_BUILD_RUN }}
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Validate the exact Pages build stamp and parse the harness
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$PHYSFORGE_T02_STAMP_SHA256" apps/web/dist/t02-build-provenance.json | sha256sum -c -
+          node --check "$PHYSFORGE_EDGE_SCRIPT"
+          # The harness, not this preflight, validates the entire extracted
+          # dist tree, actual served JS/CSS bytes, and exact current product.
+      - name: Check the approved ephemeral Chromium and glyph environment
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          # Exact approved runner TTC fingerprint, in addition to the pinned run transfer.
+          (
+            cd artifacts/runner-fonts
+            printf '%s  %s\n' b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a NotoSansCJK-Regular.ttc | sha256sum -c -
+            sha256sum -c SHA256SUMS
+          )
+          font="$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$font"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          glyph_fonts="$(fc-list ':charset=963f' file)"
+          test -n "$glyph_fonts"
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            printf 'PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=%s\n' "$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - name: Capture only the corrected paused tall Story and former 404 to 405 seam
+        id: proof
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          mkdir -p "$PHYSFORGE_EDGE_OUT"
+          set +e
+          node "$PHYSFORGE_EDGE_SCRIPT" 2>&1 | tee "$PHYSFORGE_EDGE_OUT/workflow.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          printf 'harness=%s\ntee=%s\n' "${statuses[0]}" "${statuses[1]}" > "$PHYSFORGE_EDGE_OUT/exit-status.txt"
+          if (( statuses[1] != 0 )); then exit "${statuses[1]}"; fi
+          exit "${statuses[0]}"
+      - name: Preserve the workflow status even if setup or proof failed
+        if: always()
+        env:
+          EDGE_PROOF_OUTCOME: ${{ steps.proof.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PHYSFORGE_EDGE_OUT"
+          report=missing
+          if [[ -f "$PHYSFORGE_EDGE_OUT/report.json" ]]; then report=present; fi
+          printf 'run=%s\nsource=%s\nproduct=%s\nproduct_run=%s\nproof_step=%s\nnative_report=%s\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_SHA" "$PHYSFORGE_PRODUCT_SHA" "$PHYSFORGE_PRODUCT_BUILD_RUN" \
+            "$EDGE_PROOF_OUTCOME" "$report" > "$PHYSFORGE_EDGE_OUT/workflow-status.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-B4-atwood-story-corrected-edge-native-evidence
+          path: artifacts/requalification-b4-atwood-story-fallback-edge/
+          if-no-files-found: error
+          retention-days: 14
