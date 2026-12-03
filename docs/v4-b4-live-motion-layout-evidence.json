@@ -1,0 +1,1504 @@
+{
+  "browserRun": 47192721382,
+  "archiveId": 15766179936,
+  "archiveSha256": "7e37e93f4dedadc762f224bca72a8d80f3a9ad8456111d4d7194a6cb08c1042c",
+  "originals": {
+    "wholePagePNGs": 24,
+    "nativePaintPNGs": 28,
+    "clips": 5,
+    "rawReport": 1,
+    "verified": "all members matched names/hashes and pixel dimensions"
+  },
+  "continuityScope": "Decoded five real VP8 clips 944×582; observed frames counts 18/35/27/27/43 and max inter-frame intervals 53–56ms; clip boundaries do not substitute for exact terminal time.",
+  "strictRowsPromoted": 0,
+  "manualHolds": [
+    {
+      "presets": [
+        "elastic-equal-mass",
+        "inelastic-collision"
+      ],
+      "finding": "At mid-motion, last pre-contact, first transfer and post-contact visible velocity text overprints m₂; receipt includes multiple authentic time checkpoints."
+    },
+    {
+      "presets": [
+        "incline-slide-impact"
+      ],
+      "finding": "Velocity labels overlap near transfer including t≈1.1167,1.250,1.2667,1.400s; model-local presentation repair pending."
+    },
+    {
+      "presets": [
+        "atwood-udwadia-analytical"
+      ],
+      "finding": "Terminal proof is the actual PNG/state at 0.7026934101s. Actual 4K label text can be 11–13 CSS px in both themes, holds."
+    },
+    {
+      "presets": [
+        "ideal-spring-oscillator"
+      ],
+      "finding": "One actual analytic period captured in 86 paint states and quarter-cycle PNGs; representative apparatus is sparse at compact fullscreen (roughly 14–35% horizontal occupancy), so composition remains held."
+    }
+  ],
+  "reportSha256": "6c039aae1310e7c1aa9b6ee93d65a0b6c82c6ea48360743f58cb54d7f591c28d",
+  "status": "CAPTURE_COMPLETE_WITH_OPEN_VISUAL_GAPS_NOT_STRICT",
+  "product": {
+    "source": "8048394782d7d4d2d924ae49f1aa91d95d7ea704",
+    "run": "47189792560",
+    "indexSha256": "df1a8cfdad115a945f818356b160e7c3d55defa966b6482a38b5d7f90e4d29b0",
+    "distSha256": "4ef62350823c340cf69ebc81329a65a2e870cc36c37ee6c7e25ad6732976c214",
+    "entryGzipBytes": 332354
+  },
+  "source": "bb9e5d2445396b6599cf1754222facecd03a972a",
+  "perRow": [
+    {
+      "preset": "atwood-udwadia-analytical",
+      "scope": "supplemental motion and capture only; not strict signoff",
+      "clipPtsScope": [
+        0,
+        0.7026934100999008
+      ],
+      "paintCount": 44,
+      "titles": [
+        [
+          "initial",
+          0
+        ],
+        [
+          "mid-motion",
+          0.30000000000000016
+        ],
+        [
+          "last-before-pulley",
+          0.6999999999999987
+        ],
+        [
+          "first-pulley-limit",
+          0.7026934100999008
+        ]
+      ],
+      "files": [
+        {
+          "file": "atwood-udwadia-analytical-initial-1280x720-studio-chalkboard.png",
+          "sha256": "d59393f673f90f5a0958527ab3a68b3f813c30c0b2a2dfbfafb0491e29407a36",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "atwood-udwadia-analytical-paused-result-1280x720-fullscreen-chalkboard.png",
+          "sha256": "d188926263d1c733c0d8e8d377b5e4376d3ce16d5b39844c5450639db9a679e5",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "atwood-udwadia-analytical-paused-result-1280x720-studio-chalkboard.png",
+          "sha256": "3300a38594fa7f5ba3293dc316ff0e5e53d17c1918ea0842a6c551bd9c5f719a",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "atwood-udwadia-analytical-terminal-layout-1920x1080-studio-chalkboard.png",
+          "sha256": "2e443b8fc34849dab512bf13954c24e94831b2b27ceba4fb745b809aa5806420",
+          "dim": [
+            1920,
+            1080
+          ],
+          "phase": "terminal-layout"
+        },
+        {
+          "file": "atwood-udwadia-analytical-terminal-layout-1920x1080-fullscreen-chalkboard.png",
+          "sha256": "840c209db4f195ade71fbf390ced0ba4c7786fccfdadff0129f23b975d3f2c18",
+          "dim": [
+            1920,
+            1080
+          ],
+          "phase": "terminal-layout"
+        },
+        {
+          "file": "atwood-udwadia-analytical-terminal-layout-2560x1440-studio-chalkboard.png",
+          "sha256": "2e5e3544073014320dd52b0defaabddb26393ffb0b504d2797ab2134e2445bfa",
+          "dim": [
+            2560,
+            1440
+          ],
+          "phase": "terminal-layout"
+        },
+        {
+          "file": "atwood-udwadia-analytical-terminal-layout-2560x1440-fullscreen-chalkboard.png",
+          "sha256": "546afb55b3ce31814814f1326bf0cb334aff5c5a24c3f761d48ab7710798435a",
+          "dim": [
+            2560,
+            1440
+          ],
+          "phase": "terminal-layout"
+        },
+        {
+          "file": "atwood-udwadia-analytical-terminal-layout-3840x2160-studio-chalkboard.png",
+          "sha256": "a36b538e8589dc3da655154a6debaba79b572c81ee2db51052976484083a40eb",
+          "dim": [
+            3840,
+            2160
+          ],
+          "phase": "terminal-layout"
+        },
+        {
+          "file": "atwood-udwadia-analytical-terminal-layout-3840x2160-fullscreen-chalkboard.png",
+          "sha256": "0eeb8309839b1f366717cd00592a5261f82fe98d109677f47c517c783ff5eb4f",
+          "dim": [
+            3840,
+            2160
+          ],
+          "phase": "terminal-layout"
+        },
+        {
+          "file": "atwood-udwadia-analytical-terminal-projection-3840x2160-fullscreen-projector.png",
+          "sha256": "43db0fcdb08eaa57981e75808d3fbbb942b2480f922eb74dda50b69d80018c0d",
+          "dim": [
+            3840,
+            2160
+          ],
+          "phase": "terminal-projection"
+        },
+        {
+          "file": "atwood-udwadia-analytical-representative-real-mass-drag-1280x720-studio-chalkboard.png",
+          "sha256": "94b8a5c1dfdf99bd5a4e7b9c7ec0f7ffb455291daae635c195e90e7abf739743",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "representative-real-mass-drag"
+        },
+        {
+          "file": "atwood-udwadia-analytical-live-initial.png",
+          "sha256": "c94b0c6ed9aaa70a5de32f67bf20536c4c5933316719d41d30d7abe4ee50ecac",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "atwood-udwadia-analytical-live-mid-motion.png",
+          "sha256": "b82cf090ea0f91164faf08c4cdd374a349964293ebb4dafea3ff120b7be230d6",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "mid-motion"
+        },
+        {
+          "file": "atwood-udwadia-analytical-live-last-before-pulley.png",
+          "sha256": "77892efc72a19b3af27bcdd496cdd6e7925588d1096d3d370b57ca8034585641",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "last-before-pulley"
+        },
+        {
+          "file": "atwood-udwadia-analytical-live-first-pulley-limit.png",
+          "sha256": "c6446611e83eac010e0a3d4a817c5e9169628e0ac084ba79df1f8f03c33aff57",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "first-pulley-limit"
+        },
+        {
+          "file": "atwood-udwadia-analytical-live-canvas.webm",
+          "sha256": "a200d6746333501724cb56ac6e6ed4c2a6da7c6b1f5a43ff4cde105bb266fcd7",
+          "bytes": 77363
+        }
+      ]
+    },
+    {
+      "preset": "ideal-spring-oscillator",
+      "scope": "supplemental motion and capture only; not strict signoff",
+      "clipPtsScope": [
+        0,
+        1.4124999999999963
+      ],
+      "paintCount": 86,
+      "titles": [
+        [
+          "initial",
+          0
+        ],
+        [
+          "period-quarter-1",
+          0.3666666666666666
+        ],
+        [
+          "period-quarter-2",
+          0.7124999999999987
+        ],
+        [
+          "period-quarter-3",
+          1.0624999999999976
+        ],
+        [
+          "period-quarter-4",
+          1.4124999999999963
+        ]
+      ],
+      "files": [
+        {
+          "file": "ideal-spring-oscillator-initial-1280x720-studio-chalkboard.png",
+          "sha256": "9d87fc6a2a667151f69bdb0d620aaf8f41cef152490b9bee98237bac11c99b00",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "ideal-spring-oscillator-paused-result-1280x720-fullscreen-chalkboard.png",
+          "sha256": "d825f09ab34b20e01950d2fa7795185ff7dbb2be26877eadfaf5e491adae1a5d",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "ideal-spring-oscillator-paused-result-1280x720-studio-chalkboard.png",
+          "sha256": "166fbbbc823a7825cbdbd5f7a6b5b8c56bb7f537d17089b9edc7ec1a9d2fa9ae",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "ideal-spring-oscillator-live-initial.png",
+          "sha256": "1361459047e166de1945962a16bacbb0825e8888c6ffb696425f92f8eb57b8fb",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "ideal-spring-oscillator-live-period-quarter-1.png",
+          "sha256": "1cea89c4a5a752498de2e94183924b111a7bcf7723be93d03691cebbff8b8c5c",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "period-quarter-1"
+        },
+        {
+          "file": "ideal-spring-oscillator-live-period-quarter-2.png",
+          "sha256": "65b615e86e0184453bac6a90d59bd4485c6398aff51c7dea35206cb962384bd7",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "period-quarter-2"
+        },
+        {
+          "file": "ideal-spring-oscillator-live-period-quarter-3.png",
+          "sha256": "b4b59f2cd5d5d297d5770b4871833d36e2af564111740086128ecc835a3e6b0e",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "period-quarter-3"
+        },
+        {
+          "file": "ideal-spring-oscillator-live-period-quarter-4.png",
+          "sha256": "46fad9742035155a6f26dfc428d0da2b0c735dee79672d713cbf644d1a175591",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "period-quarter-4"
+        },
+        {
+          "file": "ideal-spring-oscillator-live-canvas.webm",
+          "sha256": "b132ca356303622ccf9384b967f9656106fc2a7b7e767196c05f47657ecc5f9e",
+          "bytes": 173166
+        }
+      ]
+    },
+    {
+      "preset": "elastic-equal-mass",
+      "scope": "supplemental motion and capture only; not strict signoff",
+      "clipPtsScope": [
+        0,
+        1.1124999999999974
+      ],
+      "paintCount": 67,
+      "titles": [
+        [
+          "initial",
+          0
+        ],
+        [
+          "mid-motion",
+          0.3291666666666667
+        ],
+        [
+          "last-before-transfer",
+          0.7291666666666653
+        ],
+        [
+          "first-visible-transfer",
+          0.7458333333333319
+        ],
+        [
+          "after-transfer",
+          0.8791666666666648
+        ],
+        [
+          "late-motion",
+          1.1124999999999974
+        ]
+      ],
+      "files": [
+        {
+          "file": "elastic-equal-mass-initial-1280x720-studio-chalkboard.png",
+          "sha256": "abbbafce187943384e9b947e1a42e115a0442bcb96c858e85ecac6b2ba2fc46f",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "elastic-equal-mass-paused-result-1280x720-fullscreen-chalkboard.png",
+          "sha256": "97f7423113818d55f74c7ed7e3e06622c77e4cf444d5ee5720db85707eb22c29",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "elastic-equal-mass-paused-result-1280x720-studio-chalkboard.png",
+          "sha256": "6c45e3cfabb1129ec1a423c6ce00ab1ca365a43656bad51d97a9b45089769c9f",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "elastic-equal-mass-live-initial.png",
+          "sha256": "1942ad76971b4e78bbe53b49ab849326a6efd1a405bcbb3d2a481e13be664da1",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "elastic-equal-mass-live-mid-motion.png",
+          "sha256": "0e3c7c952e8b68c9763f96d918bc86264811dc71705c0a8277696b4102933201",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "mid-motion"
+        },
+        {
+          "file": "elastic-equal-mass-live-last-before-transfer.png",
+          "sha256": "f15a58932bb45f71c38db365bf1d07807df5ec16e2205f93bdeed3ebf60fe060",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "last-before-transfer"
+        },
+        {
+          "file": "elastic-equal-mass-live-first-visible-transfer.png",
+          "sha256": "b70057dd2d5869e44bb8ce31c8e63949a419fabb96c289ec93b1c9d7d6a3c22c",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "first-visible-transfer"
+        },
+        {
+          "file": "elastic-equal-mass-live-after-transfer.png",
+          "sha256": "f996f17c26e5850f43d5be7889c519e6864784cfb3371c3664a84ce4428999fd",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "after-transfer"
+        },
+        {
+          "file": "elastic-equal-mass-live-late-motion.png",
+          "sha256": "21f87bda67b261462fe1a290fa7f4385aab5d60be660cba354fc87a19ba41111",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "late-motion"
+        },
+        {
+          "file": "elastic-equal-mass-live-canvas.webm",
+          "sha256": "66adc09dd3a700cffc8faac23c9be6ae064068870104859e91aad1832b130106",
+          "bytes": 103180
+        }
+      ]
+    },
+    {
+      "preset": "inelastic-collision",
+      "scope": "supplemental motion and capture only; not strict signoff",
+      "clipPtsScope": [
+        0,
+        1.1124999999999974
+      ],
+      "paintCount": 68,
+      "titles": [
+        [
+          "initial",
+          0
+        ],
+        [
+          "mid-motion",
+          0.3291666666666667
+        ],
+        [
+          "last-before-transfer",
+          0.7291666666666653
+        ],
+        [
+          "first-visible-transfer",
+          0.7458333333333319
+        ],
+        [
+          "after-transfer",
+          0.8791666666666648
+        ],
+        [
+          "late-motion",
+          1.1124999999999974
+        ]
+      ],
+      "files": [
+        {
+          "file": "inelastic-collision-initial-1280x720-studio-chalkboard.png",
+          "sha256": "b34bddbe3e5b292424366b92bed857311ad03be0c7bc5e259a74b8130be2891d",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "inelastic-collision-paused-result-1280x720-fullscreen-chalkboard.png",
+          "sha256": "44807c48134af100d7b5029fc8d1c29853bc66d568ce7810f0a277a60f4011cf",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "inelastic-collision-paused-result-1280x720-studio-chalkboard.png",
+          "sha256": "510939c7cfbf72361f98bf0f04c4a4f8dc5a282c3aa31a151d865e485a8cdfd9",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "inelastic-collision-live-initial.png",
+          "sha256": "a456b6c02453fa99db9506fe7dc16ff3a439ce6871a0ce7da413c5913ee09003",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "inelastic-collision-live-mid-motion.png",
+          "sha256": "0fe8c2aade93cd312d9a64f0dd2d9dad9ae4abd9b6fb2437d8228fe2fec76cea",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "mid-motion"
+        },
+        {
+          "file": "inelastic-collision-live-last-before-transfer.png",
+          "sha256": "1cf4792b01efea1e79d3223e83680dcaf74ea0ca26c6e5752b61f5d6faccb44f",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "last-before-transfer"
+        },
+        {
+          "file": "inelastic-collision-live-first-visible-transfer.png",
+          "sha256": "e8bb58a7d7cdc283cf1a24856e5a8a4d245a2a2e83840299242f52fa4fd3e6f4",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "first-visible-transfer"
+        },
+        {
+          "file": "inelastic-collision-live-after-transfer.png",
+          "sha256": "3b7ff42ac3f8a45bf5b281cbc20b12872d2d0605af79e497059a4d02eb27cf72",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "after-transfer"
+        },
+        {
+          "file": "inelastic-collision-live-late-motion.png",
+          "sha256": "4330d9c3d8c29fd480e5ec60e1cff8b5d33a9377c238f56033db086aaaf44ecd",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "late-motion"
+        },
+        {
+          "file": "inelastic-collision-live-canvas.webm",
+          "sha256": "7eb5f68613cd9459f860b2db3d6894f88495a481bc844092c4d751885a475f4b",
+          "bytes": 113730
+        }
+      ]
+    },
+    {
+      "preset": "incline-slide-impact",
+      "scope": "supplemental motion and capture only; not strict signoff",
+      "clipPtsScope": [
+        0,
+        1.762499999999995
+      ],
+      "paintCount": 106,
+      "titles": [
+        [
+          "initial",
+          0
+        ],
+        [
+          "mid-motion",
+          0.35
+        ],
+        [
+          "last-before-transfer",
+          1.249999999999997
+        ],
+        [
+          "ramp-to-table",
+          1.116666666666664
+        ],
+        [
+          "first-visible-transfer",
+          1.2666666666666635
+        ],
+        [
+          "after-transfer",
+          1.3999999999999964
+        ],
+        [
+          "late-motion",
+          1.762499999999995
+        ]
+      ],
+      "files": [
+        {
+          "file": "incline-slide-impact-initial-1280x720-studio-chalkboard.png",
+          "sha256": "f4baf7ccdcdb7598dbe59fa0bc93cd3cda6e244b0ff617d6974ed1d3aa9021ff",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "incline-slide-impact-paused-result-1280x720-fullscreen-chalkboard.png",
+          "sha256": "bb8518644dc19d7b8195a520483b95337c7ffc90193ecfc8cb27e466e0a9deeb",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "incline-slide-impact-paused-result-1280x720-studio-chalkboard.png",
+          "sha256": "fef2682a1e79121d3707aace7f95242c83e97ca67ae3bc03606f36522a3e3e11",
+          "dim": [
+            1280,
+            720
+          ],
+          "phase": "paused-result"
+        },
+        {
+          "file": "incline-slide-impact-after-transfer-projection-1920x1080-fullscreen-projector.png",
+          "sha256": "9ada004d6146a05c3f8c8eedfabc768f05a31804f470b3819d1156dd8eb933a6",
+          "dim": [
+            1920,
+            1080
+          ],
+          "phase": "after-transfer-projection"
+        },
+        {
+          "file": "incline-slide-impact-live-initial.png",
+          "sha256": "2610ed7a0644fd76ef399e491cfa4bf3a96f4c3504876131c4c72461f0ea9c6f",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "initial"
+        },
+        {
+          "file": "incline-slide-impact-live-mid-motion.png",
+          "sha256": "6d3d5e6654feb8619de2e8a3c16fe3e167f92918f3dbd56f80e7c1ecf5b8b0bb",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "mid-motion"
+        },
+        {
+          "file": "incline-slide-impact-live-last-before-transfer.png",
+          "sha256": "42a04e2c7c9c5a35214f95d9067c1c63ba37df539dcfec8b7612803e73b94c70",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "last-before-transfer"
+        },
+        {
+          "file": "incline-slide-impact-live-ramp-to-table.png",
+          "sha256": "8fcc24eed7ac5faad14285d0ef67d7a06179bacd8908a50dbb2b2906d3e965bd",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "ramp-to-table"
+        },
+        {
+          "file": "incline-slide-impact-live-first-visible-transfer.png",
+          "sha256": "625929831df1622a6f8553e52d78b628d2c914d0430040e5e99c03286d89b1d1",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "first-visible-transfer"
+        },
+        {
+          "file": "incline-slide-impact-live-after-transfer.png",
+          "sha256": "8cb65574bfeeffde7325f8e9fba51a4f25fabfe40e9cf7ccefa00999c9814bf5",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "after-transfer"
+        },
+        {
+          "file": "incline-slide-impact-live-late-motion.png",
+          "sha256": "239fabb97618cabf3c2524bb146b21e07e92555b80ece108f68f7ba042cfcf42",
+          "dim": [
+            944,
+            582
+          ],
+          "phase": "late-motion"
+        },
+        {
+          "file": "incline-slide-impact-live-canvas.webm",
+          "sha256": "3bf76e7b0227898ed9ab3b5605b29ecb4452e8d6ad74287a7929b635e4d8c968",
+          "bytes": 213321
+        }
+      ]
+    }
+  ],
+  "reviewGaps": {
+    "visualHolds": [
+      {
+        "file": "elastic-equal-mass-paused-result-1280x720-fullscreen-chalkboard.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (1.0kg) vₓ=2.60 m/s",
+            "second": "m₂=1.0kg"
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-paused-result-1280x720-studio-chalkboard.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (1.0kg) vₓ=2.60 m/s",
+            "second": "m₂=1.0kg"
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-mid-motion.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (1.0kg) vₓ=0.00 m/s",
+            "second": "m₂=1.0kg"
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-last-before-transfer.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (1.0kg) vₓ=0.00 m/s",
+            "second": "m₂=1.0kg"
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-first-visible-transfer.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (1.0kg) vₓ=2.60 m/s",
+            "second": "m₂=1.0kg"
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-after-transfer.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (1.0kg) vₓ=2.60 m/s",
+            "second": "m₂=1.0kg"
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-late-motion.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (1.0kg) vₓ=2.60 m/s",
+            "second": "m₂=1.0kg"
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-paused-result-1280x720-fullscreen-chalkboard.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (2.0kg) vₓ=0.87 m/s",
+            "second": "m₂=2.0kg"
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-paused-result-1280x720-studio-chalkboard.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (2.0kg) vₓ=0.87 m/s",
+            "second": "m₂=2.0kg"
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-mid-motion.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (2.0kg) vₓ=0.00 m/s",
+            "second": "m₂=2.0kg"
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-last-before-transfer.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (2.0kg) vₓ=0.00 m/s",
+            "second": "m₂=2.0kg"
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-first-visible-transfer.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (2.0kg) vₓ=0.87 m/s",
+            "second": "m₂=2.0kg"
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-after-transfer.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (2.0kg) vₓ=0.87 m/s",
+            "second": "m₂=2.0kg"
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-late-motion.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "球2 (2.0kg) vₓ=0.87 m/s",
+            "second": "m₂=2.0kg"
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-last-before-transfer.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "滑块 1 vₓ=4.18 m/s",
+            "second": "滑块 2 vₓ=0.00 m/s"
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-ramp-to-table.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "滑块 1 vₓ=4.18 m/s",
+            "second": "滑块 2 vₓ=0.00 m/s"
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-first-visible-transfer.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "滑块 1 vₓ=2.51 m/s",
+            "second": "滑块 2 vₓ=1.10 m/s"
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-after-transfer.png",
+        "blockers": [
+          {
+            "kind": "label-overlap",
+            "first": "滑块 1 vₓ=-0.52 m/s",
+            "second": "滑块 2 vₓ=3.08 m/s"
+          }
+        ]
+      }
+    ],
+    "sizeOverlapProxies": [
+      {
+        "file": "atwood-udwadia-analytical-initial-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.15140742116787978,
+              0.4987134685638522
+            ]
+          }
+        ]
+      },
+      {
+        "file": "atwood-udwadia-analytical-paused-result-1280x720-fullscreen-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.12410412398146661,
+              0.518338086404927
+            ]
+          }
+        ]
+      },
+      {
+        "file": "atwood-udwadia-analytical-terminal-layout-3840x2160-fullscreen-chalkboard.png",
+        "hints": [
+          {
+            "kind": "4k-small-label-review",
+            "text": "m₁ vᵧ=2.30 m/s",
+            "fontPx": 13
+          },
+          {
+            "kind": "4k-small-label-review",
+            "text": "m₂ vᵧ=-2.30 m/s",
+            "fontPx": 13
+          },
+          {
+            "kind": "4k-small-label-review",
+            "text": "引擎状态：首次接触滑轮 · 碰撞前一瞬",
+            "fontPx": 13
+          },
+          {
+            "kind": "4k-small-label-review",
+            "text": "m₂=2.0kg",
+            "fontPx": 11
+          }
+        ]
+      },
+      {
+        "file": "atwood-udwadia-analytical-terminal-projection-3840x2160-fullscreen-projector.png",
+        "hints": [
+          {
+            "kind": "4k-small-label-review",
+            "text": "m₁ vᵧ=2.30 m/s",
+            "fontPx": 13
+          },
+          {
+            "kind": "4k-small-label-review",
+            "text": "m₂ vᵧ=-2.30 m/s",
+            "fontPx": 13
+          },
+          {
+            "kind": "4k-small-label-review",
+            "text": "引擎状态：首次接触滑轮 · 碰撞前一瞬",
+            "fontPx": 13
+          },
+          {
+            "kind": "4k-small-label-review",
+            "text": "m₂=2.0kg",
+            "fontPx": 11
+          }
+        ]
+      },
+      {
+        "file": "atwood-udwadia-analytical-representative-real-mass-drag-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.15140742116787978,
+              0.4987134685638522
+            ]
+          }
+        ]
+      },
+      {
+        "file": "atwood-udwadia-analytical-live-initial.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.12410412398146661,
+              0.35917525698287733
+            ]
+          }
+        ]
+      },
+      {
+        "file": "atwood-udwadia-analytical-live-mid-motion.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.12410412398146661,
+              0.38818554465771893
+            ]
+          }
+        ]
+      },
+      {
+        "file": "atwood-udwadia-analytical-live-last-before-pulley.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.12410412398146661,
+              0.5171202672434955
+            ]
+          }
+        ]
+      },
+      {
+        "file": "atwood-udwadia-analytical-live-first-pulley-limit.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.12410412398146661,
+              0.518338086404927
+            ]
+          }
+        ]
+      },
+      {
+        "file": "ideal-spring-oscillator-initial-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.40795154734935984,
+              0.08752505263157895
+            ]
+          }
+        ]
+      },
+      {
+        "file": "ideal-spring-oscillator-paused-result-1280x720-fullscreen-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.3543770977969412,
+              0.06681599999999989
+            ]
+          }
+        ]
+      },
+      {
+        "file": "ideal-spring-oscillator-paused-result-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.407881424593288,
+              0.08752505263157895
+            ]
+          }
+        ]
+      },
+      {
+        "file": "ideal-spring-oscillator-live-initial.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.35443800364141953,
+              0.06681599999999989
+            ]
+          }
+        ]
+      },
+      {
+        "file": "ideal-spring-oscillator-live-period-quarter-1.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.23976784822935976,
+              0.06681599999999989
+            ]
+          }
+        ]
+      },
+      {
+        "file": "ideal-spring-oscillator-live-period-quarter-2.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.13999479685431013,
+              0.06681599999999989
+            ]
+          }
+        ]
+      },
+      {
+        "file": "ideal-spring-oscillator-live-period-quarter-3.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.25137264223053496,
+              0.06681599999999989
+            ]
+          }
+        ]
+      },
+      {
+        "file": "ideal-spring-oscillator-live-period-quarter-4.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.3543770977969412,
+              0.06681599999999989
+            ]
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-initial-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.2864550575522208,
+              0.09117192982456145
+            ]
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-paused-result-1280x720-fullscreen-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.17042434594105868,
+              0.06960052435701247
+            ]
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-paused-result-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.19615521960797244,
+              0.09117252470912529
+            ]
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-initial.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.24887899397510593,
+              0.06960000000000002
+            ]
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-mid-motion.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.17543155636544958,
+              0.06960000000000002
+            ]
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-last-before-transfer.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.08617856719453457,
+              0.06960000000000002
+            ]
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-first-visible-transfer.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.08860949919102556,
+              0.06960498139161836
+            ]
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-after-transfer.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.11836032316563494,
+              0.06960083897121995
+            ]
+          }
+        ]
+      },
+      {
+        "file": "elastic-equal-mass-live-late-motion.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.17042434594105868,
+              0.06960052435701247
+            ]
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-initial-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.2864550575522208,
+              0.09117192982456145
+            ]
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-paused-result-1280x720-fullscreen-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.08582030893099511,
+              0.06960047192131123
+            ]
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-paused-result-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.09877759155144526,
+              0.09117252470912529
+            ]
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-initial.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.24887899397510593,
+              0.06960000000000002
+            ]
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-mid-motion.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.17543155636544958,
+              0.06960000000000002
+            ]
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-last-before-transfer.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.08617856719453457,
+              0.06960000000000002
+            ]
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-first-visible-transfer.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.08582034125893805,
+              0.06961263700400024
+            ]
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-after-transfer.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.08582030893099511,
+              0.06960162550673864
+            ]
+          }
+        ]
+      },
+      {
+        "file": "inelastic-collision-live-late-motion.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.08582030893099511,
+              0.06960047192131123
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-initial-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.43747083910139295,
+              0.377447069336437
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-paused-result-1280x720-fullscreen-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.513256651353092,
+              0.27467014724135874
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-paused-result-1280x720-studio-chalkboard.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.5907488693968764,
+              0.35980183030446994
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-after-transfer-projection-1920x1080-fullscreen-projector.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.5198846561464311,
+              0.2746701472413587
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-initial.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.3800850534132545,
+              0.288140434603189
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-mid-motion.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.38008505341421805,
+              0.27467014724135874
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-last-before-transfer.png",
+        "hints": [
+          {
+            "kind": "label-and-body-bounds-overlap",
+            "label": "滑块 2 vₓ=0.00 m/s",
+            "color": "blue"
+          },
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.38008505341452614,
+              0.27467014724135874
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-ramp-to-table.png",
+        "hints": [
+          {
+            "kind": "label-and-body-bounds-overlap",
+            "label": "滑块 2 vₓ=0.00 m/s",
+            "color": "blue"
+          },
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.38008505341452614,
+              0.27467014724135874
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-first-visible-transfer.png",
+        "hints": [
+          {
+            "kind": "label-and-body-bounds-overlap",
+            "label": "滑块 2 vₓ=1.10 m/s",
+            "color": "blue"
+          },
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.380129176295781,
+              0.27467014724135874
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-after-transfer.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.41422999825989637,
+              0.27467014724135874
+            ]
+          }
+        ]
+      },
+      {
+        "file": "incline-slide-impact-live-late-motion.png",
+        "hints": [
+          {
+            "kind": "small-subject-review",
+            "apparatusRatio": [
+              0.513256651353092,
+              0.27467014724135874
+            ]
+          }
+        ]
+      }
+    ],
+    "liveClipsMissing": [],
+    "manualReview": "NOT_RUN; exact clips and PNGs, all untested controls and hardware remain independent"
+  }
+}
