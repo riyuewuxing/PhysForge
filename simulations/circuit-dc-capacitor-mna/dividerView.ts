@@ -84,7 +84,8 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   // Main schematic labels retain their legacy compact size, but readouts in
   // true room-sized CSS viewports have a larger cap than pointer-sized labels.
   const markScale=classroomMarkScale(viewport.width,viewport.height);
-  const f=Math.max(10,Math.min(17*markScale,len(.12)));
+  const classroom=Math.max(1,Math.min(1.72,Math.sqrt(Math.min(viewport.width/1240,viewport.height/640))));
+  const f=Math.round(Math.max(11*classroom,Math.min(19*classroom,len(.126))));
   const wireWidth=Math.max(2.5,Math.min(6,len(.028)));
   function trace(points:Point[],from:string,to=from,width=wireWidth) {
     const ps=points.map(s),first=ps[0]!,last=ps.at(-1)!;
@@ -108,7 +109,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
     points.push(b);trace(points,c1,c2,wireWidth*.78);
   }
   function label(p:Point,text:string,color=ink,size=f) {
-    const q=s(p);ctx.save();ctx.font='500 '+size+'px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    const q=s(p);ctx.save();ctx.font='600 '+size+'px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.strokeStyle=paper?'rgba(255,255,255,.95)':'rgba(12,17,23,.88)';ctx.lineWidth=3;ctx.lineJoin='round';ctx.strokeText(text,q.x,q.y);
     ctx.fillStyle=color;ctx.fillText(text,q.x,q.y);ctx.restore();
   }
@@ -199,7 +200,7 @@ export function renderDivider(ctx:CanvasRenderingContext2D,state:CircuitState,pa
   const op=cp(lamp,state.branchCurrent2);ctx.fillStyle=warm;ctx.beginPath();ctx.arc(op.x,op.y,Math.max(2,len(.023)),0,Math.PI*2);ctx.fill();
   // Font tracks actual card dimensions (including narrow/tablet and manual zoom),
   // not an unrelated world-length. Cap title and tick widths independently.
-  ctx.font='500 '+Math.max(7,Math.min(13*markScale,h*.105,w*.071))+'px system-ui, sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=ink;
+  ctx.font='500 '+Math.max(7,Math.min(15*classroom,h*.13,w*.076))+'px system-ui, sans-serif';ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=ink;
   // The unit shares the title row, not the maximum tick's vertical lane.
   // Keep each text run inside its own measured-width column at compact zooms.
   ctx.fillText('I–U 模型曲线',c1.x+w*.07,c1.y+h*.12,w*.64);

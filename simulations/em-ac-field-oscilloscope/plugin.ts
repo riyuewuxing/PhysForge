@@ -1,6 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
 import { acScopePresets } from './presets.js';
 import {
   checkInvariants,
@@ -287,7 +287,7 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
     return {width:820,height:500,viewBox:acDiagramBounds(state,p),title:'E03 交变场与示波管 · 当前物理状态',primitives};
   },
   renderCanvas:(ctx,state,p,viewport,layers)=>{
-    const m=createWorldMapper(viewport),paper=viewport.theme==='projector',labels:CanvasLabel[]=[];
+    const m=createWorldMapper(viewport),paper=viewport.theme==='projector',labels:CanvasLabel[]=[],obstacles:LabelObstacle[]=[];
     const ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',green=paper?'#166534':'#4ade80',blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24';
     // Text and ink widths are CSS-pixel marks; keep physical coordinates and
     // screen radius fixed while growing teaching marks with the usable stage.
@@ -296,7 +296,7 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
     const markScale=1+.72*(textScale-1);
     const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{
       const q=m.toScreen(x,y);
-      labels.push({id,x:q.x,y:q.y,text,color,font:font.replace(/(\d+)px/,(_,px)=>Math.round(Number(px)*textScale)+'px')});
+      labels.push({id,x:q.x,y:q.y,text,color,height:Math.round(22*textScale),font:font.replace(/(\d+)px/,(_,px)=>Math.round(Number(px)*textScale)+'px')});
     };
     const line=(x1:number,y1:number,x2:number,y2:number,color:string,w=1.5,dash=false)=>{
       const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=w*markScale;ctx.setLineDash(dash?[5*markScale,5*markScale]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
@@ -333,6 +333,8 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
       if(layers.has('mainStage')){
         const pivot=m.toScreen(0,0);ctx.strokeStyle=muted;ctx.lineWidth=1.25*markScale;ctx.setLineDash([5*markScale,5*markScale]);ctx.beginPath();ctx.arc(pivot.x,pivot.y,m.len(e.L),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
         line(-.18,0,.18,0,muted,3);line(0,0,e.x,e.y,ink,3);dot(0,0,.03,muted);dot(e.x,e.y,.075,blue,true);
+        const bob=m.toScreen(e.x,e.y),r=Math.max(4.5*markScale,m.len(.075))+5;
+        obstacles.push({...bob,width:2*r,height:2*r});
       }
       if(layers.has('phosphorTrail')){
         if(e.mag>0){
@@ -343,7 +345,7 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
           label('low',ux*e.L*1.2,uy*e.L*1.2,'等效低点',gold);
           label('high',-ux*e.L*1.2,-uy*e.L*1.2,'等效高点',gold);
         }else label('zero-g',0,e.L*.65,'g_eff=0 · 无唯一等效轴',gold,'bold 14px sans-serif');
-        label('rod',0,-e.L*1.22,'刚性轻杆 · m=1kg · '+(e.rodForce<0?'受压':'向内反力'),ink);
+        label('rod',-.78*e.L,-e.L*1.16,'刚性轻杆 · m=1kg · '+(e.rodForce<0?'受压':'向内反力'),ink);
       }
     }else if(layers.has('mainStage')){
       const g=acLaneGeometry(state),obs=computeObservables(state,p),a=obs.fieldAcceleration!;
@@ -360,7 +362,7 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
       label('ac-field',center,2.58*g.dy,(p.mode==='ac-square-wave'?'方波':'正弦')+' · a(t)='+a.toFixed(3)+' m/s²',ink,'bold 14px sans-serif');
       label('axis',center,-2.02*g.dy,'x 轴实际位移 · 竖向分道仅为示意',muted);
     }
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);ctx.restore();
   },
   formatFormulas:(state,p)=>{
     const o=computeObservables(state,p);

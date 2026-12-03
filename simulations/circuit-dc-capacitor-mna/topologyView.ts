@@ -1,4 +1,4 @@
-import { createWorldMapper, type DiagramPrimitive, type DiagramIR, type Viewport } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, type DiagramPrimitive, type DiagramIR, type Viewport } from '@physforge/sim-sdk';
 import type { CircuitParams, CircuitState } from './engine.js';
 import { dividerPotentialColor } from './dividerView.js';
 import {drawLampGlass} from './visualStyle.js';
@@ -155,7 +155,9 @@ export function exportTopologyDiagram(s:CircuitState,q:CircuitParams):DiagramIR{
 
 export function renderTopology(ctx:CanvasRenderingContext2D,s:CircuitState,q:CircuitParams,vp:Viewport,layers:ReadonlySet<string>){
   const edges=topologyEdges(s,q),m=createWorldMapper(vp),screen=(a:Point)=>m.toScreen(a.x,a.y),paper=vp.theme==='projector';
-  const ink=paper?'#334155':'#dce6ef',size=Math.max(10,Math.min(16,m.len(.086)));
+  const mark=classroomMarkScale(vp.width,vp.height);
+  const classroom=Math.max(1,Math.min(1.72,Math.sqrt(Math.min(vp.width/1240,vp.height/640))));
+  const ink=paper?'#1e293b':'#e5eef6',size=Math.round(Math.max(11*classroom,Math.min(17*classroom,m.len(.098))));
   const voltage=(n:number)=>n===3&&q.topology==='nonlinear-lamp-diode'?(s.sourceTerminalVoltage??0):(s.nodeVoltages[n]??0);
   const invalid=Boolean(s.idealShort||s.modelError);
   const color=(n:number)=>invalid?'#94a3b8':n<0?ink:dividerPotentialColor(voltage(n),q.emf,paper);
@@ -165,10 +167,10 @@ export function renderTopology(ctx:CanvasRenderingContext2D,s:CircuitState,q:Cir
     ctx.strokeStyle=paint;ctx.lineWidth=width;ctx.stroke();
   }
   function label(at:Point,value:string,paint=ink){
-    const z=screen(at);ctx.font='500 '+size+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    const z=screen(at);ctx.font='600 '+size+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.strokeStyle=paper?'#fff':'#111827';ctx.lineWidth=3;ctx.strokeText(value,z.x,z.y);ctx.fillStyle=paint;ctx.fillText(value,z.x,z.y);
   }
-  const width=Math.max(2,Math.min(5,m.len(.024)));
+  const width=Math.max(2,Math.min(5*mark,m.len(.026)));
   ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
   if(layers.has('schematic')){
     for(const e of edges){
