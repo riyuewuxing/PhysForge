@@ -74,9 +74,9 @@ try{
   const selector=page.getByTestId('preset-select');
   await selector.selectOption(preset);
   assert.equal(await selector.inputValue(),preset);
-  await page.waitForFunction(()=>{const c=document.querySelector('[data-testid=simulation-canvas]');const s=JSON.parse(c?.dataset.inductionRendered||'null');return s?.rodMode==='single'&&s?.circuitLoad==='capacitor'&&s?.t===0;},undefined,{timeout:10000});
+  await page.waitForFunction(()=>{const c=document.querySelector('[data-testid=simulation-canvas]');const s=JSON.parse(c?.dataset.inductionRendered||'null');return s?.rodMode==='single'&&s?.v1===4&&s?.magneticB===2&&s?.t===0;},undefined,{timeout:10000});
   const initial=await read();
-  assert.ok(initial&&initial.rodMode==='single'&&initial.circuitLoad==='capacitor');
+  assert.ok(initial&&initial.rodMode==='single'&&initial.v1===4&&initial.magneticB===2);
   assert.equal(initial.t,0);
   await page.evaluate(()=>{
     const c=document.querySelector('[data-testid=simulation-canvas]'),a=window.__pfE04;
@@ -106,7 +106,7 @@ try{
   assert.equal(trace.error,null);assert.ok(trace.frames.length>=8&&trace.frames[0].t===0&&trace.frames.at(-1).t>=2);
   for(let i=1;i<trace.frames.length;i++)assert.ok(trace.frames[i].t>trace.frames[i-1].t);
   const paused=await read();await page.waitForTimeout(180);assert.deepEqual(await read(),paused,'paused render state advances');
-  assert.equal(paused.rodMode,'single');assert.equal(paused.circuitLoad,'capacitor');
+  assert.equal(paused.rodMode,'single');assert.equal(await selector.inputValue(),preset);
   report.trace={frames:trace.frames,paused,physicsOracle:'historical exact E04 artifact reused; no new physics qualification'};
 
   const metrics=async(mode,frame)=>page.evaluate(({mode,frame})=>{
@@ -134,7 +134,7 @@ try{
         const frame=await latestFrame();assert.ok(frame&&frame.bodies.length>0&&frame.labels.length>0,JSON.stringify({themeName,mode,n}));
         const m=await metrics(mode,frame);
         const file='E04-'+width+'x'+height+'-'+mode+'-'+themeName+'.png';await shot(file);report.rows.push({width,height,mode,theme:themeName,metrics:m});
-        assert.ok(m.state&&m.state.rodMode==='single'&&m.state.circuitLoad==='capacitor');assert.deepEqual(m.state,paused,'viewport/theme/fullscreen must not alter E04 physics');
+        assert.ok(m.state&&m.state.rodMode==='single');assert.equal(await selector.inputValue(),preset);assert.deepEqual(m.state,paused,'viewport/theme/fullscreen must not alter E04 physics');
         try {
         assert.ok(m.canvas.w>=260&&m.canvas.h>=190,JSON.stringify(m.canvas));
         assert.ok(m.body&&m.body.h>=Math.max(36,m.canvas.h*.08)&&m.body.h<=m.canvas.h*.72,JSON.stringify({canvas:m.canvas,body:m.body}));

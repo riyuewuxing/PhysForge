@@ -47,7 +47,7 @@ try{
   const canvas=page.getByTestId('simulation-canvas'),top=page.getByTestId('topbar');
   const select=page.getByTestId('preset-select'),play=top.getByTestId('btn-play-pause');
   const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
-  const read=async()=>JSON.parse(await canvas.getAttribute('data-'+marker)||'null');
+  const read=async()=>canvas.evaluate((c,key)=>JSON.parse(c.dataset[key]||'null'),marker);
   const waitRendered=spec=>page.waitForFunction(({marker,scenario,preset})=>{
     const c=document.querySelector('[data-testid=simulation-canvas]'),s=JSON.parse(c?.dataset[marker]||'null');
     return document.querySelector('[data-testid=app-shell]')?.dataset.modelId==='builder-mechanics-lab'&&
