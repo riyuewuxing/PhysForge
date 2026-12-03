@@ -3,6 +3,7 @@ import { fitAtomicCamera, type AtomicCameraWorldBounds } from './atomicCamera.js
 import { QUANTUM_BOUNDS } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
 import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
 import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
+import { B4_SPRING_CLASSROOM_ENVELOPE } from '../../../../simulations/mech-free-sandbox/classroomView.js';
 const F01_TEACHING_BOUNDS={minX:-2.38,maxX:2.38,minY:-1.50,maxY:1.59};
 
 /** Bounds of the teaching diagram, not a restriction on a teacher's manual view.
@@ -11,6 +12,7 @@ const F01_TEACHING_BOUNDS={minX:-2.38,maxX:2.38,minY:-1.50,maxY:1.59};
  */
 export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCameraWorldBounds | null {
   switch (id) {
+    case 'builder-mechanics-lab': return p.scenario==='spring-oscillator'?B4_SPRING_CLASSROOM_ENVELOPE:null;
     case 'modern-photoelectric-compton': return QUANTUM_BOUNDS;
     case 'thermo-cycles-kinetic-md': return THERMAL_BOUNDS;
     case 'thermo-piston-gas-laws': return F01_TEACHING_BOUNDS;
@@ -33,6 +35,7 @@ export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCam
  */
 export function workbenchDiagramBounds(id: string, p: ParamRecord): AtomicCameraWorldBounds | null {
   switch(id) {
+    case 'builder-mechanics-lab': return p.scenario==='spring-oscillator'?B4_SPRING_CLASSROOM_ENVELOPE:null;
     case 'em-electrostatic-field':
       return p.mode==='dipole-point-charges' ? presentationDiagramBounds(id,p) : null;
     case 'stse-em-launch-regen-brake': return presentationDiagramBounds(id,p);

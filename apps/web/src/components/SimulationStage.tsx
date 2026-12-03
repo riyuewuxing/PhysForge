@@ -13,6 +13,7 @@ type FusionStagePlugin=typeof import('../../../../simulations/stse-tokamak-magne
 import type { AstroOrbitalState,AstroOrbitalParams } from '../../../../simulations/astro-orbital-mechanics/engine.js';
 type OrbitStagePlugin=typeof import('../../../../simulations/astro-orbital-mechanics/plugin.js').astroOrbitalMechanicsPlugin;
 import type { SandboxState } from '../../../../simulations/mech-free-sandbox/engine.js';
+import { B4_ATWOOD_MASS_PAPER_INK, b4AtwoodTypography } from '../../../../simulations/mech-free-sandbox/classroomView.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
 import type { KinematicsChaseParams,KinematicsChaseState } from '../../../../simulations/mech-kinematics-chase/engine.js';
 import type { ChaseSafeRect } from '../../../../simulations/mech-kinematics-chase/plugin.js';
@@ -1706,6 +1707,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           // arrow label. Match the scene typography and preserve its paper color.
           const inductionForceHandle = p.meta.id === 'em-induction-double-rod' && h.id === 'external-force-rod1';
           const inductionForceReadout = inductionForceHandle ? inductionForceReadoutLayout(pm as InductionParams, vp) : null;
+          const atwoodMassText = p.meta.id === 'builder-mechanics-lab' && pm.scenario === 'atwood-constrained' && h.id === 'mass-ratio'
+            ? b4AtwoodTypography(vp.width, vp.height) : null;
           const paperHandleColor = currentTheme === 'projector'
             ? inductionForceHandle
               ? '#166534'
@@ -1729,7 +1732,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             : undefined;
           // S02 uses matching magnetic/electric cue colors on white Canvas.
           // The hover tooltip retains its bright semantic text on its dark card.
-          const handleColor = paperHandleColor ?? h.color ?? '#38bdf8';
+          const handleColor = currentTheme === 'projector' && atwoodMassText ? B4_ATWOOD_MASS_PAPER_INK : paperHandleColor ?? h.color ?? '#38bdf8';
           if (showHandle && hovered) {
             ctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
             ctx.shadowColor = h.color ?? '#38bdf8';
@@ -1762,6 +1765,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ctx.font = `bold ${inductionForceReadout.fontSize}px sans-serif`;
               ctx.textAlign = 'left';
               ctx.textBaseline = 'alphabetic';
+            } else if (atwoodMassText) {
+              ctx.font = `bold ${hovered ? atwoodMassText.massHoverPx : atwoodMassText.massIdlePx}px sans-serif`;
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'alphabetic';
             } else {
               ctx.font = hovered ? 'bold 12px sans-serif' : 'bold 11px sans-serif';
             }
@@ -1789,11 +1796,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const labelWidth = ctx.measureText(h.label).width + 14;
             const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14;
             const labelX = Math.max(6, Math.min(vp.width - labelWidth - 6, preferredLabelX));
-            const labelHeight = inductionForceReadout?.hoverHeight ?? 22;
+            const labelHeight = inductionForceReadout?.hoverHeight ?? atwoodMassText?.massHoverHeight ?? 22;
             const labelCenterY = inductionForceReadout
               ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2,
                 sPos.y - inductionForceReadout.bottomRise - labelHeight / 2))
-              : Math.max(18, Math.min(vp.height - 8, sPos.y - 16)) - 2;
+              : atwoodMassText
+                ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2, sPos.y - 18))
+                : Math.max(18, Math.min(vp.height - 8, sPos.y - 16)) - 2;
             ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
             ctx.beginPath();
             ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6);
@@ -1821,7 +1830,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
               : axisHandleLabel
                 ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
-                : sPos.y + (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12 : 4);
+                : sPos.y + (atwoodMassText?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12 : 4));
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
             ctx.fillText(h.label, labelX, labelY);
