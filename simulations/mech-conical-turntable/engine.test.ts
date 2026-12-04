@@ -277,7 +277,7 @@ it('keeps all vector geometry and cone exports unchanged while separating the di
       continue;
     }
     const geometry=(q:typeof expected)=>q.filter(x=>x.kind!=='text').map(x=>{
-      if(x.kind==='arrow'||((state.slippingOut||preset.id==='turntable-a-dominant')&&x.kind==='block')){const {label,...shape}=x;return shape;} return x;
+      if(x.kind==='arrow'||((state.slippingOut||preset.id==='turntable-a-dominant'||preset.id==='turntable-balanced')&&x.kind==='block')){const {label,...shape}=x;return shape;} return x;
     });
     expect(geometry([...ir.primitives])).toEqual(geometry(expected));
     for(const {primitive,role,layer} of d.items){
@@ -301,7 +301,7 @@ it('prints a mass name once on the scoped disks without changing its block or ex
       const blocks=d.map(({primitive})=>primitive).filter(q=>q.kind==='block');
       const printed=print.primitives.filter(q=>q.kind==='block');
       const outer=d.flatMap(({primitive:q})=>q.kind==='text'&&/^[AB]$/.test(q.text)?[q]:[]);
-      if(preset.id==='turntable-breakout'||preset.id==='turntable-a-dominant'){
+      if(preset.id==='turntable-breakout'||preset.id==='turntable-a-dominant'||preset.id==='turntable-balanced'){
         expect(blocks.map(q=>q.label)).toEqual(['A','B']);
         expect(printed).toEqual(blocks.map(({label,...shape})=>shape));
         expect(outer.map(q=>q.text)).toEqual(['A','B']);
@@ -327,4 +327,20 @@ it('keeps the subpixel B-force direction truthful and never cues exact reversal 
   // With forces hidden these static print blocks were never crossed by ink.
   const without=mechConicalTurntablePlugin.exportDiagramIR!(s,p,{showForceLabels:false});
   expect(without.primitives.filter(q=>q.kind==='block').map(q=>q.label)).toEqual(['A','B']);
+});
+
+it('preserves the exact balanced force geometry and keeps mass names when print forces are hidden',()=>{
+  const p=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,conicalTurntablePresets.find(s=>s.id==='turntable-balanced')!.params);
+  const s=createInitialState(p);
+  expect(s.omega2).toBeNull();
+  expect(s.omega3).toBeNull();
+  expect(s.frictionAN).toBeCloseTo(2.94,12);
+  expect(s.frictionBN).toBeCloseTo(2.94,12);
+  expect(s.tensionN).toBeCloseTo(21.06,12);
+  const ir=mechConicalTurntablePlugin.exportDiagramIR!(s,p);
+  expect(ir.primitives.filter(q=>q.kind==='block').map(q=>q.label)).toEqual([undefined,undefined]);
+  const names=ir.primitives.flatMap(q=>q.kind==='text'&&/^[AB]$/.test(q.text)?[q.text]:[]);
+  expect(names).toEqual(['A','B']);
+  const noForces=mechConicalTurntablePlugin.exportDiagramIR!(s,p,{showForceLabels:false});
+  expect(noForces.primitives.filter(q=>q.kind==='block').map(q=>q.label)).toEqual(['A','B']);
 });
