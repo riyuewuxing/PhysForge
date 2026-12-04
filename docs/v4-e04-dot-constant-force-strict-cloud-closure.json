@@ -1,0 +1,122 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-induction-double-rod",
+  "preset": "double-rod-constant-force",
+  "onlyThisPreset": true,
+  "before": 100,
+  "after": 101,
+  "eligible": 258,
+  "exactCandidate": "1fa29b20f958ebb70674575adf25abe3b4fb7d5e",
+  "displayPhys": "Ideal classroom circuit, both rods in the ground fixture; Fext=6 N applied to rod1, not hardware.",
+  "A": {
+    "raster": "Actual workbench and full screen; real sampled t≈0,0.13,3.25–3.56",
+    "heldLate": [
+      47445682102,
+      15898474522
+    ],
+    "nativeFile": [
+      47444442939,
+      15899746547
+    ],
+    "nativeWorksheet": [
+      47444442939,
+      15898433702
+    ],
+    "declaredStoryApplicability": "Existing authored deck is only the distinct v1=6 passive equal-rail lesson; no authored beat for driven stock; do not count it."
+  },
+  "B": {
+    "initialFour": [
+      47445899974,
+      15898414682
+    ],
+    "sha": "245519df887ae0b505780fd73af2f5e1d087734da80f59fd815c97d99471e46e",
+    "forceLabelSpacingPx": [
+      12.299999999999955,
+      33.87216569123427,
+      44.49612420387575,
+      111.73028204229558
+    ],
+    "fonts": [
+      14,
+      15,
+      17,
+      22
+    ],
+    "observed4kLate": 15898474522
+  },
+  "C": {
+    "t0": {
+      "v1": 0,
+      "v2": 0,
+      "current": 0
+    },
+    "t3p2458": {
+      "v1": 7.223146744016589,
+      "v2": 5.028706511966805,
+      "current": 1.3166641392298704
+    },
+    "interpretation": "2v1+v2=6t, d=v1-v2=(20/9)(1−exp(−1.35t)), I=.6d, relative gap approaches 20/9, acceleration approaches 2 on both, no finite false equilibrium.",
+    "trueHeldPlotMixedUnits": 15899446374
+  },
+  "D": {
+    "video": [
+      47444827104,
+      15897829217
+    ],
+    "originalFrames": 147,
+    "codec": "VP9",
+    "native": [
+      1280,
+      720
+    ],
+    "rootViewedActualDecodedPTS": [
+      1.6,
+      3,
+      4.5
+    ],
+    "states": [
+      47445037950,
+      15899188314
+    ],
+    "distinctActualCanvasStates": 194,
+    "plotTimes": 57,
+    "maxLagPhysicalSeconds": 0.06666666666666643,
+    "maxIndependentPlotResidual": 4.569900013962069e-12,
+    "notes": "Preserved original instrumentation red. Plot's distinct times checked against actual samples and analytic law; not a false exact-per-frame claim. Later isolated label gutters corrected in exact candidate without changing the motion, draw geometry, or chart authority."
+  },
+  "E": {
+    "actualIntegratedEarly": 15900111152,
+    "actualIntegratedLate": 15898474522,
+    "lateGutterPx": {
+      "std": 17.542684704726923,
+      "uhd": 7.8156249999999545
+    },
+    "observed": "Root actually viewed 1280 and UHD held late, both rails and rods/force labels clear despite distinct roles, and authentic 3D opening/orbit and 3 SVG label strips. 21 physical field marks remain."
+  },
+  "F": {
+    "heldCurrentForceLayers": [
+      47445268442,
+      15899308198
+    ],
+    "countsCurrent": [
+      4,
+      0,
+      4
+    ],
+    "countsForce": [
+      2,
+      0,
+      2
+    ],
+    "fieldConstant": 21,
+    "exactGroundReturn": true,
+    "observed3DTeacherOwnership": true,
+    "offlinedownloadBytes": 2171210,
+    "offlineStepCurrentA": 0.02966501707530565
+  },
+  "G": {
+    "kernelChanged": false,
+    "windowing": "Model-local display predicates only; scoped 3D policy fits two stock classroom presets without overriding authored, returning or teacher-orbited poses; old active fit invalidated on trusted manual start.",
+    "limitations": "No real GPU/iPad/projector/physical print/BYOK. Full V4 L3 pending. Unequal stock recorded separately; not promoted by this item."
+  }
+}
