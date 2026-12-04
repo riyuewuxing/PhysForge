@@ -87,7 +87,12 @@ try{
   for(const id of presets){
     await selectPreset(page,id,true);await settle(page);
     const canvas=page.getByTestId('simulation-canvas'),initial=await read(page);
-    const formula=page.getByTestId('formula-card'),formulaBefore=await formula.innerText();
+    const formula=page.getByTestId('formula-card');
+    const valueToggle=page.getByTestId('btn-toggle-formula-values');
+    if(await valueToggle.getAttribute('aria-pressed')!=='true')await valueToggle.click();
+    await settle(page);
+    assert.equal(await valueToggle.getAttribute('aria-pressed'),'true');
+    const formulaBefore=await formula.innerText();
     const input=page.getByTestId('param-slider-sweepAngleDeg');
     const min=Number(await input.getAttribute('min')),max=Number(await input.getAttribute('max')),current=Number(await input.inputValue());
     const target=current+2<=max?current+2:current-2;
