@@ -2798,7 +2798,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       ctx.save();
       ctx.fillStyle = atwoodHud && currentTheme === 'projector' ? '#92400e' : 'rgba(251, 191, 36, 0.92)';
       ctx.font = 'bold 14px system-ui, sans-serif';
-      ctx.fillText(p.meta.id==='modern-rutherford-bohr'||p.meta.id==='astro-orbital-mechanics'?`演示回放 ${frame.t.toFixed(3)} s`:p.meta.id==='thermo-cycles-kinetic-md'?`时间轴回放 t* = ${frame.t.toFixed(3)}（约化）`:`时间轴回放 t = ${frame.t.toFixed(3)} s`, atwoodHud?.replay.x ?? vp.width - 210, atwoodHud?.replay.y ?? 28);
+      const replayText=p.meta.id==='modern-rutherford-bohr'||p.meta.id==='astro-orbital-mechanics'?`演示回放 ${frame.t.toFixed(3)} s`:p.meta.id==='thermo-cycles-kinetic-md'?`时间轴回放 t* = ${frame.t.toFixed(3)}（约化）`:`时间轴回放 t = ${frame.t.toFixed(3)} s`;
+      let replayX=atwoodHud?.replay.x ?? vp.width-210;
+      if(p.meta.id==='mech-dynamic-equilibrium'&&pm.mode==='active-pulley-knot'&&!latestRef.current.presentationMode&&latestRef.current.rightSidebarOpen){
+        const panel=canvas.closest('[data-testid="app-shell"]')?.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const box=canvas.getBoundingClientRect();
+        if(panel?.width&&box.width&&panel.left<box.right&&panel.bottom>box.top){
+          const ink=ctx.measureText(replayText);
+          const right=(panel.left-box.left)*vp.width/box.width;
+          replayX=Math.max(12,Math.min(replayX,right-ink.width-14));
+        }
+      }
+      ctx.fillText(replayText,replayX,atwoodHud?.replay.y ?? 28);
       ctx.restore();
     }
 

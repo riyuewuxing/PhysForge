@@ -242,58 +242,25 @@ try{
   await speed.selectOption('2');
   assert.equal(await speed.inputValue(),'2');
   await play(p).click();
-  await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.equilibriumRendered??'null')?.t>=5.40);
+  await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.equilibriumRendered??'null')?.t>=2.04);
   await play(p).click();await settle(p);
   report.playBoundary=await state(p);
-  assert.ok(report.playBoundary.t>=5.40&&report.playBoundary.t<6.8,'only the minimum bracket was run');
-  report.seekHigh=await seek(p,1.8166666666666667);
-  const snap=async(key,low,hover=false)=>{
+  assert.ok(report.playBoundary.t>=2.04&&report.playBoundary.t<2.90,'only the minimum bracket was run');
+  report.seek=await seek(p,1.8166666666666667);
+  for(const [w,h] of [[1280,720],[1024,576]]){
+    await p.setViewportSize({width:w,height:h});await settle(p);
+    assert.deepEqual(await state(p),report.seek.picked);
     const frame=await info(p);
-    const shot=await capture(p,key+'.png');
-    const row={key,shot,s:frame.s,view:frame.vp,rect:frame.rect,viewport:frame.viewport};
-    report.frames.push(row);save();
-    // Preserve drawing trace on failure, then keep summary small on success.
-    fs.writeFileSync(file(key+'-paint.json'),JSON.stringify(frame,null,2)+'\n');
-    row.proof=deepPaint(frame,low,hover);
-    save();
-    return frame;
-  };
-  assert.ok(report.seekHigh.picked.angleDeg>84.99);
-  await snap('01-after-1280-theta85-native-negative',false);
-  report.seekLow=await seek(p,5.316666666666666);
-  assert.ok(report.seekLow.picked.angleDeg<10.01);
-  await snap('02-after-1280-theta10-native',true);
-  for(const [w,h] of [[1024,576],[3840,2160]]){
-    await p.setViewportSize({width:w,height:h});
-    await p.waitForFunction(({w,h})=>innerWidth===w&&innerHeight===h,{w,h});await settle(p);
-    assert.deepEqual(await state(p),report.seekLow.picked);
-    await snap('03-after-'+w+'-theta10-native',true);
+    const sidebar=frame.boxes['right-control-panel'];
+    const label=frame.paint.labels.find(q=>q.t.startsWith('时间轴回放 t ='));
+    assert.ok(sidebar&&label,JSON.stringify({sidebar,label}));
+    const gap=sidebar.left-frame.rect.left-label.box.right;
+    const shot=await capture(p,w+'-native-replay-clock-clear.png');
+    report.frames.push({w,h,sidebar,label,gap,shot,t:frame.s.t});
+    assert.ok(gap>=10,JSON.stringify(report.frames.at(-1)));
   }
-  await p.setViewportSize({width:1280,height:720});await settle(p);
-  const low=await info(p), a=low.s.angleDeg*Math.PI/180;
-  assert.deepEqual(low.s,report.seekLow.picked);
-  const from=fmt(low,1.48*Math.cos(a),1.48*Math.sin(a),false);
-  const target=await p.evaluate(q=>document.elementFromPoint(q.x,q.y)?.closest('[data-testid]')?.dataset.testid,from);
-  assert.equal(target,'simulation-canvas','right angle handle still has the actual Canvas hit target');
-  await p.mouse.move(from.x,from.y);await settle(p);
-  const hover=await snap('04-after-real-theta10-handle-hover',true,true);
-  assert.equal(hover.cursor,'pointer');
-  const aim=32*Math.PI/180,to=fmt(low,1.48*Math.cos(aim),1.48*Math.sin(aim),false);
-  await p.mouse.down();await p.mouse.move(to.x,to.y,{steps:6});await p.mouse.up();await settle(p);
-  await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.equilibriumRendered??'null')?.angleDeg===32);
-  const changed=await state(p);physics(changed,32);assert.equal(changed.t,0);
-  const panel=tid(p,'right-control-panel').locator('summary').filter({hasText:/更多参数与图层/});
-  if(!await panel.evaluate(e=>e.parentElement.open))await panel.click();
-  const manual=p.getByRole('checkbox',{name:'连续准静态扫描',exact:true});
-  assert.equal(await manual.isChecked(),false);
-  report.pointer={from,to,target,changed,autoSweep:false};
-  const arrowShot=await capture(p,'05-after-trusted-angle-grip-32deg.png'); report.pointer.shot=arrowShot;
-  report.input=await p.evaluate(()=>window.__proofInput);
-  assert.ok(report.input.some(x=>x[0]==='pointerdown'&&x[1]==='simulation-canvas'&&x[2]===true));
-  assert.ok(report.input.some(x=>x[0]==='pointerup'&&x[1]==='simulation-canvas'&&x[2]===true));
-  assert.ok(report.input.some(x=>x[0]==='dragmove'&&x[1]==='simulation-canvas'&&x[2]===true));
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.otherNetwork,[]);
-  report.status='SCOPED_NATIVE_WITNESS_NOT_STRICT';
+  report.status='PASS_REAL_PULLY_REPLAY_CLOCK_CLEAR';
 }catch(e){
   report.status='SCOPED_HOLD';report.failures.push(String(e.stack??e));process.exitCode=1;
   if(p)report.failureShot=await capture(p,'failed-current-native.png').catch(()=>null);

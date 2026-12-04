@@ -1,4 +1,4 @@
-name: V4 M02 integrated native low-angle clearance
+name: V4 M02 integrated real replay clock clearance
 on:
   push:
     branches: ['cloud/v4-dot-m02-active-pulley-integrated']
@@ -41,14 +41,14 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Read actual two extrema and true pointer at three browser viewport sizes
+      - name: Read actual replay clock clearance at two impacted sizes
         run: |
           node --check scripts/dot-m02-active-pulley-low-angle.mjs
           node scripts/dot-m02-active-pulley-low-angle.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-m02-active-pulley-low-angle-native
+          name: v4-m02-active-pulley-replay-clock-native
           path: artifacts/v4-m02-active-pulley-low-angle/
           if-no-files-found: warn
           retention-days: 30
