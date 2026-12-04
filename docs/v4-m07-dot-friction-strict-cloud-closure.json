@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-conical-turntable",
+  "preset": "turntable-friction-flip",
+  "before": 69,
+  "after": 70,
+  "eligible": 258,
+  "product": "54902e6c15bf87b347dcd4746564dae83b13d884",
+  "ownerReceipt": "simulations/mech-conical-turntable/V4_M07_FRICTION_LUNA_A_RECEIPT.md",
+  "A": [
+    47386076762,
+    47386679849,
+    15868676371,
+    "Named stock studio 1280, direct fullscreen, true authored Story1; full constant-omega cycle proved, no unsupported slip claim."
+  ],
+  "B": [
+    47365360322,
+    15855299767,
+    15861484334,
+    15868676371,
+    "33 real four-size dual-theme studio/fullscreen PNGs and actual dense drag plus scoped Story after dock. 4K apparatus/plot remains before formula; no hardware or blanket combination claim."
+  ],
+  "C": "At ω=1.7, rA=.6, rB=1.5, mA=1, mB=2 and μ=.3, independent T interval [2.790,4.674] N; chosen minimum T=2.790, fA=-1.056 N, fB=5.880 N. Exact actual standalone and measured scopes agree; only the modeled signs, threshold definitions and a constant-ω trajectory are asserted.",
+  "D": [
+    47393445488,
+    15872416219,
+    "Native 170 genuine VP9 frames and 228 true states to 3.8125s over a 3.695991s period; separately 80 actual UHD-viewport mode camera frames to 3.850 s. Video is 1280×720, not a claim of native encoded UHD."
+  ],
+  "E": [
+    47395886214,
+    15871873819,
+    47410110666,
+    15880937428,
+    "Actual stock print and observed 4K Story visual. New highest-risk optional T versus K split-unit overlap fixed and visually verified in both web/file, both mode themes and reversed channel order. The 70th row relies on this separate actual native evidence; no synthetic colors or physics."
+  ],
+  "F": [
+    47337797534,
+    15843235359,
+    47395381566,
+    15873990038,
+    47406060308,
+    15878838100,
+    47410110666,
+    15880937428,
+    "Trusted stock layers, handles, zoom/pan/restore, Story, follow and Ground return, two actual A/B selectors, literal standalone Step/Reset, both N and J axes. No 3D capability for this stock. File and browser T/K 4 samples to 0.05 s retain the same value, with 283/524 and 91/170 native color pixel counts."
+  ],
+  "G": "No disk dynamics, formula, signed vectors, controls or unrelated channel defaults changed. The visual repair applies only to selected T/K in disk mode and then preserves the actual measured plot data and dual axes. Breakout, others and real devices are independent.",
+  "notRun": [
+    "hardware",
+    "BYOK",
+    "L3",
+    "no-system-CJK full acceptance"
+  ]
+}
