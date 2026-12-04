@@ -20,6 +20,9 @@ export function usesClassroomGratingLabels(
   p: Pick<WaveOpticsParams, 'mode' | 'slitCountN' | 'slitWidthMicron' | 'gratingPitchMicron' | 'wavelengthNm'>,
 ): boolean {
   if (isMissingThirdTeachingGeometry(p)) return true;
+  // Keep the two exact factory diffraction variants legible in a short lecture canvas.
+  if(p.mode==='single-slit-grating'&&((p.slitCountN===6&&p.slitWidthMicron===2&&p.gratingPitchMicron===5&&p.wavelengthNm===500)||
+    (p.slitCountN===1&&p.slitWidthMicron===4&&p.wavelengthNm===589)))return true;
   return p.mode === 'single-slit-grating' && p.slitWidthMicron === 4 && p.wavelengthNm === 633 &&
     (p.slitCountN === 1 || (p.slitCountN === 6 && p.gratingPitchMicron === 10));
 }

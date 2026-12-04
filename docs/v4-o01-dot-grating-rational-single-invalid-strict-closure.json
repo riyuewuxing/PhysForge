@@ -1,0 +1,82 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "optics-wave-interference",
+  "presets": [
+    "grating-rational-missing",
+    "grating-single-slit",
+    "grating-overlap-invalid"
+  ],
+  "onlyThese": true,
+  "before": 104,
+  "after": 107,
+  "total": 258,
+  "exactOpticalWitnessSource": "c4d5885de4b45acfa0fbdb6a3228b78232e56e6e",
+  "exactOfflineWitnessSource": "e9f952870de0153c000ee55c93d45d3a97e451a1",
+  "A": {
+    "actualNativeWorkbenchAndCompact": [
+      47448963981,
+      15900692754
+    ],
+    "actualDisconnectAndReload": [
+      47449522026,
+      15902500250
+    ]
+  },
+  "B": {
+    "actualNative1280And1024": 15900692754,
+    "other": "O01 model-level 1920/2560/3840 originals for representative stock; not all higher-size combinations per variant.",
+    "oldNativeRedArtifact": 15901433469,
+    "actualFiveAlignedTicksInValidLayouts": true,
+    "invalidNoTickOrRaster": true
+  },
+  "C": {
+    "rational": {
+      "lambdaNm": 500,
+      "aUm": 2,
+      "dUm": 5,
+      "N": 6,
+      "maxPositiveK": 10,
+      "exactMissingOrders": [
+        5,
+        10
+      ],
+      "meaning": "Integer k is possible over physical angular hemisphere; displayed profile zoom is ±.55 in sinθ and need not include every predicted order."
+    },
+    "single": {
+      "aUm": 4,
+      "N": 1,
+      "gratingPitchAndMissingOrder": "NOT_APPLICABLE",
+      "pattern": "single-slit normalized far field"
+    },
+    "invalid": {
+      "aUm": 8,
+      "dUm": 4,
+      "N": 6,
+      "raster": 0,
+      "center": "undefined, not zero",
+      "actualUserWidthRepairRestoresValidAndReselectRestoresInvalid": true
+    }
+  },
+  "D": "Static physically; no periodic or time-based claim. Actual file Play and Step disabled with t=outerTime=0, authentic device-free parameter and preset writes.",
+  "E": {
+    "rootOpenedCurrentIdealCompactAndDisconnectedForAll": true,
+    "originals": [
+      15900692754,
+      15902500250
+    ],
+    "zipSha": [
+      "ec0524ddf8ab7a6f481083cec76bbd44cbc06edca54671ccbb65ead5b4d5ba0f",
+      "1404de2495cea3ddac5343ebba9494335a86a756f9d068f21ccd48e686428937"
+    ],
+    "actualCorrections": "Title clear of aperture text, far-field heading above patch, common true angular tick row and wavelength rail below, invalid state clearly says no intensity."
+  },
+  "F": {
+    "realPackageFileBytes": 2166959,
+    "realPackageSha": "198de145cd4424789afe071e5fa83b17ab51517056b97026d912ab310cb20f2d",
+    "outboundRequests": 0,
+    "realPresetTransitions": true,
+    "realValidityInput": true,
+    "layerOutputScope": "Existing O01 shared layer and export tests inherited. This update does not modify model physics, assets or SVG generation; it changes style selection on Canvas only."
+  },
+  "G": "Custom nearby variants, invalid 8µm/4µm and previously signed order-3 guard retained; exact immutable scope. No deployment, BYOK, hardware, or global L3 signoff."
+}

@@ -18,7 +18,7 @@ describe('one classroom grating layout', () => {
   });
   it('does not alter the exact Newton, flat-contact or other grating routes', () => {
     for (const id of ['newtons-rings-standard', 'newton-dense-outer-rings', 'wedge-zero-angle',
-      'grating-rational-missing', 'grating-single-slit', 'grating-overlap-invalid']) {
+      'grating-overlap-invalid']) {
       expect(isMissingThirdTeachingGeometry(p(id))).toBe(false);
       expect(usesClassroomGratingLabels(p(id))).toBe(false);
     }
@@ -38,8 +38,15 @@ describe('one classroom grating layout', () => {
       expect(usesClassroomGratingLabels({ ...single, gratingPitchMicron: d })).toBe(true);
     for (const mode of ['thin-film-wedge', 'newtons-rings'] as const)
       expect(usesClassroomGratingLabels({ ...single, mode })).toBe(false);
-    expect(usesClassroomGratingLabels({ ...single, wavelengthNm: 589 })).toBe(false);
+    expect(usesClassroomGratingLabels({ ...single, wavelengthNm: 589 })).toBe(true);
+    expect(usesClassroomGratingLabels({ ...single, wavelengthNm: 590 })).toBe(false);
     expect(usesClassroomGratingLabels({ ...single, slitCountN: 2 })).toBe(false);
+  });
+  it('accepts exact stock 2.5 ratio but not a nearby different geometry or wavelength',()=>{
+    const q=p('grating-rational-missing');
+    expect(usesClassroomGratingLabels(q)).toBe(true);
+    expect(usesClassroomGratingLabels({...q,wavelengthNm:505})).toBe(false);
+    expect(usesClassroomGratingLabels({...q,slitWidthMicron:2.1})).toBe(false);
   });
   it('keeps compact typography and scales the measured wide Canvas but not DPR', () => {
     expect(gratingTeachingLabelFont(690, 514)).toBe(12);
