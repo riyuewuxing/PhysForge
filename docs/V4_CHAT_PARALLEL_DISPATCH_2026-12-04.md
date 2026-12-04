@@ -53,3 +53,6 @@ Use existing model-specific contracts and actual evidence. One production build 
 - Sol M04四预设已在b1b1ef6e严格签收、M05四预设5b617d84严格签收、M06六预设本轮严格签收。Luna原任务分支283ccc2b已着手旧基线M04采证；不再扩大M04重复工作，不重复计入strict或将其阶段提交覆盖Sol产品。
 - Luna M08候选15629b0d，run47357439762 PASS，原交接的artifact15852603385下载失败已由Sol实际成功取回：ZIP SHA b956bb27d8a1c6635805875fe9176660c852ba26a073af83efb8b17c68562006、CRC/123PNG匹配，force on/off联系表初审。仍未独立观察到STOPPED（LUNA_RUN_STATE.json 404）；保留分支，不派下一任务，不擅自结束进程。正式交付后需针对当前Sol候选审查共享sim-sdk与AutoFbd、M08图示差异，增量适配与真实回归，不覆盖Sol已经完成的M08接触/身份/取景修复。
 - Hydrogen M10 strict仍待新分支和状态回执；用户确认已启动，不误判空闲。Dot冻结。
+
+## 簇004 Turn1 收尾观察
+- Sol M07六预设新增同源全周期及紧凑交互证据（run47365360322 7/7、18/18），4K阅读性仍OPEN；不签strict，下一Turn继续独占M07。Hydrogen M10 strict新分支HEAD5e3e3651，最后自报RUNNING，未确认STOPPED；Luna HEAD32574d82，状态404/UNKNOWN，无新分派，M04旧基线重复工作不覆盖Sol已签收成果。Dot冻结。
