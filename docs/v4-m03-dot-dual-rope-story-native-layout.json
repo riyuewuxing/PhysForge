@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "status": "M03_DUAL_STOCK_STORY4_NATIVE_VISUAL_LAYOUT_COMPLETE_NOT_STRICT",
+  "stock": {
+    "angle": 45,
+    "ropeLengths": [
+      2.1213203435596424,
+      2.1213203435596424
+    ],
+    "speedProjection": [
+      1.5,
+      0.9
+    ]
+  },
+  "before": {
+    "run": 47398522953,
+    "artifact": 15876757369,
+    "sha256": "8caef2f9289d2a668dcd9edce1fa3cf0f5c87662ecc2dfb12f23977d3e929c01",
+    "panelBottomAt1280": 713.7371246755946,
+    "stageBottomAt1280": 569,
+    "panelBottomAt4k": 2484.359807243228,
+    "stageBottomAt4k": 1969,
+    "bodyClip": "actual pulley-rope junction below stage both modes"
+  },
+  "after": {
+    "source": "83efd3bd45fcd3fea9f79634a7b86bac417de1a3",
+    "stageBlob": "5c9a14bc0055a5c353afc19150d561fc71b65791",
+    "run": 47399402498,
+    "artifact": 15874048540,
+    "archiveSHA256": "5a0521216be00acbc9e7bb51c3e2b128402df1509994616aaf00cbb96457d0ae",
+    "distArtifact": 15874103428,
+    "dist": "6e7970b47927488953f68969f102061e954e2098a400d064a418c42b9a3a0c00",
+    "actualCaseData": [
+      {
+        "width": 1280,
+        "height": 720,
+        "filename": "1280-story-dual-rope.png",
+        "sha256": "1d94b905aa07afab4e88c6c4f0076875464413e9b8bedb8623b3792677e68716",
+        "actualPayloadCircle": {
+          "ink": "#67e8f9",
+          "l": 367.6602424242423,
+          "r": 383.63268686868673,
+          "t": 422.9420606060606,
+          "b": 438.914505050505
+        },
+        "simpleReturn": {
+          "progress": "3/4",
+          "mode": "wedge-rod",
+          "time": 0
+        },
+        "stage": {
+          "l": 1,
+          "r": 1281,
+          "t": 1,
+          "b": 569
+        },
+        "panel": {
+          "l": 645.9974747474748,
+          "r": 847.3308080808081,
+          "t": 95.67777777777778,
+          "b": 543.6444444444444
+        }
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "filename": "1920-story-dual-rope.png",
+        "sha256": "00cdc4266a98c0573bb5d8f6205506a9d48e20e720192e2d5a5417a95f4870db",
+        "actualPayloadCircle": {
+          "ink": "#0369a1",
+          "l": 550.4394078282827,
+          "r": 578.0551207912457,
+          "t": 679.5088207070706,
+          "b": 707.1245336700337
+        },
+        "simpleReturn": {
+          "progress": "3/4",
+          "mode": "wedge-rod",
+          "time": 0
+        },
+        "stage": {
+          "l": 1,
+          "r": 1921,
+          "t": 1,
+          "b": 916
+        },
+        "panel": {
+          "l": 1031.6732691498319,
+          "r": 1379.770491372054,
+          "t": 113.68206018518518,
+          "b": 888.1983796296297
+        }
+      },
+      {
+        "width": 3840,
+        "height": 2160,
+        "filename": "3840-story-dual-rope.png",
+        "sha256": "27b446d97487ce296638f012bcfaf8ccf59df29fbfdbd37fb0d19c43ef855913",
+        "actualPayloadCircle": {
+          "ink": "#0369a1",
+          "l": 1085.9555785965792,
+          "r": 1147.527633174044,
+          "t": 1438.2312450955733,
+          "b": 1499.803299673038
+        },
+        "simpleReturn": {
+          "progress": "3/4",
+          "mode": "wedge-rod",
+          "time": 0
+        },
+        "stage": {
+          "l": 1,
+          "r": 3841,
+          "t": 1,
+          "b": 1969
+        },
+        "panel": {
+          "l": 2158.915658010563,
+          "r": 2935.0339930206233,
+          "t": 176.66265090543277,
+          "b": 1903.5259463028165
+        }
+      }
+    ],
+    "originalsViewed": true,
+    "previousWedgeStateAndCameraRestored": true,
+    "manualWheelIn1280Held": true
+  },
+  "scope": "Only generated camera-free stock Ground dual-rope beat; no ordinary workbench, teacher zoom, edited camera, or model math changes.",
+  "remaining": "Real ruler recovery and separate lower print caption already exposed in normal workbench evidence, in their own candidates; no strict added."
+}

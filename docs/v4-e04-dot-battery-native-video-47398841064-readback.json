@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "E04_BATTERY_CONTINUOUS_NATIVE_WITNESS_NOT_STRICT",
+  "run": 47398841064,
+  "artifact": 15875917271,
+  "isolatedReceiptHead": "2abb806778a01ab672e2d4f8bee86d97a39e1f93",
+  "activation": "d2f6dc54b7923d55ed9950fa8f2674dee3dd4ecb",
+  "product": "2e12d32c43afb3966e96e6c4307c3b8a67ad0c40",
+  "dist": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+  "zipSha256": "d7b480be5d16ceaa3ebad0f1e185133fc7ee1715c4554184429668ea900a22f9",
+  "crc": "5/5",
+  "decodedFrames": 493,
+  "resolution": [
+    1280,
+    720
+  ],
+  "nativeVideoSeconds": 19.72,
+  "maxPtsGap": 0.04,
+  "physicalPlaybackS": 16.0958333333,
+  "wallPlaybackS": 16.1268,
+  "actualRafAndRenderSamples": 966,
+  "railContactAllDecodedFramesInVisibleWindow": 442,
+  "rootViewedSampleWallSeconds": [
+    2.2,
+    6,
+    10,
+    17.8
+  ],
+  "interpretation": "Starts with honest setup/default preset prelude. Acceleration/current and chart readout evolve; late bounded screen-window overlay does not mean physical displacement froze. Preserved prior 962 analytic states and 20 visual captures without repetition.",
+  "remaining": "Battery-specific F applicable controls, three dimensional path and wider scoped final visual; no promotion."
+}
