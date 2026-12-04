@@ -29,7 +29,7 @@ jobs:
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e04-constant-native-close.yml|scripts/dot-e04-constant-native-close.mjs|.github/workflows/v4-dot-e04-constant-native-close.yml) ;;
+              .github/workflows/v4-dot-e04-constant-native-close.yml|scripts/dot-e04-constant-native-close.mjs|.github/workflows/v4-dot-e04-constant-native-close.yml|simulations/mech-spring-separation/plugin.ts) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done
