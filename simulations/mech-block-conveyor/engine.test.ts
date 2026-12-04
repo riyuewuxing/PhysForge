@@ -334,3 +334,17 @@ it('pans only the necessary distance over continuous contact motion',()=>{
   }
   expect(state.t).toBeCloseTo(3,9);
 });
+
+// Preserve actual dimensions and clear the unused normal-direction margins at the ends of a sloped support.
+it('keeps an inclined point-mass block legible at compact classroom size',()=>{
+  const p={...baseParams,systemMode:'conveyor' as const,inclineDeg:37,beltVelocity:-4,blockInitialV:0,carrierLengthM:0};
+  const s=stepBlockConveyor(createInitialState(p),p,1.15).nextState;
+  const safe={left:30,right:960,top:90,bottom:610};
+  const fit=fitContactViewport(s,p,{width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0},safe)!;
+  const ppm=.24*Math.min(fit.width,fit.height)*fit.scale;
+  expect(.55*ppm).toBeGreaterThan(40);
+  expect(contactBoundsFit(s,p,fit,safe)).toBe(true);
+  const block=contactDiagram(s,p).items.find(i=>i.primitive.kind==='block')?.primitive;
+  expect(block?.kind).toBe('block');if(block?.kind!=='block')throw Error('missing block');
+  expect(block.width).toBe(.55);expect(block.height).toBe(.42);
+});

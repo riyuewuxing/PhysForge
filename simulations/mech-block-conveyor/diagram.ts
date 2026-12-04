@@ -45,7 +45,12 @@ export function contactDiagram(s:BlockConveyorState,p:BlockConveyorParams,hideBl
   if(s.terminal)label(world(p,s.xBlock,1.0),'边界 · 接触段结束','event','eventPins');
   const phase=s.coMovingLocked?'共速锁定':'相对滑动';
   label(world(p,s.xBlock,.99+(s.terminal?.4:0)),phase+(s.plankStopped?' · 木板静止':''),'ink','forceAndVelocity');
-  const points:Point[]=[world(p,sup.left,-depth-1),world(p,sup.right,1.5),world(p,sup.left,1.5),world(p,sup.right,-depth-1),B];
+  // On an incline, broad empty normal-direction margins at *both* ends
+  // needlessly shrink the actual apparatus. Reserve the real support corners
+  // and the local FBD/velocity clearance only around the moving block.
+  const points:Point[]=Math.abs(a)>1e-10
+    ?[world(p,sup.left),world(p,sup.right),world(p,sup.left,-depth),world(p,sup.right,-depth),B,world(p,s.xBlock,1.5),world(p,s.xBlock,-1.4)]
+    :[world(p,sup.left,-depth-1),world(p,sup.right,1.5),world(p,sup.left,1.5),world(p,sup.right,-depth-1),B];
   for(const {primitive:q} of items){
     if(q.kind==='line'||q.kind==='arrow')points.push({x:q.x1,y:q.y1},{x:q.x2,y:q.y2});
     if(q.kind==='text')points.push({x:q.x,y:q.y});

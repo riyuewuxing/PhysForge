@@ -234,6 +234,55 @@ try{
  if(prev!=='true')await force.click();await settle();await exit();
  assert.deepEqual((await peek()).state,frozen);
  report.interaction={zoom:zoom.view,pan:pan.view,recovered:recovered.view,blockLayer:true,vectorLayer:true,forceOn,unchangedState:true};
+ if(id==='conveyor-horizontal-startup'){
+  // New residual coverage, not a repetition of the T1 transition oracle.
+  // The actual SVG ruler must follow the native Canvas camera through automatic pan.
+  await selectPreset(page,id,true);await page.waitForFunction(()=>window.pfM05Peek()?.state.t===0);
+  const ruler=page.getByTestId('btn-tool-ruler');await ruler.click();await settle();
+  const rulerCheck=async label=>{
+   const p=await peek(),v=p.view,ppm=.24*Math.min(v.width,v.height)*v.scale;
+   const handles=[];
+   for(const [i,worldX] of [[0,-1],[1,1]]){
+    const h=page.getByTestId('ruler-handle-'+i);
+    const cx=Number(await h.getAttribute('cx')),cy=Number(await h.getAttribute('cy'));
+    near(cx,.45*v.width+v.offsetX+worldX*ppm,.75,label+' ruler x');
+    near(cy,.5*v.height+v.offsetY-.4*ppm,.75,label+' ruler y');
+    handles.push({cx,cy});
+   }
+   const measurement=await page.getByTestId('ruler-measurement').innerText();
+   assert.match(measurement,/L=2\.000 m/);
+   return {view:v,handles,measurement,state:p.state};
+  };
+  report.residual={rulerInitial:await rulerCheck('initial')};
+  await visible('btn-play-pause').click();
+  await page.waitForFunction(()=>window.pfM05Peek()?.state.t>=.6);
+  await visible('btn-play-pause').click();await settle();
+  report.residual.rulerEarly=await rulerCheck('early');
+  report.residual.rulerPhoto=await snap('ruler-early-workbench');
+  await visible('btn-play-pause').click();
+  await page.waitForFunction(()=>window.pfM05Peek()?.state.t>=5,{timeout:20000});
+  await visible('btn-play-pause').click();await settle();
+  report.residual.rulerLate=await rulerCheck('late automatic pan');
+  assert.ok(Math.hypot(report.residual.rulerLate.view.offsetX-report.residual.rulerInitial.view.offsetX,report.residual.rulerLate.view.offsetY-report.residual.rulerInitial.view.offsetY)>100,'automatic pan not exercised');
+  await ruler.click();await settle();
+  report.residual.longRun=await snap('long-run-workbench');
+  near(report.residual.longRun.state.xBlock,4*report.residual.longRun.state.t-8/2.45,1e-6,'late x');
+  await enter();report.residual.longRunFull=await snap('long-run-fullscreen');await exit();
+  await selectPreset(page,id,true);await settle();
+  const length=page.getByTestId('param-slider-carrierLengthM');
+  if(!await length.isVisible())await page.locator('details').filter({has:length}).locator('summary').click();
+  await length.fill('2');await page.waitForFunction(()=>window.pfM05Peek()?.state.t===0);
+  await visible('btn-play-pause').click();
+  await page.waitForFunction(()=>window.pfM05Peek()?.state.terminal===1,null,{timeout:10000});
+  await page.waitForFunction(()=>document.querySelector('[data-testid="topbar"] [data-testid="btn-play-pause"]')?.getAttribute('aria-label')==='运行');
+  await settle();
+  const terminal=await snap('finite-edge-workbench');near(terminal.state.t,Math.sqrt(2/2.45),1e-7,'edge time');near(terminal.state.xBlock,1,1e-8,'edge position');
+  assert.ok(terminal.labels.some(q=>q.t.startsWith('边界')));
+  assert.ok(terminal.labels.some(q=>q.t.startsWith('有限传送带')));
+  await page.getByTestId('btn-step').click();await settle();assert.deepEqual((await peek()).state,terminal.state);
+  await enter();const terminalFull=await snap('finite-edge-fullscreen');assert.deepEqual(terminalFull.state,terminal.state);await exit();
+  report.residual.terminal=terminal;report.residual.terminalFull=terminalFull;
+ }
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.outside,[]);
  report.status='CAPTURED_PHYSICS_TRANSITION_MATRIX_NOT_VISUALLY_SIGNED';
 }finally{
