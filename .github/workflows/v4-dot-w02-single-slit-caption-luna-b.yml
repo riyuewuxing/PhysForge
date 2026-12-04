@@ -1,0 +1,80 @@
+name: V4 Dot Luna-B W02 paused single-slit caption
+on:
+  push:
+    branches: ['cloud/v4-dot-w02-single-slit-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-w02-single-slit-caption-luna-b.yml'
+      - 'scripts/requalification-w02-single-slit-caption.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  PHYSFORGE_W02_CAPTION_PRODUCT: 'b529e0133fc2f4aee92543278a603720034e1a81'
+jobs:
+  exact-file-no-playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restrict to exact paused-captions candidate
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_W02_CAPTION_PRODUCT" HEAD)" = "$PHYSFORGE_W02_CAPTION_PRODUCT"
+          git diff --name-only "$PHYSFORGE_W02_CAPTION_PRODUCT" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-w02-single-slit-caption-luna-b.yml|scripts/requalification-w02-single-slit-caption.mjs) ;;
+              *) echo "Unplanned production or proof delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Targeted caption slot tests and only one new exact file
+        run: |
+          mkdir -p artifacts/w02-single-slit-caption
+          pnpm exec vitest run simulations/wave-2d-ripple-fdtd/singleSlitGridCaption.test.ts --reporter=json --outputFile=artifacts/w02-single-slit-caption/caption-tests.json
+          node apps/singlefile-exporter/export.mjs --model wave-2d-ripple-fdtd --preset fdtd-single-slit-diffraction --out artifacts/w02-single-slit-caption/single-slit-new.html | tee artifacts/w02-single-slit-caption/export.log
+          test -s artifacts/w02-single-slit-caption/single-slit-new.html
+      - name: Download the unchanged original W02 file bytes
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-w02-stock-single-slit-file-native-52c24bc56e6972547c42c3d2834f46f3d438c321
+          repository: riyuewuxing/PhysForge
+          run-id: 47419837619
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/w02-original-file
+      - name: Use exact same runner CJK reference face
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install native Chromium without a second playback
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' > artifacts/w02-single-slit-caption/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Four actual offline held original scenes with strict local pixel comparison
+        run: |
+          PHYSFORGE_W02_ORIGINAL_FILE="$RUNNER_TEMP/w02-original-file/wave-2d-ripple-fdtd.html" node scripts/requalification-w02-single-slit-caption.mjs
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w02-single-slit-stock-caption-native-${{ github.sha }}
+          path: artifacts/w02-single-slit-caption/
+          if-no-files-found: error
+          retention-days: 14
