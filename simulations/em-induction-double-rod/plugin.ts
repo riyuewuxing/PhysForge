@@ -641,6 +641,13 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     // Ampère text over a cross. Leave roomy views and other circuits alone.
     const drivenIdealCap = isDrivenIdealSingleCapacitor(params);
     const compactIdealCapForceLabel = viewport.width<=1100 && viewport.height<=600 && drivenIdealCap;
+    // The authored isolated horizontal two-rod lesson has two numeric
+    // force labels on top of the fixed field diagram. Reserve the same
+    // painted cross boxes for these labels only, in studio and flat Story.
+    const stockDoubleAmpereLabels = params.rodMode==='double'&&params.circuitLoad==='resistor'&&
+      params.magneticB===1.5&&params.railWidth===1&&params.railWidth2===0&&params.inclineDeg===0&&
+      params.mass1===2&&params.mass2===1&&params.resistorR===1.5&&params.rodResistance1===.5&&
+      params.rodResistance2===.5&&params.externalForce===0&&params.frictionMu===0&&params.v1Initial===6&&params.v2Initial===0;
     const ampereFieldMarkObstacles: InductionSafeRect[] = [];
     const capacitorWindow=inductionCapacitorWindowLabels(state,params,viewport);
     const obstacles: InductionSafeRect[]=[];
@@ -660,7 +667,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           ctx.moveTo(q.x-4,q.y-4);ctx.lineTo(q.x+4,q.y+4);ctx.moveTo(q.x+4,q.y-4);ctx.lineTo(q.x-4,q.y+4);ctx.stroke();
           // Avoid projected crosses in the Ampère text only; do not move
           // the physical arrow or erase any field marks.
-          if(isSingleBattery||compactIdealCapForceLabel)
+          if(isSingleBattery||compactIdealCapForceLabel||stockDoubleAmpereLabels)
             ampereFieldMarkObstacles.push(inductionSegmentBox(q.x-4,q.y-4,q.x+4,q.y+4,2));
         }else{ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();}
       }
@@ -770,7 +777,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           const length = inductionArrowLength(force2,35,145,annotationWidth);
           const forceY = railMidY - 38;
           arrow(x2 - 6 * Math.sign(length), forceY, x2 + length, forceY, palette.rod2, 5, 17);
-          labels.push({ id: 'ampere-force-2', x: x2 + length * 0.5, y: forceY - 20, text: `F安₂ = ${Math.abs(force2).toFixed(2)} N`, color: palette.rod2Label, font: secondaryLabelFont });
+          labels.push({ id: 'ampere-force-2', x: x2 + length * 0.5, y: forceY - 20, text: `F安₂ = ${Math.abs(force2).toFixed(2)} N`, color: palette.rod2Label, font: secondaryLabelFont,
+            ...(stockDoubleAmpereLabels&&ampereFieldMarkObstacles.length?{localObstacles:ampereFieldMarkObstacles}:{}) });
         }
       }
       if (Math.abs(params.externalForce) > 0.05) {
