@@ -1636,7 +1636,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const safe=generatorSafeRef.current!.safe;
       // Ground and coil share one genuine base camera. Reserve both
       // effective coordinate ranges, rather than cancelling reference motion.
-      const origin=generatorCoilRoom?p.referenceFrames?.find(f=>f.id==='coil-frame')?.getOrigin(drawState,pm,readDisplayedLayers()):null;
+      const origin=generatorCoilRoom?(p as SimulationPluginV2<ParamRecord,unknown>).referenceFrames?.find(f=>f.id==='coil-frame')?.getOrigin(drawState,pm,readDisplayedLayers()):null;
       const shift=origin?.y===0&&Number.isFinite(origin.x)?-origin.x:0;
       const shifted=shift?{...v,offsetX:v.offsetX+shift*getPixelsPerMeter(v)}:v;
       if(fresh||!model.generatorBoundsFit(pp,v,safe)||!model.generatorBoundsFit(pp,shifted,safe)){
