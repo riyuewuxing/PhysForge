@@ -1,0 +1,181 @@
+name: V4 O01 exact compact zero-contact axis caption clearance
+on:
+  push:
+    branches: ['cloud/verify-dot-o01-zero-axis-r2']
+    paths:
+      - '.github/workflows/v4-o01-zero-contact-native-r2.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-build-and-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      O01_ZERO_PRODUCT: 266bca94784f6904b22d25d6c16ced85ab43e8dd
+      O01_ZERO_OUT: artifacts/requalification-o01-zero-contact-native-r2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Verify test-only diff, then checkout the exact cumulative product
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$O01_ZERO_PRODUCT" "$GITHUB_SHA")" = "$O01_ZERO_PRODUCT"
+          diff -u <(printf '%s\n' '.github/workflows/v4-o01-zero-contact-native-r2.yml' 'scripts/requalification-o01-zero-contact-native-r2.mjs') \
+            <(git diff --name-only "$O01_ZERO_PRODUCT" "$GITHUB_SHA" | LC_ALL=C sort)
+          mkdir -p "$O01_ZERO_OUT/build"
+          sha256sum .github/workflows/v4-o01-zero-contact-native-r2.yml scripts/requalification-o01-zero-contact-native-r2.mjs > "$O01_ZERO_OUT/proof-source-sha256.txt"
+          node --check scripts/requalification-o01-zero-contact-native-r2.mjs
+          node scripts/requalification-o01-zero-contact-native-r2.mjs --self-test | tee "$O01_ZERO_OUT/build/harness-static.txt"
+          git checkout --detach "$O01_ZERO_PRODUCT"
+          test "$(git rev-parse HEAD)" = "$O01_ZERO_PRODUCT"
+          test "$(git rev-parse HEAD^{tree})" = "527bf64e410124df2839269d1af0f2bc783843da"
+          git rev-parse HEAD | tee "$O01_ZERO_OUT/build/exact-product.txt"
+      - run: pnpm install --frozen-lockfile
+      - name: New compact title and original untouched O01 contract tests, plus exact web typecheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm exec vitest run \
+            simulations/optics-wave-interference/flatContactCaptions.test.ts \
+            simulations/optics-wave-interference/sceneGeometry.zeroContact.test.ts \
+            simulations/optics-wave-interference/newtonPresentationLabels.test.ts \
+            | tee "$O01_ZERO_OUT/build/optics-fixtures.txt"
+          pnpm --filter @physforge/web typecheck | tee "$O01_ZERO_OUT/build/web-typecheck.txt"
+      - name: Build exact untouched source under the Pages prefix without deployment
+        shell: bash
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$O01_ZERO_PRODUCT"
+          pnpm --filter @physforge/web build | tee "$O01_ZERO_OUT/build/web-build.txt"
+      - name: Bind provenance to exact product, run, index and complete dist
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {gzipSync} from 'node:zlib';
+          const root='apps/web/dist',stamp='t02-build-provenance.json',built=process.env.O01_ZERO_OUT+'/build';
+          const hash=raw=>createHash('sha256').update(raw).digest('hex');
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          if(source!==process.env.O01_ZERO_PRODUCT)throw Error('Wrong exact zero-contact source');
+          const entries=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+            .flatMap(e=>{const f=path.join(d,e.name);
+              if(e.isDirectory())return entries(f);
+              if(!e.isFile()||e.name===stamp)throw Error('Unexpected dist file '+f);
+              return [[path.relative(root,f),hash(fs.readFileSync(f))]];
+            });
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const asset=html.toString().match(/src="\/PhysForge\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!asset)throw Error('Expected actual Pages JS asset missing');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',asset))).length;
+          if(entryGzipBytes>=350*1024)throw Error('First-screen budget violated: '+entryGzipBytes);
+          const tree=entries(root);
+          const provenance=JSON.stringify({source,run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),
+            distSha256:hash(JSON.stringify(tree)),files:tree.length,entryGzipBytes},null,2);
+          fs.writeFileSync(path.join(root,stamp),provenance);
+          fs.writeFileSync(path.join(built,'provenance.json'),provenance);
+          console.log(provenance);
+          JS
+      - name: Seal one exact same-run dist archive
+        id: exact-dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: o01-zero-contact-header-exact-dist
+          path: apps/web/dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify and rehydrate exact same-run dist, approved fonts and pinned previous raw hold
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          O01_ZERO_DIST_ID: ${{ steps.exact-dist.outputs.artifact-id }}
+          O01_ZERO_DIST_DIGEST: ${{ steps.exact-dist.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$O01_ZERO_PRODUCT"
+          git checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          work="$(mktemp -d)"
+          export O01_ZERO_WORK="$work"
+          download() {
+            local id="$1" run="$2" name="$3" digest="$4" stem="$5"
+            [[ "$id" =~ ^[0-9]+$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$work/$stem.json"
+            jq --argjson id "$id" --argjson run "$run" --arg name "$name" --arg digest "sha256:$digest" \
+              -e '.id==$id and .workflow_run.id==$run and .name==$name and .digest==$digest and (.expired|not)' "$work/$stem.json" >/dev/null
+            gh api -X GET "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$work/$stem.zip"
+            printf '%s  %s\n' "$digest" "$work/$stem.zip" | sha256sum --check
+          }
+          download "$O01_ZERO_DIST_ID" "$GITHUB_RUN_ID" o01-zero-contact-header-exact-dist "$O01_ZERO_DIST_DIGEST" dist
+          download 15785562503 47230312704 requalification-runner-fonts 733c9bfd5a33f2de819501d80cfa597baf5ca3d2e46ec0a31cfb6bc34c245254 fonts
+          download 15817233267 47286456169 v4-O01-compact-zero-contact-42f252a7 399bd54c34223fe5cade137756c8ea5e6f52c9974465d6d211a63196c247c529 baseline
+          jq -e '.workflow_run.head_sha=="406c67ccd30266542d3ad9cfdf62a2748f6536d6"' "$work/baseline.json" >/dev/null
+          python - <<'PY'
+          import hashlib,json,os,pathlib,shutil,zipfile
+          w=pathlib.Path(os.environ['O01_ZERO_WORK']);out=pathlib.Path(os.environ['O01_ZERO_OUT'])
+          previous={
+            'report.json':'8c86551ca53dad54263eb4aeea071f3b1955260ddfc161dbd48e30c22aa24f1e',
+            'wedge-zero-angle--1024x576-dpr2.png':'c88cb7bae111d14cdc260b7706d5349989638a1e9d5214b90f98f57d645b3c22',
+          }
+          for stem in ('dist','fonts','baseline'):
+            with zipfile.ZipFile(w/(stem+'.zip')) as z:
+              assert z.testzip() is None
+              assert len(z.namelist())==len(set(z.namelist()))
+              assert all(not pathlib.PurePosixPath(f).is_absolute() and '..' not in pathlib.PurePosixPath(f).parts for f in z.namelist())
+              if stem=='baseline':
+                assert len(z.infolist())==12
+                for n,digest in previous.items():
+                  raw=z.read(n)
+                  assert hashlib.sha256(raw).hexdigest()==digest
+                  (w/stem).mkdir(exist_ok=True);(w/stem/n).write_bytes(raw)
+              else:
+                z.extractall(w/stem)
+          s='t02-build-provenance.json';d=pathlib.Path('apps/web/dist')
+          assert (d/s).read_bytes()==(w/'dist'/s).read_bytes()==(out/'build'/'provenance.json').read_bytes()
+          shutil.rmtree(d);shutil.move(w/'dist',d)
+          files={k:json.loads((w/(k+'.json')).read_text()) for k in ('dist','fonts','baseline')}
+          (out/'rehydrated-inputs.json').write_text(json.dumps(files,indent=2)+'\n')
+          PY
+          (cd "$work/fonts"; sha256sum -c SHA256SUMS)
+          test -s "$work/fonts/LICENSE.txt"
+          font="$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          printf '%s  %s\n' b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a "$work/fonts/NotoSansCJK-Regular.ttc" | sha256sum --check
+          install -D -m 0644 "$work/fonts/NotoSansCJK-Regular.ttc" "$font"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee "$O01_ZERO_OUT/build/runner-font-match.txt"
+          {
+            printf 'O01_ZERO_DIST_ZIP=%s/dist.zip\nO01_ZERO_FONTS_ZIP=%s/fonts.zip\nO01_ZERO_FONT_TTC=%s\n' "$work" "$work" "$font"
+            printf 'O01_ZERO_DIST_ID=%s\nO01_ZERO_DIST_DIGEST=%s\n' "$O01_ZERO_DIST_ID" "$O01_ZERO_DIST_DIGEST"
+            printf 'O01_ZERO_PRIOR_ZIP=%s/baseline.zip\nO01_ZERO_PRIOR_ROOT=%s/baseline\n' "$work" "$work"
+          } >> "$GITHUB_ENV"
+      - name: Use available native Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: One same-viewport paused native witness for the changed header only
+        timeout-minutes: 5
+        run: node scripts/requalification-o01-zero-contact-native-r2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-O01-compact-zero-contact-header-r2-83b49429
+          path: artifacts/requalification-o01-zero-contact-native-r2/
+          if-no-files-found: warn
+          retention-days: 14
