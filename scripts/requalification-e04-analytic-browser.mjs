@@ -22,15 +22,22 @@ assert.equal(build.source,process.env.PHYSFORGE_PRODUCT_SHA,'Product SHA must be
 
 const out='artifacts/requalification-e04-analytic/'+preset;
 fs.mkdirSync(out,{recursive:true});
-const report={source,build,browser:null,model,preset,scope:'exact-build browser dynamics against an independent RC induction solution; only single-rod-capacitor, not strict model sign-off',status:'NOT_RUN',samples:[],maxError:{v1:0,current:0},energyReadouts:null,parameterInteraction:null,errors:[],external:[]};
+const report={source,build,browser:null,model,preset,scope:'exact-build browser dynamics against an independent RC induction solution; only single-rod-capacitor, not strict model sign-off',status:'NOT_RUN',samples:[],maxError:{v1:0,current:0},continuity:null,energyReadouts:null,parameterInteraction:null,controlInteractions:[],errors:[],external:[]};
 let browser,server;
-const params={mass:1,capacitance:0.25,resistance:1,magneticB:2,railWidth:1,v0:4};
-const expected=(t,B=params.magneticB)=>{
-  const BL=B*params.railWidth;
-  const lambda=(BL*BL/params.mass+1/params.capacitance)/params.resistance;
-  const emf0=BL*params.v0;
-  const q=emf0/(params.resistance*lambda)*(1-Math.exp(-lambda*t));
-  return {v1:params.v0-BL*q/params.mass,current:emf0/params.resistance*Math.exp(-lambda*t),q,lambda};
+const params={mass:1,capacitance:0.25,resistance:1,rodResistance1:0,magneticB:2,railWidth:1,v0:4};
+const expected=(t,overrides={})=>{
+  const p={...params,...overrides};
+  const BL=p.magneticB*p.railWidth;
+  const resistance=p.resistance+p.rodResistance1;
+  const lambda=(BL*BL/p.mass+1/p.capacitance)/resistance;
+  const emf0=BL*p.v0;
+  const q=emf0/(resistance*lambda)*(1-Math.exp(-lambda*t));
+  return {v1:p.v0-BL*q/p.mass,current:emf0/resistance*Math.exp(-lambda*t),q,lambda};
+};
+const energyExpected=(state,p={...params})=>{
+  const kinetic=0.5*p.mass*state.v1*state.v1;
+  const capacitor=state.q*state.q/(2*p.capacitance);
+  return {kinetic,capacitor,joule:0.5*p.mass*p.v0*p.v0-kinetic-capacitor};
 };
 const assertClose=(actual,wanted,tolerance,label)=>{
   const error=Math.abs(actual-wanted);
@@ -72,7 +79,16 @@ try {
   const paused=await read();
   assert.ok(trace.length>=45,'Expected sustained browser samples over the 2 s run, got '+trace.length);
   assert.equal(trace[0].t,0);assert.ok(trace.at(-1).t>=2);
-  for(let i=1;i<trace.length;i++)assert.ok(trace[i].t>trace[i-1].t,'non-monotonic sample time at '+i);
+  const gaps=trace.slice(1).map((s,i)=>s.t-trace[i].t);
+  for(let i=1;i<trace.length;i++){
+    assert.ok(trace[i].t>trace[i-1].t,'non-monotonic sample time at '+i);
+    assert.ok(trace[i].x1>trace[i-1].x1,'capacitor preset rod must continue moving forward at '+i);
+    assert.ok(trace[i].v1<=trace[i-1].v1+1e-9,'capacitor preset speed must not jump upward at '+i);
+    assert.ok(trace[i].current<=trace[i-1].current+1e-9,'capacitor transient current must not jump upward at '+i);
+  }
+  const maxGapS=Math.max(...gaps);
+  assert.ok(maxGapS<=0.1,'rendered-state trace has an unexplained gap > 100 ms: '+maxGapS);
+  report.continuity={durationS:trace.at(-1).t-trace[0].t,renderedStateSamples:trace.length,maxInterrenderGapS:maxGapS,meanInterrenderGapS:gaps.reduce((a,b)=>a+b,0)/gaps.length,rodPositionMonotonic:true,speedNonincreasing:true,currentNonincreasing:true,wallClockVideo:'NOT_CAPTURED'};
   for(const s of trace){
     const oracle=expected(s.t);
     report.maxError.v1=Math.max(report.maxError.v1,assertClose(s.v1,oracle.v1,2e-4+Math.abs(oracle.v1)*5e-4,'v1 at t='+s.t));
@@ -97,21 +113,76 @@ try {
   assertClose(joule,energyExpected.joule,0.0011,'rendered Joule heat');
   report.energyReadouts={physicalTime:paused.t,measured:{kinetic,capacitor,joule},independentExpected:energyExpected};
 
-  const slider=page.getByTestId('param-slider-magneticB');
-  assert.equal(await slider.count(),1,'magneticB must be a real applicable control');
-  const setB=async value=>slider.evaluate((el,v)=>{
-    const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;
-    setter.call(el,String(v));el.dispatchEvent(new Event('input',{bubbles:true}));
-  },value);
-  await setB(2.2);
-  await page.waitForFunction(v=>Math.abs(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.magneticB-v)<1e-9,2.2,{timeout:8000});
-  const changed=await read();
-  assert.equal(changed.magneticB,2.2);
-  report.parameterInteraction={control:'param-slider-magneticB',before:2,after:changed.magneticB,renderedTimeAfterChange:changed.t,resetBehavior:'recorded, not assumed'};
-  await setB(2);
-  await page.waitForFunction(()=>Math.abs(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.magneticB-2)<1e-9,undefined,{timeout:8000});
-  const restored=await read();assert.equal(restored.magneticB,2);
-  await page.waitForTimeout(200);assert.deepEqual(await read(),restored,'stopped state advanced after parameter restore');
+  const parameterState={...params};
+  const setNumericParam=async(key,value)=>{
+    const input=page.getByTestId('param-slider-'+key);
+    assert.equal(await input.count(),1,key+' must be a real applicable control');
+    await input.evaluate((el,v)=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;setter.call(el,String(v));el.dispatchEvent(new Event('input',{bubbles:true}));},value);
+    await page.waitForFunction(({key,value})=>document.querySelector('[data-testid=param-slider-'+key+']')?.value===String(value),{key,value},{timeout:8000});
+    const shown=Number.parseFloat(await page.getByTestId('param-value-'+key).textContent()||'');
+    assertClose(shown,value,0.011,'displayed parameter '+key);
+    parameterState[key]=value;
+  };
+  const resetAndAwaitInitial=async()=>{
+    await page.getByTestId('btn-reset').click();
+    const initialState=expected(0,parameterState);
+    await page.waitForFunction(({current,v1})=>{const s=JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null');return s&&s.t===0&&Math.abs(s.current-current)<1e-6&&Math.abs(s.v1-v1)<1e-9;},{current:initialState.current,v1:parameterState.v0},{timeout:8000});
+    return read();
+  };
+  const runParameterizedProbe=async(key,value)=>{
+    await setNumericParam(key,value);
+    const cfg={...parameterState};
+    const start=await resetAndAwaitInitial();
+    assert.equal(start.magneticB,cfg.magneticB);assert.equal(start.railWidth,cfg.railWidth);
+    await play.click();
+    await page.waitForFunction(()=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>=0.5,undefined,{timeout:12000});
+    await play.click();
+    await page.waitForFunction(()=>document.querySelector('[data-testid=btn-play-pause]')?.getAttribute('aria-label')==='运行',undefined,{timeout:8000});
+    const state=await read(),oracle=expected(state.t,cfg);
+    assertClose(state.v1,oracle.v1,2e-4+Math.abs(oracle.v1)*5e-4,key+' v1 rendered response');
+    assertClose(state.current,oracle.current,3e-6+Math.abs(oracle.current)*5e-4,key+' current rendered response');
+    const energy=energyExpected(oracle,cfg);
+    const measured={kinetic:await readNumber('e04-energy-kineticEnergy'),capacitor:await readNumber('e04-energy-capacitorEnergy'),joule:await readNumber('e04-energy-jouleHeat')};
+    for(const name of ['kinetic','capacitor','joule'])assertClose(measured[name],energy[name],0.0011,key+' parameter-synced '+name+' energy');
+    report.controlInteractions.push({control:'param-slider-'+key,value,displayedValue:value,initialRendered:{t:start.t,v1:start.v1,current:start.current},sampledRendered:{t:state.t,v1:state.v1,current:state.current},independentExpected:{v1:oracle.v1,current:oracle.current},measuredEnergy:measured,independentEnergy:energy});
+    return state;
+  };
+  await runParameterizedProbe('magneticB',2.2);
+  await runParameterizedProbe('capacitance',0.3);
+  await runParameterizedProbe('resistorR',1.2);
+  await setNumericParam('resistorR',1);await setNumericParam('capacitance',0.25);await setNumericParam('magneticB',2);
+  const restored=await resetAndAwaitInitial();
+  assert.equal(restored.magneticB,2);assert.equal(restored.railWidth,1);
+  const stepButton=page.getByTestId('btn-step');
+  assert.equal(await stepButton.isEnabled(),true,'single-step must be available for this dynamic capacitor preset');
+  const stepStart=await read();await stepButton.click();
+  await page.waitForFunction(()=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>0,undefined,{timeout:8000});
+  const stepped=await read(),stepOracle=expected(stepped.t,parameterState);
+  assertClose(stepped.t-stepStart.t,1/60,1e-9,'single-step duration');
+  assertClose(stepped.v1,stepOracle.v1,2e-4,'single-step v1');assertClose(stepped.current,stepOracle.current,3e-6,'single-step current');
+  assert.equal(await play.getAttribute('aria-label'),'运行','single-step must leave simulation paused');
+  await page.waitForTimeout(180);assert.deepEqual(await read(),stepped,'paused single-step state advanced');
+  const afterStepReset=await resetAndAwaitInitial();
+  assert.deepEqual(afterStepReset,stepStart,'reset must restore the exact configured initial capacitor state');
+  report.controlInteractions.push({control:'btn-step',durationS:stepped.t-stepStart.t,state:stepped,expected:{v1:stepOracle.v1,current:stepOracle.current},pausedAfterStep:true,resetRestoredInitial:true});
+  const speed=page.getByLabel('播放倍速');
+  const timedSpeedRun=async(value)=>{
+    await speed.selectOption(String(value));assert.equal(await speed.inputValue(),String(value));
+    await resetAndAwaitInitial();
+    await page.evaluate(()=>{window.__pfE04SpeedStart=performance.now();});
+    await play.click();await page.waitForTimeout(700);await play.click();
+    await page.waitForFunction(()=>document.querySelector('[data-testid=btn-play-pause]')?.getAttribute('aria-label')==='运行',undefined,{timeout:8000});
+    const state=await read(),wallMs=await page.evaluate(()=>performance.now()-window.__pfE04SpeedStart);
+    assert.ok(state.t>0.2,'speed '+value+' did not advance the real rendered state');
+    return {speed:value,simulationSeconds:state.t,wallMilliseconds:wallMs};
+  };
+  const speed1=await timedSpeedRun(1),speed2=await timedSpeedRun(2);
+  const speedRatio=speed2.simulationSeconds/speed1.simulationSeconds;
+  assert.ok(speedRatio>1.35,'2x playback should advance substantially faster than 1x: '+speedRatio);
+  await speed.selectOption('1');assert.equal(await speed.inputValue(),'1');
+  const afterSpeedReset=await resetAndAwaitInitial();
+  report.controlInteractions.push({control:'playback-speed',runs:[speed1,speed2],measuredAdvanceRatio:speedRatio,returnedTo1x:true,resetRestoredInitial:afterSpeedReset.t===0});
+  await page.waitForTimeout(200);assert.deepEqual(await read(),afterSpeedReset,'stopped speed-control state advanced');
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
   report.samples=trace;
   report.sampleCount=trace.length;
@@ -125,3 +196,4 @@ try {
   fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
   try { await browser?.close(); } finally { if(server) await new Promise(resolve=>server.close(resolve)); }
 }
+
