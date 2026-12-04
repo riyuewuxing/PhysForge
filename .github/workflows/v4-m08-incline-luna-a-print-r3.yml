@@ -1,0 +1,66 @@
+name: V4 M08 exact inclined classroom worksheet caption clearance
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m08-incline-sep']
+    paths: ['.github/workflows/v4-m08-incline-luna-a-print-r3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m08-native-print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m08-active-incline-native-r2
+          path: prior-incline
+          run-id: '47440157776'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m08-luna-a-stock-horizontal-formula-print-r3
+          path: prior-horizontal
+          run-id: '47428537861'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Model tests, including untouched signed horizontal test
+        run: pnpm exec vitest run simulations/mech-spring-separation
+      - name: Build candidate Pages dist once, no deployment
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: True worksheet original changes and signed horizontal byte negative
+        run: |
+          node --check scripts/dot-m08-incline-print-r3.mjs
+          node scripts/dot-m08-incline-print-r3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-incline-print-r3-native
+          path: artifacts/v4-m08-incline-print-r3/
+          if-no-files-found: warn
+          retention-days: 30
