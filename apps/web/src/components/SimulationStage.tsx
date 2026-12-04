@@ -15,6 +15,7 @@ type OrbitStagePlugin=typeof import('../../../../simulations/astro-orbital-mecha
 import type { SandboxState } from '../../../../simulations/mech-free-sandbox/engine.js';
 import { B4_ATWOOD_MASS_PAPER_INK, b4AtwoodTypography } from '../../../../simulations/mech-free-sandbox/classroomView.js';
 import { b4AtwoodStudioHudLanes, isB4AtwoodNarrowStudio } from '../stage/b4AtwoodStudioHud.js';
+import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL, onB4ClassroomHanReady } from '../stage/b4ClassroomHan.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
 import { b4CollisionMassesFit,fitB4CollisionCompactCamera } from '../stage/b4CollisionCamera.js';
 import { b4CollisionInboardLane,b4PaintedBlockBox,layoutB4CollisionMassCaption } from '../../../../simulations/mech-free-sandbox/cradleLabelLayout.js';
@@ -465,6 +466,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     offsetY: 0
   });
   const cameraRef = useRef<CameraTransform>(DEFAULT_CAMERA_TRANSFORM);
+  const b4StatusRepaintRef = useRef<(() => void) | null>(null);
   const baseScaleRef = useRef<number>(1);
   const userTransformedViewRef = useRef<boolean>(false);
   const b1FitKeyRef=useRef('');
@@ -1689,7 +1691,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // friction vector is already owned by the generic FBD overlay.
         (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels);
       } else {
-        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea, ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...(p.meta.id==='mech-dynamic-equilibrium'?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
+        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea,
+          ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...(p.meta.id==='mech-dynamic-equilibrium'?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
       // An acknowledgement is produced only after the real selector drawing call.
@@ -2551,6 +2554,23 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       b1BackgroundOcclusionsRef.current = [];
     };
   }, [plugin.meta.id, showThree, presentationMode, rightSidebarOpen, oscilloscopeCollapsed]);
+
+  // A paused Canvas is not repainted by browser text layout. Redraw the
+  // current committed view once the actual B4 web face has finished loading.
+  useLayoutEffect(() => {
+    b4StatusRepaintRef.current = plugin.meta.id === B4_CLASSROOM_HAN_MODEL ? renderFrameToCanvas : null;
+  });
+  useEffect(() => {
+    if (plugin.meta.id !== B4_CLASSROOM_HAN_MODEL || typeof document === 'undefined') return;
+    return onB4ClassroomHanReady(document.fonts, () => {
+      const current = latestRef.current;
+      if (current.plugin.meta.id === B4_CLASSROOM_HAN_MODEL && !current.isPlaying &&
+          simStateModelIdRef.current === current.plugin.meta.id &&
+          simStateResetNonceRef.current === current.resetNonce) {
+        b4StatusRepaintRef.current?.();
+      }
+    });
+  }, [plugin.meta.id]);
 
   // 主 60fps requestAnimationFrame 固定物理步长循环
   useEffect(() => {
