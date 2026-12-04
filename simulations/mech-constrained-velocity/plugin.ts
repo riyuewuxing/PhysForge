@@ -198,16 +198,25 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
     const normal=s.mode==='wedge-rod'?s.constraints[0]?.unit:undefined;
     if(normal){
       const {cy,velR}=layout(p);
+      const lowerResult=primitives.find(primitive=>primitive.kind==='arrow'&&primitive.label==='v'&&primitive.y1<cy);
       primitives=source.flatMap(({primitive}):DiagramPrimitive[]=>{
-        if(primitive.kind!=='arrow'||primitive.label!=='vₜ'||primitive.y1<=cy)return [primitive];
-        // The upper resultant and tangent legitimately end at the same point.
-        // Move only this print caption off their common arrow tip; Canvas and
-        // the vector itself continue to consume the unchanged shared geometry.
+        if(primitive.kind!=='arrow'||(primitive.label!=='vₜ'&&primitive.label!=='vₙ'))return [primitive];
         const {label,...arrow}=primitive;
-        const clearance=.34*velR;
+        const upperTangent=label==='vₜ'&&primitive.y1>cy;
+        // At a shallow incline the lower v and vₙ tips are both within one
+        // print caption of one another. These normalized clearances amount to
+        // roughly 8×14 SVG units at the nominal print-panel radius.
+        const lowerNormal=label==='vₙ'&&primitive.y1<cy&&lowerResult?.kind==='arrow'&&
+          primitive.x1===lowerResult.x1&&primitive.y1===lowerResult.y1&&
+          Math.abs(primitive.x2-lowerResult.x2)<.085*velR&&Math.abs(primitive.y2-lowerResult.y2)<.155*velR;
+        if(!upperTangent&&!lowerNormal)return [primitive];
+        // Preserve the upper placement. Move only the crowded lower normal
+        // caption to the right of its own shaft, not either physical endpoint.
+        const dx=upperTangent ? .34*velR*normal.x:.25*velR*normal.y;
+        const dy=upperTangent ? .34*velR*normal.y:-.25*velR*normal.x;
         return [arrow,{kind:'mathLabel',text:label,align:'middle',fontSize:13,
-          x:(arrow.x1+arrow.x2)/2+clearance*normal.x,
-          y:(arrow.y1+arrow.y2)/2+clearance*normal.y}];
+          x:(arrow.x1+arrow.x2)/2+dx,
+          y:(arrow.y1+arrow.y2)/2+dy}];
       });
     }
     return {width:900,height:560,viewBox:g.bounds,title:'关联速度 · 真实几何与速度分解',primitives};
