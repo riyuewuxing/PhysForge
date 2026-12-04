@@ -1,0 +1,93 @@
+name: V4 M03 Luna-A ladder local closures
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a]
+    paths:
+      - 'scripts/v4-m03-luna-a-ladder-local-proof.mjs'
+      - 'simulations/mech-constrained-velocity/ladder-diagram-export.test.ts'
+      - '.github/workflows/v4-m03-luna-a-ladder-local-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ladder-local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Test actual M03 engine and DiagramIR cases
+        run: |
+          mkdir -p artifacts/v4-m03-luna-a-ladder-local
+          pnpm exec vitest run \
+            simulations/mech-constrained-velocity/engine.test.ts \
+            simulations/mech-constrained-velocity/diagram-export.test.ts \
+            simulations/mech-constrained-velocity/ladder-diagram-export.test.ts \
+            --reporter=verbose --reporter=json \
+            --outputFile=artifacts/v4-m03-luna-a-ladder-local/vitest.json
+          node --input-type=module -e '
+            import assert from "node:assert/strict";
+            import fs from "node:fs";
+            const v = JSON.parse(fs.readFileSync("artifacts/v4-m03-luna-a-ladder-local/vitest.json", "utf8"));
+            const wanted = { "engine.test.ts": 14, "diagram-export.test.ts": 1, "ladder-diagram-export.test.ts": 1 };
+            for (const [file, count] of Object.entries(wanted)) {
+              const item = v.testResults.find((s) => s.name.endsWith("/mech-constrained-velocity/" + file));
+              assert.equal(item?.assertionResults.length, count, file + " discovered count");
+              assert.equal(item.assertionResults.every((a) => a.status === "passed"), true, file + " pass");
+            }
+          '
+      - name: Typecheck online and offline entry points
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+      - name: Build once for the Pages subpath and export actual one-model HTML
+        run: |
+          set -o pipefail
+          pnpm --filter @physforge/web build
+          node apps/singlefile-exporter/export.mjs \
+            --model=mech-constrained-velocity \
+            --preset=ladder-sliding-wall \
+            --out="$PWD/artifacts/v4-m03-luna-a-ladder-local/mech-constrained-velocity-ladder-sliding-wall.html" \
+            2>&1 | tee artifacts/v4-m03-luna-a-ladder-local/singlefile-build.log
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m03-luna-a-ladder-local/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m03-luna-a-ladder-local/runner-cjk.txt
+      - name: Prepare cloud browser
+        timeout-minutes: 2
+        run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Exercise only previously unproven ladder-local paths
+        timeout-minutes: 6
+        run: |
+          node --check scripts/v4-m03-luna-a-ladder-local-proof.mjs
+          node scripts/v4-m03-luna-a-ladder-local-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m03-luna-a-ladder-local-proof
+          path: artifacts/v4-m03-luna-a-ladder-local/
+          if-no-files-found: warn
+          retention-days: 14
