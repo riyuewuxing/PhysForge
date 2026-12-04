@@ -45,6 +45,13 @@ jobs:
           run-id: 47230312704
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
+      - name: Install capture-only encoder if absent
+        timeout-minutes: 3
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
       - name: Verify runner font and browser encoder
         run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
