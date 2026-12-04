@@ -1,0 +1,138 @@
+{
+  "scope": "M11 mech-shm-resonance / large-angle-nonisochronous only: tall paused stock Story and first live Bob-follow downward crossing",
+  "product": "dd95a63645af2fd126f64b39b509a22f4555ae76",
+  "reuseVerification": {
+    "comparedCanonical": "687b0e9c8161e625744238c0a46898ce68ac390f",
+    "pathBlobs": [
+      {
+        "path": "apps/web/src/App.tsx",
+        "identicalBlob": "b6e6b1697c089f736acb61e7bab0be8247d024d9"
+      },
+      {
+        "path": "apps/web/src/index.css",
+        "identicalBlob": "0435efee7a02b3cb0250373756bb5d3f2ae5eb33"
+      },
+      {
+        "path": "apps/web/src/store/useClassroomStore.ts",
+        "identicalBlob": "72a6349586914cf226428c0c924a7f9d58a46959"
+      },
+      {
+        "path": "simulations/mech-shm-resonance/engine.ts",
+        "identicalBlob": "716bf8e8ee0c98ee42a2ca418c539185c7780699"
+      },
+      {
+        "path": "simulations/mech-shm-resonance/presets.ts",
+        "identicalBlob": "a8cd62d11ea7a31cc1c644fda5d01702c74907c4"
+      },
+      {
+        "path": "apps/web/src/stage/pendulumPresentation.ts",
+        "identicalBlob": "dd5b24ad945e8ac0751fc28137acb25c4b5b156b"
+      },
+      {
+        "path": "simulations/mech-shm-resonance/plugin.ts",
+        "identicalBlob": "142cc36fb5092423d013bc435eae171b837ef247"
+      },
+      {
+        "path": "simulations/mech-shm-resonance/diagramGeometry.ts",
+        "identicalBlob": "cb75b424377f7cf6440b1620f64e237634917b69"
+      }
+    ],
+    "stage": {
+      "dd95": "3cde278e547699d4982386f7b6605d632c52db39",
+      "canonical": "36b0d121ff4076079cf80fcdb23aae4cbe224584",
+      "sameExactM11Spans": [
+        {
+          "name": "stock-fit",
+          "bytes": 2807,
+          "equal": true
+        },
+        {
+          "name": "stock-and-direct-host",
+          "bytes": 4561,
+          "equal": true
+        },
+        {
+          "name": "bob-host",
+          "bytes": 1932,
+          "equal": true
+        }
+      ]
+    },
+    "claim": "source-local correspondence only; whole-build equivalence is explicitly not claimed"
+  },
+  "dist": {
+    "run": 47274044348,
+    "buildHarness": "a1efa14077f651980576defe85fa33b01be47246",
+    "artifact": 15811992886,
+    "zipSha256": "87e70089343d87f3396b511c011263caf0b2242e11b85db481dcd32a9c920355",
+    "treeSha256": "b4f09728ac83d7cc9acacb0e3d1154073a37fe18a7635ee34eae53889fc927b8",
+    "indexSha256": "5c677484624626fec836a07cdf1c5cf4ba33a9ebec7c7fdea10744b4a7315558",
+    "stampSha256": "bed6eb6dba9ff5739f164028fd60edeca5304573d6092c4422e5a4a50b79d088",
+    "files": 647,
+    "zipBytes": 20554191,
+    "entryGzipBytes": 341192
+  },
+  "font": {
+    "run": 47197639439,
+    "artifact": 15771260648,
+    "zipSha256": "9531ee39f8b6661a31fec3897e46b90f63bcb33d3fc1a81a9a2730ba9152f029",
+    "zipBytes": 19499972,
+    "ttcSha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "licenseSha256": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b"
+  },
+  "historical": {
+    "directFourSizes": {
+      "run": 46933699078,
+      "artifact": 15635246290,
+      "zipSha256": "15044d75f0968a25666af011c2421cf53af91422a5728ce0e11c2f392ae850e3"
+    },
+    "trueGroundCycle": {
+      "run": 47250543868,
+      "artifact": 15801660028,
+      "zipSha256": "3718125e104c9f5525e2a8183b32cea7ca7626f10f0a189e0b0438df8143e08d",
+      "firstDownwardAnalyticT": 0.5898897432866513,
+      "notReplayed": true
+    },
+    "trustedControls": {
+      "run": 47252645242,
+      "artifact": 15801926950,
+      "zipSha256": "941e87e85b0144b675e8bb9bec27b2afddb9ea9ff0930ae683446b913815cca8"
+    },
+    "storyCompact": {
+      "run": 47256404081,
+      "artifact": 15804675643,
+      "zipSha256": "a51f3d19891f610558311b4f37b7740419fe0bf7379e0e46475b1fa307b5029b"
+    },
+    "bobZero": {
+      "run": 47259559485,
+      "artifact": 15806051838,
+      "zipSha256": "ba0e9431c09f23da1d8784e47f559a78dbab6661c7b3142488a8ba352d539a5f",
+      "analyticCaveat": {
+        "canvasTop": 49,
+        "bobCssY": 190.12,
+        "rodCss": 177.408,
+        "pivotExpectedAtFirstDownCssY": 12.712,
+        "meaning": "prediction only; no native clip, no-clip or acceptance verdict implied"
+      }
+    }
+  },
+  "decoder": {
+    "snapshot": "20261202T000000Z",
+    "package": "7:6.1.1-3ubuntu5",
+    "debSha256": "1a23baace5f2688a47e28119aedae6993cd638e6279a7227dfc52d9a337a1c17"
+  },
+  "adapters": {
+    "stock": {
+      "source": "5a8059d3584440ed682b05c3cec54916f6cba40e",
+      "blob": "de1e541ea3b500a06347ecd69a55b0b47353b7d5"
+    },
+    "follow": {
+      "source": "5d1f12213f7c8b4535dea010dcd03143a679c777",
+      "blob": "d1def9ef6dc48f2a3131197a68de4c73af69f11f"
+    },
+    "recorder": {
+      "source": "8866bc8b6ebe7456d011d038d63016704b53a3e1",
+      "blob": "9b6acd77ba6f07c6982e9dc53cf55cfb4b94285b"
+    }
+  }
+}
