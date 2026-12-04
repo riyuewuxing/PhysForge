@@ -8,7 +8,8 @@ const POSTSCRIPT = 'PhysForgeB4StandaloneHan-Regular';
 const OFL_SHA256 = '6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2';
 const WEB_SHA256 = '28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e';
 const UPSTREAM = '523d033d6cb47f4a80c58a35753646f5c3608a78';
-const LIMIT = 52_000;
+const LIMIT = 55_360;
+const HTML_LIMIT = 2_500_000;
 const STYLE_ID = 'pf-b4-standalone-han-style';
 const hash = b => createHash('sha256').update(b).digest('hex');
 const read = ext => fs.readFileSync(new URL(STEM + ext, import.meta.url));
@@ -26,6 +27,9 @@ export function embedB4StandaloneHan(html) {
   const manifest = JSON.parse(read('.json').toString('utf8'));
   const font = read('.woff2'), license = read('.OFL.txt');
   assert.equal(manifest.model, 'builder-mechanics-lab');
+  assert.equal(manifest.tier, 'core-and-visible-operation');
+  assert.equal(manifest.cmapGlyphCount, 178);
+  assert.equal(manifest.visibleOperationDelta.length, 20);
   assert.equal(manifest.family, FAMILY);
   assert.equal(manifest.postScriptName, POSTSCRIPT);
   assert.equal(manifest.rawMaxBytes, LIMIT);
@@ -56,5 +60,7 @@ export function embedB4StandaloneHan(html) {
     escape(manifest.upstream.copyright) + ' Modified standalone SC subset: notofonts/noto-cjk@' +
     UPSTREAM + '.</span><pre id="pf-b4-standalone-han-ofl">' +
     escape(license.toString('utf8')) + '</pre></template>';
-  return pieces[0] + style + provenance + notice + '</head>' + pieces[1];
+  const result = pieces[0] + style + provenance + notice + '</head>' + pieces[1];
+  assert.ok(Buffer.byteLength(result, 'utf8') < HTML_LIMIT, 'B4 raw standalone HTML must be <2,500,000 bytes');
+  return result;
 }

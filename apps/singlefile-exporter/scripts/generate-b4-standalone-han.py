@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce only the licensed B4 file:// classroom Han subset.
+"""Reproduce only the licensed B4 file:// classroom and visible operational Han subset.
 
 Use the pinned TTC and OFL file offline. The generated face is independent of
 the web/PWA font. --check verifies the committed bytes without rewriting them.
@@ -29,8 +29,19 @@ FAMILY = "PhysForge B4 Standalone Han"
 POSTSCRIPT = "PhysForgeB4StandaloneHan-Regular"
 MODEL_ID = "builder-mechanics-lab"
 TOOLS = {"fonttools": "4.61.1", "brotli": "1.2.0"}
-LIMIT = 52_000
-TIER = "core"
+LIMIT = 55_360
+TIER = "core-and-visible-operation"
+CORE_GLYPHS = 158
+VISIBLE_OPERATION_DELTA = frozenset(map(ord, "后场恢或显景曲木样沙真示积箱系维设采靶预"))
+VISIBLE_OPERATION_PRIOR = {
+    "product": "1ac363f67553660b1d00c11501efa8c9c31504e8",
+    "run": 47264498210,
+    "artifact": 15808635282,
+    "archiveSha256": "e49913ea37246c95510afb393e12d668a49a002a9ee323653336a2030f6abf46",
+    "viewport": [1280, 720], "deviceScaleFactor": 1,
+    "state": "paused t=0 with inspector open and not scrolled",
+    "previousCoreWoff2Sha256": "024eb7bcd76defd729b702e69e1bc0d390404272a9f8fb40193803f44853f98c",
+}
 STEM = "typography/b4-standalone-han"
 SOURCES = {
     "shell": "apps/singlefile-exporter/src/SingleFileApp.tsx",
@@ -131,8 +142,44 @@ def inventory(shell: str, model: str) -> tuple[dict, dict]:
         "presetButtons": presets,
         "canvasEngineStatus": ["引擎状态：", *status_values],
     }
-    other = {"parameterAndScenarioLabels": list(names)}
-    return groups, other
+    return groups, visible_operation_inventory(shell, panel, schema)
+
+
+def visible_operation_inventory(shell: str, panel: str, schema: str) -> dict:
+    # This is the top-of-panel inventory from the pinned six actual page
+    # originals, not every field that can be reached by scrolling or in other modes.
+    preset_caption = "课堂预设速切"
+    paused_caption = "运行或单步后显示真实采样曲线"
+    require(f">{preset_caption}</div>" in panel, "Review visible B4 preset heading after source changes")
+    require(re.search(r'data-testid="sf-scope-empty"[^<>]+>'+paused_caption+r'</div>', shell),
+            "Review visible B4 paused scope copy after source changes")
+    fields = {
+        key: text for key, text in re.findall(
+            r"\bkey: '([^']+)',\s*kind: '(?:select|number)',\s*label: '([^']+)'", schema)
+    }
+    require(tuple(fields) == PARAM_KEYS, "Review authored B4 field captions")
+    selected_fields = {key: fields[key] for key in ("scenario", "restitution", "massRatio", "gravity")}
+    require(selected_fields == {
+        "scenario": "沙箱力学积木场景",
+        "restitution": "恢复系数 e",
+        "massRatio": "靶球/靶块质量 m₂",
+        "gravity": "重力加速度 g",
+    }, "Review the three visually observed B4 slider names and scenario title")
+    scenarios = {
+        value: label for label, value in re.findall(r"\{ label: '([^']+)', value: '([^']+)' \}", schema)
+    }
+    require(tuple(scenarios) == SCENARIOS, "Review the closed native B4 choices actually seen in the six views")
+    fields_view = panel.split("{(targetPlugin.getParamFields?.(params)", 1)
+    require(len(fields_view) == 2 and "{field.label}" in fields_view[1] and "{o.label}" in fields_view[1] and
+            ">参数调节</div>" in panel, "Review actual B4 inspector rendering")
+    return {
+        "visibleOperationalLabels": {
+            "presetHeading": preset_caption,
+            "pausedScopeEmpty": paused_caption,
+            **selected_fields,
+        },
+        "visibleSelectedScenarioLabels": scenarios,
+    }
 
 
 def glyphs_for(groups: dict) -> set[int]:
@@ -203,17 +250,17 @@ def build(ttc: bytes, license_text: bytes, raw_shell: bytes, raw_model: bytes) -
     require(sha(license_text) == OFL_SHA256, "Wrong pinned upstream OFL file")
     shell = raw_shell.decode("utf-8")
     model = raw_model.decode("utf-8")
-    groups, other = inventory(shell, model)
-    if TIER == "core-and-parameters":
-        groups.update(other)
-    else:
-        require(TIER == "core", "Unknown standalone subset tier")
+    groups, visible_operation = inventory(shell, model)
+    core = glyphs_for(groups)
+    require(len(core) == CORE_GLYPHS, "Review previously approved core")
+    groups.update(visible_operation)
     glyphs = glyphs_for(groups)
+    require(glyphs - core == VISIBLE_OPERATION_DELTA, "Visible-operation tier must add exactly the reviewed 20 glyphs")
     font, credit = font_bytes(ttc, glyphs)
     require(4096 < len(font) <= LIMIT, f"Standalone B4 WOFF2 exceeds {LIMIT} bytes: {len(font)}")
 
     manifest = {
-        "schemaVersion": 1, "model": MODEL_ID, "scope": "B4 standalone authored classroom core only",
+        "schemaVersion": 1, "model": MODEL_ID, "scope": "B4 standalone authored classroom core and sampled paused workbench operation only",
         "tier": TIER, "family": FAMILY, "postScriptName": POSTSCRIPT, "rawMaxBytes": LIMIT,
         "upstream": {
             "repository": "notofonts/noto-cjk", "commit": UPSTREAM, "path": TTC_PATH,
@@ -225,12 +272,16 @@ def build(ttc: bytes, license_text: bytes, raw_shell: bytes, raw_model: bytes) -
         "sourceFiles": {k: {"path": SOURCES[k], "sha256": sha(v)}
                         for k, v in {"shell": raw_shell, "model": raw_model}.items()},
         "authoredInventory": groups,
+        "visibleOperationInventoryBasis": VISIBLE_OPERATION_PRIOR,
+        "visibleOperationDelta": [f"U+{cp:04X}" for cp in sorted(VISIBLE_OPERATION_DELTA)],
         "glyphs": [f"U+{cp:04X}" for cp in sorted(glyphs)], "cmapGlyphCount": len(glyphs),
         "uncovered": [
             "Other models, web workbench/PWA, arbitrary/custom copy, and native OS tooltip chrome.",
-            "Other Canvas and plot labels, scope channel names and formula headings not enumerated above.",
+            "Formula headings, other plot labels and channel choices are not a target of this tier.",
+            "Other slider fields (friction, incline angle and spring stiffness) were below the observed panel cutoff.",
+            "This subset inventory is not a native dropdown popup, dynamic frame, theme, device or broad CJK acceptance.",
             "KaTeX math and Latin stay on their existing font paths.",
-        ] + ([] if TIER == "core-and-parameters" else ["Parameter field and scenario option names are outside the core tier."]),
+        ],
         "woff2": {"bytes": len(font), "sha256": sha(font)},
         "licenseAsset": {"bytes": len(license_text), "sha256": sha(license_text)},
     }
