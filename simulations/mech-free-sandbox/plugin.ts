@@ -517,7 +517,9 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     ctx.save();
     ctx.fillStyle = paper?(usesAnalyticSolver(params.scenario)||state.rapierActive?'#166534':'#92400e'):(usesAnalyticSolver(params.scenario)||state.rapierActive ? '#4ade80' : '#fbbf24');
     const teachingType=atwoodType??springType;
-    ctx.font = teachingType ? `bold ${teachingType.statusPx}px system-ui, sans-serif` : 'bold 13px system-ui, sans-serif';
+    const statusFamily = viewport.b4StatusFontFamily;
+    const statusFontStack = statusFamily ? `${JSON.stringify(statusFamily)}, system-ui, sans-serif` : 'system-ui, sans-serif';
+    ctx.font = `bold ${teachingType?.statusPx ?? 13}px ${statusFontStack}`;
     ctx.fillText(
       `引擎状态：${params.scenario==='spring-oscillator'?'理想简谐运动解析流':params.scenario==='atwood-constrained'?(state.terminal==='pulley-contact'?'首次接触滑轮 · 碰撞前一瞬':'Udwadia-Kalaba 轻绳约束'):state.terminal==='engine-unavailable'?'刚体引擎加载失败 · 请复位重试':state.rapierActive?'Rapier2D WASM 刚体内核运行中':'等待 Rapier2D WASM · 物理时间暂停'}`,
       18,

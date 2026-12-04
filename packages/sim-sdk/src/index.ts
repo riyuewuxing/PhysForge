@@ -134,6 +134,8 @@ export interface Viewport {
   backgroundSymbolOcclusions?: readonly { left: number; right: number; top: number; bottom: number }[];
   /** Canvas-local CSS pixel boxes of host annotations, for opt-in label placement only. */
   hostLabelObstacles?: readonly { x: number; y: number; width: number; height: number }[];
+  /** Optional web-only family for B4's Canvas engine status. Other labels and offline slices never opt in. */
+  b4StatusFontFamily?: string;
   width: number;
   height: number;
   dpr: number;

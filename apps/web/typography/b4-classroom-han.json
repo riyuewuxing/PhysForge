@@ -1,0 +1,112 @@
+{
+  "scope": "Web/PWA B4 fullscreen subtitle and Canvas engine status; no standalone font",
+  "family": "PhysForge B4 Classroom Han",
+  "postscript": "PhysForgeB4ClassroomHan-Regular",
+  "upstream": {
+    "repository": "notofonts/noto-cjk",
+    "commit": "523d033d6cb47f4a80c58a35753646f5c3608a78",
+    "path": "Sans/OTC/NotoSansCJK-Regular.ttc",
+    "faceNumber": 2,
+    "sha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "licensePath": "LICENSE",
+    "licenseSha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "copyright": "© 2014-2021 Adobe (http://www.adobe.com/)."
+  },
+  "tools": {
+    "fonttools": "4.61.1",
+    "brotli": "1.2.0"
+  },
+  "coverage": {
+    "fullscreenSubtitle": [
+      "U+5168",
+      "U+5206",
+      "U+5207",
+      "U+5355",
+      "U+5728",
+      "U+5802",
+      "U+5B9E",
+      "U+5C4F",
+      "U+5F0F",
+      "U+6362",
+      "U+6574",
+      "U+6A21",
+      "U+6B63",
+      "U+6F14",
+      "U+89C8",
+      "U+8BB2",
+      "U+8BF4",
+      "U+8BFE",
+      "U+955C",
+      "U+9884",
+      "U+9A8C"
+    ],
+    "canvasStatus": [
+      "U+4E00",
+      "U+4E2D",
+      "U+4F4D",
+      "U+4F53",
+      "U+505C",
+      "U+5185",
+      "U+521A",
+      "U+524D",
+      "U+52A0",
+      "U+52A8",
+      "U+590D",
+      "U+5931",
+      "U+5F15",
+      "U+5F85",
+      "U+6001",
+      "U+60F3",
+      "U+63A5",
+      "U+649E",
+      "U+64CE",
+      "U+65F6",
+      "U+6682",
+      "U+675F",
+      "U+6790",
+      "U+6838",
+      "U+6B21",
+      "U+6D41",
+      "U+6ED1",
+      "U+7269",
+      "U+72B6",
+      "U+7406",
+      "U+77AC",
+      "U+78B0",
+      "U+7B49",
+      "U+7B80",
+      "U+7EA6",
+      "U+7EF3",
+      "U+884C",
+      "U+89E3",
+      "U+89E6",
+      "U+8BD5",
+      "U+8BF7",
+      "U+8C10",
+      "U+8D25",
+      "U+8F6E",
+      "U+8F7B",
+      "U+8F7D",
+      "U+8FD0",
+      "U+91CD",
+      "U+95F4",
+      "U+9996",
+      "U+FF1A"
+    ],
+    "union": 72
+  },
+  "assets": {
+    "src/fonts/physforge-b4-classroom-han.woff2": {
+      "bytes": 23900,
+      "sha256": "6fa497ada4c44d671b97551075801d6f38bb6dcabdc84bac1647c5569d5c8cdc"
+    },
+    "src/fonts/b4-classroom-han.css": {
+      "bytes": 1187,
+      "sha256": "a31e38bbcc8a7de1e6ce90ebfe816fdf01cac52443eef7ef8c92783e15344369"
+    },
+    "public/licenses/physforge-b4-classroom-han.html": {
+      "bytes": 5048,
+      "sha256": "38a764c7931fd47a4c468228e1c23fe37cea23cde4204e70616d96aac33371b8"
+    }
+  }
+}
