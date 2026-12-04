@@ -154,13 +154,15 @@ export function renderAutoFbdToCanvas(
 
   ctx.font = 'bold 12px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.textAlign = 'left';
+  const occupied = props.nativeLabelObstacles?.length ? [...props.nativeLabelObstacles] : undefined;
   for (const lbl of labels) {
     const w = ctx.measureText(lbl.text).width + 10;
-    if (props.nativeLabelObstacles?.length) {
+    if (occupied) {
       const bounds = props.labelBounds ?? { left: 8, top: 8, right: viewport.width - 8, bottom: viewport.height - 8 };
-      const placed = avoidNativeFbdLabels(lbl.x, lbl.y, w, bounds, props.nativeLabelObstacles);
+      const placed = avoidNativeFbdLabels(lbl.x, lbl.y, w, bounds, occupied);
       lbl.x = placed.x;
       lbl.y = placed.y;
+      occupied.push({ left: lbl.x - 4, right: lbl.x - 4 + w, top: lbl.y - 12, bottom: lbl.y + 5 });
     }
     ctx.fillStyle = props.paperContrast && viewport.theme === 'projector' ? 'rgba(255,255,255,0.94)' : 'rgba(15, 23, 42, 0.85)';
     ctx.fillRect(lbl.x - 4, lbl.y - 12, w, 17);

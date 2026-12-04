@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import {inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,inductionAnnotationWidth,inductionCapacitorWindowLabels,type InductionSafeRect} from './viewport.js';
+import {inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,inductionAnnotationWidth,inductionCapacitorWindowLabels,isDrivenIdealSingleCapacitor,type InductionSafeRect} from './viewport.js';
 import {drawInductionLabels,inductionSegmentBox,type InductionLabel} from './labelLayout.js';
 import { inductionStoryDecks } from './storyDecks.js';
 import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionVisualPalette,inductionFieldLabel,inductionLabelSizes,inductionFixedLabelSizes,inductionSecondaryLabelSize } from './visualStyle.js';
@@ -638,9 +638,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const isSingleBattery = params.rodMode==='single' && params.circuitLoad==='battery';
     // The zero-resistance, driven capacitor's compact canvas can put the
     // Ampère text over a cross. Leave roomy views and other circuits alone.
-    const compactIdealCapForceLabel = viewport.width<=1100 && viewport.height<=600 &&
-      params.rodMode==='single' && params.circuitLoad==='capacitor' &&
-      params.resistorR===0 && params.rodResistance1===0 && params.externalForce>0 && params.frictionMu===0;
+    const drivenIdealCap = isDrivenIdealSingleCapacitor(params);
+    const compactIdealCapForceLabel = viewport.width<=1100 && viewport.height<=600 && drivenIdealCap;
     const ampereFieldMarkObstacles: InductionSafeRect[] = [];
     const capacitorWindow=inductionCapacitorWindowLabels(state,params,viewport);
     const obstacles: InductionSafeRect[]=[];
@@ -780,7 +779,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     }
 
     const paintedLabels = drawInductionLabels(ctx,labels,obstacles,safe);
-    if (inductionViewport.inductionFallbackLabels && isSingleBattery) {
+    if (inductionViewport.inductionFallbackLabels && (isSingleBattery || drivenIdealCap)) {
       for (const label of paintedLabels) inductionViewport.inductionFallbackLabels.push(label.box);
     }
   }

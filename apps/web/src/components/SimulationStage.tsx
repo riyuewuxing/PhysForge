@@ -30,7 +30,7 @@ type ProjectileStagePlugin=typeof import('../../../../simulations/mech-projectil
 type ProjectileSafeRect=import('../../../../simulations/mech-projectile-coupling/diagram.js').SafeRect;
 import type { BlockConveyorParams,BlockConveyorState } from '../../../../simulations/mech-block-conveyor/engine.js';
 import type {InductionParams,InductionState} from '../../../../simulations/em-induction-double-rod/engine.js';
-import { inductionForceReadoutLayout } from '../../../../simulations/em-induction-double-rod/viewport.js';
+import { inductionForceReadoutLayout, isDrivenIdealSingleCapacitor } from '../../../../simulations/em-induction-double-rod/viewport.js';
 type InductionStagePlugin=typeof import('../../../../simulations/em-induction-double-rod/plugin.js').emInductionDoubleRodPlugin;
 type ContactStagePlugin=typeof import('../../../../simulations/mech-block-conveyor/plugin.js').mechBlockConveyorPlugin;
 import type { VerticalCircularParams,VerticalCircularState } from '../../../../simulations/mech-vertical-circular/engine.js';
@@ -2265,11 +2265,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           return {title,other};
         })()
         : undefined;
-      // Share only this paint's model labels with the battery's independent
-      // fallback. Native force layers and every other preset keep their paths.
+      // Share only this paint's labels with the two witnessed E04 fallbacks.
+      // If native forces are enabled the native path still owns all arrows.
+      const inductionFallbackLabelOptIn = p.meta.id === 'em-induction-double-rod' &&
+        ((pm.rodMode === 'single' && pm.circuitLoad === 'battery') || isDrivenIdealSingleCapacitor(pm as InductionParams));
       const inductionFallbackLabels: import('../stage/autoFbdLabelAvoidance.js').FbdLabelRect[] | undefined =
-        p.meta.id === 'em-induction-double-rod' && pm.rodMode === 'single' &&
-        pm.circuitLoad === 'battery' && showFbd && !masked && !layerSet.has('forceVectors') ? [] : undefined;
+        inductionFallbackLabelOptIn && showFbd && !masked && !layerSet.has('forceVectors') ? [] : undefined;
       if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
@@ -2300,6 +2301,37 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(inductionFallbackLabels ? { inductionFallbackLabels } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||m07HandleLayout>1)?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
+      }
+
+      if (inductionFallbackLabels && isDrivenIdealSingleCapacitor(pm as InductionParams)) {
+        // This numeric handle is painted by the host *after* Auto-FBD.
+        // Reserve its actual idle ink and hover plate, not just the plugin's
+        // own labels. Both poses are reserved to prevent hover reflow.
+        const handle = (p as SimulationPluginV2<ParamRecord, unknown>).getControlHandles?.(drawState, pm)
+          ?.find(h => h.id === 'external-force-rod1');
+        if (handle) {
+          const anchor = worldToScreen(handle.position.x, handle.position.y, vp);
+          const hm = classroomHandleMark(p.meta.id, vp);
+          const layout = inductionForceReadoutLayout(pm as InductionParams, vp);
+          ctx.save();
+          ctx.font = `bold ${layout.fontSize}px sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
+          const ink = ctx.measureText(handle.label);
+          const x = anchor.x + 10*hm;
+          const y = anchor.y - layout.bottomRise - Math.max(0, ink.actualBoundingBoxDescent ?? layout.fontSize/4);
+          inductionFallbackLabels.push({ left: x-ink.actualBoundingBoxLeft, right: x+ink.actualBoundingBoxRight,
+            top: y-ink.actualBoundingBoxAscent, bottom: y+ink.actualBoundingBoxDescent });
+          ctx.textBaseline = 'middle';
+          const w = ctx.measureText(handle.label).width + 14*hm;
+          const left = Math.max(6*hm, Math.min(vp.width-w-6*hm, anchor.x+14*hm));
+          const cy = Math.max(6+layout.hoverHeight/2, Math.min(vp.height-6-layout.hoverHeight/2,
+            anchor.y-layout.bottomRise-layout.hoverHeight/2));
+          inductionFallbackLabels.push({ left, right: left+w, top: cy-layout.hoverHeight/2, bottom: cy+layout.hoverHeight/2 });
+          inductionFallbackLabels.push({ left: anchor.x-16*hm, right: anchor.x+16*hm,
+            top: anchor.y-16*hm, bottom: anchor.y+16*hm });
+          ctx.restore();
+        }
       }
 
       // An acknowledgement is produced only after the real selector drawing call.
