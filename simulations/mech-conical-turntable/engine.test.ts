@@ -6,6 +6,7 @@ import {
   checkInvariants,
   computeCriticalOmegas,
   createInitialState,
+  diskRadius,
   stepConicalTurntable,
   type ConicalTurntableParams
 } from './engine.js';
@@ -262,4 +263,29 @@ it('uses current radii in the disk caption and marks the static sweep as initial
   expect(texts).toContain('初始半径下静态可行域 · f,T–ω²');
   expect(state.rA).not.toBeCloseTo(p.radiusA,2);
   expect(state.rB).not.toBeCloseTo(p.radiusB,2);
+});
+
+it('keeps all vector geometry and cone exports unchanged while separating the disk print captions',()=>{
+  for(const preset of conicalTurntablePresets){
+    const params=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,preset.params);
+    const state=createInitialState(params);
+    const d=turntableDiagram(state,params);
+    const ir=mechConicalTurntablePlugin.exportDiagramIR!(state,params);
+    const expected=d.items.filter(i=>i.role!=='disk').map(i=>i.primitive);
+    if(params.mode==='conical-pendulum'){
+      expect(ir.primitives).toEqual(expected);
+      continue;
+    }
+    const geometry=(q:typeof expected)=>q.filter(x=>x.kind!=='text').map(x=>{
+      if(x.kind==='arrow'){const {label,...shape}=x;return shape;} return x;
+    });
+    expect(geometry([...ir.primitives])).toEqual(geometry(expected));
+    for(const {primitive,role,layer} of d.items){
+      if(layer!=='forces'||primitive.kind!=='arrow'||(role!=='friction-a'&&role!=='friction-b'))continue;
+      expect(ir.primitives).toContainEqual({kind:'text',text:primitive.label,align:'middle',
+        x:(primitive.x1+primitive.x2)/2,y:(primitive.y1+primitive.y2)/2+.30*diskRadius(params)});
+    }
+    const noForces=mechConicalTurntablePlugin.exportDiagramIR!(state,params,{showForceLabels:false});
+    expect(noForces.primitives.some(q=>q.kind==='text'&&/^f_[AB]$/.test(q.text))).toBe(false);
+  }
 });
