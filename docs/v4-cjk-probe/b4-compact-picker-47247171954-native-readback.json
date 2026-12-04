@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "status": "B4_COMPACT_NATIVE_PICKER_ROOT_AND_PAGES_STOPPED_ORIGIN_PASS_NOT_STANDALONE_OR_GLOBAL",
+  "run": 47247171954,
+  "source": "4cd3e6f3506650b8dd86dd8bad66b622a7fcbec1",
+  "harness": "53cb169de906a0c3652dc72d827d58ba8918ba96",
+  "pinnedWoff2": {
+    "bytes": 46940,
+    "sha256": "28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e"
+  },
+  "scope": "1280×720 DPR1 native Chromium picker closed, trusted keyboard selection of six presets and open/close full attributed Atwood name, root and Pages stopped-origin web only; cold fullscreen prior evidence separate.",
+  "independentReadback": "Two raw ZIP digests, ZIP CRCs, actual report/647-entry manifest hashes and all fourteen native source PNG sizes/SHA verified. Seven root and Pages originals happen to be byte-identical across distinct builds, not recounted as distinct cases. Manually inspected decoded picker crop text for all six and full two-line Atwood credit. No ellipsis or tofu in these observed names.",
+  "cases": [
+    {
+      "id": "elastic-equal-mass",
+      "display": "1. 等质量弹性碰撞",
+      "actualApprovedHan": 7,
+      "rangeCssPx": 107,
+      "availableCssPx": 170,
+      "rawOriginalSha256": "42c9571507e772db8feaa92dedd93e452c80c9cb665800360d8e2f36ea42893d"
+    },
+    {
+      "id": "inelastic-collision",
+      "display": "2. 完全非弹性碰撞",
+      "actualApprovedHan": 7,
+      "rangeCssPx": 107,
+      "availableCssPx": 170,
+      "rawOriginalSha256": "2c9dafd018de5922e35d92d5af9b2e82f1892bbe93268dc7c4ec26a0f96ef3b9"
+    },
+    {
+      "id": "incline-slide-impact",
+      "display": "3. 斜面滑块撞击",
+      "actualApprovedHan": 6,
+      "rangeCssPx": 94,
+      "availableCssPx": 170,
+      "rawOriginalSha256": "a4a36630f639472a40dcd5ee693a1cbafd5ad7cf6ecfecb1a7ae21deb6b449ac"
+    },
+    {
+      "id": "newtons-cradle-chain",
+      "display": "4. 多球连锁动量传递",
+      "actualApprovedHan": 8,
+      "rangeCssPx": 120,
+      "availableCssPx": 170,
+      "rawOriginalSha256": "c5e56128fac580e1bc5106a922ccdc15217aa699aa02def3757f65864054c177"
+    },
+    {
+      "id": "atwood-udwadia-analytical",
+      "display": "5. 阿特伍德机张力",
+      "actualApprovedHan": 7,
+      "rangeCssPx": 107,
+      "availableCssPx": 170,
+      "rawOriginalSha256": "debffcd9748abc79f01df3ffa5d2a8a3fcf439379519c8d61b1c5222a279ce51"
+    },
+    {
+      "id": "ideal-spring-oscillator",
+      "display": "6. 理想弹簧振子",
+      "actualApprovedHan": 6,
+      "rangeCssPx": 94,
+      "availableCssPx": 170,
+      "rawOriginalSha256": "089cf2977e8c57e6adef3de74af2126d9d3c244458bffc835ec0b678d1ebb5f6"
+    }
+  ],
+  "completeAtwood": {
+    "name": "5. 阿特伍德机精确约束与张力求解 (Udwadia-Kalaba)",
+    "approved": 14,
+    "wrappedLineCount": 2,
+    "keyboardClosed": true,
+    "rawOriginalSha256": "b796d5feaf84337056ea0aab3d2a8f36a97a7e62834ad497f959b207932d19ab"
+  },
+  "archives": {
+    "root": {
+      "id": 15794578317,
+      "sha256": "f82028286ae362a1bd703df909b525c57dae25654c969f0e6a378a92156ab8be",
+      "product": {
+        "source": "4cd3e6f3506650b8dd86dd8bad66b622a7fcbec1",
+        "run": "47247171954",
+        "indexSha256": "0b9a9913f570b93b6df91a423a8efc52a09ed74ae8abc3e1ce7e4e8838185810",
+        "distSha256": "5f5a349bd500dbd37e3696df6170b48268cc34915406cea4e29f30b2a5267db3",
+        "entryGzipBytes": 338482,
+        "base": "/",
+        "entry": "/assets/index-DpLkg2sp.js",
+        "provenanceSha256": "127e4802cf75a7e93bb0e2f0e56728e0633699325439056799f01a0fc05cfdd1",
+        "workerSha256": "5cd0f6ff49f79363e48257126401aebb561c7d0940fea183cbdf45a7fdbca578",
+        "precacheCount": 606
+      },
+      "manifestSha256": "8adb7ca3ed8609882a00d338c2f8ae4ec8a0ff38fe0381577f6e3874f43a81ca",
+      "reportSha256": "5619cbfb5dc2ccf9e28a6a37eee128d96c01ffd475461600794e94aa05103882",
+      "prior": {
+        "artifact": 15793190304,
+        "zipSha256": "2c9bb9a6732cb5b98270f3bd4083e05dde5a42d090ac91ac0105e43e74aad58c",
+        "run": 47243024942,
+        "pngSha256": "b0ab1e76386698092986ac7e7aeaba5d1dd296a3110d455651426cc53fd3280b",
+        "width": 170,
+        "scrollWidth": 319,
+        "nativeApproved": 24,
+        "expectedApproved": 14,
+        "status": "BLOCKED_NOT_COUNTABLE"
+      },
+      "workerFont": [
+        {
+          "path": "/assets/physforge-b4-classroom-han-BZrUWwSW.woff2",
+          "method": "GET",
+          "held": false,
+          "served": true,
+          "sha256": "28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e"
+        },
+        {
+          "path": "/assets/physforge-b4-classroom-han-BZrUWwSW.woff2",
+          "method": "GET",
+          "held": false,
+          "served": true,
+          "sha256": "28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e"
+        }
+      ]
+    },
+    "pages": {
+      "id": 15792199216,
+      "sha256": "0b13bb85348a3817f011278fe45a79da794d53cb67dcb40289a35429884fc413",
+      "product": {
+        "source": "4cd3e6f3506650b8dd86dd8bad66b622a7fcbec1",
+        "run": "47247171954",
+        "indexSha256": "cb64f33359473e7fb76709f7519d73b99ca8c68dddc4e1eaaf9e1f911d67e90a",
+        "distSha256": "322563206acf18b88e1ac91d18f55243d78d3fc6e7ec17da71fcb23b0069b5cc",
+        "entryGzipBytes": 338474,
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-CrwsO6el.js",
+        "provenanceSha256": "adfee636eed869985f44f20509d6c49b0d2578aa3a536adee882d4a0efd582cc",
+        "workerSha256": "abf53317da19e16efcadb9e938342a22d7ab0fe8dd66c0f80c23adb626d3c618",
+        "precacheCount": 606
+      },
+      "manifestSha256": "5df7c569a3910cc64cfcea3cbb611a67e9d3fc6fa7bfafe26d88a0c3ae08ad1d",
+      "reportSha256": "983ddd5ce5604376751606f7fc8ab6480c8468f3faa12d3358b3e559dd8517e3",
+      "prior": {
+        "artifact": 15791991894,
+        "zipSha256": "46da895532bdc74afa7666f853a33ee9e7400d76b7c7e03830a7e303bec0480f",
+        "run": 47243024942,
+        "pngSha256": "b0ab1e76386698092986ac7e7aeaba5d1dd296a3110d455651426cc53fd3280b",
+        "width": 170,
+        "scrollWidth": 319,
+        "nativeApproved": 24,
+        "expectedApproved": 14,
+        "status": "BLOCKED_NOT_COUNTABLE"
+      },
+      "workerFont": [
+        {
+          "path": "/PhysForge/assets/physforge-b4-classroom-han-BZrUWwSW.woff2",
+          "method": "GET",
+          "held": false,
+          "served": true,
+          "sha256": "28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e"
+        },
+        {
+          "path": "/PhysForge/assets/physforge-b4-classroom-han-BZrUWwSW.woff2",
+          "method": "GET",
+          "held": false,
+          "served": true,
+          "sha256": "28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e"
+        }
+      ]
+    }
+  },
+  "notProven": [
+    "standalone packaging on current product",
+    "standalone no-system-CJK",
+    "live native popup/wide layouts",
+    "all models or B4 strict physical/visual signoff",
+    "real hardware"
+  ],
+  "coverageUnchanged": {
+    "directed": 248,
+    "strict": 40
+  },
+  "productIntegration": "Not in canonical at this evidence commit; keep separate until identical combined product and standalone size impact are verified."
+}
