@@ -1,0 +1,79 @@
+name: V4 Dot Luna-B E02 closed plate exact-dist controls
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e02-closed-capacitor']
+    paths:
+      - '.github/workflows/v4-dot-e02-closed-capacitor-controls.yml'
+      - 'scripts/requalification-e02-closed-plate-controls.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PHYSFORGE_PRODUCT_SHA: '464c3a1b1eedf03cbe5a84a3a2be312690dd2e0b'
+jobs:
+  current-web-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact prior production and permit only the isolated witness paths
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e02-closed-capacitor-luna-b.yml|scripts/requalification-e02-closed-stock-native.mjs|docs/v4-luna-b-e02-closed-stock-receipt.md|.github/workflows/v4-dot-e02-closed-capacitor-controls.yml|scripts/requalification-e02-closed-plate-controls.mjs) ;;
+              *) echo "Unexpected exact input dependency delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Pull the exact already-built 464c3a1b product, never rebuild
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-e02-closed-capacitor-exact-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47434723069
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/e02-closed-controls
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e02-closed-controls/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Genuine video sidecar and independent decoder
+        run: |
+          pnpm exec playwright install ffmpeg
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Authentic missing top-plate control, actual scoped chart/gauge/SVG only
+        run: node scripts/requalification-e02-closed-plate-controls.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e02-closed-capacitor-reused-dist-controls-${{ github.sha }}
+          path: artifacts/e02-closed-controls/
+          if-no-files-found: error
+          retention-days: 14
