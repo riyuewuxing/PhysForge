@@ -1,0 +1,96 @@
+name: V4 B4 Luna-A stock collision semantic type measured at 4K
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a-b4-collisions]
+    paths:
+      - 'scripts/v4-b4-luna-a-pair-dense.mjs'
+      - 'scripts/v4-b4-luna-a-pair-dense-file.mjs'
+      - 'simulations/mech-free-sandbox/b4CollisionTypography.test.ts'
+      - '.github/workflows/v4-b4-luna-a-pair-dense.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  b4-pair:
+    if: github.ref == 'refs/heads/cloud/v4-dot-luna-a-b4-collisions'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Two safe stock collision typography contracts
+        run: |
+          mkdir -p artifacts/v4-b4-luna-a-pair-dense
+          pnpm exec vitest run simulations/mech-free-sandbox/b4CollisionTypography.test.ts simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts --reporter=json --outputFile=artifacts/v4-b4-luna-a-pair-dense/vitest.json
+          node -e 'const r=require("./artifacts/v4-b4-luna-a-pair-dense/vitest.json");if(!r.success||r.numFailedTests||r.numPassedTests!==5) process.exit(1);console.log("actual scoped tests",r.numPassedTests)'
+          pnpm --filter @physforge/web typecheck
+      - id: pages
+        name: Produce one shared exact candidate for the two 4K views
+        run: pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-b4-luna-a-pair
+          repository: riyuewuxing/PhysForge
+          run-id: 47403167814
+          github-token: ${{ github.token }}
+          path: artifacts/b4-pair-before
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - id: browser
+        name: Prepare verified runner CJK and browser
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-b4-luna-a-pair-dense/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-b4-luna-a-pair-dense/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real 4K projection subject inks and compact exact unchanged readbacks
+        timeout-minutes: 4
+        run: |
+          node --check scripts/v4-b4-luna-a-pair-dense.mjs
+          node scripts/v4-b4-luna-a-pair-dense.mjs
+      - id: slice
+        if: always() && steps.browser.outcome == 'success'
+        name: Produce one exact candidate B4-only standalone package
+        timeout-minutes: 4
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --model=builder-mechanics-lab \
+            --out="$PWD/artifacts/v4-b4-luna-a-pair-dense/builder-mechanics-lab.html" \
+            2>&1 | tee artifacts/v4-b4-luna-a-pair-dense/singlefile-build.log
+      - if: always() && steps.slice.outcome == 'success'
+        name: Real file-origin Step and Reset of only the two safe collision presets
+        timeout-minutes: 3
+        run: |
+          node --check scripts/v4-b4-luna-a-pair-dense-file.mjs
+          node scripts/v4-b4-luna-a-pair-dense-file.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b4-luna-a-pair-dense
+          path: artifacts/v4-b4-luna-a-pair-dense/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.pages.outcome == 'success'
+        with:
+          name: v4-b4-luna-a-pair-dense-dist
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,8 +1,8 @@
 import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { ensureRapierLoaded } from './rapierLoader.js';
-import { b4MassCaptionBounds, b4PaintedBlockBox, layoutB4ClassroomSpeeds,
+import { b4CollisionInboardLane, b4MassCaptionBounds, b4PaintedBlockBox, layoutB4ClassroomSpeeds,
   layoutCradleLabels, type B4SpeedLabel, type CradleLabel } from './cradleLabelLayout.js';
-import { b4AtwoodTypography, b4SpringNaturalCamera } from './classroomView.js';
+import { b4AtwoodTypography, b4SpringNaturalCamera, b4StockCollisionVelocityPx } from './classroomView.js';
 import {
   checkInvariants,
   computeObservables,
@@ -371,6 +371,8 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     const subjectFamily=viewport.b4SubjectFontFamily;
     const subjectStack=subjectFamily?`${JSON.stringify(subjectFamily)}, system-ui, sans-serif`:'system-ui, sans-serif';
     const subjectFont13=`bold 13px ${subjectStack}`;
+    const collisionVelocityPx=b4StockCollisionVelocityPx(viewport.width,viewport.height,params);
+    const classroomSpeedFont=collisionVelocityPx===13?subjectFont13:`bold ${collisionVelocityPx}px ${subjectStack}`;
     const cradleLabels:CradleLabel[]=[];
     const classroom=params.scenario==='elastic-collision'||params.scenario==='incline-slide';
     const speedLabels:B4SpeedLabel[]=[];
@@ -451,7 +453,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
           ctx.save();
           ctx.fillStyle = paper?'#334155':b.color;
           const teachingType=atwoodType??springType;
-          ctx.font = teachingType ? `bold ${teachingType.velocityPx}px ${subjectStack}` : subjectFont13;
+          ctx.font = teachingType ? `bold ${teachingType.velocityPx}px ${subjectStack}` : classroomSpeedFont;
           ctx.textAlign=atwoodType?(b.x<0?'right':'left'):'center';
           // Both signed speed readouts stay outside their mass, away from the rope.
           const x=atwoodType?p.sx+Math.sign(b.x)*(b.halfW*pxPerM+atwoodType.speedGap):p.sx;
@@ -489,9 +491,18 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
       // mass caption and hover bubble without hiding/moving the actual control.
       const target=state.bodies.find(b=>b.id===(params.scenario==='elastic-collision'?'b2':'target'));
       ctx.save();
-      const inboard=params.scenario==='elastic-collision'&&viewport.hostLabelObstacles?.length===3
+      const hostLane=params.scenario==='elastic-collision'&&viewport.hostLabelObstacles?.length===3
         ?viewport.presentationReadoutArea:undefined;
-      const hostInk=inboard?viewport.hostLabelObstacles:undefined;
+      const hostInk=hostLane?viewport.hostLabelObstacles:undefined;
+      let inboard=hostLane;
+      if(!inboard&&collisionVelocityPx>13){
+        // Wider captions stay inside the actual painted plates, rather than
+        // hiding rail contacts. The shell still owns mass hover/hit geometry.
+        const left=state.bodies.find(b=>b.id==='left-wall'&&!b.dynamic);
+        const right=state.bodies.find(b=>b.id==='right-wall'&&!b.dynamic);
+        if(left&&right)inboard=b4CollisionInboardLane(viewport.width,
+          toScreen(left.x+left.halfW,left.y).sx,toScreen(right.x-right.halfW,right.y).sx);
+      }
       let avoid:ReturnType<typeof b4MassCaptionBounds>=hostInk?.map(b=>({
         left:b.x,right:b.x+b.width,top:b.y,bottom:b.y+b.height
       }))??[];
@@ -503,7 +514,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
         ctx.font='bold 12px sans-serif';
         avoid=b4MassCaptionBounds(anchor.sx,anchor.sy,viewport.width,viewport.height,idle,ctx.measureText(massText).width);
       }
-      ctx.font=subjectFont13;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font=classroomSpeedFont;ctx.textAlign='center';ctx.textBaseline='middle';
       for(const label of layoutB4ClassroomSpeeds(speedLabels,viewport.width,viewport.height,avoid,inboard)){
         ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);
       }
