@@ -1,0 +1,160 @@
+name: V4 Dot Luna-B W02 stock single slit native
+on:
+  push:
+    branches: ['cloud/v4-dot-w02-single-slit-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-w02-single-slit-luna-b.yml'
+      - 'scripts/requalification-w02-stock-native.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  PHYSFORGE_PRODUCT_SHA: 'a72ec77786ca7f93536a1ba9a929f75bb51919db'
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  exact-web-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      PHYSFORGE_W02_PROOF_SCOPE: online
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact single-slit product closure
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-w02-single-slit-luna-b.yml|scripts/requalification-w02-stock-native.mjs|scripts/requalification-w02-stock-angle-readback.mjs|docs/v4-luna-b-w02-single-slit-receipt.md) ;;
+              *) echo "Out-of-scope product delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Scope unit for stock interpretation only, no repeated late-window solver suite
+        run: |
+          mkdir -p artifacts/w02-single-slit
+          pnpm --filter @physforge/web typecheck | tee artifacts/w02-single-slit/web-types.txt
+          pnpm exec vitest run simulations/wave-2d-ripple-fdtd/singleSlitStockMeaning.test.ts --reporter=json --outputFile=artifacts/w02-single-slit/stock-test.json
+      - name: Build once and calculate exact full web inventory
+        run: |
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist', h=b=>createHash('sha256').update(b).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,f),h(fs.readFileSync(f))]];
+          });
+          const rows=walk(root);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),JSON.stringify({source:process.env.PHYSFORGE_PRODUCT_SHA,harness:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,
+            files:rows.length,indexSha256:h(fs.readFileSync(path.join(root,'index.html'))),distSha256:h(JSON.stringify(rows))},null,2)+'\n');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-w02-stock-single-slit-exact-web-dist
+          path: apps/web/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recover verified runner-only CJK for original inspection
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium, video sidecar and independent media decoder
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/w02-single-slit/font.txt
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright install ffmpeg
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Real single-slit stock playback and narrow actual controls
+        run: node scripts/requalification-w02-stock-native.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w02-stock-single-slit-web-native-${{ github.sha }}
+          path: artifacts/w02-single-slit/
+          if-no-files-found: error
+          retention-days: 14
+  exact-standalone-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      PHYSFORGE_W02_PROOF_SCOPE: file
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify exact single-slit slice source
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-w02-single-slit-luna-b.yml|scripts/requalification-w02-stock-native.mjs|scripts/requalification-w02-stock-angle-readback.mjs|docs/v4-luna-b-w02-single-slit-receipt.md) ;;
+              *) echo "Out-of-scope product delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Produce exactly one authorized W02 classroom file
+        run: |
+          mkdir -p artifacts/w02-single-slit
+          node apps/singlefile-exporter/export.mjs --model wave-2d-ripple-fdtd --preset fdtd-single-slit-diffraction --out artifacts/w02-single-slit/wave-2d-ripple-fdtd.html 2>&1 | tee artifacts/w02-single-slit/export.log
+          test -s artifacts/w02-single-slit/wave-2d-ripple-fdtd.html
+          sha256sum artifacts/w02-single-slit/wave-2d-ripple-fdtd.html
+      - name: Recover verified runner-only CJK for original inspection
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium with runner font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/w02-single-slit/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Open exact W02 file with browser network disabled
+        run: node scripts/requalification-w02-stock-native.mjs
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w02-stock-single-slit-file-native-${{ github.sha }}
+          path: artifacts/w02-single-slit/
+          if-no-files-found: error
+          retention-days: 14
