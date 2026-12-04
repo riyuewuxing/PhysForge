@@ -5,10 +5,27 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  unicode-range: U+4E00, U+4E2D, U+4F4D, U+4F53, U+505C, U+5168, U+5185, U+5206, U+5207, U+521A, U+524D, U+52A0, U+52A8, U+5355, U+5728, U+5802, U+590D, U+5931, U+5B9E, U+5C4F, U+5F0F, U+5F15, U+5F85, U+6001, U+60F3, U+6362, U+63A5, U+649E, U+64CE, U+6574, U+65F6, U+6682, U+675F, U+6790, U+6838, U+6A21, U+6B21, U+6B63, U+6D41, U+6ED1, U+6F14, U+7269, U+72B6, U+7406, U+77AC, U+78B0, U+7B49, U+7B80, U+7EA6, U+7EF3, U+884C, U+89C8, U+89E3, U+89E6, U+8BB2, U+8BD5, U+8BF4, U+8BF7, U+8BFE, U+8C10, U+8D25, U+8F6E, U+8F7B, U+8F7D, U+8FD0, U+91CD, U+955C, U+95F4, U+9884, U+9996, U+9A8C, U+FF1A;
+  unicode-range: U+4E00, U+4E0B, U+4E0E, U+4E2D, U+4E49, U+4EA4, U+4F0D, U+4F20, U+4F4D, U+4F53, U+505C, U+5168, U+5177, U+5185, U+51FA, U+51FB, U+5206, U+5207, U+521A, U+524D, U+526F, U+529B, U+52A0, U+52A8, U+5355, U+539F, U+53C2, U+53D7, U+5668, U+5728, U+5757, U+578B, U+57AB, U+5802, U+590D, U+591A, U+5927, U+5931, U+5B50, U+5B66, U+5B8C, U+5B9A, U+5B9E, U+5BFC, U+5C4F, U+5C55, U+5DE5, U+5EA6, U+5EFA, U+5F00, U+5F0F, U+5F15, U+5F20, U+5F39, U+5F85, U+5FB7, U+6001, U+6027, U+60F3, U+632F, U+635F, U+6362, U+63A5, U+6446, U+649E, U+64CE, U+6536, U+6570, U+6574, U+659C, U+65F6, U+6682, U+6700, U+673A, U+675F, U+6790, U+680F, U+6838, U+6A21, U+6B21, U+6B63, U+6C14, U+6C42, U+6D41, U+6ED1, U+6F14, U+725B, U+7269, U+7279, U+72B6, U+7403, U+7406, U+7531, U+77AC, U+786E, U+78B0, U+79FB, U+7B49, U+7B80, U+7C27, U+7CBE, U+7EA6, U+7EF3, U+7F6E, U+80FD, U+81EA, U+884C, U+89C8, U+89E3, U+89E6, U+8BB2, U+8BBE, U+8BD5, U+8BF4, U+8BF7, U+8BFE, U+8C10, U+8D25, U+8D28, U+8D77, U+8F68, U+8F6E, U+8F7B, U+8F7D, U+8FD0, U+8FDE, U+9000, U+9012, U+901F, U+91CD, U+91CF, U+9501, U+955C, U+95F4, U+963F, U+9664, U+975E, U+9762, U+987F, U+9884, U+9996, U+9A8C, U+9ED1, U+FF08, U+FF09, U+FF1A;
 }
 
-/* B4 fullscreen subtitle only; the model title, KaTeX and other text keep their stacks. */
-[data-model-id="builder-mechanics-lab"] [data-testid="fullscreen-title"] > div:nth-child(2) {
+/* B4 operator copy only. The global stack, formulas and other model UI stay unchanged. */
+[data-model-id="builder-mechanics-lab"] :is(
+  [data-testid="fullscreen-title"] > div,
+  [data-testid="topbar"] > div:first-child > div:first-child,
+  [data-testid="right-control-panel"] > div:first-child > span:first-child,
+  [data-testid="right-control-panel"] label[for="preset-select"],
+  [data-testid="preset-select"],
+  [data-testid="preset-select"] > option,
+  [data-testid="btn-fullscreen-speech"] > span,
+  [data-testid="btn-tools-menu"] > span,
+  [data-testid="tools-menu"] [data-testid="btn-tools-parameter-panel"],
+  [data-testid="topbar-transport"] > :is([data-testid="btn-step"], [data-testid="btn-reset"]),
+  [data-testid="fullscreen-controls"] > :is(
+    [data-testid="btn-stage-fbd"], [data-testid="btn-toggle-story"], [data-testid="btn-stage-blackout"],
+    [data-testid="btn-presenter"], [data-testid="btn-exit-fullscreen-speech"]
+  ),
+  [data-testid="story-caption"],
+  [data-testid="story-blackout"] > button
+) {
   font-family: "PhysForge B4 Classroom Han", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
