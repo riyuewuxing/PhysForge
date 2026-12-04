@@ -1,0 +1,12 @@
+{
+  "status": "EXACT_OFFLINE_ACCESSIBLE_CUSTOM_LAYOUT_PASS",
+  "scope": "Two actually exercised stock-derived custom states, not whole O01 or all inputs",
+  "candidate": "f72961b9d0f420de86824f55b89ee7d239fea32a",
+  "ownerReceipt": "7530c00b41bfc48b9192177a8c4d18fb67575017",
+  "run": 47411906561,
+  "artifact": 15880708907,
+  "zipSha256": "9ea39db0b0b622fdea6551d47602d0f352cd7213349c69f61115e3e9e9c6e798",
+  "htmlSha256": "00396065afca1b0c7e584ebedb29d99ad1b619a7f4e03e4ab69b148acda6fce7",
+  "rootReview": "Both genuine file visuals checked. d=10 µm/N=6 keeps missing orders 5/10/15 and visible marker semantics; N=1 has no grating pitch/missing-order model. Exact physical raster bytes retained. Native axis clears rail by 21.782 CSS px; disclaimer 4.9375 px above pattern. Stock, zero contact and dense Newton whole native Canvas bytes match.",
+  "strictDelta": 0
+}

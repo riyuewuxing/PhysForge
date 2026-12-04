@@ -13,6 +13,17 @@ export function isMissingThirdTeachingGeometry(
     p.slitWidthMicron === 4 && p.gratingPitchMicron === 12;
 }
 
+/** Apply the same annotation lanes to the two staged 633 nm comparisons of
+ * the 4 µm classroom aperture, without opting other grating presets in.
+ * N=1 has no grating pitch; its dormant d value is intentionally ignored. */
+export function usesClassroomGratingLabels(
+  p: Pick<WaveOpticsParams, 'mode' | 'slitCountN' | 'slitWidthMicron' | 'gratingPitchMicron' | 'wavelengthNm'>,
+): boolean {
+  if (isMissingThirdTeachingGeometry(p)) return true;
+  return p.mode === 'single-slit-grating' && p.slitWidthMicron === 4 && p.wavelengthNm === 633 &&
+    (p.slitCountN === 1 || (p.slitCountN === 6 && p.gratingPitchMicron === 10));
+}
+
 export function gratingTeachingLabelFont(width: number, height: number): number {
   return 12 + Math.round(24 * (classroomMarkScale(width, height) - 1));
 }

@@ -2,7 +2,7 @@ import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { waveOpticsPresets } from './presets.js';
 import { GRATING_APERTURE_HEADING, GRATING_SCREEN_HEADING, gratingApertureHeadingY, gratingAxisTitleY,
-  gratingPatternHeadingY, gratingTeachingLabelFont, isMissingThirdTeachingGeometry } from './gratingClassroomLayout.js';
+  gratingPatternHeadingY, gratingTeachingLabelFont, usesClassroomGratingLabels } from './gratingClassroomLayout.js';
 import { drawFlatContactCaptions, flatContactCaptionIds, type FlatContactChrome } from './flatContactCaptions.js';
 import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, isFlatWedgeContact, flatContactTitle, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
 import {
@@ -302,7 +302,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     const flatContactChrome=flatContactPresentation?.o01FlatContactChrome;
     const flatContactWideFont=flatContactPresentation?.o01FlatContactWideFont;
     let flatApparatusTop=Infinity,flatPatternTop=Infinity;
-    const gratingLesson=isMissingThirdTeachingGeometry(p);
+    const gratingLesson=usesClassroomGratingLabels(p);
     const labelFont=newton?.fontPx??flatContactWideFont??
       (gratingLesson?gratingTeachingLabelFont(viewport.width,viewport.height):12);
     const labelH=Math.ceil(labelFont)+3;
