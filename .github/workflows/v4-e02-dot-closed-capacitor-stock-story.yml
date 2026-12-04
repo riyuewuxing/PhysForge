@@ -1,0 +1,43 @@
+name: V4 E02 exact closed capacitor stock Story meter
+on:
+  push:
+    branches: ['cloud/v4-dot-e02-closed-capacitor-stock-story']
+    paths: ['.github/workflows/v4-e02-dot-closed-capacitor-stock-story.yml', 'scripts/dot-e02-closed-capacitor-stock-story.mjs', 'apps/web/src/components/SimulationStage.tsx']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run simulations/em-capacitor-millikan/engine.test.ts
+      - name: One subpath build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Actual meter and formula separation in exact first generated Story
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node scripts/dot-e02-closed-capacitor-stock-story.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e02-closed-capacitor-stock-story
+          path: artifacts/e02-closed-capacitor-stock-story/
+          retention-days: 21
+          if-no-files-found: warn
