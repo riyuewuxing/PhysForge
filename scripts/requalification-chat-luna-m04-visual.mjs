@@ -313,7 +313,7 @@ try{
   const videoBytes=fs.readFileSync(videoFile);assert.ok(videoBytes.length>1000);
   for(const [file,sha] of Object.entries(photos))assert.equal(digest(fs.readFileSync(path.join(out,file))),sha,file);
   assert.equal(rows.length,cases.length*sizes.length*themes.length);
-  assert.equal(interactions.filter(i=>i.id!=='oblique-safety-envelope-auto-fbd').length,4);
+  assert.equal(interactions.filter(i=>i.id!=='oblique-safety-envelope-auto-fbd').length,5);
   assert.equal(motion.length,cases.length);
   const eventImages=Object.keys(photos).filter(name=>name.includes('-event-')).length;
   assert.equal(eventImages,cases.length*2);
