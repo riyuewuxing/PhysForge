@@ -170,7 +170,7 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
   }
   return marks;
 }
-function isStockSlopePrint(p:WaveCouplingParams) {
+function isStockSlopeConfiguration(p:WaveCouplingParams) {
   return p.mode==='transverse' && p.direction==='right' && p.causalFront===false
     && p.amplitude===.6 && p.frequency===.8 && p.wavelength===2.4 && p.probeX===1.5;
 }
@@ -184,7 +184,7 @@ function printSlopeCaption(q:DiagramPrimitive,p:WaveCouplingParams):DiagramPrimi
   return q;
 }
 export function waveExport(s:WaveCouplingState,p:WaveCouplingParams):DiagramIR{
-  const stock=isStockSlopePrint(p);
+  const stock=isStockSlopeConfiguration(p);
   return {width:1000,height:640,viewBox:waveDiagramBounds(p),title:p.mode==='doppler'?'运动波源因果波前与马赫包络':p.mode==='interference'?'双波源等相位波前及干涉条纹':p.mode==='standing'?'驻波波节、包络与质点振动':'行波空间波形与实际质点采样',primitives:waveDiagramScene(s,p).filter(m=>m.primitive.kind!=='text'||!m.primitive.text.startsWith('屏幕热色')).map(m=>stock?printSlopeCaption(m.primitive,p):m.primitive),metadata:{model:'wave-vibration-coupling',mode:p.mode,t:String(s.t),notes:'二维等幅标量波示意；空间图 y(x,t) 与时间图 yP(t) 各有坐标。导出保留等相位线和条纹，不含瞬时位移热图。'}};
 }
 type Safe={left:number;right:number;top:number;bottom:number};
@@ -217,6 +217,25 @@ function slopePaintLanes(p:WaveCouplingParams,m:ReturnType<typeof createWorldMap
   return {safe,waveLeft,a,tickRow:waveBottom+(historyCaption-waveBottom)*.46};
 }
 
+function fileSlopePaintLanes(ctx:CanvasRenderingContext2D,p:WaveCouplingParams,m:ReturnType<typeof createWorldMapper>){
+  // The exact standalone file lesson only. Ordinary studio, direct/Story
+  // presentations and http-hosted views own their existing renderer paths.
+  if(!isStockSlopeConfiguration(p)||ctx.canvas?.dataset?.testid!=='sf-canvas'
+    ||ctx.canvas.ownerDocument?.location?.protocol!=='file:')return undefined;
+  const lanes=slopePaintLanes(p,m,{markScale:1,obstacles:[]});
+  const crestBottom=m.toY(-lanes.a),historyCaption=m.toY(-lanes.a-.46);
+  ctx.save();
+  ctx.font='11px system-ui';
+  const tickHalf=ctx.measureText('-4').width/2;
+  const amplitudeWidth=Math.max(ctx.measureText('-0.60').width,ctx.measureText('0.60').width);
+  ctx.restore();
+  // Leave the historical layout alone if the actual rendered plot cannot
+  // provide both lanes. Do not shrink print, physical strokes or labels.
+  if(lanes.tickRow-crestBottom<14||historyCaption-lanes.tickRow<14
+    ||lanes.waveLeft-amplitudeWidth-tickHalf-15<10)return undefined;
+  return lanes;
+}
+
 export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingState,p:WaveCouplingParams,v:Viewport,layers:ReadonlySet<string>){
   const m=createWorldMapper(v),paper=v.theme==='projector',colors:Record<Tone,string>=paper?{axis:'#64748b',ink:'#0f172a',muted:'#475569',wave:'#0369a1',ghost:'#a16207',probe:'#be185d',velocity:'#047857',source:'#92400e',node:'#be123c',antinode:'#047857',front:'#b45309'}:{axis:'#52677f',ink:'#e2e8f0',muted:'#9aadc3',wave:'#67e8f9',ghost:'#fbbf24',probe:'#f472b6',velocity:'#4ade80',source:'#f8cc87',node:'#fda4af',antinode:'#86efac',front:'#fbbf24'};
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
@@ -232,7 +251,7 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
   const slope=p.mode==='transverse'?(v as W01PresentationViewport).w01SlopePresentation:undefined;
   const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):1;
   const scaled=(px:number)=>Math.round(px*factor*100)/100;
-  const lanes=slope?slopePaintLanes(p,m,slope):undefined;
+  const lanes=slope?slopePaintLanes(p,m,slope):fileSlopePaintLanes(ctx,p,m);
   for(const [i,{primitive:q,tone,fill,slot}] of waveDiagramScene(s,p,layers).entries()){
     const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wave'&&lineMode(p)?2.9:tone==='axis'?1:tone==='muted'?1:1.6;
     ctx.globalAlpha=p.mode==='interference'&&tone==='wave'?.27:tone==='muted'?.8:1;
@@ -268,5 +287,5 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
     else if(q.kind==='polyline'||q.kind==='trajectory'){if(q.points.length<2)continue;ctx.setLineDash(q.dashed?[5,4]:[]);const a=m.toScreen(q.points[0]!.x,q.points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const b of q.points.slice(1)){const t=m.toScreen(b.x,b.y);ctx.lineTo(t.x,t.y);}ctx.stroke();ctx.setLineDash([]);}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));}
   }
-  ctx.globalAlpha=1;ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,lanes?.safe);ctx.restore();
+  ctx.globalAlpha=1;ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,slope?lanes?.safe:undefined);ctx.restore();
 }

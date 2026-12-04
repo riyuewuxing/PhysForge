@@ -24,12 +24,13 @@ const title={x:290.5,y:49,width:449,height:56};
 const bigTitle={x:508,y:73,width:884,height:102};
 const scope=(v:Viewport,markScale:number,obstacles:LabelObstacle[])=>({...v,w01SlopePresentation:{markScale,obstacles}});
 
-function render(s:WaveCouplingState,v:Viewport){
+function render(s:WaveCouplingState,v:Viewport,host?:{testid:string;protocol:string},params=p){
   const text:Glyph[]=[],strokes:{color:string;path:Dot[]}[]=[],fills:{color:string;path:Dot[]}[]=[];
   let path:Dot[]=[];
   type Style={font:string;fillStyle:string;strokeStyle:string;lineWidth:number;textBaseline:string;textAlign:string;globalAlpha:number;shadowBlur:number;shadowColor:string;lineCap:string;lineJoin:string};
   const stack:Style[]=[];
   const ctx={
+    canvas:host?{dataset:{testid:host.testid},ownerDocument:{location:{protocol:host.protocol}}}:undefined,
     font:'10px sans-serif',fillStyle:'#000000',strokeStyle:'#000000',lineWidth:1,textBaseline:'alphabetic',
     textAlign:'start',globalAlpha:1,shadowBlur:0,shadowColor:'',lineCap:'butt',lineJoin:'miter',
     save(){
@@ -52,7 +53,7 @@ function render(s:WaveCouplingState,v:Viewport){
       text.push({text:value,x,y,font,width:Math.min(this.measureText(value).width,maxWidth??Infinity)});
     }
   };
-  renderWaveDiagram(ctx as unknown as CanvasRenderingContext2D,s,p,v,layers);
+  renderWaveDiagram(ctx as unknown as CanvasRenderingContext2D,s,params,v,layers);
   return {text,strokes,fills};
 }
 const glyph=(texts:Glyph[],s:string)=>texts.find(g=>g.text===s)!;
@@ -104,5 +105,32 @@ describe('W01 exact slope-rule direct classroom annotations',()=>{
     }
     const zero=render({...state(exactFrames[0]),probeVelocityY:0},view);
     expect(zero.fills.some(f=>f.color===green)).toBe(false);
+  });
+});
+
+describe('W01 exact stock file-origin label remedy',()=>{
+  const file={testid:'sf-canvas',protocol:'file:'};
+  const view=fitWaveViewport(p,base(960,450,1),{left:26,right:934,top:28,bottom:422})!;
+  it('uses the natural labels-only lanes when the actual file Canvas fits',()=>{
+    const q=state(exactFrames[0]),before=render(q,view),after=render(q,view,file),m=createWorldMapper(view);
+    expect(after.strokes).toEqual(before.strokes);expect(after.fills).toEqual(before.fills);
+    expect(after.text.map(q=>q.text)).toEqual(before.text.map(q=>q.text));
+    const tick=after.text.filter(q=>/^-?[0-4]$/.test(q.text));
+    expect(tick).toHaveLength(9);
+    expect(new Set(tick.map(q=>q.y)).size).toBe(1);
+    expect(tick.every(q=>q.font===11&&q.y>m.toY(-.6)+14&&q.y<m.toY(-1.06)-14)).toBe(true);
+    const amps=after.text.filter(q=>q.text==='0.60'||q.text==='-0.60');
+    expect(amps).toHaveLength(2);
+    expect(amps.every(q=>q.x+q.width/2<m.toX(-4)-10&&q.font===11)).toBe(true);
+  });
+  it('keeps ordinary browser, HTTP singlefile, too-small, and changed-frequency paths exact',()=>{
+    const q=state(exactFrames[0]);
+    for(const host of [{testid:'simulation-canvas',protocol:'file:'},{testid:'sf-canvas',protocol:'https:'}]){
+      expect(render(q,view,host)).toEqual(render(q,view));
+    }
+    const v=base(280,140,1);
+    expect(render(q,v,file)).toEqual(render(q,v));
+    const other={...p,frequency:.9},s=createInitialState(other);
+    expect(render(s,view,file,other)).toEqual(render(s,view,undefined,other));
   });
 });

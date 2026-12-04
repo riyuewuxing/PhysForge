@@ -1,0 +1,67 @@
+name: V4 W01 Luna-A file-origin stock-only ink separation
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a-w01-slope]
+    paths:
+      - 'scripts/v4-w01-luna-a-slope-file-ink.mjs'
+      - '.github/workflows/v4-w01-luna-a-slope-file-ink.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-offline:
+    if: github.ref == 'refs/heads/cloud/v4-dot-luna-a-w01-slope'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Exact W01 local tests and typecheck
+        run: |
+          mkdir -p artifacts/v4-w01-luna-a-slope-file-ink
+          pnpm exec vitest run simulations/wave-vibration-coupling/diagram.slopePresentation.test.ts simulations/wave-vibration-coupling/diagram.slopePrint.test.ts --reporter=verbose --reporter=json --outputFile=artifacts/v4-w01-luna-a-slope-file-ink/vitest.json
+          pnpm --filter @physforge/simulations typecheck
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-w01-luna-a-slope-boundaries
+          repository: riyuewuxing/PhysForge
+          run-id: 47415516675
+          github-token: ${{ github.token }}
+          path: artifacts/w01-r1
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47413324333
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner-local CJK and Chrome
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-w01-luna-a-slope-file-ink/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-w01-luna-a-slope-file-ink/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: 'Native file origin: compare verified old HTML to one local model build, same JSON'
+        timeout-minutes: 6
+        run: |
+          node --check scripts/v4-w01-luna-a-slope-file-ink.mjs
+          node scripts/v4-w01-luna-a-slope-file-ink.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w01-luna-a-slope-file-ink
+          path: artifacts/v4-w01-luna-a-slope-file-ink/
+          if-no-files-found: warn
+          retention-days: 14
