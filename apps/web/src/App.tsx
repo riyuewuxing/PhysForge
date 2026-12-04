@@ -103,12 +103,15 @@ const ClassroomApp: React.FC = () => {
     if(window.matchMedia('(max-height: 440px)').matches&&current.selectedPluginId==='em-induction-double-rod')current.setOscilloscopeCollapsed(true);
   },[]);
   const [portraitViewport,setPortraitViewport]=useState(()=>window.matchMedia('(orientation: portrait)').matches);
+  const wideLandscapeQuery = '(min-width: 1600px) and (orientation: landscape)';
+  const [wideLandscapeViewport,setWideLandscapeViewport]=useState(()=>window.matchMedia(wideLandscapeQuery).matches);
   useEffect(()=>{
     const query=window.matchMedia('(orientation: portrait)');
-    const sync=()=>setPortraitViewport(query.matches);
-    sync();query.addEventListener('change',sync);
-    return ()=>query.removeEventListener('change',sync);
-  },[]);
+    const wide=window.matchMedia(wideLandscapeQuery);
+    const sync=()=>{setPortraitViewport(query.matches);setWideLandscapeViewport(wide.matches);};
+    sync();query.addEventListener('change',sync);wide.addEventListener('change',sync);
+    return ()=>{query.removeEventListener('change',sync);wide.removeEventListener('change',sync);};
+  },[wideLandscapeQuery]);
   const [labFrames, setLabFrames] = useState<readonly RecordedTelemetryFrame[]>([]);
   const [presenterSession, setPresenterSession] = useState(() => new URLSearchParams(window.location.search).get('session'));
   const [presenterError, setPresenterError] = useState<string | null>(null);
@@ -200,7 +203,10 @@ const ClassroomApp: React.FC = () => {
   const densePresentationLayout = portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   const reservePresentationTitle = portraitMechanicsLayout || ['thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
-  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
+  // On big landscape M07 Story, the overlay hides the sweep's right plotted endpoint.
+  const dockTurntableStorySweep = wideLandscapeViewport && store.appMode === 'story' &&
+    plugin.meta.id === 'mech-conical-turntable' && store.params.mode === 'turntable-dual' && store.activeLayers.includes('sweep');
+  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || dockTurntableStorySweep || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
   // The Hohmann card has two stacked formulas plus a three-row readout.
   // Recover vertical padding only in its portrait dock; the math stays full size.
   const compactHohmannPortrait = dockPresentationFormula && portraitViewport &&
