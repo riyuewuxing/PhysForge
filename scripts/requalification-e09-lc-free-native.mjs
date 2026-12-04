@@ -333,15 +333,86 @@ async function fileCase(p){
  assert.ok(report.file.singleStep.formulas.some(x=>x.includes('i='+s.state.currentI.toFixed(3))&&x.includes('q='+s.state.chargeQ.toFixed(3))));
  // The unmodified native Reset control was already separately accepted against the R1 file.
 }
+
+// This focused tail uses the exact candidate dist; no continuous playback, full-screen,
+// file export, plotting matrix or circuit-layer retest is run in this scope.
+async function energyOnly(p){
+ await open(p);
+ const step=p.locator('[data-testid=topbar] [data-testid=btn-step]');
+ for(let i=1;i<=7;i++){
+  await step.click();
+  await wait(p,i/60-1e-9);
+ }
+ const held=await synchronized(p);need(held.state.t,7/60,1e-9,'frozen setup by real Step control');
+ const panel=by(p,'right-control-panel'),detail=panel.locator('details').first();
+ if(await detail.getAttribute('open')===null)await detail.locator('summary').click();
+ const toggle=panel.getByLabel('电磁能与功—热账本',{exact:true});
+ await toggle.scrollIntoViewIfNeeded();assert.equal(await toggle.isChecked(),true);
+ const inspect=async state=>{
+  await settle(p);const d=await painted(p);
+  const scale=.24*Math.min(d.view.width,d.view.height)*d.view.scale;
+  const same=(n,w)=>Math.abs(n/scale-w)<.025;
+  const energyOutlines=d.rects.filter(l=>same(l.b.x-l.a.x,.52)&&same(l.b.y-l.a.y,1.43)&&['#94a3b8','#475569'].includes(l.color));
+  const plates=d.rects.filter(l=>same(l.b.x-l.a.x,.52)&&same(l.b.y-l.a.y,.05));
+  const coil=d.traces.filter(x=>x.kind===81);
+  const bc=await p.evaluate(async action=>{
+   const el=document.querySelector('[data-testid=simulation-canvas]'),w=el.width,h=el.height,
+    rgba=el.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+   const sig=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',rgba))).map(b=>b.toString(16).padStart(2,'0')).join('');
+   if(action==='before')window.__e09HeldLayerBuffer=rgba;
+   const ref=window.__e09HeldLayerBuffer;
+   let n=0,loX=w,loY=h,hiX=-1,hiY=-1;
+   for(let i=0;i<rgba.length;i+=4){
+    if(rgba[i]===ref[i]&&rgba[i+1]===ref[i+1]&&rgba[i+2]===ref[i+2]&&rgba[i+3]===ref[i+3])continue;
+    const j=i/4,x=j%w,y=Math.floor(j/w);n++;
+    loX=Math.min(loX,x);loY=Math.min(loY,y);hiX=Math.max(hiX,x);hiY=Math.max(hiY,y);
+   }
+   return {directRgbaSHA256:sig,pixelsChanged:n,diffBbox:n?[loX,loY,hiX+1,hiY+1]:null,width:w,height:h};
+  },state);
+  const labels=d.labels.filter(x=>/^(?:电磁储能|电场能|磁场能|焦耳热|标尺|储能|初始)/.test(x.s));
+  const file=await photo(p,'isolated-energy-layer-'+state);
+  return {checked:await toggle.isChecked(),raw:bc,file,state:d.state,view:d.view,stage:d.canvas,energyOutlines,capacitorPlateStrokes:plates,coil,labels};
+ };
+ report.independentEnergyLayer={fixture:held};
+ const L=report.independentEnergyLayer;
+ L.before=await inspect('before');
+ await toggle.uncheck();
+ try{L.off=await inspect('off');}
+ finally{await toggle.check();}
+ L.restored=await inspect('restored');
+ assert.deepEqual([L.before.checked,L.off.checked,L.restored.checked],[true,false,true]);
+ const basic=x=>[x.stage,x.state,x.view,x.capacitorPlateStrokes,x.coil];
+ assert.deepEqual(basic(L.off),basic(L.before),'energy toggle does not act on capacitor plates, coil, camera or physics');
+ assert.deepEqual(basic(L.restored),basic(L.before));
+ assert.equal(L.before.capacitorPlateStrokes.length,2);
+ assert.equal(L.before.coil.length,1);
+ assert.deepEqual([L.before.energyOutlines.length,L.off.energyOutlines.length,L.restored.energyOutlines.length],[3,0,3]);
+ assert.deepEqual(L.restored.energyOutlines,L.before.energyOutlines);
+ assert.ok(L.before.labels.length>=5);
+ assert.deepEqual(L.off.labels,[]);
+ assert.deepEqual(L.restored.labels,L.before.labels);
+ assert.ok(L.off.raw.pixelsChanged>1500);
+ assert.equal(L.restored.raw.pixelsChanged,0);
+ assert.equal(L.restored.raw.directRgbaSHA256,L.before.raw.directRgbaSHA256);
+ assert.equal((await synchronized(p)).state.t,held.state.t);
+}
+
 try{
  assert.match(product??'',/^[a-f0-9]{40}$/);
- if(scope==='web'){
+ if(scope==='web'||scope==='layer'){
   const d=JSON.parse(fs.readFileSync(path.join(dist,'t02-build-provenance.json'),'utf8'));report.build=d;
-  assert.equal(d.source,product);assert.equal(d.run,process.env.GITHUB_RUN_ID);assert.equal(d.harness,source);assert.equal(sha(fs.readFileSync(path.join(dist,'index.html'))),d.indexSha256);assert.equal(sha(JSON.stringify(files(dist))),d.distSha256);
+  assert.equal(d.source,product);
+  if(scope==='layer'){
+   assert.equal(d.run,'47424414754');assert.equal(d.harness,'54e38a19f0d9285b63e927625622b35a71b963bc');
+   assert.equal(d.distSha256,process.env.PHYSFORGE_E09_EXACT_INVENTORY);
+  }else{assert.equal(d.run,process.env.GITHUB_RUN_ID);assert.equal(d.harness,source);}assert.equal(sha(fs.readFileSync(path.join(dist,'index.html'))),d.indexSha256);assert.equal(sha(JSON.stringify(files(dist))),d.distSha256);
   ({origin,server}=await startDistServer());
  }
  browser=await chromium.launch({headless:true});report.browser=browser.version();
- if(scope==='file'){
+ if(scope==='layer'){
+  const {p,c}=await context({width:1280,height:720});
+  try{await phase('isolated-actual-energy-layer-only',p,()=>energyOnly(p));}finally{await c.close();}
+ }else if(scope==='file'){
   const {p,c}=await context({width:1280,height:720},true);try{await phase('disconnected-file-changed-ideal-energy-formula-only',p,()=>fileCase(p));}finally{await c.close();}
  }else{
   const {p,c}=await context({width:1280,height:720},false,true);const video=p.video();
