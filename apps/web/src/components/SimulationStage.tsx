@@ -1709,6 +1709,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
 
     const { effectiveVp: vp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);
+    if (canvas.dataset.m11FollowCardLayout && (drawState === null || p.meta.id !== 'mech-shm-resonance' || pm.mode !== 'pendulum-compare' ||
+        latestRef.current.activeFrameId !== 'shm-bob' || latestRef.current.presentationMode)) delete canvas.dataset.m11FollowCardLayout;
     let atwoodHud: ReturnType<typeof b4AtwoodStudioHudLanes> | undefined;
     const presentationBounds=latestRef.current.presentationMode?presentationDiagramBounds(p.meta.id,pm):null;
     if(presentationBounds){
@@ -1787,12 +1789,39 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const presentationReadoutArea = p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
         : p.meta.id === 'stse-gravity-assist-rendezvous' ? orbitReadoutLaneRef.current : collisionReadoutLane;
+      // The normalized M11 reference circle is not physical apparatus. In
+      // Bob-follow studio only, offer a measured, unobstructed HUD lane.
+      // The effective world transform above still owns every physical point.
+      const m11Follow = p.meta.id === 'mech-shm-resonance' && pm.mode === 'pendulum-compare' &&
+        latestRef.current.activeFrameId === 'shm-bob' && !latestRef.current.presentationMode && layerSet.has('referenceCircle');
+      const m11FollowHost = m11Follow ? (() => {
+        if (masked || showFbd || strobe || scrub !== null || measureTool !== 'none') return undefined;
+        const shell = canvas.closest('[data-testid="app-shell"]');
+        const box = canvas.getBoundingClientRect();
+        if (!shell || box.width <= 0 || box.height <= 0 || box.top < 0 || box.left < 0 ||
+          box.bottom > window.innerHeight + 2) return undefined;
+        const sx = vp.width/box.width, sy = vp.height/box.height;
+        const obstacles: LabelObstacle[] = [];
+        const selectors = ['left-catalog-sidebar','right-control-panel','floating-scope-dock','btn-expand-oscilloscope',
+          'stage-tool-dock','tools-menu','excalidraw-overlay'];
+        for (const node of shell.querySelectorAll(selectors.map(id => '[data-testid="'+id+'"]').join(','))) {
+          const r = node.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0 && r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top) {
+            obstacles.push({ x: ((r.left+r.right)/2-box.left)*sx, y: ((r.top+r.bottom)/2-box.top)*sy,
+              width: r.width*sx, height: r.height*sy });
+          }
+        }
+        // The ordinary lock badge occupies y=10..32, or y=42..64 when
+        // stacked below the FBD badge. Keep the card under both lanes.
+        return { area: { left: 12, right: Math.min(vp.width, (window.innerWidth-box.left)*sx)-12, top: 72 }, obstacles };
+      })() : undefined;
       if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
         (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels);
       } else {
-        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea,
+        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
+          ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles } : {}),
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...(p.meta.id==='mech-dynamic-equilibrium'?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
