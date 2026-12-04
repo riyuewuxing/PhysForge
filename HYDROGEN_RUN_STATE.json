@@ -4,22 +4,36 @@
   "branch": "cloud/v4-chat-hydrogen-m04",
   "base_sha": "70d3809e800b00bfe41714dc42a878e010803d99",
   "task_id": "PF-V4-H-M04-04",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-04T13:33:00Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-04T13:39:22Z",
   "t0_local": "2026-12-04T21:06:03+08:00",
-  "latest_product_sha": null,
-  "last_evidence": [],
+  "t2_local": "2026-12-04T21:39:22+08:00",
+  "latest_product_sha": "7f2d4493c9eff45e11b335e77eb3f66ee504dde2",
+  "last_evidence": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47344925031",
+    "job:build=145081998803",
+    "job:m04-qualification-flat-throw-onto-37deg=145082600416",
+    "job:m04-qualification-semicircle-trough-hit=145082600233",
+    "job:m04-qualification-oblique-safety-envelope=145082600426",
+    "job:m04-qualification-oblique-escape-rim=145082600441",
+    "artifact:hydrogen-m04-dist=15845293588",
+    "artifact:hydrogen-m04-build-evidence=15844734069",
+    "artifact:hydrogen-m04-flat-throw-onto-37deg=15846448212",
+    "artifact:hydrogen-m04-semicircle-trough-hit=15847073054",
+    "artifact:hydrogen-m04-oblique-safety-envelope=15846778139",
+    "artifact:hydrogen-m04-oblique-escape-rim=15847278869"
+  ],
   "completed": [
-    "Diagnosed real M04 baseline defects across 4 presets & 4K/1280p screenshots (4K fixed 13px fonts, label/line overlaps, missing velocity handle unit, missing rim escape boundary cue, dynamic velocity bounds scale drift, FBD label collision, and host terminal UI lock / uPlot flush gaps)",
-    "Fixed simulations/mech-projectile-coupling/diagram.ts, plugin.ts, and added targeted regression tests in engine.test.ts (17/17 + 73/73 contract tests passed locally)",
-    "Verified shared host minimal patch locally (terminal button disabled lock, single-step uPlot flush, projector FBD contrast) and reverted all shared files cleanly",
-    "Verified local exclusive matrix across all 4 presets (64 viewport/theme/mode combinations, interactions, FBD, reference frame, ruler/protractor, handle drag)"
+    "Requalified all 4 M04 presets (flat-throw-onto-37deg, semicircle-trough-hit, oblique-safety-envelope, oblique-escape-rim) in simulations/mech-projectile-coupling/{diagram.ts,plugin.ts,engine.test.ts} with zero engine.ts changes",
+    "Fixed 4K mark scaling, full geometric/host label obstacle avoidance, velocity handle m/s units, projectile identity vs vacuum reference point, right-rim x=2R escape boundary cue, R_max envelope range label, and static velocity-padded viewport bounds (no playback scale drift)",
+    "Verified shared host minimal patch locally (App.tsx terminal button disabled lock, SimulationStage.tsx single-step uPlot flush & FBD theme pass-through, AutoFbdOverlay.tsx projector contrast) and reverted all shared files cleanly for Sol review",
+    "Cloud GitHub Actions run 47344925031 passed 5/5 jobs on product SHA 7f2d4493c9eff45e11b335e77eb3f66ee504dde2; downloaded and verified all 6 artifacts (73/73 tests, 88 PNGs, 4 WebM videos, 64 matrix rows with 0 collisions/errors/outside requests) and visually inspected cloud originals"
   ],
   "remaining": [
-    "Run GitHub Actions cloud build & 4-preset matrix qualification on pushed SHA",
-    "Inspect cloud job results and artifacts, write docs/V4_CHAT_HYDROGEN_M04_HANDOFF.md, and persist STOPPED in HYDROGEN_RUN_STATE.json"
+    "Sol review & integration of proposed minimal shared patch in App.tsx, SimulationStage.tsx, and AutoFbdOverlay.tsx (documented in docs/V4_CHAT_HYDROGEN_M04_HANDOFF.md)",
+    "Sol global L3 integration & physical hardware monitor/projector verification (NOT_RUN)"
   ],
-  "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Push cloud/v4-chat-hydrogen-m04 and monitor GitHub Actions run to completion"
+  "all_assigned_tasks_done": true,
+  "stop_reason": "All PF-V4-H-M04-04 tasks completed and verified locally and on cloud GitHub Actions run 47344925031 (5/5 jobs passed, all 6 artifacts downloaded and visually inspected); formal handoff and STOPPED state persisted.",
+  "next_action": "Await Sol integration of cloud/v4-chat-hydrogen-m04 (7f2d4493) and review of proposed shared host minimal patch"
 }
