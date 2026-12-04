@@ -1,0 +1,64 @@
+name: V4 Dot Luna-B E04 capacitor follow-only witness
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-luna-b-e04-capacitor-follow.yml'
+      - 'scripts/requalification-e04-capacitor-follow.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-luna-b-e04-capacitor-follow-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  follow-only-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Download the exact already-qualified single-capacitor product build
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-luna-b-e04-exact-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47383100020
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Download the recorded runner CJK font
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Ensure Chromium is available
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Run only the capacitor rod-follow witness
+        run: node scripts/requalification-e04-capacitor-follow.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-E04-Luna-B-single-rod-capacitor-follow-only-${{ github.sha }}
+          path: artifacts/requalification-e04-capacitor-follow/
+          if-no-files-found: error
+          retention-days: 14
