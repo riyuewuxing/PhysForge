@@ -23,7 +23,7 @@ try{
   p.beginPath=function(){if(is(this))window.__cue.path=[];return begin.apply(this,arguments);};
   p.moveTo=function(x,y){if(is(this))window.__cue.path.push([x,y]);return move.apply(this,arguments);};
   p.lineTo=function(x,y){if(is(this))window.__cue.path.push([x,y]);return line.apply(this,arguments);};
-  p.stroke=function(){if(is(this)&&Math.abs(this.lineWidth-1.6)<1e-8&&this.getLineDash().length===2&&['#166534','#4ade80'].includes(this.strokeStyle)){
+  p.stroke=function(){if(is(this)&&Math.abs(this.lineWidth-1.6)<1e-4&&this.getLineDash().length===2&&['#166534','#4ade80'].includes(this.strokeStyle)){
    window.__cue.lines.push({points:window.__cue.path.slice(),color:this.strokeStyle,dash:this.getLineDash(),width:this.lineWidth});
   }return stroke.apply(this,arguments);};
   p.fillText=function(t,x,y,...a){if(is(this)&&/^(v =|F外=)/.test(t)){

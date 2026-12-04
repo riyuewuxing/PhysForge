@@ -70,7 +70,7 @@ jobs:
           else
             pnpm exec playwright install --with-deps chromium
           fi
-      - name: Inspect exact paused native fallback
+      - name: Inspect the actual wide native connector
         timeout-minutes: 5
         run: node scripts/requalification-e04-ideal-wide-connector.mjs
       - uses: actions/upload-artifact@v4
