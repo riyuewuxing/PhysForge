@@ -75,6 +75,8 @@ jobs:
           JS
       - name: Install Chromium for browser evidence
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Install Playwright ffmpeg for recorded playback
+        run: pnpm exec playwright install ffmpeg
       - name: Verify M02 physical branches in the browser
         run: node scripts/requalification-m02-branches.mjs
       - name: Capture full matrix and actual playback
