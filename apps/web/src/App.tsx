@@ -206,7 +206,14 @@ const ClassroomApp: React.FC = () => {
   // On big landscape M07 Story, the overlay hides the sweep's right plotted endpoint.
   const dockTurntableStorySweep = wideLandscapeViewport && store.appMode === 'story' &&
     plugin.meta.id === 'mech-conical-turntable' && store.params.mode === 'turntable-dual' && store.activeLayers.includes('sweep');
-  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || dockTurntableStorySweep || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
+  // W01's generated slope beat uses the whole real wave from -4 to +4 m.
+  // Dock only this witnessed Story chart; keep direct presentation and
+  // other beats' existing viewport choices.
+  const dockWaveSlopeStory = store.appMode === 'story' &&
+    storyDeck?.id === 'wave-vibration-coupling:presets' &&
+    (storyDeck.beats[store.storyBeatIndex]?.id === 'transverse-slope-rule' ||
+      (store.storyBeatIndex < 0 && store.activePresetId === 'transverse-slope-rule'));
+  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || dockTurntableStorySweep || dockWaveSlopeStory || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
   // The Hohmann card has two stacked formulas plus a three-row readout.
   // Recover vertical padding only in its portrait dock; the math stays full size.
   const compactHohmannPortrait = dockPresentationFormula && portraitViewport &&

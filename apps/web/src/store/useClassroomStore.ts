@@ -589,8 +589,15 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
   setAutoFreezeBadge: (autoFreezeBadge) => set({ autoFreezeBadge }),
   syncStoryParams: (modelId, params) => {
     if (get().isLessonTransitioning || get().selectedPluginId !== modelId || get().params === params) return;
+    // Keep an existing named preset only if this normalized publication
+    // leaves every parameter unchanged. Never infer or restore an ID from
+    // lookalike custom parameters after Story made a real edit.
+    const before = get().params;
+    const keys = Object.keys(before);
+    const unchanged = keys.length === Object.keys(params).length &&
+      keys.every(key => Object.hasOwn(params, key) && params[key] === before[key]);
     // Already normalized by the imperative stage; no reset/undo entry per animation frame.
-    set(s=>({ params, activePresetId: null, scrubTime: null,
+    set(s=>({ params, activePresetId: unchanged ? s.activePresetId : null, scrubTime: null,
       ...(modelId==='exp-mechanics-error-lab'&&s.params.scenario!==params.scenario?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(modelId,params)}:{}) }));
   },
   setStoryLayers: (modelId, layerIds) => {
