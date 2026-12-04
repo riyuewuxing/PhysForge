@@ -143,6 +143,142 @@ try{
   const initial=await read();
   assert.ok(initial&&initial.rodMode===rodMode&&initial.v1===v0&&initial.magneticB===B&&initial.railWidth===railWidth);
   assert.equal(initial.t,0);
+
+  // Preserve readable real-browser key frames for the transient (not just its endpoint).
+  await page.setViewportSize({width:1280,height:720});
+  await page.getByTestId('btn-reset-view').click();
+  await settle();
+  const keyFrames=[];
+  const keyframePlay=page.getByTestId('btn-play-pause');
+  const captureKeyframe=async(label)=>{
+    await settle();
+    const state=await read();
+    const file='E04-keyframe-'+label+'.png';
+    const bytes=await page.screenshot({path:path.join(out,file)});
+    report.photos[file]=digest(bytes);
+    keyFrames.push({label,physicalTimeS:state.t,state,file,sha256:digest(bytes)});
+  };
+  await captureKeyframe('initial');
+  for(const [label,targetS] of [['one-time-constant',0.125],['two-time-constants',0.25],['late-tail',2]]){
+    await keyframePlay.click();
+    await page.waitForFunction(t=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>=t,targetS,{timeout:12000});
+    await keyframePlay.click();
+    await page.waitForFunction(()=>document.querySelector('[data-testid=btn-play-pause]')?.getAttribute('aria-label')==='运行',undefined,{timeout:8000});
+    const state=await read();
+    assert.ok(state.t>=targetS&&state.rodMode==='single','key frame must be a real rendered capacitor state');
+    await captureKeyframe(label);
+  }
+  assert.equal(keyFrames.length,4);
+  assert.equal(keyFrames[0].physicalTimeS,0);
+  assert.ok(keyFrames[1].physicalTimeS>=0.125&&keyFrames[1].physicalTimeS<0.16);
+  assert.ok(keyFrames[2].physicalTimeS>=0.25&&keyFrames[2].physicalTimeS<0.3);
+  assert.ok(keyFrames[3].physicalTimeS>=2);
+  report.keyframes={tauS:0.125,frames:keyFrames,source:'live browser, actual rendered state, paused at each captured physical time'};
+
+  // Reset the simulation after the stepped visual captures, so the following
+  // independent continuous trace begins from the true initial state.
+  await page.getByTestId('btn-reset').click();
+  await page.waitForFunction(({rodMode,v0,B,railWidth})=>{
+    const s=JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null');
+    return s?.t===0&&s.rodMode===rodMode&&s.v1===v0&&s.magneticB===B&&s.railWidth===railWidth;
+  },{rodMode,v0,B,railWidth},{timeout:10000});
+  await settle();
+  const controlBaseline=await read();
+
+  // Verify all four actual E04 render layers at this single-capacitor initial state.
+  const detail=page.locator('[data-testid="right-control-panel"] details');
+  assert.equal(await detail.count(),1,'single-capacitor layer disclosure');
+  if(!await detail.evaluate(el=>el.open))await detail.locator('summary').click();
+  assert.equal(await detail.evaluate(el=>el.open),true);
+  const layerNames=['金属导轨与匀强磁场','导体棒与电路元件','感应电流方向箭头','安培力与外力矢量'];
+  report.layerInteractions=[];
+  for(const [index,label] of layerNames.entries()){
+    const input=page.getByLabel(label,{exact:true});
+    assert.equal(await input.count(),1,'exact E04 layer control: '+label);
+    assert.equal(await input.isChecked(),true,'layer initially visible: '+label);
+    const before=await canvas.screenshot();
+    const beforeHash=digest(before);
+    await input.uncheck();
+    await settle();
+    assert.equal(await input.isChecked(),false);
+    const hiddenState=await read();
+    assert.deepEqual(hiddenState,controlBaseline,'layer visibility cannot change physical state');
+    const hidden=await canvas.screenshot();
+    const hiddenHash=digest(hidden);
+    assert.notEqual(hiddenHash,beforeHash,'layer toggle must change actual canvas pixels: '+label);
+    const file='E04-layer-'+index+'-off-1280x720.png';
+    const pageBytes=await page.screenshot({path:path.join(out,file)});
+    report.photos[file]=digest(pageBytes);
+    await input.check();
+    await settle();
+    assert.equal(await input.isChecked(),true);
+    const restoredHash=digest(await canvas.screenshot());
+    assert.equal(restoredHash,beforeHash,'restoring layer must restore original canvas pixels: '+label);
+    report.layerInteractions.push({label,initiallyVisible:true,hidden:false,physicalStateUnchanged:true,canvasSha256:{visible:beforeHash,hidden:hiddenHash,restored:restoredHash},restoreExact:true,screenshot:file});
+  }
+  if(await detail.evaluate(el=>el.open))await detail.locator('summary').click();
+
+  // Wheel zoom and mouse pan must affect only the camera; reset returns the
+  // single-rod scene to its original view without touching simulated physics.
+  const zoomBadge=page.getByTestId('viewport-zoom-badge');
+  const baselineZoom=(await zoomBadge.textContent()||'').trim();
+  assert.equal(baselineZoom,'100%');
+  const baselineView=await canvas.getAttribute('data-induction-view');
+  assert.ok(baselineView,'camera state is exposed for exact view restoration');
+  const canvasBox=await canvas.boundingBox();
+  assert.ok(canvasBox&&canvasBox.width>300&&canvasBox.height>200);
+  const anchor={x:canvasBox.x+canvasBox.width*0.67,y:canvasBox.y+canvasBox.height*0.72};
+  await page.mouse.move(anchor.x,anchor.y);
+  await page.mouse.wheel(0,-120);
+  await page.waitForFunction(()=>Number.parseFloat(document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent||'0')>100,undefined,{timeout:8000});
+  await settle();
+  const zoomView=await canvas.getAttribute('data-induction-view');
+  const zoomState=await read();
+  assert.notEqual(zoomView,baselineView,'wheel zoom changes camera state');
+  assert.deepEqual(zoomState,controlBaseline,'wheel zoom cannot change physics');
+  const zoomShot='E04-wheel-zoom-1280x720.png';
+  report.photos[zoomShot]=digest(await page.screenshot({path:path.join(out,zoomShot)}));
+  await page.getByTestId('btn-reset-view').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent?.trim()==='100%',undefined,{timeout:8000});
+  await settle();
+  assert.equal(await canvas.getAttribute('data-induction-view'),baselineView,'view reset restores exact pre-zoom camera');
+  const afterZoomReset=await read();
+  assert.deepEqual(afterZoomReset,controlBaseline);
+
+  const panBox=await canvas.boundingBox();
+  assert.ok(panBox);
+  const start={x:panBox.x+panBox.width*0.24,y:panBox.y+panBox.height*0.72};
+  await page.mouse.move(start.x,start.y);
+  await page.mouse.down();
+  await page.mouse.move(start.x+36,start.y+22,{steps:6});
+  await page.mouse.up();
+  await settle();
+  const panView=await canvas.getAttribute('data-induction-view');
+  const panState=await read();
+  assert.notEqual(panView,baselineView,'drag changes camera state');
+  assert.deepEqual(panState,controlBaseline,'drag-pan cannot change physics');
+  const panShot='E04-mouse-pan-1280x720.png';
+  report.photos[panShot]=digest(await page.screenshot({path:path.join(out,panShot)}));
+  await page.getByTestId('btn-reset-view').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent?.trim()==='100%',undefined,{timeout:8000});
+  await settle();
+  assert.equal(await canvas.getAttribute('data-induction-view'),baselineView,'view reset restores exact pre-pan camera');
+  assert.deepEqual(await read(),controlBaseline);
+  report.viewportInteractions={viewport:[1280,720],zoom:{baselineZoom,changedView:zoomView!==baselineView,resetExact:true},pan:{changedView:panView!==baselineView,resetExact:true},physicsUnchanged:true};
+
+  // A readable contact sheet complements, but never replaces, the original PNGs.
+  const sheet=await browser.newPage({viewport:{width:1280,height:820},locale:'zh-CN'});
+  const tiles=keyFrames.map(frame=>{
+    const data=fs.readFileSync(path.join(out,frame.file)).toString('base64');
+    return '<figure><figcaption>'+frame.label+' · t='+frame.physicalTimeS.toFixed(3)+' s</figcaption><img alt="'+frame.label+'" src="data:image/png;base64,'+data+'"></figure>';
+  }).join('');
+  await sheet.setContent('<html><head><style>html,body{margin:0;background:#111827;color:#e5e7eb;font:16px system-ui}main{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}figure{margin:0;background:#0b1220;border:1px solid #334155;padding:6px}figcaption{height:24px;font-weight:600}img{display:block;width:100%;height:auto}</style></head><body><main>'+tiles+'</main></body></html>');
+  await sheet.waitForFunction(()=>[...document.images].every(img=>img.complete&&img.naturalWidth>0),undefined,{timeout:10000});
+  const sheetFile='E04-keyframe-contact-sheet.png';
+  const sheetBytes=await sheet.screenshot({path:path.join(out,sheetFile),fullPage:true});
+  report.photos[sheetFile]=digest(sheetBytes);
+  await sheet.close();
+
   await page.evaluate(()=>{
     const c=document.querySelector('[data-testid=simulation-canvas]'),a=window.__pfE04;
     a.pendingBodies=[];a.pendingLabels=[];a.frames=[];
