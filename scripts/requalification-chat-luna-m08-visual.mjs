@@ -1,3 +1,4 @@
+// Requalification candidate: all six presets, four CSS sizes, both themes and display modes.
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
