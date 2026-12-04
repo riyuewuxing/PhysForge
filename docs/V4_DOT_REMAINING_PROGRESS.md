@@ -22,3 +22,7 @@ undefined
 ### B4 原厂斜面撞击：模型局部修复整合
 
 合入经隔离验收的模型局部速度字、负零和打印标注改动，与当前共享 TikZ 旋转修复并存。原件及已保留红档：[B4 斜面回执](../simulations/mech-free-sandbox/V4_B4_INCLINE_LUNA_A_RECEIPT.md)，[隔离 durable 原件](https://github.com/riyuewuxing/PhysForge/tree/e056c8136e785b4c2c20563403cd5f12dee1035c/simulations/mech-free-sandbox/evidence/b4-incline)。独立看到 4K 速度标签清晰，未变的 m₂ 仍为 11 CSS px 且在浅底远读明显弱，留待总线实际改/复验，不增加严格数。R3 真实单步、图层恢复、双通道及 30.0° 可复用；不重做有效动力学。严格 **81/258**。
+
+### B4 原厂斜面滑块撞击严格云端签收
+
+[逐项 A–G](v4-b4-incline-dot-strict-cloud-closure.json)。原始 4K 质量标签空闲 18px、悬停 19px，纸底深色；四尺寸读回，未移手柄。复用并独立解码 41 帧原始运动录像、真实转移时钟、3.600 m 直尺、30.0° 量角、双图层、断网文件及真实打印源码。仅此预设严格签收，累计 **82/258（31.8%）**，剩 **176**。不代表 Android、投影实机、BYOK 或全局 L3。
