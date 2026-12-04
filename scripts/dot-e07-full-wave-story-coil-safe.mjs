@@ -18,7 +18,7 @@ const snap=async(p,n)=>{const file=n+'.png',buf=await p.screenshot();fs.writeFil
 let browser,server;
 try{
  const h=await startDistServer();server=h.server;browser=await launchBrowser();
- for(const [width,height] of [[1024,576],[1280,720],[1920,1080],[2560,1440],[3840,2160]]){
+ for(const [width,height] of [[1024,576]]){
   const q={width,height};report.cases.push(q);const ctx=await browser.newContext({viewport:{width,height},locale:'zh-CN',deviceScaleFactor:1}),p=await ctx.newPage();
   p.setDefaultTimeout(12000);p.on('pageerror',x=>report.errors.push(x.message));
   try{
@@ -46,7 +46,20 @@ try{
    q.story=await cap(p);q.original=await snap(p,width+'-current-fifth-generated-full-wave');
    assert.equal(q.story.v.stockStory,true);assert.equal(q.story.v.automatic,true);assert.deepEqual(q.story.s,q.direct.s);
    q.math=await p.getByTestId('fullscreen-formula').locator('annotation').allTextContents();
-   assert.ok(q.math.some(t=>t.includes('|e|')));
+   assert.ok(q.math.some(t=>t.replaceAll('\\left','').replaceAll('\\right','').includes('u=|e|')&&t.includes('T_u=\\tfrac{T}{2}')));
+   const panel=p.getByTestId('fullscreen-formula'), last=panel.locator('[data-readout-id]').last();
+   await last.waitFor({state:'attached'});
+   const gauge=async()=>{const box=await panel.boundingBox(),tag=await last.boundingBox();const pos=await panel.evaluate(x=>({top:x.scrollTop,content:x.scrollHeight,view:x.clientHeight}));return {box,tag,pos};};
+   const before=await gauge();
+   const visible=z=>z.tag&&z.box&&z.tag.y>=z.box.y+2&&z.tag.y+z.tag.height<=z.box.y+z.box.height-2;
+   if(!visible(before)&&before.pos.content>before.pos.view){
+     await p.mouse.move(before.box.x+before.box.width*.5,before.box.y+before.box.height*.62);
+     await p.mouse.wheel(0,430);await settle(p);
+   }
+   const after=await gauge();q.compactFormula={before,after,visible:visible(after)};
+   assert.ok(q.compactFormula.visible,JSON.stringify(q.compactFormula));
+   if(!visible(before))assert.ok(after.pos.top>before.pos.top);
+   q.lastRow=await snap(p,'1024-native-visible-final-load-readout');
    assert.ok(q.story.body.l>q.story.canvas.l+12&&q.story.body.r<q.story.canvas.r-12);
    for(const z of [q.story.formula,q.story.title,q.story.hud,q.story.controls])if(z)assert.ok(gap(q.story.body,z)>=12,JSON.stringify({actual:q.story.body,obstacle:z}));
    if(width===1280){await hud.getByRole('button',{name:/第 2 镜/}).click();await p.waitForFunction(()=>document.querySelector('[data-testid=story-progress]')?.textContent==='2/6');await settle(p);

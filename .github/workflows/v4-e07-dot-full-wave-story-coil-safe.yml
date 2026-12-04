@@ -1,4 +1,4 @@
-name: V4 E07 full-wave integrated actual formula, Story and coil
+name: V4 E07 actual compact formula visibility after true scroll
 on:
   push:
     branches: ['cloud/v4-dot-e07-full-wave-integrated']
