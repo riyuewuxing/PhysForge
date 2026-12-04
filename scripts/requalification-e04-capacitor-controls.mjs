@@ -311,10 +311,19 @@ try{
   assert.ok(spatial3d.pointCount>0);
   assert.ok(spatial3d.canvas.width>100&&spatial3d.canvas.height>100);
   assert.match(spatial3d.webglVersion,/WebGL/i);
-  assert.deepEqual(await read(),stateBefore3d,'Entering 3D view cannot advance the paused simulation');
+  const openToolsMenu=page.locator('[data-testid=tools-menu]');
+  if(await openToolsMenu.count()===1){
+    await toolMenuButton.click();
+    await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
+  }
+  const playPause=page.getByTestId('btn-play-pause');
+  assert.equal(await playPause.isVisible(),true,'topbar transport remains visibly available in actual 3D mode');
+  const pausedActionLabel=await playPause.getAttribute('aria-label');
+  assert.equal(pausedActionLabel,'运行','actual topbar transport must still indicate the simulation is paused in 3D');
+  report.spatial3D={controlAvailable:true,actualWebGL:true,sceneEvidence:spatial3d,
+    pausedActionLabel,pausedStateUnchanged:null,returnedTo2D:false,cameraViewRestoredExactly:null,
+    screenshots:['07-3d-actual-hybrid-scene.png']};
   await addShot(page,'07-3d-actual-hybrid-scene');
-  await toolMenuButton.click();
-  await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
   await toolMenuButton.click();
   await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=tools-menu]')),undefined,{timeout:8000});
   await page.getByTestId('btn-view-3d').click();
@@ -323,11 +332,16 @@ try{
   assert.deepEqual(await read(),stateBefore3d,'Returning to 2D from 3D must preserve exact physical state');
   const viewAfter3d=await view();
   assert.deepEqual(viewAfter3d,viewBefore3d,'2D camera must be restored exactly after a 3D detour');
-  await toolMenuButton.click();
-  await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
+  report.spatial3D.pausedStateUnchanged=true;
+  report.spatial3D.returnedTo2D=true;
+  report.spatial3D.cameraViewRestoredExactly=true;
+  const toolsMenuAfterReturn=page.locator('[data-testid=tools-menu]');
+  if(await toolsMenuAfterReturn.count()===1){
+    await toolMenuButton.click();
+    await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
+  }
   await addShot(page,'08-returned-to-2d');
-  report.spatial3D={controlAvailable:true,actualWebGL:true,sceneEvidence:spatial3d,pausedStateUnchanged:true,
-    returnedTo2D:true,cameraViewRestoredExactly:true,screenshots:['07-3d-actual-hybrid-scene.png','08-returned-to-2d.png']};
+  report.spatial3D.screenshots=['07-3d-actual-hybrid-scene.png','08-returned-to-2d.png'];
 
   assert.ok(report.referenceFrame.followRun?.passed,'actual rod-one following-frame pixel witness must be complete and stable: '+JSON.stringify(report.referenceFrame.followRun));
   assert.deepEqual(report.errors,[],'no page errors');
