@@ -50,7 +50,7 @@ jobs:
           fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m07-luna-a-friction-file/runner-cjk.txt
           grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m07-luna-a-friction-file/runner-cjk.txt
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
-      - name: Only stock friction disk: trusted file selection, signed forces, Step/Reset, actual scope
+      - name: 'Only stock friction disk: trusted selection, signed forces, Step/Reset, scope'
         timeout-minutes: 5
         run: |
           node --check scripts/v4-m07-luna-a-friction-file.mjs
