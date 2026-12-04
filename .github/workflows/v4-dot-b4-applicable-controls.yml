@@ -1,0 +1,54 @@
+name: V4 B4 two stock collision applicable live controls
+on:
+  push:
+    branches: ['cloud/verify-dot-b4-applicable-controls']
+    paths: ['.github/workflows/v4-dot-b4-applicable-controls.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preserved-dist-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47406679562
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify CJK font and Chromium
+        run: |
+          printf '%s  %s\n' 'b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a' artifacts/runner-fonts/NotoSansCJK-Regular.ttc | sha256sum -c -
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node scripts/requalification-b4-applicable-controls.mjs
+        timeout-minutes: 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b4-applicable-controls-native
+          path: artifacts/v4-b4-applicable-controls/
+          retention-days: 14
+          if-no-files-found: error
