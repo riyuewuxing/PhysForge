@@ -1,0 +1,52 @@
+name: V4 W01 real stock causal startup before and after true arrival
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-w01-causal-startup']
+    paths: ['.github/workflows/v4-w01-causal-startup-luna-a.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  w01-stock-causal-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Build only exact isolated Pages dist, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Actual short wavefront, native controls, and stock file
+        run: |
+          node --check scripts/dot-w01-causal-startup-native.mjs
+          node scripts/dot-w01-causal-startup-native.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w01-causal-startup-native-r1
+          path: artifacts/w01-causal-startup-native-r1/
+          if-no-files-found: warn
+          retention-days: 30
