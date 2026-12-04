@@ -1,6 +1,6 @@
 # em-ac-generator-rms / sine-ac-neutral-plane: isolated Luna-B native review
 
-**Checkpoint: R1 actual evidence and independent raw readbacks retained; R2 scientific wording/font native review complete as below; two shared geometry holds; final worksheet/load-only tail pending. Not strict and not an E05 wireframe / real-WebGL test.**
+**STOPPED: one stock model-local candidate accepted at the scoped gates below. Generated Story and coil-reference visual HOLD remain with root. No strict signoff.**
 Production `ee78f3842c3a0b81e32a50369ebac9943d557d67`, branch `cloud/v4-dot-e05-sine-neutral-luna-b`. Task calls this E05 track; actual registry/product heading is E07. The identity everywhere is the exact model and preset ID in this heading. No E05 `em-wireframe-rotation`, other presets, shared Stage/SDK, canonical ledger, main, device, Work or deploy.
 
 ## Accepted historical scope, exact readback and current missing gates
@@ -41,3 +41,42 @@ One source-pinned important desktop build; real 0.5× native time, pole/coil/vol
 - R2 load-only failure `22-genuine-load-R-adjusted.png` SHA `5bcd4c9cbf6e6c8ae75a075aa35ba46b7bc56310b5d5e176fd47e6e3f5c7fe7c`: true output 10 Ω remained, even after Tools closed. Source `RightControlPanel` plug-in numeric fields render only first three (N/B/S) as core; `freqHz` and `loadR` live under collapsed **更多参数与图层**. The old harness found an existing hidden DOM input but it was not physically interactable; R3 clicks its actual parent summary. Do not infer a broken user keyboard without the visible range trial.
 - Old SVG geometry/native download still actual, but independent inspection of `08-native-svg-preview.png` SHA `9894f8003115caa7c622229e0b95ae2924633cb7a54fe355482dbbdb3abb6d82` revealed literal TeX visible in `<text>`: `U_{\\rm rms}=8.89\\,\\mathrm V`. Keep exact negative image and XML; distinct print-readability hold, not fake SVG or incorrect voltage. Narrow R3 product `13f86cab103604b0a2bee2ca9ea2c09347b9da30` changes only that sine-only exported label to `Uᵣₘₛ = 8.89 V` with the exact chart anchor, math mark size, stock model parameters and all curve/coil geometry unchanged. Half-wave original label/coordinates and curve counts asserted as static negative, no redoing adjacent presets. One actual exported sine worksheet and one visible R slider; no second file/continuous/chart/Story/3D/layer route.
 - Durable **byte-for-byte** Git files copied from original R1 actual artifact: `simulations/em-ac-generator-rms/evidence/sine-ac-neutral-plane` (not generated again). Original movie SHA `8ce1512461e1d6548bd9fcc693a8c231f0073a9295fcfde46c7ffc0f08348acb`, actual phase trace SHA `d4f9ad01cf35323d5d3b1a2f4b0ce12874024393baadbf3604adbcac86b5bdde` and original negative-but-valid printed SVG SHA `acdb25ccbf0010e0ad31a5df9c93c9fe18b260501f0214830281b2a5124f64f7`. Their original raw ZIP stays indexed separately.
+
+## Terminal R3 exact load and printable SVG tail
+
+- [R3 47429512890](https://github.com/riyuewuxing/PhysForge/actions/runs/47429512890), harness `28e5b1f2f9ac2a1e0466f989ba3e7ec41d70c34e`, last scoped product `13f86cab103604b0a2bee2ca9ea2c09347b9da30`. [Built Web 15891597243](https://github.com/riyuewuxing/PhysForge/actions/runs/47429512890/artifacts/15891597243), 20,620,115 B ZIP `e526c953ff352c2ff4fe561a21ccf0ab463d31fcfa241bd7c80d025b9b49cba8`, CRC 648/648. Independent readback of 647 file hashes gave inventory `656279ffb5a6bb7feec5d7681f5fe4ad43fff694ed939128839671035f32e605`, index `01c4b9cdb3764b9993c98307d31e137d05a487d542cd967c78a5c89354558126`. [Native raw 15892311946](https://github.com/riyuewuxing/PhysForge/actions/runs/47429512890/artifacts/15892311946) 924920 B, ZIP `05bacb33a49defb17349c743e23fa8c50838d6bf4d697c2248688f33f5d7f870`, CRC 9/9; report `5602d02b2c8f8ffcb488fbeb22692eac21ee598c05235e884fb69ca11c8c3962`; test log and true export JPEG-free PNG/actual SVG retained. 
+- Physical R load slider through the actual initially closed **更多参数与图层**, true visible and focused input rect [1022,459.625,220,44] with real page center hit. Captured real trusted ArrowRight=10 followed by real trusted input/change=12, no pointer fallback invoked. At the actual t=0 held stock state V_rms=8.885765876 V unchanged, P_avg=7.8956835209→6.5797362674 W according to R ratio, true Canvas load 10→12 Ω and restored exact stock values. Original before `3a4ddc33dac642b5c22b36ef2389ac23ff04b0de4c368721e3010902ba54d047`, real desired R12 `892beb2ff340fd8f7dd9b5a37fedee63f3b187e1f5f6c9d43d9a59caa2c51b52`. The R1/R2 hidden input stops are retained and not product failures.
+- Real **download** `sine-neutral-worksheet-readable-rms.svg`, 4804 B SHA `918fde5b281f6c3278e1f7e868e52eab49d2fd9e3425f184848ae2f69e933cda`, native preview `32-native-readable-rms-SVG-preview.png` PNG SHA `9ed7cb674413e12fab0f8510ed250e1c90fc8948850aef8d210e77862b7b8ee8` (opened visually): the subscript and V are actually readable, no literal TeX escapes in print. True XML exactly the printed `Uᵣₘₛ = 8.89 V`, x459.014/y102.672/font-size13, original dimensions 900×520, both genuine 81-point graphs and 5-point coil, no script/bitmap, downloaded polylines byte-identical to preview points, and actual source e=0.00 V at t=0. R1 prior photograph was a different phase and not called a same-time shape match. Model diff changes only this sine textual mark relative to R2, exactly preserves plot/coil world geometry; actual isolated test verifies the non-sine half-wave mark and original geometry counts for that negative. No standalone re-export for this print-only delta and no separate TikZ engine/native test.
+- Independent 4K raster crop verification R1→R2, separate from CSS: neutral heading actual ink rows y316–329 → y311–331 (**14→21** rows); time axis y1608–1615 → y1603–1617 (**8→15** rows), actual original viewport, unchanged compact font baseline.
+
+### Durable originals
+
+Selected originals are committed at `simulations/em-ac-generator-rms/evidence/sine-ac-neutral-plane/`. These are exact bytes from the corresponding Actions artifact, not new screenshots or recompression. Remaining detailed originals/reports remain indexed above with their Actions archive provenance and retention.
+
+| Original file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `sine-real-coil-voltage-power.svg` | 4812 | `acdb25ccbf0010e0ad31a5df9c93c9fe18b260501f0214830281b2a5124f64f7` |
+| `actual-canvas-phase-sequence.json` | 111967 | `d4f9ad01cf35323d5d3b1a2f4b0ce12874024393baadbf3604adbcac86b5bdde` |
+| `stock-sine-native-real-browser.webm` | 2517680 | `8ce1512461e1d6548bd9fcc693a8c231f0073a9295fcfde46c7ffc0f08348acb` |
+| `21-new-online-near-or-first-nonneutral.png` | 442216 | `909ffbf7d829e6382a7cc3e90e644359e02328d29130660ffd9a37e362a885c4` |
+| `25-generated-sine-first-neutral.png` | 358449 | `2a9dd266c4b1cc39fe743f89b08b0bf79e2c70aa26dabadadf51955708f0cd2c` |
+| `16-4K-projector-direct.png` | 359081 | `74449ac6a0e27fe9e32b8d2fcda60055eeaace50b4e94d855ac5c62329f4a171` |
+| `26-new-disconnected-neutral-formula.png` | 153818 | `493a8177a48ff06eb5cb04763a18013c6a406a353dd6a38c72a3e4b6b8090cec` |
+| `09-coil-origin-translation-not-webgl.png` | 446196 | `f1d8f92bf466bece4236dbbf3920b4c88edf8ca2bc5bc93cdb1da9d1175c9728` |
+| `sine-neutral-worksheet-readable-rms.svg` | 4804 | `918fde5b281f6c3278e1f7e868e52eab49d2fd9e3425f184848ae2f69e933cda` |
+| `32-native-readable-rms-SVG-preview.png` | 17909 | `9ed7cb674413e12fab0f8510ed250e1c90fc8948850aef8d210e77862b7b8ee8` |
+| `31-visible-load-R12.png` | 451346 | `892beb2ff340fd8f7dd9b5a37fedee63f3b187e1f5f6c9d43d9a59caa2c51b52` |
+
+### A–G status for this one sine stock
+
+| Gate | Real outcome and boundary |
+| --- | --- |
+| A browser | Exact present day Workbench+ordinary presentation verified, genuine native model poses, actual generated first deck beat and successful return. Generated layout is not accepted. |
+| B sizing | 1024×576 compact, 1280×720 native, 3840×2160 Projector ordinary candidate captured/read. New-source 1920/2560 and physical projector/iPad/GPU not claimed, other themes/DPR not exhausted. |
+| C physics | Same source solver/presets throughout. Two cycles of old independently verified e/Φ/heat plus actual native 0/π/near-phase, voltage/power points and same numeric clocks. Volt RMS is distinguished from instantaneous voltage and from W; single-turn Wb distinct from NΦ. |
+| D continuous | One actual independently decoded user-browser VP9 distinguished from 129 physical phase states and real wall playback, all complete for representative sine, no replay in changed text/print package. Native coil is 2.5D Canvas, not a spatial GPU test. |
+| E visuals | Actual model-local scientific wording and readable new 4K glyphs, compact comparison and actual printable SVG; shared fullscreen generated and Coil-reference occlusions remain explicit HOLD with original pixels and exact geometry. |
+| F interaction | Trusted Play/Pause, fast/slow controls actually used at 0.5×/0.1×; exact Step/Reset, actual R control and return, two independent layers+byte restoration, V/V vs V/Wb plot, ordinary/fullscreen mode return, real frame selector/wheel/recenter, native SVG. Offline stock R1 Step/Reset and new R2 formula+Step proved separately at actual file origin. No non-applicable 3D scene, true authored camera, or sine-specific duty handle. No new Auto-FBD or arbitrary drag acceptance claimed. |
+| G rules | Model-only two files, no engine/preset/world geometry change. Narrow actual and static zero-field / non-sine negatives, print-only change and independent native readbacks. No canonical ledger or shared Stage/host edits, release/site/main/device/Work. |
+
+**Handoff**: ready for root model-local integration `simulations/em-ac-generator-rms/plugin.ts` blob `8fb130799371739af4051f1392bcd08d6421ff3d` plus `simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts` blob `86bbe409dbe30d83105163bc922ba0e0cba96325`. The two actual shared visual issues remain owned by root; shared unrectified inspector line is independently resolved on the root line, not validated by R2/R3's old shared host. Do not sign all mode/device work from this packet.
