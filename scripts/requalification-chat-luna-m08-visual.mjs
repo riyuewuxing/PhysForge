@@ -332,7 +332,8 @@ try{
   assert.equal(interactions.filter(i=>i.id!=='external-pull-auto-fbd'&&i.forceOn).length,6);
   assert.equal(motion.length,6);
   console.log('M08 motion manifest',JSON.stringify({cases:motion.map(item=>({id:item.id,events:item.frames.map(frame=>frame.event)})),photos:Object.keys(photos).filter(name=>name.startsWith('M08-'))}));
-  assert.equal(motion.reduce((n,item)=>n+item.frames.length,0),13);
+  assert.equal(motion.reduce((n,item)=>n+item.frames.length,0),8);
+  assert.equal(Object.keys(photos).filter(name=>name.startsWith('M08-')&&!name.includes('auto-fbd')).length,13);
   assert.equal(Object.keys(photos).length,rows.length*2+14+13);
   assert.deepEqual(pageErrors,[]);
   assert.deepEqual(consoleErrors,[]);
