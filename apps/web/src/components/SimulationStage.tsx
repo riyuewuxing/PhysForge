@@ -1650,8 +1650,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const generatorDeck=p.meta.id==='em-ac-generator-rms'?requestedStoryDeckRef.current:null;
     const generatorBeat=generatorDeck&&generatorDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const generatorStockStory=!!generatorDeck&&generatorDeck.id==='em-ac-generator-rms:presets'&&
-      generatorBeat?.id==='sine-ac-neutral-plane'&&generatorBeat.simAction==='reset-pause'&&!generatorBeat.camera&&
-      pm.waveform==='sine'&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      ((generatorBeat?.id==='sine-ac-neutral-plane'&&pm.waveform==='sine')||
+       (generatorBeat?.id==='full-wave-rectifier-rms'&&pm.waveform==='full-wave'))&&
+      generatorBeat.simAction==='reset-pause'&&!generatorBeat.camera&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const oldGeneratorStory=generatorStockStoryCameraRef.current;
     if(oldGeneratorStory&&(!generatorStockStory||cameraRef.current!==oldGeneratorStory.applied)){
@@ -1663,7 +1665,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         setZoomPercent(Math.round(100*oldGeneratorStory.original.scale/Math.max(1e-6,oldGeneratorStory.zoomBase)));
       }
     }
-    const generatorCoilRoom=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='sine'&&!latestRef.current.presentationMode&&
+    const generatorCoilRoom=p.meta.id==='em-ac-generator-rms'&&(pm.waveform==='sine'||pm.waveform==='full-wave')&&!latestRef.current.presentationMode&&
       !generatorDeck&&(latestRef.current.activeFrameId==='ground'||latestRef.current.activeFrameId==='coil-frame');
     const generatorAutomatic=p.meta.id==='em-ac-generator-rms'&&!userTransformedViewRef.current&&
       (!requestedStoryDeckRef.current||generatorStockStory)&&
