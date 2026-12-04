@@ -37,7 +37,11 @@ const reused={
     report:'df59bcd21f6acd15037f3e1d92fd97f0006ddad9e616ec2db8cc60f033e33227',
     named:'5eab6a78cafe65c9c0a2888df7c99520592c7b31dd7ca42054d11242b29b8fcd',
     custom:'98698fd4f3e024d4d1946e10e4375f1b42a158ee7b484db6a72c692b56a21651',
-    scope:'Prior verified named t=0 pixels, trusted actual drag/restore, real custom row hold; no video/native signed windows'}
+    scope:'Prior verified named t=0 pixels, trusted actual drag/restore, real custom row hold; no video/native signed windows'},
+  r3PreInputHold:{head:'98dcfca7ef66ef954d63f08df4a6cc4e794583be',run:47273521838,job:144841627918,artifact:15810949947,
+    zip:'b592f72e97d3b21585d2c741217458356382b878e91139d9594fc9de61fc65bb',
+    report:'b4bc964f7f408d97ccc3fb0f523b573960b3ecc095b35d6f25549649137047f5',
+    scope:'Both cases stopped at missing get locator before any interaction or native originals. Not a product or decoder hold.'}
 };
 const phases=[
   {id:'positive',sign:1,window:[.729,.831],priorIndex:47,priorTime:.7791666666666651,priorVy:3.015763582148442},
@@ -265,6 +269,7 @@ function installNative(){
   }
   window.__pfW01Native={snapshot,inputs,arm,status,prefix,confirm,finish,flush,startEdit,endEdit};
 }
+const get=(p,k)=>p.getByTestId(k);
 const latest=(p,fn,arg,timeout=10000)=>p.waitForFunction(fn,arg,{timeout});
 const peek=p=>p.evaluate(()=>window.__pfW01Native.snapshot());
 const freeze=({paint:{serial,...paint},...rest})=>({paint,...rest});
@@ -699,6 +704,11 @@ async function probeDrag(p,row,pick){
   };
 }
 function testOnly(){
+  const calls=[], select={}, controls={}, locators={'preset-select':select,'fullscreen-controls':controls};
+  const page={getByTestId(id){assert.equal(this,page);calls.push(id);return locators[id];}};
+  assert.equal(get(page,'preset-select'),select);
+  assert.equal(get(page,'fullscreen-controls'),controls);
+  assert.deepEqual(calls,['preset-select','fullscreen-controls']);
   assert.equal(spread([3,3,3]),0);assert.equal(spread([2,9]),7);
   assert.ok(half({left:10,right:33,top:4,bottom:28},{left:30,right:100,top:10,bottom:29})<0);
   assert.ok(half({left:10,right:27,top:4,bottom:28},{left:30,right:100,top:10,bottom:29})>0);
@@ -715,7 +725,7 @@ function testOnly(){
   assert.throws(()=>activeInk(Array.from({length:40},()=>({p:{x:24,y:44}})),{x:24,y:44},110));
   assert.throws(()=>assertZeroInk({frames:[{p:{x:24,y:64}}]},{x:24,y:44}));
   assert.doesNotThrow(()=>activeInk(Array.from({length:40},(_,i)=>({p:{x:24,y:44+3*i}})),{x:24,y:44},110));
-  console.log('W01 R3 static guard fixtures passed. Not browser qualification.');
+  console.log('W01 R4 static guard fixtures passed. Not browser qualification.');
 }
 async function main(){
   const report={source,scope,reused,priorPhaseWindows:phases,verdict:'NOT_RUN',cases:[],limits:[

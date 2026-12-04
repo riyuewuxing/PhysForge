@@ -1,9 +1,9 @@
-name: V4 W01 exact compact slope playback and probe-only continuity R3
+name: V4 W01 exact compact slope playback and probe-only continuity R4
 on:
   # Merely publishing the harness does not run it. The integrator opts into the
   # scoped run by adding/updating the exact build pin after artifact readback.
   push:
-    branches: ['cloud/verify-w01-slope-native-r3-0d40153c']
+    branches: ['cloud/verify-w01-slope-native-r4-0d40153c']
     paths:
       - '.github/workflows/v4-visual-requalification-w01-slope-native.yml'
 permissions:
@@ -161,7 +161,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-W01-slope-native-line-1280-r3
+          name: v4-W01-slope-native-line-1280-r4
           path: artifacts/requalification-w01-slope-native/
           if-no-files-found: error
           retention-days: 14
