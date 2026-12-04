@@ -32,6 +32,7 @@ type ProjectileStagePlugin=typeof import('../../../../simulations/mech-projectil
 type ProjectileSafeRect=import('../../../../simulations/mech-projectile-coupling/diagram.js').SafeRect;
 import type { BlockConveyorParams,BlockConveyorState } from '../../../../simulations/mech-block-conveyor/engine.js';
 import type {InductionParams,InductionState} from '../../../../simulations/em-induction-double-rod/engine.js';
+import { isStockConstantForceTwoRod } from '../../../../simulations/em-induction-double-rod/stockConstantForce.js';
 import { inductionForceReadoutLayout, isDrivenIdealSingleCapacitor } from '../../../../simulations/em-induction-double-rod/viewport.js';
 type InductionStagePlugin=typeof import('../../../../simulations/em-induction-double-rod/plugin.js').emInductionDoubleRodPlugin;
 type ContactStagePlugin=typeof import('../../../../simulations/mech-block-conveyor/plugin.js').mechBlockConveyorPlugin;
@@ -1346,10 +1347,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // Do not abruptly re-center an untouched, already running stock lesson
         // when only one edge reaches the lane. Manual, authored and fresh
         // layout camera ownership retain their existing behavior.
-        const edgeFollow=!fresh&&!inductionStoryAutomatic&&ss.t>0&&pp.rodMode==='double'&&pp.circuitLoad==='resistor'&&
+        const passiveUnequal=pp.rodMode==='double'&&pp.circuitLoad==='resistor'&&
           pp.railWidth===1.2&&pp.railWidth2===.6&&pp.magneticB===1.5&&pp.mass1===2&&pp.mass2===1&&
           pp.resistorR===1.5&&pp.rodResistance1===.5&&pp.rodResistance2===.5&&pp.externalForce===0&&
           pp.frictionMu===0&&pp.inclineDeg===0&&pp.v1Initial===4&&pp.v2Initial===0;
+        const edgeFollow=!fresh&&!inductionStoryAutomatic&&ss.t>0&&(passiveUnequal||isStockConstantForceTwoRod(pp));
         const next=model.fitInductionViewport(ss,pp,candidate,safe,edgeFollow);
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
