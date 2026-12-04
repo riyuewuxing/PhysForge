@@ -1,3 +1,4 @@
+import { isStockConstantForceTwoRod } from './stockConstantForce.js';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import {inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,inductionAnnotationWidth,inductionCapacitorWindowLabels,isDrivenIdealSingleCapacitor,type InductionSafeRect} from './viewport.js';
 import {drawInductionLabels,inductionSegmentBox,type InductionLabel} from './labelLayout.js';
@@ -562,6 +563,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
   },
   exportDiagramIR: (state, params) => {
     const g=inductionDiagramGeometry(state,params),current=inductionDiagramCurrent(state,params).current;
+    const currentStock=isStockConstantForceTwoRod(params);
     const primitives:DiagramPrimitive[]=g.rails.map(seg=>({kind:'line',x1:seg.start.x,y1:seg.start.y,x2:seg.end.x,y2:seg.end.y,strokeWidth:2}));
     for(const seg of [g.rod1,...(g.double?[g.rod2]:[])])primitives.push({kind:'line',x1:seg.start.x,y1:seg.start.y,x2:seg.end.x,y2:seg.end.y,strokeWidth:3});
     if(!g.double){
@@ -573,7 +575,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       primitives.push({kind:'circuitElement',element:battery?'battery':params.circuitLoad==='capacitor'?'capacitor':'resistor',
         x1:g.x2,y1:firstTerminalY,x2:g.x2,y2:-firstTerminalY,label:battery?'E':params.circuitLoad==='capacitor'?'C':'R'});
     }
-    for(const p of inductionFieldPoints(params))primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:params.magneticB>=0?'cross':'dot',radius:0.035});
+    for(const p of inductionFieldPoints(params))primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:params.magneticB>=0?'cross':'dot',radius:currentStock?6.5:0.035});
     if(Math.abs(current)>0.02)for(const [index,seg] of g.currentGuides.entries()){
       if(index===1&&!g.double)continue;
       const dx=seg.end.x-seg.start.x,dy=seg.end.y-seg.start.y,length=Math.hypot(dx,dy);
@@ -583,6 +585,10 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       primitives.push({kind:'arrow',x1:cx-dx*scale/2,y1:cy-dy*scale/2,x2:cx+dx*scale/2,y2:cy+dy*scale/2});
     }
     if(g.schematicStep)primitives.push({kind:'text',x:(g.minX+g.maxX)/2,y:Math.max(g.l1,g.l2)/2+0.2,text:'不同杆长 · 连接线为示意',align:'middle'});
+    if(currentStock){
+      const tags=[{x:g.x1,y:.73,text:'杆 1 · 恒力向右 6.0 N'},{x:g.x2,y:.73,text:'杆 2'},{x:(g.minX+g.maxX)/2,y:-.80,text:'× 磁场垂直纸面向里；箭头为实际电流方向'}];
+      for(const tag of tags)primitives.push({kind:'mathLabel',...tag,align:'middle',fontSize:15});
+    }
     const halfHeight=Math.max(g.l1,g.l2)/2+0.65;
     return {width:720,height:380,viewBox:{minX:g.minX-0.3,minY:-halfHeight,maxX:g.maxX+0.3,maxY:halfHeight},
       title:'电磁感应单杆双杆切割配图',primitives};

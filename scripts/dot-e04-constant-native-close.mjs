@@ -231,7 +231,9 @@ async function worksheet(p){
  },bytes.toString('utf8'));
  const f=await photo(p,'actual-native-constant-worksheet',preview);
  report.svg={held,name,file:f,bytes:bytes.length,sha:H(bytes),v};
- assert.ok(v.valid&&v.text.length>=3);assert.deepEqual(v.lines,v.live);
+ assert.ok(v.valid&&v.text.length===3&&v.text.some(x=>x.text.includes('6.0 N'))&&v.text.some(x=>x.text.includes('磁场')));assert.deepEqual(v.lines,v.live);
+ const marks=v.lines.filter(q=>Number(q['stroke-width'])===1.2);assert.equal(marks.length,42);assert.ok(marks.every(q=>Math.abs(q.x2-q.x1)>7&&Math.abs(q.y2-q.y1)>7));
+ assert.ok(v.airInk.every(q=>q.b[0]>0&&q.b[1]>0&&q.b[2]<720&&q.b[3]<380));
  const rods=v.lines.filter(l=>l.x1===l.x2&&Number(l['stroke-width'])===3).map(l=>({x:Number(l.x1),h:Math.abs(l.y1-l.y2),ys:[+l.y1,+l.y2]})).sort((a,b)=>b.h-a.h);
  const rails=v.lines.filter(l=>Number(l['stroke-width'])===2&&!l['marker-end']);
  const arrows=v.lines.filter(l=>l['marker-end']&&l.x1===l.x2),a=arrows.find(l=>Math.abs(l.x1-rods[0]?.x)<.002),b=arrows.find(l=>Math.abs(l.x1-rods[1]?.x)<.002);
@@ -283,9 +285,13 @@ try{
  }else{
   const {p,c}=await context();
   try{
-   await phase('actual-short-paused-axis-route',p,()=>webGraph(p));
-   if(report.graph?.s){
-    await phase('actual-held-three-mode-and-orbit',p,()=>spatial(p));
+   await phase('actual-held-three-mode-and-orbit',p,async()=>{
+     await open(p);const step=id(p,'topbar').getByTestId('btn-step');for(let i=0;i<8;i++)await step.click();await settle(p);
+     await spatial(p);
+     const {first,after}=report.spatial;assert.equal(first.data.automatic,true);assert.equal(after.after.data.automatic,false);
+     for(const q of [first,after.after])assert.ok(q.data.bounds.right+q.canvas[0]<q.panel[0]-8);
+   });
+   if(report.spatial?.back){
     if(await canvas(p).isVisible()){
      await phase('actual-held-constant-worksheet',p,()=>worksheet(p));
     }

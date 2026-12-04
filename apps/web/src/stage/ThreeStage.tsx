@@ -9,7 +9,7 @@ import { CameraMorphController, alignedCanvasViewport, liftPoint, projectCameraD
 import { spatialViewFromOrbit, type StorySpatialCommand, type PaintedSpatialCamera } from '../presentation/storyCamera.js';
 import { brushedCopperMaterial, magneticFluxMaterial, dielectricGlassMaterial, coilCopperMaterial, coilFluxCoreMaterial, coilFluxHaloMaterial, createParticleGlow, applyFluxEndpointFade, createMagneticBackdrop, e10ConductorRadius, e10CopperMaterial, e10FluxCoreMaterial, e10FluxHaloMaterial, e10GridLineGeometry } from './spatialMaterials.js';
 import { fitFusionSpatialFrame,projectFusionFrame } from './fusionFraming.js';
-import { inductionOpeningPoints, inductionOpeningSafeRect } from './inductionSpatialFrame.js';
+import { inductionOpeningPoints, inductionOpeningSafeRect, isStockInductionTeachingOpening } from './inductionSpatialFrame.js';
 import { E10ParticleProjection,e10FluxRole,e10ProjectedCloudOverlaps,e10FrameSamples,placeE10ScreenLabels,type E10FrameMode,type E10ScreenRect } from './e10SceneFocus.js';
 import { createPlanarFlagshipScene,fitB1SpatialFrame,b1ProjectedBounds,b1ProjectionFits } from './planarFlagshipScenes.js';
 import { b1FieldCaption,b1StateCaption,b1FrameBounds,b1SafeRect } from '../../../../simulations/em-bounded-magnetic-field/plugin.js';
@@ -593,7 +593,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     };
     // An authored E04 opening may fit the real circuit once its transition
     // settles. A teacher orbit/pan/zoom owns subsequent framing.
-    let inductionOpeningAuto=false,inductionOpeningKey='',inductionOpeningCheckedAt=-Infinity;
+    let inductionOpeningAuto=isInductionStage&&!exitCamera&&isStockInductionTeachingOpening(getFrameParams?.()??params),
+      inductionOpeningKey='',inductionOpeningCheckedAt=-Infinity;
     const lockInductionOpening=()=>{inductionOpeningAuto=false;dirty=true;};
     if(isInductionStage)controls.addEventListener('start',lockInductionOpening);
     const inductionOverlayRect=(testId:string)=>{
@@ -1056,7 +1057,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           dirty = true;
         } else if (target !== lastMorphTarget) {
           cancelFusionOrbitSettle();
-          if(isInductionStage){inductionOpeningAuto=false;inductionSafe=null;}
+          if(isInductionStage&&target===1){inductionOpeningAuto=false;inductionSafe=null;}
           if (target === 1 && morph.getMorphT() === 0 && !morph.isAnimating) {
             morph.syncFromOrbitPosition(camera.position, controls.target, camera.fov);
           }
@@ -1124,20 +1125,24 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       // callback that the adaptive frame guard is about to discard.
       if(changed&&!isBoundedStage&&!isTokamak3d&&!isMag3d)syncLatest();
       if(changed&&(isBoundedStage||isTokamak3d||isMag3d))dirty=true;
-      if(isInductionStage&&inductionOpeningAuto&&morph&&morph.getMorphT()===0&&!morph.isAnimating&&
+      if(isInductionStage&&inductionOpeningAuto&&isStockInductionTeachingOpening(frameParams)&&morph&&morph.getMorphT()===0&&!morph.isAnimating&&
           (now-inductionOpeningCheckedAt>=250||!inductionOpeningKey)){
         inductionOpeningCheckedAt=now;
         const w=renderer.domElement.clientWidth||width,h=renderer.domElement.clientHeight||height;
-        const safe=inductionOpeningSafeRect(w,h,inductionOverlayRect('fullscreen-formula'),
-          inductionOverlayRect('fullscreen-controls'),inductionOverlayRect('story-hud'));
+        const presentation=b1Policy.presentation;
+         const safe=inductionOpeningSafeRect(w,h,inductionOverlayRect(presentation?'fullscreen-formula':'right-control-panel'),
+           inductionOverlayRect(presentation?'fullscreen-controls':'floating-scope-dock'),presentation?inductionOverlayRect('story-hud'):null);
+         // Leave one orbit gesture of clearance for the stock perspective before
+         // a user takes authority; the real overlay bounds remain the metric.
+         const fit={...safe,right:safe.right-26,bottom:safe.bottom-14};
         const key=JSON.stringify([w,h,safe,frameParams,[...frameLayers]]);
         if(key!==inductionOpeningKey){
           inductionOpeningKey=key;inductionSafe=safe;
           const root=scene.getObjectByName('physforge-flagship-em-induction-double-rod');
           const points=root?inductionOpeningPoints(root):[];
-          if(points.length&&safe.right-safe.left>140&&safe.bottom-safe.top>140){
+          if(points.length&&fit.right-fit.left>140&&fit.bottom-fit.top>140){
             morph.syncFromOrbitPosition(camera.position,controls.target,camera.fov);
-            fitFusionSpatialFrame(morph,points,w,h,safe);
+            fitFusionSpatialFrame(morph,points,w,h,fit);
             controls.target.copy(morph.getOrbitTarget());controls.update();dirty=true;
           }
         }
