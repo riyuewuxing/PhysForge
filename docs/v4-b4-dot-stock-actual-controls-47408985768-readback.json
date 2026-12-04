@@ -1,0 +1,27 @@
+{
+  "status": "SCOPED ACTUAL B4 F CONTROL PASS FOR TWO STOCK ROWS; NO A–G PROMOTION",
+  "presets": [
+    "elastic-equal-mass",
+    "inelastic-collision"
+  ],
+  "reusedProduct": "71937f2a0b23b448e9d5a8d7a641b989628472db",
+  "build": {
+    "run": 47406679562,
+    "archive": 15879923556
+  },
+  "r1": {
+    "run": 47408440765,
+    "artifact": 15880362092,
+    "zipSha256": "a182fd3ebdc17980b3950683ea703ee419597cdef35972c03aa1b4dbdf284ebb",
+    "witness": "Both real m₂ pointer drags changed +0.5 at held t=0 and stock restored; first COM locator timed out because the menu was not open. Drag not replayed."
+  },
+  "r2": {
+    "run": 47408985768,
+    "source": "1ebf1df81834da9f65bec15333a2a6838dd0abc4",
+    "archive": 15881130922,
+    "zipSha256": "2c10629f61133646cfdf132069fbbbe9312aea6222ff07aaf61213a1eea5ab45",
+    "witness": "Actual COM shifts both balls by 56.1254 px (elastic) / 18.7085 px (e=0) with invariant separation and exact Ground return. Wheel changed camera 0.58→0.6496; actual pan +36/+20 CSS px and exact reset. Channel A changes to K independently of B/time; original plot has 4061 nontransparent backing pixels. Root opened COM/plot originals and CRC."
+  },
+  "remaining": "Intermediate-density changed visual witness and applicable measurement need reconciliation before strict. Hardware/BYOK/L3 remain unsigned.",
+  "strictAfter": 68
+}
