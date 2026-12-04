@@ -168,7 +168,7 @@ try{
     const c=m.qualifyingClusters[0];
     assert.ok(Math.abs(c.leftPagePixelColumn-expectedColumns[0])<=0.51,label+' left boundary must match the reviewed page columns: '+JSON.stringify(c));
     assert.ok(Math.abs(c.rightPagePixelColumn-expectedColumns[1])<=0.51,label+' right boundary must match the reviewed page columns: '+JSON.stringify(c));
-    assert.ok(Number.isFinite(c.weightedCentroidPageCssPx),label+' must have a weighted centroid');
+    assert.ok(Number.isFinite(c.weightedCentroidPagePixelColumn),label+' must have a weighted centroid');
     return c;
   };
 
@@ -202,7 +202,7 @@ try{
   const groundRod=validateRaster(groundRaw,'ground negative control',[595,606]);
   const groundShot=await addShot(page,'01-ground-paused-negative-control');
   report.ground={selector:groundSelector,state:groundState,view:groundView,rawCanvasRaster:groundRaw,
-    weightedCentroidPagePixelColumn:groundRod.weightedCentroidPageCssPx,screenshot:groundShot};
+    weightedCentroidPagePixelColumn:groundRod.weightedCentroidPagePixelColumn,screenshot:groundShot};
 
   await toolMenu.click();
   await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=tools-menu]')),undefined,{timeout:8000});
@@ -220,12 +220,12 @@ try{
     'rod-1 reference frame must render its own camera transform');
   const rodRaw=await measure();
   const rodCluster=validateRaster(rodRaw,'rod-1 paused conductor',[519,530]);
-  const negativeControlShift=groundRod.weightedCentroidPageCssPx-rodCluster.weightedCentroidPageCssPx;
+  const negativeControlShift=groundRod.weightedCentroidPagePixelColumn-rodCluster.weightedCentroidPagePixelColumn;
   assert.ok(Math.abs(negativeControlShift-76)<=3,
     'ground negative control must sit about 76 CSS px right of rod-1: '+negativeControlShift);
   const rodShot=await addShot(page,'02-rod1-paused-start');
   report.rod1={selector:rodSelector,state:rodState,view:rodView,rawCanvasRaster:rodRaw,
-    weightedCentroidCssPx:rodCluster.weightedCentroidPageCssPx,groundMinusRod1CssPx:negativeControlShift,screenshot:rodShot};
+    weightedCentroidPagePixelColumn:rodCluster.weightedCentroidPagePixelColumn,groundMinusRod1CssPx:negativeControlShift,screenshot:rodShot};
 
   const startState=await read();
   const startRaster=await measure();
@@ -248,14 +248,14 @@ try{
     validateRaster(validSamples[i],'rod-1 RAF sample '+i,[519,530]);
   }
   assert.ok(validSamples.length>=8,'at least eight direct RGBA RAF samples required: '+validSamples.length);
-  const allCentroids=[startCentroid,...validSamples.map(s=>s.qualifyingClusters[0].weightedCentroidPageCssPx),endCluster.weightedCentroidPageCssPx];
+  const allCentroids=[startCentroid,...validSamples.map(s=>s.qualifyingClusters[0].weightedCentroidPagePixelColumn),endCluster.weightedCentroidPagePixelColumn];
   const minCentroid=Math.min(...allCentroids),maxCentroid=Math.max(...allCentroids);
   const maxFollowDrift=Math.max(...allCentroids.map(x=>Math.abs(x-startCentroid)));
   const followDuration=endState.t-startState.t;
   const rodDisplacement=endState.x1-startState.x1;
   const followShot=await addShot(page,'03-rod1-follow-paused-end');
   report.follow={startState,endState,simulationDurationS:followDuration,rod1WorldDisplacementM:rodDisplacement,
-    startRaster,samples,endRaster,startCentroidPixelColumn:startCentroid,endCentroidPixelColumn:endCluster.weightedCentroidPageCssPx,
+    startRaster,samples,endRaster,startCentroidPixelColumn:startCentroid,endCentroidPixelColumn:endCluster.weightedCentroidPagePixelColumn,
     observedCentroidRangePagePixelColumn:[minCentroid,maxCentroid],maxDriftFromStartCssPx:maxFollowDrift,
     cameraTransformStart:startRaster.view,cameraTransformSamples:validSamples.map(s=>s.view),
     cameraTransformEnd:endRaster.view,screenshot:followShot,
