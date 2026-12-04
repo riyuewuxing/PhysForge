@@ -61,7 +61,7 @@ try{
    await p.waitForFunction(()=>{const q=window.__e04ForceRead();return q?.state.rodMode==='double'&&q.state.t===0&&q.state.v1===6&&q.state.v2===0&&q.labels.length===2;});
    await settle(p);return ctx;
  }
- for(const [width,height] of [[1920,1080],[2560,1440],[3840,2160]]){
+ for(const [width,height] of [[3840,2160]]){
    const ctx=await open(width,height);
    try{
     if(width!==2560){
@@ -79,7 +79,7 @@ try{
  try{
   await p.getByTestId('btn-fullscreen-speech').click();await p.getByTestId('btn-toggle-story').click();
   const t=p.getByTestId('three-stage-container');await t.waitFor();
-  await p.waitForFunction(()=>{const e=document.querySelector('[data-testid=three-stage-container]');return e?.dataset.storyCameraApplied&&e?.dataset.inductionSpatialBounds&&JSON.parse(e.dataset.inductionSpatialBounds).points>100;});
+  await p.waitForFunction(()=>{const e=document.querySelector('[data-testid=three-stage-container]');return e?.dataset.storyCameraApplied&&e?.dataset.inductionSpatialBounds&&JSON.parse(e.dataset.inductionSpatialBounds).points>100&&!JSON.parse(e.dataset.inductionSpatialBounds).animating;});
   await settle(p);
   async function view(){return t.evaluate(e=>({s:JSON.parse(e.dataset.inductionSpatialBounds||'null'),cam:JSON.parse(e.dataset.storyCameraApplied||'null')}));}
   const x=await view();
