@@ -1011,6 +1011,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       pm.vA0===0&&pm.aA===2&&pm.reactionTime===0&&pm.xB0===16&&pm.vB0===8&&pm.aB===0&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const chaseBothLockCaption=chaseDeck?.id==='mech-kinematics-chase:presets'&&chaseBeat?.id==='both-braking-lock'&&
+      chaseBeat.simAction==='reset-pause'&&!chaseBeat.camera&&pm.scenario==='two-stage-overtake'&&
+      pm.vA0===24&&pm.aA===-6&&pm.reactionTime===0.5&&pm.xB0===35&&pm.vB0===14&&pm.aB===-4&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const previousChaseStory=chaseStockStoryCameraRef.current;
     if(previousChaseStory&&(!chaseStockStory||cameraRef.current!==previousChaseStory.applied)){
       chaseStockStoryCameraRef.current=null;
@@ -2574,7 +2579,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(orbitStockStory && vp.width<=1500 ? { orbitProgradeStoryClearance: true } : {}),
-          ...(chaseStockStory && vp.width<=1150 ? { chaseCompactStockCaptionLane:true } : {}),
+          ...((chaseStockStory||chaseBothLockCaption) && vp.width<=1150 ? { chaseCompactStockCaptionLane:true } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(o01FlatContactChrome ? { o01FlatContactChrome } : {}),
           ...(o01FlatContactWideFont ? { o01FlatContactWideFont } : {}),

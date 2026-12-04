@@ -15,9 +15,9 @@ describe('M01 stock catchup worksheet notation',()=>{
     expect(values(plugin.exportDiagramIR!(v,stock).primitives)).toEqual(['x(A)=110.25 m','x(B)=100.00 m','d=10.25 m','v(A)','v(B)']);
     expect(plugin.formatFormulas!(v,stock).find(x=>x.id==='chase-eq')!.substitutedLatex).toContain('-10.250');
   });
-  it('does not broaden the print guard to an edited catchup or the other unqualified stock',()=>{
+  it('does not broaden the print guard to an edited catchup or an edited two-stop case',()=>{
     const c={...stock,xB0:17};
-    for(const p of [c,resolvePluginParams(plugin.paramSchema,presets.find(x=>x.id==='both-braking-lock')!.params)]){
+    for(const p of [c,{...resolvePluginParams(plugin.paramSchema,presets.find(x=>x.id==='both-braking-lock')!.params),xB0:36}]){
       const captions=values(plugin.exportDiagramIR!(createInitialState(p),p).primitives);
       expect(captions.some(s=>s.startsWith('|'+String.fromCharCode(92)+'Delta x|='))).toBe(true);
       expect(captions.some(s=>s.startsWith('d='))).toBe(false);
