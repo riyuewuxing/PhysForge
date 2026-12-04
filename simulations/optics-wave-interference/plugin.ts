@@ -344,7 +344,22 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const baseline=-.77,height=.76;
       line(-2,baseline,2,baseline,ink);line(-2,baseline,-2,baseline+height,ink);
       line(-2,baseline+height,2,baseline+height,projector?'#cbd5e1':'#334155');
-      label('i1',-2.13,baseline+height,'1');label('i0',-2.13,baseline,'0');
+      if(newton){
+        // The fixed left viewport margin is not enough separation from the
+        // first signed x tick at compact scales. Keep the independent 0/1
+        // labels tied to their y values and move their column left if needed.
+        ctx.save();ctx.font=labelFont+'px sans-serif';
+        const scaleWidth=Math.max(ctx.measureText('0').width,ctx.measureText('1').width);
+        const leftTickWidth=ctx.measureText(profile.ticks[0]?.label??'').width;
+        ctx.restore();
+        // The resolver adds 12 CSS px to each measured label's total width.
+        const separation=(scaleWidth+leftTickWidth)/2+12+3;
+        const scaleX=Math.min(m.toX(-2.13),m.toX(-2)-separation);
+        labelPixel('i1',scaleX,m.toY(baseline+height),'1');
+        labelPixel('i0',scaleX,m.toY(baseline),'0');
+      }else{
+        label('i1',-2.13,baseline+height,'1');label('i0',-2.13,baseline,'0');
+      }
       const columns=Math.max(40,Math.min(4096,Math.floor(m.len(4)))),bins=binOpticsProfile(profile.points,columns);
       const span=profile.max-profile.min,dx=span/columns;
       const ringFiltered=isRing&&newtonDisplayNeedsFilter(p,profile.max,dx,0);
