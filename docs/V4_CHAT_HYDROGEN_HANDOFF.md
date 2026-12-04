@@ -41,5 +41,64 @@
 
 ---
 
-## Batch 2：`mech-conical-turntable`（6 预设，施工中）
-- 本地改动已就绪并过 17/17 单测与 `@physforge/web typecheck`，即将提交推送并触发 `.github/workflows/v4-chat-hydrogen-m07.yml` 云端实证。
+## Batch 2：`mech-conical-turntable`（6 预设，云端定向闭环已完成，含 1 项共享舞台建议补丁）
+
+### 代码改动与文件范围
+- `simulations/mech-conical-turntable/plugin.ts`：
+  - 按 `classroomMarkScale(vp.width, vp.height)` 缩放所有标签字体、矢量线宽、箭头尺度与块体/摆球视觉尺寸，全标签加胶囊背景底色与障碍避让（`block-a`/`block-b`/`bob`/`top-bob`/`pivot`）。
+  - 双物块圆盘俯视图新增共线力（`f_A`/`T_A` 与 `f_B`/`T_B` 同向时）横向 5px 错位分离渲染，避免箭头与标签相互遮盖；补充同心参考圆、逆时针角速度指示弧、`f,T–ω²` 卡片容器、图例线段与实时工作点高亮圆点。
+  - 圆锥摆侧视图新增悬点天花板剖面支架及 3D 虚线圆锥包络与水平椭圆参考轨迹（`rotatingCone` 且启用几何构造图层时）。
+- `simulations/mech-conical-turntable/engine.test.ts`：新增覆盖 6 预设 × 4 课堂安全视口（`1280×720` / `1920×1080` / `2560×1440` / `3840×2160`）的 `fitTurntableViewport`/`turntableBoundsFit`、`getTelemetryChannels` 与 `exportDiagramIR` 回归测试。
+- `scripts/requalification-chat-hydrogen-m07.mjs` & `.github/workflows/v4-chat-hydrogen-m07.yml`：氢气线 M07 专属单构建 + 6 预设并发云端浏览器采证工作流。
+
+### 云端实证索引（GitHub Actions）
+- 候选提交：`e48b188bca42956a90a3d40ac4a355b7e148d316`
+- 云端运行：[Run 47308735241](https://github.com/riyuewuxing/PhysForge/actions/runs/47308735241)（7/7 `completed / success`，Chromium `158.0.8127.88`）
+- 单测与类型检查：`pnpm --filter @physforge/web typecheck` 通过；`simulations/mech-conical-turntable/engine.test.ts` **17 / 17** 通过。
+- 产物与校验：
+  - `entryGzipBytes`：`343,387 B`（`< 350 KB`）
+  - `indexSha256`：`ccd976f33805cc64a29107a0a457d9c967ea9fad5b15484cbae37cd1c6c12f64`
+  - `distSha256`：`27f7c39a6bf8df11bc6c058530572371fb8909bec250cd11b02438eae7807c68`
+  - 构建证据 Artifact：`15826289942`（`hydrogen-m07-build-evidence`）；Dist Artifact：`15827792307`（`hydrogen-m07-dist`）
+
+| 预设 | Artifact ID | 实测渲染帧数 | 关键物理/交互验证 | 相机最大跳变 / 缩放漂移 | 16格矩阵碰撞/裁剪 | 报错 / 外链 |
+|---|---|---:|---|---|---:|---:|
+| `turntable-friction-flip` | `15827857504` | 61 | $\omega\in[1.3,2.0]$ 扫参验证 $f_A$ 正负反号与 $\omega_1/\omega_2/\omega_3$ | `0 px` / `0` | 0 / 0 | 0 / 0 |
+| `turntable-breakout` | `15828271918` | 47 | 真滑移至盘边 $t=1.0333174\text{ s}$（$r_A=2.6\text{ m}$，$Q=25.779\text{ J}$，$W=31.120\text{ J}$）、$\mu=0$ 自由旋转边界、终态单步冻结 | `0 px` / `0` | 0 / 0 | 0 / 0 |
+| `conical-pendulum-steady` | `15826134833` | 111 | 完整周期 $P=2\pi/3.6\text{ s}$ 连续渲染、$T=19.44\text{ N}$、$T_y=9.8\text{ N}$、能量残差 $0$ | `0 px` / `0` | 0 / 0 | 0 / 0 |
+| `turntable-a-dominant` | `15827955956` | 71 | $D<0$ 主导分支 $\omega\in[1.3,1.8]$ 验证 $f_B$ 反向与共转可行区间 | `0 px` / `0` | 0 / 0 | 0 / 0 |
+| `turntable-balanced` | `15828286964` | 70 | $D=0$ 无有限 $\omega_2/\omega_3$、界面显示 `不存在`、$\omega\in[0,6]$ 始终共转 | `0 px` / `0` | 0 / 0 | 0 / 0 |
+| `conical-pendulum-rest` | `15828216918` | 71 | 静止支无虚构周期；$\omega=2.5$ vs $2.6\text{ rad/s}$ 跨临界 $\sqrt{g/L}$ 切换 | `0 px` / `0` | 0 / 0 | 0 / 0 |
+
+### 原图/视频目视核验与未闭环项（如实记录）
+- 已下载全部 7 份 Artifact 并核验全量 126 张原始 PNG 与 6 段 WebM 哈希，抽取 36 张视频关键帧并目视抽检 `1280×720` / `1920×1080` / `2560×1440` / `3840×2160`、深色粉笔/浅色投影、工作台/全屏及视频动态过程。96 格矩阵图（`16 × 6`）自动碰撞/裁切均为 0，目视确认同向共线力箭头分离清晰、3D 圆锥包络与静态可行域工作点准确、投影主题高对比清晰。
+- **未闭环共享舞台问题（需 Sol 集成）**：在 `turntable-friction-flip` 与 `turntable-breakout` 开启全屏 Auto-FBD（`btn-stage-fbd`）的 `compact-fbd.png` 中，因 M07 自身 `forces` 图层默认已绘制力矢量，共享组件 `apps/web/src/components/SimulationStage.tsx` 第 1999 行又叠绘了一套 Auto-FBD 矢量与标签，产生双份力标签交叉（`fbdIssues`: `T_B` vs `T_B = 2.79 N` 等）。
+- **轻量残余项**：`conical-pendulum-rest` 在 $t=0$ 静止下垂态时，共享手柄文字 `L=1.5m` 与摆球圆点边缘轻微邻接（仅 $t=0$ 静止初始手柄）。
+
+---
+
+## 建议 Sol 集成的共享组件补丁提案（Proposed Shared Patch）
+遵循并行施工边界，本线未修改任何公共文件。建议 Sol 在三线汇总集成时于 `apps/web/src/components/SimulationStage.tsx` 第 1999 行对 `mech-conical-turntable` 增加与 `em-induction-double-rod` 对等的去重守卫（影响模型仅 `mech-conical-turntable`）：
+
+```diff
+--- a/apps/web/src/components/SimulationStage.tsx
++++ b/apps/web/src/components/SimulationStage.tsx
+@@ -1996,7 +1996,7 @@
+         // E04 already draws these same collinear forces with its local
+         // collision-aware labels. Keep the independent Auto-FBD control as
+         // a fallback when the model's own force layer is hidden, not a duplicate.
+-        if(p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors')){
++        if((p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors'))&&(p.meta.id!=='mech-conical-turntable'||!layerSet.has('forces'))){
+           renderAutoFbdToCanvas(ctx, {
+             vectors,
+             viewport: contactSharedLabels ? { ...vp, theme: currentTheme } : vp,
+```
+
+## 交付清单（Hydrogen 最终检查点）
+- 分支：`cloud/v4-chat-hydrogen`
+- 产品最终代码 SHA：`e48b188bca42956a90a3d40ac4a355b7e148d316`
+- 修改产品文件：`simulations/mech-constrained-velocity/plugin.ts`、`simulations/mech-constrained-velocity/engine.test.ts`、`simulations/mech-conical-turntable/plugin.ts`、`simulations/mech-conical-turntable/engine.test.ts`
+- 独立脚本与工作流：`scripts/requalification-chat-hydrogen-m03.mjs`、`scripts/requalification-chat-hydrogen-m07.mjs`、`.github/workflows/v4-chat-hydrogen-m03.yml`、`.github/workflows/v4-chat-hydrogen-m07.yml`
+- 独立台账：`docs/V4_CHAT_HYDROGEN_HANDOFF.md`
+- 总控待决项：1）采纳上述 `SimulationStage.tsx` 一行补丁并复验 `compact-fbd` 后签收 `mech-conical-turntable` 严格项；2）在汇总分支统一更新 `docs/v4-visual-qualification-ledger.tsv`。
+
