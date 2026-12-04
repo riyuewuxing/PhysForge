@@ -1,0 +1,88 @@
+name: V4 E04 ideal capacitor wide force connector
+on:
+  push:
+    branches: ['cloud/verify-dot-e04-ideal-wide-connector']
+    paths: ['.github/workflows/v4-dot-e04-ideal-wide-connector.yml', 'scripts/requalification-e04-ideal-wide-connector.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compact-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run apps/web/src/stage/autoFbdLabelAvoidance.test.ts simulations/em-induction-double-rod
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - name: Bind provenance to exact SHA and complete dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          function walk(dir){
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+              .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          }
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!js)throw Error('No bundled entry on /PhysForge/');
+          const {gzipSync}=await import('node:zlib');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+            run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const json=JSON.stringify(provenance,null,2);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
+          fs.mkdirSync("artifacts/e04-ideal-wide-connector",{recursive:true});
+          fs.writeFileSync("artifacts/e04-ideal-wide-connector/build.json",json);
+          console.log(json);
+          JS
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner font and choose real browser
+        run: |
+          printf "%s  %s\n" "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a" artifacts/runner-fonts/NotoSansCJK-Regular.ttc | sha256sum -c -
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then
+            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - name: Inspect exact paused native fallback
+        timeout-minutes: 5
+        run: node scripts/requalification-e04-ideal-wide-connector.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e04-ideal-wide-connector-native
+          path: artifacts/e04-ideal-wide-connector/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e04-ideal-wide-connector-dist
+          path: apps/web/dist/
+          retention-days: 14
+          if-no-files-found: error

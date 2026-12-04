@@ -2267,8 +2267,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         : undefined;
       // Share only this paint's labels with the two witnessed E04 fallbacks.
       // If native forces are enabled the native path still owns all arrows.
+      const inductionDrivenIdeal = p.meta.id === 'em-induction-double-rod' && isDrivenIdealSingleCapacitor(pm as InductionParams);
       const inductionFallbackLabelOptIn = p.meta.id === 'em-induction-double-rod' &&
-        ((pm.rodMode === 'single' && pm.circuitLoad === 'battery') || isDrivenIdealSingleCapacitor(pm as InductionParams));
+        ((pm.rodMode === 'single' && pm.circuitLoad === 'battery') || inductionDrivenIdeal);
+      const inductionIdealForceConnector = inductionDrivenIdeal && !masked && vp.width >= 1700 && vp.height >= 900 ? (() => {
+        const h = (p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState, pm)
+          ?.find(x => x.id === 'external-force-rod1' && x.showWhenIdle !== false);
+        if (!h?.origin) return undefined;
+        const start = worldToScreen(h.origin.x,h.origin.y,vp);
+        const end = worldToScreen(h.position.x,h.position.y,vp);
+        const hm = classroomHandleMark(p.meta.id,vp),g = 3*hm,r = 16*hm;
+        return [
+          {left:Math.min(start.x,end.x)-g,right:Math.max(start.x,end.x)+g,top:Math.min(start.y,end.y)-g,bottom:Math.max(start.y,end.y)+g},
+          {left:end.x-r,right:end.x+r,top:end.y-r,bottom:end.y+r}
+        ];
+      })():undefined;
       const inductionFallbackLabels: import('../stage/autoFbdLabelAvoidance.js').FbdLabelRect[] | undefined =
         inductionFallbackLabelOptIn && showFbd && !masked && !layerSet.has('forceVectors') ? [] : undefined;
       if (contactSharedLabels) {
@@ -2299,11 +2312,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(o01FlatContactChrome ? { o01FlatContactChrome } : {}),
           ...(o01FlatContactWideFont ? { o01FlatContactWideFont } : {}),
           ...(inductionFallbackLabels ? { inductionFallbackLabels } : {}),
+          ...(inductionIdealForceConnector ? { inductionIdealForceConnector } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||m07HandleLayout>1)?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
-      if (inductionFallbackLabels && isDrivenIdealSingleCapacitor(pm as InductionParams)) {
+      if (inductionFallbackLabels && inductionDrivenIdeal) {
         // This numeric handle is painted by the host *after* Auto-FBD.
         // Reserve its actual idle ink and hover plate, not just the plugin's
         // own labels. Both poses are reserved to prevent hover reflow.
