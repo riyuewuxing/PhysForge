@@ -14,7 +14,7 @@
 |---|---:|---|---|
 | `mech-dynamic-equilibrium` (M02) | 6 | Strict visual and interaction acceptance passed on the evidence below | Complete |
 | `mech-kinematics-chase` (M01) | 3 | Strict visual and interaction acceptance passed on the evidence below | Complete |
-| `mech-spring-separation` (M08) | 6 | Pending | Begin next |
+| `mech-spring-separation` (M08) | 6 | Correction committed; scoped CI passes; manual visual review pending artifact retrieval | Resume visual review |
 | `mech-projectile-coupling` (M04) | 4 | Pending | After M08 |
 
 ## M02 delivered
@@ -89,6 +89,14 @@
 - Chromium CSS viewport emulation was used. Physical displays and GPU measurements: **NOT_RUN**.
 - This closes M01 visual qualification only, not shared V4 acceptance.
 
-## Next batch: M08
+## M08 correction candidate — manual review pending
 
-Start `mech-spring-separation` from this branch tip. Inspect the existing six-preset screenshots and motion evidence first; its engine, plugin, presets, and physics tests match the assigned baseline, so retain the valid physics proof unless a physics source change becomes necessary. Focus on spring/body scale, separation timing, vector semantics, labels, and interactions. Run the full 4-size × 2-theme × 2-mode matrix, actual dynamic playback/event checks, parameter/formula sync, camera/layer interaction, then update this handoff before proceeding to M04.
+- Candidate source SHA: `15629b0d4e648c4e97298ba8f353b25844b4b496`.
+- Scoped GitHub Actions run [47357439762](https://github.com/riyuewuxing/PhysForge/actions/runs/47357439762) passed affected simulation, sim-sdk, and web typechecks; the new force-origin/label-anchor regression; one production build with provenance/gzip guard; and six-preset browser matrix, interaction checks, event captures, and actual playback recording.
+- The pre-fix full-resolution captures exposed force labels overlaid on the blocks. The correction gives gravity, support, spring, and mutual-contact arrows their physical application points and relocates only labels outside the block silhouettes. Force magnitudes and engine/preset/physics sources are unchanged. Existing H27 analytic event and conservation evidence is reused.
+- Corrected artifact: `15852603385` (`v4-chat-luna-m08-qualification`, SHA-256 `b956bb27d8a1c6635805875fe9176660c852ba26a073af83efb8b17c68562006`). The GitHub artifact transfer endpoint returned a gateway/transport error during manual retrieval, so corrected screenshots and video have **NOT_RUN** manual visual review. M08 is not strictly accepted until these files are inspected.
+- Physical display/GPU checks remain **NOT_RUN**.
+
+## Next work: M04 evidence staging
+
+Prepare the four `mech-projectile-coupling` presets on this isolated Luna branch while M08 corrected artifact retrieval is retried later. Reuse exact H21 physical evidence because engine, presets, plugin, and tests remain unchanged. Capture the four-size × two-theme × two-display matrix, real motion and event brackets, parameter/formula synchronization, camera and layer controls, and Auto-FBD. M04 remains pending until its own manual visual review and evidence record are complete.
