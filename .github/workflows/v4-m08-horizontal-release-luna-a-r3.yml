@@ -1,0 +1,69 @@
+name: V4 M08 horizontal stock native compact formula and exact worksheet R3
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m03-horizontal-release']
+    paths: ['.github/workflows/v4-m08-horizontal-release-luna-a-r3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock-horizontal-formula-and-worksheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Use exact archived Pages build, no Web rebuild
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Use verified Noto CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m08-luna-a-stock-horizontal-controls-print-r2
+          path: m08-r2-input
+          run-id: '47427619731'
+          github-token: ${{ github.token }}
+      - name: Model scope tests and physical invariants
+        run: pnpm exec vitest run simulations/mech-spring-separation
+      - name: Native calibrated negative control on the exact previous build
+        run: node --check scripts/dot-m08-horizontal-release-formula-print-r3.mjs && node scripts/dot-m08-horizontal-release-formula-print-r3.mjs before
+      - name: Build exact model candidate once without deployment
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: |
+          rm -rf apps/web/dist
+          pnpm --filter @physforge/web build
+      - name: Real worksheet, compact responsive formula and actual offline native check
+        run: node scripts/dot-m08-horizontal-release-formula-print-r3.mjs after
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-luna-a-stock-horizontal-formula-print-r3
+          path: artifacts/v4-m08-horizontal-stock-formula-print-r3/
+          if-no-files-found: warn
+          retention-days: 30
