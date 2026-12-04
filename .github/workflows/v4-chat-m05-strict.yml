@@ -2,7 +2,7 @@ name: V4 Chat M05 strict supplemental proof
 on:
   push:
     branches: [cloud/v4-visual-requalification-chat]
-    paths: ['.github/workflows/v4-chat-m05-strict.yml']
+    paths: ['.github/workflows/v4-chat-m05-strict.yml', 'scripts/requalification-chat-m05-strict.mjs']
 permissions:
   contents: read
   actions: read

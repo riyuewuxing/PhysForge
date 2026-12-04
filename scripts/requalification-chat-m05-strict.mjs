@@ -72,7 +72,7 @@ const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
 assert.equal(build.source,process.env.PHYSFORGE_M05_BASE||source);
 const changed=execFileSync('git',['diff','--name-only',build.source,source],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
-assert.ok(changed.every(p=>p.startsWith('docs/')||p==='CHAT_SESSION_HANDOFF.md'||p==='scripts/requalification-chat-m05-strict.mjs'||p==='.github/workflows/v4-chat-m05-strict.yml'),'runtime source differs '+changed);
+assert.ok(changed.every(p=>p.startsWith('docs/')||p==='CHAT_SESSION_HANDOFF.md'||p==='scripts/requalification-chat-m04-layer-proof.mjs'||p==='.github/workflows/v4-chat-m04-layer-proof.yml'||p==='scripts/requalification-chat-m05-strict.mjs'||p==='.github/workflows/v4-chat-m05-strict.yml'),'runtime source differs '+changed);
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
  const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(dist,f),hash(fs.readFileSync(f))]];
 });
