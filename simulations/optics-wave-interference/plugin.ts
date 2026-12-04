@@ -295,14 +295,14 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     // Opt in only from the real Newton fullscreen shell. Other optics,
     // Story, studio and standalone canvases still use the original labels.
     const newton=p.mode==='newtons-rings'
-      ? (viewport as Viewport & { o01NewtonClassroom?: { fontPx: number; obstacles: readonly LabelObstacle[] } }).o01NewtonClassroom
+      ? (viewport as Viewport & { o01NewtonClassroom?: { fontPx: number; obstacles: readonly LabelObstacle[]; tightStoryRail?: boolean } }).o01NewtonClassroom
       : undefined;
     const flatContactPresentation=isFlatWedgeContact(p)
       ? viewport as Viewport & { o01FlatContactChrome?: FlatContactChrome; o01FlatContactWideFont?:number; o01FlatContactStoryRail?:boolean }
       : undefined;
     const flatContactChrome=flatContactPresentation?.o01FlatContactChrome;
     const flatContactWideFont=flatContactPresentation?.o01FlatContactWideFont;
-    let flatApparatusTop=Infinity,flatPatternTop=Infinity;
+    let flatApparatusTop=Infinity,flatPatternTop=Infinity,centeredNewtonAxis: {x:number;y:number;text:string}|undefined;
     const gratingLesson=usesClassroomGratingLabels(p);
     const labelFont=newton?.fontPx??flatContactWideFont??
       (gratingLesson?gratingTeachingLabelFont(viewport.width,viewport.height):12);
@@ -413,7 +413,16 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       ctx.setLineDash([3,3]);for(const mark of profile.marks)line(-2+4*mark.u,baseline,-2+4*mark.u,baseline+height,projector?'#b45309':'#fbbf24');ctx.setLineDash([]);
       for(let i=0;i<profile.ticks.length;i++){const tick=profile.ticks[i]!;const x=-2+4*tick.u;line(x,baseline,x,baseline-.035,ink);label('tick-'+i,x,baseline-.11,tick.label);}
       if(newton){
-        labelPixel('axis',m.toX(0),Math.min(m.toY(-1.06),m.toY(-1.28)-15-labelH/2-3),profile.axis);
+        const tickY=m.toY(baseline-.11),railY=m.toY(-1.28);
+        if(newton.tightStoryRail&&railY-tickY>=34){
+          // Place the unit caption in the measured lane between normalized
+          // ticks and the rail; the larger drag-hit obstacle is not visible ink.
+          const y=tickY+(railY-tickY)*.57,x=m.toX(0);
+          ctx.save();ctx.font=labelFont+'px sans-serif';
+          const width=ctx.measureText(profile.axis).width;ctx.restore();
+          obstacles.push({x,y,width:width+12,height:labelH+4});
+          centeredNewtonAxis={x,y,text:profile.axis};
+        }else labelPixel('axis',m.toX(0),Math.min(m.toY(-1.06),railY-15-labelH/2-3),profile.axis);
         if(pattern)labelPixel('readout',m.toX(.85),b.y+labelH/2+4,opticsReadout(state,p),accent);
         else label('readout',.85,.22,opticsReadout(state,p),accent);
       }else if(gratingLesson){
@@ -437,6 +446,11 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     const storyRail=flatContactPresentation?.o01FlatContactStoryRail&&
       drawFlatContactStoryRail(ctx,labels,viewport,obstacles,m.toY(-1.28),m.toX(-1.6),m.toX(1.6));
     if(!fitted&&!storyRail)resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);
+    if(centeredNewtonAxis){
+      ctx.save();ctx.fillStyle=ink;ctx.font=labelFont+'px sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(centeredNewtonAxis.text,centeredNewtonAxis.x,centeredNewtonAxis.y);ctx.restore();
+    }
     ctx.restore();
   },
   formatFormulas: (state,p)=>{

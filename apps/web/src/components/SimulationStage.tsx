@@ -2016,7 +2016,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         setZoomPercent(Math.round(100*o01Saved.original.scale/Math.max(1e-6,o01Saved.baseScale)));
       }
     }
-    let o01NewtonClassroom: NonNullable<ReturnType<typeof newtonPresentationChrome>>['style'] | undefined;
+    let o01NewtonClassroom: (NonNullable<ReturnType<typeof newtonPresentationChrome>>['style'] & { tightStoryRail?:boolean }) | undefined;
     if(o01NewtonDirect&&drawState!==null){
       const v=viewportRef.current, box=canvas.getBoundingClientRect(), shell=canvas.closest('[data-testid="app-shell"]');
       const read=(id:string)=>shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
@@ -2024,7 +2024,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const storyHud=o01StockNewtonStory?read('story-hud'):undefined;
       const lane=title&&formula&&controls?newtonPresentationChrome(v,window.innerWidth,window.innerHeight,box,title,formula,controls,storyHud):null;
       if(lane){
-        o01NewtonClassroom=lane.style;
+        o01NewtonClassroom=o01StockNewtonStory&&v.width<=710?{...lane.style,tightStoryRail:true}:lane.style;
         if(!userTransformedViewRef.current&&!storyCameraTweenRef.current&&!dragModeRef.current){
           const key=JSON.stringify([v.width,v.height,v.dpr,lane.safe,lane.style.fontPx]);
           const previous=o01NewtonPresentationRef.current;

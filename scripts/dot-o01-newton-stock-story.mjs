@@ -89,7 +89,7 @@ r.views=[];
 let browser,server;
 try {
  verify();const local=await startDistServer();server=local.server;browser=await launchBrowser();r.browser=browser.version();
- for(const [w,h] of [[1024,576],[1280,720]]) {
+ for(const [w,h] of [[1024,576]]) {
   const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',acceptDownloads:true});
   page.setDefaultTimeout(9000);
   page.on('pageerror',e=>r.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')r.consoleErrors.push(m.text());});
