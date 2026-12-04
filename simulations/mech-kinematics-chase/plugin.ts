@@ -76,6 +76,11 @@ export function chaseFitViewport(s:KinematicsChaseState,p:KinematicsChaseParams,
     offsetX:(left+right)/2-.45*v.width-(b.minX+b.maxX)*ppm/2,
     offsetY:(top+bottom)/2-.5*v.height+(b.minY+b.maxY)*ppm/2};
 }
+const stockBrakePrintParams=kinematicsChasePresets.find(item=>item.id==='brake-safe-margin')?.params;
+function usesStockBrakePrintNotation(p:KinematicsChaseParams):boolean {
+  return stockBrakePrintParams!==undefined&&Object.entries(stockBrakePrintParams)
+    .every(([key,value])=>p[key as keyof KinematicsChaseParams]===value);
+}
 function tickStep(span:number,minimumStep=0):number{
   const raw=Math.max(span/8,minimumStep),pow=10**Math.floor(Math.log10(raw)),r=raw/pow;
   return (r<=1?1:r<=2?2:r<=5?5:10)*pow;
@@ -108,19 +113,25 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
   sceneSerializer:{exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'mech-kinematics-chase',title:'追及相遇多过程',params}),importScene:dsl=>dsl.params as Partial<KinematicsChaseParams>},
   exportDiagramIR:(s,p,options)=>{
     const {extent,lane,maxX:span}=chaseSceneLayout(s,p),w=extent*.045,h=w*.56,margin=span*.045;
+    // Use the same unambiguous plain worksheet notation in SVG and TikZ.
+    // The absolute distance is d, not the signed position difference.
+    const shortLabels=usesStockBrakePrintNotation(p);
+    const xName=(body:'A'|'B')=>shortLabels?'x('+body+')':'x_'+body;
+    const vName=(body:'A'|'B')=>shortLabels?'v('+body+')':'v_'+body;
+    const distanceName=shortLabels?'d':'|\\Delta x|';
     const primitives:DiagramPrimitive[]=[
       {kind:'line',x1:-margin,y1:0,x2:span+margin,y2:0},
       {kind:'line',x1:s.xA,y1:-lane,x2:s.xA,y2:lane,dashed:true},
       {kind:'line',x1:s.xB,y1:-lane,x2:s.xB,y2:lane,dashed:true},
       {kind:'block',cx:s.xA,cy:lane,width:w,height:h,label:'A'},
       {kind:'block',cx:s.xB,cy:-lane,width:w,height:h,label:'B'},
-      {kind:'mathLabel',x:s.xA,y:lane+h*1.4,text:'x_A='+s.xA.toFixed(2)+' m',align:'middle'},
-      {kind:'mathLabel',x:s.xB,y:-lane-h*1.4,text:'x_B='+s.xB.toFixed(2)+' m',align:'middle'},
-      {kind:'mathLabel',x:span*.5,y:lane*2.3,text:'|\\Delta x|='+Math.abs(s.xB-s.xA).toFixed(2)+' m',align:'middle'}
+      {kind:'mathLabel',x:s.xA,y:lane+h*1.4,text:xName('A')+'='+s.xA.toFixed(2)+' m',align:'middle'},
+      {kind:'mathLabel',x:s.xB,y:-lane-h*1.4,text:xName('B')+'='+s.xB.toFixed(2)+' m',align:'middle'},
+      {kind:'mathLabel',x:span*.5,y:lane*2.3,text:distanceName+'='+Math.abs(s.xB-s.xA).toFixed(2)+' m',align:'middle'}
     ];
     if(options?.showVelocityVectors!==false){
-      if(s.vA>0)primitives.push({kind:'arrow',x1:s.xA,y1:lane+h,x2:s.xA+s.vA*.5,y2:lane+h,label:'v_A'});
-      if(s.vB>0)primitives.push({kind:'arrow',x1:s.xB,y1:-lane+h,x2:s.xB+s.vB*.5,y2:-lane+h,label:'v_B'});
+      if(s.vA>0)primitives.push({kind:'arrow',x1:s.xA,y1:lane+h,x2:s.xA+s.vA*.5,y2:lane+h,label:vName('A')});
+      if(s.vB>0)primitives.push({kind:'arrow',x1:s.xB,y1:-lane+h,x2:s.xB+s.vB*.5,y2:-lane+h,label:vName('B')});
     }
     return {width:900,height:440,viewBox:{minX:-margin,maxX:span+margin+Math.max(s.vA,s.vB)*.5,minY:-lane*2.9,maxY:lane*2.9},title:'一维质点追及相遇（分行仅为示意）',primitives};
   },

@@ -1,0 +1,72 @@
+name: V4 M01 stock brake worksheet notation native Luna A R2
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m01-brake-safe-margin']
+    paths: ['.github/workflows/v4-m01-brake-safe-margin-luna-a-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock-brake-worksheet-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Use exact archived Pages build, no Web rebuild
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Use verified Noto CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m01-luna-stock-brake-native
+          path: m01-r1-input
+          run-id: '47429770258'
+          github-token: ${{ github.token }}
+      - name: Model tests and exact retained stopped-state fixture, without motion replay
+        env:
+          M01_BRAKE_R1_FIXTURE: ${{ github.workspace }}/m01-r1-input
+          M01_BRAKE_R2_OUT: ${{ github.workspace }}/artifacts/v4-m01-stock-brake-worksheet-r2
+        run: pnpm exec vitest run simulations/mech-kinematics-chase
+      - name: Real before worksheet custom negative on the sealed build
+        run: node --check scripts/dot-m01-brake-stock-worksheet-r2.mjs && node scripts/dot-m01-brake-stock-worksheet-r2.mjs before
+      - name: Build once from exact candidate, no deployment
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: |
+          rm -rf apps/web/dist
+          pnpm --filter @physforge/web build
+      - name: User downloads and native preview of stopped retained worksheet
+        run: node scripts/dot-m01-brake-stock-worksheet-r2.mjs after
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m01-luna-stock-brake-worksheet-r2
+          path: artifacts/v4-m01-stock-brake-worksheet-r2/
+          if-no-files-found: warn
+          retention-days: 30
