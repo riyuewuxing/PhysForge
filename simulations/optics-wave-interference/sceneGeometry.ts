@@ -135,10 +135,13 @@ export function makeOpticsApparatus(p:WaveOpticsParams):OpticsApparatus{
     primitives.push({kind:'polyline',points:upper.map(v=>({...v,y:v.y+.10}))},{kind:'polyline',points:lower.map(v=>({...v,y:v.y-.10}))});
     const mid=samples[50]!;
     line(cx,mid.lowerY,cx,mid.upperY,true);
-    text(cx,1.83,'劈尖剖面 · 厚度夸大');
+    // This ideal contact limit has no distinct thinner or thicker end.
+    // A zero nominal angle with a local defect is not this same specimen.
+    const zeroContact=p.wedgeAngleDeg===0&&p.defectMode==='flat';
+    text(cx,1.83,zeroContact?'理想平行接触 · h(x) ≡ 0':'劈尖剖面 · 厚度夸大');
     text(cx,1.52,'α='+p.wedgeAngleDeg.toFixed(3)+'°  n='+p.refractiveIndexN2.toFixed(2));
     text(cx,.46,'h(10 mm) = '+(mid.gapM*1e6).toFixed(2)+' μm');
-    text(left+.18,.25,'薄端');text(right-.18,.25,'厚端');
+    text(left+.18,.25,zeroContact?'左端':'薄端');text(right-.18,.25,zeroContact?'右端':'厚端');
     return {kind:p.mode,primitives,gapSamples:samples,valid:true};
   }
   if(p.mode==='newtons-rings'){
