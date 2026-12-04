@@ -125,7 +125,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
       // At first recontact the two bodies really are adjacent; moving their
       // labels locally would misassign them. Preserve every physical stroke
       // and move the annotations into a distinct classroom reading lane.
-      const unchangedInk:DiagramPrimitive[]=ink.flatMap(q=>{
+      const unchangedInk=ink.flatMap<DiagramPrimitive>(q=>{
         if(q.kind==='text')return q.text==='θ'?[q]:[];
         if(q.kind==='arrow'&&q.label!=='+s'){
           const {label:_caption,...geometry}=q;return [geometry];
