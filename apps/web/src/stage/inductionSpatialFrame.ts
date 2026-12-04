@@ -29,3 +29,11 @@ export function inductionOpeningSafeRect(w:number,h:number,panel:Rect|null,dock:
   return {left:24,right:Math.min(w-24,overlaps(panel)?panel.left-16:w-24),top:88,
     bottom:Math.min(h-24,overlaps(dock)?dock.top-14:h-24,overlaps(hud)?hud.top-14:h-24)};
 }
+
+/** Stock passive unequal-rail E04 fit. User variants, authored cameras,
+ * returning studio poses and other induction presets are not re-framed. */
+export function isStockUnequalInductionOpening(p:Record<string,unknown>):boolean{
+  return p.rodMode==='double'&&p.circuitLoad==='resistor'&&p.railWidth===1.2&&p.railWidth2===0.6&&
+    p.magneticB===1.5&&p.mass1===2&&p.mass2===1&&p.resistorR===1.5&&p.rodResistance1===0.5&&
+    p.rodResistance2===0.5&&p.externalForce===0&&p.frictionMu===0&&p.v1Initial===4&&p.v2Initial===0;
+}
