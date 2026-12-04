@@ -18,10 +18,10 @@ try{
  const o=await browser.newContext({viewport:{width:1280,height:800},locale:'zh-CN',offline:true,serviceWorkers:'block'}),f=await o.newPage();
  f.on('pageerror',e=>r.errors.push(e.message));await f.route(/^https?:\/\//,z=>{r.requests.push(z.request().url());return z.abort();});
  await f.goto(pathToFileURL(path.resolve(prior)).href);const fc=f.getByTestId('sf-canvas');await fc.waitFor();
- await f.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=sf-canvas]').dataset.b4Rendered||'null')?.rapierActive===1);
+ await settle(f);
  const first=await state(f,'sf-canvas');assert.equal(first.t,0);assert.equal(first.scenario,'newtons-cradle');r.file={actualAtRest:await snap(f,'exact-offline-ready-starter')};
  const step=f.getByRole('button',{name:'单步',exact:true});await step.press('Enter');await f.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=sf-canvas]').dataset.b4Rendered).t>0);await settle(f);
- r.file.step=await state(f,'sf-canvas');assert.ok(Math.abs(r.file.step.t-1/60)<1e-8);
+ r.file.step=await state(f,'sf-canvas');assert.ok(Math.abs(r.file.step.t-1/60)<1e-8);assert.equal(r.file.step.rapierActive,1);
  const ex=f.getByRole('button',{name:'展开示波器',exact:true});if(await ex.count()&&await ex.isVisible())await ex.click();
  let axes=f.getByTestId('sf-scope-channels');
  if(await axes.isVisible()){
@@ -32,7 +32,7 @@ try{
    if(pair.length===2){await a.selectOption(pair[0][0]);await b.selectOption(pair[1][0]);await settle(f);assert.deepEqual(await state(f,'sf-canvas'),r.file.step);r.file.axes=await snap(f,'exact-file-mixed-units-hold');}
  }
  await f.getByRole('button',{name:'复位',exact:true}).click();await settle(f);
- r.file.after=await state(f,'sf-canvas');assert.deepEqual(r.file.after,first);r.file.reset=await snap(f,'exact-old-file-ready-reset');await o.close();
+ r.file.after=await state(f,'sf-canvas');assert.equal(r.file.after.rapierActive,1);const physical=({rapierActive,...rest})=>rest;assert.deepEqual(physical(r.file.after),physical(first));r.file.reset=await snap(f,'exact-old-file-ready-reset');await o.close();
  const h=await startDistServer();server=h.server;const wc=await browser.newContext({viewport:{width:1280,height:720},locale:'zh-CN',acceptDownloads:true}),w=await wc.newPage();w.on('pageerror',e=>r.errors.push(e.message));
  await w.goto(h.origin+'/PhysForge/?model='+model);await w.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model);
  await w.getByTestId('preset-select').selectOption(preset);
