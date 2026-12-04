@@ -1,0 +1,63 @@
+name: V4 O01 rational, single-slit, and invalid native optical boundary witnesses
+on:
+  push:
+    branches: ['cloud/v4-dot-o01-other-grating-native']
+    paths:
+      - '.github/workflows/v4-dot-o01-other-grating-native.yml'
+      - 'scripts/dot-o01-other-grating-native.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PHYSFORGE_PRODUCT_SHA: '752baa20f0fe81ce97b2c8a47238ba11026fdc75'
+jobs:
+  current-web-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    env:
+      PHYSFORGE_O01_SCOPE: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-o01-dense-phase-file-exact-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47447690440
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/o01-other-grating-native
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/o01-other-grating-native/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Target native chart, orbit and held SVG
+        run: node scripts/dot-o01-other-grating-native.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-o01-other-grating-native-${{ github.sha }}
+          path: artifacts/o01-other-grating-native/
+          if-no-files-found: error
+          retention-days: 14
