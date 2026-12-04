@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
 import { resolvePluginParams, type SimulationPluginV2 } from '@physforge/sim-sdk';
-import { mechConicalTurntablePlugin } from './plugin.js';
+import { dominantAWeakBForceCue, mechConicalTurntablePlugin } from './plugin.js';
 import {
   checkInvariants,
   computeCriticalOmegas,
@@ -277,7 +277,7 @@ it('keeps all vector geometry and cone exports unchanged while separating the di
       continue;
     }
     const geometry=(q:typeof expected)=>q.filter(x=>x.kind!=='text').map(x=>{
-      if(x.kind==='arrow'||(state.slippingOut&&x.kind==='block')){const {label,...shape}=x;return shape;} return x;
+      if(x.kind==='arrow'||((state.slippingOut||preset.id==='turntable-a-dominant')&&x.kind==='block')){const {label,...shape}=x;return shape;} return x;
     });
     expect(geometry([...ir.primitives])).toEqual(geometry(expected));
     for(const {primitive,role,layer} of d.items){
@@ -290,7 +290,7 @@ it('keeps all vector geometry and cone exports unchanged while separating the di
   }
 });
 
-it('prints a sliding disk mass name once without changing its block or external anchor',()=>{
+it('prints a mass name once on the scoped disks without changing its block or external anchor',()=>{
   for(const preset of conicalTurntablePresets){
     const p=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,preset.params);
     const start=createInitialState(p);
@@ -301,7 +301,7 @@ it('prints a sliding disk mass name once without changing its block or external 
       const blocks=d.map(({primitive})=>primitive).filter(q=>q.kind==='block');
       const printed=print.primitives.filter(q=>q.kind==='block');
       const outer=d.flatMap(({primitive:q})=>q.kind==='text'&&/^[AB]$/.test(q.text)?[q]:[]);
-      if(preset.id==='turntable-breakout'){
+      if(preset.id==='turntable-breakout'||preset.id==='turntable-a-dominant'){
         expect(blocks.map(q=>q.label)).toEqual(['A','B']);
         expect(printed).toEqual(blocks.map(({label,...shape})=>shape));
         expect(outer.map(q=>q.text)).toEqual(['A','B']);
@@ -309,4 +309,22 @@ it('prints a sliding disk mass name once without changing its block or external 
       expect(print.primitives.filter(q=>q.kind==='text'&&/^[AB]$/.test(q.text))).toEqual(outer);
     }
   }
+});
+
+it('keeps the subpixel B-force direction truthful and never cues exact reversal zero',()=>{
+  const p=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,conicalTurntablePresets.find(s=>s.id==='turntable-a-dominant')!.params);
+  const s=createInitialState(p);
+  expect(dominantAWeakBForceCue(p,s,3.148)).toBe('f_B 向外');
+  expect(dominantAWeakBForceCue(p,s,4.0001)).toBeNull();
+  expect(dominantAWeakBForceCue(p,s,0)).toBeNull();
+  const lower={...p,omega:1.66};
+  expect(dominantAWeakBForceCue(lower,createInitialState(lower),.882)).toBe('f_B 向内');
+  const reversal={...p,omega:s.omega2!};
+  expect(Math.abs(createInitialState(reversal).frictionBN)).toBeLessThan(1e-10);
+  expect(dominantAWeakBForceCue(reversal,createInitialState(reversal),1)).toBeNull();
+  const other=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,conicalTurntablePresets.find(s=>s.id==='turntable-friction-flip')!.params);
+  expect(dominantAWeakBForceCue(other,createInitialState(other),3)).toBeNull();
+  // With forces hidden these static print blocks were never crossed by ink.
+  const without=mechConicalTurntablePlugin.exportDiagramIR!(s,p,{showForceLabels:false});
+  expect(without.primitives.filter(q=>q.kind==='block').map(q=>q.label)).toEqual(['A','B']);
 });
