@@ -7,8 +7,33 @@ import { startDistServer, launchBrowser, selectPreset } from './visual-audit.mjs
 
 const installPaint = () => {
   const proto = CanvasRenderingContext2D.prototype;
-  const paints = new WeakMap();
+  const paints = new WeakMap(), paths = new WeakMap();
   const isCanvas = c => c?.dataset?.testid === 'simulation-canvas';
+  // Record the actual canvas paths, not an engine reconstruction. The pill
+  // background has a rounded rectangle path; arrow shafts have one line and
+  // arrowheads one triangle. All coordinates are CSS-local.
+  const vectorColors=new Set(['#0369a1','#166534','#9d174d','#38bdf8','#4ade80','#f472b6']);
+  for(const op of ['beginPath','moveTo','lineTo','quadraticCurveTo','arc','ellipse','rect','roundRect','bezierCurveTo']){
+    const original=proto[op];
+    if(typeof original!=='function')continue;
+    proto[op]=function(...a){
+      if(isCanvas(this.canvas)){
+        if(op==='beginPath')paths.set(this,{points:[],curved:false,moves:0});
+        else{
+          const q=paths.get(this);
+          if(q){
+            const m=this.getTransform(),b=this.canvas.getBoundingClientRect(),sx=b.width/this.canvas.width,sy=b.height/this.canvas.height;
+            const add=(x,y)=>q.points.push([(m.a*x+m.c*y+m.e)*sx,(m.b*x+m.d*y+m.f)*sy]);
+            if(op==='moveTo'){q.moves++;add(a[0],a[1]);}
+            else if(op==='lineTo')add(a[0],a[1]);
+            else if(op==='quadraticCurveTo'){q.curved=true;add(a[0],a[1]);add(a[2],a[3]);}
+            else q.curved=true;
+          }
+        }
+      }
+      return original.apply(this,a);
+    };
+  }
   for (const op of ['fillRect', 'stroke', 'fill', 'fillText']) {
     const original = proto[op];
     proto[op] = function (...a) {
@@ -26,12 +51,23 @@ const installPaint = () => {
           b: Math.max(...ps.map(p => p[1]))
         });
         if (op === 'fillRect' && a[0] === 0 && a[1] === 0 && Math.abs(a[2] * m.a - c.width) < 2 && Math.abs(a[3] * m.d - c.height) < 2) {
-          paints.set(c, { texts: [], strokeCount: 0, fillCount: 0 });
+          paints.set(c, { texts: [], arrows: [], pendingPill: null, strokeCount: 0, fillCount: 0 });
         }
         const p = paints.get(c);
         if (p) {
-          if (op === 'stroke') p.strokeCount += 1;
-          if (op === 'fill') p.fillCount += 1;
+          const q=paths.get(this);
+          if (op === 'stroke'){
+            p.strokeCount += 1;
+            if(q&&!q.curved&&q.moves===1&&q.points.length===2&&vectorColors.has(String(this.strokeStyle).toLowerCase())){
+              p.arrows.push({points:q.points.slice(),pad:Math.max(1,this.lineWidth*Math.hypot(m.a,m.b)*sx/2),kind:'shaft'});
+            }
+          }
+          if (op === 'fill'){
+            p.fillCount += 1;
+            const color=String(this.fillStyle).replace(/\s/g,'').toLowerCase();
+            p.pendingPill=q&&q.curved&&q.points.length>=8&&['rgba(248,250,252,0.88)','rgba(15,23,42,0.84)'].includes(color)?box(q.points):null;
+            if(q&&!q.curved&&q.moves===1&&q.points.length===3&&vectorColors.has(color))p.arrows.push({points:q.points.slice(),pad:0,kind:'head'});
+          }
           if (op === 'fillText') {
             const [t, x, y] = a;
             const mt = this.measureText(t);
@@ -42,6 +78,7 @@ const installPaint = () => {
             p.texts.push({
               t: String(t),
               font: this.font,
+              pill:p.pendingPill,
               ...box([
                 point(x - leftOff, y - asc),
                 point(x + rightOff, y - asc),
@@ -49,6 +86,7 @@ const installPaint = () => {
                 point(x + rightOff, y + desc)
               ])
             });
+            p.pendingPill=null;
           }
         }
       }
@@ -220,7 +258,27 @@ try {
         if (overlaps(p.paint.texts[i], p.paint.texts[j])) issues.push([p.paint.texts[i].t, p.paint.texts[j].t]);
       }
     }
-    return { ...p, issues, file: f };
+    const hit=(a,b,rect,pad)=>{
+      // Liang-Barsky clipping against the actual opaque label background.
+      let lo=0,hi=1;
+      for(const [i,min,max] of [[0,rect.l-pad,rect.r+pad],[1,rect.u-pad,rect.b+pad]]){
+        const d=b[i]-a[i];
+        if(Math.abs(d)<1e-9){if(a[i]<min||a[i]>max)return false;continue;}
+        let u=(min-a[i])/d,v=(max-a[i])/d;
+        if(u>v)[u,v]=[v,u];lo=Math.max(lo,u);hi=Math.min(hi,v);
+        if(lo>hi)return false;
+      }
+      return true;
+    };
+    const strokeIssues=[];
+    for(const q of p.paint.texts.filter(q=>q.pill)){
+      for(const arrow of p.paint.arrows){
+        const pts=arrow.kind==='head'?[...arrow.points,arrow.points[0]]:arrow.points;
+        if(pts.slice(1).some((b,i)=>hit(pts[i],b,q.pill,arrow.pad)))strokeIssues.push([q.t,arrow.kind]);
+      }
+    }
+    for(const issue of strokeIssues)issues.push(['label covers vector',...issue]);
+    return { ...p, issues, strokeIssues, file: f };
   };
 
   await page.goto(`${origin}/PhysForge/?model=mech-constrained-velocity`);
@@ -345,11 +403,13 @@ try {
       await setTheme(theme);
       assert.deepEqual((await peek()).state, frozen);
       const a = await snap(`${w}-${theme}-workbench`);
-      report.matrix.push({ file: a.file, viewport: [w, h], theme, mode: 'workbench', issues: a.issues, texts: a.paint.texts.length });
+      assert.ok(a.paint.arrows.length>0&&a.paint.texts.some(q=>q.pill),'missing native vector/pill instrumentation');
+      report.matrix.push({ file: a.file, viewport: [w, h], theme, mode: 'workbench', issues: a.issues, texts: a.paint.texts.length, arrows:a.paint.arrows.length,pills:a.paint.texts.filter(q=>q.pill).length,strokeIssues:a.strokeIssues });
       await enter();
       assert.deepEqual((await peek()).state, frozen);
       const b = await snap(`${w}-${theme}-fullscreen`);
-      report.matrix.push({ file: b.file, viewport: [w, h], theme, mode: 'fullscreen', issues: b.issues, texts: b.paint.texts.length });
+      assert.ok(b.paint.arrows.length>0&&b.paint.texts.some(q=>q.pill),'missing native vector/pill instrumentation');
+      report.matrix.push({ file: b.file, viewport: [w, h], theme, mode: 'fullscreen', issues: b.issues, texts: b.paint.texts.length,arrows:b.paint.arrows.length,pills:b.paint.texts.filter(q=>q.pill).length,strokeIssues:b.strokeIssues });
       await exit();
       assert.deepEqual((await peek()).state, frozen);
     }

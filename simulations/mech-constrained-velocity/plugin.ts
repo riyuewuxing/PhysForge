@@ -127,7 +127,7 @@ export function constrainedGeometry(s:ConstrainedVelocityState,p:ConstrainedVelo
     text(structure,{x:(A.x+B.x)/2-.12*unitSize,y:A.y/2},'l₁='+magnitude(s.ropeLength1M??0)+' m');
     text(structure,{x:(A.x+C.x)/2+.12*unitSize,y:A.y/2},'l₂='+magnitude(s.ropeLength2M??0)+' m');
   }
-  const speedMax=Math.max(1e-12,norm(s.velA),norm(s.velB)),scale=.86*velR/speedMax;
+  const speedMax=Math.max(1e-12,norm(s.velA),norm(s.velB)),scale=(s.constraints.length>1?.78:.80)*velR/speedMax;
   const arrow=(origin:Point,v:Point,role:Role,label:string)=>{
     if(norm(v)<1e-10)return;
     const to=add(origin,v,scale);vectors.push({role,primitive:{kind:'arrow',x1:origin.x,y1:origin.y,x2:to.x,y2:to.y,label}});
@@ -141,8 +141,8 @@ export function constrainedGeometry(s:ConstrainedVelocityState,p:ConstrainedVelo
     const end=add(o,c.parallel,scale);
     line(vectors,add(o,c.unit,-.90*velR),add(o,c.unit,.90*velR),'guide',true);
     arrow(o,c.velocity,'velocity','v');arrow(o,c.parallel,'parallel',s.mode==='wedge-rod'?'vₙ':'v∥');arrow(end,c.perpendicular,'perpendicular',s.mode==='wedge-rod'?'vₜ':'v⊥');
-    text(vectors,{x:cx,y:y+(s.constraints.length===1?.90:.96)*velR},c.label);
-    text(vectors,{x:cx,y:y-(s.constraints.length===1?.90:.94)*velR},(s.mode==='wedge-rod'?'vₙ=':'v∥=')+magnitude(c.projected)+' m/s','parallel');
+    text(vectors,{x:cx,y:y+(s.constraints.length===1?.98:1.02)*velR},c.label);
+    text(vectors,{x:cx,y:y-(s.constraints.length===1?.98:1.00)*velR},(s.mode==='wedge-rod'?'vₙ=':'v∥=')+magnitude(c.projected)+' m/s','parallel');
   }
   if(s.terminal)text(structure,{x:(L.minX+L.maxX)/2,y:L.bounds.maxY-.08*(L.bounds.maxY-L.bounds.minY)},'边界前瞬时值 · 已停止演示');
   return {structure,vectors,bounds:L.bounds,scale};
@@ -341,6 +341,22 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
       }
     }
 
+    // Reserve the actual painted shaft and arrowhead before placing any
+    // opaque label pills. Small segment boxes retain free space beside
+    // diagonal vectors; a single large bounding box would waste it.
+    const reserveArrow=(a:Point,b:Point,lenPx:number)=>{
+      const n=Math.max(1,Math.ceil(lenPx/Math.max(3,4*mark)));
+      for(let k=0;k<=n;k++){
+        const f=k/n;
+        obstacles.push({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,width:6*mark,height:6*mark});
+      }
+      const angle=Math.atan2(b.y-a.y,b.x-a.x);
+      const tip=Math.min(11*mark,lenPx*(paper?.48:.55)),spread=paper?.42:.48;
+      const xs=[b.x,b.x-tip*Math.cos(angle-spread),b.x-tip*Math.cos(angle+spread)];
+      const ys=[b.y,b.y-tip*Math.sin(angle-spread),b.y-tip*Math.sin(angle+spread)];
+      const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),bot=Math.max(...ys);
+      obstacles.push({x:(l+r)/2,y:(t+bot)/2,width:r-l+4*mark,height:bot-t+4*mark});
+    };
     const list=[...(layers.has('geometry')?g.structure:[]),...(layers.has('decomposition')?g.vectors:[])];
     for(const [i,{primitive:d,role}] of list.entries()){
       const color=palette[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;
@@ -351,6 +367,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
       }else if(d.kind==='arrow'){
         const a=m.toScreen(d.x1,d.y1),b=m.toScreen(d.x2,d.y2),lenPx=Math.hypot(b.x-a.x,b.y-a.y);
         if(lenPx>4){
+          if(paper||lenPx>=6)reserveArrow(a,b,lenPx);
           if(paper){
             ctx.lineWidth=2.8*mark;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
             const ang=Math.atan2(b.y-a.y,b.x-a.x),tip=Math.min(11*mark,lenPx*.48);
@@ -381,7 +398,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
       }
       ctx.restore();
     }
-    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height),vp.width,vp.height,obstacles);
+    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height).map(l=>({...l,height:Math.ceil(22*mark)})),vp.width,vp.height,obstacles);
   }
 }),{fitConstrainedViewport,constrainedViewBounds});
 export default mechConstrainedVelocityPlugin;

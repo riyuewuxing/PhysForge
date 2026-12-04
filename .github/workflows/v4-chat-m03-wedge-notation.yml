@@ -1,4 +1,4 @@
-name: V4 Chat M03 wedge notation qualification
+name: V4 Chat M03 vector label clearance qualification
 on:
   workflow_dispatch:
   push:
@@ -7,6 +7,7 @@ on:
       - '.github/workflows/v4-chat-m03-wedge-notation.yml'
       - 'simulations/mech-constrained-velocity/plugin.ts'
       - 'simulations/mech-constrained-velocity/engine.test.ts'
+      - 'scripts/requalification-chat-hydrogen-m03.mjs'
 permissions:
   contents: read
   actions: read
@@ -87,7 +88,13 @@ jobs:
       matrix:
         include:
           - model: m03
+            preset: boat-dock-winch
+          - model: m03
+            preset: ladder-sliding-wall
+          - model: m03
             preset: wedge-vertical-rod
+          - model: m03
+            preset: dual-rope-asymmetric
     steps:
       - uses: actions/checkout@v4
         with:
