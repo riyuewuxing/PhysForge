@@ -227,6 +227,14 @@ try{
   await tid(p,'preset-select').selectOption(stock);
   await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.equilibriumRendered??'null')?.angleDeg===45);
   await settle(p);
+  // M02 starts with the temporal instrument collapsed. Open the actual
+  // user control, not chart internals, before seeking retained frames.
+  const expand=tid(p,'btn-expand-oscilloscope');
+  const wasCollapsed=await expand.isVisible();
+  if(wasCollapsed)await expand.click();
+  await tid(p,'uplot-container').locator('.u-over').waitFor({state:'attached'});
+  report.scopeSetup={wasCollapsed,actualOpen:await tid(p,'floating-scope-dock').isVisible()};
+  assert.ok(report.scopeSetup.actualOpen);
   const speed=tid(p,'topbar-transport').getByLabel('播放倍速',{exact:true});
   await speed.selectOption('2');
   assert.equal(await speed.inputValue(),'2');

@@ -1,4 +1,4 @@
-name: V4 M02 active pulley low-angle native triangle clearance
+name: V4 M02 active pulley low-angle native triangle clearance R2
 on:
   push:
     branches: ['cloud/v4-dot-luna-a-m02-low-angle-clearance']
