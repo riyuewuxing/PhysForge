@@ -73,7 +73,8 @@ const checkFormulaValues=async(page,state)=>{
     await page.waitForFunction(expected=>{
       const line=document.querySelector('[data-testid="fullscreen-formula"] [data-readout-id="m04-velocity"]');
       if(!line)return false;
-      const values=[...(line.innerText||'').replaceAll('−','-').matchAll(/-?\d+\.\d{3}/g)].map(m=>Number(m[0]));
+      const text=(line.innerText||'').replaceAll('−','-').replace(/\s+/g,'');
+      const values=[...text.matchAll(/-?\d+\.\d{3}/g)].map(m=>Number(m[0]));
       return values.length>=2&&Math.abs(values[0]-expected.vx)<.00051&&Math.abs(values[1]-expected.vy)<.00051;
     },{vx:state.vx,vy:state.vy},{timeout:6000});
   }catch(error){
