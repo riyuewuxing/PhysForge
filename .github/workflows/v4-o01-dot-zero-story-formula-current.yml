@@ -1,0 +1,48 @@
+name: V4 O01 zero contact Story and formula domain
+on:
+  push:
+    branches: ['cloud/v4-o01-dot-zero-story-rail']
+    paths: ['.github/workflows/v4-o01-dot-zero-story-formula-current.yml', 'scripts/dot-o01-zero-formula-story-current.mjs', 'packages/sim-sdk/src/v3Types.ts']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install runner-only Chinese font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          google-chrome --version
+      - name: Validate science, Story and backward selector behavior
+        run: pnpm exec vitest run simulations/optics-wave-interference/flatContactFormula.test.ts simulations/optics-wave-interference/flatContactStoryRail.test.ts apps/web/src/presentation/liveFormulaSpecs.test.ts apps/web/src/presentation/flagshipStoryDecks.test.ts
+      - name: Build exact subpath product
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Capture real symbolic cards and trusted preset boundary
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node scripts/dot-o01-zero-formula-story-current.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-o01-zero-story-rail-formula-native
+          path: artifacts/o01-zero-formula-story-current/
+          retention-days: 21
+          if-no-files-found: warn
