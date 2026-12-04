@@ -35,6 +35,11 @@ function usesStockActivePulleyWorksheet(s:EquilibriumState,p:EquilibriumParams):
   return s.mode==='active-pulley-knot'&&stockActivePulleyParams!==undefined&&Object.entries(stockActivePulleyParams)
     .every(([key,value])=>p[key as keyof EquilibriumParams]===value);
 }
+const stockDeadKnotParams=equilibriumPresets.find(p=>p.id==='dead-knot-triangle')?.params;
+function usesStockDeadKnotWorksheet(s:EquilibriumState,p:EquilibriumParams):boolean {
+  return s.mode==='dead-knot-rotate'&&stockDeadKnotParams!==undefined&&Object.entries(stockDeadKnotParams)
+    .every(([key,value])=>p[key as keyof EquilibriumParams]===value);
+}
 function worksheetAnglePlot(items:readonly AnalysisItem[], distinguishHingedForces:boolean):DiagramPrimitive[] {
   const dx=-3.55,dy=-3.25;
   // The plot stays left of the auxiliary circle. Keep both force samples
@@ -206,7 +211,8 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     importScene:dsl=>dsl.params as Partial<EquilibriumParams>},
   exportDiagramIR:(s,p)=>{
     const g=equilibriumGeometry(s);
-    const moveRopeCaptions=usesStockActivePulleyWorksheet(s,p);
+    const moveDeadKnotCaptions=usesStockDeadKnotWorksheet(s,p);
+    const moveRopeCaptions=usesStockActivePulleyWorksheet(s,p)||moveDeadKnotCaptions;
     const primitives:DiagramPrimitive[]=[...g.structure,...[...g.arrows,...g.triangle].flatMap((a):DiagramPrimitive[]=>{
       const arrow={kind:'arrow' as const,x1:a.from.x,y1:a.from.y,x2:a.to.x,y2:a.to.y};
       const label=a.label+'='+a.force.mag.toFixed(2)+'N';
@@ -214,7 +220,9 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       // The two ropes extend past their force arrow tips. Moving only the
       // captions outward and below those tips keeps them off the actual rope ink.
       const left=a.id==='f1';
-      return [arrow,{kind:'mathLabel',x:a.to.x+(left?-.15:.15),y:a.to.y-.18,
+      // A descending dead-knot right rope needs the opposite side of its real line.
+      const dy=moveDeadKnotCaptions&&!left&&s.direction2.y<0 ? .18 : -.18;
+      return [arrow,{kind:'mathLabel',x:a.to.x+(left?-.15:.15),y:a.to.y+dy,
         text:label,align:left?'end':'start'}];
     })];
     primitives.push({kind:'text',x:2.25,y:1.15,text:s.status==='balanced'?'力矢量三角形':statusLabel(s),align:'middle'});

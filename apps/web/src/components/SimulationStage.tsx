@@ -3626,12 +3626,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         simulationTimeRef.current = simT;
         simStateRef.current = cur;
         renderFrameToCanvas();
-        // In the active pulley the real classroom geometry and two tension values
-        // change during the quasi-static sweep. Publish a single display sample
-        // across Canvas, visible plot and DOM without altering solver or record cadence.
-        const livePulley=p.meta.id==='mech-dynamic-equilibrium'&&pm.mode==='active-pulley-knot'&&
+        // These two teaching sweeps change the drawn rope geometry and both
+        // tension readouts together. Publish one current display sample, without
+        // changing the solver, durable sample cadence, or paused replay behavior.
+        const alignedKnotSweep=p.meta.id==='mech-dynamic-equilibrium'&&
+          (pm.mode==='active-pulley-knot'||pm.mode==='dead-knot-rotate')&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
-        if(livePulley) {
+        if(alignedKnotSweep) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
