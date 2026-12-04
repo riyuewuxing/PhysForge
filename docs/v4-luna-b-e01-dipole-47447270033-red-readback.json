@@ -1,0 +1,310 @@
+{
+  "source": "9b90094cc541c12eac12106b16e6bfac87065a99",
+  "harness": "63694553aab9f7eab3daf6a673ddf0df036d06cf",
+  "run": 47447270033,
+  "strict": false,
+  "dist": {
+    "artifact": 15901040769,
+    "files": 646,
+    "zipSHA256": "b5e45cf44e0345978e7c70325ca73fe55772007160b767ffcfb592f95df86a37",
+    "indexSHA256": "089ff9620d1002dde1884782bf2915c5e2a937e2635fe5d956ee33a5ce2c11fe",
+    "distSHA256": "120afc3ab50699597c0266abc36096b4371eb07c287542a407fbcf5f749c6dec"
+  },
+  "archives": [
+    {
+      "id": 15900531575,
+      "scope": "web",
+      "size": 500073,
+      "sha256": "f37f66f49c59154c3e26c72339ea84735840514ab258864b80407367b3e17f92",
+      "crc": 4,
+      "entries": {
+        "font.txt": [
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        "report.json": [
+          1727,
+          "55ccc72b192ce890a1c901408f58ea3765da5c1461cc72fbe3dcf193a7e341d7"
+        ],
+        "stopped-actual-stock-axis-directions-and-profile.png": [
+          498925,
+          "f61c5161110402968d49e05248d0015c8047febdbbdc0fb6711b160dd12b4d37"
+        ],
+        "web-typecheck.txt": [
+          97,
+          "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c"
+        ]
+      },
+      "report": {
+        "model": "em-electrostatic-field",
+        "preset": "dipole-opposite-charges",
+        "source": "63694553aab9f7eab3daf6a673ddf0df036d06cf",
+        "product": "9b90094cc541c12eac12106b16e6bfac87065a99",
+        "kind": "web",
+        "phase": {
+          "actual-stock-axis-directions-and-profile": "RED_PRESERVE"
+        },
+        "raw": {
+          "stopped-actual-stock-axis-directions-and-profile.png": {
+            "bytes": 498925,
+            "sha256": "f61c5161110402968d49e05248d0015c8047febdbbdc0fb6711b160dd12b4d37",
+            "viewport": {
+              "width": 1280,
+              "height": 720
+            },
+            "type": "original actual native viewport"
+          }
+        },
+        "holds": [],
+        "red": [
+          {
+            "k": "actual-stock-axis-directions-and-profile",
+            "error": "AssertionError [ERR_ASSERTION]: actual dashed family, field strokes, and filled arrow paths\n    at axisOracles (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:143:9)\n    at workbench (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:186:39)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:26:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:333:4"
+          }
+        ],
+        "errors": [],
+        "externalRequests": [],
+        "status": "RED_PRESERVE",
+        "build": {
+          "source": "9b90094cc541c12eac12106b16e6bfac87065a99",
+          "harness": "63694553aab9f7eab3daf6a673ddf0df036d06cf",
+          "run": "47447270033",
+          "files": 646,
+          "indexSha256": "089ff9620d1002dde1884782bf2915c5e2a937e2635fe5d956ee33a5ce2c11fe",
+          "distSha256": "120afc3ab50699597c0266abc36096b4371eb07c287542a407fbcf5f749c6dec"
+        },
+        "browser": "158.0.8127.88"
+      }
+    },
+    {
+      "id": 15900851091,
+      "scope": "file",
+      "size": 1361783,
+      "sha256": "659e2b656552cacf07446f61bcfec815543a853b7856c4abf13c47fb3a05aae3",
+      "crc": 5,
+      "entries": {
+        "em-electrostatic-field.html": [
+          2162318,
+          "a842de709cd24c3ae656fcc3b64033e563f3f06b371dab48b6f211af5c730f18"
+        ],
+        "font.txt": [
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        "export.log": [
+          163,
+          "afc65165c06b7074f39f2f60412f73e9ef8e419f566bbd338977573dba10a152"
+        ],
+        "report.json": [
+          1362,
+          "6f91f6b69b7026a1c1aac90aa8a3cb68600b165658526fffd9d706571da2beb6"
+        ],
+        "stopped-actual-only-dipole-disconnected-file.png": [
+          196801,
+          "e0e84632d7cf3b04593f67a97880cf6a23b1f4f0c97c092708dedefd271344f9"
+        ]
+      },
+      "report": {
+        "model": "em-electrostatic-field",
+        "preset": "dipole-opposite-charges",
+        "source": "63694553aab9f7eab3daf6a673ddf0df036d06cf",
+        "product": "9b90094cc541c12eac12106b16e6bfac87065a99",
+        "kind": "file",
+        "phase": {
+          "actual-only-dipole-disconnected-file": "RED_PRESERVE"
+        },
+        "raw": {
+          "stopped-actual-only-dipole-disconnected-file.png": {
+            "bytes": 196801,
+            "sha256": "e0e84632d7cf3b04593f67a97880cf6a23b1f4f0c97c092708dedefd271344f9",
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "type": "original actual native viewport"
+          }
+        },
+        "holds": [],
+        "red": [
+          {
+            "k": "actual-only-dipole-disconnected-file",
+            "error": "AssertionError [ERR_ASSERTION]: actual dashed family, field strokes, and filled arrow paths\n    at axisOracles (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:143:9)\n    at file (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:314:112)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:26:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:345:48"
+          }
+        ],
+        "errors": [],
+        "externalRequests": [],
+        "status": "RED_PRESERVE",
+        "browser": "158.0.8127.88"
+      }
+    }
+  ],
+  "readback": [
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-web/font.txt",
+      "sourceName": "font.txt",
+      "bytes": 17,
+      "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+      "gitBlob": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42",
+      "archive": 15900531575
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-web/report.json",
+      "sourceName": "report.json",
+      "bytes": 1727,
+      "sha256": "55ccc72b192ce890a1c901408f58ea3765da5c1461cc72fbe3dcf193a7e341d7",
+      "gitBlob": "94a93bc770a0fba17d4fc2159622ce616290661b",
+      "archive": 15900531575
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-web/stopped-actual-stock-axis-directions-and-profile.png",
+      "sourceName": "stopped-actual-stock-axis-directions-and-profile.png",
+      "bytes": 498925,
+      "sha256": "f61c5161110402968d49e05248d0015c8047febdbbdc0fb6711b160dd12b4d37",
+      "gitBlob": "5b0191a697764847ba7b13364b0b06536a95e9e1",
+      "archive": 15900531575
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-web/web-typecheck.txt",
+      "sourceName": "web-typecheck.txt",
+      "bytes": 97,
+      "sha256": "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c",
+      "gitBlob": "311e27ed69671225a3095a0ff64911b56e09a4c4",
+      "archive": 15900531575
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-web/workbench-plus-covered-raw-pixel-crop.png",
+      "sourceName": "stopped-actual-stock-axis-directions-and-profile.png",
+      "bytes": 5616,
+      "sha256": "876295cb8221643b667ad6690ae8ebf8db8069353ecea4f21c20c3b4f140a076",
+      "gitBlob": "884362bc08106e62139efab148bb96847975c229",
+      "archive": 15900531575,
+      "crop": [
+        350,
+        274,
+        424,
+        326
+      ]
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-web/workbench-minus-covered-raw-pixel-crop.png",
+      "sourceName": "stopped-actual-stock-axis-directions-and-profile.png",
+      "bytes": 5743,
+      "sha256": "cfb94e0b4a45b95adcaf849db8390a6fd67baa094be0c470f89eccfd231e4e01",
+      "gitBlob": "ff2dd5f496afacbab3dc3bcdf408a89f35096cd3",
+      "archive": 15900531575,
+      "crop": [
+        608,
+        274,
+        680,
+        326
+      ]
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-file/font.txt",
+      "sourceName": "font.txt",
+      "bytes": 17,
+      "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+      "gitBlob": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42",
+      "archive": 15900851091
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-file/export.log",
+      "sourceName": "export.log",
+      "bytes": 163,
+      "sha256": "afc65165c06b7074f39f2f60412f73e9ef8e419f566bbd338977573dba10a152",
+      "gitBlob": "83dc502cd2473cad72632aa70b65238154d6df95",
+      "archive": 15900851091
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-file/report.json",
+      "sourceName": "report.json",
+      "bytes": 1362,
+      "sha256": "6f91f6b69b7026a1c1aac90aa8a3cb68600b165658526fffd9d706571da2beb6",
+      "gitBlob": "483ec1649a89e7858cd86089d0c61bcf2c0ebcff",
+      "archive": 15900851091
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-file/stopped-actual-only-dipole-disconnected-file.png",
+      "sourceName": "stopped-actual-only-dipole-disconnected-file.png",
+      "bytes": 196801,
+      "sha256": "e0e84632d7cf3b04593f67a97880cf6a23b1f4f0c97c092708dedefd271344f9",
+      "gitBlob": "310ee277f01f9c603c01237962914e21d4c05b22",
+      "archive": 15900851091
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-file/clipped-file-profile-top-raw-pixel-crop.png",
+      "sourceName": "stopped-actual-only-dipole-disconnected-file.png",
+      "bytes": 7889,
+      "sha256": "435db459357afa6bb734d9f28047105a627e5da442475506877dcdc5faa8e32b",
+      "gitBlob": "6ff8e0dda54df38e54611350302f0c4ea40abbe2",
+      "archive": 15900851091,
+      "crop": [
+        78,
+        62,
+        310,
+        172
+      ]
+    },
+    {
+      "path": "docs/evidence/v4-e01-dipole/r1-red-file/actual-file-visible-both-source-signs-raw-pixel-crop.png",
+      "sourceName": "stopped-actual-only-dipole-disconnected-file.png",
+      "bytes": 17898,
+      "sha256": "ad8f0898d0e00cff1bee1686815d49f5c02bb363ca3f61d9104d933d4c2c7c64",
+      "gitBlob": "51667f3090201681ff501498ab2195abc000d71c",
+      "archive": 15900851091,
+      "crop": [
+        245,
+        230,
+        550,
+        300
+      ]
+    }
+  ],
+  "findings": {
+    "probeFailure": "The probe retained at most the last 42 strokes. An independently counted stock has 18 integrated blue field polylines, 18 physically oriented direction arrows, nine actual dashed contours and one plotted y=.25 curve. The two real images visibly have the curves; this assertion did not demonstrate missing field physics. It means later control phases were not run in R1.",
+    "actualWebVisual": {
+      "plusCentrePage": [
+        390,
+        301
+      ],
+      "minusCentrePage": [
+        646,
+        301
+      ],
+      "rawCenterRGB": [
+        [
+          244,
+          63,
+          94
+        ],
+        [
+          56,
+          189,
+          248
+        ]
+      ],
+      "darkGlyphPixelsWithin11x11": [
+        0,
+        0
+      ],
+      "meaning": "Native solid idle point fill and its white ring hide the model-painted plus/minus at rest; actual field and q values were not erased."
+    },
+    "actualFileNegativeVsPositiveControl": {
+      "centresPage": [
+        [
+          278,
+          264
+        ],
+        [
+          514,
+          264
+        ]
+      ],
+      "darkGlyphPixelsWithin11x11": [
+        8,
+        6
+      ],
+      "topProfile": "Top plot border and caption are clipped by the real sf-canvas top (full original and exact raw crop retained). The same signed source glyphs are visible without Stage's overlay."
+    }
+  }
+}

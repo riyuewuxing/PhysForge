@@ -1,0 +1,32 @@
+{
+  "model": "em-electrostatic-field",
+  "preset": "dipole-opposite-charges",
+  "source": "63694553aab9f7eab3daf6a673ddf0df036d06cf",
+  "product": "9b90094cc541c12eac12106b16e6bfac87065a99",
+  "kind": "file",
+  "phase": {
+    "actual-only-dipole-disconnected-file": "RED_PRESERVE"
+  },
+  "raw": {
+    "stopped-actual-only-dipole-disconnected-file.png": {
+      "bytes": 196801,
+      "sha256": "e0e84632d7cf3b04593f67a97880cf6a23b1f4f0c97c092708dedefd271344f9",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "type": "original actual native viewport"
+    }
+  },
+  "holds": [],
+  "red": [
+    {
+      "k": "actual-only-dipole-disconnected-file",
+      "error": "AssertionError [ERR_ASSERTION]: actual dashed family, field strokes, and filled arrow paths\n    at axisOracles (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:143:9)\n    at file (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:314:112)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:26:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-native.mjs:345:48"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "status": "RED_PRESERVE",
+  "browser": "158.0.8127.88"
+}
