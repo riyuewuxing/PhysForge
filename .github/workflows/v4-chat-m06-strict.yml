@@ -1,0 +1,63 @@
+name: V4 Chat M06 strict supplemental proof
+on:
+  push:
+    branches: [cloud/v4-visual-requalification-chat]
+    paths: ['.github/workflows/v4-chat-m06-strict.yml','scripts/requalification-chat-m06-strict.mjs']
+permissions:
+  contents: read
+  actions: read
+env:
+  PHYSFORGE_M06_BASE: 'c7d2c364ea0d7b42bc36cdbd209c9789122c25ef'
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [smooth-dome-derail, inner-loop-subcritical, light-rod-full-loop, inner-loop-critical, outer-launch-release, inner-loop-side-turn]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-m06-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47357644412
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner CJK fonts and browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Actual radius handle, layer paint, measurement and authored Story
+        timeout-minutes: 4
+        run: |
+          node --check scripts/requalification-chat-m06-strict.mjs
+          node scripts/requalification-chat-m06-strict.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m06-strict-${{ matrix.preset }}
+          path: artifacts/chat-m06-strict/
+          if-no-files-found: warn
+          retention-days: 14
