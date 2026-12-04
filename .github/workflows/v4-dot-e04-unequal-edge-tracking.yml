@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/v4-dot-e04-unequal-edge-tracking.yml'
       - 'scripts/dot-e04-unequal-edge-tracking.mjs'
+      - 'scripts/dot-e04-driven-edge-tracking.mjs'
 permissions:
   contents: read
   actions: read
@@ -29,7 +30,7 @@ jobs:
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e04-unequal-edge-tracking.yml|scripts/dot-e04-unequal-edge-tracking.mjs|apps/web/src/components/SimulationStage.tsx|simulations/em-induction-double-rod/viewport.ts) ;;
+              .github/workflows/v4-dot-e04-unequal-edge-tracking.yml|scripts/dot-e04-unequal-edge-tracking.mjs|apps/web/src/components/SimulationStage.tsx|simulations/em-induction-double-rod/viewport.ts|scripts/dot-e04-driven-edge-tracking.mjs) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done
@@ -82,6 +83,10 @@ jobs:
       - name: Target native chart, orbit and held SVG
         run: node scripts/dot-e04-unequal-edge-tracking.mjs
         timeout-minutes: 6
+      - name: Same existing build, actual driven circuit window around the old rail jump
+        if: ${{ !cancelled() }}
+        run: node scripts/dot-e04-driven-edge-tracking.mjs
+        timeout-minutes: 3
       - uses: actions/upload-artifact@v4
         if: always()
         with:
