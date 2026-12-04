@@ -8,8 +8,10 @@ import { launchBrowser } from './visual-audit.mjs';
 
 const MODEL = 'mech-constrained-velocity';
 const PRESET = 'boat-dock-winch';
-const OUT = path.resolve('artifacts/v4-m03-luna-a-boat-singlefile');
-const HTML = path.join(OUT, 'mech-constrained-velocity-boat-dock-winch.html');
+const OUT = path.resolve(process.env.M03_SINGLEFILE_PROOF_OUT || 'artifacts/v4-m03-luna-a-boat-singlefile');
+const HTML = process.env.M03_SINGLEFILE_REPLAY_HTML
+  ? path.resolve(process.env.M03_SINGLEFILE_REPLAY_HTML)
+  : path.join(OUT, 'mech-constrained-velocity-boat-dock-winch.html');
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const near = (actual, expected, tolerance, label) => assert.ok(
   Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -22,9 +24,15 @@ const report = {
   presetId: PRESET,
   status: 'NOT_RUN',
   sourceSha: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-  exportCommand: 'node apps/singlefile-exporter/export.mjs --model=mech-constrained-velocity --preset=boat-dock-winch --out=<absolute artifact path>',
+  exportCommand: null,
+  bundleSourceSha: null,
+  bundleSourceRunId: null,
   bundleBytes: null,
   bundleSha256: null,
+  parameterPanel: null,
+  driveInput: null,
+  driveFocus: null,
+  driveAfterKeyboard: null,
   browser: null,
   origin: null,
   initial: null,
@@ -37,17 +45,35 @@ let browser;
 let context;
 let page;
 try {
-  execFileSync('node', [
-    'apps/singlefile-exporter/export.mjs',
-    '--model=' + MODEL,
-    '--preset=' + PRESET,
-    '--out=' + HTML
-  ], { stdio: 'inherit' });
+  if (!process.env.M03_SINGLEFILE_REPLAY_HTML) {
+    report.exportCommand = 'node apps/singlefile-exporter/export.mjs --model=' + MODEL
+      + ' --preset=' + PRESET + ' --out=<absolute artifact path>';
+    execFileSync('node', [
+      'apps/singlefile-exporter/export.mjs',
+      '--model=' + MODEL,
+      '--preset=' + PRESET,
+      '--out=' + HTML
+    ], { stdio: 'inherit' });
+    report.bundleSourceSha = report.sourceSha;
+  } else {
+    report.bundleSourceRunId = Number(process.env.M03_SINGLEFILE_SOURCE_RUN_ID) || null;
+    const sourceReport = JSON.parse(fs.readFileSync(
+      path.resolve(process.env.M03_SINGLEFILE_SOURCE_REPORT), 'utf8'
+    ));
+    report.bundleSourceSha = sourceReport.sourceSha;
+  }
   assert.ok(fs.existsSync(HTML), 'singlefile exporter must produce the requested M03 boat HTML');
   const bytes = fs.readFileSync(HTML);
   const sourceHtml = bytes.toString('utf8');
   report.bundleBytes = bytes.length;
   report.bundleSha256 = sha256(bytes);
+  if (process.env.M03_SINGLEFILE_SOURCE_REPORT) {
+    const sourceReport = JSON.parse(fs.readFileSync(
+      path.resolve(process.env.M03_SINGLEFILE_SOURCE_REPORT), 'utf8'
+    ));
+    assert.equal(report.bundleBytes, sourceReport.bundleBytes, 'reused exact boat bundle byte count');
+    assert.equal(report.bundleSha256, sourceReport.bundleSha256, 'reused exact boat bundle SHA-256');
+  }
   assert.ok(sourceHtml.includes('离线课堂单文件切片'), 'bundle must identify the offline singlefile shell');
   assert.ok(!/(https?:\/\/(?:unpkg\.com|cdn\.jsdelivr\.net|esm\.sh))/i.test(sourceHtml),
     'standalone M03 bundle must not reference a remote CDN');
@@ -88,10 +114,38 @@ try {
   assert.ok(beforeCanvas.dataUrl.length > 1000, 'actual singlefile Canvas must render a nonempty raster');
   await page.screenshot({ path: path.join(OUT, 'singlefile-initial.png') });
 
-  await page.getByTestId('sf-toggle-parameters').click();
+  const panelToggle = page.getByTestId('sf-toggle-parameters');
+  const panelExpandedBefore = await panelToggle.getAttribute('aria-expanded');
+  if (panelExpandedBefore !== 'true') {
+    await panelToggle.click();
+    await page.waitForFunction(() =>
+      document.querySelector('[data-testid="sf-toggle-parameters"]')?.getAttribute('aria-expanded') === 'true',
+    null, { timeout: 5000 });
+  }
+  const parameterPanel = page.getByTestId('sf-parameter-panel');
+  await page.waitForFunction(() => {
+    const panel = document.querySelector('[data-testid="sf-parameter-panel"]');
+    return panel && !panel.hidden;
+  }, null, { timeout: 5000 });
+  report.parameterPanel = { expandedBefore: panelExpandedBefore, expandedAfter: await panelToggle.getAttribute('aria-expanded') };
   const drive = page.getByTestId('sf-param-driveSpeed');
+  await drive.waitFor({ state: 'visible' });
   const driveBefore = Number(await drive.inputValue());
   assert.equal(driveBefore, 1.5, 'exported boat preset must retain its real preset parameters');
+  const driveMeta = await drive.evaluate((node) => ({
+    type: node.type, min: node.min, max: node.max, step: node.step,
+    value: node.value, disabled: node.disabled
+  }));
+  report.driveInput = driveMeta;
+  assert.equal(driveMeta.type, 'range');
+  assert.equal(driveMeta.min, '0');
+  assert.equal(driveMeta.max, '5');
+  assert.equal(driveMeta.step, '0.5');
+  assert.equal(driveMeta.disabled, false);
+  await drive.focus();
+  const isActuallyFocused = await drive.evaluate((node) => document.activeElement === node);
+  report.driveFocus = { documentActiveElementIsRangeInput: isActuallyFocused };
+  assert.equal(isActuallyFocused, true, 'visible offline range input must receive keyboard focus');
   const play = page.getByTestId('sf-play-pause');
   assert.match(await play.innerText(), /运行/, 'singlefile replay should begin paused');
   await page.getByRole('button', { name: '单步', exact: true }).click();
@@ -105,21 +159,13 @@ try {
   assert.notEqual(afterCanvas, beforeCanvas.dataUrl, 'offline singlefile boat Canvas must reflect the stepped physical state');
   await page.screenshot({ path: path.join(OUT, 'singlefile-after-step.png') });
 
-  const driveBox = await drive.boundingBox();
-  assert.ok(driveBox, 'offline M03 drive-speed range input must be visible');
-  const driveInputMeta = await drive.evaluate((node) => ({
-    type: node.type, min: node.min, max: node.max, step: node.step,
-    width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height
-  }));
-  await page.mouse.click(
-    driveBox.x + driveBox.width * 0.95,
-    driveBox.y + driveBox.height / 2
-  );
-  await page.waitForFunction((previous) =>
-    Number(document.querySelector('[data-testid="sf-param-driveSpeed"]')?.value) > previous,
-  driveBefore, { timeout: 5000 });
-  const driveAfter = Number(await drive.inputValue());
-  assert.ok(driveAfter > driveBefore, 'offline singlefile pointer interaction must change drive speed');
+  await drive.press('ArrowRight');
+  const driveAfterKeyboard = Number(await drive.inputValue());
+  report.driveAfterKeyboard = driveAfterKeyboard;
+  await page.waitForFunction(() =>
+    Number(document.querySelector('[data-testid="sf-param-driveSpeed"]')?.value) === 2,
+  null, { timeout: 5000 });
+  assert.equal(driveAfterKeyboard, 2, 'offline singlefile keyboard interaction must increment by the authored 0.5 step');
   near(Number(await clock.getAttribute('data-sample-time')), 0, 1e-12,
     'offline parameter change must reset the model clock');
   await page.screenshot({ path: path.join(OUT, 'singlefile-parameter-reset.png') });
@@ -137,7 +183,7 @@ try {
     directFileOrigin: true,
     oneUserStepSeconds: afterTime,
     steppedCanvasSha256: sha256(Buffer.from(afterCanvas)),
-    parameterPointer: { before: driveBefore, after: driveAfter, control: driveInputMeta },
+    parameterKeyboard: { before: driveBefore, after: driveAfterKeyboard, control: driveMeta, focused: isActuallyFocused },
     clockResetAfterParameterChangeS: Number(await clock.getAttribute('data-sample-time'))
   };
   assert.deepEqual(report.pageErrors, [], 'singlefile replay page errors');
