@@ -26,9 +26,13 @@ try{
  const A=p.getByTestId('scope-channel-a'),B=p.getByTestId('scope-channel-b');
  const choose=async(a,b,mode)=>{
    await p.evaluate(()=>{window.__axes=[]});
-   await A.selectOption(a);await B.selectOption(b);
+   const cycle=async (btn,key)=>{await btn.waitFor();for(let n=0;n<14&&(await btn.getAttribute('data-channel-key'))!==key;n++)await btn.click();assert.equal(await btn.getAttribute('data-channel-key'),key);};
+   await cycle(A,a);await cycle(B,b);
    await p.waitForFunction(({a,b,mode})=>{const u=document.querySelector('[data-testid=uplot-container]');return u?.dataset.plotChannelA===a&&u?.dataset.plotChannelB===b&&document.querySelector('[data-testid=floating-scope-dock]')?.dataset.scopeUnits===mode;},{a,b,mode});
-   await settle(p);const x=await read(p);assert.deepEqual(x.s,pre.s);return x;};
+   await settle(p);await p.evaluate(()=>{window.__axes=[]});
+   await p.setViewportSize({width:1281,height:720});await settle(p);
+   await p.setViewportSize({width:1280,height:720});await settle(p);
+   const x=await read(p);assert.deepEqual(x.s,pre.s);return x;};
  r.mixed=await choose('chargeQ','currentI','separate');r.mixed.original=await take(p,'01-true-charge-current-both-axis-values.png');
  const counts=(v,color)=>[...new Set(v.ink.filter(k=>k.ink===color).map(k=>Number(k.v.replace('−','-'))))].filter(n=>Number.isFinite(n)&&n!==0);
  r.mixed.nonzeroCharge=counts(r.mixed,'#38bdf8');r.mixed.nonzeroCurrent=counts(r.mixed,'#f472b6');
