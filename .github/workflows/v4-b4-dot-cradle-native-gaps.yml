@@ -1,0 +1,43 @@
+name: V4 B4 native cradle classroom gap check
+on:
+  push:
+    branches: ['cloud/v4-dot-b4-cradle-native-gaps']
+    paths: ['.github/workflows/v4-b4-dot-cradle-native-gaps.yml', 'scripts/dot-b4-cradle-native-gaps.mjs', 'apps/web/src/components/SimulationStage.tsx']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run apps/web/src/stage/cradleCamera.test.ts simulations/mech-free-sandbox/cradleLabelLayout.test.ts
+      - name: One subpath build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Native cradle scene, exact generated beat and after rail
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node scripts/dot-b4-cradle-native-gaps.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b4-cradle-native-gaps
+          path: artifacts/b4-cradle-native-gaps/
+          retention-days: 21
+          if-no-files-found: warn
