@@ -38,7 +38,14 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
-      - name: Open real file URL with networking disabled
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-m07-cone-offline
+          repository: riyuewuxing/PhysForge
+          run-id: 47396967747
+          github-token: ${{ github.token }}
+          path: artifacts/previous-m07-file
+      - name: Open the unmodified sealed file from the initial witness
         run: |
           node scripts/requalification-dot-m07-cone-offline.mjs
       - uses: actions/upload-artifact@v4

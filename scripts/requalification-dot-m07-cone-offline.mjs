@@ -9,11 +9,12 @@ const out=path.resolve('artifacts/dot-m07-offline'),model='mech-conical-turntabl
 const digest=b=>createHash('sha256').update(b).digest('hex');
 fs.mkdirSync(out,{recursive:true});
 const report={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),scope:'Steady-cone single-file with real CJK installed and no network; does not re-rate stock other presets',errors:[],outside:[],photos:{}};
+fs.writeFileSync(out+'/prior-artifact.txt','47396967747 / 15876875383 exact HTML reused; original ReferenceError after Step retained\n');
 let b,c,p;
 try {
- const file=path.join(out,model+'-conical-pendulum-steady.html');
- execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset','conical-pendulum-steady','--out',file],{stdio:'inherit',timeout:90000});
- const data=fs.readFileSync(file);report.html={file:path.basename(file),hash:digest(data),bytes:data.length};
+ const file=path.resolve('artifacts/previous-m07-file',model+'-conical-pendulum-steady.html');
+ assert.ok(fs.existsSync(file),'missing previously produced exact HTML');
+ const data=fs.readFileSync(file);assert.equal(digest(data),'e84735b47cacaeb6864492f082ab9f173118482fc9b63a8f50773ff9bfdb88ac');report.html={file:path.basename(file),hash:digest(data),bytes:data.length};
  b=await launchBrowser();report.browser=b.version();
  c=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',offline:true});
  p=await c.newPage();
@@ -40,7 +41,7 @@ try {
  const summary=+(await t('sf-summary-clock').getAttribute('data-sample-time'));
  assert.equal(plot.n,2);assert.equal(plot.axes,'separate');
  assert.ok(Math.abs(plot.time-after.t)<1e-9&&Math.abs(summary-after.t)<1e-9);
- await image('offline-step');report.step={before:v,after,beforePx,afterPx,plot,summary};
+ await image('offline-step');report.step={before:v,after,beforePx:before,afterPx,plot,summary};
  await p.getByRole('button',{name:'复位',exact:true}).click();await wait();assert.deepEqual(await read(),v);
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.outside,[]);
  report.status='M07_STEADY_CONE_TRUE_FILE_1_60_SYNC_PASS_PENDING_VISUAL';
