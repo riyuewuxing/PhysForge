@@ -6,6 +6,7 @@ on:
       - 'simulations/mech-spring-separation/**'
       - 'scripts/requalification-chat-luna-m08-visual.mjs'
       - 'scripts/visual-audit.mjs'
+      - '.github/workflows/v4-chat-luna-m08-baseline.yml'
 permissions:
   contents: read
   actions: read
@@ -73,6 +74,8 @@ jobs:
           JS
       - name: Install Chromium for browser evidence
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Install Playwright FFmpeg for actual motion recording
+        run: pnpm exec playwright install ffmpeg
       - name: Capture M08 matrix, interactions, and motion
         timeout-minutes: 25
         run: node scripts/requalification-chat-luna-m08-visual.mjs
