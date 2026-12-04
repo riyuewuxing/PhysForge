@@ -636,7 +636,12 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const secondaryLabelFont='600 '+secondaryLabelSize+'px system-ui, sans-serif';
     const labels: InductionLabel[] = [];
     const isSingleBattery = params.rodMode==='single' && params.circuitLoad==='battery';
-    const batteryForceFieldMarks: InductionSafeRect[] = [];
+    // The zero-resistance, driven capacitor's compact canvas can put the
+    // Ampère text over a cross. Leave roomy views and other circuits alone.
+    const compactIdealCapForceLabel = viewport.width<=1100 && viewport.height<=600 &&
+      params.rodMode==='single' && params.circuitLoad==='capacitor' &&
+      params.resistorR===0 && params.rodResistance1===0 && params.externalForce>0 && params.frictionMu===0;
+    const ampereFieldMarkObstacles: InductionSafeRect[] = [];
     const capacitorWindow=inductionCapacitorWindowLabels(state,params,viewport);
     const obstacles: InductionSafeRect[]=[];
     const avoid=(x1:number,y1:number,x2:number,y2:number,pad:number)=>obstacles.push(inductionSegmentBox(x1,y1,x2,y2,pad));
@@ -653,9 +658,10 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
         ctx.beginPath();
         if(params.magneticB>=0){
           ctx.moveTo(q.x-4,q.y-4);ctx.lineTo(q.x+4,q.y+4);ctx.moveTo(q.x+4,q.y-4);ctx.lineTo(q.x-4,q.y+4);ctx.stroke();
-          // Keep every field mark visible; only the battery's force text
-          // needs to avoid these projected crosses at compact screen scales.
-          if(isSingleBattery)batteryForceFieldMarks.push(inductionSegmentBox(q.x-4,q.y-4,q.x+4,q.y+4,2));
+          // Avoid projected crosses in the Ampère text only; do not move
+          // the physical arrow or erase any field marks.
+          if(isSingleBattery||compactIdealCapForceLabel)
+            ampereFieldMarkObstacles.push(inductionSegmentBox(q.x-4,q.y-4,q.x+4,q.y+4,2));
         }else{ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();}
       }
       ctx.restore();
@@ -753,7 +759,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           text: forceLabel,
           color: palette.force,
           font: forceLabelFont,
-          ...(batteryForceFieldMarks.length?{localObstacles:batteryForceFieldMarks}:{})
+          ...(ampereFieldMarkObstacles.length?{localObstacles:ampereFieldMarkObstacles}:{})
         });
       }
       if (params.rodMode === 'double') {
