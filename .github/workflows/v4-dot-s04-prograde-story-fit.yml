@@ -24,7 +24,7 @@ jobs:
           cache: pnpm
       - run: |
           pnpm install --frozen-lockfile
-          node --check scripts/requalification-dot-s04-two-sibling-export.mjs
+          node --check scripts/dot-s04-prograde-story-fit.mjs
           pnpm exec vitest run simulations/stse-gravity-assist-rendezvous/engine.test.ts apps/web/src/stage/RulerToolboxOverlay.test.ts
           pnpm --filter @physforge/simulations typecheck
       - uses: actions/download-artifact@v4
