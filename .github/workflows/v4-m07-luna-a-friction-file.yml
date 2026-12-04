@@ -1,0 +1,64 @@
+name: V4 M07 Luna-A stock friction disk file-origin scope and Step
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a-m07-disk]
+    paths:
+      - 'scripts/v4-m07-luna-a-friction-file.mjs'
+      - '.github/workflows/v4-m07-luna-a-friction-file.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m07-friction:
+    if: github.ref == 'refs/heads/cloud/v4-dot-luna-a-m07-disk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Reuse the exact sealed M07 HTML with all six presets, no build
+        uses: actions/download-artifact@v4
+        with:
+          name: dot-m07-rest-evidence
+          repository: riyuewuxing/PhysForge
+          run-id: 47401334677
+          github-token: ${{ github.token }}
+          path: artifacts/m07-sealed-file
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Validate runner-only CJK and prepare Chromium
+        run: |
+          mkdir -p artifacts/v4-m07-luna-a-friction-file
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m07-luna-a-friction-file/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m07-luna-a-friction-file/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Only stock friction disk: trusted file selection, signed forces, Step/Reset, actual scope
+        timeout-minutes: 5
+        run: |
+          node --check scripts/v4-m07-luna-a-friction-file.mjs
+          node scripts/v4-m07-luna-a-friction-file.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m07-luna-a-friction-file
+          path: artifacts/v4-m07-luna-a-friction-file/
+          if-no-files-found: warn
+          retention-days: 14
