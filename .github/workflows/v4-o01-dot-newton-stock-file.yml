@@ -1,0 +1,41 @@
+name: V4 O01 Newton real offline stock formula
+on:
+  push:
+    branches: ['cloud/v4-dot-o01-newton-stock-file']
+    paths: ['.github/workflows/v4-o01-dot-newton-stock-file.yml', 'scripts/dot-o01-newton-stock-file.mjs']
+permissions:
+  contents: read
+jobs:
+  file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - name: Generate one exact stock file
+        run: |
+          mkdir -p artifacts/o01-newton-stock-file
+          pnpm export:singlefile -- --model=optics-wave-interference --preset=newtons-rings-standard --out="$GITHUB_WORKSPACE/artifacts/o01-newton-stock-file/newtons-rings-standard.html"
+      - name: Check actual file offline in real Chromium
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node scripts/dot-o01-newton-stock-file.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-o01-newton-stock-file
+          path: artifacts/o01-newton-stock-file/
+          retention-days: 21
+          if-no-files-found: warn
