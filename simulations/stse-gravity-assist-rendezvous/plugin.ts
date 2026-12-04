@@ -174,7 +174,17 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     ctx.save();
     if(params.mode==='rendezvous'){
       const c=m.toScreen(0,0);
-      ctx.strokeStyle=muted;ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(c.x,c.y,m.len(1),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      const targetOrbitRadius=m.len(1);
+      ctx.strokeStyle=muted;ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(c.x,c.y,targetOrbitRadius,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      if(entityMark>1){
+        // The faint dashed reference orbit is real classroom geometry too.
+        // Keep label glyphs off the ring without changing its center/radius.
+        const n=Math.min(384,Math.max(32,Math.ceil(2*Math.PI*targetOrbitRadius/7)));
+        for(let i=0;i<n;i++){
+          const a=2*Math.PI*i/n;
+          obstacles.push({x:c.x+targetOrbitRadius*Math.cos(a),y:c.y+targetOrbitRadius*Math.sin(a),width:10,height:10});
+        }
+      }
       ctx.fillStyle=paper?'#b45309':'#fbbf24';ctx.beginPath();ctx.arc(c.x,c.y,Math.max(4,m.len(.07)),0,Math.PI*2);ctx.fill();
       labels.push({id:'central',x:c.x,y:c.y+17,text:'中心体（符号）',color:muted,font:'12px ui-sans-serif, system-ui'});
     }
