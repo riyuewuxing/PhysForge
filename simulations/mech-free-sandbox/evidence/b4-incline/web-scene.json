@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "builder-mechanics-lab",
+  "title": "自由力学约束与多刚体建模器 (B4)",
+  "params": {
+    "scenario": "incline-slide",
+    "restitution": 0.9,
+    "massRatio": 1.5,
+    "gravity": 9.8,
+    "friction": 0.05,
+    "inclineDeg": 30,
+    "springK": 20
+  },
+  "visibleLayers": [
+    "bodies",
+    "velocityLabels"
+  ]
+}
