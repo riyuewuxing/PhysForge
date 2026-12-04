@@ -1,0 +1,122 @@
+name: V4 M07 Luna-A balanced monochrome mass labels only
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a-m07-balanced]
+    paths:
+      - 'scripts/v4-m07-luna-a-balanced-print.mjs'
+      - '.github/workflows/v4-m07-luna-a-balanced-print.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    if: github.ref == 'refs/heads/cloud/v4-dot-luna-a-m07-balanced'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Closure tests and exact same-source pure print comparison for all stock negatives
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/v4-m07-luna-a-balanced-print
+          cd simulations/mech-conical-turntable
+          baseline=luna-a-old-print-reference.ts
+          spec=luna-a-exact-balanced-print-compare.test.ts
+          trap 'rm -f "$baseline" "$spec"' EXIT
+          BASE=2f9077fb32f6047b7749a6a3aa54faa33a75f94d
+          test "$(git rev-parse "$BASE:simulations/mech-conical-turntable/plugin.ts")" = d56f1e1fe8be28b0714438866970210cdfe6861e
+          git show "$BASE:simulations/mech-conical-turntable/plugin.ts" > "$baseline"
+          test "$(git hash-object "$baseline")" = d56f1e1fe8be28b0714438866970210cdfe6861e
+          cat > "$spec" <<'EXACT_TEST'
+          import { createHash } from 'node:crypto';
+          import { writeFileSync } from 'node:fs';
+          import { expect, it } from 'vitest';
+          import type { ParamRecord, SimulationPlugin } from '@physforge/sim-sdk';
+          import { resolvePluginParams } from '@physforge/sim-sdk';
+          import { renderDiagramToSvg, resolvePluginDiagramIR } from '../../packages/export-studio/src/index.js';
+          import { mechConicalTurntablePlugin as before } from './luna-a-old-print-reference.js';
+          import { mechConicalTurntablePlugin as after } from './plugin.js';
+          import { conicalTurntablePresets } from './presets.js';
+          import { createInitialState } from './engine.js';
+
+          const sha=(s:string)=>createHash('sha256').update(s).digest('hex');
+          const product=(x:unknown)=>x as SimulationPlugin<ParamRecord,unknown>;
+          it('scopes the pure monochrome SVG difference to the two balanced labels',()=>{
+            const rows=[];
+            for(const p of conicalTurntablePresets){
+              const params=resolvePluginParams(after.paramSchema,p.params);
+              const s=createInitialState(params);
+              const previous=resolvePluginDiagramIR(product(before),s,params as unknown as ParamRecord);
+              const actual=resolvePluginDiagramIR(product(after),s,params as unknown as ParamRecord);
+              const x=renderDiagramToSvg(previous,{monochrome:true});
+              const y=renderDiagramToSvg(actual,{monochrome:true});
+              const same=x===y;
+              const row={id:p.id,slipping:s.slippingOut,same,before:sha(x),after:sha(y),beforeIr:sha(JSON.stringify(previous)),afterIr:sha(JSON.stringify(actual))};
+              rows.push(row);
+              if(p.id!=='turntable-balanced'){
+                expect(actual, p.id).toEqual(previous);
+                expect(y, p.id).toBe(x);
+                if(p.id==='turntable-breakout') expect(sha(y)).toBe('85cb689a5ab50929be83957d6089fc32a7953fb412e4d483f6a6f6fb7fb1df2a');
+                if(p.id==='turntable-a-dominant') expect(sha(y)).toBe('1a6870b9955be4717eef17007c0c97af20685a049f35a20be2e182f5a5d53629');
+              }else{
+                expect(sha(x)).toBe('2a1b45280529a632f05d672875a8e5b6f06c8a0c597cd93a47d2cfb8956d5e96');
+                const two=/^[ \t]*<text x="(192\.229|333\.458)" y="255\.149"[^>]*>[AB]<\/text>$/;
+                expect(x.split('\n').filter(line=>two.test(line))).toHaveLength(2);
+                expect(y).toBe(x.split('\n').filter(line=>!two.test(line)).join('\n'));
+              }
+            }
+            expect(rows.filter(x=>x.same)).toHaveLength(5);
+            writeFileSync('artifacts/v4-m07-luna-a-balanced-print/exact-stock-svg-negative-controls.json',JSON.stringify(rows,null,2)+'\n');
+          });
+          EXACT_TEST
+          cd ../..
+          # Cleanup happens in the fixture directory even if the focused check fails.
+          trap 'rm -f "simulations/mech-conical-turntable/$baseline" "simulations/mech-conical-turntable/$spec"' EXIT
+          pnpm exec vitest run simulations/mech-conical-turntable/engine.test.ts simulations/mech-conical-turntable/"$spec"
+      - name: Type check and build the single candidate
+        run: |
+          node --check scripts/v4-m07-luna-a-balanced-print.mjs
+          pnpm --filter @physforge/simulations typecheck
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verified runner-only CJK and browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m07-luna-a-balanced-print/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m07-luna-a-balanced-print/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-m07-print-lanes
+          repository: riyuewuxing/PhysForge
+          run-id: 47395886214
+          github-token: ${{ github.token }}
+          path: artifacts/m07-balanced-old-print
+      - name: Native stock balanced SVG only
+        run: node scripts/v4-m07-luna-a-balanced-print.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m07-luna-a-balanced-print
+          path: artifacts/v4-m07-luna-a-balanced-print/
+          if-no-files-found: warn
+          retention-days: 14

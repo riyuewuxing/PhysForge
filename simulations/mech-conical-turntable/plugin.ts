@@ -311,9 +311,10 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
       // Sliding disks already have an external name for each mass. At release
       // both force shafts pass through the block centres, so do not print a
       // second copy of A/B underneath the vector ink.
-      // The stock A-dominant static disk also has true force shafts through
-      // these centres; when forces are hidden keep its existing print labels.
-      const staticShafts=staticADominantDisk(p,s)&&s.tensionN>1e-12&&opts?.showForceLabels!==false;
+      // Both static A-dominant and balanced lessons project true force shafts
+      // through these centres. Keep the inner labels when forces are hidden.
+      const balancedStatic=!s.slippingOut&&s.omega3===null;
+      const staticShafts=(staticADominantDisk(p,s)||balancedStatic)&&s.tensionN>1e-12&&opts?.showForceLabels!==false;
       if((s.slippingOut||staticShafts)&&q.kind==='block'&&(role==='block-a'||role==='block-b')){
         const {label,...shape}=q;
         return [shape];
