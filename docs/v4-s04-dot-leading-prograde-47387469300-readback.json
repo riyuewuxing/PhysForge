@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "status": "BOTH_NORMALIZED_S04_MOTION_SCOPES_NATIVE_REVIEWED_NOT_STRICT",
+  "run": 47387469300,
+  "job": 145231566347,
+  "artifact": 15867238489,
+  "zipBytes": 6213106,
+  "artifactSha256": "4eaf8c74e23c92cb3e2f66a8f0a141cb68b5b3182b676758f0d474348fef7cd1",
+  "zipCrcEntries": 12,
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "source": "3e0e74a5f2e48171e77fc02cd1a0973e52446059",
+  "productTreeAnchoredAt": "494a7bf062a468445d6095cade1e5c15b36c00a8",
+  "actualEvidence": [
+    {
+      "preset": "rendezvous-prograde-paradox",
+      "testCommit": "3e0e74a5f2e48171e77fc02cd1a0973e52446059",
+      "distSha256": "cb59ec9c6bdd062c3855d99a95d4002b822f5434946e8f6190c20a70fdf94466",
+      "indexSha256": "ad953edfbc269d97789702cdf85ecfdb0f67d82a9017e34c5589a1baf6cdbe8b",
+      "traceSha256": "17e495e28c3a87317387be560d8169ba2af1bec04828439bf903ca4d2563242e",
+      "reportSha256": "ffdc2ef5538ee05b21b479519e95bdc16968b6fb1d3b9a7b9cb5fbfedc2c7001",
+      "photoHashes": {
+        "fullscreen-held-initial.png": "a42177a52e0761834aef1e0b17949ccf35225499eba5a40e3ec10a29dc883cdf",
+        "fullscreen-held-departure.png": "6e10cd887a88c9245e505bd94921dfe203587f33a53efea12ddb690000c8802c",
+        "workbench-return.png": "2ab2db81c43e37e0a399e1e7fa19dfb9fb93c956619b9b49619f0bed07245f1a"
+      },
+      "videoSha256": "69137f6a63c5b335f9fd16551c309351339440ed4a4cc6029573b01dda192ca2",
+      "codec": "vp9",
+      "videoDimensions": [
+        1280,
+        720
+      ],
+      "videoSeconds": 10.64,
+      "decodedFrames": 266,
+      "maxPtsGap": 0.040000000000000924,
+      "activeActualStates": 423,
+      "maxTimeGap": 0.02083333333333659,
+      "screenEndPointMaxErrorCss": 1.1368683772161603e-13,
+      "screenEndPointMinimumInsetCss": 72.30368168138699,
+      "firstTrailSamplePreserved": true,
+      "activeTracePointsFinal": 174,
+      "independentFrequencyOrTrajectory": {
+        "lastWithout": 6.279166666665016,
+        "firstWith": 6.295833333331676,
+        "heldPhase": 1.4450313737251257,
+        "finalPhase": 1.476750748519903
+      },
+      "externalOrRuntimeErrors": []
+    },
+    {
+      "preset": "slingshot-leading-braking",
+      "testCommit": "3e0e74a5f2e48171e77fc02cd1a0973e52446059",
+      "distSha256": "cb59ec9c6bdd062c3855d99a95d4002b822f5434946e8f6190c20a70fdf94466",
+      "indexSha256": "ad953edfbc269d97789702cdf85ecfdb0f67d82a9017e34c5589a1baf6cdbe8b",
+      "traceSha256": "ed070a38f7a754b693f0aec2bf3e763713003e37a8576b8f4634a1f352d61be6",
+      "reportSha256": "a72302add4fb991c1891d1fe3c4a63df478936bbb4161282acedde474e7b2fec",
+      "photoHashes": {
+        "fullscreen-held-initial.png": "812e1ae7727954b93e7820ef180d5d60b17d035f126c792e85d3e63cb5d3f6a8",
+        "fullscreen-held-departure.png": "43b0b8b359787ca01fb276c7339ee29ff601099621330d46855bf43152c14969",
+        "workbench-return.png": "8f318c06e7ba2c1cf9e830d415ced7a65efa67cc95fbb9547399b694207dae43"
+      },
+      "videoSha256": "fbfeba2e62a44ba3f7d09a9a995417f172f784c2aafb26daa43a5a0319edbc7f",
+      "codec": "vp9",
+      "videoDimensions": [
+        1280,
+        720
+      ],
+      "videoSeconds": 15.2,
+      "decodedFrames": 380,
+      "maxPtsGap": 0.040000000000000924,
+      "activeActualStates": 658,
+      "maxTimeGap": 0.020833333333349913,
+      "screenEndPointMaxErrorCss": 1.1368683772161603e-13,
+      "screenEndPointMinimumInsetCss": 123.492394613964,
+      "firstTrailSamplePreserved": true,
+      "activeTracePointsFinal": 268,
+      "independentFrequencyOrTrajectory": {
+        "nearTime": 4.895833333334016,
+        "nearDistance": 0.12653128376937475,
+        "lateEnergy": -0.2199224789293655,
+        "lateDistance": 3.956457738153106,
+        "speedResidual": 2.7154642171209076e-11
+      },
+      "externalOrRuntimeErrors": []
+    }
+  ],
+  "rootVisual": "Six original RGB photos hashed, two true browser VP9 clips decoded and selected eight actual frames visually read. Both labels and main orbit/trajectory retained at sample times. Actual path tail matched world-to-screen across 1,081 active recorded states and stayed in view. Does not certify every glyph or any external hardware.",
+  "scopeLimits": "Normalized teaching only. One leading passage becomes lower local-frame kinetic energy; one prograde paradox yields first-period lag, not a rendezvous/docking claim. Trailing evidence reused from 47381995284 independent readback. No new 4K/alternate theme, advanced controls or offline verdict. No deployment."
+}
