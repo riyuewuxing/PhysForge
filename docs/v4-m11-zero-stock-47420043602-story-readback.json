@@ -1,0 +1,186 @@
+{
+  "status": "NATIVE_ZERO_STORY_MODEL_SCOPE_PASS_NOT_STRICT",
+  "run": 47420043602,
+  "artifact": 15886885528,
+  "archiveSHA256": "e7951a5d8b48c05ca9bc670522af84167e72e58a33516177cf69bedab41e6af0",
+  "before": {
+    "run": 47418749997,
+    "artifact": 15883983880,
+    "compactCardPx": [
+      5.96,
+      7.818
+    ],
+    "compactRod": [
+      103.92,
+      136.32
+    ]
+  },
+  "intermediateRejection": "47419392260/15886595074 had readable compact geometry but both UHD smaller and an assertion wrongly expecting a named preset after actual first beat changed physical parameters. It remains red. R2 measures real first 2° beat then exact zero, takes full safe UHD fit, allows the actual custom identity after true change rather than inventing an ID.",
+  "visuals": {
+    "head": "2f659d366dc4b2f2930f307a13fd913ef899ac2d",
+    "distSha256": "8a7e5d0f1decf84aa10988c42e767902cecb3112bf87fd75352d3fcc79b68afe",
+    "indexSha256": "7150fbc4a9c3a77e7e7905f47df774e1eaf5648eef43e07f0a98b2df7f2ca6f1",
+    "screens": {
+      "zero-1280-actual-story-5.png": {
+        "sha": "6edfb24aa177f16bcddc4fb7ed7961bfb21dd25bfd4ab53f07a9d385076b5cb4",
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "zero-1024-dpr2-actual-story-5.png": {
+        "sha": "a1d089b0f9ce2fed941f54244ac00bc2150306369d2dcb218f5d5e2f9805927c",
+        "size": [
+          2048,
+          1152
+        ]
+      },
+      "zero-UHD-actual-story-5.png": {
+        "sha": "4bd61fcffb712fca1ec8f91d285fe68bbd74f75df347bcb3606666f99a446f3c",
+        "size": [
+          3840,
+          2160
+        ]
+      }
+    },
+    "cases": [
+      {
+        "story-1280": {
+          "markCss": {
+            "rod": 13,
+            "card": 14.493464350700378,
+            "A": 13.37858247756958,
+            "X": 13.37858247756958,
+            "handle": 11
+          },
+          "cssLength": 252.70655270655237,
+          "intersects": [],
+          "firstBeat": 2,
+          "selectorOnExit": "",
+          "exactZeroFrame": {
+            "t": 0,
+            "mode": "pendulum-compare",
+            "lengthL": 1,
+            "initialAngleDeg": 0,
+            "gravityG": 9.8,
+            "massM": 1,
+            "dampingGamma": 0,
+            "driveAccelAmp": 0,
+            "driveOmega": 3,
+            "thetaRad": 0,
+            "thetaDeg": 0,
+            "omega": 0,
+            "thetaLinearRad": 0,
+            "thetaLinearDeg": 0,
+            "kineticEnergy": 0,
+            "potentialEnergy": 0,
+            "mechanicalEnergy": 0,
+            "heatLostJ": 0,
+            "driveWorkJ": 0,
+            "energyResidual": 0,
+            "dissipationPowerW": 0,
+            "drivePowerW": 0,
+            "tensionN": 9.8,
+            "referenceCircleX": 0,
+            "referenceCircleY": 0,
+            "referenceCircleRadius": 0,
+            "measuredPeriod": 0,
+            "w0": 3.1304951684997055
+          }
+        }
+      },
+      {
+        "story-1024": {
+          "markCss": {
+            "rod": 13,
+            "card": 10.310457289218903,
+            "A": 9.517345190048218,
+            "X": 9.517345190048218,
+            "handle": 11
+          },
+          "cssLength": 179.77207977207968,
+          "intersects": [],
+          "firstBeat": 2,
+          "selectorOnExit": "",
+          "exactZeroFrame": {
+            "t": 0,
+            "mode": "pendulum-compare",
+            "lengthL": 1,
+            "initialAngleDeg": 0,
+            "gravityG": 9.8,
+            "massM": 1,
+            "dampingGamma": 0,
+            "driveAccelAmp": 0,
+            "driveOmega": 3,
+            "thetaRad": 0,
+            "thetaDeg": 0,
+            "omega": 0,
+            "thetaLinearRad": 0,
+            "thetaLinearDeg": 0,
+            "kineticEnergy": 0,
+            "potentialEnergy": 0,
+            "mechanicalEnergy": 0,
+            "heatLostJ": 0,
+            "driveWorkJ": 0,
+            "energyResidual": 0,
+            "dissipationPowerW": 0,
+            "drivePowerW": 0,
+            "tensionN": 9.8,
+            "referenceCircleX": 0,
+            "referenceCircleY": 0,
+            "referenceCircleRadius": 0,
+            "measuredPeriod": 0,
+            "w0": 3.1304951684997055
+          }
+        }
+      },
+      {
+        "story-UHD": {
+          "markCss": {
+            "rod": 19.8395,
+            "card": 47.74841856956482,
+            "A": 44.07546329498291,
+            "X": 44.07546329498291,
+            "handle": 11
+          },
+          "cssLength": 832.5365028490005,
+          "intersects": [],
+          "firstBeat": 2,
+          "selectorOnExit": "",
+          "exactZeroFrame": {
+            "t": 0,
+            "mode": "pendulum-compare",
+            "lengthL": 1,
+            "initialAngleDeg": 0,
+            "gravityG": 9.8,
+            "massM": 1,
+            "dampingGamma": 0,
+            "driveAccelAmp": 0,
+            "driveOmega": 3,
+            "thetaRad": 0,
+            "thetaDeg": 0,
+            "omega": 0,
+            "thetaLinearRad": 0,
+            "thetaLinearDeg": 0,
+            "kineticEnergy": 0,
+            "potentialEnergy": 0,
+            "mechanicalEnergy": 0,
+            "heatLostJ": 0,
+            "driveWorkJ": 0,
+            "energyResidual": 0,
+            "dissipationPowerW": 0,
+            "drivePowerW": 0,
+            "tensionN": 9.8,
+            "referenceCircleX": 0,
+            "referenceCircleY": 0,
+            "referenceCircleRadius": 0,
+            "measuredPeriod": 0,
+            "w0": 3.1304951684997055
+          }
+        }
+      }
+    ]
+  },
+  "rootReview": "CRC and every original image hash verified, original-derived three views opened. No false nonzero phase circle, no period faked, measured formula/rig no native ink intersections.",
+  "strictAfter": 79
+}

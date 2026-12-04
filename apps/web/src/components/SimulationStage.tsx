@@ -130,7 +130,8 @@ function isM11StockComparisonBeat(
   deck: StoryDeck, beat: StoryDeck['beats'][number], presets: readonly { id: string; name: string }[]
 ): boolean {
   return deck.id === M11_STOCK_STORY && deck.modelId === 'mech-shm-resonance' &&
-    (beat.id === 'small-angle-pendulum-reference' || beat.id === 'large-angle-nonisochronous') &&
+    (beat.id === 'small-angle-pendulum-reference' || beat.id === 'large-angle-nonisochronous' ||
+      (beat.id === 'zero-angle-equilibrium' && beat.paramPatch?.initialAngleDeg === 0)) &&
     beat.paramPatch?.mode === 'pendulum-compare' && deck.beats.length === presets.length &&
     deck.beats.every((item, i) => item.id === presets[i]?.id && item.title === presets[i]?.name &&
       item.caption === item.title && !item.camera && item.simAction === 'reset-pause' && item.paramTweenMs === 0);
@@ -1073,6 +1074,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const m11StockView = m11Deck && m11Beat && pm.mode === 'pendulum-compare' &&
       latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' && scrub === null &&
       !showThreeRef.current && !storyCameraTweenRef.current && !userTransformedViewRef.current &&
+      (m11Beat.id !== 'zero-angle-equilibrium' || pm.initialAngleDeg === 0) &&
       isM11StockComparisonBeat(m11Deck, m11Beat, p.presets);
     const previousM11Story = m11StockStoryCameraRef.current;
     const applyM11StoryCamera = (camera: CameraTransform, zoomBase: number) => {
@@ -1106,7 +1108,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             bottom: Math.min(v.height-24, controls.top-box.top-18, hud.top-box.top-18) };
           const original = prior?.original ?? cameraRef.current;
           const zoomBase = prior?.zoomBase ?? baseScaleRef.current;
-          const fit = fitM11StockStoryViewport({ ...v, ...original }, Number(pm.lengthL), safe);
+          const seeded = { ...v, ...original };
+          // The compact repair already fits; the exact UHD stationary beat
+          // uses the full safe fit rather than leaving a tiny but nonclipped rig.
+          const fit = m11Beat.id === 'zero-angle-equilibrium' && v.height >= 1500
+            ? fitPendulumPresentation(seeded, Number(pm.lengthL), 'pendulum-compare', safe)?.camera ?? null
+            : fitM11StockStoryViewport(seeded, Number(pm.lengthL), safe);
           const applied = fit ?? original;
           m11StockStoryCameraRef.current = { key, original, applied, zoomBase };
           if (cameraRef.current !== applied) applyM11StoryCamera(applied, fit ? fit.scale : zoomBase);
