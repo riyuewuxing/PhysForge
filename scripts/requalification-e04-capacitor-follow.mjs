@@ -36,7 +36,7 @@ const report={
   layout:null,
   measurement:{
     source:'Direct in-page simulation Canvas 2D getImageData RGBA sampled during real requestAnimationFrame callbacks; page screenshots are separate composited visual evidence.',
-    pageBand:{topInclusive:225,bottomExclusive:253,expectedCanvasTop:48,expectedCanvasRows:{topInclusive:177,bottomExclusive:205}},
+    pageBand:{topInclusive:225,bottomExclusive:253,referenceCanvasRect:{left:49,top:49,width:1232,height:672},mapping:'compute backing rows/columns from the measured Canvas bounding rect and backing-size/CSS-size ratios'},
     mask:'G>=170, B>=175, G-R>=23, B-R>=26',
     denseColumnSupport:'at least 27 of 28 pixels in the conductor band',
     grouping:'one contiguous qualifying column cluster; report its pixel-weighted centroid across all cluster columns, never the strongest/best column',
@@ -93,8 +93,9 @@ try{
   });
   report.layout=pageLayout;
   assert.deepEqual(pageLayout.viewport,{width:1280,height:720},'preserve the exact 1280x720 single-preset layout');
-  assert.ok(Math.abs(pageLayout.canvas.top-48)<=0.5,
-    'The focused detector must use the established canvas top of 48 CSS px: '+JSON.stringify(pageLayout));
+  assert.ok(Math.abs(pageLayout.canvas.left-49)<=0.5&&Math.abs(pageLayout.canvas.top-49)<=0.5&&
+    Math.abs(pageLayout.canvas.width-1232)<=0.5&&Math.abs(pageLayout.canvas.height-672)<=0.5,
+    'Use the measured 1280x720 canvas rect origin (49,49) and size (1232x672); map page bands through its backing/CSS ratios: '+JSON.stringify(pageLayout));
 
   await page.evaluate(()=>{
     const scan=()=>{
