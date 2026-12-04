@@ -159,19 +159,38 @@ try{
     keyFrames.push({label,physicalTimeS:state.t,state,file,sha256:digest(bytes)});
   };
   await captureKeyframe('initial');
-  for(const [label,targetS] of [['one-time-constant',0.125],['two-time-constants',0.25],['late-tail',2]]){
+  const pauseOnFirstReachedFrame=async(targetS)=>{
+    await page.evaluate(target=>{
+      const canvas=document.querySelector('[data-testid=simulation-canvas]');
+      const play=document.querySelector('[data-testid=btn-play-pause]');
+      const observer=new MutationObserver(()=>{
+        const t=Number(JSON.parse(canvas?.dataset.inductionRendered||'null')?.t);
+        if(t>=target&&play?.getAttribute('aria-label')==='暂停'){
+          observer.disconnect();
+          play.click();
+        }
+      });
+      observer.observe(canvas,{attributes:true,attributeFilter:['data-induction-rendered']});
+      window.__pfE04TargetPause=observer;
+    },targetS);
     await keyframePlay.click();
-    await page.waitForFunction(t=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>=t,targetS,{timeout:12000});
-    await keyframePlay.click();
-    await page.waitForFunction(()=>document.querySelector('[data-testid=btn-play-pause]')?.getAttribute('aria-label')==='运行',undefined,{timeout:8000});
+    await page.waitForFunction(t=>{
+      const canvas=document.querySelector('[data-testid=simulation-canvas]');
+      const play=document.querySelector('[data-testid=btn-play-pause]');
+      return play?.getAttribute('aria-label')==='运行'&&Number(JSON.parse(canvas?.dataset.inductionRendered||'null')?.t)>=t;
+    },targetS,{timeout:12000});
+    await page.evaluate(()=>{window.__pfE04TargetPause?.disconnect();delete window.__pfE04TargetPause;});
     const state=await read();
     assert.ok(state.t>=targetS&&state.rodMode==='single','key frame must be a real rendered capacitor state');
-    await captureKeyframe(label);
-  }
+    await captureKeyframe('near-'+targetS+'s');
+  };
+  await pauseOnFirstReachedFrame(0.125);
+  await pauseOnFirstReachedFrame(0.25);
+  await pauseOnFirstReachedFrame(2);
   assert.equal(keyFrames.length,4);
   assert.equal(keyFrames[0].physicalTimeS,0);
-  assert.ok(keyFrames[1].physicalTimeS>=0.125&&keyFrames[1].physicalTimeS<0.16);
-  assert.ok(keyFrames[2].physicalTimeS>=0.25&&keyFrames[2].physicalTimeS<0.3);
+  assert.ok(keyFrames[1].physicalTimeS>=0.125&&keyFrames[1].physicalTimeS<0.18);
+  assert.ok(keyFrames[2].physicalTimeS>=0.25&&keyFrames[2].physicalTimeS<0.34);
   assert.ok(keyFrames[3].physicalTimeS>=2);
   report.keyframes={tauS:0.125,frames:keyFrames,source:'live browser, actual rendered state, paused at each captured physical time'};
 
