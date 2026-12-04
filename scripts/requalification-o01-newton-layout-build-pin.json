@@ -1,0 +1,13 @@
+{
+  "source": "e22d1733fbcc863705f73c914936e6c3e2a9c444",
+  "run": 47262161554,
+  "distArtifact": 15806762497,
+  "distZipSha256": "c83d8450adb0f2e7bbb1eeec571435bee68e6a8b6a8d65559e1c8ca5f59ea777",
+  "distTreeSha256": "a7c6a91f647657bf27a0076bc5b99cf90baf9afba5dbeb91f2c5ddd4d6144eac",
+  "indexSha256": "96c8b5b71c5d372d3a7ac66f4f4fe1eec2bd1a00f153e6e700b2155a61791509",
+  "stampSha256": "1c188af3309f8ccf65ef768e39f93b286b97ea47db03485b681a66722d71b53b",
+  "fontsRun": 47230312704,
+  "fontsArtifact": 15785562503,
+  "fontsZipSha256": "733c9bfd5a33f2de819501d80cfa597baf5ca3d2e46ec0a31cfb6bc34c245254",
+  "fontsTtcSha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+}
