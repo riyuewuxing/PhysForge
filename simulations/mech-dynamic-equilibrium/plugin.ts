@@ -67,7 +67,8 @@ export function equilibriumGeometry(s: EquilibriumState) {
         label({x:o.x-.47,y:o.y+.63},'Mₒ='+moment.toFixed(2)+' N·m');
       }
     }
-    label({x:(o.x+p.x)/2+r.axis.y*.16,y:(o.y+p.y)/2-r.axis.x*.16},'L='+r.lengthM.toFixed(1)+'m');
+    const rodLabelOffset=.32*(s.mode==='hinged-rod'?-1:1);
+    label({x:(o.x+p.x)/2+r.axis.y*rodLabelOffset,y:(o.y+p.y)/2-r.axis.x*rodLabelOffset},'L='+r.lengthM.toFixed(1)+'m');
     label({x:p.x+.14,y:p.y-.15},'P');
   } else if (s.sphere) {
     const { radius: r, anchor, height, ropeLength } = s.sphere;
@@ -77,7 +78,9 @@ export function equilibriumGeometry(s: EquilibriumState) {
     structure.push({kind:'circle',cx:anchor.x,cy:anchor.y,r:0.035,fill:true});
     label({x:0.25,y:anchor.y+0.06},'S');
     label({x:-0.13,y:-0.12},'O');
-    label({x:p.x*.48-0.12,y:p.y*.48},'R='+r.toFixed(1)+'m');
+    // Keep the radius annotation clear of its dashed radial construction.
+    const radiusLabelOffset=.34;
+    label({x:p.x*.48+(p.y/r)*radiusLabelOffset,y:p.y*.48-(p.x/r)*radiusLabelOffset},'R='+r.toFixed(1)+'m');
     label({x:0.31,y:r+height*.5},'h='+height.toFixed(1)+'m');
     label({x:p.x*.5-0.22,y:(p.y+anchor.y)*.5},'L='+ropeLength.toFixed(2)+'m');
   } else if (s.mode === 'hemisphere-similar') {
