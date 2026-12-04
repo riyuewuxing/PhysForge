@@ -1,0 +1,52 @@
+name: V4 M08 one civilian horizontal natural spring release Luna A
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m03-horizontal-release']
+    paths: ['.github/workflows/v4-m08-horizontal-release-luna-a-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock-horizontal-natural-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Use exact archived Pages build, no Web rebuild
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Use verified Noto CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - run: node --check scripts/dot-m08-horizontal-release-native.mjs && node scripts/dot-m08-horizontal-release-native.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-luna-a-horizontal-natural-release-native
+          path: artifacts/v4-m08-horizontal-release-luna-a/
+          if-no-files-found: warn
+          retention-days: 30
