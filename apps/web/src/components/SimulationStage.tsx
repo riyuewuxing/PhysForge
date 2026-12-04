@@ -40,6 +40,7 @@ type VerticalStagePlugin=typeof import('../../../../simulations/mech-vertical-ci
 import type { ConicalTurntableParams,ConicalTurntableState } from '../../../../simulations/mech-conical-turntable/engine.js';
 type TurntableStagePlugin=typeof import('../../../../simulations/mech-conical-turntable/plugin.js').mechConicalTurntablePlugin;
 import type { SpringSepParams,SpringSepState } from '../../../../simulations/mech-spring-separation/engine.js';
+import { fitInclineSpringStory } from '../stage/m08InclineStoryCamera.js';
 type SpringStagePlugin=typeof import('../../../../simulations/mech-spring-separation/plugin.js').mechSpringSeparationPlugin;
 import type { CollisionRecoilParams,CollisionRecoilState } from '../../../../simulations/mech-collision-recoil/engine.js';
 type CollisionStagePlugin=typeof import('../../../../simulations/mech-collision-recoil/plugin.js').mechCollisionRecoilPlugin;
@@ -1435,8 +1436,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       springBeat?.id==='horizontal-natural-length-sep'&&springBeat.simAction==='reset-pause'&&!springBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
       !userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const springInclineStory=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===40&&
+      pm.inclineDeg===30&&pm.initialComp===1.2&&pm.externalForce===0&&
+      springDeck?.id==='mech-spring-separation:presets'&&springBeat?.id==='incline-spring-sep'&&
+      springBeat.simAction==='reset-pause'&&!springBeat.camera&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const springNamedStory=springHorizontalStory||springInclineStory;
     const oldSpringStory=springStockStoryCameraRef.current;
-    if(oldSpringStory&&(!springHorizontalStory||cameraRef.current!==oldSpringStory.applied)){
+    if(oldSpringStory&&(!springNamedStory||cameraRef.current!==oldSpringStory.applied)){
       springStockStoryCameraRef.current=null;
       if(p.meta.id==='mech-spring-separation'&&cameraRef.current===oldSpringStory.applied&&
           !userTransformedViewRef.current&&!storyCameraTweenRef.current){
@@ -1446,11 +1453,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
     }
     const springAutomatic=p.meta.id==='mech-spring-separation'&&!userTransformedViewRef.current&&
-      (!requestedStoryDeckRef.current||springHorizontalStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||springNamedStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(springAutomatic&&drawState!==null){
       const model=p as unknown as SpringStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as SpringSepParams,ss=drawState as SpringSepState;
-      const key=JSON.stringify([cur.resetNonce,pp.mass1,pp.mass2,pp.springK,pp.inclineDeg,pp.initialComp,pp.externalForce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,springHorizontalStory]);
+      const key=JSON.stringify([cur.resetNonce,pp.mass1,pp.mass2,pp.springK,pp.inclineDeg,pp.initialComp,pp.externalForce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,springNamedStory,springInclineStory]);
       const fresh=springSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1460,9 +1467,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const right=docked?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const directBottom=docked?v.height-28:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        const hud=springHorizontalStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
-        const title=springHorizontalStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
-        const bottom=springHorizontalStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
+        const hud=springNamedStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=springNamedStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=springNamedStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
         const top=title?.height?Math.max(90,title.bottom-box.top+1):docked?28:cur.presentationMode?90:28;
         springSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
@@ -1471,9 +1478,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // Reserve the proven educational interval through 1.73 s, not
         // an invented terminal position of the indefinitely coasting block.
         const plannedHorizon=stockHorizontalSpring&&cur.presentationMode&&(springHorizontalStory||!springDeck);
-        const next=model.fitSpringViewport(ss,pp,v,safe,plannedHorizon?5.35:undefined);
+        const next=springInclineStory&&fresh?fitInclineSpringStory(pp,v,safe):springInclineStory?null:model.fitSpringViewport(ss,pp,v,safe,plannedHorizon?5.35:undefined);
         if(next){
-          if(springHorizontalStory){const owner=springStockStoryCameraRef.current;springStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          if(springNamedStory){const owner=springStockStoryCameraRef.current;springStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }
