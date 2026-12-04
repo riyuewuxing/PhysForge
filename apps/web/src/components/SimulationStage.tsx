@@ -1084,7 +1084,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const halfWidth=Math.max(0,...bodies.filter(b=>b.dynamic).map(b=>ctx.measureText(b.label+' vₓ='+b.vx.toFixed(2)+' m/s').width/2));
         ctx.restore();
         if((cradleWideStory&&fresh)||!cradleBodiesFit(bodies,live,safe,halfWidth)){
-          const next=fitCradleCamera(bodies,live,safe,halfWidth,cradleWideStory?{right:6.7,bottom:-2.2}:undefined);
+          const next=fitCradleCamera(bodies,live,safe,halfWidth,cradleWideStory?{left:-5.35,right:6.7,bottom:-2.2}:undefined);
           if(next){
             if(cradleWideStory){const owner=cradleStockStoryCameraRef.current;cradleStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
             cameraRef.current=next;viewportRef.current=next;

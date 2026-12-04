@@ -143,7 +143,7 @@ function metrics(f){
    top:f.canvas.top+(q.center[1]-q.ry)/f.dpr,bottom:f.canvas.top+(q.center[1]+q.ry)/f.dpr};
   return{color:q.color,r,pixelDiameter:2*q.rx/f.dpr,obstacleGaps:f.overlays.map(b=>[b.id,gap(r,b)]),
     viewportGaps:[r.left-f.canvas.left,f.canvas.right-r.right,r.top-f.canvas.top,f.canvas.bottom-r.bottom]};
- });return {state:f.state,v:f.view,cameras:f.autoFit,labels:f.labels,discs:by,overlays:f.overlays};
+ });return {state:f.state,v:f.view,cameras:f.autoFit,labels:f.labels,discs:by,overlays:f.overlays,rail:f.rail,canvas:f.canvas};
 }
 let browser,server;
 try{
@@ -172,6 +172,10 @@ try{
     const expected=width===3840?20:width===2560?16:14;
     const boxes=v.labels.map(q=>{assert.ok(parseFloat(q.font.match(/([\d.]+)px/)?.[1]||'0')>=expected,JSON.stringify(q));return q.ink;});
     for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++)assert.ok(gap(boxes[i],boxes[j])>=1,JSON.stringify(boxes));
+   }
+   for(const v of [a.story,a.late].filter(Boolean)){
+    assert.equal(v.rail.length,1);const aa=v.rail[0].corners.map(x=>x[0]);
+    assert.ok(Math.min(...aa)>8&&Math.max(...aa)<v.canvas.width-8,JSON.stringify({width,aa}));
    }
    const flags=[a.direct,a.story,a.late].filter(Boolean).flatMap((v,i)=>v.discs.flatMap(d=>[...d.obstacleGaps.filter(([,n])=>n<5).map(([k,n])=>[i,d.color,k,n]),...d.viewportGaps.map((n,i)=>[i,n]).filter(([,n])=>n<5).map(x=>[i,d.color,'canvas edge '+x[0],x[1]])]));
    a.flags=flags;a.status=flags.length?'HOLD_OCCLUSION':'NATIVE_COORDINATES_CLEAR';
