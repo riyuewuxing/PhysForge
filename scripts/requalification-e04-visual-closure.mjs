@@ -88,7 +88,7 @@ assert.match(process.env.PHYSFORGE_PRODUCT_SHA??'',/^[a-f0-9]{40}$/,'Pin the exa
 assert.equal(build.source,process.env.PHYSFORGE_PRODUCT_SHA);
 fs.mkdirSync(out,{recursive:true});
 const {server,origin}=await startDistServer();
-const viewports=[[1024,576],[1920,1080],[2560,1440],[3840,2160]];
+const viewports=[[1024,576],[1280,720],[1920,1080],[2560,1440],[3840,2160]];
 const report={source,build,browser:null,scope:{model,preset,claim:'E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off'},rows:[],trace:null,photos:{},visualFindings:[],errors:[],external:[]};
 let browser;
 try{
@@ -219,7 +219,7 @@ try{
       }
     }
   }
-  assert.equal(report.rows.length,16);assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
+  assert.equal(report.rows.length,20);assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
   assert.deepEqual(report.visualFindings,[],'E04 directed visual sample has non-passing quality gates');
   report.status='PASS_DIRECTED_E04_VISUAL_SAMPLE_NOT_STRICT_SIGNOFF';
 }catch(e){report.status='FAIL';report.errors.push(String(e?.stack??e));throw e;}

@@ -1,0 +1,113 @@
+name: V4 Dot Luna-B E04 exact-source closure
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-luna-b-e04.yml'
+      - 'scripts/requalification-e04-visual-closure.mjs'
+      - 'scripts/requalification-e04-analytic-browser.mjs'
+      - 'simulations/em-induction-double-rod/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-luna-b-e04-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: E04 scoped engine and presentation tests
+        run: pnpm exec vitest run simulations/em-induction-double-rod/engine.test.ts simulations/em-induction-double-rod/capacitorWindow.test.ts simulations/em-induction-double-rod/diagramGeometry.test.ts simulations/em-induction-double-rod/labelLayout.test.ts simulations/em-induction-double-rod/viewport.test.ts simulations/em-induction-double-rod/visualStyle.test.ts
+      - name: Build the exact source at Pages base path
+        run: pnpm --filter @physforge/web build
+      - name: Record exact build provenance and file hashes
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist';
+          const hash=value=>createHash('sha256').update(value).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(entry=>{
+            const file=dir+'/'+entry.name;
+            return entry.isDirectory()?walk(file):entry.name==='t02-build-provenance.json'?[]:[[file.slice(root.length+1),hash(fs.readFileSync(file))]];
+          });
+          const record={source:process.env.GITHUB_SHA,distSha256:hash(JSON.stringify(walk(root))),indexSha256:hash(fs.readFileSync(root+'/index.html'))};
+          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(record,null,2)+'\n');
+          console.log(JSON.stringify(record));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-luna-b-e04-exact-dist
+          path: apps/web/dist/
+          retention-days: 14
+  browser:
+    needs: exact-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [single-rod-capacitor]
+    env:
+      PHYSFORGE_PRODUCT_SHA: ${{ github.sha }}
+      PHYSFORGE_E04_PRESET: ${{ matrix.preset }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-luna-b-e04-exact-dist
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Ensure Chromium is available
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Check exact-build analytic single-capacitor dynamics in the real browser
+        run: node scripts/requalification-e04-analytic-browser.mjs
+      - name: Capture exact-build visual matrix and real animation samples
+        run: node scripts/requalification-e04-visual-closure.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-E04-Luna-B-${{ matrix.preset }}-${{ github.sha }}
+          path: |
+            artifacts/requalification-e04-analytic/
+            artifacts/requalification-e04-visual-closure/
+          if-no-files-found: error
+          retention-days: 14
