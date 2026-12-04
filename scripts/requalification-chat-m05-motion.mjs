@@ -21,7 +21,7 @@ fs.mkdirSync(raw,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const dist='apps/web/dist',build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
-assert.equal(build.source,'1d30bfa22e8dad8ebbee0a786d1d765b862e7213');
+assert.equal(build.source,process.env.PHYSFORGE_M05_MOTION_BASE||source);
 const changed=execFileSync('git',['diff','--name-only',build.source,source],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
 assert.ok(changed.every(p=>p.startsWith('docs/')||['CHAT_SESSION_HANDOFF.md','scripts/requalification-chat-m05-motion.mjs','.github/workflows/v4-chat-m05-motion.yml'].includes(p)),'runtime source differs: '+changed.join(', '));
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
@@ -87,6 +87,7 @@ try{
  assert.ok(report.samples.length>=12,'insufficient physics samples');
  assert.ok(report.samples.every(x=>x.model==='mech-block-conveyor'),'model changed during capture');
  assert.equal(report.samples[0].state.t,0);
+ assert.ok(report.samples.every((x,i)=>i===0||x.state.t>report.samples[i-1].state.t),'nonmonotonic physical clock');
  const before=report.samples.findLast(x=>x.state.t<spec.event),after=report.samples.find(x=>x.state.t>=spec.event);
  assert.ok(before&&after&&after.state.t-before.state.t<.25,'missing event-neighbour samples');
  for(const {state:s} of report.samples){

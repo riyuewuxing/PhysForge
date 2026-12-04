@@ -130,3 +130,118 @@ jobs:
           path: artifacts/chat-m05/
           if-no-files-found: warn
           retention-days: 14
+
+  strict-supplemental:
+    needs: build
+    env:
+      PHYSFORGE_M05_BASE: ${{ github.sha }}
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [conveyor-horizontal-startup, conveyor-inclined-downward-break, conveyor-misconception-positive-friction, plank-smooth-ground-momentum]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner CJK fonts and browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real handle, layers, measurement and Story controls
+        timeout-minutes: 3
+        run: |
+          node --check scripts/requalification-chat-m05-strict.mjs
+          node scripts/requalification-chat-m05-strict.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m05-strict-${{ matrix.preset }}
+          path: artifacts/chat-m05-strict/
+          if-no-files-found: warn
+          retention-days: 14
+
+  native-motion:
+    needs: build
+    env:
+      PHYSFORGE_M05_MOTION_BASE: ${{ github.sha }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [conveyor-horizontal-startup, conveyor-inclined-downward-break, conveyor-misconception-positive-friction, plank-smooth-ground-momentum]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install capture-only encoder if absent
+        timeout-minutes: 3
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Verify runner font and browser encoder
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          ffmpeg -version
+          ffprobe -version
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Native browser motion capture from measured fullscreen start
+        run: |
+          node --check scripts/requalification-chat-m05-motion.mjs
+          node scripts/requalification-chat-m05-motion.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m05-motion-${{ matrix.preset }}
+          path: artifacts/chat-m05-motion/
+          if-no-files-found: warn
+          retention-days: 14

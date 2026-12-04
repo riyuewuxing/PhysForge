@@ -1,14 +1,11 @@
 name: V4 Chat M05 native motion capture
 on:
-  push:
-    branches: [cloud/v4-visual-requalification-chat]
-    paths:
-      - 'scripts/requalification-chat-m05-motion.mjs'
-      - '.github/workflows/v4-chat-m05-motion.yml'
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
+env:
+  PHYSFORGE_M05_MOTION_BASE: '1d30bfa22e8dad8ebbee0a786d1d765b862e7213'
 jobs:
   capture:
     runs-on: ubuntu-latest

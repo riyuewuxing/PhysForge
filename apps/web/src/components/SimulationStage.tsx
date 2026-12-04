@@ -114,10 +114,10 @@ const LazyThreeStage = React.lazy(() =>
 );
 
 
-// Match the local classroom mark size only for the two audited model handles.
+// Match the local classroom mark size for the audited model handles.
 // World positions and drag-to-parameter transforms remain unchanged.
 function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):number {
-  return modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
+  return modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }
 
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
@@ -1218,22 +1218,41 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }
+    // M05 generated preset Story has no authored camera. Keep the physical
+    // moving apparatus in the measured safe lane; never take over a teacher
+    // camera, custom authored deck, or a non-ground reference frame.
+    const contactDeck=p.meta.id==='mech-block-conveyor'?requestedStoryDeckRef.current:undefined;
+    const contactBeat=contactDeck&&contactDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const contactStockStory=Boolean(contactDeck&&contactBeat&&latestRef.current.presentationMode&&
+      contactDeck.id==='mech-block-conveyor:presets'&&contactDeck.modelId===p.meta.id&&
+      contactDeck.beats.length===p.presets.length&&contactDeck.beats.every((item,i)=>
+        item.id===p.presets[i]?.id&&item.title===p.presets[i]?.name&&item.caption===item.title&&
+        !item.camera&&item.simAction==='reset-pause'&&item.paramTweenMs===0));
     const contactAutomatic=p.meta.id==='mech-block-conveyor'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||contactStockStory)&&!storyCameraTweenRef.current&&
+      latestRef.current.activeFrameId==='ground'&&!dragModeRef.current&&(!contactStockStory||scrub===null);
     if(contactAutomatic&&drawState!==null){
       const model=p as unknown as ContactStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as BlockConveyorParams,ss=drawState as BlockConveyorState;
-      const key=JSON.stringify([cur.resetNonce,pp.systemMode,pp.carrierLengthM,pp.inclineDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
-      const fresh=contactSafeRef.current?.key!==key;
-      if(fresh){
+      const baseKey=JSON.stringify([cur.resetNonce,pp.systemMode,pp.carrierLengthM,pp.inclineDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,contactStockStory?contactBeat?.id:null]);
+      let key=baseKey;
+      let safe=contactSafeRef.current?.safe;
+      if(contactStockStory||contactSafeRef.current?.key!==baseKey||!safe){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        contactSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        if(contactStockStory){
+          const title=document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect();
+          const hud=document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect();
+          safe={left:30,right:Math.min(right,v.width-26),top:Math.max(28,title?title.bottom-box.top+16:90),bottom:Math.min(bottom,hud?hud.top-box.top-14:v.height-18)};
+          key=JSON.stringify([baseKey,Math.round(safe.right),Math.round(safe.top),Math.round(safe.bottom)]);
+        }else safe={left:30,right,top:cur.presentationMode?90:28,bottom};
       }
-      const safe=contactSafeRef.current!.safe;
+      if(!safe)throw new Error('M05 camera safe lane unavailable');
+      const fresh=contactSafeRef.current?.key!==key;
+      if(fresh)contactSafeRef.current={key,safe};
       if(fresh||!model.contactBoundsFit(ss,pp,v,safe)){
         const next=model.fitContactViewport(ss,pp,v,safe,!fresh);
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;

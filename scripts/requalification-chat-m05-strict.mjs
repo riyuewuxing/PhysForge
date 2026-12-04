@@ -220,6 +220,15 @@ try{
      if(spec.theta){assert.ok(end.state.frictionOnBlockN>0);assert.equal(end.state.coMovingLocked,0)}else{assert.equal(end.state.coMovingLocked,1);near(end.state.vCarrier,spec.plank?2:spec.v,1e-7,'locked carrier v')}
      near(end.state.totalMechanicalEnergy-q.state.totalMechanicalEnergy+end.state.frictionHeat+end.state.groundHeat-end.state.carrierWork,0,1e-6,'story energy');
      await page.waitForTimeout(100);assert.deepEqual(await state(),end.state);
+     if(index===0&&cfg.w===1280){
+       const start=await peek(),box=await canvas().boundingBox(),x=box.x+box.width*.25,y=box.y+box.height*.65;
+       await page.mouse.move(x,y);await page.mouse.wheel(0,-180);await settle();const zoom=await peek();
+       assert.ok(zoom.view.scale>start.view.scale);assert.equal(zoom.auto,'false');assert.deepEqual(zoom.state,start.state);
+       await page.mouse.down();await page.mouse.move(x+35,y+25,{steps:5});await page.mouse.up();await settle();const pan=await peek();
+       assert.ok(Math.hypot(pan.view.offsetX-zoom.view.offsetX,pan.view.offsetY-zoom.view.offsetY)>20);assert.equal(pan.auto,'false');
+       await page.waitForTimeout(200);await settle();assert.deepEqual((await peek()).view,pan.view);assert.deepEqual(await state(),start.state);
+       c.manual={start:start.view,zoom:zoom.view,pan:pan.view};await photo('story-manual-camera');
+     }
      const nav=page.getByTestId(index===3?'btn-story-prev':'btn-story-next');await nav.click();await page.waitForFunction(()=>window.pfM05Peek()?.state.t===0);
      await page.getByTestId('story-hud').getByRole('button',{name:new RegExp('第 '+(index+1)+' 镜：')}).click();await page.waitForFunction(({idx,v})=>document.querySelector('[data-testid=story-progress]')?.textContent===(idx+1)+'/4'&&window.pfM05Peek()?.state.t===0&&window.pfM05Peek()?.state.vCarrier===v,{idx:index,v:spec.v});
      await page.getByTestId('btn-toggle-story').click();await settle();await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();

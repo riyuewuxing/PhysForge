@@ -1,8 +1,6 @@
 name: V4 Chat M05 strict supplemental proof
 on:
-  push:
-    branches: [cloud/v4-visual-requalification-chat]
-    paths: ['.github/workflows/v4-chat-m05-strict.yml', 'scripts/requalification-chat-m05-strict.mjs']
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
