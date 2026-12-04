@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "model": "M07 mech-conical-turntable",
+  "scope": "Compact actual clips and physical event metrics; not M07 final strict qualification",
+  "reviewedAt": "2026-12-04",
+  "originalRun": 47365360322,
+  "productBaseline": "988cefccfd86c8456f0ef1db09c98e33935450c5",
+  "rootReUse": {
+    "clipCount": 6,
+    "authenticOriginalPhotoChecks": 198,
+    "actualDecodedVideoFrames": 838,
+    "all1280x720": true,
+    "longestVideoFrameGapSealedSeconds": 0.04,
+    "eachSampledDuringMotionThreeFramesVisuallyReviewed": true,
+    "partial": "Old 1280 compact observed physics only. New enlarged layout uses max(1,min(width/1280,height/720)); at 1280×720 it equals 1, the old clipped length caption algorithm is algebraically identical, and body equations, event thresholds, presets and shared M07 engine are unchanged by the 4K candidate. Broader old visuals do not automatically fill new high-resolution gates. Canon uses a different full build; retain original source seals."
+  },
+  "evidencedEvents": {
+    "turntableA": "Compact marked force labels remain readable in selected frames with phase 0→6.44283 and fixed separation 2.7; forward rotation.",
+    "breakout": "64/64 native sampled states in slip regime; terminal sampled at end only; three actual video positions move from rest display to rim. Compact looks contain model throughout.",
+    "balanced": "State phase 0→6.65 and separation 2.1 invariant; positions and diagram changed consistently.",
+    "rest": "70 states, phase zero and exact 1.5 string; recorded static equilibrium is expected.",
+    "frictionFlip": "Motion phase 0→6.48125 with fA−1.056 and fB+5.88 at stock setting. Separate native control sweep, not the recorded stock motion, shows fA positive at ω=1.5, negative at 1.6, slip begins by observed ω=2.0.",
+    "coneSteady": "112 states, cone θ≈59.72736°, string fixed1.5, phase 0→6.66; actual video shows orbit with physical diagram and formula."
+  },
+  "clips": [
+    {
+      "candidateId": "turntable-a-dominant",
+      "artifactId": 15854784314,
+      "zipSha256": "839588e52f739b45ff5c3cc46f4f1a8a8ed345758c1a8a4b2d52cffc707a2a15",
+      "reportSha256": "a73aedfdc53a4a1333f34dfcd333e35bdc202ebea4e2251f341364190b997c29",
+      "photoHashesVerified": 33,
+      "source": "0ddde94ce75fb3104e65f8a9a97170bbdd72ba35",
+      "build": {
+        "source": "988cefccfd86c8456f0ef1db09c98e33935450c5",
+        "run": "47361869277",
+        "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+        "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+        "entryGzipBytes": 347763
+      },
+      "video": {
+        "file": "video/page@afa114ce7c6537cedf4dfd03307d71b8.webm",
+        "sha256": "4270ff8d4cfbdd994a3acc060fead9f60639457af63ff6cce43f03cefda67a9a",
+        "size": 1383594
+      },
+      "codec": "vp9",
+      "nativeSize": [
+        1280,
+        720
+      ],
+      "videoDecodedFrames": 175,
+      "durationSeconds": 7,
+      "maxDecodedGapSeconds": 0.040000000000000036,
+      "stateSamples": 195,
+      "stateTimeRange": [
+        0,
+        3.7458333333334144
+      ],
+      "maxStateTimeGap": 0.03333333333333499,
+      "actualTransportWallTimeMs": [
+        1292.6000000000058,
+        5399.5,
+        5784.300000000003
+      ],
+      "errors": [],
+      "outside": [],
+      "oldBrowserAssertionsFailed": []
+    },
+    {
+      "candidateId": "turntable-breakout",
+      "artifactId": 15855014246,
+      "zipSha256": "7c7befd345ca861e1e3e9e751b7e09cb02768be6ec90fb50543abf03d0effc52",
+      "reportSha256": "88fcaa9135f18804f568bd297d411fecbee314cd529accce5595f7919e0d4bb0",
+      "photoHashesVerified": 33,
+      "source": "0ddde94ce75fb3104e65f8a9a97170bbdd72ba35",
+      "build": {
+        "source": "988cefccfd86c8456f0ef1db09c98e33935450c5",
+        "run": "47361869277",
+        "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+        "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+        "entryGzipBytes": 347763
+      },
+      "video": {
+        "file": "video/page@36128463c5a708cec17767299c9f3764.webm",
+        "sha256": "e4c3eb860501612dff3ce6ffa545e519fb05c91765b8d22a11bf13b8510064f3",
+        "size": 950286
+      },
+      "codec": "vp9",
+      "nativeSize": [
+        1280,
+        720
+      ],
+      "videoDecodedFrames": 104,
+      "durationSeconds": 4.16,
+      "maxDecodedGapSeconds": 0.040000000000000036,
+      "stateSamples": 64,
+      "stateTimeRange": [
+        0,
+        1.0333174456914243
+      ],
+      "maxStateTimeGap": 0.020833333333333398,
+      "actualTransportWallTimeMs": [
+        1215.800000000003,
+        2536.199999999997,
+        2903.699999999997
+      ],
+      "errors": [],
+      "outside": [],
+      "oldBrowserAssertionsFailed": []
+    },
+    {
+      "candidateId": "turntable-balanced",
+      "artifactId": 15855204623,
+      "zipSha256": "baf34a33755a611763ff484bdac1c184ef73da77f1df89e0110395dcd6c9fff4",
+      "reportSha256": "380b7c7b65a542a64c479c009541810e02c201c9282f5453a694adea05ac07b4",
+      "photoHashesVerified": 33,
+      "source": "0ddde94ce75fb3104e65f8a9a97170bbdd72ba35",
+      "build": {
+        "source": "988cefccfd86c8456f0ef1db09c98e33935450c5",
+        "run": "47361869277",
+        "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+        "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+        "entryGzipBytes": 347763
+      },
+      "video": {
+        "file": "video/page@74c583c2109ecea96fbb3ef48dbec69a.webm",
+        "sha256": "bffa05a4f5a89ceb8fa6f8c2ceeddda96a0b4de3c9529f008eadcfdf68ab46fd",
+        "size": 1173148
+      },
+      "codec": "vp9",
+      "nativeSize": [
+        1280,
+        720
+      ],
+      "videoDecodedFrames": 137,
+      "durationSeconds": 5.48,
+      "maxDecodedGapSeconds": 0.040000000000000036,
+      "stateSamples": 101,
+      "stateTimeRange": [
+        0,
+        1.6624999999999954
+      ],
+      "maxStateTimeGap": 0.020833333333333398,
+      "actualTransportWallTimeMs": [
+        1842.300000000003,
+        3815.100000000006,
+        4131.600000000006
+      ],
+      "errors": [],
+      "outside": [],
+      "oldBrowserAssertionsFailed": []
+    },
+    {
+      "candidateId": "conical-pendulum-rest",
+      "artifactId": 15855249177,
+      "zipSha256": "5948099e5eb1937a85e76b71d62cd3514a78399975278202ff4475d2262fe365",
+      "reportSha256": "8684c966634c1478576c3a6494dec277be92fe77c7604ed427efa736408bd415",
+      "photoHashesVerified": 33,
+      "source": "0ddde94ce75fb3104e65f8a9a97170bbdd72ba35",
+      "build": {
+        "source": "988cefccfd86c8456f0ef1db09c98e33935450c5",
+        "run": "47361869277",
+        "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+        "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+        "entryGzipBytes": 347763
+      },
+      "video": {
+        "file": "video/page@9e7de54a3f784fdc13c2f23031091d8c.webm",
+        "sha256": "ae976100b6235abe2fda2398b5762c55827494288e9f7ed592c071a3d6598ed9",
+        "size": 568823
+      },
+      "codec": "vp9",
+      "nativeSize": [
+        1280,
+        720
+      ],
+      "videoDecodedFrames": 110,
+      "durationSeconds": 4.4,
+      "maxDecodedGapSeconds": 0.040000000000000036,
+      "stateSamples": 70,
+      "stateTimeRange": [
+        0,
+        1.1458333333333306
+      ],
+      "maxStateTimeGap": 0.020833333333333398,
+      "actualTransportWallTimeMs": [
+        1441,
+        2857.600000000006,
+        3141.199999999997
+      ],
+      "errors": [],
+      "outside": [],
+      "oldBrowserAssertionsFailed": []
+    },
+    {
+      "candidateId": "turntable-friction-flip",
+      "artifactId": 15855299767,
+      "zipSha256": "c1d1b0cce88654361db3a41126268e6927013c0262bc17ee35880228756e282e",
+      "reportSha256": "90569f54bd0aae4c1a957575319b5217c80b73f94fd7f7c8b3562af2bcc976d1",
+      "photoHashesVerified": 33,
+      "source": "0ddde94ce75fb3104e65f8a9a97170bbdd72ba35",
+      "build": {
+        "source": "988cefccfd86c8456f0ef1db09c98e33935450c5",
+        "run": "47361869277",
+        "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+        "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+        "entryGzipBytes": 347763
+      },
+      "video": {
+        "file": "video/page@7661b9b19261f59cfd1cee07adf18e2c.webm",
+        "sha256": "ef609ee362c79457843f810356de9a4145ae3c86f9963ea35e78508e7609cc40",
+        "size": 1357808
+      },
+      "codec": "vp9",
+      "nativeSize": [
+        1280,
+        720
+      ],
+      "videoDecodedFrames": 170,
+      "durationSeconds": 6.8,
+      "maxDecodedGapSeconds": 0.040000000000000036,
+      "stateSamples": 228,
+      "stateTimeRange": [
+        0,
+        3.8125000000000844
+      ],
+      "maxStateTimeGap": 0.033333333333333326,
+      "actualTransportWallTimeMs": [
+        1266.7999999999993,
+        5367.5999999999985,
+        5733.200000000001
+      ],
+      "errors": [],
+      "outside": [],
+      "oldBrowserAssertionsFailed": []
+    },
+    {
+      "candidateId": "conical-pendulum-steady",
+      "artifactId": 15856274539,
+      "zipSha256": "ba0a5b927ac94d367f1092299d52ed56ad878826d40520eb420cd708538c6cfe",
+      "reportSha256": "deb22e63ee5580d819e83659d30088d7441b3bd6009f1e5fd2504d577f94b3ca",
+      "photoHashesVerified": 33,
+      "source": "0ddde94ce75fb3104e65f8a9a97170bbdd72ba35",
+      "build": {
+        "source": "988cefccfd86c8456f0ef1db09c98e33935450c5",
+        "run": "47361869277",
+        "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+        "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+        "entryGzipBytes": 347763
+      },
+      "video": {
+        "file": "video/page@a11edc37882145a42255095d3d5e3f73.webm",
+        "sha256": "3c1f2bc12fe6f07941c3c3a85d2813cac3426f05398e998e95d695d1239ed10e",
+        "size": 1132875
+      },
+      "codec": "vp9",
+      "nativeSize": [
+        1280,
+        720
+      ],
+      "videoDecodedFrames": 142,
+      "durationSeconds": 5.68,
+      "maxDecodedGapSeconds": 0.040000000000000036,
+      "stateSamples": 112,
+      "stateTimeRange": [
+        0,
+        1.8499999999999948
+      ],
+      "maxStateTimeGap": 0.02083333333333326,
+      "actualTransportWallTimeMs": [
+        2012.6000000000058,
+        4145.5,
+        4462.300000000003
+      ],
+      "errors": [],
+      "outside": [],
+      "oldBrowserAssertionsFailed": []
+    }
+  ],
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "notClaimed": [
+    "No independent eyes on every frame or 4K case now.",
+    "No Stage/Story branch evidence or external hardware proof added.",
+    "No replay or gate relaxation."
+  ]
+}
