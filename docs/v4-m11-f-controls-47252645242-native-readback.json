@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "scope": "M11 elementary single-pendulum 60-degree real paused interaction and compact Story, isolated and prior motion evidence is not repeated or reconferred.",
+  "source": "0b99acd6282d0745375df7cdf2f63b7459c6c9af",
+  "harness": "c66e627c347ae1129da61b169ffca96fcbce8eab",
+  "runId": 47252645242,
+  "priorMotionRunId": 47250543868,
+  "productBuild": {
+    "runID": 47249011549,
+    "artifactID": 15797615639,
+    "distSha256": "77d2eeaea6d005d8b6b3d71af29e6019973f86ffeaf0bb90f96a39d56a355442"
+  },
+  "checks": "Both raw Actions zip SHA and CRC; reported byte length and hash for all 11 PNG members; image dimensions/DPR; originals visually read independently. The Story hold image is a duplicate of the workbench exit, only four distinct Story originals.",
+  "referenceAndAngle": {
+    "verdict": "SCOPED_TRUSTED_CONTROLS_PASS_NOT_STRICT_LAYOUT",
+    "artifactID": 15801926950,
+    "zipSha256": "941e87e85b0144b675e8bb9bec27b2afddb9ea9ff0930ae683446b913815cca8",
+    "reportSha256": "3d28c57f1a73dd84fc21682e7a8ca78603aa293230f1add87167adaf102ebd76",
+    "reference": "Real Tools then keyboard Ground→Bob→Ground at t=0; CSS translation [-153.6398,-88.7040] independently read.",
+    "angle": "Captured trusted direct drag from 60 to 47 degrees; real named preset restores 60. The Bob-follow card clips canvas at x≈−16.64 y≈−9.68 and is not accepted for follow-mode layout."
+  },
+  "story": {
+    "verdict": "ACTUAL_TRANSITIONS_PASS_VISUAL_HOLD",
+    "artifactID": 15801711756,
+    "zipSha256": "385290f305c423d9d04466bb16db0f2b5588217bbb1263d88a4d24e721c1b85e",
+    "reportSha256": "d3772817df4f8de25501c516aaf48e8f6070c5e811a8c2c1f8d9ef96a39da88c",
+    "cssViewport": [
+      1024,
+      576
+    ],
+    "dpr": 2,
+    "observations": "Actual trusted beat-2 selection, blackout, reveal and exit remained paused at 60 degrees. Same-frame card [166.819,48.284,297.758,149.514] intersects title [68,24,502.984,76] vertically by 27.716px; its top edge crowds actual heading ink. No claim of proven intersecting text ink. Rod 124.704 CSS px, reference nominal scaled type about 7.15/6.60 CSS px. Keep hold."
+  },
+  "exclusions": [
+    "No full strict model promotion",
+    "No hardware or unselected theme coverage",
+    "No camera layout pass in compact Story or Bob follow",
+    "No new motion evidence"
+  ]
+}
