@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, drawAnchoredDiagramText, type CanvasLabel, type LabelObstacle, type DiagramPrimitive, type ParamFieldSpec, type Viewport, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, drawAnchoredDiagramText, classroomMarkScale, type CanvasLabel, type LabelObstacle, type DiagramPrimitive, type ParamFieldSpec, type Viewport, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { lcRlcPresets } from './presets.js';
 import {
   checkInvariants,
@@ -198,6 +198,9 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     primitives:lcScene(s,p,new Set(['circuit','energyBars','phasorPlot'])).map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',
+      // The ideal-LC classroom labels are CSS-sized, independent of zoom/DPR.
+      // Keep compact at the authored size; large teaching surfaces can use their existing slots.
+      classroomBoost=p.mode==='lc-undamped'?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0,
       colors:Record<Tone,string>=paper?{ink:'#0f172a',muted:'#475569',wire:'#0369a1',electric:'#92400e',magnetic:'#166534',heat:'#be123c',positive:'#b91c1c',negative:'#075985',gold:'#92400e'}:
         {ink:'#e2e8f0',muted:'#94a3b8',wire:'#38bdf8',electric:'#fbbf24',magnetic:'#4ade80',heat:'#fb7185',positive:'#fb7185',negative:'#38bdf8',gold:'#fbbf24'};
     const labels:CanvasLabel[]=[],reserved:LabelObstacle[]=[],anchored:{q:Extract<DiagramPrimitive,{kind:'text'}>;slot:number;color:string;fontPx:number}[]=[];
@@ -206,7 +209,19 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow,slot},i)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wire'||tone==='magnetic'?2.5:1.8;
       ctx.shadowBlur=glow&&!paper?6:0;ctx.shadowColor=color;
-      if(q.kind==='text'){const a=m.toScreen(q.x,q.y);if(slot!==undefined){const fontPx=11;ctx.font=fontPx+'px sans-serif';reserved.push({...a,width:Math.min(ctx.measureText(q.text).width,m.len(slot)-3)+6,height:16});anchored.push({q,slot,color,fontPx});}else labels.push({id:'e09-'+i,x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px sans-serif':'12px sans-serif'});return;}
+      if(q.kind==='text'){
+        const a=m.toScreen(q.x,q.y);
+        if(slot!==undefined){
+          const fontPx=11+classroomBoost;
+          ctx.font=fontPx+'px sans-serif';
+          reserved.push({...a,width:Math.min(ctx.measureText(q.text).width,m.len(slot)-3)+6,height:fontPx+5});
+          anchored.push({q,slot,color,fontPx});
+        }else{
+          const font=(tone==='ink'?'bold ':'')+((tone==='ink'?13:12)+classroomBoost)+'px sans-serif';
+          labels.push({id:'e09-'+i,x:a.x,y:a.y,text:q.text,color,font});
+        }
+        return;
+      }
       if(q.kind==='line'||q.kind==='arrow'){
         const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
         if(q.kind==='arrow'){const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n>2){const u=dx/n,w=dy/n;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-8*u+4*w,b.y-8*w-4*u);ctx.lineTo(b.x-8*u-4*w,b.y-8*w+4*u);ctx.closePath();ctx.fill();}}
@@ -219,11 +234,14 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     });ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,reserved);for(const {q,slot,color,fontPx} of anchored)drawAnchoredDiagramText(ctx,m,q,{widthWorld:slot,fontPx},color);ctx.restore();
   },
   formatFormulas:(s,p)=>{
-    const driven=p.mode==='rlc-ac-resonance',ref=computeImpedanceSummary(p),items=[
+    const ideal=p.mode==='lc-undamped',driven=p.mode==='rlc-ac-resonance',ref=computeImpedanceSummary(p),items=[
       {id:'lc-kvl',label:'有向瞬时电压与电流',latex:'u_L+Ri+q/C=u_s',
         substitutedLatex:'i='+s.currentI.toFixed(3)+'\\,\\mathrm A,\\;q='+s.chargeQ.toFixed(3)+'\\,\\mathrm C'},
-      {id:'lc-energy',label:'实际功—热账本',latex:'E_C+E_L+Q_{\\rm heat}=E_0+W_s',
-        substitutedLatex:'Q_{\\rm heat}='+s.jouleHeatJ.toFixed(3)+'\\,\\mathrm J,\\;W_s='+s.sourceWorkJ.toFixed(3)+'\\,\\mathrm J'}
+      {id:'lc-energy',label:ideal?'理想 LC · 电场能与磁场能互补守恒':'实际功—热账本',
+        latex:ideal?'E_C+E_L=E_0':'E_C+E_L+Q_{\\rm heat}=E_0+W_s',
+        substitutedLatex:ideal
+          ?'E_C='+s.energyElectricJ.toFixed(3)+'\\,\\mathrm J,\\;E_L='+s.energyMagneticJ.toFixed(3)+'\\,\\mathrm J'
+          :'Q_{\\rm heat}='+s.jouleHeatJ.toFixed(3)+'\\,\\mathrm J,\\;W_s='+s.sourceWorkJ.toFixed(3)+'\\,\\mathrm J'}
     ];
     if(!driven){items.unshift({id:'lc-period',label:dampLabels[s.dampingRegime]??'自由响应',latex:'T_0=2\\pi\\sqrt{LC}',
       substitutedLatex:'T_0='+s.naturalPeriod.toFixed(3)+'\\,\\mathrm s'+(s.measuredPeriod===null?'':',\\;T_{\\rm meas}='+s.measuredPeriod.toFixed(3)+'\\,\\mathrm s')});}
