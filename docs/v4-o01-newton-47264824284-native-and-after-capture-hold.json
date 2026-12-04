@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "status": "TWO_UHD_SAMPLES_PASS_TWO_COMPACT_ORIGINALS_SUPPORTED_WRAPPER_HOLD",
+  "product": "8b3ea5e388397dfc2cbd4d635e7dc8cdc3422a60",
+  "harness": "1b211b8e7a781285b31a30798d9e1385618b17d3",
+  "run": 47264824284,
+  "olds": {
+    "compactAndPhase": 47260603045,
+    "initialLayout": 47263374230,
+    "policy": "Prior physical and real phase observations reused; not triggered again."
+  },
+  "scope": "Two static Newton-ring presets, only scene paint/title/alignment. Actual four originals checked against exact digests, bytes, dimensions; no final strict model claims.",
+  "uhd": {
+    "artifact": 15808505715,
+    "zipSha256": "a37ad8a32452ef1d26139114b2c5420251d979210c76b82d5b892490e6fa31ea",
+    "reportSha256": "d0c4a7c282d76fc5882c39ad6b97a2afcaa731d9fe668d84fc2cc3599acee17e",
+    "view": [
+      3840,
+      2160,
+      1
+    ],
+    "passedCount": 2,
+    "inkFontCss": 18.72,
+    "signedTicksSpreadCss": 0
+  },
+  "compact": {
+    "artifact": 15808795460,
+    "zipSha256": "c855bbac46e87195e8df4447c424c7c08524f79a4a9ec117446247b4161d205a",
+    "reportSha256": "18717ffe38a56395ee4990dd3e7fd138a455a48cade018239ca36a99d6a2e593",
+    "view": [
+      1024,
+      576,
+      2
+    ],
+    "observedAfterCapture": "Formula dock bottom changed 182.625→194; formula math baseline shifted +11.375. Canvas, parent horizontal formula boundary, signed pose and other obstacles remained exact. Stable prior nine samples/133.3ms and live loaded face do not prove capture-independence.",
+    "originalSupported": "Both actual PNGs align to the pre-measured math and not late post position. Independent two native pre-only green regions carry 816/826 pixels, post-only zero. Actual signed tick row spread zero after correction, gap to mark3.4267. Title/curve/rail clearances appear in the archived originals but full pre/post stability remains HOLD.",
+    "policy": "Keep unchanged full before-after gate. Determine whether real screenshot capture or delayed UI changes the sibling formula panel; reuse old exact build and UHD; only fresh compact proof when justified."
+  },
+  "notIntegrated": "This docs-only checkpoint does not promote either isolated O01 candidate as accepted production and does not change strict ledger."
+}
