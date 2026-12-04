@@ -1,0 +1,118 @@
+{
+  "kind": "physforge-exact-m11-complete-bob-native-phase-readback",
+  "status": "ACTUAL_BOB_CYCLE_AND_PAUSE_VERIFIED_GROUND_RESTORE_NOT_RUN",
+  "canonicalProductParent": "3a7a96f542cde1c0ba9df330c2de3b4184eed154",
+  "testedProduct": "a9160add490c09fbf74e3e0fc2fbc1e208740469",
+  "buildRun": 47282658392,
+  "buildArtifact": 15816229136,
+  "activation": "08b10bc5f3b75322b03f30313ace95f12603d0e0",
+  "run": 47284716901,
+  "officialConclusion": "FAILURE",
+  "officialFailure": "Harness expected unsuffixed phase keys before suffix-aware archived names; exact phase serial/state arrays match with the documented suffix. Subsequent live Ground restoration never executed.",
+  "archive": {
+    "id": 15816948710,
+    "bytes": 5008253,
+    "sha256": "d899a954638779040d62745ac53d3d63f050d04c650cd22bf305a55ba82e6a8b",
+    "crcEntries": 17,
+    "receiptSha256": "c48db039537d70ad6e37a06d2d5d907f02ad7a60621cc5cd730f393264fbad3d",
+    "beforeGatesSha256": "ae098361a3491bb6103e42b010adf11eef3a926b0829516a1b99e7bea3b224dd",
+    "nativeTraceSha256": "208ca26d47b0adc3d4abe84b1d7ccf6d2fe3c70ba6707e1b1d8059999d8a44ff"
+  },
+  "scope": {
+    "effectiveCss": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "selected": "large-angle-nonisochronous",
+    "releaseAngle": 60,
+    "mode": "Bob Studio",
+    "noNewGroundCycle": true,
+    "strictCountUnchanged": 40
+  },
+  "actualMotion": {
+    "paints": 288,
+    "maxPhysicalPaintGapSeconds": 0.012500000000000622,
+    "rate": 0.49924720839781234,
+    "rodLengthCss": 177.408,
+    "bobAnchorCanvasCss": [
+      542.08,
+      217.408
+    ],
+    "maxActualPaintAnchorDriftCss": 1.172e-13,
+    "minGeometryLabelInkTopCanvasCss": 12.000981678302708,
+    "fixedCardShape": true,
+    "phaseBrackets": [
+      [
+        0.5874999999999986,
+        0.5999999999999985
+      ],
+      [
+        1.1791666666666727,
+        1.1875000000000064
+      ],
+      [
+        1.762500000000035,
+        1.7708333333333688
+      ],
+      [
+        2.354166666666693,
+        2.362500000000026
+      ]
+    ],
+    "actualHeldTime": 2.3958333333333575,
+    "onlyActualReferenceChange": "Ground to Bob; return not executed"
+  },
+  "actualMedia": {
+    "codec": "VP8",
+    "dimensions": [
+      1232,
+      672
+    ],
+    "decodedNativeFrames": 291,
+    "strictlyIncreasingPts": true,
+    "prefixDecodedFrames": 2,
+    "constantPausedNativeBytePrefix": true,
+    "throughReturnSha256": "58ded4e00af6d8a5fea32aa0148904dc0e8031262aeb1338e29ba27aa0f22bc5",
+    "pausedPrefixSha256": "bfb30ca2995cc7bc98a161d7311f9f1352cc3905f58644b2378653d06f3c47ca"
+  },
+  "originals": [
+    {
+      "phase": "A-release",
+      "sha256": "de8bf75d63c0664da7f80109e90b5f42f12200c8ac5284ec25af979f1fba30d4",
+      "tightNativeCyanGlyphs": 319,
+      "fullyOpaque": true
+    },
+    {
+      "phase": "B-down",
+      "sha256": "ca0b1d475edf9df9a14d80c9c418aebdf2cf39cc675f5fb3ad4d7e5ffb65737e",
+      "tightNativeCyanGlyphs": 314,
+      "fullyOpaque": true
+    },
+    {
+      "phase": "C-left",
+      "sha256": "b8183ca9d3fd71166e62a2cfc00515ea783ba79d6b09b9925d90ea54051b4362",
+      "tightNativeCyanGlyphs": 313,
+      "fullyOpaque": true
+    },
+    {
+      "phase": "D-up",
+      "sha256": "f20861ddb0ac204df35792ce2ea813fc67fcaa8a8c63dc422caa1e11ceec878c",
+      "tightNativeCyanGlyphs": 315,
+      "fullyOpaque": true
+    },
+    {
+      "phase": "E-return",
+      "sha256": "a333d002d1501b787c4667ed6a6290fb62c858215a5711462cf77a55c6b6da17",
+      "tightNativeCyanGlyphs": 319,
+      "fullyOpaque": true
+    },
+    {
+      "phase": "F-pause",
+      "sha256": "9c40a06c0fee0aa110c75517ba36258c850598dc9259041322438e433d3ccdc1",
+      "tightNativeCyanGlyphs": null,
+      "fullyOpaque": true
+    }
+  ],
+  "next": "One actual paused Bob to Ground camera restore at exact source. Reuse this full verified Bob motion and existing ground, story, and compact evidence. No strict promotion, no CI status rewrite."
+}
