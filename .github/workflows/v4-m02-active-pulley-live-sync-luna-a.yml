@@ -1,0 +1,52 @@
+name: V4 M02 active pulley stock same RAF live readouts
+on:
+  push:
+    branches: ['cloud/v4-dot-m02-pulley-live-sync']
+    paths: ['.github/workflows/v4-m02-active-pulley-live-sync-luna-a.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock-active-pulley-one-raf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Use exact checked CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Build exact guarded candidate once, without deployment
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: True native 1280 studio sync, held and Step; separate original cycle
+        run: |
+          node --check scripts/dot-m02-active-pulley-live-sync-raf.mjs
+          node scripts/dot-m02-active-pulley-live-sync-raf.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m02-active-pulley-live-sync-native
+          path: artifacts/v4-m02-active-pulley-live-sync/
+          if-no-files-found: warn
+          retention-days: 30
