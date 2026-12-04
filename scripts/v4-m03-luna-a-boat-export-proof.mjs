@@ -114,16 +114,16 @@ try {
     x: canvasBox.x + 0.45 * viewport.width + viewport.offsetX + ppm * point.x,
     y: canvasBox.y + 0.50 * viewport.height + viewport.offsetY - ppm * point.y
   });
-  const dragHandle = async (testId, point) => {
-    const handle = page.getByTestId(testId);
+  const dragLocator = async (handle, point, label) => {
     const source = await handle.boundingBox();
-    assert.ok(source, testId + ' is not hit-testable');
+    assert.ok(source, label + ' is not hit-testable');
     const target = worldToPage(point);
     await page.mouse.move(source.x + source.width / 2, source.y + source.height / 2);
     await page.mouse.down();
     await page.mouse.move(target.x, target.y, { steps: 6 });
     await page.mouse.up();
   };
+  const dragHandle = async (testId, point) => dragLocator(page.getByTestId(testId), point, testId);
   await dragHandle('ruler-handle-0', positionA);
   await dragHandle('ruler-handle-1', positionB);
   const rulerText = (await page.getByTestId('ruler-measurement').textContent())?.trim() ?? '';
@@ -138,9 +138,13 @@ try {
   // Protractor rays are placed on the boat-to-pulley rope and horizontal ground ray.
   await page.getByTestId('btn-menu-tool-protractor').click();
   await page.getByTestId('protractor-measurement').waitFor({ state: 'visible' });
-  await dragHandle('protractor-handle-1', positionA);
-  await dragHandle('protractor-handle-0', { x: positionA.x - 1, y: positionA.y });
-  await dragHandle('protractor-handle-2', positionB);
+  // The actual SVG tool exposes a ring plus its three ray handles in authored order:
+  // circle[0] is the ring, then [1]=ray start, [2]=vertex, [3]=ray end.
+  const protractorCircles = page.getByTestId('ruler-toolbox-overlay').locator('circle');
+  assert.equal(await protractorCircles.count(), 4, 'the actual protractor ring/three-handle structure changed');
+  await dragLocator(protractorCircles.nth(2), positionA, 'protractor vertex handle');
+  await dragLocator(protractorCircles.nth(1), { x: positionA.x - 1, y: positionA.y }, 'protractor horizontal ray handle');
+  await dragLocator(protractorCircles.nth(3), positionB, 'protractor rope ray handle');
   const protractorText = (await page.getByTestId('protractor-measurement').textContent())?.trim() ?? '';
   const angleMatch = protractorText.match(/([0-9]+(?:\.[0-9]+)?)°/);
   assert.ok(angleMatch, 'M03 boat protractor did not expose an angle: ' + protractorText);
