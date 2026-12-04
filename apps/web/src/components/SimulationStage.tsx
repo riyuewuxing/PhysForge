@@ -20,7 +20,7 @@ import { b4AtwoodStudioHudLanes, isB4AtwoodNarrowStudio } from '../stage/b4Atwoo
 import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL, onB4ClassroomHanReady } from '../stage/b4ClassroomHan.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
 import { b4CollisionMassesFit,fitB4CollisionCompactCamera } from '../stage/b4CollisionCamera.js';
-import { b4CollisionInboardLane,b4PaintedBlockBox,layoutB4CollisionMassCaption } from '../../../../simulations/mech-free-sandbox/cradleLabelLayout.js';
+import { b4CollisionInboardLane,b4PaintedBlockBox,cradleVelocityFontPx,layoutB4CollisionMassCaption } from '../../../../simulations/mech-free-sandbox/cradleLabelLayout.js';
 import type { KinematicsChaseParams,KinematicsChaseState } from '../../../../simulations/mech-kinematics-chase/engine.js';
 import type { ChaseSafeRect } from '../../../../simulations/mech-kinematics-chase/plugin.js';
 type ChaseStagePlugin=typeof import('../../../../simulations/mech-kinematics-chase/plugin.js').mechKinematicsChasePlugin;
@@ -1056,7 +1056,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(framing.collisionFixed&&!b4CollisionMassesFit(bodies,viewportRef.current,safe))framing.collisionFixed=false;
       if(!framing.collisionFixed){
         const live=viewportRef.current;
-        ctx.save();ctx.font='bold 13px system-ui, sans-serif';
+        ctx.save();
+        const labelPx=pm.scenario==='newtons-cradle'?cradleVelocityFontPx(live.width,live.height):13;
+        ctx.font=`bold ${labelPx}px system-ui, sans-serif`;
         const halfWidth=Math.max(0,...bodies.filter(b=>b.dynamic).map(b=>ctx.measureText(b.label+' vₓ='+b.vx.toFixed(2)+' m/s').width/2));
         ctx.restore();
         if(!cradleBodiesFit(bodies,live,safe,halfWidth)){

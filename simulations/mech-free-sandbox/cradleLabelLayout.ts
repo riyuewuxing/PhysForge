@@ -4,9 +4,14 @@ export interface CradleLabel {
   id:string; text:string; color:string; x:number; top:number; bottom:number; width:number;
 }
 export interface PlacedCradleLabel extends CradleLabel { y:number; lane:number; }
-export function layoutCradleLabels(labels:readonly CradleLabel[],width:number,height:number):PlacedCradleLabel[]{
+export function cradleVelocityFontPx(width:number,height:number):number{
+  if(!Number.isFinite(width)||!Number.isFinite(height)||width<1400||height<850)return 13;
+  return Math.round(13+9*Math.max(0,Math.min(1,(Math.min(width,height)-680)/1250)));
+}
+export function layoutCradleLabels(labels:readonly CradleLabel[],width:number,height:number,fontPx=13):PlacedCradleLabel[]{
   if(!labels.length)return [];
-  const gap=8, pitch=22, margin=6;
+  const gap=8,pitch=Math.max(22,fontPx+9),margin=6;
+  const bodyGap=Math.max(15,Math.ceil(fontPx*.82+4));
   const sorted=[...labels].sort((a,b)=>a.x-b.x||a.id.localeCompare(b.id));
   const lanes:number[]=[];
   const placed=sorted.map(label=>{
@@ -21,7 +26,7 @@ export function layoutCradleLabels(labels:readonly CradleLabel[],width:number,he
   const needed=lanes.length*pitch+8;
   const above=top-42,below=height-bottom-8;
   const useAbove=above>=needed||above>=below;
-  const first=useAbove?Math.max(42+(lanes.length-1)*pitch,top-15):Math.min(height-10-(lanes.length-1)*pitch,bottom+15);
+  const first=useAbove?Math.max(42+(lanes.length-1)*pitch,top-bodyGap):Math.min(height-10-(lanes.length-1)*pitch,bottom+bodyGap);
   return placed.map(label=>({...label,y:first+(useAbove?-1:1)*label.lane*pitch}));
 }
 

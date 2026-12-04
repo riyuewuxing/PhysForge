@@ -2,7 +2,7 @@ import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type 
 import { ensureRapierLoaded } from './rapierLoader.js';
 import { b4InclinePrintLabels, b4StockInclineSlide, b4StockInclineTypography } from './inclineReadout.js';
 import { b4CollisionInboardLane, b4MassCaptionBounds, b4PaintedBlockBox, layoutB4ClassroomSpeeds,
-  layoutCradleLabels, type B4SpeedLabel, type CradleLabel } from './cradleLabelLayout.js';
+  cradleVelocityFontPx,layoutCradleLabels, type B4SpeedLabel, type CradleLabel } from './cradleLabelLayout.js';
 import { b4AtwoodTypography, b4SpringNaturalCamera, b4StockCollisionVelocityPx, b4RoundedLargeClassroomVelocity } from './classroomView.js';
 import {
   checkInvariants,
@@ -383,6 +383,8 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     const inclineType=b4StockInclineTypography(viewport.width,viewport.height,params);
     const classroomVelocityPx=inclineType?.velocityPx??collisionVelocityPx;
     const classroomSpeedFont=classroomVelocityPx===13?subjectFont13:`bold ${classroomVelocityPx}px ${subjectStack}`;
+    const cradlePx=params.scenario==='newtons-cradle'?cradleVelocityFontPx(viewport.width,viewport.height):13;
+    const cradleFont=cradlePx===13?subjectFont13:`bold ${cradlePx}px ${subjectStack}`;
     const cradleLabels:CradleLabel[]=[];
     const classroom=params.scenario==='elastic-collision'||params.scenario==='incline-slide';
     const speedLabels:B4SpeedLabel[]=[];
@@ -481,6 +483,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
                 ascent:Math.max(0,ink.actualBoundingBoxAscent),descent:Math.max(0,ink.actualBoundingBoxDescent)});
             }
           }else if(params.scenario==='newtons-cradle'){
+            ctx.font=cradleFont;
             const top=p.sy-b.halfH*pxPerM,bottom=p.sy+b.halfH*pxPerM;
             if(p.sx>=0&&p.sx<=viewport.width&&bottom>=0&&top<=viewport.height){
               cradleLabels.push({id:b.id,text,color:paper?'#334155':b.color,x:p.sx,top,bottom,width:ctx.measureText(text).width});
@@ -534,8 +537,8 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
 
     if(cradleLabels.length){
       ctx.save();
-      ctx.font=subjectFont13;ctx.textAlign='center';ctx.textBaseline='middle';
-      for(const label of layoutCradleLabels(cradleLabels,viewport.width,viewport.height)){
+      ctx.font=cradleFont;ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const label of layoutCradleLabels(cradleLabels,viewport.width,viewport.height,cradlePx)){
         ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);
       }
       ctx.restore();
