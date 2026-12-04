@@ -62,7 +62,21 @@ export function renderDiagramToTikz(ir: DiagramIR): string {
       const y1 = prim.cy - prim.height * 0.5;
       const x2 = prim.cx + prim.width * 0.5;
       const y2 = prim.cy + prim.height * 0.5;
-      lines.push(`  \\draw[thick, fill=black!5] (${f(x1)}, ${f(y1)}) rectangle (${f(x2)}, ${f(y2)});`);
+      const angle = prim.angleDeg;
+      if (typeof angle === 'number' && Number.isFinite(angle) && angle % 360 !== 0) {
+        // DiagramIR lives in a y-up world (SVG negates the screen angle).
+        // Export the actual four world corners; keep the center label upright.
+        const rad = (angle % 360) * Math.PI / 180;
+        const c = Math.cos(rad), s = Math.sin(rad);
+        const corners: readonly [number, number][] = [[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
+        const pts = corners.map(([x,y]) => {
+          const dx = x - prim.cx, dy = y - prim.cy;
+          return `(${f(prim.cx + dx*c - dy*s)}, ${f(prim.cy + dx*s + dy*c)})`;
+        });
+        lines.push(`  \\draw[thick, fill=black!5] ${pts.join(' -- ')} -- cycle;`);
+      } else {
+        lines.push(`  \\draw[thick, fill=black!5] (${f(x1)}, ${f(y1)}) rectangle (${f(x2)}, ${f(y2)});`);
+      }
       if (prim.label) {
         lines.push(`  \\node at (${f(prim.cx)}, ${f(prim.cy)}) {$${escapeLatexMath(prim.label)}$};`);
       }
