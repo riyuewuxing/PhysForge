@@ -1991,6 +1991,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels, contactFbdObstacles);
       } else if(p.meta.id==='mech-vertical-circular'&&showFbd&&!masked){
         (p as unknown as VerticalStagePlugin).renderVerticalCanvas(ctx,drawState as VerticalCircularState,pm as VerticalCircularParams,{...vp,theme:currentTheme},layerSet,true,showFbdComp);
+      } else if(p.meta.id==='mech-conical-turntable'&&showFbd&&!masked){
+        (p as unknown as TurntableStagePlugin).renderTurntableCanvas(ctx,drawState as ConicalTurntableState,pm as ConicalTurntableParams,{...vp,theme:currentTheme},layerSet,true,showFbdComp);
       } else {
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
@@ -2035,7 +2037,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // E04 already draws these same collinear forces with its local
         // collision-aware labels. Keep the independent Auto-FBD control as
         // a fallback when the model's own force layer is hidden, not a duplicate.
-        if(p.meta.id!=='mech-vertical-circular'&&(p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors'))){
+        if(p.meta.id!=='mech-vertical-circular'&&p.meta.id!=='mech-conical-turntable'&&(p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors'))){
           renderAutoFbdToCanvas(ctx, {
             vectors,
             viewport: contactSharedLabels ? { ...vp, theme: currentTheme } : vp,
@@ -2185,10 +2187,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             // S01 mirror spacing handle also lies on the horizontal magnetic axis.
             const mirrorSpacingLabel = p.meta.id==='stse-tokamak-magnetic-mirror' && h.id==='mirror-coil-span';
             const axisHandleLabel = magneticVelocityLabel || mirrorSpacingLabel;
-            const labelX = axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
+            const turntableLengthLabel=p.meta.id==='mech-conical-turntable'&&h.id==='length';
+            const lengthClearance=turntableLengthLabel?Math.max(20,.065*Number(pm.pendulumLength)*getPixelsPerMeter(vp)+12):10;
+            const labelX = turntableLengthLabel?Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+lengthClearance)):axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
               labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10;
-            const labelY = inductionForceReadout
+            const labelY = turntableLengthLabel?Math.max(14,Math.min(vp.height-6,sPos.y+4)):inductionForceReadout
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
               : axisHandleLabel
                 ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))

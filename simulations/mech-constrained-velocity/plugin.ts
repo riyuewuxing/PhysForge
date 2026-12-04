@@ -1,8 +1,28 @@
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type DiagramPrimitive, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
+import {
+  classroomMarkScale,
+  createWorldMapper,
+  defineSimulationPlugin,
+  drawGlowVectorArrow,
+  resolveAndDrawLabels,
+  type CanvasLabel,
+  type DiagramPrimitive,
+  type LabelObstacle,
+  type ParamFieldSpec,
+  type TelemetryChannelSpec,
+  type Viewport
+} from '@physforge/sim-sdk';
 import { constrainedVelocityPresets } from './presets.js';
-import { checkInvariants,computeObservables,createInitialState,stepConstrainedVelocity,normalizedParams,
-  type ConstrainedVelocityParams,type ConstrainedVelocityState,type Point } from './engine.js';
+import {
+  checkInvariants,
+  computeObservables,
+  createInitialState,
+  normalizedParams,
+  stepConstrainedVelocity,
+  type ConstrainedVelocityParams,
+  type ConstrainedVelocityState,
+  type Point
+} from './engine.js';
 
 const paramSchema:readonly ParamFieldSpec<ConstrainedVelocityParams>[]=[
   {key:'mode',kind:'select',label:'关联速度模型',options:[
@@ -22,13 +42,34 @@ const magnitude=(x:number)=>x.toFixed(2);
 function layout(p:ConstrainedVelocityParams){
   const q=normalizedParams(p),D=q.size,a=q.initialAngleDeg*Math.PI/180;
   let minX=0,maxX=D,minY=0,maxY=D;
-  if(q.mode==='rope-pull-boat')maxX=D/Math.tan(a);
-  if(q.mode==='wedge-rod'){maxX=1.75*D;maxY=D*Math.tan(a)+.5*D;}
-  if(q.mode==='dual-rope-pull'){const l=D/(2*Math.cos(a));minX=Math.min(0,D-l);maxX=Math.max(D,l);minY=-l;maxY=0;}
-  const span=Math.max(1,maxX-minX,maxY-minY),cy=(minY+maxY)/2,cx=maxX+.90*span;
-  const bounds={minX:minX-.42*span,minY:Math.min(minY-.40*span,cy-.82*span),
-    maxX:maxX+1.50*span,maxY:Math.max(maxY+.40*span,cy+.99*span)};
-  return {minX,maxX,minY,maxY,span,cx,cy,bounds};
+  if(q.mode==='rope-pull-boat'){
+    maxX=D/Math.tan(a);maxY=D;
+  }else if(q.mode==='ladder-wall'){
+    maxX=D*1.04;maxY=Math.max(.65*D,D*Math.sin(a)*1.06);
+  }else if(q.mode==='wedge-rod'){
+    maxX=1.75*D;maxY=D*Math.tan(a)+.38*D;
+  }else{
+    minX=0;maxX=D;minY=-.5*D*Math.tan(a);maxY=0;
+  }
+  const geomW=Math.max(.5,maxX-minX),geomH=Math.max(.5,maxY-minY);
+  const span=Math.max(1,geomW,geomH);
+  const twoConstraints=q.mode!=='rope-pull-boat';
+  const velR=twoConstraints?Math.max(.22*span,.34*geomH):Math.max(.22*span,.38*geomH);
+  const cy=(minY+maxY)/2;
+  const padLeft=q.mode==='rope-pull-boat'?Math.max(.24*span,velR*1.08):q.mode==='dual-rope-pull'?Math.max(.24*span,velR*.95):.22*span;
+  const padMid=q.mode==='ladder-wall'?Math.max(.28*span,velR*1.12):Math.max(.22*span,velR*.95);
+  const cx=maxX+padMid+velR*1.15;
+  const minYPad=q.mode==='ladder-wall'?Math.max(.22*span,velR*1.25):q.mode==='dual-rope-pull'?Math.max(.24*span,velR*.92):.14*geomH;
+  const maxYPad=q.mode==='wedge-rod'?Math.max(.22*geomH+.12,velR*1.05):q.mode==='dual-rope-pull'?Math.max(.22*span,.28*geomH+.12):.20*geomH;
+  const velTop=twoConstraints?cy+velR*2.66:cy+velR*1.38;
+  const velBot=twoConstraints?cy-velR*2.38:cy-velR*1.30;
+  const bounds={
+    minX:minX-padLeft,
+    maxX:cx+velR*1.25,
+    minY:Math.min(minY-minYPad,velBot),
+    maxY:Math.max(maxY+maxYPad,velTop)
+  };
+  return {minX,maxX,minY,maxY,span,velR,cx,cy,bounds};
 }
 export function fitConstrainedViewport(p:ConstrainedVelocityParams,v:Viewport,safe:{left:number;right:number;top:number;bottom:number}):Viewport|null{
   const b=layout(p).bounds,{left,right,top,bottom}=safe;
@@ -50,58 +91,60 @@ function initialCamera(p:ConstrainedVelocityParams,v:{width:number;height:number
 }
 /** Both output surfaces use the same world geometry and vector components. */
 export function constrainedGeometry(s:ConstrainedVelocityState,p:ConstrainedVelocityParams){
-  const L=layout(p),{span,cx,cy}=L,D=s.size,a=s.initialAngleDeg*Math.PI/180;
+  const L=layout(p),{span,velR,cx,cy}=L,D=s.size,a=s.initialAngleDeg*Math.PI/180;
   const structure:Item[]=[],vectors:Item[]=[];
   const line=(items:Item[],a:Point,b:Point,role:Role='structure',dashed=false)=>items.push({role,primitive:{kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,dashed}});
   const text=(items:Item[],at:Point,value:string,role:Role='text')=>items.push({role,primitive:{kind:'text',x:at.x,y:at.y,text:value,align:'middle'}});
   const dot=(p:Point,r=.025*span,fill=true)=>structure.push({role:fill?'object':'structure',primitive:{kind:'circle',cx:p.x,cy:p.y,r,fill}});
   const A=s.posA,B=s.posB;
+  const unitSize=Math.min(span,velR*3.4);
   if(s.mode==='rope-pull-boat'){
-    line(structure,{x:-.12*span,y:0},{x:L.maxX+.12*span,y:0});
-    line(structure,{x:0,y:-.12*span},B);line(structure,A,B);
-    dot(B,.045*span,false);
-    const w=.10*span,h=.045*span;
-    structure.push({role:'object',primitive:{kind:'polyline',points:[{x:A.x-w,y:A.y},{x:A.x-.06*span,y:A.y-h},{x:A.x+.06*span,y:A.y-h},{x:A.x+w,y:A.y}],closed:true}});
-    dot(A,.018*span);text(structure,{x:B.x,y:B.y+.12*span},'固定滑轮');
-    text(structure,{x:(A.x+B.x)/2,y:(A.y+B.y)/2+.10*span},'l='+magnitude(s.ropeLength1M??0)+' m');
+    line(structure,{x:-.10*span,y:0},{x:L.maxX+.10*span,y:0});
+    line(structure,{x:0,y:-.08*unitSize},B);line(structure,A,B);
+    dot(B,.045*unitSize,false);
+    const w=.10*unitSize,h=.048*unitSize;
+    structure.push({role:'object',primitive:{kind:'polyline',points:[{x:A.x-w,y:A.y},{x:A.x-.06*unitSize,y:A.y-h},{x:A.x+.06*unitSize,y:A.y-h},{x:A.x+w,y:A.y}],closed:true}});
+    dot(A,.018*unitSize);text(structure,{x:B.x,y:B.y+.11*unitSize},'固定滑轮');
+    text(structure,{x:(A.x+B.x)/2,y:(A.y+B.y)/2+.10*unitSize},'l='+magnitude(s.ropeLength1M??0)+' m');
   }else if(s.mode==='ladder-wall'){
-    line(structure,{x:0,y:0},{x:0,y:D*1.12});
-    line(structure,{x:-.08*span,y:0},{x:D*1.12,y:0});
-    line(structure,A,B);dot(A);dot(B);
-    text(structure,{x:A.x-.10*span,y:A.y+.06*span},'A');
-    text(structure,{x:B.x+.08*span,y:B.y-.08*span},'B');
-    text(structure,{x:(A.x+B.x)/2+.06*span,y:(A.y+B.y)/2+.08*span},'L='+magnitude(D)+' m');
+    line(structure,{x:0,y:0},{x:0,y:L.maxY});
+    line(structure,{x:-.06*unitSize,y:0},{x:L.maxX,y:0});
+    line(structure,A,B);dot(A,.026*unitSize);dot(B,.026*unitSize);
+    text(structure,{x:A.x-.11*unitSize,y:A.y+.05*unitSize},'A');
+    text(structure,{x:B.x+.09*unitSize,y:B.y-.09*unitSize},'B');
+    text(structure,{x:(A.x+B.x)/2+.08*unitSize,y:(A.y+B.y)/2+.08*unitSize},'L='+magnitude(D)+' m');
   }else if(s.mode==='wedge-rod'){
-    const apex={x:A.x,y:D*Math.tan(a)},right={x:A.x+D,y:0},tip={x:B.x,y:B.y+.4*D};
-    line(structure,{x:-.08*span,y:0},{x:L.maxX+.1*span,y:0});
+    const apex={x:A.x,y:D*Math.tan(a)},right={x:A.x+D,y:0},tip={x:B.x,y:B.y+.34*D};
+    line(structure,{x:-.06*unitSize,y:0},{x:L.maxX+.08*unitSize,y:0});
     structure.push({role:'structure',primitive:{kind:'polyline',points:[A,apex,right],closed:true}});
-    line(structure,B,tip);line(structure,{x:B.x-.04*span,y:B.y+.22*D},{x:B.x+.04*span,y:B.y+.22*D},'guide',true);
-    dot(B,.022*span);text(structure,{x:A.x+.12*D,y:-.10*span},'斜面 A');text(structure,{x:tip.x+.09*span,y:tip.y},'竖杆 B');
+    line(structure,B,tip);line(structure,{x:B.x-.04*unitSize,y:B.y+.18*D},{x:B.x+.04*unitSize,y:B.y+.18*D},'guide',true);
+    dot(B,.022*unitSize);text(structure,{x:A.x+.18*D,y:-.11*unitSize},'斜面 A');text(structure,{x:tip.x+.12*unitSize,y:tip.y},'竖杆 B');
   }else{
     const C=s.anchorRight!;
-    line(structure,{x:-.10*span,y:0},{x:D+.10*span,y:0});line(structure,B,A);line(structure,C,A);
-    dot(B,.04*span,false);dot(C,.04*span,false);dot(A,.028*span);
-    text(structure,{x:B.x,y:.10*span},'左滑轮');text(structure,{x:C.x,y:.10*span},'右滑轮');
-    text(structure,{x:(A.x+B.x)/2-.11*span,y:A.y/2},'l₁='+magnitude(s.ropeLength1M??0)+' m');
-    text(structure,{x:(A.x+C.x)/2+.11*span,y:A.y/2},'l₂='+magnitude(s.ropeLength2M??0)+' m');
+    line(structure,{x:-.08*unitSize,y:0},{x:D+.08*unitSize,y:0});line(structure,B,A);line(structure,C,A);
+    dot(B,.04*unitSize,false);dot(C,.04*unitSize,false);dot(A,.028*unitSize);
+    text(structure,{x:B.x,y:.11*unitSize},'左滑轮');text(structure,{x:C.x,y:.11*unitSize},'右滑轮');
+    text(structure,{x:(A.x+B.x)/2-.12*unitSize,y:A.y/2},'l₁='+magnitude(s.ropeLength1M??0)+' m');
+    text(structure,{x:(A.x+C.x)/2+.12*unitSize,y:A.y/2},'l₂='+magnitude(s.ropeLength2M??0)+' m');
   }
-  const speedMax=Math.max(1e-12,norm(s.velA),norm(s.velB)),scale=.28*span/speedMax;
+  const speedMax=Math.max(1e-12,norm(s.velA),norm(s.velB)),scale=.86*velR/speedMax;
   const arrow=(origin:Point,v:Point,role:Role,label:string)=>{
     if(norm(v)<1e-10)return;
     const to=add(origin,v,scale);vectors.push({role,primitive:{kind:'arrow',x1:origin.x,y1:origin.y,x2:to.x,y2:to.y,label}});
   };
   arrow(A,s.velA,'velocity',s.mode==='rope-pull-boat'?'v船':s.mode==='dual-rope-pull'?'v物':'vA');
   arrow(B,s.velB,'velocity','vB');
-  text(vectors,{x:cx,y:cy+.88*span},'速度空间 · 同帧统一比例');
+  const titleY=s.constraints.length===1?cy+1.22*velR:cy+2.48*velR;
+  text(vectors,{x:cx,y:titleY},'速度空间 · 同帧统一比例');
   for(const [i,c] of s.constraints.entries()){
-    const y=cy+(s.constraints.length===1?0:(i===0?.35:-.35)*span),o={x:cx,y};
+    const y=cy+(s.constraints.length===1?0:(i===0?1.18:-1.18)*velR),o={x:cx,y};
     const end=add(o,c.parallel,scale);
-    line(vectors,add(o,c.unit,-.31*span),add(o,c.unit,.31*span),'guide',true);
+    line(vectors,add(o,c.unit,-.90*velR),add(o,c.unit,.90*velR),'guide',true);
     arrow(o,c.velocity,'velocity','v');arrow(o,c.parallel,'parallel','v∥');arrow(end,c.perpendicular,'perpendicular','v⊥');
-    text(vectors,{x:cx,y:y+.32*span},c.label);
-    text(vectors,{x:cx,y:y-.31*span},'v∥='+magnitude(c.projected)+' m/s','parallel');
+    text(vectors,{x:cx,y:y+(s.constraints.length===1?.90:.96)*velR},c.label);
+    text(vectors,{x:cx,y:y-(s.constraints.length===1?.90:.94)*velR},'v∥='+magnitude(c.projected)+' m/s','parallel');
   }
-  if(s.terminal)text(structure,{x:(L.minX+L.maxX)/2,y:L.maxY+.27*span},'边界前瞬时值 · 已停止演示');
+  if(s.terminal)text(structure,{x:(L.minX+L.maxX)/2,y:L.bounds.maxY-.08*(L.bounds.maxY-L.bounds.minY)},'边界前瞬时值 · 已停止演示');
   return {structure,vectors,bounds:L.bounds,scale};
 }
 function handle(s:ConstrainedVelocityState){
@@ -119,6 +162,14 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
   engine:{createInitialState,step:stepConstrainedVelocity,computeObservables,checkInvariants},
   layers:[{id:'geometry',label:'真实约束几何',defaultVisible:true},{id:'decomposition',label:'合速度与正交分量',defaultVisible:true}],
   telemetryChannels:[{key:'speedA',label:'A 端速率',unit:'m/s',color:'#38bdf8'},{key:'speedB',label:'B 端速率',unit:'m/s',color:'#f472b6'},{key:'angleDeg',label:'实际几何角',unit:'°',color:'#fbbf24'},{key:'projection1',label:'约束投影 1',unit:'m/s',color:'#4ade80'},{key:'target1',label:'目标投影 1',unit:'m/s',color:'#e8ba76'}],
+  getTelemetryChannels:(p):readonly TelemetryChannelSpec[]=>[
+    {key:'speedA',label:p.mode==='rope-pull-boat'?'船速率 v船':p.mode==='dual-rope-pull'?'物块速率 v物':'A 端速率',unit:'m/s',color:'#38bdf8'},
+    {key:'speedB',label:p.mode==='wedge-rod'?'竖杆速率 vB':'B 端速率',unit:'m/s',color:'#f472b6'},
+    {key:'angleDeg',label:p.mode==='wedge-rod'?'斜面倾角 α':'实际几何角 θ',unit:'°',color:'#fbbf24'},
+    {key:'projection1',label:p.mode==='dual-rope-pull'?'左绳投影 v∥₁':'约束投影 v∥',unit:'m/s',color:'#4ade80'},
+    ...(p.mode==='dual-rope-pull'?[{key:'projection2',label:'右绳投影 v∥₂',unit:'m/s',color:'#a78bfa'}]:[]),
+    ...(p.mode==='rope-pull-boat'?[{key:'accelBoatMag',label:'船瞬时加速度 |a船|',unit:'m/s²',color:'#fb7185'}]:[])
+  ],
   getControlHandles:s=>{
     if(s.t>0)return []; // This is an initial-configuration control, not a moving constraint.
     const h=handle(s);
@@ -152,30 +203,185 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
       ...(s.terminal?[{id:'terminal',label:s.terminal,latex:'\\text{边界前瞬时值；演示终止}'}]:[])];
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
-    const g=constrainedGeometry(s,p),m=createWorldMapper(vp),paper=vp.theme==='projector';
-    const palette:Record<Role,string>=paper?{structure:'#334155',object:'#075985',velocity:'#0369a1',parallel:'#166534',perpendicular:'#9d174d',guide:'#64748b',text:'#0f172a'}:{structure:'#cbd5e1',object:'#67e8f9',velocity:'#38bdf8',parallel:'#4ade80',perpendicular:'#f472b6',guide:'#64748b',text:'#e2e8f0'};
-    const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string}>=[];
+    const L=layout(p),g=constrainedGeometry(s,p),m=createWorldMapper(vp),paper=vp.theme==='projector';
+    const mark=classroomMarkScale(vp.width,vp.height);
+    const fontPx=Math.round(13*mark),boldPx=Math.round(13.5*mark),badgePx=Math.round(12.5*mark);
+    const palette:Record<Role,string>=paper
+      ?{structure:'#334155',object:'#0369a1',velocity:'#0369a1',parallel:'#166534',perpendicular:'#9d174d',guide:'#64748b',text:'#0f172a'}
+      :{structure:'#cbd5e1',object:'#67e8f9',velocity:'#38bdf8',parallel:'#4ade80',perpendicular:'#f472b6',guide:'#64748b',text:'#e2e8f0'};
+    const pillBg=paper?'rgba(248,250,252,0.88)':'rgba(15,23,42,0.84)';
+    const labels:CanvasLabel[]=[];
+    const obstacles:LabelObstacle[]=[];
+    const addObstacle=(wx:number,wy:number,wPx:number,hPx:number)=>{
+      const q=m.toScreen(wx,wy);
+      obstacles.push({x:q.x,y:q.y,width:wPx,height:hPx});
+    };
+    const drawAngleArc=(center:Point,startAngle:number,endAngle:number,radiusW:number,labelText:string)=>{
+      const c=m.toScreen(center.x,center.y),r=Math.max(14*mark,m.len(radiusW));
+      ctx.save();
+      ctx.strokeStyle=paper?'rgba(180,83,9,0.75)':'rgba(251,191,36,0.75)';
+      ctx.fillStyle=paper?'rgba(217,119,6,0.12)':'rgba(251,191,36,0.12)';
+      ctx.lineWidth=1.6*mark;
+      ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.arc(c.x,c.y,r,-startAngle,-endAngle,endAngle>startAngle);ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.arc(c.x,c.y,r,-startAngle,-endAngle,endAngle>startAngle);ctx.stroke();
+      const mid=(startAngle+endAngle)/2,lr=r+14*mark;
+      labels.push({id:'ang-'+labelText,x:c.x+Math.cos(mid)*lr,y:c.y-Math.sin(mid)*lr,text:labelText,color:paper?'#92400e':'#fbbf24',font:`600 ${badgePx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
+      ctx.restore();
+    };
+    const drawPulley=(center:Point,rW:number)=>{
+      const c=m.toScreen(center.x,center.y),r=Math.max(6*mark,m.len(rW));
+      ctx.save();
+      ctx.fillStyle=paper?'rgba(203,213,225,0.85)':'rgba(51,65,85,0.88)';
+      ctx.strokeStyle=palette.structure;ctx.lineWidth=2*mark;
+      ctx.beginPath();ctx.arc(c.x,c.y,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+      ctx.fillStyle=paper?'#0f172a':'#e2e8f0';
+      ctx.beginPath();ctx.arc(c.x,c.y,Math.max(2.5*mark,r*.28),0,Math.PI*2);ctx.fill();
+      ctx.restore();
+      obstacles.push({x:c.x,y:c.y,width:2*r+6,height:2*r+6});
+    };
+    const drawHatch=(x1:number,y1:number,x2:number,y2:number,dx:number,dy:number,count:number)=>{
+      ctx.save();ctx.strokeStyle=paper?'rgba(71,85,105,0.35)':'rgba(148,163,184,0.28)';ctx.lineWidth=1.2*mark;
+      for(let k=0;k<=count;k++){
+        const t=k/Math.max(1,count),px=x1+(x2-x1)*t,py=y1+(y2-y1)*t;
+        const p0=m.toScreen(px,py),p1=m.toScreen(px+dx,py+dy);
+        ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.stroke();
+      }
+      ctx.restore();
+    };
+
+    // Rich physical environment backdrops (geometry layer)
+    if(layers.has('geometry')){
+      const unitSize=Math.min(L.span,L.velR*3.4),D=s.size,a=s.initialAngleDeg*Math.PI/180;
+      if(s.mode==='rope-pull-boat'){
+        const wL=m.toScreen(0,0),wR=m.toScreen(L.maxX+.10*L.span,0),wB=m.toScreen(0,-.14*unitSize);
+        ctx.save();
+        const waterGrad=ctx.createLinearGradient(0,wL.y,0,wB.y);
+        waterGrad.addColorStop(0,paper?'rgba(14,165,233,0.16)':'rgba(56,189,248,0.18)');
+        waterGrad.addColorStop(1,paper?'rgba(14,165,233,0.02)':'rgba(15,23,42,0.02)');
+        ctx.fillStyle=waterGrad;
+        ctx.fillRect(wL.x,wL.y,wR.x-wL.x,Math.max(12*mark,wB.y-wL.y));
+        const shoreL=m.toScreen(-.10*L.span,D),shoreR=m.toScreen(0,-.08*unitSize);
+        ctx.fillStyle=paper?'rgba(148,163,184,0.24)':'rgba(71,85,105,0.38)';
+        ctx.fillRect(shoreL.x,shoreL.y,Math.max(8,shoreR.x-shoreL.x),shoreR.y-shoreL.y);
+        ctx.restore();
+        const A=s.posA,w=.10*unitSize,h=.048*unitSize;
+        const hull=[{x:A.x-w,y:A.y},{x:A.x-.06*unitSize,y:A.y-h},{x:A.x+.06*unitSize,y:A.y-h},{x:A.x+w,y:A.y}].map(pt=>m.toScreen(pt.x,pt.y));
+        ctx.save();
+        const hullGrad=ctx.createLinearGradient(hull[0]!.x,hull[0]!.y,hull[2]!.x,hull[2]!.y);
+        hullGrad.addColorStop(0,paper?'rgba(3,105,161,0.28)':'rgba(103,232,249,0.38)');
+        hullGrad.addColorStop(1,paper?'rgba(7,89,133,0.42)':'rgba(14,116,144,0.55)');
+        ctx.fillStyle=hullGrad;ctx.beginPath();hull.forEach((pt,j)=>j===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y));ctx.closePath();ctx.fill();
+        ctx.restore();
+        addObstacle(A.x,A.y-h/2,Math.max(24,m.len(2*w)),Math.max(16,m.len(h)));
+        drawAngleArc(A,Math.PI-s.angleDeg*Math.PI/180,Math.PI,.18*unitSize,`θ=${s.angleDeg.toFixed(1)}°`);
+      }else if(s.mode==='ladder-wall'){
+        drawHatch(0,0,0,L.maxY,-.06*unitSize,-.05*unitSize,10);
+        drawHatch(0,0,L.maxX,0,-.05*unitSize,-.06*unitSize,12);
+        const ang=s.angleDeg*Math.PI/180;
+        drawAngleArc(s.posB,Math.PI-ang,Math.PI,.18*unitSize,`θ=${s.angleDeg.toFixed(1)}°`);
+        addObstacle(s.posA.x,s.posA.y,18*mark,18*mark);
+        addObstacle(s.posB.x,s.posB.y,18*mark,18*mark);
+      }else if(s.mode==='wedge-rod'){
+        const apex={x:s.posA.x,y:D*Math.tan(a)},right={x:s.posA.x+D,y:0};
+        drawHatch(-.06*unitSize,0,L.maxX+.08*unitSize,0,-.04*unitSize,-.05*unitSize,14);
+        const tri=[s.posA,apex,right].map(pt=>m.toScreen(pt.x,pt.y));
+        ctx.save();
+        const wg=ctx.createLinearGradient(tri[1]!.x,tri[1]!.y,tri[2]!.x,tri[2]!.y);
+        wg.addColorStop(0,paper?'rgba(51,65,85,0.20)':'rgba(148,163,184,0.28)');
+        wg.addColorStop(1,paper?'rgba(100,116,139,0.10)':'rgba(51,65,85,0.14)');
+        ctx.fillStyle=wg;ctx.beginPath();tri.forEach((pt,j)=>j===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y));ctx.closePath();ctx.fill();
+        ctx.restore();
+        // Vertical rod guide sleeve
+        const sleeveTop=m.toScreen(s.posB.x,s.posB.y+.24*D),sleeveBot=m.toScreen(s.posB.x,s.posB.y+.12*D);
+        ctx.save();ctx.strokeStyle=palette.guide;ctx.lineWidth=2*mark;
+        const sw=8*mark;
+        ctx.beginPath();ctx.moveTo(sleeveTop.x-sw,sleeveTop.y);ctx.lineTo(sleeveBot.x-sw,sleeveBot.y);
+        ctx.moveTo(sleeveTop.x+sw,sleeveTop.y);ctx.lineTo(sleeveBot.x+sw,sleeveBot.y);ctx.stroke();ctx.restore();
+        drawAngleArc(right,Math.PI-a,Math.PI,.22*D,`α=${s.initialAngleDeg.toFixed(0)}°`);
+        addObstacle(s.posB.x,s.posB.y,16*mark,16*mark);
+      }else{
+        drawHatch(-.08*unitSize,0,D+.08*unitSize,0,.04*unitSize,.05*unitSize,12);
+        const th1=Math.atan2(-s.posA.y,Math.max(1e-6,s.posA.x)),th2=Math.atan2(-s.posA.y,Math.max(1e-6,D-s.posA.x));
+        drawAngleArc(s.posB,-th1,0,.17*unitSize,`θ₁=${(th1*180/Math.PI).toFixed(0)}°`);
+        drawAngleArc(s.anchorRight!,Math.PI,Math.PI+th2,.17*unitSize,`θ₂=${(th2*180/Math.PI).toFixed(0)}°`);
+        addObstacle(s.posA.x,s.posA.y,20*mark,20*mark);
+      }
+    }
+
+    // Velocity-space container panel
+    if(layers.has('decomposition')){
+      const two=s.constraints.length>1;
+      const boxTL=m.toScreen(L.cx-1.10*L.velR,L.cy+(two?2.64:1.34)*L.velR);
+      const boxBR=m.toScreen(L.cx+1.10*L.velR,L.cy-(two?2.34:1.24)*L.velR);
+      ctx.save();
+      ctx.fillStyle=paper?'rgba(241,245,249,0.72)':'rgba(15,23,42,0.52)';
+      ctx.strokeStyle=paper?'rgba(100,116,139,0.28)':'rgba(148,163,184,0.22)';
+      ctx.lineWidth=1.2*mark;
+      const rw=boxBR.x-boxTL.x,rh=boxBR.y-boxTL.y,rad=12*mark;
+      ctx.beginPath();ctx.roundRect(boxTL.x,boxTL.y,rw,rh,rad);ctx.fill();ctx.stroke();
+      ctx.restore();
+      // Right-angle markers for each orthogonal decomposition
+      for(const c of s.constraints){
+        const idx=s.constraints.indexOf(c),y=L.cy+(s.constraints.length===1?0:(idx===0?1.18:-1.18)*L.velR);
+        const o={x:L.cx,y},end=add(o,c.parallel,g.scale);
+        const pLen=norm(c.parallel)*g.scale,qLen=norm(c.perpendicular)*g.scale;
+        if(pLen>1e-4&&qLen>1e-4){
+          const pu={x:c.parallel.x/norm(c.parallel),y:c.parallel.y/norm(c.parallel)};
+          const qu={x:c.perpendicular.x/norm(c.perpendicular),y:c.perpendicular.y/norm(c.perpendicular)};
+          const sq=Math.min(m.len(pLen)*.45,m.len(qLen)*.45,9*mark);
+          if(sq>2.5){
+            const sEnd=m.toScreen(end.x,end.y);
+            const p1={x:sEnd.x-pu.x*sq,y:sEnd.y+pu.y*sq};
+            const p2={x:p1.x+qu.x*sq,y:p1.y-qu.y*sq};
+            const p3={x:sEnd.x+qu.x*sq,y:sEnd.y-qu.y*sq};
+            ctx.save();ctx.strokeStyle=palette.guide;ctx.lineWidth=1.3*mark;
+            ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.lineTo(p3.x,p3.y);ctx.stroke();ctx.restore();
+          }
+        }
+      }
+    }
+
     const list=[...(layers.has('geometry')?g.structure:[]),...(layers.has('decomposition')?g.vectors:[])];
     for(const [i,{primitive:d,role}] of list.entries()){
-      const color=palette[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=role==='structure'?2.4:2;
-      if(d.kind==='line'||d.kind==='arrow'){
+      const color=palette[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;
+      ctx.lineWidth=(role==='structure'?2.6:role==='guide'?1.6:2.4)*mark;
+      if(d.kind==='line'){
         const a=m.toScreen(d.x1,d.y1),b=m.toScreen(d.x2,d.y2);
-        ctx.setLineDash(d.dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
-        if(d.kind==='arrow'){
+        ctx.setLineDash(d.dashed?[5*mark,5*mark]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+      }else if(d.kind==='arrow'){
+        const a=m.toScreen(d.x1,d.y1),b=m.toScreen(d.x2,d.y2),lenPx=Math.hypot(b.x-a.x,b.y-a.y);
+        if(lenPx>4){
+          if(paper){
+            ctx.lineWidth=2.8*mark;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+            const ang=Math.atan2(b.y-a.y,b.x-a.x),tip=Math.min(11*mark,lenPx*.48);
+            ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(ang-.42),b.y-tip*Math.sin(ang-.42));ctx.lineTo(b.x-tip*Math.cos(ang+.42),b.y-tip*Math.sin(ang+.42));ctx.closePath();ctx.fill();
+          }else{
+            drawGlowVectorArrow(ctx,a.x,a.y,b.x,b.y,color,3*mark,11*mark);
+          }
+        }
+        if(d.label){
           const ang=Math.atan2(b.y-a.y,b.x-a.x);
-          if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-9*Math.cos(ang-.4),b.y-9*Math.sin(ang-.4));ctx.lineTo(b.x-9*Math.cos(ang+.4),b.y-9*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
-          if(d.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*16,y:(a.y+b.y)/2-Math.cos(ang)*16,text:d.label,color,font:'bold 13px sans-serif'});
+          const side=role==='parallel'?-1:1;
+          const offset=(role==='parallel'?18:16)*mark;
+          labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+side*Math.sin(ang)*offset,y:(a.y+b.y)/2-side*Math.cos(ang)*offset,text:d.label,color,font:`bold ${boldPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
         }
       }else if(d.kind==='circle'){
-        const q=m.toScreen(d.cx,d.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(3,m.len(d.r)),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();
+        if(!d.fill&&(s.mode==='rope-pull-boat'||s.mode==='dual-rope-pull')){
+          drawPulley({x:d.cx,y:d.cy},d.r);
+        }else{
+          const q=m.toScreen(d.cx,d.cy),r=Math.max(3.5*mark,m.len(d.r));
+          if(d.fill&&!paper){ctx.shadowColor=color;ctx.shadowBlur=8;}
+          ctx.beginPath();ctx.arc(q.x,q.y,r,0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();
+        }
       }else if(d.kind==='polyline'){
-        ctx.beginPath();d.points.forEach((p,j)=>{const q=m.toScreen(p.x,p.y);if(j===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(d.closed)ctx.closePath();ctx.stroke();
+        ctx.beginPath();d.points.forEach((pt,j)=>{const q=m.toScreen(pt.x,pt.y);if(j===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(d.closed)ctx.closePath();ctx.stroke();
       }else if(d.kind==='text'){
-        const q=m.toScreen(d.x,d.y);labels.push({id:'text-'+i,x:q.x,y:q.y,text:d.text,color,font:'13px sans-serif'});
+        const q=m.toScreen(d.x,d.y);
+        labels.push({id:'text-'+i,x:q.x,y:q.y,text:d.text,color,font:`600 ${fontPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
       }
       ctx.restore();
     }
-    resolveAndDrawLabels(ctx,labels,vp.width,vp.height);
+    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height),vp.width,vp.height,obstacles);
   }
 }),{fitConstrainedViewport,constrainedViewBounds});
 export default mechConstrainedVelocityPlugin;

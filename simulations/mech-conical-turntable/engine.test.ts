@@ -221,3 +221,20 @@ it('uses exact Coulomb onset and near-critical motion without low-speed drag reg
   expect(Math.abs(s.kineticEnergy-s.initialEnergy+s.heat-s.diskWork)).toBeLessThan(1e-9);
   expect(s.terminal).toBeNull();
 });
+
+import { conicalTurntablePresets } from './presets.js';
+it('fits all six presets inside classroom safe viewports and keeps mode-specific telemetry channels',()=>{
+  for(const preset of conicalTurntablePresets){
+    const s=createInitialState(preset.params);
+    const channels=mechConicalTurntablePlugin.getTelemetryChannels!(preset.params);
+    expect(channels.length).toBeGreaterThanOrEqual(preset.params.mode==='conical-pendulum'?2:5);
+    const ir=mechConicalTurntablePlugin.exportDiagramIR!(s,preset.params);
+    expect(ir.primitives.length).toBeGreaterThan(2);
+    for(const [w,h] of [[1280,720],[1920,1080],[2560,1440],[3840,2160]] as const){
+      const safe={left:30,right:w-300,top:28,bottom:h-175};
+      const vp=fitTurntableViewport(s,preset.params,{width:w,height:h,dpr:1,scale:1,offsetX:0,offsetY:0},safe)!;
+      expect(vp).not.toBeNull();
+      expect(turntableBoundsFit(s,preset.params,vp,safe)).toBe(true);
+    }
+  }
+});
