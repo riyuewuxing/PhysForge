@@ -48,6 +48,18 @@ export function b4AtwoodTypography(width:number,height:number){
   };
 }
 
+interface B4CollisionTypographyParams {
+  scenario:string;restitution:number;massRatio:number;friction:number;
+}
+
+/** Scale the semantic ball readouts in the two stock collision lessons only.
+ * Compact desktop/standalone ink stays byte-for-byte the legacy 13px role. */
+export function b4StockCollisionVelocityPx(width:number,height:number,params:B4CollisionTypographyParams){
+  const stock=params.scenario==='elastic-collision'&&params.friction===0&&
+    ((params.restitution===1&&params.massRatio===1)||(params.restitution===0&&params.massRatio===2));
+  return stock?b4AtwoodTypography(width,height).velocityPx:13;
+}
+
 const B4_ATWOOD_PULLEY_RADIUS = .28;
 const B4_ATWOOD_PULLEY_Y = 1.4;
 const B4_ATWOOD_START_Y = .10;

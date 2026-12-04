@@ -1,0 +1,33 @@
+# PhysForge V4 · B4 两种经典运动小球碰撞 · Luna-A 单包收据
+
+**只覆盖** `builder-mechanics-lab` 的 `elastic-equal-mass`（e=1、m₂=1 kg）和 `inelastic-collision`（e=0、m₂=2 kg）内置课例；m₁=1 kg、初速 2.6 m/s、无设定摩擦。只在隔离分支 `cloud/v4-dot-luna-a-b4-collisions`；不是 strict 台账变更，不发布、不部署、不测试其他模型/预设、不用用户设备。基线 canonical `94a8dec8ee4f5632af1ee2cf328ee31301f6c119` 台账是两行已验证连续运动、未严格签收。
+
+## 模型本地修复与实图
+
+- 旧 4K 中，真实小球直径约 135 px，却用 13 px 绘制标识（同时承载球编号、质量与有符号速度），正常整屏缩放不够显眼。完整旧帧 [47403167814 / 15878268704](https://github.com/riyuewuxing/PhysForge/actions/runs/47403167814/artifacts/15878268704) 含两张 3840×2160 原图、两个小窗口 Story 1/2、双工作台和 SVG 原件。已逐项读 ZIP/CRC，SHA `6e8a762461fa43efae29f425978bddb83f4e5d81ff7d64bdc5e39d7b249f1b49`，报告 `c215d116674ae7bd531deb0d3245bd48d7e2f240e773a83bb60cc7259b99e2d3`。旧页面采集器的一个次要 `pink` 框误选同色手柄小圆；不采用该框作为球尺寸。独立从 4K 原 PNG 物体填充色提取，蓝色可见实心 y1281–1413、x939–1070，粉色 y1281–1413、x1586–1717，确认两个实球相当尺度；新采集器分别保存最大实圆和小手柄。
+- 候选 `3b8b46f505a77b02ea2a28c0a18ccb581e2d8671` 的生产路径只有 `simulations/mech-free-sandbox/plugin.ts` blob `c970e0fd2349338554a97f8c8b8f2b78e6a8c0e9` 与 `classroomView.ts` blob `a1cd358195baa9fb11e0e057f2e679e9f62e2804`。只给两个内置碰撞的指定 e/m/friction 参数组复用响应式字号（紧凑 13 px，所测 UHD Stage 2979×1937 为 22 px）。测量和绘制使用同一字号；大字只在真实两挡板的内缘安全区内找位置。原移动球、挡板、速度计算、可拖点/命中区、共享 Stage、其余场景、打印几何未改。模型单测 `b4CollisionTypography.test.ts` blob `cc03d538998743326911419a5dc9f73b45654eac`；含原两墙 caption 合约，共确实发现/执行 5/5 通过；Web typecheck、唯一一次 Pages 候选构建通过。
+- 候选原件 [47404283631 / 15880135148](https://github.com/riyuewuxing/PhysForge/actions/runs/47404283631/artifacts/15880135148)；ZIP `88b04e40f655b850bf3708ee33a38dbf2de3ee1c88c37119c5195e13059f2f8c`，网页报告 `94916d11eac2abee85aaa5dda26b720f64e6c18561ef5ce2d649c377cfdae964`，已读回 CRC/SHA。复用封存候选 [15879950441](https://github.com/riyuewuxing/PhysForge/actions/runs/47404283631/artifacts/15879950441)：647 文件，完整 inventory `f6439a694b2281e31373b57e29beba2051e6263a502412d1cdae0f678fdc4211`、index `306e130ba166741f847d8a9c5c9e18a85eb0036a9a92961852305f8bca6081f4`、dist ZIP `b2612b4ce4feee0d7472a1bfeb13549873459240eebe11fe4cdff6e8f33cc5f6`，未部署。Stage 仍是 canonical blob `b87318a94b46938ce358726d8dac6547d1bba130`。
+- 3840×2160 projector，实际 Chromium 158.0.8127.88、DPR1、已核 runner CJK：两预设 t=0、真正邻近首次碰撞的 t≈0.81250 / 0.829167、近右挡板 t≈1.895833 / 4.062500，及相同右侧状态真实指针 hover。两条 22 px 速度墨迹最小间距 6 px，对任一真实球 ≥9.99998 px、对任一质量控件文字 ≥64.80 px、对内侧挡板 ≥6.0946 px；没有裁切或相交的速度墨迹。两预设紧凑原位的全部文字位置、相机、t=0 物态与旧记录完全相同。看过真 4K 两张邻近碰撞及两张右侧 hover 的原比例局部；不能将测试绿灯当视觉结论。
+- 六张候选 4K PNG 原件（按 `dense-stock`、`dense-near-contact`、`dense-right-target-hover` 排列）：elastic `71cb720af930b9db3f4ffb136d1dce7ec685faaf17000dddf100acf7c6bfc56d`、`dd972465f8fc141a6c6723626464875ca66ebba3bca8aa3dbfdb8f12e37fc96e`、`6f99764dc19d2df56bd1603eb63465333f3253ac116300fee95a2d81bb068093`；inelastic `da1f2ed2b0689f29d7a76e6d6c95ca08ced60f22744467f62a215788442dc01b`、`f1f8ebe3686bfe440d7f9d5fd253162bcb0da42d73e233b591d8adce76d30781`、`e4fcc3e7366e11d78f866d86a8150f1a0b445e3ba68e5ad012a7da0195b412df`。
+
+## 独立保留的共享问题：e=0 右壁 m₂ hover
+
+`inelastic-collision--dense-right-target-hover.png` 是上述 [原件 ZIP](https://github.com/riyuewuxing/PhysForge/actions/runs/47404283631/artifacts/15880135148) 内 147,400 bytes 的完整 3840×2160 原图（SHA `e4fcc3e7366e11d78f866d86a8150f1a0b445e3ba68e5ad012a7da0195b412df`）。这里另保存 [未经缩放的原图局部](evidence/b4-zero-restitution-4k-right-hover-crop.png)，截取半开区间 `[2110,2595) × [1100,1430)`，485×330，SHA `3b65711b70fdde5669eb0a8cabda2987a7aac65dba77b45ab0b99ec02ee8751f`。
+
+- 真实 t≈4.062500 s；挡板内缘左 x=`2474.65090`，整像素挡板色 `(203,213,225)` 从 x2475 开始（探测行 y1163）。真实 `m₂=2.0kg` 12 px hover 字界 x=`2428.2473–2480.9782`、y=`1120.6639–1135.6639`；手柄中心约 `(2407.2473,1145.1014)`，不应移动。
+- **不只是背景过线。** 原图同一局部按填充色 `(244,114,182)` 检查，有 15 个精确前景粉色像素在 x2475–2479、y1125–1134 盖到挡板区域；含抗锯齿的粉色检测共 52 像素在 x2475–2480、y1124–1135；深色背景覆盖 194 像素 x2475–2486、y1117–1137。字仍可读，因为深色泡泡与字同置于挡板前。对照 elastic 真 hover 的墨迹最右 x2421、胶囊最右 x2428，挡板区没有它的字或深背景。两条速度标签均完全低于手柄、且在挡板内。
+- 交给 Stage 所有者的局部约束：使用真两板内侧 x，不是画布边缘；右侧放不下时把同一控制的 idle/hover 提示一并朝内选择，字与底板离内板至少 6 px，避开实际两物体、两条放大后的速度墨迹与命中圈。锚、命中半径、参数绑定、物理、相机都不动；只给适用的自动 Ground 大屏情形，保留已验紧凑行为和手动/参考系的现有所有权。本分支没有实施这个共享修复。
+
+## 原任务书 A–G 实际边界
+
+| 门 | 已验证、未推断 |
+|---|---|
+| A · 实际两课例 | 两预设在真实工作台、单步、复位、直接全屏、生成 Story 1→2→1（只访问两指定 beat），候选文件直开均已到达。已有真实初始、首次传递、到右壁及后续证据，不再录连续片。弹性右反弹→回传→左球左反弹；e=0 只有近期近停，不把剩余任意时长当验证。 |
+| B · 响应范围 | 当前原件覆盖 1280×720 chalkboard 工作台与生成 Story、3840×2160 projector 普通全屏，候选 1280 工作台状态/相机/标签严格复用。低于 1280 或过渡尺寸 1920/2560 候选的新字号段并未在本批分别取当前真实图；尚无全窄窗、DPR、所有主题/布局组合的结论。 |
+| C · 物理 | 实际旧运动原样保留；两体正碰只是壁外时近守恒。弹性首次传递 [0.7208333,0.7333333] s，(2.60,0)→(0,2.60) m/s，p≈2.60 kg·m/s（Rapier 实测微小离散动能变化，不说数字完全相等）。e=0 首次传递 [0.7291667,0.7375000] s，(0.866666615,0.866666675) m/s，实际 Ek≈1.126666636 J、p≈2.599999964，比无外墙冲量的独立 `v=2.6/(1+2)` 相符。实测右壁后靶球为零，入射球最终近 `−0.0009950 m/s`；非永久粘合、非外推守恒。 |
+| D · 连续基线 | 旧实际 [47234082917](https://github.com/riyuewuxing/PhysForge/actions/runs/47234082917) 两独立原档 [15787836640 elastic](https://github.com/riyuewuxing/PhysForge/actions/runs/47234082917/artifacts/15787836640) / [15788541785 e=0](https://github.com/riyuewuxing/PhysForge/actions/runs/47234082917/artifacts/15788541785)，真实 VP8 535/502 帧，Canvas 实际状态 533/500，早零态与三段运动真实保留。弹性右壁 1.80417–1.81250 s、回传 2.88750–2.89583 s、左球左反弹 4.22917–4.23750 s；e=0 右壁 3.95417–3.96250 s、随后确认近停至 4.14583 s。只针对新字号留关键帧，没有用它冒充新完整动画。 |
+| E · 目视 | 两条 22 px 速度标签的所测 UHD 初、近碰撞及近右挡板都分隔，已有 compact 右墙 1280 hover 实证 [47217786458 / 15780920062](https://github.com/riyuewuxing/PhysForge/actions/runs/47217786458/artifacts/15780920062) 仍属 13 px 路径；新 4K 左壁状态未额外截图。目前 e=0 4K 真实共享质量 hover 跨挡板，详上；不能推成该控件视觉完全无重叠。 |
+| F · 交互/印刷/单文件 | 基线经过真实 paused Step `0→1/60`，uPlot 动量/动能真实两点、单位分轴；实际 B 从 Ek→vx→Px→Ek，A 及时间保持，真实 Reset 恢复初态和 1 点，e/m 有限键盘档位改动与恢复，速度读数层关闭/恢复不改状态，真实普通全屏进出，Story 1→2→1。两份实际 SVG 以浏览器预览/下载比对，都是同一个初始几何：双等径 0.25 m、中心距 2.4 m、同一真实地面和固定两挡板；两 SVG 同 SHA `4e523ea76afd18e2b0e04197373dbae54ecc9e6216fcfe08affce4b18a16d02e`，因为配图几何相同，不伪称在纸上印出了 e / m 区别；打印路径源码未改。旧已封存文件首个实际 Step/Reset [47403697289/15878024550](https://github.com/riyuewuxing/PhysForge/actions/runs/47403697289/artifacts/15878024550) 为独立佐证；候选包真实 `file:` 两预设用独立 input 走 0→1/60→0、实际 uPlot 点数 1→2→1、两步截图与旧 Step PNG 完全一样，只有本地单 HTML 读取、HTTP/报错零。候选 HTML 2,493,707 bytes、SHA `c723428fc9504638f9547eab023de2c0f293579cc2f61cd15e4d348c877f69d5`，file 报告 `32c7fbd029d0ec3e0b23a92b47052c836bc2619946f2313d97098785b3eee5ad`。本批未把伸手拖 m₂（与键盘改值不同）、质心参考系、手动缩放/平移、A 的独立遍历、测量工具或触屏经实际验证；不据此签全 F。无该插件 3D renderer，普通 3D 不适用。该文件新验证使用已知 CJK 的 runner；早期无系统 CJK 只通过了声明的字幕/字形，不扩展到全部离线字体。 |
+| G · 真物理不动 | 引擎 Git blob `3cc2ea8708f7de962913bb5e4b024c220b8d212e`、Rapier loader 和碰撞事件/步长原均不变；只扩大屏幕墨迹并安排在原有可教安全区，未夹位置、删物体、改参数、给 e=0 凭空施加粘接。旧连续和物理可按这个精确闭包复用，不把旧 4K 字号当现在的证明。 |
+
+**STOPPED。** 候选模型本地 blob、原件与可审窗口已交接；共享 4K 控件、未跑组合、台账与正式准入不由此分支宣告。没有启动其它模型、宽矩阵、Work、部署、用户设备或主分支行动。
