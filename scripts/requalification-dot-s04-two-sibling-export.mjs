@@ -31,10 +31,12 @@ try{
  const preview=t('svg-preview-box').locator('svg');await preview.waitFor({state:'visible'});
  const dims=await preview.evaluate(e=>{const b=e.getBoundingClientRect(),r=e.viewBox.baseVal;return {w:b.width,h:b.height,view:[r.x,r.y,r.width,r.height],shapeCount:e.querySelectorAll('circle,polyline,path,line,rect').length};});
  assert.ok(dims.w>100&&dims.h>30&&dims.view[2]>0&&dims.view[3]>0&&dims.shapeCount>=3);
- assert.ok((await preview.textContent()).includes('探测器')&&(await preview.textContent()).includes('行星'));
+ const labelWords=preset==='rendezvous-prograde-paradox'?['目标舱','追踪舱','中心体惯性系 · 归一化相位比较']:['探测器','行星'];
+ const previewText=await preview.textContent();
+ for(const label of labelWords)assert.ok(previewText.includes(label),previewText);
  const [dl]=await Promise.all([w.waitForEvent('download'),t('btn-download-svg').click()]);
  const file=out+'/s04-native-export.svg';await dl.saveAs(file);
- const svg=fs.readFileSync(file,'utf8');assert.ok(svg.includes('<svg')&&svg.includes('探测器')&&svg.includes('行星'));
+ const svg=fs.readFileSync(file,'utf8');assert.ok(svg.includes('<svg')&&labelWords.every(label=>svg.includes(label)));
  assert.ok(!/<script|\b(?:xlink:)?href=["']https?:/i.test(svg));
  const vb=svg.match(/viewBox="([^"]+)"/)?.[1].split(/\s+/).map(Number);
  assert.deepEqual(vb,dims.view);
@@ -46,7 +48,7 @@ try{
  await c.close();c=null;w=null;
  o=await b.newContext({viewport:{width:1280,height:800},locale:'zh-CN',offline:true,serviceWorkers:'block'});
  w=await o.newPage();w.on('pageerror',e=>report.errors.push(e.message));w.on('request',r=>{if(/^https?:/.test(r.url()))report.external.push(r.url())});
- const source=path.resolve(out,'s04-isolated.html'), bytes=fs.readFileSync(source);assert.ok(bytes.length>1e5&&bytes.length<5e6);
+ const source=path.resolve(out,'s04-isolated.html'), bytes=fs.readFileSync(source);assert.ok(bytes.length>1e5&&bytes.length<5e6);if(preset==='rendezvous-prograde-paradox')assert.equal(hash(bytes),'3e58370ed6a49fa7ae4863b4a7600fc0f81a906d03448253bc37cef99bf8c9ae');
  await w.goto(pathToFileURL(source).href);await w.waitForFunction(()=>document.querySelector('[data-testid="sf-canvas"]')?.width>0);
  const clock=()=>t('sf-summary-clock').getAttribute('data-sample-time').then(Number);
  const pixels=()=>t('sf-canvas').evaluate(e=>e.toDataURL());

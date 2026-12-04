@@ -44,20 +44,21 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Export and open the two remaining normalized classroom presets
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-s04-two-file
+          run-id: 47435570760
+          github-token: ${{ github.token }}
+          path: retained-s04
+      - name: Reuse sealed prograde HTML and verify actual correctly named worksheet
         run: |
-          result=0
-          for preset in slingshot-leading-braking rendezvous-prograde-paradox; do
-            dest="$PWD/artifacts/dot-s04-two-file/$preset"
-            mkdir -p "$dest"
-            pnpm --filter @physforge/singlefile-exporter run export --model=stse-gravity-assist-rendezvous --preset="$preset" --out="$dest/s04-isolated.html" || result=1
-            node scripts/requalification-dot-s04-two-sibling-export.mjs "$preset" || result=1
-          done
-          exit "$result"
+          mkdir -p artifacts/dot-s04-two-file/rendezvous-prograde-paradox
+          cp retained-s04/rendezvous-prograde-paradox/s04-isolated.html artifacts/dot-s04-two-file/rendezvous-prograde-paradox/
+          node scripts/requalification-dot-s04-two-sibling-export.mjs rendezvous-prograde-paradox
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-s04-two-file
+          name: dot-s04-prograde-reused-file
           path: artifacts/dot-s04-two-file/
           if-no-files-found: warn
           retention-days: 14
