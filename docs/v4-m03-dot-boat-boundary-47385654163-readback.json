@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "status": "SCOPED_NATIVE_UI_F_G_STEPS_ONLY_NOT_STRICT",
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "browserRun": 47385654163,
+  "artifact": 15869160756,
+  "zipBytes": 4314409,
+  "zipSha256": "469327caec214b300180df455fb8c937a01ef0f51872aeea3809bfecc9116da8",
+  "browserReportSha256": "50659e140f3f826f18dc6511d0a73543e40ae94cf141290b9b78ceaae49ca624",
+  "rawOriginalsSha256": {
+    "boat-boundaries-angle-handle.png": "cfd146bb231d5e2de1b1d9dc1d12d8a141fdd92a1da808a22bcbc5aac36260a9",
+    "boat-boundaries-layer-decomposition-hidden.png": "6f0bdd4bc9ed0d52052fd05f1d1e86266330abbe1e353d5bdb630b813d52aa53",
+    "boat-boundaries-layer-geometry-hidden.png": "d6bd7746e5116d5c66456f3b4b228c430c98505e56151f3424d8a83a795c5e99",
+    "boat-boundaries-layers-both.png": "2293623e23375d364b37170aef9c3227e813d8335de0de14445da3ecbed9f407",
+    "boat-boundaries-panned.png": "0a7939ed7faff50f49ae0b8f90e6205748738699f5601072ed3ae408e0c6b86c",
+    "boat-boundaries-parameter-updated.png": "edaf7ff9eba58d5245fcae5fe062b23455cc5bafeb44b26fcaec53be38403748",
+    "boat-boundaries-start.png": "4cc4f2528935144e6c452acbccaa7d5bb95f92bcfafc4d97433875ff1abbfbab",
+    "boat-boundaries-story-return.png": "19b747f87711bd5a5fb61d8753d302d54203cd66db6a52de822f90fe0adef6ac",
+    "boat-boundaries-story-second-beat.png": "de757196727217a4774d0bcbdc1478cf9862a521ab31d2f842ed6179e17e6272",
+    "boat-boundaries-view-reset.png": "12064eedfa748ebd77f04323bd9f6a8ff2d75f53f3f2b6c3f87c55b24dde8f99",
+    "boat-boundaries-zoomed.png": "2f8be0bfd049f8c204744a30b6d7ea08f971742efa02b6a428b784727a9ad87c"
+  },
+  "sourceReport": {
+    "modelId": "mech-constrained-velocity",
+    "presetId": "boat-dock-winch",
+    "status": "BOAT_UI_BOUNDARIES_PASS_AUTOMATION_ONLY",
+    "sourceSha": "7e5583c99025e1446fe512048fe8082194374237",
+    "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+    "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+    "browser": "158.0.8127.88",
+    "viewport": {
+      "width": 1280,
+      "height": 720,
+      "deviceScaleFactor": 1,
+      "locale": "zh-CN"
+    },
+    "theme": "chalkboard",
+    "parameter": {
+      "selector": "param-slider-driveSpeed",
+      "inputBefore": 1.5,
+      "keyboardAction": "ArrowRight",
+      "inputAfter": 2,
+      "physicalState": {
+        "mode": "rope-pull-boat",
+        "t": 0,
+        "xA": 3.860112456917206,
+        "yA": 0,
+        "xB": 0,
+        "yB": 1.8,
+        "vAx": -2.2067558379249834,
+        "vAy": 0,
+        "angleDeg": 25,
+        "accelBoatMag": 0.22532279510597986,
+        "ropeLength1M": 4.259162849674498,
+        "geometryResidualM": 0,
+        "projSpeedDiff": 2.220446049250313e-16
+      }
+    },
+    "angleHandle": {
+      "controlId": "initial-angle",
+      "handleStartWorld": {
+        "x": 3.860112456917206,
+        "y": 0
+      },
+      "targetWorld": {
+        "x": 2.880602152273891,
+        "y": 0
+      },
+      "beforeDeg": 25,
+      "afterDeg": 32,
+      "onDragRule": "boat angle = atan2(size, worldX), clamped to [15,75] and rounded; target 32 degrees",
+      "physicalStateAfter": {
+        "mode": "rope-pull-boat",
+        "t": 0,
+        "xA": 2.880602152273891,
+        "yA": 0,
+        "xB": 0,
+        "yB": 1.8,
+        "vAx": -2.358356806724193,
+        "vAy": 0,
+        "angleDeg": 32,
+        "accelBoatMag": 0.5421945639349885,
+        "ropeLength1M": 3.3967438466397453,
+        "geometryResidualM": 0,
+        "projSpeedDiff": 0
+      }
+    },
+    "layers": {
+      "geometrySelector": "visible layer label 真实约束几何 > input[type=checkbox]",
+      "decompositionSelector": "visible layer label 合速度与正交分量 > input[type=checkbox]",
+      "initialChecks": {
+        "geometry": true,
+        "decomposition": true
+      },
+      "pixelRasterSha256": {
+        "both": "4d77b0f5ffa9deb0cd632c4b6686aa6bec19e4a963cb2b2512827d9fe82e1271",
+        "geometryHidden": "feddd7e73757044ba35ce0d5993400ac898dbdc4c61b0d53c05e4cad44462ba1",
+        "decompositionHidden": "33e63f1c980baa3c9a034cf2abe51af6c01325496dada5fa0d6c4932221e315f",
+        "restored": "4d77b0f5ffa9deb0cd632c4b6686aa6bec19e4a963cb2b2512827d9fe82e1271"
+      },
+      "assertions": "each individual toggle changed Canvas pixels; restoring both returned exact base64 PNG"
+    },
+    "zoom": {
+      "before": {
+        "width": 1232,
+        "height": 672,
+        "scale": 0.9451565131569172,
+        "offsetX": -411.7933331912845,
+        "offsetY": 121.42283968961806
+      },
+      "after": {
+        "width": 1232,
+        "height": 672,
+        "scale": 1.0585752947357474,
+        "offsetX": -397.4405331742386,
+        "offsetY": 173.55358045237227
+      },
+      "wheelDeltaY": -120
+    },
+    "pan": {
+      "before": {
+        "width": 1232,
+        "height": 672,
+        "scale": 1.0585752947357474,
+        "offsetX": -397.4405331742386,
+        "offsetY": 173.55358045237227
+      },
+      "after": {
+        "width": 1232,
+        "height": 672,
+        "scale": 1.0585752947357474,
+        "offsetX": -349.4405331742386,
+        "offsetY": 207.55358045237227
+      },
+      "pointerDeltaCss": {
+        "x": 48,
+        "y": 34
+      }
+    },
+    "resetView": {
+      "selector": "btn-reset-view",
+      "beforeGestures": {
+        "width": 1232,
+        "height": 672,
+        "scale": 0.9451565131569172,
+        "offsetX": -411.7933331912845,
+        "offsetY": 121.42283968961806
+      },
+      "afterZoomPanReset": {
+        "width": 1232,
+        "height": 672,
+        "scale": 0.9451565131569172,
+        "offsetX": -411.7933331912845,
+        "offsetY": 121.42283968961806
+      },
+      "restored": true
+    },
+    "storyNavigation": {
+      "precondition": "entered generated Story1 but deliberately did not screenshot or re-score Story1; Story1 entry/exit evidence is run 47381866254",
+      "next": {
+        "progress": "2/4",
+        "caption": "2. 靠墙直杆两端关联下滑",
+        "state": {
+          "mode": "ladder-wall",
+          "t": 0,
+          "xA": 0,
+          "yA": 2.4574561328669753,
+          "xB": 1.7207293090531384,
+          "yB": 0,
+          "vAx": 0,
+          "vAy": -1,
+          "angleDeg": 55,
+          "geometryResidualM": 0,
+          "projSpeedDiff": 0
+        }
+      },
+      "previous": {
+        "progress": "1/4",
+        "caption": "1. 河岸定滑轮收绳拉船（变加速靠岸）",
+        "state": {
+          "mode": "rope-pull-boat",
+          "t": 0,
+          "xA": 3.860112456917206,
+          "yA": 0,
+          "xB": 0,
+          "yB": 1.8,
+          "vAx": -1.6550668784437377,
+          "vAy": 0,
+          "angleDeg": 25,
+          "accelBoatMag": 0.12674407224711368,
+          "ropeLength1M": 4.259162849674498,
+          "geometryResidualM": 0,
+          "projSpeedDiff": 0
+        }
+      },
+      "camera": "not evaluated; generated fallback beats carry no camera instruction"
+    },
+    "storyCamera": "NOT_ASSERTED; generated fallback beat schema has no camera instruction",
+    "pageErrors": [],
+    "externalRequests": []
+  },
+  "rootReadback": "ZIP CRC/RGB dimensions/SHA were independently checked and 11 original frames reviewed as montage with native ladder Story2 detail. Ladder's formulas and both component arrows are legible in this paused view. User pan intentionally places part of decomposition behind the inspector; exact reset recovers its original view. Not a default camera occlusion claim.",
+  "earlierFailedProbe": {
+    "run": 47385367200,
+    "artifact": 15867686207,
+    "sha256": "08453a99f25836c79be92941a796a3e91c193f9da436508c4608320a8a33286b",
+    "reason": "Browser media API contract field should be projSpeedDiff; earlier harness name did not exist."
+  },
+  "remaining": "Do not infer all M03 native modes, hardware, sealed singlefile replay or strict A–G. Reuse unchanged old physical/native evidence only under dependency closure; Story3/4 not tested by this boat/ladder transition."
+}
