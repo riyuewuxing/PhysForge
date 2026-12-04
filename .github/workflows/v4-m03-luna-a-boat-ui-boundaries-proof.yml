@@ -1,0 +1,85 @@
+name: V4 M03 Luna-A boat UI boundary proof
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a]
+    paths:
+      - 'scripts/v4-m03-luna-a-boat-ui-boundaries-proof.mjs'
+      - '.github/workflows/v4-m03-luna-a-boat-ui-boundaries-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  boat-ui-boundaries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify scoped M03 tests
+        run: |
+          mkdir -p artifacts/v4-m03-luna-a-boat-ui-boundaries
+          set +e
+          pnpm exec vitest run \
+            simulations/mech-constrained-velocity/engine.test.ts \
+            simulations/mech-constrained-velocity/diagram-export.test.ts \
+            --reporter=verbose --reporter=json \
+            --outputFile=artifacts/v4-m03-luna-a-boat-ui-boundaries/vitest.json
+          test_status=$?
+          set -e
+          if [ -s artifacts/v4-m03-luna-a-boat-ui-boundaries/vitest.json ]; then
+            node -e '
+              const r=require("./artifacts/v4-m03-luna-a-boat-ui-boundaries/vitest.json");
+              const suites=r.testResults||r.testFiles||[];
+              for(const f of suites){
+                const assertions=f.assertionResults||f.tests||[];
+                console.log(f.name||f.file,"actual passed",assertions.filter(a=>(a.status||a.result)==="passed").length);
+                if(!assertions.length||assertions.some(a=>(a.status||a.result)!=="passed"))
+                  throw Error("M03 tests did not all pass: "+JSON.stringify(f));
+              }
+            ' || test_status=$?
+          fi
+          if [ "$test_status" -ne 0 ]; then exit "$test_status"; fi
+      - name: Typecheck exact web integration
+        run: pnpm --filter @physforge/web typecheck
+      - name: Build exact candidate for Pages subpath
+        run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Prepare cloud browser
+        timeout-minutes: 2
+        run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Exercise actual boat parameter, angle, layer, view, and Story boundaries
+        timeout-minutes: 8
+        run: |
+          node --check scripts/v4-m03-luna-a-boat-ui-boundaries-proof.mjs
+          node scripts/v4-m03-luna-a-boat-ui-boundaries-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m03-luna-a-boat-ui-boundaries-proof
+          path: artifacts/v4-m03-luna-a-boat-ui-boundaries/
+          if-no-files-found: warn
+          retention-days: 14
