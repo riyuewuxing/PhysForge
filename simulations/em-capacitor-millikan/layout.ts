@@ -20,7 +20,8 @@ export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanPara
   const boost=isOpenDistanceStudy(p)?Math.max(0,Math.min(9,Math.round(30*(classroomMarkScale(v.width,v.height)-1.26)))):0;
   const FONT=(13+boost)+'px sans-serif',BOLD='bold '+FONT;
   const glyphFont='bold '+(12+boost)+'px sans-serif',meterValueFont='bold '+(12+boost)+'px monospace';
-  const labelHalfHeight=9+Math.ceil(boost*.6),firstRow=15+Math.ceil(boost/2),rowSpacing=21+boost;
+  const labelHalfHeight=9+Math.ceil(boost*.6),firstRow=15+Math.ceil(boost/2);
+  const rowSpacing=Math.max(21+boost,2*labelHalfHeight+2);
   const r=Math.max(27,mapper.len(.34)),meter={x:Math.max(px(g.topRight+.75),px(g.topRight)+r+24),y:py(0),r};
   const labels:CapLabel[]=[],boxes:CapBox[]=[];
   const box=(id:string,left:number,right:number,top:number,bottom:number)=>boxes.push({id,left,right,top,bottom});
