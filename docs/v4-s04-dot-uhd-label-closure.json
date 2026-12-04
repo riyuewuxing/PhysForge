@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "status": "UHD_LABEL_REPAIR_REVIEWED_NOT_FULL_STRICT",
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "first": {
+    "run": 47389357061,
+    "artifact": 15869850252,
+    "archiveBytes": 1648843,
+    "archiveSha256": "ebd1d6d1c731d616b54e1e419f5525a5a8f0de5b7e07f9d26424a332b9d9796b",
+    "reportSha256": "5ac787d17574085844e58a27e19def73a6987f34b11b7df85f41f5979b27e734",
+    "facts": {
+      "scope": "S04 4K label legibility and native stroke interference only; no new physical certification",
+      "src": "8428cd8690a7b4c6b14430e93549a9c8ca3fd8d7",
+      "distSha256": "306c20f2030dc70e45be30c631def951203f1dba7cdcd532e75534e934c67dc9",
+      "indexSha256": "06ebe060386a493dacd8e6a10ecbd5d9ddaf449b25a98c6bfc2afdf3036f25a6",
+      "checks": [
+        {
+          "preset": "slingshot-trailing-speedup",
+          "theme": "chalkboard",
+          "time": 1.5458333333332657,
+          "label": {
+            "l": 1016.7504023365257,
+            "t": 787.6079225699169,
+            "r": 1117.750249748635,
+            "b": 821.6079225699169,
+            "font": "34px system-ui, \"Noto Sans CJK SC\", sans-serif"
+          },
+          "actor2": {
+            "l": 2317.260228881836,
+            "t": 431.1344193833142,
+            "r": 2498.2598474121096,
+            "b": 465.1344193833142,
+            "font": "34px system-ui, \"Noto Sans CJK SC\", sans-serif"
+          },
+          "photo": "slingshot-trailing-speedup.png",
+          "recentVertices": 39,
+          "tailCrossesActor": false,
+          "actorArrowCrossesActor": false,
+          "actor2TrailCross": false,
+          "canvas": [
+            2979,
+            1937
+          ]
+        },
+        {
+          "preset": "slingshot-leading-braking",
+          "theme": "projector",
+          "time": 1.3499999999999435,
+          "label": {
+            "l": 950.8098054250265,
+            "t": 675.2208836140707,
+            "r": 1051.809652837136,
+            "b": 709.2208836140707,
+            "font": "34px system-ui, \"Noto Sans CJK SC\", sans-serif"
+          },
+          "actor2": {
+            "l": 2317.260228881836,
+            "t": 757.4186898066697,
+            "r": 2498.2598474121096,
+            "b": 791.4186898066697,
+            "font": "34px system-ui, \"Noto Sans CJK SC\", sans-serif"
+          },
+          "photo": "slingshot-leading-braking.png",
+          "recentVertices": 34,
+          "tailCrossesActor": false,
+          "actorArrowCrossesActor": false,
+          "actor2TrailCross": false,
+          "canvas": [
+            2979,
+            1937
+          ]
+        },
+        {
+          "preset": "rendezvous-prograde-paradox",
+          "theme": "projector",
+          "time": 1.3625000000000096,
+          "label": {
+            "l": 1624.321639474294,
+            "t": 459.51639727554704,
+            "r": 1725.3214868864034,
+            "b": 493.51639727554704,
+            "font": "34px system-ui, \"Noto Sans CJK SC\", sans-serif"
+          },
+          "actor2": {
+            "l": 1613.848755132488,
+            "t": 270.94400644576507,
+            "r": 1710.8486025445973,
+            "b": 304.94400644576507,
+            "font": "34px system-ui, \"Noto Sans CJK SC\", sans-serif"
+          },
+          "photo": "rendezvous-prograde-paradox.png",
+          "recentVertices": 34,
+          "tailCrossesActor": false,
+          "actorArrowCrossesActor": false,
+          "actor2TrailCross": false,
+          "canvas": [
+            2979,
+            1937
+          ]
+        }
+      ],
+      "photos": {
+        "slingshot-trailing-speedup.png": "f33602db68b992a39f434fc5039a05e8697c2825f1ecaf4a595e7d970039ab85",
+        "slingshot-leading-braking.png": "17e3e1994ada41d1d067d1ac1f811ad923376d7302d330a7dc7ba92ecd9fb9a0",
+        "rendezvous-prograde-paradox.png": "1102f450a3b198c92a0260ad14235fb5f2f7b0971381512b086ef45d9a07e9d5"
+      },
+      "errors": [],
+      "outside": [],
+      "browser": "158.0.8127.88",
+      "status": "S04_UHD_LABEL_TARGET_PASS_PENDING_NATIVE_REVIEW"
+    },
+    "rootObservation": "34px 4K real entities; both flyby labels avoid genuine trail and arrow. Prograde screenshot still had dashed radius-line interference which the blue-stroke-only automation did not cover; excluded its initial result."
+  },
+  "second": {
+    "run": 47390075511,
+    "artifact": 15868259296,
+    "bytes": 179973,
+    "archiveSha256": "e90feb0ed7957e1474055ede8bcea9c9feeeeef74ba108ccc38f463de8511585",
+    "reportSha256": "8d74efd27b9bb42aaa964e409846d5c9de77fa3661b7b815e0c24124a29b6ea5",
+    "distArchive": 15869986873,
+    "facts": {
+      "scope": "S04 4K label legibility and native stroke interference only; no new physical certification",
+      "src": "769932dd761dadabc3459dcffd0d466e12b2fefc",
+      "distSha256": "7e368233da429e4f1c59a91bfc589a11cb4059b93b670251d0bfa657517a293e",
+      "indexSha256": "74302e15e2359b17d615ed37d10b20971be04c2ea2a0791df7ca64adca458113",
+      "checks": [
+        {
+          "preset": "rendezvous-prograde-paradox",
+          "theme": "projector",
+          "time": 1.3625000000000096,
+          "label": {
+            "l": 1576.321639474294,
+            "t": 315.51639727554704,
+            "r": 1677.3214868864034,
+            "b": 349.51639727554704,
+            "font": "34px system-ui, \"Noto Sans CJK SC\", sans-serif"
+          },
+          "actor2": {
+            "l": 1613.848755132488,
+            "t": 270.94400644576507,
+            "r": 1710.8486025445973,
+            "b": 304.94400644576507,
+            "font": "34px system-ui, \"Noto Sans CJK SC\", sans-serif"
+          },
+          "photo": "rendezvous-prograde-paradox.png",
+          "recentVertices": 34,
+          "tailCrossesActor": false,
+          "actorArrowCrossesActor": false,
+          "actor2TrailCross": false,
+          "canvas": [
+            2979,
+            1937
+          ],
+          "targetOrbit": {
+            "x": 1489.5,
+            "y": 1015.5,
+            "r": 581.1
+          },
+          "orbitCrossesActor": false,
+          "orbitCrossesTarget": false
+        }
+      ],
+      "photos": {
+        "rendezvous-prograde-paradox.png": "915c9b61dd6c88e06c3d2638bda91ffbf7309e60fa9900401409cbdafe8b553e"
+      },
+      "errors": [],
+      "outside": [],
+      "browser": "158.0.8127.88",
+      "status": "S04_UHD_LABEL_TARGET_PASS_PENDING_NATIVE_REVIEW"
+    },
+    "rootObservation": "Original 4K projector crop now shows both 34px entity glyph boxes above the dashed comparison orbit/ribbon; actual radius and both position boxes remain separate."
+  },
+  "integration": {
+    "only": {
+      "path": "simulations/stse-gravity-assist-rendezvous/plugin.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89fc17842454953cf991de0677e490497f379400"
+    },
+    "physics": "No engine, display world geometry, camera fit, stored positions, or compact label path changes. The second patch inserts additional collision obstacles only inside rendezvous draw; prior validated flyby label originals remain applicable without re-render."
+  },
+  "open": "This scoped 4K visual update is not global A–G, 129+ preview, full unsupported external device, or automated publisher."
+}
