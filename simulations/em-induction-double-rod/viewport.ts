@@ -18,6 +18,27 @@ export function inductionForceReadoutLayout(p:InductionParams,v:Viewport,fieldPo
   return {fontSize,hoverHeight,bottomRise,topReserve};
 }
 
+/** Both capacitor presets retain the same topology when a parameter edit clears
+ * the active preset ID. The painter and camera fit share these anchors. */
+export function inductionCapacitorWindowLabels(
+  s: Pick<InductionState,'x1'>,
+  p: Pick<InductionParams,'rodMode'|'circuitLoad'|'railWidth'>,
+  v: Viewport
+) {
+  if(p.rodMode!=='single'||p.circuitLoad!=='capacitor')return null;
+  const m=createWorldMapper(v),x=m.toX(0);
+  const fontPx=inductionSecondaryLabelSize(v.width,v.height),lineGap=fontPx+12;
+  // Flank the existing B label instead of stacking two notes at the top.
+  // The lower line clears both the rail and the painted rod's taller end cap.
+  const fieldY=m.toY(p.railWidth/2)-Math.max(44,lineGap+fontPx/2+20);
+  // x1 is the along-rail position in the ground frame, not rodDisplayX.
+  const position=Number.isFinite(s.x1)?`${s.x1.toFixed(2)} m`:'—';
+  return {fieldY,labels:[
+    {id:'capacitor-schematic-window',x,y:fieldY-lineGap,text:'移动示意窗 · 图上定点不等于停杆',fontPx},
+    {id:'capacitor-ground-position',x,y:fieldY+lineGap,text:`地面系沿轨 x₁ = ${position}`,fontPx}
+  ]};
+}
+
 /** Conservative screen extent of the actual connected circuit and its annotations.
  * Fixed-pixel annotation margins do not scale physical geometry. The decorative
  * fading wake is intentionally not a mandatory fit constraint. */
@@ -52,7 +73,9 @@ export function inductionScreenBounds(s:InductionState,p:InductionParams,v:Viewp
   }
   const fieldPoints=inductionFieldPoints(p);
   for(const q of fieldPoints)include(m.toX(q.x),m.toY(q.y),6,6,6,6);
-  label(m.toX(0),m.toY(h)-(g.schematicStep?76:44),inductionFieldLabel(p.magneticB),fixedLabelSizes.field);
+  const capacitorWindow=inductionCapacitorWindowLabels(s,p,v);
+  label(m.toX(0),capacitorWindow?.fieldY??m.toY(h)-(g.schematicStep?76:44),inductionFieldLabel(p.magneticB),fixedLabelSizes.field);
+  for(const note of capacitorWindow?.labels??[])label(note.x,note.y,note.text,note.fontPx);
   if(g.schematicStep)label(m.toX(0),m.toY(h)-26,'不同杆长 · 连接线为示意',secondaryLabelSize);
   const speed=inductionArrowLength(s.v1,60,135,annotationWidth);
   if(Math.abs(speed)>=6){
