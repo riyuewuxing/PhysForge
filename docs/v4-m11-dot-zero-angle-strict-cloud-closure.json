@@ -1,0 +1,51 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-shm-resonance",
+  "preset": "zero-angle-equilibrium",
+  "before": 80,
+  "after": 81,
+  "eligible": 258,
+  "remaining": 177,
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47418749997/artifacts/15883983880",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47420043602/artifacts/15886885528",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47421570775/artifacts/15889760257",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47412914252/artifacts/15880714479",
+    "Actual workbench, classroom, generated 5/6 Story and generated real file independently entered. Entering actual first 2° beat clears named UI intentionally; fifth and physical exit exactly zero and un-edited named behavior separately correct."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47420043602/artifacts/15886885528",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47421570775/artifacts/15889760257",
+    "Native 1024 DPR2, 1280, exact 1920/2560 and UHD; waveform/rod single equilibrium object matches physically. Raw actual rod lengths 179.77/252.71/400.40/540.80/832.54 CSS px and actual card labels measured plus title/controls clearance."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47119412706/artifacts/15727461890",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47412914252/artifacts/15880714479",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419395656/artifacts/15886041952",
+    "No motion at exact zero torque, no crossing/finite measured period. Vertical rod force 9.800 N, exact zero phase point, actual nearby 1° yields .998639° true Step and nondegenerate reference ring. Theoretical T0 is not a recorded period."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47119412706/artifacts/15727461890",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47412914252/artifacts/15880714479",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419395656/artifacts/15886041952",
+    "Real clock advances with paused/true Step and prior 148 actual rendered stationary poses through t≈2.4458. Only native control handle marks change after first Web Step, not the rig; no artificial oscillation. Near-zero 1° separate pose, not fabricated a completed cycle."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47413735978/artifacts/15881059770",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419395656/artifacts/15886041952",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47421570775/artifacts/15889760257",
+    "Reviewed actual Story dimensions, SVG true labels without source TeX, physical card and static point; no drawn false zero-radius arc. Final 2° negative unchanged against file label intervention."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47418749997/artifacts/15883983880",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419395656/artifacts/15886041952",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47412914252/artifacts/15880714479",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47421570775/artifacts/15889760257",
+    "Trusted true Steps and mixed units preserve actual samples, 1.000m ruler, actual direct-angle handle 0→10 and named restore, native Bob→Ground and mouse camera returning, true layer exact bitmap restoration, actual raw SVG, offline phase and live clock unaffected. Real half-bob tracking label (0,−1) remains physically located. No 3D applies."
+  ],
+  "G": "Fit operates only on this exact authored no-camera generated stock beat and never on user-owned view. Physical geometry/world, rod parameters, theory, rest state, other presets, BYOK, hardware and whole final L3 are not changed/claimed.",
+  "raw": {
+    "intermediateResizeZIP": "7162b2607d0fa0fbbef22aff6e9197b184edc7faeebbf3824788b7c2b82ab5ff5",
+    "compactUhdZIP": "e7951a5d8b48c05ca9bc670522af84167e72e58a33516177cf69bedab41e6af0"
+  }
+}
