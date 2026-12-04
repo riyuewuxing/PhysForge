@@ -38,7 +38,7 @@ jobs:
       - name: Build the isolated exact Pages scope once, no deploy
         env:
           VITE_BASE_PATH: /PhysForge/
-        run: pnpm --filter @physforge/web build
+        run: pnpm exec vitest run simulations/mech-kinematics-chase && pnpm --filter @physforge/web build
       - name: True scoped dual braking locks, native chart and case-file eyewitnesses
         run: |
           node --check scripts/dot-m01-both-lock-story-caption.mjs

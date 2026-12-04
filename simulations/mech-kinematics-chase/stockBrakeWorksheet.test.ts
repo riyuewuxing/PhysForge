@@ -66,7 +66,7 @@ describe('M01 stock brake worksheet notation in SVG and TeX',()=>{
   });
   it('does not switch the other unqualified preset or a user-edited clearance to the signed export style',()=>{
     // Exact catchup has its own typed signed-vs-absolute worksheet proof.
-    const rest=presets.filter(z=>z.id!==id&&z.id!=='catchup-acceleration').map(z=>resolvePluginParams(plugin.paramSchema,z.params));
+    const rest=presets.filter(z=>z.id!==id&&z.id!=='catchup-acceleration'&&z.id!=='both-braking-lock').map(z=>resolvePluginParams(plugin.paramSchema,z.params));
     for(const pm of [...rest,{...p,xB0:48}]){
       const d=plugin.exportDiagramIR!(createInitialState(pm),pm);
       const a=extract(d.primitives);

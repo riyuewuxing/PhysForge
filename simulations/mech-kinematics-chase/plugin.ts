@@ -76,6 +76,12 @@ export function chaseFitViewport(s:KinematicsChaseState,p:KinematicsChaseParams,
     offsetX:(left+right)/2-.45*v.width-(b.minX+b.maxX)*ppm/2,
     offsetY:(top+bottom)/2-.5*v.height+(b.minY+b.maxY)*ppm/2};
 }
+const stockBothBrakingPrintParams=kinematicsChasePresets.find(item=>item.id==='both-braking-lock')?.params;
+function usesStockBothBrakingPrintNotation(p:KinematicsChaseParams):boolean {
+  return stockBothBrakingPrintParams!==undefined&&Object.entries(stockBothBrakingPrintParams)
+    .every(([key,value])=>Object.is(p[key as keyof KinematicsChaseParams],value));
+}
+
 const stockBrakePrintParams=kinematicsChasePresets.find(item=>item.id==='brake-safe-margin')?.params;
 function usesStockBrakePrintNotation(p:KinematicsChaseParams):boolean {
   return stockBrakePrintParams!==undefined&&Object.entries(stockBrakePrintParams)
@@ -120,7 +126,7 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     const {extent,lane,maxX:span}=chaseSceneLayout(s,p),w=extent*.045,h=w*.56,margin=span*.045;
     // Use the same unambiguous plain worksheet notation in SVG and TikZ.
     // The absolute distance is d, not the signed position difference.
-    const shortLabels=usesStockBrakePrintNotation(p)||usesStockCatchupPrintNotation(p);
+    const shortLabels=usesStockBrakePrintNotation(p)||usesStockCatchupPrintNotation(p)||usesStockBothBrakingPrintNotation(p);
     const xName=(body:'A'|'B')=>shortLabels?'x('+body+')':'x_'+body;
     const vName=(body:'A'|'B')=>shortLabels?'v('+body+')':'v_'+body;
     const distanceName=shortLabels?'d':'|\\Delta x|';

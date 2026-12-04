@@ -323,7 +323,7 @@ async function sealedFile(p,r){
  await p.getByRole('button',{name:'复位',exact:true}).click();await ready(p,{t:0,stops:'00'},'sf-canvas');assert.deepEqual(await current(p,'sf-canvas'),r.initial);
 }
 try{
- assert.equal(git('diff','--name-only','3ce581ed0f5660477b5b657fb25fe1006509bd6b','HEAD','--','apps','packages',md),'apps/web/src/components/SimulationStage.tsx','single Stage scope');
+ assert.equal(git('diff','--name-only','3ce581ed0f5660477b5b657fb25fe1006509bd6b','HEAD','--','apps','packages',md),['apps/web/src/components/SimulationStage.tsx','simulations/mech-kinematics-chase/plugin.ts','simulations/mech-kinematics-chase/stockBothBrakingWorksheet.test.ts','simulations/mech-kinematics-chase/stockBrakeWorksheet.test.ts','simulations/mech-kinematics-chase/stockCatchupWorksheet.test.ts'].join('\n'),'scoped Stage and M01 model only');
  report.stage=git('rev-parse','HEAD:apps/web/src/components/SimulationStage.tsx');report.plugin=git('rev-parse','HEAD:'+md+'plugin.ts');
  const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(a=>{const n=path.join(d,a.name);return a.isDirectory()?walk(n):[[path.relative(dist,n),sha(fs.readFileSync(n))]];});
  const l=walk(dist);report.dist={files:l.length,sha:sha(JSON.stringify(l)),index:sha(fs.readFileSync(path.join(dist,'index.html')))};
