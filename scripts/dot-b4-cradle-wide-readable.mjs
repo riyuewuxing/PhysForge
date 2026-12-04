@@ -156,6 +156,7 @@ try{
    await p.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model);
    await p.getByTestId('preset-select').selectOption(preset);
    await p.waitForFunction(()=>window.__pfCradleRailExit.peek()?.state.scenario==='newtons-cradle');
+   if(width===3840)await p.getByLabel('播放倍速',{exact:true}).selectOption('0.5');
    await p.getByTestId('btn-fullscreen-speech').click();await p.getByTestId('fullscreen-formula').waitFor();await settle(p);
    a.direct=metrics(await get(p));a.direct.original=await snap(p,width+'-direct-cradle-at-rest');
    await p.getByTestId('btn-toggle-story').click();const hud=p.getByTestId('story-hud');await hud.waitFor();
@@ -164,8 +165,8 @@ try{
    a.story=metrics(await get(p));a.story.original=await snap(p,width+'-actual-cradle-story-at-rest');
    assert.equal(a.story.state.t,0);a.beat=await p.getByTestId('story-progress').textContent();
    if(width===3840){const play=p.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
-    await play.click();await p.waitForFunction(()=>window.__pfCradleRailExit.peek()?.state.t>=2.1);await play.click();await settle(p);
-    a.late=metrics(await get(p));a.late.original=await snap(p,width+'-actual-cradle-story-after-rail');}
+    await play.click();await p.waitForFunction(()=>window.__pfCradleRailExit.peek()?.state.t>=2.03);await play.click();await settle(p);
+    a.late=metrics(await get(p));a.late.original=await snap(p,width+'-actual-cradle-story-after-rail');assert.ok(a.late.state.t<2.35);}
    for(const v of [a.direct,a.story,a.late].filter(Boolean)){
     assert.equal(v.labels.length,4);
     const expected=width===3840?20:width===2560?16:14;

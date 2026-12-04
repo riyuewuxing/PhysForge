@@ -32,8 +32,9 @@ export function cradleBodiesFit(bodies:readonly CradleBody[],vp:Viewport,safe:Cr
 
 /** Recenter conservatively only when the caller's automatic view is out of
  * bounds. Never mutate the bodies; both axes retain the same world scale. */
-export function fitCradleCamera(bodies:readonly CradleBody[],vp:Viewport,safe:CradleSafeRect,labelHalfWidth:number):Viewport|null{
-  const b=dynamicBounds(bodies);if(!b)return null;
+export function fitCradleCamera(bodies:readonly CradleBody[],vp:Viewport,safe:CradleSafeRect,labelHalfWidth:number,teachingRoom?:{right:number;bottom:number}):Viewport|null{
+  const physical=dynamicBounds(bodies);if(!physical)return null;
+  const b=teachingRoom?{...physical,maxX:Math.max(physical.maxX,teachingRoom.right),minY:Math.min(physical.minY,teachingRoom.bottom)}:physical;
   const r=bodySafeRect(safe,labelHalfWidth);
   const w=r.right-r.left-32,h=r.bottom-r.top-24;
   const unit=getPixelsPerMeter({...vp,scale:1});

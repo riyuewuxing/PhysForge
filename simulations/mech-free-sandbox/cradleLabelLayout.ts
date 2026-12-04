@@ -5,7 +5,7 @@ export interface CradleLabel {
 }
 export interface PlacedCradleLabel extends CradleLabel { y:number; lane:number; }
 export function cradleVelocityFontPx(width:number,height:number):number{
-  if(!Number.isFinite(width)||!Number.isFinite(height)||width<1400||height<850)return 13;
+  if(!Number.isFinite(width)||!Number.isFinite(height)||width<1400||height<800)return 13;
   return Math.round(13+9*Math.max(0,Math.min(1,(Math.min(width,height)-680)/1250)));
 }
 export function layoutCradleLabels(labels:readonly CradleLabel[],width:number,height:number,fontPx=13):PlacedCradleLabel[]{
