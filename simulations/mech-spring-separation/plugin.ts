@@ -1,5 +1,5 @@
 import { degToRad } from '@physforge/physics-core';
-import { createWorldMapper,defineSimulationPlugin,resolveAndDrawLabels,type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper,defineSimulationPlugin,resolveLabelBoxes,type CanvasLabel,type LabelObstacle,type ParamFieldSpec } from '@physforge/sim-sdk';
 import { springSepPresets } from './presets.js';
 import { checkInvariants,computeObservables,createInitialState,stepSpringSeparation,type SpringSepParams,type SpringSepState } from './engine.js';
 import { springDiagram,springForceVectors,springCoordinates,springInitialView,fitSpringViewport,springBoundsFit,BLOCK_HEIGHT,BLOCK_WIDTH,type SpringRole } from './diagram.js';
@@ -84,7 +84,10 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     const m=createWorldMapper(vp),d=springDiagram(s,p),paper=vp.theme==='projector';
     const mark=Math.max(1,Math.min(3,vp.width/1280,vp.height/720)),fontPx=Math.round(13*mark),font=fontPx+'px sans-serif',labelHeight=fontPx+7*mark;
     const palette:Record<SpringRole,string>=paper?{surface:'#64748b',anchor:'#334155',spring:'#92400e',block1:'#0369a1',block2:'#be185d',axis:'#475569',ink:'#0f172a',guide:'#64748b',event:'#9d174d',gravity:'#92400e',support:'#075985',contact:'#be185d',external:'#6d28d9',velocity:'#166534',gap:'#166534'}:{surface:'#6f8297',anchor:'#94a3b8',spring:'#fbbf24',block1:'#38bdf8',block2:'#f472b6',axis:'#cbd5e1',ink:'#e2e8f0',guide:'#94a3b8',event:'#fbbf24',gravity:'#fbbf24',support:'#38bdf8',contact:'#f472b6',external:'#a78bfa',velocity:'#4ade80',gap:'#4ade80'};
-    const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string;height:number}>=[];
+    const labels:CanvasLabel[]=[],identities:CanvasLabel[]=[];
+    const identityAnchors=new Map<string,{x:number;y:number}>();
+    const obstacles:LabelObstacle[]=[...(vp.hostLabelObstacles??[])];
+    for(const b of vp.backgroundSymbolOcclusions??[])obstacles.push({x:(b.left+b.right)/2,y:(b.top+b.bottom)/2,width:b.right-b.left,height:b.bottom-b.top});
     for(const [i,{primitive:q,role,layer}] of d.items.entries()){
       if(layer!=='always'&&!layers.has(layer))continue;
       const color=palette[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=(role==='spring'?2.6:role==='surface'?1.8:1.6)*mark;
@@ -112,14 +115,43 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
         const c=m.toScreen(q.x,q.y);
         // A block identifier belongs to its own block, not an arbitrary free label slot.
         if(q.text==='m₁'||q.text==='m₂'){
-          const fontSize=Math.min(fontPx,Math.max(8*mark,m.len(BLOCK_HEIGHT)*.68));
-          ctx.font=fontSize+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-          ctx.fillText(q.text,c.x,c.y,Math.max(1,m.len(BLOCK_WIDTH)*.8));
+          // Preserve the exact physical rectangle. When it no longer has
+          // room for normal classroom text, identify it with a screen-space
+          // label and a neutral leader (never a force or a magnified body).
+          ctx.font='bold '+font;ctx.textAlign='center';ctx.textBaseline='middle';
+          const bodyWidth=m.len(BLOCK_WIDTH),bodyHeight=m.len(BLOCK_HEIGHT);
+          const angle=degToRad(p.inclineDeg);
+          obstacles.push({x:c.x,y:c.y,width:Math.abs(Math.cos(angle))*bodyWidth+Math.abs(Math.sin(angle))*bodyHeight+4*mark,height:Math.abs(Math.sin(angle))*bodyWidth+Math.abs(Math.cos(angle))*bodyHeight+4*mark});
+          if(bodyWidth*.8>=ctx.measureText(q.text).width+2*mark&&bodyHeight>=fontPx+4*mark){
+            ctx.fillText(q.text,c.x,c.y);
+          }else if(c.x>=0&&c.x<=vp.width&&c.y>=0&&c.y<=vp.height){
+            const id='identity-'+q.text;
+            const side=q.text==='m₁'?-1:1;
+            const y=c.y+(c.y+58*mark<vp.height?52:-52)*mark;
+            identities.push({id,x:c.x+side*18*mark,y,text:q.text,color:palette[q.text==='m₁'?'block1':'block2'],font:'bold '+font,height:labelHeight});
+            identityAnchors.set(id,c);
+          }
         }else labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font,height:labelHeight});
       }
       ctx.restore();
     }
-    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height),vp.width,vp.height);
+    const visible=labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height);
+    const boxes=resolveLabelBoxes([...identities,...visible],(text,f)=>{ctx.font=f??font;return ctx.measureText(text).width;},vp.width,vp.height,obstacles);
+    ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+    for(const box of boxes){
+      const a=identityAnchors.get(box.id);
+      if(a){
+        const dx=box.x-a.x,dy=box.y-a.y,len=Math.hypot(dx,dy);
+        if(len>1){
+          const from=Math.min(len*.25,m.len(Math.min(BLOCK_WIDTH,BLOCK_HEIGHT))*.45);
+          const to=Math.max(from,len-Math.min(box.width*.5/Math.max(Math.abs(dx/len),1e-9),box.height*.5/Math.max(Math.abs(dy/len),1e-9))-3*mark);
+          ctx.save();ctx.strokeStyle=palette.guide;ctx.lineWidth=1.1*mark;ctx.setLineDash([3*mark,3*mark]);
+          ctx.beginPath();ctx.moveTo(a.x+dx/len*from,a.y+dy/len*from);ctx.lineTo(a.x+dx/len*to,a.y+dy/len*to);ctx.stroke();ctx.restore();
+        }
+      }
+      ctx.font=box.font??font;ctx.fillStyle=box.color;ctx.fillText(box.text,box.x,box.y);
+    }
+    ctx.restore();
   }
 }),{fitSpringViewport,springBoundsFit});
 export default mechSpringSeparationPlugin;

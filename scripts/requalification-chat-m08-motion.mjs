@@ -40,6 +40,15 @@ const near=(a,b,tol,msg)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=tol,msg+'
 try{
  browser=await launchBrowser();report.browser=browser.version();
  context=await browser.newContext({viewport:{width:1280,height:720},locale:'zh-CN',serviceWorkers:'block'});
+ await context.addInitScript(()=>{
+   const original=CanvasRenderingContext2D.prototype.fillText;
+   CanvasRenderingContext2D.prototype.fillText=function(value,x,y,maxWidth){
+     if(this.canvas.dataset.testid==='simulation-canvas'&&['m₁','m₂'].includes(String(value))){
+       (window.pfBlockIdentity??={})[String(value)]={x,y,font:this.font,maxWidth:maxWidth??null};
+     }
+     return maxWidth===undefined?original.call(this,value,x,y):original.call(this,value,x,y,maxWidth);
+   };
+ });
  const page=await context.newPage();
  page.on('pageerror',e=>report.errors.push(e.message));
  page.on('request',req=>{if(/^https?:/.test(req.url())&&!req.url().startsWith(origin+'/'))report.outside.push(req.url());});
@@ -110,6 +119,19 @@ try{
  await page.waitForTimeout(180);
  if(spec.static){stopStatic=true;await staticTask;}else{receiving=false;await session.send('Page.stopScreencast');}
  report.stopEpochMs=Date.now();await photo('final-fullscreen.png');
+ if(key==='m08'){
+   report.identityPaint=await page.evaluate(()=>({labels:window.pfBlockIdentity,viewport:JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.springViewport||'null')}));
+   const {labels,viewport:v}=report.identityPaint;
+   assert.ok(v&&labels?.m₁&&labels?.m₂,'missing actual identity paint');
+   const ppm=.24*Math.min(v.width,v.height)*v.scale,theta=report.final.inclineDeg*Math.PI/180;
+   for(const [id,pos] of [['m₁',report.final.s1],['m₂',report.final.s2+.34]]){
+     const text=labels[id],cx=.45*v.width+v.offsetX+ppm*(pos*Math.cos(theta)-.12*Math.sin(theta)),cy=.5*v.height+v.offsetY-ppm*(pos*Math.sin(theta)+.12*Math.cos(theta));
+     assert.ok(text.x>=0&&text.x<=v.width&&text.y>=0&&text.y<=v.height,'identity outside view');
+     assert.equal(text.maxWidth,null,'identity text must not be squeezed');
+     assert.ok(Number.parseFloat(text.font.match(/([\d.]+)px/)?.[1])>=13,'identity font smaller than classroom baseline');
+     if(ppm*.24<17&&report.final.gap>2)assert.ok(Math.hypot(text.x-cx,text.y-cy)>20,'tiny body needs detached identity');
+   }
+ }
  assert.ok(frames.length>=8,'insufficient actual frames');
  assert.ok(report.samples.length>=12,'insufficient physics samples');
  assert.equal(report.samples[0].state.t,0);

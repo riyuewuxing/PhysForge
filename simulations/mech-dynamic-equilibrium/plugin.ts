@@ -208,8 +208,25 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     const label=(p:Point,text:string,id:string,c=ink)=>{
       const q=m.toScreen(p.x,p.y);labels.push({id,x:q.x+6*mark,y:q.y-6*mark,text,color:c,font,height:labelHeight});
     };
-    const segment=(a:Point,b:Point,dashed=false,c=ink,width=1.8)=>{
+    // Reserve the visible painted segments, not their oversized enclosing
+    // rectangles. Clip to the viewport before subdivision at extreme zoom.
+    const reserve=(a:Point,b:Point,pad=3*mark)=>{
+      const dx=b.x-a.x,dy=b.y-a.y;let lo=0,hi=1;
+      if(![a.x,a.y,b.x,b.y].every(Number.isFinite))return;
+      for(const [v,d,min,max] of [[a.x,dx,-pad,vp.width+pad],[a.y,dy,-pad,vp.height+pad]] as const){
+        if(Math.abs(d)<1e-12){if(v<min||v>max)return;continue;}
+        const u=(min-v)/d,w=(max-v)/d;
+        lo=Math.max(lo,Math.min(u,w));hi=Math.min(hi,Math.max(u,w));if(lo>hi)return;
+      }
+      const n=Math.max(1,Math.ceil((hi-lo)*Math.hypot(dx,dy)/(10*mark)));
+      for(let k=0;k<n;k++){
+        const f=lo+(hi-lo)*k/n,h=lo+(hi-lo)*(k+1)/n;
+        fixedObstacles.push({x:a.x+dx*(f+h)/2,y:a.y+dy*(f+h)/2,width:Math.abs(dx*(h-f))+2*pad,height:Math.abs(dy*(h-f))+2*pad});
+      }
+    };
+    const segment=(a:Point,b:Point,dashed=false,c=ink,width=1.8,reserveLabel=true)=>{
       const p=m.toScreen(a.x,a.y),q=m.toScreen(b.x,b.y);
+      if(reserveLabel)reserve(p,q);
       ctx.save();ctx.strokeStyle=c;ctx.lineWidth=width*mark;ctx.setLineDash(dashed?[5*mark,5*mark]:[]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.restore();
     };
     const arrow=(a:ColoredArrow)=>{
@@ -217,15 +234,27 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       ctx.save();ctx.strokeStyle=color(a.color);ctx.fillStyle=color(a.color);ctx.lineWidth=2.6*mark;
       ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
       const length=Math.hypot(q.x-p.x,q.y-p.y),head=Math.min(9*mark,length*.34);
+      reserve(p,q);
       if(length>2*mark){
+        const a1={x:q.x-head*Math.cos(ang-.4),y:q.y-head*Math.sin(ang-.4)},a2={x:q.x-head*Math.cos(ang+.4),y:q.y-head*Math.sin(ang+.4)};
+        reserve(q,a1);reserve(q,a2);reserve(a1,a2);
         ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x-head*Math.cos(ang-.4),q.y-head*Math.sin(ang-.4));ctx.lineTo(q.x-head*Math.cos(ang+.4),q.y-head*Math.sin(ang+.4));ctx.closePath();ctx.fill();
       }ctx.restore();
       const value=a.label+'='+a.force.mag.toFixed(1)+' N';
       // Keep the text beside, rather than centered on, the vector line.
-      const dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),nx=len>1?dy/len:1,ny=len>1?-dx/len:0;
+      const dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy);
+      let nx=len>1?dy/len:1,ny=len>1?-dx/len:0;
+      const mid={x:(p.x+q.x)/2,y:(p.y+q.y)/2};
+      // For a head-to-tail triangle, prefer the exterior of its actual
+      // current geometry rather than the same winding side for all arrows.
+      if(a.id.startsWith('tri-')&&g.triangle.length===3){
+        const centroid=g.triangle.reduce((sum,v)=>({x:sum.x+v.from.x/3,y:sum.y+v.from.y/3}),{x:0,y:0});
+        const c=m.toScreen(centroid.x,centroid.y);
+        if(nx*(c.x-mid.x)+ny*(c.y-mid.y)>0){nx=-nx;ny=-ny;}
+      }
       ctx.font=font;
-      const clearance=Math.abs(nx)*(ctx.measureText(value).width/2+4*mark)+Math.abs(ny)*labelHeight/2+6*mark;
-      const pos={x:(p.x+q.x)/2+nx*clearance,y:(p.y+q.y)/2+ny*clearance};
+      const clearance=Math.abs(nx)*(ctx.measureText(value).width/2+8*mark)+Math.abs(ny)*labelHeight/2+8*mark;
+      const pos={x:mid.x+nx*clearance,y:mid.y+ny*clearance};
       labels.push({id:a.id,x:pos.x,y:pos.y,text:value,color:color(a.color),font,height:labelHeight});
 
     };
@@ -234,7 +263,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
         if(d.kind==='line')segment({x:d.x1,y:d.y1},{x:d.x2,y:d.y2},d.dashed,ink,d.strokeWidth??1.8);
         else if(d.kind==='polyline'){
           ctx.save();ctx.strokeStyle=ink;ctx.lineWidth=2*mark;ctx.beginPath();
-          d.points.forEach((p,j)=>{const q=m.toScreen(p.x,p.y);if(j===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y)});ctx.stroke();ctx.restore();
+          d.points.forEach((p,j)=>{const q=m.toScreen(p.x,p.y);if(j===0)ctx.moveTo(q.x,q.y);else{ctx.lineTo(q.x,q.y);const a=d.points[j-1]!;reserve(m.toScreen(a.x,a.y),q);}});ctx.stroke();ctx.restore();
         }else if(d.kind==='circle'){
           const q=m.toScreen(d.cx,d.cy);ctx.save();ctx.fillStyle=ink;ctx.strokeStyle=ink;ctx.lineWidth=1.8*mark;ctx.beginPath();ctx.arc(q.x,q.y,m.len(d.r),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();ctx.restore();
         }else if(d.kind==='text')label({x:d.x,y:d.y},d.text,'structure-'+i);
@@ -246,7 +275,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       const palette:Record<AnalysisRole,string>={ink,force1:color('#38bdf8'),force2:color('#f472b6'),gravity:color('#fbbf24')};
       for(const {primitive:d,role} of analysis){
         const c=palette[role];
-        if(d.kind==='line')segment({x:d.x1,y:d.y1},{x:d.x2,y:d.y2},d.dashed,c,role==='ink'?1:2.2);
+        if(d.kind==='line')segment({x:d.x1,y:d.y1},{x:d.x2,y:d.y2},d.dashed,c,role==='ink'?1:2.2,false);
         else if(d.kind==='circle'){
           const q=m.toScreen(d.cx,d.cy);ctx.save();ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineWidth=1.6*mark;ctx.setLineDash(d.dashed?[4*mark,4*mark]:[]);ctx.beginPath();ctx.arc(q.x,q.y,m.len(d.r),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();ctx.restore();
         }else if(d.kind==='text'){
