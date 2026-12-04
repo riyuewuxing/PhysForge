@@ -1,0 +1,47 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "stse-gravity-assist-rendezvous",
+  "preset": "slingshot-leading-braking",
+  "before": 95,
+  "after": 96,
+  "eligible": 258,
+  "remaining": 162,
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439634049/artifacts/15896925999",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47387469300/artifacts/15867238489",
+    "Exact named stock 2/3 and actual initial/pass/late samples. Actual browser shown in generated Story, ordinary fullscreen and after return. This is the leading-side educational normalized case."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439634049/artifacts/15896925999",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440810403/artifacts/15897301470",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47389357061/artifacts/15869850252",
+    "Real 1280/1920/2560 native Story and 3840 same-stock graphics both Stage contract and projector dark-false representative. Actual larger path needs room, so initial markers occupy a narrower horizontal portion. Root directly reviewed original 1280 and stylesheet evidence. No hardware."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/46929339903/artifacts/15634405448",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47387469300/artifacts/15867238489",
+    "Genuine closest rendered bracket near t*=4.895833, relative distance≈0.126531; actual late distance≈3.95646 and signed local kinetic-energy change −0.219922. Relative-speed residual at same reference radius 2.72e−11. Normalized educational two-body model only, not real flight or docking advice."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47387469300/artifacts/15867238489",
+    "380 genuine 1280×720 original VP9 frames over 15.2 s, 658 real browser states, max painted model gap .020834s, on-screen endpoint error ≈1.14e−13 CSS px. Full approach, periapsis and receding pass, no replay of unchanged physical engine."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47435570760/artifacts/15896021203",
+    "Root opened authentic original downloadable 760×480 SVG preview in the web app. Relative-center constraint and labels kept; t*=.017 correctly shows initial tiny trail, not a substitute for live passage."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47384622571/artifacts/15863974619",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47435570760/artifacts/15896021203",
+    "Real stock 2/3, resize and return retained; prior exact live keyboard parameter b .38→.39, mu .16→.17, y location sign positive by leading-side and restore. Disconnected exact 2,148,357-byte HTML genuinely opened as file:, true 1/60 step, native image changes, normalized units and no HTTP/errors. Reused model ruler after LU correction; no mode-specific 3D."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440810403/artifacts/15897301470",
+    "Current candidate prograde guard yields leading false; existing verified direct bound/engine preserved. No merge/deploy/L3/real BYOK or physical screen claim."
+  ],
+  "raw": {
+    "twoSiblingStage": "2cd1b10e8ece775ed495741b7efa6b15e20b28b0b850b80e051387812381649d",
+    "leadingFile": "e886088838dc8b545437628f9aab2270f9b86b1d1823237188c3efee16400456",
+    "archiveLeading": "3463b897aaa3015bc07dfbe4edebdabc978cce146dd84af66ef76fa45435d41f"
+  }
+}
