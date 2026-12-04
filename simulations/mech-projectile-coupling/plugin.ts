@@ -1,6 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { CLASSROOM_GRAVITY, degToRad } from '@physforge/physics-core';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { projectileCouplingPresets } from './presets.js';
 import { projectileDiagram,projectileInitialView,fitProjectileViewport,projectileBoundsFit,vacuumFarthest,projectileVelocityScale,type ProjectileRole } from './diagram.js';
 import {
@@ -153,7 +153,7 @@ export const mechProjectileCouplingPlugin = Object.assign(defineSimulationPlugin
     return [
       {
         id: 'launch-vec',
-        label: `v₀=${params.v0.toFixed(1)}`,
+        label: `v₀=${params.v0.toFixed(1)} m/s`,
         position: { x: params.v0 * Math.cos(a) * k, y: params.v0 * Math.sin(a) * k },
         origin: { x: 0, y: 0 },
         handleKind: 'vector',
@@ -196,44 +196,65 @@ export const mechProjectileCouplingPlugin = Object.assign(defineSimulationPlugin
   formatFormulas:(s,p)=>{
     const pair=(a:string,b:string)=>'\\begin{gathered}'+a+'\\\\'+b+'\\end{gathered}';
     const n=(x:number)=>x.toFixed(3);
-    const readout=pair('v_x='+n(s.vx)+'\\,\\mathrm{m/s}','v_y='+n(s.vy)+'\\,\\mathrm{m/s}');
+    const m=Math.max(.1,p.mass),ke=.5*m*(s.vx*s.vx+s.vy*s.vy),pe=m*CLASSROOM_GRAVITY*s.y,spd=Math.hypot(s.vx,s.vy);
+    const readout=pair(
+      'x='+n(s.x)+'\\,\\mathrm m,\\ y='+n(s.y)+'\\,\\mathrm m',
+      pair('v_x='+n(s.vx)+'\\,\\mathrm{m/s},\\ v_y='+n(s.vy)+'\\,\\mathrm{m/s}','|v|='+n(spd)+'\\,\\mathrm{m/s},\\ E='+n(ke+pe)+'\\,\\mathrm J')
+    );
     const far=vacuumFarthest(p);
-    return [{id:'m04-velocity',label:'当前速度（撞击前瞬时值）',latex:p.dragCoeff===0?'v_x=v_{0x},\\ v_y=v_{0y}-gt':'m\\dot{\\vec v}=m\\vec g-c_d|\\vec v|\\vec v',substitutedLatex:readout},
+    return [{id:'m04-velocity',label:s.termination?'瞬时状态（撞前/出界）':'瞬时运动与机械能',latex:p.dragCoeff===0?'v_x=v_{0x},\\ v_y=v_{0y}-gt':'m\\dot{\\vec v}=m\\vec g-c_d|\\vec v|\\vec v',substitutedLatex:readout},
       ...(far?[{id:'m04-farthest',label:'真空理论最远点与飞行时间',latex:pair('t_* = v_0\\tan\\theta/g','t_f=2t_*'),substitutedLatex:pair('t_*='+n(far.t)+'\\,\\mathrm s','d_{\\max}='+n(far.distance)+'\\,\\mathrm m')}]:[]),
       ...(p.mode==='semicircle-trough'?[{id:'m04-trough',label:'真实下半圆槽壁',latex:pair('(x-R)^2+y^2=R^2','y\\le0,\\ 0\\le x\\le2R')}]:[]),
       ...(p.mode==='safety-envelope'?[{id:'m04-envelope',label:'真空包络（不是当前轨迹）',latex:'y_e=\\frac{v_0^2}{2g}-\\frac{gx^2}{2v_0^2}'}]:[]),
-      ...(s.termination?[{id:'m04-terminal',label:s.landed?'撞击 · 已终止':'飞出槽口 · 已终止',latex:'t='+n(s.t)+'\\,\\mathrm s'}]:[])];
+      ...(s.termination?[{id:'m04-terminal',label:s.landed?'撞击物理表面 · 已终止':'飞出右槽口 · 已终止',latex:'t='+n(s.t)+'\\,\\mathrm s,\\ x='+n(s.x)+'\\,\\mathrm m,\\ y='+n(s.y)+'\\,\\mathrm m'}]:[])];
   },
   exportDiagramIR:(s,p,opts)=>{
     const d=projectileDiagram(s,p,opts);return {width:900,height:560,viewBox:d.bounds,title:'抛体运动 · 真实边界与解析构造',primitives:d.items.map(x=>x.primitive)};
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
     const d=projectileDiagram(s,p),m=createWorldMapper(vp),paper=vp.theme==='projector';
-    const palette:Record<ProjectileRole,string>=paper?{surface:'#334155',envelope:'#92400e',trajectory:'#0369a1',vacuum:'#64748b',velocity:'#166534',construction:'#6d28d9',event:'#be185d',ink:'#0f172a'}:{surface:'#cbd5e1',envelope:'#fbbf24',trajectory:'#38bdf8',vacuum:'#94a3b8',velocity:'#4ade80',construction:'#c4b5fd',event:'#f472b6',ink:'#e2e8f0'};
-    const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string}>=[];
+    const mark=Math.max(1,Math.min(3,vp.width/1280,vp.height/720));
+    const fontPx=Math.round(13*mark),boldFont='bold '+fontPx+'px sans-serif',regularFont=fontPx+'px sans-serif',labelHeight=Math.round(fontPx+10*mark);
+    const bgColor=paper?'rgba(255,255,255,0.88)':'rgba(11,15,23,0.78)';
+    const palette:Record<ProjectileRole,string>=paper?{surface:'#334155',envelope:'#92400e',trajectory:'#0369a1',vacuum:'#475569',velocity:'#059669',construction:'#6d28d9',event:'#be185d',ink:'#0f172a'}:{surface:'#cbd5e1',envelope:'#fbbf24',trajectory:'#38bdf8',vacuum:'#94a3b8',velocity:'#4ade80',construction:'#c4b5fd',event:'#f472b6',ink:'#e2e8f0'};
+    const labels:CanvasLabel[]=[];
+    const obstacles:LabelObstacle[]=[...(vp.hostLabelObstacles??[])];
+    const addSegObs=(ax:number,ay:number,bx:number,by:number,pad=10*mark)=>{
+      const dist=Math.hypot(bx-ax,by-ay),steps=Math.max(1,Math.min(18,Math.ceil(dist/(16*mark))));
+      for(let j=0;j<=steps;j++){const t=j/steps;obstacles.push({x:ax+(bx-ax)*t,y:ay+(by-ay)*t,width:pad,height:pad});}
+    };
     for(const [i,{primitive:q,role,layer}] of d.items.entries()){
       if(layer!=='always'&&!layers.has(layer))continue;
-      const color=palette[role];ctx.save();ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineWidth=role==='surface'||role==='trajectory'?2.5:1.7;
+      const color=palette[role];ctx.save();ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineWidth=(role==='surface'||role==='trajectory'?2.5:1.7)*mark;
       if(q.kind==='line'||q.kind==='arrow'){
         const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
-        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+        ctx.setLineDash(q.dashed?[5*mark,5*mark]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+        addSegObs(a.x,a.y,b.x,b.y,role==='velocity'?12*mark:10*mark);
         if(q.kind==='arrow'){
-          const ang=Math.atan2(b.y-a.y,b.x-a.x);
-          if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-9*Math.cos(ang-.4),b.y-9*Math.sin(ang-.4));ctx.lineTo(b.x-9*Math.cos(ang+.4),b.y-9*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
-          if(q.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*15,y:(a.y+b.y)/2-Math.cos(ang)*15,text:q.label,color,font:'bold 13px sans-serif'});
+          const ang=Math.atan2(b.y-a.y,b.x-a.x),head=9*mark;
+          if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-head*Math.cos(ang-.4),b.y-head*Math.sin(ang-.4));ctx.lineTo(b.x-head*Math.cos(ang+.4),b.y-head*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
+          obstacles.push({x:b.x,y:b.y,width:18*mark,height:18*mark});
+          if(q.label){
+            const flip=(q.label==='v'&&p.dragCoeff>0)?-1:1;
+            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+flip*Math.sin(ang)*18*mark,y:(a.y+b.y)/2-flip*Math.cos(ang)*18*mark,text:q.label,color,font:boldFont,height:labelHeight,bgColor});
+          }
         }
       }else if(q.kind==='arc'){
-        const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,m.len(q.r),-q.startAngle,-q.endAngle,true);ctx.stroke();
+        const c=m.toScreen(q.cx,q.cy),rad=m.len(q.r);ctx.beginPath();ctx.arc(c.x,c.y,rad,-q.startAngle,-q.endAngle,true);ctx.stroke();
+        for(let j=0;j<=24;j++){const ang=q.startAngle+(q.endAngle-q.startAngle)*(j/24);obstacles.push({x:c.x+rad*Math.cos(ang),y:c.y-rad*Math.sin(ang),width:11*mark,height:11*mark});}
       }else if(q.kind==='circle'){
-        const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,Math.max(3,m.len(q.r)),0,2*Math.PI);if(q.fill)ctx.fill();else ctx.stroke();
+        const c=m.toScreen(q.cx,q.cy),rad=Math.max(3*mark,m.len(q.r));ctx.beginPath();ctx.arc(c.x,c.y,rad,0,2*Math.PI);if(q.fill)ctx.fill();else ctx.stroke();
+        obstacles.push({x:c.x,y:c.y,width:rad*2+10*mark,height:rad*2+10*mark});
       }else if(q.kind==='polyline'||q.kind==='trajectory'){
-        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();q.points.forEach((p,j)=>{const c=m.toScreen(p.x,p.y);if(j===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});ctx.stroke();
+        ctx.setLineDash(q.dashed?[5*mark,5*mark]:[]);ctx.beginPath();q.points.forEach((pt,j)=>{const c=m.toScreen(pt.x,pt.y);if(j===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});ctx.stroke();
+        const stride=Math.max(1,Math.floor(q.points.length/24));
+        for(let j=0;j<q.points.length;j+=stride){const c=m.toScreen(q.points[j]!.x,q.points[j]!.y);obstacles.push({x:c.x,y:c.y,width:9*mark,height:9*mark});}
       }else if(q.kind==='text'){
-        const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});
+        const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:regularFont,height:labelHeight,bgColor});
       }
       ctx.restore();
     }
-    resolveAndDrawLabels(ctx,labels,vp.width,vp.height);
+    resolveAndDrawLabels(ctx,labels,vp.width,vp.height,obstacles);
   }
 }), { liveFormulas,fitProjectileViewport,projectileBoundsFit });
 export default mechProjectileCouplingPlugin;

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "agent": "Hydrogen",
+  "branch": "cloud/v4-chat-hydrogen-m04",
+  "base_sha": "70d3809e800b00bfe41714dc42a878e010803d99",
+  "task_id": "PF-V4-H-M04-04",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-04T13:33:00Z",
+  "t0_local": "2026-12-04T21:06:03+08:00",
+  "latest_product_sha": null,
+  "last_evidence": [],
+  "completed": [
+    "Diagnosed real M04 baseline defects across 4 presets & 4K/1280p screenshots (4K fixed 13px fonts, label/line overlaps, missing velocity handle unit, missing rim escape boundary cue, dynamic velocity bounds scale drift, FBD label collision, and host terminal UI lock / uPlot flush gaps)",
+    "Fixed simulations/mech-projectile-coupling/diagram.ts, plugin.ts, and added targeted regression tests in engine.test.ts (17/17 + 73/73 contract tests passed locally)",
+    "Verified shared host minimal patch locally (terminal button disabled lock, single-step uPlot flush, projector FBD contrast) and reverted all shared files cleanly",
+    "Verified local exclusive matrix across all 4 presets (64 viewport/theme/mode combinations, interactions, FBD, reference frame, ruler/protractor, handle drag)"
+  ],
+  "remaining": [
+    "Run GitHub Actions cloud build & 4-preset matrix qualification on pushed SHA",
+    "Inspect cloud job results and artifacts, write docs/V4_CHAT_HYDROGEN_M04_HANDOFF.md, and persist STOPPED in HYDROGEN_RUN_STATE.json"
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Push cloud/v4-chat-hydrogen-m04 and monitor GitHub Actions run to completion"
+}

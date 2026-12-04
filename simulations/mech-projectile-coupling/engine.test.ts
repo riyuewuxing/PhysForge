@@ -213,7 +213,39 @@ it('anchors the editable initial speed handle to the actual initial arrow, not a
     const arrow=projectileDiagram(s,p).items.map(x=>x.primitive).find(d=>d.kind==='arrow'&&d.label==='v₀');
     if(arrow?.kind!=='arrow')throw Error('missing launch arrow');
     expect(h.position.x).toBeCloseTo(arrow.x2,12);expect(h.position.y).toBeCloseTo(arrow.y2,12);
+    expect(h.label).toContain('m/s');
     expect(h.onDrag(h.position).v0).toBe(p.v0);
     expect(mechProjectileCouplingPlugin.getControlHandles!(stepProjectileCoupling(s,p,.01).nextState,p)).toHaveLength(0);
   }
+});
+
+describe('PF-V4-H-M04-04 diagram identity, units, and tight bounds', () => {
+  it('labels projectile identity in flight, escape rim boundary on right rim exit, and Rmax with units on safety envelope', () => {
+    const rimP: ProjectileCouplingParams = { mode: 'semicircle-trough', v0: 8, launchAngleDeg: 60, inclineDeg: 30, troughRadius: 1, dragCoeff: 0, mass: 1 };
+    const mid = stepProjectileCoupling(createInitialState(rimP), rimP, 0.2).nextState;
+    const midIr = mechProjectileCouplingPlugin.exportDiagramIR!(mid, rimP);
+    expect(midIr.primitives.some((d) => d.kind === 'text' && d.text === '抛体 m')).toBe(true);
+    const esc = stepProjectileCoupling(mid, rimP, 1).nextState;
+    const escIr = mechProjectileCouplingPlugin.exportDiagramIR!(esc, rimP);
+    expect(esc.termination).toBe('escaped');
+    expect(escIr.primitives.some((d) => d.kind === 'text' && d.text.includes('右槽口'))).toBe(true);
+    expect(escIr.primitives.some((d) => d.kind === 'text' && d.text.includes('飞出槽口'))).toBe(true);
+
+    const envP: ProjectileCouplingParams = { mode: 'safety-envelope', v0: 8, launchAngleDeg: 55, inclineDeg: 30, troughRadius: 2, dragCoeff: 0.08, mass: 1 };
+    const envEnd = stepProjectileCoupling(createInitialState(envP), envP, 5).nextState;
+    const envIr = mechProjectileCouplingPlugin.exportDiagramIR!(envEnd, envP);
+    expect(envIr.primitives.some((d) => d.kind === 'text' && d.text.startsWith('Rₘₐₓ=') && d.text.endsWith(' m'))).toBe(true);
+    expect(envIr.primitives.some((d) => d.kind === 'circle' && !d.fill && Math.abs(d.cx - envEnd.vacuumTrail.at(-1)!.x) < 1e-8)).toBe(true);
+  });
+
+  it('keeps tight bounds at low launch speed v0=1 without artificial 0.8m inflation and reports SI units in formulas', () => {
+    const lowP: ProjectileCouplingParams = { mode: 'incline-flat', v0: 1, launchAngleDeg: 0, inclineDeg: 15, troughRadius: 2, dragCoeff: 0, mass: 1 };
+    const b = projectileBounds(lowP);
+    expect(b.maxX - b.minX).toBeLessThan(0.2);
+    const s = stepProjectileCoupling(createInitialState(lowP), lowP, 0.05).nextState;
+    const formulas = mechProjectileCouplingPlugin.formatFormulas!(s, lowP);
+    expect(formulas[0]?.substitutedLatex).toContain('\\mathrm m');
+    expect(formulas[0]?.substitutedLatex).toContain('\\mathrm{m/s}');
+    expect(formulas[0]?.substitutedLatex).toContain('\\mathrm J');
+  });
 });
