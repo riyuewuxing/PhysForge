@@ -1,0 +1,56 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "lc-free-energy-exchange",
+  "before": 84,
+  "after": 85,
+  "eligible": 258,
+  "remaining": 173,
+  "source": "681f0416520c0728f293c160ea51a17e1e1ab6bd",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889199204",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425043857/artifacts/15890395549",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425437399/artifacts/15891865242",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889574409",
+    "True workbench/ordinary fullscreen, first real generated stock Story and exact file. Adjacent beat and user-owned manual wheel excluded from automatic stock fit, physics clock unchanged."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889199204",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425043857/artifacts/15890395549",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425437399/artifacts/15891865242",
+    "Actual 1024,1280,1920,2560,3840 widths. Compact at true pose and independent manual negative, wide right formula separation 135.521/124.138/109.006 CSSpx and 23 px available above geometry; real 4K plot/labels inspected. No user hardware claimed."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889199204",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889574409",
+    "In ideal undamped stock L=.25H C=.1F q₀=.5C, analytic T≈.99346s; signed q/i, real capacitor and inductor exchange and ~1.250J total under fixed model. Measured period shown after a real pair of crossings. Actual singlefile Step 1/60 from 1.250/0 to 1.236/.014J. No claim about nonideal behavior."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889199204",
+    "Root independently decoded real 205 actual VP9 frames at 1280×720/8.20s; real observed physical run up to 1.9458333 s with actual snapshots 114, four polarity sign transitions in observed capture and complementary energy switching. Video includes pauses; wall recording duration is not the physical period."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889199204",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425043857/artifacts/15890395549",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425437399/artifacts/15891865242",
+    "Actual receipt real monochrome SVG with diagram and energy marks. Current compact/wide classes separate title/scene/HUD; new model formula actual ideal E_C+E_L=E_0 plus measured numeric pair, without changing engineering parameters."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889199204",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425236947/artifacts/15889749867",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47426705708/artifacts/15890865795",
+    "Real model controls, Step/Reset, raw direct circuit and energy layer restore. Energy 3/0/3 slots + 7/0/7 labels, backing restored exactly, physics unchanged. Real separate axes now visibly print charge ±0.5 C and current ±2 A at same data, 66 samples t=1.0791667 s, swapped axes maintain exact samples/time; same-unit J path kept. Circuit 3D not applicable to the stock canvas representation."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889574409",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47426705708/artifacts/15890865795",
+    "Exact disconnected file 2,155,905 bytes, zero requests, real reset. Only exact unauthored stock Story and ideal LC model display plus ideal charge/current pair axis spacing. No changed solver or generic plot geometry, no test of legal BYOK or true user hardware/L3."
+  ],
+  "raw": {
+    "axesZip": "2135f075a835c2b00c35d818ebbb532514e406bc55c806b359c132a119b636b7",
+    "realMovie": "2af538956562d687aee1cda4219a89ccdbd22c4c5c420311cb0ccdb00717769f",
+    "offlineZip": "9d6037978afefbc28dfa7ffce65e1776c97fb105d4506c34311a129bc8db114f",
+    "layersZip": "24961170664840d9d1729a160ece86a3ca208d4f8992b564777fd9ac49ec2433",
+    "largeStoryZip": "5546fffc94c40158c2cff6bf0bd5e60c93fdec626ab5a2cb78e29ecaf8cd9d2c"
+  }
+}

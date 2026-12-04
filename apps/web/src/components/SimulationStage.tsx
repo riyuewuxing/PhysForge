@@ -3480,6 +3480,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       } : {};
       const xAxisSize = heroScope ? Math.max(30, axisPx + 15) : measuredScope ? Math.max(24, axisPx + 10) : undefined;
       const yAxisSize = Math.max(54, Math.ceil(axisPx * 4));
+      // The compact ideal LC charge/current example needs a readable
+      // numerical scale on both true axes; uPlot's default 50px value
+      // spacing leaves only zero in this shallow teaching dock.
+      const quantitativeLcPair = plugin.meta.id==='em-lc-rlc-oscillation'&&params.mode==='lc-undamped'&&splitScopeUnits&&
+        ((channelA==='chargeQ'&&channelB==='currentI')||(channelB==='chargeQ'&&channelA==='currentI'));
+      const lcAxisSpacing = quantitativeLcPair ? {space:Math.max(16,axisPx+9)} : {};
 
       const opts: uPlot.Options = {
         width,
@@ -3521,10 +3527,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             stroke: semanticScope ? scopeColorA : textColor,
             grid: { stroke: gridColor, width: 1 },
             ...axisFont,
+            ...lcAxisSpacing,
             ...(semanticScope ? { size: yAxisSize, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {})
           },
           ...(splitScopeUnits ? [{
-            scale: 'y2', side: 1 as const, stroke: scopeColorB, size: yAxisSize, ...axisFont,
+            scale: 'y2', side: 1 as const, stroke: scopeColorB, size: yAxisSize, ...axisFont, ...lcAxisSpacing,
             grid: { show: false },
             values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString())
           }] : [])
@@ -3618,7 +3625,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       plot?.destroy();
       uplotInstanceRef.current = null;
     };
-  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,turntableStage?params.mode:undefined]);
+  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined]);
 
   return (
     <div className="relative flex flex-1 min-h-0" data-b4-atwood-studio={atwoodStudio ? 'true' : undefined}>
