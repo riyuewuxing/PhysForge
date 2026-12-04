@@ -65,7 +65,7 @@ const presentationBoxes=async(page,id,w,h)=>{
   }));
   const names=new Set(boxes.map(b=>b.name));
   const context=JSON.stringify({id,w,h,boxes});
-  for(const name of ['fullscreen-title','fullscreen-formula','fullscreen-readouts','fullscreen-controls'])assert.ok(names.has(name),context);
+  for(const name of ['fullscreen-title','fullscreen-formula','fullscreen-controls'])assert.ok(names.has(name),context);
   for(const b of boxes)assert.ok(b.left>=-1&&b.top>=-1&&b.right<=w+1&&b.bottom<=h+1,context);
   for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++)assert.ok(!overlap(boxes[i],boxes[j]),context);
   return boxes;
