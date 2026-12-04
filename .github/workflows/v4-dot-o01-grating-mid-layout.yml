@@ -1,0 +1,54 @@
+name: V4 O01 stock grating intermediate native layout
+on:
+  push:
+    branches: ['cloud/verify-dot-o01-grating-mid-layout']
+    paths: ['.github/workflows/v4-dot-o01-grating-mid-layout.yml', 'scripts/requalification-o01-grating-mid-layout.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-retained-product:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-Luna-B-grating-order3-dist-65477b8121dbd20c53f926c6daf8438962d33a2d
+          repository: riyuewuxing/PhysForge
+          run-id: 47408841618
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner CJK and Chromium
+        run: |
+          printf '%s  %s\n' 'b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a' artifacts/runner-fonts/NotoSansCJK-Regular.ttc | sha256sum -c -
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node scripts/requalification-o01-grating-mid-layout.mjs
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m07-breakout-actual-tk-native
+          path: artifacts/v4-grating-mid-layout/
+          retention-days: 14
+          if-no-files-found: error
