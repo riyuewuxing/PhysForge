@@ -19,8 +19,10 @@ const installPaint=()=>{
           const m=this.getTransform(),b=c.getBoundingClientRect(),sx=b.width/c.width,sy=b.height/c.height;
           const p={x:(m.a*a[0]+m.c*a[1]+m.e)*sx,y:(m.b*a[0]+m.d*a[1]+m.f)*sy};
           paths.get(this)?.push(p);
-        }else if(Math.abs(this.lineWidth-2.4)<.015&&paths.get(this)?.length===2){
-          paints.get(c)?.fbdShafts.push({points:paths.get(this).slice(),color:String(this.strokeStyle)});
+        }else if(paths.get(this)?.length===2){
+          const line={points:paths.get(this).slice(),color:String(this.strokeStyle).toLowerCase()};
+          if(Math.abs(this.lineWidth-2.4)<.015)paints.get(c)?.fbdShafts.push(line);
+          if(['#166534','#4ade80'].includes(line.color))paints.get(c)?.velocityShafts.push(line);
         }
       }
       return original.apply(this,a);
@@ -33,7 +35,7 @@ const installPaint=()=>{
      const c=this.canvas,m=this.getTransform(),b=c.getBoundingClientRect(),sx=b.width/c.width,sy=b.height/c.height;
      const point=(x,y)=>[(m.a*x+m.c*y+m.e)*sx,(m.b*x+m.d*y+m.f)*sy];
      const box=ps=>({l:Math.min(...ps.map(p=>p[0])),r:Math.max(...ps.map(p=>p[0])),u:Math.min(...ps.map(p=>p[1])),b:Math.max(...ps.map(p=>p[1]))});
-     if(op==='fillRect'&&a[0]===0&&a[1]===0&&Math.abs(a[2]*m.a-c.width)<2&&Math.abs(a[3]*m.d-c.height)<2)paints.set(c,{blocks:[],texts:[],fbdShafts:[]});
+     if(op==='fillRect'&&a[0]===0&&a[1]===0&&Math.abs(a[2]*m.a-c.width)<2&&Math.abs(a[3]*m.d-c.height)<2)paints.set(c,{blocks:[],texts:[],fbdShafts:[],velocityShafts:[]});
      const p=paints.get(c);
      if(p&&op==='strokeRect'&&['#38bdf8','#0369a1'].includes(String(this.strokeStyle).toLowerCase())){
       const [x,y,w,h]=a;p.blocks.push(box([point(x,y),point(x+w,y),point(x,y+h),point(x+w,y+h)]));
@@ -231,6 +233,15 @@ try{
  }
  report.fbdPhaseStrokeIntersections=intersections;
  assert.equal(intersections.length,0,'painted FBD shaft crosses phase caption');
+ assert.ok(forceOn.paint.velocityShafts.length>=1,'missing actual native velocity strokes');
+ const fbdLabels=forceOn.paint.texts.filter(q=>/^(mg|F_N|f₁)\s*=\s/.test(q.t));
+ assert.ok(fbdLabels.length>=2,'missing actual FBD labels');
+ const nativeCrossings=[];
+ for(const shaft of forceOn.paint.velocityShafts){const [a,b]=shaft.points,steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)));
+  for(const label of fbdLabels){for(let i=0;i<=steps;i++){const x=a.x+(b.x-a.x)*i/steps,y=a.y+(b.y-a.y)*i/steps;if(x>=label.l-3&&x<=label.r+3&&y>=label.u-3&&y<=label.b+3){nativeCrossings.push({shaft,label});break;}}}
+ }
+ report.fbdLabelVelocityStrokeIntersections=nativeCrossings;
+ assert.equal(nativeCrossings.length,0,'FBD caption masks native velocity arrow');
  if(prev!=='true')await force.click();await settle();await exit();
  assert.deepEqual((await peek()).state,frozen);
  report.interaction={zoom:zoom.view,pan:pan.view,recovered:recovered.view,blockLayer:true,vectorLayer:true,forceOn,unchangedState:true};

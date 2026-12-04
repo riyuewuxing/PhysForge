@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
 import { incline,world,blockCenter,contactDiagram,contactInitialView,contactBoundsFit,fitContactViewport,drawRelativeVelocityBand,type ContactRole } from './diagram.js';
 import {
@@ -192,7 +192,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
     }
   }
 ];
-function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p:BlockConveyorParams,vp:Viewport,layers:ReadonlySet<string>,autoFbd=false,sharedLabels?:CanvasLabel[]){
+function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p:BlockConveyorParams,vp:Viewport,layers:ReadonlySet<string>,autoFbd=false,sharedLabels?:CanvasLabel[],sharedObstacles?:LabelObstacle[]){
     // Auto-FBD owns the block friction arrow when it can actually draw it.
     const mg=p.massBlock*CLASSROOM_GRAVITY;
     const magnitude=Math.abs(s.frictionOnBlockN);
@@ -214,6 +214,10 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
         if(q.kind==='arrow'){
           const ang=Math.atan2(b.y-a.y,b.x-a.x);
           const length=Math.hypot(b.x-a.x,b.y-a.y);
+          if(sharedObstacles&&length>2){
+            const steps=Math.max(1,Math.ceil(length/7));
+            for(let j=0;j<=steps;j++){const t=j/steps,side=j===steps?2*head+4:2*mark+8;sharedObstacles.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,width:side,height:side});}
+          }
           if(length>2){const tip=Math.min(head,length*.45);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(ang-.4),b.y-tip*Math.sin(ang-.4));ctx.lineTo(b.x-tip*Math.cos(ang+.4),b.y-tip*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
           if(q.label){
             const blockFriction=role==='friction'&&q.label.startsWith('f₁');
