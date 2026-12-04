@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useSyncExternalStore } from 'react';
 import { X } from 'lucide-react';
 import { mToMm } from '@physforge/physics-core';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import type { TelemetrySummary } from '../store/useClassroomStore.js';
+import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL } from '../stage/b4ClassroomHan.js';
 import { KatexFormulaCard } from './KatexFormulaCard.js';
 import { EnergyBarChart } from './EnergyBarChart.js';
 
@@ -28,6 +29,21 @@ const CONTEXT_CORE_KEYS: Readonly<Record<string, readonly string[]>> = {
   'mech-kinematics-chase':['xB0','vA0','aA']
 };
 
+// Keep the wide inspector's legacy copy and match its existing index.css breakpoint.
+const WIDE_WORKBENCH_INSPECTOR = '(min-width: 1600px) and (min-height: 850px)';
+const legacyPresetSnapshot = () => false;
+
+// All compact Han glyphs already belong to the authored B4 web font subset.
+// Leave unknown IDs on the original option path rather than guessing.
+const B4_COMPACT_PRESET_LABELS: ReadonlyMap<string, string> = new Map([
+  ['elastic-equal-mass', '等质量弹性碰撞'],
+  ['inelastic-collision', '完全非弹性碰撞'],
+  ['incline-slide-impact', '斜面滑块撞击'],
+  ['newtons-cradle-chain', '多球连锁动量传递'],
+  ['atwood-udwadia-analytical', '阿特伍德机张力'],
+  ['ideal-spring-oscillator', '理想弹簧振子'],
+]);
+
 export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   plugin,
   activePresetId,
@@ -40,6 +56,22 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   onClose
 }) => {
   const [showLiveSubstituted, setShowLiveSubstituted] = useState(false);
+  const presetInspector = useMemo(() => {
+    const query = plugin.meta.id === B4_CLASSROOM_HAN_MODEL &&
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(WIDE_WORKBENCH_INSPECTOR) : undefined;
+    return {
+      getSnapshot: () => query?.matches === false,
+      subscribe: (changed: () => void) => {
+        query?.addEventListener?.('change', changed);
+        return () => query?.removeEventListener?.('change', changed);
+      },
+    };
+  }, [plugin.meta.id]);
+  const compactB4Picker = useSyncExternalStore(presetInspector.subscribe, presetInspector.getSnapshot, legacyPresetSnapshot);
+  const activePreset = activePresetId ? plugin.presets.find((preset) => preset.id === activePresetId) : undefined;
+  const fullB4PresetName = compactB4Picker && activePreset && B4_COMPACT_PRESET_LABELS.has(activePreset.id)
+    ? activePreset.name : undefined;
   const x01 = plugin.meta.id==='exp-mechanics-error-lab';
   const x01Synthetic = x01&&params.scenario==='synthetic-tape';
   const x01ZeroNoise = x01Synthetic||Number(params.readingNoiseMm)===0;
@@ -225,19 +257,35 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
             id="preset-select"
             data-testid="preset-select"
             aria-label="课堂预设"
+            aria-describedby={fullB4PresetName ? 'b4-preset-full-name' : undefined}
             value={activePresetId ?? ''}
             onChange={(event) => onApplyPreset(event.target.value)}
             className="min-w-0 flex-1 truncate bg-transparent text-xs font-medium text-slate-100 outline-none cursor-pointer"
           >
             {!activePresetId && <option value="" className="bg-slate-900">自定义参数</option>}
-            {plugin.presets.map((preset, index) => (
-              <option key={preset.id} value={preset.id} data-testid={`preset-btn-${preset.id}`} className="bg-slate-900 text-slate-100">
-                {/^[0-9]+\s*[.、]/.test(preset.name) ? preset.name : `${index + 1}. ${preset.name}`}
-              </option>
-            ))}
+            {plugin.presets.map((preset, index) => {
+              const shortLabel = compactB4Picker ? B4_COMPACT_PRESET_LABELS.get(preset.id) : undefined;
+              const label = shortLabel ? `${index + 1}. ${shortLabel}`
+                : /^[0-9]+\s*[.、]/.test(preset.name) ? preset.name : `${index + 1}. ${preset.name}`;
+              return (
+                <option key={preset.id} value={preset.id} data-testid={`preset-btn-${preset.id}`} className="bg-slate-900 text-slate-100">
+                  {label}
+                </option>
+              );
+            })}
           </select>
-          {activePresetId && <span data-testid="active-preset-description" className="sr-only">{plugin.presets.find((preset) => preset.id === activePresetId)?.description}</span>}
+          {activePresetId && <span data-testid="active-preset-description" className="sr-only">{activePreset?.description}</span>}
         </div>
+        {fullB4PresetName && (
+          <details data-testid="b4-preset-full-detail" className="rounded-lg border px-2.5 text-sm"
+            style={{borderColor: 'var(--pf-border)', color: 'var(--pf-text)',
+              fontFamily: `"${B4_CLASSROOM_HAN_FAMILY}", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif`}}>
+            <summary className="cursor-pointer rounded py-1 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">完整预设</summary>
+            <p id="b4-preset-full-name" data-testid="b4-preset-full-name" className="mt-1 pb-1.5 leading-relaxed [overflow-wrap:anywhere]">
+              {fullB4PresetName}
+            </p>
+          </details>
+        )}
 
         {keyReadouts.length > 0 && (
           <section data-testid="panel-key-readouts" data-sample-time={telemetry.t}
