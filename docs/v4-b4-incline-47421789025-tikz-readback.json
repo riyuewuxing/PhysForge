@@ -1,0 +1,56 @@
+{
+  "status": "ACTUAL_TIKZ_DOWNLOADED_ROTATION_PASS_SCOPE_ONLY",
+  "run": 47421789025,
+  "artifact": 15890135341,
+  "zipSHA256": "b267e504c0740c46c28352f44bde0489ab73f7864c15f7b904f2ef7675731324",
+  "useRealDownload": true,
+  "baselineHolds": "Actual old exported slope was a horizontal rectangle; geometry source already had -30° and same exact SVG rotation. Correction changes bounded exporter only for true rotated block. Viewer compared actual native source and download; TeX compiler physical print not run.",
+  "evidence": {
+    "source": "4a31bf3272cd8e86a61860a1f2d4998d9373ce4b",
+    "status": "PASS_ACTUAL_USER_TIKZ_ROTATED_SLOPE_AND_UPRIGHT_NEGATIVE",
+    "cases": [
+      {
+        "id": "incline-slide-impact",
+        "source": "incline-slide-impact.tex",
+        "sourceSHA256": "6b0c38dba633a92d27d4c11bcd30ebc8474d008716107d2f2927aa328915ccd1",
+        "png": "incline-slide-impact-actual-tikz-preview.png",
+        "pngSHA256": "1114558ab23a74934bd54541e9eaf8bd629fca296cba9db6b7560992035103ac",
+        "blocks": [
+          "  \\draw[thick, fill=black!5] (-3.209, 0.427) -- (-0.091, -1.373) -- (0.009, -1.2) -- (-3.109, 0.6) -- cycle;",
+          "  \\draw[thick, fill=black!5] (-2.736, 0.385) -- (-2.355, 0.165) -- (-2.175, 0.477) -- (-2.556, 0.697) -- cycle;",
+          "  \\draw[thick, fill=black!5] (0.78, -1.2) rectangle (1.22, -0.8);"
+        ],
+        "rotated": 2
+      },
+      {
+        "id": "ideal-spring-oscillator",
+        "source": "ideal-spring-oscillator.tex",
+        "sourceSHA256": "1ba88f82ef81dce92ea147b6881ec4d6b3caeb6748c71b94d4e8cbb7905af6ec",
+        "png": "ideal-spring-oscillator-actual-tikz-preview.png",
+        "pngSHA256": "fe7abde170abb18591ff68efc0cae3c7e00f12a1f81abe592f6a381a6e6e983d",
+        "blocks": [
+          "  \\draw[thick, fill=black!5] (-3.35, -1.56) rectangle (-3.05, -0.36);",
+          "  \\draw[thick, fill=black!5] (0.52, -1.2) rectangle (1.08, -0.72);"
+        ],
+        "rotated": 0
+      }
+    ],
+    "errors": [],
+    "browser": "158.0.8127.88",
+    "inclineAngles": [
+      [
+        -29.997544848188628,
+        59.97059823848535,
+        150.00245515181138,
+        -120.02940176151469
+      ],
+      [
+        -30.00333245410424,
+        60.01836063115064,
+        149.99666754589578,
+        -119.98163936884937
+      ]
+    ]
+  },
+  "strictAfter": 81
+}
