@@ -1,0 +1,48 @@
+name: V4 B4 cradle native motion and exact offline file
+on:
+  push:
+    branches: ['cloud/v4-dot-b4-cradle-native-motion-file']
+    paths: ['.github/workflows/v4-b4-dot-cradle-motion-file.yml', 'scripts/dot-b4-cradle-motion-file.mjs', 'apps/web/src/components/SimulationStage.tsx']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run simulations/mech-free-sandbox/cradleLabelLayout.test.ts
+      - name: One subpath build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name:       - name: Export real stock file and install native recorder
+        run: |
+          mkdir -p artifacts/b4-cradle-motion-file
+          node apps/singlefile-exporter/export.mjs --model builder-mechanics-lab --preset newtons-cradle-chain --out artifacts/b4-cradle-motion-file/real-cradle-stock.html
+          pnpm exec playwright install ffmpeg
+      - name: Actual browser motion SVG and blocked-network file
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node scripts/dot-b4-cradle-motion-file.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b4-cradle-motion-file
+          path: artifacts/b4-cradle-motion-file/
+          retention-days: 21
+          if-no-files-found: warn
