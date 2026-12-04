@@ -125,12 +125,26 @@ function coverage(d,key){
  const v=d.view,scale=.24*Math.min(v.width,v.height)*v.scale,sx=.45*v.width+v.offsetX,sy=.5*v.height+v.offsetY;
  const p=(x,y)=>({x:sx+x*scale,y:sy-y*scale});
  const coil=d.traces.find(l=>l.kind===81);
- const bars=d.rects.filter(l=>Math.abs((l.b.x-l.a.x)/scale-.52)<.025&&Math.abs((l.b.y-l.a.y)/scale-1.43)<.025);
+ const outlineStrokes=d.rects.filter(l=>Math.abs((l.b.x-l.a.x)/scale-.52)<.025&&Math.abs((l.b.y-l.a.y)/scale-1.43)<.025);
+ // A 100%-full column actually strokes the same outline twice (muted and colored).
+ // Count physical world slots, not paint calls, retaining the unmodified strokes as evidence.
+ const geom=l=>[l.a.x,l.a.y,l.b.x,l.b.y].map(n=>n.toFixed(5)).join('/');
+ const bars=[...new Map(outlineStrokes.map(l=>[geom(l),l])).values()].sort((a,b)=>a.a.x-b.a.x);
  const stockGroups={actualCircuit:box(p(-2.995,1.12),p(-.20,-.725)),actualEnergy:box(p(.145,1.01),p(2.94,-.42)),actualLedger:box(p(-2.8,-1.38),p(2.8,-1.50))};
- assert.ok(coil&&bars.length===3,'actual coil and three real energy columns must be drawn');
+ const fact={key,scale,view:v,coilPoints:coil?.points.length??0,outlineStrokeCount:outlineStrokes.length,physicalSlotCount:bars.length,outlineStrokes};
+ ((report.geometryProbe??={})[key]??=[]).push(fact);
+ assert.ok(coil&&bars.length===3,'actual coil and exactly three physical energy columns: '+JSON.stringify(fact));
+ for(let k=0;k<3;k++){
+  need((bars[k].a.x+bars[k].b.x)/2,p([.58,1.48,2.38][k],0).x,.6,'outline from physical world slot '+k);
+  need(bars[k].a.y,p(0,1.01).y,.6,'shared energy top '+k);
+  need(bars[k].b.y,p(0,-.42).y,.6,'shared energy baseline '+k);
+ }
  const hit=Object.entries(stockGroups).flatMap(([id,b])=>d.overlays.filter(o=>intersects(o,b)).map(o=>[id,o.id]));
- const minIn=Math.min(...d.labels.filter(l=>/^(?:i=|q=|uC=|uL=|标尺|实测|初始|储能)/.test(l.s)).map(l=>Number(l.font.match(/([\d.]+)px/)?.[1])));
- return {ppm:scale,coilPoints:coil.points.length,stockGroups,hit,fontMinPx:minIn,stage:[d.canvas.width,d.canvas.height],
+ const textSamples=d.labels.filter(l=>/^(?:i=|q=|uC=|uL=|标尺|实测|初始|储能)/.test(l.s));
+ assert.ok(textSamples.length>=8,'native semantic labels are being painted, not only their slots');
+ const minIn=Math.min(...textSamples.map(l=>Number(l.font.match(/([\d.]+)px/)?.[1])));
+ assert.ok(Number.isFinite(minIn),'native resolved font must have a recorded pixel size');
+ return {ppm:scale,coilPoints:coil.points.length,stockGroups,hit,fontMinPx:minIn,textSamples,outlineStrokeCount:outlineStrokes.length,physicalSlotCount:bars.length,stage:[d.canvas.width,d.canvas.height],
   circuitWidthCSS:2.795*scale,energyWidthCSS:2.795*scale};
 }
 async function synchronized(p,f=false){
@@ -146,7 +160,7 @@ async function synchronized(p,f=false){
  }
  return {state:s,labels};
 }
-const notes=(p,selector)=>p.locator(selector).evaluate(c=>[...c.querySelectorAll('annotation')].map(n=>n.textContent));
+const notes=(p,selector)=>p.locator(selector).evaluateAll(nodes=>nodes.flatMap(c=>[...c.querySelectorAll('annotation')].map(n=>n.textContent)));
 async function throughCycle(p){
  report.live={cuts:[]};const s0=await open(p);
  const early=await painted(p);report.live.cuts.push({name:await photo(p,'01-stock-native-initial'),time:s0.t,coverage:coverage(early,'initial')});
@@ -280,9 +294,13 @@ async function classroomBounds(p,projector){
 async function fileCase(p){
  const initial=await open(p,true),input=fs.readFileSync(path.join(out,model+'.html'));
  report.file={fileScheme:p.url().startsWith('file:'),bytes:input.length,sha256:sha(input),initial,initialImage:await photo(p,'15-file-origin-initial')};
+ assert.equal(report.file.sha256,'6c64fb06b772dc7bb9b6374cfa7254c856942ac0ba2cf19f48448fd922ca7f79');
  await p.getByRole('button',{name:'单步',exact:true}).click();await wait(p,.015,true);await settle(p);
  const s=await synchronized(p,true);need(s.state.t,1/60,1e-9,'true disconnected Step');
- report.file.singleStep={...s,formulas:await notes(p,'[data-formula-id]'),image:await photo(p,'16-file-origin-frozen-step')};
+ report.file.singleStep={...s,image:await photo(p,'16-file-origin-frozen-step')};
+ report.file.singleStep.formulas=await notes(p,'[data-formula-id]');
+ assert.ok(report.file.singleStep.formulas.some(x=>x.includes(s.state.naturalPeriod.toFixed(3))));
+ assert.ok(report.file.singleStep.formulas.some(x=>x.includes('i='+s.state.currentI.toFixed(3))&&x.includes('q='+s.state.chargeQ.toFixed(3))));
  const plot=await painted(p,true);report.file.sameSeriesTime=plot.state.t;
  await p.getByRole('button',{name:'复位',exact:true}).click();
  await p.waitForFunction(()=>JSON.parse(document.querySelector('canvas[data-testid=sf-canvas]')?.dataset.lcRendered??'null')?.t===0);
@@ -292,7 +310,7 @@ try{
  assert.match(product??'',/^[a-f0-9]{40}$/);
  if(scope==='web'){
   const d=JSON.parse(fs.readFileSync(path.join(dist,'t02-build-provenance.json'),'utf8'));report.build=d;
-  assert.equal(d.source,product);assert.equal(sha(fs.readFileSync(path.join(dist,'index.html'))),d.indexSha256);assert.equal(sha(JSON.stringify(files(dist))),d.distSha256);
+  assert.equal(d.source,product);assert.equal(d.run,'47422424178');assert.equal(d.harness,'45d110eaccb27ed7679e7fae06aa3af7aefcac30');assert.equal(d.distSha256,'351ae1a20bce94531828576ee863b3e2b4d51f683669629998266413ecbc5b63');assert.equal(sha(fs.readFileSync(path.join(dist,'index.html'))),d.indexSha256);assert.equal(sha(JSON.stringify(files(dist))),d.distSha256);
   ({origin,server}=await startDistServer());
  }
  browser=await chromium.launch({headless:true});report.browser=browser.version();
