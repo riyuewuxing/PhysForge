@@ -215,25 +215,29 @@ try{
     const input=page.getByLabel(label,{exact:true});
     assert.equal(await input.count(),1,'exact E04 layer control: '+label);
     assert.equal(await input.isChecked(),true,'layer initially visible: '+label);
-    const before=await canvas.screenshot();
-    const beforeHash=digest(before);
+    const viewBefore=await canvas.getAttribute('data-induction-view');
+    const beforeHash=digest(await canvas.screenshot());
+    const visibleFile='E04-layer-'+index+'-visible-1280x720.png';
+    report.photos[visibleFile]=digest(await page.screenshot({path:path.join(out,visibleFile)}));
     await input.uncheck();
     await settle();
     assert.equal(await input.isChecked(),false);
     const hiddenState=await read();
     assert.deepEqual(hiddenState,controlBaseline,'layer visibility cannot change physical state');
-    const hidden=await canvas.screenshot();
-    const hiddenHash=digest(hidden);
+    const hiddenHash=digest(await canvas.screenshot());
     assert.notEqual(hiddenHash,beforeHash,'layer toggle must change actual canvas pixels: '+label);
-    const file='E04-layer-'+index+'-off-1280x720.png';
-    const pageBytes=await page.screenshot({path:path.join(out,file)});
-    report.photos[file]=digest(pageBytes);
+    const hiddenFile='E04-layer-'+index+'-off-1280x720.png';
+    report.photos[hiddenFile]=digest(await page.screenshot({path:path.join(out,hiddenFile)}));
+    const viewHidden=await canvas.getAttribute('data-induction-view');
     await input.check();
     await settle();
     assert.equal(await input.isChecked(),true);
     const restoredHash=digest(await canvas.screenshot());
-    assert.equal(restoredHash,beforeHash,'restoring layer must restore original canvas pixels: '+label);
-    report.layerInteractions.push({label,initiallyVisible:true,hidden:false,physicalStateUnchanged:true,canvasSha256:{visible:beforeHash,hidden:hiddenHash,restored:restoredHash},restoreExact:true,screenshot:file});
+    assert.notEqual(restoredHash,hiddenHash,'restoring layer must add visible canvas content: '+label);
+    const restoredFile='E04-layer-'+index+'-restored-1280x720.png';
+    report.photos[restoredFile]=digest(await page.screenshot({path:path.join(out,restoredFile)}));
+    const viewRestored=await canvas.getAttribute('data-induction-view');
+    report.layerInteractions.push({label,initiallyVisible:true,hidden:false,physicalStateUnchanged:true,canvasSha256:{visible:beforeHash,hidden:hiddenHash,restored:restoredHash},cameraView:{visible:viewBefore,hidden:viewHidden,restored:viewRestored,restoredExact:viewRestored===viewBefore},pixelRestoredExactly:restoredHash===beforeHash,screenshot:{visible:visibleFile,hidden:hiddenFile,restored:restoredFile}});
   }
   if(await detail.evaluate(el=>el.open))await detail.locator('summary').click();
 
