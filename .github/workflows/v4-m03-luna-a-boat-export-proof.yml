@@ -1,0 +1,80 @@
+name: V4 M03 Luna-A boat export and measurement proof
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a]
+    paths:
+      - 'simulations/mech-constrained-velocity/plugin.ts'
+      - 'simulations/mech-constrained-velocity/engine.test.ts'
+      - 'simulations/mech-constrained-velocity/diagram-export.test.ts'
+      - 'scripts/v4-m03-luna-a-boat-export-proof.mjs'
+      - '.github/workflows/v4-m03-luna-a-boat-export-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  boat-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run discovered M03 physics and actual DiagramIR tests
+        run: |
+          mkdir -p artifacts/v4-m03-luna-a-boat-export
+          pnpm exec vitest run \
+            simulations/mech-constrained-velocity/engine.test.ts \
+            simulations/mech-constrained-velocity/diagram-export.test.ts \
+            --reporter=json --outputFile=artifacts/v4-m03-luna-a-boat-export/vitest.json
+          node -e '
+            const r=require("./artifacts/v4-m03-luna-a-boat-export/vitest.json");
+            const required=["/simulations/mech-constrained-velocity/engine.test.ts","/simulations/mech-constrained-velocity/diagram-export.test.ts"];
+            for(const suffix of required){
+              const f=r.testResults.find(x=>x.name.replace(/\\\\/g,"/").endsWith(suffix));
+              if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error("M03 test discovery/result failed: "+suffix);
+              console.log(suffix,"actual passed",f.assertionResults.length);
+            }
+          '
+      - name: Typecheck exact web plugin integration
+        run: pnpm --filter @physforge/web typecheck
+      - name: Build exact candidate for Pages subpath
+        run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Prepare cloud browser
+        timeout-minutes: 2
+        run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Exercise M03 user-facing tools and SVG download
+        timeout-minutes: 6
+        run: |
+          node --check scripts/v4-m03-luna-a-boat-export-proof.mjs
+          node scripts/v4-m03-luna-a-boat-export-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m03-luna-a-boat-export-proof
+          path: artifacts/v4-m03-luna-a-boat-export/
+          if-no-files-found: warn
+          retention-days: 14
