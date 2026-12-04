@@ -1,0 +1,299 @@
+{
+  "status": "FOCUSED_UHD_NATIVE_ASSERTED_AND_MANUALLY_VIEWED_NOT_CANONICAL_STRICT",
+  "product": "d2009bcab94cb9852415bf2ee89afc3ebf24274f",
+  "run": 47444543940,
+  "harness": "69527b29e4830a4074a05225d858fee94cc52372",
+  "allRawZipEntriesCRCVerified": true,
+  "githubWorkflowConclusion": "success",
+  "proof": [
+    {
+      "artifact": 15899755768,
+      "bytes": 20630100,
+      "sha256": "641535fed3e36a087077d63a61f1ceb7ba090a383c774efdb45ef379240a18ff",
+      "crc": 647,
+      "dist": {
+        "source": "d2009bcab94cb9852415bf2ee89afc3ebf24274f",
+        "harness": "69527b29e4830a4074a05225d858fee94cc52372",
+        "run": "47444543940",
+        "files": 646,
+        "indexSha256": "df71d0e16f2769ef820788904de5ed80fefa72397dddad2f77c29d67f3aec315",
+        "distSha256": "6427cea7a20460793acf0068ede64e5e4623b3bdf2e197e268999eb7075ef461"
+      }
+    },
+    {
+      "artifact": 15899282338,
+      "bytes": 321833,
+      "sha256": "0b9993e1a4e7abe2e832c31ec5489984ce1d152aef623f1019d3ca68e2f77c5d",
+      "crc": 6,
+      "files": {
+        "UHD-projector-settled-weighted-momentum.png": [
+          355553,
+          "35430579ce219d2ff23d0a9cb055964ce2b9203476a4660e319b63eb0375427a"
+        ],
+        "font.txt": [
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        "report.json": [
+          3511,
+          "ad673be3b71bec51d18b5231223e951251cf31cf1c8f686c724c5103bd9e09c9"
+        ],
+        "simulations-typecheck.txt": [
+          108,
+          "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273"
+        ],
+        "targeted-unit.txt": [
+          497,
+          "bf6b51d34ad37c870df2f4ae485373c1630f337abac519e026d7ea9b9f7036d5"
+        ],
+        "web-typecheck.txt": [
+          97,
+          "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c"
+        ]
+      },
+      "report": {
+        "preset": "unequal-double-rod-momentum",
+        "model": "em-induction-double-rod",
+        "source": "d2009bcab94cb9852415bf2ee89afc3ebf24274f",
+        "harness": "69527b29e4830a4074a05225d858fee94cc52372",
+        "browser": "158.0.8127.88",
+        "errors": [],
+        "requests": [],
+        "run": "47444543940",
+        "photos": {
+          "UHD-projector-settled-weighted-momentum.png": {
+            "bytes": 355553,
+            "sha256": "35430579ce219d2ff23d0a9cb055964ce2b9203476a4660e319b63eb0375427a",
+            "viewport": {
+              "width": 3840,
+              "height": 2160
+            }
+          }
+        },
+        "status": "SETTLED_WEIGHTED_UHD_NATIVE_AWAITING_MANUAL_ORIGINAL_REVIEW",
+        "build": {
+          "source": "d2009bcab94cb9852415bf2ee89afc3ebf24274f",
+          "harness": "69527b29e4830a4074a05225d858fee94cc52372",
+          "run": "47444543940",
+          "files": 646,
+          "indexSha256": "df71d0e16f2769ef820788904de5ed80fefa72397dddad2f77c29d67f3aec315",
+          "distSha256": "6427cea7a20460793acf0068ede64e5e4623b3bdf2e197e268999eb7075ef461"
+        },
+        "initial": {
+          "t": 0,
+          "rodMode": "double",
+          "x1": 1.5,
+          "x2": 0.3,
+          "v1": 4,
+          "v2": 0,
+          "current": 2.88,
+          "railWidth": 1.2,
+          "railWidth2": 0.6,
+          "magneticB": 1.5
+        },
+        "before": {
+          "loaded": true,
+          "symbol": {
+            "tex": "\\begin{aligned}P_{\\mathrm w}&=m_1L_2v_1+m_2L_1v_2\\\\&=\\mathrm{const}\\end{aligned}",
+            "ink": [
+              2988.203125,
+              259.34375,
+              3799,
+              366.125
+            ],
+            "parent": [
+              2988.203125,
+              238.546875,
+              3799,
+              366.125
+            ],
+            "opacity": "1"
+          },
+          "value": {
+            "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+            "ink": [
+              3218.078125,
+              724.4375,
+              3569.125,
+              771.4375
+            ],
+            "parent": [
+              2988.203125,
+              722.4375,
+              3799,
+              780.890625
+            ],
+            "opacity": "1"
+          },
+          "panel": [
+            2971.203125,
+            24,
+            3816,
+            1020.390625
+          ],
+          "readoutVisibleRegion": [
+            2988.203125,
+            485,
+            3799,
+            1003.390625
+          ],
+          "title": [
+            68,
+            24,
+            453.0625,
+            121.65625
+          ],
+          "controls": [
+            1459.7421875,
+            2043.125,
+            2380.2578125,
+            2136
+          ],
+          "theme": "projector",
+          "canvas": [
+            1,
+            1,
+            3841,
+            2161
+          ],
+          "draggableTerms": 0,
+          "t": 0
+        },
+        "after": {
+          "loaded": true,
+          "symbol": {
+            "tex": "\\begin{aligned}P_{\\mathrm w}&=m_1L_2v_1+m_2L_1v_2\\\\&=\\mathrm{const}\\end{aligned}",
+            "ink": [
+              2988.203125,
+              259.34375,
+              3799,
+              366.125
+            ],
+            "parent": [
+              2988.203125,
+              238.546875,
+              3799,
+              366.125
+            ],
+            "opacity": "1"
+          },
+          "value": {
+            "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+            "ink": [
+              3218.078125,
+              724.4375,
+              3569.125,
+              771.4375
+            ],
+            "parent": [
+              2988.203125,
+              722.4375,
+              3799,
+              780.890625
+            ],
+            "opacity": "1"
+          },
+          "panel": [
+            2971.203125,
+            24,
+            3816,
+            1020.390625
+          ],
+          "readoutVisibleRegion": [
+            2988.203125,
+            485,
+            3799,
+            1003.390625
+          ],
+          "title": [
+            68,
+            24,
+            453.0625,
+            121.65625
+          ],
+          "controls": [
+            1459.7421875,
+            2043.125,
+            2380.2578125,
+            2136
+          ],
+          "theme": "projector",
+          "canvas": [
+            1,
+            1,
+            3841,
+            2161
+          ],
+          "draggableTerms": 0,
+          "t": 0
+        }
+      },
+      "unit": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.1 \u001b[39m\u001b[90m/home/runner/work/PhysForge/PhysForge\u001b[39m\n\n \u001b[32m✓\u001b[39m simulations/em-induction-double-rod/unequalMomentumPresentation.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 11\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m\n\u001b[2m   Start at \u001b[22m 23:10:52\n\u001b[2m   Duration \u001b[22m 405ms\u001b[2m (transform 82%, import 13%, tests 4%, worker 1%)\u001b[22m\n\n"
+    }
+  ],
+  "retained": [
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r3-web/UHD-projector-settled-weighted-momentum.png",
+      "filename": "UHD-projector-settled-weighted-momentum.png",
+      "bytes": 355553,
+      "sha256": "35430579ce219d2ff23d0a9cb055964ce2b9203476a4660e319b63eb0375427a",
+      "gitBlob": "6afc0e790dfce6231dbe38f0b285f59a1bddc815"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r3-web/font.txt",
+      "filename": "font.txt",
+      "bytes": 17,
+      "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+      "gitBlob": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r3-web/report.json",
+      "filename": "report.json",
+      "bytes": 3511,
+      "sha256": "ad673be3b71bec51d18b5231223e951251cf31cf1c8f686c724c5103bd9e09c9",
+      "gitBlob": "a7b8b32c4af4f379d457ec8c756f4f9678e0b513"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r3-web/simulations-typecheck.txt",
+      "filename": "simulations-typecheck.txt",
+      "bytes": 108,
+      "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+      "gitBlob": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r3-web/targeted-unit.txt",
+      "filename": "targeted-unit.txt",
+      "bytes": 497,
+      "sha256": "bf6b51d34ad37c870df2f4ae485373c1630f337abac519e026d7ea9b9f7036d5",
+      "gitBlob": "7e89ef160b7e156abcaaedf1bd47d0d3495e1762"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r3-web/web-typecheck.txt",
+      "filename": "web-typecheck.txt",
+      "bytes": 97,
+      "sha256": "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c",
+      "gitBlob": "311e27ed69671225a3095a0ff64911b56e09a4c4"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r3-web/UHD-settled-symbol-and-value-pixel-crop.png",
+      "filename": "UHD-projector-settled-weighted-momentum.png",
+      "bytes": 95042,
+      "sha256": "1b4844737b8f63dc0594beb056ab0766c5e56ac29152a0e4349c9ed31e5217b4",
+      "gitBlob": "11720212f1beef5cdea7943581961e494cf91c7f",
+      "crop": [
+        2971,
+        24,
+        3816,
+        1021
+      ],
+      "rawOriginalPreserved": true
+    }
+  ],
+  "explanation": "Only the stock settled LazyLiveFormulaCard is new. The weighted symbolic definition and numeric value both survived reading before and after 14 actual RAF waits. I manually viewed the full native 3840×2160 PNG and its formula crop; all preceding valid SVG, standalone, formula, labels, graph and motion proofs were not replayed.",
+  "unaffectedPath": "Same literal equation centralized; existing numerical substitute, solver, renderCanvas, exportDiagramIR, printed field radius, standalone host, ordinary interaction and geometry are unchanged from R2.",
+  "independentShared3D": {
+    "status": "separate root proof, not an integration or review performed on this branch",
+    "run": 47443970866,
+    "artifact": 15899281450
+  }
+}

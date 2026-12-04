@@ -1,0 +1,63 @@
+{
+  "state": "STOPPED",
+  "canonicalStrict": false,
+  "model": "em-induction-double-rod",
+  "preset": "unequal-double-rod-momentum",
+  "branch": "cloud/v4-dot-luna-b-e04-unequal-momentum",
+  "base": "713e915fc14f38c064599f8a90493be2cc160c35",
+  "product": "d2009bcab94cb9852415bf2ee89afc3ebf24274f",
+  "applicableScope": "one passive unequal-width classroom preset",
+  "sourceToIntegrate": [
+    {
+      "path": "simulations/em-induction-double-rod/plugin.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07bf2ffe0c2c0febdef50d39d0193a530375c5af"
+    },
+    {
+      "path": "simulations/em-induction-double-rod/unequalMomentumPresentation.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "278425efbb492b76e635af4cba6c58217dcd53dc"
+    }
+  ],
+  "otherOwnership": "Dot root: shared Stage and constant-force sibling, canonical ledger and strict decisions",
+  "stages": [
+    {
+      "run": 47442712888,
+      "state": "SUCCESS_WITH_VISUAL_HOLDS_RETAINED",
+      "readback": "docs/v4-luna-b-e04-unequal-47442712888-readback.json",
+      "source": "713e915fc14f38c064599f8a90493be2cc160c35"
+    },
+    {
+      "run": 47443616364,
+      "state": "INTENTIONAL_PRESERVATION_OF_REAL_UHD_POST_LAZY_RED; OTHER VALID ROUTES RETAINED",
+      "readback": "docs/v4-luna-b-e04-unequal-47443616364-readback.json",
+      "source": "d86ef3184debccdb01aad9d7998e0a5249f7c22f"
+    },
+    {
+      "run": 47444543940,
+      "state": "SUCCESS_NATIVE_POST_LAZY_SYMBOL_AND_VALUE_VISUALLY_CONFIRMED",
+      "readback": "docs/v4-luna-b-e04-unequal-47444543940-readback.json",
+      "source": "d2009bcab94cb9852415bf2ee89afc3ebf24274f"
+    }
+  ],
+  "savedReadbacksAndProof": 49,
+  "alreadyRemoteReadBackFilesBeforeEnd": 42,
+  "proofRoots": "docs/evidence/v4-e04-unequal-momentum/",
+  "originalUHD": "docs/evidence/v4-e04-unequal-momentum/r3-web/UHD-projector-settled-weighted-momentum.png",
+  "explicitNotClaimed": [
+    "canonical combined strict",
+    "equal Story as unequal",
+    "new final standalone build",
+    "full all-res/theme/DPR matrix",
+    "external real hardware",
+    "full L3",
+    "release",
+    "long WebM"
+  ],
+  "openOutsideLane": [
+    "root shared 3D integration/review",
+    "exact present-branch applicable F paths not recorded or relied on here: layer restore, full speed/zoom/fullscreen-exit permutations"
+  ]
+}

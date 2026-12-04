@@ -1,0 +1,177 @@
+{
+  "preset": "unequal-double-rod-momentum",
+  "model": "em-induction-double-rod",
+  "source": "d2009bcab94cb9852415bf2ee89afc3ebf24274f",
+  "harness": "69527b29e4830a4074a05225d858fee94cc52372",
+  "browser": "158.0.8127.88",
+  "errors": [],
+  "requests": [],
+  "run": "47444543940",
+  "photos": {
+    "UHD-projector-settled-weighted-momentum.png": {
+      "bytes": 355553,
+      "sha256": "35430579ce219d2ff23d0a9cb055964ce2b9203476a4660e319b63eb0375427a",
+      "viewport": {
+        "width": 3840,
+        "height": 2160
+      }
+    }
+  },
+  "status": "SETTLED_WEIGHTED_UHD_NATIVE_AWAITING_MANUAL_ORIGINAL_REVIEW",
+  "build": {
+    "source": "d2009bcab94cb9852415bf2ee89afc3ebf24274f",
+    "harness": "69527b29e4830a4074a05225d858fee94cc52372",
+    "run": "47444543940",
+    "files": 646,
+    "indexSha256": "df71d0e16f2769ef820788904de5ed80fefa72397dddad2f77c29d67f3aec315",
+    "distSha256": "6427cea7a20460793acf0068ede64e5e4623b3bdf2e197e268999eb7075ef461"
+  },
+  "initial": {
+    "t": 0,
+    "rodMode": "double",
+    "x1": 1.5,
+    "x2": 0.3,
+    "v1": 4,
+    "v2": 0,
+    "current": 2.88,
+    "railWidth": 1.2,
+    "railWidth2": 0.6,
+    "magneticB": 1.5
+  },
+  "before": {
+    "loaded": true,
+    "symbol": {
+      "tex": "\\begin{aligned}P_{\\mathrm w}&=m_1L_2v_1+m_2L_1v_2\\\\&=\\mathrm{const}\\end{aligned}",
+      "ink": [
+        2988.203125,
+        259.34375,
+        3799,
+        366.125
+      ],
+      "parent": [
+        2988.203125,
+        238.546875,
+        3799,
+        366.125
+      ],
+      "opacity": "1"
+    },
+    "value": {
+      "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+      "ink": [
+        3218.078125,
+        724.4375,
+        3569.125,
+        771.4375
+      ],
+      "parent": [
+        2988.203125,
+        722.4375,
+        3799,
+        780.890625
+      ],
+      "opacity": "1"
+    },
+    "panel": [
+      2971.203125,
+      24,
+      3816,
+      1020.390625
+    ],
+    "readoutVisibleRegion": [
+      2988.203125,
+      485,
+      3799,
+      1003.390625
+    ],
+    "title": [
+      68,
+      24,
+      453.0625,
+      121.65625
+    ],
+    "controls": [
+      1459.7421875,
+      2043.125,
+      2380.2578125,
+      2136
+    ],
+    "theme": "projector",
+    "canvas": [
+      1,
+      1,
+      3841,
+      2161
+    ],
+    "draggableTerms": 0,
+    "t": 0
+  },
+  "after": {
+    "loaded": true,
+    "symbol": {
+      "tex": "\\begin{aligned}P_{\\mathrm w}&=m_1L_2v_1+m_2L_1v_2\\\\&=\\mathrm{const}\\end{aligned}",
+      "ink": [
+        2988.203125,
+        259.34375,
+        3799,
+        366.125
+      ],
+      "parent": [
+        2988.203125,
+        238.546875,
+        3799,
+        366.125
+      ],
+      "opacity": "1"
+    },
+    "value": {
+      "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+      "ink": [
+        3218.078125,
+        724.4375,
+        3569.125,
+        771.4375
+      ],
+      "parent": [
+        2988.203125,
+        722.4375,
+        3799,
+        780.890625
+      ],
+      "opacity": "1"
+    },
+    "panel": [
+      2971.203125,
+      24,
+      3816,
+      1020.390625
+    ],
+    "readoutVisibleRegion": [
+      2988.203125,
+      485,
+      3799,
+      1003.390625
+    ],
+    "title": [
+      68,
+      24,
+      453.0625,
+      121.65625
+    ],
+    "controls": [
+      1459.7421875,
+      2043.125,
+      2380.2578125,
+      2136
+    ],
+    "theme": "projector",
+    "canvas": [
+      1,
+      1,
+      3841,
+      2161
+    ],
+    "draggableTerms": 0,
+    "t": 0
+  }
+}
