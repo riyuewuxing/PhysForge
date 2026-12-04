@@ -1,0 +1,132 @@
+name: V4 Chat Turn 4 M07 projection semantic regression
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-chat']
+    paths:
+      - 'simulations/mech-conical-turntable/**'
+      - 'scripts/requalification-chat-t04-m07-force.mjs'
+      - '.github/workflows/v4-chat-t04-m07-projection.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --check scripts/requalification-chat-t04-m07-force.mjs
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Check actual M07 test discovery and results
+        run: |
+          mkdir -p artifacts/hydrogen-m07/build
+          pnpm exec vitest run simulations/mech-conical-turntable/engine.test.ts --reporter=json --outputFile=artifacts/hydrogen-m07/build/m07-tests.json
+          node -e 'const r=require("./artifacts/hydrogen-m07/build/m07-tests.json"); for(const id of ["mech-conical-turntable"]){const f=r.testResults.find(x=>x.name.endsWith("/simulations/"+id+"/engine.test.ts"));if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error(id+" test discovery/result failure");console.log(id,f.assertionResults.length)}'
+      - name: Build exact M07 classroom checkpoint under /PhysForge/
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Bind provenance to exact SHA and complete dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          function walk(dir){
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+              .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          }
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!js)throw Error('No bundled entry on /PhysForge/');
+          const {gzipSync}=await import('node:zlib');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+            run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const json=JSON.stringify(provenance,null,2);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
+          fs.writeFileSync('artifacts/hydrogen-m07/build/provenance.json',json);
+          console.log(json);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chat-t04-m07-projection-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-t04-m07-projection-build
+          path: artifacts/hydrogen-m07/build
+          if-no-files-found: warn
+          retention-days: 14
+  force:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [conical-pendulum-steady, conical-pendulum-rest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-t04-m07-projection-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real playback and visual matrix
+        timeout-minutes: 6
+        run: node scripts/requalification-chat-t04-m07-force.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-t04-m07-projection-${{ matrix.preset }}
+          path: artifacts/chat-t04-m07-force/
+          if-no-files-found: warn
+          retention-days: 14

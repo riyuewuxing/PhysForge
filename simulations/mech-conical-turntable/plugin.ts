@@ -185,7 +185,7 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
             const ang=Math.atan2(b.y-a.y,b.x-a.x);
             const side=collinearFlip.has(i)?-1:1;
             const offset=15*mark;
-            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+side*Math.sin(ang)*offset,y:(a.y+b.y)/2-side*Math.cos(ang)*offset,text:force?`${q.label} = ${Math.hypot(force.force.x,force.force.y).toFixed(2)} N`:q.label,color,font:`bold ${boldPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
+            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+side*Math.sin(ang)*offset,y:(a.y+b.y)/2-side*Math.cos(ang)*offset,text:force?`${p.mode==='conical-pendulum'&&s.rotatingCone&&q.label==='T'?'T (投影)':q.label} = ${Math.hypot(force.force.x,force.force.y).toFixed(2)} N`:(p.mode==='conical-pendulum'&&s.rotatingCone&&q.label==='T'?'T (投影)':q.label),color,font:`bold ${boldPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
           }
         }
       }else if(q.kind==='circle'||q.kind==='arc'){

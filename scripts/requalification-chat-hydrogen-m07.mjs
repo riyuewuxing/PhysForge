@@ -422,7 +422,7 @@ try {
   const fbdSnap = await snap('compact-fbd');
   assert.equal(await fbdBtn.getAttribute('aria-pressed'), 'true');
   assert.equal(fbdSnap.issues.length,0,'integrated FBD label collision '+JSON.stringify(fbdSnap.issues));
-  const forceLabels=fbdSnap.paint.texts.filter(q=>/^(mg|T|T_A|T_B|f_A|f_B|F合 \(投影\)) = /.test(q.t));
+  const forceLabels=fbdSnap.paint.texts.filter(q=>/^(mg|T|T \(投影\)|T_A|T_B|f_A|f_B|F合 \(投影\)) = /.test(q.t));
   assert.ok(forceLabels.length>=1,'FBD numeric labels missing');
   assert.equal(new Set(forceLabels.map(q=>q.t.split(' = ')[0])).size,forceLabels.length,'duplicate FBD forces');
   assert.ok(!fbdSnap.paint.texts.some(q=>/^(mg|T_A|T_B|f_A|f_B|F合 \(投影\))$/.test(q.t)),'duplicated native force labels');
@@ -434,7 +434,7 @@ try {
   await enter();await fbdBtn.click();await settle();
   const fbdOnly=await snap('compact-fbd-only');
   assert.equal(fbdOnly.issues.length,0,'FBD-only collision '+JSON.stringify(fbdOnly.issues));
-  assert.deepEqual(fbdOnly.paint.texts.filter(q=>/^(mg|T|T_A|T_B|f_A|f_B|F合 \(投影\)) = /.test(q.t)).map(q=>q.t),forceLabels.map(q=>q.t));
+  assert.deepEqual(fbdOnly.paint.texts.filter(q=>/^(mg|T|T \(投影\)|T_A|T_B|f_A|f_B|F合 \(投影\)) = /.test(q.t)).map(q=>q.t),forceLabels.map(q=>q.t));
   assert.deepEqual(fbdOnly.state,frozen);await fbdBtn.click();await exit();
   if(!(await forceLayer.isVisible()))await page.getByText('更多参数与图层',{exact:false}).first().click();
   await forceLayer.check();await settle();

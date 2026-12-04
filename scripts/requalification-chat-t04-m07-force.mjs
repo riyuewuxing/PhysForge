@@ -131,7 +131,7 @@ const cases = {
 
 
 const id=process.argv[2],spec=cases[id];assert.ok(spec);
-const candidate='048efd72bb2c034e29bb20f616d1c2828fcc1645';
+const candidate=process.env.PF_PRODUCT_SHA??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const dist='apps/web/dist',out='artifacts/chat-t04-m07-force/'+id;fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
@@ -140,7 +140,7 @@ assert.equal(build.source,candidate);assert.equal(build.distSha256,hash(JSON.str
 const report={id,candidate,testSource:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),build,photos:{},checks:[],errors:[],outside:[],status:'NOT_SIGNED'};
 const {server,origin}=await startDistServer();let browser,context,page;
 const overlaps=(a,b)=>Math.min(a.r,b.r)-Math.max(a.l,b.l)>2&&Math.min(a.b,b.b)-Math.max(a.u,b.u)>2;
-const numeric=q=>/^(mg|T|T_A|T_B|f_A|f_B|F合 \(投影\)) = /.test(q.t);
+const numeric=q=>/^(mg|T|T \(投影\)|T_A|T_B|f_A|f_B|F合 \(投影\)) = /.test(q.t);
 try{
  browser=await launchBrowser();context=await browser.newContext({viewport:{width:1280,height:720},locale:'zh-CN',serviceWorkers:'block'});await context.addInitScript(installPaint);page=await context.newPage();
  page.on('pageerror',e=>report.errors.push(e.message));page.on('request',req=>{if(/^https?:/.test(req.url())&&!req.url().startsWith(origin+'/'))report.outside.push(req.url())});
@@ -177,10 +177,11 @@ try{
  };
  if(!spec.restCone){await visible('btn-play-pause').click();await page.waitForFunction(t=>window.pfM07Peek()?.state.t>=t,spec.breakout?.45:spec.steadyCone?.61:.6,{timeout:12000});await visible('btn-play-pause').click();await settle()}
  const frozen=(await peek()).state;
- const mags=spec.mode==='conical-pendulum'?{'mg':9.8,'T':Math.hypot(frozen.tensionN*frozen.xA/frozen.ropeLength,frozen.coneTensionY),'F合 (投影)':Math.hypot(frozen.tensionN*frozen.xA/frozen.ropeLength,frozen.coneTensionY-9.8)}:{f_A:frozen.frictionAMagnitude,f_B:frozen.frictionBMagnitude,T_A:frozen.tensionN,T_B:frozen.tensionN};
+ const mags=spec.mode==='conical-pendulum'?{'mg':9.8,[frozen.rotatingCone?'T (投影)':'T']:Math.hypot(frozen.tensionN*frozen.xA/frozen.ropeLength,frozen.coneTensionY),'F合 (投影)':Math.hypot(frozen.tensionN*frozen.xA/frozen.ropeLength,frozen.coneTensionY-9.8)}:{f_A:frozen.frictionAMagnitude,f_B:frozen.frictionBMagnitude,T_A:frozen.tensionN,T_B:frozen.tensionN};
  // Independent magnitudes from rendered physical observables. A zero vector
  // has no arrow. The stock chosen phases have no nonzero subpixel arrows.
  const expected=Object.fromEntries(Object.entries(mags).filter(([,v])=>v>1e-8));
+ if(spec.steadyCone){near(frozen.tensionN,spec.L*spec.omega**2,1e-9,'actual 3D tension');assert.ok(mags['T (投影)']<frozen.tensionN-.1,'test must exercise different projection and full magnitude');}
  for(const t of ['chalkboard','projector']){
   await theme(t);await setNative(true);await enter();await setFbd(true);await check(t+'-both',frozen,expected);await setFbd(false);await check(t+'-native',frozen,null);await exit();
   await setNative(false);await enter();await setFbd(true);await check(t+'-fbd-only',frozen,expected);await setFbd(false);await check(t+'-neither',frozen,null);await exit();

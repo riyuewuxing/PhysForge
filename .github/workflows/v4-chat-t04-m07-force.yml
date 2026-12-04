@@ -1,10 +1,6 @@
 name: V4 Chat Turn 4 M07 focused force ownership
 on:
-  push:
-    branches: ['cloud/v4-visual-requalification-chat']
-    paths:
-      - 'scripts/requalification-chat-t04-m07-force.mjs'
-      - '.github/workflows/v4-chat-t04-m07-force.yml'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read

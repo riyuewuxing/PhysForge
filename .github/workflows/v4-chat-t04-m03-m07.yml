@@ -1,11 +1,6 @@
 name: V4 Chat Turn 4 M03 M07 integration
 on:
   workflow_dispatch:
-  push:
-    branches: ['cloud/v4-visual-requalification-chat']
-    paths:
-      - 'simulations/mech-constrained-velocity/**'
-      - 'simulations/mech-conical-turntable/**'
 permissions:
   contents: read
   actions: read
