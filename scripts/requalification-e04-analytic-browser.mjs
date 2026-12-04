@@ -121,7 +121,7 @@ try {
     await page.waitForFunction(({key,value})=>document.querySelector('[data-testid=param-slider-'+key+']')?.value===String(value),{key,value},{timeout:8000});
     const shown=Number.parseFloat(await page.getByTestId('param-value-'+key).textContent()||'');
     assertClose(shown,value,0.011,'displayed parameter '+key);
-    parameterState[key]=value;
+    parameterState[key==='resistorR'?'resistance':key]=value;
   };
   const resetAndAwaitInitial=async()=>{
     await page.getByTestId('btn-reset').click();
