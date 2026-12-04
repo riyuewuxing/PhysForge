@@ -43,11 +43,12 @@ jobs:
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
-      - name: Browser and video encoder
+      - name: Verify syntax and launch browser
         timeout-minutes: 2
         run: |
+          node --check scripts/requalification-dot-s04-controls.mjs
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
-      - name: Real playback and visual matrix
+      - name: Compact paused native controls and Story (no replay)
         timeout-minutes: 8
         run: node scripts/requalification-dot-s04-controls.mjs
       - uses: actions/upload-artifact@v4
