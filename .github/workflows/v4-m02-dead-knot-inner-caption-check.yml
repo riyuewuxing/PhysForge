@@ -2,7 +2,7 @@ name: V4 M02 actual final native dead-knot worksheet label clearances
 on:
   push:
     branches: ['cloud/v4-dot-m02-dead-knot-live-aligned']
-    paths: ['.github/workflows/v4-m02-dead-knot-inner-caption-check.yml']
+    paths: ['.github/workflows/v4-m02-dead-knot-inner-caption-check.yml', 'scripts/dot-m02-dead-knot-inner-caption-check.mjs']
 permissions:
   contents: read
   actions: read

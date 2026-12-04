@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
-const base='63e45f28efacd4018dd2c90c02071c0c4aa2262d',model='mech-dynamic-equilibrium',stock='dead-knot-triangle';
+const base='e48c74fe6e3bac56d8451f8b50be81875c0d7c4a',model='mech-dynamic-equilibrium',stock='dead-knot-triangle';
 const md='simulations/'+model+'/',out=path.resolve('artifacts/v4-m02-dead-knot-inner-caption-check'),dist=path.resolve('apps/web/dist');
 const params={mode:'dead-knot-rotate',mass:2,baseAngleDeg:37,sweepAngleDeg:37,autoSweep:true},mg=19.6,rad=Math.PI/180;
 fs.mkdirSync(out,{recursive:true});
@@ -233,7 +233,7 @@ async function live(p,r){
  assert.ok(r.trace.pausedFormula.angle<=.05001&&r.trace.pausedFormula.force1<=.00501&&r.trace.pausedFormula.force2<=.00501);
 }
 try{
- assert.equal(git('diff','--name-only',base,'HEAD','--','apps','packages',md+'engine.ts',md+'presets.ts',md+'analysis.ts'),'apps/web/src/components/SimulationStage.tsx','shared live sample patch is unrelated to DiagramIR');
+ assert.equal(git('diff','--name-only',base,'HEAD','--','apps','packages',md+'engine.ts',md+'presets.ts',md+'analysis.ts'),'','no shared or physical changes beyond the already verified current Stage');
  report.stage=git('rev-parse','HEAD:apps/web/src/components/SimulationStage.tsx');
  report.plugin=git('rev-parse','HEAD:'+md+'plugin.ts');
  const a=git('show',base+':'+md+'plugin.ts'),b=git('show','HEAD:'+md+'plugin.ts');
