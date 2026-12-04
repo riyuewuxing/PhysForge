@@ -68,6 +68,15 @@ const coneChannels:readonly TelemetryChannelSpec[]=[
   {key:'coneAngleDeg',label:'真实圆锥半顶角 θ',unit:'°',color:'#fbbf24'}
 ];
 const format=(x:number|null)=>x===null?'\\text{不存在}':x.toFixed(3);
+const staticADominantDisk=(p:ConicalTurntableParams,s:ConicalTurntableState)=>
+  p.mode==='turntable-dual'&&!s.slippingOut&&p.massA*p.radiusA>p.massB*p.radiusB;
+
+// A below-threshold shaft remains to scale (not painted). Expose direction
+// through text only, using the same zero tolerance as force-vector creation.
+export function dominantAWeakBForceCue(p:ConicalTurntableParams,s:ConicalTurntableState,shaftPx:number):string|null{
+  if(!staticADominantDisk(p,s)||!(shaftPx>0&&shaftPx<=4)||Math.abs(s.frictionBN)<=1e-10)return null;
+  return s.frictionBN<0?'f_B 向外':'f_B 向内';
+}
 function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableState,p:ConicalTurntableParams,vp:Viewport,layers:ReadonlySet<string>,autoFbd=false,components=false){
     const m=createWorldMapper(vp),d=turntableDiagram(s,p),paper=vp.theme==='projector';
     const mark=classroomMarkScale(vp.width,vp.height);
@@ -191,6 +200,14 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
             if(p.mode==='turntable-dual')labelAnchors.set('arrow-'+i,{x:(a.x+b.x)/2,y:(a.y+b.y)/2});
             labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+side*Math.sin(ang)*offset,y:(a.y+b.y)/2-side*Math.cos(ang)*offset,text:force?`${p.mode==='conical-pendulum'&&s.rotatingCone&&q.label==='T'?'T (投影)':q.label} = ${Math.hypot(force.force.x,force.force.y).toFixed(2)} N`:(p.mode==='conical-pendulum'&&s.rotatingCone&&q.label==='T'?'T (投影)':q.label),color,font:`bold ${boldPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
           }
+        }else if(role==='friction-b'){
+          const cue=dominantAWeakBForceCue(p,s,lenPx);
+          if(cue){
+            const ux=dx/lenPx,uy=dy/lenPx,side=collinearFlip.has(i)?-1:1,offset=17*mark;
+            labelAnchors.set('arrow-'+i,a);
+            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+side*uy*offset,y:(a.y+b.y)/2-side*ux*offset,
+              text:cue,color,font:`bold ${boldPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
+          }
         }
       }else if(q.kind==='circle'||q.kind==='arc'){
         const c=m.toScreen(q.cx,q.cy),r=m.len(q.r);ctx.setLineDash(q.dashed?[5*mark,5*mark]:[]);
@@ -294,7 +311,10 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
       // Sliding disks already have an external name for each mass. At release
       // both force shafts pass through the block centres, so do not print a
       // second copy of A/B underneath the vector ink.
-      if(s.slippingOut&&q.kind==='block'&&(role==='block-a'||role==='block-b')){
+      // The stock A-dominant static disk also has true force shafts through
+      // these centres; when forces are hidden keep its existing print labels.
+      const staticShafts=staticADominantDisk(p,s)&&s.tensionN>1e-12&&opts?.showForceLabels!==false;
+      if((s.slippingOut||staticShafts)&&q.kind==='block'&&(role==='block-a'||role==='block-b')){
         const {label,...shape}=q;
         return [shape];
       }
