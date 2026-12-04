@@ -122,7 +122,7 @@ try{
  if(key==='m08'){
    report.identityPaint=await page.evaluate(()=>({labels:window.pfBlockIdentity,viewport:JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.springViewport||'null')}));
    const {labels,viewport:v}=report.identityPaint;
-   assert.ok(v&&labels?.m₁&&labels?.m₂,'missing actual identity paint');
+   assert.ok(v&&labels?.['m₁']&&labels?.['m₂'],'missing actual identity paint');
    const ppm=.24*Math.min(v.width,v.height)*v.scale,theta=report.final.inclineDeg*Math.PI/180;
    for(const [id,pos] of [['m₁',report.final.s1],['m₂',report.final.s2+.34]]){
      const text=labels[id],cx=.45*v.width+v.offsetX+ppm*(pos*Math.cos(theta)-.12*Math.sin(theta)),cy=.5*v.height+v.offsetY-ppm*(pos*Math.sin(theta)+.12*Math.cos(theta));
