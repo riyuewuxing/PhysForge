@@ -47,6 +47,7 @@ const report = {
   initial: null,
   story: null,
   afterExit: null,
+  controls: null,
   pageErrors: [],
   externalRequests: []
 };
@@ -167,6 +168,118 @@ try {
   assert.deepEqual(physicalState(afterExit), physicalState(storyState),
     'exiting fullscreen changed the boat physics');
   report.afterExit = { appMode: await appMode(), state: physicalState(afterExit) };
+  // Exact-current shared-host controls affected by the post-run M03 Stage updates:
+  // 1/60 user Step, paused uPlot sample synchronization, actual block-a badge,
+  // follow-entry camera continuity, one further paused Step, and ground restore.
+  const scope = page.getByTestId('uplot-container');
+  if (!await scope.isVisible()) {
+    const expand = page.getByTestId('btn-expand-oscilloscope');
+    if (await expand.isVisible()) await expand.click();
+  }
+  await scope.waitFor({ state: 'attached' });
+  const chartNow = () => scope.evaluate((node) => ({
+    count: Number(node.dataset.sampleCount),
+    t: Number(node.dataset.lastSampleT),
+    channelA: node.dataset.plotChannelA,
+    channelB: node.dataset.plotChannelB
+  }));
+  const syncChart = async (time, count) => {
+    await page.waitForFunction(({ expectedTime, expectedCount }) => {
+      const node = document.querySelector('[data-testid="uplot-container"]');
+      return node && Math.abs(Number(node.dataset.lastSampleT) - expectedTime) < 1e-9
+        && Number(node.dataset.sampleCount) === expectedCount;
+    }, { expectedTime: time, expectedCount: count }, { timeout: 4000 });
+    return chartNow();
+  };
+  const waitTime = (time) => page.waitForFunction((expected) => {
+    const state = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.constrainedRendered || 'null');
+    return state && Math.abs(state.t - expected) < 1e-9;
+  }, time, { timeout: 8000 });
+  const viewNow = () => page.evaluate(() => JSON.parse(
+    document.querySelector('[data-testid="simulation-canvas"]')?.dataset.constrainedViewport || 'null'
+  ));
+  const near = (actual, expected, tolerance, label) => assert.ok(
+    Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
+    label + ': ' + JSON.stringify({ actual, expected, tolerance })
+  );
+  const chartInitial = await syncChart(0, 1);
+  const transport = page.getByTestId('topbar-transport');
+  const stepButton = transport.getByTestId('btn-step');
+  const playButton = transport.getByTestId('btn-play-pause');
+  assert.equal(await playButton.getAttribute('aria-label'), '运行', 'the control proof must start paused');
+
+  await stepButton.click();
+  await waitTime(1 / 60);
+  const firstStep = await stateNow();
+  near(firstStep.t, 1 / 60, 1e-9, 'first user Step advances exactly 1/60 s');
+  const chartFirstStep = await syncChart(1 / 60, 2);
+  await page.screenshot({ path: path.join(OUT, 'boat-current-host-first-step-scope.png') });
+
+  const groundView = await viewNow();
+  await page.getByTestId('btn-tools-menu').click();
+  const frameSelect = page.getByTestId('select-reference-frame');
+  await page.evaluate(() => { window.pfActualFrameBadge = null; });
+  await frameSelect.selectOption('block-a');
+  await page.getByTestId('btn-tools-menu').click();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+  });
+  await page.waitForFunction(() => !!window.pfActualFrameBadge, null, { timeout: 4000 });
+  const frameBadge = await page.evaluate(() => window.pfActualFrameBadge);
+  assert.ok(String(frameBadge).includes('随动参考系锁定:'), 'the actual Canvas follow-frame badge was not painted');
+  const followEntry = await stateNow();
+  assert.deepEqual(physicalState(followEntry), physicalState(firstStep),
+    'selecting block-a follow frame changed the physical state');
+  const followEntryView = await viewNow();
+  near(followEntryView.scale, groundView.scale, 1e-9, 'follow entry scale continuity');
+  near(followEntryView.offsetX, groundView.offsetX, 0.01, 'follow entry x camera continuity');
+  near(followEntryView.offsetY, groundView.offsetY, 0.01, 'follow entry y camera continuity');
+
+  const screenAnchor = (state, view) => {
+    const ppm = 0.24 * Math.min(view.width, view.height) * view.scale;
+    return {
+      x: 0.45 * view.width + view.offsetX + ppm * state.xA,
+      y: 0.50 * view.height + view.offsetY - ppm * state.yA
+    };
+  };
+  const anchorAtEntry = screenAnchor(followEntry, followEntryView);
+  await stepButton.click();
+  await waitTime(2 / 60);
+  const followStep = await stateNow();
+  near(followStep.t, 2 / 60, 1e-9, 'follow-frame Step advances exactly 1/60 s');
+  const chartFollowStep = await syncChart(2 / 60, 3);
+  const followStepView = await viewNow();
+  const anchorAfterStep = screenAnchor(followStep, followStepView);
+  near(anchorAfterStep.x, anchorAtEntry.x, 0.02, 'block-a stays at its follow-entry screen x');
+  near(anchorAfterStep.y, anchorAtEntry.y, 0.02, 'block-a stays at its follow-entry screen y');
+  await page.screenshot({ path: path.join(OUT, 'boat-current-host-follow-step-scope.png') });
+
+  await page.waitForTimeout(120);
+  assert.deepEqual(physicalState(await stateNow()), physicalState(followStep),
+    'paused follow-frame single step continued advancing');
+  const chartWhilePaused = await syncChart(2 / 60, 3);
+  await page.getByTestId('btn-tools-menu').click();
+  await frameSelect.selectOption('ground');
+  await page.getByTestId('btn-tools-menu').click();
+  const groundRestored = await stateNow();
+  assert.deepEqual(physicalState(groundRestored), physicalState(followStep),
+    'returning to ground frame changed the physical state');
+  const groundRestoredView = await viewNow();
+  await page.screenshot({ path: path.join(OUT, 'boat-current-host-ground-restored.png') });
+  report.controls = {
+    initialChart: chartInitial,
+    firstStep: { state: physicalState(firstStep), chart: chartFirstStep },
+    followEntry: { badge: frameBadge, state: physicalState(followEntry), groundView, followView: followEntryView },
+    followStep: {
+      state: physicalState(followStep), chart: chartFollowStep,
+      anchorAtEntry, anchorAfterStep, view: followStepView
+    },
+    pausedAfterStep: { frozen: true, chart: chartWhilePaused },
+    groundRestored: { state: physicalState(groundRestored), view: groundRestoredView }
+  };
+
   assert.deepEqual(report.pageErrors, [], 'browser page errors');
   assert.deepEqual(report.externalRequests, [], 'unexpected network requests');
   report.status = 'BOAT_GENERATED_STOCK_STORY_BEAT_PASS_AUTOMATION_ONLY';
