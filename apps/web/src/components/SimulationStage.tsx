@@ -30,7 +30,7 @@ type ProjectileStagePlugin=typeof import('../../../../simulations/mech-projectil
 type ProjectileSafeRect=import('../../../../simulations/mech-projectile-coupling/diagram.js').SafeRect;
 import type { BlockConveyorParams,BlockConveyorState } from '../../../../simulations/mech-block-conveyor/engine.js';
 import type {InductionParams,InductionState} from '../../../../simulations/em-induction-double-rod/engine.js';
-import { inductionForceReadoutLayout } from '../../../../simulations/em-induction-double-rod/viewport.js';
+import { inductionForceReadoutLayout, isDrivenIdealSingleCapacitor } from '../../../../simulations/em-induction-double-rod/viewport.js';
 type InductionStagePlugin=typeof import('../../../../simulations/em-induction-double-rod/plugin.js').emInductionDoubleRodPlugin;
 type ContactStagePlugin=typeof import('../../../../simulations/mech-block-conveyor/plugin.js').mechBlockConveyorPlugin;
 import type { VerticalCircularParams,VerticalCircularState } from '../../../../simulations/mech-vertical-circular/engine.js';
@@ -2265,11 +2265,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           return {title,other};
         })()
         : undefined;
-      // Share only this paint's model labels with the battery's independent
-      // fallback. Native force layers and every other preset keep their paths.
+      // Share only this paint's labels with the two witnessed E04 fallbacks.
+      // If native forces are enabled the native path still owns all arrows.
+      const inductionFallbackLabelOptIn = p.meta.id === 'em-induction-double-rod' &&
+        ((pm.rodMode === 'single' && pm.circuitLoad === 'battery') || isDrivenIdealSingleCapacitor(pm as InductionParams));
       const inductionFallbackLabels: import('../stage/autoFbdLabelAvoidance.js').FbdLabelRect[] | undefined =
-        p.meta.id === 'em-induction-double-rod' && pm.rodMode === 'single' &&
-        pm.circuitLoad === 'battery' && showFbd && !masked && !layerSet.has('forceVectors') ? [] : undefined;
+        inductionFallbackLabelOptIn && showFbd && !masked && !layerSet.has('forceVectors') ? [] : undefined;
       if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.

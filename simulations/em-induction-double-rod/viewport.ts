@@ -3,6 +3,11 @@ import {inductionDiagramGeometry,inductionFieldPoints,inductionLoadDimensions} f
 import {createInitialState,getEffectiveL2,type InductionParams,type InductionState} from './engine.js';
 import {inductionArrowLength,inductionFieldLabel,inductionLabelSizes,inductionFixedLabelSizes,inductionSecondaryLabelSize} from './visualStyle.js';
 
+/** Exact driven ideal-capacitor regime, including its authored default. */
+export function isDrivenIdealSingleCapacitor(p:InductionParams):boolean {
+  return p.rodMode==='single' && p.circuitLoad==='capacitor' &&
+    p.resistorR===0 && p.rodResistance1===0 && p.externalForce>0 && p.frictionMu===0;
+}
 export type InductionSafeRect={left:number;right:number;top:number;bottom:number};
 
 /** Keep the numeric force readout away from the actual magnetic glyph rows.
