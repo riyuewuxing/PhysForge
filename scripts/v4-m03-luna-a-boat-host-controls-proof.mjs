@@ -204,7 +204,7 @@ try {
   assert.deepEqual(physicalState(groundRestored), physicalState(followStep),
     'returning to ground frame changed the physical state');
   const groundRestoredView = await viewNow();
-  await page.screenshot({ path: path.join(OUT, 'boat-current-host-ground-restored.png'));
+  await page.screenshot({ path: path.join(OUT, 'boat-current-host-ground-restored.png') });
 
   report.firstStep = { state: physicalState(firstStep), chart: chartFirstStep };
   report.followEntry = { badge: frameBadge, state: physicalState(followEntry), groundView, followView: followEntryView };
