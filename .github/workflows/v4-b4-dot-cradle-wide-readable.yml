@@ -2,7 +2,7 @@ name: V4 B4 native cradle wide velocity ink
 on:
   push:
     branches: ['cloud/v4-dot-b4-cradle-wide-readable', 'cloud/v4-visual-requalification-t02-dot']
-    paths: ['.github/workflows/v4-b4-dot-cradle-wide-readable.yml', 'scripts/dot-b4-cradle-wide-readable.mjs', 'docs/v4-b4-cradle-dot-strict-cloud-closure.json']
+    paths: ['.github/workflows/v4-b4-dot-cradle-wide-readable.yml', 'scripts/dot-b4-cradle-wide-readable.mjs']
 permissions:
   contents: read
 jobs:
