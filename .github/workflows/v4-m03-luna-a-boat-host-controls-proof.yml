@@ -1,0 +1,98 @@
+name: V4 M03 Luna-A boat current-host controls proof
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a]
+    paths:
+      - 'scripts/v4-m03-luna-a-boat-host-controls-proof.mjs'
+      - '.github/workflows/v4-m03-luna-a-boat-host-controls-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  boat-host-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify actual M03 test discovery and results
+        run: |
+          mkdir -p artifacts/v4-m03-luna-a-boat-host-controls
+          set +e
+          pnpm exec vitest run \
+            simulations/mech-constrained-velocity/engine.test.ts \
+            simulations/mech-constrained-velocity/diagram-export.test.ts \
+            --reporter=verbose --reporter=json \
+            --outputFile=artifacts/v4-m03-luna-a-boat-host-controls/vitest.json
+          test_status=$?
+          set -e
+          if [ -s artifacts/v4-m03-luna-a-boat-host-controls/vitest.json ]; then
+            node -e '
+              const r=require("./artifacts/v4-m03-luna-a-boat-host-controls/vitest.json");
+              const suites=r.testResults||r.testFiles||[];
+              console.log("M03_TEST_RESULTS",JSON.stringify(suites.map(f=>({
+                name:f.name||f.file,
+                assertions:(f.assertionResults||f.tests||[]).map(a=>({
+                  title:a.fullName||a.name||a.title,status:a.status||a.result,failureMessages:a.failureMessages
+                }))
+              })),null,2));
+            ' || true
+          fi
+          if [ "$test_status" -ne 0 ]; then exit "$test_status"; fi
+          node -e '
+            const r=require("./artifacts/v4-m03-luna-a-boat-host-controls/vitest.json");
+            const suites=r.testResults||r.testFiles||[];
+            const normalize=s=>String(s||"").replaceAll("\\","/");
+            for(const suffix of ["simulations/mech-constrained-velocity/engine.test.ts","simulations/mech-constrained-velocity/diagram-export.test.ts"]){
+              const f=suites.find(x=>normalize(x.name||x.file).endsWith(suffix));
+              if(!f)throw Error("M03 test file not discovered: "+suffix);
+              const assertions=f.assertionResults||f.tests||[];
+              if(!assertions.length||assertions.some(a=>(a.status||a.result)!=="passed"))
+                throw Error("M03 assertions did not all pass: "+suffix+" "+JSON.stringify(assertions));
+              console.log(suffix,"actual passed",assertions.length);
+            }
+          '
+      - name: Typecheck exact web integration
+        run: pnpm --filter @physforge/web typecheck
+      - name: Build exact candidate for Pages subpath
+        run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Prepare cloud browser
+        timeout-minutes: 2
+        run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Exercise current M03 boat follow and paused scope sync
+        timeout-minutes: 6
+        run: |
+          node --check scripts/v4-m03-luna-a-boat-host-controls-proof.mjs
+          node scripts/v4-m03-luna-a-boat-host-controls-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m03-luna-a-boat-host-controls-proof
+          path: artifacts/v4-m03-luna-a-boat-host-controls/
+          if-no-files-found: warn
+          retention-days: 14
