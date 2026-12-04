@@ -1,0 +1,181 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {startDistServer,launchBrowser,selectPreset} from './visual-audit.mjs';
+
+const installPaint=()=>{
+  const proto=CanvasRenderingContext2D.prototype,paints=new WeakMap();
+  const isCanvas=c=>c.dataset.testid==='simulation-canvas';
+  for(const op of ['fillRect','strokeRect','fillText']){
+   const original=proto[op];
+   proto[op]=function(...a){
+    if(isCanvas(this.canvas)){
+     const c=this.canvas,m=this.getTransform(),b=c.getBoundingClientRect(),sx=b.width/c.width,sy=b.height/c.height;
+     const point=(x,y)=>[(m.a*x+m.c*y+m.e)*sx,(m.b*x+m.d*y+m.f)*sy];
+     const box=ps=>({l:Math.min(...ps.map(p=>p[0])),r:Math.max(...ps.map(p=>p[0])),u:Math.min(...ps.map(p=>p[1])),b:Math.max(...ps.map(p=>p[1]))});
+     if(op==='fillRect'&&a[0]===0&&a[1]===0&&Math.abs(a[2]*m.a-c.width)<2&&Math.abs(a[3]*m.d-c.height)<2)paints.set(c,{blocks:[],texts:[]});
+     const p=paints.get(c);
+     if(p&&op==='strokeRect'&&['#38bdf8','#0369a1'].includes(String(this.strokeStyle).toLowerCase())){
+      const [x,y,w,h]=a;p.blocks.push(box([point(x,y),point(x+w,y),point(x,y+h),point(x+w,y+h)]));
+     }
+     if(p&&op==='fillText'){
+      const [t,x,y]=a,mt=this.measureText(t);
+      p.texts.push({t:String(t),font:this.font,...box([point(x-mt.actualBoundingBoxLeft,y-mt.actualBoundingBoxAscent),point(x+mt.actualBoundingBoxRight,y+mt.actualBoundingBoxDescent)])});
+     }
+    }
+    return original.apply(this,a);
+   };
+  }
+  window.pfM05Peek=()=>{
+   const c=document.querySelector('[data-testid=simulation-canvas]');
+   if(!c||!c.dataset.contactRendered||!paints.has(c))return null;
+   const b=c.getBoundingClientRect(),p=paints.get(c);
+   const overlays=Array.from(document.querySelectorAll('[data-testid=fullscreen-title],[data-testid=fullscreen-formula],[data-testid=fullscreen-controls],[data-testid=right-control-panel],[data-testid=floating-scope-dock]')).filter(n=>n.getClientRects().length).map(n=>{const q=n.getBoundingClientRect();return{id:n.dataset.testid,l:q.left-b.left,r:q.right-b.left,u:q.top-b.top,b:q.bottom-b.top};});
+   return {state:JSON.parse(c.dataset.contactRendered),view:JSON.parse(c.dataset.contactViewport),auto:c.dataset.contactAutoFit,paint:p,overlays,css:[b.width,b.height],viewport:[innerWidth,innerHeight],theme:document.documentElement.dataset.theme,wallMs:performance.now()};
+  };
+ };
+
+const cases={
+ 'conveyor-horizontal-startup':{event:4/2.45,theta:0,v:4,a:2.45,m:2},
+ 'conveyor-inclined-downward-break':{event:4/(9.8*(Math.sin(37*Math.PI/180)+.25*Math.cos(37*Math.PI/180))),theta:37,v:-4,m:2},
+ 'conveyor-misconception-positive-friction':{event:5/2.94,theta:0,v:5,a:2.94,m:1.5},
+ 'plank-smooth-ground-momentum':{event:6/2.94,theta:0,v:2,m:2,plank:true}
+};
+const id=process.argv[2],spec=cases[id];assert.ok(spec,'Only M05 four assigned presets');
+const dist='apps/web/dist',out='artifacts/chat-m05/'+id;
+fs.mkdirSync(out,{recursive:true});
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
+assert.equal(build.source,source);
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+ const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(dist,f),hash(fs.readFileSync(f))]];
+});
+assert.equal(build.distSha256,hash(JSON.stringify(walk(dist))));
+assert.equal(build.indexSha256,hash(fs.readFileSync(dist+'/index.html')));
+const report={source,build,id,spec,frames:[],photos:{},matrix:[],errors:[],outside:[],status:'NOT_SIGNED'};
+const {server,origin}=await startDistServer();let browser,context,page;
+const near=(a,b,tol,msg)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=tol,msg+' '+JSON.stringify({a,b,tol}));
+try{
+ browser=await launchBrowser();
+ report.browser=browser.version();
+ context=await browser.newContext({viewport:{width:1280,height:720},locale:'zh-CN',serviceWorkers:'block',recordVideo:{dir:out+'/video',size:{width:1280,height:720}}});
+ page=await context.newPage();
+ await page.addInitScript(installPaint);;
+ page.on('pageerror',e=>report.errors.push(e.message));
+ page.on('request',req=>{if(/^https?:/.test(req.url())&&!req.url().startsWith(origin+'/'))report.outside.push(req.url());});
+ const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+ const peek=()=>page.evaluate(()=>window.pfM05Peek());
+ const visible=id=>page.locator('[data-testid="'+id+'"]:visible');
+ const enter=async()=>{await page.getByTestId('btn-fullscreen-speech').click();await settle();};
+ const exit=async()=>{await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();};
+ const snap=async tag=>{
+  const p=await peek();assert.ok(p&&p.paint.blocks.length===1,tag+' missing actual block paint');
+  const f=tag+'.png';report.photos[f]=hash(await page.screenshot({path:out+'/'+f}));
+  const labels=p.paint.texts.filter(q=>/^(m₁|v[₁₂]=|f₁=|f地=|理想无限支撑|有限承载面|共速锁定|相对滑动|边界)/u.test(q.t));
+  assert.ok(labels.some(q=>q.t==='m₁'),tag+' missing actual block label');
+  const block=p.paint.blocks[0],v=p.view,ppm=.24*Math.min(v.width,v.height)*v.scale,theta=spec.theta*Math.PI/180;
+  const x=.45*v.width+v.offsetX+(p.state.xBlock*Math.cos(theta)-.21*Math.sin(theta))*ppm;
+  const y=.5*v.height+v.offsetY-(p.state.xBlock*Math.sin(theta)+.21*Math.cos(theta))*ppm;
+  near((block.l+block.r)/2,x,2,tag+' actual block x');
+  near((block.u+block.b)/2,y,2,tag+' actual block y');
+  const overlaps=(a,b)=>Math.min(a.r,b.r)-Math.max(a.l,b.l)>2&&Math.min(a.b,b.b)-Math.max(a.u,b.u)>2;
+  const issues=[];
+  for(const q of [block,...labels]){
+   const name=q.t??'block';
+   if(q.l<0||q.u<0||q.r>p.css[0]||q.b>p.css[1])issues.push([name,'clip']);
+   for(const o of p.overlays)if(overlaps(q,o))issues.push([name,o.id]);
+  }
+  for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++)if(overlaps(labels[i],labels[j]))issues.push([labels[i].t,labels[j].t]);
+  return {...p,labels,issues,file:f};
+ };
+ await page.goto(origin+'/PhysForge/?model=mech-block-conveyor');
+ await page.getByTestId('preset-select').waitFor();
+ await selectPreset(page,id,true);
+ await page.waitForFunction(()=>window.pfM05Peek()?.state.t===0);
+ await settle();
+ report.initial=await snap('compact-start-workbench');
+ await enter();report.motionStart=await snap('compact-start-fullscreen');
+ const start=report.motionStart.state;
+ assert.equal(start.t,0);
+ await page.evaluate(()=>{
+  window.pfM05Frames=[];
+  const tick=()=>{const p=window.pfM05Peek(),a=window.pfM05Frames;
+   if(p&&(!a.length||a.at(-1).state.t!==p.state.t))a.push({state:p.state,view:p.view,block:p.paint.blocks[0]??null,wallMs:p.wallMs,css:p.css});
+   window.pfM05RAF=requestAnimationFrame(tick);
+  };tick();
+ });
+ await visible('btn-play-pause').click();
+ await page.waitForFunction(t=>window.pfM05Peek()?.state.t>=t,spec.event+.65,{timeout:30000});
+ await visible('btn-play-pause').click();await settle();
+ report.motionEnd=await snap('compact-post-event-fullscreen');
+ report.frames=await page.evaluate(()=>{cancelAnimationFrame(window.pfM05RAF);return window.pfM05Frames;});
+ const last=report.motionEnd.state;
+ assert.ok(report.frames.length>=12,'insufficient real rendered playback samples');
+ const before=report.frames.findLast(f=>f.state.t<spec.event),after=report.frames.find(f=>f.state.t>=spec.event);
+ assert.ok(before&&after&&after.state.t-before.state.t<.25,'missing event-neighbor samples');
+ assert.ok(report.frames.every(f=>f.block&&f.block.r>f.block.l&&f.block.b>f.block.u),'missing real block during playback');
+ for(const {state:s} of report.frames){
+  near(s.totalMechanicalEnergy-start.totalMechanicalEnergy+s.frictionHeat+s.groundHeat-s.carrierWork,0,1e-6,'work-energy');
+  if(spec.plank)near(2*s.vBlock+4*s.vCarrier,12,1e-7,'momentum');
+ }
+ if(spec.theta){
+  assert.ok(before.state.frictionOnBlockN<0&&after.state.frictionOnBlockN>0,'missing friction reversal');
+  assert.equal(last.coMovingLocked,0);
+  near(last.vBlock,-4-9.8*(Math.sin(37*Math.PI/180)-.25*Math.cos(37*Math.PI/180))*(last.t-spec.event),1e-6,'incline post-crossing v');
+ }else{
+  assert.equal(before.state.coMovingLocked,0);assert.equal(after.state.coMovingLocked,1);
+  near(last.vBlock,spec.v,1e-7,'locked v1');near(last.vCarrier,spec.v,1e-7,'locked v2');
+  near(last.frictionHeat,spec.plank?24:.5*spec.m*spec.v**2,1e-6,'final heat');
+ }
+ report.event={before,after};
+ await exit();assert.deepEqual((await peek()).state,last);
+ report.motionReturn=await snap('compact-post-event-workbench');
+ const setTheme=async target=>{
+  if(await page.locator('html').getAttribute('data-theme')===target)return;
+  const menu=page.getByTestId('btn-tools-menu');
+  if(!await page.getByTestId('tools-menu').isVisible())await menu.click();
+  await page.getByTestId('btn-theme').click();
+  await page.waitForFunction(target=>document.documentElement.dataset.theme===target,target);
+  if(await page.getByTestId('tools-menu').isVisible())await menu.click();
+  await settle();
+ };
+ // Close the actual recorded playback before recording the independent still matrix.
+ const video=page.video();
+ await page.close();await context.close();context=null;
+ const videoPath=await video.path();
+ report.video={file:path.relative(out,videoPath),sha256:hash(fs.readFileSync(videoPath)),size:fs.statSync(videoPath).size};
+ // A second actual browser page uses the same production dist; replay then pause
+ // once, preserving the state across all geometry/theme transitions.
+ context=await browser.newContext({viewport:{width:1280,height:720},locale:'zh-CN',serviceWorkers:'block'});
+ // Reinstall exactly the same passive instrument by saving the function above in
+ // the browser context via the original page's init script (see source below).
+ // For the matrix we use the same native paint instrumentation in installPaint.
+ await context.addInitScript(installPaint);
+ page=await context.newPage();
+ page.on('pageerror',e=>report.errors.push(e.message));
+ page.on('request',req=>{if(/^https?:/.test(req.url())&&!req.url().startsWith(origin+'/'))report.outside.push(req.url());});
+ await page.goto(origin+'/PhysForge/?model=mech-block-conveyor');
+ await page.getByTestId('preset-select').waitFor();await selectPreset(page,id,true);await settle();
+ await visible('btn-play-pause').click();await page.waitForFunction(t=>window.pfM05Peek()?.state.t>=t,spec.event+.65,{timeout:30000});
+ await visible('btn-play-pause').click();await settle();
+ const frozen=(await peek()).state;
+ for(const [w,h] of [[1280,720],[1920,1080],[2560,1440],[3840,2160]]){
+  await page.setViewportSize({width:w,height:h});await settle();
+  for(const theme of ['chalkboard','projector']){
+   await setTheme(theme);assert.deepEqual((await peek()).state,frozen);
+   const a=await snap(w+'-'+theme+'-workbench');report.matrix.push(a);
+   await enter();assert.deepEqual((await peek()).state,frozen);
+   const b=await snap(w+'-'+theme+'-fullscreen');report.matrix.push(b);
+   await exit();assert.deepEqual((await peek()).state,frozen);
+  }
+ }
+ assert.equal(report.matrix.length,16);
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.outside,[]);
+ report.status='CAPTURED_PHYSICS_TRANSITION_MATRIX_NOT_VISUALLY_SIGNED';
+}finally{
+ fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
+ await context?.close();await browser?.close();await new Promise(resolve=>server.close(resolve));
+}
