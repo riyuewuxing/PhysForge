@@ -1,4 +1,4 @@
-name: V4 Chat native classroom motion capture M03 M06 M07
+name: V4 Chat native classroom motion capture M07 label refresh
 on:
   push:
     branches: [cloud/v4-visual-requalification-chat]
@@ -10,7 +10,7 @@ permissions:
   contents: read
   actions: read
 env:
-  PHYSFORGE_MOTION_BASE: '2d48f7fc60259f04358fbfec91e9baf39c6d33c5'
+  PHYSFORGE_MOTION_BASE: '4d4066f37997fb8495ea3222211b060455dd2ad9'
 jobs:
   capture:
     runs-on: ubuntu-latest
@@ -20,38 +20,14 @@ jobs:
       max-parallel: 8
       matrix:
         include:
-          - model: m03
-            preset: boat-dock-winch
-          - model: m03
-            preset: ladder-sliding-wall
-          - model: m03
-            preset: wedge-vertical-rod
-          - model: m03
-            preset: dual-rope-asymmetric
-          - model: m06
-            preset: smooth-dome-derail
-          - model: m06
-            preset: inner-loop-subcritical
-          - model: m06
-            preset: light-rod-full-loop
-          - model: m06
-            preset: inner-loop-critical
-          - model: m06
-            preset: outer-launch-release
-          - model: m06
-            preset: inner-loop-side-turn
           - model: m07
             preset: turntable-friction-flip
           - model: m07
             preset: turntable-breakout
           - model: m07
-            preset: conical-pendulum-steady
-          - model: m07
             preset: turntable-a-dominant
           - model: m07
             preset: turntable-balanced
-          - model: m07
-            preset: conical-pendulum-rest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,9 +44,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
-          name: chat-m06-dist
+          name: chat-t04-m07-projection-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47329351577
+          run-id: 47331023756
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
