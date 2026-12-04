@@ -73,7 +73,7 @@ import type {ThermoCycleMdState} from '../../../../simulations/thermo-cycles-kin
 import type {ThermoGasState} from '../../../../simulations/thermo-piston-gas-laws/engine.js';
 import type {GravityAssistRendezvousState} from '../../../../simulations/stse-gravity-assist-rendezvous/engine.js';
 import type { ClassroomTheme, TelemetrySummary } from '../store/useClassroomStore.js';
-import { isSimulationPluginV3, resolvePluginParams, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle } from '@physforge/sim-sdk';
+import { classroomMarkScale, isSimulationPluginV3, resolvePluginParams, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle } from '@physforge/sim-sdk';
 import type {
   StoryDeck,
   StoryRunner,
@@ -97,6 +97,7 @@ import {
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
 import { fitPendulumPresentation } from '../stage/pendulumPresentation.js';
+import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
@@ -108,6 +109,55 @@ import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryVie
 const LazyThreeStage = React.lazy(() =>
   import('../stage/ThreeStage.js').then((m) => ({ default: m.ThreeStage }))
 );
+
+
+const M11_STOCK_STORY = 'mech-shm-resonance:presets';
+
+function isM11StockComparisonBeat(
+  deck: StoryDeck, beat: StoryDeck['beats'][number], presets: readonly { id: string; name: string }[]
+): boolean {
+  return deck.id === M11_STOCK_STORY && deck.modelId === 'mech-shm-resonance' &&
+    (beat.id === 'small-angle-pendulum-reference' || beat.id === 'large-angle-nonisochronous') &&
+    beat.paramPatch?.mode === 'pendulum-compare' && deck.beats.length === presets.length &&
+    deck.beats.every((item, i) => item.id === presets[i]?.id && item.title === presets[i]?.name &&
+      item.caption === item.title && !item.camera && item.simAction === 'reset-pause' && item.paramTweenMs === 0);
+}
+
+/** Keep the legacy pose where it already fits. In the smaller Story lane the
+ * nearest safe pose joins it continuously, then grows into the full fit. */
+function fitM11StockStoryViewport(viewport: Viewport, length: number, safe: AtomicCameraSafeRect): CameraTransform | null {
+  if (!Number.isFinite(length) || length < .4 || length > 3) return null;
+  const world = pendulumTeachingBounds(length, 'pendulum-compare');
+  const mark = classroomMarkScale(viewport.width, viewport.height);
+  const label = { x: 0, y: 0, leftPx: -117*mark, rightPx: 117*mark, topPx: -40*mark, bottomPx: 10*mark };
+  const origin = worldToScreen(0, 0, viewport);
+  const lo = worldToScreen(world.minX, world.maxY, viewport);
+  const hi = worldToScreen(world.maxX, world.minY, viewport);
+  const over = Math.max(safe.left-Math.min(lo.x,origin.x+label.leftPx), safe.top-Math.min(lo.y,origin.y+label.topPx),
+    Math.max(hi.x,origin.x+label.rightPx)-safe.right, Math.max(hi.y,origin.y+label.bottomPx)-safe.bottom);
+  if (!(over > 0)) return null;
+
+  const nearest = fitAtomicCamera(viewport, world, [label], safe);
+  if (!nearest) return null;
+  const { camera, contentBounds: b } = nearest;
+  const clamp = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
+  const base = {
+    scale: camera.scale,
+    offsetX: camera.offsetX + clamp(viewport.offsetX-camera.offsetX, safe.left-b.left, safe.right-b.right),
+    offsetY: camera.offsetY + clamp(viewport.offsetY-camera.offsetY, safe.top-b.top, safe.bottom-b.bottom),
+  };
+  const full = fitPendulumPresentation(viewport, length, 'pendulum-compare', safe)?.camera;
+  if (!full) return base;
+  const ease = (x: number) => { const t = clamp(x, 0, 1); return t*t*(3-2*t); };
+  const blend = ease(over/24) * ease((safe.right-safe.left-280)/40) * ease((safe.bottom-safe.top-240)/40);
+  // Every world point and fixed-pixel label corner is affine in this
+  // transform. Both endpoints fit the same full, time-independent envelope.
+  return {
+    scale: base.scale+(full.scale-base.scale)*blend,
+    offsetX: base.offsetX+(full.offsetX-base.offsetX)*blend,
+    offsetY: base.offsetY+(full.offsetY-base.offsetY)*blend,
+  };
+}
 
 function getDefaultScopeChannels(
   modelId: string,
@@ -501,6 +551,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const rutherfordFitKeyRef=useRef('');
   const atomicFitKeyRef=useRef('');
   const b1FitAtRef=useRef(-Infinity);
+  const m11StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number } | null>(null);
   const workbenchFitKeyRef=useRef('');
   const workbenchLaneRef=useRef<number|null>(null);
   const b1FitKey=(vp:Viewport)=>{const cur=latestRef.current;return JSON.stringify([cur.resetNonce,vp.width,vp.height,cur.presentationMode,cur.oscilloscopeCollapsed,cur.params.mode,cur.params.fieldScale,cur.params.coilHalfSpanM,cur.params.majorRadiusM,cur.params.mirrorLengthM,cur.params.safetyFactorQ]);};
@@ -519,6 +570,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const initialCamera = fit ? { scale: fit.camera.scale, offsetX: fit.camera.offsetX, offsetY: fit.camera.offsetY } : naturalCamera;
     baseScaleRef.current = Math.max(1e-6, initialCamera.scale);
     userTransformedViewRef.current = false;
+    m11StockStoryCameraRef.current = null;
     workbenchFitKeyRef.current='';workbenchLaneRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
     cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
@@ -944,6 +996,55 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+
+    // Stock compare beats lack authored camera keys. The Story HUD consumes
+    // real Canvas height; re-use the same full pendulum envelope in its lane.
+    const m11Deck = p.meta.id === 'mech-shm-resonance' ? requestedStoryDeckRef.current : undefined;
+    const m11Beat = m11Deck && m11Deck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
+    const m11StockView = m11Deck && m11Beat && pm.mode === 'pendulum-compare' &&
+      latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' && scrub === null &&
+      !showThreeRef.current && !storyCameraTweenRef.current && !userTransformedViewRef.current &&
+      isM11StockComparisonBeat(m11Deck, m11Beat, p.presets);
+    const previousM11Story = m11StockStoryCameraRef.current;
+    const applyM11StoryCamera = (camera: CameraTransform, zoomBase: number) => {
+      cameraRef.current = camera;
+      baseScaleRef.current = zoomBase;
+      viewportRef.current = { ...viewportRef.current, ...camera };
+      setOverlayViewport(viewportRef.current);
+      setZoomPercent(Math.round(100*camera.scale/Math.max(1e-6, zoomBase)));
+    };
+    if (previousM11Story && (!m11StockView || cameraRef.current !== previousM11Story.applied)) {
+      m11StockStoryCameraRef.current = null;
+      // Release only our own automatic transform, never a teacher or keyframe camera.
+      if (!userTransformedViewRef.current && !storyCameraTweenRef.current &&
+          cameraRef.current === previousM11Story.applied && previousM11Story.applied !== previousM11Story.original) {
+        applyM11StoryCamera(previousM11Story.original, previousM11Story.zoomBase);
+      }
+    }
+    if (m11StockView && m11Beat && drawState !== null && !dragModeRef.current) {
+      const v = viewportRef.current;
+      const key = JSON.stringify([m11Beat.id, pm.lengthL, v.width, v.height, v.dpr, latestRef.current.resetNonce]);
+      const prior = m11StockStoryCameraRef.current;
+      if (prior?.key !== key) {
+        const box = canvas.getBoundingClientRect();
+        const shell = canvas.closest('[data-testid="app-shell"]');
+        const read = (id: string) => shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
+        const panel = read('fullscreen-formula'), title = read('fullscreen-title');
+        const controls = read('fullscreen-controls'), hud = read('story-hud');
+        if (panel && title && controls && hud && box.width > 0 && box.height > 0) {
+          const safe = { left: 24, top: Math.max(24, title.bottom-box.top+18),
+            right: Math.min(v.width-24, panel.left-box.left-24),
+            bottom: Math.min(v.height-24, controls.top-box.top-18, hud.top-box.top-18) };
+          const original = prior?.original ?? cameraRef.current;
+          const zoomBase = prior?.zoomBase ?? baseScaleRef.current;
+          const fit = fitM11StockStoryViewport({ ...v, ...original }, Number(pm.lengthL), safe);
+          const applied = fit ?? original;
+          m11StockStoryCameraRef.current = { key, original, applied, zoomBase };
+          if (cameraRef.current !== applied) applyM11StoryCamera(applied, fit ? fit.scale : zoomBase);
+        }
+      }
+    }
+
     const pendulumAutomatic=p.meta.id==='mech-shm-resonance'&&latestRef.current.presentationMode&&
       !userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     if(pendulumAutomatic&&drawState!==null){
