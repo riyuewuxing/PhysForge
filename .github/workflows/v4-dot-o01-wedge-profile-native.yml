@@ -28,13 +28,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
       - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v4
-        with:
-          name: v4-o01-dense-phase-file-exact-web-dist
-          repository: riyuewuxing/PhysForge
-          run-id: 47447690440
-          github-token: ${{ github.token }}
-          path: apps/web/dist
+      - name: Build this scoped wedge variant once
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
       - name: Recover pinned runner CJK
         uses: actions/download-artifact@v4
         with:

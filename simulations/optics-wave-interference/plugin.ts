@@ -312,7 +312,10 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       : undefined;
     const flatContactChrome=flatContactPresentation?.o01FlatContactChrome;
     const flatContactWideFont=flatContactPresentation?.o01FlatContactWideFont;
-    let flatApparatusTop=Infinity,flatPatternTop=Infinity;
+    const positiveWedgeTeaching=p.mode==='thin-film-wedge'&&p.wedgeAngleDeg===.012&&p.refractiveIndexN2===1&&
+      p.wavelengthNm>=500&&p.wavelengthNm<=650;
+    const compactPositiveWedge=positiveWedgeTeaching&&viewport.width<=850;
+    let flatApparatusTop=Infinity,flatPatternTop=Infinity,positiveWedgeTop=Infinity;
     const compactStoryInk:{x:number;y:number;text:string}[]=[];
     const pinCompact=(x:number,y:number,text:string)=>{
       ctx.save();ctx.font=labelFont+'px sans-serif';const width=ctx.measureText(text).width;ctx.restore();
@@ -350,6 +353,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
             const a=m.toScreen(q.x,q.y);
             if(j===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);
             if(flatContactChrome)flatApparatusTop=Math.min(flatApparatusTop,a.y-outlineWidth/2);
+            if(compactPositiveWedge)positiveWedgeTop=Math.min(positiveWedgeTop,a.y-outlineWidth/2);
           });
           ctx.strokeStyle=accent;ctx.lineWidth=outlineWidth;ctx.stroke();
         }else if(v.kind==='text'){
@@ -357,6 +361,8 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
             flatContactChrome&&v.text.startsWith('α=') ? flatContactCaptionIds.angle : 'apparatus-'+i;
           if(gratingLesson&&v.text===GRATING_APERTURE_HEADING&&gratingDimensions?.kind==='text'&&Number.isFinite(gratingBarTop))
             labelPixel(id,m.toX(v.x),gratingApertureHeadingY(m.toY(v.y),m.toY(gratingDimensions.y),gratingBarTop,labelH),v.text);
+          else if(compactPositiveWedge&&v.text==='劈尖剖面 · 厚度夸大'&&Number.isFinite(positiveWedgeTop))
+            labelPixel(id,m.toX(v.x),gratingApertureHeadingY(m.toY(v.y),m.toY(1.52),positiveWedgeTop,labelH),v.text);
           else label(id,v.x,v.y,v.text);
         }else if(v.kind==='rect'){
           const a=m.toScreen(v.x,v.y+v.height),b=m.toScreen(v.x+v.width,v.y);
@@ -380,7 +386,9 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
           labelPixel('ring-ruler',m.toX(center),a.y-labelH/2-4,caption);
         }else label('ring-ruler',center,2.04,caption);
       }
-      else if(p.mode==='thin-film-wedge'){label('thin-end',x0+.14,1.64,'x=0');label('thick-end',x1-.15,1.64,'20 mm');label('wedge-pattern',center,1.83,'等厚干涉俯视图');}
+      else if(p.mode==='thin-film-wedge'){label('thin-end',x0+.14,1.64,'x=0');label('thick-end',x1-.15,1.64,'20 mm');
+        if(compactPositiveWedge)labelPixel('wedge-pattern',m.toX(center),gratingPatternHeadingY(a.y,labelH),'等厚干涉俯视图');
+        else label('wedge-pattern',center,1.83,'等厚干涉俯视图');}
       else if(gratingLesson)labelPixel('angle-domain',m.toX(center),gratingPatternHeadingY(a.y,labelH),GRATING_SCREEN_HEADING);
       else {label('angle-domain',center,1.83,'远场图样 · sin θ');label('angle-note',center,1.65,'非屏上距离');}
     }
@@ -390,7 +398,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       line(-2,baseline,2,baseline,ink);line(-2,baseline,-2,baseline+height,ink);
       line(-2,baseline+height,2,baseline+height,projector?'#cbd5e1':'#334155');
       const denseProfileAxis=isRing&&p.lensRadiusR===.5&&p.refractiveIndexN2===1.8&&p.wavelengthNm>=400&&p.wavelengthNm<=450;
-      if(newton || denseProfileAxis || isFlatWedgeContact(p) || gratingLesson){
+      if(newton || denseProfileAxis || positiveWedgeTeaching || isFlatWedgeContact(p) || gratingLesson){
         // The independent 0/1 intensity column can collide with the first
         // horizontal tick. Move only that column left; keep both axes' anchors.
         ctx.save();ctx.font=labelFont+'px sans-serif';
@@ -447,7 +455,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
         }else labelPixel('axis',m.toX(0),Math.min(m.toY(-1.06),railY-15-labelH/2-3),profile.axis);
         if(pattern)labelPixel('readout',m.toX(.85),b.y+labelH/2+4,opticsReadout(state,p),accent);
         else label('readout',.85,.22,opticsReadout(state,p),accent);
-      }else if(gratingLesson){
+      }else if(gratingLesson||positiveWedgeTeaching){
         const axisY=gratingAxisTitleY(m.toY(-1.06),m.toY(baseline-.11),m.toY(-1.28),labelH);
         labelPixel('axis',m.toX(0),axisY,profile.axis);
         label('readout',.85,.22,opticsReadout(state,p),accent);
