@@ -211,7 +211,7 @@ async function native(page,n){
   report.native.push({file,frame:f,geometry:g});assertNative(f,g);
   if(f.chrome['fullscreen-controls']){
     assert.equal(await page.getByTestId('btn-view-3d-fullscreen').count(),0);
-    assert.equal(await page.getByTestId('btn-play-pause').isDisabled(),true);
+    assert.equal(await page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause').isDisabled(),true);
   }
 }
 async function rgba(page){
@@ -341,21 +341,17 @@ try{
     p=await browser.newPage({viewport:{width:w,height:h},locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block',acceptDownloads:true});
     guard(p,local.origin);await p.addInitScript(install);await load(p,local.origin);return p;
   };
-  await phase('compact',async()=>{
+  // R1 already retained the exact studio, compact chalkboard fullscreen,
+  // and 4K projector originals and complete studio F. Fill only these gaps.
+  await phase('compactProjectorAndReturn',async()=>{
     const tab=await page(1024,576);
-    await native(tab,'1024x576-chalkboard-studio-grating');await full(tab,true);
-    await native(tab,'1024x576-chalkboard-fullscreen-grating');await full(tab,false);
-    await theme(tab,'projector');await full(tab,true);
-    await native(tab,'1024x576-projector-fullscreen-grating');await full(tab,false);await state(tab);
-  });
-  await phase('projector4k',async()=>{
-    const tab=await page(3840,2160);
-    await theme(tab,'projector');await full(tab,true);
-    await native(tab,'3840x2160-projector-fullscreen-grating');await full(tab,false);await state(tab);
-  });
-  await phase('studioControls',async()=>{
-    const tab=await page(1280,720);
-    await native(tab,'1280x720-chalkboard-studio-grating');await controls(tab);
+    await theme(tab,'projector');await state(tab);
+    await full(tab,true);await native(tab,'1024x576-projector-fullscreen-grating');
+    const locked=await state(tab),held=await get(tab);
+    assert.equal(held.viewport[0],1024);assert.equal(held.viewport[1],576);
+    await full(tab,false);
+    const restored=await state(tab);assert.deepEqual(restored,locked);
+    report.controls.fullscreenReturn={unchanged:true,viewport:held.viewport};
   });
   await phase('staticStory',async()=>{
     const tab=await page(1280,720);
@@ -365,11 +361,13 @@ try{
     await beat.click();await state(tab);await settle(tab);
     assert.equal(await beat.getAttribute('aria-current'),'step');
     assert.match(await tab.getByTestId('story-caption').innerText(),/光栅缺级现象/);
-    assert.equal(await tab.getByTestId('btn-play-pause').isDisabled(),true);
+    assert.equal(await tab.getByTestId('fullscreen-controls').getByTestId('btn-play-pause').isDisabled(),true);
     report.controls.story={progress:await tab.getByTestId('story-progress').innerText(),caption:await tab.getByTestId('story-caption').innerText(),
       sameStaticState:await state(tab),original:await shot(tab,'1280x720-static-grating-story-beat')};
     await tab.getByTestId('btn-toggle-story').click();
-    await hud.waitFor({state:'detached'});await full(tab,false);await state(tab);
+    await hud.waitFor({state:'detached'});await full(tab,false);
+    assert.deepEqual(await state(tab),report.controls.story.sameStaticState);
+    report.controls.story.exactReturn=true;
   });
   assert.deepEqual(report.pageErrors,[]);assert.deepEqual(report.consoleErrors,[]);assert.deepEqual(report.external,[]);
   report.status=report.errors.length?'HOLD_ONE_OR_MORE_WITNESSES_RETAINED':'PASS_CAPTURE_AND_DIRECTED_CONTROLS_PENDING_HUMAN_VISUAL_REVIEW';
