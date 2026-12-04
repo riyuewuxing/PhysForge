@@ -51,9 +51,9 @@ export function chaseSafeRect(width:number,height:number,occlusion?:{right?:numb
 }
 function carText(x:number,v:number){return 'x='+x.toFixed(2)+' m · v='+v.toFixed(2)+' m/s';}
 function chaseLabelPadding(s:KinematicsChaseState){
-  // 13 px monospace labels use their measured glyph width in the safe camera.
+  // Camera padding reserves half the 13 px monospace label width on either side of a car.
   const chars=Math.max(carText(s.xA,s.vA).length,carText(s.xB,s.vB).length);
-  return {x:Math.max(104,Math.ceil(chars*7.8)+12),top:26,bottom:32+17*Math.max(0,s.events.length-1)};
+  return {x:Math.max(104,Math.ceil(chars*4.3)+12),top:26,bottom:32+17*Math.max(0,s.events.length-1)};
 }
 export function chaseBoundsInViewport(s:KinematicsChaseState,p:KinematicsChaseParams,v:Viewport,safe:ChaseSafeRect):boolean{
   const b=chaseSceneLayout(s,p),m=createWorldMapper(v),pad=chaseLabelPadding(s);
