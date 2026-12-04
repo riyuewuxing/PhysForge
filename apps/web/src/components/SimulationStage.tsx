@@ -3362,7 +3362,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     '#4ade80': '#166534', '#fb7185': '#be123c'
   };
   const scopeColor = (color: string) => theme === 'projector' && semanticScope ? paperColors[color] ?? '#334155' : color;
-  const m07MixedScope = m07TensionEnergyScopeStyle(plugin.meta.id,params.mode,theme,channelA,channelB);
+  const m07MixedScope = m07TensionEnergyScopeStyle(turntableStage,params.mode,theme,channelA,channelB);
   const scopeColorA = m07MixedScope?.a ?? scopeColor(specA?.color ?? '#38bdf8');
   const scopeColorB = m07MixedScope?.b ?? scopeColor(specB?.color ?? '#f472b6');
 

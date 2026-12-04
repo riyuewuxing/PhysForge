@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser} from './visual-audit.mjs';
 
-const productBase='54902e6c15bf87b347dcd4746564dae83b13d884';
+const productBase='68c2f93195fcb504e609f2e543abb6595b34a585';
 const olderProduct='65477b8121dbd20c53f926c6daf8438962d33a2d';
 const model='optics-wave-interference',preset='grating-missing-order-3';
 const out='artifacts/grating-custom-f-luna-b';
@@ -27,6 +27,7 @@ function seal(){
   assert.deepEqual(git('diff','--name-only',productBase,src).split('\n').sort(),files.sort(),'no shared/host/physics/export delta');
   const closure=[...['engine.ts','sceneGeometry.ts','presets.ts','flatContactCaptions.ts','gratingClassroomLayout.ts','plugin.ts'].map(x=>sceneOnly+x),
     'apps/web/src/components/SimulationStage.tsx','apps/singlefile-exporter/src/SingleFileApp.tsx','apps/singlefile-exporter/export.mjs',
+    'simulations/mech-conical-turntable/scopeStyle.ts',
     'apps/singlefile-exporter/src/index.css','packages/sim-sdk/src/visualKit.ts','pnpm-lock.yaml'];
   report.closure=Object.fromEntries(closure.map(f=>[f,[git('rev-parse',productBase+':'+f),git('rev-parse',src+':'+f)]]));
   const affected=new Set([sceneOnly+'gratingClassroomLayout.ts',sceneOnly+'plugin.ts']);
@@ -37,8 +38,9 @@ function seal(){
     'apps/singlefile-exporter','packages/sim-sdk','pnpm-lock.yaml').split('\n');
   assert.deepEqual(diffs,['apps/singlefile-exporter/src/SingleFileApp.tsx']);
   assert.equal(git('rev-parse',olderProduct+':apps/singlefile-exporter/src/SingleFileApp.tsx'),'1b9f5c11ffc577c31988890e084d7f470f07a321');
-  assert.equal(report.closure['apps/singlefile-exporter/src/SingleFileApp.tsx'][0],'02689189d1696766be3028bec5fecd34ae544a87');
-  report.retainedRelevantDelta='Only canonical M07-specific scope styling changes the standalone host; O01 has no timed scope. Matching raw negatives also scored live.';
+  assert.equal(report.closure['apps/singlefile-exporter/src/SingleFileApp.tsx'][0],'3a8df5f895209e2e7da85d040cbf241dbacaa0a3');
+  assert.equal(report.closure['simulations/mech-conical-turntable/scopeStyle.ts'][0],'9ffc83278369f700dda94cb4120c581ad269f523');
+  report.retainedRelevantDelta='Canonical M07 guarded scope styling is the only standalone host difference from the older O01 file. The official isolation guard is unchanged and O01 has no timed scope. Matching raw negatives also scored live.';
   const old=fs.readFileSync(retainedHtml),j=fs.readFileSync(path.join(retained,'report.json')),fresh=fs.readFileSync(file);
   assert.equal(old.length,2163438);assert.equal(dig(old),'04837dbeba7dbebdddfa2d5d89cdc2b0adf788eeef2cd3bbb6b8364f260d23c8');
   assert.equal(dig(j),'7c27c9c5de04aa762ab33064eb1883653ff06949d2e80db6530936d6efef20b3');
@@ -47,8 +49,9 @@ function seal(){
   assert.equal(prior.rows.length,4);
   for(const row of prior.rows)assert.equal(dig(fs.readFileSync(path.join(retained,row.file))),row.sha256);
   assert.ok(fresh.length>0&&fresh.length<3*1024*1024);
+  assert.equal(fresh.includes('mech-conical-turntable'),false,'final ordinary O01 file must not contain the unrelated M07 model ID');
   report.files={before:{file:name,sha256:dig(old),bytes:old.length,run:47410004405,artifact:15880443136},
-    current:{file:name,sha256:dig(fresh),bytes:fresh.length,stockArguments:['--model='+model,'--preset='+preset]}};
+    current:{file:name,sha256:dig(fresh),bytes:fresh.length,unrelatedM07:false,stockArguments:['--model='+model,'--preset='+preset]}};
   return prior;
 }
 

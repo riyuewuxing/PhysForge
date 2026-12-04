@@ -808,7 +808,7 @@ export const SingleFileApp: React.FC = () => {
     const contactPair=contactSlice&&((channelA==='vBlock'&&channelB==='vCarrier')||(channelA==='vCarrier'&&channelB==='vBlock'));
     const colors:Record<string,string>={'#38bdf8':'#0369a1','#fbbf24':'#92400e','#f472b6':'#9d174d','#4ade80':'#166534'};
     const paint=(c:string)=>measuredScope&&theme==='projector'?colors[c]??'#334155':c;
-    const m07Mixed = m07TensionEnergyScopeStyle(targetPlugin.meta.id,params.mode,theme,channelA,channelB);
+    const m07Mixed = m07TensionEnergyScopeStyle(turntableSlice,params.mode,theme,channelA,channelB);
     const inkA=m07Mixed?.a??paint(specA?.color??'#38bdf8');
     const inkB=m07Mixed?.b??paint(specB?.color??'#f472b6');
     wrap.dataset.scopeUnits=split?'separate':'shared';
