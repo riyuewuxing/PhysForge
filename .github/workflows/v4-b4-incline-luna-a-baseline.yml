@@ -1,0 +1,53 @@
+name: V4 B4 incline stock native baseline Luna A
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-b4-incline']
+    paths: ['.github/workflows/v4-b4-incline-luna-a-baseline.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-incline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Fetch and use sealed Pages dist only, no Web rebuild
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Fetch verified Noto font fixture from same build
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Install verified browser font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - run: node --check scripts/dot-b4-incline-current-native.mjs && node scripts/dot-b4-incline-current-native.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b4-incline-luna-a-native-baseline
+          path: artifacts/v4-b4-incline-luna-a/
+          if-no-files-found: warn
+          retention-days: 30
