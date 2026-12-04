@@ -45,3 +45,6 @@ Use existing model-specific contracts and actual evidence. One production build 
 - Luna用户暂停；远端321a2091采证更新，实际进程UNKNOWN，不自行恢复或派发。Dot冻结。九模型剩余整体验收由Sol保留，严格数量未增加。
 
 - 簇003 Turn1：M04 Sol集成ac561dc7，42/42 CI及75/75定向测试、4预设独立证据核验完成。Hydrogen后续独立任务 PF-V4-H-M10-STRICT-05（M10四预设严格A–G剩余），[任务书](V4_HYDROGEN_M10_STRICT_FOLLOWUP.md)，基线ac561dc7，待用户发送/启动确认；Sol不并行修改M10模型，保留共享宿主集成权。Luna/Dot不恢复。
+
+## 簇003 Turn2 用户恢复授权（当前）
+- 用户明确告知 Luna 额度恢复、原任务正在继续；不再按旧暂停状态禁止其继续。远端已观察300c05aa阶段提交（M08独立采证脚本），尚无STOPPED回执，保留其原任务与分支、不重派；Sol不覆盖Luna阶段工作，M04已集成后由Sol负责产品与严格验收，待Luna原任务正式交付再增量协调。用户确认 Hydrogen PF-V4-H-M10-STRICT-05已开始，远端新分支尚未推送；不将未知本地状态视为空闲，不重复派工，Sol避开M10独占模型路径。Dot仍冻结。
