@@ -111,6 +111,32 @@ try{
      assert.ok(ratio>.25&&ratio<.78,'observed playback rate ratio '+ratio);
      c.checks.rateRatio=ratio;await speed.selectOption('1');
      const groundState=await state(),groundView=await view();
+     const ruler=page.getByTestId('btn-tool-ruler'),protractor=page.getByTestId('btn-tool-protractor');
+     const overlay=page.getByTestId('ruler-toolbox-overlay');
+     const expectedRuler=key==='m01'?'Δx=2.000 m · 竖向示意':'L=2.000 m (Δx=2.00, Δy=0.00)';
+     const expectedAngle=key==='m01'?'图示角 45.0°':'45.0°';
+     const checkMeasure=async(tool,pts)=>{
+       const v=await view(),ppm=.24*Math.min(v.width,v.height)*v.scale;
+       const handles=overlay.locator('circle.pointer-events-auto');
+       assert.equal(await handles.count(),pts.length);
+       const positions=[];
+       for(let i=0;i<pts.length;i++){
+         const node=handles.nth(i),cx=Number(await node.getAttribute('cx')),cy=Number(await node.getAttribute('cy'));
+         near(cx,.45*v.width+v.offsetX+pts[i][0]*ppm,.75,tool+' world x '+i);
+         near(cy,.5*v.height+v.offsetY-pts[i][1]*ppm,.75,tool+' world y '+i);
+         positions.push({cx,cy});
+       }
+       const label=await page.getByTestId(tool+'-measurement').textContent();
+       assert.equal(label,tool==='ruler'?expectedRuler:expectedAngle);
+       return {view:v,positions,label};
+     };
+     const rulerWorld=[[-1,.4],[1,.4]],angleWorld=[[1.2,0],[0,0],[.9,.9]];
+     await ruler.click();await settle();
+     c.checks.rulerGround=await checkMeasure('ruler',rulerWorld);
+     await protractor.click();await settle();
+     c.checks.angleGround=await checkMeasure('protractor',angleWorld);
+     await ruler.click();await settle();
+     assert.deepEqual(await state(),groundState,'measurement tool changed physics');
      await page.getByTestId('btn-tools-menu').click();
      const select=page.getByTestId('select-reference-frame');
      await page.evaluate(()=>{window.pfActualFrameBadge=null});
@@ -144,9 +170,16 @@ try{
      near(movedView.offsetY-ppm*originAfter.y,followView.offsetY-ppm*originAtEntry.y,.02,'tracked point y drift');
      c.checks.followStep={state:followState,view:movedView,originAfter,ppm};
      await photo('reference-follow-step.png');
+     c.checks.rulerFollow=await checkMeasure('ruler',rulerWorld);
+     await photo('measurement-ruler-follow.png');
+     await protractor.click();await settle();c.checks.angleFollow=await checkMeasure('protractor',angleWorld);
+     await photo('measurement-angle-follow.png');
+     assert.deepEqual(await state(),followState,'measurement in follow changed physics');
      await page.getByTestId('btn-tools-menu').click();await select.selectOption('ground');await page.getByTestId('btn-tools-menu').click();await settle();
      assert.deepEqual(await state(),followState,'ground return changed physics');
      c.checks.groundRestored={state:await state(),view:await view()};
+     c.checks.angleGroundRestored=await checkMeasure('protractor',angleWorld);
+     await protractor.click();await settle();
      await photo('reference-ground.png');
      await reset();c.checks.reset={state:await state(),chart:await chart()};
      if(index===0&&key!=='m01'){

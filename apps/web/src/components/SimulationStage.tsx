@@ -3503,7 +3503,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         <RulerToolboxOverlay
           activeTool={measureTool}
           rulerRecoveryBounds={contactStage?contactSafeRef.current?.safe:verticalStage?verticalSafeRef.current?.safe:undefined}
-          measurementSpace={orbitScope?{kind:'metric',factor:1,unit:params.mode==='binary-lagrange'?'a':'r₁'}:capacitorStage?{kind:'vertical',factor:1000/DISPLAY_LENGTH_PER_M,unit:'mm'}:acStage&&params.mode==='oscilloscope-lissajous'?{kind:'metric',factor:CRT_CM_PER_DRAW_UNIT,unit:'cm'}:acStage&&(params.mode==='ac-square-wave'||params.mode==='ac-sine-wave')?{kind:'horizontal',factor:1,unit:'m'}:undefined}
+          measurementSpace={chaseScope?{kind:'horizontal',factor:1,unit:'m'}:orbitScope?{kind:'metric',factor:1,unit:params.mode==='binary-lagrange'?'a':'r₁'}:capacitorStage?{kind:'vertical',factor:1000/DISPLAY_LENGTH_PER_M,unit:'mm'}:acStage&&params.mode==='oscilloscope-lissajous'?{kind:'metric',factor:CRT_CM_PER_DRAW_UNIT,unit:'cm'}:acStage&&(params.mode==='ac-square-wave'||params.mode==='ac-sine-wave')?{kind:'horizontal',factor:1,unit:'m'}:undefined}
           viewport={(contactStage||verticalStage)?viewportRef.current:overlayViewport}
           frameOrigin={computeEffectiveViewport((contactStage||verticalStage)?viewportRef.current:overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).projectionOrigin}
         />
