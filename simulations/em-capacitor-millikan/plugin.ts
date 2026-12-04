@@ -1,6 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
-import {capacitorLayout,capacitorInitialView,fitCapacitorViewport,capacitorBoundsFit,capacitorContentBounds} from './layout.js';
+import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, isOpenDistanceStudy } from './layout.js';
 import { capacitorMillikanPresets } from './presets.js';
 import {
   checkInvariants,
@@ -172,13 +172,15 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
   },
   exportDiagramIR:(state,p)=>{
     const m=computeCapacitorMetrics(p),g=capacitorGeometry(p),d=g.halfD;
+    // In this comparison P sits between two field strokes. Center its caption there.
+    const centerProbeLabel=isOpenDistanceStudy(p);
     const primitives:DiagramPrimitive[]=[
       {kind:'line',x1:g.topLeft,y1:d,x2:g.topRight,y2:d,strokeWidth:3},
       {kind:'line',x1:-1.5,y1:-d,x2:1.5,y2:-d,strokeWidth:3},
       {kind:'text',x:g.topRight,y:d+.17,text:'上板 '+m.phiTopV.toFixed(1)+' V',align:'end'},
       {kind:'text',x:-1.5,y:-d-.22,text:'下板 '+m.phiBottomV.toFixed(1)+' V'},
       {kind:'circle',cx:g.probeX,cy:-d+p.probeFracP*2*d,r:.035,fill:true},
-      {kind:'text',x:g.probeX-.1,y:-d+p.probeFracP*2*d+.15,text:'P '+m.phiPV.toFixed(1)+' V',align:'end'},
+      {kind:'text',x:centerProbeLabel?g.probeX:g.probeX-.1,y:-d+p.probeFracP*2*d+.15,text:'P '+m.phiPV.toFixed(1)+' V',align:centerProbeLabel?'middle':'end'},
       {kind:'text',x:0,y:d+.45,text:'d='+p.distanceMm+' mm · S/S₀='+p.areaRatioS.toFixed(2),align:'middle'}
     ];
     if(p.dielectricEr>1)primitives.push({kind:'rect',x:g.left,y:-d,width:g.right-g.left,height:2*d,hatch:true});
@@ -216,8 +218,8 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
       const count=Math.max(2,Math.min(6,Math.floor(mapper.len(g.right-g.left)/21)));
       if(polarity)for(let i=0;i<count;i++){
         const x=g.left+(i+1)*(g.right-g.left)/(count+1),pt=mapper.toScreen(x,y);
-        pt.y+=top?8:-8;
-        ctx.fillStyle=c;ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(polarity>0?'+':'−',pt.x,pt.y);
+        pt.y+=top?layout.glyphOffset:-layout.glyphOffset;
+        ctx.fillStyle=c;ctx.font=layout.glyphFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(polarity>0?'+':'−',pt.x,pt.y);
       }
     };
     ctx.save();
@@ -261,7 +263,7 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
       ctx.beginPath();ctx.arc(meter.x,meter.y,r,0,Math.PI*2);ctx.fill();ctx.stroke();
       for(let k=0;k<=8;k++){const angle=(-90+k*10)*Math.PI/180;ctx.strokeStyle=muted;ctx.beginPath();ctx.moveTo(meter.x+r*.76*Math.cos(angle),meter.y+r*.76*Math.sin(angle));ctx.lineTo(meter.x+r*.89*Math.cos(angle),meter.y+r*.89*Math.sin(angle));ctx.stroke();}
       const angle=(state.electrometerAngleDeg-90)*Math.PI/180;ctx.strokeStyle=rose;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(meter.x,meter.y);ctx.lineTo(meter.x+r*.72*Math.cos(angle),meter.y+r*.72*Math.sin(angle));ctx.stroke();
-      ctx.fillStyle=ink;ctx.font='bold 12px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(m.voltageV.toFixed(0)+' V',meter.x,meter.y+r*.46);ctx.restore();
+      ctx.fillStyle=ink;ctx.font=layout.meterValueFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(m.voltageV.toFixed(0)+' V',meter.x,meter.y+r*.46);ctx.restore();
 
     }
     ctx.textAlign='center';ctx.textBaseline='middle';
