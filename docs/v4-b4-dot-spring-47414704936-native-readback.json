@@ -1,0 +1,149 @@
+{
+  "status": "CURRENT_NATIVE_VISUAL_AND_ONE_INPUT_PASS_NOT_STRICT",
+  "preset": "ideal-spring-oscillator",
+  "model": "builder-mechanics-lab",
+  "run": 47414704936,
+  "artifact": 15885005166,
+  "zipSHA256": "fcf2ed1ec62d0eb8a51b8d1955c7c1031a4af181da4b8c542cb142bb9dd9714d",
+  "review": "Four native sources read after verifying ZIP CRC, individual SHA and true sizes; 22/20px in 4K confirmed, 20→40 N/m mouse changes actual ω to 6.325 rad/s and paused one actual Step matches the analytical x and v. Stock was reset before all visual checks. Prior continuous full period 47200938010/15771497389 reused; spring F Story, file export and secondary application interactions remain scoped gaps.",
+  "results": {
+    "stockHead": "8c31ef2d3563bd5d22738604a5b6d2989319b5dd",
+    "browser": "158.0.8127.88",
+    "distSHA256": "77bc54593c2ca0f8e161e31d8f17148df1d74790c9c5ba729042e84e4ee3ca90",
+    "indexSHA256": "5bedb29e32782cacee6e70fea4b4cd20abf3ffe95440eb24010acadf4b3bc3a5",
+    "actualInput": {
+      "value": 40,
+      "paint": {
+        "t": 0.016666666666666666,
+        "scenario": "spring-oscillator",
+        "kineticEnergy": 0.34593811767783306,
+        "potentialEnergy": 33.25606188232218,
+        "totalMomentumX": -0.8317909805688363,
+        "primaryX": 0.7930619832156837,
+        "primaryVx": -0.8317909805688363,
+        "springPotentialEnergy": 30.90406188232218,
+        "springMechanicalEnergy": 31.25000000000001,
+        "constraintTensionN": 0,
+        "rapierActive": 0,
+        "engineUnavailable": 0
+      },
+      "events": [
+        {
+          "trusted": true,
+          "value": 40
+        }
+      ],
+      "formula": "6.325"
+    },
+    "native": [
+      {
+        "file": "1280x720-chalkboard.png",
+        "sha256": "5c5e4995d33eac6e9e06f909d8930f6fa91f3a18c93f96bb1d9a6a8ee73ef36b",
+        "viewport": [
+          1280,
+          720
+        ],
+        "theme": "chalkboard",
+        "ink": [
+          {
+            "font": "bold 13px system-ui, sans-serif",
+            "text": "弹簧振子 vₓ=0.00 m/s",
+            "l": 682.84055453815,
+            "r": 826.9914944795562,
+            "t": 308.04993227990974,
+            "b": 323.04993227990974
+          },
+          {
+            "font": "bold 13px \"PhysForge B4 Classroom Han\", system-ui, sans-serif",
+            "text": "引擎状态：理想简谐运动解析流",
+            "l": 19,
+            "r": 201.0001983642578,
+            "t": 91,
+            "b": 106
+          }
+        ]
+      },
+      {
+        "file": "1920x1080-projector.png",
+        "sha256": "4a4e5bca9a171df9ac681e1fe17193892d3c81a263f87c4a979f084c0d9476cb",
+        "viewport": [
+          1920,
+          1080
+        ],
+        "theme": "projector",
+        "ink": [
+          {
+            "font": "bold 15px system-ui, sans-serif",
+            "text": "弹簧振子 vₓ=0.00 m/s",
+            "l": 1093.6789195068898,
+            "r": 1259.7765147217335,
+            "t": 468.1256743792327,
+            "b": 485.1256743792327
+          },
+          {
+            "font": "bold 14px \"PhysForge B4 Classroom Han\", system-ui, sans-serif",
+            "text": "引擎状态：理想简谐运动解析流",
+            "l": 19,
+            "r": 214.99920654296875,
+            "t": 106.78125,
+            "b": 122.78125
+          }
+        ]
+      },
+      {
+        "file": "2560x1440-chalkboard.png",
+        "sha256": "ea232067e89b4c24588fcc131ab27e2af9f2d3317f0a0cfb2aa5fe7ee4fbfb20",
+        "viewport": [
+          2560,
+          1440
+        ],
+        "theme": "chalkboard",
+        "ink": [
+          {
+            "font": "bold 17px system-ui, sans-serif",
+            "text": "弹簧振子 vₓ=0.00 m/s",
+            "l": 1484.1554702738124,
+            "r": 1672.1987441995936,
+            "t": 630.551585778781,
+            "b": 649.551585778781
+          },
+          {
+            "font": "bold 16px \"PhysForge B4 Classroom Han\", system-ui, sans-serif",
+            "text": "引擎状态：理想简谐运动解析流",
+            "l": 20,
+            "r": 243.00039672851562,
+            "t": 120.4375,
+            "b": 138.4375
+          }
+        ]
+      },
+      {
+        "file": "3840x2160-projector.png",
+        "sha256": "32ade32d2d1937a07f991a99726a2379c52e607567a89358fb772fdcb562fbf3",
+        "viewport": [
+          3840,
+          2160
+        ],
+        "theme": "projector",
+        "ink": [
+          {
+            "font": "bold 22px system-ui, sans-serif",
+            "text": "弹簧振子 vₓ=0.00 m/s",
+            "l": 2291.524237402231,
+            "r": 2533.933722265512,
+            "t": 943.8274012415353,
+            "b": 966.8274012415353
+          },
+          {
+            "font": "bold 20px \"PhysForge B4 Classroom Han\", system-ui, sans-serif",
+            "text": "引擎状态：理想简谐运动解析流",
+            "l": 20,
+            "r": 298.99981689453125,
+            "t": 133.65625,
+            "b": 155.65625
+          }
+        ]
+      }
+    ]
+  }
+}
