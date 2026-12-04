@@ -1634,7 +1634,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const rippleDeck=p.meta.id==='wave-2d-ripple-fdtd'?requestedStoryDeckRef.current:null;
     const rippleBeat=rippleDeck&&rippleDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const rippleStockStory=!!rippleDeck&&rippleDeck.id==='wave-2d-ripple-fdtd:presets'&&
-      rippleBeat?.id==='fdtd-single-slit-diffraction'&&rippleBeat.simAction==='reset-pause'&&!rippleBeat.camera&&
+      rippleBeat?.id==='fdtd-single-slit-diffraction'&&rippleBeat.simAction==='reset-pause'&&pm.mode==='single-slit'&&!rippleBeat.camera&&
       pm.mode==='single-slit'&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const priorRippleStory=rippleStockStoryCameraRef.current;
