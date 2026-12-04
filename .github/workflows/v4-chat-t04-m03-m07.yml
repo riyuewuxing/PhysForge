@@ -1,12 +1,10 @@
 name: V4 Chat Turn 4 M03 M07 integration
 on:
+  workflow_dispatch:
   push:
     branches: ['cloud/v4-visual-requalification-chat']
     paths:
-      - '.github/workflows/v4-chat-t04-m03-m07.yml'
-      - 'scripts/requalification-chat-hydrogen-m03.mjs'
       - 'simulations/mech-constrained-velocity/**'
-      - 'scripts/requalification-chat-hydrogen-m07.mjs'
       - 'simulations/mech-conical-turntable/**'
 permissions:
   contents: read
