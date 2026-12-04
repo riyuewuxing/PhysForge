@@ -8,13 +8,14 @@ import {launchBrowser} from './visual-audit.mjs';
 
 const STOCK='transverse-slope-rule',MODEL='wave-vibration-coupling';
 const OUT=path.resolve('artifacts/v4-w01-luna-a-slope-file-ink'),DIR=path.resolve('artifacts/w01-r1');
-const oldFile=path.join(DIR,'w01-slope-user-json.html'),preset=path.join(DIR,'w01-user-export-preset.json'),newFile=path.join(OUT,'w01-slope-file-text-lanes.html');
-const oldFileSha='3cb9c9242ff19d65174eb6358f9b53d8c79a1044b07c83ef3cff8ad675680b50',presetSha='5d8b0f135f4d734d5c37b7bf8f40f3c9250138a3094577abd4c00ae410310aa2';
+const oldFile=path.resolve('artifacts/w01-file-v1/w01-slope-file-text-lanes.html'),preset=path.join(DIR,'w01-user-export-preset.json'),newFile=path.join(OUT,'w01-slope-file-final-text-lanes.html');
+const oldFileSha='1e322bd8d84242df07242f7a00f97d9ed3a4dfca8fa22969661f7f7560aee349',presetSha='5d8b0f135f4d734d5c37b7bf8f40f3c9250138a3094577abd4c00ae410310aa2';
 const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const keys=['-4','-3','-2','-1','0','1','2','3','4','0.60','-0.60'];
-const report={phase:'preflight',source:git('rev-parse','HEAD'),diagram:git('rev-parse','HEAD:simulations/wave-vibration-coupling/diagram.ts'),model:MODEL,preset:STOCK,clippedOriginal:[47415516675,15885160862],runs:{},native:{}};
+const report={phase:'preflight',source:git('rev-parse','HEAD'),diagram:git('rev-parse','HEAD:simulations/wave-vibration-coupling/diagram.ts'),model:MODEL,preset:STOCK,clippedOriginal:[47415516675,15885160862],sealedStockAndFrequencyNegative:[47416981328,15885001400],runs:{},native:{}};
 const near=(a,b,id,e=2e-9)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=e,id+': '+JSON.stringify({a,b,e}));
+const every=fn=>Promise.all(Object.entries(fn).map(([k,f])=>f()));
 const settle=p=>p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
 const wait=(p,t,f)=>p.waitForFunction(({t,f})=>{const s=JSON.parse(document.querySelector('[data-testid=sf-canvas]')?.dataset.waveRendered||'null');return s?.mode==='transverse'&&Math.abs(s.t-t)<1e-10&&Math.abs(s.frequency-f)<1e-10;},{t,f});
 fs.mkdirSync(OUT,{recursive:true});let browser;
@@ -80,26 +81,9 @@ async function witness(name,file){
   await p.goto(pathToFileURL(file).href);assert.equal(await p.getByTestId('singlefile-shell').getAttribute('data-model-id'),MODEL);
   await wait(p,0,.8);await settle(p);
   const stock=await read();keep('stock',stock);
-  if(name==='new')await shot(p,'w01-file-stock-after-original.png');
-  else await shot(p,'w01-file-stock-before-original.png');
-  const slider=p.getByTestId('sf-param-frequency');await slider.focus();await slider.press('ArrowRight');
-  assert.equal(await slider.inputValue(),'0.9');await wait(p,0,.9);await settle(p);
-  const changed=await read();keep('changedFrequency',changed);
-  // One model-local negative, no browser matrices or repeated waveform replay.
-  if(name==='new'){
-   await shot(p,'w01-file-custom-frequency-negative-original.png');
-   await p.getByTestId('sf-preset-list').locator('button[data-preset-id="'+STOCK+'"]').click();
-   await wait(p,0,.8);await p.getByRole('button',{name:'单步',exact:true}).click();await wait(p,1/60,.8);await settle(p);
-   const phase=await read();keep('firstPhase',phase);
-   const a=phase.state,w=2*Math.PI*.8,angle=w*a.t-2*Math.PI/2.4*1.5;
-   near(a.probeY,.6*Math.sin(angle),'real phase y');near(a.probeVy,.6*w*Math.cos(angle),'real phase velocity');
-   near(a.historyLast.x,1/60,'real attached history endpoint');
-   assert.deepEqual(phase.glyphs,stock.glyphs,'fixed physical slots do not jump at first new phase');
-  }
+  if(name==='new')await shot(p,'w01-file-stock-final-original.png');
   assert.deepEqual(r.errors,[]);assert.deepEqual(r.outside,[]);
-  r.trusted=(await p.evaluate(()=>window._w01Ink.inputs)).filter(q=>q.trusted);
-  assert.ok(r.trusted.some(x=>x.id==='sf-param-frequency'&&x.kind==='keydown'&&x.key==='ArrowRight'));
-  return {stock,changed};
+  return {stock};
  }catch(e){
    r.error=String(e.stack||e);try{await shot(p,'w01-file-'+name+'-first-unexpected.png');}catch{}throw e;
  }finally{await ctx.close();}
@@ -107,7 +91,7 @@ async function witness(name,file){
 function imageDiff(a,b){
  const X=Buffer.from(a.buffer,'base64'),Y=Buffer.from(b.buffer,'base64'),[w,h]=a.dimensions;
  assert.deepEqual(a.dimensions,b.dimensions);assert.equal(X.length,w*h*4);assert.equal(Y.length,X.length);
- const box=[...Object.values(a.glyphs),...Object.values(b.glyphs)];
+ const box=[a.glyphs['0'],b.glyphs['0']];
  let n=0,others=0,roi=[w,h,-1,-1],bad=[];
  for(let i=0;i<X.length;i+=4)if(X[i]!==Y[i]||X[i+1]!==Y[i+1]||X[i+2]!==Y[i+2]||X[i+3]!==Y[i+3]){
   const j=i/4,x=j%w,y=Math.floor(j/w);n++;roi=[Math.min(roi[0],x),Math.min(roi[1],y),Math.max(roi[2],x),Math.max(roi[3],y)];
@@ -130,26 +114,27 @@ try{
  execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',MODEL,'--preset',STOCK,'--preset-file',preset,'--out',newFile],{stdio:'inherit',timeout:120000});
  report.html={before:oldFileSha,input:presetSha,after:sha(fs.readFileSync(newFile)),size:fs.statSync(newFile).size};
  browser=await launchBrowser();report.browser=browser.version();
- report.phase='actual stock and one changed-frequency negative in each file';
+ report.phase='actual stock reads old and new model-only HTML; prior frequency negative reused';
  const results=await Promise.allSettled([witness('old',oldFile),witness('new',newFile)]);
  for(const x of results)if(x.status==='rejected')throw x.reason;
  const [a,b]=results.map(x=>x.value);
  report.phase='exact phase / identical physics and backing movement limited to natural text lanes';
  assert.deepEqual(a.stock.state,b.stock.state);assert.deepEqual(a.stock.view,b.stock.view);
  assert.deepEqual(a.stock.curves,b.stock.curves);
- assert.deepEqual(a.changed,b.changed,'real changed configuration is a strict byte-for-byte negative');
+ assert.deepEqual(keys.filter(k=>k!=='0').map(k=>a.stock.glyphs[k]),keys.filter(k=>k!=='0').map(k=>b.stock.glyphs[k]),'other ten labels byte-equal');
  report.rgb=imageDiff(a.stock,b.stock);
- assert.ok(report.rgb.n>0&&report.rgb.others===0,'raw file changes must be restricted to the eleven actual glyph unions');
+ assert.ok(report.rgb.n>0&&report.rgb.others===0,'raw file changes must be restricted to the old and new ink rectangles of the origin digit');
  const {glyphs:g,view:v}=b.stock,ppm=.24*Math.min(v.width,v.height)*v.scale;
  const bottom=v.height*.5+v.offsetY+.6*ppm,caption=v.height*.5+v.offsetY+1.06*ppm,L=v.width*.45+v.offsetX-4*ppm;
  report.clearances={
   crest:Math.min(...keys.slice(0,9).map(k=>g[k].t-bottom)),
   yCaption:Math.min(...keys.slice(0,9).map(k=>caption-g[k].b)),
-  left:Math.min(...keys.slice(9).map(k=>L-g[k].r))
+  left:Math.min(...keys.slice(9).map(k=>L-g[k].r)),
+  axis:g['0'].l-(v.width*.45+v.offsetX)-.5
  };
- assert.ok(Object.values(report.clearances).every(x=>x>=7),'fixed label margins around both true diagrams');
+ assert.ok(report.clearances.axis>=6&&Object.entries(report.clearances).filter(([k])=>k!=='axis').every(([,x])=>x>=7),'fixed glyph margins including actual vertical stem');
  assert.equal(new Set(keys.slice(0,9).map(k=>g[k].y)).size,1);
  assert.ok(keys.every(k=>g[k].font===a.stock.glyphs[k].font));
- report.status='FILE_REAL_INK_SCOPE_ONLY_PASS';
+ report.status='FILE_REAL_INK_AND_ORIGIN_SCOPE_ONLY_PASS';
 }catch(e){report.status='HOLD';report.error=String(e.stack||e);console.error(report.error);process.exitCode=1;}
 finally{fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(report,null,2));await browser?.close();}

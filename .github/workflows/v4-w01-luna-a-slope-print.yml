@@ -51,8 +51,10 @@ jobs:
           fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-w01-luna-a-slope-print/runner-cjk.txt
           grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-w01-luna-a-slope-print/runner-cjk.txt
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
-      - name: 'One stock PDF-source SVG and only remaining native workbench gaps'
+      - name: 'Only latest stock print delta including measured y-axis clearance'
         timeout-minutes: 6
+        env:
+          PHYSFORGE_W01_PRINT_ONLY: '1'
         run: |
           node --check scripts/v4-w01-luna-a-slope-print.mjs
           node scripts/v4-w01-luna-a-slope-print.mjs

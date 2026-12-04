@@ -20,7 +20,7 @@ describe('W01 stock slope worksheet only',()=>{
       let ticks=0,amplitudes=0;
       for(const [i,p] of old.entries()){
         if(p.kind==='text'&&p.y===-.24&&p.text===String(p.x)&&Number.isInteger(p.x)){
-          expect(got.primitives[i]).toEqual({...p,y:-.8});ticks++;
+          expect(got.primitives[i]).toEqual({...p,x:p.x===0 ? .12 : p.x,y:-.8});ticks++;
         }else if(p.kind==='text'&&p.x===-.34&&(p.text==='0.60'||p.text==='-0.60')){
           expect(got.primitives[i]).toEqual({...p,x:-4.25});amplitudes++;
         }else expect(got.primitives[i]).toEqual(p);

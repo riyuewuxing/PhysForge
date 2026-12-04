@@ -179,7 +179,7 @@ function printSlopeCaption(q:DiagramPrimitive,p:WaveCouplingParams):DiagramPrimi
   const a=extent(p);
   // Keep both curves and their tick marks in world coordinates. Only move
   // the stock print's text into separate lanes for the entire physical cycle.
-  if(q.y===-.24&&q.x>=-4&&q.x<=4&&Number.isInteger(q.x)&&q.text===String(q.x))return {...q,y:-a-.20};
+  if(q.y===-.24&&q.x>=-4&&q.x<=4&&Number.isInteger(q.x)&&q.text===String(q.x))return {...q,x:q.x===0 ? .12 : q.x,y:-a-.20};
   if(q.x===-.34&&Math.abs(q.y)===a&&q.text===q.y.toFixed(2))return {...q,x:-4.25};
   return q;
 }
@@ -263,7 +263,12 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
       ctx.font=font;const w=ctx.measureText(q.text).width;
       let x=a.x+(q.align==='end'?-w/2:q.align==='start'?w/2:0),y=a.y;
       if(lanes&&tone==='muted'){
-        if(q.y===-.24&&Number.isInteger(q.x)&&q.text===String(q.x))y=lanes.tickRow;
+        if(q.y===-.24&&Number.isInteger(q.x)&&q.text===String(q.x)){
+          y=lanes.tickRow;
+          // File stock only: the upright y-axis extends below the wave.
+          // Place the origin numeral beside that stem, not on its ink.
+          if(!slope&&q.x===0)x+=w/2+7;
+        }
         else if(q.x===-.34&&Math.abs(q.y)===lanes.a){
           // Keep room for the edge '-4' ruler and both resolver halos;
           // otherwise the lower amplitude numeral can jump 24 CSS px.

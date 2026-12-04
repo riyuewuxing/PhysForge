@@ -121,6 +121,8 @@ describe('W01 exact stock file-origin label remedy',()=>{
     expect(tick.every(q=>q.font===11&&q.y>m.toY(-.6)+14&&q.y<m.toY(-1.06)-14)).toBe(true);
     const amps=after.text.filter(q=>q.text==='0.60'||q.text==='-0.60');
     expect(amps).toHaveLength(2);
+    const zero=tick.find(q=>q.text==='0')!;
+    expect(zero.x-zero.width/2).toBeCloseTo(m.toX(0)+7,8);
     expect(amps.every(q=>q.x+q.width/2<m.toX(-4)-10&&q.font===11)).toBe(true);
   });
   it('keeps ordinary browser, HTTP singlefile, too-small, and changed-frequency paths exact',()=>{

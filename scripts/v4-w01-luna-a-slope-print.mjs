@@ -90,7 +90,7 @@ try{
   assert.equal(a.filter((q,i)=>q[1]!==b[i][1]||q[2]!==b[i][2]).length,11);
   const xnum=a.slice(0,9),anum=a.slice(9);
   assert.equal(new Set(xnum.map(q=>q[2])).size,1);
-  assert.ok(xnum.every((q,i)=>q[1]===b[i][1]&&q[2]>b[i][2]));
+  assert.ok(xnum.every((q,i)=>(q[0]==='0'?q[1]>b[i][1]:q[1]===b[i][1])&&q[2]>b[i][2]));
   assert.ok(anum.every((q,i)=>q[1]<b[i+9][1]&&q[2]===b[i+9][2]));
   r.positions={before:b,after:a};
   const sf=await svg.evaluate((e,names)=>{
@@ -101,12 +101,15 @@ try{
    const y1=[...e.querySelectorAll('text')].find(n=>n.textContent==='-0.60');
    const zeroTopY=Number(y0.getAttribute('y')),zeroBottomY=Number(y1.getAttribute('y'));
    const left=Math.min(...[...e.querySelectorAll('polyline')].filter(n=>n.getAttribute('points').split(' ').length>300).flatMap(n=>n.getAttribute('points').split(' ').map(p=>Number(p.split(',')[0]))));
-   return {nums,left,waveEnvelope:[zeroTopY,zeroBottomY],historyLabel:bounds(hist)};
+   const vertical=[...e.querySelectorAll('line[marker-end]')].find(n=>Number(n.getAttribute('x1'))===500&&Number(n.getAttribute('x2'))===500&&Number(n.getAttribute('y1'))>Number(n.getAttribute('y2')));
+   return {nums,left,waveEnvelope:[zeroTopY,zeroBottomY],historyLabel:bounds(hist),yStem:[Number(vertical?.getAttribute('x1')),Number(vertical?.getAttribute('stroke-width'))]};
   },checkNames);
   const lowClear=Math.min(...sf.nums.slice(0,9).map(q=>q[1][1]-sf.waveEnvelope[1]));
   const histClear=Math.min(...sf.nums.slice(0,9).map(q=>sf.historyLabel[1]-q[1][3]));
   const leftClear=Math.min(...sf.nums.slice(9).map(q=>sf.left-q[1][2]));
-  r.ink={...sf,lowClear,histClear,leftClear};
+  const axisClear=sf.nums.find(q=>q[0]==='0')[1][0]-sf.yStem[0]-sf.yStem[1]/2;
+  r.ink={...sf,lowClear,histClear,leftClear,axisClear};
+  assert.ok(axisClear>=6,'origin numeral should clear the actual vertical axis stem');
   assert.ok(lowClear>=9&&histClear>=8&&leftClear>=9,'phase-independent whole-envelope glyph clearance: '+JSON.stringify({lowClear,histClear,leftClear}));
   await pick(p,'btn-close-export-studio').click();assert.deepEqual(await read(c),s);
   const p2=await p.context().newPage();
@@ -117,6 +120,7 @@ try{
    }
   }finally{await p2.close();}
  });
+ if(!process.env.PHYSFORGE_W01_PRINT_ONLY){
  await one('workbench-layer-and-reset',async(p,c,r)=>{
   const initial=await read(c);await pick(p,'btn-step').click();await wait(p,1/60);const s=await read(c);oracle(s,1/60);
   r.phase='expand the real summary before targeting the nested checkbox';
@@ -170,6 +174,7 @@ try{
   await menu.click();await f.focus();await f.press('ArrowUp');assert.equal(await f.inputValue(),'ground');await menu.click();await settle(p);
   assert.deepEqual(await read(c),a);assert.deepEqual(await view(c),g);r.frame={badge,ground:g,follow,returned:await view(c)};
  });
+ }
 }catch(e){report.fatal=String(e.stack||e);failed=true;}
 finally{fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(report,null,2));await browser?.close();if(server)await new Promise(r=>server.close(r));}
 if(failed){console.error(JSON.stringify({fatal:report.fatal,cases:Object.fromEntries(Object.entries(report.cases).map(([k,v])=>[k,[v.phase,v.error]]))}));process.exitCode=1;}

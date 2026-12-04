@@ -45,6 +45,13 @@ jobs:
           run-id: 47413324333
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-w01-luna-a-slope-file-ink
+          repository: riyuewuxing/PhysForge
+          run-id: 47416981328
+          github-token: ${{ github.token }}
+          path: artifacts/w01-file-v1
       - name: Verify runner-local CJK and Chrome
         run: |
           (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
