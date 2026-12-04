@@ -15,12 +15,33 @@ import { fileURLToPath } from 'node:url';
 // must select an actual Latin-only profile. Product additionally requires
 // PHYSFORGE_CJK_WOFF2_PATH (dist-relative), PHYSFORGE_CJK_WOFF2_SHA256,
 // PHYSFORGE_CJK_FAMILY (distinct CSS alias), and Python fontTools with Brotli.
+// PHYSFORGE_CJK_CLASSROOM_COPY=1 adds the refined B4 operator-text proof in positive mode.
 // PHYSFORGE_CJK_ALLOW_STATIC_ONLY=1 permits a non-countable preflight if no browser.
 const OUT='artifacts/requalification-b4-no-system-cjk';
 const MODEL='builder-mechanics-lab', PRESET='atwood-udwadia-analytical', SCENARIO='atwood-constrained';
 const TITLE='[data-testid="fullscreen-title"] > div:nth-child(2)';
 const DOM_TEXT='全屏课堂演说模式', STATUS_TEXT='引擎状态：轻绳约束';
-const CHARS=[...new Set([...DOM_TEXT,...STATUS_TEXT])], HAN=CHARS.filter(c=>/\p{Script=Han}/u.test(c));
+const CHARS=[...new Set([...DOM_TEXT,...STATUS_TEXT])];
+const HAN_CHAR=/\p{Script=Han}/u;
+const HEADLINE='自由力学约束与多刚体建模器 (B4)';
+const PRESET_COPY='5. 阿特伍德机精确约束与张力求解 (Udwadia-Kalaba)';
+const PICKER='[data-testid="right-control-panel"] [data-testid="preset-select"]';
+const STAGE_OPERATORS=[
+  {key:'headline',selector:'[data-testid="fullscreen-title"] > div:first-child',text:HEADLINE,fit:true},
+  {key:'force',selector:'[data-testid="fullscreen-controls"] > [data-testid="btn-stage-fbd"]',text:'受力'},
+  {key:'story',selector:'[data-testid="fullscreen-controls"] > [data-testid="btn-toggle-story"]',text:'分镜讲课'},
+  {key:'blackout',selector:'[data-testid="fullscreen-controls"] > [data-testid="btn-stage-blackout"]',text:'黑屏'},
+  {key:'presenter',selector:'[data-testid="fullscreen-controls"] > [data-testid="btn-presenter"]',text:'副屏'},
+  {key:'exit',selector:'[data-testid="fullscreen-controls"] > [data-testid="btn-exit-fullscreen-speech"]',text:'退出全屏'},
+];
+const PICKER_LABEL={key:'preset-label',selector:'[data-testid="right-control-panel"] label[for="preset-select"]',text:'预设'};
+const SELECTED_PRESET={key:'selected-preset',selector:PICKER,text:PRESET_COPY,select:true};
+const ENTER_STAGE={key:'enter-stage',selector:'[data-testid="btn-fullscreen-speech"] > span',text:'全屏演说'};
+const BLACKOUT_RETURN={key:'unblackout',selector:'[data-testid="story-blackout"] > button',text:'解除黑屏（B / .）'};
+const OPERATOR_SPECS=[...STAGE_OPERATORS,PICKER_LABEL,SELECTED_PRESET,ENTER_STAGE,BLACKOUT_RETURN];
+const authorGlyph=c=>HAN_CHAR.test(c)||'（）：、。，'.includes(c);
+const witnesses=c=>c.classroomCopy?[...new Set([...CHARS,...OPERATOR_SPECS.flatMap(x=>[...x.text].filter(authorGlyph))])]:CHARS;
+const layoutText=x=>String(x??'').replace(/\s+/g,' ').trim();
 const VIEW=[1280,720], WAIT=18000;
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const norm=s=>String(s??'').trim().replace(/^["']|["']$/g,'').toLowerCase().replace(/\s+/g,' ');
@@ -36,13 +57,15 @@ function flags(){
   const provenance=path.resolve(e.PHYSFORGE_CJK_PROVENANCE_PATH??canonical);
   if(!fs.existsSync(dist)||!fs.existsSync(provenance))throw new Blocked('Exact dist or its build digest sidecar missing.');
   const present=mode==='expect-present-product';
+  const classroomCopy=e.PHYSFORGE_CJK_CLASSROOM_COPY==='1';
+  if(classroomCopy&&!present)throw new Blocked('The B4 operator text lane requires a real product font.');
   const woff=e.PHYSFORGE_CJK_WOFF2_PATH??'', sha=e.PHYSFORGE_CJK_WOFF2_SHA256??'', alias=e.PHYSFORGE_CJK_FAMILY??'';
   if(present&&(!/^[a-z0-9][a-z0-9._/-]*\.woff2$/i.test(woff)||woff.split('/').some(s=>!s||s==='.'||s==='..')||
     !/^[0-9a-f]{64}$/.test(sha)||!/^[a-z][a-z0-9 _-]{2,63}$/i.test(alias)||
     ['system-ui','sans-serif','serif','monospace','noto sans cjk sc'].includes(norm(alias))))
     throw new Blocked('Set a same-origin dist-relative WOFF2, approved SHA-256 and distinct web CSS alias.');
   if(!present&&(woff||sha||alias))throw new Blocked('Do not supply product font configuration to baseline mode.');
-  return {mode,base,product,dist,provenance,canonical,present,woff,sha,alias,fontURLPath:present?base+woff:null,
+  return {mode,base,product,dist,provenance,canonical,present,classroomCopy,woff,sha,alias,fontURLPath:present?base+woff:null,
     config:e.FONTCONFIG_FILE,allowStatic:e.PHYSFORGE_CJK_ALLOW_STATIC_ONLY==='1'};
 }
 function listFiles(dir,c){
@@ -53,22 +76,29 @@ function listFiles(dir,c){
       [[path.relative(c.dist,f).split(path.sep).join('/'),digest(fs.readFileSync(f))]];
   });
 }
-function fontMeta(bytes){
+function fontMeta(bytes,cfg){
   assert.equal(bytes.subarray(0,4).toString('ascii'),'wOF2','approved asset is not a real WOFF2');
+  const chars=witnesses(cfg);
   const py=[
     'import io,json,sys',
     'from fontTools.ttLib import TTFont',
     'f=TTFont(io.BytesIO(sys.stdin.buffer.read()))',
     'c=f.getBestCmap() or {}',
     'print(json.dumps({"names":sorted(set(n.toUnicode() for n in f["name"].names if n.nameID==6)),',
-    '"glyphs":[ord(k) for k in sys.argv[1] if ord(k) in c and f.getGlyphID(c[ord(k)])>0]}))'
+    '"glyphs":[ord(k) for k in sys.argv[1] if ord(k) in c and f.getGlyphID(c[ord(k)])>0],',
+    '"cmap":[k for k,v in c.items() if f.getGlyphID(v)>0]}))'
   ].join('\n');
   let m;
-  try{m=JSON.parse(execFileSync('python3',['-c',py,CHARS.join('')],{input:bytes,encoding:'utf8',timeout:9000,stdio:['pipe','pipe','pipe']}));}
+  try{m=JSON.parse(execFileSync('python3',['-c',py,chars.join('')],{input:bytes,encoding:'utf8',timeout:9000,stdio:['pipe','pipe','pipe']}));}
   catch{throw new Blocked('Runner cannot inspect approved WOFF2 cmap/PostScript name; require Python fontTools and Brotli.');}
   assert.ok(m.names.length,'approved WOFF2 lacks a PostScript identity');
-  assert.deepEqual(CHARS.filter(c=>!m.glyphs.includes(c.codePointAt(0))).map(code),[],'approved bytes lack selected glyphs');
-  return {postScriptNames:m.names,codePoints:CHARS.map(code)};
+  assert.deepEqual(chars.filter(c=>!m.glyphs.includes(c.codePointAt(0))).map(code),[],'approved bytes lack selected glyphs');
+  if(cfg.classroomCopy){
+    assert.equal(m.cmap.length,146,'refined operator asset has an unexpected coverage set');
+    assert.ok(m.cmap.every(cp=>authorGlyph(String.fromCodePoint(cp))),
+      'expected a Han/punctuation-only web font; ASCII fallback must remain independent');
+  }
+  return {postScriptNames:m.names,codePoints:chars.map(code),cmapGlyphCount:m.cmap.length};
 }
 function staticProof(c){
   const raw=fs.readFileSync(c.provenance), p=JSON.parse(raw), entries=listFiles(c.dist,c), files=new Map(entries);
@@ -93,7 +123,7 @@ function staticProof(c){
     if(!files.has(c.woff))throw new Blocked('Approved web font is not installed in this exact dist.');
     assert.equal(files.get(c.woff),c.sha,'approved WOFF2 asset byte hash');
     assert.ok(urls.includes(c.fontURLPath),'approved WOFF2 is missing from the generated worker precache');
-    font={path:c.fontURLPath,sha256:c.sha,family:c.alias,...fontMeta(fs.readFileSync(path.join(c.dist,c.woff)))};
+    font={path:c.fontURLPath,sha256:c.sha,family:c.alias,...fontMeta(fs.readFileSync(path.join(c.dist,c.woff)),c)};
   }
   return {files,font,build:{...p,base:c.base,entry,provenanceSha256:digest(raw),
     workerSha256:files.get('sw.js'),precacheCount:urls.length}};
@@ -109,9 +139,10 @@ function fontconfig(c){
   };
   const latin=list('A');
   if(!latin.length)throw new Blocked('Invalid control: runner has no ordinary Latin font.');
-  const mapped=HAN.filter(c=>list(c).length);
+  const han=witnesses(c).filter(x=>HAN_CHAR.test(x));
+  const mapped=han.filter(x=>list(x).length);
   if(mapped.length)throw new Blocked('Runner system already supplies representative Han glyphs: '+mapped.map(code).join(', '));
-  return {checkedHan:HAN.map(code),systemHanMapped:0,latinFamilies:latin.length};
+  return {checkedHan:han.map(code),systemHanMapped:0,latinFamilies:latin.length};
 }
 function originServer(c,pinned){
   const seen=[], denied=[];
@@ -189,14 +220,16 @@ function observe({scenario,titleSelector}){
       fullscreen:!!document.querySelector('[data-testid="btn-exit-fullscreen-speech"]'),
       title:title.textContent?.trim(),titleFits:title.scrollWidth<=title.clientWidth+2,events:events.slice()};
   }
-  async function snapshot(){
+  async function snapshot(includeCanvasRect=false){
     const info=peek(), c=canvas();
     if(!info)return null;
+    const r=includeCanvasRect?c.getBoundingClientRect():null;
+    const canvasRect=r?{x:r.x,y:r.y,width:r.width,height:r.height}:null;
     const png=c.toDataURL('image/png').split(',')[1];
     const raw=c.getContext('2d').getImageData(0,0,565,61).data;
     const b=await crypto.subtle.digest('SHA-256',raw);
     return {info,png,statusHash:Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join(''),
-      nativeStatusCrop:[0,0,565,61]};
+      nativeStatusCrop:[0,0,565,61],...(canvasRect?{canvasRect}:{})};
   }
   function css(alias){
     const seen=new Set(), out=[];
@@ -273,13 +306,14 @@ async function prepare(ctx,origin,c,phase,offline=false){
   });
   return {page,cdp};
 }
-async function openCase(page,origin,c){
+async function openCase(page,origin,c,beforeFullscreen){
   const r=await page.goto(origin+c.base+'?model='+MODEL,{waitUntil:'domcontentloaded'});
   assert.ok(r?.ok(),'mounted runtime did not navigate');
   await page.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,MODEL);
   const picker=page.getByTestId('preset-select');
   await picker.selectOption(PRESET);
   assert.equal(await picker.inputValue(),PRESET);
+  if(beforeFullscreen)await beforeFullscreen();
   await page.getByTestId('btn-fullscreen-speech').click();
   await page.waitForFunction(s=>{
     const m=window.__pfB4Cjk.peek();return m?.fullscreen&&m.state.scenario===s&&m.state.t===0&&m.paintState.t===0;
@@ -297,6 +331,89 @@ async function platform(cdp){
 }
 const ownedCount=(dom,font)=>dom.filter(f=>f.isCustomFont&&font.postScriptNames.map(norm).includes(norm(f.postScriptName)))
   .reduce((n,f)=>n+f.glyphCount,0);
+async function fontsForRenderedNode(cdp,nodeId){
+  const {fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId});
+  return fonts.map(({familyName,postScriptName,glyphCount,isCustomFont})=>({familyName,postScriptName,glyphCount,isCustomFont}));
+}
+async function platformOperator(cdp,spec,font,expected){
+  const {root}=await cdp.send('DOM.getDocument',{depth:1,pierce:true});
+  const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:spec.selector});
+  if(!nodeId)throw new Blocked('Actual DOM node missing for '+spec.key);
+  if(spec.select){
+    // A native closed picker may shape its selected text in UA shadow DOM,
+    // rather than through the option nodes in the author DOM.
+    try{
+      const {node}=await cdp.send('DOM.describeNode',{nodeId,depth:8,pierce:true});
+      const candidates=[];
+      const find=n=>{
+        if(n.nodeType===3)return n.nodeValue??'';
+        const value=(n.children??[]).map(find).join('');
+        if(n.nodeType===1&&layoutText(value)===spec.text&&n.backendNodeId)candidates.push(n.backendNodeId);
+        return value;
+      };
+      for(const r of node.shadowRoots??[])if(r.shadowRootType==='user-agent')find(r);
+      for(const id of [...new Set(candidates)]){
+        const {nodeIds}=await cdp.send('DOM.pushNodesByBackendIdsToFrontend',{backendNodeIds:[id]});
+        if(!nodeIds[0])continue;
+        const fonts=await fontsForRenderedNode(cdp,nodeIds[0]);
+        if(ownedCount(fonts,font)===expected)return {fonts,source:'UA-shadow-selected-text'};
+      }
+    }catch{/* The same actual native host can still attest its shaped selection. */}
+  }
+  let fonts;
+  try{fonts=await fontsForRenderedNode(cdp,nodeId);}
+  catch{throw new Blocked('Actual rendered font attribution unavailable for '+spec.key);}
+  if(ownedCount(fonts,font)!==expected){
+    throw new Blocked('Actual '+spec.key+' lacks complete approved glyph attribution ('+ownedCount(fonts,font)+'/'+expected+').');
+  }
+  return {fonts,source:spec.select?'native-select-host':'rendered-DOM'};
+}
+async function operatorTypography(page,cdp,c,font,specs){
+  const out=[];
+  for(const spec of specs){
+    const observed=await page.evaluate(({selector,select})=>{
+      const n=document.querySelector(selector);if(!n)return null;
+      const r=n.getBoundingClientRect(), style=getComputedStyle(n);
+      const choice=select&&n instanceof HTMLSelectElement?n.selectedOptions[0]:null;
+      return {copy:choice?.textContent??n.textContent,selectedValue:choice?.value??null,
+        rect:{x:r.x,y:r.y,width:r.width,height:r.height},viewport:[innerWidth,innerHeight],
+        family:style.fontFamily,visible:style.display!=='none'&&style.visibility==='visible',
+        scrollWidth:n.scrollWidth,clientWidth:n.clientWidth};
+    },spec);
+    assert.ok(observed?.visible,'actual scoped text is not visible: '+spec.key);
+    assert.equal(layoutText(observed.copy),spec.text,'unexpected authored visible text: '+spec.key);
+    if(spec.select)assert.equal(observed.selectedValue,PRESET);
+    assert.deepEqual(observed.viewport,VIEW);
+    const {rect}=observed;
+    assert.ok(rect.width>0&&rect.height>0&&rect.x>=-1&&rect.y>=-1&&
+      rect.x+rect.width<=VIEW[0]+1&&rect.y+rect.height<=VIEW[1]+1,'text box outside actual viewport: '+spec.key);
+    if(spec.fit)assert.ok(observed.scrollWidth<=observed.clientWidth+2,'authored B4 headline clips');
+    assert.equal(norm(observed.family.split(',')[0]),norm(c.alias),'wrong live family for '+spec.key);
+    const requested=[...spec.text].filter(authorGlyph).length;
+    assert.ok(requested>0);
+    const rendered=await platformOperator(cdp,spec,font,requested);
+    // FontTools separately proves the exact asset has none of the ASCII
+    // codepoints; noncustom glyphs such as (B4) are permitted here.
+    assert.equal(ownedCount(rendered.fonts,font),requested);
+    out.push({key:spec.key,text:spec.text,selectedValue:observed.selectedValue,rect,
+      source:rendered.source,requiredGlyphs:requested,approvedGlyphs:requested,fonts:rendered.fonts});
+  }
+  return out;
+}
+async function actualCanvasState(page){
+  return page.evaluate(()=>{
+    const canvas=document.querySelector('[data-testid="simulation-canvas"]');
+    return canvas?.dataset.b4Rendered?JSON.parse(canvas.dataset.b4Rendered):null;
+  });
+}
+async function captureOperatorPage(page,cdp,c,font,specs,name){
+  const before=await actualCanvasState(page);
+  assert.ok(before?.scenario===SCENARIO&&before.t===0,'operator page did not preserve the paused Atwood state');
+  const typography=await operatorTypography(page,cdp,c,font,specs);
+  const screen=await page.screenshot();
+  assert.deepEqual(await actualCanvasState(page),before,'operator-page capture changed the actual painted state');
+  return {name,typography,state:before,page:savePng(name+'-page',screen,VIEW)};
+}
 const canvasFamilies=font=>(/(?:^|\s)\d+(?:\.\d+)?px(?:\/[\d.]+(?:px)?)?\s+(.+)$/.exec(font)?.[1]??'').split(',').map(norm);
 function requireSample(v){
   assert.ok(v?.fullscreen&&v.draw);
@@ -332,15 +449,44 @@ function savePng(name,bytes,dimensions){
   fs.writeFileSync(path.join(OUT,file),bytes);
   return {file,bytes:bytes.length,sha256:digest(bytes),dimensions};
 }
-async function sample(page,cdp,phase,name){
+async function captureHeldFallbackPage(cdp,info,canvasRect){
+  // Playwright screenshots wait for document.fonts.ready. That would deadlock
+  // this intentionally withheld response. Take the real compositor viewport
+  // directly without a resize, crop, font injection, or early font release.
+  const {cssVisualViewport:v}=await cdp.send('Page.getLayoutMetrics');
+  assert.ok(v&&[v.clientWidth,v.clientHeight,v.offsetX,v.offsetY,v.pageX,v.pageY,v.scale].every(Number.isFinite),
+    'Cannot attest the actual CDP viewport for the withheld-font capture');
+  const [w,h]=info.viewport;
+  assert.deepEqual([v.clientWidth,v.clientHeight],[w,h]);
+  assert.equal(v.scale,1);assert.equal(info.dpr,1);
+  assert.ok(Math.abs(v.offsetX)<.01&&Math.abs(v.offsetY)<.01,'unexpected visual viewport offset');
+  assert.ok(canvasRect&&[canvasRect.x,canvasRect.y,canvasRect.width,canvasRect.height].every(Number.isFinite)&&
+    canvasRect.width>0&&canvasRect.height>0&&canvasRect.x>=-.5&&canvasRect.y>=-.5&&
+    canvasRect.x+canvasRect.width<=w+.5&&canvasRect.y+canvasRect.height<=h+.5,
+    'the measured B4 Canvas does not fit in the native viewport');
+  const {data}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+  assert.ok(typeof data==='string'&&data.length>0,'no original PNG from the CDP viewport');
+  return {screen:Buffer.from(data,'base64'),
+    provenance:{method:'CDP.Page.captureScreenshot',cssViewport:[w,h],cssPageOrigin:[v.pageX,v.pageY],
+      actualCanvasRect:canvasRect,canvasBacking:info.backing}};
+}
+async function sample(page,cdp,phase,name,heldBeforeFont=false,attestOperators){
   for(let attempt=0;attempt<3;attempt++){
-    const a=await page.evaluate(()=>window.__pfB4Cjk.snapshot());
+    const a=await page.evaluate(held=>window.__pfB4Cjk.snapshot(held),heldBeforeFont);
     assert.ok(a?.png);requireSample(a.info);
-    const dom=await platform(cdp), screen=await page.screenshot();
+    const dom=await platform(cdp);
+    const operators=attestOperators?await attestOperators():null;
+    const held=heldBeforeFont?await captureHeldFallbackPage(cdp,a.info,a.canvasRect):null;
+    const screen=held?held.screen:await page.screenshot();
     const b=await page.evaluate(()=>window.__pfB4Cjk.peek());
     if(a.info.draw.seq!==b?.draw.seq)continue;
     assert.deepEqual(a.info.state,b.state);assert.deepEqual(a.info.view,b.view);
+    if(held){
+      assert.deepEqual(a.info.viewport,b.viewport);
+      assert.deepEqual(a.info.backing,b.backing);
+    }
     const result={name,dom,info:a.info,statusHash:a.statusHash,nativeStatusCrop:a.nativeStatusCrop,
+      ...(held?{heldPageCapture:held.provenance}:{}),...(operators?{operators}:{}),
       page:savePng(name+'-page',screen,VIEW),canvas:savePng(name+'-canvas',Buffer.from(a.png,'base64'),a.info.backing)};
     (phase.originals??=[]).push(result);
     return result;
@@ -398,7 +544,11 @@ async function main(){
   let cfg,pinned,host,origin,cold,warm,off;
   const dirs=[];
   try{
-    cfg=flags();report.mode=cfg.mode;
+    cfg=flags();report.mode=cfg.mode;report.classroomCopy=cfg.classroomCopy;
+    if(cfg.classroomCopy){
+      report.scope='Refined B4 authored model headline, subtitle, sampled native preset and operator labels, and paused Canvas engine status only';
+      report.notes.push('No all-model CJK, native OS picker popup, arbitrary lesson text, standalone, or hardware claim.');
+    }
     pinned=staticProof(cfg);report.product=pinned.build;report.approvedFont=pinned.font;
     report.systemProfile=fontconfig(cfg);
     host=originServer(cfg,pinned);origin=await host.listen();report.exactScope=origin+cfg.base;
@@ -411,13 +561,19 @@ async function main(){
     if(cfg.present){
       try{await openCase(cp.page,origin,cfg);}
       catch{host.release();throw new Blocked('No observable paused pre-font scene with genuinely delayed WOFF2; repaint readiness not proved.');}
-      const before=await sample(cp.page,cp.cdp,c,'cold-paused-before-woff2');
+      const withheld=()=>host.seen.some(r=>r.path===cfg.fontURLPath&&r.method==='GET'&&r.held&&!r.served)&&
+        !host.seen.some(r=>r.path===cfg.fontURLPath&&r.served);
+      for(let tries=0;!withheld()&&tries<40;tries++)await new Promise(resolve=>setTimeout(resolve,50));
+      assert.ok(withheld(),'actual app did not request and hold the approved font before fallback capture');
+      const before=await sample(cp.page,cp.cdp,c,'cold-paused-before-woff2',true);
       assert.ok(before.dom.every(f=>!f.isCustomFont),'pre-release glyphs were already custom');
       assert.ok(!before.info.draw.faces.some(f=>norm(f.family)===norm(cfg.alias)&&f.status==='loaded'));
-      assert.ok(host.seen.some(r=>r.path===cfg.fontURLPath&&r.held&&!r.served),'actual app did not request and hold approved font');
+      assert.ok(withheld(),'approved font response was not withheld during native fallback capture');
+      c.heldThroughFallbackCapture=true;
       host.release();
       await ready(cp.page,cp.cdp,cfg,pinned.font,before.info.draw.seq);
-      const after=await sample(cp.page,cp.cdp,c,'cold-paused-auto-repaint-with-woff2');
+      const after=await sample(cp.page,cp.cdp,c,'cold-paused-auto-repaint-with-woff2',false,
+        cfg.classroomCopy?()=>operatorTypography(cp.page,cp.cdp,cfg,pinned.font,STAGE_OPERATORS):null);
       const css=await cp.page.evaluate(f=>window.__pfB4Cjk.css(f),cfg.alias);
       c.css=css;
       positive(after.info,after.dom,cfg,pinned,css,origin);
@@ -455,21 +611,46 @@ async function main(){
     off=await runner.next(persistent,{serviceWorkers:'allow',offline:true});
     await off.setOffline(true);
     const op=await prepare(off,origin,cfg,o,true);
-    assert.equal(await openCase(op.page,origin,cfg),true,'actual offline document did not come from Worker');
+    const studio=cfg.classroomCopy?async()=>{
+      await op.page.waitForFunction(({family,scenario})=>{
+        const c=document.querySelector('[data-testid="simulation-canvas"]');
+        const frame=c?.dataset.b4Rendered?JSON.parse(c.dataset.b4Rendered):null;
+        return frame?.scenario===scenario&&frame.t===0&&Array.from(document.fonts).some(
+          x=>x.family.replace(/^['"]|['"]$/g,'').toLowerCase()===family&&x.status==='loaded');
+      },{family:norm(cfg.alias),scenario:SCENARIO});
+      o.operatorPages=[await captureOperatorPage(op.page,op.cdp,cfg,pinned.font,
+        [PICKER_LABEL,SELECTED_PRESET,ENTER_STAGE],'offline-native-preset-picker')];
+    }:null;
+    assert.equal(await openCase(op.page,origin,cfg,studio),true,'actual offline document did not come from Worker');
     o.worker=await worker(op.page,origin,cfg);assert.equal(o.worker.online,false,'cached document target did not receive offline network state');
     if(cfg.present)await ready(op.page,op.cdp,cfg,pinned.font);
-    const a=await sample(op.page,op.cdp,o,cfg.present?'offline-approved-font-real-dom-canvas':'offline-actual-fallback-negative');
+    const a=await sample(op.page,op.cdp,o,
+      cfg.present?'offline-approved-font-real-dom-canvas':'offline-actual-fallback-negative',false,
+      cfg.classroomCopy?()=>operatorTypography(op.page,op.cdp,cfg,pinned.font,STAGE_OPERATORS):null);
     if(cfg.present){
       positive(a.info,a.dom,cfg,pinned,await op.page.evaluate(f=>window.__pfB4Cjk.css(f),cfg.alias),origin);
       o.cache=await cacheProof(op.page,origin+cfg.fontURLPath,cfg.sha);
       const response=o.responses.find(x=>x.path===cfg.fontURLPath&&x.worker&&x.status===200);
       if(!response)throw new Blocked('Offline browser did not attest an actual Worker-supplied request for the approved WOFF2.');
       o.actualFontResponse=response;
+      if(cfg.classroomCopy){
+        assert.deepEqual(o.operatorPages[0].state,a.info.state,'native selector and projected state are not the same preset');
+        await op.page.locator('[data-testid="fullscreen-controls"] > [data-testid="btn-stage-blackout"]').click();
+        await op.page.locator(BLACKOUT_RETURN.selector).waitFor({state:'visible'});
+        const black=await captureOperatorPage(op.page,op.cdp,cfg,pinned.font,[BLACKOUT_RETURN],'offline-native-unblackout');
+        assert.deepEqual(black.state,a.info.state,'blackout modified the painted physical state');
+        o.operatorPages.push(black);
+        await op.page.locator(BLACKOUT_RETURN.selector).click();
+        await op.page.locator('[data-testid="story-blackout"]').waitFor({state:'hidden'});
+        assert.deepEqual(await actualCanvasState(op.page),a.info.state,'blackout recovery modified the painted physical state');
+        assert.equal(await op.page.evaluate(()=>navigator.onLine),false,'operator proof must remain offline');
+      }
     }else baseline(a.info,a.dom);
     cleanPhase(o);
     assert.equal(host.seen.length,count,'origin received traffic after shutdown');
     o.originRequestDelta=host.seen.length-count;
-    report.status=cfg.present?'PRODUCT_WOFF2_DOM_CANVAS_AND_CACHED_OFFLINE_SCOPE_PASS':'EXPECTED_MISSING_BASELINE_CONFIRMED_NOT_PRODUCT_PASS';
+    report.status=cfg.classroomCopy?'REFINED_B4_OPERATOR_WOFF2_AND_CACHED_OFFLINE_SCOPE_PASS':
+      cfg.present?'PRODUCT_WOFF2_DOM_CANVAS_AND_CACHED_OFFLINE_SCOPE_PASS':'EXPECTED_MISSING_BASELINE_CONFIRMED_NOT_PRODUCT_PASS';
   }catch(e){
     report.status=e instanceof Blocked?'BLOCKED_NOT_COUNTABLE':'FAILED_EXPECTATION_NOT_COUNTABLE';
     report.errors.push(String(e.message??e));process.exitCode=e instanceof Blocked?2:1;
