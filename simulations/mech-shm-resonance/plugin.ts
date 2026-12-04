@@ -2,6 +2,7 @@ import { degToRad, radToDeg } from '@physforge/physics-core';
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ForceVectorItem, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { shmResonancePresets } from './presets.js';
 import { PENDULUM_CARD, fitPendulumFollowCard, pendulumCardWorld } from './diagramGeometry.js';
+import { LEGIBLE_CARD_WIDTH, type BobStudioViewport } from './bobStudioFit.js';
 import {
   angularDriveAt,
   checkInvariants,
@@ -247,39 +248,56 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const card=pendulumCardWorld(L);
     const phase=computeReferenceCircle(state,params);
     const {width:cardW,height:cardH}=PENDULUM_CARD,left=0,top=0;
-    const u=m.len(card.width)/cardW;
+    let u=m.len(card.width)/cardW;
     let origin=m.toScreen(card.x,card.y);
     let followReceipt: Record<string, unknown> | undefined;
-    const referenceVisible=phase&&activeLayers.has('referenceCircle')&&cardW>=142&&viewport.height>=300;
+    const planned=(viewport as BobStudioViewport).m11BobStudioLayout;
+    const referenceVisible=phase&&activeLayers.has('referenceCircle')&&cardW>=142&&(viewport.height>=300||planned!==undefined);
     if (viewport.observationFrameId==='shm-bob'&&phase&&activeLayers.has('referenceCircle')) {
-      const area=viewport.presentationReadoutArea, obstacles=viewport.hostLabelObstacles;
-      let status='HOLD_EXISTING_CANVAS_MIN_HEIGHT';
-      let placed: ReturnType<typeof fitPendulumFollowCard> = null;
-      if (referenceVisible) {
-        status='HOLD_NO_VERIFIED_WORKBENCH_LANE';
-        if (area&&obstacles) {
-          ctx.save();
-          ctx.font=(13*mark)+'px sans-serif';ctx.textAlign='center';
-          const rodLabelLeft=ctx.measureText('理想刚性杆 · 无阻尼自由摆').actualBoundingBoxLeft;
-          ctx.font='bold 12px sans-serif';ctx.textAlign='left';
-          const handleLabelLeft=ctx.measureText('θ₀='+params.initialAngleDeg.toFixed(0)+'°').width+30;
-          ctx.font='bold 13px sans-serif';
-          const titleWidth=ctx.measureText('线性参考圆（归一化）').actualBoundingBoxRight;
-          ctx.font='12px sans-serif';
-          const numberWidth=Math.max(ctx.measureText('A = '+phase.radius.toFixed(3)+' m').actualBoundingBoxRight,
-            ctx.measureText('X = Lθlin = -'+phase.radius.toFixed(3)+' m').actualBoundingBoxRight);
-          ctx.restore();
-          status='HOLD_NO_PROVEN_FIXED_LEFT_LANE';
-          // Actual font ink must also fit the original card's label area.
-          if (Math.max(titleWidth,numberWidth)<=cardW-20) {
-            placed=fitPendulumFollowCard({ area, height: viewport.height, bobX:m.toX(L*Math.sin(state.theta)),
-              ppm:m.ppm, length:L, angle:degToRad(params.initialAngleDeg), rodLabelLeft, handleLabelLeft, obstacles });
+      if (planned) {
+        // Normalized HUD coordinates are independent of the uniform world
+        // camera. Keep native width when it fits; never erase the reference
+        // just to claim a narrow viewport passed.
+        const slot=planned.card;
+        origin=slot?{x:slot.rect.left,y:slot.rect.top}:{x:12,y:72};
+        u=slot?(slot.rect.right-slot.rect.left)/cardW:Math.max(u,LEGIBLE_CARD_WIDTH/cardW);
+        const status=planned.status==='FIT'
+          ? slot?.lane==='left'?'PLACED_FIXED_LEFT':'PLACED_FIXED_BELOW'
+          : planned.status;
+        followReceipt={status, painted:Boolean(referenceVisible), rect:{left:origin.x,top:origin.y,
+          right:origin.x+u*cardW,bottom:origin.y+u*cardH},
+          ...(planned.rig?{worldLeft:planned.rig.left,rig:planned.rig}:{}), ...(slot?{clearance:slot.clearance}:{}),
+          anchor:{x:planned.x,y:planned.y,ppm:planned.ppm}};
+      } else {
+        const area=viewport.presentationReadoutArea, obstacles=viewport.hostLabelObstacles;
+        let status='HOLD_EXISTING_CANVAS_MIN_HEIGHT';
+        let placed: ReturnType<typeof fitPendulumFollowCard> = null;
+        if (referenceVisible) {
+          status='HOLD_NO_VERIFIED_WORKBENCH_LANE';
+          if (area&&obstacles) {
+            ctx.save();
+            ctx.font=(13*mark)+'px sans-serif';ctx.textAlign='center';
+            const rodLabelLeft=ctx.measureText('理想刚性杆 · 无阻尼自由摆').actualBoundingBoxLeft;
+            ctx.font='bold 12px sans-serif';ctx.textAlign='left';
+            const handleLabelLeft=ctx.measureText('θ₀='+params.initialAngleDeg.toFixed(0)+'°').width+30;
+            ctx.font='bold 13px sans-serif';
+            const titleWidth=ctx.measureText('线性参考圆（归一化）').actualBoundingBoxRight;
+            ctx.font='12px sans-serif';
+            const numberWidth=Math.max(ctx.measureText('A = '+phase.radius.toFixed(3)+' m').actualBoundingBoxRight,
+              ctx.measureText('X = Lθlin = -'+phase.radius.toFixed(3)+' m').actualBoundingBoxRight);
+            ctx.restore();
+            status='HOLD_NO_PROVEN_FIXED_LEFT_LANE';
+            // Actual font ink must also fit the original card's label area.
+            if (Math.max(titleWidth,numberWidth)<=cardW-20) {
+              placed=fitPendulumFollowCard({ area, height: viewport.height, bobX:m.toX(L*Math.sin(state.theta)),
+                ppm:m.ppm, length:L, angle:degToRad(params.initialAngleDeg), rodLabelLeft, handleLabelLeft, obstacles });
+            }
+            if (placed) { origin={x:placed.left,y:placed.top};status='PLACED_FIXED_LEFT'; }
           }
-          if (placed) { origin={x:placed.left,y:placed.top};status='PLACED_FIXED_LEFT'; }
         }
+        followReceipt={status, painted:Boolean(referenceVisible), rect:{left:origin.x,top:origin.y,
+          right:origin.x+u*cardW,bottom:origin.y+u*cardH}, ...(placed?{worldLeft:placed.worldLeft,clearance:placed.clearance}:{})};
       }
-      followReceipt={status, painted:Boolean(referenceVisible), rect:{left:origin.x,top:origin.y,
-        right:origin.x+u*cardW,bottom:origin.y+u*cardH}, ...(placed?{worldLeft:placed.worldLeft,clearance:placed.clearance}:{})};
     }
     ctx.save();
     ctx.translate(origin.x,origin.y);
@@ -290,7 +308,7 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       ctx.beginPath();ctx.roundRect(left,top,cardW,cardH,9);ctx.fill();ctx.stroke();
       ctx.textAlign='left';ctx.font='bold 13px sans-serif';ctx.fillStyle=ink;
     };
-    if(phase&&activeLayers.has('referenceCircle')&&cardW>=142&&viewport.height>=300){
+    if(phase&&referenceVisible){
       panel();ctx.fillText('线性参考圆（归一化）',left+10,top+20);
       const cx=left+cardW/2,cy=top+92,rr=Math.min(48,cardW*.25);
       ctx.strokeStyle=guide;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-rr-9,cy);ctx.lineTo(cx+rr+9,cy);ctx.stroke();
