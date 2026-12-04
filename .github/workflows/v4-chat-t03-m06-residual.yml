@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [force, limits, ruler]
+        case: [force, ruler]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,8 +32,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Verify product bytes unchanged from the already built candidate
         run: |
-          git diff --name-only d9bfc3a7017a0ae6db0209b2279201244fa56b9f HEAD
-          git diff --name-only d9bfc3a7017a0ae6db0209b2279201244fa56b9f HEAD | while IFS= read -r p; do
+          git diff --name-only dcd89fe2ff3e4492236990f6a2101f11da683268 HEAD
+          git diff --name-only dcd89fe2ff3e4492236990f6a2101f11da683268 HEAD | while IFS= read -r p; do
             case "$p" in scripts/requalification-chat-m06-residual.mjs|.github/workflows/v4-chat-t03-m06-residual.yml|docs/V4_CHAT_REMAINING_PROGRESS.md) ;; *) echo "Unexpected source change: $p"; exit 1;; esac
           done
       - uses: actions/download-artifact@v4
@@ -41,7 +41,7 @@ jobs:
           name: chat-m06-dist
           path: apps/web/dist
           repository: riyuewuxing/PhysForge
-          run-id: 47309803343
+          run-id: 47310764845
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {startDistServer,launchBrowser,selectPreset} from './visual-audit.mjs';
-const candidate='d9bfc3a7017a0ae6db0209b2279201244fa56b9f';
+const candidate='dcd89fe2ff3e4492236990f6a2101f11da683268';
 const id=process.argv[2];assert.ok(['force','limits','ruler'].includes(id));
 const out='artifacts/chat-m06-residual/'+id,dist='apps/web/dist';fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
