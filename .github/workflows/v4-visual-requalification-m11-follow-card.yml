@@ -1,11 +1,12 @@
-name: V4 M11 paused Bob-follow normalized card
+name: V4 M11 paused Bob-follow normalized card r2
 on:
   # Merely publishing the harness does not run it. The integrator opts into the
   # scoped run by adding/updating the exact build pin after artifact readback.
   push:
-    branches: ['cloud/verify-m11-follow-card-4740da54']
+    branches: ['cloud/verify-m11-follow-card-4740da54-r2']
     paths:
       - 'scripts/requalification-m11-follow-card-build-pin.json'
+      - 'scripts/requalification-m11-follow-card.mjs'
 permissions:
   contents: read
   actions: read

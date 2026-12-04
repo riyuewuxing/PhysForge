@@ -299,10 +299,10 @@ async function open(p,host,row){
   });
   await p.addInitScript(install);
   await p.goto(host.origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
-  await until(p,()=>window.__pfM11Follow.peek()?.state.mode==='pendulum-compare');
+  await latest(p,()=>window.__pfM11Follow.peek()?.state.mode==='pendulum-compare');
   if(await p.locator('html').getAttribute('data-theme')!=='chalkboard'){
     const tools=get(p,'btn-tools-menu');await tools.click();await get(p,'btn-theme').click();
-    await until(p,()=>document.documentElement.dataset.theme==='chalkboard');
+    await latest(p,()=>document.documentElement.dataset.theme==='chalkboard');
     if(await tools.getAttribute('aria-expanded')==='true')await tools.click();
   }
   await settle(p);
