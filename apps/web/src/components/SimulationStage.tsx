@@ -98,6 +98,7 @@ import {
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
 import { fitPendulumPresentation } from '../stage/pendulumPresentation.js';
 import { fitNewtonPresentation, newtonPresentationChrome } from '../stage/o01NewtonPresentation.js';
+import { nextW01SlopeLineage } from '../stage/w01SlopeLineage.js';
 import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
@@ -364,6 +365,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 }) => {
   const internalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasRef = canvasRefExternal ?? internalCanvasRef;
+  const w01SlopeLineageRef = useRef(false);
+  useLayoutEffect(() => {
+    const initial = useClassroomStore.getState();
+    w01SlopeLineageRef.current = nextW01SlopeLineage(false, initial, initial);
+    return useClassroomStore.subscribe((current, previous) => {
+      w01SlopeLineageRef.current = nextW01SlopeLineage(w01SlopeLineageRef.current, previous, current);
+    });
+  }, []);
   const paintedSelectorRef = useRef<{ canvas: HTMLCanvasElement; state: unknown; params: ParamRecord; values: NonNullable<TelemetrySummary['paintedSelector']> } | null>(null);
   const paintedFlatCameraRef = useRef<{ modelId: string; frameId: string; params: ParamRecord; canvas: HTMLCanvasElement; view: StoryView2D } | null>(null);
   const paintedSpatialCameraRef = useRef<PaintedSpatialCamera | null>(null);
@@ -1860,13 +1869,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // stacked below the FBD badge. Keep the card under both lanes.
         return { area: { left: 12, right: Math.min(vp.width, (window.innerWidth-box.left)*sx)-12, top: 72 }, obstacles };
       })() : undefined;
-      // W01 slope-rule only. The displayed annotation opt-in is not a new
-      // camera, experiment, SVG style or input state, and normal workbench/
-      // other presets and authored/manual/reference views keep old paint.
+      // W01 named slope-rule and its proven probe-only classroom lineage.
+      // The preset selector remains custom after editing. No camera, SVG,
+      // workbench, other preset or authored/manual/reference view is changed.
       const w01SlopePresentation=p.meta.id==='wave-vibration-coupling'&&pm.mode==='transverse'&&
         latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&scrub===null&&
         !requestedStoryDeckRef.current&&!userTransformedViewRef.current&&!showThreeRef.current&&
-        useClassroomStore.getState().activePresetId==='transverse-slope-rule' ? (() => {
+        w01SlopeLineageRef.current ? (() => {
           const box=canvas.getBoundingClientRect(),shell=canvas.closest('[data-testid="app-shell"]');
           if(!shell||box.width<=0||box.height<=0)return undefined;
           const sx=vp.width/box.width,sy=vp.height/box.height,obstacles:LabelObstacle[]=[];
