@@ -14,6 +14,7 @@ import type { AstroOrbitalState,AstroOrbitalParams } from '../../../../simulatio
 type OrbitStagePlugin=typeof import('../../../../simulations/astro-orbital-mechanics/plugin.js').astroOrbitalMechanicsPlugin;
 import type { SandboxState } from '../../../../simulations/mech-free-sandbox/engine.js';
 import { B4_ATWOOD_MASS_PAPER_INK, b4AtwoodTypography } from '../../../../simulations/mech-free-sandbox/classroomView.js';
+import { turntableHandleScale, turntableLengthCaption } from '../stage/turntableHandleLayout.js';
 import { b4AtwoodStudioHudLanes, isB4AtwoodNarrowStudio } from '../stage/b4AtwoodStudioHud.js';
 import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL, onB4ClassroomHanReady } from '../stage/b4ClassroomHan.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
@@ -117,6 +118,7 @@ const LazyThreeStage = React.lazy(() =>
 // Match the local classroom mark size for the audited model handles.
 // World positions and drag-to-parameter transforms remain unchanged.
 function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):number {
+  if(modelId==='mech-conical-turntable')return turntableHandleScale(vp.width,vp.height);
   return modelId==='mech-vertical-circular'||modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }
 
@@ -2082,6 +2084,31 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
         ctx.restore();
       }
+      // M07 reserves the same enlarged handle/tooltip geometry the stage
+      // actually paints, but only for non-compact M07. The model owns labels.
+      const m07HandleLayout = p.meta.id==='mech-conical-turntable'&&!masked ? classroomHandleMark(p.meta.id,vp) : 1;
+      if(m07HandleLayout>1){
+        const hm=m07HandleLayout, mask=(x:number,y:number,width:number,height:number)=>hostLabelObstacles.push({x,y,width,height});
+        ctx.save();
+        for(const h of (p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[]){
+          const idle=h.showWhenIdle!==false;
+          if(!idle&&h.id!==hoveredHandleIdRef.current)continue;
+          const s=worldToScreen(h.position.x,h.position.y,vp);
+          mask(s.x,s.y,36*hm,36*hm);
+          ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
+          const w=ctx.measureText(h.label).width+14*hm;
+          const tipX=Math.max(6*hm, Math.min(vp.width-w-6*hm, s.x+14*hm));
+          const tipY=Math.max(18*hm,Math.min(vp.height-8*hm,s.y-16*hm))-2*hm;
+          mask(tipX+w/2,tipY,w+6*hm,28*hm);
+          if(idle&&(h.id==='length'||!layerSet.has('turntable'))){
+            ctx.font='bold '+Math.round(11*hm)+'px sans-serif';
+            const tw=ctx.measureText(h.label).width;
+            const pos=h.id==='length'?turntableLengthCaption(s.x,s.y,vp.width,vp.height,tw,Number(pm.pendulumLength)*getPixelsPerMeter(vp),hm):{x:s.x+10*hm,y:s.y+4*hm};
+            mask(pos.x+tw/2,pos.y-4*hm,tw+6*hm,16*hm);
+          }
+        }
+        ctx.restore();
+      }
       // Only the default compact, docked collision view reserves the real
       // space between the two painted plates. Keep the handle point on m₂.
       const collisionReadoutLane=(()=>{
@@ -2165,13 +2192,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         })():undefined;
         (p as unknown as VerticalStagePlugin).renderVerticalCanvas(ctx,drawState as VerticalCircularState,pm as VerticalCircularParams,{...vp,theme:currentTheme,hostLabelObstacles},layerSet,showFbd,showFbd&&showFbdComp);
       } else if(p.meta.id==='mech-conical-turntable'&&showFbd&&!masked){
-        (p as unknown as TurntableStagePlugin).renderTurntableCanvas(ctx,drawState as ConicalTurntableState,pm as ConicalTurntableParams,{...vp,theme:currentTheme},layerSet,true,showFbdComp);
+        (p as unknown as TurntableStagePlugin).renderTurntableCanvas(ctx,drawState as ConicalTurntableState,pm as ConicalTurntableParams,{...vp,theme:currentTheme,...(m07HandleLayout>1?{hostLabelObstacles}:{})},layerSet,true,showFbdComp);
       } else {
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
-          ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation')?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
+          ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||m07HandleLayout>1)?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
       // An acknowledgement is produced only after the real selector drawing call.
@@ -2361,17 +2388,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const mirrorSpacingLabel = p.meta.id==='stse-tokamak-magnetic-mirror' && h.id==='mirror-coil-span';
             const axisHandleLabel = magneticVelocityLabel || mirrorSpacingLabel;
             const turntableLengthLabel=p.meta.id==='mech-conical-turntable'&&h.id==='length';
-            const lengthClearance=turntableLengthLabel?Math.max(20,.065*Number(pm.pendulumLength)*getPixelsPerMeter(vp)+12):10;
-            const labelX = turntableLengthLabel?Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+lengthClearance)):axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
+            const lengthCaption=turntableLengthLabel?turntableLengthCaption(sPos.x,sPos.y,vp.width,vp.height,textWidth,Number(pm.pendulumLength)*getPixelsPerMeter(vp),hm):null;
+            const labelX = lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
               labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10*hm;
-            const labelY = turntableLengthLabel?Math.max(14,Math.min(vp.height-6,sPos.y+4)):inductionForceReadout
+            const labelY = lengthCaption?lengthCaption.y:inductionForceReadout
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
               : axisHandleLabel
                 ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
                 : sPos.y + (atwoodMassText?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12*hm : 4*hm));
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
+            if (turntableLengthLabel && hm>1 && currentTheme==='projector') ctx.fillStyle='#92400e';
             ctx.fillText(h.label, inboardCaption?.idle.x ?? labelX, inboardCaption?.idle.y ?? labelY);
           }
         }
