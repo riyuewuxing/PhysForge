@@ -1,0 +1,110 @@
+name: V4 Dot Luna-B model-local grating order-3 presentation
+on:
+  push:
+    branches: ['cloud/v4-dot-grating-order3-presentation-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-grating-order3-presentation-luna-b.yml'
+      - 'scripts/requalification-grating-order3-presentation-luna-b.mjs'
+      - 'simulations/optics-wave-interference/plugin.ts'
+      - 'simulations/optics-wave-interference/gratingClassroomLayout*.ts'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-grating-order3-presentation-luna-b
+  cancel-in-progress: false
+jobs:
+  model-local-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Scope checks and package typecheck
+        run: |
+          mkdir -p artifacts/grating-order3-presentation
+          pnpm --filter @physforge/simulations typecheck
+          pnpm exec vitest run simulations/optics-wave-interference/gratingClassroomLayout.test.ts --reporter=json --outputFile=artifacts/grating-order3-presentation/tests.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/grating-order3-presentation/tests.json'));
+          const f=r.testResults.find(x=>x.name.endsWith('/simulations/optics-wave-interference/gratingClassroomLayout.test.ts'));
+          assert.equal(r.success,true);assert.equal(f?.status,'passed');assert.equal(f.assertionResults.length,5);
+          assert.ok(f.assertionResults.every(x=>x.status==='passed'));
+          NODE
+      - name: Reuse exact before dist, no rebuild
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47406679562
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Download known runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Ensure Chromium is available
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Match original model state and measure only before geometry / two negatives
+        run: node scripts/requalification-grating-order3-presentation-luna-b.mjs before
+      - name: Build one exact isolated candidate and seal the complete dist
+        id: candidate
+        run: |
+          mv apps/web/dist "$RUNNER_TEMP/grating-order3-canonical-dist"
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist',m='t02-build-provenance.json';
+          const digest=b=>createHash('sha256').update(b).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=dir+'/'+e.name;
+            return e.isDirectory()?walk(f):e.name===m?[]:[[f.slice(root.length+1),digest(fs.readFileSync(f))]];
+          });
+          const files=walk(root);
+          const seal={source:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,distSha256:digest(JSON.stringify(files)),
+            indexSha256:digest(fs.readFileSync(root+'/index.html')),files:files.length};
+          fs.writeFileSync(root+'/'+m,JSON.stringify(seal,null,2)+'\n');
+          console.log(JSON.stringify(seal));
+          NODE
+      - name: Native local visuals with unchanged exact frame geometry and non-target negative
+        run: node scripts/requalification-grating-order3-presentation-luna-b.mjs after
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-Luna-B-grating-order3-presentation-${{ github.sha }}
+          path: artifacts/grating-order3-presentation/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.candidate.outcome == 'success'
+        with:
+          name: v4-Luna-B-grating-order3-dist-${{ github.sha }}
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 14
