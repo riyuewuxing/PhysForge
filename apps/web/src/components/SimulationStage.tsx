@@ -1132,7 +1132,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
-    // Only the stock ladder and wide wedge beats need a separate HUD-aware
+    // Stock ladder, wide wedge and dual-rope beats need a separate HUD-aware
     // lane. Authored cameras and a teacher's manual view still take precedence.
     const constrainedDeck = p.meta.id === 'mech-constrained-velocity' ? requestedStoryDeckRef.current : undefined;
     const constrainedBeat = constrainedDeck && constrainedDeck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
@@ -1142,7 +1142,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       constrainedBeat?.id === 'wedge-vertical-rod' && pm.mode === 'wedge-rod' &&
       Number(pm.heightOrLength) === 2 && Number(pm.initialAngleDeg) === 37 &&
       Number(pm.driveSpeed) === 2 && viewportRef.current.width >= 1600 &&
-      viewportRef.current.width > viewportRef.current.height ? 'wedge' : null;
+      viewportRef.current.width > viewportRef.current.height ? 'wedge' :
+      constrainedBeat?.id === 'dual-rope-asymmetric' && pm.mode === 'dual-rope-pull' &&
+      Number(pm.heightOrLength) === 3 && Number(pm.initialAngleDeg) === 45 &&
+      Number(pm.driveSpeed) === 1.5 && Number(pm.secondarySpeedRatio) === .6 ? 'dual-rope' : null;
     const constrainedStockStory = constrainedStockVariant !== null &&
       constrainedDeck?.modelId === p.meta.id && constrainedDeck.id === 'mech-constrained-velocity:presets' &&
       latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' &&
