@@ -55,7 +55,7 @@ const shot=async(page,file)=>{
   return file;
 };
 const waitInitial=async(page)=>{
-  await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.chaseRendered||'null')?.t===0,{timeout:6000});
+  await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.chaseRendered||'null')?.t===0,undefined,{timeout:6000});
 };
 const presentationBoxes=async(page,id,w,h)=>{
   const boxes=await page.evaluate(()=>['fullscreen-title','fullscreen-formula','fullscreen-readouts','fullscreen-controls'].flatMap(name=>{
@@ -127,7 +127,7 @@ try{
     assert.ok(Math.abs(panned.offsetX-zoomed.offsetX)>10||Math.abs(panned.offsetY-zoomed.offsetY)>10,JSON.stringify({id:scenario.id,zoomed,panned}));
     assert.equal(await canvas.getAttribute('data-chase-auto-fit'),'false');
     await page.getByTestId('btn-reset-view').click();
-    await page.waitForFunction(()=>document.querySelector('[data-testid="simulation-canvas"]')?.dataset.chaseAutoFit==='true',{timeout:6000});
+    await page.waitForFunction(()=>document.querySelector('[data-testid="simulation-canvas"]')?.dataset.chaseAutoFit==='true',undefined,{timeout:6000});
     await settle(page);
     const restored=await view(page);
     assert.ok(Math.abs(restored.scale-resetView.scale)<1e-6,JSON.stringify({id:scenario.id,resetView,restored}));
