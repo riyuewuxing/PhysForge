@@ -2,7 +2,7 @@ name: V4 Dot S04 two sibling educational exports
 on:
   push:
     branches: ['cloud/v4-dot-s04-two-sibling-export']
-    paths: ['.github/workflows/v4-dot-s04-two-sibling-export.yml']
+    paths: ['.github/workflows/v4-dot-s04-two-sibling-export.yml', 'scripts/requalification-dot-s04-two-sibling-export.mjs']
 permissions:
   contents: read
   actions: read
