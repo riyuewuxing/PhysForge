@@ -533,21 +533,27 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
       ctx.beginPath();
       const satR=markerRadius(6);ctx.arc(sat.px, sat.py, satR, 0, Math.PI * 2);
       ctx.fill();circleObstacle(sat.px,sat.py,satR);
-      const drawArrow=(x:number,y:number,dx:number,dy:number,color:string,label:string)=>{
+      const drawArrow=(x:number,y:number,dx:number,dy:number,color:string,label:string,labelOffset?:{x:number;y:number})=>{
         const a=m.toScreen(x,y),b=m.toScreen(x+dx,y+dy),angle=Math.atan2(b.y-a.y,b.x-a.x);
         if(Math.hypot(dx,dy)<1e-8)return;
         const tip=Math.min(10*mark,.45*Math.hypot(b.x-a.x,b.y-a.y));
         ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2*mark;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
         ctx.moveTo(b.x-tip*Math.cos(angle-.45),b.y-tip*Math.sin(angle-.45));ctx.lineTo(b.x,b.y);
         ctx.lineTo(b.x-tip*Math.cos(angle+.45),b.y-tip*Math.sin(angle+.45));ctx.stroke();reserve(a,b);
-        labels.push({id:'vector-'+label,x:b.x+Math.sin(angle)*20*mark,y:b.y-Math.cos(angle)*20*mark,text:label,color,font:`600 ${fontPx}px sans-serif`,height:fontPx+8,bgColor:paper?'rgba(255,255,255,.90)':'rgba(15,23,42,.86)'});
+        labels.push({
+          id:'vector-'+label,
+          x:labelOffset?b.x+labelOffset.x:b.x+Math.sin(angle)*20*mark,
+          y:labelOffset?b.y+labelOffset.y:b.y-Math.cos(angle)*20*mark,
+          text:label,color,font:`600 ${fontPx}px sans-serif`,height:fontPx+8,bgColor:paper?'rgba(255,255,255,.90)':'rgba(15,23,42,.86)'
+        });
       };
       const v=orbitDisplayVelocity(state,useCorotating),position=orbitDisplayXY(state.xNorm,state.yNorm,state.tNorm,useCorotating);
       drawArrow(position.x,position.y,v.x*.35,v.y*.35,paper?'#166534':'#4ade80','v');
       for(const burn of orbitalBurnMarkers(state,params)){
         const p=m.toScreen(burn.x,burn.y);ctx.strokeStyle='#fb923c';ctx.lineWidth=2;
         ctx.beginPath();ctx.arc(p.x,p.y,markerRadius(8),0,Math.PI*2);ctx.stroke();
-        drawArrow(burn.x,burn.y,burn.dx*.45,burn.dy*.45,paper?'#b45309':'#fb923c','Δv'+burn.index);
+        // Place Δv labels ahead of the tangential burn tip so they stay clear of radial Auto-FBD vectors.
+        drawArrow(burn.x,burn.y,burn.dx*.45,burn.dy*.45,paper?'#b45309':'#fb923c','Δv'+burn.index,{x:burn.dx*20*mark,y:-burn.dy*20*mark});
       }
       if(params.mode==='binary-lagrange'){
         nextLegendY=drawLegendLines(useCorotating?['共转系 · 实线为各历史点按自身时刻转换']:['惯性系 · 两主星绕共同质心旋转'],nextLegendY,paper?'#475569':'#94a3b8');
@@ -573,28 +579,28 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
       const display = orbitDisplayXY(state.xNorm, state.yNorm, state.tNorm, true);
       return [{ id: 'binary-jacobi',label:'三体共转系雅可比积分（U 为正引力势函数）',
         latex:'C=2U+x^2+y^2-|\\mathbf v_{\\rm rot}|^2',
-        substitutedLatex:`C=${obs.jacobiConstant!.toFixed(7)},\\quad \\tau=${state.tNorm.toFixed(3)},\\quad t_{\\rm phys}=${tPhysLatex}`},
+        substitutedLatex:`C=${obs.jacobiConstant!.toFixed(7)},\\; \\tau=${state.tNorm.toFixed(3)},\\; t_{\\rm phys}=${tPhysLatex}`},
         { id: 'binary-state', label: '共转系试探粒子位置（双星间距为长度单位）',
         latex: 'r_1/a=q,\\quad r_2/a=1-q',
-        substitutedLatex: `\\begin{aligned}x_{\\rm rot}/a&=${display.x.toFixed(3)}\\\\y_{\\rm rot}/a&=${display.y.toFixed(3)}\\\\q&=${binaryMassRatio(params.massRatioQ).toFixed(3)}\\end{aligned}` }];
+        substitutedLatex: `x_{\\rm rot}/a=${display.x.toFixed(3)},\\; y_{\\rm rot}/a=${display.y.toFixed(3)},\\; q=${binaryMassRatio(params.massRatioQ).toFixed(3)}` }];
     }
     const items = [{ id: 'orbit-state', label: '归一化二体轨道状态（τ 为物理归一化时间）',
       latex: 'r/r_1,\\quad v/v_{c1},\\quad e,\\quad \\tau,\\quad t_{\\rm phys}',
-      substitutedLatex: `\\begin{aligned}r/r_1&=${(obs.rNorm ?? 0).toFixed(4)}\\\\v/v_{c1}&=${(obs.speedNorm ?? 0).toFixed(4)}\\\\e&=${(obs.eccentricity ?? 0).toFixed(4)}\\\\\\tau&=${state.tNorm.toFixed(3)}\\\\t_{\\rm phys}&=${tPhysLatex}\\end{aligned}` }];
+      substitutedLatex: `\\begin{gathered}r/r_1=${(obs.rNorm ?? 0).toFixed(4)},\\; v/v_{c1}=${(obs.speedNorm ?? 0).toFixed(4)}\\\\e=${(obs.eccentricity ?? 0).toFixed(4)},\\; \\tau=${state.tNorm.toFixed(3)},\\; t_{\\rm phys}=${tPhysLatex}\\end{gathered}` }];
     items.push({id:'orbit-integrals',label:'归一化比机械能与比角动量',
-      latex:'\\begin{gathered}\\varepsilon=\\tfrac12v^2-1/r\\\\h_z=xv_y-yv_x\\end{gathered}',
-      substitutedLatex: `\\begin{aligned}\\varepsilon&=${(obs.energyNorm??0).toFixed(5)}\\\\h_z&=${(obs.angularMomNorm??0).toFixed(5)}\\end{aligned}`});
+      latex:'\\varepsilon=\\tfrac12v^2-1/r,\\; h_z=xv_y-yv_x',
+      substitutedLatex: `\\varepsilon=${(obs.energyNorm??0).toFixed(5)},\\; h_z=${(obs.angularMomNorm??0).toFixed(5)}`});
     if (params.mode === 'hohmann-transfer') {
       const dv2 = state.hohmannPhase === 'circularized'
         ? `${(state.deltaV2SI / 1000).toFixed(3)}\\text{ km/s}` : '\\text{待点火}';
       items.push({ id: 'hohmann-dv', label: '霍曼转移实际脉冲速度增量',
-        latex: '\\begin{gathered}\\Delta v_1=\\sqrt{GM/r_1}\\\\\\times\\left(\\sqrt{\\frac{2r_2}{r_1+r_2}}-1\\right)\\end{gathered}',
-        substitutedLatex: `\\begin{aligned}\\Delta v_1&=${(state.deltaV1SI / 1000).toFixed(3)}\\text{ km/s}\\\\\\Delta v_2&=${dv2}\\end{aligned}` });
+        latex: '\\Delta v_1=\\sqrt{GM/r_1}\\left(\\sqrt{\\frac{2r_2}{r_1+r_2}}-1\\right)',
+        substitutedLatex: `\\Delta v_1=${(state.deltaV1SI / 1000).toFixed(3)}\\text{ km/s},\\; \\Delta v_2=${dv2}` });
     } else if (state.sectors.length >= 2) {
       const previous = state.sectors[state.sectors.length - 2], last = state.sectors[state.sectors.length - 1];
       if (previous && last) items.push({ id: 'kepler-area', label: '最近两个完整等时区间的数值扫过面积',
         latex: '\\Delta A=\\frac12|\\mathbf r\\times\\mathbf v|\\Delta t',
-        substitutedLatex: `\\begin{aligned}A_{n-1}/r_1^2&=${previous.areaDimless.toFixed(5)}\\\\A_n/r_1^2&=${last.areaDimless.toFixed(5)}\\end{aligned}` });
+        substitutedLatex: `A_{n-1}/r_1^2=${previous.areaDimless.toFixed(5)},\\; A_n/r_1^2=${last.areaDimless.toFixed(5)}` });
     }
     return items;
   }
