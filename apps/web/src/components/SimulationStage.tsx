@@ -566,6 +566,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const eddySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const generatorSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const lcSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const lcStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const waveSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const rippleSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const rippleStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
@@ -1586,24 +1587,45 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
+    const lcDeck=p.meta.id==='em-lc-rlc-oscillation'?requestedStoryDeckRef.current:null;
+    const lcBeat=lcDeck&&lcDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const lcStockStory=!!lcDeck&&lcDeck.id==='em-lc-rlc-oscillation:presets'&&
+      lcBeat?.id==='lc-free-energy-exchange'&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
+      pm.mode==='lc-undamped'&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const oldLcStockCamera=lcStockStoryCameraRef.current;
+    if(oldLcStockCamera&&(!lcStockStory||cameraRef.current!==oldLcStockCamera.applied)){
+      lcStockStoryCameraRef.current=null;
+      if(p.meta.id==='em-lc-rlc-oscillation'&&cameraRef.current===oldLcStockCamera.applied&&
+        !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldLcStockCamera.original;baseScaleRef.current=oldLcStockCamera.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldLcStockCamera.original};
+        setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldLcStockCamera.original.scale/Math.max(1e-6,oldLcStockCamera.zoomBase)));
+      }
+    }
     const lcAutomatic=p.meta.id==='em-lc-rlc-oscillation'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||lcStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(lcAutomatic&&drawState!==null){
       const model=p as unknown as LcStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as LcRlcParams;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,lcStockStory]);
       const fresh=lcSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const directBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const hud=lcStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const bottom=lcStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
         lcSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
       }
       const safe=lcSafeRef.current!.safe;
       if(fresh||!model.lcBoundsFit(v,safe)){
         const next=model.fitLcViewport(v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+        if(next){
+          if(lcStockStory){const owner=lcStockStoryCameraRef.current;lcStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
     // Exact stock generated Story takes a real dock lane. At UHD the
@@ -2708,7 +2730,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-lc-rlc-oscillation'&&frame&&drawState!==null){
       const model=p as unknown as LcStagePlugin,b=model.lcDiagramBounds();
       canvas.dataset.lcRendered=JSON.stringify({t:frame.t,mode:pm.mode,inductanceH:pm.inductanceH,capacitanceF:pm.capacitanceF,resistanceR:pm.resistanceR,initialChargeC:pm.initialChargeC,driveVoltAmpUm:pm.driveVoltAmpUm,driveOmega:pm.driveOmega,...p.engine.computeObservables(drawState,pm)});
-      canvas.dataset.lcView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:lcSafeRef.current?.safe});
+      canvas.dataset.lcView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:lcSafeRef.current?.safe,automatic:lcAutomatic,stockStory:lcStockStory});
     }
     if(p.meta.id==='stse-gravity-assist-rendezvous'&&frame&&drawState!==null){canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:latestRef.current.activeFrameId,frameOrigin,
       trailCount:(drawState as GravityAssistRendezvousState).trail.length,
