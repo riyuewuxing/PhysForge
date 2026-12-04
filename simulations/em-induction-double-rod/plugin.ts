@@ -617,7 +617,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       },
       ...(isPassiveUnequalResistiveRods(params) ? [{
         id: 'unequal-rod-weighted-momentum',
-        label: '水平、无摩擦、无外力：加权动量守恒',
+        label: '水平、无摩擦、无外力：加权动量 m₁L₂v₁+m₂L₁v₂ 守恒',
         latex: '\\begin{aligned}P_{\\mathrm w}&=m_1L_2v_1+m_2L_1v_2\\\\&=\\mathrm{const}\\end{aligned}',
         substitutedLatex: `P_{\\mathrm w}=${computeObservables(state, params).generalizedMomentum!.toFixed(3)}\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}`
       }] : []),
