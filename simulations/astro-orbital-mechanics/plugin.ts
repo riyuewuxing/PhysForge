@@ -28,35 +28,12 @@ export function orbitDisplayTrail(state:AstroOrbitalState,corotating:boolean){
   return history.map(p=>orbitDisplayXY(p.x,p.y,p.tNorm,corotating));
 }
 
-type OrbitGuide={points:readonly {x:number;y:number}[];closed:boolean;kind:'kepler'|'transfer'|'clipped'};
-let orbitGuideCache:{key:string;guide:OrbitGuide|null}|null=null;
-export function orbitAnalyticalGuide(p:AstroOrbitalParams):OrbitGuide|null{
-  const key=[p.mode,p.v0Ratio,p.r2OverR1].join(':');
-  if(orbitGuideCache?.key===key)return orbitGuideCache.guide;
-  let guide:OrbitGuide|null=null;
-  if(p.mode!=='binary-lagrange'){
-    const transfer=p.mode==='hohmann-transfer',rho=Math.max(1.1,p.r2OverR1);
-    const v2=transfer?2*rho/(1+rho):Math.max(.5,p.v0Ratio)**2;
-    const ex=v2-1,e=Math.abs(ex);
-    // "closed" describes the displayed guide, not physical orbital type.
-    const closed=!transfer&&e<1&&v2/(1-e)<=6;
-    const n=closed?128:256,points:{x:number;y:number}[]=[];
-    for(let i=0;i<(closed?n:n+1);i++){
-      const theta=transfer?Math.PI*i/n:closed?2*Math.PI*i/n:-Math.PI+2*Math.PI*i/n;
-      const denominator=1+ex*Math.cos(theta);
-      if(denominator<=0)continue;
-      const radius=v2/denominator;
-      if(radius>6)continue;
-      points.push({x:radius*Math.cos(theta),y:radius*Math.sin(theta)});
-    }
-    guide={points,closed,kind:transfer?'transfer':closed?'kepler':'clipped'};
-  }
-  orbitGuideCache={key,guide};return guide;
-}
+import { closedKeplerOrbitBounds, orbitAnalyticalGuide } from './orbitGuide.js';
+export { closedKeplerOrbitBounds, orbitAnalyticalGuide };
 export function orbitRenderSnapshot(state:AstroOrbitalState,params:AstroOrbitalParams,layers:ReadonlySet<string>){
   const corotating=params.mode==='binary-lagrange'&&layers.has('corotatingView');
   const obs=computeObservables(state,params),history=orbitDisplayTrail(state,corotating);
-  return {mode:params.mode,tSim:state.tSim,tNorm:state.tNorm,position:{x:state.xNorm,y:state.yNorm},
+  return {mode:params.mode,tSim:state.tSim,tNorm:state.tNorm,tPhysicalS:obs.tPhysicalS,position:{x:state.xNorm,y:state.yNorm},
     velocity:{x:state.vxNorm,y:state.vyNorm},energy:obs.energyNorm,angularMomentum:obs.angularMomNorm,
     eccentricity:obs.eccentricity,jacobi:obs.jacobiConstant,jacobi0:state.jacobi0,corotating,
     historyCount:history.length,historyFirst:history[0],historyLast:history.at(-1),
@@ -589,18 +566,21 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
   },
   formatFormulas: (state, params) => {
     const obs = computeObservables(state, params);
+    const tPhysLatex = Number.isFinite(obs.tPhysicalS)
+      ? (Math.abs(obs.tPhysicalS!) >= 1e4 ? `${obs.tPhysicalS!.toExponential(3)}\\text{ s}` : `${obs.tPhysicalS!.toFixed(1)}\\text{ s}`)
+      : '\\text{—}';
     if (params.mode === 'binary-lagrange') {
       const display = orbitDisplayXY(state.xNorm, state.yNorm, state.tNorm, true);
       return [{ id: 'binary-jacobi',label:'三体共转系雅可比积分（U 为正引力势函数）',
         latex:'C=2U+x^2+y^2-|\\mathbf v_{\\rm rot}|^2',
-        substitutedLatex:`C=${obs.jacobiConstant!.toFixed(7)},\\quad \\tau=${state.tNorm.toFixed(3)}`},
+        substitutedLatex:`C=${obs.jacobiConstant!.toFixed(7)},\\quad \\tau=${state.tNorm.toFixed(3)},\\quad t_{\\rm phys}=${tPhysLatex}`},
         { id: 'binary-state', label: '共转系试探粒子位置（双星间距为长度单位）',
         latex: 'r_1/a=q,\\quad r_2/a=1-q',
         substitutedLatex: `\\begin{aligned}x_{\\rm rot}/a&=${display.x.toFixed(3)}\\\\y_{\\rm rot}/a&=${display.y.toFixed(3)}\\\\q&=${binaryMassRatio(params.massRatioQ).toFixed(3)}\\end{aligned}` }];
     }
     const items = [{ id: 'orbit-state', label: '归一化二体轨道状态（τ 为物理归一化时间）',
-      latex: 'r/r_1,\\quad v/v_{c1},\\quad e',
-      substitutedLatex: `\\begin{aligned}r/r_1&=${(obs.rNorm ?? 0).toFixed(4)}\\\\v/v_{c1}&=${(obs.speedNorm ?? 0).toFixed(4)}\\\\e&=${(obs.eccentricity ?? 0).toFixed(4)}\\end{aligned}` }];
+      latex: 'r/r_1,\\quad v/v_{c1},\\quad e,\\quad \\tau,\\quad t_{\\rm phys}',
+      substitutedLatex: `\\begin{aligned}r/r_1&=${(obs.rNorm ?? 0).toFixed(4)}\\\\v/v_{c1}&=${(obs.speedNorm ?? 0).toFixed(4)}\\\\e&=${(obs.eccentricity ?? 0).toFixed(4)}\\\\\\tau&=${state.tNorm.toFixed(3)}\\\\t_{\\rm phys}&=${tPhysLatex}\\end{aligned}` }];
     items.push({id:'orbit-integrals',label:'归一化比机械能与比角动量',
       latex:'\\begin{gathered}\\varepsilon=\\tfrac12v^2-1/r\\\\h_z=xv_y-yv_x\\end{gathered}',
       substitutedLatex: `\\begin{aligned}\\varepsilon&=${(obs.energyNorm??0).toFixed(5)}\\\\h_z&=${(obs.angularMomNorm??0).toFixed(5)}\\end{aligned}`});

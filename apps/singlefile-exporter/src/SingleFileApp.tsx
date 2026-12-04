@@ -735,7 +735,7 @@ export const SingleFileApp: React.FC = () => {
   // The exported target is immutable. On real embedded-face readiness, repaint
   // the current snapshot once even when the regular animation loop is paused.
   useEffect(() => {
-    if (targetPlugin.meta.id !== 'builder-mechanics-lab' ||
+    if (!mechanicsSlice ||
         !document.getElementById('pf-b4-standalone-han-style') || !document.fonts) return;
     let cancelled = false;
     void document.fonts.load(`bold 13px ${JSON.stringify(B4_STANDALONE_HAN_FAMILY)}`, '引擎状态').then((faces) => {
