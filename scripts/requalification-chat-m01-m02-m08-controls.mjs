@@ -5,11 +5,12 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {startDistServer,launchBrowser,selectPreset} from './visual-audit.mjs';
 const models={
+ m04:{id:'mech-projectile-coupling',ds:'projectile',frame:'projectile-comoving',presets:['flat-throw-onto-37deg','semicircle-trough-hit','oblique-safety-envelope','oblique-escape-rim']},
  m01:{id:'mech-kinematics-chase',ds:'chase',frame:'car-a',presets:['brake-safe-margin','catchup-acceleration','both-braking-lock']},
  m02:{id:'mech-dynamic-equilibrium',ds:'equilibrium',frame:'support-origin',presets:['dead-knot-triangle','active-pulley-symmetry','similar-triangle-support','hemisphere-suspended-rope','hinged-rod-compression-tension','fixed-rod-support-moment']},
  m08:{id:'mech-spring-separation',ds:'spring',frame:'block1-frame',presets:['horizontal-natural-length-sep','incline-spring-sep','external-pull-early-sep','spring-recontact','spring-zero-tangent','spring-initial-release']}
 };
-const key=process.argv[2],config=models[key];assert.ok(config,'only integrated M01/M02/M08');
+const key=process.argv[2],config=models[key];assert.ok(config,'only integrated M01/M02/M04/M08');
 const out=path.resolve('artifacts/chat-integrated-controls',key),dist='apps/web/dist';
 fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -40,7 +41,7 @@ try{
        CanvasRenderingContext2D.prototype.fillText=function(t,...args){
          if(this.canvas.dataset.testid==='simulation-canvas'){
            if(String(t).startsWith('随动参考系锁定:'))window.pfActualFrameBadge=String(t);
-           if(/^(β|θ|x₀)=/.test(String(t)))window.pfHandlePaint={text:String(t),x:args[0],y:args[1],font:this.font,width:this.measureText(String(t)).width};
+           if(/^(β|θ|x₀|v₀)=/.test(String(t)))window.pfHandlePaint={text:String(t),x:args[0],y:args[1],font:this.font,width:this.measureText(String(t)).width};
          }
          return orig.call(this,t,...args);
        };
@@ -100,9 +101,9 @@ try{
      const sampleSpeed=async value=>{
        await reset();await speed.selectOption(String(value));assert.equal(await speed.inputValue(),String(value));
        const start=await page.evaluate(()=>performance.now());
-       await run.click();await page.waitForTimeout(360);await run.click();await settle();
+       await run.click();await page.waitForTimeout(key==='m04'?200:360);await run.click();await settle();
        const end=await page.evaluate(()=>performance.now()),s=await state();
-       assert.ok(s.t>0&&s.t<.75,'unexpected early terminal or missing motion');
+       assert.ok(s.t>0&&s.t<(key==='m04'?.48:.75)&&!s.terminal,'unexpected early terminal or missing motion');
        await page.waitForTimeout(100);assert.deepEqual(await state(),s,'pause did not freeze');
        return {speed:value,t:s.t,wallSeconds:(end-start)/1000,rate:s.t/((end-start)/1000),state:s};
      };
@@ -151,6 +152,7 @@ try{
      near(followView.offsetY,groundView.offsetY,.01,'follow entry y jump');
      const physicalOrigin=s=>{
        if(key==='m01')return {x:s.xA,y:0};
+       if(key==='m04')return {x:s.x,y:s.y};
        // M02's pivot is parameter-defined and fixed throughout playback.
        // This checks the displacement of that fixed point, not its absolute coordinate.
        if(key==='m02')return {x:0,y:0};
@@ -182,7 +184,37 @@ try{
      await protractor.click();await settle();
      await photo('reference-ground.png');
      await reset();c.checks.reset={state:await state(),chart:await chart()};
-     if(index===0&&key!=='m01'){
+     if(index===0&&key==='m04'){
+       // M04 launch vector is intentionally hover-only. Verify a real mouse
+       // hover at the independently derived world endpoint, at both sizes.
+       await page.getByTestId('btn-fullscreen-speech').click();await settle();
+       const hoverAt=async offset=>{
+         const v=await view(),q=await state(),rect=await canvas.boundingBox();
+         assert.equal(q.t,0);assert.ok(rect);
+         const xmax=2*q.speed*q.speed*Math.tan(37*Math.PI/180)/9.8;
+         const ymin=-xmax*Math.tan(37*Math.PI/180),span0=Math.max(xmax,-ymin);
+         const span=Math.max(.05,(xmax+.32*span0)/1.30,(-ymin+.34*span0)/1.33);
+         const ppm=.24*Math.min(v.width,v.height)*v.scale;
+         const anchor={x:rect.x+.45*v.width+v.offsetX+.13*span*ppm,y:rect.y+.5*v.height+v.offsetY};
+         await page.mouse.move(1,1);await settle();
+         await page.evaluate(()=>{window.pfHandlePaint=null});
+         await page.mouse.move(anchor.x+offset,anchor.y);await settle();
+         assert.equal(await canvas.evaluate(el=>el.style.cursor),'pointer','actual launch hover miss');
+         const paint=await page.evaluate(()=>window.pfHandlePaint);
+         assert.ok(paint?.text===`v₀=${q.speed.toFixed(1)} m/s`,JSON.stringify(paint));
+         assert.deepEqual(await state(),initial,'hover changed physics');
+         return {anchor,paint,view:v,offset};
+       };
+       const low=await hoverAt(0);assert.ok(low.paint.font.includes('12px'));
+       await photo('1280-handle-hover.png');
+       await page.setViewportSize({width:3840,height:2160});await settle();
+       const high=await hoverAt(20);assert.equal(high.view.width,3840);assert.equal(high.view.height,2160);
+       assert.ok(high.paint.font.includes('36px'),'4K hover label too small');
+       await photo('4k-handle-hover.png');c.checks.classroomHandle={low,high};
+       await page.mouse.move(1,1);await settle();
+       await page.getByTestId('btn-exit-fullscreen-speech').click();await page.setViewportSize({width:1280,height:720});await settle();
+     }
+     if(index===0&&key!=='m01'&&key!=='m04'){
        await page.getByTestId('btn-fullscreen-speech').click();await settle();
        const paint=()=>page.evaluate(()=>window.pfHandlePaint);
        const low=await paint();assert.ok(low?.font.includes('11px'),'missing baseline actual handle paint');
@@ -202,15 +234,16 @@ try{
      }
      // A single compact high-DPR representative per model; not a claim of
      // physical iPad/GPU/whole cartesian coverage.
-     if(index===0){
-       await context.close();context=await browser.newContext({viewport:{width:1024,height:768},deviceScaleFactor:2,locale:'zh-CN',serviceWorkers:'block'});
+     if(index===0||key==='m04'){
+       const compactHeight=key==='m04'&&index%2===1?576:768;
+       await context.close();context=await browser.newContext({viewport:{width:1024,height:compactHeight},deviceScaleFactor:2,locale:'zh-CN',serviceWorkers:'block'});
        page=await context.newPage();
        page.on('pageerror',e=>c.errors.push(e.message));
        page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))c.outside.push(r.url())});
        await page.goto(origin+'/PhysForge/?model='+config.id);
        await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,config.id);
        await page.getByTestId('preset-select').waitFor();await selectPreset(page,id,true);await waitT(0);await settle();
-       c.checks.compact={viewport:[1024,768],dpr:await page.evaluate(()=>devicePixelRatio),initial:await state()};
+       c.checks.compact={viewport:[1024,compactHeight],dpr:await page.evaluate(()=>devicePixelRatio),initial:await state()};
        await photo('compact-dpr2-workbench.png');
        await page.getByTestId('btn-fullscreen-speech').click();await settle();
        assert.deepEqual(await state(),c.checks.compact.initial);

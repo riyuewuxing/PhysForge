@@ -117,7 +117,7 @@ const LazyThreeStage = React.lazy(() =>
 // Match the local classroom mark size only for the two audited model handles.
 // World positions and drag-to-parameter transforms remain unchanged.
 function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):number {
-  return modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
+  return modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }
 
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';

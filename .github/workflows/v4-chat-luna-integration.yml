@@ -196,7 +196,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [m01,m02,m08]
+        model: [m01,m02,m04,m08]
     steps:
       - uses: actions/checkout@v4
         with:
