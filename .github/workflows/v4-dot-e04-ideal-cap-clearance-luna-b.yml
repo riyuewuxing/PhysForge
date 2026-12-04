@@ -1,0 +1,109 @@
+name: V4 Dot Luna-B E04 ideal capacitor compact-only clearance
+on:
+  push:
+    branches: ['cloud/v4-dot-e04-ideal-cap-clearance-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-e04-ideal-cap-clearance-luna-b.yml'
+      - 'scripts/requalification-e04-ideal-cap-compact-clearance.mjs'
+      - 'simulations/em-induction-double-rod/plugin.ts'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-e04-ideal-cap-clearance-luna-b
+  cancel-in-progress: false
+jobs:
+  compact-local-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Retain type safety and run the existing local label placement contract
+        run: |
+          mkdir -p artifacts/e04-ideal-cap-compact
+          pnpm --filter @physforge/simulations typecheck
+          pnpm exec vitest run simulations/em-induction-double-rod/labelLayout.test.ts --reporter=json --outputFile=artifacts/e04-ideal-cap-compact/label-layout-test.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const t=JSON.parse(fs.readFileSync('artifacts/e04-ideal-cap-compact/label-layout-test.json','utf8'));
+          const f=t.testResults.find(p=>p.name.endsWith('/simulations/em-induction-double-rod/labelLayout.test.ts'));
+          assert.equal(t.success,true);assert.equal(f?.status,'passed');assert.equal(f.assertionResults.length,3);
+          assert.ok(f.assertionResults.every(a=>a.status==='passed'));
+          NODE
+      - name: Reuse archived exact canonical 47f7bc84 dist
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47404865447
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Download the preserved runner CJK font
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Ensure Chromium is available
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Retain the matching four native negative controls and existing fallback observation
+        run: node scripts/requalification-e04-ideal-cap-compact-clearance.mjs before
+      - name: Build exactly one patched product and seal the full dist
+        id: candidate
+        run: |
+          mv apps/web/dist "$RUNNER_TEMP/e04-ideal-cap-canonical-dist"
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist',m='t02-build-provenance.json';
+          const digest=b=>createHash('sha256').update(b).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=dir+'/'+e.name;
+            return e.isDirectory()?walk(f):e.name===m?[]:[[f.slice(root.length+1),digest(fs.readFileSync(f))]];
+          });
+          const files=walk(root);
+          const seal={source:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,distSha256:digest(JSON.stringify(files)),
+            indexSha256:digest(fs.readFileSync(root+'/index.html')),files:files.length};
+          fs.writeFileSync(root+'/'+m,JSON.stringify(seal,null,2)+'\n');
+          console.log(JSON.stringify(seal));
+          NODE
+      - name: Compare only compact label ink and verify byte-identical whole Canvas negative
+        run: node scripts/requalification-e04-ideal-cap-compact-clearance.mjs after
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-E04-Luna-B-ideal-cap-compact-clearance-${{ github.sha }}
+          path: artifacts/e04-ideal-cap-compact/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.candidate.outcome == 'success'
+        with:
+          name: v4-E04-Luna-B-ideal-cap-compact-dist-${{ github.sha }}
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 14
