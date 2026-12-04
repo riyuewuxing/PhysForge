@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="500" viewBox="0 0 820 500">
+  <title>平行板电容器：有向电场与正对面积</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="820" height="500" fill="#ffffff"/>
+  <line x1="181.063" y1="133.45" x2="597.313" y2="133.45" stroke="#111827" stroke-width="3"/>
+  <line x1="181.063" y1="366.55" x2="597.313" y2="366.55" stroke="#111827" stroke-width="3"/>
+  <text x="597.313" y="109.862" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">上板 240.0 V</text>
+  <text x="181.063" y="397.075" text-anchor="start" font-size="12" font-family="Times New Roman, serif" fill="#111827">下板 0.0 V</text>
+  <circle cx="285.125" cy="273.31" r="4.856" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <text x="285.125" y="252.498" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">P 96.0 V</text>
+  <text x="389.188" y="71.012" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">d=24 mm · S/S₀=1.00</text>
+  <line x1="250.438" y1="170.746" x2="250.438" y2="329.254" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="319.813" y1="170.746" x2="319.813" y2="329.254" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="389.188" y1="170.746" x2="389.188" y2="329.254" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="458.563" y1="170.746" x2="458.563" y2="329.254" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="527.938" y1="170.746" x2="527.938" y2="329.254" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+</svg>
