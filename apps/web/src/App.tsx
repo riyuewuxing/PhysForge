@@ -160,6 +160,8 @@ const ClassroomApp: React.FC = () => {
   const relativityModel=plugin.meta.id==='comp-relativity-quantum-tunneling',relativityStatic=relativityModel&&store.params.mode==='minkowski-relativity';
   const nuclearStatic=plugin.meta.id==='modern-nuclear-recoil-decay'&&store.params.mode!=='half-life-mc';
   const mechanicsTapeStatic=plugin.meta.id==='exp-mechanics-error-lab'&&store.params.scenario==='synthetic-tape';
+  const projectileHalted=plugin.meta.id==='mech-projectile-coupling'&&Boolean(store.telemetry.observables.terminal);
+  const projectileLocked=()=>plugin.meta.id==='mech-projectile-coupling'&&Boolean(useClassroomStore.getState().telemetry.observables.terminal);
   const thermoStatic=mechanicsTapeStatic||(plugin.meta.id==='thermo-piston-gas-laws'&&store.params.mode!=='stop-pin-cylinder')||(thermalCycle&&store.params.mode!=='kinetic-md-box')||quantumStatic||atomicStatic||nuclearStatic||relativityStatic;
   const v2Plugin = plugin as SimulationPluginV2<ParamRecord, unknown>;
   const liveFormulas = selectLiveFormulas(isSimulationPluginV3(plugin) ? plugin.liveFormulas : undefined, store.params);
@@ -264,7 +266,7 @@ const ClassroomApp: React.FC = () => {
           case 'CMD_NEXT_BEAT': navigatePresentation('next'); break;
           case 'CMD_PREV_BEAT': navigatePresentation('prev'); break;
           case 'CMD_GOTO_BEAT': if (state.appMode === 'story') storyNavigationRef.current?.goTo(cmd.index); break;
-          case 'CMD_TOGGLE_PLAY': state.togglePlaying(); break;
+          case 'CMD_TOGGLE_PLAY': if (!projectileLocked()) state.togglePlaying(); break;
           case 'CMD_RESET_SIM': resetPresentation(); break;
           case 'CMD_TOGGLE_MORPH_2D': if (snapshot().canMorph) state.toggleView3d(); break;
           case 'CMD_TOGGLE_BLACKOUT': state.toggleBlackout(); break;
@@ -332,7 +334,7 @@ const ClassroomApp: React.FC = () => {
           if (useClassroomStore.getState().isLessonTransitioning && command !== 'exit') return;
           if (command === 'next') navigatePresentation('next');
           else if (command === 'prev') navigatePresentation('prev');
-          else if (command === 'play-toggle') store.togglePlaying();
+          else if (command === 'play-toggle' && !projectileLocked()) store.togglePlaying();
           else if (command === 'blackout') store.toggleBlackout();
           else if (command === 'mirror' && has3dView) store.toggleView3d();
           else if (command === 'exit') store.setAppMode('studio');
@@ -365,11 +367,11 @@ const ClassroomApp: React.FC = () => {
 
       if (e.key === ' ') {
         e.preventDefault();
-        store.togglePlaying();
+        if (!projectileLocked()) store.togglePlaying();
       } else if (e.key === 'r' || e.key === 'R') {
         store.triggerReset();
       } else if (e.key === 's' || e.key === 'S') {
-        store.triggerStepOnce();
+        if (!projectileLocked()) store.triggerStepOnce();
       } else if (e.key === 'p' || e.key === 'P') {
         store.togglePoeMask();
       } else if (e.key === 'b' || e.key === 'B') {
@@ -437,13 +439,13 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="btn-play-pause"
-            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying}
+            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.togglePlaying}
             aria-label={store.isPlaying ? '暂停' : '运行'}
-            className={plugin.meta.id==='optics-wave-interference'||thermoStatic?"grid h-7 w-7 place-items-center rounded-full text-slate-400 opacity-40 cursor-not-allowed":"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer"}
+            className={plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted?"grid h-7 w-7 place-items-center rounded-full text-slate-400 opacity-40 cursor-not-allowed":"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer"}
           >
             {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
           </button>
-          <button type="button" data-testid="btn-step" disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.triggerStepOnce} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">前移</button>
+          <button type="button" data-testid="btn-step" disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.triggerStepOnce} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">前移</button>
           <button type="button" data-testid="btn-reset" onClick={store.triggerReset} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">重置</button>
           <select aria-label="播放倍速" disabled={plugin.meta.id==='optics-wave-interference'||thermoStatic} value={store.playbackSpeed} onChange={(e) => store.setPlaybackSpeed(Number(e.target.value))} className="h-7 rounded-full bg-transparent px-1.5 font-mono text-[11px] text-slate-300 outline-none cursor-pointer">
             {SPEED_OPTIONS.map((speed) => <option key={speed} value={speed}>{speed.toFixed(1)}x</option>)}
@@ -469,8 +471,8 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="menu-btn-play-pause"
-            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying}
-            className={plugin.meta.id==='optics-wave-interference'||thermoStatic?"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border opacity-40 cursor-not-allowed":"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-sky-400 transition cursor-pointer"}
+            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.togglePlaying}
+            className={plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted?"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border opacity-40 cursor-not-allowed":"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-sky-400 transition cursor-pointer"}
           >
             {store.isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             <span>{store.isPlaying ? '暂停' : '运行'}</span>
@@ -479,7 +481,7 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="menu-btn-step"
-            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.triggerStepOnce}
+            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.triggerStepOnce}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
             style={{ borderColor: 'var(--pf-border)' }}
           >
@@ -925,7 +927,7 @@ const ClassroomApp: React.FC = () => {
                   onUnblackout={store.toggleBlackout} />
               </Suspense>
               <div data-testid="fullscreen-controls" inert={store.isBlackout} className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${dockPresentationControls ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} ${portraitDockedControls?'[&>button]:whitespace-nowrap [&>button]:shrink-0 max-sm:[&>button]:px-2 max-sm:gap-1 max-sm:p-1.5':''}` }>
-                <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
+                <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
                   {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 </button>
                 <button type="button" data-testid="btn-reset" disabled={store.isLessonTransitioning} onClick={resetPresentation} className="grid h-9 w-9 place-items-center rounded-full text-slate-200 hover:bg-white/10" aria-label="复位" title="复位"><RotateCcw className="h-4 w-4" /></button>

@@ -11,6 +11,8 @@ interface AutoFbdOverlayProps {
   readonly sharedLabels?: CanvasLabel[];
   /** Opt-in obstacles from the actual painted force shafts. */
   readonly sharedObstacles?: LabelObstacle[];
+  /** Model-scoped projector contrast without changing legacy overlays. */
+  readonly paperContrast?: boolean;
 }
 
 interface PlacedLabel {
@@ -77,8 +79,8 @@ export function renderAutoFbdToCanvas(
     const dxPx = item.force.x * pxPerForceUnit;
     const dyPx = -item.force.y * pxPerForceUnit;
     const end = { x: start.x + dxPx, y: start.y + dyPx };
-    const paperColor = item.id === 'gravity' ? '#92400e' : item.id === 'normal' ? '#0369a1' : item.id === 'friction' ? '#9d174d' : '#be123c';
-    const color = props.sharedLabels && viewport.theme === 'projector' ? paperColor : item.color ?? '#f43f5e';
+    const paperColor = item.id === 'gravity' || (props.paperContrast && item.id === 'mg') ? '#92400e' : item.id === 'normal' ? '#0369a1' : item.id === 'friction' || (props.paperContrast && item.id === 'drag') ? '#9d174d' : '#be123c';
+    const color = (props.sharedLabels || props.paperContrast) && viewport.theme === 'projector' ? paperColor : item.color ?? '#f43f5e';
 
     if (showComponents && Math.abs(dxPx) > 8 && Math.abs(dyPx) > 8) {
       ctx.save();
@@ -150,7 +152,7 @@ export function renderAutoFbdToCanvas(
   ctx.textAlign = 'left';
   for (const lbl of labels) {
     const w = ctx.measureText(lbl.text).width + 10;
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillStyle = props.paperContrast && viewport.theme === 'projector' ? 'rgba(255,255,255,0.94)' : 'rgba(15, 23, 42, 0.85)';
     ctx.fillRect(lbl.x - 4, lbl.y - 12, w, 17);
     ctx.fillStyle = lbl.color;
     ctx.fillText(lbl.text, lbl.x, lbl.y);

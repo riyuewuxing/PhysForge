@@ -4,6 +4,10 @@ on:
     branches: [cloud/v4-visual-requalification-chat]
     paths:
       - 'simulations/mech-spring-separation/**'
+      - 'simulations/mech-projectile-coupling/**'
+      - 'scripts/requalification-chat-hydrogen-m04.mjs'
+      - 'apps/web/src/App.tsx'
+      - 'apps/web/src/stage/AutoFbdOverlay.tsx'
       - 'simulations/mech-kinematics-chase/**'
       - 'simulations/mech-dynamic-equilibrium/**'
       - 'scripts/requalification-chat-m08-*.mjs'
@@ -31,11 +35,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @physforge/web typecheck
       - run: pnpm --filter @physforge/simulations typecheck
-      - name: Verify actual M01 M02 M08 test discovery and results
+      - name: Verify actual M01 M02 M04 M08 and shared test discovery and results
         run: |
           mkdir -p artifacts/chat-luna-integration-build
-          pnpm exec vitest run simulations/mech-kinematics-chase/engine.test.ts simulations/mech-dynamic-equilibrium/engine.test.ts simulations/mech-spring-separation/engine.test.ts --reporter=json --outputFile=artifacts/chat-luna-integration-build/tests.json
-          node -e 'const r=require("./artifacts/chat-luna-integration-build/tests.json"); for(const m of ["mech-kinematics-chase","mech-dynamic-equilibrium","mech-spring-separation"]){const f=r.testResults.find(x=>x.name.endsWith("/simulations/"+m+"/engine.test.ts"));if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error("missing/failing "+m); console.log(m,f.assertionResults.length)}'
+          pnpm exec vitest run simulations/mech-kinematics-chase/engine.test.ts simulations/mech-dynamic-equilibrium/engine.test.ts simulations/mech-spring-separation/engine.test.ts simulations/mech-projectile-coupling/engine.test.ts apps/web/src/stage/RulerToolboxOverlay.test.ts --reporter=json --outputFile=artifacts/chat-luna-integration-build/tests.json
+          node -e 'const r=require("./artifacts/chat-luna-integration-build/tests.json"); for(const m of ["mech-kinematics-chase","mech-dynamic-equilibrium","mech-spring-separation","mech-projectile-coupling"]){const f=r.testResults.find(x=>x.name.endsWith("/simulations/"+m+"/engine.test.ts"));if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error("missing/failing "+m); console.log(m,f.assertionResults.length)}'
       - run: pnpm --filter @physforge/web build
         env:
           VITE_BASE_PATH: /PhysForge/
@@ -231,5 +235,58 @@ jobs:
         with:
           name: chat-integrated-controls-${{ matrix.model }}
           path: artifacts/chat-integrated-controls/
+          if-no-files-found: warn
+          retention-days: 14
+
+  m04-qualification:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [flat-throw-onto-37deg, semicircle-trough-hit, oblique-safety-envelope, oblique-escape-rim]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-luna-integration-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: M04 4-viewport matrix, boundaries, interactions & video
+        timeout-minutes: 6
+        run: node scripts/requalification-chat-hydrogen-m04.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-integrated-m04-${{ matrix.preset }}
+          path: artifacts/chat-hydrogen-m04/
           if-no-files-found: warn
           retention-days: 14
