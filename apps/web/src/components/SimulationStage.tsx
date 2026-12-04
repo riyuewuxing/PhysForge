@@ -1598,11 +1598,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
+    // Exact stock generated Story takes a real dock lane. At UHD the
+    // legacy 45%-anchored camera cropped the left wave endpoint, so fit
+    // its authored world bounds to the measured large stage only.
+    const w01WideStoryStock=p.meta.id==='wave-vibration-coupling'&&!!requestedStoryDeckRef.current&&
+      viewportRef.current.height>=1200&&!!canvas.closest('[data-w01-stock-story="true"]');
     const waveAutomatic=p.meta.id==='wave-vibration-coupling'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||w01WideStoryStock)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(waveAutomatic&&drawState!==null){
       const model=p as unknown as WaveStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as WaveCouplingParams;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.amplitude,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.amplitude,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,w01WideStoryStock]);
       const fresh=waveSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -2238,8 +2243,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // workbench, other preset or authored/manual/reference view is changed.
       const w01SlopePresentation=p.meta.id==='wave-vibration-coupling'&&pm.mode==='transverse'&&
         latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&scrub===null&&
-        !requestedStoryDeckRef.current&&!userTransformedViewRef.current&&!showThreeRef.current&&
-        w01SlopeLineageRef.current ? (() => {
+        !userTransformedViewRef.current&&!showThreeRef.current&&
+        ((!requestedStoryDeckRef.current&&w01SlopeLineageRef.current)||w01WideStoryStock) ? (() => {
           const box=canvas.getBoundingClientRect(),shell=canvas.closest('[data-testid="app-shell"]');
           if(!shell||box.width<=0||box.height<=0)return undefined;
           const sx=vp.width/box.width,sy=vp.height/box.height,obstacles:LabelObstacle[]=[];
