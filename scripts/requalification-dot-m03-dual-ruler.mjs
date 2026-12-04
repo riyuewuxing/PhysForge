@@ -10,7 +10,7 @@ const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-
  const f=path.join(d,e.name);return e.isDirectory()?walk(f):[[path.relative(dist,f),digest(fs.readFileSync(f))]];
 });
 fs.mkdirSync(out,{recursive:true});
-const report={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dist:digest(JSON.stringify(walk(dist))),cases:[],errors:[],outside:[],photos:{}};
+const report={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dist:digest(JSON.stringify(walk(dist))),buildReusedFrom:47399568411,buildArtifact:15873504201,cases:[],errors:[],outside:[],photos:{}};
 const {server,origin}=await startDistServer();let b,c,p;
 try{
  b=await launchBrowser();report.browser=b.version();
@@ -56,7 +56,7 @@ try{
       await p.mouse.move(pt.x,pt.y,{steps:10});await p.mouse.up();
     }
     await settle();
-    const result=await t('ruler-measurement').innerText();
+    const result=await t('ruler-measurement').textContent();
     assert.ok(Math.abs(+(result.match(/L=([\d.]+) m/)?.[1]??NaN)-3)<.02,'measure actual recovered pulley separation within pointer tolerance: '+result);
     assert.deepEqual(await read(),original);
     await snap('measured-recovered-pulleys');

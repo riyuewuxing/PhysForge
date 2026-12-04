@@ -41,22 +41,20 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-m03-dual-ruler-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47399568411
+          github-token: ${{ github.token }}
+          path: apps/web/dist
       - name: Open and drag both real ruler handles
         run: |
-          rm -rf apps/web/dist/
-          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
           node scripts/requalification-dot-m03-dual-ruler.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-m03-dual-ruler-dist
-          path: apps/web/dist/
-          if-no-files-found: error
-          retention-days: 14
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
           name: dot-m03-dual-ruler
-          path: artifacts/v4-dot-m03-dual-ruler/
+          path: artifacts/dot-m03-dual-ruler/
           if-no-files-found: warn
           retention-days: 14
