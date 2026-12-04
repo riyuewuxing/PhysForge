@@ -153,3 +153,35 @@ describe('measured presentation readout lane',()=>{
     expect(lane).toEqual({left:16,right:1004,top:80});
   });
 });
+
+describe('M10 closed Kepler presentation bounds & cutoff', () => {
+  it.each([0.7, 1.0, 1.2, 1.3, 1.309])('fits finite closed Kepler guide for v0Ratio=%s', (v0Ratio) => {
+    const params: ParamRecord = { mode: 'kepler-ellipse', v0Ratio, r2OverR1: 2.4 };
+    const bounds = presentationDiagramBounds('astro-orbital-mechanics', params);
+    expect(bounds).not.toBeNull();
+    for (const [width, height] of [[1280, 720], [1920, 1080], [3840, 2160], [720, 1280]] as const) {
+      const vp: Viewport = { width, height, dpr: 2, scale: (0.42 / 0.24) / 2.6, offsetX: 0.05 * width, offsetY: 0 };
+      const fit = fitPresentationDiagram('astro-orbital-mechanics', params, vp);
+      expect(fit).not.toBeNull();
+      const a = worldToScreen(bounds!.minX, bounds!.maxY, fit!.camera);
+      const b = worldToScreen(bounds!.maxX, bounds!.minY, fit!.camera);
+      expect(a.x).toBeGreaterThanOrEqual(24 - 1e-6);
+      expect(a.y).toBeGreaterThanOrEqual(24 - 1e-6);
+      expect(b.x).toBeLessThanOrEqual(width - 24 + 1e-6);
+      expect(b.y).toBeLessThanOrEqual(height - 24 + 1e-6);
+    }
+  });
+
+  it.each<ParamRecord>([
+    { mode: 'kepler-ellipse', v0Ratio: 1.31 },
+    { mode: 'kepler-ellipse', v0Ratio: 1.41 },
+    { mode: 'kepler-ellipse', v0Ratio: Math.SQRT2 },
+    { mode: 'kepler-ellipse', v0Ratio: 1.45 },
+    { mode: 'hohmann-transfer', r2OverR1: 2.4 },
+    { mode: 'binary-lagrange', massRatioQ: 0.03 }
+  ])('returns null for clipped/open or non-Kepler modes %j', (params) => {
+    const vp: Viewport = { width: 1280, height: 720, dpr: 2, scale: 0.67, offsetX: 64, offsetY: 0 };
+    expect(presentationDiagramBounds('astro-orbital-mechanics', params)).toBeNull();
+    expect(fitPresentationDiagram('astro-orbital-mechanics', params, vp)).toBeNull();
+  });
+});

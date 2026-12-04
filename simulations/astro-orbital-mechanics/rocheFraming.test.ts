@@ -1,8 +1,8 @@
 import { createWorldMapper, resolvePluginParams, type Viewport } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
-import { astroOrbitalMechanicsPlugin, binaryRocheFrameRadius, binaryRocheViewportFits, fitBinaryRocheViewport, openOrbitViewportFits, fitOpenOrbitViewport } from './plugin.js';
+import { astroOrbitalMechanicsPlugin, binaryRocheFrameRadius, binaryRocheViewportFits, closedKeplerOrbitBounds, fitBinaryRocheViewport, openOrbitViewportFits, fitOpenOrbitViewport, orbitAnalyticalGuide, orbitRenderSnapshot } from './plugin.js';
 import { astroOrbitalPresets } from './presets.js';
-import { createInitialState, extractRocheIsolines, stepAstroOrbital } from './engine.js';
+import { computeObservables, createInitialState, extractRocheIsolines, stepAstroOrbital } from './engine.js';
 
 describe('M10 binary workbench safe framing', () => {
   const params = resolvePluginParams(astroOrbitalMechanicsPlugin.paramSchema, astroOrbitalPresets[3]!.params);
@@ -71,5 +71,60 @@ describe('M10 open-orbit continuous follow',()=>{
     expect(handles[0]!.origin).toEqual({x:1,y:0});
     const after=stepAstroOrbital(init,p,1/60).nextState;
     expect(astroOrbitalMechanicsPlugin.getControlHandles!(after,p)).toHaveLength(0);
+  });
+});
+
+describe('M10 closed Kepler cutoff & time semantics', () => {
+  it('separates finite closed Kepler guides from analytically clipped guides around cutoff sqrt(12/7)', () => {
+    for (const v0Ratio of [0.7, 1.0, 1.2, 1.3, 1.309]) {
+      const guide = orbitAnalyticalGuide({ mode: 'kepler-ellipse', v0Ratio, r2OverR1: 2.4 });
+      const bounds = closedKeplerOrbitBounds({ mode: 'kepler-ellipse', v0Ratio, r2OverR1: 2.4 });
+      expect(guide?.closed).toBe(true);
+      expect(bounds).not.toBeNull();
+      expect(bounds!.minX).toBeLessThanOrEqual(0);
+      expect(bounds!.maxX).toBeGreaterThanOrEqual(1);
+    }
+    for (const v0Ratio of [1.31, 1.41, Math.SQRT2, 1.45]) {
+      const guide = orbitAnalyticalGuide({ mode: 'kepler-ellipse', v0Ratio, r2OverR1: 2.4 });
+      const bounds = closedKeplerOrbitBounds({ mode: 'kepler-ellipse', v0Ratio, r2OverR1: 2.4 });
+      expect(guide?.closed).toBe(false);
+      expect(guide?.kind).toBe('clipped');
+      expect(bounds).toBeNull();
+    }
+  });
+
+  it('distinguishes demo tSim, normalized tau, and SI tPhysicalS across simSpeed and scaleRegime', () => {
+    const base = resolvePluginParams(astroOrbitalMechanicsPlugin.paramSchema, {
+      ...astroOrbitalPresets[0]!.params,
+      simSpeed: 2,
+      scaleRegime: 'earth-orbit'
+    });
+    let s = createInitialState(base);
+    s = stepAstroOrbital(s, base, 1.2).nextState;
+    const obs = computeObservables(s, base);
+    expect(obs.tSim).toBeCloseTo(1.2, 12);
+    expect(obs.tNorm).toBeCloseTo(2.4, 12);
+    expect(obs.tPhysicalS).toBeGreaterThan(2000);
+    const snap = orbitRenderSnapshot(s, base, new Set(['orbit']));
+    expect(snap.tSim).toBeCloseTo(1.2, 12);
+    expect(snap.tNorm).toBeCloseTo(2.4, 12);
+    expect(snap.tPhysicalS).toBeCloseTo(obs.tPhysicalS!, 12);
+    const formulas = astroOrbitalMechanicsPlugin.formatFormulas!(s, base);
+    expect(formulas[0]!.substitutedLatex).toContain('\\tau&=2.400');
+    expect(formulas[0]!.substitutedLatex).toContain('t_{\\rm phys}&=');
+
+    const solar = resolvePluginParams(astroOrbitalMechanicsPlugin.paramSchema, {
+      ...astroOrbitalPresets[2]!.params,
+      simSpeed: 1,
+      scaleRegime: 'solar-au'
+    });
+    let ss = createInitialState(solar);
+    ss = stepAstroOrbital(ss, solar, 1.0).nextState;
+    const obsSolar = computeObservables(ss, solar);
+    expect(obsSolar.tSim).toBeCloseTo(1.0, 12);
+    expect(obsSolar.tNorm).toBeCloseTo(1.0, 12);
+    expect(obsSolar.tPhysicalS).toBeGreaterThan(5e6);
+    const solarFormulas = astroOrbitalMechanicsPlugin.formatFormulas!(ss, solar);
+    expect(solarFormulas[0]!.substitutedLatex).toContain('t_{\\rm phys}&=');
   });
 });

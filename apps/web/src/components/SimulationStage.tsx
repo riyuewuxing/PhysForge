@@ -560,6 +560,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const m10BinarySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10HohmannSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10OpenSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const m10ClosedSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const o01FitKeyRef=useRef('');
   const o01NewtonPresentationRef=useRef<{key:string;original:CameraTransform;baseScale:number;applied:CameraTransform}|null>(null);
   const rutherfordFitKeyRef=useRef('');
@@ -588,7 +589,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     m11StockStoryCameraRef.current = null;
     workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
-    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
+    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
     cameraRef.current = initialCamera;
     viewportRef.current = {
       ...viewportRef.current,
@@ -1588,6 +1589,83 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     // Open and analytically clipped Kepler trajectories need live following.
     // Keep the original closed-orbit, binary and Hohmann fits independent.
+    const m10ClosedGuide = p.meta.id === 'astro-orbital-mechanics' && pm.mode === 'kepler-ellipse' &&
+      readDisplayedLayers().has('orbit')
+      ? (p as unknown as OrbitStagePlugin).orbitAnalyticalGuide(pm as AstroOrbitalParams)
+      : null;
+    const m10ClosedPresentationAutomatic = Boolean(
+      m10ClosedGuide?.closed &&
+      m10ClosedGuide.points.length &&
+      latestRef.current.presentationMode &&
+      !showThreeRef.current &&
+      !userTransformedViewRef.current &&
+      !requestedStoryDeckRef.current &&
+      latestRef.current.activeFrameId === 'ground' &&
+      scrub === null &&
+      !dragModeRef.current
+    );
+    if (m10ClosedPresentationAutomatic && drawState !== null) {
+      const cur = latestRef.current, v = viewportRef.current;
+      const bounds = {
+        minX: Math.min(0, ...m10ClosedGuide!.points.map((q) => q.x)),
+        maxX: Math.max(1, ...m10ClosedGuide!.points.map((q) => q.x)),
+        minY: Math.min(-0.2, ...m10ClosedGuide!.points.map((q) => q.y)),
+        maxY: Math.max(0.45, ...m10ClosedGuide!.points.map((q) => q.y))
+      };
+      const box = canvas.getBoundingClientRect();
+      const shell = canvas.closest('[data-testid="app-shell"]');
+      const title = shell?.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect();
+      const panelNode = shell?.querySelector<HTMLElement>('[data-testid="fullscreen-formula"]');
+      const panel = panelNode?.getBoundingClientRect();
+      const controls = shell?.querySelector('[data-testid="fullscreen-controls"]')?.getBoundingClientRect();
+      const docked = panelNode?.dataset.layout === 'docked';
+      const mark = classroomMarkScale(v.width, v.height);
+      const fontPx = Math.round(14 * mark);
+      const readout = orbitReadoutLaneRef.current;
+      const legendTop = Math.max(94 - fontPx, readout?.top ?? 12);
+      const legendX = Math.max(18, readout?.left ?? 18);
+      const maxLegendWidth = Math.max(180, (readout?.right ?? v.width - 18) - legendX);
+      ctx.save();
+      ctx.font = `${fontPx}px sans-serif`;
+      const legendLines = ctx.measureText('虚线：解析轨道 · 实线：真实积分轨迹').width <= maxLegendWidth ? 1 : 2;
+      ctx.restore();
+      const legendBottom = legendTop + fontPx + (legendLines - 1) * (fontPx + 6) + 12;
+      const titleBottom = !docked && title && title.height > 0 ? title.bottom - box.top + 12 : 24;
+      const right = docked ? v.width - 24 : panel && panel.width > 0 ? panel.left - box.left - 20 : v.width - 340;
+      const bottom = docked ? v.height - 24 : controls && controls.height > 0 ? controls.top - box.top - 16 : v.height - 88;
+      const safe = { left: 24, right, top: Math.max(24, titleBottom, legendBottom), bottom };
+      const key = JSON.stringify([cur.resetNonce, pm.v0Ratio, v.width, v.height, docked,
+        Math.round(safe.left), Math.round(safe.right), Math.round(safe.top), Math.round(safe.bottom)]);
+      if (m10ClosedSafeRef.current?.key !== key && safe.right - safe.left >= 180 && safe.bottom - safe.top >= 140) {
+        const handles = (p as SimulationPluginV2<ParamRecord, unknown>).getControlHandles?.(drawState, pm) ?? [];
+        ctx.save();
+        ctx.font = 'bold 12px sans-serif';
+        const content: AtomicCameraContent[] = handles.map((h) => {
+          const w = ctx.measureText(h.label).width;
+          return {
+            x: h.position.x,
+            y: h.position.y,
+            leftPx: -15,
+            rightPx: w + 18,
+            topPx: -28,
+            bottomPx: 16
+          };
+        });
+        ctx.restore();
+        content.push({ x: 0, y: 0, leftPx: -20 * mark, rightPx: 20 * mark, topPx: -20 * mark, bottomPx: 48 * mark });
+        const natural = { ...v, ...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord, unknown>, pm, v.width, v.height) };
+        const fit = fitAtomicCamera(natural, bounds, content, safe);
+        if (fit) {
+          m10ClosedSafeRef.current = { key, safe };
+          cameraRef.current = fit.camera;
+          viewportRef.current = fit.camera;
+          baseScaleRef.current = fit.camera.scale;
+          setOverlayViewport(fit.camera);
+          setZoomPercent(100);
+        }
+      }
+    }
+
     const m10OpenAutomatic=p.meta.id==='astro-orbital-mechanics'&&pm.mode==='kepler-ellipse'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&
       latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current&&readDisplayedLayers().has('orbit')&&
@@ -2139,9 +2217,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           }
           // S02's electric handle lies to the left of the chamber. Put its
           // label outside the field region, without changing the drag anchor.
-          const labelOutsideLeft = (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') ||
-            (p.meta.id === 'astro-orbital-mechanics' && h.id === 'periapsis-speed' && latestRef.current.presentationMode &&
-              document.querySelector('[data-testid="fullscreen-formula"]')?.getAttribute('data-layout') !== 'docked');
+          const labelOutsideLeft = p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field';
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
@@ -2238,7 +2314,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       ctx.save();
       ctx.fillStyle = atwoodHud && currentTheme === 'projector' ? '#92400e' : 'rgba(251, 191, 36, 0.92)';
       ctx.font = 'bold 14px system-ui, sans-serif';
-      ctx.fillText(p.meta.id==='modern-rutherford-bohr'?`演示回放 ${frame.t.toFixed(3)} s`:p.meta.id==='thermo-cycles-kinetic-md'?`时间轴回放 t* = ${frame.t.toFixed(3)}（约化）`:`时间轴回放 t = ${frame.t.toFixed(3)} s`, atwoodHud?.replay.x ?? vp.width - 210, atwoodHud?.replay.y ?? 28);
+      ctx.fillText(p.meta.id==='modern-rutherford-bohr'||p.meta.id==='astro-orbital-mechanics'?`演示回放 ${frame.t.toFixed(3)} s`:p.meta.id==='thermo-cycles-kinetic-md'?`时间轴回放 t* = ${frame.t.toFixed(3)}（约化）`:`时间轴回放 t = ${frame.t.toFixed(3)} s`, atwoodHud?.replay.x ?? vp.width - 210, atwoodHud?.replay.y ?? 28);
       ctx.restore();
     }
 
@@ -2697,7 +2773,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       renderFrameToCanvas();
     }
   },[inductionStage,presentationMode,rightSidebarOpen,oscilloscopeCollapsed]);
-  useEffect(()=>{if(m10BinaryStage||m10HohmannStage||m10KeplerStage){m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;renderFrameToCanvas();}},[m10BinaryStage,m10HohmannStage,m10KeplerStage,rightSidebarOpen,oscilloscopeCollapsed,presentationMode,activeLayers]);
+  useEffect(()=>{if(m10BinaryStage||m10HohmannStage||m10KeplerStage){m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;renderFrameToCanvas();}},[m10BinaryStage,m10HohmannStage,m10KeplerStage,rightSidebarOpen,oscilloscopeCollapsed,presentationMode,activeLayers]);
 
   useEffect(()=>{if(waveOpticsStage){o01FitKeyRef.current='';renderFrameToCanvas();}},[waveOpticsStage,rightSidebarOpen,presentationMode]);
 
@@ -3067,7 +3143,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const decimals=Number.isFinite(spacing)?Math.max(1,Math.min(6,Math.ceil(-Math.log10(spacing)-1e-8))):1;
             return splits.map(v=>v.toFixed(decimals)+'s');
           },
-            ...(deviceScope||atomicStage ? { label: '演示时间（非物理飞行时间）', labelSize: Math.max(13, axisPx + 3) } : {}),
+            ...(deviceScope||atomicStage||orbitScope ? { label: orbitScope?'演示时间（非物理秒或 τ）':'演示时间（非物理飞行时间）', labelSize: Math.max(13, axisPx + 3) } : {}),
             ...axisFont,
             ...(xAxisSize !== undefined ? { size: xAxisSize } : {})
           },
@@ -3084,7 +3160,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           }] : [])
         ],
         series: [
-          { label: atomicStage?'演示时间 (s)':thermalCycleStage||orbitCompareStage||relativityStage?'约化时间 t*':'时间 t (s)' },
+          { label: atomicStage||orbitScope?'演示时间 (s)':thermalCycleStage||orbitCompareStage||relativityStage?'约化时间 t*':'时间 t (s)' },
           {
             label: specA ? `${specA.label} (${specA.unit})` : '通道 A',
             stroke: scopeColorA,
@@ -3368,7 +3444,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               if (e.pointerType === 'touch') hoveredHandleIdRef.current = null;
               const canvas = canvasRef.current;
               if (canvas) canvas.style.cursor = hoveredHandleIdRef.current ? 'pointer' : 'grab';
-              if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
+              if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10KeplerStage||m10HohmannStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
             }}
             onPointerCancel={(e) => {
               activePointersRef.current.clear();
@@ -3377,7 +3453,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               hoveredHandleIdRef.current = null;
               const canvas = canvasRef.current;
               if (canvas) canvas.style.cursor = 'grab';
-              if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
+              if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10KeplerStage||m10HohmannStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
             }}
             onPointerLeave={(e) => {
               if (e.pointerType === 'touch' || dragModeRef.current) return;
@@ -3509,7 +3585,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       {!presentationMode && !oscilloscopeCollapsed && !transformerStage && !waveOpticsStage && !thermoStaticStage && !mechanicsTapeStaticStage && (
         <div data-testid="floating-scope-dock" data-b4-atwood-replay={atwoodStudio && scrubTime !== null ? 'true' : undefined} data-scope-units={splitScopeUnits ? 'separate' : 'shared'} className={`pf-floating-glass pf-compact-scope absolute bottom-3 left-1/2 z-10 w-[min(410px,calc(100%-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 px-3 pt-2 shadow-2xl ${heroScope ? 'pf-hero-scope' : ''} ${thermalCycleStage ? 'min-[768px]:max-[1023px]:left-auto min-[768px]:max-[1023px]:right-3 min-[768px]:max-[1023px]:translate-x-0' : ''}`}>
           <div className="mb-1 flex h-7 items-center justify-between gap-2 text-xs">
-            <span className="shrink-0 font-semibold" style={{color:equilibriumScope?'var(--pf-text-muted)':undefined}} title={x01Scope?'运行采样时间，不是纸带各测点的打点时刻':equilibriumScope?'准静态参数扫描时间，不是物体运动时间':undefined}>{x01Scope||equilibriumScope?'示波器 · 演示':'示波器'}</span>
+            <span className="shrink-0 font-semibold" style={{color:equilibriumScope?'var(--pf-text-muted)':undefined}} title={x01Scope?'运行采样时间，不是纸带各测点的打点时刻':equilibriumScope?'准静态参数扫描时间，不是物体运动时间':orbitScope?'横轴为演示时间 tSim，非实际物理秒或归一化时间 τ':undefined}>{x01Scope||equilibriumScope||orbitScope?'示波器 · 演示':'示波器'}</span>
             <div className="flex min-w-0 items-center gap-1.5">
               <button
                 type="button"

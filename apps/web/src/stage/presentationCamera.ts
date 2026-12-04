@@ -4,6 +4,7 @@ import { QUANTUM_BOUNDS } from '../../../../simulations/modern-photoelectric-com
 import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
 import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
 import { B4_SPRING_CLASSROOM_ENVELOPE, b4AtwoodCompactPresentationLayout } from '../../../../simulations/mech-free-sandbox/classroomView.js';
+import { closedKeplerOrbitBounds } from '../../../../simulations/astro-orbital-mechanics/orbitGuide.js';
 const F01_TEACHING_BOUNDS={minX:-2.38,maxX:2.38,minY:-1.50,maxY:1.59};
 
 /** Bounds of the teaching diagram, not a restriction on a teacher's manual view.
@@ -26,6 +27,14 @@ export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCam
       return p.mode === 'regen-brake'
         ? { minX: -2.35, maxX: 2.35, minY: -1.4, maxY: 1.65 }
         : { minX: -2.25, maxX: p.driveMode === 'constant-current' ? 3.25 : 2.25, minY: -1.45, maxY: 1.1 };
+    case 'astro-orbital-mechanics':
+      return p.mode === 'kepler-ellipse'
+        ? closedKeplerOrbitBounds({
+            mode: 'kepler-ellipse',
+            v0Ratio: typeof p.v0Ratio === 'number' ? p.v0Ratio : 1.2,
+            r2OverR1: typeof p.r2OverR1 === 'number' ? p.r2OverR1 : 2.4
+          })
+        : null;
     default: return null;
   }
 }
