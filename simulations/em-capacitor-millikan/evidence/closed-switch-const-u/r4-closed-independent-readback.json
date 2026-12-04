@@ -1,0 +1,899 @@
+{
+  "model": "em-capacitor-millikan",
+  "preset": "closed-switch-const-u",
+  "status": "SCOPED_BODY_AND_PRINT_NATIVE_READBACK_NO_CANONICAL_SIGNOFF",
+  "implementation": "5683f44c627e2c7af6fba363ad7fc4f0a80f8929",
+  "webR4": {
+    "run": 47438677569,
+    "artifact": 15896805286,
+    "distArtifact": 15893909658,
+    "raw": {
+      "bytes": 1419848,
+      "sha256": "d9aadc6433714c538c340b3373a70f82a23c968af21baac10279d6d269aa63b5",
+      "crc": 9,
+      "entries": [
+        [
+          "closed-4K-projector-ordinary-direct.png",
+          640654,
+          "082cc52cd6ec99855862ab2affc296fc87ea0b8f783f01c54a289b0358543555"
+        ],
+        [
+          "closed-4K-projector-workbench.png",
+          827069,
+          "941829abb378138d37da4ae2e61ecda270568eabfdda1129f43f97b40f2ea968"
+        ],
+        [
+          "closed-actual-native-print-d12-clear.png",
+          10625,
+          "52bd67c2a14559f0f45c27a04d0747ba2d2deef2a2d8aa46088d10f6859352c3"
+        ],
+        [
+          "closed-stock-d12-probe-clear.svg",
+          2263,
+          "8900dda09ec16164a3d6c429cd23f8808cf6f8cc554786fc8ce075b6789fc7ef"
+        ],
+        [
+          "e02-typecheck.txt",
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "font.txt",
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        [
+          "model-tests.txt",
+          641,
+          "46f7a3cd0ef3984ac2dc129f19f65e36f040a569dc1e0320c5b1dfc494a511db"
+        ],
+        [
+          "report.json",
+          112576,
+          "f16f6ccd7307791b99fa44bc046697c97743d79450c63619b00dc96d75477ff7"
+        ],
+        [
+          "web-typecheck.txt",
+          97,
+          "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c"
+        ]
+      ],
+      "reportSha": "f16f6ccd7307791b99fa44bc046697c97743d79450c63619b00dc96d75477ff7"
+    },
+    "dist": {
+      "bytes": 20626510,
+      "sha256": "20376ef4d9f3fb430479d6cf33b0eb9449c5d683f1d5d05ff1e0e4583400dc72",
+      "crc": 648,
+      "build": {
+        "source": "5683f44c627e2c7af6fba363ad7fc4f0a80f8929",
+        "harness": "9f88bda95dc88de7373baa8b0d06f5dc89c58dfe",
+        "run": "47438677569",
+        "files": 647,
+        "indexSha256": "5bf963efcb25b4bc5652847515da4b8fa3341e05850aab8e9a8c24d9955bec49",
+        "distSha256": "8d2464bd7615e31de9358f201debf2049c9d96e98c8de0edc8aa597f0a2693cb"
+      }
+    },
+    "types": {
+      "bytes": 407,
+      "sha256": "9eaef85ee71ecffd2a27da63773e2657c53150e91b813e3f5e0d138aa53007c6",
+      "crc": 2,
+      "entries": [
+        [
+          "simulations-typecheck.txt",
+          108,
+          "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273"
+        ],
+        [
+          "source.txt",
+          41,
+          "7cca816c99be05e3b5edddcd565fefb3216bba56ad7555c466b98f11c90a5780"
+        ]
+      ],
+      "contents": {
+        "simulations-typecheck.txt": "\n> @physforge/simulations@0.1.0 typecheck /home/runner/work/PhysForge/PhysForge/simulations\n> tsc --noEmit\n\n",
+        "source.txt": "b16c87693374f345fcaa6338fac64f1b865b2528\n"
+      }
+    },
+    "oldRaw": {
+      "bytes": 5571882,
+      "sha256": "28ee7115be097b4c184507ff6a65ec5715601b841bded7b0f0abd855b4a50319",
+      "crc": 16
+    },
+    "oldEntries": [
+      [
+        "01-closed-stock-d16-workbench.png",
+        458180,
+        "04eae8a529821581ff979fdd1f9470bc6f10ccbbc1e03f87dd949f3d9b9a3f65"
+      ],
+      [
+        "02-drag-held-gap24.png",
+        484339,
+        "2b4b135601ae7e283e3c1372f612390eff85a06d2d598f9d0a9128fa524a3ed1"
+      ],
+      [
+        "02-drag-held-gap12.png",
+        449108,
+        "9afdc42e83370403e0c71dca2e590af9c0af3a7df4805c36105be52ce51fcf27"
+      ],
+      [
+        "03-gap12-after-release.png",
+        449108,
+        "9afdc42e83370403e0c71dca2e590af9c0af3a7df4805c36105be52ce51fcf27"
+      ],
+      [
+        "04-separate-native-units.png",
+        451461,
+        "fe6866d2452a3cb37b3f2a77aad6755b0c6a49fb678e5a03bcf909bf84184d9d"
+      ],
+      [
+        "04-shared-native-units.png",
+        455115,
+        "1df8122a1bc0ee5ee8d0c2c2dcfb63c5719ae97f8ae7fc47961352412bb1c413"
+      ],
+      [
+        "05-meter-before.png",
+        459902,
+        "e672a9140fa4f55d19c77d592f4a996bc8b7d3368499c939902ce6f4c9d403d5"
+      ],
+      [
+        "05-meter-hidden.png",
+        454497,
+        "0f0d1f06e98a191b4801d5918ae622a7432e7a3f6381ddbd3356b249e780a838"
+      ],
+      [
+        "05-meter-restored.png",
+        459712,
+        "6d5d8cab4dda2b4717f7b73c232a94f74868706a40ed1b05f48aa319a2d70c6d"
+      ],
+      [
+        "06-native-closed-svg-d12.png",
+        10638,
+        "a7267de701618d5ebfdc3741ff6953fca8fd706ead39238e25ea9bd3500c4819"
+      ],
+      [
+        "closed-stock-actual-d12-worksheet.svg",
+        2260,
+        "a1ae348de47a0d2cf39a4c90f6ff85f2c9068484c011b6818f46dba72e37b1ca"
+      ],
+      [
+        "closed-stock-real-board-drag.webm",
+        1321927,
+        "d1758a742491adf381b5a1fca1986f5dcd9dddb0293b6dc0717030bc78edfc60"
+      ],
+      [
+        "font.txt",
+        17,
+        "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+      ],
+      [
+        "real-pointer-and-rendered-distance.json",
+        75760,
+        "64d3f282ca1710729ee751af19dccfb4cd66ef702cde3cb22bd2005d6e9e87a4"
+      ],
+      [
+        "report.json",
+        354098,
+        "f86f8942dab20c5e8bfeb32614f71c013bce8f935ca92413b2538214188e20cd"
+      ],
+      [
+        "stopped-closed-native-printed-held-d12.png",
+        112368,
+        "560e49b3885a750a3200b96e7e56f00a9ccd514ce7c7115c8c64fde62cf0e802"
+      ]
+    ],
+    "phases": {
+      "closed-affected-4K-ordinary-ink": "SCOPED_ASSERTED_PENDING_VISUAL",
+      "closed-actual-SVG-arrow-ink-clearance": "SCOPED_ASSERTED_PENDING_VISUAL"
+    },
+    "errors": [],
+    "red": [],
+    "browser": "159.0.8154.6",
+    "svg": {
+      "old": "a1ae348de47a0d2cf39a4c90f6ff85f2c9068484c011b6818f46dba72e37b1ca",
+      "new": "8900dda09ec16164a3d6c429cd23f8808cf6f8cc554786fc8ce075b6789fc7ef",
+      "oldNewLabel": [
+        {
+          "x": "318.078",
+          "y": "229.188",
+          "text-anchor": "end",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827"
+        },
+        {
+          "x": "331.953",
+          "y": "229.188",
+          "text-anchor": "middle",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827"
+        }
+      ],
+      "paintedBBox": [
+        308.1200256347656,
+        219.0865936279297,
+        355.9555969238281,
+        231.7133550643921
+      ],
+      "inkHalfStrokeClearance": [
+        4.751025634765631,
+        4.582403076171863
+      ],
+      "shaftCenterUs": [
+        5.651025634765631,
+        5.482403076171863
+      ],
+      "strokeHalf": [
+        0.9,
+        0.9
+      ],
+      "rawPreview": "closed-actual-native-print-d12-clear.png",
+      "nativeValue": {
+        "t": 0,
+        "switchMode": "closed-const-u",
+        "groundMode": "bottom",
+        "sourceVoltageU0": 200,
+        "distanceMm": 12,
+        "areaRatioS": 0.85,
+        "dielectricEr": 2.5,
+        "oilDropEnabled": false,
+        "dropChargeSteps": 2,
+        "capacitancePF": 62.71716367400001,
+        "chargeNC": 12.543432734800001,
+        "voltageV": 200,
+        "fieldE": 16666.666666666668,
+        "fieldEy": -16666.666666666668,
+        "phiPV": 100,
+        "phiTopV": 200,
+        "phiBottomV": 0,
+        "storedEnergyUJ": 1.2543432734800002,
+        "electrometerAngleDeg": 32
+      },
+      "previewCloseReturned": true,
+      "allOtherXMLIdentical": true
+    },
+    "ordinary": {
+      "workbench": {
+        "file": "closed-4K-projector-workbench.png",
+        "state": {
+          "t": 0,
+          "switchMode": "closed-const-u",
+          "groundMode": "bottom",
+          "sourceVoltageU0": 200,
+          "distanceMm": 16,
+          "areaRatioS": 0.85,
+          "dielectricEr": 2.5,
+          "oilDropEnabled": false,
+          "dropChargeSteps": 2,
+          "capacitancePF": 47.03787275550001,
+          "chargeNC": 9.407574551100002,
+          "voltageV": 200,
+          "fieldE": 12500,
+          "fieldEy": -12500,
+          "phiPV": 100,
+          "phiTopV": 200,
+          "phiBottomV": 0,
+          "storedEnergyUJ": 0.9407574551100001,
+          "electrometerAngleDeg": 32
+        },
+        "labels": [
+          {
+            "text": "200 V",
+            "px": 20,
+            "page": [
+              2921.3758089526837,
+              1054.9426301997596,
+              2980.5398714526837,
+              1068.9426301997596
+            ]
+          },
+          {
+            "text": "上板 φ=200.0 V",
+            "px": 21,
+            "page": [
+              1503.2441569771777,
+              555.8900749470911,
+              1651.7500163521777,
+              577.8900749470911
+            ]
+          },
+          {
+            "text": "正对 340 cm² · εr=2.5",
+            "px": 21,
+            "page": [
+              1477.9172526803027,
+              525.8900749470911,
+              1677.4045573678027,
+              546.8900749470911
+            ]
+          },
+          {
+            "text": "下板 φ=0.0 V",
+            "px": 21,
+            "page": [
+              1240.4277875195762,
+              1356.3777657147334,
+              1365.5752484570762,
+              1378.3777657147334
+            ]
+          },
+          {
+            "text": "Eᵧ=-1.25e+4 V/m",
+            "px": 21,
+            "page": [
+              1224.6680218945762,
+              1389.3777657147334,
+              1382.8486859570762,
+              1409.3777657147334
+            ]
+          },
+          {
+            "text": "d=16 mm",
+            "px": 21,
+            "page": [
+              142.00000009601808,
+              959.1339203309122,
+              229.62890634601808,
+              974.1339203309122
+            ]
+          },
+          {
+            "text": "● P · 100.0 V",
+            "px": 21,
+            "page": [
+              1517.2104655709277,
+              499.890074947091,
+              1639.7837077584277,
+              513.8900749470911
+            ]
+          },
+          {
+            "text": "静电计 · 指针示意",
+            "px": 21,
+            "page": [
+              2867.6472933276837,
+              1182.530572219711,
+              3033.3094027026837,
+              1203.530572219711
+            ]
+          },
+          {
+            "text": "电源 U 恒定",
+            "px": 21,
+            "page": [
+              2896.0611116870587,
+              1211.530572219711,
+              3005.8955843433087,
+              1234.530572219711
+            ]
+          }
+        ],
+        "polarityCount": 12,
+        "polarityFont": 20,
+        "collision": {
+          "overlays": [],
+          "mutual": [],
+          "polarity": []
+        },
+        "view": {
+          "scale": 1.2434567690274663,
+          "offsetX": -478.29506404292374,
+          "offsetY": -169.85045466908775,
+          "width": 3744,
+          "height": 2044,
+          "boxes": [
+            {
+              "id": "top-plate",
+              "left": 564.0152757122568,
+              "right": 2397.9857335545985,
+              "top": 468.905699947091,
+              "bottom": 512.5550598670084
+            },
+            {
+              "id": "bottom-plate",
+              "left": 289.5197070359054,
+              "right": 2123.490164878247,
+              "top": 1191.7440307948161,
+              "bottom": 1235.3933907147334
+            },
+            {
+              "id": "top-potential",
+              "left": 1404.2441569771777,
+              "right": 1557.7568522896777,
+              "top": 437.905699947091,
+              "bottom": 465.905699947091
+            },
+            {
+              "id": "overlap",
+              "left": 1377.9172526803027,
+              "right": 1584.0837565865527,
+              "top": 407.905699947091,
+              "bottom": 435.905699947091
+            },
+            {
+              "id": "bottom-potential",
+              "left": 1141.4277875195762,
+              "right": 1271.5820843945762,
+              "top": 1238.3933907147334,
+              "bottom": 1266.3933907147334
+            },
+            {
+              "id": "field-label",
+              "left": 1123.6680218945762,
+              "right": 1289.3418500195762,
+              "top": 1268.3933907147334,
+              "bottom": 1296.3933907147334
+            },
+            {
+              "id": "gap",
+              "left": 42.000000096018084,
+              "right": 136.12207040851808,
+              "top": 838.1495453309122,
+              "bottom": 866.1495453309122
+            },
+            {
+              "id": "gap-line",
+              "left": 108.52266125167125,
+              "right": 181.72147956536492,
+              "top": 510.5550598670084,
+              "bottom": 1193.7440307948161
+            },
+            {
+              "id": "ground",
+              "left": 2119.490164878247,
+              "right": 2306.487210662481,
+              "top": 1191.7440307948161,
+              "bottom": 1372.6411750529091
+            },
+            {
+              "id": "probe-dot",
+              "left": 949.8839980037543,
+              "right": 959.8839980037543,
+              "top": 847.1495453309122,
+              "bottom": 857.1495453309122
+            },
+            {
+              "id": "probe",
+              "left": 1416.2104655709277,
+              "right": 1545.7905436959277,
+              "top": 377.905699947091,
+              "bottom": 405.905699947091
+            },
+            {
+              "id": "meter",
+              "left": 2644.081696126385,
+              "right": 3062.8749999039824,
+              "top": 642.7528934421135,
+              "bottom": 1061.546197219711
+            },
+            {
+              "id": "meter-title",
+              "left": 2767.6472933276837,
+              "right": 2939.3094027026837,
+              "top": 1064.546197219711,
+              "bottom": 1092.546197219711
+            },
+            {
+              "id": "mode",
+              "left": 2795.0611116870587,
+              "right": 2911.8955843433087,
+              "top": 1094.546197219711,
+              "bottom": 1122.546197219711
+            }
+          ],
+          "automatic": true,
+          "stockStory": false,
+          "safe": {
+            "left": 30,
+            "right": 3074.875,
+            "top": 28,
+            "bottom": 1722.546875
+          }
+        },
+        "clearRows": [
+          12,
+          9
+        ],
+        "visible": true,
+        "plateWidthPx": 1829.9704578423416,
+        "platePairHeightPx": 762.4876907676423
+      },
+      "ordinary-direct": {
+        "file": "closed-4K-projector-ordinary-direct.png",
+        "state": {
+          "t": 0,
+          "switchMode": "closed-const-u",
+          "groundMode": "bottom",
+          "sourceVoltageU0": 200,
+          "distanceMm": 16,
+          "areaRatioS": 0.85,
+          "dielectricEr": 2.5,
+          "oilDropEnabled": false,
+          "dropChargeSteps": 2,
+          "capacitancePF": 47.03787275550001,
+          "chargeNC": 9.407574551100002,
+          "voltageV": 200,
+          "fieldE": 12500,
+          "fieldEy": -12500,
+          "phiPV": 100,
+          "phiTopV": 200,
+          "phiBottomV": 0,
+          "storedEnergyUJ": 0.9407574551100001,
+          "electrometerAngleDeg": 32
+        },
+        "labels": [
+          {
+            "text": "200 V",
+            "px": 21,
+            "page": [
+              2712.0806427274774,
+              1123.647390937459,
+              2774.6529083524774,
+              1139.647390937459
+            ]
+          },
+          {
+            "text": "上板 φ=200.0 V",
+            "px": 22,
+            "page": [
+              1350.718766372624,
+              645.0230095928015,
+              1506.582047622624,
+              669.0230095928015
+            ]
+          },
+          {
+            "text": "正对 340 cm² · εr=2.5",
+            "px": 22,
+            "page": [
+              1324.138199966374,
+              613.0230095928015,
+              1533.601090591374,
+              635.0230095928015
+            ]
+          },
+          {
+            "text": "下板 φ=0.0 V",
+            "px": 22,
+            "page": [
+              1100.2139203985282,
+              1414.8568916389006,
+              1231.6064985235282,
+              1438.8568916389006
+            ]
+          },
+          {
+            "text": "Eᵧ=-1.25e+4 V/m",
+            "px": 22,
+            "page": [
+              1083.6084516485282,
+              1449.8568916389006,
+              1248.5596235235282,
+              1470.8568916389006
+            ]
+          },
+          {
+            "text": "d=16 mm",
+            "px": 22,
+            "page": [
+              46.00000034035827,
+              1032.939950615851,
+              136.99218784035827,
+              1048.939950615851
+            ]
+          },
+          {
+            "text": "● P · 100.0 V",
+            "px": 22,
+            "page": [
+              1365.254899185124,
+              585.0230095928015,
+              1494.045914810124,
+              600.0230095928015
+            ]
+          },
+          {
+            "text": "静电计 · 指针示意",
+            "px": 22,
+            "page": [
+              2655.9129181181024,
+              1248.45476653239,
+              2829.4636993681024,
+              1271.45476653239
+            ]
+          },
+          {
+            "text": "电源 U 恒定",
+            "px": 22,
+            "page": [
+              2685.6321563993524,
+              1279.45476653239,
+              2800.7444610868524,
+              1303.45476653239
+            ]
+          }
+        ],
+        "polarityCount": 12,
+        "polarityFont": 21,
+        "collision": {
+          "overlays": [],
+          "mutual": [],
+          "polarity": []
+        },
+        "view": {
+          "scale": 1.1262868550094123,
+          "offsetX": -562.7528764764718,
+          "offsetY": -38.1225493841489,
+          "width": 3840,
+          "height": 2160,
+          "boxes": [
+            {
+              "id": "top-plate",
+              "left": 550.1866626048051,
+              "right": 2305.787979515443,
+              "top": 674.9605095928015,
+              "bottom": 716.9118714591987
+            },
+            {
+              "id": "bottom-plate",
+              "left": 287.44646506820936,
+              "right": 2043.047781978847,
+              "top": 1366.8430297725035,
+              "bottom": 1408.7943916389006
+            },
+            {
+              "id": "top-potential",
+              "left": 1347.718766372624,
+              "right": 1508.255875747624,
+              "top": 641.9605095928015,
+              "bottom": 671.9605095928015
+            },
+            {
+              "id": "overlap",
+              "left": 1320.138199966374,
+              "right": 1535.836442153874,
+              "top": 609.9605095928015,
+              "bottom": 639.9605095928015
+            },
+            {
+              "id": "bottom-potential",
+              "left": 1097.2139203985282,
+              "right": 1233.2803266485282,
+              "top": 1411.7943916389006,
+              "bottom": 1441.7943916389006
+            },
+            {
+              "id": "field-label",
+              "left": 1078.6084516485282,
+              "right": 1251.8857953985282,
+              "top": 1443.7943916389006,
+              "bottom": 1473.7943916389006
+            },
+            {
+              "id": "gap",
+              "left": 42.00000034035827,
+              "right": 140.31835971535827,
+              "top": 1026.877450615851,
+              "bottom": 1056.877450615851
+            },
+            {
+              "id": "gap-line",
+              "left": 114.28633337714541,
+              "right": 184.35038605357113,
+              "top": 714.9118714591987,
+              "bottom": 1368.8430297725035
+            },
+            {
+              "id": "ground",
+              "left": 2039.047781978847,
+              "right": 2218.2079136699112,
+              "top": 1366.8430297725035,
+              "bottom": 1540.1644904071986
+            },
+            {
+              "id": "probe-dot",
+              "left": 919.4019424483156,
+              "right": 929.4019424483156,
+              "top": 1036.877450615851,
+              "bottom": 1046.877450615851
+            },
+            {
+              "id": "probe",
+              "left": 1360.254899185124,
+              "right": 1495.719742935124,
+              "top": 577.9605095928015,
+              "bottom": 607.9605095928015
+            },
+            {
+              "id": "meter",
+              "left": 2541.1734928265632,
+              "right": 2942.2031246596416,
+              "top": 841.3626346993121,
+              "bottom": 1242.39226653239
+            },
+            {
+              "id": "meter-title",
+              "left": 2651.9129181181024,
+              "right": 2831.4636993681024,
+              "top": 1245.39226653239,
+              "bottom": 1275.39226653239
+            },
+            {
+              "id": "mode",
+              "left": 2680.6321563993524,
+              "right": 2802.7444610868524,
+              "top": 1277.39226653239,
+              "bottom": 1307.39226653239
+            }
+          ],
+          "automatic": true,
+          "stockStory": false,
+          "safe": {
+            "left": 30,
+            "right": 2954.203125,
+            "top": 90,
+            "bottom": 2028.125
+          }
+        },
+        "clearRows": [
+          13,
+          10
+        ],
+        "visible": true,
+        "plateWidthPx": 1751.6013169106382,
+        "platePairHeightPx": 729.8338820460991
+      }
+    }
+  },
+  "fullPackageTypes": {
+    "run": 47439003046,
+    "artifact": 15895854003,
+    "proof": "b16c87693374f345fcaa6338fac64f1b865b2528",
+    "testOnlyBlob": "257b4c0c85f6c1c8c20cce30760242a15cff89c6"
+  },
+  "continuousNativeR2": {
+    "run": 47435322552,
+    "artifact": 15895601502,
+    "mediaSha": "d1758a742491adf381b5a1fca1986f5dcd9dddb0293b6dc0717030bc78edfc60",
+    "traceSha": "64d3f282ca1710729ee751af19dccfb4cd66ef702cde3cb22bd2005d6e9e87a4",
+    "mediaFrames": 171,
+    "width": 1280,
+    "height": 720,
+    "ptsFirst": 0,
+    "ptsLast": 6.8,
+    "lineSupportMaxGapS": 0.04,
+    "activeWallS": 1.4132,
+    "actualDs": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      23,
+      22,
+      21,
+      20,
+      19,
+      18,
+      17,
+      16,
+      15,
+      14,
+      13,
+      12
+    ],
+    "pointerEvents": 43,
+    "decodedSupport": {
+      "mediaWindowS": [
+        0.6,
+        2.8
+      ],
+      "validFrames": 56,
+      "estimatedStrokeSeparationPx": [
+        201,
+        294,
+        153
+      ],
+      "note": "Compressed physical line raster support, not calibrated inner-face separation; exact drawn physical d is separate."
+    }
+  },
+  "originalRawGit": [
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r1-closed-compact-story-obstruction.png",
+      "sha": "c3acb8970455424f1a3788337b59640a60b4046f",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 266353,
+      "rawSha": "8854fa4fc8feb4f048fd19409a4279b034e02fb0171de605991a371468d2cf0c"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r1-closed-4k-direct-before.png",
+      "sha": "d90e38d6abf0f06ea53a8e910328af5b4459d8ec",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 640326,
+      "rawSha": "5b0ca1f0ee9dee469769478d350d1b23e7740ccaef504d3942429d45377344b2"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r1-closed-original-web-red.json",
+      "sha": "78c990999b49decbd54f4df07c5382f2f6609f53",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 230494,
+      "rawSha": "4dcb55d674aab596d04027e60f002d6bfdb81e80b9b5dc39813a706573bd257f"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r1-closed-file-real-d20.png",
+      "sha": "59afe7186eccd94ed19c1e701d43d90dcdfa5675",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 164841,
+      "rawSha": "dbe647b38dfbce0e37b28eb4ac66d2dcb773b77a4062de8eef8b9297439bccdb"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r1-closed-original-file-report.json",
+      "sha": "fbd2d94c50d9baac023f808543c3dd079ed18442",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 54877,
+      "rawSha": "2c9f7c448fd260b2e0f35df9915b2ef17c2c377b5a1c1f4bd0ed8392e05333c0"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r4-closed-native-d12-probe-clear.svg",
+      "rawSha": "8900dda09ec16164a3d6c429cd23f8808cf6f8cc554786fc8ce075b6789fc7ef",
+      "bytes": 2263,
+      "sha": "e9ffceaeba350d900e6123e606d09af0cfdf1a64",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r4-closed-native-print-clear-original.png",
+      "rawSha": "52bd67c2a14559f0f45c27a04d0747ba2d2deef2a2d8aa46088d10f6859352c3",
+      "bytes": 10625,
+      "sha": "68c2560b068e6fc093c91a36e81d48bbaec387a5",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r4-closed-and-open-presentation-unit-log.txt",
+      "rawSha": "46f7a3cd0ef3984ac2dc129f19f65e36f040a569dc1e0320c5b1dfc494a511db",
+      "bytes": 641,
+      "sha": "caec0f9823f70aac72704bf078889a1d0d7d1755",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r2-closed-native-d12-print-crossing.svg",
+      "rawSha": "a1ae348de47a0d2cf39a4c90f6ff85f2c9068484c011b6818f46dba72e37b1ca",
+      "bytes": 2260,
+      "sha": "6f315f713e154b73f54dc1c67d977915876fdd98",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r2-closed-native-print-crossing-original.png",
+      "rawSha": "a7267de701618d5ebfdc3741ff6953fca8fd706ead39238e25ea9bd3500c4819",
+      "bytes": 10638,
+      "sha": "15a44e0dfc1d687db6e9d0e8a4196066861754ba",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r3-broad-types-original-red.zip",
+      "rawSha": "b95fb5a98f4d63a048d55fae2c650e3a285ac3a3f6ace558226a3b12198972ba",
+      "bytes": 378,
+      "sha": "17cd5c12c673e9198cde3f30492634c6a35c8097",
+      "type": "blob",
+      "mode": "100644"
+    }
+  ],
+  "scopeLimits": [
+    "Root owns combined generated closed Story and canonical ledger; no actual whole branch strict claim here.",
+    "No replay of real R1 standalone or R2 continuous trusted drag in R4.",
+    "No external hardware, other presets, full compatibility, or release."
+  ]
+}
