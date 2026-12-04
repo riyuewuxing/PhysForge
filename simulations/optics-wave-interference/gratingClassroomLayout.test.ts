@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   GRATING_APERTURE_HEADING, GRATING_SCREEN_HEADING, gratingApertureHeadingY,
-  gratingAxisTitleY, gratingPatternHeadingY, gratingTeachingLabelFont, isMissingThirdTeachingGeometry,
+  gratingAxisTitleY, gratingPatternHeadingY, gratingTeachingLabelFont, isMissingThirdTeachingGeometry, usesClassroomGratingLabels,
 } from './gratingClassroomLayout.js';
 import { waveOpticsPresets } from './presets.js';
 import type { WaveOpticsParams } from './engine.js';
@@ -20,7 +20,26 @@ describe('one classroom grating layout', () => {
     for (const id of ['newtons-rings-standard', 'newton-dense-outer-rings', 'wedge-zero-angle',
       'grating-rational-missing', 'grating-single-slit', 'grating-overlap-invalid']) {
       expect(isMissingThirdTeachingGeometry(p(id))).toBe(false);
+      expect(usesClassroomGratingLabels(p(id))).toBe(false);
     }
+  });
+  it('reuses the lanes on the actual six-slit 12→10 µm comparison', () => {
+    const stock = p('grating-missing-order-3');
+    expect(usesClassroomGratingLabels(stock)).toBe(true);
+    const rational = { ...stock, gratingPitchMicron: 10 };
+    expect(usesClassroomGratingLabels(rational)).toBe(true);
+    expect(usesClassroomGratingLabels({ ...rational, gratingPitchMicron: 11 })).toBe(false);
+    expect(usesClassroomGratingLabels({ ...rational, wavelengthNm: 500 })).toBe(false);
+    expect(usesClassroomGratingLabels({ ...rational, slitWidthMicron: 12 })).toBe(false);
+  });
+  it('accepts the actual single-slit comparison regardless of its dormant pitch, preserving other geometries', () => {
+    const single = { ...p('grating-missing-order-3'), slitCountN: 1 };
+    for (const d of [4, 10, 12])
+      expect(usesClassroomGratingLabels({ ...single, gratingPitchMicron: d })).toBe(true);
+    for (const mode of ['thin-film-wedge', 'newtons-rings'] as const)
+      expect(usesClassroomGratingLabels({ ...single, mode })).toBe(false);
+    expect(usesClassroomGratingLabels({ ...single, wavelengthNm: 589 })).toBe(false);
+    expect(usesClassroomGratingLabels({ ...single, slitCountN: 2 })).toBe(false);
   });
   it('keeps compact typography and scales the measured wide Canvas but not DPR', () => {
     expect(gratingTeachingLabelFont(690, 514)).toBe(12);
