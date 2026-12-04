@@ -97,6 +97,7 @@ import {
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
 import { fitPendulumPresentation } from '../stage/pendulumPresentation.js';
+import { fitNewtonPresentation, newtonPresentationChrome } from '../stage/o01NewtonPresentation.js';
 import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
@@ -548,6 +549,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const m10BinarySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10HohmannSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const o01FitKeyRef=useRef('');
+  const o01NewtonPresentationRef=useRef<{key:string;original:CameraTransform;baseScale:number;applied:CameraTransform}|null>(null);
   const rutherfordFitKeyRef=useRef('');
   const atomicFitKeyRef=useRef('');
   const b1FitAtRef=useRef(-Infinity);
@@ -571,7 +573,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     baseScaleRef.current = Math.max(1e-6, initialCamera.scale);
     userTransformedViewRef.current = false;
     m11StockStoryCameraRef.current = null;
-    workbenchFitKeyRef.current='';workbenchLaneRef.current=null;
+    workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
     cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
     cameraRef.current = initialCamera;
@@ -1540,6 +1542,49 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+
+    // O01's direct Newton presentation reserves the actual classroom chrome.
+    // Workbench, authored Story, and teacher-controlled cameras keep their authority.
+    const o01NewtonDirect=p.meta.id==='optics-wave-interference'&&pm.mode==='newtons-rings'&&
+      latestRef.current.presentationMode&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&scrub===null;
+    const o01Saved=o01NewtonPresentationRef.current;
+    if(o01Saved&&(!o01NewtonDirect||userTransformedViewRef.current||cameraRef.current!==o01Saved.applied)){
+      o01NewtonPresentationRef.current=null;
+      if(p.meta.id==='optics-wave-interference'&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
+          cameraRef.current===o01Saved.applied&&o01Saved.applied!==o01Saved.original){
+        cameraRef.current=o01Saved.original;baseScaleRef.current=o01Saved.baseScale;
+        viewportRef.current={...viewportRef.current,...o01Saved.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*o01Saved.original.scale/Math.max(1e-6,o01Saved.baseScale)));
+      }
+    }
+    let o01NewtonClassroom: NonNullable<ReturnType<typeof newtonPresentationChrome>>['style'] | undefined;
+    if(o01NewtonDirect&&drawState!==null){
+      const v=viewportRef.current, box=canvas.getBoundingClientRect(), shell=canvas.closest('[data-testid="app-shell"]');
+      const read=(id:string)=>shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
+      const title=read('fullscreen-title'),formula=read('fullscreen-formula'),controls=read('fullscreen-controls');
+      const lane=title&&formula&&controls?newtonPresentationChrome(v,window.innerWidth,window.innerHeight,box,title,formula,controls):null;
+      if(lane){
+        o01NewtonClassroom=lane.style;
+        if(!userTransformedViewRef.current&&!storyCameraTweenRef.current&&!dragModeRef.current){
+          const key=JSON.stringify([v.width,v.height,v.dpr,lane.safe,lane.style.fontPx]);
+          const previous=o01NewtonPresentationRef.current;
+          if(previous?.key!==key){
+            const original=previous?.original??cameraRef.current,baseScale=previous?.baseScale??baseScaleRef.current;
+            const next=fitNewtonPresentation({...v,...original},lane)?.camera;
+            const applied=next&&[next.scale-original.scale,next.offsetX-original.offsetX,next.offsetY-original.offsetY]
+              .some(n=>Math.abs(n)>1e-7)?next:original;
+            o01NewtonPresentationRef.current={key,original,baseScale,applied};
+            if(cameraRef.current!==applied){
+              cameraRef.current=applied;baseScaleRef.current=applied===original?baseScale:applied.scale;
+              viewportRef.current={...viewportRef.current,...applied};setOverlayViewport(viewportRef.current);
+              setZoomPercent(Math.round(100*applied.scale/Math.max(1e-6,baseScaleRef.current)));
+            }
+          }
+        }
+      }
+    }
+
     // O01's apparatus, fringe image, curve and wavelength rail occupy a
     // fixed teaching-world rectangle. Keep the default normal-workbench
     // camera if it fits; otherwise minimally translate or reduce its scale.
@@ -1822,6 +1867,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       } else {
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles } : {}),
+          ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...(p.meta.id==='mech-dynamic-equilibrium'?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
