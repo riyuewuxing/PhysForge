@@ -1,0 +1,59 @@
+name: V4 M02 one hinged rod actual scope and file layers Luna A R2
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m02-hinged-rod']
+    paths: ['.github/workflows/v4-m02-hinged-rod-luna-a-scope-file-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  hinged-rod-scope-file-r2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Use exact archived Pages build, no Web rebuild
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Use verified Noto CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Reuse exact real user scene HTML from R1, without generation
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-m02-luna-a-stock-hinged-rod-native
+          path: m02-r1-input
+          run-id: '47423617870'
+          github-token: ${{ github.token }}
+      - run: node --check scripts/dot-m02-hinged-rod-scope-file-r2.mjs && node scripts/dot-m02-hinged-rod-scope-file-r2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m02-luna-a-scope-file-r2
+          path: artifacts/v4-m02-hinged-rod-luna-a-r2/
+          if-no-files-found: warn
+          retention-days: 30
