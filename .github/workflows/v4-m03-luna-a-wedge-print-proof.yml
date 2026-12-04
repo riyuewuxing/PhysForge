@@ -1,4 +1,4 @@
-name: V4 M03 Luna-A wedge native print caption proof
+name: V4 M03 Luna-A wedge custom 15-degree print proof
 on:
   push:
     branches: [cloud/v4-dot-luna-a]
@@ -26,7 +26,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Verify exact wedge label change and untouched physical/other-preset primitives
+      - name: Verify exact wedge label change and unchanged physical primitives, stock and high-angle bytes
         run: |
           mkdir -p artifacts/v4-m03-luna-a-wedge-print
           pnpm exec vitest run \
@@ -38,7 +38,7 @@ jobs:
             import assert from "node:assert/strict";
             import fs from "node:fs";
             const r = JSON.parse(fs.readFileSync("artifacts/v4-m03-luna-a-wedge-print/vitest.json", "utf8"));
-            for (const [name, count] of [["wedge-diagram-export.test.ts",1],["wedge-print-label.test.ts",5]]) {
+            for (const [name, count] of [["wedge-diagram-export.test.ts",1],["wedge-print-label.test.ts",9]]) {
               const f = r.testResults.find((s) => s.name.endsWith("/mech-constrained-velocity/" + name));
               assert.equal(f?.assertionResults.length, count);
               assert.equal(f.assertionResults.every((a) => a.status === "passed"), true);
@@ -50,12 +50,12 @@ jobs:
           pnpm --filter @physforge/web build
         env:
           VITE_BASE_PATH: /PhysForge/
-      - name: Retain and read the actual old user SVG as a negative control
+      - name: Reuse actual prior 15-degree defect and 37-degree stock SVGs
         uses: actions/download-artifact@v4
         with:
-          name: v4-m03-luna-a-wedge-local-proof
+          name: v4-m03-luna-a-wedge-print
           repository: riyuewuxing/PhysForge
-          run-id: 47394395244
+          run-id: 47395502817
           github-token: ${{ github.token }}
           path: artifacts/wedge-print-before
       - uses: actions/download-artifact@v4
@@ -73,7 +73,7 @@ jobs:
           fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m03-luna-a-wedge-print/runner-cjk.txt
           grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m03-luna-a-wedge-print/runner-cjk.txt
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
-      - name: Actual native preview/download only, stock then lower and upper legal angles
+      - name: Actual native 15-degree repair and byte-exact 37-degree stock download only
         timeout-minutes: 5
         run: |
           node --check scripts/v4-m03-luna-a-wedge-print-proof.mjs

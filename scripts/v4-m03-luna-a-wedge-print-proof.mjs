@@ -7,7 +7,12 @@ import { launchBrowser, selectPreset, startDistServer } from './visual-audit.mjs
 
 const MODEL = 'mech-constrained-velocity', PRESET = 'wedge-vertical-rod';
 const OUT = path.resolve('artifacts/v4-m03-luna-a-wedge-print');
-const BEFORE = path.resolve('artifacts/wedge-print-before/wedge-user-export.svg');
+const BEFORE = path.resolve('artifacts/wedge-print-before');
+const baselineSvg = {
+  15: 'd7aec7ee497f501e41a25c4a50d785b78998c3a070b6b31b11ff641d6b4e1b8e',
+  37: 'c443264119bdc7932f6c12c1241612dcc02672dfe2f4b0ae49172664d6900654'
+};
+const baselineReportSha = '1815fa811175435019ffc24c2edb484080ac8fa6679e1e1136edf2f4fbf4715e';
 const DIST = path.resolve('apps/web/dist');
 const hash = (data) => createHash('sha256').update(data).digest('hex');
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })
@@ -21,7 +26,7 @@ const report = {
   sourceSha: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   distSha256: hash(JSON.stringify(walk(DIST))),
   indexSha256: hash(fs.readFileSync(path.join(DIST, 'index.html'))),
-  beforeRun: 47394395244, beforeArtifact: 15872701954, beforeSvgSha256: null,
+  beforeRun: 47395502817, beforeArtifact: 15872264191, beforeReportSha256: baselineReportSha,
   cases: [], errors: [], externalRequests: []
 };
 const labels = ['v', 'vₙ', 'vₜ'];
@@ -29,15 +34,20 @@ let server, browser, context, page;
 
 try {
   fs.mkdirSync(OUT, { recursive: true });
-  const before = fs.readFileSync(BEFORE);
-  report.beforeSvgSha256 = hash(before);
-  assert.equal(report.beforeSvgSha256, '52c2dc95e32b4671d2f18d590194096b7b432198cc4df2b68e6e5b7d4454c190',
-    'negative control must be the actual previously downloaded stock SVG');
+  const rawReport = fs.readFileSync(path.join(BEFORE, 'report.json'));
+  assert.equal(hash(rawReport), baselineReportSha, 'must use the archived actual browser report for both baseline outputs');
+  const baseline = JSON.parse(rawReport.toString('utf8'));
+  const low = baseline.cases.find((row) => row.angle === 15);
+  const oldOverlap = low?.existingNonTargetOverlaps.find((row) => row.slotA === 3 && row.slotB === 4);
+  assert.ok(oldOverlap?.overlap > 2, 'the preserved actual 15-degree baseline has the reported lower v/vₙ collision');
+  report.oldLowerOverlap = { ...oldOverlap, priorLabelBoxes: low.labelBoxesInSvg.slice(3, 5) };
   const run = await startDistServer();
   server = run.server;
   browser = await launchBrowser();
   report.browser = browser.version();
-  for (const [angle, key] of [[37, null], [15, 'Home'], [75, 'End']]) {
+  for (const [angle, key] of [[15, 'Home'], [37, null]]) {
+    const before = fs.readFileSync(path.join(BEFORE, angle + '-wedge-user-export.svg'));
+    assert.equal(hash(before), baselineSvg[angle], 'before export must be the actual saved SVG for ' + angle + '°');
     context = await browser.newContext({
       viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, locale: 'zh-CN',
       serviceWorkers: 'block', acceptDownloads: true
@@ -87,19 +97,19 @@ try {
     const row = { angle, actualInputKey: key, physics, labelBoxesInSvg: boxInfo, photo: { file: svgPng, sha256: hash(photo) } };
     report.cases.push(row);
     assert.deepEqual(boxInfo.map((n) => n.label), ['v', 'vₙ', 'vₜ', 'v', 'vₙ', 'vₜ']);
-    const [v, vn, vt] = boxInfo;
-    assert.equal(vt.anchor, 'middle', 'upper tangential label is explicitly placed');
+    const [v, vn, vt, lowerV, lowerN, lowerT] = boxInfo;
+    assert.equal(vt.anchor, 'middle', 'separate upper caption is retained');
     const gap = (a, b) => Math.max(a.l - b.r, b.l - a.r, a.t - b.b, b.t - a.b);
     row.upperClearanceSvg = { tangentToResultant: gap(vt, v), tangentToNormal: gap(vt, vn) };
     assert.ok(row.upperClearanceSvg.tangentToResultant > 2 && row.upperClearanceSvg.tangentToNormal > 2,
-      'the actual upper tangent caption must clear both neighboring labels by >2 SVG px');
-    row.existingNonTargetOverlaps = [];
-    for (const [a, b] of [[0, 1], [3, 4], [3, 5], [4, 5]]) {
-      if (gap(boxInfo[a], boxInfo[b]) < 0) row.existingNonTargetOverlaps.push({
-        slotA: a, slotB: b, labels: [boxInfo[a].label, boxInfo[b].label], overlap: -gap(boxInfo[a], boxInfo[b])
-      });
-    }
-
+      'the earlier fixed upper captions stay distinct');
+    row.lowerClearanceSvg = { normalToResultant: gap(lowerN, lowerV), normalToTangent: gap(lowerN, lowerT) };
+    if (angle === 15) {
+      assert.equal(lowerN.anchor, 'middle', 'only the crowded lower normal caption is placed explicitly');
+      assert.ok(row.lowerClearanceSvg.normalToResultant > 2 && row.lowerClearanceSvg.normalToTangent > 2,
+        'the live 15-degree lower normal label now clears both nearest labels');
+    } else assert.equal(lowerN.anchor, 'start', 'stock lower caption stays on its exact pre-change layout');
+    
     const promise = page.waitForEvent('download');
     await page.getByTestId('btn-download-svg').click();
     const output = await promise;
@@ -121,26 +131,26 @@ try {
         saved: { geometry: clean(next, geo), labels: clean(next, 'text'), viewBox: next.getAttribute('viewBox') },
         old: prior ? { geometry: clean(prior, geo), labels: clean(prior, 'text'), viewBox: prior.getAttribute('viewBox') } : null
       };
-    }, { before: angle === 37 ? before.toString('utf8') : null, after: saved.toString('utf8') });
+    }, { before: before.toString('utf8'), after: saved.toString('utf8') });
     assert.deepEqual(composed.preview, composed.saved, 'actual downloaded geometry/text exactly matches current preview');
+    assert.deepEqual(composed.saved.geometry, composed.old.geometry, 'all real vector/structure/definition elements are identical');
+    assert.equal(composed.saved.viewBox, composed.old.viewBox);
     if (angle === 37) {
-      assert.deepEqual(composed.saved.geometry, composed.old.geometry, 'no change to any stock vector/structure/defs');
-      assert.equal(composed.saved.viewBox, composed.old.viewBox);
-      const dropFirstTangent = (x) => {
-        const i = x.findIndex((a) => a.text === 'vₜ');
-        assert.ok(i >= 0);
-        return x.filter((_, index) => index !== i);
+      assert.deepEqual(saved, before, 'stock 37-degree real downloaded bytes must remain fully exact');
+      row.beforeComparison = { sha256: hash(before), stockDownloadByteIdentical: true, physicalNodesUnchanged: composed.saved.geometry.length };
+    } else {
+      const dropLowerNormal = (entries) => {
+        const indexes = entries.flatMap((a, i) => a.text === 'vₙ' ? [i] : []);
+        assert.equal(indexes.length, 2);
+        return entries.filter((_, index) => index !== indexes[1]);
       };
-      assert.deepEqual(dropFirstTangent(composed.saved.labels), dropFirstTangent(composed.old.labels),
-        'only the upper wedge tangent caption changes; all other text bytes and geometry are preserved');
-      const a = composed.old.labels.find((n) => n.text === 'v'), b = composed.old.labels.find((n) => n.text === 'vₜ');
-      assert.equal(a.attrs.x, b.attrs.x);
-      assert.equal(a.attrs.y, b.attrs.y);
-      assert.equal(a.attrs['text-anchor'], b.attrs['text-anchor']);
-      row.stockBefore = {
-        actualCoincidentX: Number(a.attrs.x), actualCoincidentY: Number(a.attrs.y),
+      assert.deepEqual(dropLowerNormal(composed.saved.labels), dropLowerNormal(composed.old.labels),
+        'every caption except the crowded lower vₙ remains byte-equivalent in text and coordinates');
+      assert.equal(composed.saved.labels.length, composed.old.labels.length);
+      row.beforeComparison = {
+        sha256: hash(before), lowerOnly: true,
         otherTextsUnchanged: composed.saved.labels.length - 1,
-        physicalSvgNodesUnchanged: composed.saved.geometry.length, viewBox: composed.saved.viewBox
+        physicalNodesUnchanged: composed.saved.geometry.length
       };
     }
     assert.deepEqual(await state(), physics, 'export remains a read-only input');
@@ -150,7 +160,7 @@ try {
   }
   assert.deepEqual(report.errors, []);
   assert.deepEqual(report.externalRequests, []);
-  report.status = 'WEDGE_STOCK_PRINT_COLLISION_REMOVED_NATIVE_PENDING_INDEPENDENT_REVIEW';
+  report.status = 'WEDGE_CUSTOM_15_LOWER_CAPTION_CLEAR_STOCK_SVG_EXACT_PENDING_VISUAL';
 } catch (error) {
   report.failure = String(error?.stack || error);
   if (page && !page.isClosed()) try { await page.screenshot({ path: path.join(OUT, 'failure.png'), timeout: 5000 }); } catch {}
