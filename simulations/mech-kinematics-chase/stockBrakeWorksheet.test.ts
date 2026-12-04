@@ -35,7 +35,7 @@ describe('M01 stock brake worksheet notation in SVG and TeX',()=>{
     // or modify the existing native animation.
     const t=5.645833333333333;
     const s=stepKinematicsChase(createInitialState(p),p,t).nextState;
-    const v:Record<string,number>={t:s.t,...computeObservables(s,p)};
+    const v:Record<string,number>={t:s.t,...computeObservables(s)};
     expect(v.xA).toBe(58);
     expect(v.xB).toBe(75.875);
     expect(v.vA).toBe(0);
