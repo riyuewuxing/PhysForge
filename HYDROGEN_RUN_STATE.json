@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "agent": "Hydrogen",
+  "branch": "cloud/v4-chat-hydrogen-m10-strict",
+  "base_sha": "ac561dc73e919799202f09ce24c25214ee0a8433",
+  "task_id": "PF-V4-H-M10-STRICT-05",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-04T14:26:30Z",
+  "t0_local": "2026-12-04T22:08:49+08:00",
+  "latest_product_sha": "ac561dc73e919799202f09ce24c25214ee0a8433",
+  "last_evidence": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270636",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270554",
+    "local:vitest:23/23",
+    "local:typecheck:simulations+web:PASS",
+    "local:story-deck:PASS (4/4 beats, 2D/3D/autoFreeze verified; visual review caught 2 M10-local defects)"
+  ],
+  "completed": [
+    "Built M10 A-G gap matrix across all 4 presets against V4_DOT_REMAINING_MASTER_TASK.md §6 and existing ac561dc runs (47347270636, 47347270554)",
+    "Created isolated branch cloud/v4-chat-hydrogen-m10-strict from ac561dc73e919799202f09ce24c25214ee0a8433 in artifacts/hydrogen-m10-strict-worktree",
+    "Verified 23/23 M10 unit tests, @physforge/simulations & @physforge/web typecheck, and /PhysForge/ production build (entry gzip 346.61 kB < 350 KB)",
+    "Authored M10-only strict A-G script scripts/requalification-chat-hydrogen-m10-strict.mjs and verified 4/4 Story beats locally",
+    "Visual inspection of Story Beat 2/3 & Kepler 720p/1024x576 originals uncovered 2 genuine M10-local visual defects in plugin.ts: (1) inner substituted-value KaTeX rows clip kepler-area An and hohmann deltaV2 at 720p/576p; (2) hohmann deltaV2 burn label collides with Auto-FBD F_g shaft"
+  ],
+  "remaining": [
+    "Fix the 2 M10-local visual defects in simulations/astro-orbital-mechanics/plugin.ts + add inner formula overflow check and regression tests",
+    "Run all 4 presets + story-deck locally and inspect contact sheets and original PNGs",
+    "Add .github/workflows/v4-chat-hydrogen-m10-strict.yml, push to GitHub, verify cloud CI & artifacts, and write docs/V4_CHAT_HYDROGEN_M10_STRICT_HANDOFF.md with STOPPED state"
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Turn 2: patch plugin.ts substitutedLatex layout and hohmann Δv₂ label offset, rebuild, run local 4-preset + story-deck strict checks, then trigger cloud workflow and finalize STOPPED handoff."
+}
