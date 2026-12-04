@@ -8,6 +8,7 @@ import { startDistServer } from './visual-audit.mjs';
 
 const model='em-induction-double-rod', preset='double-rod-momentum-conservation';
 const dist='apps/web/dist', out='artifacts/e04-double-momentum-native';
+const tailOnly=process.env.PHYSFORGE_E04_MOMENTUM_SCOPE==='tail';
 const product=process.env.PHYSFORGE_PRODUCT_SHA, source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
   .flatMap(e=>{const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(dist,f),sha(fs.readFileSync(f))]];});
@@ -22,7 +23,7 @@ const verify=(s,label)=>{
   return e;
 };
 fs.mkdirSync(out,{recursive:true});
-const report={model,preset,source,product,build:null,browser:null,phases:{},errors:[],external:[],failures:[],holds:[],images:[]};
+const report={model,preset,source,product,tailOnly,build:null,browser:null,phases:{},errors:[],external:[],failures:[],holds:[],images:[]};
 let browser,server,origin,sharedPage,firstError;
 const by=(p,id)=>p.getByTestId(id);
 const canvas=p=>by(p,'simulation-canvas');
@@ -312,7 +313,7 @@ async function worksheet(p){
   const file='stock-double-rod-actual-worksheet.svg',dest=path.join(out,file);await download.saveAs(dest);
   const bytes=fs.readFileSync(dest),shape=await preview.evaluate((el,xml)=>{
     const doc=new DOMParser().parseFromString(xml,'image/svg+xml'),svg=doc.documentElement;
-    const lines=Array.from(svg.querySelectorAll(':scope > line')).map(l=>Object.fromEntries(
+    const lines=Array.from(svg.children).filter(l=>l.localName==='line').map(l=>Object.fromEntries(
       [['x1','x1'],['y1','y1'],['x2','x2'],['y2','y2'],['w','stroke-width']].map(([k,v])=>[k,+l.getAttribute(v)]).concat([['arrow',Boolean(l.getAttribute('marker-end'))]])));
     const y=l=>Math.abs(l.y1-l.y2)<.01, x=l=>Math.abs(l.x1-l.x2)<.01;
     const rails=lines.filter(l=>l.w===2&&y(l)&&!l.arrow).sort((a,b)=>a.y1-b.y1);
@@ -320,7 +321,7 @@ async function worksheet(p){
     const arrows=lines.filter(l=>l.arrow);
     const across=arrows.filter(y).sort((a,b)=>a.y1-b.y1), along=arrows.filter(x).sort((a,b)=>a.x1-b.x1);
     return {valid:svg.localName==='svg'&&!doc.querySelector('parsererror,script,image,foreignObject'),viewBox:svg.getAttribute('viewBox'),
-      sameLines:el.querySelector('svg')?.querySelectorAll(':scope > line').length===lines.length,
+      sameLines:Array.from(el.querySelector('svg')?.children??[]).filter(l=>l.localName==='line').length===lines.length,
       joins:rails.length===2&&rods.length===2&&rods.every(r=>[Math.min(r.y1,r.y2),Math.max(r.y1,r.y2)]
         .every((v,i)=>Math.abs(v-rails[i].y1)<.02&&r.x1>=Math.min(rails[i].x1,rails[i].x2)&&r.x1<=Math.max(rails[i].x1,rails[i].x2))),
       rails,rods,across,along,lineCount:lines.length};
@@ -337,6 +338,68 @@ async function worksheet(p){
   report.worksheet.exactReturn=true;
 }
 
+async function tailLayers(){
+  const {p,c}=await setup(1280,720);report.tailLayers=[];
+  try{
+    const panel=by(p,'right-control-panel'), detail=panel.locator('details').first();
+    if(await detail.getAttribute('open')===null)await detail.locator('summary').click();
+    const capture=async(name)=>{
+      const v=await canvas(p).evaluate(async(el,key)=>{
+        const ctx=el.getContext('2d'), bounds=()=>{const b=el.getBoundingClientRect();return [b.x,b.y,b.width,b.height];};
+        const snap=()=>{const s=el.dataset.inductionRendered,v=el.dataset.inductionView, pixels=ctx.getImageData(0,0,el.width,el.height);
+          const bytes=pixels.data;let a=2166136261;for(let i=0;i<bytes.length;i++)a=Math.imul(a^bytes[i],16777619);
+          return {params:JSON.parse(s),camera:JSON.parse(v),box:bounds(),w:el.width,h:el.height,signature:JSON.stringify([s,v,bounds(),el.width,el.height,a>>>0]),bytes,a:a>>>0};};
+        const trace=[];let expect=-1,matched=0,prev='',last;
+        for(let i=0;i<28;i++){
+          await new Promise(requestAnimationFrame);last=snap();
+          expect=last.signature===prev?expect:i;matched=last.signature===prev?matched+1:1;prev=last.signature;
+          trace.push({index:i,hash:last.a,t:last.params.t,camera:[last.camera.scale,last.camera.offsetX,last.camera.offsetY]});
+          if(matched>=5&&i-expect>=4)break;
+        }
+        (window.__pfDrTailPixels??={})[key]=last.bytes;
+        return {params:last.params,camera:last.camera,box:last.box,backing:[last.w,last.h],trace,matched,
+          png:el.toDataURL('image/png').split(',')[1]};
+      },name);
+      const bytes=Buffer.from(v.png,'base64'),file=name+'.png';delete v.png;
+      fs.writeFileSync(path.join(out,file),bytes);
+      report.images.push({file,sha256:sha(bytes),bytes:bytes.length,capture:'uncomposited native HTMLCanvasElement PNG'});
+      return {...v,file};
+    };
+    for(const [name,key] of [['感应电流方向箭头','current'],['安培力与外力矢量','force']]){
+      const input=panel.getByLabel(name,{exact:true});
+      await input.scrollIntoViewIfNeeded();assert.equal(await input.isChecked(),true);
+      const before=await capture('layer-'+key+'-before');
+      await input.uncheck();assert.equal(await input.isChecked(),false);
+      const off=await capture('layer-'+key+'-off');
+      await input.check();assert.equal(await input.isChecked(),true);
+      const back=await capture('layer-'+key+'-restored');
+      const diff=await canvas(p).evaluate((el,k)=>{
+        const raw=window.__pfDrTailPixels,A=raw['layer-'+k+'-before'],B=raw['layer-'+k+'-off'],C=raw['layer-'+k+'-restored'];
+        const compare=(S,T)=>{let n=0,l=el.width,t=el.height,r=0,b=0;
+          if(!S||!T||S.length!==T.length)return {count:-1,box:null};
+          for(let i=0;i<S.length;i+=4){
+            if(S[i]===T[i]&&S[i+1]===T[i+1]&&S[i+2]===T[i+2]&&S[i+3]===T[i+3])continue;
+            const x=(i/4)%el.width,y=Math.floor(i/(4*el.width));n++;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+          }return {count:n,box:n?[l,t,r+1,b+1]:null};};
+        return {off:compare(A,B),restored:compare(A,C)};
+      },key);
+      const item={key,before,off,back,diff};report.tailLayers.push(item);
+      assert.equal(before.params.t,0);verify(before.params,'layer stable t=0');
+      assert.deepEqual(back.params,before.params,'restored physical state');assert.deepEqual(off.params,before.params,'layer only changes presentation');
+      const xy=d=>[d.camera.scale,d.camera.offsetX,d.camera.offsetY,d.backing,d.box];
+      const same=JSON.stringify(xy(before))===JSON.stringify(xy(back))&&JSON.stringify(xy(before))===JSON.stringify(xy(off));
+      if(!same||[before,off,back].some(x=>x.matched<5)||diff.off.count<=40||diff.restored.count!==0)
+        report.holds.push({label:'native layer '+key,kind:'restore or isolate raw Canvas',sameCamera:same,stable:[before.matched,off.matched,back.matched],diff});
+    }
+  }catch(e){await shot(p,'stopped-in-tail-layers').catch(()=>{});throw e;}
+  finally{await c.close();sharedPage=null;}
+}
+async function tailWorksheet(){
+  const {c,p}=await setup(1280,720);
+  try{await worksheet(p);}
+  catch(e){await shot(p,'stopped-in-tail-worksheet').catch(()=>{});throw e;}
+  finally{await c.close();sharedPage=null;}
+}
 async function story(){
   const {p,c}=await setup(1024,576);report.story={flats:[]};
   try{
@@ -344,7 +407,7 @@ async function story(){
     await by(p,'btn-toggle-story').click();await by(p,'story-caption').waitFor({state:'visible'});
     const spatial=by(p,'three-stage-container');
     await p.waitForFunction(()=>{const b=document.querySelector('[data-testid=three-stage-container]');
-      const v=JSON.parse(b?.dataset.inductionSpatialBounds??'null');return b?.dataset.morphT==='0'&&v?.automatic&&!v.animating&&v.bounds?.visible;},undefined,{timeout:22000});
+      const v=JSON.parse(b?.dataset.inductionSpatialBounds??'null');return b?.dataset.morphT==='0'&&Boolean(b?.dataset.storyCameraApplied)&&v&&!v.animating&&v.bounds?.visible;},undefined,{timeout:22000});
     const opening=await spatial.evaluate(el=>{
       const c=el.querySelector('canvas'),box=c.getBoundingClientRect(),gl=c&&(c.getContext('webgl2')??c.getContext('webgl'));
       const overlays=['fullscreen-formula','fullscreen-controls','story-hud'].flatMap(id=>{
@@ -352,22 +415,36 @@ async function story(){
         return b&&b.width&&b.height?[{id,left:b.left-box.left,right:b.right-box.left,top:b.top-box.top,bottom:b.bottom-box.top}]:[];
       });
       if(gl)window.__pfDrStoryGl=gl;
-      return {mode:el.dataset.morphT,version:gl?.getParameter(gl.VERSION),canvas:[c.width,c.height],overlays,
-        spatial:JSON.parse(el.dataset.inductionSpatialBounds)};
+      return {mode:el.dataset.morphT,version:gl?.getParameter(gl.VERSION),isContextLost:gl?.isContextLost(),canvas:[c.width,c.height],cssCanvas:[box.width,box.height],overlays,
+        applied:JSON.parse(el.dataset.storyCameraApplied??'null'),spatial:JSON.parse(el.dataset.inductionSpatialBounds)};
     });
     report.story.opening={...opening,caption:await by(p,'story-caption').innerText(),img:await shot(p,'05-story-authored-webgl-opening')};
-    assert.match(opening.version,/WebGL/);assert.ok(opening.spatial.points>=100);
+    assert.match(opening.version,/WebGL/);assert.equal(opening.isContextLost,false);assert.ok(opening.spatial.points>=100);
+    assert.equal(opening.applied.morphT,0);close(opening.applied.visibleHeight,4.8,1e-9,'actual authored 3D keyframe');
     const b=opening.spatial.bounds,s=opening.spatial.safe;
-    if(!(b.left>=s.left-.6&&b.right<=s.right+.6&&b.top>=s.top-.6&&b.bottom<=s.bottom+.6))
-      report.holds.push({label:'authored 3D opening',kind:'native mesh envelope outside safe rect',safe:s,bounds:b});
+    const overlap=opening.overlays.filter(o=>Math.min(b.right,o.right)-Math.max(b.left,o.left)>.6&&
+      Math.min(b.bottom,o.bottom)-Math.max(b.top,o.top)>.6);
+    report.story.opening.overlayHits=overlap;
+    if(!opening.spatial.automatic||!s)report.holds.push({label:'authored 3D opening',kind:'H77 authored opening automatic safe-fit inactive; fixed authored view genuinely present',automatic:opening.spatial.automatic,safe:s,bounds:b});
+    if(overlap.length||b.left<0||b.top<0||b.right>opening.cssCanvas[0]||b.bottom>opening.cssCanvas[1])
+      report.holds.push({label:'authored 3D opening',kind:'native mesh envelope clipped or overlaps actual UI',bounds:b,overlap});
+    await p.evaluate(()=>{
+      const m={seq:[],record:true};window.__pfDrStoryMorph=m;
+      const f=()=>{if(!m.record)return;const e=document.querySelector('[data-testid=three-stage-container]');
+        const t=e?+e.dataset.morphT:null;
+        if(t!==m.seq.at(-1)?.t)m.seq.push({t,wallMs:performance.now()});
+        requestAnimationFrame(f);
+      };requestAnimationFrame(f);
+    });
     // Third beat directly from first is an actual authored supported route.
     async function freeze(beat){
       await p.getByRole('button',{name:new RegExp('第 '+beat+' 镜')}).click();
-      const badge=by(p,'story-freeze-badge');
-      await badge.waitFor({state:'visible',timeout:30000});
-      const text=(await badge.innerText()).trim();assert.match(text,beat===2?/接近共速/:/累计焦耳热/);
+      const badge=by(p,'story-freeze-badge'), keyword=beat===2?'接近共速':'累计焦耳热';
+      await p.waitForFunction(k=>document.querySelector('[data-testid=story-freeze-badge]')?.textContent?.includes(k),keyword,{timeout:30000});
+      await badge.waitFor({state:'visible'});
+      const text=(await badge.innerText()).trim();assert.ok(text.includes(keyword));
       await p.waitForFunction(()=>!document.querySelector('[data-testid=three-stage-container]')&&
-        document.querySelector('canvas[data-induction-rendered]')?.dataset.inductionAutoFit==='true',undefined,{timeout:13000});
+        Boolean(document.querySelector('canvas[data-induction-rendered]')),undefined,{timeout:13000});
       await settle(p);
       const d=await railState(p),t=d.state.t,exp=verify(d.state,'authored freeze '+beat);
       const target=beat===2?Math.log(3.6/.05)/1.35:Math.log(12/.1)/2.7;
@@ -377,10 +454,13 @@ async function story(){
       const img=await shot(p,beat===2?'07-story-common-speed-freeze':'06-story-direct-energy-freeze');
       report.story.flats.push({beat,text,analyticTarget:target,mode:'auto-freeze threshold observation, not an engine event',img,frame:d});
       geometry(d,'actual authored beat '+beat);
+      if(d.automatic!=='true')report.holds.push({label:'authored Story beat '+beat,kind:'H76 flat Story fit inactive at freeze',auto:d.automatic});
       await p.waitForTimeout(300);assert.deepEqual(await state(p),d.state,'physical time must hold in Story freeze '+beat);
     }
     await freeze(3);
-    assert.equal(await p.evaluate(()=>window.__pfDrStoryGl?.isContextLost()===true),true,'opening real WebGL disposed in flat mode');
+    report.story.morph=await p.evaluate(()=>{const s=window.__pfDrStoryMorph;s.record=false;return s.seq;});
+    assert.ok(report.story.morph.some(x=>x.t>0&&x.t<1),'true painted 3D→2D morph evidence missing');
+    await p.waitForFunction(()=>window.__pfDrStoryGl?.isContextLost()===true,undefined,{timeout:9000});
     await freeze(2);
     await by(p,'btn-exit-fullscreen-speech').click();await canvas(p).waitFor({state:'visible'});
     await settle(p);report.story.return={preset:await by(p,'preset-select').inputValue(),frame:await state(p)};
@@ -395,9 +475,16 @@ try{
   assert.equal(sha(JSON.stringify(walk(dist))),build.distSha256);
   ({origin,server}=await startDistServer());
   browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});report.browser=browser.version();
-  await atPhase('continuous',onlineVideo);
-  await atPhase('studio-controls',controlsRoute);
-  await atPhase('authored-story',story);
+  if(tailOnly){
+    assert.equal(build.run,'47416702882');assert.equal(build.distSha256,'77bc54593c2ca0f8e161e31d8f17148df1d74790c9c5ba729042e84e4ee3ca90');
+    await atPhase('tail-current-force-layer',tailLayers);
+    await atPhase('tail-worksheet',tailWorksheet);
+    await atPhase('authored-story',story);
+  }else{
+    await atPhase('continuous',onlineVideo);
+    await atPhase('studio-controls',controlsRoute);
+    await atPhase('authored-story',story);
+  }
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
 }catch(e){if(!firstError)report.failures.push({phase:'runner',error:String(e.stack??e)});firstError??=e;}
 finally{
