@@ -144,6 +144,30 @@ try{
     await layer.check();await settle(page);
     interactions.push({id:scenario.id,initial,changed,formulaBefore,formulaAfter,resetView,zoomed,panned,restored,layerRestored:await canvas.getAttribute('data-chase-view')});
   }
+  // Verify the on-demand vector layer while both cars have nonzero net force.
+  await selectPreset(page,'both-braking-lock',true);await waitInitial(page);await settle(page);
+  await page.getByTestId('btn-fullscreen-speech').click();await settle(page);
+  const forcePlay=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
+  await forcePlay.click();
+  await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.chaseRendered||'null')?.t>=1,undefined,{timeout:6000});
+  await forcePlay.click();await settle(page);
+  const forceState=await read(page);
+  assert.ok(forceState.t>=1&&forceState.aA<0&&forceState.aB<0,JSON.stringify({forceState}));
+  const forceToggle=page.getByTestId('fullscreen-controls').getByTestId('btn-stage-fbd');
+  assert.equal(await forceToggle.getAttribute('aria-pressed'),'false');
+  const forceCanvas=canvasOf(page),forcePixelsBefore=await forceCanvas.evaluate(c=>c.toDataURL());
+  await shot(page,'M01-both-braking-lock-net-force-off.png');
+  await forceToggle.click();await settle(page);
+  assert.equal(await forceToggle.getAttribute('aria-pressed'),'true');
+  const forcePixelsAfter=await forceCanvas.evaluate(c=>c.toDataURL());
+  assert.notEqual(forcePixelsAfter,forcePixelsBefore,'net-force vectors did not change Canvas');
+  assert.deepEqual(await read(page),forceState,'force overlay mutated simulation state');
+  await shot(page,'M01-both-braking-lock-net-force-on.png');
+  await forceToggle.click();await settle(page);
+  assert.deepEqual(await read(page),forceState,'hiding force overlay mutated simulation state');
+  await page.getByTestId('btn-exit-fullscreen-speech').click();await settle(page);
+  interactions.push({id:'both-braking-lock-net-force-overlay',time:forceState.t,aA:forceState.aA,aB:forceState.aB,
+    forceOff:'M01-both-braking-lock-net-force-off.png',forceOn:'M01-both-braking-lock-net-force-on.png',statePreserved:true});
   await matrixContext.close();matrixContext=undefined;
 
   motionContext=await browser.newContext({viewport:{width:1920,height:1080},locale:'zh-CN',serviceWorkers:'block',recordVideo:{dir:out,size:{width:1920,height:1080}}});
@@ -212,7 +236,7 @@ try{
   for(const [file,sha] of Object.entries(photos))assert.equal(digest(fs.readFileSync(path.join(out,file))),sha,file);
   assert.equal(rows.length,4*themes.length*cases.length);
   assert.equal(motion.reduce((n,r)=>n+r.brackets.length,0),9);
-  assert.equal(Object.keys(photos).length,rows.length*2+18);
+  assert.equal(Object.keys(photos).length,rows.length*2+20);
   assert.deepEqual(pageErrors,[]);
   assert.deepEqual(consoleErrors,[]);
   assert.deepEqual(external,[]);
