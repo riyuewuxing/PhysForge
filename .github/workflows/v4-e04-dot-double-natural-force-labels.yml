@@ -1,0 +1,54 @@
+name: V4 E04 actual stock double rod force ink and field crosses
+on:
+  push:
+    branches: ['cloud/v4-e04-dot-double-ampere-field']
+    paths: ['.github/workflows/v4-e04-dot-double-natural-force-labels.yml', 'scripts/dot-e04-double-natural-force-labels.mjs']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - run: pnpm exec vitest run simulations/em-induction-double-rod/labelLayout.test.ts simulations/em-induction-double-rod/engine.test.ts
+      - name: One exact subpath build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: |
+          pnpm --filter @physforge/web build
+          tar -C apps/web -cf e04-pinned-dist.tar dist
+          sha256sum e04-pinned-dist.tar > e04-pinned-dist.sha256
+      - name: Actual current browser for scoped draw-only change
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node scripts/dot-e04-double-natural-force-labels.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e04-double-force-labels-native
+          path: artifacts/e04-double-force-labels-native/
+          retention-days: 21
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e04-double-force-pinned-dist
+          path: |
+            e04-pinned-dist.tar
+            e04-pinned-dist.sha256
+          retention-days: 7
+          if-no-files-found: warn
