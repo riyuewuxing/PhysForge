@@ -167,6 +167,8 @@ try{
     if(await values.getAttribute('aria-pressed')!=='true')await values.click();
     const formula=page.getByTestId('formula-card');
     const formulaBefore=await formula.innerText();
+    const details=page.locator('[data-testid="right-control-panel"] details').first();
+    if(await details.getAttribute('open')===null)await details.locator('summary').click();
     const input=page.getByTestId('param-slider-initialComp');
     const min=Number(await input.getAttribute('min')),max=Number(await input.getAttribute('max'));
     const current=Number(await input.inputValue()),step=Number(await input.getAttribute('step'));
@@ -200,8 +202,6 @@ try{
     const restored=await readView(page);
     assert.ok(Math.abs(restored.scale-beforeView.scale)<1e-6&&Math.abs(restored.offsetX-beforeView.offsetX)<1e-6&&Math.abs(restored.offsetY-beforeView.offsetY)<1e-6,
       JSON.stringify({id:item.id,beforeView,restored}));
-    const details=page.locator('[data-testid="right-control-panel"] details').first();
-    if(await details.getAttribute('open')===null)await details.locator('summary').click();
     const layer=page.getByRole('checkbox',{name:'实际受力矢量（同力标尺）'});
     assert.equal(await layer.count(),1,item.id+' missing force-vector layer');
     const pixelsBefore=await c.evaluate(el=>el.toDataURL()),stateBefore=await read(page);
