@@ -222,7 +222,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       const left=a.id==='f1';
       // A descending dead-knot right rope needs the opposite side of its real line.
       const dy=moveDeadKnotCaptions&&!left&&s.direction2.y<0 ? .18 : -.18;
-      return [arrow,{kind:'mathLabel',x:a.to.x+(left?-.15:.15),y:a.to.y+dy,
+      return [arrow,{kind:'mathLabel',x:a.to.x+(left?-.15:moveDeadKnotCaptions ? .075 : .15),y:a.to.y+dy,
         text:label,align:left?'end':'start'}];
     })];
     primitives.push({kind:'text',x:2.25,y:1.15,text:s.status==='balanced'?'力矢量三角形':statusLabel(s),align:'middle'});

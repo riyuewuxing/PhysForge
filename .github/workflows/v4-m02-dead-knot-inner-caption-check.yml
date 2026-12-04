@@ -1,0 +1,72 @@
+name: V4 M02 actual final native dead-knot worksheet label clearances
+on:
+  push:
+    branches: ['cloud/v4-dot-m02-dead-knot-live-aligned']
+    paths: ['.github/workflows/v4-m02-dead-knot-inner-caption-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m02-dead-knot-native-actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m02-dead-knot-native-r1
+          path: m02-dead-knot-before
+          run-id: '47446721477'
+          github-token: ${{ github.token }}
+      - name: Compare exact five preset print preimages and custom; model tests
+        run: |
+          set -euo pipefail
+          model=simulations/mech-dynamic-equilibrium
+          before="$RUNNER_TEMP/dead-knot-worksheet-prior.json"
+          current="$(mktemp)"
+          cp "$model/plugin.ts" "$current"
+          trap 'cp "$current" "$model/plugin.ts"; rm -f "$current"' EXIT
+          git show 50cb5fcca1548b9f29548ed3b304948ed0dd7cc6:"$model/plugin.ts" > "$model/plugin.ts"
+          test "$(git hash-object "$model/plugin.ts")" = "8f0f521c31ea0b4f32f8b4f54f863683567021b5"
+          M02_DEAD_KNOT_CAPTURE_PRIOR="$before" pnpm exec vitest run "$model/stockDeadKnotWorksheet.test.ts"
+          cp "$current" "$model/plugin.ts"
+          M02_DEAD_KNOT_COMPARE_PRIOR="$before" pnpm exec vitest run "$model"
+          git diff --quiet -- "$model/plugin.ts"
+      - name: Build the isolated exact Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Only real worksheet and short same-RAF diagnostic
+        run: |
+          node --check scripts/dot-m02-dead-knot-inner-caption-check.mjs
+          node scripts/dot-m02-dead-knot-inner-caption-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m02-dead-knot-inner-caption-check
+          path: artifacts/v4-m02-dead-knot-inner-caption-check/
+          if-no-files-found: warn
+          retention-days: 30
