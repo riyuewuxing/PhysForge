@@ -48,8 +48,10 @@ try {
   assert.equal(report.bundleBytes, sourceReport.bundleBytes, 'screenshot replay reuses exact original HTML byte count');
   assert.equal(report.bundleSha256, sourceReport.bundleSha256, 'screenshot replay reuses exact original HTML SHA-256');
   assert.ok(html.includes('离线课堂单文件切片'), 'existing bundle must identify the offline classroom singlefile');
-  assert.ok(!/(https?:\\/\\/(?:unpkg\\.com|cdn\\.jsdelivr\\.net|esm\\.sh))/i.test(html),
-    'the singlefile must not depend on a remote CDN');
+  const htmlLower = html.toLowerCase();
+  const hasRemoteCdn = ['https://unpkg.com', 'https://cdn.jsdelivr.net', 'https://esm.sh']
+    .some((host) => htmlLower.includes(host));
+  assert.equal(hasRemoteCdn, false, 'the singlefile must not depend on a remote CDN');
 
   browser = await launchBrowser();
   report.browser = browser.version();
