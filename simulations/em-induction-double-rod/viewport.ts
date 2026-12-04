@@ -17,9 +17,15 @@ export function inductionForceReadoutLayout(p:InductionParams,v:Viewport,fieldPo
   const fontSize=inductionSecondaryLabelSize(v.width,v.height),hoverHeight=fontSize+10,clearance=8;
   const upperY=fieldPoints.reduce((top,point)=>Math.max(top,point.y),0);
   const rowRise=createWorldMapper(v).len(upperY),bandHeight=hoverHeight+2*clearance;
-  const bottomRise=clearance+(rowRise<bandHeight?rowRise:0);
+  const doubleDrivenEqual=p.rodMode==='double'&&p.circuitLoad==='resistor'&&p.externalForce>0&&
+    Math.abs(getEffectiveL2(p)-p.railWidth)<1e-9;
+  const ordinaryRise=clearance+(rowRise<bandHeight?rowRise:0);
+  // Clear the conductor itself (not just the field crosses) in the
+  // deliberately pulled equal-width classroom diagram.
+  const railRise=doubleDrivenEqual?createWorldMapper(v).len(p.railWidth/2)+12:0;
+  const bottomRise=Math.max(ordinaryRise,railRise);
   // Use a monotone envelope for the shrink-only fit's binary search.
-  const topReserve=hoverHeight+clearance+Math.min(rowRise,bandHeight);
+  const topReserve=Math.max(hoverHeight+clearance+Math.min(rowRise,bandHeight),hoverHeight+railRise);
   return {fontSize,hoverHeight,bottomRise,topReserve};
 }
 
