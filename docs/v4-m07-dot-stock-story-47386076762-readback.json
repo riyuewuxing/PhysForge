@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "scope": "M07 six actual generated Story beats, 1280×720 chalkboard and 3840×2160 projector, not strict",
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "nativeRun": 47386076762,
+  "artifact": 15868560880,
+  "bytes": 3572513,
+  "zipSha256": "f2fcbf8cfdb71897a2bcbad11d6b48d281b79b0377b437932d5310ba3224c1ee",
+  "reportSha256": "1f4173f539679ebad2fc1e5f3faa4b6f1dabf4beaa2018aa8e7ef70dc7603972",
+  "testProduct": {
+    "source": "19b654c1b6c83250784d33595dc4993a26e61a81",
+    "run": "47379327787",
+    "indexSha256": "e2545240d80bfa054a76c2578c5b4e0cf61af932506813973d0a658e175074d8",
+    "distSha256": "d9f77ceb77b7a796f8277928c651cc51589392bafdcc7606a020ed3a469c7a5f",
+    "entryGzipBytes": 348273
+  },
+  "testCommit": "a84ffc8b6a2c4c55d5841bd8d4cbcbe74d0aaa68",
+  "pngSha256": {
+    "1280-turntable-friction-flip.png": "88fc6e9f26a3151f097fd5526bf1c063fbc57bc5c09aa806aa3116ebbf4d4710",
+    "1280-turntable-breakout.png": "e06982ac6c6b477cd74dc8544d77495f87922ac509987edb1437832dd2c7ae36",
+    "1280-conical-pendulum-steady.png": "097c7bde5b8ef25b3592df904ae5f3df7faf9676d361da4e50941cf8969755be",
+    "1280-turntable-a-dominant.png": "6f7bf5cf662cc175694319f1638f735ef0fa9cbfb90ccca3947c710af7b34de1",
+    "1280-turntable-balanced.png": "58d2e39cc4f0fa6ba31d6035e42a961b5120d8ec591108727ffbb360510b7ec0",
+    "1280-conical-pendulum-rest.png": "060a40d0cd711fa127b942777d75daf12cf2a8067deb73f0555986f83049ab5e",
+    "3840-turntable-friction-flip.png": "db12c93242e1354d4079d03c63bfc2a29889f6a1dddd599cd3fcb7dba42f4746",
+    "3840-turntable-breakout.png": "d452343528479980a5120998212e51c122a9e48dd8816ff926013e18fb53c83d",
+    "3840-conical-pendulum-steady.png": "7e94260395e845bfd24a2a481b04865feb65a21ad1765e7187a9d63c615a1df6",
+    "3840-turntable-a-dominant.png": "ad7570c18dcd7791c610dfa3bad0c6c0639b91a397f655884f458c6212cd3023",
+    "3840-turntable-balanced.png": "7016fe1588e862cde51a2ca28523feec0954c141d74da4ebbd6283948aa435cb",
+    "3840-conical-pendulum-rest.png": "106ec7f7721b5bbb2d4544e72266b5bf8e319bfd5e22c534377a400da6dd5c3a"
+  },
+  "caseSummary": [
+    {
+      "width": 1280,
+      "height": 720,
+      "theme": "chalkboard",
+      "beats": [
+        {
+          "id": "turntable-friction-flip",
+          "caption": "1. 圆盘 A 静摩擦反向（仍共转）",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 396.640625,
+              "y": 572.953125,
+              "w": 486.71875,
+              "h": 85.046875,
+              "scrollWidth": 485,
+              "clientWidth": 485
+            },
+            "caption": {
+              "x": 411.234375,
+              "y": 580.34375,
+              "w": 457.53125,
+              "h": 41.46875,
+              "scrollWidth": 458,
+              "clientWidth": 458
+            },
+            "controls": {
+              "x": 431.953125,
+              "y": 662,
+              "w": 416.078125,
+              "h": 54,
+              "scrollWidth": 414,
+              "clientWidth": 414
+            },
+            "formula": {
+              "x": 936,
+              "y": 24,
+              "w": 320,
+              "h": 346.4375,
+              "scrollWidth": 318,
+              "clientWidth": 318
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1280,
+              "h": 568,
+              "scrollWidth": 1280,
+              "clientWidth": 1280
+            }
+          }
+        },
+        {
+          "id": "turntable-breakout",
+          "caption": "2. 超过极限角速度 ω₃：真实二维滑移",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 363.078125,
+              "y": 572.953125,
+              "w": 553.84375,
+              "h": 85.046875,
+              "scrollWidth": 552,
+              "clientWidth": 552
+            },
+            "caption": {
+              "x": 377.671875,
+              "y": 580.34375,
+              "w": 524.65625,
+              "h": 41.46875,
+              "scrollWidth": 525,
+              "clientWidth": 525
+            },
+            "controls": {
+              "x": 431.953125,
+              "y": 662,
+              "w": 416.078125,
+              "h": 54,
+              "scrollWidth": 414,
+              "clientWidth": 414
+            },
+            "formula": {
+              "x": 936,
+              "y": 24,
+              "w": 320,
+              "h": 415.546875,
+              "scrollWidth": 318,
+              "clientWidth": 318
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1280,
+              "h": 568,
+              "scrollWidth": 1280,
+              "clientWidth": 1280
+            }
+          }
+        },
+        {
+          "id": "conical-pendulum-steady",
+          "caption": "3. 圆锥摆定态张力与周期关系 (ω = √(g / L cosθ))",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 256.84375,
+              "y": 572.953125,
+              "w": 766.296875,
+              "h": 85.046875,
+              "scrollWidth": 764,
+              "clientWidth": 764
+            },
+            "caption": {
+              "x": 271.4375,
+              "y": 580.34375,
+              "w": 737.109375,
+              "h": 41.46875,
+              "scrollWidth": 737,
+              "clientWidth": 737
+            },
+            "controls": {
+              "x": 431.953125,
+              "y": 662,
+              "w": 416.078125,
+              "h": 54,
+              "scrollWidth": 414,
+              "clientWidth": 414
+            },
+            "formula": {
+              "x": 936,
+              "y": 24,
+              "w": 320,
+              "h": 149.859375,
+              "scrollWidth": 318,
+              "clientWidth": 318
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1280,
+              "h": 568,
+              "scrollWidth": 1280,
+              "clientWidth": 1280
+            }
+          }
+        },
+        {
+          "id": "turntable-a-dominant",
+          "caption": "4. A 质量半径乘积主导（B 反向）",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 384.921875,
+              "y": 572.953125,
+              "w": 510.140625,
+              "h": 85.046875,
+              "scrollWidth": 508,
+              "clientWidth": 508
+            },
+            "caption": {
+              "x": 399.515625,
+              "y": 580.34375,
+              "w": 480.953125,
+              "h": 41.46875,
+              "scrollWidth": 481,
+              "clientWidth": 481
+            },
+            "controls": {
+              "x": 431.953125,
+              "y": 662,
+              "w": 416.078125,
+              "h": 54,
+              "scrollWidth": 414,
+              "clientWidth": 414
+            },
+            "formula": {
+              "x": 936,
+              "y": 24,
+              "w": 320,
+              "h": 346.4375,
+              "scrollWidth": 318,
+              "clientWidth": 318
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1280,
+              "h": 568,
+              "scrollWidth": 1280,
+              "clientWidth": 1280
+            }
+          }
+        },
+        {
+          "id": "turntable-balanced",
+          "caption": "5. mA rA=mB rB：无有限滑移临界",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 362.75,
+              "y": 572.953125,
+              "w": 554.5,
+              "h": 85.046875,
+              "scrollWidth": 553,
+              "clientWidth": 553
+            },
+            "caption": {
+              "x": 377.34375,
+              "y": 580.34375,
+              "w": 525.3125,
+              "h": 41.46875,
+              "scrollWidth": 525,
+              "clientWidth": 525
+            },
+            "controls": {
+              "x": 431.953125,
+              "y": 662,
+              "w": 416.078125,
+              "h": 54,
+              "scrollWidth": 414,
+              "clientWidth": 414
+            },
+            "formula": {
+              "x": 936,
+              "y": 24,
+              "w": 320,
+              "h": 294.171875,
+              "scrollWidth": 318,
+              "clientWidth": 318
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1280,
+              "h": 568,
+              "scrollWidth": 1280,
+              "clientWidth": 1280
+            }
+          }
+        },
+        {
+          "id": "conical-pendulum-rest",
+          "caption": "6. 圆锥摆竖直静止支",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 480.65625,
+              "y": 572.953125,
+              "w": 318.6875,
+              "h": 85.046875,
+              "scrollWidth": 317,
+              "clientWidth": 317
+            },
+            "caption": {
+              "x": 495.25,
+              "y": 580.34375,
+              "w": 289.5,
+              "h": 41.46875,
+              "scrollWidth": 290,
+              "clientWidth": 290
+            },
+            "controls": {
+              "x": 431.953125,
+              "y": 662,
+              "w": 416.078125,
+              "h": 54,
+              "scrollWidth": 414,
+              "clientWidth": 414
+            },
+            "formula": {
+              "x": 936,
+              "y": 24,
+              "w": 320,
+              "h": 128.109375,
+              "scrollWidth": 318,
+              "clientWidth": 318
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1280,
+              "h": 568,
+              "scrollWidth": 1280,
+              "clientWidth": 1280
+            }
+          }
+        }
+      ],
+      "backAndExit": true,
+      "rangeDiagnostic": {
+        "preset": "turntable-a-dominant",
+        "value": "1.7",
+        "step": "0.1",
+        "visibleLabel": "1.7 rad/s"
+      }
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "theme": "projector",
+      "beats": [
+        {
+          "id": "turntable-friction-flip",
+          "caption": "1. 圆盘 A 静摩擦反向（仍共转）",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 1667.09375,
+              "y": 1972.359375,
+              "w": 505.8125,
+              "h": 86.765625,
+              "scrollWidth": 504,
+              "clientWidth": 504
+            },
+            "caption": {
+              "x": 1681.6875,
+              "y": 1979.75,
+              "w": 476.625,
+              "h": 43.1875,
+              "scrollWidth": 477,
+              "clientWidth": 477
+            },
+            "controls": {
+              "x": 1534.0625,
+              "y": 2063.125,
+              "w": 771.859375,
+              "h": 92.875,
+              "scrollWidth": 770,
+              "clientWidth": 770
+            },
+            "formula": {
+              "x": 2971.203125,
+              "y": 24,
+              "w": 844.796875,
+              "h": 739.109375,
+              "scrollWidth": 843,
+              "clientWidth": 843
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 3840,
+              "h": 1968,
+              "scrollWidth": 3840,
+              "clientWidth": 3840
+            }
+          }
+        },
+        {
+          "id": "turntable-breakout",
+          "caption": "2. 超过极限角速度 ω₃：真实二维滑移",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 1632.125,
+              "y": 1972.359375,
+              "w": 575.734375,
+              "h": 86.765625,
+              "scrollWidth": 574,
+              "clientWidth": 574
+            },
+            "caption": {
+              "x": 1646.71875,
+              "y": 1979.75,
+              "w": 546.546875,
+              "h": 43.1875,
+              "scrollWidth": 547,
+              "clientWidth": 547
+            },
+            "controls": {
+              "x": 1534.0625,
+              "y": 2063.125,
+              "w": 771.859375,
+              "h": 92.875,
+              "scrollWidth": 770,
+              "clientWidth": 770
+            },
+            "formula": {
+              "x": 2971.203125,
+              "y": 24,
+              "w": 844.796875,
+              "h": 868.015625,
+              "scrollWidth": 843,
+              "clientWidth": 843
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 3840,
+              "h": 1968,
+              "scrollWidth": 3840,
+              "clientWidth": 3840
+            }
+          }
+        },
+        {
+          "id": "conical-pendulum-steady",
+          "caption": "3. 圆锥摆定态张力与周期关系 (ω = √(g / L cosθ))",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 1521.46875,
+              "y": 1972.359375,
+              "w": 797.046875,
+              "h": 86.765625,
+              "scrollWidth": 795,
+              "clientWidth": 795
+            },
+            "caption": {
+              "x": 1536.0625,
+              "y": 1979.75,
+              "w": 767.859375,
+              "h": 43.1875,
+              "scrollWidth": 768,
+              "clientWidth": 768
+            },
+            "controls": {
+              "x": 1534.0625,
+              "y": 2063.125,
+              "w": 771.859375,
+              "h": 92.875,
+              "scrollWidth": 770,
+              "clientWidth": 770
+            },
+            "formula": {
+              "x": 2971.203125,
+              "y": 24,
+              "w": 844.796875,
+              "h": 304.0625,
+              "scrollWidth": 843,
+              "clientWidth": 843
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 3840,
+              "h": 1968,
+              "scrollWidth": 3840,
+              "clientWidth": 3840
+            }
+          }
+        },
+        {
+          "id": "turntable-a-dominant",
+          "caption": "4. A 质量半径乘积主导（B 反向）",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 1654.890625,
+              "y": 1972.359375,
+              "w": 530.203125,
+              "h": 86.765625,
+              "scrollWidth": 528,
+              "clientWidth": 528
+            },
+            "caption": {
+              "x": 1669.484375,
+              "y": 1979.75,
+              "w": 501.015625,
+              "h": 43.1875,
+              "scrollWidth": 501,
+              "clientWidth": 501
+            },
+            "controls": {
+              "x": 1534.0625,
+              "y": 2063.125,
+              "w": 771.859375,
+              "h": 92.875,
+              "scrollWidth": 770,
+              "clientWidth": 770
+            },
+            "formula": {
+              "x": 2971.203125,
+              "y": 24,
+              "w": 844.796875,
+              "h": 739.109375,
+              "scrollWidth": 843,
+              "clientWidth": 843
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 3840,
+              "h": 1968,
+              "scrollWidth": 3840,
+              "clientWidth": 3840
+            }
+          }
+        },
+        {
+          "id": "turntable-balanced",
+          "caption": "5. mA rA=mB rB：无有限滑移临界",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 1631.78125,
+              "y": 1972.359375,
+              "w": 576.421875,
+              "h": 86.765625,
+              "scrollWidth": 574,
+              "clientWidth": 574
+            },
+            "caption": {
+              "x": 1646.375,
+              "y": 1979.75,
+              "w": 547.234375,
+              "h": 43.1875,
+              "scrollWidth": 547,
+              "clientWidth": 547
+            },
+            "controls": {
+              "x": 1534.0625,
+              "y": 2063.125,
+              "w": 771.859375,
+              "h": 92.875,
+              "scrollWidth": 770,
+              "clientWidth": 770
+            },
+            "formula": {
+              "x": 2971.203125,
+              "y": 24,
+              "w": 844.796875,
+              "h": 610,
+              "scrollWidth": 843,
+              "clientWidth": 843
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 3840,
+              "h": 1968,
+              "scrollWidth": 3840,
+              "clientWidth": 3840
+            }
+          }
+        },
+        {
+          "id": "conical-pendulum-rest",
+          "caption": "6. 圆锥摆竖直静止支",
+          "t": 0,
+          "layout": {
+            "hud": {
+              "x": 1754.609375,
+              "y": 1972.359375,
+              "w": 330.765625,
+              "h": 86.765625,
+              "scrollWidth": 329,
+              "clientWidth": 329
+            },
+            "caption": {
+              "x": 1769.203125,
+              "y": 1979.75,
+              "w": 301.578125,
+              "h": 43.1875,
+              "scrollWidth": 302,
+              "clientWidth": 302
+            },
+            "controls": {
+              "x": 1534.0625,
+              "y": 2063.125,
+              "w": 771.859375,
+              "h": 92.875,
+              "scrollWidth": 770,
+              "clientWidth": 770
+            },
+            "formula": {
+              "x": 2971.203125,
+              "y": 24,
+              "w": 844.796875,
+              "h": 247.75,
+              "scrollWidth": 843,
+              "clientWidth": 843
+            },
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 3840,
+              "h": 1968,
+              "scrollWidth": 3840,
+              "clientWidth": 3840
+            }
+          }
+        }
+      ],
+      "backAndExit": true
+    }
+  ],
+  "newIssues": [
+    {
+      "case": "UHD landscape turntable-dual, clearest in balanced beat",
+      "observed": "Formula overlay starts at x≈2971 CSS px and masks the last segment/end of the blue plot line; white stage plot and formula visibly overlap. HUD and controls do not overlap each other and all captions are visible. Four graph-bearing beats may be affected. Cone modes and 1280 set not failed by this finding."
+    },
+    {
+      "case": "turntable-a-dominant ω stock UI",
+      "observed": "Native range and user-visible label both read 1.7 rad/s while exact declared physical preset is 1.72 rad/s; present step 0.1 rounds the readout and cannot represent the preset. Keep preset and physics, fix display/lattice."
+    }
+  ],
+  "rootVisual": "12 opaque RGB originals computed as SHA, all inspected in montage as well as actual 4K original crops at plot/card joins; physically paused. This receipts coverage and retains the visible issue. Not continuous motion replay."
+}
