@@ -9,14 +9,6 @@ import {startDistServer,launchBrowser,selectPreset} from './visual-audit.mjs';
 // existing full physics/interaction matrices. Raw native JPEG bytes and
 // actual frame timestamps are retained; WebM is a derived VFR encoding.
 const models={
- m08:{model:'mech-spring-separation',dataset:'springRendered',presets:{
-  'horizontal-natural-length-sep':{t:1.6,release:true,sepS:0,sepT:Math.PI/(2*Math.sqrt(10))},
-  'incline-spring-sep':{terminal:true,release:true,sepS:0},
-  'external-pull-early-sep':{t:1.6,release:true,sepS:-.2,sepT:Math.acos(3/7)/Math.sqrt(10)},
-  'spring-recontact':{terminal:true,release:true,sepS:0,sepT:.7375949353217733,hitT:1.6103797957876382},
-  'spring-zero-tangent':{t:2.05,release:false},
-  'spring-initial-release':{t:1.25,release:true,sepS:-.4,sepT:0}
- }},
  m03:{model:'mech-constrained-velocity',dataset:'constrainedRendered',presets:{
   'boat-dock-winch':{terminal:true},'ladder-sliding-wall':{terminal:true},
   'wedge-vertical-rod':{terminal:true},'dual-rope-asymmetric':{terminal:true}
@@ -137,33 +129,6 @@ try{
    if(spec.release)assert.equal(report.final.derailed,1);
    else assert.ok(report.samples.every(x=>x.state.derailed===0));
    if(spec.side)assert.ok(Math.min(...report.samples.map(x=>x.state.speed))<.2,'missing zero-speed neighborhood');
- }
- if(key==='m08'){
-   const samples=report.samples.map(x=>x.state),final=report.final;
-   for(const s of samples){
-     near(s.energyResidual,0,1e-7,'mechanical energy minus external work');
-     assert.ok(s.gap>=-1e-9&&s.normalForceN>=-1e-10,'unilateral contact');
-     if(s.separated===1)near(s.normalForceN,0,1e-10,'free phase contact force');
-     else{near(s.gap,0,1e-9,'coupled gap');near(s.v2,s.v1,1e-9,'coupled speed');}
-   }
-   if(spec.release){
-     assert.equal(final.separated,1);
-     near(final.separationS,spec.sepS,1e-9,'release location');
-     if(spec.sepT!==undefined)near(final.separationTime,spec.sepT,1e-9,'analytic release time');
-     if(final.separationTime>0){
-       const before=samples.findLast(s=>s.separated===0),after=samples.find(s=>s.separated===1);
-       assert.ok(before&&after&&before.t<final.separationTime&&after.t>=final.separationTime,'actual event bracket');
-       report.releaseBracket={before,after};
-     }else assert.equal(report.initial.separated,1);
-   }else{
-     assert.ok(samples.every(s=>s.separated===0),'zero-force turning point must not release');
-     assert.ok(Math.min(...samples.map(s=>s.normalForceN))<.02,'missed zero-force neighborhood');
-   }
-   if(spec.terminal){
-     near(final.gap,0,1e-8,'first closing contact');assert.ok(final.relativeVelocity<0,'must approach at recontact');
-     if(spec.hitT!==undefined)near(final.t,spec.hitT,1e-9,'analytic collision time');
-     await page.waitForTimeout(150);assert.deepEqual(await state(),final,'terminal state drifted');
-   }
  }
  if(key==='m07'&&spec.static){
    for(const {state:s} of report.samples){near(s.xA,report.initial.xA,1e-9,'static cone x');near(s.yA,report.initial.yA,1e-9,'static cone y');near(s.kineticEnergy,0,1e-9,'static cone KE');}

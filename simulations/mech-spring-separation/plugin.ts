@@ -70,9 +70,9 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   formatFormulas:(s,p)=>{
     const o=computeObservables(s,p),f=p.externalForce;
     const phase=s.terminal?'再接触前冻结':s.separated?(s.t===0?'初始即分离':'分离后自由运动'):'共同运动';
-    const gap=o.gap??0, gapText=gap>0&&gap<.0005?gap.toExponential(2).replace(/e([+-]?\d+)$/,'\\\\times 10^{$1}'):gap.toFixed(3);
+    const gap=o.gap??0, gapText=gap>0&&gap<.0005?gap.toExponential(2).replace(/e([+-]?\d+)$/,'\\times 10^{$1}'):gap.toFixed(3);
     const constraint=s.release?.t===0&&s.release.requiredNormalForce<0&&s.t===0?
-      '\\quad F_{N,\\mathrm{req}}(0)='+s.release.requiredNormalForce.toFixed(3)+'\\,\\mathrm N':'';
+      '\\\\F_{N,\\mathrm{req}}(0)='+s.release.requiredNormalForce.toFixed(3)+'\\,\\mathrm N':'';
     const liveContact='\\begin{gathered}F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N,\\quad a_1='+o.a1!.toFixed(3)+',\\quad a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}\\\\\\text{'+phase+'}\\quad d='+gapText+'\\,\\mathrm m'+constraint+'\\end{gathered}';
     return [
       {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:liveContact},

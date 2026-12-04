@@ -1,0 +1,185 @@
+name: V4 Chat Luna integration and M08 classroom qualification
+on:
+  push:
+    branches: [cloud/v4-visual-requalification-chat]
+    paths:
+      - 'simulations/mech-spring-separation/**'
+      - 'simulations/mech-kinematics-chase/**'
+      - 'simulations/mech-dynamic-equilibrium/**'
+      - 'scripts/requalification-chat-m08-*.mjs'
+      - '.github/workflows/v4-chat-luna-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm --filter @physforge/simulations typecheck
+      - name: Verify actual M01 M02 M08 test discovery and results
+        run: |
+          mkdir -p artifacts/chat-luna-integration-build
+          pnpm exec vitest run simulations/mech-kinematics-chase/engine.test.ts simulations/mech-dynamic-equilibrium/engine.test.ts simulations/mech-spring-separation/engine.test.ts --reporter=json --outputFile=artifacts/chat-luna-integration-build/tests.json
+          node -e 'const r=require("./artifacts/chat-luna-integration-build/tests.json"); for(const m of ["mech-kinematics-chase","mech-dynamic-equilibrium","mech-spring-separation"]){const f=r.testResults.find(x=>x.name.endsWith("/simulations/"+m+"/engine.test.ts"));if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error("missing/failing "+m); console.log(m,f.assertionResults.length)}'
+      - run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - name: Bind exact source and dist
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {gzipSync} from 'node:zlib';
+          const root='apps/web/dist',hash=b=>createHash('sha256').update(b).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=path.join(p,e.name);return e.isDirectory()?walk(f):[[path.relative(root,f),hash(fs.readFileSync(f))]];
+          });
+          const html=fs.readFileSync(root+'/index.html');
+          const js=html.toString().match(/src="\/PhysForge\/assets\/([^"]+\.js)"/)?.[1];
+          if(!js)throw Error('missing subpath entry');
+          const entryGzipBytes=gzipSync(fs.readFileSync(root+'/assets/'+js)).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(provenance,null,2));
+          console.log(provenance);
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chat-luna-integration-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-luna-integration-build
+          path: artifacts/chat-luna-integration-build/
+          if-no-files-found: warn
+          retention-days: 14
+  integrated-luna:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [m01,m02]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-luna-integration-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Runner font and browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - run: pnpm exec playwright install ffmpeg
+      - name: Exact integration model regression
+        run: |
+          if [ "${{ matrix.model }}" = m02 ]; then node scripts/requalification-m02-branches.mjs; fi
+          node scripts/requalification-chat-luna-${{ matrix.model }}-visual.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-integrated-luna-${{ matrix.model }}
+          path: |
+            artifacts/requalification-chat-luna-${{ matrix.model }}/
+            artifacts/requalification-m02-branches/
+          if-no-files-found: warn
+          retention-days: 14
+  m08:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [horizontal-natural-length-sep,incline-spring-sep,external-pull-early-sep,spring-recontact,spring-zero-tangent,spring-initial-release]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-luna-integration-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Runner font and browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Capture-only encoder
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Actual native playback and event proof
+        run: node scripts/requalification-chat-m08-motion.mjs m08 "${{ matrix.preset }}"
+      - name: Four-size two-theme matrix and controls
+        run: node scripts/requalification-chat-m08-matrix.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m08-${{ matrix.preset }}
+          path: |
+            artifacts/chat-m08-native/
+            artifacts/chat-m08-matrix/
+          if-no-files-found: warn
+          retention-days: 14
