@@ -1,5 +1,6 @@
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem } from '@physforge/sim-sdk';
 import { equilibriumPresets } from './presets.js';
+import { activePulleyTriangleDrop } from './activePulleyTriangleLayout.js';
 import { auxiliaryItems, anglePlotItems, shiftedAnalysis, type AnalysisRole, type AnalysisItem } from './analysis.js';
 import {
   angleRange, boundedAngle, checkInvariants, computeObservables, createInitialState, stepEquilibrium, isRodMode,
@@ -27,6 +28,11 @@ const paramSchema: readonly ParamFieldSpec<EquilibriumParams>[] = [
 const stockHingedParams=equilibriumPresets.find(p=>p.id==='hinged-rod-compression-tension')?.params;
 function usesStockHingedWorksheet(s:EquilibriumState,p:EquilibriumParams):boolean {
   return s.mode==='hinged-rod'&&stockHingedParams!==undefined&&Object.entries(stockHingedParams)
+    .every(([key,value])=>p[key as keyof EquilibriumParams]===value);
+}
+const stockActivePulleyParams=equilibriumPresets.find(p=>p.id==='active-pulley-symmetry')?.params;
+function usesStockActivePulleyWorksheet(s:EquilibriumState,p:EquilibriumParams):boolean {
+  return s.mode==='active-pulley-knot'&&stockActivePulleyParams!==undefined&&Object.entries(stockActivePulleyParams)
     .every(([key,value])=>p[key as keyof EquilibriumParams]===value);
 }
 function worksheetAnglePlot(items:readonly AnalysisItem[], distinguishHingedForces:boolean):DiagramPrimitive[] {
@@ -200,9 +206,17 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     importScene:dsl=>dsl.params as Partial<EquilibriumParams>},
   exportDiagramIR:(s,p)=>{
     const g=equilibriumGeometry(s);
-    const primitives:DiagramPrimitive[]=[...g.structure,...[...g.arrows,...g.triangle].map((a):DiagramPrimitive=>({
-      kind:'arrow',x1:a.from.x,y1:a.from.y,x2:a.to.x,y2:a.to.y,label:a.label+'='+a.force.mag.toFixed(2)+'N'
-    }))];
+    const moveRopeCaptions=usesStockActivePulleyWorksheet(s,p);
+    const primitives:DiagramPrimitive[]=[...g.structure,...[...g.arrows,...g.triangle].flatMap((a):DiagramPrimitive[]=>{
+      const arrow={kind:'arrow' as const,x1:a.from.x,y1:a.from.y,x2:a.to.x,y2:a.to.y};
+      const label=a.label+'='+a.force.mag.toFixed(2)+'N';
+      if(!moveRopeCaptions||(a.id!=='f1'&&a.id!=='f2'))return [{...arrow,label}];
+      // The two ropes extend past their force arrow tips. Moving only the
+      // captions outward and below those tips keeps them off the actual rope ink.
+      const left=a.id==='f1';
+      return [arrow,{kind:'mathLabel',x:a.to.x+(left?-.15:.15),y:a.to.y-.18,
+        text:label,align:left?'end':'start'}];
+    })];
     primitives.push({kind:'text',x:2.25,y:1.15,text:s.status==='balanced'?'力矢量三角形':statusLabel(s),align:'middle'});
     // Include the exact auxiliary/angle constructions in the monochrome
     // teaching sheet without pretending that they are extra forces.
@@ -239,6 +253,14 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     const ink=paper?'#334155':'#cbd5e1';
     const color=(c:string)=>paper?({'#38bdf8':'#0369a1','#f472b6':'#9d174d','#fbbf24':'#92400e'}[c]??c):c;
     const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string;height:number}>=[];
+    // Stage already supplies the actual idle and hover boxes. Only the
+    // on-canvas force-space copy may move; the apparatus and print stay put.
+    const cue=vp.hostLabelObstacles;
+    const triangleDy=s.mode==='active-pulley-knot'&&cue?.length&&layers.has('triangle')&&
+      !layers.has('angle-curve')&&!layers.has('aux-circle')?
+      -activePulleyTriangleDrop(g.triangle.map(a=>[m.toScreen(a.from.x,a.from.y),m.toScreen(a.to.x,a.to.y)] as const),cue,mark)/m.ppm:0;
+    const triangle=triangleDy?g.triangle.map(a=>({...a,from:{x:a.from.x,y:a.from.y+triangleDy},
+      to:{x:a.to.x,y:a.to.y+triangleDy}})):g.triangle;
     const fixedObstacles = [
       ...(vp.hostLabelObstacles ?? []),
       ...g.structure.flatMap(d => {
@@ -290,8 +312,8 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       const mid={x:(p.x+q.x)/2,y:(p.y+q.y)/2};
       // For a head-to-tail triangle, prefer the exterior of its actual
       // current geometry rather than the same winding side for all arrows.
-      if(a.id.startsWith('tri-')&&g.triangle.length===3){
-        const centroid=g.triangle.reduce((sum,v)=>({x:sum.x+v.from.x/3,y:sum.y+v.from.y/3}),{x:0,y:0});
+      if(a.id.startsWith('tri-')&&triangle.length===3){
+        const centroid=triangle.reduce((sum,v)=>({x:sum.x+v.from.x/3,y:sum.y+v.from.y/3}),{x:0,y:0});
         const c=m.toScreen(centroid.x,centroid.y);
         if(nx*(c.x-mid.x)+ny*(c.y-mid.y)>0){nx=-nx;ny=-ny;}
       }
@@ -326,8 +348,8 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
         }
       }
     }else if(layers.has('triangle')){
-      label({x:2.05,y:1.15},s.status==='balanced'?'力矢量三角形':statusLabel(s),'triangle-title',s.status==='balanced'?ink:color('#f472b6'));
-      g.triangle.forEach(arrow);
+      label({x:2.05,y:1.15+triangleDy},s.status==='balanced'?'力矢量三角形':statusLabel(s),'triangle-title',s.status==='balanced'?ink:color('#f472b6'));
+      triangle.forEach(arrow);
     }
     label({x:-1.5,y:-1.65},'准静态 · 力箭头同比例自适应','scale-note');
     // The interactive host paints angle handles after the model. Reserve its
