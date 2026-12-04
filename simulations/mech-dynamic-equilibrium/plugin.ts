@@ -29,6 +29,11 @@ function usesStockHingedWorksheet(s:EquilibriumState,p:EquilibriumParams):boolea
   return s.mode==='hinged-rod'&&stockHingedParams!==undefined&&Object.entries(stockHingedParams)
     .every(([key,value])=>p[key as keyof EquilibriumParams]===value);
 }
+const stockActivePulleyParams=equilibriumPresets.find(p=>p.id==='active-pulley-symmetry')?.params;
+function usesStockActivePulleyWorksheet(s:EquilibriumState,p:EquilibriumParams):boolean {
+  return s.mode==='active-pulley-knot'&&stockActivePulleyParams!==undefined&&Object.entries(stockActivePulleyParams)
+    .every(([key,value])=>p[key as keyof EquilibriumParams]===value);
+}
 function worksheetAnglePlot(items:readonly AnalysisItem[], distinguishHingedForces:boolean):DiagramPrimitive[] {
   const dx=-3.55,dy=-3.25;
   // The plot stays left of the auxiliary circle. Keep both force samples
@@ -200,9 +205,17 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     importScene:dsl=>dsl.params as Partial<EquilibriumParams>},
   exportDiagramIR:(s,p)=>{
     const g=equilibriumGeometry(s);
-    const primitives:DiagramPrimitive[]=[...g.structure,...[...g.arrows,...g.triangle].map((a):DiagramPrimitive=>({
-      kind:'arrow',x1:a.from.x,y1:a.from.y,x2:a.to.x,y2:a.to.y,label:a.label+'='+a.force.mag.toFixed(2)+'N'
-    }))];
+    const moveRopeCaptions=usesStockActivePulleyWorksheet(s,p);
+    const primitives:DiagramPrimitive[]=[...g.structure,...[...g.arrows,...g.triangle].flatMap((a):DiagramPrimitive[]=>{
+      const arrow={kind:'arrow' as const,x1:a.from.x,y1:a.from.y,x2:a.to.x,y2:a.to.y};
+      const label=a.label+'='+a.force.mag.toFixed(2)+'N';
+      if(!moveRopeCaptions||(a.id!=='f1'&&a.id!=='f2'))return [{...arrow,label}];
+      // The two ropes extend past their force arrow tips. Moving only the
+      // captions outward and below those tips keeps them off the actual rope ink.
+      const left=a.id==='f1';
+      return [arrow,{kind:'mathLabel',x:a.to.x+(left?-.15:.15),y:a.to.y-.18,
+        text:label,align:left?'end':'start'}];
+    })];
     primitives.push({kind:'text',x:2.25,y:1.15,text:s.status==='balanced'?'力矢量三角形':statusLabel(s),align:'middle'});
     // Include the exact auxiliary/angle constructions in the monochrome
     // teaching sheet without pretending that they are extra forces.
