@@ -1,0 +1,94 @@
+name: V4 B4 incline stock local label and worksheet proof Luna A
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-b4-incline']
+    paths: ['.github/workflows/v4-b4-incline-luna-a-candidate.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-incline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Exact branch scope and targeted tests
+        run: |
+          mkdir -p artifacts/v4-b4-incline-luna-a-candidate
+          git diff --name-only 02dcf5d3a0a2957b96c27351db2d92107d076df5 HEAD | tee artifacts/v4-b4-incline-luna-a-candidate/scope.txt
+          ! grep -Ev '^((scripts/dot-b4-incline-[^/]+\.mjs)|(.github/workflows/v4-b4-incline-luna-a-(baseline|candidate)\.yml)|(simulations/mech-free-sandbox/(plugin\.ts|inclineReadout\.ts|b4InclineReadout\.test\.ts)))$' artifacts/v4-b4-incline-luna-a-candidate/scope.txt
+          pnpm exec vitest run simulations/mech-free-sandbox/b4InclineReadout.test.ts simulations/mech-free-sandbox/b4CollisionTypography.test.ts --reporter=json --outputFile="$GITHUB_WORKSPACE/artifacts/v4-b4-incline-luna-a-candidate/vitest.json"
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Build only candidate Pages dist and record exact bytes
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: |
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {gzipSync} from 'node:zlib';
+          const root='apps/web/dist';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+            .flatMap(e=>{const name=path.join(d,e.name);return e.isDirectory()?walk(name):[[path.relative(root,name),hash(fs.readFileSync(name))]];});
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!js)throw new Error('Pages base mismatch');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw new Error('entry gzip budget '+entryGzipBytes);
+          const j={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,
+            indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const bytes=JSON.stringify(j,null,2)+'\n';
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),bytes);
+          fs.writeFileSync('artifacts/v4-b4-incline-luna-a-candidate/provenance.json',bytes);
+          JS
+      - name: Preserve exact candidate dist before native readback
+        uses: actions/upload-artifact@v4
+        with:
+          name: b4-incline-candidate-dist
+          path: apps/web/dist
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Fetch verified before SVG and user SceneJSON
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-b4-incline-luna-a-native-baseline
+          path: retained-incline-native
+          run-id: '47420750442'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Install verified Noto CJK browser fixture
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Native delta readback only
+        run: node --check scripts/dot-b4-incline-candidate-native.mjs && node scripts/dot-b4-incline-candidate-native.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b4-incline-luna-a-candidate-native
+          path: artifacts/v4-b4-incline-luna-a-candidate/
+          if-no-files-found: warn
+          retention-days: 30
