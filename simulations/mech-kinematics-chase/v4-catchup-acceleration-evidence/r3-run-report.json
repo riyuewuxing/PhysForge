@@ -1,0 +1,137 @@
+{
+  "head": "919046408a6ea17dab5b05b210241ac8b0592cfc",
+  "provenProduct": "6b3b4af47cce44e7e1a666091aa71152a02e7bfd",
+  "run": "47443653970",
+  "stock": "catchup-acceleration",
+  "viewport": [
+    1280,
+    720,
+    1
+  ],
+  "expectedDist": {
+    "sha": "0138517b7b56f0e43537a478fbe4b51b87ebc1c9575e65109cef12e5b739f5bc",
+    "files": 646,
+    "index": "df0337152fc02e74bb4bef1709b8ecc5f244ffd78c0a952f2ea36bc19bb68923"
+  },
+  "status": "RAW_BOTH_BODIES_PENDING_INDEPENDENT_VISUAL",
+  "pageErrors": [],
+  "external": [],
+  "stage": "b149f3a2b5317fb2fbdf9b3a6f08ad043622bef7",
+  "model": "7def1585bd1c0262eaa2c26c079f7adcd98c3b9b",
+  "dist": {
+    "sha": "0138517b7b56f0e43537a478fbe4b51b87ebc1c9575e65109cef12e5b739f5bc",
+    "files": 646,
+    "index": "df0337152fc02e74bb4bef1709b8ecc5f244ffd78c0a952f2ea36bc19bb68923"
+  },
+  "browser": "158.0.8127.88",
+  "window": {
+    "bounds": {
+      "left": 10,
+      "top": 10,
+      "width": 1440,
+      "height": 900,
+      "windowState": "normal"
+    }
+  },
+  "cssViewport": [
+    1280,
+    720,
+    1
+  ],
+  "held": {
+    "t": 11.429166666666339,
+    "xA": 130.62585069443693,
+    "xB": 107.43333333333071,
+    "vA": 22.858333333332677,
+    "vB": 8,
+    "aA": 2,
+    "aB": 0,
+    "deltaX": -23.192517361106226,
+    "deltaV": 14.858333333332677,
+    "gap": 23.192517361106226,
+    "minGap": 0,
+    "meetCount": 1,
+    "coVelocityCount": 1,
+    "aStopped": 0,
+    "bStopped": 0,
+    "firstMeetTime": 9.65685424949238,
+    "firstCoVelocityTime": 4
+  },
+  "input": [
+    [
+      "change",
+      "preset-select",
+      false,
+      "catchup-acceleration"
+    ],
+    [
+      "change",
+      "播放倍速",
+      false,
+      "2"
+    ],
+    [
+      "pointerdown",
+      "btn-play-pause",
+      true,
+      ""
+    ],
+    [
+      "click",
+      "btn-play-pause",
+      true,
+      ""
+    ],
+    [
+      "pointerdown",
+      "btn-play-pause",
+      true,
+      ""
+    ],
+    [
+      "click",
+      "btn-play-pause",
+      true,
+      ""
+    ]
+  ],
+  "heldPng": {
+    "sha": "a595be0f75fed320083fe49e81658a95e89f68599857b0c8337d40d1dbb29a26",
+    "bytes": 423593
+  },
+  "lengths": {
+    "frames": 33,
+    "raf": 67,
+    "unique": 33
+  },
+  "t": [
+    9.095833333333138,
+    11.295833333333013
+  ],
+  "wall": [
+    1796425507.789651,
+    1796425508.856274
+  ],
+  "rasterSizes": [
+    "1280x720"
+  ],
+  "maxGap": 0.03333306312561035,
+  "meet": {
+    "t": 9.65685424949238,
+    "before": [
+      9.62916666666644,
+      0.31248263889142436
+    ],
+    "after": [
+      9.662499999999772,
+      -0.0639062499974159
+    ]
+  },
+  "maxOracle": 5.329070518200751e-15,
+  "bodyInk": {
+    "minA": 222,
+    "minB": 208,
+    "maxNearMs": 0.10986328125,
+    "every": true
+  }
+}

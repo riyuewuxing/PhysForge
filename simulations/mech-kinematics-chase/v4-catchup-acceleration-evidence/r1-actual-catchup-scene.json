@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "mech-kinematics-chase",
+  "title": "运动学追及相遇与多过程图像 (M01)",
+  "params": {
+    "scenario": "accelerate-chase",
+    "vA0": 0,
+    "aA": 2,
+    "reactionTime": 0,
+    "xB0": 16,
+    "vB0": 8,
+    "aB": 0,
+    "massA": 1000,
+    "massB": 1000
+  },
+  "visibleLayers": [
+    "cars",
+    "eventPins"
+  ]
+}

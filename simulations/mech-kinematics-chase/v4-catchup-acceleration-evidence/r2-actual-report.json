@@ -1,0 +1,847 @@
+{
+  "base": "713e915fc14f38c064599f8a90493be2cc160c35",
+  "head": "6b3b4af47cce44e7e1a666091aa71152a02e7bfd",
+  "stage": "b149f3a2b5317fb2fbdf9b3a6f08ad043622bef7",
+  "run": "47442952045",
+  "stock": "catchup-acceleration",
+  "model": "mech-kinematics-chase",
+  "phases": [
+    {
+      "name": "native-workbench-exit-chart-print",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "outside": [],
+      "initialPrint": {
+        "file": "01-catchup-new-initial-print.svg",
+        "bytes": 2166,
+        "sha": "92ab1583582db5737ea93f00b24a98f7c306fa0e7f14a2f31720158d7d9f1348",
+        "image": {
+          "file": "01-catchup-new-initial-print-native-900x440.png",
+          "sha": "a020eee63a5bb974a265fe41cb7d7c0bc34084441f0ee8cdfebcaf4bd352b33e",
+          "bytes": 7733
+        },
+        "text": [
+          {
+            "value": "A",
+            "box": [
+              57.34306335449219,
+              150.6320037841797,
+              9,
+              14
+            ]
+          },
+          {
+            "value": "B",
+            "box": [
+              170.55519104003906,
+              275.3680114746094,
+              8.015625,
+              14
+            ]
+          },
+          {
+            "value": "x(A)=0.00 m",
+            "box": [
+              27.679000854492188,
+              119.7449951171875,
+              68,
+              15
+            ]
+          },
+          {
+            "value": "x(B)=16.00 m",
+            "box": [
+              137.67237854003906,
+              296.2550048828125,
+              73.78125,
+              15
+            ]
+          },
+          {
+            "value": "d=16.00 m",
+            "box": [
+              407.6624450683594,
+              64.5530014038086,
+              56.453125,
+              15
+            ]
+          },
+          {
+            "value": "v(B)",
+            "box": [
+              210.78399658203125,
+              265.87799072265625,
+              22.375,
+              15
+            ]
+          }
+        ]
+      },
+      "nativeByteExceptLabels": true,
+      "clipStates": {
+        "n": 65,
+        "first": {
+          "t": 9.095833333333138,
+          "xA": 82.73418402777422,
+          "xB": 88.7666666666651,
+          "vA": 18.191666666666276,
+          "vB": 8,
+          "aA": 2,
+          "aB": 0,
+          "deltaX": 6.032482638890883,
+          "deltaV": 10.191666666666276,
+          "gap": 6.032482638890883,
+          "minGap": 6.032482638890881,
+          "meetCount": 0,
+          "coVelocityCount": 1,
+          "aStopped": 0,
+          "bStopped": 0,
+          "firstCoVelocityTime": 4
+        },
+        "last": {
+          "t": 11.22916666666635,
+          "xA": 126.09418402777067,
+          "xB": 105.8333333333308,
+          "vA": 22.4583333333327,
+          "vB": 8,
+          "aA": 2,
+          "aB": 0,
+          "deltaX": -20.260850694439867,
+          "deltaV": 14.4583333333327,
+          "gap": 20.260850694439867,
+          "minGap": 0,
+          "meetCount": 1,
+          "coVelocityCount": 1,
+          "aStopped": 0,
+          "bStopped": 0,
+          "firstMeetTime": 9.65685424949238,
+          "firstCoVelocityTime": 4
+        }
+      },
+      "clip": {
+        "count": 32,
+        "unique": 32,
+        "first": {
+          "file": "000.jpg",
+          "sha": "ac6f2078bbd0537a3c0d7233d1c78af8756c9381bc29b90ad1158753b98a7e4a",
+          "bytes": 17214,
+          "timestamp": 1796425237.317483,
+          "viewport": [
+            900,
+            353
+          ]
+        },
+        "last": {
+          "file": "031.jpg",
+          "sha": "66e0a2301eb7968b23c207f94ed7cd05dfb176ede5070769862221470f6f743f",
+          "bytes": 17488,
+          "timestamp": 1796425238.367441,
+          "viewport": [
+            900,
+            353
+          ]
+        },
+        "gaps": 0.04999685287475586
+      },
+      "held": {
+        "s": {
+          "t": 11.362499999999676,
+          "xA": 129.10640624999263,
+          "xB": 106.8999999999974,
+          "vA": 22.72499999999935,
+          "vB": 8,
+          "aA": 2,
+          "aB": 0,
+          "deltaX": -22.206406249995226,
+          "deltaV": 14.724999999999351,
+          "gap": 22.206406249995226,
+          "minGap": 0,
+          "meetCount": 1,
+          "coVelocityCount": 1,
+          "aStopped": 0,
+          "bStopped": 0,
+          "firstMeetTime": 9.65685424949238,
+          "firstCoVelocityTime": 4
+        },
+        "view": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.03137060806577684,
+          "offsetX": -403.876340528795,
+          "offsetY": -80.14087145282505
+        },
+        "auto": "true",
+        "canvas": {
+          "left": 49,
+          "top": 49,
+          "right": 1281,
+          "bottom": 721,
+          "width": 1232,
+          "height": 672
+        },
+        "boxes": {
+          "fullscreen-formula": null,
+          "fullscreen-controls": null,
+          "fullscreen-title": null,
+          "story-hud": null,
+          "right-control-panel": {
+            "left": 996,
+            "top": 70,
+            "right": 1268,
+            "bottom": 708,
+            "width": 272,
+            "height": 638
+          },
+          "floating-scope-dock": {
+            "left": 459,
+            "top": 562,
+            "right": 869,
+            "bottom": 708,
+            "width": 410,
+            "height": 146
+          }
+        },
+        "roles": [
+          "\\begin{gathered}\\Delta x=x_B-x_A\\\\\\dot{\\Delta x}=v_B-v_A\\end{gathered}",
+          "x=x_s+v_s\\tau+\\tfrac12a\\tau^2",
+          "\\begin{gathered}d=|\\Delta x|\\\\d_{\\min}=\\min_{0\\le u\\le t}d(u)\\end{gathered}"
+        ],
+        "screen": [
+          1280,
+          720,
+          1
+        ],
+        "cars": [
+          {
+            "name": "A",
+            "center": [
+              852.731282031761,
+              249.33648062952764
+            ],
+            "width": 34.20189328141578,
+            "formulaOverlap": 0,
+            "hudOverlap": 0,
+            "visibleCenter": true
+          },
+          {
+            "name": "B",
+            "center": [
+              740.3790428710952,
+              360.38177646482217
+            ],
+            "width": 34.20189328141578,
+            "formulaOverlap": 0,
+            "hudOverlap": 0,
+            "visibleCenter": true
+          }
+        ],
+        "photo": {
+          "file": "02-real-post-encounter-workbench.png",
+          "sha": "7f4b50f9d6e3b14125fa9a197f4725f69dc527727f15c40b27e9f8a857fc6230",
+          "bytes": 423216
+        }
+      },
+      "mixed": {
+        "file": "03-real-fixed-state-mixed-scope.png",
+        "sha": "336ef4228fb645d59a48009d0039ab197e767715ad2e46e58836db9f97ffc4bc",
+        "bytes": 424279
+      },
+      "scopeSwitches": [
+        {
+          "a": "xA",
+          "b": "xB",
+          "n": 683,
+          "t": 11.362499999999676,
+          "units": "shared",
+          "titles": [
+            "A车位置 xA (m) · 点击切换",
+            "B车位置 xB (m) · 点击切换"
+          ],
+          "ink": true
+        },
+        {
+          "a": "xA",
+          "b": "vB",
+          "n": 683,
+          "t": 11.362499999999676,
+          "units": "separate",
+          "titles": [
+            "A车位置 xA (m) · 点击切换",
+            "B车速度 vB (m/s) · 点击切换"
+          ],
+          "ink": true
+        },
+        {
+          "a": "vA",
+          "b": "vB",
+          "n": 683,
+          "t": 11.362499999999676,
+          "units": "shared",
+          "titles": [
+            "A车速度 vA (m/s) · 点击切换",
+            "B车速度 vB (m/s) · 点击切换"
+          ],
+          "ink": true
+        },
+        {
+          "a": "vA",
+          "b": "xB",
+          "n": 683,
+          "t": 11.362499999999676,
+          "units": "separate",
+          "titles": [
+            "A车速度 vA (m/s) · 点击切换",
+            "B车位置 xB (m) · 点击切换"
+          ],
+          "ink": true
+        },
+        {
+          "a": "xA",
+          "b": "xB",
+          "n": 683,
+          "t": 11.362499999999676,
+          "units": "shared",
+          "titles": [
+            "A车位置 xA (m) · 点击切换",
+            "B车位置 xB (m) · 点击切换"
+          ],
+          "ink": true
+        }
+      ],
+      "pastPrint": {
+        "file": "04-post-encounter-real-print.svg",
+        "bytes": 2447,
+        "sha": "96a7a752f1467ee0a169e2629c168fab5b89ecf6e32a3d45051377600c4acf6c",
+        "image": {
+          "file": "04-post-encounter-real-print-native-900x440.png",
+          "sha": "cd7900241f7c48ebf6f27234da8766ea31ab050cd50db4754ff5c32c46f7b91f",
+          "bytes": 8729
+        },
+        "text": [
+          {
+            "value": "A",
+            "box": [
+              759.3980712890625,
+              153.20700073242188,
+              9,
+              14
+            ]
+          },
+          {
+            "value": "B",
+            "box": [
+              638.732177734375,
+              272.7929992675781,
+              8.015625,
+              14
+            ]
+          },
+          {
+            "value": "x(A)=129.11 m",
+            "box": [
+              723.4761962890625,
+              128.21600341796875,
+              80.515625,
+              15
+            ]
+          },
+          {
+            "value": "x(B)=106.90 m",
+            "box": [
+              602.599365234375,
+              287.78399658203125,
+              80.28125,
+              15
+            ]
+          },
+          {
+            "value": "d=22.21 m",
+            "box": [
+              390.8184509277344,
+              70.47599792480469,
+              56.453125,
+              15
+            ]
+          },
+          {
+            "value": "v(A)",
+            "box": [
+              833.6430053710938,
+              147.92799377441406,
+              22.375,
+              15
+            ]
+          },
+          {
+            "value": "v(B)",
+            "box": [
+              672.5349731445312,
+              267.51300048828125,
+              22.375,
+              15
+            ]
+          }
+        ],
+        "signedState": {
+          "deltaX": -22.206406249995226,
+          "d": 22.206406249995226,
+          "neverCollision": true
+        }
+      },
+      "status": "WITNESSES_RECORDED",
+      "input": [
+        {
+          "k": "change",
+          "control": "preset-select",
+          "t": false,
+          "value": "catchup-acceleration"
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "tab-export-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "tab-export-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-download-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-download-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-close-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-close-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "change",
+          "control": "播放倍速",
+          "t": false,
+          "value": "2"
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-b",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "scope-channel-a",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "tab-export-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "tab-export-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-download-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-download-svg",
+          "t": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "signed-brake-worksheet-negative",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "outside": [],
+      "real": {
+        "file": "signed-brake-initial-byte-negative.svg",
+        "bytes": 2442,
+        "sha": "a1768fe4344e4967ad4f436b5c4d1be23c968ad4e82d2c8172cf33c98ad50abe"
+      },
+      "byteExact": true,
+      "status": "WITNESSES_RECORDED",
+      "input": [
+        {
+          "k": "change",
+          "control": "preset-select",
+          "t": false,
+          "value": "brake-safe-margin"
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "tab-export-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "tab-export-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-download-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-download-svg",
+          "t": true,
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "failure": [],
+  "oracle": {
+    "params": {
+      "scenario": "accelerate-chase",
+      "vA0": 0,
+      "aA": 2,
+      "reactionTime": 0,
+      "xB0": 16,
+      "vB0": 8,
+      "aB": 0
+    },
+    "equalSpeed": 4,
+    "meet": 9.65685424949238,
+    "atMeet": {
+      "x": 93.25483399593904,
+      "vA": 19.31370849898476,
+      "vB": 8
+    }
+  },
+  "policy": "One-dimensional classroom mathematical point masses, no actual collision or real road advice; only last relevant continuation recorded.",
+  "modelBlob": "7def1585bd1c0262eaa2c26c079f7adcd98c3b9b",
+  "dist": {
+    "sha": "0138517b7b56f0e43537a478fbe4b51b87ebc1c9575e65109cef12e5b739f5bc",
+    "files": 646,
+    "index": "df0337152fc02e74bb4bef1709b8ecc5f244ffd78c0a952f2ea36bc19bb68923"
+  },
+  "browser": "158.0.8127.88",
+  "status": "ACTUAL_PROOFS_PENDING_VISUAL_REVIEW"
+}

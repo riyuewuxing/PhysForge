@@ -1,0 +1,868 @@
+{
+  "base": "713e915fc14f38c064599f8a90493be2cc160c35",
+  "head": "9c1d1c7b54e928b649e1b2a85be69e3eb411616b",
+  "stage": "b149f3a2b5317fb2fbdf9b3a6f08ad043622bef7",
+  "run": "47442522637",
+  "stock": "catchup-acceleration",
+  "model": "mech-kinematics-chase",
+  "phases": [
+    {
+      "name": "native-workbench-exit-chart-print",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "outside": [],
+      "scene": {
+        "file": "actual-catchup-scene.json",
+        "bytes": 364,
+        "sha": "e12e408029c586d72a6ab9525408f4216f36ebc4149f82b29daf55b4e1297cef"
+      },
+      "sceneDoc": {
+        "schemaVersion": "2.0",
+        "modelId": "mech-kinematics-chase",
+        "title": "运动学追及相遇与多过程图像 (M01)",
+        "params": {
+          "scenario": "accelerate-chase",
+          "vA0": 0,
+          "aA": 2,
+          "reactionTime": 0,
+          "xB0": 16,
+          "vB0": 8,
+          "aB": 0,
+          "massA": 1000,
+          "massB": 1000
+        },
+        "visibleLayers": [
+          "cars",
+          "eventPins"
+        ]
+      },
+      "initialPrint": {
+        "file": "01-initial-workbench-print.svg",
+        "bytes": 2172,
+        "sha": "9aca74934b6f049d9c55e234080eb23e8cad98a112552967466f636d96e37c18",
+        "image": {
+          "file": "01-initial-workbench-print-native-900x440.png",
+          "sha": "b5ec6e21f963b08a353968e75325f123b018cd2a9c4a0a69306e07152ec342e5",
+          "bytes": 7769
+        },
+        "text": [
+          {
+            "value": "A",
+            "box": [
+              57.34306335449219,
+              150.6320037841797,
+              9,
+              14
+            ]
+          },
+          {
+            "value": "B",
+            "box": [
+              170.55519104003906,
+              275.3680114746094,
+              8.015625,
+              14
+            ]
+          },
+          {
+            "value": "x_A=0.00 m",
+            "box": [
+              28.757125854492188,
+              119.7449951171875,
+              65.84375,
+              15
+            ]
+          },
+          {
+            "value": "x_B=16.00 m",
+            "box": [
+              138.75050354003906,
+              296.2550048828125,
+              71.625,
+              15
+            ]
+          },
+          {
+            "value": "|\\Delta x|=16.00 m",
+            "box": [
+              387.55303955078125,
+              64.5530014038086,
+              96.671875,
+              15
+            ]
+          },
+          {
+            "value": "v_B",
+            "box": [
+              210.78399658203125,
+              265.87799072265625,
+              20.27001953125,
+              15
+            ]
+          }
+        ]
+      },
+      "error": "locator.evaluate: TypeError: el.options is not iterable\n    at eval (eval at evaluate (:370:30), <anonymous>:1:12)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at setChannel (/home/runner/work/PhysForge/PhysForge/scripts/dot-m01-catchup-native.mjs:110:18)\n    at studioExit (/home/runner/work/PhysForge/PhysForge/scripts/dot-m01-catchup-native.mjs:167:8)\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/dot-m01-catchup-native.mjs:76:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-catchup-native.mjs:246:2",
+      "status": "HOLD",
+      "partial": {
+        "file": "native-workbench-exit-chart-print-first-stop.png",
+        "sha": "b2b480e4327ff6c276b150f236c84c07bad43fb4f9930d2f3209f6d387743192",
+        "bytes": 415643
+      },
+      "input": [
+        {
+          "k": "change",
+          "control": "preset-select",
+          "t": false,
+          "value": "catchup-acceleration"
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "tab-export-media",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "tab-export-media",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-export-preset-json",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-export-preset-json",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "tab-export-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "tab-export-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-download-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-download-svg",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-close-export-studio",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-close-export-studio",
+          "t": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "real-compact-story2",
+      "viewport": {
+        "width": 1024,
+        "height": 576
+      },
+      "errors": [],
+      "outside": [],
+      "frames": [
+        {
+          "s": {
+            "t": 0,
+            "xA": 0,
+            "xB": 16,
+            "vA": 0,
+            "vB": 8,
+            "aA": 2,
+            "aB": 0,
+            "deltaX": 16,
+            "deltaV": -8,
+            "gap": 16,
+            "minGap": 16,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 0
+          },
+          "view": {
+            "width": 1024,
+            "height": 433,
+            "scale": 0.053875994644911905,
+            "offsetX": -307.2,
+            "offsetY": -30.310000000000002
+          },
+          "auto": "false",
+          "canvas": {
+            "left": 1,
+            "top": 1,
+            "right": 1025,
+            "bottom": 434,
+            "width": 1024,
+            "height": 433
+          },
+          "boxes": {
+            "fullscreen-formula": {
+              "left": 680,
+              "top": 24,
+              "right": 1000,
+              "bottom": 341.984375,
+              "width": 320,
+              "height": 317.984375
+            },
+            "fullscreen-controls": {
+              "left": 303.953125,
+              "top": 518,
+              "right": 720.03125,
+              "bottom": 572,
+              "width": 416.078125,
+              "height": 54
+            },
+            "fullscreen-title": {
+              "left": 68,
+              "top": 24,
+              "right": 456.1875,
+              "bottom": 76,
+              "width": 388.1875,
+              "height": 52
+            },
+            "story-hud": {
+              "left": 250.484375,
+              "top": 437.25,
+              "right": 773.515625,
+              "bottom": 514,
+              "width": 523.03125,
+              "height": 76.75
+            },
+            "right-control-panel": null,
+            "floating-scope-dock": null
+          },
+          "roles": [
+            "\\begin{gathered}\\Delta x=x_B-x_A\\\\\\dot{\\Delta x}=v_B-v_A\\end{gathered}",
+            "x=x_s+v_s\\tau+\\tfrac12a\\tau^2",
+            "\\begin{gathered}d=|\\Delta x|\\\\d_{\\min}=\\min_{0\\le u\\le t}d(u)\\end{gathered}",
+            "\\Delta x=16.000\\,\\mathrm m",
+            "v_A=0.00,\\;v_B=8.00\\,\\mathrm{m/s}",
+            "d_{\\min}=16.000\\,\\mathrm m"
+          ],
+          "screen": [
+            1024,
+            576,
+            1
+          ],
+          "cars": [
+            {
+              "name": "A",
+              "center": [
+                154.60000000000002,
+                137.69666666666666
+              ],
+              "width": 37.8478431372549,
+              "formulaOverlap": 0,
+              "hudOverlap": 0,
+              "visibleCenter": true
+            },
+            {
+              "name": "B",
+              "center": [
+                244.18069381598795,
+                236.68333333333334
+              ],
+              "width": 37.8478431372549,
+              "formulaOverlap": 0,
+              "hudOverlap": 0,
+              "visibleCenter": true
+            }
+          ],
+          "image": {
+            "file": "05-story2-1024-initial.png",
+            "sha": "06c970ad191f41f5c897b59de2858d100697b4a481c6056ce5aa4fe49585096a",
+            "bytes": 236935
+          }
+        },
+        {
+          "s": {
+            "t": 4.100000000000088,
+            "xA": 16.810000000000716,
+            "xB": 48.8000000000007,
+            "vA": 8.200000000000175,
+            "vB": 8,
+            "aA": 2,
+            "aB": 0,
+            "deltaX": 31.989999999999984,
+            "deltaV": 0.20000000000017515,
+            "gap": 31.989999999999984,
+            "minGap": 16,
+            "meetCount": 0,
+            "coVelocityCount": 1,
+            "aStopped": 0,
+            "bStopped": 0,
+            "firstCoVelocityTime": 4
+          },
+          "view": {
+            "width": 1024,
+            "height": 433,
+            "scale": 0.053875994644911905,
+            "offsetX": -307.2,
+            "offsetY": -30.310000000000002
+          },
+          "auto": "false",
+          "canvas": {
+            "left": 1,
+            "top": 1,
+            "right": 1025,
+            "bottom": 434,
+            "width": 1024,
+            "height": 433
+          },
+          "boxes": {
+            "fullscreen-formula": {
+              "left": 680,
+              "top": 24,
+              "right": 1000,
+              "bottom": 341.984375,
+              "width": 320,
+              "height": 317.984375
+            },
+            "fullscreen-controls": {
+              "left": 303.953125,
+              "top": 518,
+              "right": 720.03125,
+              "bottom": 572,
+              "width": 416.078125,
+              "height": 54
+            },
+            "fullscreen-title": {
+              "left": 68,
+              "top": 24,
+              "right": 456.1875,
+              "bottom": 76,
+              "width": 388.1875,
+              "height": 52
+            },
+            "story-hud": {
+              "left": 250.484375,
+              "top": 437.25,
+              "right": 773.515625,
+              "bottom": 514,
+              "width": 523.03125,
+              "height": 76.75
+            },
+            "right-control-panel": null,
+            "floating-scope-dock": null
+          },
+          "roles": [
+            "\\begin{gathered}\\Delta x=x_B-x_A\\\\\\dot{\\Delta x}=v_B-v_A\\end{gathered}",
+            "x=x_s+v_s\\tau+\\tfrac12a\\tau^2",
+            "\\begin{gathered}d=|\\Delta x|\\\\d_{\\min}=\\min_{0\\le u\\le t}d(u)\\end{gathered}",
+            "\\Delta x=31.990\\,\\mathrm m",
+            "v_A=8.20,\\;v_B=8.00\\,\\mathrm{m/s}",
+            "d_{\\min}=16.000\\,\\mathrm m"
+          ],
+          "screen": [
+            1024,
+            576,
+            1
+          ],
+          "cars": [
+            {
+              "name": "A",
+              "center": [
+                248.71571644042635,
+                137.69666666666666
+              ],
+              "width": 37.8478431372549,
+              "formulaOverlap": 0,
+              "hudOverlap": 0,
+              "visibleCenter": true
+            },
+            {
+              "name": "B",
+              "center": [
+                427.82111613876714,
+                236.68333333333334
+              ],
+              "width": 37.8478431372549,
+              "formulaOverlap": 0,
+              "hudOverlap": 0,
+              "visibleCenter": true
+            }
+          ],
+          "image": {
+            "file": "06-story2-1024-equal-velocity-context.png",
+            "sha": "fe0038e11704066e9f6ab09d9bc887648422ee6f767a54f1cc281c6b01126afd",
+            "bytes": 239001
+          }
+        },
+        {
+          "s": {
+            "t": 10.395833333333064,
+            "xA": 108.07335069443884,
+            "xB": 99.16666666666451,
+            "vA": 20.791666666666128,
+            "vB": 8,
+            "aA": 2,
+            "aB": 0,
+            "deltaX": -8.906684027774332,
+            "deltaV": 12.791666666666128,
+            "gap": 8.906684027774332,
+            "minGap": 0,
+            "meetCount": 1,
+            "coVelocityCount": 1,
+            "aStopped": 0,
+            "bStopped": 0,
+            "firstMeetTime": 9.65685424949238,
+            "firstCoVelocityTime": 4
+          },
+          "view": {
+            "width": 1024,
+            "height": 433,
+            "scale": 0.053875994644911905,
+            "offsetX": -307.2,
+            "offsetY": -30.310000000000002
+          },
+          "auto": "false",
+          "canvas": {
+            "left": 1,
+            "top": 1,
+            "right": 1025,
+            "bottom": 434,
+            "width": 1024,
+            "height": 433
+          },
+          "boxes": {
+            "fullscreen-formula": {
+              "left": 680,
+              "top": 24,
+              "right": 1000,
+              "bottom": 341.984375,
+              "width": 320,
+              "height": 317.984375
+            },
+            "fullscreen-controls": {
+              "left": 303.953125,
+              "top": 518,
+              "right": 720.03125,
+              "bottom": 572,
+              "width": 416.078125,
+              "height": 54
+            },
+            "fullscreen-title": {
+              "left": 68,
+              "top": 24,
+              "right": 456.1875,
+              "bottom": 76,
+              "width": 388.1875,
+              "height": 52
+            },
+            "story-hud": {
+              "left": 250.484375,
+              "top": 437.25,
+              "right": 773.515625,
+              "bottom": 514,
+              "width": 523.03125,
+              "height": 76.75
+            },
+            "right-control-panel": null,
+            "floating-scope-dock": null
+          },
+          "roles": [
+            "\\begin{gathered}\\Delta x=x_B-x_A\\\\\\dot{\\Delta x}=v_B-v_A\\end{gathered}",
+            "x=x_s+v_s\\tau+\\tfrac12a\\tau^2",
+            "\\begin{gathered}d=|\\Delta x|\\\\d_{\\min}=\\min_{0\\le u\\le t}d(u)\\end{gathered}",
+            "\\Delta x=-8.907\\,\\mathrm m",
+            "v_A=20.79,\\;v_B=8.00\\,\\mathrm{m/s}",
+            "d_{\\min}=0.000\\,\\mathrm m"
+          ],
+          "screen": [
+            1024,
+            576,
+            1
+          ],
+          "cars": [
+            {
+              "name": "A",
+              "center": [
+                759.6803586391508,
+                135.7581695156722
+              ],
+              "width": 37.8478431372549,
+              "formulaOverlap": 730.5542073725475,
+              "hudOverlap": 0,
+              "visibleCenter": true
+            },
+            {
+              "name": "B",
+              "center": [
+                709.8136752136631,
+                238.6218304843278
+              ],
+              "width": 37.8478431372549,
+              "formulaOverlap": 730.5542073725475,
+              "hudOverlap": 0,
+              "visibleCenter": true
+            }
+          ],
+          "image": {
+            "file": "07-story2-1024-past-encounter.png",
+            "sha": "aa5cb3541276d02e236f136b8359985f9d128234d4f40e05e748d2d8846efea4",
+            "bytes": 236563
+          }
+        }
+      ],
+      "return": {
+        "selection": "",
+        "held": {
+          "t": 10.395833333333064,
+          "xA": 108.07335069443884,
+          "xB": 99.16666666666451,
+          "vA": 20.791666666666128,
+          "vB": 8,
+          "aA": 2,
+          "aB": 0,
+          "deltaX": -8.906684027774332,
+          "deltaV": 12.791666666666128,
+          "gap": 8.906684027774332,
+          "minGap": 0,
+          "meetCount": 1,
+          "coVelocityCount": 1,
+          "aStopped": 0,
+          "bStopped": 0,
+          "firstMeetTime": 9.65685424949238,
+          "firstCoVelocityTime": 4
+        }
+      },
+      "status": "WITNESSES_RECORDED",
+      "input": [
+        {
+          "k": "change",
+          "control": "preset-select",
+          "t": false,
+          "value": "catchup-acceleration"
+        },
+        {
+          "k": "change",
+          "control": "播放倍速",
+          "t": false,
+          "value": "2"
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-fullscreen-speech",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-fullscreen-speech",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-toggle-story",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-toggle-story",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "第 2 镜：2. 静止加速追及匀速目标 (Δx极大值与相遇)",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "第 2 镜：2. 静止加速追及匀速目标 (Δx极大值与相遇)",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-toggle-story",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-toggle-story",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "btn-exit-fullscreen-speech",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "btn-exit-fullscreen-speech",
+          "t": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "real-file-origin-chase",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "errors": [],
+      "outside": [],
+      "file": {
+        "name": "m01-catchup-real-file.html",
+        "bytes": 2142505,
+        "sha": "04ffc9381fa5906e60965caf9e743a800e106ee4cbb30ec31b054705cb4e5655",
+        "inputSha": "e12e408029c586d72a6ab9525408f4216f36ebc4149f82b29daf55b4e1297cef"
+      },
+      "initial": {
+        "t": 0,
+        "xA": 0,
+        "xB": 16,
+        "vA": 0,
+        "vB": 8,
+        "aA": 2,
+        "aB": 0,
+        "deltaX": 16,
+        "deltaV": -8,
+        "gap": 16,
+        "minGap": 16,
+        "meetCount": 0,
+        "coVelocityCount": 0,
+        "aStopped": 0,
+        "bStopped": 0
+      },
+      "initialShot": {
+        "file": "08-file-actual-initial.png",
+        "sha": "2013dda7e08acca26e356a36f6c06ababcce7b60da6bf9a6a04604048f174e7f",
+        "bytes": 110324
+      },
+      "step": {
+        "t": 0.016666666666666666,
+        "xA": 0.0002777777777777778,
+        "xB": 16.133333333333333,
+        "vA": 0.03333333333333333,
+        "vB": 8,
+        "aA": 2,
+        "aB": 0,
+        "deltaX": 16.133055555555554,
+        "deltaV": -7.966666666666667,
+        "gap": 16.133055555555554,
+        "minGap": 16,
+        "meetCount": 0,
+        "coVelocityCount": 0,
+        "aStopped": 0,
+        "bStopped": 0
+      },
+      "held": {
+        "t": 10.445833333333061,
+        "xA": 109.1154340277721,
+        "xB": 99.56666666666449,
+        "vA": 20.891666666666122,
+        "vB": 8,
+        "aA": 2,
+        "aB": 0,
+        "deltaX": -9.548767361107608,
+        "deltaV": 12.891666666666122,
+        "gap": 9.548767361107608,
+        "minGap": 0,
+        "meetCount": 1,
+        "coVelocityCount": 1,
+        "aStopped": 0,
+        "bStopped": 0,
+        "firstMeetTime": 9.65685424949238,
+        "firstCoVelocityTime": 4
+      },
+      "heldShot": {
+        "file": "09-file-actual-post-encounter.png",
+        "sha": "27deaede66272df932c20e7979768601924ca4f2bb928359afc6102a21091df8",
+        "bytes": 120578
+      },
+      "labels": {
+        "delta": "-9.549 m",
+        "distance": "9.549 m",
+        "encounter": "9.657 s",
+        "all": "有向位置差\n-9.549 m\n实际间距\n9.549 m\n历史最小间距\n0.000 m\n首次共速\n4.000 s\n首次相遇\n9.657 s\n质点模型 · 不模拟碰撞。"
+      },
+      "status": "WITNESSES_RECORDED",
+      "input": [
+        {
+          "k": "pointerdown",
+          "control": "单步",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "单步",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "change",
+          "control": "播放倍速",
+          "t": false,
+          "value": "2"
+        },
+        {
+          "k": "pointerdown",
+          "control": "sf-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "sf-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "sf-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "sf-play-pause",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "control": "复位",
+          "t": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "control": "复位",
+          "t": true,
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "failure": [
+    {
+      "phase": "native-workbench-exit-chart-print",
+      "error": "locator.evaluate: TypeError: el.options is not iterable\n    at eval (eval at evaluate (:370:30), <anonymous>:1:12)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at setChannel (/home/runner/work/PhysForge/PhysForge/scripts/dot-m01-catchup-native.mjs:110:18)\n    at studioExit (/home/runner/work/PhysForge/PhysForge/scripts/dot-m01-catchup-native.mjs:167:8)\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/dot-m01-catchup-native.mjs:76:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-catchup-native.mjs:246:2"
+    }
+  ],
+  "oracle": {
+    "params": {
+      "scenario": "accelerate-chase",
+      "vA0": 0,
+      "aA": 2,
+      "reactionTime": 0,
+      "xB0": 16,
+      "vB0": 8,
+      "aB": 0
+    },
+    "equalSpeed": 4,
+    "meet": 9.65685424949238,
+    "atMeet": {
+      "x": 93.25483399593904,
+      "vA": 19.31370849898476,
+      "vB": 8
+    }
+  },
+  "policy": "One-dimensional classroom mathematical point masses, no actual collision or real road advice; only last relevant continuation recorded.",
+  "dist": {
+    "sha": "ae9bb56d6e11840f2dea5ff65c0ed5feae9fb6ace7f5d6fd0a642356ebd9c5d5",
+    "files": 646,
+    "index": "e94c3494ad844afb258c1381dc5d2a11a399b802155cd0dc7daef1d92475f9b0"
+  },
+  "browser": "158.0.8127.88",
+  "status": "SCOPED_RED_OR_PARTIAL"
+}
