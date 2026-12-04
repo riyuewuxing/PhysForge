@@ -1,5 +1,5 @@
 import { degToRad } from '@physforge/physics-core';
-import { createWorldMapper,defineSimulationPlugin,resolveLabelBoxes,type CanvasLabel,type LabelObstacle,type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper,defineSimulationPlugin,resolveLabelBoxes,type CanvasLabel,type LabelObstacle,type ParamFieldSpec,type DiagramPrimitive } from '@physforge/sim-sdk';
 import { springSepPresets } from './presets.js';
 import { checkInvariants,computeObservables,createInitialState,stepSpringSeparation,type SpringSepParams,type SpringSepState } from './engine.js';
 import { springDiagram,springForceVectors,springCoordinates,springInitialView,fitSpringViewport,springBoundsFit,BLOCK_HEIGHT,BLOCK_WIDTH,type SpringRole } from './diagram.js';
@@ -12,6 +12,25 @@ const paramSchema: readonly ParamFieldSpec<SpringSepParams>[] = [
   { key: 'externalForce', kind: 'number', label: '右侧拉 m₂ 恒力 F', unit: 'N', min: 0, max: 30, step: 2, defaultValue: 0 }
 ];
 
+
+const horizontalStock=springSepPresets.find(scene=>scene.id==='horizontal-natural-length-sep')?.params;
+function isHorizontalNaturalStock(p:SpringSepParams):boolean {
+  return horizontalStock!==undefined&&Object.entries(horizontalStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
+}
+function horizontalStockWorksheetLabels(primitive:DiagramPrimitive):DiagramPrimitive[] {
+  if(primitive.kind==='text'&&(primitive.text==='m₁'||primitive.text==='m₂')){
+    // Keep each identifier inside its own body, clear of the intersecting
+    // force axes at its center. Do not move the body or the force origin.
+    return [{...primitive,x:primitive.x-.09,y:primitive.y+.042}];
+  }
+  if(primitive.kind==='arrow'&&(primitive.label==='F₂₁'||primitive.label==='F弹')){
+    // Use a separate caption above the line/coil. The true arrow geometry
+    // and endpoints stay exactly as produced by springDiagram.
+    const {label,...arrow}=primitive;
+    return [arrow,{kind:'mathLabel',x:primitive.x2,y:primitive.y2+.15,text:label,align:'middle',fontSize:13}];
+  }
+  return [primitive];
+}
 
 export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<SpringSepParams,SpringSepState>({
   meta:{id:'mech-spring-separation',title:'含弹簧连接体与临界分离模型 (M08)',textbookRef:'人教版 必修第一册 第四章 & 必修二',curriculumTags:['物理观念','科学思维','科学探究'],difficulty:'压轴专题',version:'2.0.0'},
@@ -66,7 +85,14 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   ],
 
   sceneSerializer:{exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'mech-spring-separation',title:'弹簧临界分离',params}),importScene:dsl=>dsl.params as Partial<SpringSepParams>},
-  exportDiagramIR:(s,p,opts)=>{const d=springDiagram(s,p,opts);return {width:960,height:540,viewBox:d.bounds,title:'弹簧连接体 · 真实斜面与接触几何',primitives:d.items.map(i=>i.primitive)};},
+  exportDiagramIR:(s,p,opts)=>{
+    const d=springDiagram(s,p,opts);
+    const ink=d.items.map(i=>i.primitive);
+    // The exact named classroom regime is the tested target. A no-forces
+    // worksheet needs no clearance from the removed lines.
+    const primitives=isHorizontalNaturalStock(p)&&opts?.showForceLabels!==false?ink.flatMap(horizontalStockWorksheetLabels):ink;
+    return {width:960,height:540,viewBox:d.bounds,title:'弹簧连接体 · 真实斜面与接触几何',primitives};
+  },
   formatFormulas:(s,p)=>{
     const o=computeObservables(s,p),f=p.externalForce;
     const phase=s.terminal?'再接触前冻结':s.separated?(s.t===0?'初始即分离':'分离后自由运动'):'共同运动';
@@ -74,8 +100,13 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     const constraint=s.release?.t===0&&s.release.requiredNormalForce<0&&s.t===0?
       '\\\\F_{N,\\mathrm{req}}(0)='+s.release.requiredNormalForce.toFixed(3)+'\\,\\mathrm N':'';
     const liveContact='\\begin{gathered}F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N,\\quad a_1='+o.a1!.toFixed(3)+',\\quad a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}\\\\\\text{'+phase+'}\\quad d='+gapText+'\\,\\mathrm m'+constraint+'\\end{gathered}';
+    // Separate the axes and gap into pronounceable rows; the measured
+    // values, units and very small positive gap are the same observables.
+    const stockLiveContact='\\begin{gathered}F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N\\\\'+
+      'a_1='+o.a1!.toFixed(3)+',\\;a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}\\\\'+
+      '\\text{'+phase+'}\\\\d='+gapText+'\\,\\mathrm m\\end{gathered}';
     return [
-      {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:liveContact},
+      {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:isHorizontalNaturalStock(p)?stockLiveContact:liveContact},
       {id:'critical',label:'真正越界时的临界位置（不是必然分离）',latex:'s_c=-\\frac{m_1F}{m_2k}',substitutedLatex:'s_c='+(-p.mass1*f/(p.mass2*p.springK)).toFixed(3)+'\\,\\mathrm m'},
       {id:'energy',label:'实际机械能与外力功',latex:'\\begin{gathered}E=K+U_s+U_g\\\\E-E_0=W\\end{gathered}',substitutedLatex:'E-E_0='+(o.energy!-s.initialEnergy).toFixed(3)+',\\quad W='+s.externalWork.toFixed(3)+'\\,\\mathrm J'}
     ];
