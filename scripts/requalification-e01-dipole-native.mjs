@@ -101,7 +101,7 @@ function instrumentation(){
    const q=J.querySelector('[data-testid="'+k+'"]')?.getBoundingClientRect();return q?.width?[{k,box:[q.x,q.y,q.right,q.bottom]}]:[];
   });
   return v&&r?{stage:[r.x,r.y,r.width,r.height,el.width,el.height],theme:J.documentElement.dataset.theme??null,chrome,
-    charge:v.charged.slice(-14),s:v.lines.slice(-42),text:v.words.slice(-32),profile:v.profile??null}:null;
+    charge:v.charged.slice(-14),s:v.lines.slice(),text:v.words.slice(-32),profile:v.profile??null}:null;
  };
 }
 const sample=(p,local=false)=>p.evaluate(v=>window.__dipRead(v),local);
@@ -140,7 +140,8 @@ function geo(c,a,b){
  return {plus,minus,trial,trialXY:trial?world(trial.p):null,k,origin,Y,world,screen,dash,field,arrows,prof,words:c.text,profile:c.profile,stage:c.stage,chrome:c.chrome,theme:c.theme};
 }
 function axisOracles(g,a,b){
- assert.ok(g.dash.length>=7&&g.field.length>=12&&g.arrows.length>=12,'actual dashed family, field strokes, and filled arrow paths');
+ assert.deepEqual([g.dash.length,g.field.length,g.arrows.length,g.prof?1:0],[9,18,18,1],
+  'record the entire native 46-stroke family with visually distinct contour, line, arrow and profile roles');
  const m=(a+b)/2,midA=oracle(m,0,a,b);
  near(midA.phi,0,1e-12,'equal opposite applied charges midpoint phi');near(midA.Ey,0,1e-12,'centre transverse field');
  assert.ok(midA.Ex>0);
@@ -181,9 +182,59 @@ async function drag(p,x,y,xx,yy){
  try{await p.mouse.move(xx,yy,{steps:8});}finally{await p.mouse.up();}
 }
 const smallG=g=>({...g,world:undefined,screen:undefined,dash:undefined,field:undefined,arrows:undefined,prof:undefined});
+
+async function signedSourceInk(p,g,local=false){
+ const testid=local?'sf-canvas':'simulation-canvas';
+ return id(p,testid).evaluate(async (c,centres)=>{
+  const rect=c.getBoundingClientRect(),a=c.getContext('2d'),sx=c.width/rect.width,sy=c.height/rect.height;
+  const samples=centres.map((xy,j)=>{
+   const x=Math.round(xy[0]*sx),y=Math.round(xy[1]*sy),d=a.getImageData(x-5,y-5,11,11).data,ink=[];
+   for(let k=0;k<121;k++)if(d[4*k]<45&&d[4*k+1]<55&&d[4*k+2]<77&&d[4*k+3]===255)ink.push([k%11-5,Math.floor(k/11)-5]);
+   return {sign:j===0?'+':'−',canvasPixel:[x,y],count:ink.length,ink};
+  });
+  const buf=a.getImageData(0,0,c.width,c.height);
+  const hash=crypto.subtle?[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf.data))].map(x=>x.toString(16).padStart(2,'0')).join(''):null;
+  return {samples,fullBackingHash:hash};
+ },[g.plus.p,g.minus.p]);
+}
+function profileEdge(g,expectClippedWithoutGuard){
+ const beforeTop=g.Y-2.15*g.k,box=g.profile,scale=(box[2]-box[0])/200;
+ const label=g.words.find(t=>t.t==='φ* 剖面 · y=0.25 m');
+ assert.ok(label&&scale>0);
+ const res={originalWorldAnchoredTop:beforeTop,drawnTop:box[1],profileBox:box,label:label.ink,scale,physicalY:0.25};
+ const border=scale/2;
+ assert.ok(box[1]>=border-.01&&label.ink[1]>0,'the actual plot edge and caption ink stay inside this Canvas');
+ if(expectClippedWithoutGuard){
+  assert.ok(beforeTop<0&&box[1]>5,'the prior world-anchored origin would really clip this file host');
+  near(box[1],6+border,.01,'minimal measured top inset, no scale difference');
+ }else near(box[1],beforeTop,.02,'safe ordinary workbench inset did not move');
+ return res;
+}
+async function hoverSigns(p){
+ const g=geo(await sample(p),-1.2,1.2);
+ await p.mouse.move(67,560);await settle(p);
+ const idle=await signedSourceInk(p,g);
+ const point=[g.plus.p[0]+g.stage[0],g.plus.p[1]+g.stage[1]];
+ await p.mouse.move(...point);await settle(p,6);
+ const active=await signedSourceInk(p,g),raw=await sample(p);
+ const tooltip=raw.text.find(x=>x.t==='q₁=3μC');
+ const cursor=await id(p,'simulation-canvas').evaluate(c=>c.style.cursor);
+ const shot=await capture(p,'actual-hover-source-control.png');
+ await p.mouse.move(67,560);await settle(p,6);const returned=await signedSourceInk(p,g);
+ report.hover={idle,point,active,tooltip,cursor,returned,photo:shot,restoredRiskFree:idle.fullBackingHash===returned.fullBackingHash};
+ assert.ok(idle.samples.every(q=>q.count>=4)&&returned.samples.every(q=>q.count>=4),'real glyph ink is restored with pointer away');
+ assert.ok(tooltip&&cursor==='pointer','native hover tooltip and pointer affordance still exist at the same source');
+ assert.ok(idle.fullBackingHash&&idle.fullBackingHash===returned.fullBackingHash,'actual canvas pixels restore after leaving hover');
+}
+
 async function workbench(p){
- await opening(p);const r=await sample(p),g=geo(r,-1.2,1.2);
- report.stock={scene:smallG(g),checks:axisOracles(g,-1.2,1.2),values:await htmlReadouts(p,-1.2,1.2,g),photo:await capture(p,'actual-stock-workbench.png')};
+ await opening(p);report.opened=true;const r=await sample(p),g=geo(r,-1.2,1.2);
+ const signed=await signedSourceInk(p,g);
+ report.stock={scene:smallG(g),signed,photo:await capture(p,'actual-stock-workbench.png')};
+ report.stock.profileEdge=profileEdge(g,false);
+ report.stock.checks=axisOracles(g,-1.2,1.2);
+ report.stock.values=await htmlReadouts(p,-1.2,1.2,g);
+ assert.ok(signed.samples.every(q=>q.count>=4),'uncovered physical source sign strokes on the native workbench');
 }
 async function ruler(p){
  const r=await sample(p),g=geo(r,-1.2,1.2),q=id(p,'btn-tool-ruler');await q.click();
@@ -310,10 +361,12 @@ async function presentation(p){
 async function file(p){
  await opening(p,true);
  const outp=path.join(out,model+'.html'),b=fs.readFileSync(outp),g=geo(await sample(p,true),-1.2,1.2),a=await htmlReadouts(p,-1.2,1.2,g,true);
- const online=await p.evaluate(()=>navigator.onLine);
- report.file={protocol:new URL(p.url()).protocol,online,actual:[b.length,h(b)],initial:a,scene:smallG(g),check:axisOracles(g,-1.2,1.2),
+ const online=await p.evaluate(()=>navigator.onLine),signed=await signedSourceInk(p,g,true);
+ report.file={protocol:new URL(p.url()).protocol,online,actual:[b.length,h(b)],initial:a,scene:smallG(g),signed,
   before:await capture(p,'actual-disconnected-file-dipole.png')};
- assert.equal(online,false);assert.equal(report.file.protocol,'file:');
+ report.file.profileEdge=profileEdge(g,true);
+ report.file.check=axisOracles(g,-1.2,1.2);
+ assert.equal(online,false);assert.equal(report.file.protocol,'file:');assert.ok(signed.samples.every(q=>q.count>=4));
  const knob=id(p,'sf-param-x1');await knob.scrollIntoViewIfNeeded();await knob.press('ArrowLeft');await settle(p,8);
  const x=Number(await knob.inputValue());assert.ok(x<-1.2);
  const q=geo(await sample(p,true),x,1.2);
@@ -331,9 +384,15 @@ try{
   const {p,c}=await context();
   try{
    await phase(p,'actual-stock-axis-directions-and-profile',()=>workbench(p));
-   if(report.stock){
-    await phase(p,'actual-ruler-measurement',()=>ruler(p));
+   if(report.opened){
+    await phase(p,'actual-idle-and-hover-signs-restored',()=>hoverSigns(p));
+    await phase(p,'actual-ruler-measurement',async()=>{
+     try{await ruler(p);}finally{if(await id(p,'ruler-toolbox-overlay').isVisible())await id(p,'btn-tool-ruler').click();}
+    });
     await phase(p,'trusted-source-only-drag-and-reset',()=>dragAndReset(p));
+    if(await id(p,'param-slider-x1').inputValue()!=='-1.2'){
+     await id(p,'preset-select').selectOption(preset);await settle(p);
+    }
     if(await id(p,'preset-select').inputValue()===preset&&await id(p,'param-slider-x1').inputValue()==='-1.2'){
       await phase(p,'real-field-and-equipotential-layer-restores',()=>layers(p));
       await phase(p,'actual-signed-vector-worksheet-export',()=>worksheet(p));

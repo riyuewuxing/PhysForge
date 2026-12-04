@@ -1,4 +1,4 @@
-name: V4 Dot Luna-B E01 one native classroom electrostatic dipole
+name: V4 Dot Luna-B E01 dipole actual sign and clipped profile follow-up
 on:
   push:
     branches: ['cloud/v4-dot-luna-b-e01-dipole-opposite']
@@ -10,7 +10,7 @@ permissions:
   actions: read
 env:
   VITE_BASE_PATH: /PhysForge/
-  PHYSFORGE_PRODUCT_SHA: '9b90094cc541c12eac12106b16e6bfac87065a99'
+  PHYSFORGE_PRODUCT_SHA: '5101a3de4714edd4f4668c9a8b12e9961bcf2a95'
 jobs:
   current-web-native:
     runs-on: ubuntu-latest
@@ -42,7 +42,9 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p artifacts/e01-dipole-native
+          pnpm --filter @physforge/simulations typecheck | tee artifacts/e01-dipole-native/simulations-typecheck.txt
           pnpm --filter @physforge/web typecheck | tee artifacts/e01-dipole-native/web-typecheck.txt
+          pnpm exec vitest run simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts | tee artifacts/e01-dipole-native/targeted-unit.txt
           pnpm --filter @physforge/web build
           node --input-type=module <<'JS'
           import fs from 'node:fs';
@@ -119,6 +121,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p artifacts/e01-dipole-native
+          pnpm --filter @physforge/singlefile-exporter typecheck | tee artifacts/e01-dipole-native/file-typecheck.txt
           node apps/singlefile-exporter/export.mjs --model em-electrostatic-field --preset dipole-opposite-charges --out artifacts/e01-dipole-native/em-electrostatic-field.html 2>&1 | tee artifacts/e01-dipole-native/export.log
           test -s artifacts/e01-dipole-native/em-electrostatic-field.html
       - name: Recover pinned runner CJK
