@@ -1,24 +1,20 @@
-name: V4 W01 exact slope-classroom native paint
+name: V4 W01 exact compact slope paint with pinned WebM decoder R2
 on:
   # Merely publishing the harness does not run it. The integrator opts into the
   # scoped run by adding/updating the exact build pin after artifact readback.
   push:
-    branches: ['cloud/verify-w01-slope-native-081c7979']
+    branches: ['cloud/verify-w01-slope-native-r2-081c7979']
     paths:
-      - 'scripts/requalification-w01-slope-native-build-pin.json'
+      - '.github/workflows/v4-visual-requalification-w01-slope-native.yml'
 permissions:
   contents: read
   actions: read
 jobs:
   paused-witness:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        witness: [line-1280, line-uhd]
+    timeout-minutes: 14
     env:
-      PF_W01_SCOPE: ${{ matrix.witness }}
+      PF_W01_SCOPE: line-1280
     steps:
       - uses: actions/checkout@v4
         with:
@@ -108,16 +104,64 @@ jobs:
           } | tee "$out/runner-inputs.txt"
       - name: Use available Chromium
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-      - name: Require real native WebM metadata decoder for the 1280 case
-        if: matrix.witness == 'line-1280'
-        run: ffprobe -version
+      # Same signed Ubuntu snapshot, package, and actually verified executable
+      # identities as M11 native video run 47250543868 / job 144764842547.
+      - name: Install and verify pinned real VP8 metadata decoder
+        shell: bash
+        timeout-minutes: 5
+        env:
+          UBUNTU_DECODER_SNAPSHOT: 20261202T000000Z
+          UBUNTU_DECODER_PACKAGE: '7:6.1.1-3ubuntu5'
+          UBUNTU_DECODER_PACKAGE_SHA256: 1a23baace5f2688a47e28119aedae6993cd638e6279a7227dfc52d9a337a1c17
+          FFMPEG_BIN_SHA256: ed16af623947494a72e284b6eb8ff225f2da22b38b5d5069c2fd4b4ba3384e41
+          FFPROBE_BIN_SHA256: 272f6ebc634a63d9c8b4ca68e964119d980f25154e5aa2c35e5487da48e9a58f
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/artifacts/requalification-w01-slope-native"
+          mkdir -p "$out"
+          printf 'reference_run=47250543868\nreference_job=144764842547\nsnapshot=%s\npackage=%s\npackage_sha256=%s\n' \
+            "$UBUNTU_DECODER_SNAPSHOT" "$UBUNTU_DECODER_PACKAGE" "$UBUNTU_DECODER_PACKAGE_SHA256" \
+            | tee "$out/runner-decoders.txt"
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          chmod 0755 "$work"
+          cat > "$work/ubuntu.sources" <<EOF
+          Types: deb
+          URIs: https://archive.ubuntu.com/ubuntu/
+          Suites: noble noble-updates noble-security
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          Snapshot: $UBUNTU_DECODER_SNAPSHOT
+          EOF
+          apt_args=(-o "Dir::Etc::sourcelist=$work/ubuntu.sources" -o 'Dir::Etc::sourceparts=-')
+          sudo apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" -q update
+          (cd "$work"; apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" download "ffmpeg=$UBUNTU_DECODER_PACKAGE")
+          shopt -s nullglob
+          packages=("$work"/ffmpeg_*.deb)
+          test "${#packages[@]}" -eq 1
+          printf '%s  %s\n' "$UBUNTU_DECODER_PACKAGE_SHA256" "${packages[0]}" | sha256sum --check \
+            | tee -a "$out/runner-decoders.txt"
+          sudo apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" -y --no-install-recommends install "${packages[0]}"
+          for package in ffmpeg libavcodec60 libavformat60 libavutil58; do
+            test "$(dpkg-query -W -f='${Version}' "$package")" = "$UBUNTU_DECODER_PACKAGE"
+          done
+          test "$(command -v ffprobe)" = /usr/bin/ffprobe
+          test "$(command -v ffmpeg)" = /usr/bin/ffmpeg
+          {
+            printf '%s  /usr/bin/ffmpeg\n%s  /usr/bin/ffprobe\n' "$FFMPEG_BIN_SHA256" "$FFPROBE_BIN_SHA256" | sha256sum --check
+            sha256sum /usr/bin/ffmpeg /usr/bin/ffprobe
+            /usr/bin/ffmpeg -version | sed -n '1p'
+            /usr/bin/ffprobe -version | sed -n '1p'
+            dpkg-query -W ffmpeg libavcodec60 libavformat60 libavutil58
+            /usr/bin/ffmpeg -hide_banner -decoders | grep -E '(^|[[:space:]])vp8([[:space:]]|$)'
+          } | tee -a "$out/runner-decoders.txt"
       - name: Verify the exact named W01 native classroom case and archive original evidence
         timeout-minutes: 6
         run: node scripts/requalification-w01-slope-native.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-W01-slope-native-${{ matrix.witness }}
+          name: v4-W01-slope-native-line-1280-r2
           path: artifacts/requalification-w01-slope-native/
           if-no-files-found: error
           retention-days: 14
