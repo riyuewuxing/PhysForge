@@ -7,6 +7,7 @@ import {
   resolveAndDrawLabels,
   resolveLabelBoxes,
   type CanvasLabel,
+  type DiagramPrimitive,
   type LabelObstacle,
   type ParamFieldSpec,
   type TelemetryChannelSpec,
@@ -281,7 +282,24 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
   getForceVectors:turntableForceVectors,
   referenceFrames:[{id:'turntable',label:'A / 摆球平移参考系',description:'只作坐标平移，不宣称惯性系。',getOrigin:s=>s.a,getVelocity:s=>s.va}],
   sceneSerializer:{exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'mech-conical-turntable',title:'圆盘临界与圆锥摆',params}),importScene:dsl=>dsl.params as Partial<ConicalTurntableParams>},
-  exportDiagramIR:(s,p,opts)=>{const d=turntableDiagram(s,p,opts);return {width:960,height:560,viewBox:d.bounds,title:p.mode==='turntable-dual'?'双物块圆盘 · 真实位置与静态可行域':'圆锥摆 · 截面正投影与同相位俯视',primitives:d.items.filter(i=>i.role!=='disk').map(i=>i.primitive)};},
+  exportDiagramIR:(s,p,opts)=>{
+    const d=turntableDiagram(s,p,opts);
+    const R=diskRadius(p);
+    const primitives=d.items.filter(i=>i.role!=='disk').flatMap(({primitive:q,role,layer}):DiagramPrimitive[]=>{
+      if(p.mode!=='turntable-dual')return [q];
+      if(layer==='sweep'&&role==='event'&&q.kind==='text'&&q.text==='无静态解'){
+        // The unavailable interval shares its left boundary with the printed curve labels.
+        return [{...q,y:.30*R}];
+      }
+      if(layer==='forces'&&q.kind==='arrow'&&q.label&&(role==='friction-a'||role==='friction-b')){
+        // An export-only caption lane leaves the vector shaft and head untouched.
+        const {label,...arrow}=q;
+        return [arrow,{kind:'text',x:(q.x1+q.x2)/2,y:(q.y1+q.y2)/2+.30*R,text:label,align:'middle'}];
+      }
+      return [q];
+    });
+    return {width:960,height:560,viewBox:d.bounds,title:p.mode==='turntable-dual'?'双物块圆盘 · 真实位置与静态可行域':'圆锥摆 · 截面正投影与同相位俯视',primitives};
+  },
   formatFormulas:(s,p)=>p.mode==='conical-pendulum'?[{id:'cone-condition',label:s.rotatingCone?'非零半径圆锥摆':'竖直静止支（无实际周期）',latex:s.rotatingCone?'\\begin{gathered}T\\cos\\theta=mg\\\\T\\sin\\theta=m\\omega^2L\\sin\\theta\\end{gathered}':'\\omega\\le\\sqrt{g/L},\\quad\\theta=0,\\quad T=mg',substitutedLatex:'\\theta='+s.coneAngleDeg.toFixed(3)+'^\\circ,\\quad T='+s.tensionN.toFixed(3)+'\\,\\mathrm{N}'}]:[
     {id:'static-feasibility',label:'共转静态可行区间（非滑移力）',latex:'\\begin{gathered}T\\in[T_{\\min},T_{\\max}]\\\\T_{\\min}=\\max(0,\\\\Q_A-F_A,Q_B-F_B)\\\\T_{\\max}=\\min(Q_A+F_A,\\\\Q_B+F_B)\\end{gathered}',substitutedLatex:'T_{\\min}='+s.staticTMin.toFixed(3)+',\\quad T_{\\max}='+s.staticTMax.toFixed(3)+'\\,\\mathrm{N}'},
     {id:'critical-omegas',label:'静摩擦分段临界（rad/s）',latex:s.omega3===null?'D=0,\\quad\\text{无有限失稳阈值}':'\\begin{gathered}D=m_Br_B-m_Ar_A\\\\\\omega_3=\\sqrt{\\frac{\\mu(m_A+m_B)g}{|D|}}\\end{gathered}',substitutedLatex:'\\omega_1='+format(s.omega1)+',\\quad\\omega_2='+format(s.omega2)+',\\quad\\omega_3='+format(s.omega3)},
