@@ -1,0 +1,75 @@
+name: V4 Dot Luna-B E04 ideal-capacitor native witnesses
+on:
+  push:
+    branches: ['cloud/v4-dot-e04-ideal-cap-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-e04-ideal-cap-luna-b.yml'
+      - 'scripts/requalification-e04-ideal-cap-*.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-e04-ideal-cap-luna-b
+  cancel-in-progress: false
+jobs:
+  one-preset-missing-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - witness: live
+            capture: live-controls
+          - witness: glyph
+            capture: native-glyph
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Use the retained exact E04 dependency-closure product build
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47401529206
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Download the preserved runner CJK font
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Ensure Chromium is available
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Install the Playwright video encoder for the one live clip
+        if: matrix.witness == 'live'
+        run: pnpm exec playwright install ffmpeg
+      - name: Exercise only this ideal-capacitor preset's missing proof
+        run: node "scripts/requalification-e04-ideal-cap-${{ matrix.witness }}.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-E04-Luna-B-ideal-cap-${{ matrix.capture }}-${{ github.sha }}
+          path: artifacts/e04-ideal-cap-${{ matrix.capture }}/
+          if-no-files-found: error
+          retention-days: 14
