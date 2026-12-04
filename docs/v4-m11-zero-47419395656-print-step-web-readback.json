@@ -1,0 +1,30 @@
+{
+  "status": "ZERO_STOCK_NATIVE_PRINT_AND_SCOPE_STEP_PASS_NOT_STRICT",
+  "run": 47419395656,
+  "artifact": 15886041952,
+  "rawSHA256": "ee96e23eaa8e1c3c0a600280a0c7226f5d445bd019fb27697d70d63b7a5148da",
+  "source": "df8d450e320016b9a00c2f0d9ae80d8fdc661f81",
+  "crcAndRawImagesRead": true,
+  "svg": {
+    "bytes": 1565,
+    "sha256": "3c94fa7804b30893c09c226f832664832fd3f012c74f0b06922f43f06fcb87c9",
+    "effects": "Two printed labels made plain; only zero-length arc removed. Actual consolidated apparatus unchanged."
+  },
+  "scope": {
+    "physicalStepS": 0.016666666666666666,
+    "angleSamples": [
+      0,
+      0
+    ],
+    "forceReactN": 9.8,
+    "independentUnits": [
+      "rad/s",
+      "rad"
+    ],
+    "changedPixelsOnlyNativeIdleHandleLabel": 391,
+    "stableRigAndZeroPoint": true,
+    "periodMeasured": false
+  },
+  "exactReturnNote": "Story initially enters true 2° then 5th zero; returning physical state identical, selector becomes custom intentionally after real parameter transitions. Root shared visual and UHD focus adjustment remain separate.",
+  "strictAfter": 79
+}

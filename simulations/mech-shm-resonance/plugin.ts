@@ -159,25 +159,34 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const L = params.lengthL;
     const bx = L * Math.sin(state.theta);
     const by = -L * Math.cos(state.theta);
+    const stock = shmResonancePresets.find(p => p.id === 'zero-angle-equilibrium')?.params;
+    const zeroWorksheet = !!stock && Object.entries(stock).every(([key, value]) =>
+      params[key as keyof ShmResonanceParams] === value) &&
+      state.theta === 0 && state.thetaLinear === 0 && state.omega === 0 && state.omegaLinear === 0;
     const primitives: DiagramPrimitive[] = [
       { kind: 'line', x1: -0.6, y1: 0, x2: 0.6, y2: 0, strokeWidth: 2 },
       { kind: 'line', x1: 0, y1: 0, x2: 0, y2: -L - 0.2, dashed: true },
       { kind: 'line', x1: 0, y1: 0, x2: bx, y2: by },
       { kind: 'circle', cx: bx, cy: by, r: 0.1 },
+      // The exact equilibrium has coincident angular rays, so its worksheet
+      // needs no arc. Plain glyphs are shared by SVG and the print raster path.
+      zeroWorksheet
+        ? { kind: 'text', x: -.32, y: -.34, text: 'θ = 0° · 静止平衡', align: 'end' }
+        : {
+            kind: 'arcAngle',
+            cx: 0,
+            cy: 0,
+            r: Math.min(0.35,0.35*L),
+            startAngle: -90,
+            endAngle: -90 + radToDeg(Math.atan2(Math.sin(state.theta),Math.cos(state.theta))),
+            label: '\\theta'
+          },
       {
-        kind: 'arcAngle',
-        cx: 0,
-        cy: 0,
-        r: Math.min(0.35,0.35*L),
-        startAngle: -90,
-        endAngle: -90 + radToDeg(Math.atan2(Math.sin(state.theta),Math.cos(state.theta))),
-        label: '\\theta'
-      },
-      {
-        kind: 'mathLabel',
+        kind: zeroWorksheet ? 'text' : 'mathLabel',
         x: Math.max(1.5,L+0.2),
         y: -0.3,
-        text: `L=${L.toFixed(1)}\\text{m},\\; \\omega_0=${computeNaturalOmega(params).toFixed(2)}`,
+        text: zeroWorksheet ? `L = ${L.toFixed(1)} m · ω₀ = ${computeNaturalOmega(params).toFixed(2)} rad/s`
+          : `L=${L.toFixed(1)}\\text{m},\\; \\omega_0=${computeNaturalOmega(params).toFixed(2)}`,
         align: 'end'
       }
     ];
