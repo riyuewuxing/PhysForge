@@ -1,0 +1,105 @@
+name: V4 Dot Luna-B O01 flat contact formula and narrow final controls
+on:
+  push:
+    branches: ['cloud/v4-dot-o01-zero-final-f-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-o01-zero-final-f-luna-b.yml'
+      - 'scripts/requalification-o01-zero-final-f-luna-b.mjs'
+      - 'simulations/optics-wave-interference/plugin.ts'
+      - 'simulations/optics-wave-interference/flatContactFormula.test.ts'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-o01-zero-final-f-luna-b
+  cancel-in-progress: false
+jobs:
+  exact-zero-contact-presenter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: O01 formula-only typecheck and precise positive/negative discovery
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/o01-zero-final-f
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const root=process.cwd(),p='simulations/optics-wave-interference/';
+          const include=['plugin.ts','flatContactFormula.test.ts'].map(f=>path.join(root,p,f));
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP,'o01-zero-formula-types.json'),
+            JSON.stringify({extends:path.join(root,'simulations/tsconfig.json'),include},null,2)+'\n');
+          NODE
+          pnpm exec tsc --project "$RUNNER_TEMP/o01-zero-formula-types.json" --noEmit --pretty false --listFiles | tee artifacts/o01-zero-final-f/types.txt
+          pnpm exec vitest run simulations/optics-wave-interference/flatContactFormula.test.ts --reporter=json --outputFile=artifacts/o01-zero-final-f/tests.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/o01-zero-final-f/tests.json'));
+          const f=r.testResults.find(x=>x.name.endsWith('/simulations/optics-wave-interference/flatContactFormula.test.ts'));
+          assert.equal(r.success,true);assert.equal(f?.status,'passed');assert.equal(f.assertionResults.length,3);
+          assert.ok(f.assertionResults.every(x=>x.status==='passed'));
+          NODE
+      - name: Build the exact formula candidate once and seal its dist
+        id: build
+        run: |
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist',m='t02-build-provenance.json';
+          const digest=b=>createHash('sha256').update(b).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=dir+'/'+e.name;
+            return e.isDirectory()?walk(f):e.name===m?[]:[[f.slice(root.length+1),digest(fs.readFileSync(f))]];
+          });
+          const files=walk(root);
+          const seal={source:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,distSha256:digest(JSON.stringify(files)),
+            indexSha256:digest(fs.readFileSync(root+'/index.html')),files:files.length};
+          fs.writeFileSync(root+'/'+m,JSON.stringify(seal,null,2)+'\n');
+          console.log(JSON.stringify(seal));
+          NODE
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner-only CJK and Chromium
+        run: |
+          printf '%s  %s\n' 'b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a' artifacts/runner-fonts/NotoSansCJK-Regular.ttc | sha256sum -c -
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Score only actual missing stock controls, formula card regions, SVG and generated story
+        run: node scripts/requalification-o01-zero-final-f-luna-b.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-Luna-B-o01-zero-final-f-${{ github.sha }}
+          path: artifacts/o01-zero-final-f/
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.build.outcome == 'success'
+        with:
+          name: v4-Luna-B-o01-zero-formula-exact-dist-${{ github.sha }}
+          path: apps/web/dist/
+          retention-days: 14
+          if-no-files-found: error
