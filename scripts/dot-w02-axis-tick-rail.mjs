@@ -45,6 +45,11 @@ try{
       const xCss=q.left+(m.a*x+m.e)*sx,yCss=q.top+(m.d*y+m.f)*sy;
       (window.__rippleTicks??={})[t]={x:xCss,y:yCss,left:xCss-k.actualBoundingBoxLeft*m.a*sx,right:xCss+k.actualBoundingBoxRight*m.a*sx};
     }
+    if(this.canvas?.dataset?.testid==='simulation-canvas'&&typeof t==='string'&&/^(y\/m|尚未开始平均|等待|t ≥ )/.test(t)){
+      const k=this.measureText(t),m=this.getTransform(),q=this.canvas.getBoundingClientRect(),sx=q.width/this.canvas.width,sy=q.height/this.canvas.height;
+      const xCss=q.left+(m.a*x+m.e)*sx,yCss=q.top+(m.d*y+m.f)*sy;
+      (window.__rippleNotes??={})[t]={left:xCss-k.actualBoundingBoxLeft*m.a*sx,right:xCss+k.actualBoundingBoxRight*m.a*sx,top:yCss-k.actualBoundingBoxAscent*m.d*sy,bottom:yCss+k.actualBoundingBoxDescent*m.d*sy};
+    }
     return old.apply(this,arguments);
    };
   });
@@ -71,6 +76,14 @@ try{
    for(const [stage,v,label] of [['Story',c.story,c.metadata],['Direct',c.direct,c.directMetadata]]) assert.ok(label&&label.bottom+v.canvas.t<=v.profile.t-3, JSON.stringify({stage,label,profile:v.profile}));
    assert.ok(c.metadata.px>=(width===3840?19:width===2560?15:width===1920?12:11),'native typography requirement '+JSON.stringify(c.metadata));
 
+   c.profileNotes=await p.evaluate(()=>window.__rippleNotes);
+   if(width===1024){
+    for(const [name,note] of Object.entries(c.profileNotes)){
+      assert.ok(note.left>=story.profile.l+2&&note.right<=story.profile.r-2,JSON.stringify({name,note,profile:story.profile}));
+    }
+    assert.ok(Object.keys(c.profileNotes).includes('y/m'));
+    assert.ok(Object.keys(c.profileNotes).includes('尚未开始平均'));
+   }
    assert.equal(story.physics.mode,'single-slit');assert.equal(story.physics.outerTime,0);
    assert.deepEqual(story.physics,direct.physics);
    assert.ok(story.v.automatic&&story.formula&&story.story&&story.controls);

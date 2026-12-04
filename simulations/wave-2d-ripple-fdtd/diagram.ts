@@ -258,12 +258,15 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
   // sideways into the wave tank. Fit all seven labels in one measured gutter.
   const tickLeft=m.toX(tank.maxX),tickRight=m.toX(profile.minX),tickGap=tickRight-tickLeft;
   const axisTicks: {text:string;y:number}[]=[];
-  let tickFont='';
+  let tickFont='',tickInk=0;
+  const compactProfileNotes: {text:string; y:number; unit:boolean}[]=[];
+  const profileWidth=m.len(profile.maxX-profile.minX);
   if(p.mode==='single-slit'&&layers.has('screenProfile')&&s.geometry.valid&&tickGap>0&&tickLeft>=0&&tickRight<=v.width){
     ctx.save();
     for(let px=11+growth;px>=8;px--){
       ctx.font=`${px}px system-ui`;
-      if(ctx.measureText('-3').width+2<=tickGap){tickFont=ctx.font;break;}
+      const ink=ctx.measureText('-3').width;
+      if(ink+2<=tickGap){tickFont=ctx.font;tickInk=ink;break;}
     }
     ctx.restore();
   }
@@ -273,10 +276,21 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
       if(tickFont&&q.x===profile.minX-.24&&Number.isInteger(q.y)&&q.y>=-3&&q.y<=3&&q.text===String(q.y)){
         axisTicks.push({text:q.text,y:a.y});continue;
       }
+      if(tickFont&&profileWidth<100&&(q.text==='y/m'||q.text==='尚未开始平均'||q.text.startsWith('等待 t ≥ '))){
+        const unit=q.text==='y/m';compactProfileNotes.push({text:q.text,y:unit?m.toY(profile.maxY)+11:a.y,unit});continue;
+      }
       labels.push({id:p.mode==='single-slit'&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
         x:a.x,y:a.y,text:q.text,color,font:`${bold?'bold ':''}${px}px system-ui`,...(growth?{height:px+3}:{})});}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.setLineDash(q.dashed?[5,5]:[]);if(q.hatch)ctx.fillRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.setLineDash([]);}
-    else if(q.kind==='line'){const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);}
+    else if(q.kind==='line'){
+      const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
+      ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);
+      if(tickFont&&q.dashed&&q.y1===q.y2&&q.x1===gridX(SCREEN_I)&&q.x2===profile.minX){
+        const x=(tickLeft+tickRight)/2,half=Math.min(tickGap/2,tickInk/2+1);
+        ctx.lineTo(x-half,a.y);ctx.moveTo(x+half,b.y);
+      }
+      ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+    }
     else if(q.kind==='polyline'){const a=m.toScreen(q.points[0]!.x,q.points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const pt of q.points.slice(1)){const b=m.toScreen(pt.x,pt.y);ctx.lineTo(b.x,b.y);}ctx.stroke();}
   }
   let singleSlitBand:LegendRect|undefined;
@@ -302,6 +316,14 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
     ctx.font=tickFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=colors.muted;
     const x=(tickLeft+tickRight)/2;
     for(const t of axisTicks)ctx.fillText(t.text,x,t.y);
+    const noteX=tickRight+profileWidth/2;
+    for(const note of compactProfileNotes){
+      let px=11;ctx.font=`${px}px system-ui`;
+      while(px>8&&ctx.measureText(note.text).width+8>profileWidth)ctx.font=`${--px}px system-ui`;
+      if(!note.unit&&note.text.startsWith('等待 ')&&ctx.measureText(note.text).width+8>profileWidth){
+        ctx.fillText('等待',noteX,note.y-5);ctx.fillText(note.text.slice(3),noteX,note.y+5);
+      }else ctx.fillText(note.text,noteX,note.y);
+    }
   }
   ctx.restore();
 }
