@@ -1,0 +1,58 @@
+name: V4 M07 a-dominant native dynamic T and K traces
+on:
+  push:
+    branches: ['cloud/verify-dot-m07-a-dominant-tk']
+    paths: ['.github/workflows/v4-dot-m07-a-dominant-tk.yml', 'scripts/requalification-m07-a-dominant-tk.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-retained-product:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47411698164
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Produce only current M07 A-dominant file
+        run: |
+          mkdir -p artifacts/v4-m07-a-dominant-tk
+          node apps/singlefile-exporter/export.mjs --model=mech-conical-turntable --preset=turntable-a-dominant --out="$PWD/artifacts/v4-m07-a-dominant-tk/turntable-a-dominant.html"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner CJK and Chromium
+        run: |
+          printf '%s  %s\n' 'b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a' artifacts/runner-fonts/NotoSansCJK-Regular.ttc | sha256sum -c -
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node scripts/requalification-m07-a-dominant-tk.mjs
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m07-a-dominant-actual-tk-native
+          path: artifacts/v4-m07-a-dominant-tk/
+          retention-days: 14
+          if-no-files-found: error
