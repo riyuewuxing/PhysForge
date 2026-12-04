@@ -14,19 +14,24 @@ export function springCoordinates(p:SpringSepParams){
   return {t,n,point};
 }
 export function springForceVectors(s:SpringSepState,p:SpringSepParams):ForceVectorItem[]{
-  const {t,n,point}=springCoordinates(p),a=point(s.s1,BLOCK_HEIGHT/2),b=point(s.s2+BLOCK_WIDTH,BLOCK_HEIGHT/2);
+  const {t,n,point}=springCoordinates(p),center1=point(s.s1,BLOCK_HEIGHT/2),center2=point(s.s2+BLOCK_WIDTH,BLOCK_HEIGHT/2);
   const vec=(q:Point,k:number):Point=>({x:q.x*k,y:q.y*k});
+  const labelAt=(center:Point,along:number,normal:number):Point=>({
+    x:center.x+along*t.x+normal*n.x,
+    y:center.y+along*t.y+normal*n.y
+  });
   const c=Math.cos(degToRad(p.inclineDeg));
+  const interfacePoint=point((s.s1+s.s2+BLOCK_WIDTH)/2,BLOCK_HEIGHT/2);
   const result:ForceVectorItem[]=[
-    {id:'gravity-1',label:'m₁g',origin:a,force:{x:0,y:-p.mass1*g},color:'#fbbf24',category:'gravity'},
-    {id:'normal-1',label:'N₁',origin:a,force:vec(n,p.mass1*g*c),color:'#38bdf8',category:'normal'},
-    {id:'gravity-2',label:'m₂g',origin:b,force:{x:0,y:-p.mass2*g},color:'#fbbf24',category:'gravity'},
-    {id:'normal-2',label:'N₂',origin:b,force:vec(n,p.mass2*g*c),color:'#38bdf8',category:'normal'}
+    {id:'gravity-1',label:'m₁g',origin:center1,labelPosition:labelAt(center1,-.28,-.34),force:{x:0,y:-p.mass1*g},color:'#fbbf24',category:'gravity'},
+    {id:'normal-1',label:'N₁',origin:point(s.s1,0),labelPosition:labelAt(center1,-.28,.34),force:vec(n,p.mass1*g*c),color:'#38bdf8',category:'normal'},
+    {id:'gravity-2',label:'m₂g',origin:center2,labelPosition:labelAt(center2,.28,-.34),force:{x:0,y:-p.mass2*g},color:'#fbbf24',category:'gravity'},
+    {id:'normal-2',label:'N₂',origin:point(s.s2+BLOCK_WIDTH,0),labelPosition:labelAt(center2,.28,.34),force:vec(n,p.mass2*g*c),color:'#38bdf8',category:'normal'}
   ];
-  if(Math.abs(p.springK*s.s1)>1e-12)result.push({id:'spring-1',label:'F弹',origin:a,force:vec(t,-p.springK*s.s1),color:'#fbbf24',category:'other'});
-  if(Math.abs(p.externalForce)>1e-12)result.push({id:'external-2',label:'F外',origin:b,force:vec(t,p.externalForce),color:'#a78bfa',category:'other'});
-  if(s.normalForceN>1e-12)result.push({id:'contact-21',label:'F₂₁',origin:a,force:vec(t,-s.normalForceN),color:'#f472b6',category:'normal'},
-    {id:'contact-12',label:'F₁₂',origin:b,force:vec(t,s.normalForceN),color:'#f472b6',category:'normal'});
+  if(Math.abs(p.springK*s.s1)>1e-12)result.push({id:'spring-1',label:'F弹',origin:point(s.s1-BLOCK_WIDTH/2,BLOCK_HEIGHT/2),labelPosition:labelAt(center1,-.44,0),force:vec(t,-p.springK*s.s1),color:'#fbbf24',category:'other'});
+  if(Math.abs(p.externalForce)>1e-12)result.push({id:'external-2',label:'F外',origin:point(s.s2+BLOCK_WIDTH+BLOCK_WIDTH/2,BLOCK_HEIGHT/2),labelPosition:labelAt(center2,.46,0),force:vec(t,p.externalForce),color:'#a78bfa',category:'other'});
+  if(s.normalForceN>1e-12)result.push({id:'contact-21',label:'F₂₁',origin:interfacePoint,labelPosition:labelAt(center1,.40,.17),force:vec(t,-s.normalForceN),color:'#f472b6',category:'normal'},
+    {id:'contact-12',label:'F₁₂',origin:interfacePoint,labelPosition:labelAt(center2,-.40,.17),force:vec(t,s.normalForceN),color:'#f472b6',category:'normal'});
   return result;
 }
 export function springDiagram(s:SpringSepState,p:SpringSepParams,opts?:DiagramExportOptions){
@@ -92,7 +97,9 @@ export function springDiagram(s:SpringSepState,p:SpringSepParams,opts?:DiagramEx
     const fs=springForceVectors(s,p),k=.58/Math.max(1,...fs.map(f=>Math.hypot(f.force.x,f.force.y)));
     for(const f of fs){
       const role:SpringRole=f.id.startsWith('gravity')?'gravity':f.id.startsWith('normal')?'support':f.id.startsWith('contact')?'contact':f.id.startsWith('external')?'external':'spring';
-      arrow(f.origin,{x:f.origin.x+k*f.force.x,y:f.origin.y+k*f.force.y},f.label,role,'forces');
+      arrow(f.origin,{x:f.origin.x+k*f.force.x,y:f.origin.y+k*f.force.y},'',role,'forces');
+      const fallback={x:f.origin.x+k*f.force.x*.5+n.x*.055,y:f.origin.y+k*f.force.y*.5+n.y*.055};
+      text(f.labelPosition??fallback,f.label,role,'forces');
     }
   }
   // Bounds cover the actual ideal apparatus and both blocks at the current

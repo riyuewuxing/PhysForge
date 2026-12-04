@@ -17,6 +17,7 @@ interface PlacedLabel {
   y: number;
   text: string;
   color: string;
+  centered?: boolean;
 }
 
 function drawArrowHead(
@@ -98,12 +99,17 @@ export function renderAutoFbdToCanvas(
 
     drawArrowHead(ctx, start.x, start.y, end.x, end.y, color);
 
+    const labelText = `${item.label} = ${mag >= 0.01 ? mag.toFixed(2) : mag.toExponential(2)} ${item.unit ?? 'N'}`;
+    const labelAnchor = item.labelPosition
+      ? worldToScreen(item.labelPosition.x, item.labelPosition.y, viewport, frameOrigin)
+      : null;
     labels.push({
       id: item.id,
-      x: end.x + (dxPx >= 0 ? 8 : -8),
-      y: end.y + (dyPx >= 0 ? 14 : -8),
-      text: `${item.label} = ${mag >= 0.01 ? mag.toFixed(2) : mag.toExponential(2)} ${item.unit ?? 'N'}`,
-      color
+      x: labelAnchor ? labelAnchor.x : end.x + (dxPx >= 0 ? 8 : -8),
+      y: labelAnchor ? labelAnchor.y + 4 : end.y + (dyPx >= 0 ? 14 : -8),
+      text: labelText,
+      color,
+      ...(labelAnchor ? { centered: true } : {})
     });
   }
 
@@ -111,7 +117,8 @@ export function renderAutoFbdToCanvas(
     const font = 'bold 12px ui-monospace, SFMono-Regular, Menlo, monospace';
     ctx.font = font;
     for (const label of labels) props.sharedLabels.push({
-      ...label, id: 'fbd-' + label.id, x: label.x + ctx.measureText(label.text).width / 2,
+      ...label, id: 'fbd-' + label.id,
+      x: label.centered ? label.x : label.x + ctx.measureText(label.text).width / 2,
       y: label.y - 5, font, bgColor: viewport.theme === 'projector' ? 'rgba(255,255,255,.94)' : 'rgba(15,23,42,.85)'
     });
     ctx.restore();
@@ -123,7 +130,12 @@ export function renderAutoFbdToCanvas(
       for (let j = i + 1; j < labels.length; j++) {
         const a = labels[i]!;
         const b = labels[j]!;
-        const overlapX = Math.abs(a.x - b.x) < 110;
+        ctx.font = 'bold 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const aWidth = ctx.measureText(a.text).width + 10;
+        const bWidth = ctx.measureText(b.text).width + 10;
+        const aCenterX = a.centered ? a.x : a.x + aWidth / 2;
+        const bCenterX = b.centered ? b.x : b.x + bWidth / 2;
+        const overlapX = Math.abs(aCenterX - bCenterX) < (aWidth + bWidth) / 2;
         const overlapY = Math.abs(a.y - b.y) < 18;
         if (overlapX && overlapY) {
           const push = a.y <= b.y ? -9 : 9;
@@ -137,11 +149,13 @@ export function renderAutoFbdToCanvas(
   ctx.font = 'bold 12px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.textAlign = 'left';
   for (const lbl of labels) {
-    const w = ctx.measureText(lbl.text).width + 10;
+    const textWidth = ctx.measureText(lbl.text).width;
+    const x = lbl.centered ? lbl.x - textWidth / 2 : lbl.x;
+    const w = textWidth + 10;
     ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-    ctx.fillRect(lbl.x - 4, lbl.y - 12, w, 17);
+    ctx.fillRect(x - 4, lbl.y - 12, w, 17);
     ctx.fillStyle = lbl.color;
-    ctx.fillText(lbl.text, lbl.x, lbl.y);
+    ctx.fillText(lbl.text, x, lbl.y);
   }
   ctx.restore();
 }

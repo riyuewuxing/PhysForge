@@ -250,6 +250,8 @@ export interface ForceVectorItem {
   id: string;
   label: string;
   origin: { x: number; y: number };
+  /** Preferred world-space position for the rendered label; does not change the force vector. */
+  labelPosition?: { x: number; y: number };
   force: { x: number; y: number };
   color?: string;
   category?: 'gravity' | 'normal' | 'friction' | 'tension' | 'electric' | 'magnetic' | 'net' | 'other';

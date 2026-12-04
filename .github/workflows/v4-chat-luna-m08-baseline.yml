@@ -4,6 +4,8 @@ on:
     branches: ['cloud/v4-chat-luna']
     paths:
       - 'simulations/mech-spring-separation/**'
+      - 'apps/web/src/stage/AutoFbdOverlay.tsx'
+      - 'packages/sim-sdk/src/index.ts'
       - 'scripts/requalification-chat-luna-m08-visual.mjs'
       - 'scripts/visual-audit.mjs'
       - '.github/workflows/v4-chat-luna-m08-baseline.yml'
@@ -45,6 +47,10 @@ jobs:
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
       - name: Typecheck affected simulation package
         run: pnpm --filter @physforge/simulations typecheck
+      - name: Typecheck force-vector SDK and web package
+        run: pnpm --filter @physforge/sim-sdk typecheck && pnpm --filter @physforge/web typecheck
+      - name: Verify M08 force geometry and label anchors
+        run: pnpm exec vitest run simulations/mech-spring-separation/diagram.test.ts
       - name: Build one exact production candidate
         run: pnpm --filter @physforge/web build
       - name: Stamp and enforce production build provenance
