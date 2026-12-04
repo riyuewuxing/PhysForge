@@ -1,4 +1,4 @@
-name: V4 M03 Luna-A actual dual-rope local proof
+name: V4 M03 Luna-A dual-rope ruler recovery and actual SVG only
 on:
   push:
     branches: [cloud/v4-dot-luna-a]
@@ -25,15 +25,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Typecheck and build only the requested offline dual-rope preset slice
-        run: |
-          set -o pipefail
-          mkdir -p artifacts/v4-m03-luna-a-dual-local
-          pnpm --filter @physforge/singlefile-exporter typecheck
-          node apps/singlefile-exporter/export.mjs --model=mech-constrained-velocity \
-            --preset=dual-rope-asymmetric \
-            --out="$PWD/artifacts/v4-m03-luna-a-dual-local/mech-constrained-velocity-dual-rope-asymmetric.html" \
-            2>&1 | tee artifacts/v4-m03-luna-a-dual-local/singlefile-build.log
       - name: Reuse sealed post-wedge Stage product for unmodified dual-rope runtime
         uses: actions/download-artifact@v4
         with:
@@ -51,14 +42,17 @@ jobs:
           path: artifacts/runner-fonts
       - name: Verified runner CJK plus actual browser
         run: |
+          mkdir -p artifacts/v4-m03-luna-a-dual-local
           (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m03-luna-a-dual-local/runner-cjk.txt
           grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m03-luna-a-dual-local/runner-cjk.txt
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
-      - name: Actual dual ropes measured and exported, ratio/apex input, direct file
-        timeout-minutes: 6
+      - name: Actual dual ropes measured and exported, prior input/offline proof reused
+        timeout-minutes: 5
+        env:
+          DUAL_ONLY: instruments
         run: |
           node --check scripts/v4-m03-luna-a-dual-local-proof.mjs
           node scripts/v4-m03-luna-a-dual-local-proof.mjs

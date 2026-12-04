@@ -9,6 +9,7 @@ import { launchBrowser, selectPreset, startDistServer } from './visual-audit.mjs
 const MODEL='mech-constrained-velocity', PRESET='dual-rope-asymmetric', MODE='dual-rope-pull';
 const OUT=path.resolve('artifacts/v4-m03-luna-a-dual-local'), DIST=path.resolve('apps/web/dist');
 const HTML=path.join(OUT, MODEL+'-'+PRESET+'.html');
+const instrumentsOnly=process.env.DUAL_ONLY==='instruments';
 const hash=(data)=>createHash('sha256').update(data).digest('hex');
 const walk=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(x=>{
   const f=path.join(dir,x.name); return x.isDirectory()?walk(f):[[path.relative(DIST,f),hash(fs.readFileSync(f))]];
@@ -40,6 +41,7 @@ fs.mkdirSync(OUT,{recursive:true});
 const R={status:'NOT_RUN',model:MODEL,preset:PRESET,proofAndOfflineSource:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   sealedPagesSource:'7e3f7fdf270464434097f05a1184456452800dbd',sealedPagesRun:47395066947,sealedPagesArtifact:15872238610,
   sealedPagesZipSha:'28c512218391e95bd1ae408c59de62d9f432bbfd67b7fdcff299d761fe69e491',
+  scope:instrumentsOnly?'instruments and actual SVG only; independently verified input and direct-file cases are reused from 47398790208/15876472888':'all local cases',
   distSha:hash(JSON.stringify(walk(DIST))),indexSha:hash(fs.readFileSync(path.join(DIST,'index.html'))),cases:{}};
 let browser,server,origin;
 const shot=async(page,c,name,preview=page)=>{
@@ -101,17 +103,43 @@ try{
       await expectState(page,'simulation-canvas',{t:step/60});
     }
     const s=await read(cv);expected(s,.05);c.actualPhysicalState=s;
-    const {map,v}=await transform(cv);c.measurementViewport=v;
-    const A=map(s.xA,s.yA),B=map(0,0),C=map(3,0);
+    let mapping=await transform(cv);
+    const toolPoint=async(handle)=>{
+      const bounds=await handle.boundingBox();assert.ok(bounds);
+      return {x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2};
+    };
     const drag=async(loc,target)=>{
-      const b=await loc.boundingBox();assert.ok(b);
-      await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();
+      const before=await toolPoint(loc);
+      assert.ok(before.x>=mapping.b.x&&before.x<=mapping.b.x+mapping.b.width,'must start from a visible ruler/protractor handle');
+      await page.mouse.move(before.x,before.y);await page.mouse.down();
       await page.mouse.move(target.x,target.y,{steps:6});await page.mouse.up();
+      const after=await toolPoint(loc);
+      near(after.x,target.x,.55,'actual tool handle x');near(after.y,target.y,.55,'actual tool handle y');
     };
     await page.getByTestId('btn-tools-menu').click();
     await page.getByTestId('btn-menu-tool-ruler').click();
     await page.getByTestId('ruler-toolbox-overlay').waitFor({state:'visible'});
-    await drag(page.getByTestId('ruler-handle-0'),A);
+    const first=page.getByTestId('ruler-handle-0');
+    const before=await toolPoint(first);
+    c.defaultRuler={handle0:before,canvasLeft:mapping.b.x,handleClipped:before.x<mapping.b.x};
+    if(before.x<mapping.b.x){
+      await shot(page,c,'dual-default-ruler-clipped.png');
+      // The actual dual Ground fit puts x=-1 off stage. Move the real canvas
+      // instead of attempting an impossible pointer drag on the clipped dot.
+      const anchor={x:mapping.b.x+70,y:mapping.b.y+130}, pan=90;
+      await page.mouse.move(anchor.x,anchor.y);await page.mouse.down();
+      await page.mouse.move(anchor.x+pan,anchor.y,{steps:8});await page.mouse.up();
+      await settle(page);
+      const recovered=await transform(cv);
+      near(recovered.v.offsetX-mapping.v.offsetX,pan,.75,'trusted view pan to expose initial tool handle');
+      const after=await toolPoint(first);
+      assert.ok(after.x>recovered.b.x+20,'pan exposes the actual handle inside canvas');
+      c.defaultRuler.realPan={deltaX:pan,handleAfter:after,viewBefore:mapping.v,viewAfter:recovered.v};
+      mapping=recovered;
+    }
+    c.measurementViewport=mapping.v;
+    const A=mapping.map(s.xA,s.yA),B=mapping.map(0,0),C=mapping.map(3,0);
+    await drag(first,A);
     c.ruler={};
     for(const [side,point,m] of [['left',B,s.ropeLength1M],['right',C,s.ropeLength2M]]){
       await drag(page.getByTestId('ruler-handle-1'),point);
@@ -125,7 +153,7 @@ try{
     await page.getByTestId('protractor-measurement').waitFor({state:'visible'});
     const handles=page.getByTestId('ruler-toolbox-overlay').locator('circle');assert.equal(await handles.count(),4);
     c.angles={};
-    for(const [side,center,ground,length] of [['left',B,map(1,0),s.xA],['right',C,map(2,0),3-s.xA]]){
+    for(const [side,center,ground,length] of [['left',B,mapping.map(1,0),s.xA],['right',C,mapping.map(2,0),3-s.xA]]){
       await drag(handles.nth(2),center);await drag(handles.nth(1),ground);await drag(handles.nth(3),A);
       const text=(await page.getByTestId('protractor-measurement').textContent())?.trim()||'';
       const expected=Math.atan2(-s.yA,length)*180/Math.PI;
@@ -172,6 +200,7 @@ try{
     assert.ok(equal);c.download={bytes:bytes.length,sha256:hash(bytes),matchesPreview:equal};
     assert.deepEqual(await read(cv),s);
   });
+  if(!instrumentsOnly){
   await runCase('model-input-and-layer',async(page,c)=>{
     const cv=await online(page);
     const drive=page.getByTestId('param-slider-driveSpeed');
@@ -228,6 +257,7 @@ try{
     c.replay={stepped,reset,action:'focused right/left ratio ArrowRight',ratioBefore:.6,ratioAfter:.7,rasterBefore:hash(before),rasterAfter:hash(after)};
     await shot(page,c,'dual-file-ratio.png');
   },true);
+  }
   const failed=Object.entries(R.cases).filter(([,r])=>r.status!=='ACTUAL_USER_PATH_VERIFIED');
   if(failed.length){R.status='PARTIAL_FAILURE_RETAINED';throw Error(failed.map(([n,r])=>n+': '+r.failure).join('\n'));}
   R.status=R.cases['instruments-and-svg'].actualLabelOverlaps.length?'LOCAL_ACTUAL_PATHS_VERIFIED_WITH_OBSERVED_SVG_OVERLAP_NOT_STRICT':'LOCAL_ACTUAL_PATHS_VERIFIED_PENDING_VISUAL_NOT_STRICT';
