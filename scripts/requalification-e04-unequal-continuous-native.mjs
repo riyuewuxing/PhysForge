@@ -167,7 +167,7 @@ async function raw(p,name){
 async function filmOne(p){
  const u=new URL(origin+'/PhysForge/');
  u.searchParams.set('model',model);u.searchParams.set('preset',preset);
- await p.goto(u,{waitUntil:'domcontentloaded'});
+ await p.goto(u.toString(),{waitUntil:'domcontentloaded'});
  await p.waitForFunction(k=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===k,model);
  const stock=id(p,'preset-select');await stock.waitFor({state:'visible'});
  const deep=await stock.inputValue();
