@@ -2,7 +2,7 @@ name: V4 B4 two stock collision applicable live controls
 on:
   push:
     branches: ['cloud/verify-dot-b4-applicable-controls']
-    paths: ['.github/workflows/v4-dot-b4-applicable-controls.yml']
+    paths: ['.github/workflows/v4-dot-b4-applicable-controls.yml', 'scripts/requalification-b4-applicable-controls.mjs']
 permissions:
   contents: read
   actions: read
