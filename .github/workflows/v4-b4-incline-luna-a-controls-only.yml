@@ -1,0 +1,52 @@
+name: V4 B4 incline actual controls only Luna A
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-b4-incline']
+    paths: ['.github/workflows/v4-b4-incline-luna-a-controls-only.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-incline-controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Read exactly the previously verified candidate dist
+        uses: actions/download-artifact@v4
+        with:
+          name: b4-incline-candidate-dist
+          path: apps/web/dist
+          run-id: '47421685618'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Install exact original CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - run: node --check scripts/dot-b4-incline-controls-only.mjs && node scripts/dot-b4-incline-controls-only.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b4-incline-luna-a-controls-only
+          path: artifacts/v4-b4-incline-luna-a-controls-only/
+          if-no-files-found: warn
+          retention-days: 30
