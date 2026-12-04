@@ -100,6 +100,40 @@ try{
   assert.equal(baseline.rodMode,'single');assert.equal(baseline.magneticB,2);assert.equal(baseline.railWidth,1);assert.equal(baseline.t,0);
   await settle();
 
+  const frameSelect=page.getByTestId('select-reference-frame');
+  assert.equal(await frameSelect.count(),1,'applicable reference-frame selector exists');
+  const options=await frameSelect.locator('option').evaluateAll(xs=>xs.map(x=>({value:x.value,label:x.textContent})));
+  assert.ok(options.some(x=>x.value==='ground'));
+  assert.ok(options.some(x=>x.value==='rod1'&&/杆 1 随动参考系/.test(x.label||'')));
+  await page.getByTestId('btn-reset-view').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent?.trim()==='100%',undefined,{timeout:8000});
+  await settle();
+  assert.equal((await frameSelect.inputValue()),'ground');
+  const groundView0=await view();
+  const rectAt=async phase=>page.evaluate(phase=>{
+    const c=window.__pfE04Control;
+    const arr=c.rects.filter(r=>r.phase===phase);
+    if(!arr.length)return {count:0,candidates:[]};
+    const objects=arr.map(r=>({...r,area:r.widthCss*r.heightCss}));
+    const winner=objects.reduce((a,b)=>b.area>a.area?b:a);
+    return {count:objects.length,rodCenterScreenX:round(winner.screenX,3),chosen: {
+      wallMs:round(winner.wallMs,3),widthCss:round(winner.widthCss,3),heightCss:round(winner.heightCss,3),area:round(winner.area,3)
+    },rangeScreenX:{min:round(Math.min(...objects.map(x=>x.screenX)),3),max:round(Math.max(...objects.map(x=>x.screenX)),3)},
+    candidates:objects.sort((a,b)=>b.area-a.area).slice(0,8).map(r=>({x:round(r.screenX,3),w:round(r.widthCss,3),h:round(r.heightCss,3),area:round(r.area,3)}))};
+    function round(n,d){const f=10**d;return Math.round(n*f)/f;}
+  },phase);
+  await page.evaluate(()=>window.__pfE04Control.phase='ground-follow-run');
+  await page.getByTestId('btn-play-pause').click();
+  await page.waitForFunction(()=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>=0.45,undefined,{timeout:10000});
+  await page.getByTestId('btn-play-pause').click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=btn-play-pause]')?.getAttribute('aria-label')==='运行',undefined,{timeout:8000});
+  await settle();
+  const beforeFrame=await read();
+  assert.ok(beforeFrame.t>=0.45);
+  const groundView=await view();
+  const groundRod=await rectAt('ground-follow-run');
+  assert.ok(groundRod.count>0,'Actual tall conductor draw rectangles must be observed on the Canvas');
+  await addShot(page,'04-reference-ground-paused');
   const scopeDock=page.getByTestId('floating-scope-dock');
   const channelA=page.getByTestId('scope-channel-a');
   const channelB=page.getByTestId('scope-channel-b');
@@ -146,40 +180,6 @@ try{
   report.scopeInteraction={default:defaultScope,afterChannelA:afterA,afterChannelB:afterB,
     independentSelections:true,unitAxesStayedSeparate:true,physicalStateUnchanged:true};
 
-  const frameSelect=page.getByTestId('select-reference-frame');
-  assert.equal(await frameSelect.count(),1,'applicable reference-frame selector exists');
-  const options=await frameSelect.locator('option').evaluateAll(xs=>xs.map(x=>({value:x.value,label:x.textContent})));
-  assert.ok(options.some(x=>x.value==='ground'));
-  assert.ok(options.some(x=>x.value==='rod1'&&/杆 1 随动参考系/.test(x.label||'')));
-  await page.getByTestId('btn-reset-view').click();
-  await page.waitForFunction(()=>document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent?.trim()==='100%',undefined,{timeout:8000});
-  await settle();
-  assert.equal((await frameSelect.inputValue()),'ground');
-  const groundView0=await view();
-  const rectAt=async phase=>page.evaluate(phase=>{
-    const c=window.__pfE04Control;
-    const arr=c.rects.filter(r=>r.phase===phase);
-    if(!arr.length)return {count:0,candidates:[]};
-    const objects=arr.map(r=>({...r,area:r.widthCss*r.heightCss}));
-    const winner=objects.reduce((a,b)=>b.area>a.area?b:a);
-    return {count:objects.length,rodCenterScreenX:round(winner.screenX,3),chosen: {
-      wallMs:round(winner.wallMs,3),widthCss:round(winner.widthCss,3),heightCss:round(winner.heightCss,3),area:round(winner.area,3)
-    },rangeScreenX:{min:round(Math.min(...objects.map(x=>x.screenX)),3),max:round(Math.max(...objects.map(x=>x.screenX)),3)},
-    candidates:objects.sort((a,b)=>b.area-a.area).slice(0,8).map(r=>({x:round(r.screenX,3),w:round(r.widthCss,3),h:round(r.heightCss,3),area:round(r.area,3)}))};
-    function round(n,d){const f=10**d;return Math.round(n*f)/f;}
-  },phase);
-  await page.evaluate(()=>window.__pfE04Control.phase='ground-follow-run');
-  await page.getByTestId('btn-play-pause').click();
-  await page.waitForFunction(()=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>=0.45,undefined,{timeout:10000});
-  await page.getByTestId('btn-play-pause').click();
-  await page.waitForFunction(()=>document.querySelector('[data-testid=btn-play-pause]')?.getAttribute('aria-label')==='运行',undefined,{timeout:8000});
-  await settle();
-  const beforeFrame=await read();
-  assert.ok(beforeFrame.t>=0.45);
-  const groundView=await view();
-  const groundRod=await rectAt('ground-follow-run');
-  assert.ok(groundRod.count>0,'Actual tall conductor draw rectangles must be observed on the Canvas');
-  await addShot(page,'04-reference-ground-paused');
   await page.evaluate(()=>{
     const c=document.querySelector('[data-testid=simulation-canvas]');
     const ctx=c?.getContext('2d');
@@ -208,7 +208,6 @@ try{
     beforeRunRodDrawObservation:groundRod,followRun:null,screenshots:['04-reference-ground-paused.png','05-reference-rod1-paused.png']};
 
   const followStart=await read();
-  const rodStart=await rectAt('rod1-follow-start');
   await page.evaluate(()=>window.__pfE04Control.phase='rod1-follow-start');
   await settle();
   const rodStartMeasured=await rectAt('rod1-follow-start');
