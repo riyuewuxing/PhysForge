@@ -343,6 +343,25 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
     // Reserve the actual painted shaft and arrowhead before placing any
     // opaque label pills. Small segment boxes retain free space beside
     // diagonal vectors; a single large bounding box would waste it.
+    // Physical ropes, rods and supports must remain continuous beneath
+    // labels. Clip their obstacle sampling to the visible stage, so extreme
+    // teacher zoom does not generate work for off-screen geometry.
+    const reserveStructure=(a:Point,b:Point)=>{
+      const pad=3*mark,dx=b.x-a.x,dy=b.y-a.y;
+      if(![a.x,a.y,b.x,b.y].every(Number.isFinite))return;
+      let lo=0,hi=1;
+      for(const [v,d,min,max] of [[a.x,dx,-pad,vp.width+pad],[a.y,dy,-pad,vp.height+pad]] as const){
+        if(Math.abs(d)<1e-12){if(v<min||v>max)return;continue;}
+        const x=(min-v)/d,y=(max-v)/d;
+        lo=Math.max(lo,Math.min(x,y));hi=Math.min(hi,Math.max(x,y));
+        if(lo>hi)return;
+      }
+      const n=Math.max(1,Math.ceil((hi-lo)*Math.hypot(dx,dy)/(10*mark)));
+      for(let k=0;k<n;k++){
+        const f=lo+(hi-lo)*k/n,g=lo+(hi-lo)*(k+1)/n;
+        obstacles.push({x:a.x+dx*(f+g)/2,y:a.y+dy*(f+g)/2,width:Math.abs(dx*(g-f))+2*pad,height:Math.abs(dy*(g-f))+2*pad});
+      }
+    };
     const reserveArrow=(a:Point,b:Point,lenPx:number)=>{
       const n=Math.max(1,Math.ceil(lenPx/Math.max(3,4*mark)));
       for(let k=0;k<=n;k++){
@@ -362,6 +381,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
       ctx.lineWidth=(role==='structure'?2.6:role==='guide'?1.6:2.4)*mark;
       if(d.kind==='line'){
         const a=m.toScreen(d.x1,d.y1),b=m.toScreen(d.x2,d.y2);
+        if(role==='structure')reserveStructure(a,b);
         ctx.setLineDash(d.dashed?[5*mark,5*mark]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
       }else if(d.kind==='arrow'){
         const a=m.toScreen(d.x1,d.y1),b=m.toScreen(d.x2,d.y2),lenPx=Math.hypot(b.x-a.x,b.y-a.y);
@@ -390,7 +410,14 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
           ctx.beginPath();ctx.arc(q.x,q.y,r,0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();
         }
       }else if(d.kind==='polyline'){
-        ctx.beginPath();d.points.forEach((pt,j)=>{const q=m.toScreen(pt.x,pt.y);if(j===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(d.closed)ctx.closePath();ctx.stroke();
+        const points=d.points.map(pt=>m.toScreen(pt.x,pt.y));
+        if(role==='structure'||role==='object'){
+          for(let j=1;j<points.length;j++){
+            const a=points[j-1],b=points[j];if(a&&b)reserveStructure(a,b);
+          }
+          const a=points.at(-1),b=points[0];if(d.closed&&a&&b)reserveStructure(a,b);
+        }
+        ctx.beginPath();points.forEach((q,j)=>{if(j===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(d.closed)ctx.closePath();ctx.stroke();
       }else if(d.kind==='text'){
         const q=m.toScreen(d.x,d.y);
         // Give semantic velocity-space headings and numeric rows first

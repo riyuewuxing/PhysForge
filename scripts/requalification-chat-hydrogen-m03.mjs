@@ -13,7 +13,7 @@ const installPaint = () => {
   // background has a rounded rectangle path; arrow shafts have one line and
   // arrowheads one triangle. All coordinates are CSS-local.
   const vectorColors=new Set(['#0369a1','#166534','#9d174d','#38bdf8','#4ade80','#f472b6']);
-  for(const op of ['beginPath','moveTo','lineTo','quadraticCurveTo','arc','ellipse','rect','roundRect','bezierCurveTo']){
+  for(const op of ['beginPath','moveTo','lineTo','quadraticCurveTo','arc','ellipse','rect','roundRect','bezierCurveTo','closePath']){
     const original=proto[op];
     if(typeof original!=='function')continue;
     proto[op]=function(...a){
@@ -28,6 +28,7 @@ const installPaint = () => {
             else if(op==='lineTo')add(a[0],a[1]);
             else if(op==='quadraticCurveTo'){q.curved=true;add(a[0],a[1]);add(a[2],a[3]);}
             else if(op==='roundRect'){q.curved=true;q.roundRect=true;add(a[0],a[1]);add(a[0]+a[2],a[1]+a[3]);}
+            else if(op==='closePath')q.closed=true;
             else q.curved=true;
           }
         }
@@ -52,14 +53,18 @@ const installPaint = () => {
           b: Math.max(...ps.map(p => p[1]))
         });
         if (op === 'fillRect' && a[0] === 0 && a[1] === 0 && Math.abs(a[2] * m.a - c.width) < 2 && Math.abs(a[3] * m.d - c.height) < 2) {
-          paints.set(c, { texts: [], arrows: [], pendingPill: null, panelBox:null, strokeCount: 0, fillCount: 0 });
+          paints.set(c, { texts: [], arrows: [], structures: [], pendingPill: null, panelBox:null, strokeCount: 0, fillCount: 0 });
         }
         const p = paints.get(c);
         if (p) {
           const q=paths.get(this);
           if (op === 'stroke'){
             p.strokeCount += 1;
-            if(q&&!q.curved&&q.moves===1&&q.points.length===2&&vectorColors.has(String(this.strokeStyle).toLowerCase())){
+            const col=String(this.strokeStyle).toLowerCase();
+            if(q&&!q.curved&&q.moves===1&&q.points.length>=2&&(['#334155','#cbd5e1'].includes(col)||(q.points.length>2&&vectorColors.has(col)))){
+              p.structures.push({points:q.closed?[...q.points,q.points[0]]:q.points.slice(),pad:Math.max(1,this.lineWidth*Math.hypot(m.a,m.b)*sx/2),kind:'structure'});
+            }
+            if(q&&!q.curved&&q.moves===1&&q.points.length===2&&vectorColors.has(col)){
               p.arrows.push({points:q.points.slice(),pad:Math.max(1,this.lineWidth*Math.hypot(m.a,m.b)*sx/2),kind:'shaft'});
             }
           }
@@ -280,6 +285,11 @@ try {
       }
     }
     for(const issue of strokeIssues)issues.push(['label covers vector',...issue]);
+    const structureIssues=[];
+    for(const q of p.paint.texts.filter(q=>q.pill))for(const line of p.paint.structures){
+      if(line.points.slice(1).some((b,i)=>hit(line.points[i],b,q.pill,line.pad)))structureIssues.push([q.t,'structure']);
+    }
+    for(const issue of structureIssues)issues.push(['label covers physical line',...issue]);
     // Semantic title order is independent of raw no-overlap. A header that
     // jumped to another row (or outside its container) is also a failure.
     const panelIssues=[];
@@ -305,7 +315,7 @@ try {
       }
     }
     for(const issue of panelIssues)issues.push(['panel layout',...issue]);
-    return { ...p, issues, strokeIssues, panelIssues, file: f };
+    return { ...p, issues, strokeIssues, structureIssues, panelIssues, file: f };
   };
 
   await page.goto(`${origin}/PhysForge/?model=mech-constrained-velocity`);
@@ -430,13 +440,13 @@ try {
       await setTheme(theme);
       assert.deepEqual((await peek()).state, frozen);
       const a = await snap(`${w}-${theme}-workbench`);
-      assert.ok(a.paint.arrows.length>0&&a.paint.texts.some(q=>q.pill)&&a.paint.panelBox,'missing native vector/pill/panel instrumentation');
-      report.matrix.push({ file: a.file, viewport: [w, h], theme, mode: 'workbench', issues: a.issues, texts: a.paint.texts.length, arrows:a.paint.arrows.length,pills:a.paint.texts.filter(q=>q.pill).length,strokeIssues:a.strokeIssues,panelIssues:a.panelIssues });
+      assert.ok(a.paint.arrows.length>0&&a.paint.structures.length>0&&a.paint.texts.some(q=>q.pill)&&a.paint.panelBox,'missing native vector/pill/panel instrumentation');
+      report.matrix.push({ file: a.file, viewport: [w, h], theme, mode: 'workbench', issues: a.issues, texts: a.paint.texts.length, arrows:a.paint.arrows.length,pills:a.paint.texts.filter(q=>q.pill).length,strokeIssues:a.strokeIssues,structures:a.paint.structures.length,structureIssues:a.structureIssues,panelIssues:a.panelIssues });
       await enter();
       assert.deepEqual((await peek()).state, frozen);
       const b = await snap(`${w}-${theme}-fullscreen`);
-      assert.ok(b.paint.arrows.length>0&&b.paint.texts.some(q=>q.pill)&&b.paint.panelBox,'missing native vector/pill/panel instrumentation');
-      report.matrix.push({ file: b.file, viewport: [w, h], theme, mode: 'fullscreen', issues: b.issues, texts: b.paint.texts.length,arrows:b.paint.arrows.length,pills:b.paint.texts.filter(q=>q.pill).length,strokeIssues:b.strokeIssues,panelIssues:b.panelIssues });
+      assert.ok(b.paint.arrows.length>0&&b.paint.structures.length>0&&b.paint.texts.some(q=>q.pill)&&b.paint.panelBox,'missing native vector/pill/panel instrumentation');
+      report.matrix.push({ file: b.file, viewport: [w, h], theme, mode: 'fullscreen', issues: b.issues, texts: b.paint.texts.length,arrows:b.paint.arrows.length,pills:b.paint.texts.filter(q=>q.pill).length,strokeIssues:b.strokeIssues,structures:b.paint.structures.length,structureIssues:b.structureIssues,panelIssues:b.panelIssues });
       await exit();
       assert.deepEqual((await peek()).state, frozen);
     }
