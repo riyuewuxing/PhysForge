@@ -104,9 +104,12 @@ try {
   const dom=await p.evaluate(xml=>{
    const svg=new DOMParser().parseFromString(xml,'image/svg+xml').documentElement;
    const p=Array.from(svg.querySelectorAll('polyline')).map(el=>(el.getAttribute('points')??'').trim().split(/\s+/).filter(Boolean).map(piece=>piece.split(',').map(Number)));
-   return {view:svg.getAttribute('viewBox'),labels:Array.from(svg.querySelectorAll('text'),x=>x.textContent),curve:p[0],shapePoints:p.slice(1).map(x=>x.length)};
+   return {view:svg.getAttribute('viewBox'),labels:Array.from(svg.querySelectorAll('text'),x=>x.textContent),fonts:Array.from(svg.querySelectorAll('text'),x=>Number(x.getAttribute('font-size'))),curve:p[0],shapePoints:p.slice(1).map(x=>x.length)};
   },buf.toString('utf8'));
-  const details={id:c.id,file,sha256:d(buf),state:q.state,view:dom.view,labels:dom.labels,points:dom.curve?.length,shapePoints:dom.shapePoints};
+  const baseline=fs.readFileSync(path.join('retained-o01-newton-worksheets',file),'utf8');
+  const changed=buf.toString('utf8');assert.equal(changed.replace(/font-size="(?:24|28)"/g,'font-size="12"'),baseline);
+  assert.equal(dom.fonts.length,12);assert.deepEqual([...new Set(dom.fonts)].sort((a,b)=>a-b),[24,28]);
+  const details={id:c.id,file,sha256:d(buf),state:q.state,view:dom.view,labels:dom.labels,fonts:dom.fonts,baselineSHA:d(baseline),fontOnly:true,points:dom.curve?.length,shapePoints:dom.shapePoints};
   assert.ok(dom.view&&dom.curve?.length>=1000&&dom.curve.every(x=>x.length===2&&x.every(Number.isFinite)));
   const center=dom.curve[(dom.curve.length-1)/2],edge=dom.curve[0];
   assert.ok(center&&edge);
