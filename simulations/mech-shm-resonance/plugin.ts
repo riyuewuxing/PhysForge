@@ -1,7 +1,7 @@
 import { degToRad, radToDeg } from '@physforge/physics-core';
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ForceVectorItem, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { shmResonancePresets } from './presets.js';
-import { PENDULUM_CARD, fitPendulumFollowCard, pendulumCardWorld } from './diagramGeometry.js';
+import { PENDULUM_CARD, fitPendulumFollowCard, fitUnreservedNearZeroCard, pendulumCardWorld } from './diagramGeometry.js';
 import { LEGIBLE_CARD_WIDTH, type BobStudioViewport } from './bobStudioFit.js';
 import {
   angularDriveAt,
@@ -210,6 +210,7 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const green=paper?'#166534':'#4ade80';
     ctx.save();
     const mark=classroomMarkScale(viewport.width,viewport.height);
+    const rodCaption='理想刚性杆 · '+(params.mode==='pendulum-compare'?'无阻尼自由摆':params.mode==='damped-free'?'阻尼自由摆':'受迫阻尼摆');
     ctx.font=(13*mark)+'px sans-serif';
     if (activeLayers.has('pendulum')) {
       ctx.strokeStyle=guide; ctx.lineWidth=3*mark;
@@ -241,7 +242,7 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
         ctx.arc(pivotX,pivotY,Math.min(m.len(L*.25),60),Math.PI/2,Math.PI/2-theta,theta>0);ctx.stroke();
       }
       ctx.fillStyle=ink;ctx.textAlign='center';
-      ctx.fillText('理想刚性杆 · '+(params.mode==='pendulum-compare'?'无阻尼自由摆':params.mode==='damped-free'?'阻尼自由摆':'受迫阻尼摆'),pivotX,pivotY-16*mark);
+      ctx.fillText(rodCaption,pivotX,pivotY-16*mark);
     }
     // Ground keeps its world anchor (including manual pan/zoom). The
     // normalized phase card alone may occupy a proven HUD lane in Bob-follow.
@@ -253,6 +254,18 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     let followReceipt: Record<string, unknown> | undefined;
     const planned=(viewport as BobStudioViewport).m11BobStudioLayout;
     const referenceVisible=phase&&activeLayers.has('referenceCircle')&&cardW>=142&&(viewport.height>=300||planned!==undefined);
+    if(referenceVisible&&!planned&&!('presentationReadoutArea' in viewport)&&viewport.observationFrameId===undefined&&
+       params.mode==='pendulum-compare'&&params.initialAngleDeg>=0&&params.initialAngleDeg<=1&&u<1){
+      ctx.save();ctx.font=(13*mark)+'px sans-serif';ctx.textAlign='center';
+      const text=ctx.measureText(rodCaption);
+      const captionLeft=pivotX-Math.max(text.actualBoundingBoxLeft,text.width/2);
+      ctx.restore();
+      // Support, true rod and both possible bob outlines stay outside this
+      // normalized teaching slot for the entire witnessed ±1° excursion.
+      const rigLeft=Math.min(captionLeft,m.toX(-.324),m.toX(-L*Math.sin(Math.PI/180))-Math.max(4,m.len(.08))-12);
+      const slot=fitUnreservedNearZeroCard(viewport,{mode:params.mode,initialAngleDeg:params.initialAngleDeg,scale:u,x:origin.x,y:origin.y,rigLeft});
+      if(slot){origin=slot;u=1;}
+    }
     if (viewport.observationFrameId==='shm-bob'&&phase&&activeLayers.has('referenceCircle')) {
       if (planned) {
         // Normalized HUD coordinates are independent of the uniform world
