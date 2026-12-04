@@ -81,6 +81,11 @@ function usesStockBrakePrintNotation(p:KinematicsChaseParams):boolean {
   return stockBrakePrintParams!==undefined&&Object.entries(stockBrakePrintParams)
     .every(([key,value])=>p[key as keyof KinematicsChaseParams]===value);
 }
+const stockCatchupPrintParams=kinematicsChasePresets.find(item=>item.id==='catchup-acceleration')?.params;
+function usesStockCatchupPrintNotation(p:KinematicsChaseParams):boolean {
+  return stockCatchupPrintParams!==undefined&&Object.entries(stockCatchupPrintParams)
+    .every(([key,value])=>p[key as keyof KinematicsChaseParams]===value);
+}
 function tickStep(span:number,minimumStep=0):number{
   const raw=Math.max(span/8,minimumStep),pow=10**Math.floor(Math.log10(raw)),r=raw/pow;
   return (r<=1?1:r<=2?2:r<=5?5:10)*pow;
@@ -115,7 +120,7 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     const {extent,lane,maxX:span}=chaseSceneLayout(s,p),w=extent*.045,h=w*.56,margin=span*.045;
     // Use the same unambiguous plain worksheet notation in SVG and TikZ.
     // The absolute distance is d, not the signed position difference.
-    const shortLabels=usesStockBrakePrintNotation(p);
+    const shortLabels=usesStockBrakePrintNotation(p)||usesStockCatchupPrintNotation(p);
     const xName=(body:'A'|'B')=>shortLabels?'x('+body+')':'x_'+body;
     const vName=(body:'A'|'B')=>shortLabels?'v('+body+')':'v_'+body;
     const distanceName=shortLabels?'d':'|\\Delta x|';
