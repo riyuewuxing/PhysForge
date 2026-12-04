@@ -32,6 +32,36 @@ function horizontalStockWorksheetLabels(primitive:DiagramPrimitive):DiagramPrimi
   return [primitive];
 }
 
+const inclineStock=springSepPresets.find(scene=>scene.id==='incline-spring-sep')?.params;
+function isClassroomInclineStock(p:SpringSepParams):boolean {
+  return inclineStock!==undefined&&Object.entries(inclineStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
+}
+function inclineStockWorksheetLabels(primitive:DiagramPrimitive,p:SpringSepParams):DiagramPrimitive[] {
+  const {point}=springCoordinates(p);
+  const at=(x:number,y:number,s:number,h:number)=>{
+    const q=point(s,h);
+    return {x:x+q.x,y:y+q.y};
+  };
+  if(primitive.kind==='text'&&(primitive.text==='m₁'||primitive.text==='m₂')){
+    // Put each number just above its own block rather than at the
+    // intersection of the real gravity, normal and tangential force axes.
+    return [{...primitive,...at(primitive.x,primitive.y,.08,.25)}];
+  }
+  if(primitive.kind==='arrow'){
+    // Force captions occupy disjoint slots in the local slope basis.
+    // The arrowheads, force origins and every endpoint remain unchanged.
+    const offset=primitive.label==='F弹'?[.045,.20]:
+      primitive.label==='F₁₂'?[.22,.08]:
+      primitive.label==='F₂₁'?[-.015,.195]:null;
+    if(offset&&primitive.label){
+      const {label,...arrow}=primitive;
+      return [arrow,{kind:'mathLabel',...at(primitive.x2,primitive.y2,offset[0]!,offset[1]!),
+        text:label,align:'middle',fontSize:13}];
+    }
+  }
+  return [primitive];
+}
+
 export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<SpringSepParams,SpringSepState>({
   meta:{id:'mech-spring-separation',title:'含弹簧连接体与临界分离模型 (M08)',textbookRef:'人教版 必修第一册 第四章 & 必修二',curriculumTags:['物理观念','科学思维','科学探究'],difficulty:'压轴专题',version:'2.0.0'},
   defaultView:{minScale:.00001,scale:(p,v)=>springInitialView(createInitialState(p),p,v).scale,offsetRatioX:(p,v)=>springInitialView(createInitialState(p),p,v).offsetRatioX,offsetRatioY:(p,v)=>springInitialView(createInitialState(p),p,v).offsetRatioY},
@@ -90,7 +120,38 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     const ink=d.items.map(i=>i.primitive);
     // The exact named classroom regime is the tested target. A no-forces
     // worksheet needs no clearance from the removed lines.
-    const primitives=isHorizontalNaturalStock(p)&&opts?.showForceLabels!==false?ink.flatMap(horizontalStockWorksheetLabels):ink;
+    const showForces=opts?.showForceLabels!==false;
+    if(showForces&&isClassroomInclineStock(p)&&s.terminal){
+      // At first recontact the two bodies really are adjacent; moving their
+      // labels locally would misassign them. Preserve every physical stroke
+      // and move the annotations into a distinct classroom reading lane.
+      const unchangedInk:DiagramPrimitive[]=ink.flatMap(q=>{
+        if(q.kind==='text')return q.text==='θ'?[q]:[];
+        if(q.kind==='arrow'&&q.label!=='+s'){
+          const {label:_caption,...geometry}=q;return [geometry];
+        }
+        return [q];
+      });
+      const {minY,maxY,maxX}=d.bounds, x=maxX+.31, dy=(maxY-minY)/8.6;
+      const label=(row:number,text:string,fontSize=16):DiagramPrimitive=>({
+        kind:'mathLabel',x,y:maxY-(row+.85)*dy,text,align:'start',fontSize
+      });
+      const signed=(n:number)=>(n>0?'+':'')+n.toFixed(3);
+      return {width:1160,height:540,viewBox:{...d.bounds,maxX:maxX+3.42},
+        title:'弹簧连接体 · 首次再接触（碰撞前）',
+        primitives:[...unchangedInk,
+          label(0,'首次再接触 · 碰撞前停止',20),
+          label(1,'坡下左块 m₁；坡上右块 m₂'),
+          label(2,s.release?'分离 t = '+s.release.t.toFixed(3)+' s；s=0 为原长':'分离时刻未记录；s=0 为原长'),
+          label(3,'停止帧 t = '+s.t.toFixed(3)+' s；两块间尚无碰撞力'),
+          label(4,'沿坡 v₁='+signed(s.v1)+'，v₂='+signed(s.v2)+' m/s'),
+          label(5,'竖直向下是重力；垂直斜面向外是支持力'),
+          label(6,'F弹只作用于坡下的 m₁；+s 指向上坡'),
+          label(7,'分离处的竖线为位置标记，不是额外的力')
+        ]};
+    }
+    const primitives=showForces&&isHorizontalNaturalStock(p)?ink.flatMap(horizontalStockWorksheetLabels):
+      showForces&&isClassroomInclineStock(p)&&!s.separated?ink.flatMap(q=>inclineStockWorksheetLabels(q,p)):ink;
     return {width:960,height:540,viewBox:d.bounds,title:'弹簧连接体 · 真实斜面与接触几何',primitives};
   },
   formatFormulas:(s,p)=>{

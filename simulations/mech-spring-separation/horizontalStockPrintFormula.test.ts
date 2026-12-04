@@ -39,11 +39,16 @@ describe('M08 horizontal stock worksheet semantic labels and compact equation',(
     expect(plugin.exportDiagramIR!(s,p,opts).primitives).toEqual(springDiagram(s,p,opts).items.map(x=>x.primitive));
   });
   it('keeps all previous bytes of the prototype DiagramIR for the unqualified stock presets and one changed calibration',()=>{
-    const cases=[...springSepPresets.filter(x=>x.id!==id).map(x=>resolvePluginParams(plugin.paramSchema,x.params)),{...p,initialComp:.7}];
-    for(const params of cases){
+    const cases=[...springSepPresets.filter(x=>x.id!==id).map(x=>({id:x.id,params:resolvePluginParams(plugin.paramSchema,x.params)})),
+      {id:'changed-horizontal-calibration',params:{...p,initialComp:.7}}];
+    for(const {id:scene,params} of cases){
       const s=createInitialState(params);
-      const d=springDiagram(s,params);
-      expect(plugin.exportDiagramIR!(s,params)).toEqual({title:'弹簧连接体 · 真实斜面与接触几何',width:960,height:540,viewBox:d.bounds,primitives:d.items.map(x=>x.primitive)});
+      // The exact incline stock has its own five-label worksheet test.
+      // Its previously unchanged formula stays a separate negative here.
+      if(scene!=='incline-spring-sep'){
+        const d=springDiagram(s,params);
+        expect(plugin.exportDiagramIR!(s,params)).toEqual({title:'弹簧连接体 · 真实斜面与接触几何',width:960,height:540,viewBox:d.bounds,primitives:d.items.map(x=>x.primitive)});
+      }
       expect(formula(s,params).substitutedLatex).toMatch(/F_N=.*\\quad a_1=/);
     }
   });
