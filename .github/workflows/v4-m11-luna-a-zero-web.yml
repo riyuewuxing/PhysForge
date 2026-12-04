@@ -1,0 +1,64 @@
+name: V4 M11 Luna-A stock zero actual web Story, camera, instruments and print
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a-m11-zero-web]
+    paths:
+      - 'scripts/v4-m11-luna-a-zero-web.mjs'
+      - '.github/workflows/v4-m11-luna-a-zero-web.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  zero-web:
+    if: github.ref == 'refs/heads/cloud/v4-dot-luna-a-m11-zero-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47417328507
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47417328507
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner CJK and actual Chromium
+        run: |
+          mkdir -p artifacts/v4-m11-luna-a-zero-web
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m11-luna-a-zero-web/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m11-luna-a-zero-web/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: 'M11 only zero: native Web cases from sealed dist; keep actual errors'
+        timeout-minutes: 7
+        run: |
+          node --check scripts/v4-m11-luna-a-zero-web.mjs
+          node scripts/v4-m11-luna-a-zero-web.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-luna-a-zero-web
+          path: artifacts/v4-m11-luna-a-zero-web/
+          if-no-files-found: warn
+          retention-days: 14
