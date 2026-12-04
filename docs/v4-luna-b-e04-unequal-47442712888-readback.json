@@ -1,0 +1,852 @@
+{
+  "run": 47442712888,
+  "source": "713e915fc14f38c064599f8a90493be2cc160c35",
+  "harness": "ec644074dee6bc6184cf2d4e5c4f99aaaa7665a4",
+  "browser": "158.0.8127.88",
+  "statuses": {
+    "web": "NATIVE_HOLD_REQUIRES_REVIEW",
+    "file": "SCOPED_NATIVE_NOT_STRICT",
+    "strict": false,
+    "retention": "Selected exact original bytes retained on this branch; remaining standalone HTML and exact web build retained in raw Actions archives."
+  },
+  "downloadedArchives": [
+    {
+      "id": 15899120011,
+      "name": "v4-e04-unequal-exact-web-dist",
+      "size": 20629255,
+      "digest": "sha256:6862c009ee4552591dd71646791b6bffab60a40159368632749836dc4daeb5a4",
+      "expired": false,
+      "recomputedSHA256": "6862c009ee4552591dd71646791b6bffab60a40159368632749836dc4daeb5a4",
+      "recomputedCRCEntries": 647,
+      "build": {
+        "source": "713e915fc14f38c064599f8a90493be2cc160c35",
+        "harness": "ec644074dee6bc6184cf2d4e5c4f99aaaa7665a4",
+        "run": "47442712888",
+        "files": 646,
+        "indexSha256": "e94c3494ad844afb258c1381dc5d2a11a399b802155cd0dc7daef1d92475f9b0",
+        "distSha256": "ae9bb56d6e11840f2dea5ff65c0ed5feae9fb6ace7f5d6fd0a642356ebd9c5d5"
+      }
+    },
+    {
+      "id": 15898592070,
+      "name": "v4-e04-unequal-actual-web-ec644074dee6bc6184cf2d4e5c4f99aaaa7665a4",
+      "size": 3590137,
+      "digest": "sha256:f7f0b49af2c60a9d2ea404295ae7711322633489005dfd2505a20920aa946fc2",
+      "expired": false,
+      "recomputedSHA256": "f7f0b49af2c60a9d2ea404295ae7711322633489005dfd2505a20920aa946fc2",
+      "recomputedCRCEntries": 13,
+      "files": {
+        "4K-projector-direct-physical-visual.png": [
+          326732,
+          "24d0891624d486310747509bef78f0c72a3b19e3ea12403ebd304036ef2d5c9c"
+        ],
+        "actual-native-unequal-worksheet.png": [
+          7432,
+          "8e7be6fdfce1f71b9949486f87ff2194d5bd60807bea0f5c428c66deacb9780c"
+        ],
+        "actual-unequal-3d-held.png": [
+          348210,
+          "b04ea717a7e5748e46825e9d506fe853b7452afb1e461783318ebd3e3e1ca4b0"
+        ],
+        "actual-unequal-3d-return-same-state.png": [
+          548369,
+          "94427b48ea67b46ac226b35784d9259b13a07c8b903d99d2c939efc0350623fa"
+        ],
+        "actual-unequal-3d-teacher-orbit.png": [
+          340470,
+          "2846cca84fdaa616edf734d519999b4dc2bb59ff89fa7bcdcbb61e63bb55752b"
+        ],
+        "actual-unequal-rod1-reference-paused.png": [
+          549236,
+          "0d22961e3afa2c1fc062569a6759326fde535aafb212690678a9f875b0bf0e5c"
+        ],
+        "actual-unequal-separate-axis.png": [
+          548009,
+          "052a3fca866c355067059163526487578ddb7acd3001fc502e38ee779fedf05b"
+        ],
+        "actual-unequal-shared-axis.png": [
+          548840,
+          "75327dad24a8055a478997293edb4f693a9b5267ba06d9c9836c98bdd792e5af"
+        ],
+        "compact-initial-physical-visual.png": [
+          394654,
+          "2da5e40241b027036fa7cabc228a8d0c14f323b03230c1e2f5410145e3cbd72f"
+        ],
+        "font.txt": [
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        "native-unequal-two-rods-held.svg": [
+          7863,
+          "3ede053e53583eec78f556b838d712a7264aa0822d943f3ad6c68a158f52e11f"
+        ],
+        "report.json": [
+          234504,
+          "a6d1682c30a4e175c68af63fbb097bca075c5f81623cfd3bfcec867b58328eef"
+        ],
+        "web-typecheck.txt": [
+          97,
+          "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c"
+        ]
+      }
+    },
+    {
+      "id": 15896894009,
+      "name": "v4-e04-unequal-actual-file-ec644074dee6bc6184cf2d4e5c4f99aaaa7665a4",
+      "size": 1516011,
+      "digest": "sha256:d1285da6ccb1cd86659dbae068c5234201914ccda70350d4ea8f1c65e4944866",
+      "expired": false,
+      "recomputedSHA256": "d1285da6ccb1cd86659dbae068c5234201914ccda70350d4ea8f1c65e4944866",
+      "recomputedCRCEntries": 6,
+      "files": {
+        "actual-file-unequal-mixed-units-step.png": [
+          180962,
+          "390335035b440af27cd13bba4e3fd06b3c0c0e3e8e40f50d0df4233d1c7291d3"
+        ],
+        "actual-file-unequal-stock-opening.png": [
+          170788,
+          "76f97257f707fc5645e6d4f1436350fe1822f41f18e0ced54e36993efda559d9"
+        ],
+        "em-induction-double-rod.html": [
+          2170460,
+          "5d046c2fb3464c012bba9bfc82406d8c0da3b5de13fa065cd2c0ad74246a5508"
+        ],
+        "export.log": [
+          159,
+          "4cd9c02e975db447440a0eb9fb737e95a7e538683739867b583114a2a5d57924"
+        ],
+        "font.txt": [
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        "report.json": [
+          18905,
+          "7361e2ca27e0ab308f6d91446739cb8fd9a653e8b6c69e9f5b52dea0f3218736"
+        ]
+      }
+    }
+  ],
+  "trueGraph": {
+    "held": {
+      "t": 0.13333333333333333,
+      "rodMode": "double",
+      "x1": 2.011257230863683,
+      "x2": 0.32207610246965007,
+      "v1": 3.6758579716004993,
+      "v2": 0.32414202839950007,
+      "current": 2.529926609328539,
+      "railWidth": 1.2,
+      "railWidth2": 0.6,
+      "magneticB": 1.5
+    },
+    "events": [
+      [
+        true,
+        1278.699999999997
+      ],
+      [
+        true,
+        1336.5
+      ],
+      [
+        true,
+        1387.8999999999942
+      ],
+      [
+        true,
+        1436.5999999999913
+      ],
+      [
+        true,
+        1486.5
+      ],
+      [
+        true,
+        1536.199999999997
+      ],
+      [
+        true,
+        1585.8999999999942
+      ],
+      [
+        true,
+        1636.0999999999913
+      ]
+    ],
+    "physics": {
+      "D": 4.216544348880899,
+      "weightedMomentum": 4.8,
+      "ordinaryMomentum": 7.675857971600498
+    },
+    "curves": {
+      "shared": {
+        "last": {
+          "t": 0.13333333333333333,
+          "a": 3.6758579716004993,
+          "b": 0.32414202839950007
+        },
+        "count": 9,
+        "names": [
+          "杆 1 速度 v₁ (m/s) · 点击切换",
+          "杆 2 速度 v₂ (m/s) · 点击切换"
+        ],
+        "curves": [
+          [
+            "#38bdf8",
+            9
+          ],
+          [
+            "#38bdf8",
+            9
+          ],
+          [
+            "#f472b6",
+            9
+          ],
+          [
+            "#f472b6",
+            9
+          ]
+        ]
+      },
+      "separate": {
+        "last": {
+          "t": 0.13333333333333333,
+          "a": 3.6758579716004993,
+          "b": 2.529926609328539
+        },
+        "count": 9,
+        "names": [
+          "杆 1 速度 v₁ (m/s) · 点击切换",
+          "回路电流 I (A) · 点击切换"
+        ],
+        "curves": [
+          [
+            "#38bdf8",
+            9
+          ],
+          [
+            "#38bdf8",
+            9
+          ],
+          [
+            "#fbbf24",
+            9
+          ],
+          [
+            "#fbbf24",
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "trueOrdinary3D": {
+    "projected": {
+      "kind": "actual native three-stage software browser",
+      "canvas": [
+        49,
+        49,
+        1230,
+        670,
+        1230,
+        670
+      ],
+      "currentMode": 0,
+      "data": {
+        "bounds": {
+          "left": 283.3799282263964,
+          "right": 981.8759683692546,
+          "top": 155.16622959644297,
+          "bottom": 633.1422593675983,
+          "visible": true
+        },
+        "safe": null,
+        "viewport": {
+          "width": 1230,
+          "height": 670
+        },
+        "points": 704,
+        "automatic": false,
+        "animating": false
+      },
+      "panel": [
+        996,
+        70,
+        1268,
+        708
+      ]
+    },
+    "after": {
+      "kind": "actual native three-stage software browser",
+      "canvas": [
+        49,
+        49,
+        1230,
+        670,
+        1230,
+        670
+      ],
+      "currentMode": 0,
+      "data": {
+        "bounds": {
+          "left": 253.8922349993674,
+          "right": 956.2095462450737,
+          "top": 169.6570335114954,
+          "bottom": 593.195044847733,
+          "visible": true
+        },
+        "safe": null,
+        "viewport": {
+          "width": 1230,
+          "height": 670
+        },
+        "points": 704,
+        "automatic": false,
+        "animating": false
+      },
+      "panel": [
+        996,
+        70,
+        1268,
+        708
+      ]
+    },
+    "held": {
+      "t": 0.13333333333333333,
+      "rodMode": "double",
+      "x1": 2.011257230863683,
+      "x2": 0.32207610246965007,
+      "v1": 3.6758579716004993,
+      "v2": 0.32414202839950007,
+      "current": 2.529926609328539,
+      "railWidth": 1.2,
+      "railWidth2": 0.6,
+      "magneticB": 1.5
+    },
+    "events": [
+      {
+        "k": "pointerdown",
+        "trusted": true
+      },
+      {
+        "k": "pointermove",
+        "trusted": true
+      },
+      {
+        "k": "pointermove",
+        "trusted": true
+      },
+      {
+        "k": "pointermove",
+        "trusted": true
+      },
+      {
+        "k": "pointermove",
+        "trusted": true
+      },
+      {
+        "k": "pointermove",
+        "trusted": true
+      },
+      {
+        "k": "pointermove",
+        "trusted": true
+      },
+      {
+        "k": "pointermove",
+        "trusted": true
+      },
+      {
+        "k": "pointermove",
+        "trusted": true
+      },
+      {
+        "k": "pointerup",
+        "trusted": true
+      }
+    ],
+    "returnedState": {
+      "D": 4.216544348880899,
+      "weightedMomentum": 4.8,
+      "ordinaryMomentum": 7.675857971600498
+    },
+    "notStory": true,
+    "railFieldBaseOverlayHOLD": true
+  },
+  "trueHeldReference": {
+    "before": {
+      "width": 1232,
+      "height": 672,
+      "scale": 1.1780753968253967,
+      "offsetX": -78.40000000000002,
+      "offsetY": -70.56,
+      "bounds": {
+        "left": 55.49999999999994,
+        "right": 896.5,
+        "top": 60.44,
+        "bottom": 419.44
+      },
+      "safe": {
+        "left": 30,
+        "right": 931,
+        "top": 28,
+        "bottom": 486
+      }
+    },
+    "after": {
+      "width": 1232,
+      "height": 672,
+      "scale": 1.1780753968253967,
+      "offsetX": -154.40000000000003,
+      "offsetY": -70.56,
+      "bounds": {
+        "left": -20.500000000000057,
+        "right": 820.5,
+        "top": 60.44,
+        "bottom": 419.44
+      },
+      "safe": {
+        "left": 30,
+        "right": 931,
+        "top": 28,
+        "bottom": 486
+      }
+    },
+    "returnedExact": true,
+    "bodyBefore": [
+      {
+        "box": [
+          546,
+          139.44,
+          558,
+          391.44
+        ],
+        "worldH": 1.2,
+        "x": 552
+      },
+      {
+        "box": [
+          225.05558560513373,
+          196.44,
+          237.05558560513373,
+          334.44
+        ],
+        "worldH": 0.6,
+        "x": 231.05558560513373
+      }
+    ],
+    "bodyAfter": [
+      {
+        "box": [
+          470,
+          139.44,
+          482,
+          391.44
+        ],
+        "worldH": 1.2,
+        "x": 476
+      },
+      {
+        "box": [
+          149.05558560513373,
+          196.44,
+          161.05558560513373,
+          334.44
+        ],
+        "worldH": 0.6,
+        "x": 155.05558560513373
+      }
+    ]
+  },
+  "trueWorksheet": {
+    "download": "native-unequal-two-rods-held.svg",
+    "sha": "3ede053e53583eec78f556b838d712a7264aa0822d943f3ad6c68a158f52e11f",
+    "bytes": 7863,
+    "parts": {
+      "rods": [
+        {
+          "x": 411.84,
+          "h": 155.51999999999998,
+          "ys": [
+            267.76,
+            112.24
+          ]
+        },
+        {
+          "x": 192.922,
+          "h": 77.75999999999999,
+          "ys": [
+            228.88,
+            151.12
+          ]
+        }
+      ],
+      "rails": [
+        {
+          "x1": "81.36",
+          "y1": "228.88",
+          "x2": "302.381",
+          "y2": "228.88",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "302.381",
+          "y1": "228.88",
+          "x2": "302.381",
+          "y2": "267.76",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "302.381",
+          "y1": "267.76",
+          "x2": "638.64",
+          "y2": "267.76",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "81.36",
+          "y1": "151.12",
+          "x2": "302.381",
+          "y2": "151.12",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "302.381",
+          "y1": "151.12",
+          "x2": "302.381",
+          "y2": "112.24",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "302.381",
+          "y1": "112.24",
+          "x2": "638.64",
+          "y2": "112.24",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        }
+      ],
+      "arrows": [
+        {
+          "x1": "411.84",
+          "y1": "210.736",
+          "x2": "411.84",
+          "y2": "169.264",
+          "stroke": "#111827",
+          "stroke-width": "1.8",
+          "marker-end": "url(#pf-arrow)"
+        },
+        {
+          "x1": "192.922",
+          "y1": "169.264",
+          "x2": "192.922",
+          "y2": "210.736",
+          "stroke": "#111827",
+          "stroke-width": "1.8",
+          "marker-end": "url(#pf-arrow)"
+        }
+      ]
+    },
+    "checkedFieldSignature": "42 diagonal strokes of 1.2px width, each delta≈0.040px; symbols rendered as points and did not show field direction",
+    "returnExact": true
+  },
+  "trueDisconnected": {
+    "time": 0.016666666666666666,
+    "html": [
+      2170460,
+      "5d046c2fb3464c012bba9bfc82406d8c0da3b5de13fa065cd2c0ad74246a5508"
+    ],
+    "plots": [
+      {
+        "t": 0.016666666666666666,
+        "a": 3.9571480380601183,
+        "b": 0.04285196193988209,
+        "channelA": "v1",
+        "channelB": "v2",
+        "count": 2
+      },
+      {
+        "t": 0.016666666666666666,
+        "a": 3.9571480380601183,
+        "b": 2.833719881104927,
+        "channelA": "v1",
+        "channelB": "current",
+        "count": 2
+      }
+    ],
+    "noNetworkRequests": true,
+    "resetExact": true
+  },
+  "visuallyReadHolds": {
+    "formulaMissing": [
+      "\\begin{aligned}\\mathcal{E}_{\\rm mot}&=B(L_1v_1-L_2v_2)\\\\ |F_{\\text{安},1}|&=|BIL_1|\\\\ |F_{\\text{安},2}|&=|BIL_2|\\end{aligned}",
+      "\\begin{aligned}\\mathcal{E}_{\\rm mot}&=6.32\\text{ V}\\\\ I&=2.53\\text{ A}\\\\ |F_{\\text{安},1}|&=4.55\\text{ N}\\\\ |F_{\\text{安},2}|&=2.28\\text{ N}\\end{aligned}",
+      "K=\\tfrac12m_1v_1^2+\\tfrac12m_2v_2^2",
+      "\\begin{aligned}v_1&=3.676\\text{ m/s}\\\\v_2&=0.324\\text{ m/s}\\\\K&=13.564\\text{ J}\\\\Q&=2.436\\text{ J}\\end{aligned}"
+    ],
+    "markedHeldLabel": {
+      "text": "F安 = 4.55 N",
+      "font": "600 17px system-ui, sans-serif",
+      "box": [
+        416.2163543701172,
+        267.311875,
+        530.7724609375,
+        284.311875
+      ],
+      "minMarkGap": -2.828125,
+      "areaCrossContact": 26.584374999999937,
+      "nearest": [
+        {
+          "box": [
+            471.2999999999999,
+            260.74,
+            480.6999999999999,
+            270.14
+          ],
+          "diagonals": [
+            [
+              471.9999999999999,
+              261.44
+            ],
+            [
+              479.9999999999999,
+              269.44
+            ],
+            [
+              479.9999999999999,
+              261.44
+            ],
+            [
+              471.9999999999999,
+              269.44
+            ]
+          ],
+          "color": "#94a3b8"
+        }
+      ]
+    },
+    "marked4kLabel": {
+      "text": "F安 = 5.18 N",
+      "font": "600 27px system-ui, sans-serif",
+      "box": [
+        1489.5660318591902,
+        1084.778125,
+        1671.449286864073,
+        1111.778125
+      ],
+      "minMarkGap": -4.234375,
+      "areaCrossContact": 30.637950057179353,
+      "nearest": [
+        {
+          "box": [
+            1487.4015625,
+            1079.6125,
+            1496.8015625,
+            1089.0125
+          ],
+          "diagonals": [
+            [
+              1488.1015625,
+              1080.3125
+            ],
+            [
+              1496.1015625,
+              1088.3125
+            ],
+            [
+              1496.1015625,
+              1080.3125
+            ],
+            [
+              1488.1015625,
+              1088.3125
+            ]
+          ],
+          "color": "#64748b"
+        }
+      ]
+    }
+  },
+  "retained": [
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/4K-projector-direct-physical-visual.png",
+      "from": 15898592070,
+      "filename": "4K-projector-direct-physical-visual.png",
+      "bytes": 326732,
+      "sha256": "24d0891624d486310747509bef78f0c72a3b19e3ea12403ebd304036ef2d5c9c",
+      "gitBlob": "fe276c54e27baf3bd352282eb2de1d8d92ae7301"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/actual-native-unequal-worksheet.png",
+      "from": 15898592070,
+      "filename": "actual-native-unequal-worksheet.png",
+      "bytes": 7432,
+      "sha256": "8e7be6fdfce1f71b9949486f87ff2194d5bd60807bea0f5c428c66deacb9780c",
+      "gitBlob": "79f5d92d8677a3b9833a5db5e16e4557cea41c86"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/actual-unequal-3d-held.png",
+      "from": 15898592070,
+      "filename": "actual-unequal-3d-held.png",
+      "bytes": 348210,
+      "sha256": "b04ea717a7e5748e46825e9d506fe853b7452afb1e461783318ebd3e3e1ca4b0",
+      "gitBlob": "d6d6f83608ea8863c63d874ba9e4e2b7d2c06504"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/actual-unequal-3d-return-same-state.png",
+      "from": 15898592070,
+      "filename": "actual-unequal-3d-return-same-state.png",
+      "bytes": 548369,
+      "sha256": "94427b48ea67b46ac226b35784d9259b13a07c8b903d99d2c939efc0350623fa",
+      "gitBlob": "52ef232b1e0943e195909d6bce9792823d61a930"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/actual-unequal-3d-teacher-orbit.png",
+      "from": 15898592070,
+      "filename": "actual-unequal-3d-teacher-orbit.png",
+      "bytes": 340470,
+      "sha256": "2846cca84fdaa616edf734d519999b4dc2bb59ff89fa7bcdcbb61e63bb55752b",
+      "gitBlob": "5bfef59aa03a6a2d7d98d90199f84e6a4ae3b03a"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/actual-unequal-rod1-reference-paused.png",
+      "from": 15898592070,
+      "filename": "actual-unequal-rod1-reference-paused.png",
+      "bytes": 549236,
+      "sha256": "0d22961e3afa2c1fc062569a6759326fde535aafb212690678a9f875b0bf0e5c",
+      "gitBlob": "475919c61d5260e4a592325efe1ee5fd0ed47446"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/actual-unequal-separate-axis.png",
+      "from": 15898592070,
+      "filename": "actual-unequal-separate-axis.png",
+      "bytes": 548009,
+      "sha256": "052a3fca866c355067059163526487578ddb7acd3001fc502e38ee779fedf05b",
+      "gitBlob": "8e6066df1eb1be306d3f04bad051caa40b81cb1e"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/actual-unequal-shared-axis.png",
+      "from": 15898592070,
+      "filename": "actual-unequal-shared-axis.png",
+      "bytes": 548840,
+      "sha256": "75327dad24a8055a478997293edb4f693a9b5267ba06d9c9836c98bdd792e5af",
+      "gitBlob": "27223ee39917a35ed35f795e04444e2384b52377"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/compact-initial-physical-visual.png",
+      "from": 15898592070,
+      "filename": "compact-initial-physical-visual.png",
+      "bytes": 394654,
+      "sha256": "2da5e40241b027036fa7cabc228a8d0c14f323b03230c1e2f5410145e3cbd72f",
+      "gitBlob": "f5fa970cf28889a2f0874484f0948b3529fb0455"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/font.txt",
+      "from": 15898592070,
+      "filename": "font.txt",
+      "bytes": 17,
+      "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+      "gitBlob": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/native-unequal-two-rods-held.svg",
+      "from": 15898592070,
+      "filename": "native-unequal-two-rods-held.svg",
+      "bytes": 7863,
+      "sha256": "3ede053e53583eec78f556b838d712a7264aa0822d943f3ad6c68a158f52e11f",
+      "gitBlob": "14f8096aec08ce4479cd4848d21ff2aa4482bd21"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/report.json",
+      "from": 15898592070,
+      "filename": "report.json",
+      "bytes": 234504,
+      "sha256": "a6d1682c30a4e175c68af63fbb097bca075c5f81623cfd3bfcec867b58328eef",
+      "gitBlob": "ba26d3b4f69f8f470f660893638bc0c3a31452f5"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/web-typecheck.txt",
+      "from": 15898592070,
+      "filename": "web-typecheck.txt",
+      "bytes": 97,
+      "sha256": "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c",
+      "gitBlob": "311e27ed69671225a3095a0ff64911b56e09a4c4"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-file/actual-file-unequal-mixed-units-step.png",
+      "from": 15896894009,
+      "filename": "actual-file-unequal-mixed-units-step.png",
+      "bytes": 180962,
+      "sha256": "390335035b440af27cd13bba4e3fd06b3c0c0e3e8e40f50d0df4233d1c7291d3",
+      "gitBlob": "06b7004708e46eeb8673d2f32eaa3669a90012d7"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-file/actual-file-unequal-stock-opening.png",
+      "from": 15896894009,
+      "filename": "actual-file-unequal-stock-opening.png",
+      "bytes": 170788,
+      "sha256": "76f97257f707fc5645e6d4f1436350fe1822f41f18e0ced54e36993efda559d9",
+      "gitBlob": "66891ac0c2b5b86bbdff852052f6e2e2e00c001f"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-file/export.log",
+      "from": 15896894009,
+      "filename": "export.log",
+      "bytes": 159,
+      "sha256": "4cd9c02e975db447440a0eb9fb737e95a7e538683739867b583114a2a5d57924",
+      "gitBlob": "7278aecdcfb3a12c6fcd7b2c9989b1e63aea4ba9"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-file/font.txt",
+      "from": 15896894009,
+      "filename": "font.txt",
+      "bytes": 17,
+      "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+      "gitBlob": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-file/report.json",
+      "from": 15896894009,
+      "filename": "report.json",
+      "bytes": 18905,
+      "sha256": "7361e2ca27e0ab308f6d91446739cb8fd9a653e8b6c69e9f5b52dea0f3218736",
+      "gitBlob": "94328a45e3a566cd49f2a2af01e9e75c84a0efad"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/held-1280-cross-touches-4-pixel-crop.png",
+      "from": 15898592070,
+      "filename": "actual-unequal-separate-axis.png",
+      "bytes": 10063,
+      "sha256": "e8d71f78aa6cd245202fd2f6135eeb6bd638ca907e09e1a632da6d73c12846c1",
+      "gitBlob": "35da7ea85e788431e10b8a445b7ec7d1cee58590",
+      "crop": [
+        420,
+        290,
+        590,
+        355
+      ],
+      "rawOriginalPreserved": true
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r1-web/projected-UHD-cross-touches-F-pixel-crop.png",
+      "from": 15898592070,
+      "filename": "4K-projector-direct-physical-visual.png",
+      "bytes": 13681,
+      "sha256": "138ff6f5941a1bdfd92e2891c6615f1d4246e50ce74e2ab7b9a88bc63b282eb3",
+      "gitBlob": "43c71348d3f4ad984fe81975ee5bef1454696644",
+      "crop": [
+        1465,
+        1050,
+        1695,
+        1140
+      ],
+      "rawOriginalPreserved": true
+    }
+  ]
+}
