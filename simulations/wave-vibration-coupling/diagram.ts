@@ -170,8 +170,22 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
   }
   return marks;
 }
+function isStockSlopePrint(p:WaveCouplingParams) {
+  return p.mode==='transverse' && p.direction==='right' && p.causalFront===false
+    && p.amplitude===.6 && p.frequency===.8 && p.wavelength===2.4 && p.probeX===1.5;
+}
+function printSlopeCaption(q:DiagramPrimitive,p:WaveCouplingParams):DiagramPrimitive {
+  if(q.kind!=='text')return q;
+  const a=extent(p);
+  // Keep both curves and their tick marks in world coordinates. Only move
+  // the stock print's text into separate lanes for the entire physical cycle.
+  if(q.y===-.24&&q.x>=-4&&q.x<=4&&Number.isInteger(q.x)&&q.text===String(q.x))return {...q,y:-a-.20};
+  if(q.x===-.34&&Math.abs(q.y)===a&&q.text===q.y.toFixed(2))return {...q,x:-4.25};
+  return q;
+}
 export function waveExport(s:WaveCouplingState,p:WaveCouplingParams):DiagramIR{
-  return {width:1000,height:640,viewBox:waveDiagramBounds(p),title:p.mode==='doppler'?'运动波源因果波前与马赫包络':p.mode==='interference'?'双波源等相位波前及干涉条纹':p.mode==='standing'?'驻波波节、包络与质点振动':'行波空间波形与实际质点采样',primitives:waveDiagramScene(s,p).filter(m=>m.primitive.kind!=='text'||!m.primitive.text.startsWith('屏幕热色')).map(m=>m.primitive),metadata:{model:'wave-vibration-coupling',mode:p.mode,t:String(s.t),notes:'二维等幅标量波示意；空间图 y(x,t) 与时间图 yP(t) 各有坐标。导出保留等相位线和条纹，不含瞬时位移热图。'}};
+  const stock=isStockSlopePrint(p);
+  return {width:1000,height:640,viewBox:waveDiagramBounds(p),title:p.mode==='doppler'?'运动波源因果波前与马赫包络':p.mode==='interference'?'双波源等相位波前及干涉条纹':p.mode==='standing'?'驻波波节、包络与质点振动':'行波空间波形与实际质点采样',primitives:waveDiagramScene(s,p).filter(m=>m.primitive.kind!=='text'||!m.primitive.text.startsWith('屏幕热色')).map(m=>stock?printSlopeCaption(m.primitive,p):m.primitive),metadata:{model:'wave-vibration-coupling',mode:p.mode,t:String(s.t),notes:'二维等幅标量波示意；空间图 y(x,t) 与时间图 yP(t) 各有坐标。导出保留等相位线和条纹，不含瞬时位移热图。'}};
 }
 type Safe={left:number;right:number;top:number;bottom:number};
 export function fitWaveViewport(p:WaveCouplingParams,v:Viewport,safe:Safe):Viewport|null{

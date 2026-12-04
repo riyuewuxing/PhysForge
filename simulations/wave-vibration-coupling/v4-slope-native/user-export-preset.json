@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "wave-vibration-coupling",
+  "title": "机械波与质点振动双图联动 · 干涉与多普勒",
+  "params": {
+    "mode": "transverse",
+    "amplitude": 0.6,
+    "frequency": 0.8,
+    "wavelength": 2.4,
+    "direction": "right",
+    "causalFront": false,
+    "probeX": 1.5,
+    "probeY": 1,
+    "sourceSeparation": 4,
+    "phaseDiffDeg": 0,
+    "sourceSpeedRatio": 0.45
+  },
+  "visibleLayers": [
+    "waveform",
+    "slopeGhost",
+    "probeParticle",
+    "vibrationGraph"
+  ]
+}
