@@ -1618,7 +1618,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const directBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const hud=lcStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
         const bottom=lcStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
-        lcSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        const title=lcStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+        lcSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
       const safe=lcSafeRef.current!.safe;
       if(fresh||!model.lcBoundsFit(v,safe)){

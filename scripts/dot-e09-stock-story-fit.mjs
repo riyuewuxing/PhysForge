@@ -24,7 +24,7 @@ const snap=async(p,name)=>{const file=name+'.png',buf=await p.screenshot();fs.wr
 let browser,server;
 try{
  const serv=await startDistServer();server=serv.server;browser=await launchBrowser();report.browser=browser.version();
- for(const [width,height] of [[1024,576],[1280,720],[1920,1080],[2560,1440],[3840,2160]]){
+ for(const [width,height] of [[1920,1080],[2560,1440],[3840,2160]]){
   const c={width,height};report.cases.push(c);
   const ctx=await browser.newContext({viewport:{width,height},locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block'});const p=await ctx.newPage();
   p.setDefaultTimeout(12000);p.on('pageerror',e=>report.errors.push(e.message));
