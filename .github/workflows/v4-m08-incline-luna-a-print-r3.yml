@@ -1,4 +1,4 @@
-name: V4 M08 exact inclined classroom worksheet caption clearance
+name: V4 M08 exact inclined classroom worksheet caption clearance R4
 on:
   push:
     branches: ['cloud/v4-dot-luna-a-m08-incline-sep']
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-m08-incline-print-r3-native
+          name: v4-m08-incline-print-r4-native
           path: artifacts/v4-m08-incline-print-r3/
           if-no-files-found: warn
           retention-days: 30

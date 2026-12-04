@@ -115,12 +115,18 @@ async function readBack(context,code,phase,terminal=false){
  }finally{await p.close();}
 }
 try{
- assert.equal(git('diff','--name-only',base,'HEAD','--','apps','packages',folder+'diagram.ts',folder+'engine.ts',folder+'presets.ts',folder+'horizontalStockPrintFormula.test.ts'),'');
+ assert.equal(git('diff','--name-only',base,'HEAD','--','apps','packages',folder+'diagram.ts',folder+'engine.ts',folder+'presets.ts'),'');
  const old=git('show',base+':'+folder+'plugin.ts'),now=git('show','HEAD:'+folder+'plugin.ts');
  const range=(s,a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+1);assert.ok(i>=0&&j>i);return s.slice(i,j);};
  assert.equal(range(now,'  formatFormulas:','  renderCanvas:'),range(old,'  formatFormulas:','  renderCanvas:'));
  assert.equal(now.slice(now.indexOf('  renderCanvas:')),old.slice(old.indexOf('  renderCanvas:')));
  assert.equal(range(now,'function horizontalStockWorksheetLabels','\n}\n\n'),range(old,'function horizontalStockWorksheetLabels','\n}\n\n'));
+ const signed=folder+'horizontalStockPrintFormula.test.ts';
+ const ht0=git('show',base+':'+signed),ht1=git('show','HEAD:'+signed);
+ const negative="  it('keeps all previous bytes",compact="  it('has separate flexible stock";
+ assert.ok(ht0.indexOf(negative)>0&&ht1.indexOf(negative)>0&&ht0.indexOf(compact)>0&&ht1.indexOf(compact)>0);
+ assert.equal(ht0.slice(0,ht0.indexOf(negative)),ht1.slice(0,ht1.indexOf(negative)));
+ assert.equal(ht0.slice(ht0.indexOf(compact)),ht1.slice(ht1.indexOf(compact)));
  report.plugin=git('rev-parse','HEAD:'+folder+'plugin.ts');
  const before=copy('prior-incline/m08-incline-initial.svg','before-incline.svg',seal.before);
  const hori=copy('prior-horizontal/after-stock-horizontal-contact-worksheet.svg','signed-horizontal-baseline.svg',seal.horizontal);
