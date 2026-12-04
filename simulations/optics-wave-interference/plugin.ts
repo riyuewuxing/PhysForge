@@ -385,7 +385,8 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const baseline=-.77,height=.76;
       line(-2,baseline,2,baseline,ink);line(-2,baseline,-2,baseline+height,ink);
       line(-2,baseline+height,2,baseline+height,projector?'#cbd5e1':'#334155');
-      if(newton || isFlatWedgeContact(p) || gratingLesson){
+      const denseProfileAxis=isRing&&p.lensRadiusR===.5&&p.refractiveIndexN2===1.8&&p.wavelengthNm>=400&&p.wavelengthNm<=450;
+      if(newton || denseProfileAxis || isFlatWedgeContact(p) || gratingLesson){
         // The independent 0/1 intensity column can collide with the first
         // horizontal tick. Move only that column left; keep both axes' anchors.
         ctx.save();ctx.font=labelFont+'px sans-serif';

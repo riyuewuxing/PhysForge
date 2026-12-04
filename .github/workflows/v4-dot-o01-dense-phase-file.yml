@@ -29,7 +29,7 @@ jobs:
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-o01-dense-phase-file.yml|scripts/dot-o01-dense-phase-file.mjs) ;;
+              .github/workflows/v4-dot-o01-dense-phase-file.yml|scripts/dot-o01-dense-phase-file.mjs|simulations/optics-wave-interference/plugin.ts) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done
@@ -106,7 +106,7 @@ jobs:
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-o01-dense-phase-file.yml|scripts/dot-o01-dense-phase-file.mjs) ;;
+              .github/workflows/v4-dot-o01-dense-phase-file.yml|scripts/dot-o01-dense-phase-file.mjs|simulations/optics-wave-interference/plugin.ts) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done

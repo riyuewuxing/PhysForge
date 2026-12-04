@@ -38,10 +38,12 @@ async function actual(p,w,phase,name){
  const canvas=await t(p,cv).evaluate(async d=>{
    const raw=d.getContext('2d').getImageData(0,0,d.width,d.height).data;
    const sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',raw))].map(x=>x.toString(16).padStart(2,'0')).join('');
-   return {sha,backing:[d.width,d.height],t:JSON.parse(d.dataset.waveOpticsRendered).t};
+   return {sha,backing:[d.width,d.height],t:JSON.parse(d.dataset.waveOpticsRendered).t,axisTicks:window.__denseTickInk?.get(d)??[]};
  });
  const image=await shot(p,name);result.observed.push({s,a,formulas,canvas,image});
  assert.ok(formulas.some(e=>/r_/.test(e)),'actual displayed Newton formula');
+ const ticks=canvas.axisTicks;assert.deepEqual(ticks.map(x=>x.t),['-5.0','-2.5','0.0','2.5','5.0']);
+ assert.ok(Math.max(...ticks.map(x=>x.y))-Math.min(...ticks.map(x=>x.y))<=.6,'physical profile ticks share one visible reading row: '+JSON.stringify(ticks));
  if(formulas.some(f=>f.includes('\\delta=')))assert.ok(formulas.some(f=>f.includes('\\delta='+pi)));
  return result.observed.at(-1);
 }
@@ -51,6 +53,16 @@ try{
  browser=await launchBrowser();const ctx=await browser.newContext({viewport:{width:1280,height:800},offline,deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',acceptDownloads:true});
  await ctx.addInitScript(()=>{
   window.__denseChanges=[];
+  const cp=CanvasRenderingContext2D.prototype,ink=new WeakMap();window.__denseTickInk=ink;
+  for(const k of ['clearRect','fillRect']){const prev=cp[k];cp[k]=function(x,y,w,h){
+   const c=this.canvas,a=this.getTransform();if(['simulation-canvas','sf-canvas'].includes(c.dataset.testid)&&x===0&&y===0&&w*a.a>=c.width-2&&h*a.d>=c.height-2)ink.set(c,[]);
+   return prev.apply(this,arguments);
+  };}
+  const draw=cp.fillText;cp.fillText=function(t,x,y){
+    const c=this.canvas;if(['simulation-canvas','sf-canvas'].includes(c.dataset.testid)&&/^[−-]?(?:5\.0|2\.5|0\.0)$/.test(String(t))){
+     const a=this.getTransform(),q=ink.get(c)??[];q.push({t:t.replace('−','-'),x:a.a*x+a.e,y:a.d*y+a.f});ink.set(c,q);}
+    return draw.apply(this,arguments);
+  };
   for(const k of ['change','input'])document.addEventListener(k,e=>{
    if(e.target instanceof HTMLInputElement)window.__denseChanges.push({k,id:e.target.id,kind:e.target.type,value:e.target.type==='checkbox'?e.target.checked:e.target.value,trusted:e.isTrusted});
   },true);
