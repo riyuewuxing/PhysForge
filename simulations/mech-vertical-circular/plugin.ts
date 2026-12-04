@@ -195,6 +195,15 @@ function renderVerticalCanvas(ctx:CanvasRenderingContext2D,s:VerticalCircularSta
         // A point mass has no physical radius; this is a legible display mark.
         const drawR=q.kind==='circle'&&q.fill?Math.max((role==='ball'?5:3)*mark,r):r;
         ctx.beginPath();ctx.arc(c.x,c.y,drawR,start,end,q.kind==='arc');
+        // The outer convex dome is a solid support, not an inner track or
+        // a second trajectory. Fill only the interior of its existing arc;
+        // the physical contact radius and all subsequent strokes stay exact.
+        if(q.kind==='arc'&&role==='track'&&p.trackMode==='outer-dome'&&drawR>0){
+          const surface=ctx.createLinearGradient(c.x,c.y-drawR,c.x,c.y);
+          surface.addColorStop(0,paper?'#d9e4ec':'#35485b');
+          surface.addColorStop(1,paper?'#f2f5f8':'#18222e');
+          ctx.fillStyle=surface;ctx.fill();ctx.fillStyle=color;
+        }
         if(q.kind==='circle'&&q.fill){
           physicalObstacles.push({...c,width:2*drawR+6*mark,height:2*drawR+6*mark});
           if(role==='ball'&&!paper){ctx.shadowBlur=11;ctx.shadowColor=color;}ctx.fill();
