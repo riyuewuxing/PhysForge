@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "scope": "S04 slingshot-trailing-speedup only, normalized local two-body educational scenario. No real navigation/mission claim, no prograde or leading strict promotion.",
+  "strictBefore": 61,
+  "strictAfter": 62,
+  "remaining": 196,
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "proof": "Actual paused initial, approach, periapsis, late separation, held/reset/return views. True stock trailing case; no default extrapolation to other modes."
+    },
+    "B": {
+      "status": "PASS",
+      "docs": [
+        "v4-s04-dot-paused-47384100952-readback.json",
+        "v4-s04-dot-trailing-controls-framing-47388468892-readback.json",
+        "v4-s04-dot-uhd-label-47389357061-readback.json"
+      ],
+      "scope": "1024×576 DPR2, current 1280 with scroll/controls, held 1920, 2560, 3840 exact state plus dark 4K and alternate projector in model sibling modes. Card and stage don't intersect; F measured if used."
+    },
+    "C": {
+      "status": "PASS",
+      "proof": "Normalized local two-body analytic periapsis r*=0.126363696653, t*=4.890463544. Actual browser closest sample at t*=4.895833333 and r*=0.126531284; trailing ΔK≈+0.20134009 and relative-speed residual 2.73e−11, healthy finite departure. Legacy analytically calibrated trace and actual D revalidated."
+    },
+    "D": {
+      "status": "PASS",
+      "proof": "Real Chrome compositor-sourced VP9 406 frames, monotonic PTS max 0.04s, 655 actual advancing sample states; real path grows to 269 points, no lost starting physical sample or camera transport gap. Raw retained 47381995284/art15865161068; official job ended after recording because local ffprobe tool missing, root independently decoded before recording verified. Current product changes are high viewport visual label-only plus documented narrow input/measure, so equivalent 1280 motion not repeated."
+    },
+    "E": {
+      "status": "PASS_SCOPED",
+      "proof": "Root saw actual start/change/end native framespace and late states, verified HUD and diagram full in compact and larger frames, actual 34px 4K entity labels with trail/velocity lane spacing. Documented visually real old probe-glyph crossing fixed in current candidate. No all-frame or physical-device claims."
+    },
+    "F": {
+      "status": "PASS",
+      "proof": "Actual single Step and chart 1→2 updates to 1/60, held pause, reset, independently selected channel, true transport 2.0075 ratio, parameter edits use correct lattice, actual planet follow/frame change during dynamics, layers neutral camera/state and restored full Canvas, wheel/drag/reset, Story next/prev paused, full-screen return, correct ruler LU and recovery, SVG/standalone actual below. This plugin does not implement model-specific 3D."
+    },
+    "G": {
+      "status": "PASS",
+      "proof": "Only layout/identification and edit quantization changes; independent physical oracle and engine remain as-is. Ruler is in normalized length, no thermodynamics/scale claims imported."
+    }
+  },
+  "exportAndFile": {
+    "run": 47392653973,
+    "artifact": 15870851999,
+    "zipBytes": 1400606,
+    "zipSha256": "59bdf1d3aee1fd6f9a94f04420de20dac458418e75e21e2ba3bf2e1a94bb6fe7",
+    "reportSha256": "7916d8a180032c30c9d0b07e596b9305d5add9d5bfb35de4d98fc955cccadfb2",
+    "rootVisual": "Both original screenshots, local file 1280×800 and browser SVG preview read; identifiable separated actors and normalized notice. Tiny initial trajectory is correct near t=1/60. SVG downloadable hash matches report.",
+    "scope": "S04 default teaching preset only: real SVG preview/download and exact local-file shell replay; no real mission or navigation use",
+    "source": "adff1b46be5b1b1b8c810f9fed927b64302682e7",
+    "webDistSha256": "847398503ea9d7b5486d4523f79da9a8b6c069fc927bbc24dc1ac7b49d1df8dc",
+    "errors": [],
+    "external": [],
+    "photos": {
+      "web-export-preview.png": "4fce33a38513b4635b27b65d158bb782c262e38286d92e1eedb38cc1b2ad785b",
+      "s04-file-step.png": "b57d3484cbdc342f4469775b6ce8c853e32d999302999706783bb8884c448798"
+    },
+    "status": "S04_SVG_AND_OFFLINE_REPLAY_TARGET_PASS_PENDING_VISUAL",
+    "browser": "158.0.8127.88",
+    "web": {
+      "view": {
+        "w": 627,
+        "h": 396,
+        "view": [
+          0,
+          0,
+          760,
+          480
+        ],
+        "shapeCount": 6
+      },
+      "svgBytes": 1555,
+      "svgSha256": "d1b0dc9d75d1ed6aec90755b1c9fc25693e0e299e1462c0783e788d260e4d06e",
+      "heldUnchanged": true
+    },
+    "offline": {
+      "fileBytes": 2147921,
+      "htmlSha256": "c702cda995ac316a683e6d70b3e0d516abc9215048863cb168c699de209c26c1",
+      "offlineContext": true,
+      "initialT": 0,
+      "steppedT": 0.016666666666666666,
+      "pixelsBefore": "7ac3c478905ff4d27a5eb5f91ee4970b83cd37ee74b539b5000e20bc79ea6cab",
+      "pixelsAfter": "233f03162eee7c0fba4768e0f10a352c4524e3c9f50c8f8c5dbc8a1d939330af",
+      "normalizedNotice": true,
+      "runnerCjk": true
+    }
+  },
+  "support": "S04 exports legitimate normalized, frame-labelled illustration, not a physical planet size or guidance system. Fixed verified runner CJK applies; no-font shared product limitation retained. No 4K hardware, BYOK, main merge, final deployment or entire L3."
+}
