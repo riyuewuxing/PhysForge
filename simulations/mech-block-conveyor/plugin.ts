@@ -231,14 +231,16 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
         // or physical endpoints to the unwrapped infinite-support schematic.
         if(role==='support'&&layer==='carrier'&&q.points.length===4){
           const points=q.points.map(p=>m.toScreen(p.x,p.y));
-          const top=points[0],bottom=points[1],belt=p.systemMode==='conveyor';
+          const [top,bottom]=points,belt=p.systemMode==='conveyor';
+          if(top&&bottom){
           const body=ctx.createLinearGradient(top.x,top.y,bottom.x,bottom.y);
-          const stops=belt
+          const stops:readonly [string,string,string]=belt
             ?(paper?['#dce5ec','#b0becb','#e4e9ef']:['#526171','#263442','#40505e'])
             :(paper?['#f4dfbd','#d4b58a','#b58a58']:['#b18b55','#725331','#9a7546']);
           body.addColorStop(0,stops[0]);body.addColorStop(.45,stops[1]);body.addColorStop(1,stops[2]);
           ctx.beginPath();points.forEach((c,j)=>{if(j===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});ctx.closePath();
           ctx.fillStyle=body;ctx.fill();ctx.fillStyle=color;
+          }
         }
         ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();q.points.forEach((p,i)=>{const c=m.toScreen(p.x,p.y);if(i===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});if(q.closed)ctx.closePath();ctx.stroke();
       }else if(q.kind==='circle'){
