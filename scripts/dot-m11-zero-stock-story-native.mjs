@@ -138,6 +138,9 @@ async function story(p,row){
  await test(p,'btn-fullscreen-speech').click();await test(p,'fullscreen-controls').waitFor();await wait(p);row.direct=await snap(p);row.directGeometry=checkFrame(row.direct);
  row.phase='genuine stock generated beat 5, not 2 or 60';
  const story=test(p,'btn-toggle-story');await story.click();
+ await p.waitForFunction(()=>document.querySelector('[data-testid=story-progress]')?.textContent==='1/6'&&
+   JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.shmRendered||'null')?.initialAngleDeg===2);
+ row.actualFirstBeatAngle=(await state(p)).initialAngleDeg;
  const hud=test(p,'story-hud'),dot=hud.getByRole('button',{name:'第 5 镜：'+title,exact:true});
  await dot.waitFor();await dot.click();await p.waitForFunction(()=>document.querySelector('[data-testid=story-progress]')?.textContent==='5/6');await wait(p);
  row.exact=await snap(p);await shot(p,row.name+'-actual-story-5.png');
@@ -148,12 +151,14 @@ async function story(p,row){
  await p.evaluate(async()=>{for(let i=0;i<8;i++)await new Promise(requestAnimationFrame);});assert.deepEqual(await state(p),s);
  row.phase='measure genuine zero Story geometry';
  const g=row.geometry,css=row.exact.canvas.width;
- assert.ok(g.cssLength>= (css<680?145:175), 'native true rod too small '+g.cssLength);
+ assert.ok(g.cssLength>= (css>2500?650:css<680?145:175), 'native true rod too small '+g.cssLength);
  assert.ok(g.markCss.card>=9.7&&g.markCss.A>=9.1&&g.markCss.X>=9.1,'native reference ink '+JSON.stringify(g.markCss));
  assert.equal(g.intersects.some(o=>['cardTitle','A','X','rodTitle','bob','rod','point'].includes(o.what)),false,JSON.stringify(g.intersects));
  await story.click();await hud.waitFor({state:'hidden'});await wait(p);
  await test(p,'btn-exit-fullscreen-speech').click();await test(p,'fullscreen-controls').waitFor({state:'hidden'});assert.deepEqual(await wait(p),s);
- assert.equal(await test(p,'preset-select').inputValue(),PRESET);
+ row.returnedAfterRealChange=await test(p,'preset-select').inputValue();
+ assert.equal(row.returnedAfterRealChange,''); // Changing to the actual first 2° beat clears named preset identity. Returning to equal parameters must not invent a new selection.
+
 }
 try{
  report.distSha256=sha(JSON.stringify(inventory(dist)));report.indexSha256=sha(fs.readFileSync(path.join(dist,'index.html')));

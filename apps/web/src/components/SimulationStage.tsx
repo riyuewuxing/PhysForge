@@ -1108,7 +1108,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             bottom: Math.min(v.height-24, controls.top-box.top-18, hud.top-box.top-18) };
           const original = prior?.original ?? cameraRef.current;
           const zoomBase = prior?.zoomBase ?? baseScaleRef.current;
-          const fit = fitM11StockStoryViewport({ ...v, ...original }, Number(pm.lengthL), safe);
+          const seeded = { ...v, ...original };
+          // The compact repair already fits; the exact UHD stationary beat
+          // uses the full safe fit rather than leaving a tiny but nonclipped rig.
+          const fit = m11Beat.id === 'zero-angle-equilibrium' && v.height >= 1500
+            ? fitPendulumPresentation(seeded, Number(pm.lengthL), 'pendulum-compare', safe)?.camera ?? null
+            : fitM11StockStoryViewport(seeded, Number(pm.lengthL), safe);
           const applied = fit ?? original;
           m11StockStoryCameraRef.current = { key, original, applied, zoomBase };
           if (cameraRef.current !== applied) applyM11StoryCamera(applied, fit ? fit.scale : zoomBase);
