@@ -216,7 +216,7 @@ describe('M06 continuous classroom camera',()=>{
         v=next;
       }
     }
-    expect(.24*Math.min(v.width,v.height)*v.scale).toBeGreaterThanOrEqual(16-1e-6);
+    expect(.24*Math.min(v.width,v.height)*v.scale).toBeGreaterThanOrEqual(18-1e-6);
     expect(s.t).toBeCloseTo(6,10);
   });
 });

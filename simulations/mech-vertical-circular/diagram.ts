@@ -26,7 +26,7 @@ function cameraBounds(p:VerticalCircularParams,s:VerticalCircularState,safe:Vert
   if(!s.derailed)return full;
   // Crop old history only when the full span reaches the minimum teaching
   // scale; unlike the previous full/local switch this is continuous.
-  const limitX=.88*(safe.right-safe.left)/16,limitY=.88*(safe.bottom-safe.top)/16;
+  const limitX=.88*(safe.right-safe.left)/18,limitY=.88*(safe.bottom-safe.top)/18;
   const axis=(lo:number,hi:number,position:number,limit:number)=>{
     if(hi-lo<=limit||limit<=0)return [lo,hi] as const;
     const start=Math.max(lo,Math.min(hi-limit,position-limit/2));

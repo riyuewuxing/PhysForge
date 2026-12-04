@@ -138,7 +138,7 @@ try{
  const ppm=f=>.24*Math.min(f.view.width,f.view.height)*f.view.scale;
  report.camera={minScaleRatio:Math.min(...scaleRatios),maxScaleRatio:Math.max(...scaleRatios),minPpm:Math.min(...samples.map(ppm)),maxPaintError:Math.max(...pointErrors)};
  assert.ok(report.camera.maxScaleRatio<=1.000001,'unexpected zoom-in during playback');
- assert.ok(report.camera.minPpm>=15.9,'point geometry lost teaching scale');
+ assert.ok(report.camera.minPpm>=17.9,'point geometry lost teaching scale');
  for(const {state:s} of samples){
   near(s.energy,start.energy,Math.max(1e-8,Math.abs(start.energy)*1e-6),'energy');
   near(s.speed,Math.hypot(s.vx,s.vy),1e-8,'speed');
