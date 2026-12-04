@@ -189,14 +189,16 @@ function observe({scenario,titleSelector}){
       fullscreen:!!document.querySelector('[data-testid="btn-exit-fullscreen-speech"]'),
       title:title.textContent?.trim(),titleFits:title.scrollWidth<=title.clientWidth+2,events:events.slice()};
   }
-  async function snapshot(){
+  async function snapshot(includeCanvasRect=false){
     const info=peek(), c=canvas();
     if(!info)return null;
+    const r=includeCanvasRect?c.getBoundingClientRect():null;
+    const canvasRect=r?{x:r.x,y:r.y,width:r.width,height:r.height}:null;
     const png=c.toDataURL('image/png').split(',')[1];
     const raw=c.getContext('2d').getImageData(0,0,565,61).data;
     const b=await crypto.subtle.digest('SHA-256',raw);
     return {info,png,statusHash:Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join(''),
-      nativeStatusCrop:[0,0,565,61]};
+      nativeStatusCrop:[0,0,565,61],...(canvasRect?{canvasRect}:{})};
   }
   function css(alias){
     const seen=new Set(), out=[];
@@ -332,15 +334,43 @@ function savePng(name,bytes,dimensions){
   fs.writeFileSync(path.join(OUT,file),bytes);
   return {file,bytes:bytes.length,sha256:digest(bytes),dimensions};
 }
-async function sample(page,cdp,phase,name){
+async function captureHeldFallbackPage(cdp,info,canvasRect){
+  // Playwright screenshots wait for document.fonts.ready. That would deadlock
+  // this intentionally withheld response. Take the real compositor viewport
+  // directly without a resize, crop, font injection, or early font release.
+  const {cssVisualViewport:v}=await cdp.send('Page.getLayoutMetrics');
+  assert.ok(v&&[v.clientWidth,v.clientHeight,v.offsetX,v.offsetY,v.pageX,v.pageY,v.scale].every(Number.isFinite),
+    'Cannot attest the actual CDP viewport for the withheld-font capture');
+  const [w,h]=info.viewport;
+  assert.deepEqual([v.clientWidth,v.clientHeight],[w,h]);
+  assert.equal(v.scale,1);assert.equal(info.dpr,1);
+  assert.ok(Math.abs(v.offsetX)<.01&&Math.abs(v.offsetY)<.01,'unexpected visual viewport offset');
+  assert.ok(canvasRect&&[canvasRect.x,canvasRect.y,canvasRect.width,canvasRect.height].every(Number.isFinite)&&
+    canvasRect.width>0&&canvasRect.height>0&&canvasRect.x>=-.5&&canvasRect.y>=-.5&&
+    canvasRect.x+canvasRect.width<=w+.5&&canvasRect.y+canvasRect.height<=h+.5,
+    'the measured B4 Canvas does not fit in the native viewport');
+  const {data}=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+  assert.ok(typeof data==='string'&&data.length>0,'no original PNG from the CDP viewport');
+  return {screen:Buffer.from(data,'base64'),
+    provenance:{method:'CDP.Page.captureScreenshot',cssViewport:[w,h],cssPageOrigin:[v.pageX,v.pageY],
+      actualCanvasRect:canvasRect,canvasBacking:info.backing}};
+}
+async function sample(page,cdp,phase,name,heldBeforeFont=false){
   for(let attempt=0;attempt<3;attempt++){
-    const a=await page.evaluate(()=>window.__pfB4Cjk.snapshot());
+    const a=await page.evaluate(held=>window.__pfB4Cjk.snapshot(held),heldBeforeFont);
     assert.ok(a?.png);requireSample(a.info);
-    const dom=await platform(cdp), screen=await page.screenshot();
+    const dom=await platform(cdp);
+    const held=heldBeforeFont?await captureHeldFallbackPage(cdp,a.info,a.canvasRect):null;
+    const screen=held?held.screen:await page.screenshot();
     const b=await page.evaluate(()=>window.__pfB4Cjk.peek());
     if(a.info.draw.seq!==b?.draw.seq)continue;
     assert.deepEqual(a.info.state,b.state);assert.deepEqual(a.info.view,b.view);
+    if(held){
+      assert.deepEqual(a.info.viewport,b.viewport);
+      assert.deepEqual(a.info.backing,b.backing);
+    }
     const result={name,dom,info:a.info,statusHash:a.statusHash,nativeStatusCrop:a.nativeStatusCrop,
+      ...(held?{heldPageCapture:held.provenance}:{}),
       page:savePng(name+'-page',screen,VIEW),canvas:savePng(name+'-canvas',Buffer.from(a.png,'base64'),a.info.backing)};
     (phase.originals??=[]).push(result);
     return result;
@@ -411,10 +441,15 @@ async function main(){
     if(cfg.present){
       try{await openCase(cp.page,origin,cfg);}
       catch{host.release();throw new Blocked('No observable paused pre-font scene with genuinely delayed WOFF2; repaint readiness not proved.');}
-      const before=await sample(cp.page,cp.cdp,c,'cold-paused-before-woff2');
+      const withheld=()=>host.seen.some(r=>r.path===cfg.fontURLPath&&r.method==='GET'&&r.held&&!r.served)&&
+        !host.seen.some(r=>r.path===cfg.fontURLPath&&r.served);
+      for(let tries=0;!withheld()&&tries<40;tries++)await new Promise(resolve=>setTimeout(resolve,50));
+      assert.ok(withheld(),'actual app did not request and hold the approved font before fallback capture');
+      const before=await sample(cp.page,cp.cdp,c,'cold-paused-before-woff2',true);
       assert.ok(before.dom.every(f=>!f.isCustomFont),'pre-release glyphs were already custom');
       assert.ok(!before.info.draw.faces.some(f=>norm(f.family)===norm(cfg.alias)&&f.status==='loaded'));
-      assert.ok(host.seen.some(r=>r.path===cfg.fontURLPath&&r.held&&!r.served),'actual app did not request and hold approved font');
+      assert.ok(withheld(),'approved font response was not withheld during native fallback capture');
+      c.heldThroughFallbackCapture=true;
       host.release();
       await ready(cp.page,cp.cdp,cfg,pinned.font,before.info.draw.seq);
       const after=await sample(cp.page,cp.cdp,c,'cold-paused-auto-repaint-with-woff2');
