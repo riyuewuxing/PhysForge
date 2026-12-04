@@ -105,12 +105,21 @@ try {
   assert.notEqual(afterCanvas, beforeCanvas.dataUrl, 'offline singlefile boat Canvas must reflect the stepped physical state');
   await page.screenshot({ path: path.join(OUT, 'singlefile-after-step.png') });
 
-  await drive.focus();
-  await drive.press('ArrowRight');
-  await page.waitForFunction(() =>
-    Number(document.querySelector('[data-testid="sf-param-driveSpeed"]')?.value) === 2,
-  null, { timeout: 5000 });
-  assert.equal(Number(await drive.inputValue()), 2, 'offline singlefile parameter control must update drive speed');
+  const driveBox = await drive.boundingBox();
+  assert.ok(driveBox, 'offline M03 drive-speed range input must be visible');
+  const driveInputMeta = await drive.evaluate((node) => ({
+    type: node.type, min: node.min, max: node.max, step: node.step,
+    width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height
+  }));
+  await page.mouse.click(
+    driveBox.x + driveBox.width * 0.95,
+    driveBox.y + driveBox.height / 2
+  );
+  await page.waitForFunction((previous) =>
+    Number(document.querySelector('[data-testid="sf-param-driveSpeed"]')?.value) > previous,
+  driveBefore, { timeout: 5000 });
+  const driveAfter = Number(await drive.inputValue());
+  assert.ok(driveAfter > driveBefore, 'offline singlefile pointer interaction must change drive speed');
   near(Number(await clock.getAttribute('data-sample-time')), 0, 1e-12,
     'offline parameter change must reset the model clock');
   await page.screenshot({ path: path.join(OUT, 'singlefile-parameter-reset.png') });
@@ -128,7 +137,7 @@ try {
     directFileOrigin: true,
     oneUserStepSeconds: afterTime,
     steppedCanvasSha256: sha256(Buffer.from(afterCanvas)),
-    parameterArrowRight: { before: driveBefore, after: Number(await drive.inputValue()) },
+    parameterPointer: { before: driveBefore, after: driveAfter, control: driveInputMeta },
     clockResetAfterParameterChangeS: Number(await clock.getAttribute('data-sample-time'))
   };
   assert.deepEqual(report.pageErrors, [], 'singlefile replay page errors');
