@@ -1,0 +1,1250 @@
+{
+  "product": "41467f00993d37842362c0908f9d528e2ca2d070",
+  "harness": "56a952ce12a4f2037960d66177c486c759508a96",
+  "run": "47434029112",
+  "targetBlob": "a3f50baabad8c90209cf94ae750d54de15032a8e",
+  "viewport": {
+    "width": 1280,
+    "height": 720,
+    "dpr": 1
+  },
+  "model": "mech-dynamic-equilibrium",
+  "stock": "active-pulley-symmetry",
+  "period": 6.981317007977318,
+  "span": 7.041317007977318,
+  "policy": {
+    "time": "quasi-static demonstration seconds, not actual motion",
+    "monitor": "all values read in one requestAnimationFrame callback; nonrecorded pass only for performance",
+    "rounding": [
+      "angle 0.1 deg",
+      "T1/T2 0.01 N"
+    ],
+    "acceptance": {
+      "minDistinct": 46,
+      "p95Ms": 34,
+      "minDistinctFps": 30
+    }
+  },
+  "runner": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "7.0.0-1020-azure",
+    "cpus": 4,
+    "cpu": "AMD EPYC 7763 64-Core Processor"
+  },
+  "problems": [],
+  "phases": {
+    "performance": {
+      "mode": "no recording, no screenshots while timing",
+      "errors": [],
+      "external": [],
+      "ui": {
+        "viewport": [
+          1280,
+          720,
+          1
+        ],
+        "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "chart": [
+          472,
+          603,
+          384,
+          104
+        ],
+        "canvas": [
+          49,
+          49,
+          1232,
+          672
+        ],
+        "formula": [
+          1011,
+          424.140625,
+          242,
+          230.421875
+        ],
+        "formulaValue": [
+          1024,
+          557.640625,
+          216,
+          43.921875
+        ],
+        "panel": [
+          996,
+          70,
+          272,
+          638
+        ],
+        "formulaCss": "visible",
+        "documentVisible": "visible",
+        "formulaInViewport": true
+      },
+      "initial": {
+        "rafMs": 912.4,
+        "wallMs": 1796421687060.5,
+        "callbackLagMs": 0.5000000000233058,
+        "readMs": 0.09999999997671694,
+        "visible": "visible",
+        "playing": false,
+        "stock": "active-pulley-symmetry",
+        "s": {
+          "t": 0,
+          "angleDeg": 45,
+          "initialAngleDeg": 45,
+          "requestedInitialAngleDeg": 45,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 13.859292911256334,
+          "force2": 13.859292911256334,
+          "netResidualN": 0
+        },
+        "plot": {
+          "t": 0,
+          "a": 13.859292911256334,
+          "b": 13.859292911256334
+        },
+        "eqAngle": "\\theta=45.0^\\circ",
+        "eqForces": "\\begin{gathered}T_1=13.86\\,\\mathrm N\\\\T_2=13.86\\,\\mathrm N\\end{gathered}",
+        "chart": {
+          "n": 1,
+          "a": "force1",
+          "b": "force2",
+          "last": 0,
+          "ink": true,
+          "units": "shared"
+        }
+      },
+      "result": {
+        "rows": 426,
+        "scored": 423,
+        "distinct": 423,
+        "duplicated": 0,
+        "visibleFrames": 423,
+        "first": {
+          "t": 0.016666666666666666,
+          "angleDeg": 45.56150880615667,
+          "initialAngleDeg": 45,
+          "requestedInitialAngleDeg": 45,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 13.725442407621829,
+          "force2": 13.725442407621829,
+          "netResidualN": 0
+        },
+        "last": {
+          "t": 7.062499999999919,
+          "angleDeg": 47.73806881618359,
+          "initialAngleDeg": 45,
+          "requestedInitialAngleDeg": 45,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 13.241845712754602,
+          "force2": 13.241845712754602,
+          "netResidualN": 0
+        },
+        "modelSpan": 7.045833333333253,
+        "extrema": {
+          "low": {
+            "t": 5.312500000000019,
+            "angleDeg": 10.000086258826052,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 56.435468882193064,
+            "force2": 56.435468882193064,
+            "netResidualN": 0
+          },
+          "high": {
+            "t": 1.812499999999995,
+            "angleDeg": 84.999264653734,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 9.837445454692777,
+            "force2": 9.837445454692777,
+            "netResidualN": 0
+          }
+        },
+        "turns": [
+          1,
+          -1,
+          1
+        ],
+        "timing": {
+          "median": 16.699999999999818,
+          "p95": 16.700000000000728,
+          "max": 33.299999999999955,
+          "countOver34": 0,
+          "fps": 59.86155242850658,
+          "distinctFps": 59.86155242850658,
+          "readP95": 0.1999999999825377,
+          "callbackLagP95": 6.300000000022919,
+          "modeledStepJumpHistogram": {
+            "3": 13,
+            "4": 396,
+            "5": 12,
+            "8": 1
+          },
+          "backwardStates": 0,
+          "fixedGridDeviation": 2.2396307031158358e-11
+        },
+        "errors": []
+      },
+      "pause": [
+        {
+          "rafMs": 8362.2,
+          "wallMs": 1796421694510.3,
+          "callbackLagMs": 0.2999999999992724,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8378.9,
+          "wallMs": 1796421694527,
+          "callbackLagMs": 0.30000000001200533,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8395.6,
+          "wallMs": 1796421694543.7002,
+          "callbackLagMs": 0.30000000002291927,
+          "readMs": 0,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8412.2,
+          "wallMs": 1796421694560.3,
+          "callbackLagMs": 0.2999999999992724,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8428.9,
+          "wallMs": 1796421694577,
+          "callbackLagMs": 0.30000000001200533,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8445.6,
+          "wallMs": 1796421694593.7002,
+          "callbackLagMs": 0.30000000002291927,
+          "readMs": 0,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8462.2,
+          "wallMs": 1796421694610.3,
+          "callbackLagMs": 0.2999999999992724,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8478.9,
+          "wallMs": 1796421694627,
+          "callbackLagMs": 0.30000000001200533,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8495.5,
+          "wallMs": 1796421694643.6,
+          "callbackLagMs": 0.3000000000174623,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8512.2,
+          "wallMs": 1796421694660.3,
+          "callbackLagMs": 0.40000000000509317,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.345833333333236,
+            "angleDeg": 57.1893826577662,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.660195169136301,
+            "force2": 11.660195169136301,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.345833333333236,
+            "a": 11.660195169136301,
+            "b": 11.660195169136301
+          },
+          "eqAngle": "\\theta=57.2^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.66\\,\\mathrm N\\\\T_2=11.66\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 442,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.345833333333236,
+            "ink": true,
+            "units": "shared"
+          }
+        }
+      ],
+      "step": [
+        {
+          "rafMs": 8778.8,
+          "wallMs": 1796421694926.9001,
+          "callbackLagMs": 0.5000000000181899,
+          "readMs": 0,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.362499999999902,
+            "angleDeg": 57.731671103850275,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.589992308575214,
+            "force2": 11.589992308575214,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.362499999999902,
+            "a": 11.589992308575214,
+            "b": 11.589992308575214
+          },
+          "eqAngle": "\\theta=57.7^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.59\\,\\mathrm N\\\\T_2=11.59\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 443,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.362499999999902,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8795.5,
+          "wallMs": 1796421694943.6,
+          "callbackLagMs": 0.3000000000174623,
+          "readMs": 0.1999999999825377,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.362499999999902,
+            "angleDeg": 57.731671103850275,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.589992308575214,
+            "force2": 11.589992308575214,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.362499999999902,
+            "a": 11.589992308575214,
+            "b": 11.589992308575214
+          },
+          "eqAngle": "\\theta=57.7^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.59\\,\\mathrm N\\\\T_2=11.59\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 443,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.362499999999902,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8812.2,
+          "wallMs": 1796421694960.3,
+          "callbackLagMs": 0.20000000002255547,
+          "readMs": 0.09999999997671694,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.362499999999902,
+            "angleDeg": 57.731671103850275,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.589992308575214,
+            "force2": 11.589992308575214,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.362499999999902,
+            "a": 11.589992308575214,
+            "b": 11.589992308575214
+          },
+          "eqAngle": "\\theta=57.7^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.59\\,\\mathrm N\\\\T_2=11.59\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 443,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.362499999999902,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8828.8,
+          "wallMs": 1796421694976.9001,
+          "callbackLagMs": 0.30000000000654836,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.362499999999902,
+            "angleDeg": 57.731671103850275,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.589992308575214,
+            "force2": 11.589992308575214,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.362499999999902,
+            "a": 11.589992308575214,
+            "b": 11.589992308575214
+          },
+          "eqAngle": "\\theta=57.7^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.59\\,\\mathrm N\\\\T_2=11.59\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 443,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.362499999999902,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8845.5,
+          "wallMs": 1796421694993.6,
+          "callbackLagMs": 0.3000000000174623,
+          "readMs": 0.10000000000582077,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.362499999999902,
+            "angleDeg": 57.731671103850275,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.589992308575214,
+            "force2": 11.589992308575214,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.362499999999902,
+            "a": 11.589992308575214,
+            "b": 11.589992308575214
+          },
+          "eqAngle": "\\theta=57.7^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.59\\,\\mathrm N\\\\T_2=11.59\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 443,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.362499999999902,
+            "ink": true,
+            "units": "shared"
+          }
+        },
+        {
+          "rafMs": 8862.1,
+          "wallMs": 1796421695010.2002,
+          "callbackLagMs": 0.3999999999996362,
+          "readMs": 0,
+          "visible": "visible",
+          "playing": false,
+          "stock": "active-pulley-symmetry",
+          "s": {
+            "t": 7.362499999999902,
+            "angleDeg": 57.731671103850275,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 11.589992308575214,
+            "force2": 11.589992308575214,
+            "netResidualN": 0
+          },
+          "plot": {
+            "t": 7.362499999999902,
+            "a": 11.589992308575214,
+            "b": 11.589992308575214
+          },
+          "eqAngle": "\\theta=57.7^\\circ",
+          "eqForces": "\\begin{gathered}T_1=11.59\\,\\mathrm N\\\\T_2=11.59\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 443,
+            "a": "force1",
+            "b": "force2",
+            "last": 7.362499999999902,
+            "ink": true,
+            "units": "shared"
+          }
+        }
+      ],
+      "stepDt": 0.01666666666666572,
+      "input": [
+        {
+          "kind": "change",
+          "id": "preset-select",
+          "trusted": false,
+          "value": "active-pulley-symmetry",
+          "aria": "课堂预设",
+          "wallMs": 1796421686801
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-expand-oscilloscope",
+          "trusted": true,
+          "value": "",
+          "aria": null,
+          "wallMs": 1796421686913
+        },
+        {
+          "kind": "click",
+          "id": "btn-expand-oscilloscope",
+          "trusted": true,
+          "value": "",
+          "aria": null,
+          "wallMs": 1796421686916
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-toggle-formula-values",
+          "trusted": true,
+          "value": "",
+          "aria": "显示代入数值",
+          "wallMs": 1796421686983
+        },
+        {
+          "kind": "click",
+          "id": "btn-toggle-formula-values",
+          "trusted": true,
+          "value": "",
+          "aria": "显示代入数值",
+          "wallMs": 1796421686983
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "运行",
+          "wallMs": 1796421687099
+        },
+        {
+          "kind": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "运行",
+          "wallMs": 1796421687100
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "暂停",
+          "wallMs": 1796421694477
+        },
+        {
+          "kind": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "暂停",
+          "wallMs": 1796421694477
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-step",
+          "trusted": true,
+          "value": "",
+          "aria": null,
+          "wallMs": 1796421694898
+        },
+        {
+          "kind": "click",
+          "id": "btn-step",
+          "trusted": true,
+          "value": "",
+          "aria": null,
+          "wallMs": 1796421694898
+        }
+      ]
+    },
+    "original": {
+      "mode": "separate real CDP capture; no performance scoring",
+      "errors": [],
+      "external": [],
+      "ui": {
+        "viewport": [
+          1280,
+          720,
+          1
+        ],
+        "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "chart": [
+          472,
+          603,
+          384,
+          104
+        ],
+        "canvas": [
+          49,
+          49,
+          1232,
+          672
+        ],
+        "formula": [
+          1011,
+          424.140625,
+          242,
+          230.421875
+        ],
+        "formulaValue": [
+          1024,
+          557.640625,
+          216,
+          43.921875
+        ],
+        "panel": [
+          996,
+          70,
+          272,
+          638
+        ],
+        "formulaCss": "visible",
+        "documentVisible": "visible",
+        "formulaInViewport": true
+      },
+      "monitor": {
+        "rows": 422,
+        "scored": 419,
+        "distinct": 419,
+        "duplicated": 0,
+        "visibleFrames": 419,
+        "first": {
+          "t": 0.016666666666666666,
+          "angleDeg": 45.56150880615667,
+          "initialAngleDeg": 45,
+          "requestedInitialAngleDeg": 45,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 13.725442407621829,
+          "force2": 13.725442407621829,
+          "netResidualN": 0
+        },
+        "last": {
+          "t": 7.062499999999919,
+          "angleDeg": 47.73806881618359,
+          "initialAngleDeg": 45,
+          "requestedInitialAngleDeg": 45,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 13.241845712754602,
+          "force2": 13.241845712754602,
+          "netResidualN": 0
+        },
+        "modelSpan": 7.045833333333253,
+        "extrema": {
+          "low": {
+            "t": 5.312500000000019,
+            "angleDeg": 10.000086258826052,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 56.435468882193064,
+            "force2": 56.435468882193064,
+            "netResidualN": 0
+          },
+          "high": {
+            "t": 1.812499999999995,
+            "angleDeg": 84.999264653734,
+            "initialAngleDeg": 45,
+            "requestedInitialAngleDeg": 45,
+            "solutionDefined": 1,
+            "minPullForceN": 9.8,
+            "force1": 9.837445454692777,
+            "force2": 9.837445454692777,
+            "netResidualN": 0
+          }
+        },
+        "turns": [
+          1,
+          -1,
+          1
+        ],
+        "timing": {
+          "median": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 33.400000000000546,
+          "countOver34": 0,
+          "fps": 59.29414434861552,
+          "distinctFps": 59.29414434861552,
+          "readP95": 0.20000000001164153,
+          "callbackLagP95": 16.599999999976717,
+          "modeledStepJumpHistogram": {
+            "3": 11,
+            "4": 391,
+            "5": 11,
+            "7": 1,
+            "8": 4
+          },
+          "backwardStates": 0,
+          "fixedGridDeviation": 2.2396307031158358e-11
+        },
+        "surfaceErrorCount": 0,
+        "firstSurfaceError": null
+      },
+      "input": [
+        {
+          "kind": "change",
+          "id": "preset-select",
+          "trusted": false,
+          "value": "active-pulley-symmetry",
+          "aria": "课堂预设",
+          "wallMs": 1796421695954
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-expand-oscilloscope",
+          "trusted": true,
+          "value": "",
+          "aria": null,
+          "wallMs": 1796421696061
+        },
+        {
+          "kind": "click",
+          "id": "btn-expand-oscilloscope",
+          "trusted": true,
+          "value": "",
+          "aria": null,
+          "wallMs": 1796421696062
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-toggle-formula-values",
+          "trusted": true,
+          "value": "",
+          "aria": "显示代入数值",
+          "wallMs": 1796421696115
+        },
+        {
+          "kind": "click",
+          "id": "btn-toggle-formula-values",
+          "trusted": true,
+          "value": "",
+          "aria": "显示代入数值",
+          "wallMs": 1796421696116
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "运行",
+          "wallMs": 1796421696199
+        },
+        {
+          "kind": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "运行",
+          "wallMs": 1796421696199
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "暂停",
+          "wallMs": 1796421703573
+        },
+        {
+          "kind": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "暂停",
+          "wallMs": 1796421703573
+        }
+      ],
+      "frames": {
+        "count": 218,
+        "unique": 218,
+        "first": {
+          "file": "0000.jpg",
+          "bytes": 57659,
+          "sha256": "ddac5cf5869a8809cdb4b192c7473a3f3d095974f591808d9a073ca361a39bc5",
+          "timestamp": 1796421696.260253,
+          "viewportSize": [
+            1280,
+            720
+          ],
+          "offsetTop": 0
+        },
+        "last": {
+          "file": "0217.jpg",
+          "bytes": 58297,
+          "sha256": "6bb2c747c74da0c46707f8e964da3ba9157b949932aa701940e0529935697d66",
+          "timestamp": 1796421703.609958,
+          "viewportSize": [
+            1280,
+            720
+          ],
+          "offsetTop": 0
+        },
+        "duration": 7.34970498085022,
+        "maxGap": 0.08332991600036621
+      }
+    },
+    "sameModelNegative": {
+      "stock": "hinged-rod-compression-tension",
+      "scope": "only the live-pulley guard and existing scope remain intact",
+      "errors": [],
+      "external": [],
+      "ui": {
+        "viewport": [
+          1280,
+          720,
+          1
+        ],
+        "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "chart": [
+          472,
+          603,
+          384,
+          104
+        ],
+        "canvas": [
+          49,
+          49,
+          1232,
+          672
+        ],
+        "formula": [
+          1011,
+          483.6875,
+          242,
+          276.359375
+        ],
+        "formulaValue": [
+          1024,
+          663.125,
+          216,
+          43.921875
+        ],
+        "panel": [
+          996,
+          70,
+          272,
+          638
+        ],
+        "formulaCss": "visible",
+        "documentVisible": "visible",
+        "formulaInViewport": true
+      },
+      "input": [
+        {
+          "kind": "change",
+          "id": "preset-select",
+          "trusted": false,
+          "value": "hinged-rod-compression-tension",
+          "aria": "课堂预设",
+          "wallMs": 1796421704331
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-expand-oscilloscope",
+          "trusted": true,
+          "value": "",
+          "aria": null,
+          "wallMs": 1796421704427
+        },
+        {
+          "kind": "click",
+          "id": "btn-expand-oscilloscope",
+          "trusted": true,
+          "value": "",
+          "aria": null,
+          "wallMs": 1796421704428
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-toggle-formula-values",
+          "trusted": true,
+          "value": "",
+          "aria": "显示代入数值",
+          "wallMs": 1796421704497
+        },
+        {
+          "kind": "click",
+          "id": "btn-toggle-formula-values",
+          "trusted": true,
+          "value": "",
+          "aria": "显示代入数值",
+          "wallMs": 1796421704498
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "运行",
+          "wallMs": 1796421704615
+        },
+        {
+          "kind": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "运行",
+          "wallMs": 1796421704615
+        },
+        {
+          "kind": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "暂停",
+          "wallMs": 1796421705035
+        },
+        {
+          "kind": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": "",
+          "aria": "暂停",
+          "wallMs": 1796421705036
+        }
+      ],
+      "result": {
+        "tCount": 19,
+        "plotCount": 6,
+        "pulleyTagged": 0,
+        "last": {
+          "rafMs": 1123.3,
+          "wallMs": 1796421704943.3,
+          "callbackLagMs": 2.2000000000000455,
+          "readMs": 0,
+          "visible": "visible",
+          "playing": true,
+          "stock": "hinged-rod-compression-tension",
+          "s": {
+            "t": 0.31666666666666676,
+            "angleDeg": 85.30417061657647,
+            "initialAngleDeg": 60,
+            "requestedInitialAngleDeg": 60,
+            "solutionDefined": 1,
+            "minPullForceN": 16.974097914175,
+            "rodAxialForceN": 1.7748689829798803,
+            "momentResidualNm": 3.552713678800501e-15,
+            "force1": 1.7748689829798803,
+            "force2": 18.775588615016535,
+            "netResidualN": 3.552713678800501e-15
+          },
+          "plot": null,
+          "eqAngle": "\\beta=82.7^\\circ",
+          "eqForces": "\\begin{gathered}C=2.70\\,\\mathrm N\\\\T=18.40\\,\\mathrm N\\end{gathered}",
+          "chart": {
+            "n": 20,
+            "a": "force1",
+            "b": "force2",
+            "last": 0.31666666666666676,
+            "ink": true,
+            "units": "shared"
+          }
+        }
+      }
+    }
+  },
+  "ownPaths": [
+    ".github/workflows/v4-m02-active-pulley-live-sync-luna-a.yml",
+    "scripts/dot-m02-active-pulley-live-sync-raf.mjs"
+  ],
+  "dist": {
+    "files": 646,
+    "sha256": "25b00170aa8ff00b061bdd542326eac36bdb81eaa4f9dff30bfc241c5df2ef77",
+    "indexSha256": "dfa0cebd86b7b9db41f29aba28abe3394bb064a53f8f9469e8c61fd27e71796d"
+  },
+  "browser": "158.0.8127.88",
+  "status": "SCOPED_NATIVE_PASS_NOT_STRICT"
+}
