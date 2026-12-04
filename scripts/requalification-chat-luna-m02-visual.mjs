@@ -132,8 +132,11 @@ try{
 
   motionContext=await browser.newContext({viewport:{width:1920,height:1080},locale:'zh-CN',serviceWorkers:'block',recordVideo:{dir:out,size:{width:1920,height:1080}}});
   const motionPage=await motionContext.newPage();attach(motionPage);
+  // Hide the application's remembered default model until the requested M02 route is live.
+  await motionPage.addInitScript(()=>{document.documentElement.style.visibility='hidden';});
   await motionPage.goto(origin+'/PhysForge/?model='+model);
-  await motionPage.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='mech-dynamic-equilibrium');
+  await motionPage.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='mech-dynamic-equilibrium'&&JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.equilibriumRendered||'null')?.t===0);
+  await motionPage.evaluate(()=>{document.documentElement.style.visibility='visible';});
   await theme(motionPage,'projector');
   for(const id of presets){
     await selectPreset(motionPage,id,true);await settle(motionPage);
