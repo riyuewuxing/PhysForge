@@ -1,0 +1,157 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {startDistServer,launchBrowser,selectPreset} from './visual-audit.mjs';
+const models={
+ m03:{id:'mech-constrained-velocity',ds:'constrained',frame:'block-a',presets:['boat-dock-winch','ladder-sliding-wall','wedge-vertical-rod','dual-rope-asymmetric']},
+ m05:{id:'mech-block-conveyor',ds:'contact',frame:'block',presets:['conveyor-horizontal-startup','conveyor-inclined-downward-break','conveyor-misconception-positive-friction','plank-smooth-ground-momentum'],panel:'contact-readouts'},
+ m06:{id:'mech-vertical-circular',ds:'vertical',frame:'circular-ball',presets:['smooth-dome-derail','inner-loop-subcritical','light-rod-full-loop','inner-loop-critical','outer-launch-release','inner-loop-side-turn'],panel:'vertical-readouts'},
+ m07:{id:'mech-conical-turntable',ds:'turntable',frame:'turntable',presets:['turntable-friction-flip','turntable-breakout','conical-pendulum-steady','turntable-a-dominant','turntable-balanced','conical-pendulum-rest'],panel:'turntable-readouts'}
+};
+const key=process.argv[2],config=models[key];assert.ok(config,'only owned four models');
+const out=path.resolve('artifacts/chat-control-closure',key),dist='apps/web/dist';
+fs.mkdirSync(out,{recursive:true});
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
+assert.equal(build.source,process.env.PHYSFORGE_CONTROL_BASE);
+const changed=execFileSync('git',['diff','--name-only',build.source,source],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+assert.ok(changed.every(p=>p.startsWith('docs/')||['CHAT_SESSION_HANDOFF.md','scripts/requalification-chat-control-closure.mjs','.github/workflows/v4-chat-control-closure.yml'].includes(p)),'unexpected runtime change');
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+ const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(dist,f),hash(fs.readFileSync(f))]];
+});
+assert.equal(build.distSha256,hash(JSON.stringify(walk(dist))));
+assert.equal(build.indexSha256,hash(fs.readFileSync(dist+'/index.html')));
+const report={key,config,build,source,changed,cases:[],status:'NOT_SIGNED'};
+const {server,origin}=await startDistServer();let browser;
+const near=(a,b,tol,msg)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=tol,msg+' '+JSON.stringify({a,b,tol}));
+try{
+ browser=await launchBrowser();report.browser=browser.version();
+ for(const [index,id] of config.presets.entries()){
+   const dir=path.join(out,id);fs.mkdirSync(dir,{recursive:true});
+   const c={id,photos:{},errors:[],outside:[],checks:{},status:'OPEN'};report.cases.push(c);
+   let context,page;
+   try{
+     context=await browser.newContext({viewport:{width:1280,height:720},locale:'zh-CN',serviceWorkers:'block'});
+     // Observe the actual reference-frame badge drawn by the production canvas.
+     await context.addInitScript(()=>{
+       const orig=CanvasRenderingContext2D.prototype.fillText;
+       CanvasRenderingContext2D.prototype.fillText=function(t,...args){
+         if(this.canvas.dataset.testid==='simulation-canvas'&&String(t).startsWith('随动参考系锁定:'))window.pfActualFrameBadge=String(t);
+         return orig.call(this,t,...args);
+       };
+     });
+     page=await context.newPage();
+     page.on('pageerror',e=>c.errors.push(e.message));
+     page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))c.outside.push(r.url())});
+     const canvas=page.getByTestId('simulation-canvas'),transport=page.getByTestId('topbar-transport'),scope=page.getByTestId('uplot-container');
+     const state=()=>page.evaluate(ds=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset[ds+'Rendered']||'null'),config.ds);
+     const waitT=(t,exact=true)=>page.waitForFunction(({ds,t,exact})=>{
+       const s=JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset[ds+'Rendered']||'null');
+       return s&&(exact?Math.abs(s.t-t)<1e-9:s.t>=t);
+     },{ds:config.ds,t,exact},{timeout:8000});
+     const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+     const photo=async name=>{c.photos[name]=hash(await page.screenshot({path:path.join(dir,name)}))};
+     const view=()=>page.evaluate(ds=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset[ds+'Viewport']||'null'),config.ds);
+     const chart=()=>scope.evaluate(n=>({count:Number(n.dataset.sampleCount),t:Number(n.dataset.lastSampleT),a:n.dataset.plotChannelA,b:n.dataset.plotChannelB}));
+     const syncChart=async(t,count)=>{
+       await page.waitForFunction(({t,count})=>{
+         const n=document.querySelector('[data-testid=uplot-container]');
+         return n&&Math.abs(Number(n.dataset.lastSampleT)-t)<1e-9&&Number(n.dataset.sampleCount)===count;
+       },{t,count},{timeout:2000});
+       if(config.panel){
+         const p=page.getByTestId(config.panel);
+         await page.waitForFunction(({panel,t})=>Math.abs(Number(document.querySelector('[data-testid="'+panel+'"]')?.dataset.sampleTime)-t)<1e-9,{panel:config.panel,t},{timeout:2000});
+         assert.ok((await p.textContent())?.length>20,'empty actual readouts');
+       }
+       return chart();
+     };
+     await page.goto(origin+'/PhysForge/?model='+config.id);
+     await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,config.id);
+     await page.getByTestId('preset-select').waitFor();await selectPreset(page,id,true);await waitT(0);await settle();
+     const initial=await state();c.initial=initial;
+     const dock=page.getByTestId('floating-scope-dock');
+     if(!await scope.isVisible()){
+       const expand=page.getByTestId('btn-expand-oscilloscope');
+       if(await expand.isVisible())await expand.click();
+     }
+     await scope.waitFor({state:'attached'});
+     c.checks.initialChart=await syncChart(0,1);
+     // Real user-facing Step. Every nonterminal preset here can advance
+     // by precisely 4 fixed substeps, without starting real-time playback.
+     await transport.getByTestId('btn-step').click();await waitT(1/60);
+     c.checks.firstStep={state:await state(),chart:await syncChart(1/60,2)};
+     await transport.getByTestId('btn-step').click();await waitT(2/60);
+     c.checks.secondStep={state:await state(),chart:await syncChart(2/60,3)};
+     const stepped=await state();
+     await page.waitForTimeout(120);assert.deepEqual(await state(),stepped,'paused single step continued');
+     c.checks.pausedStep=true;
+     await photo('two-steps.png');
+     // Use a small real playback interval before any finite terminal event.
+     // Observe the actual ratio from measured wall-clock duration, not a timer
+     // advanced by the audit itself.
+     const speed=page.getByLabel('播放倍速',{exact:true});
+     const run=transport.getByTestId('btn-play-pause');
+     const reset=async()=>{await transport.getByTestId('btn-reset').click();await waitT(0);await settle();assert.deepEqual(await state(),initial);await syncChart(0,1)};
+     const sampleSpeed=async value=>{
+       await reset();await speed.selectOption(String(value));assert.equal(await speed.inputValue(),String(value));
+       const start=await page.evaluate(()=>performance.now());
+       await run.click();await page.waitForTimeout(360);await run.click();await settle();
+       const end=await page.evaluate(()=>performance.now()),s=await state();
+       assert.ok(s.t>0&&s.t<.75,'unexpected early terminal or missing motion');
+       await page.waitForTimeout(100);assert.deepEqual(await state(),s,'pause did not freeze');
+       return {speed:value,t:s.t,wallSeconds:(end-start)/1000,rate:s.t/((end-start)/1000),state:s};
+     };
+     c.checks.half=await sampleSpeed(.5);c.checks.normal=await sampleSpeed(1);
+     const ratio=c.checks.half.rate/c.checks.normal.rate;
+     assert.ok(ratio>.25&&ratio<.78,'observed playback rate ratio '+ratio);
+     c.checks.rateRatio=ratio;await speed.selectOption('1');
+     const groundState=await state(),groundView=await view();
+     await page.getByTestId('btn-tools-menu').click();
+     const select=page.getByTestId('select-reference-frame');
+     await page.evaluate(()=>{window.pfActualFrameBadge=null});
+     await select.selectOption(config.frame);
+     await page.getByTestId('btn-tools-menu').click();await settle();
+     assert.deepEqual(await state(),groundState,'frame switch changed physics');
+     const badge=await page.evaluate(()=>window.pfActualFrameBadge);
+     assert.ok(badge?.includes('随动参考系锁定:'),'no actual reference badge');
+     c.checks.reference={frame:config.frame,badge,groundView,followView:await view(),state:await state()};
+     await photo('reference-follow.png');
+     await page.getByTestId('btn-tools-menu').click();await select.selectOption('ground');await page.getByTestId('btn-tools-menu').click();await settle();
+     assert.deepEqual(await state(),groundState,'ground return changed physics');
+     c.checks.groundRestored={state:await state(),view:await view()};
+     await photo('reference-ground.png');
+     await reset();c.checks.reset={state:await state(),chart:await chart()};
+     // A single compact high-DPR representative per model; not a claim of
+     // physical iPad/GPU/whole cartesian coverage.
+     if(index===0){
+       await context.close();context=await browser.newContext({viewport:{width:1024,height:768},deviceScaleFactor:2,locale:'zh-CN',serviceWorkers:'block'});
+       page=await context.newPage();
+       page.on('pageerror',e=>c.errors.push(e.message));
+       page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))c.outside.push(r.url())});
+       await page.goto(origin+'/PhysForge/?model='+config.id);
+       await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,config.id);
+       await page.getByTestId('preset-select').waitFor();await selectPreset(page,id,true);await waitT(0);await settle();
+       c.checks.compact={viewport:[1024,768],dpr:await page.evaluate(()=>devicePixelRatio),initial:await state()};
+       await photo('compact-dpr2-workbench.png');
+       await page.getByTestId('btn-fullscreen-speech').click();await settle();
+       assert.deepEqual(await state(),c.checks.compact.initial);
+       await photo('compact-dpr2-fullscreen.png');
+       await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();
+       assert.deepEqual(await state(),c.checks.compact.initial);
+     }
+     assert.deepEqual(c.errors,[]);assert.deepEqual(c.outside,[]);
+     c.status='FOCUSED_SHARED_CONTROL_PASS_NOT_STRICT';
+   }catch(e){
+     c.failure=String(e?.stack||e);
+     if(page&&!page.isClosed())try{c.photos['failure.png']=hash(await page.screenshot({path:path.join(dir,'failure.png'),timeout:3000}));}catch{}
+   }finally{await context?.close();fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(c,null,2)+'\n');}
+ }
+ assert.equal(report.cases.length,config.presets.length);
+ assert.equal(report.cases.filter(c=>c.status!=='FOCUSED_SHARED_CONTROL_PASS_NOT_STRICT').length,0,JSON.stringify(report.cases.filter(c=>c.failure).map(c=>({id:c.id,failure:c.failure}))));
+ report.status='ALL_TARGETED_CONTROLS_PASS_NOT_STRICT';
+}finally{
+ fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(report,null,2)+'\n');await browser?.close();await new Promise(r=>server.close(r));
+}
