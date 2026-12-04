@@ -1,0 +1,68 @@
+{
+  "status": "EXACT_STOCK_FILE_NATIVE_PASS_NOT_STRICT",
+  "run": 47419525624,
+  "artifact": 15886301324,
+  "git": "b0b1d7e10fe0d50b85a3a814883e97219498214a",
+  "rawWasRead": "CRC all members, actual native screenshot 1280×800, file bytes/SHA, served via file: Chromium offline",
+  "evidence": {
+    "pin": "b0b1d7e10fe0d50b85a3a814883e97219498214a",
+    "status": "PASS_ACTUAL_DOUBLE_STOCK_FILE_ORIGIN",
+    "network": [],
+    "errors": [],
+    "images": [
+      {
+        "file": "01-double-stock-native-file-step.png",
+        "sha": "44f24861586304bb5c30351560d53c82e81b7f0ef30e55c321f97ea83b8ade2c"
+      }
+    ],
+    "file": {
+      "bytes": 2170348,
+      "sha": "1eea64e2d58d64937b2367fa5580cb650b615cfb48c3b049f4eac8ae2a1104f3"
+    },
+    "browser": "158.0.8127.88",
+    "initial": {
+      "t": 0,
+      "rodMode": "double",
+      "x1": 1.5,
+      "x2": 0.3,
+      "v1": 6,
+      "v2": 0,
+      "current": 3.6,
+      "railWidth": 1,
+      "railWidth2": 0,
+      "magneticB": 1.5
+    },
+    "step": {
+      "t": 0.016666666666666666,
+      "rodMode": "double",
+      "x1": 1.5996277967503396,
+      "x2": 0.30074440649932077,
+      "v1": 5.955502474387042,
+      "v2": 0.08899505122591696,
+      "current": 3.5199044538966744,
+      "railWidth": 1,
+      "railWidth2": 0,
+      "magneticB": 1.5
+    },
+    "plots": [
+      {
+        "t": 0.016666666666666666,
+        "a": 5.955502474387042,
+        "b": 0.08899505122591696,
+        "channelA": "v1",
+        "channelB": "v2",
+        "count": 2
+      },
+      {
+        "t": 0.016666666666666666,
+        "a": 5.955502474387042,
+        "b": 3.5199044538966744,
+        "channelA": "v1",
+        "channelB": "current",
+        "count": 2
+      }
+    ]
+  },
+  "scope": "The current exact double-rod artifact was separately opened: t0→1/60, current 3.6→3.5199044539 A, actual split scope different units, independent A unless changing A, loads no HTTP and actual reset/reload. Wide native/explicit manual 3D integration pending.",
+  "rawSHA256": "040136d7a0e72d2a1d378fcc13f282c9dfc49739fcc8b1dee4e34d13a02a9581"
+}
