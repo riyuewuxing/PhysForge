@@ -170,6 +170,19 @@ describe('H14 safe camera and real metre coordinates',()=>{
       if(s.aBCurrent!==0)expect(fbd.find(x=>x.id==='net-force-b')?.origin.y).toBe(-layout.lane);
     }
   });
+  it('uses a tight ten-second teaching frame while preserving real metre coordinates',()=>{
+    const state=createInitialState(p),horizon=stepKinematicsChase(state,p,10).nextState;
+    const expectedExtent=Math.max(30,horizon.xA,horizon.xB,p.xB0)*1.04;
+    const layout=model.chaseSceneLayout(state,p);
+    expect(layout.extent).toBeCloseTo(expectedExtent,10);
+    expect(layout.minX).toBeCloseTo(-layout.extent*.02,10);
+    expect(layout.maxX).toBeCloseTo(Math.max(layout.extent,state.xA,state.xB)*1.02,10);
+    const safe=model.chaseSafeRect(1392,850,{right:1098,bottom:680});
+    const fitted=model.chaseFitViewport(state,p,{width:1392,height:850,dpr:1,scale:1,offsetX:0,offsetY:0},safe);
+    expect(fitted).not.toBeNull();if(!fitted)throw Error('no viewport');
+    const marker=worldToScreen(state.xB,-layout.lane,fitted);
+    expect(screenToWorld(marker.x,marker.y,fitted).x).toBeCloseTo(state.xB,7);
+  });
   it('reports no fit for a completely obstructed narrow canvas',()=>{
     const s=createInitialState(p),v={width:360,height:600,dpr:1,scale:1,offsetX:0,offsetY:0};
     expect(model.chaseFitViewport(s,p,v,model.chaseSafeRect(360,600,{right:60}))).toBeNull();
