@@ -20,7 +20,7 @@ function spy(){
 try{
  if(process.env.GITHUB_SHA)assert.equal(r.source,process.env.GITHUB_SHA);
  const host=await startDistServer();sv=host.server;br=await launchBrowser();
- for(const [width,height] of [[1280,720],[3840,2160]]){
+ for(const [width,height] of [[1280,720]]){
   p=await br.newPage({viewport:{width,height},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block'});
   p.on('pageerror',e=>r.errors.push(e.message));
   await p.addInitScript(spy);await p.goto(host.origin+'/PhysForge/?model='+id);

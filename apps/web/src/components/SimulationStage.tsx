@@ -2539,6 +2539,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       } else {
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
+          ...(orbitStockStory && vp.width<=1500 ? { orbitProgradeStoryClearance: true } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(o01FlatContactChrome ? { o01FlatContactChrome } : {}),
           ...(o01FlatContactWideFont ? { o01FlatContactWideFont } : {}),

@@ -166,6 +166,8 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const entitySize=Math.round(size*entityMark);
     const entityFont=entityMark>1?entitySize+'px system-ui, "Noto Sans CJK SC", sans-serif':font;
     const obstacles:LabelObstacle[]=[];
+    const storyOrbitClearance=params.mode==='rendezvous'&&(viewport as Viewport & {orbitProgradeStoryClearance?: boolean}).orbitProgradeStoryClearance===true;
+    const reserveOpticalInk=entityMark>1||storyOrbitClearance;
     const reserveSegment=(a:{x:number;y:number},b:{x:number;y:number},padding:number)=>{
       const n=Math.max(1,Math.min(24,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/Math.max(8,padding))));
       for(let i=0;i<=n;i++)obstacles.push({x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n,width:padding*2,height:padding*2});
@@ -176,7 +178,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
       const c=m.toScreen(0,0);
       const targetOrbitRadius=m.len(1);
       ctx.strokeStyle=muted;ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(c.x,c.y,targetOrbitRadius,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-      if(entityMark>1){
+      if(reserveOpticalInk){
         // The faint dashed reference orbit is real classroom geometry too.
         // Keep label glyphs off the ring without changing its center/radius.
         const n=Math.min(384,Math.max(32,Math.ceil(2*Math.PI*targetOrbitRadius/7)));
@@ -195,13 +197,18 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     // Only the recent screen-space segments are near the current probe label.
     // Reserve their actual painted locations, not a second/modified trajectory.
     const latestTrail: {x:number;y:number}[]=[];
+    let previousPaintedTrail:{x:number;y:number}|undefined;
     state.trail.forEach((q,i)=>{
       const pt=relative?m.toScreen(q.x-q.px+state.planetPos.x,q.y-q.py+state.planetPos.y):m.toScreen(q.x,q.y);
       if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);
-      if(entityMark>1&&i>=state.trail.length-24)latestTrail.push(pt);
+      if(reserveOpticalInk&&i>=state.trail.length-24)latestTrail.push(pt);
+      if(storyOrbitClearance&&previousPaintedTrail&&Math.min(Math.hypot(pt.x-body.x,pt.y-body.y),Math.hypot(previousPaintedTrail.x-body.x,previousPaintedTrail.y-body.y))<96){
+        reserveSegment(previousPaintedTrail,pt,Math.max(6,weight*1.35));
+      }
+      previousPaintedTrail=pt;
     });
     ctx.lineTo(craft.x,craft.y);
-    if(entityMark>1){
+    if(reserveOpticalInk){
       latestTrail.push(craft);
       for(let i=1;i<latestTrail.length;i++)
         reserveSegment(latestTrail[i-1]!,latestTrail[i]!,Math.max(6,weight*1.35));
@@ -225,15 +232,20 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     if(arrowLength>probeRadius*1.8){
       drawGlowVectorArrow(ctx,craft.x,craft.y,tip.x,tip.y,velocityHue,Math.max(1.8,weight*.8),Math.min(size*.8,arrowLength*.27));
       labels.push({id:'velocity',x:tip.x,y:tip.y-clearance,text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity.x,velocity.y).toFixed(3),color:velocityHue,font:entityFont});
-      if(entityMark>1)reserveSegment(craft,tip,Math.max(6,weight*1.35));
+      if(reserveOpticalInk)reserveSegment(craft,tip,Math.max(6,weight*1.35));
     }
-    if(entityMark>1){
+    if(reserveOpticalInk){
       obstacles.push({x:body.x,y:body.y,width:2*(bodyRadius+5),height:2*(bodyRadius+5)});
       obstacles.push({x:craft.x,y:craft.y,width:2*(probeRadius+5),height:2*(probeRadius+5)});
     }
     const entityClearance=entityMark>1?Math.max(clearance,entitySize*1.4):clearance;
+    const central=m.toScreen(0,0),dx=body.x-central.x,dy=body.y-central.y;
+    const orbitRadius=Math.hypot(dx,dy);
+    const bodyCaption=storyOrbitClearance&&orbitRadius>0?
+      {x:body.x+(bodyRadius+entityClearance+8)*dx/orbitRadius,y:body.y+(bodyRadius+entityClearance+8)*dy/orbitRadius}:
+      {x:body.x,y:body.y-bodyRadius-entityClearance*.6};
     labels.push(
-      {id:'body',x:body.x,y:body.y-bodyRadius-entityClearance*.6,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:ink,font:entityFont},
+      {id:'body',x:bodyCaption.x,y:bodyCaption.y,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:ink,font:entityFont},
       {id:'craft',x:craft.x,y:craft.y+probeRadius+entityClearance*.6,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font:entityFont}
     );
     // Headers are screen anchors, not world-space data.
