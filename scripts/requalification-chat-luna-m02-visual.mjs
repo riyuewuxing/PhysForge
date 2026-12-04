@@ -160,10 +160,10 @@ try{
   fs.copyFileSync(await videoHandle.path(),videoFile);
   const videoBytes=fs.readFileSync(videoFile);assert.ok(videoBytes.length>1000);
   assert.deepEqual(pageErrors,[]);assert.deepEqual(external,[]);
-  assert.equal(rows.length,sizes.length*themes.length*presets.length*2);
+  assert.equal(rows.length,sizes.length*themes.length*presets.length);
   assert.equal(motion.reduce((n,r)=>n+r.samples.length,0),presets.length*3);
   for(const [file,sha] of Object.entries(photos))assert.equal(digest(fs.readFileSync(path.join(out,file))),sha,file);
-  assert.equal(Object.keys(photos).length,rows.length+presets.length*3);
+  assert.equal(Object.keys(photos).length,rows.length*2+presets.length*3);
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({
     source,build,browser:browser.version(),rows,interactions,motion,
     video:{file:path.basename(videoFile),sha256:digest(videoBytes),bytes:videoBytes.length},
