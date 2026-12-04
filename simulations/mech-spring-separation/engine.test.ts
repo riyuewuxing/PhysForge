@@ -163,3 +163,25 @@ it('resolves a near-grazing sub-step free phase without cancellation or missing 
     expect(s.terminal).toBe('recontact');expect(Math.abs(s.t-coarse.t)).toBeLessThan(2e-11);
   }
 });
+
+describe('M08 classroom contact phase and exact compression readout',()=>{
+  const p:SpringSepParams={mass1:1,mass2:2,springK:30,inclineDeg:30,initialComp:.98,externalForce:0};
+  it('does not round the critical .98 m initial compression to 1.0 m',()=>{
+    const init=createInitialState(p);
+    expect(mechSpringSeparationPlugin.getControlHandles!(init,p)[0]?.label).toBe('x₀=0.98 m');
+    const q={...p,initialComp:.980001};
+    expect(mechSpringSeparationPlugin.getControlHandles!(createInitialState(q),q)[0]?.label).toBe('x₀=0.980001 m');
+  });
+  it('distinguishes coupled motion, initial inadmissibility, free motion and pre-collision freeze',()=>{
+    const read=(s:ReturnType<typeof createInitialState>,q:SpringSepParams)=>mechSpringSeparationPlugin.formatFormulas!(s,q)[0]!.substitutedLatex!;
+    expect(read(createInitialState(p),p)).toContain('共同运动');
+    const initialRelease={...p,initialComp:.4,externalForce:30},init=createInitialState(initialRelease);
+    const r=read(init,initialRelease);
+    expect(r).toContain('F_N=0.000');expect(r).toContain('初始即分离');expect(r).toContain('=-2.000');
+    const free=stepSpringSeparation(init,initialRelease,.1).nextState;
+    expect(read(free,initialRelease)).toContain('分离后自由运动');
+    const q={...p,initialComp:1.2},terminal=stepSpringSeparation(createInitialState(q),q,3).nextState;
+    expect(terminal.terminal).toBe('recontact');
+    expect(read(terminal,q)).toContain('再接触前冻结');expect(read(terminal,q)).toContain('F_N=0.000');
+  });
+});

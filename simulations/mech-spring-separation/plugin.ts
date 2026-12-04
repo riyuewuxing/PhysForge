@@ -32,7 +32,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   getControlHandles:(s,p)=>{
     if(s.t>0)return [];
     const {point,t}=springCoordinates(p);
-    return [{id:'initial-compression',label:'x₀='+p.initialComp.toFixed(1)+'m',position:point(s.s1,BLOCK_HEIGHT+.16),handleKind:'point',color:'#38bdf8',onDrag:wp=>({initialComp:Number(Math.max(0,Math.min(1.8,-(wp.x*t.x+wp.y*t.y))).toFixed(1))})}];
+    return [{id:'initial-compression',label:'x₀='+String(p.initialComp)+' m',position:point(s.s1,BLOCK_HEIGHT+.16),handleKind:'point',color:'#38bdf8',onDrag:wp=>({initialComp:Number(Math.max(0,Math.min(1.8,-(wp.x*t.x+wp.y*t.y))).toFixed(1))})}];
   },
   getForceVectors:springForceVectors,
   referenceFrames: [
@@ -69,8 +69,13 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   exportDiagramIR:(s,p,opts)=>{const d=springDiagram(s,p,opts);return {width:960,height:540,viewBox:d.bounds,title:'弹簧连接体 · 真实斜面与接触几何',primitives:d.items.map(i=>i.primitive)};},
   formatFormulas:(s,p)=>{
     const o=computeObservables(s,p),f=p.externalForce;
+    const phase=s.terminal?'再接触前冻结':s.separated?(s.t===0?'初始即分离':'分离后自由运动'):'共同运动';
+    const gap=o.gap??0, gapText=gap>0&&gap<.0005?gap.toExponential(2).replace(/e([+-]?\d+)$/,'\\\\times 10^{$1}'):gap.toFixed(3);
+    const constraint=s.release?.t===0&&s.release.requiredNormalForce<0&&s.t===0?
+      '\\quad F_{N,\\mathrm{req}}(0)='+s.release.requiredNormalForce.toFixed(3)+'\\,\\mathrm N':'';
+    const liveContact='\\begin{gathered}F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N,\\quad a_1='+o.a1!.toFixed(3)+',\\quad a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}\\\\\\text{'+phase+'}\\quad d='+gapText+'\\,\\mathrm m'+constraint+'\\end{gathered}';
     return [
-      {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:'F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N,\\quad a_1='+o.a1!.toFixed(3)+',\\quad a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}'},
+      {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:liveContact},
       {id:'critical',label:'真正越界时的临界位置（不是必然分离）',latex:'s_c=-\\frac{m_1F}{m_2k}',substitutedLatex:'s_c='+(-p.mass1*f/(p.mass2*p.springK)).toFixed(3)+'\\,\\mathrm m'},
       {id:'energy',label:'实际机械能与外力功',latex:'\\begin{gathered}E=K+U_s+U_g\\\\E-E_0=W\\end{gathered}',substitutedLatex:'E-E_0='+(o.energy!-s.initialEnergy).toFixed(3)+',\\quad W='+s.externalWork.toFixed(3)+'\\,\\mathrm J'}
     ];
