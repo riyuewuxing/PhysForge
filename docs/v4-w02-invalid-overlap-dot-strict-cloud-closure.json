@@ -1,0 +1,53 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "wave-2d-ripple-fdtd",
+  "preset": "fdtd-overlap-invalid",
+  "before": 85,
+  "after": 86,
+  "eligible": 258,
+  "remaining": 172,
+  "finalSource": "0c1a3ed0faf611481d4412ad19741265d8cbe979",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425714477/artifacts/15890373450",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47426578567/artifacts/15891221725",
+    "1024/1280/UHD native real workbench, presentation, and actual Story beat 6/6 refusal. Real offline file selected same stock. Documented title overlap originally and no fake awaiting state after fix."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425714477/artifacts/15890373450",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425321239/artifacts/15890480887",
+    "Real before/after PNG; root physically viewed native 1024 after and 4K first witness. Three meaningful web viewport sizes tested for this static refusal; not a device matrix."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425714477/artifacts/15890373450",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47426578567/artifacts/15891221725",
+    "Actual requested width 20 cells, separation 14; condition a<d fails. Exactly zero apertures, field/outer clocks and screen samples 0; truthful empty field. Separate valid recovery displays 2 apertures and true 1/60 s Step."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425714477/artifacts/15890373450",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47426578567/artifacts/15891221725",
+    "Invalid preset has no legitimate continuous wave motion. Real attempted Play and Step leave exact clocks/samples zero, with valid recovery providing an actual positive control. No synthetic or falsely launched footage."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427056076/artifacts/15890786055",
+    "Actual user-downloaded SVG native 4 labels only plus physical domain outline, no fabricated field/polyline. Nominal native 30/32px, actual preview scaled font 15.23–16.25px ink boxes 17–18px, nonoverlap, and root directly viewed true browser output."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425714477/artifacts/15890373450",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47426578567/artifacts/15891221725",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427056076/artifacts/15890786055",
+    "True browser control and downloaded file both refuse invalid Run/Step; return to same invalid after valid case and reload exact original bitmap; no HTTP/page errors. Layers not used as nonexistent data; no physical ruler requirement for refused geometry."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425714477/artifacts/15890373450",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47426578567/artifacts/15891221725",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427056076/artifacts/15890786055",
+    "Only no-start real visual and formula/print text on invalid double-slit, or generated exact sixth Story fit; nearby valid Story keeps camera preconditions. SVG final font-only change does not modify file physics or layout. Offline 2,162,254 B. Real BYOK, physical projector, physical print and whole L3 not claimed."
+  ],
+  "raw": {
+    "online": "4f4b7cf9e5a7462dc5681ab548d8222249911c86b80130415a6191328f733954",
+    "fileZip": "bfc3e444b1d53c506a907d0977d3df5df838659ad96d2f8050b0fb749992e241",
+    "fileHtml": "046e6fb9e1d99f33201f7afe0626de8964fc4576b79f458752d64e9230e8daca",
+    "printZip": "9ca0fd717b26f48d51b71c385947aa3474496d99e33f908aa78e132e39fbca55",
+    "printSvg": "716732774b56191395d8d5648e42b2fb22e0f993a413f1721dd1e83aec829ae3"
+  }
+}

@@ -78,7 +78,11 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
   return out;
 }
 export function rippleExport(s:WaveFdtdState,p:WaveFdtdParams):DiagramIR{
-  const marks=rippleScene(s,p),primitives=marks.map(m=>m.primitive);
+  const marks=rippleScene(s,p);
+  const primitives=marks.map(({primitive:m}):DiagramPrimitive=>
+    !s.geometry.valid&&p.mode==='double-slit'&&m.kind==='text'
+      ? {...m,kind:'mathLabel',fontSize:m.y===.69?32:30}
+      : m);
   const contours:DiagramPrimitive[]=[];
   if(s.geometry.valid&&s.allFinite&&p.amplitude>0&&s.maxAmplitude>0){
     const levels=[-.7,-.35,.35,.7].map(v=>v*p.amplitude);
