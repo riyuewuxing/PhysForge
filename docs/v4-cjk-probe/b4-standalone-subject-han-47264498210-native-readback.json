@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_SCOPED_B4_STANDALONE_NATIVE_SUBJECT_LABELS_ONLY",
+  "product": "1ac363f67553660b1d00c11501efa8c9c31504e8",
+  "workflow": "df8ea50f43b1a21a817312964b090ab0f7ba7fc4",
+  "run": 47264498210,
+  "artifact": 15808635282,
+  "zipSha256": "e49913ea37246c95510afb393e12d668a49a002a9ee323653336a2030f6abf46",
+  "browserReportSha256": "83d7c90b5eb50fc7c4800d42cbd94e4705f129075f6cb825b581f60944a974a5",
+  "receiptSha256": "b096daa04f61dbcb86ed71fd654d064890473b81cfb1989f42af0267c707b49d",
+  "standalonePackage": {
+    "bytes": 2486299,
+    "sha256": "7bdc95aaeacae06abd30ddb62c06bdc9fc9181c1dccc1d2299b3888c5c975ae0",
+    "limitExclusive": 2500000,
+    "allowedAdditionalBytes": 13700,
+    "font": "Same 50,256-byte Han WOFF2, 158 glyphs; same 4,301-byte OFL, 20 KaTeX faces and exact prior Rapier WASM"
+  },
+  "browser": {
+    "profile": "Actual Latin-only system font, 1280×720 file://, six trusted paused preset changes; 12 originals match reported SHA/length/dimensions. No app HTTP, extra file read or page error; 1 caught background CONNECT remains in evidence.",
+    "subjects": 13,
+    "hanBearingSubjects": 11,
+    "perPreset": [
+      2,
+      2,
+      2,
+      2,
+      4,
+      1
+    ],
+    "actualInk": "Same custom font for measurement/paint, visible material names and signed numeric readouts in original Canvas. Verified examples include 球, 滑块 and 弹簧振子; Atwood m subscripts remain correct. Prior Canvas geometry/states matched; out-of-scope labels unchanged."
+  },
+  "previousStandaloneCoreRun": 47261179853,
+  "limits": [
+    "No release, main, broad CJK controls/plot/formula headings, more sizes/themes, class hardware or dynamic trajectory acceptance.",
+    "Labels not discussed by this pass still may render tofu without a system font. Does not increment strict physical preset count."
+  ]
+}
