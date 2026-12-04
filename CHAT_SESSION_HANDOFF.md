@@ -80,3 +80,6 @@
 
 ## 当前下一入口
 簇004 Turn2（同会话继续），新会话簇005 Turn1。M07六预设未签收；优先修4K主图mark及手柄可读性/命中，真图复验，核实Stock Story、真实物体投影及干净完整周期采证。保留本轮有效测试与已有控制证据，不重复全部构建。详细见滚动记录簇004 Turn1。Luna32574d82，状态404/UNKNOWN；Hydrogen5e3e3651，最后自报RUNNING，未确认STOPPED，M10独占不动；Dot冻结。全局L3/四旗舰/硬件/BYOK及余模型仍未闭合，无main合并、部署、发布。
+
+## 2026-12-04 UTC · 统一转交 Dot（最新）
+用户已授权 Dot 恢复并接手整个剩余工程。Sol 不再开启下一 Turn；所有原九模型和原 Dot 剩余任务、并行交付整合、严格验收以及最终 L3 准备纳入 [统一接管任务书](docs/V4_DOT_UNIFIED_RESUME_MISSION.md)。当前台账55/258 strict，Luna已见73e20db6/run47367519985 success（未确认STOPPED），Hydrogen98877a1e正式STOPPED/run47365926469 success。保留分叉，不盲目合并。此为移交而非新的产品施工轮次。
