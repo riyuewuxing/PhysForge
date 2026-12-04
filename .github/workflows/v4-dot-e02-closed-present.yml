@@ -1,0 +1,95 @@
+name: V4 Dot Luna-B E02 closed 4K ordinary ink and actual print
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e02-closed-capacitor']
+    paths:
+      - '.github/workflows/v4-dot-e02-closed-present.yml'
+      - 'scripts/requalification-e02-closed-presentation.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PHYSFORGE_PRODUCT_SHA: '5683f44c627e2c7af6fba363ad7fc4f0a80f8929'
+jobs:
+  current-web-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin the exact stock capacitor dependency closure
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e02-closed-present.yml|scripts/requalification-e02-closed-presentation.mjs|docs/v4-luna-b-e02-closed-stock-receipt.md) ;;
+              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Exact model presentation source tests
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e02-closed-presentation
+          pnpm --filter @physforge/simulations typecheck | tee artifacts/e02-closed-presentation/sim-types.txt
+          pnpm exec vitest run simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts simulations/em-capacitor-millikan/distance-study-presentation.test.ts | tee artifacts/e02-closed-presentation/model-tests.txt
+      - name: Web types and one exact build, no replay of old numeric suite
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e02-closed-presentation
+          pnpm --filter @physforge/web typecheck | tee artifacts/e02-closed-presentation/web-typecheck.txt
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist', h=b=>createHash('sha256').update(b).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,f),h(fs.readFileSync(f))]];
+          });
+          const rows=walk(root);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),JSON.stringify({source:process.env.PHYSFORGE_PRODUCT_SHA,harness:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,
+            files:rows.length,indexSha256:h(fs.readFileSync(path.join(root,'index.html'))),distSha256:h(JSON.stringify(rows))},null,2)+'\n');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-e02-closed-presentation-exact-dist
+          path: apps/web/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/e02-closed-presentation
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e02-closed-presentation/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Only ordinary 4K and actual printed hold; never replay the verified pointer/file
+        run: node scripts/requalification-e02-closed-presentation.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e02-closed-presentation-actual-web-${{ github.sha }}
+          path: artifacts/e02-closed-presentation/
+          if-no-files-found: error
+          retention-days: 14
