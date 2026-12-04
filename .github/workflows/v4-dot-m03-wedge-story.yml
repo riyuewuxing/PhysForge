@@ -27,6 +27,7 @@ jobs:
           node --check scripts/requalification-dot-m03-wedge-story.mjs
           pnpm exec vitest run simulations/mech-constrained-velocity/engine.test.ts apps/web/src/stage/RulerToolboxOverlay.test.ts
           pnpm --filter @physforge/simulations typecheck
+          pnpm --filter @physforge/web typecheck
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
