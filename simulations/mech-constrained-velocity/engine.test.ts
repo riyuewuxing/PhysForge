@@ -197,3 +197,14 @@ it('keeps all geometry and velocity primitives inside constrainedViewBounds and 
   const vp75=fitConstrainedViewport({mode:'rope-pull-boat',driveSpeed:1.5,heightOrLength:1.8,initialAngleDeg:75},vp,safe)!;
   expect(vp75.scale).toBeGreaterThanOrEqual(vp25.scale*1.5);
 });
+
+it('names wedge decomposition normal/tangential rather than parallel to the surface',()=>{
+  const p:ConstrainedVelocityParams={mode:'wedge-rod',driveSpeed:1.5,heightOrLength:3,initialAngleDeg:40};
+  const s=createInitialState(p),g=constrainedGeometry(s,p);
+  for(const [role,label] of [['parallel','vₙ'],['perpendicular','vₜ']] as const){
+    const arrows=g.vectors.filter(x=>x.role===role&&x.primitive.kind==='arrow');
+    expect(arrows).toHaveLength(2);
+    for(const {primitive} of arrows)if(primitive.kind==='arrow')expect(primitive.label).toBe(label);
+  }
+  expect(mechConstrainedVelocityPlugin.getTelemetryChannels!(p).find(c=>c.key==='projection1')?.label).toBe('法向投影 vₙ');
+});
