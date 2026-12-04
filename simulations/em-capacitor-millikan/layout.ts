@@ -6,9 +6,12 @@ export interface CapBox extends CapSafeRect {id:string}
 export interface CapLabel {id:string;x:number;y:number;text:string;role:'ink'|'muted'|'rose'|'gold'|'green';font:string}
 type Measure=(text:string,font:string)=>number;
 const distanceStudyPreset=capacitorMillikanPresets.find(x=>x.id==='open-switch-distance-invariant')!.params;
+const closedVoltageStudyPreset=capacitorMillikanPresets.find(x=>x.id==='closed-switch-const-u')!.params;
 const comparisonKeys=['switchMode','groundMode','sourceVoltageU0','refDistanceMm','refAreaRatioS','refDielectricEr',
   'areaRatioS','dielectricEr','probeFracP','oilDropEnabled'] as const;
 export const isOpenDistanceStudy=(p:CapacitorMillikanParams)=>comparisonKeys.every(k=>p[k]===distanceStudyPreset[k]);
+// The stock constant-voltage distance comparison also keeps all reference/geometry inputs except d fixed.
+export const isClosedVoltageStudy=(p:CapacitorMillikanParams)=>comparisonKeys.every(k=>p[k]===closedVoltageStudyPreset[k]);
 export const estimateCapLabel:Measure=(text,font)=>Array.from(text).reduce((w,c)=>w+(c.codePointAt(0)!>255?13:8),0)
   *((Number(font.match(/([0-9]+)px/)?.[1])||13)/13);
 const allLayers=new Set(['plates','oilDrop','electrometer']);
@@ -17,7 +20,7 @@ export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanPara
   const px=mapper.toX,py=mapper.toY,top=py(d),bottom=py(-d),plateHeight=Math.max(7,mapper.len(.065));
   // A large classroom view has spare physical space for readable text.
   // Do not change the already verified desktop span or the unrelated experiments.
-  const boost=isOpenDistanceStudy(p)?Math.max(0,Math.min(9,Math.round(30*(classroomMarkScale(v.width,v.height)-1.26)))):0;
+  const boost=(isOpenDistanceStudy(p)||isClosedVoltageStudy(p))?Math.max(0,Math.min(9,Math.round(30*(classroomMarkScale(v.width,v.height)-1.26)))):0;
   const FONT=(13+boost)+'px sans-serif',BOLD='bold '+FONT;
   const glyphFont='bold '+(12+boost)+'px sans-serif',meterValueFont='bold '+(12+boost)+'px monospace';
   const labelHalfHeight=9+Math.ceil(boost*.6),firstRow=15+Math.ceil(boost/2);
