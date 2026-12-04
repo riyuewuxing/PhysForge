@@ -44,10 +44,10 @@ describe('M02 active-pulley worksheet labels',()=>{
     }
   });
 
-  it('leaves customized active pulley and every other authored row in the existing code path',()=>{
+  it('leaves customized active pulley and every other non-opted-in authored row in the existing code path',()=>{
     const p=stock(active);
     const other:EquilibriumParams[]=[{...p,mass:2.5},{...p,sweepAngleDeg:32},{...p,autoSweep:false},
-      ...equilibriumPresets.filter(q=>q.id!==active).map(q=>stock(q.id))];
+      ...equilibriumPresets.filter(q=>q.id!==active&&q.id!=='dead-knot-triangle').map(q=>stock(q.id))];
     for(const params of other){
       const s=createInitialState(params),g=equilibriumGeometry(s);
       const out=plugin.exportDiagramIR!(s,params).primitives;

@@ -1,4 +1,4 @@
-name: V4 M02 dead knot exact worksheet captions and short true live clock witness
+name: V4 M02 dead knot exact worksheet captions and short true live clock witness R3
 on:
   push:
     branches: ['cloud/v4-dot-luna-a-m02-dead-knot']
