@@ -139,7 +139,7 @@ try{
     await selectPreset(motionPage,id,true);await settle(motionPage);
     await motionPage.getByTestId('btn-fullscreen-speech').click();await settle(motionPage);
     const initial=await read(motionPage),formula=motionPage.getByTestId('fullscreen-formula');
-    const formulaBefore=await formula.innerText(),play=motionPage.getByTestId('btn-play-pause');
+    const formulaBefore=await formula.innerText(),play=motionPage.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
     await play.click();const samples=[];let lastFormula=formulaBefore;
     for(const target of [.25,.55,.85]){
       await motionPage.waitForFunction(t=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.equilibriumRendered||'null');return s&&s.t>=t;},target,{timeout:10000});
