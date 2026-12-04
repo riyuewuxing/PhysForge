@@ -1,0 +1,94 @@
+{
+  "decision": "INTEGRATE_W01_SCOPED_CLASSROOM_SLOPE_PRESENTATION_ONLY",
+  "testedProduct": "0d40153cc26f1e8550572296135258c45bcb47e3",
+  "exactProductBlobs": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "36b0d121ff4076079cf80fcdb23aae4cbe224584"
+    },
+    {
+      "path": "apps/web/src/stage/w01SlopeLineage.test.ts",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d4548ea4572cf5ac6e8d4255732c853790d0d74e"
+    },
+    {
+      "path": "apps/web/src/stage/w01SlopeLineage.ts",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c5cbda64d6ad5c573e79017fbcfb6905c56bd38b"
+    },
+    {
+      "path": "simulations/wave-vibration-coupling/diagram.slopePresentation.test.ts",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "463d0adf877255ee0ae6735056c46a6b2f1a4cc8"
+    },
+    {
+      "path": "simulations/wave-vibration-coupling/diagram.ts",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2483c56660104af2004e4e9102bc8e501e444492"
+    }
+  ],
+  "build": {
+    "run": 47272971387,
+    "artifact": 15812570783,
+    "distSha256": "56e3cfd1217104c209504e66d8c74708290087b847e75bc0fde660437147c383",
+    "webTypecheck": true,
+    "focusedUnitTests": 5
+  },
+  "r4": {
+    "run": 47274316232,
+    "workflow": "3be9c62805ce64d46dacb923b9dd5d3e26405a08",
+    "artifact": 15812252774,
+    "zipBytes": 5370497,
+    "zipSha256": "405cee562d3620ede3c508246b655571d4556bc954831631d4c38aac94530835",
+    "reportSha256": "7b454132dbf11cb10383716a43cc3700f6f69fde456fdf8220e49e48c4ee919b",
+    "crcMembers": 18,
+    "actualCompact": [
+      1280,
+      720
+    ],
+    "controls": "Actual trusted paused drag from x=1.5 through 1.4/1.3/1.2/1.1; native x tick anchor y405.7537 and CSS font12 identical before/during/after/after trusted named restore. Underlying state and actual data follow the probe; this does not certify other edits, modes, frames, themes or hardware.",
+    "motion": {
+      "file": "line-1280--scored-live-canvas.webm",
+      "sha256": "39d0c5ee441e602690b3e6591075870ee4d4cd98d6af9c0f17a727156106f871",
+      "bytes": 814190,
+      "codec": "VP8",
+      "ptsIndependentReadback": true,
+      "nativeFrames": 183,
+      "activeFrames": 181,
+      "lastPtsSeconds": 3.841,
+      "lastSimTimeSeconds": 1.5291666666666626,
+      "maxActivePtsGapSeconds": 0.055,
+      "realUserControlPlaybackRate": 0.5,
+      "rasterProbeExcursionCss": 122.80444,
+      "positive": {
+        "simSeconds": 0.7375,
+        "velocityMPerS": 2.9433,
+        "pngSha256": "fb6f597c43d3c02163068a4a913819c98c5f4b76bc6ef5cd6e96e142ad6158d1"
+      },
+      "negative": {
+        "simSeconds": 1.37917,
+        "velocityMPerS": -2.98803,
+        "pngSha256": "8deed7d3c03d1a713cfceec847d81986673c2d89a8fda5b71ea3f3128e0782e7"
+      }
+    },
+    "namedPngSha256": "5eab6a78cafe65c9c0a2888df7c99520592c7b31dd7ca42054d11242b29b8fcd",
+    "customPngSha256": "fa4e4ab200eb64c0dc3740f2d7418c01add32bf0e98799a58a47b905cf686959"
+  },
+  "reused": {
+    "priorUhdScopedStaticRun": 47271263014,
+    "artifact": 15811632344,
+    "sameRendererNotSameBuild": true,
+    "priorIndependentPhysicsTraceRun": 47084489600
+  },
+  "limitations": [
+    "Canvas capture records the proofed compact default sequence; not runtime recorder product or whole W01.",
+    "UHD prior uses underlying matching renderer but different stage lineage release. No UHD replay, all modes/theme/hardware, or full strict release admission claimed."
+  ],
+  "strictQualificationLedgerCountsChanged": false
+}

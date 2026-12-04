@@ -1,4 +1,4 @@
-import {createWorldMapper,resolveAndDrawLabels,drawAnchoredDiagramText,drawGlowVectorArrow,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type Viewport} from '@physforge/sim-sdk';
+import {createWorldMapper,resolveAndDrawLabels,drawAnchoredDiagramText,drawGlowVectorArrow,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type LabelObstacle,type Viewport} from '@physforge/sim-sdk';
 import {computeWaveSpeed,computeObservables,evaluateInterferenceAtPoint,evaluateStandingWave,evaluateTransverseWave,standingSpatialFactor,type WaveCouplingParams,type WaveCouplingState} from './engine.js';
 type Point={x:number;y:number};
 export type WaveBounds={minX:number;minY:number;maxX:number;maxY:number};
@@ -184,6 +184,25 @@ export function waveBoundsFit(p:WaveCouplingParams,v:Viewport,safe:Safe){
   const b=waveDiagramBounds(p),m=createWorldMapper(v),a=m.toScreen(b.minX,b.maxY),z=m.toScreen(b.maxX,b.minY);
   return a.x>=safe.left-1&&a.y>=safe.top-1&&z.x<=safe.right+1&&z.y<=safe.bottom+1;
 }
+// Supplied only by the named slope lesson's direct classroom canvas. No
+// physical primitives, SVG exports, cameras or control handles use this data.
+type W01SlopePresentation={markScale:number;obstacles:readonly LabelObstacle[]};
+type W01PresentationViewport=Viewport & {w01SlopePresentation?:W01SlopePresentation};
+
+function slopePaintLanes(p:WaveCouplingParams,m:ReturnType<typeof createWorldMapper>,style:W01SlopePresentation){
+  const a=extent(p),safe=style.obstacles.slice();
+  const block=(x0:number,y0:number,x1:number,y1:number,pad:number)=>{
+    const left=m.toX(x0),right=m.toX(x1),top=m.toY(y1),bottom=m.toY(y0);
+    safe.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left+pad*2,height:bottom-top+pad*2});
+  };
+  // Fixed over the complete wave phase sweep: otherwise the resolver would
+  // chase crests and make stable ruler numbers jump or cover the curve.
+  block(-4,-a,4,a,4);
+  block(-3.7,-a-1.78,3.7,-a-.68,2);
+  const waveLeft=m.toX(-4),waveBottom=m.toY(-a),historyCaption=m.toY(-a-.46);
+  return {safe,waveLeft,a,tickRow:waveBottom+(historyCaption-waveBottom)*.46};
+}
+
 export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingState,p:WaveCouplingParams,v:Viewport,layers:ReadonlySet<string>){
   const m=createWorldMapper(v),paper=v.theme==='projector',colors:Record<Tone,string>=paper?{axis:'#64748b',ink:'#0f172a',muted:'#475569',wave:'#0369a1',ghost:'#a16207',probe:'#be185d',velocity:'#047857',source:'#92400e',node:'#be123c',antinode:'#047857',front:'#b45309'}:{axis:'#52677f',ink:'#e2e8f0',muted:'#9aadc3',wave:'#67e8f9',ghost:'#fbbf24',probe:'#f472b6',velocity:'#4ade80',source:'#f8cc87',node:'#fda4af',antinode:'#86efac',front:'#fbbf24'};
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
@@ -196,22 +215,44 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
     }
   }
   const labels:CanvasLabel[]=[];
+  const slope=p.mode==='transverse'?(v as W01PresentationViewport).w01SlopePresentation:undefined;
+  const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):1;
+  const scaled=(px:number)=>Math.round(px*factor*100)/100;
+  const lanes=slope?slopePaintLanes(p,m,slope):undefined;
   for(const [i,{primitive:q,tone,fill,slot}] of waveDiagramScene(s,p,layers).entries()){
     const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wave'&&lineMode(p)?2.9:tone==='axis'?1:tone==='muted'?1:1.6;
     ctx.globalAlpha=p.mode==='interference'&&tone==='wave'?.27:tone==='muted'?.8:1;
     ctx.shadowBlur=!paper&&(tone==='wave'||tone==='probe')?4:0;ctx.shadowColor=color;
     if(q.kind==='text'){
-      if(slot!==undefined){ctx.globalAlpha=1;ctx.shadowBlur=0;drawAnchoredDiagramText(ctx,m,q,{widthWorld:slot,fontPx:tone==='probe'?12:11},color);continue;}
-      const a=m.toScreen(q.x,q.y),font=tone==='ink'?'bold 13px system-ui':'11px system-ui';
+      if(slot!==undefined){ctx.globalAlpha=1;ctx.shadowBlur=0;drawAnchoredDiagramText(ctx,m,q,{widthWorld:slot,fontPx:scaled(tone==='probe'?12:11)},color);continue;}
+      const a=m.toScreen(q.x,q.y),px=tone==='ink'?scaled(13):scaled(slope?12:11);
+      const font=(tone==='ink'?'bold ':'')+px+'px system-ui';
       ctx.font=font;const w=ctx.measureText(q.text).width;
-      labels.push({id:'w01-'+i,x:a.x+(q.align==='end'?-w/2:q.align==='start'?w/2:0),y:a.y,text:q.text,color,font});
+      let x=a.x+(q.align==='end'?-w/2:q.align==='start'?w/2:0),y=a.y;
+      if(lanes&&tone==='muted'){
+        if(q.y===-.24&&Number.isInteger(q.x)&&q.text===String(q.x))y=lanes.tickRow;
+        else if(q.x===-.34&&Math.abs(q.y)===lanes.a){
+          // Keep room for the edge '-4' ruler and both resolver halos;
+          // otherwise the lower amplitude numeral can jump 24 CSS px.
+          const edgeRulerHalf=ctx.measureText('-4').width/2;
+          x=lanes.waveLeft-w/2-edgeRulerHalf-15;
+        }
+      }
+      labels.push({id:'w01-'+i,x,y,text:q.text,color,font,...(slope?{height:Math.ceil(px)+3}:{})});
     }else if(q.kind==='line'||q.kind==='arrow'){
       const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
-      if(q.kind==='arrow'&&tone!=='axis'){drawGlowVectorArrow(ctx,a.x,a.y,b.x,b.y,color,2.2,9);}
+      if(q.kind==='arrow'&&tone!=='axis'){
+        // This is the existing schematic signed-direction cue. Only its
+        // screen legibility changes: keep its true anchor and signed side,
+        // clear the overpainted 7–9 CSS px handle, and never add a zero cue.
+        const dy=b.y-a.y,show=slope&&tone==='velocity'&&q.x1===q.x2&&Math.abs(dy)>1e-8;
+        const tip=show?a.y+Math.sign(dy)*Math.max(Math.abs(dy),scaled(23)):b.y;
+        drawGlowVectorArrow(ctx,a.x,a.y,b.x,tip,color,2.2,9);
+      }
       else{ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);if(q.kind==='arrow'){const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n>0){const u=dx/n,w=dy/n;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-6*u+3*w,b.y-6*w-3*u);ctx.lineTo(b.x-6*u-3*w,b.y-6*w+3*u);ctx.closePath();ctx.fill();}}}
     }else if(q.kind==='circle'){const a=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(a.x,a.y,fill?Math.max(2,m.len(q.r)):m.len(q.r),0,2*Math.PI);if(fill){ctx.fill();if(tone==='probe'){ctx.strokeStyle=paper?'#ffffff':'#e2e8f0';ctx.lineWidth=1;ctx.stroke();}}else ctx.stroke();}
     else if(q.kind==='polyline'||q.kind==='trajectory'){if(q.points.length<2)continue;ctx.setLineDash(q.dashed?[5,4]:[]);const a=m.toScreen(q.points[0]!.x,q.points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const b of q.points.slice(1)){const t=m.toScreen(b.x,b.y);ctx.lineTo(t.x,t.y);}ctx.stroke();ctx.setLineDash([]);}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));}
   }
-  ctx.globalAlpha=1;ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
+  ctx.globalAlpha=1;ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,lanes?.safe);ctx.restore();
 }
