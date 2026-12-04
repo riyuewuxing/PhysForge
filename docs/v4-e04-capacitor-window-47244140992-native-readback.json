@@ -30,7 +30,7 @@
       "zipSha256": "fd2ea015315872474774067daa119b230b8dc9e4863535b19a3d1d23e1257eb3"
     }
   },
-  "independentRead": "Both ZIPs SHA and all CRC verified, 26 named evidence files checked for bytes and SHA; actual 1280×720 VP8 decoded 107+130 frames; each true zero prefix first decoded frame RGBA framemd5 byte-equal to native clip first frame. Frame subsets and actual PNG sequence show the rod settles in the moving diagram with simultaneously changing ground x, rail/forces/position are distinguishable, and RC magnetic-force and current labels fade independently. Native 1024×576 DPR2 workbench/fullscreen and selected 4K projector fullscreen images inspected. This is only tested layouts and not physical hardware.",
+  "independentRead": "Both ZIPs SHA and all CRC verified, 26 named evidence files checked for bytes and SHA; actual 1280×720 VP8 decoded 107+130 frames; each true zero-prefix WebM exact bytes match the start of the corresponding continuous recording; FFmpeg first-frame native yuv420p decoded frame checksums match. Frame subsets and actual PNG sequence show the rod settles in the moving diagram with simultaneously changing ground x, rail/forces/position are distinguishable, and RC magnetic-force and current labels fade independently. Native 1024×576 DPR2 workbench/fullscreen and selected 4K projector fullscreen images inspected. This is only tested layouts and not physical hardware.",
   "rows": {
     "ideal": {
       "preset": "single-rod-ideal-cap-constant-force",
