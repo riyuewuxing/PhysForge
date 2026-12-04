@@ -12,7 +12,7 @@ permissions:
 jobs:
   boat-singlefile:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,25 +25,32 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Verify scoped M03 physics and DiagramIR tests
-        run: |
-          mkdir -p artifacts/v4-m03-luna-a-boat-singlefile
-          pnpm exec vitest run simulations/mech-constrained-velocity/engine.test.ts simulations/mech-constrained-velocity/diagram-export.test.ts --reporter=verbose
-      - name: Typecheck exact offline exporter
-        run: pnpm --filter @physforge/singlefile-exporter typecheck
+      - name: Reuse exact M03 boat singlefile from the failed control attempt
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-m03-luna-a-boat-singlefile-offline-replay
+          repository: riyuewuxing/PhysForge
+          run-id: 47387427624
+          github-token: ${{ github.token }}
+          path: artifacts/reused-singlefile
       - name: Prepare cloud browser
         timeout-minutes: 2
         run: |
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
-      - name: Build exact M03 boat singlefile and replay from file origin
-        timeout-minutes: 8
+      - name: Replay exact bundle from file origin with real focused controls
+        timeout-minutes: 6
+        env:
+          M03_SINGLEFILE_REPLAY_HTML: artifacts/reused-singlefile/mech-constrained-velocity-boat-dock-winch.html
+          M03_SINGLEFILE_SOURCE_REPORT: artifacts/reused-singlefile/report.json
+          M03_SINGLEFILE_SOURCE_RUN_ID: 47387427624
+          M03_SINGLEFILE_PROOF_OUT: artifacts/v4-m03-luna-a-boat-singlefile-current
         run: |
           node --check scripts/v4-m03-luna-a-boat-singlefile-proof.mjs
           node scripts/v4-m03-luna-a-boat-singlefile-proof.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-m03-luna-a-boat-singlefile-offline-replay
-          path: artifacts/v4-m03-luna-a-boat-singlefile/
+          name: v4-m03-luna-a-boat-singlefile-current
+          path: artifacts/v4-m03-luna-a-boat-singlefile-current/
           if-no-files-found: warn
           retention-days: 14

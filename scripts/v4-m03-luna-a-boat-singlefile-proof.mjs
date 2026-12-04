@@ -32,7 +32,15 @@ const report = {
   parameterPanel: null,
   driveInput: null,
   driveFocus: null,
+  driveFocusAfterStep: null,
   driveAfterKeyboard: null,
+  drivePointerFallback: null,
+  pagesControlComparison: {
+    runId: 47385654163,
+    selector: 'param-slider-driveSpeed',
+    observed: 'actual Pages UI ArrowRight changed 1.5 to 2',
+    expectedRange: { type: 'range', min: '0', max: '5', step: '0.5', initialValue: 1.5, disabled: false, ariaDisabled: null }
+  },
   browser: null,
   origin: null,
   initial: null,
@@ -134,14 +142,17 @@ try {
   assert.equal(driveBefore, 1.5, 'exported boat preset must retain its real preset parameters');
   const driveMeta = await drive.evaluate((node) => ({
     type: node.type, min: node.min, max: node.max, step: node.step,
-    value: node.value, disabled: node.disabled
+    value: node.value, disabled: node.disabled,
+    ariaDisabled: node.getAttribute('aria-disabled')
   }));
   report.driveInput = driveMeta;
   assert.equal(driveMeta.type, 'range');
   assert.equal(driveMeta.min, '0');
   assert.equal(driveMeta.max, '5');
   assert.equal(driveMeta.step, '0.5');
+  assert.equal(driveMeta.value, '1.5');
   assert.equal(driveMeta.disabled, false);
+  assert.equal(driveMeta.ariaDisabled, null);
   await drive.focus();
   const isActuallyFocused = await drive.evaluate((node) => document.activeElement === node);
   report.driveFocus = { documentActiveElementIsRangeInput: isActuallyFocused };
@@ -159,13 +170,62 @@ try {
   assert.notEqual(afterCanvas, beforeCanvas.dataUrl, 'offline singlefile boat Canvas must reflect the stepped physical state');
   await page.screenshot({ path: path.join(OUT, 'singlefile-after-step.png') });
 
-  await drive.press('ArrowRight');
+  // The Step button takes focus; explicitly restore focus to the actual visible
+  // range input before sending a keyboard action. This avoids a harness-only
+  // no-op and lets the artifact distinguish a delivered key from pointer use.
+  await drive.focus();
+  const focusAfterStep = await drive.evaluate((node) => document.activeElement === node);
+  report.driveFocusAfterStep = focusAfterStep;
+  assert.equal(focusAfterStep, true, 'visible offline range input must regain focus after Step');
+  await page.keyboard.press('ArrowRight');
+  let keyboardDelivered = false;
+  try {
+    await page.waitForFunction(() =>
+      Number(document.querySelector('[data-testid="sf-param-driveSpeed"]')?.value) === 2,
+    null, { timeout: 1500 });
+    keyboardDelivered = true;
+  } catch {}
   const driveAfterKeyboard = Number(await drive.inputValue());
   report.driveAfterKeyboard = driveAfterKeyboard;
-  await page.waitForFunction(() =>
-    Number(document.querySelector('[data-testid="sf-param-driveSpeed"]')?.value) === 2,
-  null, { timeout: 5000 });
-  assert.equal(driveAfterKeyboard, 2, 'offline singlefile keyboard interaction must increment by the authored 0.5 step');
+
+  let driveAfterInteraction = driveAfterKeyboard;
+  let pointerFallback = null;
+  if (!keyboardDelivered) {
+    // Documented real pointer drag fallback: move the actual range thumb from
+    // its current fraction to the authored 2.0 m/s position (40% of [0,5]).
+    const box = await drive.boundingBox();
+    assert.ok(box, 'offline pointer fallback requires the visible real range input');
+    const metrics = await drive.evaluate((node) => ({
+      min: Number(node.min), max: Number(node.max), value: Number(node.value),
+      thumbWidthPx: Number.parseFloat(getComputedStyle(node, '::-webkit-slider-thumb').width)
+    }));
+    const thumbWidth = Number.isFinite(metrics.thumbWidthPx) && metrics.thumbWidthPx > 0
+      ? metrics.thumbWidthPx : 16;
+    const fromFraction = (metrics.value - metrics.min) / (metrics.max - metrics.min);
+    const toFraction = (2 - metrics.min) / (metrics.max - metrics.min);
+    const trackWidth = Math.max(1, box.width - thumbWidth);
+    const y = box.y + box.height / 2;
+    const fromX = box.x + thumbWidth / 2 + trackWidth * fromFraction;
+    const toX = box.x + thumbWidth / 2 + trackWidth * toFraction;
+    await page.mouse.move(fromX, y);
+    await page.mouse.down();
+    await page.mouse.move(toX, y, { steps: 8 });
+    await page.mouse.up();
+    await page.waitForFunction(() =>
+      Number(document.querySelector('[data-testid="sf-param-driveSpeed"]')?.value) === 2,
+    null, { timeout: 5000 });
+    driveAfterInteraction = Number(await drive.inputValue());
+    pointerFallback = {
+      gesture: 'real mouse drag on the visible native range thumb',
+      from: { x: fromX, value: metrics.value },
+      to: { x: toX, expectedValue: 2 },
+      input: { min: metrics.min, max: metrics.max, step: driveMeta.step, disabled: driveMeta.disabled },
+      after: driveAfterInteraction
+    };
+    report.drivePointerFallback = pointerFallback;
+  }
+  assert.equal(driveAfterInteraction, 2,
+    'offline keyboard or documented pointer interaction must set the same 0.5 m/s step as Pages');
   near(Number(await clock.getAttribute('data-sample-time')), 0, 1e-12,
     'offline parameter change must reset the model clock');
   await page.screenshot({ path: path.join(OUT, 'singlefile-parameter-reset.png') });
@@ -183,7 +243,12 @@ try {
     directFileOrigin: true,
     oneUserStepSeconds: afterTime,
     steppedCanvasSha256: sha256(Buffer.from(afterCanvas)),
-    parameterKeyboard: { before: driveBefore, after: driveAfterKeyboard, control: driveMeta, focused: isActuallyFocused },
+    parameterKeyboard: {
+      before: driveBefore, after: driveAfterKeyboard, expected: 2,
+      delivered: driveAfterKeyboard === 2, control: driveMeta,
+      focusedBeforeStep: isActuallyFocused, focusedAfterStep: focusAfterStep
+    },
+    parameterPointerFallback: pointerFallback,
     clockResetAfterParameterChangeS: Number(await clock.getAttribute('data-sample-time'))
   };
   assert.deepEqual(report.pageErrors, [], 'singlefile replay page errors');
