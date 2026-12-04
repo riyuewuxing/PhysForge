@@ -1,0 +1,66 @@
+name: V4 M11 Luna-A near-zero card legibility with exact negative control
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a-m11-zero]
+    paths:
+      - 'scripts/v4-m11-luna-a-zero-card.mjs'
+      - '.github/workflows/v4-m11-luna-a-zero-card.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m11-zero:
+    if: github.ref == 'refs/heads/cloud/v4-dot-luna-a-m11-zero'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: |
+          pnpm install --frozen-lockfile
+          pnpm exec vitest run simulations/mech-shm-resonance/nearZeroReferenceCard.test.ts
+          pnpm --filter @physforge/simulations typecheck
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m11-luna-a-zero-file
+          repository: riyuewuxing/PhysForge
+          run-id: 47412914252
+          github-token: ${{ github.token }}
+          path: artifacts/m11-zero-before
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Validate runner-only CJK and prepare Chromium
+        run: |
+          mkdir -p artifacts/v4-m11-luna-a-zero-card
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m11-luna-a-zero-card/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m11-luna-a-zero-card/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: 'Only the changed card: zero, 1° and exact 2° native negative'
+        timeout-minutes: 5
+        run: |
+          node --check scripts/v4-m11-luna-a-zero-card.mjs
+          node scripts/v4-m11-luna-a-zero-card.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-luna-a-zero-card
+          path: artifacts/v4-m11-luna-a-zero-card/
+          if-no-files-found: warn
+          retention-days: 14

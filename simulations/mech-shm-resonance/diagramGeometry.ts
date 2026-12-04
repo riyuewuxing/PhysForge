@@ -44,3 +44,24 @@ export function fitPendulumFollowCard(input: {
       left-pad < o.x+o.width/2 && right+pad > o.x-o.width/2 && top-pad < o.y+o.height/2 && bottom+pad > o.y-o.height/2)) return null;
   return { left,top,right,bottom,worldLeft,clearance:worldLeft-(right+pad) };
 }
+
+/**
+ * Keep near-zero reference labels at native font size on an unreserved host.
+ * The presentation host supplies its own lane (even if its advertised area is
+ * undefined); do not change its existing camera/card contract. This slot is
+ * optional: when it won't fit, keep the authored world-anchored card.
+ */
+export function fitUnreservedNearZeroCard(
+  view: {width:number;height:number;observationFrameId?:string},
+  input: {mode:string;initialAngleDeg:number;scale:number;x:number;y:number;rigLeft:number},
+) {
+  if('presentationReadoutArea' in view||view.observationFrameId!==undefined||
+      input.mode!=='pendulum-compare'||input.initialAngleDeg<0||input.initialAngleDeg>1||
+      ![view.width,view.height,input.initialAngleDeg,input.scale,input.x,input.y,input.rigLeft].every(Number.isFinite)||
+      !(input.scale>0&&input.scale<1))return null;
+  const {width,height}=PENDULUM_CARD, pad=12;
+  const maxX=Math.min(view.width-pad,input.rigLeft-pad)-width;
+  const maxY=view.height-pad-height;
+  if(maxX<pad||maxY<pad)return null;
+  return {x:Math.max(pad,Math.min(maxX,input.x)),y:Math.max(pad,Math.min(maxY,input.y))};
+}
