@@ -1,0 +1,58 @@
+name: V4 Dot Luna-B grating order-3 exact stock standalone file
+on:
+  push:
+    branches: ['cloud/v4-dot-grating-order3-stock-file-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-grating-order3-stock-file-luna-b.yml'
+      - 'scripts/requalification-grating-order3-stock-file-luna-b.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-grating-order3-stock-file-luna-b
+  cancel-in-progress: false
+jobs:
+  exact-stock-file-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build one exact regular stock file, no other simulation
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/grating-order3-stock-file
+          node apps/singlefile-exporter/export.mjs --model=optics-wave-interference --preset=grating-missing-order-3 --out="$PWD/artifacts/grating-order3-stock-file/grating-missing-order-3.html" 2>&1 | tee artifacts/grating-order3-stock-file/build.log
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner-only CJK and Chromium
+        run: |
+          printf '%s  %s\n' 'b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a' artifacts/runner-fonts/NotoSansCJK-Regular.ttc | sha256sum -c -
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Read actual static optics and controls from file protocol and offline context
+        run: node scripts/requalification-grating-order3-stock-file-luna-b.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-Luna-B-grating-order3-stock-file-${{ github.sha }}
+          path: artifacts/grating-order3-stock-file/
+          retention-days: 14
+          if-no-files-found: error
