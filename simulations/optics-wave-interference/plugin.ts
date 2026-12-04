@@ -287,7 +287,11 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       params.lensRadiusR===2&&params.refractiveIndexN2===1;
     // Both teaching phase presets share one readable 960px worksheet. Keep
     // every original text anchor, physical vertex and tick reference.
-    const printed:DiagramPrimitive[]=stockNewtonPrint ? primitives.map(item=>item.kind==='text'?
+    const denseNewtonPrint=params.mode==='newtons-rings'&&params.lensRadiusR===.5&&params.refractiveIndexN2===1.8&&
+      params.wavelengthNm>=400&&params.wavelengthNm<=450;
+    if(denseNewtonPrint)primitives.push({kind:'text',x:0,y:1.55,
+      text:'外侧条纹密集 · 纸面可能无法分辨',align:'middle'});
+    const printed:DiagramPrimitive[]=(stockNewtonPrint||denseNewtonPrint) ? primitives.map(item=>item.kind==='text'?
       {...item,kind:'mathLabel',fontSize:item.text.startsWith('第一正暗环')?28:24}:item):primitives;
     return {width:960,height:780,viewBox:{minX:-2.45,minY:-.48,maxX:2.45,maxY:3.6},title:'波动光学 · 装置与中心截面光强',primitives:printed};
   },
