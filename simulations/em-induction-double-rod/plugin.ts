@@ -668,7 +668,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           // Avoid projected crosses in the Ampère text only; do not move
           // the physical arrow or erase any field marks.
           if(isSingleBattery||compactIdealCapForceLabel||stockDoubleAmpereLabels)
-            ampereFieldMarkObstacles.push(inductionSegmentBox(q.x-4,q.y-4,q.x+4,q.y+4,2));
+            ampereFieldMarkObstacles.push(inductionSegmentBox(q.x-4,q.y-4,q.x+4,q.y+4,
+              stockDoubleAmpereLabels&&viewport.height>=1500?5:2));
         }else{ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();}
       }
       ctx.restore();
