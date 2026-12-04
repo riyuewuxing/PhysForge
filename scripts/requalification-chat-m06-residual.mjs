@@ -71,6 +71,7 @@ try{
    const expected=(!frozen.derailed&&Math.abs(frozen.normalForceN)>1e-12)?2:1;
    const fLabels=both.paint.texts.filter(q=>/^(mg|N|Fᵣ) = /.test(q.t));
    assert.equal(fLabels.length,expected,preset+' incorrect number of FBD labels');
+   if(frozen.mode==='light-rod'){const label=fLabels.find(x=>x.t.startsWith('Fᵣ = '));assert.ok(label);near(parseFloat(label.t.split(' = ')[1]),frozen.normalForceN,.005001,'signed rod label agrees with readout');}
    assert.equal(both.paint.texts.filter(q=>/^(mg|N|Fᵣ)$/.test(q.t)).length,0,preset+' duplicate native force labels');
    const strokes=both.paint.strokes.filter(x=>x.points.length===2&&['#fbbf24','#38bdf8','#92400e','#075985'].includes(x.color)&&Math.hypot(x.points[0].x-both.ball.x,x.points[0].y-both.ball.y)<2&&x.dash.length===0);
    assert.equal(strokes.length,expected,preset+' duplicate or missing actual shafts');
@@ -122,7 +123,14 @@ try{
   assert.ok(Math.abs(a.view.scale-late.view.scale)>.01||Math.hypot(a.view.offsetX-late.view.offsetX,a.view.offsetY-late.view.offsetY)>30);
   await ruler.click();await settle();const frozen=await sync();
   await ruler.click();await settle();const resumed=await check('ruler-reopened');assert.deepEqual(resumed.state,frozen);
-  report.checks.push({a,mid,late,resumed});
+  const recover=page.getByTestId('btn-recover-ruler');await recover.waitFor({state:'visible'});await recover.click();await settle();
+  const recovered=await peek();assert.deepEqual(recovered.state,frozen);assert.equal(await recover.count(),0,'recovery button should disappear when both endpoints are visible');
+  const handles=[];for(let i=0;i<2;i++){const el=page.getByTestId('ruler-handle-'+i),box=await el.boundingBox();assert.ok(box&&box.x>=0&&box.y>=0&&box.x+box.width<=1280&&box.y+box.height<=720);handles.push(box);}
+  assert.match(await page.getByTestId('ruler-measurement').textContent(),/L=2\.000 m/);
+  const recoveredFile=await snap('ruler-explicitly-replaced');
+  const pt=handles[1];await page.mouse.move(pt.x+pt.width/2,pt.y+pt.height/2);await page.mouse.down();await page.mouse.move(pt.x+pt.width/2+20,pt.y+pt.height/2,{steps:5});await page.mouse.up();await settle();
+  const newMeasurement=await page.getByTestId('ruler-measurement').textContent();assert.notEqual(newMeasurement,'L=2.000 m (Δx=2.00, Δy=0.00)');assert.deepEqual((await peek()).state,frozen);
+  const dragFile=await snap('ruler-recovered-and-dragged');report.checks.push({a,mid,late,resumed,recoveredFile,dragFile,newMeasurement,handles});
  }
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.outside,[]);report.status='FOCUSED_INTERACTION_CAPTURED_NOT_STRICT_SIGNED';
 }finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');await context?.close();await browser?.close();await new Promise(resolve=>server.close(resolve))}

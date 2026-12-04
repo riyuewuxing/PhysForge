@@ -185,7 +185,7 @@ function renderVerticalCanvas(ctx:CanvasRenderingContext2D,s:VerticalCircularSta
           const ang=Math.atan2(b.y-a.y,b.x-a.x),length=Math.hypot(b.x-a.x,b.y-a.y);
           const tip=Math.min(10*mark,.45*length);
           if(length>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(ang-.4),b.y-tip*Math.sin(ang-.4));ctx.lineTo(b.x-tip*Math.cos(ang+.4),b.y-tip*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
-          if(q.label){const mag=force?Math.hypot(force.force.x,force.force.y):0;const label=force?`${q.label} = ${mag>=.01?mag.toFixed(2):mag.toExponential(2)} N`:q.label;
+          if(q.label){const mag=force?(force.label==='Fᵣ'?s.normalForceN:Math.hypot(force.force.x,force.force.y)):0;const label=force?`${q.label} = ${Math.abs(mag)>=.01?mag.toFixed(2):mag.toExponential(2)} N`:q.label;
             labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*20*mark,y:(a.y+b.y)/2-Math.cos(ang)*20*mark,text:label,color,font:`bold ${fontPx}px sans-serif`,height:fontPx+9});}
         }
       }else if(q.kind==='arc'||q.kind==='circle'){
