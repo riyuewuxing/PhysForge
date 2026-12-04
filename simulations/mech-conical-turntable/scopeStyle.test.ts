@@ -3,7 +3,7 @@ import { m07TensionEnergyScopeStyle } from './scopeStyle.js';
 const model='mech-conical-turntable',disk='turntable-dual';
 describe('M07 coincident normalized traces',()=>{
   it('retains channel identity in either assignment, with dashed B in both themes',()=>{
-    for(const [theme,t,e] of [['chalkboard','#38bdf8','#c084fc'],['projector','#0369a1','#6b21a8']]){
+    for(const [theme,t,e] of [['chalkboard','#38bdf8','#c084fc'],['projector','#0369a1','#6b21a8']] as const){
       expect(m07TensionEnergyScopeStyle(model,disk,theme,'tensionN','kineticEnergy')).toEqual({a:t,b:e,dashB:[7,4]});
       expect(m07TensionEnergyScopeStyle(model,disk,theme,'kineticEnergy','tensionN')).toEqual({a:e,b:t,dashB:[7,4]});
     }
