@@ -1,6 +1,6 @@
 # V4 M03 ladder-sliding-wall: Luna-A scoped evidence receipt
 
-State: **local controls/export/offline verified; generated Story2 visual defect still open, NOT STRICT-SIGNED**. This receipt is noncanonical, does not change the global ledger, and does not admit another preset. No production file was changed. Root owns any shared Stage repair and final admission.
+State: **historical pre-host-fix evidence packet plus canonical disposition below**. On this isolated branch, local controls/export/offline are verified and Story2 clipping recorded before fix. This receipt is noncanonical and does not alter global admission. No production file was changed here.
 
 ## Exact source and retained evidence
 
@@ -36,3 +36,9 @@ State: **local controls/export/offline verified; generated Story2 visual defect 
 ## Delivery boundary
 
 Only remaining observed narrow blocker is the generated Ground ladder Story2 top clipping. Root owns a guarded fix and exact-source replay: verify actual Story2 Canvas heading and pill/frame wholly below the top edge and above HUD in compact and representative large-screen fit, correct physical t=0 state on navigation, retain teacher/manual and authored/non-ladder camera ownership. No reason to repeat the unchanged full Ground matrix or complete native segment. This review is not full cross-model L3, iPad/GPU/projector/physical-printer acceptance or release authorization, and no ledger entry is changed here.
+
+## Canonical disposition and stop point
+
+After the above capture, root independently fixed the generated Ground ladder Story lane and signed only `ladder-sliding-wall` in [canonical 1b2bba25516b59751a6439de52326d292f2f71cb](https://github.com/riyuewuxing/PhysForge/commit/1b2bba25516b59751a6439de52326d292f2f71cb). The [canonical A–G readback](https://github.com/riyuewuxing/PhysForge/blob/1b2bba25516b59751a6439de52326d292f2f71cb/docs/v4-m03-dot-ladder-strict-cloud-closure.json) points to the separate actual [Story fix proof 47392340723 / 15872045789](https://github.com/riyuewuxing/PhysForge/actions/runs/47392340723/artifacts/15872045789), ZIP SHA-256 `a5ef210091a9a139976c0f07abbf46f0cf2cbe3bb6acfc0f9a6d9db0af28050b`. Its 1280 chalkboard and UHD projector originals show the formerly clipped title within the safe lane at actual 13px and 20px, with both endpoint projections present, no change to the stock analytical state, no override of manual zoom, and exact boat camera recovery when returning 2→1. Local review preserves the before defect; final shared-fix control/visual admission is root's canonical result. Current official count at that signed commit is 61/258, not a claim for the remaining M03 modes or global L3. No-system CJK and physical hardware remain open.
+
+**Luna-A STOPPED at this row boundary:** no Story patch, further Actions run, shared/global file, or another preset was changed on the isolated branch. Follow-on work begins only after reassignment.
