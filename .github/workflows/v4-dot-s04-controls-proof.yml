@@ -1,0 +1,59 @@
+name: V4 Dot S04 one paused native control and Story witness
+on:
+  push:
+    branches: ['cloud/verify-dot-s04-paused-controls']
+    paths: ['.github/workflows/v4-dot-s04-controls-proof.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: hydrogen-m10-strict-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47376206146
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real playback and visual matrix
+        timeout-minutes: 8
+        run: node scripts/requalification-dot-s04-controls.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-s04-paused-controls
+          path: artifacts/dot-s04-controls/
+          if-no-files-found: warn
+          retention-days: 14
