@@ -366,6 +366,11 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
       return { sx: point.x, sy: point.y };
     };
 
+    // The standalone host supplies this separate role only after its embedded
+    // face has loaded. Width measurement and the eventual paint must agree.
+    const subjectFamily=viewport.b4SubjectFontFamily;
+    const subjectStack=subjectFamily?`${JSON.stringify(subjectFamily)}, system-ui, sans-serif`:'system-ui, sans-serif';
+    const subjectFont13=`bold 13px ${subjectStack}`;
     const cradleLabels:CradleLabel[]=[];
     const classroom=params.scenario==='elastic-collision'||params.scenario==='incline-slide';
     const speedLabels:B4SpeedLabel[]=[];
@@ -446,7 +451,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
           ctx.save();
           ctx.fillStyle = paper?'#334155':b.color;
           const teachingType=atwoodType??springType;
-          ctx.font = teachingType ? `bold ${teachingType.velocityPx}px system-ui, sans-serif` : 'bold 13px system-ui, sans-serif';
+          ctx.font = teachingType ? `bold ${teachingType.velocityPx}px ${subjectStack}` : subjectFont13;
           ctx.textAlign=atwoodType?(b.x<0?'right':'left'):'center';
           // Both signed speed readouts stay outside their mass, away from the rope.
           const x=atwoodType?p.sx+Math.sign(b.x)*(b.halfW*pxPerM+atwoodType.speedGap):p.sx;
@@ -498,7 +503,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
         ctx.font='bold 12px sans-serif';
         avoid=b4MassCaptionBounds(anchor.sx,anchor.sy,viewport.width,viewport.height,idle,ctx.measureText(massText).width);
       }
-      ctx.font='bold 13px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font=subjectFont13;ctx.textAlign='center';ctx.textBaseline='middle';
       for(const label of layoutB4ClassroomSpeeds(speedLabels,viewport.width,viewport.height,avoid,inboard)){
         ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);
       }
@@ -507,7 +512,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
 
     if(cradleLabels.length){
       ctx.save();
-      ctx.font='bold 13px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font=subjectFont13;ctx.textAlign='center';ctx.textBaseline='middle';
       for(const label of layoutCradleLabels(cradleLabels,viewport.width,viewport.height)){
         ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);
       }

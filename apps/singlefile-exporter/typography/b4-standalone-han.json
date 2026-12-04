@@ -29,11 +29,11 @@
   "sourceFiles": {
     "shell": {
       "path": "apps/singlefile-exporter/src/SingleFileApp.tsx",
-      "sha256": "b894d2d6a356c481572da39ef7992dcc216f37d4771f3305295d70fe33a6cafb"
+      "sha256": "c81f5947f25dea672c7ef461d0a8ca65e73da0979cb533ed76d44ffc7d3a7834"
     },
     "model": {
       "path": "simulations/mech-free-sandbox/plugin.ts",
-      "sha256": "521d71c97cc765477a9c9bffcdb0826d90b39a0189bcdedc84fada50c5c27b8d"
+      "sha256": "0928950d55c42dba767508a5c00c7721327ff20e43f24b9c6641b3be62d37ce5"
     }
   },
   "authoredInventory": {

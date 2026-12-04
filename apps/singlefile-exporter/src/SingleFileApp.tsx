@@ -474,8 +474,9 @@ export const SingleFileApp: React.FC = () => {
         if(frame)canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:observationFrameId,frameOrigin:origin,...obs});
       }else if(inductionScope)targetPlugin.renderCanvas(ctx,drawState,pm,{...vp,theme:th,...{inductionLabelSafe:{left:26,right:vp.width-26,top:28,bottom:vp.height-28}}},layerSet);
       else {
-        const sceneViewport = mechanicsSlice && b4StandaloneHanRef.current
-          ? { ...vp, b4StatusFontFamily: b4StandaloneHanRef.current }
+        const standaloneHan = mechanicsSlice ? b4StandaloneHanRef.current : undefined;
+        const sceneViewport = standaloneHan
+          ? { ...vp, b4StatusFontFamily: standaloneHan, b4SubjectFontFamily: standaloneHan }
           : measuredScope||opticalSlice||transformerSlice||waveOpticsSlice||thermoSlice||quantumSlice||atomicSlice||(regenSlice&&pm.mode==='regen-brake')
             ? { ...vp, theme: th } : vp;
         targetPlugin.renderCanvas(ctx, drawState, pm, sceneViewport, layerSet);
