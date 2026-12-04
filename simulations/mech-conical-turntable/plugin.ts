@@ -224,8 +224,11 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
       }else if(q.kind==='text'){
         const c=m.toScreen(q.x,q.y);
         const isBlockLabel=q.text==='A'||q.text==='B';
+        const coneSemanticGuide=!paper&&p.mode==='conical-pendulum'&&role==='guide'&&
+          (q.text==='θ 真倾角'||q.text==='r=L sinθ');
+        const labelInk=coneSemanticGuide?'#cbd5e1':color;
         if(isBlockLabel&&p.mode==='turntable-dual')labelAnchors.set('text-'+i,m.toScreen(q.text==='A'?s.a.x:s.b.x,q.text==='A'?s.a.y:s.b.y));
-        (isBlockLabel&&p.mode==='turntable-dual'?blockLabels:labels).push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:`${isBlockLabel?'bold ':''}${fontPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
+        (isBlockLabel&&p.mode==='turntable-dual'?blockLabels:labels).push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color:labelInk,font:`${isBlockLabel?'bold ':''}${fontPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
       }
       ctx.restore();
     }
