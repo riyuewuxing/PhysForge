@@ -6,6 +6,7 @@ on:
       - '.github/workflows/v4-chat-hydrogen-m10.yml'
       - 'scripts/requalification-chat-hydrogen-m10.mjs'
       - 'simulations/astro-orbital-mechanics/**'
+      - 'simulations/mech-conical-turntable/engine.test.ts'
       - 'apps/web/src/stage/RulerToolboxOverlay.tsx'
       - 'apps/web/src/stage/RulerToolboxOverlay.test.ts'
       - 'apps/web/src/stage/ThreeStage.tsx'
@@ -36,6 +37,7 @@ jobs:
         run: |
           mkdir -p artifacts/chat-hydrogen-m10-build
           pnpm exec vitest run \
+            simulations/mech-conical-turntable/engine.test.ts \
             apps/web/src/stage/RulerToolboxOverlay.test.ts \
             simulations/astro-orbital-mechanics/engine.test.ts \
             simulations/astro-orbital-mechanics/rocheFraming.test.ts \
@@ -47,6 +49,7 @@ jobs:
           node -e '
             const r = require("./artifacts/chat-hydrogen-m10-build/m10-tests.json");
             const required = [
+              "/simulations/mech-conical-turntable/engine.test.ts",
               "/apps/web/src/stage/RulerToolboxOverlay.test.ts",
               "/simulations/astro-orbital-mechanics/engine.test.ts",
               "/simulations/astro-orbital-mechanics/rocheFraming.test.ts",
