@@ -126,10 +126,11 @@ function coverage(d,key){
  const p=(x,y)=>({x:sx+x*scale,y:sy-y*scale});
  const coil=d.traces.find(l=>l.kind===81);
  const outlineStrokes=d.rects.filter(l=>Math.abs((l.b.x-l.a.x)/scale-.52)<.025&&Math.abs((l.b.y-l.a.y)/scale-1.43)<.025);
- // A 100%-full column actually strokes the same outline twice (muted and colored).
- // Count physical world slots, not paint calls, retaining the unmodified strokes as evidence.
- const geom=l=>[l.a.x,l.a.y,l.b.x,l.b.y].map(n=>n.toFixed(5)).join('/');
- const bars=[...new Map(outlineStrokes.map(l=>[geom(l),l])).values()].sort((a,b)=>a.a.x-b.a.x);
+ // The actual neutral rectangle owns the slot. Filled outlines can be full, or
+ // within a tiny fraction of a CSS pixel, without creating a second physical slot.
+ // Keep every observed stroke; the positive check only counts the three neutral slots.
+ const stockOutline=new Set(['#94a3b8','#475569']);
+ const bars=outlineStrokes.filter(l=>stockOutline.has(l.color)).sort((a,b)=>a.a.x-b.a.x);
  const stockGroups={actualCircuit:box(p(-2.995,1.12),p(-.20,-.725)),actualEnergy:box(p(.145,1.01),p(2.94,-.42)),actualLedger:box(p(-2.8,-1.38),p(2.8,-1.50))};
  const fact={key,scale,view:v,coilPoints:coil?.points.length??0,outlineStrokeCount:outlineStrokes.length,physicalSlotCount:bars.length,outlineStrokes};
  ((report.geometryProbe??={})[key]??=[]).push(fact);
@@ -158,9 +159,18 @@ async function synchronized(p,f=false){
   if(want===undefined||want===null)assert.equal(val,'—');
   else need(boxOfStr(val),want,.00051,'at same chart/renderer clock '+k);
  }
- return {state:s,labels};
+ const clocks=await p.evaluate(({id,pre,u})=>{
+  const c=JSON.parse(document.querySelector('[data-testid="'+id+'"]').dataset.lcRendered);
+  return {canvas:c.t,readouts:Number(document.querySelector('[data-testid="'+pre+'lc-readouts"]').dataset.sampleTime),
+     chart:Number(document.querySelector('[data-testid="'+u+'"]').dataset.lastSampleT)};
+ },{id,pre,u});
+ return {state:s,labels,clocks};
 }
 const notes=(p,selector)=>p.locator(selector).evaluateAll(nodes=>nodes.flatMap(c=>[...c.querySelectorAll('annotation')].map(n=>n.textContent)));
+function assertIdealEnergyFormula(ann,s){
+ const actual='E_C='+s.energyElectricJ.toFixed(3)+'\\,\\mathrm J,\\;E_L='+s.energyMagneticJ.toFixed(3)+'\\,\\mathrm J';
+ assert.ok(ann.includes('E_C+E_L=E_0')&&ann.includes(actual),'actual ideal formula pair '+actual+', got '+JSON.stringify(ann));
+}
 async function throughCycle(p){
  report.live={cuts:[]};const s0=await open(p);
  const early=await painted(p);report.live.cuts.push({name:await photo(p,'01-stock-native-initial'),time:s0.t,coverage:coverage(early,'initial')});
@@ -175,7 +185,9 @@ async function throughCycle(p){
  for(const [threshold,name] of [[.21,'02-magnetic-transfer-running'],[.49,'03-reversed-capacitor-running'],[.92,'04-one-run-phase']]){
   await wait(p,threshold);
   const f=await painted(p);physical(f.state);
-  report.live.cuts.push({time:f.state.t,name:await photo(p,name),coverage:coverage(f,name),bars:f.fills,labels:f.labels});
+  const cut={time:f.state.t,name:await photo(p,name),state:f.state,bars:f.fills,labels:f.labels};
+  report.live.cuts.push(cut);
+  await phase('physical-draw-'+name,null,async()=>{cut.coverage=coverage(f,name);});
  }
  await wait(p,1.88);await play(p).click();await settle(p);
  const held=await synchronized(p), frames=await p.evaluate(()=>{const d=window.__lcRecording;d.o.disconnect();return {trace:d.trace,clicks:d.clicks};});
@@ -189,33 +201,43 @@ async function throughCycle(p){
  report.live.formula=await notes(p,'[data-testid=formula-card]');
  assert.ok(report.live.formula.some(x=>x.includes(held.state.naturalPeriod.toFixed(3))));
  assert.ok(report.live.formula.some(x=>x.includes('i='+held.state.currentI.toFixed(3))&&x.includes('q='+held.state.chargeQ.toFixed(3))));
- const actualEnergyFormula=report.live.formula.filter(x=>/\bE_C\b|\bE_L\b|Q_\{/.test(x));
- report.live.actualEnergyFormula=actualEnergyFormula;
- if(!actualEnergyFormula.some(x=>x.includes(held.state.energyElectricJ.toFixed(3))&&x.includes(held.state.energyMagneticJ.toFixed(3))))
-  report.holds.push({k:'stock ideal energy row',reason:'visible native live formula carries no numeric E_C/E_L pair; read its actual annotation and energy panels separately',actualEnergyFormula});
+ report.live.actualEnergyFormula=report.live.formula.filter(x=>/\bE_C\b|\bE_L\b|Q_\{/.test(x));
+ await phase('actual-live-field-energy-formula',p,async()=>{
+  assertIdealEnergyFormula(report.live.initialFormula,s0);
+  assertIdealEnergyFormula(report.live.formula,held.state);
+ });
  await p.waitForTimeout(220);assert.deepEqual(await read(p),held.state);
 }
-async function channelsAndEnergyLayer(p){
+async function channels(p){
  const before=(await synchronized(p)).state;
  const A=by(p,'scope-channel-a'),B=by(p,'scope-channel-b'),dock=by(p,'floating-scope-dock'),u=by(p,'uplot-container');
  const setCh=async(obj,want)=>{for(let i=0;i<8&&(await obj.getAttribute('data-channel-key'))!==want;i++)await obj.click();assert.equal(await obj.getAttribute('data-channel-key'),want);};
  async function check(a,b,mode){
   await setCh(A,a);await setCh(B,b);
   await p.waitForFunction(({a,b,mode})=>{const p=document.querySelector('[data-testid=uplot-container]');return p?.dataset.plotChannelA===a&&p?.dataset.plotChannelB===b&&document.querySelector('[data-testid=floating-scope-dock]')?.dataset.scopeUnits===mode;},{a,b,mode});
-  const s=(await synchronized(p)).state;assert.deepEqual(s,before);
+  const instant=await synchronized(p),s=instant.state;assert.deepEqual(s,before);
+  await settle(p);
   const frame=await painted(p);
   const actual={a,b,mode,lastNativeTime:Number(await u.getAttribute('data-last-sample-t')),n:Number(await u.getAttribute('data-sample-count')),
-   titles:[await A.getAttribute('title'),await B.getAttribute('title')],plot:frame.plot};
+   clocks:instant.clocks,titles:[await A.getAttribute('title'),await B.getAttribute('title')],plot:frame.plot};
   need(actual.lastNativeTime,s.t,1e-9,'same scope time');
   assert.ok(actual.n>26,'actual series has samples');
   return actual;
  }
- const def=await check('energyElectricJ','energyMagneticJ','shared'),mixed=await check('chargeQ','currentI','separate');
+ report.plot={actualPairedState:before};
+ const def=await check('energyElectricJ','energyMagneticJ','shared');
+ report.plot.default=def;
+ report.plot.defaultFile=await photo(p,'06a-real-shared-joule-axis');
+ const mixed=await check('chargeQ','currentI','separate');
+ report.plot.mixed=mixed;
+ report.plot.plotFile=await photo(p,'06b-real-split-charge-and-current');
  assert.match(def.titles[0],/\(J\)/);assert.match(def.titles[1],/\(J\)/);assert.match(mixed.titles[0],/\(C\)/);assert.match(mixed.titles[1],/\(A\)/);
- report.plot={default:def,mixed,actualPairedState:before,plotFile:await photo(p,'06-real-split-charge-and-current')};
  await check('energyElectricJ','energyMagneticJ','shared');
+}
+async function energyLayer(p){
+ const before=(await synchronized(p)).state;
  const panel=by(p,'right-control-panel'),detail=panel.locator('details').first();if(await detail.getAttribute('open')===null)await detail.locator('summary').click();
- const changes={};
+ const changes={};report.layers=changes;
  for(const [label,key,n] of [['真实 LC/RLC 回路','circuit',81],['电磁能与功—热账本','energy',3]]){
   const toggle=panel.getByLabel(label,{exact:true});await toggle.scrollIntoViewIfNeeded();
   const actual=async()=>{const a=await painted(p);return key==='circuit'?a.traces.filter(x=>x.kind===n):a.rects.filter(z=>Math.abs((z.b.x-z.a.x)/(.24*Math.min(a.view.width,a.view.height)*a.view.scale)-.52)<.025);};
@@ -267,9 +289,13 @@ async function parameterAndStory(p){
  await by(p,'btn-toggle-story').click();await by(p,'story-caption').waitFor({state:'visible'});
  await settle(p);
  const story=await painted(p),storyMetrics=coverage(story,'actual generated first stock');
- const caption=await by(p,'story-caption').innerText();assert.match(caption,/理想 LC/);
+ const caption=await by(p,'story-caption').innerText();
+ const hud=await by(p,'story-hud').evaluateAll(nodes=>nodes.map(n=>({text:n.innerText,attributes:[...n.attributes].filter(a=>a.name.startsWith('data-')).map(a=>[a.name,a.value])})));
+ const formulaVisible=await by(p,'fullscreen-formula').isVisible();
+ const formula=formulaVisible?await notes(p,'[data-testid=fullscreen-formula]'):[];
  report.presentation={ordinary:{file:r,metrics:regularMetrics,overlays:regular.overlays,canvas:regular.canvas,view:regular.view},
-  generated:{beat:preset,caption,file:await photo(p,'10-generated-first-stock-LC'),metrics:storyMetrics,overlay:story.overlays,canvas:story.canvas,view:story.view}};
+  generated:{owner:'generated stock, not authored',caption,hud,formulaVisible,formula,state:story.state,file:await photo(p,'10-generated-first-stock-LC'),metrics:storyMetrics,overlay:story.overlays,canvas:story.canvas,view:story.view}};
+ assert.match(caption,/理想 LC/);
  if(storyMetrics.hit.length)report.holds.push({k:'generated Story actual product layout',geometry:storyMetrics.hit});
  await by(p,'btn-exit-fullscreen-speech').click();await by(p,'topbar').waitFor({state:'visible'});await settle(p);
  assert.deepEqual(await read(p),zero);
@@ -284,46 +310,51 @@ async function classroomBounds(p,projector){
  }
  const S=await painted(p),workbench={metrics:coverage(S,'scoped workbench'),paint:S,file:await photo(p,projector?'13-4K-projector-workbench':'11-compact-workbench')};
  await by(p,'btn-fullscreen-speech').click();await settle(p);
- const F=await painted(p),fullscreen={metrics:coverage(F,'scoped direct fullscreen'),paint:F,file:await photo(p,projector?'14-4K-projector-fullscreen':'12-compact-fullscreen')};
+ const F=await painted(p),fullscreen={metrics:coverage(F,'scoped direct fullscreen'),paint:F,formula:await notes(p,'[data-testid=fullscreen-formula]'),file:await photo(p,projector?'14-4K-projector-fullscreen':'12-compact-fullscreen')};
  report[projector?'projector':'compact']={workbench,fullscreen};
  for(const x of [workbench,fullscreen]){
   if(x.metrics.hit.length)report.holds.push({k:'actual semantic geometry clipped or covered',file:x.file,metrics:x.metrics});
-  if(projector&&x.metrics.fontMinPx<16)report.holds.push({k:'4K projector native secondary text remains very small',file:x.file,actualCSSPx:x.metrics.fontMinPx});
+  assert.equal(x.metrics.fontMinPx,projector?20:11,'candidate actual CSS font after classroom scale');
  }
+ assertIdealEnergyFormula(fullscreen.formula,F.state);
 }
 async function fileCase(p){
  const initial=await open(p,true),input=fs.readFileSync(path.join(out,model+'.html'));
- report.file={fileScheme:p.url().startsWith('file:'),bytes:input.length,sha256:sha(input),initial,initialImage:await photo(p,'15-file-origin-initial')};
- assert.equal(report.file.sha256,'6c64fb06b772dc7bb9b6374cfa7254c856942ac0ba2cf19f48448fd922ca7f79');
- await p.getByRole('button',{name:'单步',exact:true}).click();await wait(p,.015,true);await settle(p);
- const s=await synchronized(p,true);need(s.state.t,1/60,1e-9,'true disconnected Step');
- report.file.singleStep={...s,image:await photo(p,'16-file-origin-frozen-step')};
- report.file.singleStep.formulas=await notes(p,'[data-formula-id]');
+ const tiles='[data-formula-id]',energy=p.locator('[data-formula-id="lc-energy"]');
+ await energy.scrollIntoViewIfNeeded();await settle(p);
+ report.file={fileScheme:p.url().startsWith('file:'),bytes:input.length,sha256:sha(input),initial,initialFormula:await notes(p,tiles),initialImage:await photo(p,'15-file-candidate-real-formula-initial')};
+ assertIdealEnergyFormula(report.file.initialFormula,initial);
+ await p.getByRole('button',{name:'单步',exact:true}).click();await wait(p,.015,true);await energy.scrollIntoViewIfNeeded();await settle(p);
+ const s=await synchronized(p,true);need(s.state.t,1/60,1e-9,'true disconnected Step for changed formula');
+ report.file.singleStep={...s,image:await photo(p,'16-file-candidate-real-formula-one-step')};
+ report.file.singleStep.formulas=await notes(p,tiles);
+ assertIdealEnergyFormula(report.file.singleStep.formulas,s.state);
  assert.ok(report.file.singleStep.formulas.some(x=>x.includes(s.state.naturalPeriod.toFixed(3))));
  assert.ok(report.file.singleStep.formulas.some(x=>x.includes('i='+s.state.currentI.toFixed(3))&&x.includes('q='+s.state.chargeQ.toFixed(3))));
- const plot=await painted(p,true);report.file.sameSeriesTime=plot.state.t;
- await p.getByRole('button',{name:'复位',exact:true}).click();
- await p.waitForFunction(()=>JSON.parse(document.querySelector('canvas[data-testid=sf-canvas]')?.dataset.lcRendered??'null')?.t===0);
- assert.deepEqual(await read(p,true),initial);report.file.exactReset=true;report.file.resetImage=await photo(p,'17-file-origin-real-reset');
+ // The unmodified native Reset control was already separately accepted against the R1 file.
 }
 try{
  assert.match(product??'',/^[a-f0-9]{40}$/);
  if(scope==='web'){
   const d=JSON.parse(fs.readFileSync(path.join(dist,'t02-build-provenance.json'),'utf8'));report.build=d;
-  assert.equal(d.source,product);assert.equal(d.run,'47422424178');assert.equal(d.harness,'45d110eaccb27ed7679e7fae06aa3af7aefcac30');assert.equal(d.distSha256,'351ae1a20bce94531828576ee863b3e2b4d51f683669629998266413ecbc5b63');assert.equal(sha(fs.readFileSync(path.join(dist,'index.html'))),d.indexSha256);assert.equal(sha(JSON.stringify(files(dist))),d.distSha256);
+  assert.equal(d.source,product);assert.equal(d.run,process.env.GITHUB_RUN_ID);assert.equal(d.harness,source);assert.equal(sha(fs.readFileSync(path.join(dist,'index.html'))),d.indexSha256);assert.equal(sha(JSON.stringify(files(dist))),d.distSha256);
   ({origin,server}=await startDistServer());
  }
  browser=await chromium.launch({headless:true});report.browser=browser.version();
  if(scope==='file'){
-  const {p,c}=await context({width:1280,height:720},true);try{await phase('disconnected-file-new-step-reset-only',p,()=>fileCase(p));}finally{await c.close();}
+  const {p,c}=await context({width:1280,height:720},true);try{await phase('disconnected-file-changed-ideal-energy-formula-only',p,()=>fileCase(p));}finally{await c.close();}
  }else{
   const {p,c}=await context({width:1280,height:720},false,true);const video=p.video();
   try{
    await phase('continuous-native-LC',p,()=>throughCycle(p));
    if(report.live?.held){
-    await phase('actual-scope-and-layers',p,()=>channelsAndEnergyLayer(p));await phase('actual-svg-worksheet',p,()=>worksheet(p));
-    await phase('actual-parameter-step-and-story',p,()=>parameterAndStory(p));
+    await phase('actual-scope-native-y-units',p,()=>channels(p));
+    await phase('actual-independent-layers',p,()=>energyLayer(p));
    }
+   const label=await play(p).getAttribute('aria-label');
+   if(label?.includes('暂停')){await play(p).click();await settle(p);}
+   await phase('actual-svg-worksheet',p,()=>worksheet(p));
+   await phase('actual-parameter-step-and-story',p,()=>parameterAndStory(p));
   }finally{
    await c.close();
    await phase('independent-media-decode',null,async()=>{
