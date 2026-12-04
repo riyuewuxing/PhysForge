@@ -528,6 +528,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     offsetY: 0
   });
   const cameraRef = useRef<CameraTransform>(DEFAULT_CAMERA_TRANSFORM);
+  // Owned mechanics models keep their fitted scene at follow entry. Store the
+  // entry position in world units, not pixels, so zoom remains consistent.
+  const mechanicsFollowEntryRef = useRef<{key:string;origin:{x:number;y:number}}|null>(null);
   const b4StatusRepaintRef = useRef<(() => void) | null>(null);
   const baseScaleRef = useRef<number>(1);
   const userTransformedViewRef = useRef<boolean>(false);
@@ -689,6 +692,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     activeFrameId,
     scrubTime,
     resetNonce,
+    resetViewNonce,
     oscilloscopeCollapsed,
     presentationMode,
     rightSidebarOpen,
@@ -713,6 +717,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     activeFrameId,
     scrubTime,
     resetNonce,
+    resetViewNonce,
     oscilloscopeCollapsed,
     presentationMode,
     rightSidebarOpen,
@@ -783,6 +788,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const computeEffectiveViewport = (baseVp: Viewport, drawState: unknown): {
     effectiveVp: Viewport;
     frameOrigin: { x: number; y: number };
+    projectionOrigin: { x: number; y: number };
   } => {
     const cam = cameraRef.current;
     const zoomedVp: Viewport = {
@@ -800,13 +806,27 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         frameOrigin = spec.getOrigin(drawState, pm, readDisplayedLayers());
       }
     }
+    // Only these four models use the entry-relative presentation translation.
+    // The actual physical origin is still used for the reference-frame badge.
+    // Explicit Story camera contracts and all other model paths stay unchanged.
+    let projectionOrigin=frameOrigin;
+    const scoped=['mech-constrained-velocity','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable'].includes(p.meta.id)&&
+      frameId!=='ground'&&!requestedStoryDeckRef.current;
+    if(!scoped) mechanicsFollowEntryRef.current=null;
+    else if(drawState!==null&&Number.isFinite(frameOrigin.x)&&Number.isFinite(frameOrigin.y)){
+      const key=JSON.stringify([p.meta.id,frameId,latestRef.current.resetNonce,latestRef.current.resetViewNonce]);
+      if(mechanicsFollowEntryRef.current?.key!==key)mechanicsFollowEntryRef.current={key,origin:{...frameOrigin}};
+      const anchor=mechanicsFollowEntryRef.current.origin;
+      projectionOrigin={x:frameOrigin.x-anchor.x,y:frameOrigin.y-anchor.y};
+    }
     const ppm = getPixelsPerMeter(zoomedVp);
     return {
       frameOrigin,
+      projectionOrigin,
       effectiveVp: {
         ...zoomedVp,
-        offsetX: zoomedVp.offsetX - frameOrigin.x * ppm,
-        offsetY: zoomedVp.offsetY + frameOrigin.y * ppm
+        offsetX: zoomedVp.offsetX - projectionOrigin.x * ppm,
+        offsetY: zoomedVp.offsetY + projectionOrigin.y * ppm
       }
     };
   };
@@ -3397,7 +3417,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           rulerRecoveryBounds={contactStage?contactSafeRef.current?.safe:verticalStage?verticalSafeRef.current?.safe:undefined}
           measurementSpace={orbitScope?{kind:'metric',factor:1,unit:params.mode==='binary-lagrange'?'a':'r₁'}:capacitorStage?{kind:'vertical',factor:1000/DISPLAY_LENGTH_PER_M,unit:'mm'}:acStage&&params.mode==='oscilloscope-lissajous'?{kind:'metric',factor:CRT_CM_PER_DRAW_UNIT,unit:'cm'}:acStage&&(params.mode==='ac-square-wave'||params.mode==='ac-sine-wave')?{kind:'horizontal',factor:1,unit:'m'}:undefined}
           viewport={(contactStage||verticalStage)?viewportRef.current:overlayViewport}
-          frameOrigin={computeEffectiveViewport((contactStage||verticalStage)?viewportRef.current:overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).frameOrigin}
+          frameOrigin={computeEffectiveViewport((contactStage||verticalStage)?viewportRef.current:overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).projectionOrigin}
         />
 
         {!presentationMode && (atwoodStudio

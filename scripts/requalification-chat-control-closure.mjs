@@ -16,7 +16,7 @@ fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
-assert.equal(build.source,process.env.PHYSFORGE_CONTROL_BASE);
+assert.equal(build.source,process.env.PHYSFORGE_CONTROL_BASE||source);
 const changed=execFileSync('git',['diff','--name-only',build.source,source],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
 assert.ok(changed.every(p=>p.startsWith('docs/')||['CHAT_SESSION_HANDOFF.md','scripts/requalification-chat-control-closure.mjs','.github/workflows/v4-chat-control-closure.yml'].includes(p)),'unexpected runtime change');
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
@@ -117,10 +117,33 @@ try{
      assert.deepEqual(await state(),groundState,'frame switch changed physics');
      const badge=await page.evaluate(()=>window.pfActualFrameBadge);
      assert.ok(badge?.includes('随动参考系锁定:'),'no actual reference badge');
-     c.checks.reference={frame:config.frame,badge,groundView,followView:await view(),state:await state()};
+     const followView=await view();
+     near(followView.scale,groundView.scale,1e-9,'follow entry scale jump');
+     near(followView.offsetX,groundView.offsetX,.01,'follow entry x jump');
+     near(followView.offsetY,groundView.offsetY,.01,'follow entry y jump');
+     const physicalOrigin=s=>{
+       if(key==='m05'){
+         const angle=id==='conveyor-inclined-downward-break'?37*Math.PI/180:0;
+         return {x:s.xBlock*Math.cos(angle),y:s.xBlock*Math.sin(angle)};
+       }
+       if(key==='m06')return {x:s.x,y:s.y};
+       return {x:s.xA,y:s.yA};
+     };
+     const originAtEntry=physicalOrigin(groundState);
+     c.checks.reference={frame:config.frame,badge,groundView,followView,state:await state(),originAtEntry};
      await photo('reference-follow.png');
+     // A real user step in the selected frame: tracked physical point must
+     // retain its actual screen position, not merely a zeroed camera readout.
+     await transport.getByTestId('btn-step').click();await waitT(groundState.t+1/60);await settle();
+     const followState=await state(),movedView=await view(),originAfter=physicalOrigin(followState);
+     const ppm=.24*Math.min(followView.width,followView.height)*followView.scale;
+     near(movedView.scale,followView.scale,1e-9,'follow step scale jump');
+     near(movedView.offsetX+ppm*originAfter.x,followView.offsetX+ppm*originAtEntry.x,.02,'tracked point x drift');
+     near(movedView.offsetY-ppm*originAfter.y,followView.offsetY-ppm*originAtEntry.y,.02,'tracked point y drift');
+     c.checks.followStep={state:followState,view:movedView,originAfter,ppm};
+     await photo('reference-follow-step.png');
      await page.getByTestId('btn-tools-menu').click();await select.selectOption('ground');await page.getByTestId('btn-tools-menu').click();await settle();
-     assert.deepEqual(await state(),groundState,'ground return changed physics');
+     assert.deepEqual(await state(),followState,'ground return changed physics');
      c.checks.groundRestored={state:await state(),view:await view()};
      await photo('reference-ground.png');
      await reset();c.checks.reset={state:await state(),chart:await chart()};
