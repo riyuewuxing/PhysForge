@@ -1,0 +1,158 @@
+name: V4 Dot Luna-B E04 battery compact glyph and worksheet candidate
+on:
+  push:
+    branches: ['cloud/v4-dot-e04-battery-polish-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-e04-battery-polish-luna-b.yml'
+      - 'scripts/requalification-e04-battery-polish.mjs'
+      - 'simulations/em-induction-double-rod/plugin.ts'
+      - 'simulations/em-induction-double-rod/labelLayout.ts'
+      - 'simulations/em-induction-double-rod/labelLayout.test.ts'
+      - 'simulations/em-induction-double-rod/batteryWorksheet.test.ts'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-e04-battery-polish-luna-b
+  cancel-in-progress: false
+jobs:
+  exact-compact-and-worksheet-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run only the affected E04 presentation checks and verify per-file discovery
+        run: |
+          mkdir -p artifacts/e04-battery-polish
+          pnpm exec vitest run simulations/em-induction-double-rod/labelLayout.test.ts simulations/em-induction-double-rod/batteryWorksheet.test.ts --reporter=json --outputFile=artifacts/e04-battery-polish/tests.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const data=JSON.parse(fs.readFileSync('artifacts/e04-battery-polish/tests.json','utf8'));
+          assert.equal(data.success,true);
+          for(const [path,n] of [['labelLayout.test.ts',3],['batteryWorksheet.test.ts',2]]){
+            const result=data.testResults.find(r=>r.name.endsWith('/simulations/em-induction-double-rod/'+path));
+            assert.ok(result,'Required file was not actually discovered: '+path);
+            assert.equal(result.status,'passed');
+            assert.equal(result.assertionResults.length,n);
+            assert.ok(result.assertionResults.every(t=>t.status==='passed'));
+            console.log(path+': '+n+'/'+n+' assertions passed');
+          }
+          NODE
+      - name: Typecheck the affected simulations package
+        run: pnpm --filter @physforge/simulations typecheck
+      - name: Download the prior exact battery dist
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-luna-b-e04-battery-drive-exact-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47387986960
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Download the prior exact battery originals for lossless compact crops
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-E04-Luna-B-single-rod-battery-drive-2e12d32c43afb3966e96e6c4307c3b8a67ad0c40
+          repository: riyuewuxing/PhysForge
+          run-id: 47387986960
+          github-token: ${{ github.token }}
+          path: artifacts/e04-battery-historical
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retain the four exact historical glyph crops with original and crop hashes
+        run: |
+          python3 -m venv "$RUNNER_TEMP/e04-crop"
+          "$RUNNER_TEMP/e04-crop/bin/pip" install --disable-pip-version-check Pillow==11.3.0
+          "$RUNNER_TEMP/e04-crop/bin/python" - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from PIL import Image
+          src=Path('artifacts/e04-battery-historical/requalification-e04-visual-closure/single-rod-battery-drive')
+          out=Path('artifacts/e04-battery-polish/historical-crops')
+          out.mkdir(parents=True,exist_ok=True)
+          record=json.loads((src/'report.json').read_text())
+          assert record['build']['source']=='2e12d32c43afb3966e96e6c4307c3b8a67ad0c40'
+          assert record['build']['distSha256']=='8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb'
+          manifest={'artifactId':15869497556,'runId':47387986960,'source':record['build']['source'],'images':[]}
+          for mode,box in [('studio',(420,181,568,219)),('fullscreen',(367,233,510,270))]:
+              for theme in ['chalkboard','projector']:
+                  f=f'E04-1024x576-{mode}-{theme}.png'
+                  digest=hashlib.sha256((src/f).read_bytes()).hexdigest()
+                  assert digest==record['photos'][f]
+                  im=Image.open(src/f)
+                  assert im.size==(1024,576)
+                  b=im.crop(box)
+                  crop=out/('native-force-field-mark-crop-'+mode+'-'+theme+'.png')
+                  b.save(crop,format='PNG')
+                  assert list(Image.open(crop).getdata())==list(b.getdata())
+                  manifest['images'].append({'original':f,'originalSha256':digest,'nativePixelBox':box,
+                      'crop':crop.name,'cropSha256':hashlib.sha256(crop.read_bytes()).hexdigest()})
+          (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Download the preserved runner CJK font
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Ensure Chromium is available
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Reproduce both holds on the archived product at one fixed early battery state
+        run: node scripts/requalification-e04-battery-polish.mjs before
+      - name: Build only the exact scoped candidate and seal its dist
+        id: build_candidate
+        run: |
+          mv apps/web/dist "$RUNNER_TEMP/e04-battery-before-dist"
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=dir+'/'+e.name;
+            return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[f.slice(root.length+1),hash(fs.readFileSync(f))]];
+          });
+          const seal={source:process.env.GITHUB_SHA,distSha256:hash(JSON.stringify(walk(root))),indexSha256:hash(fs.readFileSync(root+'/index.html'))};
+          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(seal,null,2)+'\n');
+          console.log(JSON.stringify(seal));
+          NODE
+      - name: Validate both narrow fixes against matching native before/after states
+        run: node scripts/requalification-e04-battery-polish.mjs after
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-E04-Luna-B-battery-polish-proof-${{ github.sha }}
+          path: artifacts/e04-battery-polish/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.build_candidate.outcome == 'success'
+        with:
+          name: v4-E04-Luna-B-battery-polish-dist-${{ github.sha }}
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 14
