@@ -239,7 +239,12 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     return {
       width: 720,
       height: 440,
-      viewBox: { minX: params.scenario==='atwood-constrained'?-1.6:-5.2, minY: -1.8, maxX: params.scenario==='atwood-constrained'?1.6:5.2, maxY: 2.2 },
+      viewBox: params.scenario==='newtons-cradle' ? {
+        minX:Math.min(-5.2,...state.bodies.map(b=>b.x-b.halfW-.2)),
+        minY:Math.min(-1.8,...state.bodies.map(b=>b.y-b.halfH-.2)),
+        maxX:Math.max(5.2,...state.bodies.map(b=>b.x+b.halfW+.2)),
+        maxY:Math.max(2.2,...state.bodies.map(b=>b.y+b.halfH+.2)),
+      } : { minX:params.scenario==='atwood-constrained'?-1.6:-5.2, minY:-1.8, maxX:params.scenario==='atwood-constrained'?1.6:5.2, maxY:2.2 },
       title: '自由力学刚体与解析约束试卷配图',
       primitives
     };
