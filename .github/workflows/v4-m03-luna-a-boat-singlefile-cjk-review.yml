@@ -1,0 +1,70 @@
+name: V4 M03 Luna-A boat singlefile CJK screenshot-only review
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a]
+    paths:
+      - 'scripts/v4-m03-luna-a-boat-singlefile-cjk-review.mjs'
+      - '.github/workflows/v4-m03-luna-a-boat-singlefile-cjk-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  boat-singlefile-cjk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Reuse exact original M03 boat singlefile HTML
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-m03-luna-a-boat-singlefile-offline-replay
+          repository: riyuewuxing/PhysForge
+          run-id: 47387427624
+          github-token: ${{ github.token }}
+          path: artifacts/reused-singlefile
+      - name: Download exact verified runner-only CJK font artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install the existing CJK font on this runner
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family} | %{file}\n' 'Noto Sans CJK SC'
+      - name: Prepare cloud browser
+        timeout-minutes: 2
+        run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Capture unchanged direct-file initial screen only
+        timeout-minutes: 4
+        env:
+          M03_SINGLEFILE_CJK_HTML: artifacts/reused-singlefile/mech-constrained-velocity-boat-dock-winch.html
+          M03_SINGLEFILE_SOURCE_REPORT: artifacts/reused-singlefile/report.json
+          M03_SINGLEFILE_SOURCE_RUN_ID: 47387427624
+          M03_SINGLEFILE_CJK_OUT: artifacts/v4-m03-luna-a-boat-singlefile-cjk
+        run: |
+          node --check scripts/v4-m03-luna-a-boat-singlefile-cjk-review.mjs
+          node scripts/v4-m03-luna-a-boat-singlefile-cjk-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m03-luna-a-boat-singlefile-cjk-font-review
+          path: artifacts/v4-m03-luna-a-boat-singlefile-cjk/
+          if-no-files-found: warn
+          retention-days: 14
