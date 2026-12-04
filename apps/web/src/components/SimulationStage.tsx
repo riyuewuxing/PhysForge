@@ -566,6 +566,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const wireSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const eddySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const generatorSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const generatorStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const lcSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const lcStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const waveSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -1595,24 +1596,61 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
+    const generatorDeck=p.meta.id==='em-ac-generator-rms'?requestedStoryDeckRef.current:null;
+    const generatorBeat=generatorDeck&&generatorDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const generatorStockStory=!!generatorDeck&&generatorDeck.id==='em-ac-generator-rms:presets'&&
+      generatorBeat?.id==='sine-ac-neutral-plane'&&generatorBeat.simAction==='reset-pause'&&!generatorBeat.camera&&
+      pm.waveform==='sine'&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const oldGeneratorStory=generatorStockStoryCameraRef.current;
+    if(oldGeneratorStory&&(!generatorStockStory||cameraRef.current!==oldGeneratorStory.applied)){
+      generatorStockStoryCameraRef.current=null;
+      if(p.meta.id==='em-ac-generator-rms'&&cameraRef.current===oldGeneratorStory.applied&&
+        !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldGeneratorStory.original;baseScaleRef.current=oldGeneratorStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldGeneratorStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldGeneratorStory.original.scale/Math.max(1e-6,oldGeneratorStory.zoomBase)));
+      }
+    }
+    const generatorCoilRoom=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='sine'&&!latestRef.current.presentationMode&&
+      !generatorDeck&&(latestRef.current.activeFrameId==='ground'||latestRef.current.activeFrameId==='coil-frame');
     const generatorAutomatic=p.meta.id==='em-ac-generator-rms'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||generatorStockStory)&&
+      (latestRef.current.activeFrameId==='ground'||generatorCoilRoom)&&!dragModeRef.current;
     if(generatorAutomatic&&drawState!==null){
       const model=p as unknown as GeneratorStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as AcGeneratorParams;
-      const key=JSON.stringify([cur.resetNonce,pp.waveform,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pp.waveform,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,generatorStockStory,generatorCoilRoom]);
       const fresh=generatorSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        generatorSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        const directBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const hud=generatorStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=generatorStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=generatorStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
+        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+        generatorSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
       const safe=generatorSafeRef.current!.safe;
-      if(fresh||!model.generatorBoundsFit(pp,v,safe)){
-        const next=model.fitGeneratorViewport(pp,v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+      // Ground and coil share one genuine base camera. Reserve both
+      // effective coordinate ranges, rather than cancelling reference motion.
+      const origin=generatorCoilRoom?p.referenceFrames?.find(f=>f.id==='coil-frame')?.getOrigin(drawState,pm,readDisplayedLayers()):null;
+      const shift=origin?.y===0&&Number.isFinite(origin.x)?-origin.x:0;
+      const shifted=shift?{...v,offsetX:v.offsetX+shift*getPixelsPerMeter(v)}:v;
+      if(fresh||!model.generatorBoundsFit(pp,v,safe)||!model.generatorBoundsFit(pp,shifted,safe)){
+        let next=model.fitGeneratorViewport(pp,v,safe);
+        if(next&&shift){
+          const bounds=model.generatorDiagramBounds(pp),left=bounds.minX+Math.min(0,shift),right=bounds.maxX+Math.max(0,shift);
+          const ppm=Math.min(getPixelsPerMeter(next),(safe.right-safe.left-54)/(right-left));
+          next={...next,scale:ppm/(.24*Math.min(v.width,v.height)),
+            offsetX:(safe.left+safe.right)/2-(left+right)*ppm/2-.45*v.width,
+            offsetY:(safe.top+safe.bottom)/2+(bounds.minY+bounds.maxY)*ppm/2-.5*v.height};
+        }
+        if(next){
+          if(generatorStockStory){const owner=generatorStockStoryCameraRef.current;generatorStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
     const lcDeck=p.meta.id==='em-lc-rlc-oscillation'?requestedStoryDeckRef.current:null;
@@ -2749,7 +2787,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-ac-generator-rms'&&frame&&drawState!==null){
       const model=p as unknown as GeneratorStagePlugin,b=model.generatorDiagramBounds(pm as AcGeneratorParams);
       canvas.dataset.generatorRendered=JSON.stringify({t:frame.t,waveform:pm.waveform,freqHz:pm.freqHz,dutyCycleD:pm.dutyCycleD,loadR:pm.loadR,...p.engine.computeObservables(drawState,pm)});
-      canvas.dataset.generatorView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:generatorSafeRef.current?.safe});
+      canvas.dataset.generatorView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:generatorSafeRef.current?.safe,stockStory:generatorStockStory,automatic:generatorAutomatic});
     }
     if(p.meta.id==='wave-2d-ripple-fdtd'&&frame&&drawState!==null){
       const st=drawState as WaveFdtdState,model=p as unknown as RippleStagePlugin;
