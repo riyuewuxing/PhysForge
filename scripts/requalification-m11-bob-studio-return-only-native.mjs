@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 const base='3a7a96f542cde1c0ba9df330c2de3b4184eed154';
 const source='a9160add490c09fbf74e3e0fc2fbc1e208740469';
 const script='scripts/requalification-m11-bob-studio-return-only-native.mjs';
-const workflow='.github/workflows/v4-m11-bob-studio-cycle-native.yml';
+const workflow='.github/workflows/v4-m11-bob-studio-return-only-native.yml';
 const model='mech-shm-resonance',id='large-angle-nonisochronous',L=1.2,angle=Math.PI/3;
 const view=[1280,720,1];
 const out=process.env.PF_M11_PROOF_OUT??'artifacts/requalification-m11-bob-studio-return-only';
@@ -36,12 +36,22 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const env=k=>{const value=process.env[k];assert.ok(value,'Missing real runner input '+k);return value;};
 const near=(a,b,tol,msg)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tol,msg+': '+a+' vs '+b);
 const write=(name,record)=>fs.writeFileSync(path.join(out,name),JSON.stringify(record,null,2)+'\n');
-function verifyExact(root){
+function requireExactProofPaths(actual,expected=[script,workflow]){
+  assert.ok(Array.isArray(actual)&&actual.every(x=>typeof x==='string'));
+  const sorted=actual.slice().sort();
+  assert.deepEqual(sorted,expected.slice().sort(),'Only the exact inert G script and intended workflow may differ');
+  return sorted;
+}
+function verifyCheckedOutProof(){
   const head=git('rev-parse','HEAD');assert.equal(head,env('GITHUB_SHA'));
   assert.equal(git('merge-base',base,head),base);
-  assert.deepEqual(git('diff','--name-only',base,head).split('\n').sort(),[script,workflow].sort());
-  for(const p of [script,workflow])
+  const files=requireExactProofPaths(git('diff','--name-only',base,head).split('\n'));
+  for(const p of files)
     assert.deepEqual(fs.readFileSync(p),execFileSync('git',['show',head+':'+p]));
+  return {head,files};
+}
+function verifyExact(root){
+  const {head}=verifyCheckedOutProof();
   for(const [file,sha] of Object.entries(exactBlobs)){
     assert.equal(git('rev-parse',source+':'+file),sha);
     assert.equal(git('rev-parse',base+':'+file),sha);
@@ -383,7 +393,19 @@ function selfTest(){
   assert.deepEqual(wire(a),wire(b));
   assert.notDeepEqual(wire(a),wire({...b,state:{...b.state,thetaRad:angle-.01}}));
   assert.notDeepEqual(wire(a),wire({...b,state:{...b.state,t:1/240}}));
-  return {passed:6,mode:'static pose and projection guard checks; no browser'};
+  // These two paths are the *actual* file delta of the failed 20c4633f
+  // activation against base, not names inferred from the stale JS constant.
+  const committedFixture=[
+    '.github/workflows/v4-m11-bob-studio-return-only-native.yml',
+    'scripts/requalification-m11-bob-studio-return-only-native.mjs',
+  ];
+  assert.deepEqual(requireExactProofPaths(committedFixture),committedFixture);
+  assert.throws(()=>requireExactProofPaths(committedFixture,[
+    '.github/workflows/v4-m11-bob-studio-cycle-native.yml',committedFixture[1],
+  ]),'Regresses the precise rejected pre-browser stale workflow filename');
+  assert.throws(()=>requireExactProofPaths([...committedFixture,'apps/web/src/components/SimulationStage.tsx']),
+    'The exact guard must still reject a product file');
+  return {passed:9,mode:'static pose, projection and actual failed-activation path guard; no browser'};
 }
 async function main(){
   fs.mkdirSync(out,{recursive:true});
@@ -418,5 +440,13 @@ async function main(){
   }
   console.log(JSON.stringify({status:report.status,source,phase:row.phase,error:row.error,files:row.files.length}));
 }
-if(process.argv.includes('--self-test'))console.log(JSON.stringify(selfTest()));
+if(process.argv.includes('--self-test')){
+  const result=selfTest();
+  // The offline readback supplies only the actual immutable compare result.
+  // The real preflight independently reads its committed Git names/bytes.
+  if(process.argv.includes('--archive-diff-stdin'))
+    result.archiveComparePaths=requireExactProofPaths(JSON.parse(fs.readFileSync(0,'utf8')));
+  if(process.argv.includes('--committed-tree'))result.committed=verifyCheckedOutProof();
+  console.log(JSON.stringify(result));
+}
 else await main();

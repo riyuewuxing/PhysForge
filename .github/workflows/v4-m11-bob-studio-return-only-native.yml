@@ -39,7 +39,7 @@ jobs:
           git diff --exit-code "$base" "$product" -- pnpm-lock.yaml apps/web/src/components/SimulationStage.tsx simulations/mech-shm-resonance/plugin.ts simulations/mech-shm-resonance/bobStudioFit.ts simulations/mech-shm-resonance/bobStudioFit.test.ts
           test "$(git rev-parse "$product:apps/web/src/components/SimulationStage.tsx")" = 3755de7ffb861ff30b1ee20e0e3ceaf2a18b9360
           node --check scripts/requalification-m11-bob-studio-return-only-native.mjs
-          node scripts/requalification-m11-bob-studio-return-only-native.mjs --self-test > "$out/static-assertions.json"
+          node scripts/requalification-m11-bob-studio-return-only-native.mjs --self-test --committed-tree > "$out/static-assertions.json"
           sha256sum .github/workflows/v4-m11-bob-studio-return-only-native.yml scripts/requalification-m11-bob-studio-return-only-native.mjs > "$out/proof-source-sha256.txt"
       - name: Download pinned extant dist after original successful build step (no rebuild)
         shell: bash
