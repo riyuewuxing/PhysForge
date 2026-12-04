@@ -34,7 +34,7 @@ const expected=(t,overrides={})=>{
   const q=emf0/(resistance*lambda)*(1-Math.exp(-lambda*t));
   return {v1:p.v0-BL*q/p.mass,current:emf0/resistance*Math.exp(-lambda*t),q,lambda};
 };
-const energyExpected=(state,p={...params})=>{
+const independentEnergyExpected=(state,p={...params})=>{
   const kinetic=0.5*p.mass*state.v1*state.v1;
   const capacitor=state.q*state.q/(2*p.capacitance);
   return {kinetic,capacitor,joule:0.5*p.mass*p.v0*p.v0-kinetic-capacitor};
@@ -141,7 +141,7 @@ try {
     const state=await read(),oracle=expected(state.t,cfg);
     assertClose(state.v1,oracle.v1,2e-4+Math.abs(oracle.v1)*5e-4,key+' v1 rendered response');
     assertClose(state.current,oracle.current,3e-6+Math.abs(oracle.current)*5e-4,key+' current rendered response');
-    const energy=energyExpected(oracle,cfg);
+    const energy=independentEnergyExpected(oracle,cfg);
     const measured={kinetic:await readNumber('e04-energy-kineticEnergy'),capacitor:await readNumber('e04-energy-capacitorEnergy'),joule:await readNumber('e04-energy-jouleHeat')};
     for(const name of ['kinetic','capacitor','joule'])assertClose(measured[name],energy[name],0.0011,key+' parameter-synced '+name+' energy');
     report.controlInteractions.push({control:'param-slider-'+key,value,displayedValue:value,initialRendered:{t:start.t,v1:start.v1,current:start.current},sampledRendered:{t:state.t,v1:state.v1,current:state.current},independentExpected:{v1:oracle.v1,current:oracle.current},measuredEnergy:measured,independentEnergy:energy});
