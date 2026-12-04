@@ -139,7 +139,20 @@ it('shares actual geometry and vector decomposition with print and handle contra
     const forces=model.getForceVectors!(s,{...p,payloadMassKg:2});
     if(mode==='rope-pull-boat'||mode==='dual-rope-pull'){expect(forces).toHaveLength(1);expect(forces[0]!.origin).toEqual(s.posA);expect(forces[0]!.force.x).toBe(0);expect(forces[0]!.force.y).toBeCloseTo(-19.6,12);expect(forces[0]!.unit).toBe('N');}else expect(forces).toEqual([]);
     expect(createInitialState({...p,payloadMassKg:2})).toEqual(s);
-    expect(model.exportDiagramIR!(s,p).primitives).toEqual([...g.structure,...g.vectors].map(x=>x.primitive));
+    const source=[...g.structure,...g.vectors].map(x=>x.primitive),diagram=model.exportDiagramIR!(s,p);
+    expect(diagram.viewBox).toEqual(g.bounds);
+    if(mode==='wedge-rod'){
+      // The single upper tangential print caption is decoupled from its arrow
+      // tip to prevent overprinting the resultant; the vector is still exact.
+      const index=source.findIndex(part=>part.kind==='arrow'&&part.label==='vₜ'),original=source[index];
+      if(original?.kind!=='arrow')throw Error('missing upper shared tangential arrow');
+      const {label,...sameArrow}=original;
+      expect(diagram.primitives).toHaveLength(source.length+1);
+      expect(diagram.primitives.slice(0,index)).toEqual(source.slice(0,index));
+      expect(diagram.primitives[index]).toEqual(sameArrow);
+      expect(diagram.primitives[index+1]).toMatchObject({kind:'mathLabel',text:label,fontSize:13,align:'middle'});
+      expect(diagram.primitives.slice(index+2)).toEqual(source.slice(index+1));
+    }else expect(diagram.primitives).toEqual(source);
     expect(g.vectors.some(x=>x.role==='parallel'&&x.primitive.kind==='arrow')).toBe(true);
     expect(g.vectors.some(x=>x.role==='perpendicular'&&x.primitive.kind==='arrow')).toBe(true);
   }

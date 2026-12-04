@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "preset": "conical-pendulum-steady",
+  "review": "SCOPED_4K_TWO_PERIOD_DYNAMIC_EVIDENCE_NOT_STRICT",
+  "run": 47396150240,
+  "source": "2866a0505111dea3696eb9aa4e33d2378fe4d5e6",
+  "artifact": 15873056131,
+  "rawSha256": "cef2c9cac31a22e4c1a7fccbffb33b4cca4a86a76e4ea66a8eb4fb02a8947b92",
+  "crc": "5/5",
+  "exactDist": "1a5fdbdb487765c68a6e3461b82ff015322dcd8dc8a0f02f3e585ce836644ea4",
+  "physicalTimeS": 3.6500000000000763,
+  "phaseRad": 13.140000000000274,
+  "roundedNativeSamples": 76,
+  "unchangedMinSamples": 75,
+  "canvasSubpixelWorstError": 9.094947017729282e-13,
+  "independentModelResidual": 2.220446049250313e-16,
+  "maxPhysicalTimeGapS": 0.05000000000000249,
+  "minCentersInset": 394.370403176642,
+  "video": {
+    "codec": "VP9",
+    "decodedFrames": 297,
+    "presentationDimensions": [
+      1280,
+      720
+    ],
+    "trueNativeViewportCss": [
+      3840,
+      2160
+    ],
+    "maxFrameGapS": 0.04,
+    "sha256": "2608df8938825fdbb188c23cdcdca0b216d648ac8a8cdfa2368d981d2467a666",
+    "runningViewsReviewed": [
+      3.3,
+      4.2,
+      5.6,
+      7.15,
+      8.65,
+      10.1
+    ]
+  },
+  "priorFailureRetained": 47393445488,
+  "strictPromotions": 0
+}
