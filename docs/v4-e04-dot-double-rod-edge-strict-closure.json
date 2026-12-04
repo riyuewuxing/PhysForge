@@ -1,0 +1,85 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "eligible": 258,
+  "before": 101,
+  "after": 103,
+  "model": "em-induction-double-rod",
+  "presets": [
+    "double-rod-constant-force",
+    "unequal-double-rod-momentum"
+  ],
+  "integrationParent": "9b90094cc541c12eac12106b16e6bfac87065a99",
+  "proof": "961fa3d115e8f865696bfaead642dec87763c328",
+  "edgeRun": 47446631063,
+  "edgeArtifact": 15900187622,
+  "archiveSha256": "2d88836418ece8c99e7953d2148d74727ed1e46f5cc6f414b8993a9dc3d7a343",
+  "sealedWebBuild": 15901290659,
+  "guard": "Only exact stock unequal/passive or equal/driven, existing automatic Ground, no explicit camera, no initial/layout reset, previous legacy behavior preserved elsewhere. Has no model, force, signed observable, manual camera or solver change. Unique exact-source hunks preserve already signed independent M01 Story caption.",
+  "constant": {
+    "AandB": [
+      15898414682,
+      15898474522,
+      15898433702,
+      15899746547
+    ],
+    "C": "True 6N force; p=6t, speed difference and current approach nonzero limits, measured signed current at real Step and held",
+    "D": {
+      "oldRealClip": 15897829217,
+      "oldFramePair": [
+        68,
+        69
+      ],
+      "oldActualFieldRailShiftPx": 20,
+      "newDistinctActualRenderedFrames": 194,
+      "newPeakOffsetsCss": [
+        6.907525554615141,
+        0
+      ],
+      "wholeWindowPeakScaleStep": 0.01329443287074561
+    },
+    "E": "Root opened corrected real held t≈3.28 and old four-size/4K evidence; force labels, rods, current visible. Old camera red remains preserved.",
+    "F": [
+      15899308198,
+      15899446374,
+      15899746547
+    ],
+    "G": "Ground follows minimum camera shift, unchanged physics, no matching authored Story deck"
+  },
+  "unequal": {
+    "AandB": [
+      [
+        47444543940,
+        15899282338
+      ],
+      15900111152,
+      15899281450
+    ],
+    "C": "Weighted momentum 4.8 kg·m²/s only under passive horizontal unequal assumptions. Real t4.379 holds positive I about .04081 A, no collision.",
+    "D": {
+      "oldActualNative": 15900495208,
+      "oldOffsetsCss": [
+        20.6304,
+        17.06
+      ],
+      "correctedPeakOffsetsCss": [
+        7.55558337127038,
+        0
+      ],
+      "correctedMaxScaleStep": 0.01077064347439416,
+      "correctedNativeReal1280x720Vp9Frames": 178
+    },
+    "E": "Root opened corrected original at motion and held, plus 4K stable symbolic and numeric weighted formula; both rods, scopes and current visible.",
+    "F": {
+      "realHeldLayersMotionPauseReset": 15900495208,
+      "heldRestorePixelDifferenceEach": 0,
+      "threeDActual": 15899281450,
+      "offline": 15899106538,
+      "stageRetest": "Only 2D camera transition affected; original paused/print/3D evidence reused by exact scope."
+    },
+    "G": "No physics change, separate N/A authored deck. Existing native support receipts hashed in isolated archives.",
+    "agentEvidenceStop": "1b900ae3f739b1c4241723e9f5b3020eea1732a5"
+  },
+  "finalL3": "PENDING",
+  "hardware": "NOT_RUN",
+  "BYOK": "NOT_RUN"
+}

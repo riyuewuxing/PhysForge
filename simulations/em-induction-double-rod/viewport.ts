@@ -148,10 +148,11 @@ export function inductionBoundsFit(s:InductionState,p:InductionParams,v:Viewport
 /** Translate first; shrink only when the actual extent cannot fit. Never
  * change state, clamp rod positions or use independent x/y scales. The
  * 10 px inner reserve avoids repeated camera corrections for tiny motions. */
-export function fitInductionViewport(s:InductionState,p:InductionParams,v:Viewport,safe:InductionSafeRect):Viewport|null{
+export function fitInductionViewport(s:InductionState,p:InductionParams,v:Viewport,safe:InductionSafeRect,edgeFollow=false):Viewport|null{
   if(![v.width,v.height,v.scale,safe.left,safe.right,safe.top,safe.bottom].every(Number.isFinite)||v.width<=0||v.height<=0||v.scale<=0)return null;
   if(inductionBoundsFit(s,p,v,safe))return v;
-  const target={left:safe.left+10,right:safe.right-10,top:safe.top+10,bottom:safe.bottom-10};
+  const reserve=edgeFollow ? .15 : 10;
+  const target={left:safe.left+reserve,right:safe.right-reserve,top:safe.top+reserve,bottom:safe.bottom-reserve};
   const width=target.right-target.left,height=target.bottom-target.top;
   if(width<=0||height<=0)return null;
   const bounds=(scale:number)=>inductionScreenBounds(s,p,{...v,scale},safe);
@@ -162,6 +163,10 @@ export function fitInductionViewport(s:InductionState,p:InductionParams,v:Viewpo
   else for(let i=0;i<32;i++){
     const mid=(lo+hi)/2;if(canFit(bounds(mid)))lo=mid;else hi=mid;
   }
-  const b=bounds(lo),next={...v,scale:lo,offsetX:v.offsetX+(target.left+target.right-b.left-b.right)/2,offsetY:v.offsetY+(target.top+target.bottom-b.top-b.bottom)/2};
+  const b=bounds(lo);
+  const minimalCorrection=(lo:number,hi:number)=>Math.min(hi,Math.max(lo,0));
+  const dx=edgeFollow?minimalCorrection(target.left-b.left,target.right-b.right):(target.left+target.right-b.left-b.right)/2;
+  const dy=edgeFollow?minimalCorrection(target.top-b.top,target.bottom-b.bottom):(target.top+target.bottom-b.top-b.bottom)/2;
+  const next={...v,scale:lo,offsetX:v.offsetX+dx,offsetY:v.offsetY+dy};
   return inductionBoundsFit(s,p,next,safe)?next:null;
 }
