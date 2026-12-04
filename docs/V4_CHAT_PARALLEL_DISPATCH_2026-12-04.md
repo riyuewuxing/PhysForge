@@ -30,3 +30,7 @@ Use existing model-specific contracts and actual evidence. One production build 
 - 原 Hydrogen M03/M07 已交付且用户确认停止；旧分支保留，Sol 独占集成及两项共享舞台问题。新 Hydrogen 任务 PF-V4-H-M10-02 只接手 M10 四预设剩余交互、参数与严格证据，详见 [任务书](V4_HYDROGEN_M10_FOLLOWUP.md)，新分支 cloud/v4-chat-hydrogen-m10；M10 原有定向证据保留，Sol 不同时改 M10 模型。该转移不扩大九模型范围。
 - Luna 19 预设原分工不变，不因阶段提交打断；尚无可靠停工确认。每条线采用 [状态协议](V4_AGENT_EXECUTION_STATUS_PROTOCOL.md)，Sol 的固定交接入口 [CHAT_SESSION_HANDOFF.md](../CHAT_SESSION_HANDOFF.md)。Dot 仍冻结，不恢复或分派。
 - Sol 下一轮优先 M03/M07 增量集成、M07 重复 FBD/初始手柄残余、M05/M06 严格剩余与共享回归，独立推进。收到 Agent 正式交付后再增量核验，最终总控集成与完整门禁不变。
+
+## 2026-12-04 簇002 Turn1 增量派工（最新）
+- Hydrogen PF-V4-H-M10-02 已可靠 STOPPED（状态文件 10:51:16 UTC，HEAD 2748ae775597ce0d37e5386c7f54954e3b4765ae）；M10 五个模型文件和定向脚本已由 Sol 集成，S1/S2 已实现，集成候选 89f886a38d86361aca8ef7d96cd083de18de2e15，M07 strict TS 测试参数修正 1d30bfa22e8dad8ebbee0a786d1d765b862e7213。
+- 新任务 PF-V4-H-M10-S3-03，独立分支 cloud/v4-chat-hydrogen-m10-s3，详见 [S3 任务书](V4_HYDROGEN_M10_S3_FOLLOWUP.md)。仅剩余闭合轨道取景、时间口径及单文件导出根因诊断；状态待用户发送/启动确认，不预报 RUNNING。该任务书是明确授权的有限共享文件 M10 专属例外，仍禁止与其他线重叠。Sol 继续其他模型严格验收及独立缺口，避开分配给 Hydrogen 的 S3 共享路径；Luna 原分工不变，Dot 冻结。
