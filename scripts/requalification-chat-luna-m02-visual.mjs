@@ -60,7 +60,7 @@ try{
   matrixContext=await browser.newContext({viewport:{width:1280,height:720},locale:'zh-CN',serviceWorkers:'block'});
   const page=await matrixContext.newPage();attach(page);
   await page.goto(origin+'/PhysForge/?model='+model);
-  await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model&&document.querySelector('[data-testid="preset-select"] option[value="fixed-rod-support-moment"]'));
+  await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='mech-dynamic-equilibrium'&&document.querySelector('[data-testid="preset-select"] option[value="fixed-rod-support-moment"]'));
   for(const [w,h] of sizes){
     await page.setViewportSize({width:w,height:h});
     for(const t of themes){
@@ -128,7 +128,7 @@ try{
   motionContext=await browser.newContext({viewport:{width:1920,height:1080},locale:'zh-CN',serviceWorkers:'block',recordVideo:{dir:out,size:{width:1920,height:1080}}});
   const motionPage=await motionContext.newPage();attach(motionPage);
   await motionPage.goto(origin+'/PhysForge/?model='+model);
-  await motionPage.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model);
+  await motionPage.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='mech-dynamic-equilibrium');
   await theme(motionPage,'projector');
   for(const id of presets){
     await selectPreset(motionPage,id,true);await settle(motionPage);
