@@ -55,33 +55,7 @@ try{
   const page=await browser.newPage({viewport:{width:1280,height:720},locale:'zh-CN',serviceWorkers:'block'});
   page.setDefaultTimeout(18000);
   await page.addInitScript(()=>{
-    const proto=CanvasRenderingContext2D.prototype;
-    const original=proto.roundRect;
-    if(typeof original!=='function')throw new Error('Canvas roundRect instrumentation unavailable');
-    window.__pfE04Control={phase:'setup',rects:[],serial:0,rgba:null};
-    proto.roundRect=function(x,y,w,h,...radii){
-      const canvas=this.canvas;
-      if(canvas?.dataset?.testid==='simulation-canvas'&&Number.isFinite(w)&&Number.isFinite(h)){
-        const tr=this.getTransform(),rect=canvas.getBoundingClientRect();
-        const corners=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([a,b])=>[
-          tr.a*a+tr.c*b+tr.e,tr.b*a+tr.d*b+tr.f
-        ]);
-        const xs=corners.map(q=>q[0]),ys=corners.map(q=>q[1]);
-        const pxw=(Math.max(...xs)-Math.min(...xs))*rect.width/canvas.width;
-        const pxh=(Math.max(...ys)-Math.min(...ys))*rect.height/canvas.height;
-        if(pxw>2&&pxw<rect.width*.18&&pxh>55&&pxh>pxw*3){
-          const control=window.__pfE04Control;
-          control.rects.push({
-            phase:control.phase,sequence:++control.serial,wallMs:performance.now(),
-            screenX:rect.left+(Math.min(...xs)+Math.max(...xs))*.5*rect.width/canvas.width,
-            screenY:rect.top+(Math.min(...ys)+Math.max(...ys))*.5*rect.height/canvas.height,
-            widthCss:pxw,heightCss:pxh
-          });
-          if(control.rects.length>6000)control.rects.splice(0,2000);
-        }
-      }
-      return original.call(this,x,y,w,h,...radii);
-    };
+    window.__pfE04Control={phase:'setup',rgba:null,rasterSamples:[],rasterActive:false,rasterFrame:0};
   });
   page.on('pageerror',e=>report.errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push(m.text());});
@@ -116,18 +90,59 @@ try{
   await page.waitForFunction(()=>document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent?.trim()==='100%',undefined,{timeout:8000});
   await settle();
   const groundView0=await view();
-  const rectAt=async phase=>page.evaluate(phase=>{
+  await page.evaluate(()=>{
+    const scanRodRaster=()=>{
+      const canvas=document.querySelector('[data-testid=simulation-canvas]');
+      const ctx=canvas?.getContext('2d');
+      if(!canvas||!ctx)throw new Error('Actual simulation Canvas 2D backing buffer unavailable');
+      const w=canvas.width,h=canvas.height,y0=Math.floor(h*.10),y1=Math.ceil(h*.90);
+      const pixels=ctx.getImageData(0,0,w,h).data;
+      const runByColumn=new Uint16Array(w),countByColumn=new Uint16Array(w);
+      for(let x=0;x<w;x++){
+        let run=0,longest=0,count=0;
+        for(let y=y0;y<y1;y++){
+          const i=(y*w+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+          const blueRod=(b>g*1.05&&g>r*1.4&&b>r*1.8&&g>75);
+          const paleRod=(r>150&&g>200&&b>220&&b>r+25);
+          if(blueRod||paleRod){run++;count++;if(run>longest)longest=run;}else run=0;
+        }
+        runByColumn[x]=longest;countByColumn[x]=count;
+      }
+      let bestX=0,bestRun=0;
+      for(let x=0;x<w;x++)if(runByColumn[x]>bestRun){bestRun=runByColumn[x];bestX=x;}
+      const threshold=Math.max(40,bestRun*.72);
+      let left=bestX,right=bestX;
+      while(left>0&&runByColumn[left-1]>=threshold)left--;
+      while(right+1<w&&runByColumn[right+1]>=threshold)right++;
+      const rect=canvas.getBoundingClientRect();
+      const topCandidates=Array.from({length:w},(_,x)=>({x,runPx:runByColumn[x],matchingPixels:countByColumn[x]}))
+        .sort((a,b)=>b.runPx-a.runPx).slice(0,8);
+      const state=JSON.parse(canvas.dataset.inductionRendered||'null');
+      return {wallMs:performance.now(),stateT:state?.t??null,x1:state?.x1??null,
+        canvas:{width:w,height:h,cssWidth:rect.width,cssHeight:rect.height},
+        pixelMask:'actual Canvas 2D backing-store RGBA; vertical cyan/blue or pale-cyan conductor color runs; 10%-90% canvas height',
+        bestColumn:bestX,longestRodColorRunPx:bestRun,matchingPixels:countByColumn[bestX],
+        candidateColumns:[left,right],screenXCss:rect.left+((left+right+1)/2)*rect.width/w,
+        topCandidates};
+    };
     const c=window.__pfE04Control;
-    const arr=c.rects.filter(r=>r.phase===phase);
-    if(!arr.length)return {count:0,candidates:[]};
-    const objects=arr.map(r=>({...r,area:r.widthCss*r.heightCss}));
-    const winner=objects.reduce((a,b)=>b.area>a.area?b:a);
-    return {count:objects.length,rodCenterScreenX:round(winner.screenX,3),chosen: {
-      wallMs:round(winner.wallMs,3),widthCss:round(winner.widthCss,3),heightCss:round(winner.heightCss,3),area:round(winner.area,3)
-    },rangeScreenX:{min:round(Math.min(...objects.map(x=>x.screenX)),3),max:round(Math.max(...objects.map(x=>x.screenX)),3)},
-    candidates:objects.sort((a,b)=>b.area-a.area).slice(0,8).map(r=>({x:round(r.screenX,3),w:round(r.widthCss,3),h:round(r.heightCss,3),area:round(r.area,3)}))};
-    function round(n,d){const f=10**d;return Math.round(n*f)/f;}
-  },phase);
+    window.__pfE04ReadRodRaster=scanRodRaster;
+    window.__pfE04StartRodSampler=()=>{
+      c.rasterSamples=[];c.rasterActive=true;c.rasterFrame=0;
+      const tick=()=>{
+        if(!c.rasterActive)return;
+        c.rasterFrame++;
+        if(c.phase==='rod1-follow-running'&&c.rasterFrame%2===0){
+          try{c.rasterSamples.push(scanRodRaster());}
+          catch(error){c.rasterSamples.push({wallMs:performance.now(),sampleError:String(error)});}
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    window.__pfE04StopRodSampler=()=>{c.rasterActive=false;return c.rasterSamples.slice();};
+  });
+  const readRodRaster=()=>page.evaluate(()=>window.__pfE04ReadRodRaster());
   await page.evaluate(()=>window.__pfE04Control.phase='ground-follow-run');
   await page.getByTestId('btn-play-pause').click();
   await page.waitForFunction(()=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>=0.45,undefined,{timeout:10000});
@@ -137,8 +152,8 @@ try{
   const beforeFrame=await read();
   assert.ok(beforeFrame.t>=0.45);
   const groundView=await view();
-  const groundRod=await rectAt('ground-follow-run');
-  assert.ok(groundRod.count>0,'Actual tall conductor draw rectangles must be observed on the Canvas');
+  const groundRod=await readRodRaster();
+  assert.ok(groundRod.longestRodColorRunPx>=60,'Ground-frame rod must be detected in actual Canvas backing-store pixels: '+JSON.stringify(groundRod));
   await addShot(page,'04-reference-ground-paused');
   const scopeDock=page.getByTestId('floating-scope-dock');
   const channelA=page.getByTestId('scope-channel-a');
@@ -216,13 +231,14 @@ try{
   await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
   report.referenceFrame={groundSelectorValue,rodSelectorValue,
     physicalStateUnchanged:true,groundView:groundView,rod1View:rodView0,actualCanvasChangedPixels:rgbaFrameDiff.changedRgbaPixels,
-    beforeRunRodDrawObservation:groundRod,followRun:null,screenshots:['04-reference-ground-paused.png','05-reference-rod1-paused.png']};
+    beforeRunRodRasterObservation:groundRod,followRun:null,screenshots:['04-reference-ground-paused.png','05-reference-rod1-paused.png']};
 
   const followStart=await read();
   await page.evaluate(()=>window.__pfE04Control.phase='rod1-follow-start');
   await settle();
-  const rodStartMeasured=await rectAt('rod1-follow-start');
+  const rodStartMeasured=await readRodRaster();
   await page.evaluate(()=>window.__pfE04Control.phase='rod1-follow-running');
+  await page.evaluate(()=>window.__pfE04StartRodSampler());
   await page.getByTestId('btn-play-pause').click();
   await page.waitForFunction(t=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>=t,followStart.t+0.45,{timeout:10000});
   await page.getByTestId('btn-play-pause').click();
@@ -230,18 +246,33 @@ try{
   await page.evaluate(()=>window.__pfE04Control.phase='rod1-follow-end');
   await settle();
   const followEnd=await read();
-  const endRod=await rectAt('rod1-follow-end');
-  const runRods=await rectAt('rod1-follow-running');
-  assert.ok(followEnd.t-followStart.t>=0.45,'rod-frame witness must cover a real simulation interval');
-  assert.ok(followEnd.x1-followStart.x1>0.5,'rod 1 must physically advance during follow witness');
-  assert.ok(rodStartMeasured.count>0&&endRod.count>0&&runRods.count>=8,'need repeated actual rod drawing samples during follow interval');
-  const screenDrift=Math.max(runRods.rangeScreenX.max-runRods.rangeScreenX.min,Math.abs(endRod.rodCenterScreenX-rodStartMeasured.rodCenterScreenX));
-  assert.ok(screenDrift<=2.0,'rod 1 must remain visually anchored in its following reference frame (max CSS-pixel drift '+screenDrift+')');
+  await page.evaluate(()=>window.__pfE04Control.phase='rod1-follow-end');
+  const runRods=await page.evaluate(()=>window.__pfE04StopRodSampler());
+  await settle();
+  const endRod=await readRodRaster();
+  const validSamples=runRods.filter(sample=>Number.isFinite(sample.screenXCss));
+  const sampleXs=validSamples.map(sample=>sample.screenXCss);
+  const rangeX=sampleXs.length?{min:Math.min(...sampleXs),max:Math.max(...sampleXs)}:null;
+  const screenDrift=rangeX?Math.max(rangeX.max-rangeX.min,Math.abs(endRod.screenXCss-rodStartMeasured.screenXCss)):null;
+  const followCheck={
+    pixelMethod:'Actual Canvas 2D backing-store RGBA vertical conductor-color raster scan, sampled during real requestAnimationFrame paints; not a DOM locator or composited screenshot.',
+    intervalPassed:followEnd.t-followStart.t>=0.45,
+    physicalRodAdvanced:followEnd.x1-followStart.x1>0.5,
+    startPixelRodDetected:rodStartMeasured.longestRodColorRunPx>=60,
+    endPixelRodDetected:endRod.longestRodColorRunPx>=60,
+    actualRasterSamples:validSamples.length,
+    allSamplesDetected:validSamples.length>=8&&validSamples.every(sample=>sample.longestRodColorRunPx>=60),
+    maxScreenDriftCssPx:screenDrift,
+    visuallyAnchored:screenDrift!==null&&screenDrift<=2.0,
+    passed:followEnd.t-followStart.t>=0.45&&followEnd.x1-followStart.x1>0.5&&
+      rodStartMeasured.longestRodColorRunPx>=60&&endRod.longestRodColorRunPx>=60&&validSamples.length>=8&&
+      validSamples.every(sample=>sample.longestRodColorRunPx>=60)&&screenDrift!==null&&screenDrift<=2.0
+  };
   await addShot(page,'06-reference-rod1-follow-running');
   report.referenceFrame.followRun={startState:followStart,endState:followEnd,simulationDurationS:followEnd.t-followStart.t,
-    rod1WorldDisplacementM:followEnd.x1-followStart.x1,startRodScreen:rodStartMeasured,endRodScreen:endRod,
-    renderedRodDrawSamples:runRods.count,rodScreenRangeDuringRun:runRods.rangeScreenX,
-    maxScreenDriftCssPx:screenDrift,wallClockRangeMs:[runRods.candidates[0]?.wallMs??null,runRods.candidates.at(-1)?.wallMs??null]};
+    rod1WorldDisplacementM:followEnd.x1-followStart.x1,startRodRaster:rodStartMeasured,endRodRaster:endRod,
+    rasterSamples:validSamples,detectorErrors:runRods.filter(sample=>sample.sampleError),rodScreenRangeDuringRun:rangeX,
+    ...followCheck};
   await toolMenuButton.click();
   await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=tools-menu]')),undefined,{timeout:8000});
   await frameSelect.selectOption('ground');
@@ -298,6 +329,7 @@ try{
   report.spatial3D={controlAvailable:true,actualWebGL:true,sceneEvidence:spatial3d,pausedStateUnchanged:true,
     returnedTo2D:true,cameraViewRestoredExactly:true,screenshots:['07-3d-actual-hybrid-scene.png','08-returned-to-2d.png']};
 
+  assert.ok(report.referenceFrame.followRun?.passed,'actual rod-one following-frame pixel witness must be complete and stable: '+JSON.stringify(report.referenceFrame.followRun));
   assert.deepEqual(report.errors,[],'no page errors');
   assert.deepEqual(report.consoleErrors,[],'no console errors');
   assert.deepEqual(report.externalRequests,[],'offline product cannot issue external requests');
