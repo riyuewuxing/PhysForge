@@ -31,11 +31,16 @@ async function photo(p,n){
  const native=await p.evaluate(()=>window.__gratingWorth?.get(document.querySelector('[data-testid=simulation-canvas]'))??null);
  assert.ok(native&&native.raster===(physics.valid?1:0),'actual raster present only for valid data '+JSON.stringify(native));
  report.states.push({name,sha:hs(original),size:p.viewportSize(),s,physics,native});
+ if(physics.valid&&n!=='1280-physical-validity-restored-by-real input'){
+   const ticks=native.labels.filter(q=>/^[-−]?\d\.\d\d$/.test(q.s));
+   assert.equal(ticks.length,5,JSON.stringify(ticks));
+   assert.ok(Math.max(...ticks.map(q=>q.y))-Math.min(...ticks.map(q=>q.y))<.6,JSON.stringify(ticks));
+ }
  return s;
 }
 try{
  const pin=JSON.parse(fs.readFileSync(path.join(dist,'t02-build-provenance.json'),'utf8'));report.build=pin;
- assert.equal(pin.harness,report.pin);assert.equal(pin.distSha256,hs(JSON.stringify(walk(dist))));
+ assert.equal(pin.harness,report.source);assert.equal(pin.distSha256,hs(JSON.stringify(walk(dist))));
  const host=await startDistServer();server=host.server;browser=await launchBrowser();
  const cases=['grating-rational-missing','grating-single-slit','grating-overlap-invalid'];
  for(const [width,height] of [[1280,720],[1024,576]]){
