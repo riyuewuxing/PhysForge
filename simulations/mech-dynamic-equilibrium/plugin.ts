@@ -114,7 +114,7 @@ export function equilibriumGeometry(s: EquilibriumState) {
 export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumParams,EquilibriumState>({
   meta: { id:'mech-dynamic-equilibrium',title:'动态平衡几何图解（活结/死结/矢量三角形）(M02)',
     textbookRef:'人教版 必修第一册 第三章 第4节',curriculumTags:['物理观念','科学思维'],difficulty:'高三一轮',version:'2.2.0' },
-  defaultView: {scale:p=>p.mode==='hemisphere-suspension'?Math.min(.78,1.76/((p.radiusM??1)+(p.anchorHeightM??.6))):isRodMode(p.mode)?.76:.80,offsetRatioX:-.14},
+  defaultView: {scale:p=>p.mode==='hemisphere-suspension'?Math.min(.86,1.76/((p.radiusM??1)+(p.anchorHeightM??.6))):isRodMode(p.mode)?.90:.94,offsetRatioX:-.14},
   paramSchema,
   getParamFields: p => paramSchema.filter(f => f.key==='baseAngleDeg'?p.mode==='dead-knot-rotate'||isRodMode(p.mode):
     f.key==='rodLengthM'?isRodMode(p.mode):f.key==='pullForceN'?p.mode==='fixed-rod':
@@ -192,6 +192,15 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     const ink=paper?'#334155':'#cbd5e1';
     const color=(c:string)=>paper?({'#38bdf8':'#0369a1','#f472b6':'#9d174d','#fbbf24':'#92400e'}[c]??c):c;
     const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string}>=[];
+    const fixedObstacles = [
+      ...(vp.hostLabelObstacles ?? []),
+      ...g.structure.flatMap(d => {
+        if (d.kind !== 'circle') return [];
+        const q = m.toScreen(d.cx, d.cy);
+        const radius = Math.max(14, m.len(d.r) + 8);
+        return [{ x: q.x, y: q.y, width: radius * 2, height: radius * 2 }];
+      })
+    ];
     const label=(p:Point,text:string,id:string,c=ink)=>{
       const q=m.toScreen(p.x,p.y);labels.push({id,x:q.x+6,y:q.y-6,text,color:c,font:'bold 13px sans-serif'});
     };
@@ -246,7 +255,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     label({x:-1.5,y:-1.65},'准静态 · 力箭头同比例自适应','scale-note');
     // The interactive host paints angle handles after the model. Reserve its
     // measured annotation boxes without moving force vectors or drag anchors.
-    resolveAndDrawLabels(ctx,labels,vp.width,vp.height,vp.hostLabelObstacles);
+    resolveAndDrawLabels(ctx,labels,vp.width,vp.height,fixedObstacles);
   }
 });
 export default mechDynamicEquilibriumPlugin;
