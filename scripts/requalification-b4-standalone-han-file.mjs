@@ -6,7 +6,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { gzipSync, gunzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync, inflateSync } from 'node:zlib';
 
 const PRODUCT='9670d85e482e25fd611a20a83499e5c05eb2acb5';
 const MODEL='builder-mechanics-lab', HTML=MODEL+'.html', LIMIT=2_500_000;
@@ -21,6 +21,15 @@ const BASELINE={run:47249917516,artifact:15799015671,product:'30c9749f16ad31dea6
   htmlSha:'f37cb29630dd3f0b9877c4a97d6e214d2487f264aaed34755d71032413991e36',
   reportSha:'07d139851274ef200d72f5ca8d466a23b02559fbef2b98cfff85ad7508ee2c75',
   archiveSha:'a71e4996d5d0492d20da12cfba228070a6ff7d72c9bb7fed10ec407ee14338ba'};
+// Previous job's successful repack is authoritative; the R2 job never exports.
+const REUSED={
+  run:'47259419373',artifact:'15805004037',workflow:'9beb8b40cb62fb77e0d09f74a87931c34c221bb4',
+  archiveSha256:'d6784934d693c4b38393fee4a91f176956600942d7f7371d7dc421cb10c1a233',archiveBytes:1511865,
+  htmlSha256:'110a86cca40a211a0b2e289384ea4ea75c76701961fb0e664e2be3dfc32adbc4',rawBytes:2486213,
+  packageReportSha256:'57658008457d7a2d86aa5a40364dd4d39184fd9d31b5250d3d318f5a68fb3828',
+  firstArtifactReceiptSha256:'d5e87ac85f9bb60b3fe15dbde7511089198f845fbe593b0a747168aa1bbbcd3e',
+  firstBrowserReportSha256:'6839e0a380b593700ddb0cea1a99238acad43ddd8ea6119baf141ba1f23a520e',
+};
 const OLD_MATH=[["00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a",12028],["036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b",9644],["0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",28076],["0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",25324],["51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc",11316],["5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",6908],["68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342",10344],["6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",5468],["71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",13568],["73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995",3624],["74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f",11348],["7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",16440],["97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",16988],["99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",16780],["a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",4928],["c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",26272],["d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",5208],["dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",16400],["de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",6912],["e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62",12216]];
 const GZIP_SHA='d44596ef5228c6c51d6d0812b7fb789d8acb819e3eb27a87af7e6ccb23ca359a';
 const WASM_SHA='322b00649f412e75e047c79741b6b89e6323f6f81034d114a9e8ab872bae7435';
@@ -258,34 +267,177 @@ function inside(b,s,tol=0.5){
   return b.width>0&&b.height>0&&b.x>=s.x-tol&&b.y>=s.y-tol&&
     b.x+b.width<=s.x+s.width+tol&&b.y+b.height<=s.y+s.height+tol;
 }
-async function domLabel(page,cdp,selector,text,a,opts={}){
-  const {actual,nodeCount,rect,range,panel,style}=await page.locator(selector).evaluate(n=>{
+function decodeProofPng(p){
+  const sig='89504e470d0a1a0a';
+  assert.equal(p.subarray(0,8).toString('hex'),sig);
+  let k=8, width, height, channels, ended=false;
+  const compressed=[];
+  while(k+12<=p.length){
+    const n=p.readUInt32BE(k),tag=p.toString('ascii',k+4,k+8);
+    assert.ok(k+12+n<=p.length,'incomplete PNG chunk');
+    if(tag==='IHDR'){
+      assert.equal(k,8);assert.equal(n,13);
+      width=p.readUInt32BE(k+8);height=p.readUInt32BE(k+12);
+      assert.deepEqual([width,height],VIEW);
+      assert.equal(p[k+16],8);assert.ok([2,6].includes(p[k+17]),'need actual RGB or RGBA CDP screenshot');
+      assert.deepEqual([...p.subarray(k+18,k+21)],[0,0,0]);
+      channels=p[k+17]===2?3:4;
+    }
+    if(tag==='IDAT')compressed.push(p.subarray(k+8,k+8+n));
+    k+=12+n;
+    if(tag==='IEND'){assert.equal(n,0);ended=true;break;}
+  }
+  assert.ok(ended&&k===p.length&&compressed.length&&channels);
+  const stride=width*channels;
+  const input=inflateSync(Buffer.concat(compressed),{maxOutputLength:(stride+1)*height});
+  assert.equal(input.length,(stride+1)*height);
+  const pixels=Buffer.alloc(stride*height);
+  const paeth=(a,b,c)=>{
+    const d=a+b-c, x=Math.abs(d-a), y=Math.abs(d-b), z=Math.abs(d-c);
+    return x<=y&&x<=z?a:y<=z?b:c;
+  };
+  for(let y=0;y<height;y++){
+    const o=y*stride,i=y*(stride+1),m=input[i];assert.ok(m<=4);
+    for(let x=0;x<stride;x++){
+      const a=x>=channels?pixels[o+x-channels]:0,b=y?pixels[o-stride+x]:0;
+      const c=y&&x>=channels?pixels[o-stride+x-channels]:0;
+      const pred=m===0?0:m===1?a:m===2?b:m===3?(a+b)>>1:paeth(a,b,c);
+      pixels[o+x]=(input[i+1+x]+pred)&255;
+    }
+  }
+  return {width,height,channels,pixels};
+}
+function areaIntersection(a,b){
+  return Boolean(a&&b&&Math.min(a.x+a.width,b.x+b.width)>Math.max(a.x,b.x)
+    &&Math.min(a.y+a.height,b.y+b.height)>Math.max(a.y,b.y));
+}
+function withinAxes(box,clips,tol){
+  return clips.every(({rect: r,x,y})=>(!x||box.x>=r.x-tol&&box.x+box.width<=r.x+r.width+tol)
+    &&(!y||box.y>=r.y-tol&&box.y+box.height<=r.y+r.height+tol));
+}
+function screenshotInk(image,g){
+  const {range,backdrop}=g;
+  if(!range.length||!backdrop||backdrop.rgba[3]!==255)return {measurable:false,why:'no rendered range or solid backdrop'};
+  // Use the untouched CDP screenshot, not a reconstructed canvas or altered DOM.
+  // A one-pixel collar must be the measured, computed backdrop around the range.
+  const x=Math.floor(Math.min(...range.map(r=>r.x)))-1;
+  const y=Math.floor(Math.min(...range.map(r=>r.y)))-1;
+  const x1=Math.ceil(Math.max(...range.map(r=>r.x+r.width)))+1;
+  const y1=Math.ceil(Math.max(...range.map(r=>r.y+r.height)))+1;
+  const scan={x,y,width:x1-x,height:y1-y};
+  if(!inside(scan,{x:0,y:0,width:image.width,height:image.height},0)||scan.width*scan.height>100000)
+    return {measurable:false,why:'scan outside original or implausibly large',scan};
+  let changed=0,strong=0,collarChanged=0,weakCollarChanged=0,translucent=0;
+  let left=x1,top=y1,right=-1,bottom=-1;
+  for(let yy=y;yy<y1;yy++)for(let xx=x;xx<x1;xx++){
+    const i=(yy*image.width+xx)*image.channels;
+    if(image.channels===4&&image.pixels[i+3]!==255)translucent++;
+    const d=Math.max(...backdrop.rgba.slice(0,3).map((v,k)=>Math.abs(image.pixels[i+k]-v)));
+    const collar=xx===x||xx===x1-1||yy===y||yy===y1-1;
+    if(collar&&d>2)weakCollarChanged++;
+    if(d<8)continue; // excludes <8/255 per-channel pixel difference from the backdrop
+    changed++;
+    if(collar)collarChanged++;
+    if(d>=32)strong++;
+    left=Math.min(left,xx);top=Math.min(top,yy);right=Math.max(right,xx);bottom=Math.max(bottom,yy);
+  }
+  return {measurable:translucent===0,scan,changedPixels:changed,strongPixels:strong,collarChanged,
+    weakCollarChanged,translucent,backdrop,ink:changed?{x:left,y:top,width:right-left+1,height:bottom-top+1}:null};
+}
+async function observeDom(page,selector){
+  return page.locator(selector).evaluate(n=>{
     const box=r=>({x:r.x,y:r.y,width:r.width,height:r.height});
+    const visible=e=>{const c=getComputedStyle(e);return c.display!=='none'&&c.visibility==='visible';};
+    const id=e=>[e.tagName.toLowerCase(),e.id?'#'+e.id:'',
+      e.dataset?.testid?'[data-testid='+e.dataset.testid+']':''].join('');
+    const bounds=e=>{const r=document.createRange();r.selectNodeContents(e);
+      return [...r.getClientRects()].filter(x=>x.width&&x.height).map(box);};
+    // Read Chromium's sRGB conversion of computed colors using a scratch pixel;
+    // this canvas is never appended, and its pixels are not used as glyph evidence.
+    const swatch=document.createElement('canvas');swatch.width=swatch.height=1;
+    const ctx=swatch.getContext('2d',{willReadFrequently:true});
+    const rgb=color=>{ctx.clearRect(0,0,1,1);ctx.fillStyle=color;ctx.fillRect(0,0,1,1);
+      return [...ctx.getImageData(0,0,1,1).data];};
     const p=n.closest('[data-testid="sf-parameter-panel"]');
-    const texts=[...n.childNodes].filter(t=>t.nodeType===3&&t.nodeValue.trim());
-    const range=document.createRange();range.selectNodeContents(n);
-    const c=getComputedStyle(n);
-    return {actual:n.textContent,nodeCount:texts.length,rect:box(n.getBoundingClientRect()),
-      range:[...range.getClientRects()].filter(x=>x.width&&x.height).map(box),
-      panel:p?box(p.getBoundingClientRect()):null,
-      style:{visibility:c.visibility,display:c.display,textOverflow:c.textOverflow,clientWidth:n.clientWidth,scrollWidth:n.scrollWidth,
-        clientHeight:n.clientHeight,scrollHeight:n.scrollHeight,family:c.fontFamily}};
+    const c=getComputedStyle(n), texts=[...n.childNodes].filter(t=>t.nodeType===3&&t.nodeValue.trim());
+    const clips=[], neighbors=[], unsupportedPaint=[];
+    let backdrop=null;
+    for(let e=n;e;e=e.parentElement){
+      const s=getComputedStyle(e), r=e.getBoundingClientRect();
+      const x=s.overflowX!=='visible',y=s.overflowY!=='visible';
+      if(x||y)clips.push({element:id(e),x,y,overflow:[s.overflowX,s.overflowY],
+        rect:{x:r.x+e.clientLeft,y:r.y+e.clientTop,width:e.clientWidth,height:e.clientHeight}});
+      if(s.clipPath!=='none'||s.filter!=='none'||s.transform!=='none'||s.opacity!=='1'
+        ||s.maskImage!=='none'||s.contentVisibility!=='visible'||/(^| )(paint|strict|content)( |$)/.test(s.contain))
+        unsupportedPaint.push({element:id(e),clipPath:s.clipPath,filter:s.filter,transform:s.transform,
+          opacity:s.opacity,maskImage:s.maskImage,contentVisibility:s.contentVisibility,contain:s.contain});
+      if(!backdrop){
+        const rgba=rgb(s.backgroundColor);
+        if(s.backgroundImage!=='none'||rgba[3]>0&&rgba[3]<255)
+          unsupportedPaint.push({element:id(e),nonSolidBackdrop:s.backgroundImage,alpha:rgba[3]});
+        if(rgba[3]===255)backdrop={element:id(e),color:s.backgroundColor,rgba};
+      }
+      if(e.matches('header,aside,body,html'))continue;
+      // Includes preceding header/strap and adjacent controls/buttons, not just the
+      // target's own text rectangle. The same approach applies to the six titles.
+      for(const other of [e.previousElementSibling,e.nextElementSibling]){
+        if(!other||!visible(other))continue;
+        const q=other.getBoundingClientRect();
+        if(q.width&&q.height)neighbors.push({element:id(other),rect:box(q),textFragments:bounds(other).slice(0,18)});
+      }
+    }
+    return {actual:n.textContent,nodeCount:texts.length,rect:box(n.getBoundingClientRect()),range:bounds(n),
+      panel:p?box(p.getBoundingClientRect()):null,clips,neighbors,unsupportedPaint,backdrop,
+      style:{visibility:c.visibility,display:c.display,textOverflow:c.textOverflow,fontSize:c.fontSize,
+        lineHeight:c.lineHeight,color:c.color,overflow:[c.overflowX,c.overflowY],
+        clientWidth:n.clientWidth,scrollWidth:n.scrollWidth,clientHeight:n.clientHeight,scrollHeight:n.scrollHeight,
+        family:c.fontFamily}};
   });
+}
+function provenTextFit(g,imageInk){
+  const {rect,range,panel,style,clips,neighbors,unsupportedPaint}=g;
+  const v={x:0,y:0,width:VIEW[0],height:VIEW[1]};
+  assert.equal(style.visibility,'visible');assert.notEqual(style.display,'none');
+  assert.ok(inside(rect,v)&&(!panel||inside(rect,panel)),'visible target outside viewport or inspector');
+  assert.ok(style.scrollWidth<=style.clientWidth&&style.scrollHeight<=style.clientHeight,'actual text scroll overflow');
+  assert.ok(style.textOverflow!=='ellipsis'&&range.length>0,'ellipsis or no actual rendered text');
+  const horizontallyInside=(a,b)=>a.x>=b.x-0.5&&a.x+a.width<=b.x+b.width+0.5;
+  assert.ok(range.every(x=>horizontallyInside(x,rect)&&inside(x,v)&&(!panel||inside(x,panel))
+    &&withinAxes(x,clips,0.5)),'actual text has horizontal overflow, offscreen fragment or effective ancestor clipping');
+  assert.deepEqual(unsupportedPaint,[],'cannot attest opaque, unmasked and simple clip from this frame');
+  const {ink}=imageInk;
+  assert.ok(imageInk.measurable&&ink&&imageInk.strongPixels>=8&&imageInk.collarChanged===0
+    &&imageInk.weakCollarChanged===0,'actual text pixels or clear screenshot collar not established');
+  assert.ok(inside(ink,rect,0)&&inside(ink,v,0)&&(!panel||inside(ink,panel,0))
+    &&withinAxes(ink,clips,0),'actual glyph ink outside visible bounds');
+  assert.ok(neighbors.every(({rect:sibling})=>!areaIntersection(sibling,ink)),'actual glyph ink intersects a sibling box');
+  const excess=Math.max(0,...range.flatMap(x=>[rect.y-x.y,x.y+x.height-rect.y-rect.height]));
+  if(excess>0.5){
+    // Only typography Range height may exceed the case's line-box: no visible
+    // pixels, horizontal extents, true clipping or sibling bounds are relaxed.
+    // The pinned embedded font has hhea 1160/−288, unitsPerEm 1000; at 12px
+    // its metric height can be 17.376px inside the actual 16px line box.
+    const px=parseFloat(style.fontSize), line=parseFloat(style.lineHeight);
+    const cap=Math.min(2,Math.ceil(Math.max(0,1.448*px-line)));
+    assert.ok(Number.isFinite(cap)&&excess<=cap,'Range vertical overhang exceeds pinned font line-metric allowance');
+    return {mode:'METRIC_ONLY_VERTICAL_OVERHANG_WITH_ORIGINAL_PIXELS',excessPx:excess,metricCapPx:cap};
+  }
+  return {mode:'RANGE_AND_ORIGINAL_PIXELS_FIT',excessPx:excess};
+}
+async function domLabel(page,cdp,selector,text,a,image,diagnostic,dir,diagnosticKey,original,opts={}){
+  const geometry=await observeDom(page,selector);
+  Object.assign(diagnostic,{selector,expected:text,sourceOriginal:original,layout:geometry,imageInk:screenshotInk(image,geometry)});
+  emit(dir,diagnosticKey+'-pre-gate-geometry.json',diagnostic);
+  const {actual,nodeCount,rect,range,style}=geometry;
   const current=normalize(actual);
   assert.equal(current,opts.clock?text+' · t = 0.000 s':text);
   assert.equal(nodeCount===1||opts.clock===true,true,'preset/transport/title should use visible actual direct Text');
-  assert.equal(style.visibility,'visible');assert.notEqual(style.display,'none');
   assert.ok(sameFamily(style.family.split(',')[0]));
-  const v={x:0,y:0,width:VIEW[0],height:VIEW[1]};
-  assert.ok(inside(rect,v)&&(!panel||inside(rect,panel)),'visible target outside viewport or inspector');
-  assert.ok(style.scrollWidth<=style.clientWidth&&style.scrollHeight<=style.clientHeight);
-  assert.ok(style.textOverflow!=='ellipsis'&&range.length>0&&range.every(x=>inside(x,rect)&&inside(x,v)&&(!panel||inside(x,panel))),
-    'text fragment outside actual visible bounds');
+  diagnostic.fit=provenTextFit(geometry,diagnostic.imageInk);
   const {root}=await cdp.send('DOM.getDocument',{depth:1});
   const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector});
   assert.ok(nodeId);
-  // Actual rendered DOM, and direct rendered Text for the selected preset/title.
-  // The clock has multiple authored React Text nodes and is checked at its leaf element.
+  // Use actual direct Text for the button/title; the clock consists of several Text nodes.
   let target=nodeId;
   if(!opts.clock){
     const {node}=await cdp.send('DOM.describeNode',{nodeId,depth:1});
@@ -295,6 +447,7 @@ async function domLabel(page,cdp,selector,text,a,opts={}){
     target=nodeIds[0];assert.ok(target);
   }
   const {fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId:target});
+  diagnostic.fonts=fonts;
   return {copy:current,selector,rect,renderedTextFragments:range,
     attributionTarget:opts.clock?'actual rendered leaf with multiple Text nodes':'unique direct Text',
     fontProof:realFonts(current,fonts,a)};
@@ -376,9 +529,9 @@ async function collectCase(page,cdp,c,a,dir,r){
       (!c.rapier||v.state.rapierActive===1)&&(c.e===undefined||v.restitution===c.e);
   },{c,f:FAMILY});
   const v=await page.evaluate(()=>window.__pfStandaloneHanProof.peek(true));
-  const shot=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+  const screenshot=await originalPage(cdp);
   const row={id:c.id,expected:c.title,events:(await trace(page)).events.slice(since),
-    page:png(dir,c.id+'-page.png',Buffer.from(shot.data,'base64'),VIEW),
+    page:png(dir,c.id+'-page.png',screenshot,VIEW),
     canvas:png(dir,c.id+'-canvas.png',Buffer.from(v.canvasPng.split(',')[1],'base64'),v.backing),paint:v.state,
     viewport:v.viewport,actualCanvasRect:v.canvasRect,displayedClock:v.uiTime};
   r.cases.push(row); // Preserve genuine originals before strict text/font proof.
@@ -386,20 +539,59 @@ async function collectCase(page,cdp,c,a,dir,r){
   assert.equal(v.locationProtocol,'file:');assert.equal(v.shellModel,MODEL);assert.equal(v.worker,false);
   assert.deepEqual(v.selected,[c.id]);assert.equal(v.playingCopy,'运行');assert.equal(v.uiTime,0);
   trusted(row.events,e=>e.preset===c.id);
-  row.button=await domLabel(page,cdp,button+' > div',c.title,a);
-  row.status=renderedStatus(v,c,a);
+  // Evaluate independent DOM and Canvas holds even if the other one fails.
+  row.labelDiagnostic={};
+  const holds=[];
+  try{row.button=await domLabel(page,cdp,button+' > div',c.title,a,decodeProofPng(screenshot),row.labelDiagnostic,dir,c.id,row.page);}
+  catch(e){holds.push({kind:'DOM',error:String(e.message??e)});}
+  try{row.status=renderedStatus(v,c,a);}
+  catch(e){holds.push({kind:'Canvas',error:String(e.message??e)});}
+  row.holds=holds;
   const end=await read(page);
   assert.deepEqual(end.state,v.state,'paused physical state changed during the screenshot/font attestation');
   assert.deepEqual(end.canvasRect,v.canvasRect);
   assert.equal(end.draw.seq,v.draw.seq,'actual Canvas epoch changed during the screenshot/font attestation');
+  return holds;
 }
-async function runFile(dir,r){
-  const a=inputAssets(), packed=json(path.join(dir,'standalone-report.json'));
+async function originalPage(cdp){
+  const shot=await cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+  return Buffer.from(shot.data,'base64');
+}
+function archivedPack(dir,r,a,report,packed,bytes){
+  const ref=json(path.join(dir,'archive-input.json'));
+  const rawFirstReceipt=file(path.join(dir,'first-artifact-receipt.json'));
+  const rawFirstBrowser=file(path.join(dir,'first-browser-report.json'));
+  assert.deepEqual(ref,REUSED);
+  assert.equal(sha(report),REUSED.packageReportSha256);
+  assert.equal(sha(rawFirstReceipt),REUSED.firstArtifactReceiptSha256);
+  assert.equal(sha(rawFirstBrowser),REUSED.firstBrowserReportSha256);
+  assert.equal(sha(bytes),REUSED.htmlSha256);assert.equal(bytes.length,REUSED.rawBytes);
+  assert.deepEqual([packed.source,packed.run,packed.workflowSource],[r.source,REUSED.run,REUSED.workflow]);
+  const first=JSON.parse(rawFirstReceipt),firstBrowser=JSON.parse(rawFirstBrowser);
+  assert.equal(first.packagingOutcome,'success');assert.equal(first.browserOutcome,'failure');
+  assert.equal(first.packaging.sha256,REUSED.packageReportSha256);
+  assert.equal(first.browser.sha256,REUSED.firstBrowserReportSha256);
+  assert.equal(firstBrowser.status,'FAILED_NOT_COUNTABLE');
+  assert.equal(firstBrowser.error,'text fragment outside actual visible bounds');
+  // Reconfirm exact blob integrity, not a second build/export or a transfer of a browser pass.
+  const p=packageInspection(bytes,a);
+  assert.equal(p.htmlSha256,packed.htmlSha256);
+  assert.equal(p.rawHtmlBytes,packed.rawHtmlBytes);
+  assert.deepEqual(p.approvedEmbeddedFont,packed.approvedEmbeddedFont);
+  assert.deepEqual(p.exactInertOfl,packed.exactInertOfl);
+  assert.deepEqual(p.wasm,packed.wasm);
+  assert.equal(p.exactlyUnchangedKaTeXFaces,packed.exactlyUnchangedKaTeXFaces);
+  r.upstreamPackaging={...REUSED,verdict:'REUSED_ARCHIVED_EXACT_HTML_NO_EXPORT',
+    previousBrowserVerdict:'FAILED_NOT_COUNTABLE_PRESERVED',scope:'Prior successful packaging only; not browser acceptance.'};
+}
+async function runFile(dir,r,fromArchive=false){
+  const a=inputAssets(), report=file(path.join(dir,'standalone-report.json')),packed=JSON.parse(report);
   assert.equal(packed.status,PACK_PASS);
-  assert.deepEqual([packed.source,packed.run,packed.workflowSource],[r.source,r.run,r.workflowSource]);
   const exact=path.join(dir,HTML),bytes=file(exact);
   assert.equal(sha(bytes),packed.htmlSha256);assert.equal(bytes.length,packed.rawHtmlBytes);
-  r.package={file:HTML,sha256:sha(bytes),rawBytes:bytes.length,reportSha256:sha(file(path.join(dir,'standalone-report.json')))};
+  if(fromArchive)archivedPack(dir,r,a,report,packed,bytes);
+  else assert.deepEqual([packed.source,packed.run,packed.workflowSource],[r.source,r.run,r.workflowSource]);
+  r.package={file:HTML,sha256:sha(bytes),rawBytes:bytes.length,reportSha256:sha(report)};
   r.systemProfile=latinOnly(a);
   const entry=process.env.PHYSFORGE_PLAYWRIGHT_ENTRY, chrome=process.env.PHYSFORGE_CHROME;
   assert.ok(path.isAbsolute(entry??'')&&fs.existsSync(entry),'pinned Playwright core missing');
@@ -455,11 +647,38 @@ async function runFile(dir,r){
     assert.deepEqual(buttons,CASES.map(({id,title})=>({id,title})));
     r.buttons=buttons;
     r.oneStepAndReset=await stepAndReset(page);
-    r.coreHeader=[];
-    for(const [key,selector,copy] of DOM)r.coreHeader.push({key,...await domLabel(page,cdp,selector,copy,a,{clock:key==='offline-strap'})});
-    for(const index of [4,0,1,2,3,5])await collectCase(page,cdp,CASES[index],a,dir,r);
-    assert.equal(new Set(r.cases.map(x=>x.page.sha256)).size,6);
-    assert.equal(new Set(r.cases.map(x=>x.canvas.sha256)).size,6);
+    const initialPaint=await read(page);
+    const captured=await originalPage(cdp);
+    r.initialOriginal=png(dir,'initial-paused-page.png',captured,VIEW);
+    const initialImage=decodeProofPng(captured);
+    r.coreHeader=[];r.holds=[];r.withheldOriginals=[];
+    for(const [key,selector,copy] of DOM){
+      const row={key,diagnostic:{}};
+      r.coreHeader.push(row); // Keep subtitle geometry and image-pixel readings on either verdict.
+      try{Object.assign(row,await domLabel(page,cdp,selector,copy,a,initialImage,row.diagnostic,dir,key,r.initialOriginal,{clock:key==='offline-strap'}));}
+      catch(e){r.holds.push({phase:'header',key,error:String(e.message??e)});}
+    }
+    const afterHeader=await read(page);
+    assert.deepEqual(afterHeader.state,initialPaint.state);
+    assert.deepEqual(afterHeader.canvasRect,initialPaint.canvasRect);
+    assert.equal(afterHeader.draw.seq,initialPaint.draw.seq,'initial original and header attestations must be one paused epoch');
+    for(const index of [4,0,1,2,3,5]){
+      const c=CASES[index], startCase=r.cases.length;
+      try{
+        const holds=await collectCase(page,cdp,c,a,dir,r);
+        for(const hold of holds)r.holds.push({phase:'preset',key:c.id,...hold});
+      }catch(e){
+        r.holds.push({phase:'preset-interaction-or-epoch',key:c.id,error:String(e.message??e)});
+        if(r.cases.length===startCase&&page.url()===url){
+          const withheld=await originalPage(cdp);
+          r.withheldOriginals.push(png(dir,c.id+'-withheld-page.png',withheld,VIEW));
+        }
+      }
+    }
+    if(!r.holds.length){
+      assert.equal(new Set(r.cases.map(x=>x.page.sha256)).size,6);
+      assert.equal(new Set(r.cases.map(x=>x.canvas.sha256)).size,6);
+    }
     assert.deepEqual(r.httpAttempts,[],'application attempted to request a remote HTTP resource');
     assert.deepEqual(r.otherFileReads,[],'application attempted a second local file dependency');
     assert.deepEqual(r.pageErrors,[]);
@@ -469,20 +688,21 @@ async function runFile(dir,r){
     const t=await trace(page);
     r.trace={initialCanvasDraws:t.draws.slice(0,16),trustedInput:t.events};
     r.backgroundProxyDenials={...sink.denied};
+    assert.equal(r.holds.length,0,'held real checks: '+r.holds.map(x=>x.key).join(', '));
     r.state='ACTUAL_FILE_URL_CORE_ONLY';
     r.status=FILE_PASS;
   }finally{await root?.close();await sink.close();}
 }
 async function main(){
   const [mode,dirArg]=process.argv.slice(2);
-  assert.ok(['package','browser'].includes(mode)&&dirArg&&process.argv.length===4);
+  assert.ok(['package','browser','browser-archive'].includes(mode)&&dirArg&&process.argv.length===4);
   const dir=path.resolve(dirArg);fs.mkdirSync(dir,{recursive:true});
   const filename=mode==='package'?'standalone-report.json':'file-url-cjk-report.json';
   const r={status:'INCOMPLETE',strict:false,scope:'Only B4 standalone authored classroom core',excluded:OUTSIDE,
     model:MODEL,browser:mode==='package'?'NOT_RUN':'PENDING',cases:[]};
   try{
     Object.assign(r,context());
-    if(mode==='package')exportOne(dir,r);else await runFile(dir,r);
+    if(mode==='package')exportOne(dir,r);else await runFile(dir,r,mode==='browser-archive');
   }catch(e){
     r.status='FAILED_NOT_COUNTABLE';r.error=String(e.message??e);
     process.exitCode=1;
