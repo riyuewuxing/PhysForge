@@ -31,10 +31,22 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Check only grating layout scope and simulations typing
+      - name: Typecheck the actual affected O01 files with repository compiler options; run seven scoped tests
         run: |
           mkdir -p artifacts/grating-custom-f-luna-b
-          pnpm --filter @physforge/simulations typecheck
+          set -o pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const root=process.cwd(),p='simulations/optics-wave-interference/';
+          const include=['plugin.ts','gratingClassroomLayout.ts','gratingClassroomLayout.test.ts'].map(f=>path.join(root,p,f));
+          fs.writeFileSync(path.join(process.env.RUNNER_TEMP,'grating-custom-types.json'),
+            JSON.stringify({extends:path.join(root,'simulations/tsconfig.json'),include},null,2)+'\n');
+          NODE
+          pnpm exec tsc --project "$RUNNER_TEMP/grating-custom-types.json" --noEmit --pretty false --listFiles | tee artifacts/grating-custom-f-luna-b/types.txt
+          for input in plugin.ts gratingClassroomLayout.ts gratingClassroomLayout.test.ts; do
+            grep -F "/simulations/optics-wave-interference/$input" artifacts/grating-custom-f-luna-b/types.txt
+          done
           pnpm exec vitest run simulations/optics-wave-interference/gratingClassroomLayout.test.ts --reporter=json --outputFile=artifacts/grating-custom-f-luna-b/tests.json
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
