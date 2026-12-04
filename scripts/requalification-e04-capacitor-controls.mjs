@@ -100,6 +100,9 @@ try{
   assert.equal(baseline.rodMode,'single');assert.equal(baseline.magneticB,2);assert.equal(baseline.railWidth,1);assert.equal(baseline.t,0);
   await settle();
 
+  const toolMenuButton=page.getByTestId('btn-tools-menu');
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=tools-menu]')?.getAttribute('data-testid')==='tools-menu',undefined,{timeout:8000});
   const frameSelect=page.getByTestId('select-reference-frame');
   assert.equal(await frameSelect.count(),1,'applicable reference-frame selector exists');
   const options=await frameSelect.locator('option').evaluateAll(xs=>xs.map(x=>({value:x.value,label:x.textContent})));
@@ -203,6 +206,8 @@ try{
   });
   assert.ok(rgbaFrameDiff.changedRgbaPixels>0,'Selecting rod-1 frame must change actual backing Canvas RGBA');
   await addShot(page,'05-reference-rod1-paused');
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
   report.referenceFrame={groundSelectorValue:'ground',rodSelectorValue:await frameSelect.inputValue(),
     physicalStateUnchanged:true,groundView:groundView,rod1View:rodView0,actualCanvasChangedPixels:rgbaFrameDiff.changedRgbaPixels,
     beforeRunRodDrawObservation:groundRod,followRun:null,screenshots:['04-reference-ground-paused.png','05-reference-rod1-paused.png']};
@@ -238,6 +243,8 @@ try{
   report.referenceFrame.returnedToGround=true;
 
   const stateBefore3d=await read();
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=tools-menu]')),undefined,{timeout:8000});
   const viewBefore3d=await view();
   const threeButton=page.getByTestId('btn-view-3d');
   assert.equal(await threeButton.isVisible(),true,'hybrid E04 mode must expose the real 3D control');
@@ -265,12 +272,18 @@ try{
   assert.match(spatial3d.webglVersion,/WebGL/i);
   assert.deepEqual(await read(),stateBefore3d,'Entering 3D view cannot advance the paused simulation');
   await addShot(page,'07-3d-actual-hybrid-scene');
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=tools-menu]')),undefined,{timeout:8000});
   await page.getByTestId('btn-view-3d').click();
   await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=simulation-canvas]'))&&!document.querySelector('[data-testid=three-stage-container]'),undefined,{timeout:15000});
   await settle();
   assert.deepEqual(await read(),stateBefore3d,'Returning to 2D from 3D must preserve exact physical state');
   const viewAfter3d=await view();
   assert.deepEqual(viewAfter3d,viewBefore3d,'2D camera must be restored exactly after a 3D detour');
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
   await addShot(page,'08-returned-to-2d');
   report.spatial3D={controlAvailable:true,actualWebGL:true,sceneEvidence:spatial3d,pausedStateUnchanged:true,
     returnedTo2D:true,cameraViewRestoredExactly:true,screenshots:['07-3d-actual-hybrid-scene.png','08-returned-to-2d.png']};
