@@ -20,7 +20,6 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 10
-          cache: pnpm
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -74,7 +73,7 @@ jobs:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
           run-id: 47230312704
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
         run: |
