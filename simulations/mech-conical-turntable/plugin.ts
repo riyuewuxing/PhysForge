@@ -5,6 +5,7 @@ import {
   defineSimulationPlugin,
   drawGlowVectorArrow,
   resolveAndDrawLabels,
+  resolveLabelBoxes,
   type CanvasLabel,
   type LabelObstacle,
   type ParamFieldSpec,
@@ -74,7 +75,8 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
     const colors:Record<TurntableRole,string>=paper
       ?{disk:'#e2e8f0',rim:'#334155',guide:'#64748b',rope:'#334155','block-a':'#0369a1','block-b':'#be185d','friction-a':'#166534','friction-b':'#be185d',tension:'#075985',velocity:'#7c3aed',ink:'#0f172a',event:'#b45309','plot-axis':'#475569','plot-limit':'#64748b',gravity:'#92400e',net:'#166534',bob:'#b45309',orbit:'#475569','top-bob':'#b45309',pivot:'#0f172a'}
       :{disk:'#25354a',rim:'#bac7d3',guide:'#64748b',rope:'#d6e5ef','block-a':'#38bdf8','block-b':'#f472b6','friction-a':'#4ade80','friction-b':'#f472b6',tension:'#38bdf8',velocity:'#c4b5fd',ink:'#e2e8f0',event:'#fbbf24','plot-axis':'#94a3b8','plot-limit':'#64748b',gravity:'#fbbf24',net:'#4ade80',bob:'#fbbf24',orbit:'#94a3b8','top-bob':'#fbbf24',pivot:'#cbd5e1'};
-    const labels:CanvasLabel[]=[];
+    const labels:CanvasLabel[]=[],blockLabels:CanvasLabel[]=[];
+    const labelAnchors=new Map<string,{x:number;y:number}>();
     const obstacles:LabelObstacle[]=[];
     const forceVectors=autoFbd?turntableForceVectors(s,p):[];
     const maxForce=Math.max(1e-24,...forceVectors.map(f=>Math.hypot(f.force.x,f.force.y)));
@@ -185,6 +187,7 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
             const ang=Math.atan2(b.y-a.y,b.x-a.x);
             const side=collinearFlip.has(i)?-1:1;
             const offset=15*mark;
+            if(p.mode==='turntable-dual')labelAnchors.set('arrow-'+i,{x:(a.x+b.x)/2,y:(a.y+b.y)/2});
             labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+side*Math.sin(ang)*offset,y:(a.y+b.y)/2-side*Math.cos(ang)*offset,text:force?`${p.mode==='conical-pendulum'&&s.rotatingCone&&q.label==='T'?'T (投影)':q.label} = ${Math.hypot(force.force.x,force.force.y).toFixed(2)} N`:(p.mode==='conical-pendulum'&&s.rotatingCone&&q.label==='T'?'T (投影)':q.label),color,font:`bold ${boldPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
           }
         }
@@ -220,11 +223,42 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
       }else if(q.kind==='text'){
         const c=m.toScreen(q.x,q.y);
         const isBlockLabel=q.text==='A'||q.text==='B';
-        labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:`${isBlockLabel?'bold ':''}${fontPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
+        if(isBlockLabel&&p.mode==='turntable-dual')labelAnchors.set('text-'+i,m.toScreen(q.text==='A'?s.a.x:s.b.x,q.text==='A'?s.a.y:s.b.y));
+        (isBlockLabel&&p.mode==='turntable-dual'?blockLabels:labels).push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:`${isBlockLabel?'bold ':''}${fontPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
       }
       ctx.restore();
     }
-    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height),vp.width,vp.height,obstacles);
+    const visible=(l:CanvasLabel)=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height;
+    if(p.mode!=='turntable-dual'){
+      resolveAndDrawLabels(ctx,labels.filter(visible),vp.width,vp.height,obstacles);
+    }else{
+      // Preserve the identity of the two physical bodies before placing
+      // force captions. A relocated caption is connected to its actual
+      // object/arrow, never left as an ambiguous floating label.
+      ctx.save();
+      const boxes=resolveLabelBoxes([...blockLabels,...labels].filter(visible).map(l=>({...l,height:Math.ceil(22*mark)})),(text,font)=>{
+        ctx.font=font??'600 13px system-ui, sans-serif';return ctx.measureText(text).width;
+      },vp.width,vp.height,obstacles);
+      for(const box of boxes){
+        const anchor=labelAnchors.get(box.id);if(!anchor)continue;
+        const dx=box.x-anchor.x,dy=box.y-anchor.y,distance=Math.hypot(dx,dy);
+        if(distance<=38*mark)continue;
+        // Terminate the thin leader at the nearest label-box boundary;
+        // no arrowhead and no physical scale, unlike a force/velocity.
+        const t=Math.min(1,(box.width/2)/Math.max(1e-12,Math.abs(dx)),(box.height/2)/Math.max(1e-12,Math.abs(dy)));
+        const end={x:box.x-dx*t,y:box.y-dy*t};
+        ctx.strokeStyle=paper?'rgba(100,116,139,0.64)':'rgba(148,163,184,0.64)';
+        ctx.lineWidth=1*mark;ctx.setLineDash([2*mark,3*mark]);
+        ctx.beginPath();ctx.moveTo(anchor.x,anchor.y);ctx.lineTo(end.x,end.y);ctx.stroke();
+      }
+      ctx.setLineDash([]);ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const box of boxes){
+        ctx.font=box.font??'600 13px system-ui, sans-serif';
+        if(box.bgColor){ctx.fillStyle=box.bgColor;ctx.beginPath();ctx.roundRect(box.x-box.width/2,box.y-box.height/2,box.width,box.height,6);ctx.fill();}
+        ctx.fillStyle=box.color;ctx.fillText(box.text,box.x,box.y);
+      }
+      ctx.restore();
+    }
   }
 
 export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<ConicalTurntableParams,ConicalTurntableState>({

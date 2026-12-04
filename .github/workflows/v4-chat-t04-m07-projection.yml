@@ -1,10 +1,11 @@
-name: V4 Chat Turn 4 M07 projection semantic regression
+name: V4 Chat M07 force semantics and label ownership regression
 on:
   push:
     branches: ['cloud/v4-visual-requalification-chat']
     paths:
       - 'simulations/mech-conical-turntable/**'
       - 'scripts/requalification-chat-t04-m07-force.mjs'
+      - 'scripts/requalification-chat-hydrogen-m07.mjs'
       - '.github/workflows/v4-chat-t04-m07-projection.yml'
 permissions:
   contents: read
@@ -26,7 +27,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: node --check scripts/requalification-chat-t04-m07-force.mjs
+      - run: node --check scripts/requalification-chat-t04-m07-force.mjs && node --check scripts/requalification-chat-hydrogen-m07.mjs
       - run: pnpm --filter @physforge/web typecheck
       - name: Check actual M07 test discovery and results
         run: |
@@ -128,5 +129,58 @@ jobs:
         with:
           name: chat-t04-m07-projection-${{ matrix.preset }}
           path: artifacts/chat-t04-m07-force/
+          if-no-files-found: warn
+          retention-days: 14
+  disk:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [turntable-friction-flip, turntable-breakout, turntable-a-dominant, turntable-balanced]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-t04-m07-projection-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real playback and visual matrix
+        timeout-minutes: 6
+        run: node scripts/requalification-chat-hydrogen-m07.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m07-label-ownership-${{ matrix.preset }}
+          path: artifacts/chat-hydrogen-m07/
           if-no-files-found: warn
           retention-days: 14

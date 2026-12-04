@@ -7,9 +7,9 @@ import { startDistServer, launchBrowser, selectPreset } from './visual-audit.mjs
 
 const installPaint = () => {
   const proto = CanvasRenderingContext2D.prototype;
-  const paints = new WeakMap();
+  const paints = new WeakMap(),paths=new WeakMap();
   const isCanvas = c => c?.dataset?.testid === 'simulation-canvas';
-  for (const op of ['fillRect', 'stroke', 'fill', 'fillText']) {
+  for (const op of ['beginPath','moveTo','lineTo','fillRect', 'stroke', 'fill', 'fillText']) {
     const original = proto[op];
     proto[op] = function (...a) {
       if (isCanvas(this.canvas)) {
@@ -26,11 +26,18 @@ const installPaint = () => {
           b: Math.max(...ps.map(p => p[1]))
         });
         if (op === 'fillRect' && a[0] === 0 && a[1] === 0 && Math.abs(a[2] * m.a - c.width) < 2 && Math.abs(a[3] * m.d - c.height) < 2) {
-          paints.set(c, { texts: [], strokeCount: 0, fillCount: 0 });
+          paints.set(c, { texts: [], leaders: [], strokeCount: 0, fillCount: 0 });
         }
         const p = paints.get(c);
+        if(op==='beginPath')paths.set(this,[]);
+        if(op==='moveTo'||op==='lineTo')paths.get(this)?.push(point(a[0],a[1]));
         if (p) {
-          if (op === 'stroke') p.strokeCount += 1;
+          if(op==='stroke'){
+            p.strokeCount += 1;
+            const col=String(this.strokeStyle).replace(/\s/g,'');
+            const q=paths.get(this);
+            if(q?.length===2&&['rgba(100,116,139,0.64)','rgba(148,163,184,0.64)'].includes(col)&&this.getLineDash().length===2)p.leaders.push({points:q.slice(),dash:this.getLineDash()});
+          }
           if (op === 'fill') p.fillCount += 1;
           if (op === 'fillText') {
             const [t, x, y] = a;
@@ -41,7 +48,7 @@ const installPaint = () => {
             const desc = mt.actualBoundingBoxDescent || 4;
             p.texts.push({
               t: String(t),
-              font: this.font,
+              font: this.font,center:point(x,y),
               ...box([
                 point(x - leftOff, y - asc),
                 point(x + rightOff, y - asc),
@@ -198,7 +205,21 @@ try {
         if (overlaps(p.paint.texts[i], p.paint.texts[j])) issues.push([p.paint.texts[i].t, p.paint.texts[j].t]);
       }
     }
-    return { ...p, issues, file: f };
+    const ownership=[];
+    if(spec.mode==='turntable-dual'){
+      const v=p.view,mark=1+Math.max(0,Math.min(.56,(Math.min(v.width/1600,v.height/850)-1)*.4));
+      const ppm=.24*Math.min(v.width,v.height)*v.scale;
+      for(const k of ['A','B']){
+        const q=p.paint.texts.find(q=>q.t===k);
+        if(!q){issues.push(['missing block identity',k]);continue;}
+        const anchor=[.45*v.width+v.offsetX+p.state['x'+k]*ppm,.5*v.height+v.offsetY-p.state['y'+k]*ppm];
+        const dist=Math.hypot(q.center[0]-anchor[0],q.center[1]-anchor[1]);
+        const leader=p.paint.leaders.find(l=>Math.hypot(l.points[0][0]-anchor[0],l.points[0][1]-anchor[1])<2&&Math.hypot(l.points[1][0]-q.center[0],l.points[1][1]-q.center[1])<Math.hypot(q.r-q.l,q.b-q.u)/2+15*mark);
+        if(dist>38*mark+1&&!leader)issues.push(['unanchored block identity',k,dist]);
+        ownership.push({block:k,dist,leader:!!leader});
+      }
+    }
+    return { ...p, issues, ownership, file: f };
   };
 
   await page.goto(`${origin}/PhysForge/?model=mech-conical-turntable`);
@@ -234,6 +255,7 @@ try {
     await page.waitForFunction(() => window.pfM07Peek()?.state.terminal === 1, null, { timeout: 30000 });
     await settle();
     report.motionEnd = await snap('compact-post-event-fullscreen');
+    assert.equal(report.motionEnd.issues.length,0,'breakout terminal label ownership '+JSON.stringify(report.motionEnd.issues));
     report.frames = await page.evaluate(() => {
       cancelAnimationFrame(window.pfM07RAF);
       return window.pfM07Frames;
@@ -361,11 +383,11 @@ try {
       await setTheme(theme);
       assert.deepEqual((await peek()).state, frozen);
       const a = await snap(`${w}-${theme}-workbench`);
-      report.matrix.push({ file: a.file, viewport: [w, h], theme, mode: 'workbench', issues: a.issues, texts: a.paint.texts.length });
+      report.matrix.push({ file: a.file, viewport: [w, h], theme, mode: 'workbench', issues: a.issues, texts: a.paint.texts.length,ownership:a.ownership,leaders:a.paint.leaders.length });
       await enter();
       assert.deepEqual((await peek()).state, frozen);
       const b = await snap(`${w}-${theme}-fullscreen`);
-      report.matrix.push({ file: b.file, viewport: [w, h], theme, mode: 'fullscreen', issues: b.issues, texts: b.paint.texts.length });
+      report.matrix.push({ file: b.file, viewport: [w, h], theme, mode: 'fullscreen', issues: b.issues, texts: b.paint.texts.length,ownership:b.ownership,leaders:b.paint.leaders.length });
       await exit();
       assert.deepEqual((await peek()).state, frozen);
     }
