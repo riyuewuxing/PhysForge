@@ -1,0 +1,118 @@
+name: V4 W02 exact single-slit legend candidate build
+# Same /PhysForge/ dist and provenance contract as the successful W01 build 47272971387.
+on:
+  push:
+    branches: ['cloud/verify-w02-single-slit-legend-exact-build-dd95a63']
+    paths:
+      - '.github/workflows/v4-w02-single-slit-legend-exact-build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PHYSFORGE_PRODUCT_SHA: dd95a63645af2fd126f64b39b509a22f4555ae76
+      PHYSFORGE_PRODUCT_TREE: cf65810de9cc63f786f9bc590d6361e1320a970d
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dd95a63645af2fd126f64b39b509a22f4555ae76
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Guard and record exact W02 classroom product
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$PHYSFORGE_PRODUCT_TREE"
+          mkdir -p artifacts/requalification-t02/build
+          git rev-parse HEAD | tee artifacts/requalification-t02/build/exact-checkout.txt
+          sha256sum --check <<'SUMS' | tee artifacts/requalification-t02/build/w02-source-digests.txt
+          633a705933c4d3c1b9d59c82f5f341f84a22e6a7e0e13e1cdb2f9a7d5a6309c5  simulations/wave-2d-ripple-fdtd/diagram.ts
+          29b0d589cd90a20eba5ed3bf08c3aa4125a5d64649d2d940f6e78ea13023c342  simulations/wave-2d-ripple-fdtd/diagram.test.ts
+          SUMS
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck unchanged web app configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm --filter @physforge/web typecheck | tee artifacts/requalification-t02/build/w02-web-typecheck.txt
+      - name: Exercise only the three new W02 single-slit legend fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          report=artifacts/requalification-t02/build/w02-single-slit-legend-vitest.json
+          pnpm exec vitest run simulations/wave-2d-ripple-fdtd/diagram.test.ts \
+            --testNamePattern 'W02 single-slit signed legend paint only' \
+            --reporter=json --outputFile="$report"
+          node --input-type=module - "$report" <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const report=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          const suite=report.testResults?.[0];
+          assert.equal(report.success,true);
+          assert.equal(report.testResults.length,1);
+          assert.ok(suite.name.endsWith('simulations/wave-2d-ripple-fdtd/diagram.test.ts'));
+          assert.equal(report.numPassedTests,3);
+          assert.equal(report.numFailedTests,0);
+          const titles=suite.assertionResults.filter(test=>test.status==='passed').map(test=>test.title).sort();
+          assert.deepEqual(titles,[
+            'keeps all 48 ramp samples, the physical mapping and original peer captions in compact and large mock paints',
+            'rejects the archived ramp/ink geometry and keeps both full measured signs outside the unchanged band',
+            'uses an adjacent bounded row without squeezing or dropping magnitudes when the side is occupied'
+          ]);
+          console.log(JSON.stringify({passed:titles,noPriorPhysicalTimeSeries:true,nativeBrowser:false}));
+          JS
+      - name: Build exact W02 legend product under /PhysForge/
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Bind provenance to exact SHA and complete dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {gzipSync} from 'node:zlib';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          function walk(dir){
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+              .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          }
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/\bsrc="\/PhysForge\/assets\/(index-[^"/]+\.js)"/)?.[1];
+          if(!js)throw Error('No bundled entry on /PhysForge/');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          if(source!==process.env.PHYSFORGE_PRODUCT_SHA)throw Error('Wrong exact product for the W02 legend build');
+          const provenance={source,
+            run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const json=JSON.stringify(provenance,null,2);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
+          fs.writeFileSync('artifacts/requalification-t02/build/provenance.json',json);
+          console.log(json);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requalification-t02-build-evidence
+          path: artifacts/requalification-t02/build
+          if-no-files-found: warn
+          retention-days: 14
