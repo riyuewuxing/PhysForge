@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "review": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-conical-turntable",
+  "preset": "conical-pendulum-steady",
+  "onlyThisStockPreset": true,
+  "strictBefore": 64,
+  "strictAfter": 65,
+  "denominator": 258,
+  "productionPluginBlob": "c47114d3b7ac718e9ffd9911628220cd3f365fab",
+  "titleBlob": "b36fb867aca047ac2641040b9cf430d0a16a912d",
+  "A": [
+    47365360322,
+    15856274539,
+    "actual stock initial / late, ordinary desktop and full screen; precise moving cone only, no presumption stationary case valid."
+  ],
+  "B": [
+    47365360322,
+    15856274539,
+    47400277745,
+    15873614766,
+    "16 original resolutions/modes/themes archived, 33/33 original shot hash checked, native compact, 1280 and UHD new contrast shots. Root actual examined both visual contact sheets and raw semantic label crops."
+  ],
+  "C": [
+    47396150240,
+    15873056131,
+    "actual Canvas y/x of two synchronized views and independent uniform circular projection/radius/tension omega=3.6; max equation residual 2.22e-16, 76 rendered states, 3.65 physical seconds, no artificial step loosening."
+  ],
+  "D": [
+    47396150240,
+    15873056131,
+    "actual VP9 native browser capture from UHD viewport, 297 decoded frames, max 0.04s PTS gap, two physical periods. Reviewed six actual images from the video and compared both visible actors to exact capture state."
+  ],
+  "E": [
+    47386076762,
+    15868560880,
+    47395381566,
+    15873990038,
+    47398286696,
+    15876912038,
+    47400277745,
+    15873614766,
+    "Existing stock Story not changed by disk-only formula dock; two projections legible; unchanged black/white SVG cone output; visually checked intended offline denominator; exact dark semantic captions now #cbd5e1 in raw 1280+4K text pixels, 12.15:1 vs 3.78:1 prior, 4K projector negative still #64748b and 4.58:1. Only ink changed, positions/formulas/force arrows stayed as before."
+  ],
+  "F": [
+    47337797534,
+    15843235359,
+    47365360322,
+    15856274539,
+    47395381566,
+    15873990038,
+    47398286696,
+    15876912038,
+    "True split plot 1→2→3, independent controls, paused steps, slower run rate ratio .49178, zoom/pan/reset, reference lock with physical motion and restored Ground, real drag 1.5→1.7, layer applicability restores pixels, scoped fullscreen/FBD and stock Story, actual SVG and file-origin synchronized Step. No 3D mode applies to this model's linked projections."
+  ],
+  "G": [
+    47400277745,
+    "Same stable engine/traces; seven known M07 styling/test scopes reconciled by dependency; only two label colors and one preset title adjusted for the cone, disk worksheet remediation only touches print."
+  ],
+  "evidenceLinks": [
+    "docs/v4-m07-dot-cone-two-period-native.json",
+    "docs/v4-m07-dot-cone-title-offline-recheck.json",
+    "docs/v4-m07-dot-exact-paused-controls-print-readback.json"
+  ],
+  "currentContrast": {
+    "rawZipSHA256": "b1aee5daa58c18e8c6b1bd6d7cf80a91f9923bb0c7353ac8a77bbbb859e25c8d",
+    "dist": "62c0d438e5fd534ff5f17d9c3ec56c202736e3b43abaafa7044445016f19118e",
+    "native20PixelCropsViewed": true
+  },
+  "excluded": {
+    "otherPresets": true,
+    "realGpu": "NOT_RUN",
+    "realByok": "NOT_RUN",
+    "noSystemCjk": "OPEN_GLOBAL",
+    "L3": "NOT_RUN"
+  }
+}
