@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "scope": "M07 steady-cone preset display title only; no solver, parameter, smoothing or physical meaning change",
+  "source": "a899edc959442dbd76c9ae12fd8506610bf75b14",
+  "canonicalPresetBlob": "b36fb867aca047ac2641040b9cf430d0a16a912d",
+  "run": 47398286696,
+  "artifact": 15876912038,
+  "rawSha256": "28195f6daada0006827b217606675cac10714b97a94c3493b7b7eceb3a4213f3",
+  "htmlSha256": "f1fc58acde4b65fed611ceb5ad5912ace81de43d4ceaed2fe7d6bc73528499ac",
+  "htmlBytes": 2165580,
+  "actualFileTitle": "ω = √(g / (L cosθ))",
+  "actualPhysicalStep": 0.016666666666666666,
+  "actualSummary": 0.016666666666666666,
+  "actualPlotClock": 0.016666666666666666,
+  "actualPlotSamples": 2,
+  "resetExact": true,
+  "externalHttpRequests": 0,
+  "pageErrors": 0,
+  "rootVisual": "Actually viewed the current full expression rendered with a line wrap but complete visible parentheses.",
+  "globalStrictPromotion": false
+}
