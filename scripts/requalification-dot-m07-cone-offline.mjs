@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import path from 'node:path';
+import {launchBrowser} from './visual-audit.mjs';
+const out=path.resolve('artifacts/dot-m07-offline'),model='mech-conical-turntable';
+const digest=b=>createHash('sha256').update(b).digest('hex');
+fs.mkdirSync(out,{recursive:true});
+const report={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),scope:'Steady-cone single-file with real CJK installed and no network; does not re-rate stock other presets',errors:[],outside:[],photos:{}};
+let b,c,p;
+try {
+ const file=path.join(out,model+'-conical-pendulum-steady.html');
+ execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset','conical-pendulum-steady','--out',file],{stdio:'inherit',timeout:90000});
+ const data=fs.readFileSync(file);report.html={file:path.basename(file),hash:digest(data),bytes:data.length};
+ b=await launchBrowser();report.browser=b.version();
+ c=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',offline:true});
+ p=await c.newPage();
+ p.on('pageerror',e=>report.errors.push(e.message));p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
+ p.on('request',r=>{if(/^https?:/.test(r.url()))report.outside.push(r.url());});
+ const t=x=>p.getByTestId(x); const read=async()=>JSON.parse(await t('sf-canvas').getAttribute('data-turntable-rendered'));
+ const wait=async()=>p.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);});
+ const image=async name=>{const name2=name+'.png';report.photos[name2]=digest(await p.screenshot({path:out+'/'+name2}));};
+ const pixels=async()=>digest(await t('sf-canvas').evaluate(e=>e.toDataURL()));
+ await p.goto(pathToFileURL(file).href);
+ assert.ok(p.url().startsWith('file:'));
+ await p.waitForFunction(()=>!!document.querySelector('[data-testid=sf-canvas]')?.dataset.turntableRendered);
+ await wait();
+ const v=await read();assert.equal(v.mode,'conical-pendulum');assert.equal(v.t,0);assert.equal(v.rotatingCone,1);
+ assert.equal(await t('sf-param-radiusB').count(),0);assert.equal(await t('sf-param-pendulumLength').count(),1);
+ assert.deepEqual(await p.locator('[data-preset-id]').evaluateAll(e=>e.map(x=>x.getAttribute('data-preset-id'))),['turntable-friction-flip','turntable-breakout','conical-pendulum-steady','turntable-a-dominant','turntable-balanced','conical-pendulum-rest']);
+ const before=await pixels(); await image('offline-start');
+ await p.getByRole('button',{name:'单步',exact:true}).click();
+ await p.waitForFunction(()=>Math.abs(JSON.parse(document.querySelector('[data-testid=sf-canvas]')?.dataset.turntableRendered??'{}').t-1/60)<1e-9);
+ await wait();const after=await read();const afterPx=await pixels();
+ assert.notEqual(before,afterPx);
+ assert.ok(Math.abs(after.coneTensionY-9.8)<1e-9&&Math.abs(after.xA-after.rA*Math.cos(3.6*after.t))<1e-9);
+ const plot=await t('sf-uplot').evaluate(e=>({n:+e.dataset.sampleCount,time:+e.dataset.lastSampleT,axes:e.getAttribute('data-scope-units')}));
+ const summary=+(await t('sf-summary-clock').getAttribute('data-sample-time'));
+ assert.equal(plot.n,2);assert.equal(plot.axes,'separate');
+ assert.ok(Math.abs(plot.time-after.t)<1e-9&&Math.abs(summary-after.t)<1e-9);
+ await image('offline-step');report.step={before:v,after,beforePx,afterPx,plot,summary};
+ await p.getByRole('button',{name:'复位',exact:true}).click();await wait();assert.deepEqual(await read(),v);
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.outside,[]);
+ report.status='M07_STEADY_CONE_TRUE_FILE_1_60_SYNC_PASS_PENDING_VISUAL';
+}catch(e){report.failure=e.stack;if(p){try{await p.screenshot({path:out+'/failure.png',timeout:3000});}catch{}}throw e;}
+finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');await c?.close();await b?.close();}
