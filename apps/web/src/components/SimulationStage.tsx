@@ -2174,12 +2174,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // Default compact keeps its established inboard lane. In the wide
       // stock e=0 lesson the target stays on the right, so a stable left cue
       // avoids the right plate without flipping sides during playback.
+      const b4StockInelasticCue=pm.restitution===0&&pm.massRatio===2&&pm.friction===0;
       const b4WideInelasticCue=p.meta.id==='builder-mechanics-lab'&&pm.scenario==='elastic-collision'&&
-        pm.restitution===0&&pm.massRatio===2&&pm.friction===0&&vp.width>=1700&&vp.height>=900&&
-        !showThreeRef.current&&scrub===null;
+        b4StockInelasticCue&&vp.width>=1700&&vp.height>=900&&!showThreeRef.current&&scrub===null;
+      // Medium classroom canvases can also bring either stock handle right
+      // up to a wall. Stay on the old ink path unless the true plate intrudes.
+      const b4AdaptiveRailCue=p.meta.id==='builder-mechanics-lab'&&pm.scenario==='elastic-collision'&&
+        (b4StockInelasticCue||(pm.restitution===1&&pm.massRatio===1&&pm.friction===0))&&
+        vp.width>=1400&&vp.height>=800&&!showThreeRef.current&&scrub===null;
       const collisionReadoutLane=(()=>{
         if(p.meta.id!=='builder-mechanics-lab'||pm.scenario!=='elastic-collision'||!cradleAutomatic||
-          !drawState||(!cradleSafeRef.current?.collisionFixed&&!b4WideInelasticCue)||!latestRef.current.presentationMode)return undefined;
+          !drawState||(!cradleSafeRef.current?.collisionFixed&&!b4WideInelasticCue&&!b4AdaptiveRailCue)||!latestRef.current.presentationMode)return undefined;
         const bodies=(drawState as SandboxState).bodies;
         const left=bodies.find(b=>b.id==='left-wall'&&!b.dynamic&&b.shape==='box');
         const right=bodies.find(b=>b.id==='right-wall'&&!b.dynamic&&b.shape==='box');
@@ -2201,7 +2206,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         ctx.textBaseline='middle';ctx.font='bold 12px sans-serif';
         const hover=ctx.measureText(mass.label);
         ctx.restore();
-        return layoutB4CollisionMassCaption(collisionReadoutLane,anchor.x,anchor.y,vp.height,idle,hover,balls,b4WideInelasticCue?"left":"right");
+        if (b4AdaptiveRailCue&&!cradleSafeRef.current?.collisionFixed&&!b4WideInelasticCue) {
+          const {left,right}=collisionReadoutLane;
+          const idleLeft=anchor.x+10-idle.actualBoundingBoxLeft;
+          const idleRight=anchor.x+10+Math.max(idle.width,idle.actualBoundingBoxRight);
+          const hoverWidth=hover.width+14;
+          const hoverLeft=Math.max(6,Math.min(vp.width-hoverWidth-6,anchor.x+14));
+          if(idleLeft>=left&&idleRight<=right&&hoverLeft>=left&&hoverLeft+hoverWidth<=right)return null;
+        }
+        return layoutB4CollisionMassCaption(collisionReadoutLane,anchor.x,anchor.y,vp.height,idle,hover,balls,b4StockInelasticCue&&(b4WideInelasticCue||b4AdaptiveRailCue)?"left":"right");
       })();
       const collisionHostObstacles=collisionMassCaption?.obstacles.map(b=>({x:b.left,y:b.top,width:b.right-b.left,height:b.bottom-b.top}));
       // The S02 readout is screen-space, not world-space. Keep it below the
