@@ -96,20 +96,33 @@ const presentationBoxes=async(page,id,w,h)=>{
 };
 const sync=async page=>{
   const presentation=await page.getByTestId('fullscreen-formula').count()>0;
-  await page.waitForFunction(presentation=>{
-    const canvas=document.querySelector('[data-testid="simulation-canvas"]');
-    const state=JSON.parse(canvas?.dataset.springRendered||'null');
-    if(!state)return false;
-    if(presentation){
+  try{
+    await page.waitForFunction(presentation=>{
+      const canvas=document.querySelector('[data-testid="simulation-canvas"]');
+      const state=JSON.parse(canvas?.dataset.springRendered||'null');
+      if(!state)return false;
+      if(presentation){
+        const line=document.querySelector('[data-readout-id="contact"]');
+        if(!line)return false;
+        const values=[...(line.innerText||'').replaceAll('−','-').matchAll(/-?\\d+\\.\\d{3}/g)].map(m=>Number(m[0]));
+        return [state.normalForceN,state.a1,state.a2].every(expected=>values.some(actual=>Math.abs(actual-expected)<.00051));
+      }
+      const readout=Number(document.querySelector('[data-testid="spring-readouts"]')?.dataset.sampleTime);
+      const plot=Number(document.querySelector('[data-testid="uplot-container"]')?.dataset.lastSampleT);
+      return Number.isFinite(readout)&&Math.abs(state.t-readout)<1e-10&&Number.isFinite(plot)&&Math.abs(state.t-plot)<1e-10;
+    },presentation,{timeout:6000});
+  }catch(error){
+    const diagnostic=await page.evaluate(presentation=>{
+      const canvas=document.querySelector('[data-testid="simulation-canvas"]');
+      const state=JSON.parse(canvas?.dataset.springRendered||'null');
       const line=document.querySelector('[data-readout-id="contact"]');
-      if(!line)return false;
-      const values=[...(line.innerText||'').replaceAll('−','-').matchAll(/-?\\d+\\.\\d{3}/g)].map(m=>Number(m[0]));
-      return [state.normalForceN,state.a1,state.a2].every(expected=>values.some(actual=>Math.abs(actual-expected)<.00051));
-    }
-    const readout=Number(document.querySelector('[data-testid="spring-readouts"]')?.dataset.sampleTime);
-    const plot=Number(document.querySelector('[data-testid="uplot-container"]')?.dataset.lastSampleT);
-    return Number.isFinite(readout)&&Math.abs(state.t-readout)<1e-10&&Number.isFinite(plot)&&Math.abs(state.t-plot)<1e-10;
-  },presentation,{timeout:6000});
+      const all=[...document.querySelectorAll('[data-readout-id]')].map(el=>({id:el.getAttribute('data-readout-id'),text:el.innerText}));
+      return {presentation,state,lineText:line?.innerText,all,formulaText:document.querySelector('[data-testid="fullscreen-formula"]')?.innerText,
+        workbenchReadout:document.querySelector('[data-testid="spring-readouts"]')?.dataset.sampleTime,
+        plot:document.querySelector('[data-testid="uplot-container"]')?.dataset.lastSampleT};
+    },presentation);
+    throw Error('M08 sync diagnostic '+JSON.stringify(diagnostic)+'; '+String(error));
+  }
   return read(page);
 };
 const waitUntil=async(page,target)=>{
