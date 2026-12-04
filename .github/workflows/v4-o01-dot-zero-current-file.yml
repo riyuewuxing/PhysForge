@@ -1,0 +1,41 @@
+name: V4 O01 current zero-angle file-origin formula
+on:
+  push:
+    branches: ['cloud/v4-o01-dot-zero-current-file']
+    paths: ['.github/workflows/v4-o01-dot-zero-current-file.yml', 'scripts/dot-o01-zero-file-formula-current.mjs']
+permissions:
+  contents: read
+jobs:
+  file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - name: Generate one exact stock file
+        run: |
+          mkdir -p artifacts/o01-zero-file-formula-current
+          pnpm export:singlefile -- --model=optics-wave-interference --preset=wedge-zero-angle --out="$GITHUB_WORKSPACE/artifacts/o01-zero-file-formula-current/wedge-zero-angle.html"
+      - name: Check actual file offline in real Chromium
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node scripts/dot-o01-zero-file-formula-current.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-o01-current-stock-zero-file-real-offline
+          path: artifacts/o01-zero-file-formula-current/
+          retention-days: 21
+          if-no-files-found: warn
