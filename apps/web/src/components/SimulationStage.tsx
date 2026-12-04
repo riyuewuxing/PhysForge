@@ -100,6 +100,7 @@ import { fitPendulumPresentation } from '../stage/pendulumPresentation.js';
 import { fitNewtonPresentation, newtonPresentationChrome } from '../stage/o01NewtonPresentation.js';
 import { nextW01SlopeLineage } from '../stage/w01SlopeLineage.js';
 import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
+import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
@@ -563,6 +564,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const atomicFitKeyRef=useRef('');
   const b1FitAtRef=useRef(-Infinity);
   const m11StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number } | null>(null);
+  const m11BobStudioCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; fit: BobStudioLayout } | null>(null);
   const workbenchFitKeyRef=useRef('');
   const workbenchLaneRef=useRef<number|null>(null);
   const b1FitKey=(vp:Viewport)=>{const cur=latestRef.current;return JSON.stringify([cur.resetNonce,vp.width,vp.height,cur.presentationMode,cur.oscilloscopeCollapsed,cur.params.mode,cur.params.fieldScale,cur.params.coilHalfSpanM,cur.params.majorRadiusM,cur.params.mirrorLengthM,cur.params.safetyFactorQ]);};
@@ -755,6 +757,24 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     });
   };
   const readDisplayedLayers = () => selectDisplayLayers(latestRef.current.activeLayers, latestRef.current.poeMasked);
+
+  const readM11BobStudioHost = (canvas: HTMLCanvasElement, v: Viewport): BobStudioHost | undefined => {
+    const shell=canvas.closest('[data-testid="app-shell"]'),box=canvas.getBoundingClientRect();
+    if(!shell||!box.width||!box.height||box.top<0||box.left<0||box.bottom>window.innerHeight+2)return undefined;
+    const sx=v.width/box.width,sy=v.height/box.height;
+    const visible={left:0,top:0,right:Math.min(v.width,(window.innerWidth-box.left)*sx),
+      bottom:Math.min(v.height,(window.innerHeight-box.top)*sy)};
+    const obstacles: BobStudioHost['obstacles'][number][]=[];
+    const selectors=['left-catalog-sidebar','right-control-panel','floating-scope-dock','btn-expand-oscilloscope',
+      'stage-tool-dock','tools-menu','excalidraw-overlay'];
+    for(const node of shell.querySelectorAll(selectors.map(id=>'[data-testid="'+id+'"]').join(','))){
+      const r=node.getBoundingClientRect(),id=node.getAttribute('data-testid');
+      if(id&&r.width>0&&r.height>0&&r.left<box.right&&r.right>box.left&&r.top<box.bottom&&r.bottom>box.top&&getComputedStyle(node).visibility==='visible'){
+        obstacles.push({id,left:(r.left-box.left)*sx,right:(r.right-box.left)*sx,top:(r.top-box.top)*sy,bottom:(r.bottom-box.top)*sy});
+      }
+    }
+    return {visible,obstacles};
+  };
 
   const computeEffectiveViewport = (baseVp: Viewport, drawState: unknown): {
     effectiveVp: Viewport;
@@ -1747,6 +1767,56 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+    // Scoped Bob studio camera ownership. Only the static viewport basis can
+    // change; computeEffectiveViewport still uses the engine's true frame
+    // origin for each paint, hit test, and pointer sample.
+    const m11BobStudio=p.meta.id==='mech-shm-resonance'&&pm.mode==='pendulum-compare'&&
+      latestRef.current.activeFrameId==='shm-bob'&&!latestRef.current.presentationMode&&!userTransformedViewRef.current&&
+      !requestedStoryDeckRef.current&&!showThreeRef.current&&!masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'&&drawState!==null;
+    const previousBob=m11BobStudioCameraRef.current;
+    const applyBobCamera=(camera:CameraTransform)=>{
+      cameraRef.current=camera;
+      viewportRef.current={...viewportRef.current,...camera};
+      setOverlayViewport(viewportRef.current);
+      setZoomPercent(Math.round(100*camera.scale/Math.max(1e-6,baseScaleRef.current)));
+    };
+    if(previousBob&&(!m11BobStudio||cameraRef.current!==previousBob.applied)){
+      m11BobStudioCameraRef.current=null;
+      if(!userTransformedViewRef.current&&cameraRef.current===previousBob.applied&&previousBob.applied!==previousBob.original)
+        applyBobCamera(previousBob.original);
+    }
+    const m11Host=m11BobStudio?readM11BobStudioHost(canvas,viewportRef.current):undefined;
+    if(m11BobStudio){
+      const saved=m11BobStudioCameraRef.current;
+      if(!m11Host){
+        m11BobStudioCameraRef.current=null;
+        if(saved&&cameraRef.current===saved.applied&&saved.applied!==saved.original)applyBobCamera(saved.original);
+      }else{
+        const v=viewportRef.current,original=saved?.original??cameraRef.current;
+        const measureHost={...m11Host,obstacles:m11Host.obstacles.filter(o=>o.id!=='tools-menu')};
+        const L=Number(pm.lengthL),q=Math.abs(Number(pm.initialAngleDeg))*Math.PI/180;
+        const mark=classroomMarkScale(v.width,v.height);
+        const key=JSON.stringify([v.width,v.height,v.dpr,L,q,original,measureHost,document.fonts.status]);
+        if(saved?.key!==key){
+          ctx.save();
+          ctx.font=(13*mark)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+          const label=ctx.measureText('理想刚性杆 · 无阻尼自由摆');
+          ctx.font='bold 12px monospace';ctx.textAlign='left';
+          // Include the longest signed release displacement and vertical coordinate.
+          const badgeText='随动参考系锁定: ('+(-L*Math.sin(q)).toFixed(2)+', '+(-L).toFixed(2)+') m';
+          const lockRight=12+14+ctx.measureText(badgeText).width;
+          ctx.restore();
+          const origin=worldToScreen(0,0,{...v,...original});
+          const fit=fitPendulumBobStudio({host:measureHost,base:{...origin,ppm:getPixelsPerMeter({...v,...original})},
+            length:L,release:q,ink:{left:label.actualBoundingBoxLeft,right:label.actualBoundingBoxRight,
+              above:16*mark+label.actualBoundingBoxAscent,lockRight}});
+          const applied=fit.status==='FIT'?{scale:fit.ppm/getPixelsPerMeter({...v,scale:1}),
+            offsetX:fit.x-.45*v.width,offsetY:fit.y-.5*v.height}:original;
+          m11BobStudioCameraRef.current={key,original,applied,fit};
+          if(cameraRef.current!==applied)applyBobCamera(applied);
+        }
+      }
+    }
     const baseVp = viewportRef.current;
     ctx.save();
     ctx.setTransform(baseVp.dpr, 0, 0, baseVp.dpr, 0, 0);
@@ -1848,27 +1918,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // The effective world transform above still owns every physical point.
       const m11Follow = p.meta.id === 'mech-shm-resonance' && pm.mode === 'pendulum-compare' &&
         latestRef.current.activeFrameId === 'shm-bob' && !latestRef.current.presentationMode && layerSet.has('referenceCircle');
-      const m11FollowHost = m11Follow ? (() => {
-        if (masked || showFbd || strobe || scrub !== null || measureTool !== 'none') return undefined;
-        const shell = canvas.closest('[data-testid="app-shell"]');
-        const box = canvas.getBoundingClientRect();
-        if (!shell || box.width <= 0 || box.height <= 0 || box.top < 0 || box.left < 0 ||
-          box.bottom > window.innerHeight + 2) return undefined;
-        const sx = vp.width/box.width, sy = vp.height/box.height;
-        const obstacles: LabelObstacle[] = [];
-        const selectors = ['left-catalog-sidebar','right-control-panel','floating-scope-dock','btn-expand-oscilloscope',
-          'stage-tool-dock','tools-menu','excalidraw-overlay'];
-        for (const node of shell.querySelectorAll(selectors.map(id => '[data-testid="'+id+'"]').join(','))) {
-          const r = node.getBoundingClientRect();
-          if (r.width > 0 && r.height > 0 && r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top) {
-            obstacles.push({ x: ((r.left+r.right)/2-box.left)*sx, y: ((r.top+r.bottom)/2-box.top)*sy,
-              width: r.width*sx, height: r.height*sy });
-          }
-        }
-        // The ordinary lock badge occupies y=10..32, or y=42..64 when
-        // stacked below the FBD badge. Keep the card under both lanes.
-        return { area: { left: 12, right: Math.min(vp.width, (window.innerWidth-box.left)*sx)-12, top: 72 }, obstacles };
-      })() : undefined;
+      const m11BobLayout=m11Follow?m11BobStudioCameraRef.current?.fit:undefined;
+      const m11LegacyHost=m11Follow&&!m11BobLayout&&!masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'
+        ? readM11BobStudioHost(canvas,vp):undefined;
+      const m11FollowHost=m11LegacyHost?{area:{left:12,right:m11LegacyHost.visible.right-12,top:72},
+        obstacles:m11LegacyHost.obstacles.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))}:undefined;
       // W01 named slope-rule and its proven probe-only classroom lineage.
       // The preset selector remains custom after editing. No camera, SVG,
       // workbench, other preset or authored/manual/reference view is changed.
@@ -1893,7 +1947,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels);
       } else {
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
-          ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles } : {}),
+          ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...(p.meta.id==='mech-dynamic-equilibrium'?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
