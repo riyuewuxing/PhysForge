@@ -21,11 +21,18 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
   rect=(x:number,y:number,width:number,height:number,tone:Tone,dashed=false,hatch=false)=>add({kind:'rect',x,y,width,height,dashed,hatch},tone),
   poly=(points:{x:number;y:number}[],tone:Tone)=>{if(points.length>1)add({kind:'polyline',points},tone);};
   rect(tank.minX,tank.minY,tank.maxX-tank.minX,tank.maxY-tank.minY,'axis');
+  if(!g.valid){
+    const mid=(tank.minX+tank.maxX)/2;
+    text(mid,tank.maxY+.62,'二维波动池 · 无效双缝请求','ink');
+    text(mid,.69,'缝宽必须小于中心间距','source');
+    text(mid,0,'请求：缝宽 '+g.requestedWidth+' 格 · 中心距 '+g.requestedSeparation+' 格','ink');
+    text(mid,-.72,'请调整缝宽或间距；未启动求解','muted');
+    return out;
+  }
   rect(gridX(SPONGE_CELLS)-DX/2,gridY(GRID_NY-SPONGE_CELLS-1)-DX/2,(GRID_NX-2*SPONGE_CELLS)*DX,(GRID_NY-2*SPONGE_CELLS)*DX,'sponge',true);
   text((tank.minX+tank.maxX)/2,tank.maxY+.62,'二维波动池 · '+(p.mode==='double-slit'?'双缝干涉':p.mode==='single-slit'?'单缝衍射':p.mode==='obstacle-diffraction'?'障碍绕射':'斜界面折射'));
   text((tank.minX+tank.maxX)/2,tank.maxY+.31,'200 × 150 网格 · Δx=0.05 m · 场时刻 '+s.fieldTime.toFixed(3)+' s','muted');
-  if(!g.valid){text((tank.minX+tank.maxX)/2,.45,'无有效双缝请求：缝宽必须小于中心间距','source');text((tank.minX+tank.maxX)/2,0,'请调整缝宽或间距；未启动求解','muted');}
-  else{
+  {
     for(const r of g.blockedRuns)rect(gridX(WALL_I-1)-DX/2,gridY(r.lastJ)-DX/2,3*DX,(r.lastJ-r.firstJ+1)*DX,'wall',false,true);
     if(p.mode==='refraction-prism'){
       const points:{x:number;y:number}[]=[];
@@ -251,7 +258,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
       }
     }
   }
-  const growth=singleSlitWideInkGrowth(v,p.mode);
+  const growth=singleSlitWideInkGrowth(v,!s.geometry.valid&&p.mode==='double-slit'?'single-slit':p.mode);
   const labels:CanvasLabel[]=[];
   // A numbered axis is a rigid coordinate reference, not a floating callout.
   // In single-slit mode the generic collision resolver was shifting only −1
