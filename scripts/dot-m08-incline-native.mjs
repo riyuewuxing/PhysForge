@@ -127,15 +127,18 @@ async function select(p){
  await tid(p,'preset-select').selectOption(stock);await wait(p,{t:0});await settle(p);oracle(await read(p));
 }
 async function exportClick(p,key,file){
- const download=p.waitForEvent('download');await tid(p,key).click();
- const d=await download;await d.saveAs(file);
+ const [d]=await Promise.all([p.waitForEvent('download'),tid(p,key).click()]);
+ await d.saveAs(file);
  const b=fs.readFileSync(file);return {file:path.basename(file),name:d.suggestedFilename(),sha256:sha(b),bytes:b.length};
 }
 async function realPrintAndJson(p,r,ctx){
  await select(p);
  if(await tid(p,'btn-export-studio').isVisible())await tid(p,'btn-export-studio').click();
  else{await tid(p,'btn-tools-menu').click();await tid(p,'btn-export-studio-menu').click();}
+ await tid(p,'tab-export-media').click();
+ await tid(p,'btn-export-preset-json').waitFor({state:'visible'});
  r.userJSON=await exportClick(p,'btn-export-preset-json',raw);
+ save();
  let d=JSON.parse(fs.readFileSync(raw,'utf8'));assert.equal(d.modelId,model);
  for(const [k,v] of Object.entries(spec))assert.equal(d.params[k],v,k+' correct selected stock');
  r.scene=d;
@@ -222,7 +225,7 @@ try{
  });
  const rows=walk(dist);report.dist={files:rows.length,sha256:sha(JSON.stringify(rows)),indexSha256:sha(fs.readFileSync(path.join(dist,'index.html')))};
  const host=await startDistServer();server=host.server;origin=host.origin;
- browser=await launchBrowser();report.browser=browser.version();
+ browser=await launchBrowser();report.browser=browser.version();save();
  await phase('real-incline-svg-user-file',{width:1280,height:720},realPrintAndJson);
  await phase('native-compact-generated-story2',{width:1024,height:576},compactStory);
  await phase('real-isolated-file-origin',{width:1280,height:800},realFile,true);

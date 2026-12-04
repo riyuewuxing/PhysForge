@@ -1,4 +1,4 @@
-name: V4 M08 incline classroom native compact Story and actual file export
+name: V4 M08 incline classroom native compact Story and actual file export R2
 on:
   push:
     branches: ['cloud/v4-dot-luna-a-m08-incline-sep']
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-m08-active-incline-native-r1
+          name: v4-m08-active-incline-native-r2
           path: artifacts/v4-m08-incline-native/
           if-no-files-found: warn
           retention-days: 30
