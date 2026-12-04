@@ -153,8 +153,41 @@ export function fitSingleSlitLegend(
   return null;
 }
 
-function drawSingleSlitLegend(
-  ctx:CanvasRenderingContext2D,labels:readonly CanvasLabel[],band:LegendRect,scale:number,color:string,
+
+/** Keep only the single-slit grid-status line clear of the painted tank.
+ * A default 22px label box can push the 11px line down across the wall in
+ * an otherwise properly fit compact canvas. Use actual ink, not that box. */
+export function fitSingleSlitGridCaption(
+  caption:{x:number;y:number;ink:LegendRect},tankBox:LegendRect,viewport:Pick<Viewport,'width'|'height'>,
+  peers:readonly LegendRect[]
+):{x:number;y:number}|null{
+  const margin=8, tankGap=4, peerGap=2;
+  const a=caption.x-caption.ink.left,b=caption.ink.right-caption.x,t=caption.y-caption.ink.top,k=caption.ink.bottom-caption.y;
+  const loX=margin+a,hiX=viewport.width-margin-b,loY=margin+t;
+  const hiY=Math.min(viewport.height-margin,tankBox.top-tankGap)-k;
+  if(loX>hiX||loY>hiY)return null;
+  const clamp=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(x,hi));
+  const at=(x:number,y:number):LegendRect=>({left:x-a,right:x+b,top:y-t,bottom:y+k});
+  const protectedPeers=peers.map(r=>({left:r.left-peerGap,right:r.right+peerGap,top:r.top-peerGap,bottom:r.bottom+peerGap}))
+    .filter(r=>r.bottom>margin&&r.top<tankBox.top-tankGap);
+  const tryAt=(x:number,y:number)=>{
+    if(x<loX||x>hiX||y<loY||y>hiY)return false;
+    return !protectedPeers.some(r=>crosses(r,at(x,y)));
+  };
+  if(tryAt(caption.x,caption.y))return {x:caption.x,y:caption.y};
+  const xs=[clamp(caption.x,loX,hiX),...protectedPeers.flatMap(r=>[r.left-b,r.right+a])]
+    .filter((x,i,list)=>x>=loX&&x<=hiX&&list.indexOf(x)===i)
+    .sort((x,y)=>Math.abs(x-caption.x)-Math.abs(y-caption.x));
+  const ys=[clamp(caption.y,loY,hiY),hiY,loY,...protectedPeers.flatMap(r=>[r.top-k,r.bottom+t])]
+    .filter((y,i,list)=>y>=loY&&y<=hiY&&list.indexOf(y)===i)
+    .sort((x,y)=>Math.abs(x-caption.y)-Math.abs(y-caption.y));
+  for(const x of xs)for(const y of ys)if(tryAt(x,y))return {x,y};
+  // At extreme manual pans, retain the old label rather than hide an actual time.
+  return null;
+}
+
+function drawSingleSlitCanvasLabels(
+  ctx:CanvasRenderingContext2D,labels:readonly CanvasLabel[],band:LegendRect|undefined,scale:number,color:string,
   v:Viewport,m:ReturnType<typeof createWorldMapper>,showProfile:boolean
 ){
   ctx.save();
@@ -166,10 +199,22 @@ function drawSingleSlitLegend(
   const fromBox=({x,y,width,height}:{x:number;y:number;width:number;height:number})=>
     ({left:x-width/2,right:x+width/2,top:y-height/2,bottom:y+height/2});
   const physicalBox=(b:typeof tank)=>({left:m.toX(b.minX),right:m.toX(b.maxX),top:m.toY(b.maxY),bottom:m.toY(b.minY)});
-  const peers=[...resolved.map(fromBox),...(v.hostLabelObstacles??[]).map(fromBox),...(v.backgroundSymbolOcclusions??[]),physicalBox(tank)];
+  const tankBounds=physicalBox(tank);
+  const external=[...(v.hostLabelObstacles??[]).map(fromBox),...(v.backgroundSymbolOcclusions??[])];
+  const caption=resolved.find(l=>l.id==='w02-grid-metadata');
+  const ink=(l:typeof resolved[number]):LegendRect=>{
+    const mm=measureText(l.text,l.font);
+    const edge=(v:number,f:number)=>typeof v==='number'&&Number.isFinite(v)?Math.max(0,v)+1:f+1;
+    return {left:l.x-edge(mm.actualBoundingBoxLeft,mm.width/2),right:l.x+edge(mm.actualBoundingBoxRight,mm.width/2),
+      top:l.y-edge(mm.actualBoundingBoxAscent,7),bottom:l.y+edge(mm.actualBoundingBoxDescent,5)};
+  };
+  const topPeers=caption?resolved.filter(l=>l!==caption&&l.y-l.height/2<tankBounds.top).map(ink):[];
+  const fit=caption?fitSingleSlitGridCaption({x:caption.x,y:caption.y,ink:ink(caption)},tankBounds,v,[...topPeers,...external]):null;
+  const drawn=fit?resolved.map(l=>l===caption?{...l,...fit}:l):resolved;
+  const peers=[...drawn.map(fromBox),...external,tankBounds];
   if(showProfile)peers.push(physicalBox(profile));
-  for(const label of resolved){ctx.font=label.font??defaultFont;ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);}
-  const layout=fitSingleSlitLegend(band,v,peers,scale,measureText);
+  for(const label of drawn){ctx.font=label.font??defaultFont;ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);}
+  const layout=band?fitSingleSlitLegend(band,v,peers,scale,measureText):null;
   if(layout){
     ctx.font=layout.font;ctx.fillStyle=color;
     for(const label of layout.endpoints)ctx.fillText(label.text,label.x,label.y);
@@ -203,7 +248,8 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
   const labels:CanvasLabel[]=[];
   for(const [i,{primitive:q,tone}] of rippleScene(s,p,layers).entries()){
     const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='source'||tone==='profile'?2.2:tone==='wall'?1.3:1;ctx.globalAlpha=tone==='muted'?.7:1;
-    if(q.kind==='text'){const a=m.toScreen(q.x,q.y);labels.push({id:'w02-'+i,x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px system-ui':'11px system-ui'});}
+    if(q.kind==='text'){const a=m.toScreen(q.x,q.y);labels.push({id:p.mode==='single-slit'&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
+      x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px system-ui':'11px system-ui'});}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.setLineDash(q.dashed?[5,5]:[]);if(q.hatch)ctx.fillRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.setLineDash([]);}
     else if(q.kind==='line'){const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);}
     else if(q.kind==='polyline'){const a=m.toScreen(q.points[0]!.x,q.points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const pt of q.points.slice(1)){const b=m.toScreen(pt.x,pt.y);ctx.lineTo(b.x,b.y);}ctx.stroke();}
@@ -225,7 +271,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
     }
   }
   ctx.globalAlpha=1;
-  if(singleSlitBand)drawSingleSlitLegend(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'));
+  if(p.mode==='single-slit')drawSingleSlitCanvasLabels(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'));
   else resolveAndDrawLabels(ctx,labels,v.width,v.height);
   ctx.restore();
 }
