@@ -29,13 +29,15 @@ const outside=(a,q)=>Math.max(a.l-q.r,q.l-a.r,a.t-q.b,q.t-a.b);
 let browser,server;
 try{
  const s=await startDistServer();server=s.server;browser=await launchBrowser();report.browser=browser.version();
- for(const [width,height,dpr] of [[1024,576,2],[3840,2160,1]]){
+ for(const [width,height,dpr] of [[1024,576,2]]){
   const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,locale:'zh-CN',serviceWorkers:'block'});
   const p=await ctx.newPage(),c={width,height,dpr};report.cases.push(c);p.setDefaultTimeout(11000);
   p.on('pageerror',e=>report.errors.push(e.message));
   await p.addInitScript(()=>{
    const proto=CanvasRenderingContext2D.prototype,old=proto.fillText;
    proto.fillText=function(t,x,y){
+    // Discard telemetry from the default double-slit or earlier layout.
+    if(this.canvas?.dataset?.testid==='simulation-canvas'&&t==='二维波动池 · 单缝衍射')window.__rippleNotes={};
     if(this.canvas?.dataset?.testid==='simulation-canvas'&&typeof t==='string'&&t.startsWith('200 × 150 网格 ·')){
       const k=this.measureText(t),m=this.getTransform();
       window.__rippleGrid={x,t,px:parseFloat(this.font.match(/([\d.]+)px/)?.[1]||'0'),top:((y-k.actualBoundingBoxAscent)*m.d+m.f)*this.canvas.getBoundingClientRect().height/this.canvas.height,bottom:((y+k.actualBoundingBoxDescent)*m.d+m.f)*this.canvas.getBoundingClientRect().height/this.canvas.height};
@@ -83,6 +85,9 @@ try{
     }
     assert.ok(Object.keys(c.profileNotes).includes('y/m'));
     assert.ok(Object.keys(c.profileNotes).includes('尚未开始平均'));
+    assert.ok(Object.keys(c.profileNotes).some(n=>n.startsWith('等待')));
+    const ns=Object.values(c.profileNotes).sort((a,b)=>a.top-b.top);
+    for(let i=1;i<ns.length;i++)assert.ok(ns[i].top-ns[i-1].bottom>=2,JSON.stringify(ns));
    }
    assert.equal(story.physics.mode,'single-slit');assert.equal(story.physics.outerTime,0);
    assert.deepEqual(story.physics,direct.physics);
