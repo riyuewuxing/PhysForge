@@ -39,3 +39,7 @@ Use existing model-specific contracts and actual evidence. One production build 
 - 用户明确确认 Luna 暂时因额度耗尽停止；远端 HEAD 2bc227a3272880b9c6357d19d2edbe69fb5bf164，M01/M02 正式阶段成果、M08初态证据，M04未施工。保留原分支；本九模型范围内未完成任务由Sol/M04专线接管，Luna恢复额度后不并行重复施工，须先核实新分工。未推送本地成果不可观察。
 - Hydrogen S3 STOPPED，独立交付db728eeb，最终Sol产品70d3809e800b00bfe41714dc42a878e010803d99，run47337797534、47337797447、47337797461、47337797483 共26/26 jobs；S3与导出修复验收完成定向项。
 - Hydrogen 新任务 PF-V4-H-M04-04（四预设），独立分支 cloud/v4-chat-hydrogen-m04，详见 [任务书](V4_HYDROGEN_M04_FOLLOWUP.md)，待用户发送/启动确认。Sol接受M01/M02已提交成果并复核集成，独占M08六预设及其余五个已接管模型的严格缺口。Dot与Luna暂停，不自行复工。
+
+## 簇003 Turn1 增量更新
+- Hydrogen PF-V4-H-M04-04已可靠STOPPED（73c9eb200ab813b5f69a7f377e698de6213c412f），产品7f2d4493/run47344925031独立证据已核验。M04所有权回到Sol，集成候选ac561dc7；共享宿主限定M04修复，待最终回归。不重复分派M04，暂保留H空闲，优先完整Sol集成。
+- Luna用户暂停；远端321a2091采证更新，实际进程UNKNOWN，不自行恢复或派发。Dot冻结。九模型剩余整体验收由Sol保留，严格数量未增加。
