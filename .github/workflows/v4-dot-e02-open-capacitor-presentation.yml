@@ -10,7 +10,7 @@ permissions:
   actions: read
 env:
   VITE_BASE_PATH: /PhysForge/
-  PHYSFORGE_PRODUCT_SHA: '71d194d62bc66db3ca95e63dd580d740e6b1fbfd'
+  PHYSFORGE_PRODUCT_SHA: '626fae7b46bcbc849bffca1af70d1a996a480f3c'
 jobs:
   current-web-native:
     runs-on: ubuntu-latest
