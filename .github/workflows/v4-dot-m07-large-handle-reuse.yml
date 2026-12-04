@@ -1,0 +1,66 @@
+name: V4 Dot M07 reuse exact build for four remaining handle rows
+on:
+  push:
+    branches: ['cloud/verify-dot-m07-classroom-scale-r2']
+    paths: ['.github/workflows/v4-dot-m07-large-handle-reuse.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  PF_PRODUCT_SHA: '19b654c1b6c83250784d33595dc4993a26e61a81'
+jobs:
+  m07:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [turntable-breakout, turntable-a-dominant, turntable-balanced, conical-pendulum-rest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-m07-large-handle-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47379327787
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Remaining affected M07 large handles only
+        timeout-minutes: 8
+        run: node scripts/requalification-dot-m07-large-handle.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-m07-large-handle-rebind-${{ matrix.preset }}
+          path: artifacts/dot-m07-large-handle/
+          if-no-files-found: warn
+          retention-days: 14
