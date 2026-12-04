@@ -1,0 +1,295 @@
+name: V4 B4 standalone six scenario captions, exact file URL
+
+on:
+  push:
+    # Only the integration owner's designated validation ref activates this job.
+    branches: ['cloud/verify-b4-standalone-visible-operation-han-r3']
+    paths:
+      - '.github/workflows/v4-visual-requalification-b4-standalone-visible-operation-han-r3.yml'
+      - 'scripts/requalification-b4-standalone-visible-operation-han-r3.mjs'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/cloud/verify-b4-standalone-visible-operation-han-r3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      PHYSFORGE_PRODUCT_SHA: ea419bd9f560bd5e0c74346b976f0102e67b4156
+      PRODUCT_PARENT: d9a4dd315fa47689fded9b48dcdd8230bf37648e
+      PRODUCT_TREE: 42c457b89a1d45f2c5ff6e2b23bcde5a6647eef0
+      FIRST_PROOF: 70c2aa72a268de38581bad33bfba5995ff2facb9
+      PROOF_SHA256: 7c7e1ce727946695e3e43002c31714f0e997db8ad545fc8e50e759a3921a8468
+    steps:
+      - name: Allocate browser-only artifact scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/pf-b4-visible-scenario-r3"
+          mkdir -p "$out"
+          printf 'PHYSFORGE_STANDALONE_HAN_EVIDENCE=%s\n' "$out" >> "$GITHUB_ENV"
+          printf 'scope=archived exact B4 HTML, browser only; no source build or export\n' > "$out/source-and-tools.txt"
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.PHYSFORGE_PRODUCT_SHA }}
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: .b4-visible-scenario-r3-proof
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows/v4-visual-requalification-b4-standalone-visible-operation-han-r3.yml
+            scripts/requalification-b4-standalone-visible-operation-han-r3.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.23.5
+
+      - name: Authenticate exact product and two-file browser-only child
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof=.b4-visible-scenario-r3-proof
+          yml=.github/workflows/v4-visual-requalification-b4-standalone-visible-operation-han-r3.yml
+          script=scripts/requalification-b4-standalone-visible-operation-han-r3.mjs
+          test "$(git rev-parse HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          test "$(git rev-parse HEAD^)" = "$PRODUCT_PARENT"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$PRODUCT_TREE"
+          git diff --exit-code HEAD --
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+          test "$(git -C "$proof" rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C "$proof" rev-parse HEAD^)" = "$FIRST_PROOF"
+          changed=$(git -C "$proof" diff --name-only --no-renames HEAD^ HEAD | LC_ALL=C sort)
+          test "$changed" = "$(printf '%s\n' "$yml" "$script")"
+          git -C "$proof" show "HEAD:$yml" | cmp - "$proof/$yml"
+          git -C "$proof" show "HEAD:$script" | cmp - "$proof/$script"
+          printf '%s  %s\n' "$PROOF_SHA256" "$proof/$script" | sha256sum -c -
+          node --check "$proof/$script"
+          {
+            printf 'product=%s\nparent=%s\ntree=%s\nproof=%s\nfirstProof=%s\nrun=%s\nnode=%s\n' \
+              "$PHYSFORGE_PRODUCT_SHA" "$PRODUCT_PARENT" "$PRODUCT_TREE" "$GITHUB_SHA" "$FIRST_PROOF" "$GITHUB_RUN_ID" "$(node -v)"
+            sha256sum "$proof/$yml" "$proof/$script" pnpm-lock.yaml
+          } >> "$PHYSFORGE_STANDALONE_HAN_EVIDENCE/source-and-tools.txt"
+
+      - name: Verify exact no-build R2 archive and retain actual prior originals
+        id: reuse
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_API_URL" = 'https://api.github.com'
+          test "$GITHUB_REPOSITORY" = 'riyuewuxing/PhysForge'
+          api="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15810023117"
+          m="$RUNNER_TEMP/pf-b4-visible-scenario-r2-meta.json"
+          z="$RUNNER_TEMP/pf-b4-visible-scenario-r2-input.zip"
+          auth="Authorization: Bearer $GH_TOKEN"
+          curl -fSs --proto '=https' --retry 1 --max-time 30 -H "$auth" \
+            -H 'Accept: application/vnd.github+json' "$api" -o "$m"
+          curl -fSsL --proto '=https' --proto-redir '=https' --retry 1 --max-time 60 -H "$auth" "$api/zip" -o "$z"
+          unset auth GH_TOKEN
+          python -B - "$m" "$z" "$PHYSFORGE_STANDALONE_HAN_EVIDENCE/prior" <<'PY'
+          import pathlib,sys,json,hashlib,io,zipfile
+          m,z,out=map(pathlib.Path,sys.argv[1:])
+          H=lambda a:hashlib.sha256(a).hexdigest()
+          r2={
+            "workflow":"70c2aa72a268de38581bad33bfba5995ff2facb9","run":"47269074603","artifact":"15810023117","archiveBytes":2800900,
+            "archiveSha256":"26c695efbf3f03b06bb5b30f3ca69bcd8c6edcf117683c52439f5af2d6bd883f",
+            "offlineReportSha256":"7ef1b5fc868b870fe7ffd053ec4d884bc3259f5559ba52f755274b0fbe175159",
+            "liveReportSha256":"177c203a180ab1c0bae1a8e5b3268c30c1e239c0bdca1c93a73a7124fc414f6c",
+            "receiptSha256":"9fc91ea59c03cb841c99a358a8d9e6e83e600b340091739474f6a050555a1603",
+          }
+          meta=json.loads(m.read_bytes())
+          assert meta['name']=='v4-B4-standalone-visible-operation-han-r2-ea419bd' and meta['expired'] is False
+          assert str(meta['id'])==r2['artifact'] and str(meta['workflow_run']['id'])==r2['run']
+          assert meta['workflow_run']['head_sha']==r2['workflow']
+          assert meta['workflow_run']['head_branch']=='cloud/verify-b4-standalone-visible-operation-han-r2'
+          raw=z.read_bytes()
+          assert len(raw)==r2['archiveBytes']==meta['size_in_bytes']
+          assert H(raw)==r2['archiveSha256'] and meta['digest']=='sha256:'+r2['archiveSha256']
+          with zipfile.ZipFile(io.BytesIO(raw)) as f:
+              assert len(f.infolist())==len(set(f.namelist()))==24 and f.testzip() is None
+              r1=json.loads(f.read('prior/archive-input.json'))
+              assert r1['artifact']=='15809714013' and r1['run']=='47267883705'
+              assert r1['archiveSha256']=='3073b5559d34b1704267cc5184daf36b5746f64331eda6a1862a268754f95154'
+              names={
+                'builder-mechanics-lab.html':('prior/builder-mechanics-lab.html',r1['htmlSha256']),
+                'standalone-report.json':('prior/standalone-report.json',r1['packSha256']),
+                'file-url-visible-operation-han-report.json':('prior/file-url-visible-operation-han-report.json',r1['browserSha256']),
+                'r1-artifact-receipt.json':('prior/artifact-receipt.json',r1['receiptSha256']),
+                'archived-raster-readback.json':('archived-raster-readback.json',r2['offlineReportSha256']),
+                'held-live-attribution-report.json':('held-live-attribution-report.json',r2['liveReportSha256']),
+                'r2-artifact-receipt.json':('artifact-receipt.json',r2['receiptSha256']),
+              }
+              taken={n:f.read(src) for n,(src,_) in names.items()}
+              assert all(H(taken[n])==pair[1] for n,pair in names.items())
+              assert len(taken['builder-mechanics-lab.html'])==2493107
+              assert H(taken['builder-mechanics-lab.html'])=='4e0beeb96624a61a34ee4b1b73fc17b954ca9a99fbc0d4ee42f472e4eabffba3'
+              report=json.loads(taken['file-url-visible-operation-han-report.json'])
+              oldLive=json.loads(taken['held-live-attribution-report.json'])
+              ids={'atwood-udwadia-analytical','elastic-equal-mass','inelastic-collision','incline-slide-impact',
+                   'newtons-cradle-chain','ideal-spring-oscillator'}
+              assert report['status']=='FAILED_NOT_COUNTABLE' and len(report['cases'])==6 and {c['id'] for c in report['cases']}==ids
+              assert oldLive['status']=='FAILED_NOT_COUNTABLE' and len(oldLive['holds'])==6
+              for c in report['cases']:
+                  item=c['original']
+                  assert item['file']==c['id']+'-operation-page.png'
+                  body=f.read('prior/'+item['file'])
+                  assert H(body)==item['sha256'] and len(body)==item['bytes'] and item['dimensions']==[1280,720]
+                  taken[item['file']]=body
+              g=next(c for c in oldLive['cases'] if c['id']=='ideal-spring-oscillator')['newOriginal']
+              assert g['file']=='ideal-spring-oscillator-held-r2-page.png'
+              v=f.read(g['file'])
+              assert len(v)==g['bytes'] and H(v)==g['sha256']
+              taken[g['file']]=v
+          out.mkdir()
+          for n,v in taken.items():
+              (out/n).write_bytes(v)
+          (out/'archive-input.json').write_text(json.dumps({"r1":r1,"r2":r2},indent=2)+'\n')
+          print('Verified exact packaged HTML, 24 R2 CRCs, the six immutable originals and prior gravity receipt; no build.')
+          PY
+
+      - name: Archive readback and wrong sibling, label and font rejection controls
+        id: preflight
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          node .b4-visible-scenario-r3-proof/scripts/requalification-b4-standalone-visible-operation-han-r3.mjs \
+            archive "$PHYSFORGE_STANDALONE_HAN_EVIDENCE" 2>&1 | tee "$PHYSFORGE_STANDALONE_HAN_EVIDENCE/archive.log"
+
+      - name: Prepare the Latin-only runner and checksum-locked Playwright core
+        id: browser_tools
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/pf-b4-standalone-latin"
+          mkdir -p "$dir/fonts" "$dir/cache" "$dir/pw"
+          cp /usr/share/fonts/truetype/dejavu/DejaVuSans{,-Bold}.ttf "$dir/fonts/"
+          cat > "$dir/fonts.conf" <<EOF
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+          <fontconfig>
+            <dir>$dir/fonts</dir>
+            <cachedir>$dir/cache</cachedir>
+          </fontconfig>
+          EOF
+          FONTCONFIG_FILE="$dir/fonts.conf" fc-cache -f
+          chrome=$(command -v google-chrome)
+          test -x "$chrome"
+          curl --fail --silent --show-error --location --retry 1 --max-time 30 \
+            'https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.1.tgz' -o "$dir/pw.tgz"
+          PIN='hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw=='
+          grep -Fq "sha512-$PIN" pnpm-lock.yaml
+          node --input-type=module - "$dir/pw.tgz" "$PIN" <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          assert.equal(createHash('sha512').update(fs.readFileSync(process.argv[2])).digest('base64'),process.argv[3]);
+          JS
+          tar --no-same-owner --no-same-permissions -xf "$dir/pw.tgz" -C "$dir/pw"
+          test -f "$dir/pw/package/index.mjs"
+          {
+            "$chrome" --version
+            printf 'playwrightCore=1.65.1 sha512-%s\n' "$PIN"
+            FONTCONFIG_FILE="$dir/fonts.conf" fc-list -f '%{family}\n' | sort -u
+          } >> "$PHYSFORGE_STANDALONE_HAN_EVIDENCE/source-and-tools.txt"
+          printf 'FONTCONFIG_FILE=%s\nPHYSFORGE_CHROME=%s\nPHYSFORGE_PLAYWRIGHT_ENTRY=%s\n' \
+            "$dir/fonts.conf" "$chrome" "$dir/pw/package/index.mjs" >> "$GITHUB_ENV"
+
+      - name: Acquire only six missing author Text font counts in actual file URL
+        id: live
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          node .b4-visible-scenario-r3-proof/scripts/requalification-b4-standalone-visible-operation-han-r3.mjs \
+            browser "$PHYSFORGE_STANDALONE_HAN_EVIDENCE" 2>&1 | tee "$PHYSFORGE_STANDALONE_HAN_EVIDENCE/browser.log"
+
+      - name: Read back immutable originals and scenario-only evidence
+        if: always()
+        env:
+          PREFLIGHT_OUTCOME: ${{ steps.preflight.outcome }}
+          LIVE_OUTCOME: ${{ steps.live.outcome }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PHYSFORGE_STANDALONE_HAN_EVIDENCE="${PHYSFORGE_STANDALONE_HAN_EVIDENCE:-$RUNNER_TEMP/pf-b4-visible-scenario-r3}"
+          mkdir -p "$PHYSFORGE_STANDALONE_HAN_EVIDENCE"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const e=process.env,d=e.PHYSFORGE_STANDALONE_HAN_EVIDENCE,at=n=>path.join(d,n);
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const read=n=>fs.existsSync(at(n))?{record:JSON.parse(fs.readFileSync(at(n))),sha256:hash(fs.readFileSync(at(n)))}:null;
+          const r={source:e.PHYSFORGE_PRODUCT_SHA,workflow:e.GITHUB_SHA,run:e.GITHUB_RUN_ID,strict:false,noBuild:true,
+            archiveOutcome:e.PREFLIGHT_OUTCOME,liveOutcome:e.LIVE_OUTCOME,
+            scope:'Only six live scenario-caption attributions for exact archived B4 HTML',originals:[]};
+          const pass='STANDALONE_B4_VISIBLE_OPERATION_HAN_R3_SIX_SCENARIO_CAPTIONS_PROVEN';
+          function proveOriginal(o,root){
+            assert.match(o.file,/^[a-z0-9-]+\.png$/);
+            const b=fs.readFileSync(path.join(root,o.file));
+            assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[1280,720]);
+            assert.equal(b.length,o.bytes);assert.equal(hash(b),o.sha256);
+            r.originals.push({...o,origin:root===d?'fresh live viewport':'previous untouched viewport'});
+          }
+          try{
+            r.preflight=read('scenario-binding-preflight.json');r.live=read('scenario-only-live-report.json');
+            if(e.PREFLIGHT_OUTCOME==='success'){
+              const p=r.preflight.record;
+              assert.equal(p.status,'SCENARIO_SOURCE_ARCHIVE_AND_BINDING_REJECTIONS_VERIFIED');
+              assert.deepEqual([p.source,p.workflowSource,p.run,p.verifierSha256],[r.source,r.workflow,r.run,e.PROOF_SHA256]);
+              assert.equal(p.rows.length,6);
+              assert.ok(p.bindingRejections.wrongSiblingRejected&&p.bindingRejections.wrongLabelRejected&&
+                p.bindingRejections.wrongFontRejected&&p.bindingRejections.wrongCountRejected);
+              assert.equal(p.retainedGravity.approvedGlyphs,5);assert.equal(p.retainedGravity.run,'47269074603');
+              const b=fs.readFileSync(at('prior/builder-mechanics-lab.html'));
+              assert.equal(b.length,2493107);assert.equal(hash(b),'4e0beeb96624a61a34ee4b1b73fc17b954ca9a99fbc0d4ee42f472e4eabffba3');
+              for(const row of p.rows)proveOriginal(row.sourceOriginal,at('prior'));
+            }
+            for(const row of r.live?.record.cases??[])proveOriginal(row.freshOriginal,d);
+            if(e.LIVE_OUTCOME==='success'){
+              const v=r.live.record;
+              assert.equal(v.status,pass);
+              assert.deepEqual([v.source,v.workflowSource,v.run,v.verifierSha256],[r.source,r.workflow,r.run,e.PROOF_SHA256]);
+              assert.equal(v.preflightHash,r.preflight.sha256);
+              assert.equal(v.systemProfile.systemHanMapped,0);assert.equal(v.observedNavigation.protocol,'file:');
+              assert.deepEqual(v.httpAttempts,[]);assert.deepEqual(v.otherFileReads,[]);assert.deepEqual(v.holds,[]);
+              assert.equal(v.retainedGravity.approvedGlyphs,5);assert.equal(v.retainedGravity.run,'47269074603');
+              assert.equal(v.cases.length,6);assert.equal(r.originals.length,12);
+              for(const c of v.cases){
+                assert.equal(c.status,'EXACT_SCENARIO_DECLARATION_FONT_AND_RASTER_PROVEN');
+                assert.equal(c.provenFonts.approved,8);
+                assert.equal(c.fresh.declaration.documentFontLoaded,true);
+                assert.equal(c.rasterProof.verifiedOriginalInk,true);
+                assert.equal(c.before.time,0);assert.ok(c.trusted.every(x=>x.trusted));
+              }
+            }else assert.notEqual(r.live?.record.status,pass);
+          }catch(e){r.readbackError=String(e.message??e);process.exitCode=1;}
+          finally{fs.writeFileSync(at('artifact-receipt.json'),JSON.stringify(r,null,2)+'\n');}
+          JS
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v4-B4-standalone-visible-operation-han-r3-ea419bd
+          path: ${{ runner.temp }}/pf-b4-visible-scenario-r3/
+          if-no-files-found: error
+          retention-days: 14
