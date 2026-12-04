@@ -1,6 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { verticalCircularStoryDecks } from './storyDecks.js';
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { verticalDiagram,verticalForceVectors,verticalInitialView,fitVerticalViewport,verticalBoundsFit,type VerticalRole } from './diagram.js';
 import { flightSegmentBox,placeFlightContext,type FlightBox } from './flightContext.js';
 import { placeReleaseInset,releaseInsetGeometry } from './releaseInset.js';
@@ -147,7 +147,7 @@ function renderVerticalCanvas(ctx:CanvasRenderingContext2D,s:VerticalCircularSta
     const forceItems=autoFbd?verticalForceVectors(s,p):[];
     const maxForce=Math.max(1e-24,...forceItems.map(f=>Math.hypot(f.force.x,f.force.y)));
     const palette:Record<VerticalRole,string>=paper?{track:'#334155',contact:'#0369a1',free:'#92400e',velocity:'#166534',guide:'#64748b',event:'#9d174d',ball:'#be185d',gravity:'#92400e',reaction:'#075985',ink:'#0f172a'}:{track:'#cbd5e1',contact:'#38bdf8',free:'#fbbf24',velocity:'#4ade80',guide:'#94a3b8',event:'#fbbf24',ball:'#f472b6',gravity:'#fbbf24',reaction:'#38bdf8',ink:'#e2e8f0'};
-    const mark=classroomMarkScale(vp.width,vp.height),fontPx=Math.round(15*mark);
+    const mark=Math.max(1,Math.min(3,vp.width/1280,vp.height/720)),fontPx=Math.round(15*mark);
     const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string;height:number}>=[];
     const physicalObstacles:FlightBox[]=[];
     // Only visible short sections of physical strokes reserve label space.
@@ -198,7 +198,7 @@ function renderVerticalCanvas(ctx:CanvasRenderingContext2D,s:VerticalCircularSta
           const tip=Math.min(10*mark,.45*length);
           if(length>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(ang-.4),b.y-tip*Math.sin(ang-.4));ctx.lineTo(b.x-tip*Math.cos(ang+.4),b.y-tip*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
           if(q.label){const mag=force?(force.label==='Fᵣ'?s.normalForceN:Math.hypot(force.force.x,force.force.y)):0;const label=force?`${q.label} = ${Math.abs(mag)>=.01?mag.toFixed(2):mag.toExponential(2)} N`:velocity?.label??q.label;
-            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*20*mark,y:(a.y+b.y)/2-Math.cos(ang)*20*mark,text:label,color,font:`bold ${fontPx}px sans-serif`,height:fontPx+9});}
+            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*20*mark,y:(a.y+b.y)/2-Math.cos(ang)*20*mark,text:label,color,font:`bold ${fontPx}px sans-serif`,height:fontPx+9*mark});}
         }
       }else if(q.kind==='arc'||q.kind==='circle'){
         const c=m.toScreen(q.cx,q.cy),r=m.len(q.r);
@@ -235,7 +235,7 @@ function renderVerticalCanvas(ctx:CanvasRenderingContext2D,s:VerticalCircularSta
       }else if(q.kind==='trajectory'){
         ctx.setLineDash(q.dashed?[7,5]:[]);ctx.beginPath();q.points.forEach((pt,j)=>{const c=m.toScreen(pt.x,pt.y);if(j===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});ctx.stroke();
       }else if(q.kind==='text'){
-        const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:`${fontPx}px sans-serif`,height:fontPx+9});
+        const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:`${fontPx}px sans-serif`,height:fontPx+9*mark});
       }
       ctx.restore();
     }

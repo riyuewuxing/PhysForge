@@ -95,7 +95,7 @@ try{
   await visible('btn-play-pause').click();await settle();
  };
  const checkVelocity=(p,tag)=>{
-  const s=p.state,v=p.view,mark=1+Math.max(0,Math.min(.56,(Math.min(v.width/1600,v.height/850)-1)*.4));
+  const s=p.state,v=p.view,mark=Math.max(1,Math.min(3,v.width/1280,v.height/720));
   const ppm=.24*Math.min(v.width,v.height)*v.scale,ox=p.expected.x,oy=p.expected.y;
   const speed=Math.hypot(s.vx,s.vy),scale=.55*spec.R/Math.max(1,Math.sqrt(9.8*spec.R),speed,spec.v0);
   if(speed<=1e-12){
@@ -218,6 +218,10 @@ try{
   }
  }
  assert.equal(report.matrix.length,16);
+ assert.deepEqual(report.matrix.flatMap(x=>x.issues.map(issue=>({file:x.file,issue}))),[],'matrix actual label obstruction');
+ for(const q of report.matrix.filter(x=>x.viewport[0]===3840)){
+   assert.ok(q.labels.filter(l=>/^(O$|R$|θ|v$|v（方向，非比例）$|脱轨)/u.test(l.t)).every(l=>Number(l.font.match(/(\\d+)px/)?.[1]??0)>=45),'4K primary model label readability');
+ }
  await page.setViewportSize({width:1280,height:720});await settle();
  const force=page.getByLabel('实际受力矢量（等比例）',{exact:true});
  if(!await force.isVisible())await page.locator('details').filter({has:force}).locator('summary').click();

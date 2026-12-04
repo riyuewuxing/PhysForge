@@ -87,7 +87,7 @@ try{
  const bounds=q=>{
   assert.ok(q.ball,'actual physical point absent');
   near(q.ball.x,q.expected.x,2,'point x');near(q.ball.y,q.expected.y,2,'point y');
-  const labels=q.paint.texts.filter(q=>/^(O$|R$|θ|v$|v（方向，非比例）$|N$|Fᵣ$|mg$|脱轨|局部视野)/u.test(q.t));
+  const labels=q.paint.texts.filter(q=>/^(O$|R$|θ|v$|v（方向，非比例）$|N(?:$| =)|Fᵣ(?:$| =)|mg(?:$| =)|脱轨|局部视野)/u.test(q.t));
   const ball={l:q.ball.x-q.ball.r,r:q.ball.x+q.ball.r,u:q.ball.y-q.ball.r,b:q.ball.y+q.ball.r,t:'point'},issues=[];
   for(const p of [ball,...labels]){if(p.l<-.5||p.u<-.5||p.r>q.css[0]+.5||p.b>q.css[1]+.5)issues.push([p.t,'clip']);for(const o of q.overlays)if(overlaps(p,o))issues.push([p.t,o.id])}
   for(const [i,a] of labels.entries())for(const b of labels.slice(i+1))if(overlaps(a,b))issues.push([a.t,b.t]);
@@ -176,11 +176,21 @@ try{
     await page.waitForFunction(idx=>document.querySelector('[data-testid=story-progress]')?.textContent===(idx+1)+'/3',i);
     if(i<2){await badge.waitFor({state:'visible',timeout:15000});await settle();assert.equal(await play.getAttribute('aria-label'),'运行')}
     else {await page.waitForFunction(()=>window.pfM06Peek()?.state.y>1.38,{timeout:15000});await play.click();await settle()}
-    const q=await peek(),issues=bounds(q),b={index:i,state:q.state,view:q.view,issues,badge:await badge.count()?await badge.textContent():null};c.beats.push(b);await photo('story-'+cfg.w+'-beat-'+i);
+    const q=await peek(),issues=bounds(q),b={index:i,state:q.state,view:q.view,auto:q.auto,issues,badge:await badge.count()?await badge.textContent():null};c.beats.push(b);await photo('story-'+cfg.w+'-beat-'+i);
     if(i===0){assert.equal(q.state.derailed,1);near(q.state.normalForceN,0,1e-10,'story detached N')}
     if(i===1){assert.equal(q.state.derailed,0);assert.ok(q.state.normalForceN<=.050001&&q.state.normalForceN>=-1e-8);assert.ok(q.state.y>1.38)}
     if(i===2){assert.equal(q.state.derailed,0);assert.ok(q.state.normalForceN>0);assert.equal(await badge.count(),0)}
     await page.waitForTimeout(100);assert.deepEqual(await state(),q.state,'frozen story advanced');
+    assert.equal(q.auto,'true','built-in comparison camera not active');
+   }
+   if(cfg.w===1280){
+    const start=await peek(),box=await canvas().boundingBox(),x=box.x+box.width*.23,y=box.y+box.height*.5;
+    await page.mouse.move(x,y);await page.mouse.wheel(0,-160);await settle();const zoom=await peek();
+    assert.ok(zoom.view.scale>start.view.scale);assert.equal(zoom.auto,'false');assert.deepEqual(zoom.state,start.state);
+    await page.mouse.down();await page.mouse.move(x+35,y+25,{steps:5});await page.mouse.up();await settle();const pan=await peek();
+    assert.ok(Math.hypot(pan.view.offsetX-zoom.view.offsetX,pan.view.offsetY-zoom.view.offsetY)>20);assert.equal(pan.auto,'false');
+    await page.waitForTimeout(200);await settle();assert.deepEqual((await peek()).view,pan.view);assert.deepEqual(await state(),start.state);
+    c.manual={start:start.view,zoom:zoom.view,pan:pan.view};await photo('story-manual-camera');
    }
    await page.getByTestId('btn-story-prev').click();await page.waitForFunction(()=>document.querySelector('[data-testid=story-progress]')?.textContent==='2/3');await badge.waitFor({state:'visible',timeout:15000});await settle();assert.equal((await peek()).state.derailed,0);await photo('story-'+cfg.w+'-back');
    await page.getByTestId('btn-toggle-story').click();await page.getByTestId('btn-exit-fullscreen-speech').click();

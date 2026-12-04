@@ -117,7 +117,7 @@ const LazyThreeStage = React.lazy(() =>
 // Match the local classroom mark size for the audited model handles.
 // World positions and drag-to-parameter transforms remain unchanged.
 function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):number {
-  return modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
+  return modelId==='mech-vertical-circular'||modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }
 
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
@@ -1263,28 +1263,44 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+    // Only the exact built-in M06 threshold deck uses responsive auto-fit.
+    // User-authored/lesson decks and their explicit camera commands retain ownership.
+    const verticalDeck=p.meta.id==='mech-vertical-circular'?requestedStoryDeckRef.current:undefined;
+    const verticalBeat=verticalDeck&&verticalDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const verticalBuiltinStory=Boolean(verticalDeck&&verticalBeat&&!verticalBeat.camera&&latestRef.current.presentationMode&&
+      verticalDeck.id==='m06-loop-threshold'&&isSimulationPluginV3(p)&&p.storyDecks?.some(deck=>deck===verticalDeck));
     const verticalAutomatic=p.meta.id==='mech-vertical-circular'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||verticalBuiltinStory)&&!storyCameraTweenRef.current&&
+      latestRef.current.activeFrameId==='ground'&&!dragModeRef.current&&(!verticalBuiltinStory||scrub===null);
     if(verticalAutomatic&&drawState!==null){
       const model=p as unknown as VerticalStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as VerticalCircularParams,ss=drawState as VerticalCircularState;
-      const key=JSON.stringify([cur.resetNonce,pp.trackMode,pp.radius,pp.vLaunch,pp.startAngleDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
-      const fresh=verticalSafeRef.current?.key!==key;
-      if(fresh){
+      const baseKey=JSON.stringify([cur.resetNonce,pp.trackMode,pp.radius,pp.vLaunch,pp.startAngleDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,verticalBuiltinStory?verticalBeat?.id:null]);
+      let key=baseKey;
+      let safe=verticalSafeRef.current?.safe;
+      if(verticalBuiltinStory||verticalSafeRef.current?.key!==baseKey||!safe){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        verticalSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        if(verticalBuiltinStory){
+          const title=document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect();
+          const hud=document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect();
+          safe={left:30,right:Math.min(right,v.width-26),top:Math.max(28,title?title.bottom-box.top+16:90),bottom:Math.min(bottom,hud?hud.top-box.top-14:v.height-18)};
+          key=JSON.stringify([baseKey,Math.round(safe.right),Math.round(safe.top),Math.round(safe.bottom)]);
+        }else safe={left:30,right,top:cur.presentationMode?90:28,bottom};
       }
-      const safe=verticalSafeRef.current!.safe;
-      if(fresh||!model.verticalBoundsFit(ss,pp,v,safe)){
-        const next=model.fitVerticalViewport(ss,pp,v,safe,!fresh);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
-          if(fresh||cur.measureTool!=='none')setOverlayViewport(next);
-          const percent=Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100);
-          if(fresh||percent!==Math.round(v.scale/Math.max(1e-6,baseScaleRef.current)*100))setZoomPercent(percent);
+      if(safe){
+        const fresh=verticalSafeRef.current?.key!==key;
+        if(fresh)verticalSafeRef.current={key,safe};
+        if(fresh||!model.verticalBoundsFit(ss,pp,v,safe)){
+          const next=model.fitVerticalViewport(ss,pp,v,safe,!fresh);
+          if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
+            if(fresh||cur.measureTool!=='none')setOverlayViewport(next);
+            const percent=Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100);
+            if(fresh||percent!==Math.round(v.scale/Math.max(1e-6,baseScaleRef.current)*100))setZoomPercent(percent);
+          }
         }
       }
     }
