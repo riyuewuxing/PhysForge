@@ -2,7 +2,7 @@ name: V4 E04 ideal capacitor fallback native labels
 on:
   push:
     branches: ['cloud/verify-dot-e04-ideal-fbd-shared']
-    paths: ['.github/workflows/v4-dot-e04-ideal-fbd-shared.yml']
+    paths: ['.github/workflows/v4-dot-e04-ideal-fbd-shared.yml', 'scripts/requalification-e04-ideal-fbd-shared.mjs']
 permissions:
   contents: read
   actions: read

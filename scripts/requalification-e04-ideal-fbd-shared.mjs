@@ -20,9 +20,9 @@ try {
   page.on('pageerror',e=>report.errors.push(e.message));
   page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))report.external.push(r.url());});
   await page.addInitScript(()=>{
-    const c=CanvasRenderingContext2D.prototype, origText=c.fillText, origClear=c.clearRect, origRect=c.fillRect;
+    const c=CanvasRenderingContext2D.prototype, origText=c.fillText, origClear=c.clearRect, origRect=c.fillRect, origArc=c.arc;
     const is=d=>d.canvas?.dataset.testid==='simulation-canvas';
-    window.__witness={labels:[],rects:[],events:[]};
+    window.__witness={labels:[],rects:[],events:[],handle:null};
     document.addEventListener('click',e=>{const id=e.target.closest('[data-testid]')?.dataset.testid;if(id)window.__witness.events.push([id,e.isTrusted]);},true);
     c.clearRect=function(...a){if(is(this)){window.__witness.labels=[];window.__witness.rects=[];}return origClear.apply(this,a);};
     c.fillRect=function(x,y,w,h){
@@ -35,6 +35,12 @@ try {
         }
       }
       return origRect.call(this,x,y,w,h);
+    };
+    c.arc=function(x,y,r,...a){
+      if(is(this)&&[7,9].includes(r)&&this.fillStyle==='#4ade80'){
+        const b=this.canvas.getBoundingClientRect();window.__witness.handle={x:x+b.left,y:y+b.top};
+      }
+      return origArc.call(this,x,y,r,...a);
     };
     c.fillText=function(text,x,y,...a){
       if(is(this)&&/^(v =|F安|F外)/.test(text)){
@@ -62,7 +68,7 @@ try {
         if(g>140&&b>160&&g>1.2*r&&b>1.2*r)cyan++;
       }
       return {cyan,raw:Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join(''),
-        canvas:[canvas.width,canvas.height],labels:window.__witness.labels,rects:window.__witness.rects};
+        canvas:[canvas.width,canvas.height],labels:window.__witness.labels,rects:window.__witness.rects,handle:window.__witness.handle};
     });
     const dest=path.join(out,name+'.png'), png=await page.screenshot({path:dest});
     report.originals[name]={file:name+'.png',sha256:sha(png),bytes:png.length,...values};
@@ -89,6 +95,12 @@ try {
   const native=await snapshot('01-native-only');
   await toggle(); const coexist=await snapshot('02-native-and-auto');
   await layer.uncheck(); const fbd=await snapshot('03-fallback');
+  assert.ok(fbd.handle,'find the real painted force handle');
+  await page.mouse.move(fbd.handle.x,fbd.handle.y);
+  const hovered=await snapshot('03b-fallback-actual-force-hover');
+  const h=hovered.labels.find(l=>l.text==='F外=4.0N');
+  assert.ok(h&&h.y!==fbd.labels.find(l=>l.text==='F外=4.0N')?.y,'actual handle is hovered');
+  assert.deepEqual(hovered.rects,fbd.rects,'the two actual generic backing plates must not reflow on hover');
   await toggle(); const hidden=await snapshot('04-no-force');
   await layer.check(); const restored=await snapshot('05-native-restored');
   assert.deepEqual(await phys(),report.state);
@@ -107,9 +119,9 @@ try {
   const gap=(a,b)=>Math.max(a.left-b.right,b.left-a.right,a.top-b.bottom,b.top-a.bottom);
   const clearance=Math.min(...fbd.rects.map(p=>gap(p,velocity.box)));
   report.clearanceCSS=clearance;
-  report.gaps={plates:gap(...fbd.rects),nativeExternal:Math.min(...fbd.rects.map(p=>gap(p,greenHandle.box)))};
+  report.gaps={plates:gap(...fbd.rects),nativeExternal:Math.min(...fbd.rects.map(p=>gap(p,greenHandle.box))),hoveredExternal:Math.min(...hovered.rects.map(p=>gap(p,h.box)))};
   assert.ok(expectClear?clearance>=3:clearance<0,JSON.stringify({velocity,force,plates:fbd.rects,clearance}));
-  if(expectClear)assert.ok(report.gaps.plates>=3&&report.gaps.nativeExternal>=3,JSON.stringify(report.gaps));
+  if(expectClear)assert.ok(report.gaps.plates>=3&&report.gaps.nativeExternal>=3&&report.gaps.hoveredExternal>=3,JSON.stringify(report.gaps));
   report.events=await page.evaluate(()=>window.__witness.events);
   assert.equal(report.events.filter(([id,trusted])=>id==='btn-step'&&trusted).length,39);
   assert.ok(report.events.filter(([id,trusted])=>id==='btn-auto-fbd'&&trusted).length===2);
