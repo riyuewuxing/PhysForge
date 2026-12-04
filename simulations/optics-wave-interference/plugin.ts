@@ -3,7 +3,7 @@ import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type C
 import { waveOpticsPresets } from './presets.js';
 import { GRATING_APERTURE_HEADING, GRATING_SCREEN_HEADING, gratingApertureHeadingY, gratingAxisTitleY,
   gratingPatternHeadingY, gratingTeachingLabelFont, usesClassroomGratingLabels } from './gratingClassroomLayout.js';
-import { drawFlatContactCaptions, flatContactCaptionIds, type FlatContactChrome } from './flatContactCaptions.js';
+import { drawFlatContactCaptions, drawFlatContactStoryRail, flatContactCaptionIds, type FlatContactChrome } from './flatContactCaptions.js';
 import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, isFlatWedgeContact, flatContactTitle, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
 import {
   checkInvariants,
@@ -297,7 +297,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       ? (viewport as Viewport & { o01NewtonClassroom?: { fontPx: number; obstacles: readonly LabelObstacle[] } }).o01NewtonClassroom
       : undefined;
     const flatContactPresentation=isFlatWedgeContact(p)
-      ? viewport as Viewport & { o01FlatContactChrome?: FlatContactChrome; o01FlatContactWideFont?:number }
+      ? viewport as Viewport & { o01FlatContactChrome?: FlatContactChrome; o01FlatContactWideFont?:number; o01FlatContactStoryRail?:boolean }
       : undefined;
     const flatContactChrome=flatContactPresentation?.o01FlatContactChrome;
     const flatContactWideFont=flatContactPresentation?.o01FlatContactWideFont;
@@ -433,7 +433,9 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     }else label('wavelength-control-rail',0,-1.47,wavelength,waveInk);
     const fitted=flatContactChrome&&drawFlatContactCaptions(ctx,labels,viewport,flatContactChrome,
       flatApparatusTop,flatPatternTop,obstacles,m.toY(-1.28));
-    if(!fitted)resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);
+    const storyRail=flatContactPresentation?.o01FlatContactStoryRail&&
+      drawFlatContactStoryRail(ctx,labels,viewport,obstacles,m.toY(-1.28),m.toX(-1.6),m.toX(1.6));
+    if(!fitted&&!storyRail)resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);
     ctx.restore();
   },
   formatFormulas: (state,p)=>{

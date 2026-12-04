@@ -1,0 +1,3 @@
+# O01 zero-angle generated Story rail candidate
+
+Current baseline `5db2ba296ca5be773dd19db4ef54caa77f50c9ee`. Original native failure [47414257723/15883481560](https://github.com/riyuewuxing/PhysForge/actions/runs/47414257723/artifacts/15883481560), 1280×720, Canvas 944×568. True x/mm ink y428.39–440.39 crossed amber rail centered at y432.32. Five real ticks stay y381.53–390.53. Candidate moves only axis ink after normal label resolution, in compact generated zero-angle Story. True rail/layers, physical camera, and tick locations remain unchanged. Three targeted Vitest files, 14/14. Native rerun is pending, no strict promotion; formula is a parallel disjoint change and not included.

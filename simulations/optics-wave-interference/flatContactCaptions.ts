@@ -98,3 +98,46 @@ export function drawFlatContactCaptions(ctx:CanvasRenderingContext2D,raw:readonl
     return true;
   }finally{ctx.restore();}
 }
+
+/** Shift only the resolved axis-name glyph above the actual wavelength rail.
+ * Resolved ticks, control and all other inks stay at their original anchors. */
+export function fitFlatContactStoryAxis(axis:Glyph,ticks:readonly Box[],others:readonly Box[],rail:Box):Glyph|null {
+  if(!finiteBox(axis.ink)||!finiteBox(rail)||!Number.isFinite(axis.y)||
+    ticks.length!==5||![...ticks,...others].every(finiteBox)||clears(axis.ink,rail))return null;
+  const upper=Math.max(...ticks.map(t=>t.bottom))+clearance, lower=rail.top-clearance;
+  if(lower-upper<axis.ink.bottom-axis.ink.top)return null;
+  const moved=translate(axis,axis.y+(upper+lower-axis.ink.top-axis.ink.bottom)/2);
+  return others.every(o=>clears(moved.ink,o))?moved:null;
+}
+
+/** Observer of the normal label layout, not a second collision resolver. */
+export function drawFlatContactStoryRail(ctx:CanvasRenderingContext2D,raw:readonly CanvasLabel[],viewport:Viewport,
+    obstacles:readonly LabelObstacle[],railY:number,railLeft:number,railRight:number):boolean{
+  ctx.save();
+  try {
+    const boxes=resolveLabelBoxes(raw,(text,font)=>{
+      ctx.font=font??'600 13px system-ui, sans-serif';
+      return ctx.measureText(text).width;
+    },viewport.width,viewport.height,obstacles);
+    if(boxes.some(b=>b.bgColor))return false;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    const glyphs=boxes.map(b=>{
+      ctx.font=b.font??'600 13px system-ui, sans-serif';
+      const t=ctx.measureText(b.text);
+      return {id:b.id,x:b.x,y:b.y,ink:{left:b.x-t.actualBoundingBoxLeft,right:b.x+t.actualBoundingBoxRight,
+        top:b.y-t.actualBoundingBoxAscent,bottom:b.y+t.actualBoundingBoxDescent}};
+    });
+    const axis=glyphs.find(g=>g.id==='axis');
+    if(!axis)return false;
+    // Six CSS pixels reserve the rendered rail's half stroke plus the
+    // physical pointer cue's interior; the underlying rail never moves.
+    const moved=fitFlatContactStoryAxis(axis,glyphs.filter(g=>/^tick-[0-4]$/.test(g.id)).map(g=>g.ink),
+      glyphs.filter(g=>g.id!=='axis').map(g=>g.ink),{left:railLeft,top:railY-6,right:railRight,bottom:railY+6});
+    if(!moved)return false;
+    for(const b of boxes){
+      ctx.font=b.font??'600 13px system-ui, sans-serif';ctx.fillStyle=b.color;
+      ctx.fillText(b.text,b.x,b.id==='axis'?moved.y:b.y);
+    }
+    return true;
+  }finally{ctx.restore();}
+}

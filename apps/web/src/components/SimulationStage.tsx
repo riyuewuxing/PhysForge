@@ -2257,6 +2257,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         pm.wedgeAngleDeg===0&&pm.defectMode==='flat'&&latestRef.current.presentationMode&&
         latestRef.current.activeFrameId==='ground'&&!requestedStoryDeckRef.current&&!userTransformedViewRef.current&&
         !showThreeRef.current&&scrub===null&&window.innerWidth>window.innerHeight;
+      // Generated flat-contact Story uses a different Canvas lane from the
+      // direct fullscreen lesson; only forward this flag to its own renderer.
+      const o01FlatContactStoryRail=p.meta.id==='optics-wave-interference'&&pm.mode==='thin-film-wedge'&&
+        pm.wedgeAngleDeg===0&&pm.defectMode==='flat'&&latestRef.current.presentationMode&&!!requestedStoryDeckRef.current&&
+        latestRef.current.activeFrameId==='ground'&&!userTransformedViewRef.current&&!showThreeRef.current&&
+        !masked&&scrub===null&&window.innerWidth<=1280&&window.innerHeight<=720;
       const o01FlatContactWideFont=o01DirectFlatContact&&!masked
         ? wideFlatContactCaptionFont(window.innerWidth,window.innerHeight):undefined;
       const o01FlatContactChrome=o01DirectFlatContact&&window.innerWidth<=1280&&window.innerHeight<=720
@@ -2325,6 +2331,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(o01FlatContactChrome ? { o01FlatContactChrome } : {}),
           ...(o01FlatContactWideFont ? { o01FlatContactWideFont } : {}),
+          ...(o01FlatContactStoryRail ? { o01FlatContactStoryRail } : {}),
           ...(inductionFallbackLabels ? { inductionFallbackLabels } : {}),
           ...(inductionIdealForceConnector ? { inductionIdealForceConnector } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
