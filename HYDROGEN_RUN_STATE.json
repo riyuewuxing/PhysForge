@@ -4,19 +4,24 @@
   "branch": "cloud/v4-chat-hydrogen-m10",
   "task_id": "PF-V4-H-M10-02",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-04T10:22:15Z",
-  "latest_product_sha": "905f3a87cdced67542d0843f0e83a4301f2043a8",
+  "updated_at_utc": "2026-12-04T10:47:10Z",
+  "latest_product_sha": "f0e8727ec3b9fb04afbbf137fcdd8673073ba04f",
   "last_evidence": [
-    "https://github.com/riyuewuxing/PhysForge/actions/runs/47312896156"
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47312896156",
+    "local-precheck:vitest-92/92-passed;typecheck-passed;chrome-4presets-64matrix-passed"
   ],
-  "completed": [],
+  "completed": [
+    "Periapsis sub-step scaling for v0Ratio < 1 (energy drift < 1e-6 over 20 orbits)",
+    "Mode-filtered getParamFields, v0Ratio step=0.01, velocity-tip handle & sqrt(2) label",
+    "Binary inertial-frame legend, wrapped legend obstacle & off-screen star obstacle",
+    "Local Chrome precheck across all 4 presets, boundaries, interactions, 3D & 4x2x2 matrix",
+    "Shared-component patch proposals documented for Sol in docs/V4_CHAT_HYDROGEN_M10_HANDOFF.md"
+  ],
   "remaining": [
-    "Parameter boundaries & initial-condition handles across all 4 M10 presets",
-    "Zoom/pan/reset/fullscreen-workbench/layers/referenceFrames/pause-step/measureTool/FBD & 2D-3D consistency audit and M10 fixes",
-    "64-grid classroom matrix, video keyframes, high-res originals review and targeted cloud capture",
-    "Independent cloud script and one-build-multi-check workflow on cloud/v4-chat-hydrogen-m10"
+    "Verify GitHub Actions v4-chat-hydrogen-m10.yml run (build + 4 preset matrix + WebM + artifacts)",
+    "Update HYDROGEN_RUN_STATE.json to STOPPED and finalize handoff with exact cloud run/artifact IDs"
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Audit M10 codebase, shared stage/3D interactions, parameter boundaries, and baseline tests"
+  "next_action": "Watch and verify GitHub Actions run for f0e8727ec3b9fb04afbbf137fcdd8673073ba04f"
 }
