@@ -1,0 +1,47 @@
+name: V4 Dot Luna-B E02 closed full simulations typecheck only
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e02-closed-capacitor']
+    paths:
+      - '.github/workflows/v4-dot-e02-closed-full-types.yml'
+permissions:
+  contents: read
+jobs:
+  full-simulations-typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify unchanged E02 source and the exact root-approved test-only blob
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:simulations/mech-kinematics-chase/stockBrakeWorksheet.test.ts)" = "257b4c0c85f6c1c8c20cce30760242a15cff89c6"
+          git diff --exit-code 5683f44c627e2c7af6fba363ad7fc4f0a80f8929 HEAD -- simulations/em-capacitor-millikan/
+          git diff --name-only 5683f44c627e2c7af6fba363ad7fc4f0a80f8929 HEAD | while IFS= read -r f; do
+            case "$f" in
+              simulations/mech-kinematics-chase/stockBrakeWorksheet.test.ts|.github/workflows/v4-dot-e02-closed-full-types.yml|.github/workflows/v4-dot-e02-closed-present.yml|scripts/requalification-e02-closed-presentation.mjs|docs/v4-luna-b-e02-closed-stock-receipt.md) ;;
+              *) echo "Unexpected delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Full simulations typecheck, without rebuilding or replaying any browser or file
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e02-closed-full-types
+          git rev-parse HEAD > artifacts/e02-closed-full-types/source.txt
+          pnpm --filter @physforge/simulations typecheck | tee artifacts/e02-closed-full-types/simulations-typecheck.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e02-closed-full-simulations-types
+          path: artifacts/e02-closed-full-types
+          retention-days: 14
+          if-no-files-found: error
