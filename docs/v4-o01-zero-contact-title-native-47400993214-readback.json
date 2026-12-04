@@ -10,7 +10,7 @@
   "oldRaw": 15817233267,
   "distArtifact": 15877275839,
   "dist": "1b17d87959f7f8349bf854ec6ea8f9ee945a9cb7d2c115000d65a87670d724c4",
-  "tests": "14/14 scoped optics, web typecheck, exact Pages build 647 devices files, gzip349324<350KiB",
+  "tests": "14/14 scoped optics, web typecheck, exact Pages build 647 deployed files, gzip349324<350KiB",
   "observed": {
     "beforeHeadlinesTitleOverlapCss": 16.32398,
     "afterHeadlinesTitleGapCss": 4,
@@ -20,10 +20,13 @@
       1024,
       576
     ],
-    "original4096": false,
     "phaseSameAtZero": true,
     "ticksStillSameRow": true,
-    "validUndefinedSpacingText": true
+    "validUndefinedSpacingText": true,
+    "nativeOriginalSize": [
+      2048,
+      1152
+    ]
   },
   "limits": "Only flat zero contact captions/tick gutter corrected. Possible visually tight x/mm and wavelength slider near each other retained for focused existing evidence read; standard input, projector and whole model untouched. No official signoff."
 }

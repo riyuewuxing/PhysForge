@@ -429,3 +429,9 @@
 ### M07 定态圆锥摆严格云端验收（单项）
 
 [原生验收](v4-m07-dot-steady-cone-strict-cloud-closure.json)：16 布局原图与既有交互、两完整周期实际原片、真实 SVG 和离线 1/60 同步，标题分母加明确括号；大屏原始暗底导引文字对比约 3.78→12.15。严格 **65/258（25.2%）**，剩余 **193**。不扩大到另五个 M07 预设、硬件或者全量 L3。
+
+### M03 双绳与 O01 零接触新增定向整改
+
+- M03 双绳的 [Story4](v4-m03-dot-dual-rope-story-native-layout.json)、[显式尺恢复](v4-m03-dot-dual-rope-ruler-native.json) 及[黑白原始导出](../simulations/mech-constrained-velocity/V4_M03_DUAL_LUNA_A_RECEIPT.md) 均有真实前后证据。默认图表、跟随、参数、终点、离线均保留原件；等待只补独立非默认通道，未加严格项。
+- O01 零角平行接触 [紧凑标题与五个刻度](v4-o01-zero-contact-title-native-47400993214-readback.json)：旧实图存在标题碰撞，原 16.32 CSS px 重叠复验为 4 px 净距；五刻度对齐、图场和物理轮廓维持。14/14 单测、真实 2048×1152 原图；非全模型验收。
+- E04 单杆电池 [未编辑的原始动画](v4-e04-dot-battery-native-video-47398841064-readback.json) 已读，493 真视频帧。另实查出紧凑标注和印刷正负极边界，专项线单独修复；本轮不计严格。
