@@ -116,6 +116,7 @@ export function makePattern(p:WaveOpticsParams,hex:string,widthPx:number,heightP
 // Shared physical apparatus cross-sections. Coordinates are display-world
 // units; horizontal scales are explicit, vertical film gaps exaggerated.
 export type OpticsApparatus={primitives:DiagramPrimitive[];kind:WaveOpticsParams['mode'];gapSamples?:{xMm:number;gapM:number;upperY:number;lowerY:number}[];slits?:{left:number;right:number}[];valid:boolean};
+export const flatContactTitle='理想平行接触 · h(x) ≡ 0';
 export function isFlatWedgeContact(p:WaveOpticsParams):boolean{
   return p.mode==='thin-film-wedge' && p.wedgeAngleDeg===0 && p.defectMode==='flat';
 }
@@ -141,7 +142,7 @@ export function makeOpticsApparatus(p:WaveOpticsParams):OpticsApparatus{
     // This ideal contact limit has no distinct thinner or thicker end.
     // A zero nominal angle with a local defect is not this same specimen.
     const zeroContact=isFlatWedgeContact(p);
-    text(cx,1.83,zeroContact?'理想平行接触 · h(x) ≡ 0':'劈尖剖面 · 厚度夸大');
+    text(cx,1.83,zeroContact?flatContactTitle:'劈尖剖面 · 厚度夸大');
     text(cx,1.52,'α='+p.wedgeAngleDeg.toFixed(3)+'°  n='+p.refractiveIndexN2.toFixed(2));
     text(cx,.46,'h(10 mm) = '+(mid.gapM*1e6).toFixed(2)+' μm');
     text(left+.18,.25,zeroContact?'左端':'薄端');text(right-.18,.25,zeroContact?'右端':'厚端');
