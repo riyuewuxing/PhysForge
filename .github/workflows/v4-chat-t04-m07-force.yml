@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: c219b5065df55c6ad3aa83cd2c74e9dcd2dba9ea
           persist-credentials: false
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
