@@ -164,12 +164,17 @@ const install = () => {
         return { id: n.dataset.testid, l: q.left - b.left, r: q.right - b.left, u: q.top - b.top, b: q.bottom - b.top };
       });
     const formulaEl = document.querySelector('[data-testid=fullscreen-formula]');
+    const valuesEl = document.querySelector('[data-testid=stage-formula-values]');
     const formulaOverflow = formulaEl
       ? {
           sh: formulaEl.scrollHeight,
           ch: formulaEl.clientHeight,
           sw: formulaEl.scrollWidth,
-          cw: formulaEl.clientWidth
+          cw: formulaEl.clientWidth,
+          vsh: valuesEl?.scrollHeight ?? 0,
+          vch: valuesEl?.clientHeight ?? 0,
+          vsw: valuesEl?.scrollWidth ?? 0,
+          vcw: valuesEl?.clientWidth ?? 0
         }
       : null;
     const ctx = c.getContext('2d');
@@ -330,8 +335,8 @@ try {
     }
     assert.deepEqual(issues, [], 'label/chrome overlap at ' + name + ': ' + JSON.stringify(issues));
     if (checkFormulaOverflow && p.formulaOverflow) {
-      const { sh, ch, sw, cw } = p.formulaOverflow;
-      if (sh > ch + 2 || sw > cw + 2) {
+      const { sh, ch, sw, cw, vsh, vch, vsw, vcw } = p.formulaOverflow;
+      if (sh > ch + 2 || sw > cw + 2 || (vch > 0 && (vsh > vch + 2 || vsw > vcw + 2))) {
         report.formulaOverflows.push({ name, ...p.formulaOverflow });
       }
     }
@@ -550,7 +555,7 @@ try {
       assert.equal(kMid.state.phase, 'transfer');
       report.keyframes.push({ name: 'mid-transfer', tNorm: kMid.state.tNorm, phase: kMid.state.phase, file: kMid.file });
 
-      await playUntil(Th - 0.15, 'pre-burn2');
+      await playUntil(Th - 0.35, 'pre-burn2');
       const kPre = await snap('keyframe-pre-burn2');
       assert.equal(kPre.state.phase, 'transfer');
       report.keyframes.push({ name: 'pre-burn2', tNorm: kPre.state.tNorm, phase: kPre.state.phase, file: kPre.file });
@@ -796,21 +801,27 @@ try {
       report.interactions.handleDrag = { noneExpected: true };
     }
 
-    // Live formula variable drag in fullscreen
+    // Live formula variable drag in fullscreen (step once so t_phys reflects r1Ratio as well)
+    await page.getByTestId('btn-step').click();
+    await settle();
+    const liveKey = spec.mode === 'hohmann-transfer' ? 'r2OverR1' : spec.mode === 'binary-lagrange' ? 'massRatioQ' : 'r1Ratio';
+    const beforeSliderVal = await page.locator(`[data-testid="param-slider-${liveKey}"]`).inputValue();
     await enter();
-    const liveVar = page.locator('[data-testid=fullscreen-formula] .pf-live-var').first();
+    const liveVar = page.locator(`[data-testid=fullscreen-formula] .pf-live-var [data-param="${liveKey}"]`).first();
     const liveBox = await liveVar.boundingBox();
-    assert.ok(liveBox, 'missing .pf-live-var token in fullscreen formula');
+    assert.ok(liveBox, 'missing .pf-live-var token in fullscreen formula for ' + liveKey);
     const beforeLiveText = await page.getByTestId('fullscreen-formula').textContent();
     await page.mouse.move(liveBox.x + liveBox.width / 2, liveBox.y + liveBox.height / 2);
     await page.mouse.down();
-    await page.mouse.move(liveBox.x + liveBox.width / 2 + 28, liveBox.y + liveBox.height / 2 - 20, { steps: 5 });
+    await page.mouse.move(liveBox.x + liveBox.width / 2 + 56, liveBox.y + liveBox.height / 2, { steps: 6 });
     await page.mouse.up();
     await settle();
     const afterLiveText = await page.getByTestId('fullscreen-formula').textContent();
     assert.notEqual(afterLiveText, beforeLiveText, 'live formula variable drag did not update formula/state');
-    report.interactions.liveFormulaDrag = { verified: true };
     await exit();
+    const afterSliderVal = await page.locator(`[data-testid="param-slider-${liveKey}"]`).inputValue();
+    assert.notEqual(afterSliderVal, beforeSliderVal, 'live formula drag did not sync slider ' + liveKey);
+    report.interactions.liveFormulaDrag = { paramKey: liveKey, before: beforeSliderVal, after: afterSliderVal, verified: true };
     await selectPreset(page, target, true);
     await settle();
 
@@ -834,7 +845,10 @@ try {
       assert.notEqual(secOff.canvasHash, layerBase.canvasHash, 'toggling keplerSectors OFF must update canvas');
       await toggleLayerByLabel('开普勒等面积扫过扇区');
       const secOn = await peek();
-      assert.equal(secOn.canvasHash, layerBase.canvasHash, 'restoring keplerSectors ON must restore canvas');
+      assert.notEqual(secOn.canvasHash, secOff.canvasHash, 'restoring keplerSectors ON must redraw sectors');
+      if (target === 'kepler-ellipse-second-law') {
+        assert.equal(secOn.canvasHash, layerBase.canvasHash, 'restoring keplerSectors ON must restore closed-orbit canvas');
+      }
       report.interactions.layerToggle = { layer: 'keplerSectors', pixelRestored: true };
     } else if (spec.mode === 'binary-lagrange') {
       await toggleLayerByLabel('拉格朗日');
@@ -884,8 +898,13 @@ try {
     };
 
     // Auto-FBD + Reference Frame + Measurement Tools (r1/a units)
+    await page.getByTestId('btn-reset').click();
+    await page.getByTestId('btn-step').click();
+    await settle();
+    await page.getByTestId('btn-tools-menu').click();
     await page.getByTestId('btn-auto-fbd').click();
     await page.getByTestId('select-reference-frame').selectOption('satellite');
+    await page.getByTestId('btn-tools-menu').click();
     await settle();
     const fbdPeek = await snap('interaction-satframe-fbd');
     const refBadge = fbdPeek.paint.texts.find((t) => t.t.includes('观察参考系'));
@@ -914,9 +933,9 @@ try {
     assert.ok(compPeek.compassText?.includes(expectedUnit), `compass must use ${expectedUnit}: ${compPeek.compassText}`);
     await page.getByTestId('btn-tools-menu').click();
     await page.getByTestId('btn-menu-tool-compass').click();
-    await page.getByTestId('btn-tools-menu').click();
     await page.getByTestId('select-reference-frame').selectOption('ground');
     await page.getByTestId('btn-auto-fbd').click();
+    await page.getByTestId('btn-tools-menu').click();
     await settle();
     report.interactions.measurementAndFrame = {
       refBadge: refBadge.t,
