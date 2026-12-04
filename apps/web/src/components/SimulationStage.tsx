@@ -2486,7 +2486,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           // Incline mass typography is visual only. Use scenario, not the live
           // mass value, so the tooltip does not jump during a legitimate drag.
           const inclineMassText = p.meta.id === 'builder-mechanics-lab' && pm.scenario === 'incline-slide' &&
-            h.id === 'mass-ratio' && vp.width >= 1650 && vp.height >= 850
+            h.id === 'mass-ratio' && vp.width >= 1400 && vp.height >= 850
             ? b4AtwoodTypography(vp.width, vp.height) : null;
           const paperHandleColor = currentTheme === 'projector'
             ? inductionForceHandle
