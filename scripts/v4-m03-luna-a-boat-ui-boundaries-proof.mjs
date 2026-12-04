@@ -23,7 +23,7 @@ const physical = (state) => ({
   xA: state?.xA, yA: state?.yA, xB: state?.xB, yB: state?.yB,
   vAx: state?.vAx, vAy: state?.vAy, angleDeg: state?.angleDeg,
   accelBoatMag: state?.accelBoatMag, ropeLength1M: state?.ropeLength1M,
-  geometryResidualM: state?.geometryResidualM, projectionResidual: state?.projectionResidual
+  geometryResidualM: state?.geometryResidualM, projSpeedDiff: state?.projSpeedDiff
 });
 const near = (actual, expected, tolerance, label) => assert.ok(
   Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance,
@@ -144,7 +144,7 @@ try {
   const state = await stateNow();
   near(view.width, box.width, 1, 'Canvas viewport width mapping');
   near(view.height, box.height, 1, 'Canvas viewport height mapping');
-  for (const key of ['xA', 'yA', 'geometryResidualM', 'projectionResidual']) {
+  for (const key of ['xA', 'yA', 'geometryResidualM', 'projSpeedDiff']) {
     assert.ok(Number.isFinite(state[key]), 'M03 current Canvas telemetry missing ' + key);
   }
   const ppm = 0.24 * Math.min(view.width, view.height) * view.scale;
