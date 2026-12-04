@@ -1,0 +1,351 @@
+name: V4 B4 compact native preset picker exact proof
+on:
+  push:
+    # Deliberate validation ref only; the isolated review ref does not run.
+    branches: ['cloud/verify-b4-cjk-compact-native-picker']
+    paths:
+      - '.github/workflows/v4-visual-requalification-b4-cjk-classroom-controls.yml'
+      - 'scripts/requalification-b4-no-system-cjk.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  positive:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/cloud/verify-b4-cjk-compact-native-picker'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: root
+            base: '/'
+            prior_artifact: '15790313463'
+            prior_dist: 115a5ceeb3b75abbba448f5e06772f6f9258f13eb4566dc0ee34ebcc418ad255
+            prior_report: 648d82f117eebc520217d404b2e3c4dd41c2e7322a31ccbdac3cfd76acb1e32c
+          - label: pages
+            base: '/PhysForge/'
+            prior_artifact: '15789687358'
+            prior_dist: 5364036555ff0c03b8721578b4434e624b9721f33a792d34a12326c3d866e526
+            prior_report: 7c8072541db56b864be227aaef1872404e41cf1d365c96bec6a47d15de2e2c9f
+    env:
+      PHYSFORGE_PRODUCT_SHA: 4cd3e6f3506650b8dd86dd8bad66b622a7fcbec1
+      PHYSFORGE_CJK_PRIOR_PRODUCT: 47f4a6373bd9e38ecbf7ebe45943e3abca8922e6
+      PHYSFORGE_CJK_MODE: expect-present-product
+      PHYSFORGE_CJK_CLASSROOM_COPY: '1'
+      PHYSFORGE_CJK_COMPACT_PICKER_PROOF: '1'
+      PRIOR_ROOT_OR_PAGES_DIST: ${{ matrix.prior_dist }}
+      PRIOR_ROOT_OR_PAGES_ARTIFACT: ${{ matrix.prior_artifact }}
+      PRIOR_ROOT_OR_PAGES_REPORT: ${{ matrix.prior_report }}
+      PHYSFORGE_CJK_BASE: ${{ matrix.base }}
+      PHYSFORGE_CJK_FAMILY: PhysForge B4 Classroom Han
+      PHYSFORGE_CJK_WOFF2_SHA256: 28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e
+      PHYSFORGE_CJK_NOTICE_SHA256: 408ae9c0594f509774d6a9f2ff18d45b0a5ccd38b30502701c885292195ffad7
+    steps:
+      - name: Initialize scoped evidence in runner temp
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/pf-b4-cjk-classroom"
+          mkdir -p "$out"
+          printf 'PHYSFORGE_CJK_EVIDENCE=%s\n' "$out" >> "$GITHUB_ENV"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # official v4
+        with:
+          ref: ${{ env.PHYSFORGE_PRODUCT_SHA }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # official v4
+        with:
+          version: 10.32.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # official v4
+        with:
+          node-version: 22.23.5
+          cache: pnpm
+      - name: Pin production source and install its frozen toolchain
+        id: deps
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$PHYSFORGE_CJK_EVIDENCE"
+          test "$(git rev-parse HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          test "$(git rev-parse HEAD^)" = "$PHYSFORGE_CJK_PRIOR_PRODUCT"
+          test "$(git rev-parse 'HEAD^{tree}')" = 'bf3372db77f37b74d870babf9ec3ec768fbf9345'
+          panel=apps/web/src/components/RightControlPanel.tsx
+          test "$(git diff --name-status --no-renames "$PHYSFORGE_CJK_PRIOR_PRODUCT" HEAD)" = $'M\t'"$panel"
+          test "$(git rev-parse "HEAD:$panel")" = '8f7a2b7c48933eeb0c85de0e4e9f0f3c5fc96f93'
+          printf '%s  %s\n' '0d2acafa22ed8cfb4bc3b93d2f527191f26a32d35ddd1ac27fb3144a90774e14' "$panel" | sha256sum -c -
+          grep -Fq '@media (min-width: 1600px) and (min-height: 850px)' apps/web/src/index.css
+          grep -Fq "WIDE_WORKBENCH_INSPECTOR = '(min-width: 1600px) and (min-height: 850px)'" "$panel"
+          git diff --exit-code HEAD --
+          {
+            printf 'product=%s\nworkflow=%s\nrun=%s\nattempt=%s\nbase=%s\n' "$PHYSFORGE_PRODUCT_SHA" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$PHYSFORGE_CJK_BASE"
+            printf 'parent=%s\nproductTree=%s\nwideComparison=STATIC_ONLY\nnode=%s\npnpm=%s\n' \
+              "$PHYSFORGE_CJK_PRIOR_PRODUCT" "$(git rev-parse 'HEAD^{tree}')" "$(node -v)" "$(pnpm -v)"
+            git diff --name-status --no-renames "$PHYSFORGE_CJK_PRIOR_PRODUCT" HEAD
+            sha256sum pnpm-lock.yaml scripts/requalification-b4-no-system-cjk.mjs apps/web/typography/b4-classroom-han.json
+          } > "$PHYSFORGE_CJK_EVIDENCE/source-and-tools.txt"
+          if ! pnpm install --frozen-lockfile >"$RUNNER_TEMP/pf-b4-cjk-pnpm.log" 2>&1; then
+            tail -n 35 "$RUNNER_TEMP/pf-b4-cjk-pnpm.log" | tee "$PHYSFORGE_CJK_EVIDENCE/dependencies.failed.tail"
+            exit 1
+          fi
+          node --check scripts/requalification-b4-no-system-cjk.mjs
+      - name: Independently build and fully hash the new selected base
+        id: witness
+        env:
+          VITE_BASE_PATH: ${{ matrix.base }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          if ! pnpm --filter @physforge/web build >"$RUNNER_TEMP/pf-b4-cjk-web.log" 2>&1; then
+            tail -n 40 "$RUNNER_TEMP/pf-b4-cjk-web.log" | tee "$PHYSFORGE_CJK_EVIDENCE/web-build.failed.tail"
+            exit 1
+          fi
+          tail -n 10 "$RUNNER_TEMP/pf-b4-cjk-web.log" > "$PHYSFORGE_CJK_EVIDENCE/web-build.tail"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {gzipSync} from 'node:zlib';
+          const e=process.env, root='apps/web/dist', stamp='t02-build-provenance.json';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const at=p=>path.join(root,p);
+          const read=p=>fs.readFileSync(at(p));
+          function walk(dir) {
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(x=>{
+              const full=path.join(dir,x.name), name=path.relative(root,full);
+              assert.ok(x.isDirectory()||x.isFile(),'dist has a non-regular object');
+              if(x.isDirectory())return walk(full);
+              const bytes=fs.readFileSync(full);
+              return [{path:name,bytes:bytes.length,sha256:hash(bytes)}];
+            });
+          }
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          assert.equal(source,e.PHYSFORGE_PRODUCT_SHA);
+          const base=e.PHYSFORGE_CJK_BASE;
+          assert.ok(['/', '/PhysForge/'].includes(base));
+          const files=walk(root), byName=new Map(files.map(x=>[x.path,x]));
+          assert.ok(!byName.has(stamp),'unexpected pre-existing provenance');
+          const entry=/<script\b[^>]*\btype=["']module["'][^>]*\bsrc=["']([^"']+\.js)["']/.exec(read('index.html').toString())?.[1];
+          assert.ok(entry?.startsWith(base+'assets/')&&byName.has(entry.slice(base.length)),'wrong actual built entry');
+          const entryGzipBytes=gzipSync(read(entry.slice(base.length))).length;
+          assert.ok(entryGzipBytes<350*1024,'established first-screen JS gzip limit exceeded');
+          const selected=files.filter(x=>/^assets\/physforge-b4-classroom-han-[a-z0-9_-]+\.woff2$/i.test(x.path));
+          assert.equal(selected.length,1,'expected one actual external hashed B4 WOFF2');
+          const font=selected[0];
+          assert.equal(font.bytes,46940);
+          assert.equal(font.sha256,e.PHYSFORGE_CJK_WOFF2_SHA256);
+          assert.equal(read(font.path).subarray(0,4).toString('ascii'),'wOF2');
+          const declared=JSON.parse(fs.readFileSync('apps/web/typography/b4-classroom-han.json','utf8'));
+          assert.equal(declared.family,e.PHYSFORGE_CJK_FAMILY);
+          assert.equal(declared.assets['src/fonts/physforge-b4-classroom-han.woff2'].sha256,font.sha256);
+          const notice=byName.get('licenses/physforge-b4-classroom-han.html');
+          assert.equal(notice?.sha256,e.PHYSFORGE_CJK_NOTICE_SHA256);
+          const worker=read('sw.js');
+          const list=/\bprecacheAndRoute\(\s*\[([\s\S]*?)\]\s*[,)]/.exec(worker.toString())?.[1];
+          assert.ok(list,'cannot inspect the generated Worker precache');
+          const seen=[...new Set([...list.matchAll(/(?:^|[,{])\s*(?:url|["']url["'])\s*:\s*["']([^"']+)["']/g)]
+            .map(m=>new URL(m[1],'https://physical-test.invalid'+base).pathname))];
+          assert.ok(seen.includes(base+font.path),'exact external WOFF2 is not precached');
+          assert.ok(seen.includes(base+notice.path),'exact font notice is not precached');
+          const precacheFiles=seen.map(p=>p.startsWith(base)?byName.get(decodeURIComponent(p.slice(base.length))):undefined);
+          const manifest=JSON.parse(read('manifest.webmanifest'));
+          assert.equal(manifest.scope,base); assert.equal(manifest.start_url,base);
+          const prov={source,run:e.GITHUB_RUN_ID,indexSha256:hash(read('index.html')),
+            distSha256:hash(JSON.stringify(files.map(x=>[x.path,x.sha256]))),entryGzipBytes};
+          assert.notEqual(prov.distSha256,e.PRIOR_ROOT_OR_PAGES_DIST,'new picker build must not recycle prior full dist bytes');
+          const serialized=JSON.stringify(prov,null,2);
+          fs.writeFileSync(at(stamp),serialized);
+          const write=(p,v)=>fs.writeFileSync(path.join(e.PHYSFORGE_CJK_EVIDENCE,p),JSON.stringify(v,null,2)+'\n');
+          fs.writeFileSync(path.join(e.PHYSFORGE_CJK_EVIDENCE,stamp),serialized);
+          const manifestPath=path.join(e.PHYSFORGE_CJK_EVIDENCE,'build-content-manifest.json');
+          write('build-content-manifest.json',{...prov,base,entry,files});
+          const manifestSha=hash(fs.readFileSync(manifestPath));
+          write('web-build-witness.json',{...prov,base,entry,workflowSource:e.GITHUB_SHA,runAttempt:e.GITHUB_RUN_ATTEMPT,
+            provenanceSha256:hash(serialized),fullContentManifestSha256:manifestSha,workerSha256:hash(worker),font,notice,
+            firstScreenGzipExclusiveLimit:350*1024,distBytes:files.reduce((sum,f)=>sum+f.bytes,0),
+            precacheCount:seen.length,precacheKnownBytes:precacheFiles.reduce((sum,f)=>sum+(f?.bytes??0),0),
+            precacheUnknownCount:precacheFiles.filter(f=>!f).length,proof:'BUILD_ONLY'});
+          fs.appendFileSync(e.GITHUB_ENV,'PHYSFORGE_CJK_WOFF2_PATH='+font.path+'\nPHYSFORGE_PRODUCT_DIST_SHA256='+prov.distSha256+'\n'+
+            'PHYSFORGE_CJK_BUILD_MANIFEST_PATH='+manifestPath+'\nPHYSFORGE_CJK_BUILD_MANIFEST_SHA256='+manifestSha+'\n');
+          console.log(JSON.stringify({source,base,distSha256:prov.distSha256,entryGzipBytes,font:font.path,precached:true}));
+          JS
+      - name: Prepare Latin-only host fonts and exact WOFF2 inspector
+        id: fontconfig
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/pf-b4-latin-only"
+          mkdir -p "$dir/fonts" "$dir/cache"
+          cp /usr/share/fonts/truetype/dejavu/DejaVuSans{,-Bold}.ttf "$dir/fonts/"
+          cat > "$dir/fonts.conf" <<EOF
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+          <fontconfig>
+            <dir>$dir/fonts</dir>
+            <cachedir>$dir/cache</cachedir>
+          </fontconfig>
+          EOF
+          FONTCONFIG_FILE="$dir/fonts.conf" fc-cache -f
+          chrome="$(command -v google-chrome)"
+          test -x "$chrome"
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 12), sys.version'
+          python3 -m venv "$RUNNER_TEMP/pf-b4-cjk-python"
+          cat > "$dir/font-wheels.txt" <<'REQ'
+          fonttools==4.61.1 --hash=sha256:10d88e55330e092940584774ee5e8a6971b01fc2f4d3466a1d6c158230880796 --hash=sha256:17d2bf5d541add43822bcf0c43d7d847b160c9bb01d15d5007d84e2217aaa371
+          Brotli==1.2.0 --hash=sha256:072e7624b1fc4d601036ab3f4f27942ef772887e876beff0301d261210bca97f
+          REQ
+          "$RUNNER_TEMP/pf-b4-cjk-python/bin/python" -m pip install --quiet --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes -r "$dir/font-wheels.txt"
+          printf '%s\n' "$RUNNER_TEMP/pf-b4-cjk-python/bin" >> "$GITHUB_PATH"
+          printf 'FONTCONFIG_FILE=%s\nPLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=%s\n' "$dir/fonts.conf" "$chrome" >> "$GITHUB_ENV"
+          {
+            google-chrome --version
+            "$RUNNER_TEMP/pf-b4-cjk-python/bin/python" -c 'import fontTools,brotli; print("fontTools",fontTools.__version__,"Brotli",brotli.__version__)'
+            FONTCONFIG_FILE="$dir/fonts.conf" fc-list -f '%{family}\n' | sed -n '1,8p'
+          } >> "$PHYSFORGE_CJK_EVIDENCE/source-and-tools.txt"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # exact validation harness
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          path: .b4-cjk-proof
+          persist-credentials: false
+          sparse-checkout: scripts/requalification-b4-no-system-cjk.mjs
+          sparse-checkout-cone-mode: false
+      - name: Bind and check the validation-only browser harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          test "$(git -C .b4-cjk-proof rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C .b4-cjk-proof rev-parse HEAD^)" = "$PHYSFORGE_PRODUCT_SHA"
+          paths=$(git -C .b4-cjk-proof diff --name-only --no-renames HEAD^ HEAD | LC_ALL=C sort)
+          test "$paths" = "$(printf '%s\n' '.github/workflows/v4-visual-requalification-b4-cjk-classroom-controls.yml' 'scripts/requalification-b4-no-system-cjk.mjs')"
+          script=scripts/requalification-b4-no-system-cjk.mjs
+          git -C .b4-cjk-proof show "HEAD:$script" | cmp - ".b4-cjk-proof/$script"
+          printf '%s  %s\n' '9872b47f6ea2fc481ae03e69926a622b303a85e974fb500e05b9c0e4759f7333' ".b4-cjk-proof/$script" | sha256sum -c -
+          sha256sum ".b4-cjk-proof/$script" >> "$PHYSFORGE_CJK_EVIDENCE/source-and-tools.txt"
+          node --check ".b4-cjk-proof/$script"
+      - name: Check six trusted native options and complete wrapped Atwood title offline
+        id: browser
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence=artifacts/requalification-b4-no-system-cjk
+          mkdir -p "$evidence"
+          set +e
+          node .b4-cjk-proof/scripts/requalification-b4-no-system-cjk.mjs 2>&1 | tee "$evidence/workflow.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          test "${statuses[1]}" = 0
+          export COMPACT_BROWSER_EXIT="${statuses[0]}"
+          set +e
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const e=process.env, out='artifacts/requalification-b4-no-system-cjk';
+          const pass='COMPACT_NATIVE_PICKER_STOPPED_ORIGIN_SCOPE_PASS';
+          const originalList=[];
+          const receipt={scope:'B4 native selected text and Atwood complete attributed title, 1280x720 stopped-origin Chromium only',
+            status:'NO_BROWSER_RECEIPT',browserExit:Number(e.COMPACT_BROWSER_EXIT),originals:originalList,
+            fullClassroomPass:false,wideComparison:'STATIC_ONLY',standalonePackagingCurrentProduct:'NOT_RUN',
+            standaloneCjkPositive:'NOT_RUN'};
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const verifyPng=v=>{
+            assert.match(v.file,/^offline-compact-[a-z0-9-]+-page\.png$/);
+            assert.deepEqual(v.dimensions,[1280,720]);
+            const b=fs.readFileSync(out+'/'+v.file);
+            assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+            assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[1280,720]);
+            assert.equal(b.length,v.bytes);assert.equal(hash(b),v.sha256);
+            originalList.push(v);
+          };
+          try {
+            const raw=fs.readFileSync(out+'/report.json'), r=JSON.parse(raw);
+            receipt.status=r.status;receipt.errors=r.errors;receipt.reportSha256=hash(raw);
+            receipt.product=r.product;receipt.productDelta=r.productDelta;receipt.prior=r.reusedColdEvidence;
+            receipt.priorBlockedPicker=r.priorBlockedPicker;
+            const o=r.phases.cachedOffline, q=o?.compactPicker;
+            for(const row of q?.cases??[])verifyPng(row.original);
+            if(q?.fullAtwood?.original)verifyPng(q.fullAtwood.original);
+            receipt.cases=(q?.cases??[]).map(x=>({id:x.spec.id,copy:x.live?.selectedCopy,expected:x.spec.glyphs,
+              approved:x.inspect?.nativeTextApprovedGlyphs??null,inner:x.inspect?.innerGeometry??null,fullFits:x.nativeFullTextFits===true}));
+            receipt.fullAtwood=q?.fullAtwood?{opened:q.fullAtwood.opened,approved:q.fullAtwood.fullGlyphProof?.approved??null,
+              wrappedLineCount:q.fullAtwood.wrappedLineCount??null,closedAgainByKeyboard:q.fullAtwood.closedAgainByKeyboard===true}:null;
+            receipt.widthPassed=q?.widthPassed===true;
+            if (receipt.browserExit===0) {
+              assert.equal(r.status,pass);assert.equal(r.compactPickerProof,true);
+              assert.equal(r.mode,'expect-present-product');assert.equal(r.strict,false);
+              assert.equal(r.product.source,e.PHYSFORGE_PRODUCT_SHA);assert.equal(r.product.run,e.GITHUB_RUN_ID);
+              assert.equal(r.product.base,e.PHYSFORGE_CJK_BASE);assert.equal(r.product.distSha256,e.PHYSFORGE_PRODUCT_DIST_SHA256);
+              assert.notEqual(r.product.distSha256,e.PRIOR_ROOT_OR_PAGES_DIST);
+              assert.equal(r.productDelta.parent,e.PHYSFORGE_CJK_PRIOR_PRODUCT);assert.equal(r.productDelta.changedPathCount,1);
+              assert.equal(r.productDelta.fullContentManifestSha256,e.PHYSFORGE_CJK_BUILD_MANIFEST_SHA256);
+              assert.equal(hash(fs.readFileSync(e.PHYSFORGE_CJK_BUILD_MANIFEST_PATH)),r.productDelta.fullContentManifestSha256);
+              assert.equal(r.approvedFont.sha256,e.PHYSFORGE_CJK_WOFF2_SHA256);
+              assert.equal(r.approvedFont.path,e.PHYSFORGE_CJK_BASE+e.PHYSFORGE_CJK_WOFF2_PATH);
+              assert.equal(r.systemProfile.systemHanMapped,0);
+              assert.equal(r.reusedColdEvidence.run,47239252026);assert.equal(r.reusedColdEvidence.coldCaseRerun,false);
+              assert.equal(r.reusedColdEvidence.artifact,Number(e.PRIOR_ROOT_OR_PAGES_ARTIFACT));
+              assert.equal(r.reusedColdEvidence.reportSha256,e.PRIOR_ROOT_OR_PAGES_REPORT);
+              assert.ok(!('cold' in r.phases),'previous stage evidence must not be duplicated');
+              assert.ok(o.originStopped&&o.freshChromiumProcess&&o.httpCacheDisabled&&o.targetOfflineEmulation);
+              assert.deepEqual(o.outside,[]);assert.deepEqual(o.errors,[]);
+              assert.equal(o.worker.online,false);assert.equal(o.originRequestDelta,0);
+              assert.equal(o.actualFontResponse.path,r.approvedFont.path);
+              assert.equal(o.actualFontResponse.status,200);assert.equal(o.actualFontResponse.worker,true);
+              assert.ok(o.cache.length&&o.cache.every(x=>x.sha256===r.approvedFont.sha256&&x.bytes===46940));
+              assert.equal(q.captureBeforeGlyphAssertions,true);assert.equal(q.fullClassroomPass,false);
+              assert.equal(q.widthPassed,true);assert.equal(originalList.length,7);
+              assert.equal(new Set(originalList.map(v=>v.sha256)).size,7,'distinct actual workbench captures expected');
+              const expectations=[
+                ['elastic-equal-mass','1. 等质量弹性碰撞',7],['inelastic-collision','2. 完全非弹性碰撞',7],
+                ['incline-slide-impact','3. 斜面滑块撞击',6],['newtons-cradle-chain','4. 多球连锁动量传递',8],
+                ['atwood-udwadia-analytical','5. 阿特伍德机张力',7],['ideal-spring-oscillator','6. 理想弹簧振子',6],
+              ];
+              assert.deepEqual(receipt.cases.map(x=>[x.id,x.copy,x.approved]),expectations);
+              assert.ok(receipt.cases.every(x=>x.fullFits&&x.expected===x.approved&&x.inner.scrollWidth<=x.inner.clientWidth));
+              assert.equal(q.fullAtwood.opened.text,'5. 阿特伍德机精确约束与张力求解 (Udwadia-Kalaba)');
+              assert.equal(q.fullAtwood.fullGlyphProof.approved,14);assert.equal(q.fullAtwood.summaryGlyphProof.approved,4);
+              assert.ok(q.fullAtwood.noClipping&&q.fullAtwood.wrappedLineCount>=2&&q.fullAtwood.closedAgainByKeyboard);
+            } else assert.notEqual(r.status,pass,'failed runtime cannot claim the compact native picker scope passed');
+          } catch(e) {
+            receipt.archiveValidationError=String(e.message??e);
+            process.exitCode=1;
+          } finally {
+            fs.writeFileSync(e.PHYSFORGE_CJK_EVIDENCE+'/native-compact-picker-proof.json',JSON.stringify(receipt,null,2)+'\n');
+          }
+          JS
+          archive_status=$?
+          set -e
+          if [[ "${statuses[0]}" != 0 ]]; then exit "${statuses[0]}"; fi
+          exit "$archive_status"
+      - name: Preserve scoped results including failed or blocked steps
+        if: always()
+        env:
+          WEB_BUILD: ${{ steps.witness.outcome }}
+          BROWSER_RESULT: ${{ steps.browser.outcome }}
+          STANDALONE_BUILD: NOT_RUN_CURRENT_PRODUCT
+        shell: bash
+        run: |
+          set -euo pipefail
+          PHYSFORGE_CJK_EVIDENCE="${PHYSFORGE_CJK_EVIDENCE:-$RUNNER_TEMP/pf-b4-cjk-classroom}"
+          mkdir -p "$PHYSFORGE_CJK_EVIDENCE"
+          printf 'product=%s\nworkflow=%s\nrun=%s\nbase=%s\nbuild=%s\nbrowser=%s\nstandalonePackaging=%s\nstandaloneCjkPositive=NOT_RUN\n' \
+            "$PHYSFORGE_PRODUCT_SHA" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$PHYSFORGE_CJK_BASE" "$WEB_BUILD" "$BROWSER_RESULT" "$STANDALONE_BUILD" \
+            > "$PHYSFORGE_CJK_EVIDENCE/workflow-status.txt"
+          if [[ -d artifacts/requalification-b4-no-system-cjk ]]; then
+            cp -a artifacts/requalification-b4-no-system-cjk "$PHYSFORGE_CJK_EVIDENCE/browser"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # official v4
+        if: always()
+        with:
+          name: v4-B4-cjk-compact-native-picker-${{ matrix.label }}
+          path: ${{ runner.temp }}/pf-b4-cjk-classroom/
+          if-no-files-found: error
+          retention-days: 14
