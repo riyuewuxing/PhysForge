@@ -38,7 +38,10 @@ try{
      await context.addInitScript(()=>{
        const orig=CanvasRenderingContext2D.prototype.fillText;
        CanvasRenderingContext2D.prototype.fillText=function(t,...args){
-         if(this.canvas.dataset.testid==='simulation-canvas'&&String(t).startsWith('随动参考系锁定:'))window.pfActualFrameBadge=String(t);
+         if(this.canvas.dataset.testid==='simulation-canvas'){
+           if(String(t).startsWith('随动参考系锁定:'))window.pfActualFrameBadge=String(t);
+           if(/^(β|θ|x₀)=/.test(String(t)))window.pfHandlePaint={text:String(t),x:args[0],y:args[1],font:this.font,width:this.measureText(String(t)).width};
+         }
          return orig.call(this,t,...args);
        };
      });
@@ -146,6 +149,24 @@ try{
      c.checks.groundRestored={state:await state(),view:await view()};
      await photo('reference-ground.png');
      await reset();c.checks.reset={state:await state(),chart:await chart()};
+     if(index===0&&key!=='m01'){
+       await page.getByTestId('btn-fullscreen-speech').click();await settle();
+       const paint=()=>page.evaluate(()=>window.pfHandlePaint);
+       const low=await paint();assert.ok(low?.font.includes('11px'),'missing baseline actual handle paint');
+       await page.setViewportSize({width:3840,height:2160});await settle();
+       const high=await paint(),v=await view();assert.equal(v.width,3840);assert.equal(v.height,2160);
+       assert.ok(high?.font.includes('33px'),'4K idle handle font '+JSON.stringify(high));
+       const rect=await canvas.boundingBox();assert.ok(rect);
+       const anchor=key==='m08'?{x:high.x+high.width/2,y:high.y+36}:{x:high.x-30,y:high.y-12};
+       // Actual pointer is beyond the old 14px radius but within the scaled hit radius.
+       await page.mouse.move(rect.x+anchor.x+20,rect.y+anchor.y);await settle();
+       const hover=await paint();assert.ok(hover?.font.includes('36px'),'4K actual hover paint '+JSON.stringify(hover));
+       assert.deepEqual(await state(),initial,'hover changed physical state');
+       await photo('4k-handle-hover.png');
+       await page.mouse.move(rect.x+v.width*.48,rect.y+v.height*.85);await settle();
+       await photo('4k-handle-idle.png');c.checks.classroomHandle={low,high,hover,anchor};
+       await page.getByTestId('btn-exit-fullscreen-speech').click();await page.setViewportSize({width:1280,height:720});await settle();
+     }
      // A single compact high-DPR representative per model; not a claim of
      // physical iPad/GPU/whole cartesian coverage.
      if(index===0){

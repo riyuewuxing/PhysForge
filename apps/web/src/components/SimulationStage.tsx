@@ -114,6 +114,12 @@ const LazyThreeStage = React.lazy(() =>
 );
 
 
+// Match the local classroom mark size only for the two audited model handles.
+// World positions and drag-to-parameter transforms remain unchanged.
+function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):number {
+  return modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
+}
+
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
 
 function isM11StockComparisonBeat(
@@ -929,9 +935,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(key!==workbenchFitKeyRef.current){
           // Measure fixed-pixel handle text only when the automatic camera is recomputed.
           const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[];
-          ctx.save();ctx.font='bold 12px sans-serif';
-          const content=handles.map(h=>({x:h.position.x,y:h.position.y,leftPx:-15,
-            rightPx:15+ctx.measureText(h.label).width,topPx:-16,bottomPx:16}));
+          const hm=classroomHandleMark(p.meta.id,v);
+          ctx.save();ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
+          const content=handles.map(h=>({x:h.position.x,y:h.position.y,leftPx:-15*hm,
+            rightPx:15*hm+ctx.measureText(h.label).width,topPx:-16*hm,bottomPx:16*hm}));
           ctx.restore();
           // M02 triangle force labels are fixed-pixel text beside the vector,
           // not world-sized glyphs. Reserve their rightward envelope explicitly.
@@ -2000,23 +2007,27 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // the host. Keep both idle and hover slots free for visible handles so
       // a hover does not cause the surrounding labels to jump.
       const hostLabelObstacles: LabelObstacle[] = [];
-      if(p.meta.id==='mech-dynamic-equilibrium'&&!masked){
+      if((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation')&&!masked){
+        const hm=classroomHandleMark(p.meta.id,vp),springHandle=p.meta.id==='mech-spring-separation';
         const box=(left:number,top:number,right:number,bottom:number)=>hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
         ctx.save();
         for(const h of (p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[]){
           const idle=h.showWhenIdle!==false;
           if(!idle&&h.id!==hoveredHandleIdRef.current)continue;
           const s=worldToScreen(h.position.x,h.position.y,vp);
-          box(s.x-18,s.y-18,s.x+18,s.y+18);
+          box(s.x-18*hm,s.y-18*hm,s.x+18*hm,s.y+18*hm);
           if(idle){
-            ctx.font='bold 11px sans-serif';
-            box(s.x+6,s.y-12,s.x+14+ctx.measureText(h.label).width,s.y+10);
+            ctx.font='bold '+Math.round(11*hm)+'px sans-serif';
+            const tw=ctx.measureText(h.label).width;
+            const lx=springHandle?Math.max(6,Math.min(vp.width-tw-6,s.x-tw/2)):s.x+10*hm;
+            const ly=s.y+(springHandle?-12:4)*hm;
+            box(lx-4*hm,ly-14*hm,lx+tw+4*hm,ly+4*hm);
           }
-          ctx.font='bold 12px sans-serif';
-          const width=ctx.measureText(h.label).width+14;
-          const x=Math.max(6,Math.min(vp.width-width-6,s.x+14));
-          const y=Math.max(18,Math.min(vp.height-8,s.y-16));
-          box(x-4,y-17,x+width+4,y+13);
+          ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
+          const width=ctx.measureText(h.label).width+14*hm;
+          const x=Math.max(6*hm,Math.min(vp.width-width-6*hm,s.x+14*hm));
+          const y=Math.max(18*hm,Math.min(vp.height-8*hm,s.y-16*hm));
+          box(x-4*hm,y-17*hm,x+width+4*hm,y+13*hm);
         }
         ctx.restore();
       }
@@ -2096,7 +2107,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
-          ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...(p.meta.id==='mech-dynamic-equilibrium'?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
+          ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation')?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
       // An acknowledgement is produced only after the real selector drawing call.
@@ -2158,6 +2169,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // V2 画布直操手柄渲染
       if (!masked && v2.getControlHandles) {
         const handles = v2.getControlHandles(drawState, pm);
+        const hm=classroomHandleMark(p.meta.id,vp);
         ctx.save();
         for (const h of handles) {
           const sPos = worldToScreen(h.position.x, h.position.y, vp);
@@ -2197,17 +2209,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           if (showHandle && hovered) {
             ctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
             ctx.shadowColor = h.color ?? '#38bdf8';
-            ctx.shadowBlur = 18;
+            ctx.shadowBlur = 18*hm;
             ctx.beginPath();
-            ctx.arc(sPos.x, sPos.y, 15, 0, Math.PI * 2);
+            ctx.arc(sPos.x, sPos.y, 15*hm, 0, Math.PI * 2);
             ctx.fill();
             ctx.shadowBlur = 0;
           }
           if (showHandle && h.origin) {
             const sOrig = worldToScreen(h.origin.x, h.origin.y, vp);
-            ctx.setLineDash([4, 3]);
+            ctx.setLineDash([4*hm, 3*hm]);
             ctx.strokeStyle = handleColor;
-            ctx.lineWidth = 1.6;
+            ctx.lineWidth = 1.6*hm;
             ctx.beginPath();
             ctx.moveTo(sOrig.x, sOrig.y);
             ctx.lineTo(sPos.x, sPos.y);
@@ -2217,9 +2229,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           if (showHandle) {
             ctx.fillStyle = handleColor;
             ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2*hm;
             ctx.beginPath();
-            ctx.arc(sPos.x, sPos.y, hovered ? 9 : 7, 0, Math.PI * 2);
+            ctx.arc(sPos.x, sPos.y, (hovered ? 9 : 7)*hm, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
             if (inductionForceReadout) {
@@ -2231,7 +2243,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ctx.textAlign = 'left';
               ctx.textBaseline = 'alphabetic';
             } else {
-              ctx.font = hovered ? 'bold 12px sans-serif' : 'bold 11px sans-serif';
+              ctx.font = 'bold '+Math.round((hovered?12:11)*hm)+'px sans-serif';
               if(inboardCaption){ctx.textAlign='left';ctx.textBaseline='alphabetic';}
             }
           }
@@ -2253,23 +2265,23 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (p.meta.id === 'optics-wave-interference' && h.id === 'wavelength-tune')
           );
           if (showHandle && hovered) {
-            const labelWidth = inboardCaption?.hover.width ?? (ctx.measureText(h.label).width + 14);
-            const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14;
-            const labelX = inboardCaption?.hover.left ?? Math.max(6, Math.min(vp.width - labelWidth - 6, preferredLabelX));
-            const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? atwoodMassText?.massHoverHeight ?? 22;
+            const labelWidth = inboardCaption?.hover.width ?? (ctx.measureText(h.label).width + 14*hm);
+            const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14*hm;
+            const labelX = inboardCaption?.hover.left ?? Math.max(6*hm, Math.min(vp.width - labelWidth - 6*hm, preferredLabelX));
+            const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? atwoodMassText?.massHoverHeight ?? 22*hm;
             const labelCenterY = inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
               ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2,
                 sPos.y - inductionForceReadout.bottomRise - labelHeight / 2))
               : atwoodMassText
                 ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2, sPos.y - 18))
-                : Math.max(18, Math.min(vp.height - 8, sPos.y - 16)) - 2;
+                : Math.max(18*hm, Math.min(vp.height - 8*hm, sPos.y - 16*hm)) - 2*hm;
             ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
             ctx.beginPath();
-            ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6);
+            ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6*hm);
             ctx.fill();
             ctx.fillStyle = h.color ?? '#7dd3fc';
             ctx.textBaseline = 'middle';
-            ctx.fillText(h.label, inboardCaption?.hover.textX ?? labelX + 7, labelCenterY);
+            ctx.fillText(h.label, inboardCaption?.hover.textX ?? labelX + 7*hm, labelCenterY);
             ctx.textBaseline = 'alphabetic';
           } else if (showHandle && !redundantAnchoredLabel) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
@@ -2287,12 +2299,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const lengthClearance=turntableLengthLabel?Math.max(20,.065*Number(pm.pendulumLength)*getPixelsPerMeter(vp)+12):10;
             const labelX = turntableLengthLabel?Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+lengthClearance)):axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
-              labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10;
+              labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10*hm;
             const labelY = turntableLengthLabel?Math.max(14,Math.min(vp.height-6,sPos.y+4)):inductionForceReadout
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
               : axisHandleLabel
                 ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
-                : sPos.y + (atwoodMassText?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12 : 4));
+                : sPos.y + (atwoodMassText?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12*hm : 4*hm));
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
             ctx.fillText(h.label, inboardCaption?.idle.x ?? labelX, inboardCaption?.idle.y ?? labelY);
@@ -3356,7 +3368,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 const handles = v2.getControlHandles(state, latestRef.current.params);
                 for (const h of handles) {
                   const hs = worldToScreen(h.position.x, h.position.y, effectiveVp);
-                  if (Math.hypot(hs.x - sx, hs.y - sy) <= 14) {
+                  if (Math.hypot(hs.x - sx, hs.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp)) {
                     canvas.setPointerCapture?.(e.pointerId);
                     dragModeRef.current = { kind: 'handle', handle: h };
                     hoveredHandleIdRef.current = h.id;
@@ -3424,7 +3436,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   nearestId = v2.getControlHandles(state, latestRef.current.params)
                     .find((handle) => {
                       const handleScreen = worldToScreen(handle.position.x, handle.position.y, effectiveVp);
-                      return Math.hypot(handleScreen.x - sx, handleScreen.y - sy) <= 14;
+                      return Math.hypot(handleScreen.x - sx, handleScreen.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp);
                     })?.id ?? null;
                 }
                 if (nearestId !== hoveredHandleIdRef.current) {
