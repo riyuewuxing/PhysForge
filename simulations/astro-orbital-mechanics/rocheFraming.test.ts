@@ -110,8 +110,12 @@ describe('M10 closed Kepler cutoff & time semantics', () => {
     expect(snap.tNorm).toBeCloseTo(2.4, 12);
     expect(snap.tPhysicalS).toBeCloseTo(obs.tPhysicalS!, 12);
     const formulas = astroOrbitalMechanicsPlugin.formatFormulas!(s, base);
-    expect(formulas[0]!.substitutedLatex).toContain('\\tau&=2.400');
-    expect(formulas[0]!.substitutedLatex).toContain('t_{\\rm phys}&=');
+    expect(formulas[0]!.substitutedLatex).toContain('\\tau=2.400');
+    expect(formulas[0]!.substitutedLatex).toContain('t_{\\rm phys}=');
+    expect(formulas[2]?.id).toBe('kepler-area');
+    expect(formulas[2]!.substitutedLatex).toContain('A_{n-1}/r_1^2=');
+    expect(formulas[2]!.substitutedLatex).toContain('A_n/r_1^2=');
+    expect(formulas[2]!.substitutedLatex).not.toContain('\\\\');
 
     const solar = resolvePluginParams(astroOrbitalMechanicsPlugin.paramSchema, {
       ...astroOrbitalPresets[2]!.params,
@@ -125,6 +129,6 @@ describe('M10 closed Kepler cutoff & time semantics', () => {
     expect(obsSolar.tNorm).toBeCloseTo(1.0, 12);
     expect(obsSolar.tPhysicalS).toBeGreaterThan(5e6);
     const solarFormulas = astroOrbitalMechanicsPlugin.formatFormulas!(ss, solar);
-    expect(solarFormulas[0]!.substitutedLatex).toContain('t_{\\rm phys}&=');
+    expect(solarFormulas[0]!.substitutedLatex).toContain('t_{\\rm phys}=');
   });
 });
