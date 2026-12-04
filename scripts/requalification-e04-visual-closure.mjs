@@ -286,7 +286,8 @@ try{
     report.photos[restoredCanvasFile]=restoredHash;
     const restoreDiff=await compareCanvasPixels('visible-'+index);
     const restoreVsHiddenDiff=await compareCanvasPixels('hidden-'+index);
-    assert.equal(restoreDiff.visibleUnobscuredChangedPixels,0,'restoring layer exactly restores every pixel in the unobscured canvas scene: '+label+' '+JSON.stringify(restoreDiff));
+    // PNG file-byte identity is not a rendered-image equality oracle. Compare the decoded RGBA surface itself.
+    assert.equal(restoreDiff.totalChangedPixels,0,'restoring layer exactly restores every decoded canvas pixel: '+label+' '+JSON.stringify(restoreDiff));
     assert.ok(restoreVsHiddenDiff.visibleUnobscuredChangedPixels>0,'restoring layer makes visible scene pixels reappear: '+label);
     const restoredFile='E04-layer-'+index+'-restored-1280x720.png';
     report.photos[restoredFile]=digest(await page.screenshot({path:path.join(out,restoredFile)}));
