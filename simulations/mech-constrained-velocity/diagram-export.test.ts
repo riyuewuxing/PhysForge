@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderDiagramToSvg, resolvePluginDiagramIR } from '@physforge/export-studio';
+import { renderDiagramToSvg, resolvePluginDiagramIR } from '../../packages/export-studio/src/index.js';
 import type { DiagramPrimitive, ParamRecord, SimulationPlugin } from '@physforge/sim-sdk';
 import { createInitialState, type ConstrainedVelocityParams } from './engine.js';
 import { mechConstrainedVelocityPlugin } from './plugin.js';
