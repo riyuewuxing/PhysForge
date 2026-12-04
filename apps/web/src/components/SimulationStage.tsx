@@ -578,7 +578,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const atomicFitKeyRef=useRef('');
   const b1FitAtRef=useRef(-Infinity);
   const m11StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number } | null>(null);
-  const m03LadderStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number } | null>(null);
+  const m03StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number } | null>(null);
   const m11BobStudioCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; fit: BobStudioLayout } | null>(null);
   const workbenchFitKeyRef=useRef('');
   const workbenchLaneRef=useRef<number|null>(null);
@@ -599,7 +599,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     baseScaleRef.current = Math.max(1e-6, initialCamera.scale);
     userTransformedViewRef.current = false;
     m11StockStoryCameraRef.current = null;
-    m03LadderStoryCameraRef.current = null;
+    m03StockStoryCameraRef.current = null;
     workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
     cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
@@ -1132,36 +1132,41 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
-    // The generated ladder beat inherits a taller velocity construction than
-    // the boat. Refit only its plain stock camera against the actual Story lane.
+    // Only the stock ladder and wide wedge beats need a separate HUD-aware
+    // lane. Authored cameras and a teacher's manual view still take precedence.
     const constrainedDeck = p.meta.id === 'mech-constrained-velocity' ? requestedStoryDeckRef.current : undefined;
     const constrainedBeat = constrainedDeck && constrainedDeck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
-    const ladderStockStory = constrainedDeck?.modelId === p.meta.id &&
-      constrainedDeck.id === 'mech-constrained-velocity:presets' &&
+    const constrainedStockVariant =
       constrainedBeat?.id === 'ladder-sliding-wall' && pm.mode === 'ladder-wall' &&
-      Number(pm.heightOrLength) === 3 && Number(pm.initialAngleDeg) === 55 &&
+      Number(pm.heightOrLength) === 3 && Number(pm.initialAngleDeg) === 55 ? 'ladder' :
+      constrainedBeat?.id === 'wedge-vertical-rod' && pm.mode === 'wedge-rod' &&
+      Number(pm.heightOrLength) === 2 && Number(pm.initialAngleDeg) === 37 &&
+      Number(pm.driveSpeed) === 2 && viewportRef.current.width >= 1600 &&
+      viewportRef.current.width > viewportRef.current.height ? 'wedge' : null;
+    const constrainedStockStory = constrainedStockVariant !== null &&
+      constrainedDeck?.modelId === p.meta.id && constrainedDeck.id === 'mech-constrained-velocity:presets' &&
       latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' &&
       !showThreeRef.current && scrub === null && !storyCameraTweenRef.current && !userTransformedViewRef.current &&
       constrainedDeck.beats.length === p.presets.length &&
       constrainedDeck.beats.every((beat, i) => beat.id === p.presets[i]?.id &&
         beat.title === p.presets[i]?.name && beat.caption === beat.title &&
         !beat.camera && beat.simAction === 'reset-pause' && beat.paramTweenMs === 0);
-    const previousLadderStory = m03LadderStoryCameraRef.current;
-    const applyLadderStoryCamera = (camera: CameraTransform, zoomBase: number) => {
+    const previousConstrainedStory = m03StockStoryCameraRef.current;
+    const applyConstrainedStoryCamera = (camera: CameraTransform, zoomBase: number) => {
       cameraRef.current = camera;
       baseScaleRef.current = zoomBase;
       viewportRef.current = { ...viewportRef.current, ...camera };
       setOverlayViewport(viewportRef.current);
       setZoomPercent(Math.round(100*camera.scale/Math.max(1e-6, zoomBase)));
     };
-    if (previousLadderStory && (!ladderStockStory || cameraRef.current !== previousLadderStory.applied)) {
-      m03LadderStoryCameraRef.current = null;
+    if (previousConstrainedStory && (!constrainedStockStory || cameraRef.current !== previousConstrainedStory.applied)) {
+      m03StockStoryCameraRef.current = null;
       if (!userTransformedViewRef.current && !storyCameraTweenRef.current &&
-          cameraRef.current === previousLadderStory.applied && previousLadderStory.applied !== previousLadderStory.original) {
-        applyLadderStoryCamera(previousLadderStory.original, previousLadderStory.zoomBase);
+          cameraRef.current === previousConstrainedStory.applied && previousConstrainedStory.applied !== previousConstrainedStory.original) {
+        applyConstrainedStoryCamera(previousConstrainedStory.original, previousConstrainedStory.zoomBase);
       }
     }
-    if (ladderStockStory && drawState !== null && !dragModeRef.current) {
+    if (constrainedStockStory && drawState !== null && !dragModeRef.current) {
       const v=viewportRef.current, box=canvas.getBoundingClientRect(), shell=canvas.closest('[data-testid="app-shell"]');
       const read=(id:string)=>shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
       const title=read('fullscreen-title'), panel=read('fullscreen-formula'), controls=read('fullscreen-controls'), hud=read('story-hud');
@@ -1169,15 +1174,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const safe={left:28,top:Math.max(24,title.bottom-box.top+18),
           right:Math.min(v.width-28,panel.left-box.left-20),
           bottom:Math.min(v.height-22,controls.top-box.top-16,hud.top-box.top-16)};
-        const key=JSON.stringify([v.width,v.height,v.dpr,...Object.values(safe).map(Math.round)]);
-        const prior=m03LadderStoryCameraRef.current;
+        const key=JSON.stringify([constrainedStockVariant,v.width,v.height,v.dpr,...Object.values(safe).map(Math.round)]);
+        const prior=m03StockStoryCameraRef.current;
         if(prior?.key!==key){
           const original=prior?.original??cameraRef.current,zoomBase=prior?.zoomBase??baseScaleRef.current;
           const model=p as unknown as ConstrainedStagePlugin;
           const fit=model.fitConstrainedViewport(pm as ConstrainedVelocityParams,{...v,...original},safe);
           if(fit){
-            m03LadderStoryCameraRef.current={key,original,applied:fit,zoomBase};
-            applyLadderStoryCamera(fit,fit.scale);
+            m03StockStoryCameraRef.current={key,original,applied:fit,zoomBase};
+            applyConstrainedStoryCamera(fit,fit.scale);
           }
         }
       }
