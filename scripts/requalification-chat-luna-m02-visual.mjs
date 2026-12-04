@@ -131,18 +131,18 @@ try{
   await matrixContext.close();matrixContext=undefined;
 
   motionContext=await browser.newContext({viewport:{width:1920,height:1080},locale:'zh-CN',serviceWorkers:'block',recordVideo:{dir:out,size:{width:1920,height:1080}}});
+  const recordingStartedAt=Date.now();
   const motionPage=await motionContext.newPage();attach(motionPage);
-  // Hide the application's remembered default model until the requested M02 route is live.
-  await motionPage.addInitScript(()=>{if(document.documentElement)document.documentElement.style.opacity='0';});
+  let firstPlayAt=null;
   await motionPage.goto(origin+'/PhysForge/?model='+model);
   await motionPage.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='mech-dynamic-equilibrium'&&JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.equilibriumRendered||'null')?.t===0);
-  await motionPage.evaluate(()=>{document.documentElement.style.opacity='1';});
   await theme(motionPage,'projector');
   for(const id of presets){
     await selectPreset(motionPage,id,true);await settle(motionPage);
     await motionPage.getByTestId('btn-fullscreen-speech').click();await settle(motionPage);
     const initial=await read(motionPage),formula=motionPage.getByTestId('fullscreen-formula');
     const formulaBefore=await formula.innerText(),play=motionPage.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
+    if(firstPlayAt===null)firstPlayAt=Date.now();
     await play.click();const samples=[];let lastFormula=formulaBefore;
     for(const target of [.25,.55,.85]){
       await motionPage.waitForFunction(t=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.equilibriumRendered||'null');return s&&s.t>=t;},target,{timeout:10000});
@@ -161,7 +161,8 @@ try{
   const videoHandle=motionPage.video();await motionContext.close();motionContext=undefined;
   const videoFile=path.join(out,'M02-motion-all-presets.webm');
   const recordedVideo=await videoHandle.path();
-  const trimStartSeconds=0.4;
+  assert.ok(firstPlayAt!==null,'No recorded preset entered playback');
+  const trimStartSeconds=Math.max(0,(firstPlayAt-recordingStartedAt)/1000-.12);
   const ffmpegCache=path.resolve(process.env.PLAYWRIGHT_BROWSERS_PATH??path.join(process.env.HOME??'','.cache','ms-playwright'));
   const ffmpegPath=fs.readdirSync(ffmpegCache,{withFileTypes:true})
     .filter(entry=>entry.isDirectory()&&entry.name.startsWith('ffmpeg-'))
