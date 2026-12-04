@@ -41,7 +41,7 @@ describe('M08 exact incline worksheet caption clearance',()=>{
     const before=springDiagram(free,p);
     expect(plugin.exportDiagramIR!(free,p).viewBox).toEqual(before.bounds);
     expect(plugin.exportDiagramIR!(free,p).primitives).toEqual(before.items.map(q=>q.primitive));
-    const physical=(items:readonly DiagramPrimitive[])=>items.flatMap(q=>{
+    const physical=(items:readonly DiagramPrimitive[])=>items.flatMap<DiagramPrimitive>(q=>{
       if(q.kind==='text'||q.kind==='mathLabel')return [];
       if(q.kind==='arrow'){const {label:_caption,...geometry}=q;return [geometry];}
       return [q];
