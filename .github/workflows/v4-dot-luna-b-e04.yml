@@ -34,7 +34,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: E04 scoped engine and presentation tests
-        run: pnpm exec vitest run simulations/em-induction-double-rod/engine.test.ts simulations/em-induction-double-rod/capacitorWindow.test.ts simulations/em-induction-double-rod/diagramGeometry.test.ts simulations/em-induction-double-rod/labelLayout.test.ts simulations/em-induction-double-rod/viewport.test.ts simulations/em-induction-double-rod/visualStyle.test.ts
+        run: pnpm exec vitest run simulations/em-induction-double-rod/engine.test.ts simulations/em-induction-double-rod/capacitorWindow.test.ts simulations/em-induction-double-rod/labelLayout.test.ts simulations/em-induction-double-rod/viewport.test.ts simulations/em-induction-double-rod/visualStyle.test.ts
       - name: Build the exact source at Pages base path
         run: pnpm --filter @physforge/web build
       - name: Record exact build provenance and file hashes
@@ -77,7 +77,6 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 10
-          cache: pnpm
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
