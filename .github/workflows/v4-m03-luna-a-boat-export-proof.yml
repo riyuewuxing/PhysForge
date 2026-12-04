@@ -79,7 +79,7 @@ jobs:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
           run-id: 47230312704
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
         run: |
