@@ -120,7 +120,7 @@ function marks(d){
  const c=d.lines.find(v=>v.p.length===4&&v.width===5&&['#f59e0b','#92400e'].includes(v.color));
  const u=d.lines.find(v=>v.p.length===81&&['#38bdf8','#0369a1'].includes(v.color));
  const w=d.lines.find(v=>v.p.length===81&&['#f472b6','#be123c'].includes(v.color));
- const a=d.lines.find(v=>v.p.length===2&&v.width===1.8&&v.dash[0]===5&&v.dash[1]===4);
+ const a=d.lines.find(v=>v.p.length===2&&Math.abs(v.width-1.8)<1e-6&&['#fbbf24','#92400e'].includes(v.color)&&v.dash[0]===5&&v.dash[1]===4);
  const marker=d.lines.find(v=>v.p.length===2&&v.dash[0]===3&&v.dash[1]===4);
  return {c,u,w,a,marker};
 }
@@ -345,7 +345,8 @@ async function staticPair(p,paper){
  for(const x of [target.workbench,target.fullscreen]){
   if(x.fig.barCollisions.length)report.holds.push({item:'actual stock figure/control overlap',file:x.file,geometry:x.fig.barCollisions});
   if(paper){const values=x.fig.labels.map(l=>[l.s,Number(l.font.match(/([0-9.]+)px/)?.[1])]);
-   if(values.some(v=>v[1]<16))report.holds.push({item:'4K stock semantic label native-size hold',file:x.file,values});}
+   if(values.some(v=>v[1]<20))report.holds.push({item:'4K stock semantic label native-size hold',file:x.file,values});
+   assert.ok(values.every(v=>v[1]>=20),'actual 4K essential font size');}
  }
 }
 async function standalone(p){
@@ -364,6 +365,88 @@ async function standalone(p){
  await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=sf-canvas]').dataset.generatorRendered).t===0);await settle(p);
  assert.deepEqual(await state(p,true),s);report.file.resetExact=true;report.file.resetPhoto=await photo(p,'19-file-genuine-reset');
 }
+
+const needNeutralLaw=formula=>assert.ok(formula.some(l=>l.includes('\\theta=k\\pi:\\;|\\Phi|=BS,\\ e=0')),'actual formula states exact phase condition: '+JSON.stringify(formula));
+const neutralText='中性面 · 线圈平面 ⟂ B · e=0',nearText='近中性面 · |Φ|≈BS · e≈0';
+const ensureClosed=async p=>{if(await by(p,'tools-menu').isVisible())await by(p,'btn-tools-menu').click();};
+const webReset=async p=>{
+ await ensureClosed(p);
+ await p.locator('[data-testid=topbar] [data-testid=btn-reset]').click();
+ await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]').dataset.generatorRendered).t===0);
+ await settle(p);return stock(await state(p));
+};
+async function authoredText(p){
+ const init=await open(p);report.newBoth={};
+ const shown=by(p,'btn-toggle-formula-values');if(await shown.getAttribute('aria-pressed')!=='true')await shown.click();
+ const d=await read(p),native=await notes(p,'[data-testid=formula-card]');
+ report.newBoth.exact={state:init,formulas:native,note:await by(p,'formula-card').innerText(),file:await photo(p,'20-new-online-exact-neutral'),fig:renderFacts(d)};
+ assert.ok(d.labels.some(x=>x.s===neutralText));needNeutralLaw(native);
+ // Optional observed near-clause position: brief real 0.1x take, not a repeated cycle.
+ await p.getByLabel('播放倍速').selectOption('0.1');await play(p).click();await wait(p,.0040);
+ await p.keyboard.press('Space');await settle(p);
+ if(await play(p).getAttribute('aria-label')==='暂停'){await play(p).click();await settle(p);}
+ const f=await read(p),a=stock(f.state),sin=Math.abs(Math.sin(a.referencePhase*2*Math.PI));
+ report.newBoth.shortActual={state:a,sineAbs:sin,file:await photo(p,'21-new-online-near-or-first-nonneutral'),fig:renderFacts(f)};
+ if(a.t>0&&sin<.08){
+  assert.ok(Math.abs(a.sourceEmfV)>1e-5&&Math.abs(a.fluxWb)<.1);
+  assert.ok(f.labels.some(x=>x.s===nearText),'native t and emitted approximate label are paired');
+ }else report.holds.push({item:'near-clause native microstate not captured',observedTime:a.t,sin,exactBothProofUnaffected:true});
+ await webReset(p);
+}
+async function parameterOnly(p){
+ await by(p,'preset-select').selectOption(preset);const init=await webReset(p);
+ const r=by(p,'param-slider-loadR');await r.scrollIntoViewIfNeeded();await r.focus();
+ const actualBefore=await r.inputValue();
+ await r.press('ArrowRight');await settle(p);
+ const actualAfter=await r.inputValue(),s=await state(p);
+ report.parameter={beforeInput:actualBefore,afterInput:actualAfter,data:s,file:await photo(p,'22-genuine-load-R-adjusted')};
+ assert.equal(actualBefore,'10');assert.equal(actualAfter,'12');assert.equal(s.t,0);assert.equal(s.loadR,12);
+ near(s.uRmsV,init.uRmsV,1e-9,'RMS voltage unaffected by pure load resistance');
+ near(s.pAvgW,init.pAvgW*10/12,1e-9,'average power scales as inverse resistance');
+ await by(p,'preset-select').selectOption(preset);
+ await p.waitForFunction(()=>{const v=JSON.parse(document.querySelector('[data-testid=simulation-canvas]').dataset.generatorRendered);return v.loadR===10&&v.t===0;});
+ assert.deepEqual(await state(p),init);report.parameter.stockReturn=true;
+}
+async function remainingStory(p){
+ await by(p,'preset-select').selectOption(preset);const init=await webReset(p);
+ const top=p.locator('[data-testid=topbar] [data-testid=btn-step]');
+ let one;for(let j=1;j<=15;j++){await top.click();await wait(p,j/60-1e-9);if(j===1){await settle(p);one=await synchronize(p);}}
+ await settle(p);const opposite=await synchronize(p),d=await read(p);
+ report.transport={one,opposite,ink:d.labels,file:await photo(p,'23-new-antipodal-exact-neutral')};
+ near(one.data.t,1/60,1e-10,'paused Step exactly physical 1/60 despite prior video speed');
+ near(opposite.data.t,.25,1e-9,' antipodal neutral fixed Step fixture');
+ near(opposite.data.sourceEmfV,0,1e-9,'real antipodal emf zero');near(opposite.data.fluxWb,-.1,1e-9,'antipodal signed flux');
+ assert.ok(d.labels.some(l=>l.s===neutralText));
+ assert.deepEqual(await webReset(p),init);report.transport.resetExact=true;
+ await by(p,'btn-fullscreen-speech').click();await settle(p);
+ const r=await read(p),native=await notes(p,'[data-testid=fullscreen-formula]');
+ report.presentation={ordinary:{file:await photo(p,'24-ordinary-direct-neutral'),geometric:r,formulas:native}};
+ report.presentation.ordinary.fig=renderFacts(r);needNeutralLaw(native);
+ assert.equal(await by(p,'btn-view-3d-fullscreen').count(),0);
+ await by(p,'btn-toggle-story').click();await by(p,'story-caption').waitFor({state:'visible'});await settle(p);
+ const v=await read(p),f=await notes(p,'[data-testid=fullscreen-formula]');
+ const o=report.presentation.generated={caption:await by(p,'story-caption').innerText(),hud:await by(p,'story-hud').innerText(),geometric:v,formulas:f,file:await photo(p,'25-generated-sine-first-neutral')};
+ o.fig=renderFacts(v);assert.match(o.caption,/标准正弦/);assert.deepEqual(v.state,init);
+ if(o.fig.barCollisions.length)report.holds.push({item:'actual generated Story collision',file:o.file,geom:o.fig.barCollisions});
+ await by(p,'btn-exit-fullscreen-speech').click();await by(p,'topbar').waitFor({state:'visible'});await settle(p);
+ assert.deepEqual(await state(p),init);report.presentation.returnExact=await by(p,'preset-select').inputValue()===preset;assert.ok(report.presentation.returnExact);
+}
+async function changedFile(p){
+ const s=await open(p,true),content=fs.readFileSync(path.join(out,model+'.html')),tile=p.locator('[data-formula-id="ac-rms-eq"]');
+ await tile.scrollIntoViewIfNeeded();await settle(p);
+ const readf=()=>notes(p,'[data-formula-id]');
+ report.file={scheme:'file:',bytes:content.length,sha256:hash(content),init:s,initialFormula:await readf(),label:await tile.innerText(),ink:(await read(p,true)).labels,
+  photo:await photo(p,'26-new-disconnected-neutral-formula')};
+ needNeutralLaw(report.file.initialFormula);
+ assert.match(report.file.label,/从 B 到线圈法线的有向角/);assert.ok(report.file.ink.some(x=>x.s===neutralText));
+ await p.getByRole('button',{name:'单步',exact:true}).click();await wait(p,.014,true);await tile.scrollIntoViewIfNeeded();await settle(p);
+ const d=await synchronize(p,true);report.file.step={...d,formulas:await readf(),photo:await photo(p,'27-disconnected-after-real-step-new-formula')};
+ near(d.data.t,1/60,1e-9,'file changed card at an actual Step, no repeated offline playback');
+ needNeutralLaw(report.file.step.formulas);
+ assert.ok(report.file.step.formulas.some(x=>x.includes('e='+d.data.sourceEmfV.toFixed(2))));
+ // R1 already verified unchanged offline Reset and controls. This only reviews the changed product.
+}
+
 try{
  assert.match(product??'',/^[a-f0-9]{40}$/);
  if(scope==='web'){
@@ -375,29 +458,15 @@ try{
  browser=await chromium.launch({headless:true});report.browser=browser.version();
  if(scope==='file'){
   const {p,c}=await context({width:1280,height:720},true);
-  try{await phase('true-disconnected-stock-step-reset',p,()=>standalone(p));}finally{await c.close();}
+  try{await phase('true-file-new-neutral-wording-and-one-step',p,()=>changedFile(p));}finally{await c.close();}
  }else{
-  const {p,c}=await context({width:1280,height:720},false,true),video=p.video();
+  const {p,c}=await context({width:1280,height:720});
   try{
-   await phase('genuine-native-continuous-sine',p,()=>live(p));
-   if(report.live?.held){
-    await phase('native-shared-V-and-separate-V-Wb',p,()=>scopes(p));
-    await phase('actual-coil-layer',p,()=>layerToggle(p,'coil','2.5D 发电机（正弦/理想整流）'));
-    await phase('actual-graph-layer',p,()=>layerToggle(p,'graph','实际电压/功率与等面积平均功率'));
-    await phase('download-actual-SVG',p,()=>worksheet(p));
-    await phase('actual-2D-origin-and-zoom',p,()=>manualReference(p));
-   }
-   await phase('real-parameter-step-neutral-and-story',p,()=>transportStory(p));
-  }finally{
-   await c.close();
-   await phase('independent-WebM-decode',null,async()=>{
-    const file='stock-sine-native-real-browser.webm',dest=path.join(out,file);await video.saveAs(dest);
-    fs.rmSync(path.join(out,'staging-video'),{recursive:true,force:true});
-    const b=fs.readFileSync(dest),q=JSON.parse(execFileSync('ffprobe',['-v','error','-count_frames','-show_entries','stream=codec_name,width,height,nb_read_frames:format=duration','-of','json',dest],{encoding:'utf8'}));
-    report.media={file,sha256:hash(b),bytes:b.length,duration:Number(q.format.duration),...q.streams[0]};
-    assert.equal(report.media.width,1280);assert.equal(report.media.height,720);assert.ok(Number(report.media.nb_read_frames)>40);
-   });
-  }
+   await phase('new-online-neutral-geometry-and-wording',p,()=>authoredText(p));
+   await phase('one-real-load-slider-input',p,()=>parameterOnly(p));
+   await phase('real-2D-reference-and-manual-zoom',p,async()=>{await by(p,'preset-select').selectOption(preset);await webReset(p);try{await manualReference(p);}finally{await ensureClosed(p);}});
+   await phase('exact-antipodal-neutral-and-generated-story',p,()=>remainingStory(p));
+  }finally{await c.close();}
   for(const [viewport,paper] of [[{width:1024,height:576},false],[{width:3840,height:2160},true]]){
    const {p,c}=await context(viewport);
    try{await phase(paper?'native-4K-projector':'native-compact',p,()=>staticPair(p,paper));}finally{await c.close();}

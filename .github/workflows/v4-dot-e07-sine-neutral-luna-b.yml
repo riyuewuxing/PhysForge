@@ -1,4 +1,4 @@
-name: V4 Dot Luna-B E07 stock sine neutral plane native
+name: V4 Dot Luna-B E07 stock sine native scientific wording and remaining controls
 on:
   push:
     branches: ['cloud/v4-dot-e05-sine-neutral-luna-b']
@@ -10,7 +10,7 @@ permissions:
   actions: read
 env:
   VITE_BASE_PATH: /PhysForge/
-  PHYSFORGE_PRODUCT_SHA: 'ee78f3842c3a0b81e32a50369ebac9943d557d67'
+  PHYSFORGE_PRODUCT_SHA: '655762ed8fabcfc27dd77b08078f3c56d6f71be5'
 jobs:
   current-web-native:
     runs-on: ubuntu-latest
@@ -27,6 +27,9 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --exit-code 0e3c71195aac8446b7d81b3ff043fbda5da9c974 "$PHYSFORGE_PRODUCT_SHA" -- . ':!simulations/em-ac-generator-rms/plugin.ts' ':!simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts'
+          test "$(git rev-parse "$PHYSFORGE_PRODUCT_SHA:simulations/em-ac-generator-rms/plugin.ts")" = 9d40df1cd0fb9430f2da7f5f9dbc31d652e8c7c4
+          test "$(git rev-parse "$PHYSFORGE_PRODUCT_SHA:simulations/em-ac-generator-rms/engine.ts")" = 2d6b0aa7978e2771bdfdfd907e221f897334e06c
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
               .github/workflows/v4-dot-e07-sine-neutral-luna-b.yml|scripts/requalification-e07-sine-neutral-native.mjs|docs/v4-luna-b-e07-sine-neutral-plane-receipt.md) ;;
@@ -38,10 +41,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
       - run: pnpm install --frozen-lockfile
-      - name: Web types and one exact build, no replay of old numeric suite
+      - name: Five scoped model presentation checks, Web types and one exact candidate build
         run: |
           set -o pipefail
           mkdir -p artifacts/e07-sine-neutral
+          pnpm exec vitest run simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts | tee artifacts/e07-sine-neutral/presentation-unit.txt
           pnpm --filter @physforge/web typecheck | tee artifacts/e07-sine-neutral/web-typecheck.txt
           pnpm --filter @physforge/web build
           node --input-type=module <<'JS'
@@ -79,14 +83,7 @@ jobs:
           mkdir -p artifacts/e07-sine-neutral
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e07-sine-neutral/font.txt
           pnpm exec playwright install --with-deps chromium
-      - name: Genuine video sidecar and independent decoder
-        run: |
-          pnpm exec playwright install ffmpeg
-          if ! command -v ffprobe >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-      - name: Real stock context, rendered phase and grouped controls
+      - name: Only changed wording and previously unreachable native controls
         run: node scripts/requalification-e07-sine-neutral-native.mjs
         timeout-minutes: 6
       - uses: actions/upload-artifact@v4
@@ -111,6 +108,9 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --exit-code 0e3c71195aac8446b7d81b3ff043fbda5da9c974 "$PHYSFORGE_PRODUCT_SHA" -- . ':!simulations/em-ac-generator-rms/plugin.ts' ':!simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts'
+          test "$(git rev-parse "$PHYSFORGE_PRODUCT_SHA:simulations/em-ac-generator-rms/plugin.ts")" = 9d40df1cd0fb9430f2da7f5f9dbc31d652e8c7c4
+          test "$(git rev-parse "$PHYSFORGE_PRODUCT_SHA:simulations/em-ac-generator-rms/engine.ts")" = 2d6b0aa7978e2771bdfdfd907e221f897334e06c
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
               .github/workflows/v4-dot-e07-sine-neutral-luna-b.yml|scripts/requalification-e07-sine-neutral-native.mjs|docs/v4-luna-b-e07-sine-neutral-plane-receipt.md) ;;
@@ -144,7 +144,7 @@ jobs:
           mkdir -p artifacts/e07-sine-neutral
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e07-sine-neutral/font.txt
           pnpm exec playwright install --with-deps chromium
-      - name: Open real file offline, only native stock step and reset
+      - name: Open exact candidate real file, only changed formula and one genuine Step
         run: node scripts/requalification-e07-sine-neutral-native.mjs
         timeout-minutes: 3
       - uses: actions/upload-artifact@v4
