@@ -1,0 +1,235 @@
+{
+  "status": "HOSTED_SCOPE_PASS_NOT_STRICT",
+  "model": "wave-vibration-coupling",
+  "preset": "transverse-slope-rule",
+  "run": 47416855504,
+  "artifact": 15884097147,
+  "rawArchiveSHA256": "5a53af20c867316171719148f6edf201ce1b264593fcda5e58b37061879297f6",
+  "originalFailure": "Luna 47415516675/15885160862 confirms formula overlaid physical curve at x≈3.72 to 4 m and exact stock lost ID.",
+  "retainedInterim": "47416060258/15883602958 proved shell dock, right endpoint and selected ID, but original 4K sample showed missing left endpoint at x≈−18.7 CSS px. No strict promotion from R1.",
+  "patch": "Exact generated stock beat dock only; 4K scoped existing geometry fit receives the real dock, outside other views. Only same-valued Story publications retain existing named preset ID, never infer ID after actual changed parameters. Visual gate does not cover model-local SVG/file typography.",
+  "rootCRCAndUnalteredOriginals": true,
+  "realNative": {
+    "source": "71d149a5d29ea6f8e95f7e125db2f13a1151db5f",
+    "browser": "158.0.8127.88",
+    "distSHA256": "e2c0c4cd8212e87fe38f04c89e0a79aeaa289ae349092d10c93f0c8b9a686528",
+    "indexSHA256": "ed960d94a9e7141e8aefeaef2deaf2d887a530a6bfd6421edffac128f62ffa57",
+    "verifiedCases": [
+      {
+        "original": {
+          "file": "1280x720-true-stock-story.png",
+          "sha256": "05f148df1aca1f7c23b41dbb85f4961369d88d08d5ae9a39722edaaec2b7cf99"
+        },
+        "directLayout": "overlay",
+        "storyPane": {
+          "l": 952,
+          "r": 1272,
+          "t": 8,
+          "b": 263.859375,
+          "w": 320,
+          "h": 255.859375
+        },
+        "canvas": {
+          "l": 1,
+          "r": 945,
+          "t": 1,
+          "b": 569,
+          "w": 944,
+          "h": 568
+        },
+        "actualCurve": [
+          {
+            "x": -4,
+            "hit": {
+              "x": 33.19840000000005,
+              "y": 336.0004438749625,
+              "ink": 22,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": -3.9,
+            "hit": {
+              "x": 43.01344000000006,
+              "y": 326.6416880497033,
+              "ink": 14,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": 3.65,
+            "hit": {
+              "x": 784.04896,
+              "y": 277.3132812138751,
+              "ink": 16,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": 3.8,
+            "hit": {
+              "x": 798.77152,
+              "y": 255.55488000000005,
+              "ink": 13,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": 3.9,
+            "hit": {
+              "x": 808.58656,
+              "y": 243.35831195029675,
+              "ink": 15,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": 4,
+            "hit": {
+              "x": 818.4015999999999,
+              "y": 233.99955612503751,
+              "ink": 24,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          }
+        ],
+        "exit": {
+          "selector": "transverse-slope-rule",
+          "events": [
+            {
+              "id": "btn-fullscreen-speech",
+              "trust": true
+            },
+            {
+              "id": "btn-toggle-story",
+              "trust": true
+            },
+            {
+              "id": "btn-toggle-story",
+              "trust": true
+            },
+            {
+              "id": "btn-exit-fullscreen-speech",
+              "trust": true
+            }
+          ],
+          "exactPhysics": true
+        }
+      },
+      {
+        "original": {
+          "file": "3840x2160-true-stock-story.png",
+          "sha256": "2577effdde253b5ba842739a2914734b44e0a65537a0ada07ef1ae48dc52d37c"
+        },
+        "directLayout": "overlay",
+        "storyPane": {
+          "l": 2987.203125,
+          "r": 3832,
+          "t": 8,
+          "b": 525.015625,
+          "w": 844.796875,
+          "h": 517.015625
+        },
+        "canvas": {
+          "l": 1,
+          "r": 2980,
+          "t": 1,
+          "b": 1969,
+          "w": 2979,
+          "h": 1968
+        },
+        "actualCurve": [
+          {
+            "x": -4,
+            "hit": {
+              "x": 219.25403502747258,
+              "y": 1132.429266778279,
+              "ink": 25,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": -3.9,
+            "hit": {
+              "x": 251.3002232142858,
+              "y": 1101.8728502613121,
+              "ink": 15,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": 3.65,
+            "hit": {
+              "x": 2670.7874313186812,
+              "y": 940.8151868777059,
+              "ink": 14,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": 3.8,
+            "hit": {
+              "x": 2718.856713598901,
+              "y": 869.7738238324177,
+              "ink": 15,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": 3.9,
+            "hit": {
+              "x": 2750.902901785714,
+              "y": 829.9519265244021,
+              "ink": 16,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          },
+          {
+            "x": 4,
+            "hit": {
+              "x": 2782.9490899725274,
+              "y": 799.3955100074352,
+              "ink": 25,
+              "hitCanvas": true,
+              "hitFormula": false
+            }
+          }
+        ],
+        "exit": {
+          "selector": "transverse-slope-rule",
+          "events": [
+            {
+              "id": "btn-fullscreen-speech",
+              "trust": true
+            },
+            {
+              "id": "btn-toggle-story",
+              "trust": true
+            },
+            {
+              "id": "btn-toggle-story",
+              "trust": true
+            },
+            {
+              "id": "btn-exit-fullscreen-speech",
+              "trust": true
+            }
+          ],
+          "exactPhysics": true
+        }
+      }
+    ]
+  },
+  "strictAfter": 77
+}
