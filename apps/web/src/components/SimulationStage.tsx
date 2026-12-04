@@ -1,5 +1,6 @@
 import { m07TensionEnergyScopeStyle } from '../../../../simulations/mech-conical-turntable/scopeStyle.js';
 import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import uPlot from 'uplot';
 import { ChevronDown, Crosshair, MoveDiagonal2, RotateCcw, Ruler } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
@@ -2924,12 +2925,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   };
 
   const syncingPlotRef = useRef(false);
-  const syncUPlotData = (force = false) => {
+  const syncUPlotData = (force = false, liveTail?: SnapshotFrame) => {
     const plot = uplotInstanceRef.current;
     if (!plot || latestRef.current.oscilloscopeCollapsed) return;
     const now = performance.now();
-    if (!force && now - lastPlotSyncMsRef.current < 50) return;
-    const snaps = snapshotsRef.current;
+    if (!force && !liveTail && now - lastPlotSyncMsRef.current < 50) return;
+    const recorded = snapshotsRef.current;
+    // The display may pin the current render sample without adding it to export/history.
+    const snaps=liveTail && liveTail.t>(recorded.at(-1)?.t??-1)+1e-10 ? [...recorded,liveTail] : recorded;
     const { channelA: chA, channelB: chB } = latestRef.current;
     const ts: number[] = new Array(snaps.length);
     const circuit=latestRef.current.plugin.meta.id==='builder-circuit-mna';
@@ -2956,6 +2959,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(latestRef.current.plugin.meta.id==='em-induction-double-rod'){
         uplotWrapRef.current.dataset.e04LastSample=JSON.stringify({t:plot.data[0].at(-1)??null,a:plot.data[1]?.at(-1)??null,b:plot.data[2]?.at(-1)??null});
       }else delete uplotWrapRef.current.dataset.e04LastSample;
+      if(latestRef.current.plugin.meta.id==='mech-dynamic-equilibrium'&&latestRef.current.params.mode==='active-pulley-knot'){
+        uplotWrapRef.current.dataset.pulleyLiveSample=JSON.stringify({t:plot.data[0].at(-1)??null,a:plot.data[1]?.at(-1)??null,b:plot.data[2]?.at(-1)??null});
+      }else delete uplotWrapRef.current.dataset.pulleyLiveSample;
       const emptyCircuit = (mechanics||(circuit && latestRef.current.params.topology !== 'divider-lamp')) && snaps.length < 2;
       uplotWrapRef.current.style.visibility = emptyCircuit ? 'hidden' : '';
       if (circuitScopeEmptyRef.current) circuitScopeEmptyRef.current.style.display = emptyCircuit ? 'grid' : 'none';
@@ -3530,8 +3536,20 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         simulationTimeRef.current = simT;
         simStateRef.current = cur;
         renderFrameToCanvas();
-        syncUPlotData(freezeHit);
-        emitTelemetrySummary(freezeHit);
+        // In the active pulley the real classroom geometry and two tension values
+        // change during the quasi-static sweep. Publish a single display sample
+        // across Canvas, visible plot and DOM without altering solver or record cadence.
+        const livePulley=p.meta.id==='mech-dynamic-equilibrium'&&pm.mode==='active-pulley-knot'&&
+          pm.autoSweep===true&&latestRef.current.scrubTime==null;
+        if(livePulley) {
+          const previous=snapshotsRef.current.at(-1);
+          const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
+          syncUPlotData(true,sample);
+          flushSync(()=>emitTelemetrySummary(true));
+        }else{
+          syncUPlotData(freezeHit);
+          emitTelemetrySummary(freezeHit);
+        }
       }
     };
 
