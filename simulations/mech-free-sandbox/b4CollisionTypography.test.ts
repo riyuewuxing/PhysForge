@@ -1,5 +1,5 @@
 import {describe,expect,it} from 'vitest';
-import {b4StockCollisionVelocityPx} from './classroomView.js';
+import {b4StockCollisionVelocityPx,b4RoundedLargeClassroomVelocity} from './classroomView.js';
 import {b4CollisionInboardLane,b4MassCaptionBounds,b4PaintedBlockBox,b4SpeedLabelBox,layoutB4ClassroomSpeeds,
   type B4LabelBox} from './cradleLabelLayout.js';
 
@@ -23,6 +23,12 @@ describe('B4 stock two-ball classroom speed captions',()=>{
       {...stock[0]!,scenario:'newtons-cradle'},{...stock[0]!,scenario:'spring-oscillator'}]){
       expect(b4StockCollisionVelocityPx(2979,1937,p)).toBe(13);
     }
+  });
+  it('omits the sign only if a reading rounds to negative zero',()=>{
+    expect(b4RoundedLargeClassroomVelocity(-.0001)).toBe("0.00");
+    expect(b4RoundedLargeClassroomVelocity(-.0051)).toBe("-0.01");
+    expect(b4RoundedLargeClassroomVelocity(-2.6)).toBe("-2.60");
+    expect(b4RoundedLargeClassroomVelocity(0)).toBe("0.00");
   });
   it('holds large conservative ink outside the spheres and both mass captions, near contact and both plates',()=>{
     const lane=b4CollisionInboardLane(2979,505.35,2473.65)!;

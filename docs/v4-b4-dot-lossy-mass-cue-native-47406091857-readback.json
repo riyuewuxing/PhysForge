@@ -1,0 +1,17 @@
+{
+  "status": "SCOPED PASS; NO STRICT ROW PROMOTION",
+  "preset": "inelastic-collision",
+  "run": 47406091857,
+  "source": "25d971b186ad39c34e19d9fc4b7f375ace8b8a55",
+  "archive": 15880087646,
+  "zipSha256": "a213a7a63d8169f52a99033aa7638d65efa4df4683b6eeb13e65c43775c88a93",
+  "distArchive": 15879803088,
+  "distSha256": "795c8c93ce44d01e6ce9cee09b05d66698e78ac49b110f9101716676e49c3aa4",
+  "compactNegative": "State, camera and measured caption text/coordinates equal in prior actual workbench; density role unchanged.",
+  "direct4k": "Actual native original, near contact and right rail/original hover. At t=3.9958333333 s, between mass hover ink and steel inner surface 93.396 CSS px, steel clearance of the 22px velocity text >=6.094 CSS px, distance between mass text and control marker 17 px. Hover leaves both speed labels, camera and physics exactly unchanged. At the resolved rounding precision both visible velocities read 0.00 m/s; underlying small signed nonzero state unchanged. Stable preferred left cue only for e=0/m2=2/unforced-friction-free wide automatic Ground presentation; compact path unchanged. Rounding only suppresses visually negative zero of large stock speed labels, never changes resolved negative speeds.",
+  "tests": "15 focused tests and web typecheck ran green; CRC and original hashes verified; root saw true native hover crop and both labels.",
+  "remaining": [
+    "Intermediate layout/density and applicable native controls for a strict personalized row, as enumerated in V4_B4_COLLISION_PAIR_LUNA_A_RECEIPT.md",
+    "No hardware/BYOK/L3 claim"
+  ]
+}

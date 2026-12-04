@@ -53,6 +53,15 @@ describe('B4 compact collision wall labels',()=>{
     expect(speed.every(b=>!caption.obstacles.some(stop=>overlaps(b,stop)))).toBe(true);
   });
 
+  it('keeps a stable inboard left cue at wide start and right wall when requested',()=>{
+    const wide=b4CollisionInboardLane(2982,505.35,2474.65)!;
+    for(const x of [1600,2408]){
+      const solved=layoutB4CollisionMassCaption(wide,x,1136,1937,idle,hover,[],"left")!;
+      expect(solved.obstacles.slice(1).every(r=>r.right<=x-19&&r.left>=wide.left)).toBe(true);
+      expect(solved.obstacles[0]?.left).toBe(x-16);
+    }
+  });
+
   it('does not offer a wall lane for invalid or unusably narrow wall projections',()=>{
     expect(b4CollisionInboardLane(width,882,61)).toBeUndefined();
     expect(b4CollisionInboardLane(width,100,200)).toBeUndefined();

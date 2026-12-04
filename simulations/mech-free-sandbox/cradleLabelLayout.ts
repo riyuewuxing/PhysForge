@@ -84,7 +84,7 @@ interface B4CollisionMassCaption {
  * real point, hit radius and drag mapping stay on the mass anchor. */
 export function layoutB4CollisionMassCaption(
   lane:B4CollisionReadoutLane,x:number,y:number,height:number,idleInk:CaptionInk,hoverInk:CaptionInk,
-  bodyBoxes:readonly B4LabelBox[]
+  bodyBoxes:readonly B4LabelBox[],preferredSide:"left"|"right"="right"
 ):B4CollisionMassCaption|null {
   if(![x,y,height,lane.left,lane.right,lane.top,idleInk.width,hoverInk.width].every(Number.isFinite))return null;
   const positive=(n:number,fallback=0)=>Number.isFinite(n)?Math.max(0,n):fallback;
@@ -98,7 +98,8 @@ export function layoutB4CollisionMassCaption(
   const widest=Math.max(idleW,hoverW),anchorGap=19,boxGap=3;
   // Pick a single side for both states, so toggling hover never flips sides.
   // A near-left point reads to its right; a near-right point mirrors inward.
-  const side=x+anchorGap+widest<=lane.right?1:x-anchorGap-widest>=lane.left?-1:0;
+  const rightFits=x+anchorGap+widest<=lane.right,leftFits=x-anchorGap-widest>=lane.left;
+  const side=preferredSide==="left" ? leftFits?-1:rightFits?1:0 : rightFits?1:leftFits?-1:0;
   if(!side)return null;
   const marker={left:x-16,right:x+16,top:y-16,bottom:y+16};
   const solids=[...bodyBoxes,marker];
