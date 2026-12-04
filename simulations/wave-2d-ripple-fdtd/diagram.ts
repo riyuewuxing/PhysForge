@@ -253,9 +253,26 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
   }
   const growth=singleSlitWideInkGrowth(v,p.mode);
   const labels:CanvasLabel[]=[];
+  // A numbered axis is a rigid coordinate reference, not a floating callout.
+  // In single-slit mode the generic collision resolver was shifting only −1
+  // sideways into the wave tank. Fit all seven labels in one measured gutter.
+  const tickLeft=m.toX(tank.maxX),tickRight=m.toX(profile.minX),tickGap=tickRight-tickLeft;
+  const axisTicks: {text:string;y:number}[]=[];
+  let tickFont='';
+  if(p.mode==='single-slit'&&layers.has('screenProfile')&&s.geometry.valid&&tickGap>0&&tickLeft>=0&&tickRight<=v.width){
+    ctx.save();
+    for(let px=11+growth;px>=8;px--){
+      ctx.font=`${px}px system-ui`;
+      if(ctx.measureText('-3').width+2<=tickGap){tickFont=ctx.font;break;}
+    }
+    ctx.restore();
+  }
   for(const [i,{primitive:q,tone}] of rippleScene(s,p,layers).entries()){
     const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='source'||tone==='profile'?2.2:tone==='wall'?1.3:1;ctx.globalAlpha=tone==='muted'?.7:1;
     if(q.kind==='text'){const a=m.toScreen(q.x,q.y),bold=tone==='ink',px=(bold?13:11)+growth;
+      if(tickFont&&q.x===profile.minX-.24&&Number.isInteger(q.y)&&q.y>=-3&&q.y<=3&&q.text===String(q.y)){
+        axisTicks.push({text:q.text,y:a.y});continue;
+      }
       labels.push({id:p.mode==='single-slit'&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
         x:a.x,y:a.y,text:q.text,color,font:`${bold?'bold ':''}${px}px system-ui`,...(growth?{height:px+3}:{})});}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.setLineDash(q.dashed?[5,5]:[]);if(q.hatch)ctx.fillRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.setLineDash([]);}
@@ -281,5 +298,10 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
   ctx.globalAlpha=1;
   if(p.mode==='single-slit')drawSingleSlitCanvasLabels(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'));
   else resolveAndDrawLabels(ctx,labels,v.width,v.height);
+  if(tickFont&&axisTicks.length){
+    ctx.font=tickFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=colors.muted;
+    const x=(tickLeft+tickRight)/2;
+    for(const t of axisTicks)ctx.fillText(t.text,x,t.y);
+  }
   ctx.restore();
 }
