@@ -1,7 +1,7 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { waveOpticsPresets } from './presets.js';
-import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
+import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, isFlatWedgeContact, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
 import {
   checkInvariants,
   computeObservables,
@@ -344,17 +344,20 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const baseline=-.77,height=.76;
       line(-2,baseline,2,baseline,ink);line(-2,baseline,-2,baseline+height,ink);
       line(-2,baseline+height,2,baseline+height,projector?'#cbd5e1':'#334155');
-      if(newton){
-        // The fixed left viewport margin is not enough separation from the
-        // first signed x tick at compact scales. Keep the independent 0/1
-        // labels tied to their y values and move their column left if needed.
+      if(newton || isFlatWedgeContact(p)){
+        // The independent 0/1 intensity column can collide with the first
+        // horizontal tick. Move only that column left; keep both axes' anchors.
         ctx.save();ctx.font=labelFont+'px sans-serif';
         const scaleWidth=Math.max(ctx.measureText('0').width,ctx.measureText('1').width);
         const leftTickWidth=ctx.measureText(profile.ticks[0]?.label??'').width;
         ctx.restore();
         // The resolver adds 12 CSS px to each measured label's total width.
         const separation=(scaleWidth+leftTickWidth)/2+12+3;
-        const scaleX=Math.min(m.toX(-2.13),m.toX(-2)-separation);
+        const legacyScaleX=m.toX(-2.13);
+        const fittedScaleX=Math.min(legacyScaleX,m.toX(-2)-separation);
+        // With an extreme manual pan there may be no room for a left gutter.
+        // Don't relocate the zero-contact column into the edge clamp there.
+        const scaleX=newton || fittedScaleX-(scaleWidth+12)/2>=8 ? fittedScaleX : legacyScaleX;
         labelPixel('i1',scaleX,m.toY(baseline+height),'1');
         labelPixel('i0',scaleX,m.toY(baseline),'0');
       }else{
