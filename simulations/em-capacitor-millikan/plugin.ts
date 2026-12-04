@@ -1,6 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
-import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, isOpenDistanceStudy } from './layout.js';
+import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, isClosedVoltageStudy, isOpenDistanceStudy } from './layout.js';
 import { capacitorMillikanPresets } from './presets.js';
 import {
   checkInvariants,
@@ -173,7 +173,7 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
   exportDiagramIR:(state,p)=>{
     const m=computeCapacitorMetrics(p),g=capacitorGeometry(p),d=g.halfD;
     // In this comparison P sits between two field strokes. Center its caption there.
-    const centerProbeLabel=isOpenDistanceStudy(p);
+    const centerProbeLabel=isOpenDistanceStudy(p)||isClosedVoltageStudy(p);
     const primitives:DiagramPrimitive[]=[
       {kind:'line',x1:g.topLeft,y1:d,x2:g.topRight,y2:d,strokeWidth:3},
       {kind:'line',x1:-1.5,y1:-d,x2:1.5,y2:-d,strokeWidth:3},
