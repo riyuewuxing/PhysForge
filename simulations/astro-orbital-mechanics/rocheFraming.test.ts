@@ -64,7 +64,11 @@ describe('M10 open-orbit continuous follow',()=>{
     expect(createWorldMapper(v).ppm).toBeGreaterThanOrEqual(18-1e-6);
   });
   it('leaves initial-condition handles available only before physical evolution',()=>{
-    const init=createInitialState(p);expect(astroOrbitalMechanicsPlugin.getControlHandles!(init,p)).toHaveLength(1);
+    const init=createInitialState(p);
+    const handles=astroOrbitalMechanicsPlugin.getControlHandles!(init,p);
+    expect(handles).toHaveLength(1);
+    expect(handles[0]!.position).toEqual({x:1,y:0.35*p.v0Ratio});
+    expect(handles[0]!.origin).toEqual({x:1,y:0});
     const after=stepAstroOrbital(init,p,1/60).nextState;
     expect(astroOrbitalMechanicsPlugin.getControlHandles!(after,p)).toHaveLength(0);
   });
