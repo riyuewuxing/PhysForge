@@ -9,6 +9,10 @@ import {startDistServer,launchBrowser,selectPreset} from './visual-audit.mjs';
 // existing full physics/interaction matrices. Raw native JPEG bytes and
 // actual frame timestamps are retained; WebM is a derived VFR encoding.
 const models={
+ m04:{model:'mech-projectile-coupling',dataset:'projectileRendered',presets:{
+  'flat-throw-onto-37deg':{terminal:true,event:'incline'},'semicircle-trough-hit':{terminal:true,event:'trough'},
+  'oblique-safety-envelope':{terminal:true,event:'floor',drag:true},'oblique-escape-rim':{terminal:true,event:'rim'}
+ }},
  m03:{model:'mech-constrained-velocity',dataset:'constrainedRendered',presets:{
   'boat-dock-winch':{terminal:true},'ladder-sliding-wall':{terminal:true},
   'wedge-vertical-rod':{terminal:true},'dual-rope-asymmetric':{terminal:true}
@@ -33,7 +37,7 @@ const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const dist='apps/web/dist',build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
 assert.equal(build.source,process.env.PHYSFORGE_MOTION_BASE);
 const changed=execFileSync('git',['diff','--name-only',build.source,source],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
-assert.ok(changed.every(p=>p.startsWith('docs/')||['CHAT_SESSION_HANDOFF.md','scripts/requalification-chat-native-motion.mjs','.github/workflows/v4-chat-native-motion.yml'].includes(p)),'runtime source differs: '+changed.join(', '));
+assert.ok(changed.every(p=>p.startsWith('docs/')||['CHAT_SESSION_HANDOFF.md','scripts/requalification-chat-native-motion.mjs','.github/workflows/v4-chat-native-motion.yml','.github/workflows/v4-chat-m04-native.yml'].includes(p)),'runtime source differs: '+changed.join(', '));
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
  const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(dist,f),hash(fs.readFileSync(f))]];
 });
@@ -121,6 +125,43 @@ try{
  assert.ok(report.samples.every(x=>x.model===config.model));
  assert.ok(report.samples.every((x,i)=>i===0||x.state.t>report.samples[i-1].state.t),'nonmonotonic simulation time');
  if(spec.terminal)assert.equal(report.final.terminal,1);else assert.ok(report.final.t>=spec.t);
+ if(key==='m04'){
+   const q=report.initial,e=report.final,g=9.8;
+   const pre=report.samples.findLast(x=>!x.state.terminal&&x.state.t<e.t)?.state;
+   assert.ok(pre&&e.t-pre.t<.15,'missing real event neighborhood');
+   assert.ok(report.samples.at(-1).state.terminal===1,'last sampled render not terminal');
+   assert.ok(report.samples.every(x=>x.state.t>=0&&Number.isFinite(x.state.x)&&Number.isFinite(x.state.y)));
+   for(const [i,{state:x}] of report.samples.entries()){
+     if(!spec.drag){
+       near(x.x,q.vx*x.t,1e-7,'ballistic x');
+       near(x.y,q.vy*x.t-g*x.t*x.t/2,1e-7,'ballistic y');
+       near(x.vx,q.vx,1e-7,'ballistic vx');
+       near(x.vy,q.vy-g*x.t,1e-7,'ballistic vy');
+       near(x.totalMechanicalEnergy,q.totalMechanicalEnergy,1e-7,'vacuum energy');
+     }else{
+       assert.ok(x.y<=q.speed*q.speed/(2*g)-g*x.x*x.x/(2*q.speed*q.speed)+1e-6,'outside vacuum envelope');
+       if(i)assert.ok(x.totalMechanicalEnergy<=report.samples[i-1].state.totalMechanicalEnergy+1e-7,'drag energy increase');
+     }
+   }
+   if(spec.event==='incline'){
+     const tan=Math.tan(37*Math.PI/180);
+     assert.ok(pre.y+tan*pre.x>0);
+     near(e.y+tan*e.x,0,1e-7,'incline contact');
+     near(e.t,2*q.vx*tan/g,1e-7,'incline event time');
+   }else if(spec.event==='trough'){
+     const wall=s=>(s.x-2.5)**2+s.y*s.y-2.5**2;
+     assert.ok(pre.y<0&&wall(pre)<0&&e.y<0);
+     near(wall(e),0,1e-7,'true lower trough contact');
+   }else if(spec.event==='floor'){
+     assert.ok(pre.y>0);near(e.y,0,1e-7,'floor contact');
+   }else{
+     assert.ok(pre.x<2&&pre.y>0&&e.y>0);
+     near(e.x,2,1e-7,'rim exit');near(e.t,2/q.vx,1e-7,'rim event time');
+     assert.equal(e.landed,0);assert.ok(!('impactTime' in e));
+   }
+   if(spec.event!=='rim'){assert.equal(e.landed,1);near(e.impactTime,e.t,1e-7,'impact time');}
+   report.physicalOracle={kind:spec.drag?'drag mechanical energy and envelope':'independent ballistic x,y,vx,vy,energy',event:spec.event,pre,terminal:e,actualStates:report.samples.length};
+ }
  if(key==='m06'){
    for(const {state:s} of report.samples){
      near(s.energy,report.initial.energy,Math.max(1e-8,Math.abs(report.initial.energy)*1e-6),'energy');

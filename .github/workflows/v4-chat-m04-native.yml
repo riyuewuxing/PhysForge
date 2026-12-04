@@ -1,0 +1,69 @@
+name: V4 Chat M04 exact native terminal motion
+on:
+  push:
+    branches: [cloud/v4-visual-requalification-chat]
+    paths: ['.github/workflows/v4-chat-m04-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PHYSFORGE_MOTION_BASE: 'aa2bb2de384ee66306c60b32ccd7a3d89c05f7ef'
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [flat-throw-onto-37deg, semicircle-trough-hit, oblique-safety-envelope, oblique-escape-rim]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-luna-integration-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47350328248
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify fonts and browser, capture-only encoder
+        timeout-minutes: 2
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Actual native frames and independent physical oracle
+        timeout-minutes: 3
+        run: |
+          node --check scripts/requalification-chat-native-motion.mjs
+          node scripts/requalification-chat-native-motion.mjs m04 "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-native-motion-m04-${{ matrix.preset }}
+          path: artifacts/chat-native-motion/
+          if-no-files-found: warn
+          retention-days: 14
