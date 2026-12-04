@@ -1,0 +1,87 @@
+{
+  "model": "mech-kinematics-chase",
+  "preset": "catchup-acceleration",
+  "onlyThisPreset": true,
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "integrationParent": "f759497ca56bb4075488dce503bc79a4d7318bc3",
+  "exactCombinedSource": "04fd3e4e6402a6ffe6a1558efa8ac382226a476d",
+  "combined": {
+    "run": 47444285496,
+    "artifact": 15899331759,
+    "zipSha256": "e04eb84d6d4eb0db099093f8442b57f30efa78fea580bb152d97404da71871ff",
+    "distSha256": "9ab359e75a34e52a1c855c9b7080d05fe719c37e1e28a247d16195dd96285ac5",
+    "stage": "8ece60584a90a901561f1cb1bba7d5d591fdfdd1",
+    "plugin": "6736a105ee652bd8adf56f7c2f7db7534f784aa9"
+  },
+  "witness": {
+    "A": {
+      "works": [
+        15848186286,
+        15896988377,
+        15899016933,
+        15899331759
+      ],
+      "description": "Actual ordinary workbench, compact Story2, offline file, and held initial/equal-speed/encounter/post-encounter material."
+    },
+    "B": {
+      "existingMatrixOriginals": 15848186286,
+      "narrowExact": 15899331759,
+      "changedBranch": "Only stock automatic generated Story2, hscreen <=1150 width in this source. Non-Story unchanged; compact caption lane exact 1024 original."
+    },
+    "C": {
+      "eventEqualSpeed": 4,
+      "eventFirstMeet": 9.65685424949238,
+      "positiveBefore": 0.312483,
+      "negativeAfter": -0.063906,
+      "unit": "m",
+      "analysis": "xA=t²; xB=16+8t; equal speed before crossing, non-negative distance and historical minimum zero. No collision force or road inference."
+    },
+    "D": {
+      "run": 47443653970,
+      "artifact": 15899310779,
+      "samples": 67,
+      "distinctActualCdp": 33,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "span": [
+        9.095833,
+        11.295833
+      ],
+      "maxOutputGapSeconds": 0.033333,
+      "rootIndependentOriginals": "Two glyphs, opposite crossing and continuous readout; no live dynamics perturbation."
+    },
+    "E": {
+      "opened": [
+        "07-story2-1024-past-encounter.png",
+        "10-held-both-real-layers.png",
+        "11-events-actual-off.png"
+      ],
+      "pastCompactSeconds": 11.22916666666635,
+      "pinkVsAmberGapPx": 11.48176024951544,
+      "formulaHudCarOverlapPx2": 0,
+      "preview": "Actual initial and post-event worksheet, abbreviated absolute distance preserves signed Δx. Existing brake SVG byte-equal; exported product file is the genuine scene."
+    },
+    "F": {
+      "heldLayerSeconds": 9.795833333333098,
+      "carsAndPinsOffOn": true,
+      "exactHeldRestore": true,
+      "storyExit": "Held frame unchanged; no named preset restored when authored story updates effective params, as existing store contract prohibits inferring an ID after genuine edits.",
+      "chartAndNativeSvg": 15896988377,
+      "downloadedSceneAndOfflineFile": 15898062300,
+      "oldDragAndZoom": 15848186286,
+      "native3D": "NOT_APPLICABLE 2D model"
+    },
+    "G": {
+      "physicsEngineTouched": false,
+      "dependentChanges": "Generated camera and two display-only caption/worksheet changes; file renderer and standard canvas dependency behavior unchanged.",
+      "scope": "Purely ideal classroom mathematical point masses."
+    }
+  },
+  "reviewedAt": "2026-12-04T23:13Z",
+  "agentSource": "193deacc045adffc1cece3e3764bf900e0ed443d",
+  "hardware": "NOT_RUN",
+  "BYOK": "NOT_RUN",
+  "finalL3": "PENDING"
+}

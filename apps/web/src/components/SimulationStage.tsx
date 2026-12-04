@@ -22,7 +22,7 @@ import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL, onB4ClassroomHanReady 
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
 import { b4CollisionMassesFit,fitB4CollisionCompactCamera } from '../stage/b4CollisionCamera.js';
 import { b4CollisionInboardLane,b4PaintedBlockBox,cradleVelocityFontPx,layoutB4CollisionMassCaption } from '../../../../simulations/mech-free-sandbox/cradleLabelLayout.js';
-import type { KinematicsChaseParams,KinematicsChaseState } from '../../../../simulations/mech-kinematics-chase/engine.js';
+import { createInitialState as createChaseInitialState,stepKinematicsChase,type KinematicsChaseParams,type KinematicsChaseState } from '../../../../simulations/mech-kinematics-chase/engine.js';
 import type { ChaseSafeRect } from '../../../../simulations/mech-kinematics-chase/plugin.js';
 type ChaseStagePlugin=typeof import('../../../../simulations/mech-kinematics-chase/plugin.js').mechKinematicsChasePlugin;
 import type { ConstrainedVelocityParams } from '../../../../simulations/mech-constrained-velocity/engine.js';
@@ -550,6 +550,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const b1FitKeyRef=useRef('');
   const b1BackgroundOcclusionsRef = useRef<NonNullable<Viewport['backgroundSymbolOcclusions']>>([]);
   const chaseSafeRef=useRef<{key:string;safe:ChaseSafeRect}|null>(null);
+  const chaseStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const cradleSafeRef=useRef<{key:string;safe:CradleSafeRect;collisionFixed:boolean}|null>(null);
   const cradleStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const constrainedFitKeyRef=useRef('');
@@ -1003,12 +1004,29 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
       }
     }
+    const chaseDeck=p.meta.id==='mech-kinematics-chase'?requestedStoryDeckRef.current:null;
+    const chaseBeat=chaseDeck&&chaseDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const chaseStockStory=chaseDeck?.id==='mech-kinematics-chase:presets'&&chaseBeat?.id==='catchup-acceleration'&&
+      chaseBeat.simAction==='reset-pause'&&!chaseBeat.camera&&pm.scenario==='accelerate-chase'&&
+      pm.vA0===0&&pm.aA===2&&pm.reactionTime===0&&pm.xB0===16&&pm.vB0===8&&pm.aB===0&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const previousChaseStory=chaseStockStoryCameraRef.current;
+    if(previousChaseStory&&(!chaseStockStory||cameraRef.current!==previousChaseStory.applied)){
+      chaseStockStoryCameraRef.current=null;
+      if(p.meta.id==='mech-kinematics-chase'&&cameraRef.current===previousChaseStory.applied&&
+         !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=previousChaseStory.original;baseScaleRef.current=previousChaseStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...previousChaseStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*previousChaseStory.original.scale/Math.max(1e-6,previousChaseStory.zoomBase)));
+      }
+    }
     const chaseAutomatic=p.meta.id==='mech-kinematics-chase'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||chaseStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(chaseAutomatic&&drawState!==null){
       const model=p as unknown as ChaseStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const state=drawState as KinematicsChaseState,params=pm as KinematicsChaseParams;
-      const key=JSON.stringify([v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce]);
+      const key=JSON.stringify([v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce,chaseStockStory]);
       const fresh=chaseSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1018,13 +1036,20 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const panelOn=cur.presentationMode||cur.rightSidebarOpen;
         const right=docked?v.width-12:panelOn?(panel&&panel.width>0?panel.left-box.left-10:v.width-(cur.presentationMode?Math.min(320,v.width*.38)+24:284)-10):undefined;
-        const bottom=docked?v.height-20:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-12:v.height-(cur.presentationMode?100:170)):v.height-76;
-        chaseSafeRef.current={key,safe:model.chaseSafeRect(v.width,v.height,{right,bottom,top:docked?20:cur.presentationMode?90:20})};
+        const directBottom=docked?v.height-20:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-12:v.height-(cur.presentationMode?100:170)):v.height-76;
+        const hud=chaseStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=chaseStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=chaseStockStory?Math.min(directBottom,v.height-14,hud?.height?hud.top-box.top-14:v.height-14):directBottom;
+        const top=chaseStockStory?Math.max(90,title?.height?title.bottom-box.top+5:90):docked?20:cur.presentationMode?90:20;
+        chaseSafeRef.current={key,safe:model.chaseSafeRect(v.width,v.height,{right,bottom,top})};
       }
       const safe=chaseSafeRef.current!.safe;
       if(fresh||!model.chaseBoundsInViewport(state,params,v,safe)){
-        const next=model.chaseFitViewport(state,params,v,safe);
+        // Fit one exact physical envelope through the demonstrated post-encounter interval.
+        const planned=chaseStockStory&&state.t<11.4?stepKinematicsChase(createChaseInitialState(params),params,11.4).nextState:state;
+        const next=model.chaseFitViewport(planned,params,v,safe);
         if(next){
+          if(chaseStockStory){const owner=chaseStockStoryCameraRef.current;chaseStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;
           if(fresh)baseScaleRef.current=next.scale;
           setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
@@ -2549,6 +2574,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(orbitStockStory && vp.width<=1500 ? { orbitProgradeStoryClearance: true } : {}),
+          ...(chaseStockStory && vp.width<=1150 ? { chaseCompactStockCaptionLane:true } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(o01FlatContactChrome ? { o01FlatContactChrome } : {}),
           ...(o01FlatContactWideFont ? { o01FlatContactWideFont } : {}),
@@ -2863,7 +2889,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.b3View=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,automatic:workbenchAutomatic,usableWidth:workbenchLaneRef.current});
     }
     else delete canvas.dataset.b3View;
-    if(p.meta.id==='mech-kinematics-chase'&&frame&&drawState!==null){canvas.dataset.chaseRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.chaseViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.chaseAutoFit=String(chaseAutomatic);}
+    if(p.meta.id==='mech-kinematics-chase'&&frame&&drawState!==null){canvas.dataset.chaseRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.chaseViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:chaseStockStory,safe:chaseSafeRef.current?.safe});canvas.dataset.chaseAutoFit=String(chaseAutomatic);}
     if(p.meta.id==='mech-dynamic-equilibrium'&&frame&&drawState!==null){const layers=readDisplayedLayers();canvas.dataset.equilibriumRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.equilibriumView=layers.has('angle-curve')?'angle-curve':layers.has('aux-circle')?'aux-circle':layers.has('triangle')?'triangle':'none';canvas.dataset.equilibriumViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
     if(p.meta.id==='mech-projectile-coupling'&&frame&&drawState!==null){canvas.dataset.projectileRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.projectileViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.projectileAutoFit=String(projectileAutomatic);}
     if(p.meta.id==='em-induction-double-rod'&&frame&&drawState!==null){const model=p as unknown as InductionStagePlugin,ss=drawState as InductionState,pp=pm as InductionParams;
