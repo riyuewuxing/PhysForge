@@ -1,4 +1,4 @@
-name: V4 B4 authored classroom copy and same-origin CJK proof
+name: V4 B4 stopped-origin native preset picker diagnostic
 on:
   push:
     # Deliberate validation ref only; the isolated review ref does not run.
@@ -22,12 +22,22 @@ jobs:
         include:
           - label: root
             base: '/'
+            prior_artifact: '15790313463'
+            prior_dist: 115a5ceeb3b75abbba448f5e06772f6f9258f13eb4566dc0ee34ebcc418ad255
+            prior_report: 648d82f117eebc520217d404b2e3c4dd41c2e7322a31ccbdac3cfd76acb1e32c
           - label: pages
             base: '/PhysForge/'
+            prior_artifact: '15789687358'
+            prior_dist: 5364036555ff0c03b8721578b4434e624b9721f33a792d34a12326c3d866e526
+            prior_report: 7c8072541db56b864be227aaef1872404e41cf1d365c96bec6a47d15de2e2c9f
     env:
       PHYSFORGE_PRODUCT_SHA: 47f4a6373bd9e38ecbf7ebe45943e3abca8922e6
       PHYSFORGE_CJK_MODE: expect-present-product
       PHYSFORGE_CJK_CLASSROOM_COPY: '1'
+      PHYSFORGE_CJK_PICKER_DIAGNOSTIC: '1'
+      PRIOR_ROOT_OR_PAGES_DIST: ${{ matrix.prior_dist }}
+      PRIOR_ROOT_OR_PAGES_ARTIFACT: ${{ matrix.prior_artifact }}
+      PRIOR_ROOT_OR_PAGES_REPORT: ${{ matrix.prior_report }}
       PHYSFORGE_CJK_BASE: ${{ matrix.base }}
       PHYSFORGE_CJK_FAMILY: PhysForge B4 Classroom Han
       PHYSFORGE_CJK_WOFF2_SHA256: 28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e
@@ -135,6 +145,8 @@ jobs:
           assert.equal(manifest.scope,base); assert.equal(manifest.start_url,base);
           const prov={source,run:e.GITHUB_RUN_ID,indexSha256:hash(read('index.html')),
             distSha256:hash(JSON.stringify(files.map(x=>[x.path,x.sha256]))),entryGzipBytes};
+          assert.equal(prov.distSha256,e.PRIOR_ROOT_OR_PAGES_DIST,
+            'diagnostic dist must be byte-identical to its 47239252026 archive baseline');
           const serialized=JSON.stringify(prov,null,2);
           fs.writeFileSync(at(stamp),serialized);
           const write=(p,v)=>fs.writeFileSync(path.join(e.PHYSFORGE_CJK_EVIDENCE,p),JSON.stringify(v,null,2)+'\n');
@@ -196,10 +208,10 @@ jobs:
           test "$(git -C .b4-cjk-proof rev-parse HEAD)" = "$GITHUB_SHA"
           script=scripts/requalification-b4-no-system-cjk.mjs
           git -C .b4-cjk-proof show "HEAD:$script" | cmp - ".b4-cjk-proof/$script"
-          printf '%s  %s\n' '24db4c3051c9be3769567e01463be659617fb455731d48ccc6ef092e6fa94788' ".b4-cjk-proof/$script" | sha256sum -c -
+          printf '%s  %s\n' 'cbbbfe0c3978450aea9276213de3be6a55aa8d1d49d39f9a7922e7f74edde1aa' ".b4-cjk-proof/$script" | sha256sum -c -
           sha256sum ".b4-cjk-proof/$script" >> "$PHYSFORGE_CJK_EVIDENCE/source-and-tools.txt"
           node --check ".b4-cjk-proof/$script"
-      - name: Capture paused repaint and actual B4 classroom labels, including stopped-origin operations
+      - name: Capture the blocked offline native picker and then check exact Text glyphs
         id: browser
         timeout-minutes: 7
         shell: bash
@@ -207,62 +219,59 @@ jobs:
           set -euo pipefail
           evidence=artifacts/requalification-b4-no-system-cjk
           mkdir -p "$evidence"
+          set +e
           node .b4-cjk-proof/scripts/requalification-b4-no-system-cjk.mjs 2>&1 | tee "$evidence/workflow.log"
+          statuses=("${PIPESTATUS[@]}")
+          set -e
+          test "${statuses[1]}" = 0
+          export PICKER_DIAG_EXIT="${statuses[0]}"
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import fs from 'node:fs';
           import {createHash} from 'node:crypto';
-          const e=process.env,out='artifacts/requalification-b4-no-system-cjk', raw=fs.readFileSync(out+'/report.json');
+          const e=process.env,out='artifacts/requalification-b4-no-system-cjk',raw=fs.readFileSync(out+'/report.json');
           const r=JSON.parse(raw);
-          assert.equal(r.status,'REFINED_B4_OPERATOR_WOFF2_AND_CACHED_OFFLINE_SCOPE_PASS');
-          assert.equal(r.classroomCopy,true);
-          assert.equal(r.mode,'expect-present-product');
-          assert.equal(r.product.source,e.PHYSFORGE_PRODUCT_SHA);
-          assert.equal(r.product.run,e.GITHUB_RUN_ID);
-          assert.equal(r.product.base,e.PHYSFORGE_CJK_BASE);
-          assert.equal(r.product.distSha256,e.PHYSFORGE_PRODUCT_DIST_SHA256);
+          assert.equal(r.mode,'expect-present-product'); assert.equal(r.pickerDiagnostic,true); assert.equal(r.strict,false);
+          assert.equal(r.product.source,e.PHYSFORGE_PRODUCT_SHA); assert.equal(r.product.run,e.GITHUB_RUN_ID);
+          assert.equal(r.product.base,e.PHYSFORGE_CJK_BASE); assert.equal(r.product.distSha256,e.PRIOR_ROOT_OR_PAGES_DIST);
           assert.equal(r.approvedFont.sha256,e.PHYSFORGE_CJK_WOFF2_SHA256);
           assert.equal(r.approvedFont.path,e.PHYSFORGE_CJK_BASE+e.PHYSFORGE_CJK_WOFF2_PATH);
           assert.equal(r.systemProfile.systemHanMapped,0);
-          const c=r.phases.cold,o=r.phases.cachedOffline, f=o.actualFontResponse;
-          assert.ok(c.repaint.productOwned&&c.repaint.sameState&&c.repaint.sameCamera);
+          assert.equal(r.reusedColdEvidence.run,47239252026);
+          assert.equal(r.reusedColdEvidence.coldCaseRerun,false);
+          assert.equal(r.reusedColdEvidence.artifact,Number(e.PRIOR_ROOT_OR_PAGES_ARTIFACT));
+          assert.equal(r.reusedColdEvidence.reportSha256,e.PRIOR_ROOT_OR_PAGES_REPORT);
+          assert.ok(!('cold' in r.phases),'no duplicate cold capture is allowed');
+          const o=r.phases.cachedOffline, f=o.actualFontResponse, p=o.nativePicker;
           assert.ok(o.originStopped&&o.freshChromiumProcess&&o.httpCacheDisabled&&o.targetOfflineEmulation);
-          assert.equal(o.worker.online,false); assert.equal(o.originRequestDelta,0);
-          assert.equal(f.path,r.approvedFont.path); assert.equal(f.worker,true); assert.equal(f.status,200);
-          const originals=[...c.originals,...o.originals];
-          assert.equal(originals.length,3);
-          assert.equal(c.heldThroughFallbackCapture,true);
-          assert.equal(c.originals[0].heldPageCapture.method,'CDP.Page.captureScreenshot');
-          const fullKeys=['headline','force','story','blackout','presenter','exit'];
-          const evidence=(entries, keys)=>{
-            assert.deepEqual(entries.map(a=>a.key),keys);
-            assert.ok(entries.every(a=>a.approvedGlyphs===a.requiredGlyphs&&a.requiredGlyphs>0));
-          };
-          evidence(c.originals[1].operators,fullKeys);
-          evidence(o.originals[0].operators,fullKeys);
-          assert.deepEqual(o.operatorPages.map(a=>a.name),['offline-native-preset-picker','offline-native-unblackout']);
-          evidence(o.operatorPages[0].typography,['preset-label','selected-preset','enter-stage']);
-          evidence(o.operatorPages[1].typography,['unblackout']);
-          assert.ok(['UA-shadow-selected-text','native-select-host'].includes(o.operatorPages[0].typography[1].source));
-          assert.equal(o.operatorPages[0].typography[1].selectedValue,'atwood-udwadia-analytical');
-          const captures=[...originals.flatMap(a=>[a.page,a.canvas]), ...o.operatorPages.map(a=>a.page)];
-          assert.equal(captures.length,8);
-          const hash=b=>createHash('sha256').update(b).digest('hex');
-          for(const a of captures){
-            assert.match(a.file,/^[a-z0-9-]+\.png$/);
-            const png=fs.readFileSync(out+'/'+a.file);
-            assert.equal(hash(png),a.sha256); assert.equal(png.length,a.bytes);
-          }
-          fs.writeFileSync(e.PHYSFORGE_CJK_EVIDENCE+'/scoped-positive.json',JSON.stringify({
-            status:r.status,strict:false,scope:r.scope,limits:r.notes,standaloneCjkPositive:'NOT_RUN',
-            standalonePackagingCurrentProduct:'NOT_RUN',source:r.product.source,base:r.product.base,
-            distSha256:r.product.distSha256,reportSha256:hash(raw),font:r.approvedFont,originals:captures,
-            selectedPresetNativeAttribution:o.operatorPages[0].typography[1].source,
-            previousSubsetOnlyPositive:'47235994854 (different font scope, not counted here)',
-            oldPackagingOnlyReference:{run:47234462257,artifact:15788111605,
-              product:'ede0bc40b0627665afd09f1c8fab117d2fb1ac64',currentProductNotQualified:true},
+          assert.equal(o.worker.online,false);
+          assert.equal(f.path,r.approvedFont.path);assert.equal(f.status,200);assert.equal(f.worker,true);
+          assert.ok(o.cache.length&&o.cache.every(x=>x.sha256===r.approvedFont.sha256));
+          assert.equal(p.expectedValue,'atwood-udwadia-analytical');assert.equal(p.live.selectedValue,p.expectedValue);
+          assert.equal(p.expectedApprovedGlyphs,14);assert.equal(p.currentProductionWidthPassed,false);
+          const v=p.original, hash=b=>createHash('sha256').update(b).digest('hex');
+          assert.equal(v.file,'offline-native-preset-before-glyph-assertion-page.png');
+          assert.deepEqual(v.dimensions,[1280,720]);
+          const png=fs.readFileSync(out+'/'+v.file);
+          assert.equal(v.bytes,png.length);assert.equal(v.sha256,hash(png));
+          // A blocked browser still retains its genuine raster and diagnostics.
+          // Preserve the original failure so this does not counterfeit a gate pass.
+          if(Number(e.PICKER_DIAG_EXIT)===0){
+            assert.equal(r.status,'NATIVE_PICKER_DIAGNOSTIC_RECORDED_NOT_FULL_CJK_PASS');
+            assert.ok(p.exactNativeGlyphEquality&&p.inspect.innerGeometry);
+            assert.equal(p.inspect.nativeTextApprovedGlyphs,14);assert.equal(o.originRequestDelta,0);
+          }else assert.notEqual(r.status,'NATIVE_PICKER_DIAGNOSTIC_RECORDED_NOT_FULL_CJK_PASS');
+          fs.writeFileSync(e.PHYSFORGE_CJK_EVIDENCE+'/native-picker-diagnostic.json',JSON.stringify({
+            status:r.status,scope:r.scope,product:r.product,reportSha256:hash(raw),original:v,
+            prior:r.reusedColdEvidence,selected:p.live.selectedValue,hostRect:p.live.rect,
+            nativeTextCount:p.inspect?.nativeTextApprovedGlyphs??null,
+            hostAggregateCount:p.inspect?.hostAggregateApprovedGlyphs??null,
+            innerOverflow:p.inspect?.innerGeometry??null,exactNativeGlyphEquality:p.exactNativeGlyphEquality===true,
+            currentProductionWidthPassed:false,fullClassroomPass:false,
+            standalonePackagingCurrentProduct:'NOT_RUN',standaloneCjkPositive:'NOT_RUN',
           },null,2)+'\n');
           JS
+          exit "${statuses[0]}"
       - name: Preserve scoped results including failed or blocked steps
         if: always()
         env:
@@ -283,7 +292,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # official v4
         if: always()
         with:
-          name: v4-B4-cjk-classroom-copy-${{ matrix.label }}
+          name: v4-B4-cjk-native-picker-diagnostic-${{ matrix.label }}
           path: ${{ runner.temp }}/pf-b4-cjk-classroom/
           if-no-files-found: error
           retention-days: 14

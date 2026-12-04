@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 // PHYSFORGE_CJK_WOFF2_PATH (dist-relative), PHYSFORGE_CJK_WOFF2_SHA256,
 // PHYSFORGE_CJK_FAMILY (distinct CSS alias), and Python fontTools with Brotli.
 // PHYSFORGE_CJK_CLASSROOM_COPY=1 adds the refined B4 operator-text proof in positive mode.
+// PHYSFORGE_CJK_PICKER_DIAGNOSTIC=1 captures only the previously blocked offline native picker.
 // PHYSFORGE_CJK_ALLOW_STATIC_ONLY=1 permits a non-countable preflight if no browser.
 const OUT='artifacts/requalification-b4-no-system-cjk';
 const MODEL='builder-mechanics-lab', PRESET='atwood-udwadia-analytical', SCENARIO='atwood-constrained';
@@ -43,6 +44,22 @@ const authorGlyph=c=>HAN_CHAR.test(c)||'（）：、。，'.includes(c);
 const witnesses=c=>c.classroomCopy?[...new Set([...CHARS,...OPERATOR_SPECS.flatMap(x=>[...x.text].filter(authorGlyph))])]:CHARS;
 const layoutText=x=>String(x??'').replace(/\s+/g,' ').trim();
 const VIEW=[1280,720], WAIT=18000;
+const PICKER_PRIOR={
+  run:47239252026,source:'47f4a6373bd9e38ecbf7ebe45943e3abca8922e6',
+  fontSha256:'28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e',
+  chromeRevision:'@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e',
+  reportFile:'browser/report.json',
+  coldFullPageSha256:'3ba7fbf868006ea71092c2ad02556a26ae13ea05ac0097366ab4037085ffacd3',
+  coldCanvasSha256:'605be75dee9ea0b58dd16cc8e26de587881d65e99c46b49e8c82a6ee06d98565',
+  bases:{
+    '/':{artifact:15790313463,zipSha256:'daca2b3269efb6226b5c1828bf6dbc0dddda9a6d4e137002ead077e5129a35e8',
+      reportSha256:'648d82f117eebc520217d404b2e3c4dd41c2e7322a31ccbdac3cfd76acb1e32c',
+      distSha256:'115a5ceeb3b75abbba448f5e06772f6f9258f13eb4566dc0ee34ebcc418ad255'},
+    '/PhysForge/':{artifact:15789687358,zipSha256:'13b9953eaa0d6ad7754bfc90f5919868b875895543d3cfb294ea0913ce6ccf7a',
+      reportSha256:'7c8072541db56b864be227aaef1872404e41cf1d365c96bec6a47d15de2e2c9f',
+      distSha256:'5364036555ff0c03b8721578b4434e624b9721f33a792d34a12326c3d866e526'},
+  },
+};
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const norm=s=>String(s??'').trim().replace(/^["']|["']$/g,'').toLowerCase().replace(/\s+/g,' ');
 const code=c=>'U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
@@ -65,7 +82,12 @@ function flags(){
     ['system-ui','sans-serif','serif','monospace','noto sans cjk sc'].includes(norm(alias))))
     throw new Blocked('Set a same-origin dist-relative WOFF2, approved SHA-256 and distinct web CSS alias.');
   if(!present&&(woff||sha||alias))throw new Blocked('Do not supply product font configuration to baseline mode.');
-  return {mode,base,product,dist,provenance,canonical,present,classroomCopy,woff,sha,alias,fontURLPath:present?base+woff:null,
+  const pickerDiagnostic=e.PHYSFORGE_CJK_PICKER_DIAGNOSTIC==='1';
+  if(pickerDiagnostic&&(!classroomCopy||product!==PICKER_PRIOR.source||sha!==PICKER_PRIOR.fontSha256||
+      e.PHYSFORGE_PRODUCT_DIST_SHA256!==PICKER_PRIOR.bases[base].distSha256)){
+    throw new Blocked('Native picker diagnostic requires the exact prior verified product, font and base-specific dist bytes.');
+  }
+  return {mode,base,product,dist,provenance,canonical,present,classroomCopy,pickerDiagnostic,woff,sha,alias,fontURLPath:present?base+woff:null,
     config:e.FONTCONFIG_FILE,allowStatic:e.PHYSFORGE_CJK_ALLOW_STATIC_ONLY==='1'};
 }
 function listFiles(dir,c){
@@ -306,19 +328,23 @@ async function prepare(ctx,origin,c,phase,offline=false){
   });
   return {page,cdp};
 }
-async function openCase(page,origin,c,beforeFullscreen){
+async function openWorkbench(page,origin,c){
   const r=await page.goto(origin+c.base+'?model='+MODEL,{waitUntil:'domcontentloaded'});
   assert.ok(r?.ok(),'mounted runtime did not navigate');
   await page.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,MODEL);
   const picker=page.getByTestId('preset-select');
   await picker.selectOption(PRESET);
   assert.equal(await picker.inputValue(),PRESET);
+  return r.fromServiceWorker();
+}
+async function openCase(page,origin,c,beforeFullscreen){
+  const servedByWorker=await openWorkbench(page,origin,c);
   if(beforeFullscreen)await beforeFullscreen();
   await page.getByTestId('btn-fullscreen-speech').click();
   await page.waitForFunction(s=>{
     const m=window.__pfB4Cjk.peek();return m?.fullscreen&&m.state.scenario===s&&m.state.t===0&&m.paintState.t===0;
   },SCENARIO);
-  return r.fromServiceWorker();
+  return servedByWorker;
 }
 async function platform(cdp){
   const {root}=await cdp.send('DOM.getDocument',{depth:1});
@@ -537,6 +563,156 @@ async function cacheProof(page,url,expected){
 }
 function cleanPhase(p){assert.deepEqual(p.outside,[],'unapproved external application attempts');assert.deepEqual(p.errors,[],'uncaught browser errors');}
 
+async function nativePickerDOM(page){
+  return page.evaluate(sel=>{
+    const n=document.querySelector(sel);if(!(n instanceof HTMLSelectElement))return null;
+    const b=n.getBoundingClientRect(),s=getComputedStyle(n), o=n.selectedOptions[0];
+    return {selectedValue:n.value,selectedIndex:n.selectedIndex,selectedCopy:o?.textContent?.trim(),
+      multiple:n.multiple,size:n.size,viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,
+      rect:{x:b.x,y:b.y,width:b.width,height:b.height},
+      visibility:s.visibility,display:s.display,fontFamily:s.fontFamily,fontSize:s.fontSize,
+      overflowX:s.overflowX,textOverflow:s.textOverflow,clientWidth:n.clientWidth,scrollWidth:n.scrollWidth};
+  },PICKER);
+}
+async function nativePickerDetails(cdp,priorCopy,font){
+  // The exact Chromium revision creates one aria-hidden MenuListInnerElement
+  // under the UA shadow root with a direct native Text child for the selected
+  // option. Query that Text object, not the aggregated host or an author option.
+  // Chromium still counts hidden and visible ShapeResultView fragments on a
+  // single Text object; geometry is diagnostics and does not amend equality.
+  const out={scope:'closed native select; no OS popup; host font count diagnostic only'};
+  const {root}=await cdp.send('DOM.getDocument',{depth:1,pierce:true});
+  const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:PICKER});
+  if(!nodeId)throw new Blocked('Native closed picker has no real DOM node.');
+  const {node}=await cdp.send('DOM.describeNode',{nodeId,depth:5,pierce:true});
+  out.hostBackendNodeId=node.backendNodeId;
+  const roots=(node.shadowRoots??[]).filter(n=>n.shadowRootType==='user-agent');
+  const candidates=roots.flatMap(r=>(r.children??[]).flatMap(inner=>{
+    const attrs=inner.attributes??[], hidden=attrs.some((a,i)=>i%2===0&&a==='aria-hidden'&&attrs[i+1]==='true');
+    const children=inner.children??[], t=children[0];
+    return hidden&&inner.nodeType===1&&children.length===1&&t?.nodeType===3&&
+      inner.backendNodeId&&t.backendNodeId&&layoutText(t.nodeValue)===priorCopy?[{inner,t}]:[];
+  }));
+  out.uaShadowRootCount=roots.length;out.exactNativeTextCandidates=candidates.length;
+  try{
+    out.hostFonts=await fontsForRenderedNode(cdp,nodeId);
+    out.hostAggregateApprovedGlyphs=ownedCount(out.hostFonts,font);
+  }catch(e){out.hostAggregateInspectionError=String(e.message??e);}
+  if(candidates.length!==1){out.nativeTextError='Exact Chromium UA native selected Text is not uniquely observable';return out;}
+  const {inner,t}=candidates[0];
+  out.innerBackendNodeId=inner.backendNodeId;out.textBackendNodeId=t.backendNodeId;
+  out.nativeText=layoutText(t.nodeValue);
+  let objectId;
+  try{
+    const {object}=await cdp.send('DOM.resolveNode',{backendNodeId:inner.backendNodeId});
+    objectId=object?.objectId;
+    if(!objectId)throw new Error('UA inner layout object not available');
+    const {result,exceptionDetails}=await cdp.send('Runtime.callFunctionOn',{
+      objectId,returnByValue:true,silent:true,
+      functionDeclaration:String(function(){
+        const s=getComputedStyle(this), r=this.getBoundingClientRect(), child=this.firstChild;
+        const range=this.ownerDocument.createRange();
+        if(child?.nodeType!==3)return null;
+        range.selectNodeContents(child);
+        const box=range.getBoundingClientRect();
+        return {directText:child.nodeValue,rect:{x:r.x,y:r.y,width:r.width,height:r.height},
+          originalUnclippedRangeRect:{x:box.x,y:box.y,width:box.width,height:box.height},
+          clientWidth:this.clientWidth,scrollWidth:this.scrollWidth,textOverflow:s.textOverflow,
+          overflowX:s.overflowX,overflowY:s.overflowY,direction:s.direction,fontFamily:s.fontFamily};
+      }),
+    });
+    if(exceptionDetails||!result?.value)throw new Error('Cannot read actual UA inner geometry');
+    out.innerGeometry=result.value;
+    // DOM Range may describe the retained original, not the painted prefix.
+    out.rangeGeometryLimit='Read-only original layout range; not a visible-fragment or painted glyph measurement';
+  }catch(e){out.innerGeometryError=String(e.message??e);}
+  finally{if(objectId)await cdp.send('Runtime.releaseObject',{objectId}).catch(()=>{});}
+  try{
+    const {nodeIds}=await cdp.send('DOM.pushNodesByBackendIdsToFrontend',{backendNodeIds:[t.backendNodeId]});
+    if(!nodeIds[0])throw new Error('Native selected Text could not be bound to a frontend ID');
+    const resolved=(await cdp.send('DOM.describeNode',{nodeId:nodeIds[0],depth:0})).node;
+    assert.equal(resolved.nodeType,3);assert.equal(resolved.backendNodeId,t.backendNodeId);
+    assert.equal(layoutText(resolved.nodeValue),priorCopy);
+    out.nativeTextFonts=await fontsForRenderedNode(cdp,nodeIds[0]);
+    out.nativeTextApprovedGlyphs=ownedCount(out.nativeTextFonts,font);
+  }catch(e){out.nativeTextError=String(e.message??e);}
+  out.countsLimit='CDP CSS counts all shaped fragments on this Text, including possible hidden untruncated and displayed ellipsized fragments.';
+  return out;
+}
+async function waitForStudioFont(page,c){
+  await page.waitForFunction(({family,scenario})=>{
+    const canvas=document.querySelector('[data-testid="simulation-canvas"]');
+    const frame=canvas?.dataset.b4Rendered?JSON.parse(canvas.dataset.b4Rendered):null;
+    return frame?.scenario===scenario&&frame.t===0&&Array.from(document.fonts).some(
+      f=>f.family.replace(/^['"]|['"]$/g,'').toLowerCase()===family&&f.status==='loaded');
+  },{family:norm(c.alias),scenario:SCENARIO});
+}
+async function runPickerDiagnostic(runner,host,origin,c,pinned,report,dirs){
+  // Cold layout/repaint already exists in the SHA-checked same-source archive.
+  // This closes the runner's blank capability-check browser without navigating.
+  await runner.cold.close();host.release();
+  report.reusedColdEvidence={...PICKER_PRIOR.bases[c.base],run:PICKER_PRIOR.run,source:PICKER_PRIOR.source,
+    reportFile:PICKER_PRIOR.reportFile,coldFullPageSha256:PICKER_PRIOR.coldFullPageSha256,
+    coldCanvasSha256:PICKER_PRIOR.coldCanvasSha256,coldCaseRerun:false};
+  report.scope='Stopped-origin B4 native preset picker diagnostic at original 1280x720 CSS viewport';
+  report.notes.push('No new cold captures, no all-CJK, standalone, width acceptance or native popup claim.');
+  const persistent=fs.mkdtempSync(path.join(os.tmpdir(),'pf-cjk-picker-'));dirs.push(persistent);
+  let warm,off;
+  try{
+    const w=report.phases.warmCacheSeedOnly={};
+    warm=await runner.next(persistent,{serviceWorkers:'allow'});
+    const wp=await prepare(warm,origin,c,w);
+    await openWorkbench(wp.page,origin,c);await waitForStudioFont(wp.page,c);
+    w.worker=await worker(wp.page,origin,c);assert.equal(w.worker.online,true);
+    w.cache=await cacheProof(wp.page,origin+c.fontURLPath,c.sha);
+    cleanPhase(w);await warm.close();warm=null;
+    assert.equal(await host.stop(),true,'origin remained connected');
+    const count=host.seen.length;
+    let disconnected=false;
+    try{await fetch(origin+c.base,{signal:AbortSignal.timeout(1500)});}catch{disconnected=true;}
+    assert.equal(disconnected,true,'exact same-origin server remains reachable');
+    const o=report.phases.cachedOffline={freshChromiumProcess:true,originStopped:true,httpCacheDisabled:true};
+    off=await runner.next(persistent,{serviceWorkers:'allow',offline:true});await off.setOffline(true);
+    const op=await prepare(off,origin,c,o,true);
+    o.sameChromeRevisionAsPrior=o.browser.revision===PICKER_PRIOR.chromeRevision;
+    if(!o.sameChromeRevisionAsPrior)report.notes.push('Current renderer revision differs from the blocked prior proof; diagnostic only.');
+    assert.equal(await openWorkbench(op.page,origin,c),true,'offline workbench document did not come from Worker');
+    o.worker=await worker(op.page,origin,c);assert.equal(o.worker.online,false);
+    await waitForStudioFont(op.page,c);
+    o.cache=await cacheProof(op.page,origin+c.fontURLPath,c.sha);
+    const response=o.responses.find(x=>x.path===c.fontURLPath&&x.worker&&x.status===200);
+    if(!response)throw new Blocked('No actual Worker-served WOFF2 response in the offline workbench');
+    o.actualFontResponse=response;
+    const before=await actualCanvasState(op.page),live=await nativePickerDOM(op.page);
+    assert.ok(before?.scenario===SCENARIO&&before.t===0,'offline workbench is not the actual paused Atwood preset');
+    assert.ok(live?.visibility==='visible'&&live.rect.width>0&&live.rect.height>0,'native select is not visible');
+    assert.deepEqual(live.viewport,VIEW);assert.equal(live.dpr,1);
+    const capture=await op.cdp.send('Page.captureScreenshot',{format:'png',fromSurface:true,captureBeyondViewport:false});
+    const original=savePng('offline-native-preset-before-glyph-assertion-page',Buffer.from(capture.data,'base64'),VIEW);
+    // Attach the original before any glyph check. A later block must not
+    // discard the native workbench raster or widen the font count gate.
+    const chosen=o.nativePicker={original,captureMethod:'CDP.Page.captureScreenshot',physicsState:before,live,expectedValue:PRESET,
+      expectedText:PRESET_COPY,expectedApprovedGlyphs:[...PRESET_COPY].filter(authorGlyph).length,
+      position:'offline workbench before any glyph assertion; original 1280x720 CSS viewport',
+      currentProductionWidthPassed:false,fullClassroomPass:false};
+    assert.equal(live.selectedValue,PRESET);assert.equal(layoutText(live.selectedCopy),PRESET_COPY);
+    assert.equal(live.multiple,false);assert.ok(live.size<=1);
+    chosen.inspect=await nativePickerDetails(op.cdp,PRESET_COPY,pinned.font);
+    assert.deepEqual(await actualCanvasState(op.page),before,'diagnostic modified the actual painted state');
+    assert.deepEqual(await nativePickerDOM(op.page),live,'native picker geometry/state changed across the diagnosis');
+    cleanPhase(o);assert.equal(host.seen.length,count,'origin received traffic after shutdown');o.originRequestDelta=0;
+    const got=chosen.inspect.nativeTextApprovedGlyphs;
+    chosen.exactNativeGlyphEquality=(got===chosen.expectedApprovedGlyphs);
+    if(!chosen.exactNativeGlyphEquality){
+      throw new Blocked('Selected native Text glyph count remains blocked ('+(got??'unavailable')+'/'+
+        chosen.expectedApprovedGlyphs+'); original and layout evidence preserved. Host aggregate is not a pass.');
+    }
+    if(!chosen.inspect.innerGeometry)throw new Blocked('Selected Text count matched, but actual native inner overflow geometry is unavailable.');
+    report.status='NATIVE_PICKER_DIAGNOSTIC_RECORDED_NOT_FULL_CJK_PASS';
+  }finally{
+    await Promise.allSettled([warm?.close(),off?.close()]);
+  }
+}
 async function main(){
   fs.mkdirSync(OUT,{recursive:true});
   const report={status:'INCOMPLETE',strict:false,scope:'Only B4 web actual Han subtitle and paused Canvas caption',
@@ -544,7 +720,7 @@ async function main(){
   let cfg,pinned,host,origin,cold,warm,off;
   const dirs=[];
   try{
-    cfg=flags();report.mode=cfg.mode;report.classroomCopy=cfg.classroomCopy;
+    cfg=flags();report.mode=cfg.mode;report.classroomCopy=cfg.classroomCopy;report.pickerDiagnostic=cfg.pickerDiagnostic;
     if(cfg.classroomCopy){
       report.scope='Refined B4 authored model headline, subtitle, sampled native preset and operator labels, and paused Canvas engine status only';
       report.notes.push('No all-model CJK, native OS picker popup, arbitrary lesson text, standalone, or hardware claim.');
@@ -555,6 +731,7 @@ async function main(){
     let runner;
     try{runner=await chromiumRunner(cfg,origin,dirs);}
     catch(e){if(cfg.allowStatic){report.status='STATIC_PREFLIGHT_BROWSER_NOT_RUN';report.errors.push(String(e.message));process.exitCode=2;return;}throw e;}
+    if(cfg.pickerDiagnostic){await runPickerDiagnostic(runner,host,origin,cfg,pinned,report,dirs);return;}
     cold=runner.cold;
     const c=report.phases.cold={workerBlockedForColdTypography:true};
     const cp=await prepare(cold,origin,cfg,c);
