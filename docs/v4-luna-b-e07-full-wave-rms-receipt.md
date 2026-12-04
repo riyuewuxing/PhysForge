@@ -20,3 +20,15 @@ Only one authentic short physical sign crossing near .25s, without replaying old
 
 ## Isolated model correction queued for changed original review
 `8c3c84ab1aa2566e11b9c72bc14d3335f484f7ad` edits only this model plugin + dedicated local test: labels only full-wave mode plus prior sine logic preserved when selected; numerical phase, waveform rendering geometry, charge/heat solver, stock values, other presets and Stage untouched. Nonzero-amplitude/positive-frequency law adds `u=|e|, T_u=T/2`; no finite minimum period claim for the zero wave. 4K sizes grow via existing density and preserve compact. Real print replaces raw TeX by readable RMS text at same anchored slot. R2 only reopens affected ordinary compact/4K images, one tiny near-neutral live wording check (<.01 physical s), actual SVG at real t=1/3 chosen by input, and changed text in actual disconnected file. No two-cycle rerun, no second short cusp movie, no redoing signed axes, no rerun of root-owned Story/Coil.
+
+### Durable R1 actual originals, distinct visual and geometry/clock witnesses
+The native original short VP9 and trustworthy paint/time trace, the two observed generated/coil shared obstruction originals, old native SVG + original literal worksheet preview, and the actual negative source/positive load file original are preserved byte-for-byte at `simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/`:
+- `r1-full-wave-native-short-cusp.webm`: 1568532 B / SHA `9a4f24fc8f6e0d2f5d08d81024347e9ad6982692266b43d57ec0cd086903cb03`
+- `r1-full-wave-native-cusp-trace.json`: 24728 B / SHA `313b9253207f625aa793c3164bd9fedcfe423bb4039fd8cbd10b4f807fe1b385`
+- `r1-full-wave-story-obstruction.png`: 258117 B / SHA `6d6b6be7f89877dace26584f99a61f753e4d4eb1df1d65d3c9d37b287df57bea`
+- `r1-full-wave-coil-obstruction.png`: 449068 B / SHA `461b8ce6fd2ce2a0854d17838302499867024f56b0676fbca56c738ed5f86873`
+- `r1-full-wave-printed-literal-native.png`: 19282 B / SHA `07c16424cb62fbd6276e608c96227f75fd9f7e69dc4d08dd5d9df1f4c028a06c`
+- `r1-full-wave-printed-literal-native.svg`: 7508 B / SHA `221fa381a621f75c8d15ffba2b3adb8acd3e328a436c2d5fbb4f36233a0eb107`
+- `r1-full-wave-file-negative-source-positive-load.png`: 168266 B / SHA `026122162a7e2d5aa17df1b3bdf3530a27fd7473a66b5f45439fcb4c3062b90d`
+`r1-full-wave-independent-readback.json` records the independently decoded actual short segment, source/plot epochs, frame offsets, physical directions, old raw report identity, retained holds and exact file values. It is a cross-check, not the browser's raw report itself. Independently re-evaluated old 65 actual phase samples: 28 have robust negative e, max |u−|e|| exactly 0, max independent analytic heat residual 1.333×10⁻¹⁴ J.
+Root separately reports true native shared-only candidate `dbf78c15…`, [47440909050 / 15898247379](https://github.com/riyuewuxing/PhysForge/actions/runs/47440909050/artifacts/15898247379): compact generated 5/6 whole and true 1280 held Coil shown to root, no cancelled origin, physically +1.45×shared scale and exact return; received result not treated as combined with this lane's new display source. Root retains combined audit ownership.
