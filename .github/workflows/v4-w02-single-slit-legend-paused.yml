@@ -1,0 +1,132 @@
+name: V4 W02 exact single-slit paused legend native proof
+on:
+  push:
+    branches: ['cloud/verify-w02-single-slit-legend-paused-dd95a63']
+    paths:
+      - '.github/workflows/v4-w02-single-slit-legend-paused.yml'
+      - 'scripts/requalification-w02-single-slit-legend-paused.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.23.5
+      - name: Guard proof-only checkout and retain static rejection controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/artifacts/requalification-w02-single-slit-legend-paused"
+          mkdir -p "$out"
+          printf 'PHYSFORGE_W02_NATIVE_EVIDENCE=%s\n' "$out" >> "$GITHUB_ENV"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 'a1efa14077f651980576defe85fa33b01be47246'
+          diff -u <(printf '%s\n' '.github/workflows/v4-w02-single-slit-legend-paused.yml' 'scripts/requalification-w02-single-slit-legend-paused.mjs') \
+            <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
+          node --check scripts/requalification-w02-single-slit-legend-paused.mjs
+          node scripts/requalification-w02-single-slit-legend-paused.mjs --static-witness > "$out/archived-overlap-rejection.json"
+          sha256sum .github/workflows/v4-w02-single-slit-legend-paused.yml scripts/requalification-w02-single-slit-legend-paused.mjs > "$out/proof-source-sha256.txt"
+      - name: Read exact successful build and verified archives without rebuilding
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/pf-w02-single-slit-paused"
+          mkdir -p "$work"
+          url='https://api.github.com/repos/riyuewuxing/PhysForge/actions'
+          auth="Authorization: Bearer $GH_TOKEN"
+          api() { curl -fSs --proto '=https' --retry 1 --max-time 30 -H "$auth" -H 'X-GitHub-Api-Version: 2022-11-28' "$1" -o "$2"; }
+          zip() { curl -fSsL --proto '=https' --proto-redir '=https' --retry 1 --max-time 70 -H "$auth" -H 'X-GitHub-Api-Version: 2022-11-28' "$1" -o "$2"; }
+          api "$url/runs/47274044348" "$work/run.json"
+          zip "$url/artifacts/15811992886/zip" "$work/dist.zip"
+          zip "$url/artifacts/15813030092/zip" "$work/build.zip"
+          zip "$url/artifacts/15771260648/zip" "$work/fonts.zip"
+          python - "$work" "$PHYSFORGE_W02_NATIVE_EVIDENCE" <<'PY'
+          import hashlib,io,json,pathlib,sys,zipfile
+          work,out=map(pathlib.Path,sys.argv[1:])
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          run=json.loads((work/'run.json').read_text())
+          assert (str(run['id']),run['status'],run['conclusion'],run['head_sha'])==('47274044348','completed','success','a1efa14077f651980576defe85fa33b01be47246')
+          archives={}
+          for label,zid,size,sha,count in (
+              ('dist',15811992886,20554191,'87e70089343d87f3396b511c011263caf0b2242e11b85db481dcd32a9c920355',648),
+              ('build',15813030092,1862,'f9f2e5baf357dd8579bb593ccd26f358f3c62394134047234b172864b6b7475a',5),
+              ('fonts',15771260648,19499972,'9531ee39f8b6661a31fec3897e46b90f63bcb33d3fc1a81a9a2730ba9152f029',3),
+          ):
+              raw=(work/(label+'.zip')).read_bytes()
+              assert len(raw)==size and digest(raw)==sha
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  names=z.namelist()
+                  assert len(names)==len(set(names))==count and z.testzip() is None
+                  for name in names:
+                      p=pathlib.PurePosixPath(name)
+                      assert not p.is_absolute() and '..' not in p.parts and '\\' not in name
+                  z.extractall(work/label)
+              archives[label]={'id':zid,'bytes':size,'sha256':sha,'CRCEntries':count}
+          stamp=(work/'dist'/'t02-build-provenance.json').read_bytes()
+          assert stamp==(work/'build'/'provenance.json').read_bytes()
+          record=json.loads(stamp)
+          assert record=={'source':'dd95a63645af2fd126f64b39b509a22f4555ae76','run':'47274044348','indexSha256':'5c677484624626fec836a07cdf1c5cf4ba33a9ebec7c7fdea10744b4a7315558','distSha256':'b4f09728ac83d7cc9acacb0e3d1154073a37fe18a7635ee34eae53889fc927b8','entryGzipBytes':341192}
+          tests=json.loads((work/'build'/'w02-single-slit-legend-vitest.json').read_text())
+          assert (tests['numPassedTests'],tests['numPendingTests'],tests['numFailedTests'])==(3,2,0)
+          fonts=work/'fonts'
+          assert digest((fonts/'NotoSansCJK-Regular.ttc').read_bytes())=='b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a'
+          assert digest((fonts/'LICENSE.txt').read_bytes())=='849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b'
+          (out/'archive-input-receipt.json').write_text(json.dumps({'build':{'run':run['id'],'head':run['head_sha'],'conclusion':run['conclusion']},'archives':archives,'provenance':record,'noRebuild':True},indent=2)+'\n')
+          (out/'build-vitest-original.json').write_bytes((work/'build'/'w02-single-slit-legend-vitest.json').read_bytes())
+          PY
+          printf 'PHYSFORGE_W02_EXACT_DIST=%s\nPF_W02_NATIVE_WORK=%s\n' "$work/dist" "$work" >> "$GITHUB_ENV"
+      - name: Use only the pinned ordinary classroom fonts and Playwright core
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$PF_W02_NATIVE_WORK"
+          (cd "$work/fonts"; sha256sum -c SHA256SUMS)
+          dest="$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          install -Dm644 "$work/fonts/NotoSansCJK-Regular.ttc" "$dest"
+          fc-cache "$(dirname "$dest")"
+          chrome="$(command -v google-chrome)"
+          test -x "$chrome"
+          mkdir -p "$work/pw"
+          curl -fSsL --proto '=https' --proto-redir '=https' --retry 1 --max-time 30 \
+            'https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.1.tgz' -o "$work/pw.tgz"
+          pin='hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw=='
+          grep -Fq "sha512-$pin" pnpm-lock.yaml
+          node --input-type=module - "$work/pw.tgz" "$pin" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          assert.equal(createHash('sha512').update(readFileSync(process.argv[2])).digest('base64'),process.argv[3]);
+          JS
+          tar --no-same-owner --no-same-permissions -xf "$work/pw.tgz" -C "$work/pw"
+          test -f "$work/pw/package/index.mjs"
+          {
+            "$chrome" --version
+            node --version
+            printf 'playwright-core 1.65.1 sha512-%s\n' "$pin"
+            fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          } > "$PHYSFORGE_W02_NATIVE_EVIDENCE/browser-environment.txt"
+          printf 'PHYSFORGE_CHROME=%s\nPHYSFORGE_PLAYWRIGHT_ENTRY=%s\n' "$chrome" "$work/pw/package/index.mjs" >> "$GITHUB_ENV"
+      - name: Native paused same-scene 1440 and 1280 originals and ink, no dynamics
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          node scripts/requalification-w02-single-slit-legend-paused.mjs | tee "$PHYSFORGE_W02_NATIVE_EVIDENCE/console.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v4-W02-single-slit-legend-paused-dd95a63
+          path: artifacts/requalification-w02-single-slit-legend-paused/
+          if-no-files-found: warn
+          retention-days: 14
