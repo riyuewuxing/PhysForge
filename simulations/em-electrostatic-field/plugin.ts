@@ -150,6 +150,12 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
     }
   }
 ];
+// This exact classroom charge pair remains the same lesson while a source
+// is dragged. Other point-charge pairs and modes retain their display rules.
+function isOppositeStockPair(p: ElectrostaticParams): boolean {
+  return p.mode === 'dipole-point-charges' && p.q1MicroC === 3 && p.q2MicroC === -3;
+}
+
 // Static geometry is independent of simulation time and particle initial conditions.
 let contourCache:{key:string;value:ReturnType<typeof extractElectrostaticIsolines>}|null=null;
 let lineCache:{key:string;value:ReturnType<typeof traceFieldLines>}|null=null;
@@ -238,6 +244,9 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
             position: { x: params.x1, y: 0 },
             handleKind: 'point',
             color: params.q1MicroC >= 0 ? '#f43f5e' : '#38bdf8',
+            // The diagram already has its signed mark. An idle filled point
+            // would cover it; hover and the hit area are still available.
+            ...(isOppositeStockPair(params) ? { showWhenIdle: false } : {}),
             onDrag: (wp) => ({ x1: Number(Math.max(-2.2, Math.min(-0.3, wp.x)).toFixed(1)) })
           },
           {
@@ -246,6 +255,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
             position: { x: params.x2, y: 0 },
             handleKind: 'point',
             color: params.q2MicroC >= 0 ? '#f43f5e' : '#38bdf8',
+            ...(isOppositeStockPair(params) ? { showWhenIdle: false } : {}),
             onDrag: (wp) => ({ x2: Number(Math.max(0.3, Math.min(2.2, wp.x)).toFixed(1)) })
           }
         ]
@@ -459,7 +469,11 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     if (activeLayers.has('profileCurve') && params.mode === 'dipole-point-charges') {
       // World-anchored inset respects pan/zoom; plot an honest range, not a clipped curve.
       const a=m.toScreen(-3.1,2.15),u=m.len(1.8)/200;
-      ctx.save();ctx.translate(a.x,a.y);ctx.scale(u,u);
+      // The standalone host can put the world-anchored top slightly outside
+      // the backing Canvas. Move only that inset, not its scale or samples.
+      const halfBorder = u / 2;
+      const profileTop = isOppositeStockPair(params) && a.y < halfBorder ? 6 + halfBorder : a.y;
+      ctx.save();ctx.translate(a.x,profileTop);ctx.scale(u,u);
       const samples=Array.from({length:101},(_,i)=>evalPointChargePotentialAndField(-2.8+i*5.6/100,.25,params).phi);
       const max=Math.max(1,...samples.map(Math.abs));
       ctx.fillStyle=paper?'rgba(248,250,252,.96)':'rgba(15,23,42,.90)';ctx.strokeStyle=guide;ctx.lineWidth=1;
