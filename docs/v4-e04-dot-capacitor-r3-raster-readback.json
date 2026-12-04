@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "review": "FOCUSED_FAILED_DETECTOR_DIAGNOSTIC_NOT_STRICT",
+  "run": 47395193652,
+  "activation": "9965c34fdfb5e2e8062ebaf9c985ae065f6de18e",
+  "artifact": 15871004025,
+  "product": "3ea46442ecb579a0262b42d69b08e36597198d95",
+  "dist": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+  "rawSha256": "852692eb8402ebe5f40cb76207a6008a9b900359eb28bc9b7721d773b7e37ade",
+  "crc": "9/9",
+  "originalScopePass": {
+    "actualWebGL2": true,
+    "sceneBoundsVisible": true,
+    "points": 568,
+    "exact2DStateAndCameraReturn": true,
+    "channels": [
+      "current/v1",
+      "kineticEnergy/v1",
+      "kineticEnergy/v2"
+    ],
+    "independentAndSeparateUnits": true
+  },
+  "originalFollowOutcome": "FAIL retained: non-specific longest color run jumped from 512 to 526 CSS px as force marker changed; not a product motion determination.",
+  "rootPngConductorROI": {
+    "upperRows": [
+      225,
+      253
+    ],
+    "lowerRows": [
+      357,
+      396
+    ],
+    "xSearch": [
+      500,
+      630
+    ],
+    "RGB": "G≥170, B≥175, G−R≥23, B−R≥26; at least rows−1 dense pixels per column",
+    "groundColumns": [
+      595,
+      606
+    ],
+    "pausedFollowColumns": [
+      519,
+      530
+    ],
+    "laterFollowColumns": [
+      519,
+      530
+    ],
+    "upperCentroids": [
+      600.5,
+      524.5,
+      524.5
+    ],
+    "lowerCentroids": [
+      600.8182,
+      524.8182,
+      524.5
+    ],
+    "physicalRodGroundDistanceAdvancedM": 1.004647404285378,
+    "timeRangeSeconds": [
+      0.4958333333333328,
+      0.995833333333331
+    ]
+  },
+  "followStillRequires": "Repeat only native continuous rod ROI sampling with controlled camera state, preserve R3 passed independent paths and both real original reference endpoints.",
+  "strictPromotions": 0
+}
