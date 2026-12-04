@@ -222,6 +222,12 @@ function drawSingleSlitCanvasLabels(
   ctx.restore();
 }
 
+/** Single-slit classroom text scales in true CSS coordinates, never DPR. */
+export function singleSlitWideInkGrowth(v:Pick<Viewport,'width'|'height'>,mode:string):number{
+  if(mode!=='single-slit'||!Number.isFinite(v.width)||!Number.isFinite(v.height)||v.width<1600||v.height<820)return 0;
+  return Math.max(0,Math.min(9,Math.round((v.height-720)/140)));
+}
+
 export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:WaveFdtdParams,v:Viewport,layers:ReadonlySet<string>){
   const m=createWorldMapper(v),paper=v.theme==='projector',scale=Math.max(.01,2*p.amplitude),colors:Record<Tone,string>=paper?{ink:'#0f172a',axis:'#64748b',wall:'#475569',sponge:'#94a3b8',source:'#a16207',screen:'#0369a1',profile:'#a16207',medium:'#047857',muted:'#475569'}:{ink:'#e2e8f0',axis:'#52677f',wall:'#94a3b8',sponge:'#658198',source:'#fbbf24',screen:'#67e8f9',profile:'#fbbf24',medium:'#86efac',muted:'#a6b9cc'};
   ctx.save();
@@ -245,11 +251,13 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
       }
     }
   }
+  const growth=singleSlitWideInkGrowth(v,p.mode);
   const labels:CanvasLabel[]=[];
   for(const [i,{primitive:q,tone}] of rippleScene(s,p,layers).entries()){
     const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='source'||tone==='profile'?2.2:tone==='wall'?1.3:1;ctx.globalAlpha=tone==='muted'?.7:1;
-    if(q.kind==='text'){const a=m.toScreen(q.x,q.y);labels.push({id:p.mode==='single-slit'&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
-      x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px system-ui':'11px system-ui'});}
+    if(q.kind==='text'){const a=m.toScreen(q.x,q.y),bold=tone==='ink',px=(bold?13:11)+growth;
+      labels.push({id:p.mode==='single-slit'&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
+        x:a.x,y:a.y,text:q.text,color,font:`${bold?'bold ':''}${px}px system-ui`,...(growth?{height:px+3}:{})});}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.setLineDash(q.dashed?[5,5]:[]);if(q.hatch)ctx.fillRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.setLineDash([]);}
     else if(q.kind==='line'){const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);}
     else if(q.kind==='polyline'){const a=m.toScreen(q.points[0]!.x,q.points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const pt of q.points.slice(1)){const b=m.toScreen(pt.x,pt.y);ctx.lineTo(b.x,b.y);}ctx.stroke();}
