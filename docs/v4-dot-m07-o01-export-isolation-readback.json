@@ -1,0 +1,29 @@
+{
+  "status": "EXPORT_ISOLATION_RESTORED_SCOPE_RENDERING_UNCHANGED",
+  "before": "2f9077fb32f6047b7749a6a3aa54faa33a75f94d",
+  "observedFailure": {
+    "run": 47411301793,
+    "artifact": 15881832423,
+    "cause": "An M07 string literal was bundled into non-M07 SingleFileApp from a new shared style helper; the existing unrelated-model filter correctly stopped it."
+  },
+  "change": "The two hosts pass their existing scoped mount capabilities into the helper instead of a model ID string. Same M07 disk T/K pair colors/dashes and model-specific scopes; no Vite or isolation filter change.",
+  "tests": {
+    "simulationsTypecheck": "PASS",
+    "webTypecheck": "PASS",
+    "singleFileTypecheck": "PASS",
+    "focused": "2/2"
+  },
+  "outputs": {
+    "o01": {
+      "bytes": 2163778,
+      "sha256": "d231434141ce8adf5865ee586138d31d6ba8bdab5273c945d3e938b8476e4ee3",
+      "unrelatedM07": false
+    },
+    "m07": {
+      "bytes": 2167426,
+      "sha256": "9efe8b223dcbbdd2ab4df0608ab8bbb5e0901e81cdeee9f7c8fe5fcf6fca2df7",
+      "unrelatedO01": false
+    }
+  },
+  "strictDelta": 0
+}
