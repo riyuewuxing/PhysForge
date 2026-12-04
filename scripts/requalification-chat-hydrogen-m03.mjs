@@ -27,6 +27,7 @@ const installPaint = () => {
             if(op==='moveTo'){q.moves++;add(a[0],a[1]);}
             else if(op==='lineTo')add(a[0],a[1]);
             else if(op==='quadraticCurveTo'){q.curved=true;add(a[0],a[1]);add(a[2],a[3]);}
+            else if(op==='roundRect'){q.curved=true;q.roundRect=true;add(a[0],a[1]);add(a[0]+a[2],a[1]+a[3]);}
             else q.curved=true;
           }
         }
@@ -51,7 +52,7 @@ const installPaint = () => {
           b: Math.max(...ps.map(p => p[1]))
         });
         if (op === 'fillRect' && a[0] === 0 && a[1] === 0 && Math.abs(a[2] * m.a - c.width) < 2 && Math.abs(a[3] * m.d - c.height) < 2) {
-          paints.set(c, { texts: [], arrows: [], pendingPill: null, strokeCount: 0, fillCount: 0 });
+          paints.set(c, { texts: [], arrows: [], pendingPill: null, panelBox:null, strokeCount: 0, fillCount: 0 });
         }
         const p = paints.get(c);
         if (p) {
@@ -65,6 +66,7 @@ const installPaint = () => {
           if (op === 'fill'){
             p.fillCount += 1;
             const color=String(this.fillStyle).replace(/\s/g,'').toLowerCase();
+            if(q?.roundRect&&q.points.length===2&&['rgba(241,245,249,0.72)','rgba(15,23,42,0.52)'].includes(color))p.panelBox=box(q.points);
             p.pendingPill=q&&q.curved&&q.points.length>=8&&['rgba(248,250,252,0.88)','rgba(15,23,42,0.84)'].includes(color)?box(q.points):null;
             if(q&&!q.curved&&q.moves===1&&q.points.length===3&&vectorColors.has(color))p.arrows.push({points:q.points.slice(),pad:0,kind:'head'});
           }
@@ -278,7 +280,32 @@ try {
       }
     }
     for(const issue of strokeIssues)issues.push(['label covers vector',...issue]);
-    return { ...p, issues, strokeIssues, file: f };
+    // Semantic title order is independent of raw no-overlap. A header that
+    // jumped to another row (or outside its container) is also a failure.
+    const panelIssues=[];
+    if(p.paint.panelBox){
+      const groups={
+       'rope-pull-boat':['船沿绳投影（收绳速率）'],
+       'ladder-wall':['上端沿杆投影','下端沿杆投影'],
+       'wedge-rod':['斜面材料点法向投影','竖杆接触点法向投影'],
+       'dual-rope-pull':['左绳投影（左收绳速率）','右绳投影（右收绳速率）']
+      }[spec.mode];
+      const texts=p.paint.texts;
+      const header=texts.find(q=>q.t==='速度空间 · 同帧统一比例');
+      const values=texts.filter(q=>/^v[∥ₙ]=/.test(q.t)).sort((a,b)=>a.u-b.u);
+      const ordered=[header,...groups.flatMap((g,i)=>[texts.find(q=>q.t===g),values[i]])];
+      if(ordered.some(q=>!q||!q.pill)||values.length!==groups.length)panelIssues.push(['missing semantic row',ordered.map(q=>q?.t),values.length]);
+      else{
+        const pb=p.paint.panelBox;
+        for(const q of ordered){
+          const b=q.pill;
+          if(b.l<pb.l-2||b.r>pb.r+2||b.u<pb.u-2||b.b>pb.b+2)panelIssues.push(['outside velocity panel',q.t,b,pb]);
+        }
+        for(let i=1;i<ordered.length;i++)if(ordered[i].pill.u<ordered[i-1].pill.b-1)panelIssues.push(['semantic row order',ordered[i-1].t,ordered[i].t]);
+      }
+    }
+    for(const issue of panelIssues)issues.push(['panel layout',...issue]);
+    return { ...p, issues, strokeIssues, panelIssues, file: f };
   };
 
   await page.goto(`${origin}/PhysForge/?model=mech-constrained-velocity`);
@@ -403,13 +430,13 @@ try {
       await setTheme(theme);
       assert.deepEqual((await peek()).state, frozen);
       const a = await snap(`${w}-${theme}-workbench`);
-      assert.ok(a.paint.arrows.length>0&&a.paint.texts.some(q=>q.pill),'missing native vector/pill instrumentation');
-      report.matrix.push({ file: a.file, viewport: [w, h], theme, mode: 'workbench', issues: a.issues, texts: a.paint.texts.length, arrows:a.paint.arrows.length,pills:a.paint.texts.filter(q=>q.pill).length,strokeIssues:a.strokeIssues });
+      assert.ok(a.paint.arrows.length>0&&a.paint.texts.some(q=>q.pill)&&a.paint.panelBox,'missing native vector/pill/panel instrumentation');
+      report.matrix.push({ file: a.file, viewport: [w, h], theme, mode: 'workbench', issues: a.issues, texts: a.paint.texts.length, arrows:a.paint.arrows.length,pills:a.paint.texts.filter(q=>q.pill).length,strokeIssues:a.strokeIssues,panelIssues:a.panelIssues });
       await enter();
       assert.deepEqual((await peek()).state, frozen);
       const b = await snap(`${w}-${theme}-fullscreen`);
-      assert.ok(b.paint.arrows.length>0&&b.paint.texts.some(q=>q.pill),'missing native vector/pill instrumentation');
-      report.matrix.push({ file: b.file, viewport: [w, h], theme, mode: 'fullscreen', issues: b.issues, texts: b.paint.texts.length,arrows:b.paint.arrows.length,pills:b.paint.texts.filter(q=>q.pill).length,strokeIssues:b.strokeIssues });
+      assert.ok(b.paint.arrows.length>0&&b.paint.texts.some(q=>q.pill)&&b.paint.panelBox,'missing native vector/pill/panel instrumentation');
+      report.matrix.push({ file: b.file, viewport: [w, h], theme, mode: 'fullscreen', issues: b.issues, texts: b.paint.texts.length,arrows:b.paint.arrows.length,pills:b.paint.texts.filter(q=>q.pill).length,strokeIssues:b.strokeIssues,panelIssues:b.panelIssues });
       await exit();
       assert.deepEqual((await peek()).state, frozen);
     }

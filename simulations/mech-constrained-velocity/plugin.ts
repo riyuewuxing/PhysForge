@@ -61,15 +61,15 @@ function layout(p:ConstrainedVelocityParams){
   const cx=maxX+padMid+velR*1.15;
   const minYPad=q.mode==='ladder-wall'?Math.max(.22*span,velR*1.25):q.mode==='dual-rope-pull'?Math.max(.24*span,velR*.92):.14*geomH;
   const maxYPad=q.mode==='wedge-rod'?Math.max(.22*geomH+.12,velR*1.05):q.mode==='dual-rope-pull'?Math.max(.22*span,.28*geomH+.12):.20*geomH;
-  const velTop=twoConstraints?cy+velR*2.66:cy+velR*1.38;
-  const velBot=twoConstraints?cy-velR*2.38:cy-velR*1.30;
+  const velTop=twoConstraints?cy+velR*2.88:cy+velR*1.70;
+  const velBot=twoConstraints?cy-velR*2.52:cy-velR*1.34;
   const bounds={
     minX:minX-padLeft,
     maxX:cx+velR*1.25,
     minY:Math.min(minY-minYPad,velBot),
     maxY:Math.max(maxY+maxYPad,velTop)
   };
-  return {minX,maxX,minY,maxY,span,velR,cx,cy,bounds};
+  return {minX,maxX,minY,maxY,span,velR,cx,cy,velTop,velBot,bounds};
 }
 export function fitConstrainedViewport(p:ConstrainedVelocityParams,v:Viewport,safe:{left:number;right:number;top:number;bottom:number}):Viewport|null{
   const b=layout(p).bounds,{left,right,top,bottom}=safe;
@@ -134,7 +134,7 @@ export function constrainedGeometry(s:ConstrainedVelocityState,p:ConstrainedVelo
   };
   arrow(A,s.velA,'velocity',s.mode==='rope-pull-boat'?'v船':s.mode==='dual-rope-pull'?'v物':'vA');
   arrow(B,s.velB,'velocity','vB');
-  const titleY=s.constraints.length===1?cy+1.22*velR:cy+2.48*velR;
+  const titleY=L.velTop-.20*velR;
   text(vectors,{x:cx,y:titleY},'速度空间 · 同帧统一比例');
   for(const [i,c] of s.constraints.entries()){
     const y=cy+(s.constraints.length===1?0:(i===0?1.18:-1.18)*velR),o={x:cx,y};
@@ -210,7 +210,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
       ?{structure:'#334155',object:'#0369a1',velocity:'#0369a1',parallel:'#166534',perpendicular:'#9d174d',guide:'#64748b',text:'#0f172a'}
       :{structure:'#cbd5e1',object:'#67e8f9',velocity:'#38bdf8',parallel:'#4ade80',perpendicular:'#f472b6',guide:'#64748b',text:'#e2e8f0'};
     const pillBg=paper?'rgba(248,250,252,0.88)':'rgba(15,23,42,0.84)';
-    const labels:CanvasLabel[]=[];
+    const labels:CanvasLabel[]=[],panelLabels:CanvasLabel[]=[];
     const obstacles:LabelObstacle[]=[];
     const addObstacle=(wx:number,wy:number,wPx:number,hPx:number)=>{
       const q=m.toScreen(wx,wy);
@@ -310,9 +310,8 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
 
     // Velocity-space container panel
     if(layers.has('decomposition')){
-      const two=s.constraints.length>1;
-      const boxTL=m.toScreen(L.cx-1.10*L.velR,L.cy+(two?2.64:1.34)*L.velR);
-      const boxBR=m.toScreen(L.cx+1.10*L.velR,L.cy-(two?2.34:1.24)*L.velR);
+      const boxTL=m.toScreen(L.cx-1.20*L.velR,L.velTop-.02*L.velR);
+      const boxBR=m.toScreen(L.cx+1.20*L.velR,L.velBot+.04*L.velR);
       ctx.save();
       ctx.fillStyle=paper?'rgba(241,245,249,0.72)':'rgba(15,23,42,0.52)';
       ctx.strokeStyle=paper?'rgba(100,116,139,0.28)':'rgba(148,163,184,0.22)';
@@ -394,11 +393,13 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
         ctx.beginPath();d.points.forEach((pt,j)=>{const q=m.toScreen(pt.x,pt.y);if(j===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});if(d.closed)ctx.closePath();ctx.stroke();
       }else if(d.kind==='text'){
         const q=m.toScreen(d.x,d.y);
-        labels.push({id:'text-'+i,x:q.x,y:q.y,text:d.text,color,font:`600 ${fontPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
+        // Give semantic velocity-space headings and numeric rows first
+        // choice of their authored slots; vector labels can move around them.
+        (d.x===L.cx?panelLabels:labels).push({id:'text-'+i,x:q.x,y:q.y,text:d.text,color,font:`600 ${fontPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
       }
       ctx.restore();
     }
-    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height).map(l=>({...l,height:Math.ceil(22*mark)})),vp.width,vp.height,obstacles);
+    resolveAndDrawLabels(ctx,[...panelLabels,...labels].filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height).map(l=>({...l,height:Math.ceil(22*mark)})),vp.width,vp.height,obstacles);
   }
 }),{fitConstrainedViewport,constrainedViewBounds});
 export default mechConstrainedVelocityPlugin;
