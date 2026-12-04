@@ -1,0 +1,152 @@
+name: V4 E04 two-capacitor native schematic-window witness
+on:
+  # Merely publishing the harness does not run it. The integrator opts into the
+  # scoped run by adding/updating the exact build pin after artifact readback.
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - 'scripts/requalification-e04-capacitor-window-build-pin.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-window:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [single-rod-capacitor, single-rod-ideal-cap-constant-force]
+    env:
+      PHYSFORGE_E04_WINDOW_PRESET: ${{ matrix.preset }}
+      PHYSFORGE_FFPROBE_BIN: /usr/bin/ffprobe
+      PHYSFORGE_FFMPEG_BIN: /usr/bin/ffmpeg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Read required exact build pins from tracked integrator checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          pin=scripts/requalification-e04-capacitor-window-build-pin.json
+          git ls-files --error-unmatch "$pin"
+          mkdir -p artifacts/requalification-e04-capacitor-window
+          cp "$pin" artifacts/requalification-e04-capacitor-window/runner-pins.json
+          node -e '
+            const fs = require("node:fs"), pin = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            const rules = {
+              source: ["PF_E04_PRODUCT_SHA", /^[0-9a-f]{40}$/],
+              run: ["PF_E04_BUILD_RUN_ID", /^[1-9]\d{5,}$/],
+              distArtifact: ["PF_E04_DIST_ARTIFACT_ID", /^[1-9]\d{5,}$/],
+              distZipSha256: ["PF_E04_DIST_ZIP_SHA256", /^[0-9a-f]{64}$/],
+              distTreeSha256: ["PF_E04_DIST_TREE_SHA256", /^[0-9a-f]{64}$/],
+              indexSha256: ["PF_E04_INDEX_SHA256", /^[0-9a-f]{64}$/],
+              stampSha256: ["PF_E04_STAMP_SHA256", /^[0-9a-f]{64}$/],
+              fontsArtifact: ["PF_E04_FONTS_ARTIFACT_ID", /^[1-9]\d{5,}$/],
+              fontsZipSha256: ["PF_E04_FONTS_ZIP_SHA256", /^[0-9a-f]{64}$/]
+            };
+            const lines = Object.entries(rules).map(([field,[env,re]]) => {
+              const val = String(pin[field]);
+              if (!re.test(val)) throw Error("Missing/invalid exact build pin: "+ field);
+              return env+"="+val;
+            });
+            lines.push("PF_E04_DIST_ZIP_PATH="+process.env.RUNNER_TEMP+"/e04-exact-dist.zip");
+            fs.appendFileSync(process.env.GITHUB_ENV, lines.join("\n")+"\n");
+          ' "$pin"
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/requalification-e04-capacitor-window-media.mjs --self-test
+      - name: Verify artifact IDs, run and raw ZIP before extracting
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=artifacts/requalification-e04-capacitor-window
+          fonts="$RUNNER_TEMP/e04-runner-fonts.zip"
+          GH_REPO="$GITHUB_REPOSITORY"
+          export GH_REPO
+          verify_download() {
+            local id="$1" artifact="$2" want="$3" zip="$4" metadata="$5"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" > "$metadata"
+            jq --argjson id "$id" --argjson run "$PF_E04_BUILD_RUN_ID" --arg name "$artifact" --arg digest "sha256:$want" \
+              -e '.id==$id and .workflow_run.id==$run and .name==$name and .digest==$digest and (.expired|not)' "$metadata" >/dev/null
+            gh api -X GET "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$zip"
+            printf '%s  %s\n' "$want" "$zip" | sha256sum --check
+          }
+          verify_download "$PF_E04_DIST_ARTIFACT_ID" requalification-t02-dist "$PF_E04_DIST_ZIP_SHA256" "$PF_E04_DIST_ZIP_PATH" "$out/dist-artifact.json"
+          verify_download "$PF_E04_FONTS_ARTIFACT_ID" requalification-runner-fonts "$PF_E04_FONTS_ZIP_SHA256" "$fonts" "$out/fonts-artifact.json"
+          mkdir -p apps/web/dist artifacts/runner-fonts
+          test -z "$(ls -A apps/web/dist)"
+          unzip -q "$PF_E04_DIST_ZIP_PATH" -d apps/web/dist
+          unzip -q "$fonts" -d artifacts/runner-fonts
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          {
+            sha256sum apps/web/dist/t02-build-provenance.json artifacts/runner-fonts/NotoSansCJK-Regular.ttc
+            fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          } | tee "$out/runner-inputs.txt"
+      - name: Use available Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Install pinned real VP8 decoders and record provenance
+        shell: bash
+        timeout-minutes: 5
+        env:
+          UBUNTU_DECODER_SNAPSHOT: '20261202T000000Z'
+          UBUNTU_DECODER_PACKAGE: '7:6.1.1-3ubuntu5'
+          UBUNTU_DECODER_PACKAGE_SHA256: '1a23baace5f2688a47e28119aedae6993cd638e6279a7227dfc52d9a337a1c17'
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/artifacts/requalification-e04-capacitor-window"
+          mkdir -p "$out"
+          printf 'snapshot=%s\nrequested_ffmpeg_package=%s\npackage_sha256=%s\n' \
+            "$UBUNTU_DECODER_SNAPSHOT" "$UBUNTU_DECODER_PACKAGE" "$UBUNTU_DECODER_PACKAGE_SHA256" \
+            | tee "$out/runner-decoders.txt"
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          chmod 0755 "$work"
+          cat > "$work/ubuntu.sources" <<EOF
+          Types: deb
+          URIs: https://archive.ubuntu.com/ubuntu/
+          Suites: noble noble-updates noble-security
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          Snapshot: $UBUNTU_DECODER_SNAPSHOT
+          EOF
+          apt_args=(-o "Dir::Etc::sourcelist=$work/ubuntu.sources" -o 'Dir::Etc::sourceparts=-')
+          sudo apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" -q update
+          (cd "$work"; apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" download "ffmpeg=$UBUNTU_DECODER_PACKAGE")
+          shopt -s nullglob
+          packages=("$work"/ffmpeg_*.deb)
+          test "${#packages[@]}" -eq 1
+          printf '%s  %s\n' "$UBUNTU_DECODER_PACKAGE_SHA256" "${packages[0]}" | sha256sum --check
+          sudo apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" -y --no-install-recommends install "${packages[0]}"
+          test "$(dpkg-query -W -f='${Version}' ffmpeg)" = "$UBUNTU_DECODER_PACKAGE"
+          test -x "$PHYSFORGE_FFMPEG_BIN" && test -x "$PHYSFORGE_FFPROBE_BIN"
+          {
+            "$PHYSFORGE_FFMPEG_BIN" -version | sed -n '1p'
+            "$PHYSFORGE_FFPROBE_BIN" -version | sed -n '1p'
+            dpkg-query -W ffmpeg libavcodec60 libavformat60 libavutil58
+            sha256sum "$PHYSFORGE_FFMPEG_BIN" "$PHYSFORGE_FFPROBE_BIN"
+            "$PHYSFORGE_FFMPEG_BIN" -hide_banner -decoders | grep -E '(^|[[:space:]])vp8([[:space:]]|$)'
+          } | tee -a "$out/runner-decoders.txt"
+      - name: Observe true native 2D start, threshold, longer motion and selected layouts
+        timeout-minutes: 10
+        run: node scripts/requalification-e04-capacitor-window-motion.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-E04-native-window-${{ matrix.preset }}
+          path: artifacts/requalification-e04-capacitor-window/
+          if-no-files-found: error
+          retention-days: 14
