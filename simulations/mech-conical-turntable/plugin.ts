@@ -77,7 +77,7 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
       :{disk:'#25354a',rim:'#bac7d3',guide:'#64748b',rope:'#d6e5ef','block-a':'#38bdf8','block-b':'#f472b6','friction-a':'#4ade80','friction-b':'#f472b6',tension:'#38bdf8',velocity:'#c4b5fd',ink:'#e2e8f0',event:'#fbbf24','plot-axis':'#94a3b8','plot-limit':'#64748b',gravity:'#fbbf24',net:'#4ade80',bob:'#fbbf24',orbit:'#94a3b8','top-bob':'#fbbf24',pivot:'#cbd5e1'};
     const labels:CanvasLabel[]=[],blockLabels:CanvasLabel[]=[];
     const labelAnchors=new Map<string,{x:number;y:number}>();
-    const obstacles:LabelObstacle[]=[];
+    const obstacles:LabelObstacle[]=[...(vp.hostLabelObstacles??[])];
     const forceVectors=autoFbd?turntableForceVectors(s,p):[];
     const maxForce=Math.max(1e-24,...forceVectors.map(f=>Math.hypot(f.force.x,f.force.y)));
     const forceScale=Math.min(78*mark,Math.max(32*mark,.48*m.len(p.mode==='turntable-dual'?diskRadius(p):p.pendulumLength)))/maxForce;

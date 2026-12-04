@@ -1,0 +1,123 @@
+{
+  "kind": "PF_V4_M07_HANDLE_REQUALIFICATION_SCOPE",
+  "status": "SCOPED_NATIVE_UHD_DRAG_PASS_NOT_STRICT",
+  "productCandidate": "5bb7d15c1f863c121225732b1a0933c4f9923c21",
+  "productFiles": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0df850790e7824cd1f73ef712db98de8be2d5f7a"
+    },
+    {
+      "path": "apps/web/src/stage/turntableHandleLayout.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37f3fd7fe55a4736c4723399877cd85f733ab8cb"
+    },
+    {
+      "path": "apps/web/src/stage/turntableHandleLayout.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9477342c643488c477f456f57549bf07828b49f"
+    },
+    {
+      "path": "simulations/mech-conical-turntable/plugin.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afcda366a3a05c575974b9db3c053f1f9b1ecf77"
+    }
+  ],
+  "verifiedBuild": {
+    "source": "19b654c1b6c83250784d33595dc4993a26e61a81",
+    "archive": 15863208096,
+    "buildRun": 47379327787,
+    "crcEntries": 648,
+    "distSha256": "d9f77ceb77b7a796f8277928c651cc51589392bafdcc7606a020ed3a469c7a5f",
+    "indexSha256": "e2545240d80bfa054a76c2578c5b4e0cf61af932506813973d0a658e175074d8",
+    "entryGzipBytes": 348273,
+    "focusedTests": 21,
+    "typechecks": [
+      "web",
+      "simulations"
+    ]
+  },
+  "runs": [
+    {
+      "id": 47379327787,
+      "caseCount": 2
+    },
+    {
+      "id": 47381671480,
+      "caseCount": 4,
+      "reusedSameDistWithoutRebuild": true
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15862927050,
+      "name": "dot-m07-large-handle-conical-pendulum-steady",
+      "bytes": 7604416,
+      "sha256": "sha256:2c2554ae3a066af1061f81d62fe2e4fd2a2ec2142ce285629c6c0d89eec8cddd",
+      "rawNativePngs": 5,
+      "archiveCrcEntries": 6,
+      "reportHash": "6311f2ca69bdabd6d1c7585efb27c199f2b3c26e6992dc7a3b6923fd18b7127a"
+    },
+    {
+      "id": 15861484334,
+      "name": "dot-m07-large-handle-turntable-friction-flip",
+      "bytes": 8926493,
+      "sha256": "sha256:b06c7d7faac279aef77d6ceaf50b3ea8279908b75128d737cdada47bf4fac4ab",
+      "rawNativePngs": 5,
+      "archiveCrcEntries": 6,
+      "reportHash": "25f7e2b007851c340eef8415b09a9efc8a2d7e18f0cdcf8121d5c045c2a379ff"
+    },
+    {
+      "id": 15865215487,
+      "name": "dot-m07-large-handle-rebind-conical-pendulum-rest",
+      "bytes": 7095017,
+      "sha256": "sha256:589ae327de272dbc019a1b1b5a8f636650cfde093dd7f10e138691f3cb186e5d",
+      "rawNativePngs": 5,
+      "archiveCrcEntries": 6,
+      "reportHash": "af8d9120d18071dfab69c279084404a7d247ab0bb1f3cd3e114a788eadc83002"
+    },
+    {
+      "id": 15865021144,
+      "name": "dot-m07-large-handle-rebind-turntable-breakout",
+      "bytes": 8966808,
+      "sha256": "sha256:89d1a60a6c154bfa79b0a9ac52afd796bdde7b1e7eb7eb9a0eac7286df6a46f3",
+      "rawNativePngs": 5,
+      "archiveCrcEntries": 6,
+      "reportHash": "a5be4b4320d74487f4caa98fba1df4b6375e05a5f87668c4894fa8afba178c97"
+    },
+    {
+      "id": 15863463353,
+      "name": "dot-m07-large-handle-rebind-turntable-a-dominant",
+      "bytes": 8882489,
+      "sha256": "sha256:e42dbc10ee337821a68dc90b70db465d7032a9193fdd143276fcbf33ac863b04",
+      "rawNativePngs": 5,
+      "archiveCrcEntries": 6,
+      "reportHash": "cf68d5afcf1bb81be3187407ad10be74085508ca2ad09650dfd67f4c05ebd230"
+    },
+    {
+      "id": 15862548730,
+      "name": "dot-m07-large-handle-rebind-turntable-balanced",
+      "bytes": 8818346,
+      "sha256": "sha256:ac67e0f446a67f49b54d4d37625110b87a9b52b8ffb6bf1ef7e9485ad6d839ac",
+      "rawNativePngs": 5,
+      "archiveCrcEntries": 6,
+      "reportHash": "c92533347027da56ad6dbb64974ec7529327974ce838ffcac4e88173f592b73a"
+    }
+  ],
+  "tested": "Every preset in M07 at paused physical t=0, actual 20 CSS px offset hover, 24px rendered label, true drag (B radius or cone length) 1.5 to 1.7, same real model parameter and state, fullscreen + compact return, compact did not use enlarged hits. Machine no tested glyph overlaps plus root reviewed all six real 1:1 hovered label regions and fullscreen overviews.",
+  "notTested": [
+    "Crossing-event dynamics post change",
+    "All themes/Story with new UI",
+    "Final L3/physical devices"
+  ],
+  "strictCount": {
+    "before": 59,
+    "after": 59,
+    "inScope": 258
+  }
+}
