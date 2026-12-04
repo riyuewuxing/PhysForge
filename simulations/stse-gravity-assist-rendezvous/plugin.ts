@@ -166,7 +166,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const entitySize=Math.round(size*entityMark);
     const entityFont=entityMark>1?entitySize+'px system-ui, "Noto Sans CJK SC", sans-serif':font;
     const obstacles:LabelObstacle[]=[];
-    const storyOrbitClearance=params.mode==='rendezvous'&&(viewport as Viewport & {orbitProgradeStoryClearance?: boolean}).orbitProgradeStoryClearance===true;
+    const storyOrbitClearance=params.mode==='rendezvous'&&(viewport as typeof viewport & {orbitProgradeStoryClearance?: boolean}).orbitProgradeStoryClearance===true;
     const reserveOpticalInk=entityMark>1||storyOrbitClearance;
     const reserveSegment=(a:{x:number;y:number},b:{x:number;y:number},padding:number)=>{
       const n=Math.max(1,Math.min(24,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/Math.max(8,padding))));
