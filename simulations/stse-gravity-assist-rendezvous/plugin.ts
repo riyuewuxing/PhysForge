@@ -30,9 +30,10 @@ const paramSchema: readonly ParamFieldSpec<GravityAssistRendezvousParams>[] = [
       { value: 'leading', label: '前侧初始偏置' }
     ]
   },
-  { key: 'muPlanet', kind: 'number', label: '行星引力参数 μ_p', defaultValue: 0.16, min: 0.05, max: 0.4, step: 0.02 },
+  // Keep preset values and two-decimal direct edits on the native range lattice.
+  { key: 'muPlanet', kind: 'number', label: '行星引力参数 μ_p', defaultValue: 0.16, min: 0.05, max: 0.4, step: 0.01 },
   { key: 'planetOrbitRadius', kind: 'number', label: '行星轨道半径 r_p', defaultValue: 5.0, min: 2.0, max: 8.0, step: 0.5 },
-  { key: 'impactParam', kind: 'number', label: '初始横向偏置 b', defaultValue: 0.38, min: 0.15, max: 1.2, step: 0.04 },
+  { key: 'impactParam', kind: 'number', label: '初始横向偏置 b', defaultValue: 0.38, min: 0.15, max: 1.2, step: 0.01 },
   {
     key: 'rendezvousBurn',
     kind: 'select',
