@@ -1,0 +1,199 @@
+{
+  "model": "em-induction-double-rod",
+  "preset": "unequal-double-rod-momentum",
+  "source": "750228f77566f7d69d5dfdd1ba3460ed114e3403",
+  "product": "d86ef3184debccdb01aad9d7998e0a5249f7c22f",
+  "scope": "file",
+  "status": "SCOPED_NATIVE_NOT_STRICT",
+  "phases": {
+    "real-disconnected-file-weighted-formula": "SCOPED_ASSERTED_AWAITING_ORIGINAL_REVIEW"
+  },
+  "red": [],
+  "holds": [],
+  "originals": {
+    "true-file-new-weighted-formula.png": {
+      "sha": "83999e5b05ef4a07e9612e53b0559c794943627c553b37724eee287834ee652b",
+      "bytes": 169609,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "kind": "actual browser viewport native original"
+    },
+    "true-file-weighted-value-after-step.png": {
+      "sha": "5f30fd136667c4fe96f90a3884df342823790e94aacd233a6144d1e53268ff27",
+      "bytes": 174888,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "kind": "actual browser viewport native original"
+    }
+  },
+  "requests": [],
+  "errors": [],
+  "browser": "158.0.8127.88",
+  "file": {
+    "html": [
+      2171181,
+      "f7dcb10551fbc2285250762550faca7596a45724e65b24c5da32061de5eb4cff"
+    ],
+    "scheme": "file:",
+    "online": false,
+    "label": "水平、无摩擦、无外力：加权动量 m₁L₂v₁+m₂L₁v₂ 守恒\n𝑃\nw\n=\n4.800\n \nk\ng\n⋅\nm\n2\n/\ns\nP\nw\n\t​\n\n=4.800kg⋅m\n2\n/s",
+    "initial": [
+      {
+        "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+        "ink": [
+          984,
+          606.75,
+          1112.875,
+          623.75
+        ],
+        "shown": true,
+        "clips": [
+          {
+            "className": "pf-katex-row overflow-x-auto",
+            "rect": [
+              984,
+              604.75,
+              1257,
+              631.15625
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "shrink-0 p-3 overflow-y-auto space-y-3 border-l w-80",
+            "rect": [
+              960,
+              61,
+              1280,
+              800
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "relative flex-1 flex min-h-0 overflow-hidden ",
+            "rect": [
+              0,
+              61,
+              1280,
+              800
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "h-screen w-screen flex flex-col overflow-hidden ",
+            "rect": [
+              0,
+              0,
+              1280,
+              800
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          }
+        ]
+      }
+    ],
+    "initialState": {
+      "t": 0,
+      "rodMode": "double",
+      "x1": 1.5,
+      "x2": 0.3,
+      "v1": 4,
+      "v2": 0,
+      "current": 2.88,
+      "railWidth": 1.2,
+      "railWidth2": 0.6,
+      "magneticB": 1.5
+    },
+    "start": "true-file-new-weighted-formula.png",
+    "step": {
+      "state": {
+        "t": 0.016666666666666666,
+        "rodMode": "double",
+        "x1": 1.5663086028188087,
+        "x2": 0.3003580638478579,
+        "v1": 3.9571480380601183,
+        "v2": 0.04285196193988209,
+        "current": 2.833719881104927,
+        "railWidth": 1.2,
+        "railWidth2": 0.6,
+        "magneticB": 1.5
+      },
+      "weighted": {
+        "D": 4.7228664685082125,
+        "weightedMomentum": 4.8,
+        "ordinaryMomentum": 7.957148038060119
+      },
+      "v": [
+        {
+          "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+          "ink": [
+            984,
+            606.75,
+            1112.875,
+            623.75
+          ],
+          "shown": true,
+          "clips": [
+            {
+              "className": "pf-katex-row overflow-x-auto",
+              "rect": [
+                984,
+                604.75,
+                1257,
+                631.15625
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "shrink-0 p-3 overflow-y-auto space-y-3 border-l w-80",
+              "rect": [
+                960,
+                61,
+                1280,
+                800
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "relative flex-1 flex min-h-0 overflow-hidden ",
+              "rect": [
+                0,
+                61,
+                1280,
+                800
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "h-screen w-screen flex flex-col overflow-hidden ",
+              "rect": [
+                0,
+                0,
+                1280,
+                800
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            }
+          ]
+        }
+      ],
+      "all": [
+        "\\begin{aligned}\\mathcal{E}_{\\rm mot}&=7.08\\text{ V}\\\\ I&=2.83\\text{ A}\\\\ |F_{\\text{安},1}|&=5.10\\text{ N}\\\\ |F_{\\text{安},2}|&=2.55\\text{ N}\\end{aligned}",
+        "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+        "\\begin{aligned}v_1&=3.957\\text{ m/s}\\\\v_2&=0.043\\text{ m/s}\\\\K&=15.660\\text{ J}\\\\Q&=0.340\\text{ J}\\end{aligned}"
+      ],
+      "original": "true-file-weighted-value-after-step.png"
+    }
+  }
+}

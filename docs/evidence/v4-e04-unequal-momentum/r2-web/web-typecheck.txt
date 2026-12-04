@@ -1,0 +1,4 @@
+
+> @physforge/web@0.1.0 typecheck /home/runner/work/PhysForge/PhysForge/apps/web
+> tsc --noEmit
+

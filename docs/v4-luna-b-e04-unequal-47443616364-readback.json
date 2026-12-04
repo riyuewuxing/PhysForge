@@ -1,0 +1,1687 @@
+{
+  "source": "d86ef3184debccdb01aad9d7998e0a5249f7c22f",
+  "harness": "750228f77566f7d69d5dfdd1ba3460ed114e3403",
+  "browser": "158.0.8127.88",
+  "run": 47443616364,
+  "archives": [
+    {
+      "id": 15897993198,
+      "scope": "dist",
+      "bytes": 20629871,
+      "sha256": "dcf097ee59c1ab66c39365a8f81a0f2dfafe8eeb2d2349e28be96d2a9e448949",
+      "crcEntries": 647,
+      "build": {
+        "source": "d86ef3184debccdb01aad9d7998e0a5249f7c22f",
+        "harness": "750228f77566f7d69d5dfdd1ba3460ed114e3403",
+        "run": "47443616364",
+        "files": 646,
+        "indexSha256": "8204dda23ded4c53adba5f18369a547027e90afe457a4bf6d2eb025a30debe89",
+        "distSha256": "607fe5fc6856eabbff15ba014698cc0a11b8158255691d68236dcb7f0935877f"
+      }
+    },
+    {
+      "id": 15897958306,
+      "scope": "web",
+      "bytes": 1978421,
+      "sha256": "f712e83d835aa1b2dc9f4494aed3c82b47574a4788022d1190de5fdde3b06c25",
+      "crcEntries": 12,
+      "files": {
+        "4K-projector-force-label-clearance.png": [
+          346011,
+          "bf26bc99f23886eba687ba703efaf90d02ad0ddffd23906a7f8f471b7591ef4e"
+        ],
+        "compact-forced-guard-negative.png": [
+          402024,
+          "abc06b4fc1d72343a627e4af306b0792ef8e11707accaa66077bc2530f02e6ac"
+        ],
+        "actual-native-unequal-worksheet.png": [
+          18031,
+          "f65f7279993a7ccf4bbf93f2d30a5c955754dc1a91f311126164686c8735bd0a"
+        ],
+        "compact-live-weighted-momentum.png": [
+          387944,
+          "1267874e2a800d6abc1c02d7e32f457fb8b955489e2d5c0a1c96614a0e650544"
+        ],
+        "font.txt": [
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        "native-unequal-two-rods-held.svg": [
+          7845,
+          "02dd17b8513c3e8b8dd208e166258a719d5feec6b3eed924b4c108f977af694e"
+        ],
+        "held-force-label-clearance.png": [
+          537685,
+          "d4c0c66ed87f159d2f88124bc1013079e745831d7276042bfaafa2e7bfec95fa"
+        ],
+        "report.json": [
+          169803,
+          "29988852eb8896b6504293cf65e530484e155304d72506b56fd242b7059e6ee3"
+        ],
+        "simulations-typecheck.txt": [
+          108,
+          "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273"
+        ],
+        "stopped-4K-projector-label-character-clearance.png": [
+          341781,
+          "87ffe0fa571353c3f3df747f7bdfaaf73a2ab6d76e9d8e42ea229e2a34d27a5a"
+        ],
+        "targeted-unit.txt": [
+          763,
+          "5e7ea0833818917b52e215a8271ff928ef3a3eb93c5c027f2d6c2a05f8e2f0ca"
+        ],
+        "web-typecheck.txt": [
+          97,
+          "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c"
+        ]
+      }
+    },
+    {
+      "id": 15899106538,
+      "scope": "file",
+      "bytes": 1507978,
+      "sha256": "5249f8db04bf37107dc6b209eb2227db249231b1d7c6f691728d63ceacc99637",
+      "crcEntries": 7,
+      "files": {
+        "file-typecheck.txt": [
+          129,
+          "bfdae025d9f4ee5c0f4ecf71e195739d3ef2680ebc0577bc21bfd61fc0f7f5a9"
+        ],
+        "export.log": [
+          172,
+          "497cdd8aca4fedcecd7650ea3e22d5732a6af2a544b95d590769a473746de5e5"
+        ],
+        "em-induction-double-rod.html": [
+          2171181,
+          "f7dcb10551fbc2285250762550faca7596a45724e65b24c5da32061de5eb4cff"
+        ],
+        "font.txt": [
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        "report.json": [
+          5414,
+          "a81a8d22ca33774f1be68094d3dd0717f462a383e6ddc851c3cf3faed7bbd34c"
+        ],
+        "true-file-new-weighted-formula.png": [
+          169609,
+          "83999e5b05ef4a07e9612e53b0559c794943627c553b37724eee287834ee652b"
+        ],
+        "true-file-weighted-value-after-step.png": [
+          174888,
+          "5f30fd136667c4fe96f90a3884df342823790e94aacd233a6144d1e53268ff27"
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "web": "RED_ACTUAL_PARTIAL_PRESERVE",
+    "standalone": "SCOPED_NATIVE_NOT_STRICT",
+    "strict": false,
+    "typecheck": "simulations, web and standalone pass",
+    "units": "3 files; 8 tests pass",
+    "phases": {
+      "compact-live-weighted-formula": "SCOPED_ASSERTED_AWAITING_ORIGINAL_REVIEW",
+      "same-held-2d-label-character-clearance": "SCOPED_ASSERTED_AWAITING_ORIGINAL_REVIEW",
+      "same-held-actual-worksheet-printed-crosses": "SCOPED_ASSERTED_AWAITING_ORIGINAL_REVIEW",
+      "4K-projector-label-character-clearance": "RED"
+    },
+    "red": [
+      {
+        "k": "4K-projector-label-character-clearance",
+        "error": "AssertionError [ERR_ASSERTION]: weighted invariant visible on direct projector formula card\n    at wide (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e04-unequal-presentation-native.mjs:240:9)\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e04-unequal-presentation-native.mjs:39:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e04-unequal-presentation-native.mjs:282:7"
+      }
+    ]
+  },
+  "formula": {
+    "compact": [
+      {
+        "tex": "\\begin{aligned}P_{\\mathrm w}&=m_1L_2v_1+m_2L_1v_2\\\\&=\\mathrm{const}\\end{aligned}",
+        "ink": [
+          798.921875,
+          283.71875,
+          953.0625,
+          301.71875
+        ],
+        "shown": true,
+        "clips": [
+          {
+            "className": "pf-katex-row overflow-x-auto pf-right-formula text-slate-100",
+            "rect": [
+              764,
+              271.65625,
+              988,
+              320.25
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "pf-parameter-scroll min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5",
+            "rect": [
+              741,
+              104,
+              1011,
+              563
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "pf-floating-glass absolute right-3 top-[22px] z-20 flex max-h-[calc(100%-34px)] w-[272px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-white/10 text-slate-100 shadow-2xl",
+            "rect": [
+              740,
+              70,
+              1012,
+              564
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "relative flex min-h-0 flex-1 overflow-hidden",
+            "rect": [
+              0,
+              48,
+              1024,
+              576
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+            "rect": [
+              0,
+              0,
+              1024,
+              576
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          }
+        ]
+      },
+      {
+        "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+        "ink": [
+          816.96875,
+          325.25,
+          935.015625,
+          341.25
+        ],
+        "shown": true,
+        "clips": [
+          {
+            "className": "pf-katex-row overflow-x-auto text-[11px] text-emerald-400/95",
+            "rect": [
+              764,
+              324.25,
+              988,
+              348.75
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "pf-parameter-scroll min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5",
+            "rect": [
+              741,
+              104,
+              1011,
+              563
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "pf-floating-glass absolute right-3 top-[22px] z-20 flex max-h-[calc(100%-34px)] w-[272px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-white/10 text-slate-100 shadow-2xl",
+            "rect": [
+              740,
+              70,
+              1012,
+              564
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "relative flex min-h-0 flex-1 overflow-hidden",
+            "rect": [
+              0,
+              48,
+              1024,
+              576
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+            "rect": [
+              0,
+              0,
+              1024,
+              576
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          }
+        ]
+      }
+    ],
+    "realNegative": {
+      "trace": [
+        {
+          "trust": true,
+          "value": 0.5
+        }
+      ],
+      "formula": [
+        {
+          "tex": "\\begin{aligned}\\mathcal{E}_{\\rm mot}&=B(L_1v_1-L_2v_2)\\\\ |F_{\\text{安},1}|&=|BIL_1|\\\\ |F_{\\text{安},2}|&=|BIL_2|\\end{aligned}",
+          "ink": [
+            796.5,
+            394.984375,
+            955.484375,
+            412.984375
+          ],
+          "shown": true,
+          "clips": [
+            {
+              "className": "pf-katex-row overflow-x-auto pf-right-formula text-slate-100",
+              "rect": [
+                764,
+                371.640625,
+                988,
+                442.796875
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "pf-parameter-scroll min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5",
+              "rect": [
+                741,
+                104,
+                1011,
+                563
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "pf-floating-glass absolute right-3 top-[22px] z-20 flex max-h-[calc(100%-34px)] w-[272px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-white/10 text-slate-100 shadow-2xl",
+              "rect": [
+                740,
+                70,
+                1012,
+                564
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "relative flex min-h-0 flex-1 overflow-hidden",
+              "rect": [
+                0,
+                48,
+                1024,
+                576
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+              "rect": [
+                0,
+                0,
+                1024,
+                576
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            }
+          ]
+        },
+        {
+          "tex": "\\begin{aligned}\\mathcal{E}_{\\rm mot}&=7.20\\text{ V}\\\\ I&=2.88\\text{ A}\\\\ |F_{\\text{安},1}|&=5.18\\text{ N}\\\\ |F_{\\text{安},2}|&=2.59\\text{ N}\\end{aligned}",
+          "ink": [
+            832.0625,
+            478.0625,
+            919.9375,
+            494.0625
+          ],
+          "shown": true,
+          "clips": [
+            {
+              "className": "pf-katex-row overflow-x-auto text-[11px] text-emerald-400/95",
+              "rect": [
+                764,
+                446.796875,
+                988,
+                530.65625
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "pf-parameter-scroll min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5",
+              "rect": [
+                741,
+                104,
+                1011,
+                563
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "pf-floating-glass absolute right-3 top-[22px] z-20 flex max-h-[calc(100%-34px)] w-[272px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-white/10 text-slate-100 shadow-2xl",
+              "rect": [
+                740,
+                70,
+                1012,
+                564
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "relative flex min-h-0 flex-1 overflow-hidden",
+              "rect": [
+                0,
+                48,
+                1024,
+                576
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+              "rect": [
+                0,
+                0,
+                1024,
+                576
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            }
+          ]
+        },
+        {
+          "tex": "K=\\tfrac12m_1v_1^2+\\tfrac12m_2v_2^2",
+          "ink": [
+            807.953125,
+            543.65625,
+            944.03125,
+            561.65625
+          ],
+          "shown": true,
+          "clips": [
+            {
+              "className": "pf-katex-row overflow-x-auto pf-right-formula text-slate-100",
+              "rect": [
+                764,
+                538.65625,
+                988,
+                570.65625
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "pf-parameter-scroll min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5",
+              "rect": [
+                741,
+                104,
+                1011,
+                563
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "pf-floating-glass absolute right-3 top-[22px] z-20 flex max-h-[calc(100%-34px)] w-[272px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-white/10 text-slate-100 shadow-2xl",
+              "rect": [
+                740,
+                70,
+                1012,
+                564
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "relative flex min-h-0 flex-1 overflow-hidden",
+              "rect": [
+                0,
+                48,
+                1024,
+                576
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+              "rect": [
+                0,
+                0,
+                1024,
+                576
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            }
+          ]
+        },
+        {
+          "tex": "\\begin{aligned}v_1&=4.000\\text{ m/s}\\\\v_2&=0.000\\text{ m/s}\\\\K&=16.000\\text{ J}\\\\Q&=0.000\\text{ J}\\end{aligned}",
+          "ink": [
+            832.71875,
+            605.921875,
+            919.28125,
+            621.921875
+          ],
+          "shown": true,
+          "clips": [
+            {
+              "className": "pf-katex-row overflow-x-auto text-[11px] text-emerald-400/95",
+              "rect": [
+                764,
+                574.65625,
+                988,
+                658.515625
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "pf-parameter-scroll min-h-0 flex-1 space-y-3 overflow-y-auto p-3.5",
+              "rect": [
+                741,
+                104,
+                1011,
+                563
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "pf-floating-glass absolute right-3 top-[22px] z-20 flex max-h-[calc(100%-34px)] w-[272px] max-w-[calc(100%-24px)] flex-col overflow-hidden rounded-2xl border border-white/10 text-slate-100 shadow-2xl",
+              "rect": [
+                740,
+                70,
+                1012,
+                564
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "relative flex min-h-0 flex-1 overflow-hidden",
+              "rect": [
+                0,
+                48,
+                1024,
+                576
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+              "rect": [
+                0,
+                0,
+                1024,
+                576
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            }
+          ]
+        }
+      ],
+      "force": "0.5 N",
+      "file": "compact-forced-guard-negative.png"
+    },
+    "offline": {
+      "html": [
+        2171181,
+        "f7dcb10551fbc2285250762550faca7596a45724e65b24c5da32061de5eb4cff"
+      ],
+      "scheme": "file:",
+      "online": false,
+      "label": "水平、无摩擦、无外力：加权动量 m₁L₂v₁+m₂L₁v₂ 守恒\n𝑃\nw\n=\n4.800\n \nk\ng\n⋅\nm\n2\n/\ns\nP\nw\n\t​\n\n=4.800kg⋅m\n2\n/s",
+      "initial": [
+        {
+          "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+          "ink": [
+            984,
+            606.75,
+            1112.875,
+            623.75
+          ],
+          "shown": true,
+          "clips": [
+            {
+              "className": "pf-katex-row overflow-x-auto",
+              "rect": [
+                984,
+                604.75,
+                1257,
+                631.15625
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "shrink-0 p-3 overflow-y-auto space-y-3 border-l w-80",
+              "rect": [
+                960,
+                61,
+                1280,
+                800
+              ],
+              "x": "auto",
+              "y": "auto"
+            },
+            {
+              "className": "relative flex-1 flex min-h-0 overflow-hidden ",
+              "rect": [
+                0,
+                61,
+                1280,
+                800
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            },
+            {
+              "className": "h-screen w-screen flex flex-col overflow-hidden ",
+              "rect": [
+                0,
+                0,
+                1280,
+                800
+              ],
+              "x": "hidden",
+              "y": "hidden"
+            }
+          ]
+        }
+      ],
+      "initialState": {
+        "t": 0,
+        "rodMode": "double",
+        "x1": 1.5,
+        "x2": 0.3,
+        "v1": 4,
+        "v2": 0,
+        "current": 2.88,
+        "railWidth": 1.2,
+        "railWidth2": 0.6,
+        "magneticB": 1.5
+      },
+      "start": "true-file-new-weighted-formula.png",
+      "step": {
+        "state": {
+          "t": 0.016666666666666666,
+          "rodMode": "double",
+          "x1": 1.5663086028188087,
+          "x2": 0.3003580638478579,
+          "v1": 3.9571480380601183,
+          "v2": 0.04285196193988209,
+          "current": 2.833719881104927,
+          "railWidth": 1.2,
+          "railWidth2": 0.6,
+          "magneticB": 1.5
+        },
+        "weighted": {
+          "D": 4.7228664685082125,
+          "weightedMomentum": 4.8,
+          "ordinaryMomentum": 7.957148038060119
+        },
+        "v": [
+          {
+            "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+            "ink": [
+              984,
+              606.75,
+              1112.875,
+              623.75
+            ],
+            "shown": true,
+            "clips": [
+              {
+                "className": "pf-katex-row overflow-x-auto",
+                "rect": [
+                  984,
+                  604.75,
+                  1257,
+                  631.15625
+                ],
+                "x": "auto",
+                "y": "auto"
+              },
+              {
+                "className": "shrink-0 p-3 overflow-y-auto space-y-3 border-l w-80",
+                "rect": [
+                  960,
+                  61,
+                  1280,
+                  800
+                ],
+                "x": "auto",
+                "y": "auto"
+              },
+              {
+                "className": "relative flex-1 flex min-h-0 overflow-hidden ",
+                "rect": [
+                  0,
+                  61,
+                  1280,
+                  800
+                ],
+                "x": "hidden",
+                "y": "hidden"
+              },
+              {
+                "className": "h-screen w-screen flex flex-col overflow-hidden ",
+                "rect": [
+                  0,
+                  0,
+                  1280,
+                  800
+                ],
+                "x": "hidden",
+                "y": "hidden"
+              }
+            ]
+          }
+        ],
+        "all": [
+          "\\begin{aligned}\\mathcal{E}_{\\rm mot}&=7.08\\text{ V}\\\\ I&=2.83\\text{ A}\\\\ |F_{\\text{安},1}|&=5.10\\text{ N}\\\\ |F_{\\text{安},2}|&=2.55\\text{ N}\\end{aligned}",
+          "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+          "\\begin{aligned}v_1&=3.957\\text{ m/s}\\\\v_2&=0.043\\text{ m/s}\\\\K&=15.660\\text{ J}\\\\Q&=0.340\\text{ J}\\end{aligned}"
+        ],
+        "original": "true-file-weighted-value-after-step.png"
+      }
+    },
+    "stableLazyFormulaOutline": [
+      {
+        "tex": "|\\mathcal E_1|=\\htmlClass{pf-live-var}{\\htmlData{param=magneticB}{B}}\\htmlClass{pf-live-var}{\\htmlData{param=railWidth}{L_1}}|v_1|",
+        "ink": [
+          2988.203125,
+          61.796875,
+          3799,
+          112.25
+        ],
+        "shown": true,
+        "clips": [
+          {
+            "className": "pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-4 text-slate-100 shadow-2xl backdrop-blur-xl absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]",
+            "rect": [
+              2971.203125,
+              24,
+              3816,
+              884.8125
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "relative flex min-h-0 flex-1 overflow-hidden",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          }
+        ]
+      },
+      {
+        "tex": "I=\\frac{\\htmlClass{pf-live-var}{\\htmlData{param=magneticB}{B}}(\\htmlClass{pf-live-var}{\\htmlData{param=railWidth}{L_1}}v_1-L_2v_2)}{\\htmlClass{pf-live-var}{\\htmlData{param=resistorR}{R}}+r_1+r_2}",
+        "ink": [
+          2988.203125,
+          141.046875,
+          3799,
+          230.546875
+        ],
+        "shown": true,
+        "clips": [
+          {
+            "className": "pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-4 text-slate-100 shadow-2xl backdrop-blur-xl absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]",
+            "rect": [
+              2971.203125,
+              24,
+              3816,
+              884.8125
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "relative flex min-h-0 flex-1 overflow-hidden",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          }
+        ]
+      },
+      {
+        "tex": "\\begin{aligned}\\mathcal{E}_{\\rm mot}&=7.20\\text{ V}\\\\ I&=2.88\\text{ A}\\\\ |F_{\\text{安},1}|&=5.18\\text{ N}\\\\ |F_{\\text{安},2}|&=2.59\\text{ N}\\end{aligned}",
+        "ink": [
+          3262.96875,
+          438.03125,
+          3524.234375,
+          485.03125
+        ],
+        "shown": true,
+        "clips": [
+          {
+            "className": "pf-katex-row overflow-x-auto text-xs text-emerald-300",
+            "rect": [
+              2988.203125,
+              349.421875,
+              3799,
+              582.859375
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "max-h-[24vh] space-y-1 overflow-y-auto text-center",
+            "rect": [
+              2988.203125,
+              349.421875,
+              3799,
+              867.8125
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-4 text-slate-100 shadow-2xl backdrop-blur-xl absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]",
+            "rect": [
+              2971.203125,
+              24,
+              3816,
+              884.8125
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "relative flex min-h-0 flex-1 overflow-hidden",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          }
+        ]
+      },
+      {
+        "tex": "P_{\\mathrm w}=4.800\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}",
+        "ink": [
+          3218.078125,
+          588.859375,
+          3569.125,
+          635.859375
+        ],
+        "shown": true,
+        "clips": [
+          {
+            "className": "pf-katex-row overflow-x-auto text-xs text-emerald-300",
+            "rect": [
+              2988.203125,
+              586.859375,
+              3799,
+              645.3125
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "max-h-[24vh] space-y-1 overflow-y-auto text-center",
+            "rect": [
+              2988.203125,
+              349.421875,
+              3799,
+              867.8125
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-4 text-slate-100 shadow-2xl backdrop-blur-xl absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]",
+            "rect": [
+              2971.203125,
+              24,
+              3816,
+              884.8125
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "relative flex min-h-0 flex-1 overflow-hidden",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          }
+        ]
+      },
+      {
+        "tex": "\\begin{aligned}v_1&=4.000\\text{ m/s}\\\\v_2&=0.000\\text{ m/s}\\\\K&=16.000\\text{ J}\\\\Q&=0.000\\text{ J}\\end{aligned}",
+        "ink": [
+          3264.890625,
+          737.921875,
+          3522.3125,
+          784.921875
+        ],
+        "shown": true,
+        "clips": [
+          {
+            "className": "pf-katex-row overflow-x-auto text-xs text-emerald-300",
+            "rect": [
+              2988.203125,
+              649.3125,
+              3799,
+              882.75
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "max-h-[24vh] space-y-1 overflow-y-auto text-center",
+            "rect": [
+              2988.203125,
+              349.421875,
+              3799,
+              867.8125
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 py-4 text-slate-100 shadow-2xl backdrop-blur-xl absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]",
+            "rect": [
+              2971.203125,
+              24,
+              3816,
+              884.8125
+            ],
+            "x": "auto",
+            "y": "auto"
+          },
+          {
+            "className": "relative flex min-h-0 flex-1 overflow-hidden",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          },
+          {
+            "className": "h-screen w-screen flex flex-col overflow-hidden select-none ",
+            "rect": [
+              0,
+              0,
+              3840,
+              2160
+            ],
+            "x": "hidden",
+            "y": "hidden"
+          }
+        ]
+      }
+    ],
+    "rootCause": "App.tsx:923-931 LazyLiveFormulaCard replaces the Suspense symbolic fallback on load. The initial actual UHD PNG has both invariant and numeric readout; the separately captured stopped PNG and post-load DOM show the stable symbolic definition disappears while the correct live value remains. The other native label/print/file paths are independently valid."
+  },
+  "glyphs": {
+    "held1280": {
+      "old": [
+        {
+          "text": "F安 = 4.55 N",
+          "font": "600 17px system-ui, sans-serif",
+          "box": [
+            416.2163543701172,
+            267.311875,
+            530.7724609375,
+            284.311875
+          ],
+          "minMarkGap": -2.828125,
+          "areaCrossContact": 26.584374999999937
+        },
+        {
+          "text": "F安₂ = 2.28 N",
+          "font": "600 14px system-ui, sans-serif",
+          "box": [
+            220.74863990713635,
+            172.080625,
+            321.3384226219801,
+            186.080625
+          ],
+          "minMarkGap": 1.6993750000000034,
+          "areaCrossContact": 0
+        }
+      ],
+      "new": [
+        {
+          "text": "F安 = 4.55 N",
+          "font": "600 17px system-ui, sans-serif",
+          "box": [
+            416.2163543701172,
+            278.361875,
+            530.7724609375,
+            295.361875
+          ],
+          "minMarkGap": 8.221875000000011,
+          "areaCrossContact": 0
+        },
+        {
+          "text": "F安₂ = 2.28 N",
+          "font": "600 14px system-ui, sans-serif",
+          "box": [
+            220.74863990713635,
+            163.080625,
+            321.3384226219801,
+            177.080625
+          ],
+          "minMarkGap": 10.699375000000003,
+          "areaCrossContact": 0
+        }
+      ],
+      "fieldExact": true
+    },
+    "projectorUHD": {
+      "old": [
+        {
+          "text": "F安 = 5.18 N",
+          "font": "600 27px system-ui, sans-serif",
+          "box": [
+            1489.5660318591902,
+            1084.778125,
+            1671.449286864073,
+            1111.778125
+          ],
+          "minMarkGap": -4.234375,
+          "areaCrossContact": 30.637950057179353
+        },
+        {
+          "text": "F安₂ = 2.59 N",
+          "font": "600 22px system-ui, sans-serif",
+          "box": [
+            920.2445231358085,
+            997.03125,
+            1077.6000681797539,
+            1019.03125
+          ],
+          "minMarkGap": 60.581249999999955,
+          "areaCrossContact": 0
+        }
+      ],
+      "new": [
+        {
+          "text": "F安 = 5.18 N",
+          "font": "600 27px system-ui, sans-serif",
+          "box": [
+            1489.5660318591902,
+            1096.828125,
+            1671.449286864073,
+            1123.828125
+          ],
+          "minMarkGap": 7.8156249999999545,
+          "areaCrossContact": 0
+        },
+        {
+          "text": "F安₂ = 2.59 N",
+          "font": "600 22px system-ui, sans-serif",
+          "box": [
+            920.2445231358085,
+            997.03125,
+            1077.6000681797539,
+            1019.03125
+          ],
+          "minMarkGap": 60.581249999999955,
+          "areaCrossContact": 0
+        }
+      ],
+      "fieldExact": true,
+      "rodsExact": true,
+      "rawLinesExact": true
+    }
+  },
+  "svg": {
+    "field": {
+      "centers": [
+        [
+          126.72,
+          239.76600000000002
+        ],
+        [
+          126.72,
+          190
+        ],
+        [
+          126.72,
+          140.23399999999998
+        ],
+        [
+          204.48000000000002,
+          239.76600000000002
+        ],
+        [
+          204.48000000000002,
+          190
+        ],
+        [
+          204.48000000000002,
+          140.23399999999998
+        ],
+        [
+          282.24,
+          239.76600000000002
+        ],
+        [
+          282.24,
+          190
+        ],
+        [
+          282.24,
+          140.23399999999998
+        ],
+        [
+          360,
+          239.76600000000002
+        ],
+        [
+          360,
+          190
+        ],
+        [
+          360,
+          140.23399999999998
+        ],
+        [
+          437.76,
+          239.76600000000002
+        ],
+        [
+          437.76,
+          190
+        ],
+        [
+          437.76,
+          140.23399999999998
+        ],
+        [
+          515.52,
+          239.76600000000002
+        ],
+        [
+          515.52,
+          190
+        ],
+        [
+          515.52,
+          140.23399999999998
+        ],
+        [
+          593.28,
+          239.76600000000002
+        ],
+        [
+          593.28,
+          190
+        ],
+        [
+          593.28,
+          140.23399999999998
+        ]
+      ],
+      "size": [
+        [
+          7.540000000000006,
+          7.539999999999992
+        ],
+        [
+          7.540000000000006,
+          7.539999999999992
+        ],
+        [
+          7.540000000000006,
+          7.5400000000000205
+        ],
+        [
+          7.540000000000006,
+          7.5400000000000205
+        ],
+        [
+          7.540000000000006,
+          7.539999999999992
+        ],
+        [
+          7.540000000000006,
+          7.539999999999992
+        ],
+        [
+          7.539999999999992,
+          7.539999999999992
+        ],
+        [
+          7.539999999999992,
+          7.539999999999992
+        ],
+        [
+          7.539999999999992,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999992,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999992,
+          7.539999999999992
+        ],
+        [
+          7.539999999999992,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.5400000000000205
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ],
+        [
+          7.539999999999964,
+          7.539999999999992
+        ]
+      ]
+    },
+    "parts": {
+      "rods": [
+        {
+          "x": 411.84,
+          "h": 155.51999999999998,
+          "ys": [
+            267.76,
+            112.24
+          ]
+        },
+        {
+          "x": 192.922,
+          "h": 77.75999999999999,
+          "ys": [
+            228.88,
+            151.12
+          ]
+        }
+      ],
+      "rails": [
+        {
+          "x1": "81.36",
+          "y1": "228.88",
+          "x2": "302.381",
+          "y2": "228.88",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "302.381",
+          "y1": "228.88",
+          "x2": "302.381",
+          "y2": "267.76",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "302.381",
+          "y1": "267.76",
+          "x2": "638.64",
+          "y2": "267.76",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "81.36",
+          "y1": "151.12",
+          "x2": "302.381",
+          "y2": "151.12",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "302.381",
+          "y1": "151.12",
+          "x2": "302.381",
+          "y2": "112.24",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        },
+        {
+          "x1": "302.381",
+          "y1": "112.24",
+          "x2": "638.64",
+          "y2": "112.24",
+          "stroke": "#111827",
+          "stroke-width": "2"
+        }
+      ],
+      "arrows": [
+        {
+          "x1": "411.84",
+          "y1": "210.736",
+          "x2": "411.84",
+          "y2": "169.264",
+          "stroke": "#111827",
+          "stroke-width": "1.8",
+          "marker-end": "url(#pf-arrow)"
+        },
+        {
+          "x1": "192.922",
+          "y1": "169.264",
+          "x2": "192.922",
+          "y2": "210.736",
+          "stroke": "#111827",
+          "stroke-width": "1.8",
+          "marker-end": "url(#pf-arrow)"
+        }
+      ]
+    },
+    "file": "native-unequal-two-rods-held.svg",
+    "sha256": "02dd17b8513c3e8b8dd208e166258a719d5feec6b3eed924b4c108f977af694e",
+    "view": "actual-native-unequal-worksheet.png",
+    "notesExact": true,
+    "allNonFieldLinesExact": true,
+    "stateRestoredExactly": true
+  },
+  "retained": [
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/4K-projector-force-label-clearance.png",
+      "from": 15897958306,
+      "filename": "4K-projector-force-label-clearance.png",
+      "bytes": 346011,
+      "sha256": "bf26bc99f23886eba687ba703efaf90d02ad0ddffd23906a7f8f471b7591ef4e",
+      "gitBlob": "712375b98b4a24f141750820b7e4e9e421bc4418"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/compact-forced-guard-negative.png",
+      "from": 15897958306,
+      "filename": "compact-forced-guard-negative.png",
+      "bytes": 402024,
+      "sha256": "abc06b4fc1d72343a627e4af306b0792ef8e11707accaa66077bc2530f02e6ac",
+      "gitBlob": "d8dcb2698d1f409e7851dfc43d07f431ac25ef53"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/actual-native-unequal-worksheet.png",
+      "from": 15897958306,
+      "filename": "actual-native-unequal-worksheet.png",
+      "bytes": 18031,
+      "sha256": "f65f7279993a7ccf4bbf93f2d30a5c955754dc1a91f311126164686c8735bd0a",
+      "gitBlob": "c932532eb265f353ee170983fc56f2cf51f9f0e5"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/compact-live-weighted-momentum.png",
+      "from": 15897958306,
+      "filename": "compact-live-weighted-momentum.png",
+      "bytes": 387944,
+      "sha256": "1267874e2a800d6abc1c02d7e32f457fb8b955489e2d5c0a1c96614a0e650544",
+      "gitBlob": "df2e7a6cd307287a8c2efc81a542d0a1df3b265c"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/font.txt",
+      "from": 15897958306,
+      "filename": "font.txt",
+      "bytes": 17,
+      "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+      "gitBlob": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/native-unequal-two-rods-held.svg",
+      "from": 15897958306,
+      "filename": "native-unequal-two-rods-held.svg",
+      "bytes": 7845,
+      "sha256": "02dd17b8513c3e8b8dd208e166258a719d5feec6b3eed924b4c108f977af694e",
+      "gitBlob": "b4fdf0e3058c41227a19b8ad5d3083d63c3c83e1"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/held-force-label-clearance.png",
+      "from": 15897958306,
+      "filename": "held-force-label-clearance.png",
+      "bytes": 537685,
+      "sha256": "d4c0c66ed87f159d2f88124bc1013079e745831d7276042bfaafa2e7bfec95fa",
+      "gitBlob": "6729ef11270d83981448aafc5c1afb81a2078bbd"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/report.json",
+      "from": 15897958306,
+      "filename": "report.json",
+      "bytes": 169803,
+      "sha256": "29988852eb8896b6504293cf65e530484e155304d72506b56fd242b7059e6ee3",
+      "gitBlob": "6cd02743536c3616e4bf09b61f2acd2a47cb3cd3"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/simulations-typecheck.txt",
+      "from": 15897958306,
+      "filename": "simulations-typecheck.txt",
+      "bytes": 108,
+      "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+      "gitBlob": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/stopped-4K-projector-label-character-clearance.png",
+      "from": 15897958306,
+      "filename": "stopped-4K-projector-label-character-clearance.png",
+      "bytes": 341781,
+      "sha256": "87ffe0fa571353c3f3df747f7bdfaaf73a2ab6d76e9d8e42ea229e2a34d27a5a",
+      "gitBlob": "13ae90d7e5f7969404c82791addd24e7a00c61ff"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/targeted-unit.txt",
+      "from": 15897958306,
+      "filename": "targeted-unit.txt",
+      "bytes": 763,
+      "sha256": "5e7ea0833818917b52e215a8271ff928ef3a3eb93c5c027f2d6c2a05f8e2f0ca",
+      "gitBlob": "4a81648fca57ac99e80dbde88d9da745265a9497"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/web-typecheck.txt",
+      "from": 15897958306,
+      "filename": "web-typecheck.txt",
+      "bytes": 97,
+      "sha256": "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c",
+      "gitBlob": "311e27ed69671225a3095a0ff64911b56e09a4c4"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-file/file-typecheck.txt",
+      "from": 15899106538,
+      "filename": "file-typecheck.txt",
+      "bytes": 129,
+      "sha256": "bfdae025d9f4ee5c0f4ecf71e195739d3ef2680ebc0577bc21bfd61fc0f7f5a9",
+      "gitBlob": "afa268f7df261a9835c8f501be40505be052bcbb"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-file/export.log",
+      "from": 15899106538,
+      "filename": "export.log",
+      "bytes": 172,
+      "sha256": "497cdd8aca4fedcecd7650ea3e22d5732a6af2a544b95d590769a473746de5e5",
+      "gitBlob": "56668b2ed271988d3b98b2b493a4ff467fc32b34"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-file/font.txt",
+      "from": 15899106538,
+      "filename": "font.txt",
+      "bytes": 17,
+      "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+      "gitBlob": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-file/report.json",
+      "from": 15899106538,
+      "filename": "report.json",
+      "bytes": 5414,
+      "sha256": "a81a8d22ca33774f1be68094d3dd0717f462a383e6ddc851c3cf3faed7bbd34c",
+      "gitBlob": "bc32d15d66572edd330f0ae3ff5e2a7fb0f65237"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-file/true-file-new-weighted-formula.png",
+      "from": 15899106538,
+      "filename": "true-file-new-weighted-formula.png",
+      "bytes": 169609,
+      "sha256": "83999e5b05ef4a07e9612e53b0559c794943627c553b37724eee287834ee652b",
+      "gitBlob": "02695496e18e62ea1efd2f3fec492ffd32beb6f1"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-file/true-file-weighted-value-after-step.png",
+      "from": 15899106538,
+      "filename": "true-file-weighted-value-after-step.png",
+      "bytes": 174888,
+      "sha256": "5f30fd136667c4fe96f90a3884df342823790e94aacd233a6144d1e53268ff27",
+      "gitBlob": "9741076738eafc2b340b3b458cb18bce9d932d38"
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/held-1280-real-clearance-pixel-crop.png",
+      "from": 15897958306,
+      "filename": "held-force-label-clearance.png",
+      "bytes": 10019,
+      "sha256": "7d8d8cfb8ff232e88e16ff58d66029605aa54f031197708e41ae3000724ce59d",
+      "gitBlob": "946494dba0c9163f8c81c45802f34919a3c59f6f",
+      "crop": [
+        420,
+        290,
+        590,
+        355
+      ],
+      "rawOriginalPreserved": true
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/projected-UHD-real-clearance-pixel-crop.png",
+      "from": 15897958306,
+      "filename": "4K-projector-force-label-clearance.png",
+      "bytes": 13851,
+      "sha256": "58eba719b1f2809beebb373a6b6af16c0a51ee507d4c6bc2f5d3fb93e1a33712",
+      "gitBlob": "8abc1b5bffd0e500c5b554ab60c0153522dc2f30",
+      "crop": [
+        1465,
+        1050,
+        1695,
+        1140
+      ],
+      "rawOriginalPreserved": true
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/UHD-suspense-fallback-symbol-then-present-pixel-crop.png",
+      "from": 15897958306,
+      "filename": "4K-projector-force-label-clearance.png",
+      "bytes": 85454,
+      "sha256": "42947ff94934c03083ed9824f84c0e618ee81c61c29bd8d083fe612c46a48a99",
+      "gitBlob": "8b8d020b2ee757524cf1f762b304a1b2c7506cad",
+      "crop": [
+        2971,
+        24,
+        3816,
+        1035
+      ],
+      "rawOriginalPreserved": true
+    },
+    {
+      "path": "docs/evidence/v4-e04-unequal-momentum/r2-web/UHD-stable-lazy-symbol-missing-pixel-crop.png",
+      "from": 15897958306,
+      "filename": "stopped-4K-projector-label-character-clearance.png",
+      "bytes": 81576,
+      "sha256": "810d3abd493f1cf2ed70db33b10fcc14ab9a203588565863460ffe35164b93c9",
+      "gitBlob": "3fd617bdd281e7acc6f39a35db1f93ce309e271f",
+      "crop": [
+        2971,
+        24,
+        3816,
+        890
+      ],
+      "rawOriginalPreserved": true
+    }
+  ]
+}
