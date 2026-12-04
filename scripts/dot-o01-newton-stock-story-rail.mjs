@@ -110,8 +110,15 @@ try {
  const H=530e-9/2,oracle=1000*Math.sqrt(H*(4-H));
  assert.ok(Math.abs(after.state.newtonFirstDarkMm-oracle)<1e-7);
  await p.waitForFunction(v=>document.querySelector('[data-readout-id="wave-optics-eq"] annotation')?.textContent?.includes(v),oracle.toFixed(5));
+ const tickList=after.labels.filter(x=>/^(?:-5\.0|-2\.5|0\.0|2\.5|5\.0)$/.test(x.text));
+ const axis=after.labels.find(x=>x.text.includes('径向截面 / mm'));
+ const hover=after.labels.find(x=>x.text==='λ=530nm');
+ assert.equal(tickList.length,5);assert.equal(new Set(tickList.map(x=>x.anchor.y)).size,1);
+ assert.ok(axis&&hover&&axis.ink.left>hover.ink.right+6);
+ r.after.ink={ticks:tickList,axis,hover};
  r.picAfter=await picture(p,'actual-530-nm-story-stays-framed');
  await p.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'detached'});await full(p,false);
+ await p.getByText('更多参数与图层',{exact:false}).first().click();
  const layer=p.getByRole('checkbox',{name:'波长示意色 · 归一化干涉/衍射图样',exact:true});
  const control=await layer.count()?layer:p.getByRole('checkbox',{name:/干涉.*图样|明暗.*条纹/}).first();
  // Record actual layer coverage only if the UI exposes the current canvas layer toggle.
@@ -121,7 +128,7 @@ try {
    assert.ok(original.raster&&removed.raster===null&&restored.raster);
    assert.equal(restored.rasterSha,original.rasterSha);assert.deepEqual(restored.state,original.state);
    r.layer='TRUE_TOGGLE_AND_RESTORE';
- }else r.layer='LOCATOR_ABSENT_NOT_RUN';
+ }else throw new Error('actual optics layer locator missing');
  assert.deepEqual(r.errors,[]);assert.deepEqual(r.external,[]);
  r.status='PASS_ACTUAL_TRUSTED_NEWTON_STORY_WAVELENGTH';
 } catch(e) {r.status='HOLD_RETAINED';r.failures.push(String(e.stack??e));try {await picture(p,'retained-native-hold');}catch{}}

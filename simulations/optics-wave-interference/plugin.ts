@@ -308,7 +308,13 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       : undefined;
     const flatContactChrome=flatContactPresentation?.o01FlatContactChrome;
     const flatContactWideFont=flatContactPresentation?.o01FlatContactWideFont;
-    let flatApparatusTop=Infinity,flatPatternTop=Infinity,centeredNewtonAxis: {x:number;y:number;text:string}|undefined;
+    let flatApparatusTop=Infinity,flatPatternTop=Infinity;
+    const compactStoryInk:{x:number;y:number;text:string}[]=[];
+    const pinCompact=(x:number,y:number,text:string)=>{
+      ctx.save();ctx.font=labelFont+'px sans-serif';const width=ctx.measureText(text).width;ctx.restore();
+      obstacles.push({x,y,width:width+6,height:labelH+2});
+      compactStoryInk.push({x,y,text});
+    };
     const gratingLesson=usesClassroomGratingLabels(p);
     const labelFont=newton?.fontPx??flatContactWideFont??
       (gratingLesson?gratingTeachingLabelFont(viewport.width,viewport.height):12);
@@ -414,20 +420,25 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const meaning=ringFiltered?'I/I₀ · 显示滤波 / 浅色物理极值':averaged?'I/I₀ · 像素均值 / 浅色极值':'I/I₀ · 中心截面';
       if(newton||gratingLesson){
         if(newton)exclude(-2,baseline,2,baseline+height,2,2);
-        labelPixel('profile-meaning',m.toX(-1.22),m.toY(baseline+height)-labelH/2-4,meaning);
+        if(newton?.tightStoryRail&&(ringFiltered||averaged)){
+          const x=Math.max(57,Math.min(66,m.toX(-2)-42)),y=m.toY(baseline-.11)+20;
+          pinCompact(x,y,ringFiltered?'I/I₀ · 显示滤波':'I/I₀ · 像素均值');
+          pinCompact(x,y+16,'浅色为物理极值');
+        }else labelPixel('profile-meaning',m.toX(-1.22),m.toY(baseline+height)-labelH/2-4,meaning);
       }else label('profile-meaning',-1.22,.22,meaning);
       ctx.setLineDash([3,3]);for(const mark of profile.marks)line(-2+4*mark.u,baseline,-2+4*mark.u,baseline+height,projector?'#b45309':'#fbbf24');ctx.setLineDash([]);
-      for(let i=0;i<profile.ticks.length;i++){const tick=profile.ticks[i]!;const x=-2+4*tick.u;line(x,baseline,x,baseline-.035,ink);label('tick-'+i,x,baseline-.11,tick.label);}
+      for(let i=0;i<profile.ticks.length;i++){
+        const tick=profile.ticks[i]!;const x=-2+4*tick.u;line(x,baseline,x,baseline-.035,ink);
+        if(newton?.tightStoryRail)pinCompact(m.toX(x),m.toY(baseline-.11),tick.label);
+        else label('tick-'+i,x,baseline-.11,tick.label);
+      }
       if(newton){
         const tickY=m.toY(baseline-.11),railY=m.toY(-1.28);
         if(newton.tightStoryRail&&railY-tickY>=34){
           // Place the unit caption in the measured lane between normalized
           // ticks and the rail; the larger drag-hit obstacle is not visible ink.
-          const y=tickY+(railY-tickY)*.57,x=m.toX(0);
-          ctx.save();ctx.font=labelFont+'px sans-serif';
-          const width=ctx.measureText(profile.axis).width;ctx.restore();
-          obstacles.push({x,y,width:width+12,height:labelH+4});
-          centeredNewtonAxis={x,y,text:profile.axis};
+          const y=tickY+(railY-tickY)*.57,x=Math.max(m.toX(1.6)+95,viewport.width-61);
+          pinCompact(x<=viewport.width-49?x:m.toX(0),y,profile.axis);
         }else labelPixel('axis',m.toX(0),Math.min(m.toY(-1.06),railY-15-labelH/2-3),profile.axis);
         if(pattern)labelPixel('readout',m.toX(.85),b.y+labelH/2+4,opticsReadout(state,p),accent);
         else label('readout',.85,.22,opticsReadout(state,p),accent);
@@ -452,10 +463,9 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     const storyRail=flatContactPresentation?.o01FlatContactStoryRail&&
       drawFlatContactStoryRail(ctx,labels,viewport,obstacles,m.toY(-1.28),m.toX(-1.6),m.toX(1.6));
     if(!fitted&&!storyRail)resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);
-    if(centeredNewtonAxis){
-      ctx.save();ctx.fillStyle=ink;ctx.font=labelFont+'px sans-serif';
-      ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.fillText(centeredNewtonAxis.text,centeredNewtonAxis.x,centeredNewtonAxis.y);ctx.restore();
+    if(compactStoryInk.length){
+      ctx.save();ctx.fillStyle=ink;ctx.font=labelFont+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const item of compactStoryInk)ctx.fillText(item.text,item.x,item.y);ctx.restore();
     }
     ctx.restore();
   },
