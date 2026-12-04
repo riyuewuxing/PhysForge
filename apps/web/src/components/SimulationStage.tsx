@@ -1957,6 +1957,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
         (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels, contactFbdObstacles);
+      } else if(p.meta.id==='mech-vertical-circular'&&showFbd&&!masked){
+        (p as unknown as VerticalStagePlugin).renderVerticalCanvas(ctx,drawState as VerticalCircularState,pm as VerticalCircularParams,{...vp,theme:currentTheme},layerSet,true,showFbdComp);
       } else {
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
@@ -2001,7 +2003,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // E04 already draws these same collinear forces with its local
         // collision-aware labels. Keep the independent Auto-FBD control as
         // a fallback when the model's own force layer is hidden, not a duplicate.
-        if(p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors')){
+        if(p.meta.id!=='mech-vertical-circular'&&(p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors'))){
           renderAutoFbdToCanvas(ctx, {
             vectors,
             viewport: contactSharedLabels ? { ...vp, theme: currentTheme } : vp,
@@ -3356,8 +3358,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         <RulerToolboxOverlay
           activeTool={measureTool}
           measurementSpace={capacitorStage?{kind:'vertical',factor:1000/DISPLAY_LENGTH_PER_M,unit:'mm'}:acStage&&params.mode==='oscilloscope-lissajous'?{kind:'metric',factor:CRT_CM_PER_DRAW_UNIT,unit:'cm'}:acStage&&(params.mode==='ac-square-wave'||params.mode==='ac-sine-wave')?{kind:'horizontal',factor:1,unit:'m'}:undefined}
-          viewport={contactStage?viewportRef.current:overlayViewport}
-          frameOrigin={computeEffectiveViewport(contactStage?viewportRef.current:overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).frameOrigin}
+          viewport={(contactStage||verticalStage)?viewportRef.current:overlayViewport}
+          frameOrigin={computeEffectiveViewport((contactStage||verticalStage)?viewportRef.current:overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).frameOrigin}
         />
 
         {!presentationMode && (atwoodStudio
