@@ -1,0 +1,70 @@
+{
+  "kind": "physforge-o01-flat-zero-wedge-exact-native-partial-readback",
+  "status": "HOLD_AUTHENTIC_SCOPED_ORIGINAL_RETAINED",
+  "run": 47286456169,
+  "source": "42f252a718f117964da8bad26f4cf97d9f680027",
+  "workflow": "406c67ccd30266542d3ad9cfdf62a2748f6536d6",
+  "artifact": 15817233267,
+  "archiveSha256": "399bd54c34223fe5cade137756c8ea5e6f52c9974465d6d211a63196c247c529",
+  "crcEntries": 12,
+  "exactNativePngSha256": "c88cb7bae111d14cdc260b7706d5349989638a1e9d5214b90f98f57d645b3c22",
+  "receiptSha256": "8c86551ca53dad54263eb4aeea071f3b1955260ddfc161dbd48e30c22aa24f1e",
+  "scope": {
+    "preset": "wedge-zero-angle",
+    "viewportCss": [
+      1024,
+      576
+    ],
+    "dpr": 2,
+    "nativeSize": [
+      2048,
+      1152
+    ],
+    "fullOpaque": true,
+    "mode": "direct fullscreen Chalkboard, paused, t=outerTime=0"
+  },
+  "verified": {
+    "focusedVitest": [
+      9,
+      9
+    ],
+    "webTypecheck": true,
+    "exactBuildArtifact": 15816499338,
+    "nativeTickLabelExactOpaqueInk": [
+      80,
+      70,
+      109,
+      103,
+      115
+    ],
+    "nativeTickInkRows": [
+      692,
+      709
+    ],
+    "axisTickRowSpreadCss": 0,
+    "independentAxisTickGutterCss": 3.427,
+    "matchedContactInterfaces": 101,
+    "blackInteriorPixels": 89225,
+    "undefinedSpacingGlyphs": "PASS_SCOPED",
+    "settledScreenshotBinding": true
+  },
+  "open": [
+    {
+      "label": "contact caption",
+      "actualFullscreenTitleReservedBoxGapCss": -16.32398,
+      "actualRenderedGlyphCollisionWithSubtitle": true
+    },
+    {
+      "label": "pattern title",
+      "actualFullscreenTitleReservedBoxGapCss": -16.32398,
+      "actualRenderedGlyphCollisionWithSubtitle": false
+    }
+  ],
+  "pastEvidenceReused": [
+    47084119564,
+    46931703389
+  ],
+  "canonicalProductAdmitted": false,
+  "strictPromotion": false,
+  "next": "Fix only the title-safe position in this changed zero-flat compact scope. Keep actual axis ticks, state/physics and color checks. Do not replay prior real physics."
+}
