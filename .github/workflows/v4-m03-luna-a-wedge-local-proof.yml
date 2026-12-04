@@ -1,0 +1,87 @@
+name: V4 M03 Luna-A wedge local closures
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a]
+    paths:
+      - 'scripts/v4-m03-luna-a-wedge-local-proof.mjs'
+      - 'simulations/mech-constrained-velocity/wedge-diagram-export.test.ts'
+      - '.github/workflows/v4-m03-luna-a-wedge-local-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wedge-local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Test actual wedge-only DiagramIR, preserve the discovered assertion
+        run: |
+          mkdir -p artifacts/v4-m03-luna-a-wedge-local
+          pnpm exec vitest run simulations/mech-constrained-velocity/wedge-diagram-export.test.ts \
+            --reporter=verbose --reporter=json \
+            --outputFile=artifacts/v4-m03-luna-a-wedge-local/vitest.json
+          node --input-type=module -e '
+            import assert from "node:assert/strict";
+            import fs from "node:fs";
+            const r = JSON.parse(fs.readFileSync("artifacts/v4-m03-luna-a-wedge-local/vitest.json", "utf8"));
+            const files = r.testResults.filter(x=>x.name.endsWith("/mech-constrained-velocity/wedge-diagram-export.test.ts"));
+            assert.equal(files.length, 1);
+            assert.equal(files[0].assertionResults.length, 1);
+            assert.equal(files[0].assertionResults[0].status, "passed");
+          '
+      - name: Typecheck offline entry point and generate only the actual wedge singlefile
+        run: |
+          set -o pipefail
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          node apps/singlefile-exporter/export.mjs \
+            --model=mech-constrained-velocity \
+            --preset=wedge-vertical-rod \
+            --out="$PWD/artifacts/v4-m03-luna-a-wedge-local/mech-constrained-velocity-wedge-vertical-rod.html" \
+            2>&1 | tee artifacts/v4-m03-luna-a-wedge-local/singlefile-build.log
+      - name: Reuse sealed Pages runtime, no online build or matrix repeat
+        uses: actions/download-artifact@v4
+        with:
+          name: dot-m03-ladder-story-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47392340723
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK and actual browser
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m03-luna-a-wedge-local/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m03-luna-a-wedge-local/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Exercise actual wedge native tools, model input and offline controls
+        timeout-minutes: 5
+        run: |
+          node --check scripts/v4-m03-luna-a-wedge-local-proof.mjs
+          node scripts/v4-m03-luna-a-wedge-local-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m03-luna-a-wedge-local-proof
+          path: artifacts/v4-m03-luna-a-wedge-local/
+          if-no-files-found: warn
+          retention-days: 14
