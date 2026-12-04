@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, drawGlowVectorArrow, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, drawGlowVectorArrow, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { gravityAssistPresets } from './presets.js';
 import {
   checkInvariants,
@@ -160,6 +160,16 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const size=Math.max(12,Math.min(25,viewport.height*.016));
     const weight=Math.max(2,Math.min(6,viewport.height*.003));
     const font=size+'px system-ui, "Noto Sans CJK SC", sans-serif';
+    // Scale real classroom entity labels separately from the fixed readout lane.
+    // Compact rendering and the actual world geometry remain unchanged.
+    const entityMark=classroomMarkScale(viewport.width,viewport.height);
+    const entitySize=Math.round(size*entityMark);
+    const entityFont=entityMark>1?entitySize+'px system-ui, "Noto Sans CJK SC", sans-serif':font;
+    const obstacles:LabelObstacle[]=[];
+    const reserveSegment=(a:{x:number;y:number},b:{x:number;y:number},padding:number)=>{
+      const n=Math.max(1,Math.min(24,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/Math.max(8,padding))));
+      for(let i=0;i<=n;i++)obstacles.push({x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n,width:padding*2,height:padding*2});
+    };
     const clearance=Math.max(17,size*1.4);
     ctx.save();
     if(params.mode==='rendezvous'){
@@ -172,11 +182,20 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     // position of that point's own instant. Append the actual current endpoint.
     const body=m.toScreen(state.planetPos.x,state.planetPos.y),craft=m.toScreen(state.pos.x,state.pos.y);
     ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+    // Only the recent screen-space segments are near the current probe label.
+    // Reserve their actual painted locations, not a second/modified trajectory.
+    const latestTrail: {x:number;y:number}[]=[];
     state.trail.forEach((q,i)=>{
       const pt=relative?m.toScreen(q.x-q.px+state.planetPos.x,q.y-q.py+state.planetPos.y):m.toScreen(q.x,q.y);
       if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);
+      if(entityMark>1&&i>=state.trail.length-24)latestTrail.push(pt);
     });
     ctx.lineTo(craft.x,craft.y);
+    if(entityMark>1){
+      latestTrail.push(craft);
+      for(let i=1;i<latestTrail.length;i++)
+        reserveSegment(latestTrail[i-1]!,latestTrail[i]!,Math.max(6,weight*1.35));
+    }
     ctx.strokeStyle=traceColor;ctx.lineWidth=weight*2.15;ctx.globalAlpha=paper?.13:.22;ctx.stroke();
     ctx.lineWidth=weight;ctx.globalAlpha=1;ctx.stroke();
 
@@ -195,11 +214,17 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const arrowLength=Math.hypot(tip.x-craft.x,tip.y-craft.y);
     if(arrowLength>probeRadius*1.8){
       drawGlowVectorArrow(ctx,craft.x,craft.y,tip.x,tip.y,velocityHue,Math.max(1.8,weight*.8),Math.min(size*.8,arrowLength*.27));
-      labels.push({id:'velocity',x:tip.x,y:tip.y-clearance,text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity.x,velocity.y).toFixed(3),color:velocityHue,font});
+      labels.push({id:'velocity',x:tip.x,y:tip.y-clearance,text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity.x,velocity.y).toFixed(3),color:velocityHue,font:entityFont});
+      if(entityMark>1)reserveSegment(craft,tip,Math.max(6,weight*1.35));
     }
+    if(entityMark>1){
+      obstacles.push({x:body.x,y:body.y,width:2*(bodyRadius+5),height:2*(bodyRadius+5)});
+      obstacles.push({x:craft.x,y:craft.y,width:2*(probeRadius+5),height:2*(probeRadius+5)});
+    }
+    const entityClearance=entityMark>1?Math.max(clearance,entitySize*1.4):clearance;
     labels.push(
-      {id:'body',x:body.x,y:body.y-bodyRadius-clearance*.6,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:ink,font},
-      {id:'craft',x:craft.x,y:craft.y+probeRadius+clearance*.6,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font}
+      {id:'body',x:body.x,y:body.y-bodyRadius-entityClearance*.6,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:ink,font:entityFont},
+      {id:'craft',x:craft.x,y:craft.y+probeRadius+entityClearance*.6,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font:entityFont}
     );
     // Headers are screen anchors, not world-space data.
     const title=params.mode==='rendezvous'?'中心体惯性系 · 归一化相位比较（非对接）':relative?'行星平移系 · 局部二体近似':'局部惯性系 · 匀速平移行星、忽略太阳引力';
@@ -210,7 +235,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const width=Math.max(120,(safe?safe.right-safe.left:viewport.width)-24);
     ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+size,width);
     ctx.fillStyle=muted;ctx.font=font;ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,mid,top+size*2.3,width);
-    resolveAndDrawLabels(ctx,labels.map(label=>({...label,height:Math.max(22,Math.ceil(size*1.25))})),viewport.width,viewport.height);ctx.restore();
+    resolveAndDrawLabels(ctx,labels.map(label=>({...label,height:Math.max(22,Math.ceil((label.font===entityFont&&entityMark>1?entitySize:size)*1.25))})),viewport.width,viewport.height,obstacles);ctx.restore();
   },
   formatFormulas: (state, params) => params.mode==='gravity-assist'?[
     {id:'slingshot-rendezvous',label:'局部二体近似 · 参考系速度变换',latex:'\\mathbf{v}_{\\rm local}=\\mathbf{V}_{p}+\\mathbf{v}_{\\rm rel}',substitutedLatex:'\\Delta K_{\\rm local}='+ (state.helioEnergyCurrent-state.helioEnergyInitial).toFixed(4)},
