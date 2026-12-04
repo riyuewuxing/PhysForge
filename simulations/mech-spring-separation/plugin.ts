@@ -82,22 +82,24 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
     const m=createWorldMapper(vp),d=springDiagram(s,p),paper=vp.theme==='projector';
+    const mark=Math.max(1,Math.min(3,vp.width/1280,vp.height/720)),fontPx=Math.round(13*mark),font=fontPx+'px sans-serif',labelHeight=fontPx+7*mark;
     const palette:Record<SpringRole,string>=paper?{surface:'#64748b',anchor:'#334155',spring:'#92400e',block1:'#0369a1',block2:'#be185d',axis:'#475569',ink:'#0f172a',guide:'#64748b',event:'#9d174d',gravity:'#92400e',support:'#075985',contact:'#be185d',external:'#6d28d9',velocity:'#166534',gap:'#166534'}:{surface:'#6f8297',anchor:'#94a3b8',spring:'#fbbf24',block1:'#38bdf8',block2:'#f472b6',axis:'#cbd5e1',ink:'#e2e8f0',guide:'#94a3b8',event:'#fbbf24',gravity:'#fbbf24',support:'#38bdf8',contact:'#f472b6',external:'#a78bfa',velocity:'#4ade80',gap:'#4ade80'};
-    const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string}>=[];
+    const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string;height:number}>=[];
     for(const [i,{primitive:q,role,layer}] of d.items.entries()){
       if(layer!=='always'&&!layers.has(layer))continue;
-      const color=palette[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=role==='spring'?2.6:role==='surface'?1.8:1.6;
+      const color=palette[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=(role==='spring'?2.6:role==='surface'?1.8:1.6)*mark;
       if(q.kind==='line'||q.kind==='arrow'){
-        const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,5]:[]);
+        const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5*mark,5*mark]:[]);
         ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
         if(q.kind==='arrow'){
           const ang=Math.atan2(b.y-a.y,b.x-a.x);
-          if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-8*Math.cos(ang-.4),b.y-8*Math.sin(ang-.4));ctx.lineTo(b.x-8*Math.cos(ang+.4),b.y-8*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
-          if(q.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*14,y:(a.y+b.y)/2-Math.cos(ang)*14,text:q.label,color,font:'bold 13px sans-serif'});
+          const length=Math.hypot(b.x-a.x,b.y-a.y),head=Math.min(8*mark,length*.34);
+          if(length>2*mark){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-head*Math.cos(ang-.4),b.y-head*Math.sin(ang-.4));ctx.lineTo(b.x-head*Math.cos(ang+.4),b.y-head*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
+          if(q.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*14*mark,y:(a.y+b.y)/2-Math.cos(ang)*14*mark,text:q.label,color,font:'bold '+font,height:labelHeight});
         }
       }else if(q.kind==='polyline'){
         const pts=q.points.map(pt=>m.toScreen(pt.x,pt.y));
-        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();pts.forEach((a,j)=>j===0?ctx.moveTo(a.x,a.y):ctx.lineTo(a.x,a.y));
+        ctx.setLineDash(q.dashed?[5*mark,5*mark]:[]);ctx.beginPath();pts.forEach((a,j)=>j===0?ctx.moveTo(a.x,a.y):ctx.lineTo(a.x,a.y));
         if(q.closed)ctx.closePath();
         if(role==='block1'||role==='block2'){
           if(!paper&&pts.length>=3){const a=pts[0]!,b=pts[2]!,grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);grad.addColorStop(0,role==='block1'?'#075985':'#9d174d');grad.addColorStop(.68,color);grad.addColorStop(1,'#e2e8f0');ctx.fillStyle=grad;ctx.shadowBlur=9;ctx.shadowColor=color;}else ctx.fillStyle=role==='block1'?'#bfdbfe':'#fbcfe8';
@@ -110,10 +112,10 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
         const c=m.toScreen(q.x,q.y);
         // A block identifier belongs to its own block, not an arbitrary free label slot.
         if(q.text==='m₁'||q.text==='m₂'){
-          const fontSize=Math.min(13,Math.max(8,m.len(BLOCK_HEIGHT)*.68));
+          const fontSize=Math.min(fontPx,Math.max(8*mark,m.len(BLOCK_HEIGHT)*.68));
           ctx.font=fontSize+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
           ctx.fillText(q.text,c.x,c.y,Math.max(1,m.len(BLOCK_WIDTH)*.8));
-        }else labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});
+        }else labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font,height:labelHeight});
       }
       ctx.restore();
     }

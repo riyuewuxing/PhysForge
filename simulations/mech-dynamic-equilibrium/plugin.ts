@@ -192,49 +192,51 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
     const m=createWorldMapper(vp),paper=vp.theme==='projector',g=equilibriumGeometry(s);
+    const mark=Math.max(1,Math.min(3,vp.width/1280,vp.height/720)),fontPx=Math.round(13*mark),font='bold '+fontPx+'px sans-serif',labelHeight=fontPx+7*mark;
     const ink=paper?'#334155':'#cbd5e1';
     const color=(c:string)=>paper?({'#38bdf8':'#0369a1','#f472b6':'#9d174d','#fbbf24':'#92400e'}[c]??c):c;
-    const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string}>=[];
+    const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string;height:number}>=[];
     const fixedObstacles = [
       ...(vp.hostLabelObstacles ?? []),
       ...g.structure.flatMap(d => {
         if (d.kind !== 'circle') return [];
         const q = m.toScreen(d.cx, d.cy);
-        const radius = Math.max(14, m.len(d.r) + 8);
+        const radius = Math.max(14*mark, m.len(d.r) + 8*mark);
         return [{ x: q.x, y: q.y, width: radius * 2, height: radius * 2 }];
       })
     ];
     const label=(p:Point,text:string,id:string,c=ink)=>{
-      const q=m.toScreen(p.x,p.y);labels.push({id,x:q.x+6,y:q.y-6,text,color:c,font:'bold 13px sans-serif'});
+      const q=m.toScreen(p.x,p.y);labels.push({id,x:q.x+6*mark,y:q.y-6*mark,text,color:c,font,height:labelHeight});
     };
     const segment=(a:Point,b:Point,dashed=false,c=ink,width=1.8)=>{
       const p=m.toScreen(a.x,a.y),q=m.toScreen(b.x,b.y);
-      ctx.save();ctx.strokeStyle=c;ctx.lineWidth=width;ctx.setLineDash(dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.restore();
+      ctx.save();ctx.strokeStyle=c;ctx.lineWidth=width*mark;ctx.setLineDash(dashed?[5*mark,5*mark]:[]);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.restore();
     };
     const arrow=(a:ColoredArrow)=>{
       const p=m.toScreen(a.from.x,a.from.y),q=m.toScreen(a.to.x,a.to.y),ang=Math.atan2(q.y-p.y,q.x-p.x);
-      ctx.save();ctx.strokeStyle=color(a.color);ctx.fillStyle=color(a.color);ctx.lineWidth=2.6;
+      ctx.save();ctx.strokeStyle=color(a.color);ctx.fillStyle=color(a.color);ctx.lineWidth=2.6*mark;
       ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
-      if(Math.hypot(q.x-p.x,q.y-p.y)>2){
-        ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x-9*Math.cos(ang-.4),q.y-9*Math.sin(ang-.4));ctx.lineTo(q.x-9*Math.cos(ang+.4),q.y-9*Math.sin(ang+.4));ctx.closePath();ctx.fill();
+      const length=Math.hypot(q.x-p.x,q.y-p.y),head=Math.min(9*mark,length*.34);
+      if(length>2*mark){
+        ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.x-head*Math.cos(ang-.4),q.y-head*Math.sin(ang-.4));ctx.lineTo(q.x-head*Math.cos(ang+.4),q.y-head*Math.sin(ang+.4));ctx.closePath();ctx.fill();
       }ctx.restore();
       const value=a.label+'='+a.force.mag.toFixed(1)+' N';
       // Keep the text beside, rather than centered on, the vector line.
       const dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),nx=len>1?dy/len:1,ny=len>1?-dx/len:0;
-      ctx.font='bold 13px sans-serif';
-      const clearance=Math.abs(nx)*(ctx.measureText(value).width/2+4)+Math.abs(ny)*10+6;
+      ctx.font=font;
+      const clearance=Math.abs(nx)*(ctx.measureText(value).width/2+4*mark)+Math.abs(ny)*labelHeight/2+6*mark;
       const pos={x:(p.x+q.x)/2+nx*clearance,y:(p.y+q.y)/2+ny*clearance};
-      labels.push({id:a.id,x:pos.x,y:pos.y,text:value,color:color(a.color),font:'bold 13px sans-serif'});
+      labels.push({id:a.id,x:pos.x,y:pos.y,text:value,color:color(a.color),font,height:labelHeight});
 
     };
     if(layers.has('ropes')){
       for(const [i,d] of g.structure.entries()){
         if(d.kind==='line')segment({x:d.x1,y:d.y1},{x:d.x2,y:d.y2},d.dashed,ink,d.strokeWidth??1.8);
         else if(d.kind==='polyline'){
-          ctx.save();ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.beginPath();
+          ctx.save();ctx.strokeStyle=ink;ctx.lineWidth=2*mark;ctx.beginPath();
           d.points.forEach((p,j)=>{const q=m.toScreen(p.x,p.y);if(j===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y)});ctx.stroke();ctx.restore();
         }else if(d.kind==='circle'){
-          const q=m.toScreen(d.cx,d.cy);ctx.save();ctx.fillStyle=ink;ctx.strokeStyle=ink;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(q.x,q.y,m.len(d.r),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();ctx.restore();
+          const q=m.toScreen(d.cx,d.cy);ctx.save();ctx.fillStyle=ink;ctx.strokeStyle=ink;ctx.lineWidth=1.8*mark;ctx.beginPath();ctx.arc(q.x,q.y,m.len(d.r),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();ctx.restore();
         }else if(d.kind==='text')label({x:d.x,y:d.y},d.text,'structure-'+i);
       }
       g.arrows.forEach(arrow);
@@ -246,9 +248,9 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
         const c=palette[role];
         if(d.kind==='line')segment({x:d.x1,y:d.y1},{x:d.x2,y:d.y2},d.dashed,c,role==='ink'?1:2.2);
         else if(d.kind==='circle'){
-          const q=m.toScreen(d.cx,d.cy);ctx.save();ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineWidth=1.6;ctx.setLineDash(d.dashed?[4,4]:[]);ctx.beginPath();ctx.arc(q.x,q.y,m.len(d.r),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();ctx.restore();
+          const q=m.toScreen(d.cx,d.cy);ctx.save();ctx.fillStyle=c;ctx.strokeStyle=c;ctx.lineWidth=1.6*mark;ctx.setLineDash(d.dashed?[4*mark,4*mark]:[]);ctx.beginPath();ctx.arc(q.x,q.y,m.len(d.r),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();ctx.restore();
         }else if(d.kind==='text'){
-          const q=m.toScreen(d.x,d.y);ctx.save();ctx.fillStyle=c;ctx.font='12px system-ui';ctx.textAlign=d.align==='start'?'left':d.align==='end'?'right':'center';ctx.textBaseline='middle';ctx.fillText(d.text,q.x,q.y);ctx.restore();
+          const q=m.toScreen(d.x,d.y);ctx.save();ctx.fillStyle=c;ctx.font=Math.round(12*mark)+'px system-ui';ctx.textAlign=d.align==='start'?'left':d.align==='end'?'right':'center';ctx.textBaseline='middle';ctx.fillText(d.text,q.x,q.y);ctx.restore();
         }
       }
     }else if(layers.has('triangle')){

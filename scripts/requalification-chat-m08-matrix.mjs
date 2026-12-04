@@ -131,7 +131,13 @@ try{
   if(await valueToggle.getAttribute('aria-pressed')!=='true')await valueToggle.click();
   await settle(page);const before=await formula.innerText();
   const slider=page.getByTestId('param-slider-initialComp');const target=item.initialComp===.6?.8:.6;
-  await slider.fill(String(target));
+  // Initial compression is under the collapsed advanced parameter group.
+  if(!await slider.isVisible()){
+    const group=slider.locator('xpath=ancestor::details[1]');
+    assert.equal(await group.count(),1,'compression slider missing its real details group');
+    if(await group.getAttribute('open')===null)await group.locator('summary').click();
+  }
+  await slider.fill(String(target),{timeout:5000});
   await page.waitForFunction(x=>{
     const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.springRendered||'null');
     return s?.t===0&&Math.abs(s.initialComp-x)<1e-9;
