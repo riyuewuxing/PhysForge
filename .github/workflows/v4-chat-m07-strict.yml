@@ -1,0 +1,95 @@
+name: V4 Chat M07 exact matrix capture-only replay
+on:
+  push:
+    branches: [cloud/v4-visual-requalification-chat]
+    paths: ['.github/workflows/v4-chat-m07-strict.yml','scripts/requalification-chat-m07-strict.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PHYSFORGE_M07_MATRIX_BASE: '988cefccfd86c8456f0ef1db09c98e33935450c5'
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --check scripts/requalification-chat-m07-strict.mjs
+      - run: pnpm --filter @physforge/web typecheck
+      - run: |
+          mkdir -p artifacts/m07-tests
+          pnpm exec vitest run simulations/mech-conical-turntable/engine.test.ts --reporter=json --outputFile=artifacts/m07-tests/tests.json
+          node -e 'const r=require("./artifacts/m07-tests/tests.json");const f=r.testResults.find(x=>x.name.endsWith("/simulations/mech-conical-turntable/engine.test.ts"));if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error("M07 discovery/result failure");console.log(f.assertionResults.length)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m07-strict-tests
+          path: artifacts/m07-tests/
+          if-no-files-found: error
+  m07:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [turntable-friction-flip, turntable-breakout, conical-pendulum-steady, turntable-a-dominant, turntable-balanced, conical-pendulum-rest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-m06-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47361869277
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real playback and visual matrix
+        timeout-minutes: 8
+        run: node scripts/requalification-chat-m07-strict.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m07-strict-${{ matrix.preset }}
+          path: artifacts/chat-m07-strict/
+          if-no-files-found: warn
+          retention-days: 14
