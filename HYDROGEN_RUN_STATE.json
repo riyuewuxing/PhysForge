@@ -4,19 +4,39 @@
   "branch": "cloud/v4-chat-hydrogen-m10-s3",
   "base_sha": "1d30bfa22e8dad8ebbee0a786d1d765b862e7213",
   "task_id": "PF-V4-H-M10-S3-03",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-04T11:55:00Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-04T12:26:30Z",
   "t0_local": "2026-12-04T19:54:51+08:00",
-  "latest_product_sha": "1d30bfa22e8dad8ebbee0a786d1d765b862e7213",
-  "last_evidence": [],
-  "completed": [],
-  "remaining": [
-    "1. 高偏心率闭合开普勒轨道全屏取景整改 (v0=0.7/1/1.2/1.30/1.31 及 closed cutoff 附近)",
-    "2. 演示时间、归一化时间和实际物理时间的显示语义修正 (M10 2D/3D、顶栏及相关读数一致)",
-    "3. 单文件导出失败根因定位及最小修复方案 (M10 与 em-bounded-magnetic-field builder-mechanics-lab 泄漏)",
-    "Browser viewport bounding proof、截图、定向测试、CI/构建验证与正式交接文档"
+  "t2_local": "2026-12-04T20:26:30+08:00",
+  "latest_product_sha": "db728eebfaa17e75132fd2522c7df72916696020",
+  "last_evidence": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47333778544",
+    "job:build=145043823611",
+    "job:m10-s3-proof=145044391187",
+    "job:m10-regression-kepler=145044391173",
+    "job:m10-regression-hohmann=145044391350",
+    "job:m10-regression-solar=145044391325",
+    "job:m10-regression-binary=145044391334",
+    "artifact:hydrogen-m10-s3-dist=15841426115",
+    "artifact:hydrogen-m10-s3-build-evidence=15841216262",
+    "artifact:hydrogen-m10-s3-proof=15840971382",
+    "artifact:hydrogen-m10-s3-kepler-ellipse-second-law=15841661113",
+    "artifact:hydrogen-m10-s3-hohmann-geo-transfer=15841557541",
+    "artifact:hydrogen-m10-s3-solar-escape-velocity=15840178143",
+    "artifact:hydrogen-m10-s3-binary-lagrange-roche=15840776171"
   ],
-  "all_assigned_tasks_done": false,
-  "stop_reason": "",
-  "next_action": "Investigate M10 S3 issues: closed Kepler framing, time semantics, and singlefile exporter leak"
+  "completed": [
+    "Closed Kepler fullscreen framing via orbitGuide.ts + presentationDiagramBounds + m10ClosedPresentationAutomatic (verified v0=0.7/1.0/1.2/1.30/1.309 closed vs 1.31+ clipped across 1280x720, 1920x1080, 3840x2160, 720x1280)",
+    "Fixed fullscreen periapsis-speed handle label collision with velocity vector label 'v' and enabled pointer-up refit",
+    "Clarified M10 demo time (tSim), dimensionless normalized time (tau), and SI physical time (tPhysicalS) across App.tsx topbar, SimulationStage replay/uPlot, and 2D/3D fullscreen formulas",
+    "Diagnosed singlefile builder-mechanics-lab leak (SingleFileApp.tsx:738 from commit b40e60ee) and verified 1-line !mechanicsSlice minimal fix locally before reverting shared file per boundary",
+    "Cloud CI run 47333778544 passed 6/6 jobs on product SHA db728eebfaa17e75132fd2522c7df72916696020"
+  ],
+  "remaining": [
+    "Sol review & integration of proposed 1-line shared fix in apps/singlefile-exporter/src/SingleFileApp.tsx:738 (plus optional .gitattributes LF pin for b4-standalone-han.OFL.txt)",
+    "Sol global L3 integration & physical hardware monitor/projector verification (NOT_RUN)"
+  ],
+  "all_assigned_tasks_done": true,
+  "stop_reason": "All PF-V4-H-M10-S3-03 tasks completed and verified locally and on cloud CI run 47333778544 (6/6 jobs passed); formal handoff and STOPPED state persisted.",
+  "next_action": "Await Sol integration of cloud/v4-chat-hydrogen-m10-s3 (db728ee) and review of SingleFileApp.tsx:738 minimal patch proposal"
 }
