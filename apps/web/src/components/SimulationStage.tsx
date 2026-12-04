@@ -412,6 +412,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const orbitCompareStage=plugin.meta.id==='stse-gravity-assist-rendezvous';
   const m10BinaryStage=plugin.meta.id==='astro-orbital-mechanics'&&params.mode==='binary-lagrange';
   const m10HohmannStage=plugin.meta.id==='astro-orbital-mechanics'&&params.mode==='hohmann-transfer';
+  const m10KeplerStage=plugin.meta.id==='astro-orbital-mechanics'&&params.mode==='kepler-ellipse';
   const thermalCycleStage=plugin.meta.id==='thermo-cycles-kinetic-md';
   const quantumStaticStage=plugin.meta.id==='modern-photoelectric-compton';
   const atomicStage=plugin.meta.id==='modern-rutherford-bohr',atomicStaticStage=atomicStage&&params.mode==='bohr';
@@ -558,6 +559,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const orbitCompareSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10BinarySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10HohmannSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const m10OpenSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const o01FitKeyRef=useRef('');
   const o01NewtonPresentationRef=useRef<{key:string;original:CameraTransform;baseScale:number;applied:CameraTransform}|null>(null);
   const rutherfordFitKeyRef=useRef('');
@@ -586,7 +588,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     m11StockStoryCameraRef.current = null;
     workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
-    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
+    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
     cameraRef.current = initialCamera;
     viewportRef.current = {
       ...viewportRef.current,
@@ -1583,6 +1585,36 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
     }
 
+
+    // Open and analytically clipped Kepler trajectories need live following.
+    // Keep the original closed-orbit, binary and Hohmann fits independent.
+    const m10OpenAutomatic=p.meta.id==='astro-orbital-mechanics'&&pm.mode==='kepler-ellipse'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&
+      latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current&&readDisplayedLayers().has('orbit')&&
+      !(p as unknown as OrbitStagePlugin).orbitAnalyticalGuide(pm as AstroOrbitalParams)?.closed;
+    if(m10OpenAutomatic&&drawState!==null){
+      const model=p as unknown as OrbitStagePlugin,cur=latestRef.current,v=viewportRef.current,ss=drawState as AstroOrbitalState;
+      const key=JSON.stringify([cur.resetNonce,pm.v0Ratio,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const fresh=m10OpenSafeRef.current?.key!==key;
+      if(fresh){
+        const box=canvas.getBoundingClientRect(),panelNode=document.querySelector<HTMLElement>(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const panel=panelNode?.getBoundingClientRect(),dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+        const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
+        const right=docked?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-340):v.width-26;
+        const bottom=docked?v.height-28:dock&&dock.height>0?dock.top-box.top-16:cur.presentationMode||cur.oscilloscopeCollapsed?v.height-84:v.height-220;
+        m10OpenSafeRef.current={key,safe:{left:30,right,top:112,bottom}};
+      }
+      const safe=m10OpenSafeRef.current!.safe;
+      if(fresh||!model.openOrbitViewportFits(ss,v,safe)){
+        const next=model.fitOpenOrbitViewport(ss,v,safe,!fresh);
+        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
+          if(fresh||cur.measureTool!=='none')setOverlayViewport(next);
+          const percent=Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100);
+          if(fresh||percent!==Math.round(v.scale/Math.max(1e-6,baseScaleRef.current)*100))setZoomPercent(percent);
+        }
+      }
+    }
+
     // O01's direct Newton presentation reserves the actual classroom chrome.
     // Workbench, authored Story, and teacher-controlled cameras keep their authority.
     const o01NewtonDirect=p.meta.id==='optics-wave-interference'&&pm.mode==='newtons-rings'&&
@@ -2309,6 +2341,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='astro-orbital-mechanics'&&frame&&drawState!==null){
       const model=p as unknown as OrbitStagePlugin;
       canvas.dataset.m10Rendered=JSON.stringify(model.orbitRenderSnapshot(drawState as AstroOrbitalState,pm as AstroOrbitalParams,readDisplayedLayers()));
+      canvas.dataset.m10Viewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,openAutomatic:m10OpenAutomatic,safe:m10OpenAutomatic?m10OpenSafeRef.current?.safe:undefined});
       if(pm.mode==='binary-lagrange')canvas.dataset.m10BinaryView=JSON.stringify({automatic:m10BinaryAutomatic,radius:m10BinaryRadius,safe:m10BinarySafeRef.current?.safe,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
       else delete canvas.dataset.m10BinaryView;
       if(pm.mode==='hohmann-transfer')canvas.dataset.m10HohmannView=JSON.stringify({automatic:m10HohmannAutomatic,safe:m10HohmannSafeRef.current?.safe,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
@@ -2660,7 +2693,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       renderFrameToCanvas();
     }
   },[inductionStage,presentationMode,rightSidebarOpen,oscilloscopeCollapsed]);
-  useEffect(()=>{if(m10BinaryStage||m10HohmannStage){m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;renderFrameToCanvas();}},[m10BinaryStage,m10HohmannStage,rightSidebarOpen,oscilloscopeCollapsed,presentationMode,activeLayers]);
+  useEffect(()=>{if(m10BinaryStage||m10HohmannStage||m10KeplerStage){m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;renderFrameToCanvas();}},[m10BinaryStage,m10HohmannStage,m10KeplerStage,rightSidebarOpen,oscilloscopeCollapsed,presentationMode,activeLayers]);
 
   useEffect(()=>{if(waveOpticsStage){o01FitKeyRef.current='';renderFrameToCanvas();}},[waveOpticsStage,rightSidebarOpen,presentationMode]);
 
@@ -3211,7 +3244,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   };
                   dragModeRef.current = null;
                   hoveredHandleIdRef.current = null;
-                  if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
+                  if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
                   canvas.style.cursor = 'grabbing';
                   return;
                 }
@@ -3237,7 +3270,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               // Like OrbitControls' start, pointer-down establishes camera
               // ownership before the first movement; a resize/fit cannot race
               // the teacher between gesture start and its first delta.
-              if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
+              if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
               canvas.style.cursor = 'grabbing';
             }}
             onPointerMove={(e) => {

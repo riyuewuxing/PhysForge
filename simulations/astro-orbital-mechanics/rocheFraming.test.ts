@@ -1,8 +1,8 @@
 import { createWorldMapper, resolvePluginParams, type Viewport } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
-import { astroOrbitalMechanicsPlugin, binaryRocheFrameRadius, binaryRocheViewportFits, fitBinaryRocheViewport } from './plugin.js';
+import { astroOrbitalMechanicsPlugin, binaryRocheFrameRadius, binaryRocheViewportFits, fitBinaryRocheViewport, openOrbitViewportFits, fitOpenOrbitViewport } from './plugin.js';
 import { astroOrbitalPresets } from './presets.js';
-import { createInitialState, extractRocheIsolines } from './engine.js';
+import { createInitialState, extractRocheIsolines, stepAstroOrbital } from './engine.js';
 
 describe('M10 binary workbench safe framing', () => {
   const params = resolvePluginParams(astroOrbitalMechanicsPlugin.paramSchema, astroOrbitalPresets[3]!.params);
@@ -39,5 +39,33 @@ describe('M10 binary workbench safe framing', () => {
     expect(fitBinaryRocheViewport(vp,2,safe)).toBeNull();
     expect(fitBinaryRocheViewport(vp,NaN,{...safe,right:670})).toBeNull();
     expect(vp).toEqual({width:976,height:720,dpr:1,scale:1,offsetX:0,offsetY:0});
+  });
+});
+
+describe('M10 open-orbit continuous follow',()=>{
+  const p=resolvePluginParams(astroOrbitalMechanicsPlugin.paramSchema,astroOrbitalPresets[2]!.params);
+  it('keeps the actual escape point and velocity endpoint visible without zoom-in or physics changes',()=>{
+    const safe={left:30,right:920,top:112,bottom:590};
+    let s=createInitialState(p),v=fitOpenOrbitViewport(s,{width:1280,height:720,dpr:2,scale:1,offsetX:0,offsetY:0},safe)!;
+    for(let i=0;i<900;i++){
+      s=stepAstroOrbital(s,p,1/60).nextState;
+      const before=JSON.stringify(s),old=v;
+      if(!openOrbitViewportFits(s,v,safe))v=fitOpenOrbitViewport(s,v,safe,true)!;
+      expect(openOrbitViewportFits(s,v,safe)).toBe(true);
+      expect(v.scale).toBeLessThanOrEqual(old.scale+1e-12);
+      expect(v.scale/old.scale).toBeGreaterThan(.9);
+      const m=createWorldMapper(v),pt=m.toScreen(s.xNorm,s.yNorm);
+      expect(pt.x).toBeGreaterThan(safe.left);expect(pt.x).toBeLessThan(safe.right);
+      expect(pt.y).toBeGreaterThan(safe.top);expect(pt.y).toBeLessThan(safe.bottom);
+      expect(JSON.stringify(s)).toBe(before);
+    }
+    expect(s.tNorm).toBeCloseTo(15,8);
+    expect(Math.hypot(s.xNorm,s.yNorm)).toBeGreaterThan(6);
+    expect(createWorldMapper(v).ppm).toBeGreaterThanOrEqual(18-1e-6);
+  });
+  it('leaves initial-condition handles available only before physical evolution',()=>{
+    const init=createInitialState(p);expect(astroOrbitalMechanicsPlugin.getControlHandles!(init,p)).toHaveLength(1);
+    const after=stepAstroOrbital(init,p,1/60).nextState;
+    expect(astroOrbitalMechanicsPlugin.getControlHandles!(after,p)).toHaveLength(0);
   });
 });
