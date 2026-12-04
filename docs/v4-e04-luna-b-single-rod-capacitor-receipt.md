@@ -1,0 +1,74 @@
+# E04 Luna-B receipt — single-rod-capacitor (directed evidence only)
+
+Date: 2026-12-04 UTC  
+Branch: `cloud/v4-dot-luna-b`  
+Construction base: `adb1ad57f5a423e85fc38feef480fe4bb23b4250`  
+Evidence head: `3ea46442ecb579a0262b42d69b08e36597198d95`  
+Scope: `simulations/em-induction-double-rod` / preset `single-rod-capacitor` only. This receipt is not the canonical ledger and does not claim E04 or whole-model strict sign-off.
+
+## 1. Source/build lineage and ownership
+
+The branch existed as the isolated `cloud/v4-dot-luna-b` branch and was checked at the evidence head before receipt. Compare from the exact construction base reports 10 commits ahead, 0 behind. The only paths changed from that base at the evidence head were:
+
+- `.github/workflows/v4-dot-luna-b-e04.yml`
+- `scripts/requalification-e04-analytic-browser.mjs`
+- `scripts/requalification-e04-visual-closure.mjs`
+
+No production module, shared module, product preset, canonical ledger, main, or release path was changed. The current E04 production blobs for `PHYSICS_SPEC.md` and `engine.ts` match the exact construction base: `f0bcbb6be51c2dde9f038c0cffaaf0980ebf38be` and `b2996c6de0c09d216932c87e8a1ba4fbd12cc2d9`. Historical screenshot/runtime evidence was not reused: its product/dependency closure differs. Only the unchanged physical definitions were used as the analytic reference.
+
+Run `47383100020` completed **2/2 jobs successfully** at this head: exact build and `browser (single-rod-capacitor)`. The exact candidate report records:
+
+- `distSha256`: `8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb`
+- `indexSha256`: `4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd`
+- Browser: Chromium `158.0.8127.88`; runner-only CJK font integrity step passed; browser errors and external requests: empty.
+- Scoped E04 tests: 5 test files / 26 tests passed; exact Pages-base build transformed 5,420 modules.
+
+Artifacts (GitHub retention expiry: 2026-12-18 UTC):
+
+| Artifact | ID | Bytes | GitHub SHA-256 | Readback |
+|---|---:|---:|---|---|
+| Exact-build bundle | 15865405616 | 20,596,354 | `0df6197f16343fb4b159cb42bcde03b21de9179dbae911b8304102bbcdb47f3b` | Retained |
+| Browser evidence ZIP | 15863569539 | 25,702,018 | `695fed22c88d320431a4d5c94ce24ee72f069faab00168b9b93f48e3fafd2fef` | Downloaded; local byte count and SHA-256 matched GitHub; `unzip -t` passed; 53 files |
+
+## 2. Single-preset evidence
+
+The tested initial parameters were (m=1), (C=0.25), (R=1), (B=2), (L=1), (v_0=4), one rod. The independent analytic comparison uses (lambda=8\,s^{-1}), (v(t)=2+2e^{-8t}\,m/s), (I(t)=8e^{-8t}\,A), (q(t)=1-e^{-8t}\,C). Limit energies are (K=2\,J), capacitor (=2\,J), Joule heat (=4\,J).
+
+- **A — preset/browser scope:** actual single-capacitor preset selection and state were checked in Chromium, with initial, intermediate, and late rendered states. This is one preset only, not the six-preset E04 matrix.
+- **B — directed layout coverage:** 20 genuine screenshots, covering 1024×576, 1280×720, 1920×1080, 2560×1440, and 3840×2160; each at studio/fullscreen × chalkboard/projector. Canvas metrics and labels were collected from rendered frames. At 3840×2160 fullscreen, measured key labels were 20–23 CSS px. Fullscreen title/formula and document-viewport bounds checks passed. In this report `fullscreenOverflow: true` means document scroll dimensions do **not** exceed the viewport. The checks are directed geometry/label proxies, not whole-model visual sign-off.
+- **C — analytic dynamics/energy:** 122 actual rendered-state samples over 2.045833 s; max inter-render gap 29.17 ms, mean 16.91 ms; position monotonic and speed/current nonincreasing. Maximum absolute errors: velocity (7.78\times10^{-9}), current (3.12\times10^{-8}). At 2.045833 s rendered energy was (K=2), capacitor (=2), Joule (=4\,J); independent expected values were 2.000000312, 1.999999688, 3.999999999999976 J.
+- **D — continuity:** the artifact retains the live per-render physical trace plus four actual keyframe originals (initial, near 0.125 s, near 0.25 s, near 2 s). This is a state/render trace, not a continuous WebM. `wallClockVideo: NOT_CAPTURED`; a focused clip remains separately queued if needed and must not replace/repeat the already-passing analytic, responsive, or layer assertions.
+- **E — visual review:** I opened the original keyframe images and original-resolution representative views at 1280×720 fullscreen projector, 3840×2160 fullscreen chalkboard, and 1024×576 fullscreen projector. In those opened images, rod/capacitor/rails/field, force/current/velocity labels, plot, controls, and fullscreen title were legible and unclipped. The archive contains the remaining matrix originals and contact sheet, but this was not a frame-by-frame manual review of all 20 matrix images; no full visual PASS is claimed.
+- **F — interaction:** actual parameter sliders (B=2.2\,T), (C=0.3\,F), (R=1.2\,\Omega) changed displayed and rendered state and matched recalculated values/energy; one Step advanced exactly (1/60\,s), then paused; reset returned to initial state. 1×/2× playback speed advanced in a measured ratio of exactly 2.0 and returned/reset correctly. Four layer toggles changed visible canvas backing-buffer pixels while preserving physical state/camera, and exact view reset after wheel zoom and mouse pan passed. The responsive workflow entered and exited fullscreen through the UI. **Not exercised for this preset:** ground→rod-1 reference-frame switching (the model exposes `rod1`), 3D-view switching, and independent oscilloscope channel selection. The E04 StoryDeck is double-rod-only, so that story path is not applicable to this single-rod capacitor preset.
+- **G — physics repair:** no product-physics defect was found and no product physics was changed. The local analytic probe is evidence for this one case, not a fresh engine-wide or six-preset qualification.
+
+## 3. Pixel-vs-screenshot evidence: exact meaning
+
+The layer test captures an in-memory copy of the Canvas backing store using `getImageData(0,0,width,height)` before each toggle, then independently compares every RGBA channel after hiding and restoring the layer. In run `47383100020`, hide changed 46,378 / 42,701 / 7,650 / 5,843 pixels respectively within the visible safe region for the four layers; restore returned **0 changed backing-buffer pixels over the full canvas** for all four. The report also records identical physical state and camera serialization before/hidden/restored.
+
+The archived files named `*-canvas-1280x720.png` come from Playwright `canvas.screenshot()` locator captures. They are **not** raw backing-buffer dumps: the locator screenshots include composited DOM overlays positioned over the canvas. The actual RGBA restoration assertion is the in-page `getImageData` comparison, not a comparison of those PNGs. Root's independent PIL review of the latest saved locator PNGs found visible/restored screenshot differences of 134,111 / 11,139 / 11,140 / 11,140 pixels; the differing bounds were at (x\ge948), under the right-side overlay. Those screenshot diffs are retained and not described as PNG-encoding nondeterminism or as raw-canvas pixel differences.
+
+## 4. Failed and diagnostic harness history retained
+
+All failures below are harness/setup failures, not identified product failures; raw GitHub Actions logs and artifacts remain linked by run/artifact IDs. Their exact error excerpts are retained here.
+
+| Run / head | Raw failure excerpt / classification | Artifact(s) and disposition |
+|---|---|---|
+| `47375747344` / `755ffa98fb2f8c368673ba83894666a89f2f3ea0` | `TypeError: Input does not meet YAML 1.2 "Core Schema" specification: cache` from `pnpm/action-setup@v4` with `cache: pnpm`; browser never ran. | Build artifact 15859864325, 20,596,355 B, SHA-256 `a00878681e34fd6d4496f13945adbdab60ea9354aea9751458ebfcfdf36cd270`; no browser artifact. Fixed at `45f65cc` by setting cache false. |
+| `47378226465` / `bd907f2be6f5740c16b8fd37f26fd0654fc37cc6` | `TypeError: energyExpected is not a function` at `scripts/requalification-e04-analytic-browser.mjs:144:18`, called by `runParameterizedProbe`. | Browser artifact 15863221704, 1,052 B, SHA-256 `ffd4b2692688905a4d751601084bd3b3deadab61a73b46eaeba29d4d687d8424`; diagnostic failure receipt. |
+| `47378433976` / `4f7aefb156af034e1e2270c502c0329f7d4d32c3` | Same raw `TypeError: energyExpected is not a function` at line 144:18. | Browser artifact 15861473621, 1,050 B, SHA-256 `933b114d6d47d78ea1ed421f1b80313643edc8aefe647f195dbb3a179607fc12`; helper naming fixed at `5003517`. |
+| `47380057170` / `248a724a626763f77fe25131833fe197518dde6c` | `AssertionError [ERR_ASSERTION]` on `assert.ok(keyFrames[1].physicalTimeS>=0.125&&keyFrames[1].physicalTimeS<0.16)`; actual first eligible rendered capture was beyond the narrow upper bound. | Browser artifact 15862543273, 2,019,949 B, SHA-256 `b9b1257a57d59ae9a1eea551a508e19d41d2c5f9d8ee4eb8b2a0f38c5560888c`; capture changed to event-driven first rendered frame at/after target in `a2022b8`. |
+| `47380670860` / `a2022b85de7e64faca25544bbedfa6677f216dbf` | `AssertionError [ERR_ASSERTION]: restoring layer must restore original canvas pixels: 金属导轨与匀强磁场`; expected locator PNG hash `f6e8aa170618fd12c3595558f3fe0ec0e51d8b61423e1e35c82d7e117695492f`, actual `51b79c2c56990afff2288972e01fc83a8cd76c540507a67bed90c3ae0692092c`. | Browser artifact 15863309881, 2,498,898 B, SHA-256 `6e0467b7a6cb538d3c4bf80d93dea256b99a375853154d695bea988d0ca14879`. Subsequent diagnosis established the compared locator PNG is composited with DOM overlays; this does not establish a backing-buffer pixel defect. The test now compares backing-buffer RGBA via `getImageData`. |
+| `47381548577` / `ae9592db721e753809ef4b384a07a5cfa93dadd5` | Diagnostic-only layer/state/camera probe; not a final closure run. | Browser artifact 15863433393, 20,238,828 B, SHA-256 `a6af4d6ab258bfa58fd1cb2197a065b95851942c84195dbc497b7374801eab59`; used to retain original before/off/restored views and state/camera evidence. |
+| `47382404778` / `5a383ebf5c2a078b596c0eecd19a088cb9ee0b37` | Passed diagnostic direct-`getImageData` layer comparison and full run, but superseded by the latest tightened full-canvas assertion at 3ea4644. | Browser artifact 15862369857, 25,705,215 B, SHA-256 `aacc86a2b9fbf92043c7a06ec01e70324517d0965ed33425eddc54e12a927ba3`; readback/ZIP CRC passed in earlier diagnostic. |
+| `47383100020` / `3ea46442ecb579a0262b42d69b08e36597198d95` | Latest exact source/build run passed both jobs; full-buffer restoration assertions are in the current harness. | Final evidence artifacts listed above; downloaded, size/hash matched, ZIP CRC passed. |
+
+Commits in this scoped harness sequence: `45f65cc` (YAML action input), `5003517` (helper name collision), `248a724` (keyframes/layers/zoom/pan), `a2022b8` (event-driven keyframes), `ae9592d` (layer diagnostics), `5a383eb` (direct RGBA capture/compare), `3ea4644` (full-canvas RGBA restore assertion). No changes to production model files.
+
+## 5. Closure boundary and next work
+
+Status: **directed one-preset evidence PASS; strict sign-off NOT_SIGNED_OFF**.
+
+Smallest remaining applicable items before any strict claim for this row: exercise the exposed rod-1 reference-frame control; inspect 3D mode if the UI's 3D path is available for this preset; independently toggle/inspect oscilloscope channels; decide whether the actual 122-frame state trace satisfies the continuity evidence requirement or capture a focused wall-clock clip against the already-built dist. Keep each of these separate from the directional analytic and static visual metrics. No native iPad/GPU/projector/hardware evidence is present. This row does not sign off the other five E04 presets, all themes/modes/combinations, or the model-wide A–G requirement.
+
+Next safe E04 preset after saving this receipt: `single-rod-battery-drive`, with its own scoped analytic/browser evidence and receipt. Do not update the canonical ledger from this subtask.
