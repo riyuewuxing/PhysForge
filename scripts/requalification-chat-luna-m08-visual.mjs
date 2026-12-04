@@ -175,7 +175,7 @@ try{
     await page.getByTestId('right-control-panel').waitFor({state:'visible'});
     await input.scrollIntoViewIfNeeded();
     await input.focus();
-    await input.press(target>current?'ArrowRight':'ArrowLeft');
+    await input.fill(String(target));
     await page.waitForFunction(x=>{
       const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.springRendered||'null');
       return s?.t===0&&Math.abs(s.initialComp-x)<1e-9;
