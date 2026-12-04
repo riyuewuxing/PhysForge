@@ -2,7 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {resolvePluginParams,type Viewport} from '@physforge/sim-sdk';
 import {wave2dRippleFdtdPlugin} from './plugin.js';
 import {createInitialState,stepWaveFdtd,DX,SPONGE_CELLS} from './engine.js';
-import {gridX,gridY,screenProfilePoints,rippleScene,fitRippleViewport,rippleBoundsFit} from './diagram.js';
+import {gridX,gridY,screenProfilePoints,rippleScene,fitRippleViewport,rippleBoundsFit,fitSingleSlitLegend,rippleColor,renderRipple} from './diagram.js';
 const p=(mode:string)=>resolvePluginParams(wave2dRippleFdtdPlugin.paramSchema,wave2dRippleFdtdPlugin.presets.find(x=>x.id===mode)!.params);
 describe('W02 physical screen and mask mapping',()=>{
   it('uses actual aperture runs, physical screen and equal y coordinates for all measured rows',()=>{
@@ -28,5 +28,115 @@ describe('W02 physical screen and mask mapping',()=>{
     if(b.kind==='polyline')for(let j=0;j<s.ny;j++){expect(b.points[2*j]!.x).toBe(gridX(s.geometry.boundaryI[j]!)-DX/2);expect(b.points[2*j]!.y).toBeCloseTo(gridY(j)+DX/2,12);}
     const v:Viewport={width:1440,height:900,dpr:1,scale:1,offsetX:0,offsetY:0},safe={left:30,right:1090,top:30,bottom:700};
     expect(rippleBoundsFit(fitRippleViewport(v,safe)!,safe)).toBe(true);
+  });
+});
+
+describe('W02 single-slit signed legend paint only',()=>{
+  const metrics=(text:string,font:string)=>{
+    const px=Number.parseFloat(font.match(/([0-9]+)px/)![1]!),w=text.length*px*.6;
+    // Deliberately asymmetric ink plus normal antialias guard in the production planner.
+    return {width:w,actualBoundingBoxLeft:w/2-.5,actualBoundingBoxRight:w/2+1.5,
+      actualBoundingBoxAscent:px*.48,actualBoundingBoxDescent:px*.18};
+  };
+  type Rect={left:number;right:number;top:number;bottom:number};
+  const pixelIntersection=(a:Rect,b:Rect)=>{
+    // Pixel-center geometry fixture, not a synthetic browser screenshot.
+    const occupied=(lo:number,hi:number)=>Math.max(0,Math.ceil(hi-.5)-Math.ceil(lo-.5));
+    return occupied(Math.max(a.left,b.left),Math.min(a.right,b.right))
+      *occupied(Math.max(a.top,b.top),Math.min(a.bottom,b.bottom));
+  };
+
+  it('rejects the archived ramp/ink geometry and keeps both full measured signs outside the unchanged band',()=>{
+    // From the actual 1440×900 PNG run 47044327988 / artifact 15689869466 (44 periods):
+    // 749118a5fc427cc18f72bb53e0ef0a597b9142f803747bbf5e39ae28f45dad2e.
+    const band={left:700,right:841,top:691,bottom:702};
+    const oldInk=[{left:676,right:708,top:691,bottom:699},{left:837,right:870,top:691,bottom:699}];
+    expect(oldInk.every(b=>pixelIntersection(b,band)>0)).toBe(true);
+    const peers=[{left:580,right:639,top:684,bottom:710},{left:945,right:1030,top:684,bottom:710}];
+    const planned=fitSingleSlitLegend(band,{width:1440,height:900},peers,2,metrics)!;
+    expect(planned.lane).toBe('inline');
+    expect(planned.font).toContain('14px');
+    const [minus,plus]=planned.endpoints;
+    expect([minus.text,plus.text]).toEqual(['−2.00','+2.00']);
+    expect(minus.ink.right).toBeLessThanOrEqual(band.left-8);
+    expect(plus.ink.left).toBeGreaterThanOrEqual(band.right+8);
+    expect(planned.endpoints.map(({ink})=>pixelIntersection(ink,band))).toEqual([0,0]);
+    expect(planned.endpoints.every(({ink})=>peers.every(peer=>pixelIntersection(ink,peer)===0))).toBe(true);
+  });
+
+  it('uses an adjacent bounded row without squeezing or dropping magnitudes when the side is occupied',()=>{
+    const band={left:84,right:250,top:104,bottom:114};
+    const peers=[{left:0,right:80,top:91,bottom:120}];
+    for(const measure of [metrics,(text:string,font:string)=>({width:metrics(text,font).width})]){
+      const planned=fitSingleSlitLegend(band,{width:268,height:178},peers,.75,measure)!;
+      expect(planned.lane).toBe('below');
+      expect(planned.font).toContain('14px');
+      expect(planned.endpoints.map(p=>p.text)).toEqual(['−0.75','+0.75']);
+      for(const {ink} of planned.endpoints){
+        expect(ink.left).toBeGreaterThanOrEqual(8);
+        expect(ink.right).toBeLessThanOrEqual(260);
+        expect(ink.top).toBeGreaterThanOrEqual(band.bottom+8);
+        expect(ink.bottom).toBeLessThanOrEqual(170);
+        expect(pixelIntersection(ink,band)).toBe(0);
+      }
+      expect(planned.endpoints[0].ink.right+8).toBeLessThanOrEqual(planned.endpoints[1].ink.left);
+    }
+    expect(fitSingleSlitLegend({left:-150,right:-1,top:15,bottom:25},{width:268,height:178},[],2,metrics)).toBeNull();
+  });
+
+  function recordingCanvas(){
+    const bars:Array<{x:number;y:number;width:number;height:number;color:string}>=[];
+    const texts:Array<{text:string;ink:Rect;font:string}>=[];
+    const paint={font:'10px system-ui',lineWidth:1,globalAlpha:1,fillStyle:'',strokeStyle:'',
+      textAlign:'start',textBaseline:'alphabetic',save(){},restore(){},setLineDash(){},
+      strokeRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},
+      measureText(text:string){return metrics(text,this.font);},
+      fillRect(x:number,y:number,width:number,height:number){bars.push({x,y,width,height,color:this.fillStyle});},
+      fillText(text:string,x:number,y:number,maxWidth?:number){
+        expect(maxWidth).toBeUndefined();
+        const b=this.measureText(text);
+        texts.push({text,font:this.font,ink:{left:x-b.actualBoundingBoxLeft,right:x+b.actualBoundingBoxRight,
+          top:y-b.actualBoundingBoxAscent,bottom:y+b.actualBoundingBoxDescent}});
+      }};
+    return{ctx:paint as unknown as CanvasRenderingContext2D,bars,texts};
+  }
+
+  it('keeps all 48 ramp samples, the physical mapping and original peer captions in compact and large mock paints',()=>{
+    const q=p('fdtd-single-slit-diffraction'),s=createInitialState(q);
+    for(const [width,height,dpr,theme] of [[1024,576,2,'chalkboard'],[1280,720,1,'chalkboard'],[1440,900,1,'chalkboard'],[3840,2160,2,'projector']] as const){
+      const m=recordingCanvas();
+      const v:Viewport={width,height,dpr,theme,scale:1,offsetX:0,offsetY:0};
+      const fitted=fitRippleViewport(v,{left:38,right:width-58,top:70,bottom:height-110})!;
+      const active=new Set(['waveField','screenProfile']);
+      renderRipple(m.ctx,s,q,fitted,active);
+      const ramp=m.bars.slice(-48),start=ramp[0]!,end=ramp.at(-1)!;
+      expect(ramp.map(r=>r.color)).toEqual(Array.from({length:48},(_,i)=>
+        'rgb('+rippleColor((i/47*2-1)*2,2,theme==='projector').join(',')+')'));
+      const ppm=Math.min(width,height)*.24*fitted.scale;
+      expect(start.width).toBeCloseTo(.043*ppm,10);
+      expect(end.x+end.width-start.x).toBeCloseTo((47*.042+.043)*ppm,10);
+      expect(start.height).toBeCloseTo(.16*ppm,10);
+      expect(end.y).toBe(start.y);
+      const band={left:start.x,right:end.x+end.width,top:start.y,bottom:start.y+start.height};
+      const endpoints=m.texts.filter(t=>['−2.00','+2.00'].includes(t.text));
+      expect(endpoints.map(t=>t.text)).toEqual(['−2.00','+2.00']);
+      for(const t of endpoints){
+        expect(Number.parseFloat(t.font.match(/([0-9]+)px/)![1]!)).toBeGreaterThanOrEqual(14);
+        expect(pixelIntersection(t.ink,band)).toBe(0);
+      }
+      for(const text of ['接收屏','屏幕均方位移 ⟨u²⟩','尚未开始平均','L=5.50 m']){
+        expect(m.texts.some(t=>t.text===text)).toBe(true);
+      }
+      const hidden=recordingCanvas();
+      renderRipple(hidden.ctx,s,q,fitted,new Set(['screenProfile']));
+      expect(hidden.bars.filter(b=>b.color.startsWith('rgb('))).toHaveLength(0);
+      expect(hidden.texts.some(t=>['−2.00','+2.00'].includes(t.text))).toBe(false);
+    }
+    const legacy=p('fdtd-double-slit-interference'),old=recordingCanvas();
+    const v:Viewport={width:1440,height:900,dpr:1,scale:1,offsetX:0,offsetY:0};
+    const fitted=fitRippleViewport(v,{left:38,right:1382,top:70,bottom:790})!;
+    renderRipple(old.ctx,createInitialState(legacy),legacy,fitted,new Set(['waveField','screenProfile']));
+    expect(old.texts.filter(t=>['−2.00','+2.00'].includes(t.text)).map(t=>t.font))
+      .toEqual(['11px system-ui','11px system-ui']);
   });
 });

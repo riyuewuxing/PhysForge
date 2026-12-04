@@ -1,4 +1,4 @@
-import {createWorldMapper,resolveAndDrawLabels,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type Viewport} from '@physforge/sim-sdk';
+import {createWorldMapper,resolveAndDrawLabels,resolveLabelBoxes,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type Viewport} from '@physforge/sim-sdk';
 import {extractIsolines} from '@physforge/physics-core';
 import {DX,WALL_I,SCREEN_I,SOURCE_I,CENTER_J,GRID_NX,GRID_NY,SPONGE_CELLS,type WaveFdtdParams,type WaveFdtdState} from './engine.js';
 export const gridX=(i:number)=>(i-WALL_I)*DX;
@@ -93,6 +93,90 @@ export function rippleColor(u:number,scale:number,paper:boolean):[number,number,
   const q=Math.max(-1,Math.min(1,u/scale)),a=Math.abs(q),base=paper?[242,246,250]:[10,27,43],end=q>=0?(paper?[0,100,146]:[76,220,247]):(paper?[171,29,87]:[247,95,155]);
   return [Math.round(base[0]!+(end[0]!-base[0]!)*a),Math.round(base[1]!+(end[1]!-base[1]!)*a),Math.round(base[2]!+(end[2]!-base[2]!)*a)];
 }
+type LegendRect={left:number;right:number;top:number;bottom:number};
+type LegendTextMetrics=Pick<TextMetrics,'width'>&Partial<Pick<TextMetrics,'actualBoundingBoxLeft'|'actualBoundingBoxRight'|'actualBoundingBoxAscent'|'actualBoundingBoxDescent'>>;
+type LegendEndpoint={text:string;x:number;y:number;ink:LegendRect};
+const legendGap=8;
+const crosses=(a:LegendRect,b:LegendRect)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+
+/** Position only the single-slit displacement legend's existing signed numbers in canvas-local CSS pixels.
+ * Verified pre-change 1440x900 source: GitHub run 47044327988, artifact 15689869466,
+ * 44-period original SHA256 749118a5fc427cc18f72bb53e0ef0a597b9142f803747bbf5e39ae28f45dad2e.
+ * Same ramp/ink intersection at 4/8/12/16/20/28/36/44 periods; no physics or export changes here.
+ */
+export function fitSingleSlitLegend(
+  band:LegendRect,v:Pick<Viewport,'width'|'height'>,peers:readonly LegendRect[],scale:number,
+  measure:(text:string,font:string)=>LegendTextMetrics
+):{endpoints:readonly [LegendEndpoint,LegendEndpoint];font:string;lane:'inline'|'below'|'above'}|null{
+  const safe={left:legendGap,right:v.width-legendGap,top:legendGap,bottom:v.height-legendGap};
+  if(!crosses(band,safe)||safe.left>=safe.right||safe.top>=safe.bottom)return null;
+  const paddedBand={left:band.left-legendGap,right:band.right+legendGap,top:band.top-legendGap,bottom:band.bottom+legendGap};
+  const fits=(a:LegendRect)=>a.left>=safe.left&&a.right<=safe.right&&a.top>=safe.top&&a.bottom<=safe.bottom
+    &&!crosses(a,paddedBand)&&!peers.some(b=>crosses(a,b));
+  const value=scale.toFixed(2),negative='−'+value,positive='+'+value;
+  const audiencePx=Math.min(22,Math.max(14,Math.round(Math.min(v.width,v.height)/90)));
+  for(const px of new Set([audiencePx,14,12])){
+    const font='600 '+px+'px system-ui, sans-serif';
+    const read=(text:string)=>{
+      const m=measure(text,font),half=(Number.isFinite(m.width)&&m.width>0?m.width:px*text.length)/2;
+      const extent=(actual:number|undefined,fallback:number)=>Math.ceil(typeof actual==='number'&&Number.isFinite(actual)?Math.max(0,actual):fallback)+1; // edge antialias reserve
+      const xInk=Number.isFinite(m.actualBoundingBoxLeft)&&Number.isFinite(m.actualBoundingBoxRight)
+        &&(m.actualBoundingBoxLeft!+m.actualBoundingBoxRight!)>0;
+      const yInk=Number.isFinite(m.actualBoundingBoxAscent)&&Number.isFinite(m.actualBoundingBoxDescent)
+        &&(m.actualBoundingBoxAscent!+m.actualBoundingBoxDescent!)>0;
+      return {left:extent(xInk?m.actualBoundingBoxLeft:undefined,half),right:extent(xInk?m.actualBoundingBoxRight:undefined,half),
+        top:extent(yInk?m.actualBoundingBoxAscent:undefined,px*.7),bottom:extent(yInk?m.actualBoundingBoxDescent:undefined,px*.7)};
+    };
+    const n=read(negative),p=read(positive);
+    const at=(text:string,x:number,y:number,ink:typeof n):LegendEndpoint=>
+      ({text,x,y,ink:{left:x-ink.left,right:x+ink.right,top:y-ink.top,bottom:y+ink.bottom}});
+    const pair=(xn:number,xp:number,y:number,lane:'inline'|'below'|'above')=>{
+      const a=at(negative,xn,y,n),b=at(positive,xp,y,p);
+      return fits(a.ink)&&fits(b.ink)&&a.ink.right+legendGap<=b.ink.left?{endpoints:[a,b] as const,font,lane}:null;
+    };
+    const inline=pair(band.left-legendGap-n.right,band.right+legendGap+p.left,(band.top+band.bottom)/2,'inline');
+    if(inline)return inline;
+    // Separate bounded rails when a side column is occupied. Both full signed values stay
+    // ordered by ramp side and travel together, never independently auto-nudged over the paint.
+    const separation=n.right+p.left+legendGap,first=safe.left+n.left,last=safe.right-p.right;
+    if(first+separation>last)continue;
+    const xn=Math.max(first,Math.min(last-separation,band.left)),xp=Math.max(xn+separation,Math.min(last,band.right));
+    for(const extra of [0,8,16,24]){
+      const below=pair(xn,xp,band.bottom+legendGap+Math.max(n.top,p.top)+extra,'below');
+      if(below)return below;
+      const above=pair(xn,xp,band.top-legendGap-Math.max(n.bottom,p.bottom)-extra,'above');
+      if(above)return above;
+    }
+  }
+  // An off-screen/extremely clipped manually panned scene can lack any complete two-label lane.
+  // Do not draw a misleading one-sign or cropped numeric range in that case.
+  return null;
+}
+
+function drawSingleSlitLegend(
+  ctx:CanvasRenderingContext2D,labels:readonly CanvasLabel[],band:LegendRect,scale:number,color:string,
+  v:Viewport,m:ReturnType<typeof createWorldMapper>,showProfile:boolean
+){
+  ctx.save();
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const defaultFont='600 13px system-ui, sans-serif';
+  const measureText=(text:string,font?:string)=>{ctx.font=font??defaultFont;return ctx.measureText(text);};
+  // Same shared layout and exact placement/paint for the upstream labels, before the last two endpoint labels.
+  const resolved=resolveLabelBoxes(labels,(text,font)=>measureText(text,font).width,v.width,v.height);
+  const fromBox=({x,y,width,height}:{x:number;y:number;width:number;height:number})=>
+    ({left:x-width/2,right:x+width/2,top:y-height/2,bottom:y+height/2});
+  const physicalBox=(b:typeof tank)=>({left:m.toX(b.minX),right:m.toX(b.maxX),top:m.toY(b.maxY),bottom:m.toY(b.minY)});
+  const peers=[...resolved.map(fromBox),...(v.hostLabelObstacles??[]).map(fromBox),...(v.backgroundSymbolOcclusions??[]),physicalBox(tank)];
+  if(showProfile)peers.push(physicalBox(profile));
+  for(const label of resolved){ctx.font=label.font??defaultFont;ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);}
+  const layout=fitSingleSlitLegend(band,v,peers,scale,measureText);
+  if(layout){
+    ctx.font=layout.font;ctx.fillStyle=color;
+    for(const label of layout.endpoints)ctx.fillText(label.text,label.x,label.y);
+  }
+  ctx.restore();
+}
+
 export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:WaveFdtdParams,v:Viewport,layers:ReadonlySet<string>){
   const m=createWorldMapper(v),paper=v.theme==='projector',scale=Math.max(.01,2*p.amplitude),colors:Record<Tone,string>=paper?{ink:'#0f172a',axis:'#64748b',wall:'#475569',sponge:'#94a3b8',source:'#a16207',screen:'#0369a1',profile:'#a16207',medium:'#047857',muted:'#475569'}:{ink:'#e2e8f0',axis:'#52677f',wall:'#94a3b8',sponge:'#658198',source:'#fbbf24',screen:'#67e8f9',profile:'#fbbf24',medium:'#86efac',muted:'#a6b9cc'};
   ctx.save();
@@ -124,6 +208,24 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
     else if(q.kind==='line'){const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);}
     else if(q.kind==='polyline'){const a=m.toScreen(q.points[0]!.x,q.points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const pt of q.points.slice(1)){const b=m.toScreen(pt.x,pt.y);ctx.lineTo(b.x,b.y);}ctx.stroke();}
   }
-  if(layers.has('waveField')&&s.geometry.valid){const y=tank.minY-.39,x=tank.maxX-2.55;for(let i=0;i<48;i++){const rgb=rippleColor((i/47*2-1)*scale,scale,paper),a=m.toScreen(x+i*.042,y+.08);ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.fillRect(a.x,a.y,m.len(.043),m.len(.16));}const a=m.toScreen(x-.12,y),b=m.toScreen(x+2.2,y);labels.push({id:'negative',x:a.x,y:a.y,text:'−'+scale.toFixed(2),color:colors.muted,font:'11px system-ui'},{id:'positive',x:b.x,y:b.y,text:'+'+scale.toFixed(2),color:colors.muted,font:'11px system-ui'});}
-  ctx.globalAlpha=1;resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
+  let singleSlitBand:LegendRect|undefined;
+  if(layers.has('waveField')&&s.geometry.valid){
+    const y=tank.minY-.39,x=tank.maxX-2.55;
+    for(let i=0;i<48;i++){
+      const rgb=rippleColor((i/47*2-1)*scale,scale,paper),a=m.toScreen(x+i*.042,y+.08);
+      ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.fillRect(a.x,a.y,m.len(.043),m.len(.16));
+    }
+    if(p.mode==='single-slit'){
+      const first=m.toScreen(x,y+.08),last=m.toScreen(x+47*.042,y+.08);
+      singleSlitBand={left:first.x,right:last.x+m.len(.043),top:first.y,bottom:first.y+m.len(.16)};
+    }else{
+      const a=m.toScreen(x-.12,y),b=m.toScreen(x+2.2,y);
+      labels.push({id:'negative',x:a.x,y:a.y,text:'−'+scale.toFixed(2),color:colors.muted,font:'11px system-ui'},
+        {id:'positive',x:b.x,y:b.y,text:'+'+scale.toFixed(2),color:colors.muted,font:'11px system-ui'});
+    }
+  }
+  ctx.globalAlpha=1;
+  if(singleSlitBand)drawSingleSlitLegend(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'));
+  else resolveAndDrawLabels(ctx,labels,v.width,v.height);
+  ctx.restore();
 }
