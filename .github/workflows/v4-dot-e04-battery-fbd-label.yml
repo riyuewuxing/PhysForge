@@ -80,3 +80,9 @@ jobs:
           path: artifacts/requalification-e04-battery-fbd-label/
           retention-days: 14
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e04-battery-fbd-exact-dist
+          path: apps/web/dist/
+          retention-days: 14
+          if-no-files-found: error

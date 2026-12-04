@@ -25,7 +25,17 @@ try {
     window.__witness={labels:[],rects:[],events:[]};
     document.addEventListener('click',e=>{const id=e.target.closest('[data-testid]')?.dataset.testid;if(id)window.__witness.events.push([id,e.isTrusted]);},true);
     c.clearRect=function(...a){if(is(this)){window.__witness.labels=[];window.__witness.rects=[];}return origClear.apply(this,a);};
-    c.fillRect=function(x,y,w,h){if(is(this)&&h===17&&this.font.includes('ui-monospace'))window.__witness.rects.push({left:x,top:y,right:x+w,bottom:y+h});return origRect.call(this,x,y,w,h);};
+    c.fillRect=function(x,y,w,h){
+      if(is(this)){
+        const t=this.getTransform();
+        if(x===0&&y===0&&w*t.a>=this.canvas.width-2&&h*t.d>=this.canvas.height-2){
+          window.__witness.labels=[];window.__witness.rects=[];
+        }else if(h===17&&this.font.includes('ui-monospace')){
+          window.__witness.rects.push({left:x,top:y,right:x+w,bottom:y+h});
+        }
+      }
+      return origRect.call(this,x,y,w,h);
+    };
     c.fillText=function(text,x,y,...a){
       if(is(this)&&/^(v =|F安)/.test(text)){
         const m=this.measureText(text);
@@ -45,7 +55,13 @@ try {
       const canvas=document.querySelector('[data-testid="simulation-canvas"]'),ctx=canvas.getContext('2d');
       const raw=ctx.getImageData(0,0,canvas.width,canvas.height).data;
       const hash=await crypto.subtle.digest('SHA-256',raw);
-      return {raw:Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join(''),
+      const label=window.__witness.labels.find(v=>/^v =/.test(v.text));
+      let cyan=0;
+      if(label)for(let y=Math.ceil(label.box.top);y<Math.floor(label.box.bottom);y++)for(let x=Math.ceil(label.box.left);x<Math.floor(label.box.right);x++){
+        const i=(y*canvas.width+x)*4,[r,g,b]=[raw[i],raw[i+1],raw[i+2]];
+        if(g>140&&b>160&&g>1.2*r&&b>1.2*r)cyan++;
+      }
+      return {cyan,raw:Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join(''),
         canvas:[canvas.width,canvas.height],labels:window.__witness.labels,rects:window.__witness.rects};
     });
     const dest=path.join(out,name+'.png'), png=await page.screenshot({path:dest});
@@ -84,6 +100,9 @@ try {
   assert.equal(force[0].text,'F安₁ = 3.55 N');
   assert.deepEqual(velocity,hidden.labels.find(l=>/^v =/.test(l.text)));
   assert.equal(fbd.rects.length,1);
+  assert.equal(hidden.rects.length,0);
+  assert.ok(hidden.cyan>120,'real native velocity text must carry appreciable cyan ink');
+  if(expectClear)assert.equal(fbd.cyan,hidden.cyan,'shared fallback must not cover one cyan label pixel');
   const b=fbd.rects[0], v=velocity.box;
   const clearance=Math.max(v.left-b.right,b.left-v.right,v.top-b.bottom,b.top-v.bottom);
   report.clearanceCSS=clearance;
