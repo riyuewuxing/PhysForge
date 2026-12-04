@@ -5,16 +5,19 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser} from './visual-audit.mjs';
-const root=path.resolve('artifacts/o01-zero-file-formula'),html=path.join(root,'wedge-zero-angle.html'),sha=b=>createHash('sha256').update(b).digest('hex');
+const root=path.resolve(process.env.PHYSFORGE_ZERO_FILE_OUT||'artifacts/o01-zero-file-formula-current'),html=path.join(root,'wedge-zero-angle.html'),sha=b=>createHash('sha256').update(b).digest('hex');
 const report={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),status:'INCOMPLETE',proof:[],http:[],errors:[],preservedLayerWitness:{run:47407371938,artifact:15880400969}};
+fs.mkdirSync(root,{recursive:true});
 let browser,page;
 try{
  const bytes=fs.readFileSync(html);report.build={bytes:bytes.length,sha256:sha(bytes)};
- assert.ok(bytes.length<3*1024*1024);
+ assert.equal(report.build.bytes,2165632);
+ assert.equal(report.build.sha256,'83e7e620e2929a71fb284b969ac4eede4bd8489c5540e49c20fdc99ab178aa16');
+ report.build.sealedRun=47416643584;report.build.sealedArtifact=15884337241;
  browser=await launchBrowser();report.browser=browser.version();
  const ctx=await browser.newContext({viewport:{width:1280,height:800},offline:true,deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block'});
  await ctx.addInitScript(()=>{window.__nativePhase=[];document.addEventListener('change',e=>{if(e.target instanceof HTMLInputElement&&e.target.type==='checkbox')window.__nativePhase.push({trusted:e.isTrusted,value:e.target.checked});},true);});
- page=await ctx.newPage();page.on('pageerror',x=>report.errors.push(x.message));page.on('request',x=>{if(/^https?:/.test(x.url()))report.http.push(x.url());});
+ page=await ctx.newPage();page.setDefaultTimeout(12000);page.on('pageerror',x=>report.errors.push(x.message));page.on('request',x=>{if(/^https?:/.test(x.url()))report.http.push(x.url());});
  await page.goto(pathToFileURL(html).href,{waitUntil:'domcontentloaded'});
  const preset=page.getByTestId('sf-o01-presets'),pos=[0,1],phase=page.getByRole('checkbox',{name:'两反射束相对相移 π',exact:true});
  await preset.waitFor();
@@ -31,10 +34,13 @@ try{
    assert.equal((await page.getByTestId('sf-o01-wedgeFringeSpacingMm').innerText()).trim(),'—');
    assert.equal(await page.getByRole('button',{name:'运行',exact:true}).isDisabled(),true);
    assert.equal(await page.getByRole('button',{name:'单步',exact:true}).isDisabled(),true);
+   const state=await page.getByTestId('sf-canvas').evaluate(c=>JSON.parse(c.dataset.waveOpticsRendered||'null'));
+   assert.equal(state.wedgeAngleDeg,0);assert.equal(state.centerIntensity,i);assert.equal(state.t,0);assert.equal(state.outerTime,0);
+   assert.ok(!('wedgeFringeSpacingMm' in state));
    await calc.scrollIntoViewIfNeeded();
    const full=await page.screenshot({type:'png'}), file=i?'02-bright-native.png':'01-dark-native.png';
    fs.writeFileSync(path.join(root,file),full);
-   report.proof.push({file,sha256:sha(full),tex,domIntensity:i});
+   report.proof.push({file,sha256:sha(full),tex,domIntensity:i,state});
  }
  assert.deepEqual(await page.evaluate(()=>window.__nativePhase),[{trusted:true,value:false}]);
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.http,[]);
