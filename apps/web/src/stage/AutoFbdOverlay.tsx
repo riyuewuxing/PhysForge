@@ -1,5 +1,6 @@
 import React from 'react';
 import type { CanvasLabel, ForceVectorItem, LabelObstacle, Viewport } from '@physforge/sim-sdk';
+import { avoidNativeFbdLabels, type FbdLabelRect } from './autoFbdLabelAvoidance.js';
 import { worldToScreen } from './ViewportController.js';
 
 interface AutoFbdOverlayProps {
@@ -13,6 +14,9 @@ interface AutoFbdOverlayProps {
   readonly sharedObstacles?: LabelObstacle[];
   /** Model-scoped projector contrast without changing legacy overlays. */
   readonly paperContrast?: boolean;
+  /** Resolved model labels from the same Canvas paint; opt-in only. */
+  readonly nativeLabelObstacles?: readonly FbdLabelRect[];
+  readonly labelBounds?: FbdLabelRect | undefined;
 }
 
 interface PlacedLabel {
@@ -152,6 +156,12 @@ export function renderAutoFbdToCanvas(
   ctx.textAlign = 'left';
   for (const lbl of labels) {
     const w = ctx.measureText(lbl.text).width + 10;
+    if (props.nativeLabelObstacles?.length) {
+      const bounds = props.labelBounds ?? { left: 8, top: 8, right: viewport.width - 8, bottom: viewport.height - 8 };
+      const placed = avoidNativeFbdLabels(lbl.x, lbl.y, w, bounds, props.nativeLabelObstacles);
+      lbl.x = placed.x;
+      lbl.y = placed.y;
+    }
     ctx.fillStyle = props.paperContrast && viewport.theme === 'projector' ? 'rgba(255,255,255,0.94)' : 'rgba(15, 23, 42, 0.85)';
     ctx.fillRect(lbl.x - 4, lbl.y - 12, w, 17);
     ctx.fillStyle = lbl.color;

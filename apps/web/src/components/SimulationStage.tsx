@@ -2257,6 +2257,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           return {title,other};
         })()
         : undefined;
+      // Share only this paint's model labels with the battery's independent
+      // fallback. Native force layers and every other preset keep their paths.
+      const inductionFallbackLabels: import('../stage/autoFbdLabelAvoidance.js').FbdLabelRect[] | undefined =
+        p.meta.id === 'em-induction-double-rod' && pm.rodMode === 'single' &&
+        pm.circuitLoad === 'battery' && showFbd && !masked && !layerSet.has('forceVectors') ? [] : undefined;
       if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
@@ -2283,6 +2288,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(o01FlatContactChrome ? { o01FlatContactChrome } : {}),
+          ...(inductionFallbackLabels ? { inductionFallbackLabels } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||m07HandleLayout>1)?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
@@ -2330,6 +2336,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             paperContrast: p.meta.id==='mech-projectile-coupling',
             frameOrigin: { x: 0, y: 0 },
             showComponents: showFbdComp,
+            ...(inductionFallbackLabels?.length ? { nativeLabelObstacles: inductionFallbackLabels,
+              labelBounds: (inductionAutomatic ? inductionSafeRef.current?.safe : undefined) } : {}),
             ...(contactSharedLabels ? { sharedLabels: contactSharedLabels, sharedObstacles: contactFbdObstacles } : {})
           });
         }

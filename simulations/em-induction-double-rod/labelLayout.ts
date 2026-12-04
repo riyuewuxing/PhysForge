@@ -54,9 +54,10 @@ export function placeInductionLabels(labels:readonly InductionLabel[],obstacles:
   return placed;
 }
 
-export function drawInductionLabels(ctx:CanvasRenderingContext2D,labels:readonly InductionLabel[],obstacles:readonly InductionSafeRect[],safe:InductionSafeRect):void{
+export function drawInductionLabels(ctx:CanvasRenderingContext2D,labels:readonly InductionLabel[],obstacles:readonly InductionSafeRect[],safe:InductionSafeRect):Placed[]{
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
   const placed=placeInductionLabels(labels,obstacles,safe,(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});
   for(const label of placed){ctx.font=label.font!;ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);}
   ctx.restore();
+  return placed;
 }
