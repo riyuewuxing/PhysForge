@@ -403,7 +403,11 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
         if(pattern)labelPixel('readout',m.toX(.85),b.y+labelH/2+4,opticsReadout(state,p),accent);
         else label('readout',.85,.22,opticsReadout(state,p),accent);
       }else{
-        label('axis',0,-1.06,profile.axis);label('readout',.85,.22,opticsReadout(state,p),accent);
+        if(flatContactChrome){
+          // Leave a clear text lane between the unchanged tick row and wavelength slider.
+          labelPixel('axis',m.toX(0),m.toY(-1.28)-labelH/2-12,profile.axis);
+        }else label('axis',0,-1.06,profile.axis);
+        label('readout',.85,.22,opticsReadout(state,p),accent);
       }
     }
     line(-1.6,-1.28,1.6,-1.28,projector?'#92400e':'#fbbf24',2);
