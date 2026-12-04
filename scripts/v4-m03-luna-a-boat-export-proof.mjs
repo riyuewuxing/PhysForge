@@ -82,15 +82,19 @@ try {
   const initial = await stateNow();
   assert.equal(initial.mode, 'rope-pull-boat');
   assert.equal(initial.t, 0);
-  closeEnough(initial.posB.x, 0, 1e-10, 'fixed pulley x');
-  closeEnough(initial.posA.y, 0, 1e-10, 'boat waterline y');
-  closeEnough(Math.hypot(initial.posB.x - initial.posA.x, initial.posB.y - initial.posA.y),
+  const positionA = { x: initial.xA, y: initial.yA };
+  const positionB = { x: initial.xB, y: initial.yB };
+  assert.ok([positionA.x, positionA.y, positionB.x, positionB.y].every(Number.isFinite),
+    'rendered M03 position summary is incomplete');
+  closeEnough(positionB.x, 0, 1e-10, 'fixed pulley x');
+  closeEnough(positionA.y, 0, 1e-10, 'boat waterline y');
+  closeEnough(Math.hypot(positionB.x - positionA.x, positionB.y - positionA.y),
     initial.ropeLength1M, 1e-10, 'physical cable length');
   report.initialState = {
     t: initial.t,
     mode: initial.mode,
-    positionBoat: initial.posA,
-    positionFixedPulley: initial.posB,
+    positionBoat: positionA,
+    positionFixedPulley: positionB,
     ropeLength1M: initial.ropeLength1M,
     geometryResidualM: initial.geometryResidualM,
     projectionResidual: initial.projectionResidual
@@ -120,8 +124,8 @@ try {
     await page.mouse.move(target.x, target.y, { steps: 6 });
     await page.mouse.up();
   };
-  await dragHandle('ruler-handle-0', initial.posA);
-  await dragHandle('ruler-handle-1', initial.posB);
+  await dragHandle('ruler-handle-0', positionA);
+  await dragHandle('ruler-handle-1', positionB);
   const rulerText = (await page.getByTestId('ruler-measurement').textContent())?.trim() ?? '';
   const rulerMatch = rulerText.match(/L=([0-9]+(?:\.[0-9]+)?) m/);
   assert.ok(rulerMatch, 'M03 boat ruler did not expose a metric length: ' + rulerText);
@@ -134,15 +138,15 @@ try {
   // Protractor rays are placed on the boat-to-pulley rope and horizontal ground ray.
   await page.getByTestId('btn-menu-tool-protractor').click();
   await page.getByTestId('protractor-measurement').waitFor({ state: 'visible' });
-  await dragHandle('protractor-handle-1', initial.posA);
-  await dragHandle('protractor-handle-0', { x: initial.posA.x - 1, y: initial.posA.y });
-  await dragHandle('protractor-handle-2', initial.posB);
+  await dragHandle('protractor-handle-1', positionA);
+  await dragHandle('protractor-handle-0', { x: positionA.x - 1, y: positionA.y });
+  await dragHandle('protractor-handle-2', positionB);
   const protractorText = (await page.getByTestId('protractor-measurement').textContent())?.trim() ?? '';
   const angleMatch = protractorText.match(/([0-9]+(?:\.[0-9]+)?)°/);
   assert.ok(angleMatch, 'M03 boat protractor did not expose an angle: ' + protractorText);
   const measuredAngleDeg = Number(angleMatch[1]);
-  closeEnough(measuredAngleDeg, initial.initialAngleDeg, 0.11, 'protractor agrees with the rope inclination');
-  report.protractor = { reading: protractorText, measuredAngleDeg, actualInitialAngleDeg: initial.initialAngleDeg };
+  closeEnough(measuredAngleDeg, initial.angleDeg, 0.11, 'protractor agrees with the rope inclination');
+  report.protractor = { reading: protractorText, measuredAngleDeg, actualInitialAngleDeg: initial.angleDeg };
   await page.screenshot({ path: path.join(OUT, 'boat-dock-winch-protractor-angle.png') });
   assert.deepEqual(await stateNow(), initial, 'protractor manipulation changed model physics');
 
