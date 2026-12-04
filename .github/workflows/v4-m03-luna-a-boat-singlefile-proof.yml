@@ -1,0 +1,49 @@
+name: V4 M03 Luna-A boat singlefile offline replay
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a]
+    paths:
+      - 'scripts/v4-m03-luna-a-boat-singlefile-proof.mjs'
+      - '.github/workflows/v4-m03-luna-a-boat-singlefile-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  boat-singlefile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify scoped M03 physics and DiagramIR tests
+        run: |
+          mkdir -p artifacts/v4-m03-luna-a-boat-singlefile
+          pnpm exec vitest run simulations/mech-constrained-velocity/engine.test.ts simulations/mech-constrained-velocity/diagram-export.test.ts --reporter=verbose
+      - name: Typecheck exact offline exporter
+        run: pnpm --filter @physforge/singlefile-exporter typecheck
+      - name: Prepare cloud browser
+        timeout-minutes: 2
+        run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Build exact M03 boat singlefile and replay from file origin
+        timeout-minutes: 8
+        run: |
+          node --check scripts/v4-m03-luna-a-boat-singlefile-proof.mjs
+          node scripts/v4-m03-luna-a-boat-singlefile-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m03-luna-a-boat-singlefile-offline-replay
+          path: artifacts/v4-m03-luna-a-boat-singlefile/
+          if-no-files-found: warn
+          retention-days: 14
