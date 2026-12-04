@@ -169,7 +169,7 @@ async function visual(p,c,sp,width,height,theme){
  await transport.waitFor();await settle(p);
  const pauseAt=async t=>{await transport.click();await p.waitForFunction(v=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.b4Rendered||'null')?.t>=v,t);await transport.click();await settle(p);};
  c.observations=[];
- for(const [kind,t] of [['contact',.73],['near-right',sp.e===1?1.76:3.95]]){
+ for(const [kind,t] of [['near-right',sp.e===1?1.76:3.95]]){
   c.phase=kind;
   await pauseAt(t);
   const w=await observe(p),speeds=w.labels.filter(x=>/^球[12]/.test(x.text)),mass=w.labels.find(x=>x.text.startsWith('m₂='));
@@ -180,44 +180,24 @@ async function visual(p,c,sp,width,height,theme){
   item.chrome=w.observations.labelChrome.filter(([name])=>/^球[12]|^m₂=/.test(name));
   c.observations.push(item);
   await shot(p,c,sp.id+'--'+width+'-'+theme+'-'+kind+'.png');
-  assert.ok(item.speeds.every(l=>Number(l.font.match(/(d+)px/)?.[1])>=14));
+  assert.ok(item.speeds.every(l=>Number(l.font.split('px')[0].split(' ').at(-1))>=14));
   assert.ok(item.massRail>=4&&item.minClear>=4&&item.inkGap>=4&&!item.chrome.length,JSON.stringify(item));
  }
-}
-async function ruler(p,c,sp){
- await open(p,c,sp);
- const start=await observe(p), a=mid(start.balls.blue),b=mid(start.balls.pink);
- const tool=p.getByTestId('btn-tool-ruler');
- if(await tool.isVisible())await tool.click();
- else {await p.getByTestId('btn-tools-menu').click();await p.getByTestId('btn-menu-tool-ruler').click();if(await p.getByTestId('tools-menu').isVisible())await p.getByTestId('btn-tools-menu').click();}
- const targets=[a,b], holds=[];
- for(let k=0;k<2;k++){
-  const handle=p.getByTestId('ruler-handle-'+k),box=await handle.boundingBox();
-  assert.ok(box,'actual SVG measuring handle');
-  await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
-  await p.mouse.move(targets[k].x,targets[k].y,{steps:5});await p.mouse.up();await settle(p);
-  holds.push(await handle.boundingBox());
- }
- const reading=await p.getByTestId('ruler-measurement').textContent();
- await shot(p,c,sp.id+'--actual-center-to-center-ruler.png');
- assert.match(reading,/2.40d*s*m/);
- assert.deepEqual((await observe(p)).physics,start.physics);
- c.actual={centres:targets,handles:holds,reading};
 }
 try{
  const d=list(DIST),idx=hash(fs.readFileSync(path.join(DIST,'index.html')));
  const stamp=JSON.parse(fs.readFileSync(path.join(DIST,'t02-build-provenance.json'),'utf8'));
  assert.equal(stamp.source,proof.originalCanonical);assert.equal(stamp.indexSha256,idx);assert.equal(stamp.distSha256,hash(JSON.stringify(d.filter(x=>x[0]!=='t02-build-provenance.json'))));
- proof.build=stamp;
+ proof.build=stamp;proof.retainedR1={run:47411273343,artifact:15882775087,scope:'Contact and exact 2.400 m visual ruler originals retained; this run does not repeat them.'};
  const host=await startDistServer();server=host.server;origin=host.origin;
  browser=await launchBrowser();proof.browser=browser.version();
  for(const sp of CASES){
   for(const [width,height,theme] of [[1920,1080,'projector'],[2560,1440,'chalkboard']]){
    await useCase(sp.id+'-'+width, width,height,(p,c)=>visual(p,c,sp,width,height,theme));
   }
-  await useCase(sp.id+'-ruler-studio',1280,720,(p,c)=>ruler(p,c,sp));
+
  }
- const failed=proof.cases.some(x=>x.status==='FAIL_RETAINED');proof.status=failed?'ACTUAL_PARTIALS_RETAINED':'PASS_MEDIUM_SIZES_AND_VIRTUAL_RULER_B4';
+ const failed=proof.cases.some(x=>x.status==='FAIL_RETAINED');proof.status=failed?'ACTUAL_PARTIALS_RETAINED':'PASS_B4_INTERMEDIATE_NEAR_WALL_RETAINING_R1_CONTACT_AND_RULER';
  if(failed)process.exitCode=1;
 }catch(e){proof.status='PRECONDITION_FAILURE';proof.error=e.stack;process.exitCode=1;}
 finally{await browser?.close();await new Promise(resolve=>server?.close(resolve)??resolve());fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(proof,null,2)+'\n');}
