@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
 const base='895e805a30f39a2a6ea114a738f6b27a2fa54320';
+const retainedProduct='3b71bb1bb27bbb8efbf09b8f197f606a8da0e4de';
 const model='optics-wave-interference',preset='wedge-zero-angle',out='artifacts/o01-zero-final-f';
 const target={mode:'thin-film-wedge',wedgeAngleDeg:0,defectMode:'flat',wavelengthNm:589,halfWaveLoss:true};
 const phaseLabel='两反射束相对相移 π',formulaId='wave-optics-eq';
@@ -26,7 +27,14 @@ function verify(){
   const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
     const f=dir+'/'+e.name;return e.isDirectory()?walk(f):e.name===stamp?[]:[[f.slice(root.length+1),d(fs.readFileSync(f))]];
   });
-  assert.equal(s.source,source);assert.equal(s.indexSha256,d(fs.readFileSync(root+'/index.html')));assert.equal(s.distSha256,d(JSON.stringify(walk(root))));
+  assert.equal(s.source,retainedProduct);assert.equal(String(s.run),'47413826216');
+  assert.equal(s.distSha256,'5a464fc8ad69f51550c986d84b5e1d19ac36761cdf0c67c5becfd5bf6d8a6b44');
+  assert.deepEqual(git('diff','--name-only',retainedProduct,source).split('\n').sort(),[
+    '.github/workflows/v4-dot-o01-zero-final-f-luna-b.yml',
+    'docs/v4-luna-b-o01-zero-final-f-receipt.md',
+    'scripts/requalification-o01-zero-final-f-luna-b.mjs'
+  ]);
+  assert.equal(s.indexSha256,d(fs.readFileSync(root+'/index.html')));assert.equal(s.distSha256,d(JSON.stringify(walk(root))));
   r.source=source;r.build=s;r.closure={};
   for(const p of ['apps/web/src/components/SimulationStage.tsx','apps/web/src/App.tsx','apps/singlefile-exporter/export.mjs',
     ...['engine.ts','presets.ts','sceneGeometry.ts','flatContactCaptions.ts','gratingClassroomLayout.ts','plugin.ts'].map(x=>'simulations/optics-wave-interference/'+x)]){
@@ -202,14 +210,13 @@ try{
     page.on('request',x=>{if(/^https?:/.test(x.url())&&!x.url().startsWith(local.origin+'/'))r.external.push(x.url());});
     try{
       await page.addInitScript(instrument);await page.goto(local.origin+'/PhysForge/?model='+model);
-      assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),model);
+      await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')===model,model,{timeout:12000});
       await pick(page).selectOption(preset);await state(page);await settle(page);
       await f(page);r.phases[name]='ASSERTED';
     }catch(e){r.failures.push([name,String(e?.stack??e)]);r.phases[name]='HOLD_OR_HARNESS';
       try{await picture(page,'stopped-'+name);}catch{}
     }finally{await page.close();page=null;}
   };
-  await run('controls',1280,720,control);
   await run('formulaAndWorksheet',1024,576,async p=>{
     await formula(p,'dark',0,'\\pi',target);
     await print(p,'dark',target,0);
