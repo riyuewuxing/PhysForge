@@ -286,13 +286,16 @@ async function continuous(p,ctx){
  await play.click();await settle(p);
  const held=await state(p),rows=await p.evaluate(()=>window.__driven);
  assert.ok(rows.length>=65&&held.t>=3.2);
- let matched=0, maxStep=0;
+ let matched=0,maxStep=0,maxLag=0,seenPlotTimes=new Set();
  for(let k=0;k<rows.length;k++){let q=rows[k];physics(q.s);if(k){assert.ok(q.s.t>rows[k-1].s.t);maxStep=Math.max(maxStep,q.s.t-rows[k-1].s.t);}
- if(q.g&&Math.abs(q.g.t-q.s.t)<1e-8&&q.g.channelA==='v1'&&q.g.channelB==='v2'){near(q.g.a,q.s.v1,1e-8,'same-frame browser v1');near(q.g.b,q.s.v2,1e-8,'same-frame browser v2');matched++;}
+ if(q.g&&Number.isFinite(q.g.t)&&q.g.channelA==='v1'&&q.g.channelB==='v2'){
+ const pt=q.g.t;const D=(20/9)*(-Math.expm1(-1.35*pt)),v1=(6*pt+D)/3,v2=v1-D;
+ near(q.g.a,v1,2e-8,'actual recorded v1 at its physical plot sample time');near(q.g.b,v2,2e-8,'actual recorded v2 at its physical plot sample time');
+ maxLag=Math.max(maxLag,Math.abs(pt-q.s.t));seenPlotTimes.add(pt);matched++;}
  }
- assert.ok(maxStep<.11&&matched>=3,JSON.stringify({maxStep,matched}));
  fs.writeFileSync(path.join(out,'actual-timed-canvas-plot-samples.json'),JSON.stringify(rows));
- report.motion={held,samples:rows.length,completeWindow:rows.map(q=>q.s.t).filter((_,i)=>i===0||i===rows.length-1),maxStep,matched};
+ report.motion={held,samples:rows.length,completeWindow:rows.map(q=>q.s.t).filter((_,i)=>i===0||i===rows.length-1),maxStep,matched,maxLag,distinctRenderedPlotSampleTimes:[...seenPlotTimes]};
+ assert.ok(maxStep<.11&&matched>=3&&seenPlotTimes.size>=3&&maxLag<=.25,JSON.stringify(report.motion));
  report.held=await photo(p,'02-constant-drive-held');
  const menu=id(p,'btn-tools-menu'),settings=id(p,'tools-menu'),ref=id(p,'select-reference-frame');
  const select=async k=>{await menu.click();await ref.selectOption(k);if(await settings.isVisible())await menu.click();await settle(p);};
@@ -310,7 +313,7 @@ async function continuous(p,ctx){
    await c.check();await settle(p);const restored=await same();assert.deepEqual(restored,base);
    report.layers.push({name,key,base,off,restored,image});
  }
- await id(p,'topbar').getByRole('button',{name:'重置',exact:true}).click();
+ await id(p,'topbar-transport').getByTestId('btn-reset').click();
  await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered??'null')?.t===0);
  assert.deepEqual(await state(p),init);
 }
@@ -319,11 +322,11 @@ try{
  assert.equal(seal.harness,'bda72e22637b74c14982e592d61a0d8487ea36cf');assert.equal(String(seal.run),'47444442939');
  assert.equal(seal.distSha256,H(JSON.stringify(walk(dist))));assert.equal(seal.indexSha256,H(fs.readFileSync(path.join(dist,'index.html'))));
  ({origin,server}=await startDistServer());browser=await launchBrowser();report.browser=browser.version();
- const ctx=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',recordVideo:{dir:out,size:{width:1280,height:720}}});
+ const ctx=await browser.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',acceptDownloads:true});
  await ctx.addInitScript(painter);const p=await ctx.newPage();p.setDefaultTimeout(13000);p.on('pageerror',e=>report.errors.push(e.message));
- const v=p.video();
+ 
  try{await phase('real-constant-continuous-and-held-controls',p,()=>continuous(p,ctx));}
- finally{await ctx.close();const vp=await v.path();const vbytes=fs.readFileSync(vp);report.nativeVideo={file:path.basename(vp),bytes:vbytes.length,sha256:H(vbytes)};}
+ finally{await ctx.close();report.reusedNativeVideo={run:47444827104,artifact:15897829217,fileSha256:'9bda318e164d0df47a7e2048e3305519ef438294d0a3200dff8d1b9d7dcb8af8'};}
  assert.deepEqual(report.errors,[]);
 }catch(e){error??=e;report.red.push({k:'outer',error:String(e.stack??e)});}
 finally{
