@@ -61,8 +61,8 @@ function layout(p:ConstrainedVelocityParams){
   const cx=maxX+padMid+velR*1.15;
   const minYPad=q.mode==='ladder-wall'?Math.max(.22*span,velR*1.25):q.mode==='dual-rope-pull'?Math.max(.24*span,velR*.92):.14*geomH;
   const maxYPad=q.mode==='wedge-rod'?Math.max(.22*geomH+.12,velR*1.05):q.mode==='dual-rope-pull'?Math.max(.22*span,.28*geomH+.12):.20*geomH;
-  const velTop=twoConstraints?cy+velR*2.28:cy+velR*1.38;
-  const velBot=twoConstraints?cy-velR*2.18:cy-velR*1.30;
+  const velTop=twoConstraints?cy+velR*2.66:cy+velR*1.38;
+  const velBot=twoConstraints?cy-velR*2.38:cy-velR*1.30;
   const bounds={
     minX:minX-padLeft,
     maxX:cx+velR*1.25,
@@ -134,15 +134,15 @@ export function constrainedGeometry(s:ConstrainedVelocityState,p:ConstrainedVelo
   };
   arrow(A,s.velA,'velocity',s.mode==='rope-pull-boat'?'v船':s.mode==='dual-rope-pull'?'v物':'vA');
   arrow(B,s.velB,'velocity','vB');
-  const titleY=s.constraints.length===1?cy+1.22*velR:cy+2.12*velR;
+  const titleY=s.constraints.length===1?cy+1.22*velR:cy+2.48*velR;
   text(vectors,{x:cx,y:titleY},'速度空间 · 同帧统一比例');
   for(const [i,c] of s.constraints.entries()){
-    const y=cy+(s.constraints.length===1?0:(i===0?1.04:-1.04)*velR),o={x:cx,y};
+    const y=cy+(s.constraints.length===1?0:(i===0?1.18:-1.18)*velR),o={x:cx,y};
     const end=add(o,c.parallel,scale);
-    line(vectors,add(o,c.unit,-.94*velR),add(o,c.unit,.94*velR),'guide',true);
+    line(vectors,add(o,c.unit,-.90*velR),add(o,c.unit,.90*velR),'guide',true);
     arrow(o,c.velocity,'velocity','v');arrow(o,c.parallel,'parallel','v∥');arrow(end,c.perpendicular,'perpendicular','v⊥');
-    text(vectors,{x:cx,y:y+.90*velR},c.label);
-    text(vectors,{x:cx,y:y-.90*velR},'v∥='+magnitude(c.projected)+' m/s','parallel');
+    text(vectors,{x:cx,y:y+(s.constraints.length===1?.90:.96)*velR},c.label);
+    text(vectors,{x:cx,y:y-(s.constraints.length===1?.90:.94)*velR},'v∥='+magnitude(c.projected)+' m/s','parallel');
   }
   if(s.terminal)text(structure,{x:(L.minX+L.maxX)/2,y:L.bounds.maxY-.08*(L.bounds.maxY-L.bounds.minY)},'边界前瞬时值 · 已停止演示');
   return {structure,vectors,bounds:L.bounds,scale};
@@ -311,8 +311,8 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
     // Velocity-space container panel
     if(layers.has('decomposition')){
       const two=s.constraints.length>1;
-      const boxTL=m.toScreen(L.cx-1.10*L.velR,L.cy+(two?2.28:1.34)*L.velR);
-      const boxBR=m.toScreen(L.cx+1.10*L.velR,L.cy-(two?2.14:1.24)*L.velR);
+      const boxTL=m.toScreen(L.cx-1.10*L.velR,L.cy+(two?2.64:1.34)*L.velR);
+      const boxBR=m.toScreen(L.cx+1.10*L.velR,L.cy-(two?2.34:1.24)*L.velR);
       ctx.save();
       ctx.fillStyle=paper?'rgba(241,245,249,0.72)':'rgba(15,23,42,0.52)';
       ctx.strokeStyle=paper?'rgba(100,116,139,0.28)':'rgba(148,163,184,0.22)';
@@ -322,7 +322,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
       ctx.restore();
       // Right-angle markers for each orthogonal decomposition
       for(const c of s.constraints){
-        const idx=s.constraints.indexOf(c),y=L.cy+(s.constraints.length===1?0:(idx===0?1.04:-1.04)*L.velR);
+        const idx=s.constraints.indexOf(c),y=L.cy+(s.constraints.length===1?0:(idx===0?1.18:-1.18)*L.velR);
         const o={x:L.cx,y},end=add(o,c.parallel,g.scale);
         const pLen=norm(c.parallel)*g.scale,qLen=norm(c.perpendicular)*g.scale;
         if(pLen>1e-4&&qLen>1e-4){
