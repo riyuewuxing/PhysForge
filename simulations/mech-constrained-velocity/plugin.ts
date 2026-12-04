@@ -218,6 +218,27 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
           x:(arrow.x1+arrow.x2)/2+dx,
           y:(arrow.y1+arrow.y2)/2+dy}];
       });
+    }else if(s.mode==='dual-rope-pull'){
+      const {cy,velR}=layout(p);
+      const right=s.constraints[1];
+      const lowerResult=primitives.find(primitive=>primitive.kind==='arrow'&&primitive.label==='v'&&primitive.y1<cy);
+      if(right&&lowerResult?.kind==='arrow'){
+        primitives=primitives.flatMap((primitive):DiagramPrimitive[]=>{
+          if(primitive.kind!=='arrow'||primitive.label!=='v⊥'||primitive.y1>=cy)return [primitive];
+          // Print's tip labels coincide when the two arrows approach the
+          // common tip from the same x/y directions. Leave the upper triangle
+          // and differently anchored labels alone.
+          if(Math.hypot(primitive.x2-lowerResult.x2,primitive.y2-lowerResult.y2)>1e-9*velR||
+            (primitive.x2>=primitive.x1)!==(lowerResult.x2>=lowerResult.x1)||
+            (primitive.y2<=primitive.y1)!==(lowerResult.y2<=lowerResult.y1))return [primitive];
+          const {label,...arrow}=primitive;
+          // Place the caption outside the triangle, on the right-rope side
+          // of its own perpendicular shaft. The vector endpoints stay exact.
+          return [arrow,{kind:'mathLabel',text:label,align:'middle',fontSize:13,
+            x:(arrow.x1+arrow.x2)/2+.30*velR*right.unit.x,
+            y:(arrow.y1+arrow.y2)/2+.30*velR*right.unit.y}];
+        });
+      }
     }
     return {width:900,height:560,viewBox:g.bounds,title:'关联速度 · 真实几何与速度分解',primitives};
   },

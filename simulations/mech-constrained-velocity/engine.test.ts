@@ -141,11 +141,12 @@ it('shares actual geometry and vector decomposition with print and handle contra
     expect(createInitialState({...p,payloadMassKg:2})).toEqual(s);
     const source=[...g.structure,...g.vectors].map(x=>x.primitive),diagram=model.exportDiagramIR!(s,p);
     expect(diagram.viewBox).toEqual(g.bounds);
-    if(mode==='wedge-rod'){
-      // The single upper tangential print caption is decoupled from its arrow
-      // tip to prevent overprinting the resultant; the vector is still exact.
-      const index=source.findIndex(part=>part.kind==='arrow'&&part.label==='vₜ'),original=source[index];
-      if(original?.kind!=='arrow')throw Error('missing upper shared tangential arrow');
+    if(mode==='wedge-rod'||mode==='dual-rope-pull'){
+      // Exactly one crowded print caption is decoupled from the arrow tip;
+      // the physical vectors and every other primitive stay exact.
+      const captions=source.map(part=>part.kind==='arrow'?part.label:undefined);
+      const index=mode==='wedge-rod'?captions.indexOf('vₜ'):captions.lastIndexOf('v⊥'),original=source[index];
+      if(original?.kind!=='arrow')throw Error('missing original labeled vector');
       const {label,...sameArrow}=original;
       expect(diagram.primitives).toHaveLength(source.length+1);
       expect(diagram.primitives.slice(0,index)).toEqual(source.slice(0,index));
@@ -220,4 +221,31 @@ it('names wedge decomposition normal/tangential rather than parallel to the surf
     for(const {primitive} of arrows)if(primitive.kind==='arrow')expect(primitive.label).toBe(label);
   }
   expect(mechConstrainedVelocityPlugin.getTelemetryChannels!(p).find(c=>c.key==='projection1')?.label).toBe('法向投影 vₙ');
+});
+
+it('separates only a coincident right-rope print label, on the outside of its unchanged shaft',()=>{
+  const p:ConstrainedVelocityParams={mode:'dual-rope-pull',driveSpeed:1.5,heightOrLength:3,initialAngleDeg:45,secondarySpeedRatio:.6};
+  const model=mechConstrainedVelocityPlugin, start=createInitialState(p);
+  for(const s of [start,stepConstrainedVelocity(start,p,.05).nextState,stepConstrainedVelocity(start,p,10).nextState]){
+    const g=constrainedGeometry(s,p),source=[...g.structure,...g.vectors].map(x=>x.primitive);
+    const index=source.map(a=>a.kind==='arrow'?a.label:undefined).lastIndexOf('v⊥'),prior=source[index];
+    if(prior?.kind!=='arrow')throw Error('missing right perpendicular velocity');
+    const {label,...sameArrow}=prior,diagram=model.exportDiagramIR!(s,p),caption=diagram.primitives[index+1];
+    if(caption?.kind!=='mathLabel')throw Error('missing separate right perpendicular caption');
+    expect(diagram.primitives).toEqual([...source.slice(0,index),sameArrow,caption,...source.slice(index+1)]);
+    expect(caption).toMatchObject({text:label,fontSize:13,align:'middle'});
+    const right=s.constraints[1]!.unit,dx=caption.x-(prior.x1+prior.x2)/2,dy=caption.y-(prior.y1+prior.y2)/2;
+    expect(dx*right.x+dy*right.y).toBeGreaterThan(0);
+    expect(dx*(-right.y)+dy*right.x).toBeCloseTo(0,12);
+    expect(caption.x).toBeGreaterThan(g.bounds.minX);
+    expect(caption.x).toBeLessThan(g.bounds.maxX);
+    expect(caption.y).toBeGreaterThan(g.bounds.minY);
+    expect(caption.y).toBeLessThan(g.bounds.maxY);
+  }
+  // Opposite approach directions already yield separate tip labels. A zero
+  // drive has no vector labels to move; neither case should gain a primitive.
+  for(const params of [{...p,secondarySpeedRatio:1.2},{...p,driveSpeed:0}]){
+    const s=createInitialState(params),g=constrainedGeometry(s,params);
+    expect(model.exportDiagramIR!(s,params).primitives).toEqual([...g.structure,...g.vectors].map(x=>x.primitive));
+  }
 });

@@ -1,0 +1,102 @@
+name: V4 M03 Luna-A dual-rope print caption and retained geometry
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a]
+    paths:
+      - 'simulations/mech-constrained-velocity/plugin.ts'
+      - 'simulations/mech-constrained-velocity/engine.test.ts'
+      - 'scripts/v4-m03-luna-a-dual-print-proof.mjs'
+      - '.github/workflows/v4-m03-luna-a-dual-print-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dual-print:
+    if: github.ref == 'refs/heads/cloud/v4-dot-luna-a'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6a600e24fd3bc11d3120ac316f2ad7a87b282895
+          path: product
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: product/pnpm-lock.yaml
+      - name: Apply only the two isolated M03 blobs to the sealed canonical base
+        run: |
+          test "$(git -C product rev-parse HEAD)" = 6a600e24fd3bc11d3120ac316f2ad7a87b282895
+          test "$(git -C product rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 5c9a14bc0055a5c353afc19150d561fc71b65791
+          for f in simulations/mech-constrained-velocity/plugin.ts simulations/mech-constrained-velocity/engine.test.ts; do
+            test "$(git -C product rev-parse "HEAD:$f")" = "$(git rev-parse "HEAD^:$f")"
+            install -m 0644 "$f" "product/$f"
+            test "$(git -C product hash-object "$f")" = "$(git rev-parse "HEAD:$f")"
+          done
+          diff -u <(printf '%s\n' simulations/mech-constrained-velocity/engine.test.ts simulations/mech-constrained-velocity/plugin.ts) <(git -C product diff --name-only)
+          git -C product diff --check
+          install -m 0644 scripts/v4-m03-luna-a-dual-print-proof.mjs product/scripts/
+          mkdir -p product/artifacts/v4-m03-luna-a-dual-print
+      - run: pnpm install --frozen-lockfile
+        working-directory: product
+      - name: Scoped M03 unit tests, web types, and one exact Pages build
+        working-directory: product
+        run: |
+          pnpm exec vitest run simulations/mech-constrained-velocity/engine.test.ts --reporter=json --outputFile=artifacts/v4-m03-luna-a-dual-print/vitest.json
+          node -e 'const r=require("./artifacts/v4-m03-luna-a-dual-print/vitest.json"); if(!r.success || r.numFailedTests || !r.numPassedTests) process.exit(1); console.log("M03 exact unit tests:",r.numPassedTests)'
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m03-luna-a-dual-local
+          repository: riyuewuxing/PhysForge
+          run-id: 47399239815
+          github-token: ${{ github.token }}
+          path: product/artifacts/dual-print-before
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: product/artifacts/runner-fonts
+      - name: Verify runner-only CJK and read actual letterbox output
+        working-directory: product
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-m03-luna-a-dual-print/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-m03-luna-a-dual-print/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Two actual SVG previews and native user downloads
+        timeout-minutes: 5
+        working-directory: product
+        env:
+          PROOF_HEAD: ${{ github.sha }}
+        run: |
+          node --check scripts/v4-m03-luna-a-dual-print-proof.mjs
+          node scripts/v4-m03-luna-a-dual-print-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m03-luna-a-dual-print
+          path: product/artifacts/v4-m03-luna-a-dual-print/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: v4-m03-luna-a-dual-print-dist
+          path: product/apps/web/dist/
+          if-no-files-found: error
+          retention-days: 14
