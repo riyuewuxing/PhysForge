@@ -1401,9 +1401,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     const springDeck=p.meta.id==='mech-spring-separation'?requestedStoryDeckRef.current:null;
     const springBeat=springDeck&&springDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
-    const springHorizontalStory=!!springDeck&&springDeck.id==='mech-spring-separation:presets'&&
+    const stockHorizontalSpring=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&
+      pm.springK===30&&pm.inclineDeg===0&&pm.initialComp===1&&pm.externalForce===0;
+    const springHorizontalStory=stockHorizontalSpring&&!!springDeck&&springDeck.id==='mech-spring-separation:presets'&&
       springBeat?.id==='horizontal-natural-length-sep'&&springBeat.simAction==='reset-pause'&&!springBeat.camera&&
-      pm.mass1===1&&pm.mass2===2&&pm.springK===30&&pm.inclineDeg===0&&pm.initialComp===1&&pm.externalForce===0&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
       !userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const oldSpringStory=springStockStoryCameraRef.current;
@@ -1441,7 +1442,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(fresh||!model.springBoundsFit(ss,pp,v,safe)){
         // Reserve the proven educational interval through 1.73 s, not
         // an invented terminal position of the indefinitely coasting block.
-        const next=model.fitSpringViewport(ss,pp,v,safe,springHorizontalStory?5.35:undefined);
+        const plannedHorizon=stockHorizontalSpring&&cur.presentationMode&&(springHorizontalStory||!springDeck);
+        const next=model.fitSpringViewport(ss,pp,v,safe,plannedHorizon?5.35:undefined);
         if(next){
           if(springHorizontalStory){const owner=springStockStoryCameraRef.current;springStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
