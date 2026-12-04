@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "model": "M03 mech-constrained-velocity",
+  "preset": "boat-dock-winch",
+  "scope": "Generated Story first beat plus paused Step/scoped chart/boat-follow only, 1280×720 DPR1 zh-CN chalkboard; not strict A–G or full model",
+  "canonicalParent": "82ca824ca6df6857a5cf9ae4eda2b05e3b0f63a4",
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "story": {
+    "run": 47381866254,
+    "source": "15e4001f665d5bbca0d5cf1ec39fd09e12b39a36",
+    "artifact": 15864886983,
+    "zipBytes": 1114427,
+    "zipSha256": "9c488daf80b41d27e6a6c1c26f0a027d42e28d950305558e4092c34045dcf87d",
+    "reportSha256": "183a0bcf8f4f39e58cbef029386a074bc82ec86290b8501803f30e23456ae3c1",
+    "artifactEntries": 5,
+    "actualFirstBeat": "1/4",
+    "pausedTime": 0,
+    "controls": "previous disabled, next enabled, actual return to free fullscreen then studio hold",
+    "rootVisual": "Read all three originals and native detail. The formula card overlies a strip of the upper-right velocity panel border, but no panel text or velocity glyph is occluded in this original. No layout-wide approval.",
+    "png": {
+      "before": "4cc4f2528935144e6c452acbccaa7d5bb95f92bcfafc4d97433875ff1abbfbab",
+      "first": "19b747f87711bd5a5fb61d8753d302d54203cd66db6a52de822f90fe0adef6ac",
+      "exit": "c8ab6bf5199ba47241ae8d16ae828de8bd6b9d05f106b20360df5fdb7f91ba0b"
+    }
+  },
+  "paused": {
+    "run": 47383199737,
+    "source": "1182835986d2caf27e98bbc22918dda673f01ac9",
+    "artifact": 15863574549,
+    "zipBytes": 1308797,
+    "zipSha256": "e4abf65f6de967d71dd4f5c07a5ec367465e7fa4fbdfd7fb7a1c4b45c3d5e606",
+    "reportSha256": "76b2073c4e9958f73a84d139370fe26be1e5f639e9df39b47f60b02d62b13abb",
+    "artifactEntries": 5,
+    "chartSamples": [
+      1,
+      2,
+      3
+    ],
+    "chartAndEngineTime": [
+      0,
+      0.016666666666666666,
+      0.03333333333333333
+    ],
+    "angleDegrees": [
+      25,
+      25.15785096344878,
+      25.317785195833522
+    ],
+    "followAnchorCss": [
+      588.7511548691949,
+      386.2931468810753
+    ],
+    "followAnchorDeltaCss": [
+      0,
+      0
+    ],
+    "cameraRestore": true,
+    "pausedAfterSecondStep": true,
+    "rootVisual": "All three actual views reviewed; post-Step chart kept in frame, lock badge seen only while following, pulley/boat labels and stage objects remain readable and separate at this size.",
+    "png": {
+      "step": "fe8c3a2a3c51d3188b225348daecc47bf42c658ddde8c3e688d4d22c1a6be7da",
+      "follow": "552cd91935efe1c3b3475af5deb22bd7ee18c3b624b2ac8eff29bd051239907f",
+      "ground": "479dad30244242f60e99991956388b32530946040ef155be12c5cd37d9903dbb"
+    }
+  },
+  "commonDistSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+  "commonIndexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+  "mainComparison": "Pending entire build identity; source branch diff only witness/scripts/test. Reverse known App visual Delta has identical p-4 equivalent for M03 (portrait Hohmann only gets py-2); Stage semantic changes are guarded to M07.",
+  "noRepeatedStory": true,
+  "caveats": [
+    "Generated Story next/back and three other beats remain unverified.",
+    "Manual parameter/angle drag, zoom/pan/reset-view and both layer toggles remain separately open.",
+    "Prior ruler/protractor/export and dynamic evidence paths are unchanged; complete qualification was not claimed."
+  ]
+}
