@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "agent": "Hydrogen",
+  "branch": "cloud/v4-chat-hydrogen-m10",
+  "task_id": "PF-V4-H-M10-02",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-04T10:22:15Z",
+  "latest_product_sha": "905f3a87cdced67542d0843f0e83a4301f2043a8",
+  "last_evidence": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47312896156"
+  ],
+  "completed": [],
+  "remaining": [
+    "Parameter boundaries & initial-condition handles across all 4 M10 presets",
+    "Zoom/pan/reset/fullscreen-workbench/layers/referenceFrames/pause-step/measureTool/FBD & 2D-3D consistency audit and M10 fixes",
+    "64-grid classroom matrix, video keyframes, high-res originals review and targeted cloud capture",
+    "Independent cloud script and one-build-multi-check workflow on cloud/v4-chat-hydrogen-m10"
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Audit M10 codebase, shared stage/3D interactions, parameter boundaries, and baseline tests"
+}
