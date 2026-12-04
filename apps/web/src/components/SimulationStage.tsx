@@ -2149,8 +2149,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
         (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels, contactFbdObstacles);
-      } else if(p.meta.id==='mech-vertical-circular'&&showFbd&&!masked){
-        (p as unknown as VerticalStagePlugin).renderVerticalCanvas(ctx,drawState as VerticalCircularState,pm as VerticalCircularParams,{...vp,theme:currentTheme},layerSet,true,showFbdComp);
+      } else if(p.meta.id==='mech-vertical-circular'&&!masked&&(showFbd||verticalBuiltinStory)){
+        // The built-in Story may have a compact title/formula lane. The
+        // apparatus camera and the text resolver need the same real host
+        // occlusions; fitting physical bounds alone cannot constrain text.
+        const hostLabelObstacles=verticalBuiltinStory?(()=>{
+          const b=canvas.getBoundingClientRect();
+          return Array.from(document.querySelectorAll('[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'))
+            .filter(el=>el.getClientRects().length).map(el=>{
+              const r=el.getBoundingClientRect();
+              const left=Math.max(0,r.left-b.left-6),right=Math.min(vp.width,r.right-b.left+6);
+              const top=Math.max(0,r.top-b.top-6),bottom=Math.min(vp.height,r.bottom-b.top+6);
+              return {x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top};
+            }).filter(r=>r.width>0&&r.height>0);
+        })():undefined;
+        (p as unknown as VerticalStagePlugin).renderVerticalCanvas(ctx,drawState as VerticalCircularState,pm as VerticalCircularParams,{...vp,theme:currentTheme,hostLabelObstacles},layerSet,showFbd,showFbd&&showFbdComp);
       } else if(p.meta.id==='mech-conical-turntable'&&showFbd&&!masked){
         (p as unknown as TurntableStagePlugin).renderTurntableCanvas(ctx,drawState as ConicalTurntableState,pm as ConicalTurntableParams,{...vp,theme:currentTheme},layerSet,true,showFbdComp);
       } else {

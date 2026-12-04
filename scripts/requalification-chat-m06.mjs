@@ -220,7 +220,7 @@ try{
  assert.equal(report.matrix.length,16);
  assert.deepEqual(report.matrix.flatMap(x=>x.issues.map(issue=>({file:x.file,issue}))),[],'matrix actual label obstruction');
  for(const q of report.matrix.filter(x=>x.viewport[0]===3840)){
-   assert.ok(q.labels.filter(l=>/^(O$|R$|θ|v$|v（方向，非比例）$|脱轨)/u.test(l.t)).every(l=>Number(l.font.match(/(\\d+)px/)?.[1]??0)>=45),'4K primary model label readability');
+   assert.ok(q.labels.filter(l=>/^(O$|R$|θ|v$|v（方向，非比例）$|脱轨)/u.test(l.t)).every(l=>Number(l.font.match(/([0-9]+)px/)?.[1]??0)>=45),'4K primary model label readability');
  }
  await page.setViewportSize({width:1280,height:720});await settle();
  const force=page.getByLabel('实际受力矢量（等比例）',{exact:true});

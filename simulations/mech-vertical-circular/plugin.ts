@@ -149,7 +149,7 @@ function renderVerticalCanvas(ctx:CanvasRenderingContext2D,s:VerticalCircularSta
     const palette:Record<VerticalRole,string>=paper?{track:'#334155',contact:'#0369a1',free:'#92400e',velocity:'#166534',guide:'#64748b',event:'#9d174d',ball:'#be185d',gravity:'#92400e',reaction:'#075985',ink:'#0f172a'}:{track:'#cbd5e1',contact:'#38bdf8',free:'#fbbf24',velocity:'#4ade80',guide:'#94a3b8',event:'#fbbf24',ball:'#f472b6',gravity:'#fbbf24',reaction:'#38bdf8',ink:'#e2e8f0'};
     const mark=Math.max(1,Math.min(3,vp.width/1280,vp.height/720)),fontPx=Math.round(15*mark);
     const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string;height:number}>=[];
-    const physicalObstacles:FlightBox[]=[];
+    const physicalObstacles:FlightBox[]=[...(vp.hostLabelObstacles??[])];
     // Only visible short sections of physical strokes reserve label space.
     // Segment boxes avoid treating an entire diagonal as a solid rectangle.
     const reserve=(a:{x:number;y:number},b:{x:number;y:number},pad:number)=>{
