@@ -1,0 +1,64 @@
+name: V4 W01 Luna-A stock slope actual host and transport boundaries
+on:
+  push:
+    branches: [cloud/v4-dot-luna-a-w01-slope]
+    paths:
+      - 'scripts/v4-w01-luna-a-slope-boundaries.mjs'
+      - '.github/workflows/v4-w01-luna-a-slope-boundaries.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-slope:
+    if: github.ref == 'refs/heads/cloud/v4-dot-luna-a-w01-slope'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47413324333
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47413324333
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner-only Han font and Chromium
+        run: |
+          mkdir -p artifacts/v4-w01-luna-a-slope-boundaries
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-w01-luna-a-slope-boundaries/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-w01-luna-a-slope-boundaries/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: 'W01 stock only: exact existing web dist, native Story, SVG, actual JSON to file'
+        timeout-minutes: 6
+        run: |
+          node --check scripts/v4-w01-luna-a-slope-boundaries.mjs
+          node scripts/v4-w01-luna-a-slope-boundaries.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w01-luna-a-slope-boundaries
+          path: artifacts/v4-w01-luna-a-slope-boundaries/
+          if-no-files-found: warn
+          retention-days: 14
