@@ -172,7 +172,10 @@ try{
     const current=Number(await input.inputValue()),step=Number(await input.getAttribute('step'));
     const target=current+step<=max?current+step:current-step;
     assert.ok(target>=min&&target<=max,JSON.stringify({id:item.id,min,max,current,target}));
-    await input.fill(String(target));
+    await page.getByTestId('right-control-panel').waitFor({state:'visible'});
+    await input.scrollIntoViewIfNeeded();
+    await input.focus();
+    await input.press(target>current?'ArrowRight':'ArrowLeft');
     await page.waitForFunction(x=>{
       const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.springRendered||'null');
       return s?.t===0&&Math.abs(s.initialComp-x)<1e-9;
