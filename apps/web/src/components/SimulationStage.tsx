@@ -578,6 +578,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const transformerSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const orbitReadoutLaneRef=useRef<Viewport['presentationReadoutArea']>(undefined);
   const orbitCompareSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const orbitCompareStockCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;base:number}|null>(null);
   const m10BinarySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10HohmannSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10OpenSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -2179,13 +2180,29 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     // Keep real teaching geometry in the uncovered stage, without altering
     // state, story camera ownership or a teacher's manual pan/zoom.
+    const orbitDeck=p.meta.id==='stse-gravity-assist-rendezvous'?requestedStoryDeckRef.current:null;
+    const orbitBeat=orbitDeck&&orbitDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const orbitStockStory=orbitDeck?.id==='stse-gravity-assist-rendezvous:presets'&&orbitBeat?.id==='rendezvous-prograde-paradox'&&
+      orbitBeat.simAction==='reset-pause'&&!orbitBeat.camera&&pm.mode==='rendezvous'&&pm.rendezvousBurn==='prograde-boost'&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!userTransformedViewRef.current&&
+      !storyCameraTweenRef.current&&!showThreeRef.current;
+    const previousOrbitStory=orbitCompareStockCameraRef.current;
+    if(previousOrbitStory&&(!orbitStockStory||cameraRef.current!==previousOrbitStory.applied)){
+      orbitCompareStockCameraRef.current=null;
+      if(p.meta.id==='stse-gravity-assist-rendezvous'&&cameraRef.current===previousOrbitStory.applied&&
+          !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=previousOrbitStory.original;baseScaleRef.current=previousOrbitStory.base;
+        viewportRef.current={...viewportRef.current,...previousOrbitStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*previousOrbitStory.original.scale/Math.max(1e-6,previousOrbitStory.base)));
+      }
+    }
     const orbitCompareAutomatic=p.meta.id==='stse-gravity-assist-rendezvous'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||orbitStockStory)&&!dragModeRef.current;
     if(orbitCompareAutomatic&&drawState!==null){
       const cur=latestRef.current,v=viewportRef.current,s=drawState as GravityAssistRendezvousState;
       const relative=pm.mode==='gravity-assist'&&cur.activeFrameId==='planet-frame';
       const origin=relative?s.planetPos:{x:0,y:0};
-      const key=JSON.stringify([cur.resetNonce,pm.mode,cur.activeFrameId,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pm.mode,cur.activeFrameId,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,orbitStockStory]);
       const fresh=orbitCompareSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -2194,7 +2211,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const right=docked?v.width-48:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-72:v.width-356):v.width-72;
-        const bottom=docked?v.height-36:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-48:v.height-210):v.height-80;
+        const directBottom=docked?v.height-36:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-48:v.height-210):v.height-80;
+        const hud=orbitStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const bottom=orbitStockStory?Math.min(directBottom,v.height-24,hud?.height?hud.top-box.top-14:v.height-24):directBottom;
         const readout=orbitReadoutLaneRef.current;
         const inset=readout ? readout.top + Math.max(12,Math.min(25,v.height*.016))*4+18 : 104;
         orbitCompareSafeRef.current={key,safe:{left:docked?48:72,right,top:Math.max(72,inset),bottom}};
@@ -2204,7 +2223,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const points=[{x:s.pos.x-origin.x,y:s.pos.y-origin.y},{x:s.planetPos.x-origin.x,y:s.planetPos.y-origin.y},
         {x:s.pos.x-origin.x+.42*velocity.x,y:s.pos.y-origin.y+.42*velocity.y},
         ...s.trail.map(q=>({x:relative?q.x-q.px:q.x,y:relative?q.y-q.py:q.y}))];
-      if(pm.mode==='rendezvous')points.push({x:-1,y:-1},{x:1,y:1});
+      if(pm.mode==='rendezvous'){const horizon=orbitStockStory?1.48:1;points.push({x:-horizon,y:-horizon},{x:horizon,y:horizon});}
       for(const h of (p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[])points.push({x:h.position.x-origin.x,y:h.position.y-origin.y});
       const minX=Math.min(...points.map(q=>q.x)),maxX=Math.max(...points.map(q=>q.x)),minY=Math.min(...points.map(q=>q.y)),maxY=Math.max(...points.map(q=>q.y));
       const effective=computeEffectiveViewport(v,drawState).effectiveVp;
@@ -2212,10 +2231,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fits=first.x>=safe.left&&first.y>=safe.top&&last.x<=safe.right&&last.y<=safe.bottom;
       if((fresh||!fits)&&safe.right-safe.left>128&&safe.bottom-safe.top>128){
         const unitPpm=getPixelsPerMeter({...v,scale:1});
-        const ppm=Math.min((safe.right-safe.left-24)/Math.max(2.4,maxX-minX),(safe.bottom-safe.top-24)/Math.max(2.4,maxY-minY),1.25*unitPpm);
+        const ppm=Math.min((safe.right-safe.left-24)/Math.max(2.4,maxX-minX),(safe.bottom-safe.top-24)/Math.max(2.4,maxY-minY),(orbitStockStory?2.05:1.25)*unitPpm);
         if(Number.isFinite(ppm)&&ppm>0&&unitPpm>0){
           const anchor=worldToScreen(0,0,{...v,scale:1,offsetX:0,offsetY:0});
           const next={...v,scale:ppm/unitPpm,offsetX:(safe.left+safe.right)/2-(minX+maxX)*ppm/2-anchor.x,offsetY:(safe.top+safe.bottom)/2+(minY+maxY)*ppm/2-anchor.y};
+          if(orbitStockStory){const owner=orbitCompareStockCameraRef.current;orbitCompareStockCameraRef.current={original:owner?.original??cameraRef.current,applied:next,base:owner?.base??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
           setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
         }
@@ -2876,7 +2896,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='stse-gravity-assist-rendezvous'&&frame&&drawState!==null){canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:latestRef.current.activeFrameId,frameOrigin,
       trailCount:(drawState as GravityAssistRendezvousState).trail.length,
       trailStart:(drawState as GravityAssistRendezvousState).trail[0]?.t,
-      readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
+      readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
