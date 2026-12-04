@@ -13,8 +13,8 @@
 | Model | Presets | Status | Next |
 |---|---:|---|---|
 | `mech-dynamic-equilibrium` (M02) | 6 | Strict visual and interaction acceptance passed on the evidence below | Complete |
-| `mech-kinematics-chase` (M01) | 3 | Pending | Begin next |
-| `mech-spring-separation` (M08) | 6 | Pending | After M01 |
+| `mech-kinematics-chase` (M01) | 3 | Strict visual and interaction acceptance passed on the evidence below | Complete |
+| `mech-spring-separation` (M08) | 6 | Pending | Begin next |
 | `mech-projectile-coupling` (M04) | 4 | Pending | After M08 |
 
 ## M02 delivered
@@ -53,6 +53,42 @@
 - Viewports are Chromium CSS emulation. Physical display and GPU measurements: **NOT_RUN**.
 - The work closes M02 visual qualification only, not shared V4 acceptance.
 
-## Next batch: M01
+## M01 delivered
 
-Start `mech-kinematics-chase` from this branch tip. Reuse its exact event-bracket and physical proofs while checking the original and current rendered frames. Focus on the brake-safe-margin, catch-up/equal-speed, and two-car braking/lock presets; improve vehicle markers and excess framing whitespace without changing real metre coordinates. Run the full 4-size × 2-theme × 2-mode visual matrix, real playback/event intervals, parameter/formula sync, layers, and camera interactions. Update this file immediately after M01 acceptance, then proceed to M08.
+### Source and changes
+
+- Final candidate SHA: `57494ed9e946abcc0aecdda68ca9b6ea542d8103`
+- `simulations/mech-kinematics-chase/plugin.ts` now frames the same ten-second teaching horizon with a 1.04 extent multiplier and tighter decorative margins. The cars remain centered on their true metre coordinates; their schematic body/cabin/wheel glyphs scale within 24–44 px, and the position/velocity captions use readable monospace labels.
+- Added an H14 regression for the ten-second extent and world/screen metre round-trip. Existing exact event and mechanics proofs were reused because `engine.ts` and `presets.ts` are unchanged.
+- M01 has isolated checks in `.github/workflows/v4-chat-luna-m01-tests.yml` and `.github/workflows/v4-chat-luna-m01-visual.yml`, with its own browser capture script. No shared renderer, physics engine, or qualification ledger changed.
+
+### Build and run evidence
+
+- GitHub Actions run: [`47326129575`](https://github.com/riyuewuxing/PhysForge/actions/runs/47326129575) — **PASS**
+- Artifact ID: `15836198579` (`v4-chat-luna-m01-qualification`)
+- Artifact ZIP SHA-256: `4b8710c57831f1fad57b4c363bd1f43f0640b7d6673b0c574770f256961ffcfc`
+- Exact source SHA and build provenance: `57494ed9e946abcc0aecdda68ca9b6ea542d8103`
+- Built `index.html` SHA-256: `f8a92b3ea8f64c5b73bd155fe8bd859a4514edf13a5d9f7cff47433fc73deb98`
+- Production `dist` SHA-256: `aad36fb3ed6a4992884a2325a5c2fe8de8ced55bd15530aa7506f5de3d84cb5a`
+- Main entry gzip size: `343376` bytes.
+- Affected simulation package typecheck, the focused H14 camera/coordinate suite, and one production web build passed.
+
+### Visual and interaction evidence
+
+- All 3 presets were captured at 1280×720, 1920×1080, 2560×1440, and 3840×2160, in chalkboard and projector themes, in workbench and presentation modes: 24 size/theme/preset combinations and 48 matrix screenshots.
+- The exact rendered fullscreen title, formula card, and controls stayed within the viewport without overlap. This model has no separate fullscreen-readouts box; its readouts are inside the formula card.
+- Each preset exercised its initial-gap slider and numeric formula update, zoom, pan, reset, and car-layer toggle. A separate dual-braking check toggled Auto-FBD at (t\ge1\,\mathrm{s}), when both net forces are nonzero; the canvas changed to show leftward force arrows while simulation state remained identical.
+- The browser captured before/after frames bracketing all 9 analytic events: reaction, equal-speed, stop, and crossing events. Every measured pair straddled its target event time. Captured actual playback for all 3 presets; video SHA-256 `b34ecd08702a13c81d9e8e064237d5577d765e888423389c6fc406e9ae9096a3`, 18.88 seconds.
+- Final report has 24 matrix rows, 68 screenshot hashes (48 matrix, 18 event, 2 force-overlay), 4 interaction records, 9 event brackets, zero page/console errors, and zero external requests.
+- I inspected all three 16-state matrix contact sheets, all three event contact sheets, full-resolution 4K presentation captures, the force-overlay on/off captures, and sampled actual video frames. Car positions match the displayed coordinates; the arrow direction follows signed braking acceleration, and the force captions do not collide with the position/velocity captions.
+- The first visual attempt stopped because its generic assertion expected a separate fullscreen-readouts element that M01 does not render. The assertion was narrowed to M01’s actual title/formula/controls boxes, then the complete candidate run passed.
+
+### Reused evidence and limits
+
+- No mechanics or event code changed. Prior event-bracket and physical checks remain applicable by exact engine/preset source identity. The H14 view regression was added and passed on the candidate.
+- Chromium CSS viewport emulation was used. Physical displays and GPU measurements: **NOT_RUN**.
+- This closes M01 visual qualification only, not shared V4 acceptance.
+
+## Next batch: M08
+
+Start `mech-spring-separation` from this branch tip. Inspect the existing six-preset screenshots and motion evidence first; its engine, plugin, presets, and physics tests match the assigned baseline, so retain the valid physics proof unless a physics source change becomes necessary. Focus on spring/body scale, separation timing, vector semantics, labels, and interactions. Run the full 4-size × 2-theme × 2-mode matrix, actual dynamic playback/event checks, parameter/formula sync, camera/layer interaction, then update this handoff before proceeding to M04.
