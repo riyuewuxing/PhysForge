@@ -1,3 +1,4 @@
+import { isStockConstantForceTwoRod } from '../../../../simulations/em-induction-double-rod/stockConstantForce.js';
 import * as THREE from 'three';
 
 type Rect={left:number;right:number;top:number;bottom:number};
@@ -28,4 +29,13 @@ export function inductionOpeningSafeRect(w:number,h:number,panel:Rect|null,dock:
   // A docked panel or caption is already excluded from the real canvas.
   return {left:24,right:Math.min(w-24,overlaps(panel)?panel.left-16:w-24),top:88,
     bottom:Math.min(h-24,overlaps(dock)?dock.top-14:h-24,overlaps(hud)?hud.top-14:h-24)};
+}
+
+/** Stock passive unequal-rail and driven equal-rail E04 fit. User variants, authored cameras,
+ * returning studio poses and other induction presets are not re-framed. */
+export function isStockInductionTeachingOpening(p:Record<string,unknown>):boolean{
+  const scoped=(p.railWidth===1.2&&p.railWidth2===.6&&p.externalForce===0&&p.v1Initial===4)||isStockConstantForceTwoRod(p);
+  return scoped&&p.rodMode==='double'&&p.circuitLoad==='resistor'&&
+    p.magneticB===1.5&&p.mass1===2&&p.mass2===1&&p.resistorR===1.5&&p.rodResistance1===0.5&&
+    p.rodResistance2===0.5&&p.frictionMu===0&&p.inclineDeg===0&&p.v2Initial===0;
 }
