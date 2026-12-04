@@ -444,16 +444,33 @@ try {
   assert.equal(fbdLight.paint.texts.find(q => q.t.includes('mg ='))?.color, '#92400e', 'projector gravity contrast');
   if (spec.type === 'floor') assert.equal(fbdLight.paint.texts.find(q => q.t.includes('f_空 ='))?.color, '#9d174d', 'projector drag contrast');
 
-  // Comoving reference frame + ruler/protractor tools
-  const frameSel = page.getByTestId('btn-frame-toggle');
-  if (await frameSel.count()) {
-    await frameSel.click();
-    await settle();
-    await page.getByTestId('btn-step').click();
-    await settle();
-    await frameSel.click();
-    await settle();
-  }
+  // Actual reference selector and same-frame world-to-screen lock.
+  const beforeFollow = await peek();
+  await page.getByTestId('btn-tools-menu').click();
+  await page.getByTestId('select-reference-frame').selectOption('projectile-comoving');
+  await page.getByTestId('btn-tools-menu').click();
+  await settle();
+  const entry = await peek();
+  assert.deepEqual(entry.state,beforeFollow.state);
+  near(entry.view.scale,beforeFollow.view.scale,1e-9,'follow entry scale');
+  near(entry.view.offsetX,beforeFollow.view.offsetX,.01,'follow entry X');
+  near(entry.view.offsetY,beforeFollow.view.offsetY,.01,'follow entry Y');
+  assert.ok(entry.paint.texts.some(q=>q.t.startsWith('随动参考系锁定:')),'missing actual reference badge');
+  await page.getByTestId('btn-step').click();
+  await settle();
+  const afterFollow = await peek();
+  near(afterFollow.state.t-entry.state.t,1/60,1e-9,'follow step time');
+  const followPpm=.24*Math.min(entry.view.width,entry.view.height)*entry.view.scale;
+  near(afterFollow.view.scale,entry.view.scale,1e-9,'follow step scale');
+  near(afterFollow.view.offsetX+afterFollow.state.x*followPpm,entry.view.offsetX+entry.state.x*followPpm,.02,'follow projectile screen X');
+  near(afterFollow.view.offsetY-afterFollow.state.y*followPpm,entry.view.offsetY-entry.state.y*followPpm,.02,'follow projectile screen Y');
+  const followPhoto=await page.screenshot({path:`${out}/follow-step.png`});report.photos['follow-step.png']=hash(followPhoto);
+  await page.getByTestId('btn-tools-menu').click();
+  await page.getByTestId('select-reference-frame').selectOption('ground');
+  await page.getByTestId('btn-tools-menu').click();
+  await settle();
+  assert.deepEqual((await peek()).state,afterFollow.state);
+  report.follow={before:beforeFollow.view,entry:entry.view,after:afterFollow.view,entryState:entry.state,afterState:afterFollow.state};
   await page.getByTestId('btn-tool-ruler').click();
   await settle();
   const rulerPeek = await peek();
@@ -481,26 +498,36 @@ try {
   await page.waitForFunction(() => window.pfM04Peek()?.state.t === 0);
   await settle();
 
-  // Initial speed handle drag + non-default parameters
-  const initPeek = await peek();
-  const ppm = 0.24 * Math.min(initPeek.view.width, initPeek.view.height) * initPeek.view.scale;
-  const span = spec.mode === 'incline-flat'
-    ? (2 * 36 * Math.tan(rad(37))) / 9.8
-    : spec.mode === 'semicircle-trough'
-      ? Math.max(2 * (id === 'oblique-escape-rim' ? 1 : 2.5), (8 * Math.sin(rad(60))) ** 2 / 19.6)
-      : 64 / 9.8;
-  const angle = spec.mode === 'incline-flat' ? 0 : rad(id === 'semicircle-trough-hit' ? 0 : id === 'oblique-safety-envelope' ? 55 : 60);
-  const v0Val = id === 'flat-throw-onto-37deg' ? 6 : id === 'semicircle-trough-hit' ? 4 : 8;
-  const k = (0.13 * Math.max(span, 0.05)) / Math.max(v0Val, 1e-12);
-  const hWorldX = v0Val * Math.cos(angle) * k;
-  const hWorldY = v0Val * Math.sin(angle) * k;
-  const sx = box.x + 0.45 * initPeek.view.width + initPeek.view.offsetX + hWorldX * ppm;
-  const sy = box.y + 0.5 * initPeek.view.height + initPeek.view.offsetY - hWorldY * ppm;
-  await page.mouse.move(sx, sy);
+  // Independently project the real initial vector handle using the
+  // analytic initial geometry, and prove actual pointer hit/drag.
+  const handleAnchor=async()=>{
+    const p=await peek(),v=p.view,st=p.state,v0=st.speed;
+    const angle=Math.atan2(st.vy,st.vx),radius=id==='oblique-escape-rim'?1:2.5;
+    const maxX=spec.mode==='incline-flat'?2*v0*v0*Math.tan(rad(37))/9.8:spec.mode==='semicircle-trough'?2*radius:v0*v0/9.8;
+    const height=spec.mode==='incline-flat'?maxX*Math.tan(rad(37)):spec.mode==='semicircle-trough'?radius+v0*v0*Math.sin(angle)**2/19.6:v0*v0/19.6;
+    const raw=Math.max(maxX,height),span=Math.max(.05,(maxX+.32*raw)/1.30,(height+.34*raw)/1.33);
+    const k=.13*span/v0,ppm=.24*Math.min(v.width,v.height)*v.scale,rect=await canvas.boundingBox();
+    return {p,k,ppm,rect,x:rect.x+.45*v.width+v.offsetX+k*st.vx*ppm,y:rect.y+.5*v.height+v.offsetY-k*st.vy*ppm,angle,v0};
+  };
+  await enter();await page.setViewportSize({width:3840,height:2160});await settle();
+  const high=await handleAnchor();
+  await page.mouse.move(high.x+20,high.y);await settle();
+  const highPaint=(await peek()).paint.texts.find(q=>q.t.startsWith('v₀=')&&q.t.includes('m/s'));
+  assert.ok(highPaint?.font.includes('36px'),'4K actual launch handle hover failed '+JSON.stringify(highPaint));
+  const hp=await page.screenshot({path:`${out}/4k-launch-handle-hover.png`});report.photos['4k-launch-handle-hover.png']=hash(hp);
+  await exit();await page.setViewportSize({width:1280,height:720});await settle();
+  const low=await handleAnchor();
+  await page.mouse.move(low.x,low.y);await settle();
+  assert.ok((await peek()).paint.texts.some(q=>q.t.startsWith('v₀=')&&q.t.includes('m/s')&&q.font.includes('12px')),'real launch hover missing');
   await page.mouse.down();
-  await page.mouse.move(sx + 24, sy - (spec.mode === 'incline-flat' ? 0 : 12), { steps: 5 });
-  await page.mouse.up();
-  await settle();
+  await page.mouse.move(low.x+2*low.k*low.ppm*Math.cos(low.angle),low.y-2*low.k*low.ppm*Math.sin(low.angle));
+  await page.mouse.up();await settle();
+  const dragged=await peek();
+  assert.ok(dragged.state.speed>low.v0+.49,'real pointer drag did not change initial speed '+JSON.stringify({before:low.v0,after:dragged.state.speed}));
+  assert.equal(dragged.state.t,0);
+  near(Number(await page.getByTestId('param-slider-v0').inputValue()),dragged.state.speed,1e-6,'drag slider/readout sync');
+  report.handle={highPaint,before:low.v0,after:dragged.state.speed};
+  const dp=await page.screenshot({path:`${out}/actual-launch-handle-drag.png`});report.photos['actual-launch-handle-drag.png']=hash(dp);
 
   // Non-default parameter boundary
   await setSlider('v0', 10);

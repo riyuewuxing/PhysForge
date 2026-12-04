@@ -114,10 +114,10 @@ const LazyThreeStage = React.lazy(() =>
 );
 
 
-// Match the local classroom mark size only for the two audited model handles.
+// Match the local classroom mark size only for the audited model handles.
 // World positions and drag-to-parameter transforms remain unchanged.
 function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):number {
-  return modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
+  return modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'||modelId==='mech-projectile-coupling'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }
 
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
@@ -813,11 +813,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         frameOrigin = spec.getOrigin(drawState, pm, readDisplayedLayers());
       }
     }
-    // Only these four models use the entry-relative presentation translation.
+    // These audited mechanics models use entry-relative presentation translation.
     // The actual physical origin is still used for the reference-frame badge.
     // Explicit Story camera contracts and all other model paths stay unchanged.
     let projectionOrigin=frameOrigin;
-    const scoped=['mech-kinematics-chase','mech-dynamic-equilibrium','mech-spring-separation','mech-constrained-velocity','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable'].includes(p.meta.id)&&
+    const scoped=['mech-kinematics-chase','mech-dynamic-equilibrium','mech-spring-separation','mech-constrained-velocity','mech-projectile-coupling','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable'].includes(p.meta.id)&&
       frameId!=='ground'&&!requestedStoryDeckRef.current;
     if(!scoped) mechanicsFollowEntryRef.current=null;
     else if(drawState!==null&&Number.isFinite(frameOrigin.x)&&Number.isFinite(frameOrigin.y)){
@@ -2007,7 +2007,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // the host. Keep both idle and hover slots free for visible handles so
       // a hover does not cause the surrounding labels to jump.
       const hostLabelObstacles: LabelObstacle[] = [];
-      if((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation')&&!masked){
+      if((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||p.meta.id==='mech-projectile-coupling')&&!masked){
         const hm=classroomHandleMark(p.meta.id,vp),springHandle=p.meta.id==='mech-spring-separation';
         const box=(left:number,top:number,right:number,bottom:number)=>hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
         ctx.save();
@@ -2107,7 +2107,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
-          ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation')?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
+          ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||p.meta.id==='mech-projectile-coupling')?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
 
       // An acknowledgement is produced only after the real selector drawing call.
