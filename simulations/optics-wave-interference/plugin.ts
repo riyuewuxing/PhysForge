@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { waveOpticsPresets } from './presets.js';
 import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
 import {
@@ -288,10 +288,26 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     };
-    const label=(id:string,x:number,y:number,text:string,color=ink)=>{const q=m.toScreen(x,y);labels.push({id,x:q.x,y:q.y,text,color,font:'12px sans-serif'});};
+    // Opt in only from the real Newton fullscreen shell. Other optics,
+    // Story, studio and standalone canvases still use the original labels.
+    const newton=p.mode==='newtons-rings'
+      ? (viewport as Viewport & { o01NewtonClassroom?: { fontPx: number; obstacles: readonly LabelObstacle[] } }).o01NewtonClassroom
+      : undefined;
+    const labelFont=newton?.fontPx??12,labelH=Math.ceil(labelFont)+3;
+    const obstacles: LabelObstacle[]=newton?[...newton.obstacles]:[];
+    const labelPixel=(id:string,x:number,y:number,text:string,color=ink)=>{
+      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(newton?{height:labelH}:{})});
+    };
+    const label=(id:string,x:number,y:number,text:string,color=ink)=>{const q=m.toScreen(x,y);labelPixel(id,q.x,q.y,text,color);};
+    const exclude=(x0:number,y0:number,x1:number,y1:number,padX=2,padY=2)=>{
+      if(!newton)return;
+      const a=m.toScreen(x0,y0),b=m.toScreen(x1,y1);
+      obstacles.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:Math.abs(b.x-a.x)+2*padX,height:Math.abs(b.y-a.y)+2*padY});
+    };
     ctx.save();
     if(layers.has('apparatus')){
       const apparatus=makeOpticsApparatus(p);
+      if(newton)exclude(-2.18,.66,-.12,1.45);
       for(let i=0;i<apparatus.primitives.length;i++){
         const v=apparatus.primitives[i]!;
         if(v.kind==='line'){
@@ -314,7 +330,11 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       ctx.strokeStyle=projector?'#64748b':'#475569';ctx.lineWidth=1;ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
       if(isRing){
         const span=profile.max-profile.min,filtered=newtonDisplayNeedsFilter(p,profile.max,span/pattern.width,span/pattern.height);
-        label('ring-ruler',center,2.04,(filtered?'r≤':'视场半径 ')+profile.max.toFixed(1)+' mm · '+(p.halfWaveLoss?'中心暗':'中心亮')+(filtered?' · 显示滤波':''));
+        const caption=(filtered?'r≤':'视场半径 ')+profile.max.toFixed(1)+' mm · '+(p.halfWaveLoss?'中心暗':'中心亮')+(filtered?' · 显示滤波':'');
+        if(newton){
+          exclude(x0,y0,x1,y1);
+          labelPixel('ring-ruler',m.toX(center),a.y-labelH/2-4,caption);
+        }else label('ring-ruler',center,2.04,caption);
       }
       else if(p.mode==='thin-film-wedge'){label('thin-end',x0+.14,1.64,'x=0');label('thick-end',x1-.15,1.64,'20 mm');label('wedge-pattern',center,1.83,'等厚干涉俯视图');}
       else {label('angle-domain',center,1.83,'远场图样 · sin θ');label('angle-note',center,1.65,'非屏上距离');}
@@ -338,14 +358,30 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const display=averaged?bins.map(v=>({u:v.u,intensity:ringFiltered?filterNewtonDisplayMean(p,v.mean,profile.min+span*v.u,0,dx,0):v.mean})):profile.points;
       for(let i=0;i<display.length;i++){const v=display[i]!;const q=m.toScreen(-2+4*v.u,baseline+height*v.intensity);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}
       ctx.strokeStyle=accent;ctx.lineWidth=1.6;ctx.stroke();
-      label('profile-meaning',-1.22,.22,ringFiltered?'I/I₀ · 显示滤波 / 浅色物理极值':averaged?'I/I₀ · 像素均值 / 浅色极值':'I/I₀ · 中心截面');
+      const meaning=ringFiltered?'I/I₀ · 显示滤波 / 浅色物理极值':averaged?'I/I₀ · 像素均值 / 浅色极值':'I/I₀ · 中心截面';
+      if(newton){
+        exclude(-2,baseline,2,baseline+height,2,2);
+        labelPixel('profile-meaning',m.toX(-1.22),m.toY(baseline+height)-labelH/2-4,meaning);
+      }else label('profile-meaning',-1.22,.22,meaning);
       ctx.setLineDash([3,3]);for(const mark of profile.marks)line(-2+4*mark.u,baseline,-2+4*mark.u,baseline+height,projector?'#b45309':'#fbbf24');ctx.setLineDash([]);
       for(let i=0;i<profile.ticks.length;i++){const tick=profile.ticks[i]!;const x=-2+4*tick.u;line(x,baseline,x,baseline-.035,ink);label('tick-'+i,x,baseline-.11,tick.label);}
-      label('axis',0,-1.06,profile.axis);label('readout',.85,.22,opticsReadout(state,p),accent);
+      if(newton){
+        labelPixel('axis',m.toX(0),Math.min(m.toY(-1.06),m.toY(-1.28)-15-labelH/2-3),profile.axis);
+        if(pattern)labelPixel('readout',m.toX(.85),b.y+labelH/2+4,opticsReadout(state,p),accent);
+        else label('readout',.85,.22,opticsReadout(state,p),accent);
+      }else{
+        label('axis',0,-1.06,profile.axis);label('readout',.85,.22,opticsReadout(state,p),accent);
+      }
     }
     line(-1.6,-1.28,1.6,-1.28,projector?'#92400e':'#fbbf24',2);
-    label('wavelength-control-rail',0,-1.47,'波长 λ='+p.wavelengthNm+' nm',projector?'#92400e':'#fbbf24');
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    const wavelength='波长 λ='+p.wavelengthNm+' nm',waveInk=projector?'#92400e':'#fbbf24';
+    if(newton){
+      // The physical wavelength handle remains at its original anchor. Keep
+      // the profile axis and rail caption away from its entire hover lane.
+      exclude(-1.6,-1.28,1.6,-1.28,15,15);
+      labelPixel('wavelength-control-rail',m.toX(0),Math.max(m.toY(-1.47),m.toY(-1.28)+15+labelH/2+4),wavelength,waveInk);
+    }else label('wavelength-control-rail',0,-1.47,wavelength,waveInk);
+    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);ctx.restore();
   },
   formatFormulas: (state,p)=>{
     const m=state.metrics,phase=p.halfWaveLoss?'\\pi':'0';
