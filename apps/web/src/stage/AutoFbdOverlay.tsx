@@ -1,5 +1,5 @@
 import React from 'react';
-import type { CanvasLabel, ForceVectorItem, Viewport } from '@physforge/sim-sdk';
+import type { CanvasLabel, ForceVectorItem, LabelObstacle, Viewport } from '@physforge/sim-sdk';
 import { worldToScreen } from './ViewportController.js';
 
 interface AutoFbdOverlayProps {
@@ -9,6 +9,8 @@ interface AutoFbdOverlayProps {
   readonly showComponents: boolean;
   /** Optional common label pass for a model that supplies native labels. */
   readonly sharedLabels?: CanvasLabel[];
+  /** Opt-in obstacles from the actual painted force shafts. */
+  readonly sharedObstacles?: LabelObstacle[];
 }
 
 interface PlacedLabel {
@@ -97,6 +99,16 @@ export function renderAutoFbdToCanvas(
     }
 
     drawArrowHead(ctx, start.x, start.y, end.x, end.y, color);
+    if (props.sharedObstacles) {
+      // Short boxes follow the shaft rather than blocking its whole diagonal
+      // bounding rectangle. Include the head and the stroke clearance.
+      const steps = Math.max(1, Math.ceil(Math.hypot(dxPx, dyPx) / 7));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        props.sharedObstacles.push({x: start.x + t * dxPx, y: start.y + t * dyPx,
+          width: i === steps ? 20 : 12, height: i === steps ? 20 : 12});
+      }
+    }
 
     labels.push({
       id: item.id,

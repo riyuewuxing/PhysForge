@@ -6,8 +6,26 @@ import {execFileSync} from 'node:child_process';
 import {startDistServer,launchBrowser,selectPreset} from './visual-audit.mjs';
 
 const installPaint=()=>{
-  const proto=CanvasRenderingContext2D.prototype,paints=new WeakMap();
+  const proto=CanvasRenderingContext2D.prototype,paints=new WeakMap(),paths=new WeakMap();
   const isCanvas=c=>c.dataset.testid==='simulation-canvas';
+  // Observe actual Canvas paths rather than reconstructing the force from engine state.
+  for(const op of ['beginPath','moveTo','lineTo','stroke']){
+    const original=proto[op];
+    proto[op]=function(...a){
+      if(isCanvas(this.canvas)){
+        const c=this.canvas;
+        if(op==='beginPath')paths.set(this,[]);
+        else if(op==='moveTo'||op==='lineTo'){
+          const m=this.getTransform(),b=c.getBoundingClientRect(),sx=b.width/c.width,sy=b.height/c.height;
+          const p={x:(m.a*a[0]+m.c*a[1]+m.e)*sx,y:(m.b*a[0]+m.d*a[1]+m.f)*sy};
+          paths.get(this)?.push(p);
+        }else if(this.lineWidth===2.4&&paths.get(this)?.length===2){
+          paints.get(c)?.fbdShafts.push({points:paths.get(this).slice(),color:String(this.strokeStyle)});
+        }
+      }
+      return original.apply(this,a);
+    };
+  }
   for(const op of ['fillRect','strokeRect','fillText']){
    const original=proto[op];
    proto[op]=function(...a){
@@ -15,7 +33,7 @@ const installPaint=()=>{
      const c=this.canvas,m=this.getTransform(),b=c.getBoundingClientRect(),sx=b.width/c.width,sy=b.height/c.height;
      const point=(x,y)=>[(m.a*x+m.c*y+m.e)*sx,(m.b*x+m.d*y+m.f)*sy];
      const box=ps=>({l:Math.min(...ps.map(p=>p[0])),r:Math.max(...ps.map(p=>p[0])),u:Math.min(...ps.map(p=>p[1])),b:Math.max(...ps.map(p=>p[1]))});
-     if(op==='fillRect'&&a[0]===0&&a[1]===0&&Math.abs(a[2]*m.a-c.width)<2&&Math.abs(a[3]*m.d-c.height)<2)paints.set(c,{blocks:[],texts:[]});
+     if(op==='fillRect'&&a[0]===0&&a[1]===0&&Math.abs(a[2]*m.a-c.width)<2&&Math.abs(a[3]*m.d-c.height)<2)paints.set(c,{blocks:[],texts:[],fbdShafts:[]});
      const p=paints.get(c);
      if(p&&op==='strokeRect'&&['#38bdf8','#0369a1'].includes(String(this.strokeStyle).toLowerCase())){
       const [x,y,w,h]=a;p.blocks.push(box([point(x,y),point(x+w,y),point(x,y+h),point(x+w,y+h)]));
@@ -199,6 +217,20 @@ try{
  await enter();const force=page.getByTestId('btn-stage-fbd');
  const prev=await force.getAttribute('aria-pressed');if(prev!=='true')await force.click();await settle();
  const forceOn=await snap('compact-fbd');assert.equal(await force.getAttribute('aria-pressed'),'true');
+ assert.ok(forceOn.paint.fbdShafts.length>=2,'missing actual FBD strokes');
+ const phase=forceOn.labels.find(q=>/^(共速锁定|相对滑动)/u.test(q.t));
+ assert.ok(phase,'missing phase caption');
+ const intersections=[];
+ for(const shaft of forceOn.paint.fbdShafts){
+   const [a,b]=shaft.points;
+   const steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)));
+   for(let i=0;i<=steps;i++){
+     const x=a.x+(b.x-a.x)*i/steps,y=a.y+(b.y-a.y)*i/steps;
+     if(x>=phase.l-1&&x<=phase.r+1&&y>=phase.u-1&&y<=phase.b+1){intersections.push(shaft);break;}
+   }
+ }
+ report.fbdPhaseStrokeIntersections=intersections;
+ assert.equal(intersections.length,0,'painted FBD shaft crosses phase caption');
  if(prev!=='true')await force.click();await settle();await exit();
  assert.deepEqual((await peek()).state,frozen);
  report.interaction={zoom:zoom.view,pan:pan.view,recovered:recovered.view,blockLayer:true,vectorLayer:true,forceOn,unchangedState:true};

@@ -1861,6 +1861,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if (drawState !== null) {
       const layerSet = readDisplayedLayers();
       const contactSharedLabels: CanvasLabel[] | undefined = p.meta.id === 'mech-block-conveyor' && showFbd && !masked ? [] : undefined;
+      const contactFbdObstacles: LabelObstacle[] | undefined = contactSharedLabels ? [] : undefined;
       // M02's model labels must avoid the angle annotation painted below by
       // the host. Keep both idle and hover slots free for visible handles so
       // a hover does not cause the surrounding labels to jump.
@@ -2002,7 +2003,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             viewport: contactSharedLabels ? { ...vp, theme: currentTheme } : vp,
             frameOrigin: { x: 0, y: 0 },
             showComponents: showFbdComp,
-            ...(contactSharedLabels ? { sharedLabels: contactSharedLabels } : {})
+            ...(contactSharedLabels ? { sharedLabels: contactSharedLabels, sharedObstacles: contactFbdObstacles } : {})
           });
         }
         if (vectors.length !== fbdCountRef.current) {
@@ -2014,7 +2015,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         setFbdCount(0);
       }
 
-      if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height);
+      if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height, contactFbdObstacles);
 
       // V2 画布直操手柄渲染
       if (!masked && v2.getControlHandles) {
