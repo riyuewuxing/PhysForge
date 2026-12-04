@@ -1,0 +1,10 @@
+{
+  "scope": "E04 single-rod battery worksheet polarity and compact native force-label placement only",
+  "product": "4aaeb85f222daf8837404d7315f82d9692252678",
+  "ownerReceipt": "7c44cfa0d61b939fcde524ccfba7630600380154",
+  "run": 47402224254,
+  "archive": 15877862763,
+  "zipSha256": "e8d0303ffd20f3b6de82c877fcbe07e7bcc8094c304aa7129189aecf16aa63d5",
+  "svgSha256": "dded15bb985fbce14121c1a89dc4804593c35833e9ccecdaa52705816f432495",
+  "review": "Root checked CRC, original projector render before/after, and browser-exported SVG. Upper positive plate 26 vs lower plate 14 units, coherent with stock current direction. Compact visual moves local red Ampere text away from crosses, without removing marks, changing arrows, or altering engine physics. No strict claim. Separate shared fallback Auto-FBD speed-readout overlap remains open."
+}

@@ -564,8 +564,15 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const g=inductionDiagramGeometry(state,params),current=inductionDiagramCurrent(state,params).current;
     const primitives:DiagramPrimitive[]=g.rails.map(seg=>({kind:'line',x1:seg.start.x,y1:seg.start.y,x2:seg.end.x,y2:seg.end.y,strokeWidth:2}));
     for(const seg of [g.rod1,...(g.double?[g.rod2]:[])])primitives.push({kind:'line',x1:seg.start.x,y1:seg.start.y,x2:seg.end.x,y2:seg.end.y,strokeWidth:3});
-    if(!g.double)primitives.push({kind:'circuitElement',element:params.circuitLoad==='battery'?'battery':params.circuitLoad==='capacitor'?'capacitor':'resistor',
-      x1:g.x2,y1:-g.l1/2,x2:g.x2,y2:g.l1/2,label:params.circuitLoad==='battery'?'E':params.circuitLoad==='capacitor'?'C':'R'});
+    if(!g.double){
+      const battery=params.circuitLoad==='battery';
+      // The worksheet battery's first terminal draws the long (+) plate.
+      // The 2D circuit has that terminal on the upper (+y) rail; it stays
+      // there independently of the sign of the actual circuit current.
+      const firstTerminalY=battery?g.l1/2:-g.l1/2;
+      primitives.push({kind:'circuitElement',element:battery?'battery':params.circuitLoad==='capacitor'?'capacitor':'resistor',
+        x1:g.x2,y1:firstTerminalY,x2:g.x2,y2:-firstTerminalY,label:battery?'E':params.circuitLoad==='capacitor'?'C':'R'});
+    }
     for(const p of inductionFieldPoints(params))primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:params.magneticB>=0?'cross':'dot',radius:0.035});
     if(Math.abs(current)>0.02)for(const [index,seg] of g.currentGuides.entries()){
       if(index===1&&!g.double)continue;
@@ -624,6 +631,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const secondaryLabelSize=inductionSecondaryLabelSize(viewport.width,viewport.height);
     const secondaryLabelFont='600 '+secondaryLabelSize+'px system-ui, sans-serif';
     const labels: InductionLabel[] = [];
+    const isSingleBattery = params.rodMode==='single' && params.circuitLoad==='battery';
+    const batteryForceFieldMarks: InductionSafeRect[] = [];
     const capacitorWindow=inductionCapacitorWindowLabels(state,params,viewport);
     const obstacles: InductionSafeRect[]=[];
     const avoid=(x1:number,y1:number,x2:number,y2:number,pad:number)=>obstacles.push(inductionSegmentBox(x1,y1,x2,y2,pad));
@@ -638,8 +647,12 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       for(const p of inductionFieldPoints(params)){
         const q=m.toScreen(p.x,p.y);
         ctx.beginPath();
-        if(params.magneticB>=0){ctx.moveTo(q.x-4,q.y-4);ctx.lineTo(q.x+4,q.y+4);ctx.moveTo(q.x+4,q.y-4);ctx.lineTo(q.x-4,q.y+4);ctx.stroke();}
-        else{ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();}
+        if(params.magneticB>=0){
+          ctx.moveTo(q.x-4,q.y-4);ctx.lineTo(q.x+4,q.y+4);ctx.moveTo(q.x+4,q.y-4);ctx.lineTo(q.x-4,q.y+4);ctx.stroke();
+          // Keep every field mark visible; only the battery's force text
+          // needs to avoid these projected crosses at compact screen scales.
+          if(isSingleBattery)batteryForceFieldMarks.push(inductionSegmentBox(q.x-4,q.y-4,q.x+4,q.y+4,2));
+        }else{ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();}
       }
       ctx.restore();
       labels.push({id:'magnetic-field-label',x:center.x,y:capacitorWindow?.fieldY??m.toY(Math.max(g.l1,g.l2)/2)-(g.schematicStep?76:44),text:inductionFieldLabel(params.magneticB),color:palette.note,font:'600 '+fixedLabelSizes.field+'px system-ui, sans-serif'});
@@ -735,7 +748,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           y: forceY + (params.rodMode==='double'?18:-24),
           text: forceLabel,
           color: palette.force,
-          font: forceLabelFont
+          font: forceLabelFont,
+          ...(batteryForceFieldMarks.length?{localObstacles:batteryForceFieldMarks}:{})
         });
       }
       if (params.rodMode === 'double') {
