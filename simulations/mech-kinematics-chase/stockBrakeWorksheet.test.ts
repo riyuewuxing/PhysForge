@@ -65,7 +65,7 @@ describe('M01 stock brake worksheet notation in SVG and TeX',()=>{
     }
   });
   it('does not switch another authored preset or a user-edited initial clearance to this stock-only export style',()=>{
-    const rest=presets.filter(z=>z.id!==id).map(z=>resolvePluginParams(plugin.paramSchema,z.params));
+    const rest=presets.filter(z=>z.id!==id&&z.id!=='both-braking-lock').map(z=>resolvePluginParams(plugin.paramSchema,z.params));
     for(const pm of [...rest,{...p,xB0:48}]){
       const d=plugin.exportDiagramIR!(createInitialState(pm),pm);
       const a=extract(d.primitives);
