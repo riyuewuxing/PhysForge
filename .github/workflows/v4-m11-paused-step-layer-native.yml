@@ -1,0 +1,165 @@
+name: V4 M11 paused Step and reference-circle native controls only
+on:
+  push:
+    branches: ['cloud/verify-m11-paused-step-layer-a9160add']
+    paths:
+      - '.github/workflows/v4-m11-paused-step-layer-native.yml'
+      - 'scripts/requalification-m11-paused-step-layer-native.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  paused-f-controls-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.23.5
+      - name: Prove source locality and static test-only controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/verify-m11-paused-step-layer-a9160add
+          out="$GITHUB_WORKSPACE/artifacts/requalification-m11-paused-step-layer"
+          mkdir -p "$out"
+          printf 'PF_M11_PROOF_OUT=%s\n' "$out" >> "$GITHUB_ENV"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          base='3a7a96f542cde1c0ba9df330c2de3b4184eed154'
+          product='a9160add490c09fbf74e3e0fc2fbc1e208740469'
+          test "$(git merge-base "$base" HEAD)" = "$base"
+          diff -u <(printf '%s\n' '.github/workflows/v4-m11-paused-step-layer-native.yml' 'scripts/requalification-m11-paused-step-layer-native.mjs') \
+            <(git diff --name-only "$base" HEAD | LC_ALL=C sort)
+          git diff --exit-code "$base" "$product" -- pnpm-lock.yaml apps/web/src/components/SimulationStage.tsx simulations/mech-shm-resonance/plugin.ts simulations/mech-shm-resonance/bobStudioFit.ts simulations/mech-shm-resonance/bobStudioFit.test.ts
+          test "$(git rev-parse "$product:apps/web/src/components/SimulationStage.tsx")" = 3755de7ffb861ff30b1ee20e0e3ceaf2a18b9360
+          node --check scripts/requalification-m11-paused-step-layer-native.mjs
+          node scripts/requalification-m11-paused-step-layer-native.mjs --self-test --committed-tree > "$out/static-assertions.json"
+          sha256sum .github/workflows/v4-m11-paused-step-layer-native.yml scripts/requalification-m11-paused-step-layer-native.mjs > "$out/proof-source-sha256.txt"
+      - name: Download pinned extant dist after original successful build step (no rebuild)
+        shell: bash
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/pf-m11-bob-cycle-XXXXXX")"
+          url='https://api.github.com/repos/riyuewuxing/PhysForge/actions'
+          auth="Authorization: Bearer $GH_TOKEN"
+          api() { curl -fSs --proto '=https' --retry 1 --max-time 25 -H "$auth" -H 'X-GitHub-Api-Version: 2022-11-28' "$1" -o "$2"; }
+          zip() { curl -fSsL --proto '=https' --proto-redir '=https' --retry 1 --max-time 70 -H "$auth" -H 'X-GitHub-Api-Version: 2022-11-28' "$1" -o "$2"; }
+          api "$url/runs/47282658392" "$work/run.json"
+          api "$url/runs/47282658392/jobs?per_page=100" "$work/jobs.json"
+          api "$url/artifacts/15816229136" "$work/dist-api.json"
+          api "$url/artifacts/15785562503" "$work/fonts-api.json"
+          api "$url/runs/47284716901" "$work/bob-cycle-run.json"
+          api "$url/artifacts/15816948710" "$work/bob-cycle-artifact.json"
+          api "$url/runs/47286124220" "$work/g-run.json"
+          api "$url/artifacts/15817107781" "$work/g-artifact.json"
+          zip "$url/artifacts/15816229136/zip" "$work/dist.zip"
+          zip "$url/artifacts/15785562503/zip" "$work/fonts.zip"
+          python - "$work" "$PF_M11_PROOF_OUT" <<'PY'
+          import hashlib,io,json,pathlib,stat,sys,zipfile
+          work,out=map(pathlib.Path,sys.argv[1:])
+          def digest(b): return hashlib.sha256(b).hexdigest()
+          def readjson(s): return json.loads((work/s).read_bytes())
+          run=readjson('run.json')
+          assert (run['id'],run['status'],run['conclusion'],run['head_sha'])==(47282658392,'completed','failure','ee11c6039beb2e2410f6a3dd20b432f2a6d40abe')
+          jobs=readjson('jobs.json')['jobs']
+          job=[x for x in jobs if x['name']=='bob-native']
+          assert len(job)==1
+          for label in ('Build the exact untouched product under its Pages prefix','Seal the exact product as this run\'s archive'):
+              assert [s['conclusion'] for s in job[0]['steps'] if s['name']==label]==['success']
+          archives={}
+          for kind,aid,rid,name,sz,sha,n in (
+              ('dist',15816229136,47282658392,'m11-bob-studio-fit-exact-dist',20558209,'0b3d544263768eb76f1f199107f8bd711c348a6df8ec42a0a92a05d20e0b01c1',648),
+              ('fonts',15785562503,47230312704,'requalification-runner-fonts',None,'733c9bfd5a33f2de819501d80cfa597baf5ca3d2e46ec0a31cfb6bc34c245254',3),
+          ):
+              a=readjson(kind+'-api.json')
+              assert (a['id'],a['workflow_run']['id'],a['name'],a['digest'],a['expired'])==(aid,rid,name,'sha256:'+sha,False)
+              if kind=='dist': assert a['workflow_run']['head_sha']==run['head_sha']
+              raw=(work/(kind+'.zip')).read_bytes()
+              assert len(raw)==a['size_in_bytes'] and (sz is None or len(raw)==sz) and digest(raw)==sha
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  names=z.namelist()
+                  assert len(names)==len(set(names))==n and z.testzip() is None
+                  for row in z.infolist():
+                      p=pathlib.PurePosixPath(row.filename)
+                      assert not p.is_absolute() and '..' not in p.parts and '\\' not in row.filename
+                      assert not row.is_dir() and not stat.S_ISLNK(row.external_attr >> 16)
+                  z.extractall(work/kind)
+              archives[kind]={'id':aid,'bytes':len(raw),'sha256':sha,'crcEntries':n}
+          stamp=(work/'dist'/'t02-build-provenance.json').read_bytes()
+          assert digest(stamp)=='98ed605155381d860441ea7aa880d38d22d29be669fc8cf2138bc591f1ab804b'
+          assert json.loads(stamp)['source']=='a9160add490c09fbf74e3e0fc2fbc1e208740469'
+          fonts=work/'fonts'
+          assert digest((fonts/'NotoSansCJK-Regular.ttc').read_bytes())=='b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a'
+          assert (fonts/'LICENSE.txt').stat().st_size>100
+          # Pin the existing artifact without downloading/reviewing its A–F frames again.
+          old=readjson('bob-cycle-run.json')
+          arc=readjson('bob-cycle-artifact.json')
+          assert (old['id'],old['head_sha'],old['status'],old['conclusion'])==(47284716901,'08b10bc5f3b75322b03f30313ace95f12603d0e0','completed','failure')
+          fr_sha='d899a954638779040d62745ac53d3d63f050d04c650cd22bf305a55ba82e6a8b'
+          assert (arc['id'],arc['workflow_run']['id'],arc['size_in_bytes'],arc['digest'],arc['expired'])==(15816948710,47284716901,5008253,'sha256:'+fr_sha,False)
+          preserved={'run':old['id'],'activation':old['head_sha'],'conclusion':old['conclusion'],
+              'artifact':arc['id'],'bytes':arc['size_in_bytes'],'sha256':fr_sha,'scope':'A–F verified separately; no cycle rerun'}
+          g=readjson('g-run.json')
+          ga=readjson('g-artifact.json')
+          gsha='da9c3ded61122a74efe0aca409ff958e6f8385632280a05699fc85754ee410be'
+          assert (g['id'],g['head_sha'],g['status'],g['conclusion'])==(47286124220,'5809ab70812228fc54452346c94f1150ff68435c','completed','success')
+          assert (ga['id'],ga['workflow_run']['id'],ga['digest'],ga['expired'])==(15817107781,47286124220,'sha256:'+gsha,False)
+          gRecord={'run':g['id'],'head':g['head_sha'],'conclusion':g['conclusion'],'artifact':ga['id'],'sha256':gsha}
+          receipt={'preservedBobCycle':preserved,'pausedG':gRecord,'previousRun':{'id':run['id'],'head':run['head_sha'],'conclusion':run['conclusion'],'buildStep':'success'},
+              **archives,'provenance':json.loads(stamp),'noRebuild':True}
+          (out/'archive-input-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          PY
+          printf 'PF_M11_EXACT_DIST=%s\nPF_M11_EXACT_ZIP=%s\nPF_M11_NATIVE_WORK=%s\n' "$work/dist" "$work/dist.zip" "$work" >> "$GITHUB_ENV"
+      - name: Use only the pinned ordinary classroom fonts and Playwright core
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$PF_M11_NATIVE_WORK"
+          (cd "$work/fonts"; sha256sum -c SHA256SUMS)
+          dest="$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          install -Dm644 "$work/fonts/NotoSansCJK-Regular.ttc" "$dest"
+          fc-cache "$(dirname "$dest")"
+          chrome="$(command -v google-chrome)"
+          test -x "$chrome"
+          mkdir -p "$work/pw"
+          curl -fSsL --proto '=https' --proto-redir '=https' --retry 1 --max-time 30 \
+            'https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.1.tgz' -o "$work/pw.tgz"
+          pin='hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw=='
+          grep -Fq "sha512-$pin" pnpm-lock.yaml
+          node --input-type=module - "$work/pw.tgz" "$pin" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          assert.equal(createHash('sha512').update(readFileSync(process.argv[2])).digest('base64'),process.argv[3]);
+          JS
+          tar --no-same-owner --no-same-permissions -xf "$work/pw.tgz" -C "$work/pw"
+          test -f "$work/pw/package/index.mjs"
+          {
+            "$chrome" --version
+            node --version
+            printf 'playwright-core 1.65.1 sha512-%s\n' "$pin"
+            fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          } > "$PF_M11_PROOF_OUT/browser-environment.txt"
+          printf 'PHYSFORGE_CHROME=%s\nPHYSFORGE_PLAYWRIGHT_ENTRY=%s\nPF_M11_FONT_PATH=%s\n' "$chrome" "$work/pw/package/index.mjs" "$dest" >> "$GITHUB_ENV"
+      - name: Observe only one native Step and same-held-state referenceCircle off/on
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          node scripts/requalification-m11-paused-step-layer-native.mjs | tee "$PF_M11_PROOF_OUT/console.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v4-M11-paused-step-reference-layer-a9160add
+          path: artifacts/requalification-m11-paused-step-layer/
+          if-no-files-found: warn
+          retention-days: 14
