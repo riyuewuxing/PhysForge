@@ -20,7 +20,7 @@ import { b4AtwoodStudioHudLanes, isB4AtwoodNarrowStudio } from '../stage/b4Atwoo
 import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL, onB4ClassroomHanReady } from '../stage/b4ClassroomHan.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
 import { b4CollisionMassesFit,fitB4CollisionCompactCamera } from '../stage/b4CollisionCamera.js';
-import { b4CollisionInboardLane,b4PaintedBlockBox,layoutB4CollisionMassCaption } from '../../../../simulations/mech-free-sandbox/cradleLabelLayout.js';
+import { b4CollisionInboardLane,b4PaintedBlockBox,cradleVelocityFontPx,layoutB4CollisionMassCaption } from '../../../../simulations/mech-free-sandbox/cradleLabelLayout.js';
 import type { KinematicsChaseParams,KinematicsChaseState } from '../../../../simulations/mech-kinematics-chase/engine.js';
 import type { ChaseSafeRect } from '../../../../simulations/mech-kinematics-chase/plugin.js';
 type ChaseStagePlugin=typeof import('../../../../simulations/mech-kinematics-chase/plugin.js').mechKinematicsChasePlugin;
@@ -549,6 +549,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const b1BackgroundOcclusionsRef = useRef<NonNullable<Viewport['backgroundSymbolOcclusions']>>([]);
   const chaseSafeRef=useRef<{key:string;safe:ChaseSafeRect}|null>(null);
   const cradleSafeRef=useRef<{key:string;safe:CradleSafeRect;collisionFixed:boolean}|null>(null);
+  const cradleStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const constrainedFitKeyRef=useRef('');
   const rollingFitKeyRef=useRef('');
   const relativityFitKeyRef=useRef('');
@@ -1026,12 +1027,29 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+    const cradleDeck=p.meta.id==='builder-mechanics-lab'?requestedStoryDeckRef.current:null;
+    const cradleBeat=cradleDeck&&cradleDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const cradleWideStory=!!cradleDeck&&cradleDeck.id==='builder-mechanics-lab:presets'&&
+      cradleBeat?.id==='newtons-cradle-chain'&&cradleBeat.simAction==='reset-pause'&&!cradleBeat.camera&&
+      pm.scenario==='newtons-cradle'&&pm.restitution===1&&pm.friction===0&&pm.gravity===9.8&&
+      viewportRef.current.width>=1400&&viewportRef.current.height>=800&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const oldCradleStory=cradleStockStoryCameraRef.current;
+    if(oldCradleStory&&(!cradleWideStory||cameraRef.current!==oldCradleStory.applied)){
+      cradleStockStoryCameraRef.current=null;
+      if(p.meta.id==='builder-mechanics-lab'&&cameraRef.current===oldCradleStory.applied&&
+        !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldCradleStory.original;baseScaleRef.current=oldCradleStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldCradleStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldCradleStory.original.scale/Math.max(1e-6,oldCradleStory.zoomBase)));
+      }
+    }
     const cradleAutomatic=p.meta.id==='builder-mechanics-lab'&&(pm.scenario==='newtons-cradle'||pm.scenario==='elastic-collision')&&
-      !userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      !userTransformedViewRef.current&&(!requestedStoryDeckRef.current||cradleWideStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(cradleAutomatic&&drawState!==null){
       const cur=latestRef.current,v=viewportRef.current;
       const bodies=(drawState as SandboxState).bodies;
-      const key=JSON.stringify([pm.scenario,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce]);
+      const key=JSON.stringify([pm.scenario,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce,cradleWideStory]);
       const fresh=cradleSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1042,8 +1060,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const fallbackRight=v.width-(cur.presentationMode?Math.min(320,v.width*.38)+24:284)-16;
         const fallbackBottom=v.height-(cur.presentationMode?100:180);
         const right=docked?v.width-28:cur.presentationMode||cur.rightSidebarOpen?Math.min(fallbackRight,panel&&panel.width>0?panel.left-box.left-16:fallbackRight):v.width-26;
-        const bottom=docked?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(fallbackBottom,dock&&dock.height>0?dock.top-box.top-14:fallbackBottom):v.height-76;
-        const safe={left:28,right,top:docked?28:cur.presentationMode?90:28,bottom};
+        const baselineBottom=docked?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(fallbackBottom,dock&&dock.height>0?dock.top-box.top-14:fallbackBottom):v.height-76;
+        const hud=cradleWideStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=cradleWideStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=cradleWideStory?Math.min(baselineBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):baselineBottom;
+        const top=cradleWideStory?Math.max(90,title?.height?title.bottom-box.top+1:90):docked?28:cur.presentationMode?90:28;
+        const safe={left:28,right,top,bottom};
         const fixed=pm.scenario==='elastic-collision'?fitB4CollisionCompactCamera(bodies,v,safe,docked):null;
         cradleSafeRef.current={key,safe,collisionFixed:fixed!==null};
         if(fixed){
@@ -1057,12 +1079,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(framing.collisionFixed&&!b4CollisionMassesFit(bodies,viewportRef.current,safe))framing.collisionFixed=false;
       if(!framing.collisionFixed){
         const live=viewportRef.current;
-        ctx.save();ctx.font='bold 13px system-ui, sans-serif';
+        ctx.save();
+        const labelPx=pm.scenario==='newtons-cradle'?cradleVelocityFontPx(live.width,live.height):13;
+        ctx.font=`bold ${labelPx}px system-ui, sans-serif`;
         const halfWidth=Math.max(0,...bodies.filter(b=>b.dynamic).map(b=>ctx.measureText(b.label+' vₓ='+b.vx.toFixed(2)+' m/s').width/2));
         ctx.restore();
-        if(!cradleBodiesFit(bodies,live,safe,halfWidth)){
-          const next=fitCradleCamera(bodies,live,safe,halfWidth);
+        if((cradleWideStory&&fresh)||!cradleBodiesFit(bodies,live,safe,halfWidth)){
+          const next=fitCradleCamera(bodies,live,safe,halfWidth,cradleWideStory?{left:-5.35,right:6.7,bottom:-2.2}:undefined);
           if(next){
+            if(cradleWideStory){const owner=cradleStockStoryCameraRef.current;cradleStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
             cameraRef.current=next;viewportRef.current=next;
             if(fresh)baseScaleRef.current=next.scale;
             setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));

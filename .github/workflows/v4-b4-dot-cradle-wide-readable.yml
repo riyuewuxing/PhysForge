@@ -1,0 +1,43 @@
+name: V4 B4 native cradle wide velocity ink
+on:
+  push:
+    branches: ['cloud/v4-dot-b4-cradle-wide-readable', 'cloud/v4-visual-requalification-t02-dot']
+    paths: ['.github/workflows/v4-b4-dot-cradle-wide-readable.yml', 'scripts/dot-b4-cradle-wide-readable.mjs', 'docs/v4-b4-cradle-dot-strict-cloud-closure.json']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run apps/web/src/stage/cradleCamera.test.ts simulations/mech-free-sandbox/cradleLabelLayout.test.ts
+      - name: One subpath build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Native cradle scene, exact generated beat and after rail
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node scripts/dot-b4-cradle-wide-readable.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b4-cradle-wide-readable
+          path: artifacts/b4-cradle-wide-readable/
+          retention-days: 21
+          if-no-files-found: warn
