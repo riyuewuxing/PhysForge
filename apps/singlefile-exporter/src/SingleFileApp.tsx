@@ -67,6 +67,7 @@ interface SnapshotFrame {
 }
 
 const FIXED_DT = 1 / 240;
+const B4_STANDALONE_HAN_FAMILY = 'PhysForge B4 Standalone Han';
 const SNAPSHOT_INTERVAL = 1 / 60;
 const MAX_SNAPSHOTS = 2400;
 // Capability detection avoids embedding an unrelated model ID into every
@@ -279,6 +280,7 @@ export const SingleFileApp: React.FC = () => {
 
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const b4StandaloneHanRef = useRef<string | undefined>(undefined);
   const uplotWrapRef = useRef<HTMLDivElement | null>(null);
   const circuitScopeEmptyRef = useRef<HTMLDivElement | null>(null);
   const uplotRef = useRef<uPlot | null>(null);
@@ -471,7 +473,13 @@ export const SingleFileApp: React.FC = () => {
         targetPlugin.renderCanvas(ctx,drawState,pm,{...vp,theme:th,observationFrameId,offsetX:vp.offsetX-origin.x*ppm,offsetY:vp.offsetY+origin.y*ppm},layerSet);
         if(frame)canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:observationFrameId,frameOrigin:origin,...obs});
       }else if(inductionScope)targetPlugin.renderCanvas(ctx,drawState,pm,{...vp,theme:th,...{inductionLabelSafe:{left:26,right:vp.width-26,top:28,bottom:vp.height-28}}},layerSet);
-      else targetPlugin.renderCanvas(ctx, drawState, pm, measuredScope||opticalSlice||transformerSlice||waveOpticsSlice||thermoSlice||quantumSlice||atomicSlice||(regenSlice&&pm.mode==='regen-brake')?{...vp,theme:th}:vp, layerSet);
+      else {
+        const sceneViewport = mechanicsSlice && b4StandaloneHanRef.current
+          ? { ...vp, b4StatusFontFamily: b4StandaloneHanRef.current }
+          : measuredScope||opticalSlice||transformerSlice||waveOpticsSlice||thermoSlice||quantumSlice||atomicSlice||(regenSlice&&pm.mode==='regen-brake')
+            ? { ...vp, theme: th } : vp;
+        targetPlugin.renderCanvas(ctx, drawState, pm, sceneViewport, layerSet);
+      }
       if(regenSlice&&pm.mode==='regen-brake'&&frame)canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(nuclearSlice&&frame)canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(atomicSlice&&frame)canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
@@ -721,6 +729,21 @@ export const SingleFileApp: React.FC = () => {
     const ro = new ResizeObserver(updateSize);
     ro.observe(box);
     return () => ro.disconnect();
+  }, []);
+
+  // The exported target is immutable. On real embedded-face readiness, repaint
+  // the current snapshot once even when the regular animation loop is paused.
+  useEffect(() => {
+    if (targetPlugin.meta.id !== 'builder-mechanics-lab' ||
+        !document.getElementById('pf-b4-standalone-han-style') || !document.fonts) return;
+    let cancelled = false;
+    void document.fonts.load(`bold 13px ${JSON.stringify(B4_STANDALONE_HAN_FAMILY)}`, '引擎状态').then((faces) => {
+      if (cancelled || b4StandaloneHanRef.current || !faces.some((face) => face.status === 'loaded' &&
+          face.family.trim().replace(/^["']|["']$/g, '') === B4_STANDALONE_HAN_FAMILY)) return;
+      b4StandaloneHanRef.current = B4_STANDALONE_HAN_FAMILY;
+      drawCanvas();
+    }, () => { /* Keep the existing system fallback if the embedded face cannot load. */ });
+    return () => { cancelled = true; };
   }, []);
 
   useEffect(() => {
