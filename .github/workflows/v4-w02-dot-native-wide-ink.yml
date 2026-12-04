@@ -1,0 +1,43 @@
+name: V4 W02 scaled native single-slit wide ink
+on:
+  push:
+    branches: ['cloud/v4-w02-dot-single-slit-wide-ink']
+    paths: ['.github/workflows/v4-w02-dot-native-wide-ink.yml', 'scripts/dot-w02-native-wide-ink.mjs', 'apps/web/src/components/SimulationStage.tsx']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run simulations/wave-2d-ripple-fdtd/singleSlitWideInk.test.ts simulations/wave-2d-ripple-fdtd/singleSlitGridCaption.test.ts simulations/wave-2d-ripple-fdtd/diagram.test.ts
+      - name: One subpath build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Exact generated Story profile and adjacent negative
+        timeout-minutes: 3
+        env:
+          PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH: /usr/bin/google-chrome
+        run: node scripts/dot-w02-native-wide-ink.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w02-native-wide-ink
+          path: artifacts/w02-native-wide-ink/
+          retention-days: 21
+          if-no-files-found: warn
