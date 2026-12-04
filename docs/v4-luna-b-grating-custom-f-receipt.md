@@ -47,7 +47,7 @@ Actual [run 47411906561](https://github.com/riyuewuxing/PhysForge/actions/runs/4
 | `after-d10-N6-file-original.png` | `3a3f79dba05995fa299cac3484698a33cac0f17afa4d271c01bb9eb8b8a5423d` |
 | `after-N1-file-original.png` | `42c43b05dec73dc7ff14f60d3c3c4be2f54a7b25bd6e14baf8b2bc516837c886` |
 
-Stock and the two explicitly authorized negatives are exact **whole raw Canvas RGBA** matches (same 940×587 Canvas, exact state, renderer labels/trace and input raster), not new controls or optical audits:
+Stock and the two explicitly authorized negatives are exact **whole raw Canvas RGBA** matches (same 940×587 Canvas, exact state and input raster; the two negatives also match the recorded renderer labels and stroke trace). These are not new controls or optical audits:
 
 - Stock a4/d12/N6 Canvas SHA `122a2211e097ba1e84bc5e1a09fbb67b933148eb9520478c82d42ca0222ffa56`, same retained stock readouts and raster.
 - Zero-contact Canvas SHA `0a1278093fa3d1eb7050d6bb912d665e22cead9b5760025ffe8abbf2f660b5cf`; dense Newton Canvas SHA `d1002b791a2aac9ace4e0dcd70e00430f707b0a1be35a5ed43bdbe324acd04fa`.
