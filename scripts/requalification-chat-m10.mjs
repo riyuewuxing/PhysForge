@@ -70,7 +70,7 @@ try{
   const labels=p.paint.texts.filter(q=>/^(M[₁₂]?$|L[1-5]$|v$|Δv[12]$|虚线：|共转系 ·|局部视野)/u.test(q.t));
   const issues=[];for(const q of [ball,...labels]){if(q.l<0||q.u<0||q.r>p.css[0]||q.b>p.css[1])issues.push([q.t,'clip']);for(const o of p.overlays)if(overlap(q,o))issues.push([q.t,o.id])}
   for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++)if(overlap(labels[i],labels[j]))issues.push([labels[i].t,labels[j].t]);
-  assert.ok(!issues.some(x=>x[0]==='satellite'),tag+' actual satellite covered '+JSON.stringify(issues));
+  assert.equal(issues.length,0,tag+' actual rendered label/satellite obstruction '+JSON.stringify(issues));
   return {...p,labels,issues,file:f};
  };
  const theme=async target=>{if(await page.locator('html').getAttribute('data-theme')===target)return;const menu=page.getByTestId('btn-tools-menu');if(!await page.getByTestId('tools-menu').isVisible())await menu.click();await page.getByTestId('btn-theme').click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t,target);if(await page.getByTestId('tools-menu').isVisible())await menu.click();await settle()};

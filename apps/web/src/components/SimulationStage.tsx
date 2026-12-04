@@ -1956,7 +1956,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // (left 68px, top 24px, formula width min(320px,38vw), right 24px).
       const presentationReadoutArea = p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
-        : p.meta.id === 'stse-gravity-assist-rendezvous' ? orbitReadoutLaneRef.current : collisionReadoutLane;
+        : (p.meta.id === 'stse-gravity-assist-rendezvous' || p.meta.id === 'astro-orbital-mechanics') ? orbitReadoutLaneRef.current : collisionReadoutLane;
       // The normalized M11 reference circle is not physical apparatus. In
       // Bob-follow studio only, offer a measured, unobstructed HUD lane.
       // The effective world transform above still owns every physical point.
@@ -2789,7 +2789,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   // Recompute the readout lane when the real classroom chrome moves or
   // changes size, not during the animation loop.
   useEffect(() => {
-    if (!orbitCompareStage || showThree) return;
+    if ((!orbitCompareStage && plugin.meta.id !== 'astro-orbital-mechanics') || showThree) return;
     const canvas=canvasRef.current;
     const shell=canvas?.closest('[data-testid="app-shell"]');
     if(!canvas||!shell)return;
@@ -2809,7 +2809,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(panel)observer.observe(panel);
     update();
     return ()=>{observer.disconnect();orbitReadoutLaneRef.current=undefined;};
-  },[orbitCompareStage,showThree,presentationMode,rightSidebarOpen]);
+  },[orbitCompareStage,plugin.meta.id,showThree,presentationMode,rightSidebarOpen]);
 
   // Only B1's decorative field marks use these measured host-control rectangles.
   // Observe layout changes, not the physics/render loop; a paused canvas also redraws.

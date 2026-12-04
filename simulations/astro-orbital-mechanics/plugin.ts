@@ -393,6 +393,9 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
     const m = createWorldMapper(viewport);
     const baseViewScale = (0.42 / 0.24) / baseExtent;
     const mark=classroomMarkScale(viewport.width,viewport.height),fontPx=Math.round(14*mark);
+    // The shell owns the title/formula layout. Reserve the measured lane, not a fixed 94px baseline.
+    const legendX=Math.max(18,viewport.presentationReadoutArea?.left??18);
+    const legendY=Math.max(94,(viewport.presentationReadoutArea?.top??0)+fontPx);
     const markerRadius = (pixels: number) => Math.max(pixels*mark,Math.min(pixels*mark*1.5,m.len(pixels / (Math.min(viewport.width, viewport.height) * 0.24 * baseViewScale))));
     const labels:CanvasLabel[]=[],obstacles:LabelObstacle[]=[];
     const circleObstacle=(x:number,y:number,r:number)=>obstacles.push({x,y,width:2*r+8*mark,height:2*r+8*mark});
@@ -477,7 +480,7 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
         if(guide.closed)ctx.closePath();ctx.stroke();ctx.setLineDash([]);
         ctx.font=`${fontPx}px sans-serif`;ctx.fillStyle=paper?'#334155':'#94a3b8';ctx.textAlign='left';ctx.textBaseline='alphabetic';
         const legend=(guide.kind==='transfer'?'虚线：解析转移半椭圆':guide.kind==='clipped'?'虚线：解析轨道（有限显示范围）':'虚线：解析轨道')+' · 实线：真实积分轨迹'+(guide.kind==='transfer'?' · 点火箭头仅示方向':'');
-        ctx.fillText(legend,18,94);obstacles.push({x:18+ctx.measureText(legend).width/2,y:94-fontPx/2,width:ctx.measureText(legend).width+8,height:fontPx+10});
+        ctx.fillText(legend,legendX,legendY);obstacles.push({x:legendX+ctx.measureText(legend).width/2,y:legendY-fontPx/2,width:ctx.measureText(legend).width+8,height:fontPx+10});
       }
       if (params.mode === 'hohmann-transfer') {
         ctx.strokeStyle = paper?'#94a3b8':'rgba(148,163,184,0.55)';
@@ -536,8 +539,8 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
         ctx.beginPath();ctx.arc(p.x,p.y,markerRadius(8),0,Math.PI*2);ctx.stroke();
         drawArrow(burn.x,burn.y,burn.dx*.45,burn.dy*.45,paper?'#b45309':'#fb923c','Δv'+burn.index);
       }
-      if(useCorotating){ctx.font=`${fontPx}px sans-serif`;ctx.fillStyle=paper?'#475569':'#94a3b8';ctx.textAlign='left';ctx.textBaseline='alphabetic';const legend='共转系 · 实线为各历史点按自身时刻转换';ctx.fillText(legend,18,94);obstacles.push({x:18+ctx.measureText(legend).width/2,y:94-fontPx/2,width:ctx.measureText(legend).width+8,height:fontPx+10});}
-      if(params.mode==='kepler-ellipse'&&!(orbitAnalyticalGuide(params)?.closed)){const origin=m.toScreen(0,0);if(origin.x<0||origin.x>viewport.width||origin.y<0||origin.y>viewport.height){ctx.font=`${fontPx}px sans-serif`;ctx.fillStyle=paper?'#475569':'#94a3b8';ctx.fillText('局部视野 · 中心天体在画面外',18,94+fontPx+8);}}
+      if(useCorotating){ctx.font=`${fontPx}px sans-serif`;ctx.fillStyle=paper?'#475569':'#94a3b8';ctx.textAlign='left';ctx.textBaseline='alphabetic';const legend='共转系 · 实线为各历史点按自身时刻转换';ctx.fillText(legend,legendX,legendY);obstacles.push({x:legendX+ctx.measureText(legend).width/2,y:legendY-fontPx/2,width:ctx.measureText(legend).width+8,height:fontPx+10});}
+      if(params.mode==='kepler-ellipse'&&!(orbitAnalyticalGuide(params)?.closed)){const origin=m.toScreen(0,0);if(origin.x<0||origin.x>viewport.width||origin.y<0||origin.y>viewport.height){ctx.font=`${fontPx}px sans-serif`;ctx.fillStyle=paper?'#475569':'#94a3b8';ctx.fillText('局部视野 · 中心天体在画面外',legendX,legendY+fontPx+8);}}
 
     }
 
