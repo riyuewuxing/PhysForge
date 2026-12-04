@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "verdict": "SCOPED_M11_STOCK_STORY_PAUSED_BROWSER_PASS",
+  "source": "65148ef5a044209cc66c7b5c9f153c6cbb6ea059",
+  "harness": "5a8059d3584440ed682b05c3cec54916f6cba40e",
+  "run": 47256404081,
+  "chrome": "158.0.8127.88",
+  "build": {
+    "run": 47255868071,
+    "artifact": 15802534949,
+    "distSha256": "ae4360ed8afc71d73aa7dc5b8fd9a1d23de6e5b117fd50a0442695587e83d011"
+  },
+  "archiveVerification": "Raw ZIP SHA+CRC matched each Actions record. All 4 actual original PNGs matched standalone file hashes, dimensions and bytes; reviewed rendered images directly.",
+  "compact": {
+    "artifact": 15804675643,
+    "zipSha256": "a51f3d19891f610558311b4f37b7740419fe0bf7379e0e46475b1fa307b5029b",
+    "reportSha256": "9f39eca230962d08020077859e1d1f413da9a9dc7d78465317cc1f9d8335081f",
+    "viewport": [
+      1024,
+      576,
+      2
+    ],
+    "held60": {
+      "rodCssBefore": 124.704,
+      "rodCssAfter": 183.7864077669896,
+      "cardCssTopBefore": 48.28359985,
+      "cardCssTopAfter": 114.16019439697266,
+      "cardTitleClearanceCssRecorded": 37.56019439697266,
+      "cardTextCss": 10.540690779685974,
+      "numericTextCss": 9.729868412017822
+    },
+    "held2": {
+      "rodCss": 179.77207977207968
+    },
+    "trustedTransitions": [
+      "real click full-screen",
+      "real click Story",
+      "ArrowRight 2°→60°",
+      "ArrowLeft 60°→2°",
+      "Escape"
+    ],
+    "pixels": "Canvas pivot, rod, bob, normalized circle projection point, title/amplitude/projection ink. An analytic full release envelope bound calibrated to measured sample is not a newly recorded video."
+  },
+  "standard": {
+    "artifact": 15803964550,
+    "zipSha256": "4817e55a431ba7cab2cc4a5e4c8d573710b940265c4c11669f3df9ca29b6fe41",
+    "reportSha256": "4e40d084ebbbee64ff5130b776629c932f79d138e7614acff1c18cfc747dcccc",
+    "viewport": [
+      2560,
+      1440,
+      1
+    ],
+    "scope": "Single 60° Story and direct paused compatibility sample, visible geometry/ink; not universal design signoff.",
+    "storyRodCss": 364.89599999999996,
+    "directRodCss": 552.8746966019413
+  },
+  "reused": {
+    "priorTwoRealMotionRun": 47250543868,
+    "priorTrustedControlRun": 47252645242
+  },
+  "outstanding": [
+    "Bob-follow card clipping from previous run remains separate.",
+    "No new continuous move/tape, no full theme/hardware or visual readability signoff; compact numeric card text remains about 9.7 CSS px.",
+    "No broader strict model promotion; no main merge/release."
+  ]
+}
