@@ -78,7 +78,7 @@ export function turntableDiagram(s:ConicalTurntableState,p:ConicalTurntableParam
       const q=s.terminal==='edge-a'?s.a:s.terminal==='edge-b'?s.b:{x:(s.a.x+s.b.x)/2,y:(s.a.y+s.b.y)/2};
       dot(q,.15*R,'event','always',false);txt({x:0,y:-1.1*R},s.terminal==='slack'?'张力归零 · 停于松绳边界':'盘边事件 · 接触模型停止','event','always');
     }else txt({x:0,y:-1.1*R},s.slippingOut?'二维滑移 · 精确库仑摩擦':'共转静摩擦 · 向内为正','ink','always');
-    txt({x:0,y:-1.36*R},'rA='+p.radiusA.toFixed(1)+' m · rB='+p.radiusB.toFixed(1)+' m','ink','turntable');
+    txt({x:0,y:-1.36*R},'实时 rA='+s.rA.toFixed(2)+' m · rB='+s.rB.toFixed(2)+' m','ink','turntable');
     if(opts?.showVelocityVectors!==false&&s.slippingOut){
       const u=[{x:s.va.x+p.omega*s.a.y,y:s.va.y-p.omega*s.a.x},{x:s.vb.x+p.omega*s.b.y,y:s.vb.y-p.omega*s.b.x}],k=.38*R/Math.max(.1,...u.map(q=>Math.hypot(q.x,q.y)));
       for(const [i,a] of [s.a,s.b].entries()){const f=u[i]!;if(Math.hypot(f.x,f.y)>1e-6)arrow(a,f,k,i===0?'u_A':'u_B','velocity','construction');}
@@ -86,7 +86,7 @@ export function turntableDiagram(s:ConicalTurntableState,p:ConicalTurntableParam
     const q=staticForceSweep(p),x0=1.46*R,x1=3.68*R,y0=-.72*R,y1=.72*R,yr=Math.max(1,q.yMax-q.yMin),bottom=q.yMin-.10*yr,top=q.yMax+.10*yr;
     const at=(x:number,y:number):Point=>({x:x0+(x1-x0)*x/q.xMax,y:y0+(y1-y0)*(y-bottom)/(top-bottom)});
     line({x:x0,y:y0},{x:x0,y:y1},'plot-axis','sweep');line(at(0,0),at(q.xMax,0),'plot-axis','sweep');
-    txt({x:(x0+x1)/2,y:1.10*R},'静态可行域 · f,T–ω²','ink','sweep');
+    txt({x:(x0+x1)/2,y:1.10*R},'初始半径下静态可行域 · f,T–ω²','ink','sweep');
     txt({x:x0,y:y1+.12*R},'N','ink','sweep');txt({x:x0-.15*R,y:at(0,0).y},'0','ink','sweep');
     txt({x:x0-.15*R,y:at(0,q.yMax).y},q.yMax.toFixed(1),'ink','sweep');
     if(q.yMin<0)txt({x:x0-.15*R,y:at(0,q.yMin).y},q.yMin.toFixed(1),'ink','sweep');

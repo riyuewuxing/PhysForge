@@ -348,3 +348,22 @@ it('keeps an inclined point-mass block legible at compact classroom size',()=>{
   expect(block?.kind).toBe('block');if(block?.kind!=='block')throw Error('missing block');
   expect(block.width).toBe(.55);expect(block.height).toBe(.42);
 });
+
+it('retains signed actual contact force and phase in the live numeric readout',()=>{
+  const model=mechBlockConveyorPlugin;
+  const cases=[
+    {params:baseParams,time:0,phase:'滑动摩擦',force:4.9},
+    {params:baseParams,time:3,phase:'静摩擦',force:0},
+    {params:{...baseParams,inclineDeg:37,beltVelocity:-4},time:0,phase:'滑动摩擦',force:-.25*2*CLASSROOM_GRAVITY*Math.cos(degToRad(37))},
+    {params:{...baseParams,systemMode:'plank' as const,externalForcePlank:6,muBlockCarrier:.8,muGround:0},time:.5,phase:'静摩擦',force:2}
+  ];
+  for(const {params,time,phase,force} of cases){
+    const state=stepBlockConveyor(createInitialState(params),params,time).nextState;
+    const row=model.formatFormulas!(state,params).find(x=>x.id==='m05-force');
+    expect(state.frictionOnBlockN).toBeCloseTo(force,9);
+    expect(row?.substitutedLatex).toContain('f_1='+state.frictionOnBlockN.toFixed(3));
+    expect(row?.substitutedLatex).toContain(phase);
+    expect(row?.substitutedLatex).toContain('a_1=');
+    expect(row?.substitutedLatex).toContain('a_2=');
+  }
+});

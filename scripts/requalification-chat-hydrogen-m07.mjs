@@ -207,6 +207,9 @@ try {
     }
     const ownership=[];
     if(spec.mode==='turntable-dual'){
+      const radiusCaption='实时 rA='+p.state.rA.toFixed(2)+' m · rB='+p.state.rB.toFixed(2)+' m';
+      if(!p.paint.texts.some(q=>q.t===radiusCaption))issues.push(['missing actual radius caption',radiusCaption]);
+      if(!p.paint.texts.some(q=>q.t==='初始半径下静态可行域 · f,T–ω²'))issues.push(['missing static reference geometry caption']);
       const v=p.view,mark=1+Math.max(0,Math.min(.56,(Math.min(v.width/1600,v.height/850)-1)*.4));
       const ppm=.24*Math.min(v.width,v.height)*v.scale;
       for(const k of ['A','B']){

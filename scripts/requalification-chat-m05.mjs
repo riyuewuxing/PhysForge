@@ -93,6 +93,20 @@ try{
  const exit=async()=>{await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();};
  const snap=async tag=>{
   const p=await peek();assert.ok(p&&p.paint.blocks.length===1,tag+' missing actual block paint');
+  let forceReadout=null;
+  if(await visible('fullscreen-formula').count()){
+    const live=page.getByTestId('live-formula-card');
+    await live.waitFor({state:'visible'});
+    const row=page.locator('[data-readout-id="m05-force"]');
+    const annotation=row.locator('annotation[encoding="application/x-tex"]');
+    const phase=p.state.coMovingLocked?'静摩擦':'滑动摩擦';
+    const target='f_1='+p.state.frictionOnBlockN.toFixed(3);
+    await page.waitForFunction(({target,phase})=>{
+      const e=document.querySelector('[data-readout-id="m05-force"] annotation[encoding="application/x-tex"]');
+      return !!e?.textContent?.includes(target)&&e.textContent.includes(phase);
+    },{target,phase});
+    forceReadout={latex:await annotation.textContent(),phase,target};
+  }
   const f=tag+'.png';report.photos[f]=hash(await page.screenshot({path:out+'/'+f}));
   const labels=p.paint.texts.filter(q=>/^(m₁|v[₁₂]=|f₁=|f地=|无限传送带|无限长木板|有限传送带|有限木板|共速锁定|相对滑动|边界)/u.test(q.t));
   assert.ok(labels.some(q=>q.t==='m₁'),tag+' missing actual block label');
@@ -109,7 +123,7 @@ try{
    for(const o of p.overlays)if(overlaps(q,o))issues.push([name,o.id]);
   }
   for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++)if(overlaps(labels[i],labels[j]))issues.push([labels[i].t,labels[j].t]);
-  return {...p,labels,issues,file:f};
+  return {...p,labels,issues,forceReadout,file:f};
  };
  await page.goto(origin+'/PhysForge/?model=mech-block-conveyor');
  await page.getByTestId('preset-select').waitFor();

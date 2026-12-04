@@ -119,7 +119,7 @@ const paramSchema: readonly ParamFieldSpec<BlockConveyorParams>[] = [
 const liveFormulas: readonly LiveFormulaSpec[] = [
   {
     "id": "belt-kinetic-friction",
-    "title": "斜传送带相对滑动时的摩擦力大小",
+    "title": "传送带 · 相对滑动时的动摩擦力大小",
     "latex": "f_k=\\htmlClass{pf-live-var}{\\htmlData{param=muBlockCarrier}{\\mu_1}}\\htmlClass{pf-live-var}{\\htmlData{param=massBlock}{m_1}}g\\cos \\htmlClass{pf-live-var}{\\htmlData{param=inclineDeg}{\\theta}}",
     "bindings": [
       {
@@ -161,7 +161,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
   },
   {
     "id": "plank-kinetic-friction",
-    "title": "水平木板与木块相对滑动时的摩擦力大小",
+    "title": "水平木板 · 相对滑动时的动摩擦力大小",
     "latex": "f_k=\\htmlClass{pf-live-var}{\\htmlData{param=muBlockCarrier}{\\mu_1}}\\htmlClass{pf-live-var}{\\htmlData{param=massBlock}{m_1}}g",
     "bindings": [
       {
@@ -404,7 +404,11 @@ export const mechBlockConveyorPlugin = Object.assign(defineSimulationPlugin<
   formatFormulas:(s,p)=>{
     const pair=(a:string,b:string)=>'\\begin{gathered}'+a+'\\\\'+b+'\\end{gathered}';
     const n=(x:number,u:string)=>x.toFixed(3)+'\\,\\mathrm{'+u+'}';
-    return [{id:'m05-force',label:s.coMovingLocked?'当前静摩擦':'当前滑动摩擦',latex:'f_1='+n(s.frictionOnBlockN,'N'),substitutedLatex:pair('a_1='+n(s.accelerationBlock,'m/s^2'),'a_2='+n(s.accelerationCarrier,'m/s^2'))},
+    // Live parameter formulas describe a constitutive law, not the actual
+    // signed instantaneous force. Keep the latter visible in StageFormulaReadouts.
+    const phase=s.coMovingLocked?'静摩擦':'滑动摩擦';
+    const actual='f_1='+n(s.frictionOnBlockN,'N')+'\\quad\\text{'+phase+(s.terminal?'（边界前）':'')+'}';
+    return [{id:'m05-force',label:'当前'+phase+'（沿斜面向上/水平向右为正）',latex:actual,substitutedLatex:pair(actual,'a_1='+n(s.accelerationBlock,'m/s^2')+'\\quad a_2='+n(s.accelerationCarrier,'m/s^2'))},
       {id:'scratch-heat',label:'累计滑移路程（不等于净位移）',latex:'Q_1=\\mu_1N\\int |v_1-v_2|dt',substitutedLatex:pair('s_{rel}='+n(s.relativeScratch,'m'),'Q_1='+n(s.frictionHeat,'J'))},
       {id:'m05-ledger',label:'真实功能关系',latex:'\\Delta E+Q_1+Q_2=W',substitutedLatex:pair('Q_2='+n(s.groundHeat,'J'),'W='+n(s.carrierWork,'J'))},
       ...(s.terminal?[{id:'m05-terminal',label:'到达承载边界 · 保留接触前瞬时值',latex:'t='+n(s.t,'s')}]:[])];

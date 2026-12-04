@@ -239,3 +239,14 @@ it('fits all six presets inside classroom safe viewports and keeps mode-specific
     }
   }
 });
+
+it('uses current radii in the disk caption and marks the static sweep as initial geometry',()=>{
+  const p:ConicalTurntableParams={mode:'turntable-dual',omega:3.2,massA:1,massB:2,radiusA:.6,radiusB:1.5,mu:.3,pendulumLength:1.5};
+  const state=stepConicalTurntable(createInitialState(p),p,2).nextState;
+  expect(state.terminal).toBeTruthy();
+  const texts=turntableDiagram(state,p).items.flatMap(i=>i.primitive.kind==='text'?[i.primitive.text]:[]);
+  expect(texts).toContain('实时 rA='+state.rA.toFixed(2)+' m · rB='+state.rB.toFixed(2)+' m');
+  expect(texts).toContain('初始半径下静态可行域 · f,T–ω²');
+  expect(state.rA).not.toBeCloseTo(p.radiusA,2);
+  expect(state.rB).not.toBeCloseTo(p.radiusB,2);
+});
