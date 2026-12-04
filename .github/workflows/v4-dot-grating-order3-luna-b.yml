@@ -1,0 +1,64 @@
+name: V4 Dot Luna-B classroom grating order-3 native witness
+on:
+  push:
+    branches: ['cloud/v4-dot-grating-order3-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-grating-order3-luna-b.yml'
+      - 'scripts/requalification-grating-order3-luna-b.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-grating-order3-luna-b
+  cancel-in-progress: false
+jobs:
+  exact-one-static-preset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Download exact read-only canonical product
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47406679562
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Download known runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Ensure Chromium is available
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Inspect this exact static grating's native presentation and actual controls
+        run: node scripts/requalification-grating-order3-luna-b.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-Luna-B-grating-order3-native-${{ github.sha }}
+          path: artifacts/grating-order3-luna-b/
+          if-no-files-found: error
+          retention-days: 14
