@@ -1,0 +1,73 @@
+name: V4 Dot Luna-B E04 battery continuous native video
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-luna-b-e04-battery-video.yml'
+      - 'scripts/requalification-e04-battery-video.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-luna-b-e04-battery-video-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  battery-native-video-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Download the previously-qualified exact battery product
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-luna-b-e04-battery-drive-exact-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47387986960
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Download the preserved runner CJK font
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Ensure Chromium is available
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Install Playwright's exact video encoder sidecar
+        run: pnpm exec playwright install ffmpeg
+      - name: Check independent full-clip decoder
+        run: |
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version | sed -n '1p'
+      - name: Record only one genuine unretimed battery-drive playback
+        run: node scripts/requalification-e04-battery-video.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-E04-Luna-B-single-rod-battery-drive-native-video-${{ github.sha }}
+          path: artifacts/requalification-e04-battery-video/
+          if-no-files-found: error
+          retention-days: 14
