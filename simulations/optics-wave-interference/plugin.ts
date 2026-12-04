@@ -328,7 +328,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     const labelH=Math.ceil(labelFont)+3;
     const obstacles: LabelObstacle[]=newton?[...newton.obstacles]:[];
     const labelPixel=(id:string,x:number,y:number,text:string,color=ink)=>{
-      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(newton||flatContactWideFont||gratingLesson?{height:labelH}:{})});
+      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(newton||flatContactWideFont||gratingLesson||positiveWedgeTeaching?{height:labelH}:{})});
     };
     const label=(id:string,x:number,y:number,text:string,color=ink)=>{const q=m.toScreen(x,y);labelPixel(id,q.x,q.y,text,color);};
     const exclude=(x0:number,y0:number,x1:number,y1:number,padX=2,padY=2)=>{
@@ -457,7 +457,10 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
         else label('readout',.85,.22,opticsReadout(state,p),accent);
       }else if(gratingLesson||positiveWedgeTeaching){
         const axisY=gratingAxisTitleY(m.toY(-1.06),m.toY(baseline-.11),m.toY(-1.28),labelH);
-        labelPixel('axis',m.toX(0),axisY,profile.axis);
+        if(compactPositiveWedge){
+          const railY=m.toY(-1.28),tickY=m.toY(baseline-.11);
+          pinCompact(m.toX(0),tickY+(railY-tickY)*.48,profile.axis);
+        }else labelPixel('axis',m.toX(0),axisY,profile.axis);
         label('readout',.85,.22,opticsReadout(state,p),accent);
       }else{
         label('axis',0,-1.06,profile.axis);label('readout',.85,.22,opticsReadout(state,p),accent);

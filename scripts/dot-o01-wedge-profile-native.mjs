@@ -68,6 +68,9 @@ try{
     const ticks=raw.ink.filter(x=>/^(?:0|5|10|15|20)\.0$/.test(x.value));
     assert.equal(ticks.length,5,JSON.stringify(ticks));assert.ok(Math.max(...ticks.map(x=>x.y))-Math.min(...ticks.map(x=>x.y))<.6,JSON.stringify(ticks));
     if(width===1024){
+      const axis=raw.ink.find(x=>x.value==='x / mm'),baseline=ticks[2].y;
+      const wlabel=raw.ink.find(x=>x.value.startsWith('波长 λ='));
+      assert.ok(axis&&wlabel&&axis.top>baseline+5&&axis.bottom<wlabel.y-33,JSON.stringify({axis,baseline,wlabel}));
       for(const value of ['劈尖剖面 · 厚度夸大','等厚干涉俯视图']){
        const q=raw.ink.find(x=>x.value===value);
        assert.ok(q&&q.top>=raw.bannerEnd+2,JSON.stringify({value,q,bannerEnd:raw.bannerEnd}));
