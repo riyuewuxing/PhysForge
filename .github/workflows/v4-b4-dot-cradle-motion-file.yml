@@ -29,7 +29,7 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name:       - name: Export real stock file and install native recorder
+      - name: Export real stock file and install native recorder
         run: |
           mkdir -p artifacts/b4-cradle-motion-file
           node apps/singlefile-exporter/export.mjs --model builder-mechanics-lab --preset newtons-cradle-chain --out artifacts/b4-cradle-motion-file/real-cradle-stock.html
