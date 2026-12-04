@@ -1,4 +1,5 @@
-import { gunzipSync } from 'node:zlib';
+import { runInNewContext } from 'node:vm';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import {
   compressRapierInitializer,
@@ -19,19 +20,68 @@ const face = (index: number) =>
 const unrelated = '@font-face{font-family:Other;src:url(other.woff)}';
 const fixture = Array.from({ length: 20 }, (_, i) => face(i)).join('') + unrelated;
 
+const fflateImport = "import { gunzipSync as __pfB4Gunzip } from 'virtual:physforge-b4-gunzip';\n";
+const runEmitted = (transformed: string, expression = '') => {
+  expect(transformed.startsWith(fflateImport)).toBe(true);
+  return runInNewContext(transformed.slice(fflateImport.length) + ';\n' + expression, {
+    __pfB4Gunzip: (incoming: Uint8Array) => Uint8Array.from(gunzipSync(incoming)),
+    init: ({ module_or_path }: { module_or_path: ArrayBuffer }) => Buffer.from(module_or_path),
+  });
+};
+
 describe('B4 singlefile compression boundary', () => {
-  it('preserves the exact WASM bytes and uses the original upstream decoder', () => {
+  it('preserves the exact gzip and WASM bytes with printable, fixed-width B4 transport', () => {
     const result = compressRapierInitializer(initializer);
-    expect(result).toContain("import { gunzipSync as __pfB4Gunzip } from 'virtual:physforge-b4-gunzip'");
-    const compressed = /__pfB4Gunzip\(decoder\.toByteArray\("([A-Za-z0-9+/=]+)"\)\)\.buffer/.exec(result)?.[1];
-    expect(compressed).toBeDefined();
-    expect(gunzipSync(Buffer.from(compressed!, 'base64'))).toEqual(wasmBytes);
+    const match = /__pfB4Gunzip\(__pfB4Decode85\("([^"]+)",(\d+)\)\)\.buffer/.exec(result);
+    expect(match).not.toBeNull();
+    const [, encoded, count] = match!;
+    const expectedGzip = gzipSync(wasmBytes, { level: 9 });
+    expect(Number(count)).toBe(expectedGzip.length);
+    expect(Buffer.byteLength(encoded)).toBe(5 * Math.ceil(expectedGzip.length / 4));
+    expect(result).not.toContain('module_or_path:decoder.toByteArray');
+    expect(runEmitted(result)).toEqual(wasmBytes);
+    const actual = runEmitted(result, '\n__pfB4Decode85(' + JSON.stringify(encoded) + ',' + count + ')');
+    expect(Buffer.from(actual)).toEqual(expectedGzip);
+  });
+
+  it('uses 85 distinct statically delimiter-safe bytes and decodes every tail length', () => {
+    const result = compressRapierInitializer(initializer);
+    const { alphabet, decode } = runEmitted(result, '\n({alphabet:__pfB4Alphabet85,decode:__pfB4Decode85})') as {
+      alphabet: string;
+      decode: (text: string, byteLength: number) => Uint8Array;
+    };
+    expect(new Set(alphabet).size).toBe(85);
+    expect(alphabet).toMatch(/^[\x21-\x7e]{85}$/);
+    const excluded = String.fromCharCode(34, 39, 92, 60, 62, 96, 38, 47, 36);
+    expect([...excluded].some(c => alphabet.includes(c))).toBe(false);
+
+    // Distinct BigInt reference, not the production encoder, for known padded groups.
+    const packGroup = (group: Uint8Array) => {
+      const n = BigInt('0x' + Buffer.from(group).toString('hex').padEnd(8, '0'));
+      return [4n, 3n, 2n, 1n, 0n].map(power => alphabet[Number(n / 85n ** power % 85n)]).join('');
+    };
+    const duplicate = Uint8Array.from([0, 255, 128, 42, 255, 255, 255, 255, 37, 9, 72, 255]);
+    for (let size = 0; size <= duplicate.length; size++) {
+      const bytes = duplicate.subarray(0, size);
+      let encoded = '';
+      for (let i = 0; i < size; i += 4) encoded += packGroup(bytes.subarray(i, i + 4));
+      expect(Buffer.from(decode(encoded, size))).toEqual(Buffer.from(bytes));
+    }
+    expect(() => decode(alphabet[0].repeat(4), 4)).toThrow('Invalid B4 radix85 length');
+    expect(() => decode('', -1)).toThrow('Invalid B4 radix85 length');
+    expect(() => decode(alphabet[0].repeat(4) + '中', 4)).toThrow('Invalid B4 radix85 digit');
+    expect(() => decode(alphabet[0].repeat(4) + ' ', 4)).toThrow('Invalid B4 radix85 digit');
+    expect(() => decode(alphabet[84].repeat(5), 4)).toThrow('B4 radix85 group exceeds 32 bits');
+    const nonzeroTail = packGroup(Uint8Array.of(0, 0, 0, 1));
+    for (const size of [1, 2, 3]) expect(() => decode(nonzeroTail, size)).toThrow('Non-canonical B4 radix85 tail');
   });
 
   it('rejects absent, duplicated or already rewritten initializer shapes', () => {
     expect(() => compressRapierInitializer('init({})')).toThrow('Unexpected Rapier initializer');
     expect(() => compressRapierInitializer(initializer + initializer)).toThrow('Unexpected Rapier initializer');
-    expect(() => compressRapierInitializer(initializer + '__pfB4Gunzip')).toThrow('Unexpected Rapier initializer');
+    for (const name of ['__pfB4Gunzip', '__pfB4Decode85', '__pfB4Alphabet85']) {
+      expect(() => compressRapierInitializer(initializer + name)).toThrow('Unexpected Rapier initializer');
+    }
   });
 
   it('removes only redundant KaTeX font alternatives, retaining the descriptors and WOFF2 bytes', () => {
