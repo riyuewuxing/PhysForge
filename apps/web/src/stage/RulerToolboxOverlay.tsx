@@ -9,7 +9,7 @@ interface Point2D {
   y: number;
 }
 
-export type MeasurementSpace = {kind:'metric';factor:number;unit:'m'|'cm'|'r₁'|'a'} | {kind:'vertical'|'horizontal';factor:number;unit:'mm'|'m'};
+export type MeasurementSpace = {kind:'metric';factor:number;unit:'m'|'cm'|'r₁'|'a'|'LU'} | {kind:'vertical'|'horizontal';factor:number;unit:'mm'|'m'};
 const DEFAULT_MEASUREMENT:MeasurementSpace={kind:'metric',factor:1,unit:'m'};
 export function formatRulerMeasurement(dx:number,dy:number,space:MeasurementSpace=DEFAULT_MEASUREMENT){
   if(space.kind==='vertical')return 'Δy='+ (dy*space.factor).toFixed(3)+' '+space.unit+' · 横向示意';

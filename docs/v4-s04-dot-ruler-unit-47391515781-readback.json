@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "status": "S04_RULER_UNIT_RECOVERY_VERIFIED_NOT_FULL_A_G",
+  "run": 47391515781,
+  "artifact": 15871225492,
+  "archiveBytes": 2547230,
+  "zipSha256": "4ec26dea018856e2fe8a1a27d7184b3710aed7d9c9d884c87978f0d2097cb90c",
+  "rawReports": [
+    {
+      "sha256": "479e607e8cea90e355429ca6d34f067ba03bf2c1b171d3d22e02bfab60cd447e",
+      "report": {
+        "status": "HISTORIC_S04_MISLEADING_METRES_CONFIRMED",
+        "scope": "S04 normalized ruler both teaching modes; M03 metre under unchanged shared ruler",
+        "source": "a13020dc1cc7249697688396e177a945e89e6019",
+        "expected": "m",
+        "dist": "7e368233da429e4f1c59a91bfc589a11cb4059b93b670251d0bfa657517a293e",
+        "cases": [
+          {
+            "model": "stse-gravity-assist-rendezvous",
+            "preset": "slingshot-trailing-speedup",
+            "unit": "m",
+            "first": "L=2.000 m (Δx=2.00, Δy=0.00)",
+            "after": "L=2.283 m (Δx=2.28, Δy=-0.16)",
+            "file": "slingshot-trailing-speedup.png",
+            "recovered": false
+          },
+          {
+            "model": "stse-gravity-assist-rendezvous",
+            "preset": "rendezvous-prograde-paradox",
+            "unit": "m",
+            "first": "L=2.000 m (Δx=2.00, Δy=0.00)",
+            "after": "L=2.283 m (Δx=2.28, Δy=-0.16)",
+            "file": "rendezvous-prograde-paradox.png",
+            "recovered": false
+          },
+          {
+            "model": "mech-constrained-velocity",
+            "preset": "boat-dock-winch",
+            "unit": "m",
+            "first": "L=2.000 m (Δx=2.00, Δy=0.00)",
+            "after": "L=2.367 m (Δx=2.36, Δy=-0.20)",
+            "file": "boat-dock-winch.png",
+            "recovered": false
+          }
+        ],
+        "outside": [],
+        "errors": [],
+        "photos": {
+          "slingshot-trailing-speedup.png": "70f44328d9d567977690f375d72411a00ce4a63968144115bd4eaa77701c0e25",
+          "rendezvous-prograde-paradox.png": "e88a475d69017c7614ce89cf57c90c74784ed8337921ecc322b5f2beaa48c64e",
+          "boat-dock-winch.png": "0676d1166aea6d64dfa80b67a0d192a2f5f15026022cd78e3f5c6bded68a2d25"
+        },
+        "browser": "158.0.8127.88"
+      }
+    },
+    {
+      "sha256": "eb40cd9f5ff7db9138cdb2c92cd30d0f6ed12e59dc19ca89f8cb20f01be5ab0e",
+      "report": {
+        "status": "TARGETED_S04_NORMALIZED_RULER_PASS_PENDING_VISUAL",
+        "scope": "S04 normalized ruler both teaching modes; M03 metre under unchanged shared ruler",
+        "source": "a13020dc1cc7249697688396e177a945e89e6019",
+        "expected": "LU",
+        "dist": "847398503ea9d7b5486d4523f79da9a8b6c069fc927bbc24dc1ac7b49d1df8dc",
+        "cases": [
+          {
+            "model": "stse-gravity-assist-rendezvous",
+            "preset": "slingshot-trailing-speedup",
+            "unit": "LU",
+            "first": "L=2.000 LU (Δx=2.00, Δy=0.00)",
+            "after": "L=2.283 LU (Δx=2.28, Δy=-0.16)",
+            "file": "slingshot-trailing-speedup.png",
+            "recovered": true
+          },
+          {
+            "model": "stse-gravity-assist-rendezvous",
+            "preset": "rendezvous-prograde-paradox",
+            "unit": "LU",
+            "first": "L=2.000 LU (Δx=2.00, Δy=0.00)",
+            "after": "L=2.283 LU (Δx=2.28, Δy=-0.16)",
+            "file": "rendezvous-prograde-paradox.png",
+            "recovered": false
+          },
+          {
+            "model": "mech-constrained-velocity",
+            "preset": "boat-dock-winch",
+            "unit": "m",
+            "first": "L=2.000 m (Δx=2.00, Δy=0.00)",
+            "after": "L=2.367 m (Δx=2.36, Δy=-0.20)",
+            "file": "boat-dock-winch.png",
+            "recovered": false
+          }
+        ],
+        "outside": [],
+        "errors": [],
+        "photos": {
+          "slingshot-trailing-speedup.png": "232beab928c8b8981455ce40da0c250e45f87d30c34dff13f65a36216933cab5",
+          "rendezvous-prograde-paradox.png": "fb5a1ce87441ed8885981190c7135cb4dd9234e8eb88a42091b19f5813614333",
+          "boat-dock-winch.png": "6a09c2a3508189cf564130136e5426f5a95fd9cb30dc1d8334ca2022499c483c"
+        },
+        "browser": "158.0.8127.88"
+      }
+    }
+  ],
+  "rootReview": "Verified ZIP and six 1280×720 original PNG SHA; read both B/C controls and startup after true pointer drag. Both normalized cases went from misleading m to LU with equal geometric readings; trailing visible recovery is a real native action. Normal M03 prop unchanged, exact 2.367 m before/after and no recovery. Scope is exclusively S04 only, existing physics units are merely correctly presented.",
+  "testedCandidate": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "182565cfa4ae5a59a7c6ed3658af77850328ec70"
+    },
+    {
+      "path": "apps/web/src/stage/RulerToolboxOverlay.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "314514ad436308f8fac300c7534c18a0cacc0af1"
+    },
+    {
+      "path": "apps/web/src/stage/RulerToolboxOverlay.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52ac52b17efd7458bb65bfb4b4dd9f741cc1e718"
+    }
+  ],
+  "unitTests": 15,
+  "strictBefore": 60,
+  "strictAfter": 60
+}
