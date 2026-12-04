@@ -1,0 +1,879 @@
+{
+  "head": "742757dfa69373fc6af3bd4ee20c69612c3e5d51",
+  "base": "f759497ca56bb4075488dce503bc79a4d7318bc3",
+  "run": "47444903430",
+  "stock": "both-braking-lock",
+  "model": "mech-kinematics-chase",
+  "params": {
+    "scenario": "two-stage-overtake",
+    "vA0": 24,
+    "aA": -6,
+    "reactionTime": 0.5,
+    "xB0": 35,
+    "vB0": 14,
+    "aB": -4
+  },
+  "phases": [
+    {
+      "name": "1280-workbench-stop-lock-and-held-controls",
+      "size": [
+        1280,
+        720
+      ],
+      "errors": [],
+      "outside": [],
+      "initial": {
+        "t": 0,
+        "xA": 0,
+        "xB": 35,
+        "vA": 24,
+        "vB": 14,
+        "aA": 0,
+        "aB": -4,
+        "deltaX": 35,
+        "deltaV": 10,
+        "gap": 35,
+        "minGap": 35,
+        "meetCount": 0,
+        "coVelocityCount": 0,
+        "aStopped": 0,
+        "bStopped": 0
+      },
+      "scene": {
+        "name": "actual-both-braking-scene.json",
+        "bytes": 372,
+        "sha": "802bc8cf1d79c196d4214e7d5eb6ac6c63d8146fdcefeae0c92824b99dd76497"
+      },
+      "sceneDoc": {
+        "schemaVersion": "2.0",
+        "modelId": "mech-kinematics-chase",
+        "title": "运动学追及相遇与多过程图像 (M01)",
+        "params": {
+          "scenario": "two-stage-overtake",
+          "vA0": 24,
+          "aA": -6,
+          "reactionTime": 0.5,
+          "xB0": 35,
+          "vB0": 14,
+          "aB": -4,
+          "massA": 1000,
+          "massB": 1000
+        },
+        "visibleLayers": [
+          "cars",
+          "eventPins"
+        ]
+      },
+      "initialSvg": {
+        "name": "01-initial-actual-worksheet.svg",
+        "bytes": 2447,
+        "sha": "65ecdfc6351d0bd97de3264290d6a9baa7c99a61e7cb65dc7ffdc043c8b0aa2c"
+      },
+      "window": {
+        "bounds": {
+          "left": 10,
+          "top": 10,
+          "width": 1440,
+          "height": 900,
+          "windowState": "normal"
+        }
+      },
+      "clip": {
+        "t": [
+          3.595833333333407,
+          6.062499999999976
+        ],
+        "frames": 36,
+        "unique": 29,
+        "raf": 75,
+        "sizes": [
+          "1275x720"
+        ],
+        "wallMaxGap": 0.04999899864196777,
+        "aStop": [
+          {
+            "t": 4.495833333333398,
+            "xA": 59.99994791666667,
+            "xB": 59.5,
+            "vA": 0.02499999999960778,
+            "vB": 0,
+            "aA": -6,
+            "aB": 0,
+            "deltaX": -0.49994791666667027,
+            "deltaV": 0.02499999999960778,
+            "gap": 0.49994791666667027,
+            "minGap": 0,
+            "meetCount": 1,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 1,
+            "firstMeetTime": 4.091751709536137
+          },
+          {
+            "t": 4.52916666666673,
+            "xA": 60,
+            "xB": 59.5,
+            "vA": 0,
+            "vB": 0,
+            "aA": 0,
+            "aB": 0,
+            "deltaX": -0.5,
+            "deltaV": 0,
+            "gap": 0.5,
+            "minGap": 0,
+            "meetCount": 1,
+            "coVelocityCount": 1,
+            "aStopped": 1,
+            "bStopped": 1,
+            "firstMeetTime": 4.091751709536137,
+            "firstCoVelocityTime": 4.5
+          }
+        ],
+        "heldN": 47,
+        "residual": 5.329070518200751e-15
+      },
+      "actionStatus": "RED_OR_PARTIAL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   '1275x720'\n-   '1280x720'\n  ]\n\n    at trueTail (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-both-braking-lock-native.mjs:177:9)\n    at async workbench (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-both-braking-lock-native.mjs:229:2)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-both-braking-lock-native.mjs:88:4)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-both-braking-lock-native.mjs:317:2",
+      "firstFail": {
+        "name": "1280-workbench-stop-lock-and-held-controls-first-stop.png",
+        "bytes": 423875,
+        "sha": "99c4a94fb3108b5e5e6368c232a3f51bb09ec76e50790a1671c97b5d43b068ad"
+      },
+      "input": [
+        {
+          "k": "keydown",
+          "id": "preset-select",
+          "trusted": true,
+          "key": "End",
+          "value": "brake-safe-margin"
+        },
+        {
+          "k": "change",
+          "id": "preset-select",
+          "trusted": true,
+          "value": "both-braking-lock"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "tab-export-media",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "tab-export-media",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-export-preset-json",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-export-preset-json",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "change",
+          "id": "播放倍速",
+          "trusted": false,
+          "value": "2"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "1024-generated-stock-story3",
+      "size": [
+        1024,
+        576
+      ],
+      "errors": [],
+      "outside": [],
+      "title": "第 3 镜：3. 同向双车紧急刹车（单向零速锁止）",
+      "frames": [
+        {
+          "s": {
+            "t": 0,
+            "xA": 0,
+            "xB": 35,
+            "vA": 24,
+            "vB": 14,
+            "aA": 0,
+            "aB": -4,
+            "deltaX": 35,
+            "deltaV": 10,
+            "gap": 35,
+            "minGap": 35,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 0
+          },
+          "v": {
+            "width": 1024,
+            "height": 433,
+            "scale": 0.053875994644911905,
+            "offsetX": -307.2,
+            "offsetY": -30.310000000000002
+          },
+          "auto": "false",
+          "c": {
+            "left": 1,
+            "top": 1,
+            "right": 1025,
+            "bottom": 434,
+            "width": 1024,
+            "height": 433
+          },
+          "boxes": {
+            "fullscreen-formula": {
+              "left": 680,
+              "top": 24,
+              "right": 1000,
+              "bottom": 341.984375,
+              "width": 320,
+              "height": 317.984375
+            },
+            "fullscreen-controls": {
+              "left": 303.953125,
+              "top": 518,
+              "right": 720.03125,
+              "bottom": 572,
+              "width": 416.078125,
+              "height": 54
+            },
+            "fullscreen-title": {
+              "left": 68,
+              "top": 24,
+              "right": 456.1875,
+              "bottom": 76,
+              "width": 388.1875,
+              "height": 52
+            },
+            "story-hud": {
+              "left": 283.40625,
+              "top": 437.25,
+              "right": 740.578125,
+              "bottom": 514,
+              "width": 457.171875,
+              "height": 76.75
+            },
+            "floating-scope-dock": null,
+            "right-control-panel": null
+          },
+          "formulas": [
+            "\\begin{gathered}\\Delta x=x_B-x_A\\\\\\dot{\\Delta x}=v_B-v_A\\end{gathered}",
+            "x=x_s+v_s\\tau+\\tfrac12a\\tau^2",
+            "\\begin{gathered}d=|\\Delta x|\\\\d_{\\min}=\\min_{0\\le u\\le t}d(u)\\end{gathered}",
+            "\\Delta x=35.000\\,\\mathrm m",
+            "v_A=24.00,\\;v_B=14.00\\,\\mathrm{m/s}",
+            "d_{\\min}=35.000\\,\\mathrm m"
+          ],
+          "viewport": [
+            1024,
+            576,
+            1
+          ],
+          "bodies": [
+            {
+              "id": "A",
+              "x": 154.60000000000002,
+              "y": 157.494,
+              "w": 24,
+              "fit": true,
+              "formulaOverlap": 0,
+              "hudOverlap": 0
+            },
+            {
+              "id": "B",
+              "x": 350.5577677224736,
+              "y": 216.886,
+              "w": 24,
+              "fit": true,
+              "formulaOverlap": 0,
+              "hudOverlap": 0
+            }
+          ],
+          "image": {
+            "name": "11-compact-generated-story3-initial.png",
+            "bytes": 235099,
+            "sha": "8270f74622e5d927bb1b540688c441f914741aa705a8417d26b3f4bab06e276d"
+          }
+        },
+        {
+          "s": {
+            "t": 4.862500000000044,
+            "xA": 60,
+            "xB": 59.5,
+            "vA": 0,
+            "vB": 0,
+            "aA": 0,
+            "aB": 0,
+            "deltaX": -0.5,
+            "deltaV": 0,
+            "gap": 0.5,
+            "minGap": 0,
+            "meetCount": 1,
+            "coVelocityCount": 1,
+            "aStopped": 1,
+            "bStopped": 1,
+            "firstMeetTime": 4.091751709536137,
+            "firstCoVelocityTime": 4.5
+          },
+          "v": {
+            "width": 1024,
+            "height": 433,
+            "scale": 0.053875994644911905,
+            "offsetX": -307.2,
+            "offsetY": -30.310000000000002
+          },
+          "auto": "false",
+          "c": {
+            "left": 1,
+            "top": 1,
+            "right": 1025,
+            "bottom": 434,
+            "width": 1024,
+            "height": 433
+          },
+          "boxes": {
+            "fullscreen-formula": {
+              "left": 680,
+              "top": 24,
+              "right": 1000,
+              "bottom": 341.984375,
+              "width": 320,
+              "height": 317.984375
+            },
+            "fullscreen-controls": {
+              "left": 303.953125,
+              "top": 518,
+              "right": 720.03125,
+              "bottom": 572,
+              "width": 416.078125,
+              "height": 54
+            },
+            "fullscreen-title": {
+              "left": 68,
+              "top": 24,
+              "right": 456.1875,
+              "bottom": 76,
+              "width": 388.1875,
+              "height": 52
+            },
+            "story-hud": {
+              "left": 283.40625,
+              "top": 437.25,
+              "right": 740.578125,
+              "bottom": 514,
+              "width": 457.171875,
+              "height": 76.75
+            },
+            "floating-scope-dock": null,
+            "right-control-panel": null
+          },
+          "formulas": [
+            "\\begin{gathered}\\Delta x=x_B-x_A\\\\\\dot{\\Delta x}=v_B-v_A\\end{gathered}",
+            "x=x_s+v_s\\tau+\\tfrac12a\\tau^2",
+            "\\begin{gathered}d=|\\Delta x|\\\\d_{\\min}=\\min_{0\\le u\\le t}d(u)\\end{gathered}",
+            "\\Delta x=-0.500\\,\\mathrm m",
+            "v_A=0.00,\\;v_B=0.00\\,\\mathrm{m/s}",
+            "d_{\\min}=0.000\\,\\mathrm m"
+          ],
+          "viewport": [
+            1024,
+            576,
+            1
+          ],
+          "bodies": [
+            {
+              "id": "A",
+              "x": 490.5276018099548,
+              "y": 157.494,
+              "w": 24,
+              "fit": true,
+              "formulaOverlap": 0,
+              "hudOverlap": 0
+            },
+            {
+              "id": "B",
+              "x": 487.7282051282051,
+              "y": 216.886,
+              "w": 24,
+              "fit": true,
+              "formulaOverlap": 0,
+              "hudOverlap": 0
+            }
+          ],
+          "image": {
+            "name": "12-compact-generated-story3-locked.png",
+            "bytes": 238071,
+            "sha": "ec7086452815e625764eceb99a98b3e71c7d6a8c8a5d59bc7eb4f97adcae0cf7"
+          }
+        }
+      ],
+      "strictBlock": null,
+      "returned": {
+        "held": {
+          "t": 4.862500000000044,
+          "xA": 60,
+          "xB": 59.5,
+          "vA": 0,
+          "vB": 0,
+          "aA": 0,
+          "aB": 0,
+          "deltaX": -0.5,
+          "deltaV": 0,
+          "gap": 0.5,
+          "minGap": 0,
+          "meetCount": 1,
+          "coVelocityCount": 1,
+          "aStopped": 1,
+          "bStopped": 1,
+          "firstMeetTime": 4.091751709536137,
+          "firstCoVelocityTime": 4.5
+        },
+        "stock": ""
+      },
+      "returnUnqualified": "lost named selection, not a PASS",
+      "actionStatus": "RAW_RECORDED_PENDING_ORIGINAL_REVIEW",
+      "input": [
+        {
+          "k": "keydown",
+          "id": "preset-select",
+          "trusted": true,
+          "key": "End",
+          "value": "brake-safe-margin"
+        },
+        {
+          "k": "change",
+          "id": "preset-select",
+          "trusted": true,
+          "value": "both-braking-lock"
+        },
+        {
+          "k": "change",
+          "id": "播放倍速",
+          "trusted": false,
+          "value": "2"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-fullscreen-speech",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-fullscreen-speech",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-toggle-story",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-toggle-story",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "第 3 镜：3. 同向双车紧急刹车（单向零速锁止）",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "第 3 镜：3. 同向双车紧急刹车（单向零速锁止）",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-toggle-story",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-toggle-story",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-exit-fullscreen-speech",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-exit-fullscreen-speech",
+          "trusted": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "native-original-svg-file-draw",
+      "size": [
+        900,
+        440
+      ],
+      "errors": [],
+      "outside": [],
+      "actual": [
+        {
+          "n": "01-initial-actual-worksheet.svg",
+          "text": [
+            {
+              "text": "A",
+              "rect": [
+                53.37006378173828,
+                157.98899841308594,
+                9,
+                14
+              ]
+            },
+            {
+              "text": "B",
+              "rect": [
+                416.70318603515625,
+                268.010986328125,
+                8.015625,
+                14
+              ]
+            },
+            {
+              "text": "x_A=0.00 m",
+              "rect": [
+                24.78412628173828,
+                130.156005859375,
+                65.84375,
+                15
+              ]
+            },
+            {
+              "text": "x_B=35.00 m",
+              "rect": [
+                384.89849853515625,
+                285.843994140625,
+                71.625,
+                15
+              ]
+            },
+            {
+              "text": "|\\Delta x|=35.00 m",
+              "rect": [
+                339.43505859375,
+                81.4749984741211,
+                96.671875,
+                15
+              ]
+            },
+            {
+              "text": "v_A",
+              "rect": [
+                190.1649932861328,
+                150.67999267578125,
+                20.27001953125,
+                15
+              ]
+            },
+            {
+              "text": "v_B",
+              "rect": [
+                501.31201171875,
+                260.7019958496094,
+                20.27001953125,
+                15
+              ]
+            }
+          ],
+          "photo": {
+            "name": "01-initial-actual-worksheet-900x440.png",
+            "bytes": 8107,
+            "sha": "63a5bb150b186c66c37d4840f0f961c857dab42e3e2fa2e63b1c58e114f9f661"
+          }
+        },
+        {
+          "n": "09-locked-actual-worksheet.svg",
+          "hold": "download step unavailable"
+        }
+      ],
+      "actionStatus": "RAW_RECORDED_PENDING_ORIGINAL_REVIEW",
+      "input": []
+    },
+    {
+      "name": "offline-singlefile-real-lock-and-return",
+      "size": [
+        1280,
+        800
+      ],
+      "errors": [],
+      "outside": [],
+      "file": {
+        "name": "m01-both-braking-lock-actual.html",
+        "bytes": 2142512,
+        "sha": "08adaf3df79b205de644b78475c6e17747a83217b193fd6ef7803fae9ac4f517",
+        "inputSha": "802bc8cf1d79c196d4214e7d5eb6ac6c63d8146fdcefeae0c92824b99dd76497"
+      },
+      "initial": {
+        "t": 0,
+        "xA": 0,
+        "xB": 35,
+        "vA": 24,
+        "vB": 14,
+        "aA": 0,
+        "aB": -4,
+        "deltaX": 35,
+        "deltaV": 10,
+        "gap": 35,
+        "minGap": 35,
+        "meetCount": 0,
+        "coVelocityCount": 0,
+        "aStopped": 0,
+        "bStopped": 0
+      },
+      "initialShot": {
+        "name": "13-native-file-origin-initial.png",
+        "bytes": 110999,
+        "sha": "61213ce22aca16a4f3f85f89a5f399a9d352330552a3004f959650f701885958"
+      },
+      "step": {
+        "t": 0.016666666666666666,
+        "xA": 0.4,
+        "xB": 35.23277777777778,
+        "vA": 24,
+        "vB": 13.933333333333334,
+        "aA": 0,
+        "aB": -4,
+        "deltaX": 34.83277777777778,
+        "deltaV": 10.066666666666666,
+        "gap": 34.83277777777778,
+        "minGap": 34.83277777777778,
+        "meetCount": 0,
+        "coVelocityCount": 0,
+        "aStopped": 0,
+        "bStopped": 0
+      },
+      "held": {
+        "t": 5.6791666666666645,
+        "xA": 60,
+        "xB": 59.5,
+        "vA": 0,
+        "vB": 0,
+        "aA": 0,
+        "aB": 0,
+        "deltaX": -0.5,
+        "deltaV": 0,
+        "gap": 0.5,
+        "minGap": 0,
+        "meetCount": 1,
+        "coVelocityCount": 1,
+        "aStopped": 1,
+        "bStopped": 1,
+        "firstMeetTime": 4.091751709536137,
+        "firstCoVelocityTime": 4.5
+      },
+      "readouts": {
+        "deltaX": "-0.500 m",
+        "gap": "0.500 m",
+        "minGap": "0.000 m",
+        "firstCoVelocityTime": "4.500 s",
+        "firstMeetTime": "4.092 s"
+      },
+      "heldShot": {
+        "name": "14-native-file-origin-zero-lock.png",
+        "bytes": 122222,
+        "sha": "37cbba60d0704d4e6ebbbe4373dd04619f31926a6b77a1c672128fdd39b7462b"
+      },
+      "actionStatus": "RAW_RECORDED_PENDING_ORIGINAL_REVIEW",
+      "input": [
+        {
+          "k": "pointerdown",
+          "id": "单步",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "单步",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "change",
+          "id": "播放倍速",
+          "trusted": false,
+          "value": "2"
+        },
+        {
+          "k": "pointerdown",
+          "id": "sf-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "sf-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "sf-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "sf-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "复位",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "复位",
+          "trusted": true,
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "failure": [
+    {
+      "name": "1280-workbench-stop-lock-and-held-controls",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   '1275x720'\n-   '1280x720'\n  ]\n\n    at trueTail (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-both-braking-lock-native.mjs:177:9)\n    at async workbench (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-both-braking-lock-native.mjs:229:2)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-both-braking-lock-native.mjs:88:4)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/dot-m01-both-braking-lock-native.mjs:317:2"
+    }
+  ],
+  "physics": {
+    "tReaction": 0.5,
+    "tB": 3.5,
+    "tMeet": 4.091751709536137,
+    "tA": 4.5,
+    "xAStop": 60,
+    "xBStop": 59.5
+  },
+  "scope": "Ideal classroom 1D traces, not road rules or a collision/impulse model.",
+  "stage": "20dbc2cf5f2f1ff11b9ce59a2896cef77c4f9be1",
+  "plugin": "d4801a8879365604eb61afd56c1d54fbb8b82f78",
+  "dist": {
+    "files": 646,
+    "sha": "c035883176f52bc51f3ecb44b5f13378cf8c139b81dfb4754fba505ac8cc629e",
+    "index": "513cff32198bdb8b69790f4646c40e78690d6ca0cb25f61dfc6fdc592d662e8d"
+  },
+  "browser": "158.0.8127.88",
+  "status": "REAL_PARTIAL_OR_HOLD"
+}

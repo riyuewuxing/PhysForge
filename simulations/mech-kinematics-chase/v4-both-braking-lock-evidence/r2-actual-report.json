@@ -1,0 +1,1260 @@
+{
+  "head": "02b0811e47105f350e54b93cded55a5537b1ecd6",
+  "base": "f759497ca56bb4075488dce503bc79a4d7318bc3",
+  "run": "47445516715",
+  "stock": "both-braking-lock",
+  "model": "mech-kinematics-chase",
+  "params": {
+    "scenario": "two-stage-overtake",
+    "vA0": 24,
+    "aA": -6,
+    "reactionTime": 0.5,
+    "xB0": 35,
+    "vB0": 14,
+    "aB": -4
+  },
+  "phases": [
+    {
+      "name": "1280-true-held-controls-and-stock-worksheets",
+      "size": [
+        1280,
+        720
+      ],
+      "errors": [],
+      "outside": [],
+      "initial": {
+        "t": 0,
+        "xA": 0,
+        "xB": 35,
+        "vA": 24,
+        "vB": 14,
+        "aA": 0,
+        "aB": -4,
+        "deltaX": 35,
+        "deltaV": 10,
+        "gap": 35,
+        "minGap": 35,
+        "meetCount": 0,
+        "coVelocityCount": 0,
+        "aStopped": 0,
+        "bStopped": 0
+      },
+      "initialSvg": {
+        "name": "01-initial-actual-worksheet.svg",
+        "bytes": 2442,
+        "sha": "eebe6b4bd34be5196bb3ce518b657da0934f817b3101e9df194065a84026fd24"
+      },
+      "onlyLabelBytes": true,
+      "heldSvg": {
+        "name": "09-locked-actual-worksheet.svg",
+        "bytes": 1886,
+        "sha": "0bf1fe3ef0e64fc7570df23da5e21f8c11777a8a4bc0e5f07d882c33221f5dd1"
+      },
+      "held": {
+        "s": {
+          "t": 6.129166666666639,
+          "xA": 60,
+          "xB": 59.5,
+          "vA": 0,
+          "vB": 0,
+          "aA": 0,
+          "aB": 0,
+          "deltaX": -0.5,
+          "deltaV": 0,
+          "gap": 0.5,
+          "minGap": 0,
+          "meetCount": 1,
+          "coVelocityCount": 1,
+          "aStopped": 1,
+          "bStopped": 1,
+          "firstMeetTime": 4.091751709536137,
+          "firstCoVelocityTime": 4.5
+        },
+        "v": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.06487409770162172,
+          "offsetX": -406.34230769230766,
+          "offsetY": -71.56310096153847
+        },
+        "auto": "true",
+        "c": {
+          "left": 49,
+          "top": 49,
+          "right": 1281,
+          "bottom": 721,
+          "width": 1232,
+          "height": 672
+        },
+        "boxes": {
+          "fullscreen-formula": null,
+          "fullscreen-controls": null,
+          "fullscreen-title": null,
+          "story-hud": null,
+          "floating-scope-dock": {
+            "left": 459,
+            "top": 562,
+            "right": 869,
+            "bottom": 708,
+            "width": 410,
+            "height": 146
+          },
+          "right-control-panel": {
+            "left": 996,
+            "top": 70,
+            "right": 1268,
+            "bottom": 708,
+            "width": 272,
+            "height": 638
+          }
+        },
+        "formulas": [
+          "\\begin{gathered}\\Delta x=x_B-x_A\\\\\\dot{\\Delta x}=v_B-v_A\\end{gathered}",
+          "x=x_s+v_s\\tau+\\tfrac12a\\tau^2",
+          "\\begin{gathered}d=|\\Delta x|\\\\d_{\\min}=\\min_{0\\le u\\le t}d(u)\\end{gathered}"
+        ],
+        "viewport": [
+          1280,
+          720,
+          1
+        ],
+        "bodies": [
+          {
+            "id": "A",
+            "x": 824.8313609467455,
+            "y": 257.9417067307693,
+            "w": 42.437499999999986,
+            "fit": true,
+            "formulaOverlap": 0,
+            "hudOverlap": 0
+          },
+          {
+            "id": "B",
+            "x": 819.5999137080867,
+            "y": 368.9320913461538,
+            "w": 42.437499999999986,
+            "fit": true,
+            "formulaOverlap": 0,
+            "hudOverlap": 0
+          }
+        ],
+        "image": {
+          "name": "02-held-true-workbench.png",
+          "bytes": 424024,
+          "sha": "81242aa6d02b29ec49b6e06e480fbfd7dd0645832576c0ae2ef089eed195390c"
+        }
+      },
+      "readouts": {
+        "deltaX": "-0.500 m",
+        "gap": "0.500 m",
+        "minGap": "0.000 m",
+        "firstCoVelocityTime": "4.500 s",
+        "firstMeetTime": "4.092 s",
+        "t": 6.129166666666639
+      },
+      "scope": [
+        {
+          "a": "vA",
+          "b": "vB",
+          "n": 369,
+          "t": 6.129166666666639,
+          "units": "shared",
+          "title": [
+            "A车速度 vA (m/s) · 点击切换",
+            "B车速度 vB (m/s) · 点击切换"
+          ],
+          "ink": true,
+          "image": {
+            "name": "03-held-zero-velocity-actual-traces.png",
+            "bytes": 424024,
+            "sha": "81242aa6d02b29ec49b6e06e480fbfd7dd0645832576c0ae2ef089eed195390c"
+          }
+        },
+        {
+          "a": "vA",
+          "b": "xB",
+          "n": 369,
+          "t": 6.129166666666639,
+          "units": "separate",
+          "title": [
+            "A车速度 vA (m/s) · 点击切换",
+            "B车位置 xB (m) · 点击切换"
+          ],
+          "ink": true,
+          "image": {
+            "name": "04-held-zero-velocity-and-position.png",
+            "bytes": 427176,
+            "sha": "954462741ad11645fa7f2a4acc91cdd8d5fec299534489f7c9a8ec4fc1f98b5c"
+          }
+        },
+        {
+          "a": "xA",
+          "b": "xB",
+          "n": 369,
+          "t": 6.129166666666639,
+          "units": "shared",
+          "title": [
+            "A车位置 xA (m) · 点击切换",
+            "B车位置 xB (m) · 点击切换"
+          ],
+          "ink": true,
+          "image": {
+            "name": "05-held-true-position-traces.png",
+            "bytes": 426084,
+            "sha": "7a57664cea0c44eaa64bbf330358ecc2ea0786f0235d8b337631375bbcfd7472"
+          }
+        },
+        {
+          "a": "xA",
+          "b": "vB",
+          "n": 369,
+          "t": 6.129166666666639,
+          "units": "separate",
+          "title": [
+            "A车位置 xA (m) · 点击切换",
+            "B车速度 vB (m/s) · 点击切换"
+          ],
+          "ink": true
+        },
+        {
+          "a": "vA",
+          "b": "vB",
+          "n": 369,
+          "t": 6.129166666666639,
+          "units": "shared",
+          "title": [
+            "A车速度 vA (m/s) · 点击切换",
+            "B车速度 vB (m/s) · 点击切换"
+          ],
+          "ink": true
+        }
+      ],
+      "layers": [
+        {
+          "k": "cars",
+          "baseline": {
+            "state": {
+              "t": 6.129166666666639,
+              "xA": 60,
+              "xB": 59.5,
+              "vA": 0,
+              "vB": 0,
+              "aA": 0,
+              "aB": 0,
+              "deltaX": -0.5,
+              "deltaV": 0,
+              "gap": 0.5,
+              "minGap": 0,
+              "meetCount": 1,
+              "coVelocityCount": 1,
+              "aStopped": 1,
+              "bStopped": 1,
+              "firstMeetTime": 4.091751709536137,
+              "firstCoVelocityTime": 4.5
+            },
+            "viewport": "{\"width\":1232,\"height\":672,\"scale\":0.06487409770162172,\"offsetX\":-406.34230769230766,\"offsetY\":-71.56310096153847}",
+            "name": "06-held-layers-original-backing.png",
+            "bytes": 669134,
+            "sha": "d3c005287fe9e32dbfebdea0c803cef28fb8b8a66302991b19b502d79b6f74aa"
+          },
+          "off": {
+            "state": {
+              "t": 6.129166666666639,
+              "xA": 60,
+              "xB": 59.5,
+              "vA": 0,
+              "vB": 0,
+              "aA": 0,
+              "aB": 0,
+              "deltaX": -0.5,
+              "deltaV": 0,
+              "gap": 0.5,
+              "minGap": 0,
+              "meetCount": 1,
+              "coVelocityCount": 1,
+              "aStopped": 1,
+              "bStopped": 1,
+              "firstMeetTime": 4.091751709536137,
+              "firstCoVelocityTime": 4.5
+            },
+            "viewport": "{\"width\":1232,\"height\":672,\"scale\":0.06487409770162172,\"offsetX\":-406.34230769230766,\"offsetY\":-71.56310096153847}",
+            "name": "07-held-cars-off-backing.png",
+            "bytes": 660790,
+            "sha": "e0e5514648b67e214b298ba7372d0827704ab643e03b09e038cad78a7a483659"
+          },
+          "on": {
+            "state": {
+              "t": 6.129166666666639,
+              "xA": 60,
+              "xB": 59.5,
+              "vA": 0,
+              "vB": 0,
+              "aA": 0,
+              "aB": 0,
+              "deltaX": -0.5,
+              "deltaV": 0,
+              "gap": 0.5,
+              "minGap": 0,
+              "meetCount": 1,
+              "coVelocityCount": 1,
+              "aStopped": 1,
+              "bStopped": 1,
+              "firstMeetTime": 4.091751709536137,
+              "firstCoVelocityTime": 4.5
+            },
+            "viewport": "{\"width\":1232,\"height\":672,\"scale\":0.06487409770162172,\"offsetX\":-406.34230769230766,\"offsetY\":-71.56310096153847}",
+            "name": "08-held-cars-restore-backing.png",
+            "bytes": 669134,
+            "sha": "d3c005287fe9e32dbfebdea0c803cef28fb8b8a66302991b19b502d79b6f74aa"
+          }
+        },
+        {
+          "k": "eventPins",
+          "baseline": {
+            "state": {
+              "t": 6.129166666666639,
+              "xA": 60,
+              "xB": 59.5,
+              "vA": 0,
+              "vB": 0,
+              "aA": 0,
+              "aB": 0,
+              "deltaX": -0.5,
+              "deltaV": 0,
+              "gap": 0.5,
+              "minGap": 0,
+              "meetCount": 1,
+              "coVelocityCount": 1,
+              "aStopped": 1,
+              "bStopped": 1,
+              "firstMeetTime": 4.091751709536137,
+              "firstCoVelocityTime": 4.5
+            },
+            "viewport": "{\"width\":1232,\"height\":672,\"scale\":0.06487409770162172,\"offsetX\":-406.34230769230766,\"offsetY\":-71.56310096153847}",
+            "name": "06-held-layers-original-backing.png",
+            "bytes": 669134,
+            "sha": "d3c005287fe9e32dbfebdea0c803cef28fb8b8a66302991b19b502d79b6f74aa"
+          },
+          "off": {
+            "state": {
+              "t": 6.129166666666639,
+              "xA": 60,
+              "xB": 59.5,
+              "vA": 0,
+              "vB": 0,
+              "aA": 0,
+              "aB": 0,
+              "deltaX": -0.5,
+              "deltaV": 0,
+              "gap": 0.5,
+              "minGap": 0,
+              "meetCount": 1,
+              "coVelocityCount": 1,
+              "aStopped": 1,
+              "bStopped": 1,
+              "firstMeetTime": 4.091751709536137,
+              "firstCoVelocityTime": 4.5
+            },
+            "viewport": "{\"width\":1232,\"height\":672,\"scale\":0.06487409770162172,\"offsetX\":-406.34230769230766,\"offsetY\":-71.56310096153847}",
+            "name": "07-held-eventPins-off-backing.png",
+            "bytes": 663342,
+            "sha": "357a04811109ecaf187877185e5b2df0be4cf8421ce3252ed6aaed20ad4cfb2f"
+          },
+          "on": {
+            "state": {
+              "t": 6.129166666666639,
+              "xA": 60,
+              "xB": 59.5,
+              "vA": 0,
+              "vB": 0,
+              "aA": 0,
+              "aB": 0,
+              "deltaX": -0.5,
+              "deltaV": 0,
+              "gap": 0.5,
+              "minGap": 0,
+              "meetCount": 1,
+              "coVelocityCount": 1,
+              "aStopped": 1,
+              "bStopped": 1,
+              "firstMeetTime": 4.091751709536137,
+              "firstCoVelocityTime": 4.5
+            },
+            "viewport": "{\"width\":1232,\"height\":672,\"scale\":0.06487409770162172,\"offsetX\":-406.34230769230766,\"offsetY\":-71.56310096153847}",
+            "name": "08-held-eventPins-restore-backing.png",
+            "bytes": 669134,
+            "sha": "d3c005287fe9e32dbfebdea0c803cef28fb8b8a66302991b19b502d79b6f74aa"
+          }
+        }
+      ],
+      "step": {
+        "s": {
+          "t": 6.145833333333305,
+          "xA": 60,
+          "xB": 59.5,
+          "vA": 0,
+          "vB": 0,
+          "aA": 0,
+          "aB": 0,
+          "deltaX": -0.5,
+          "deltaV": 0,
+          "gap": 0.5,
+          "minGap": 0,
+          "meetCount": 1,
+          "coVelocityCount": 1,
+          "aStopped": 1,
+          "bStopped": 1,
+          "firstMeetTime": 4.091751709536137,
+          "firstCoVelocityTime": 4.5
+        },
+        "plot": {
+          "a": "vA",
+          "b": "vB",
+          "n": 370,
+          "t": 6.145833333333305,
+          "units": "shared",
+          "title": [
+            "A车速度 vA (m/s) · 点击切换",
+            "B车速度 vB (m/s) · 点击切换"
+          ],
+          "ink": true
+        }
+      },
+      "reset": {
+        "s": {
+          "t": 0,
+          "xA": 0,
+          "xB": 35,
+          "vA": 24,
+          "vB": 14,
+          "aA": 0,
+          "aB": -4,
+          "deltaX": 35,
+          "deltaV": 10,
+          "gap": 35,
+          "minGap": 35,
+          "meetCount": 0,
+          "coVelocityCount": 0,
+          "aStopped": 0,
+          "bStopped": 0
+        },
+        "plot": {
+          "a": "vA",
+          "b": "vB",
+          "n": 1,
+          "t": 0,
+          "units": "shared",
+          "title": [
+            "A车速度 vA (m/s) · 点击切换",
+            "B车速度 vB (m/s) · 点击切换"
+          ],
+          "ink": true
+        },
+        "image": {
+          "name": "10-real-workbench-reset.png",
+          "bytes": 393919,
+          "sha": "9c520974ec0ca01af26e990a14c69bb6e6d0e3dfc16b14c864829e7d5aa4d481"
+        }
+      },
+      "actionStatus": "RAW_RECORDED_PENDING_ORIGINAL_REVIEW",
+      "input": [
+        {
+          "k": "keydown",
+          "id": "preset-select",
+          "trusted": true,
+          "key": "End",
+          "value": "brake-safe-margin"
+        },
+        {
+          "k": "change",
+          "id": "preset-select",
+          "trusted": true,
+          "value": "both-braking-lock"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "change",
+          "id": "播放倍速",
+          "trusted": false,
+          "value": "2"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-b",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "scope-channel-a",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "更多参数与图层\n⌄",
+          "trusted": true
+        },
+        {
+          "k": "click",
+          "id": "更多参数与图层\n⌄",
+          "trusted": true
+        },
+        {
+          "k": "pointerdown",
+          "id": "A/B 质点示意",
+          "trusted": true,
+          "value": "on",
+          "checked": true
+        },
+        {
+          "k": "click",
+          "id": "A/B 质点示意",
+          "trusted": true,
+          "value": "on",
+          "checked": false
+        },
+        {
+          "k": "change",
+          "id": "A/B 质点示意",
+          "trusted": true,
+          "value": "on",
+          "checked": false
+        },
+        {
+          "k": "pointerdown",
+          "id": "A/B 质点示意",
+          "trusted": true,
+          "value": "on",
+          "checked": false
+        },
+        {
+          "k": "click",
+          "id": "A/B 质点示意",
+          "trusted": true,
+          "value": "on",
+          "checked": true
+        },
+        {
+          "k": "change",
+          "id": "A/B 质点示意",
+          "trusted": true,
+          "value": "on",
+          "checked": true
+        },
+        {
+          "k": "pointerdown",
+          "id": "精确临界事件",
+          "trusted": true,
+          "value": "on",
+          "checked": true
+        },
+        {
+          "k": "click",
+          "id": "精确临界事件",
+          "trusted": true,
+          "value": "on",
+          "checked": false
+        },
+        {
+          "k": "change",
+          "id": "精确临界事件",
+          "trusted": true,
+          "value": "on",
+          "checked": false
+        },
+        {
+          "k": "pointerdown",
+          "id": "精确临界事件",
+          "trusted": true,
+          "value": "on",
+          "checked": false
+        },
+        {
+          "k": "click",
+          "id": "精确临界事件",
+          "trusted": true,
+          "value": "on",
+          "checked": true
+        },
+        {
+          "k": "change",
+          "id": "精确临界事件",
+          "trusted": true,
+          "value": "on",
+          "checked": true
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-step",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-step",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-reset",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-reset",
+          "trusted": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "true-custom-and-signed-brake-negative-worksheets",
+      "size": [
+        1280,
+        720
+      ],
+      "errors": [],
+      "outside": [],
+      "custom": {
+        "s": {
+          "t": 0,
+          "xA": 0,
+          "xB": 36,
+          "vA": 24,
+          "vB": 14,
+          "aA": 0,
+          "aB": -4,
+          "deltaX": 36,
+          "deltaV": 10,
+          "gap": 36,
+          "minGap": 36,
+          "meetCount": 0,
+          "coVelocityCount": 0,
+          "aStopped": 0,
+          "bStopped": 0
+        },
+        "stock": "",
+        "file": {
+          "name": "15-actual-custom-clearance-negative.svg",
+          "bytes": 2449,
+          "sha": "11467efc9de927498ff1eb22f78451700ecd4a8b4996ec55c58c65894406284c"
+        }
+      },
+      "signedBrake": {
+        "file": {
+          "name": "16-signed-brake-actual-byte-negative.svg",
+          "bytes": 2442,
+          "sha": "a1768fe4344e4967ad4f436b5c4d1be23c968ad4e82d2c8172cf33c98ad50abe"
+        },
+        "byteExact": true
+      },
+      "actionStatus": "RAW_RECORDED_PENDING_ORIGINAL_REVIEW",
+      "input": [
+        {
+          "k": "keydown",
+          "id": "preset-select",
+          "trusted": true,
+          "key": "End",
+          "value": "brake-safe-margin"
+        },
+        {
+          "k": "change",
+          "id": "preset-select",
+          "trusted": true,
+          "value": "both-braking-lock"
+        },
+        {
+          "k": "keydown",
+          "id": "param-slider-xB0",
+          "trusted": true,
+          "key": "ArrowRight",
+          "value": "35"
+        },
+        {
+          "k": "change",
+          "id": "param-slider-xB0",
+          "trusted": true,
+          "value": "36"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "keydown",
+          "id": "preset-select",
+          "trusted": true,
+          "key": "Home",
+          "value": ""
+        },
+        {
+          "k": "keydown",
+          "id": "preset-select",
+          "trusted": true,
+          "key": "ArrowDown",
+          "value": ""
+        },
+        {
+          "k": "change",
+          "id": "preset-select",
+          "trusted": true,
+          "value": "brake-safe-margin"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-close-export-studio",
+          "trusted": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "native-original-svg-file-draw",
+      "size": [
+        900,
+        440
+      ],
+      "errors": [],
+      "outside": [],
+      "actual": [
+        {
+          "n": "01-initial-actual-worksheet.svg",
+          "text": [
+            {
+              "text": "A",
+              "rect": [
+                53.37006378173828,
+                157.98899841308594,
+                9,
+                14
+              ]
+            },
+            {
+              "text": "B",
+              "rect": [
+                416.70318603515625,
+                268.010986328125,
+                8.015625,
+                14
+              ]
+            },
+            {
+              "text": "x(A)=0.00 m",
+              "rect": [
+                23.70600128173828,
+                130.156005859375,
+                68,
+                15
+              ]
+            },
+            {
+              "text": "x(B)=35.00 m",
+              "rect": [
+                383.82037353515625,
+                285.843994140625,
+                73.78125,
+                15
+              ]
+            },
+            {
+              "text": "d=35.00 m",
+              "rect": [
+                359.54443359375,
+                81.4749984741211,
+                56.453125,
+                15
+              ]
+            },
+            {
+              "text": "v(A)",
+              "rect": [
+                190.1649932861328,
+                150.67999267578125,
+                22.375,
+                15
+              ]
+            },
+            {
+              "text": "v(B)",
+              "rect": [
+                501.31201171875,
+                260.7019958496094,
+                22.375,
+                15
+              ]
+            }
+          ],
+          "photo": {
+            "name": "01-initial-actual-worksheet-900x440.png",
+            "bytes": 8407,
+            "sha": "07fc25b84ce4d1cdd7448fe4d984a44846d7336451a88cd7beab104e3a2d2da3"
+          }
+        },
+        {
+          "n": "09-locked-actual-worksheet.svg",
+          "text": [
+            {
+              "text": "A",
+              "rect": [
+                788.4400634765625,
+                148.4739990234375,
+                9,
+                14
+              ]
+            },
+            {
+              "text": "B",
+              "rect": [
+                782.6851806640625,
+                277.5260009765625,
+                8.015625,
+                14
+              ]
+            },
+            {
+              "text": "x(A)=60.00 m",
+              "rect": [
+                755.5260009765625,
+                116.69200134277344,
+                74.5,
+                15
+              ]
+            },
+            {
+              "text": "x(B)=59.50 m",
+              "rect": [
+                749.8023681640625,
+                299.3080139160156,
+                73.78125,
+                15
+              ]
+            },
+            {
+              "text": "d=0.50 m",
+              "rect": [
+                425.0234375,
+                59.589996337890625,
+                49.953125,
+                15
+              ]
+            }
+          ],
+          "photo": {
+            "name": "09-locked-actual-worksheet-900x440.png",
+            "bytes": 6867,
+            "sha": "ae1cbb9eeaa3dcb6d25ab5e7e43df997c7c3e4fe53065fcfcc38c52014895cf9"
+          }
+        }
+      ],
+      "actionStatus": "RAW_RECORDED_PENDING_ORIGINAL_REVIEW",
+      "input": []
+    }
+  ],
+  "failure": [],
+  "physics": {
+    "tReaction": 0.5,
+    "tB": 3.5,
+    "tMeet": 4.091751709536137,
+    "tA": 4.5,
+    "xAStop": 60,
+    "xBStop": 59.5
+  },
+  "scope": "Ideal classroom 1D traces, not road rules or a collision/impulse model.",
+  "stage": "20dbc2cf5f2f1ff11b9ce59a2896cef77c4f9be1",
+  "plugin": "c9fe23de6e851819765d020c73108ce35837b821",
+  "dist": {
+    "files": 646,
+    "sha": "0360fa97010afcd3e0e65119f31101aa8ee90189e5cc8d7b29e2d7dc3a0b2f0f",
+    "index": "5919de928ece1a775d491c328a94a0a9b2c40bfdc1bb4b12968af24120d88b08"
+  },
+  "browser": "158.0.8127.88",
+  "status": "RAW_WITNESSES_PENDING_INDEPENDENT_VISUAL"
+}
