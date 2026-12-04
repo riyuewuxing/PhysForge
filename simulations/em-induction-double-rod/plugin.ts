@@ -625,6 +625,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const inductionViewport = viewport as typeof viewport & {
       inductionLabelSafe?: InductionSafeRect;
       inductionFallbackLabels?: InductionSafeRect[];
+      inductionIdealForceConnector?: readonly InductionSafeRect[];
     };
     const supplied=inductionViewport.inductionLabelSafe;
     const safe=supplied&&supplied.right>supplied.left&&supplied.bottom>supplied.top?supplied:
@@ -717,7 +718,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           const velocityFont='600 '+labelSizes.velocity+'px system-ui, sans-serif';
           ctx.save(); ctx.font=velocityFont;
           const labelWidth=ctx.measureText(velocityText).width; ctx.restore();
-          labels.push({id:'velocity-label',x:annotationWidth<600?x1+velocityLength/2:x1+velocityLength+Math.sign(velocityLength)*(labelWidth/2+12),y:railMidY+(annotationWidth<600?44:18),text:velocityText,color:palette.velocity,font:velocityFont});
+          labels.push({id:'velocity-label',x:annotationWidth<600?x1+velocityLength/2:x1+velocityLength+Math.sign(velocityLength)*(labelWidth/2+12),y:railMidY+(annotationWidth<600?44:18),text:velocityText,color:palette.velocity,font:velocityFont,
+            ...(inductionViewport.inductionIdealForceConnector?{localObstacles:inductionViewport.inductionIdealForceConnector}:{})});
         }
       }
     }
