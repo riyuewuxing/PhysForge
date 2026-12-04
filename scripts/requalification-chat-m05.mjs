@@ -276,6 +276,20 @@ try{
   await visible('btn-play-pause').click();await settle();
   report.residual.rulerLate=await rulerCheck('late automatic pan');
   assert.ok(Math.hypot(report.residual.rulerLate.view.offsetX-report.residual.rulerInitial.view.offsetX,report.residual.rulerLate.view.offsetY-report.residual.rulerInitial.view.offsetY)>100,'automatic pan not exercised');
+  const oldRulerState=(await peek()).state;
+  const recovery=page.getByTestId('btn-recover-ruler');
+  await recovery.waitFor({state:'visible',timeout:5000});
+  await recovery.click();await settle();
+  assert.deepEqual((await peek()).state,oldRulerState);
+  assert.equal(await recovery.count(),0);
+  assert.match(await page.getByTestId('ruler-measurement').textContent(),/L=2\.000 m/);
+  const handleBoxes=[];
+  for(let i=0;i<2;i++){const q=await page.getByTestId('ruler-handle-'+i).boundingBox();assert.ok(q&&q.x>=0&&q.y>=0&&q.x+q.width<=1280&&q.y+q.height<=720,'ruler handle not reachable');handleBoxes.push(q)}
+  report.residual.rulerRecovered={photo:await snap('ruler-recovered-workbench'),handleBoxes};
+  const p=handleBoxes[1];await page.mouse.move(p.x+p.width/2,p.y+p.height/2);await page.mouse.down();await page.mouse.move(p.x+p.width/2+20,p.y+p.height/2,{steps:5});await page.mouse.up();await settle();
+  const measured=await page.getByTestId('ruler-measurement').textContent();assert.ok(measured&&!/L=2\.000 m/.test(measured),'drag must change the recovered measurement');
+  assert.deepEqual((await peek()).state,oldRulerState);
+  report.residual.rulerDragged={measurement:measured,photo:await snap('ruler-recovered-dragged-workbench')};
   await ruler.click();await settle();
   report.residual.longRun=await snap('long-run-workbench');
   near(report.residual.longRun.state.xBlock,4*report.residual.longRun.state.t-8/2.45,1e-6,'late x');
