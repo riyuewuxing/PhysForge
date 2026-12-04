@@ -1,0 +1,149 @@
+name: V4 Dot Luna-B E01 one native classroom electrostatic dipole
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e01-dipole-opposite']
+    paths:
+      - '.github/workflows/v4-dot-e01-dipole-native-luna-b.yml'
+      - 'scripts/requalification-e01-dipole-native.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PHYSFORGE_PRODUCT_SHA: '9b90094cc541c12eac12106b16e6bfac87065a99'
+jobs:
+  current-web-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    env:
+      PHYSFORGE_E01_SCOPE: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin the selected E01 opposite-charge stock dependency closure
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e01-dipole-native-luna-b.yml|scripts/requalification-e01-dipole-native.mjs|docs/v4-luna-b-e01-dipole-native-receipt.md) ;;
+              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Web types and one exact build, no replay of old numeric suite
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e01-dipole-native
+          pnpm --filter @physforge/web typecheck | tee artifacts/e01-dipole-native/web-typecheck.txt
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist', h=b=>createHash('sha256').update(b).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,f),h(fs.readFileSync(f))]];
+          });
+          const rows=walk(root);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),JSON.stringify({source:process.env.PHYSFORGE_PRODUCT_SHA,harness:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,
+            files:rows.length,indexSha256:h(fs.readFileSync(path.join(root,'index.html'))),distSha256:h(JSON.stringify(rows))},null,2)+'\n');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-e01-dipole-exact-web-dist
+          path: apps/web/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/e01-dipole-native
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e01-dipole-native/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Only actual opposite-charge fields, ruler, drag, layers, worksheet and direct presentation
+        run: node scripts/requalification-e01-dipole-native.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e01-dipole-actual-web-${{ github.sha }}
+          path: artifacts/e01-dipole-native/
+          if-no-files-found: error
+          retention-days: 14
+  disconnected-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    env:
+      PHYSFORGE_E01_SCOPE: file
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin the selected E01 opposite-charge stock dependency closure
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e01-dipole-native-luna-b.yml|scripts/requalification-e01-dipole-native.mjs|docs/v4-luna-b-e01-dipole-native-receipt.md) ;;
+              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Export only this exact classroom electrostatic stock
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e01-dipole-native
+          node apps/singlefile-exporter/export.mjs --model em-electrostatic-field --preset dipole-opposite-charges --out artifacts/e01-dipole-native/em-electrostatic-field.html 2>&1 | tee artifacts/e01-dipole-native/export.log
+          test -s artifacts/e01-dipole-native/em-electrostatic-field.html
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/e01-dipole-native
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e01-dipole-native/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Open only the real opposite-charge file offline and change one physical source
+        run: node scripts/requalification-e01-dipole-native.mjs
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e01-dipole-actual-file-${{ github.sha }}
+          path: artifacts/e01-dipole-native/
+          if-no-files-found: error
+          retention-days: 14
