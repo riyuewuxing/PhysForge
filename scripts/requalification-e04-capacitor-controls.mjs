@@ -108,12 +108,13 @@ try{
   const options=await frameSelect.locator('option').evaluateAll(xs=>xs.map(x=>({value:x.value,label:x.textContent})));
   assert.ok(options.some(x=>x.value==='ground'));
   assert.ok(options.some(x=>x.value==='rod1'&&/杆 1 随动参考系/.test(x.label||'')));
+  const groundSelectorValue=await frameSelect.inputValue();
+  assert.equal(groundSelectorValue,'ground');
   await toolMenuButton.click();
   await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
   await page.getByTestId('btn-reset-view').click();
   await page.waitForFunction(()=>document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent?.trim()==='100%',undefined,{timeout:8000});
   await settle();
-  assert.equal((await frameSelect.inputValue()),'ground');
   const groundView0=await view();
   const rectAt=async phase=>page.evaluate(phase=>{
     const c=window.__pfE04Control;
@@ -213,7 +214,7 @@ try{
   await addShot(page,'05-reference-rod1-paused');
   await toolMenuButton.click();
   await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
-  report.referenceFrame={groundSelectorValue:'ground',rodSelectorValue,
+  report.referenceFrame={groundSelectorValue,rodSelectorValue,
     physicalStateUnchanged:true,groundView:groundView,rod1View:rodView0,actualCanvasChangedPixels:rgbaFrameDiff.changedRgbaPixels,
     beforeRunRodDrawObservation:groundRod,followRun:null,screenshots:['04-reference-ground-paused.png','05-reference-rod1-paused.png']};
 
