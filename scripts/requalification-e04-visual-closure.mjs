@@ -211,33 +211,86 @@ try{
   assert.equal(await detail.evaluate(el=>el.open),true);
   const layerNames=['金属导轨与匀强磁场','导体棒与电路元件','感应电流方向箭头','安培力与外力矢量'];
   report.layerInteractions=[];
+  const saveCanvasPixels=(key)=>page.evaluate(key=>{
+    const canvas=document.querySelector('[data-testid=simulation-canvas]');
+    const ctx=canvas?.getContext('2d');
+    if(!canvas||!ctx)throw Error('E04 canvas 2D pixels are unavailable');
+    const image=ctx.getImageData(0,0,canvas.width,canvas.height);
+    const rect=canvas.getBoundingClientRect(),scaleX=canvas.width/rect.width,scaleY=canvas.height/rect.height;
+    const panel=document.querySelector('[data-testid=right-control-panel]')?.getBoundingClientRect();
+    const dock=document.querySelector('[data-testid=floating-scope-dock]')?.getBoundingClientRect();
+    const visibleRightPx=panel&&panel.left<rect.right?Math.max(0,Math.min(canvas.width,Math.floor((panel.left-rect.left)*scaleX))):canvas.width;
+    const visibleBottomPx=dock&&dock.top<rect.bottom?Math.max(0,Math.min(canvas.height,Math.floor((dock.top-rect.top)*scaleY))):canvas.height;
+    const refs=window.__pfE04.layerPixelRefs??(window.__pfE04.layerPixelRefs={});
+    refs[key]={width:canvas.width,height:canvas.height,data:new Uint8ClampedArray(image.data),visibleRightPx,visibleBottomPx};
+    return {width:canvas.width,height:canvas.height,visibleSafeRect:{leftPx:0,topPx:0,rightPx:visibleRightPx,bottomPx:visibleBottomPx},canvasCssRect:{x:rect.x,y:rect.y,width:rect.width,height:rect.height},inspectorRect:panel?{left:panel.left,top:panel.top,right:panel.right,bottom:panel.bottom}:null,scopeDockRect:dock?{left:dock.left,top:dock.top,right:dock.right,bottom:dock.bottom}:null};
+  },key);
+  const compareCanvasPixels=(key)=>page.evaluate(key=>{
+    const canvas=document.querySelector('[data-testid=simulation-canvas]');
+    const ctx=canvas?.getContext('2d'),ref=window.__pfE04.layerPixelRefs?.[key];
+    if(!canvas||!ctx||!ref)throw Error('E04 canvas pixel reference missing: '+key);
+    if(canvas.width!==ref.width||canvas.height!==ref.height)throw Error('E04 canvas pixel geometry changed');
+    const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    let total=0,visible=0,outside=0;
+    const bounds={all:{left:canvas.width,top:canvas.height,right:-1,bottom:-1},visible:{left:canvas.width,top:canvas.height,right:-1,bottom:-1},outside:{left:canvas.width,top:canvas.height,right:-1,bottom:-1}};
+    const include=(b,x,y)=>{b.left=Math.min(b.left,x);b.top=Math.min(b.top,y);b.right=Math.max(b.right,x);b.bottom=Math.max(b.bottom,y);};
+    for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
+      const i=(y*canvas.width+x)*4;
+      if(data[i]===ref.data[i]&&data[i+1]===ref.data[i+1]&&data[i+2]===ref.data[i+2]&&data[i+3]===ref.data[i+3])continue;
+      total++;include(bounds.all,x,y);
+      if(x<ref.visibleRightPx&&y<ref.visibleBottomPx){visible++;include(bounds.visible,x,y);}
+      else{outside++;include(bounds.outside,x,y);}
+    }
+    const norm=b=>b.right<0?null:{left:b.left,top:b.top,right:b.right,bottom:b.bottom,width:b.right-b.left+1,height:b.bottom-b.top+1};
+    return {totalChangedPixels:total,visibleUnobscuredChangedPixels:visible,outsideUnobscuredRectChangedPixels:outside,bounds:{all:norm(bounds.all),visibleUnobscured:norm(bounds.visible),outsideUnobscuredRect:norm(bounds.outside)},visibleUnobscuredRect:{leftPx:0,topPx:0,rightPx:ref.visibleRightPx,bottomPx:ref.visibleBottomPx},canvas:{width:canvas.width,height:canvas.height}};
+  },key);
   for(const [index,label] of layerNames.entries()){
     const input=page.getByLabel(label,{exact:true});
     assert.equal(await input.count(),1,'exact E04 layer control: '+label);
     assert.equal(await input.isChecked(),true,'layer initially visible: '+label);
     const viewBefore=await canvas.getAttribute('data-induction-view');
-    const beforeHash=digest(await canvas.screenshot());
+    assert.ok(viewBefore,'baseline E04 camera state is required');
+    const beforeCanvasFile='E04-layer-'+index+'-visible-canvas-1280x720.png';
+    const beforeCanvasPng=await canvas.screenshot({path:path.join(out,beforeCanvasFile)});
+    const beforeHash=digest(beforeCanvasPng);
+    const beforePixels=await saveCanvasPixels('visible-'+index);
     const visibleFile='E04-layer-'+index+'-visible-1280x720.png';
+    report.photos[beforeCanvasFile]=beforeHash;
     report.photos[visibleFile]=digest(await page.screenshot({path:path.join(out,visibleFile)}));
     await input.uncheck();
     await settle();
     assert.equal(await input.isChecked(),false);
     const hiddenState=await read();
     assert.deepEqual(hiddenState,controlBaseline,'layer visibility cannot change physical state');
-    const hiddenHash=digest(await canvas.screenshot());
-    assert.notEqual(hiddenHash,beforeHash,'layer toggle must change actual canvas pixels: '+label);
+    const viewHidden=await canvas.getAttribute('data-induction-view');
+    assert.equal(viewHidden,viewBefore,'layer hide cannot change the camera');
+    const hiddenCanvasFile='E04-layer-'+index+'-off-canvas-1280x720.png';
+    const hiddenCanvasPng=await canvas.screenshot({path:path.join(out,hiddenCanvasFile)});
+    const hiddenHash=digest(hiddenCanvasPng);
+    report.photos[hiddenCanvasFile]=hiddenHash;
+    const hideDiff=await compareCanvasPixels('visible-'+index);
+    assert.ok(hideDiff.visibleUnobscuredChangedPixels>0,'hiding layer changes actual unobscured canvas pixels: '+label);
+    const hiddenPixels=await saveCanvasPixels('hidden-'+index);
     const hiddenFile='E04-layer-'+index+'-off-1280x720.png';
     report.photos[hiddenFile]=digest(await page.screenshot({path:path.join(out,hiddenFile)}));
-    const viewHidden=await canvas.getAttribute('data-induction-view');
     await input.check();
     await settle();
     assert.equal(await input.isChecked(),true);
-    const restoredHash=digest(await canvas.screenshot());
-    assert.notEqual(restoredHash,hiddenHash,'restoring layer must add visible canvas content: '+label);
+    const restoredState=await read();
+    assert.deepEqual(restoredState,controlBaseline,'restoring layer cannot change physical state');
+    const viewRestored=await canvas.getAttribute('data-induction-view');
+    assert.equal(viewRestored,viewBefore,'layer restore cannot change the camera');
+    const restoredCanvasFile='E04-layer-'+index+'-restored-canvas-1280x720.png';
+    const restoredCanvasPng=await canvas.screenshot({path:path.join(out,restoredCanvasFile)});
+    const restoredHash=digest(restoredCanvasPng);
+    report.photos[restoredCanvasFile]=restoredHash;
+    const restoreDiff=await compareCanvasPixels('visible-'+index);
+    const restoreVsHiddenDiff=await compareCanvasPixels('hidden-'+index);
+    assert.equal(restoreDiff.visibleUnobscuredChangedPixels,0,'restoring layer exactly restores every pixel in the unobscured canvas scene: '+label+' '+JSON.stringify(restoreDiff));
+    assert.ok(restoreVsHiddenDiff.visibleUnobscuredChangedPixels>0,'restoring layer makes visible scene pixels reappear: '+label);
     const restoredFile='E04-layer-'+index+'-restored-1280x720.png';
     report.photos[restoredFile]=digest(await page.screenshot({path:path.join(out,restoredFile)}));
-    const viewRestored=await canvas.getAttribute('data-induction-view');
-    report.layerInteractions.push({label,initiallyVisible:true,hidden:false,physicalStateUnchanged:true,canvasSha256:{visible:beforeHash,hidden:hiddenHash,restored:restoredHash},cameraView:{visible:viewBefore,hidden:viewHidden,restored:viewRestored,restoredExact:viewRestored===viewBefore},pixelRestoredExactly:restoredHash===beforeHash,screenshot:{visible:visibleFile,hidden:hiddenFile,restored:restoredFile}});
+    report.layerInteractions.push({label,initiallyVisible:true,hidden:false,physicalStateUnchanged:true,cameraView:{visible:viewBefore,hidden:viewHidden,restored:viewRestored,restoredExact:true},canvasSha256:{visible:beforeHash,hidden:hiddenHash,restored:restoredHash},visibleCanvasRegion:{...beforePixels,hideDiff,restoreDiff,restoreVsHiddenDiff,restorePixelsExactly:true},canvasScreenshots:{visible:beforeCanvasFile,hidden:hiddenCanvasFile,restored:restoredCanvasFile},pageScreenshots:{visible:visibleFile,hidden:hiddenFile,restored:restoredFile}});
   }
   if(await detail.evaluate(el=>el.open))await detail.locator('summary').click();
 
