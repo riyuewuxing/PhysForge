@@ -67,7 +67,8 @@ export function equilibriumGeometry(s: EquilibriumState) {
         label({x:o.x-.47,y:o.y+.63},'Mₒ='+moment.toFixed(2)+' N·m');
       }
     }
-    label({x:(o.x+p.x)/2+r.axis.y*.16,y:(o.y+p.y)/2-r.axis.x*.16},'L='+r.lengthM.toFixed(1)+'m');
+    const rodLabelOffset=.32*(s.mode==='hinged-rod'?-1:1);
+    label({x:(o.x+p.x)/2+r.axis.y*rodLabelOffset,y:(o.y+p.y)/2-r.axis.x*rodLabelOffset},'L='+r.lengthM.toFixed(1)+'m');
     label({x:p.x+.14,y:p.y-.15},'P');
   } else if (s.sphere) {
     const { radius: r, anchor, height, ropeLength } = s.sphere;
@@ -77,7 +78,9 @@ export function equilibriumGeometry(s: EquilibriumState) {
     structure.push({kind:'circle',cx:anchor.x,cy:anchor.y,r:0.035,fill:true});
     label({x:0.25,y:anchor.y+0.06},'S');
     label({x:-0.13,y:-0.12},'O');
-    label({x:p.x*.48-0.12,y:p.y*.48},'R='+r.toFixed(1)+'m');
+    // Keep the radius annotation clear of its dashed radial construction.
+    const radiusLabelOffset=.34;
+    label({x:p.x*.48+(p.y/r)*radiusLabelOffset,y:p.y*.48-(p.x/r)*radiusLabelOffset},'R='+r.toFixed(1)+'m');
     label({x:0.31,y:r+height*.5},'h='+height.toFixed(1)+'m');
     label({x:p.x*.5-0.22,y:(p.y+anchor.y)*.5},'L='+ropeLength.toFixed(2)+'m');
   } else if (s.mode === 'hemisphere-similar') {
@@ -114,7 +117,7 @@ export function equilibriumGeometry(s: EquilibriumState) {
 export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumParams,EquilibriumState>({
   meta: { id:'mech-dynamic-equilibrium',title:'动态平衡几何图解（活结/死结/矢量三角形）(M02)',
     textbookRef:'人教版 必修第一册 第三章 第4节',curriculumTags:['物理观念','科学思维'],difficulty:'高三一轮',version:'2.2.0' },
-  defaultView: {scale:p=>p.mode==='hemisphere-suspension'?Math.min(.78,1.76/((p.radiusM??1)+(p.anchorHeightM??.6))):isRodMode(p.mode)?.76:.80,offsetRatioX:-.14},
+  defaultView: {scale:p=>p.mode==='hemisphere-suspension'?Math.min(.86,1.76/((p.radiusM??1)+(p.anchorHeightM??.6))):isRodMode(p.mode)?.90:.94,offsetRatioX:-.14},
   paramSchema,
   getParamFields: p => paramSchema.filter(f => f.key==='baseAngleDeg'?p.mode==='dead-knot-rotate'||isRodMode(p.mode):
     f.key==='rodLengthM'?isRodMode(p.mode):f.key==='pullForceN'?p.mode==='fixed-rod':
@@ -192,6 +195,15 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     const ink=paper?'#334155':'#cbd5e1';
     const color=(c:string)=>paper?({'#38bdf8':'#0369a1','#f472b6':'#9d174d','#fbbf24':'#92400e'}[c]??c):c;
     const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string}>=[];
+    const fixedObstacles = [
+      ...(vp.hostLabelObstacles ?? []),
+      ...g.structure.flatMap(d => {
+        if (d.kind !== 'circle') return [];
+        const q = m.toScreen(d.cx, d.cy);
+        const radius = Math.max(14, m.len(d.r) + 8);
+        return [{ x: q.x, y: q.y, width: radius * 2, height: radius * 2 }];
+      })
+    ];
     const label=(p:Point,text:string,id:string,c=ink)=>{
       const q=m.toScreen(p.x,p.y);labels.push({id,x:q.x+6,y:q.y-6,text,color:c,font:'bold 13px sans-serif'});
     };
@@ -246,7 +258,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     label({x:-1.5,y:-1.65},'准静态 · 力箭头同比例自适应','scale-note');
     // The interactive host paints angle handles after the model. Reserve its
     // measured annotation boxes without moving force vectors or drag anchors.
-    resolveAndDrawLabels(ctx,labels,vp.width,vp.height,vp.hostLabelObstacles);
+    resolveAndDrawLabels(ctx,labels,vp.width,vp.height,fixedObstacles);
   }
 });
 export default mechDynamicEquilibriumPlugin;
