@@ -28,20 +28,44 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Run discovered M03 physics and actual DiagramIR tests
+      - name: Run and preserve actual M03 test diagnostics
         run: |
           mkdir -p artifacts/v4-m03-luna-a-boat-export
+          set +e
           pnpm exec vitest run \
             simulations/mech-constrained-velocity/engine.test.ts \
             simulations/mech-constrained-velocity/diagram-export.test.ts \
-            --reporter=json --outputFile=artifacts/v4-m03-luna-a-boat-export/vitest.json
+            --reporter=verbose --reporter=json \
+            --outputFile=artifacts/v4-m03-luna-a-boat-export/vitest.json
+          test_status=$?
+          set -e
+          if [ -s artifacts/v4-m03-luna-a-boat-export/vitest.json ]; then
+            node -e '
+              const r=require("./artifacts/v4-m03-luna-a-boat-export/vitest.json");
+              console.log("VITEST_REPORT_KEYS",Object.keys(r));
+              console.log("VITEST_REPORT_SUMMARY",JSON.stringify((r.testResults||r.testFiles||[]).map(f=>({
+                name:f.name||f.file,
+                status:f.status,
+                assertionResults:(f.assertionResults||f.tests||[]).map(a=>({
+                  title:a.fullName||a.name||a.title,
+                  status:a.status||a.result,
+                  failureMessages:a.failureMessages
+                }))
+              })),null,2));
+            ' || true
+          fi
+          if [ "$test_status" -ne 0 ]; then exit "$test_status"; fi
           node -e '
             const r=require("./artifacts/v4-m03-luna-a-boat-export/vitest.json");
-            const required=["/simulations/mech-constrained-velocity/engine.test.ts","/simulations/mech-constrained-velocity/diagram-export.test.ts"];
+            const suites=r.testResults||r.testFiles||[];
+            const normalize=s=>String(s||"").replaceAll("\\","/");
+            const required=["simulations/mech-constrained-velocity/engine.test.ts","simulations/mech-constrained-velocity/diagram-export.test.ts"];
             for(const suffix of required){
-              const f=r.testResults.find(x=>x.name.replace(/\\\\/g,"/").endsWith(suffix));
-              if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error("M03 test discovery/result failed: "+suffix);
-              console.log(suffix,"actual passed",f.assertionResults.length);
+              const f=suites.find(x=>normalize(x.name||x.file).endsWith(suffix));
+              if(!f)throw Error("M03 test file not discovered: "+suffix+"; files="+JSON.stringify(suites.map(x=>x.name||x.file)));
+              const assertions=f.assertionResults||f.tests||[];
+              if(!assertions.length||assertions.some(a=>(a.status||a.result)!=="passed"))throw Error("M03 test results not all passed: "+suffix+"; "+JSON.stringify(assertions));
+              console.log(suffix,"actual passed",assertions.length);
             }
           '
       - name: Typecheck exact web plugin integration
@@ -55,7 +79,7 @@ jobs:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
           run-id: 47230312704
-          github-token: ${{ github.token }}
+          github-token: \${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
         run: |
