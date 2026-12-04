@@ -1,7 +1,8 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { waveOpticsPresets } from './presets.js';
-import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
+import { drawFlatContactCaptions, flatContactCaptionIds, type FlatContactChrome } from './flatContactCaptions.js';
+import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, isFlatWedgeContact, flatContactTitle, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
 import {
   checkInvariants,
   computeObservables,
@@ -293,6 +294,10 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     const newton=p.mode==='newtons-rings'
       ? (viewport as Viewport & { o01NewtonClassroom?: { fontPx: number; obstacles: readonly LabelObstacle[] } }).o01NewtonClassroom
       : undefined;
+    const flatContactChrome=isFlatWedgeContact(p)
+      ? (viewport as Viewport & { o01FlatContactChrome?: FlatContactChrome }).o01FlatContactChrome
+      : undefined;
+    let flatApparatusTop=Infinity,flatPatternTop=Infinity;
     const labelFont=newton?.fontPx??12,labelH=Math.ceil(labelFont)+3;
     const obstacles: LabelObstacle[]=newton?[...newton.obstacles]:[];
     const labelPixel=(id:string,x:number,y:number,text:string,color=ink)=>{
@@ -313,9 +318,18 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
         if(v.kind==='line'){
           ctx.setLineDash(v.dashed?[3,3]:[]);line(v.x1,v.y1,v.x2,v.y2,ink,1.4);ctx.setLineDash([]);
         }else if(v.kind==='polyline'){
-          ctx.beginPath();v.points.forEach((q,j)=>{const a=m.toScreen(q.x,q.y);if(j===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);});ctx.strokeStyle=accent;ctx.lineWidth=1.7;ctx.stroke();
-        }else if(v.kind==='text')label('apparatus-'+i,v.x,v.y,v.text);
-        else if(v.kind==='rect'){
+          const outlineWidth=1.7;
+          ctx.beginPath();v.points.forEach((q,j)=>{
+            const a=m.toScreen(q.x,q.y);
+            if(j===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);
+            if(flatContactChrome)flatApparatusTop=Math.min(flatApparatusTop,a.y-outlineWidth/2);
+          });
+          ctx.strokeStyle=accent;ctx.lineWidth=outlineWidth;ctx.stroke();
+        }else if(v.kind==='text'){
+          const id=flatContactChrome&&v.text===flatContactTitle ? flatContactCaptionIds.contact :
+            flatContactChrome&&v.text.startsWith('α=') ? flatContactCaptionIds.angle : 'apparatus-'+i;
+          label(id,v.x,v.y,v.text);
+        }else if(v.kind==='rect'){
           const a=m.toScreen(v.x,v.y+v.height),b=m.toScreen(v.x+v.width,v.y);
           ctx.fillStyle=projector?'#64748b':'#94a3b8';ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);
         }
@@ -328,6 +342,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     if(pattern){
       ctx.drawImage(pattern,a.x,a.y,b.x-a.x,b.y-a.y);
       ctx.strokeStyle=projector?'#64748b':'#475569';ctx.lineWidth=1;ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
+      if(flatContactChrome)flatPatternTop=a.y-.5;
       if(isRing){
         const span=profile.max-profile.min,filtered=newtonDisplayNeedsFilter(p,profile.max,span/pattern.width,span/pattern.height);
         const caption=(filtered?'r≤':'视场半径 ')+profile.max.toFixed(1)+' mm · '+(p.halfWaveLoss?'中心暗':'中心亮')+(filtered?' · 显示滤波':'');
@@ -344,17 +359,20 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const baseline=-.77,height=.76;
       line(-2,baseline,2,baseline,ink);line(-2,baseline,-2,baseline+height,ink);
       line(-2,baseline+height,2,baseline+height,projector?'#cbd5e1':'#334155');
-      if(newton){
-        // The fixed left viewport margin is not enough separation from the
-        // first signed x tick at compact scales. Keep the independent 0/1
-        // labels tied to their y values and move their column left if needed.
+      if(newton || isFlatWedgeContact(p)){
+        // The independent 0/1 intensity column can collide with the first
+        // horizontal tick. Move only that column left; keep both axes' anchors.
         ctx.save();ctx.font=labelFont+'px sans-serif';
         const scaleWidth=Math.max(ctx.measureText('0').width,ctx.measureText('1').width);
         const leftTickWidth=ctx.measureText(profile.ticks[0]?.label??'').width;
         ctx.restore();
         // The resolver adds 12 CSS px to each measured label's total width.
         const separation=(scaleWidth+leftTickWidth)/2+12+3;
-        const scaleX=Math.min(m.toX(-2.13),m.toX(-2)-separation);
+        const legacyScaleX=m.toX(-2.13);
+        const fittedScaleX=Math.min(legacyScaleX,m.toX(-2)-separation);
+        // With an extreme manual pan there may be no room for a left gutter.
+        // Don't relocate the zero-contact column into the edge clamp there.
+        const scaleX=newton || fittedScaleX-(scaleWidth+12)/2>=8 ? fittedScaleX : legacyScaleX;
         labelPixel('i1',scaleX,m.toY(baseline+height),'1');
         labelPixel('i0',scaleX,m.toY(baseline),'0');
       }else{
@@ -396,7 +414,10 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       exclude(-1.6,-1.28,1.6,-1.28,15,15);
       labelPixel('wavelength-control-rail',m.toX(0),Math.max(m.toY(-1.47),m.toY(-1.28)+15+labelH/2+4),wavelength,waveInk);
     }else label('wavelength-control-rail',0,-1.47,wavelength,waveInk);
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);ctx.restore();
+    const fitted=flatContactChrome&&drawFlatContactCaptions(ctx,labels,viewport,flatContactChrome,
+      flatApparatusTop,flatPatternTop,obstacles);
+    if(!fitted)resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);
+    ctx.restore();
   },
   formatFormulas: (state,p)=>{
     const m=state.metrics,phase=p.halfWaveLoss?'\\pi':'0';

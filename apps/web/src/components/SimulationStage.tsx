@@ -2232,6 +2232,31 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           }
           return {markScale:classroomMarkScale(window.innerWidth,window.innerHeight),obstacles};
         })() : undefined;
+      // A flat O01 contact keeps its physical camera. Only its compact direct
+      // header captions see measured title/panel/controls rectangles.
+      const o01FlatContactChrome=p.meta.id==='optics-wave-interference'&&pm.mode==='thin-film-wedge'&&
+        pm.wedgeAngleDeg===0&&pm.defectMode==='flat'&&latestRef.current.presentationMode&&
+        latestRef.current.activeFrameId==='ground'&&!requestedStoryDeckRef.current&&!userTransformedViewRef.current&&
+        !showThreeRef.current&&scrub===null&&window.innerWidth>window.innerHeight&&window.innerWidth<=1280&&window.innerHeight<=720
+        ? (() => {
+          const b=canvas.getBoundingClientRect(),shell=canvas.closest<HTMLElement>('[data-testid="app-shell"]');
+          if(!shell||shell.dataset.appMode!=='stage'||shell.dataset.lessonSegment!==undefined||b.width<=0||b.height<=0)return undefined;
+          const sx=vp.width/b.width,sy=vp.height/b.height;
+          const read=(id:string)=>{
+            const node=shell.querySelector<HTMLElement>('[data-testid="'+id+'"]');
+            if(!node)return undefined;
+            const style=getComputedStyle(node),r=node.getBoundingClientRect();
+            if(style.visibility!=='visible'||Number(style.opacity)<=0||r.width<=0||r.height<=0)return undefined;
+            return {left:(r.left-b.left)*sx,right:(r.right-b.left)*sx,top:(r.top-b.top)*sy,bottom:(r.bottom-b.top)*sy};
+          };
+          const title=read('fullscreen-title');
+          if(!title)return undefined;
+          const other=['fullscreen-formula','fullscreen-controls','right-control-panel','stage-tool-dock'].flatMap(id=>{
+            const rect=read(id);return rect?[rect]:[];
+          });
+          return {title,other};
+        })()
+        : undefined;
       if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
@@ -2257,6 +2282,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
+          ...(o01FlatContactChrome ? { o01FlatContactChrome } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||m07HandleLayout>1)?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
       }
