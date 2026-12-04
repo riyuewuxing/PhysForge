@@ -1187,7 +1187,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
       const safe=contactSafeRef.current!.safe;
       if(fresh||!model.contactBoundsFit(ss,pp,v,safe)){
-        const next=model.fitContactViewport(ss,pp,v,safe);
+        const next=model.fitContactViewport(ss,pp,v,safe,!fresh);
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }

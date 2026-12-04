@@ -317,3 +317,20 @@ it('keeps velocity and ground-friction arrows when Auto-FBD owns block friction'
   expect(labels(full).some(x=>x.startsWith('v₁='))).toBe(true);
   expect(labels(reduced)).toEqual(labels(full).filter(x=>!x.startsWith('f₁=')));
 });
+
+// A playback correction is not a fresh layout: do not snap the entire scene back to center.
+it('pans only the necessary distance over continuous contact motion',()=>{
+  const p={...baseParams,beltVelocity:4,blockInitialV:0,carrierLengthM:0};
+  const safe={left:30,right:960,top:30,bottom:550};
+  let state=createInitialState(p),v=fitContactViewport(state,p,{width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0},safe)!;
+  const scale=v.scale;
+  for(let i=0;i<300;i++){
+    state=stepBlockConveyor(state,p,.01).nextState;
+    if(!contactBoundsFit(state,p,v,safe)){
+      const next=fitContactViewport(state,p,v,safe,true)!;
+      expect(Math.hypot(next.offsetX-v.offsetX,next.offsetY-v.offsetY)).toBeLessThan(12);
+      expect(next.scale).toBe(scale);v=next;
+    }
+  }
+  expect(state.t).toBeCloseTo(3,9);
+});

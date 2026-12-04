@@ -74,7 +74,7 @@ try{
  const snap=async tag=>{
   const p=await peek();assert.ok(p&&p.paint.blocks.length===1,tag+' missing actual block paint');
   const f=tag+'.png';report.photos[f]=hash(await page.screenshot({path:out+'/'+f}));
-  const labels=p.paint.texts.filter(q=>/^(m₁|v[₁₂]=|f₁=|f地=|理想无限支撑|有限承载面|共速锁定|相对滑动|边界)/u.test(q.t));
+  const labels=p.paint.texts.filter(q=>/^(m₁|v[₁₂]=|f₁=|f地=|无限传送带|无限长木板|有限传送带|有限木板|共速锁定|相对滑动|边界)/u.test(q.t));
   assert.ok(labels.some(q=>q.t==='m₁'),tag+' missing actual block label');
   const block=p.paint.blocks[0],v=p.view,ppm=.24*Math.min(v.width,v.height)*v.scale,theta=spec.theta*Math.PI/180;
   const x=.45*v.width+v.offsetX+(p.state.xBlock*Math.cos(theta)-.21*Math.sin(theta))*ppm;
@@ -130,6 +130,9 @@ try{
   near(last.vBlock,spec.v,1e-7,'locked v1');near(last.vCarrier,spec.v,1e-7,'locked v2');
   near(last.frictionHeat,spec.plank?24:.5*spec.m*spec.v**2,1e-6,'final heat');
  }
+ const jumps=report.frames.slice(1).map((f,i)=>{const prev=report.frames[i];return {t:f.state.t,dt:f.state.t-prev.state.t,px:Math.hypot(f.view.offsetX-prev.view.offsetX,f.view.offsetY-prev.view.offsetY),scale:f.view.scale/prev.view.scale};});
+ report.camera={maxPan:Math.max(...jumps.map(j=>j.px)),largeJumps:jumps.filter(j=>j.px>30),maxScaleChange:Math.max(...jumps.map(j=>Math.abs(j.scale-1)))};
+ assert.ok(!report.camera.largeJumps.length,'visible camera discontinuities: '+JSON.stringify(report.camera));
  report.event={before,after};
  await exit();assert.deepEqual((await peek()).state,last);
  report.motionReturn=await snap('compact-post-event-workbench');

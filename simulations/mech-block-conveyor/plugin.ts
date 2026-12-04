@@ -203,6 +203,8 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
     const mark=classroomMarkScale(vp.width,vp.height);
     const fontPx=Math.round(13*mark),head=9*mark;
     const labels:CanvasLabel[]=[];
+    const normal=incline(p),nx=-Math.sin(normal),ny=-Math.cos(normal);
+    const clearance=(text:string,bold=false)=>{ctx.font=`${bold?'bold ':''}${fontPx}px sans-serif`;return (Math.abs(nx)*ctx.measureText(text).width+Math.abs(ny)*fontPx)/2+5*mark;};
     for(const [i,{primitive:q,role,layer}] of d.items.entries()){
       if(!layers.has(layer))continue;
       const color=colors[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=(role==='trace'?5:2)*mark;
@@ -215,8 +217,9 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
           if(length>2){const tip=Math.min(head,length*.45);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(ang-.4),b.y-tip*Math.sin(ang-.4));ctx.lineTo(b.x-tip*Math.cos(ang+.4),b.y-tip*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
           if(q.label){
             const blockFriction=role==='friction'&&q.label.startsWith('f₁');
-            const normal=incline(p),gap=m.len(.21)+fontPx+3;
-            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+(blockFriction?-Math.sin(normal)*gap:Math.sin(ang)*(fontPx+4)),y:(a.y+b.y)/2-(blockFriction?Math.cos(normal)*gap:Math.cos(ang)*(fontPx+4)),text:q.label,color,font:`bold ${fontPx}px sans-serif`});
+            const side=q.label.startsWith('v₂')||q.label.startsWith('f地')?-1:1;
+            const gap=clearance(q.label,true)+(blockFriction?m.len(.21):0);
+            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+side*nx*gap,y:(a.y+b.y)/2+side*ny*gap,text:q.label,color,font:`bold ${fontPx}px sans-serif`});
           }
         }
       }else if(q.kind==='polyline'){
@@ -229,10 +232,12 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
         if(q.label){
           // Keep the actual world-space block dimensions; an external label is
           // preferable to artificially widening a point-mass contact schematic.
-          const gap=m.len(q.height/2)+fontPx;
-          labels.push({id:'block-'+i,x:c.x-Math.sin(incline(p))*gap,y:c.y-Math.cos(incline(p))*gap,text:q.label,color:colors.ink,font:`bold ${fontPx}px sans-serif`});
+          const side=s.frictionOnBlockN>0?-1:s.frictionOnBlockN<0?1:s.vBlock>0?-1:1;
+          ctx.font=`bold ${fontPx}px sans-serif`;
+          const tangentGap=m.len(q.width/2)+(Math.abs(Math.cos(normal))*ctx.measureText(q.label).width+Math.abs(Math.sin(normal))*fontPx)/2+6*mark;
+          labels.push({id:'block-'+i,x:c.x+side*Math.cos(normal)*tangentGap+nx*4*mark,y:c.y-side*Math.sin(normal)*tangentGap+ny*4*mark,text:q.label,color:colors.ink,font:`bold ${fontPx}px sans-serif`});
         }
-      }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:`${fontPx}px sans-serif`});}
+      }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y),gap=layer==='carrier'?Math.max(0,clearance(q.text)-m.len(.26)):0;labels.push({id:'text-'+i,x:c.x-nx*gap,y:c.y-ny*gap,text:q.text,color,font:`${fontPx}px sans-serif`});}
       ctx.restore();
     }
     if(sharedLabels)sharedLabels.push(...labels);
