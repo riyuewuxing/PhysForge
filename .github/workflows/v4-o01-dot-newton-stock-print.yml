@@ -2,6 +2,7 @@ name: V4 O01 Newton native worksheets on integrated product
 on:
   push:
     branches: ['cloud/v4-dot-o01-newton-integrated-print']
+    paths: ['scripts/dot-o01-newton-stock-print.mjs']
 permissions:
   contents: read
   actions: read

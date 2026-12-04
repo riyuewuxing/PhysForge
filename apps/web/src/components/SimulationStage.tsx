@@ -2023,9 +2023,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const o01Beat=o01Deck&&o01Deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const o01StockNewtonStory=o01Deck?.id==='optics-wave-interference:presets'&&
       (o01Beat?.id==='newtons-rings-standard'||o01Beat?.id==='newton-bright-center')&&
-      o01Beat.simAction==='reset-pause'&&!o01Beat.camera&&viewportRef.current.width<1250&&
-      pm.wavelengthNm===589&&pm.lensRadiusR===2&&pm.refractiveIndexN2===1&&
-      pm.halfWaveLoss===(o01Beat.id==='newtons-rings-standard');
+      o01Beat.simAction==='reset-pause'&&!o01Beat.camera&&viewportRef.current.width<1250;
     const o01NewtonDirect=p.meta.id==='optics-wave-interference'&&pm.mode==='newtons-rings'&&
       latestRef.current.presentationMode&&(!o01Deck||o01StockNewtonStory)&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&scrub===null;
