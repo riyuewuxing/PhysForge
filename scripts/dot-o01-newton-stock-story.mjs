@@ -89,7 +89,7 @@ r.views=[];
 let browser,server;
 try {
  verify();const local=await startDistServer();server=local.server;browser=await launchBrowser();r.browser=browser.version();
- for(const [w,h] of [[1280,720],[3840,2160]]) {
+ for(const [w,h] of [[1024,576],[1280,720]]) {
   const page=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',acceptDownloads:true});
   page.setDefaultTimeout(9000);
   page.on('pageerror',e=>r.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')r.consoleErrors.push(m.text());});
@@ -118,9 +118,17 @@ try {
     shot.file=await picture(page,w+'-story-'+c.id);
     const bounds=x.chrome['fullscreen-title']??[];
     shot.actualTitleIntersections=x.labels.flatMap(a=>bounds.filter(b=>Math.min(b.right,a.ink.right)-Math.max(b.left,a.ink.left)>1&&Math.min(b.bottom,a.ink.bottom)-Math.max(b.top,a.ink.top)>1).map(()=>a.text));
+    assert.deepEqual(shot.actualTitleIntersections,[],JSON.stringify(shot.actualTitleIntersections));
+    const ticks=x.labels.filter(a=>/^(?:-5\.0|-2\.5|0\.0|2\.5|5\.0)$/.test(a.text));
+    const axis=x.labels.find(a=>a.text.includes('径向截面 / mm')),wave=x.labels.find(a=>a.text.includes('波长 λ='));
+    assert.equal(ticks.length,5);assert.ok(axis&&wave&&x.rail);
+    const tickSpread=Math.max(...ticks.map(a=>a.anchor.y))-Math.min(...ticks.map(a=>a.anchor.y)),railGap=x.rail.a.y-axis.ink.bottom;
+    shot.separation={tickSpread,railGap,axisTick:axis.ink.top-Math.max(...ticks.map(a=>a.ink.bottom))};
+    assert.ok(tickSpread<1&&railGap>4&&shot.separation.axisTick>1,JSON.stringify(shot.separation));
    }
    await page.getByTestId('btn-toggle-story').click();
-   await hud.waitFor({state:'detached'});await state(page,{mode:'thin-film-wedge',wedgeAngleDeg:.012,wavelengthNm:589,halfWaveLoss:true});row.physicalReturn=true;
+   await hud.waitFor({state:'detached'});await state(page,{...target,halfWaveLoss:false});row.storyExitKeepsLastPhysicalScene=true;
+   await full(page,false);await pick(page).selectOption('air-wedge-flat-fringes');await state(page,{mode:'thin-film-wedge',wedgeAngleDeg:.012,wavelengthNm:589,halfWaveLoss:true});row.explicitPresetReturn=true;
   } catch(e) {r.failures.push([w,String(e.stack??e)]);try {await picture(page,w+'-retained-hold');}catch{}}
   finally {await page.close();}
  }

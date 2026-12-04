@@ -1994,9 +1994,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
 
     // O01's direct Newton presentation reserves the actual classroom chrome.
-    // Workbench, authored Story, and teacher-controlled cameras keep their authority.
+    // Compact generated Newton story inherits the measured classroom lanes.
+    // Workbench, authored Story and manual movement retain camera authority.
+    const o01Deck=p.meta.id==='optics-wave-interference'?requestedStoryDeckRef.current:null;
+    const o01Beat=o01Deck&&o01Deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const o01StockNewtonStory=o01Deck?.id==='optics-wave-interference:presets'&&
+      (o01Beat?.id==='newtons-rings-standard'||o01Beat?.id==='newton-bright-center')&&
+      o01Beat.simAction==='reset-pause'&&!o01Beat.camera&&viewportRef.current.width<1250&&
+      pm.wavelengthNm===589&&pm.lensRadiusR===2&&pm.refractiveIndexN2===1&&
+      pm.halfWaveLoss===(o01Beat.id==='newtons-rings-standard');
     const o01NewtonDirect=p.meta.id==='optics-wave-interference'&&pm.mode==='newtons-rings'&&
-      latestRef.current.presentationMode&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&
+      latestRef.current.presentationMode&&(!o01Deck||o01StockNewtonStory)&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&scrub===null;
     const o01Saved=o01NewtonPresentationRef.current;
     if(o01Saved&&(!o01NewtonDirect||userTransformedViewRef.current||cameraRef.current!==o01Saved.applied)){
@@ -2013,7 +2021,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const v=viewportRef.current, box=canvas.getBoundingClientRect(), shell=canvas.closest('[data-testid="app-shell"]');
       const read=(id:string)=>shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
       const title=read('fullscreen-title'),formula=read('fullscreen-formula'),controls=read('fullscreen-controls');
-      const lane=title&&formula&&controls?newtonPresentationChrome(v,window.innerWidth,window.innerHeight,box,title,formula,controls):null;
+      const storyHud=o01StockNewtonStory?read('story-hud'):undefined;
+      const lane=title&&formula&&controls?newtonPresentationChrome(v,window.innerWidth,window.innerHeight,box,title,formula,controls,storyHud):null;
       if(lane){
         o01NewtonClassroom=lane.style;
         if(!userTransformedViewRef.current&&!storyCameraTweenRef.current&&!dragModeRef.current){

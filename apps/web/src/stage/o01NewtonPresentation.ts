@@ -7,20 +7,21 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
 
 /** The Newton apparatus is fixed in world units; only its CSS overlay lane changes. */
 export function newtonPresentationChrome(v: Viewport, screenWidth: number, screenHeight: number,
-  canvas: ClientBox, title: ClientBox, formula: ClientBox, controls: ClientBox) {
+  canvas: ClientBox, title: ClientBox, formula: ClientBox, controls: ClientBox, storyHud?: ClientBox) {
   if (![v.width,v.height,canvas.width,canvas.height,screenWidth,screenHeight].every(n=>Number.isFinite(n)&&n>0)) return null;
   const sx=v.width/canvas.width, sy=v.height/canvas.height;
   const local=(r: ClientBox)=>({left:(r.left-canvas.left)*sx,right:(r.right-canvas.left)*sx,
     top:(r.top-canvas.top)*sy,bottom:(r.bottom-canvas.top)*sy});
   const hits=(r: AtomicCameraSafeRect)=>r.top<v.height&&r.bottom>0&&r.left<v.width&&r.right>0;
   const t=local(title),f=local(formula),c=local(controls);
-  const obstacles: LabelObstacle[]=[t,f,c].filter(hits).map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,
+  const hud=storyHud&&storyHud.width>0&&storyHud.height>0?local(storyHud):null;
+  const obstacles: LabelObstacle[]=[t,f,c,...(hud?[hud]:[])].filter(hits).map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,
     width:r.right-r.left+4,height:r.bottom-r.top+4}));
   const safe={
     left:14,
     top:Math.max(14,hits(t)?t.bottom+9:14),
     right:Math.min(v.width-14,hits(f)?f.left-12:v.width-14),
-    bottom:Math.min(v.height-14,hits(c)?c.top-10:v.height-14)
+    bottom:Math.min(v.height-14,hits(c)?c.top-10:v.height-14,hud&&hits(hud)?hud.top-10:v.height-14)
   };
   const fontPx=Math.round(1200*classroomMarkScale(screenWidth,screenHeight))/100;
   return {safe,style:{fontPx,obstacles}};
