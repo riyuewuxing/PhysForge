@@ -48,4 +48,15 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   expect(axis(1024,576)?.font).toBe('11px sans-serif');
   expect(axis(3840,2160)?.font).toBe('20px sans-serif');
  });
+
+ it('prints a readable voltage RMS label at the original sine slot, with exact half-wave negative controls',()=>{
+  const ir=plugin.exportDiagramIR?.(fixture(stock,0),stock);
+  expect(ir?.primitives.filter(p=>p.kind==='polyline').map(p=>p.points.length)).toEqual([81,81,5]);
+  expect(ir?.primitives.find(p=>p.kind==='mathLabel')).toEqual({kind:'mathLabel',x:.08,y:.95,text:'Uᵣₘₛ = 8.89 V'});
+  const half={...stock,waveform:'half-wave' as const};
+  const non=plugin.exportDiagramIR?.(fixture(half,0),half);
+  expect(non?.primitives.filter(p=>p.kind==='polyline').map(p=>p.points.length)).toEqual([81,81,81,81,5]);
+  expect(non?.primitives.find(p=>p.kind==='mathLabel')).toEqual({kind:'mathLabel',x:.08,y:.95,text:'U_{\\rm rms}=6.28\\,\\mathrm V'});
+ });
+
 });

@@ -150,7 +150,7 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       {kind:'line',x1:g.left,y1:powerBase+powerHeight*s.pAvgW/pScale(s,p),x2:g.right,y2:powerBase+powerHeight*s.pAvgW/pScale(s,p),dashed:true},
       {kind:'text',x:(g.left+g.right)/2,y:1.08,text:waveName[p.waveform]+' · u/V',align:'middle'},
       {kind:'text',x:(g.left+g.right)/2,y:-.12,text:'p/W · 虚线平均功率',align:'middle'},
-      {kind:'mathLabel',x:g.left,y:.95,text:'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V'},
+      {kind:'mathLabel',x:g.left,y:.95,text:p.waveform==='sine'?'Uᵣₘₛ = '+s.uRmsV.toFixed(2)+' V':'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V'},
       {kind:'text',x:g.right,y:-.95,text:p.freqHz>0?'t/T = 1':'静止恒值',align:'end'}
     ];
     for(const seg of waveformSegments(s,p)){
