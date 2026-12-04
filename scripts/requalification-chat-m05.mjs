@@ -19,7 +19,7 @@ const installPaint=()=>{
           const m=this.getTransform(),b=c.getBoundingClientRect(),sx=b.width/c.width,sy=b.height/c.height;
           const p={x:(m.a*a[0]+m.c*a[1]+m.e)*sx,y:(m.b*a[0]+m.d*a[1]+m.f)*sy};
           paths.get(this)?.push(p);
-        }else if(this.lineWidth===2.4&&paths.get(this)?.length===2){
+        }else if(Math.abs(this.lineWidth-2.4)<.015&&paths.get(this)?.length===2){
           paints.get(c)?.fbdShafts.push({points:paths.get(this).slice(),color:String(this.strokeStyle)});
         }
       }

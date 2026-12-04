@@ -1215,8 +1215,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
       const safe=verticalSafeRef.current!.safe;
       if(fresh||!model.verticalBoundsFit(ss,pp,v,safe)){
-        const next=model.fitVerticalViewport(ss,pp,v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
+        const next=model.fitVerticalViewport(ss,pp,v,safe,!fresh);
+        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
+          if(fresh||cur.measureTool!=='none')setOverlayViewport(next);
+          const percent=Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100);
+          if(fresh||percent!==Math.round(v.scale/Math.max(1e-6,baseScaleRef.current)*100))setZoomPercent(percent);
+        }
       }
     }
     const turntableAutomatic=p.meta.id==='mech-conical-turntable'&&!userTransformedViewRef.current&&
