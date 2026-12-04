@@ -1,7 +1,7 @@
-name: V4 ideal LC true numeric axes
+name: V4 ideal LC native numeric axes R2
 on:
   push:
-    branches: ['cloud/v4-dot-e09-lc-stock-story-fit']
+    branches: ['cloud/v4-dot-e09-lc-current-axis-r2']
     paths: ['.github/workflows/v4-e09-dot-numeric-axes.yml', 'scripts/dot-e09-numeric-axes.mjs', 'apps/web/src/components/SimulationStage.tsx']
 permissions:
   contents: read

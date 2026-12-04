@@ -3481,7 +3481,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // spacing leaves only zero in this shallow teaching dock.
       const quantitativeLcPair = plugin.meta.id==='em-lc-rlc-oscillation'&&params.mode==='lc-undamped'&&splitScopeUnits&&
         ((channelA==='chargeQ'&&channelB==='currentI')||(channelB==='chargeQ'&&channelA==='currentI'));
-      const lcAxisSpacing = quantitativeLcPair ? {space:Math.max(21,axisPx+9)} : {};
+      const lcAxisSpacing = quantitativeLcPair ? {space:Math.max(16,axisPx+9)} : {};
 
       const opts: uPlot.Options = {
         width,

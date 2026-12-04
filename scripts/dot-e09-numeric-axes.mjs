@@ -27,11 +27,16 @@ try{
  const choose=async(a,b,mode)=>{
    await p.evaluate(()=>{window.__axes=[]});
    const cycle=async (btn,key)=>{await btn.waitFor();for(let n=0;n<14&&(await btn.getAttribute('data-channel-key'))!==key;n++)await btn.click();assert.equal(await btn.getAttribute('data-channel-key'),key);};
-   await cycle(A,a);await cycle(B,b);
+   await cycle(A,a);
+   // Always switch B away and back; clearing observations immediately before
+   // its final genuine choice guarantees new drawing, even with a fixed dock.
+   if((await B.getAttribute('data-channel-key'))===b)await B.click();
+   for(let n=0;n<14&&(await B.getAttribute('data-channel-key'))!==b;n++){
+    await p.evaluate(()=>{window.__axes=[]});await B.click();
+   }
+   assert.equal(await B.getAttribute('data-channel-key'),b);
    await p.waitForFunction(({a,b,mode})=>{const u=document.querySelector('[data-testid=uplot-container]');return u?.dataset.plotChannelA===a&&u?.dataset.plotChannelB===b&&document.querySelector('[data-testid=floating-scope-dock]')?.dataset.scopeUnits===mode;},{a,b,mode});
-   await settle(p);await p.evaluate(()=>{window.__axes=[]});
-   await p.setViewportSize({width:1281,height:720});await settle(p);
-   await p.setViewportSize({width:1280,height:720});await settle(p);
+   await settle(p);
    const x=await read(p);assert.deepEqual(x.s,pre.s);return x;};
  r.mixed=await choose('chargeQ','currentI','separate');r.mixed.original=await take(p,'01-true-charge-current-both-axis-values.png');
  const counts=(v,color)=>[...new Set(v.ink.filter(k=>k.ink===color).map(k=>Number(k.v.replace('−','-'))))].filter(n=>Number.isFinite(n)&&n!==0);
