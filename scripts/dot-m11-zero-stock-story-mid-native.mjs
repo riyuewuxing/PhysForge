@@ -151,7 +151,7 @@ async function story(p,row){
  await p.evaluate(async()=>{for(let i=0;i<8;i++)await new Promise(requestAnimationFrame);});assert.deepEqual(await state(p),s);
  row.phase='measure genuine zero Story geometry';
  const g=row.geometry,css=row.exact.canvas.width;
- assert.ok(g.cssLength>= (css>1500?230:175), 'native true rod too small '+g.cssLength);
+ assert.ok(g.cssLength>= (css>2200?420:320), 'native true rod too small '+g.cssLength);
  assert.ok(g.markCss.card>=9.7&&g.markCss.A>=9.1&&g.markCss.X>=9.1,'native reference ink '+JSON.stringify(g.markCss));
  assert.equal(g.intersects.some(o=>['cardTitle','A','X','rodTitle','bob','rod','point'].includes(o.what)),false,JSON.stringify(g.intersects));
  await story.click();await hud.waitFor({state:'hidden'});await wait(p);

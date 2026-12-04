@@ -2,7 +2,7 @@ name: V4 M11 zero stock Story exact intermediate geometry
 on:
   push:
     branches: ['cloud/v4-m11-dot-zero-stock-story-mid']
-    paths: ['.github/workflows/v4-m11-dot-zero-stock-story-mid-native.yml', 'scripts/dot-m11-zero-stock-story-mid-native.mjs']
+    paths: ['.github/workflows/v4-m11-dot-zero-stock-story-mid-native.yml', 'scripts/dot-m11-zero-stock-story-mid-native.mjs', 'apps/web/src/components/SimulationStage.tsx']
 permissions:
   contents: read
 jobs:
