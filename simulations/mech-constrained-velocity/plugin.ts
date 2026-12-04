@@ -140,9 +140,9 @@ export function constrainedGeometry(s:ConstrainedVelocityState,p:ConstrainedVelo
     const y=cy+(s.constraints.length===1?0:(i===0?1.18:-1.18)*velR),o={x:cx,y};
     const end=add(o,c.parallel,scale);
     line(vectors,add(o,c.unit,-.90*velR),add(o,c.unit,.90*velR),'guide',true);
-    arrow(o,c.velocity,'velocity','v');arrow(o,c.parallel,'parallel','v∥');arrow(end,c.perpendicular,'perpendicular','v⊥');
+    arrow(o,c.velocity,'velocity','v');arrow(o,c.parallel,'parallel',s.mode==='wedge-rod'?'vₙ':'v∥');arrow(end,c.perpendicular,'perpendicular',s.mode==='wedge-rod'?'vₜ':'v⊥');
     text(vectors,{x:cx,y:y+(s.constraints.length===1?.90:.96)*velR},c.label);
-    text(vectors,{x:cx,y:y-(s.constraints.length===1?.90:.94)*velR},'v∥='+magnitude(c.projected)+' m/s','parallel');
+    text(vectors,{x:cx,y:y-(s.constraints.length===1?.90:.94)*velR},(s.mode==='wedge-rod'?'vₙ=':'v∥=')+magnitude(c.projected)+' m/s','parallel');
   }
   if(s.terminal)text(structure,{x:(L.minX+L.maxX)/2,y:L.bounds.maxY-.08*(L.bounds.maxY-L.bounds.minY)},'边界前瞬时值 · 已停止演示');
   return {structure,vectors,bounds:L.bounds,scale};
@@ -166,7 +166,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
     {key:'speedA',label:p.mode==='rope-pull-boat'?'船速率 v船':p.mode==='dual-rope-pull'?'物块速率 v物':'A 端速率',unit:'m/s',color:'#38bdf8'},
     {key:'speedB',label:p.mode==='wedge-rod'?'竖杆速率 vB':'B 端速率',unit:'m/s',color:'#f472b6'},
     {key:'angleDeg',label:p.mode==='wedge-rod'?'斜面倾角 α':'实际几何角 θ',unit:'°',color:'#fbbf24'},
-    {key:'projection1',label:p.mode==='dual-rope-pull'?'左绳投影 v∥₁':'约束投影 v∥',unit:'m/s',color:'#4ade80'},
+    {key:'projection1',label:p.mode==='dual-rope-pull'?'左绳投影 v∥₁':p.mode==='wedge-rod'?'法向投影 vₙ':'约束投影 v∥',unit:'m/s',color:'#4ade80'},
     ...(p.mode==='dual-rope-pull'?[{key:'projection2',label:'右绳投影 v∥₂',unit:'m/s',color:'#a78bfa'}]:[]),
     ...(p.mode==='rope-pull-boat'?[{key:'accelBoatMag',label:'船瞬时加速度 |a船|',unit:'m/s²',color:'#fb7185'}]:[])
   ],
@@ -198,7 +198,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
     const pair=(a:string,b:string)=>'\\begin{gathered}'+a+'\\\\'+b+'\\end{gathered}';
     const eq=s.mode==='rope-pull-boat'?'\\vec v_A\\cdot\\hat e=u':s.mode==='dual-rope-pull'?pair('\\vec v\\cdot\\hat e_1=u_1','\\vec v\\cdot\\hat e_2=u_2'):s.mode==='ladder-wall'?'\\vec v_A\\cdot\\hat e=\\vec v_B\\cdot\\hat e':'\\vec v_A\\cdot\\hat n=\\vec v_B\\cdot\\hat n';
     const law=s.mode==='rope-pull-boat'?pair('v_A=ul/x','a_A=u^2H^2/x^3'):s.mode==='ladder-wall'?'v_B=u\\tan\\theta':s.mode==='wedge-rod'?'v_B=u\\tan\\alpha':pair('l_i=l_{i0}-u_it','\\vec v=E^{-1}\\vec u');
-    return [{id:'proj-eq',label:'约束全导数',latex:eq,substitutedLatex:s.constraints.map((c,i)=>'v_{\\parallel'+(s.constraints.length>1?','+(i+1):'')+'}='+c.projected.toFixed(3)+'\\,\\mathrm{m/s}').reduce((a,b)=>pair(a,b))},
+    return [{id:'proj-eq',label:'约束全导数',latex:eq,substitutedLatex:s.constraints.map((c,i)=>'v_{'+(s.mode==='wedge-rod'?'n':'\\parallel')+(s.constraints.length>1?','+(i+1):'')+'}='+c.projected.toFixed(3)+'\\,\\mathrm{m/s}').reduce((a,b)=>pair(a,b))},
       {id:'kinematics',label:'解析瞬时速度',latex:law,substitutedLatex:pair('v_A='+norm(s.velA).toFixed(3)+'\\,\\mathrm{m/s}','v_B='+norm(s.velB).toFixed(3)+'\\,\\mathrm{m/s}')},
       ...(s.terminal?[{id:'terminal',label:s.terminal,latex:'\\text{边界前瞬时值；演示终止}'}]:[])];
   },
