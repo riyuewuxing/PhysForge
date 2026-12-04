@@ -1,0 +1,349 @@
+{
+  "scope": "Only stock M02 active ideal light-pulley symmetry; parameter clock is not physical motion. No strict admission.",
+  "base": "6e9cc26e5d650c1f076bdead7eb78da559489cc3",
+  "head": "c6390b6a6b1f8706f53418f24a2dd69712a9dc2e",
+  "sealed": "84a7db8422c593cd85748a2c4f38fad6e3549117",
+  "retained": {
+    "matrixAndVideo": [
+      47347270427,
+      15847759603
+    ],
+    "transportAndReference": [
+      47347270427,
+      15847193879
+    ],
+    "priorNativePhaseCuts": [
+      47431511143,
+      15891793259
+    ],
+    "independentBranches": [
+      47064386987,
+      15699516118
+    ],
+    "retainedExactSvg": [
+      47425698205,
+      15889383684
+    ]
+  },
+  "phases": [
+    {
+      "name": "realCurrentJsonAndRetainedExactWorksheet",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "otherNetwork": [],
+      "analysis": {
+        "calc": {
+          "left": 560.46192,
+          "right": 871.24848,
+          "dx": 4.1438208,
+          "blueEdges": 75,
+          "pinkEdges": 75
+        },
+        "exactPhysicalSeries": true,
+        "original": {
+          "file": "05-M02-active-true-coincident-analytic-curve.png",
+          "sha256": "a9c356f30182798d57446f4eb1ed8e7b8a6f384dd4317ab5ad6be33e0024ff35",
+          "bytes": 414826
+        }
+      },
+      "json": {
+        "file": "m02-active-stock-visible-analysis.json",
+        "sha256": "2626c79f1d1b81513ebb78dec65a3deff33ed0a9111f894e746b48c8766a9bf3",
+        "bytes": 448,
+        "name": "mech-dynamic-equilibrium-preset.json"
+      },
+      "scene": {
+        "schemaVersion": "2.0",
+        "modelId": "mech-dynamic-equilibrium",
+        "title": "动态平衡几何图解（活结/死结/矢量三角形）(M02)",
+        "params": {
+          "mode": "active-pulley-knot",
+          "mass": 2,
+          "baseAngleDeg": 30,
+          "sweepAngleDeg": 45,
+          "radiusM": 1,
+          "anchorHeightM": 0.6,
+          "rodLengthM": 1.2,
+          "pullForceN": 8,
+          "autoSweep": true
+        },
+        "visibleLayers": [
+          "ropes",
+          "triangle",
+          "angle-curve"
+        ]
+      },
+      "sheet": {
+        "actualReusedBeforeAndAfterHinge": [
+          47425698205,
+          15889383684
+        ],
+        "sha256": "46f7c8ace0f68d3bca426994eee0dc83f02a776a3fc288d1e69733d8ee0a7830",
+        "original": {
+          "file": "06-M02-active-native-retained-SVG-900x860.png",
+          "sha256": "1d62841f23ea8aa951ba73164ba82d35041da9c27058bbec1bed0619a02294d9",
+          "bytes": 28526
+        }
+      },
+      "vector": {
+        "view": [
+          900,
+          860
+        ],
+        "labels": [
+          {
+            "t": "T₁=13.86N",
+            "b": [
+              244.34686279296875,
+              170.8000030517578,
+              304.11883544921875,
+              185.8000030517578
+            ]
+          },
+          {
+            "t": "T₂=13.86N",
+            "b": [
+              453.20001220703125,
+              170.8000030517578,
+              512.9719848632812,
+              185.8000030517578
+            ]
+          },
+          {
+            "t": "mg=19.60N",
+            "b": [
+              386,
+              392.3999938964844,
+              449.91064453125,
+              407.3999938964844
+            ]
+          },
+          {
+            "t": "mg=19.60N",
+            "b": [
+              656,
+              326.3999938964844,
+              719.91064453125,
+              341.3999938964844
+            ]
+          },
+          {
+            "t": "T₁=13.86N",
+            "b": [
+              514.3468627929688,
+              239.1999969482422,
+              574.1188354492188,
+              254.1999969482422
+            ]
+          },
+          {
+            "t": "T₂=13.86N",
+            "b": [
+              656,
+              172,
+              715.77197265625,
+              187
+            ]
+          },
+          {
+            "t": "力矢量三角形",
+            "b": [
+              611.9921875,
+              107,
+              684.0078125,
+              121
+            ]
+          },
+          {
+            "t": "解析力—角度函数",
+            "b": [
+              219.59219360351562,
+              484,
+              315.6078186035156,
+              499
+            ]
+          },
+          {
+            "t": "T₁ / N",
+            "b": [
+              144,
+              511.4000244140625,
+              173.84765625,
+              525.4000244140625
+            ]
+          },
+          {
+            "t": "T₂ / N",
+            "b": [
+              360.484375,
+              511.4000244140625,
+              390.33203125,
+              525.4000244140625
+            ]
+          },
+          {
+            "t": "0",
+            "b": [
+              130.8000030517578,
+              727.4000244140625,
+              136.8000030517578,
+              741.4000244140625
+            ]
+          },
+          {
+            "t": "20",
+            "b": [
+              124.80000305175781,
+              663.7999877929688,
+              136.8000030517578,
+              677.7999877929688
+            ]
+          },
+          {
+            "t": "40",
+            "b": [
+              124.80000305175781,
+              600.2000122070312,
+              136.8000030517578,
+              614.2000122070312
+            ]
+          },
+          {
+            "t": "60",
+            "b": [
+              124.80000305175781,
+              536.5999755859375,
+              136.8000030517578,
+              550.5999755859375
+            ]
+          },
+          {
+            "t": "10°",
+            "b": [
+              135.59375,
+              743,
+              152.59375,
+              757
+            ]
+          },
+          {
+            "t": "47.5°",
+            "b": [
+              254.09375,
+              743,
+              280.09375,
+              757
+            ]
+          },
+          {
+            "t": "85°",
+            "b": [
+              381.59375,
+              743,
+              398.59375,
+              757
+            ]
+          },
+          {
+            "t": "θ / °",
+            "b": [
+              370.109375,
+              757.4000244140625,
+              390.19140625,
+              771.4000244140625
+            ]
+          },
+          {
+            "t": "每 1° 解析采样 · 无解断开",
+            "b": [
+              200.20156860351562,
+              781.5999755859375,
+              334.9984436035156,
+              796.5999755859375
+            ]
+          }
+        ],
+        "arrows": 6
+      },
+      "result": "PASS_SCOPED_NATIVE_NOT_STRICT",
+      "input": []
+    },
+    {
+      "name": "fileOriginActiveStockEqualForcesAndViewLayers",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "errors": [],
+      "otherNetwork": [],
+      "file": {
+        "bytes": 2157147,
+        "sha256": "b5ec6f2349d36f8a36d295fae0567e6c1c2a84034230dbbb9751325f8eab8cd2"
+      },
+      "native": {
+        "paused": {
+          "t": 0.4499999999999996,
+          "angleDeg": 59.945076059773974,
+          "initialAngleDeg": 45,
+          "requestedInitialAngleDeg": 45,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 11.322336825132737,
+          "force2": 11.322336825132737,
+          "netResidualN": 0
+        },
+        "step": {
+          "t": 0.46666666666666623,
+          "angleDeg": 60.47427676146551,
+          "initialAngleDeg": 45,
+          "requestedInitialAngleDeg": 45,
+          "solutionDefined": 1,
+          "minPullForceN": 9.8,
+          "force1": 11.262626224270022,
+          "force2": 11.262626224270022,
+          "netResidualN": 0
+        },
+        "captions": [
+          "T_1=T_2=\\frac{mg}{2\\sin\\theta}",
+          "\\begin{gathered}T_1=11.26\\,\\mathrm N\\\\T_2=11.26\\,\\mathrm N\\end{gathered}"
+        ],
+        "image": {
+          "file": "07-M02-active-offline-real-equal-tension.png",
+          "sha256": "ec85f7dceef8622fa83b1fd1213dc9d3c4f400b06a7bff00609b2c658921cf8b",
+          "bytes": 147691
+        }
+      },
+      "layersAndReset": true,
+      "result": "PASS_SCOPED_NATIVE_NOT_STRICT",
+      "input": []
+    }
+  ],
+  "holds": [],
+  "provenance": {
+    "source": "84a7db8422c593cd85748a2c4f38fad6e3549117",
+    "run": "47417328507",
+    "indexSha256": "ed960d94a9e7141e8aefeaef2deaf2d887a530a6bfd6421edffac128f62ffa57",
+    "distSha256": "bcde42ebd8ee9f83d19d7109a58a9e75d7afdbf342f84b2697b1286e20133f7b",
+    "entryGzipBytes": 352763,
+    "exactPaths": [
+      "simulations/mech-dynamic-equilibrium/engine.ts",
+      "simulations/mech-dynamic-equilibrium/analysis.ts",
+      "simulations/mech-dynamic-equilibrium/presets.ts",
+      "packages/sim-sdk",
+      "apps/web/src/App.tsx",
+      "apps/web/src/store/useClassroomStore.ts",
+      "apps/web/src/components/ExportStudioDrawer.tsx",
+      "packages/export-studio/src/svgRenderer.ts",
+      "apps/singlefile-exporter/export.mjs",
+      "pnpm-lock.yaml"
+    ],
+    "fullSharedStageDeltaSha256": "8ff2253120d4cf157b5c2b977c8e3e1cc423db1f453dbfc8306848f3ae8c5c7f",
+    "latestPlugin": "910267c83c6fa79025dc23001f43a455734a0fbb",
+    "changedPluginBranch": "hinged-rod-only worksheet already has actual active SVG byte-exact negative control"
+  },
+  "browser": "158.0.8127.88",
+  "result": "COMPLETED_SCOPED_NATIVE_NOT_STRICT"
+}

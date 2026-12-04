@@ -1,0 +1,268 @@
+{
+  "base": "6e9cc26e5d650c1f076bdead7eb78da559489cc3",
+  "head": "9044b36f34ad000c295fb61abc6d8c2ae3ad6598",
+  "run": "47432791677",
+  "beforeSeal": "47425698205/15889383684",
+  "rows": [
+    {
+      "stock": "active-pulley-symmetry",
+      "state": {
+        "t": 0,
+        "angleDeg": 45,
+        "initialAngleDeg": 45,
+        "requestedInitialAngleDeg": 45,
+        "solutionDefined": 1,
+        "minPullForceN": 9.8,
+        "force1": 13.859292911256334,
+        "force2": 13.859292911256334,
+        "netResidualN": 0
+      },
+      "sha256": "933c9c749da7eff78c5ce5af24d3c0a760a612b5d079cedd6a848a963987c563",
+      "bytes": 19787,
+      "beforeSha256": "46f7c8ace0f68d3bca426994eee0dc83f02a776a3fc288d1e69733d8ee0a7830",
+      "trusted": true,
+      "file": "mech-dynamic-equilibrium-diagram.svg",
+      "onlyTwoRopeTextElements": true,
+      "sameInkElsewhereSha256": "deafff8a5090a6c09cd74b742805d9343a63910a550ab40e422a69cdbc9676cf"
+    },
+    {
+      "stock": "dead-knot-triangle",
+      "state": {
+        "t": 0,
+        "angleDeg": 37,
+        "initialAngleDeg": 37,
+        "requestedInitialAngleDeg": 37,
+        "solutionDefined": 1,
+        "minPullForceN": 11.795574453780146,
+        "force1": 15.65325599692694,
+        "force2": 11.795574453780146,
+        "netResidualN": 0
+      },
+      "sha256": "1a712406cd7be328e6e69ee322c8f33dc3e9c74abb74cd2b4eb376a019f581af",
+      "bytes": 27702,
+      "beforeSha256": "1a712406cd7be328e6e69ee322c8f33dc3e9c74abb74cd2b4eb376a019f581af",
+      "trusted": true,
+      "file": "mech-dynamic-equilibrium-diagram.svg"
+    },
+    {
+      "stock": "fixed-rod-support-moment",
+      "state": {
+        "t": 0,
+        "angleDeg": 60,
+        "initialAngleDeg": 60,
+        "requestedInitialAngleDeg": 60,
+        "solutionDefined": 1,
+        "supportMomentNm": 10.76891749701,
+        "reactionXN": 4.000000000000001,
+        "reactionYN": 12.671796769724493,
+        "momentResidualNm": 0,
+        "force1": 13.288131297259223,
+        "force2": 8,
+        "netResidualN": 0
+      },
+      "sha256": "bedb2140663d6e35ad02fdbc2b69dd2c1aa271e18ddca7d0de2dce998d02ad40",
+      "bytes": 41858,
+      "beforeSha256": "bedb2140663d6e35ad02fdbc2b69dd2c1aa271e18ddca7d0de2dce998d02ad40",
+      "trusted": true,
+      "file": "mech-dynamic-equilibrium-diagram.svg"
+    },
+    {
+      "stock": "hemisphere-suspended-rope",
+      "state": {
+        "t": 0,
+        "angleDeg": 35,
+        "initialAngleDeg": 35,
+        "requestedInitialAngleDeg": 35,
+        "solutionDefined": 1,
+        "minPullForceN": 7.35,
+        "force1": 12.25,
+        "force2": 11.868685198134887,
+        "netResidualN": 8.881784197001252e-16,
+        "ropeLengthM": 0.9688722610722356
+      },
+      "sha256": "b862ba8ed20cc285d6830134bf7905f6ac7a34dd49597a101ece9e0a6cc16b9a",
+      "bytes": 17757,
+      "beforeSha256": "b862ba8ed20cc285d6830134bf7905f6ac7a34dd49597a101ece9e0a6cc16b9a",
+      "trusted": true,
+      "file": "mech-dynamic-equilibrium-diagram.svg"
+    },
+    {
+      "stock": "hinged-rod-compression-tension",
+      "state": {
+        "t": 0,
+        "angleDeg": 60,
+        "initialAngleDeg": 60,
+        "requestedInitialAngleDeg": 60,
+        "solutionDefined": 1,
+        "minPullForceN": 16.974097914175,
+        "rodAxialForceN": 9.800000000000002,
+        "momentResidualNm": 3.552713678800501e-15,
+        "force1": 9.800000000000002,
+        "force2": 16.974097914175,
+        "netResidualN": 0
+      },
+      "sha256": "c54eb458c88d9e4e3cac80fc99932eac9e97cec44c71a999865057a9fb0dac3b",
+      "bytes": 13601,
+      "beforeSha256": "c54eb458c88d9e4e3cac80fc99932eac9e97cec44c71a999865057a9fb0dac3b",
+      "trusted": true,
+      "file": "mech-dynamic-equilibrium-diagram.svg"
+    },
+    {
+      "stock": "similar-triangle-support",
+      "state": {
+        "t": 0,
+        "angleDeg": 30,
+        "initialAngleDeg": 30,
+        "requestedInitialAngleDeg": 30,
+        "solutionDefined": 1,
+        "minPullForceN": 0,
+        "force1": 22.63213055223333,
+        "force2": 11.316065276116666,
+        "netResidualN": 1.7763568394002505e-15
+      },
+      "sha256": "f1b8e953ab511eb1b3691b3c04db49d7c52c2e95e8129ef737e3be2034b582ca",
+      "bytes": 18363,
+      "beforeSha256": "f1b8e953ab511eb1b3691b3c04db49d7c52c2e95e8129ef737e3be2034b582ca",
+      "trusted": true,
+      "file": "mech-dynamic-equilibrium-diagram.svg"
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "pluginBlob": "d81f9f8cb94083c938224ba2b0529d7f05b87ab9",
+  "dist": {
+    "files": 647,
+    "sha256": "b781fbc87a30d77889b4b07bc8e4f9c2bd07bfff497efb3c6c61b5fa7a1fae71",
+    "indexSha256": "3dfbb01f4f0ebd84f9102d232d9f2c1359ead501f6f38d15952e5304e8976bcc"
+  },
+  "browser": "158.0.8127.88",
+  "before": {
+    "sample": [
+      {
+        "value": "T₁=13.86N",
+        "occurrences": 2,
+        "label": {
+          "x": 302.8,
+          "y": 182.8,
+          "fontSize": 13,
+          "align": "end"
+        },
+        "box": [
+          244.34686279296875,
+          170.8000030517578,
+          59.77197265625,
+          15
+        ],
+        "rope": [
+          378,
+          256,
+          252.418,
+          130.418
+        ],
+        "distance": [
+          -8.003623143358615,
+          44.86814576457086
+        ],
+        "width": 900,
+        "height": 860,
+        "devicePixelRatio": 1
+      },
+      {
+        "value": "T₂=13.86N",
+        "occurrences": 2,
+        "label": {
+          "x": 453.2,
+          "y": 182.8,
+          "fontSize": 13,
+          "align": "start"
+        },
+        "box": [
+          453.20001220703125,
+          170.8000030517578,
+          59.77197265625,
+          15
+        ],
+        "rope": [
+          378,
+          256,
+          503.582,
+          130.418
+        ],
+        "distance": [
+          -7.071057022272263,
+          45.80071188565722
+        ],
+        "width": 900,
+        "height": 860,
+        "devicePixelRatio": 1
+      }
+    ],
+    "sha256": "1d62841f23ea8aa951ba73164ba82d35041da9c27058bbec1bed0619a02294d9",
+    "file": "before-active-worksheet-native.png"
+  },
+  "after": {
+    "sample": [
+      {
+        "value": "T₁=13.86N",
+        "occurrences": 2,
+        "label": {
+          "x": 292.8,
+          "y": 210.4,
+          "fontSize": 13,
+          "align": "end"
+        },
+        "box": [
+          234.34686279296875,
+          198.39999389648438,
+          59.0546875,
+          15
+        ],
+        "rope": [
+          378,
+          256,
+          252.418,
+          130.418
+        ],
+        "distance": [
+          19.090782553528467,
+          71.4553542634291
+        ],
+        "width": 900,
+        "height": 860,
+        "devicePixelRatio": 1
+      },
+      {
+        "value": "T₂=13.86N",
+        "occurrences": 2,
+        "label": {
+          "x": 463.2,
+          "y": 210.4,
+          "fontSize": 13,
+          "align": "start"
+        },
+        "box": [
+          463.20001220703125,
+          198.39999389648438,
+          59.0546875,
+          15
+        ],
+        "rope": [
+          378,
+          256,
+          503.582,
+          130.418
+        ],
+        "distance": [
+          19.516151476586,
+          71.88072318648665
+        ],
+        "width": 900,
+        "height": 860,
+        "devicePixelRatio": 1
+      }
+    ],
+    "sha256": "6b0b51768f089b49215bd735eb1aad31a71a8c327a03660c2c68e577bed712ab",
+    "file": "after-active-worksheet-native.png"
+  },
+  "status": "native_svg_readback_complete"
+}
