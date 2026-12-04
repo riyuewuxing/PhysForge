@@ -102,7 +102,8 @@ async function capturePrint(p,r){
  const beforeImage=fs.readFileSync('m02-dead-knot-before/'+ROOT_SVG);assert.equal(sha(beforeImage),'28bd42ba8b50f59111c5c203d5bd43fc7c68b9380547800dcb41bebbcae40f77');
  fs.writeFileSync(f('00-before-actual-native-worksheet.svg'),before);fs.writeFileSync(f('00-before-actual-native-worksheet-900x540.png'),beforeImage);
  r.file=s;
- r.identicalPhysicalSvg=stripShape(before.toString())===stripShape(fs.readFileSync(f(s.file),'utf8'));save();
+ const stripCurveNames=x=>x.replace(/\n  <text [^>\n]+>T[₁₂] 曲线<\/text>/g,'');
+ r.identicalPhysicalSvg=stripShape(before.toString())===stripCurveNames(stripShape(fs.readFileSync(f(s.file),'utf8')));save();
  assert.ok(r.identicalPhysicalSvg,'only the first real T1/T2 text elements may move; all other raw SVG bytes including axes and arrows identical');
 }
 function clearance([a,b],r){
@@ -126,7 +127,8 @@ async function viewPrint(p,r){
      const b=t.find(a=>a.textContent===label)?.getBBox();return {label,left:b.x,right:b.x+b.width,top:b.y,bottom:b.y+b.height};
    });
    const tensionBoxes=t.filter(el=>/^T[₁₂]=/.test(el.textContent)).map(el=>{const b=el.getBBox();return {label:el.textContent,left:b.x,right:b.x+b.width,top:b.y,bottom:b.y+b.height};});
-   return {cords,texts,tensionBoxes,raster:[innerWidth,innerHeight],svg:[svg.getAttribute('width'),svg.getAttribute('height')]};
+   const endpoints=t.filter(el=>/^T[₁₂] 曲线$/.test(el.textContent)).map(el=>{const b=el.getBBox();return {s:el.textContent,r:[b.x,b.y,b.x+b.width,b.y+b.height]};});
+   return {cords,texts,tensionBoxes,endpoints,raster:[innerWidth,innerHeight],svg:[svg.getAttribute('width'),svg.getAttribute('height')]};
   });
   o.clear=o.texts.map((x,i)=>clearance(o.cords[i],x));
   if(shotName)o.img=await shot(p,shotName);
@@ -141,6 +143,8 @@ async function viewPrint(p,r){
  const gutters=[inner1.left-right.right,inner2.left-right.right];
  r.rightToOtherTensionClearancePx=Math.min(...gutters);
  assert.ok(r.rightToOtherTensionClearancePx>3,JSON.stringify({tensionBoxes:r.after.tensionBoxes,gutters}));
+ assert.deepEqual(r.after.endpoints.map(x=>x.s),['T₁ 曲线','T₂ 曲线']);
+ const [a,b]=r.after.endpoints;assert.ok(a.r[0]>393&&b.r[0]>393&&Math.max(a.r[1]-b.r[3],b.r[1]-a.r[3])>5,JSON.stringify(r.after.endpoints));
 }
 function expected(t){
  const angle=autoBeta(t),alpha=37*rad,b=angle*rad,c=Math.cos(alpha-b);

@@ -13,7 +13,7 @@ const p=resolvePluginParams(plugin.paramSchema,equilibriumPresets.find(x=>x.id==
 const fmt=(key:string)=>createHash('sha256').update(key).digest('hex');
 const beforeFile=process.env.M02_DEAD_KNOT_CAPTURE_PRIOR;
 const compareFile=process.env.M02_DEAD_KNOT_COMPARE_PRIOR;
-function stripText(s:string){return s.replace(/(?:^|\n)  <text [^>\n]+>T₁=15\.65N<\/text>/,'')
+function stripText(s:string){return s.replace(/(?:^|\n)  <text [^>\n]+>T[₁₂] 曲线<\/text>/g,'').replace(/(?:^|\n)  <text [^>\n]+>T₁=15\.65N<\/text>/,'')
   .replace(/(?:^|\n)  <text [^>\n]+>T₂=11\.80N<\/text>/,'');}
 function snapshots(){
  const negative:Record<string,string[]>={};

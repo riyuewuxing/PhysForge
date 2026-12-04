@@ -231,6 +231,15 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     const aux=auxiliaryItems(s),curve=anglePlotItems(s,p);
     if(s.mode==='dead-knot-rotate'||s.mode==='hinged-rod')primitives.push(...shiftedAnalysis(aux,-3.25));
     primitives.push(...worksheetAnglePlot(curve,usesStockHingedWorksheet(s,p)));
+    if(moveDeadKnotCaptions){
+      // Identify each force at its actual last finite curve sample, outside
+      // the graph. The two black worksheet curves may cross; the rope/physics
+      // geometry and all plot strokes remain unchanged.
+      for(const [role,text] of [['force1','T₁ 曲线'],['force2','T₂ 曲线']] as const){
+        const tail=[...curve].reverse().find(q=>q.role===role&&q.primitive.kind==='line')?.primitive;
+        if(tail?.kind==='line')primitives.push({kind:'mathLabel',x:tail.x2-3.55+.08,y:tail.y2-3.25,text,align:'start',fontSize:13});
+      }
+    }
     return {width:900,height:860,viewBox:{minX:-2.7,minY:-4.8,maxX:3.9,maxY:Math.max(1.9,(s.sphere?.anchor.y??0)+.35)},title:'准静态动态平衡 · 构型与解析图解',primitives};
   },
   formatFormulas:s=>{
