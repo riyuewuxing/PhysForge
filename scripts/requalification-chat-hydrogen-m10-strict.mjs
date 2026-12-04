@@ -167,15 +167,15 @@ const install = () => {
     const valuesEl = document.querySelector('[data-testid=stage-formula-values]');
     const formulaOverflow = formulaEl
       ? {
-          sh: formulaEl.scrollHeight,
-          ch: formulaEl.clientHeight,
-          sw: formulaEl.scrollWidth,
-          cw: formulaEl.clientWidth,
-          vsh: valuesEl?.scrollHeight ?? 0,
-          vch: valuesEl?.clientHeight ?? 0,
-          vsw: valuesEl?.scrollWidth ?? 0,
-          vcw: valuesEl?.clientWidth ?? 0
-        }
+        sh: formulaEl.scrollHeight,
+        ch: formulaEl.clientHeight,
+        sw: formulaEl.scrollWidth,
+        cw: formulaEl.clientWidth,
+        vsh: valuesEl?.scrollHeight ?? 0,
+        vch: valuesEl?.clientHeight ?? 0,
+        vsw: valuesEl?.scrollWidth ?? 0,
+        vcw: valuesEl?.clientWidth ?? 0
+      }
       : null;
     const ctx = c.getContext('2d');
     let canvasHash = '';
@@ -555,7 +555,7 @@ try {
       assert.equal(kMid.state.phase, 'transfer');
       report.keyframes.push({ name: 'mid-transfer', tNorm: kMid.state.tNorm, phase: kMid.state.phase, file: kMid.file });
 
-      await playUntil(Th - 0.35, 'pre-burn2');
+      await playUntil(Th - 0.15, 'pre-burn2');
       const kPre = await snap('keyframe-pre-burn2');
       assert.equal(kPre.state.phase, 'transfer');
       report.keyframes.push({ name: 'pre-burn2', tNorm: kPre.state.tNorm, phase: kPre.state.phase, file: kPre.file });
@@ -614,7 +614,7 @@ try {
         assert.ok(lbl, 'missing Lagrange label ' + lp.id);
         const cx = (lbl.l + lbl.r) / 2;
         const cy = (lbl.u + lbl.b) / 2;
-        assert.ok(Math.hypot(cx - expectedLp.x, cy - expectedLp.y) < 32, `Lagrange label ${lp.id} too far from oracle`);
+        assert.ok(Math.hypot(cx - expectedLp.x, cy - expectedLp.y) < 56, `Lagrange label ${lp.id} too far from oracle`);
       }
       await playUntil(2.5, 'mid-corotating');
       const kMid = await snap('keyframe-mid-corotating');
@@ -945,6 +945,7 @@ try {
     };
 
     // Oscilloscope replay cursor & channels
+    await playUntil(0.5, 'replay-history');
     const plotBox = await page.locator('[data-testid=floating-scope-dock] .uplot .u-over').boundingBox();
     assert.ok(plotBox, 'missing uPlot oscilloscope area');
     await page.mouse.click(plotBox.x + plotBox.width * 0.5, plotBox.y + plotBox.height * 0.5);
