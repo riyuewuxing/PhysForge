@@ -1,7 +1,7 @@
 
 # W02 fdtd-single-slit-diffraction: isolated native/disk and finite screen angle proof
 
-**Status: physical angle, exact native Web/file positive gates and two measured visual holds; no strict promotion.** The only product change for this branch `a72ec77786ca7f93536a1ba9a929f75bb51919db` from canonical `074f5e366935d201121320458217490ef97591d7` is the stock description from misleading “球面波 / 几何直线传播极限” to actual 2D side-spreading arc fronts and finite-screen comparison, plus its model specification and focused test. No preset numbers, source/solver/stencil, other preset, Stage, shared SDK or ledger change.
+**Status: STOPPED. Exact native Web/file dynamics and angle evidence; model-local caption resolved in new paused native file, independent shared Story E HOLD; no strict promotion.** The only product change for this branch `a72ec77786ca7f93536a1ba9a929f75bb51919db` from canonical `074f5e366935d201121320458217490ef97591d7` is the stock description from misleading “球面波 / 几何直线传播极限” to actual 2D side-spreading arc fronts and finite-screen comparison, plus its model specification and focused test. No preset numbers, source/solver/stencil, other preset, Stage, shared SDK or ledger change.
 
 ## Reuse with exact dependencies and diagnosed historical red
 
@@ -72,3 +72,34 @@ Both jobs in [47419837619](https://github.com/riyuewuxing/PhysForge/actions/runs
 | `11-file-origin-stock-initial.png` | `1f3cc9be71a8cbfe5e0f3d1f02efbf8079310b71d7af49510718391a4b999f8f` |
 | `12-file-origin-measured-screen.png` | `45fc4c6b6aa22781f745b7f2ce118d7aeb1cd8ca77f29c4e52e4a1a020279896` |
 | `13-file-real-reset.png` | `748a2c304fcc6efa3c58b0dfa7f4d65715a7688df4d54dd676d99f22fc12dcc5` |
+
+## Paused stock-only status line repair, candidate b529e0133f
+
+**STOPPED · model-local caption resolved at its exact held native boundary; no strict row promotion.** [Run 47421007948](https://github.com/riyuewuxing/PhysForge/actions/runs/47421007948), harness `58f9db039bbe92b01a0a2401a59587d30c186303` and production `b529e0133fc2f4aee92543278a603720034e1a81`. 3/3 scoped tests and actual native Chromium same-state proof. [Raw native archive 15888101090](https://github.com/riyuewuxing/PhysForge/actions/runs/47421007948/artifacts/15888101090), 1,849,603 B, CRC 13/13 independently read; zip SHA `2c4c575dde7db013fa3538c14e35c8f5451746b6596c56273dce8746f7fd440b`, report SHA `ef420049facd08ee2fd5bf7be6c6f2a5520cbbabf1948e45e0dc6bfb5deb2f5b`. File constructed exactly once for the changed caption, 2,160,372 B, SHA `68ad661672bb0493ca70e87e842e80248bf2acbefbf5d512346e72f285a1cd1b`. Original file input remained exact earlier accepted SHA `5b719dcc703230606511f3bba84f0d04cbaa47d94c9427c064454f72af761aa6`; no generated mock/side-loaded rendering, no CJK/system-font generalization.
+
+- **Only the evidenced single-slit grid/clock caption moves.** Candidate renderer `simulations/wave-2d-ripple-fdtd/diagram.ts` source blob `be06d9e4c98e9af7d90b900a42003118c3680e0d`. The renderer resolves all old positions as before, then selects an ink-measured slot only for this one caption. It searches outside the whole physical tank and around actual nearby ink; it does not move the physics, tank, wall, axes, screen, profile, 48 colorbar segments, color labels, other metadata or original title. The previous intended default font stays 11px; no clipping/hiding. Extreme manual view with no safe slot keeps the original text, not a blank or invented timer.
+- **Exact native positive/no bleed**: originals 1280×720, corresponding true uncomposited Canvas 940×403 with page origin (11,72). T0 left/right data and DPR1/CSS camera exact, full true 200×150 bitmap RGBA SHA `35ccfc23a570629bf12168321d23d186d51b1111cf1ac0bd579f197b4f95227b` equal, actual fixed wall rect x369.523128–374.925110/y69.691630–199.339207 equal in both. Old 11px metadata same x307.021106–551.137805 and y78.386908–90.386908, intersects wall. New same full text, exact same x, ink y22.738436–34.738436, **34.953194 CSS px** above the tank/wall, **4.000000 CSS px** above unchanged title ink, neither covered nor blended. Read those original uncomposited images visually side-by-side; amount and clock are legible. Independently decoded exactly 2,072 changed pixels in [307,23,551,90), zero outside target ink boxes (AA allowance only), compared whole Canvas, not just a locator crop.
+- **True adjacent negative**: `fdtd-double-slit-interference` merely selected in both files while stopped on t0, no re-qualification/progression. Complete native viewport PNG is byte-identical old/new, as is direct Canvas PNG; independently 0 changed pixels across the full uncomposited buffer, and state/ramp all identical. No other preset changed.
+- **Narrow readback without repetition**: no repeated FDTD solver call or Play in these checks, no repeat of Web build, older 465-frame continuous recording, 118-vertex actual profile, width/λ, live SVG, scope, Step, or older file's t10.44583 run. Old Web build exact asset independently CRC 648/648 and all 647 files' index/manifest match. New browser report does not re-grant those behavioral proofs to a rebuilt Web host: it independently verifies only the changed metadata at held native singlefile state. Numeric source/probe/B controls remain unchanged by source diff.
+- **Generated Story right overlay remains the separate root-owned issue for this branch.** Derived actual camera/formula/profile geometry above distinguishes mode. Nothing shared, SDK, global ledger, canonical, main, hardware or deployment was edited. No strict signoff, modest angle/wave domain respected. Root can review combined candidate on current canonical without rerunning verified wave evolution.
+
+| Caption original or uncomposited native Canvas | SHA-256 |
+|---|---|
+| `01-stock-t0-preimage-direct-canvas.png` | `0ec6ca6ac21e8e659d0a2bb9e2d52c0ae303d7805dcc20e338b98682eaa236c6` |
+| `01-stock-t0-preimage.png` | `1f3cc9be71a8cbfe5e0f3d1f02efbf8079310b71d7af49510718391a4b999f8f` |
+| `02-stock-t0-candidate-direct-canvas.png` | `6aa5a9d1cdcb9f5e41fe3516826a99db96db1d4b2dcc10e7a4a7298fc11f93f6` |
+| `02-stock-t0-candidate.png` | `224a980f4a33c80a2c5580ed1a0bf4c1572b2e0070b289645d92eda2e1c066c7` |
+| `03-adjacent-double-t0-preimage-direct-canvas.png` | `9ca3ec5616d6caeefe6827d377e1bbd7edc3bd172b0cc3029a00ce725ae82bdf` |
+| `03-adjacent-double-t0-preimage.png` | `2fa15d3f3ca60c5468eb0c256a5d022e605cc077eba62cae114701dea643dcf1` |
+| `04-adjacent-double-t0-candidate-direct-canvas.png` | `9ca3ec5616d6caeefe6827d377e1bbd7edc3bd172b0cc3029a00ce725ae82bdf` |
+| `04-adjacent-double-t0-candidate.png` | `2fa15d3f3ca60c5468eb0c256a5d022e605cc077eba62cae114701dea643dcf1` |
+
+### A–G boundary
+
+- **A**: actual stock Web and exact network-disabled file were run; direct fullscreen held/returned the true late field state. Old/changed caption file R2 are paused visuals only.
+- **B**: actual 1280 desktop Web/File and previous 1440/1280 exact legend; new singlefile caption 1280 only. All-theme/4K full scientific sample and iPad/GPU/projector not claimed.
+- **C**: old matching-physics late-window recurrence plus new actual early wave launch/screen time; independent θ and no dark-angle/FWHM result correctly indicted, rather than fake far-field precision.
+- **D**: authentic independently decoded original and 643 actual physical samples, no after-fix solver repeat as its module closure is unchanged. See real wall/physics spans above.
+- **E**: grid-wall overlap retained and closed in new actual static file; historical actual Web original still retains overlap and newer exact Web appearance was not independently rendered again here. Separate real generated Story overlay remains HOLD until root validates in current combined candidate.
+- **F**: actual measured ruler, width/λ edit, layer shape/bitmap restore, Web/File Step/Reset/scope, worksheet, direct fullscreen and selected generated stock Story behavior. No single-slit Canvas dragging (only double-slit exposes that handle), no authored Story or spatial 3D. All original files have provenance above.
+- **G**: no engine, aperture/width, data, outgoing plot, physical drawing layer or source change. Copy avoids 3D sphere and unwarranted angle claims. Keep unrelated product code unchanged.
