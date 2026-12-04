@@ -108,6 +108,8 @@ try{
   const options=await frameSelect.locator('option').evaluateAll(xs=>xs.map(x=>({value:x.value,label:x.textContent})));
   assert.ok(options.some(x=>x.value==='ground'));
   assert.ok(options.some(x=>x.value==='rod1'&&/杆 1 随动参考系/.test(x.label||'')));
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
   await page.getByTestId('btn-reset-view').click();
   await page.waitForFunction(()=>document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent?.trim()==='100%',undefined,{timeout:8000});
   await settle();
@@ -190,8 +192,11 @@ try{
     const data=ctx.getImageData(0,0,c.width,c.height).data;
     window.__pfE04Control.rgba=new Uint8ClampedArray(data);
   });
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=tools-menu]')),undefined,{timeout:8000});
   await frameSelect.selectOption('rod1');
   await page.waitForFunction(()=>document.querySelector('[data-testid=select-reference-frame]')?.value==='rod1');
+  const rodSelectorValue=await frameSelect.inputValue();
   await settle();
   const stateAtRodFrame=await read();
   assert.deepEqual(stateAtRodFrame,beforeFrame,'Changing observation frame must not alter physical state');
@@ -208,7 +213,7 @@ try{
   await addShot(page,'05-reference-rod1-paused');
   await toolMenuButton.click();
   await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
-  report.referenceFrame={groundSelectorValue:'ground',rodSelectorValue:await frameSelect.inputValue(),
+  report.referenceFrame={groundSelectorValue:'ground',rodSelectorValue,
     physicalStateUnchanged:true,groundView:groundView,rod1View:rodView0,actualCanvasChangedPixels:rgbaFrameDiff.changedRgbaPixels,
     beforeRunRodDrawObservation:groundRod,followRun:null,screenshots:['04-reference-ground-paused.png','05-reference-rod1-paused.png']};
 
@@ -236,8 +241,12 @@ try{
     rod1WorldDisplacementM:followEnd.x1-followStart.x1,startRodScreen:rodStartMeasured,endRodScreen:endRod,
     renderedRodDrawSamples:runRods.count,rodScreenRangeDuringRun:runRods.rangeScreenX,
     maxScreenDriftCssPx:screenDrift,wallClockRangeMs:[runRods.candidates[0]?.wallMs??null,runRods.candidates.at(-1)?.wallMs??null]};
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=tools-menu]')),undefined,{timeout:8000});
   await frameSelect.selectOption('ground');
   await page.waitForFunction(()=>document.querySelector('[data-testid=select-reference-frame]')?.value==='ground');
+  await toolMenuButton.click();
+  await page.waitForFunction(()=>!document.querySelector('[data-testid=tools-menu]'),undefined,{timeout:8000});
   await settle();
   assert.deepEqual(await read(),followEnd,'Returning to ground frame must preserve physics state');
   report.referenceFrame.returnedToGround=true;
