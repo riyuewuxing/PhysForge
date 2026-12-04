@@ -1,0 +1,12 @@
+{
+  "status": "Scoped print repair with raw differential; optional common T/K remains held",
+  "preset": "turntable-breakout",
+  "candidate": "a68d58295b054b4862fc62aa045dc5d660fbd02a",
+  "owner": "98c05a25acf266a79376fee097a181b941e9f065",
+  "run": 47408482263,
+  "archive": 15881480939,
+  "zipSha256": "16637c6727d133a0c6ec1da45f94589b0069ea29435da2319665db9dfe03283c",
+  "svgSha256": "85cb689a5ab50929be83957d6089fc32a7953fb412e4d483f6a6f6fb7fb1df2a",
+  "rootReview": "Actual preview PNG reviewed; root byte-diff from true original produces exactly two removed block-embedded A/B text lines. Outer stable labels, force/shaft geometry untouched. Raw 22 focused tests and five exact print negatives retained from owner. Scoped true standalone rollout separately archived (47407722231, 15880282170). No strict delta.",
+  "strictAfter": 68
+}

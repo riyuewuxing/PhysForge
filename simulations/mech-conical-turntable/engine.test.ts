@@ -277,7 +277,7 @@ it('keeps all vector geometry and cone exports unchanged while separating the di
       continue;
     }
     const geometry=(q:typeof expected)=>q.filter(x=>x.kind!=='text').map(x=>{
-      if(x.kind==='arrow'){const {label,...shape}=x;return shape;} return x;
+      if(x.kind==='arrow'||(state.slippingOut&&x.kind==='block')){const {label,...shape}=x;return shape;} return x;
     });
     expect(geometry([...ir.primitives])).toEqual(geometry(expected));
     for(const {primitive,role,layer} of d.items){
@@ -287,5 +287,26 @@ it('keeps all vector geometry and cone exports unchanged while separating the di
     }
     const noForces=mechConicalTurntablePlugin.exportDiagramIR!(state,params,{showForceLabels:false});
     expect(noForces.primitives.some(q=>q.kind==='text'&&/^f_[AB]$/.test(q.text))).toBe(false);
+  }
+});
+
+it('prints a sliding disk mass name once without changing its block or external anchor',()=>{
+  for(const preset of conicalTurntablePresets){
+    const p=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,preset.params);
+    const start=createInitialState(p);
+    const variants=preset.id==='turntable-breakout'?[start,stepConicalTurntable(start,p,2).nextState]:[start];
+    for(const s of variants){
+      const d=turntableDiagram(s,p).items;
+      const print=mechConicalTurntablePlugin.exportDiagramIR!(s,p);
+      const blocks=d.map(({primitive})=>primitive).filter(q=>q.kind==='block');
+      const printed=print.primitives.filter(q=>q.kind==='block');
+      const outer=d.flatMap(({primitive:q})=>q.kind==='text'&&/^[AB]$/.test(q.text)?[q]:[]);
+      if(preset.id==='turntable-breakout'){
+        expect(blocks.map(q=>q.label)).toEqual(['A','B']);
+        expect(printed).toEqual(blocks.map(({label,...shape})=>shape));
+        expect(outer.map(q=>q.text)).toEqual(['A','B']);
+      }else expect(printed).toEqual(blocks);
+      expect(print.primitives.filter(q=>q.kind==='text'&&/^[AB]$/.test(q.text))).toEqual(outer);
+    }
   }
 });
