@@ -1143,24 +1143,40 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){constrainedFitKeyRef.current=key;cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
       }
     }
+    // Only generated, camera-free preset beats opt into M04 automatic framing.
+    // An authored Story camera or a teacher's manual camera always wins.
+    const projectileDeck=p.meta.id==='mech-projectile-coupling'?requestedStoryDeckRef.current:undefined;
+    const projectileBeat=projectileDeck&&projectileDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const projectileStockStory=Boolean(projectileDeck&&projectileBeat&&curPresentationStock());
+    function curPresentationStock(){
+      return !!projectileDeck&&!!projectileBeat&&latestRef.current.presentationMode&&
+        projectileDeck.id==='mech-projectile-coupling:presets'&&projectileDeck.modelId===p.meta.id&&
+        projectileDeck.beats.length===p.presets.length&&projectileDeck.beats.every((item,i)=>
+          item.id===p.presets[i]?.id&&item.title===p.presets[i]?.name&&item.caption===item.title&&
+          !item.camera&&item.simAction==='reset-pause'&&item.paramTweenMs===0);
+    }
     const projectileAutomatic=p.meta.id==='mech-projectile-coupling'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||projectileStockStory)&&!storyCameraTweenRef.current&&
+      latestRef.current.activeFrameId==='ground'&&!dragModeRef.current&&scrub===null;
     if(projectileAutomatic&&drawState!==null){
       const model=p as unknown as ProjectileStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as ProjectileCouplingParams,ss=drawState as ProjectileCouplingState;
-      const key=JSON.stringify([pp.mode,pp.v0,pp.inclineDeg,pp.troughRadius,pp.launchAngleDeg,pp.dragCoeff,pp.mass,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const box=canvas.getBoundingClientRect();
+      const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+      const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+      const title=projectileStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():undefined;
+      const hud=projectileStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():undefined;
+      const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?(projectileStockStory?Math.min(v.width-26,panel.left-box.left-16):panel.left-box.left-16):v.width-300):v.width-26;
+      const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?(projectileStockStory?Math.min(v.height-18,dock.top-box.top-14):dock.top-box.top-14):v.height-180):v.height-76;
+      const safe=projectileStockStory?{left:30,right,top:Math.max(28,title?title.bottom-box.top+16:90),bottom:Math.min(bottom,hud?hud.top-box.top-14:v.height-18)}:{left:30,right,top:cur.presentationMode?90:28,bottom};
+      // Quantized overlay geometry catches HUD reflow after beat changes without
+      // jittering the camera for subpixel font/layout changes.
+      const key=JSON.stringify([pp.mode,pp.v0,pp.inclineDeg,pp.troughRadius,pp.launchAngleDeg,pp.dragCoeff,pp.mass,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,projectileStockStory?projectileBeat?.id:null,...(projectileStockStory?[Math.round(safe.top),Math.round(safe.right),Math.round(safe.bottom)]:[])]);
       const fresh=projectileSafeRef.current?.key!==key;
-      if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        projectileSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
-      }
-      const safe=projectileSafeRef.current!.safe;
-      if(fresh||!model.projectileBoundsFit(pp,ss,v,safe)){
-        const next=model.fitProjectileViewport(pp,ss,v,safe);
+      if(fresh)projectileSafeRef.current={key,safe};
+      const lane=projectileSafeRef.current!.safe;
+      if(fresh||!model.projectileBoundsFit(pp,ss,v,lane)){
+        const next=model.fitProjectileViewport(pp,ss,v,lane);
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }

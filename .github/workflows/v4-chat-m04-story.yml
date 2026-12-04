@@ -1,8 +1,5 @@
 name: V4 Chat M04 stock Story classroom proof
 on:
-  push:
-    branches: [cloud/v4-visual-requalification-chat]
-    paths: ['.github/workflows/v4-chat-m04-story.yml']
   workflow_dispatch:
 permissions:
   contents: read
