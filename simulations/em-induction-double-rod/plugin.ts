@@ -206,6 +206,8 @@ const paramSchema: readonly ParamFieldSpec<InductionParams>[] = [
 
 
 
+const unequalRodMomentumId='unequal-rod-weighted-momentum';
+const unequalRodMomentumLatex='\\begin{aligned}P_{\\mathrm w}&=m_1L_2v_1+m_2L_1v_2\\\\&=\\mathrm{const}\\end{aligned}';
 const liveFormulas: readonly LiveFormulaSpec[] = [
   {
     "id": "rod-emf",
@@ -329,6 +331,19 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
       "rodMode": [
         "double"
       ]
+    }
+  },
+  {
+    id: unequalRodMomentumId,
+    title: '水平、无摩擦、无外力：加权动量守恒',
+    latex: unequalRodMomentumLatex,
+    bindings: [],
+    // The classroom live card uses exact declarative conditions. This adds
+    // the symbolic law only for these two stock widths, not any equal rod.
+    when: {
+      rodMode: ['double'], circuitLoad: ['resistor'],
+      railWidth: [1.2], railWidth2: [0.6],
+      inclineDeg: [0], frictionMu: [0], externalForce: [0]
     }
   }
 ];
@@ -616,9 +631,9 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           : `\\begin{aligned}\\mathcal{E}_{\\rm mot}&=${emf.toFixed(2)}\\text{ V}\\\\ I&=${state.current.toFixed(2)}\\text{ A}\\\\ |F_{\\text{安}}|&=${force1.toFixed(2)}\\text{ N}\\end{aligned}`
       },
       ...(isPassiveUnequalResistiveRods(params) ? [{
-        id: 'unequal-rod-weighted-momentum',
+        id: unequalRodMomentumId,
         label: '水平、无摩擦、无外力：加权动量 m₁L₂v₁+m₂L₁v₂ 守恒',
-        latex: '\\begin{aligned}P_{\\mathrm w}&=m_1L_2v_1+m_2L_1v_2\\\\&=\\mathrm{const}\\end{aligned}',
+        latex: unequalRodMomentumLatex,
         substitutedLatex: `P_{\\mathrm w}=${computeObservables(state, params).generalizedMomentum!.toFixed(3)}\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}`
       }] : []),
       ...(double ? [{

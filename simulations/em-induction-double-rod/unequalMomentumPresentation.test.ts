@@ -1,4 +1,4 @@
-import {resolvePluginParams} from '@physforge/sim-sdk';
+import {resolvePluginParams,selectLiveFormulas} from '@physforge/sim-sdk';
 import {describe,expect,it} from 'vitest';
 import {createInitialState,type InductionParams,type InductionState} from './engine.js';
 import {emInductionDoubleRodPlugin as plugin} from './plugin.js';
@@ -36,6 +36,18 @@ describe('E04 passive unequal rails presentation',()=>{
       {...p,circuitLoad:'battery' as const}, {...p,rodMode:'single' as const}
     ])expect(equation(without)).toBeUndefined();
     for(const preset of plugin.presets.filter(x=>x.id!==target))expect(equation(paramsFor(preset.id))).toBeUndefined();
+  });
+
+  it('keeps the same read-only symbolic statement after the classroom formula panel loads',()=>{
+    const p=paramsFor(target);
+    const live=(q:InductionParams)=>selectLiveFormulas(plugin.liveFormulas,q).find(f=>f.id==='unequal-rod-weighted-momentum');
+    expect(live(p)?.latex).toBe(equation(p)?.latex);
+    expect(live(p)?.bindings).toEqual([]);
+    for(const q of [
+      {...p,externalForce:0.5}, {...p,frictionMu:0.01}, {...p,inclineDeg:5},
+      {...p,railWidth2:1.2}, {...p,railWidth2:0},
+      ...plugin.presets.filter(p=>p.id!==target).map(p=>paramsFor(p.id))
+    ]) expect(live(q)).toBeUndefined();
   });
 
   it('keeps all field positions and sign semantics, changing SVG-sized radius only on the passive unequal lesson',()=>{
