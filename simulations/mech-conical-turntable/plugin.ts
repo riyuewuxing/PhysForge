@@ -44,7 +44,7 @@ const paramSchema: readonly ParamFieldSpec<ConicalTurntableParams>[] = [
     ],
     defaultValue: 'turntable-dual'
   },
-  { key: 'omega', kind: 'number', label: '转动角速度 ω', unit: 'rad/s', min: 0, max: 6, step: 0.1, defaultValue: 1.7 },
+  { key: 'omega', kind: 'number', label: '转动角速度 ω', unit: 'rad/s', min: 0, max: 6, step: 0.02, defaultValue: 1.7 },
   { key: 'massA', kind: 'number', label: '物块 A / 摆球 mA', unit: 'kg', min: 0.5, max: 5, step: 0.5, defaultValue: 1 },
   { key: 'massB', kind: 'number', label: '物块 B mB', unit: 'kg', min: 0.5, max: 5, step: 0.5, defaultValue: 2 },
   { key: 'radiusA', kind: 'number', label: 'A 半径 rA', unit: 'm', min: 0.2, max: 1.2, step: 0.1, defaultValue: 0.6 },

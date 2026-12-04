@@ -11,6 +11,19 @@ import {
 } from './engine.js';
 
 describe('M07 mech-conical-turntable verification', () => {
+  it('keeps stock omega values representable in the native range, including A-dominant 1.72', () => {
+    const range=mechConicalTurntablePlugin.paramSchema.find(f=>f.key==='omega');
+    expect(range?.kind).toBe('number');
+    if(range?.kind!=='number')throw Error('missing omega range');
+    const {min=0,max=6,step=0}=range;
+    expect(step).toBe(.02);
+    expect((max-min)/step).toBeCloseTo(Math.round((max-min)/step),9);
+    for(const p of mechConicalTurntablePlugin.presets){
+      const omega=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,p.params).omega;
+      expect((omega-min)/step).toBeCloseTo(Math.round((omega-min)/step),9);
+    }
+    expect(mechConicalTurntablePlugin.presets.find(p=>p.id==='turntable-a-dominant')?.params.omega).toBe(1.72);
+  });
   it('computes exact critical angular speeds omega1, omega2, omega3 < 1e-6 and slides outward beyond omega3', () => {
     const base: ConicalTurntableParams = {
       mode: 'turntable-dual',
