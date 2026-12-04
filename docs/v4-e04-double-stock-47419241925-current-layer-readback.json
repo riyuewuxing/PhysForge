@@ -1,0 +1,11 @@
+{
+  "status": "CURRENT_TRUE_RESTORATION_POSITIVE_WITH_RETAINED_OLD_RAW_RED",
+  "run": 47419241925,
+  "artifact": 15884244721,
+  "zipSHA256": "9d52cfe4cf12a1767d74b449ea9a3355787636a43bf13fba7faedac36e1e276e",
+  "sameWebBuild": "47418877540/15884583665; checksum verified by runner, no rebuild",
+  "coldFullscreenComposite": "Raw screenshot crops 1232×672 before/off/restored were all reopened. Visible scene left of x948 changes with off and is byte-identical after restore. All 133238 remaining RGB differences localized x948..1217,y55..657, where directly opened 1:1 originals show the settings sidebar automatically scrolled down to the checkbox. This is not a Canvas geometry difference.",
+  "fullBacking": "Separate browser context confirms nine no-input hashes equal, then trusted off changes Canvas RGBA and on restores the entire backing exactly at identical t0 and camera. First and exact return hash eca5aba0e9be43796e24493612e2da2060e6f0d9c5427f65de86b40ee76db849. No tolerance or crop for this check.",
+  "oldNativeRawRed": "47417593772/15884939638 retains older failed full raw RGB and has unexplained arithmetic; do not relabel the old artifacts or claim the backend hypothesis proven. New controlled candidate is independently observed.",
+  "strictAfter": 79
+}
