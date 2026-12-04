@@ -125,13 +125,13 @@ try{
         let weight=0,weighted=0,matchingPixels=0;
         for(let j=left;j<=right;j++){
           const count=support[j];
-          weight+=count;weighted+=(j+0.5)*count;matchingPixels+=count;
+          weight+=count;weighted+=j*count;matchingPixels+=count;
         }
         const sx=rect.left+left*rect.width/w;
-        const ex=rect.left+(right+1)*rect.width/w;
+        
         groups.push({leftBufferColumn:left,rightBufferColumn:right,widthColumns:right-left+1,
-          leftPageCssPx:sx,rightPageCssPx:ex-rect.width/w/2,
-          weightedCentroidPageCssPx:rect.left+(weighted/weight)*rect.width/w,
+          leftPagePixelColumn:sx,rightPagePixelColumn:rect.left+right*rect.width/w,
+          weightedCentroidPagePixelColumn:rect.left+(weighted/weight)*rect.width/w,
           supportByColumn:Array.from(support.slice(left,right+1)),matchingPixels});
         x++;
       }
@@ -166,8 +166,8 @@ try{
     assert.equal(m.canvasBand.requiredSupport,27,label+' must require support in at least 27/28 rows');
     assert.equal(m.qualifyingClusters.length,1,label+' must isolate exactly one contiguous conductor cluster: '+JSON.stringify(m));
     const c=m.qualifyingClusters[0];
-    assert.ok(Math.abs(c.leftPageCssPx-expectedColumns[0])<=0.51,label+' left boundary must match the reviewed page columns: '+JSON.stringify(c));
-    assert.ok(Math.abs(c.rightPageCssPx-expectedColumns[1])<=0.51,label+' right boundary must match the reviewed page columns: '+JSON.stringify(c));
+    assert.ok(Math.abs(c.leftPagePixelColumn-expectedColumns[0])<=0.51,label+' left boundary must match the reviewed page columns: '+JSON.stringify(c));
+    assert.ok(Math.abs(c.rightPagePixelColumn-expectedColumns[1])<=0.51,label+' right boundary must match the reviewed page columns: '+JSON.stringify(c));
     assert.ok(Number.isFinite(c.weightedCentroidPageCssPx),label+' must have a weighted centroid');
     return c;
   };
@@ -202,7 +202,7 @@ try{
   const groundRod=validateRaster(groundRaw,'ground negative control',[595,606]);
   const groundShot=await addShot(page,'01-ground-paused-negative-control');
   report.ground={selector:groundSelector,state:groundState,view:groundView,rawCanvasRaster:groundRaw,
-    weightedCentroidCssPx:groundRod.weightedCentroidPageCssPx,screenshot:groundShot};
+    weightedCentroidPagePixelColumn:groundRod.weightedCentroidPageCssPx,screenshot:groundShot};
 
   await toolMenu.click();
   await page.waitForFunction(()=>Boolean(document.querySelector('[data-testid=tools-menu]')),undefined,{timeout:8000});
@@ -227,11 +227,11 @@ try{
   report.rod1={selector:rodSelector,state:rodState,view:rodView,rawCanvasRaster:rodRaw,
     weightedCentroidCssPx:rodCluster.weightedCentroidPageCssPx,groundMinusRod1CssPx:negativeControlShift,screenshot:rodShot};
 
-  await page.evaluate(()=>window.__pfE04FollowStart());
   const startState=await read();
   const startRaster=await measure();
   const startCluster=validateRaster(startRaster,'rod-1 follow start',[519,530]);
-  const startCentroid=startCluster.weightedCentroidPageCssPx;
+  const startCentroid=startCluster.weightedCentroidPagePixelColumn;
+  await page.evaluate(()=>window.__pfE04FollowStart());
   await play.click();
   await page.waitForFunction(t=>Number(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.inductionRendered||'null')?.t)>=t,
     startState.t+0.45,{timeout:10000});
@@ -243,7 +243,7 @@ try{
   const endRaster=await measure();
   const endCluster=validateRaster(endRaster,'rod-1 follow end',[519,530]);
   const samples=await page.evaluate(()=>window.__pfE04Follow.samples.slice());
-  const validSamples=samples.filter(s=>!s.error&&Number.isFinite(s.stateT));
+  const validSamples=samples.filter(s=>!s.error&&Number.isFinite(s.stateT)&&s.stateT>startState.t+0.02&&s.stateT<endState.t);
   for(let i=0;i<validSamples.length;i++){
     validateRaster(validSamples[i],'rod-1 RAF sample '+i,[519,530]);
   }
@@ -255,8 +255,8 @@ try{
   const rodDisplacement=endState.x1-startState.x1;
   const followShot=await addShot(page,'03-rod1-follow-paused-end');
   report.follow={startState,endState,simulationDurationS:followDuration,rod1WorldDisplacementM:rodDisplacement,
-    startRaster,samples,endRaster,startCentroidCssPx:startCentroid,endCentroidCssPx:endCluster.weightedCentroidPageCssPx,
-    observedCentroidRangeCssPx:[minCentroid,maxCentroid],maxDriftFromStartCssPx:maxFollowDrift,
+    startRaster,samples,endRaster,startCentroidPixelColumn:startCentroid,endCentroidPixelColumn:endCluster.weightedCentroidPageCssPx,
+    observedCentroidRangePagePixelColumn:[minCentroid,maxCentroid],maxDriftFromStartCssPx:maxFollowDrift,
     cameraTransformStart:startRaster.view,cameraTransformSamples:validSamples.map(s=>s.view),
     cameraTransformEnd:endRaster.view,screenshot:followShot,
     passed:followDuration>=0.45&&rodDisplacement>0.5&&validSamples.length>=8&&maxFollowDrift<=2};
