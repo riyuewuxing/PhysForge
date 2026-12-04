@@ -1,0 +1,95 @@
+{
+  "status": "SCOPED_CANDIDATE_NOT_STRICT",
+  "combinedCandidate": "1fa29b20f958ebb70674575adf25abe3b4fb7d5e",
+  "nativeIntegrated": {
+    "run": 47444960036,
+    "artifact": 15900111152,
+    "zip": "61e97e6e2f1b89fe63fee07c44b8d802dbec109e4b52c242ae110c04642645ed",
+    "sealedDist": 15898688793,
+    "viewports": [
+      1280,
+      3840
+    ],
+    "heldPhysicalSeconds": 0.13333333333333333,
+    "rasterOriginalsVisuallyOpened": [
+      "double-rod-constant-force-1280-held-real.png",
+      "unequal-double-rod-momentum-3840-held-real.png"
+    ]
+  },
+  "constant": {
+    "spatialSVG": {
+      "run": 47444442939,
+      "artifact": 15898433702,
+      "zip": "23012b52b57beef00c87bd4dee7822647739b89369e4f0457212ed7d2def1f5f"
+    },
+    "wasObscuredByPane": true,
+    "nowVisualOriginalsOpened": true,
+    "offline": {
+      "artifact": 15899746547,
+      "fileBytes": 2171210,
+      "t": 0.016666666666666666,
+      "signedCurrentA": 0.02966501707530565,
+      "externalNetworkRequests": 0
+    },
+    "video": {
+      "artifact": 15897829217,
+      "frames": 147,
+      "codec": "VP9",
+      "nativeSize": [
+        1280,
+        720
+      ],
+      "durationSeconds": 5.88
+    },
+    "actualSamples": {
+      "artifact": 15899188314,
+      "canvasRows": 194,
+      "distinctPlotSampleTimes": 57,
+      "maxLagSeconds": 0.06666666666666643,
+      "maxResidual": 4.569900013962069e-12,
+      "redCause": "Channel keys are sibling dataset properties, not included in data-e04-last-sample JSON. Original finite values independently scored at their true timestamps and raw red preserved."
+    },
+    "held": {
+      "run": 47445268442,
+      "artifact": 15899308198,
+      "zip": "a06ccd31c78f221d614d0248d88b158ac94a7625051fc5106de481563017c845",
+      "current": [
+        4,
+        0,
+        4
+      ],
+      "forceLabels": [
+        2,
+        0,
+        2
+      ],
+      "fieldMarkers": [
+        21,
+        21,
+        21
+      ],
+      "referenceReturnExact": true
+    },
+    "lateIndependentWitness": "6b5c1a2d14472f634c436e3b49b250f70b3fb64f; awaiting actual sealed-dist late 2D screenshots"
+  },
+  "unequal": {
+    "evidenceBranch": "c39f672290feeedc4907d0d732e9bd306079d734",
+    "nativeStable4K": {
+      "run": 47444543940,
+      "artifact": 15899282338
+    },
+    "localPrintAndRealOffline": {
+      "run": 47443616364,
+      "artifact": 15899106538
+    },
+    "actual3D": {
+      "run": 47443970866,
+      "artifact": 15899281450,
+      "zip": "f7f6da71207ae3c83d00fdd959eab9b712a1c79751fa47f90811dc3acc3f994d",
+      "teacherBeforeAfterGroundRestored": true,
+      "originalsOpened": true
+    },
+    "motionAndHeldLayers": "Same integrated sealed dist, independent supplemental line active."
+  },
+  "guard": "Exact civil classroom preset scopes only; no physical kernel changed; no final L3, hardware or release."
+}
