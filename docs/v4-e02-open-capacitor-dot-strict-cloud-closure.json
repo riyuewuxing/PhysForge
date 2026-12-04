@@ -1,0 +1,47 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-capacitor-millikan",
+  "preset": "open-switch-distance-invariant",
+  "before": 90,
+  "after": 91,
+  "eligible": 258,
+  "remaining": 167,
+  "combined": "464c3a1b1eedf03cbe5a84a3a2be312690dd2e0b",
+  "worker": "00b09b49ed90c372e78a7e9b02a9f39219c1d78a",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47433875053/artifacts/15895440689",
+    "True stock and generated Story 1/8, 1024/1280/1920/3840, actual manual motion and negative neighboring Stock 2. At 1280 the whole instrument is visible; at UHD its right edge is 28 CSS px clear of the formula’s left border and vertically clear too."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47433875053/artifacts/15895440689",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47433185004/artifacts/15893626864",
+    "Root independently saw 1280 original and UHD original projection; ordinary 4K label 21/22 CSS and meter 20/21 from real painted calls. Native compact equivalence retained."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47431306004/artifacts/15893413281",
+    "Ideal isolated plates at fixed area and permittivity: d=28→36→24 mm, U=280→360→240 V, Q=3.54167512512 nC and signed E_y≈−10 kV/m invariant. Reference gauge and schematic pointer are not real hardware; no claim about changing dielectric or electrical transient."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47431306004/artifacts/15893413281",
+    "Actual continuous pointer and VP9 film, 216 original frames, 43 trusted pointer events and 21 distinct rendered poses. A controlled quasi-static comparison, not autonomous physical motion or playback of the charge-switch transient."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47433185004/artifacts/15893626864",
+    "Actual SVG download at held 24mm retains both plates and directions; only P caption anchor and x change. Real DOM ink clear by 13.85/13.68 px from two adjacent field arrows. Original R3 red preserved: probe included one untouched defs hatch line; separately inspected old and new full SVG. No physical print claim."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47431306004/artifacts/15893413281",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47431306004/artifacts/15893073734",
+    "Visible graph independently exercised C/Q with different units, U/P with same units, and nine actual fixed Steps with same held-state clocks; gauge layer off and byte-identical restore. Actual disconnected HTML shows d28→32, U320 and exact 1/60 step, reset retained, no HTTP or errors."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47433875053/artifacts/15895440689",
+    "Scope only the first open educational stock and model typography distance-study family; actual neighboring Story guard and manual zoom respected. No engine, preset, electrical safety, real BYOK, hardware or full L3 claim."
+  ],
+  "raw": {
+    "combinedStoryZip": "29bc8c27d3394b2e2ffc486b10ea540828be5eae78e5c4d7467e0bfa366a404a",
+    "nativeDrag": "b57381359aa3c7814ff9261a76fe90d9bc9f795b63f771532a290446d99c862a",
+    "offlineHtml": "76967546c0b2c86f7b0f83808579e883d369b5e6475a1c563d7febb90b622e15"
+  }
+}
