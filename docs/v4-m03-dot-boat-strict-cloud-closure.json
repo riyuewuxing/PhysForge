@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "onlyPreset": "boat-dock-winch",
+  "modelId": "mech-constrained-velocity",
+  "scope": "Cloud qualification only, using the verified CJK review environment. Does not substitute for final system-font, hardware, global L3 or release approval.",
+  "canonicalBase": "337832c5988247742616fcf7d6bd2d73e610a0b7",
+  "strictBefore": 59,
+  "strictAfter": 60,
+  "remaining": 198,
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "proof": "Current relevant initial/terminal workbench, fullscreen, tool and actual native events reviewed. Motion from rope angle 25° to exact 80° terminal, body stays within scene."
+    },
+    "B": {
+      "status": "PASS",
+      "actualRepresentativeMatrix": {
+        "run": 47327300470,
+        "artifact": 15837577268,
+        "source": "b1066fd47d52a9bbc2356aff076e863ccd801ee3",
+        "distSha256": "5c8953b55c2cf155b2286bb0493a58df9aca8f2143e0961090fee6cd592df428",
+        "zipSha256": "eb354b76aa1f3f2278ea99824177f518cceb5c22f83dd941269664604b9193ec",
+        "reportSha256": "d8b80db8ccf1409eaa0cf80bd58ff18205a755274aa1c527d26679e0f2babc1d",
+        "nativeOriginalHashCount": 21,
+        "matrixRows": 16,
+        "representatives": "1280/1920/2560/3840 2 theme × 2 modes, plus actual compact and FBD frames"
+      },
+      "other": "Smaller DPR2 from 47334412219 root prior, latest 1280 control response and offline 1280×800. Cloud DPR/coverage, not tablet hardware."
+    },
+    "C": {
+      "status": "PASS",
+      "oracle": "Analytic length conservation and terminal at 1.6209299655201044 s; true sampled at 1.6209299653768494 s; max physical position residual 4.44e-16 m, velocity 1.07e-14 m/s, projection 4.44e-16 m/s. Current physical step t=1/60 then t=2/60. Distinct old source and modern hold references noted."
+    },
+    "D": {
+      "status": "PASS",
+      "proof": "47329679183/art15839800580, 98 real CDP native compositor JPG, 97 states, max compositor gap 0.136352 s, from rest through physical freeze at terminal. The 46-frame VP9 convenience file is derived, not substituted for true source frames. Original geometry/default-ground source dependencies verified; latest changed non-ground and chart paths have actual separate proof. Actual native old film scoped only."
+    },
+    "E": {
+      "status": "PASS_SCOPED_CJK",
+      "proof": "Saw all 21 originals in the current-model montage, 4K projector 1:1 velocity-vector crop, current native Story 1/4, transition2/4 and exact boundary snapshots. Velocity-space signs and arrows viewed with visible right angles, no semantic glyph occlusion in representative originals. Current boat full-screen overlay crosses a strip of the diagram panel border, not a semantic glyph. Manual pan can intentionally move a diagram behind inspector and reset restores; no default camera issue."
+    },
+    "F": {
+      "status": "PASS",
+      "proof": "Actual trusted paused steps/chart and active boat-follow (47383199737), backing layers/angle drag 25→32°/1.5→2 m/s/zoom-pan-reset and generated Story next/back (47385654163), ruler/angle/SVG actual (47380131439), compact full-screen return and native terminal motion. Ordinary shared rate UI applies by same App/Stage lineage (latest standalone source S04 confirmed actual 2× shared transport, not a separate per-boat rate recording). M03 actual authored 3D absent, no pretend 3D.",
+      "offline": {
+        "run": 47389104995,
+        "artifact": 15868363402,
+        "fileBytes": 2158762,
+        "bundleSha256": "a3c4a3d4c130ad552b118a9d39a8da94a320fb2da2c46f70c56801f97bc56af6",
+        "proof": "Direct file: actual 1/60 step with raster change, real ArrowRight 1.5→2 and correct reset, zero external request.",
+        "withFont": {
+          "run": 47390174887,
+          "artifact": 15870226750,
+          "archiveSha256": "e86f2e892634ca9070860b19a31a5e71280ecfadc2997598be060e4ebaed449b",
+          "reportSha256": "f7ff6d1c22cf7cc78e826914a93e90f0790b3ac0710375e626ac3c091821234d",
+          "rootVisual": "Exact same HTML with verified runner font shows clearly readable Chinese sidebar; original panel inspected. No font/no-system build originally showed actual tofu (unresolved shared product coverage, not passed)."
+        }
+      }
+    },
+    "G": {
+      "status": "PASS_UNCHANGED_PHYSICS",
+      "proof": "No model force, world geometry, parameters or physics patch to qualify. Current-local engine and DiagramIR test path passed 15/15; exact physical coefficients checked independently. Old matrix 47315167625 excluded because decomposition paint changed before b1066fd4."
+    }
+  },
+  "dependencyScope": "GitHub compare b1066fd4 to canonical had no M03 plugin, engine, preset, visualKit, index.css or state-store source diff. Shared changes relevant to M03 (follow projection and paused uPlot) re-proved on actual current dependency. Auto FBD projector-contrast diff uses model-scoped flag; presentationCamera extra mode M10 only. Root compares old native film path default-ground unaffected.",
+  "knownProjectOpen": [
+    "No-system-CJK real fallback remains a shared unresolved visual risk; does not pass through per-preset verified CJK record.",
+    "Other 3 M03 presets neither strictly signed nor implicitly added. External hardware, BYOK, formal release and full L3 remain unverified."
+  ]
+}
