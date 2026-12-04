@@ -559,6 +559,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const verticalSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const turntableSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const springSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const springStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const collisionSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const capacitorSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const acSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -1398,12 +1399,29 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }
+    const springDeck=p.meta.id==='mech-spring-separation'?requestedStoryDeckRef.current:null;
+    const springBeat=springDeck&&springDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const springHorizontalStory=!!springDeck&&springDeck.id==='mech-spring-separation:presets'&&
+      springBeat?.id==='horizontal-natural-length-sep'&&springBeat.simAction==='reset-pause'&&!springBeat.camera&&
+      pm.mass1===1&&pm.mass2===2&&pm.springK===30&&pm.inclineDeg===0&&pm.initialComp===1&&pm.externalForce===0&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
+      !userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const oldSpringStory=springStockStoryCameraRef.current;
+    if(oldSpringStory&&(!springHorizontalStory||cameraRef.current!==oldSpringStory.applied)){
+      springStockStoryCameraRef.current=null;
+      if(p.meta.id==='mech-spring-separation'&&cameraRef.current===oldSpringStory.applied&&
+          !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldSpringStory.original;baseScaleRef.current=oldSpringStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldSpringStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldSpringStory.original.scale/Math.max(1e-6,oldSpringStory.zoomBase)));
+      }
+    }
     const springAutomatic=p.meta.id==='mech-spring-separation'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||springHorizontalStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(springAutomatic&&drawState!==null){
       const model=p as unknown as SpringStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as SpringSepParams,ss=drawState as SpringSepState;
-      const key=JSON.stringify([cur.resetNonce,pp.mass1,pp.mass2,pp.springK,pp.inclineDeg,pp.initialComp,pp.externalForce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pp.mass1,pp.mass2,pp.springK,pp.inclineDeg,pp.initialComp,pp.externalForce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,springHorizontalStory]);
       const fresh=springSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1412,13 +1430,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const right=docked?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=docked?v.height-28:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        springSafeRef.current={key,safe:{left:30,right,top:docked?28:cur.presentationMode?90:28,bottom}};
+        const directBottom=docked?v.height-28:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const hud=springHorizontalStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=springHorizontalStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=springHorizontalStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
+        const top=title?.height?Math.max(90,title.bottom-box.top+1):docked?28:cur.presentationMode?90:28;
+        springSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
       const safe=springSafeRef.current!.safe;
       if(fresh||!model.springBoundsFit(ss,pp,v,safe)){
-        const next=model.fitSpringViewport(ss,pp,v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
+        // Reserve the proven educational interval through 1.73 s, not
+        // an invented terminal position of the indefinitely coasting block.
+        const next=model.fitSpringViewport(ss,pp,v,safe,springHorizontalStory?5.35:undefined);
+        if(next){
+          if(springHorizontalStory){const owner=springStockStoryCameraRef.current;springStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }
     const collisionAutomatic=p.meta.id==='mech-collision-recoil'&&!userTransformedViewRef.current&&
@@ -2707,7 +2733,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='mech-block-conveyor'&&frame&&drawState!==null){canvas.dataset.contactRendered=JSON.stringify({t:frame.t,mode:pm.systemMode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.contactViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.contactAutoFit=String(contactAutomatic);}
     if(p.meta.id==='mech-vertical-circular'&&frame&&drawState!==null){canvas.dataset.verticalRendered=JSON.stringify({t:frame.t,mode:pm.trackMode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.verticalViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.verticalAutoFit=String(verticalAutomatic);}
     if(p.meta.id==='mech-conical-turntable'&&frame&&drawState!==null){canvas.dataset.turntableRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.turntableViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.turntableAutoFit=String(turntableAutomatic);}
-    if(p.meta.id==='mech-spring-separation'&&frame&&drawState!==null){canvas.dataset.springRendered=JSON.stringify({t:frame.t,inclineDeg:pm.inclineDeg,initialComp:pm.initialComp,externalForce:pm.externalForce,...p.engine.computeObservables(drawState,pm)});canvas.dataset.springViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.springAutoFit=String(springAutomatic);}
+    if(p.meta.id==='mech-spring-separation'&&frame&&drawState!==null){canvas.dataset.springRendered=JSON.stringify({t:frame.t,inclineDeg:pm.inclineDeg,initialComp:pm.initialComp,externalForce:pm.externalForce,...p.engine.computeObservables(drawState,pm)});canvas.dataset.springViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:springHorizontalStory,safe:springSafeRef.current?.safe});canvas.dataset.springAutoFit=String(springAutomatic);}
     if(p.meta.id==='em-wireframe-rotation'&&frame&&drawState!==null){
       const model=p as unknown as WireStagePlugin,st=drawState as WireframeState,b=model.wireDiagramBounds(st,pm as WireframeParams);
       canvas.dataset.wireRendered=JSON.stringify({t:frame.t,mode:pm.mode,loopShape:pm.loopShape,fieldProfile:pm.fieldProfile,magneticB:pm.magneticB,loopSizeL:pm.loopSizeL,omegaRadS:pm.omegaRadS,eventCount:st.events.length,...p.engine.computeObservables(drawState,pm)});
