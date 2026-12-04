@@ -20,7 +20,7 @@ export const waveFdtdPresets: readonly PresetSpec<WaveFdtdParams>[] = [
   {
     id: 'fdtd-single-slit-diffraction',
     name: '单缝显性衍射（狭缝宽度 a ≈ λ）',
-    description: '当缝宽接近波长时水波呈明显球面波向外扩散衍射；可增大缝宽对比几何直线传播极限',
+    description: '当缝宽与波长同量级时，二维水面上缝后的波前呈圆弧状向两侧展开；可增大缝宽比较屏内横向扩展，不把有限视野当成完整远场',
     curriculumNotes: '选择性必修一 · 明显衍射发生条件',
     params: {
       mode: 'single-slit',
