@@ -445,15 +445,37 @@ try {
   if (spec.type === 'floor') assert.equal(fbdLight.paint.texts.find(q => q.t.includes('f_空 ='))?.color, '#9d174d', 'projector drag contrast');
 
   // Comoving reference frame + ruler/protractor tools
-  const frameSel = page.getByTestId('btn-frame-toggle');
-  if (await frameSel.count()) {
-    await frameSel.click();
-    await settle();
-    await page.getByTestId('btn-step').click();
-    await settle();
-    await frameSel.click();
-    await settle();
-  }
+  const ground = await peek();
+  const toolsMenu = page.getByTestId('btn-tools-menu');
+  const frameSel = page.getByTestId('select-reference-frame');
+  await toolsMenu.click();
+  await frameSel.selectOption('projectile-comoving');
+  assert.equal(await frameSel.inputValue(), 'projectile-comoving');
+  await toolsMenu.click(); await settle();
+  const follow = await peek();
+  assert.deepEqual(follow.state, ground.state, 'reference selection changed physical state');
+  assert.ok(follow.paint.texts.some(t=>t.t.includes('随动参考系锁定:')), 'missing actual follow badge');
+  near(follow.view.scale, ground.view.scale, 1e-9, 'follow entry scale');
+  near(follow.view.offsetX, ground.view.offsetX, .01, 'follow entry x');
+  near(follow.view.offsetY, ground.view.offsetY, .01, 'follow entry y');
+  const followPpm = .24 * Math.min(follow.view.width, follow.view.height) * follow.view.scale;
+  report.reference = { ground, follow };
+  await snap('follow-entry', {allowIssues:true});
+  await page.getByTestId('btn-step').click(); await settle();
+  const followStep = await peek();
+  near(followStep.state.t - ground.state.t, 1/60, 1e-6, 'follow step time');
+  near(followStep.view.scale, follow.view.scale, 1e-9, 'follow step scale');
+  near(followStep.view.offsetX + followPpm*followStep.state.x, follow.view.offsetX + followPpm*ground.state.x, .02, 'follow screen x');
+  near(followStep.view.offsetY - followPpm*followStep.state.y, follow.view.offsetY - followPpm*ground.state.y, .02, 'follow screen y');
+  report.reference.step = followStep;
+  await snap('follow-step', {allowIssues:true});
+  await toolsMenu.click(); await frameSel.selectOption('ground');
+  assert.equal(await frameSel.inputValue(), 'ground');
+  await toolsMenu.click(); await settle();
+  const restored = await peek();
+  assert.deepEqual(restored.state, followStep.state, 'ground restore changed physical state');
+  assert.ok(!restored.paint.texts.some(t=>t.t.includes('随动参考系锁定:')));
+  report.reference.restored = restored;
   await page.getByTestId('btn-tool-ruler').click();
   await settle();
   const rulerPeek = await peek();
@@ -481,32 +503,52 @@ try {
   await page.waitForFunction(() => window.pfM04Peek()?.state.t === 0);
   await settle();
 
-  // Initial speed handle drag + non-default parameters
+  // Actual mouse hit, parameter commit and independent initial-state oracle.
   const initPeek = await peek();
-  const ppm = 0.24 * Math.min(initPeek.view.width, initPeek.view.height) * initPeek.view.scale;
-  const span = spec.mode === 'incline-flat'
-    ? (2 * 36 * Math.tan(rad(37))) / 9.8
-    : spec.mode === 'semicircle-trough'
-      ? Math.max(2 * (id === 'oblique-escape-rim' ? 1 : 2.5), (8 * Math.sin(rad(60))) ** 2 / 19.6)
-      : 64 / 9.8;
-  const angle = spec.mode === 'incline-flat' ? 0 : rad(id === 'semicircle-trough-hit' ? 0 : id === 'oblique-safety-envelope' ? 55 : 60);
-  const v0Val = id === 'flat-throw-onto-37deg' ? 6 : id === 'semicircle-trough-hit' ? 4 : 8;
-  const k = (0.13 * Math.max(span, 0.05)) / Math.max(v0Val, 1e-12);
-  const hWorldX = v0Val * Math.cos(angle) * k;
-  const hWorldY = v0Val * Math.sin(angle) * k;
-  const sx = box.x + 0.45 * initPeek.view.width + initPeek.view.offsetX + hWorldX * ppm;
-  const sy = box.y + 0.5 * initPeek.view.height + initPeek.view.offsetY - hWorldY * ppm;
-  await page.mouse.move(sx, sy);
+  const box0 = await canvas.boundingBox();
+  const ppm = .24 * Math.min(initPeek.view.width, initPeek.view.height) * initPeek.view.scale;
+  const angle0 = Math.atan2(initPeek.state.vy, initPeek.state.vx);
+  const v0Val = initPeek.state.speed;
+  const range = v0Val*v0Val/9.8;
+  const R = id==='oblique-escape-rim'?1:2.5;
+  const maxX = spec.mode==='incline-flat'?2*range*Math.tan(rad(37)):spec.mode==='semicircle-trough'?2*R:range;
+  const minY = spec.mode==='incline-flat'?-maxX*Math.tan(rad(37)):spec.mode==='semicircle-trough'?-R:0;
+  const maxY = spec.mode==='incline-flat'?0:spec.mode==='semicircle-trough'?range*Math.sin(angle0)**2/2:range/2;
+  const rawSpan = Math.max(maxX,maxY-minY);
+  const span = Math.max(.05,(maxX+.32*rawSpan)/1.30,(maxY-minY+.34*rawSpan)/1.33);
+  const k = .13*span/v0Val;
+  const ox = box0.x+.45*initPeek.view.width+initPeek.view.offsetX;
+  const oy = box0.y+.5*initPeek.view.height+initPeek.view.offsetY;
+  const sx=ox+k*initPeek.state.vx*ppm,sy=oy-k*initPeek.state.vy*ppm;
+  const vTarget=v0Val+1.5;
+  const aTarget=spec.mode==='incline-flat'?0:Math.round(angle0*180/Math.PI)+5;
+  const tx=ox+k*vTarget*Math.cos(rad(aTarget))*ppm,ty=oy-k*vTarget*Math.sin(rad(aTarget))*ppm;
+  await page.mouse.move(sx,sy);await settle();
+  assert.equal(await canvas.evaluate(el=>el.style.cursor),'pointer','launch handle not hit');
+  const hover=await peek();
+  assert.ok(hover.paint.texts.some(t=>t.t===`v₀=${v0Val.toFixed(1)} m/s`),'actual handle hover text missing');
+  await snap('launch-handle-hover',{allowIssues:true});
   await page.mouse.down();
-  await page.mouse.move(sx + 24, sy - (spec.mode === 'incline-flat' ? 0 : 12), { steps: 5 });
-  await page.mouse.up();
-  await settle();
-
+  await page.mouse.move(tx,ty);
+  await page.mouse.up();await settle();
+  const dragged=await peek();
+  near(Number(await page.getByTestId('param-slider-v0').inputValue()),vTarget,1e-9,'dragged slider v0');
+  near(dragged.state.speed,vTarget,1e-8,'dragged actual initial speed');
+  near(dragged.state.vx,vTarget*Math.cos(rad(aTarget)),1e-8,'dragged vx');
+  near(dragged.state.vy,vTarget*Math.sin(rad(aTarget)),1e-8,'dragged vy');
+  assert.equal(dragged.state.t,0);
+  if(spec.mode!=='incline-flat')near(Number(await page.getByTestId('param-slider-launchAngleDeg').inputValue()),aTarget,1e-9,'dragged angle slider');
+  report.handle={initial:initPeek.state,hover: [sx,sy],target:[tx,ty],vTarget,aTarget,dragged:dragged.state};
+  await page.mouse.move(1,1);await settle();
+  await snap('launch-handle-result');
   // Non-default parameter boundary
   await setSlider('v0', 10);
   await setSlider('dragCoeff', 0.16);
   const paramPeek = await peek();
   assert.ok(paramPeek.state.t === 0);
+  near(paramPeek.state.speed,10,1e-8,'actual nondefault initial speed');
+  near(Number(await page.getByTestId('param-slider-dragCoeff').inputValue()),.16,1e-9,'actual drag slider');
+  report.nondefault={state:paramPeek.state,dragCoeff:Number(await page.getByTestId('param-slider-dragCoeff').inputValue())};
   if (spec.mode === 'safety-envelope') {
     await setSlider('launchAngleDeg', 0);
     await visible('btn-play-pause').click();
@@ -522,7 +564,8 @@ try {
     rulerText: rulerPeek.rulerText,
     protractorText: protPeek.protractorText,
     singleStepSync: true,
-    handleAndParamChecked: true
+    handleAndParamChecked: true,
+    actualReferenceStepChecked: true
   };
 
   assert.deepEqual(report.errors, []);

@@ -813,11 +813,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         frameOrigin = spec.getOrigin(drawState, pm, readDisplayedLayers());
       }
     }
-    // Only these four models use the entry-relative presentation translation.
+    // Scoped classroom models use entry-relative presentation translation.
     // The actual physical origin is still used for the reference-frame badge.
     // Explicit Story camera contracts and all other model paths stay unchanged.
     let projectionOrigin=frameOrigin;
-    const scoped=['mech-kinematics-chase','mech-dynamic-equilibrium','mech-spring-separation','mech-constrained-velocity','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable'].includes(p.meta.id)&&
+    const scoped=['mech-projectile-coupling','mech-kinematics-chase','mech-dynamic-equilibrium','mech-spring-separation','mech-constrained-velocity','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable'].includes(p.meta.id)&&
       frameId!=='ground'&&!requestedStoryDeckRef.current;
     if(!scoped) mechanicsFollowEntryRef.current=null;
     else if(drawState!==null&&Number.isFinite(frameOrigin.x)&&Number.isFinite(frameOrigin.y)){
