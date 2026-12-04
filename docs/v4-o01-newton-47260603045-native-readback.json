@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "status": "O01_SCOPED_PHASE_AND_UHD_GEOMETRY_PASS_COMPACT_LAYOUT_UHD_READABILITY_HOLD",
+  "source": "65148ef5a044209cc66c7b5c9f153c6cbb6ea059",
+  "harness": "02ee160cbd1b3f3c62b3ba5452ccaf334bc0b9a8",
+  "run": 47260603045,
+  "actualBuild": {
+    "run": 47255868071,
+    "artifact": 15802534949
+  },
+  "scope": [
+    "newtons-rings-standard",
+    "newton-bright-center"
+  ],
+  "previousPhysicalEvidence": {
+    "run": 47084119564,
+    "artifact": 15705854936,
+    "policy": "Reuse existing actual 1440×900 static raster/radius evidence; no rerun."
+  },
+  "independentReadback": "Both ZIP SHA256 and all members CRC independently verified, five members' SHA/raw bytes/dimensions (four distinct PNGs), and actual compact and UHD original visuals inspected.",
+  "compact": {
+    "artifact": 15806242293,
+    "zipSha256": "3687e8830f97294422186fd4249356fc70a636826d657dde08e1732c644afddf",
+    "reportSha256": "378655d84eb9c1543b0e21ec24a236aababfaf9f18c7a12c423de3a73e46bad4",
+    "viewport": [
+      1024,
+      576,
+      2
+    ],
+    "bothPresetsMeasuredTitleIntersectionsCss": {
+      "annulusFrame": 18.27496,
+      "apparatusCaption": 16.32398,
+      "annulusCaption": 25.65626
+    },
+    "visual": "Native original confirms caption text overlaps the top title/subtitle; this is a real product layout hold.",
+    "phaseControl": "Actual trusted half-wave checkbox false→true with real enter/exit fullscreen during off state, paused t=0, dark→bright→dark raster response, current KaTeX persisted. Off custom original and named bright original are identical bytes; do not count as two pictures."
+  },
+  "uhd": {
+    "artifact": 15806600718,
+    "zipSha256": "fab58f1a427ad2e560d99cbec7a76cefd966e1de8897c59a4a066cfd5fed9938",
+    "reportSha256": "eec2f6696d5781b09dd8baf6ec3cee5a43dd8408727fdd376042f1757b76977d",
+    "viewport": [
+      3840,
+      2160,
+      1
+    ],
+    "result": "Apparatus, optically predicted dark/bright raster and separation pass in both stills. Nine measured native Canvas labels remain fixed 12 CSS/native px. Visible at pixel level, too small in the UHD classroom composition: readability HOLD, not strict."
+  },
+  "limits": [
+    "O01 modes tested are static, Play/Step unavailable, no animated clip needed or claimed.",
+    "No other mode/theme/device, strict preset transition or overall release signoff."
+  ]
+}
