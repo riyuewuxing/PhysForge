@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "scope": "Two continuous 2D fullscreen paused-start native M11 intervals only, tests of later 60° controls/story remain separate.",
+  "run": 47250543868,
+  "runConclusion": "failure only in the 60° post-motion F stage",
+  "status": "TWO_ACTUAL_NATIVE_M11_SINGLE_CYCLES_VERIFIED_NO_STRICT_SIGNOFF",
+  "testSource": "8866bc8b6ebe7456d011d038d63016704b53a3e1",
+  "testedProduct": "0b99acd6282d0745375df7cdf2f63b7459c6c9af",
+  "buildRun": 47249011549,
+  "buildArtifact": 15797615639,
+  "actualM11ProductInNewerB4Build": "M11 dependencies are not claimed exhaustively identity-tested on subsequent integrated build; archival evidence here is on exact tested source.",
+  "artifacts": {
+    "small": {
+      "id": 15800365967,
+      "sha256": "22e0037127cc80fbe84db26953ffdbe1c73ab074c27b93ce990d18116498787c"
+    },
+    "large": {
+      "id": 15801660028,
+      "sha256": "3718125e104c9f5525e2a8183b32cea7ca7626f10f0a189e0b0438df8143e08d"
+    }
+  },
+  "independentReadback": "Two raw ZIP SHA/CRC and SHA/length every reported file, byte-prefix equality in real paused-start WebM, independently decoded actual VP8 frames; manually read rendered pivot, bob, reference circle and large-angle phase mismatch, no stepped simulation substituted. 261/246 paint-state traces differ from video frames263/173 as expected. No reruns.",
+  "scopeHold": "Tools menu was never opened before getByTestId('select-reference-frame') (12 sec timeout); not a simulation error. Restore/drag and compact Story remain NOT_RUN. Reuse archived motion instead of rerunning it.",
+  "rows": {
+    "small": {
+      "reportSha256": "a3ca3fa401b0a9fd3f0351ab001dfacc8fa1fea0bb9f58085b9e4ba61f36a4ba",
+      "product": {
+        "source": "0b99acd6282d0745375df7cdf2f63b7459c6c9af",
+        "run": "47249011549",
+        "artifact": "15797615639",
+        "zipSha256": "19b46e3f861fdd5844e5fe36f00c1585374e3c23156d5ee199ae810d7f95cf57",
+        "distSha256": "77d2eeaea6d005d8b6b3d71af29e6019973f86ffeaf0bb90f96a39d56a355442",
+        "indexSha256": "2cdde1f64b52f291cc5008d301b023bba5b4bfaf67cd63d0deb9ef7d0410098a",
+        "stampSha256": "e3ed2808bda567fb87d1d7e8ab876229bc1a64aaf438ac47315db00b52f0372d"
+      },
+      "motionStatus": "PASS_NATIVE_M11_2D_SINGLE_CYCLE_ONLY",
+      "motion": {
+        "frames": 261,
+        "smallOrLarge": "2°",
+        "expectedPeriod": 2.007242782463844,
+        "firstLiveT": 0.008333333333333333,
+        "lastLiveT": 2.1625000000000374,
+        "maxPhysicalFrameGapS": 0.012500000000000622,
+        "livePhysicalSecondsPerWallSecond": 0.4987305041712073,
+        "paths": {
+          "down": {
+            "beforeT": 0.49999999999999883,
+            "afterT": 0.5083333333333322,
+            "expectedT": 0.501810695615961,
+            "at": 2503.8000000000175
+          },
+          "left": {
+            "beforeT": 0.9958333333333305,
+            "afterT": 1.004166666666664,
+            "expectedT": 1.003621391231922,
+            "at": 3503.600000000006
+          },
+          "up": {
+            "beforeT": 1.5041666666666889,
+            "afterT": 1.5125000000000226,
+            "expectedT": 1.505432086847883,
+            "at": 4520.600000000006
+          },
+          "right": {
+            "beforeT": 2.004166666666713,
+            "afterT": 2.012500000000046,
+            "expectedT": 2.007242782463844,
+            "at": 5520.200000000012
+          }
+        },
+        "measures": {
+          "rodCss": 252.7065527065527,
+          "bobDiameterCss": 30.324786324786324,
+          "ghostDiameterCss": 40.433048433048434,
+          "pivotCss": [
+            623.9145299145299,
+            254.12678062678063
+          ],
+          "rodLabel": {
+            "left": 543.002435798319,
+            "right": 704.8266087719518,
+            "top": 226.12678062678063,
+            "bottom": 241.12678062678063
+          },
+          "referencePanel": {
+            "left": 35.10826110839844,
+            "right": 300.45014691352844,
+            "top": 165.6794891357422,
+            "bottom": 370.8177537918091
+          }
+        },
+        "proof": {
+          "prefixCount": 2,
+          "initial": {
+            "x": 631.7338614174126,
+            "y": 505.679391329327,
+            "r": 15.162393162393162,
+            "radius": 15.162393162393162
+          },
+          "pivot": {
+            "x": 622.9145299145299,
+            "y": 253.12678062678063,
+            "r": 4,
+            "radius": 4
+          },
+          "length": 252.7065527065527,
+          "period": 2.007242782463844,
+          "amplitude": 8.819331502882733,
+          "wallBetweenZerosS": 2.0167999999999884
+        }
+      },
+      "decode": {
+        "prefix": {
+          "frames": 2,
+          "first": 0,
+          "last": 0.28
+        },
+        "frames": 263,
+        "maxActiveGapS": 0.02400000000000002,
+        "changedXFrames": 73,
+        "firstMotionPts": 0.974,
+        "elapsedCross": 2.0149999999999997,
+        "extremeXPx": [
+          614.1812903225806,
+          631.5454545454545
+        ]
+      },
+      "rawFiles": [
+        {
+          "file": "small-angle-pendulum-reference--actual-same-recorder-zero.webm",
+          "bytes": 6626,
+          "sha256": "2610ec6ecb638969030663e11746a658724a708aec22854a502168e528514230"
+        },
+        {
+          "file": "small-angle-pendulum-reference--native-paint-trace.json",
+          "bytes": 1288306,
+          "sha256": "c132d0bcf940e4260942f8d21dba63303bdf8264adfdb5b19a28d76ae85068c3"
+        },
+        {
+          "file": "small-angle-pendulum-reference--original-native-cycle.webm",
+          "bytes": 1034192,
+          "sha256": "7d489a20a4803d90b64d4ab718aff0d3f3e8fd8b276d5499102c31db86729f27"
+        },
+        {
+          "file": "small-angle-pendulum-reference--native-initial.png",
+          "bytes": 705737,
+          "sha256": "ede72d6ce740e9f3fd196479083f3b6809fb7e7023c870712d54d3547d074cc6",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "small-angle-pendulum-reference--first-downward.png",
+          "bytes": 703572,
+          "sha256": "d285890dec02b64d9c2d6939acf70a28139ea8f80583bb821c2e8a2e4c6dc09d",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "small-angle-pendulum-reference--first-left-apex.png",
+          "bytes": 706187,
+          "sha256": "e1a61aa704645849005485ed266caad40679dcb3942d152ec8d6ba98b4ec4abf",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "small-angle-pendulum-reference--first-upward.png",
+          "bytes": 702948,
+          "sha256": "d5abec93fd35be70d164bfccc00fb87a95f6921ce06514cf28e732de30d35b82",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "small-angle-pendulum-reference--first-right-return.png",
+          "bytes": 705851,
+          "sha256": "7c2323cad27c2b4d0a142392c189b637b85b8e3ce825bbce8684978e41c49690",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "small-angle-pendulum-reference--native-after-complete-cycle.png",
+          "bytes": 705730,
+          "sha256": "71e92d51c1031d5e3b129c67dc52215c8f9045de613ca45cba469a6037d72399",
+          "size": [
+            1280,
+            720
+          ]
+        }
+      ],
+      "nativeControls": "NOT_REPEATED_REPRESENTATIVE_WITNESS_IN_60_DEG_CASE"
+    },
+    "large": {
+      "reportSha256": "ecf27d89b163a856480dbb338fd724d0394f604fdec964f192ed1d003dd834e9",
+      "product": {
+        "source": "0b99acd6282d0745375df7cdf2f63b7459c6c9af",
+        "run": "47249011549",
+        "artifact": "15797615639",
+        "zipSha256": "19b46e3f861fdd5844e5fe36f00c1585374e3c23156d5ee199ae810d7f95cf57",
+        "distSha256": "77d2eeaea6d005d8b6b3d71af29e6019973f86ffeaf0bb90f96a39d56a355442",
+        "indexSha256": "2cdde1f64b52f291cc5008d301b023bba5b4bfaf67cd63d0deb9ef7d0410098a",
+        "stampSha256": "e3ed2808bda567fb87d1d7e8ab876229bc1a64aaf438ac47315db00b52f0372d"
+      },
+      "motionStatus": "PASS_NATIVE_M11_2D_SINGLE_CYCLE_ONLY",
+      "motion": {
+        "frames": 246,
+        "smallOrLarge": "60°",
+        "expectedPeriod": 2.3595589731466053,
+        "firstLiveT": 0.008333333333333333,
+        "lastLiveT": 2.612500000000012,
+        "maxPhysicalFrameGapS": 0.02499999999999858,
+        "livePhysicalSecondsPerWallSecond": 0.49817627628777683,
+        "paths": {
+          "down": {
+            "beforeT": 0.5874999999999986,
+            "afterT": 0.5999999999999985,
+            "expectedT": 0.5898897432866513,
+            "at": 3386.79999999993
+          },
+          "left": {
+            "beforeT": 1.170833333333339,
+            "afterT": 1.1875000000000064,
+            "expectedT": 1.1797794865733027,
+            "at": 4565.79999999993
+          },
+          "up": {
+            "beforeT": 1.762500000000035,
+            "afterT": 1.7708333333333688,
+            "expectedT": 1.7696692298599541,
+            "at": 5732.900000000023
+          },
+          "right": {
+            "beforeT": 2.3458333333333603,
+            "afterT": 2.362500000000026,
+            "expectedT": 2.3595589731466053,
+            "at": 6918.400000000023
+          }
+        },
+        "measures": {
+          "rodCss": 258.34951456310665,
+          "bobDiameterCss": 25.834951456310666,
+          "ghostDiameterCss": 34.44660194174755,
+          "pivotCss": [
+            623.509708737864,
+            255.66019417475735
+          ],
+          "rodLabel": {
+            "left": 542.5976146216531,
+            "right": 704.4217875952859,
+            "top": 227.66019417475735,
+            "bottom": 242.66019417475735
+          },
+          "referencePanel": {
+            "left": 33.61165237426758,
+            "right": 304.8786504268646,
+            "top": 165.2378692626953,
+            "bottom": 374.9568929672241
+          }
+        },
+        "proof": {
+          "prefixCount": 2,
+          "initial": {
+            "x": 846.2469514048921,
+            "y": 383.8349514563107,
+            "r": 12.917475728155333,
+            "radius": 12.917475728155333
+          },
+          "pivot": {
+            "x": 622.509708737864,
+            "y": 254.66019417475735,
+            "r": 4,
+            "radius": 4
+          },
+          "length": 258.34951456310665,
+          "period": 2.3595589731466053,
+          "amplitude": 223.7372426670281,
+          "wallBetweenZerosS": 2.346100000000093
+        }
+      },
+      "decode": {
+        "prefix": {
+          "frames": 2,
+          "first": 0,
+          "last": 0.307
+        },
+        "frames": 173,
+        "maxActiveGapS": 0.14400000000000013,
+        "changedXFrames": 157,
+        "firstMotionPts": 0.798,
+        "elapsedCross": 2.3389999999999995,
+        "extremeXPx": [
+          398.86925795053,
+          845.7964912280702
+        ]
+      },
+      "rawFiles": [
+        {
+          "file": "large-angle-nonisochronous--actual-same-recorder-zero.webm",
+          "bytes": 7135,
+          "sha256": "3e66d1bd490a079bd2bfaf4acefa6eb8890fff884c9d22f0379a3442e753b8df"
+        },
+        {
+          "file": "large-angle-nonisochronous--native-paint-trace.json",
+          "bytes": 1211104,
+          "sha256": "20dcf77d055abcdcdb6b185b9f17a71edd0eef37a305b19f192d0198576dacd8"
+        },
+        {
+          "file": "large-angle-nonisochronous--original-native-cycle.webm",
+          "bytes": 1057914,
+          "sha256": "9ffb1a8911d61d1732a8e816baaa0f50e593ea597c9fd73d1ee2cb5c27dffa8d"
+        },
+        {
+          "file": "large-angle-nonisochronous--native-initial.png",
+          "bytes": 704508,
+          "sha256": "f4887bb24721c0f4798a9fce8efdea5304bb77fc2378d4adacb197d372f4a59d",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "large-angle-nonisochronous--first-downward.png",
+          "bytes": 706501,
+          "sha256": "13b798e70cf0c2ac103721e3378100e9ba19e1d1603236841326fc8abdcd6b4c",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "large-angle-nonisochronous--first-left-apex.png",
+          "bytes": 706233,
+          "sha256": "35d7e2755f24b3c7a7ff768e76c5b0ae5575a94e02f67cb95086cb0c902f1a26",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "large-angle-nonisochronous--first-upward.png",
+          "bytes": 704292,
+          "sha256": "88bd8095eae87b7cd2a8d2e51dc37d42f4be3c05d2df4d1d3ba94f4eba458d9a",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "large-angle-nonisochronous--first-right-return.png",
+          "bytes": 707179,
+          "sha256": "fb2de94e406227c74dc4358831d225e537fd7f72448c4b52dd118e25e09d2950",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "large-angle-nonisochronous--native-after-complete-cycle.png",
+          "bytes": 708253,
+          "sha256": "5c77730b41733b610b7bda1ce7b12f3d85de263b4cf088550beca05c925f8587",
+          "size": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "large-angle-nonisochronous--actual-hold.png",
+          "bytes": 415522,
+          "sha256": "ab76f904d9967ff85650e834b27ff30130f90bed55e16a4590e358c139eb97a1"
+        }
+      ],
+      "nativeControls": "locator.inputValue: Timeout 12000ms exceeded.\nCall log:\n  - waiting for getByTestId('select-reference-frame')\n\n    at controls (/home/runner/work/PhysForge/PhysForge/scripts/requalification-m11-native-cycle.mjs:336:26)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-m11-native-cycle.mjs:446:59"
+    }
+  },
+  "coverageUnchanged": {
+    "baseline": 258,
+    "strict": 40,
+    "directionalNarrow": 243,
+    "directionalEvidenceBroad": 248
+  }
+}
