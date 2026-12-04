@@ -130,7 +130,8 @@ function isM11StockComparisonBeat(
   deck: StoryDeck, beat: StoryDeck['beats'][number], presets: readonly { id: string; name: string }[]
 ): boolean {
   return deck.id === M11_STOCK_STORY && deck.modelId === 'mech-shm-resonance' &&
-    (beat.id === 'small-angle-pendulum-reference' || beat.id === 'large-angle-nonisochronous') &&
+    (beat.id === 'small-angle-pendulum-reference' || beat.id === 'large-angle-nonisochronous' ||
+      (beat.id === 'zero-angle-equilibrium' && beat.paramPatch?.initialAngleDeg === 0)) &&
     beat.paramPatch?.mode === 'pendulum-compare' && deck.beats.length === presets.length &&
     deck.beats.every((item, i) => item.id === presets[i]?.id && item.title === presets[i]?.name &&
       item.caption === item.title && !item.camera && item.simAction === 'reset-pause' && item.paramTweenMs === 0);
@@ -1073,6 +1074,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const m11StockView = m11Deck && m11Beat && pm.mode === 'pendulum-compare' &&
       latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' && scrub === null &&
       !showThreeRef.current && !storyCameraTweenRef.current && !userTransformedViewRef.current &&
+      (m11Beat.id !== 'zero-angle-equilibrium' || pm.initialAngleDeg === 0) &&
       isM11StockComparisonBeat(m11Deck, m11Beat, p.presets);
     const previousM11Story = m11StockStoryCameraRef.current;
     const applyM11StoryCamera = (camera: CameraTransform, zoomBase: number) => {

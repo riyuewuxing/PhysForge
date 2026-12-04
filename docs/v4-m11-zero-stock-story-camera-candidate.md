@@ -1,0 +1,3 @@
+# M11 stock zero-angle Story framing candidate
+
+At compact actual 5/6, raw 47418749997/15883983880 verified 5.96/5.50 CSS px reference-card text and true rod only 103.92 CSS px (1024×576 projector DPR2), 7.82/7.22 and 136.32 in 1280×720 chalkboard. Prior screenshot shows card bounding box entering the title lane; not an assertion of actual title glyph overlap. The stock un-authored renderer can reuse the already tested conservative full pendulum envelope and real panel/title/controls/HUD measurements; guard actual θ₀=0 and no manual, keyframe, 3D or locked-reference ownership. Direct, physical solver, non-stock parameters, 2° and 60° unchanged. Read actual native after; no strict promotion yet.
