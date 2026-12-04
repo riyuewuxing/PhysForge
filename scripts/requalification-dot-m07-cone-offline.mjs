@@ -9,12 +9,11 @@ const out=path.resolve('artifacts/dot-m07-offline'),model='mech-conical-turntabl
 const digest=b=>createHash('sha256').update(b).digest('hex');
 fs.mkdirSync(out,{recursive:true});
 const report={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),scope:'Steady-cone single-file with real CJK installed and no network; does not re-rate stock other presets',errors:[],outside:[],photos:{}};
-fs.writeFileSync(out+'/prior-artifact.txt','47396967747 / 15876875383 exact HTML reused; original ReferenceError after Step retained\n');
 let b,c,p;
 try {
- const file=path.resolve('artifacts/previous-m07-file',model+'-conical-pendulum-steady.html');
- assert.ok(fs.existsSync(file),'missing previously produced exact HTML');
- const data=fs.readFileSync(file);assert.equal(digest(data),'e84735b47cacaeb6864492f082ab9f173118482fc9b63a8f50773ff9bfdb88ac');report.html={file:path.basename(file),hash:digest(data),bytes:data.length};
+ const file=path.join(out,model+'-conical-pendulum-steady.html');
+ execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset','conical-pendulum-steady','--out',file],{stdio:'inherit',timeout:90000});
+ const data=fs.readFileSync(file);report.html={file:path.basename(file),hash:digest(data),bytes:data.length};
  b=await launchBrowser();report.browser=b.version();
  c=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',offline:true});
  p=await c.newPage();
@@ -31,6 +30,7 @@ try {
  const v=await read();assert.equal(v.mode,'conical-pendulum');assert.equal(v.t,0);assert.equal(v.rotatingCone,1);
  assert.equal(await t('sf-param-radiusB').count(),0);assert.equal(await t('sf-param-pendulumLength').count(),1);
  assert.deepEqual(await p.locator('[data-preset-id]').evaluateAll(e=>e.map(x=>x.getAttribute('data-preset-id'))),['turntable-friction-flip','turntable-breakout','conical-pendulum-steady','turntable-a-dominant','turntable-balanced','conical-pendulum-rest']);
+ const heading=await p.locator('[data-preset-id="conical-pendulum-steady"]').innerText();assert.ok(heading.includes('√(g / (L cosθ))'));report.heading=heading;
  const before=await pixels(); await image('offline-start');
  await p.getByRole('button',{name:'单步',exact:true}).click();
  await p.waitForFunction(()=>Math.abs(JSON.parse(document.querySelector('[data-testid=sf-canvas]')?.dataset.turntableRendered??'{}').t-1/60)<1e-9);

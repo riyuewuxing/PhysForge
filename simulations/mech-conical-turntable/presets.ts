@@ -16,7 +16,7 @@ export const conicalTurntablePresets: readonly PresetSpec<ConicalTurntableParams
   },
   {
     id: 'conical-pendulum-steady',
-    name: '3. 圆锥摆定态张力与周期关系 (ω = √(g / L cosθ))',
+    name: '3. 圆锥摆定态张力与周期关系 (ω = √(g / (L cosθ)))',
     description: '改变转动角速度观察摆线张开半顶角 θ 与拉力变化规律。',
     params: { mode: 'conical-pendulum', omega: 3.6, massA: 1, massB: 1, radiusA: 0.6, radiusB: 1.5, mu: 0.3, pendulumLength: 1.5 }
   },
