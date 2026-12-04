@@ -91,10 +91,26 @@
 2. **顶栏时间符号（`apps/web/src/App.tsx:432`）**：M10 顶栏显示 `t = ... s`，但仿真步进变量 `tSim` 为无量纲归一化时间除以 `simSpeed`（真实秒数为 `observables.tPhysicalS`）。建议比照 `stse-gravity-assist-rendezvous` 标注为约化/归一化时间或显式显示 `tPhysicalS`。
 3. **单文件导出基线观察（非 M10 引入）**：运行 `pnpm export:singlefile -- --model=astro-orbital-mechanics` 与参照模型 `em-bounded-magnetic-field` 均因共享外壳内的 `'builder-mechanics-lab'` 字符串而在 `apps/singlefile-exporter/export.mjs:205` 失败；M10 未改动共享外壳。
 
-## 5. 阶段验证与待云端签收项
-- 本地已通过（最后一次代码修改后）：
+## 5. 最终验证证据与云端闭环（已核实）
+- **云端一构建多检查流水线**：[run 47319364106](https://github.com/riyuewuxing/PhysForge/actions/runs/47319364106)（`completed / success`，5/5 jobs 全通过；触发于 `05eddaa5f6b8bec50a9f2c09443c421d92a23bd7`，产品源码 `f0e8727ec3b9fb04afbbf137fcdd8673073ba04f` 与当前交付树一致）：
+  - `build` (`144994544896`, `10:48:33Z–10:49:34Z`): `node --check`、`@physforge/simulations` & `@physforge/web` `typecheck`、6 个 Vitest 文件实际发现与全通过、`VITE_BASE_PATH=/PhysForge/` 构建（`< 350 KiB` gzip）及 `t02-build-provenance.json` SHA-256 绑定。
+  - `m10-residual (kepler-ellipse-second-law)` (`144995098804`): `success`
+  - `m10-residual (hohmann-geo-transfer)` (`144995098870`): `success`
+  - `m10-residual (solar-escape-velocity)` (`144995098838`): `success`
+  - `m10-residual (binary-lagrange-roche)` (`144995098851`): `success`
+- **云端产物 ID（6 项）**：
+  - `hydrogen-m10-dist`: `15833530387`（20,568,381 B）
+  - `hydrogen-m10-build-evidence`: `15831608990`（5,496 B）
+  - `hydrogen-m10-kepler-ellipse-second-law`: `15833200482`（14,157,922 B，含 WebM 与 4K 全矩阵）
+  - `hydrogen-m10-hohmann-geo-transfer`: `15831369506`（13,482,427 B，含 WebM 与 4K 全矩阵）
+  - `hydrogen-m10-solar-escape-velocity`: `15833031020`（15,042,808 B，含 WebM 与 4K 全矩阵）
+  - `hydrogen-m10-binary-lagrange-roche`: `15832636573`（14,911,367 B，含 WebM 与 4K 全矩阵）
+- **本地同源实机与目视核对（最后一次源码修改后）**：
   - `pnpm --filter @physforge/simulations typecheck`、`pnpm --filter @physforge/web typecheck`
-  - 6 个 Vitest 文件 / 92 用例全通过（含 `engine.test.ts` 17、`rocheFraming.test.ts` 4、`remainingFlagshipScenes.test.ts` 12、`wave-c-interaction.test.ts` 2、`liveFormulaSpecs.test.ts` 50、`flagshipStoryDecks.test.ts` 7）
+  - 6 个 Vitest 文件 / 92 用例全通过（`engine.test.ts` 17、`rocheFraming.test.ts` 4、`remainingFlagshipScenes.test.ts` 12、`wave-c-interaction.test.ts` 2、`liveFormulaSpecs.test.ts` 50、`flagshipStoryDecks.test.ts` 7）
   - `/PhysForge/` 生产构建（入口 JS gzip `344,518 B < 350 KiB`）
-  - 本地 Chrome 无头实机运行 `scripts/requalification-chat-hydrogen-m10.mjs` 全四预设通过（含 64 格 `1280x720..3840x2160` 矩阵、参数边界、手柄、缩放平移复位、单步、图层、随动参考系、FBD、测量工具、2D↔3D 切换），并已完成人工看图核对；本地因无 ffmpeg 显式跳过 WebM 录制。
-- **待云端 CI 签收**：推送本批修改至 `cloud/v4-chat-hydrogen-m10` 触发 `.github/workflows/v4-chat-hydrogen-m10.yml`，检查云端全 5 jobs（含带 ffmpeg 视频录制与 NotoSansCJK 字体校验）运行通过并回填精确 SHA、run ID 与产物 ID 后写入最终 `STOPPED` 状态。
+  - 本地 Chrome 无头实机运行 `scripts/requalification-chat-hydrogen-m10.mjs` 全四预设通过（因无本地 ffmpeg 设 `PHYSFORGE_M10_NO_VIDEO=1` 显式跳过本地 WebM，云端 CI 已完整录制），并逐张目视审查了初始工作台、边界态、4K 全屏、随动参考系+FBD 与 3D 截图。
+- **口径边界与遗留 OPEN 项（交 Sol 集成与总控签收）**：
+  - 4x2x2 分辨率测试为 CSS 视口仿真，**真实物理显示器/投影仪硬件实测 `NOT_RUN`**；本机无 `gh`/`GITHUB_TOKEN` 未直接下载云端 ZIP 字节（云端 job 内部已完成 `t02-build-provenance.json`、`NotoSansCJK-Regular.ttc` 与全文件 SHA-256 断言）。
+  - 共享组件问题保留 OPEN 待 Sol 合入提案 S1–S3（归一化单位标成 `m`、双星 3D 过期提示文案、高偏心闭椭圆全屏取景、顶栏时间口径与既有单文件导出字符串检查）。
+  - **全局 L3 严格签收与跨线集成由 Sol 负责**，本线不合并 `main`、不发布、不触碰其他分支。
