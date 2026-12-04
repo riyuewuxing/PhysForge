@@ -13,6 +13,29 @@ function getPreset(idx: number): GravityAssistRendezvousParams {
 }
 
 describe('stse-gravity-assist-rendezvous invariants (S04)', () => {
+  it('represents every numeric default, preset, and endpoint exactly on its range lattice', () => {
+    for (const field of stseGravityAssistRendezvousPlugin.paramSchema) {
+      if (field.kind !== 'number' || field.min === undefined || field.max === undefined || field.step === undefined) continue;
+      const {min,max,step}=field;
+      const lattice=(n:number)=>{
+        expect(n).toBeGreaterThanOrEqual(min);
+        expect(n).toBeLessThanOrEqual(max);
+        const index=(n-min)/step;
+        expect(index).toBeCloseTo(Math.round(index),9);
+      };
+      lattice(field.defaultValue);
+      lattice(max);
+      for (const [i] of gravityAssistPresets.entries()) {
+        const value=getPreset(i)[field.key as keyof GravityAssistRendezvousParams];
+        if (typeof value === 'number') lattice(value);
+      }
+    }
+    const p=getPreset(0);
+    const [handle]=stseGravityAssistRendezvousPlugin.getControlHandles!(createInitialState(p),p);
+    expect(handle?.onDrag({x:0,y:-0.37})).toEqual({impactParam:0.37,flybySide:'trailing'});
+    expect(handle?.onDrag({x:0,y:1.4})).toEqual({impactParam:1.2,flybySide:'leading'});
+  });
+
   it('conserves planet-frame encounter speed (< 1e-5) while speeding up trailing vs slowing down leading flybys', () => {
     const trailing = getPreset(0);
     let stT = createInitialState(trailing);

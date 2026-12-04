@@ -1,0 +1,52 @@
+name: V4 Dot S04 stock flyby range coherence
+on:
+  push:
+    branches: ['cloud/verify-dot-s04-paused-controls']
+    paths: ['.github/workflows/v4-dot-s04-range-proof.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          node --check scripts/requalification-dot-s04-range.mjs
+          pnpm exec vitest run simulations/stse-gravity-assist-rendezvous/engine.test.ts
+          pnpm --filter @physforge/web typecheck
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+          node scripts/requalification-dot-s04-range.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-s04-range-native
+          path: artifacts/dot-s04-range/
+          if-no-files-found: warn
+          retention-days: 14
