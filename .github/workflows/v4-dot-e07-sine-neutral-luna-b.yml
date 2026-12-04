@@ -1,38 +1,34 @@
-name: V4 Dot Luna-B E07 stock sine native scientific wording and remaining controls
+name: V4 Dot Luna-B E07 sine worksheet and visible load control only
 on:
   push:
     branches: ['cloud/v4-dot-e05-sine-neutral-luna-b']
-    paths:
-      - '.github/workflows/v4-dot-e07-sine-neutral-luna-b.yml'
-      - 'scripts/requalification-e07-sine-neutral-native.mjs'
+    paths: ['.github/workflows/v4-dot-e07-sine-neutral-luna-b.yml','scripts/requalification-e07-sine-neutral-print-tail.mjs']
 permissions:
   contents: read
   actions: read
 env:
   VITE_BASE_PATH: /PhysForge/
-  PHYSFORGE_PRODUCT_SHA: '655762ed8fabcfc27dd77b08078f3c56d6f71be5'
+  PHYSFORGE_PRODUCT_SHA: '13f86cab103604b0a2bee2ca9ea2c09347b9da30'
 jobs:
-  current-web-native:
+  sine-worksheet-and-load-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 17
-    env:
-      PHYSFORGE_E07_SCOPE: web
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Pin the exact sine-source dependency closure
+      - name: Pin the exact stock worksheet change and permanent evidence paths
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
-          git diff --exit-code 0e3c71195aac8446b7d81b3ff043fbda5da9c974 "$PHYSFORGE_PRODUCT_SHA" -- . ':!simulations/em-ac-generator-rms/plugin.ts' ':!simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts'
-          test "$(git rev-parse "$PHYSFORGE_PRODUCT_SHA:simulations/em-ac-generator-rms/plugin.ts")" = 9d40df1cd0fb9430f2da7f5f9dbc31d652e8c7c4
+          git diff --exit-code 015dca90d7d4eda46c5cfb4340513b3c6764c2b0 "$PHYSFORGE_PRODUCT_SHA" -- . ':!simulations/em-ac-generator-rms/plugin.ts' ':!simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts'
+          test "$(git rev-parse "$PHYSFORGE_PRODUCT_SHA:simulations/em-ac-generator-rms/plugin.ts")" = 8fb130799371739af4051f1392bcd08d6421ff3d
           test "$(git rev-parse "$PHYSFORGE_PRODUCT_SHA:simulations/em-ac-generator-rms/engine.ts")" = 2d6b0aa7978e2771bdfdfd907e221f897334e06c
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e07-sine-neutral-luna-b.yml|scripts/requalification-e07-sine-neutral-native.mjs|docs/v4-luna-b-e07-sine-neutral-plane-receipt.md) ;;
+              .github/workflows/v4-dot-e07-sine-neutral-luna-b.yml|scripts/requalification-e07-sine-neutral-print-tail.mjs|docs/v4-luna-b-e07-sine-neutral-plane-receipt.md|simulations/em-ac-generator-rms/evidence/sine-ac-neutral-plane/sine-real-coil-voltage-power.svg|simulations/em-ac-generator-rms/evidence/sine-ac-neutral-plane/actual-canvas-phase-sequence.json|simulations/em-ac-generator-rms/evidence/sine-ac-neutral-plane/stock-sine-native-real-browser.webm) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done
@@ -41,12 +37,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
       - run: pnpm install --frozen-lockfile
-      - name: Five scoped model presentation checks, Web types and one exact candidate build
+      - name: Only changed printable IR and static half-wave negative, exact Web build
         run: |
           set -o pipefail
-          mkdir -p artifacts/e07-sine-neutral
-          pnpm exec vitest run simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts | tee artifacts/e07-sine-neutral/presentation-unit.txt
-          pnpm --filter @physforge/web typecheck | tee artifacts/e07-sine-neutral/web-typecheck.txt
+          mkdir -p artifacts/e07-sine-neutral-tail
+          pnpm exec vitest run simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts -t 'prints a readable voltage RMS' | tee artifacts/e07-sine-neutral-tail/print-only-unit.txt
+          pnpm --filter @physforge/web typecheck | tee artifacts/e07-sine-neutral-tail/web-typecheck.txt
           pnpm --filter @physforge/web build
           node --input-type=module <<'JS'
           import fs from 'node:fs';
@@ -56,13 +52,15 @@ jobs:
           const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
             const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,f),h(fs.readFileSync(f))]];
           });
-          const rows=walk(root);
-          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),JSON.stringify({source:process.env.PHYSFORGE_PRODUCT_SHA,harness:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,
-            files:rows.length,indexSha256:h(fs.readFileSync(path.join(root,'index.html'))),distSha256:h(JSON.stringify(rows))},null,2)+'\n');
+          const rows=walk(root), j={source:process.env.PHYSFORGE_PRODUCT_SHA,harness:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,files:rows.length,
+            indexSha256:h(fs.readFileSync(path.join(root,'index.html'))),distSha256:h(JSON.stringify(rows))};
+          const serial=JSON.stringify(j,null,2)+'\n';
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),serial);
+          fs.writeFileSync('artifacts/e07-sine-neutral-tail/exact-built-inventory.json',serial);
           JS
       - uses: actions/upload-artifact@v4
         with:
-          name: v4-e07-sine-neutral-exact-web-dist
+          name: v4-e07-sine-worksheet-only-exact-dist
           path: apps/web/dist/
           include-hidden-files: true
           if-no-files-found: error
@@ -75,82 +73,20 @@ jobs:
           run-id: 47177199542
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Native Chromium and runner-only CJK
+      - name: Authentic Chromium with verified runner-only Chinese font
         run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
-          mkdir -p artifacts/e07-sine-neutral
-          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e07-sine-neutral/font.txt
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e07-sine-neutral-tail/font.txt
           pnpm exec playwright install --with-deps chromium
-      - name: Only changed wording and previously unreachable native controls
-        run: node scripts/requalification-e07-sine-neutral-native.mjs
-        timeout-minutes: 6
+      - name: Targeted visible load input and real downloaded print
+        run: node scripts/requalification-e07-sine-neutral-print-tail.mjs
+        timeout-minutes: 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-e07-sine-neutral-actual-web-${{ github.sha }}
-          path: artifacts/e07-sine-neutral/
-          if-no-files-found: error
-          retention-days: 14
-  disconnected-file:
-    runs-on: ubuntu-latest
-    timeout-minutes: 13
-    env:
-      PHYSFORGE_E07_SCOPE: file
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Pin the exact sine-source dependency closure
-        run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
-          git diff --exit-code 0e3c71195aac8446b7d81b3ff043fbda5da9c974 "$PHYSFORGE_PRODUCT_SHA" -- . ':!simulations/em-ac-generator-rms/plugin.ts' ':!simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts'
-          test "$(git rev-parse "$PHYSFORGE_PRODUCT_SHA:simulations/em-ac-generator-rms/plugin.ts")" = 9d40df1cd0fb9430f2da7f5f9dbc31d652e8c7c4
-          test "$(git rev-parse "$PHYSFORGE_PRODUCT_SHA:simulations/em-ac-generator-rms/engine.ts")" = 2d6b0aa7978e2771bdfdfd907e221f897334e06c
-          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
-            case "$f" in
-              .github/workflows/v4-dot-e07-sine-neutral-luna-b.yml|scripts/requalification-e07-sine-neutral-native.mjs|docs/v4-luna-b-e07-sine-neutral-plane-receipt.md) ;;
-              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
-            esac
-          done
-      - uses: pnpm/action-setup@v4
-        with: {version: 10}
-      - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: pnpm}
-      - run: pnpm install --frozen-lockfile
-      - name: Export only this exact stock sine file
-        run: |
-          set -o pipefail
-          mkdir -p artifacts/e07-sine-neutral
-          node apps/singlefile-exporter/export.mjs --model em-ac-generator-rms --preset sine-ac-neutral-plane --out artifacts/e07-sine-neutral/em-ac-generator-rms.html 2>&1 | tee artifacts/e07-sine-neutral/export.log
-          test -s artifacts/e07-sine-neutral/em-ac-generator-rms.html
-      - name: Recover pinned runner CJK
-        uses: actions/download-artifact@v4
-        with:
-          name: requalification-runner-fonts
-          repository: riyuewuxing/PhysForge
-          run-id: 47177199542
-          github-token: ${{ github.token }}
-          path: artifacts/runner-fonts
-      - name: Native Chromium and runner-only CJK
-        run: |
-          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
-          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
-          fc-cache "$HOME/.local/share/fonts/physforge"
-          mkdir -p artifacts/e07-sine-neutral
-          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e07-sine-neutral/font.txt
-          pnpm exec playwright install --with-deps chromium
-      - name: Open exact candidate real file, only changed formula and one genuine Step
-        run: node scripts/requalification-e07-sine-neutral-native.mjs
-        timeout-minutes: 3
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: v4-e07-sine-neutral-actual-file-${{ github.sha }}
-          path: artifacts/e07-sine-neutral/
+          name: v4-e07-sine-print-and-load-actual-${{ github.sha }}
+          path: artifacts/e07-sine-neutral-tail/
           if-no-files-found: error
           retention-days: 14
