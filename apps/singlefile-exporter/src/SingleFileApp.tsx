@@ -1,3 +1,4 @@
+import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import katex from 'katex';
 import uPlot from 'uplot';
@@ -807,6 +808,9 @@ export const SingleFileApp: React.FC = () => {
     const contactPair=contactSlice&&((channelA==='vBlock'&&channelB==='vCarrier')||(channelA==='vCarrier'&&channelB==='vBlock'));
     const colors:Record<string,string>={'#38bdf8':'#0369a1','#fbbf24':'#92400e','#f472b6':'#9d174d','#4ade80':'#166534'};
     const paint=(c:string)=>measuredScope&&theme==='projector'?colors[c]??'#334155':c;
+    const m07Mixed = m07TensionEnergyScopeStyle(targetPlugin.meta.id,params.mode,theme,channelA,channelB);
+    const inkA=m07Mixed?.a??paint(specA?.color??'#38bdf8');
+    const inkB=m07Mixed?.b??paint(specB?.color??'#f472b6');
     wrap.dataset.scopeUnits=split?'separate':'shared';
     const textColor = theme === 'projector' ? '#0f172a' : '#cbd5e1';
     const gridColor = theme === 'projector' ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.16)';
@@ -832,13 +836,13 @@ export const SingleFileApp: React.FC = () => {
             values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(4)) + (thermalCycleSlice||orbitCompareSlice||relativitySlice?'*':'s')),
             ...(atomicSlice||deviceScope?{label:'演示时间（非物理飞行时间）',labelSize:13}:astroScope?{label:'演示时间（非天体物理时长）',labelSize:13}:{})
           } : {}) },
-          { stroke: measuredScope ? paint(specA?.color ?? '#38bdf8') : textColor, grid: { stroke: gridColor }, ...(legacyScope?{label:specA?.unit||'无量纲',labelSize:12}:{}), ...advancedAxis('A') },
-          ...(split?[{scale:'y2',side:1 as const,stroke:paint(specB?.color??'#f472b6'),grid:{show:false},...(legacyScope?{label:specB?.unit||'无量纲',labelSize:12}:{}),...advancedAxis('B')}]:[])
+          { stroke: measuredScope ? inkA : textColor, grid: { stroke: gridColor }, ...(legacyScope?{label:specA?.unit||'无量纲',labelSize:12}:{}), ...advancedAxis('A') },
+          ...(split?[{scale:'y2',side:1 as const,stroke:inkB,grid:{show:false},...(legacyScope?{label:specB?.unit||'无量纲',labelSize:12}:{}),...advancedAxis('B')}]:[])
         ],
         series: [
           { label: thermalCycleSlice||orbitCompareSlice||relativitySlice?'约化时间 t*':equilibriumSlice||atomicSlice||legacyDemoClock?'演示时间 (s)':'t (s)' },
-          { label: specA?.label ?? 'A', stroke: paint(specA?.color ?? '#38bdf8'), width: 2 },
-          { label: specB?.label ?? 'B', stroke: paint(specB?.color ?? '#f472b6'), width: 2,...(split?{scale:'y2'}:{}) }
+          { label: specA?.label ?? 'A', stroke: inkA, width: 2 },
+          { label: specB?.label ?? 'B', stroke: inkB, width: 2,...(m07Mixed?{dash:m07Mixed.dashB}:{}),...(split?{scale:'y2'}:{}) }
         ],
         hooks: {
           // uPlot commits scale changes during its draw; reading immediately
@@ -868,7 +872,7 @@ export const SingleFileApp: React.FC = () => {
       plot.destroy();
       uplotRef.current = null;
     };
-  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic]);
+  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined]);
 
   return (
     <div

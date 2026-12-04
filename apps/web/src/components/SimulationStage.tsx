@@ -1,3 +1,4 @@
+import { m07TensionEnergyScopeStyle } from '../../../../simulations/mech-conical-turntable/scopeStyle.js';
 import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import uPlot from 'uplot';
 import { ChevronDown, Crosshair, MoveDiagonal2, RotateCcw, Ruler } from 'lucide-react';
@@ -3361,8 +3362,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     '#4ade80': '#166534', '#fb7185': '#be123c'
   };
   const scopeColor = (color: string) => theme === 'projector' && semanticScope ? paperColors[color] ?? '#334155' : color;
-  const scopeColorA = scopeColor(specA?.color ?? '#38bdf8');
-  const scopeColorB = scopeColor(specB?.color ?? '#f472b6');
+  const m07MixedScope = m07TensionEnergyScopeStyle(plugin.meta.id,params.mode,theme,channelA,channelB);
+  const scopeColorA = m07MixedScope?.a ?? scopeColor(specA?.color ?? '#38bdf8');
+  const scopeColorB = m07MixedScope?.b ?? scopeColor(specB?.color ?? '#f472b6');
 
   useEffect(() => {
     const wrap = uplotWrapRef.current;
@@ -3439,7 +3441,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             label: specA ? `${specA.label} (${specA.unit})` : '通道 A',
             stroke: scopeColorA,
             width: 2.2,
-            fill: contactPair ? undefined : (plot) => {
+            fill: contactPair || m07MixedScope ? undefined : (plot) => {
               const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
               const color = semanticScope ? scopeColorA : '#38bdf8';
               gradient.addColorStop(0, color + '40');
@@ -3452,8 +3454,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ...(splitScopeUnits ? { scale: 'y2' } : {}),
             stroke: scopeColorB,
             width: 2.0,
-            dash: channelA === channelB ? [4, 4] : undefined,
-            fill: contactPair ? undefined : (plot) => {
+            dash: m07MixedScope?.dashB ?? (channelA === channelB ? [4, 4] : undefined),
+            fill: contactPair || m07MixedScope ? undefined : (plot) => {
               const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
               const color = semanticScope ? scopeColorB : '#fb923c';
               gradient.addColorStop(0, color + '32');
@@ -3522,7 +3524,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       plot?.destroy();
       uplotInstanceRef.current = null;
     };
-  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope]);
+  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,turntableStage?params.mode:undefined]);
 
   return (
     <div className="relative flex flex-1 min-h-0" data-b4-atwood-studio={atwoodStudio ? 'true' : undefined}>
