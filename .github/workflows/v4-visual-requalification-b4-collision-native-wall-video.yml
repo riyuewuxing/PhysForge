@@ -1,0 +1,121 @@
+name: V4 B4 native collision wall-motion witness
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-visual-requalification-b4-collision-native-wall-video.yml'
+      - 'scripts/requalification-b4-collision-native-wall-video.mjs'
+      - 'scripts/requalification-b4-collision-native-media.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wall-motion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [elastic-equal-mass, inelastic-collision]
+    env:
+      PHYSFORGE_B4_NATIVE_COLLISION_PRESET: ${{ matrix.preset }}
+      PHYSFORGE_FFPROBE_BIN: /usr/bin/ffprobe
+      PHYSFORGE_FFMPEG_BIN: /usr/bin/ffmpeg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/requalification-b4-collision-native-media.mjs --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner-only CJK font and record pinned inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=artifacts/requalification-b4-collision-native-wall-video
+          mkdir -p "$out"
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          {
+            printf '%s\n' 'build_run=47230312704' 'dist_artifact=15785018057' 'runner_fonts_artifact=15785562503'
+            printf '%s\n' 'product=4c8b029e9078b16e2b98f74bead632001680646f' 'preset=${{ matrix.preset }}'
+            sha256sum apps/web/dist/t02-build-provenance.json artifacts/runner-fonts/NotoSansCJK-Regular.ttc
+            fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          } | tee "$out/runner-inputs.txt"
+      - name: Use available Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Install pinned real VP8 decoders and record provenance
+        shell: bash
+        timeout-minutes: 5
+        env:
+          UBUNTU_DECODER_SNAPSHOT: '20261202T000000Z'
+          UBUNTU_DECODER_PACKAGE: '7:6.1.1-3ubuntu5'
+          UBUNTU_DECODER_PACKAGE_SHA256: '1a23baace5f2688a47e28119aedae6993cd638e6279a7227dfc52d9a337a1c17'
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/artifacts/requalification-b4-collision-native-wall-video"
+          mkdir -p "$out"
+          printf 'snapshot=%s\nrequested_ffmpeg_package=%s\npackage_sha256=%s\n' \
+            "$UBUNTU_DECODER_SNAPSHOT" "$UBUNTU_DECODER_PACKAGE" "$UBUNTU_DECODER_PACKAGE_SHA256" \
+            | tee "$out/runner-decoders.txt"
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          chmod 0755 "$work"
+          cat > "$work/ubuntu.sources" <<EOF
+          Types: deb
+          URIs: https://archive.ubuntu.com/ubuntu/
+          Suites: noble noble-updates noble-security
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          Snapshot: $UBUNTU_DECODER_SNAPSHOT
+          EOF
+          apt_args=(-o "Dir::Etc::sourcelist=$work/ubuntu.sources" -o 'Dir::Etc::sourceparts=-')
+          sudo apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" -q update
+          (cd "$work"; apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" download "ffmpeg=$UBUNTU_DECODER_PACKAGE")
+          shopt -s nullglob
+          packages=("$work"/ffmpeg_*.deb)
+          test "${#packages[@]}" -eq 1
+          printf '%s  %s\n' "$UBUNTU_DECODER_PACKAGE_SHA256" "${packages[0]}" | sha256sum --check
+          sudo apt-get "${apt_args[@]}" -S "$UBUNTU_DECODER_SNAPSHOT" -y --no-install-recommends install "${packages[0]}"
+          test "$(dpkg-query -W -f='${Version}' ffmpeg)" = "$UBUNTU_DECODER_PACKAGE"
+          test -x "$PHYSFORGE_FFMPEG_BIN" && test -x "$PHYSFORGE_FFPROBE_BIN"
+          {
+            "$PHYSFORGE_FFMPEG_BIN" -version | sed -n '1p'
+            "$PHYSFORGE_FFPROBE_BIN" -version | sed -n '1p'
+            dpkg-query -W ffmpeg libavcodec60 libavformat60 libavutil58
+            sha256sum "$PHYSFORGE_FFMPEG_BIN" "$PHYSFORGE_FFPROBE_BIN"
+            "$PHYSFORGE_FFMPEG_BIN" -hide_banner -decoders | grep -E '(^|[[:space:]])vp8([[:space:]]|$)'
+          } | tee -a "$out/runner-decoders.txt"
+      - name: Require same-recorder zero prefix and actual half-speed wall motion
+        timeout-minutes: 10
+        run: node scripts/requalification-b4-collision-native-wall-video.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-B4-native-collision-wall-motion-${{ matrix.preset }}
+          path: artifacts/requalification-b4-collision-native-wall-video/
+          if-no-files-found: error
+          retention-days: 14
