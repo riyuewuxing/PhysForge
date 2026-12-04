@@ -149,6 +149,8 @@ jobs:
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
       - name: Ensure Chromium is available
         run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Install Playwright's exact video encoder sidecar
+        run: pnpm exec playwright install ffmpeg
       - name: Record a focused live capacitor clip from the preserved exact build
         run: node scripts/requalification-e04-capacitor-video.mjs
       - uses: actions/upload-artifact@v4
