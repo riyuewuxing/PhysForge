@@ -249,7 +249,8 @@ try{
     near(cy,.5*v.height+v.offsetY-.4*ppm,.75,label+' ruler y');
     handles.push({cx,cy});
    }
-   const measurement=await page.getByTestId('ruler-measurement').innerText();
+   const measurement=await page.getByTestId('ruler-measurement').textContent();
+   assert.ok(measurement,'missing SVG ruler text');
    assert.match(measurement,/L=2\.000 m/);
    return {view:v,handles,measurement,state:p.state};
   };
