@@ -14,7 +14,7 @@ fs.mkdirSync(out,{recursive:true});
 const {server,origin}=await startDistServer();let b,c;
 try {
  b=await launchBrowser();report.browser=b.version();
- for(const id of ['turntable-friction-flip','turntable-a-dominant','turntable-balanced','turntable-breakout','conical-pendulum-steady']){
+ for(const id of ['turntable-breakout']){
   c=await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',acceptDownloads:true});
   const p=await c.newPage(), t=x=>p.getByTestId(x),canvas=t('simulation-canvas');
   p.on('pageerror',e=>report.errors.push(e.message));

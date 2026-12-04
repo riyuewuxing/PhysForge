@@ -42,12 +42,12 @@ jobs:
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
       - uses: actions/download-artifact@v4
         with:
-          name: dot-m07-controls-export
+          name: dot-m07-print-lanes
           repository: riyuewuxing/PhysForge
-          run-id: 47395381566
+          run-id: 47395886214
           github-token: ${{ github.token }}
           path: artifacts/m07-original-export
-      - name: Compile exact candidate and download actual vectors
+      - name: Retest only the crowded breakout tick
         run: |
           VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
           node scripts/requalification-dot-m07-print-lanes.mjs

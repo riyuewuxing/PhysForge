@@ -285,11 +285,19 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
   exportDiagramIR:(s,p,opts)=>{
     const d=turntableDiagram(s,p,opts);
     const R=diskRadius(p);
+    const crowdedTick=d.items.find(i=>i.layer==='sweep'&&i.primitive.kind==='text'&&i.primitive.text==='ω2²')?.primitive;
     const primitives=d.items.filter(i=>i.role!=='disk').flatMap(({primitive:q,role,layer}):DiagramPrimitive[]=>{
       if(p.mode!=='turntable-dual')return [q];
       if(layer==='sweep'&&role==='event'&&q.kind==='text'&&q.text==='无静态解'){
         // The unavailable interval shares its left boundary with the printed curve labels.
         return [{...q,y:.30*R}];
+      }
+      if(layer==='sweep'&&q===crowdedTick&&q.kind==='text'&&d.items.some(i=>
+        i.layer==='sweep'&&i.primitive.kind==='text'&&
+        (i.primitive.text==='ω1²'||i.primitive.text==='ω3²')&&Math.abs(i.primitive.x-q.x)<.14*R
+      )){
+        // Stagger a crowded printed tick; dashed boundary x positions do not move.
+        return [{...q,y:q.y-.12*R}];
       }
       if(layer==='forces'&&q.kind==='arrow'&&q.label&&(role==='friction-a'||role==='friction-b')){
         // An export-only caption lane leaves the vector shaft and head untouched.
