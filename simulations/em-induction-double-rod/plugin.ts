@@ -622,7 +622,11 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const railBotY = m.toY(-g.l1/2);
     const projector=viewport.theme==='projector',palette=inductionVisualPalette(projector);
     const rodWidth=Math.max(projector?10:12,Math.min(14,m.len(.06)));
-    const supplied=(viewport as typeof viewport&{inductionLabelSafe?:InductionSafeRect}).inductionLabelSafe;
+    const inductionViewport = viewport as typeof viewport & {
+      inductionLabelSafe?: InductionSafeRect;
+      inductionFallbackLabels?: InductionSafeRect[];
+    };
+    const supplied=inductionViewport.inductionLabelSafe;
     const safe=supplied&&supplied.right>supplied.left&&supplied.bottom>supplied.top?supplied:
       {left:8,right:viewport.width-8,top:8,bottom:viewport.height-8};
     const annotationWidth=inductionAnnotationWidth(viewport.width,supplied);
@@ -769,7 +773,10 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       }
     }
 
-    drawInductionLabels(ctx,labels,obstacles,safe);
+    const paintedLabels = drawInductionLabels(ctx,labels,obstacles,safe);
+    if (inductionViewport.inductionFallbackLabels && isSingleBattery) {
+      for (const label of paintedLabels) inductionViewport.inductionFallbackLabels.push(label.box);
+    }
   }
 }), { inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,storyDecks: inductionStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 4.8, sceneDepthRadius: 6, default3DAzimuthRad: 0.65, default3DPolarRad: 0.9 } });
 
