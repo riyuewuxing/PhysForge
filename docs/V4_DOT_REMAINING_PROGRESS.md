@@ -18,3 +18,7 @@ undefined
 ### W02 单缝大屏字号整改与实片回读
 
 [实测回执](v4-w02-single-slit-wide-ink-readback.json)：1280/1920/2560/UHD 真场景网格字 11/12/15/20 CSS px，波形剖面未被标题、公式或 Story 遮挡；回读原始录像 465 帧及真实断网文件。1024 窄屏旧原片的元数据压过墙线，仍需当前整合源的定向核验；不因此提前签收。严格 **81/258**，无真机/BYOK/L3 声明。
+
+### B4 原厂斜面撞击：模型局部修复整合
+
+合入经隔离验收的模型局部速度字、负零和打印标注改动，与当前共享 TikZ 旋转修复并存。原件及已保留红档：[B4 斜面回执](../simulations/mech-free-sandbox/V4_B4_INCLINE_LUNA_A_RECEIPT.md)，[隔离 durable 原件](https://github.com/riyuewuxing/PhysForge/tree/e056c8136e785b4c2c20563403cd5f12dee1035c/simulations/mech-free-sandbox/evidence/b4-incline)。独立看到 4K 速度标签清晰，未变的 m₂ 仍为 11 CSS px 且在浅底远读明显弱，留待总线实际改/复验，不增加严格数。R3 真实单步、图层恢复、双通道及 30.0° 可复用；不重做有效动力学。严格 **81/258**。

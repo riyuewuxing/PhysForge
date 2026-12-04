@@ -1,5 +1,6 @@
 import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { ensureRapierLoaded } from './rapierLoader.js';
+import { b4InclinePrintLabels, b4StockInclineSlide, b4StockInclineTypography } from './inclineReadout.js';
 import { b4CollisionInboardLane, b4MassCaptionBounds, b4PaintedBlockBox, layoutB4ClassroomSpeeds,
   layoutCradleLabels, type B4SpeedLabel, type CradleLabel } from './cradleLabelLayout.js';
 import { b4AtwoodTypography, b4SpringNaturalCamera, b4StockCollisionVelocityPx, b4RoundedLargeClassroomVelocity } from './classroomView.js';
@@ -197,6 +198,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
   },
   exportDiagramIR: (state, params) => {
     const primitives: DiagramPrimitive[] = [];
+    const detachedInclineLabels=b4StockInclineSlide(params)?b4InclinePrintLabels(state.bodies):[];
     for (const b of state.bodies) {
       if(b.id==='floor'){
         primitives.push({kind:'hatchedGround',x1:b.x-b.halfW,y1:b.y+b.halfH,x2:b.x+b.halfW,y2:b.y+b.halfH});
@@ -213,10 +215,11 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
           width: b.halfW * 2,
           height: b.halfH * 2,
           angleDeg:b.angle*180/Math.PI,
-          label: b.label
+          ...(detachedInclineLabels.length?{}:{label:b.label})
         });
       }
     }
+    primitives.push(...detachedInclineLabels);
     if (params.scenario === 'spring-oscillator') {
       const anchor = state.bodies.find((b) => b.id === 'anchor');
       const block = state.bodies.find((b) => b.id === 'mass-block');
@@ -372,7 +375,9 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     const subjectStack=subjectFamily?`${JSON.stringify(subjectFamily)}, system-ui, sans-serif`:'system-ui, sans-serif';
     const subjectFont13=`bold 13px ${subjectStack}`;
     const collisionVelocityPx=b4StockCollisionVelocityPx(viewport.width,viewport.height,params);
-    const classroomSpeedFont=collisionVelocityPx===13?subjectFont13:`bold ${collisionVelocityPx}px ${subjectStack}`;
+    const inclineType=b4StockInclineTypography(viewport.width,viewport.height,params);
+    const classroomVelocityPx=inclineType?.velocityPx??collisionVelocityPx;
+    const classroomSpeedFont=classroomVelocityPx===13?subjectFont13:`bold ${classroomVelocityPx}px ${subjectStack}`;
     const cradleLabels:CradleLabel[]=[];
     const classroom=params.scenario==='elastic-collision'||params.scenario==='incline-slide';
     const speedLabels:B4SpeedLabel[]=[];
@@ -458,7 +463,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
           // Both signed speed readouts stay outside their mass, away from the rope.
           const x=atwoodType?p.sx+Math.sign(b.x)*(b.halfW*pxPerM+atwoodType.speedGap):p.sx;
           const y=atwoodType?p.sy+atwoodType.speedBaseline:p.sy-b.halfH*pxPerM-10;
-          const horizontal=collisionVelocityPx>13?b4RoundedLargeClassroomVelocity(b.vx):b.vx.toFixed(2);
+          const horizontal=(collisionVelocityPx>13||inclineType)?b4RoundedLargeClassroomVelocity(b.vx):b.vx.toFixed(2);
           const text=b.label+(atwoodType?' vᵧ='+b.vy.toFixed(2):' vₓ='+horizontal)+' m/s';
           if(classroom){
             const body=b4PaintedBlockBox(p.sx,p.sy,b.halfW*pxPerM,b.halfH*pxPerM,b.shape==='ball'?0:b.angle);
@@ -533,7 +538,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
 
     ctx.save();
     ctx.fillStyle = paper?(usesAnalyticSolver(params.scenario)||state.rapierActive?'#166534':'#92400e'):(usesAnalyticSolver(params.scenario)||state.rapierActive ? '#4ade80' : '#fbbf24');
-    const teachingType=atwoodType??springType;
+    const teachingType=atwoodType??springType??inclineType;
     const statusFamily = viewport.b4StatusFontFamily;
     const statusFontStack = statusFamily ? `${JSON.stringify(statusFamily)}, system-ui, sans-serif` : 'system-ui, sans-serif';
     ctx.font = `bold ${teachingType?.statusPx ?? 13}px ${statusFontStack}`;
