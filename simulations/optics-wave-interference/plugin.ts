@@ -1,6 +1,8 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { waveOpticsPresets } from './presets.js';
+import { GRATING_APERTURE_HEADING, GRATING_SCREEN_HEADING, gratingApertureHeadingY, gratingAxisTitleY,
+  gratingPatternHeadingY, gratingTeachingLabelFont, isMissingThirdTeachingGeometry } from './gratingClassroomLayout.js';
 import { drawFlatContactCaptions, flatContactCaptionIds, type FlatContactChrome } from './flatContactCaptions.js';
 import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, isFlatWedgeContact, flatContactTitle, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
 import {
@@ -300,10 +302,13 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     const flatContactChrome=flatContactPresentation?.o01FlatContactChrome;
     const flatContactWideFont=flatContactPresentation?.o01FlatContactWideFont;
     let flatApparatusTop=Infinity,flatPatternTop=Infinity;
-    const labelFont=newton?.fontPx??flatContactWideFont??12,labelH=Math.ceil(labelFont)+3;
+    const gratingLesson=isMissingThirdTeachingGeometry(p);
+    const labelFont=newton?.fontPx??flatContactWideFont??
+      (gratingLesson?gratingTeachingLabelFont(viewport.width,viewport.height):12);
+    const labelH=Math.ceil(labelFont)+3;
     const obstacles: LabelObstacle[]=newton?[...newton.obstacles]:[];
     const labelPixel=(id:string,x:number,y:number,text:string,color=ink)=>{
-      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(newton||flatContactWideFont?{height:labelH}:{})});
+      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(newton||flatContactWideFont||gratingLesson?{height:labelH}:{})});
     };
     const label=(id:string,x:number,y:number,text:string,color=ink)=>{const q=m.toScreen(x,y);labelPixel(id,q.x,q.y,text,color);};
     const exclude=(x0:number,y0:number,x1:number,y1:number,padX=2,padY=2)=>{
@@ -315,6 +320,9 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     if(layers.has('apparatus')){
       const apparatus=makeOpticsApparatus(p);
       if(newton)exclude(-2.18,.66,-.12,1.45);
+      // Use the actual shared apparatus geometry, not the host title's x/y.
+      const gratingDimensions=gratingLesson?apparatus.primitives.find(v=>v.kind==='text'&&v.text.startsWith('N = ')):undefined;
+      const gratingBarTop=gratingLesson?apparatus.primitives.reduce((top,v)=>v.kind==='rect'?Math.min(top,m.toY(v.y+v.height)):top,Infinity):Infinity;
       for(let i=0;i<apparatus.primitives.length;i++){
         const v=apparatus.primitives[i]!;
         if(v.kind==='line'){
@@ -330,7 +338,9 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
         }else if(v.kind==='text'){
           const id=flatContactChrome&&v.text===flatContactTitle ? flatContactCaptionIds.contact :
             flatContactChrome&&v.text.startsWith('α=') ? flatContactCaptionIds.angle : 'apparatus-'+i;
-          label(id,v.x,v.y,v.text);
+          if(gratingLesson&&v.text===GRATING_APERTURE_HEADING&&gratingDimensions?.kind==='text'&&Number.isFinite(gratingBarTop))
+            labelPixel(id,m.toX(v.x),gratingApertureHeadingY(m.toY(v.y),m.toY(gratingDimensions.y),gratingBarTop,labelH),v.text);
+          else label(id,v.x,v.y,v.text);
         }else if(v.kind==='rect'){
           const a=m.toScreen(v.x,v.y+v.height),b=m.toScreen(v.x+v.width,v.y);
           ctx.fillStyle=projector?'#64748b':'#94a3b8';ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);
@@ -354,6 +364,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
         }else label('ring-ruler',center,2.04,caption);
       }
       else if(p.mode==='thin-film-wedge'){label('thin-end',x0+.14,1.64,'x=0');label('thick-end',x1-.15,1.64,'20 mm');label('wedge-pattern',center,1.83,'等厚干涉俯视图');}
+      else if(gratingLesson)labelPixel('angle-domain',m.toX(center),gratingPatternHeadingY(a.y,labelH),GRATING_SCREEN_HEADING);
       else {label('angle-domain',center,1.83,'远场图样 · sin θ');label('angle-note',center,1.65,'非屏上距离');}
     }
     if(!profile.points.length)label('invalid',center,.84,'无有效几何 · 不生成光强',projector?'#991b1b':'#fca5a5');
@@ -361,7 +372,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const baseline=-.77,height=.76;
       line(-2,baseline,2,baseline,ink);line(-2,baseline,-2,baseline+height,ink);
       line(-2,baseline+height,2,baseline+height,projector?'#cbd5e1':'#334155');
-      if(newton || isFlatWedgeContact(p)){
+      if(newton || isFlatWedgeContact(p) || gratingLesson){
         // The independent 0/1 intensity column can collide with the first
         // horizontal tick. Move only that column left; keep both axes' anchors.
         ctx.save();ctx.font=labelFont+'px sans-serif';
@@ -394,8 +405,8 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       for(let i=0;i<display.length;i++){const v=display[i]!;const q=m.toScreen(-2+4*v.u,baseline+height*v.intensity);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}
       ctx.strokeStyle=accent;ctx.lineWidth=1.6;ctx.stroke();
       const meaning=ringFiltered?'I/I₀ · 显示滤波 / 浅色物理极值':averaged?'I/I₀ · 像素均值 / 浅色极值':'I/I₀ · 中心截面';
-      if(newton){
-        exclude(-2,baseline,2,baseline+height,2,2);
+      if(newton||gratingLesson){
+        if(newton)exclude(-2,baseline,2,baseline+height,2,2);
         labelPixel('profile-meaning',m.toX(-1.22),m.toY(baseline+height)-labelH/2-4,meaning);
       }else label('profile-meaning',-1.22,.22,meaning);
       ctx.setLineDash([3,3]);for(const mark of profile.marks)line(-2+4*mark.u,baseline,-2+4*mark.u,baseline+height,projector?'#b45309':'#fbbf24');ctx.setLineDash([]);
@@ -404,6 +415,10 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
         labelPixel('axis',m.toX(0),Math.min(m.toY(-1.06),m.toY(-1.28)-15-labelH/2-3),profile.axis);
         if(pattern)labelPixel('readout',m.toX(.85),b.y+labelH/2+4,opticsReadout(state,p),accent);
         else label('readout',.85,.22,opticsReadout(state,p),accent);
+      }else if(gratingLesson){
+        const axisY=gratingAxisTitleY(m.toY(-1.06),m.toY(baseline-.11),m.toY(-1.28),labelH);
+        labelPixel('axis',m.toX(0),axisY,profile.axis);
+        label('readout',.85,.22,opticsReadout(state,p),accent);
       }else{
         label('axis',0,-1.06,profile.axis);label('readout',.85,.22,opticsReadout(state,p),accent);
       }
