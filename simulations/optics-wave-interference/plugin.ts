@@ -415,7 +415,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       labelPixel('wavelength-control-rail',m.toX(0),Math.max(m.toY(-1.47),m.toY(-1.28)+15+labelH/2+4),wavelength,waveInk);
     }else label('wavelength-control-rail',0,-1.47,wavelength,waveInk);
     const fitted=flatContactChrome&&drawFlatContactCaptions(ctx,labels,viewport,flatContactChrome,
-      flatApparatusTop,flatPatternTop,obstacles);
+      flatApparatusTop,flatPatternTop,obstacles,m.toY(-1.28));
     if(!fitted)resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);
     ctx.restore();
   },

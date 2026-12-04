@@ -47,7 +47,7 @@ export function fitFlatContactCaptions(roles:HeaderRoles,chrome:FlatContactChrom
 
 /** Same scheduled glyphs, except a fitted named compact header row. */
 export function drawFlatContactCaptions(ctx:CanvasRenderingContext2D,raw:readonly CanvasLabel[],viewport:Viewport,
-  chrome:FlatContactChrome,apparatusTop:number,patternTop:number,obstacles:readonly LabelObstacle[]):boolean{
+  chrome:FlatContactChrome,apparatusTop:number,patternTop:number,obstacles:readonly LabelObstacle[],railCenterY?:number):boolean{
   const wanted=Object.values(flatContactCaptionIds);
   if(wanted.some(id=>raw.filter(x=>x.id===id).length!==1))return false;
   ctx.save();
@@ -73,6 +73,18 @@ export function drawFlatContactCaptions(ctx:CanvasRenderingContext2D,raw:readonl
     if(!chosen)return false;
     const y=new Map<string,number>([[flatContactCaptionIds.contact,chosen.contact.y],[flatContactCaptionIds.angle,chosen.angle.y],
       [flatContactCaptionIds.pattern,chosen.pattern.y]]);
+    // Fit the axis name after the common pass so the wavelength caption and
+    // all five tick positions are left alone. Only opt in from flat contact.
+    const axis=role('axis'),tickInk=ink.filter(g=>/^tick-[0-4]$/.test(g.id));
+    if(axis&&railCenterY!==undefined&&Number.isFinite(railCenterY)&&tickInk.length===5){
+      const upper=Math.max(...tickInk.map(g=>g.ink.bottom))+clearance;
+      const lower=railCenterY-1-clearance;
+      if(axis.ink.bottom>lower && lower-upper >= axis.ink.bottom-axis.ink.top){
+        const middle=(upper+lower)/2;
+        const moved=translate(axis,axis.y+middle-(axis.ink.top+axis.ink.bottom)/2);
+        if(ink.filter(g=>g.id!=='axis').every(g=>clears(moved.ink,g.ink)))y.set('axis',moved.y);
+      }
+    }
     for(const b of boxes){
       ctx.font=b.font??'600 13px system-ui, sans-serif';ctx.fillStyle=b.color;
       ctx.fillText(b.text,b.x,y.get(b.id)??b.y);
