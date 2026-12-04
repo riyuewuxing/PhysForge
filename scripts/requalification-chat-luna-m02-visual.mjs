@@ -160,7 +160,9 @@ try{
   }
   const videoHandle=motionPage.video();await motionContext.close();motionContext=undefined;
   const videoFile=path.join(out,'M02-motion-all-presets.webm');
-  fs.copyFileSync(await videoHandle.path(),videoFile);
+  const recordedVideo=await videoHandle.path();
+  const trimStartSeconds=0.4;
+  execFileSync('ffmpeg',['-y','-ss',String(trimStartSeconds),'-i',recordedVideo,'-an','-c:v','libvpx-vp9','-deadline','realtime','-cpu-used','6','-crf','32','-b:v','0',videoFile],{stdio:'inherit'});
   const videoBytes=fs.readFileSync(videoFile);assert.ok(videoBytes.length>1000);
   assert.deepEqual(pageErrors,[]);assert.deepEqual(external,[]);
   assert.equal(rows.length,sizes.length*themes.length*presets.length);
@@ -169,7 +171,7 @@ try{
   assert.equal(Object.keys(photos).length,rows.length*2+presets.length*3);
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({
     source,build,browser:browser.version(),rows,interactions,motion,
-    video:{file:path.basename(videoFile),sha256:digest(videoBytes),bytes:videoBytes.length},
+    video:{file:path.basename(videoFile),trimStartSeconds,sha256:digest(videoBytes),bytes:videoBytes.length},
     photos,pageErrors,external
   },null,2)+'\n');
 }finally{
