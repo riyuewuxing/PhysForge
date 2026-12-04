@@ -30,7 +30,8 @@ export function contactDiagram(s:BlockConveyorState,p:BlockConveyorParams,hideBl
     const stride=Math.max(.8,(sup.right-sup.left)/120);
     for(let x=first;x<=sup.right;x+=stride){const q=world(p,x,-.10);push({kind:'circle',cx:q.x,cy:q.y,r:.035,fill:true},'support','carrier');}
   }
-  label(world(p,(sup.left+sup.right)/2,-depth-.26),sup.finite?(p.systemMode==='plank'?'有限木板 L=':'有限传送带 L=')+((p.carrierLengthM??0).toFixed(1))+' m':p.systemMode==='plank'?'无限长木板 · 示意段':'无限传送带 · 示意段','ink','carrier');
+  // Put the support identity away from the carrier velocity arrow, not across it.
+  label(world(p,sup.center+(s.vCarrier<0?1:-1)*.28*(sup.right-sup.left),-depth-.26),sup.finite?(p.systemMode==='plank'?'有限木板 L=':'有限传送带 L=')+((p.carrierLengthM??0).toFixed(1))+' m':p.systemMode==='plank'?'无限长木板 · 示意段':'无限传送带 · 示意段','ink','carrier');
   push({kind:'block',cx:B.x,cy:B.y,width:.55,height:.42,angleDeg:a*180/Math.PI,label:'m₁'},'block','block');
   // The material interval is distinct from the accumulated slip path;
   // only its intersection with this visible, unwrapped support is drawn.

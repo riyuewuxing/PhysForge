@@ -176,6 +176,32 @@ try{
   }
  }
  assert.equal(report.matrix.length,16);
+ // On the same paused physical state test user-owned camera, real layer toggles,
+ // explicit reset and fullscreen FBD. Do not substitute an engine-only test.
+ await page.setViewportSize({width:1280,height:720});await settle();
+ const camera0=await peek(),canvas=page.getByTestId('simulation-canvas'),box=await canvas.boundingBox();
+ const x=box.x+box.width*.27,y=box.y+box.height*.28;
+ await page.mouse.move(x,y);await page.mouse.wheel(0,-300);await settle();
+ const zoom=await peek();assert.ok(zoom.view.scale>camera0.view.scale);
+ await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+42,y+28,{steps:6});await page.mouse.up();await settle();
+ const pan=await peek();assert.ok(Math.hypot(pan.view.offsetX-zoom.view.offsetX,pan.view.offsetY-zoom.view.offsetY)>25);
+ assert.deepEqual(pan.state,frozen);
+ await page.getByTestId('btn-reset-view').click();await settle();
+ const recovered=await peek();assert.equal(recovered.auto,'true');assert.deepEqual(recovered.state,frozen);
+ const blockToggle=page.getByRole('checkbox',{name:'运动物块',exact:true});
+ if(!await blockToggle.isVisible())await page.getByText('更多参数与图层',{exact:false}).first().click();
+ await blockToggle.uncheck();await settle();const hidden=await peek();assert.equal(hidden.paint.blocks.length,0);
+ await blockToggle.check();await settle();assert.equal((await peek()).paint.blocks.length,1);
+ const arrows=page.getByRole('checkbox',{name:'速度与摩擦力方向矢量',exact:true});
+ await arrows.uncheck();await settle();assert.ok(!(await peek()).paint.texts.some(q=>/^v[₁₂]=/.test(q.t)));
+ await arrows.check();await settle();assert.ok((await peek()).paint.texts.some(q=>/^v[₁₂]=/.test(q.t)));
+ assert.deepEqual((await peek()).state,frozen);
+ await enter();const force=page.getByTestId('btn-stage-fbd');
+ const prev=await force.getAttribute('aria-pressed');if(prev!=='true')await force.click();await settle();
+ const forceOn=await snap('compact-fbd');assert.equal(await force.getAttribute('aria-pressed'),'true');
+ if(prev!=='true')await force.click();await settle();await exit();
+ assert.deepEqual((await peek()).state,frozen);
+ report.interaction={zoom:zoom.view,pan:pan.view,recovered:recovered.view,blockLayer:true,vectorLayer:true,forceOn,unchangedState:true};
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.outside,[]);
  report.status='CAPTURED_PHYSICS_TRANSITION_MATRIX_NOT_VISUALLY_SIGNED';
 }finally{

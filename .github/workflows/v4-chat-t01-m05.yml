@@ -6,6 +6,7 @@ on:
       - '.github/workflows/v4-chat-t01-m05.yml'
       - 'scripts/requalification-chat-m05.mjs'
       - 'simulations/mech-block-conveyor/**'
+      - 'apps/web/src/components/SimulationStage.tsx'
 permissions:
   contents: read
   actions: read

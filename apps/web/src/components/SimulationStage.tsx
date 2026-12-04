@@ -692,6 +692,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     rightSidebarOpen,
     channelA,
     channelB,
+    measureTool,
     onUpdateParamsBatch,
     onScrubTime,
     onTelemetryUpdate
@@ -715,6 +716,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     rightSidebarOpen,
     channelA,
     channelB,
+    measureTool,
     onUpdateParamsBatch,
     onScrubTime,
     onTelemetryUpdate
@@ -1188,7 +1190,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const safe=contactSafeRef.current!.safe;
       if(fresh||!model.contactBoundsFit(ss,pp,v,safe)){
         const next=model.fitContactViewport(ss,pp,v,safe,!fresh);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
+        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
+          // Native Canvas and pointer handlers read viewportRef. Only a visible ruler
+          // needs React overlay updates during the continuous pan.
+          if(fresh||cur.measureTool!=='none')setOverlayViewport(next);
+          if(fresh||next.scale!==v.scale)setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));
+        }
       }
     }
     const verticalAutomatic=p.meta.id==='mech-vertical-circular'&&!userTransformedViewRef.current&&
@@ -3344,8 +3351,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         <RulerToolboxOverlay
           activeTool={measureTool}
           measurementSpace={capacitorStage?{kind:'vertical',factor:1000/DISPLAY_LENGTH_PER_M,unit:'mm'}:acStage&&params.mode==='oscilloscope-lissajous'?{kind:'metric',factor:CRT_CM_PER_DRAW_UNIT,unit:'cm'}:acStage&&(params.mode==='ac-square-wave'||params.mode==='ac-sine-wave')?{kind:'horizontal',factor:1,unit:'m'}:undefined}
-          viewport={overlayViewport}
-          frameOrigin={computeEffectiveViewport(overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).frameOrigin}
+          viewport={contactStage?viewportRef.current:overlayViewport}
+          frameOrigin={computeEffectiveViewport(contactStage?viewportRef.current:overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).frameOrigin}
         />
 
         {!presentationMode && (atwoodStudio
