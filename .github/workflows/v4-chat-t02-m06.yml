@@ -3,12 +3,10 @@ on:
   push:
     branches: ['cloud/v4-visual-requalification-chat']
     paths:
-      - '.github/workflows/v4-chat-t02-m06.yml'
-      - 'scripts/requalification-chat-m06.mjs'
-      - 'scripts/requalification-chat-m06-strict.mjs'
       - 'simulations/mech-vertical-circular/**'
       - 'apps/web/src/components/SimulationStage.tsx'
       - 'apps/web/src/stage/AutoFbdOverlay.tsx'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read

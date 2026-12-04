@@ -1,0 +1,67 @@
+name: V4 Chat M06 exact matrix capture-only replay
+on:
+  push:
+    branches: [cloud/v4-visual-requalification-chat]
+    paths: ['.github/workflows/v4-chat-m06-exact-matrix.yml','scripts/requalification-chat-m06.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PHYSFORGE_M06_MATRIX_BASE: '988cefccfd86c8456f0ef1db09c98e33935450c5'
+jobs:
+  m06:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [smooth-dome-derail, inner-loop-subcritical, light-rod-full-loop, inner-loop-critical, outer-launch-release, inner-loop-side-turn]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-m06-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47361869277
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real playback and visual matrix
+        timeout-minutes: 5
+        run: node scripts/requalification-chat-m06.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m06-${{ matrix.preset }}
+          path: artifacts/chat-m06/
+          if-no-files-found: warn
+          retention-days: 14

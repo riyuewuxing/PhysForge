@@ -61,13 +61,15 @@ const id=process.argv[2],spec=specs[id];assert.ok(spec,'Only M06 six assigned pr
 const out='artifacts/chat-m06/'+id,dist='apps/web/dist';fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
-assert.equal(build.source,source);
+assert.equal(build.source,process.env.PHYSFORGE_M06_MATRIX_BASE||source);
+const changed=execFileSync('git',['diff','--name-only',build.source,source],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
+assert.ok(changed.every(p=>p.startsWith('docs/')||['CHAT_SESSION_HANDOFF.md','scripts/requalification-chat-m06.mjs','.github/workflows/v4-chat-t02-m06.yml','.github/workflows/v4-chat-m06-exact-matrix.yml'].includes(p)),'runtime source differs '+changed);
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
  const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(dist,f),hash(fs.readFileSync(f))]];
 });
 assert.equal(build.distSha256,hash(JSON.stringify(walk(dist))));
 assert.equal(build.indexSha256,hash(fs.readFileSync(dist+'/index.html')));
-const report={source,build,id,spec,frames:[],photos:{},matrix:[],errors:[],outside:[],status:'NOT_SIGNED'};
+const report={source,build,changed,id,spec,frames:[],photos:{},matrix:[],errors:[],outside:[],status:'NOT_SIGNED'};
 const {server,origin}=await startDistServer();let browser,context,page;
 const near=(a,b,tol,msg)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=tol,msg+' '+JSON.stringify({a,b,tol}));
 const overlaps=(a,b)=>Math.min(a.r,b.r)-Math.max(a.l,b.l)>2&&Math.min(a.b,b.b)-Math.max(a.u,b.u)>2;
@@ -220,7 +222,11 @@ try{
  assert.equal(report.matrix.length,16);
  assert.deepEqual(report.matrix.flatMap(x=>x.issues.map(issue=>({file:x.file,issue}))),[],'matrix actual label obstruction');
  for(const q of report.matrix.filter(x=>x.viewport[0]===3840)){
-   assert.ok(q.labels.filter(l=>/^(O$|R$|θ|v$|v（方向，非比例）$|脱轨)/u.test(l.t)).every(l=>Number(l.font.match(/([0-9]+)px/)?.[1]??0)>=45),'4K primary model label readability');
+   const expectedFont=Math.round(15*Math.max(1,Math.min(3,q.view.width/1280,q.view.height/720)));
+   const primary=q.labels.filter(l=>/^(O$|R$|θ|v$|v（方向，非比例）$|脱轨)/u.test(l.t));
+   assert.ok(primary.length>0,'missing primary labels');
+   assert.ok(primary.every(l=>Number(l.font.match(/([0-9]+)px/)?.[1]??0)===expectedFont),'4K primary model label readability on actual Canvas '+JSON.stringify({file:q.file,view:q.view,expectedFont,primary}));
+   if(q.file.includes('fullscreen'))assert.equal(expectedFont,45,'true full viewport must retain 3x text');
  }
  await page.setViewportSize({width:1280,height:720});await settle();
  const force=page.getByLabel('实际受力矢量（等比例）',{exact:true});
