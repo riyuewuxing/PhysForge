@@ -104,7 +104,7 @@ const sync=async page=>{
       if(presentation){
         const line=document.querySelector('[data-readout-id="contact"]');
         if(!line)return false;
-        const values=[...(line.innerText||'').replaceAll('−','-').matchAll(/-?\\d+\\.\\d{3}/g)].map(m=>Number(m[0]));
+        const values=[...(line.innerText||'').replaceAll('−','-').matchAll(/-?\d+\.\d{3}/g)].map(m=>Number(m[0]));
         return [state.normalForceN,state.a1,state.a2].every(expected=>values.some(actual=>Math.abs(actual-expected)<.00051));
       }
       const readout=Number(document.querySelector('[data-testid="spring-readouts"]')?.dataset.sampleTime);
