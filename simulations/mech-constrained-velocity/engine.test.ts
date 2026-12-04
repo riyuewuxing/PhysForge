@@ -162,3 +162,38 @@ it('fits the complete valid motion domain in the supplied safe rectangle and kee
       }
     }
 });
+
+it('keeps all geometry and velocity primitives inside constrainedViewBounds and scales boat camera >=1.5x from 25° to 75°',()=>{
+  const model=mechConstrainedVelocityPlugin;
+  for(const mode of ['rope-pull-boat','ladder-wall','wedge-rod','dual-rope-pull'] as const){
+    for(const initialAngleDeg of [15,37,75])for(const heightOrLength of [1,4]){
+      const p:ConstrainedVelocityParams={mode,driveSpeed:1.5,heightOrLength,initialAngleDeg,secondarySpeedRatio:.6};
+      const b=constrainedViewBounds(p);
+      const s0=createInitialState(p);
+      const sMid=stepConstrainedVelocity(s0,p,.15).nextState;
+      const sEnd=stepConstrainedVelocity(s0,p,100).nextState;
+      for(const s of [s0,sMid,sEnd]){
+        const g=constrainedGeometry(s,p);
+        for(const {primitive:d} of [...g.structure,...g.vectors]){
+          if(d.kind==='line'||d.kind==='arrow'){
+            expect(d.x1).toBeGreaterThanOrEqual(b.minX-1e-6);expect(d.x1).toBeLessThanOrEqual(b.maxX+1e-6);
+            expect(d.x2).toBeGreaterThanOrEqual(b.minX-1e-6);expect(d.x2).toBeLessThanOrEqual(b.maxX+1e-6);
+            expect(d.y1).toBeGreaterThanOrEqual(b.minY-1e-6);expect(d.y1).toBeLessThanOrEqual(b.maxY+1e-6);
+            expect(d.y2).toBeGreaterThanOrEqual(b.minY-1e-6);expect(d.y2).toBeLessThanOrEqual(b.maxY+1e-6);
+          }else if(d.kind==='circle'){
+            expect(d.cx-d.r).toBeGreaterThanOrEqual(b.minX-1e-6);expect(d.cx+d.r).toBeLessThanOrEqual(b.maxX+1e-6);
+            expect(d.cy-d.r).toBeGreaterThanOrEqual(b.minY-1e-6);expect(d.cy+d.r).toBeLessThanOrEqual(b.maxY+1e-6);
+          }else if(d.kind==='text'){
+            expect(d.x).toBeGreaterThanOrEqual(b.minX-1e-6);expect(d.x).toBeLessThanOrEqual(b.maxX+1e-6);
+            expect(d.y).toBeGreaterThanOrEqual(b.minY-1e-6);expect(d.y).toBeLessThanOrEqual(b.maxY+1e-6);
+          }
+        }
+      }
+    }
+    expect(model.getTelemetryChannels!({mode,driveSpeed:1.5,heightOrLength:2,initialAngleDeg:30}).length).toBeGreaterThanOrEqual(4);
+  }
+  const safe={left:30,right:980,top:28,bottom:545},vp={width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0};
+  const vp25=fitConstrainedViewport({mode:'rope-pull-boat',driveSpeed:1.5,heightOrLength:1.8,initialAngleDeg:25},vp,safe)!;
+  const vp75=fitConstrainedViewport({mode:'rope-pull-boat',driveSpeed:1.5,heightOrLength:1.8,initialAngleDeg:75},vp,safe)!;
+  expect(vp75.scale).toBeGreaterThanOrEqual(vp25.scale*1.5);
+});
