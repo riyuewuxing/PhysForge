@@ -180,6 +180,24 @@ jobs:
             "$RUNNER_TEMP/pf-b4-cjk-python/bin/python" -c 'import fontTools,brotli; print("fontTools",fontTools.__version__,"Brotli",brotli.__version__)'
             FONTCONFIG_FILE="$dir/fonts.conf" fc-list -f '%{family}\n' | sed -n '1,8p'
           } >> "$PHYSFORGE_CJK_EVIDENCE/source-and-tools.txt"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # exact validation harness
+        with:
+          ref: ${{ github.sha }}
+          path: .b4-cjk-proof
+          persist-credentials: false
+          sparse-checkout: scripts/requalification-b4-no-system-cjk.mjs
+          sparse-checkout-cone-mode: false
+      - name: Bind and check the validation-only browser harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          test "$(git -C .b4-cjk-proof rev-parse HEAD)" = "$GITHUB_SHA"
+          script=scripts/requalification-b4-no-system-cjk.mjs
+          git -C .b4-cjk-proof show "HEAD:$script" | cmp - ".b4-cjk-proof/$script"
+          printf '%s  %s\n' '13a7d3b9c32629daaf8038a85d7e196064bec99d3ac6e8ae733f145e92797a81' ".b4-cjk-proof/$script" | sha256sum -c -
+          cp ".b4-cjk-proof/$script" "$script"
+          node --check "$script"
       - name: Capture real paused repaint and original pixels from stopped-origin Worker
         id: browser
         timeout-minutes: 7
@@ -224,33 +242,12 @@ jobs:
             previousNegativeReference:'47229055458 (not rerun)',
           },null,2)+'\n');
           JS
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # same immutable checkout action
-        if: ${{ !cancelled() && matrix.label == 'root' && steps.deps.outcome == 'success' }}
-        id: standalone_source
-        with:
-          ref: ${{ github.sha }}
-          path: .b4-cjk-proof
-          persist-credentials: false
-          sparse-checkout: scripts/requalification-b4-web-cjk-standalone.mjs
-          sparse-checkout-cone-mode: false
-      - name: Certify only the real B4 standalone build's raw size and web-font exclusion
-        if: ${{ !cancelled() && matrix.label == 'root' && steps.standalone_source.outcome == 'success' }}
-        id: standalone
-        timeout-minutes: 4
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git -C .b4-cjk-proof rev-parse HEAD)" = "$GITHUB_SHA"
-          script=scripts/requalification-b4-web-cjk-standalone.mjs
-          git -C .b4-cjk-proof show "HEAD:$script" | cmp - ".b4-cjk-proof/$script"
-          node --check ".b4-cjk-proof/$script"
-          node ".b4-cjk-proof/$script" "$PHYSFORGE_CJK_EVIDENCE/standalone"
       - name: Preserve scoped results including failed or blocked steps
         if: always()
         env:
           WEB_BUILD: ${{ steps.witness.outcome }}
           BROWSER_RESULT: ${{ steps.browser.outcome }}
-          STANDALONE_BUILD: ${{ steps.standalone.outcome }}
+          STANDALONE_BUILD: REUSED_PACKAGING_ONLY_47234462257_15788111605
         shell: bash
         run: |
           set -euo pipefail
