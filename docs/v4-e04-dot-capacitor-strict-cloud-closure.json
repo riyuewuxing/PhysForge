@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "review": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-induction-double-rod",
+  "preset": "single-rod-capacitor",
+  "strictBefore": 63,
+  "strictAfter": 64,
+  "applicablePresets": 258,
+  "productEvidenceCommit": "3ea46442ecb579a0262b42d69b08e36597198d95",
+  "testedDist": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+  "dependencyBoundary": "Identical scoped E04 data/engine and retained build; current shared changes reviewed earlier for model guards E04-unrelated (M07/M03/S04), not a byte-identical whole current build.",
+  "A": [
+    47383100020,
+    15863569539,
+    "True stock selection; initial→decay→late plateau, normal/live fullscreen."
+  ],
+  "B": [
+    47383100020,
+    15863569539,
+    "20 actual views independently read in contact sheets plus native 4K detail: 1024,1280,1920,2560,3840 x two themes x studio/fullscreen; valid semantic current, velocity, rails, apparatus and formula lane. Source archive CRC53/53; SHA695fed22c88d320431a4d5c94ce24ee72f069faab00168b9b93f48e3fafd2fef."
+  ],
+  "C": [
+    47383100020,
+    15863569539,
+    "Independent analytic velocity/current and energy in real renderer, lambda=8/s, limits v=2 m/s, I=0, K=2 J, electric 2 J, heat 4 J. Current fade and motion boundaries corroborated by prior native readback."
+  ],
+  "D": [
+    47387986960,
+    15868897301,
+    "126 actual states and authentic 97 decoded VP9×1280×720; maximum video PTS gap 40 ms; initial load segment is not used to certify motion. Root reviewed live originals, coherent conductor movement and decaying vectors."
+  ],
+  "E": [
+    47383100020,
+    15863569539,
+    47395193652,
+    15871004025,
+    47397287690,
+    15876020644,
+    "Root actually viewed 20 original-derived contact captures, 4K native label crop, WebGL original and the paired in-motion 2D evidence. Rail/rod/capacitor, sign and speed label coherent. No blanket 3D matrix or no-font claim."
+  ],
+  "F": [
+    47383100020,
+    15863569539,
+    47395193652,
+    15871004025,
+    47397287690,
+    15876020644,
+    "Trusted live controls, parameters B/C/R, exact Step and rate ratio, pause/reset/fullscreen, four independent backing layers, view fit, independently selected uPlot channels, WebGL2 return, dedicated live rod track. Single-rod Story not applicable (stock deck switches to double rod)."
+  ],
+  "G": [
+    47383100020,
+    15863569539,
+    "26 scoped tests and fixed physical definitions. No physics patch or threshold waiver."
+  ],
+  "follow": {
+    "run": 47397287690,
+    "artifact": 15876020644,
+    "rawSha256": "b12afc3c6ed16a56ed03cccf14281a9e913ed71fea367d9dc591b18573c09af5",
+    "samples": 17,
+    "dt": 0.5041666666666649,
+    "rodWorldMovedM": 1.0129835802548843,
+    "centerCssRange": [
+      524.5,
+      524.5
+    ],
+    "groundControlShiftCss": 76,
+    "maxMeasuredDriftCss": 0,
+    "priorFailures": [
+      47395193652,
+      15876305302
+    ]
+  },
+  "exclusions": {
+    "realGpu": "NOT_RUN",
+    "realByok": "NOT_RUN",
+    "L3": "NOT_RUN",
+    "globalExportAndNoCjk": "NOT_CERTIFIED",
+    "others": "E04 other presets unmodified"
+  },
+  "agentReceipt": "docs/v4-e04-luna-b-single-rod-capacitor-receipt.md"
+}
