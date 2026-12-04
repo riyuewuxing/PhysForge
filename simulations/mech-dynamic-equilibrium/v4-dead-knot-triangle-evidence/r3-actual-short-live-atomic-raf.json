@@ -1,0 +1,2216 @@
+[
+  {
+    "ms": 853.5,
+    "wall": 1796427225853.1,
+    "s": {
+      "t": 0,
+      "angleDeg": 37,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 15.65325599692694,
+      "force2": 11.795574453780146,
+      "netResidualN": 0
+    },
+    "domT": 0,
+    "dom": {
+      "angle": 37,
+      "force1": 15.653,
+      "force2": 11.796
+    },
+    "formulaA": "\\beta=37.0^\\circ",
+    "formulaF": "\\begin{gathered}T_1=15.65\\,\\mathrm N\\\\T_2=11.80\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0,
+      "n": 1,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 37,
+      "force1": 15.65,
+      "force2": 11.8
+    },
+    "gaps": {
+      "dom": 0,
+      "plot": 0
+    },
+    "domOwn": {
+      "angle": 0,
+      "force1": 0.00025599692694022735,
+      "force2": 0.0004255462198532456
+    },
+    "shownForDom": {
+      "angle": 0,
+      "force1": 0.003255996926940341,
+      "force2": 0.004425546219854581
+    },
+    "vsCanvas": {
+      "angle": 0,
+      "force1": 0.003255996926940341,
+      "force2": 0.004425546219854581
+    }
+  },
+  {
+    "ms": 903.5,
+    "wall": 1796427225903.1,
+    "s": {
+      "t": 0.0125,
+      "angleDeg": 37.566721869250784,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 15.536580247479295,
+      "force2": 11.796151487887055,
+      "netResidualN": 0
+    },
+    "domT": 0,
+    "dom": {
+      "angle": 37,
+      "force1": 15.653,
+      "force2": 11.796
+    },
+    "formulaA": "\\beta=37.0^\\circ",
+    "formulaF": "\\begin{gathered}T_1=15.65\\,\\mathrm N\\\\T_2=11.80\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0,
+      "n": 1,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 37,
+      "force1": 15.65,
+      "force2": 11.8
+    },
+    "gaps": {
+      "dom": 0.0125,
+      "plot": 0.0125
+    },
+    "domOwn": {
+      "angle": 0,
+      "force1": 0.00025599692694022735,
+      "force2": 0.0004255462198532456
+    },
+    "shownForDom": {
+      "angle": 0,
+      "force1": 0.003255996926940341,
+      "force2": 0.004425546219854581
+    },
+    "vsCanvas": {
+      "angle": 0.5667218692507845,
+      "force1": 0.11341975252070569,
+      "force2": 0.003848512112945457
+    }
+  },
+  {
+    "ms": 920.2,
+    "wall": 1796427225919.8,
+    "s": {
+      "t": 0.029166666666666664,
+      "angleDeg": 38.31937243634455,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 15.38158664720688,
+      "force2": 11.798702510456314,
+      "netResidualN": 0
+    },
+    "domT": 0,
+    "dom": {
+      "angle": 37,
+      "force1": 15.653,
+      "force2": 11.796
+    },
+    "formulaA": "\\beta=37.0^\\circ",
+    "formulaF": "\\begin{gathered}T_1=15.65\\,\\mathrm N\\\\T_2=11.80\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0,
+      "n": 1,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 37,
+      "force1": 15.65,
+      "force2": 11.8
+    },
+    "gaps": {
+      "dom": 0.029166666666666664,
+      "plot": 0.029166666666666664
+    },
+    "domOwn": {
+      "angle": 0,
+      "force1": 0.00025599692694022735,
+      "force2": 0.0004255462198532456
+    },
+    "shownForDom": {
+      "angle": 0,
+      "force1": 0.003255996926940341,
+      "force2": 0.004425546219854581
+    },
+    "vsCanvas": {
+      "angle": 1.3193724363445511,
+      "force1": 0.26841335279311984,
+      "force2": 0.0012974895436865808
+    }
+  },
+  {
+    "ms": 936.9,
+    "wall": 1796427225936.5,
+    "s": {
+      "t": 0.049999999999999996,
+      "angleDeg": 39.25516062155299,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 15.188742545098178,
+      "force2": 11.804717253776165,
+      "netResidualN": 0
+    },
+    "domT": 0,
+    "dom": {
+      "angle": 37,
+      "force1": 15.653,
+      "force2": 11.796
+    },
+    "formulaA": "\\beta=37.0^\\circ",
+    "formulaF": "\\begin{gathered}T_1=15.65\\,\\mathrm N\\\\T_2=11.80\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0,
+      "n": 1,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 37,
+      "force1": 15.65,
+      "force2": 11.8
+    },
+    "gaps": {
+      "dom": 0.049999999999999996,
+      "plot": 0.049999999999999996
+    },
+    "domOwn": {
+      "angle": 0,
+      "force1": 0.00025599692694022735,
+      "force2": 0.0004255462198532456
+    },
+    "shownForDom": {
+      "angle": 0,
+      "force1": 0.003255996926940341,
+      "force2": 0.004425546219854581
+    },
+    "vsCanvas": {
+      "angle": 2.2551606215529887,
+      "force1": 0.4612574549018227,
+      "force2": 0.004717253776163943
+    }
+  },
+  {
+    "ms": 953.6,
+    "wall": 1796427225953.2002,
+    "s": {
+      "t": 0.06666666666666667,
+      "angleDeg": 39.99956586625308,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 15.035165755692406,
+      "force2": 11.811757373099914,
+      "netResidualN": 0
+    },
+    "domT": 0,
+    "dom": {
+      "angle": 37,
+      "force1": 15.653,
+      "force2": 11.796
+    },
+    "formulaA": "\\beta=37.0^\\circ",
+    "formulaF": "\\begin{gathered}T_1=15.65\\,\\mathrm N\\\\T_2=11.80\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0,
+      "n": 1,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 37,
+      "force1": 15.65,
+      "force2": 11.8
+    },
+    "gaps": {
+      "dom": 0.06666666666666667,
+      "plot": 0.06666666666666667
+    },
+    "domOwn": {
+      "angle": 0,
+      "force1": 0.00025599692694022735,
+      "force2": 0.0004255462198532456
+    },
+    "shownForDom": {
+      "angle": 0,
+      "force1": 0.003255996926940341,
+      "force2": 0.004425546219854581
+    },
+    "vsCanvas": {
+      "angle": 2.9995658662530786,
+      "force1": 0.6148342443075947,
+      "force2": 0.011757373099912982
+    }
+  },
+  {
+    "ms": 970.2,
+    "wall": 1796427225969.8,
+    "s": {
+      "t": 0.07916666666666666,
+      "angleDeg": 40.55529505450196,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 14.920380812307421,
+      "force2": 11.818319793054421,
+      "netResidualN": 0
+    },
+    "domT": 0.07916666666666666,
+    "dom": {
+      "angle": 40.555,
+      "force1": 14.92,
+      "force2": 11.818
+    },
+    "formulaA": "\\beta=40.6^\\circ",
+    "formulaF": "\\begin{gathered}T_1=14.92\\,\\mathrm N\\\\T_2=11.82\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.06666666666666667,
+      "n": 5,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 40.6,
+      "force1": 14.92,
+      "force2": 11.82
+    },
+    "gaps": {
+      "dom": 0,
+      "plot": 0.012499999999999997
+    },
+    "domOwn": {
+      "angle": 0.0002950545019615447,
+      "force1": 0.00038081230742115224,
+      "force2": 0.00031979305442142447
+    },
+    "shownForDom": {
+      "angle": 0.04470494549804016,
+      "force1": 0.00038081230742115224,
+      "force2": 0.0016802069455792434
+    },
+    "vsCanvas": {
+      "angle": 0.04470494549804016,
+      "force1": 0.00038081230742115224,
+      "force2": 0.0016802069455792434
+    }
+  },
+  {
+    "ms": 986.8,
+    "wall": 1796427225986.4001,
+    "s": {
+      "t": 0.09583333333333333,
+      "angleDeg": 41.292700591813556,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 14.767853520904552,
+      "force2": 11.828757933072152,
+      "netResidualN": 0
+    },
+    "domT": 0.07916666666666666,
+    "dom": {
+      "angle": 40.555,
+      "force1": 14.92,
+      "force2": 11.818
+    },
+    "formulaA": "\\beta=40.6^\\circ",
+    "formulaF": "\\begin{gathered}T_1=14.92\\,\\mathrm N\\\\T_2=11.82\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.06666666666666667,
+      "n": 5,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 40.6,
+      "force1": 14.92,
+      "force2": 11.82
+    },
+    "gaps": {
+      "dom": 0.016666666666666663,
+      "plot": 0.02916666666666666
+    },
+    "domOwn": {
+      "angle": 0.0002950545019615447,
+      "force1": 0.00038081230742115224,
+      "force2": 0.00031979305442142447
+    },
+    "shownForDom": {
+      "angle": 0.04470494549804016,
+      "force1": 0.00038081230742115224,
+      "force2": 0.0016802069455792434
+    },
+    "vsCanvas": {
+      "angle": 0.6927005918135549,
+      "force1": 0.15214647909544787,
+      "force2": 0.008757933072152113
+    }
+  },
+  {
+    "ms": 1003.5,
+    "wall": 1796427226003.1,
+    "s": {
+      "t": 0.11249999999999999,
+      "angleDeg": 42.025877850773114,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 14.615908446891135,
+      "force2": 11.841100735752402,
+      "netResidualN": 1.7763568394002505e-15
+    },
+    "domT": 0.07916666666666666,
+    "dom": {
+      "angle": 40.555,
+      "force1": 14.92,
+      "force2": 11.818
+    },
+    "formulaA": "\\beta=40.6^\\circ",
+    "formulaF": "\\begin{gathered}T_1=14.92\\,\\mathrm N\\\\T_2=11.82\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.06666666666666667,
+      "n": 5,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 40.6,
+      "force1": 14.92,
+      "force2": 11.82
+    },
+    "gaps": {
+      "dom": 0.033333333333333326,
+      "plot": 0.04583333333333332
+    },
+    "domOwn": {
+      "angle": 0.0002950545019615447,
+      "force1": 0.00038081230742115224,
+      "force2": 0.00031979305442142447
+    },
+    "shownForDom": {
+      "angle": 0.04470494549804016,
+      "force1": 0.00038081230742115224,
+      "force2": 0.0016802069455792434
+    },
+    "vsCanvas": {
+      "angle": 1.4258778507731122,
+      "force1": 0.30409155310886504,
+      "force2": 0.02110073575240179
+    }
+  },
+  {
+    "ms": 1020.2,
+    "wall": 1796427226019.8,
+    "s": {
+      "t": 0.12916666666666665,
+      "angleDeg": 42.75466186959042,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 14.464534619007058,
+      "force2": 11.855320966089216,
+      "netResidualN": 0
+    },
+    "domT": 0.07916666666666666,
+    "dom": {
+      "angle": 40.555,
+      "force1": 14.92,
+      "force2": 11.818
+    },
+    "formulaA": "\\beta=40.6^\\circ",
+    "formulaF": "\\begin{gathered}T_1=14.92\\,\\mathrm N\\\\T_2=11.82\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.06666666666666667,
+      "n": 5,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 40.6,
+      "force1": 14.92,
+      "force2": 11.82
+    },
+    "gaps": {
+      "dom": 0.04999999999999999,
+      "plot": 0.062499999999999986
+    },
+    "domOwn": {
+      "angle": 0.0002950545019615447,
+      "force1": 0.00038081230742115224,
+      "force2": 0.00031979305442142447
+    },
+    "shownForDom": {
+      "angle": 0.04470494549804016,
+      "force1": 0.00038081230742115224,
+      "force2": 0.0016802069455792434
+    },
+    "vsCanvas": {
+      "angle": 2.15466186959042,
+      "force1": 0.4554653809929423,
+      "force2": 0.0353209660892162
+    }
+  },
+  {
+    "ms": 1036.8,
+    "wall": 1796427226036.4001,
+    "s": {
+      "t": 0.14583333333333337,
+      "angleDeg": 43.47888867493578,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 14.313722503874917,
+      "force2": 11.871391101032724,
+      "netResidualN": 1.7763568394002505e-15
+    },
+    "domT": 0.07916666666666666,
+    "dom": {
+      "angle": 40.555,
+      "force1": 14.92,
+      "force2": 11.818
+    },
+    "formulaA": "\\beta=40.6^\\circ",
+    "formulaF": "\\begin{gathered}T_1=14.92\\,\\mathrm N\\\\T_2=11.82\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.13333333333333333,
+      "n": 9,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 40.6,
+      "force1": 14.92,
+      "force2": 11.82
+    },
+    "gaps": {
+      "dom": 0.06666666666666671,
+      "plot": 0.012500000000000039
+    },
+    "domOwn": {
+      "angle": 0.0002950545019615447,
+      "force1": 0.00038081230742115224,
+      "force2": 0.00031979305442142447
+    },
+    "shownForDom": {
+      "angle": 0.04470494549804016,
+      "force1": 0.00038081230742115224,
+      "force2": 0.0016802069455792434
+    },
+    "vsCanvas": {
+      "angle": 2.87888867493578,
+      "force1": 0.6062774961250827,
+      "force2": 0.05139110103272415
+    }
+  },
+  {
+    "ms": 1053.5,
+    "wall": 1796427226053.1,
+    "s": {
+      "t": 0.1625000000000001,
+      "angleDeg": 44.198395318833306,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 14.163464037101265,
+      "force2": 11.889283274370749,
+      "netResidualN": 0
+    },
+    "domT": 0.07916666666666666,
+    "dom": {
+      "angle": 40.555,
+      "force1": 14.92,
+      "force2": 11.818
+    },
+    "formulaA": "\\beta=40.6^\\circ",
+    "formulaF": "\\begin{gathered}T_1=14.92\\,\\mathrm N\\\\T_2=11.82\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.13333333333333333,
+      "n": 9,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 40.6,
+      "force1": 14.92,
+      "force2": 11.82
+    },
+    "gaps": {
+      "dom": 0.08333333333333343,
+      "plot": 0.029166666666666757
+    },
+    "domOwn": {
+      "angle": 0.0002950545019615447,
+      "force1": 0.00038081230742115224,
+      "force2": 0.00031979305442142447
+    },
+    "shownForDom": {
+      "angle": 0.04470494549804016,
+      "force1": 0.00038081230742115224,
+      "force2": 0.0016802069455792434
+    },
+    "vsCanvas": {
+      "angle": 3.5983953188333047,
+      "force1": 0.7565359628987345,
+      "force2": 0.06928327437074877
+    }
+  },
+  {
+    "ms": 1070.3,
+    "wall": 1796427226069.9001,
+    "s": {
+      "t": 0.1833333333333335,
+      "angleDeg": 45.09089437759787,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 13.976409668390323,
+      "force2": 11.914167629515607,
+      "netResidualN": 0
+    },
+    "domT": 0.1833333333333335,
+    "dom": {
+      "angle": 45.091,
+      "force1": 13.976,
+      "force2": 11.914
+    },
+    "formulaA": "\\beta=45.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.98\\,\\mathrm N\\\\T_2=11.91\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.13333333333333333,
+      "n": 9,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 45.1,
+      "force1": 13.98,
+      "force2": 11.91
+    },
+    "gaps": {
+      "dom": 0,
+      "plot": 0.050000000000000155
+    },
+    "domOwn": {
+      "angle": 0.00010562240213118912,
+      "force1": 0.00040966839032563485,
+      "force2": 0.000167629515607004
+    },
+    "shownForDom": {
+      "angle": 0.00910562240213153,
+      "force1": 0.0035903316096739246,
+      "force2": 0.0041676295156065635
+    },
+    "vsCanvas": {
+      "angle": 0.00910562240213153,
+      "force1": 0.0035903316096774773,
+      "force2": 0.0041676295156065635
+    }
+  },
+  {
+    "ms": 1086.8,
+    "wall": 1796427226086.4001,
+    "s": {
+      "t": 0.19583333333333353,
+      "angleDeg": 45.622601676887,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 13.86458332933536,
+      "force2": 11.9304202191901,
+      "netResidualN": 3.972054645195637e-15
+    },
+    "domT": 0.1833333333333335,
+    "dom": {
+      "angle": 45.091,
+      "force1": 13.976,
+      "force2": 11.914
+    },
+    "formulaA": "\\beta=45.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.98\\,\\mathrm N\\\\T_2=11.91\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.1833333333333335,
+      "n": 12,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 45.1,
+      "force1": 13.98,
+      "force2": 11.91
+    },
+    "gaps": {
+      "dom": 0.012500000000000039,
+      "plot": 0.012500000000000039
+    },
+    "domOwn": {
+      "angle": 0.00010562240213118912,
+      "force1": 0.00040966839032563485,
+      "force2": 0.000167629515607004
+    },
+    "shownForDom": {
+      "angle": 0.00910562240213153,
+      "force1": 0.0035903316096739246,
+      "force2": 0.0041676295156065635
+    },
+    "vsCanvas": {
+      "angle": 0.5226016768869997,
+      "force1": 0.11541667066464001,
+      "force2": 0.020420219190100397
+    }
+  },
+  {
+    "ms": 1103.5,
+    "wall": 1796427226103.1,
+    "s": {
+      "t": 0.21250000000000024,
+      "angleDeg": 46.32698095062092,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 13.715952597670267,
+      "force2": 11.953607035344698,
+      "netResidualN": 0
+    },
+    "domT": 0.1833333333333335,
+    "dom": {
+      "angle": 45.091,
+      "force1": 13.976,
+      "force2": 11.914
+    },
+    "formulaA": "\\beta=45.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.98\\,\\mathrm N\\\\T_2=11.91\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.1833333333333335,
+      "n": 12,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 45.1,
+      "force1": 13.98,
+      "force2": 11.91
+    },
+    "gaps": {
+      "dom": 0.029166666666666757,
+      "plot": 0.029166666666666757
+    },
+    "domOwn": {
+      "angle": 0.00010562240213118912,
+      "force1": 0.00040966839032563485,
+      "force2": 0.000167629515607004
+    },
+    "shownForDom": {
+      "angle": 0.00910562240213153,
+      "force1": 0.0035903316096739246,
+      "force2": 0.0041676295156065635
+    },
+    "vsCanvas": {
+      "angle": 1.22698095062092,
+      "force1": 0.26404740232973367,
+      "force2": 0.043607035344697564
+    }
+  },
+  {
+    "ms": 1120.2,
+    "wall": 1796427226119.8,
+    "s": {
+      "t": 0.22916666666666696,
+      "angleDeg": 47.02599925416027,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 13.567858601495313,
+      "force2": 11.978499863987302,
+      "netResidualN": 0
+    },
+    "domT": 0.1833333333333335,
+    "dom": {
+      "angle": 45.091,
+      "force1": 13.976,
+      "force2": 11.914
+    },
+    "formulaA": "\\beta=45.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.98\\,\\mathrm N\\\\T_2=11.91\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.1833333333333335,
+      "n": 12,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 45.1,
+      "force1": 13.98,
+      "force2": 11.91
+    },
+    "gaps": {
+      "dom": 0.045833333333333476,
+      "plot": 0.045833333333333476
+    },
+    "domOwn": {
+      "angle": 0.00010562240213118912,
+      "force1": 0.00040966839032563485,
+      "force2": 0.000167629515607004
+    },
+    "shownForDom": {
+      "angle": 0.00910562240213153,
+      "force1": 0.0035903316096739246,
+      "force2": 0.0041676295156065635
+    },
+    "vsCanvas": {
+      "angle": 1.925999254160267,
+      "force1": 0.4121413985046871,
+      "force2": 0.06849986398730223
+    }
+  },
+  {
+    "ms": 1136.9,
+    "wall": 1796427226136.5,
+    "s": {
+      "t": 0.25000000000000033,
+      "angleDeg": 47.891993786548596,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 13.383495712712847,
+      "force2": 12.011968549845044,
+      "netResidualN": 0
+    },
+    "domT": 0.1833333333333335,
+    "dom": {
+      "angle": 45.091,
+      "force1": 13.976,
+      "force2": 11.914
+    },
+    "formulaA": "\\beta=45.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.98\\,\\mathrm N\\\\T_2=11.91\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.25000000000000033,
+      "n": 16,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 45.1,
+      "force1": 13.98,
+      "force2": 11.91
+    },
+    "gaps": {
+      "dom": 0.06666666666666685,
+      "plot": 0
+    },
+    "domOwn": {
+      "angle": 0.00010562240213118912,
+      "force1": 0.00040966839032563485,
+      "force2": 0.000167629515607004
+    },
+    "shownForDom": {
+      "angle": 0.00910562240213153,
+      "force1": 0.0035903316096739246,
+      "force2": 0.0041676295156065635
+    },
+    "vsCanvas": {
+      "angle": 2.791993786548595,
+      "force1": 0.5965042872871535,
+      "force2": 0.10196854984504355
+    }
+  },
+  {
+    "ms": 1153.5,
+    "wall": 1796427226153.1,
+    "s": {
+      "t": 0.2625000000000003,
+      "angleDeg": 48.407325087560096,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 13.27328160533606,
+      "force2": 12.03328113189828,
+      "netResidualN": 3.552713678800501e-15
+    },
+    "domT": 0.1833333333333335,
+    "dom": {
+      "angle": 45.091,
+      "force1": 13.976,
+      "force2": 11.914
+    },
+    "formulaA": "\\beta=45.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.98\\,\\mathrm N\\\\T_2=11.91\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.25000000000000033,
+      "n": 16,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 45.1,
+      "force1": 13.98,
+      "force2": 11.91
+    },
+    "gaps": {
+      "dom": 0.0791666666666668,
+      "plot": 0.012499999999999956
+    },
+    "domOwn": {
+      "angle": 0.00010562240213118912,
+      "force1": 0.00040966839032563485,
+      "force2": 0.000167629515607004
+    },
+    "shownForDom": {
+      "angle": 0.00910562240213153,
+      "force1": 0.0035903316096739246,
+      "force2": 0.0041676295156065635
+    },
+    "vsCanvas": {
+      "angle": 3.307325087560095,
+      "force1": 0.706718394663941,
+      "force2": 0.12328113189827938
+    }
+  },
+  {
+    "ms": 1170.2,
+    "wall": 1796427226169.8,
+    "s": {
+      "t": 0.2791666666666669,
+      "angleDeg": 49.08932182493546,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 13.12680322100983,
+      "force2": 12.063106578473477,
+      "netResidualN": 8.881784197001252e-16
+    },
+    "domT": 0.2791666666666669,
+    "dom": {
+      "angle": 49.089,
+      "force1": 13.127,
+      "force2": 12.063
+    },
+    "formulaA": "\\beta=49.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.13\\,\\mathrm N\\\\T_2=12.06\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.25000000000000033,
+      "n": 16,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 49.1,
+      "force1": 13.13,
+      "force2": 12.06
+    },
+    "gaps": {
+      "dom": 0,
+      "plot": 0.029166666666666563
+    },
+    "domOwn": {
+      "angle": 0.0003218249354617342,
+      "force1": 0.000196778990174451,
+      "force2": 0.00010657847347594895
+    },
+    "shownForDom": {
+      "angle": 0.010678175064541051,
+      "force1": 0.0031967789901745647,
+      "force2": 0.0031065784734760626
+    },
+    "vsCanvas": {
+      "angle": 0.010678175064541051,
+      "force1": 0.003196778990171012,
+      "force2": 0.0031065784734760626
+    }
+  },
+  {
+    "ms": 1186.8,
+    "wall": 1796427226186.4001,
+    "s": {
+      "t": 0.2958333333333335,
+      "angleDeg": 49.76533607707309,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 12.980870876625204,
+      "force2": 12.09451193417415,
+      "netResidualN": 0
+    },
+    "domT": 0.2791666666666669,
+    "dom": {
+      "angle": 49.089,
+      "force1": 13.127,
+      "force2": 12.063
+    },
+    "formulaA": "\\beta=49.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.13\\,\\mathrm N\\\\T_2=12.06\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.28333333333333355,
+      "n": 18,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 49.1,
+      "force1": 13.13,
+      "force2": 12.06
+    },
+    "gaps": {
+      "dom": 0.016666666666666607,
+      "plot": 0.012499999999999956
+    },
+    "domOwn": {
+      "angle": 0.0003218249354617342,
+      "force1": 0.000196778990174451,
+      "force2": 0.00010657847347594895
+    },
+    "shownForDom": {
+      "angle": 0.010678175064541051,
+      "force1": 0.0031967789901745647,
+      "force2": 0.0031065784734760626
+    },
+    "vsCanvas": {
+      "angle": 0.6653360770730856,
+      "force1": 0.1491291233747969,
+      "force2": 0.03451193417414977
+    }
+  },
+  {
+    "ms": 1203.6,
+    "wall": 1796427226203.2002,
+    "s": {
+      "t": 0.31666666666666676,
+      "angleDeg": 50.601709437930424,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 12.799233685021639,
+      "force2": 12.135939191159624,
+      "netResidualN": 8.881784197001252e-16
+    },
+    "domT": 0.2791666666666669,
+    "dom": {
+      "angle": 49.089,
+      "force1": 13.127,
+      "force2": 12.063
+    },
+    "formulaA": "\\beta=49.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.13\\,\\mathrm N\\\\T_2=12.06\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.28333333333333355,
+      "n": 18,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 49.1,
+      "force1": 13.13,
+      "force2": 12.06
+    },
+    "gaps": {
+      "dom": 0.03749999999999987,
+      "plot": 0.033333333333333215
+    },
+    "domOwn": {
+      "angle": 0.0003218249354617342,
+      "force1": 0.000196778990174451,
+      "force2": 0.00010657847347594895
+    },
+    "shownForDom": {
+      "angle": 0.010678175064541051,
+      "force1": 0.0031967789901745647,
+      "force2": 0.0031065784734760626
+    },
+    "vsCanvas": {
+      "angle": 1.5017094379304226,
+      "force1": 0.3307663149783622,
+      "force2": 0.07593919115962322
+    }
+  },
+  {
+    "ms": 1220.2,
+    "wall": 1796427226219.8,
+    "s": {
+      "t": 0.3291666666666667,
+      "angleDeg": 51.098810104471674,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 12.690672903156496,
+      "force2": 12.161927284857661,
+      "netResidualN": 0
+    },
+    "domT": 0.2791666666666669,
+    "dom": {
+      "angle": 49.089,
+      "force1": 13.127,
+      "force2": 12.063
+    },
+    "formulaA": "\\beta=49.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.13\\,\\mathrm N\\\\T_2=12.06\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.28333333333333355,
+      "n": 18,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 49.1,
+      "force1": 13.13,
+      "force2": 12.06
+    },
+    "gaps": {
+      "dom": 0.04999999999999982,
+      "plot": 0.04583333333333317
+    },
+    "domOwn": {
+      "angle": 0.0003218249354617342,
+      "force1": 0.000196778990174451,
+      "force2": 0.00010657847347594895
+    },
+    "shownForDom": {
+      "angle": 0.010678175064541051,
+      "force1": 0.0031967789901745647,
+      "force2": 0.0031065784734760626
+    },
+    "vsCanvas": {
+      "angle": 1.9988101044716728,
+      "force1": 0.43932709684350435,
+      "force2": 0.1019272848576609
+    }
+  },
+  {
+    "ms": 1236.9,
+    "wall": 1796427226236.5,
+    "s": {
+      "t": 0.35,
+      "angleDeg": 51.91923702352642,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 12.510455186294246,
+      "force2": 12.207078832791419,
+      "netResidualN": 1.7763568394002505e-15
+    },
+    "domT": 0.2791666666666669,
+    "dom": {
+      "angle": 49.089,
+      "force1": 13.127,
+      "force2": 12.063
+    },
+    "formulaA": "\\beta=49.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.13\\,\\mathrm N\\\\T_2=12.06\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.28333333333333355,
+      "n": 18,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 49.1,
+      "force1": 13.13,
+      "force2": 12.06
+    },
+    "gaps": {
+      "dom": 0.07083333333333308,
+      "plot": 0.06666666666666643
+    },
+    "domOwn": {
+      "angle": 0.0003218249354617342,
+      "force1": 0.000196778990174451,
+      "force2": 0.00010657847347594895
+    },
+    "shownForDom": {
+      "angle": 0.010678175064541051,
+      "force1": 0.0031967789901745647,
+      "force2": 0.0031065784734760626
+    },
+    "vsCanvas": {
+      "angle": 2.8192370235264193,
+      "force1": 0.6195448137057546,
+      "force2": 0.14707883279141853
+    }
+  },
+  {
+    "ms": 1253.6,
+    "wall": 1796427226253.2002,
+    "s": {
+      "t": 0.3666666666666666,
+      "angleDeg": 52.568145755506265,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 12.366940444759669,
+      "force2": 12.244813048923502,
+      "netResidualN": 8.881784197001252e-16
+    },
+    "domT": 0.2791666666666669,
+    "dom": {
+      "angle": 49.089,
+      "force1": 13.127,
+      "force2": 12.063
+    },
+    "formulaA": "\\beta=49.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=13.13\\,\\mathrm N\\\\T_2=12.06\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.3666666666666666,
+      "n": 23,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 49.1,
+      "force1": 13.13,
+      "force2": 12.06
+    },
+    "gaps": {
+      "dom": 0.08749999999999969,
+      "plot": 0
+    },
+    "domOwn": {
+      "angle": 0.0003218249354617342,
+      "force1": 0.000196778990174451,
+      "force2": 0.00010657847347594895
+    },
+    "shownForDom": {
+      "angle": 0.010678175064541051,
+      "force1": 0.0031967789901745647,
+      "force2": 0.0031065784734760626
+    },
+    "vsCanvas": {
+      "angle": 3.4681457555062636,
+      "force1": 0.7630595552403321,
+      "force2": 0.1848130489235018
+    }
+  },
+  {
+    "ms": 1270.2,
+    "wall": 1796427226269.8,
+    "s": {
+      "t": 0.37916666666666654,
+      "angleDeg": 53.05039556563635,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 12.259698534059726,
+      "force2": 12.274029857730204,
+      "netResidualN": 1.7763568394002505e-15
+    },
+    "domT": 0.37916666666666654,
+    "dom": {
+      "angle": 53.05,
+      "force1": 12.26,
+      "force2": 12.274
+    },
+    "formulaA": "\\beta=53.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=12.26\\,\\mathrm N\\\\T_2=12.27\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.3666666666666666,
+      "n": 23,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 53.1,
+      "force1": 12.26,
+      "force2": 12.27
+    },
+    "gaps": {
+      "dom": 0,
+      "plot": 0.012499999999999956
+    },
+    "domOwn": {
+      "angle": 0.00039556563635301245,
+      "force1": 0.00030146594027335993,
+      "force2": 0.00002985773020469651
+    },
+    "shownForDom": {
+      "angle": 0.04960443436365125,
+      "force1": 0.00030146594027335993,
+      "force2": 0.004029857730204256
+    },
+    "vsCanvas": {
+      "angle": 0.04960443436365125,
+      "force1": 0.00030146594027335993,
+      "force2": 0.004029857730204256
+    }
+  },
+  {
+    "ms": 1286.9,
+    "wall": 1796427226286.5,
+    "s": {
+      "t": 0.3999999999999998,
+      "angleDeg": 53.84552312204377,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 12.081733438229367,
+      "force2": 12.32442088221416,
+      "netResidualN": 0
+    },
+    "domT": 0.37916666666666654,
+    "dom": {
+      "angle": 53.05,
+      "force1": 12.26,
+      "force2": 12.274
+    },
+    "formulaA": "\\beta=53.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=12.26\\,\\mathrm N\\\\T_2=12.27\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.3666666666666666,
+      "n": 23,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 53.1,
+      "force1": 12.26,
+      "force2": 12.27
+    },
+    "gaps": {
+      "dom": 0.02083333333333326,
+      "plot": 0.033333333333333215
+    },
+    "domOwn": {
+      "angle": 0.00039556563635301245,
+      "force1": 0.00030146594027335993,
+      "force2": 0.00002985773020469651
+    },
+    "shownForDom": {
+      "angle": 0.04960443436365125,
+      "force1": 0.00030146594027335993,
+      "force2": 0.004029857730204256
+    },
+    "vsCanvas": {
+      "angle": 0.745523122043771,
+      "force1": 0.1782665617706325,
+      "force2": 0.05442088221415986
+    }
+  },
+  {
+    "ms": 1303.5,
+    "wall": 1796427226303.1,
+    "s": {
+      "t": 0.41249999999999976,
+      "angleDeg": 54.3173279836514,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 11.975429894180072,
+      "force2": 12.35564573531942,
+      "netResidualN": 0
+    },
+    "domT": 0.37916666666666654,
+    "dom": {
+      "angle": 53.05,
+      "force1": 12.26,
+      "force2": 12.274
+    },
+    "formulaA": "\\beta=53.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=12.26\\,\\mathrm N\\\\T_2=12.27\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.3999999999999998,
+      "n": 25,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 53.1,
+      "force1": 12.26,
+      "force2": 12.27
+    },
+    "gaps": {
+      "dom": 0.033333333333333215,
+      "plot": 0.012499999999999956
+    },
+    "domOwn": {
+      "angle": 0.00039556563635301245,
+      "force1": 0.00030146594027335993,
+      "force2": 0.00002985773020469651
+    },
+    "shownForDom": {
+      "angle": 0.04960443436365125,
+      "force1": 0.00030146594027335993,
+      "force2": 0.004029857730204256
+    },
+    "vsCanvas": {
+      "angle": 1.2173279836514013,
+      "force1": 0.2845701058199275,
+      "force2": 0.08564573531942088
+    }
+  },
+  {
+    "ms": 1320.2,
+    "wall": 1796427226319.8,
+    "s": {
+      "t": 0.42916666666666636,
+      "angleDeg": 54.940126914718924,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 11.834264384811739,
+      "force2": 12.398398026683813,
+      "netResidualN": 0
+    },
+    "domT": 0.37916666666666654,
+    "dom": {
+      "angle": 53.05,
+      "force1": 12.26,
+      "force2": 12.274
+    },
+    "formulaA": "\\beta=53.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=12.26\\,\\mathrm N\\\\T_2=12.27\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.3999999999999998,
+      "n": 25,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 53.1,
+      "force1": 12.26,
+      "force2": 12.27
+    },
+    "gaps": {
+      "dom": 0.04999999999999982,
+      "plot": 0.029166666666666563
+    },
+    "domOwn": {
+      "angle": 0.00039556563635301245,
+      "force1": 0.00030146594027335993,
+      "force2": 0.00002985773020469651
+    },
+    "shownForDom": {
+      "angle": 0.04960443436365125,
+      "force1": 0.00030146594027335993,
+      "force2": 0.004029857730204256
+    },
+    "vsCanvas": {
+      "angle": 1.8401269147189225,
+      "force1": 0.42573561518826075,
+      "force2": 0.12839802668381317
+    }
+  },
+  {
+    "ms": 1336.9,
+    "wall": 1796427226336.5,
+    "s": {
+      "t": 0.4499999999999996,
+      "angleDeg": 55.70834524686897,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 11.658759337610174,
+      "force2": 12.453577006465395,
+      "netResidualN": 3.552713678800501e-15
+    },
+    "domT": 0.37916666666666654,
+    "dom": {
+      "angle": 53.05,
+      "force1": 12.26,
+      "force2": 12.274
+    },
+    "formulaA": "\\beta=53.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=12.26\\,\\mathrm N\\\\T_2=12.27\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.3999999999999998,
+      "n": 25,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 53.1,
+      "force1": 12.26,
+      "force2": 12.27
+    },
+    "gaps": {
+      "dom": 0.07083333333333308,
+      "plot": 0.04999999999999982
+    },
+    "domOwn": {
+      "angle": 0.00039556563635301245,
+      "force1": 0.00030146594027335993,
+      "force2": 0.00002985773020469651
+    },
+    "shownForDom": {
+      "angle": 0.04960443436365125,
+      "force1": 0.00030146594027335993,
+      "force2": 0.004029857730204256
+    },
+    "vsCanvas": {
+      "angle": 2.6083452468689714,
+      "force1": 0.6012406623898254,
+      "force2": 0.183577006465395
+    }
+  },
+  {
+    "ms": 1353.6,
+    "wall": 1796427226353.2002,
+    "s": {
+      "t": 0.46666666666666623,
+      "angleDeg": 56.31452712262328,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 11.519146777997806,
+      "force2": 12.499057393607954,
+      "netResidualN": 8.881784197001252e-16
+    },
+    "domT": 0.37916666666666654,
+    "dom": {
+      "angle": 53.05,
+      "force1": 12.26,
+      "force2": 12.274
+    },
+    "formulaA": "\\beta=53.1^\\circ",
+    "formulaF": "\\begin{gathered}T_1=12.26\\,\\mathrm N\\\\T_2=12.27\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.46666666666666623,
+      "n": 29,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 53.1,
+      "force1": 12.26,
+      "force2": 12.27
+    },
+    "gaps": {
+      "dom": 0.08749999999999969,
+      "plot": 0
+    },
+    "domOwn": {
+      "angle": 0.00039556563635301245,
+      "force1": 0.00030146594027335993,
+      "force2": 0.00002985773020469651
+    },
+    "shownForDom": {
+      "angle": 0.04960443436365125,
+      "force1": 0.00030146594027335993,
+      "force2": 0.004029857730204256
+    },
+    "vsCanvas": {
+      "angle": 3.2145271226232808,
+      "force1": 0.740853222002194,
+      "force2": 0.2290573936079543
+    }
+  },
+  {
+    "ms": 1370.2,
+    "wall": 1796427226369.8,
+    "s": {
+      "t": 0.4791666666666662,
+      "angleDeg": 56.76417809145059,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 11.414916606059844,
+      "force2": 12.533917882563554,
+      "netResidualN": 3.552713678800501e-15
+    },
+    "domT": 0.4791666666666662,
+    "dom": {
+      "angle": 56.764,
+      "force1": 11.415,
+      "force2": 12.534
+    },
+    "formulaA": "\\beta=56.8^\\circ",
+    "formulaF": "\\begin{gathered}T_1=11.41\\,\\mathrm N\\\\T_2=12.53\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.46666666666666623,
+      "n": 29,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 56.8,
+      "force1": 11.41,
+      "force2": 12.53
+    },
+    "gaps": {
+      "dom": 0,
+      "plot": 0.012499999999999956
+    },
+    "domOwn": {
+      "angle": 0.00017809145058578224,
+      "force1": 0.00008339394015344226,
+      "force2": 0.0000821174364453725
+    },
+    "shownForDom": {
+      "angle": 0.03582190854940848,
+      "force1": 0.004916606059845563,
+      "force2": 0.003917882563555963
+    },
+    "vsCanvas": {
+      "angle": 0.03582190854940848,
+      "force1": 0.004916606059843787,
+      "force2": 0.003917882563554187
+    }
+  },
+  {
+    "ms": 1386.8,
+    "wall": 1796427226386.4001,
+    "s": {
+      "t": 0.4958333333333328,
+      "angleDeg": 57.356957270539944,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 11.276605218213678,
+      "force2": 12.58136116378042,
+      "netResidualN": 1.7763568394002505e-15
+    },
+    "domT": 0.4791666666666662,
+    "dom": {
+      "angle": 56.764,
+      "force1": 11.415,
+      "force2": 12.534
+    },
+    "formulaA": "\\beta=56.8^\\circ",
+    "formulaF": "\\begin{gathered}T_1=11.41\\,\\mathrm N\\\\T_2=12.53\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.46666666666666623,
+      "n": 29,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 56.8,
+      "force1": 11.41,
+      "force2": 12.53
+    },
+    "gaps": {
+      "dom": 0.016666666666666607,
+      "plot": 0.029166666666666563
+    },
+    "domOwn": {
+      "angle": 0.00017809145058578224,
+      "force1": 0.00008339394015344226,
+      "force2": 0.0000821174364453725
+    },
+    "shownForDom": {
+      "angle": 0.03582190854940848,
+      "force1": 0.004916606059845563,
+      "force2": 0.003917882563555963
+    },
+    "vsCanvas": {
+      "angle": 0.5569572705399466,
+      "force1": 0.13339478178632191,
+      "force2": 0.05136116378042033
+    }
+  },
+  {
+    "ms": 1403.5,
+    "wall": 1796427226403.1,
+    "s": {
+      "t": 0.5124999999999994,
+      "angleDeg": 57.941893781295114,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 11.13907895792369,
+      "force2": 12.62986029353195,
+      "netResidualN": 8.881784197001252e-16
+    },
+    "domT": 0.4791666666666662,
+    "dom": {
+      "angle": 56.764,
+      "force1": 11.415,
+      "force2": 12.534
+    },
+    "formulaA": "\\beta=56.8^\\circ",
+    "formulaF": "\\begin{gathered}T_1=11.41\\,\\mathrm N\\\\T_2=12.53\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.49999999999999944,
+      "n": 31,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 56.8,
+      "force1": 11.41,
+      "force2": 12.53
+    },
+    "gaps": {
+      "dom": 0.033333333333333215,
+      "plot": 0.012499999999999956
+    },
+    "domOwn": {
+      "angle": 0.00017809145058578224,
+      "force1": 0.00008339394015344226,
+      "force2": 0.0000821174364453725
+    },
+    "shownForDom": {
+      "angle": 0.03582190854940848,
+      "force1": 0.004916606059845563,
+      "force2": 0.003917882563555963
+    },
+    "vsCanvas": {
+      "angle": 1.141893781295117,
+      "force1": 0.27092104207630996,
+      "force2": 0.09986029353195036
+    }
+  },
+  {
+    "ms": 1420.2,
+    "wall": 1796427226419.8,
+    "s": {
+      "t": 0.529166666666666,
+      "angleDeg": 58.51885601546886,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 11.002370814192776,
+      "force2": 12.679365507691896,
+      "netResidualN": 3.552713678800501e-15
+    },
+    "domT": 0.4791666666666662,
+    "dom": {
+      "angle": 56.764,
+      "force1": 11.415,
+      "force2": 12.534
+    },
+    "formulaA": "\\beta=56.8^\\circ",
+    "formulaF": "\\begin{gathered}T_1=11.41\\,\\mathrm N\\\\T_2=12.53\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.49999999999999944,
+      "n": 31,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 56.8,
+      "force1": 11.41,
+      "force2": 12.53
+    },
+    "gaps": {
+      "dom": 0.04999999999999982,
+      "plot": 0.029166666666666563
+    },
+    "domOwn": {
+      "angle": 0.00017809145058578224,
+      "force1": 0.00008339394015344226,
+      "force2": 0.0000821174364453725
+    },
+    "shownForDom": {
+      "angle": 0.03582190854940848,
+      "force1": 0.004916606059845563,
+      "force2": 0.003917882563555963
+    },
+    "vsCanvas": {
+      "angle": 1.718856015468866,
+      "force1": 0.40762918580722385,
+      "force2": 0.14936550769189694
+    }
+  },
+  {
+    "ms": 1436.8,
+    "wall": 1796427226436.4001,
+    "s": {
+      "t": 0.5458333333333326,
+      "angleDeg": 59.08771415899254,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 10.866515983063785,
+      "force2": 12.72982547621881,
+      "netResidualN": 8.881784197001252e-16
+    },
+    "domT": 0.4791666666666662,
+    "dom": {
+      "angle": 56.764,
+      "force1": 11.415,
+      "force2": 12.534
+    },
+    "formulaA": "\\beta=56.8^\\circ",
+    "formulaF": "\\begin{gathered}T_1=11.41\\,\\mathrm N\\\\T_2=12.53\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.49999999999999944,
+      "n": 31,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 56.8,
+      "force1": 11.41,
+      "force2": 12.53
+    },
+    "gaps": {
+      "dom": 0.06666666666666643,
+      "plot": 0.04583333333333317
+    },
+    "domOwn": {
+      "angle": 0.00017809145058578224,
+      "force1": 0.00008339394015344226,
+      "force2": 0.0000821174364453725
+    },
+    "shownForDom": {
+      "angle": 0.03582190854940848,
+      "force1": 0.004916606059845563,
+      "force2": 0.003917882563555963
+    },
+    "vsCanvas": {
+      "angle": 2.287714158992543,
+      "force1": 0.5434840169362154,
+      "force2": 0.19982547621881075
+    }
+  },
+  {
+    "ms": 1453.5,
+    "wall": 1796427226453.1,
+    "s": {
+      "t": 0.5624999999999992,
+      "angleDeg": 59.6483402211837,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 10.731551880126506,
+      "force2": 12.781187273019714,
+      "netResidualN": 3.66205343881779e-15
+    },
+    "domT": 0.4791666666666662,
+    "dom": {
+      "angle": 56.764,
+      "force1": 11.415,
+      "force2": 12.534
+    },
+    "formulaA": "\\beta=56.8^\\circ",
+    "formulaF": "\\begin{gathered}T_1=11.41\\,\\mathrm N\\\\T_2=12.53\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.5499999999999993,
+      "n": 34,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 56.8,
+      "force1": 11.41,
+      "force2": 12.53
+    },
+    "gaps": {
+      "dom": 0.08333333333333304,
+      "plot": 0.012499999999999956
+    },
+    "domOwn": {
+      "angle": 0.00017809145058578224,
+      "force1": 0.00008339394015344226,
+      "force2": 0.0000821174364453725
+    },
+    "shownForDom": {
+      "angle": 0.03582190854940848,
+      "force1": 0.004916606059845563,
+      "force2": 0.003917882563555963
+    },
+    "vsCanvas": {
+      "angle": 2.8483402211837046,
+      "force1": 0.6784481198734937,
+      "force2": 0.2511872730197151
+    }
+  },
+  {
+    "ms": 1470.2,
+    "wall": 1796427226469.8,
+    "s": {
+      "t": 0.5791666666666658,
+      "angleDeg": 60.200608063543484,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 10.597518148858782,
+      "force2": 12.833396350267517,
+      "netResidualN": 3.66205343881779e-15
+    },
+    "domT": 0.5791666666666658,
+    "dom": {
+      "angle": 60.201,
+      "force1": 10.598,
+      "force2": 12.833
+    },
+    "formulaA": "\\beta=60.2^\\circ",
+    "formulaF": "\\begin{gathered}T_1=10.60\\,\\mathrm N\\\\T_2=12.83\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.5499999999999993,
+      "n": 34,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 60.2,
+      "force1": 10.6,
+      "force2": 12.83
+    },
+    "gaps": {
+      "dom": 0,
+      "plot": 0.029166666666666563
+    },
+    "domOwn": {
+      "angle": 0.0003919364565163619,
+      "force1": 0.00048185114121857,
+      "force2": 0.00039635026751660973
+    },
+    "shownForDom": {
+      "angle": 0.0006080635434813075,
+      "force1": 0.0024818511412174615,
+      "force2": 0.0033963502675167234
+    },
+    "vsCanvas": {
+      "angle": 0.0006080635434813075,
+      "force1": 0.0024818511412174615,
+      "force2": 0.0033963502675167234
+    }
+  },
+  {
+    "ms": 1486.9,
+    "wall": 1796427226486.5,
+    "s": {
+      "t": 0.5999999999999991,
+      "angleDeg": 60.87900000198262,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 10.431348326558524,
+      "force2": 12.89976342467269,
+      "netResidualN": 3.552713678800501e-15
+    },
+    "domT": 0.5791666666666658,
+    "dom": {
+      "angle": 60.201,
+      "force1": 10.598,
+      "force2": 12.833
+    },
+    "formulaA": "\\beta=60.2^\\circ",
+    "formulaF": "\\begin{gathered}T_1=10.60\\,\\mathrm N\\\\T_2=12.83\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.5499999999999993,
+      "n": 34,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 60.2,
+      "force1": 10.6,
+      "force2": 12.83
+    },
+    "gaps": {
+      "dom": 0.02083333333333326,
+      "plot": 0.04999999999999982
+    },
+    "domOwn": {
+      "angle": 0.0003919364565163619,
+      "force1": 0.00048185114121857,
+      "force2": 0.00039635026751660973
+    },
+    "shownForDom": {
+      "angle": 0.0006080635434813075,
+      "force1": 0.0024818511412174615,
+      "force2": 0.0033963502675167234
+    },
+    "vsCanvas": {
+      "angle": 0.6790000019826152,
+      "force1": 0.16865167344147558,
+      "force2": 0.06976342467268992
+    }
+  },
+  {
+    "ms": 1503.5,
+    "wall": 1796427226503.1,
+    "s": {
+      "t": 0.612499999999999,
+      "angleDeg": 61.27957396555195,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 10.332411532448736,
+      "force2": 12.940129926312144,
+      "netResidualN": 0
+    },
+    "domT": 0.5791666666666658,
+    "dom": {
+      "angle": 60.201,
+      "force1": 10.598,
+      "force2": 12.833
+    },
+    "formulaA": "\\beta=60.2^\\circ",
+    "formulaF": "\\begin{gathered}T_1=10.60\\,\\mathrm N\\\\T_2=12.83\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.5499999999999993,
+      "n": 34,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 60.2,
+      "force1": 10.6,
+      "force2": 12.83
+    },
+    "gaps": {
+      "dom": 0.033333333333333215,
+      "plot": 0.06249999999999978
+    },
+    "domOwn": {
+      "angle": 0.0003919364565163619,
+      "force1": 0.00048185114121857,
+      "force2": 0.00039635026751660973
+    },
+    "shownForDom": {
+      "angle": 0.0006080635434813075,
+      "force1": 0.0024818511412174615,
+      "force2": 0.0033963502675167234
+    },
+    "vsCanvas": {
+      "angle": 1.079573965551944,
+      "force1": 0.2675884675512634,
+      "force2": 0.11012992631214402
+    }
+  },
+  {
+    "ms": 1520.2,
+    "wall": 1796427226519.8,
+    "s": {
+      "t": 0.6291666666666657,
+      "angleDeg": 61.80602926242452,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 10.201429082620738,
+      "force2": 12.994537059788788,
+      "netResidualN": 3.66205343881779e-15
+    },
+    "domT": 0.5791666666666658,
+    "dom": {
+      "angle": 60.201,
+      "force1": 10.598,
+      "force2": 12.833
+    },
+    "formulaA": "\\beta=60.2^\\circ",
+    "formulaF": "\\begin{gathered}T_1=10.60\\,\\mathrm N\\\\T_2=12.83\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.6166666666666657,
+      "n": 38,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 60.2,
+      "force1": 10.6,
+      "force2": 12.83
+    },
+    "gaps": {
+      "dom": 0.04999999999999982,
+      "plot": 0.012499999999999956
+    },
+    "domOwn": {
+      "angle": 0.0003919364565163619,
+      "force1": 0.00048185114121857,
+      "force2": 0.00039635026751660973
+    },
+    "shownForDom": {
+      "angle": 0.0006080635434813075,
+      "force1": 0.0024818511412174615,
+      "force2": 0.0033963502675167234
+    },
+    "vsCanvas": {
+      "angle": 1.6060292624245207,
+      "force1": 0.39857091737926176,
+      "force2": 0.1645370597887883
+    }
+  },
+  {
+    "ms": 1536.8,
+    "wall": 1796427226536.4001,
+    "s": {
+      "t": 0.6458333333333323,
+      "angleDeg": 62.32364086853412,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 10.071557856303242,
+      "force2": 13.049556729165664,
+      "netResidualN": 8.881784197001252e-16
+    },
+    "domT": 0.5791666666666658,
+    "dom": {
+      "angle": 60.201,
+      "force1": 10.598,
+      "force2": 12.833
+    },
+    "formulaA": "\\beta=60.2^\\circ",
+    "formulaF": "\\begin{gathered}T_1=10.60\\,\\mathrm N\\\\T_2=12.83\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.6166666666666657,
+      "n": 38,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 60.2,
+      "force1": 10.6,
+      "force2": 12.83
+    },
+    "gaps": {
+      "dom": 0.06666666666666643,
+      "plot": 0.029166666666666563
+    },
+    "domOwn": {
+      "angle": 0.0003919364565163619,
+      "force1": 0.00048185114121857,
+      "force2": 0.00039635026751660973
+    },
+    "shownForDom": {
+      "angle": 0.0006080635434813075,
+      "force1": 0.0024818511412174615,
+      "force2": 0.0033963502675167234
+    },
+    "vsCanvas": {
+      "angle": 2.1236408685341175,
+      "force1": 0.5284421436967577,
+      "force2": 0.2195567291656637
+    }
+  },
+  {
+    "ms": 1553.5,
+    "wall": 1796427226553.1,
+    "s": {
+      "t": 0.6624999999999989,
+      "angleDeg": 62.832292323453025,
+      "initialAngleDeg": 37,
+      "requestedInitialAngleDeg": 37,
+      "solutionDefined": 1,
+      "minPullForceN": 11.795574453780146,
+      "force1": 9.942848588164864,
+      "force2": 13.105126076032828,
+      "netResidualN": 0
+    },
+    "domT": 0.5791666666666658,
+    "dom": {
+      "angle": 60.201,
+      "force1": 10.598,
+      "force2": 12.833
+    },
+    "formulaA": "\\beta=60.2^\\circ",
+    "formulaF": "\\begin{gathered}T_1=10.60\\,\\mathrm N\\\\T_2=12.83\\,\\mathrm N\\end{gathered}",
+    "plot": {
+      "t": 0.6166666666666657,
+      "n": 38,
+      "a": "force1",
+      "b": "force2",
+      "canvas": true
+    },
+    "parsed": {
+      "angle": 60.2,
+      "force1": 10.6,
+      "force2": 12.83
+    },
+    "gaps": {
+      "dom": 0.08333333333333304,
+      "plot": 0.04583333333333317
+    },
+    "domOwn": {
+      "angle": 0.0003919364565163619,
+      "force1": 0.00048185114121857,
+      "force2": 0.00039635026751660973
+    },
+    "shownForDom": {
+      "angle": 0.0006080635434813075,
+      "force1": 0.0024818511412174615,
+      "force2": 0.0033963502675167234
+    },
+    "vsCanvas": {
+      "angle": 2.632292323453022,
+      "force1": 0.6571514118351356,
+      "force2": 0.27512607603282824
+    }
+  }
+]

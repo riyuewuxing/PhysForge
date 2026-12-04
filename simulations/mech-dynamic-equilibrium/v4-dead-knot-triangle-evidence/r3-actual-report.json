@@ -1,0 +1,436 @@
+{
+  "base": "63e45f28efacd4018dd2c90c02071c0c4aa2262d",
+  "head": "f355cdde42c8195d51e9e33f6803656feb168003",
+  "run": "47447560493",
+  "stock": "dead-knot-triangle",
+  "params": {
+    "mode": "dead-knot-rotate",
+    "mass": 2,
+    "baseAngleDeg": 37,
+    "sweepAngleDeg": 37,
+    "autoSweep": true
+  },
+  "modelBoundary": "Two tension ropes and a vertical equivalent load at the knot. Quasi-static teaching, not rigging and no separately modelled third cable or suspended endpoint.",
+  "phases": [
+    {
+      "name": "native-current-stock-svg-download",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "outside": [],
+      "file": {
+        "file": "01-stock-dead-knot-clean-worksheet.svg",
+        "bytes": 27662,
+        "sha": "eb7975efeb64049e133970d5a61fce3dec243028792f6db574f304c5dfe3b169"
+      },
+      "identicalPhysicalSvg": true,
+      "status": "REAL_SCOPED_WITNESS_RECORDED",
+      "input": [
+        {
+          "k": "keydown",
+          "id": "preset-select",
+          "trusted": true,
+          "key": "Home",
+          "value": "dead-knot-triangle"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-export-studio",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "tab-export-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-download-svg",
+          "trusted": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "native-complete-before-after-worksheet",
+      "viewport": {
+        "width": 900,
+        "height": 860
+      },
+      "errors": [],
+      "outside": [],
+      "before": {
+        "cords": [
+          [
+            {
+              "x": 378,
+              "y": 256
+            },
+            {
+              "x": 271.118,
+              "y": 114.162
+            }
+          ],
+          [
+            {
+              "x": 378,
+              "y": 256
+            },
+            {
+              "x": 519.838,
+              "y": 149.118
+            }
+          ]
+        ],
+        "texts": [
+          {
+            "label": "T₁=15.65N",
+            "left": 246.94989013671875,
+            "right": 306.72186279296875,
+            "top": 152.27699279785156,
+            "bottom": 167.27699279785156
+          },
+          {
+            "label": "T₂=11.80N",
+            "left": 450.59698486328125,
+            "right": 509.40411376953125,
+            "top": 189.322998046875,
+            "bottom": 204.322998046875
+          }
+        ],
+        "raster": [
+          900,
+          860
+        ],
+        "svg": [
+          "900",
+          "860"
+        ],
+        "clear": [
+          0,
+          0
+        ]
+      },
+      "after": {
+        "cords": [
+          [
+            {
+              "x": 378,
+              "y": 256
+            },
+            {
+              "x": 271.118,
+              "y": 114.162
+            }
+          ],
+          [
+            {
+              "x": 378,
+              "y": 256
+            },
+            {
+              "x": 519.838,
+              "y": 149.118
+            }
+          ]
+        ],
+        "texts": [
+          {
+            "label": "T₁=15.65N",
+            "left": 236.94989013671875,
+            "right": 296.00457763671875,
+            "top": 179.8769989013672,
+            "bottom": 194.8769989013672
+          },
+          {
+            "label": "T₂=11.80N",
+            "left": 460.59698486328125,
+            "right": 519.1692504882812,
+            "top": 216.92300415039062,
+            "bottom": 231.92300415039062
+          }
+        ],
+        "raster": [
+          900,
+          860
+        ],
+        "svg": [
+          "900",
+          "860"
+        ],
+        "clear": [
+          19.672787143764168,
+          18.499588673689143
+        ],
+        "img": {
+          "file": "02-actual-native-complete-900x860-worksheet.png",
+          "bytes": 49972,
+          "sha": "9831bc08f5c8507e9e398c36736a512d3edd762d6bf9ec40b31f7e1d829dde43"
+        }
+      },
+      "status": "REAL_SCOPED_WITNESS_RECORDED",
+      "input": []
+    },
+    {
+      "name": "short-genuine-native-autoSweep-live-same-raf",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "outside": [],
+      "paused": {
+        "s": {
+          "t": 0.7291666666666653,
+          "angleDeg": 64.77503852005339,
+          "initialAngleDeg": 37,
+          "requestedInitialAngleDeg": 37,
+          "solutionDefined": 1,
+          "minPullForceN": 11.795574453780146,
+          "force1": 9.440720959536955,
+          "force2": 13.331585362794213,
+          "netResidualN": 3.552713678800501e-15
+        },
+        "domT": 0.7291666666666653,
+        "dom": {
+          "angle": 64.775,
+          "force1": 9.441,
+          "force2": 13.332
+        },
+        "formulaA": "\\beta=64.8^\\circ",
+        "formulaF": "\\begin{gathered}T_1=9.44\\,\\mathrm N\\\\T_2=13.33\\,\\mathrm N\\end{gathered}",
+        "plot": {
+          "t": 0.7291666666666653,
+          "n": 45,
+          "a": "force1",
+          "b": "force2",
+          "canvas": true
+        }
+      },
+      "initial": {
+        "s": {
+          "t": 0,
+          "angleDeg": 37,
+          "initialAngleDeg": 37,
+          "requestedInitialAngleDeg": 37,
+          "solutionDefined": 1,
+          "minPullForceN": 11.795574453780146,
+          "force1": 15.65325599692694,
+          "force2": 11.795574453780146,
+          "netResidualN": 0
+        },
+        "domT": 0,
+        "dom": {
+          "angle": 37,
+          "force1": 15.653,
+          "force2": 11.796
+        },
+        "formulaA": "\\beta=37.0^\\circ",
+        "formulaF": "\\begin{gathered}T_1=15.65\\,\\mathrm N\\\\T_2=11.80\\,\\mathrm N\\end{gathered}",
+        "plot": {
+          "t": 0,
+          "n": 1,
+          "a": "force1",
+          "b": "force2",
+          "canvas": true
+        }
+      },
+      "trace": {
+        "n": 41,
+        "t": [
+          0,
+          0.6624999999999989
+        ],
+        "actualDistinct": 41,
+        "domUpdates": 7,
+        "plotUpdates": 12,
+        "medianRafMs": 16.700000000000045,
+        "p95RafMs": 16.799999999999955,
+        "maxRafMs": 50,
+        "sameTimeRows": 6,
+        "formulaChangedDisagreement": 31,
+        "maxDomLagS": 0.08749999999999969,
+        "maxDomLeadS": 0,
+        "maxPlotLagS": 0.06666666666666667,
+        "maxVsCanvas": {
+          "angle": 3.5983953188333047,
+          "force1": 0.7630595552403321,
+          "force2": 0.27512607603282824
+        },
+        "maxOwnFormula": {
+          "angle": 0.04960443436365125,
+          "force1": 0.004916606059845563,
+          "force2": 0.004425546219854581
+        },
+        "maxOwnSidebar": {
+          "angle": 0.00039556563635301245,
+          "force1": 0.00048185114121857,
+          "force2": 0.0004255462198532456
+        },
+        "showWorst": {
+          "ms": 1053.5,
+          "wall": 1796427226053.1,
+          "s": {
+            "t": 0.1625000000000001,
+            "angleDeg": 44.198395318833306,
+            "initialAngleDeg": 37,
+            "requestedInitialAngleDeg": 37,
+            "solutionDefined": 1,
+            "minPullForceN": 11.795574453780146,
+            "force1": 14.163464037101265,
+            "force2": 11.889283274370749,
+            "netResidualN": 0
+          },
+          "domT": 0.07916666666666666,
+          "dom": {
+            "angle": 40.555,
+            "force1": 14.92,
+            "force2": 11.818
+          },
+          "formulaA": "\\beta=40.6^\\circ",
+          "formulaF": "\\begin{gathered}T_1=14.92\\,\\mathrm N\\\\T_2=11.82\\,\\mathrm N\\end{gathered}",
+          "plot": {
+            "t": 0.13333333333333333,
+            "n": 9,
+            "a": "force1",
+            "b": "force2",
+            "canvas": true
+          },
+          "parsed": {
+            "angle": 40.6,
+            "force1": 14.92,
+            "force2": 11.82
+          },
+          "gaps": {
+            "dom": 0.08333333333333343,
+            "plot": 0.029166666666666757
+          },
+          "domOwn": {
+            "angle": 0.0002950545019615447,
+            "force1": 0.00038081230742115224,
+            "force2": 0.00031979305442142447
+          },
+          "shownForDom": {
+            "angle": 0.04470494549804016,
+            "force1": 0.00038081230742115224,
+            "force2": 0.0016802069455792434
+          },
+          "vsCanvas": {
+            "angle": 3.5983953188333047,
+            "force1": 0.7565359628987345,
+            "force2": 0.06928327437074877
+          }
+        },
+        "pausedSameTime": true,
+        "pausedPlotLag": 0,
+        "pausedFormula": {
+          "angle": 0.024961479946611576,
+          "force1": 0.0007209595369559452,
+          "force2": 0.0015853627942128412
+        },
+        "source": "Stage requestAnimationFrame paints independent fixed-step state; generic emitTelemetrySummary 90ms gate, compute formatting from chosen snapshot; uPlot generic 50ms gate and recorded samples; per-frame force flush only active-pulley, not dead-knot."
+      },
+      "photo": {
+        "file": "05-atomic-live-check-paused-original.png",
+        "bytes": 430519,
+        "sha": "7743985b8d8036acbc451953b437780be90ba7321c888253b139a13bacbd5c80"
+      },
+      "status": "REAL_SCOPED_WITNESS_RECORDED",
+      "input": [
+        {
+          "k": "keydown",
+          "id": "preset-select",
+          "trusted": true,
+          "key": "Home",
+          "value": "dead-knot-triangle"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-toggle-formula-values",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-toggle-formula-values",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-expand-oscilloscope",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-expand-oscilloscope",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "change",
+          "id": "播放倍速",
+          "trusted": false,
+          "value": "1"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-play-pause",
+          "trusted": true,
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "failure": [],
+  "stage": "8ece60584a90a901561f1cb1bba7d5d591fdfdd1",
+  "plugin": "4ef4ed66daef218da1f56c7f956a199b6641df04",
+  "dist": {
+    "files": 646,
+    "digest": "25192236d014e8f18e20b15422b8ca7986e342be0e939dfdce571eb9653f20fe",
+    "index": "7aa866fdc772780cd0b7bd2a962d2ee07924a5f103b4a0b772071979b54c24f8"
+  },
+  "browser": "158.0.8127.88",
+  "status": "REAL_WITNESSES_NOT_STRICT_SIGNOFF"
+}

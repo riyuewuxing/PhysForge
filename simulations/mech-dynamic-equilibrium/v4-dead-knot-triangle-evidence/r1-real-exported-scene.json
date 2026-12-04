@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "mech-dynamic-equilibrium",
+  "title": "动态平衡几何图解（活结/死结/矢量三角形）(M02)",
+  "params": {
+    "mode": "dead-knot-rotate",
+    "mass": 2,
+    "baseAngleDeg": 37,
+    "sweepAngleDeg": 37,
+    "radiusM": 1,
+    "anchorHeightM": 0.6,
+    "rodLengthM": 1.2,
+    "pullForceN": 8,
+    "autoSweep": true
+  },
+  "visibleLayers": [
+    "ropes",
+    "triangle"
+  ]
+}
