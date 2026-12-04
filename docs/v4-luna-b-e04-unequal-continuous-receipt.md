@@ -1,0 +1,5 @@
+# E04 unequal passive rails | continuous and held layers only
+
+In progress. Uses existing run 47444960036 artifact 15898688793: canonical source `3ce581ed0f5660477b5b657fb25fe1006509bd6b`, exact build harness `1fa29b20f958ebb70674575adf25abe3b4fb7d5e`, native ZIP SHA256 `94bce7dc2b05154bf72c9fed74d9a8344ab75e02273e8c11336ca786bef040e2` independently read, 647 CRC members, index `fb797a4700fff19e27b27f1e23fb5a15de61c18c5b1947beb4f0b83e3ddabc41`, ordered full data `15a858d681082a3ff7e217cde00835fb22a493238d15060290a944306037de47`. This branch only owns its verifier/receipt. No rebuild or changes to simulation, Stage or ledger.
+
+Current planning only: native Chromium 1280×720 actual Paused→Play→t≥4.3 physical s→Pause; no extra velocity assignment, the actual paused t=0 stock is v₁=4 m/s and v₂=0. One untrimmed genuine video output, actual per-RAF and separately sampled plot clocks, direct RGBA/PNG held current and rail/field off/on, an actual same-state light sample and trusted Reset. The signed controls/graph/file/SVG/3D/UHD and four-size matrix are not replayed. Status not signed until original readback.

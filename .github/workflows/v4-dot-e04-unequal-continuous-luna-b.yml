@@ -1,0 +1,71 @@
+name: V4 Dot Luna-B E04 unequal actual continuous movie and held layer restore
+on:
+  push:
+    branches: ['cloud/v4-dot-e04-unequal-continuous-luna-b']
+    paths:
+      - '.github/workflows/v4-dot-e04-unequal-continuous-luna-b.yml'
+      - 'scripts/requalification-e04-unequal-continuous-native.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-existing-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Restrict branch to this evidence packet and reuse the exact existing production build
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base 3ce581ed0f5660477b5b657fb25fe1006509bd6b HEAD)" = "3ce581ed0f5660477b5b657fb25fe1006509bd6b"
+          test "$(git rev-parse 1fa29b20f958ebb70674575adf25abe3b4fb7d5e^)" = "3ce581ed0f5660477b5b657fb25fe1006509bd6b"
+          git diff --name-only 3ce581ed0f5660477b5b657fb25fe1006509bd6b HEAD | while IFS= read -r path; do
+            case "$path" in
+              .github/workflows/v4-dot-e04-unequal-continuous-luna-b.yml|scripts/requalification-e04-unequal-continuous-native.mjs|docs/v4-luna-b-e04-unequal-continuous-receipt.md) ;;
+              *) echo "Unexpected production change: $path" >&2; exit 1 ;;
+            esac
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: 'v4-e04-constant-native-close-exact-web-dist'
+          repository: 'riyuewuxing/PhysForge'
+          run-id: 47444960036
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Recover the exact runner CJK collection
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: 'riyuewuxing/PhysForge'
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium, Playwright's actual recording sidecar, and runner fonts
+        run: |
+          set -e
+          mkdir -p artifacts/e04-unequal-continuous
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e04-unequal-continuous/runner-font.txt
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright install ffmpeg
+      - name: Play once in the exact dist; collect native movie, two held native layers and real reset
+        run: node scripts/requalification-e04-unequal-continuous-native.mjs
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e04-unequal-continuous-native-original-${{ github.sha }}
+          path: artifacts/e04-unequal-continuous/
+          if-no-files-found: error
+          retention-days: 14
