@@ -4,6 +4,7 @@ import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveA
 import { verticalDiagram,verticalForceVectors,verticalInitialView,fitVerticalViewport,verticalBoundsFit,type VerticalRole } from './diagram.js';
 import { flightSegmentBox,placeFlightContext,type FlightBox } from './flightContext.js';
 import { placeReleaseInset,releaseInsetGeometry } from './releaseInset.js';
+import { verticalVelocityGlyph } from './velocityGlyph.js';
 import { verticalCircularPresets } from './presets.js';
 import {
   checkInvariants,
@@ -165,7 +166,10 @@ function renderVerticalCanvas(ctx:CanvasRenderingContext2D,s:VerticalCircularSta
       const color=palette[role];ctx.save();ctx.fillStyle=color;ctx.strokeStyle=color;
       ctx.lineWidth=(role==='track'?3.5:role==='contact'||role==='free'?2.5:1.9)*mark;
       if(q.kind==='line'||q.kind==='arrow'){
-        const a=m.toScreen(q.x1,q.y1);let b=m.toScreen(q.x2,q.y2);
+        let a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
+        const velocity=q.kind==='arrow'&&role==='velocity'?verticalVelocityGlyph(a,b,Math.max(5*mark,m.len(.047*Math.max(.4,p.radius))),mark):null;
+        if(q.kind==='arrow'&&role==='velocity'&&!velocity){ctx.restore();continue;}
+        if(velocity){a=velocity.start;b=velocity.end;}
         const force=autoFbd&&layer==='forces'&&q.kind==='arrow'?forceItems.find(f=>f.label===q.label):undefined;
         if(force){
           // Both force toggles share this single physical arrow. Display scale
@@ -179,13 +183,21 @@ function renderVerticalCanvas(ctx:CanvasRenderingContext2D,s:VerticalCircularSta
             reserve(a,{x:a.x,y:b.y},3*mark);reserve({x:a.x,y:b.y},b,3*mark);
           }
         }
-        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+        const dash=velocity?.directionOnly?[5*mark,3*mark]:q.dashed?[5,5]:[];
+        // A small contrast keyline distinguishes a tangent velocity from
+        // the coincident track/trail, without changing its direction/scale.
+        if(velocity){
+          ctx.save();ctx.strokeStyle=paper?'#ffffff':'#101827';ctx.lineWidth=5*mark;
+          ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
+          ctx.lineWidth=2.5*mark;
+        }
+        ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
         reserve(a,b,(q.kind==='arrow'?5:3)*mark);
         if(q.kind==='arrow'){
           const ang=Math.atan2(b.y-a.y,b.x-a.x),length=Math.hypot(b.x-a.x,b.y-a.y);
           const tip=Math.min(10*mark,.45*length);
           if(length>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(ang-.4),b.y-tip*Math.sin(ang-.4));ctx.lineTo(b.x-tip*Math.cos(ang+.4),b.y-tip*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
-          if(q.label){const mag=force?(force.label==='Fᵣ'?s.normalForceN:Math.hypot(force.force.x,force.force.y)):0;const label=force?`${q.label} = ${Math.abs(mag)>=.01?mag.toFixed(2):mag.toExponential(2)} N`:q.label;
+          if(q.label){const mag=force?(force.label==='Fᵣ'?s.normalForceN:Math.hypot(force.force.x,force.force.y)):0;const label=force?`${q.label} = ${Math.abs(mag)>=.01?mag.toFixed(2):mag.toExponential(2)} N`:velocity?.label??q.label;
             labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*20*mark,y:(a.y+b.y)/2-Math.cos(ang)*20*mark,text:label,color,font:`bold ${fontPx}px sans-serif`,height:fontPx+9});}
         }
       }else if(q.kind==='arc'||q.kind==='circle'){

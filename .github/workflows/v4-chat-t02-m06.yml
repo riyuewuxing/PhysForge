@@ -33,8 +33,8 @@ jobs:
       - name: Check actual M06 test discovery and results
         run: |
           mkdir -p artifacts/chat-m06-build
-          pnpm exec vitest run simulations/mech-vertical-circular/engine.test.ts simulations/mech-vertical-circular/flightContext.test.ts simulations/mech-vertical-circular/releaseInset.test.ts --reporter=json --outputFile=artifacts/chat-m06-build/m06-tests.json
-          node -e 'const r=require("./artifacts/chat-m06-build/m06-tests.json"); for(const name of ["engine.test.ts","flightContext.test.ts","releaseInset.test.ts"]){const f=r.testResults.find(x=>x.name.endsWith("/simulations/mech-vertical-circular/"+name)); if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error("M06 actual test discovery or result failure "+name); console.log(name,"actual passed",f.assertionResults.length)}'
+          pnpm exec vitest run simulations/mech-vertical-circular/engine.test.ts simulations/mech-vertical-circular/flightContext.test.ts simulations/mech-vertical-circular/releaseInset.test.ts simulations/mech-vertical-circular/velocityGlyph.test.ts --reporter=json --outputFile=artifacts/chat-m06-build/m06-tests.json
+          node -e 'const r=require("./artifacts/chat-m06-build/m06-tests.json"); for(const name of ["engine.test.ts","flightContext.test.ts","releaseInset.test.ts","velocityGlyph.test.ts"]){const f=r.testResults.find(x=>x.name.endsWith("/simulations/mech-vertical-circular/"+name)); if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error("M06 actual test discovery or result failure "+name); console.log(name,"actual passed",f.assertionResults.length)}'
       - name: Build exact M06 classroom checkpoint under /PhysForge/
         env:
           VITE_BASE_PATH: /PhysForge/

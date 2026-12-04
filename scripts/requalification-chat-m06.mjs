@@ -7,17 +7,21 @@ import {startDistServer,launchBrowser,selectPreset} from './visual-audit.mjs';
 
 // Passive observation of actual Canvas geometry, not a second renderer.
 const installPaint=()=>{
- const proto=CanvasRenderingContext2D.prototype,paints=new WeakMap(),arcs=new WeakMap();
+ const proto=CanvasRenderingContext2D.prototype,paints=new WeakMap(),arcs=new WeakMap(),lines=new WeakMap();
  const isCanvas=c=>c.dataset.testid==='simulation-canvas';
- for(const op of ['fillRect','clearRect','beginPath','arc','fill','stroke','fillText']){
+ for(const op of ['fillRect','clearRect','beginPath','moveTo','lineTo','arc','fill','stroke','fillText']){
   const original=proto[op];
   proto[op]=function(...a){
    if(isCanvas(this.canvas)){
     const c=this.canvas,m=this.getTransform(),b=c.getBoundingClientRect(),sx=b.width/c.width,sy=b.height/c.height;
     const point=(x,y)=>({x:(m.a*x+m.c*y+m.e)*sx,y:(m.b*x+m.d*y+m.f)*sy});
-    if((op==='fillRect'||op==='clearRect')&&a[0]===0&&a[1]===0&&Math.abs(a[2]*m.a-c.width)<2&&Math.abs(a[3]*m.d-c.height)<2)paints.set(c,{balls:[],tracks:[],texts:[]});
+    if((op==='fillRect'||op==='clearRect')&&a[0]===0&&a[1]===0&&Math.abs(a[2]*m.a-c.width)<2&&Math.abs(a[3]*m.d-c.height)<2)paints.set(c,{balls:[],tracks:[],texts:[],velocityStrokes:[]});
     const p=paints.get(c);
-    if(op==='beginPath')arcs.delete(this);
+    if(op==='beginPath'){arcs.delete(this);lines.set(this,[]);}
+    if(op==='moveTo'||op==='lineTo')lines.get(this)?.push(point(a[0],a[1]));
+    if(p&&op==='stroke'&&['#166534','#4ade80'].includes(String(this.strokeStyle).toLowerCase())&&lines.get(this)?.length===2){
+      p.velocityStrokes.push({points:lines.get(this).slice(),dash:this.getLineDash()});
+    }
     if(op==='arc'){
       const [x,y,r,start,end]=a;
       arcs.set(this,{...point(x,y),r:Math.hypot(m.a,m.b)*r*sx,start,end});
@@ -90,11 +94,30 @@ try{
   await page.waitForFunction(t=>window.pfM06Peek()?.state.t>=t,t,{timeout:30000});
   await visible('btn-play-pause').click();await settle();
  };
+ const checkVelocity=(p,tag)=>{
+  const s=p.state,v=p.view,mark=1+Math.max(0,Math.min(.56,(Math.min(v.width/1600,v.height/850)-1)*.4));
+  const ppm=.24*Math.min(v.width,v.height)*v.scale,ox=p.expected.x,oy=p.expected.y;
+  const speed=Math.hypot(s.vx,s.vy),scale=.55*spec.R/Math.max(1,Math.sqrt(9.8*spec.R),speed,spec.v0);
+  if(speed<=1e-12){
+    assert.ok(!p.paint.texts.some(q=>q.t==='v'||q.t==='v（方向，非比例）'),tag+' invented zero-speed label');
+    return {kind:'zero',speed};
+  }
+  const dx=scale*s.vx*ppm,dy=-scale*s.vy*ppm,len=Math.hypot(dx,dy);
+  const short=len<p.ball.r+14*mark,offset=short?p.ball.r+3*mark:0,drawLen=short?22*mark:len;
+  const a={x:ox+dx/len*offset,y:oy+dy/len*offset},b={x:ox+dx/len*(offset+drawLen),y:oy+dy/len*(offset+drawLen)};
+  const hit=p.paint.velocityStrokes.find(q=>Math.hypot(q.points[0].x-a.x,q.points[0].y-a.y)<2&&Math.hypot(q.points[1].x-b.x,q.points[1].y-b.y)<2);
+  assert.ok(hit,tag+' missing real velocity shaft '+JSON.stringify({speed,a,b,strokes:p.paint.velocityStrokes}));
+  assert.equal(hit.dash.length>0,short,tag+' velocity style semantics');
+  const label=short?'v（方向，非比例）':'v';
+  assert.ok(p.paint.texts.some(q=>q.t===label),tag+' missing explicit velocity legend');
+  return {kind:short?'direction-only':'proportional',speed,trueLength:len,drawLength:drawLen,ballRadius:p.ball.r,stroke:hit};
+ };
  const snap=async tag=>{
   const p=await peek();assert.ok(p?.ball,tag+' missing painted physical point');
   near(p.ball.x,p.expected.x,2,tag+' point x');near(p.ball.y,p.expected.y,2,tag+' point y');
+  const velocity=checkVelocity(p,tag);
   const f=tag+'.png';report.photos[f]=hash(await page.screenshot({path:out+'/'+f}));
-  const labels=p.paint.texts.filter(q=>/^(O$|R$|θ|v$|N$|Fᵣ$|mg$|脱轨|局部视野)/u.test(q.t));
+  const labels=p.paint.texts.filter(q=>/^(O$|R$|θ|v$|v（方向，非比例）$|N$|Fᵣ$|mg$|脱轨|局部视野)/u.test(q.t));
   const ball={l:p.ball.x-p.ball.r,r:p.ball.x+p.ball.r,u:p.ball.y-p.ball.r,b:p.ball.y+p.ball.r,t:'point'};
   const issues=[];
   for(const q of [ball,...labels]){
@@ -103,7 +126,7 @@ try{
   }
   for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++)if(overlaps(labels[i],labels[j]))issues.push([labels[i].t,labels[j].t]);
   assert.ok(!issues.some(x=>x[0]==='point'),tag+' physical point clipped/covered '+JSON.stringify(issues));
-  return {...p,labels,issues,file:f};
+  return {...p,labels,issues,velocity,file:f};
  };
  const setTheme=async target=>{
   if(await page.locator('html').getAttribute('data-theme')===target)return;
