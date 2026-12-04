@@ -1,0 +1,80 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-dynamic-equilibrium",
+  "preset": "dead-knot-triangle",
+  "onlyThisPreset": true,
+  "before": 107,
+  "after": 108,
+  "total": 258,
+  "exactProduct": "36450da652502bbd3c480d69d77ba37f55e88297",
+  "exactSharedStageBlob": "b19644c33854eefbac52a96d76d4d4052efe33f6",
+  "subagentStopped": "dfddb266cf4894f75fc562be198d80e667ceeb27",
+  "A": {
+    "scope": "Two physical rope geometry lines attach to one knot plus a vertical equivalent load arrow. This preset is mathematical quasi-static, no claim of a third physical rope/rigging.",
+    "nativeWorkbench": 15901565066,
+    "actualCompactStory1": 15901565066,
+    "offlineFile": 15901565066
+  },
+  "B": {
+    "originals": [
+      15847759603,
+      15847193879
+    ],
+    "scope": "Existing real four-size positions and current compact unique two-rope story."
+  },
+  "C": {
+    "gN": 19.6,
+    "branch": "At α65°, β−30° infeasible, β−25° singular, β−24° finite positive. Actual forces 1025.961/1017.833N, residual 3.55e−14.",
+    "independentPush": "Actual handle 37→17→limit−30; force triangle closes and topology two ropes, not real rig guidance."
+  },
+  "D": {
+    "priorPhysicalSweep": "297 real decoded 1920×1080 original frames solely for geometric morphology",
+    "priorTelemetryHold": 15900891299,
+    "actualAligned": [
+      47449614193,
+      15900448773
+    ],
+    "actualRows": 40,
+    "realAtomicallyComparedRows": 37,
+    "deltaDomAndPlotS": [
+      0,
+      0
+    ],
+    "maxFormulaRound": [
+      0.04960443436365125,
+      0.004916606059843787,
+      0.004931729558721898
+    ],
+    "zip": "b02e1beeea422f5acccb248fa9ed88b46afea9f599d46a4b1ca8951df9cdb027"
+  },
+  "E": {
+    "actualLatestPrint": [
+      47450145745,
+      15901766841
+    ],
+    "sha": "43a81a95345d3f2003eb0ecd66ce1fb3ce5191263565d639849c5fd55b8f7efa",
+    "ropeClearancePx": [
+      19.672787143764168,
+      13.083272837734537
+    ],
+    "nearbyTriangleGapPx": 6.7806396484375,
+    "curveLabels": "Native 900×860, left graph true endpoints and labels T1/T2. Root actually examined source recovery screenshot and final native print. Physical solid lines/curves/axes retained exactly."
+  },
+  "F": {
+    "realStableLayersAndReset": [
+      47446721477,
+      15901565066
+    ],
+    "fourLayersExactRestore": true,
+    "offlineFileRealNative": true,
+    "generatedStoryNamedReturn": true,
+    "readouts": "No drive changes when paused or scrub. Previously signed active-pulley remains on same per-frame rule."
+  },
+  "G": {
+    "physicalSourceUnchanged": true,
+    "scoped": "Dead-knot autoSweep display clock and exact stock worksheet annotation only, no history cadence change. Tests include other five complete SVG and TikZ plus edited custom byte equal.",
+    "hardware": "NOT_RUN",
+    "BYOK": "NOT_RUN",
+    "L3": "PENDING"
+  }
+}
