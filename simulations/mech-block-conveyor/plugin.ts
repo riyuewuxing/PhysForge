@@ -227,12 +227,34 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
           }
         }
       }else if(q.kind==='polyline'){
+        // Paint the material inside the exact contact outline; do not add rollers
+        // or physical endpoints to the unwrapped infinite-support schematic.
+        if(role==='support'&&layer==='carrier'&&q.points.length===4){
+          const points=q.points.map(p=>m.toScreen(p.x,p.y));
+          const top=points[0],bottom=points[1],belt=p.systemMode==='conveyor';
+          const body=ctx.createLinearGradient(top.x,top.y,bottom.x,bottom.y);
+          const stops=belt
+            ?(paper?['#dce5ec','#b0becb','#e4e9ef']:['#526171','#263442','#40505e'])
+            :(paper?['#f4dfbd','#d4b58a','#b58a58']:['#b18b55','#725331','#9a7546']);
+          body.addColorStop(0,stops[0]);body.addColorStop(.45,stops[1]);body.addColorStop(1,stops[2]);
+          ctx.beginPath();points.forEach((c,j)=>{if(j===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});ctx.closePath();
+          ctx.fillStyle=body;ctx.fill();ctx.fillStyle=color;
+        }
         ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();q.points.forEach((p,i)=>{const c=m.toScreen(p.x,p.y);if(i===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});if(q.closed)ctx.closePath();ctx.stroke();
       }else if(q.kind==='circle'){
         const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,Math.max(2*mark,m.len(q.r)),0,Math.PI*2);if(q.fill)ctx.fill();else ctx.stroke();
       }else if(q.kind==='block'){
         const c=m.toScreen(q.cx,q.cy);ctx.translate(c.x,c.y);ctx.rotate(-(q.angleDeg??0)*Math.PI/180);
-        ctx.globalAlpha=.25;ctx.fillRect(-m.len(q.width)/2,-m.len(q.height)/2,m.len(q.width),m.len(q.height));ctx.globalAlpha=1;ctx.strokeRect(-m.len(q.width)/2,-m.len(q.height)/2,m.len(q.width),m.len(q.height));
+        const w=m.len(q.width),h=m.len(q.height);
+        // The block stays at its original schematic dimensions and contact
+        // plane. A bounded tonal gradient gives the small silhouette depth
+        // without a glow or shadow outside its measured geometry.
+        const material=ctx.createLinearGradient(0,-h/2,0,h/2);
+        material.addColorStop(0,paper?'#d2edf9':'#3c91b9');
+        material.addColorStop(.35,paper?'#a2d5e9':'#24658b');
+        material.addColorStop(1,paper?'#77b7d2':'#17435d');
+        ctx.fillStyle=material;ctx.fillRect(-w/2,-h/2,w,h);ctx.fillStyle=color;
+        ctx.strokeRect(-w/2,-h/2,w,h);
         if(q.label){
           // Keep the actual world-space block dimensions; an external label is
           // preferable to artificially widening a point-mass contact schematic.
