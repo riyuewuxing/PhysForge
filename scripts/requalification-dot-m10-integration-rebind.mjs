@@ -9,8 +9,8 @@ function computeLagrangePointsOracle(q) {
   const x1 = -q;
   const x2 = 1 - q;
   const dPhi = (x) => {
-    const dx1 = x1 - x;
-    const dx2 = x2 - x;
+    const dx1 = x - x1;
+    const dx2 = x - x2;
     return x - (1 - q) * dx1 / Math.abs(dx1)**3 - q * dx2 / Math.abs(dx2)**3;
   };
   const bisect = (a, b) => {

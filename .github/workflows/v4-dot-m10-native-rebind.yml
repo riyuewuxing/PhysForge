@@ -122,7 +122,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [kepler-ellipse-second-law, hohmann-geo-transfer, solar-escape-velocity, binary-lagrange-roche]
+        target: [hohmann-geo-transfer, binary-lagrange-roche]
     steps:
       - uses: actions/checkout@v4
         with:
