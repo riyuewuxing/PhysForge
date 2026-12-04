@@ -48,6 +48,13 @@ export function b4AtwoodTypography(width:number,height:number){
   };
 }
 
+/** Display rounding only; preserve sign wherever the two-decimal reading
+ * resolves nonzero and do not change the simulated or plotted value. */
+export function b4RoundedLargeClassroomVelocity(velocity:number):string {
+  const text=velocity.toFixed(2);
+  return text==='-0.00'?'0.00':text;
+}
+
 interface B4CollisionTypographyParams {
   scenario:string;restitution:number;massRatio:number;friction:number;
 }

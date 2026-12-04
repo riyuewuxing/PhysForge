@@ -2,7 +2,7 @@ import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type 
 import { ensureRapierLoaded } from './rapierLoader.js';
 import { b4CollisionInboardLane, b4MassCaptionBounds, b4PaintedBlockBox, layoutB4ClassroomSpeeds,
   layoutCradleLabels, type B4SpeedLabel, type CradleLabel } from './cradleLabelLayout.js';
-import { b4AtwoodTypography, b4SpringNaturalCamera, b4StockCollisionVelocityPx } from './classroomView.js';
+import { b4AtwoodTypography, b4SpringNaturalCamera, b4StockCollisionVelocityPx, b4RoundedLargeClassroomVelocity } from './classroomView.js';
 import {
   checkInvariants,
   computeObservables,
@@ -458,7 +458,8 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
           // Both signed speed readouts stay outside their mass, away from the rope.
           const x=atwoodType?p.sx+Math.sign(b.x)*(b.halfW*pxPerM+atwoodType.speedGap):p.sx;
           const y=atwoodType?p.sy+atwoodType.speedBaseline:p.sy-b.halfH*pxPerM-10;
-          const text=b.label+(atwoodType?' vᵧ='+b.vy.toFixed(2):' vₓ='+b.vx.toFixed(2))+' m/s';
+          const horizontal=collisionVelocityPx>13?b4RoundedLargeClassroomVelocity(b.vx):b.vx.toFixed(2);
+          const text=b.label+(atwoodType?' vᵧ='+b.vy.toFixed(2):' vₓ='+horizontal)+' m/s';
           if(classroom){
             const body=b4PaintedBlockBox(p.sx,p.sy,b.halfW*pxPerM,b.halfH*pxPerM,b.shape==='ball'?0:b.angle);
             if(p.sx>=0&&p.sx<=viewport.width&&body.bottom>=0&&body.top<=viewport.height){

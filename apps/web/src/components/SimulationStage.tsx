@@ -2170,11 +2170,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
         ctx.restore();
       }
-      // Only the default compact, docked collision view reserves the real
-      // space between the two painted plates. Keep the handle point on m₂.
+      // Default compact keeps its established inboard lane. In the wide
+      // stock e=0 lesson the target stays on the right, so a stable left cue
+      // avoids the right plate without flipping sides during playback.
+      const b4WideInelasticCue=p.meta.id==='builder-mechanics-lab'&&pm.scenario==='elastic-collision'&&
+        pm.restitution===0&&pm.massRatio===2&&pm.friction===0&&vp.width>=1700&&vp.height>=900&&
+        !showThreeRef.current&&scrub===null;
       const collisionReadoutLane=(()=>{
         if(p.meta.id!=='builder-mechanics-lab'||pm.scenario!=='elastic-collision'||!cradleAutomatic||
-          !cradleSafeRef.current?.collisionFixed||!latestRef.current.presentationMode)return undefined;
+          !drawState||(!cradleSafeRef.current?.collisionFixed&&!b4WideInelasticCue)||!latestRef.current.presentationMode)return undefined;
         const bodies=(drawState as SandboxState).bodies;
         const left=bodies.find(b=>b.id==='left-wall'&&!b.dynamic&&b.shape==='box');
         const right=bodies.find(b=>b.id==='right-wall'&&!b.dynamic&&b.shape==='box');
@@ -2196,7 +2200,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         ctx.textBaseline='middle';ctx.font='bold 12px sans-serif';
         const hover=ctx.measureText(mass.label);
         ctx.restore();
-        return layoutB4CollisionMassCaption(collisionReadoutLane,anchor.x,anchor.y,vp.height,idle,hover,balls);
+        return layoutB4CollisionMassCaption(collisionReadoutLane,anchor.x,anchor.y,vp.height,idle,hover,balls,b4WideInelasticCue?"left":"right");
       })();
       const collisionHostObstacles=collisionMassCaption?.obstacles.map(b=>({x:b.left,y:b.top,width:b.right-b.left,height:b.bottom-b.top}));
       // The S02 readout is screen-space, not world-space. Keep it below the

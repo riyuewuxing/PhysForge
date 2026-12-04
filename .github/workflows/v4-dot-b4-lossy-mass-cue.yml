@@ -1,0 +1,79 @@
+name: V4 B4 stock e=0 inboard mass cue and rounded speed
+on:
+  push:
+    branches: [cloud/verify-dot-b4-lossy-mass-cue]
+    paths:
+      - 'scripts/requalification-b4-lossy-mass-cue.mjs'
+      - 'simulations/mech-free-sandbox/b4CollisionTypography.test.ts'
+      - '.github/workflows/v4-dot-b4-lossy-mass-cue.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  b4-pair:
+    if: github.ref == 'refs/heads/cloud/verify-dot-b4-lossy-mass-cue'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Scoped mass cue and typography contracts
+        run: |
+          mkdir -p artifacts/v4-b4-lossy-mass-cue
+          pnpm exec vitest run simulations/mech-free-sandbox/b4CollisionTypography.test.ts simulations/mech-free-sandbox/b4CollisionWallLabels.test.ts simulations/mech-free-sandbox/cradleLabelLayout.test.ts --reporter=json --outputFile=artifacts/v4-b4-lossy-mass-cue/vitest.json
+          node -e 'const r=require("./artifacts/v4-b4-lossy-mass-cue/vitest.json");if(!r.success||r.numFailedTests||r.numPassedTests!==15) process.exit(1);console.log("actual scoped tests",r.numPassedTests)'
+          pnpm --filter @physforge/web typecheck
+      - id: pages
+        name: Build exact stock candidate
+        run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-b4-luna-a-pair
+          repository: riyuewuxing/PhysForge
+          run-id: 47403167814
+          github-token: ${{ github.token }}
+          path: artifacts/b4-pair-before
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - id: browser
+        name: Prepare verified runner CJK and browser
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{file}\n' 'Noto Sans CJK SC' | tee artifacts/v4-b4-lossy-mass-cue/runner-cjk.txt
+          grep -Fqx "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc" artifacts/v4-b4-lossy-mass-cue/runner-cjk.txt
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real 4K projection subject inks and compact exact unchanged readbacks
+        timeout-minutes: 4
+        run: |
+          node --check scripts/requalification-b4-lossy-mass-cue.mjs
+          node scripts/requalification-b4-lossy-mass-cue.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b4-lossy-mass-cue
+          path: artifacts/v4-b4-lossy-mass-cue/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.pages.outcome == 'success'
+        with:
+          name: v4-b4-lossy-mass-cue-dist
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 14
