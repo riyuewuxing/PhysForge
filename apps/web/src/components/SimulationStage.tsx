@@ -99,6 +99,7 @@ import {
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
 import { fitPendulumPresentation } from '../stage/pendulumPresentation.js';
 import { fitNewtonPresentation, newtonPresentationChrome } from '../stage/o01NewtonPresentation.js';
+import { wideFlatContactCaptionFont } from '../../../../simulations/optics-wave-interference/flatContactCaptions.js';
 import { nextW01SlopeLineage } from '../stage/w01SlopeLineage.js';
 import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
 import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
@@ -2234,10 +2235,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         })() : undefined;
       // A flat O01 contact keeps its physical camera. Only its compact direct
       // header captions see measured title/panel/controls rectangles.
-      const o01FlatContactChrome=p.meta.id==='optics-wave-interference'&&pm.mode==='thin-film-wedge'&&
+      const o01DirectFlatContact=p.meta.id==='optics-wave-interference'&&pm.mode==='thin-film-wedge'&&
         pm.wedgeAngleDeg===0&&pm.defectMode==='flat'&&latestRef.current.presentationMode&&
         latestRef.current.activeFrameId==='ground'&&!requestedStoryDeckRef.current&&!userTransformedViewRef.current&&
-        !showThreeRef.current&&scrub===null&&window.innerWidth>window.innerHeight&&window.innerWidth<=1280&&window.innerHeight<=720
+        !showThreeRef.current&&scrub===null&&window.innerWidth>window.innerHeight;
+      const o01FlatContactWideFont=o01DirectFlatContact&&!masked
+        ? wideFlatContactCaptionFont(window.innerWidth,window.innerHeight):undefined;
+      const o01FlatContactChrome=o01DirectFlatContact&&window.innerWidth<=1280&&window.innerHeight<=720
         ? (() => {
           const b=canvas.getBoundingClientRect(),shell=canvas.closest<HTMLElement>('[data-testid="app-shell"]');
           if(!shell||shell.dataset.appMode!=='stage'||shell.dataset.lessonSegment!==undefined||b.width<=0||b.height<=0)return undefined;
@@ -2288,6 +2292,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
           ...(o01FlatContactChrome ? { o01FlatContactChrome } : {}),
+          ...(o01FlatContactWideFont ? { o01FlatContactWideFont } : {}),
           ...(inductionFallbackLabels ? { inductionFallbackLabels } : {}),
           ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
           ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||m07HandleLayout>1)?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);

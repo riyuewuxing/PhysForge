@@ -3,6 +3,12 @@ import { resolveLabelBoxes, type CanvasLabel, type LabelObstacle, type Viewport 
 type Box={left:number;top:number;right:number;bottom:number};
 type Glyph={x:number;y:number;ink:Box};
 export type FlatContactChrome={title:Box;other:readonly Box[]};
+/** Fullscreen CSS dimensions, not DPR-scaled backing pixels. A compact
+ * teaching view keeps its previously measured 12px placement unchanged. */
+export function wideFlatContactCaptionFont(width:number,height:number):number|undefined {
+  if(width<1700||height<960||width<=height)return undefined;
+  return Math.round(16+(Math.max(0,Math.min(2160,height)-1080))*8/1080);
+}
 export const flatContactCaptionIds={contact:'flat-contact-title',angle:'flat-contact-angle',pattern:'wedge-pattern'} as const;
 
 type HeaderRoles={contact:Glyph;angle:Glyph;pattern:Glyph};

@@ -294,14 +294,16 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     const newton=p.mode==='newtons-rings'
       ? (viewport as Viewport & { o01NewtonClassroom?: { fontPx: number; obstacles: readonly LabelObstacle[] } }).o01NewtonClassroom
       : undefined;
-    const flatContactChrome=isFlatWedgeContact(p)
-      ? (viewport as Viewport & { o01FlatContactChrome?: FlatContactChrome }).o01FlatContactChrome
+    const flatContactPresentation=isFlatWedgeContact(p)
+      ? viewport as Viewport & { o01FlatContactChrome?: FlatContactChrome; o01FlatContactWideFont?:number }
       : undefined;
+    const flatContactChrome=flatContactPresentation?.o01FlatContactChrome;
+    const flatContactWideFont=flatContactPresentation?.o01FlatContactWideFont;
     let flatApparatusTop=Infinity,flatPatternTop=Infinity;
-    const labelFont=newton?.fontPx??12,labelH=Math.ceil(labelFont)+3;
+    const labelFont=newton?.fontPx??flatContactWideFont??12,labelH=Math.ceil(labelFont)+3;
     const obstacles: LabelObstacle[]=newton?[...newton.obstacles]:[];
     const labelPixel=(id:string,x:number,y:number,text:string,color=ink)=>{
-      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(newton?{height:labelH}:{})});
+      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(newton||flatContactWideFont?{height:labelH}:{})});
     };
     const label=(id:string,x:number,y:number,text:string,color=ink)=>{const q=m.toScreen(x,y);labelPixel(id,q.x,q.y,text,color);};
     const exclude=(x0:number,y0:number,x1:number,y1:number,padX=2,padY=2)=>{
