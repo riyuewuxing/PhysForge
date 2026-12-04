@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
 import { incline,world,blockCenter,contactDiagram,contactInitialView,contactBoundsFit,fitContactViewport,drawRelativeVelocityBand,type ContactRole } from './diagram.js';
 import {
@@ -199,30 +199,40 @@ function renderContactCanvas(ctx:CanvasRenderingContext2D,s:BlockConveyorState,p
     const covered=autoFbd&&magnitude>=Math.max(mg,magnitude)*1e-6;
     const d=contactDiagram(s,p,covered),m=createWorldMapper(vp),paper=vp.theme==='projector';
     const colors:Record<ContactRole,string>=paper?{support:'#334155',block:'#0369a1',trace:'#9d174d',velocity:'#166534',friction:'#9d174d',ink:'#0f172a',event:'#b91c1c'}:{support:'#94a3b8',block:'#38bdf8',trace:'#f472b6',velocity:'#4ade80',friction:'#fbbf24',ink:'#e2e8f0',event:'#fb7185'};
+    // CSS viewport scale, not device pixel ratio: projector and UHD need readable marks.
+    const mark=classroomMarkScale(vp.width,vp.height);
+    const fontPx=Math.round(13*mark),head=9*mark;
     const labels:CanvasLabel[]=[];
     for(const [i,{primitive:q,role,layer}] of d.items.entries()){
       if(!layers.has(layer))continue;
-      const color=colors[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=role==='trace'?5:2;
+      const color=colors[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=(role==='trace'?5:2)*mark;
       if(q.kind==='line'||q.kind==='arrow'){
         const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
         ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
         if(q.kind==='arrow'){
           const ang=Math.atan2(b.y-a.y,b.x-a.x);
-          if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-9*Math.cos(ang-.4),b.y-9*Math.sin(ang-.4));ctx.lineTo(b.x-9*Math.cos(ang+.4),b.y-9*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
+          const length=Math.hypot(b.x-a.x,b.y-a.y);
+          if(length>2){const tip=Math.min(head,length*.45);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(ang-.4),b.y-tip*Math.sin(ang-.4));ctx.lineTo(b.x-tip*Math.cos(ang+.4),b.y-tip*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
           if(q.label){
             const blockFriction=role==='friction'&&q.label.startsWith('f₁');
-            const normal=incline(p),gap=m.len(.21)+14;
-            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+(blockFriction?-Math.sin(normal)*gap:Math.sin(ang)*17),y:(a.y+b.y)/2-(blockFriction?Math.cos(normal)*gap:Math.cos(ang)*17),text:q.label,color,font:'bold 13px sans-serif'});
+            const normal=incline(p),gap=m.len(.21)+fontPx+3;
+            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+(blockFriction?-Math.sin(normal)*gap:Math.sin(ang)*(fontPx+4)),y:(a.y+b.y)/2-(blockFriction?Math.cos(normal)*gap:Math.cos(ang)*(fontPx+4)),text:q.label,color,font:`bold ${fontPx}px sans-serif`});
           }
         }
       }else if(q.kind==='polyline'){
         ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();q.points.forEach((p,i)=>{const c=m.toScreen(p.x,p.y);if(i===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});if(q.closed)ctx.closePath();ctx.stroke();
       }else if(q.kind==='circle'){
-        const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,Math.max(2,m.len(q.r)),0,Math.PI*2);if(q.fill)ctx.fill();else ctx.stroke();
+        const c=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(c.x,c.y,Math.max(2*mark,m.len(q.r)),0,Math.PI*2);if(q.fill)ctx.fill();else ctx.stroke();
       }else if(q.kind==='block'){
         const c=m.toScreen(q.cx,q.cy);ctx.translate(c.x,c.y);ctx.rotate(-(q.angleDeg??0)*Math.PI/180);
         ctx.globalAlpha=.25;ctx.fillRect(-m.len(q.width)/2,-m.len(q.height)/2,m.len(q.width),m.len(q.height));ctx.globalAlpha=1;ctx.strokeRect(-m.len(q.width)/2,-m.len(q.height)/2,m.len(q.width),m.len(q.height));
-      }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});}
+        if(q.label){
+          // Keep the actual world-space block dimensions; an external label is
+          // preferable to artificially widening a point-mass contact schematic.
+          const gap=m.len(q.height/2)+fontPx;
+          labels.push({id:'block-'+i,x:c.x-Math.sin(incline(p))*gap,y:c.y-Math.cos(incline(p))*gap,text:q.label,color:colors.ink,font:`bold ${fontPx}px sans-serif`});
+        }
+      }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:`${fontPx}px sans-serif`});}
       ctx.restore();
     }
     if(sharedLabels)sharedLabels.push(...labels);
