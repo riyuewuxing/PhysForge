@@ -1,0 +1,53 @@
+{
+  "source": "6b8f95922d867465b245e316750bbd58cbbddfb7",
+  "pin": {
+    "archiveRun": 47444960036,
+    "archiveId": 15898688793,
+    "archiveSha256": "94bce7dc2b05154bf72c9fed74d9a8344ab75e02273e8c11336ca786bef040e2",
+    "source": "3ce581ed0f5660477b5b657fb25fe1006509bd6b",
+    "harness": "1fa29b20f958ebb70674575adf25abe3b4fb7d5e",
+    "run": "47444960036",
+    "files": 646,
+    "indexSha256": "fb797a4700fff19e27b27f1e23fb5a15de61c18c5b1947beb4f0b83e3ddabc41",
+    "distSha256": "15a858d681082a3ff7e217cde00835fb22a493238d15060290a944306037de47"
+  },
+  "model": "em-induction-double-rod",
+  "preset": "unequal-double-rod-momentum",
+  "viewport": [
+    1280,
+    720
+  ],
+  "scope": "one native play/pause, two held independently restored layers, theme, reset; no old route replay",
+  "errors": [],
+  "requests": [],
+  "result": {
+    "native-continuous-play-and-pause": "RED_PRESERVE"
+  },
+  "red": [
+    {
+      "key": "native-continuous-play-and-pause",
+      "error": "page.goto: url: expected string, got object\n    at filmOne (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e04-unequal-continuous-native.mjs:170:10)\n    at /home/runner/work/PhysForge/PhysForge/scripts/requalification-e04-unequal-continuous-native.mjs:310:58\n    at phase (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e04-unequal-continuous-native.mjs:30:12)\n    at /home/runner/work/PhysForge/PhysForge/scripts/requalification-e04-unequal-continuous-native.mjs:310:8"
+    },
+    {
+      "key": "native-video-file",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(b.length>20000)\n"
+    }
+  ],
+  "files": {
+    "stopped-native-continuous-play-and-pause.png": {
+      "sha256": "3878570f4a62a0d65f57cf1754e0269e56ec797f4e36e26b44c172eb6e800401",
+      "bytes": 4254,
+      "kind": "original full native viewport PNG"
+    }
+  },
+  "browser": "158.0.8127.88",
+  "status": "RED_NATIVE_PARTIAL_PRESERVE",
+  "build": {
+    "source": "3ce581ed0f5660477b5b657fb25fe1006509bd6b",
+    "harness": "1fa29b20f958ebb70674575adf25abe3b4fb7d5e",
+    "run": "47444960036",
+    "files": 646,
+    "indexSha256": "fb797a4700fff19e27b27f1e23fb5a15de61c18c5b1947beb4f0b83e3ddabc41",
+    "distSha256": "15a858d681082a3ff7e217cde00835fb22a493238d15060290a944306037de47"
+  }
+}

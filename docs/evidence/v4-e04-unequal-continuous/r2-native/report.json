@@ -1,0 +1,1843 @@
+{
+  "source": "f9cd97d7d6f8f1dba1b4db64ce08d3fc6fc01d7f",
+  "pin": {
+    "archiveRun": 47444960036,
+    "archiveId": 15898688793,
+    "archiveSha256": "94bce7dc2b05154bf72c9fed74d9a8344ab75e02273e8c11336ca786bef040e2",
+    "source": "3ce581ed0f5660477b5b657fb25fe1006509bd6b",
+    "harness": "1fa29b20f958ebb70674575adf25abe3b4fb7d5e",
+    "run": "47444960036",
+    "files": 646,
+    "indexSha256": "fb797a4700fff19e27b27f1e23fb5a15de61c18c5b1947beb4f0b83e3ddabc41",
+    "distSha256": "15a858d681082a3ff7e217cde00835fb22a493238d15060290a944306037de47"
+  },
+  "model": "em-induction-double-rod",
+  "preset": "unequal-double-rod-momentum",
+  "viewport": [
+    1280,
+    720
+  ],
+  "scope": "one native play/pause, two held independently restored layers, theme, reset; no old route replay",
+  "errors": [],
+  "requests": [],
+  "result": {
+    "native-continuous-play-and-pause": "SCOPED_ASSERTED_AWAITING_RAW_REVIEW",
+    "held-current-layer-off-on": "SCOPED_ASSERTED_AWAITING_RAW_REVIEW",
+    "held-rails-field-layer-off-on": "SCOPED_ASSERTED_AWAITING_RAW_REVIEW",
+    "same-held-light-marks-and-trusted-reset": "SCOPED_ASSERTED_AWAITING_RAW_REVIEW"
+  },
+  "red": [],
+  "files": {
+    "00-paused-stock-direct-canvas.png": {
+      "sha256": "f074bc85fb0fd7309d0d005bdf37de09e5aeed7147f8316198a2646b70c2be9c",
+      "bytes": 710610,
+      "kind": "original direct canvas serialization, not composited locator screenshot"
+    },
+    "00-paused-stock-native-viewport.png": {
+      "sha256": "614912c7c09c4338592345c1f71ed01216e526226a37e0f936520f073d124fb4",
+      "bytes": 527776,
+      "kind": "original full native viewport PNG"
+    },
+    "01-paused-after-4p3-native-viewport.png": {
+      "sha256": "2ef06fd3ef7ad111d4549bc51a8d31683beff39c626ed94c7416ecb46e6b8c7e",
+      "bytes": 524014,
+      "kind": "original full native viewport PNG"
+    },
+    "actual-unequal-native-raf-trace.json": {
+      "sha256": "bc223af261db6ab3a35fb44b5648839dfb3f6e0b4f48110e65b5a8fcba11d19c",
+      "bytes": 1191051,
+      "kind": "native telemetry raw JSON plus noted relationships"
+    },
+    "actual-scope-clock-witness.json": {
+      "sha256": "1b96059257c4b0e87bb48befe43bcf0a550d1843245f453e34f62954b028a617",
+      "bytes": 26209,
+      "kind": "native telemetry raw JSON plus noted relationships"
+    },
+    "layer-current-before.png": {
+      "sha256": "92057de3a1fd3f8df87c735f5e55d3513de98558924c5b4fd7317da8b5c63a82",
+      "bytes": 701107,
+      "kind": "original direct canvas serialization, not composited locator screenshot"
+    },
+    "layer-current-off.png": {
+      "sha256": "f1634c521b1fa5a4b81f65e4001f4326e84acb451adac31f12aa4a2341d8d015",
+      "bytes": 697299,
+      "kind": "original direct canvas serialization, not composited locator screenshot"
+    },
+    "layer-current-restored.png": {
+      "sha256": "92057de3a1fd3f8df87c735f5e55d3513de98558924c5b4fd7317da8b5c63a82",
+      "bytes": 701107,
+      "kind": "original direct canvas serialization, not composited locator screenshot"
+    },
+    "layer-field-rails-before.png": {
+      "sha256": "92057de3a1fd3f8df87c735f5e55d3513de98558924c5b4fd7317da8b5c63a82",
+      "bytes": 701107,
+      "kind": "original direct canvas serialization, not composited locator screenshot"
+    },
+    "layer-field-rails-off.png": {
+      "sha256": "3fe50569d27c05212624da5e8d75e585f71458dbb77dfc47b3fc80518812db9b",
+      "bytes": 690883,
+      "kind": "original direct canvas serialization, not composited locator screenshot"
+    },
+    "layer-field-rails-restored.png": {
+      "sha256": "92057de3a1fd3f8df87c735f5e55d3513de98558924c5b4fd7317da8b5c63a82",
+      "bytes": 701107,
+      "kind": "original direct canvas serialization, not composited locator screenshot"
+    },
+    "same-held-projector-marks-direct-canvas.png": {
+      "sha256": "8951ed92bcdacb09e3935a8ab35170f57586a365ff2be58c9e30a8915b745c9d",
+      "bytes": 98802,
+      "kind": "original direct canvas serialization, not composited locator screenshot"
+    },
+    "same-held-projector-native-viewport.png": {
+      "sha256": "94f2754e69173bc7f1a09bb3b255b8fd5702f469e97a5bdecdb489d3dfb0f4b3",
+      "bytes": 140209,
+      "kind": "original full native viewport PNG"
+    },
+    "trusted-reset-stock-native-viewport.png": {
+      "sha256": "62d2e607fd6ddc9f246f9f474de78813354f7ecf9647c1fc91417d62d16e39cb",
+      "bytes": 138262,
+      "kind": "original full native viewport PNG"
+    },
+    "unequal-native-1280x720-original.webm": {
+      "sha256": "629d8a926a9238dbafe5bbe4c8199a9e3b581d130fea0bb81e86e94fb292873c",
+      "bytes": 1755073,
+      "kind": "untrimmed Chromium Playwright native recording, not reencoded or synthesized"
+    }
+  },
+  "browser": "158.0.8127.88",
+  "status": "SCOPED_RECORDING_AND_LAYERS_AWAITING_ORIGINAL_REVIEW",
+  "build": {
+    "source": "3ce581ed0f5660477b5b657fb25fe1006509bd6b",
+    "harness": "1fa29b20f958ebb70674575adf25abe3b4fb7d5e",
+    "run": "47444960036",
+    "files": 646,
+    "indexSha256": "fb797a4700fff19e27b27f1e23fb5a15de61c18c5b1947beb4f0b83e3ddabc41",
+    "distSha256": "15a858d681082a3ff7e217cde00835fb22a493238d15060290a944306037de47"
+  },
+  "initial": {
+    "deepLinkApplied": true,
+    "selected": "unequal-double-rod-momentum",
+    "ui": "paused t=0; long rod already has physical v1=4 m/s",
+    "clock": {
+      "t": 0,
+      "rodMode": "double",
+      "x1": 1.5,
+      "x2": 0.3,
+      "v1": 4,
+      "v2": 0,
+      "current": 2.88,
+      "railWidth": 1.2,
+      "railWidth2": 0.6,
+      "magneticB": 1.5
+    },
+    "direct": {
+      "rawSHA256": "c1baf3a2b8a8556a313066c5df6e10d575c2c992f98f77597b2b6c270fb21496",
+      "rawBytes": 3311616,
+      "rect": [
+        49,
+        49,
+        1232,
+        672,
+        1232,
+        672
+      ],
+      "s": {
+        "t": 0,
+        "rodMode": "double",
+        "x1": 1.5,
+        "x2": 0.3,
+        "v1": 4,
+        "v2": 0,
+        "current": 2.88,
+        "railWidth": 1.2,
+        "railWidth2": 0.6,
+        "magneticB": 1.5
+      },
+      "view": {
+        "width": 1232,
+        "height": 672,
+        "scale": 1.1780753968253967,
+        "offsetX": -78.40000000000002,
+        "offsetY": -70.56,
+        "bounds": {
+          "left": 55.49999999999994,
+          "right": 896.5,
+          "top": 60.44,
+          "bottom": 419.44
+        },
+        "safe": {
+          "left": 30,
+          "right": 931,
+          "top": 28,
+          "bottom": 486
+        }
+      },
+      "paint": {
+        "rods": [
+          [
+            299,
+            196.44,
+            311,
+            334.44
+          ],
+          [
+            527,
+            139.44,
+            539,
+            391.44
+          ]
+        ],
+        "marks": 21,
+        "current": [
+          [
+            [
+              533,
+              300.44
+            ],
+            [
+              533,
+              239.07999999999998
+            ]
+          ],
+          [
+            [
+              305,
+              230.44
+            ],
+            [
+              305,
+              291.8
+            ]
+          ],
+          [
+            [
+              327,
+              322.44
+            ],
+            [
+              388.36,
+              322.44
+            ]
+          ],
+          [
+            [
+              511,
+              151.44
+            ],
+            [
+              449.64,
+              151.44
+            ]
+          ]
+        ],
+        "labels": [
+          {
+            "text": "B = 1.5 T · 垂直纸面向里",
+            "font": "600 14px system-ui, sans-serif",
+            "color": "#94a3b8",
+            "box": [
+              391.7799682617187,
+              66.080625,
+              561.2200927734375,
+              82.080625
+            ]
+          },
+          {
+            "text": "不同杆长 · 连接线为示意",
+            "font": "600 14px system-ui, sans-serif",
+            "color": "#94a3b8",
+            "box": [
+              398.4671020507812,
+              116.08062499999998,
+              553.532958984375,
+              132.080625
+            ]
+          },
+          {
+            "text": "I = 2.88 A",
+            "font": "600 16px system-ui, sans-serif",
+            "color": "#fbbf24",
+            "box": [
+              376.03515625,
+              395.59625,
+              463.58203125,
+              407.59625
+            ]
+          },
+          {
+            "text": "F安 = 5.18 N",
+            "font": "600 17px system-ui, sans-serif",
+            "color": "#ff8177",
+            "box": [
+              397.2163543701172,
+              278.361875,
+              511.7724609375,
+              295.361875
+            ]
+          },
+          {
+            "text": "F安₂ = 2.59 N",
+            "font": "600 14px system-ui, sans-serif",
+            "color": "#f9a8d4",
+            "box": [
+              300.20671020507814,
+              163.080625,
+              400.7964929199219,
+              177.080625
+            ]
+          }
+        ]
+      },
+      "plot": {
+        "raw": {
+          "t": 0,
+          "a": 4,
+          "b": 0
+        },
+        "n": 1,
+        "a": "v1",
+        "b": "v2",
+        "units": "shared"
+      },
+      "theme": "chalkboard",
+      "original": {
+        "sha256": "f074bc85fb0fd7309d0d005bdf37de09e5aeed7147f8316198a2646b70c2be9c",
+        "bytes": 710610,
+        "kind": "original direct canvas serialization, not composited locator screenshot"
+      }
+    },
+    "photo": {
+      "sha256": "614912c7c09c4338592345c1f71ed01216e526226a37e0f936520f073d124fb4",
+      "bytes": 527776,
+      "kind": "original full native viewport PNG"
+    }
+  },
+  "held": {
+    "s": {
+      "t": 4.379166666666738,
+      "rodMode": "double",
+      "x1": 10.043494901246353,
+      "x2": 9.273171765420296,
+      "v1": 1.3711229559885387,
+      "v2": 2.6288770440114577,
+      "current": 0.04081279246762311,
+      "railWidth": 1.2,
+      "railWidth2": 0.6,
+      "magneticB": 1.5
+    },
+    "photo": {
+      "sha256": "2ef06fd3ef7ad111d4549bc51a8d31683beff39c626ed94c7416ecb46e6b8c7e",
+      "bytes": 524014,
+      "kind": "original full native viewport PNG"
+    }
+  },
+  "filmWitness": {
+    "start": {
+      "t": 0,
+      "rodMode": "double",
+      "x1": 1.5,
+      "x2": 0.3,
+      "v1": 4,
+      "v2": 0,
+      "current": 2.88,
+      "railWidth": 1.2,
+      "railWidth2": 0.6,
+      "magneticB": 1.5
+    },
+    "last": {
+      "t": 4.379166666666738,
+      "rodMode": "double",
+      "x1": 10.043494901246353,
+      "x2": 9.273171765420296,
+      "v1": 1.3711229559885387,
+      "v2": 2.6288770440114577,
+      "current": 0.04081279246762311,
+      "railWidth": 1.2,
+      "railWidth2": 0.6,
+      "magneticB": 1.5
+    },
+    "eligibleRafs": 303,
+    "physicalStates": 263,
+    "playPauseEvents": [
+      {
+        "k": "btn-play-pause",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 1261.8000000000175,
+        "aria": "运行",
+        "label": "",
+        "checked": null,
+        "t": 0
+      },
+      {
+        "k": "btn-play-pause",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 5667,
+        "aria": "暂停",
+        "label": "",
+        "checked": null,
+        "t": 4.379166666666738
+      }
+    ],
+    "realPlaybackWallSeconds": 4.405199999999983,
+    "clockGaps": {
+      "n": 262,
+      "min": 0.012499999999999956,
+      "max": 0.029166666666666664,
+      "median": 0.01666666666666667
+    },
+    "rafWallGapsMs": {
+      "n": 262,
+      "min": 16.5,
+      "max": 316.6,
+      "median": 16.699999999999818
+    },
+    "minimumPhysicalGap": 0.7703231358260574,
+    "minimumNativeInkGapCSS": 100.962455463418,
+    "independentMaxErrors": {
+      "current": 2.3807622540061857e-12,
+      "v1": 2.204902926905561e-12,
+      "v2": 2.2040147484858608e-12,
+      "x1": 2.262190434976219e-12,
+      "x2": 2.2744028882470957e-12,
+      "D": 3.9679370900103095e-12,
+      "Pw": 6.217248937900877e-15
+    },
+    "pausedLeadInCount": 16,
+    "pausedTailCount": 22,
+    "actualPlot": {
+      "count": 303,
+      "distinct": 74,
+      "lagS": {
+        "n": 303,
+        "min": 0,
+        "max": 0.06250000000000311,
+        "median": 0.029166666666666757
+      },
+      "first": {
+        "wallMs": 1002.4,
+        "stageT": 0,
+        "plotT": 0,
+        "lagSeconds": 0,
+        "channels": [
+          "v1",
+          "v2"
+        ],
+        "values": [
+          4,
+          0
+        ],
+        "count": 1,
+        "residualA": 0,
+        "residualB": 0
+      },
+      "last": {
+        "wallMs": 5668.8,
+        "stageT": 4.379166666666738,
+        "plotT": 4.379166666666738,
+        "lagSeconds": 0,
+        "channels": [
+          "v1",
+          "v2"
+        ],
+        "values": [
+          1.3711229559885387,
+          2.6288770440114577
+        ],
+        "count": 264,
+        "residualA": 3.632649736573512e-13,
+        "residualB": -3.668176873361517e-13
+      },
+      "worstA": 2.204902926905561e-12,
+      "worstB": 2.2037927038809357e-12
+    }
+  },
+  "layers": {
+    "current": {
+      "head": {
+        "rawSHA256": "adea73afc475139e45b50d041e0230306b1982a8510c120cdd84092d3d36a5ea",
+        "rawBytes": 3311616,
+        "rect": [
+          49,
+          49,
+          1232,
+          672,
+          1232,
+          672
+        ],
+        "s": {
+          "t": 4.379166666666738,
+          "rodMode": "double",
+          "x1": 10.043494901246353,
+          "x2": 9.273171765420296,
+          "v1": 1.3711229559885387,
+          "v2": 2.6288770440114577,
+          "current": 0.04081279246762311,
+          "railWidth": 1.2,
+          "railWidth2": 0.6,
+          "magneticB": 1.5
+        },
+        "view": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.9092444685480197,
+          "offsetX": 9.256585542211056,
+          "offsetY": -53.5,
+          "bounds": {
+            "left": 236.3742475842481,
+            "right": 890.9389235001739,
+            "top": 103.51423126754526,
+            "bottom": 410.48576873245474
+          },
+          "safe": {
+            "left": 30,
+            "right": 931,
+            "top": 28,
+            "bottom": 486
+          }
+        },
+        "paint": {
+          "rods": [
+            [
+              503.35130923376283,
+              226.50711563377263,
+              515.3513092337629,
+              338.4928843662274
+            ],
+            [
+              616.3137646971809,
+              182.51423126754526,
+              628.3137646971809,
+              382.48576873245474
+            ]
+          ],
+          "marks": 21,
+          "current": [
+            [
+              [
+                622.3137646971809,
+                317.5
+              ],
+              [
+                622.3137646971809,
+                256.14
+              ]
+            ],
+            [
+              [
+                509.35130923376283,
+                253.9046251619522
+              ],
+              [
+                509.35130923376283,
+                302.4553748380478
+              ]
+            ],
+            [
+              [
+                519.2355240868119,
+                326.4928843662274
+              ],
+              [
+                547.3083221124228,
+                326.4928843662274
+              ]
+            ],
+            [
+              [
+                612.4295498441318,
+                194.51423126754526
+              ],
+              [
+                584.356751818521,
+                194.51423126754526
+              ]
+            ]
+          ],
+          "labels": [
+            {
+              "text": "B = 1.5 T · 垂直纸面向里",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                479.43655380392977,
+                109.15485626754526,
+                648.8766783156485,
+                125.15485626754526
+              ]
+            },
+            {
+              "text": "不同杆长 · 连接线为示意",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                486.12368759299227,
+                159.15485626754526,
+                641.189544526586,
+                175.15485626754526
+              ]
+            },
+            {
+              "text": "I = 0.04 A",
+              "font": "600 16px system-ui, sans-serif",
+              "color": "#fbbf24",
+              "box": [
+                520.4340771971808,
+                386.64201873245474,
+                607.9809521971808,
+                398.64201873245474
+              ]
+            },
+            {
+              "text": "F安 = 0.07 N",
+              "font": "600 17px system-ui, sans-serif",
+              "color": "#ff8177",
+              "box": [
+                374.5301190672981,
+                295.921875,
+                489.0862256346809,
+                312.921875
+              ]
+            }
+          ]
+        },
+        "plot": {
+          "raw": {
+            "t": 4.379166666666738,
+            "a": 1.3711229559885387,
+            "b": 2.6288770440114577
+          },
+          "n": 264,
+          "a": "v1",
+          "b": "v2",
+          "units": "shared"
+        },
+        "theme": "chalkboard",
+        "original": {
+          "sha256": "92057de3a1fd3f8df87c735f5e55d3513de98558924c5b4fd7317da8b5c63a82",
+          "bytes": 701107,
+          "kind": "original direct canvas serialization, not composited locator screenshot"
+        }
+      },
+      "off": {
+        "rawSHA256": "7a9ec5a3f61fd6d76b5524c76afe98ede3f929a179c6993371cfdfe62bb3d073",
+        "rawBytes": 3311616,
+        "rect": [
+          49,
+          49,
+          1232,
+          672,
+          1232,
+          672
+        ],
+        "s": {
+          "t": 4.379166666666738,
+          "rodMode": "double",
+          "x1": 10.043494901246353,
+          "x2": 9.273171765420296,
+          "v1": 1.3711229559885387,
+          "v2": 2.6288770440114577,
+          "current": 0.04081279246762311,
+          "railWidth": 1.2,
+          "railWidth2": 0.6,
+          "magneticB": 1.5
+        },
+        "view": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.9092444685480197,
+          "offsetX": 9.256585542211056,
+          "offsetY": -53.5,
+          "bounds": {
+            "left": 236.3742475842481,
+            "right": 890.9389235001739,
+            "top": 103.51423126754526,
+            "bottom": 410.48576873245474
+          },
+          "safe": {
+            "left": 30,
+            "right": 931,
+            "top": 28,
+            "bottom": 486
+          }
+        },
+        "paint": {
+          "rods": [
+            [
+              503.35130923376283,
+              226.50711563377263,
+              515.3513092337629,
+              338.4928843662274
+            ],
+            [
+              616.3137646971809,
+              182.51423126754526,
+              628.3137646971809,
+              382.48576873245474
+            ]
+          ],
+          "marks": 21,
+          "current": [],
+          "labels": [
+            {
+              "text": "B = 1.5 T · 垂直纸面向里",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                479.43655380392977,
+                109.15485626754526,
+                648.8766783156485,
+                125.15485626754526
+              ]
+            },
+            {
+              "text": "不同杆长 · 连接线为示意",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                486.12368759299227,
+                159.15485626754526,
+                641.189544526586,
+                175.15485626754526
+              ]
+            },
+            {
+              "text": "F安 = 0.07 N",
+              "font": "600 17px system-ui, sans-serif",
+              "color": "#ff8177",
+              "box": [
+                486.5301190672981,
+                381.40764373245474,
+                601.0862256346809,
+                398.40764373245474
+              ]
+            }
+          ]
+        },
+        "plot": {
+          "raw": {
+            "t": 4.379166666666738,
+            "a": 1.3711229559885387,
+            "b": 2.6288770440114577
+          },
+          "n": 264,
+          "a": "v1",
+          "b": "v2",
+          "units": "shared"
+        },
+        "theme": "chalkboard",
+        "original": {
+          "sha256": "f1634c521b1fa5a4b81f65e4001f4326e84acb451adac31f12aa4a2341d8d015",
+          "bytes": 697299,
+          "kind": "original direct canvas serialization, not composited locator screenshot"
+        }
+      },
+      "end": {
+        "rawSHA256": "adea73afc475139e45b50d041e0230306b1982a8510c120cdd84092d3d36a5ea",
+        "rawBytes": 3311616,
+        "rect": [
+          49,
+          49,
+          1232,
+          672,
+          1232,
+          672
+        ],
+        "s": {
+          "t": 4.379166666666738,
+          "rodMode": "double",
+          "x1": 10.043494901246353,
+          "x2": 9.273171765420296,
+          "v1": 1.3711229559885387,
+          "v2": 2.6288770440114577,
+          "current": 0.04081279246762311,
+          "railWidth": 1.2,
+          "railWidth2": 0.6,
+          "magneticB": 1.5
+        },
+        "view": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.9092444685480197,
+          "offsetX": 9.256585542211056,
+          "offsetY": -53.5,
+          "bounds": {
+            "left": 236.3742475842481,
+            "right": 890.9389235001739,
+            "top": 103.51423126754526,
+            "bottom": 410.48576873245474
+          },
+          "safe": {
+            "left": 30,
+            "right": 931,
+            "top": 28,
+            "bottom": 486
+          }
+        },
+        "paint": {
+          "rods": [
+            [
+              503.35130923376283,
+              226.50711563377263,
+              515.3513092337629,
+              338.4928843662274
+            ],
+            [
+              616.3137646971809,
+              182.51423126754526,
+              628.3137646971809,
+              382.48576873245474
+            ]
+          ],
+          "marks": 21,
+          "current": [
+            [
+              [
+                622.3137646971809,
+                317.5
+              ],
+              [
+                622.3137646971809,
+                256.14
+              ]
+            ],
+            [
+              [
+                509.35130923376283,
+                253.9046251619522
+              ],
+              [
+                509.35130923376283,
+                302.4553748380478
+              ]
+            ],
+            [
+              [
+                519.2355240868119,
+                326.4928843662274
+              ],
+              [
+                547.3083221124228,
+                326.4928843662274
+              ]
+            ],
+            [
+              [
+                612.4295498441318,
+                194.51423126754526
+              ],
+              [
+                584.356751818521,
+                194.51423126754526
+              ]
+            ]
+          ],
+          "labels": [
+            {
+              "text": "B = 1.5 T · 垂直纸面向里",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                479.43655380392977,
+                109.15485626754526,
+                648.8766783156485,
+                125.15485626754526
+              ]
+            },
+            {
+              "text": "不同杆长 · 连接线为示意",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                486.12368759299227,
+                159.15485626754526,
+                641.189544526586,
+                175.15485626754526
+              ]
+            },
+            {
+              "text": "I = 0.04 A",
+              "font": "600 16px system-ui, sans-serif",
+              "color": "#fbbf24",
+              "box": [
+                520.4340771971808,
+                386.64201873245474,
+                607.9809521971808,
+                398.64201873245474
+              ]
+            },
+            {
+              "text": "F安 = 0.07 N",
+              "font": "600 17px system-ui, sans-serif",
+              "color": "#ff8177",
+              "box": [
+                374.5301190672981,
+                295.921875,
+                489.0862256346809,
+                312.921875
+              ]
+            }
+          ]
+        },
+        "plot": {
+          "raw": {
+            "t": 4.379166666666738,
+            "a": 1.3711229559885387,
+            "b": 2.6288770440114577
+          },
+          "n": 264,
+          "a": "v1",
+          "b": "v2",
+          "units": "shared"
+        },
+        "theme": "chalkboard",
+        "original": {
+          "sha256": "92057de3a1fd3f8df87c735f5e55d3513de98558924c5b4fd7317da8b5c63a82",
+          "bytes": 701107,
+          "kind": "original direct canvas serialization, not composited locator screenshot"
+        }
+      },
+      "actions": [
+        {
+          "k": "layer",
+          "type": "click",
+          "trusted": true,
+          "wallMs": 6582.700000000012,
+          "aria": null,
+          "label": "感应电流方向箭头",
+          "checked": false,
+          "t": 4.379166666666738
+        },
+        {
+          "k": "layer",
+          "type": "change",
+          "trusted": true,
+          "wallMs": 6588.5,
+          "aria": null,
+          "label": "感应电流方向箭头",
+          "checked": false,
+          "t": 4.379166666666738
+        },
+        {
+          "k": "layer",
+          "type": "click",
+          "trusted": true,
+          "wallMs": 6755.400000000023,
+          "aria": null,
+          "label": "感应电流方向箭头",
+          "checked": true,
+          "t": 4.379166666666738
+        },
+        {
+          "k": "layer",
+          "type": "change",
+          "trusted": true,
+          "wallMs": 6759.200000000012,
+          "aria": null,
+          "label": "感应电流方向箭头",
+          "checked": true,
+          "t": 4.379166666666738
+        }
+      ],
+      "unchecked": true,
+      "checked": true,
+      "stateExact": true,
+      "cameraExact": true,
+      "measuredBodyExact": true,
+      "signedCurrentPaint": [
+        4,
+        0,
+        4
+      ],
+      "fieldCrosses": [
+        21,
+        21,
+        21
+      ],
+      "currentNumericLabel": [
+        1,
+        0,
+        1
+      ],
+      "exactRestoredRGBA": true,
+      "exactRestoredPNG": true
+    },
+    "field-rails": {
+      "head": {
+        "rawSHA256": "adea73afc475139e45b50d041e0230306b1982a8510c120cdd84092d3d36a5ea",
+        "rawBytes": 3311616,
+        "rect": [
+          49,
+          49,
+          1232,
+          672,
+          1232,
+          672
+        ],
+        "s": {
+          "t": 4.379166666666738,
+          "rodMode": "double",
+          "x1": 10.043494901246353,
+          "x2": 9.273171765420296,
+          "v1": 1.3711229559885387,
+          "v2": 2.6288770440114577,
+          "current": 0.04081279246762311,
+          "railWidth": 1.2,
+          "railWidth2": 0.6,
+          "magneticB": 1.5
+        },
+        "view": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.9092444685480197,
+          "offsetX": 9.256585542211056,
+          "offsetY": -53.5,
+          "bounds": {
+            "left": 236.3742475842481,
+            "right": 890.9389235001739,
+            "top": 103.51423126754526,
+            "bottom": 410.48576873245474
+          },
+          "safe": {
+            "left": 30,
+            "right": 931,
+            "top": 28,
+            "bottom": 486
+          }
+        },
+        "paint": {
+          "rods": [
+            [
+              503.35130923376283,
+              226.50711563377263,
+              515.3513092337629,
+              338.4928843662274
+            ],
+            [
+              616.3137646971809,
+              182.51423126754526,
+              628.3137646971809,
+              382.48576873245474
+            ]
+          ],
+          "marks": 21,
+          "current": [
+            [
+              [
+                622.3137646971809,
+                317.5
+              ],
+              [
+                622.3137646971809,
+                256.14
+              ]
+            ],
+            [
+              [
+                509.35130923376283,
+                253.9046251619522
+              ],
+              [
+                509.35130923376283,
+                302.4553748380478
+              ]
+            ],
+            [
+              [
+                519.2355240868119,
+                326.4928843662274
+              ],
+              [
+                547.3083221124228,
+                326.4928843662274
+              ]
+            ],
+            [
+              [
+                612.4295498441318,
+                194.51423126754526
+              ],
+              [
+                584.356751818521,
+                194.51423126754526
+              ]
+            ]
+          ],
+          "labels": [
+            {
+              "text": "B = 1.5 T · 垂直纸面向里",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                479.43655380392977,
+                109.15485626754526,
+                648.8766783156485,
+                125.15485626754526
+              ]
+            },
+            {
+              "text": "不同杆长 · 连接线为示意",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                486.12368759299227,
+                159.15485626754526,
+                641.189544526586,
+                175.15485626754526
+              ]
+            },
+            {
+              "text": "I = 0.04 A",
+              "font": "600 16px system-ui, sans-serif",
+              "color": "#fbbf24",
+              "box": [
+                520.4340771971808,
+                386.64201873245474,
+                607.9809521971808,
+                398.64201873245474
+              ]
+            },
+            {
+              "text": "F安 = 0.07 N",
+              "font": "600 17px system-ui, sans-serif",
+              "color": "#ff8177",
+              "box": [
+                374.5301190672981,
+                295.921875,
+                489.0862256346809,
+                312.921875
+              ]
+            }
+          ]
+        },
+        "plot": {
+          "raw": {
+            "t": 4.379166666666738,
+            "a": 1.3711229559885387,
+            "b": 2.6288770440114577
+          },
+          "n": 264,
+          "a": "v1",
+          "b": "v2",
+          "units": "shared"
+        },
+        "theme": "chalkboard",
+        "original": {
+          "sha256": "92057de3a1fd3f8df87c735f5e55d3513de98558924c5b4fd7317da8b5c63a82",
+          "bytes": 701107,
+          "kind": "original direct canvas serialization, not composited locator screenshot"
+        }
+      },
+      "off": {
+        "rawSHA256": "3e91d0332b70ce195993de9207ae3338a5e0298cd81d43d59c54dc877e451a87",
+        "rawBytes": 3311616,
+        "rect": [
+          49,
+          49,
+          1232,
+          672,
+          1232,
+          672
+        ],
+        "s": {
+          "t": 4.379166666666738,
+          "rodMode": "double",
+          "x1": 10.043494901246353,
+          "x2": 9.273171765420296,
+          "v1": 1.3711229559885387,
+          "v2": 2.6288770440114577,
+          "current": 0.04081279246762311,
+          "railWidth": 1.2,
+          "railWidth2": 0.6,
+          "magneticB": 1.5
+        },
+        "view": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.9092444685480197,
+          "offsetX": 9.256585542211056,
+          "offsetY": -53.5,
+          "bounds": {
+            "left": 236.3742475842481,
+            "right": 890.9389235001739,
+            "top": 103.51423126754526,
+            "bottom": 410.48576873245474
+          },
+          "safe": {
+            "left": 30,
+            "right": 931,
+            "top": 28,
+            "bottom": 486
+          }
+        },
+        "paint": {
+          "rods": [
+            [
+              503.35130923376283,
+              226.50711563377263,
+              515.3513092337629,
+              338.4928843662274
+            ],
+            [
+              616.3137646971809,
+              182.51423126754526,
+              628.3137646971809,
+              382.48576873245474
+            ]
+          ],
+          "marks": 0,
+          "current": [
+            [
+              [
+                622.3137646971809,
+                317.5
+              ],
+              [
+                622.3137646971809,
+                256.14
+              ]
+            ],
+            [
+              [
+                509.35130923376283,
+                253.9046251619522
+              ],
+              [
+                509.35130923376283,
+                302.4553748380478
+              ]
+            ],
+            [
+              [
+                519.2355240868119,
+                326.4928843662274
+              ],
+              [
+                547.3083221124228,
+                326.4928843662274
+              ]
+            ],
+            [
+              [
+                612.4295498441318,
+                194.51423126754526
+              ],
+              [
+                584.356751818521,
+                194.51423126754526
+              ]
+            ]
+          ],
+          "labels": [
+            {
+              "text": "I = 0.04 A",
+              "font": "600 16px system-ui, sans-serif",
+              "color": "#fbbf24",
+              "box": [
+                520.4340771971808,
+                386.64201873245474,
+                607.9809521971808,
+                398.64201873245474
+              ]
+            },
+            {
+              "text": "F安 = 0.07 N",
+              "font": "600 17px system-ui, sans-serif",
+              "color": "#ff8177",
+              "box": [
+                438.5301190672981,
+                199.921875,
+                553.0862256346809,
+                216.921875
+              ]
+            }
+          ]
+        },
+        "plot": {
+          "raw": {
+            "t": 4.379166666666738,
+            "a": 1.3711229559885387,
+            "b": 2.6288770440114577
+          },
+          "n": 264,
+          "a": "v1",
+          "b": "v2",
+          "units": "shared"
+        },
+        "theme": "chalkboard",
+        "original": {
+          "sha256": "3fe50569d27c05212624da5e8d75e585f71458dbb77dfc47b3fc80518812db9b",
+          "bytes": 690883,
+          "kind": "original direct canvas serialization, not composited locator screenshot"
+        }
+      },
+      "end": {
+        "rawSHA256": "adea73afc475139e45b50d041e0230306b1982a8510c120cdd84092d3d36a5ea",
+        "rawBytes": 3311616,
+        "rect": [
+          49,
+          49,
+          1232,
+          672,
+          1232,
+          672
+        ],
+        "s": {
+          "t": 4.379166666666738,
+          "rodMode": "double",
+          "x1": 10.043494901246353,
+          "x2": 9.273171765420296,
+          "v1": 1.3711229559885387,
+          "v2": 2.6288770440114577,
+          "current": 0.04081279246762311,
+          "railWidth": 1.2,
+          "railWidth2": 0.6,
+          "magneticB": 1.5
+        },
+        "view": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.9092444685480197,
+          "offsetX": 9.256585542211056,
+          "offsetY": -53.5,
+          "bounds": {
+            "left": 236.3742475842481,
+            "right": 890.9389235001739,
+            "top": 103.51423126754526,
+            "bottom": 410.48576873245474
+          },
+          "safe": {
+            "left": 30,
+            "right": 931,
+            "top": 28,
+            "bottom": 486
+          }
+        },
+        "paint": {
+          "rods": [
+            [
+              503.35130923376283,
+              226.50711563377263,
+              515.3513092337629,
+              338.4928843662274
+            ],
+            [
+              616.3137646971809,
+              182.51423126754526,
+              628.3137646971809,
+              382.48576873245474
+            ]
+          ],
+          "marks": 21,
+          "current": [
+            [
+              [
+                622.3137646971809,
+                317.5
+              ],
+              [
+                622.3137646971809,
+                256.14
+              ]
+            ],
+            [
+              [
+                509.35130923376283,
+                253.9046251619522
+              ],
+              [
+                509.35130923376283,
+                302.4553748380478
+              ]
+            ],
+            [
+              [
+                519.2355240868119,
+                326.4928843662274
+              ],
+              [
+                547.3083221124228,
+                326.4928843662274
+              ]
+            ],
+            [
+              [
+                612.4295498441318,
+                194.51423126754526
+              ],
+              [
+                584.356751818521,
+                194.51423126754526
+              ]
+            ]
+          ],
+          "labels": [
+            {
+              "text": "B = 1.5 T · 垂直纸面向里",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                479.43655380392977,
+                109.15485626754526,
+                648.8766783156485,
+                125.15485626754526
+              ]
+            },
+            {
+              "text": "不同杆长 · 连接线为示意",
+              "font": "600 14px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "box": [
+                486.12368759299227,
+                159.15485626754526,
+                641.189544526586,
+                175.15485626754526
+              ]
+            },
+            {
+              "text": "I = 0.04 A",
+              "font": "600 16px system-ui, sans-serif",
+              "color": "#fbbf24",
+              "box": [
+                520.4340771971808,
+                386.64201873245474,
+                607.9809521971808,
+                398.64201873245474
+              ]
+            },
+            {
+              "text": "F安 = 0.07 N",
+              "font": "600 17px system-ui, sans-serif",
+              "color": "#ff8177",
+              "box": [
+                374.5301190672981,
+                295.921875,
+                489.0862256346809,
+                312.921875
+              ]
+            }
+          ]
+        },
+        "plot": {
+          "raw": {
+            "t": 4.379166666666738,
+            "a": 1.3711229559885387,
+            "b": 2.6288770440114577
+          },
+          "n": 264,
+          "a": "v1",
+          "b": "v2",
+          "units": "shared"
+        },
+        "theme": "chalkboard",
+        "original": {
+          "sha256": "92057de3a1fd3f8df87c735f5e55d3513de98558924c5b4fd7317da8b5c63a82",
+          "bytes": 701107,
+          "kind": "original direct canvas serialization, not composited locator screenshot"
+        }
+      },
+      "actions": [
+        {
+          "k": "layer",
+          "type": "click",
+          "trusted": true,
+          "wallMs": 7073.5,
+          "aria": null,
+          "label": "金属导轨与匀强磁场",
+          "checked": false,
+          "t": 4.379166666666738
+        },
+        {
+          "k": "layer",
+          "type": "change",
+          "trusted": true,
+          "wallMs": 7076.700000000012,
+          "aria": null,
+          "label": "金属导轨与匀强磁场",
+          "checked": false,
+          "t": 4.379166666666738
+        },
+        {
+          "k": "layer",
+          "type": "click",
+          "trusted": true,
+          "wallMs": 7238.600000000006,
+          "aria": null,
+          "label": "金属导轨与匀强磁场",
+          "checked": true,
+          "t": 4.379166666666738
+        },
+        {
+          "k": "layer",
+          "type": "change",
+          "trusted": true,
+          "wallMs": 7243.3000000000175,
+          "aria": null,
+          "label": "金属导轨与匀强磁场",
+          "checked": true,
+          "t": 4.379166666666738
+        }
+      ],
+      "unchecked": true,
+      "checked": true,
+      "stateExact": true,
+      "cameraExact": true,
+      "measuredBodyExact": true,
+      "signedCurrentPaint": [
+        4,
+        4,
+        4
+      ],
+      "fieldCrosses": [
+        21,
+        0,
+        21
+      ],
+      "currentNumericLabel": [
+        1,
+        1,
+        1
+      ],
+      "exactRestoredRGBA": true,
+      "exactRestoredPNG": true
+    }
+  },
+  "light": {
+    "s": {
+      "t": 4.379166666666738,
+      "rodMode": "double",
+      "x1": 10.043494901246353,
+      "x2": 9.273171765420296,
+      "v1": 1.3711229559885387,
+      "v2": 2.6288770440114577,
+      "current": 0.04081279246762311,
+      "railWidth": 1.2,
+      "railWidth2": 0.6,
+      "magneticB": 1.5
+    },
+    "direct": {
+      "rawSHA256": "dd5e078ca7a5bb4954d467a3b1ccb925a38a79a775abde509efec7cc42a9370e",
+      "rawBytes": 3311616,
+      "rect": [
+        49,
+        49,
+        1232,
+        672,
+        1232,
+        672
+      ],
+      "s": {
+        "t": 4.379166666666738,
+        "rodMode": "double",
+        "x1": 10.043494901246353,
+        "x2": 9.273171765420296,
+        "v1": 1.3711229559885387,
+        "v2": 2.6288770440114577,
+        "current": 0.04081279246762311,
+        "railWidth": 1.2,
+        "railWidth2": 0.6,
+        "magneticB": 1.5
+      },
+      "view": {
+        "width": 1232,
+        "height": 672,
+        "scale": 0.9092444685480197,
+        "offsetX": 9.256585542211056,
+        "offsetY": -53.5,
+        "bounds": {
+          "left": 236.3742475842481,
+          "right": 890.9389235001739,
+          "top": 103.51423126754526,
+          "bottom": 410.48576873245474
+        },
+        "safe": {
+          "left": 30,
+          "right": 931,
+          "top": 28,
+          "bottom": 486
+        }
+      },
+      "paint": {
+        "rods": [
+          [
+            504.35130923376283,
+            226.50711563377263,
+            514.3513092337629,
+            338.4928843662274
+          ],
+          [
+            617.3137646971809,
+            182.51423126754526,
+            627.3137646971809,
+            382.48576873245474
+          ]
+        ],
+        "marks": 21,
+        "current": [
+          [
+            [
+              622.3137646971809,
+              317.5
+            ],
+            [
+              622.3137646971809,
+              256.14
+            ]
+          ],
+          [
+            [
+              509.35130923376283,
+              253.9046251619522
+            ],
+            [
+              509.35130923376283,
+              302.4553748380478
+            ]
+          ],
+          [
+            [
+              519.2355240868119,
+              326.4928843662274
+            ],
+            [
+              547.3083221124228,
+              326.4928843662274
+            ]
+          ],
+          [
+            [
+              612.4295498441318,
+              194.51423126754526
+            ],
+            [
+              584.356751818521,
+              194.51423126754526
+            ]
+          ]
+        ],
+        "labels": [
+          {
+            "text": "B = 1.5 T · 垂直纸面向里",
+            "font": "600 14px system-ui, sans-serif",
+            "color": "#475569",
+            "box": [
+              479.43655380392977,
+              109.15485626754526,
+              648.8766783156485,
+              125.15485626754526
+            ]
+          },
+          {
+            "text": "不同杆长 · 连接线为示意",
+            "font": "600 14px system-ui, sans-serif",
+            "color": "#475569",
+            "box": [
+              486.12368759299227,
+              159.15485626754526,
+              641.189544526586,
+              175.15485626754526
+            ]
+          },
+          {
+            "text": "I = 0.04 A",
+            "font": "600 16px system-ui, sans-serif",
+            "color": "#78350f",
+            "box": [
+              522.1840771971808,
+              386.64201873245474,
+              609.7309521971808,
+              398.64201873245474
+            ]
+          },
+          {
+            "text": "F安 = 0.07 N",
+            "font": "600 17px system-ui, sans-serif",
+            "color": "#9f1239",
+            "box": [
+              374.5301190672981,
+              295.921875,
+              489.0862256346809,
+              312.921875
+            ]
+          }
+        ]
+      },
+      "plot": {
+        "raw": {
+          "t": 4.379166666666738,
+          "a": 1.3711229559885387,
+          "b": 2.6288770440114577
+        },
+        "n": 264,
+        "a": "v1",
+        "b": "v2",
+        "units": "shared"
+      },
+      "theme": "projector",
+      "original": {
+        "sha256": "8951ed92bcdacb09e3935a8ab35170f57586a365ff2be58c9e30a8915b745c9d",
+        "bytes": 98802,
+        "kind": "original direct canvas serialization, not composited locator screenshot"
+      }
+    },
+    "photo": {
+      "sha256": "94f2754e69173bc7f1a09bb3b255b8fd5702f469e97a5bdecdb489d3dfb0f4b3",
+      "bytes": 140209,
+      "kind": "original full native viewport PNG"
+    }
+  },
+  "reset": {
+    "after": {
+      "t": 0,
+      "rodMode": "double",
+      "x1": 1.5,
+      "x2": 0.3,
+      "v1": 4,
+      "v2": 0,
+      "current": 2.88,
+      "railWidth": 1.2,
+      "railWidth2": 0.6,
+      "magneticB": 1.5
+    },
+    "plot": {
+      "raw": {
+        "t": 0,
+        "a": 4,
+        "b": 0
+      },
+      "n": 1,
+      "a": "v1",
+      "b": "v2",
+      "units": "shared"
+    },
+    "events": [
+      {
+        "k": "btn-play-pause",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 1261.8000000000175,
+        "aria": "运行",
+        "label": "",
+        "checked": null,
+        "t": 0
+      },
+      {
+        "k": "btn-play-pause",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 5667,
+        "aria": "暂停",
+        "label": "",
+        "checked": null,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "details",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 6406,
+        "aria": null,
+        "label": "更多参数与图层 ⌄",
+        "checked": null,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "layer",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 6582.700000000012,
+        "aria": null,
+        "label": "感应电流方向箭头",
+        "checked": false,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "layer",
+        "type": "change",
+        "trusted": true,
+        "wallMs": 6588.5,
+        "aria": null,
+        "label": "感应电流方向箭头",
+        "checked": false,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "layer",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 6755.400000000023,
+        "aria": null,
+        "label": "感应电流方向箭头",
+        "checked": true,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "layer",
+        "type": "change",
+        "trusted": true,
+        "wallMs": 6759.200000000012,
+        "aria": null,
+        "label": "感应电流方向箭头",
+        "checked": true,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "layer",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 7073.5,
+        "aria": null,
+        "label": "金属导轨与匀强磁场",
+        "checked": false,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "layer",
+        "type": "change",
+        "trusted": true,
+        "wallMs": 7076.700000000012,
+        "aria": null,
+        "label": "金属导轨与匀强磁场",
+        "checked": false,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "layer",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 7238.600000000006,
+        "aria": null,
+        "label": "金属导轨与匀强磁场",
+        "checked": true,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "layer",
+        "type": "change",
+        "trusted": true,
+        "wallMs": 7243.3000000000175,
+        "aria": null,
+        "label": "金属导轨与匀强磁场",
+        "checked": true,
+        "t": 4.379166666666738
+      },
+      {
+        "k": "btn-reset",
+        "type": "click",
+        "trusted": true,
+        "wallMs": 7772.900000000023,
+        "aria": null,
+        "label": "重置",
+        "checked": null,
+        "t": 4.379166666666738
+      }
+    ],
+    "timeControl": "运行",
+    "photo": {
+      "sha256": "62d2e607fd6ddc9f246f9f474de78813354f7ecf9647c1fc91417d62d16e39cb",
+      "bytes": 138262,
+      "kind": "original full native viewport PNG"
+    }
+  }
+}

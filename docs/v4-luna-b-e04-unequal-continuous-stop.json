@@ -1,0 +1,24 @@
+{
+  "state": "STOPPED",
+  "scope": "one classroom ideal passive unequal-rod short package; original motion and held layer restoration",
+  "canonicalStrict": false,
+  "branch": "cloud/v4-dot-e04-unequal-continuous-luna-b",
+  "frozenProduct": "3ce581ed0f5660477b5b657fb25fe1006509bd6b",
+  "frozenBuildHarness": "1fa29b20f958ebb70674575adf25abe3b4fb7d5e",
+  "run": 47445765113,
+  "artifact": 15900495208,
+  "mainReceipt": "docs/v4-luna-b-e04-unequal-continuous-receipt.md",
+  "readback": "docs/v4-luna-b-e04-unequal-continuous-47445765113-readback.json",
+  "nativeOriginal": "docs/evidence/v4-e04-unequal-continuous/r2-native/unequal-native-1280x720-original.webm",
+  "noSharedEdits": true,
+  "verified": [
+    "native full film / physical decay / no collision in the interval",
+    "native paused layer current and field exact held restore",
+    "real light/dark sample",
+    "trusted pause and reset"
+  ],
+  "open": [
+    "D shared 2D automatic-camera abrupt recenter; root owns",
+    "canonical strict / hardware / release"
+  ]
+}
