@@ -69,7 +69,7 @@ try{
  const stock=await actual(p,400,true,'01-real-dense-stock');
  await off.uncheck();const bright=await actual(p,400,false,'02-real-dense-phase-off');
  assert.notEqual(bright.canvas.sha,stock.canvas.sha);
- const wl=offline?p.getByRole('slider',{name:/入射单色光波长/}):p.locator('#param-wavelengthNm');await wl.waitFor({state:'visible'});
+ const wl=offline?t(p,'sf-param-wavelengthNm'):p.locator('#param-wavelengthNm');await wl.waitFor({state:'visible'});
  await wl.focus();for(let i=0;i<4;i++)await p.keyboard.press('ArrowRight');
  const changed=await actual(p,420,false,'03-real-dense-420nm-bright');assert.ok(changed.a.r>bright.a.r);
  await pick(p).selectOption(lesson);
