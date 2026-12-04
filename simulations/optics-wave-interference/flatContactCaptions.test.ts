@@ -104,15 +104,18 @@ describe('O01 compact direct flat contact heading lane',()=>{
     expect(p.angle).toEqual(angle);
   });
 
-  it('changes only the three named y positions in the real render path with unchanged physical paint and five ticks',()=>{
+  it('changes only semantically named glyphs in the real render path, preserving rail text, physical paint and five ticks',()=>{
     const base=draw(undefined),fixed=draw(actualChrome);
     expect(fixed.geometry).toEqual(base.geometry);
     expect(fixed.marks.length).toEqual(base.marks.length);
     const changes=fixed.marks.flatMap((v,i)=>v.y!==base.marks[i]!.y?[v.word]:[]);
-    expect(changes).toEqual(exactHeadlines);
+    expect(changes).toEqual([...exactHeadlines,'x / mm']);
     for(const [i,v] of fixed.marks.entries())expect({...v,y:base.marks[i]!.y}).toEqual(base.marks[i]);
     const m=createWorldMapper(defaultViewport);
     for(const text of ['0.0','5.0','10.0','15.0','20.0'])expect(fixed.marks.find(v=>v.word===text)!.y).toBeCloseTo(m.toY(-.88),6);
+    const axisY=fixed.marks.find(v=>v.word==='x / mm')!.y;
+    expect(axisY).toBeLessThan(m.toY(-1.28)-7);
+    expect(axisY).toBeGreaterThan(m.toY(-.88)+8);
     expect(draw({...actualChrome,title:{...actualChrome.title,bottom:100}})).toEqual(base);
   });
 
