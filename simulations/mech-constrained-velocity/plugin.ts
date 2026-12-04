@@ -192,7 +192,25 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
   referenceFrames:[{id:'block-a',label:'A 端平移参考系',getOrigin:s=>s.posA,getVelocity:s=>s.velA}],
   sceneSerializer:{exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'mech-constrained-velocity',title:'关联速度约束分解',params}),importScene:dsl=>dsl.params as Partial<ConstrainedVelocityParams>},
   exportDiagramIR:(s,p)=>{
-    const g=constrainedGeometry(s,p);return {width:900,height:560,viewBox:g.bounds,title:'关联速度 · 真实几何与速度分解',primitives:[...g.structure,...g.vectors].map(x=>x.primitive)};
+    const g=constrainedGeometry(s,p);
+    const source=[...g.structure,...g.vectors];
+    let primitives=source.map(x=>x.primitive);
+    const normal=s.mode==='wedge-rod'?s.constraints[0]?.unit:undefined;
+    if(normal){
+      const {cy,velR}=layout(p);
+      primitives=source.flatMap(({primitive}):DiagramPrimitive[]=>{
+        if(primitive.kind!=='arrow'||primitive.label!=='vₜ'||primitive.y1<=cy)return [primitive];
+        // The upper resultant and tangent legitimately end at the same point.
+        // Move only this print caption off their common arrow tip; Canvas and
+        // the vector itself continue to consume the unchanged shared geometry.
+        const {label,...arrow}=primitive;
+        const clearance=.34*velR;
+        return [arrow,{kind:'mathLabel',text:label,align:'middle',fontSize:13,
+          x:(arrow.x1+arrow.x2)/2+clearance*normal.x,
+          y:(arrow.y1+arrow.y2)/2+clearance*normal.y}];
+      });
+    }
+    return {width:900,height:560,viewBox:g.bounds,title:'关联速度 · 真实几何与速度分解',primitives};
   },
   formatFormulas:s=>{
     const pair=(a:string,b:string)=>'\\begin{gathered}'+a+'\\\\'+b+'\\end{gathered}';

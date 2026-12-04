@@ -39,7 +39,8 @@ it('exports the translated wedge, fixed-axis upright rod, and two true normal pr
   expect(b.y2).toBeGreaterThan(b.y1);
   expect((b.y2 - b.y1) / (a.x2 - a.x1)).toBeCloseTo(tan, 12);
   expect(arrows.filter((p) => p.label === 'vₙ')).toHaveLength(2);
-  expect(arrows.filter((p) => p.label === 'vₜ')).toHaveLength(2);
+  expect(arrows.filter((p) => p.label === 'vₜ')).toHaveLength(1);
+  expect(ir.primitives.filter((p) => p.kind === 'mathLabel' && p.text === 'vₜ')).toHaveLength(1);
   expect(arrows.some((p) => p.label === 'v∥' || p.label === 'v⊥')).toBe(false);
   expect(ir.primitives.filter((p) => p.kind === 'text').map((p) => p.text)).toEqual(expect.arrayContaining([
     '斜面 A', '竖杆 B', '斜面材料点法向投影', '竖杆接触点法向投影', '速度空间 · 同帧统一比例'
