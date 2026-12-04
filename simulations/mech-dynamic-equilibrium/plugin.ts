@@ -1,6 +1,6 @@
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem } from '@physforge/sim-sdk';
 import { equilibriumPresets } from './presets.js';
-import { auxiliaryItems, anglePlotItems, shiftedAnalysis, type AnalysisRole } from './analysis.js';
+import { auxiliaryItems, anglePlotItems, shiftedAnalysis, type AnalysisRole, type AnalysisItem } from './analysis.js';
 import {
   angleRange, boundedAngle, checkInvariants, computeObservables, createInitialState, stepEquilibrium, isRodMode,
   type EquilibriumParams, type EquilibriumState, type Point, type Force
@@ -24,6 +24,55 @@ const paramSchema: readonly ParamFieldSpec<EquilibriumParams>[] = [
   { key: 'pullForceN', kind: 'number', label: '指定绳张力 T₀', unit: 'N', min: 0, max: 40, step: .5, defaultValue: 8 },
   { key: 'autoSweep', kind: 'boolean', label: '连续准静态扫描', defaultValue: true }
 ];
+const stockHingedParams=equilibriumPresets.find(p=>p.id==='hinged-rod-compression-tension')?.params;
+function usesStockHingedWorksheet(s:EquilibriumState,p:EquilibriumParams):boolean {
+  return s.mode==='hinged-rod'&&stockHingedParams!==undefined&&Object.entries(stockHingedParams)
+    .every(([key,value])=>p[key as keyof EquilibriumParams]===value);
+}
+function worksheetAnglePlot(items:readonly AnalysisItem[], distinguishHingedForces:boolean):DiagramPrimitive[] {
+  const dx=-3.55,dy=-3.25;
+  // The plot stays left of the auxiliary circle. Keep both force samples
+  // and all axis coordinates unchanged.
+  const shifted=shiftedAnalysis(items,dy).map((d):DiagramPrimitive=>{
+    if(d.kind==='line')return {...d,x1:d.x1+dx,x2:d.x2+dx};
+    if(d.kind==='circle')return {...d,cx:d.cx+dx};
+    if(d.kind==='text')return {...d,x:d.x+dx};
+    return d;
+  });
+  if(!distinguishHingedForces)return shifted;
+  // The monochrome renderer restarts a dash on each primitive. One path
+  // per connected run preserves actual gaps and makes the tension dash
+  // visible across the existing 1° sampling edges.
+  const solid=1.2,dash=1.35,result:DiagramPrimitive[]=[];
+  type TraceRole='force1'|'force2';
+  let pending:{role:TraceRole;points:Point[]}|undefined;
+  const finish=()=>{
+    if(!pending)return;
+    const dashed=pending.role==='force2';
+    result.push({kind:'trajectory',points:pending.points,dashed,strokeWidth:dashed?dash:solid});
+    pending=undefined;
+  };
+  shifted.forEach((d,i)=>{
+    const role=items[i]!.role;
+    if(d.kind!=='line'||(role!=='force1'&&role!=='force2')){
+      finish();result.push(d);return;
+    }
+    const tail=pending?.points.at(-1);
+    if(!tail||tail.x!==d.x1||tail.y!==d.y1||pending?.role!==role){
+      finish();
+      pending={role,points:[{x:d.x1,y:d.y1}]};
+    }
+    pending!.points.push({x:d.x2,y:d.y2});
+  });
+  finish();
+  const swatch=(x1:number,x2:number,dashed:boolean):DiagramPrimitive=>
+    ({kind:'line',x1:x1+dx,x2:x2+dx,y1:1.055+dy,y2:1.055+dy,dashed,strokeWidth:dashed?dash:solid});
+  // Match the existing |C| / N and T / N legend text without adding
+  // a caption over any sampled value or current-angle mark.
+  result.push(swatch(2.04,2.31,false),swatch(2.96,3.23,true));
+  return result;
+}
+
 const O: Point = { x: 0, y: 0 };
 const shift = (p: Point, d: Point, scale: number): Point => ({ x: p.x + d.x * scale, y: p.y + d.y * scale });
 const isSupport = (s: EquilibriumState) => s.mode === 'hemisphere-similar' || s.mode === 'hemisphere-suspension';
@@ -159,13 +208,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     // teaching sheet without pretending that they are extra forces.
     const aux=auxiliaryItems(s),curve=anglePlotItems(s,p);
     if(s.mode==='dead-knot-rotate'||s.mode==='hinged-rod')primitives.push(...shiftedAnalysis(aux,-3.25));
-    primitives.push(...shiftedAnalysis(curve,-3.25).map((d):DiagramPrimitive=>{
-      // Put the function plot on the left, the auxiliary circle on the right.
-      if(d.kind==='line')return {...d,x1:d.x1-3.55,x2:d.x2-3.55};
-      if(d.kind==='circle')return {...d,cx:d.cx-3.55};
-      if(d.kind==='text')return {...d,x:d.x-3.55};
-      return d;
-    }));
+    primitives.push(...worksheetAnglePlot(curve,usesStockHingedWorksheet(s,p)));
     return {width:900,height:860,viewBox:{minX:-2.7,minY:-4.8,maxX:3.9,maxY:Math.max(1.9,(s.sphere?.anchor.y??0)+.35)},title:'准静态动态平衡 · 构型与解析图解',primitives};
   },
   formatFormulas:s=>{
