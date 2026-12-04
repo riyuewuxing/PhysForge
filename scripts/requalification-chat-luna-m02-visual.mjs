@@ -162,7 +162,13 @@ try{
   const videoFile=path.join(out,'M02-motion-all-presets.webm');
   const recordedVideo=await videoHandle.path();
   const trimStartSeconds=0.4;
-  execFileSync('ffmpeg',['-y','-ss',String(trimStartSeconds),'-i',recordedVideo,'-an','-c:v','libvpx-vp9','-deadline','realtime','-cpu-used','6','-crf','32','-b:v','0',videoFile],{stdio:'inherit'});
+  const ffmpegCache=path.resolve(process.env.PLAYWRIGHT_BROWSERS_PATH??path.join(process.env.HOME??'','.cache','ms-playwright'));
+  const ffmpegPath=fs.readdirSync(ffmpegCache,{withFileTypes:true})
+    .filter(entry=>entry.isDirectory()&&entry.name.startsWith('ffmpeg-'))
+    .map(entry=>path.join(ffmpegCache,entry.name,'ffmpeg-linux'))
+    .find(candidate=>fs.existsSync(candidate));
+  assert.ok(ffmpegPath,'Playwright FFmpeg executable was not found in its browser cache');
+  execFileSync(ffmpegPath,['-y','-ss',String(trimStartSeconds),'-i',recordedVideo,'-an','-c:v','libvpx-vp9','-deadline','realtime','-cpu-used','6','-crf','32','-b:v','0',videoFile],{stdio:'inherit'});
   const videoBytes=fs.readFileSync(videoFile);assert.ok(videoBytes.length>1000);
   assert.deepEqual(pageErrors,[]);assert.deepEqual(external,[]);
   assert.equal(rows.length,sizes.length*themes.length*presets.length);
