@@ -568,6 +568,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const lcSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const waveSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const rippleSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const rippleStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const transformerSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const orbitReadoutLaneRef=useRef<Viewport['presentationReadoutArea']>(undefined);
   const orbitCompareSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -1630,24 +1631,50 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
+    const rippleDeck=p.meta.id==='wave-2d-ripple-fdtd'?requestedStoryDeckRef.current:null;
+    const rippleBeat=rippleDeck&&rippleDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const rippleStockStory=!!rippleDeck&&rippleDeck.id==='wave-2d-ripple-fdtd:presets'&&
+      rippleBeat?.id==='fdtd-single-slit-diffraction'&&rippleBeat.simAction==='reset-pause'&&!rippleBeat.camera&&
+      pm.mode==='single-slit'&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const priorRippleStory=rippleStockStoryCameraRef.current;
+    if(priorRippleStory&&(!rippleStockStory||cameraRef.current!==priorRippleStory.applied)){
+      rippleStockStoryCameraRef.current=null;
+      if(p.meta.id==='wave-2d-ripple-fdtd'&&cameraRef.current===priorRippleStory.applied&&
+          !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=priorRippleStory.original;
+        baseScaleRef.current=priorRippleStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...priorRippleStory.original};
+        setOverlayViewport(viewportRef.current);setZoomPercent(Math.round(100*priorRippleStory.original.scale/Math.max(1e-6,priorRippleStory.zoomBase)));
+      }
+    }
     const rippleAutomatic=p.meta.id==='wave-2d-ripple-fdtd'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||rippleStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(p.meta.id==='wave-2d-ripple-fdtd'&&drawState!==null){
       const model=p as unknown as RippleStagePlugin,cur=latestRef.current,v=viewportRef.current;
-      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,rippleStockStory]);
       const fresh=rippleSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const hud=rippleStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const baselineBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const bottom=rippleStockStory?Math.min(baselineBottom,v.height-16,hud&&hud.height>0?hud.top-box.top-16:v.height-16):baselineBottom;
         rippleSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
       }
       const safe=rippleSafeRef.current!.safe;
       if(rippleAutomatic&&(fresh||!model.rippleBoundsFit(v,safe))){
         const next=model.fitRippleViewport(v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+        if(next){
+          if(rippleStockStory){
+            const owner=rippleStockStoryCameraRef.current;
+            rippleStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};
+          }
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
+          setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+        }
       }
     }
     const rippleCrop=p.meta.id==='wave-2d-ripple-fdtd'&&drawState!==null&&userTransformedViewRef.current&&!latestRef.current.presentationMode&&

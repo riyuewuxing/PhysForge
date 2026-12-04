@@ -1,0 +1,3 @@
+# W02 generated single-slit Story: real profile occlusion
+
+Actual 1280×720 native screenshot 14, SHA ddf29e02910baa54d5b5209f73ceaccdae4990c1c12e5f7bf3029737c473dcfb, showed overlay x936..1255 covering the profile x969..1086 but not the true screen x887. Direct stage already had a working physical profile-aware fit and is unchanged. Candidate opts only the exact generated camera-less second stock beat into that same real content fit, adding Story bottom HUD margin and restoring the prior camera if still owned on leave. No effect on authored cameras, teacher manual gestures or other W02 Story beats. Stage/native retest pending; no strict promotion and no changes to the field or display sampling.
