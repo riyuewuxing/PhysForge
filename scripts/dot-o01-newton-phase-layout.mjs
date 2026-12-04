@@ -90,7 +90,7 @@ let browser,server,p;
 r.cases=[];
 try{
  verify();const run=await startDistServer();server=run.server;browser=await launchBrowser();
- for(const [w,h] of [[1024,576],[1920,1080],[2560,1440]]){
+ for(const [w,h] of [[1920,1080],[2560,1440],[3840,2160]]){
   p=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block'});
   p.setDefaultTimeout(9000); p.on('pageerror',e=>r.errors.push(e.message));p.on('request',q=>{if(/^https?:/.test(q.url())&&!q.url().startsWith(run.origin+'/'))r.external.push(q.url());});
   await p.addInitScript(instrument);await p.goto(run.origin+'/PhysForge/?model='+model);

@@ -2023,7 +2023,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const o01Beat=o01Deck&&o01Deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const o01StockNewtonStory=o01Deck?.id==='optics-wave-interference:presets'&&
       (o01Beat?.id==='newtons-rings-standard'||o01Beat?.id==='newton-bright-center')&&
-      o01Beat.simAction==='reset-pause'&&!o01Beat.camera&&viewportRef.current.width<1250;
+      o01Beat.simAction==='reset-pause'&&!o01Beat.camera;
     const o01NewtonDirect=p.meta.id==='optics-wave-interference'&&pm.mode==='newtons-rings'&&
       latestRef.current.presentationMode&&(!o01Deck||o01StockNewtonStory)&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&scrub===null;
@@ -2037,7 +2037,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         setZoomPercent(Math.round(100*o01Saved.original.scale/Math.max(1e-6,o01Saved.baseScale)));
       }
     }
-    let o01NewtonClassroom: (NonNullable<ReturnType<typeof newtonPresentationChrome>>['style'] & { tightStoryRail?:boolean }) | undefined;
+    let o01NewtonClassroom: (NonNullable<ReturnType<typeof newtonPresentationChrome>>['style'] & { tightStoryRail?:boolean; stockStoryAxes?:boolean }) | undefined;
     if(o01NewtonDirect&&drawState!==null){
       const v=viewportRef.current, box=canvas.getBoundingClientRect(), shell=canvas.closest('[data-testid="app-shell"]');
       const read=(id:string)=>shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
@@ -2045,7 +2045,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const storyHud=o01StockNewtonStory?read('story-hud'):undefined;
       const lane=title&&formula&&controls?newtonPresentationChrome(v,window.innerWidth,window.innerHeight,box,title,formula,controls,storyHud):null;
       if(lane){
-        o01NewtonClassroom=o01StockNewtonStory&&v.width<=710?{...lane.style,tightStoryRail:true}:lane.style;
+        o01NewtonClassroom=o01StockNewtonStory?{...lane.style,stockStoryAxes:true,tightStoryRail:v.width<=710}:lane.style;
         if(!userTransformedViewRef.current&&!storyCameraTweenRef.current&&!dragModeRef.current){
           const key=JSON.stringify([v.width,v.height,v.dpr,lane.safe,lane.style.fontPx]);
           const previous=o01NewtonPresentationRef.current;

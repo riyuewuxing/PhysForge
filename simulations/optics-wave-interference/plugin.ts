@@ -301,7 +301,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     // Opt in only from the real Newton fullscreen shell. Other optics,
     // Story, studio and standalone canvases still use the original labels.
     const newton=p.mode==='newtons-rings'
-      ? (viewport as Viewport & { o01NewtonClassroom?: { fontPx: number; obstacles: readonly LabelObstacle[]; tightStoryRail?: boolean } }).o01NewtonClassroom
+      ? (viewport as Viewport & { o01NewtonClassroom?: { fontPx: number; obstacles: readonly LabelObstacle[]; tightStoryRail?: boolean; stockStoryAxes?: boolean } }).o01NewtonClassroom
       : undefined;
     const flatContactPresentation=isFlatWedgeContact(p)
       ? viewport as Viewport & { o01FlatContactChrome?: FlatContactChrome; o01FlatContactWideFont?:number; o01FlatContactStoryRail?:boolean }
@@ -429,7 +429,7 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       ctx.setLineDash([3,3]);for(const mark of profile.marks)line(-2+4*mark.u,baseline,-2+4*mark.u,baseline+height,projector?'#b45309':'#fbbf24');ctx.setLineDash([]);
       for(let i=0;i<profile.ticks.length;i++){
         const tick=profile.ticks[i]!;const x=-2+4*tick.u;line(x,baseline,x,baseline-.035,ink);
-        if(newton?.tightStoryRail)pinCompact(m.toX(x),m.toY(baseline-.11),tick.label);
+        if(newton?.stockStoryAxes)pinCompact(m.toX(x),m.toY(baseline-.11),tick.label);
         else label('tick-'+i,x,baseline-.11,tick.label);
       }
       if(newton){
