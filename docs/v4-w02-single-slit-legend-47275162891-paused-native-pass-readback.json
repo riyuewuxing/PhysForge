@@ -1,0 +1,74 @@
+{
+  "decision": "INTEGRATE_SINGLE_SLIT_SIGNED_LEGEND_ONLY",
+  "testedProduct": "dd95a63645af2fd126f64b39b509a22f4555ae76",
+  "sourceBlobs": [
+    {
+      "path": "simulations/wave-2d-ripple-fdtd/diagram.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73af65694b0546e3e285b2947321622fd5baf876"
+    },
+    {
+      "path": "simulations/wave-2d-ripple-fdtd/diagram.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acaf5fc96f6f239953b6b880a96108d52126a774"
+    }
+  ],
+  "build": {
+    "run": 47274044348,
+    "dist": 15811992886,
+    "distSha256": "87e70089343d87f3396b511c011263caf0b2242e11b85db481dcd32a9c920355",
+    "typecheck": true,
+    "scopedThreeTests": true
+  },
+  "native": {
+    "run": 47275162891,
+    "artifact": 15812659298,
+    "workflow": "8905afdc9d1999952d43de991f1708134243324f",
+    "archiveSha256": "3144fe28851cf65c83b24fdeba3cf7a82c0fb556070284b37b95154374a5f8f2",
+    "bytes": 856493,
+    "crcMembers": 13,
+    "receipt": "c0dd261fe626576320e9e7d62e6708d256cad52ec2b2212e31b95482e9e40fb3",
+    "viewportScope": "Same actual paused W02 single-slit dark workbench, 1440×900 then 1280×720, DPR1, no Play or prior time samples.",
+    "signedEndpointLabels": [
+      "−2.00",
+      "+2.00"
+    ],
+    "fontCssPx": 14,
+    "directFontInkCssMinGap": 9.640625,
+    "minRuleCss": 8,
+    "actualRampPaletteAndFillSamples": 48,
+    "receivingLineTicksAndCaptionPreserved": true,
+    "originals": [
+      {
+        "size": [
+          1440,
+          900
+        ],
+        "sha256": "805f981a370a52119c7ee769aab77a2703125ebe1b9674d938acbb2194173932"
+      },
+      {
+        "size": [
+          1280,
+          720
+        ],
+        "sha256": "9baf6f77fe9c2f07eb5bff6628177abd6f756489868c1e3dc3f5cfb8d130f24e"
+      }
+    ],
+    "holds": 0,
+    "pageErrors": 0,
+    "external": 0
+  },
+  "reusedOldColorOverlapWitness": {
+    "run": 47044327988,
+    "artifact": 15689869466,
+    "rawOld44Png": "749118a5fc427cc18f72bb53e0ef0a597b9142f803747bbf5e39ae28f45dad2e",
+    "oldIntersectingBrightInk": [
+      28,
+      10
+    ]
+  },
+  "limitations": "Does not change or requalify diffraction physics, angles, other modes/themes/hardware, playback or release. Existing odd W02 angle considerations remain independent.",
+  "strictLedgerCountsChanged": false
+}
