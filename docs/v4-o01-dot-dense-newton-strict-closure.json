@@ -1,0 +1,91 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "optics-wave-interference",
+  "preset": "newton-dense-outer-rings",
+  "onlyThisPreset": true,
+  "before": 103,
+  "after": 104,
+  "total": 258,
+  "exactSource": "62fd718204cd278aa8c53337699c3f56dd9e48d0",
+  "A": {
+    "realWorkbenchAndFullscreen": 15900163860,
+    "realOffline": 15899854029,
+    "wavelengthSequence": [
+      400,
+      400,
+      420,
+      400
+    ],
+    "theta": "Not an oscillating or time dependent wave animation; trusted phase/wavelength and stock restoration are the applicable transitions."
+  },
+  "B": {
+    "originalCompactCss": [
+      1024,
+      576
+    ],
+    "originalBacking": [
+      2048,
+      1152
+    ],
+    "originalUHD": [
+      3840,
+      2160
+    ],
+    "originals": [
+      15814237017,
+      15813947634
+    ],
+    "actualCurrentStandard": 15900163860,
+    "otherIntermediateSizing": "Model-level O01 existing native width matrix inherited. Only profile intensity-column gutter and print captions changed."
+  },
+  "C": {
+    "rMm": [
+      0.3333333148148143,
+      0.23570225384823076,
+      0.24152293872540462
+    ],
+    "normalizedCenter": [
+      0,
+      1,
+      1
+    ],
+    "exactIdealized": "sqrt(2Rh-h²); h=λ/(2n) with relative reflected π; h=λ/(4n) without it. Dark annulus r>0 distinct from dark contact."
+  },
+  "D": {
+    "realInputNative": true,
+    "observedT": 0,
+    "outerTime": 0,
+    "notApplicable": "Dynamic playback. Actual original static transitions with real named stock restoration."
+  },
+  "E": {
+    "axisActualFiveCommonY": [
+      510.99904,
+      525.04008,
+      453.23984
+    ],
+    "oldLeftAfterOffsetPx": 26,
+    "actualCorrectedOriginals": [
+      15900163860,
+      15899854029
+    ],
+    "exactPrintRun": 47448852302,
+    "exactPrint": 15901049785,
+    "printZip": "1b8006204009a40acee4bc5e5926c2ee586df05c764f3cfae0e1e911c68f6995",
+    "realSvgWorkBenchChecked": true,
+    "priorNativeSvgGeometryBitEqual": true,
+    "printMinimumPoints": 24,
+    "readability": "Measured 13 independent label rectangles have no overlap, outer fringe density warning distinguishes visible output from underlying light."
+  },
+  "F": {
+    "actualThreeIndependentLayerRoundTrips": 15900069877,
+    "recoveredCanvasRawShaEqual": true,
+    "fileSha": "0940cb33ccd176f280a8edb753f453401de87739aebf6f3b3c41076460b13328",
+    "fileBytes": 2166878,
+    "fileRequests": 0,
+    "print": "Real SVG download from browser; physical print hardware not run."
+  },
+  "G": "Engineering only exact dense optical preset family layout; no numerical engine edits, and SVG non-text geometry unchanged.",
+  "fullL3": "PENDING",
+  "BYOK": "NOT_RUN",
+  "hardware": "NOT_RUN"
+}
