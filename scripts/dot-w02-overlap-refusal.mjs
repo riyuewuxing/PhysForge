@@ -45,6 +45,16 @@ try{
    await hud.getByRole('button',{name:/第 6 镜/}).click();
    await p.waitForFunction(()=>document.querySelector('[data-testid=story-progress]')?.textContent==='6/6');await settle(p);
    c.story=await state(p);isInvalid(c.story);c.originals.push(await snap(p,width+'-invalid-stock-story6'));
+   c.storyView=await p.getByTestId('simulation-canvas').evaluate(c=>JSON.parse(c.dataset.rippleView));
+   assert.equal(c.storyView.automatic,true);
+   assert.equal(await formula.locator('[data-formula-id="fdtd-screen"]').count(),0);
+   assert.ok((await formula.getByText(/开口重叠/).count())>0|| (await formula.locator('[data-formula-id="invalid"]').count())>0);
+   if(width===1280){
+    await hud.getByRole('button',{name:/第 1 镜/}).click();
+    await p.waitForFunction(()=>document.querySelector('[data-testid=story-progress]')?.textContent==='1/6');await settle(p);
+    c.neighbor=await p.getByTestId('simulation-canvas').evaluate(c=>JSON.parse(c.dataset.rippleView));
+    assert.equal(c.neighbor.automatic,false);assert.equal((await state(p)).geometry.valid,true);
+   }
    c.status='PASS_SCOPED_NATIVE';
   }catch(e){c.status='HOLD';c.error=String(e.stack??e);try{c.stopped=await snap(p,width+'-real-hold');}catch{}}
   finally{await ctx.close();}
