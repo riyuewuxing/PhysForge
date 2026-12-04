@@ -1,7 +1,7 @@
 {
   "model": "em-capacitor-millikan",
   "preset": "closed-switch-const-u",
-  "status": "SCOPED_BODY_AND_PRINT_NATIVE_READBACK_NO_CANONICAL_SIGNOFF",
+  "status": "STOPPED_SCOPED_NATIVE_READBACK_NOT_CANONICAL_STRICT",
   "implementation": "5683f44c627e2c7af6fba363ad7fc4f0a80f8929",
   "webR4": {
     "run": 47438677569,
@@ -889,6 +889,38 @@
       "sha": "17cd5c12c673e9198cde3f30492634c6a35c8097",
       "type": "blob",
       "mode": "100644"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r2-real-closed-board-drag.webm",
+      "sha": "39d35aef8e515e6bcab25bd14c58cdae21b65f57",
+      "type": "blob",
+      "mode": "100644",
+      "rawSha": "d1758a742491adf381b5a1fca1986f5dcd9dddb0293b6dc0717030bc78edfc60",
+      "bytes": 1321927
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r2-real-closed-board-trace.json",
+      "sha": "4b79d5da68f115f38f9776c814913fcc40aea76e",
+      "type": "blob",
+      "mode": "100644",
+      "rawSha": "64d3f282ca1710729ee751af19dccfb4cd66ef702cde3cb22bd2005d6e9e87a4",
+      "bytes": 75760
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r4-closed-4k-direct-native.png",
+      "sha": "c0adf84568c8385c4d99cb9bc23bdd7294842609",
+      "type": "blob",
+      "mode": "100644",
+      "rawSha": "082cc52cd6ec99855862ab2affc296fc87ea0b8f783f01c54a289b0358543555",
+      "bytes": 640654
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/closed-switch-const-u/r4-closed-4k-workbench-native.png",
+      "sha": "6c5cfa960a6437ad1f7dfc7ecbc6d1360c087eb1",
+      "type": "blob",
+      "mode": "100644",
+      "rawSha": "941829abb378138d37da4ae2e61ecda270568eabfdda1129f43f97b40f2ea968",
+      "bytes": 827069
     }
   ],
   "scopeLimits": [

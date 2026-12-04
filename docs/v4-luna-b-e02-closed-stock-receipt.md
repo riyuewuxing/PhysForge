@@ -1,5 +1,5 @@
 # E02 / em-capacitor-millikan / closed-switch-const-u, independent native acceptance
-**Scoped model-local acceptance complete and read back; exact raw evidence preserved. No strict signoff.**
+**SAVE + STOPPED. Scoped model-local acceptance and direct byte readback are complete. No canonical strict signoff.**
 Isolation `cloud/v4-dot-luna-b-e02-closed-capacitor` from exact `464c3a1b1eedf03cbe5a84a3a2be312690dd2e0b` with root's prior opening-stock Story guard already present. No code changed yet. Prior opening comparison, unrelated presets, hardware, shared Stage/ruler/SDK, canonical ledger, main and deployment excluded.
 
 ## Exact source & reusable earlier evidence
@@ -52,3 +52,11 @@ Root corrected the unrelated test upstream: canonical `8b5d04f9b3f71b4a3cf165b59
 | G | Physical solver, probe dot/arrow/hatch geometry, parameters, old opening study and unrelated runtime unaffected. Unmodified engine/presets and no physics interpretation expanded. | No canonical/strict claim, shared stage edits, Work, user device, main, publication or deployment. |
 
 Exact captured R1 file/Story and old 4K geometry, true R1 RED report, R3 broad red, and both actual print originals + raw d12 SVG files are stored under `simulations/em-capacitor-millikan/evidence/closed-switch-const-u/`. `r4-closed-independent-readback.json` maps the actual artifacts, SHA-256, measured geometry and status. Real R2 media and R4 native big images are fully indexed in their exact Actions bundles above, distinct from the independent readings and old failures.
+
+### Durable original media
+The exact successful real-board R2 WebM and trusted native trace, and both actually inspected R4 3840×2160 originals are now present in `simulations/em-capacitor-millikan/evidence/closed-switch-const-u/`, not just temporary links:
+- `r2-real-closed-board-drag.webm` — 1321927 B, SHA-256 `d1758a742491adf381b5a1fca1986f5dcd9dddb0293b6dc0717030bc78edfc60`. 
+- `r2-real-closed-board-trace.json` — 75760 B, SHA-256 `64d3f282ca1710729ee751af19dccfb4cd66ef702cde3cb22bd2005d6e9e87a4`. 
+- `r4-closed-4k-direct-native.png` — 640654 B, SHA-256 `082cc52cd6ec99855862ab2affc296fc87ea0b8f783f01c54a289b0358543555`. 
+- `r4-closed-4k-workbench-native.png` — 827069 B, SHA-256 `941829abb378138d37da4ae2e61ecda270568eabfdda1129f43f97b40f2ea968`. 
+`readback_e02_closed_print.py` can independently recheck the exact old/new saved native SVG files and original browser glyph bounds in the saved readback JSON without building or opening another browser. The two geometry checks (rendered/actual input and compressed VP9 pixels) remain separate.
