@@ -1,0 +1,114 @@
+{
+  "kind": "physforge-strict-cloud-per-preset-a-to-g-closure",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-projectile-coupling",
+  "product": "5287a3b9d74fb8f93c19ddcc199fae9efdcef2a2",
+  "proofSource": "f84da80bc477dcf3e817105578f9a017de431a21",
+  "master": "docs/V4_DOT_REMAINING_MASTER_TASK.md#6-259-预设动画验收方法必须实际执行",
+  "build": {
+    "artifact": 15849129904,
+    "run": 47353042269,
+    "source": "5287a3b9d74fb8f93c19ddcc199fae9efdcef2a2",
+    "distSha256": "e46871caa0ed0df082f73299b252d8662bb8807715e2f7e35050ed6d5e395e2c",
+    "indexSha256": "6ab83f0ff59331533d3e82e92447125d9eba7ed90f6ba418c8b9abaf7fb8d75d",
+    "entryGzipBytes": 347031,
+    "actualVitest": [
+      75,
+      75
+    ],
+    "modelTests": [
+      17,
+      17
+    ],
+    "webAndSimulationsTypecheck": "PASS",
+    "exactBuildReceiptVerifiedInBrowserReports": true
+  },
+  "gates": {
+    "A": "Each exact registry preset: actual workbench and full-screen initial/intermediate/event/terminal state, frozen terminal, keyboard cannot advance; reset unlock; exact product matrix and 206 actual state samples.",
+    "B": "Each preset 4 CSS viewport sizes 1280/1920/2560/3840, chalkboard/projector and both workbench/fullscreen (64 rows). Compact DPR2 at 1024x576 or 768 per controls; all four stock Story at 1280x720 DPR1 and 1024x576 DPR2. Actual 4K hover 12→36px, +20px pointer offset beyond prior hit radius, independent paint/readback. Not all combinations; no actual hardware.",
+    "C": "Independent native analytic x/y/vx/vy/E for vacuum and monotone energy/safety envelope for drag, event brackets and correct landed/rim classification, stock terminal independently verified on final product. Nondefault v0=10 drag=.16 initial state and safety zero-angle zero-time contact, actual v0 and angle drag readback. Engine retained, 17/17 model tests.",
+    "D": "204 real CDP JPEG frames and 199 actual states across complete free-mode trajectories, max native interval .179792s, 4 derived videos with original source frames retained. Native source aa2bb2de, capture source f8b8f798; since then only production file SimulationStage.tsx changed, scoped M04 hover scaling and stock Story safety region, no solver/geometry changes. Free-mode native capture has no Story, scrub, or hover dependency; final product re-verifies event trajectories and 4 actual WebM recordings (206 actual states), single-step charts, 0.5/1 speed and terminal lock. Story initial/terminal and back transition verified on final dist; no claim of per-frame authored Story or hardware acceptance.",
+    "E": "All four final matrix contact sheets (104 PNG), all four native sequence contact sheets, all 18 repaired stock Story PNG contact sheet, compact/measurement/4K representative contact sheets and four corrected compact Story terminal originals, one pre-fix rim original, 4K hover original, and layer on/off contact sheet actually viewed. Corrected 35 text/overlay intersections to zero, full rim track no clipping on original. True-scale tall rim needs vertical space; small initial trough not artificially enlarged. Main geometry, relative labels, formula and color relationships visually reviewed; four project-wide gold images and actual projector remain separate final release work.",
+    "F": "All four actual launch handle pointer hit/drag velocity/angle sliders, nondefault inputs, pause/reset/play/step/speed/chart, zoom/pan/recenter, real reference selection and anchored follow step, real ruler/protractor projection and restoration; both FBD themes; 4 registry Story beats forward/back/fullscreen/exit; 12 layer off/on pairs with real Canvas differing and exact PNG byte restoration, unchanged physical state/camera; real Story manual wheel and pan persist after RAF. Authored camera precedence protected by scope guard, not all authored deck combinations tested. 3D N/A.",
+    "G": "No change to M04 solver in Turn2; no physical clamp, time substitution, or weakened assertions. 35 genuine failures preserved, fixed scoped auto-fit rather than hiding labels. All final 44 associated CI jobs plus pure layer proof job successful; exact source tests and build receipt verified."
+  },
+  "presets": [
+    {
+      "registryPreset": "flat-throw-onto-37deg",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "terminalT": 0.922719244658945,
+      "finalPhysicalSamples": 57,
+      "matrixRows": 16,
+      "finalMatrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15852285048",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47350755389/artifacts/15849427872",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15851895166",
+      "stockStory": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15849454914",
+      "layerProof": "https://github.com/riyuewuxing/PhysForge/actions/runs/47354034112/artifacts/15851890734"
+    },
+    {
+      "registryPreset": "semicircle-trough-hit",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "terminalT": 0.7108892396092402,
+      "finalPhysicalSamples": 44,
+      "matrixRows": 16,
+      "finalMatrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15851940096",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47350755389/artifacts/15849262989",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15851895166",
+      "stockStory": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15849454914",
+      "layerProof": "https://github.com/riyuewuxing/PhysForge/actions/runs/47354034112/artifacts/15851890734"
+    },
+    {
+      "registryPreset": "oblique-safety-envelope",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "terminalT": 1.207840819656846,
+      "finalPhysicalSamples": 73,
+      "matrixRows": 16,
+      "finalMatrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15850991932",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47350755389/artifacts/15850098750",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15851895166",
+      "stockStory": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15849454914",
+      "layerProof": "https://github.com/riyuewuxing/PhysForge/actions/runs/47354034112/artifacts/15851890734"
+    },
+    {
+      "registryPreset": "oblique-escape-rim",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "terminalT": 0.49999999999999944,
+      "finalPhysicalSamples": 32,
+      "matrixRows": 16,
+      "finalMatrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15851065417",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47350755389/artifacts/15848603363",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15851895166",
+      "stockStory": "https://github.com/riyuewuxing/PhysForge/actions/runs/47353042269/artifacts/15849454914",
+      "layerProof": "https://github.com/riyuewuxing/PhysForge/actions/runs/47354034112/artifacts/15851890734"
+    }
+  ],
+  "evidenceCounts": {
+    "finalMatrixPNG": 104,
+    "finalControlPNG": 34,
+    "storyPNG": 18,
+    "layerProofPNG": 32,
+    "finalVerifiedPNG": 188,
+    "finalMatrixWebM": 4,
+    "nativeJPEG": 204,
+    "nativeStates": 199,
+    "finalPlaybackStates": 206,
+    "layerRestores": 12,
+    "stockStoryCases": 8,
+    "storyBeforeIssues": 35,
+    "storyAfterIssues": 0
+  },
+  "beforeFailure": "https://github.com/riyuewuxing/PhysForge/actions/runs/47352147521/artifacts/15848764056",
+  "counts": {
+    "before": 41,
+    "after": 45,
+    "inScope": 258,
+    "ledgerRows": 259
+  },
+  "exclusions": [
+    "Other models/presets and final integrated release acceptance",
+    "All viewport/theme/author-deck combinations; full L3 and four flagship gold comparison",
+    "Actual iPad/GPU/projector and BYOK not run",
+    "No merge/deploy/release"
+  ],
+  "review": "Sol independently downloaded exact reports and checked CRC, PNG/WebM SHA, model state/physical events, native contact sheets and critical original screenshots. Strict scope is four stock M04 presets under A–G, not actual hardware or global signoff."
+}
