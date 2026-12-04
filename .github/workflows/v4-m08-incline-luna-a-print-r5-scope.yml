@@ -1,0 +1,40 @@
+name: V4 M08 contact-only worksheet scope negative
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m08-incline-sep']
+    paths: ['.github/workflows/v4-m08-incline-luna-a-print-r5-scope.yml']
+permissions:
+  contents: read
+jobs:
+  m08-contact-scope-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Exact unchanged paths and the model contact/free print tests; no rebuild or replay
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/v4-m08-incline-print-r5
+          root=simulations/mech-spring-separation
+          git diff --name-only ca0103db89e7d46661803c18398b73024ae3e47f HEAD | tee artifacts/v4-m08-incline-print-r5/delta.txt
+          test -z "$(git diff --name-only ca0103db89e7d46661803c18398b73024ae3e47f HEAD -- apps packages "$root/engine.ts" "$root/diagram.ts" "$root/presets.ts" "$root/horizontalStockPrintFormula.test.ts")"
+          git rev-parse HEAD "HEAD:$root/plugin.ts" "HEAD:$root/inclineStockPrint.test.ts" > artifacts/v4-m08-incline-print-r5/source.txt
+          pnpm exec vitest run "$root" | tee artifacts/v4-m08-incline-print-r5/vitest.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-incline-print-r5-scope
+          path: artifacts/v4-m08-incline-print-r5/
+          if-no-files-found: warn
+          retention-days: 30

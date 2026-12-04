@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {resolvePluginParams,type DiagramPrimitive} from '@physforge/sim-sdk';
 import {springDiagram} from './diagram.js';
-import {createInitialState} from './engine.js';
+import {createInitialState,stepSpringSeparation} from './engine.js';
 import {mechSpringSeparationPlugin as plugin} from './plugin.js';
 import {springSepPresets} from './presets.js';
 
@@ -30,6 +30,20 @@ describe('M08 exact incline worksheet caption clearance',()=>{
     const first=now.primitives.filter(p=>p.kind==='text'&&(p.text==='m₁'||p.text==='m₂'));
     const previous=original.filter(p=>p.kind==='text'&&(p.text==='m₁'||p.text==='m₂'));
     expect(first).not.toEqual(previous);
+  });
+  it('keeps the existing free and frozen-recontact print untouched',()=>{
+    const p=get(target),start=createInitialState(p);
+    const free=stepSpringSeparation(start,p,.96).nextState;
+    const terminal=stepSpringSeparation(start,p,2).nextState;
+    expect(free.separated).toBe(true);
+    expect(free.terminal).toBeNull();
+    expect(terminal.separated).toBe(true);
+    expect(terminal.terminal).toBe('recontact');
+    for(const s of [free,terminal]){
+      const actual=plugin.exportDiagramIR!(s,p),previous=springDiagram(s,p);
+      expect(actual.viewBox).toEqual(previous.bounds);
+      expect(actual.primitives).toEqual(previous.items.map(q=>q.primitive));
+    }
   });
   it('does not change off-force, custom or other model drawings',()=>{
     const incline=get(target),p={...incline,initialComp:1.3};

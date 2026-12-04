@@ -122,7 +122,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     // worksheet needs no clearance from the removed lines.
     const showForces=opts?.showForceLabels!==false;
     const primitives=showForces&&isHorizontalNaturalStock(p)?ink.flatMap(horizontalStockWorksheetLabels):
-      showForces&&isClassroomInclineStock(p)?ink.flatMap(q=>inclineStockWorksheetLabels(q,p)):ink;
+      showForces&&isClassroomInclineStock(p)&&!s.separated?ink.flatMap(q=>inclineStockWorksheetLabels(q,p)):ink;
     return {width:960,height:540,viewBox:d.bounds,title:'弹簧连接体 · 真实斜面与接触几何',primitives};
   },
   formatFormulas:(s,p)=>{
