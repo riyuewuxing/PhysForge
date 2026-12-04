@@ -2483,6 +2483,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const inductionForceReadout = inductionForceHandle ? inductionForceReadoutLayout(pm as InductionParams, vp) : null;
           const atwoodMassText = p.meta.id === 'builder-mechanics-lab' && pm.scenario === 'atwood-constrained' && h.id === 'mass-ratio'
             ? b4AtwoodTypography(vp.width, vp.height) : null;
+          // Incline mass typography is visual only. Use scenario, not the live
+          // mass value, so the tooltip does not jump during a legitimate drag.
+          const inclineMassText = p.meta.id === 'builder-mechanics-lab' && pm.scenario === 'incline-slide' &&
+            h.id === 'mass-ratio' && vp.width >= 1650 && vp.height >= 850
+            ? b4AtwoodTypography(vp.width, vp.height) : null;
           const paperHandleColor = currentTheme === 'projector'
             ? inductionForceHandle
               ? '#166534'
@@ -2539,8 +2544,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ctx.font = `bold ${inductionForceReadout.fontSize}px sans-serif`;
               ctx.textAlign = 'left';
               ctx.textBaseline = 'alphabetic';
-            } else if (atwoodMassText) {
-              ctx.font = `bold ${hovered ? atwoodMassText.massHoverPx : atwoodMassText.massIdlePx}px sans-serif`;
+            } else if (atwoodMassText || inclineMassText) {
+              const type = atwoodMassText ?? inclineMassText!;
+              ctx.font = `bold ${hovered ? type.massHoverPx : type.massIdlePx}px sans-serif`;
               ctx.textAlign = 'left';
               ctx.textBaseline = 'alphabetic';
             } else {
@@ -2569,11 +2575,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const labelWidth = inboardCaption?.hover.width ?? (ctx.measureText(h.label).width + 14*hm);
             const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14*hm;
             const labelX = inboardCaption?.hover.left ?? Math.max(6*hm, Math.min(vp.width - labelWidth - 6*hm, preferredLabelX));
-            const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? atwoodMassText?.massHoverHeight ?? 22*hm;
+            const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? (atwoodMassText ?? inclineMassText)?.massHoverHeight ?? 22*hm;
             const labelCenterY = inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
               ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2,
                 sPos.y - inductionForceReadout.bottomRise - labelHeight / 2))
-              : atwoodMassText
+              : atwoodMassText || inclineMassText
                 ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2, sPos.y - 18))
                 : Math.max(18*hm, Math.min(vp.height - 8*hm, sPos.y - 16*hm)) - 2*hm;
             ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
@@ -2605,7 +2611,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
               : axisHandleLabel
                 ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
-                : sPos.y + (atwoodMassText?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12*hm : 4*hm));
+                : sPos.y + ((atwoodMassText ?? inclineMassText)?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12*hm : 4*hm));
+            if (inclineMassText && currentTheme === 'projector') ctx.fillStyle='#9d174d';
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
             if (turntableLengthLabel && hm>1 && currentTheme==='projector') ctx.fillStyle='#92400e';
