@@ -2,7 +2,7 @@ name: V4 M01 catchup fixed real Story camera through encounter
 on:
   push:
     branches: ['cloud/v4-dot-m01-catchup-story-fixed']
-    paths: ['.github/workflows/v4-m01-catchup-story-fixed.yml']
+    paths: ['.github/workflows/v4-m01-catchup-story-fixed.yml', 'scripts/dot-m01-catchup-story-fixed.mjs']
 permissions:
   contents: read
   actions: read

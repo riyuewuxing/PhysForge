@@ -40,10 +40,11 @@ async function measuredView(p,k='simulation-canvas'){
  const v=await tid(p,k).evaluate(canvas=>{
   const rect=el=>{const b=el?.getBoundingClientRect();return b&&b.width&&b.height?{left:b.left,top:b.top,right:b.right,bottom:b.bottom,width:b.width,height:b.height}:null;};
   const el=k=>document.querySelector('[data-testid="'+k+'"]');
+  const ink=window.__chaseCaptionInk?.get(canvas)??[];
   const names=['fullscreen-formula','fullscreen-controls','fullscreen-title','story-hud','right-control-panel','floating-scope-dock'];
   const roles=[...(el('fullscreen-formula')??el('formula-card'))?.querySelectorAll('annotation[encoding="application/x-tex"]')??[]].map(a=>a.textContent);
   return {s:JSON.parse(canvas.dataset.chaseRendered??'null'),view:JSON.parse(canvas.dataset.chaseViewport??'null'),auto:canvas.dataset.chaseAutoFit??null,
-    canvas:rect(canvas),boxes:Object.fromEntries(names.map(k=>[k,rect(el(k))])),roles,screen:[innerWidth,innerHeight,devicePixelRatio]};
+    canvas:rect(canvas),ink,boxes:Object.fromEntries(names.map(k=>[k,rect(el(k))])),roles,screen:[innerWidth,innerHeight,devicePixelRatio]};
  });
  if(v.view&&v.canvas){
    const a=v.view,c=v.canvas,s=v.s,range=Math.max(104,s.xA,s.xB),lane=range*.085;
@@ -67,7 +68,17 @@ async function phase(name,viewport,fn,offline=false){
  p.on('pageerror',e=>r.errors.push(e.message));
  p.on('request',q=>{const u=q.url();if(/^https?:/.test(u)&&(offline||!u.startsWith(origin+'/')))r.outside.push(u);});
  await p.addInitScript(()=>{
-  window.__ui=[];
+  window.__ui=[];window.__chaseCaptionInk=new WeakMap();
+  const cp=CanvasRenderingContext2D.prototype,fp=cp.fillText;
+  cp.fillText=function(text,x,y,...rest){
+   if(this.canvas.dataset.testid==='simulation-canvas'){
+    const a=window.__chaseCaptionInk.get(this.canvas)??[];
+    if(/^(?:共速|相遇|x=)/.test(String(text))){const m=this.measureText(text),d=this.getTransform();
+      a.push({text,color:String(this.fillStyle),left:(x-m.actualBoundingBoxLeft)*d.a+d.e,right:(x+m.actualBoundingBoxRight)*d.a+d.e,
+        top:(y-m.actualBoundingBoxAscent)*d.d+d.f,bottom:(y+m.actualBoundingBoxDescent)*d.d+d.f});window.__chaseCaptionInk.set(this.canvas,a);}
+   }return fp.call(this,text,x,y,...rest);
+  };
+  for(const k of ['clearRect','fillRect']){const orig=cp[k];cp[k]=function(x,y,w,h){const d=this.getTransform();if(this.canvas.dataset.testid==='simulation-canvas'&&x===0&&y===0&&w*d.a>=this.canvas.width-2&&h*d.d>=this.canvas.height-2)window.__chaseCaptionInk.set(this.canvas,[]);return orig.call(this,x,y,w,h);};}
   for(const k of ['pointerdown','click','change'])document.addEventListener(k,e=>{
    const x=e.target.closest('[data-testid],button,select');
    if(x&&window.__ui.length<150)window.__ui.push({k,control:x.getAttribute('data-testid')??x.getAttribute('aria-label')??x.innerText,t:e.isTrusted,value:x.value??null});
@@ -207,6 +218,9 @@ async function story(p,r){
  await play.click();await ready(p,{min:11.15,meet:1});await play.click();await settle(p);
  const last=await saveStory('07-story2-1024-past-encounter.png');
  assert.ok(last.s.t>=11.15&&last.s.deltaX<0&&last.s.gap>0);
+ const cars=last.ink.filter(q=>q.text.startsWith('x=')),caps=last.ink.filter(q=>/^(共速|相遇)/.test(q.text));
+ assert.equal(cars.length,2);assert.equal(caps.length,2);
+ for(const x of caps)for(const y of cars)assert.ok(Math.max(x.left-y.right,y.left-x.right,x.top-y.bottom,y.top-x.bottom)>=8,JSON.stringify({x,y}));
  for(const f of r.frames){assert.equal(f.view.stockStory,true);assert.deepEqual(f.view,r.frames[0].view);assert.ok(f.cars.every(c=>c.formulaOverlap===0&&c.hudOverlap===0&&c.visibleCenter),JSON.stringify(f.cars));}
  await tid(p,'btn-toggle-story').click();await hud.waitFor({state:'detached'});
  await tid(p,'btn-exit-fullscreen-speech').click();await settle(p);
@@ -238,7 +252,7 @@ async function sealedFile(p,r){
 }
 try{
  if(process.env.GITHUB_SHA)assert.equal(git('rev-parse','HEAD'),process.env.GITHUB_SHA);
- assert.equal(git('diff','--name-only','d7fa6fdc864dda3452db28e336eb9d25165bf7ee','HEAD','--','simulations/mech-kinematics-chase'),'');
+ assert.equal(git('diff','--name-only','fa342b3be62a46cb0a481c5d228990205b576feb','HEAD','--','simulations/mech-kinematics-chase'),'simulations/mech-kinematics-chase/plugin.ts');
  const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(x=>{
   const n=path.join(d,x.name);return x.isDirectory()?walk(n):[[path.relative(dist,n),sha(fs.readFileSync(n))]];
  });

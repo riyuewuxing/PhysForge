@@ -204,7 +204,8 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
         const label=names+' '+t.toFixed(3)+'s', half=ctx.measureText(label).width/2+5*mark;
         let row=0;while(labelRows[row]?.some(b=>q.x-half<b.right&&q.x+half>b.left))row++;
         (labelRows[row]??=[]).push({left:q.x-half,right:q.x+half});
-        ctx.fillText(label,q.x,q.y+row*17*mark);
+        const compact=(vp as typeof vp & {chaseCompactStockCaptionLane?:boolean}).chaseCompactStockCaptionLane;
+        ctx.fillText(label,q.x,q.y+row*17*mark+(compact?17*mark:0));
       }
     }
     ctx.restore();
