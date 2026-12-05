@@ -186,6 +186,61 @@ const report = {
 
 const writeReport = () => fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2));
 
+// Observe the actual Canvas drawing commands in the browser, without
+// adding production debug state or replacing the real renderer.
+function installMhdPaintProbe(){
+  const proto=CanvasRenderingContext2D.prototype;
+  const active=c=>c.canvas instanceof HTMLCanvasElement&&c.canvas.dataset.testid==='simulation-canvas';
+  const ink=new WeakMap(),paths=new WeakMap();
+  window.__pfMhdPaint=ink;
+  const frame=c=>ink.get(c.canvas);
+  const wrap=(name,observe)=>{const original=proto[name];proto[name]=function(...args){observe(this,args);return original.apply(this,args);};};
+  const point=(c,x,y)=>{const t=c.getTransform(),r=c.canvas.getBoundingClientRect();return {x:(t.a*x+t.c*y+t.e)*r.width/c.canvas.width,y:(t.b*x+t.d*y+t.f)*r.height/c.canvas.height};};
+  wrap('fillRect',(c,[x,y,w,h])=>{
+    if(!active(c)||x!==0||y!==0)return;
+    const a=point(c,x,y),b=point(c,x+w,y+h),r=c.canvas.getBoundingClientRect();
+    if(Math.abs(b.x-a.x-r.width)<2&&Math.abs(b.y-a.y-r.height)<2)ink.set(c.canvas,{labels:[],arrows:[]});
+  });
+  wrap('beginPath',c=>{if(active(c))paths.set(c,[]);});
+  for(const op of ['moveTo','lineTo'])wrap(op,(c,[x,y])=>{if(active(c))paths.get(c)?.push(point(c,x,y));});
+  wrap('stroke',c=>{
+    if(!active(c)||!frame(c))return;
+    const p=paths.get(c);
+    if(!p||p.length!==5||Math.abs(p[0].y-p[1].y)>0.1||Math.abs(p[0].x-p[1].x)<10)return;
+    const style=String(c.strokeStyle).toLowerCase();
+    if(!['#4ade80','#166534'].includes(style))return;
+    const t=c.getTransform(),r=c.canvas.getBoundingClientRect(),pad=c.lineWidth*t.a*r.width/c.canvas.width/2;
+    frame(c).arrows.push({left:Math.min(...p.map(q=>q.x))-pad,right:Math.max(...p.map(q=>q.x))+pad,top:Math.min(...p.map(q=>q.y))-pad,bottom:Math.max(...p.map(q=>q.y))+pad,shaftY:p[0].y});
+  });
+  wrap('fillText',(c,[value,x,y,maxWidth])=>{
+    if(!active(c)||!frame(c))return;
+    const text=String(value);
+    if(!/^(外负载 R|导电流体通道|上 |下 |U=V下−V上 · 负载端电压|I外)$/.test(text)&&!(/^(上 |下 )/.test(text)))return;
+    const m=c.measureText(text),factor=Number.isFinite(maxWidth)?Math.min(1,maxWidth/m.width):1;
+    const a=point(c,x-m.actualBoundingBoxLeft*factor,y-m.actualBoundingBoxAscent),b=point(c,x+m.actualBoundingBoxRight*factor,y+m.actualBoundingBoxDescent);
+    frame(c).labels.push({text,left:a.x,right:b.x,top:a.y,bottom:b.y,font:c.font,baseline:point(c,x,y).y});
+  });
+}
+function verifyMhdPaint(frame){
+  const paint=frame.geom.mhdPaint;
+  assert.ok(paint&&paint.labels.length>=6,'missing actual MHD Canvas paint evidence');
+  const one=prefix=>{const rows=paint.labels.filter(x=>x.text.startsWith(prefix));assert.equal(rows.length,1,'expected one painted label '+prefix);return rows[0];};
+  const labels=['外负载 R','导电流体通道','上 ','下 ','U=V下−V上 · 负载端电压','I外'].map(one);
+  const gap=(a,b)=>Math.max(b.left-a.right,a.left-b.right,b.top-a.bottom,a.top-b.bottom);
+  const pairs=[];
+  for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){
+    const clearance=gap(labels[i],labels[j]);assert.ok(clearance>=1,'overlapping actual MHD label ink '+JSON.stringify([labels[i],labels[j],clearance]));
+    pairs.push({a:labels[i].text,b:labels[j].text,clearance});
+  }
+  const load=labels[0],current=labels[5];
+  const arrow=paint.arrows.find(a=>Math.abs(a.shaftY-current.baseline)<20&&a.right<current.right);
+  assert.ok(arrow,'missing actual external-current arrow paint');
+  // Arrowhead sits far to the side; compare the real shaft including its stroke
+  // against the load name, not the unused bounding-box corners.
+  assert.ok(load.top>=arrow.shaftY+2,'load label overlaps external-current shaft '+JSON.stringify({load,arrow}));
+  for(const l of labels){assert.ok(l.left>=-1&&l.top>=-1&&l.right<=frame.geom.canvas.w+1&&l.bottom<=frame.geom.canvas.h+1,'MHD label outside canvas '+JSON.stringify(l));assert.ok(parseFloat(l.font.match(/([\d.]+)px/)?.[1]??0)>=11,'MHD label shrunk below readable stock font');}
+  return {labels,pairs,arrow,loadShaftGap:load.top-arrow.shaftY};
+}
 async function captureFrame(page, prefix, theme) {
   await page.waitForFunction(() => {
     const c = document.querySelector('[data-testid="simulation-canvas"]');
@@ -224,7 +279,8 @@ async function captureFrame(page, prefix, theme) {
       dpr: window.devicePixelRatio,
       zoom: document.querySelector('[data-testid="viewport-zoom-badge"]')?.textContent ?? null,
       masks,
-      dataset: canvas ? { ...canvas.dataset } : {}
+      dataset: canvas ? { ...canvas.dataset } : {},
+      mhdPaint: canvas ? window.__pfMhdPaint?.get(canvas)??null : null
     };
   });
   assert.ok(geom.canvas, 'simulation-canvas missing');
@@ -485,6 +541,7 @@ try {
           locale: 'zh-CN'
         });
         const page = await ctx.newPage();
+        if(mod.code==='S02'&&presetId==='mhd-peak-power')await page.addInitScript(installMhdPaintProbe);
         page.setDefaultTimeout(12000);
         page.on('pageerror', (e) => row.issues.push('pageerror:' + e.message));
         page.on('request', (r) => {
@@ -517,6 +574,7 @@ try {
           if(vp.width<900)await page.getByTestId('btn-close-parameter-panel').click();
           const basePrefix = `${mod.code}_${presetId}_${vp.tag}`;
           row.frames.studio = await captureFrame(page, `${basePrefix}__studio`, vp.theme);
+          if(mod.code==='S02'&&presetId==='mhd-peak-power')row.mhdStudio=verifyMhdPaint(row.frames.studio);
           const measured=['B5','C02','C03'].includes(mod.code);
           if(measured)row.measuredStudio=verifyMeasuredLane(row.frames.studio,mod.id);
           const batchA=Boolean(mod.snapshot);
@@ -597,6 +655,7 @@ try {
                 },null,{timeout:4000});
               }
               row.frames.fullscreen = await captureFrame(page, `${basePrefix}__fullscreen`, vp.theme);
+              if(mod.code==='S02'&&presetId==='mhd-peak-power')row.mhdFullscreen=verifyMhdPaint(row.frames.fullscreen);
               if(vp.tag==="390x844"&&["M11","N03","S02"].includes(mod.code))row.titleReadability=await verifyDirectPortraitTitle(page);
               if(['M11','S02','N03'].includes(mod.code))row.formulaFullscreen=await verifyFormulaRows(page,'[data-testid="fullscreen-formula"]',mod.code,mod.code!=='N03'&&vp.width>=1000&&vp.height>=500);
               if(mod.code==='S02'&&presetId.startsWith('cyclotron')){
@@ -620,6 +679,7 @@ try {
               if(batchA&&!row.batchAStatic&&vp.tag==='1920x1080'){
                 await batchAPlay(page,row,mod);
                 row.frames.fullscreenLate=await captureFrame(page,`${basePrefix}__fullscreen_late`,vp.theme);
+                if(mod.code==='S02'&&presetId==='mhd-peak-power')row.mhdLate=verifyMhdPaint(row.frames.fullscreenLate);
                 if(['M11','S02','N03'].includes(mod.code))row.formulaLate=await verifyFormulaRows(page,'[data-testid="fullscreen-formula"]',mod.code,mod.code!=='N03'&&vp.width>=1000&&vp.height>=500);
                 row.batchALate=batchAFrame(row.frames.fullscreenLate,mod);
                 if(mod.code==='M11')row.pendulumLate=verifyPendulumFraming(row.frames.fullscreenLate);
