@@ -510,3 +510,16 @@
     backdrop-filter: none !important;
   }
 }
+
+/* Actual plot/preview content follows the secondary lane, not intrinsic 760px.
+   Preserve aspect ratios, exported bytes and all numeric coordinates. */
+[data-theme="projector"] .pf-sec-tab.pf-sec-tab-active,
+[data-theme="projector"] .pf-sec-tab.pf-sec-tab-active:hover:not(:disabled) {
+  background:#075985; color:#ffffff; border-color:#075985;
+}
+[data-testid="analysis-lab-drawer"] .pf-sec-modal-shell,
+[data-testid="export-studio-drawer"] .pf-sec-modal-shell { min-height: min(75vh, 88dvh); }
+@media(max-width:640px) {
+  [data-testid="analysis-lab-drawer"] .pf-sec-modal-shell,
+  [data-testid="export-studio-drawer"] .pf-sec-modal-shell { min-height:0; }
+}

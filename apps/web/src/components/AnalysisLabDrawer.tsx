@@ -472,8 +472,8 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   <span>计算 Green 定理闭合面积 ∮y dx</span>
                 </label>
               </div>
-              <PhaseXYPlotter
-                points={phasePoints}
+              <PhaseXYPlotter responsive
+                points={phasePoints} testId="lab-phase-plot"
                 xLabel={phaseXKey==='t'?'t (s)':`${channels.find(c=>c.key===phaseXKey)?.label??phaseXKey} (${channels.find(c=>c.key===phaseXKey)?.unit??'—'})`}
                 yLabel={phaseYKey==='t'?'t (s)':`${channels.find(c=>c.key===phaseYKey)?.label??phaseYKey} (${channels.find(c=>c.key===phaseYKey)?.unit??'—'})`}
                 title={`实时相图轨迹（共 ${phasePoints.length} 采样点，时间蓝→紫红渐变）`}
@@ -614,7 +614,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                         className="pf-sec-btn px-3 py-1.5">导出可打印报告 HTML</button>
                     </div>
                   </div>
-                  <PhaseXYPlotter
+                  <PhaseXYPlotter responsive
                     points={csvFit.record.fit.samples.map(s=>({x:s.x,y:s.y}))}
                     pointMode="scatter" testId="lab-fit-plot"
                     fittedCurve={[...csvFit.record.fit.samples].sort((a,b)=>a.x-b.x).map(s=>({x:s.x,y:s.predicted}))}
@@ -693,7 +693,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     </span>)}
                     {!fftSpectrum.peaks.length&&<span>未检测到非直流局部峰值。</span>}
                   </div>
-                  <PhaseXYPlotter points={fftSpectrum.frequencies.map((f,i)=>({x:f,y:fftSpectrum.magnitudes[i]!}))}
+                  <PhaseXYPlotter responsive points={fftSpectrum.frequencies.map((f,i)=>({x:f,y:fftSpectrum.magnitudes[i]!}))}
                     xLabel="频率 (Hz)" yLabel={'单边幅值 ('+(fftEvidence.input.unit??'未知')+')'} zeroBaseline nonnegativeSpectrum
                     title="完整频谱 · DC 至 Nyquist" testId="lab-fft-plot" darkTheme={theme==='chalkboard'} width={760} height={260}/>
                   <p className="text-xs" style={{ color: 'var(--pf-ref-text-muted)' }}>单边幅值，非 RMS/PSD；零填充仅缩小频点间隔，不增加真实分辨能力。峰值插值不是独立测量。复算仅处理保存序列，不重演原仿真。</p>

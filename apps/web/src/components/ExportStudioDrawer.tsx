@@ -248,7 +248,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                 {/* Fit the complete intrinsic viewBox within the modal, without changing downloaded SVG bytes. */}
                 <div
                   className="min-w-0 [&>svg]:block [&>svg]:w-full [&>svg]:h-auto"
-                  style={{ width: `min(100%, ${diagramIr.width}px, ${55 * diagramIr.width / diagramIr.height}vh)` }}
+                  style={{ width: `min(100%, ${55 * diagramIr.width / diagramIr.height}vh)` }}
                   dangerouslySetInnerHTML={{ __html: svgOutput }}
                 />
               </div>

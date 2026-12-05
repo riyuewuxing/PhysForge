@@ -15,7 +15,7 @@ export function FitResidualPanel({record,darkTheme}:{record:CsvExperimentRecord;
     <p data-testid="lab-residual-summary" className="text-xs" style={{ color: 'var(--pf-ref-text-muted)' }}>
       n={summary.count} · 均值 {summary.mean.toExponential(3)} · 最大绝对残差 {summary.maxAbsolute.toExponential(3)}（记录 {summary.worstRecord}） · 单位 {record.selection.y.unit??'未知'}
     </p>
-    <PhaseXYPlotter points={points} xLabel={record.selection.x.header} yLabel={'残差 ('+(record.selection.y.unit??'未知')+')'}
+    <PhaseXYPlotter responsive points={points} xLabel={record.selection.x.header} yLabel={'残差 ('+(record.selection.y.unit??'未知')+')'}
       title="残差散点 · 零线参考" pointMode="scatter" zeroBaseline activeIndex={selected} onHoverIndex={select}
       darkTheme={darkTheme} width={760} height={220} testId="lab-residual-plot"/>
     <div data-testid="lab-residual-selected" className="pf-sec-mono text-xs break-words">

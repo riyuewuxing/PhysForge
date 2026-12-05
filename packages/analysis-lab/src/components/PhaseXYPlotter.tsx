@@ -24,6 +24,8 @@ export interface PhaseXYPlotterProps {
   readonly zeroBaseline?:boolean;
   readonly nonnegativeSpectrum?:boolean;
   readonly testId?:string;
+  /** Fill the available plot lane while preserving logical coordinates and aspect ratio. */
+  readonly responsive?: boolean;
 }
 
 function interpolateTimeColor(fraction: number): string {
@@ -49,10 +51,25 @@ export function PhaseXYPlotter({
   width = 480,
   height = 280,
   activeIndex = null,
-  onHoverIndex,pointMode='line',zeroBaseline=false,nonnegativeSpectrum=false,testId
+  onHoverIndex,pointMode='line',zeroBaseline=false,nonnegativeSpectrum=false,testId,responsive=false
 }: PhaseXYPlotterProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [renderSize, setRenderSize] = useState({width:0,height:0,dpr:1});
+  useEffect(()=>{
+    const canvas=canvasRef.current;
+    if(!canvas)return;
+    const measure=()=>{
+      const css=getComputedStyle(canvas);
+      const w=canvas.clientWidth-parseFloat(css.paddingLeft||'0')-parseFloat(css.paddingRight||'0');
+      const h=canvas.clientHeight-parseFloat(css.paddingTop||'0')-parseFloat(css.paddingBottom||'0');
+      const dpr=Math.max(1,window.devicePixelRatio||1);
+      if(w>0&&h>0)setRenderSize(prev=>prev.width===w&&prev.height===h&&prev.dpr===dpr?prev:{width:w,height:h,dpr});
+    };
+    const observer=new ResizeObserver(measure);
+    observer.observe(canvas);window.addEventListener('resize',measure);measure();
+    return ()=>{observer.disconnect();window.removeEventListener('resize',measure);};
+  },[]);
 
   const areaStats = useMemo(() => {
     if (!showLoopArea || points.length < 3) return null;
@@ -100,17 +117,17 @@ export function PhaseXYPlotter({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const dpr = typeof window !== 'undefined' ? Math.max(1, window.devicePixelRatio || 1) : 1;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
+    const dpr = renderSize.dpr;
+    canvas.width = Math.max(1,Math.round((renderSize.width||width)*dpr));
+    canvas.height = Math.max(1,Math.round((renderSize.height||height)*dpr));
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     ctx.save();
-    ctx.scale(dpr, dpr);
+    ctx.scale(canvas.width/width, canvas.height/height);
 
     // Background
-    ctx.fillStyle = darkTheme ? '#09111f' : '#ffffff';
+    ctx.fillStyle = darkTheme ? '#0d0d0f' : '#ffffff';
     ctx.fillRect(0, 0, width, height);
 
     // Grid
@@ -236,7 +253,7 @@ export function PhaseXYPlotter({
     }
 
     ctx.restore();
-  }, [points, fittedCurve, bounds, width, height, darkTheme, hoveredIdx, activeIndex, showLoopArea, xLabel, yLabel, title, fittedLabel,pointMode,zeroBaseline]);
+  }, [points, fittedCurve, bounds, width, height, darkTheme, hoveredIdx, activeIndex, showLoopArea, xLabel, yLabel, title, fittedLabel,pointMode,zeroBaseline,renderSize]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (points.length === 0) return;
@@ -266,7 +283,10 @@ export function PhaseXYPlotter({
         ref={canvasRef}
         data-testid={testId}
         aria-label={title??fittedLabel??(xLabel+' / '+yLabel)}
-        style={{ width,maxWidth:'100%',height:'auto',aspectRatio:width+'/'+height }}
+        data-sample-count={points.length}
+        data-plot-logical-width={width}
+        data-plot-logical-height={height}
+        style={{ width:responsive?'100%':width,maxWidth:'100%',height:'auto',aspectRatio:width+'/'+height }}
         className="rounded-lg border border-slate-700/60 cursor-crosshair"
         onPointerMove={handlePointerMove}
         onPointerLeave={() => {

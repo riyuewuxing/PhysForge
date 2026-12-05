@@ -108,6 +108,31 @@ async function ensureToolsMenuOpen(page) {
   }
 }
 
+async function checkPlot(page,id) {
+  const el=page.getByTestId(id);
+  await el.waitFor({state:'visible'});
+  await page.waitForFunction(id=>{
+    const c=document.querySelector('[data-testid="'+id+'"]');
+    return c&&c.width>=c.clientWidth*devicePixelRatio-2&&c.height>=c.clientHeight*devicePixelRatio-2;
+  },id);
+  const m=await el.evaluate(c=>({
+    width:c.clientWidth,height:c.clientHeight,backingWidth:c.width,backingHeight:c.height,
+    parentWidth:c.parentElement.clientWidth,samples:Number(c.dataset.sampleCount),
+    dpr:devicePixelRatio
+  }));
+  if(m.width/m.parentWidth<.95||m.samples<2)throw Error('unfilled or empty real plot '+id+': '+JSON.stringify(m));
+  return m;
+}
+async function sampleSimulation(page) {
+  const play=page.getByTestId('topbar').getByTestId('btn-play-pause');
+  await play.waitFor({state:'visible'});
+  if(await play.getAttribute('aria-label')!=='暂停')await play.click();
+  await page.waitForFunction(()=>{
+    const t=document.querySelector('[data-testid="topbar"]')?.textContent?.match(/(?:t\*?\s*=|演示时间)\s*([\d.]+)/);
+    return t&&Number(t[1])>=.4;
+  },undefined,{timeout:15000});
+  if(await play.getAttribute('aria-label')==='暂停')await play.click();
+}
 async function inspectShellMetrics(page, testId) {
   return page.evaluate((id) => {
     const root = document.querySelector(`[data-testid="${id}"]`);
@@ -194,17 +219,21 @@ try {
 
     const vpResult = { label: vp.label, width: vp.width, height: vp.height, drawers: {} };
 
+    await sampleSimulation(page);
     // 1. AnalysisLabDrawer (all viewports)
     await ensureToolsMenuOpen(page);
     await page.getByTestId('btn-analysis-lab-menu').click();
     await page.getByTestId('analysis-lab-drawer').waitFor({ state: 'visible' });
     vpResult.drawers.analysisLab = await inspectShellMetrics(page, 'analysis-lab-drawer');
+    vpResult.phasePlot=await checkPlot(page,'lab-phase-plot');
     if (vp.captureAllDrawers || vp.id === 'portrait-390x844' || vp.id === 'uhd-3840x2160') {
       await page.screenshot({ path: path.join(outDir, `${vp.id}__analysis-lab.png`), animations: 'disabled' });
     }
     if (vp.id === 'fhd-1920x1080') {
       await page.getByTestId('tab-lab-csv').click();
       await page.getByTestId('lab-csv-fit').waitFor({ state: 'visible' });
+      vpResult.fitPlot=await checkPlot(page,'lab-fit-plot');
+      vpResult.residualPlot=await checkPlot(page,'lab-residual-plot');
       await page.screenshot({ path: path.join(outDir, `${vp.id}__analysis-lab-csv-fit.png`), animations: 'disabled' });
       await page.getByTestId('tab-lab-sweep').click();
       await page.getByTestId('btn-lab-sweep-run').click();
@@ -239,6 +268,13 @@ try {
       await page.getByTestId('btn-export-studio-menu').click();
       await page.getByTestId('export-studio-drawer').waitFor({ state: 'visible' });
       vpResult.drawers.exportStudio = await inspectShellMetrics(page, 'export-studio-drawer');
+      vpResult.svgPreview=await page.getByTestId('svg-preview-box').locator('svg').evaluate(svg=>{
+        const r=svg.getBoundingClientRect(), box=svg.closest('[data-testid="svg-preview-box"]').getBoundingClientRect();
+        const v=svg.viewBox.baseVal;
+        return {w:r.width,h:r.height,boxW:box.width,viewBox:[v.width,v.height],viewport:[innerWidth,innerHeight]};
+      });
+      const sp=vpResult.svgPreview;
+      if(!sp.viewBox.every(n=>n>0)||Math.abs(sp.w/sp.h-sp.viewBox[0]/sp.viewBox[1])>.02||sp.w/Math.min(sp.boxW,.55*sp.viewport[1]*sp.viewBox[0]/sp.viewBox[1])<.85)throw Error('undersized or distorted SVG '+JSON.stringify(sp));
       await page.screenshot({ path: path.join(outDir, `${vp.id}__export-studio.png`), animations: 'disabled' });
       if (vp.id === 'fhd-1920x1080') {
         await page.getByTestId('tab-export-tikz').click();
@@ -293,6 +329,9 @@ try {
     await page.getByTestId('btn-analysis-lab-menu').click();
     await page.getByTestId('analysis-lab-drawer').waitFor({ state: 'visible' });
     auditReport.projectorThemeAudit.analysisLab = await inspectShellMetrics(page, 'analysis-lab-drawer');
+    const active=await page.getByTestId('tab-lab-phase').evaluate(e=>({fg:getComputedStyle(e).color,bg:getComputedStyle(e).backgroundColor}));
+    if(active.fg!=='rgb(255, 255, 255)'||active.bg!=='rgb(7, 89, 133)')throw Error('projector selected tab contrast '+JSON.stringify(active));
+    auditReport.interactionChecks.projectorActiveTab=active;
     await page.screenshot({ path: path.join(outDir, 'projector-1920x1080__analysis-lab.png'), animations: 'disabled' });
     await page.getByTestId('btn-close-analysis-lab').click();
 
