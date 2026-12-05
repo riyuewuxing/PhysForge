@@ -208,7 +208,9 @@ const ClassroomApp: React.FC = () => {
   const densePresentationLayout = portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // Direct portrait titles share a narrow lane with the actual formula card.
   // Keep the full model name without changing authored Story poses or desktop reference typography.
-  const wrapDirectPortraitTitle = portraitViewport && store.appMode !== 'story' &&
+  const nuclearGeneratedStory = store.appMode === 'story' && plugin.meta.id === 'modern-nuclear-recoil-decay' &&
+    storyDeck?.id === 'modern-nuclear-recoil-decay:presets';
+  const wrapDirectPortraitTitle = portraitViewport && (store.appMode !== 'story' || nuclearGeneratedStory) &&
     ['mech-shm-resonance', 'modern-nuclear-recoil-decay', 'stse-em-devices-suite'].includes(plugin.meta.id);
   const reservePresentationTitle = portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
