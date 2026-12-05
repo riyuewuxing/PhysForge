@@ -1,4 +1,4 @@
-name: V4 true X01 generated paper-and-fit Story1, three sizes
+name: V4 true X01 paper legend and readout gutters at 1024 and UHD
 on:
   push:
     branches: ['cloud/v4-dot-x01-undercompensated-story']
