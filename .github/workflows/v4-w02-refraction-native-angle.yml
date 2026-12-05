@@ -39,6 +39,8 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
+      - name: Provision the pinned Playwright video helper
+        run: pnpm exec playwright install ffmpeg
       - name: Actual refraction from start through measured receiver
         run: |
           node --check scripts/dot-w02-refraction-native-angle-r2.mjs
