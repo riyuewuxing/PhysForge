@@ -1,0 +1,84 @@
+name: V4 Dot E09 exact resonance existing-build original proof
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-series-resonance-peak']
+    paths:
+      - '.github/workflows/v4-dot-e09-series-peak-native.yml'
+      - 'scripts/requalification-e09-series-peak-native.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  PHYSFORGE_PRODUCT_SHA: '12c78dde6e5345226d0404c6bc5ef986f9f8b80b'
+  PHYSFORGE_E09_SCOPE: baseline
+jobs:
+  exact-model-resonance-existing-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Refuse production changes, pin exact baseline relevant closure
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = "d6dd4dd818f3a06285af92322ddc55a7f4a0dc3e"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "06f2a1fad4f4434e2377597d141d07f44c6d7b56"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = "a8f99131f3406ce4553772c87db94c72e5d14386"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+          test "$(git rev-parse HEAD:packages/physics-core/src/integrators/index.ts)" = "4a757f50ff702a9ac848de6d7c960b6388e71890"
+          test "$(git rev-parse HEAD:packages/export-studio/src/svgRenderer.ts)" = "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+          test "$(git merge-base "223b39c77224acc493ff40a553df4af1166c082f" HEAD)" = "223b39c77224acc493ff40a553df4af1166c082f"
+          git diff --name-only "223b39c77224acc493ff40a553df4af1166c082f" HEAD | while IFS= read -r f; do case "$f" in
+            .github/workflows/v4-dot-e09-series-peak-native.yml|scripts/requalification-e09-series-peak-native.mjs|docs/v4-luna-b-e09-series-47109686651-old-readback.json) ;;
+            *) echo "Unexpected extra delta $f" >&2; exit 1 ;;
+          esac; done
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Use the existing audited Web bytes, not a repeat build
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-e09-rlc-critical-exact-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47462306001
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/e09-series-peak
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e09-series-peak/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Genuine browser video sidecar and independent decoder
+        run: |
+          pnpm exec playwright install ffmpeg
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Actual release, vector, frequency pointer, axes and UHD model text
+        run: node scripts/requalification-e09-series-peak-native.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-series-peak-baseline-${{ github.sha }}
+          path: artifacts/e09-series-peak/
+          if-no-files-found: error
+          retention-days: 30

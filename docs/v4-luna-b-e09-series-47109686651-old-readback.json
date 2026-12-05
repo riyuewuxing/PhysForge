@@ -1,0 +1,208 @@
+{
+  "status": "ACTUAL_OLDER_DIRECTION_TRACE_AND_STILLS_NOT_CURRENT_STAGE_SIGNOFF",
+  "currentIsolationCanonical": "223b39c77224acc493ff40a553df4af1166c082f",
+  "rawArchive": {
+    "id": 15721521100,
+    "sha": "cc06fa1f6c50085bedd1568b37849d2f456256af6e62295657ed3b8ddced3cb4",
+    "crc": 27,
+    "bytes": 15616147
+  },
+  "oldSource": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "reportSHA": "64f698ef6c9c335d1a509fc22e330148458452d61312ef12ccb636911a774953",
+  "run": 47109686651,
+  "artifact": 15721521100,
+  "n": 308,
+  "tBounds": [
+    0,
+    5.129166666666696
+  ],
+  "maxInterval": 0.033333333333333215,
+  "first": {
+    "t": 0,
+    "mode": "rlc-ac-resonance",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.1,
+    "resistanceR": 2,
+    "initialChargeC": 0,
+    "driveVoltAmpUm": 10,
+    "driveOmega": 6.324555320336758,
+    "chargeQ": 0,
+    "currentI": 0,
+    "energyElectricJ": 0,
+    "energyMagneticJ": 0,
+    "initialEnergyJ": 0,
+    "totalEmEnergyJ": 0,
+    "jouleHeatJ": 0,
+    "sourceWorkJ": 0,
+    "energyResidualJ": 0,
+    "uCapV": 0,
+    "uResV": 0,
+    "uIndV": 10,
+    "uDriveV": 10,
+    "lossPowerW": 0,
+    "drivePowerW": 0,
+    "naturalPeriod": 0.9934588265796102,
+    "dampingRegime": 1,
+    "responseKind": 1,
+    "dampedPeriod": 1.282549830161864,
+    "impedanceR": 2,
+    "reactanceL": 1.5811388300841895,
+    "reactanceC": 1.5811388300841895,
+    "impedanceMag": 2,
+    "referenceCurrentPeak": 5,
+    "referencePhaseRad": 0
+  },
+  "end": {
+    "t": 5.129166666666696,
+    "mode": "rlc-ac-resonance",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.1,
+    "resistanceR": 2,
+    "initialChargeC": 0,
+    "driveVoltAmpUm": 10,
+    "driveOmega": 6.324555320336758,
+    "chargeQ": 0.6752063518993446,
+    "currentI": 2.6007412916084616,
+    "energyElectricJ": 2.279518088226108,
+    "energyMagneticJ": 0.8454819082346561,
+    "initialEnergyJ": 0,
+    "totalEmEnergyJ": 3.1249999964607644,
+    "jouleHeatJ": 120.61020374303212,
+    "sourceWorkJ": 123.73520372168066,
+    "energyResidualJ": 1.781221214969264e-8,
+    "uCapV": 6.752063518993446,
+    "uResV": 5.201482583216923,
+    "uIndV": -6.752063506496286,
+    "uDriveV": 5.201482595714083,
+    "lossPowerW": 13.527710531754497,
+    "drivePowerW": 13.527710564256378,
+    "naturalPeriod": 0.9934588265796102,
+    "dampingRegime": 1,
+    "responseKind": 1,
+    "dampedPeriod": 1.282549830161864,
+    "measuredPeriod": 0.9934588115247869,
+    "impedanceR": 2,
+    "reactanceL": 1.5811388300841895,
+    "reactanceC": 1.5811388300841895,
+    "impedanceMag": 2,
+    "referenceCurrentPeak": 5,
+    "referencePhaseRad": 0
+  },
+  "latePeriodRange": [
+    4.145833333333418,
+    5.129166666666696
+  ],
+  "maxDifferentFromSteadyOverLastCycle": 2.4321877528654667e-7,
+  "lateObservedIabsPeak": 4.997701790029744,
+  "lateEMMin": 3.1249996406625784,
+  "lateEMMax": 3.1249999964607644,
+  "chargeCrossings": [
+    [
+      0.4624999999999996,
+      0.4791666666666662,
+      0.04655459819890169,
+      -0.01945103549191955
+    ],
+    [
+      0.9791666666666644,
+      0.995833333333331,
+      -0.05111822292531959,
+      0.030617730318569094
+    ],
+    [
+      1.4791666666666627,
+      1.4958333333333294,
+      0.05280563081220951,
+      -0.030444223072428455
+    ],
+    [
+      1.979166666666661,
+      1.9958333333333276,
+      -0.03863975108885658,
+      0.04467506066713728
+    ],
+    [
+      2.4791666666666847,
+      2.495833333333352,
+      0.022419582292449725,
+      -0.06085534562659131
+    ],
+    [
+      2.9791666666667096,
+      2.995833333333377,
+      -0.006055120636706051,
+      0.07715576021938596
+    ],
+    [
+      3.462500000000067,
+      3.4791666666667345,
+      0.07292658310898813,
+      -0.01030267926593929
+    ],
+    [
+      3.962500000000092,
+      3.9791666666667593,
+      -0.056628066452241596,
+      0.026651675868831222
+    ],
+    [
+      4.462500000000067,
+      4.479166666666733,
+      0.04030611375629633,
+      -0.04298852297305564
+    ],
+    [
+      4.9625000000000385,
+      4.979166666666704,
+      -0.023966989973500087,
+      0.05930690220050529
+    ]
+  ],
+  "pointCount": 3,
+  "photos": {
+    "rlc-series-resonance-peak-1.png": "c200cf4471580ec57b1686a6a97b51aa7bea6c3c0c81bcbcef6b2b4d39bfbe5e",
+    "rlc-series-resonance-peak-2.png": "b2cea4e4a3441be41e30ce157cfbf91c22f3a71916e95434da68c41b0b04fae6",
+    "rlc-series-resonance-peak-3.png": "864b388ad4262897a6f86d156039d07762574f787d0380d588646d415ab37449"
+  },
+  "err": {
+    "chargeQ": 8.349576585686691e-11,
+    "currentI": 3.8319658557384173e-10,
+    "totalEmEnergyJ": 7.312470629017298e-10,
+    "KVL": 1.7763568394002505e-15,
+    "energyLedger": 1.781221214969264e-8
+  },
+  "exactReusedModelDeps": {
+    "simulations/em-lc-rlc-oscillation/plugin.ts": [
+      "06f2a1fad4f4434e2377597d141d07f44c6d7b56",
+      "06f2a1fad4f4434e2377597d141d07f44c6d7b56"
+    ],
+    "simulations/em-lc-rlc-oscillation/engine.ts": [
+      "a8f99131f3406ce4553772c87db94c72e5d14386",
+      "a8f99131f3406ce4553772c87db94c72e5d14386"
+    ],
+    "simulations/em-lc-rlc-oscillation/presets.ts": [
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+    ],
+    "packages/physics-core/src/integrators/index.ts": [
+      "4a757f50ff702a9ac848de6d7c960b6388e71890",
+      "4a757f50ff702a9ac848de6d7c960b6388e71890"
+    ],
+    "packages/export-studio/src/svgRenderer.ts": [
+      "d3b6115240e8019d0ccc101fe49027a8eeb483ce",
+      "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+    ],
+    "apps/web/src/components/SimulationStage.tsx": [
+      "e10193c1ff5ada665a283b63c39a91561b76c002",
+      "d6dd4dd818f3a06285af92322ddc55a7f4a0dc3e"
+    ]
+  },
+  "dependencyCaution": "Root current Stage and baseline Stage blob differ. Git source diff is restricted to unrelated spring/pendulum/critical-free-mode camera or active guards. This does not independently establish final combined Stage signoff. Engine, params, RK4, and SVG renderer are exact. Retain old 308 actual states and do not repeat the old long trace.",
+  "exactPhysics": "Stock resonant XL=XC=1.58113883008Ω, R=Z=2Ω, predicted current peak5A, response phase 0. Starting zero-state i=0/uL=10V is not steady state; independent q=5/omega0*sin(omega0*t)−5/wd*exp(−4t)*sin(wd*t), wd=sqrt(24). Last native window follows the steady sinusoid to <2.44e−7A. Direction does not grant hardware or final strict."
+}
