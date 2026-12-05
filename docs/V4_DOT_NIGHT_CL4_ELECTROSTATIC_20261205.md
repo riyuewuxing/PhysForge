@@ -7,7 +7,7 @@
 
 - 产品候选（未签收）`453365a4279b215a0aac2802737f8b9ba1d49522`，tree `c2bab72df4534813d8b895f149c7de039f3c5151`。相对 Sol 的 `ffe5306a81e191f675165b313a7c6b5c41eb90fd` 仅 CL1 四模型 11 个路径，不触及本线或共享代码。
 - CL1 精确共享构建 [47538721018 / 15940551496](https://github.com/riyuewuxing/PhysForge/actions/runs/47538721018/artifacts/15940551496)，名 `cl1-integrated-exact-dist`，ZIP SHA256 `75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24`；651 路径清单 SHA256 `d5c1cb1fd21c32a8d0ada0f47158894ab8ff3e0002eb1aebdf19c6384b1899ee`，index `ba7e63025936c24260b669d82b0cc0bf9bb6dba7e367523c123bf0f1ad59d2a9`，base `/PhysForge/`。承接任务只下载、验证并复用，不重复 Web build。目标单文件切片不是 Web dist，必要时只生成各自适用切片。
-- 两型号的 `engine.ts`、`presets.ts`、`packages/physics-core` 的树与历史定向生产 `d3573e91b523fcac879ba897853921c83ea6e1bc` 完全相同；engine 对 sim-sdk 为 type-only 导入。旧独立求解/定向事件可作为物理复用依据，不代替本候选现画、读数与界面同期。S2/发行与实物环境一律未覆盖。共同 host Stage、公式组件、单文件 shell 均与历史签收有不同 blob。
+- 两型号的 `engine.ts`、`presets.ts`、`packages/physics-core` 的树与历史定向生产 `d3573e91b523fcac879ba897853921c83ea6e1bc` 完全相同；engine 对 sim-sdk 为 type-only 导入。旧独立求解/定向事件可作为物理复用依据，不代替本候选现画、读数与界面同期。完整 L3、正式发布和实物环境一律未覆盖。共同 host Stage、公式组件、单文件 shell 均与历史签收有不同 blob。
 - E01 `engine` `d2d4a74c2aae2d62db132d4ce000d5378991703a`、`presets` `1f142e2e78a46e6769d6f19e447fe8cd5901b0d7`、`plugin` `60c72c1270478ab3283c8f99670112c89f15bf67`。E02 `engine` `e63c92964486337598e83ed083efc9873b60b58a`、`presets` `c81b4acb19f6079abab95e881b2b390191ae1575`、`plugin` `4ee5b43c890225f52074627423da9ae3a967f42f`、`layout` `1b8b37a3c2da2ef0b9bed3f503dd96fe65b45e89`。
 - [E01 历史方向 47110087901 / 15719404652](https://github.com/riyuewuxing/PhysForge/actions/runs/47110087901/artifacts/15719404652)、[E02 历史方向 47111637501 / 15722795746](https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746) 已由 GitHub API 独立核对运行成功、未过期、包 SHA 与两份 repo exact-evidence 一致。仅继承原范围、非候选当前视觉签收。
 - [同号静电 native profile 47489419726 / 15920380045](https://github.com/riyuewuxing/PhysForge/actions/runs/47489419726/artifacts/15920380045)（源 `90e2741a810f2e72f686615f20fa4a57a1cf513a`，相同 E01 plugin）已经独立确认有成功产物。覆盖旧宿主 5 档 workbench/direct、单同号 native playback、SVG/layer、CJK/DPR2 和旧 shell file；新检查补其紧凑 1024×571、手机、双主题 Story 及实际 host/formula/file 闭包差异，不重做同号软化模型积分证明。
@@ -30,7 +30,7 @@ A（实际 stock/模式/交互）、B（多视口原图与可读性）、C（独
 | E01 deflection-neutral | 零荷质比，初始和后续位置不动，历史观测时钟可前进；不声称退出 | 不同于零场；不伪造成实际轨道/触板，报告启用/禁用和实测时钟两者 |
 | E02 millikan-oil-drop-balance | 示教质量给出重力与有向电场力相消，无恢复力；已有高低偏置解析 | 本候选 stock 真冻结位置非“动画不运行”；可用控件轻微正/负变动恢复；真实油滴高度/速度和正负、终止、层、公式尾部与 SVG/file |
 | E02 top-plate-grounded-potential | 只改变绝对势参考；同 U / E / Q，φ上=0 | 现接地标记、探针和两板同时可见；切换接地前后同图和 DOM，根/子路径等复核本范围 |
-| E02 millikan-free-fall | U=0、β=0；触下板、保留向下接触前速度 | UI 核对无电场箭头是假拒绝；保留真实终止前后帧与时间/公式 |
+| E02 millikan-free-fall | U=0、β=0；触下板、保留向下接触前速度 | UI 核对零压时无虚构电场箭头，同时确有重力运动；保留真实终止前后帧与时间/公式 |
 | E02 millikan-rise-contact | 负滴在此向上、首次触上板、保留触板前上行速度 | 现接触符号/方向证据，与 free-fall 相反，不能借用其截图 |
 | E02 capacitor-reversed-polarity | 上板负势、外场方向向上，正对介质区域边界 | 有向箭头和板极性、零压正控与非油滴层。静态比较不能称电路瞬态 |
 | E02 capacitor-reference-double-gap | 保持参考 Q 与 E，板距加倍 U 加倍，仅同面积/介质 | 真实板距参数与当前 U、Q 和示意仪表同步；看显著阈值截断与遮挡；非油滴，无接触事件 |
@@ -40,3 +40,9 @@ A（实际 stock/模式/交互）、B（多视口原图与可读性）、C（独
 ## E01 发车配置
 
 仅本线 push 路径触发两个标准 `ubuntu-latest` 分片 (field/motion)，零重复 Web 构建。前置 code/lockfile diff 白名单，精确校验 651 个 dist 文件、index 与生产源。在 6 视口 × 2 主题 × 3 模式捕获适用未签 Stock；三个历史已签只验证当下 host 差异的紧凑/手机 direct + generated Story。含每图 PNG/IHDR 尺寸和散列、实际 Canvas `fillText` 度量、视图交叉覆盖、真实 KaTeX/滚动、控制像素开关、坐标轴/时钟、SVG 点击下载和目标单文件隔离上下文；仅相关事件留 native WebM。若实物、视觉或某个红项未独立核对，不能标通过。两分片有界超时（浏览器步骤 19 分钟，job 最长 26 分钟），失败保留并只修验证器错误或确证模型局部缺陷。
+
+## E01 分片第一次可移交结果（Motion）
+
+- [run 47539484521 / artifact 15940199342](https://github.com/riyuewuxing/PhysForge/actions/runs/47539484521/artifacts/15940199342)，job `145734291846`；审计 `8890c4c331759db4ced06dcf3b0ed55416f5efc8`、产品 `453365a4279b215a0aac2802737f8b9ba1d49522`、Chrome 158.0.8127.88、公开标准 Ubuntu。外 ZIP SHA256 `ec8c99de79c7fd186e5766c9db3cf20382f97082664ee2669c9a4e6d954f8a09`，分片 report SHA256 `531ec729456bd14427f2cefe59258431a851ef8375a13615dd0043d3429a24b4`，GitHub artifact API 和真实 job 日志回读，不声称已独立验每一图原始字节。
+- 实际 56 rows、48 scoped pass、192 原 PNG、153 不同实绘时间状态、4 原生 SVG、4 真断网 file:// 实跑、3 浏览器原始 WebM。8 个手机版（四偏转预设 × 两主题）红项仅 `F/formula-scroll-unreachable`：实际尾部已在滚动极限（38–42 px 各自记录，例 42/42），末式 ink 处于容器内，重复往下滚不能继续。保留原红；后续只验证已到尾情况下能以真实鼠标回顶部再到底，不把它归为产品失败或删除断言。其他图、符号、控制器、时序和导出保留。
+- 追加老证据索引：[E01 旧 completion 47490382488 / 15919977974](https://github.com/riyuewuxing/PhysForge/actions/runs/47490382488/artifacts/15919977974)，`897fbcf05d11d67bc04526725e4ba69a3a0dc86b`、ZIP `547c004591f1dc3c7b5375f2ebd4e26675d9a8455d712b42deddac616caa3d90`，真实 log 可读回 22 分场、63 PNG、367 渲染样本、360 原 screencast 画帧、无 hold；旧宿主 7 预设方向/事件，不代替现行新 Story/公式/单文件依赖。较早 E02 旧集成实际 log 核对 40 rows（8预设×5视口）、零原检查问题，不含本次新 Story/当前分界。当前候选 A/B/E/F 仍独立记录。
