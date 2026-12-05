@@ -554,14 +554,14 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const w0=computeNaturalOmega(params), peak=computeTheoreticalResonanceOmega(params);
     const obs=computeObservables(state,params);
     const base={id:'pendulum-freq',label:'小角固有频率与周期',
-      latex:'\\omega_0=\\sqrt{g/L},\\allowbreak\\quad T_0=2\\pi/\\omega_0',
-      substitutedLatex:'\\omega_0='+w0.toFixed(3)+'\\,\\mathrm{rad/s},\\allowbreak\\quad T_0='+((2*Math.PI)/w0).toFixed(4)+'\\,\\mathrm s'};
+      latex:'\\omega_0=\\sqrt{g/L},\\allowbreak\\; T_0=2\\pi/\\omega_0',
+      substitutedLatex:'\\omega_0='+w0.toFixed(3)+'\\,\\mathrm{rad/s},\\allowbreak\\; T_0='+((2*Math.PI)/w0).toFixed(4)+'\\,\\mathrm s'};
     const equation={id:'pendulum-equation',label:'真实非线性角运动',
       latex:params.mode==='pendulum-compare'?'\\ddot\\theta+\\omega_0^2\\sin\\theta=0':params.mode==='damped-free'?'\\ddot\\theta+2\\gamma\\dot\\theta+\\omega_0^2\\sin\\theta=0':'\\ddot\\theta+2\\gamma\\dot\\theta+\\omega_0^2\\sin\\theta=a_d\\cos(\\omega_dt)',
-      substitutedLatex:'\\theta='+obs.thetaDeg!.toFixed(2)+'^\\circ,\\allowbreak\\quad \\theta_{\\rm lin}='+obs.thetaLinearDeg!.toFixed(2)+'^\\circ'};
+      substitutedLatex:'\\theta='+obs.thetaDeg!.toFixed(2)+'^\\circ,\\allowbreak\\; \\theta_{\\rm lin}='+obs.thetaLinearDeg!.toFixed(2)+'^\\circ'};
     const energy={id:'pendulum-energy',label:'机械能、耗散与外力功',
       latex:params.mode==='pendulum-compare'?'E=E_0':params.mode==='damped-free'?'E+Q=E_0':'E+Q-W=E_0',
-      substitutedLatex:'E='+obs.mechanicalEnergy!.toFixed(3)+',\\allowbreak\\quad Q='+state.heatLostJ.toFixed(3)+',\\allowbreak\\quad W='+state.driveWorkJ.toFixed(3)+'\\,\\mathrm J'};
+      substitutedLatex:'E='+obs.mechanicalEnergy!.toFixed(3)+',\\allowbreak\\; Q='+state.heatLostJ.toFixed(3)+',\\allowbreak\\; W='+state.driveWorkJ.toFixed(3)+'\\,\\mathrm J'};
     if(params.mode!=='forced-resonance')return [base,equation,energy];
     return [base,equation,{id:'linear-response',label:'线性特解（非非线性稳态实测）',
       latex:'A(\\omega_d)=\\allowbreak\\frac{a_d}{\\sqrt{(\\omega_0^2-\\omega_d^2)^2+(2\\gamma\\omega_d)^2}}',
