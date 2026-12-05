@@ -37,10 +37,10 @@ describe('M07 mech-conical-turntable verification', () => {
     expect(threshold).toContain('\\omega_3=\\sqrt{\\frac{\\mu g}{r_D}}');
     const sampled=dualFormulas.find(formula=>formula.id==='critical-omegas')?.substitutedLatex??'';
     expect(sampled).toContain('\\omega_1=');
-    expect(sampled).toContain('\\omega_2=');
+    expect(sampled).toContain('\\quad\\omega_2=');
     expect(sampled).toContain('\\omega_3=');
     expect(sampled).toContain('\\scriptstyle');
-    expect(sampled).toContain('\\mathrm{rad/s}');
+    expect(dualFormulas.find(formula=>formula.id==='critical-omegas')?.label).toContain('rad/s');
   });
   it('keeps stock omega values representable in the native range, including A-dominant 1.72', () => {
     const range=mechConicalTurntablePlugin.paramSchema.find(f=>f.key==='omega');
