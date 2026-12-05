@@ -163,8 +163,8 @@ const LazyThreeStage = React.lazy(() =>
 // Match the local classroom mark size for the audited model handles.
 // World positions and drag-to-parameter transforms remain unchanged.
 function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>,handleId?:string):number {
-  // N03 half-life control is a screen-space semantic marker, not a world length.
-  if(modelId==='modern-nuclear-recoil-decay'&&handleId==='half-life-slider')return Math.max(1,Math.min(2.5,vp.width/1000,vp.height/600));
+  // N03 controls are screen-space semantic markers, not world lengths.
+  if(modelId==='modern-nuclear-recoil-decay'&&handleId)return Math.max(1,Math.min(2.5,vp.width/1000,vp.height/600));
   if(modelId==='mech-conical-turntable')return turntableHandleScale(vp.width,vp.height);
   return modelId==='mech-vertical-circular'||modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }

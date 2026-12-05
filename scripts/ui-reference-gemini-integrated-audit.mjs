@@ -243,6 +243,43 @@ function verifyMhdPaint(frame){
   for(const l of labels){assert.ok(l.left>=-1&&l.top>=-1&&l.right<=frame.geom.canvas.w+1&&l.bottom<=frame.geom.canvas.h+1,'MHD label outside canvas '+JSON.stringify(l));assert.ok(parseFloat(l.font.match(/([\d.]+)px/)?.[1]??0)>=11,'MHD label shrunk below readable stock font');}
   return {labels,pairs,arrow,loadShaftGap:load.top-arrow.shaftY};
 }
+function installNuclearPaintProbe(){
+  const proto=CanvasRenderingContext2D.prototype,ink=new WeakMap();
+  window.__pfNuclearPaint=ink;
+  const active=c=>c.canvas instanceof HTMLCanvasElement&&c.canvas.dataset.testid==='simulation-canvas';
+  const wrap=(name,observe)=>{const original=proto[name];proto[name]=function(...args){observe(this,args);return original.apply(this,args)}};
+  const pt=(c,x,y)=>{const t=c.getTransform(),r=c.canvas.getBoundingClientRect();return{x:(t.a*x+t.c*y+t.e)*r.width/c.canvas.width,y:(t.b*x+t.d*y+t.f)*r.height/c.canvas.height}};
+  wrap('fillRect',(c,[x,y,w,h])=>{if(!active(c)||x!==0||y!==0)return;const a=pt(c,x,y),b=pt(c,x+w,y+h),r=c.canvas.getBoundingClientRect();if(Math.abs(b.x-a.x-r.width)<2&&Math.abs(b.y-a.y-r.height)<2)ink.set(c.canvas,[])});
+  wrap('fillText',(c,[value,x,y,maxWidth])=>{if(!active(c)||!ink.has(c.canvas))return;const text=String(value),m=c.measureText(text),factor=Number.isFinite(maxWidth)?Math.min(1,maxWidth/m.width):1;const a=pt(c,x-m.actualBoundingBoxLeft*factor,y-m.actualBoundingBoxAscent),b=pt(c,x+m.actualBoundingBoxRight*factor,y+m.actualBoundingBoxDescent);ink.get(c.canvas).push({text,left:a.x,right:b.x,top:a.y,bottom:b.y,size:parseFloat(c.font.match(/([\d.]+)px/)?.[1]??0),factor})});
+}
+function verifyNuclearPaint(frame,d){
+  const all=frame.geom.nuclearPaint;
+  assert.ok(all?.length,'no native N03 text paint');
+  const mode=JSON.parse(frame.geom.dataset.nuclearRendered).mode;
+  const selectors=mode==='half-life-mc'?[
+    [/^N\(t\) = /,15],[/^绿：未衰变/,13],[/^样本 \/ 理论/,13],[/^N\/N₀$/,12],[/^t \/ s$/,12],[/^T₁\/₂=/,11]
+  ]:mode==='cloud-chamber-recoil'?[
+    [/^(α 二体理想化|β⁻ 端点理想化)/,15],[/^(数值拟合 R₁\/R₂|无有限圆半径)/,14],[/^实线：出射粒子/,13],[/^子核局部放大$/,14],[/^×.*（相对主图）$/,13],[/^B=/,11]
+  ]:[[/^抽象代际期望/,15],[/^G\d+$/,13],[/^移除比例=/,11]];
+  const mark=Math.max(1,Math.min(2.5,d.width/1000,d.height/600)),labels=[];
+  for(const [pattern,base] of selectors){
+    const matches=all.filter(q=>pattern.test(q.text));
+    assert.ok(matches.length>0,'missing native N03 glyph '+pattern);
+    for(const q of matches){assert.ok(q.size>=Math.round(base*mark)&&q.factor===1,'native N03 glyph reduced '+JSON.stringify({q,base,mark}));labels.push(q)}
+  }
+  if(mode==='half-life-mc'){
+    const ticks=all.filter(q=>/^\d+(?:\.\d+)?$/.test(q.text)&&q.size>=Math.round(12*mark));
+    assert.ok(ticks.length>=6,'six native axis labels missing');labels.push(...ticks);
+  }
+  const gap=(a,b)=>Math.max(b.left-a.right,a.left-b.right,b.top-a.bottom,a.top-b.bottom);
+  const c=frame.geom.canvas,checked=[];
+  for(const q of labels){assert.ok(q.left>=-1&&q.top>=-1&&q.right<=c.w+1&&q.bottom<=c.h+1,'native glyph clipped '+JSON.stringify(q));
+    const screen={left:q.left+c.x,right:q.right+c.x,top:q.top+c.y,bottom:q.bottom+c.y};
+    for(const m of frame.geom.masks){const b={left:m.x,right:m.right,top:m.y,bottom:m.bottom};assert.ok(gap(screen,b)>=-1,'native glyph under chrome '+JSON.stringify({q,id:m.id,gap:gap(screen,b)}))}
+  }
+  for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const clearance=gap(labels[i],labels[j]);assert.ok(clearance>=-1,'native N03 glyph overlap '+JSON.stringify({a:labels[i],b:labels[j],clearance}));checked.push(clearance)}
+  return {mark,labels,minInkGap:Math.min(...checked)};
+}
 async function captureFrame(page, prefix, theme) {
   await page.waitForFunction(() => {
     const c = document.querySelector('[data-testid="simulation-canvas"]');
@@ -282,7 +319,8 @@ async function captureFrame(page, prefix, theme) {
       zoom: document.querySelector('[data-testid="viewport-zoom-badge"]')?.textContent ?? null,
       masks,
       dataset: canvas ? { ...canvas.dataset } : {},
-      mhdPaint: canvas ? window.__pfMhdPaint?.get(canvas)??null : null
+      mhdPaint: canvas ? window.__pfMhdPaint?.get(canvas)??null : null,
+      nuclearPaint: canvas ? window.__pfNuclearPaint?.get(canvas)??null : null
     };
   });
   assert.ok(geom.canvas, 'simulation-canvas missing');
@@ -408,6 +446,7 @@ function verifyFiniteFraming(frame,key,automatic=true){
     const used=Math.max((b.right-b.left)/(l.right-l.left),(b.bottom-b.top)/(l.bottom-l.top));
     assert.ok(used>=(key==='deviceFraming'?.56:.66),'finite diagram too small in measured lane '+used);
   }
+  if(automatic&&key==='nuclearFraming')frame.nuclearGlyphs=verifyNuclearPaint(frame,d);
   return d;
 }
 function verifyDeviceChrome(frame){
@@ -544,6 +583,7 @@ try {
         });
         const page = await ctx.newPage();
         if(mod.code==='S02'&&presetId==='mhd-peak-power')await page.addInitScript(installMhdPaintProbe);
+        if(mod.code==='N03')await page.addInitScript(installNuclearPaintProbe);
         page.setDefaultTimeout(12000);
         page.on('pageerror', (e) => row.issues.push('pageerror:' + e.message));
         page.on('request', (r) => {

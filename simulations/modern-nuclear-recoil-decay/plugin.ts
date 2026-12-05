@@ -232,7 +232,9 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     const m = createWorldMapper(viewport);
     if (!activeLayers.has('main')) return;
     ctx.save();
-    const mark = classroomMarkScale(viewport.width, viewport.height);
+    // N03 teaching text is screen-space ink, not a physical length. Match
+    // the actual canvas density of its host handles on large classroom screens.
+    const mark = Math.max(classroomMarkScale(viewport.width, viewport.height), Math.min(2.5, viewport.width/1000, viewport.height/600));
     const strokeScale = Math.max(1, mark * 0.85);
     const titlePx = Math.round(15 * mark);
     const bodyPx = Math.round(14 * mark);
