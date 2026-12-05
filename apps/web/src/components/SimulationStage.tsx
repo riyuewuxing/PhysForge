@@ -579,6 +579,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const lcSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const lcStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const waveSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const hemisphereStoryLaneRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const waveCausalStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const rippleSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const rippleStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
@@ -1808,6 +1809,40 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     // its authored world bounds to the measured large stage only.
     const w01WideStoryStock=p.meta.id==='wave-vibration-coupling'&&!!requestedStoryDeckRef.current&&
       viewportRef.current.height>=1200&&!!canvas.closest('[data-w01-stock-story="true"]');
+    const hemiDeck=p.meta.id==='mech-dynamic-equilibrium'?requestedStoryDeckRef.current:null;
+    const hemiBeat=hemiDeck&&hemiDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const hemiV=viewportRef.current;
+    const hemiLane=hemiDeck?.id==='mech-dynamic-equilibrium:presets'&&hemiBeat?.id==='hemisphere-suspended-rope'&&
+      hemiBeat.simAction==='reset-pause'&&!hemiBeat.camera&&hemiV.width<=1060&&hemiV.height>=390&&
+      pm.mode==='hemisphere-suspension'&&pm.radiusM===1&&pm.anchorHeightM===.6&&pm.sweepAngleDeg===35&&pm.mass===2&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
+      !userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null&&!dragModeRef.current;
+    const oldHemiLane=hemisphereStoryLaneRef.current;
+    if(oldHemiLane&&(!hemiLane||oldHemiLane.applied!==cameraRef.current)){
+      hemisphereStoryLaneRef.current=null;
+      if(p.meta.id==='mech-dynamic-equilibrium'&&cameraRef.current===oldHemiLane.applied&&
+        !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldHemiLane.original;baseScaleRef.current=oldHemiLane.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldHemiLane.original};setOverlayViewport(viewportRef.current);
+      }
+    }
+    if(hemiLane&&!hemisphereStoryLaneRef.current){
+      // Keep the fixed upper support and the actual ink above it below
+      // the real host title while preserving horizontal/physical scale.
+      const shell=canvas.getBoundingClientRect();
+      const title=document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect();
+      if(title?.height&&shell.height){
+        const v=viewportRef.current,ppm=getPixelsPerMeter(v),anchorY=.5*v.height+v.offsetY-1.6*ppm;
+        const target=title.bottom-shell.top+46;
+        const allowed=v.height-49-(.5*v.height+v.offsetY+.65*ppm);
+        const shift=Math.max(0,Math.min(target-anchorY,allowed));
+        if(shift>0.5){
+          const original=cameraRef.current,applied={...original,offsetY:original.offsetY+shift};
+          hemisphereStoryLaneRef.current={original,applied,zoomBase:baseScaleRef.current};
+          cameraRef.current=applied;viewportRef.current={...v,...applied};setOverlayViewport(viewportRef.current);
+        }
+      }
+    }
     const waveDeck=p.meta.id==='wave-vibration-coupling'?requestedStoryDeckRef.current:null;
     const waveBeat=waveDeck&&waveDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const waveCausalStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat?.id==='causal-wavefront-startup'&&
@@ -3662,6 +3697,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedKnotSweep=p.meta.id==='mech-dynamic-equilibrium'&&
           (pm.mode==='active-pulley-knot'||pm.mode==='dead-knot-rotate'||
             (pm.mode==='hemisphere-similar'&&pm.mass===2&&pm.sweepAngleDeg===30)||
+            (pm.mode==='hemisphere-suspension'&&pm.mass===2&&pm.sweepAngleDeg===35&&pm.radiusM===1&&pm.anchorHeightM===.6)||
             (pm.mode==='fixed-rod'&&pm.mass===2&&pm.sweepAngleDeg===60&&pm.baseAngleDeg===30&&pm.pullForceN===8&&pm.rodLengthM===1.2))&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
         const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&isStockCausalWaveTeaching(pm)&&latestRef.current.scrubTime==null;

@@ -51,9 +51,12 @@ describe('M02 active-pulley worksheet labels',()=>{
     for(const params of other){
       const s=createInitialState(params),g=equilibriumGeometry(s);
       const out=plugin.exportDiagramIR!(s,params).primitives;
-      expect(labels(out)).toHaveLength(0);
+      const sphere=params.mode==='hemisphere-suspension';
+      const label=labels(out);
+      if(sphere)expect(label.map(q=>q.text)).toEqual(['T='+s.force2.mag.toFixed(2)+'N']);
+      else expect(label).toHaveLength(0);
       expect(arrows(out).map(q=>q.label)).toEqual([...g.arrows,...g.triangle]
-        .map(q=>q.label+'='+q.force.mag.toFixed(2)+'N'));
+        .map(q=>sphere&&q.id==='f2'?undefined:q.label+'='+q.force.mag.toFixed(2)+'N'));
     }
   });
 });
