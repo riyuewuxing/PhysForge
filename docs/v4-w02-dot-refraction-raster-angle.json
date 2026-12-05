@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "preset": "fdtd-refraction-snell",
+  "status": "REAL_RASTER_ANGLE_MEASURED_PARTIAL_NOT_STRICT",
+  "scope": "1280×720 cloud Chromium, unmodified model; finite, stair-stepped, 2-D classroom wave pool",
+  "exactProductAndHarness": "fde0744b0072b060477dea0c334c9cdb849dada6",
+  "run": 47453048982,
+  "artifact": 15903592186,
+  "artifactZipSHA256": "29dc4a7784e46627330d3018069cab08ccff3ad5f4b07421d88b34de81ffc892",
+  "samples": {
+    "sha256": "3503a14897d989982f900bfa1adc3848c090487a4c26a55524e188bda1a3078d",
+    "count": 66,
+    "startS": 11.025,
+    "endS": 13.191666666666666
+  },
+  "originals": {
+    "01-native-stock-before-start.png": "e7ebeb150f0d8a3c6ae163c9522eeb5a10f27835ffc6b392630b278b9fa4732a",
+    "02-native-held-after-oblique-arrival.png": "2aada25d261ec171da56a9533e395387b747c8fc011165e66c31b193878974e0"
+  },
+  "independentSpatialAnalysis": {
+    "program": "scripts/dot-w02-refraction-phase-fit.py",
+    "invoke": "python scripts/dot-w02-refraction-phase-fit.py actual-refraction-raster-time-probes.json (NumPy + SciPy)",
+    "description": "Harmonic least squares incl. the DC and linear trend at each pixel for irregular actual paint samples, then profiling complex amplitudes. Left fits the forward wave and a backward nuisance plane; its residual ~29–30%, so no reflected angle claim. Right uses a single local transmitted plane.",
+    "continuum": {
+      "incidentFromNormalDeg": 19.290046219188735,
+      "transmittedFromNormalDeg": 10.881109018033383,
+      "incidentGlobalDeg": 0,
+      "transmittedGlobalDeg": -8.408937201155352,
+      "wavelengthIncidentM": 0.55,
+      "wavelengthTransmittedM": 0.31428571428571433
+    },
+    "measured": {
+      "positiveIncidentGlobalDegMin": 0.3839,
+      "positiveIncidentGlobalDegMax": 1.0774,
+      "incidentEffectiveWavelengthM": [
+        0.54007,
+        0.54627
+      ],
+      "transmittedGlobalDegMin": -10.129,
+      "transmittedGlobalDegMax": -9.9293,
+      "transmittedEffectiveWavelengthM": [
+        0.30118,
+        0.30167
+      ],
+      "transmittedRelativeRms": [
+        0.0415,
+        0.0778
+      ]
+    },
+    "interpretation": "Bending to the normal and shortening observed in actual raster, not exact continuum agreement or a whole-field steady-state claim."
+  },
+  "next": {
+    "stage": "9716dd5114308c40a72e5818db1fd881ab012c7d",
+    "pending": [
+      "Native continuous screen arrival and first true mean",
+      "Real synchronized layers, formula, readouts and charts",
+      "Stock offline controls and genuine print",
+      "Narrow and wide/fullscreen visual acceptance"
+    ],
+    "strictIncrement": 0
+  }
+}
