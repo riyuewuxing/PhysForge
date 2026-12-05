@@ -58,3 +58,5 @@ jobs:
           path: artifacts/v4-e07-synthetic-family/
           if-no-files-found: warn
           retention-days: 30
+
+# Re-run with the exact stock positive and the existing non-stock physical/typography controls.
