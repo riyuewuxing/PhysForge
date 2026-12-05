@@ -1,4 +1,4 @@
-name: V4 E09 detuned real short release, native diagram and disconnected file
+name: V4 E09 detuned exact combined educational native closeout
 on:
   push:
     branches: ['cloud/v4-dot-luna-b-e09-detuned-driven']
@@ -15,89 +15,123 @@ jobs:
       matrix:
         scope: [web, file]
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 18
     env:
-      PHYSFORGE_E09_PRODUCT: 8db53ff40ffd87d1fe312c8cb7d8cf50276f0836
+      PHYSFORGE_E09_PRODUCT: 9d5fa110b6b860181af468667b5c5464bf1bc1af
+      PHYSFORGE_E09_STAGE_FIXTURE: a8616ec11668f7e79dbece83b242918169eaf474
       PHYSFORGE_E09_SCOPE: ${{ matrix.scope }}
-      PHYSFORGE_E09_OUT: artifacts/e09-detuned
+      PHYSFORGE_E09_OUT: ${{ github.workspace }}/artifacts/e09-detuned
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          path: worker
           fetch-depth: 0
           persist-credentials: false
-      - name: Seal actual product and allow only this exact independent probe
+      - uses: actions/checkout@v4
+        with:
+          ref: a8616ec11668f7e79dbece83b242918169eaf474
+          path: fixture
+          persist-credentials: false
+      - name: Pin root Stage and isolated detuned model blobs exactly
         run: |
           set -euxo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git merge-base "$PHYSFORGE_E09_PRODUCT" HEAD)" = "$PHYSFORGE_E09_PRODUCT"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = '3893cd8485420c892ed1c17d0ef9f6062651e76b'
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = 'a8f99131f3406ce4553772c87db94c72e5d14386'
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = '569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9'
-          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = '12854d2e27c10b1852a1da15310617fcf1a8f66b'
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = '358ee9a48874dc8ee5ce5271daa6a68259b26892'
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C worker merge-base "$PHYSFORGE_E09_PRODUCT" HEAD)" = "$PHYSFORGE_E09_PRODUCT"
+          test "$(git -C fixture rev-parse HEAD)" = "$PHYSFORGE_E09_STAGE_FIXTURE"
+          test "$(git -C fixture rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = '373603848d7c81a38a78dfe4573ae9e0a0e0877f'
+          test "$(git -C fixture rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = '358ee9a48874dc8ee5ce5271daa6a68259b26892'
+          test "$(git -C fixture rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = '3893cd8485420c892ed1c17d0ef9f6062651e76b'
+          test "$(git -C fixture rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = 'a8f99131f3406ce4553772c87db94c72e5d14386'
+          test "$(git -C fixture rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = '569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9'
           mkdir -p "$PHYSFORGE_E09_OUT"
-          git diff --name-only "$PHYSFORGE_E09_PRODUCT" HEAD | tee "$PHYSFORGE_E09_OUT/exact-change-paths.txt" | while IFS= read -r f; do
-            case "$f" in
-              .github/workflows/v4-dot-e09-detuned-native.yml|scripts/requalification-e09-detuned-native.mjs|docs/evidence/v4-e09-detuned/*) ;;
-              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
-            esac
-          done
-          printf 'product=%s\nharness=%s\nscope=%s\n' "$PHYSFORGE_E09_PRODUCT" "$GITHUB_SHA" "$PHYSFORGE_E09_SCOPE" > "$PHYSFORGE_E09_OUT/source.txt"
+          printf 'combined=%s\nproduct=%s\nharness=%s\nscope=%s\n' "$PHYSFORGE_E09_STAGE_FIXTURE" "$PHYSFORGE_E09_PRODUCT" "$GITHUB_SHA" "$PHYSFORGE_E09_SCOPE" > "$PHYSFORGE_E09_OUT/source.txt"
+          pin(){
+            test "$(git -C worker rev-parse "HEAD:$1")" = "$2"
+            cp "worker/$1" "fixture/$1"
+            test "$(git -C fixture hash-object "$1")" = "$2"
+            printf '%s %s\n' "$2" "$1" >> "$PHYSFORGE_E09_OUT/source.txt"
+          }
+          pin 'simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts' '9fdbdf6a1e38cd85e3386b87c200194f7e80f577'
+          pin 'simulations/em-lc-rlc-oscillation/plugin.ts' '94b4623e7fddfcfa67c2ce123cacae1fefdaf740'
+          pin 'simulations/em-lc-rlc-oscillation/detunedClassroom.ts' '230bec473fe86daa68c99816375020a3c5f32931'
+          pin 'simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts' '74edde9763c8a2ad830d7255886ef4d462217570'
+          git -C fixture status --short --untracked-files=all | tee "$PHYSFORGE_E09_OUT/exact-combined-paths.txt"
+          test "$(wc -l < "$PHYSFORGE_E09_OUT/exact-combined-paths.txt")" = 4
+          if grep -v -E '^[? M]{2} simulations/em-lc-rlc-oscillation/(plugin\.ts|detunedClassroom\.ts|detunedClassroom\.test\.ts|classroom-presentation\.test\.ts)$' "$PHYSFORGE_E09_OUT/exact-combined-paths.txt"; then exit 1; fi
+          cp worker/scripts/requalification-e09-detuned-native.mjs fixture/scripts/requalification-e09-detuned-native.mjs
       - uses: pnpm/action-setup@v4
         with: {version: 10}
       - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: pnpm}
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: fixture/pnpm-lock.yaml
       - name: Install exact lockfile
+        working-directory: fixture
         run: pnpm install --frozen-lockfile
-      - name: One exact unmodified baseline web build
+      - name: Real educational model tests and targeted types, no global relaxations
         if: matrix.scope == 'web'
+        working-directory: fixture
         run: |
-          set -o pipefail
+          pnpm --filter @physforge/simulations typecheck
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation --reporter=default --reporter=json --outputFile.json="$PHYSFORGE_E09_OUT/vitest.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const p=JSON.parse(fs.readFileSync(process.env.PHYSFORGE_E09_OUT+'/vitest.json','utf8'));
+          const names=['engine.test.ts','classroom-presentation.test.ts','seriesResonanceClassroom.test.ts','detunedClassroom.test.ts','criticalClassroom.test.ts','overdampedClassroom.test.ts'];
+          for(const n of names){
+            const t=p.testResults.find(t=>t.name.endsWith('/em-lc-rlc-oscillation/'+n));
+            if(!t||t.status!=='passed'||!t.assertionResults.length||t.assertionResults.some(a=>a.status!=='passed'))throw Error('Real test discovery failed: '+n);
+          }
+          if(!p.success)throw Error('E09 test files red');
+          JS
+      - name: Build web from the exact combined product once
+        if: matrix.scope == 'web'
+        working-directory: fixture
+        run: |
           VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
           sha256sum apps/web/dist/index.html >> "$PHYSFORGE_E09_OUT/source.txt"
-      - name: Reuse the exact unmodified target file produced by R1
+      - name: Export the newly changed stock formula and visuals to one real standalone file
         if: matrix.scope == 'file'
-        uses: actions/download-artifact@v4
-        with:
-          name: v4-e09-detuned-baseline-file
-          run-id: '47467863451'
-          github-token: ${{ github.token }}
-          path: artifacts/e09-detuned-r1-download
-      - name: Verify exact original target HTML, no repeat export
-        if: matrix.scope == 'file'
+        working-directory: fixture
         run: |
-          cp artifacts/e09-detuned-r1-download/em-lc-rlc-oscillation.html "$PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html"
-          echo "44c26ed982b9c64727280fb5f4ca237acbbf4dc4660fb2be0039d38a88908c08  $PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html" | sha256sum -c
+          set -o pipefail
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-detuned-driven --out "$PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html" 2>&1 | tee "$PHYSFORGE_E09_OUT/export.log"
           sha256sum "$PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html" >> "$PHYSFORGE_E09_OUT/source.txt"
-      - name: Recover the pinned previously witnessed runner font
+      - name: Recover previously witnessed CJK runner font
         uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           run-id: '47417328507'
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Genuine Chromium and CJK
+      - name: Genuine Chromium and font digest
+        working-directory: fixture
         run: |
-          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
-          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          (cd ../artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 ../artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
           fc-cache -f
           pnpm exec playwright install --with-deps chromium
       - name: Browser video sidecar and independent decoder
         if: matrix.scope == 'web'
+        working-directory: fixture
         run: |
           pnpm exec playwright install ffmpeg
           if ! command -v ffprobe >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-      - name: Actual scoped visit preserving native partials if red
+      - name: Measure actual stock and preserve raw reds
+        working-directory: fixture
         run: node scripts/requalification-e09-detuned-native.mjs
         timeout-minutes: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-e09-detuned-baseline-r2-${{ matrix.scope }}
+          name: v4-e09-detuned-combined-r3-${{ matrix.scope }}
           path: artifacts/e09-detuned/
           if-no-files-found: error
           retention-days: 30

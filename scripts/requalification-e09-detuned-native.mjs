@@ -155,7 +155,7 @@ function visual(d,frame,w=d.state.driveOmega){
  if((curveGap??-Infinity)<1.5)hold('model-detuned-caption-curve-clearance',frame,{curveGap,ink:desc});
  if(Math.abs(facts.peakAnchoringError)>.8)hold('model-detuned-omega-zero-label-detached-from-analytic-peak',frame,{dx:facts.peakAnchoringError,omegaLabel:ome,peak});
  if(inner.length||facts.referenceLedgerHit)hold('model-detuned-reference-caption-collision',frame,{reference:note,xC:cap,ledger:groups.ledger,inner});
- if(d.canvas.width>=3800&&parseFloat(q.font)<20)hold('model-detuned-UHD-classroom-text',frame,{qInk:q});
+ if(d.canvas.width>=3600&&d.canvas.height>=1900&&parseFloat(q.font)<20)hold('model-detuned-UHD-classroom-text',frame,{qInk:q});
  return facts;
 }
 async function ctx(viewport,{record=false,offline=false}={}){
@@ -180,7 +180,15 @@ async function open(p,f=false){
  return o;
 }
 async function ensureValues(p){const v=by(p,'btn-toggle-formula-values');if(await v.getAttribute('aria-pressed')!=='true')await v.click();await settle(p);}
-async function expandScope(p){const b=by(p,'btn-expand-oscilloscope');if(await b.isVisible())await b.click();await by(p,'uplot-container').waitFor();await settle(p);}
+async function expandScope(p){
+ const b=by(p,'btn-expand-oscilloscope');if(await b.isVisible())await b.click();
+ await by(p,'floating-scope-dock').waitFor({state:'visible'});
+ // At one stock sample the actual app intentionally shows the instruction,
+ // not a uPlot paint. No seeded step, fake plot, or time before trusted Play.
+ const empty=await by(p,'lc-scope-empty').isVisible(),plot=await by(p,'uplot-container').isVisible();
+ assert.ok(empty||plot,'native scope body must expose the empty state or actual data');
+ report.scopeBeforePlay={empty,plot};await settle(p);
+}
 const keys=['chargeQ','currentI','uDriveV','energyElectricJ','energyMagneticJ','jouleHeatJ','referenceCurrentPeak'];
 async function clocks(p,f=false,waitHeld=false){
  const pref=f?'sf-':'',plot=f?'sf-uplot':'uplot-container';
@@ -239,6 +247,7 @@ async function motion(p){
  report.frames.motionHeld=visual(await painted(p),photoPath);
 }
 async function axes(p){
+ await by(p,'uplot-container').waitFor({state:'visible'});
  const first=await read(p);const A=by(p,'scope-channel-a'),B=by(p,'scope-channel-b');
  const choose=async(btn,k)=>{for(let i=0;i<11&&(await btn.getAttribute('data-channel-key'))!==k;i++)await btn.click();assert.equal(await btn.getAttribute('data-channel-key'),k);};
  report.axes={};
