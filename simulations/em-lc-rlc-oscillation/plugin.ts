@@ -196,7 +196,8 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
   getControlHandles:(_s,p)=>p.mode==='rlc-ac-resonance'?[{id:'drive-omega',label:'ω='+p.driveOmega.toFixed(2),position:{x:freqX(p.driveOmega),y:rail.y},handleKind:'point',showWhenIdle:false,color:'#fbbf24',
     onDrag:wp=>({driveOmega:Math.round(Math.max(1,Math.min(35,1+(wp.x-rail.left)/(rail.right-rail.left)*34))*10)/10})}]:[],
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-lc-rlc-oscillation',title:'LC 电磁振荡与 RLC 谐振',params:p}),importScene:dsl=>dsl.params as Partial<LcRlcParams>},
-  exportDiagramIR:(s,p)=>({width:960,height:530,viewBox:bounds,title:p.mode==='rlc-ac-resonance'?'串联 RLC 受迫振荡与参考响应':'LC/RLC 自由振荡与能量',
+  exportDiagramIR:(s,p)=>({width:960,height:530,viewBox:bounds,title:stockOverdampedRates(s,p)?'RLC 过阻尼：非振荡衰减与能量':
+      p.mode==='rlc-ac-resonance'?'串联 RLC 受迫振荡与参考响应':'LC/RLC 自由振荡与能量',
     primitives:lcScene(s,p,new Set(['circuit','energyBars','phasorPlot'])).map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',
