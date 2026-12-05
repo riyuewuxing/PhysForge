@@ -83,3 +83,11 @@
 
 ## 2026-12-04 UTC · 统一转交 Dot（最新）
 用户已授权 Dot 恢复并接手整个剩余工程。Sol 不再开启下一 Turn；所有原九模型和原 Dot 剩余任务、并行交付整合、严格验收以及最终 L3 准备纳入 [统一接管任务书](docs/V4_DOT_UNIFIED_RESUME_MISSION.md)。当前台账55/258 strict，Luna已见73e20db6/run47367519985 success（未确认STOPPED），Hydrogen98877a1e正式STOPPED/run47365926469 success。保留分叉，不盲目合并。此为移交而非新的产品施工轮次。
+
+## 会话簇 005 · Turn 1（2026-12-05，Sol 接回）
+| Turn | 实际施工与定向验收 | 检查点 |
+|---|---|---|
+| 1 | X01 ideal理论/拟合语义、1024分镜图例及UHD文字；E01 same-sign真实中垂线及离线顶部修复 | 产品f8be885、08520088；追加X01交互脚本12f3ce8；X01 run47486313017 6/6 native及39/39测试；E01 run47486649404、47486649363通过；X01最终交互run47486791849 native-browser=completed/success, mechanics-tests=completed/success；154/258 strict不变 |
+
+### 当前下一入口（替代此前Dot移交）
+用户确认Dot、Luna额度耗尽，由Sol在现有草稿分支接管，不重派已耗尽代理。下一轮先核查X01 run47486791849实际结果和原始产物，完成适用A–G再签；继而处理E01同种源的剖面框/试探粒子重叠、同种源标签与动态/交互/打印验收。见[详细滚动记录](docs/V4_CHAT_REMAINING_PROGRESS.md)。其余104案按实际最新TSV继续，不重复签收。真实T0/T1及有效工时未采样；未合并、发布或部署。
