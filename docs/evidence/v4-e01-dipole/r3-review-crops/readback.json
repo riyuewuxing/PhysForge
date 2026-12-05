@@ -1,0 +1,110 @@
+{
+  "stock-q1-original-pixel-crop.png": {
+    "sourceMember": "actual-stock-workbench.png",
+    "sourceSha256": "f84e170974efdb06713a9a1842012ead53be0e1f1b4ce83cc3852285b537150d",
+    "sourceSize": [
+      1280,
+      720
+    ],
+    "sourcePxBox": [
+      356,
+      302,
+      424,
+      335
+    ],
+    "bytes": 3533,
+    "sha256": "508598ed7b24864b83ff2e7a935dc7a66a1e7fb12eea237c4292b7a32590b4f9",
+    "gitBlobSha1": "f83e071c4780bbfe8bfbdc7dc5b60d5d2aea1195",
+    "transform": "exact unscaled native pixels"
+  },
+  "stock-q2-original-pixel-crop.png": {
+    "sourceMember": "actual-stock-workbench.png",
+    "sourceSha256": "f84e170974efdb06713a9a1842012ead53be0e1f1b4ce83cc3852285b537150d",
+    "sourceSize": [
+      1280,
+      720
+    ],
+    "sourcePxBox": [
+      613,
+      302,
+      679,
+      335
+    ],
+    "bytes": 3445,
+    "sha256": "1fc265181aefbb97483947c7a2db26a132a24df9d86f39c07a29f96ad89cae48",
+    "gitBlobSha1": "35c0420b8c5841225f8d7ff4484b99d858d3122b",
+    "transform": "exact unscaled native pixels"
+  },
+  "presentation-q1-original-pixel-crop.png": {
+    "sourceMember": "actual-1280-direct-presentation.png",
+    "sourceSha256": "d665d9b0915e59bbf3d84bdf071ae88c383581c442fe55d410d9dc875f55c39f",
+    "sourceSize": [
+      1280,
+      720
+    ],
+    "sourcePxBox": [
+      296,
+      370,
+      364,
+      403
+    ],
+    "bytes": 3552,
+    "sha256": "c6df3a2a26d93082a93840b2d1a61568c31aa0716655fd4317b3d580d3efdf68",
+    "gitBlobSha1": "3c2ef92e938d6838d224863459f3b79717e7aa14",
+    "transform": "exact unscaled native pixels"
+  },
+  "presentation-q2-original-pixel-crop.png": {
+    "sourceMember": "actual-1280-direct-presentation.png",
+    "sourceSha256": "d665d9b0915e59bbf3d84bdf071ae88c383581c442fe55d410d9dc875f55c39f",
+    "sourceSize": [
+      1280,
+      720
+    ],
+    "sourcePxBox": [
+      582,
+      370,
+      648,
+      403
+    ],
+    "bytes": 3468,
+    "sha256": "d79198b14386ae8195c6a9151c622b6e5386ce026b62044d8a7d16b3c5b35cde",
+    "gitBlobSha1": "ec7928e613151c129baae01aff607fba01625210",
+    "transform": "exact unscaled native pixels"
+  },
+  "worksheet-q1-original-pixel-crop.png": {
+    "sourceMember": "actual-dipole-worksheet-preview.png",
+    "sourceSha256": "521c1481bffbdd79694db23396f3c44dc2ed16038e79335f5006f3f8edb08af1",
+    "sourceSize": [
+      862,
+      422
+    ],
+    "sourcePxBox": [
+      310,
+      199,
+      376,
+      250
+    ],
+    "bytes": 3136,
+    "sha256": "fe0695855ac306cf9feb0156e07abf745745372ce1bfa3d28b337b642b186238",
+    "gitBlobSha1": "57071a5ba4625dbca64863a01a2ad15df9a15dcb",
+    "transform": "exact unscaled native pixels"
+  },
+  "worksheet-q2-original-pixel-crop.png": {
+    "sourceMember": "actual-dipole-worksheet-preview.png",
+    "sourceSha256": "521c1481bffbdd79694db23396f3c44dc2ed16038e79335f5006f3f8edb08af1",
+    "sourceSize": [
+      862,
+      422
+    ],
+    "sourcePxBox": [
+      482,
+      199,
+      548,
+      250
+    ],
+    "bytes": 3470,
+    "sha256": "c1fbbdf65567426e493422e179576cdd7ca02a26d2e5b277a8e8abeea7bd8a81",
+    "gitBlobSha1": "ba98d615e7b35a6c4a79f9122ed968fc727bcded",
+    "transform": "exact unscaled native pixels"
+  }
+}

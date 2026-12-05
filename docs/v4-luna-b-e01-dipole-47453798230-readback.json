@@ -1,0 +1,794 @@
+{
+  "scope": "classroom em-electrostatic-field / dipole-opposite-charges model-local only",
+  "run": 47453798230,
+  "job": 145462019957,
+  "conclusion": "failure (original harness; preserved)",
+  "artifact": 15904296038,
+  "zipSha256": "6d73954fc9102b2c607e69b88959210c039d8c13525e00db2e0fd17c66d88a0e",
+  "archiveBytes": 5140736,
+  "crcEntries": 12,
+  "product": "6179b3deee81915e779e2e6009715aa4afb8bd69",
+  "head": "915a1c8d202fd98ba71383e1b4a485c4b02d4965",
+  "build": {
+    "source": "6179b3deee81915e779e2e6009715aa4afb8bd69",
+    "harness": "915a1c8d202fd98ba71383e1b4a485c4b02d4965",
+    "run": "47453798230",
+    "files": 646,
+    "indexSha256": "19b2e8323b4cdc753f7e5538f28687710341b593b6b4e4610adc8efdaff1706d",
+    "distSha256": "ebdc8f8364178d9e44000e212cc5e5ad08827e6e6ec8424263229ef369b0ada4"
+  },
+  "actualViews": {
+    "actual-1280-stock-workbench-captions": {
+      "photo": "actual-1280-stock-workbench-captions.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "stage": [
+        49,
+        49,
+        1232,
+        672,
+        1232,
+        672
+      ],
+      "sources": [
+        {
+          "p": [
+            341.6860465116284,
+            253
+          ],
+          "r": 10.118604651162741,
+          "cat": "+",
+          "color": "#fb7185"
+        },
+        {
+          "p": [
+            597.3139534883717,
+            253
+          ],
+          "r": 10.118604651162741,
+          "cat": "−",
+          "color": "#38bdf8"
+        }
+      ],
+      "theme": "chalkboard",
+      "counts": [
+        18,
+        18,
+        9,
+        1,
+        18
+      ],
+      "profile": [
+        139.31394958496094,
+        24,
+        331.03487634658813,
+        133.2809282541275
+      ],
+      "marks": [
+        {
+          "t": "q₁=+3 μC",
+          "font": "bold 12px sans-serif",
+          "ink": [
+            316.9030722684643,
+            425.53924418604646,
+            366.81296911905025,
+            439.53924418604646
+          ],
+          "color": "#e2e8f0",
+          "p": [
+            341.6860465116284,
+            430.97674418604646
+          ],
+          "pageBox": [
+            365.9030722684643,
+            474.53924418604646,
+            415.81296911905025,
+            488.53924418604646
+          ],
+          "clearance": {
+            "field": 21.62997077219254,
+            "equip": 16.189247627565468,
+            "shafts": 34.24331720197931,
+            "heads": 34.99331720197931
+          },
+          "nearSource": [
+            177.97674418604646,
+            311.4825007867632
+          ],
+          "profileContact": 0,
+          "chrome": [
+            [
+              "right-control-panel",
+              0
+            ],
+            [
+              "floating-scope-dock",
+              0
+            ]
+          ]
+        },
+        {
+          "t": "q₂=-3 μC",
+          "font": "bold 12px sans-serif",
+          "ink": [
+            708.685237973235,
+            398.53924418604646,
+            756.2866173677662,
+            412.53924418604646
+          ],
+          "color": "#e2e8f0",
+          "p": [
+            732.3139534883717,
+            403.97674418604646
+          ],
+          "pageBox": [
+            757.685237973235,
+            447.53924418604646,
+            805.2866173677662,
+            461.53924418604646
+          ],
+          "clearance": {
+            "field": 14.446880285628705,
+            "equip": 27.543605998423633,
+            "shafts": 38.22586639966824,
+            "heads": 43.26666235561685
+          },
+          "nearSource": [
+            202.5314229570782,
+            418.78889549992857
+          ],
+          "profileContact": 0,
+          "chrome": [
+            [
+              "right-control-panel",
+              0
+            ],
+            [
+              "floating-scope-dock",
+              0
+            ]
+          ]
+        }
+      ],
+      "pixels": [
+        {
+          "t": "q₁=+3 μC",
+          "backing": [
+            51,
+            15
+          ],
+          "pale": 115,
+          "blue": 0,
+          "gold": 0,
+          "opaque": 765,
+          "glyphHeight": 12
+        },
+        {
+          "t": "q₂=-3 μC",
+          "backing": [
+            49,
+            15
+          ],
+          "pale": 101,
+          "blue": 0,
+          "gold": 0,
+          "opaque": 735,
+          "glyphHeight": 12
+        }
+      ],
+      "potentialAndFieldTraceFamilies": "same actual continuous strokes present, no masking/removal"
+    },
+    "actual-1280-stock-fullscreen-captions": {
+      "photo": "actual-1280-stock-fullscreen-captions.png",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "stage": [
+        1,
+        77,
+        944,
+        582,
+        944,
+        582
+      ],
+      "sources": [
+        {
+          "p": [
+            329.52639999999997,
+            291
+          ],
+          "r": 11.27915999999999,
+          "cat": "+",
+          "color": "#fb7185"
+        },
+        {
+          "p": [
+            614.4736,
+            291
+          ],
+          "r": 11.279160000000047,
+          "cat": "−",
+          "color": "#38bdf8"
+        }
+      ],
+      "theme": "chalkboard",
+      "counts": [
+        18,
+        18,
+        9,
+        1,
+        18
+      ],
+      "profile": [
+        103.94319915771484,
+        35.734798431396484,
+        317.65360260009766,
+        157.5497283935547
+      ],
+      "marks": [
+        {
+          "t": "q₁=+3 μC",
+          "font": "bold 12px sans-serif",
+          "ink": [
+            304.7434257568359,
+            465.3717,
+            354.65332260742184,
+            479.3717
+          ],
+          "color": "#e2e8f0",
+          "p": [
+            329.52639999999997,
+            470.8092
+          ],
+          "pageBox": [
+            305.7434257568359,
+            542.3716999999999,
+            355.65332260742184,
+            556.3716999999999
+          ],
+          "clearance": {
+            "field": 25.728420983331333,
+            "equip": 15.528764443067843,
+            "shafts": 28.10525159975293,
+            "heads": 28.771530921250697
+          },
+          "nearSource": [
+            179.80919999999998,
+            336.93657443572374
+          ],
+          "profileContact": 0,
+          "chrome": [
+            [
+              "fullscreen-formula",
+              0
+            ],
+            [
+              "fullscreen-title",
+              0
+            ],
+            [
+              "fullscreen-controls",
+              0
+            ]
+          ]
+        },
+        {
+          "t": "q₂=-3 μC",
+          "font": "bold 12px sans-serif",
+          "ink": [
+            590.8448844848633,
+            168.37169999999998,
+            638.4462638793946,
+            182.37169999999998
+          ],
+          "color": "#e2e8f0",
+          "p": [
+            614.4736,
+            173.80919999999998
+          ],
+          "pageBox": [
+            591.8448844848633,
+            245.37169999999998,
+            639.4462638793946,
+            259.3717
+          ],
+          "clearance": {
+            "field": 14.441221543658267,
+            "equip": 10.794352976374341,
+            "shafts": 21.400827405000516,
+            "heads": 22.150827405000516
+          },
+          "nearSource": [
+            117.19080000000002,
+            308.1048366911497
+          ],
+          "profileContact": 0,
+          "chrome": [
+            [
+              "fullscreen-formula",
+              0
+            ],
+            [
+              "fullscreen-title",
+              0
+            ],
+            [
+              "fullscreen-controls",
+              0
+            ]
+          ]
+        }
+      ],
+      "pixels": [
+        {
+          "t": "q₁=+3 μC",
+          "backing": [
+            51,
+            15
+          ],
+          "pale": 117,
+          "blue": 0,
+          "gold": 0,
+          "opaque": 765,
+          "glyphHeight": 12
+        },
+        {
+          "t": "q₂=-3 μC",
+          "backing": [
+            49,
+            15
+          ],
+          "pale": 105,
+          "blue": 0,
+          "gold": 0,
+          "opaque": 735,
+          "glyphHeight": 12
+        }
+      ],
+      "potentialAndFieldTraceFamilies": "same actual continuous strokes present, no masking/removal"
+    },
+    "actual-3840-stock-workbench-captions": {
+      "photo": "actual-3840-stock-workbench-captions.png",
+      "viewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "stage": [
+        97,
+        116.1875,
+        3744,
+        2044,
+        3744,
+        2044
+      ],
+      "sources": [
+        {
+          "p": [
+            1070.2151162790701,
+            868.2734375
+          ],
+          "r": 37.30510537790701,
+          "cat": "+",
+          "color": "#fb7185"
+        },
+        {
+          "p": [
+            2012.6598837209299,
+            868.2734375
+          ],
+          "r": 37.305105377906784,
+          "cat": "−",
+          "color": "#38bdf8"
+        }
+      ],
+      "theme": "chalkboard",
+      "counts": [
+        18,
+        18,
+        9,
+        1,
+        18
+      ],
+      "profile": [
+        324.1130065917969,
+        24,
+        1030.9465599060059,
+        426.8951253890991
+      ],
+      "marks": [
+        {
+          "t": "q₁=+3 μC",
+          "font": "bold 22px sans-serif",
+          "ink": [
+            776.7798288034842,
+            1166.5356104651164,
+            867.6143624948904,
+            1189.5356104651164
+          ],
+          "color": "#e2e8f0",
+          "p": [
+            822.2151162790701,
+            1175.1762354651164
+          ],
+          "pageBox": [
+            873.7798288034842,
+            1282.7231104651164,
+            964.6143624948904,
+            1305.7231104651164
+          ],
+          "clearance": {
+            "field": 48.48059467481732,
+            "equip": 24.526532987432795,
+            "shafts": 175.14159017083986,
+            "heads": 202.6805225708395
+          },
+          "nearSource": [
+            394.5799379071585,
+            1229.3689729810658
+          ],
+          "profileContact": 0,
+          "chrome": [
+            [
+              "right-control-panel",
+              0
+            ],
+            [
+              "floating-scope-dock",
+              0
+            ]
+          ]
+        },
+        {
+          "t": "q₂=-3 μC",
+          "font": "bold 22px sans-serif",
+          "ink": [
+            1969.340723259504,
+            701.5356104651163,
+            2055.94300292259,
+            724.5356104651163
+          ],
+          "color": "#e2e8f0",
+          "p": [
+            2012.6598837209299,
+            710.1762354651163
+          ],
+          "pageBox": [
+            2066.340723259504,
+            817.7231104651163,
+            2152.94300292259,
+            840.7231104651163
+          ],
+          "clearance": {
+            "field": 14.713230170921529,
+            "equip": 49.47609443548323,
+            "shafts": 282.580885755288,
+            "heads": 283.330885755288
+          },
+          "nearSource": [
+            158.0972020348837,
+            955.6133449098543
+          ],
+          "profileContact": 0,
+          "chrome": [
+            [
+              "right-control-panel",
+              0
+            ],
+            [
+              "floating-scope-dock",
+              0
+            ]
+          ]
+        }
+      ],
+      "pixels": [
+        {
+          "t": "q₁=+3 μC",
+          "backing": [
+            92,
+            24
+          ],
+          "pale": 422,
+          "blue": 0,
+          "gold": 0,
+          "opaque": 2208,
+          "glyphHeight": 21
+        },
+        {
+          "t": "q₂=-3 μC",
+          "backing": [
+            87,
+            24
+          ],
+          "pale": 392,
+          "blue": 0,
+          "gold": 0,
+          "opaque": 2088,
+          "glyphHeight": 21
+        }
+      ],
+      "potentialAndFieldTraceFamilies": "same actual continuous strokes present, no masking/removal"
+    },
+    "actual-3840-stock-fullscreen-captions": {
+      "photo": "actual-3840-stock-fullscreen-captions.png",
+      "viewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "stage": [
+        1,
+        122.65625,
+        2979,
+        1937,
+        2979,
+        1937
+      ],
+      "sources": [
+        {
+          "p": [
+            1015.3224,
+            968.5
+          ],
+          "r": 37.53906000000006,
+          "cat": "+",
+          "color": "#fb7185"
+        },
+        {
+          "p": [
+            1963.6776,
+            968.5
+          ],
+          "r": 37.53906000000006,
+          "cat": "−",
+          "color": "#38bdf8"
+        }
+      ],
+      "theme": "chalkboard",
+      "counts": [
+        18,
+        18,
+        9,
+        1,
+        18
+      ],
+      "profile": [
+        264.54119873046875,
+        118.93180084228516,
+        975.8076210021973,
+        524.3536615371704
+      ],
+      "marks": [
+        {
+          "t": "q₁=+3 μC",
+          "font": "bold 20px sans-serif",
+          "ink": [
+            742.0177430175781,
+            787.3659499999999,
+            824.867062475586,
+            809.3659499999999
+          ],
+          "color": "#e2e8f0",
+          "p": [
+            783.3224,
+            795.7721999999999
+          ],
+          "pageBox": [
+            743.0177430175781,
+            910.0221999999999,
+            825.867062475586,
+            932.0221999999999
+          ],
+          "clearance": {
+            "field": 34.414834515803875,
+            "equip": 12.465255866111962,
+            "shafts": 203.04785329686345,
+            "heads": 232.21166115694265
+          },
+          "nearSource": [
+            289.2384706307929,
+            1192.926356092395
+          ],
+          "profileContact": 0,
+          "chrome": [
+            [
+              "fullscreen-formula",
+              0
+            ],
+            [
+              "fullscreen-title",
+              0
+            ],
+            [
+              "fullscreen-controls",
+              0
+            ]
+          ]
+        },
+        {
+          "t": "q₂=-3 μC",
+          "font": "bold 20px sans-serif",
+          "ink": [
+            1924.2966948486328,
+            787.3659499999999,
+            2003.2985106445312,
+            809.3659499999999
+          ],
+          "color": "#e2e8f0",
+          "p": [
+            1963.6776,
+            795.7721999999999
+          ],
+          "pageBox": [
+            1925.2966948486328,
+            910.0221999999999,
+            2004.2985106445312,
+            932.0221999999999
+          ],
+          "clearance": {
+            "field": 23.783780390553652,
+            "equip": 38.45054393857146,
+            "shafts": 273.55511135467725,
+            "heads": 274.30511135467725
+          },
+          "nearSource": [
+            172.72780000000012,
+            963.9566786219597
+          ],
+          "profileContact": 0,
+          "chrome": [
+            [
+              "fullscreen-formula",
+              0
+            ],
+            [
+              "fullscreen-title",
+              0
+            ],
+            [
+              "fullscreen-controls",
+              0
+            ]
+          ]
+        }
+      ],
+      "pixels": [
+        {
+          "t": "q₁=+3 μC",
+          "backing": [
+            83,
+            23
+          ],
+          "pale": 355,
+          "blue": 0,
+          "gold": 0,
+          "opaque": 1909,
+          "glyphHeight": 20
+        },
+        {
+          "t": "q₂=-3 μC",
+          "backing": [
+            80,
+            23
+          ],
+          "pale": 337,
+          "blue": 0,
+          "gold": 0,
+          "opaque": 1840,
+          "glyphHeight": 20
+        }
+      ],
+      "potentialAndFieldTraceFamilies": "same actual continuous strokes present, no masking/removal"
+    }
+  },
+  "files": {
+    "actual-3840-stock-fullscreen-captions.png": {
+      "bytes": 1804769,
+      "sha256": "7775c48cd90f6b04c7bbc2c6995bb18c479ce34b50e2befc7df1fa9ad9b3b242",
+      "gitBlobSha1": "554bfe884da4dfea41d154274ee6a2ab157048f4"
+    },
+    "actual-1280-stock-fullscreen-captions.png": {
+      "bytes": 387369,
+      "sha256": "a9cefe94d8b3c1208442ad0dd66873e71f05ac9b8ceb1f08fe3f959e2b82588e",
+      "gitBlobSha1": "191abe1a79927246dcc9aefc7b82557fdc7ca905"
+    },
+    "actual-3840-stock-workbench-captions.png": {
+      "bytes": 2237298,
+      "sha256": "ed8c24a05615fccc003488c077c871dd67a72955ca30648e96436a8e1ad79c0b",
+      "gitBlobSha1": "d62dd686c86f0c7540ab854dfde883fd3bc2c164"
+    },
+    "actual-1280-stock-workbench-captions.png": {
+      "bytes": 497967,
+      "sha256": "61ffadb0b08745befb0adc3db6ec70df1982e611e0a6d5ff38bc1fb412697ce1",
+      "gitBlobSha1": "6524cf39cd78a241edae99e0decbbd2de0bacf32"
+    },
+    "actual-dipole-signed-worksheet-preview.png": {
+      "bytes": 71973,
+      "sha256": "0861a3f543d4e7e2246495f43d7f09a479c02ab6a89acf5861c426ddb3ff14d4",
+      "gitBlobSha1": "8fa398ca0db173b140e8f9c5dc03f280281e8050"
+    },
+    "actual-dipole-signed-worksheet.svg": {
+      "bytes": 167143,
+      "sha256": "d68b2cd4500371d9f5b1261cbfd875b9d863ae00a1a10c9c18699f19e79ab15c",
+      "gitBlobSha1": "f0b4f7744097b507eb4cc9339ee6efe36bb6c3c3"
+    },
+    "font.txt": {
+      "bytes": 17,
+      "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+      "gitBlobSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+    },
+    "report.json": {
+      "bytes": 18679,
+      "sha256": "8b91755a01d4ccd49a0fcb370a233f4474766a9395375a4a9fe6ee123b6b81bb",
+      "gitBlobSha1": "d34e6f8f0cc3b6ceb4630b882fdf85357d3a77c4"
+    },
+    "simulations-typecheck.txt": {
+      "bytes": 108,
+      "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+      "gitBlobSha1": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd"
+    },
+    "stopped-actual-signed-worksheet-caption-clearance.png": {
+      "bytes": 181179,
+      "sha256": "6e55c29be7749fcabbf15d2e22b43fd3004b9a495c7f5c31382cbffdbc3b7c07",
+      "gitBlobSha1": "70b529650cd382427b9764070b70c89e8b423556"
+    },
+    "targeted-unit.txt": {
+      "bytes": 496,
+      "sha256": "50b4b12d227eecd56cfeb01a4d5322ab43244599653cddc609e5244bd8e64993",
+      "gitBlobSha1": "ef3599d36ee15a306677372faa8fe4d8119cf153"
+    },
+    "web-typecheck.txt": {
+      "bytes": 97,
+      "sha256": "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c",
+      "gitBlobSha1": "311e27ed69671225a3095a0ff64911b56e09a4c4"
+    }
+  },
+  "worksheet": {
+    "originalNativeReportRed": {
+      "k": "actual-signed-worksheet-caption-clearance",
+      "error": "AssertionError [ERR_ASSERTION]: entire R3 non-text actual SVG markup is exact\n+ actual - expected\n\n+ 'da43f6765f32a0f38bbeded1da94abee6089ca76804f2b5cb1601d3658a98c87'\n- '5c6011cd007307cafdfeab0da7cf6eb4d7fc607aeb3080abe8943306f0576f39'\n\n    at worksheet (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-caption-delta.mjs:228:9)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-caption-delta.mjs:25:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e01-dipole-caption-delta.mjs:251:5"
+    },
+    "why": "empty lines moved when stripping only tags, and nested unused hatch line was not a displayed field primitive",
+    "nonTextByteEquality": true,
+    "nonTextBytes": 166889,
+    "nonTextSha256": "8627d52887f53b8746736c488626f8d3de58456ba64d5f59b019206f4dd09315",
+    "vectorSourceComparisons": {
+      "circle": 3,
+      "polyline": 18,
+      "line": 1326
+    },
+    "actualTopIncludingStroke": 30.989,
+    "nativeTextBoxes": [
+      {
+        "text": "+3 μC",
+        "x": 264,
+        "y": 18.4,
+        "font": 14,
+        "box": [
+          246.38717651367188,
+          6.177777290344238,
+          281.6128730773926,
+          21.733333587646484
+        ]
+      },
+      {
+        "text": "-3 μC",
+        "x": 456,
+        "y": 18.4,
+        "font": 14,
+        "box": [
+          440.0017395019531,
+          6.177777290344238,
+          471.9982681274414,
+          21.733333587646484
+        ]
+      }
+    ],
+    "clearVerticalUserUnits": 9.255666412353516,
+    "candidateSvgSha256": "d68b2cd4500371d9f5b1261cbfd875b9d863ae00a1a10c9c18699f19e79ab15c",
+    "baselineSvgSha256": "7e78fa5639d0d0aabb18de6cbd1e18879acbfd6421da77b2ec61e45a849f8059"
+  },
+  "notRun": "new file caption image, additional sizes/themes, generated Story, optional trial native movie"
+}

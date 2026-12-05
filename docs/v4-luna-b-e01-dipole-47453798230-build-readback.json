@@ -1,0 +1,15 @@
+{
+  "artifact": 15903781378,
+  "sha256": "1707f4203273a07b35cd8eaf37f9b172ff2ee335f901bcb032232d4163127766",
+  "bytes": 20636245,
+  "crcEntries": 647,
+  "firstBadCRC": null,
+  "build": {
+    "source": "6179b3deee81915e779e2e6009715aa4afb8bd69",
+    "harness": "915a1c8d202fd98ba71383e1b4a485c4b02d4965",
+    "run": "47453798230",
+    "files": 646,
+    "indexSha256": "19b2e8323b4cdc753f7e5538f28687710341b593b6b4e4610adc8efdaff1706d",
+    "distSha256": "ebdc8f8364178d9e44000e212cc5e5ad08827e6e6ec8424263229ef369b0ada4"
+  }
+}
