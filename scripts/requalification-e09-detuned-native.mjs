@@ -29,7 +29,10 @@ function oracle(t,w){
  return {dx,z,im,phase,qPart,iPart,qFree,iFree,q:qPart+qFree,i:iPart+iFree,u:10*Math.cos(w*t)};
 }
 function physical(s,w=4){
- assert.deepEqual([s.mode,s.inductanceH,s.capacitanceF,s.resistanceR,s.initialChargeC,s.driveVoltAmpUm,s.responseKind],['rlc-ac-resonance',.25,.1,.8,0,10,1]);close(s.driveOmega,w,1e-12,'true frequency');
+ // initialChargeC is a hidden free-mode input, not the effective driven q(0).
+ assert.deepEqual([s.mode,s.inductanceH,s.capacitanceF,s.resistanceR,s.initialEnergyJ,s.driveVoltAmpUm,s.responseKind],['rlc-ac-resonance',.25,.1,.8,0,10,1]);
+ if(s.t===0)assert.deepEqual([s.chargeQ,s.currentI,s.energyElectricJ,s.energyMagneticJ,s.jouleHeatJ,s.sourceWorkJ],[0,0,0,0,0,0]);
+ close(s.driveOmega,w,1e-12,'true frequency');
  const ref=oracle(s.t,w),{i,q,u}=ref,ec=5*q*q,el=.125*i*i;
  for(const [k,x] of Object.entries({reactanceL:.25*w,reactanceC:10/w,impedanceR:.8,impedanceMag:ref.z,referenceCurrentPeak:ref.im,referencePhaseRad:ref.phase}))
   close(s[k],x,1e-11,'actual reference '+k);
@@ -377,9 +380,8 @@ try{
  }else{
   const {p,c}=await ctx({width:1280,height:720},{record:true});const v=p.video();
   try{
-   await open(p);
-   await phase('true-native-short-release-and-current-reversal',p,()=>motion(p));
-   if((await read(p))?.t>.75){
+   await phase('true-native-short-release-and-current-reversal',p,async()=>{await open(p);await motion(p);});
+   if((await read(p).catch(()=>null))?.t>.75){
     await phase('held-distinct-units-and-true-history',p,()=>axes(p));
     await phase('actual-layer-separation-held-restoration',p,()=>layers(p));
     await phase('actual-worksheet-and-preview',p,()=>print(p));

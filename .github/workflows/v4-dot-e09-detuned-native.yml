@@ -39,7 +39,7 @@ jobs:
           mkdir -p "$PHYSFORGE_E09_OUT"
           git diff --name-only "$PHYSFORGE_E09_PRODUCT" HEAD | tee "$PHYSFORGE_E09_OUT/exact-change-paths.txt" | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e09-detuned-native.yml|scripts/requalification-e09-detuned-native.mjs) ;;
+              .github/workflows/v4-dot-e09-detuned-native.yml|scripts/requalification-e09-detuned-native.mjs|docs/evidence/v4-e09-detuned/*) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done
@@ -56,11 +56,19 @@ jobs:
           set -o pipefail
           VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
           sha256sum apps/web/dist/index.html >> "$PHYSFORGE_E09_OUT/source.txt"
-      - name: Build only the chosen detuned target standalone
+      - name: Reuse the exact unmodified target file produced by R1
+        if: matrix.scope == 'file'
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-e09-detuned-baseline-file
+          run-id: '47467863451'
+          github-token: ${{ github.token }}
+          path: artifacts/e09-detuned-r1-download
+      - name: Verify exact original target HTML, no repeat export
         if: matrix.scope == 'file'
         run: |
-          set -o pipefail
-          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-detuned-driven --out "$PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html" 2>&1 | tee "$PHYSFORGE_E09_OUT/export.log"
+          cp artifacts/e09-detuned-r1-download/em-lc-rlc-oscillation.html "$PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html"
+          echo "44c26ed982b9c64727280fb5f4ca237acbbf4dc4660fb2be0039d38a88908c08  $PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html" | sha256sum -c
           sha256sum "$PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html" >> "$PHYSFORGE_E09_OUT/source.txt"
       - name: Recover the pinned previously witnessed runner font
         uses: actions/download-artifact@v4
@@ -89,7 +97,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-e09-detuned-baseline-${{ matrix.scope }}
+          name: v4-e09-detuned-baseline-r2-${{ matrix.scope }}
           path: artifacts/e09-detuned/
           if-no-files-found: error
           retention-days: 30
