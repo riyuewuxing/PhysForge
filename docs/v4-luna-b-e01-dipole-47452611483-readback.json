@@ -1,0 +1,212 @@
+{
+  "id": 15903595285,
+  "sha": "765f42896c01b55a78480d8ad6ccd70dc7383de620b1ef855baeaf90a33f13e7",
+  "bytes": 9132926,
+  "crc": 19,
+  "files": {
+    "actual-dragged-positive-charge.png": [
+      494358,
+      "95403e25ca724f9d98bd6e01c1d3e7b2041ba7bb018462a71f4670b50effffa7"
+    ],
+    "actual-1280-direct-presentation.png": [
+      387408,
+      "d665d9b0915e59bbf3d84bdf071ae88c383581c442fe55d410d9dc875f55c39f"
+    ],
+    "actual-field-off.png": [
+      708096,
+      "1513a8863796bec8b439a4be05b5eb4593fa3a9b9fb38dc325f526889412d09f"
+    ],
+    "actual-dipole-worksheet-preview.png": [
+      71648,
+      "521c1481bffbdd79694db23396f3c44dc2ed16038e79335f5006f3f8edb08af1"
+    ],
+    "actual-field-on-before.png": [
+      761260,
+      "a1198f0f0b15e7a09449e20d0deb42b7905491f73358023e67d11f2e6be841f5"
+    ],
+    "actual-field-on-restored.png": [
+      761260,
+      "a1198f0f0b15e7a09449e20d0deb42b7905491f73358023e67d11f2e6be841f5"
+    ],
+    "actual-hover-source-control.png": [
+      499388,
+      "3487dd9290ea013a0e38df5794ecf1b99b5d153354655714b872abb25f3cdc9b"
+    ],
+    "actual-potential-off.png": [
+      713438,
+      "295fe1dd184b4d611c774194e8a9031a2a1a28bbc8b86185405aa23fa7486868"
+    ],
+    "actual-potential-on-before.png": [
+      761260,
+      "a1198f0f0b15e7a09449e20d0deb42b7905491f73358023e67d11f2e6be841f5"
+    ],
+    "actual-potential-on-restored.png": [
+      761260,
+      "a1198f0f0b15e7a09449e20d0deb42b7905491f73358023e67d11f2e6be841f5"
+    ],
+    "actual-ruler-at-two-charges.png": [
+      499616,
+      "f5f2eacc6e255940d2484833a68848a66ad57955f2a128843d42882193303b86"
+    ],
+    "actual-stock-workbench.png": [
+      497652,
+      "f84e170974efdb06713a9a1842012ead53be0e1f1b4ce83cc3852285b537150d"
+    ],
+    "current-candidate-UHD-source-value-text.png": [
+      2235604,
+      "604239c799f726c6962ace1c280ede21acc19badc528a54af3e4cc9ab53fec2b"
+    ],
+    "font.txt": [
+      17,
+      "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+    ],
+    "native-dipole-opposite-charges.svg": [
+      167145,
+      "7e78fa5639d0d0aabb18de6cbd1e18879acbfd6421da77b2ec61e45a849f8059"
+    ],
+    "report.json": [
+      281342,
+      "ba0565491ac3bf6610990c4bebea5d727f6e2ce5443a841597337ace5d1060f8"
+    ],
+    "simulations-typecheck.txt": [
+      108,
+      "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273"
+    ],
+    "targeted-unit.txt": [
+      494,
+      "d7e2ee1d014251d67efb262c4b78a21b7bf93b63b06ceae7a01ef9705a80fdc5"
+    ],
+    "web-typecheck.txt": [
+      97,
+      "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c"
+    ]
+  },
+  "head": "af88cb9e2b205900eeec45d7de2176a906249e97",
+  "product": "5101a3de4714edd4f4668c9a8b12e9961bcf2a95",
+  "runId": 47452611483,
+  "nativeStatus": "NATIVE_VISUAL_HOLD_REVIEW_REQUIRED",
+  "holds": [
+    {
+      "scope": "UHD numerals and native field stroke have a paint-box intersection; see original",
+      "t": "q₂=-3 μC",
+      "font": "bold 12px sans-serif",
+      "inkPage": [
+        2086.031168205793,
+        1037.9262354651164,
+        2133.6325476003244,
+        1051.9262354651164
+      ],
+      "actualFieldStrokeIntersections": [
+        [
+          [
+            2101.438279553383,
+            1052.6762354651164
+          ],
+          [
+            2101.769740957177,
+            1050.0932619044406
+          ]
+        ],
+        [
+          [
+            2101.769740957177,
+            1050.0932619044406
+          ],
+          [
+            2103.357159301824,
+            1037.1762354651164
+          ]
+        ]
+      ],
+      "photo": "current-candidate-UHD-source-value-text.png"
+    }
+  ],
+  "workflowPreflightRed": {
+    "runId": 47450582299,
+    "head": "c8121a4b77c9b9d33bcb7d5787e5d7a6bafa95bd",
+    "error": "Unexpected production delta: .github/workflows/v4-dot-e01-dipole-native-luna-b.yml",
+    "outcome": "no build/browser artifact; corrected exact proof-only paths, no weakening or file rerun"
+  },
+  "durable": {
+    "UHD-q2-unaltered-pixel-crop.png": {
+      "bytes": 3633,
+      "sha256": "13aaef0626e3dd2597b365600ae4bdcd55b24efdb41bc3c8e4cfff3e69d7e207",
+      "gitBlobSha1": "b25ca5a0d69466b9ef31cbd316333fd6b8ea4884",
+      "type": "lossless unresampled crop"
+    },
+    "report.json": {
+      "bytes": 281342,
+      "sha256": "ba0565491ac3bf6610990c4bebea5d727f6e2ce5443a841597337ace5d1060f8",
+      "gitBlobSha1": "37966ace8af271cdf6f675b489b019990bf8fc18",
+      "type": "byte-exact workflow artifact member"
+    },
+    "simulations-typecheck.txt": {
+      "bytes": 108,
+      "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+      "gitBlobSha1": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd",
+      "type": "byte-exact workflow artifact member"
+    },
+    "targeted-unit.txt": {
+      "bytes": 494,
+      "sha256": "d7e2ee1d014251d67efb262c4b78a21b7bf93b63b06ceae7a01ef9705a80fdc5",
+      "gitBlobSha1": "b649e614b46b48ab40f39f6bb12a2f8c29c1c2cd",
+      "type": "byte-exact workflow artifact member"
+    },
+    "UHD-q1-unaltered-pixel-crop.png": {
+      "bytes": 3347,
+      "sha256": "38e47a3ca47c16596dee1e92807b5ccb04731711cd3f6db3993da17b5e2ca431",
+      "gitBlobSha1": "b9476f43d04c30a885c8557fca6b6473164ee77a",
+      "type": "lossless unresampled crop"
+    },
+    "actual-dipole-worksheet-preview.png": {
+      "bytes": 71648,
+      "sha256": "521c1481bffbdd79694db23396f3c44dc2ed16038e79335f5006f3f8edb08af1",
+      "gitBlobSha1": "89ae137725a6611e6b30a0b3e003b829211ffc73",
+      "type": "byte-exact workflow artifact member"
+    },
+    "actual-1280-direct-presentation.png": {
+      "bytes": 387408,
+      "sha256": "d665d9b0915e59bbf3d84bdf071ae88c383581c442fe55d410d9dc875f55c39f",
+      "gitBlobSha1": "9ee876ebd284a8a134a6aeec7851e4f78f6d5698",
+      "type": "byte-exact workflow artifact member"
+    },
+    "current-candidate-UHD-source-value-text.png": {
+      "bytes": 2235604,
+      "sha256": "604239c799f726c6962ace1c280ede21acc19badc528a54af3e4cc9ab53fec2b",
+      "gitBlobSha1": "d575f5046b91852164c7f7bc9c08080874c55a25",
+      "type": "byte-exact workflow artifact member"
+    },
+    "web-typecheck.txt": {
+      "bytes": 97,
+      "sha256": "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c",
+      "gitBlobSha1": "311e27ed69671225a3095a0ff64911b56e09a4c4",
+      "type": "byte-exact workflow artifact member"
+    },
+    "native-dipole-opposite-charges.svg": {
+      "bytes": 167145,
+      "sha256": "7e78fa5639d0d0aabb18de6cbd1e18879acbfd6421da77b2ec61e45a849f8059",
+      "gitBlobSha1": "de98af94fedbafc3dd94c921fd3bdd1bf8821ec3",
+      "type": "byte-exact workflow artifact member"
+    }
+  },
+  "buildDist": {
+    "id": 15903061274,
+    "sha": "4b5f32ca7dd19ac720680c1a5f448a0e7b6ba7ec7e3a0cdd17a5bdcaf1247283",
+    "bytes": 20634917,
+    "crc": 647,
+    "build": {
+      "source": "5101a3de4714edd4f4668c9a8b12e9961bcf2a95",
+      "harness": "af88cb9e2b205900eeec45d7de2176a906249e97",
+      "run": "47452611483",
+      "files": 646,
+      "indexSha256": "915632348b2654a0e554e798ffdccdb3f2d9bd83719ace8871df5e3ecc1e5ef8",
+      "distSha256": "2f3586624949c02b07c923230e272b352f0294c85afe2960189450762a385c81"
+    }
+  },
+  "selectedNativeReview": {
+    "stockRulerHoverDragAndReset": true,
+    "workbenchAndDirect": true,
+    "UHDTextHold": true,
+    "worksheetVector": true
+  }
+}
