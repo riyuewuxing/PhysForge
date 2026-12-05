@@ -179,6 +179,18 @@ async function captureFrame(page, prefix, theme) {
   return { file: fileName, sha256: hash(bytes), geom, metrics };
 }
 
+function verifyMeasuredLane(frame, model, automatic=true) {
+  const d=JSON.parse(frame.geom.dataset.referenceLane??'null');
+  assert.ok(d&&d.model===model, 'missing model-specific camera evidence');
+  assert.equal(d.automatic,automatic);
+  assert.ok(Number.isFinite(d.t)&&Number.isFinite(d.scale)&&d.scale>0);
+  const {bounds:b,lane:l}=d;
+  for(const k of ['left','right','top','bottom'])assert.ok(Number.isFinite(b[k])&&Number.isFinite(l[k]), `invalid ${k}`);
+  assert.ok(l.right>l.left&&l.bottom>l.top,'invalid measured lane');
+  if(automatic)assert.ok(b.left>=l.left-1&&b.right<=l.right+1&&b.top>=l.top-1&&b.bottom<=l.bottom+1,`model bounds outside measured lane: ${JSON.stringify(d)}`);
+  return d;
+}
+
 let browser, server;
 try {
   const served = await startDistServer();
@@ -233,6 +245,8 @@ try {
           if(vp.width<900)await page.getByTestId('btn-close-parameter-panel').click();
           const basePrefix = `${mod.code}_${presetId}_${vp.tag}`;
           row.frames.studio = await captureFrame(page, `${basePrefix}__studio`, vp.theme);
+          const measured=['C02','C03'].includes(mod.code);
+          if(measured)row.measuredStudio=verifyMeasuredLane(row.frames.studio,mod.id);
 
           if (vp.tag === '1920x1080' && presetId === mod.presets[0]) {
             const canvasBox = row.frames.studio.geom.canvas;
@@ -248,6 +262,12 @@ try {
             assert.ok(zoomAfter && zoomAfter !== '100%', `${mod.code} camera zoom was overridden or ignored: ${zoomAfter}`);
             row.interactive = { zoomAfterManualWheel: zoomAfter };
             const resetViewBtn = page.getByTestId('btn-reset-view');
+            if(measured){
+              const manual=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-reference-lane'));
+              assert.equal(manual.automatic,false,'manual camera ownership lost');
+              assert.ok(manual.scale>0&&manual.scale!==row.measuredStudio.scale,'manual scale unchanged');
+              assert.ok(await resetViewBtn.isVisible(),'reset view control missing');
+            }
             if (await resetViewBtn.isVisible()) {
               await resetViewBtn.click();
               await page.waitForTimeout(80);
@@ -256,11 +276,28 @@ try {
 
           if (true) {
             const fsBtn = page.getByTestId('btn-fullscreen-speech');
+            if(measured)await fsBtn.waitFor({state:'visible'});
             if (await fsBtn.isVisible()) {
               await fsBtn.click();
               await page.getByTestId('btn-exit-fullscreen-speech').waitFor({ state: 'visible' });
               row.frames.fullscreen = await captureFrame(page, `${basePrefix}__fullscreen`, vp.theme);
-              if (mod.evolving && vp.tag === '1920x1080') {
+              if(measured){
+                row.measuredFullscreen=verifyMeasuredLane(row.frames.fullscreen,mod.id);
+                assert.equal(row.measuredFullscreen.t,row.measuredStudio.t,'fullscreen changed paused physical time');
+              }
+              if(measured&&vp.tag==='1920x1080'&&row.measuredFullscreen.mode!=='minkowski-relativity'){
+                const playBtn=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
+                await playBtn.waitFor({state:'visible'});assert.ok(await playBtn.isEnabled(),'dynamic preset play disabled');
+                await playBtn.click();
+                await page.waitForFunction(t=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.referenceLane??'null')?.t>t+.18,row.measuredFullscreen.t,{timeout:12000});
+                await playBtn.click();
+                row.frames.fullscreenLate=await captureFrame(page,`${basePrefix}__fullscreen_late`,vp.theme);
+                row.measuredLate=verifyMeasuredLane(row.frames.fullscreenLate,mod.id);
+                assert.ok(row.measuredLate.t>row.measuredFullscreen.t+.18,'physical time did not advance');
+                await page.waitForTimeout(180);
+                const paused=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-reference-lane'));
+                assert.equal(paused.t,row.measuredLate.t,'physical time advanced after pause');
+              }else if (!measured && mod.evolving && vp.tag === '1920x1080') {
                 const playBtn = page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
                 if ((await playBtn.isVisible()) && (await playBtn.isEnabled())) {
                   await playBtn.click();
@@ -270,6 +307,11 @@ try {
                 }
               }
               await page.getByTestId('btn-exit-fullscreen-speech').click();
+              if(measured){
+                row.frames.studioReturn=await captureFrame(page,`${basePrefix}__studio_return`,vp.theme);
+                row.measuredReturn=verifyMeasuredLane(row.frames.studioReturn,mod.id);
+                assert.equal(row.measuredReturn.t,(row.measuredLate??row.measuredFullscreen).t,'exit fullscreen changed paused physical time');
+              }
             }
           }
         } catch (err) {
