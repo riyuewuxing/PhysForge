@@ -47,3 +47,5 @@ jobs:
           path: artifacts/w01-sonic-print-inks/
           if-no-files-found: warn
           retention-days: 30
+
+# Retest the provenance-matched print after freeing the receiver caption from true ray raster ink.

@@ -32,13 +32,16 @@ try{
    r.dom=await sv.evaluate(()=>{
     const q=s=>[...document.querySelectorAll(s)];const text=q('svg text').map(e=>{const b=e.getBBox();return {s:e.textContent,b:[b.x,b.y,b.x+b.width,b.y+b.height]};});
     const rays=q('line[stroke-dasharray]').map(n=>['x1','y1','x2','y2'].map(k=>Number(n.getAttribute(k)))).filter(([x,y,u,v])=>u<x&&Math.abs(v-y)>.1);
-    return {text,rays,contours:q('svg path,svg polyline').length,embedded:q('svg image').length};
+    const status=text.find(x=>x.s.startsWith('P ·'));
+    const strokes=q('svg path,svg polyline,svg line[stroke-dasharray]').filter(x=>typeof x.getTotalLength==='function').map(x=>{const length=x.getTotalLength();return {length,cross:[...Array(Math.ceil(length)+1)].some((_,i)=>{const z=x.getPointAtLength(Math.min(i,length)),b=status?.b;return b&&z.x>b[0]-1&&z.x<b[2]+1&&z.y>b[1]-1&&z.y<b[3]+1;})};});
+    return {text,rays,strokes,contours:q('svg path,svg polyline').length,embedded:q('svg image').length};
    });
    await capture(sv,id+'-actual-print.png');
    const one=r.dom.text.find(x=>x.s==='S'),two=r.dom.text.find(x=>x.s==='P · '+r.state.retardedTimes.length+' 支接收');
    assert.ok(one&&two,'S and true causal receiver status are visible');
    assert.ok(one.b[1]-two.b[3]>=12,'native SVG source and receiver typography have real vertical clearance');
    assert.ok(r.dom.contours>=1&&!r.dom.embedded);
+   assert.ok(r.dom.strokes.every(x=>!x.cross),'receiver status ink avoids actual envelope and emitted paths');
    if(first.sourceSpeedRatio>1){
     const actual=r.dom.rays.map(([x,y,u,v])=>Math.atan2(v-y,x-u)*180/Math.PI),expected=Math.asin(1/first.sourceSpeedRatio)*180/Math.PI;
     assert.ok(actual.length===2&&actual[0]*actual[1]<0&&actual.every(x=>Math.abs(Math.abs(x)-expected)<.02));

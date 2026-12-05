@@ -174,7 +174,16 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
     text(q.x,separateSourceCaption?-.34:.24,'S','source');
   }else text(s.sourceX>b.maxX?3.3:-3.3,.22,'S 已离开视窗 · '+s.sourceX.toFixed(2)+' m','source');
   if(layers.has('probeParticle')){
-    const q=point(p.probeX,p.probeY);circle(q,.075,'probe',true);text(q.x,q.y+.22,'P · '+(!s.probeSampleDefined?'奇异域':s.arrivalCount===0?'未到达':s.arrivalCount+' 支接收'),'probe');
+    const q=point(p.probeX,p.probeY);circle(q,.075,'probe',true);
+    const status='P · '+(!s.probeSampleDefined?'奇异域':s.arrivalCount===0?'未到达':s.arrivalCount+' 支接收');
+    const receiverLane=Math.max(q.x,s.sourceX)+.40;
+    if(isStockUpperDoppler(p)&&Math.abs(s.sourceX-q.x)<1.35&&receiverLane<b.maxX-.85){
+      // Place the status on the open forward side, where the supersonic
+      // envelope and every true causal circle are behind the source.
+      const laneY=q.y+.46;
+      line(point(q.x+.055,q.y+.055),point(receiverLane-.075,laneY-.07),'muted');
+      text(receiverLane,laneY,status,'probe','start');
+    }else text(q.x,q.y+.22,status,'probe');
     if(s.probeSampleDefined&&s.arrivalCount>0){for(const tau of s.retardedTimes){const x=-2+beta*c*tau,segment=clipSegment(point(x,0),q,b);if(segment.length===2)line(segment[0]!,segment[1]!,'muted',true);}}
   }
   return marks;
