@@ -1,4 +1,4 @@
-name: V4 E01 exact real first Story title and static caption review
+name: V4 E01 compact dipole inset clears actual moving trial marker
 on:
   push:
     branches: ['cloud/v4-dot-e01-dipole-exact-composed']

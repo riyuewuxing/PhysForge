@@ -213,11 +213,34 @@ try{
   await id(p,'btn-toggle-story').click();await id(p,'story-hud').getByRole('button',{name:/第 1 镜/}).click();await settle(p,12);
   report.actualTitle=await id(p,'story-caption').innerText();assert.equal(report.actualTitle,'等量异种点电荷电场线与等势面');
   await view(p,'01-precise-1024-story-dipole');
+  const g=geo(await sample(p),-1.2,1.2),[l,t,rr,bb]=g.profile,[x,y]=g.trial.p;
+  const gapPx=Math.hypot(Math.max(0,l-x,x-rr),Math.max(0,t-y,y-bb))-g.trial.r;
+  report.trialInitial={gapPx,xy:g.trial.p,r:g.trial.r,profile:g.profile};assert.ok(gapPx>30);
   const capBefore=await sample(p);
   const cssTime=await p.evaluate(()=>document.querySelector('[data-testid=fullscreen-formula]')?.textContent);
   report.state={staticNormalizedInitialValues:cssTime.includes('1.377')&&cssTime.includes('1.446'),signedCount:capBefore.charge.filter(x=>x.cat!=='trial').length};
   assert.equal(report.state.signedCount,2);
-  await id(p,'btn-exit-fullscreen-speech').click();await id(p,'topbar').waitFor();await settle(p);await view(p,'02-stock-returned-from-real-story');
+  const play=id(p,'fullscreen-controls').getByTestId('btn-play-pause'),cdp=await c.newCDPSession(p);report.record=[];
+  cdp.on('Page.screencastFrame',async ({sessionId,data,metadata})=>{
+   await cdp.send('Page.screencastFrameAck',{sessionId}).catch(()=>{});const b=Buffer.from(data,'base64'),f='raw-'+String(report.record.length+1).padStart(3,'0')+'.jpg';
+   fs.writeFileSync(path.join(out,f),b);report.record.push({f,sha256:h(b),epoch:metadata.timestamp});
+  });
+  await cdp.send('Page.startScreencast',{format:'jpeg',quality:90,maxWidth:1024,maxHeight:576,everyNthFrame:1});await play.click();
+  const ray=await p.evaluate(()=>new Promise((ok,no)=>{
+   let out=[],ttl=performance.now()+4400;
+   function step(ms){const data=window.__dipRead(false),a=data?.charge.find(x=>x.cat==='trial'),profile=data?.profile;
+    if(a&&profile&&(!out.length||a.p.toString()!==out.at(-1).p.toString())){
+     const [l,t,r,b]=profile,[x,y]=a.p;out.push({ms,p:a.p,profile,gap:Math.hypot(Math.max(0,l-x,x-r),Math.max(0,t-y,y-b))-a.r});
+    }
+    if(out.length>=55)ok(out);else if(ms>ttl)no(new Error('no genuine trial animation'));else requestAnimationFrame(step);
+   }requestAnimationFrame(step);
+  }));
+  await cdp.send('Page.stopScreencast');await play.click();await settle(p);
+  fs.writeFileSync(path.join(out,'real-trial-paint-series.json'),JSON.stringify(ray));
+  const min=Math.min(...ray.map(x=>x.gap)),stable=ray.every(x=>JSON.stringify(x.profile)===JSON.stringify(ray[0].profile));
+  report.trialRun={n:ray.length,min,stable,count:new Set(report.record.map(x=>x.sha256)).size};assert.ok(min>20&&stable&&report.trialRun.count>=25);
+  await capture(p,'02-actual-composed-story-trial-after-motion.png');
+  await id(p,'btn-exit-fullscreen-speech').click();await id(p,'topbar').waitFor();await settle(p);
  }finally{await c.close();}
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);
 }catch(e){error??=e;report.red.push({error:String(e.stack??e)});}
