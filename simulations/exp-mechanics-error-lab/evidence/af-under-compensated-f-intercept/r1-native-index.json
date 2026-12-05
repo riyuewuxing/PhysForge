@@ -1,0 +1,2320 @@
+{
+  "source": "357298ac2960a2071c3e0c3fe6c362f5d42c2a1f",
+  "run": 47471640394,
+  "job": 145521350024,
+  "artifact": 15911823821,
+  "archive": {
+    "bytes": 3707269,
+    "sha256": "b19d6626e3f3176580441772b0d0a42f499b81ecb2896b20e51c1f8d97380fa5",
+    "entries": 12,
+    "crc": null
+  },
+  "files": {
+    "02-real-unloaded-forward-deceleration.png": [
+      317829,
+      "4eda0c5d92ac1f01a8213b0dd86aff14f97fa6ce8c0f93c196a7cf9f4a28116e",
+      [
+        1024,
+        576
+      ]
+    ],
+    "01-actual-1024-workbench.png": [
+      318228,
+      "30832c8c0e8bf7d98d7dcd3a0c7cf5ae5180aff3349f3fa94ffd2b58f7c1b16e",
+      [
+        1024,
+        576
+      ]
+    ],
+    "03-real-first-load-positive-acceleration.png": [
+      317324,
+      "da4ddabf1e564baf5437d96ae8eb03e3925ea34d900e790b94e6ceabf7f1af64",
+      [
+        1024,
+        576
+      ]
+    ],
+    "11-real-1280-reading.png": [
+      421124,
+      "b86ad6c35c85c8015b0dccb57ae37081039fff208b1f87c9e20b68b01570d0bc",
+      [
+        1280,
+        720
+      ]
+    ],
+    "12-real-ruler-moved-4cm.png": [
+      422654,
+      "634a16c2e6074dc65f24a21a7d696fd20054458b4980b237fa667cfee7cf807a",
+      [
+        1280,
+        720
+      ]
+    ],
+    "31-real-3840-direct-fullscreen.png": [
+      1390656,
+      "b4a4bab438417158859988f4812e5498692b8e4bae82c355f65b6f5b0c0e8219",
+      [
+        3840,
+        2160
+      ]
+    ],
+    "21-real-1024-generated-Story1.png": [
+      214665,
+      "264d1668906432f354b6d0c9bc5adc95cd5c7ca548161f9c549086ca0496e9f7",
+      [
+        1024,
+        576
+      ]
+    ],
+    "41-actual-af-worksheet.svg": [
+      7246,
+      "3e972028ce51936499aa5834da1e2ce4ea4cafac989a704629306b0eb39bfff8",
+      null
+    ],
+    "42-actual-af-worksheet-native.png": [
+      24033,
+      "e1bc51177be9fc485b698023bf86b1e72121d342b4ae0f3fec040c3ba8a1275c",
+      [
+        760,
+        460
+      ]
+    ],
+    "actual-user-scene-x01.json": [
+      507,
+      "5dc4949d49fa35cb6e4b96e7374efc3545fe915182b47c1c02110d9155f28a35",
+      null
+    ],
+    "generated-stock-Story1-stop.png": [
+      318224,
+      "5efbd9396fc2f0691a7cc240713166b7cfab8cb535e6d7908c8b4ad2cd1e007f",
+      [
+        1024,
+        576
+      ]
+    ],
+    "report.json": [
+      191343,
+      "e8f46acdba2947a7f1f9ae6bfd5e7d10fbd30d448017bcc94f04eded0b44e590",
+      null
+    ]
+  },
+  "sealedDist": {
+    "artifact": 15911788891,
+    "manifest": "8f06db2c093e2ac26dcff8de286527823e75d3696282c6de9b7f711cc415c6ce",
+    "index": "1f2c4dccc095ee753e9ddead624768fb3659666ab89934a07928441dd1a191d5"
+  },
+  "directedSameModelBlobs": [
+    "cc25a8ac0a2cff64a3c2811b90aaedc7a150f247",
+    "ce0b9e1542219b05745f0cbf92553711b5e45a24",
+    "0450d558e836ffcc4dc975bb89ffe142400f135b",
+    "24f0766836160077886ee757713c97a3c09e9261"
+  ],
+  "baselineVisualReviewed": true,
+  "preserved": [
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/r1-original/01-actual-1024-workbench.png",
+      "gitBlob": "340f3b19eaa648dda41793a6f358a65e2d6d34db",
+      "sha256": "30832c8c0e8bf7d98d7dcd3a0c7cf5ae5180aff3349f3fa94ffd2b58f7c1b16e",
+      "bytes": 318228
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/r1-original/21-real-1024-generated-Story1.png",
+      "gitBlob": "0afededea8b87d7f4792d0bf7d9362decdd22f65",
+      "sha256": "264d1668906432f354b6d0c9bc5adc95cd5c7ca548161f9c549086ca0496e9f7",
+      "bytes": 214665
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/r1-original/worksheet-before.svg",
+      "gitBlob": "9e834c355bf0f8fc01a72e4e941bddd63e7fcaa8",
+      "sha256": "3e972028ce51936499aa5834da1e2ce4ea4cafac989a704629306b0eb39bfff8",
+      "bytes": 7246
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/r1-original/worksheet-native-before.png",
+      "gitBlob": "89c36d7bdcf0c50657d234dbeafe1742deb21601",
+      "sha256": "e1bc51177be9fc485b698023bf86b1e72121d342b4ae0f3fec040c3ba8a1275c",
+      "bytes": 24033
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/r1-original/actual-user-scene-x01.json",
+      "gitBlob": "f67c389f3b81bb39188ed2b3d06e5494c3e3e67b",
+      "sha256": "5dc4949d49fa35cb6e4b96e7374efc3545fe915182b47c1c02110d9155f28a35",
+      "bytes": 507
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/r1-original/02-real-unloaded-forward-deceleration.png",
+      "gitBlob": "1b6e9d8fcc025a7d10bf35e47e0d53b84dd6cc2f",
+      "sha256": "4eda0c5d92ac1f01a8213b0dd86aff14f97fa6ce8c0f93c196a7cf9f4a28116e",
+      "bytes": 317829
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/r1-original/12-real-ruler-moved-4cm.png",
+      "gitBlob": "19189173b3f9811a298ce8f10f8b321a8c3e397b",
+      "sha256": "634a16c2e6074dc65f24a21a7d696fd20054458b4980b237fa667cfee7cf807a",
+      "bytes": 422654
+    }
+  ],
+  "probeStops": [
+    "generated-stock-Story1"
+  ],
+  "holds": [
+    "compact-mass-bracket native labels smaller than 12px",
+    "generated-stock-Story1 native labels smaller than 12px",
+    "direct-UHD-native native labels smaller than 12px"
+  ],
+  "classification": "Story1 native capture happened; after leaving, only restored screenBounds changed. Physical field, raw points and curve did not change. Do not deep-equal pre- versus post-exit presentation transforms.",
+  "rows": [
+    {
+      "label": "compact-mass-bracket",
+      "viewport": [
+        1024,
+        576
+      ],
+      "errors": [],
+      "outside": [],
+      "nativeGrid": {
+        "min": "0",
+        "step": "0.01",
+        "max": "0.5",
+        "value": 0.04
+      },
+      "status": "WITNESSED",
+      "events": [
+        [
+          "input",
+          "preset-select",
+          false,
+          null,
+          null,
+          null
+        ],
+        [
+          "keydown",
+          "param-slider-hangerMassKg",
+          true,
+          "Home",
+          null,
+          null
+        ],
+        [
+          "input",
+          "param-slider-hangerMassKg",
+          true,
+          null,
+          null,
+          null
+        ],
+        [
+          "keydown",
+          "param-slider-hangerMassKg",
+          true,
+          "ArrowRight",
+          null,
+          null
+        ],
+        [
+          "input",
+          "param-slider-hangerMassKg",
+          true,
+          null,
+          null,
+          null
+        ],
+        [
+          "input",
+          "preset-select",
+          false,
+          null,
+          null,
+          null
+        ]
+      ],
+      "before": null,
+      "after": null,
+      "initial": {
+        "physical": {
+          "a": 0.7545454545454546,
+          "firstInterval": 0.018772727272727274,
+          "lastInterval": 0.056500000000000127,
+          "v0": 0.15,
+          "vEnd": 0.6027272727272728,
+          "fitF": 0.04725729928036964,
+          "fitA": -0.10169706468949369,
+          "F0": 0.06,
+          "sampleForces": [
+            0.098,
+            0.196,
+            0.294,
+            0.392,
+            0.49000000000000005,
+            0.588
+          ],
+          "measuredA": [
+            0.09268292682926829,
+            0.3238095238095237,
+            0.5441860465116282,
+            0.7545454545454552,
+            0.9555555555555557,
+            1.1478260869565218
+          ]
+        },
+        "visual": {
+          "nativeSheetPxMin": 7.44782,
+          "wholeLabelPxMin": 7.44782,
+          "nativeSweepPointError": 5.684341886080802e-14,
+          "graph": [
+            228.88235294117683,
+            101.62941176470615,
+            552.1176470588232,
+            326.9705882352939
+          ],
+          "overlap": {
+            "fullscreen-title": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-formula": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-controls": {
+              "apparatus": 0,
+              "text": []
+            },
+            "story-hud": {
+              "apparatus": 0,
+              "text": []
+            },
+            "sf-parameter-panel": {
+              "apparatus": 0,
+              "text": []
+            }
+          },
+          "overflow": [],
+          "labelCount": 32,
+          "ppm": 92.3529411764704,
+          "graphSized": [
+            323.2352941176464,
+            225.34117647058775
+          ],
+          "captureCanvas": [
+            49,
+            49,
+            1025,
+            577
+          ]
+        },
+        "original": {
+          "file": "01-actual-1024-workbench.png",
+          "bytes": 318228,
+          "sha256": "30832c8c0e8bf7d98d7dcd3a0c7cf5ae5180aff3349f3fa94ffd2b58f7c1b16e"
+        },
+        "formula": [
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a_{\\text{真}}=\\frac{mg+Mg\\sin\\theta-f}{M+m}"
+            ]
+          },
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a=\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}"
+            ]
+          }
+        ],
+        "chart": {
+          "t": 0,
+          "a": 0.7545454545454546,
+          "b": 0.7545454545454552
+        }
+      },
+      "unloaded": {
+        "physical": {
+          "a": -0.15,
+          "firstInterval": 0.023250000000000003,
+          "lastInterval": 0.01575000000000001,
+          "v0": 0.24,
+          "vEnd": 0.15,
+          "fitF": 0.04725729928036964,
+          "fitA": -0.10169706468949369,
+          "F0": 0.06,
+          "sampleForces": [
+            0.098,
+            0.196,
+            0.294,
+            0.392,
+            0.49000000000000005,
+            0.588
+          ],
+          "measuredA": [
+            0.09268292682926829,
+            0.3238095238095237,
+            0.5441860465116282,
+            0.7545454545454552,
+            0.9555555555555557,
+            1.1478260869565218
+          ]
+        },
+        "visual": {
+          "nativeSheetPxMin": 7.44782,
+          "wholeLabelPxMin": 7.44782,
+          "nativeSweepPointError": 5.684341886080802e-14,
+          "graph": [
+            228.88235294117683,
+            101.62941176470615,
+            552.1176470588232,
+            326.9705882352939
+          ],
+          "overlap": {
+            "fullscreen-title": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-formula": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-controls": {
+              "apparatus": 0,
+              "text": []
+            },
+            "story-hud": {
+              "apparatus": 0,
+              "text": []
+            },
+            "sf-parameter-panel": {
+              "apparatus": 0,
+              "text": []
+            }
+          },
+          "overflow": [],
+          "labelCount": 36,
+          "ppm": 92.3529411764704,
+          "graphSized": [
+            323.2352941176464,
+            225.34117647058775
+          ],
+          "captureCanvas": [
+            49,
+            49,
+            1025,
+            577
+          ]
+        },
+        "original": {
+          "file": "02-real-unloaded-forward-deceleration.png",
+          "bytes": 317829,
+          "sha256": "4eda0c5d92ac1f01a8213b0dd86aff14f97fa6ce8c0f93c196a7cf9f4a28116e"
+        },
+        "formula": [
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a_{\\text{真}}=\\frac{mg+Mg\\sin\\theta-f}{M+m}"
+            ]
+          },
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a=\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}"
+            ]
+          }
+        ],
+        "chart": {
+          "t": 0,
+          "a": -0.15,
+          "b": -0.14999999999999997
+        }
+      },
+      "loaded": {
+        "physical": {
+          "a": 0.0926829268292683,
+          "firstInterval": 0.015463414634146341,
+          "lastInterval": 0.020097560975609774,
+          "v0": 0.15,
+          "vEnd": 0.205609756097561,
+          "fitF": 0.04725729928036964,
+          "fitA": -0.10169706468949369,
+          "F0": 0.06,
+          "sampleForces": [
+            0.098,
+            0.196,
+            0.294,
+            0.392,
+            0.49000000000000005,
+            0.588
+          ],
+          "measuredA": [
+            0.09268292682926829,
+            0.3238095238095237,
+            0.5441860465116282,
+            0.7545454545454552,
+            0.9555555555555557,
+            1.1478260869565218
+          ]
+        },
+        "visual": {
+          "nativeSheetPxMin": 7.44782,
+          "wholeLabelPxMin": 7.44782,
+          "nativeSweepPointError": 5.684341886080802e-14,
+          "graph": [
+            228.88235294117683,
+            101.62941176470615,
+            552.1176470588232,
+            326.9705882352939
+          ],
+          "overlap": {
+            "fullscreen-title": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-formula": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-controls": {
+              "apparatus": 0,
+              "text": []
+            },
+            "story-hud": {
+              "apparatus": 0,
+              "text": []
+            },
+            "sf-parameter-panel": {
+              "apparatus": 0,
+              "text": []
+            }
+          },
+          "overflow": [],
+          "labelCount": 36,
+          "ppm": 92.3529411764704,
+          "graphSized": [
+            323.2352941176464,
+            225.34117647058775
+          ],
+          "captureCanvas": [
+            49,
+            49,
+            1025,
+            577
+          ]
+        },
+        "original": {
+          "file": "03-real-first-load-positive-acceleration.png",
+          "bytes": 317324,
+          "sha256": "da4ddabf1e564baf5437d96ae8eb03e3925ea34d900e790b94e6ceabf7f1af64"
+        },
+        "formula": [
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a_{\\text{真}}=\\frac{mg+Mg\\sin\\theta-f}{M+m}"
+            ]
+          },
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a=\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}"
+            ]
+          }
+        ],
+        "chart": {
+          "t": 0,
+          "a": 0.0926829268292683,
+          "b": 0.09268292682926829
+        }
+      }
+    },
+    {
+      "label": "actual-ruler-and-demonstration-clock",
+      "viewport": [
+        1280,
+        720
+      ],
+      "errors": [],
+      "outside": [],
+      "handle": {
+        "x": 415.5090264150943,
+        "y": 144.75199999999998,
+        "targetX": 462.371516981132
+      },
+      "demoStep": {
+        "s": {
+          "t": 0.016666666666666666,
+          "scenario": "under-compensated",
+          "M": 0.4,
+          "m": 0.04,
+          "theta": 0,
+          "f": 0.06,
+          "noise": 0,
+          "aTrue": 0.7545454545454546,
+          "aDiff": 0.7545454545454552,
+          "fitA": -0.10169706468949369,
+          "fitF": 0.04725729928036964,
+          "rSquared": 0.9988707603208132,
+          "analyticA": -0.15,
+          "analyticF": 0.06,
+          "offset": 0,
+          "zeroX": -0.8186985970004841,
+          "scale": 0.09313014029995159,
+          "dots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "reading": 0,
+              "x": -0.8186985970004841
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "reading": 1.8772727272727274,
+              "x": -0.6438679245283023
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "reading": 4.509090909090909,
+              "x": -0.3987663280116116
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "reading": 7.895454545454547,
+              "x": -0.08339380745041147
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "reading": 12.036363636363637,
+              "x": 0.3022496371552972
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "reading": 16.93181818181818,
+              "x": 0.7581640058055141
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "reading": 22.581818181818193,
+              "x": 1.284349298500242
+            }
+          ],
+          "rawDots": [
+            {
+              "index": 0,
+              "timeS": 0,
+              "posCm": 0
+            },
+            {
+              "index": 1,
+              "timeS": 0.1,
+              "posCm": 1.8772727272727274
+            },
+            {
+              "index": 2,
+              "timeS": 0.2,
+              "posCm": 4.509090909090909
+            },
+            {
+              "index": 3,
+              "timeS": 0.30000000000000004,
+              "posCm": 7.895454545454547
+            },
+            {
+              "index": 4,
+              "timeS": 0.4,
+              "posCm": 12.036363636363637
+            },
+            {
+              "index": 5,
+              "timeS": 0.5,
+              "posCm": 16.93181818181818
+            },
+            {
+              "index": 6,
+              "timeS": 0.6000000000000001,
+              "posCm": 22.581818181818193
+            }
+          ],
+          "curve": [
+            {
+              "fAppN": 0.098,
+              "aMeasured": 0.09268292682926829,
+              "aAnalytic": 0.0926829268292683
+            },
+            {
+              "fAppN": 0.196,
+              "aMeasured": 0.3238095238095237,
+              "aAnalytic": 0.3238095238095238
+            },
+            {
+              "fAppN": 0.294,
+              "aMeasured": 0.5441860465116282,
+              "aAnalytic": 0.5441860465116278
+            },
+            {
+              "fAppN": 0.392,
+              "aMeasured": 0.7545454545454552,
+              "aAnalytic": 0.7545454545454546
+            },
+            {
+              "fAppN": 0.49000000000000005,
+              "aMeasured": 0.9555555555555557,
+              "aAnalytic": 0.9555555555555556
+            },
+            {
+              "fAppN": 0.588,
+              "aMeasured": 1.1478260869565218,
+              "aAnalytic": 1.1478260869565218
+            }
+          ],
+          "graphZero": {
+            "x": -1.75,
+            "y": -0.6950000000000001
+          },
+          "graphBounds": {
+            "left": -1.75,
+            "right": 1.75,
+            "bottom": -1.1,
+            "top": 0.52
+          },
+          "graphRange": {
+            "fMax": 0.6000000000000001,
+            "aMin": -0.5,
+            "aMax": 1.5
+          },
+          "measured": [
+            {
+              "x": -1.1783333333333335,
+              "y": -0.6199268292682928
+            },
+            {
+              "x": -0.6066666666666669,
+              "y": -0.43271428571428583
+            },
+            {
+              "x": -0.035000000000000364,
+              "y": -0.25420930232558125
+            },
+            {
+              "x": 0.5366666666666662,
+              "y": -0.08381818181818113
+            },
+            {
+              "x": 1.1083333333333334,
+              "y": 0.07900000000000018
+            },
+            {
+              "x": 1.6799999999999993,
+              "y": 0.23473913043478256
+            }
+          ],
+          "screenBounds": [
+            {
+              "x": 249.3528,
+              "y": 78.14022399999999
+            },
+            {
+              "x": 689.6472,
+              "y": 385.08832
+            }
+          ],
+          "layers": [
+            "tape",
+            "afCurve"
+          ]
+        },
+        "paint": {
+          "paper": [
+            298.3528,
+            127.14022400000002,
+            738.6472,
+            185.00748800000002
+          ],
+          "labels": [
+            {
+              "t": "-10 cm",
+              "px": 10,
+              "rect": [
+                280.97731171875,
+                115.44405400000002,
+                314.98707734375,
+                123.44405400000002
+              ]
+            },
+            {
+              "t": "0 cm",
+              "px": 10,
+              "rect": [
+                403.1188896963443,
+                115.44405400000002,
+                427.1579521963443,
+                123.44405400000002
+              ]
+            },
+            {
+              "t": "10 cm",
+              "px": 10,
+              "rect": [
+                518.0939637676886,
+                115.44405400000002,
+                547.4953309551886,
+                123.44405400000002
+              ]
+            },
+            {
+              "t": "20 cm",
+              "px": 10,
+              "rect": [
+                634.250190182783,
+                115.44405400000002,
+                664.651557370283,
+                123.44405400000002
+              ]
+            },
+            {
+              "t": "x0=0.00",
+              "px": 10,
+              "rect": [
+                308.33999765625003,
+                189.66511000000003,
+                350.90249765625003,
+                197.66511000000003
+              ]
+            },
+            {
+              "t": "x1=1.88",
+              "px": 10,
+              "rect": [
+                371.23919765625,
+                189.66511000000003,
+                413.80169765625,
+                197.66511000000003
+              ]
+            },
+            {
+              "t": "x2=4.51",
+              "px": 10,
+              "rect": [
+                434.13839765625,
+                189.66511000000003,
+                476.70089765625,
+                197.66511000000003
+              ]
+            },
+            {
+              "t": "x3=7.90",
+              "px": 10,
+              "rect": [
+                497.03759765625,
+                189.66511000000003,
+                539.60009765625,
+                197.66511000000003
+              ]
+            },
+            {
+              "t": "x4=12.04",
+              "px": 10,
+              "rect": [
+                556.7556453125,
+                189.66511000000003,
+                605.68045,
+                197.66511000000003
+              ]
+            },
+            {
+              "t": "x5=16.93",
+              "px": 10,
+              "rect": [
+                619.6548453125,
+                189.66511000000003,
+                668.57965,
+                197.66511000000003
+              ]
+            },
+            {
+              "t": "x6=22.58",
+              "px": 10,
+              "rect": [
+                682.5540453125,
+                189.66511000000003,
+                731.47885,
+                197.66511000000003
+              ]
+            },
+            {
+              "t": "0",
+              "px": 10,
+              "rect": [
+                295.17164765625,
+                439.3749340000001,
+                301.17164765625,
+                447.3749340000001
+              ]
+            },
+            {
+              "t": "0.1",
+              "px": 10,
+              "rect": [
+                363.78353984374996,
+                439.3749340000001,
+                379.32455546874996,
+                447.3749340000001
+              ]
+            },
+            {
+              "t": "0.2",
+              "px": 10,
+              "rect": [
+                437.16593984375,
+                439.3749340000001,
+                452.70695546875,
+                447.3749340000001
+              ]
+            },
+            {
+              "t": "0.3",
+              "px": 10,
+              "rect": [
+                510.54833984375,
+                439.3749340000001,
+                526.08935546875,
+                447.3749340000001
+              ]
+            },
+            {
+              "t": "0.4",
+              "px": 10,
+              "rect": [
+                583.93073984375,
+                439.3749340000001,
+                599.47175546875,
+                447.3749340000001
+              ]
+            },
+            {
+              "t": "0.5",
+              "px": 10,
+              "rect": [
+                657.3131398437499,
+                439.3749340000001,
+                672.8541554687499,
+                447.3749340000001
+              ]
+            },
+            {
+              "t": "0.6",
+              "px": 10,
+              "rect": [
+                730.69553984375,
+                439.3749340000001,
+                746.23655546875,
+                447.3749340000001
+              ]
+            },
+            {
+              "t": "-0.5",
+              "px": 10,
+              "rect": [
+                271.29317725,
+                428.68207,
+                290.4425913125,
+                436.68207
+              ]
+            },
+            {
+              "t": "0",
+              "px": 10,
+              "rect": [
+                284.4425913125,
+                377.733718,
+                290.4425913125,
+                385.733718
+              ]
+            },
+            {
+              "t": "0.5",
+              "px": 10,
+              "rect": [
+                274.9015756875,
+                326.785366,
+                290.4425913125,
+                334.785366
+              ]
+            },
+            {
+              "t": "1",
+              "px": 10,
+              "rect": [
+                285.4425913125,
+                275.83701400000007,
+                290.4425913125,
+                283.83701400000007
+              ]
+            },
+            {
+              "t": "1.5",
+              "px": 10,
+              "rect": [
+                275.9015756875,
+                224.888662,
+                290.4425913125,
+                232.888662
+              ]
+            },
+            {
+              "t": "精确理论曲线",
+              "px": 10,
+              "rect": [
+                349.930144,
+                459.389654,
+                409.9300677060547,
+                471.389654
+              ]
+            },
+            {
+              "t": "OLS 直线拟合",
+              "px": 10,
+              "rect": [
+                517.242016,
+                459.389654,
+                580.2107202236328,
+                471.389654
+              ]
+            },
+            {
+              "t": "纸带测点",
+              "px": 10,
+              "rect": [
+                656.87824,
+                459.389654,
+                696.8781942236328,
+                471.389654
+              ]
+            },
+            {
+              "t": "方点：CSV 对照样例（非已核实实测）",
+              "px": 10,
+              "rect": [
+                431.82530975341797,
+                483.29135,
+                599.1747055053711,
+                495.29135
+              ]
+            },
+            {
+              "t": "预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm",
+              "px": 11,
+              "rect": [
+                368.434814453125,
+                90.065967,
+                667.849853515625,
+                103.065967
+              ]
+            },
+            {
+              "t": "F=mg / N",
+              "px": 11,
+              "rect": [
+                728.658291203125,
+                371.080431,
+                779.599209171875,
+                381.080431
+              ]
+            },
+            {
+              "t": "a / (m/s²)",
+              "px": 11,
+              "rect": [
+                273.06031953125,
+                203.139567,
+                323.3537765625,
+                213.139567
+              ]
+            },
+            {
+              "t": "a 真=0.7545 | a 逐差=0.7545 m/s² | 拟合 F 截距=0.0473 N",
+              "px": 13,
+              "rect": [
+                404.41998901367185,
+                66.375,
+                801.5001281738281,
+                81.375
+              ]
+            },
+            {
+              "t": "零点 0.0cm",
+              "px": 11,
+              "rect": [
+                424.5090264150943,
+                137.752,
+                480.8507012197818,
+                150.752
+              ]
+            }
+          ],
+          "curves": [
+            {
+              "s": "#38bdf8",
+              "d": [],
+              "n": 81,
+              "p": [
+                [
+                  298.3528,
+                  398.4244736
+                ],
+                [
+                  738.6472,
+                  263.8396676530973
+                ]
+              ]
+            },
+            {
+              "s": "#c4b5fd",
+              "d": [
+                5,
+                4
+              ],
+              "n": 2,
+              "p": [
+                [
+                  298.3528,
+                  393.5025636983342
+                ],
+                [
+                  729.8413119999999,
+                  264.5657356652608
+                ]
+              ]
+            },
+            {
+              "s": "#38bdf8",
+              "d": [],
+              "n": 2,
+              "p": [
+                [
+                  305.900704,
+                  466.795904
+                ],
+                [
+                  341.124256,
+                  466.795904
+                ]
+              ]
+            },
+            {
+              "s": "#c4b5fd",
+              "d": [
+                5,
+                4
+              ],
+              "n": 2,
+              "p": [
+                [
+                  473.212576,
+                  466.795904
+                ],
+                [
+                  508.43612799999994,
+                  466.795904
+                ]
+              ]
+            }
+          ],
+          "points": [
+            {
+              "center": [
+                370.267552,
+                373.6958832390244
+              ],
+              "r": 3.14496
+            },
+            {
+              "center": [
+                442.182304,
+                350.14484480000004
+              ],
+              "r": 3.14496
+            },
+            {
+              "center": [
+                514.097056,
+                327.6892034976744
+              ],
+              "r": 3.14496
+            },
+            {
+              "center": [
+                586.011808,
+                306.2542731636363
+              ],
+              "r": 3.14496
+            },
+            {
+              "center": [
+                657.92656,
+                285.7720064
+              ],
+              "r": 3.14496
+            },
+            {
+              "center": [
+                729.8413119999999,
+                266.180272973913
+              ],
+              "r": 3.14496
+            },
+            {
+              "center": [
+                646.8143680000001,
+                466.795904
+              ],
+              "r": 3.14496
+            },
+            {
+              "center": [
+                415.5090264150943,
+                144.752
+              ],
+              "r": 7
+            }
+          ],
+          "overlay": [
+            [
+              [
+                368.59024,
+                371.84327168000004
+              ],
+              [
+                374.88016,
+                378.13319168000004
+              ]
+            ],
+            [
+              [
+                441.97263999999996,
+                348.40702976
+              ],
+              [
+                448.26255999999995,
+                354.69694976
+              ]
+            ],
+            [
+              [
+                588.73744,
+                299.49661184
+              ],
+              [
+                595.02736,
+                305.78653184
+              ]
+            ]
+          ]
+        },
+        "mode": "studio",
+        "chart": {
+          "t": 0.016666666666666666,
+          "a": 0.7545454545454546,
+          "b": 0.7545454545454552
+        },
+        "chartTitle": [],
+        "b": {
+          "simulation-canvas": [
+            49,
+            49,
+            1281,
+            721
+          ],
+          "sf-canvas": null,
+          "fullscreen-title": null,
+          "fullscreen-formula": null,
+          "fullscreen-controls": null,
+          "story-hud": null,
+          "sf-parameter-panel": null
+        },
+        "formula": [
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a_{\\text{真}}=\\frac{mg+Mg\\sin\\theta-f}{M+m}"
+            ]
+          },
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a=\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}"
+            ]
+          }
+        ],
+        "selected": [],
+        "offline": false
+      },
+      "scopeInterpretation": "separate demonstration clock, not 50 Hz paper scan or a new measurement",
+      "status": "WITNESSED",
+      "events": [
+        [
+          "input",
+          "preset-select",
+          false,
+          null,
+          null,
+          null
+        ],
+        [
+          "pointerdown",
+          "simulation-canvas",
+          true,
+          null,
+          415.509033203125,
+          144.7519989013672
+        ],
+        [
+          "pointerup",
+          "simulation-canvas",
+          true,
+          null,
+          462.37152099609375,
+          144.7519989013672
+        ],
+        [
+          "click",
+          "simulation-canvas",
+          true,
+          null,
+          462,
+          144
+        ],
+        [
+          "pointerdown",
+          "simulation-canvas",
+          true,
+          null,
+          462.37152099609375,
+          144.7519989013672
+        ],
+        [
+          "pointerup",
+          "simulation-canvas",
+          true,
+          null,
+          415.509033203125,
+          144.7519989013672
+        ],
+        [
+          "click",
+          "simulation-canvas",
+          true,
+          null,
+          415,
+          144
+        ],
+        [
+          "pointerdown",
+          "btn-step",
+          true,
+          null,
+          601.5,
+          23.5
+        ],
+        [
+          "pointerup",
+          "btn-step",
+          true,
+          null,
+          601.5,
+          23.5
+        ],
+        [
+          "click",
+          "btn-step",
+          true,
+          null,
+          601,
+          23
+        ]
+      ],
+      "before": {
+        "physical": {
+          "a": 0.7545454545454546,
+          "firstInterval": 0.018772727272727274,
+          "lastInterval": 0.056500000000000127,
+          "v0": 0.15,
+          "vEnd": 0.6027272727272728,
+          "fitF": 0.04725729928036964,
+          "fitA": -0.10169706468949369,
+          "F0": 0.06,
+          "sampleForces": [
+            0.098,
+            0.196,
+            0.294,
+            0.392,
+            0.49000000000000005,
+            0.588
+          ],
+          "measuredA": [
+            0.09268292682926829,
+            0.3238095238095237,
+            0.5441860465116282,
+            0.7545454545454552,
+            0.9555555555555557,
+            1.1478260869565218
+          ]
+        },
+        "visual": {
+          "nativeSheetPxMin": 10,
+          "wholeLabelPxMin": 10,
+          "nativeSweepPointError": 8.038873388460929e-14,
+          "graph": [
+            298.3528,
+            127.14022399999999,
+            738.6472,
+            434.08832
+          ],
+          "overlap": {
+            "fullscreen-title": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-formula": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-controls": {
+              "apparatus": 0,
+              "text": []
+            },
+            "story-hud": {
+              "apparatus": 0,
+              "text": []
+            },
+            "sf-parameter-panel": {
+              "apparatus": 0,
+              "text": []
+            }
+          },
+          "overflow": [],
+          "labelCount": 32,
+          "ppm": 125.7984,
+          "graphSized": [
+            440.2944,
+            306.948096
+          ],
+          "captureCanvas": [
+            49,
+            49,
+            1281,
+            721
+          ]
+        },
+        "original": {
+          "file": "11-real-1280-reading.png",
+          "bytes": 421124,
+          "sha256": "b86ad6c35c85c8015b0dccb57ae37081039fff208b1f87c9e20b68b01570d0bc"
+        },
+        "formula": [
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a_{\\text{真}}=\\frac{mg+Mg\\sin\\theta-f}{M+m}"
+            ]
+          },
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a=\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}"
+            ]
+          }
+        ],
+        "chart": {
+          "t": 0,
+          "a": 0.7545454545454546,
+          "b": 0.7545454545454552
+        }
+      },
+      "after": {
+        "physical": {
+          "a": 0.7545454545454546,
+          "firstInterval": 0.018772727272727274,
+          "lastInterval": 0.056500000000000127,
+          "v0": 0.15,
+          "vEnd": 0.6027272727272728,
+          "fitF": 0.04725729928036964,
+          "fitA": -0.10169706468949369,
+          "F0": 0.06,
+          "sampleForces": [
+            0.098,
+            0.196,
+            0.294,
+            0.392,
+            0.49000000000000005,
+            0.588
+          ],
+          "measuredA": [
+            0.09268292682926829,
+            0.3238095238095237,
+            0.5441860465116282,
+            0.7545454545454552,
+            0.9555555555555557,
+            1.1478260869565218
+          ]
+        },
+        "visual": {
+          "nativeSheetPxMin": 10,
+          "wholeLabelPxMin": 10,
+          "nativeSweepPointError": 8.038873388460929e-14,
+          "graph": [
+            298.3528,
+            127.14022399999999,
+            738.6472,
+            434.08832
+          ],
+          "overlap": {
+            "fullscreen-title": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-formula": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-controls": {
+              "apparatus": 0,
+              "text": []
+            },
+            "story-hud": {
+              "apparatus": 0,
+              "text": []
+            },
+            "sf-parameter-panel": {
+              "apparatus": 0,
+              "text": []
+            }
+          },
+          "overflow": [],
+          "labelCount": 32,
+          "ppm": 125.7984,
+          "graphSized": [
+            440.2944,
+            306.948096
+          ],
+          "captureCanvas": [
+            49,
+            49,
+            1281,
+            721
+          ]
+        },
+        "original": {
+          "file": "12-real-ruler-moved-4cm.png",
+          "bytes": 422654,
+          "sha256": "634a16c2e6074dc65f24a21a7d696fd20054458b4980b237fa667cfee7cf807a"
+        },
+        "formula": [
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a_{\\text{真}}=\\frac{mg+Mg\\sin\\theta-f}{M+m}"
+            ]
+          },
+          {
+            "width": 216,
+            "scroll": 216,
+            "tex": [
+              "a=\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}"
+            ]
+          }
+        ],
+        "chart": {
+          "t": 0,
+          "a": 0.7545454545454546,
+          "b": 0.7545454545454552
+        }
+      },
+      "initial": null,
+      "unloaded": null,
+      "loaded": null
+    },
+    {
+      "label": "generated-stock-Story1",
+      "viewport": [
+        1024,
+        576
+      ],
+      "errors": [],
+      "outside": [],
+      "progress": "1/4",
+      "status": "FIRST_STOP",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    M: 0.4,\n    aDiff: 0.7545454545454552,\n    aTrue: 0.7545454545454546,\n    analyticA: -0.15,\n...\n      {\n+       x: 179.88235294117683,\n+       y: 52.62941176470615\n-       x: 193.54680000000002,\n-       y: 72.882264\n      },\n      {\n+       x: 503.1176470588232,\n+       y: 277.9705882352939\n-       x: 427.4532,\n-       y: 235.94844\n      }\n    ],\n    t: 0,\n    theta: 0,\n    zeroX: -0.8186985970004841\n\n    at story (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-r1.mjs:169:9)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-r1.mjs:110:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-r1.mjs:207:2",
+      "nativeStop": {
+        "file": "generated-stock-Story1-stop.png",
+        "bytes": 318224,
+        "sha256": "5efbd9396fc2f0691a7cc240713166b7cfab8cb535e6d7908c8b4ad2cd1e007f"
+      },
+      "events": [
+        [
+          "input",
+          "preset-select",
+          false,
+          null,
+          null,
+          null
+        ],
+        [
+          "pointerdown",
+          "btn-fullscreen-speech",
+          true,
+          null,
+          959.989990234375,
+          23.5
+        ],
+        [
+          "pointerup",
+          "btn-fullscreen-speech",
+          true,
+          null,
+          959.989990234375,
+          23.5
+        ],
+        [
+          "click",
+          "btn-fullscreen-speech",
+          true,
+          null,
+          959,
+          23
+        ],
+        [
+          "pointerdown",
+          "btn-toggle-story",
+          true,
+          null,
+          459.9700012207031,
+          545
+        ],
+        [
+          "pointerup",
+          "btn-toggle-story",
+          true,
+          null,
+          459.9700012207031,
+          545
+        ],
+        [
+          "click",
+          "btn-toggle-story",
+          true,
+          null,
+          459,
+          545
+        ],
+        [
+          "pointerdown",
+          "story-hud",
+          true,
+          null,
+          469.95001220703125,
+          494.6000061035156
+        ],
+        [
+          "pointerup",
+          "story-hud",
+          true,
+          null,
+          469.95001220703125,
+          494.6000061035156
+        ],
+        [
+          "click",
+          "story-hud",
+          true,
+          null,
+          469,
+          494
+        ],
+        [
+          "pointerdown",
+          "btn-toggle-story",
+          true,
+          null,
+          459.9700012207031,
+          545
+        ],
+        [
+          "pointerup",
+          "btn-toggle-story",
+          true,
+          null,
+          459.9700012207031,
+          545
+        ],
+        [
+          "click",
+          "btn-toggle-story",
+          true,
+          null,
+          459,
+          545
+        ],
+        [
+          "pointerdown",
+          "btn-exit-fullscreen-speech",
+          true,
+          null,
+          647.02001953125,
+          545
+        ],
+        [
+          "pointerup",
+          "btn-exit-fullscreen-speech",
+          true,
+          null,
+          647.02001953125,
+          545
+        ],
+        [
+          "click",
+          "btn-exit-fullscreen-speech",
+          true,
+          null,
+          647,
+          545
+        ]
+      ],
+      "before": null,
+      "after": null,
+      "initial": {
+        "physical": {
+          "a": 0.7545454545454546,
+          "firstInterval": 0.018772727272727274,
+          "lastInterval": 0.056500000000000127,
+          "v0": 0.15,
+          "vEnd": 0.6027272727272728,
+          "fitF": 0.04725729928036964,
+          "fitA": -0.10169706468949369,
+          "F0": 0.06,
+          "sampleForces": [
+            0.098,
+            0.196,
+            0.294,
+            0.392,
+            0.49000000000000005,
+            0.588
+          ],
+          "measuredA": [
+            0.09268292682926829,
+            0.3238095238095237,
+            0.5441860465116282,
+            0.7545454545454552,
+            0.9555555555555557,
+            1.1478260869565218
+          ]
+        },
+        "visual": {
+          "nativeSheetPxMin": 6,
+          "wholeLabelPxMin": 6,
+          "nativeSweepPointError": 1.1368683772161603e-13,
+          "graph": [
+            194.54680000000002,
+            149.88226400000002,
+            428.4532,
+            312.94844
+          ],
+          "overlap": {
+            "fullscreen-title": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-formula": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-controls": {
+              "apparatus": 0,
+              "text": []
+            },
+            "story-hud": {
+              "apparatus": 0,
+              "text": []
+            },
+            "sf-parameter-panel": {
+              "apparatus": 0,
+              "text": []
+            }
+          },
+          "overflow": [],
+          "labelCount": 32,
+          "ppm": 66.83039999999998,
+          "graphSized": [
+            233.90639999999996,
+            163.06617599999998
+          ],
+          "captureCanvas": [
+            1,
+            77,
+            691,
+            434
+          ]
+        },
+        "original": {
+          "file": "21-real-1024-generated-Story1.png",
+          "bytes": 214665,
+          "sha256": "264d1668906432f354b6d0c9bc5adc95cd5c7ca548161f9c549086ca0496e9f7"
+        },
+        "formula": [
+          {
+            "width": 283,
+            "scroll": 283,
+            "tex": [
+              "a_{\\text{真}}=\\frac{mg+Mg\\sin\\theta-f}{M+m}"
+            ]
+          },
+          {
+            "width": 283,
+            "scroll": 283,
+            "tex": [
+              "a=\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}"
+            ]
+          },
+          {
+            "width": 283,
+            "scroll": 283,
+            "tex": [
+              "a_{\\text{真}}=0.7545\\text{ m/s}^2"
+            ]
+          },
+          {
+            "width": 283,
+            "scroll": 283,
+            "tex": [
+              "a_{\\text{逐}}=0.7545\\text{ m/s}^2,\\;R^2=0.99887"
+            ]
+          }
+        ],
+        "chart": null
+      },
+      "unloaded": null,
+      "loaded": null
+    },
+    {
+      "label": "direct-UHD-native",
+      "viewport": [
+        3840,
+        2160
+      ],
+      "errors": [],
+      "outside": [],
+      "status": "WITNESSED",
+      "events": [
+        [
+          "input",
+          "preset-select",
+          false,
+          null,
+          null,
+          null
+        ],
+        [
+          "pointerdown",
+          "btn-fullscreen-speech",
+          true,
+          null,
+          3740.030029296875,
+          57.08000183105469
+        ],
+        [
+          "pointerup",
+          "btn-fullscreen-speech",
+          true,
+          null,
+          3740.030029296875,
+          57.08000183105469
+        ],
+        [
+          "click",
+          "btn-fullscreen-speech",
+          true,
+          null,
+          3740,
+          57
+        ]
+      ],
+      "before": null,
+      "after": null,
+      "initial": {
+        "physical": {
+          "a": 0.7545454545454546,
+          "firstInterval": 0.018772727272727274,
+          "lastInterval": 0.056500000000000127,
+          "v0": 0.15,
+          "vEnd": 0.6027272727272728,
+          "fitF": 0.04725729928036964,
+          "fitA": -0.10169706468949369,
+          "F0": 0.06,
+          "sampleForces": [
+            0.098,
+            0.196,
+            0.294,
+            0.392,
+            0.49000000000000005,
+            0.588
+          ],
+          "measuredA": [
+            0.09268292682926829,
+            0.3238095238095237,
+            0.5441860465116282,
+            0.7545454545454552,
+            0.9555555555555557,
+            1.1478260869565218
+          ]
+        },
+        "visual": {
+          "nativeSheetPxMin": 10,
+          "wholeLabelPxMin": 10,
+          "nativeSweepPointError": 4.547473508864641e-13,
+          "graph": [
+            855.9388,
+            587.133354,
+            2125.0612,
+            1471.89297
+          ],
+          "overlap": {
+            "fullscreen-title": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-formula": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-controls": {
+              "apparatus": 0,
+              "text": []
+            },
+            "story-hud": {
+              "apparatus": 0,
+              "text": []
+            },
+            "sf-parameter-panel": {
+              "apparatus": 0,
+              "text": []
+            }
+          },
+          "overflow": [],
+          "labelCount": 32,
+          "ppm": 362.60640000000006,
+          "graphSized": [
+            1269.1224000000002,
+            884.759616
+          ],
+          "captureCanvas": [
+            1,
+            122.65625,
+            2980,
+            2059.65625
+          ]
+        },
+        "original": {
+          "file": "31-real-3840-direct-fullscreen.png",
+          "bytes": 1390656,
+          "sha256": "b4a4bab438417158859988f4812e5498692b8e4bae82c355f65b6f5b0c0e8219"
+        },
+        "formula": [
+          {
+            "width": 811,
+            "scroll": 811,
+            "tex": [
+              "a_{\\text{真}}=\\frac{mg+Mg\\sin\\theta-f}{M+m}"
+            ]
+          },
+          {
+            "width": 811,
+            "scroll": 811,
+            "tex": [
+              "a=\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}"
+            ]
+          },
+          {
+            "width": 811,
+            "scroll": 811,
+            "tex": [
+              "a_{\\text{真}}=0.7545\\text{ m/s}^2"
+            ]
+          },
+          {
+            "width": 811,
+            "scroll": 811,
+            "tex": [
+              "a_{\\text{逐}}=0.7545\\text{ m/s}^2,\\;R^2=0.99887"
+            ]
+          }
+        ],
+        "chart": null
+      },
+      "unloaded": null,
+      "loaded": null
+    },
+    {
+      "label": "actual-native-svg-and-user-fixture",
+      "viewport": [
+        1280,
+        720
+      ],
+      "errors": [],
+      "outside": [],
+      "scene": {
+        "name": "exp-mechanics-error-lab-preset.json",
+        "file": "actual-user-scene-x01.json",
+        "bytes": 507,
+        "sha256": "5dc4949d49fa35cb6e4b96e7374efc3545fe915182b47c1c02110d9155f28a35"
+      },
+      "svg": {
+        "dl": {
+          "name": "exp-mechanics-error-lab-diagram.svg",
+          "file": "41-actual-af-worksheet.svg",
+          "bytes": 7246,
+          "sha256": "3e972028ce51936499aa5834da1e2ce4ea4cafac989a704629306b0eb39bfff8"
+        },
+        "native": {
+          "file": "42-actual-af-worksheet-native.png",
+          "bytes": 24033,
+          "sha256": "e1bc51177be9fc485b698023bf86b1e72121d342b4ae0f3fec040c3ba8a1275c"
+        },
+        "elements": {
+          "lines": [
+            {
+              "d": null,
+              "p": "122.772,290.751 129.391,288.423 136.011,286.103 142.631,283.792 149.251,281.489 155.871,279.196 162.491,276.911 169.11,274.635 175.73,272.367 182.35,270.108 188.97,267.857 195.59,265.615 202.21,263.381 208.83,261.156 215.449,258.939 222.069,256.73 228.689,254.529 235.309,252.336 241.929,250.152 248.549,247.975 255.169,245.807 261.788,243.647 268.408,241.494 275.028,239.349 281.648,237.213 288.268,235.084 294.888,232.963 301.507,230.849 308.127,228.743 314.747,226.645 321.367,224.555 327.987,222.472 334.607,220.396 341.227,218.328 347.846,216.267 354.466,214.214 361.086,212.168 367.706,210.13 374.326,208.099 380.946,206.075 387.566,204.058 394.185,202.048 400.805,200.045 407.425,198.05 414.045,196.062 420.665,194.08 427.285,192.106 433.904,190.138 440.524,188.177 447.144,186.224 453.764,184.277 460.384,182.336 467.004,180.403 473.624,178.476 480.243,176.556 486.863,174.643 493.483,172.736 500.103,170.836 506.723,168.942 513.343,167.055 519.963,165.175 526.582,163.3 533.202,161.433 539.822,159.571 546.442,157.716 553.062,155.867 559.682,154.025 566.301,152.189 572.921,150.359 579.541,148.535 586.161,146.717 592.781,144.906 599.401,143.1 606.021,141.301 612.64,139.507 619.26,137.72 625.88,135.939 632.5,134.163 639.12,132.394 645.74,130.63 652.36,128.872"
+            },
+            {
+              "d": "5,4",
+              "p": "122.772,284.831 641.768,129.745"
+            }
+          ],
+          "circles": [
+            [
+              "209.271",
+              "261.008",
+              "3.783",
+              "#111827"
+            ],
+            [
+              "295.77",
+              "232.68",
+              "3.783",
+              "#111827"
+            ],
+            [
+              "382.27",
+              "205.671",
+              "3.783",
+              "#111827"
+            ],
+            [
+              "468.769",
+              "179.889",
+              "3.783",
+              "#111827"
+            ],
+            [
+              "555.268",
+              "155.252",
+              "3.783",
+              "#111827"
+            ],
+            [
+              "641.768",
+              "131.687",
+              "3.783",
+              "#111827"
+            ],
+            [
+              "541.903",
+              "372.989",
+              "3.783",
+              "#111827"
+            ]
+          ],
+          "text": [
+            {
+              "text": "F=mg / N",
+              "x": 677.5170288085938,
+              "y": 274.36700439453125,
+              "w": 53.71337890625,
+              "h": 15
+            },
+            {
+              "text": "a / (m/s²)",
+              "x": 130.77200317382812,
+              "y": 52.36699676513672,
+              "w": 47.234375,
+              "h": 15
+            },
+            {
+              "text": "0",
+              "x": 119.77200317382812,
+              "y": 335.5090026855469,
+              "w": 6,
+              "h": 14
+            },
+            {
+              "text": "0.1",
+              "x": 203.53599548339844,
+              "y": 335.5090026855469,
+              "w": 15,
+              "h": 14
+            },
+            {
+              "text": "0.2",
+              "x": 291.8009948730469,
+              "y": 335.5090026855469,
+              "w": 15,
+              "h": 14
+            },
+            {
+              "text": "0.3",
+              "x": 380.0660095214844,
+              "y": 335.5090026855469,
+              "w": 15,
+              "h": 14
+            },
+            {
+              "text": "0.4",
+              "x": 468.3299865722656,
+              "y": 335.5090026855469,
+              "w": 15,
+              "h": 14
+            },
+            {
+              "text": "0.5",
+              "x": 556.594970703125,
+              "y": 335.5090026855469,
+              "w": 15,
+              "h": 14
+            },
+            {
+              "text": "0.6",
+              "x": 644.8599853515625,
+              "y": 335.5090026855469,
+              "w": 15,
+              "h": 14
+            },
+            {
+              "text": "-0.5",
+              "x": 94.69300842285156,
+              "y": 322.64801025390625,
+              "w": 19,
+              "h": 14
+            },
+            {
+              "text": "0",
+              "x": 107.69300079345703,
+              "y": 261.36700439453125,
+              "w": 6,
+              "h": 14
+            },
+            {
+              "text": "0.5",
+              "x": 98.69300842285156,
+              "y": 200.08599853515625,
+              "w": 15,
+              "h": 14
+            },
+            {
+              "text": "1",
+              "x": 107.69300079345703,
+              "y": 138.80499267578125,
+              "w": 6,
+              "h": 14
+            },
+            {
+              "text": "1.5",
+              "x": 98.69300842285156,
+              "y": 77.52400207519531,
+              "w": 15,
+              "h": 14
+            },
+            {
+              "text": "精确理论曲线",
+              "x": 184.8090057373047,
+              "y": 361.989013671875,
+              "w": 72.01564025878906,
+              "h": 14
+            },
+            {
+              "text": "OLS 直线拟合",
+              "x": 386.052001953125,
+              "y": 360.989013671875,
+              "w": 73.671875,
+              "h": 15
+            },
+            {
+              "text": "纸带测点",
+              "x": 554.0070190429688,
+              "y": 361.989013671875,
+              "w": 48.015625,
+              "h": 14
+            },
+            {
+              "text": "方点：CSV 对照样例（非已核实实测）",
+              "x": 284.49566650390625,
+              "y": 389.7380065917969,
+              "w": 206.140625,
+              "h": 15
+            }
+          ]
+        }
+      },
+      "status": "WITNESSED",
+      "events": [
+        [
+          "input",
+          "preset-select",
+          false,
+          null,
+          null,
+          null
+        ],
+        [
+          "pointerdown",
+          "btn-export-studio",
+          true,
+          null,
+          1123.969970703125,
+          23.5
+        ],
+        [
+          "pointerup",
+          "btn-export-studio",
+          true,
+          null,
+          1123.969970703125,
+          23.5
+        ],
+        [
+          "click",
+          "btn-export-studio",
+          true,
+          null,
+          1123,
+          23
+        ],
+        [
+          "pointerdown",
+          "tab-export-media",
+          true,
+          null,
+          730.0999755859375,
+          137
+        ],
+        [
+          "pointerup",
+          "tab-export-media",
+          true,
+          null,
+          730.0999755859375,
+          137
+        ],
+        [
+          "click",
+          "tab-export-media",
+          true,
+          null,
+          730,
+          137
+        ],
+        [
+          "pointerdown",
+          "btn-export-preset-json",
+          true,
+          null,
+          924.8200073242188,
+          447
+        ],
+        [
+          "pointerup",
+          "btn-export-preset-json",
+          true,
+          null,
+          924.8200073242188,
+          447
+        ],
+        [
+          "click",
+          "btn-export-preset-json",
+          true,
+          null,
+          924,
+          447
+        ],
+        [
+          "pointerdown",
+          "tab-export-svg",
+          true,
+          null,
+          323.3999938964844,
+          291
+        ],
+        [
+          "pointerup",
+          "tab-export-svg",
+          true,
+          null,
+          323.3999938964844,
+          291
+        ],
+        [
+          "click",
+          "tab-export-svg",
+          true,
+          null,
+          323,
+          291
+        ],
+        [
+          "pointerdown",
+          "btn-download-svg",
+          true,
+          null,
+          292.6400146484375,
+          208
+        ],
+        [
+          "pointerup",
+          "btn-download-svg",
+          true,
+          null,
+          292.6400146484375,
+          208
+        ],
+        [
+          "click",
+          "btn-download-svg",
+          true,
+          null,
+          292,
+          208
+        ]
+      ],
+      "before": null,
+      "after": null,
+      "initial": null,
+      "unloaded": null,
+      "loaded": null
+    }
+  ]
+}

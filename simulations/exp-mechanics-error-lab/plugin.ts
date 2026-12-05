@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { mechanicsErrorPresets } from './presets.js';
 import { afGeometry, graphItems, tapeGeometry, tapeY, type GraphRole } from './geometry.js';
 import {
@@ -14,6 +14,15 @@ import {
 // Preserve a common world transform for graph, paper tape and draggable ruler.
  // Compact labels reserve measured screen margins; the wide layout is unchanged.
 function compactPpm(width:number,height:number){return Math.max(8,Math.min((width-74)/3.8,(height-172)/2.44));}
+const underCompensatedStock=mechanicsErrorPresets.find(x=>x.id==='af-under-compensated-f-intercept')?.params;
+/** The active hanger control and ruler zero do not alter this same calibrated sweep. */
+function exactUnderLesson(params:MechanicsErrorParams):boolean{
+  return !!underCompensatedStock&&Object.entries(underCompensatedStock).every(([key,value])=>
+    key==='hangerMassKg'||params[key as keyof MechanicsErrorParams]===value);
+}
+function underIntercepts(s:MechanicsErrorState):string{
+  return '理论 F₀='+s.analyticInterceptF.toFixed(3)+' N（未采点） · OLS 外推 F='+s.interceptFitF.toFixed(4)+' N';
+}
 const paramSchema: readonly ParamFieldSpec<MechanicsErrorParams>[] = [
   {
     key: 'scenario',
@@ -132,7 +141,9 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     width: 760, height: 460,
     viewBox: {minX:-2.3,minY:-1.75,maxX:2.2,maxY:.92},
     title:'a-F 实验：精确理论、拟合与测点',
-    primitives:graphItems(state,params).map(i=>i.primitive)
+    primitives:[...graphItems(state,params).map(i=>i.primitive),...(exactUnderLesson(params)?[
+      {kind:'mathLabel' as const,x:0,y:.80,text:underIntercepts(state),align:'middle' as const,fontSize:13}
+    ]:[])]
   }),
   renderCanvas: (ctx,state,params,viewport,activeLayers) => {
     const m=createWorldMapper(viewport), toScreen=m.toScreen;
@@ -140,6 +151,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const ink=projector?'#172033':'#e2e8f0';
     const labels:CanvasLabel[]=[];
     const compact=viewport.width<600;
+    const lesson=exactUnderLesson(params);
+    const legible=lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:10;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
     // Measure the text actually painted, not a proxy based on string length.
     const compactText=(id:string,text:string,x:number,y:number,color=ink,size=11,align:CanvasTextAlign='center')=>{
@@ -155,8 +168,30 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     };
     const tapeTop=toScreen(0,tapeY+.14).y,graphBottom=toScreen(0,-1.10).y;
     const compactTape=activeLayers.has('tape'),compactGraph=!state.syntheticTapeOnly&&activeLayers.has('afCurve');
+    const edgeX=toScreen(-1.75,0).x,plotWidth=m.len(3.5),plotMid=edgeX+plotWidth/2;
+    const labelText=(idx:number,reading:number)=>'x'+idx+'='+reading.toFixed(2);
+    const lessonTape=lesson&&compactTape?tapeGeometry(state,params):undefined;
+    const widths=(items:readonly string[])=>{
+      ctx.save();ctx.font=legible+'px ui-sans-serif, system-ui';
+      const z=Math.max(...items.map(x=>ctx.measureText(x).width));ctx.restore();return z;
+    };
+    const legendT=['实线：理论','虚线：OLS','圆点：模拟逐差'] as const;
+    const readWidth=lessonTape?widths(lessonTape.dots.map(x=>labelText(x.index,x.reading))):0;
+    const legendTop=graphBottom+m.len(.085)+legible+6;
+    const csvTop=legendTop+legible+4;
+    const readTop=(state.csvOverlayPoints.length?csvTop:legendTop)+legible+6;
+    const readStep=legible+5;
+    const stockLegend=lesson&&!compact&&compactGraph&&
+      widths(legendT)+6<=plotWidth/3&&
+      (!state.csvOverlayPoints.length||widths(['方点：CSV 教学样例（非实测）'])+8<=plotWidth)&&
+      (state.csvOverlayPoints.length?csvTop:legendTop)+legible<=viewport.height-8;
+    // When seven physical cells cannot fit 12px labels, use a verified single
+    // readout band under the graph. The paper itself and its hit targets stay put.
+    const readAsBand=!!lessonTape&&stockLegend&&readWidth+6>plotWidth/7&&
+      readWidth+6<=plotWidth/4&&readTop+readStep+legible/2<=viewport.height-9;
     const put=(id:string,x:number,y:number,text:string,color=ink,font='11px ui-sans-serif, system-ui')=>{
-      const q=toScreen(x,y);labels.push({id,x:q.x,y:q.y,text,color,font});
+      const q=toScreen(x,y),r=lesson&&font==='11px ui-sans-serif, system-ui'?legible+'px ui-sans-serif, system-ui':font;
+      labels.push({id,x:q.x,y:q.y,text,color,font:r});
     };
     // Quantitative labels must never be moved by collision avoidance.
     const anchored=(x:number,y:number,text:string,align:CanvasTextAlign='center',size=10,color=ink)=>{
@@ -175,7 +210,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       ctx.strokeStyle='#334155';ctx.lineWidth=1;
       for(const t of g.ticks){
         line(t.x,tapeY+.12,t.x,tapeY+(t.major?-.015:.045));
-        if(t.major){if(compact){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,Number(t.reading.toPrecision(5)).toString(),q.x,q.y-4,ink,10);}else anchored(t.x,tapeY+.19,Number(t.reading.toPrecision(5)).toString()+' cm');}
+        if(t.major){if(compact){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,Number(t.reading.toPrecision(5)).toString(),q.x,q.y-4,ink,10);}else anchored(t.x,tapeY+.19,Number(t.reading.toPrecision(5)).toString()+' cm','center',legible);}
       }
       for(const d of g.dots){
         const q=toScreen(d.x,tapeY-.19);
@@ -183,7 +218,10 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         // Seven reading cells remain complete even when physical dots cluster.
         const cell=(3.5/g.dots.length),cx=-1.75+cell*(d.index+.5);
         const cellPx=Math.abs(toScreen(cx+cell,tapeY).x-toScreen(cx,tapeY).x);
-        if(!compact)anchored(cx,tapeY-.40,'x'+d.index+'='+d.reading.toFixed(2),'center',Math.min(10,Math.max(6,cellPx/6.2)));
+        if(!compact&&!readAsBand){
+          const cellSize=lesson&&readWidth+6<=cellPx?legible:Math.min(10,Math.max(6,cellPx/6.2));
+          anchored(cx,tapeY-.40,labelText(d.index,d.reading),'center',cellSize);
+        }
       }
       ctx.strokeStyle='#d97706';ctx.lineWidth=2;line(g.zeroX,tapeY+.14,g.zeroX,tapeY-.32);
       if(compact)compactText('tape-note','50 Hz · 每5点取样 · T=0.10 s · x/cm',viewport.width/2,tapeTop-23);
@@ -196,7 +234,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       put('tape-no-force',0,-.90,'不给定小车质量或受力 · 不生成 a-F 拟合');
     }else if(activeLayers.has('afCurve')){
       const colors:Record<GraphRole,string>={axis:ink,tick:ink,theory:projector?'#075985':'#38bdf8',fit:projector?'#6d28d9':'#c4b5fd',measured:projector?'#92400e':'#fbbf24',overlay:projector?'#be123c':'#f43f5e',legend:projector?'#92400e':'#fbbf24'};
-      graphItems(state,params,!compact).forEach(({role,primitive:p},idx)=>{
+      graphItems(state,params,!compact&&!stockLegend).forEach(({role,primitive:p},idx)=>{
         const color=colors[role];ctx.strokeStyle=color;ctx.fillStyle=color;
         ctx.lineWidth=role==='theory'?2.3:1.25;ctx.setLineDash('dashed' in p&&p.dashed?[5,4]:[]);
         if(p.kind==='line'||p.kind==='arrow'){
@@ -214,16 +252,28 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
           const a=toScreen(p.x,p.y+p.height);ctx.strokeRect(a.x,a.y,m.len(p.width),m.len(p.height));
          }else if(p.kind==='text'){
           if(compact){const q=toScreen(p.x,p.y);compactText('graph-tick-'+idx,p.text,q.x,q.y,color,10,p.align==='end'?'right':p.align==='start'?'left':'center');}
-          else anchored(p.x,p.y,p.text,p.align==='end'?'right':p.align==='start'?'left':'center',10,color);
+          else anchored(p.x,p.y,p.text,p.align==='end'?'right':p.align==='start'?'left':'center',legible,color);
         }
       });
       ctx.setLineDash([]);
+    }
+    if(stockLegend){
+      const legColors=projector?['#075985','#6d28d9','#92400e']:['#38bdf8','#c4b5fd','#fbbf24'];
+      legendT.forEach((text,i)=>compactText('under-legend-'+i,text,edgeX+plotWidth*(i+.5)/3,legendTop,legColors[i],legible));
+      if(state.csvOverlayPoints.length)compactText('under-csv','方点：CSV 教学样例（非实测）',plotMid,csvTop,
+        projector?'#be123c':'#f43f5e',legible);
+    }
+    if(readAsBand&&lessonTape){
+      for(const d of lessonTape.dots){
+        const row=Math.floor(d.index/4),col=d.index%4;
+        compactText('under-reading-'+d.index,labelText(d.index,d.reading),edgeX+plotWidth*(col+.5)/4,readTop+row*readStep,ink,legible);
+      }
     }
     if(compact){
       const mid=viewport.width/2;
       compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65);
       compactText('summary-acceleration',(state.syntheticTapeOnly?'a 指定=':'a 真=')+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²',mid,tapeTop-51);
-      if(!state.syntheticTapeOnly)compactText('summary-intercept','拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',mid,tapeTop-37);
+      if(!state.syntheticTapeOnly)compactText('summary-intercept',lesson?underIntercepts(state):'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',mid,tapeTop-37);
       if(compactGraph){
         const yAxis=toScreen(-1.75,.52);
         compactText('axis-y','a / (m/s²)',yAxis.x,yAxis.y-10,ink,10,'left');
@@ -236,11 +286,14 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         const rowTop=graphBottom+(compactGraph?63:19);
         for(const d of tapeGeometry(state,params).dots){
           const row=Math.floor(d.index/4),col=d.index%4;
-          compactText('reading-'+d.index,'x'+d.index+'='+d.reading.toFixed(2),viewport.width*(col+.5)/4,rowTop+row*14,ink,11);
+          compactText('reading-'+d.index,labelText(d.index,d.reading),viewport.width*(col+.5)/4,rowTop+row*14,ink,lesson?legible:11);
         }
       }
     }else{
-    labels.push({id:'mechanics-error-summary',x:viewport.width*.45,y:26,text:state.syntheticTapeOnly?'合成纸带 · 指定 a='+state.aTrueMps2.toFixed(4)+' m/s²':'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',color:ink,font:'bold 13px ui-sans-serif, system-ui'});
+    labels.push({id:'mechanics-error-summary',x:viewport.width*.45,y:26,text:state.syntheticTapeOnly?'合成纸带 · 指定 a='+state.aTrueMps2.toFixed(4)+' m/s²':
+      lesson?'a 真/逐差='+state.aTrueMps2.toFixed(4)+'/'+state.aDiffMeasuredMps2.toFixed(4)+' m/s² · '+underIntercepts(state):
+      'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',
+      color:ink,font:lesson?'bold '+Math.max(13,legible)+'px ui-sans-serif, system-ui':'bold 13px ui-sans-serif, system-ui'});
     }
     resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
     if(ctx.canvas?.dataset){if(compact)ctx.canvas.dataset.x01CompactLabels=JSON.stringify(compactBoxes);else delete ctx.canvas.dataset.x01CompactLabels;}
