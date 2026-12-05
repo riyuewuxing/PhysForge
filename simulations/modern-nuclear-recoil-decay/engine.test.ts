@@ -1,6 +1,6 @@
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
-import { modernNuclearRecoilDecayPlugin } from './plugin.js';
+import { modernNuclearRecoilDecayPlugin, generationCaptionAnchor, generationCaptionBaseline } from './plugin.js';
 import { nuclearRecoilPresets } from './presets.js';
 import {
   createInitialState,
@@ -159,4 +159,23 @@ it('exports the actual paused sample staircase, current marker and labeled axes'
   expect(ir.primitives.some(x=>x.kind==='circle'&&Math.abs(x.cx-wantX)<1e-12&&Math.abs(x.cy-wantY)<1e-12)).toBe(true);
   expect(ir.primitives.some(x=>x.kind==='text'&&x.text==='N/N₀')).toBe(true);
   expect(ir.primitives.some(x=>x.kind==='text'&&x.text==='N(t) = '+s.remainingCount+' / '+s.decayedFlags.length)).toBe(true);
+});
+
+
+it('centers abstract generation captions below the bar baseline at narrow and wide display scales',()=>{
+  for(const count of [9,12])for(let i=0;i<count;i++){
+    const anchor=generationCaptionAnchor(i,count);
+    expect(anchor.x).toBeCloseTo(-1.8+i*3.8/count+.05+(3.8/count-.1)/2,12);
+    expect(anchor.y).toBe(-1.1);
+  }
+  for(const ppm of [20,50,100,180]){
+    const bottom=100,ascent=12,mark=1;
+    const baseline=generationCaptionBaseline(bottom+.2*ppm,bottom,ascent,mark);
+    expect(baseline-ascent-bottom).toBeGreaterThanOrEqual(4);
+    expect(baseline).toBeGreaterThanOrEqual(bottom+.2*ppm);
+  }
+  const p=getPreset(3),st=createInitialState(p),ir=modernNuclearRecoilDecayPlugin.exportDiagramIR!(st,p);
+  for(const [i,g] of st.chainGenerations.entries()){
+    expect(ir.primitives).toContainEqual({kind:'text',...generationCaptionAnchor(i,st.chainGenerations.length),text:'G'+g.generation,align:'center'});
+  }
 });

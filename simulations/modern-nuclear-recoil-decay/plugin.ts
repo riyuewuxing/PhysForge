@@ -47,6 +47,14 @@ const paramSchema: readonly ParamFieldSpec<NuclearRecoilDecayParams>[] = [
 const RECOIL_LEGEND_POSITION={x:0.55,y:-1.43} as const;
 const RECOIL_EXPORT_BOUNDS={minX:-2.4,minY:-1.84,maxX:2.4,maxY:1.6} as const;
 
+export function generationCaptionAnchor(index:number,count:number) {
+  return {x:-1.8+(index+0.5)*3.8/count,y:-1.1};
+}
+
+export function generationCaptionBaseline(anchorY:number,barBottom:number,ascent:number,mark:number) {
+  return Math.max(anchorY,barBottom+ascent+4*mark);
+}
+
 function recoilScale(state: NuclearRecoilDecayState): number {
   return 1.2 / Math.max(1, ...state.recoil.emittedTrackCm.map(p => Math.hypot(p.x,p.y)),
     ...state.recoil.daughterTrackCm.map(p => Math.hypot(p.x,p.y)));
@@ -201,7 +209,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       const barW=3.8/state.chainGenerations.length;
       for(const [i,g] of state.chainGenerations.entries()){
         primitives.push({kind:'rect',x:-1.8+i*barW+.05,y:-.9,width:barW-.1,height:g.neutrons/maxN*1.55});
-        primitives.push({kind:'text',x:-1.8+i*barW+.05,y:-1.1,text:'G'+g.generation});
+        primitives.push({kind:'text',...generationCaptionAnchor(i,state.chainGenerations.length),text:'G'+g.generation,align:'center'});
       }
       primitives.push({kind:'text',x:0,y:1.05,text:'抽象代际期望（非时间轨迹）',align:'middle'});
     }
@@ -365,8 +373,13 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       ctx.fillRect(barTopLeft.x, barTopLeft.y, m.len(Math.max(0.04, barW - 0.1)), m.len(h));
       ctx.fillStyle = chainPaper?'#334155':'#e2e8f0';
       ctx.font = `${smallPx}px ui-sans-serif, system-ui`;
-      const label = m.toScreen(bx0 + idx * barW + 0.05, by0 - 0.04);
-      ctx.fillText(`G${g.generation}`, label.x, label.y);
+      const anchor = generationCaptionAnchor(idx,state.chainGenerations.length);
+      const label = m.toScreen(anchor.x,anchor.y);
+      const caption = `G${g.generation}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      const ascent = ctx.measureText(caption).actualBoundingBoxAscent || smallPx;
+      ctx.fillText(caption,label.x,generationCaptionBaseline(label.y,m.toScreen(0,by0).y,ascent,mark));
     });
     ctx.strokeStyle = 'rgba(148,163,184,0.35)';
     ctx.lineWidth = strokeScale;
