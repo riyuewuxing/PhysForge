@@ -18,3 +18,7 @@
 4. 每个独立模型完成就提交，更新状态与交接、尽可能推送本线独立分支；产品提交后记录其真实SHA，不制造频繁心跳提交。仅本线工作包，勿擅自扩大到其他项目。能继续的先做，遇阻切换独立任务，不长时间空等，不因一次PASS停止。最终列逐模型完成/部分/阻塞，给Sol可复验的证据和剩余。云端额度/时限/认证阻断前尽可能保存，状态 STOPPED，all_assigned_tasks_done 据实。
 ## Sol 追踪与交接
 新三线均为 ASSIGNED / NOT_OBSERVED，未代用户启动。开始、关键检查节点、结束前按真实 GitHub refs/状态/commit/diff/CI 查询；每条线状态文件记录 schema_version,agent,branch,task_id,status,updated_at_utc,latest_product_sha,last_evidence,completed,remaining,all_assigned_tasks_done,stop_reason,next_action。每完成独立模型增量更新。RUNNING仅最后自报，不把提交间隔视为停止；无远端或权限/证据不一致标UNKNOWN；仅有STOPPED或用户确认后评估交付与续派。若云端无法push，保留可应用patch/PR及产品SHA，明确未远端交付并通知用户；不能假定Sol能看到Codex云端内部工作区。Sol同步维护总账，复核实际产物后集成，独立施工不中断。严格155/258历史台账不因阶段完成提升。普通Chat不在消息结束后后台追踪。
+
+## 最新调度补录（覆盖上方初始等待条件）
+- B 已实际收到：HEAD cd0045963d66f92439571f983775176950c7732f，产品75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e，STOPPED，交接与状态可读；CL1/CL2 不再等待B。
+- 用户明确确认三条云端会话已启动。Sol Turn3实查三个远端分支均存在；CL1 HEAD 3e65d608 自报RUNNING，CL2/CL3目前仅共同基线可见，尚无已核状态文件。三线11模型独占不变，不重复派工。实际后续状态以各线最新状态/提交为准。
