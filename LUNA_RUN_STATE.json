@@ -12,7 +12,8 @@
     "N01/W02 browser matrix report at source SHA 03f8620586d7f2424fc2312404d1a3285844e0a0: 75 rows, 0 automated issues. Manual review found W02 invalid-status text inside the portrait tank; code and regression were corrected at 75eaaedf, but a post-fix screenshot was not captured.",
     "N02 and S01 reports each contain 15 rows and 0 automated issues; their reports record HEAD 14eb24379b727679dd964c464440b7e4ba5f5a42 while the modified working tree content was later committed in 03f8620586d7f2424fc2312404d1a3285844e0a0.",
     "W01/W02 dynamic-interaction audit: 19 rows, 0 issues; amplitude 0.60→0.65→0.60 and wavelengthCells 10→11→10 were reflected in rendered data; valid simulations advanced and the invalid W02 geometry stayed halted.",
-    "Corepack pnpm typecheck could not start because registry.npmjs.org DNS resolution returned ENOTFOUND; direct workspace checks passed earlier, with two pre-existing errors limited to untouched scripts test files."
+    "Corepack pnpm typecheck could not start because registry.npmjs.org DNS resolution returned ENOTFOUND; direct workspace checks passed earlier, with two pre-existing errors limited to untouched scripts test files.",
+    "A noninteractive push was attempted after the user requested publication. Git reported the configured git-credential-manager.exe path is missing; the operation was stopped without opening UI or retrying, and remote delivery was not confirmed."
   ],
   "completed": [
     "Read repository and batch handoff instructions.",
@@ -28,6 +29,6 @@
     "Complete final Sol integration acceptance."
   ],
   "all_assigned_tasks_done": false,
-  "stop_reason": "Manual stop requested by the user on 2026-12-05; current work was to be pushed before all assigned acceptance evidence was complete.",
-  "next_action": "If this work package is resumed, first capture and review the post-fix W02 invalid-overlap portrait screenshot at 390×844, then complete the missing final-SHA matrix and aggregate report."
+  "stop_reason": "Manual stop requested by the user on 2026-12-05 before all assigned acceptance evidence was complete; the noninteractive push was blocked by a missing credential-helper executable.",
+  "next_action": "If resumed after an existing noninteractive GitHub authorization is available, publish the local commits, then capture and review the post-fix W02 invalid-overlap portrait screenshot at 390×844 and complete the remaining final-SHA matrix."
 }
