@@ -67,3 +67,5 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+
+# R2: same production, exact stock typography regression expectation and altered-frequency negative control.
