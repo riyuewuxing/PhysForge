@@ -1,0 +1,82 @@
+name: "V4 X01 over-compensated: narrow actual ruler and force-axis ink"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-f-mechanics-over-compensated']
+    paths: ['.github/workflows/v4-x01-over-compensated-r3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-native-model-and-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify regular runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-over-compensated-r1
+          path: native-x01-over-r2-input
+          run-id: '47474008123'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-over-compensated-r2
+          path: native-x01-over-r2
+          run-id: '47474211734'
+          github-token: ${{ github.token }}
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Build the exact Pages candidate once
+        run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - name: Seal candidate Pages bits for non-repeated scoped readback
+        run: |
+          mkdir -p artifacts/v4-x01-over-ink-sealed
+          tar -C apps/web -czf artifacts/v4-x01-over-ink-sealed/dist.tgz dist
+          (cd artifacts/v4-x01-over-ink-sealed && sha256sum dist.tgz > SHA256SUMS)
+          printf '%s\n' "$GITHUB_SHA" > artifacts/v4-x01-over-ink-sealed/source.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-x01-over-ink-sealed
+          path: artifacts/v4-x01-over-ink-sealed/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export intact real user's portable file through production gate
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/v4-x01-over-compensated-r3
+          node apps/singlefile-exporter/export.mjs --preset-file native-x01-over-r2-input/actual-user-scene-x01-over.json --out artifacts/v4-x01-over-compensated-r3/x01-over-actual-user.html 2>&1 | tee artifacts/v4-x01-over-compensated-r3/export-file.log
+      - name: Native actual stock model visual, worksheet and true file origin
+        run: |
+          node --check scripts/dot-x01-over-compensated-r3.mjs
+          node scripts/dot-x01-over-compensated-r3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-x01-over-compensated-r3
+          path: artifacts/v4-x01-over-compensated-r3/
+          if-no-files-found: warn
+          retention-days: 30

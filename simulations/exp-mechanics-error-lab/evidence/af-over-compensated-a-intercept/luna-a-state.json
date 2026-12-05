@@ -1,5 +1,5 @@
 {
-  "status": "BASELINE_ORIGINALS_PINNED_R2_RUNNING",
+  "status": "R3_NARROW_INK_PENDING",
   "model": "exp-mechanics-error-lab",
   "preset": "af-over-compensated-a-intercept",
   "base": "4a716e089860c2135a6d8e115dbb1d4e555f8bd4",
@@ -53,5 +53,18 @@
     "artifact": 15913360761,
     "reason": "Shared artifact was wrapped dist.tgz and had not been extracted; stopped before browser. Actual same exact seal corrected in R1."
   },
-  "next": "R2 actual pressed button, native ordinary/direct and true custom user file; root owns independent stock Story2 host test."
+  "next": "Repair only affected exact-stock label anchors; keep before evidence and world state fixed. Shared Story fit root, no reload of SVG/file controls/UHD.",
+  "r2Readback": {
+    "actual": [
+      47474211734,
+      15912274944
+    ],
+    "crc": true,
+    "archive": "ec8dbf11ed0793e6b57dfdeae8946766de11f67fd1b44ff43d8d4e03ccff2257",
+    "actualSVG": "825d6e62d8e7bab36f1a75eb28fb47e84fb62ee19a1ae75a6742f6b6b3d1acf8",
+    "actualFile": "7362eacadae2ce41ff79ff5cac1fedfe2666d7c2c66d11ee1dcbed664226326c",
+    "testCount": 31,
+    "harnessFirstStop": "Comparison used old style-legend paths as physical curves; fullscreen exit next line not reached in R2 (R1 passed).",
+    "actualInkHolds": "5 ruler numeric+cm strings overlap by 2.56–7.38 CSS px on compact real file; 0.6 and F=mg/ N have 0.52/0.70 vertical box overlap at 1024 native direct/1280 actual file."
+  }
 }
