@@ -1539,3 +1539,21 @@ input[type="range"].pf-slider::-moz-range-thumb {
     font-size:14px;
   }
 }
+
+/* Keep the complete M11 readout inside the large classroom card without
+   reducing the accepted mathematical font sizes. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="mech-shm-resonance"] [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    padding-block:calc(6 * var(--pf-ref-unit));
+  }
+}
+/* The actual live cyclotron panel contains scientific-notation readouts.
+   The wider portrait lane is matched by the title's real available width. */
+@media (orientation:portrait) {
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="stse-em-devices-suite"]:has([data-testid="fullscreen-formula"] [data-formula-id="cyclotron-energy"]) [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    width:min(184px, 46vw);
+  }
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="stse-em-devices-suite"]:has([data-testid="fullscreen-formula"] [data-formula-id="cyclotron-energy"]) [data-testid="fullscreen-title"] {
+    max-width:calc(100% - min(184px, 46vw) - 108px) !important;
+  }
+}
