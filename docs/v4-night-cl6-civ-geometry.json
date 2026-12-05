@@ -1,0 +1,263 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "scope": "CIV",
+  "state": "SCOPED_EVIDENCE_NOT_STRICT",
+  "repo": "riyuewuxing/PhysForge",
+  "runner": "public ubuntu-latest",
+  "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "audit_sha": "17b05f2b1cf41b0e8c2095211c0cddf67943402b",
+  "run_id": 47539878192,
+  "job": {
+    "id": 145735515648,
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 15941345648,
+    "zip_sha256": "ef0888ea6b445aebbda04b45a766c0d78c69e116a729a4c16c2ddcc1949447f6",
+    "bytes": 12663621,
+    "report_sha256": "25ae1152cc4f605294a0f5c371099b0c85b49aec080b0395af1a1502ee62a9d5"
+  },
+  "current_browser": {
+    "verified_rows": 10,
+    "original_pngs": 30,
+    "reported_browser_probe_issues": 0,
+    "formula_tail_right_reached": 10,
+    "clipping_witnesses": [],
+    "geometry_rows": [
+      {
+        "preset": "ev-pure-em-regen-brake",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "ev-pure-em-regen-brake-1024x571-studio.png",
+            "labels": 11,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-pure-em-regen-brake-1024x571-stage.png",
+            "labels": 11,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "ev-pure-em-regen-brake",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "ev-pure-em-regen-brake-1280x720-studio.png",
+            "labels": 11,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-pure-em-regen-brake-1280x720-stage.png",
+            "labels": 11,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "ev-pure-em-regen-brake",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "ev-pure-em-regen-brake-1920x1080-studio.png",
+            "labels": 11,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-pure-em-regen-brake-1920x1080-stage.png",
+            "labels": 11,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "ev-blended-regen-mech",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "ev-blended-regen-mech-1024x571-studio.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-blended-regen-mech-1024x571-stage.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "ev-blended-regen-mech",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "ev-blended-regen-mech-1280x720-studio.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-blended-regen-mech-1280x720-stage.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "ev-blended-regen-mech",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "ev-blended-regen-mech-1920x1080-studio.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-blended-regen-mech-1920x1080-stage.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "ev-blended-regen-mech",
+        "viewport": "2560x1440",
+        "geometry": [
+          {
+            "file": "ev-blended-regen-mech-2560x1440-studio.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-blended-regen-mech-2560x1440-stage.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "ev-blended-regen-mech",
+        "viewport": "3840x2160",
+        "geometry": [
+          {
+            "file": "ev-blended-regen-mech-3840x2160-studio.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-blended-regen-mech-3840x2160-stage.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "ev-blended-regen-mech",
+        "viewport": "390x844",
+        "geometry": [
+          {
+            "file": "ev-blended-regen-mech-390x844-studio.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-blended-regen-mech-390x844-stage.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "ev-blended-regen-mech",
+        "viewport": "projector",
+        "geometry": [
+          {
+            "file": "ev-blended-regen-mech-projector-studio.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "ev-blended-regen-mech-projector-stage.png",
+            "labels": 12,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": null,
+            "tdseTraceCount": null
+          }
+        ]
+      }
+    ]
+  },
+  "verified_primary_archive_members": 29,
+  "primary_archive_id": 15940388200,
+  "decoded_prior_videos": [
+    "CL6_VIDEO artifacts/v4-night-cl6-CIV/ev-blended-regen-mech-1920x1080-motion.webm.ffprobe.json {'codec_name': 'vp8', 'width': 1452, 'height': 881, 'r_frame_rate': '1000/1', 'avg_frame_rate': '0/0', 'nb_read_frames': '153'}",
+    "CL6_VIDEO artifacts/v4-night-cl6-CIV/ev-pure-em-regen-brake-1920x1080-motion.webm.ffprobe.json {'codec_name': 'vp8', 'width': 1452, 'height': 881, 'r_frame_rate': '1000/1', 'avg_frame_rate': '0/0', 'nb_read_frames': '81'}"
+  ],
+  "reading": {
+    "desktop_contact_sha": "f955157f13bc472134e0ad943a7f9b81230acb985bed155e49a4a367177fca11",
+    "classroom_contact_sha": "58dd29536c47ebbaedcc86fcad88a916ee2ff78d38fa5eb6b4494920976417ba",
+    "human_review": "Viewed the two contact previews; this is not inspection of every native PNG or full review of each decoded motion clip. Portrait thumbnails in sheet can vertically exceed a tile; use original PNGs for portrait decisions. Canvas bounds are from native sizes, not thumbnail pixels."
+  },
+  "summary": "Only the two civilian links opened. The automotive work/heat/battery ledger and real non-reversing blended stopping event remain separately quantified. Generated mixed Story and mixed standalone are excluded. The shared portrait title is not a safe reason to change any model mode.",
+  "physical_device": "NOT_RUN",
+  "strict_status": "NOT_SIGNED"
+}

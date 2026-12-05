@@ -4,7 +4,7 @@
   "branch": "assist/v4-dot-overnight-cl6-teaching",
   "task_id": "PF-V4-NIGHT-CL6-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:04:39.076Z",
+  "updated_at_utc": "2026-12-05T16:08:42.838Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "product_state": "UNVERIFIED_SHARED_CANDIDATE",
   "last_evidence": [
@@ -49,33 +49,69 @@
       "archive_zip_sha256": "4683dc05d226483dee82fc27ad1f9885b4e5cd9c6fa96cbc497b8248c362f1f1",
       "receipt": "docs/v4-night-cl6-b5-primary.json",
       "conclusion": "red_primary_audit_valid_subresults"
+    },
+    {
+      "scope": "B5",
+      "run_id": 47539878192,
+      "job_id": 145735515662,
+      "artifact_id": 15941147108,
+      "archive_zip_sha256": "d3400743d4269470628020ffebaa5bf6cd345a6f39fbc18ab603e8c7ccaccf95",
+      "receipt": "docs/v4-night-cl6-b5-geometry.json",
+      "conclusion": "failure"
+    },
+    {
+      "scope": "C02",
+      "run_id": 47539878192,
+      "job_id": 145735515412,
+      "artifact_id": 15940812268,
+      "archive_zip_sha256": "b192dd58c67fd6edc2cb65b5353cf02b6bd74c56b033c9d30b7ec5a304ddaa85",
+      "receipt": "docs/v4-night-cl6-c02-geometry.json",
+      "conclusion": "success"
+    },
+    {
+      "scope": "C03",
+      "run_id": 47539878192,
+      "job_id": 145735515637,
+      "artifact_id": 15940308990,
+      "archive_zip_sha256": "33f931eb6b2c20fe5f2cbd5d24439e08d015758d158b414e8dcaad09cbef518f",
+      "receipt": "docs/v4-night-cl6-c03-geometry.json",
+      "conclusion": "success"
+    },
+    {
+      "scope": "CIV",
+      "run_id": 47539878192,
+      "job_id": 145735515648,
+      "artifact_id": 15941345648,
+      "archive_zip_sha256": "ef0888ea6b445aebbda04b45a766c0d78c69e116a729a4c16c2ddcc1949447f6",
+      "receipt": "docs/v4-night-cl6-civ-geometry.json",
+      "conclusion": "success"
     }
   ],
-  "completed": [],
-  "remaining": [
-    {
-      "model": "builder-custom-ode-lab",
-      "presets": 4
-    },
-    {
-      "model": "comp-chaos-normal-coriolis",
-      "presets": 3
-    },
+  "completed": [
     {
       "model": "comp-relativity-quantum-tunneling",
-      "presets": 3
+      "status": "SCOPED_EVIDENCE_WITH_PORTRAIT_FINDINGS"
     },
     {
       "model": "stse-em-launch-regen-brake",
-      "presets": 2,
-      "scope": "civilian regenerative braking only"
+      "status": "SCOPED_CIVILIAN_EVIDENCE_ONLY"
+    }
+  ],
+  "remaining": [
+    {
+      "model": "builder-custom-ode-lab",
+      "action": "B5 media density recovery only"
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "action": "C02 actual portrait legend overflow, exact public local correction"
     }
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Correct probe-only paint boundary, independently read four primary evidence ZIPs and verify member bytes/VP8 decoding; capture missing geometry/KaTeX only. Do not repeat previous scientific traces, SVG downloads, or standalone builds.",
+  "next_action": "Decode all original B5 VP8 files, recapture deficient clip only with same shared product. Then C02 model-local portrait legend adjustment and isolated exact build, preserving geometry/physics and using full-quality raw PNGs.",
   "watchdog": {
-    "check_after_utc": "2026-12-05T16:16:39.076Z",
-    "on_dependency_or_queue_delay": "retain primary evidence and exact failures; do not restart whole matrices for isolated gaps"
+    "check_after_utc": "2026-12-05T16:18:42.838Z",
+    "on_dependency_or_queue_delay": "retain exact primary and geometry evidence and continue independent C02 source review; never auto-resume after actual quota stop"
   }
 }

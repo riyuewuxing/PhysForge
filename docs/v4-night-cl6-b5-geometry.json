@@ -1,0 +1,392 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "scope": "B5",
+  "state": "SCOPED_EVIDENCE_NOT_STRICT",
+  "repo": "riyuewuxing/PhysForge",
+  "runner": "public ubuntu-latest",
+  "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "audit_sha": "17b05f2b1cf41b0e8c2095211c0cddf67943402b",
+  "run_id": 47539878192,
+  "job": {
+    "id": 145735515662,
+    "conclusion": "failure"
+  },
+  "artifact": {
+    "id": 15941147108,
+    "zip_sha256": "d3400743d4269470628020ffebaa5bf6cd345a6f39fbc18ab603e8c7ccaccf95",
+    "bytes": 19320316,
+    "report_sha256": "70846f9afca4f55407e9185a0a667cbb5f5f7d25f59baf078f8e8388b7b47113"
+  },
+  "current_browser": {
+    "verified_rows": 16,
+    "original_pngs": 50,
+    "reported_browser_probe_issues": 0,
+    "formula_tail_right_reached": 16,
+    "clipping_witnesses": [],
+    "geometry_rows": [
+      {
+        "preset": "harmonic-undamped",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "harmonic-undamped-1024x571-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "harmonic-undamped-1024x571-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "harmonic-undamped",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "harmonic-undamped-1280x720-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "harmonic-undamped-1280x720-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "harmonic-undamped",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "harmonic-undamped-1920x1080-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "harmonic-undamped-1920x1080-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "nonlinear-duffing-expr",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "nonlinear-duffing-expr-1024x571-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "nonlinear-duffing-expr-1024x571-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "nonlinear-duffing-expr",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "nonlinear-duffing-expr-1280x720-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "nonlinear-duffing-expr-1280x720-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "nonlinear-duffing-expr",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "nonlinear-duffing-expr-1920x1080-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "nonlinear-duffing-expr-1920x1080-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "nonlinear-duffing-expr",
+        "viewport": "2560x1440",
+        "geometry": [
+          {
+            "file": "nonlinear-duffing-expr-2560x1440-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "nonlinear-duffing-expr-2560x1440-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "nonlinear-duffing-expr",
+        "viewport": "3840x2160",
+        "geometry": [
+          {
+            "file": "nonlinear-duffing-expr-3840x2160-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "nonlinear-duffing-expr-3840x2160-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "nonlinear-duffing-expr",
+        "viewport": "390x844",
+        "geometry": [
+          {
+            "file": "nonlinear-duffing-expr-390x844-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "nonlinear-duffing-expr-390x844-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "nonlinear-duffing-expr",
+        "viewport": "projector",
+        "geometry": [
+          {
+            "file": "nonlinear-duffing-expr-projector-studio.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "nonlinear-duffing-expr-projector-stage.png",
+            "labels": 8,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "kepler-elliptical-orbit",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "kepler-elliptical-orbit-1024x571-studio.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "kepler-elliptical-orbit-1024x571-stage.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "kepler-elliptical-orbit",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "kepler-elliptical-orbit-1280x720-studio.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "kepler-elliptical-orbit-1280x720-stage.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "kepler-elliptical-orbit",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "kepler-elliptical-orbit-1920x1080-studio.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "kepler-elliptical-orbit-1920x1080-stage.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "lagrangian-driven-pendulum",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "lagrangian-driven-pendulum-1024x571-studio.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "lagrangian-driven-pendulum-1024x571-stage.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "lagrangian-driven-pendulum",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "lagrangian-driven-pendulum-1280x720-studio.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "lagrangian-driven-pendulum-1280x720-stage.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "lagrangian-driven-pendulum",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "lagrangian-driven-pendulum-1920x1080-studio.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "lagrangian-driven-pendulum-1920x1080-stage.png",
+            "labels": 10,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      }
+    ]
+  },
+  "verified_primary_archive_members": 57,
+  "primary_archive_id": 15940827818,
+  "decoded_prior_videos": [],
+  "reading": {
+    "desktop_contact_sha": "01a8e75b8c02b6ac25041e7f11e3606f8e0dbfd0d28705a0267c1a2058fccb80",
+    "classroom_contact_sha": "6d95194672b57d208533d6e0ad5bf9ddee8334754518873cd74decfe20070d02",
+    "human_review": "Viewed the two contact previews; this is not inspection of every native PNG or full review of each decoded motion clip. Portrait thumbnails in sheet can vertically exceed a tile; use original PNGs for portrait decisions. Canvas bounds are from native sizes, not thumbnail pixels."
+  },
+  "summary": "Axes/phase state were reunited in real renders; narrow title ellipsis appears shared. Prior harmonic video decodes 22 frames against the unchanged >=25 gate; remaining three original clips need decoder-only readback because that step stopped on the first failure.",
+  "physical_device": "NOT_RUN",
+  "strict_status": "NOT_SIGNED"
+}

@@ -1,0 +1,342 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "scope": "C02",
+  "state": "SCOPED_EVIDENCE_NOT_STRICT",
+  "repo": "riyuewuxing/PhysForge",
+  "runner": "public ubuntu-latest",
+  "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "audit_sha": "17b05f2b1cf41b0e8c2095211c0cddf67943402b",
+  "run_id": 47539878192,
+  "job": {
+    "id": 145735515412,
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 15940812268,
+    "zip_sha256": "b192dd58c67fd6edc2cb65b5353cf02b6bd74c56b033c9d30b7ec5a304ddaa85",
+    "bytes": 17506837,
+    "report_sha256": "e4520aa02850d8a1a337225d83cdfb48f4ce2dd5fd483d0df67007d0191b5940"
+  },
+  "current_browser": {
+    "verified_rows": 13,
+    "original_pngs": 40,
+    "reported_browser_probe_issues": 0,
+    "formula_tail_right_reached": 13,
+    "clipping_witnesses": [
+      {
+        "preset": "coriolis-rotating-disk",
+        "viewport": "390x844",
+        "original": "coriolis-rotating-disk-390x844-stage.png",
+        "paint_bbox_clipping": [
+          "同一长度比例 · 参考圆半径 1 m · 双系位置偏差 0.00e+0 m"
+        ],
+        "anchor_misses": 0
+      }
+    ],
+    "geometry_rows": [
+      {
+        "preset": "chaos-double-pendulum",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "chaos-double-pendulum-1024x571-studio.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "chaos-double-pendulum-1024x571-stage.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "chaos-double-pendulum",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "chaos-double-pendulum-1280x720-studio.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "chaos-double-pendulum-1280x720-stage.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "chaos-double-pendulum",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "chaos-double-pendulum-1920x1080-studio.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "chaos-double-pendulum-1920x1080-stage.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coupled-normal-modes-beat",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "coupled-normal-modes-beat-1024x571-studio.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coupled-normal-modes-beat-1024x571-stage.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coupled-normal-modes-beat",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "coupled-normal-modes-beat-1280x720-studio.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coupled-normal-modes-beat-1280x720-stage.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coupled-normal-modes-beat",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "coupled-normal-modes-beat-1920x1080-studio.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coupled-normal-modes-beat-1920x1080-stage.png",
+            "labels": 14,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coriolis-rotating-disk",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "coriolis-rotating-disk-1024x571-studio.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coriolis-rotating-disk-1024x571-stage.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coriolis-rotating-disk",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "coriolis-rotating-disk-1280x720-studio.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coriolis-rotating-disk-1280x720-stage.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coriolis-rotating-disk",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "coriolis-rotating-disk-1920x1080-studio.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coriolis-rotating-disk-1920x1080-stage.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coriolis-rotating-disk",
+        "viewport": "2560x1440",
+        "geometry": [
+          {
+            "file": "coriolis-rotating-disk-2560x1440-studio.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coriolis-rotating-disk-2560x1440-stage.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coriolis-rotating-disk",
+        "viewport": "3840x2160",
+        "geometry": [
+          {
+            "file": "coriolis-rotating-disk-3840x2160-studio.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coriolis-rotating-disk-3840x2160-stage.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coriolis-rotating-disk",
+        "viewport": "390x844",
+        "geometry": [
+          {
+            "file": "coriolis-rotating-disk-390x844-studio.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coriolis-rotating-disk-390x844-stage.png",
+            "labels": 6,
+            "potentialClips": [
+              "同一长度比例 · 参考圆半径 1 m · 双系位置偏差 0.00e+0 m"
+            ],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "coriolis-rotating-disk",
+        "viewport": "projector",
+        "geometry": [
+          {
+            "file": "coriolis-rotating-disk-projector-studio.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "coriolis-rotating-disk-projector-stage.png",
+            "labels": 6,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      }
+    ]
+  },
+  "verified_primary_archive_members": 45,
+  "primary_archive_id": 15940827863,
+  "decoded_prior_videos": [
+    "CL6_VIDEO artifacts/v4-night-cl6-C02/chaos-double-pendulum-1920x1080-motion.webm.ffprobe.json {'codec_name': 'vp8', 'width': 1920, 'height': 1080, 'r_frame_rate': '1000/1', 'avg_frame_rate': '0/0', 'nb_read_frames': '46'}",
+    "CL6_VIDEO artifacts/v4-night-cl6-C02/coriolis-rotating-disk-1920x1080-motion.webm.ffprobe.json {'codec_name': 'vp8', 'width': 1920, 'height': 1080, 'r_frame_rate': '1000/1', 'avg_frame_rate': '0/0', 'nb_read_frames': '84'}",
+    "CL6_VIDEO artifacts/v4-night-cl6-C02/coupled-normal-modes-beat-1920x1080-motion.webm.ffprobe.json {'codec_name': 'vp8', 'width': 1920, 'height': 1080, 'r_frame_rate': '1000/1', 'avg_frame_rate': '0/0', 'nb_read_frames': '60'}"
+  ],
+  "reading": {
+    "desktop_contact_sha": "c4c9856f457824100d3a5b1be8db96799212611a40e660598f2891e3af37001d",
+    "classroom_contact_sha": "bcbe9e82f05961f4e5fcab0a4a74a4d8786689ff848d734a2046321c44543e04",
+    "human_review": "Viewed the two contact previews; this is not inspection of every native PNG or full review of each decoded motion clip. Portrait thumbnails in sheet can vertically exceed a tile; use original PNGs for portrait decisions. Canvas bounds are from native sizes, not thumbnail pixels."
+  },
+  "summary": "Actual 390x844 direct Coriolis Canvas bottom scale/position-deviation line extends outside the Canvas. Max body anchors match. A narrow local line-wrap will be prepared and scoped; no scientific or host change authorized.",
+  "physical_device": "NOT_RUN",
+  "strict_status": "NOT_SIGNED"
+}

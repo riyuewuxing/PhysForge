@@ -1,0 +1,83 @@
+name: V4 night CL6 B5 exact media density recovery
+on:
+  push:
+    branches: ['assist/v4-dot-overnight-cl6-teaching']
+    paths:
+      - '.github/workflows/v4-night-cl6-b5-media.yml'
+      - 'scripts/v4-night-cl6-b5-media.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  b5-media:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Verify exact original B5 and shared CL1 ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          read_zip() {
+            local id="$1" sha="$2" out="$3" zip="$RUNNER_TEMP/$1.zip"
+            gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$id/zip" > "$zip"
+            printf '%s  %s\n' "$sha" "$zip" | sha256sum -c -
+            unzip -tq "$zip"
+            mkdir -p "$out"
+            unzip -q "$zip" -d "$out"
+          }
+          read_zip 15940551496 75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24 apps/web/dist
+          read_zip 15940827818 4683dc05d226483dee82fc27ad1f9885b4e5cd9c6fa96cbc497b8248c362f1f1 artifacts/cl6-b5-primary
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Confirm actual clip decoding and only resample insufficient originals
+        run: |
+          set -euo pipefail
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          if command -v google-chrome >/dev/null; then
+            export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+          node --check scripts/v4-night-cl6-b5-media.mjs
+          node scripts/v4-night-cl6-b5-media.mjs
+      - name: Keep original member hashes and any failure details
+        if: always()
+        run: |
+          set -euo pipefail
+          cd artifacts/v4-night-cl6-b5-media
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-night-cl6-b5-media
+          path: artifacts/v4-night-cl6-b5-media
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

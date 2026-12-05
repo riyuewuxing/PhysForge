@@ -1,0 +1,414 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "scope": "C03",
+  "state": "SCOPED_EVIDENCE_NOT_STRICT",
+  "repo": "riyuewuxing/PhysForge",
+  "runner": "public ubuntu-latest",
+  "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "audit_sha": "17b05f2b1cf41b0e8c2095211c0cddf67943402b",
+  "run_id": 47539878192,
+  "job": {
+    "id": 145735515637,
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 15940308990,
+    "zip_sha256": "33f931eb6b2c20fe5f2cbd5d24439e08d015758d158b414e8dcaad09cbef518f",
+    "bytes": 20882717,
+    "report_sha256": "9259576e6abe6898332c8c5feee92565bb6a24c09ac777a1d9a7df0c4f390c80"
+  },
+  "current_browser": {
+    "verified_rows": 14,
+    "original_pngs": 44,
+    "reported_browser_probe_issues": 0,
+    "formula_tail_right_reached": 14,
+    "clipping_witnesses": [
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "viewport": "390x844",
+        "original": "tdse-double-barrier-resonance-390x844-studio.png",
+        "paint_bbox_clipping": [
+          "−0.3872"
+        ],
+        "anchor_misses": 0
+      },
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "viewport": "390x844",
+        "original": "tdse-double-barrier-resonance-390x844-stage.png",
+        "paint_bbox_clipping": [
+          "一维含时薛定谔演化 · 512 节点 · ℏ=m=1（约化单位）",
+          "0.1371",
+          "0.3872",
+          "−0.3872",
+          "中心 E₀=2 · ⟨H离散⟩=1.98588 · σ=3.2 · 势场外缘 -2.94 / 2.94",
+          "左区 100%   中区 0%   右区 0%（占据概率，非即时 R/T）",
+          "有限盒反射边界；波包有动量展宽；边缘占据历史峰值 1.56e-17"
+        ],
+        "anchor_misses": 0
+      },
+      {
+        "preset": "minkowski-lorentz-twins",
+        "viewport": "390x844",
+        "original": "minkowski-lorentz-twins-390x844-studio.png",
+        "paint_bbox_clipping": [
+          "瞬时反向，忽略加速段；c=1 约化单位",
+          "两条世界线比较的是相同出发/重逢事件"
+        ],
+        "anchor_misses": 0
+      },
+      {
+        "preset": "minkowski-lorentz-twins",
+        "viewport": "390x844",
+        "original": "minkowski-lorentz-twins-390x844-stage.png",
+        "paint_bbox_clipping": [
+          "闵可夫斯基图 · x 与 ct 等比例",
+          "类时 · s²=16 · 跨系误差 0.00e+0",
+          "光锥斜率 ±1 · 虚线为等坐标投影/不变曲线"
+        ],
+        "anchor_misses": 0
+      }
+    ],
+    "geometry_rows": [
+      {
+        "preset": "tdse-sub-barrier-tunneling",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "tdse-sub-barrier-tunneling-1024x571-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-sub-barrier-tunneling-1024x571-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "tdse-sub-barrier-tunneling",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "tdse-sub-barrier-tunneling-1280x720-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-sub-barrier-tunneling-1280x720-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "tdse-sub-barrier-tunneling",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "tdse-sub-barrier-tunneling-1920x1080-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-sub-barrier-tunneling-1920x1080-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "tdse-double-barrier-resonance-1024x571-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-double-barrier-resonance-1024x571-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "tdse-double-barrier-resonance-1280x720-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-double-barrier-resonance-1280x720-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "tdse-double-barrier-resonance-1920x1080-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-double-barrier-resonance-1920x1080-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "viewport": "2560x1440",
+        "geometry": [
+          {
+            "file": "tdse-double-barrier-resonance-2560x1440-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-double-barrier-resonance-2560x1440-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "viewport": "3840x2160",
+        "geometry": [
+          {
+            "file": "tdse-double-barrier-resonance-3840x2160-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-double-barrier-resonance-3840x2160-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "viewport": "390x844",
+        "geometry": [
+          {
+            "file": "tdse-double-barrier-resonance-390x844-studio.png",
+            "labels": 22,
+            "potentialClips": [
+              "−0.3872"
+            ],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-double-barrier-resonance-390x844-stage.png",
+            "labels": 22,
+            "potentialClips": [
+              "一维含时薛定谔演化 · 512 节点 · ℏ=m=1（约化单位）",
+              "0.1371",
+              "0.3872",
+              "−0.3872",
+              "中心 E₀=2 · ⟨H离散⟩=1.98588 · σ=3.2 · 势场外缘 -2.94 / 2.94",
+              "左区 100%   中区 0%   右区 0%（占据概率，非即时 R/T）",
+              "有限盒反射边界；波包有动量展宽；边缘占据历史峰值 1.56e-17"
+            ],
+            "overlapCandidates": 4,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "viewport": "projector",
+        "geometry": [
+          {
+            "file": "tdse-double-barrier-resonance-projector-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          },
+          {
+            "file": "tdse-double-barrier-resonance-projector-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": 4
+          }
+        ]
+      },
+      {
+        "preset": "minkowski-lorentz-twins",
+        "viewport": "1024x571",
+        "geometry": [
+          {
+            "file": "minkowski-lorentz-twins-1024x571-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "minkowski-lorentz-twins-1024x571-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "minkowski-lorentz-twins",
+        "viewport": "1280x720",
+        "geometry": [
+          {
+            "file": "minkowski-lorentz-twins-1280x720-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "minkowski-lorentz-twins-1280x720-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "minkowski-lorentz-twins",
+        "viewport": "1920x1080",
+        "geometry": [
+          {
+            "file": "minkowski-lorentz-twins-1920x1080-studio.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "minkowski-lorentz-twins-1920x1080-stage.png",
+            "labels": 22,
+            "potentialClips": [],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      },
+      {
+        "preset": "minkowski-lorentz-twins",
+        "viewport": "390x844",
+        "geometry": [
+          {
+            "file": "minkowski-lorentz-twins-390x844-studio.png",
+            "labels": 22,
+            "potentialClips": [
+              "瞬时反向，忽略加速段；c=1 约化单位",
+              "两条世界线比较的是相同出发/重逢事件"
+            ],
+            "overlapCandidates": 0,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          },
+          {
+            "file": "minkowski-lorentz-twins-390x844-stage.png",
+            "labels": 22,
+            "potentialClips": [
+              "闵可夫斯基图 · x 与 ct 等比例",
+              "类时 · s²=16 · 跨系误差 0.00e+0",
+              "光锥斜率 ±1 · 虚线为等坐标投影/不变曲线"
+            ],
+            "overlapCandidates": 2,
+            "anchorMisses": 0,
+            "tdseTraceCount": null
+          }
+        ]
+      }
+    ]
+  },
+  "verified_primary_archive_members": 44,
+  "primary_archive_id": 15941101589,
+  "decoded_prior_videos": [
+    "CL6_VIDEO artifacts/v4-night-cl6-C03/tdse-double-barrier-resonance-1920x1080-motion.webm.ffprobe.json {'codec_name': 'vp8', 'width': 1920, 'height': 1080, 'r_frame_rate': '1000/1', 'avg_frame_rate': '0/0', 'nb_read_frames': '160'}",
+    "CL6_VIDEO artifacts/v4-night-cl6-C03/tdse-sub-barrier-tunneling-1920x1080-motion.webm.ffprobe.json {'codec_name': 'vp8', 'width': 1920, 'height': 1080, 'r_frame_rate': '1000/1', 'avg_frame_rate': '0/0', 'nb_read_frames': '181'}"
+  ],
+  "reading": {
+    "desktop_contact_sha": "3a13ae272c4a54609ee39eef08a4fbc948bca17777c6cbc5ac6cb98e0cb375f9",
+    "classroom_contact_sha": "4234ec4343f46822042178935c8a2c8200747f39350cd156d0e05a68f41b4699",
+    "human_review": "Viewed the two contact previews; this is not inspection of every native PNG or full review of each decoded motion clip. Portrait thumbnails in sheet can vertically exceed a tile; use original PNGs for portrait decisions. Canvas bounds are from native sizes, not thumbnail pixels."
+  },
+  "summary": "390x844 TDSE and Minkowski actual Canvas labels cross the local bounds, including left probability tick and long subtitles. See original files and exact strings; leave fit/working-lane and larger multi-plot remedy to Sol. No final pass.",
+  "physical_device": "NOT_RUN",
+  "strict_status": "NOT_SIGNED"
+}
