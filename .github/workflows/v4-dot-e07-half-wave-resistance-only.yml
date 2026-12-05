@@ -1,0 +1,53 @@
+name: V4 Dot Luna-B E07 actual R slider only, existing half-wave build
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e07-half-wave']
+    paths:
+      - '.github/workflows/v4-dot-e07-half-wave-resistance-only.yml'
+      - 'scripts/requalification-e07-half-wave-resistance-only.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-native-R:
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-e07-half-wave-exact-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47455623019
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Hosted Chromium and pinned runner CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          pnpm exec playwright install --with-deps chromium
+      - run: node scripts/requalification-e07-half-wave-resistance-only.mjs
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e07-half-wave-only-real-R
+          path: artifacts/e07-half-wave-only-R/
+          if-no-files-found: error
+          retention-days: 14
