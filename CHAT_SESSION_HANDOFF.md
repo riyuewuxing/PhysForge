@@ -264,3 +264,5 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 
 ### 簇009 Turn3 · S02内部标签与定向验收
 - 用户确认CL1/CL2/CL3均已启动；开工查三条目标远端ref尚不存在，执行器内部未直接观测，保留独占11模型，不重派。原B已补传HEAD cd0045963d66f92439571f983775176950c7732f、产品75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e、STOPPED交接已读；C原STOPPED仍有效。共同候选e293743fb2869f61a14ada5e40f74e7d6767a572；公开仓已核。优先S02内部标签，保持其他线边界。
+
+- Turn3增量：250881b6034759bd0b79103b64f2e0add2023111（cloud/v4-c009-t03-mhd-labels）基于e293743f，S02局部真实Canvas墨迹标签重新排布；run47521001178两job success、20/20定向、1/1坐标、typecheck/build，build artifact15933146016 ZIP659dc1b3e9dda522b647fbbd5d9d48a6547795fa895df96d9d80ffdadafef610；入口332006，index ec7ec7dfe153ca1270e6001e84e3ff451c2b3d9c86f57008f1ba5bf08b60faad，dist8cff0df8ffe2cc50fe417d7fb68a309469fe797a0707117afbc7bdb334855597，dist artifact15932986732。S02 30/30、97 PNG逐图SHA/ZIP CRC通过，artifact15932827726 ZIP82e99c6e018ce608904e3e74da9a8c5ff63656f160d004adab462069a5bd4c00；MHD 11次实绘检查/每次6标签15对净空，390全屏最小7.5px，电流轴与外负载墨迹差33.09px；原图实见修复，不改引擎。追加同dist独立四工况物理定向脚本2b70d897（cloud/v4-c009-t03-s02-physics），run47521459780已启动，未签。CL1远端3e65d608 RUNNING，CL2/3已见共同基线分支但未见状态文件；不重派。
