@@ -1,4 +1,4 @@
-name: V4 E09 read actual live numbers, charge and uPlot at the same RAF
+name: V4 E09 real corrected uptake and live meter sync
 on:
   push:
     branches: ['cloud/v4-dot-e09-damped-story']

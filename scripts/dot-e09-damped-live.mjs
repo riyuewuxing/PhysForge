@@ -35,6 +35,6 @@ try{
  }
  r.live={n:rows.length,range:[rows[0].s.t,rows.at(-1).s.t],math,roundedMisses,domLag:Math.max(...rows.map(x=>Math.abs(x.s.t-x.dom))),chartLag:Math.max(...rows.map(x=>Math.abs(x.s.t-x.plot)))};
  const png=await p.screenshot({path:out+'/01-current-real-workbench-held.png'});r.png=createHash('sha256').update(png).digest('hex');
- assert.ok(rows.length>55&&math<1e-8);assert.deepEqual(r.errors,[]);
+ assert.ok(rows.length>55&&math<1e-8&&roundedMisses===0&&r.live.domLag<1e-8&&r.live.chartLag<1e-8);assert.deepEqual(r.errors,[]);
 }catch(e){r.fail=String(e.stack??e);process.exitCode=1;}
 finally{await b?.close();if(sv)await new Promise(r=>sv.server.close(r));fs.writeFileSync(out+'/report.json',JSON.stringify(r,null,2));}
