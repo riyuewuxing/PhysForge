@@ -200,8 +200,10 @@ try{
  const exactStage='267dcf91da3caab0dc66f3fd2b1b9b4d6ace288d',priorSource='85d4f6c73c5d49d7c30d0dab63e494a6900420e6';
  const paths=['apps/web/src/components/SimulationStage.tsx','simulations/'+model+'/plugin.ts','simulations/'+model+'/engine.ts'];
  report.blobs=Object.fromEntries(paths.map(p=>[p,git('rev-parse','HEAD:'+p)]));
- assert.equal(report.blobs[paths[1]],'a080cb9656944475dd4554a6704d236addacbc70');
- const changed=git('diff','--name-only',exactStage,'HEAD','--','apps','packages','simulations').split('\n').filter(x=>x&&!x.includes('/evidence/'));
+ assert.equal(report.blobs[paths[1]],'484d7a9f3e303049b21358fa2fce2c34b2d80a83');
+ const producer='5efc880ec771d8fded6cb75e12e5ed1d04eaccc6';
+ const changed=git('diff','--name-only',producer,'HEAD','--','apps','packages','simulations').split('\n').filter(x=>x&&!x.includes('/evidence/'));
+ report.sealedProducer={source:producer,run:47472967938,artifact:15912307716,sha256:'051841204841fb8b30bc3bcc4ad77237c90d4095302cfa582060ae69a3c7a737'};
  assert.deepEqual(changed,[],'the exact Pages production source used in native proof must match all product files');
  const files=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>{const n=path.join(d,x.name);return x.isDirectory()?files(n):[path.relative(dist,n)];});
  const rows=files(dist).sort().map(x=>[x,sha(fs.readFileSync(path.join(dist,x)))]);

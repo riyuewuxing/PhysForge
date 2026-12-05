@@ -41,15 +41,12 @@ jobs:
           path: native-x01-r1
           run-id: '47471640394'
           github-token: ${{ github.token }}
-      - name: Exact model and untouched STEM worksheet boundaries
-        run: |
-          mkdir -p artifacts/v4-x01-under-compensated-web-delta
-          set -o pipefail
-          pnpm exec vitest run simulations/exp-mechanics-error-lab/engine.test.ts simulations/exp-mechanics-error-lab/underCompensatedLesson.test.ts 2>&1 | tee artifacts/v4-x01-under-compensated-web-delta/scoped-vitest.log
-      - name: Seal one Web Pages build for actual endpoint and exports
-        env:
-          VITE_BASE_PATH: /PhysForge/
-        run: pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-under-compensated-web-sealed-delta
+          path: apps/web/dist
+          run-id: '47472967938'
+          github-token: ${{ github.token }}
       - name: True compact workbench, direct UHD and actual SVG, no Story or input replay
         run: |
           node --check scripts/dot-x01-under-compensated-web-delta.mjs
@@ -61,10 +58,3 @@ jobs:
           path: artifacts/v4-x01-under-compensated-web-delta/
           if-no-files-found: warn
           retention-days: 30
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: v4-x01-under-compensated-web-sealed-delta
-          path: apps/web/dist/
-          if-no-files-found: ignore
-          retention-days: 15

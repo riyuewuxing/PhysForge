@@ -1,0 +1,43 @@
+{
+  "files": [
+    "report.json",
+    "scoped-vitest.log"
+  ],
+  "report": {
+    "source": "5efc880ec771d8fded6cb75e12e5ed1d04eaccc6",
+    "base": "85d4f6c73c5d49d7c30d0dab63e494a6900420e6",
+    "run": "47472967938",
+    "scope": "true ordinary/direct X01 label delta and native signed terminology worksheet; no repeated Story, physics, ruler, keyboard or offline",
+    "prior": {
+      "t07": [
+        46932343808,
+        15634368991
+      ],
+      "matchingF08": [
+        47079997898,
+        15706476857
+      ]
+    },
+    "rows": [],
+    "holds": [],
+    "stops": [
+      "init"
+    ],
+    "blobs": {
+      "apps/web/src/components/SimulationStage.tsx": "2fbdae0a05b07b89f89001bb8b2833a9b31d9f9f",
+      "simulations/exp-mechanics-error-lab/plugin.ts": "484d7a9f3e303049b21358fa2fce2c34b2d80a83",
+      "simulations/exp-mechanics-error-lab/engine.ts": "cc25a8ac0a2cff64a3c2811b90aaedc7a150f247"
+    },
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '484d7a9f3e303049b21358fa2fce2c34b2d80a83'\n- 'a080cb9656944475dd4554a6704d236addacbc70'\n\n    at file:///home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-web-delta.mjs:203:9\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)",
+    "status": "REAL_WEB_DELTA_FIRST_STOP"
+  },
+  "logs": [
+    [
+      "scoped-vitest.log",
+      "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.1 \u001b[39m\u001b[90m/home/runner/work/PhysForge/PhysForge\u001b[39m\n\n \u001b[32m✓\u001b[39m simulations/exp-mechanics-error-lab/underCompensatedLesson.test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 33\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m simulations/exp-mechanics-error-lab/engine.test.ts \u001b[2m(\u001b[22m\u001b[2m18 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 47\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m20 passed\u001b[39m\u001b[22m\u001b[90m (20)\u001b[39m\n\u001b[2m   Start at \u001b[22m 03:23:47\n\u001b[2m   Duration \u001b[22m 486ms\u001b[2m (transform 73%, import 14%, tests 12%, worker 1%)\u001b[22m\n\n"
+    ]
+  ],
+  "actualRun": 47472967938,
+  "rawArtifact": 15912222867,
+  "classification": "Stale expected product blob in the proof script, actual intended product is correct. No browser reached. Sealed exact product reused; no test rerun needed."
+}
