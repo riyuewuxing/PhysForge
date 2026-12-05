@@ -1,0 +1,54 @@
+name: "V4 M08 initial release: true preset Story6, force clock and files"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m08-initial-release']
+    paths: ['.github/workflows/v4-m08-initial-release-luna-a-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m08-initial-release-originals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install runner CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m08-tangent-exact-dist
+          path: apps/web/dist
+          run-id: '47462995965'
+          github-token: ${{ github.token }}
+      - name: Read exact sealed Pages build with real initial-release controls, no prior motion clip replay
+        run: |
+          node --check scripts/dot-m08-spring-initial-release-r1.mjs
+          node scripts/dot-m08-spring-initial-release-r1.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-initial-release-native-r1
+          path: artifacts/v4-m08-initial-release-r1/
+          if-no-files-found: warn
+          retention-days: 30
