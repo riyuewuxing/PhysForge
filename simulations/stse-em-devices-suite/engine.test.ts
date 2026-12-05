@@ -3,7 +3,7 @@ import { stepBorisPusher } from '@physforge/physics-core';
 import { describe, expect, it } from 'vitest';
 import { stseEmDevicesSuitePlugin } from './plugin.js';
 import { emDevicesPresets } from './presets.js';
-import { getDeviceSchematic, deviceClassroomGeometry, deviceDiagramPoint, deeOutline } from './deviceGeometry.js';
+import { getDeviceSchematic, deviceClassroomGeometry, deviceDiagramPoint, deeOutline, placeMhdLoadCaption, placeMhdDuctCaption } from './deviceGeometry.js';
 import { getCyclotronPlan,sampleCyclotron,cyclotronHistory,C_LIGHT,CYCL_DISPLAY_RADIUS } from './cyclotronFlight.js';
 import { BEAM_LENGTH_M,RIGHT_X,SELECTOR_HALF_GAP,beamScale,sampleBeamFlight } from './particleFlight.js';
 import {
@@ -268,4 +268,20 @@ it('derives camera domain from the real apparatus, cues, captions and finite par
       s=stepEmDevices(s,p,.3).nextState;
     }
   }
+});
+
+it('separates MHD annotations at the measured compact layout without shrinking the font',()=>{
+  const load={left:24,right:24,ascent:10,descent:3},duct={left:36,right:36,ascent:10,descent:3};
+  const l=placeMhdLoadCaption({x:156,y:541},load,{arrowY:532.5,loadTop:549,loadBottom:562,leadRight:112,upperTerminalLeft:173,gap:4});
+  expect(l.y-load.ascent).toBeGreaterThanOrEqual(566);
+  expect(l.x-load.left).toBeGreaterThanOrEqual(116);
+  expect(l.x+load.right).toBeLessThanOrEqual(169);
+  const d=placeMhdDuctCaption({x:156,y:683},duct,{ductLeft:73,electrodeBottom:667,terminalLeft:173,terminalBottom:684,terminalBaseline:681,gap:3});
+  expect(d.x-duct.left).toBeGreaterThanOrEqual(76);
+  expect(d.x+duct.right).toBeLessThanOrEqual(170);
+  expect(d.y-duct.ascent).toBeGreaterThanOrEqual(670);
+  // Wider reference view has sufficient space for the existing centered captions.
+  const wide=placeMhdLoadCaption({x:327,y:157},load,{arrowY:145,loadTop:176,loadBottom:200,leadRight:246,upperTerminalLeft:372,gap:4});
+  expect(wide.x).toBe(327);expect(wide.y-load.ascent).toBeGreaterThanOrEqual(149);
+  expect(wide.y+load.descent).toBeLessThanOrEqual(172);
 });
