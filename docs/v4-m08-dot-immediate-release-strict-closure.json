@@ -1,0 +1,50 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-spring-separation",
+  "preset": "spring-initial-release",
+  "source": "f148f0b59c2ab695994dcd81062fdc093b3f13f1",
+  "canonicalBase": "ec1903268719b2f3cf4bea70be2df315543bfff0",
+  "localCheckpoint": "2a57ad4896a11a68503bf11ae4d85b965c111050",
+  "evidence": [
+    {
+      "run": 47347270427,
+      "id": 15847168820,
+      "scope": "verified original true related motion and event frames",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847168820"
+    },
+    {
+      "run": 47463632187,
+      "id": 15907997566,
+      "scope": "sealed exact input/transport and actual 0.4/0.5/0.6 boundary, true early step and offline exercise",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47463632187/artifacts/15907997566"
+    },
+    {
+      "run": 47464162590,
+      "id": 15908417580,
+      "scope": "true 1280/4K/file formulas and local worksheet proof",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47464162590/artifacts/15908417580"
+    },
+    {
+      "run": 47464498994,
+      "id": 15907653785,
+      "scope": "real print slight caption displacement, exact byte-identical free SVG and PNG",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47464498994/artifacts/15907653785"
+    },
+    {
+      "run": 47464723511,
+      "id": 15908539689,
+      "scope": "exact combined Stage6 and actual three-clock short moving history",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47464723511/artifacts/15908539689"
+    }
+  ],
+  "checks": {
+    "A": "At true t=0 the unconstrained hypothetical N_req is −2N (infeasible), actual adjacent force is 0N; opening gap starts from zero, with no repulsive impulse added at an invented event. .5m boundary and .6m coupled control verified separately.",
+    "B": "92 native Story6 states fore/after t=1.1; the two physical blocks stay in view with no hiding in the right formula. Cameras follow growing bounds rather than inventing terminal event. Observed one-step camera movement <2.64px and actual gap11.9392m at t1.5625.",
+    "C": "Formula real1280/4K and actual file expose both a values and distinguish hypothetical from real force. True SVG moved only original length caption y at t0, min measured clearance6.123px. Free SVG/PNG byte exact to validated product proof.",
+    "D": "Existing native historical reference animation and real boundary/control artifacts reuse; actual latest measured t>1.5s still separates. No additional contact or terminal manufactured.",
+    "E": "79 matched true changing live states; Canvas/meter/plot max lag 0s, display a1 error .000491901 or less.",
+    "F": "Force never negative in real contact, gap increases; observer exact directional separation and measured analytic root.",
+    "G": "Native true compact controls and true isolated actual .100s positive gap about .016m, with offline reset; real worksheet lever and source coordinates maintained. No external hardware/BYOK/L3 asserted."
+  },
+  "strictAfter": 127
+}
