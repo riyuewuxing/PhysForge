@@ -7,7 +7,7 @@ Status: **RUNNING** · Task: `PF-V4-CL2-WAVE-EM-20261205`
 - Repository: `riyuewuxing/PhysForge` (GitHub metadata verified `public`).
 - Branch: `assist/v4-cloud-luna-2-wave-em`.
 - Shared integration baseline: `e293743fb2869f61a14ada5e40f74e7d6767a572`.
-- Current product SHA: `0604fa7be70309f3658ef1ad520cd138c3dd810b` (W02 and E07 accepted; remaining model work continues on this head).
+- Current branch head: `d74291e14dcabd2f37f572e0e5f9b6157d83dd4a` (W01 targeted run 47537776997 is in progress; acceptance pending). Latest accepted E08 product SHA: `f40d4264ff9d87148a01015baad5f0bf475e0246`.
 - Product sources stay inside the owned model directories: W01 `wave-vibration-coupling`, W02 `wave-2d-ripple-fdtd`, E07 `em-ac-generator-rms`, and E08 `em-transformer-grid`.
 - The isolated workflow runs only on this branch, checks the public repository guard, uses `ubuntu-latest`, and keeps generated screenshots/reports in Actions artifacts. It does not deploy or publish the application.
 
@@ -27,17 +27,21 @@ Test, build, browser, and screenshot evidence will be tied to actual source SHA 
 
 | Model | Product change | Targeted tests | Five-environment visuals | Dynamic / Story / direct speech | Status |
 |---|---|---|---|---|---|
-| W01 | No B production edit reported; final model audit pending | NOT_RUN | NOT_RUN | NOT_RUN | OPEN |
+| W01 | Retarded-time and signed-interference equations stacked; assertion coverage added for Doppler conditions, standing nodes, traveling slope, and live formulas | Corrected source `d74291e14dcabd2f37f572e0e5f9b6157d83dd4a`, public run 47537776997 in progress. Earlier candidate `985da2e` run 47537374009 failed at the targeted test step before build/audit. | Pending corrected run and manual review of all 13 390×844 DPR2 captures | Pending corrected run | RUNNING |
 | W02 | B invalid-overlap label/physical-request-boundary patch; stacked formula layout and presentation regression coverage | 31 assertions PASS | 30/30 workbench rows PASS; formula and layout issues 0 | 6/6 direct speech, 6/6 Story, dynamic drag plus live ripple pixels PASS; invalid 20/14 configuration remained at t=0 | PASS |
 | E07 | C-owned formula and engine coverage; responsive portrait stack places generator above the readable voltage/power plot | 28 assertions PASS | 30/30 workbench rows PASS; all six 390×844 DPR2 captures manually reviewed, portrait labels/readouts separated | 6/6 direct speech, 6/6 Story, interaction row PASS | PASS |
-| E08 | C formula/readability patch to port; portrait grid/multi-tap collisions still require a fix | NOT_RUN | NOT_RUN | NOT_RUN | OPEN |
+| E08 | Portrait adjustment rail reserved as a fixed label obstacle; full control value and range retained with unambiguous guidance | 19 model assertions PASS | 35/35 workbench rows PASS; all seven 390×844 DPR2 preset captures manually reviewed | 7/7 direct speech, 7/7 Story, 1 parameter interaction PASS | PASS |
 
 W02 acceptance is tied to product SHA `91b7efd4271042f20911dffae7dcf179bcf6791f`, public Actions run `47525907585`, and artifact `15935034438`. Manually reviewed the 390×844 DPR2 invalid-overlap interaction capture: the warning is positioned above the tank, requested width/separation remain unchanged, and the time readout is `t = 0.00 s`; direct-speech and Story captures were also reviewed. All W02 automated row/error counts were zero.
 
 E07 acceptance is tied to product SHA `0604fa7be70309f3658ef1ad520cd138c3dd810b`, public Actions run `47527852405`, and artifact `15935374527`. The first real mobile screenshots showed overlaps that the audit did not flag; the portrait-only model layout was changed and all six new 390×844 DPR2 screenshots were manually reviewed. The generator and magnetic labels sit above the waveform and its full voltage/power readouts; synthetic waveform labels and the duty rail have separate rows. Text size and physical values were retained. All 28 tests and browser counts passed with zero issues.
 
+E08 acceptance is tied to product SHA `f40d4264ff9d87148a01015baad5f0bf475e0246`, public Actions run `47537142281`, and artifact `15939488515`. The first genuine phone screenshots showed the adjustment track crossing its guidance. The portrait renderer now reserves the track as a fixed label obstacle; its actual hit row, displayed model parameter and full range remain intact. All seven 390×844 DPR2 presets were manually reviewed after the correction, as were direct speech and Story. All 19 model assertions, 35/35 workbench rows, 7/7 direct-speech rows, 7/7 Story rows, and the interaction row passed with zero invalid configurations, browser issues or errors. The Story shared host title remains clipped at the top edge; the model-owned content is visible and the host is outside this branch's allowed files.
+
+W01 source changes are in candidate SHA `d74291e14dcabd2f37f572e0e5f9b6157d83dd4a`. The first run `47537374009` failed during the model test step before build/browser audit; its corrected assertion has been pushed and run `47537776997` is in progress. No W01 acceptance is claimed yet.
+
 ## Remaining
 
-1. Port only E08's owned model/test changes from the stopped product and fix its observed portrait grid/multi-tap collisions without altering other models or common UI.
-2. Complete W01/W02 dynamic interactions, all presets, direct speech, Story, five environments, formula rendering, and all four models' scientific correctness checks.
-3. Run a final four-model matrix on final product code; manually review captured screens; update `LUNA_CLOUD_2_RUN_STATE.json` after each model and finish with `STOPPED`, actual final product SHA, evidence IDs, and remaining items.
+1. Finish corrected W01 tests and review all 13 phone captures, direct speech, Story, five environments, and live interaction.
+2. Run the final four-model matrix on final product code; manually review captured screens and scientific-correctness evidence.
+3. Update `LUNA_CLOUD_2_RUN_STATE.json` after each accepted model and finish with `STOPPED`, actual final product SHA, evidence IDs, and any host-scope visual remainder.
