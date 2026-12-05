@@ -164,7 +164,7 @@ if(process.env.GITHUB_ACTIONS==='true'){
   assert.equal(build.source,expected,'wrong product source');
   if(expected!==sourceSha){
     assert.equal(git('merge-base',expected,sourceSha),expected);
-    const allow=new Set(['scripts/ui-reference-gemini-integrated-audit.mjs','.github/workflows/v4-batch-a-camera-recheck.yml','.github/workflows/v4-c009-t02-s02-token-recheck.yml']);
+    const allow=new Set(['scripts/ui-reference-gemini-integrated-audit.mjs','.github/workflows/v4-batch-a-camera-recheck.yml','.github/workflows/v4-c009-t02-s02-token-recheck.yml','.github/workflows/v4-c010-t02-s02-direct-replay.yml']);
     const diff=git('diff','--name-only',expected,sourceSha).split('\n').filter(Boolean);
     assert.ok(diff.every(p=>allow.has(p)),'replay contains non-harness changes: '+diff.join(','));
   }
