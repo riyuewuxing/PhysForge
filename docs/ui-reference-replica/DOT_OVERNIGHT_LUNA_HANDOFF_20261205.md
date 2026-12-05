@@ -71,3 +71,9 @@
 - [run 47540902935](https://github.com/riyuewuxing/PhysForge/actions/runs/47540902935): [v4-night-cl6-c02-legend 15940664442](https://github.com/riyuewuxing/PhysForge/actions/runs/47540902935/artifacts/15940664442) `sha256:7e2f3761d4d7122ed48adc55dacc4b7c7679e0f46c489f09651add32927e57fc`
 - [run 47540278545](https://github.com/riyuewuxing/PhysForge/actions/runs/47540278545): [v4-night-cl6-b5-media 15941167714](https://github.com/riyuewuxing/PhysForge/actions/runs/47540278545/artifacts/15941167714) `sha256:9d9a380ab02eee0f308f5ed8cb48a3cf55b0aa6a820e10d0a6819f49f90d1905`
 - [run 47540684257](https://github.com/riyuewuxing/PhysForge/actions/runs/47540684257): [luna-cloud-2-47540684257-46e766f1fdde3785f8ff1f6ae4911865e297a38c 15941735413](https://github.com/riyuewuxing/PhysForge/actions/runs/47540684257/artifacts/15941735413) `sha256:bb77b9e9d3baf8156da3a0c0f98f577e5dee1bd781f8cf4c6b0c33c74ba7e005`
+
+## CL6 独立交付 · 自报 STOPPED 16:17:06 UTC，已读回
+- [完整分线回执](https://github.com/riyuewuxing/PhysForge/blob/c1e4e3dff630b9a329028181c02d6c3e782158da/docs/v4-night-cl6-teaching-final.md)，独立 RUN_STATE 同 HEAD 确认 STOPPED。12个指定库存、53条候选浏览器记录、12真SVG、10实际分镜、3真断网切片、11实际录像。只两套民用制动，不打开混合分镜、不产出混合离线件。
+- 唯一生产改动为C02模型局部图例，产品 `59c9d9998e105e7621def3bde67bd69e7a48de6c`，[47540902935/15940664442](https://github.com/riyuewuxing/PhysForge/actions/runs/47540902935/artifacts/15940664442)，ZIP `7e2f3761d4d7122ed48adc55dacc4b7c7679e0f46c489f09651add32927e57fc`。390初态和t≈5.346s晚态图例实际有4px净空；1080p/4K物理、相机、图元和文字记录未变。22/22目标断言、类型/构建通过；旧红保留。不自行集成或严格签收。
+- 给Sol：C03手机轴/标题标签溢出、公共标题截字。未声称所有原图和录像逐件独立目视、真机或L3。B5一次真实补影片通过，其他原档保留。
+- CL1 `8556c892f592f60b5b8f68114d8c60364100337a` 有可读总交接，状态写入STOPPED待核。旧外部CL2最新 `46e766f1fdde3785f8ff1f6ae4911865e297a38c` 有W01成功但无STOP；CL3 `77ddbfbfb7f00e1a206bb577687214405c19d3b9` 继续47541077979，同样无STOP。不抢尚属外部的队列。
