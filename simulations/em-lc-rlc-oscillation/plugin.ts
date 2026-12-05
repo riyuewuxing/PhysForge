@@ -237,9 +237,10 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
           ctx.font=fontPx+'px sans-serif';
           const width=Math.min(ctx.measureText(q.text).width,m.len(slot)-3);
           // Keep the existing Y clearance above the ledger. On compact views,
-          // clear the X_C label's measured width rather than displacing it.
+          // clear the X_C label's measured width plus the two layout boxes'
+          // half-padding (6 + 3 CSS px), without relocating that label.
           const anchor=isSeriesReference&&m.len(1)>0
-            ?{...q,x:Math.max(q.x,.53+(.5*(ctx.measureText('X_C='+s.reference.xc.toFixed(2)).width+width)+8)/m.len(1))}
+            ?{...q,x:Math.max(q.x,.53+(.5*(ctx.measureText('X_C='+s.reference.xc.toFixed(2)).width+width)+12)/m.len(1))}
             :q;
           reserved.push({...m.toScreen(anchor.x,anchor.y),width:width+6,height:fontPx+5});
           anchored.push({q:anchor,slot,color,fontPx});
