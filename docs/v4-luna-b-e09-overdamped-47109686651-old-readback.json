@@ -1,0 +1,127 @@
+{
+  "classification": "NATIVE_OLD_NUMERIC_AND_ORIGINAL_VISUAL_WITNESS_NOT_CURRENT_ACCEPTANCE",
+  "currentCanonicalAtIsolation": "3a72ca9d30abd5b5217adadd75d19cfb1ed92c78",
+  "archiveArtifact": 15721521100,
+  "crc": 27,
+  "bytes": 15616147,
+  "oldRun": 47109686651,
+  "oldBuild": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "archiveSha256": "cc06fa1f6c50085bedd1568b37849d2f456256af6e62295657ed3b8ddced3cb4",
+  "reportSha256": "64f698ef6c9c335d1a509fc22e330148458452d61312ef12ccb636911a774953",
+  "photos": {
+    "rlc-overdamped-decay-1.png": "143c142f622dc695a301b6652d8d26e2a02dcbf620bb7727ba691277dcc4e423",
+    "rlc-overdamped-decay-2.png": "f1fd971446e2454f1c81749624b802ad4583bb915d4766a1a08a7b6eba058a30",
+    "rlc-overdamped-decay-3.png": "f1b36941f1d16fa04f058a4ec61acaf4370ad4e75b0e7d5474c59e00a64843f2"
+  },
+  "count": 151,
+  "last": {
+    "t": 2.5458333333333547,
+    "mode": "rlc-damped",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.25,
+    "resistanceR": 3,
+    "initialChargeC": 0.5,
+    "driveVoltAmpUm": 10,
+    "driveOmega": 6.325,
+    "chargeQ": 0.01197265833146872,
+    "currentI": -0.018292594185709152,
+    "energyElectricJ": 0.0002866890950441747,
+    "energyMagneticJ": 0.00004182737525538003,
+    "initialEnergyJ": 0.5,
+    "totalEmEnergyJ": 0.0003285164702995547,
+    "jouleHeatJ": 0.4996714836299143,
+    "sourceWorkJ": 0,
+    "energyResidualJ": 1.002138372285799e-10,
+    "uCapV": 0.04789063332587488,
+    "uResV": -0.054877782557127455,
+    "uIndV": 0.006987149231252578,
+    "uDriveV": 0,
+    "lossPowerW": 0.0010038570061291208,
+    "drivePowerW": 0,
+    "naturalPeriod": 1.5707963267948966,
+    "dampingRegime": 3,
+    "responseKind": 0
+  },
+  "intervalMax": 0.04999999999999982,
+  "nonIncreasingQ": true,
+  "minimumQ": 0.01197265833146872,
+  "nonPositiveCurrent": true,
+  "minimumI": -0.5498572130415446,
+  "nonDecreasingHeat": true,
+  "energyRises": 0,
+  "periodsAbsent": true,
+  "evaluatedGroundTruth": {
+    "roots": [
+      -1.5278640450004204,
+      -10.47213595499958
+    ],
+    "timeConstants": [
+      0.6545084971874738,
+      0.09549150281252629
+    ],
+    "errors": {
+      "chargeQ": 1.1834644375596781e-11,
+      "currentI": 1.240524349910288e-10,
+      "energyElectricJ": 2.244543439999802e-11,
+      "energyMagneticJ": 1.482144268427632e-11,
+      "jouleHeatJ": 1.3012884519936208e-10,
+      "ledger": 1.002138372285799e-10,
+      "source": 0,
+      "KVL": 0
+    }
+  },
+  "critical": {
+    "chargeCrossings": [],
+    "maxQ": 4.592992652874273e-12,
+    "maxI": 2.4107160712105724e-11
+  },
+  "recordedT257Critical": {
+    "t": 2.562500000000022,
+    "mode": "rlc-damped",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.25,
+    "resistanceR": 2,
+    "initialChargeC": 0.5,
+    "driveVoltAmpUm": 10,
+    "driveOmega": 6.325,
+    "chargeQ": 0.00019888594229258122,
+    "currentI": -0.0007248287674637249,
+    "energyElectricJ": 7.91112360832159e-8,
+    "energyMagneticJ": 6.567209276787282e-8,
+    "initialEnergyJ": 0.5,
+    "totalEmEnergyJ": 1.447833288510887e-7,
+    "jouleHeatJ": 0.49999985526656227,
+    "sourceWorkJ": 0,
+    "energyResidualJ": 4.989109125830282e-11,
+    "uCapV": 0.0007955437691703249,
+    "uResV": -0.0014496575349274498,
+    "uIndV": 0.0006541137657571249,
+    "uDriveV": 0,
+    "lossPowerW": 0.000001050753484285965,
+    "drivePowerW": 0,
+    "naturalPeriod": 1.5707963267948966,
+    "dampingRegime": 2,
+    "responseKind": 0
+  },
+  "exactPhysicalDependencies": {
+    "simulations/em-lc-rlc-oscillation/engine.ts": [
+      "a8f99131f3406ce4553772c87db94c72e5d14386",
+      "a8f99131f3406ce4553772c87db94c72e5d14386"
+    ],
+    "simulations/em-lc-rlc-oscillation/presets.ts": [
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+    ],
+    "packages/physics-core/src/integrators/index.ts": [
+      "4a757f50ff702a9ac848de6d7c960b6388e71890",
+      "4a757f50ff702a9ac848de6d7c960b6388e71890"
+    ]
+  },
+  "oldProofLimit": "Three actual old 1440x900 screenshots and 151 rendered, advancing state samples; not a continuous camera clip. Old original rlc-overdamped-decay-3.png still actually says wait for two upward zero crossings; screenshot was independently inspected. The hidden stored 10 V is inactive: actual source voltage, source power and source work are zero in mode rlc-damped."
+}
