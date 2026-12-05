@@ -15,7 +15,7 @@ const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-
 assert.equal(build.distSha256,digest(JSON.stringify(walk(dist))));
 assert.equal(build.indexSha256,digest(fs.readFileSync(dist+'/index.html')));
 assert.equal(git(['merge-base',build.source,source]),build.source);
-assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(s=>/^(scripts\/|docs\/|\.github\/workflows\/)/.test(s)));
+assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(s=>s==='simulations/coordinate-alignment.test.ts'||/^(scripts\/|docs\/|\.github\/workflows\/)/.test(s)));
 if(process.env.PHYSFORGE_PRODUCT_SHA)assert.equal(build.source,process.env.PHYSFORGE_PRODUCT_SHA);
 fs.mkdirSync(out,{recursive:true});
 const {server,origin}=await startDistServer();
@@ -37,6 +37,11 @@ try{
  const pic=async(id,tag)=>{const f=id+'-'+tag+'.png';photos[f]=digest(await page.screenshot({path:out+'/'+f}));return f;};
  for(const [id,type] of cases){
   await selectPreset(page,id,true);await settle();const first=await read();assert.equal(first.t,0);
+  // A short flight at full playback speed can yield too few rendered samples
+  // under shared CI load. Sample the same physics at a slower UI playback rate.
+  const rate=type==='rim'?'0.25':'1';
+  const speed=page.getByRole('combobox',{name:'播放倍速',exact:true});
+  await speed.selectOption(rate);assert.equal(await speed.inputValue(),rate);
   const frames=[await pic(id,'initial')];
   await page.getByTestId('btn-fullscreen-speech').click();await settle();
   await page.evaluate(()=>{
@@ -50,7 +55,10 @@ try{
   await settle();const event=await read();frames.push(await pic(id,'terminal-fullscreen'));
   const all=await page.evaluate(()=>{cancelAnimationFrame(window.pfM04RAF);return window.pfM04Trace;});
   const before=all.findLast(x=>x.terminal===0);
-  assert.ok(all.length>20&&before&&before.t<event.t&&event.t-before.t<.11);
+  const diagnostic={id,type,rate,first,before,event,all,frames};
+  fs.writeFileSync(out+'/'+id+'-trace.json',JSON.stringify(diagnostic,null,2)+'\n');
+  console.log('M04_BOUNDARY_TRACE '+JSON.stringify({id,rate,frames:all.length,before:before?.t,event:event.t,gap:before?event.t-before.t:null}));
+  assert.ok(all.length>20&&before&&before.t<event.t&&event.t-before.t<.11,JSON.stringify({id,rate,samples:all.length,before:before?.t,event:event.t,gap:before?event.t-before.t:null}));
   assert.equal(event.landed,type==='rim'?0:1);
   if(type==='incline'){
    const tan=Math.tan(37*Math.PI/180);

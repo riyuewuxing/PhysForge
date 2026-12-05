@@ -1,0 +1,57 @@
+name: V4 M04 exact-build boundary recheck
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-m04-boundary-recheck.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  boundary:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Reuse the exact already-built product; no rebuild or broad matrix rerun.
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          run-id: 47503335634
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+          run-id: 47503335634
+          github-token: ${{ github.token }}
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Verify full real rendered impact and escape traces
+        env:
+          PHYSFORGE_PRODUCT_SHA: a4b9e264a7e45f3752cabf5b8ce54d6f68f3592f
+        run: node scripts/requalification-m04-classroom-boundaries.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m04-boundary-exact-build-recheck
+          path: artifacts/requalification-m04-classroom-boundaries/
+          if-no-files-found: error
+          retention-days: 14
