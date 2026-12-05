@@ -39,7 +39,7 @@ describe('E09 ideal LC presentation (not a repeated solver matrix)',()=>{
     expect(energy(after)?.substitutedLatex).toBe('E_C=1.236\\,\\mathrm J,\\;E_L=0.014\\,\\mathrm J');
   });
 
-  it.each(['rlc-critical-decay','rlc-series-resonance-peak'])('keeps the previous loss and source formula and large text baseline for %s',id=>{
+  it.each(['rlc-critical-decay','rlc-detuned-driven'])('keeps the previous loss and source formula and large text baseline for %s',id=>{
     const p=params(id),s=createInitialState(p);
     expect(plugin.formatFormulas?.(s,p).find(item=>item.id==='lc-energy')).toEqual({
       id:'lc-energy',label:'实际功—热账本',latex:'E_C+E_L+Q_{\\rm heat}=E_0+W_s',

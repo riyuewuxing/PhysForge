@@ -128,6 +128,8 @@ export interface Viewport {
   theme?: 'chalkboard' | 'projector';
   /** Optional observation-frame identity for plugins with frame-dependent history. */
   observationFrameId?: string;
+  /** Exact ordinary Ground teaching host for the forced-pendulum theory card. Presentation only. */
+  m11ForcedGroundTheoryCard?: boolean;
   /** Host-reserved screen-space region for readouts; never affects physical coordinates. */
   presentationReadoutArea?: { left: number; right: number; top: number };
   /** Canvas-local CSS pixel rectangles occupied by visible host controls. Presentation only. */

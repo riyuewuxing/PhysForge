@@ -143,6 +143,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       const progress = max > min ? Math.max(0, Math.min(100, ((numberValue - min) / (max - min)) * 100)) : 0;
       const effectiveStep = classroomCompressionStep(plugin.meta.id==='mech-spring-separation',field.key,params,numberValue,field.step);
       const decimals = String(effectiveStep ?? '').split('.')[1]?.length ?? 1;
+      const showForcedDriveFrequency=plugin.meta.id==='mech-shm-resonance'&&params.mode==='forced-resonance'&&field.key==='driveOmega';
       const showHallThicknessMm = plugin.meta.id === 'stse-em-devices-suite' &&
         params.device === 'hall-sensor' && field.key === 'hallThicknessM';
       const shortLabel = plugin.meta.id==='builder-circuit-mna' && params.topology==='divider-lamp' && field.key==='sliderR' ? '滑片下段 Rₚ' : field.label.replace(/（[^）]*）/g, '');
@@ -153,6 +154,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
             <span data-testid={`param-value-${field.key}`} className="shrink-0 font-mono tabular-nums text-slate-100">
               {showHallThicknessMm
                 ? `${mToMm(numberValue).toFixed(2)} mm`
+                : showForcedDriveFrequency ? `${numberValue.toFixed(3)} ${field.unit ?? ''}`
                 : <>{plugin.meta.id==='builder-circuit-mna'&&field.key==='capacitance'&&numberValue<.01?numberValue.toPrecision(6):numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}</>}
             </span>
           </div>
