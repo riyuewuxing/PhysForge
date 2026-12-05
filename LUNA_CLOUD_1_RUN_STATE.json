@@ -4,7 +4,7 @@
   "branch": "assist/v4-cloud-luna-1-integrated-evidence",
   "task_id": "PF-V4-CL1-EVIDENCE-02",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T15:55:39Z",
+  "updated_at_utc": "2026-12-05T16:08:48Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "last_evidence": [
     {
@@ -55,18 +55,29 @@
       ],
       "packetBytesIndependentlyUnpacked": false,
       "scope": "Scoped L2 build/typecheck/tests only. Does not change strict counts, replace original visual review, prove a consumer's dist until its own verification, or run final release/hardware."
+    },
+    {
+      "model": "N01",
+      "path": "docs/ui-reference-replica/LUNA_CLOUD_1_N01_INTEGRATED_EVIDENCE_20261205.json",
+      "product": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "publicArtifacts": [
+        15940284432,
+        15941251152,
+        15941291065
+      ]
     }
   ],
   "completed": [
     "Original CL1 STOPPED state independently read at a5f9b211f42a3aea17f0ad629d0dd1290865f037. Candidate includes only 11 model-owned paths over Sol ffe5306a81e191f675165b313a7c6b5c41eb90fd.",
     "Shared candidate web dist built once at exact product SHA and hash manifest; uploaded 15940551496, informed CL4/CL5/CL6.",
-    "Scoped 13 actually discovered test files / 103 tests passed; web typecheck and web build passed."
+    "Scoped 13 actually discovered test files / 103 tests passed; web typecheck and web build passed.",
+    "N01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately."
   ],
   "remaining": [
-    "Perform independent downloadable original/interaction/LaTeX/export capture for only needed N01, N02, O01 and S01 paths.",
-    "Track any shared failure with exact reproduction and preserve candidate, then proceed X02 and T02 independently."
+    "Check targeted actual layer restoration, S01 stock grid and single-frame drawn ink; keep visual defects open and route shared problems to Sol.",
+    "Continue X02 instrument/wiring proof, then T02 cycles/MD on the exact reusable dist."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Use exact artifact 15940551496 and manifest verification to run the branch-only integrated browser evidence shards; do not re-build unchanged app."
+  "next_action": "Finish readback of targeted CL1 recheck without rebuilding unchanged product."
 }

@@ -1,0 +1,402 @@
+{
+  "model": "modern-photoelectric-compton",
+  "coveredStock": 9,
+  "online": [
+    {
+      "id": 15940284432,
+      "run": 47539599572,
+      "zipSha256": "71dc2909f101bacb3e9a4b67bd9ebbf4ea8825b874fe2bca2847a7769ff084ad",
+      "sha256Manifest": "dfd93f87bf152df3956b21da8f4477ce049aff2c497c867311e98a7694f84f96",
+      "archiveCrc": "PASS",
+      "referencedSha256": "PASS",
+      "memberCount": 36,
+      "rows": 11,
+      "rawPng": 33,
+      "cdpJpeg": 0,
+      "actualRenderedStates": 0,
+      "svgs": [
+        {
+          "file": "N01-photoelectric-sodium-violet-hd--native.svg",
+          "sha256": "76327bf099c02bb46785d434ae4ab071394bde3f81b10affb58dc5368eaaf7e8"
+        }
+      ],
+      "html": null,
+      "browser": "158.0.8127.88",
+      "traceEvents": [],
+      "actualTailScrollCases": [
+        "N01-photoelectric-red-below-cutoff-phone"
+      ],
+      "failures": [
+        {
+          "row": "N01-photoelectric-sodium-violet-hd",
+          "errors": [
+            "real-layer-roundtrip: AssertionError [ERR_ASSERTION]: actual canvas was not restored by layer reset"
+          ]
+        }
+      ],
+      "index": [
+        {
+          "row": "N01-photoelectric-sodium-violet-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "real-layer-roundtrip": "FAIL",
+            "camera-roundtrip": "PASS",
+            "native-svg-download": "PASS",
+            "speech-formula": "PASS",
+            "stock-story-navigation": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 8,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-red-below-cutoff-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-shutter-closed-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-same-frequency-bright-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-high-energy-stopped-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-sodium-violet-desktop",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-sodium-violet-compact",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-red-below-cutoff-phone",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-same-frequency-bright-qhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-high-energy-stopped-uhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-photoelectric-red-below-cutoff-projector",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        }
+      ]
+    },
+    {
+      "id": 15941251152,
+      "run": 47539599572,
+      "zipSha256": "ef595dddf026a674b803893488147fc2a9ae70fb734c5a4456d158b5d4a3280b",
+      "sha256Manifest": "c6c8afc86655e0dbd790e46901558e8dfb09a78d003d412767b10f4e8b35237f",
+      "archiveCrc": "PASS",
+      "referencedSha256": "PASS",
+      "memberCount": 32,
+      "rows": 10,
+      "rawPng": 29,
+      "cdpJpeg": 0,
+      "actualRenderedStates": 0,
+      "svgs": [
+        {
+          "file": "N01-compton-molybdenum-90deg-hd--native.svg",
+          "sha256": "535ed3df76d60d29582fa6f46c7a3d7dc05ecf0556ae921eff708b3570884f37"
+        }
+      ],
+      "html": null,
+      "browser": "158.0.8127.88",
+      "traceEvents": [],
+      "actualTailScrollCases": [],
+      "failures": [
+        {
+          "row": "N01-compton-molybdenum-90deg-hd",
+          "errors": [
+            "real-layer-roundtrip: AssertionError [ERR_ASSERTION]: actual canvas was not restored by layer reset"
+          ]
+        }
+      ],
+      "index": [
+        {
+          "row": "N01-compton-molybdenum-90deg-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "real-layer-roundtrip": "FAIL",
+            "camera-roundtrip": "PASS",
+            "native-svg-download": "PASS",
+            "speech-formula": "PASS",
+            "stock-story-navigation": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 8,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-compton-forward-zero-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-compton-backscatter-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-compton-short-xray-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-compton-molybdenum-90deg-desktop",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-compton-forward-zero-compact",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-compton-forward-zero-phone",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-compton-short-xray-qhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-compton-backscatter-uhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N01-compton-backscatter-projector",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        }
+      ]
+    }
+  ],
+  "offline": {
+    "id": 15941291065,
+    "run": 47539715404,
+    "zipSha256": "cf91de02dfbee4411384619a6dfec919750bbf2b5fdd91bdbe933c1354a101b8",
+    "sha256Manifest": "72ffde9e7bb3d63cf2b3a4f1489c5607855d1e84f153a188f0d16cae83afd360",
+    "archiveCrc": "PASS",
+    "referencedSha256": "PASS",
+    "memberCount": 4,
+    "rows": 1,
+    "rawPng": 2,
+    "cdpJpeg": 0,
+    "actualRenderedStates": 0,
+    "svgs": [],
+    "html": {
+      "file": "modern-photoelectric-compton.html",
+      "bytes": 2156746,
+      "gzip": 1164724,
+      "sha256": "bd8b965db9126e3122f192f78355e04a720c34218b5560467e24d84b695c6c56"
+    },
+    "browser": "158.0.8127.88",
+    "traceEvents": [],
+    "actualTailScrollCases": [],
+    "failures": [],
+    "index": [
+      {
+        "row": "N01-standalone",
+        "checks": {
+          "photoelectric": {
+            "before": 2.651345214054432,
+            "after": 2.760900771264891
+          },
+          "compton": {
+            "deltaLambdaPm": 4.852620477366184,
+            "recoilAngle": 0
+          }
+        },
+        "rawPng": 2,
+        "trace": 0,
+        "offline": {
+          "photoelectric": {
+            "before": 2.651345214054432,
+            "after": 2.760900771264891
+          },
+          "compton": {
+            "deltaLambdaPm": 4.852620477366184,
+            "recoilAngle": 0
+          }
+        }
+      }
+    ]
+  },
+  "abcd": {
+    "A": "All nine stock seeds in real 1280 workbench/direct speech; each static has real boundary or responsive control and a zero simulation clock.",
+    "B": "Selected 1024, 1920, 2560, 3840, mobile DPR2 and projector. No all-combinations claim.",
+    "C": "Independent Einstein/Compton oracles on actual render states; material/current and zero recoil boundaries.",
+    "D": "Static by contract; actual play and single-step disabled, no fictitious animation.",
+    "E": "Representative workstation and speech images visually compared; phone layout dense and UHD captions small relative to viewport. Need corrected ink probe and targeted native crops; no automatic visual PASS.",
+    "F": "Actual stock control/reset, 2D zoom/pan/reset, actual SVG, adjacent generated Story beat and offline branch changes. Initial graphics-layer restore FAIL, targeted recheck.",
+    "G": "No changed physics or thresholds."
+  },
+  "visuallyReviewed": [
+    "Sodium desktop workbench, 1024 speech; 650 nm phone speech; high-energy stopped UHD speech; Compton 90° workbench, forward zero compact/phone, backscatter projector."
+  ],
+  "residual": "Native 4K hardware, route beyond tested combination, all requested paddings/document legibility, frame-local measured warnings and layer recovery open. No science or global CSS change.",
+  "candidate": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "exactDistArtifact": 15940551496,
+  "runJobs": "Initial online jobs retain audit failures; standalone 4/4 checks and each fast branch package decoded on readback.",
+  "initialBrowserHarness": "926c63ed87896a9a2de995c888f4d503056d5928",
+  "offlineHarness": "0201ec2dcb4984bc7cae56528fa86759f6f51022",
+  "evidenceBoundary": "No strict signature, no shared/physics changes, no physical hardware or L3; tests and automated geometry never replace eye review. All source/build/browser/export work used the allowlisted public GitHub repository and standard runner. Public artifact ZIP and referenced files were independently re-read without generating substitute originals.",
+  "knownAuditIssue": "Initial draw observer did not clear on the host's full-canvas fillRect, and visually included old paints; numerical label overlaps in those initial reports are not a single-frame measurement. Locator screenshot restore initially mixed visible overlays and the canvas; preserve FAIL and use raw backing RGBA/actual geometry to resolve. Follow-up run 47540189770 was intentionally blocked before browser by audit closure rejection of the newly added offline-only file, which is individually allowlisted at 86a224cfd1309ce5ab0a38986d819fea9d5104f0."
+}
