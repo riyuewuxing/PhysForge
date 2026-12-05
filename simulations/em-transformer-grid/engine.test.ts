@@ -192,11 +192,14 @@ describe('E08 portrait workbench composition',()=>{
       const p=getPreset(index),s=createInitialState(p);
       const marks=transformerScene(s,p,layers,true).map(mark=>mark.primitive).filter((mark)=>mark.kind==='text');
       const text=marks.map((mark)=>mark.kind==='text'?mark.text:'');
-      expect(text.some(row=>row.includes('U₀=')&&row.includes('U₁='))).toBe(true);
+      expect(text.some(row=>row.includes('U₀='))).toBe(true);
+      expect(text.some(row=>row.includes('U₁='))).toBe(true);
       expect(text.some(row=>row.includes('U₂=')&&row.includes('n₂='))).toBe(true);
-      expect(text.some(row=>row.includes('I₂=')&&row.includes('R₂'))).toBe(true);
+      expect(text.some(row=>row.includes('I₂='))).toBe(true);
+      expect(text.some(row=>row.includes('R₂/N=')||row.includes('R₂ 开路'))).toBe(true);
       expect(text.some(row=>row.includes('U₃=')&&row.includes('n₃='))).toBe(true);
-      expect(text.some(row=>row.includes('I₃=')&&row.includes('R₃='))).toBe(true);
+      expect(text.some(row=>row.includes('I₃='))).toBe(true);
+      expect(text.some(row=>row.startsWith('副边 3')&&row.includes('R₃='))).toBe(true);
       expect(text.some(row=>row.startsWith('P₀='))).toBe(true);
       const readoutY=marks.filter((mark)=>mark.kind==='text'&&/^(U₀=|I₁=|U₂=|I₂=|U₃=|I₃=|P₀=|P₂=)/.test(mark.text)).map(mark=>mark.kind==='text'?mark.y:0);
       expect(new Set(readoutY).size).toBe(readoutY.length);
