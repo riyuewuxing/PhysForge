@@ -184,7 +184,7 @@ it('centers abstract generation captions below the bar baseline at narrow and wi
 it('fits the actual N03 standalone canvas without changing physical geometry',()=>{
   for(const i of [0,1,2,3])for(const [width,height] of [[660,440],[690,670],[925,670],[390,540],[1920,1080]] as const){
     const p=getPreset(i),camera=resolveInitialCameraTransform(modernNuclearRecoilDecayPlugin,p,width,height);
-    const box=i<2?[-2.02,2.02,-1.56,1.66]:i===2?[-1.92,2.24,-1.40,1.64]:[-1.92,2.22,-1.24,1.22];
+    const box=i<2?[-2.02,2.02,-1.56,1.66]:i===2?[-1.92,2.24,-1.90,1.64]:[-1.92,2.22,-1.24,1.22];
     const ppm=.24*Math.min(width,height)*camera.scale;
     const x=(v:number)=>.45*width+camera.offsetX+v*ppm,y=(v:number)=>.5*height+camera.offsetY-v*ppm;
     expect(x(box[0]!)).toBeGreaterThanOrEqual(.06*width-1e-8);expect(x(box[1]!)).toBeLessThanOrEqual(.94*width+1e-8);
@@ -200,4 +200,17 @@ it('uses opt-in readable print text without replacing physical primitives',()=>{
     expect(labels.every(x=>x.svgFontSize!==undefined&&x.svgFontSize>=14)).toBe(true);
     expect(labels.some(x=>x.svgFontSize===18)).toBe(true);
   }
+});
+
+
+describe('N03 half-life control rail regression', () => {
+  it('keeps the complete parameter range on its independent row without changing the horizontal mapping', () => {
+    for (let halfLifeS=0.5;halfLifeS<=6;halfLifeS+=0.5) {
+      const params={...getPreset(2),halfLifeS};
+      const h=modernNuclearRecoilDecayPlugin.getControlHandles!(createInitialState(params),params).find(h=>h.id==='half-life-slider')!;
+      expect(h.position.y).toBe(-1.70);
+      expect(h.position.x).toBeCloseTo(0.15+halfLifeS/6*1.95,12);
+      expect(h.onDrag(h.position).halfLifeS).toBe(halfLifeS);
+    }
+  });
 });

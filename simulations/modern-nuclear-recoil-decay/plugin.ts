@@ -9,6 +9,9 @@ import {
   type NuclearRecoilDecayState
 } from './engine.js';
 
+// Separate parameter-control row from the physical time axis; x mapping is unchanged.
+const HALF_LIFE_RAIL_Y = -1.70;
+
 const paramSchema: readonly ParamFieldSpec<NuclearRecoilDecayParams>[] = [
   {
     key: 'mode',
@@ -99,7 +102,7 @@ function computeN03DefaultView(params: NuclearRecoilDecayParams, viewport: { wid
   const bounds = params.mode === 'cloud-chamber-recoil'
     ? { minX: -2.02, maxX: 2.02, minY: -1.56, maxY: 1.66 }
     : params.mode === 'half-life-mc'
-      ? { minX: -1.92, maxX: 2.24, minY: -1.40, maxY: 1.64 }
+      ? { minX: -1.92, maxX: 2.24, minY: -1.90, maxY: 1.64 }
       : { minX: -1.92, maxX: 2.22, minY: -1.24, maxY: 1.22 };
   const ppm = Math.min(availW / (bounds.maxX - bounds.minX), availH / (bounds.maxY - bounds.minY));
   const scale = ppm / base;
@@ -332,8 +335,8 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       ctx.strokeStyle = 'rgba(148,163,184,0.35)';
       ctx.lineWidth = strokeScale;
       ctx.beginPath();
-      const halfLifeRailA = m.toScreen(0.15, -1.02);
-      const halfLifeRailB = m.toScreen(2.1, -1.02);
+      const halfLifeRailA = m.toScreen(0.15, HALF_LIFE_RAIL_Y);
+      const halfLifeRailB = m.toScreen(2.1, HALF_LIFE_RAIL_Y);
       ctx.moveTo(halfLifeRailA.x, halfLifeRailA.y);
       ctx.lineTo(halfLifeRailB.x, halfLifeRailB.y);
       ctx.stroke();
@@ -418,7 +421,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
         {
           id: 'half-life-slider',
           label: `T₁/₂=${params.halfLifeS.toFixed(1)} s`,
-          position: { x: 0.15 + (params.halfLifeS / 6) * 1.95, y: -1.02 },
+          position: { x: 0.15 + (params.halfLifeS / 6) * 1.95, y: HALF_LIFE_RAIL_Y },
           handleKind: 'point',
           color: '#fbbf24',
           onDrag: (world) => ({

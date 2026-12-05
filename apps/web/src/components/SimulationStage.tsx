@@ -1019,7 +1019,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(key!==workbenchFitKeyRef.current){
         const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[];
         const hm=classroomHandleMark(p.meta.id,v);ctx.save();ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
-        const content=handles.map(h=>({x:h.position.x,y:h.position.y,leftPx:-16*hm,rightPx:16*hm+ctx.measureText(h.label).width,topPx:-16*hm,bottomPx:16*hm}));ctx.restore();
+        const content=handles.flatMap(h=>{
+          const w=ctx.measureText(h.label).width;
+          if(h.id==='half-life-slider'){
+            // Fit the whole rail, including captions on either side of its midpoint.
+            return [{x:.15,y:h.position.y,leftPx:-16*hm,rightPx:16*hm,topPx:-16*hm,bottomPx:16*hm},
+              {x:2.1,y:h.position.y,leftPx:-16*hm,rightPx:16*hm,topPx:-16*hm,bottomPx:16*hm},
+              {x:1.125,y:h.position.y,leftPx:-w-24*hm,rightPx:w+24*hm,topPx:-16*hm,bottomPx:16*hm}];
+          }
+          return [{x:h.position.x,y:h.position.y,leftPx:-16*hm,rightPx:16*hm+w,topPx:-16*hm,bottomPx:16*hm}];
+        });ctx.restore();
         const fit=fitNuclearClassroom(v,pm.mode,safe,content);
         if(fit){workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);}
       }
@@ -3125,7 +3134,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           // label outside the field region, without changing the drag anchor.
           const sonicStockProbe = p.meta.id === 'wave-vibration-coupling' && h.id === 'wave-probe' &&
             Number(pm.sourceSpeedRatio) >= 1 && stockDopplerBeat(pm) !== null && readDisplayedLayers().has('probeParticle');
-          const labelOutsideLeft = p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field';
+          const halfLifeControl=p.meta.id==='modern-nuclear-recoil-decay'&&h.id==='half-life-slider';
+          const labelOutsideLeft = (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>1.125);
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
@@ -3148,7 +3158,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const preferredLabelX = sonicStockProbe ? sPos.x - labelWidth - 14*hm : labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14*hm;
             const labelX = inboardCaption?.hover.left ?? Math.max(6*hm, Math.min(vp.width - labelWidth - 6*hm, preferredLabelX));
             const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? (atwoodMassText ?? inclineMassText)?.massHoverHeight ?? 22*hm;
-            const labelCenterY = inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
+            const labelCenterY = halfLifeControl ? Math.max(labelHeight/2+6,Math.min(vp.height-labelHeight/2-6,sPos.y)) : inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
               ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2,
                 sPos.y - inductionForceReadout.bottomRise - labelHeight / 2))
               : atwoodMassText || inclineMassText
@@ -3161,6 +3171,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6*hm);
             ctx.fill();
             ctx.fillStyle = h.color ?? '#7dd3fc';
+            if(halfLifeControl)ctx.textAlign='left';
             ctx.textBaseline = 'middle';
             ctx.fillText(h.label, inboardCaption?.hover.textX ?? labelX + 7*hm, labelCenterY);
             ctx.textBaseline = 'alphabetic';
@@ -3203,6 +3214,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
             if (turntableLengthLabel && hm>1 && currentTheme==='projector') ctx.fillStyle='#92400e';
+            if(halfLifeControl){ctx.textAlign='left';ctx.textBaseline='alphabetic';if(currentTheme==='projector')ctx.fillStyle='#92400e';}
             ctx.fillText(h.label, inboardCaption?.idle.x ?? labelX, inboardCaption?.idle.y ?? labelY);
           }
         }
