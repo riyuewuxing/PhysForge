@@ -16,6 +16,22 @@ function getPreset(idx: number): TransformerGridParams {
 }
 
 describe('em-transformer-grid conservation & 1/4 power-loss scaling (E08)', () => {
+  it('stacks the transformer ratios and receiving-end power equations without changing their meaning', () => {
+    const transformerParams=getPreset(0);
+    const transformerState=createInitialState(transformerParams);
+    const transformer=emTransformerGridPlugin.formatFormulas?.(transformerState,transformerParams)??[];
+    const ratio=transformer.find(formula=>formula.id==='grid-ratio')?.latex??'';
+    expect(ratio).toContain('\\frac{U_1}{n_1}=\\frac{U_2}{n_2}');
+    expect(ratio).toContain('\\frac{U_2}{n_2}=\\frac{U_3}{n_3}');
+
+    const gridParams=getPreset(1);
+    const gridState=createInitialState(gridParams);
+    const grid=emTransformerGridPlugin.formatFormulas?.(gridState,gridParams)??[];
+    const receiving=grid.find(formula=>formula.id==='grid-recv')?.latex??'';
+    expect(receiving).toContain('U_r=U_s-IR');
+    expect(receiving).toContain('P_r=U_r I');
+    expect(grid.find(formula=>formula.id==='grid-power')?.latex).toBe('P=P_r+\\Delta P');
+  });
   it('satisfies multi-tap ideal transformer power conservation sum(Uk*Ik) = U1*I1 within < 1e-10', () => {
     const p = getPreset(0);
     const m = solveTransformerMetrics(p);

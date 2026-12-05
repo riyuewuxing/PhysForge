@@ -252,13 +252,23 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
       latex:'P_{\\rm req}\\leq U_{\\rm send}^2/R',
       substitutedLatex:(c.requestedPowerW/1000).toFixed(2)+'>'+ (c.maxPowerW/1000).toFixed(2)+'\\;\\mathrm{kW}'}];
     return grid?[
-      {id:'grid-line',label:'恒功率送端与线损',latex:'\\begin{aligned}U_s&=kU_0\\\\I&=P/U_s\\\\\\Delta P&=I^2R\\end{aligned}',substitutedLatex:'I='+c.lineCurrentA.toFixed(2)+'\\,\\mathrm A,\\;\\Delta P='+c.pLineLossW.toFixed(1)+'\\,\\mathrm W'},
-      {id:'grid-recv',label:'无源受端 · 理想可调变压器',latex:'U_r=U_s-IR,\\quad P_r=U_r I',substitutedLatex:'U_r='+c.u2.toFixed(1)+'\\,\\mathrm V'},
-      {id:'grid-power',label:'电源功率账本',latex:'P=P_r+\\Delta P',substitutedLatex:c.pInW.toFixed(1)+'='+c.pUserW.toFixed(1)+'+'+c.pLineLossW.toFixed(1)+'\\;\\mathrm W'}
+      {id:'grid-line',label:'恒功率送端与线损',
+       latex:'\\begin{gathered}U_s=kU_0\\\\I=P/U_s\\\\\\Delta P=I^2R\\end{gathered}',
+       substitutedLatex:'\\begin{gathered}I='+c.lineCurrentA.toFixed(2)+'\\,\\mathrm A\\\\\\Delta P='+c.pLineLossW.toFixed(1)+'\\,\\mathrm W\\end{gathered}'},
+      {id:'grid-recv',label:'无源受端 · 理想可调变压器',
+       latex:'\\begin{gathered}U_r=U_s-IR\\\\P_r=U_r I\\end{gathered}',
+       substitutedLatex:'\\begin{gathered}U_r='+c.u2.toFixed(1)+'\\,\\mathrm V\\\\P_r='+c.pUserW.toFixed(1)+'\\,\\mathrm W\\end{gathered}'},
+      {id:'grid-power',label:'电源功率账本',latex:'P=P_r+\\Delta P',
+       substitutedLatex:'\\begin{gathered}P='+c.pInW.toFixed(1)+'\\,\\mathrm W\\\\P_r+\\Delta P='+c.pUserW.toFixed(1)+'+'+c.pLineLossW.toFixed(1)+'\\,\\mathrm W\\end{gathered}'}
     ]:[
-      {id:'grid-ratio',label:'理想多副线圈 · 有效值',latex:'U_1/n_1=U_2/n_2=U_3/n_3',substitutedLatex:'U_1='+c.u1.toFixed(1)+'\\,\\mathrm V,\\;U_2='+c.u2.toFixed(1)+'\\,\\mathrm V'},
-      {id:'grid-kvl',label:'原边串联电阻',latex:'U_0=U_1+I_1R_0',substitutedLatex:c.uSourceV.toFixed(1)+'='+c.u1.toFixed(1)+'+'+c.voltageDropV.toFixed(1)+'\\;\\mathrm V'},
-      {id:'grid-power',label:'电源功率与理想变压器功率分开',latex:'\\begin{gathered}P_0=I_1^2R_0+P_1\\\\P_1=P_2+P_3\\end{gathered}',substitutedLatex:c.pInW.toFixed(1)+'='+c.pLineLossW.toFixed(1)+'+'+c.pTransformerInW.toFixed(1)+'\\;\\mathrm W'}
+      {id:'grid-ratio',label:'理想多副线圈 · 有效值',
+       latex:'\\begin{gathered}\\frac{U_1}{n_1}=\\frac{U_2}{n_2}\\\\\\frac{U_2}{n_2}=\\frac{U_3}{n_3}\\end{gathered}',
+       substitutedLatex:'\\begin{gathered}U_1='+c.u1.toFixed(1)+'\\,\\mathrm V\\\\U_2='+c.u2.toFixed(1)+'\\,\\mathrm V\\\\U_3='+c.u3.toFixed(1)+'\\,\\mathrm V\\end{gathered}'},
+      {id:'grid-kvl',label:'原边串联电阻',latex:'U_0=U_1+I_1R_0',
+       substitutedLatex:c.uSourceV.toFixed(1)+'='+c.u1.toFixed(1)+'+'+c.voltageDropV.toFixed(1)+'\\;\\mathrm V'},
+      {id:'grid-power',label:'电源功率与理想变压器功率分开',
+       latex:'\\begin{gathered}P_0=I_1^2R_0+P_1\\\\P_1=P_2+P_3\\end{gathered}',
+       substitutedLatex:'\\begin{gathered}P_0='+c.pInW.toFixed(1)+'\\,\\mathrm W\\\\P_1='+c.pTransformerInW.toFixed(1)+'\\,\\mathrm W\\end{gathered}'}
     ];
   }
 }),{transformerDiagramBounds,fitTransformerViewport,transformerBoundsFit});
