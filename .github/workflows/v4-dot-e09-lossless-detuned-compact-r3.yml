@@ -1,0 +1,101 @@
+name: V4 E09 exact lossless-detuned compact line clearance, no repeated motion or worksheet
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-lossless-detuned']
+    paths:
+      - '.github/workflows/v4-dot-e09-lossless-detuned-compact-r3.yml'
+      - 'scripts/requalification-e09-lossless-detuned-compact-r3.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [web, file]
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    env:
+      PHYSFORGE_LD_PRODUCT: 5c995faacdfe8b227b98e8d0e0fe0b473057a622
+      PHYSFORGE_LD_HOST_SOURCE: 36901fe15bc0e28fa17e8286d9dffb897a84554d
+      PHYSFORGE_LD_SCOPE: ${{ matrix.scope }}
+      PHYSFORGE_LD_OUT: artifacts/e09-lossless-detuned-compact-r3
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, persist-credentials: false}
+      - name: Exact model-only hunk, unchanged export and math, confirmed independently tested host preimage
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_LD_PRODUCT" HEAD)" = "$PHYSFORGE_LD_PRODUCT"
+          if ! git cat-file -e "$PHYSFORGE_LD_HOST_SOURCE^{commit}"; then
+            git fetch --no-tags origin "$PHYSFORGE_LD_HOST_SOURCE"
+          fi
+          mkdir -p "$PHYSFORGE_LD_OUT"
+          f=simulations/em-lc-rlc-oscillation/plugin.ts
+          test "$(git rev-parse HEAD:$f)" = '0b27cf76c55488a5d94c46503da1eb5e8b851ab7'
+          test "$(git rev-parse "$PHYSFORGE_LD_HOST_SOURCE:$f")" = 'e9f6978b713dee916a1df2180595b817f3a1fcd3'
+          test "$(git rev-parse "$PHYSFORGE_LD_HOST_SOURCE:apps/web/src/components/SimulationStage.tsx")" = '100dc10583220adf06126bcd944bb999ee3e7ad6'
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 'ffbeb331cdcdcca1493f277d31f008803569443f'
+          for f in engine.ts presets.ts losslessDetunedClassroom.ts; do
+            test "$(git rev-parse "HEAD:simulations/em-lc-rlc-oscillation/$f")" = "$(git rev-parse "$PHYSFORGE_LD_HOST_SOURCE:simulations/em-lc-rlc-oscillation/$f")"
+          done
+          f=simulations/em-lc-rlc-oscillation/plugin.ts
+          diff -u <(git show "$PHYSFORGE_LD_HOST_SOURCE:$f" | sed '/^  renderCanvas:/,$d') <(sed '/^  renderCanvas:/,$d' "$f")
+          diff -u <(git show "$PHYSFORGE_LD_HOST_SOURCE:$f" | sed -n '/^  formatFormulas:/,$p') <(sed -n '/^  formatFormulas:/,$p' "$f")
+          git diff --name-only "$PHYSFORGE_LD_HOST_SOURCE" HEAD | tee "$PHYSFORGE_LD_OUT/source-delta.txt" | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/*e09*lossless-detuned*.yml|scripts/*e09*lossless-detuned*.mjs|docs/evidence/v4-e09-lossless-detuned/*|apps/web/src/components/SimulationStage.tsx|simulations/em-lc-rlc-oscillation/plugin.ts|simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.test.ts) ;;
+              *) echo "Unexpected source delta $f" >&2; exit 1 ;;
+            esac
+          done
+          printf 'modelCandidate=%s\nharness=%s\nknownHostFixture=%s\nknownHostSourceBlob=100dc10583220adf06126bcd944bb999ee3e7ad6\nscope=%s\n' "$PHYSFORGE_LD_PRODUCT" "$GITHUB_SHA" "$PHYSFORGE_LD_HOST_SOURCE" "$PHYSFORGE_LD_SCOPE" > "$PHYSFORGE_LD_OUT/source.txt"
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Scoped model typecheck and changed layout unit cases
+        if: matrix.scope == 'web'
+        run: |
+          set -o pipefail
+          pnpm --filter @physforge/simulations typecheck 2>&1 | tee "$PHYSFORGE_LD_OUT/model-types.log"
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.test.ts simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts 2>&1 | tee "$PHYSFORGE_LD_OUT/compact-tests.log"
+      - name: Assemble the single verified host blob in the runner then build combined Web once
+        if: matrix.scope == 'web'
+        run: |
+          set -euxo pipefail
+          f=apps/web/src/components/SimulationStage.tsx
+          git show "$PHYSFORGE_LD_HOST_SOURCE:$f" > "$f"
+          test "$(git hash-object "$f")" = '100dc10583220adf06126bcd944bb999ee3e7ad6'
+          test "$(git diff --name-only)" = "$f"
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+          sha256sum apps/web/dist/index.html >> "$PHYSFORGE_LD_OUT/source.txt"
+      - name: Generate the actual compact stock file with the changed drawing only
+        if: matrix.scope == 'file'
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset lc-lossless-detuned --out "$PHYSFORGE_LD_OUT/em-lc-rlc-oscillation.html" 2>&1 | tee "$PHYSFORGE_LD_OUT/export.log"
+          sha256sum "$PHYSFORGE_LD_OUT/em-lc-rlc-oscillation.html" >> "$PHYSFORGE_LD_OUT/source.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Actual Chromium and verified CJK glyphs
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          pnpm exec playwright install --with-deps chromium
+      - run: node scripts/requalification-e09-lossless-detuned-compact-r3.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-lossless-detuned-compact-r3-${{ matrix.scope }}
+          path: artifacts/e09-lossless-detuned-compact-r3/
+          if-no-files-found: error
+          retention-days: 30
