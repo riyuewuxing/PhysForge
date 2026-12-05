@@ -409,6 +409,23 @@ async function verifyDirectPortraitTitle(page) {
   }
   return result;
 }
+async function verifyM11FormulaRows(page, selector) {
+  const host=page.locator(selector);
+  await host.locator('.pf-katex-row .katex-html').first().waitFor({state:'attached'});
+  const rows=await host.evaluate(async h=>{
+    await document.fonts.ready;
+    await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);
+    return [...h.querySelectorAll('.pf-katex-row')].filter(r=>r.clientWidth>0).map(r=>{
+      const k=r.querySelector('.katex'),ink=k?.querySelector('.katex-html');
+      const range=document.createRange();if(ink)range.selectNodeContents(ink);
+      const b=r.getBoundingClientRect(),rects=ink?[...range.getClientRects()].filter(x=>x.width>0&&x.height>0):[];
+      return {latex:k?.querySelector('annotation')?.textContent??null,clientWidth:r.clientWidth,scrollWidth:r.scrollWidth,fontSize:k?parseFloat(getComputedStyle(k).fontSize):0,error:!!r.querySelector('.katex-error'),inkLeft:rects.length?Math.min(...rects.map(x=>x.left))-b.left:null,inkRight:rects.length?Math.max(...rects.map(x=>x.right))-b.left:null};
+    });
+  });
+  assert.ok(rows.length>=3,'missing M11 formula rows');
+  for(const r of rows)assert.ok(r.latex&&!r.error&&r.fontSize>=10.9&&r.scrollWidth<=r.clientWidth+1&&r.inkLeft>=-1&&r.inkRight<=r.clientWidth+1,'M11 formula overflow or illegibility '+JSON.stringify(r));
+  return rows;
+}
 let browser, server;
 try {
   const served = await startDistServer();
@@ -463,6 +480,7 @@ try {
           const actualOptions=await select.locator('option[value]:not([value=""])').evaluateAll(es=>es.map(e=>e.value));
           assert.deepEqual([...actualOptions].sort(),[...mod.presets].sort(),'stock preset inventory mismatch '+mod.code);
           row.selectedPreset=await select.inputValue();row.actualTheme=await page.locator('html').getAttribute('data-theme');
+          if(mod.code==='M11')row.formulaStudio=await verifyM11FormulaRows(page,'[data-testid="right-control-panel"]');
           if(vp.width<900)await page.getByTestId('btn-close-parameter-panel').click();
           const basePrefix = `${mod.code}_${presetId}_${vp.tag}`;
           row.frames.studio = await captureFrame(page, `${basePrefix}__studio`, vp.theme);
@@ -536,6 +554,7 @@ try {
               await page.getByTestId('btn-exit-fullscreen-speech').waitFor({ state: 'visible' });
               row.frames.fullscreen = await captureFrame(page, `${basePrefix}__fullscreen`, vp.theme);
               if(vp.tag==="390x844"&&["M11","N03","S02"].includes(mod.code))row.titleReadability=await verifyDirectPortraitTitle(page);
+              if(mod.code==="M11")row.formulaFullscreen=await verifyM11FormulaRows(page,'[data-testid="fullscreen-formula"]');
               if(measured){
                 row.measuredFullscreen=verifyMeasuredLane(row.frames.fullscreen,mod.id);
                 assert.equal(row.measuredFullscreen.t,row.measuredStudio.t,'fullscreen changed paused physical time');
