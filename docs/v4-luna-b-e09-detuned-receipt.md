@@ -69,7 +69,7 @@ was independently checked against integrated signed source work.
   six native Steps to .100s with exact held Canvas/readout/plot clocks,
   q=.172010C, actual i=3.103877A versus simultaneous iₛₛ=.528447A,
   no network/errors and exact Reset. Browser/types plus all six real
-  E09 test files, **61/61 assertions**. The formula-only change does not
+  E09 test files, **61/61 unit tests**. The formula-only change does not
   replay these temporal or control checks.
 
 ## R4 independent narrow formula closeout
@@ -106,3 +106,13 @@ initialChargeC=.5; driven actual q=i=E₀=0 is what matters. R2 true file Steps,
 old local/host layout holds and Web startup-only video (never played) remain
 separately indexed. Only R3 is genuine sustained short-motion evidence.
 This lane makes no canonical strict addition, no publication and no real-device claim.
+
+## Terminal checkpoint
+
+**SAVE + STOPPED.** All final native proof PNGs, exact reports and the
+independent original-raster/DOM replay script are stored on the isolated
+GitHub branch. Independently ran that script against the original two artifact
+ZIPs; exit 0 for actual formula containment in both real ordinary scene sizes
+and the actual disconnected file. Original Web PASS and original file
+conservative-gauge RED remain their raw statuses. The executable standalone
+HTML stays in its exact Actions artifact; no deployment or separate work.

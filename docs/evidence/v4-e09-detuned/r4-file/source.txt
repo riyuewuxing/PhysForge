@@ -1,0 +1,6 @@
+fixture=d517926bb278114170809f0f9e85ba781c89b53a
+product=5c02de95171ff212da0a180e27182c21ace0d3b9
+runner=fb0a2b2c3e43a0bc2c3602f2d5d85be2eb2d1b5e
+simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts
+simulations/em-lc-rlc-oscillation/detunedClassroom.ts
+a477e030dc7a80bf34f8871375bd381cb6d0c0633313dbc5e3fe7a5c1d70a44f  /home/runner/work/PhysForge/PhysForge/artifacts/e09-detuned-narrow-formula/em-lc-rlc-oscillation.html
