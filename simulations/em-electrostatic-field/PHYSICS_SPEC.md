@@ -6,7 +6,7 @@
 
 ## 2. 核心算法
 1. **点电荷叠加场 (`dipole-point-charges`)**：
-   - 双电荷 $q_1, q_2$ 位于 $(x_1, y_1), (x_2, y_2)$，软化截断 $\delta = 0.04$ 避免奇点：
+   - 双电荷 $q_1, q_2$ 位于 $(x_1, y_1), (x_2, y_2)$，软化长度 $\delta = 0.01\,\mathrm{m}$ 避免奇点：
      $$\varphi(\mathbf{r}) = \sum_{k=1}^{2} \frac{q_k}{\sqrt{|\mathbf{r}-\mathbf{r}_k|^2 + \delta^2}}, \qquad \mathbf{E}(\mathbf{r}) = -\nabla\varphi(\mathbf{r})$$
    - 调用 `@physforge/physics-core` 的 `extractIsolines` 提取等势线；从电荷周围按四阶 `stepRK4` 正/反向追踪静电电场线；试探粒子调用自适应 `integrateAdaptiveRK45` 推进轨迹。
 2. **匀强电场三点等分法 (`uniform-three-point`)**：
