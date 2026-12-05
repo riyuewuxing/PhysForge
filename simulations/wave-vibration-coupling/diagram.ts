@@ -183,7 +183,13 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
       const laneY=q.y+.46;
       line(point(q.x+.055,q.y+.055),point(receiverLane-.075,laneY-.07),'muted');
       text(receiverLane,laneY,status,'probe','start');
-    }else text(q.x,q.y+.22,status,'probe');
+    }else {
+      // Keep the textual arrival state clear of the receiver marker. At the
+      // sonic and supersonic boundaries both can sit on y=0, where the former
+      // near-point label crossed the green probe dot in compact captures.
+      const laneY=q.y<1.5?q.y+.48:q.y-.48;
+      text(q.x,laneY,status,'probe');
+    }
     if(s.probeSampleDefined&&s.arrivalCount>0){for(const tau of s.retardedTimes){const x=-2+beta*c*tau,segment=clipSegment(point(x,0),q,b);if(segment.length===2)line(segment[0]!,segment[1]!,'muted',true);}}
   }
   return marks;

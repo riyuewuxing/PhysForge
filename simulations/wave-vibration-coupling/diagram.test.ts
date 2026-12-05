@@ -62,3 +62,16 @@ describe('W01 anchored readout and time-axis regression',()=>{
     }
   });
 });
+
+describe('W01 Doppler arrival-label separation',()=>{
+  it('keeps receiver arrival text away from the physical probe position in every Doppler preset',()=>{
+    for(const preset of waveVibrationCouplingPlugin.presets.filter(item=>item.params.mode==='doppler')){
+      const p=resolvePluginParams(waveVibrationCouplingPlugin.paramSchema,preset.params);
+      const marks=waveDiagramScene(createInitialState(p),p);
+      const status=marks.find(m=>m.primitive.kind==='text'&&m.primitive.text.startsWith('P · '));
+      expect(status).toBeTruthy();
+      if(status?.primitive.kind!=='text')throw Error('missing Doppler arrival label');
+      expect(Math.abs(status.primitive.y-p.probeY)).toBeGreaterThan(.35);
+    }
+  });
+});

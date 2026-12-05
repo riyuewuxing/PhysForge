@@ -47,7 +47,7 @@ describe('W01 live and substituted equation layout',()=>{
     expect(rows.find(row=>row.id==='mach-envelope')?.latex).toBe('\\sin\\alpha=1/\\beta');
     const live=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='retarded-wave');
     const sonic=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='sonic-arrival-wave');
-    expect(live?.latex).toContain('\\begin{aligned}');
+    expect(live?.latex).toContain('\\begin{gathered}');
     expect(live?.latex).toContain('\\Delta x=x_P-x_S(\\tau)');
     expect(sonic?.latex).toContain('d(\\tau)^2=\\Delta x^2+\\Delta y^2');
     expect(sonic?.latex).toContain('d(\\tau)\\ge0');
