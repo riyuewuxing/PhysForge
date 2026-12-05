@@ -1,0 +1,190 @@
+{
+  "product": "12c78dde6e5345226d0404c6bc5ef986f9f8b80b",
+  "source": "451525d8ffc587beb6cffea934df2a2bdda586bf",
+  "scope": "file",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-critical-decay",
+  "build": null,
+  "phases": {
+    "true-critical-file-only": "SCOPED_ASSERTED_PENDING_VISUAL"
+  },
+  "red": [],
+  "holds": [],
+  "errors": [],
+  "network": [],
+  "images": {
+    "file-true-rlc-critical-stock.png": {
+      "sha256": "867d1a645f9d6da7bb0c01ca07959eeb1ae3d92b6671d637189aa86fd58e4e2c",
+      "bytes": 164000,
+      "viewport": {
+        "width": 1280,
+        "height": 760
+      },
+      "origin": "native original viewport"
+    },
+    "file-six-genuine-steps-critical-ledger.png": {
+      "sha256": "acb762021241f82d9b1d315ef93674c560f3374dab420eab9b6c63b69947d8f0",
+      "bytes": 179404,
+      "viewport": {
+        "width": 1280,
+        "height": 760
+      },
+      "origin": "native original viewport"
+    }
+  },
+  "browser": "159.0.8154.6",
+  "file": {
+    "scheme": "file:",
+    "bytes": 2158493,
+    "sha256": "05e2ef675ab2b7ce6e21629f6881372bfb95f901840561ad0bee6f3466a02773",
+    "start": {
+      "t": 0,
+      "mode": "rlc-damped",
+      "inductanceH": 0.25,
+      "capacitanceF": 0.25,
+      "resistanceR": 2,
+      "initialChargeC": 0.5,
+      "driveVoltAmpUm": 10,
+      "driveOmega": 6.325,
+      "chargeQ": 0.5,
+      "currentI": 0,
+      "energyElectricJ": 0.5,
+      "energyMagneticJ": 0,
+      "initialEnergyJ": 0.5,
+      "totalEmEnergyJ": 0.5,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 0,
+      "energyResidualJ": 0,
+      "uCapV": 2,
+      "uResV": 0,
+      "uIndV": -2,
+      "uDriveV": 0,
+      "lossPowerW": 0,
+      "drivePowerW": 0,
+      "naturalPeriod": 1.5707963267948966,
+      "dampingRegime": 2,
+      "responseKind": 0
+    },
+    "a": [
+      "\\lambda_1=\\lambda_2=-\\frac{R}{2L},\\quad q(t)=q_0(1-\\lambda t)e^{\\lambda t}",
+      "\\lambda_1=\\lambda_2=-4.000\\,\\mathrm{s}^{-1},\\quad i_0=0\\,\\mathrm A",
+      "u_L+Ri+q/C=u_s",
+      "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+      "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+      "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+    ],
+    "initial": "file-true-rlc-critical-stock.png",
+    "after": {
+      "state": {
+        "t": 0.09999999999999999,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.25,
+        "resistanceR": 2,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.325,
+        "chargeQ": 0.4692240322210937,
+        "currentI": -0.5362560368088187,
+        "energyElectricJ": 0.440342384827644,
+        "energyMagneticJ": 0.03594631712673764,
+        "initialEnergyJ": 0.5,
+        "totalEmEnergyJ": 0.4762887019543816,
+        "jouleHeatJ": 0.023711298082413772,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 3.6795344549034326e-11,
+        "uCapV": 1.8768961288843748,
+        "uResV": -1.0725120736176375,
+        "uIndV": -0.8043840552667374,
+        "uDriveV": 0,
+        "lossPowerW": 0.5751410740278022,
+        "drivePowerW": 0,
+        "naturalPeriod": 1.5707963267948966,
+        "dampingRegime": 2,
+        "responseKind": 0
+      },
+      "labels": {
+        "chargeQ": "0.469 C",
+        "currentI": "-0.536 A",
+        "energyElectricJ": "0.440 J",
+        "energyMagneticJ": "0.036 J",
+        "totalEmEnergyJ": "0.476 J",
+        "jouleHeatJ": "0.024 J",
+        "naturalPeriod": "1.571 s",
+        "dampedPeriod": null,
+        "measuredPeriod": "—"
+      },
+      "optionalRendered": {
+        "dampedPeriod": {
+          "count": 0,
+          "val": null,
+          "actualAvailable": false
+        },
+        "measuredPeriod": {
+          "count": 1,
+          "val": "—",
+          "actualAvailable": false
+        }
+      },
+      "clocks": {
+        "canvas": 0.09999999999999999,
+        "readouts": 0.09999999999999999,
+        "chart": 0.09999999999999999
+      },
+      "formula": [
+        "\\lambda_1=\\lambda_2=-\\frac{R}{2L},\\quad q(t)=q_0(1-\\lambda t)e^{\\lambda t}",
+        "\\lambda_1=\\lambda_2=-4.000\\,\\mathrm{s}^{-1},\\quad i_0=0\\,\\mathrm A",
+        "u_L+Ri+q/C=u_s",
+        "i=-0.536\\,\\mathrm A,\\;q=0.469\\,\\mathrm C",
+        "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+        "Q_{\\rm heat}=0.024\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+      ],
+      "signs": {
+        "plateColors": [
+          "#fb7185",
+          "#38bdf8"
+        ],
+        "plateRects": [
+          {
+            "a": {
+              "x": 214.6496350364963,
+              "y": 171.96715328467153
+            },
+            "b": {
+              "x": 259.05839416058393,
+              "y": 176.23722627737223
+            },
+            "color": "#fb7185"
+          },
+          {
+            "a": {
+              "x": 214.6496350364963,
+              "y": 187.33941605839414
+            },
+            "b": {
+              "x": 259.05839416058393,
+              "y": 191.60948905109487
+            },
+            "color": "#38bdf8"
+          }
+        ],
+        "otherWidthHeightMatches": [],
+        "shaft": [
+          {
+            "x": 259.9124087591241,
+            "y": 86.13868613138683
+          },
+          {
+            "x": 297.4890510948905,
+            "y": 86.13868613138683
+          }
+        ],
+        "actualQ": 0.4692240322210937,
+        "actualI": -0.5362560368088187
+      },
+      "photo": "file-six-genuine-steps-critical-ledger.png"
+    },
+    "resetExact": true
+  },
+  "status": "SCOPED_NATIVE_NOT_STRICT"
+}

@@ -1,0 +1,258 @@
+{
+  "status": "ACTUAL_FILE_GREEN_WEB_PREBROWSER_TEST_RED_PRESERVED",
+  "source": "12c78dde6e5345226d0404c6bc5ef986f9f8b80b",
+  "harness": "451525d8ffc587beb6cffea934df2a2bdda586bf",
+  "run": 47461943302,
+  "webPreBrowser": {
+    "artifact": 15907093342,
+    "archive": {
+      "sha": "32689e1cca1d3ee9706f85c875c1c91991298789cb8707663df276cb815107d6",
+      "archiveBytes": 1233,
+      "crc": true,
+      "members": {
+        "simulations-typecheck.txt": {
+          "bytes": 108,
+          "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+          "gitSha1": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd"
+        },
+        "targeted-unit.txt": {
+          "bytes": 2562,
+          "sha256": "77c5f74b036412757355f3c014352b88d5b4a9a6c5d11c619d42b8a3787fa3ea",
+          "gitSha1": "bfda3e76c8a08927389da51101c4d0e562acd63b"
+        }
+      }
+    },
+    "job": 145489356896,
+    "logs": [
+      "2026-12-05T01:32:11.0569194Z  * [new branch]        audit/h86-failed-parent-replay -> origin/audit/h86-failed-parent-replay",
+      "2026-12-05T01:32:20.6670632Z  \u001b[31m❯\u001b[39m simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m1 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 18\u001b[2mms\u001b[22m\u001b[39m",
+      "2026-12-05T01:32:20.6671968Z    \u001b[31m❯\u001b[39m E09 critical stock presentation and neighboring physical boundaries \u001b[2m(8)\u001b[22m",
+      "2026-12-05T01:32:20.6766778Z \u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts\u001b[2m > \u001b[22mE09 critical stock presentation and neighboring physical boundaries\u001b[2m > \u001b[22mshows the repeated real root with its polynomial/exponential initial-condition term, not a period",
+      "2026-12-05T01:32:20.6770823Z \u001b[31m\u001b[1mAssertionError\u001b[22m: expected -0.5362560367436258 to be close to -0.5362560368285115, received difference is 8.48857650836976e-11, but expected 5e-11\u001b[39m",
+      "2026-12-05T01:32:20.6772406Z \u001b[36m \u001b[2m❯\u001b[22m simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts:\u001b[2m41:24\u001b[22m\u001b[39m",
+      "2026-12-05T01:32:20.6812651Z \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m",
+      "2026-12-05T01:32:20.6813746Z \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m23 passed\u001b[39m\u001b[22m\u001b[90m (24)\u001b[39m",
+      "2026-12-05T01:32:20.6859566Z ##[error]AssertionError: expected -0.5362560367436258 to be close to -0.5362560368285115, received difference is 8.48857650836976e-11, but expected 5e-11",
+      " ❯ simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts:41:24"
+    ],
+    "noWebDist": true,
+    "cause": "The newly written assertion asked one outer dt=.1 s step rather than six actual 1/60s steps. The two outer partitions differ in their internal RK4 substeps by design. 8.4886e-11 A versus the 5e-11 presentation witness gate; no existing solver threshold has been relaxed.",
+    "repair": "One newly added test only was changed to match the actual six separate Step entries, keeping original toBeCloseTo(...,10) threshold."
+  },
+  "file": {
+    "artifact": 15907756156,
+    "archive": {
+      "sha": "9ce107c3606db8134aa95ac89f1cd227ee4a85bc7af3f0387e59aa56ec364f90",
+      "archiveBytes": 1501130,
+      "crc": true,
+      "members": {
+        "em-lc-rlc-oscillation.html": {
+          "bytes": 2158493,
+          "sha256": "05e2ef675ab2b7ce6e21629f6881372bfb95f901840561ad0bee6f3466a02773",
+          "gitSha1": "899d14669a9de308a26e65fe7929a24c1ebc050a"
+        },
+        "export.log": {
+          "bytes": 160,
+          "sha256": "00562893a7fc5e73975a81f6e10d26e6c47b394c7815db92a6d64e9cd84f2dd3",
+          "gitSha1": "bde3c011fcb94a9377728fdcdd6a9547eeeb1fd9"
+        },
+        "file-six-genuine-steps-critical-ledger.png": {
+          "bytes": 179404,
+          "sha256": "acb762021241f82d9b1d315ef93674c560f3374dab420eab9b6c63b69947d8f0",
+          "gitSha1": "9413057eea2ccfdfa9e520272a9e2544725f64ea",
+          "nativeSize": [
+            1280,
+            760
+          ]
+        },
+        "file-true-rlc-critical-stock.png": {
+          "bytes": 164000,
+          "sha256": "867d1a645f9d6da7bb0c01ca07959eeb1ae3d92b6671d637189aa86fd58e4e2c",
+          "gitSha1": "63d4a29945605bfc9db796bee3a2c344282aa564",
+          "nativeSize": [
+            1280,
+            760
+          ]
+        },
+        "font.txt": {
+          "bytes": 17,
+          "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+          "gitSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+        },
+        "report.json": {
+          "bytes": 5476,
+          "sha256": "56c2d1a373bda46b96f929a55973b798b6100aee33a578236e6f668a8998260f",
+          "gitSha1": "058e4407b94cb27c0b97f7cb03f46dafd716ec74"
+        },
+        "singlefile-typecheck.txt": {
+          "bytes": 129,
+          "sha256": "bfdae025d9f4ee5c0f4ecf71e195739d3ef2680ebc0577bc21bfd61fc0f7f5a9",
+          "gitSha1": "afa268f7df261a9835c8f501be40505be052bcbb"
+        }
+      }
+    },
+    "report": {
+      "product": "12c78dde6e5345226d0404c6bc5ef986f9f8b80b",
+      "scope": "file",
+      "status": "SCOPED_NATIVE_NOT_STRICT",
+      "red": [],
+      "holds": [],
+      "errors": [],
+      "network": [],
+      "file": {
+        "scheme": "file:",
+        "bytes": 2158493,
+        "sha256": "05e2ef675ab2b7ce6e21629f6881372bfb95f901840561ad0bee6f3466a02773",
+        "start": {
+          "t": 0,
+          "mode": "rlc-damped",
+          "inductanceH": 0.25,
+          "capacitanceF": 0.25,
+          "resistanceR": 2,
+          "initialChargeC": 0.5,
+          "driveVoltAmpUm": 10,
+          "driveOmega": 6.325,
+          "chargeQ": 0.5,
+          "currentI": 0,
+          "energyElectricJ": 0.5,
+          "energyMagneticJ": 0,
+          "initialEnergyJ": 0.5,
+          "totalEmEnergyJ": 0.5,
+          "jouleHeatJ": 0,
+          "sourceWorkJ": 0,
+          "energyResidualJ": 0,
+          "uCapV": 2,
+          "uResV": 0,
+          "uIndV": -2,
+          "uDriveV": 0,
+          "lossPowerW": 0,
+          "drivePowerW": 0,
+          "naturalPeriod": 1.5707963267948966,
+          "dampingRegime": 2,
+          "responseKind": 0
+        },
+        "a": [
+          "\\lambda_1=\\lambda_2=-\\frac{R}{2L},\\quad q(t)=q_0(1-\\lambda t)e^{\\lambda t}",
+          "\\lambda_1=\\lambda_2=-4.000\\,\\mathrm{s}^{-1},\\quad i_0=0\\,\\mathrm A",
+          "u_L+Ri+q/C=u_s",
+          "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ],
+        "initial": "file-true-rlc-critical-stock.png",
+        "after": {
+          "state": {
+            "t": 0.09999999999999999,
+            "mode": "rlc-damped",
+            "inductanceH": 0.25,
+            "capacitanceF": 0.25,
+            "resistanceR": 2,
+            "initialChargeC": 0.5,
+            "driveVoltAmpUm": 10,
+            "driveOmega": 6.325,
+            "chargeQ": 0.4692240322210937,
+            "currentI": -0.5362560368088187,
+            "energyElectricJ": 0.440342384827644,
+            "energyMagneticJ": 0.03594631712673764,
+            "initialEnergyJ": 0.5,
+            "totalEmEnergyJ": 0.4762887019543816,
+            "jouleHeatJ": 0.023711298082413772,
+            "sourceWorkJ": 0,
+            "energyResidualJ": 3.6795344549034326e-11,
+            "uCapV": 1.8768961288843748,
+            "uResV": -1.0725120736176375,
+            "uIndV": -0.8043840552667374,
+            "uDriveV": 0,
+            "lossPowerW": 0.5751410740278022,
+            "drivePowerW": 0,
+            "naturalPeriod": 1.5707963267948966,
+            "dampingRegime": 2,
+            "responseKind": 0
+          },
+          "labels": {
+            "chargeQ": "0.469 C",
+            "currentI": "-0.536 A",
+            "energyElectricJ": "0.440 J",
+            "energyMagneticJ": "0.036 J",
+            "totalEmEnergyJ": "0.476 J",
+            "jouleHeatJ": "0.024 J",
+            "naturalPeriod": "1.571 s",
+            "dampedPeriod": null,
+            "measuredPeriod": "—"
+          },
+          "optionalRendered": {
+            "dampedPeriod": {
+              "count": 0,
+              "val": null,
+              "actualAvailable": false
+            },
+            "measuredPeriod": {
+              "count": 1,
+              "val": "—",
+              "actualAvailable": false
+            }
+          },
+          "clocks": {
+            "canvas": 0.09999999999999999,
+            "readouts": 0.09999999999999999,
+            "chart": 0.09999999999999999
+          },
+          "formula": [
+            "\\lambda_1=\\lambda_2=-\\frac{R}{2L},\\quad q(t)=q_0(1-\\lambda t)e^{\\lambda t}",
+            "\\lambda_1=\\lambda_2=-4.000\\,\\mathrm{s}^{-1},\\quad i_0=0\\,\\mathrm A",
+            "u_L+Ri+q/C=u_s",
+            "i=-0.536\\,\\mathrm A,\\;q=0.469\\,\\mathrm C",
+            "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+            "Q_{\\rm heat}=0.024\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+          ],
+          "signs": {
+            "plateColors": [
+              "#fb7185",
+              "#38bdf8"
+            ],
+            "plateRects": [
+              {
+                "a": {
+                  "x": 214.6496350364963,
+                  "y": 171.96715328467153
+                },
+                "b": {
+                  "x": 259.05839416058393,
+                  "y": 176.23722627737223
+                },
+                "color": "#fb7185"
+              },
+              {
+                "a": {
+                  "x": 214.6496350364963,
+                  "y": 187.33941605839414
+                },
+                "b": {
+                  "x": 259.05839416058393,
+                  "y": 191.60948905109487
+                },
+                "color": "#38bdf8"
+              }
+            ],
+            "otherWidthHeightMatches": [],
+            "shaft": [
+              {
+                "x": 259.9124087591241,
+                "y": 86.13868613138683
+              },
+              {
+                "x": 297.4890510948905,
+                "y": 86.13868613138683
+              }
+            ],
+            "actualQ": 0.4692240322210937,
+            "actualI": -0.5362560368088187
+          },
+          "photo": "file-six-genuine-steps-critical-ledger.png"
+        },
+        "resetExact": true
+      }
+    },
+    "realBehavior": "Exact native true offline file and Reset complete. Actual six native Steps match the analytic i at 1.9693e-11 A, within the original 5e-11 witness gate."
+  }
+}
