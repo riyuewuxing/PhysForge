@@ -179,8 +179,10 @@ describe('E09 label and fit regression',()=>{
       expect(bar.y-summary.primitive.y).toBeGreaterThanOrEqual(.30);
       const oldPeriod=marks.find(m=>m.primitive.kind==='text'&&m.primitive.text.startsWith('实测'));
       const exactOverdamped=lcRlcPresets[i]?.id==='rlc-overdamped-decay';
-      const period=exactOverdamped?marks.find(m=>m.primitive.kind==='text'&&m.primitive.text==='过阻尼衰减 · 无振荡周期'):oldPeriod;
-      if(exactOverdamped)expect(oldPeriod).toBeUndefined();
+      const exactCritical=lcRlcPresets[i]?.id==='rlc-critical-decay';
+      const label=exactOverdamped?'过阻尼衰减 · 无振荡周期':exactCritical?'临界阻尼 · 无振荡周期':null;
+      const period=label?marks.find(m=>m.primitive.kind==='text'&&m.primitive.text===label):oldPeriod;
+      if(label)expect(oldPeriod).toBeUndefined();
       if(p.mode!=='rlc-ac-resonance'){
         expect(period?.slot).toBe(2.8);
         if(period?.primitive.kind!=='text')throw Error('period');

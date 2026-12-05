@@ -10,8 +10,8 @@ function params(id: string) {
   return resolvePluginParams(plugin.paramSchema,preset.params);
 }
 
-function nativeLabelCalls(id: string, width: number, height: number, dpr = 1) {
-  const p=params(id),s=createInitialState(p);
+function nativeLabelCalls(id: string, width: number, height: number, dpr = 1, initialCharge?:number) {
+  const base=params(id),p=initialCharge===undefined?base:{...base,initialChargeC:initialCharge},s=createInitialState(p);
   const calls:{text:string;font:string;x:number;y:number;maxWidth?:number}[]=[];
   const noop=()=>{};
   // The real render method is called; this spy records semantic slot text/font.
@@ -45,7 +45,9 @@ describe('E09 ideal LC presentation (not a repeated solver matrix)',()=>{
       id:'lc-energy',label:'实际功—热账本',latex:'E_C+E_L+Q_{\\rm heat}=E_0+W_s',
       substitutedLatex:'Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J'
     });
-    expect(nativeLabelCalls(id,3840,2160).find(x=>x.text.startsWith('i='))?.font).toBe('11px sans-serif');
+    // Exact critical q0=.5 gained its own visual lesson. Its non-stock q0 negative stays fixed.
+    const nonStockCharge=id==='rlc-critical-decay' ? .6 : undefined;
+    expect(nativeLabelCalls(id,3840,2160,1,nonStockCharge).find(x=>x.text.startsWith('i='))?.font).toBe('11px sans-serif');
   });
 
   it('makes the real ideal circuit labels legible only on large teaching surfaces, independent of DPR',()=>{

@@ -1,6 +1,7 @@
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, drawAnchoredDiagramText, classroomMarkScale, type CanvasLabel, type LabelObstacle, type DiagramPrimitive, type ParamFieldSpec, type Viewport, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { lcRlcPresets } from './presets.js';
 import { stockOverdampedCaption, stockOverdampedFormula, stockOverdampedRates } from './overdampedClassroom.js';
+import { stockCriticalCaption, stockCriticalFormula, stockCriticalRate } from './criticalClassroom.js';
 import {
   checkInvariants,
   computeImpedanceSummary,
@@ -116,7 +117,7 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
       const y=-.42,h=1.43;
       line(.14,y,2.94,y,'muted');line(.14,y+h,2.94,y+h,'muted',true);label(1.52,1.29,'标尺 '+number(maxE)+' J','muted',2.8);
       for(const k of keys){rect(k.x-.26,y,.52,h,'muted');if(k.v>0)rect(k.x-.26,y,.52,h*k.v/maxE,k.t,true);label(k.x,y-.19,k.n,k.t,.84);label(k.x,y-.42,number(k.v)+' J',k.t,.84);}
-      label(1.52,-1.10,stockOverdampedRates(s,p)?stockOverdampedCaption:
+      label(1.52,-1.10,stockCriticalRate(s,p)!==null?stockCriticalCaption:stockOverdampedRates(s,p)?stockOverdampedCaption:
         s.measuredPeriod===null?'实测周期：等待两次向上过零':'实测过零间隔 '+number(s.measuredPeriod)+' s','muted',2.8);
     }
     // Shared power/energy ledger. Keep the reference and stack on one scale.
@@ -204,7 +205,8 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
   getControlHandles:(_s,p)=>p.mode==='rlc-ac-resonance'?[{id:'drive-omega',label:'ω='+p.driveOmega.toFixed(2),position:{x:freqX(p.driveOmega),y:rail.y},handleKind:'point',showWhenIdle:false,color:'#fbbf24',
     onDrag:wp=>({driveOmega:Math.round(Math.max(1,Math.min(35,1+(wp.x-rail.left)/(rail.right-rail.left)*34))*10)/10})}]:[],
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-lc-rlc-oscillation',title:'LC 电磁振荡与 RLC 谐振',params:p}),importScene:dsl=>dsl.params as Partial<LcRlcParams>},
-  exportDiagramIR:(s,p)=>({width:960,height:530,viewBox:bounds,title:stockOverdampedRates(s,p)?'RLC 过阻尼：非振荡衰减与能量':
+  exportDiagramIR:(s,p)=>({width:960,height:530,viewBox:bounds,title:stockCriticalRate(s,p)!==null?'RLC 临界阻尼：非振荡衰减与能量':
+      stockOverdampedRates(s,p)?'RLC 过阻尼：非振荡衰减与能量':
       p.mode==='rlc-ac-resonance'?'串联 RLC 受迫振荡与参考响应':'LC/RLC 自由振荡与能量',
     primitives:lcScene(s,p,new Set(['circuit','energyBars','phasorPlot'])).map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,v,layers)=>{
@@ -216,7 +218,8 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     const labels:CanvasLabel[]=[],reserved:LabelObstacle[]=[],anchored:{q:Extract<DiagramPrimitive,{kind:'text'}>;slot:number;color:string;fontPx:number}[]=[];
     const path=(points:readonly Point[])=>{if(!points.length)return;const a=m.toScreen(points[0]!.x,points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const q of points.slice(1)){const b=m.toScreen(q.x,q.y);ctx.lineTo(b.x,b.y);}};
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
-    const markBoost=classroomBoost+(stockOverdampedRates(s,p)?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
+    const passiveNonOscillatoryStock=stockCriticalRate(s,p)!==null||stockOverdampedRates(s,p)!==null;
+    const markBoost=classroomBoost+(passiveNonOscillatoryStock?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
     lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow,slot},i)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wire'||tone==='magnetic'?2.5:1.8;
       ctx.shadowBlur=glow&&!paper?6:0;ctx.shadowColor=color;
@@ -266,6 +269,8 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     }
     else items.unshift({id:'lc-reference',label:responseLabels[ref.responseKind]??'解析参考',latex:'|Z|=\\sqrt{R^2+(X_L-X_C)^2}',
       substitutedLatex:'|Z|='+ref.zMag.toFixed(3)+'\\,\\Omega'+(ref.referenceCurrentPeak===undefined?'':',\\;I_m='+ref.referenceCurrentPeak.toFixed(3)+'\\,\\mathrm A')});
+    const repeated=stockCriticalRate(s,p);
+    if(repeated!==null)return items.map(item=>item.id==='lc-period'?stockCriticalFormula(repeated):item);
     const rates=stockOverdampedRates(s,p);
     return rates?items.map(item=>item.id==='lc-period'?stockOverdampedFormula(rates):item):items;
   }
