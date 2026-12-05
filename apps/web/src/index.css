@@ -1525,3 +1525,17 @@ input[type="range"].pf-slider::-moz-range-thumb {
     font-size:16px;
   }
 }
+
+/* N03 narrow teaching card: keep mathematical relations in native KaTeX,
+   with separate readable numerical telemetry and no forced one-line fit. */
+[data-model-id="modern-nuclear-recoil-decay"] .pf-katex-row .katex {
+  white-space:normal;
+}
+@media (orientation:portrait) {
+  [data-model-id="modern-nuclear-recoil-decay"][data-app-mode="stage"] [data-testid="fullscreen-formula"] .pf-katex-row .katex {
+    font-size:16px;
+  }
+  [data-model-id="modern-nuclear-recoil-decay"][data-app-mode="stage"] [data-testid="stage-formula-values"] .pf-katex-row .katex {
+    font-size:14px;
+  }
+}
