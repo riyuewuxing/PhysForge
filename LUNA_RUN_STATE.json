@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "agent": "Luna",
+  "branch": "assist/v4-reference-batch3-luna-c",
+  "task_id": "PF-V4-LUNA-B3-C-01",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-05T12:19:24Z",
+  "latest_product_sha": "dee1a0cab220f786abf4c81dba12774c330458d5",
+  "last_evidence": [
+    "Independent branch assist/v4-reference-batch3-luna-c contains 13 commits after checkpoint 14eb24379b727679dd964c464440b7e4ba5f5a42; current product SHA dee1a0cab220f786abf4c81dba12774c330458d5.",
+    "Checkpoint baseline: 17/17 C test files and 126/126 assertions passed at 14eb24379b727679dd964c464440b7e4ba5f5a42.",
+    "At dee1a0cab220f786abf4c81dba12774c330458d5, targeted C suite reported 17/17 files and 129 assertions passed; /PhysForge/ web build passed.",
+    "At dee1a0cab220f786abf4c81dba12774c330458d5, workspace package typechecks passed, but root pnpm typecheck failed in unchanged scripts/b4-compression.test.ts and scripts/b4-standalone-visible-operation.test.ts.",
+    "Automated browser audit at dee1a0cab220f786abf4c81dba12774c330458d5 reported 145 studio rows, 29 direct-speech rows, 29 Story rows, and 5 interaction groups without script errors; manual mobile screenshot review found unresolved E07/E08 label collisions, so visual acceptance is incomplete.",
+    "The worktree contains 1113 ignored generated audit files totaling 580650733 bytes; they are not committed or pushed."
+  ],
+  "completed": [
+    "Independent C worktree and branch established from the verified Gemini checkpoint.",
+    "Model-local formula/layout work and related regression test updates committed for M02, M07, E07, and E08.",
+    "C audit runner created; baseline/current targeted test evidence, build, typecheck, and browser automation results recorded in the STOPPED handoff."
+  ],
+  "remaining": [
+    "Fix E07 and E08 narrow viewport label collisions found during manual review.",
+    "Complete manual visual review across all presets and five required environments after any final model edits.",
+    "Run affected tests, final build and final browser matrix against the final product SHA.",
+    "Classify M03 and any other unchanged model only after complete visual acceptance; do not infer NO_CHANGE from lack of edits.",
+    "The full task was stopped before complete visual acceptance and final Sol integration review."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": "User explicitly instructed STOPPED and requested the current work be pushed to GitHub; E07/E08 mobile visual defects and final acceptance remain incomplete.",
+  "next_action": "No further implementation in this run. The independent branch is being delivered in STOPPED state for Sol review; resume only on explicit new instruction."
+}
