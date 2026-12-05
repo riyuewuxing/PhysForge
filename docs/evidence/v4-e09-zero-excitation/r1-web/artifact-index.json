@@ -1,0 +1,132 @@
+{
+  "scope": "ACTUAL_PRODUCT_HOLDS",
+  "run": 47470549452,
+  "artifact": 15910798986,
+  "raw": {
+    "zipBytes": 10065849,
+    "zipSha256": "0323d949d719956e0626c0eed5ac8352885d7b9977ed2c3bb00d3610f9b54c4d",
+    "crcValid": true,
+    "members": {
+      "01-zero-real-paused-start.png": {
+        "bytes": 453417,
+        "sha256": "427f3d4259a87faefde6dc1fc430700188697e9be63e7a7e76a708ed25531a6e",
+        "gitBlob": "430fffe37f1d9070b6e9c18ac4582ffbb511c7bd"
+      },
+      "02-zero-native-after-actual-advance.png": {
+        "bytes": 454723,
+        "sha256": "0ae04941259ce13be1631d1dea679c93c0fd09487d6506a88def28501450d364",
+        "gitBlob": "73fc4dbbdfe7d222a84b15406b66663b75e082d5"
+      },
+      "03-zero-separate-actual-axes.png": {
+        "bytes": 454723,
+        "sha256": "0ae04941259ce13be1631d1dea679c93c0fd09487d6506a88def28501450d364",
+        "gitBlob": "73fc4dbbdfe7d222a84b15406b66663b75e082d5"
+      },
+      "03-zero-shared-actual-axes.png": {
+        "bytes": 454005,
+        "sha256": "5c5596744eb773212b02b2253733713ef56573c01e9fa1d8d668edbc6aa60586",
+        "gitBlob": "92937e3c5df2664f944bb65cf63f10f61880a504"
+      },
+      "04-original-zero-workbook-preview.png": {
+        "bytes": 27765,
+        "sha256": "1ea7a5d82b752eab12e917cc36899de1eb562ddb565094bb161471b3ca04631c",
+        "gitBlob": "21d819e778b0c2aa5ff789b349dc4034a0638787"
+      },
+      "05-actual-positive-source-two-steps.png": {
+        "bytes": 462975,
+        "sha256": "232548cbb4925564893b8084eef27a6bbe76c9b3219f3420cbec47dd55f0d6b7",
+        "gitBlob": "7ff02c0ad276edf3ab40420df9d72b47fbc0a9e6"
+      },
+      "1024-actual-zero-direct.png": {
+        "bytes": 297721,
+        "sha256": "03e7e3c657b68e7c3a66d5140b19d984ad55f4462611028b14b3409057255670",
+        "gitBlob": "79bf70f6cf7ea514fbc7179530ed27bf6d6fbcd6"
+      },
+      "1024-actual-zero-generated-ninth.png": {
+        "bytes": 264431,
+        "sha256": "d898f5370f058fe59d0cc2a323dfc8f87cbd346c1c8cb11e922216bd9308e837",
+        "gitBlob": "7fc825681d183ed72272c259a7ef965a37fb2998"
+      },
+      "1024-actual-zero-ordinary.png": {
+        "bytes": 331329,
+        "sha256": "e7963fe98248cd6eaf2c232364b9c4cbf4f6fba9a452af511e93d23f2aefb742",
+        "gitBlob": "303d6a541764d5513727d43ca75d8a91a9155638"
+      },
+      "3840-actual-zero-direct.png": {
+        "bytes": 1763820,
+        "sha256": "8e514a7b4875c515b481257e475a205e5911735ab4e3df4237dc5e5cb1bc3ff7",
+        "gitBlob": "d1e8608f967854295403ca0c89b2159c6a9e5c4b"
+      },
+      "3840-actual-zero-generated-ninth.png": {
+        "bytes": 1695365,
+        "sha256": "010a9335c1b2eb73cd25b0e86895e8ca1a6b7873d2b2e4a63792ef9de8223a59",
+        "gitBlob": "8870a19b4fe32e8b77013e476286168ea42d496b"
+      },
+      "3840-actual-zero-ordinary.png": {
+        "bytes": 2083350,
+        "sha256": "f058e226ea3c0a8300db8f66349f7eeefeb9c33b206a9caea8c32e96c0e0ce61",
+        "gitBlob": "59860c1f0f45844ac22f645b6b027b6b04951e4e"
+      },
+      "actual-zero-excitation-held-worksheet.svg": {
+        "bytes": 8126,
+        "sha256": "e064782460a7c4ce99dc184ac55e642e71518c77daf062af0f67cd6716372e01",
+        "gitBlob": "aa2f4472b0e6f7066d37b24549200b204b92def4"
+      },
+      "actual-zero-time-advances-circuit-invariant.webm": {
+        "bytes": 1425301,
+        "sha256": "b8aa589f73045b300d254ab156f8cb33ebd3d0151a36c22e2d9d73feab40abf3",
+        "gitBlob": "41092fd983c77d4aee037f2d474a844e8f607d73"
+      },
+      "exact-scope-paths.txt": {
+        "bytes": 173,
+        "sha256": "f209cd173861df5def26356dfc673cd6ac43c5e30eaa6cce81e9cf4ad8c3beaa",
+        "gitBlob": "c0acb885ea0632b39b305d64d9938dc3426b9610"
+      },
+      "report.json": {
+        "bytes": 165388,
+        "sha256": "1bc8982d2ea1c5705def3a2f039ad0ee693eb09cb2de941f8e12d8202c432c0f",
+        "gitBlob": "c75cfb896ed1215b559294c152d36357d19e82bc"
+      },
+      "source.txt": {
+        "bytes": 199,
+        "sha256": "4cc1d758e7ddff8408934e55712d49cef90555a5aa4c6749673b84f790d0066c",
+        "gitBlob": "6f0fccdf753cc7466f1095e82313a5cf41ae9350"
+      },
+      "zero-actual-browser-states.json": {
+        "bytes": 27226,
+        "sha256": "9dc405b30c9445091598b3d88f1bbae0b9b3b9a418a22fdbacccc12d2b72710f",
+        "gitBlob": "0e28d5390143c0daec444f60f675d6fa2a84d27a"
+      }
+    }
+  },
+  "rawShortIndependentFilmDecode": {
+    "durationBetweenFrames": 6.64,
+    "maxGap": 0.040000000000000036,
+    "n": 167,
+    "sizes": [
+      [
+        1280,
+        720
+      ]
+    ]
+  },
+  "caption": "A real posed zero trace with clocks advancing and no current/energy motion, followed later by labeled positive control; no invented period.",
+  "sharedRealHolds": [
+    "1024/3840 generated ninth beat host risk",
+    "all zero plotted on 0/50/100 signed A/V and J/J fallback",
+    "active plot/readout time lag (no lag once held)"
+  ],
+  "localRealHold": "actual 11px UHD q and duplicate status, historical generic SVG title",
+  "priorNativePhases": {
+    "true-zero-release-not-faked-oscillation": "NATIVE_SCOPE_ASSERTED",
+    "true-static-zero-charts-under-active-time": "NATIVE_SCOPE_ASSERTED",
+    "actual-layers-restore-zero-held-canvas": "NATIVE_SCOPE_ASSERTED",
+    "actual-zero-worksheet-print": "NATIVE_SCOPE_ASSERTED",
+    "trusted-reversible-positive-control-and-zero-step": "NATIVE_SCOPE_ASSERTED",
+    "decode-genuine-browser-original": "NATIVE_SCOPE_ASSERTED",
+    "actual-ready-ordinary-and-direct-1024": "NATIVE_SCOPE_ASSERTED",
+    "actual-generated-zero-ninth-1024": "NATIVE_SCOPE_ASSERTED",
+    "actual-ready-ordinary-and-direct-3840": "NATIVE_SCOPE_ASSERTED",
+    "actual-generated-zero-ninth-3840": "NATIVE_SCOPE_ASSERTED"
+  }
+}
