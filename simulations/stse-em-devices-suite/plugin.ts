@@ -1,7 +1,7 @@
 import { emDevicesStoryDecks } from './storyDecks.js';
 import { flightReadout } from './particleFlight.js';
 import { cyclotronReadout, cyclotronHistory, CYCL_DISPLAY_RADIUS } from './cyclotronFlight.js';
-import { deviceDiagramPoint, getDeviceSchematic, deeOutline, deviceCueColor, deviceClassroomGeometry } from './deviceGeometry.js';
+import { deviceDiagramPoint, getDeviceSchematic, deeOutline, deviceCueColor, deviceClassroomGeometry, placeMhdLoadCaption, placeMhdDuctCaption } from './deviceGeometry.js';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { emDevicesPresets } from './presets.js';
@@ -575,6 +575,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       }
     }
     ctx.fillStyle=annotation;ctx.font=`${bodyPx}px system-ui, sans-serif`;ctx.textAlign='center';
+    const measureInk=(text:string)=>{const q=ctx.measureText(text);return {left:q.actualBoundingBoxLeft,right:q.actualBoundingBoxRight,ascent:q.actualBoundingBoxAscent,descent:q.actualBoundingBoxDescent};};
     for (const label of diagram.labels) {
       const p=m.toScreen(label.x,label.y);
       const terminal=/^(上|下) /.test(label.text);
@@ -595,7 +596,26 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
           baseline=edge+ctx.measureText(label.text).actualBoundingBoxAscent+4*mark;
         }
       }
-      ctx.fillText(label.text,p.x,baseline);
+      let x=p.x;
+      if(params.device==='mhd-generator'&&(label.text==='外负载 R'||label.text==='导电流体通道')){
+        const ink=measureInk(label.text),gap=Math.max(3,3*mark);
+        const part=(id:string)=>diagram.parts.find(q=>q.id===id)!;
+        const polarity=diagram.labels.find(q=>q.text.startsWith(label.text==='外负载 R'?'上 ':'下 '))!;
+        const terminalPoint=m.toScreen(polarity.x,polarity.y);
+        ctx.save();ctx.font=`bold ${terminalPx}px system-ui, sans-serif`;const terminalInk=measureInk(polarity.text);ctx.restore();
+        if(label.text==='外负载 R'){
+          const load=part('mhd-load'),lead=part('mhd-lead-left'),current=diagram.cues.find(q=>q.id==='mhd-load-current');
+          const q=placeMhdLoadCaption(p,ink,{arrowY:current?m.toScreen(current.x,current.y).y:null,loadTop:m.toScreen(load.x,load.y+load.height/2).y,loadBottom:m.toScreen(load.x,load.y-load.height/2).y,leadRight:m.toScreen(lead.x+lead.width/2,lead.y).x,upperTerminalLeft:terminalPoint.x-terminalInk.left,gap:gap+strokeScale});
+          x=q.x;baseline=q.y;
+        }else{
+          const duct=part('mhd-duct'),electrode=part('mhd-electrode-lower');
+          const edge=m.toScreen(electrode.x,electrode.y-electrode.height/2).y;
+          const terminalBaseline=edge+terminalInk.ascent+4*mark;
+          const q=placeMhdDuctCaption(p,ink,{ductLeft:m.toScreen(duct.x-duct.width/2,duct.y).x,electrodeBottom:edge,terminalLeft:terminalPoint.x-terminalInk.left,terminalBottom:terminalBaseline+terminalInk.descent,terminalBaseline,gap});
+          x=q.x;baseline=q.y;
+        }
+      }
+      ctx.fillText(label.text,x,baseline);
     }
     ctx.textAlign='left';
 
