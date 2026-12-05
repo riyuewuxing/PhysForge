@@ -1825,8 +1825,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const rippleBeat=rippleDeck&&rippleDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const rippleInvalidStockStory=rippleBeat?.id==='fdtd-overlap-invalid'&&pm.mode==='double-slit'&&pm.slitWidthCells===20&&pm.slitSepCells===14;
     const rippleSingleStockStory=rippleBeat?.id==='fdtd-single-slit-diffraction'&&pm.mode==='single-slit';
+    const rippleRefractionStockStory=rippleBeat?.id==='fdtd-refraction-snell'&&pm.mode==='refraction-prism'&&
+      pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1;
     const rippleStockStory=!!rippleDeck&&rippleDeck.id==='wave-2d-ripple-fdtd:presets'&&
-      (rippleSingleStockStory||rippleInvalidStockStory)&&rippleBeat?.simAction==='reset-pause'&&!rippleBeat.camera&&
+      (rippleSingleStockStory||rippleInvalidStockStory||rippleRefractionStockStory)&&rippleBeat?.simAction==='reset-pause'&&!rippleBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const priorRippleStory=rippleStockStoryCameraRef.current;
@@ -1844,7 +1846,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       (!requestedStoryDeckRef.current||rippleStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(p.meta.id==='wave-2d-ripple-fdtd'&&drawState!==null){
       const model=p as unknown as RippleStagePlugin,cur=latestRef.current,v=viewportRef.current;
-      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,rippleStockStory,rippleInvalidStockStory]);
+      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,rippleStockStory,rippleInvalidStockStory,rippleRefractionStockStory]);
       const fresh=rippleSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1854,7 +1856,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const hud=rippleStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
         const baselineBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const bottom=rippleStockStory?Math.min(baselineBottom,v.height-16,hud&&hud.height>0?hud.top-box.top-16:v.height-16):baselineBottom;
-        const title=rippleStockStory&&rippleInvalidStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const title=rippleStockStory&&(rippleInvalidStockStory||rippleRefractionStockStory)?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
         const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
         rippleSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }

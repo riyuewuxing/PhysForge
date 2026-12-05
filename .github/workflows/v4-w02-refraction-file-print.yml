@@ -39,6 +39,7 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
+      - run: pnpm --filter @physforge/web typecheck
       - name: Build exact stock HTML and inspect file, SVG and full screen
         run: |
           mkdir -p artifacts/w02-refraction-file-print

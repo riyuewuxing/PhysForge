@@ -68,7 +68,7 @@ try{
    }
    await p.setViewportSize({width:1024,height:650});await tid(p,'btn-fullscreen-speech').click();await tid(p,'btn-toggle-story').click();await tid(p,'story-caption').waitFor({state:'visible'});
    await p.getByRole('button',{name:/第 4 镜/}).click();await flush(p);
-   const beat=await data(p,k);stock(beat);assert.equal(beat.fieldTime,0);x.story={caption:await tid(p,'story-caption').innerText(),shot:await shot(p,'05-actual-generated-story-1024')};assert.match(x.story.caption,/折射/);
+   const beat=await data(p,k);stock(beat);assert.equal(beat.fieldTime,0);x.story={formula:await tid(p,'fullscreen-formula').locator('annotation').allTextContents(),caption:await tid(p,'story-caption').innerText(),shot:await shot(p,'05-actual-generated-story-1024')};assert.match(x.story.caption,/折射/);assert.ok(x.story.formula.some(form=>form.includes('ideal')));
    await tid(p,'btn-exit-fullscreen-speech').click();await tid(p,'topbar').waitFor({state:'visible'});await flush(p);assert.deepEqual(await data(p,k),beat);
   }finally{await c.close();}
  })
