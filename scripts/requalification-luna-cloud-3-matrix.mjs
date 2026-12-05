@@ -542,7 +542,8 @@ try {
   if (server) await new Promise((resolve) => server.close(resolve));
   fs.writeFileSync(path.join(OUT, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
 }
-\nconsole.log('LUNA3_FINAL_REPORT '+JSON.stringify({
+
+console.log('LUNA3_FINAL_REPORT '+JSON.stringify({
   screenshots: report.screenshots.length,
   modeCoverage: Object.fromEntries(Object.entries(report.modeCoverage).map(([key, rows]) => [key, rows.length])),
   formulaScrolls: Object.fromEntries(Object.entries(report.modeCoverage).map(([key, rows]) =>
