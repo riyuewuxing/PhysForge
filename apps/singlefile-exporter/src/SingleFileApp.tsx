@@ -220,7 +220,10 @@ export const SingleFileApp: React.FC = () => {
   }, []);
 
   const [activePresetId, setActivePresetId] = useState<string | null>(
-    __INITIAL_PRESET_DATA__?.presetId ?? initialPreset?.id ?? null
+    // Embedded custom params without an explicit matching preset must not
+    // inherit the first row's selected appearance. Keep that fallback for
+    // an actual stock export without a user scene.
+    __INITIAL_PRESET_DATA__ ? __INITIAL_PRESET_DATA__.presetId ?? null : initialPreset?.id ?? null
   );
   const [params, setParams] = useState<ParamRecord>(() =>
     resolvePluginParams(
@@ -1086,6 +1089,7 @@ export const SingleFileApp: React.FC = () => {
               <button
                 key={preset.id}
                 data-preset-id={preset.id}
+                aria-pressed={preset.id === activePresetId}
                 type="button"
                 onClick={() => {
                   setActivePresetId(preset.id);
