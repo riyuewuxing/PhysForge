@@ -1,0 +1,20 @@
+{
+  "status": "IN_PROGRESS_EXACT_SINGLE_NATIVE_SCOPE",
+  "base": "85d4f6c73c5d49d7c30d0dab63e494a6900420e6",
+  "branch": "cloud/v4-dot-luna-a-f-mechanics-under-compensated",
+  "stock": "af-under-compensated-f-intercept",
+  "model": "exp-mechanics-error-lab",
+  "officialSourceReused": {
+    "build": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": 47079997898,
+    "artifact": 15706476857,
+    "exactLocalBlobs": [
+      "cc25a8ac0a2cff64a3c2811b90aaedc7a150f247",
+      "ce0b9e1542219b05745f0cbf92553711b5e45a24",
+      "0450d558e836ffcc4dc975bb89ffe142400f135b",
+      "24f0766836160077886ee757713c97a3c09e9261"
+    ]
+  },
+  "strictLedgerAdmission": false,
+  "scope": "No current code/motion change, verify actual measurements and scoped layouts. Avoid repeating historical seeded data."
+}
