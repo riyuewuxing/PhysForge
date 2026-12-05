@@ -1,0 +1,54 @@
+name: V4 Dot Luna-B E09 damped classroom model-only native baseline, no rebuild
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-rlc-damped']
+    paths:
+      - '.github/workflows/v4-dot-e09-rlc-damped-baseline.yml'
+      - 'scripts/requalification-e09-rlc-damped-baseline.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  real-model-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Existing exactly built dist with the same E09 plugin, engine and vector renderer
+        uses: actions/download-artifact@v4
+        with:
+          repository: riyuewuxing/PhysForge
+          run-id: 47424414754
+          github-token: ${{ github.token }}
+          name: v4-e09-ideal-lc-exact-web-dist
+          path: apps/web/dist
+      - name: Pinned runner-only CJK
+        uses: actions/download-artifact@v4
+        with:
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          pnpm exec playwright install --with-deps chromium
+      - run: node scripts/requalification-e09-rlc-damped-baseline.mjs
+        timeout-minutes: 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-rlc-damped-native-original-baseline
+          path: artifacts/e09-rlc-damped-original/
+          if-no-files-found: error
+          retention-days: 14

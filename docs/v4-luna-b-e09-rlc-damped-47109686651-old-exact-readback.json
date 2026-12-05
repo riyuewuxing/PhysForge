@@ -1,0 +1,199 @@
+{
+  "run": 47109686651,
+  "artifact": 15721521100,
+  "oldExactSource": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+  "rawArchiveSha": "cc06fa1f6c50085bedd1568b37849d2f456256af6e62295657ed3b8ddced3cb4",
+  "rawReportSha": "64f698ef6c9c335d1a509fc22e330148458452d61312ef12ccb636911a774953",
+  "bytes": 15616147,
+  "crc": 27,
+  "keys": [
+    "source",
+    "build",
+    "result",
+    "photos",
+    "errors",
+    "outside"
+  ],
+  "photos": {
+    "rlc-damped-decay-1.png": {
+      "sha": "996fbf2c8f2df81936fd4e7bdc81950e5bae777cbb2dd97b9fb1e23714302532",
+      "size": [
+        1440,
+        900
+      ],
+      "bytes": 579860
+    },
+    "rlc-damped-decay-2.png": {
+      "sha": "d41cb2f23719a72bd09b485aee9d6c0878ab08371cf42f33889df542dcf843c8",
+      "size": [
+        1440,
+        900
+      ],
+      "bytes": 577693
+    },
+    "rlc-damped-decay-3.png": {
+      "sha": "06b38d11d3d8e3ff291c06d2e3ca66a3a5579ede5bda515b4076c43543fefc92",
+      "size": [
+        1440,
+        900
+      ],
+      "bytes": 577714
+    }
+  },
+  "N": 154,
+  "end": 2.5500000000000216,
+  "largestGapS": 0.020833333333333398,
+  "initialE": 1.25,
+  "alpha": 1.6,
+  "omega0": 6.324555320336759,
+  "w": 6.118823416311342,
+  "period": 1.0268616823342367,
+  "undampedPeriod": 0.99345882657961,
+  "samePolarityExtremaAmplitudeRatio": 0.19340309524249538,
+  "maxError": {
+    "chargeQ": 3.731290276753896e-11,
+    "currentI": 2.2715118674909718e-10,
+    "energyElectricJ": 7.539582846938231e-11,
+    "energyMagneticJ": 9.379719223545635e-11,
+    "totalEmEnergyJ": 1.0681056039629766e-10,
+    "jouleHeatJ": 1.9252510696787795e-10,
+    "sourceWorkJ": 0,
+    "uCapV": 3.731290831865408e-10,
+    "uResV": 1.8172097160373823e-10,
+    "uIndV": 3.679847537796377e-10,
+    "lossPowerW": 6.003020303069206e-10
+  },
+  "heatDrops": 0,
+  "energyRises": 0,
+  "last": {
+    "t": 2.5500000000000216,
+    "mode": "rlc-damped",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.1,
+    "resistanceR": 0.8,
+    "initialChargeC": 0.5,
+    "driveVoltAmpUm": 0,
+    "driveOmega": 6.325,
+    "chargeQ": -0.008175605215600816,
+    "currentI": -0.0057900374454400395,
+    "energyElectricJ": 0.00033420260320679633,
+    "energyMagneticJ": 0.000004190566702449727,
+    "initialEnergyJ": 1.25,
+    "totalEmEnergyJ": 0.00033839316990924605,
+    "jouleHeatJ": 1.2496616070230935,
+    "sourceWorkJ": 0,
+    "energyResidualJ": 1.930027249130717e-10,
+    "uCapV": -0.08175605215600815,
+    "uResV": -0.004632029956352032,
+    "uIndV": 0.08638808211236018,
+    "uDriveV": 0,
+    "lossPowerW": 0.000026819626895678254,
+    "drivePowerW": 0,
+    "naturalPeriod": 0.9934588265796102,
+    "dampingRegime": 1,
+    "responseKind": 0,
+    "dampedPeriod": 1.026861682334237,
+    "measuredPeriod": 1.0268616823686458
+  },
+  "blobs": [
+    [
+      "271b710b4655acd21cfe0151ff9247923cd28cad",
+      [
+        [
+          "simulations/em-lc-rlc-oscillation/plugin.ts",
+          "73af091230451c2465d42d7de7079afdc1cab94e"
+        ],
+        [
+          "simulations/em-lc-rlc-oscillation/engine.ts",
+          "a8f99131f3406ce4553772c87db94c72e5d14386"
+        ],
+        [
+          "simulations/em-lc-rlc-oscillation/presets.ts",
+          "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+        ],
+        [
+          "packages/sim-sdk/src/visualKit.ts",
+          "fd2964fd757e77b2473f167a4df79a81a3540832"
+        ],
+        [
+          "packages/export-studio/src/svgRenderer.ts",
+          "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+        ],
+        [
+          "apps/web/src/components/SimulationStage.tsx",
+          "fbcf833cff68b07d749b8af47aef913e7020bf26"
+        ],
+        [
+          "apps/web/src/components/Oscilloscope.tsx",
+          null
+        ]
+      ]
+    ],
+    [
+      "c5ea233d3d02af6cf07fd1fbc4ed242a041164e1",
+      [
+        [
+          "simulations/em-lc-rlc-oscillation/plugin.ts",
+          "73af091230451c2465d42d7de7079afdc1cab94e"
+        ],
+        [
+          "simulations/em-lc-rlc-oscillation/engine.ts",
+          "a8f99131f3406ce4553772c87db94c72e5d14386"
+        ],
+        [
+          "simulations/em-lc-rlc-oscillation/presets.ts",
+          "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+        ],
+        [
+          "packages/sim-sdk/src/visualKit.ts",
+          "fd2964fd757e77b2473f167a4df79a81a3540832"
+        ],
+        [
+          "packages/export-studio/src/svgRenderer.ts",
+          "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+        ],
+        [
+          "apps/web/src/components/SimulationStage.tsx",
+          "cd318abaf5a7f756d8c7072c5da8aea2d7d5f943"
+        ],
+        [
+          "apps/web/src/components/Oscilloscope.tsx",
+          null
+        ]
+      ]
+    ],
+    [
+      "d3573e91b523fcac879ba897853921c83ea6e1bc",
+      [
+        [
+          "simulations/em-lc-rlc-oscillation/plugin.ts",
+          "87d069df3dc196eca5a50741de57d273faa8b10c"
+        ],
+        [
+          "simulations/em-lc-rlc-oscillation/engine.ts",
+          "a8f99131f3406ce4553772c87db94c72e5d14386"
+        ],
+        [
+          "simulations/em-lc-rlc-oscillation/presets.ts",
+          "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+        ],
+        [
+          "packages/sim-sdk/src/visualKit.ts",
+          "fd2964fd757e77b2473f167a4df79a81a3540832"
+        ],
+        [
+          "packages/export-studio/src/svgRenderer.ts",
+          "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+        ],
+        [
+          "apps/web/src/components/SimulationStage.tsx",
+          "db18f4bd3630b37facd544bc87f1c2b62912840c"
+        ],
+        [
+          "apps/web/src/components/Oscilloscope.tsx",
+          null
+        ]
+      ]
+    ]
+  ]
+}
