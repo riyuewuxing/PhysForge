@@ -160,7 +160,7 @@ function handle(s:ConstrainedVelocityState){
   return {origin,position};
 }
 export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<ConstrainedVelocityParams,ConstrainedVelocityState>({
-  meta:{id:'mech-constrained-velocity',title:'关联速度 (M03)',textbookRef:'人教版 必修第二册 第五章 第1–2节',curriculumTags:['物理观念','科学思维'],difficulty:'高三一轮',version:'2.1.0'},
+  meta:{id:'mech-constrained-velocity',title:'关联速度',textbookRef:'人教版 必修第二册 第五章 第1–2节',curriculumTags:['物理观念','科学思维'],difficulty:'高三一轮',version:'2.1.0'},
   defaultView:{scale:(p,v)=>initialCamera(p,v).scale,offsetRatioX:(p,v)=>initialCamera(p,v).offsetRatioX,offsetRatioY:(p,v)=>initialCamera(p,v).offsetRatioY},
   paramSchema,
   getParamFields:p=>paramSchema.filter(f=>(f.key!=='secondarySpeedRatio'||p.mode==='dual-rope-pull')&&(f.key!=='payloadMassKg'||p.mode==='rope-pull-boat'||p.mode==='dual-rope-pull')).map(f=>f.key==='heightOrLength'?{...f,label:p.mode==='rope-pull-boat'?'滑轮高度 H':p.mode==='ladder-wall'?'杆长 L':p.mode==='wedge-rod'?'斜面底长 D':'滑轮间距 D'}:f),

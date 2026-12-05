@@ -160,7 +160,7 @@ it('shares actual geometry and vector decomposition with print and handle contra
 });
 
 it('keeps mobile dual-rope projection labels clear of the formula panel',()=>{
-  expect(mechConstrainedVelocityPlugin.meta.title).toBe('关联速度 (M03)');
+  expect(mechConstrainedVelocityPlugin.meta.title).toBe('关联速度');
   expect(constrainedPresentationText('dual-rope-pull',390,844,'速度空间 · 同帧统一比例')).toBe('速度空间');
   expect(constrainedPresentationText('dual-rope-pull',390,844,'左绳投影（左收绳速率）')).toBe('左绳投影');
   expect(constrainedPresentationText('dual-rope-pull',390,844,'右绳投影（右收绳速率）')).toBe('右绳投影');
