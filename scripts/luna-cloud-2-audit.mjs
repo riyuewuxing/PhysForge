@@ -205,12 +205,14 @@ async function auditInteractions(page, model, ids) {
     const sliders = await page.locator('[data-testid^="param-slider-"]').evaluateAll((nodes) => nodes
       .filter((n) => n instanceof HTMLInputElement && n.type === 'range' && !n.disabled)
       .map((n) => ({ id: n.dataset.testid ?? '', key: n.id.replace(/^param-/, ''), min: n.min, max: n.max, value: n.value })));
-    const preferredSliderKey = model.id === 'wave-2d-ripple-fdtd' ? 'slitSepCells'
+    const preferredSliderKey = model.id === 'wave-2d-ripple-fdtd' ? 'wavelengthCells'
       : model.id === 'wave-vibration-coupling' ? 'amplitude' : null;
     const slider = sliders.find((s) => s.key === preferredSliderKey && Number(s.max) > Number(s.min))
       ?? sliders.find((s) => Number(s.max) > Number(s.min));
     assert.ok(slider, 'no adjustable numeric slider visible');
-    const control = page.getByTestId(slider.id), box = await control.boundingBox();
+    const control = page.getByTestId(slider.id);
+    await control.scrollIntoViewIfNeeded();
+    const box = await control.boundingBox();
     assert.ok(box && box.width > 60 && box.height > 4, 'parameter slider hit area is unusable');
     const beforeValue = await control.inputValue(), label = page.getByTestId('param-value-' + slider.key);
     const beforeLabel = await label.innerText(), beforeCanvas = await fingerprint(page);
@@ -228,15 +230,41 @@ async function auditInteractions(page, model, ids) {
       return n instanceof HTMLInputElement && n.value !== value;
     }, { id: slider.id, value: beforeValue }, { timeout: 7000 });
     await frames(page);
-    const afterValue = await control.inputValue(), afterLabel = await label.innerText(), afterCanvas = await fingerprint(page);
-    Object.assign(result.parameterDrag, {
-      after: afterValue, afterLabel, beforeCanvasHash: beforeCanvas.hash, afterCanvasHash: afterCanvas?.hash ?? null,
-      canvasChanged: Boolean(afterCanvas && afterCanvas.hash !== beforeCanvas.hash)
-    });
+    const afterValue = await control.inputValue(), afterLabel = await label.innerText();
+    Object.assign(result.parameterDrag, { after: afterValue, afterLabel, beforeCanvasHash: beforeCanvas.hash });
     assert.notEqual(afterValue, beforeValue, 'real drag did not change parameter');
     assert.notEqual(afterLabel, beforeLabel, 'displayed parameter did not synchronize');
-    assert.ok(afterCanvas && afterCanvas.hash !== beforeCanvas.hash, 'parameter drag did not repaint canvas');
+    const readParameterTime = async () => page.getByTestId('topbar').innerText().then((text) => {
+      const match = text.match(/\bt\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);
+      return match ? Number(match[1]) : null;
+    });
+    const parameterStartTime = await readParameterTime();
+    assert.ok(Number.isFinite(parameterStartTime), 'simulation time is absent during parameter interaction');
+    const playAfterParameter = page.getByTestId('btn-play-pause');
+    assert.equal(await playAfterParameter.isDisabled(), false, 'valid preset unexpectedly disabled playback');
+    await playAfterParameter.click();
+    await page.waitForFunction(() => document.querySelector('[data-testid="btn-play-pause"]')?.getAttribute('aria-label') === '暂停', undefined, { timeout: 5000 });
+    await page.waitForFunction((before) => {
+      const text = document.querySelector('[data-testid="topbar"]')?.textContent ?? '';
+      const match = text.match(/\bt\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);
+      return match && Number(match[1]) > before + 0.75;
+    }, parameterStartTime, { timeout: 7000 });
+    const parameterDynamicTime = await readParameterTime(), afterCanvas = await fingerprint(page);
+    await playAfterParameter.click();
+    await page.waitForFunction(() => document.querySelector('[data-testid="btn-play-pause"]')?.getAttribute('aria-label') === '运行', undefined, { timeout: 5000 });
+    Object.assign(result.parameterDrag, {
+      beforeCanvasHash: beforeCanvas.hash, afterCanvasHash: afterCanvas?.hash ?? null,
+      canvasChangedAfterPlayback: Boolean(afterCanvas && afterCanvas.hash !== beforeCanvas.hash),
+      parameterStartTime, parameterDynamicTime
+    });
+    assert.ok(afterCanvas && afterCanvas.hash !== beforeCanvas.hash, 'parameter change did not produce a different evolving canvas');
     result.parameterDrag.screenshot = await screenshot(page, model.code + '_' + slug(ids[0]) + '_1920x1080_studio-after-drag.png');
+    await page.getByTestId('btn-reset').click();
+    await page.waitForFunction(() => {
+      const text = document.querySelector('[data-testid="topbar"]')?.textContent ?? '';
+      const match = text.match(/\bt\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);
+      return match && Number(match[1]) <= 0.001;
+    }, undefined, { timeout: 5000 });
 
     await preset.selectOption(ids[1] ?? ids[0]);
     await frames(page);
