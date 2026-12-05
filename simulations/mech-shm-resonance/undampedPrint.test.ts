@@ -29,3 +29,20 @@ describe('M11 exact undamped: the physical worksheet, not a declared infinite ob
     expect(plugin.exportDiagramIR!(createInitialState(detuned),detuned).primitives.some(q=>q.kind==='arcAngle')).toBe(true);
   });
 });
+
+describe('M11 exact undamped does not label the modeled rod as damped',()=>{
+  function rodText(params:typeof p):string[]{
+    const labels:string[]=[];
+    const target={canvas:{dataset:{}},fillText:(x:string)=>{labels.push(x);}};
+    const context=new Proxy(target,{get(o,k,r){return Reflect.has(o,k)?Reflect.get(o,k,r):()=>{};}}) as unknown as CanvasRenderingContext2D;
+    plugin.renderCanvas!(context,createInitialState(params),params,{width:1024,height:576,dpr:1,scale:.85,
+      offsetX:0,offsetY:0,theme:'projector'},new Set(['pendulum']));
+    return labels;
+  }
+  it('changes just the exact zero-damping stock and preserves the previous neighboring text',()=>{
+    expect(rodText(p)).toEqual(['理想刚性杆 · 无阻受迫摆']);
+    const forced=shmResonancePresets.find(x=>x.id==='forced-resonance-peak')!;
+    expect(rodText(resolvePluginParams(plugin.paramSchema,forced.params))).toEqual(['理想刚性杆 · 受迫阻尼摆']);
+    expect(rodText({...p,driveOmega:3.005})).toEqual(['理想刚性杆 · 受迫阻尼摆']);
+  });
+});

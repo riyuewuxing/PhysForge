@@ -337,7 +337,9 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const green=paper?'#166534':'#4ade80';
     ctx.save();
     const mark=classroomMarkScale(viewport.width,viewport.height);
-    const rodCaption='理想刚性杆 · '+(params.mode==='pendulum-compare'?'无阻尼自由摆':params.mode==='damped-free'?'阻尼自由摆':'受迫阻尼摆');
+    const exactUndamped=isExactUndampedStock(params);
+    const rodCaption='理想刚性杆 · '+(params.mode==='pendulum-compare'?'无阻尼自由摆':params.mode==='damped-free'?'阻尼自由摆':
+      exactUndamped?'无阻受迫摆':'受迫阻尼摆');
     ctx.font=(13*mark)+'px sans-serif';
     if (activeLayers.has('pendulum')) {
       ctx.strokeStyle=guide; ctx.lineWidth=3*mark;
@@ -441,7 +443,6 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     }
     // This opt-in is absent in fullscreen, Story, tools, manual views and the
     // standalone host. Only the exact ordinary Ground theory card moves.
-    const exactUndamped=isExactUndampedStock(params);
     const useForcedTeachingHosts=exactUndamped||isExactForcedPeakStock(params);
     let placedStockTheory=false;
     if(viewport.m11ForcedGroundTheoryCard===true&&useForcedTeachingHosts&&
