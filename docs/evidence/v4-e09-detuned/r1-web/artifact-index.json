@@ -1,0 +1,32 @@
+{
+  "run": 47467863451,
+  "artifact": 15910406461,
+  "zipBytes": 237441,
+  "zipSha256": "4ea7b09264dfb74de4586c98ee9238e1abb8797f1e3855c287426d40bddb9e24",
+  "crcValid": true,
+  "members": {
+    "exact-change-paths.txt": {
+      "bytes": 95,
+      "sha256": "cb789c44b8dce03c915026a10aaa55696a963ca91b70b4e13fe05e0fa8b65144",
+      "gitBlob": "c782095e4d1a7bc1c5da466f6465ded4078dc276"
+    },
+    "recording-tmp/page@db59f3b7b4835815a8fbe3573e9bfa4f.webm": {
+      "bytes": 236899,
+      "sha256": "13a374d27c98e27faf957b4f87ba91548df44b37f1daf461806180424ee9ebf4",
+      "gitBlob": "5f0e12fe62bb6b70e36339abe2acd7373e0d0339"
+    },
+    "report.json": {
+      "bytes": 1166,
+      "sha256": "067796272b301c8128248a6f491508ab06b0c09b82a919979552393a69759ac0",
+      "gitBlob": "6a550270db67dbb6fbf9a2c5bfb4301ca0573138"
+    },
+    "source.txt": {
+      "bytes": 199,
+      "sha256": "0b55c393769cc0d8a41152c8495f94f0c553e69b660f7c2c3720e1c58021390d",
+      "gitBlob": "2f429f454bd904230adbe25b5b0ab24e9b32c58b"
+    }
+  },
+  "distIndexSha": "1a617c92934751a0267c4ee439a9257d60ab1bf649d4e379d397112a893f5327",
+  "status": "RED_PRESERVE_ACTUAL_PARTIAL",
+  "reason": "Stopped before any Play because the probe compared a hidden non-applicable free initial-charge parameter. The original capture was only browser startup; it is not native advancing scene evidence."
+}

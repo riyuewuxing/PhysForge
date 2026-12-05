@@ -1,0 +1,26 @@
+{
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-detuned-driven",
+  "baseline": "8db53ff40ffd87d1fe312c8cb7d8cf50276f0836",
+  "scope": "web",
+  "run": "47467863451",
+  "source": "029ed8c80b8c488886740dd65b0341a73581c352",
+  "product": "8db53ff40ffd87d1fe312c8cb7d8cf50276f0836",
+  "seals": {
+    "distIndex": "1a617c92934751a0267c4ee439a9257d60ab1bf649d4e379d397112a893f5327"
+  },
+  "phases": {},
+  "red": [
+    {
+      "name": "outer",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'rlc-ac-resonance',\n    0.25,\n    0.1,\n    0.8,\n+   0.5,\n-   0,\n    10,\n    1\n  ]\n\n    at physical (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:32:9)\n    at open (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:175:26)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:380:4"
+    }
+  ],
+  "holds": [],
+  "errors": [],
+  "network": [],
+  "photos": {},
+  "frames": {},
+  "browser": "159.0.8154.6",
+  "status": "RED_PRESERVE_ACTUAL_PARTIAL"
+}
