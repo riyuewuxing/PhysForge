@@ -1,0 +1,96 @@
+name: V4 Dot Luna-B E01 opposite dipole native caption delta
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e01-dipole-opposite']
+    paths:
+      - '.github/workflows/v4-dot-e01-dipole-caption-delta-luna-b.yml'
+      - 'scripts/requalification-e01-dipole-caption-delta.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PHYSFORGE_PRODUCT_SHA: '6179b3deee81915e779e2e6009715aa4afb8bd69'
+jobs:
+  current-web-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin the selected E01 opposite-charge stock dependency closure
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          test "$(git rev-parse HEAD:simulations/mech-spring-separation/inclineStockPrint.test.ts)" = "601c2f5e00399dac1fd7d4d50935f934917d3995"
+          test "$(git rev-parse HEAD:simulations/em-electrostatic-field/plugin.ts)" = "1d8e10e43b2e86964ba33e34f285e66b1ee0b651"
+          test "$(git rev-parse HEAD:simulations/em-electrostatic-field/engine.ts)" = "d2d4a74c2aae2d62db132d4ce000d5378991703a"
+          test "$(git rev-parse HEAD:simulations/em-electrostatic-field/presets.ts)" = "1f142e2e78a46e6769d6f19e447fe8cd5901b0d7"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e01-dipole-caption-delta-luna-b.yml|scripts/requalification-e01-dipole-caption-delta.mjs) ;;
+              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Web types and one exact build, no replay of old numeric suite
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e01-dipole-captions
+          pnpm --filter @physforge/simulations typecheck | tee artifacts/e01-dipole-captions/simulations-typecheck.txt
+          pnpm --filter @physforge/web typecheck | tee artifacts/e01-dipole-captions/web-typecheck.txt
+          pnpm exec vitest run simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts | tee artifacts/e01-dipole-captions/targeted-unit.txt
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist', h=b=>createHash('sha256').update(b).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,f),h(fs.readFileSync(f))]];
+          });
+          const rows=walk(root);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),JSON.stringify({source:process.env.PHYSFORGE_PRODUCT_SHA,harness:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,
+            files:rows.length,indexSha256:h(fs.readFileSync(path.join(root,'index.html'))),distSha256:h(JSON.stringify(rows))},null,2)+'\n');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-e01-dipole-r4-exact-caption-web-dist
+          path: apps/web/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/e01-dipole-captions
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e01-dipole-captions/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Only actual 1280 and UHD caption delta and signed worksheet
+        run: node scripts/requalification-e01-dipole-caption-delta.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e01-dipole-r4-actual-caption-${{ github.sha }}
+          path: artifacts/e01-dipole-captions/
+          if-no-files-found: error
+          retention-days: 14
