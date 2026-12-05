@@ -1,0 +1,92 @@
+name: V4 CL1 integrated standalone evidence
+on:
+  push:
+    branches: ['assist/v4-cloud-luna-1-integrated-evidence']
+    paths:
+      - '.github/workflows/v4-cl1-integrated-offline.yml'
+      - 'scripts/requalification-cl1-integrated-offline.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  isolated-file:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-cloud-luna-1-integrated-evidence'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - code: N01
+            model: modern-photoelectric-compton
+            preset: photoelectric-sodium-violet
+          - code: N02
+            model: modern-rutherford-bohr
+            preset: rutherford-gold-foil-scatter
+          - code: O01
+            model: optics-wave-interference
+            preset: wedge-zero-angle
+          - code: S01
+            model: stse-tokamak-magnetic-mirror
+            preset: mirror-trapped-bounce
+    env:
+      CL1_PRODUCT: '453365a4279b215a0aac2802737f8b9ba1d49522'
+      CODE: ${{ matrix.code }}
+      MODEL: ${{ matrix.model }}
+      PRESET: ${{ matrix.preset }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '453365a4279b215a0aac2802737f8b9ba1d49522'
+          path: product
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
+        working-directory: product
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install lab CJK font and find available Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo 'CL1_CHROME=1' >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - name: Build exactly one single-file lesson slice from product source
+        run: |
+          test "$(git -C product rev-parse HEAD)" = "$CL1_PRODUCT"
+          dest="$GITHUB_WORKSPACE/artifacts/cl1-evidence/offline-$CODE"
+          mkdir -p "$dest"
+          (cd product; node apps/singlefile-exporter/export.mjs --model "$MODEL" --preset "$PRESET" --out "$dest/$MODEL.html")
+      - name: Verify real offline file interactions
+        run: node scripts/requalification-cl1-integrated-offline.mjs "$CODE"
+      - if: always()
+        run: python3 scripts/requalification-cl1-readback.py validate "artifacts/cl1-evidence/offline-$CODE"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cl1-integrated-offline-${{ matrix.code }}
+          path: artifacts/cl1-evidence/offline-${{ matrix.code }}/
+          if-no-files-found: error
+          retention-days: 14
