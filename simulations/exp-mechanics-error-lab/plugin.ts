@@ -1,5 +1,6 @@
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { mechanicsErrorPresets } from './presets.js';
+import { exactOverCompensatedLesson, overCompensatedIntercepts } from './overCompensatedLesson.js';
 import { afGeometry, graphItems, tapeGeometry, tapeY, type GraphRole } from './geometry.js';
 import {
   checkInvariants,
@@ -151,7 +152,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const ink=projector?'#172033':'#e2e8f0';
     const labels:CanvasLabel[]=[];
     const compact=viewport.width<600;
-    const lesson=exactUnderLesson(params);
+    const overLesson=exactOverCompensatedLesson(params);
+    const lesson=exactUnderLesson(params)||overLesson;
     const legible=lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:10;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
     // Measure the text actually painted, not a proxy based on string length.
@@ -177,6 +179,11 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     };
     const legendT=['实线：理论','虚线：OLS','圆点：模拟逐差'] as const;
     const readWidth=lessonTape?widths(lessonTape.dots.map(x=>labelText(x.index,x.reading))):0;
+    const bottomInk=(text:string)=>{
+      ctx.save();ctx.font=legible+'px ui-sans-serif, system-ui';ctx.textBaseline='middle';
+      const d=ctx.measureText(text).actualBoundingBoxDescent;ctx.restore();
+      return Number.isFinite(d)?Math.max(0,d):legible/2;
+    };
     const standardLegendY=graphBottom+m.len(.085)+legible+6;
     const standardCsvY=standardLegendY+legible+4;
     const legendWide=lesson&&!compact&&compactGraph?widths(legendT):0;
@@ -191,9 +198,11 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const rightCsvY=rightTop+2*(legible+4);
     const rightReadTop=(state.csvOverlayPoints.length?rightCsvY:rightTop+legible+4)+legible+6;
     const shortTapeNote='预先正向运动 · 恒阻力 · 50 Hz 每5点取样 · T=0.10 s · x/cm';
-    const fineSummary='a 真/逐差='+state.aTrueMps2.toFixed(4)+'/'+state.aDiffMeasuredMps2.toFixed(4)+' m/s² · '+underIntercepts(state);
+    const lessonIntercepts=overLesson?overCompensatedIntercepts(state):underIntercepts(state);
+    const fineSummary='a 真/逐差='+state.aTrueMps2.toFixed(4)+'/'+state.aDiffMeasuredMps2.toFixed(4)+' m/s² · '+lessonIntercepts;
     const shortYTitleRight=edgeX-m.len(.06)-3*legible-8;
-    const noteY=tapeTop-16;
+    // In the short exact over-compensated lane leave room for the actual ruler ink.
+    const noteY=tapeTop-(overLesson&&viewport.height<300?18:16);
     const shortSummaryY=noteY-legible-4;
     const summaryCss=Math.max(13,legible);
     // The generic label resolver is intentionally not used for these two
@@ -254,7 +263,16 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       ctx.strokeStyle='#334155';ctx.lineWidth=1;
       for(const t of g.ticks){
         line(t.x,tapeY+.12,t.x,tapeY+(t.major?-.015:.045));
-        if(t.major){if(compact){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,Number(t.reading.toPrecision(5)).toString(),q.x,q.y-4,ink,10);}else anchored(t.x,tapeY+.19,Number(t.reading.toPrecision(5)).toString()+' cm','center',legible);}
+        if(t.major){
+          const reading=Number(t.reading.toPrecision(5)).toString();
+          if(compact){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,reading,q.x,q.y-4,ink,10);}
+          else if(overLesson&&shortSide){
+            // One explicit x/cm in the header covers every ruler number. Repeating cm
+            // at 29 px tick pitch makes the original numeric labels collide.
+            const q=toScreen(t.x,tapeY+.19);
+            compactText('x01-over-short-ruler-'+t.reading,reading,q.x,Math.min(q.y,tapeTop-bottomInk(reading)-2),ink,legible);
+          }else anchored(t.x,tapeY+.19,reading+' cm','center',legible);
+        }
       }
       for(const d of g.dots){
         const q=toScreen(d.x,tapeY-.19);
@@ -289,7 +307,12 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
             if(p.label&&shortSide){
               if(p.label.startsWith('a /'))compactText('under-short-axis-y',p.label,shortYTitleRight,b.y,color,legible,'right');
               else compactText('under-short-axis-x',p.label,b.x,b.y-legible-2,color,legible,'right');
-            }else if(p.label&&!compact)put('axis-'+idx,p.x2,p.y2+.055,p.label,color);
+            }else if(p.label&&!compact){
+              const originalY=toScreen(p.x2,p.y2+.055).y;
+              const clearY=overLesson&&p.label.startsWith('F=mg')?b.y-bottomInk(p.label)-4:originalY;
+              if(clearY<originalY)compactText('x01-over-force-axis',p.label,b.x,clearY,color,legible);
+              else put('axis-'+idx,p.x2,p.y2+.055,p.label,color);
+            }
           }
         }else if(p.kind==='polyline'){
           ctx.beginPath();p.points.forEach((v,i)=>{const q=toScreen(v.x,v.y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.stroke();
@@ -323,12 +346,12 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       const mid=viewport.width/2;
       compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65);
       compactText('summary-acceleration',(state.syntheticTapeOnly?'a 指定=':'a 真=')+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²',mid,tapeTop-51);
-      if(!state.syntheticTapeOnly)compactText('summary-intercept',lesson?underIntercepts(state):'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',mid,tapeTop-37);
+      if(!state.syntheticTapeOnly)compactText('summary-intercept',lesson?lessonIntercepts:'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',mid,tapeTop-37);
       if(compactGraph){
         const yAxis=toScreen(-1.75,.52);
         compactText('axis-y','a / (m/s²)',yAxis.x,yAxis.y-10,ink,10,'left');
         compactText('axis-x','F=mg / N',mid,graphBottom+19,ink,10);
-        const legend=[['实线：理论',projector?'#075985':'#38bdf8'],['虚线：OLS 拟合',projector?'#6d28d9':'#c4b5fd'],['圆点：纸带测点',projector?'#92400e':'#fbbf24']] as const;
+        const legend=[['实线：理论',projector?'#075985':'#38bdf8'],['虚线：OLS 拟合',projector?'#6d28d9':'#c4b5fd'],[overLesson?'圆点：模拟逐差':'圆点：纸带测点',projector?'#92400e':'#fbbf24']] as const;
         legend.forEach(([text,color],i)=>compactText('legend-'+i,text,viewport.width*(i+.5)/3,graphBottom+33,color,10));
         if(state.csvOverlayPoints.length)compactText('legend-csv','方点：CSV 教学示例（非已核实实测）',mid,graphBottom+47,projector?'#be123c':'#f43f5e',10);
       }

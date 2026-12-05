@@ -625,7 +625,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const generatorStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const lcSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const lcStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
-  const x01UnderStoryCameraRef=useRef<{key:string;original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
+  const x01PaperStockStoryCameraRef=useRef<{key:string;original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const waveSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const hemisphereStoryLaneRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const waveCausalStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
@@ -1841,20 +1841,23 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     const x01Deck=p.meta.id==='exp-mechanics-error-lab'?requestedStoryDeckRef.current:null;
     const x01Beat=x01Deck&&x01Deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
-    const x01UnderStory=x01Deck?.id==='exp-mechanics-error-lab:presets'&&x01Beat?.id==='af-under-compensated-f-intercept'&&
-      x01Beat.simAction==='reset-pause'&&!x01Beat.camera&&pm.scenario==='under-compensated'&&pm.cartMassKg===.4&&
-      pm.trackTiltDeg===0&&pm.frictionForceN===.06&&pm.readingNoiseMm===0&&latestRef.current.presentationMode&&
+    const x01PaperStockStory=x01Deck?.id==='exp-mechanics-error-lab:presets'&&!!x01Beat&&
+      x01Beat.simAction==='reset-pause'&&!x01Beat.camera&&pm.cartMassKg===.4&&
+      ((x01Beat.id==='af-under-compensated-f-intercept'&&pm.scenario==='under-compensated'&&
+        pm.trackTiltDeg===0&&pm.frictionForceN===.06&&pm.readingNoiseMm===0)||
+       (x01Beat.id==='af-over-compensated-a-intercept'&&pm.scenario==='over-compensated'&&
+        pm.trackTiltDeg===4&&pm.frictionForceN===.05&&pm.readingNoiseMm===.15&&pm.seed===20261122&&pm.phyphoxOverlayCsv===''))&&latestRef.current.presentationMode&&
       latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
-    const previousX01=x01UnderStoryCameraRef.current;
-    if(previousX01&&(!x01UnderStory||cameraRef.current!==previousX01.applied)){
-      x01UnderStoryCameraRef.current=null;
+    const previousX01=x01PaperStockStoryCameraRef.current;
+    if(previousX01&&(!x01PaperStockStory||cameraRef.current!==previousX01.applied)){
+      x01PaperStockStoryCameraRef.current=null;
       if(p.meta.id==='exp-mechanics-error-lab'&&cameraRef.current===previousX01.applied&&!userTransformedViewRef.current&&!storyCameraTweenRef.current){
         cameraRef.current=previousX01.original;baseScaleRef.current=previousX01.zoomBase;
         viewportRef.current={...viewportRef.current,...previousX01.original};setOverlayViewport(viewportRef.current);
         setZoomPercent(Math.round(100*previousX01.original.scale/Math.max(1e-6,previousX01.zoomBase)));
       }
     }
-    if(x01UnderStory&&drawState!==null&&!dragModeRef.current){
+    if(x01PaperStockStory&&drawState!==null&&!dragModeRef.current){
       const vp=viewportRef.current,box=canvas.getBoundingClientRect();
       const read=(id:string)=>document.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
       const title=read('fullscreen-title'),panel=read('fullscreen-formula'),hud=read('story-hud'),controls=read('fullscreen-controls');
@@ -1865,8 +1868,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const right=Math.min(vp.width-20,panel&&panel.left>box.left?panel.left-box.left-15:vp.width-20);
       const bottom=Math.min(vp.height-lowerPad,hud?.height?hud.top-box.top-14:vp.height-lowerPad,controls?.height?controls.top-box.top-14:vp.height-lowerPad);
       const top=Math.max(upperPad,title?.height?title.bottom-box.top+12:upperPad);
-      const key=JSON.stringify([vp.width,vp.height,vp.dpr,right,bottom,top,latestRef.current.resetNonce]);
-      const prior=x01UnderStoryCameraRef.current;
+      const key=JSON.stringify([x01Beat?.id,vp.width,vp.height,vp.dpr,right,bottom,top,latestRef.current.resetNonce]);
+      const prior=x01PaperStockStoryCameraRef.current;
       if(prior?.key!==key&&right>265&&bottom-top>=155&&box.width>0){
         const original=prior?.original??cameraRef.current,zoomBase=prior?.zoomBase??baseScaleRef.current;
         // The paper strip and a-F diagram share an immutable world fit.
@@ -1874,7 +1877,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const fitted=fitAtomicCamera({...vp,scale:3.4},
           {minX:-1.75,maxX:1.75,minY:-1.10,maxY:1.34},[],{left:24,right,top,bottom});
         if(fitted){
-          const next=fitted.camera;x01UnderStoryCameraRef.current={key,original,applied:next,zoomBase};
+          const next=fitted.camera;x01PaperStockStoryCameraRef.current={key,original,applied:next,zoomBase};
           cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);
         }
       }
