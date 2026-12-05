@@ -1,0 +1,133 @@
+{
+  "run": 47109686651,
+  "artifact": 15721521100,
+  "matchingPhysicsBlobs": {
+    "engine": "a8f99131f3406ce4553772c87db94c72e5d14386",
+    "presets": "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+    "rk4": "4a757f50ff702a9ac848de6d7c960b6388e71890"
+  },
+  "priorScript": "6c40e5a0cc5c3523953a531597c49dadc5adb45f",
+  "actualBuild": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "memberCount": 27,
+  "zipSHA": "cc06fa1f6c50085bedd1568b37849d2f456256af6e62295657ed3b8ddced3cb4",
+  "nativePhotos": {
+    "lc-lossless-resonance-1.png": {
+      "size": 594153,
+      "sha256": "2f138542ca72373c626ba386c380cbd6d03f053e648882015bf37ed0180a5e90"
+    },
+    "lc-lossless-resonance-2.png": {
+      "size": 596136,
+      "sha256": "d1af518a46e914f5b6696f7b021fb6310ad7a8fead19370355832ad9f71590a3"
+    },
+    "lc-lossless-resonance-3.png": {
+      "size": 599631,
+      "sha256": "3cb1f3d30c44ea57c01f946c0d0680ff4d1e811c2a853938ec14c43674c63e50"
+    }
+  },
+  "motionFileNames": [],
+  "samples": 189,
+  "t": [
+    0,
+    3.129166666666717
+  ],
+  "maxGap": 0.02083333333333437,
+  "zeroCrossings": [
+    [
+      0.4791666666666662,
+      0.49999999999999944,
+      0.1679637678456189,
+      -0.03270353471839332
+    ],
+    [
+      0.9833333333333311,
+      0.9999999999999977,
+      -0.1989986194865339,
+      0.1307861541784644
+    ],
+    [
+      1.4833333333333294,
+      1.499999999999996,
+      0.20329852802610635,
+      -0.2941639222645742
+    ],
+    [
+      1.979166666666661,
+      1.9958333333333276,
+      -0.3066870155915381,
+      0.35569566820401216
+    ],
+    [
+      2.4791666666666847,
+      2.495833333333352,
+      0.2221234300924021,
+      -0.6076957621447817
+    ],
+    [
+      2.9791666666667096,
+      2.995833333333377,
+      -0.07208399655934485,
+      0.924648750790879
+    ]
+  ],
+  "worstIndependentQIW": [
+    4.683597065735512e-9,
+    2.531186638066174e-8,
+    1.0799772098835092e-7
+  ],
+  "observedFiniteCurrentPeaksInFirstThreeNaturalTimeWindows": [
+    19.423982225705256,
+    39.38082361781732,
+    59.557393128920374
+  ],
+  "heldPoints": [
+    {
+      "t": 0.5666666666666659,
+      "chargeQ": -0.7670279388916925,
+      "currentI": -11.59619410738392,
+      "energyElectricJ": 2.9416592952021894,
+      "energyMagneticJ": 16.80896472201569,
+      "totalEmEnergyJ": 19.75062401721788,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 19.75062401725436,
+      "measuredPeriod": null,
+      "referenceCurrentPeak": null
+    },
+    {
+      "t": 1.5499999999999958,
+      "chargeQ": -1.8102587192048796,
+      "currentI": -29.97621554559463,
+      "energyElectricJ": 16.385183152286455,
+      "energyMagneticJ": 112.32168730449365,
+      "totalEmEnergyJ": 128.7068704567801,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 128.7068704571276,
+      "measuredPeriod": null,
+      "referenceCurrentPeak": null
+    },
+    {
+      "t": 3.129166666666717,
+      "chargeQ": 7.997041971964242,
+      "currentI": 39.41438161404042,
+      "energyElectricJ": 319.7634015067886,
+      "energyMagneticJ": 194.18668475215097,
+      "totalEmEnergyJ": 513.9500862589396,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 513.9500862614158,
+      "measuredPeriod": 0.99345882659162,
+      "referenceCurrentPeak": null
+    }
+  ],
+  "error": [],
+  "network": [],
+  "zeroControl": {
+    "scope": "already signed zero stock, not replayed",
+    "receiptBranchSha": "f3e72673747894d58bff4f9be6148d76a5cdb595",
+    "engineAndPresetBlobsIdentical": true
+  }
+}
