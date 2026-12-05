@@ -176,7 +176,15 @@
         "actual-bounded-lossless-detuned-worksheet.svg": "1a63a0472a684c663aa47eac272ab4f052c624f3",
         "3840-actual-ordinary-lossless-detuned.png": "e9387488b0165942de8424e35fac67382e2048bf",
         "05-actual-lossless-frequency-rail-positive-reactance.png": "67450dc57d67d4e67a092ed9e0de2905d63353a7",
-        "stopped-actual-stock-frequency-rail-step-reset.png": "44df5fa5f59a6cb66ba6a1b1d34fafc8af2cd6ce"
+        "stopped-actual-stock-frequency-rail-step-reset.png": "44df5fa5f59a6cb66ba6a1b1d34fafc8af2cd6ce",
+        "01-actual-lossless-detuned-paused-zero.png": "b09f858209919454321d1de66f27d19f2e0ef450",
+        "02-actual-just-after-first-charge-node-held.png": "3794d3e217ef3cb738e76761d0fc1a170973543f",
+        "03-finite-detuned-actual-separate-axes.png": "726306056bce2a466cc1aa5f82c2f4f4a563a862",
+        "03-finite-detuned-actual-shared-axes.png": "3c181839c0d94073444866f3f2316f10df77b525",
+        "04-actual-bounded-lossless-detuned-preview.png": "eaf8b695fc90e2876e62e5e9ce032d18d409d8af",
+        "1024-actual-direct-lossless-detuned.png": "fcdcef03ba56dc525df244dc6a0644911f06b141",
+        "1024-actual-ordinary-lossless-detuned.png": "0b289d7415e71fdd89a45789ead31462e86e8d4b",
+        "3840-actual-generated-lossless-detuned-eighth.png": "2f1262bb2a2f763db0776cf3fe55b71ddf592e47"
       },
       "independentVideoPts": {
         "durationBetweenFrames": 7.84,

@@ -1,0 +1,4 @@
+product=6ed715d856b477952d42e27c15302e3bcdc2a615
+harness=6711f61bcbeed7fbc747f63b0dbc46ff6c785da9
+scope=file
+6d1d8ae1568043c45cf1c9ec3c68c50b2d54e727d9d188d15560dcc474b86e4d  artifacts/e09-lossless-detuned-local-r2/em-lc-rlc-oscillation.html

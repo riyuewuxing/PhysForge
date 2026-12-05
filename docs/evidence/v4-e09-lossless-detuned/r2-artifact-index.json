@@ -1,0 +1,180 @@
+{
+  "modelCandidate": "6ed715d856b477952d42e27c15302e3bcdc2a615",
+  "modelFileFixture": "6711f61bcbeed7fbc747f63b0dbc46ff6c785da9",
+  "webFixture": "5b33911d7260e1d6ba5a180f8b1c30b0fa06e38b",
+  "webBuildSource": "b080b3d69f1537ba22490643392522a80c8e2b64",
+  "webRootBuild": {
+    "zip": "316a9796b72e5ed62dcb195f1244f006bae6d3c90b90c14d80b798030bff4e01",
+    "members": {
+      "SHA256SUMS": "95feac7594d2f5a511716088ec662b8fc62b267acc0d76e6647cfd1c1960d47d",
+      "dist.tgz": "37f3934732623d4dc05d45750dce25a9380b08e5fcaef5f7bd87ffe4cfa35529",
+      "parent.txt": "3c62bfad322f1fda38aaae0e489c3fa4e96ae8ceac4583f80296969125c8bf9a",
+      "source.txt": "26aa70d4ae8734af476caab596cf810ca2ed86750ddf29d19d5ea683ec607d49"
+    },
+    "index": "0a274f28b38190496d38200dc0b394c463cf931f90acd7a4e779e1b796cf900e",
+    "sha": "37f3934732623d4dc05d45750dce25a9380b08e5fcaef5f7bd87ffe4cfa35529",
+    "bytes": 20514463,
+    "sourceFiles": {
+      "SHA256SUMS": "37f3934732623d4dc05d45750dce25a9380b08e5fcaef5f7bd87ffe4cfa35529  dist.tgz",
+      "parent.txt": "812f7a698bab7e44a7fd6e9873e6df230b5675fa",
+      "source.txt": "b080b3d69f1537ba22490643392522a80c8e2b64"
+    }
+  },
+  "manualCompactLineHold": {
+    "refersToOriginalFiles": [
+      "r2-web/1024-lossless-detuned-updated-ordinary.png",
+      "r2-file/file-lossless-detuned-exact-new-finite.png",
+      "host run47474775652/art15914140128 1024-actual-lossless-detuned-story8.png"
+    ],
+    "detail": "Automated R2 scoped PASS did not measure text against physical strokes. Native compact images show interference with the actual axes, energy border and drive rail. Math glyphs, 1280/UHD, phase, native SVG, true disconnected physics, older movie and oscillatory evidence retained."
+  },
+  "scopes": {
+    "web": {
+      "run": 47474785365,
+      "artifact": 15913456428,
+      "originalStatus": "ACTUAL_SCOPED_PASS",
+      "artifactWhole": {
+        "zipBytes": 3545875,
+        "zipSha256": "41a65571eecb0b63dd174d05223fc362161f1992f6bc9fa59ea665d5c9e7da88",
+        "crcValid": true,
+        "members": {
+          "05-actual-lossless-frequency-rail-positive-reactance.png": {
+            "bytes": 460314,
+            "sha256": "bab6a9bca7167a28e8200a71f49a299328ca894ad99915bde91c27c70a224f3c",
+            "gitBlob": "be8498ac7ee23cde53147390ef2afa8192aa0049"
+          },
+          "1024-lossless-detuned-updated-ordinary-visible-formula.png": {
+            "bytes": 18817,
+            "sha256": "3b683f0575c9a8ab2c57b3c089c32bb73e5731e2c2d2aba839987ed14555ed19",
+            "gitBlob": "963becf3d325ddaa290b7a856dd889cd5c0ee04d"
+          },
+          "1024-lossless-detuned-updated-ordinary.png": {
+            "bytes": 335706,
+            "sha256": "d6bee675f65966be71a4b1f9e3f586a4d855e1e55e8fdc1f5674f99997e4335b",
+            "gitBlob": "c7b9e4e10bf3d59cd9f8797aaaa94a520b46c4bf"
+          },
+          "1280-actual-updated-lossless-detuned-held-visible-formula.png": {
+            "bytes": 19027,
+            "sha256": "1bd18334d75b725bdf83162d994fbd6bf1a2c1bb47f55233c5cfd3295b145bd8",
+            "gitBlob": "9bfa7044e1bebdc19b1abc6c39c18c4e9c513482"
+          },
+          "1280-actual-updated-lossless-detuned-held.png": {
+            "bytes": 464126,
+            "sha256": "1516775f376731cc543851751454c98899a433038d5f982af361a00b82b6b120",
+            "gitBlob": "73657ef54bcb9a85fcfe9e372b8845ffb895a653"
+          },
+          "3840-lossless-detuned-updated-ordinary-visible-formula.png": {
+            "bytes": 61832,
+            "sha256": "81a7fd507bd48ac6d057e672840b1c9eec1d7971f3fddc46f8917e9486c79113",
+            "gitBlob": "145c0e1b46e41dfd052bd160cf678d1a7de1ef16"
+          },
+          "3840-lossless-detuned-updated-ordinary.png": {
+            "bytes": 2170134,
+            "sha256": "a3c88b2a2c9c5a0c764b6806d0037353a9b2046d34fd4da4887ee61638942761",
+            "gitBlob": "9b91be77616f5a22c9d048209336a93c2283bf58"
+          },
+          "actual-updated-lossless-detuned-worksheet-preview.png": {
+            "bytes": 30260,
+            "sha256": "14c00ff773758ae1a751ff25e7d9a1d297514a589dbe4482b1094aa6b177314e",
+            "gitBlob": "afe6039122d4707a72a864bde1e175d2a6c904ab"
+          },
+          "actual-updated-lossless-detuned-worksheet.svg": {
+            "bytes": 9191,
+            "sha256": "31bf25232a6b9323737ce9c30293a5676e79a48d884669246f19132f3fb0c986",
+            "gitBlob": "4c2b1caea1bc98162362f113582b50c805a4785d"
+          },
+          "report.json": {
+            "bytes": 79277,
+            "sha256": "1bb2db57eb4234c9476363c47bd14c84b68036cd26a6b3fb17e27006fae63bb0",
+            "gitBlob": "1f96b3903eb3cf8ba270bc87b868432617e198cb"
+          },
+          "source.txt": {
+            "bytes": 498,
+            "sha256": "191d8e7fdb7756ad166b5385a3a4173047f6a2f2d6449df79fafe72222ecdd03",
+            "gitBlob": "5d499853723519a3e4ec28bce644ed3f0a2bc8b7"
+          }
+        }
+      },
+      "exactMirrors": {
+        "05-actual-lossless-frequency-rail-positive-reactance.png": "be8498ac7ee23cde53147390ef2afa8192aa0049",
+        "1024-lossless-detuned-updated-ordinary-visible-formula.png": "963becf3d325ddaa290b7a856dd889cd5c0ee04d",
+        "1024-lossless-detuned-updated-ordinary.png": "c7b9e4e10bf3d59cd9f8797aaaa94a520b46c4bf",
+        "1280-actual-updated-lossless-detuned-held-visible-formula.png": "9bfa7044e1bebdc19b1abc6c39c18c4e9c513482",
+        "1280-actual-updated-lossless-detuned-held.png": "73657ef54bcb9a85fcfe9e372b8845ffb895a653",
+        "3840-lossless-detuned-updated-ordinary-visible-formula.png": "145c0e1b46e41dfd052bd160cf678d1a7de1ef16",
+        "3840-lossless-detuned-updated-ordinary.png": "9b91be77616f5a22c9d048209336a93c2283bf58",
+        "actual-updated-lossless-detuned-worksheet-preview.png": "afe6039122d4707a72a864bde1e175d2a6c904ab",
+        "actual-updated-lossless-detuned-worksheet.svg": "4c2b1caea1bc98162362f113582b50c805a4785d",
+        "report.json": "1f96b3903eb3cf8ba270bc87b868432617e198cb",
+        "source.txt": "5d499853723519a3e4ec28bce644ed3f0a2bc8b7"
+      }
+    },
+    "file": {
+      "run": 47474487177,
+      "artifact": 15913216980,
+      "originalStatus": "ACTUAL_SCOPED_PASS",
+      "artifactWhole": {
+        "zipBytes": 1364392,
+        "zipSha256": "4a6e9fefadc554b5b0badd0b22f0115490bf5a868bcb70b8bf0deea9136fb56b",
+        "crcValid": true,
+        "members": {
+          "em-lc-rlc-oscillation.html": {
+            "bytes": 2163979,
+            "sha256": "6d1d8ae1568043c45cf1c9ec3c68c50b2d54e727d9d188d15560dcc474b86e4d",
+            "gitBlob": "5f3c5d9cc5bf2305bdfb9e9f7f795a3a70b9e295"
+          },
+          "exact-scope-paths.txt": {
+            "bytes": 117,
+            "sha256": "6709c61de1064f442034224e0befe7f99452ddc9d7f400dd34db00682c914bf3",
+            "gitBlob": "13f6452bf4d8168504dae87c02e51a3fa8c396c3"
+          },
+          "export.log": {
+            "bytes": 173,
+            "sha256": "fe84e2db776c2d2ce9c1012d7b0d3ded062f4af9ea79d1a06fc0cffcf9dd6a37",
+            "gitBlob": "90cb1d1c47d68e084238f4fdaa60f5d1f57f7738"
+          },
+          "file-lossless-detuned-exact-new-finite-visible-formula.png": {
+            "bytes": 13044,
+            "sha256": "67b82c37d58ccdfc1aa11305a301ceb7b2506d1dc5d87e210c8df1f72cf4b37a",
+            "gitBlob": "0c2547c29a2cd857d08fbac2d2f478d414ee57f8"
+          },
+          "file-lossless-detuned-exact-new-finite.png": {
+            "bytes": 182246,
+            "sha256": "0c4859647104083a052bccd00241476b6b6019feaf762f454242e7d298883810",
+            "gitBlob": "59f1343b9fce563d47c73cd7ee513c0e07cd4a52"
+          },
+          "model-types.log": {
+            "bytes": 108,
+            "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+            "gitBlob": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd"
+          },
+          "report.json": {
+            "bytes": 23235,
+            "sha256": "c697c5abca4d2379ae78577fe73c8080cf2db4e08c386e211edad8d6c53fc2b2",
+            "gitBlob": "0f38de9af0dde7f64e67e81aaa2b65c14f8c2d92"
+          },
+          "source.txt": {
+            "bytes": 242,
+            "sha256": "1a008c3ee2a354d8e3229c26c26b9a518e13ea3ad8cf9708409b07f925ec1c32",
+            "gitBlob": "97e357ae2b549ad10636c42176cdbb9f2a2b13b4"
+          },
+          "targeted-tests.log": {
+            "bytes": 918,
+            "sha256": "d74a92d9b8fc3016b44b47f7e628c5b870c49d70941a7c8df65a415dba742d06",
+            "gitBlob": "14a258a7f8b8ed8693fffd2024c70533e05c8cac"
+          }
+        }
+      },
+      "exactMirrors": {
+        "exact-scope-paths.txt": "13f6452bf4d8168504dae87c02e51a3fa8c396c3",
+        "export.log": "90cb1d1c47d68e084238f4fdaa60f5d1f57f7738",
+        "file-lossless-detuned-exact-new-finite-visible-formula.png": "0c2547c29a2cd857d08fbac2d2f478d414ee57f8",
+        "file-lossless-detuned-exact-new-finite.png": "59f1343b9fce563d47c73cd7ee513c0e07cd4a52",
+        "model-types.log": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd",
+        "report.json": "0f38de9af0dde7f64e67e81aaa2b65c14f8c2d92",
+        "source.txt": "97e357ae2b549ad10636c42176cdbb9f2a2b13b4",
+        "targeted-tests.log": "14a258a7f8b8ed8693fffd2024c70533e05c8cac"
+      }
+    }
+  }
+}
