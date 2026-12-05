@@ -68,7 +68,8 @@ type LcStagePlugin=typeof import('../../../../simulations/em-lc-rlc-oscillation/
 import type {WaveCouplingParams,WaveCouplingState} from '../../../../simulations/wave-vibration-coupling/engine.js';
 type WaveStagePlugin=typeof import('../../../../simulations/wave-vibration-coupling/plugin.js').waveVibrationCouplingPlugin;
 function isStockCausalWaveTeaching(p:Record<string,unknown>):boolean{
-  return p.mode==='transverse'&&p.causalFront===true&&p.amplitude===.65&&p.frequency===1&&p.wavelength===2&&p.direction==='right'&&p.probeX===2.6;
+  return p.mode==='transverse'&&p.causalFront===true&&p.frequency===1&&p.wavelength===2&&
+    ((p.amplitude===.65&&p.direction==='right'&&p.probeX===2.6)||(p.amplitude===.6&&p.direction==='left'&&p.probeX===-2.4));
 }
 import type {WaveFdtdState} from '../../../../simulations/wave-2d-ripple-fdtd/engine.js';
 type RippleStagePlugin=typeof import('../../../../simulations/wave-2d-ripple-fdtd/plugin.js').wave2dRippleFdtdPlugin;
@@ -1880,7 +1881,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     const waveDeck=p.meta.id==='wave-vibration-coupling'?requestedStoryDeckRef.current:null;
     const waveBeat=waveDeck&&waveDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
-    const waveCausalStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat?.id==='causal-wavefront-startup'&&
+    const waveCausalStory=waveDeck?.id==='wave-vibration-coupling:presets'&&
+      (waveBeat?.id==='causal-wavefront-startup'&&pm.direction==='right'||waveBeat?.id==='causal-wavefront-left'&&pm.direction==='left')&&
       waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&isStockCausalWaveTeaching(pm)&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
       !userTransformedViewRef.current&&!storyCameraTweenRef.current;
