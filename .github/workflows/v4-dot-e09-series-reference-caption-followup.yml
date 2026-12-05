@@ -14,8 +14,8 @@ jobs:
     timeout-minutes: 20
     env:
       PHYSFORGE_ROOT_FIXTURE: 7e22af7eb1cca418ebd3c666ef681b05ee325a58
-      PHYSFORGE_SLOT_PRODUCT: f4fd4afb0ef7736c2e1bcfda54e865e1fc0a2d3a
-      PHYSFORGE_SLOT_BLOB: a85eb091de24ca4c7e2f843a5d764f55a57fdb06
+      PHYSFORGE_SLOT_PRODUCT: 0c7118fcc194d3a4aefad0a82abc74a34866ca4f
+      PHYSFORGE_SLOT_BLOB: 3893cd8485420c892ed1c17d0ef9f6062651e76b
       PHYSFORGE_ORIGINAL_ROOT: ${{ github.workspace }}/artifacts/series-caption-root-original
       PHYSFORGE_FOLLOWUP_OUT: ${{ github.workspace }}/artifacts/series-caption-proof
     steps:
