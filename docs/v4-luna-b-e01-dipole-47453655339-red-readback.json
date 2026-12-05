@@ -1,0 +1,18 @@
+{
+  "run": 47453655339,
+  "job": 145461525640,
+  "head": "f332bd2b93ac41ac0b500cc400c8fd0c0d79b203",
+  "product": "6179b3deee81915e779e2e6009715aa4afb8bd69",
+  "artifact": 15903142235,
+  "zipSHA256": "a6e034115c517b7769d5a059a907a0cb840e788db8a34e3bba36012ae4a66697",
+  "bytes": 462,
+  "crcOK": true,
+  "files": {
+    "simulations-typecheck.txt": {
+      "sha256": "d99dc5631b725feed8379fd6591f948618ea3bf19b70dec73bf6c08005055280",
+      "bytes": 800
+    }
+  },
+  "status": "red in full simulations typecheck: optional exportDiagramIR must be narrowed in two new tests, no build, browser or target marks",
+  "exactUnchangedProdBlob": "1d8e10e43b2e86964ba33e34f285e66b1ee0b651"
+}

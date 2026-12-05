@@ -32,7 +32,7 @@ jobs:
           test "$(git rev-parse HEAD:simulations/em-electrostatic-field/presets.ts)" = "1f142e2e78a46e6769d6f19e447fe8cd5901b0d7"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e01-dipole-caption-delta-luna-b.yml|scripts/requalification-e01-dipole-caption-delta.mjs) ;;
+              .github/workflows/v4-dot-e01-dipole-caption-delta-luna-b.yml|scripts/requalification-e01-dipole-caption-delta.mjs|simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts|docs/v4-luna-b-e01-dipole-47453655339-red-readback.json|docs/evidence/v4-e01-dipole/r4-prebrowser-red/simulations-typecheck.txt) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done

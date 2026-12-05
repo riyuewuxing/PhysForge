@@ -13,6 +13,12 @@ function control(p:ElectrostaticParams){
   return plugin.getControlHandles?.(createInitialState(p),p)??[];
 }
 
+function worksheet(p:ElectrostaticParams) {
+  const ir=plugin.exportDiagramIR?.(createInitialState(p),p);
+  if(!ir)throw new Error('E01 has no vector worksheet');
+  return ir;
+}
+
 describe('E01 opposite-charge source presentation',()=>{
   it('does not paint idle controls over the signed stocks, keeping the real hit anchors and drag result',()=>{
     const p=parameters('dipole-opposite-charges'),handles=control(p);
@@ -33,7 +39,7 @@ describe('E01 opposite-charge source presentation',()=>{
 
   it('puts the signed stock print values above the field without moving their source columns',()=>{
     const p=parameters('dipole-opposite-charges');
-    const ir=plugin.exportDiagramIR(createInitialState(p),p);
+    const ir=worksheet(p);
     const marks=ir.primitives.filter(x=>x.kind==='mathLabel');
     expect(marks.map(x=>[x.x,x.text,x.fontSize])).toEqual([[-1.2,'+3 μC',14],[1.2,'-3 μC',14]]);
     expect(marks.every(x=>x.y>ir.viewBox.maxY)).toBe(true);
@@ -47,7 +53,7 @@ describe('E01 opposite-charge source presentation',()=>{
 
   it('does not reposition another dipole family’s worksheet captions',()=>{
     const p=parameters('equal-same-sign-charges');
-    const ir=plugin.exportDiagramIR(createInitialState(p),p);
+    const ir=worksheet(p);
     const labels=ir.primitives.filter(x=>x.kind==='text');
     expect(labels.map(x=>[x.x,x.y,x.text])).toEqual([
       [p.x1,-.22,'+'+p.q1MicroC+' μC'],[p.x2,-.22,'+'+p.q2MicroC+' μC']

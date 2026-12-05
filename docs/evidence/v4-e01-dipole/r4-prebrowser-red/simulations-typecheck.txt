@@ -1,0 +1,11 @@
+
+> @physforge/simulations@0.1.0 typecheck /home/runner/work/PhysForge/PhysForge/simulations
+> tsc --noEmit
+
+em-electrostatic-field/oppositeDipolePresentation.test.ts(36,14): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+em-electrostatic-field/oppositeDipolePresentation.test.ts(36,14): error TS18048: 'plugin.exportDiagramIR' is possibly 'undefined'.
+em-electrostatic-field/oppositeDipolePresentation.test.ts(50,14): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+em-electrostatic-field/oppositeDipolePresentation.test.ts(50,14): error TS18048: 'plugin.exportDiagramIR' is possibly 'undefined'.
+/home/runner/work/PhysForge/PhysForge/simulations:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @physforge/simulations@0.1.0 typecheck: `tsc --noEmit`
+Exit status 1
