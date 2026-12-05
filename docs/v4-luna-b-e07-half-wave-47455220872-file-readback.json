@@ -1,0 +1,127 @@
+{
+  "run": 47455220872,
+  "job": 145466844764,
+  "head": "b537e71160dc3ede6c28eb64628b06db5e7377d4",
+  "product": "f6b3ff6501e1698f9e846bb5d4835f8e253a131c",
+  "artifact": 15902834530,
+  "archiveSha": "c7dfe5160e29d9c1b321a16061da2647fba20813ecea2ac9323e18d3cac683b8",
+  "archiveBytes": 1481202,
+  "crc": 7,
+  "html": {
+    "bytes": 2149176,
+    "sha256": "51f2a64905d61c447a4b9e1b1bfb2edbc9871b678ff878ba8bbae1c0748beb88",
+    "scheme": "file:",
+    "originalInArtifactOnly": true
+  },
+  "start": {
+    "state": {
+      "t": 0,
+      "waveform": "half-wave",
+      "freqHz": 2,
+      "dutyCycleD": 0.5,
+      "loadR": 10,
+      "fluxWb": 0.1,
+      "fluxLinkageWbTurn": 1,
+      "sourceEmfV": 0,
+      "uInstV": 0,
+      "uRmsV": 6.283185307179585,
+      "uPeakV": 12.566370614359172,
+      "loadPeakAbsV": 12.566370614359172,
+      "currentA": 0,
+      "pInstW": 0,
+      "pAvgW": 3.947841760435742,
+      "jouleHeatJ": 0,
+      "referencePhase": 0
+    },
+    "formula": [
+      "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e),\\quad T_u=T\\end{gathered}",
+      "e=0.00\\,\\mathrm V,\\;E_m=12.57\\,\\mathrm V",
+      "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}=\\frac{E_m}{2}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+      "U_{\\rm rms}=6.28\\,\\mathrm V,\\;P_{\\rm avg}=3.95\\,\\mathrm W",
+      "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}",
+      "u=0.00\\,\\mathrm V,\\;Q=0.000\\,\\mathrm J"
+    ],
+    "photo": "file-actual-stock-half-wave-start.png"
+  },
+  "negative": {
+    "data": {
+      "t": 0.33333333333333337,
+      "waveform": "half-wave",
+      "freqHz": 2,
+      "dutyCycleD": 0.5,
+      "loadR": 10,
+      "fluxWb": -0.04999999999999996,
+      "fluxLinkageWbTurn": -0.4999999999999996,
+      "sourceEmfV": -10.88279618540531,
+      "uInstV": 0,
+      "uRmsV": 6.283185307179585,
+      "uPeakV": 12.566370614359172,
+      "loadPeakAbsV": 12.566370614359172,
+      "currentA": 0,
+      "pInstW": 0,
+      "pAvgW": 3.947841760435742,
+      "jouleHeatJ": 1.9739208802178712,
+      "referencePhase": 0.6666666666666667
+    },
+    "labels": {
+      "uInstV": "0.000 V",
+      "uRmsV": "6.283 V",
+      "currentA": "0.000 A",
+      "sourceEmfV": "-10.883 V",
+      "fluxWb": "-0.050 Wb",
+      "pInstW": "0.000 W",
+      "pAvgW": "3.948 W",
+      "jouleHeatJ": "1.974 J"
+    },
+    "times": {
+      "tCanvas": 0.33333333333333337,
+      "tReadout": 0.33333333333333337,
+      "tScope": 0.33333333333333337
+    },
+    "formula": [
+      "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e),\\quad T_u=T\\end{gathered}",
+      "e=-10.88\\,\\mathrm V,\\;E_m=12.57\\,\\mathrm V",
+      "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}=\\frac{E_m}{2}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+      "U_{\\rm rms}=6.28\\,\\mathrm V,\\;P_{\\rm avg}=3.95\\,\\mathrm W",
+      "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}",
+      "u=0.00\\,\\mathrm V,\\;Q=1.974\\,\\mathrm J"
+    ],
+    "photo": "file-actual-negative-source-zero-load.png"
+  },
+  "reset": true,
+  "external": [],
+  "errors": [],
+  "nativePhotographsVisuallyReviewed": true,
+  "files": {
+    "export.log": [
+      153,
+      "fe26f5fe6620551abff97e5077c6a52dfc02d3eed5bfdc955769375c7ab1a7ec",
+      "be0d81c6ff3a2136f0c232e475d2822025e47507"
+    ],
+    "file-actual-negative-source-zero-load.png": [
+      165598,
+      "190cf9b60d4c6dc085d0f064971a6d28bfbb1e1201dd4ec36a69f049662d2d65",
+      "7f233d2454739b41a5e6e601d9cdd30a31631e28"
+    ],
+    "file-actual-stock-half-wave-start.png": [
+      152086,
+      "d6c079ca2555d38ac454d5dad53040c43c674cf3b390d846aab02284d7c2a369",
+      "44fd0a41dd5d85e9b132caf7ee03d83a3ade73e0"
+    ],
+    "font.txt": [
+      17,
+      "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+      "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+    ],
+    "report.json": [
+      74079,
+      "e204d82bb3af36fb8da7c2de1ebff80032e37cd02019e263bb474604e72a0093",
+      "f9805a75d70ccac7cc00654765a40bdc02c136cb"
+    ],
+    "singlefile-typecheck.txt": [
+      129,
+      "bfdae025d9f4ee5c0f4ecf71e195739d3ef2680ebc0577bc21bfd61fc0f7f5a9",
+      "afa268f7df261a9835c8f501be40505be052bcbb"
+    ]
+  }
+}
