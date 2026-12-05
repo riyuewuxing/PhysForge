@@ -151,7 +151,7 @@ function transformerPortraitScene(s:TransformerGridState,p:TransformerGridParams
         label(0,-.92,'I₁²R₀='+power(c.pLineLossW,false)+' · η='+(c.efficiencyDefined===1?(c.efficiency*100).toFixed(2)+'%':'未定义'),'gold');
       }
       label(0,-1.38,'基准：'+p.baselineParallelUsers+' 户 · S 断开','muted');
-      label(0,-1.77,'拖动下方滑轨调节 R₀（0–30 Ω）','muted');
+      label(0,-1.77,'拖动滑轨调节 R₀（0–30 Ω）','muted');
       railMark();
     }else{
       const valid=c.operatingPointValid===1,sendV=c.uSourceV*p.stepUpRatioK1;
@@ -198,7 +198,7 @@ function transformerPortraitScene(s:TransformerGridState,p:TransformerGridParams
           rect(-2.30,.70,4.60,.13,'muted');
         }
       }
-      label(0,-1.62,'拖动下方滑轨调节升压比 k₁（5–40）','muted');
+      label(0,-1.62,'拖动滑轨调节升压比 k₁（5–40）','muted');
       railMark();
     }
   }

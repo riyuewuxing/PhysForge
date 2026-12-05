@@ -201,6 +201,7 @@ describe('E08 portrait workbench composition',()=>{
       expect(text.some(row=>row.includes('I₃='))).toBe(true);
       expect(text.some(row=>row.startsWith('副边 3')&&row.includes('R₃='))).toBe(true);
       expect(text.some(row=>row.startsWith('P₀='))).toBe(true);
+      expect(text).toContain('拖动滑轨调节 R₀（0–30 Ω）');
       const readoutY=marks.filter((mark)=>mark.kind==='text'&&/^(U₀=|I₁=|U₂=|I₂=|U₃=|I₃=|P₀=|P₂=)/.test(mark.text)).map(mark=>mark.kind==='text'?mark.y:0);
       expect(new Set(readoutY).size).toBe(readoutY.length);
     }
@@ -211,6 +212,7 @@ describe('E08 portrait workbench composition',()=>{
     const values=transformerScene(validState,valid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text').map(mark=>mark.kind==='text'?mark.text:'');
     for(const fragment of ['U₀=','P发=','U送=','I线=','压降=','线损=','U受=','U用户=','P用户='])
       expect(values.some(row=>row.includes(fragment))).toBe(true);
+    expect(values).toContain('拖动滑轨调节升压比 k₁（5–40）');
 
     const invalid={...getPreset(4),sourceU0:100,stepUpRatioK1:5,genPowerKw:200,lineResistanceR:50},invalidState=createInitialState(invalid);
     const invalidValues=transformerScene(invalidState,invalid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text').map(mark=>mark.kind==='text'?mark.text:'').join('\n');
