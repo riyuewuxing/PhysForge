@@ -1,0 +1,54 @@
+name: V4 Dot Luna-B E07 half-wave real legacy worksheet from sealed dist
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e07-half-wave']
+    paths:
+      - '.github/workflows/v4-dot-e07-half-wave-print-baseline.yml'
+      - 'scripts/requalification-e07-half-wave-print-baseline.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  old-real-print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Pull already-built Web dist without rerunning it
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-e07-full-wave-exact-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47440348699
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Pinned CJK runner face
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          pnpm exec playwright install --with-deps chromium
+      - run: node scripts/requalification-e07-half-wave-print-baseline.mjs
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e07-half-wave-original-print-red
+          path: artifacts/e07-half-wave-original-print/
+          if-no-files-found: error
+          retention-days: 14
