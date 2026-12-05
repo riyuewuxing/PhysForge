@@ -1,0 +1,166 @@
+{
+  "status": "SAVE_AND_STOPPED_SCOPED_NATIVE_CAPTION_PASS",
+  "scope": "E09 em-lc-rlc-oscillation / rlc-series-resonance-peak; actual 1024x576 held second generated Story and one adjacent detuned non-stock negative only",
+  "fixture": {
+    "base": "7e22af7eb1cca418ebd3c666ef681b05ee325a58",
+    "baseModelBlob": "e46beb720074da1af95a10f747f9e073f1034425",
+    "changedProductionPaths": [
+      "simulations/em-lc-rlc-oscillation/plugin.ts"
+    ],
+    "candidate": "0c7118fcc194d3a4aefad0a82abc74a34866ca4f",
+    "modelBlob": "3893cd8485420c892ed1c17d0ef9f6062651e76b",
+    "distIndexSha256": "46e66f5f8d3ff0c8cd81f84e59901a2eeb3d661ae84feb40c02305b974ddd26c",
+    "harness": "e08e720bbe5e72169b323c39b02bbe928ebc4c1d"
+  },
+  "old": {
+    "run": 47464686128,
+    "artifact": 15908183646,
+    "zipSha256": "484cf0b71e1152ec7c3d203d7aeaa198fbb3886da15b6dbfea0c3a4a77e3cd46",
+    "overlapRelativeCanvasCSS": [
+      161.67762756347656,
+      8.262773722627742
+    ]
+  },
+  "red": {
+    "run": 47466568480,
+    "artifact": 15909042910,
+    "zipSha256": "ab569f91f41187535d8e72b3ae97e2f1561f9ce7c38e38e6952723ceed2e7fa1",
+    "model": "f4fd4afb0ef7736c2e1bcfda54e865e1fc0a2d3a",
+    "harness": "f27ff49508833461aa250aacadd6860afc6924d7",
+    "longLivedSource": "3f63e1c1b0a3c41c653410402c34eb2a0dddde11",
+    "reason": "new caption and ledger separated, but the actual X_C neighbor moved -27 CSS px by the existing collision resolver. Conservative measured gutter underestimated the half-padding by 1 CSS px. Unchanged assertion rejects this proof."
+  },
+  "verified": {
+    "run": 47466996690,
+    "job": 145506140182,
+    "artifact": 15909833945,
+    "raw": {
+      "zipBytes": 893001,
+      "zipSha256": "63a750e47ef610ec423472ea15786a5e42d88c77e2b7c514c22dfe0589263840",
+      "crcValid": true,
+      "members": {
+        "01-native-1024-story2-held-caption-clear.png": {
+          "bytes": 274887,
+          "sha256": "2156df1184f38147f3f58fd05f6d845be92a33e512901b5bf96500c36454dee1",
+          "gitBlob": "7263e93c5d8e0ccc7db1c831bdc7cfe73706247a"
+        },
+        "02-native-detuned-no-local-slot-negative.png": {
+          "bytes": 338989,
+          "sha256": "d2ade7a6dd05a0fef349b45ff81e1b5c74934f665329b620080428a4c0147efb",
+          "gitBlob": "727c9c9b9f8173ef2415291a54a342d446bf1105"
+        },
+        "00-root-combined-native-held-before.png": {
+          "bytes": 273272,
+          "sha256": "984ce85d8b5e35c79268d1c5eb85aa324ad0cabc23d6a98580e63e300505454a",
+          "gitBlob": "65ce2a884e30707aac0a26bea51675e71307b972"
+        },
+        "exact-fixture.txt": {
+          "bytes": 2989,
+          "sha256": "8a01d35a7ec5904877ef7e31d39a1ceb2779ebd80afb17d5cb5383c1af797d4a",
+          "gitBlob": "5e321b0496dcaac5b13c546be11867097c8f98e3"
+        },
+        "reference-caption-report.json": {
+          "bytes": 22823,
+          "sha256": "f6dec09be3a2d4dc4eef379a0db46dd4c0397094861102ae3436ab0e887e6731",
+          "gitBlob": "563dc40ce2b28721af37715ff3f47a0c8b56850c"
+        }
+      }
+    },
+    "phases": {
+      "actual-1024-series-story-2-held-caption-and-neighbor-ink": "ACTUAL_SCOPE_PASS",
+      "actual-adjacent-non-stock-detuned-label-remains-generic": "ACTUAL_SCOPE_PASS"
+    },
+    "requiredHeldState": 0.4791666666666662,
+    "reference": "参考 Iₘ=5.000 A · 非瞬时电流",
+    "relativeCanvasCSS": {
+      "gapAboveLedger": 17.887256714839395,
+      "gapAfterCapacitiveInk": 11.673828125,
+      "bar": {
+        "left": 153.70194647201944,
+        "right": 539.2980535279805,
+        "top": 312.3722627737226,
+        "bottom": 320.6350364963504,
+        "cssBorder": 1.7999999523162842
+      },
+      "ink": {
+        "left": 421.8474328999392,
+        "right": 578.5544641499391,
+        "top": 280.58500608272504,
+        "bottom": 293.58500608272504,
+        "s": "参考 Iₘ=5.000 A · 非瞬时电流",
+        "at": {
+          "x": 500.2009485249392,
+          "y": 288.27250608272504
+        },
+        "color": "#fbbf24",
+        "font": "12px sans-serif",
+        "maxWidth": 184.28953771289542,
+        "ratio": 1
+      },
+      "view": {
+        "bounds": {
+          "minX": -3.15,
+          "maxX": 3.15,
+          "minY": -2.46,
+          "maxY": 1.65
+        },
+        "width": 1024,
+        "height": 433,
+        "scale": 0.6625909130924219,
+        "offsetX": -114.30000000000001,
+        "offsetY": 9.113138686131379,
+        "safe": {
+          "left": 30,
+          "right": 663,
+          "top": 90,
+          "bottom": 417
+        },
+        "automatic": true,
+        "stockStory": true
+      },
+      "neighborDeltas": {
+        "X_C=": [
+          0,
+          0
+        ],
+        "X_L=": [
+          0,
+          0
+        ],
+        "|Z|=": [
+          0,
+          0
+        ],
+        "解析响应参考": [
+          0,
+          0
+        ],
+        "Iₘ(ω)": [
+          0,
+          0
+        ],
+        "ω₀=": [
+          0,
+          0
+        ]
+      }
+    },
+    "adjacent": {
+      "R": 0.8,
+      "omega": 4,
+      "label": "参考 Iₘ=5.882 A · 非瞬时电流",
+      "maxWidth": null
+    }
+  },
+  "notReplayed": [
+    "long active video",
+    "state/phase physics already witnessed",
+    "shared three-clock proof",
+    "A/V sample rails",
+    "UHD matrix",
+    "frequency drag",
+    "SVG",
+    "file"
+  ],
+  "noCanonicalSignoff": true
+}

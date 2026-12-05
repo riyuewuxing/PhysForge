@@ -136,3 +136,17 @@ behavior, ledger, actual high-energy equipment, publication or main.
   broadened or canonical strict/hardware signoff.
 
 [Complete exact source/PNG/film/worksheet/file index](v4-luna-b-e09-series-peak-native-index.json).
+
+## Later exact combined scope (no repeat of the existing media)
+
+The shared HOLD findings above describe the earlier, isolated evidence.
+The root's independently preserved [combined Story/clock/axis run 47464686128](https://github.com/riyuewuxing/PhysForge/actions/runs/47464686128)
+was built from `7e22af7eb1cca418ebd3c666ef681b05ee325a58`: zero observed discrepancy across 73 actual active
+paint/readout/plot timestamps, distinct nonzero A/V ticks at held time, and
+real 1024/UHD generated-second-beat host clearance. That original exposed a
+further in-scene reference caption against the real energy bar. The
+[separate exact compact addendum](v4-luna-b-e09-series-peak-reference-slot-receipt.md)
+records its real red, final single-plugin correction, independent visual
+originals and detuned negative. Nothing in the historical isolated report
+is retroactively changed, and this linked addendum does not grant global
+strict sign-off or assert real equipment measurements.
