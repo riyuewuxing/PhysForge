@@ -57,3 +57,5 @@ jobs:
           path: apps/web/dist/
           if-no-files-found: ignore
           retention-days: 15
+
+# Test only the affected native compact final axis caption; reuse 1920/UHD R1 originals.

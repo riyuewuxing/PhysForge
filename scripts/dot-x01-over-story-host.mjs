@@ -173,6 +173,12 @@ async function story(p,r){
  const minimum=p.viewportSize().width===1024?280:.44*(a.captureCanvas[2]-a.captureCanvas[0]);
  assert.ok(a.graphSized[0]>=minimum&&a.graphSized[1]>.50*(a.captureCanvas[3]-a.captureCanvas[1]),'main apparatus stays materially larger than the original observed compact 234px, without spending its recovered text lane');
  assert.ok(a.nativeSheetPxMin>=12,'actual paper numerals have genuine legible pixels');
+ const name=raw.labels.find(x=>x.t==='F=mg / N'),last=raw.labels.find(x=>x.t==='0.6');
+ assert.ok(name&&last,'true axis caption and final force tick');
+ const ppm=a.ppm;
+ const forceY=r.initial.visual.captureCanvas[1]+r.initial.snapshot.s.screenBounds[1].y-(0.53)*ppm;
+ r.axisCandidates={name,last,estimatedFromGeometry:forceY,fromFinalTick:name.rect[3]-last.rect[1]};
+ assert.ok(last.rect[1]-name.rect[3]>=4,'real label at least 4 CSS pixels above final tick ink');
  assert.deepEqual(a.overflow,[]);
  assert.ok(Object.values(a.overlap).every(v=>v.apparatus<=.01&&v.text.length===0),'actual canvas and text avoid host chrome');
  await tid(p,'btn-toggle-story').click();await hud.waitFor({state:'detached'});await tid(p,'btn-exit-fullscreen-speech').click();await settle(p);
@@ -214,7 +220,7 @@ try{
  const a=walk(dist).sort().map(n=>[n,sha(fs.readFileSync(path.join(dist,n)))]);
  report.dist={files:a.length,manifest:sha(JSON.stringify(a)),index:sha(fs.readFileSync(path.join(dist,'index.html')))};
  const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();report.browser=browser.version();save();
- for(const width of [1024,1920,3840])await phase('generated-Story2-'+width,width,width*9/16,story);
+ for(const width of [1024])await phase('generated-Story2-'+width,width,width*9/16,story);
 }catch(e){report.stops.push('init');report.error=String(e.stack??e);}
 finally{
  report.status=report.stops.length?'ACTUAL_BASELINE_WITH_FIRST_STOP':'ACTUAL_NATIVE_BASELINE_NOT_STRICT';

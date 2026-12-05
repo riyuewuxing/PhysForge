@@ -179,6 +179,11 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     };
     const legendT=['实线：理论','虚线：OLS','圆点：模拟逐差'] as const;
     const readWidth=lessonTape?widths(lessonTape.dots.map(x=>labelText(x.index,x.reading))):0;
+    const bottomInk=(text:string)=>{
+      ctx.save();ctx.font=legible+'px ui-sans-serif, system-ui';ctx.textBaseline='middle';
+      const d=ctx.measureText(text).actualBoundingBoxDescent;ctx.restore();
+      return Number.isFinite(d)?Math.max(0,d):legible/2;
+    };
     const standardLegendY=graphBottom+m.len(.085)+legible+6;
     const standardCsvY=standardLegendY+legible+4;
     const legendWide=lesson&&!compact&&compactGraph?widths(legendT):0;
@@ -196,7 +201,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const lessonIntercepts=overLesson?overCompensatedIntercepts(state):underIntercepts(state);
     const fineSummary='a 真/逐差='+state.aTrueMps2.toFixed(4)+'/'+state.aDiffMeasuredMps2.toFixed(4)+' m/s² · '+lessonIntercepts;
     const shortYTitleRight=edgeX-m.len(.06)-3*legible-8;
-    const noteY=tapeTop-16;
+    // In the short exact over-compensated lane leave room for the actual ruler ink.
+    const noteY=tapeTop-(overLesson&&viewport.height<300?18:16);
     const shortSummaryY=noteY-legible-4;
     const summaryCss=Math.max(13,legible);
     // The generic label resolver is intentionally not used for these two
@@ -257,7 +263,16 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       ctx.strokeStyle='#334155';ctx.lineWidth=1;
       for(const t of g.ticks){
         line(t.x,tapeY+.12,t.x,tapeY+(t.major?-.015:.045));
-        if(t.major){if(compact){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,Number(t.reading.toPrecision(5)).toString(),q.x,q.y-4,ink,10);}else anchored(t.x,tapeY+.19,Number(t.reading.toPrecision(5)).toString()+' cm','center',legible);}
+        if(t.major){
+          const reading=Number(t.reading.toPrecision(5)).toString();
+          if(compact){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,reading,q.x,q.y-4,ink,10);}
+          else if(overLesson&&shortSide){
+            // One explicit x/cm in the header covers every ruler number. Repeating cm
+            // at 29 px tick pitch makes the original numeric labels collide.
+            const q=toScreen(t.x,tapeY+.19);
+            compactText('x01-over-short-ruler-'+t.reading,reading,q.x,Math.min(q.y,tapeTop-bottomInk(reading)-2),ink,legible);
+          }else anchored(t.x,tapeY+.19,reading+' cm','center',legible);
+        }
       }
       for(const d of g.dots){
         const q=toScreen(d.x,tapeY-.19);
@@ -292,7 +307,12 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
             if(p.label&&shortSide){
               if(p.label.startsWith('a /'))compactText('under-short-axis-y',p.label,shortYTitleRight,b.y,color,legible,'right');
               else compactText('under-short-axis-x',p.label,b.x,b.y-legible-2,color,legible,'right');
-            }else if(p.label&&!compact)put('axis-'+idx,p.x2,p.y2+.055,p.label,color);
+            }else if(p.label&&!compact){
+              const originalY=toScreen(p.x2,p.y2+.055).y;
+              const clearY=overLesson&&p.label.startsWith('F=mg')?b.y-bottomInk(p.label)-4:originalY;
+              if(clearY<originalY)compactText('x01-over-force-axis',p.label,b.x,clearY,color,legible);
+              else put('axis-'+idx,p.x2,p.y2+.055,p.label,color);
+            }
           }
         }else if(p.kind==='polyline'){
           ctx.beginPath();p.points.forEach((v,i)=>{const q=toScreen(v.x,v.y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.stroke();
