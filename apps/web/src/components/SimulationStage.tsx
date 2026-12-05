@@ -3634,7 +3634,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedKnotSweep=p.meta.id==='mech-dynamic-equilibrium'&&
           (pm.mode==='active-pulley-knot'||pm.mode==='dead-knot-rotate')&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep) {
+        const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
+          pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedRefraction) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
