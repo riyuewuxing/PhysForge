@@ -1,5 +1,5 @@
 {
-  "status": "TWO_EXACT_STRICT_PASSES_ANTI_PHASE_HELD_SEPARATELY",
+  "status": "HOLD_F_PRINT_PHASE_CONTOUR_STROKE_DISTINCTION",
   "source": "6bb326af14f66a8ad797b5ce056a858d2b13c6c4",
   "integratedBase": "7fc7234c229a6325c93dbfd24f6ebd0c8e0df742",
   "cases": {
@@ -67,5 +67,8 @@
     "F": "Actual downloaded/opened SVGs, no embedded raster and no false printed instantaneous heat-map legend.",
     "G": "Two true stock HTML files through original isolator plus real offline paused/Step/Play/Reset with actual chart and readout, named preset state correct and zero HTTP."
   },
-  "excludedFromThisUpdate": "anti-phase exact zero chart and remaining hold, plus global L3, physical hardware/BYOK or publication"
+  "excludedFromThisUpdate": "anti-phase exact zero chart and remaining hold, plus global L3, physical hardware/BYOK or publication",
+  "laterPrintAudit": {
+    "conclusion": "Native SVG before change strokes all phase and reinforcement polylines at 1.5. The educational legend promises thin phase contours and the distinction should be real. Keep true A–E and G unchanged; all three final worksheet cases need narrow readback."
+  }
 }
