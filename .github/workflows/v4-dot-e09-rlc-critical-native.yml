@@ -1,4 +1,4 @@
-name: V4 Dot Luna-B E09 only actual critical stock and no-oscillation file
+name: V4 Dot Luna-B E09 only missing real critical stock Web; keep passed file
 on:
   push:
     branches: ['cloud/v4-dot-luna-b-e09-rlc-critical']
@@ -29,7 +29,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "06f2a1fad4f4434e2377597d141d07f44c6d7b56"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/criticalClassroom.ts)" = "5b7f01b34c370cf6a1cfb712a7cee018b1dbe6d4"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts)" = "ad3cf41fad0956cc9a577fc9190b62e3b3b5dd77"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts)" = "3b632f8dab8dc3d85fa26eca46cf3501625e267d"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts)" = "20a007ebd77d905eb8b89e443a7c1535405072c9"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts)" = "7118f746b912f8df894b16a1a63375e3c55b4c11"
           test "$(git rev-parse HEAD:packages/physics-core/src/integrators/index.ts)" = "4a757f50ff702a9ac848de6d7c960b6388e71890"
@@ -38,7 +38,7 @@ jobs:
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e09-rlc-critical-native.yml|scripts/requalification-e09-rlc-critical-native.mjs|docs/v4-luna-b-e09-critical-47109686651-old-readback.json) ;;
+              .github/workflows/v4-dot-e09-rlc-critical-native.yml|scripts/requalification-e09-rlc-critical-native.mjs|docs/v4-luna-b-e09-critical-47109686651-old-readback.json|docs/evidence/v4-e09-rlc-critical/old-direction/*|simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done
@@ -104,74 +104,6 @@ jobs:
         if: always()
         with:
           name: v4-e09-rlc-critical-actual-web-${{ github.sha }}
-          path: artifacts/e09-rlc-critical/
-          if-no-files-found: error
-          retention-days: 30
-  disconnected-file:
-    runs-on: ubuntu-latest
-    timeout-minutes: 13
-    env:
-      PHYSFORGE_E09_SCOPE: file
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Pin exact isolated critical-only render/physics sources
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "06f2a1fad4f4434e2377597d141d07f44c6d7b56"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/criticalClassroom.ts)" = "5b7f01b34c370cf6a1cfb712a7cee018b1dbe6d4"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts)" = "ad3cf41fad0956cc9a577fc9190b62e3b3b5dd77"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts)" = "20a007ebd77d905eb8b89e443a7c1535405072c9"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts)" = "7118f746b912f8df894b16a1a63375e3c55b4c11"
-          test "$(git rev-parse HEAD:packages/physics-core/src/integrators/index.ts)" = "4a757f50ff702a9ac848de6d7c960b6388e71890"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = "a8f99131f3406ce4553772c87db94c72e5d14386"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
-          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
-          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
-            case "$f" in
-              .github/workflows/v4-dot-e09-rlc-critical-native.yml|scripts/requalification-e09-rlc-critical-native.mjs|docs/v4-luna-b-e09-critical-47109686651-old-readback.json) ;;
-              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
-            esac
-          done
-      - uses: pnpm/action-setup@v4
-        with: {version: 10}
-      - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: pnpm}
-      - run: pnpm install --frozen-lockfile
-      - name: Export only the exact critical stock file
-        run: |
-          set -o pipefail
-          mkdir -p artifacts/e09-rlc-critical
-          pnpm --filter @physforge/singlefile-exporter typecheck | tee artifacts/e09-rlc-critical/singlefile-typecheck.txt
-          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-critical-decay --out artifacts/e09-rlc-critical/em-lc-rlc-oscillation.html 2>&1 | tee artifacts/e09-rlc-critical/export.log
-          test -s artifacts/e09-rlc-critical/em-lc-rlc-oscillation.html
-      - name: Recover pinned runner CJK
-        uses: actions/download-artifact@v4
-        with:
-          name: requalification-runner-fonts
-          repository: riyuewuxing/PhysForge
-          run-id: 47177199542
-          github-token: ${{ github.token }}
-          path: artifacts/runner-fonts
-      - name: Native Chromium and runner-only CJK
-        run: |
-          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
-          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
-          fc-cache "$HOME/.local/share/fonts/physforge"
-          mkdir -p artifacts/e09-rlc-critical
-          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e09-rlc-critical/font.txt
-          pnpm exec playwright install --with-deps chromium
-      - name: Open real file offline, only native stock step and reset
-        run: node scripts/requalification-e09-rlc-critical-native.mjs
-        timeout-minutes: 3
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: v4-e09-rlc-critical-actual-file-${{ github.sha }}
           path: artifacts/e09-rlc-critical/
           if-no-files-found: error
           retention-days: 30

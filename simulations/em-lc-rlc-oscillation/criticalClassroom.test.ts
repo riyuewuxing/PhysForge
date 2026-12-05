@@ -24,7 +24,10 @@ function label(width:number,height:number) {
 }
 describe('E09 critical stock presentation and neighboring physical boundaries',()=>{
   it('shows the repeated real root with its polynomial/exponential initial-condition term, not a period',()=>{
-    const p=params(id),s=createInitialState(p),a=stepLcRlcOscillation(s,p,.1).nextState;
+    const p=params(id),s=createInitialState(p);
+    // This presentation witness follows the real six native Step buttons, not one .1 s outer chunk.
+    let a=s;
+    for(let k=0;k<6;k++)a=stepLcRlcOscillation(a,p,1/60).nextState;
     expect(p.driveVoltAmpUm).toBe(10); // stored but the free mode has no effective source
     for(const z of [s,a]){
       expect(stockCriticalRate(z,p)).toBe(-4);
