@@ -993,10 +993,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(fit){workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);}
       }
     }
-    const nuclearAutomatic=p.meta.id==='modern-nuclear-recoil-decay'&&!userTransformedViewRef.current&&!showThreeRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    // The N03 generated preset deck owns no authored camera pose. Its real
+    // canvas is shorter than direct presentation because of the Story dock.
+    const nuclearDeck=p.meta.id==='modern-nuclear-recoil-decay'?requestedStoryDeckRef.current:undefined;
+    const nuclearBeat=nuclearDeck&&nuclearDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const nuclearStockStory=Boolean(nuclearDeck?.id==='modern-nuclear-recoil-decay:presets'&&nuclearBeat&&
+      p.presets.some(preset=>preset.id===nuclearBeat.id)&&nuclearBeat.simAction==='reset-pause'&&!nuclearBeat.camera);
+    const nuclearLane=()=>nuclearStockStory?measuredDeviceLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode):finiteLane();
+    const nuclearAutomatic=p.meta.id==='modern-nuclear-recoil-decay'&&!userTransformedViewRef.current&&!showThreeRef.current&&
+      (!requestedStoryDeckRef.current||nuclearStockStory)&&!storyCameraTweenRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     if(nuclearAutomatic&&drawState!==null){
-      const v=viewportRef.current,safe=finiteLane(),cur=latestRef.current;
-      const key=JSON.stringify(['N03',pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,...[safe.left,safe.right,safe.top,safe.bottom].map(Math.round)]);
+      const v=viewportRef.current,safe=nuclearLane(),cur=latestRef.current;
+      const key=JSON.stringify(['N03',pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,nuclearStockStory?nuclearBeat?.id:null,...[safe.left,safe.right,safe.top,safe.bottom].map(Math.round)]);
       if(key!==workbenchFitKeyRef.current){
         const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[];
         const hm=classroomHandleMark(p.meta.id,v);ctx.save();ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
@@ -3301,7 +3309,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='stse-em-devices-suite'&&frame&&drawState!==null){canvas.dataset.deviceRendered=JSON.stringify({device:pm.device,demoTime:frame.t,...p.engine.computeObservables(drawState,pm)});if(deviceFrame&&deviceSafe){const b=deviceFrame.bounds,a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.deviceFraming=JSON.stringify({automatic:deviceAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:deviceSafe,readout:deviceReadoutArea});}else delete canvas.dataset.deviceFraming;}else delete canvas.dataset.deviceFraming;
-    if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:finiteLane()});}else delete canvas.dataset.nuclearFraming;
+    if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:nuclearLane(),stockStory:nuclearStockStory});}else delete canvas.dataset.nuclearFraming;
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-photoelectric-compton'&&frame&&drawState!==null){
       const s=drawState as PhotoelectricComptonState;canvas.dataset.quantumRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(s,pm)});
@@ -3885,11 +3893,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     };
   }, [plugin.meta.id, showThree, presentationMode, rightSidebarOpen, oscilloscopeCollapsed]);
 
-  // S02's lazy live formula card can expand without resizing the canvas.
-  // Repaint the same committed physical state when real overlay geometry
-  // changes; the playing loop already reads the measured lane every frame.
+  // Actual formula chrome may resize without resizing the canvas. Repaint
+  // the same committed state for direct S02 and the generated N03 Story;
+  // authored camera poses and other models retain their existing ownership.
   useEffect(()=>{
-    if(plugin.meta.id!=='stse-em-devices-suite'||showThree||!presentationMode)return;
+    if(!['stse-em-devices-suite','modern-nuclear-recoil-decay'].includes(plugin.meta.id)||showThree||!presentationMode)return;
     const canvas=canvasRef.current,shell=canvas?.closest('[data-testid="app-shell"]');
     if(!canvas||!shell)return;
     const selectors=['fullscreen-title','fullscreen-formula','fullscreen-controls'];
@@ -3898,7 +3906,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       pending=0;
       if(disposed||canvasRef.current!==canvas)return;
       const current=latestRef.current;
-      if(current.plugin.meta.id!=='stse-em-devices-suite'||!current.presentationMode||requestedStoryDeckRef.current)return;
+      const deck=requestedStoryDeckRef.current;
+      const beat=deck&&deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+      const allowed=current.plugin.meta.id==='stse-em-devices-suite'&&!deck||
+        current.plugin.meta.id==='modern-nuclear-recoil-decay'&&deck?.id==='modern-nuclear-recoil-decay:presets'&&beat&&
+        current.plugin.presets.some(p=>p.id===beat.id)&&beat.simAction==='reset-pause'&&!beat.camera;
+      if(!allowed||!current.presentationMode)return;
       const next=selectors.flatMap(id=>{const e=shell.querySelector('[data-testid="'+id+'"]');return e?[e]:[];});
       if(next.length!==nodes.length||next.some((e,i)=>e!==nodes[i])){
         nodes.forEach(e=>observer.unobserve(e));nodes=next;nodes.forEach(e=>observer.observe(e));
@@ -3918,7 +3931,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     schedule();
     return ()=>{disposed=true;if(pending)cancelAnimationFrame(pending);observer.disconnect();mounts.disconnect();};
-  },[plugin.meta.id,showThree,presentationMode]);
+  },[plugin.meta.id,showThree,presentationMode,storyDeck?.id]);
 
   // A paused Canvas is not repainted by browser text layout. Redraw the
   // current committed view once the actual B4 web face has finished loading.
