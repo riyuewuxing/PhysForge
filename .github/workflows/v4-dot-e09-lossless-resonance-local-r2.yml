@@ -1,0 +1,91 @@
+name: V4 E09 lossless resonance local finite formula, classroom type and worksheet
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-lossless-resonance']
+    paths:
+      - '.github/workflows/v4-dot-e09-lossless-resonance-local-r2.yml'
+      - 'scripts/requalification-e09-lossless-resonance-local-r2.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [web, file]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PHYSFORGE_LOSSLESS_PRODUCT: 32c100b4fc74d7026540cd505b854ab28b5d6e2e
+      PHYSFORGE_LOSSLESS_SCOPE: ${{ matrix.scope }}
+      PHYSFORGE_LOSSLESS_OUT: artifacts/e09-lossless-native
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact local lossless stock product and only changed visible surfaces
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_LOSSLESS_PRODUCT" HEAD)" = "$PHYSFORGE_LOSSLESS_PRODUCT"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = 'a8f99131f3406ce4553772c87db94c72e5d14386'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = '569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = '7ff2f9e92fd423e012d0f76459c0ec62ab68e5ed'
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = '4785b539994ac2a68dc8c9d4ba64eafd9901c4dd'
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 'b4cf238af6f336e013e9d91efe95bb89457eeb84'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/losslessResonanceClassroom.ts)" = '72595a3e48ebe584efd1750eeefc844da926c1df'
+          mkdir -p "$PHYSFORGE_LOSSLESS_OUT"
+          git diff --name-only "$PHYSFORGE_LOSSLESS_PRODUCT" HEAD | tee "$PHYSFORGE_LOSSLESS_OUT/exact-scope-paths.txt" | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e09-lossless-resonance-local-r2.yml|scripts/requalification-e09-lossless-resonance-local-r2.mjs|docs/evidence/v4-e09-lossless-resonance/*) ;;
+              *) echo "Unexpected production change $f" >&2; exit 1 ;;
+            esac
+          done
+          printf 'product=%s\nharness=%s\nscope=%s\n' "$PHYSFORGE_LOSSLESS_PRODUCT" "$GITHUB_SHA" "$PHYSFORGE_LOSSLESS_SCOPE" > "$PHYSFORGE_LOSSLESS_OUT/source.txt"
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Scoped model typecheck and only affected classroom tests
+        if: matrix.scope == 'web'
+        run: |
+          set -o pipefail
+          pnpm --filter @physforge/simulations typecheck 2>&1 | tee "$PHYSFORGE_LOSSLESS_OUT/model-types.log"
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation/losslessResonanceClassroom.test.ts simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts 2>&1 | tee "$PHYSFORGE_LOSSLESS_OUT/targeted-tests.log"
+      - name: Build the exact local model candidate once, no deploy
+        if: matrix.scope == 'web'
+        run: |
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+          sha256sum apps/web/dist/index.html >> "$PHYSFORGE_LOSSLESS_OUT/source.txt"
+      - name: Build only the actual selected lossless-resonance standalone
+        if: matrix.scope == 'file'
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset lc-lossless-resonance --out "$PHYSFORGE_LOSSLESS_OUT/em-lc-rlc-oscillation.html" 2>&1 | tee "$PHYSFORGE_LOSSLESS_OUT/export.log"
+          sha256sum "$PHYSFORGE_LOSSLESS_OUT/em-lc-rlc-oscillation.html" >> "$PHYSFORGE_LOSSLESS_OUT/source.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Known CJK font and genuine Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          pnpm exec playwright install --with-deps chromium
+      - name: Actual finite analytical labels and worksheet in genuine Chromium
+        run: node scripts/requalification-e09-lossless-resonance-local-r2.mjs
+        timeout-minutes: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-lossless-local-r2-${{ matrix.scope }}
+          path: artifacts/e09-lossless-native/
+          if-no-files-found: error
+          retention-days: 30
