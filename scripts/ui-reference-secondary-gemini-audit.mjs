@@ -118,7 +118,11 @@ async function checkPlot(page,id) {
   const m=await el.evaluate(c=>({
     width:c.clientWidth,height:c.clientHeight,backingWidth:c.width,backingHeight:c.height,
     parentWidth:c.parentElement.clientWidth,samples:Number(c.dataset.sampleCount),
-    dpr:devicePixelRatio
+    dpr:devicePixelRatio,
+    fullyVisible:(()=>{const r=c.getBoundingClientRect();let e=c.parentElement;let top=0,bottom=innerHeight;
+      while(e){const css=getComputedStyle(e);if(/auto|scroll|hidden|clip/.test(css.overflowY)){const b=e.getBoundingClientRect();top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom);}e=e.parentElement;}
+      return r.top>=top-2&&r.bottom<=bottom+2;
+    })()
   }));
   if(m.width/m.parentWidth<.95||m.samples<2)throw Error('unfilled or empty real plot '+id+': '+JSON.stringify(m));
   return m;
@@ -226,6 +230,7 @@ try {
     await page.getByTestId('analysis-lab-drawer').waitFor({ state: 'visible' });
     vpResult.drawers.analysisLab = await inspectShellMetrics(page, 'analysis-lab-drawer');
     vpResult.phasePlot=await checkPlot(page,'lab-phase-plot');
+    if(vp.width>=1000&&!vpResult.phasePlot.fullyVisible)throw Error('default phase plot axis clipped '+vp.id);
     if (vp.captureAllDrawers || vp.id === 'portrait-390x844' || vp.id === 'uhd-3840x2160') {
       await page.screenshot({ path: path.join(outDir, `${vp.id}__analysis-lab.png`), animations: 'disabled' });
     }
@@ -325,6 +330,7 @@ try {
     await page.getByTestId('btn-theme').click();
     await page.waitForFunction(() => document.documentElement.getAttribute('data-theme') === 'projector');
 
+    await sampleSimulation(page);
     await ensureToolsMenuOpen(page);
     await page.getByTestId('btn-analysis-lab-menu').click();
     await page.getByTestId('analysis-lab-drawer').waitFor({ state: 'visible' });
@@ -332,6 +338,8 @@ try {
     const active=await page.getByTestId('tab-lab-phase').evaluate(e=>({fg:getComputedStyle(e).color,bg:getComputedStyle(e).backgroundColor}));
     if(active.fg!=='rgb(255, 255, 255)'||active.bg!=='rgb(7, 89, 133)')throw Error('projector selected tab contrast '+JSON.stringify(active));
     auditReport.interactionChecks.projectorActiveTab=active;
+    auditReport.projectorPhasePlot=await checkPlot(page,'lab-phase-plot');
+    if(!auditReport.projectorPhasePlot.fullyVisible)throw Error('projector phase plot axis clipped');
     await page.screenshot({ path: path.join(outDir, 'projector-1920x1080__analysis-lab.png'), animations: 'disabled' });
     await page.getByTestId('btn-close-analysis-lab').click();
 

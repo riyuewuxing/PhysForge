@@ -480,7 +480,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 showLoopArea={showLoopArea}
                 darkTheme={theme === 'chalkboard'}
                 width={760}
-                height={320}
+                height={240}
                 onHoverIndex={(idx) => {
                   const point=idx===null?undefined:phasePoints[idx];
                   if(point?.t!==undefined)onScrubTime(point.t);
