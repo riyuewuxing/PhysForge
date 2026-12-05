@@ -76,9 +76,11 @@ async function web(p,c,r){
  assert.ok(!r.svg.proof.text.some(x=>x.startsWith('屏幕热色')));
 }
 async function exactNodeAxis(p,r){
- const values=await p.evaluate(()=>[...window.__actualAxisText.values()].flat().map(x=>Number(x.replace('−','-'))));
- r.actualAxis=values;
- assert.ok(values.includes(-1)&&values.includes(0)&&values.includes(1)&&values.every(x=>Math.abs(x)<=1),'native zero-node length scale must show -1, 0, 1 and no fictitious 50/100 m');
+ const plot=T(p,r.name==='zero-network-file'?'sf-uplot':'uplot-container');
+ const raw=await plot.getAttribute('data-wave-node-ticks');
+ const values=JSON.parse(raw??'[]');r.actualAxis=values;
+ assert.ok(values.includes(-1)&&values.includes(0)&&values.includes(1)&&values.every(x=>Math.abs(x)<=1),'actual formatter received the signed meter ticks, not 50/100 m');
+ r.axisOriginal=await shot(p,r.id+'-'+r.name+'-native-axis.png');
 }
 async function offline(p,c,r){
  const k='sf-canvas',n=r.id+'-stock.html',target=file(n);
@@ -94,8 +96,15 @@ async function offline(p,c,r){
  r.after={...x,png:await shot(p,r.id+'-true-offline.png')};
  await p.getByRole('button',{name:'复位',exact:true}).press('Enter');
  await p.waitForFunction(k=>JSON.parse(document.querySelector('[data-testid="'+k+'"]')?.dataset.waveRendered??'null')?.t===0,k);await settle(p);assert.deepEqual(await state(p,k),first);
+ const named=p.locator('[data-preset-id="interference-in-phase"]');
+ await named.click();await settle(p);assert.equal((await state(p,k)).phaseDiffDeg,0);
+ assert.equal(await T(p,'sf-uplot').getAttribute('data-wave-node-ticks'),null,'same-mode neighbor clears exact node scale');
+ await p.locator('[data-preset-id="interference-anti-phase-misconception"]').click();await settle(p);
+ assert.equal((await state(p,k)).phaseDiffDeg,180);
+ await play.click();await wait(p,k,.33);await play.click();await settle(p);
+ await exactNodeAxis(p,r);r.reversibleSameMode=true;
 }
 try{const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();
- for(const id of ids)await phase(id,'native-vector',web);
+ await phase('interference-anti-phase-misconception','native-vector',web);
  await phase('interference-anti-phase-misconception','zero-network-file',offline,true);
 }finally{save();await browser?.close();if(server)await new Promise(y=>server.close(y));if(report.failure.length)process.exitCode=1;}

@@ -1,4 +1,4 @@
-name: V4 W01 held layer and printable vectors, true anti-phase ±1 m in both hosts
+name: V4 W01 native cancellation ruler, SVG and reversible same-mode file selection
 on:
   push:
     branches: ['cloud/v4-dot-w01-interference-family']

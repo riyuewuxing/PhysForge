@@ -3869,6 +3869,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const gridColor = theme === 'projector' ? 'rgba(15, 23, 42, 0.12)' : 'rgba(148, 163, 184, 0.16)';
     const antiPhaseNodeScale=plugin.meta.id==='wave-vibration-coupling'&&stockInterferenceBeat(params)==='interference-anti-phase-misconception'&&
       [channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+    delete wrap.dataset.waveNodeTicks;
     const createPlot = (width: number, height: number, axisPx: number) => {
       const axisFont = axisPx > 0 ? {
         font: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif',
@@ -3928,8 +3929,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             grid: { stroke: gridColor, width: 1 },
             ...axisFont,
             ...lcAxisSpacing,
-            ...(antiPhaseNodeScale?{space:20}:{}),
-            ...(semanticScope ? { size: yAxisSize, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {})
+            ...(semanticScope ? { size: yAxisSize, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {}),
+            ...(antiPhaseNodeScale?{space:20,values:(_u:uPlot,splits:number[])=>{
+              wrap.dataset.waveNodeTicks=JSON.stringify(splits);
+              return splits.map(x=>String(Number(x.toPrecision(3))));
+            }}:{})
           },
           ...(splitScopeUnits ? [{
             scale: 'y2', side: 1 as const, stroke: scopeColorB, size: yAxisSize, ...axisFont, ...lcAxisSpacing,

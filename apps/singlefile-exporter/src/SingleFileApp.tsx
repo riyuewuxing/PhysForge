@@ -800,6 +800,9 @@ export const SingleFileApp: React.FC = () => {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
+  const antiPhaseNodeScale=waveSlice&&params.mode==='interference'&&params.amplitude===.5&&params.frequency===1.5&&
+    params.wavelength===1.2&&params.sourceSeparation===3.6&&params.probeX===0&&params.probeY===1.4&&
+    params.causalFront===false&&params.phaseDiffDeg===180&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
   useEffect(() => {
     const wrap = uplotWrapRef.current;
     if (!wrap||mechanicsTapeStatic) return;
@@ -809,9 +812,7 @@ export const SingleFileApp: React.FC = () => {
     // An exact interference node is identically zero in this ideal stock
     // lesson. Use the two contributors' 2A length scale, not the ruler uPlot
     // derives from a constant zero series. Physical samples are preserved.
-    const antiPhaseNodeScale=waveSlice&&params.mode==='interference'&&params.amplitude===.5&&params.frequency===1.5&&
-      params.wavelength===1.2&&params.sourceSeparation===3.6&&params.probeX===0&&params.probeY===1.4&&
-      params.causalFront===false&&params.phaseDiffDeg===180&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+    delete wrap.dataset.waveNodeTicks;
     const contactPair=contactSlice&&((channelA==='vBlock'&&channelB==='vCarrier')||(channelA==='vCarrier'&&channelB==='vBlock'));
     const colors:Record<string,string>={'#38bdf8':'#0369a1','#fbbf24':'#92400e','#f472b6':'#9d174d','#4ade80':'#166534'};
     const paint=(c:string)=>measuredScope&&theme==='projector'?colors[c]??'#334155':c;
@@ -845,7 +846,7 @@ export const SingleFileApp: React.FC = () => {
             values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(4)) + (thermalCycleSlice||orbitCompareSlice||relativitySlice?'*':'s')),
             ...(atomicSlice||deviceScope?{label:'演示时间（非物理飞行时间）',labelSize:13}:astroScope?{label:'演示时间（非天体物理时长）',labelSize:13}:{})
           } : {}) },
-          { stroke: measuredScope ? inkA : textColor, grid: { stroke: gridColor }, ...(legacyScope?{label:specA?.unit||'无量纲',labelSize:12}:{}), ...(antiPhaseNodeScale?{space:30}:{}), ...advancedAxis('A') },
+          { stroke: measuredScope ? inkA : textColor, grid: { stroke: gridColor }, ...(legacyScope?{label:specA?.unit||'无量纲',labelSize:12}:{}), ...advancedAxis('A'), ...(antiPhaseNodeScale?{space:30,values:(_u:uPlot,splits:number[])=>{wrap.dataset.waveNodeTicks=JSON.stringify(splits);return splits.map(x=>String(Number(x.toPrecision(3))));}}:{}) },
           ...(split?[{scale:'y2',side:1 as const,stroke:inkB,grid:{show:false},...(legacyScope?{label:specB?.unit||'无量纲',labelSize:12}:{}),...advancedAxis('B')}]:[])
         ],
         series: [
@@ -881,7 +882,7 @@ export const SingleFileApp: React.FC = () => {
       plot.destroy();
       uplotRef.current = null;
     };
-  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined]);
+  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,antiPhaseNodeScale]);
 
   return (
     <div
