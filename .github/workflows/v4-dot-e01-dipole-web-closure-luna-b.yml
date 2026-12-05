@@ -25,12 +25,13 @@ jobs:
           persist-credentials: false
       - name: Pin the selected E01 opposite-charge stock dependency closure
         run: |
+          set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
           test "$(git rev-parse HEAD:simulations/mech-spring-separation/inclineStockPrint.test.ts)" = "601c2f5e00399dac1fd7d4d50935f934917d3995"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e01-dipole-web-closure-luna-b.yml|scripts/requalification-e01-dipole-web-closure.mjs|docs/v4-luna-b-e01-dipole-native-receipt.md|simulations/mech-spring-separation/inclineStockPrint.test.ts|docs/evidence/v4-e01-dipole/*|docs/v4-luna-b-e01-dipole-*-readback.json) ;;
+              .github/workflows/v4-dot-e01-dipole-web-closure-luna-b.yml|scripts/requalification-e01-dipole-web-closure.mjs|.github/workflows/v4-dot-e01-dipole-native-luna-b.yml|scripts/requalification-e01-dipole-native.mjs|docs/v4-luna-b-e01-dipole-native-receipt.md|simulations/mech-spring-separation/inclineStockPrint.test.ts|docs/evidence/v4-e01-dipole/*|docs/v4-luna-b-e01-dipole-*-readback.json) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done

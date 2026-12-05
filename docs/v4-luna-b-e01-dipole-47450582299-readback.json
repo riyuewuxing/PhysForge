@@ -1,0 +1,14 @@
+{
+  "run": 47450582299,
+  "job": 145451010696,
+  "harness": "c8121a4b77c9b9d33bcb7d5787e5d7a6bafa95bd",
+  "phase": "dependency-closure preflight",
+  "actualError": "Unexpected production delta: .github/workflows/v4-dot-e01-dipole-native-luna-b.yml",
+  "clarification": "Exactly one earlier verifier workflow and its script, already changed and recorded in R2, were not in the new verifier's evidence-only allowlist. The test-only sibling blob was checked before failure. No package installation, Web dist, native Chromium or artifact followed in this run. The subsequent narrow correction recognizes the two existing proof paths only; no production path becomes newly permitted.",
+  "scopesExcluded": [
+    "shared Stage",
+    "model production changes",
+    "other presets",
+    "file repeat"
+  ]
+}
