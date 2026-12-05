@@ -1,0 +1,352 @@
+{
+  "status": "SCOPED_WEB_CJK_CANDIDATE_POSITIVE_TITLE_STILL_HOLD",
+  "canonicalProductIntegrated": false,
+  "release": false,
+  "candidateProduct": "ede0bc40b0627665afd09f1c8fab117d2fb1ac64",
+  "validationHarness": "c9bb354f166d34365eab600d0581b13f42972382",
+  "run": 47235994854,
+  "archives": [
+    {
+      "id": 15789057881,
+      "name": "v4-B4-web-cjk-positive-pages",
+      "sha256": "sha256:0e386b02a8e5f541baef05827025403c7e6ddd46a727dbeafdd2a59cffbf5968",
+      "bytes": 2186797
+    },
+    {
+      "id": 15788838913,
+      "name": "v4-B4-web-cjk-positive-root",
+      "sha256": "sha256:8abc87d8387400468ec0e034440f8c957f7730a9413786ccb062bbc7df550177",
+      "bytes": 2186703
+    }
+  ],
+  "scope": "Both root and Pages downloaded SHA/CRC verified; each six original PNGs dimensions/byte/hash matched. Actual independent visual read on original crops shows B4 subtitle and Canvas status only: CDP captured real early tofu while WOFF2 intentionally withheld, release causes same-state same-camera paint Seq8→9, marks readable after, real frozen fresh Worker with origin stopped/no network. Fullscreen main title remained clear tofu boxes in all six page captures and is not accepted; use new scope to cover critical B4 title/controls before integrating candidate. No all-model CJK claim.",
+  "oldNegative": 47229055458,
+  "failedFirstInstrumentation": 47234462257,
+  "standalone": {
+    "status": "PACKAGING_ONLY_PASS_NO_SYSTEM_CJK_NOT_RUN",
+    "run": 47234462257,
+    "artifact": 15788111605,
+    "htmlRawBytes": 2489889,
+    "htmlSha256": "f37cb29630dd3f0b9877c4a97d6e214d2487f264aaed34755d71032413991e36",
+    "remainingStrictMarginBytes": 10110,
+    "webFontNotEmbedded": true
+  },
+  "readbacks": [
+    {
+      "base": "root",
+      "positive": {
+        "status": "PRODUCT_WOFF2_DOM_CANVAS_AND_CACHED_OFFLINE_SCOPE_PASS",
+        "strict": false,
+        "standaloneCjkPositive": "NOT_RUN",
+        "source": "ede0bc40b0627665afd09f1c8fab117d2fb1ac64",
+        "base": "/",
+        "distSha256": "187e8264370763f0525d4aab19b0b051ffe4e2d482f9e4bb12e6fa276ad5a5d1",
+        "reportSha256": "863737e290b57f34a7236f7c3751c0d6d2a9da5c4fcca31128dacd19f2bf6e58",
+        "font": {
+          "path": "/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "sha256": "6fa497ada4c44d671b97551075801d6f38bb6dcabdc84bac1647c5569d5c8cdc",
+          "family": "PhysForge B4 Classroom Han",
+          "postScriptNames": [
+            "PhysForgeB4ClassroomHan-Regular"
+          ],
+          "codePoints": [
+            "U+5168",
+            "U+5C4F",
+            "U+8BFE",
+            "U+5802",
+            "U+6F14",
+            "U+8BF4",
+            "U+6A21",
+            "U+5F0F",
+            "U+5F15",
+            "U+64CE",
+            "U+72B6",
+            "U+6001",
+            "U+FF1A",
+            "U+8F7B",
+            "U+7EF3",
+            "U+7EA6",
+            "U+675F"
+          ]
+        },
+        "originals": [
+          {
+            "file": "cold-paused-before-woff2-page.png",
+            "bytes": 254334,
+            "sha256": "2ca1f657d1270f9f50131b82e087ac2573d2927f15590c6e180418cf38aadadf",
+            "dimensions": [
+              1280,
+              720
+            ]
+          },
+          {
+            "file": "cold-paused-before-woff2-canvas.png",
+            "bytes": 461103,
+            "sha256": "36d2f37455e203e8629973f618e80aded5aed34f7d988c3f1a8281e0586dd431",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "file": "cold-paused-auto-repaint-with-woff2-page.png",
+            "bytes": 259227,
+            "sha256": "2a233be7070c05a90448758a9b6f8b120b354632e587ed6da0f4a74dafc8711a",
+            "dimensions": [
+              1280,
+              720
+            ]
+          },
+          {
+            "file": "cold-paused-auto-repaint-with-woff2-canvas.png",
+            "bytes": 464657,
+            "sha256": "605be75dee9ea0b58dd16cc8e26de587881d65e99c46b49e8c82a6ee06d98565",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "file": "offline-approved-font-real-dom-canvas-page.png",
+            "bytes": 259227,
+            "sha256": "2a233be7070c05a90448758a9b6f8b120b354632e587ed6da0f4a74dafc8711a",
+            "dimensions": [
+              1280,
+              720
+            ]
+          },
+          {
+            "file": "offline-approved-font-real-dom-canvas-canvas.png",
+            "bytes": 464657,
+            "sha256": "605be75dee9ea0b58dd16cc8e26de587881d65e99c46b49e8c82a6ee06d98565",
+            "dimensions": [
+              944,
+              582
+            ]
+          }
+        ],
+        "previousNegativeReference": "47229055458 (not rerun)"
+      },
+      "build": {
+        "source": "ede0bc40b0627665afd09f1c8fab117d2fb1ac64",
+        "run": "47235994854",
+        "indexSha256": "b74ce31c65453ab9f75c2c42ae010cf99eae53bf4e5d3da1747a54022d38dd68",
+        "distSha256": "187e8264370763f0525d4aab19b0b051ffe4e2d482f9e4bb12e6fa276ad5a5d1",
+        "entryGzipBytes": 337818,
+        "base": "/",
+        "entry": "/assets/index-DEfDndlN.js",
+        "provenanceSha256": "4d31cc896eb15af36cb7fef8aa7285e5bc495889ef1f6ee91dfe2ebf240bf5a6",
+        "workerSha256": "be0ce41df4e3d409f7d9d16543394597502cede05f5f74f1c30a7470903ca7df",
+        "precacheCount": 606
+      },
+      "heldThroughFallbackCapture": true,
+      "repaint": {
+        "beforeSeq": 8,
+        "afterSeq": 9,
+        "sameState": true,
+        "sameCamera": true,
+        "productOwned": true
+      },
+      "offline": {
+        "originStopped": true,
+        "freshChromiumProcess": true,
+        "httpCacheDisabled": true,
+        "targetOfflineEmulation": true,
+        "worker": {
+          "scope": "http://127.0.0.1:41345/",
+          "active": "http://127.0.0.1:41345/sw.js",
+          "controller": "http://127.0.0.1:41345/sw.js",
+          "online": false
+        },
+        "originRequestDelta": 0,
+        "actualFontResponse": {
+          "type": "font-response",
+          "path": "/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "status": 200,
+          "worker": true
+        }
+      },
+      "webFontTransport": [
+        {
+          "path": "/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "method": "GET",
+          "held": true,
+          "served": true,
+          "sha256": "6fa497ada4c44d671b97551075801d6f38bb6dcabdc84bac1647c5569d5c8cdc"
+        },
+        {
+          "path": "/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "method": "GET",
+          "held": false,
+          "served": true,
+          "sha256": "6fa497ada4c44d671b97551075801d6f38bb6dcabdc84bac1647c5569d5c8cdc"
+        },
+        {
+          "path": "/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "method": "GET",
+          "held": false,
+          "served": true,
+          "sha256": "6fa497ada4c44d671b97551075801d6f38bb6dcabdc84bac1647c5569d5c8cdc"
+        }
+      ]
+    },
+    {
+      "base": "pages",
+      "positive": {
+        "status": "PRODUCT_WOFF2_DOM_CANVAS_AND_CACHED_OFFLINE_SCOPE_PASS",
+        "strict": false,
+        "standaloneCjkPositive": "NOT_RUN",
+        "source": "ede0bc40b0627665afd09f1c8fab117d2fb1ac64",
+        "base": "/PhysForge/",
+        "distSha256": "f6dcd3268cf89db690d8bc43b8b70a5ebed655b273ad5c389b6d127ffeadf8d9",
+        "reportSha256": "d927b14aba1357ecf629f450968928ffef59bd9b0263abb47ae96b8aa7a91496",
+        "font": {
+          "path": "/PhysForge/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "sha256": "6fa497ada4c44d671b97551075801d6f38bb6dcabdc84bac1647c5569d5c8cdc",
+          "family": "PhysForge B4 Classroom Han",
+          "postScriptNames": [
+            "PhysForgeB4ClassroomHan-Regular"
+          ],
+          "codePoints": [
+            "U+5168",
+            "U+5C4F",
+            "U+8BFE",
+            "U+5802",
+            "U+6F14",
+            "U+8BF4",
+            "U+6A21",
+            "U+5F0F",
+            "U+5F15",
+            "U+64CE",
+            "U+72B6",
+            "U+6001",
+            "U+FF1A",
+            "U+8F7B",
+            "U+7EF3",
+            "U+7EA6",
+            "U+675F"
+          ]
+        },
+        "originals": [
+          {
+            "file": "cold-paused-before-woff2-page.png",
+            "bytes": 254334,
+            "sha256": "2ca1f657d1270f9f50131b82e087ac2573d2927f15590c6e180418cf38aadadf",
+            "dimensions": [
+              1280,
+              720
+            ]
+          },
+          {
+            "file": "cold-paused-before-woff2-canvas.png",
+            "bytes": 461103,
+            "sha256": "36d2f37455e203e8629973f618e80aded5aed34f7d988c3f1a8281e0586dd431",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "file": "cold-paused-auto-repaint-with-woff2-page.png",
+            "bytes": 259227,
+            "sha256": "2a233be7070c05a90448758a9b6f8b120b354632e587ed6da0f4a74dafc8711a",
+            "dimensions": [
+              1280,
+              720
+            ]
+          },
+          {
+            "file": "cold-paused-auto-repaint-with-woff2-canvas.png",
+            "bytes": 464657,
+            "sha256": "605be75dee9ea0b58dd16cc8e26de587881d65e99c46b49e8c82a6ee06d98565",
+            "dimensions": [
+              944,
+              582
+            ]
+          },
+          {
+            "file": "offline-approved-font-real-dom-canvas-page.png",
+            "bytes": 259227,
+            "sha256": "2a233be7070c05a90448758a9b6f8b120b354632e587ed6da0f4a74dafc8711a",
+            "dimensions": [
+              1280,
+              720
+            ]
+          },
+          {
+            "file": "offline-approved-font-real-dom-canvas-canvas.png",
+            "bytes": 464657,
+            "sha256": "605be75dee9ea0b58dd16cc8e26de587881d65e99c46b49e8c82a6ee06d98565",
+            "dimensions": [
+              944,
+              582
+            ]
+          }
+        ],
+        "previousNegativeReference": "47229055458 (not rerun)"
+      },
+      "build": {
+        "source": "ede0bc40b0627665afd09f1c8fab117d2fb1ac64",
+        "run": "47235994854",
+        "indexSha256": "e25990313d063c04603cb02d8c234f226f97e7e584a1b4cb5083f65d5be72427",
+        "distSha256": "f6dcd3268cf89db690d8bc43b8b70a5ebed655b273ad5c389b6d127ffeadf8d9",
+        "entryGzipBytes": 337844,
+        "base": "/PhysForge/",
+        "entry": "/PhysForge/assets/index-BkzaqYJS.js",
+        "provenanceSha256": "5effc7dbb2bbe751538ec75f6ea8948265d1768df21e39a2e44d447f7c0d5b7e",
+        "workerSha256": "091795e9784cda76afcbd3bbabdd677f17dbd1f386296d90cba82b8715b7086a",
+        "precacheCount": 606
+      },
+      "heldThroughFallbackCapture": true,
+      "repaint": {
+        "beforeSeq": 8,
+        "afterSeq": 9,
+        "sameState": true,
+        "sameCamera": true,
+        "productOwned": true
+      },
+      "offline": {
+        "originStopped": true,
+        "freshChromiumProcess": true,
+        "httpCacheDisabled": true,
+        "targetOfflineEmulation": true,
+        "worker": {
+          "scope": "http://127.0.0.1:37469/PhysForge/",
+          "active": "http://127.0.0.1:37469/PhysForge/sw.js",
+          "controller": "http://127.0.0.1:37469/PhysForge/sw.js",
+          "online": false
+        },
+        "originRequestDelta": 0,
+        "actualFontResponse": {
+          "type": "font-response",
+          "path": "/PhysForge/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "status": 200,
+          "worker": true
+        }
+      },
+      "webFontTransport": [
+        {
+          "path": "/PhysForge/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "method": "GET",
+          "held": true,
+          "served": true,
+          "sha256": "6fa497ada4c44d671b97551075801d6f38bb6dcabdc84bac1647c5569d5c8cdc"
+        },
+        {
+          "path": "/PhysForge/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "method": "GET",
+          "held": false,
+          "served": true,
+          "sha256": "6fa497ada4c44d671b97551075801d6f38bb6dcabdc84bac1647c5569d5c8cdc"
+        },
+        {
+          "path": "/PhysForge/assets/physforge-b4-classroom-han-DD0hUAKr.woff2",
+          "method": "GET",
+          "held": false,
+          "served": true,
+          "sha256": "6fa497ada4c44d671b97551075801d6f38bb6dcabdc84bac1647c5569d5c8cdc"
+        }
+      ]
+    }
+  ]
+}

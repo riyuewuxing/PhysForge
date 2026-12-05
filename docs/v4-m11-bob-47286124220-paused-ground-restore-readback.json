@@ -1,0 +1,110 @@
+{
+  "kind": "physforge-m11-exact-paused-g-handoff-camera-native-readback",
+  "status": "PASS_EXACT_PAUSED_MANUAL_HANDOFF_AND_GROUND_RESTORATION_ONLY",
+  "run": 47286124220,
+  "workflowHead": "5809ab70812228fc54452346c94f1150ff68435c",
+  "product": "a9160add490c09fbf74e3e0fc2fbc1e208740469",
+  "exactDistArtifact": 15816229136,
+  "archivedMotionRun": 47284716901,
+  "notReplayed": [
+    "Ground cycle",
+    "Bob cycle",
+    "Story",
+    "compact",
+    "solver"
+  ],
+  "archive": {
+    "id": 15817107781,
+    "bytes": 2087003,
+    "sha256": "da9c3ded61122a74efe0aca409ff958e6f8385632280a05699fc85754ee410be",
+    "crcEntries": 11,
+    "scoredFullPngs": 5,
+    "receiptSha256": "975943cd7fe90e0fa71499f8628237196a025200acdc4033847d2b53e9fb5b2b"
+  },
+  "previousTestOnlyFailure": {
+    "run": 47285644791,
+    "artifact": 15817681623,
+    "rawZipSha256": "8c7b84b329edd300fd6642cdb2199dd525cb009b41794530ccc2cca36c641d70",
+    "scope": "Stale workflow path failed exact-input guard before browser; no product/ownership outcome. This later run fixed only path/preflight."
+  },
+  "physicalState": {
+    "time": 0,
+    "angleDegrees": 60,
+    "angularSpeed": 0,
+    "mechanicalEnergy": 5.879999999999999,
+    "sameStateEveryFullCapture": true,
+    "playOrStepNotUsed": true
+  },
+  "actualViewport": {
+    "css": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "theme": "chalkboard"
+  },
+  "trustedRealOrder": [
+    "Ground",
+    "Bob keyboard selection",
+    "manual wheel zoom",
+    "camera-only recenter",
+    "Ground keyboard selection"
+  ],
+  "zoomLabels": [
+    "100%",
+    "100%",
+    "89%",
+    "100%",
+    "100%"
+  ],
+  "rodLengthsCss": [
+    177.408,
+    177.408,
+    158.4,
+    177.408,
+    177.408
+  ],
+  "groundRestore": {
+    "initialAndFinalPivotBobAndCardExactlySame": true,
+    "identicalActualRawRenderRgbInsideRigAndCard": [
+      55,
+      55,
+      990,
+      558
+    ],
+    "noStaleBobBadge": true
+  },
+  "originals": [
+    {
+      "sample": "G0",
+      "sha256": "fe70aeb71cf5cd59df5a42b321084b9ab43019c5c0c3a21f80db9300ce6dc791",
+      "fullyOpaque": true
+    },
+    {
+      "sample": "G1",
+      "sha256": "8ca15d8da64bae32f0ac8569b9887eb4aedb696f8b8c03f8d40902ade3be754d",
+      "fullyOpaque": true
+    },
+    {
+      "sample": "G2",
+      "sha256": "04dfb552a4ab070fbd07dcd8135500d6685554a5c8eb669a8fcc950c2dff0163",
+      "fullyOpaque": true
+    },
+    {
+      "sample": "G3",
+      "sha256": "30b320bb295fe10e4ec73cc2b97d880ed5973fe43164fc64481bec95edac531a",
+      "fullyOpaque": true
+    },
+    {
+      "sample": "G4",
+      "sha256": "a1a8e1e9303e44dd90bc223b415100af797ec94a56c02572566d08d60cf2f5f9",
+      "fullyOpaque": true
+    }
+  ],
+  "strictPromotion": false,
+  "missingApplicableControls": [
+    "positive real M11 Step on same candidate and synchronized native scope",
+    "real referenceCircle toggle off/back on in the changed Bob view"
+  ],
+  "manualOtherZoomLayoutsNotClaimed": true
+}

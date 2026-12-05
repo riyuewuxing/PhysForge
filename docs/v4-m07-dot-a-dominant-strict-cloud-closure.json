@@ -1,0 +1,52 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-conical-turntable",
+  "preset": "turntable-a-dominant",
+  "before": 72,
+  "after": 73,
+  "eligible": 258,
+  "reviewedProduct": "c38e90b2231c5b3b37b530c0c4276fed60d25318",
+  "ownerReceipt": "simulations/mech-conical-turntable/V4_M07_A_DOMINANT_LUNA_A_RECEIPT.md",
+  "A": [
+    47365360322,
+    15854784314,
+    47409623199,
+    15881627135,
+    47410355158,
+    15881698255,
+    "Real named stock in old native workbench/fullscreen and same physics in actual post-fix stock file; verified B sign bracket and trusted reset."
+  ],
+  "B": [
+    15854784314,
+    15863463353,
+    15868676371,
+    15881698255,
+    "16 genuine matrix originals across four sizes/modes/themes and 1024 DPR2, separately real UHD drag, compact dark/projector cue and actual UHD Story4; no real hardware claim."
+  ],
+  "C": "Stock B=-0.8316 N outward, T=3.0504 N, total K=12.31434 J. Trusted provided controls verify f_B=-0.1176 N at 1.68 rad/s and +0.2331 N at 1.66 without slip/terminal or rope moving off 2.7m. Actual plot aligns to authoritative states. No fabricated force vector/additional magnitude.",
+  "D": [
+    47365360322,
+    15854784314,
+    "175 genuine decoded 1280×720 native VP9 frames and 195 actual render states through 3.74583333 s, beyond a full physical stock period, PTS max gap40ms. No claim about recording new hint across all motion or UHD video; same unchanged mechanics."
+  ],
+  "E": [
+    47410355158,
+    15881698255,
+    47411994384,
+    15882835928,
+    "Current actual dark/projector real 1280×800 cue and signed behavior plus true original physical chart and before/after native print. In both real web+file T/K and reversed legend orders, trace colors separated without changing physical samples.",
+    {
+      "tkArtifactSha256": "da66f91e7c5e9e5e9f180526ad029b758e2d8107126ebfa0c0e0152bdf2f416d"
+    }
+  ],
+  "F": [
+    47337797534,
+    15843235359,
+    15863463353,
+    15868676371,
+    15881698255,
+    15882835928,
+    "Existing actual low-level control, follow/Ground, zoom/pan/reset, force-layer and appropriate Story plus actual new threshold and separately true mixed-scope channels/axes. Static feasibility but real co-rotation time; 3D not applicable to this stock."
+  ],
+  "G": "When true f_B is nonzero but draws under 4px, optional text states its sign without altering physical vector scale or adding text at zero. Native print removes two redundant A/B glyphs, unchanged old stock negatives. No actual external device, BYOK, no-system-CJK-wide or final L3."
+}

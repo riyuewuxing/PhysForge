@@ -1,0 +1,59 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "optics-wave-interference",
+  "preset": "wedge-zero-angle",
+  "eligible": 258,
+  "before": 76,
+  "after": 77,
+  "remaining": 181,
+  "product": "b78cbb3740be86411ca87f50159829b6e7724c83",
+  "A": [
+    "Actual workbench and compact direct fullscreen are paired with true Story beat 5/11 and exact return, plus generated offline stock file.",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47415737501/artifacts/15884615913",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416976137/artifacts/15884541906"
+  ],
+  "B": [
+    "Actual compact, UHD and intermediate CSS-size captions in the same preset, plus generated Story native axis clean. Compact 12px baseline, mid 16/19px, 4K 24px.",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47405167677/artifacts/15879617036",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47415737501/artifacts/15884615913"
+  ],
+  "C": [
+    "Ideal parallel flat h(x)≡0 and cos²(δ/2) across two physically valid phases, no finite fringe spacing; genuine bright/dark uniform center and all worksheet samples. No positive-angle law projected into zero.",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47414257723/artifacts/15883481560",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416976137/artifacts/15884541906"
+  ],
+  "D": [
+    "Analytically static; actual Play and Step disabled and t=outerTime=0, optical pattern responds only to real inputs, never labelled an animation.",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47415737501/artifacts/15884615913",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416976137/artifacts/15884541906"
+  ],
+  "E": [
+    "Root directly viewed original dark/light fullscreen and file-origin evidence, compact Story x/mm ink 17.893 CSS px away from rail center and 11.893 px from tick ink. Older exact direct title/axis and 4K real original reused; valid native worksheet export both levels, 1201 actual curve samples each.",
+    "docs/v4-o01-zero-contact-axis-native-47402917302-readback.json",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47405167677/artifacts/15879617036",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47415737501/artifacts/15884615913"
+  ],
+  "F": [
+    "Retained trusted true wavelength rail 589→530, independent layers/bitwise restore, actual wheel/pan/reset without physics changes, true SVG export both phases, true Story physical return; actual alpha token drag enters zero and falls back to valid displayed formula, positive preset restores original tokens. Exact file offline real phase toggle, with prior native layer evidence retained.",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47413826216/artifacts/15882748565",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47414257723/artifacts/15883481560",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47415737501/artifacts/15884615913",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416976137/artifacts/15884541906",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47407371938/artifacts/15880400969"
+  ],
+  "G": [
+    "Scoped stock only. Application opt-in requires actual compact generated zero Story. Shared declarative bound is optional, finite and solely adopted by this positive-angle theorem; no engine or optics geometry changed, existing climate neither hardware nor global L3.",
+    "Hosted check preserved live Newton and stock diffraction applicability. Final all-model L3, real hardware, BYOK and all themes matrix not claimed."
+  ],
+  "exactOffline": {
+    "sealedHtmlBytes": 2165632,
+    "sealedHtmlSHA256": "83e7e620e2929a71fb284b969ac4eede4bd8489c5540e49c20fdc99ab178aa16",
+    "archiveSHA256": "06339e5f1ff774d27977a36b9c1474a03ae80d639a708ecf2bd706d1db71788f",
+    "generated47416643584": "File built successfully; first test was harness output path mismatch, not a product pass. Current runner reused exact same bytes, validated via checksum.",
+    "nativePNG": [
+      "907b70023bd423d7aca7a412ba3b96b34e332b5f8fff919bcab29891ee63da1b",
+      "bcaa8a03e409af2bc33ee7427ec9db281f6d3b768a62635852077c2b1797085b"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "review": "M07_STEADY_CONE_SCOPED_TRUE_OFFLINE_SYNC_PASS_NOT_STRICT",
+  "source": "1173e0a078b9108f06dc331e450612567e32ecdf",
+  "run": 47397467201,
+  "artifact": 15873842089,
+  "rawArchiveSha256": "6dddb5f152b7bb3657479bf8739203cef5a3aca445df79133f859f00e692b44e",
+  "originalHtml": {
+    "run": 47396967747,
+    "artifact": 15876875383,
+    "bytes": 2165578,
+    "sha256": "e84735b47cacaeb6864492f082ab9f173118482fc9b63a8f50773ff9bfdb88ac",
+    "originalFailure": "The test report named beforePx not declared, after real Step. No code changed; R2 serves the same exact bytes."
+  },
+  "actualScope": {
+    "browser": "Linux Chrome 158.0.8127.88 with Noto CJK",
+    "transport": "file: no HTTP and zero browser errors",
+    "localPresets": 6,
+    "dt": 0.016666666666666666,
+    "summaryTime": 0.016666666666666666,
+    "plotTime": 0.016666666666666666,
+    "nativePlotSamples": 2,
+    "axes": "separate",
+    "physical": {
+      "conicalVerticalTensionN": 9.8,
+      "phaseRadAfter": 0.06
+    },
+    "resetExact": true,
+    "pixels": [
+      "b4efa5c91054aefa450f4328c41df72a7bb574fbe42d7510b224fec701e79acc",
+      "43c14e1398af3ea66ea2c0e0731ac48981281b7249a064dc6e4d3a923f6a91c1"
+    ]
+  },
+  "rootVisual": "True offline readout and projected cone samples show both bobs, actual teacher captions and separate T/θ channels. Existing preset display string √(g / L cosθ) needs explicit brackets around L cosθ; this does not change any actual formula or physical result and is not accepted as universal labels PASS.",
+  "strictPromotions": 0
+}

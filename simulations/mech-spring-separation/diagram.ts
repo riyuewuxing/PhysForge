@@ -109,9 +109,11 @@ export function springBoundsFit(s:SpringSepState,p:SpringSepParams,v:Viewport,sa
   const b=springDiagram(s,p).bounds,ppm=.24*Math.min(v.width,v.height)*v.scale,ox=.45*v.width+v.offsetX,oy=.5*v.height+v.offsetY;
   return ox+b.minX*ppm>=safe.left&&ox+b.maxX*ppm<=safe.right&&oy-b.maxY*ppm>=safe.top&&oy-b.minY*ppm<=safe.bottom;
 }
-export function fitSpringViewport(s:SpringSepState,p:SpringSepParams,v:Viewport,safe:SpringSafeRect):Viewport|null{
+export function fitSpringViewport(s:SpringSepState,p:SpringSepParams,v:Viewport,safe:SpringSafeRect,plannedRight?:number):Viewport|null{
   if(safe.right-safe.left<70||safe.bottom-safe.top<70)return null;
-  const b=springDiagram(s,p).bounds,ppm=.92*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
+  const measured=springDiagram(s,p).bounds;
+  const b=plannedRight===undefined||!Number.isFinite(plannedRight)?measured:{...measured,maxX:Math.max(plannedRight,measured.maxX)};
+  const ppm=.92*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }

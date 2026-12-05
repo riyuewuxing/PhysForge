@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, Download, FileText, Printer, X } from 'lucide-react';
 import { parseTeachingPack, type TeachingPack } from '@physforge/pedagogy-schema';
 import { resolveCanonicalModelId } from '@physforge/simulations/catalog';
+import '../secondary-reference.css';
 
 interface TeachingPackDrawerProps {
   modelId: string;
@@ -107,19 +108,11 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
   return (
     <div
       data-testid="teaching-pack-drawer"
-      className="fixed inset-y-0 right-0 z-40 w-full max-w-xl border-l shadow-2xl flex flex-col pf-printable-drawer"
-      style={{
-        backgroundColor: 'var(--pf-surface)',
-        borderColor: 'var(--pf-border)',
-        color: 'var(--pf-text)'
-      }}
+      className="pf-sec-drawer-shell fixed inset-y-0 right-0 z-40 flex flex-col pf-printable-drawer"
     >
-      <div
-        className="px-4 py-3 border-b flex items-center justify-between gap-2 shrink-0"
-        style={{ borderColor: 'var(--pf-border)' }}
-      >
-        <div className="flex items-center gap-2 font-bold text-base">
-          <BookOpen className="w-5 h-5 text-sky-400" />
+      <div className="pf-sec-header shrink-0">
+        <div className="pf-sec-title">
+          <BookOpen className="w-5 h-5" style={{ color: 'var(--pf-ref-cyan)' }} />
           <span>循证教研包与课堂导学案</span>
         </div>
         <div className="flex items-center gap-1.5 no-print">
@@ -129,8 +122,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
                 type="button"
                 data-testid="btn-export-handout-md"
                 onClick={handleDownloadMarkdown}
-                className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer"
-                style={{ borderColor: 'var(--pf-border)' }}
+                className="pf-touch-target pf-sec-btn px-3 py-1.5"
               >
                 <Download className="w-4 h-4" />
                 <span>导出导学案</span>
@@ -138,8 +130,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer"
-                style={{ borderColor: 'var(--pf-border)' }}
+                className="pf-touch-target pf-sec-btn px-3 py-1.5"
               >
                 <Printer className="w-4 h-4" />
                 <span>打印</span>
@@ -150,8 +141,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
             type="button"
             aria-label="关闭教研面板"
             onClick={onClose}
-            className="pf-touch-target inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl border cursor-pointer"
-            style={{ borderColor: 'var(--pf-border)' }}
+            className="pf-touch-target pf-sec-btn px-2.5 py-1.5"
           >
             <X className="w-4 h-4" />
           </button>
@@ -162,38 +152,32 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
         {exportMsg && (
           <div
             data-testid="handout-export-status"
-            className="rounded-lg bg-emerald-500/15 border border-emerald-500/40 px-3 py-2 text-xs text-emerald-400"
+            className="pf-sec-badge-emerald rounded-[8px] px-3 py-2 text-xs font-medium"
           >
             {exportMsg}
           </div>
         )}
 
         {!activePack ? (
-          <div className="p-6 text-center text-sm" style={{ color: 'var(--pf-text-muted)' }}>
+          <div className="p-6 text-center text-sm" style={{ color: 'var(--pf-ref-text-muted)' }}>
             当前沙箱模型为开放探究模式，可结合任意力学积木参数自主开展探究实验。
           </div>
         ) : (
           <>
             {/* 课标与目标 */}
-            <section
-              className="rounded-xl border p-3.5 space-y-2"
-              style={{
-                borderColor: 'var(--pf-border)',
-                backgroundColor: 'var(--pf-surface-elevated)'
-              }}
-            >
-              <div className="font-bold text-base">{activePack.title}</div>
-              <div className="text-xs" style={{ color: 'var(--pf-text-muted)' }}>
+            <section className="pf-sec-card p-3.5 space-y-2">
+              <div className="font-semibold text-[15px]">{activePack.title}</div>
+              <div className="text-xs" style={{ color: 'var(--pf-ref-text-muted)' }}>
                 {activePack.curriculum.textbook} · {activePack.curriculum.chapter}
               </div>
               <div className="flex flex-wrap gap-1.5 pt-1">
                 {activePack.curriculum.curriculumTags.map((tag) => (
-                  <span key={tag} className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 text-xs">
+                  <span key={tag} className="pf-sec-badge-cyan px-2 py-0.5 rounded-[6px] text-xs font-medium">
                     {tag}
                   </span>
                 ))}
               </div>
-              <ul className="list-disc pl-5 text-xs space-y-1 pt-1">
+              <ul className="list-disc pl-5 text-xs space-y-1 pt-1" style={{ color: 'var(--pf-ref-text-secondary)' }}>
                 {activePack.curriculum.learningObjectives.map((obj, idx) => (
                   <li key={idx}>{obj}</li>
                 ))}
@@ -202,20 +186,16 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
 
             {/* POE 探究任务单 */}
             <section className="space-y-2.5">
-              <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
+              <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--pf-ref-amber)' }}>
                 POE 课堂探究任务单
               </div>
               {activePack.poeWorksheets.map((poe) => (
                 <div
                   key={poe.id}
-                  className="rounded-xl border p-3.5 space-y-2"
-                  style={{
-                    borderColor: 'var(--pf-border)',
-                    backgroundColor: 'var(--pf-surface-elevated)'
-                  }}
+                  className="pf-sec-card p-3.5 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="font-bold text-sm">{poe.title}</div>
+                    <div className="font-semibold text-sm">{poe.title}</div>
                     <button
                       type="button"
                       data-testid={`poe-launch-${poe.id}`}
@@ -223,25 +203,25 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
                         onLoadPreset(poe.presetId, true);
                         onClose();
                       }}
-                      className="pf-touch-target no-print px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer"
+                      className="pf-touch-target pf-sec-btn-amber no-print px-3 py-1 text-xs"
                     >
                       启动 POE 遮罩探究
                     </button>
                   </div>
                   <div className="text-xs leading-relaxed">
-                    <strong className="text-amber-300">Predict 预测：</strong>
+                    <strong style={{ color: 'var(--pf-ref-amber)' }}>Predict 预测：</strong>
                     {poe.predictPrompt}
                   </div>
                   <div className="text-xs space-y-1">
-                    <strong className="text-sky-300">Observe 观察步骤：</strong>
+                    <strong style={{ color: 'var(--pf-ref-cyan)' }}>Observe 观察步骤：</strong>
                     {poe.observeSteps.map((st, idx) => (
-                      <div key={idx} className="pl-2">
+                      <div key={idx} className="pl-2" style={{ color: 'var(--pf-ref-text-secondary)' }}>
                         {idx + 1}. {st}
                       </div>
                     ))}
                   </div>
                   <div className="text-xs leading-relaxed">
-                    <strong className="text-emerald-400">Explain 归纳：</strong>
+                    <strong style={{ color: 'var(--pf-ref-emerald)' }}>Explain 归纳：</strong>
                     {poe.explainPrompt}
                   </div>
                 </div>
@@ -250,7 +230,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
 
             {/* 母题与三层变式 */}
             <section className="space-y-2.5">
-              <div className="text-xs font-bold uppercase tracking-wider text-sky-400">
+              <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--pf-ref-cyan)' }}>
                 母题与分层变式题组（零幻觉物理内核验算）
               </div>
               {activePack.variantQuestions.map((q) => {
@@ -258,26 +238,22 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
                 return (
                   <div
                     key={q.id}
-                    className="rounded-xl border p-3.5 space-y-2"
-                    style={{
-                      borderColor: 'var(--pf-border)',
-                      backgroundColor: 'var(--pf-surface-elevated)'
-                    }}
+                    className="pf-sec-card p-3.5 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-bold">
+                      <span className="pf-sec-badge-cyan px-2 py-0.5 rounded-[6px] text-xs font-semibold">
                         {q.tier}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-emerald-400 text-xs font-semibold">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: 'var(--pf-ref-emerald)' }}>
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>{q.verification.verifier} 已验算</span>
                       </span>
                     </div>
                     <p className="text-sm leading-relaxed">{q.stem}</p>
                     {q.options && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs" style={{ color: 'var(--pf-ref-text-secondary)' }}>
                         {q.options.map((opt, idx) => (
-                          <div key={idx} className="opacity-90">
+                          <div key={idx}>
                             {String.fromCharCode(65 + idx)}. {opt}
                           </div>
                         ))}
@@ -291,7 +267,7 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
                           onLoadPreset(q.presetId, false);
                           onClose();
                         }}
-                        className="pf-touch-target inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs cursor-pointer"
+                        className="pf-touch-target pf-sec-btn-primary px-3 py-1 text-xs"
                       >
                         <FileText className="w-3.5 h-3.5" />
                         <span>运行本题仿真 Preset</span>
@@ -301,19 +277,18 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
                         onClick={() =>
                           setRevealedAnswers((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
                         }
-                        className="pf-touch-target px-3 py-1 rounded-lg border text-xs cursor-pointer"
-                        style={{ borderColor: 'var(--pf-border)' }}
+                        className="pf-touch-target pf-sec-btn px-3 py-1 text-xs"
                       >
                         {shown ? '收起答案解析' : '查看答案解析'}
                       </button>
                     </div>
                     {shown && (
-                      <div className="rounded-lg bg-slate-950/40 p-2.5 text-xs space-y-1">
+                      <div className="pf-sec-recessed p-2.5 text-xs space-y-1">
                         <div>
                           <strong>答案：</strong>
                           {q.answer}
                         </div>
-                        <div style={{ color: 'var(--pf-text-muted)' }}>
+                        <div style={{ color: 'var(--pf-ref-text-muted)' }}>
                           <strong>解析：</strong>
                           {q.analysis}
                         </div>
@@ -326,34 +301,34 @@ export const TeachingPackDrawer: React.FC<TeachingPackDrawerProps> = ({
 
             {/* 误区诊断卡 */}
             <section className="space-y-2.5">
-              <div className="text-xs font-bold uppercase tracking-wider text-rose-400">
+              <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--pf-ref-coral)' }}>
                 前概念误区反例诊断卡
               </div>
               {activePack.misconceptions.map((mis) => (
                 <div
                   key={mis.id}
-                  className="rounded-xl border border-rose-500/30 p-3.5 space-y-2"
-                  style={{ backgroundColor: 'var(--pf-surface-elevated)' }}
+                  className="pf-sec-card p-3.5 space-y-2"
+                  style={{ borderColor: 'rgba(219, 104, 94, 0.35)' }}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="font-bold text-sm text-rose-300">{mis.title}</div>
+                    <div className="font-semibold text-sm" style={{ color: 'var(--pf-ref-coral)' }}>{mis.title}</div>
                     <button
                       type="button"
                       onClick={() => {
                         onLoadPreset(mis.counterExamplePresetId, false);
                         onClose();
                       }}
-                      className="pf-touch-target no-print px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-400/40 text-xs font-semibold cursor-pointer"
+                      className="pf-touch-target pf-sec-badge-coral no-print px-3 py-1 rounded-[8px] text-xs font-semibold cursor-pointer"
                     >
                       加载反例演示
                     </button>
                   </div>
                   <div className="text-xs">
-                    <strong className="text-rose-400">误区直觉：</strong>
+                    <strong style={{ color: 'var(--pf-ref-coral)' }}>误区直觉：</strong>
                     {mis.misconception}
                   </div>
                   <div className="text-xs">
-                    <strong className="text-emerald-400">科学图景：</strong>
+                    <strong style={{ color: 'var(--pf-ref-emerald)' }}>科学图景：</strong>
                     {mis.scientificConcept}
                   </div>
                 </div>

@@ -1,0 +1,204 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47100761554/artifacts/15715723273",
+  "archiveSha256": "75381b1d1f971e909f2bb7adf190896aee5757aab20bf995f2340710db9787c0",
+  "reportSha256": "c90b69d8383137297e29aea3d8e6148b15287dd854defbae71d06c9df696263f",
+  "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+  "build": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "buildArchiveId": 15714952731,
+  "buildArchiveSha256": "4fb0cd28586f86ea48f4029aa74c7efb17a535d9621a21b701150894bf0ace66",
+  "runnerFontsArchiveId": 15715067630,
+  "runnerFontsArchiveSha256": "8018fc1263c48493a558641581801d98bfd320abe2c13501620b40cf359597c3",
+  "browser": "158.0.8127.36",
+  "snapshots": {
+    "1024-cylinder-pin-detach-bench.png": {
+      "cssPx": 14,
+      "viewport": [
+        1024,
+        576
+      ],
+      "sha256": "7d1b763563dbe3f8f71f38c6e81c900119e856c796c20b6debce497841498b3f"
+    },
+    "1024-cylinder-pin-detach-full.png": {
+      "cssPx": 14,
+      "viewport": [
+        1024,
+        576
+      ],
+      "sha256": "205b314152630189c9e0ae19d0790929cbbb76ac7e146d278d8f236e210a5425"
+    },
+    "1024-mercury-spill-conserved-bench.png": {
+      "cssPx": 14,
+      "viewport": [
+        1024,
+        576
+      ],
+      "sha256": "9122200292cdee2825176bd28b60942105f49b1a26029fd648ab53588a2a2d80"
+    },
+    "1024-mercury-spill-conserved-full.png": {
+      "cssPx": 14,
+      "viewport": [
+        1024,
+        576
+      ],
+      "sha256": "d79282abe5b216c0afddab045fc8cd97b4ff8460d855e1b0c35a31a0ac068db3"
+    },
+    "1024-pump-injection-stages-bench.png": {
+      "cssPx": 14,
+      "viewport": [
+        1024,
+        576
+      ],
+      "sha256": "d745066c1959dfee1cbc117db7ddf124f5d2815e54016cc8ab81a33f964cb49b"
+    },
+    "1024-pump-injection-stages-full.png": {
+      "cssPx": 14,
+      "viewport": [
+        1024,
+        576
+      ],
+      "sha256": "3bc46a76b9cf7302f3b7ea3107f4f4fd389dcb5a0685e1bdec0269b32bccbe9e"
+    },
+    "1920-cylinder-pin-detach-bench.png": {
+      "cssPx": 19,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "sha256": "93725f5c7f2f96b53915ea9c6bba6989967c34666d1e3bf4f8f8bed8c972c200"
+    },
+    "1920-cylinder-pin-detach-full.png": {
+      "cssPx": 18,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "sha256": "498575b658350bb26888d8d07d76056393d55b95cf94a62f21f8a91a22c42810"
+    },
+    "1920-mercury-spill-conserved-bench.png": {
+      "cssPx": 19,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "sha256": "38b75a732cd1ac80181e58a17f56add0da2951557ada1f5ca52c337ab9d5b68c"
+    },
+    "1920-mercury-spill-conserved-full.png": {
+      "cssPx": 18,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "sha256": "5d744c5dc3812ec31a380900ebb249b6c9fe3128367419dccc4cb65b25596b11"
+    },
+    "1920-pump-injection-stages-bench.png": {
+      "cssPx": 19,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "sha256": "0dafa85bba90bb5755066cbeca2fcfe7375364f0d2aaa32bf17395da617277cf"
+    },
+    "1920-pump-injection-stages-full.png": {
+      "cssPx": 18,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "sha256": "0d5852b11ba7575611056c3b1f99bedd6b2577c4c1c6fff4f34669a24e200bd3"
+    },
+    "3840-cylinder-pin-detach-bench.png": {
+      "cssPx": 34,
+      "viewport": [
+        3840,
+        2160
+      ],
+      "sha256": "08476d70474de9c5e0e7dff8ba3fe00de1afdba3f61646fb3c2d4a9498706074"
+    },
+    "3840-cylinder-pin-detach-full.png": {
+      "cssPx": 34,
+      "viewport": [
+        3840,
+        2160
+      ],
+      "sha256": "f868784f1536605f86bcca1c9f1fbba163b5e3afbb90010ca93ccc12337874ae"
+    },
+    "3840-mercury-spill-conserved-bench.png": {
+      "cssPx": 34,
+      "viewport": [
+        3840,
+        2160
+      ],
+      "sha256": "db6895fc82738ce93fef58d0fddd73bde687de4b0e066912fa47892459539bcc"
+    },
+    "3840-mercury-spill-conserved-full.png": {
+      "cssPx": 34,
+      "viewport": [
+        3840,
+        2160
+      ],
+      "sha256": "6226d8d2ff309a3d7fd59c8ad14fc690e4975bfa02de7e089bb91c3efa151fa3"
+    },
+    "3840-pump-injection-stages-bench.png": {
+      "cssPx": 34,
+      "viewport": [
+        3840,
+        2160
+      ],
+      "sha256": "57e5d427fc766ebf21a6345b108bc70acc8733fc3b123e2890a941f61a4541be"
+    },
+    "3840-pump-injection-stages-full.png": {
+      "cssPx": 34,
+      "viewport": [
+        3840,
+        2160
+      ],
+      "sha256": "42fd09862b5c1dd1576e5d912b0c4f98ff66037f8baf87c0bf6fbf17efbe304a"
+    }
+  },
+  "videos": {
+    "cylinder-pin-detach": {
+      "file": "cylinder-pin-detach-continuous.webm",
+      "sha256": "8a428744364f3db7059a189661ae557dcf65cd51455642bddc20d1675d80215e",
+      "decodedFrames": 43,
+      "decodedPtsWindowS": [
+        0.0,
+        2.448
+      ],
+      "renderSamples": 145,
+      "renderWallWindowS": [
+        0.0001999999999970896,
+        2.9382999999999955
+      ],
+      "physicalWindow": [
+        0,
+        2.9125000000000396
+      ],
+      "completeCloudVideo": false
+    },
+    "cylinder-cooling-hit-pin": {
+      "file": "cylinder-cooling-hit-pin-continuous.webm",
+      "sha256": "3560e763ecd5a0c7038a16caaf0c21882028eec21d79b969a5fc760eb1b05339",
+      "decodedFrames": 18,
+      "decodedPtsWindowS": [
+        0.0,
+        1.465
+      ],
+      "renderSamples": 145,
+      "renderWallWindowS": [
+        0.0001999999999970896,
+        3.618199999999997
+      ],
+      "physicalWindow": [
+        0,
+        3.595833333333407
+      ],
+      "completeCloudVideo": false
+    }
+  }
+}

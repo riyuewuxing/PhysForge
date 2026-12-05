@@ -1,0 +1,65 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-overdamped-decay",
+  "summary": "One exact stock passive low-energy classroom RLC preset only.",
+  "startAt": "9a9ca4ea168411b51c366ca1c49c40ee70361691",
+  "rootExactBuild": "ea1085565e01d61ef7aea381e1145ffc0606f720",
+  "metadataSource": "b9fc2c33",
+  "evidence": [
+    {
+      "run": 47459560201,
+      "artifact": 15905348468,
+      "scope": "original native chronology: true observed motion only, not the paused timeout",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47459560201/artifacts/15905348468"
+    },
+    {
+      "run": 47460379339,
+      "artifact": 15905004799,
+      "scope": "combined source: actual 1024/3840 Story, active clocks and numerical roots",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47460379339/artifacts/15905004799"
+    },
+    {
+      "run": 47459962989,
+      "artifact": 15906529800,
+      "scope": "held real Steps, scoped native axes and actual absence of fictitious periods",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47459962989/artifacts/15906529800"
+    },
+    {
+      "run": 47459962989,
+      "artifact": 15906273455,
+      "scope": "sealed actual offline file, real Step and Reset, no network",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47459962989/artifacts/15906273455"
+    },
+    {
+      "run": 47460247465,
+      "artifact": 15906704326,
+      "scope": "true released SVG reproduced, only exact stock title changes",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47460247465/artifacts/15906704326"
+    }
+  ],
+  "guards": {
+    "A": "Independent 2 negative roots, positive decreasing charge, nonpositive current, true effective zero drive; total 0.5J conserved with Joule heat.",
+    "B": "Actual 1024 and 3840 generated Story first and held; same camera, measured apparatus avoids title, dock and formula.",
+    "C": "Formula names two negative roots and no oscillation period. Original worksheet geometry retained bytewise; the metadata title alone is corrected. Root visually inspected the actual compact image.",
+    "D": "Native 1280 original video exists. Only actual changing section claimed (~1.3s), not the 25s paused timeout tail; independent prior physical record samples through 2.5458s.",
+    "E": "58 combined actual painted changes saw zero DOM/chart lag and zero display-rounding mismatches; independent root error 1.216e-10; actual held 66 Step checks and actual attached uPlot J/J and C/A scopes.",
+    "F": "Native held chart has 67 real samples after 66 trusted steps. Distinct axes/units preserve sign; no manufactured measured period.",
+    "G": "Trusted file Step/Reset, offline no requests, real section tests already saved. Covers only direct local/hosted Chromium path."
+  },
+  "physicalParameters": {
+    "L_H": 0.25,
+    "C_F": 0.25,
+    "R_ohm": 3,
+    "q0_C": 0.5,
+    "i0_A": 0
+  },
+  "strictAfter": 121,
+  "notClaimed": [
+    "other E09 presets",
+    "external iPad/GPU/projector",
+    "BYOK",
+    "global L3",
+    "main merge or deployment"
+  ]
+}

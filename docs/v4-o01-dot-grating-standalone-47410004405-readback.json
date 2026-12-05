@@ -1,0 +1,11 @@
+{
+  "scope": "O01 authored order-3 grating stock standalone",
+  "run": 47410004405,
+  "artifact": 15880443136,
+  "zipSha256": "5af058d17883c6761194f51508650b36c0395993eca92629cabe5921acee8b5c",
+  "status": "STOCK_OFFLINE_VERIFIED_CUSTOM_LAYOUT_HOLDS_RETAINED",
+  "remaining": [
+    "d=10/N=6 and N=1 retain correctly interpreted physics, but actual x tick/caption and axis rail failures are not waived. Model-local fix independently owned by Luna B."
+  ],
+  "strictDelta": 0
+}

@@ -197,7 +197,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
           label('heat-'+side,b.x,b.y-.21*L,'Q/m='+(solid?o.solidHeatSpecific!:o.slottedHeatSpecific!).toFixed(3)+' J/kg',gold);
         }
       }
-      resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();return;
+      resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();return;
     }
     const R=rFor(p),c=m.toScreen(0,0),r=m.len(R),follow=Math.hypot(s.px,s.py)>4*R;
     if(layers.has('vortexRings')&&!follow){
@@ -230,7 +230,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
       if(follow)label('follow',s.px,s.py+R,p.bDotRate===0?'磁区在视窗外，局部 B=E=0':'磁区在视窗外，B局部=0，感生电场仍存在',muted);
       if(s.boundaryAmbiguous)label('ambiguous',s.px,s.py-.24*R,'理想突变边界切向不适定 · 暂停',rose);
     }
-    resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
+    resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();
   },
   formatFormulas:(s,p)=>{
     const o=computeObservables(s,p);

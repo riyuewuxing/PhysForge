@@ -13,29 +13,50 @@ export function verticalForceVectors(s:VerticalCircularState,p:VerticalCircularP
   return [{id:'mg',label:'mg',origin,force:{x:0,y:-p.mass*g},category:'gravity',color:'#fbbf24',unit:'N'},
     ...(!s.derailed&&Math.abs(f)>1e-12?[{id:'fn',label:p.trackMode==='light-rod'?'Fᵣ':'N',origin,force:{x:f*s.x/r,y:f*s.y/r},category:'normal' as const,color:'#38bdf8',unit:'N'}]:[])];
 }
-function baseBounds(p:VerticalCircularParams,s:VerticalCircularState,local:boolean):Bounds{
-  const R=radius(p),far=s.derailed&&Math.hypot(s.x,s.y)>6*R;
-  if(local&&far)return {minX:s.x-2.6*R,maxX:s.x+2.6*R,minY:s.y-2.2*R,maxY:s.y+2.2*R};
+function baseBounds(p:VerticalCircularParams,s:VerticalCircularState):Bounds{
+  const R=radius(p);
   let minX=Math.min(-R,s.x),maxX=Math.max(R,s.x),minY=Math.min(p.trackMode==='outer-dome'?0:-R,s.y),maxY=Math.max(R,s.y);
   for(const q of s.trail){minX=Math.min(minX,q.x);maxX=Math.max(maxX,q.x);minY=Math.min(minY,q.y);maxY=Math.max(maxY,q.y);}
   if(s.release){minX=Math.min(minX,s.release.x);maxX=Math.max(maxX,s.release.x);minY=Math.min(minY,s.release.y);maxY=Math.max(maxY,s.release.y);}
-  return {minX:minX-.85*R,maxX:maxX+.85*R,minY:minY-.85*R,maxY:maxY+.85*R};
+  return {minX:minX-.48*R,maxX:maxX+.48*R,minY:minY-.48*R,maxY:maxY+.48*R};
 }
 // Prefer the full physical history while it fits at a useful teaching scale.
 function cameraBounds(p:VerticalCircularParams,s:VerticalCircularState,safe:VerticalSafeRect):Bounds{
-  const full=baseBounds(p,s,false);
-  const ppm=.88*Math.min((safe.right-safe.left)/(full.maxX-full.minX),(safe.bottom-safe.top)/(full.maxY-full.minY));
-  return ppm>=16?full:baseBounds(p,s,true);
+  const full=baseBounds(p,s);
+  if(!s.derailed)return full;
+  // Crop old history only when the full span reaches the minimum teaching
+  // scale; unlike the previous full/local switch this is continuous.
+  const limitX=.88*(safe.right-safe.left)/18,limitY=.88*(safe.bottom-safe.top)/18;
+  const axis=(lo:number,hi:number,position:number,limit:number)=>{
+    if(hi-lo<=limit||limit<=0)return [lo,hi] as const;
+    const start=Math.max(lo,Math.min(hi-limit,position-limit/2));
+    return [start,start+limit] as const;
+  };
+  const [minX,maxX]=axis(full.minX,full.maxX,s.x,limitX);
+  const [minY,maxY]=axis(full.minY,full.maxY,s.y,limitY);
+  return {minX,maxX,minY,maxY};
 }
 export function verticalBoundsFit(s:VerticalCircularState,p:VerticalCircularParams,v:Viewport,safe:VerticalSafeRect){
   const b=cameraBounds(p,s,safe),ppm=.24*Math.min(v.width,v.height)*v.scale,ox=.45*v.width+v.offsetX,oy=.5*v.height+v.offsetY;
   return ox+b.minX*ppm>=safe.left&&ox+b.maxX*ppm<=safe.right&&oy-b.maxY*ppm>=safe.top&&oy-b.minY*ppm<=safe.bottom;
 }
-export function fitVerticalViewport(s:VerticalCircularState,p:VerticalCircularParams,v:Viewport,safe:VerticalSafeRect):Viewport|null{
+export function fitVerticalViewport(s:VerticalCircularState,p:VerticalCircularParams,v:Viewport,safe:VerticalSafeRect,preserveScale=false):Viewport|null{
   if(safe.right-safe.left<70||safe.bottom-safe.top<70)return null;
-  const b=cameraBounds(p,s,safe),ppm=.88*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
-  if(!Number.isFinite(ppm)||ppm<=0)return null;
-  return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
+  const b=cameraBounds(p,s,safe),factor=.24*Math.min(v.width,v.height);
+  const limit=Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
+  const previous=factor*v.scale;
+  const ppm=preserveScale&&Number.isFinite(previous)&&previous>0?Math.min(previous,.998*limit):.88*limit;
+  if(!Number.isFinite(ppm)||ppm<=0||factor<=0)return null;
+  if(preserveScale){
+    // Zoom only as necessary. Anchor the *current physical point* in screen
+    // space, then apply the minimum translation required by the safe area.
+    const x=.45*v.width+v.offsetX+(previous-ppm)*s.x;
+    const y=.5*v.height+v.offsetY-(previous-ppm)*s.y;
+    const ox=Math.max(safe.left-b.minX*ppm,Math.min(safe.right-b.maxX*ppm,x));
+    const oy=Math.max(safe.top+b.maxY*ppm,Math.min(safe.bottom+b.minY*ppm,y));
+    return {...v,scale:ppm/factor,offsetX:ox-.45*v.width,offsetY:oy-.5*v.height};
+  }
+  return {...v,scale:ppm/factor,offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
 export function verticalInitialView(s:VerticalCircularState,p:VerticalCircularParams,v:{width:number;height:number}){
   const full={...v,dpr:1,scale:1,offsetX:0,offsetY:0};
@@ -85,5 +106,5 @@ export function verticalDiagram(s:VerticalCircularState,p:VerticalCircularParams
     text({x:b.x+.18*R,y:b.y+.34*R},'θd='+s.derailAngleDeg!.toFixed(2)+'°','event','always');
   }
   dot(P,.047*R,'ball','always');
-  return {items,bounds:baseBounds(p,s,false)};
+  return {items,bounds:baseBounds(p,s)};
 }

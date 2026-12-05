@@ -1,0 +1,150 @@
+{
+  "schema": "physforge.scoped-qualification-receipt.v1",
+  "cluster": "009",
+  "turn": 4,
+  "status": "SCOPED_PASS_NOT_STRICT",
+  "product": "6b008dea7ced44f4bba60ca8c59dc79763bb6f3b",
+  "run": 47523589765,
+  "build": {
+    "job": 145685045953,
+    "artifact": 15933943737,
+    "zipSha256": "7ea4cbed19e405572ddd7fa7681758c49d5af39307dc8a2a3cd4cd6e3efbb439",
+    "tests": "70/70",
+    "coordinate": "1/1 (42 not run)",
+    "entryGzipBytes": 332276,
+    "indexSha256": "530b78fac82eaa1d64d6ad06e749b52a1c5bd0b69ede6d6fe1df8597a18d87ed",
+    "distSha256": "40886abcb5fdf54dc71d52ac5f3cfbfa3ea10f608f20907a13aac1d65f3cfadc",
+    "distArtifact": 15933814542
+  },
+  "n03": {
+    "direct": {
+      "rows": 20,
+      "photos": 62,
+      "artifact": 15934365698,
+      "zipSha256": "6d4b7a36bd06d002313dc720f6f8569ba0e65be1ecec917aafd0b0c634b195d7"
+    },
+    "story": {
+      "rows": 20,
+      "photos": 20,
+      "artifact": 15933434154,
+      "zipSha256": "588331f0165b0e97588d58e80bad04926beb75f04453b2abbf409efec239ba85",
+      "verified": "five viewports, four native preset beats; actual title ink and physical bounds vs DOM masks; generated no-author-camera only"
+    },
+    "native": [
+      {
+        "preset": "alpha",
+        "artifact": 15934316342,
+        "zipSha256": "f6f843d5f1a2e2a589556840030b680e3c9157a93875cbae392cd2ba042c7071",
+        "svgSha256": "326f41a500dd512f89084dd9ef42bc186a52cb4afd53df360e742e64c3697725",
+        "layerRestoration": "PASS",
+        "photos": 2
+      },
+      {
+        "preset": "beta",
+        "artifact": 15934615788,
+        "zipSha256": "7c57921023b9f09703246c4be7ed054d166d886d39b33bbab1cd4b7a55c6d269",
+        "svgSha256": "8c40794bc2c48b9a3659a82b74c757ce55d3417d516779e8ca929560f841f257",
+        "layerRestoration": "PASS",
+        "photos": 2
+      },
+      {
+        "preset": "half",
+        "artifact": 15934925123,
+        "zipSha256": "19486d11f150e556e0400332f1cd4fb46ddb103d31d4a46c6e70eb825768f984",
+        "svgSha256": "e34f62c74694c4caf7df9c1b68e89314b4a7ca48696deeb5fad3b60e48635076",
+        "layerRestoration": "PASS",
+        "photos": 2
+      },
+      {
+        "preset": "static",
+        "artifact": 15934930066,
+        "zipSha256": "cc4072cbc43bbaed37f1ad1b92b0235d8816a40d307199e7a3af5da5bea86f43",
+        "svgSha256": "d2708fa36dff5b8c5f803d97bbb9614aab27e42bfaebe60a45b129198207259e",
+        "layerRestoration": "PASS",
+        "photos": 2
+      }
+    ],
+    "offline": {
+      "run": 47522894893,
+      "product": "250881b6034759bd0b79103b64f2e0add2023111",
+      "harness": "1a6c59877f6788be482c694a25500e2f3560a942",
+      "phases": "8/8",
+      "photos": 9,
+      "reuseBasis": "Compare old runtime to new: production changes only apps/web/src/App.tsx and SimulationStage.tsx; standalone runtime and model sources unchanged. Do not label old HTML as freshly built at new SHA.",
+      "files": [
+        {
+          "preset": "alpha",
+          "artifact": 15933429441,
+          "bytes": 2158511,
+          "htmlSha256": "228b3504aa31642a9a15a4f932ecddd0e37dab4a096daa1072e42952fc472e03"
+        },
+        {
+          "preset": "beta",
+          "artifact": 15933113865,
+          "bytes": 2158510,
+          "htmlSha256": "f022124eb7c685044ed7385f15af3a8cbbddd15979abe38b9955c048dee5ecab"
+        },
+        {
+          "preset": "half",
+          "artifact": 15933103820,
+          "bytes": 2158504,
+          "htmlSha256": "0aaf0de0c7fd17acb2fa134ee52c69f1c8d393c5dd18fbbd5130f2f7afe383bb"
+        },
+        {
+          "preset": "static",
+          "artifact": 15933509720,
+          "bytes": 2158508,
+          "htmlSha256": "a3c802e42178e21a4acc21e5ba584ad3c6f2fb6712a3a3212793aee5f75c5099"
+        }
+      ]
+    }
+  },
+  "s02": {
+    "job": 145685312089,
+    "artifact": 15934061577,
+    "zipSha256": "14c706c4aa2c8f3f3cf39e261354586defe7ed07f5d46cdb7ba0a5ec30c38a60",
+    "photos": 27,
+    "uniquePhotoHashes": 25,
+    "devices": [
+      "velocity-selector",
+      "mass-spectrometer",
+      "cyclotron",
+      "hall-sensor",
+      "mhd-generator",
+      "em-flowmeter"
+    ],
+    "spatialRoundTrip": true,
+    "terminal": [
+      {
+        "preset": "cyclotron-classic-vs-rel",
+        "status": "detuned",
+        "gaps": 203,
+        "energyJ": 6.191354358521051e-13,
+        "phase": 1.5817939141611532,
+        "timeSeconds": 0.000004449568419483954
+      },
+      {
+        "preset": "cyclotron-gap-classroom",
+        "status": "wall",
+        "gaps": 11,
+        "energyJ": 4.4059857434999995e-14,
+        "phase": 0,
+        "timeSeconds": 5.871808314644508e-7
+      }
+    ],
+    "firstFailureArtifact": 15933995560
+  },
+  "integrity": "all listed ZIP CRC and report image SHA checked; new run 117 image files, 115 or fewer distinct hashes; offline 9 images reused; not independent tests for duplicate captures",
+  "strictLedger": {
+    "strict": 155,
+    "physicsFocused": 255,
+    "total": 258,
+    "promotions": 0
+  },
+  "remaining": [
+    "N03 offline subject framing and SVG print-scale readability; Story formula sizing and continuous dynamic timeline; original-reference comparison",
+    "S02 actual 3D reference fidelity, Story and offline/export completeness",
+    "all other strict A–G, final L3, physical hardware and BYOK"
+  ],
+  "notes": "First Story audit passed state transitions but failed visual observation, red retained. First native web-layer and 3D audit errors retained; corrected real control locator and pause/reset. Full run 8/8 successful. No main merge or deployment."
+}

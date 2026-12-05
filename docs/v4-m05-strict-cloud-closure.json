@@ -1,0 +1,142 @@
+{
+  "kind": "physforge-strict-cloud-per-preset-a-to-g-closure",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-block-conveyor",
+  "product": "c7d2c364ea0d7b42bc36cdbd209c9789122c25ef",
+  "master": "docs/V4_DOT_REMAINING_MASTER_TASK.md#6-259-预设动画验收方法必须实际执行",
+  "build": {
+    "source": "c7d2c364ea0d7b42bc36cdbd209c9789122c25ef",
+    "run": 47357644383,
+    "artifact": 15852043210,
+    "testsArtifact": 15852048174,
+    "indexSha256": "a2ebcb95e23520b0cb007eec1bfa0f5603d024ac3277168423f9fc43b0f75909",
+    "distSha256": "bf0f624552cb301389c8e9c745303eafef3f6320200bf12c4423abbab7197bab",
+    "entryGzipBytes": 347357,
+    "actualModelVitest": [
+      26,
+      26
+    ],
+    "webTypecheck": "PASS",
+    "exactBuildReceiptVerifiedInBrowserReports": true
+  },
+  "gates": {
+    "A": "Four exact stock presets run in real browser; initial, before/after event, representative post-event states and workbench/fullscreen transfer with actual Canvas block paint; 496 matrix playback samples, 64 frozen layout rows. Infinite-support models run to representative physical transition, not invented terminal; separate finite L=2 actual terminal at x=1, t=0.9035079029052496, physical freeze/step test.",
+    "B": "Four exact stock presets at 1280/1920/2560/3840 CSS viewport, chalkboard/projector, studio/fullscreen (64); compact 1024x576 DPR2 all four, 1024x768 DPR2 representative; actual 4K hover 12→36px, center+20px actual hit. Stock Story 1280x720 and compact 1024x576 DPR2. No physical hardware claim.",
+    "C": "26/26 actual M05 unit tests. Independent actual state residual ΔE+Q1+Q2−W <=1.19e-12 J across 502 native samples; event brackets for four presets, friction sign reversal for incline −3.913313999→+3.913313999 N, post-crossing analytical acceleration, locked v=4/5/2 and heat=16/18.75/24 J, plank momentum 12 kg m/s. Actual finite-edge event and carrier drag velocities 4→3,−4→−3,5→4,0→1. True physical state unchanged when view/layers change.",
+    "D": "Final product native CDP captures four complete classroom transition sequences from measured t=0 to event+.65 and pause. 504 actual PNG frames, 502 actual states, max timestamp gap .11666202545166016s; derived VFR WebM preserves source frames/timestamps. Matrix 496 real render states have no >30px camera jumps or scale jumps; actual block tracked during playback. Story initial/after event and manual camera checked; no claim every authored deck or every intermediate Story frame. Native visual sampling reviewed through contact sheets.",
+    "E": "All four final 91-image matrix sheets, all four native temporal sampled contact sheets, four final 76-image supplemental sheets, and critical original compact board Story before/after viewed. Actual block and physical labels distinguish belt/wood/trace/forces; formerly off-stage block visibly retained after repair, 29→0 observed stock Story start/post-event obstructions. Long infinite carrier is explicitly local schematic segment, not finite physical length. 4K hover screenshot and original compact failure/fix available. No project-wide gold-image or actual projector acceptance claim.",
+    "F": "Actual carrier speed handle hit/drag slider/state; 16 four-layer off/on comparisons actual Canvas differs off and byte-identical on, finite-boundary event pin off/on exact restore; actual pause/step/reset/0.5 vs 1 speed chart sync, FBD, live signed friction formulas, camera zoom/pan/reset, both carrier and block reference frames, actual ruler/protractor projection and finite long-run ruler recovery/drag; 8 stock Story runs and navigation/exit, manual Story zoom/pan remains after RAF. Physical terminal freeze passes; do not claim disabled M05 terminal buttons or all custom authored decks. 3D N/A.",
+    "G": "Solver, true physical dimensions and diagram unchanged in this Turn; scoped stock Story safe lane and 4K handle rendering/hit only. No lowered thresholds, artificial trajectories or physical clamps. Actual pre-fix failures retained, post-fix 34/34 associated jobs. Build-source bound and independent CRC/SHA readback."
+  },
+  "presets": [
+    {
+      "registryPreset": "conveyor-horizontal-startup",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "analyticTransitionT": 1.6326530612244896,
+      "actualEventBracket": [
+        1.6291666666666622,
+        1.6458333333333288
+      ],
+      "maxNativeEnergyResidualJ": 6.004086117172847e-13,
+      "nativeFrames": 126,
+      "nativeStates": 133,
+      "matrixStates": 141,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.45302818384162663,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15852053804",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15851863499",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15853356380",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644384/artifacts/15851714220",
+      "baselineFailed": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357007406/artifacts/15851983340"
+    },
+    {
+      "registryPreset": "conveyor-inclined-downward-break",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "analyticTransitionT": 0.5092658225901496,
+      "actualEventBracket": [
+        0.4791666666666662,
+        0.5124999999999994
+      ],
+      "maxNativeEnergyResidualJ": 9.85878045867139e-13,
+      "nativeFrames": 60,
+      "nativeStates": 57,
+      "matrixStates": 73,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.4818582946546481,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15853179433",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15852308197",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15853567894",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644384/artifacts/15851714220",
+      "baselineFailed": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357007406/artifacts/15851683473"
+    },
+    {
+      "registryPreset": "conveyor-misconception-positive-friction",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "analyticTransitionT": 1.7006802721088436,
+      "actualEventBracket": [
+        1.6999999999999953,
+        1.716666666666662
+      ],
+      "maxNativeEnergyResidualJ": 1.1866063687193673e-12,
+      "nativeFrames": 148,
+      "nativeStates": 145,
+      "matrixStates": 144,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.5038256658595436,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15851838463",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15853766214",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15853532960",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644384/artifacts/15851714220",
+      "baselineFailed": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357007406/artifacts/15853026880"
+    },
+    {
+      "registryPreset": "plank-smooth-ground-momentum",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "analyticTransitionT": 2.0408163265306123,
+      "actualEventBracket": [
+        2.0291666666666623,
+        2.0499999999999967
+      ],
+      "maxNativeEnergyResidualJ": 6.714628852932947e-13,
+      "nativeFrames": 170,
+      "nativeStates": 167,
+      "matrixStates": 138,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.4928683420148623,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15853587893",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15851763659",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644383/artifacts/15851883897",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357644384/artifacts/15851714220",
+      "baselineFailed": "https://github.com/riyuewuxing/PhysForge/actions/runs/47357007406/artifacts/15851797779"
+    }
+  ],
+  "evidenceCounts": {
+    "matrixPNG": 91,
+    "supplementalPNG": 76,
+    "sharedControlPNG": 18,
+    "nativeKeyPNG": 8,
+    "totalStillPNG": 193,
+    "nativeFramePNG": 504,
+    "nativeStates": 502,
+    "matrixStates": 496,
+    "videos": 8,
+    "layerRestores": 17,
+    "stockStoryCases": 8,
+    "storyBeforeIssues": 29,
+    "storyAfterIssues": 0
+  },
+  "counts": {
+    "before": 45,
+    "after": 49,
+    "inScope": 258,
+    "ledgerRows": 259
+  },
+  "exclusions": [
+    "Other models and final whole release",
+    "Actual hardware, BYOK, full L3, four flagship gold comparison",
+    "Full cartesian of viewport/theme/Story combinations, all intermediate stock Story label frames, authored camera combinations",
+    "M05 terminal transport disable not claimed; physical terminal lock proven",
+    "No main merge/deploy/release"
+  ],
+  "review": "Sol independently downloaded exact reports, validated 193 still PNG SHA, 504 source PNG frame SHA, eight video SHA, zip CRC and build source, actual model tests and physical residual. Actual representative native sequence contact sheets and all final matrix/supplemental sheets reviewed. Scope four M05 stock presets, not final release."
+}

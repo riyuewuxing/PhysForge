@@ -1,0 +1,116 @@
+{
+  "source": "a8e67afd0bdd1d0e25422cbbc816a929d1d3b057",
+  "harnessSha256": "16c109f1d721b057f192e62cb8113574217364f71f2f0b9d2259b39bf9e00eff",
+  "build": {
+    "source": "4c588b0dd9bb09cf697d266e0ea5c71707feca0f",
+    "run": "47139988472",
+    "indexSha256": "c82e235db2a88074d125ed95988334751e5986fc3c77f4038a7cbe164c09dc17",
+    "distSha256": "6ec87d28b4b1e10bf0f351f372024f31e59f4b1efec11102a1bd1bb7cb8bafd7",
+    "entryGzipBytes": 332135
+  },
+  "browser": "158.0.8127.88",
+  "status": "pass",
+  "photos": {
+    "harmonic-undamped-initial.png": "7f5e1475da14145e8534668a085a1bb386c59db61d2de682d253d06b44419203",
+    "harmonic-undamped-paused-1.png": "5be8dac715b03b57ed19a04c22782dab7456fda333786272c62863df654fa180",
+    "harmonic-undamped-paused-2.png": "c0f8ac69277764844c49695c0c3eefcde7cca6fe993a31df05dc7a1f42b451f6",
+    "harmonic-undamped-fullscreen-same-state.png": "24ef8694ba2b9df69eb7d8adcce129d15ffa7d4dd2aca12db37ebf5c8354ad13",
+    "nonlinear-duffing-expr-initial.png": "930c0ceba4d2c24f35b7b79b0c10b620734c4c20be447cb2f5a6e66e108bb5cf",
+    "nonlinear-duffing-expr-paused-1.png": "c8d0d70467c93389fb0feac5daf4b7dfae2f78734de23a7301096918edb950f8",
+    "nonlinear-duffing-expr-paused-2.png": "fbf553f4fac3b73089b5c350f02a0c7f3a2408e13dce9aa46d482d08654133fc",
+    "nonlinear-duffing-expr-fullscreen-same-state.png": "1ff460fac20ad70eba947ae25981d596672fbb8679fe1f3c847b080700eca8e6",
+    "kepler-elliptical-orbit-initial.png": "8d73a9ff02169f9790a43634228eb9912d3f7b151e214c23a256ef4a004a9e0f",
+    "kepler-elliptical-orbit-paused-1.png": "d629e3c5c0e46c68bae67522424eefdc445b4ababe7aa8f4b1935eeeb4230963",
+    "kepler-elliptical-orbit-paused-2.png": "7d59609e404874d392ce05af9c5c1368c1fcce799814883cbf5f9a1665878977",
+    "kepler-elliptical-orbit-fullscreen-same-state.png": "c423c756ffc5a585ce52d97173153a7eb4ad93de8f721a9070d56c21385e32af",
+    "lagrangian-driven-pendulum-initial.png": "922d313124cac2852226c1e4b9f0b06043d8c08a79cdaadbfcd85c2025451d4b",
+    "lagrangian-driven-pendulum-paused-1.png": "2d1b40f327baa8a33385ffe7ea20a8a854bd48b52c767c25d7f45eef596323db",
+    "lagrangian-driven-pendulum-paused-2.png": "6431adde6b0ebbb3f0695b2ee7e0992bfa05b6bb6c9d926a7a9ef79884f48ab1",
+    "lagrangian-driven-pendulum-fullscreen-same-state.png": "9f60627c8895d364dad451a6709396454d3595a4cb7f942e7d45c3b3cbccf3df",
+    "custom-initial-domain-rejected.png": "0ab3df9132dac397308c5a94e925872c8c8040493dba98b8ecadbc9dc5122813",
+    "custom-runtime-domain-terminal.png": "526410e88bc133f017664af10216b0a37a384efaec25ee2bb1b80ddeee34f005"
+  },
+  "errors": [],
+  "external": [],
+  "reportSha256": "a8c708e65a17642309ba8c118f11705487695431e4f309a3aedfc03cc538e1f7",
+  "rows": {
+    "harmonic-undamped": {
+      "samples": 201,
+      "finalS": 3.329166666666727,
+      "oracles": {
+        "periodS": 1.5707963267948966,
+        "zeroCrossings": [
+          [
+            0.3833333333333332,
+            0.3999999999999998
+          ],
+          [
+            1.1666666666666639,
+            1.1833333333333305
+          ],
+          [
+            1.9624999999999944,
+            1.9833333333333276
+          ],
+          [
+            2.7458333333333647,
+            2.766666666666699
+          ]
+        ]
+      }
+    },
+    "nonlinear-duffing-expr": {
+      "samples": 285,
+      "finalS": 4.7291666666667185,
+      "oracles": {
+        "referenceStepMaxS": 0.0001,
+        "initialEnergyJ": 4.5,
+        "diagnosticHeatJ": 2.1267888490792317,
+        "diagnosticDriveWorkJ": 3.339496348668735,
+        "max": {
+          "q": 8.32132679429165e-8,
+          "v": 2.758657384749341e-7,
+          "workBalanceJ": 7.88219161051984e-7
+        }
+      }
+    },
+    "kepler-elliptical-orbit": {
+      "samples": 181,
+      "finalS": 2.995833333333377,
+      "oracles": {
+        "periodS": 2.783843342933685,
+        "periapsis": [
+          1.379166666666663,
+          1.3958333333333297
+        ],
+        "nextApoapsis": [
+          2.7791666666666996,
+          2.795833333333367
+        ]
+      }
+    },
+    "lagrangian-driven-pendulum": {
+      "samples": 262,
+      "finalS": 4.345833333333407,
+      "oracles": {
+        "referenceStepMaxS": 0.0001,
+        "initialEnergyJ": 5.354758010029343,
+        "diagnosticHeatJ": 1.7489629531232262,
+        "diagnosticDriveWorkJ": -2.9286350260134197,
+        "max": {
+          "q": 1.0852276549622175e-7,
+          "v": 3.5607670367809874e-7,
+          "workBalanceJ": 2.520844555320423e-7
+        }
+      }
+    }
+  },
+  "lastValidS": 0.24583333333333368,
+  "runId": 47144603602,
+  "artifactId": 15746121863,
+  "artifactZipSha256": "b9ec9094fcad0ef597ef21b28f0a41df390ab57b98ea6fae73356013e26fc7ca",
+  "artifactOriginalPngCount": 18,
+  "visualStatus": "SPOT_CHECK_1440_ONLY_NOT_STRICT",
+  "visualFollowup": "Narrow phase portraits in two response plots, small axis text and live telemetry labels, compact/4K projection still unverified.",
+  "evidenceUrl": "https://github.com/riyuewuxing/PhysForge/actions/runs/47144603602/artifacts/15746121863"
+}

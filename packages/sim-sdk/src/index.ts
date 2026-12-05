@@ -128,12 +128,22 @@ export interface Viewport {
   theme?: 'chalkboard' | 'projector';
   /** Optional observation-frame identity for plugins with frame-dependent history. */
   observationFrameId?: string;
+  /** Exact ordinary Ground teaching host for the forced-pendulum theory card. Presentation only. */
+  m11ForcedGroundTheoryCard?: boolean;
+  /** Fit-computed screen slot for the linear theory card in exact stock Story4. */
+  m11ForcedStoryTheoryCard?: { x: number; y: number; scale: number };
+  /** Optional real Canvas CSS-pixel horizontal data-chart lane. Independent axes; no physics or apparatus transforms. */
+  referenceChartLane?: { left: number; right: number };
   /** Host-reserved screen-space region for readouts; never affects physical coordinates. */
   presentationReadoutArea?: { left: number; right: number; top: number };
   /** Canvas-local CSS pixel rectangles occupied by visible host controls. Presentation only. */
   backgroundSymbolOcclusions?: readonly { left: number; right: number; top: number; bottom: number }[];
   /** Canvas-local CSS pixel boxes of host annotations, for opt-in label placement only. */
   hostLabelObstacles?: readonly { x: number; y: number; width: number; height: number }[];
+  /** Optional host font for B4's Canvas engine status; independent of physical subject labels. */
+  b4StatusFontFamily?: string;
+  /** Optional standalone-only B4 Canvas body/speed font, set once the embedded face is loaded. */
+  b4SubjectFontFamily?: string;
   width: number;
   height: number;
   dpr: number;

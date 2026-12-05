@@ -26,8 +26,12 @@ export interface LiveFormulaSpec {
    */
   latex: string;
   bindings: LiveFormulaVarBinding[];
+  /** A conditional explanatory companion card with no editable parameter token. */
+  readOnly?: true;
   /** Optional conjunction of exact parameter values. Only show a law in the physical modes in which it applies. */
   when?: Readonly<Record<string, readonly ParamValue[]>>;
+  /** Optional strict lower bounds for physical-domain limits, combined with when. */
+  whenNumberGreaterThan?: Readonly<Record<string, number>>;
 }
 
 /** Declarative conditions keep model plugins independent of DOM and prevent invalid-mode controls. */
@@ -35,6 +39,9 @@ export function isLiveFormulaApplicable(spec: LiveFormulaSpec, params: ParamReco
   return Object.entries(spec.when ?? {}).every(([key, allowed]) => {
     const value = params[key];
     return value !== undefined && allowed.includes(value);
+  }) && Object.entries(spec.whenNumberGreaterThan ?? {}).every(([key, threshold]) => {
+    const value = params[key];
+    return typeof value === 'number' && Number.isFinite(value) && Number.isFinite(threshold) && value > threshold;
   });
 }
 

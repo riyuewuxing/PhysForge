@@ -1,0 +1,25 @@
+name: V4 Chat E01 potential profile
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-chat-e01-profile.yml'
+      - 'simulations/em-electrostatic-field/**'
+permissions:
+  contents: read
+jobs:
+  e01-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec vitest run simulations/em-electrostatic-field
+      - run: pnpm --filter @physforge/web typecheck

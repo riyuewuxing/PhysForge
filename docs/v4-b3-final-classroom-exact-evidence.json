@@ -1,0 +1,205 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "scope": "Six preset real classrooms with previously valid physical oracle retained; compact, projector, scoped 4K originals and prism extreme states manually inspected, actual Canvas time samples are not 30fps or true hardware. Shared supplementary inspector contrast a separate cross-model concern.",
+  "source": "a304aa152c77721f006cf4e24b1455fd43b99b9a",
+  "build": {
+    "source": "4c588b0dd9bb09cf697d266e0ea5c71707feca0f",
+    "run": "47139988472",
+    "indexSha256": "c82e235db2a88074d125ed95988334751e5986fc3c77f4038a7cbe164c09dc17",
+    "distSha256": "6ec87d28b4b1e10bf0f351f372024f31e59f4b1efec11102a1bd1bb7cb8bafd7",
+    "entryGzipBytes": 332135
+  },
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47140649702/artifacts/15745541103",
+  "archiveSha256": "eb65c1066ca9e1ca1003560f980e7029f1526b2510f2d567b04cf93f8a635c37",
+  "reportSha256": "0f0c745150b7cbee27c3465b179e1092c5910f61252022dce0cb0b008579d4f0",
+  "photos": {
+    "tir-water-air-initial-studio.png": "645db8a7d555342125f1264bb8068a017313cebceccb68f9286ca1037f3b47be",
+    "tir-water-air-adjusted-studio.png": "7bb1738c664789f6ce50de03ad45bfb39ccfa3dd3227a66217c51aca23d9cc80",
+    "tir-water-air-teacher-camera.png": "5f191da22e5cec143792a441891ade31f217ccfee2c128f0dcb7986d9476111c",
+    "tir-water-air-compact-full.png": "c71cd5e303f9edde170cf9f0f7c8bd30a2e1eebe26607eb72dca540e8559e884",
+    "tir-water-air-projector-initial.png": "39cb3d1613c8bdabbe4bf63ed53a11e3d1ee6d9213a2c04323937d410fb34f2c",
+    "tir-water-air-projector-4k.png": "e2892484049bd6f34654270d650ae86c1dcb909957734739d2e6f1896373d1ac",
+    "tir-water-air-motion-00.jpg": "5edd20431b3041b4dd3ab09436294de80224d90b80f49297efba0eba59e9d728",
+    "tir-water-air-motion-01.jpg": "92e954d9791ac2d5e18a530a6ace9cd7c17bd46c8fd96b7e1a1dd48e2f0db0d8",
+    "tir-water-air-motion-02.jpg": "0f5a3481e1e405d78360ed57ecabbfdf33a6a8d337a5e074fc822b46d169b9d7",
+    "tir-water-air-motion-03.jpg": "38b3fa7e74af306a5af84b1467617aec98da7f7be1e32d1658c06ec765dd30ac",
+    "tir-water-air-motion-04.jpg": "0852e3419cbd72cb44319d849bc845d73e7063d75fa882291f00f5a9b19fa6f9",
+    "tir-water-air-motion-05.jpg": "e9fb571a90ca3b07ff231538a9c9c7366cb3fcae6ebe00f9179d26aa1b3b669d",
+    "tir-water-air-motion-06.jpg": "aa54a1ddbbcc152533204a5de254850627f522d6e281e7f2f3b33ee00620e7a0",
+    "tir-water-air-motion-07.jpg": "4d852bbd4e80d20aecb895e1e38209625293d1ca7566855e3b31e879670d846d",
+    "tir-water-air-motion-08.jpg": "cbd9112ca5635c31c6addce30040bcb3595f96bfaa4547b73f45939e615c2e4a",
+    "tir-water-air-motion-09.jpg": "244b19acf97c99945357ebc54c2550f71970cc8bf546d09d4bc80fe1f308c05a",
+    "tir-water-air-motion-10.jpg": "48e182599ae522a2b56a80246837c2b2823137f3f3b4920b53ff1b07aab18b57",
+    "tir-water-air-motion-11.jpg": "c3d775a70130c63c08b0ee6db6218b320f2cbc2f8e8ced33f9e5587fa6152f28",
+    "tir-water-air-motion-12.jpg": "aadd864007eb890726acee413715b2abd4f213462c392b72ed9994272897ab09",
+    "tir-water-air-motion-13.jpg": "0d962b4e6e88e0b60c3febf783c3b7e372cff610ff9736e0310e5b14f632c941",
+    "tir-water-air-motion-14.jpg": "7851fe885ba268905704c802199fb56884ecf4c11613d22b5d8744875fe0a753",
+    "tir-water-air-motion-15.jpg": "51c67f8bfc388fe3fbd2e9454f4f4326edf1f5714fc74e30ee8035be897dd38c",
+    "tir-water-air-motion-16.jpg": "df6d6a781b779356c67b30d1bc811d39941cee6c6cbfc4d6f19a19f969829506",
+    "tir-water-air-motion-17.jpg": "2a779afed05c808c0bd646a0183d796e51fa5c7a427630d03babdda6cd842e6f",
+    "tir-water-air-motion-18.jpg": "55b615266fbf0bb870588013a5486c9326f704057a1d4939bf32ce97244c633b",
+    "tir-water-air-motion-19.jpg": "95c34c02e1f5cf87aa5f4ca407406565519e257a6d64d8f2a9b52ee88c43a906",
+    "tir-water-air-motion-20.jpg": "acf8ea5015400ff4b51a8178a790bea9134231820cb889959837fd36259a5005",
+    "tir-water-air-motion-21.jpg": "54717390f4a9b2370069510705c280b26a7d9de6cbb5f26f2fc23ff738b5b092",
+    "tir-water-air-motion-22.jpg": "feac663b3069e44b2c6632e9409c3a3f641363a6d687ff7006fb493861389f23",
+    "tir-water-air-motion-23.jpg": "daedf01b2f7966ed2783e3c91ed8aadba0448f788df16b6a1004d834975e2091",
+    "tir-water-air-motion-24.jpg": "cf93f65d75431947a904f40d273ed20d87d539bcbb207e636e3dcfd56e582237",
+    "tir-water-air-motion-25.jpg": "11015e16ae37e45a832cbd6382ea28b2a10638f18a5efd2d8087638ac0f0ecde",
+    "tir-water-air-motion-26.jpg": "32d901c4a7fa29b106a6a16811a81728abad971845255c33e99dbfc63006671c",
+    "tir-water-air-motion-27.jpg": "3226d47af54b0e06743e6e87979db50ef2580a1844d7afabccf2a15f47b43b0e",
+    "tir-water-air-motion-28.jpg": "1aee62f890fe4f8c7f97fe642e0cb7f7856739b4d808c50ef058e7aa87ee22a8",
+    "tir-water-air-motion-29.jpg": "c5dfc7eb63d38a8d5fd7e2a92067bdf21b9f8272f648b5dd1f8dcd9b7890d5bf",
+    "tir-water-air-motion-30.jpg": "093e3d86fdbf30ce8d6e42a5e16273c2836b198598dc4a064d2dbb696ed384e2",
+    "tir-water-air-motion-31.jpg": "1f538286ffcd0440e8ca40138340bdc4b533401f6ec7ba7ce2e029804850be43",
+    "tir-water-air-motion-32.jpg": "e123299938dba0c9a3a756b66f148ec4d14d5cb465c4b0e6945d01138a9a715c",
+    "tir-water-air-motion-33.jpg": "e861745d2a996103312aabfbdbce62e2c9e8111cb7a0497b9a96d65e007a9405",
+    "tir-water-air-motion-34.jpg": "2067dbdd086dd25d582e59cf2e464c7df25a036d54b6e431fe87b3214d0a7100",
+    "tir-water-air-motion-35.jpg": "8046b36ed5e2c7833ba57d42a273eb92b86d09bb609eddb7f489a3097bccf861",
+    "tir-water-air-motion-36.jpg": "6874e42ea029e3868138b4956abf58c4a4bc9f8c117d9db3a56d19477d0486be",
+    "tir-water-air-motion-37.jpg": "2385c2f96c76657c50e376b74f868cff497093ee6185100f0ae5ff72c3526cb9",
+    "tir-water-air-motion-38.jpg": "82f25fabff6cb0317bb154c5960ccb81051bc2401fedc73291ae2dbb2b7d5f24",
+    "tir-water-air-motion-39.jpg": "ba62ad374c9738f3374026cc1a0e18ea8019d0442a5d4b6f2ed66f70764d0784",
+    "tir-water-air-motion-40.jpg": "13f0d4c7858b78e932fb012f004ecb594cb519870c3f86eef386f07897f2c395",
+    "tir-water-air-motion-41.jpg": "c8f41d11acc5194bb0dea39cfa975ee3542a8fcbf469b782a0268e12744ac81d",
+    "tir-water-air-motion-42.jpg": "0ba6f3d4239e7764361655d3be70cf137f5c03d124e2ee839fafefa83af7d274",
+    "tir-water-air-motion-43.jpg": "0fa452e1ce01ba90588badd059dfb43e25834827be7a083ae193be3308d4b61d",
+    "tir-water-air-motion-44.jpg": "5f4f07408cbbe325b382d6890eccc0077fcf8a76211fb6ea550a0f539972075c",
+    "tir-water-air-motion-45.jpg": "ed1812411bb981241d056a284ce3ec0850c56c477abfb705ed52f060eb4b4ac7",
+    "tir-water-air-motion-46.jpg": "8ebc363a6ad0cc66e86b310b48ed9fbd9dc983fbc02e42014bcf36e590dcd783",
+    "tir-water-air-motion-47.jpg": "0d25cbd0202617d9502483c6152970df20b849fc82624dfd3884ece1cc8ad823",
+    "tir-water-air-motion-48.jpg": "aa81fcc3880d4b88f55987bee0bb9b4488bda8e3e4740b65a36eb7e4967c7431",
+    "tir-water-air-motion-49.jpg": "1bd4ff8eec94f1365dd51f66244ea98169fa205d75d1ef6891aa304121bd2047",
+    "tir-water-air-projector-terminal.png": "32112794b2fa653e572d06f256bcf9ef854cbbeb44bc380a072128e8b3d86b00",
+    "parallel-glass-slab-initial-studio.png": "b239c6b536c055762d0935f5ec4c8153f73ad6df9a6166fcc0303ca6fab77bf4",
+    "parallel-glass-slab-adjusted-studio.png": "483c5595c6c67df79d7ace3a3db4c34553db0870cd536ee020cc88d157c0bd1f",
+    "parallel-glass-slab-teacher-camera.png": "6d4b3268524cd34423383c6ab16a21f624f52ae08a84c1808c33f0739fe30c0d",
+    "parallel-glass-slab-compact-full.png": "d6f7dc5bdc9b4f435c2301b2f825286aba43d8555fed539420da3250a08d5967",
+    "parallel-glass-slab-projector-initial.png": "34f3bc3d07243d076a0bf9442922e074e19d249050c1549f83ff0c5a633e4f6d",
+    "prism-dispersion-initial-studio.png": "871590da81d04c88c089fa7b3d9f51dc253c6f5cf3205a83635d13bbb8fb19b8",
+    "prism-dispersion-adjusted-studio.png": "f813e659d1c96a046fb0d190f2491593b9f5b717fd93b6ebbc90120d6e532ac3",
+    "prism-dispersion-teacher-camera.png": "f42b5a3270119ecce969cd5fd0ee882359e868bcbaa9d623918e7acf8c191670",
+    "prism-dispersion-compact-full.png": "e81536c4801dd4e76ac9200386fd24ec9d8f706c083a09f1aa9749b2fef1f8de",
+    "prism-dispersion-projector-initial.png": "b79ee1a67083772b752ad8a78f0d59d3a42b7043f78fa36e6c35a8d7ad10ab66",
+    "prism-dispersion-projector-4k.png": "ee7d348bb672b9a5940fbad880c9025dec9ddf883f442d408be296c8ffbc9070",
+    "prism-dispersion-edge-angle-12.png": "8bce9fe732043f00685c479e98d56f66a75dea149ce8c65e008c576dd24bd443",
+    "prism-dispersion-edge-angle-81.png": "0e07b4f90268ad16660ca5f232004ff53f01f8485f30a0afe533c21de938ab10",
+    "optical-fiber-initial-studio.png": "77da23d1e6a96e905e91c98920997fb9e34b6a467dfd5331f8d5cb96732d0b04",
+    "optical-fiber-adjusted-studio.png": "9aba0394a25b25ea1c7ff2891d95cfca6147a288bf49b0b4f7029ede99030ef9",
+    "optical-fiber-teacher-camera.png": "ebcdb9807efba81fcb81408024c7b580509cd981f0efddb866b3840b77f50ac2",
+    "optical-fiber-compact-full.png": "d37486312529bf187e7c85a6b63ba00e61f09b7dea93508d9961444fcd4cc704",
+    "optical-fiber-projector-initial.png": "d973bc8f9472856d7169f4b0af68bc51ac7c85c68a9a737c04f16cd7b88d9548",
+    "double-slit-interference-initial-studio.png": "aa60e5b6a3806163907205cd9a0187a6418647b180e264188ae2cb471cf3926e",
+    "double-slit-interference-adjusted-studio.png": "1f0f5077862c278af94447cb1709e29192000e1150c8958b893ee6f65df6e1c6",
+    "double-slit-interference-teacher-camera.png": "2de061f1eebe89487f44000609f7118688f638990ccecfd56e92ca19ff92cf03",
+    "double-slit-interference-compact-full.png": "68419851bff73139f18ca24d5f2a235a63ca3daa3b36c7834b8331065424417d",
+    "double-slit-interference-projector-initial.png": "8a4b461967beee7c22ae94a6a4ed36994b123ac8358462ac267fecfde03fa7fa",
+    "thin-lens-real-image-initial-studio.png": "d57960732bec83c8e380570be92097278c67a428608b071ac51fb246384abf3e",
+    "thin-lens-real-image-physical-lens-handle.png": "fd59fd6b8b86ee50b9953fbff9392d25bdcac76af90b45a98b9899fd535eb205",
+    "thin-lens-real-image-adjusted-studio.png": "b9ead6685561167a41ceb2da3c09deebba1ad38c9b8915d80baf26b4182dc0cb",
+    "thin-lens-real-image-teacher-camera.png": "4e0f5d236262c0b8bcf32de35a4443cb6c24c84576d546d48320cec403ddbc85",
+    "thin-lens-real-image-compact-full.png": "35afc0fe412edbe00b317caab01abb5b0809b00c313b8ebf0fd79dc806b331cf",
+    "thin-lens-real-image-projector-initial.png": "a89baeb9396b9801a480dfde830f61ddf6d5b62f1d5d92c9387539d87c9c0541"
+  },
+  "oldBaselinePrismWidthPx": [
+    160,
+    298
+  ],
+  "newExactPrismBodyCssPx": {
+    "workbench": [
+      478.7,
+      414.6
+    ],
+    "compact": [
+      199.2,
+      172.5
+    ],
+    "projector1080p": [
+      368.8,
+      319.4
+    ],
+    "projector4k": [
+      865.8,
+      749.8
+    ]
+  },
+  "tirMotionSamples": 50,
+  "lensActualDrag": {
+    "from": 1.5,
+    "target": 1.1,
+    "actual": 1.1
+  },
+  "cases": [
+    {
+      "id": "tir-water-air",
+      "frames": [
+        "tir-water-air-initial-studio.png",
+        "tir-water-air-adjusted-studio.png",
+        "tir-water-air-teacher-camera.png",
+        "tir-water-air-compact-full.png",
+        "tir-water-air-projector-initial.png",
+        "tir-water-air-projector-4k.png",
+        "tir-water-air-projector-terminal.png"
+      ],
+      "movement": 50
+    },
+    {
+      "id": "parallel-glass-slab",
+      "frames": [
+        "parallel-glass-slab-initial-studio.png",
+        "parallel-glass-slab-adjusted-studio.png",
+        "parallel-glass-slab-teacher-camera.png",
+        "parallel-glass-slab-compact-full.png",
+        "parallel-glass-slab-projector-initial.png"
+      ],
+      "movement": 0
+    },
+    {
+      "id": "prism-dispersion",
+      "frames": [
+        "prism-dispersion-initial-studio.png",
+        "prism-dispersion-adjusted-studio.png",
+        "prism-dispersion-teacher-camera.png",
+        "prism-dispersion-compact-full.png",
+        "prism-dispersion-projector-initial.png",
+        "prism-dispersion-projector-4k.png",
+        "prism-dispersion-edge-angle-12.png",
+        "prism-dispersion-edge-angle-81.png"
+      ],
+      "movement": 0
+    },
+    {
+      "id": "optical-fiber",
+      "frames": [
+        "optical-fiber-initial-studio.png",
+        "optical-fiber-adjusted-studio.png",
+        "optical-fiber-teacher-camera.png",
+        "optical-fiber-compact-full.png",
+        "optical-fiber-projector-initial.png"
+      ],
+      "movement": 0
+    },
+    {
+      "id": "double-slit-interference",
+      "frames": [
+        "double-slit-interference-initial-studio.png",
+        "double-slit-interference-adjusted-studio.png",
+        "double-slit-interference-teacher-camera.png",
+        "double-slit-interference-compact-full.png",
+        "double-slit-interference-projector-initial.png"
+      ],
+      "movement": 0
+    },
+    {
+      "id": "thin-lens-real-image",
+      "frames": [
+        "thin-lens-real-image-initial-studio.png",
+        "thin-lens-real-image-physical-lens-handle.png",
+        "thin-lens-real-image-adjusted-studio.png",
+        "thin-lens-real-image-teacher-camera.png",
+        "thin-lens-real-image-compact-full.png",
+        "thin-lens-real-image-projector-initial.png"
+      ],
+      "movement": 0
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "status": "NATIVE_CONTINUOUS_VIDEO_CAPACITOR_ONLY_NOT_STRICT",
+  "model": "E04 em-induction-double-rod",
+  "preset": "single-rod-capacitor",
+  "run": 47387986960,
+  "artifact": 15868897301,
+  "source": "2e12d32c43afb3966e96e6c4307c3b8a67ad0c40",
+  "productSource": "3ea46442ecb579a0262b42d69b08e36597198d95",
+  "build": {
+    "source": "3ea46442ecb579a0262b42d69b08e36597198d95",
+    "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+    "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd"
+  },
+  "artifactSha256": "73fad7e5263bc737f44df93a7b4d8e110c9c5f19900d7f79cb1c14b90ed8e628",
+  "bytes": 2223930,
+  "zipEntries": 5,
+  "reportSha256": "ba2ae3302275ebdb80fc76afef2ed2fa089534307db8724a639afcc68f79f684",
+  "newPngSha256": {
+    "initial": "ca5a00f838d391c3768e510004d64402d3d176dc4297a4434e82754a8bc2be03",
+    "paused": "4add23a6cbacad26d7378ab8d516d10717e6016cc34b73ae29c9dccac4b3590b"
+  },
+  "video": {
+    "sha256": "575ffc80cf68560598894c755dacacc513c3a39b5db5db26205d3be44302f781",
+    "uniqueCount": 1,
+    "duplicateAliasSameBytes": true,
+    "codec": "VP9",
+    "pixels": [
+      1280,
+      720
+    ],
+    "seconds": 3.88,
+    "actualDecodedFrames": 97,
+    "maxPtsGap": 0.04,
+    "rootVisual": "Actual rod moved to the right, current/force arrows and text correctly diminished, no false movement or disappearing rod in the four reviewed frames."
+  },
+  "states": {
+    "renderedCount": 126,
+    "first": {
+      "t": 0,
+      "x1": 1,
+      "v1": 4,
+      "current": 8,
+      "wallMs": 678.7000000000116
+    },
+    "last": {
+      "t": 2.079166666666665,
+      "x1": 5.408333318399367,
+      "v1": 2.0000001194717383,
+      "current": 4.778869597821256e-7,
+      "wallMs": 2817.100000000035
+    },
+    "maxSimulationGap": 0.020833333333333398,
+    "rawWallUnitCorrection": "raw measuredPlaybackWallS mistakenly stores ms; 2173.9 ms, ≈2.1739 s",
+    "maxVelocityOracleError": 7.778605648489645e-9,
+    "maxCurrentOracleError": 3.111442081760174e-8
+  },
+  "exactBuildScope": "Two-direction compare shows no E04 files changed. Newer shared App/Stage deltas specifically target M10, M07, and S04; local E04 evidence retained. This is not a whole-build source identity claim.",
+  "otherProof": "47383100020/artifact15863569539 unchanged product matrix and full backing getImageData; locator screenshots contain DOM overlays and do not prove per-pixel backing buffer identity.",
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "limits": "A single E04 capacitor case. Remaining applicable controls including E04 reference-frame/3D/scope must be classified; no battery or general strict signoff."
+}

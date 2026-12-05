@@ -1,7 +1,10 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { waveOpticsPresets } from './presets.js';
-import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
+import { GRATING_APERTURE_HEADING, GRATING_SCREEN_HEADING, gratingApertureHeadingY, gratingAxisTitleY,
+  gratingPatternHeadingY, gratingTeachingLabelFont, usesClassroomGratingLabels } from './gratingClassroomLayout.js';
+import { drawFlatContactCaptions, drawFlatContactStoryRail, flatContactCaptionIds, type FlatContactChrome } from './flatContactCaptions.js';
+import { makeOpticsProfile, opticsReadout, makePattern, makeOpticsApparatus, isFlatWedgeContact, flatContactTitle, binOpticsProfile, filterNewtonDisplayMean, newtonDisplayNeedsFilter } from './sceneGeometry.js';
 import {
   checkInvariants,
   computeObservables,
@@ -86,7 +89,8 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
       "mode": [
         "thin-film-wedge"
       ]
-    }
+    },
+    whenNumberGreaterThan: { wedgeAngleDeg: 0 }
   },
   {
     "id": "newton-ring-spacing",
@@ -279,7 +283,17 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       else if(v.kind==='text')primitives.push({...v,y:v.y+1.5});
       else if(v.kind==='rect')primitives.push({...v,y:v.y+1.5});
     }
-    return {width:960,height:780,viewBox:{minX:-2.45,minY:-.48,maxX:2.45,maxY:3.6},title:'波动光学 · 装置与中心截面光强',primitives};
+    const stockNewtonPrint=params.mode==='newtons-rings'&&params.wavelengthNm===589&&
+      params.lensRadiusR===2&&params.refractiveIndexN2===1;
+    // Both teaching phase presets share one readable 960px worksheet. Keep
+    // every original text anchor, physical vertex and tick reference.
+    const denseNewtonPrint=params.mode==='newtons-rings'&&params.lensRadiusR===.5&&params.refractiveIndexN2===1.8&&
+      params.wavelengthNm>=400&&params.wavelengthNm<=450;
+    if(denseNewtonPrint)primitives.push({kind:'text',x:0,y:1.55,
+      text:'外侧条纹密集 · 纸面可能无法分辨',align:'middle'});
+    const printed:DiagramPrimitive[]=(stockNewtonPrint||denseNewtonPrint) ? primitives.map(item=>item.kind==='text'?
+      {...item,kind:'mathLabel',fontSize:item.text.startsWith('第一正暗环')?28:24}:item):primitives;
+    return {width:960,height:780,viewBox:{minX:-2.45,minY:-.48,maxX:2.45,maxY:3.6},title:'波动光学 · 装置与中心截面光强',primitives:printed};
   },
   renderCanvas: (ctx,state,p,viewport,layers)=>{
     const m=createWorldMapper(viewport),profile=makeOpticsProfile(p),labels:CanvasLabel[]=[];
@@ -288,18 +302,69 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     };
-    const label=(id:string,x:number,y:number,text:string,color=ink)=>{const q=m.toScreen(x,y);labels.push({id,x:q.x,y:q.y,text,color,font:'12px sans-serif'});};
+    // Opt in only from the real Newton fullscreen shell. Other optics,
+    // Story, studio and standalone canvases still use the original labels.
+    const newton=p.mode==='newtons-rings'
+      ? (viewport as Viewport & { o01NewtonClassroom?: { fontPx: number; obstacles: readonly LabelObstacle[]; tightStoryRail?: boolean; stockStoryAxes?: boolean } }).o01NewtonClassroom
+      : undefined;
+    const flatContactPresentation=isFlatWedgeContact(p)
+      ? viewport as Viewport & { o01FlatContactChrome?: FlatContactChrome; o01FlatContactWideFont?:number; o01FlatContactStoryRail?:boolean }
+      : undefined;
+    const flatContactChrome=flatContactPresentation?.o01FlatContactChrome;
+    const flatContactWideFont=flatContactPresentation?.o01FlatContactWideFont;
+    const positiveWedgeTeaching=p.mode==='thin-film-wedge'&&p.wedgeAngleDeg===.012&&p.refractiveIndexN2===1&&
+      p.wavelengthNm>=500&&p.wavelengthNm<=650;
+    const compactPositiveWedge=positiveWedgeTeaching&&viewport.width<=850;
+    let flatApparatusTop=Infinity,flatPatternTop=Infinity,positiveWedgeTop=Infinity;
+    const compactStoryInk:{x:number;y:number;text:string}[]=[];
+    const pinCompact=(x:number,y:number,text:string)=>{
+      ctx.save();ctx.font=labelFont+'px sans-serif';const width=ctx.measureText(text).width;ctx.restore();
+      obstacles.push({x,y,width:width+6,height:labelH+2});
+      compactStoryInk.push({x,y,text});
+    };
+    const gratingLesson=usesClassroomGratingLabels(p);
+    const labelFont=newton?.fontPx??flatContactWideFont??
+      (gratingLesson?gratingTeachingLabelFont(viewport.width,viewport.height):12);
+    const labelH=Math.ceil(labelFont)+3;
+    const obstacles: LabelObstacle[]=newton?[...newton.obstacles]:[];
+    const labelPixel=(id:string,x:number,y:number,text:string,color=ink)=>{
+      labels.push({id,x,y,text,color,font:labelFont+'px sans-serif',...(newton||flatContactWideFont||gratingLesson||positiveWedgeTeaching?{height:labelH}:{})});
+    };
+    const label=(id:string,x:number,y:number,text:string,color=ink)=>{const q=m.toScreen(x,y);labelPixel(id,q.x,q.y,text,color);};
+    const exclude=(x0:number,y0:number,x1:number,y1:number,padX=2,padY=2)=>{
+      if(!newton)return;
+      const a=m.toScreen(x0,y0),b=m.toScreen(x1,y1);
+      obstacles.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:Math.abs(b.x-a.x)+2*padX,height:Math.abs(b.y-a.y)+2*padY});
+    };
     ctx.save();
     if(layers.has('apparatus')){
       const apparatus=makeOpticsApparatus(p);
+      if(newton)exclude(-2.18,.66,-.12,1.45);
+      // Use the actual shared apparatus geometry, not the host title's x/y.
+      const gratingDimensions=gratingLesson?apparatus.primitives.find(v=>v.kind==='text'&&v.text.startsWith('N = ')):undefined;
+      const gratingBarTop=gratingLesson?apparatus.primitives.reduce((top,v)=>v.kind==='rect'?Math.min(top,m.toY(v.y+v.height)):top,Infinity):Infinity;
       for(let i=0;i<apparatus.primitives.length;i++){
         const v=apparatus.primitives[i]!;
         if(v.kind==='line'){
           ctx.setLineDash(v.dashed?[3,3]:[]);line(v.x1,v.y1,v.x2,v.y2,ink,1.4);ctx.setLineDash([]);
         }else if(v.kind==='polyline'){
-          ctx.beginPath();v.points.forEach((q,j)=>{const a=m.toScreen(q.x,q.y);if(j===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);});ctx.strokeStyle=accent;ctx.lineWidth=1.7;ctx.stroke();
-        }else if(v.kind==='text')label('apparatus-'+i,v.x,v.y,v.text);
-        else if(v.kind==='rect'){
+          const outlineWidth=1.7;
+          ctx.beginPath();v.points.forEach((q,j)=>{
+            const a=m.toScreen(q.x,q.y);
+            if(j===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);
+            if(flatContactChrome)flatApparatusTop=Math.min(flatApparatusTop,a.y-outlineWidth/2);
+            if(compactPositiveWedge)positiveWedgeTop=Math.min(positiveWedgeTop,a.y-outlineWidth/2);
+          });
+          ctx.strokeStyle=accent;ctx.lineWidth=outlineWidth;ctx.stroke();
+        }else if(v.kind==='text'){
+          const id=flatContactChrome&&v.text===flatContactTitle ? flatContactCaptionIds.contact :
+            flatContactChrome&&v.text.startsWith('α=') ? flatContactCaptionIds.angle : 'apparatus-'+i;
+          if(gratingLesson&&v.text===GRATING_APERTURE_HEADING&&gratingDimensions?.kind==='text'&&Number.isFinite(gratingBarTop))
+            labelPixel(id,m.toX(v.x),gratingApertureHeadingY(m.toY(v.y),m.toY(gratingDimensions.y),gratingBarTop,labelH),v.text);
+          else if(compactPositiveWedge&&v.text==='劈尖剖面 · 厚度夸大'&&Number.isFinite(positiveWedgeTop))
+            labelPixel(id,m.toX(v.x),gratingApertureHeadingY(m.toY(v.y),m.toY(1.52),positiveWedgeTop,labelH),v.text);
+          else label(id,v.x,v.y,v.text);
+        }else if(v.kind==='rect'){
           const a=m.toScreen(v.x,v.y+v.height),b=m.toScreen(v.x+v.width,v.y);
           ctx.fillStyle=projector?'#64748b':'#94a3b8';ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);
         }
@@ -312,11 +377,19 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     if(pattern){
       ctx.drawImage(pattern,a.x,a.y,b.x-a.x,b.y-a.y);
       ctx.strokeStyle=projector?'#64748b':'#475569';ctx.lineWidth=1;ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
+      if(flatContactChrome)flatPatternTop=a.y-.5;
       if(isRing){
         const span=profile.max-profile.min,filtered=newtonDisplayNeedsFilter(p,profile.max,span/pattern.width,span/pattern.height);
-        label('ring-ruler',center,2.04,(filtered?'r≤':'视场半径 ')+profile.max.toFixed(1)+' mm · '+(p.halfWaveLoss?'中心暗':'中心亮')+(filtered?' · 显示滤波':''));
+        const caption=(filtered?'r≤':'视场半径 ')+profile.max.toFixed(1)+' mm · '+(p.halfWaveLoss?'中心暗':'中心亮')+(filtered?' · 显示滤波':'');
+        if(newton){
+          exclude(x0,y0,x1,y1);
+          labelPixel('ring-ruler',m.toX(center),a.y-labelH/2-4,caption);
+        }else label('ring-ruler',center,2.04,caption);
       }
-      else if(p.mode==='thin-film-wedge'){label('thin-end',x0+.14,1.64,'x=0');label('thick-end',x1-.15,1.64,'20 mm');label('wedge-pattern',center,1.83,'等厚干涉俯视图');}
+      else if(p.mode==='thin-film-wedge'){label('thin-end',x0+.14,1.64,'x=0');label('thick-end',x1-.15,1.64,'20 mm');
+        if(compactPositiveWedge)labelPixel('wedge-pattern',m.toX(center),gratingPatternHeadingY(a.y,labelH),'等厚干涉俯视图');
+        else label('wedge-pattern',center,1.83,'等厚干涉俯视图');}
+      else if(gratingLesson)labelPixel('angle-domain',m.toX(center),gratingPatternHeadingY(a.y,labelH),GRATING_SCREEN_HEADING);
       else {label('angle-domain',center,1.83,'远场图样 · sin θ');label('angle-note',center,1.65,'非屏上距离');}
     }
     if(!profile.points.length)label('invalid',center,.84,'无有效几何 · 不生成光强',projector?'#991b1b':'#fca5a5');
@@ -324,7 +397,26 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const baseline=-.77,height=.76;
       line(-2,baseline,2,baseline,ink);line(-2,baseline,-2,baseline+height,ink);
       line(-2,baseline+height,2,baseline+height,projector?'#cbd5e1':'#334155');
-      label('i1',-2.13,baseline+height,'1');label('i0',-2.13,baseline,'0');
+      const denseProfileAxis=isRing&&p.lensRadiusR===.5&&p.refractiveIndexN2===1.8&&p.wavelengthNm>=400&&p.wavelengthNm<=450;
+      if(newton || denseProfileAxis || positiveWedgeTeaching || isFlatWedgeContact(p) || gratingLesson){
+        // The independent 0/1 intensity column can collide with the first
+        // horizontal tick. Move only that column left; keep both axes' anchors.
+        ctx.save();ctx.font=labelFont+'px sans-serif';
+        const scaleWidth=Math.max(ctx.measureText('0').width,ctx.measureText('1').width);
+        const leftTickWidth=ctx.measureText(profile.ticks[0]?.label??'').width;
+        ctx.restore();
+        // The resolver adds 12 CSS px to each measured label's total width.
+        const separation=(scaleWidth+leftTickWidth)/2+12+3;
+        const legacyScaleX=m.toX(-2.13);
+        const fittedScaleX=Math.min(legacyScaleX,m.toX(-2)-separation);
+        // With an extreme manual pan there may be no room for a left gutter.
+        // Don't relocate the zero-contact column into the edge clamp there.
+        const scaleX=newton || fittedScaleX-(scaleWidth+12)/2>=8 ? fittedScaleX : legacyScaleX;
+        labelPixel('i1',scaleX,m.toY(baseline+height),'1');
+        labelPixel('i0',scaleX,m.toY(baseline),'0');
+      }else{
+        label('i1',-2.13,baseline+height,'1');label('i0',-2.13,baseline,'0');
+      }
       const columns=Math.max(40,Math.min(4096,Math.floor(m.len(4)))),bins=binOpticsProfile(profile.points,columns);
       const span=profile.max-profile.min,dx=span/columns;
       const ringFiltered=isRing&&newtonDisplayNeedsFilter(p,profile.max,dx,0);
@@ -338,17 +430,69 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
       const display=averaged?bins.map(v=>({u:v.u,intensity:ringFiltered?filterNewtonDisplayMean(p,v.mean,profile.min+span*v.u,0,dx,0):v.mean})):profile.points;
       for(let i=0;i<display.length;i++){const v=display[i]!;const q=m.toScreen(-2+4*v.u,baseline+height*v.intensity);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}
       ctx.strokeStyle=accent;ctx.lineWidth=1.6;ctx.stroke();
-      label('profile-meaning',-1.22,.22,ringFiltered?'I/I₀ · 显示滤波 / 浅色物理极值':averaged?'I/I₀ · 像素均值 / 浅色极值':'I/I₀ · 中心截面');
+      const meaning=ringFiltered?'I/I₀ · 显示滤波 / 浅色物理极值':averaged?'I/I₀ · 像素均值 / 浅色极值':'I/I₀ · 中心截面';
+      if(newton||gratingLesson){
+        if(newton)exclude(-2,baseline,2,baseline+height,2,2);
+        if(newton?.tightStoryRail&&(ringFiltered||averaged)){
+          const x=Math.max(57,Math.min(66,m.toX(-2)-42)),y=m.toY(baseline-.11)+20;
+          pinCompact(x,y,ringFiltered?'I/I₀ · 显示滤波':'I/I₀ · 像素均值');
+          pinCompact(x,y+16,'浅色为物理极值');
+        }else labelPixel('profile-meaning',m.toX(-1.22),m.toY(baseline+height)-labelH/2-4,meaning);
+      }else label('profile-meaning',-1.22,.22,meaning);
       ctx.setLineDash([3,3]);for(const mark of profile.marks)line(-2+4*mark.u,baseline,-2+4*mark.u,baseline+height,projector?'#b45309':'#fbbf24');ctx.setLineDash([]);
-      for(let i=0;i<profile.ticks.length;i++){const tick=profile.ticks[i]!;const x=-2+4*tick.u;line(x,baseline,x,baseline-.035,ink);label('tick-'+i,x,baseline-.11,tick.label);}
-      label('axis',0,-1.06,profile.axis);label('readout',.85,.22,opticsReadout(state,p),accent);
+      for(let i=0;i<profile.ticks.length;i++){
+        const tick=profile.ticks[i]!;const x=-2+4*tick.u;line(x,baseline,x,baseline-.035,ink);
+        if(newton?.stockStoryAxes)pinCompact(m.toX(x),m.toY(baseline-.11),tick.label);
+        else label('tick-'+i,x,baseline-.11,tick.label);
+      }
+      if(newton){
+        const tickY=m.toY(baseline-.11),railY=m.toY(-1.28);
+        if(newton.tightStoryRail&&railY-tickY>=34){
+          // Place the unit caption in the measured lane between normalized
+          // ticks and the rail; the larger drag-hit obstacle is not visible ink.
+          const y=tickY+(railY-tickY)*.57,x=Math.max(m.toX(1.6)+95,viewport.width-61);
+          pinCompact(x<=viewport.width-49?x:m.toX(0),y,profile.axis);
+        }else labelPixel('axis',m.toX(0),Math.min(m.toY(-1.06),railY-15-labelH/2-3),profile.axis);
+        if(pattern)labelPixel('readout',m.toX(.85),b.y+labelH/2+4,opticsReadout(state,p),accent);
+        else label('readout',.85,.22,opticsReadout(state,p),accent);
+      }else if(gratingLesson||positiveWedgeTeaching){
+        const axisY=gratingAxisTitleY(m.toY(-1.06),m.toY(baseline-.11),m.toY(-1.28),labelH);
+        if(compactPositiveWedge){
+          const railY=m.toY(-1.28),tickY=m.toY(baseline-.11);
+          pinCompact(m.toX(0),tickY+(railY-tickY)*.48,profile.axis);
+        }else labelPixel('axis',m.toX(0),axisY,profile.axis);
+        label('readout',.85,.22,opticsReadout(state,p),accent);
+      }else{
+        label('axis',0,-1.06,profile.axis);label('readout',.85,.22,opticsReadout(state,p),accent);
+      }
     }
     line(-1.6,-1.28,1.6,-1.28,projector?'#92400e':'#fbbf24',2);
-    label('wavelength-control-rail',0,-1.47,'波长 λ='+p.wavelengthNm+' nm',projector?'#92400e':'#fbbf24');
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    const wavelength='波长 λ='+p.wavelengthNm+' nm',waveInk=projector?'#92400e':'#fbbf24';
+    if(newton){
+      // The physical wavelength handle remains at its original anchor. Keep
+      // the profile axis and rail caption away from its entire hover lane.
+      exclude(-1.6,-1.28,1.6,-1.28,15,15);
+      labelPixel('wavelength-control-rail',m.toX(0),Math.max(m.toY(-1.47),m.toY(-1.28)+15+labelH/2+4),wavelength,waveInk);
+    }else label('wavelength-control-rail',0,-1.47,wavelength,waveInk);
+    const fitted=flatContactChrome&&drawFlatContactCaptions(ctx,labels,viewport,flatContactChrome,
+      flatApparatusTop,flatPatternTop,obstacles,m.toY(-1.28));
+    const storyRail=flatContactPresentation?.o01FlatContactStoryRail&&
+      drawFlatContactStoryRail(ctx,labels,viewport,obstacles,m.toY(-1.28),m.toX(-1.6),m.toX(1.6));
+    if(!fitted&&!storyRail)resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);
+    if(compactStoryInk.length){
+      ctx.save();ctx.fillStyle=ink;ctx.font=labelFont+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const item of compactStoryInk)ctx.fillText(item.text,item.x,item.y);ctx.restore();
+    }
+    ctx.restore();
   },
   formatFormulas: (state,p)=>{
     const m=state.metrics,phase=p.halfWaveLoss?'\\pi':'0';
+    if(isFlatWedgeContact(p)&&state.centerIntensity!==undefined&&Number.isFinite(state.centerIntensity)){
+      return [{id:'wave-optics-eq',label:'理想平行接触 · 相移决定均匀亮暗',
+        latex:'h(x)\\equiv0,\\quad I/I_0=\\cos^2(\\delta/2)',
+        substitutedLatex:'\\begin{gathered}\\alpha=0,\\quad\\delta='+phase+',\\quad I/I_0='+state.centerIntensity.toFixed(2)+
+          '\\\\\\text{无有限条纹间距}\\end{gathered}'}];
+    }
     if(p.mode==='thin-film-wedge')return [{id:'wave-optics-eq',label:'近法线、等幅双束反射 · 远离缺陷的条纹间距',latex:'I/I_0=\\cos^2(2\\pi nh/\\lambda+\\delta/2)',substitutedLatex:m.wedgeSpacingMm===undefined?'\\alpha=0,\\quad \\Delta x\\text{ undefined}':'\\Delta x='+m.wedgeSpacingMm.toFixed(4)+'\\,\\mathrm{mm},\\quad \\delta='+phase}];
     if(p.mode==='newtons-rings')return [{id:'wave-optics-eq',label:'球面精确弓高 · 近法线双束反射',latex:'\\begin{gathered}r_1=\\sqrt{2Rh_1-h_1^2}\\\\h_1=\\frac{\\lambda}{'+(p.halfWaveLoss?'2':'4')+'n}\\end{gathered}',substitutedLatex:m.newtonR1Mm===undefined?'r_1\\text{ undefined}':'r_1='+m.newtonR1Mm.toFixed(5)+'\\,\\mathrm{mm},\\quad \\delta='+phase}];
     return [{id:'wave-optics-eq',label:!m.gratingValid?'几何无效：d<a，不求光强':p.slitCountN===1?'单缝 · 无光栅级次':'夫琅禾费远场 · 缺级为两整数条件重合',latex:p.slitCountN===1?'I/I_0=(\\sin\\beta/\\beta)^2':'\\begin{aligned}I/I_0&=(\\sin\\beta/\\beta)^2\\\\&\\quad\\times(\\sin N\\gamma/(N\\sin\\gamma))^2\\end{aligned}',substitutedLatex:!m.gratingValid?'d<a':p.slitCountN===1?'N=1':('d/a='+m.missingOrder!.toFixed(3)+',\\quad k_{\\max}='+m.gratingMaxOrder)}];

@@ -1,0 +1,54 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "builder-mechanics-lab",
+  "preset": "incline-slide-impact",
+  "before": 81,
+  "after": 82,
+  "eligible": 258,
+  "remaining": 176,
+  "candidate": "6817472ceaf7ea735c66ba331fd99214270f601c",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47420750442/artifacts/15887480029",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47421685618/artifacts/15890270184",
+    "Actual studio/direct, generated third Story and real origin file. Named selection behavior documented after explicit mode switch."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47423533951/artifacts/15888223272",
+    "Trusted pointer moved onto actual mass marker. Compact retained 11 CSS px; 1920/2560/UHD actual idle 12/14/18 CSS px, 19 hover UHD, dark paper numeric ink and original speed/physical geometry. Native pair/body/mass clear ≥6px at larger actual paused views. Real UHD idle and hover originals visually inspected."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47182145661/artifacts/15763237182",
+    "Independent acceleration 4.47564755 m/s², early residual ≤0.001040 m. Native velocity/transfer bracket 1.250000→1.266667 s, v₁=4.179956→2.508444, v₂=0→1.10; subsequent reversal and target progression. Does not claim an instantaneous discrete event or apply the ideal isolated-pair formula."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47197292972/artifacts/15771605434",
+    "Independently unpacked and decoded genuine VP8 41 frames at 944×582, examined six actual frames; shows acceleration, transfer and separation. Negative rounded zero visible in historic clip only, corrected and checked in exact later native stills. No repeat of unaffected dynamics."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47421685618/artifacts/15890270184",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47421789025/artifacts/15890135341",
+    "Real Story 3 intact at compact and UHD, actual SVG before/after separation, after real transfer, and genuine downloaded TikZ uses the two physical ~30° inclines; TeX renderer and physical printing NOT_RUN."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47422155087/artifacts/15888551479",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47420750442/artifacts/15887480029",
+    "Real views, mass dial/angle, Ground→COM and reset, layer OFF changes and ON raw exact bitmap, paused Step 1/60 was captured with synchronized two true points, dual m/s/J switches, true 3.600m ruler and 30.0° gauge. In-use gauge popup transient overlays target corner but leaves teaching labels/line intact."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47421685618/artifacts/15890270184",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47423533951/artifacts/15888223272",
+    "Actual offline file 2,495,503 B includes platform-independent Step, fixed 0.00 and earlier validated Reset/Reload with zero HTTP. Latest Stage ink branch is Web-only, exact offline source unchanged. Neutral beyond tested stock inclines; no changed solver, loader, handle position/area, angle, timing or mass. Full cross-theme/device/BYOK/L3 not signed."
+  ],
+  "raw": {
+    "massZip": "5b59c872bc22327db0bb363f50f6897dc975562bb908e490eb885b0a6a6b29f6",
+    "originalHover": "5eb55d7a984aaa2b8b9137368029d3f8bf1a56e822c5953fea9cc5c648f58f74",
+    "controlsZip": "7887e2e95471384686f7e40082e69f4922f54fc0265393c838c5d2b4852778ff",
+    "motionWebM": "d8fe77442469eb7680484c969690029abe35e542d65f9ad63e793a16f7692bae"
+  },
+  "notRun": [
+    "actual GPU/iPad/projector",
+    "real BYOK",
+    "physical print/TeX execution",
+    "whole-product final L3"
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "review": "SCOPED_M03_STOCK_WEDGE_STORY_VISUAL_AND_CAMERA_FIX_NOT_STRICT",
+  "relatedBaseline": "docs/v4-m03-dot-wedge-story-hud-baseline.json",
+  "run": 47395066947,
+  "activation": "7e3f7fdf270464434097f05a1184456452800dbd",
+  "srcStage": "e8aaf89d7a1ef2d863097cbcfa0f82b59b1c85a9",
+  "rawArtifact": 15871848082,
+  "rawArchiveSha256": "358a872c47435dc568c25c567cb5daaa13d7408dc63382dd13c137bf564bdc2b",
+  "sealedDistArtifact": 15872238610,
+  "distArchiveSha256": "28c512218391e95bd1ae408c59de62d9f432bbfd67b7fdcff299d761fe69e491",
+  "distContentSha256": "1bfd24c82ecf3ce3fed71620fce82428da8930de0f605bfb74c3f1049aa3902a",
+  "caseReadback": [
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "theme": "chalkboard",
+      "sha256": "48a23b5b48aacfdf54032e10612a6580615560e274261e5f4a3c75f78680c667",
+      "panel": {
+        "l": 668.2151713536052,
+        "r": 898.1974776620907,
+        "t": 2.033493990974364,
+        "b": 513.7441255273545
+      },
+      "formula": {
+        "l": 936,
+        "r": 1256,
+        "t": 24,
+        "b": 255.03125
+      },
+      "labelFont": "600 13px system-ui, \"Noto Sans CJK SC\", sans-serif",
+      "physicalState": {
+        "t": 0,
+        "mode": "wedge-rod",
+        "speedA": 2,
+        "speedB": 1.5071081002055884,
+        "angleDeg": 37,
+        "projSpeedDiff": 0,
+        "geometryResidualM": 0,
+        "terminal": 0,
+        "xA": 0,
+        "yA": 0,
+        "xB": 1.5,
+        "yB": 0.3767770250513971,
+        "vAx": 2,
+        "vAy": 0,
+        "vBx": 0,
+        "vBy": 1.5071081002055884,
+        "projection1": 1.2036300463040965,
+        "target1": 1.2036300463040965,
+        "projection2": 1.2036300463040965,
+        "target2": 1.2036300463040965
+      },
+      "return": {
+        "progress": "2/4",
+        "mode": "ladder-wall",
+        "time": 0
+      },
+      "manual": null
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "theme": "projector",
+      "sha256": "e86a810e796f9d42ce281851dad36fc6181d6c196b8e5b327baf30da4ae7588f",
+      "panel": {
+        "l": 1024.577551958845,
+        "r": 1372.6747741810673,
+        "t": 113.68206018518515,
+        "b": 888.1983796296297
+      },
+      "formula": {
+        "l": 1454.40625,
+        "r": 1896,
+        "t": 24,
+        "b": 361.65625
+      },
+      "labelFont": "600 13px system-ui, \"Noto Sans CJK SC\", sans-serif",
+      "physicalState": {
+        "t": 0,
+        "mode": "wedge-rod",
+        "speedA": 2,
+        "speedB": 1.5071081002055884,
+        "angleDeg": 37,
+        "projSpeedDiff": 0,
+        "geometryResidualM": 0,
+        "terminal": 0,
+        "xA": 0,
+        "yA": 0,
+        "xB": 1.5,
+        "yB": 0.3767770250513971,
+        "vAx": 2,
+        "vAy": 0,
+        "vBx": 0,
+        "vBy": 1.5071081002055884,
+        "projection1": 1.2036300463040965,
+        "target1": 1.2036300463040965,
+        "projection2": 1.2036300463040965,
+        "target2": 1.2036300463040965
+      },
+      "return": {
+        "progress": "2/4",
+        "mode": "ladder-wall",
+        "time": 0
+      },
+      "manual": null
+    },
+    {
+      "size": [
+        3840,
+        2160
+      ],
+      "theme": "projector",
+      "sha256": "5a3f8c70c93b84db176b4f2cbfec0bee87e9a11e94cffc4c0672dc8f96448064",
+      "panel": {
+        "l": 2150.2429605765988,
+        "r": 2934.8569991954405,
+        "t": 167.17578187562663,
+        "b": 1912.9420178025496
+      },
+      "formula": {
+        "l": 2971.203125,
+        "r": 3816,
+        "t": 24,
+        "b": 509.34375
+      },
+      "labelFont": "600 20px system-ui, \"Noto Sans CJK SC\", sans-serif",
+      "physicalState": {
+        "t": 0,
+        "mode": "wedge-rod",
+        "speedA": 2,
+        "speedB": 1.5071081002055884,
+        "angleDeg": 37,
+        "projSpeedDiff": 0,
+        "geometryResidualM": 0,
+        "terminal": 0,
+        "xA": 0,
+        "yA": 0,
+        "xB": 1.5,
+        "yB": 0.3767770250513971,
+        "vAx": 2,
+        "vAy": 0,
+        "vBx": 0,
+        "vBy": 1.5071081002055884,
+        "projection1": 1.2036300463040965,
+        "target1": 1.2036300463040965,
+        "projection2": 1.2036300463040965,
+        "target2": 1.2036300463040965
+      },
+      "return": {
+        "progress": "2/4",
+        "mode": "ladder-wall",
+        "time": 0
+      },
+      "manual": {
+        "before": {
+          "width": 3840,
+          "height": 1968,
+          "scale": 0.8979607442547857,
+          "offsetX": -1373.4238895806566,
+          "offsetY": 597.9425839128603
+        },
+        "applied": {
+          "width": 3840,
+          "height": 1968,
+          "scale": 1.00571603356536,
+          "offsetX": -1402.8747563303355,
+          "offsetY": 679.7756939824036
+        },
+        "held": {
+          "width": 3840,
+          "height": 1968,
+          "scale": 1.00571603356536,
+          "offsetX": -1402.8747563303355,
+          "offsetY": 679.7756939824036
+        }
+      }
+    }
+  ],
+  "scope": "Camera-free generated stock Ground only (wide wedge ≥1600px landscape; exact preset plus previous ladder). Wedge 1280 is byte-identical; real Story2 return matches exact prior viewport/physics, and real wheel remains applied. Authored camera and manual view excluded. No solver, plugin, stylesheet, optics, other interface or engine source changed.",
+  "visualAt4K": "Panel top −137.16→+167.18 CSS px; all three titles present, upper cyan and tangential arrow restored, same 37°/2 m/s/.0 s physical output; formula clearance 36.35 CSS px; 1920 projector clearance 81.73 CSS px. Review limited to stock Story3.",
+  "remaining": {
+    "exportCaption": "Luna A owner, real export separate hold",
+    "strictPending": true,
+    "hardware": "NOT_RUN"
+  },
+  "globalStrictPromotions": 0
+}

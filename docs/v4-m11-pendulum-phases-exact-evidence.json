@@ -1,0 +1,172 @@
+{
+  "harnessSource": "f81806bceca49b1b4e43c3ef19093a66d3bfbaf8",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "buildArtifact": 15722203505,
+  "buildArchiveSha256": "cab850cec10dab80786748522a22bf5bce3f5aaea54168934d183302754180ae",
+  "run": 47119412706,
+  "artifact": 15727461890,
+  "archiveSha256": "b09b6b9c01f98432bd8e9fed31e3c3dd834956675458e577482e805a89b9a7a2",
+  "reportSha256": "23e925c866206440678aa4d5bc659e58a7528cd414e31f93a23f044f83cafeee",
+  "imageSize": [
+    1440,
+    900
+  ],
+  "photos": {
+    "small-angle-pendulum-reference-1.png": "4b03a53eee6220bb2bda140817648a57a9a7dfb276e93657c037f1ed621c5389",
+    "small-angle-pendulum-reference-2.png": "f972c10a23a7cc29ff8bdba1cfa6dbd8a1dd601033dca30098c28790455b674e",
+    "small-angle-pendulum-reference-3.png": "87cc4d7f4207de01a64a9ffae5bd24b7d3ddc25a3e1c2e8e4dca62f3bdd1b699",
+    "small-angle-pendulum-reference-4.png": "988f16d3cf1c60c4537b38c39582e287497635ec5a3a7140ce13e4e2d60cbc3d",
+    "small-angle-pendulum-reference-full.png": "acea2f7810914cbbd44c1c99d482795027f8247affad998bd9242a1c00e75dbc",
+    "large-angle-nonisochronous-1.png": "b5570767594f52a5b9ade1a885b2fa9c2a55e83cfd5866ce6970619ad5f52ab5",
+    "large-angle-nonisochronous-2.png": "083a8135f7178be182fd27d8a0d88b45bd55f696bf965ba32f49a6d4c20527d2",
+    "large-angle-nonisochronous-3.png": "bfd67e76682403eba05a24a81dba6dbcf9c162b6afe593c8f42dcf20b319b5f7",
+    "large-angle-nonisochronous-4.png": "fcf3998c0807fbaec4bb09e90c5b1b4ed5e213785b95e9a92fbbb3b2b4401a9b",
+    "large-angle-nonisochronous-full.png": "9a5ae52a817f241dddb4bad8b00f308de93b55320bacf7939d04f30507f84692",
+    "damped-phase-spiral-1.png": "b7aab357cbc24fd49fa22e0b9309673043097904293429a39a824334a4ed015e",
+    "damped-phase-spiral-2.png": "237c31a06a850aae149bbb2a3b7dd707581097aadfdd20ff8b7a8248319efe3c",
+    "damped-phase-spiral-3.png": "89258d83aee9878c457e8c26ecc6bbaf7bb10ce2f9afa243a873ce71df5787da",
+    "damped-phase-spiral-4.png": "16321a47ac0ba1851a55f6838d25566c9d953b3cd3b88cd675f21506c973b2ea",
+    "damped-phase-spiral-full.png": "09193388c4ab185a54bb1fa16bfd22baaa69b396d220bf654edbb033df355390",
+    "forced-resonance-peak-1.png": "a173a4d180a13a629bca363644e3977207addbe1659eff87d4ab50971dbcdca0",
+    "forced-resonance-peak-2.png": "412ba172c682bbd61807c5efed08d0abdb23d8198bf13536e098161d5fa08f2c",
+    "forced-resonance-peak-3.png": "f6f45697af8c79424715ab455449ab369f0d1708aa4e713aa3e6969c588323f5",
+    "forced-resonance-peak-4.png": "25e27b16961acc8b1b2c2d85f5d70f5ff3f776dc86fab024574a9889d648a7dd",
+    "forced-resonance-peak-full.png": "56b66f27802e7d0a4ca529cadbc04b23836670038a31892f8ace28f94c9cf2eb",
+    "zero-angle-equilibrium-1.png": "b88dadf8c9f0f5f9c699abc3a7fcc3d250fb3ba8ffcbce36d6fd7ef1e473ec25",
+    "zero-angle-equilibrium-2.png": "bf19cfaf9e65c19c332122cfc40bebd32fcb72eaf79f4917bdda7eb5c5333b05",
+    "zero-angle-equilibrium-3.png": "38239fdde9235bb21cdb0981e8d7e8edc0bdc356ff7f77c5e7a5036f8dce6324",
+    "zero-angle-equilibrium-full.png": "0cfa8fb2db9658da8f878a8c824811f6a96f4b079e9e53350dacfc179cb627e0",
+    "undamped-resonance-1.png": "7679be890d14ca1f467aaff0ae34975167ce7e4cde3f97a24e00e6fb34e038f7",
+    "undamped-resonance-2.png": "fd0f25ce9fbd5ca6a851e9a2113339ed5a4c80dac870725cfc55058881018b89",
+    "undamped-resonance-3.png": "e24d54f13ecef922f94839f67388a57aa4eb77fc8d8ec7bb3be9f68499db13b0",
+    "undamped-resonance-4.png": "a624fd6b6aa226c7ef1c2b4bd22681d102373fd240ad4be810a45ea8a0066d50",
+    "undamped-resonance-full.png": "48f6ca1e4590a387b863ecc36cb3390a7f1fa2edee12fe416b402773f03cbea3"
+  },
+  "cases": {
+    "small-angle-pendulum-reference": {
+      "sampleCount": 242,
+      "zeroTimeBrackets": [
+        [
+          1.495833333333355,
+          1.5125000000000226
+        ],
+        [
+          3.5124999999999607,
+          3.5291666666666264
+        ]
+      ],
+      "theoreticalPeriod": 2.007242782463844,
+      "smallAnglePeriod": 2.007089923154493,
+      "checkpointTimes": [
+        0.5624999999999987,
+        1.6125000000000276,
+        2.662500000000009,
+        4.0791666666665956
+      ]
+    },
+    "large-angle-nonisochronous": {
+      "sampleCount": 293,
+      "zeroTimeBrackets": [
+        [
+          1.762500000000035,
+          1.7791666666667025
+        ],
+        [
+          4.129166666666593,
+          4.145833333333258
+        ]
+      ],
+      "theoreticalPeriod": 2.3595589731466053,
+      "smallAnglePeriod": 2.1986568517060525,
+      "checkpointTimes": [
+        0.666666666666665,
+        1.8791666666667075,
+        3.0458333333333205,
+        4.87916666666655
+      ]
+    },
+    "damped-phase-spiral": {
+      "sampleCount": 319,
+      "zeroTimeBrackets": [
+        [
+          1.5791666666666926,
+          1.600000000000027
+        ],
+        [
+          3.612499999999955,
+          3.6291666666666207
+        ]
+      ],
+      "theoreticalPeriod": null,
+      "smallAnglePeriod": 2.007089923154493,
+      "checkpointTimes": [
+        0.6999999999999982,
+        1.8791666666667075,
+        3.145833333333315,
+        5.295833333333193
+      ]
+    },
+    "forced-resonance-peak": {
+      "sampleCount": 322,
+      "zeroTimeBrackets": [
+        [
+          1.9791666666667125,
+          1.99583333333338
+        ],
+        [
+          4.045833333333264,
+          4.06249999999993
+        ]
+      ],
+      "theoreticalPeriod": null,
+      "smallAnglePeriod": 2.007089923154493,
+      "checkpointTimes": [
+        0.5999999999999985,
+        1.6458333333333626,
+        3.379166666666635,
+        5.34583333333319
+      ]
+    },
+    "zero-angle-equilibrium": {
+      "sampleCount": 148,
+      "zeroTimeBrackets": [],
+      "theoreticalPeriod": null,
+      "smallAnglePeriod": 2.007089923154493,
+      "checkpointTimes": [
+        0.5499999999999987,
+        1.133333333333337,
+        2.4458333333333546
+      ]
+    },
+    "undamped-resonance": {
+      "sampleCount": 321,
+      "zeroTimeBrackets": [
+        [
+          2.0958333333333745,
+          2.1125000000000402
+        ],
+        [
+          4.195833333333256,
+          4.212499999999921
+        ]
+      ],
+      "theoreticalPeriod": null,
+      "smallAnglePeriod": 2.0943951023931953,
+      "checkpointTimes": [
+        0.5791666666666653,
+        1.7458333333333675,
+        3.2958333333333063,
+        5.34583333333319
+      ]
+    }
+  },
+  "limits": [
+    "Directed checks only, no actual projection or strict visual sign-off."
+  ]
+}

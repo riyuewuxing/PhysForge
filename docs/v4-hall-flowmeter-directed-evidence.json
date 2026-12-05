@@ -1,0 +1,703 @@
+{
+  "run": 47197293388,
+  "artifactId": 15771225535,
+  "archiveSha256": "ee4cc7d79b6d36ef6a79f62806527e2570ddf42a027db29f7639f96cc0fe307b",
+  "exactPNGCount": 5,
+  "scopeNotes": "0.2 T minimum supported field, NOT a B=0 test. Hall parameter d UI rounds 0.0005 m to display 0.00 m; input raw 0.0005 m and signed derived mV checks are valid, visible unit formatting is a separate presentation HOLD. No strict promotion.",
+  "reportSha256": "eb1cf453192fbc058879019429238b18edc956035cde846492cff2aa146256cc",
+  "receiptHashes": {
+    "hall-electron-vs-hole--electron--1920x1080.png": "b542756aa5801783a0113562ee2595fa4e3b97a6e07bb9341c9ae7cafe75f19e",
+    "hall-electron-vs-hole--hole--1920x1080.png": "66151583d995c16fae3d9932db6dc12b572f61cecd28e0756c57bb57440c9b92",
+    "flowmeter-open-circuit--baseline--1920x1080.png": "1ce7e127e6db33a41071cb617ce6fdae5c18bc655bd6ef29bfa43aaa646e2869",
+    "flowmeter-open-circuit--minimum-supported-field--1920x1080.png": "3ecd0ed18a82f3cf8aeb9765a156c37b6169599573b8fe3ac49a0f59a4691e1d",
+    "flowmeter-open-circuit--restored--1920x1080.png": "6c0d6836ead5f825b885230f32d4a39c6738e6515d44537cb471bcfb53b4ee3b",
+    "report.json": "eb1cf453192fbc058879019429238b18edc956035cde846492cff2aa146256cc"
+  },
+  "source": "87128626c6bd16d95ea96a70a3eb592bbde80b59",
+  "product": "386f546add0c86d5c335a25cff81be365bcf784f",
+  "scriptSha256": "2388b15b93f106730d1608cc67f1994ae630e074b38d857a31b51a1a688e31f5",
+  "build": {
+    "source": "386f546add0c86d5c335a25cff81be365bcf784f",
+    "run": "47196392188",
+    "indexSha256": "975f5c5c2773de88fb0b9d415d6287186a23abe54e187cd40d25ad0f19ec42a4",
+    "distSha256": "e5a9957ee7871d9cc299b4960677e7566f826fbb2deb6a64f231a5b798c59d9e",
+    "entryGzipBytes": 332591
+  },
+  "browser": "158.0.8127.88",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "locale": "zh-CN",
+  "scope": "Two named 2D workbench preset directional checks only. Not continuous-animation, strict visual, whole-module, or real-device qualification.",
+  "observation": "Native Canvas calls and original browser screenshots, not simulated solver state; physical signs derived independently.",
+  "rows": [
+    {
+      "preset": "hall-electron-vs-hole",
+      "device": "hall-sensor",
+      "status": "DIRECTIONAL_BROWSER_PASS",
+      "observations": [
+        {
+          "phase": "electron",
+          "paint": {
+            "serial": 3,
+            "canvas": [
+              1862,
+              1018
+            ],
+            "hud": {
+              "text": "I → · 电子漂移 ← · U=V下−V上=-14.9796 mV · 下− / 上+ · 示意慢放",
+              "pixel": {
+                "x": 931,
+                "y": 46
+              },
+              "font": "11px system-ui, sans-serif"
+            },
+            "arrows": [
+              {
+                "text": "I",
+                "pixel": {
+                  "x": 782.8199999999999,
+                  "y": 667.1376
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 549.6024,
+                  "y": 675.1376
+                },
+                "tip": {
+                  "x": 1004.0376,
+                  "y": 675.1376
+                },
+                "wingA": {
+                  "x": 996.8340231811786,
+                  "y": 678.6173242728898
+                },
+                "wingB": {
+                  "x": 996.8340231811786,
+                  "y": 671.6578757271102
+                },
+                "color": "#4ade80"
+              },
+              {
+                "text": "电子漂移",
+                "pixel": {
+                  "x": 782.8199999999999,
+                  "y": 501
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 894.0935999999999,
+                  "y": 509
+                },
+                "tip": {
+                  "x": 659.5464,
+                  "y": 509
+                },
+                "wingA": {
+                  "x": 666.7499768188213,
+                  "y": 505.5202757271102
+                },
+                "wingB": {
+                  "x": 666.7499768188213,
+                  "y": 512.4797242728898
+                },
+                "color": "#a7f3d0"
+              },
+              {
+                "text": "E_H",
+                "pixel": {
+                  "x": 667.9896,
+                  "y": 501
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 661.9896,
+                  "y": 477.2384
+                },
+                "tip": {
+                  "x": 661.9896,
+                  "y": 540.7616
+                },
+                "wingA": {
+                  "x": 658.5098757271102,
+                  "y": 533.5580231811787
+                },
+                "wingB": {
+                  "x": 665.4693242728898,
+                  "y": 533.5580231811787
+                },
+                "color": "#fbbf24"
+              },
+              {
+                "text": "F洛",
+                "pixel": {
+                  "x": 936.7416,
+                  "y": 501
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 930.7416,
+                  "y": 477.2384
+                },
+                "tip": {
+                  "x": 930.7416,
+                  "y": 540.7616
+                },
+                "wingA": {
+                  "x": 927.2618757271101,
+                  "y": 533.5580231811787
+                },
+                "wingB": {
+                  "x": 934.2213242728898,
+                  "y": 533.5580231811787
+                },
+                "color": "#fb7185"
+              }
+            ],
+            "terminals": [
+              {
+                "text": "上 ＋",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 386.84000000000003
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              },
+              {
+                "text": "下 −",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 623.8304
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              }
+            ]
+          },
+          "values": {
+            "voltageMv": -14.9796
+          },
+          "controls": {
+            "carrier": "electron",
+            "B": {
+              "value": 0.8,
+              "min": 0.2,
+              "max": 4,
+              "step": 0.1,
+              "readout": "0.8 T"
+            },
+            "I": {
+              "value": 3,
+              "min": 0.5,
+              "max": 8,
+              "step": 0.5,
+              "readout": "3.0 A"
+            },
+            "n": {
+              "value": 2.01e+24,
+              "min": 1e+22,
+              "max": 1e+26,
+              "step": 1e+23,
+              "readout": "2e+24 /m³"
+            },
+            "d": {
+              "value": 0.0005,
+              "min": 0.0002,
+              "max": 0.003,
+              "step": 0.0001,
+              "readout": "0.00 m"
+            }
+          },
+          "file": "hall-electron-vs-hole--electron--1920x1080.png",
+          "sha256": "b542756aa5801783a0113562ee2595fa4e3b97a6e07bb9341c9ae7cafe75f19e"
+        },
+        {
+          "phase": "hole",
+          "paint": {
+            "serial": 4,
+            "canvas": [
+              1862,
+              1018
+            ],
+            "hud": {
+              "text": "I → · 空穴漂移 → · U=V下−V上=14.9796 mV · 下+ / 上− · 示意慢放",
+              "pixel": {
+                "x": 931,
+                "y": 46
+              },
+              "font": "11px system-ui, sans-serif"
+            },
+            "arrows": [
+              {
+                "text": "I",
+                "pixel": {
+                  "x": 782.8199999999999,
+                  "y": 667.1376
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 549.6024,
+                  "y": 675.1376
+                },
+                "tip": {
+                  "x": 1004.0376,
+                  "y": 675.1376
+                },
+                "wingA": {
+                  "x": 996.8340231811786,
+                  "y": 678.6173242728898
+                },
+                "wingB": {
+                  "x": 996.8340231811786,
+                  "y": 671.6578757271102
+                },
+                "color": "#4ade80"
+              },
+              {
+                "text": "空穴漂移",
+                "pixel": {
+                  "x": 782.8199999999999,
+                  "y": 501
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 659.5464,
+                  "y": 509
+                },
+                "tip": {
+                  "x": 894.0935999999999,
+                  "y": 509
+                },
+                "wingA": {
+                  "x": 886.8900231811785,
+                  "y": 512.4797242728898
+                },
+                "wingB": {
+                  "x": 886.8900231811785,
+                  "y": 505.5202757271102
+                },
+                "color": "#a7f3d0"
+              },
+              {
+                "text": "E_H",
+                "pixel": {
+                  "x": 667.9896,
+                  "y": 501
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 661.9896,
+                  "y": 540.7616
+                },
+                "tip": {
+                  "x": 661.9896,
+                  "y": 477.2384
+                },
+                "wingA": {
+                  "x": 665.4693242728898,
+                  "y": 484.44197681882144
+                },
+                "wingB": {
+                  "x": 658.5098757271102,
+                  "y": 484.44197681882144
+                },
+                "color": "#fbbf24"
+              },
+              {
+                "text": "F洛",
+                "pixel": {
+                  "x": 936.7416,
+                  "y": 501
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 930.7416,
+                  "y": 477.2384
+                },
+                "tip": {
+                  "x": 930.7416,
+                  "y": 540.7616
+                },
+                "wingA": {
+                  "x": 927.2618757271101,
+                  "y": 533.5580231811787
+                },
+                "wingB": {
+                  "x": 934.2213242728898,
+                  "y": 533.5580231811787
+                },
+                "color": "#fb7185"
+              }
+            ],
+            "terminals": [
+              {
+                "text": "上 −",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 386.84000000000003
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              },
+              {
+                "text": "下 ＋",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 623.8304
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              }
+            ]
+          },
+          "values": {
+            "voltageMv": 14.9796
+          },
+          "controls": {
+            "carrier": "hole",
+            "B": {
+              "value": 0.8,
+              "min": 0.2,
+              "max": 4,
+              "step": 0.1,
+              "readout": "0.8 T"
+            },
+            "I": {
+              "value": 3,
+              "min": 0.5,
+              "max": 8,
+              "step": 0.5,
+              "readout": "3.0 A"
+            },
+            "n": {
+              "value": 2.01e+24,
+              "min": 1e+22,
+              "max": 1e+26,
+              "step": 1e+23,
+              "readout": "2e+24 /m³"
+            },
+            "d": {
+              "value": 0.0005,
+              "min": 0.0002,
+              "max": 0.003,
+              "step": 0.0001,
+              "readout": "0.00 m"
+            }
+          },
+          "file": "hall-electron-vs-hole--hole--1920x1080.png",
+          "sha256": "66151583d995c16fae3d9932db6dc12b572f61cecd28e0756c57bb57440c9b92"
+        }
+      ],
+      "errors": [],
+      "selectedPreset": "hall-electron-vs-hole",
+      "oracle": {
+        "I": 3,
+        "B": 0.8,
+        "n": 2e+24,
+        "d": 0.0005,
+        "elementaryChargeC": 1.602176634e-19,
+        "absVoltageMv": 14.97962177870583,
+        "convention": "x right, y up, B=+Bz; I=n q v_x w d. q(E+v×B)=0 gives E_y=v_x B; U=V_lower−V_upper=E_y w=IB/(n q d).",
+        "expected": "I right; electron drifts left, E down, lower−/upper+; hole drifts right, E up, lower+/upper−. Magnetic force down for both.",
+        "limit": "Schematic drift direction only, not microscopic speed, timing, or absolute electrode potentials."
+      }
+    },
+    {
+      "preset": "flowmeter-open-circuit",
+      "device": "em-flowmeter",
+      "status": "DIRECTIONAL_BROWSER_PASS",
+      "observations": [
+        {
+          "phase": "baseline",
+          "paint": {
+            "serial": 3,
+            "canvas": [
+              1862,
+              1018
+            ],
+            "hud": {
+              "text": "开路 U=V下−V上=20.000 V · Q=3.142e+0 m³/s · 下+ / 上− · 示意慢放",
+              "pixel": {
+                "x": 931,
+                "y": 46
+              },
+              "font": "11px system-ui, sans-serif"
+            },
+            "arrows": [
+              {
+                "text": "v",
+                "pixel": {
+                  "x": 782.8199999999999,
+                  "y": 501
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 520.284,
+                  "y": 509
+                },
+                "tip": {
+                  "x": 1033.356,
+                  "y": 509
+                },
+                "wingA": {
+                  "x": 1026.1524231811786,
+                  "y": 512.4797242728898
+                },
+                "wingB": {
+                  "x": 1026.1524231811786,
+                  "y": 505.5202757271102
+                },
+                "color": "#a7f3d0"
+              }
+            ],
+            "terminals": [
+              {
+                "text": "上 −",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 374.624
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              },
+              {
+                "text": "下 ＋",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 636.0464
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              }
+            ]
+          },
+          "values": {
+            "voltageV": 20,
+            "volumeRateM3ps": 3.142
+          },
+          "controls": {
+            "B": {
+              "value": 1,
+              "min": 0.2,
+              "max": 4,
+              "step": 0.1,
+              "readout": "1.0 T"
+            },
+            "D": {
+              "value": 0.2,
+              "min": 0.05,
+              "max": 0.6,
+              "step": 0.05,
+              "readout": "0.20 m"
+            },
+            "v": {
+              "value": 100,
+              "min": 100,
+              "max": 400000,
+              "step": 500,
+              "readout": "100.0 m/s"
+            }
+          },
+          "file": "flowmeter-open-circuit--baseline--1920x1080.png",
+          "sha256": "1ce7e127e6db33a41071cb617ce6fdae5c18bc655bd6ef29bfa43aaa646e2869"
+        },
+        {
+          "phase": "minimum-supported-field",
+          "paint": {
+            "serial": 4,
+            "canvas": [
+              1862,
+              1018
+            ],
+            "hud": {
+              "text": "开路 U=V下−V上=4.000 V · Q=3.142e+0 m³/s · 下+ / 上− · 示意慢放",
+              "pixel": {
+                "x": 931,
+                "y": 46
+              },
+              "font": "11px system-ui, sans-serif"
+            },
+            "arrows": [
+              {
+                "text": "v",
+                "pixel": {
+                  "x": 782.8199999999999,
+                  "y": 501
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 520.284,
+                  "y": 509
+                },
+                "tip": {
+                  "x": 1033.356,
+                  "y": 509
+                },
+                "wingA": {
+                  "x": 1026.1524231811786,
+                  "y": 512.4797242728898
+                },
+                "wingB": {
+                  "x": 1026.1524231811786,
+                  "y": 505.5202757271102
+                },
+                "color": "#a7f3d0"
+              }
+            ],
+            "terminals": [
+              {
+                "text": "上 −",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 374.624
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              },
+              {
+                "text": "下 ＋",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 636.0464
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              }
+            ]
+          },
+          "values": {
+            "voltageV": 4,
+            "volumeRateM3ps": 3.142
+          },
+          "controls": {
+            "B": {
+              "value": 0.2,
+              "min": 0.2,
+              "max": 4,
+              "step": 0.1,
+              "readout": "0.2 T"
+            },
+            "D": {
+              "value": 0.2,
+              "min": 0.05,
+              "max": 0.6,
+              "step": 0.05,
+              "readout": "0.20 m"
+            },
+            "v": {
+              "value": 100,
+              "min": 100,
+              "max": 400000,
+              "step": 500,
+              "readout": "100.0 m/s"
+            }
+          },
+          "file": "flowmeter-open-circuit--minimum-supported-field--1920x1080.png",
+          "sha256": "3ecd0ed18a82f3cf8aeb9765a156c37b6169599573b8fe3ac49a0f59a4691e1d"
+        },
+        {
+          "phase": "restored",
+          "paint": {
+            "serial": 12,
+            "canvas": [
+              1862,
+              1018
+            ],
+            "hud": {
+              "text": "开路 U=V下−V上=20.000 V · Q=3.142e+0 m³/s · 下+ / 上− · 示意慢放",
+              "pixel": {
+                "x": 931,
+                "y": 46
+              },
+              "font": "11px system-ui, sans-serif"
+            },
+            "arrows": [
+              {
+                "text": "v",
+                "pixel": {
+                  "x": 782.8199999999999,
+                  "y": 501
+                },
+                "font": "600 12px system-ui, sans-serif",
+                "start": {
+                  "x": 520.284,
+                  "y": 509
+                },
+                "tip": {
+                  "x": 1033.356,
+                  "y": 509
+                },
+                "wingA": {
+                  "x": 1026.1524231811786,
+                  "y": 512.4797242728898
+                },
+                "wingB": {
+                  "x": 1026.1524231811786,
+                  "y": 505.5202757271102
+                },
+                "color": "#a7f3d0"
+              }
+            ],
+            "terminals": [
+              {
+                "text": "上 −",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 374.624
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              },
+              {
+                "text": "下 ＋",
+                "pixel": {
+                  "x": 891.6504,
+                  "y": 636.0464
+                },
+                "font": "bold 14px system-ui, sans-serif"
+              }
+            ]
+          },
+          "values": {
+            "voltageV": 20,
+            "volumeRateM3ps": 3.142
+          },
+          "controls": {
+            "B": {
+              "value": 1,
+              "min": 0.2,
+              "max": 4,
+              "step": 0.1,
+              "readout": "1.0 T"
+            },
+            "D": {
+              "value": 0.2,
+              "min": 0.05,
+              "max": 0.6,
+              "step": 0.05,
+              "readout": "0.20 m"
+            },
+            "v": {
+              "value": 100,
+              "min": 100,
+              "max": 400000,
+              "step": 500,
+              "readout": "100.0 m/s"
+            }
+          },
+          "file": "flowmeter-open-circuit--restored--1920x1080.png",
+          "sha256": "6c0d6836ead5f825b885230f32d4a39c6738e6515d44537cb471bcfb53b4ee3b"
+        }
+      ],
+      "errors": [],
+      "selectedPreset": "flowmeter-open-circuit",
+      "oracle": {
+        "B": 1,
+        "D": 0.2,
+        "v": 100,
+        "areaM2": 0.031415926535897934,
+        "volumeRateM3ps": 3.1415926535897936,
+        "convention": "Uniform conductive flow +x, B=+Bz, effective electrode spacing D, high-resistance open circuit. Positive charges initially pushed down, negative up, so the lower electrode is higher. U=BDv and Q=vπ(D/2)².",
+        "limit": "The arrow depicts bulk flow, not separate ion trajectories. Q is calculated from area and given speed, not inferred from U at B=0. Demo parameter, not real-instrument calibration."
+      },
+      "zeroField": {
+        "status": "NOT_RUN_UI_RANGE",
+        "minimumSupportedT": 0.2
+      }
+    }
+  ],
+  "externalRequests": []
+}

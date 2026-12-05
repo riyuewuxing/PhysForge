@@ -29,7 +29,7 @@ const paramSchema: readonly ParamFieldSpec<WaveFdtdParams>[] = [
   { key: 'amplitude', kind: 'number', label: '波源振幅 A', unit: '', min: 0, max: 1.5, step: 0.1, defaultValue: 1.0 },
   { key: 'slitSepCells', kind: 'number', label: '双缝间距 d (网格)', unit: '格', min: 14, max: 52, step: 2, defaultValue: 30 },
   { key: 'slitWidthCells', kind: 'number', label: '缝宽 / 障碍半宽', unit: '格', min: 3, max: 20, step: 1, defaultValue: 5 },
-  { key: 'refractiveIndexN', kind: 'number', label: '右侧介质折射率 n', unit: '', min: 1, max: 2.5, step: 0.1, defaultValue: 1.6 }
+  { key: 'refractiveIndexN', kind: 'number', label: '右侧介质折射率 n', unit: '', min: 1, max: 2.5, step: 0.05, defaultValue: 1.6 }
 ];
 
 export const wave2dRippleFdtdPlugin = Object.assign(defineSimulationPlugin<WaveFdtdParams, WaveFdtdState>({
@@ -80,14 +80,14 @@ export const wave2dRippleFdtdPlugin = Object.assign(defineSimulationPlugin<WaveF
   formatFormulas:(s,p)=>{
     const o=computeObservables(s,p),f=(n:number|undefined,d=3)=>n===undefined?'\\text{—}':n.toFixed(d),c=p.waveSpeed,lambda=p.wavelengthCells*DX;
     const common=[{id:'fdtd-cfl',label:'实际物理步长与 CFL',latex:'r=c_0\\Delta t/\\Delta x<1/\\sqrt2',substitutedLatex:'\\begin{aligned}\\Delta t&='+s.fdtdRef.dt.toFixed(5)+'\\text{ s}\\\\r&='+s.courantNumber.toFixed(3)+'\\\\t_{\\rm field}&='+s.fieldTime.toFixed(3)+'\\text{ s}\\end{aligned}'},{id:'fdtd-screen',label:'实际时间窗内均方位移（非能流）',latex:'\\begin{gathered}\\langle u^2\\rangle_j=\\\\\\frac1N\\sum_{k=1}^N u^2(x_S,y_j,t_k)\\end{gathered}',substitutedLatex:'\\begin{aligned}N&='+s.screenAverageSamples+'\\\\\\langle u^2\\rangle_0&='+f(o.centerScreenIntensity,5)+'\\end{aligned}'}];
-    if(!s.geometry.valid)return [...common,{id:'invalid',label:'请求不可实现',latex:'a<d',substitutedLatex:'\\text{开口重叠，请调整参数}'}];
+    if(!s.geometry.valid)return [{id:'invalid',label:'双缝条件不成立，未启动求解',latex:'a<d',substitutedLatex:'\\begin{gathered}a='+s.geometry.requestedWidth+'\\text{ 格},\\quad d='+s.geometry.requestedSeparation+'\\text{ 格}\\\\\\text{开口重叠，请调整参数}\\end{gathered}'}];
     if(p.mode==='double-slit'){
       const d=s.geometry.separationCells*DX,L=(s.screenI-s.wallI)*DX,first=d>lambda?lambda/2*Math.sqrt(1+4*L*L/(d*d-lambda*lambda)):undefined;
       return [...common,{id:'fdtd-fringe',label:'理想等相位点源参考，非有限缝实测峰值',latex:'|r_2-r_1|=m\\lambda',substitutedLatex:'\\begin{aligned}d&='+d.toFixed(2)+'\\text{ m}\\\\a&='+(s.geometry.widthCells*DX).toFixed(2)+'\\text{ m}\\\\y_{1,\\rm ideal}&='+f(first)+'\\text{ m}\\end{aligned}'},{id:'paraxial',label:'仅在近轴远场的间距近似',latex:'\\Delta y\\approx L\\lambda/d',substitutedLatex:'\\Delta y_{\\rm parax}='+(L*lambda/d).toFixed(3)+'\\text{ m}'}];
     }
     if(p.mode==='refraction-prism'){
       const n=Math.max(1,p.refractiveIndexN),theta=Math.atan(.35),r=Math.asin(Math.sin(theta)/n);
-      return [...common,{id:'refraction',label:'连续斜界面 Snell 理论参考（非实测角）',latex:'\\frac{\\sin\\theta_1}{\\sin\\theta_2}=\\frac{c_1}{c_2}=n',substitutedLatex:'\\begin{aligned}c_2&='+(c/n).toFixed(3)+'\\text{ m/s}\\\\\\lambda_2&='+(lambda/n).toFixed(3)+'\\text{ m}\\\\\\theta_2&='+(r*180/Math.PI).toFixed(2)+'^\\circ\\end{aligned}'}];
+      return [...common,{id:'refraction',label:'连续斜界面 Snell 理论参考（非实测角）',latex:'\\frac{\\sin\\theta_1}{\\sin\\theta_2}=\\frac{c_1}{c_2}=n',substitutedLatex:'\\begin{aligned}c_2&='+(c/n).toFixed(3)+'\\text{ m/s}\\\\\\lambda_{2,\\rm ideal}&='+(lambda/n).toFixed(3)+'\\text{ m}\\\\\\theta_{2,\\rm ideal}&='+(r*180/Math.PI).toFixed(2)+'^\\circ\\end{aligned}'}];
     }
     return [...common,{id:'diffraction',label:'开口/障碍尺度与波长比较',latex:'a/\\lambda',substitutedLatex:'a/\\lambda='+(s.geometry.widthCells/p.wavelengthCells).toFixed(3)}];
   }

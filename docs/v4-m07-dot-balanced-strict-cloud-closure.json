@@ -1,0 +1,49 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-conical-turntable",
+  "preset": "turntable-balanced",
+  "before": 71,
+  "after": 72,
+  "eligible": 258,
+  "candidate": "0ce177121ec906f0b46195b166447379225d310b",
+  "owner": "8c27483fbb6040623d9d2a3a8b093c65eec5bba4",
+  "A": [
+    15855204623,
+    15882362242,
+    "Genuine workbench/fullscreen stock co-rotation and exact file true Step/Reset."
+  ],
+  "B": [
+    15855204623,
+    15862548730,
+    15868676371,
+    "33 exact images incl 4 stock sizes/two themes/two modes and compact DPR2; actual 4K offset control and Story dock."
+  ],
+  "C": "At Ω=4 rad/s and D=0, both centripetal requirements are 24 N. Actual T=21.060 N, fA=fB=2.940 N inward, K=25.200 J; no finite reversal/instability thresholds. Independent equations and 101 true states retain constant angular rate, length and energy.",
+  "D": [
+    15855204623,
+    "137 native VP9 decoded 1280×720 frames with max 40ms PTS spacing and 101 authentic states through 1.6625 s, over period 1.570796 s. No encoded UHD or false still/stop."
+  ],
+  "E": [
+    15868676371,
+    15880504609,
+    15882362242,
+    "4K Story and formula, actual font/force region and axis visibility. Root opened true file mixed plot and printed original; T/K actually both visible, two duplicate inner A/B glyphs removed with arrows, geometry and outer labels unchanged."
+  ],
+  "F": [
+    15843235359,
+    15862548730,
+    15882362242,
+    "Actual trusted native baseline controls including 4K radius handle, pasted scope and enter/exit+Story. Real offline true Step, scopes N/N and N/J, exact Reset, no terminal. No applicable stock 3D."
+  ],
+  "G": "No solver, threshold or force mutation; only scoped SVG duplicate label removal and presentational mixed-scope option using real values. Five other stock output SVG/IR controls remain exact. No other preset promotion.",
+  "archiveSHA": {
+    "file": "ed8d49e34ffbfaa1b7bcd91b5d33c55c8a4b0ae32423f1770a64733ba3ffd8f5",
+    "print": "bc291cfd537b7867732de03e30b47236bfc4ebb3dfae546c9c6e47c67e3156e7"
+  },
+  "notRun": [
+    "hardware",
+    "BYOK",
+    "L3",
+    "full environment without system CJK"
+  ]
+}

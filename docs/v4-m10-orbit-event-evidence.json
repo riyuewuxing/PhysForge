@@ -1,0 +1,669 @@
+{
+  "artifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/47036606662/artifacts/15686425287",
+  "archiveSHA256": "637687cdd79788f91dc3c8805669b25ba42c0133a3acb8391ca9d032c127e737",
+  "reportSHA256": "053cf8936d7aaa998c9237a646f687fb6021d74c1a03c5d7a7f254f9a2fbe600",
+  "report": {
+    "source": "ea97e13336aacd9d5f1c6a8397bbc3395337c77c",
+    "build": {
+      "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+      "run": "47031163874",
+      "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+      "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+      "entryGzipBytes": 332106
+    },
+    "browser": "158.0.8127.36",
+    "errors": [],
+    "external": [],
+    "data": {
+      "transfer": {
+        "first": {
+          "mode": "hohmann-transfer",
+          "tSim": 0,
+          "tNorm": 0,
+          "position": {
+            "x": 1,
+            "y": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 1.1881770515720091
+          },
+          "energy": -0.2941176470588236,
+          "angularMomentum": 1.1881770515720091,
+          "eccentricity": 0.4117647058823528,
+          "corotating": false,
+          "historyCount": 1,
+          "historyFirst": {
+            "x": 1,
+            "y": 0
+          },
+          "historyLast": {
+            "x": 1,
+            "y": 0
+          },
+          "sectors": [],
+          "phase": "transfer",
+          "events": [
+            {
+              "id": "hohmann-burn-1",
+              "time": 0,
+              "label": "\u8fd1\u5730\u70b9\u70b9\u706b \u0394v\u2081 \u8fdb\u5165\u970d\u66fc\u8f6c\u79fb\u692d\u5706",
+              "position": {
+                "x": 1,
+                "y": 0
+              },
+              "metrics": {
+                "deltaV1SI": 1419.974027697498
+              }
+            }
+          ],
+          "deltaV1SI": 1419.974027697498,
+          "deltaV2SI": 0,
+          "guideClosed": false
+        },
+        "pre": {
+          "mode": "hohmann-transfer",
+          "tSim": 6.829166666666599,
+          "tNorm": 6.829166666667251,
+          "position": {
+            "x": -2.398435131806094,
+            "y": 0.06645612646659851
+          },
+          "velocity": {
+            "x": -0.023310910705967334,
+            "y": -0.4947508827760157
+          },
+          "energy": -0.2941176470830511,
+          "angularMomentum": 1.188177051572002,
+          "eccentricity": 0.4117647057992994,
+          "corotating": false,
+          "historyCount": 121,
+          "historyFirst": {
+            "x": 1,
+            "y": 0
+          },
+          "historyLast": {
+            "x": -2.397438879900039,
+            "y": 0.08500558631619462
+          },
+          "sectors": [],
+          "phase": "transfer",
+          "events": [
+            {
+              "id": "hohmann-burn-1",
+              "time": 0,
+              "label": "\u8fd1\u5730\u70b9\u70b9\u706b \u0394v\u2081 \u8fdb\u5165\u970d\u66fc\u8f6c\u79fb\u692d\u5706",
+              "position": {
+                "x": 1,
+                "y": 0
+              },
+              "metrics": {
+                "deltaV1SI": 1419.974027697498
+              }
+            }
+          ],
+          "deltaV1SI": 1419.974027697498,
+          "deltaV2SI": 0,
+          "guideClosed": false
+        },
+        "post": {
+          "mode": "hohmann-transfer",
+          "tSim": 6.995833333333256,
+          "tNorm": 6.995833333333944,
+          "position": {
+            "x": -2.399908860134069,
+            "y": -0.02091557849222225
+          },
+          "velocity": {
+            "x": 0.005625394941736626,
+            "y": -0.6454727117835624
+          },
+          "energy": -0.20833333336275126,
+          "angularMomentum": 1.549193338373589,
+          "eccentricity": 3.53071608610289e-12,
+          "corotating": false,
+          "historyCount": 124,
+          "historyFirst": {
+            "x": 1,
+            "y": 0
+          },
+          "historyLast": {
+            "x": -2.3999999996611083,
+            "y": -9.78692632871269e-10
+          },
+          "sectors": [],
+          "phase": "circularized",
+          "events": [
+            {
+              "id": "hohmann-burn-1",
+              "time": 0,
+              "label": "\u8fd1\u5730\u70b9\u70b9\u706b \u0394v\u2081 \u8fdb\u5165\u970d\u66fc\u8f6c\u79fb\u692d\u5706",
+              "position": {
+                "x": 1,
+                "y": 0
+              },
+              "metrics": {
+                "deltaV1SI": 1419.974027697498
+              }
+            },
+            {
+              "id": "hohmann-burn-2-1",
+              "time": 6.963430649818156,
+              "label": "\u8fdc\u5730\u70b9\u4e8c\u6b21\u70b9\u706b \u0394v\u2082 \u5706\u5316\u8f68\u9053",
+              "position": {
+                "x": -2.3999999996611083,
+                "y": -9.78692632871269e-10
+              },
+              "metrics": {
+                "rApoNorm": 2.3999999996611083,
+                "deltaV2SI": 1135.087378756583,
+                "tNorm": 6.963430649818838,
+                "bracketWidth": 6.208817162657587e-11
+              }
+            }
+          ],
+          "deltaV1SI": 1419.974027697498,
+          "deltaV2SI": 1135.087378756583,
+          "guideClosed": false
+        },
+        "tail": {
+          "mode": "hohmann-transfer",
+          "tSim": 7.629166666666554,
+          "tNorm": 7.629166666667376,
+          "position": {
+            "x": -2.3616300693044066,
+            "y": -0.42743819920277676
+          },
+          "velocity": {
+            "x": 0.114962571344675,
+            "y": -0.6351773562673715
+          },
+          "energy": -0.20833333336275067,
+          "angularMomentum": 1.5491933383735907,
+          "eccentricity": 3.3927382536544433e-12,
+          "corotating": false,
+          "historyCount": 134,
+          "historyFirst": {
+            "x": 1,
+            "y": 0
+          },
+          "historyLast": {
+            "x": -2.3658209749402697,
+            "y": -0.40359771172881403
+          },
+          "sectors": [],
+          "phase": "circularized",
+          "events": [
+            {
+              "id": "hohmann-burn-1",
+              "time": 0,
+              "label": "\u8fd1\u5730\u70b9\u70b9\u706b \u0394v\u2081 \u8fdb\u5165\u970d\u66fc\u8f6c\u79fb\u692d\u5706",
+              "position": {
+                "x": 1,
+                "y": 0
+              },
+              "metrics": {
+                "deltaV1SI": 1419.974027697498
+              }
+            },
+            {
+              "id": "hohmann-burn-2-1",
+              "time": 6.963430649818156,
+              "label": "\u8fdc\u5730\u70b9\u4e8c\u6b21\u70b9\u706b \u0394v\u2082 \u5706\u5316\u8f68\u9053",
+              "position": {
+                "x": -2.3999999996611083,
+                "y": -9.78692632871269e-10
+              },
+              "metrics": {
+                "rApoNorm": 2.3999999996611083,
+                "deltaV2SI": 1135.087378756583,
+                "tNorm": 6.963430649818838,
+                "bracketWidth": 6.208817162657587e-11
+              }
+            }
+          ],
+          "deltaV1SI": 1419.974027697498,
+          "deltaV2SI": 1135.087378756583,
+          "guideClosed": false
+        },
+        "half": 6.963430650372847,
+        "initialAlreadyPostImpulse": true
+      },
+      "ellipse": {
+        "el0": {
+          "mode": "kepler-ellipse",
+          "tSim": 0,
+          "tNorm": 0,
+          "position": {
+            "x": 1,
+            "y": 0
+          },
+          "velocity": {
+            "x": 0,
+            "y": 1.2
+          },
+          "energy": -0.28,
+          "angularMomentum": 1.2,
+          "eccentricity": 0.43999999999999995,
+          "corotating": false,
+          "historyCount": 1,
+          "historyFirst": {
+            "x": 1,
+            "y": 0
+          },
+          "historyLast": {
+            "x": 1,
+            "y": 0
+          },
+          "sectors": [],
+          "phase": "parking",
+          "events": [],
+          "deltaV1SI": 0,
+          "deltaV2SI": 0,
+          "guideClosed": true
+        },
+        "early": {
+          "mode": "kepler-ellipse",
+          "tSim": 1.2458333333333302,
+          "tNorm": 1.2458333333333396,
+          "position": {
+            "x": 0.3878144771707049,
+            "y": 1.2086682252246144
+          },
+          "velocity": {
+            "x": -0.7934882365283312,
+            "y": 0.6212660836605062
+          },
+          "energy": -0.2800000000167211,
+          "angularMomentum": 1.1999999999999977,
+          "eccentricity": 0.43999999994527983,
+          "corotating": false,
+          "historyCount": 33,
+          "historyFirst": {
+            "x": 1,
+            "y": 0
+          },
+          "historyLast": {
+            "x": 0.40430350763942347,
+            "y": 1.1955966632402928
+          },
+          "sectors": [
+            {
+              "area": 0.32999910222408074,
+              "start": 0,
+              "end": 0.55
+            },
+            {
+              "area": 0.3299993421572019,
+              "start": 0.55,
+              "end": 1.1
+            }
+          ],
+          "phase": "parking",
+          "events": [],
+          "deltaV1SI": 0,
+          "deltaV2SI": 0,
+          "guideClosed": true
+        },
+        "late": {
+          "mode": "kepler-ellipse",
+          "tSim": 4.029166666666758,
+          "tNorm": 4.029166666666679,
+          "position": {
+            "x": -1.646774898572922,
+            "y": 1.4048285105927538
+          },
+          "velocity": {
+            "x": -0.5408392895176329,
+            "y": -0.2673185915199342
+          },
+          "energy": -0.28000000002428693,
+          "angularMomentum": 1.1999999999999955,
+          "eccentricity": 0.4399999999205222,
+          "corotating": false,
+          "historyCount": 85,
+          "historyFirst": {
+            "x": 1,
+            "y": 0
+          },
+          "historyLast": {
+            "x": -1.6377383585278042,
+            "y": 1.4092645263259678
+          },
+          "sectors": [
+            {
+              "area": 0.3299993421572019,
+              "start": 0.55,
+              "end": 1.1
+            },
+            {
+              "area": 0.32999957614018544,
+              "start": 1.1,
+              "end": 1.6500000000000001
+            },
+            {
+              "area": 0.3299997231838966,
+              "start": 1.6500000000000001,
+              "end": 2.2
+            },
+            {
+              "area": 0.32999980788030575,
+              "start": 2.2,
+              "end": 2.75
+            },
+            {
+              "area": 0.32999985778077956,
+              "start": 2.75,
+              "end": 3.3
+            },
+            {
+              "area": 0.3299998885863713,
+              "start": 3.3,
+              "end": 3.8499999999999996
+            }
+          ],
+          "phase": "parking",
+          "events": [],
+          "deltaV1SI": 0,
+          "deltaV2SI": 0,
+          "guideClosed": true
+        }
+      },
+      "escape": {
+        "parabolic": {
+          "mode": "kepler-ellipse",
+          "tSim": 0.8124999999999983,
+          "tNorm": 0.812499999999995,
+          "position": {
+            "x": 0.7233126824934673,
+            "y": 1.0520215157152244
+          },
+          "velocity": {
+            "x": -0.5826732495926595,
+            "y": 1.1077211648050216
+          },
+          "energy": -6.178169087434071e-12,
+          "angularMomentum": 1.4142135623730931,
+          "eccentricity": 0.9999999999876437,
+          "corotating": false,
+          "historyCount": 26,
+          "historyFirst": {
+            "x": 1,
+            "y": 0
+          },
+          "historyLast": {
+            "x": 0.7401563089871692,
+            "y": 1.0194973092553927
+          },
+          "sectors": [
+            {
+              "area": 0.3889077421289973,
+              "start": 0,
+              "end": 0.55
+            }
+          ],
+          "phase": "parking",
+          "events": [],
+          "deltaV1SI": 0,
+          "deltaV2SI": 0,
+          "guideClosed": false
+        },
+        "bound": {
+          "start": {
+            "mode": "kepler-ellipse",
+            "tSim": 0,
+            "tNorm": 0,
+            "position": {
+              "x": 1,
+              "y": 0
+            },
+            "velocity": {
+              "x": 0,
+              "y": 1.4000000000000001
+            },
+            "energy": -0.019999999999999796,
+            "angularMomentum": 1.4000000000000001,
+            "eccentricity": 0.9600000000000004,
+            "corotating": false,
+            "historyCount": 1,
+            "historyFirst": {
+              "x": 1,
+              "y": 0
+            },
+            "historyLast": {
+              "x": 1,
+              "y": 0
+            },
+            "sectors": [],
+            "phase": "parking",
+            "events": [],
+            "deltaV1SI": 0,
+            "deltaV2SI": 0,
+            "guideClosed": false
+          },
+          "state": {
+            "mode": "kepler-ellipse",
+            "tSim": 0.7666666666666652,
+            "tNorm": 0.7666666666666618,
+            "position": {
+              "x": 0.7486817436851032,
+              "y": 0.990058459095262
+            },
+            "velocity": {
+              "x": -0.5697287156177618,
+              "y": 1.1165428738766665
+            },
+            "energy": -0.020000000004758878,
+            "angularMomentum": 1.400000000000003,
+            "eccentricity": 0.9599999999902837,
+            "corotating": false,
+            "historyCount": 25,
+            "historyFirst": {
+              "x": 1,
+              "y": 0
+            },
+            "historyLast": {
+              "x": 0.7534158112537759,
+              "y": 0.980735950449064
+            },
+            "sectors": [
+              {
+                "area": 0.3849990178678068,
+                "start": 0,
+                "end": 0.55
+              }
+            ],
+            "phase": "parking",
+            "events": [],
+            "deltaV1SI": 0,
+            "deltaV2SI": 0,
+            "guideClosed": false
+          }
+        },
+        "unbound": {
+          "start": {
+            "mode": "kepler-ellipse",
+            "tSim": 0,
+            "tNorm": 0,
+            "position": {
+              "x": 1,
+              "y": 0
+            },
+            "velocity": {
+              "x": 0,
+              "y": 1.44
+            },
+            "energy": 0.036799999999999944,
+            "angularMomentum": 1.44,
+            "eccentricity": 1.0735999999999999,
+            "corotating": false,
+            "historyCount": 1,
+            "historyFirst": {
+              "x": 1,
+              "y": 0
+            },
+            "historyLast": {
+              "x": 1,
+              "y": 0
+            },
+            "sectors": [],
+            "phase": "parking",
+            "events": [],
+            "deltaV1SI": 0,
+            "deltaV2SI": 0,
+            "guideClosed": false
+          },
+          "state": {
+            "mode": "kepler-ellipse",
+            "tSim": 0.7624999999999985,
+            "tNorm": 0.7624999999999952,
+            "position": {
+              "x": 0.7536969903079008,
+              "y": 1.0152469529727186
+            },
+            "velocity": {
+              "x": -0.5575888727993906,
+              "y": 1.1594972609906766
+            },
+            "energy": 0.036799999996976474,
+            "angularMomentum": 1.4400000000000017,
+            "eccentricity": 1.0735999999941601,
+            "corotating": false,
+            "historyCount": 25,
+            "historyFirst": {
+              "x": 1,
+              "y": 0
+            },
+            "historyLast": {
+              "x": 0.7697980486741641,
+              "y": 0.9812141220104406
+            },
+            "sectors": [
+              {
+                "area": 0.3959990028856611,
+                "start": 0,
+                "end": 0.55
+              }
+            ],
+            "phase": "parking",
+            "events": [],
+            "deltaV1SI": 0,
+            "deltaV2SI": 0,
+            "guideClosed": false
+          }
+        }
+      },
+      "binary": {
+        "b0": {
+          "mode": "binary-lagrange",
+          "tSim": 0,
+          "tNorm": 0,
+          "position": {
+            "x": 0.495,
+            "y": 0.8460254037844386
+          },
+          "velocity": {
+            "x": -0.8460254037844386,
+            "y": 0.495
+          },
+          "energy": -0.5247338582423932,
+          "angularMomentum": 0.9607839838486223,
+          "jacobi": 2.971035684182031,
+          "jacobi0": 2.971035684182031,
+          "corotating": true,
+          "historyCount": 1,
+          "historyFirst": {
+            "x": 0.495,
+            "y": 0.8460254037844386
+          },
+          "historyLast": {
+            "x": 0.495,
+            "y": 0.8460254037844386
+          },
+          "sectors": [],
+          "phase": "parking",
+          "events": [],
+          "deltaV1SI": 0,
+          "deltaV2SI": 0
+        },
+        "b1": {
+          "mode": "binary-lagrange",
+          "tSim": 1.2624999999999968,
+          "tNorm": 1.2624999999999968,
+          "position": {
+            "x": -0.6544718137748778,
+            "y": 0.7149353507363368
+          },
+          "velocity": {
+            "x": -0.7187704345081076,
+            "y": -0.6794930676617204
+          },
+          "energy": -0.5269343889570307,
+          "angularMomentum": 0.9585834531339851,
+          "jacobi": 2.9710356841820316,
+          "jacobi0": 2.971035684182031,
+          "corotating": true,
+          "historyCount": 31,
+          "historyFirst": {
+            "x": 0.495,
+            "y": 0.8460254037844386
+          },
+          "historyLast": {
+            "x": 0.48294757802150146,
+            "y": 0.8406015474879487
+          },
+          "sectors": [],
+          "phase": "parking",
+          "events": [],
+          "deltaV1SI": 0,
+          "deltaV2SI": 0
+        },
+        "b2": {
+          "mode": "binary-lagrange",
+          "tSim": 2.8125000000000346,
+          "tNorm": 2.8125000000000346,
+          "position": {
+            "x": -0.6636069678825918,
+            "y": -0.675713823839237
+          },
+          "velocity": {
+            "x": 0.7275125063847039,
+            "y": -0.7072136285747632
+          },
+          "energy": -0.5246156928071958,
+          "angularMomentum": 0.9609021492838197,
+          "jacobi": 2.971035684182031,
+          "jacobi0": 2.971035684182031,
+          "corotating": true,
+          "historyCount": 68,
+          "historyFirst": {
+            "x": 0.495,
+            "y": 0.8460254037844386
+          },
+          "historyLast": {
+            "x": 0.4109281910865086,
+            "y": 0.8534134335096839
+          },
+          "sectors": [],
+          "phase": "parking",
+          "events": [],
+          "deltaV1SI": 0,
+          "deltaV2SI": 0
+        }
+      }
+    },
+    "images": {
+      "hohmann-first-impulse-initial.png": "884619995b4be6f0e37ffd8f43169f095a38817e61cabb0fa7957b0b18c9c21c",
+      "hohmann-before-second.png": "db796b6f749dfc5e335c7e3349bb41dcbdfa6f17b31d633b23e9a8408be95711",
+      "hohmann-after-second.png": "2e1f2e3a7708aeed0be60a9dbd7d7b8d6cc4b425e313feb8eee840c17fe25db6",
+      "hohmann-stable-radius.png": "b4ffe1a177ee95789853fc116e9ed3d64c45c4068d161022546f7b793fab2502",
+      "kepler-two-sectors.png": "44893aa3e35a0af3db361079f0df8e6c44f68c5f21eae93b7ce68db2f93ddf5b",
+      "kepler-later-sectors.png": "ad019fce2da896a9b7af9ac3f2db7e6a8249286dbfaa2145f586ae62736bc376",
+      "escape-critical.png": "135cbd5ec5e2b5553bbd6b8b035493a87c19e668dcef2980b277643bc71a806f",
+      "escape-bound.png": "4272e27dd30a098da9de14037710e6d3ffae7861d7aeb9264e09d01a615a8934",
+      "escape-unbound.png": "c9df9aeea3087ce69f018712b5aec57d435269ca243e306153f4e92bc513235e",
+      "binary-roche-running.png": "b5ac329b5999d1ea8a3564734b3fce410c335a674c754ea5f4b0625e6c8a2e49",
+      "binary-roche-later.png": "ba1c4210fa0f09e47af93e9546e3efc3ab43e72ea127a6b1080c02d0f7883245"
+    }
+  }
+}

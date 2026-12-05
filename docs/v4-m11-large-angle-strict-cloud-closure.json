@@ -1,0 +1,79 @@
+{
+  "kind": "physforge-strict-cloud-per-preset-a-to-g-closure",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-shm-resonance",
+  "registryPreset": "large-angle-nonisochronous",
+  "stagedProduct": "a9160add490c09fbf74e3e0fc2fbc1e208740469",
+  "beforeThisDocumentation": "efff506dff0d4bdd26de73f88ab44a7429c9ae17",
+  "exactCandidateIntegrationBlobs": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "blob": "3755de7ffb861ff30b1ee20e0e3ceaf2a18b9360"
+    },
+    {
+      "path": "simulations/mech-shm-resonance/bobStudioFit.test.ts",
+      "blob": "57da9656e0feb4f06dce155b4625f950c6060eb6"
+    },
+    {
+      "path": "simulations/mech-shm-resonance/bobStudioFit.ts",
+      "blob": "f22b747612108d5cd10f99d1eeea7f20766768b0"
+    },
+    {
+      "path": "simulations/mech-shm-resonance/plugin.ts",
+      "blob": "8699a1797e8151256e9705a87c4dd7202ec06b54"
+    }
+  ],
+  "build": {
+    "artifact": 15816229136,
+    "zipSha256": "0b3d544263768eb76f1f199107f8bd711c348a6df8ec42a0a92a05d20e0b01c1",
+    "zipBytes": 20558209,
+    "actualRuntimeFiles": 647,
+    "indexSha256": "b22539c748e27b9a3577862d4d7e8334b10afcae7a867bcf5b98d53ccf1005b3",
+    "treeSha256": "6fef94a47af21e2c3e1a0a6adc0749f4c98350bb7ffdb13dc49a3c0c80587f8b",
+    "embeddedReceiptSha256": "98ed605155381d860441ea7aa880d38d22d29be669fc8cf2138bc591f1ab804b",
+    "entryGzipBytes": 343315,
+    "webTypecheck": "PASS",
+    "actualVitest": [
+      7,
+      7
+    ]
+  },
+  "master": "docs/V4_DOT_REMAINING_MASTER_TASK.md#6-259-预设动画验收方法必须实际执行",
+  "gates": {
+    "A": "Exact preset actual workbench and full-screen keyframes; phase-marked native captures demonstrate t=0, four independent event neighborhoods, pause and return. Do not infer from other presets.",
+    "B": "Keep existing 1280/1920/2560/3840 representative native layout for unchanged Ground paths (artifact 15635246290), and tall 1024×768/DPR2 Story proof (47279017353) where affected dependency is unmodified. For changed Bob fit: actual 1280×720 and 1024×576/DPR2 owned workbench geometry and exact product; do not extrapolate every Bob/viewport combination.",
+    "C": "Retain exact ground and independent period/phase/energy references (47119412706, 47250543868). In the corrected Bob frame, 288 real render states with four independent physical crossing/turning brackets and stable fixed rod (177.408 CSS px). Exact archived build and state/paint binding.",
+    "D": "One native corrected Bob full cycle with 288 native paint observations, max physical delta 0.0125 s, VP8 decoded 291 frames (289 active, max 0.038 s between active frames; two paused prefix), actual paused at 2.395833 s and clear rod/pivot/cards in originals. Ground full cycle independently retained; no artificial playback.",
+    "E": "Root and independent raw PNG visual/readback review for critical 1280 event, compact DPR2, and archived complete native cycle; true lock-cyan, rod/support/pivot and reference-circle labels verified. Corrected cycle keeps caption >=12.00098 CSS px from canvas boundaries, >=13.00098 from nearby chrome. Introductory compact reference circle scales inside its own bounded lane; no physical coordinates changed.",
+    "F": "Reuse unmodified trusted preset/drag/control, Ground runtime/Reset, four layout and Story paths; on changed Bob exact product, true half-speed controls, pause, camera transition, one manual wheel and recenter with native Ground return (47286124220), plus positive Step and exact layer off/on (47286884367). Step Δt=1/60 s and adds one Scope sample on same time as readout and Canvas. Turning layer off changes only its native card region; restoring matches original Canvas byte for byte. No 3D path claimed for this 2D preset.",
+    "G": "Same ideal solver and initial state; conservative energy/analytic pendulum contracts retained, no clamp or rendered static substitute. Scoped layout moves one complete physical rig; analytical camera envelope keeps true Bob fixed and whole rigid rod visible. 7/7 exact unit tests and web typecheck ran. The classified-cyan and key-suffix official CI failures remain documented; independent archive proves only actually captured states and a later run covers missing real Ground return."
+  },
+  "evidence": [
+    "docs/v4-m11-bob-47282658392-exact-native-offline-palette-readback.json",
+    "docs/v4-m11-bob-47284716901-native-cycle-archived-readback.json",
+    "docs/v4-m11-bob-47286124220-paused-ground-restore-readback.json",
+    "docs/v4-m11-bob-47286884367-paused-step-layer-readback.json",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47119412706/artifacts/15727461890",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47250543868/artifacts/15801660028",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47252645242",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47279017353/artifacts/15813844191"
+  ],
+  "review": "Root native originals and independent review agree. Scope is one preset, not all of M11 or overall release.",
+  "counts": {
+    "before": 40,
+    "after": 41,
+    "inScope": 258,
+    "baseline": 258,
+    "narrow": 243,
+    "broad": 248
+  },
+  "exclusions": [
+    "Other M11 presets and models",
+    "Unqualified events",
+    "All viewport/theme combinations",
+    "Actual iPad, GPU, projector / no-system-CJK product-wide acceptance",
+    "BYOK",
+    "L3/whole candidate release",
+    "No merge/release"
+  ]
+}

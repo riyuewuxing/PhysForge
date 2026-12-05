@@ -1,0 +1,52 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "builder-mechanics-lab",
+  "preset": "newtons-cradle-chain",
+  "before": 89,
+  "eligible": 258,
+  "source": "b27023d210f505601274a867d00e17d5c975eeb0",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428686648/artifacts/15891079758",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47432180696/artifacts/15893469342",
+    "Actual selected stock and generated Story 4/6, not an injected state; compact branch retains camera. No authored or user camera override."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428686648/artifacts/15891079758",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47432180696/artifacts/15893469342",
+    "Root directly inspected genuine UHD held scene: both rail edges, all four disks and separate velocity glyphs visible. Raw Story font 14 / 16 / 21 CSS pixels at 1920 / 2560 / 3840. Raw 1024 and 1280 retained, not upscaled."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/46934092359/artifacts/15637117466",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47202831570/artifacts/15772687703",
+    "Four equal disks on a finite rail, not a pendulum. Transfer is bracketed by genuine solver samples, not asserted at a fabricated exact impact timestamp. Beyond the rail, horizontal speed stays near 3m/s and independent vertical fit is about −9.80003m/s²."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47430224112/artifacts/15892392430",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47432180696/artifacts/15893469342",
+    "Independently decoded original real VP9 has 156 frames over 6.24s; 125 genuine paint-state samples through t=2.19583 s, green at x≈6.017m and y≈−1.479m. Reused original film; recent UHD frame in actual later Story capture additionally verifies framing after rail exit."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47430694523/artifacts/15891528150",
+    "Actual saved held-state SVG root inspected: true fourth circle center x≈666.937 and r≈13.671, fully visible; older clipped original retained. Not physical printing or TeX compilation."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47430694523/artifacts/15891528150",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47430224112/artifacts/15892392430",
+    "Original 2,495,185-byte disconnected HTML from true user scene; actual 1/60 Step, mixed px/Ek, reset once Rapier ready, 0 network and runtime errors. Prior red readiness race retained, not ignored."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47432180696/artifacts/15893469342",
+    "Four exact modified paths; Stage hunks independently reapplied on current branch preserving E07. Await combined-branch native result. No hardware, BYOK, global L3, or all themes claimed.",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47432652455/artifacts/15892879525",
+    "Combined exact integrated branch: 3 viewport sizes, real generated 4/6 and UHD rail-exit, no runtime errors; archive independently CRC verified."
+  ],
+  "sha256": {
+    "wide": "2eb97a359d698b37727dca82f06cc047b8b13047334c2b91db1cdda9ef2f82a0",
+    "worksheetOffline": "5cebaac6c7d0727ebec2b4fdf039dd360f73737748e8f7fab2ecae94bc3b9302",
+    "motion": "aec9fb8869eddffb630660e63d8c0a531a9d65be560198b107c73f19acbbbae0",
+    "combinedWide": "f326aa13263a2c82c5778911a1f392dee3d670217ff97dc3af74680e7f0a026d"
+  },
+  "after": 90,
+  "remaining": 168,
+  "integratedSource": "c394c32d7ee6a5edea87a7bdf261e6344118502e"
+}

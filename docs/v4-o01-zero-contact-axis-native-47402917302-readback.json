@@ -1,0 +1,14 @@
+{
+  "scope": "Only the paused direct O01 zero-angle Chalkboard 1024×576 CSS DPR2 axis caption; not full A–G.",
+  "beforeFailure": {
+    "run": 47401795647,
+    "reason": "Test correctly rejected incidental movement of the neighboring wavelength caption before browser."
+  },
+  "run": 47402917302,
+  "activation": "3e33e9def44b1d545e27454469e4ef834befb6f9",
+  "product": "266bca94784f6904b22d25d6c16ced85ab43e8dd",
+  "archive": 15879055282,
+  "zipSha256": "755a059562dab9332facba453105e5e85df6fb793b6b95f7310a11037109ae77",
+  "originalSha256": "f138f2c6c5cf5ce5bad17b96585e2de4f1ad070b8a51cb99f76395fbca7dcdd2",
+  "visual": "Root unzip CRC/hash and human direct native crop verified. Axis x/mm moved 23.68413 CSS px upward in relation to old witness; measured gaps 11.18995 CSS px above the rail and below aligned ticks. All other per-probe fixed positions (including wavelength caption), physical geometry and layout are unchanged vs designated witness. Title clearances remain 4px; paused and h=0. No strict ledger change."
+}

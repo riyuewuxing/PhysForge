@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "model": "modern-nuclear-recoil-decay",
+  "product": "250881b6034759bd0b79103b64f2e0add2023111",
+  "harness": "29837744ae25db3fa09f8481c7e617291c463f35",
+  "distTreeSha256": "8cff0df8ffe2cc50fe417d7fb68a309469fe797a0707117afbc7bdb334855597",
+  "focused": {
+    "run": 47521805392,
+    "job": 145679596824,
+    "artifact": 15933866334,
+    "zipSha256": "79fdeda4bbd4866f0cc8f6fcf5c538e8a886341ff0ee04406350a017107cda72",
+    "rows": 2,
+    "observations": 8,
+    "pngSha256Verified": 8,
+    "externalRequests": 0,
+    "allPass": true,
+    "cases": [
+      {
+        "preset": "cloud-chamber-alpha-external",
+        "scope": "Rest-parent ideal two-body classroom masses, not isotope measurements",
+        "fieldsT": [
+          1.2,
+          0,
+          -1.2,
+          1.2
+        ],
+        "actualCanvasRadiusRatioPositive": 42.99999999999975,
+        "actualCanvasRadiusRatioNegative": 42.99999999999976,
+        "oppositeSideCenters": true,
+        "zeroFieldStraight": true
+      },
+      {
+        "preset": "cloud-chamber-beta-internal",
+        "scope": "Ideal endpoint limit with neutrino energy tending to zero, not general three-body decay",
+        "fieldsT": [
+          0.4,
+          0,
+          -0.4,
+          0.4
+        ],
+        "actualCanvasRadiusRatioPositive": 90.99999999999997,
+        "actualCanvasRadiusRatioNegative": 91,
+        "sameSideCenters": true,
+        "zeroFieldStraight": true
+      }
+    ]
+  },
+  "checked": [
+    "Independent relativistic two-body energy closure",
+    "Actual keyboard magnetic slider",
+    "Native Canvas path circle fits and initial directions",
+    "Main-track common scale, inset magnification disclosure at nonzero B",
+    "Zero field straight paths and no finite radius claim",
+    "Static outerTime=0"
+  ],
+  "strictVisual": "NOT_SIGNED",
+  "notRun": [
+    "full Story matrix",
+    "print/download",
+    "offline single-file",
+    "physical hardware",
+    "global L3"
+  ]
+}

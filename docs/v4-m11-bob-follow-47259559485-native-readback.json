@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "verdict": "SCOPED_M11_BOB_FOLLOW_CARD_AND_SIGNED_PAUSED_REFERENCE_PASS",
+  "exactProduct": "4740da5412d1b0b1110cb254ab327ba2b2e46ec6",
+  "harness": "5d1f12213f7c8b4535dea010dcd03143a679c777",
+  "run": 47259559485,
+  "exactBuild": {
+    "run": 47258646890,
+    "artifact": 15804323404,
+    "sha256": "54effdb369818deb59eaa691d4fdf2e23c567deeb0300786232a047a448b991f",
+    "files": 647
+  },
+  "artifact": {
+    "id": 15806051838,
+    "zipSha256": "ba0e9431c09f23da1d8784e47f559a78dbab6661c7b3142488a8ba352d539a5f",
+    "reportSha256": "3bb9caf3cb3a703e680d0d65e6ffeaac70a3c9257e042e745f59789d810ce2e8",
+    "threeOriginals": "raw SHA256 and byte size/dimensions independently checked"
+  },
+  "evidence": {
+    "scope": "1280×720 DPR1 chalkboard, 60° paused at t=0. Actual keyboard Ground→Bob→Ground, never Play. Physically signed translation remains [-153.6398348345897,-88.704]; native lock/title/number ink witnessed. Current card remains original-size in Canvas-local [12,72,198.2784,216.01355]; 20.6947 CSS px conservative padded clearance left of full projected ghost envelope. This is not a played full follow clip.",
+    "priorHarnessFailure": "47259218298 genuine build and browser launch but 'until is not defined' before user interaction; exact product/pin unchanged in successful r2."
+  },
+  "outstanding": [
+    "Other follow viewports, all themes, wider scene readability, real hardware and full follow motion are not new checks.",
+    "Earlier independent real native cycles and compact Story reused. No strict model promotion, no main/release."
+  ]
+}

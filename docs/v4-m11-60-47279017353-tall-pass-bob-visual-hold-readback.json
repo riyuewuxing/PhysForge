@@ -1,0 +1,75 @@
+{
+  "kind": "physforge-m11-60-native-tall-and-bob-scope-readback",
+  "status": "TALL_STORY_PASS_AND_ACTUAL_LIVE_BOB_COMPOSITION_HOLD",
+  "model": "mech-shm-resonance",
+  "preset": "large-angle-nonisochronous",
+  "run": 47279017353,
+  "workflowHead": "cf17e40640e1681a96f60c840fdd0eee8a7f3681",
+  "runnerJobConclusion": "failure_due_to_observed_visual_HOLD",
+  "testedDistSource": "dd95a63645af2fd126f64b39b509a22f4555ae76",
+  "distRun": 47274044348,
+  "distArtifact": 15811992886,
+  "sourceLocalEvidenceOnly": true,
+  "scoredReadbacks": {
+    "artifact": 15813844191,
+    "zipBytes": 2957406,
+    "sha256": "009576c2fb814438d096d2ebbc1a3b1d916399a5a10e44bce148c904f5650f40",
+    "allZipCrcEntries": 20,
+    "aggregateSha256": "e5ae9831144b0dc1f05cceec418681a4bd896c2a2fc56c1a69c42d7e039d0f12",
+    "archiveBothRootAndIndependent": true
+  },
+  "tallStory": {
+    "status": "PASS_NATIVE_TALL_STORY_BEAT2_PAUSED_ONLY",
+    "effectiveCss": [
+      1024,
+      768
+    ],
+    "dpr": 2,
+    "scoredPngDimensions": [
+      2048,
+      1536
+    ],
+    "scoredPngSha256": "c5998311f0d4e8ec99b97d986015fae9136c35cecd1282bfac519c50dc324b72",
+    "reportSha256": "fb781804bfdaf2426ff6001233914d4030d5e8abe5a6c9c8a614a54a66213c3c",
+    "measuredSafeLaneCss": [
+      24,
+      93,
+      655,
+      601
+    ],
+    "t": 0,
+    "angle": 60,
+    "rodCssPx": 183.786,
+    "minAuditedChromeClearanceCss": 61.798
+  },
+  "liveBob": {
+    "status": "HOLD_ACTUAL_LIVE_BOB_FOLLOW_COMPOSITION",
+    "scopedMotion": "VERIFIED_NATIVE_BOB_FOLLOW_TO_FIRST_DOWNWARD_ONLY",
+    "effectiveCss": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "measuredRate": 0.5002858776443306,
+    "realPaintStates": 78,
+    "actualWebmFrames": 81,
+    "activeRodFrames": 79,
+    "maxActiveGapSeconds": 0.041999999999999815,
+    "firstDownwardAnalyticT": 0.5898897432866513,
+    "measuredBracket": [
+      0.5874999999999986,
+      0.5958333333333319
+    ],
+    "pivotCssLocalYAtDownside": -36.262,
+    "canvasPageTopCss": 49,
+    "observation": "actual white top rod reaches first canvas raster row; pivot/its support and geometry label are clipped, even though bob is locked and motion is continuous",
+    "pausedT": 0.6458333333333317,
+    "continuousWebmSha256": "77fb7c193329230aba2598bc203d322c1f55f4211007970a07d1379b9ff0b11d",
+    "crossingPngSha256": "864abd784f17597d86d371e1efe2f7df4ff90c1473284144062be36052267645",
+    "pausePngSha256": "74ab64b19fbd8426db3c82d592b9ba982b9b9ddfb90fd5bd5c6da33a2ef85453",
+    "reportSha256": "cc1bb51215ab88141b75dffea07ee824d53628ab553543835d73260a869f1327"
+  },
+  "noOtherModeQualified": true,
+  "strictCounterUnchanged": true,
+  "next": "Fix the M11 Bob-follow presentation envelope (not simulation), then run only the targeted Bob-follow regression; reuse existing tall/ground/original evidence."
+}

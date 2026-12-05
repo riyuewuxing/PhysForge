@@ -1,0 +1,56 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "atwood-udwadia-analytical",
+  "model": "builder-mechanics-lab",
+  "product": "4c8b029e9078b16e2b98f74bead632001680646f",
+  "sameBuild": {
+    "run": 47230312704,
+    "distId": 15785018057,
+    "distTreeSha256": "0ae0d0d0f7b60cde27d7201fc906abb8826066d5040e92fe062d213cecf4277f",
+    "buildStampSha256": "bd6d8391ea41f3fae15e74b879d0dfd23eeba70d2e10b3eebf1a66e5497d28c0"
+  },
+  "closure": {
+    "run": 47230714706,
+    "witnessSource": "cd403d4fa7bc6aa4934eaa9c2312944bb09c3884",
+    "id": 15786835644,
+    "zipSha256": "0f62f826621bc32b8b8f5da37cfcedd28226f91ae5e1f4372366bedb96600cf5",
+    "reportSha256": "c347c4a2ba42b018c052e8dfd5db008272277716b1de95e7c9ef8abadba01773",
+    "originals": [
+      [
+        "01-native-1024x768-atwood-story.png",
+        2048,
+        1536,
+        "bd5c11b17394a099ec25bd295aa86879cc1fc94b225459d9fc26f7327bc0ffaf"
+      ],
+      [
+        "02-native-story-edge-stage-404.png",
+        2048,
+        1246,
+        "e6bfa43117851235cf5807ffb53435cb15053b1f4d0861df50bdd2d7ac1e1f"
+      ],
+      [
+        "03-native-story-edge-stage-405.png",
+        2048,
+        1248,
+        "ad2c0e3499636d04ebd0c80032fed22cedb879f8b35b7851eb52efa4860e7f1f"
+      ]
+    ],
+    "actualAfterToBeforeLinearRatio": 1.002958579881657,
+    "tallMassWidthsCss": [
+      71.20400042305016,
+      77.67709137060024
+    ],
+    "tallApparatusSafeRailFraction": 0.609783933916816,
+    "manualReview": "All three files SHA/CRC/dimensions and actual originals read. Pulley/masses, labels, title, formula, caption and controls remain distinct. Prior one-pixel shrink reproduced in old run 47228597397, now no jump. No Play in this witness; old fixture archive and original 404 hash retained."
+  },
+  "masterCriteria": {
+    "A": "Real browser initial, intermediate, terminal with old baseline plus scoped default working controls and fullscreen.",
+    "B": "Reused exact unchanged studio/direct path plus protected native 1080p/1440p/4K [47200938010], familiar 1280×720 and DPR2 1024×576. Corrected candidate closes actual DPR2 1024×768 and 404/405 natural viewport; no all-theme Cartesian expansion.",
+    "C": "Independent solve (constraint, tension) 47154587351 and first pulley contact 47212756602, exact unaffected physical dependencies.",
+    "D": "Existing real half-speed native VP8 from before play through measured terminal, 87 total/67 moving frames at t_contact=0.7026934101; physics/RAF unchanged. Story-only static-camera geometry additionally sweeps both t0→contact envelopes; no substitute for the uncropped real video.",
+    "E": "Earlier original direct/studio and terminal proof retained; HUD replay/COM/engine original 47225552556, story 47225955448, and corrected originals read. In wide examples apparatus is tall; using its horizontal span as primary scale would distort the lesson.",
+    "F": "Preset/drag m₂, step, reset, half-speed, pause/replay, wheel/pan/recenter, COM, formula and native fullscreen/return plus real story blackout/reveal; model has no authored B4 camera or 3D requirement.",
+    "G": "No physics modified in the story camera repair; consistent approved finite terminal tests. Standalone/CJK/hardware are separately held."
+  },
+  "limits": "One named preset only; no whole B4 model or release certification, no legacy extreme 899→900 camera claim, no external iPad/GPU/projector, CJK font-positive, all themes/permutation or Sol review."
+}

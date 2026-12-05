@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "mech-spring-separation",
+  "title": "含弹簧连接体与临界分离模型 (M08)",
+  "params": {
+    "mass1": 1,
+    "mass2": 2,
+    "springK": 40,
+    "inclineDeg": 30,
+    "initialComp": 1.2,
+    "externalForce": 0
+  },
+  "visibleLayers": [
+    "spring",
+    "eventPins",
+    "construction"
+  ]
+}

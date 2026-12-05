@@ -1,7 +1,12 @@
+import { m07TensionEnergyScopeStyle } from '../../../../simulations/mech-conical-turntable/scopeStyle.js';
 import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import uPlot from 'uplot';
 import { ChevronDown, Crosshair, MoveDiagonal2, RotateCcw, Ruler } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
+import {measuredDiagramLane,intersectingLaneObstacles,type LaneObstacle} from '../stage/measuredDiagramLane.js';
+import type {CustomOdeParams,CustomOdeState} from '../../../../simulations/builder-custom-ode-lab/engine.js';
+type B5StagePlugin=typeof import('../../../../simulations/builder-custom-ode-lab/plugin.js').builderCustomOdeLabPlugin;
 import type { BoundedMagneticParams,BoundedMagneticState } from '../../../../simulations/em-bounded-magnetic-field/engine.js';
 type B1StagePlugin=typeof import('../../../../simulations/em-bounded-magnetic-field/plugin.js').emBoundedMagneticFieldPlugin;
 import type { CircuitParams } from '../../../../simulations/circuit-dc-capacitor-mna/engine.js';
@@ -13,8 +18,14 @@ type FusionStagePlugin=typeof import('../../../../simulations/stse-tokamak-magne
 import type { AstroOrbitalState,AstroOrbitalParams } from '../../../../simulations/astro-orbital-mechanics/engine.js';
 type OrbitStagePlugin=typeof import('../../../../simulations/astro-orbital-mechanics/plugin.js').astroOrbitalMechanicsPlugin;
 import type { SandboxState } from '../../../../simulations/mech-free-sandbox/engine.js';
+import { B4_ATWOOD_MASS_PAPER_INK, b4AtwoodTypography } from '../../../../simulations/mech-free-sandbox/classroomView.js';
+import { turntableHandleScale, turntableLengthCaption } from '../stage/turntableHandleLayout.js';
+import { b4AtwoodStudioHudLanes, isB4AtwoodNarrowStudio } from '../stage/b4AtwoodStudioHud.js';
+import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL, onB4ClassroomHanReady } from '../stage/b4ClassroomHan.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
-import type { KinematicsChaseParams,KinematicsChaseState } from '../../../../simulations/mech-kinematics-chase/engine.js';
+import { b4CollisionMassesFit,fitB4CollisionCompactCamera } from '../stage/b4CollisionCamera.js';
+import { b4CollisionInboardLane,b4PaintedBlockBox,cradleVelocityFontPx,layoutB4CollisionMassCaption } from '../../../../simulations/mech-free-sandbox/cradleLabelLayout.js';
+import { createInitialState as createChaseInitialState,stepKinematicsChase,type KinematicsChaseParams,type KinematicsChaseState } from '../../../../simulations/mech-kinematics-chase/engine.js';
 import type { ChaseSafeRect } from '../../../../simulations/mech-kinematics-chase/plugin.js';
 type ChaseStagePlugin=typeof import('../../../../simulations/mech-kinematics-chase/plugin.js').mechKinematicsChasePlugin;
 import type { ConstrainedVelocityParams } from '../../../../simulations/mech-constrained-velocity/engine.js';
@@ -24,6 +35,8 @@ type ProjectileStagePlugin=typeof import('../../../../simulations/mech-projectil
 type ProjectileSafeRect=import('../../../../simulations/mech-projectile-coupling/diagram.js').SafeRect;
 import type { BlockConveyorParams,BlockConveyorState } from '../../../../simulations/mech-block-conveyor/engine.js';
 import type {InductionParams,InductionState} from '../../../../simulations/em-induction-double-rod/engine.js';
+import { isStockConstantForceTwoRod } from '../../../../simulations/em-induction-double-rod/stockConstantForce.js';
+import { inductionForceReadoutLayout, isDrivenIdealSingleCapacitor } from '../../../../simulations/em-induction-double-rod/viewport.js';
 type InductionStagePlugin=typeof import('../../../../simulations/em-induction-double-rod/plugin.js').emInductionDoubleRodPlugin;
 type ContactStagePlugin=typeof import('../../../../simulations/mech-block-conveyor/plugin.js').mechBlockConveyorPlugin;
 import type { VerticalCircularParams,VerticalCircularState } from '../../../../simulations/mech-vertical-circular/engine.js';
@@ -31,6 +44,7 @@ type VerticalStagePlugin=typeof import('../../../../simulations/mech-vertical-ci
 import type { ConicalTurntableParams,ConicalTurntableState } from '../../../../simulations/mech-conical-turntable/engine.js';
 type TurntableStagePlugin=typeof import('../../../../simulations/mech-conical-turntable/plugin.js').mechConicalTurntablePlugin;
 import type { SpringSepParams,SpringSepState } from '../../../../simulations/mech-spring-separation/engine.js';
+import { fitInclineSpringStory,fitEarlySeparationStory,fitTangentSpringStory,fitImmediateReleaseStory } from '../stage/m08InclineStoryCamera.js';
 type SpringStagePlugin=typeof import('../../../../simulations/mech-spring-separation/plugin.js').mechSpringSeparationPlugin;
 import type { CollisionRecoilParams,CollisionRecoilState } from '../../../../simulations/mech-collision-recoil/engine.js';
 type CollisionStagePlugin=typeof import('../../../../simulations/mech-collision-recoil/plugin.js').mechCollisionRecoilPlugin;
@@ -50,12 +64,46 @@ import type {WireframeParams,WireframeState} from '../../../../simulations/em-wi
 type WireStagePlugin=typeof import('../../../../simulations/em-wireframe-rotation/plugin.js').emWireframeRotationPlugin;
 import type {EddyVortexParams,EddyVortexState} from '../../../../simulations/em-eddy-vortex-field/engine.js';
 type EddyStagePlugin=typeof import('../../../../simulations/em-eddy-vortex-field/plugin.js').emEddyVortexFieldPlugin;
+function stockSyntheticGeneratorBeat(p:Record<string,unknown>):string|null{
+  if(p.turnsN!==10||p.magneticB!==.5||p.coilAreaS!==.2||p.freqHz!==2||p.loadR!==10)return null;
+  if(p.waveform==='duty-square'&&p.dcOffsetV===0&&typeof p.dutyCycleD==='number'&&p.dutyCycleD>=0&&p.dutyCycleD<=1)return 'duty-square-wave-rms';
+  if(p.waveform==='dc-plus-sine'&&p.dcOffsetV===10&&p.dutyCycleD===.5)return 'dc-ac-superposition';
+  return p.waveform==='sawtooth'&&p.dcOffsetV===0&&p.dutyCycleD===.5?'sawtooth-wave-rms':null;
+}
 import type {AcGeneratorParams} from '../../../../simulations/em-ac-generator-rms/engine.js';
 type GeneratorStagePlugin=typeof import('../../../../simulations/em-ac-generator-rms/plugin.js').emAcGeneratorRmsPlugin;
 import type {LcRlcParams} from '../../../../simulations/em-lc-rlc-oscillation/engine.js';
 type LcStagePlugin=typeof import('../../../../simulations/em-lc-rlc-oscillation/plugin.js').emLcRlcOscillationPlugin;
 import type {WaveCouplingParams,WaveCouplingState} from '../../../../simulations/wave-vibration-coupling/engine.js';
 type WaveStagePlugin=typeof import('../../../../simulations/wave-vibration-coupling/plugin.js').waveVibrationCouplingPlugin;
+function isStockCausalWaveTeaching(p:Record<string,unknown>):boolean{
+  return p.mode==='transverse'&&p.causalFront===true&&p.frequency===1&&p.wavelength===2&&
+    ((p.amplitude===.65&&p.direction==='right'&&p.probeX===2.6)||(p.amplitude===.6&&p.direction==='left'&&p.probeX===-2.4));
+}
+function stockInterferenceBeat(p:Record<string,unknown>):string|null{
+  if(p.mode!=='interference'||p.amplitude!==.5||p.frequency!==1.5)return null;
+  if(p.causalFront===false&&p.wavelength===1.2&&p.sourceSeparation===3.6&&p.probeX===0&&p.probeY===1.4)
+    return p.phaseDiffDeg===0?'interference-in-phase':p.phaseDiffDeg===180?'interference-anti-phase-misconception':null;
+  return p.causalFront===true&&p.wavelength===2&&p.sourceSeparation===4&&p.probeX===.5&&p.probeY===0&&p.phaseDiffDeg===180
+    ?'interference-causal-two-arrivals':null;
+}
+function stockStandingBeat(p:Record<string,unknown>):string|null{
+  if(p.mode!=='standing'||p.wavelength!==2)return null;
+  if(p.amplitude===.45&&p.frequency===1.2&&p.probeX===.5)return 'standing-wave-nodes';
+  return p.amplitude===.6&&p.frequency===1&&p.probeX===1?'standing-wave-node':null;
+}
+function stockDopplerBeat(p:Record<string,unknown>):string|null{
+  if(p.mode!=='doppler')return null;
+  if(p.sourceSpeedRatio===.55&&p.amplitude===.45&&p.frequency===1.8&&p.wavelength===1&&p.probeX===2&&p.probeY===0)return 'doppler-moving-source';
+  if(p.sourceSpeedRatio===.5&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===1.4&&p.probeY===1.1)return 'doppler-offaxis';
+  if(p.probeY!==0)return null;
+  if(p.sourceSpeedRatio===1.15&&p.amplitude===.45&&p.frequency===2&&p.wavelength===.9&&p.probeX===2)return 'supersonic-mach-cone';
+  if(p.frequency===1.5&&p.wavelength===2&&p.probeX===0){
+    if(p.sourceSpeedRatio===1&&p.amplitude===.45)return 'doppler-sonic-boundary';
+    if(p.sourceSpeedRatio===1.2&&p.amplitude===.5)return 'doppler-two-branches';
+  }
+  return null;
+}
 import type {WaveFdtdState} from '../../../../simulations/wave-2d-ripple-fdtd/engine.js';
 type RippleStagePlugin=typeof import('../../../../simulations/wave-2d-ripple-fdtd/plugin.js').wave2dRippleFdtdPlugin;
 import type {TransformerGridParams} from '../../../../simulations/em-transformer-grid/engine.js';
@@ -66,8 +114,8 @@ import type {PhotoelectricComptonState} from '../../../../simulations/modern-pho
 import type {ThermoCycleMdState} from '../../../../simulations/thermo-cycles-kinetic-md/engine.js';
 import type {ThermoGasState} from '../../../../simulations/thermo-piston-gas-laws/engine.js';
 import type {GravityAssistRendezvousState} from '../../../../simulations/stse-gravity-assist-rendezvous/engine.js';
-import type { ClassroomTheme, TelemetrySummary } from '../store/useClassroomStore.js';
-import { isSimulationPluginV3, resolvePluginParams, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle } from '@physforge/sim-sdk';
+import { useClassroomStore, type ClassroomTheme, type TelemetrySummary } from '../store/useClassroomStore.js';
+import { classroomMarkScale, isSimulationPluginV3, resolvePluginParams, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle } from '@physforge/sim-sdk';
 import type {
   StoryDeck,
   StoryRunner,
@@ -90,8 +138,15 @@ import {
   type CameraTransform
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
+import { fitForcedPendulumStory, fitPendulumPresentation } from '../stage/pendulumPresentation.js';
+import { fitNewtonPresentation, newtonPresentationChrome } from '../stage/o01NewtonPresentation.js';
+import { wideFlatContactCaptionFont } from '../../../../simulations/optics-wave-interference/flatContactCaptions.js';
+import { nextW01SlopeLineage } from '../stage/w01SlopeLineage.js';
+import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
+import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
-import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds } from '../stage/presentationCamera.js';
+import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
+import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
 import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryView, storyCameraDuration,
@@ -100,6 +155,96 @@ import { cameraToStoryView, flatStoryView, interpolateStoryView, spatialStoryVie
 const LazyThreeStage = React.lazy(() =>
   import('../stage/ThreeStage.js').then((m) => ({ default: m.ThreeStage }))
 );
+
+
+// Match the local classroom mark size for the audited model handles.
+// World positions and drag-to-parameter transforms remain unchanged.
+function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):number {
+  if(modelId==='mech-conical-turntable')return turntableHandleScale(vp.width,vp.height);
+  return modelId==='mech-vertical-circular'||modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
+}
+
+function isExactM11Damped(p:ParamRecord):boolean{
+  return p.mode==='damped-free'&&p.lengthL===1&&p.gravityG===9.8&&p.massM===1&&
+    p.initialAngleDeg===45&&p.dampingGamma===.25&&p.driveAccelAmp===0&&p.driveOmega===3;
+}
+function isExactE09SeriesPeak(p:ParamRecord):boolean{
+  return p.mode==='rlc-ac-resonance'&&p.inductanceH===.25&&p.capacitanceF===.1&&p.resistanceR===2&&
+    p.initialChargeC===0&&p.driveVoltAmpUm===10&&typeof p.driveOmega==='number'&&
+    Math.abs(p.driveOmega-1/Math.sqrt(.25*.1))<=1e-12;
+}
+function isExactM11Forced(p:ParamRecord):boolean{
+  return p.mode==='forced-resonance'&&p.lengthL===1&&p.gravityG===9.8&&p.massM===1&&p.initialAngleDeg===2&&
+    p.dampingGamma===.45&&p.driveAccelAmp===.8&&p.driveOmega===3.065;
+}
+function isExactE09DetunedDrive(p:ParamRecord):boolean{
+  // Driven startup ignores the hidden free-release charge. The engine
+  // initializes the physical q and i to zero in both relevant hosts.
+  return p.mode==='rlc-ac-resonance'&&p.inductanceH===.25&&p.capacitanceF===.1&&p.resistanceR===.8&&
+    p.driveVoltAmpUm===10&&p.driveOmega===4;
+}
+function isExactE09LosslessAtNatural(p:ParamRecord):boolean{
+  return p.mode==='rlc-ac-resonance'&&p.inductanceH===.25&&p.capacitanceF===.1&&p.resistanceR===0&&
+    typeof p.driveOmega==='number'&&Math.abs(p.driveOmega-1/Math.sqrt(.25*.1))<=1e-12;
+}
+function isExactE09ZeroExcitation(p:ParamRecord):boolean{return p.driveVoltAmpUm===0&&isExactE09LosslessAtNatural(p);}
+function isExactE09LosslessPeak(p:ParamRecord):boolean{return p.driveVoltAmpUm===10&&isExactE09LosslessAtNatural(p);}
+function isExactE09LosslessDetunedDrive(p:ParamRecord):boolean{
+  return p.mode==='rlc-ac-resonance'&&p.inductanceH===.25&&p.capacitanceF===.1&&p.resistanceR===0&&
+    p.driveVoltAmpUm===10&&p.driveOmega===4;
+}
+function isExactM11Undamped(p:ParamRecord):boolean{
+  return p.mode==='forced-resonance'&&p.lengthL===1&&p.gravityG===9&&p.massM===1&&p.initialAngleDeg===0&&
+    p.dampingGamma===0&&p.driveAccelAmp===.8&&p.driveOmega===3;
+}
+const M11_STOCK_STORY = 'mech-shm-resonance:presets';
+
+function isM11StockComparisonBeat(
+  deck: StoryDeck, beat: StoryDeck['beats'][number], presets: readonly { id: string; name: string }[]
+): boolean {
+  return deck.id === M11_STOCK_STORY && deck.modelId === 'mech-shm-resonance' &&
+    (beat.id === 'small-angle-pendulum-reference' || beat.id === 'large-angle-nonisochronous' ||
+      (beat.id === 'zero-angle-equilibrium' && beat.paramPatch?.initialAngleDeg === 0)) &&
+    beat.paramPatch?.mode === 'pendulum-compare' && deck.beats.length === presets.length &&
+    deck.beats.every((item, i) => item.id === presets[i]?.id && item.title === presets[i]?.name &&
+      item.caption === item.title && !item.camera && item.simAction === 'reset-pause' && item.paramTweenMs === 0);
+}
+
+/** Keep the legacy pose where it already fits. In the smaller Story lane the
+ * nearest safe pose joins it continuously, then grows into the full fit. */
+function fitM11StockStoryViewport(viewport: Viewport, length: number, safe: AtomicCameraSafeRect): CameraTransform | null {
+  if (!Number.isFinite(length) || length < .4 || length > 3) return null;
+  const world = pendulumTeachingBounds(length, 'pendulum-compare');
+  const mark = classroomMarkScale(viewport.width, viewport.height);
+  const label = { x: 0, y: 0, leftPx: -117*mark, rightPx: 117*mark, topPx: -40*mark, bottomPx: 10*mark };
+  const origin = worldToScreen(0, 0, viewport);
+  const lo = worldToScreen(world.minX, world.maxY, viewport);
+  const hi = worldToScreen(world.maxX, world.minY, viewport);
+  const over = Math.max(safe.left-Math.min(lo.x,origin.x+label.leftPx), safe.top-Math.min(lo.y,origin.y+label.topPx),
+    Math.max(hi.x,origin.x+label.rightPx)-safe.right, Math.max(hi.y,origin.y+label.bottomPx)-safe.bottom);
+  if (!(over > 0)) return null;
+
+  const nearest = fitAtomicCamera(viewport, world, [label], safe);
+  if (!nearest) return null;
+  const { camera, contentBounds: b } = nearest;
+  const clamp = (x: number, low: number, high: number) => Math.min(high, Math.max(low, x));
+  const base = {
+    scale: camera.scale,
+    offsetX: camera.offsetX + clamp(viewport.offsetX-camera.offsetX, safe.left-b.left, safe.right-b.right),
+    offsetY: camera.offsetY + clamp(viewport.offsetY-camera.offsetY, safe.top-b.top, safe.bottom-b.bottom),
+  };
+  const full = fitPendulumPresentation(viewport, length, 'pendulum-compare', safe)?.camera;
+  if (!full) return base;
+  const ease = (x: number) => { const t = clamp(x, 0, 1); return t*t*(3-2*t); };
+  const blend = ease(over/24) * ease((safe.right-safe.left-280)/40) * ease((safe.bottom-safe.top-240)/40);
+  // Every world point and fixed-pixel label corner is affine in this
+  // transform. Both endpoints fit the same full, time-independent envelope.
+  return {
+    scale: base.scale+(full.scale-base.scale)*blend,
+    offsetX: base.offsetX+(full.offsetX-base.offsetX)*blend,
+    offsetY: base.offsetY+(full.offsetY-base.offsetY)*blend,
+  };
+}
 
 function getDefaultScopeChannels(
   modelId: string,
@@ -245,9 +390,9 @@ function getHeroBackground(ctx: CanvasRenderingContext2D, width: number, height:
   if (cached?.width === width && cached.height === height && cached.dpr === dpr) return cached.gradient;
   const cx = width * 0.46, cy = height * 0.42;
   const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, Math.hypot(width, height) * 0.62));
-  gradient.addColorStop(0, '#14191f');
-  gradient.addColorStop(0.57, '#0e1217');
-  gradient.addColorStop(1, '#080b10');
+  gradient.addColorStop(0, '#111214');
+  gradient.addColorStop(0.57, '#0d0d0f');
+  gradient.addColorStop(1, '#08090b');
   heroBackgroundCache.set(ctx, { width, height, dpr, gradient });
   return gradient;
 }
@@ -305,6 +450,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 }) => {
   const internalCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasRef = canvasRefExternal ?? internalCanvasRef;
+  const w01SlopeLineageRef = useRef(false);
+  useLayoutEffect(() => {
+    const initial = useClassroomStore.getState();
+    w01SlopeLineageRef.current = nextW01SlopeLineage(false, initial, initial);
+    return useClassroomStore.subscribe((current, previous) => {
+      w01SlopeLineageRef.current = nextW01SlopeLineage(w01SlopeLineageRef.current, previous, current);
+    });
+  }, []);
   const paintedSelectorRef = useRef<{ canvas: HTMLCanvasElement; state: unknown; params: ParamRecord; values: NonNullable<TelemetrySummary['paintedSelector']> } | null>(null);
   const paintedFlatCameraRef = useRef<{ modelId: string; frameId: string; params: ParamRecord; canvas: HTMLCanvasElement; view: StoryView2D } | null>(null);
   const paintedSpatialCameraRef = useRef<PaintedSpatialCamera | null>(null);
@@ -316,6 +469,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const autoFrameStage=b1Stage||fusionStage;
   const chaseStage=plugin.meta.id==='mech-kinematics-chase';
   const cradleStage=plugin.meta.id==='builder-mechanics-lab'&&(params.scenario==='newtons-cradle'||params.scenario==='elastic-collision');
+  const atwoodStudio = plugin.meta.id === 'builder-mechanics-lab' && params.scenario === 'atwood-constrained' && !presentationMode;
   const contactStage=plugin.meta.id==='mech-block-conveyor';
   const inductionStage=plugin.meta.id==='em-induction-double-rod';
   const verticalStage=plugin.meta.id==='mech-vertical-circular';
@@ -342,6 +496,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const orbitCompareStage=plugin.meta.id==='stse-gravity-assist-rendezvous';
   const m10BinaryStage=plugin.meta.id==='astro-orbital-mechanics'&&params.mode==='binary-lagrange';
   const m10HohmannStage=plugin.meta.id==='astro-orbital-mechanics'&&params.mode==='hohmann-transfer';
+  const m10KeplerStage=plugin.meta.id==='astro-orbital-mechanics'&&params.mode==='kepler-ellipse';
   const thermalCycleStage=plugin.meta.id==='thermo-cycles-kinetic-md';
   const quantumStaticStage=plugin.meta.id==='modern-photoelectric-compton';
   const atomicStage=plugin.meta.id==='modern-rutherford-bohr',atomicStaticStage=atomicStage&&params.mode==='bohr';
@@ -457,12 +612,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     offsetY: 0
   });
   const cameraRef = useRef<CameraTransform>(DEFAULT_CAMERA_TRANSFORM);
+  // Owned mechanics models keep their fitted scene at follow entry. Store the
+  // entry position in world units, not pixels, so zoom remains consistent.
+  const mechanicsFollowEntryRef = useRef<{key:string;origin:{x:number;y:number}}|null>(null);
+  const b4StatusRepaintRef = useRef<(() => void) | null>(null);
   const baseScaleRef = useRef<number>(1);
   const userTransformedViewRef = useRef<boolean>(false);
   const b1FitKeyRef=useRef('');
   const b1BackgroundOcclusionsRef = useRef<NonNullable<Viewport['backgroundSymbolOcclusions']>>([]);
   const chaseSafeRef=useRef<{key:string;safe:ChaseSafeRect}|null>(null);
-  const cradleSafeRef=useRef<{key:string;safe:CradleSafeRect}|null>(null);
+  const chaseStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
+  const cradleSafeRef=useRef<{key:string;safe:CradleSafeRect;collisionFixed:boolean}|null>(null);
+  const cradleStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const constrainedFitKeyRef=useRef('');
   const rollingFitKeyRef=useRef('');
   const relativityFitKeyRef=useRef('');
@@ -473,23 +634,41 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const verticalSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const turntableSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const springSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const springStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const collisionSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const capacitorSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const capDistanceStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
+  const b5SafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const acSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const wireSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const eddySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const generatorSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const generatorStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const lcSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const lcStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
+  const x01PaperStockStoryCameraRef=useRef<{key:string;original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const waveSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const hemisphereStoryLaneRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
+  const waveCausalStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const rippleSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const rippleStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const transformerSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const orbitReadoutLaneRef=useRef<Viewport['presentationReadoutArea']>(undefined);
+  const x01ReferenceLaneRef=useRef<{width:number;height:number;ppm:number;originX:number;lane:{left:number;right:number}}|null>(null);
   const orbitCompareSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const orbitCompareStockCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;base:number}|null>(null);
   const m10BinarySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const m10HohmannSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const m10OpenSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const m10ClosedSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const o01FitKeyRef=useRef('');
+  const o01NewtonPresentationRef=useRef<{key:string;original:CameraTransform;baseScale:number;applied:CameraTransform}|null>(null);
   const rutherfordFitKeyRef=useRef('');
   const atomicFitKeyRef=useRef('');
   const b1FitAtRef=useRef(-Infinity);
+  const m11StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number; theoryCard?: Viewport['m11ForcedStoryTheoryCard'] } | null>(null);
+  const m03StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number } | null>(null);
+  const m11BobStudioCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; fit: BobStudioLayout } | null>(null);
   const workbenchFitKeyRef=useRef('');
   const workbenchLaneRef=useRef<number|null>(null);
   const b1FitKey=(vp:Viewport)=>{const cur=latestRef.current;return JSON.stringify([cur.resetNonce,vp.width,vp.height,cur.presentationMode,cur.oscilloscopeCollapsed,cur.params.mode,cur.params.fieldScale,cur.params.coilHalfSpanM,cur.params.majorRadiusM,cur.params.mirrorLengthM,cur.params.safetyFactorQ]);};
@@ -497,14 +676,22 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const v2 = latestRef.current.plugin as SimulationPluginV2<ParamRecord, unknown>;
     const cur = latestRef.current;
     const naturalCamera = resolveInitialCameraTransform(v2, cur.params, width, height);
-    const fit = cur.presentationMode && !showThreeRef.current && !requestedStoryDeckRef.current && cur.activeFrameId === 'ground' && cur.scrubTime === null
-      ? fitPresentationDiagram(v2.meta.id, cur.params, { ...viewportRef.current, width, height, ...naturalCamera }) : null;
+    const story = requestedStoryDeckRef.current;
+    const canFit = cur.presentationMode && !showThreeRef.current && cur.activeFrameId === 'ground' && cur.scrubTime === null;
+    const initialViewport = { ...viewportRef.current, width, height, ...naturalCamera };
+    const fit = !canFit ? null : !story ? fitPresentationDiagram(v2.meta.id, cur.params, initialViewport)
+      : v2.meta.id === 'builder-mechanics-lab' && cur.params.scenario === 'atwood-constrained'
+        ? fitB4AtwoodFallbackStoryCamera(v2.meta.id, cur.params, initialViewport, story, Boolean(
+          canvasRef.current?.closest('[data-testid="app-shell"]')?.querySelector('[data-testid="fullscreen-formula"][data-layout="docked"]')
+        )) : null;
     const initialCamera = fit ? { scale: fit.camera.scale, offsetX: fit.camera.offsetX, offsetY: fit.camera.offsetY } : naturalCamera;
     baseScaleRef.current = Math.max(1e-6, initialCamera.scale);
     userTransformedViewRef.current = false;
-    workbenchFitKeyRef.current='';workbenchLaneRef.current=null;
+    m11StockStoryCameraRef.current = null;
+    m03StockStoryCameraRef.current = null;
+    workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;x01ReferenceLaneRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
-    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
+    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;b5SafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
     cameraRef.current = initialCamera;
     viewportRef.current = {
       ...viewportRef.current,
@@ -605,11 +792,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     activeFrameId,
     scrubTime,
     resetNonce,
+    resetViewNonce,
     oscilloscopeCollapsed,
     presentationMode,
     rightSidebarOpen,
     channelA,
     channelB,
+    measureTool,
     onUpdateParamsBatch,
     onScrubTime,
     onTelemetryUpdate
@@ -628,11 +817,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     activeFrameId,
     scrubTime,
     resetNonce,
+    resetViewNonce,
     oscilloscopeCollapsed,
     presentationMode,
     rightSidebarOpen,
     channelA,
     channelB,
+    measureTool,
     onUpdateParamsBatch,
     onScrubTime,
     onTelemetryUpdate
@@ -676,9 +867,28 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   };
   const readDisplayedLayers = () => selectDisplayLayers(latestRef.current.activeLayers, latestRef.current.poeMasked);
 
+  const readM11BobStudioHost = (canvas: HTMLCanvasElement, v: Viewport): BobStudioHost | undefined => {
+    const shell=canvas.closest('[data-testid="app-shell"]'),box=canvas.getBoundingClientRect();
+    if(!shell||!box.width||!box.height||box.top<0||box.left<0||box.bottom>window.innerHeight+2)return undefined;
+    const sx=v.width/box.width,sy=v.height/box.height;
+    const visible={left:0,top:0,right:Math.min(v.width,(window.innerWidth-box.left)*sx),
+      bottom:Math.min(v.height,(window.innerHeight-box.top)*sy)};
+    const obstacles: BobStudioHost['obstacles'][number][]=[];
+    const selectors=['left-catalog-sidebar','right-control-panel','floating-scope-dock','btn-expand-oscilloscope',
+      'stage-tool-dock','tools-menu','excalidraw-overlay'];
+    for(const node of shell.querySelectorAll(selectors.map(id=>'[data-testid="'+id+'"]').join(','))){
+      const r=node.getBoundingClientRect(),id=node.getAttribute('data-testid');
+      if(id&&r.width>0&&r.height>0&&r.left<box.right&&r.right>box.left&&r.top<box.bottom&&r.bottom>box.top&&getComputedStyle(node).visibility==='visible'){
+        obstacles.push({id,left:(r.left-box.left)*sx,right:(r.right-box.left)*sx,top:(r.top-box.top)*sy,bottom:(r.bottom-box.top)*sy});
+      }
+    }
+    return {visible,obstacles};
+  };
+
   const computeEffectiveViewport = (baseVp: Viewport, drawState: unknown): {
     effectiveVp: Viewport;
     frameOrigin: { x: number; y: number };
+    projectionOrigin: { x: number; y: number };
   } => {
     const cam = cameraRef.current;
     const zoomedVp: Viewport = {
@@ -696,13 +906,27 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         frameOrigin = spec.getOrigin(drawState, pm, readDisplayedLayers());
       }
     }
+    // Scoped classroom models use entry-relative presentation translation.
+    // The actual physical origin is still used for the reference-frame badge.
+    // Explicit Story camera contracts and all other model paths stay unchanged.
+    let projectionOrigin=frameOrigin;
+    const scoped=['mech-projectile-coupling','mech-kinematics-chase','mech-dynamic-equilibrium','mech-spring-separation','mech-constrained-velocity','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable'].includes(p.meta.id)&&
+      frameId!=='ground'&&!requestedStoryDeckRef.current;
+    if(!scoped) mechanicsFollowEntryRef.current=null;
+    else if(drawState!==null&&Number.isFinite(frameOrigin.x)&&Number.isFinite(frameOrigin.y)){
+      const key=JSON.stringify([p.meta.id,frameId,latestRef.current.resetNonce,latestRef.current.resetViewNonce]);
+      if(mechanicsFollowEntryRef.current?.key!==key)mechanicsFollowEntryRef.current={key,origin:{...frameOrigin}};
+      const anchor=mechanicsFollowEntryRef.current.origin;
+      projectionOrigin={x:frameOrigin.x-anchor.x,y:frameOrigin.y-anchor.y};
+    }
     const ppm = getPixelsPerMeter(zoomedVp);
     return {
       frameOrigin,
+      projectionOrigin,
       effectiveVp: {
         ...zoomedVp,
-        offsetX: zoomedVp.offsetX - frameOrigin.x * ppm,
-        offsetY: zoomedVp.offsetY + frameOrigin.y * ppm
+        offsetX: zoomedVp.offsetX - projectionOrigin.x * ppm,
+        offsetY: zoomedVp.offsetY + projectionOrigin.y * ppm
       }
     };
   };
@@ -727,6 +951,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const frame=readDisplayedFrame(p.meta.id);
     const drawState=frame?.state??null;
+    const measuredLaneModels=['builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
+    const readMeasuredObstacles=():LaneObstacle[]=>{
+      const cur=latestRef.current,box=canvas.getBoundingClientRect();
+      const ids:ReadonlyArray<[LaneObstacle['role'],string]>=cur.presentationMode
+        ? [['panel','fullscreen-formula'],['dock','fullscreen-controls'],['title','fullscreen-title']]
+        : [['panel','right-control-panel'],['dock','floating-scope-dock']];
+      return ids.flatMap(([role,id])=>{
+        const el=document.querySelector<HTMLElement>('[data-testid="'+id+'"]');
+        if(!el)return [];
+        const r=el.getBoundingClientRect(),style=getComputedStyle(el);
+        if(style.display==='none'||style.visibility==='hidden'||r.width<=0||r.height<=0)return [];
+        return [{role,rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}}];
+      });
+    };
+    const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
     const workbenchAutomatic=['builder-circuit-mna','builder-optics-ray'].includes(p.meta.id)&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     if(workbenchAutomatic&&drawState!==null){
@@ -804,16 +1043,26 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(key!==workbenchFitKeyRef.current){
           // Measure fixed-pixel handle text only when the automatic camera is recomputed.
           const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[];
-          ctx.save();ctx.font='bold 12px sans-serif';
-          const content=handles.map(h=>({x:h.position.x,y:h.position.y,leftPx:-15,
-            rightPx:15+ctx.measureText(h.label).width,topPx:-16,bottomPx:16}));
+          const hm=classroomHandleMark(p.meta.id,v);
+          ctx.save();ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
+          const content=handles.map(h=>({x:h.position.x,y:h.position.y,leftPx:-15*hm,
+            rightPx:15*hm+ctx.measureText(h.label).width,topPx:-16*hm,bottomPx:16*hm}));
           ctx.restore();
           // M02 triangle force labels are fixed-pixel text beside the vector,
           // not world-sized glyphs. Reserve their rightward envelope explicitly.
           if(p.meta.id==='mech-dynamic-equilibrium')content.push({x:2.81,y:0,leftPx:0,rightPx:112,topPx:-18,bottomPx:18});
           const natural={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
           // The analytical-orbit legend is screen-space at y=94; keep the guide below it.
-          const fit=fitWorkbenchDiagram(natural,bounds,panelLeft,dockTop,content,kepler?112:24);
+          // X01 graph/paper geometry is finite. Fill the real free lane instead
+          // of treating the legacy .78 camera as a maximum. Preserve paper
+          // calibration, all labels, actual graph data and shared hit mapping.
+          const referenceX01=p.meta.id==='exp-mechanics-error-lab'&&v.width>=900&&v.height>=360;
+          const fit=referenceX01
+            ? fitAtomicCamera({...natural,scale:3.4},
+                {minX:-2.02,maxX:2.02,minY:-1.60,maxY:1.58},content,
+                {left:Math.max(16,v.width*.015),right:Math.min(v.width,panelLeft)-Math.max(12,v.width*.012),
+                 top:Math.max(18,v.height*.035),bottom:dockTop-Math.max(12,v.height*.015)})
+            : fitWorkbenchDiagram(natural,bounds,panelLeft,dockTop,content,kepler?112:24);
           if(fit){
             workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;
             baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);
@@ -855,12 +1104,34 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
       }
     }
+    const chaseDeck=p.meta.id==='mech-kinematics-chase'?requestedStoryDeckRef.current:null;
+    const chaseBeat=chaseDeck&&chaseDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const chaseStockStory=chaseDeck?.id==='mech-kinematics-chase:presets'&&chaseBeat?.id==='catchup-acceleration'&&
+      chaseBeat.simAction==='reset-pause'&&!chaseBeat.camera&&pm.scenario==='accelerate-chase'&&
+      pm.vA0===0&&pm.aA===2&&pm.reactionTime===0&&pm.xB0===16&&pm.vB0===8&&pm.aB===0&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const chaseBothLockCaption=chaseDeck?.id==='mech-kinematics-chase:presets'&&chaseBeat?.id==='both-braking-lock'&&
+      chaseBeat.simAction==='reset-pause'&&!chaseBeat.camera&&pm.scenario==='two-stage-overtake'&&
+      pm.vA0===24&&pm.aA===-6&&pm.reactionTime===0.5&&pm.xB0===35&&pm.vB0===14&&pm.aB===-4&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const previousChaseStory=chaseStockStoryCameraRef.current;
+    if(previousChaseStory&&(!chaseStockStory||cameraRef.current!==previousChaseStory.applied)){
+      chaseStockStoryCameraRef.current=null;
+      if(p.meta.id==='mech-kinematics-chase'&&cameraRef.current===previousChaseStory.applied&&
+         !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=previousChaseStory.original;baseScaleRef.current=previousChaseStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...previousChaseStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*previousChaseStory.original.scale/Math.max(1e-6,previousChaseStory.zoomBase)));
+      }
+    }
     const chaseAutomatic=p.meta.id==='mech-kinematics-chase'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||chaseStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(chaseAutomatic&&drawState!==null){
       const model=p as unknown as ChaseStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const state=drawState as KinematicsChaseState,params=pm as KinematicsChaseParams;
-      const key=JSON.stringify([v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce]);
+      const key=JSON.stringify([v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce,chaseStockStory]);
       const fresh=chaseSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -870,25 +1141,49 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const panelOn=cur.presentationMode||cur.rightSidebarOpen;
         const right=docked?v.width-12:panelOn?(panel&&panel.width>0?panel.left-box.left-10:v.width-(cur.presentationMode?Math.min(320,v.width*.38)+24:284)-10):undefined;
-        const bottom=docked?v.height-20:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-12:v.height-(cur.presentationMode?100:170)):v.height-76;
-        chaseSafeRef.current={key,safe:model.chaseSafeRect(v.width,v.height,{right,bottom,top:docked?20:cur.presentationMode?90:20})};
+        const directBottom=docked?v.height-20:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-12:v.height-(cur.presentationMode?100:170)):v.height-76;
+        const hud=chaseStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=chaseStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=chaseStockStory?Math.min(directBottom,v.height-14,hud?.height?hud.top-box.top-14:v.height-14):directBottom;
+        const top=chaseStockStory?Math.max(90,title?.height?title.bottom-box.top+5:90):docked?20:cur.presentationMode?90:20;
+        chaseSafeRef.current={key,safe:model.chaseSafeRect(v.width,v.height,{right,bottom,top})};
       }
       const safe=chaseSafeRef.current!.safe;
       if(fresh||!model.chaseBoundsInViewport(state,params,v,safe)){
-        const next=model.chaseFitViewport(state,params,v,safe);
+        // Fit one exact physical envelope through the demonstrated post-encounter interval.
+        const planned=chaseStockStory&&state.t<11.4?stepKinematicsChase(createChaseInitialState(params),params,11.4).nextState:state;
+        const next=model.chaseFitViewport(planned,params,v,safe);
         if(next){
+          if(chaseStockStory){const owner=chaseStockStoryCameraRef.current;chaseStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;
           if(fresh)baseScaleRef.current=next.scale;
           setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
         }
       }
     }
+    const cradleDeck=p.meta.id==='builder-mechanics-lab'?requestedStoryDeckRef.current:null;
+    const cradleBeat=cradleDeck&&cradleDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const cradleWideStory=!!cradleDeck&&cradleDeck.id==='builder-mechanics-lab:presets'&&
+      cradleBeat?.id==='newtons-cradle-chain'&&cradleBeat.simAction==='reset-pause'&&!cradleBeat.camera&&
+      pm.scenario==='newtons-cradle'&&pm.restitution===1&&pm.friction===0&&pm.gravity===9.8&&
+      viewportRef.current.width>=1400&&viewportRef.current.height>=800&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const oldCradleStory=cradleStockStoryCameraRef.current;
+    if(oldCradleStory&&(!cradleWideStory||cameraRef.current!==oldCradleStory.applied)){
+      cradleStockStoryCameraRef.current=null;
+      if(p.meta.id==='builder-mechanics-lab'&&cameraRef.current===oldCradleStory.applied&&
+        !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldCradleStory.original;baseScaleRef.current=oldCradleStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldCradleStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldCradleStory.original.scale/Math.max(1e-6,oldCradleStory.zoomBase)));
+      }
+    }
     const cradleAutomatic=p.meta.id==='builder-mechanics-lab'&&(pm.scenario==='newtons-cradle'||pm.scenario==='elastic-collision')&&
-      !userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      !userTransformedViewRef.current&&(!requestedStoryDeckRef.current||cradleWideStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(cradleAutomatic&&drawState!==null){
       const cur=latestRef.current,v=viewportRef.current;
       const bodies=(drawState as SandboxState).bodies;
-      const key=JSON.stringify([pm.scenario,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce]);
+      const key=JSON.stringify([pm.scenario,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce,cradleWideStory]);
       const fresh=cradleSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -899,19 +1194,180 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const fallbackRight=v.width-(cur.presentationMode?Math.min(320,v.width*.38)+24:284)-16;
         const fallbackBottom=v.height-(cur.presentationMode?100:180);
         const right=docked?v.width-28:cur.presentationMode||cur.rightSidebarOpen?Math.min(fallbackRight,panel&&panel.width>0?panel.left-box.left-16:fallbackRight):v.width-26;
-        const bottom=docked?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(fallbackBottom,dock&&dock.height>0?dock.top-box.top-14:fallbackBottom):v.height-76;
-        cradleSafeRef.current={key,safe:{left:28,right,top:docked?28:cur.presentationMode?90:28,bottom}};
+        const baselineBottom=docked?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(fallbackBottom,dock&&dock.height>0?dock.top-box.top-14:fallbackBottom):v.height-76;
+        const hud=cradleWideStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=cradleWideStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=cradleWideStory?Math.min(baselineBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):baselineBottom;
+        const top=cradleWideStory?Math.max(90,title?.height?title.bottom-box.top+1:90):docked?28:cur.presentationMode?90:28;
+        const safe={left:28,right,top,bottom};
+        const fixed=pm.scenario==='elastic-collision'?fitB4CollisionCompactCamera(bodies,v,safe,docked):null;
+        cradleSafeRef.current={key,safe,collisionFixed:fixed!==null};
+        if(fixed){
+          cameraRef.current=fixed;viewportRef.current=fixed;
+          baseScaleRef.current=fixed.scale;
+          setOverlayViewport(fixed);setZoomPercent(100);
+        }
       }
-      const safe=cradleSafeRef.current!.safe;
-      ctx.save();ctx.font='bold 13px system-ui, sans-serif';
-      const halfWidth=Math.max(0,...bodies.filter(b=>b.dynamic).map(b=>ctx.measureText(b.label+' vₓ='+b.vx.toFixed(2)+' m/s').width/2));
-      ctx.restore();
-      if(!cradleBodiesFit(bodies,v,safe,halfWidth)){
-        const next=fitCradleCamera(bodies,v,safe,halfWidth);
-        if(next){
-          cameraRef.current=next;viewportRef.current=next;
-          if(fresh)baseScaleRef.current=next.scale;
-          setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+      const framing=cradleSafeRef.current!;
+      const safe=framing.safe;
+      if(framing.collisionFixed&&!b4CollisionMassesFit(bodies,viewportRef.current,safe))framing.collisionFixed=false;
+      if(!framing.collisionFixed){
+        const live=viewportRef.current;
+        ctx.save();
+        const labelPx=pm.scenario==='newtons-cradle'?cradleVelocityFontPx(live.width,live.height):13;
+        ctx.font=`bold ${labelPx}px system-ui, sans-serif`;
+        const halfWidth=Math.max(0,...bodies.filter(b=>b.dynamic).map(b=>ctx.measureText(b.label+' vₓ='+b.vx.toFixed(2)+' m/s').width/2));
+        ctx.restore();
+        if((cradleWideStory&&fresh)||!cradleBodiesFit(bodies,live,safe,halfWidth)){
+          const next=fitCradleCamera(bodies,live,safe,halfWidth,cradleWideStory?{left:-5.35,right:6.7,bottom:-2.2}:undefined);
+          if(next){
+            if(cradleWideStory){const owner=cradleStockStoryCameraRef.current;cradleStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+            cameraRef.current=next;viewportRef.current=next;
+            if(fresh)baseScaleRef.current=next.scale;
+            setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+          }
+        }
+      }
+    }
+
+    // Stock compare beats lack authored camera keys. The Story HUD consumes
+    // real Canvas height; re-use the same full pendulum envelope in its lane.
+    const m11Deck = p.meta.id === 'mech-shm-resonance' ? requestedStoryDeckRef.current : undefined;
+    const m11Beat = m11Deck && m11Deck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
+    const m11DampedStory=m11Beat?.id==='damped-phase-spiral'&&m11Deck?.id===M11_STOCK_STORY&&
+      m11Beat.simAction==='reset-pause'&&!m11Beat.camera&&isExactM11Damped(pm);
+    const m11ForcedStory=m11Deck?.id===M11_STOCK_STORY&&m11Beat!=null&&
+      ((m11Beat.id==='forced-resonance-peak'&&isExactM11Forced(pm))||
+       (m11Beat.id==='undamped-resonance'&&isExactM11Undamped(pm)))&&
+      m11Beat.simAction==='reset-pause'&&!m11Beat.camera;
+    const m11StockView = m11Deck && m11Beat &&
+      (m11DampedStory||m11ForcedStory||(pm.mode==='pendulum-compare'&&isM11StockComparisonBeat(m11Deck,m11Beat,p.presets)))&&
+      latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' && scrub === null &&
+      !showThreeRef.current && !storyCameraTweenRef.current && !userTransformedViewRef.current &&
+      (m11Beat.id !== 'zero-angle-equilibrium' || pm.initialAngleDeg === 0);
+    const previousM11Story = m11StockStoryCameraRef.current;
+    const applyM11StoryCamera = (camera: CameraTransform, zoomBase: number) => {
+      cameraRef.current = camera;
+      baseScaleRef.current = zoomBase;
+      viewportRef.current = { ...viewportRef.current, ...camera };
+      setOverlayViewport(viewportRef.current);
+      setZoomPercent(Math.round(100*camera.scale/Math.max(1e-6, zoomBase)));
+    };
+    if (previousM11Story && (!m11StockView || cameraRef.current !== previousM11Story.applied)) {
+      m11StockStoryCameraRef.current = null;
+      // Release only our own automatic transform, never a teacher or keyframe camera.
+      if (!userTransformedViewRef.current && !storyCameraTweenRef.current &&
+          cameraRef.current === previousM11Story.applied && previousM11Story.applied !== previousM11Story.original) {
+        applyM11StoryCamera(previousM11Story.original, previousM11Story.zoomBase);
+      }
+    }
+    if (m11StockView && m11Beat && drawState !== null && !dragModeRef.current) {
+      const v = viewportRef.current;
+      const key = JSON.stringify([m11Beat.id, pm.lengthL, v.width, v.height, v.dpr, latestRef.current.resetNonce]);
+      const prior = m11StockStoryCameraRef.current;
+      if (prior?.key !== key) {
+        const box = canvas.getBoundingClientRect();
+        const shell = canvas.closest('[data-testid="app-shell"]');
+        const read = (id: string) => shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
+        const panel = read('fullscreen-formula'), title = read('fullscreen-title');
+        const controls = read('fullscreen-controls'), hud = read('story-hud');
+        if (panel && title && controls && hud && box.width > 0 && box.height > 0) {
+          const safe = { left: 24, top: Math.max(24, title.bottom-box.top+18),
+            right: Math.min(v.width-24, panel.left-box.left-24),
+            bottom: Math.min(v.height-24, controls.top-box.top-18, hud.top-box.top-18) };
+          const original = prior?.original ?? cameraRef.current;
+          const zoomBase = prior?.zoomBase ?? baseScaleRef.current;
+          const seeded = { ...v, ...original };
+          // The compact repair already fits; the wider stationary beat
+          // uses the full safe fit rather than leaving a tiny but nonclipped rig.
+          const forcedSplit=m11ForcedStory?fitForcedPendulumStory(seeded,Number(pm.lengthL),safe):null;
+          const fit = forcedSplit?.camera ?? (m11DampedStory || m11ForcedStory
+            ? fitPendulumPresentation(seeded,Number(pm.lengthL),m11ForcedStory?'forced-resonance':'damped-free',safe)?.camera ?? null
+            : m11Beat.id === 'zero-angle-equilibrium' && v.height >= 800
+            ? fitPendulumPresentation(seeded, Number(pm.lengthL), 'pendulum-compare', safe)?.camera ?? null
+            : fitM11StockStoryViewport(seeded, Number(pm.lengthL), safe));
+          const applied = fit ?? original;
+          m11StockStoryCameraRef.current = { key, original, applied, zoomBase, theoryCard:forcedSplit?.theoryCard };
+          if (cameraRef.current !== applied) applyM11StoryCamera(applied, fit ? fit.scale : zoomBase);
+        }
+      }
+    }
+
+    const pendulumAutomatic=p.meta.id==='mech-shm-resonance'&&latestRef.current.presentationMode&&
+      !userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    if(pendulumAutomatic&&drawState!==null){
+      const cur=latestRef.current,v=viewportRef.current;
+      const key=JSON.stringify([pm.mode,pm.lengthL,v.width,v.height,cur.resetNonce]);
+      if(key!==workbenchFitKeyRef.current){
+        const box=canvas.getBoundingClientRect();
+        const readBox=(id:string)=>document.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
+        const panel=readBox('fullscreen-formula'),title=readBox('fullscreen-title'),controls=readBox('fullscreen-controls');
+        if(panel&&title&&controls&&box.width>0&&box.height>0){
+          const safe={left:24,top:Math.max(24,title.bottom-box.top+18),
+            right:Math.min(v.width-24,panel.left-box.left-24),
+            bottom:Math.min(v.height-24,controls.top-box.top-18)};
+          const fit=fitPendulumPresentation(v,Number(pm.lengthL),String(pm.mode),safe);
+          workbenchFitKeyRef.current=key;
+          if(fit){cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;
+            setOverlayViewport(fit.camera);setZoomPercent(100);}
+        }
+      }
+    }
+    // Stock ladder, wide wedge and dual-rope beats need a separate HUD-aware
+    // lane. Authored cameras and a teacher's manual view still take precedence.
+    const constrainedDeck = p.meta.id === 'mech-constrained-velocity' ? requestedStoryDeckRef.current : undefined;
+    const constrainedBeat = constrainedDeck && constrainedDeck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
+    const constrainedStockVariant =
+      constrainedBeat?.id === 'ladder-sliding-wall' && pm.mode === 'ladder-wall' &&
+      Number(pm.heightOrLength) === 3 && Number(pm.initialAngleDeg) === 55 ? 'ladder' :
+      constrainedBeat?.id === 'wedge-vertical-rod' && pm.mode === 'wedge-rod' &&
+      Number(pm.heightOrLength) === 2 && Number(pm.initialAngleDeg) === 37 &&
+      Number(pm.driveSpeed) === 2 && viewportRef.current.width >= 1600 &&
+      viewportRef.current.width > viewportRef.current.height ? 'wedge' :
+      constrainedBeat?.id === 'dual-rope-asymmetric' && pm.mode === 'dual-rope-pull' &&
+      Number(pm.heightOrLength) === 3 && Number(pm.initialAngleDeg) === 45 &&
+      Number(pm.driveSpeed) === 1.5 && Number(pm.secondarySpeedRatio) === .6 ? 'dual-rope' : null;
+    const constrainedStockStory = constrainedStockVariant !== null &&
+      constrainedDeck?.modelId === p.meta.id && constrainedDeck.id === 'mech-constrained-velocity:presets' &&
+      latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' &&
+      !showThreeRef.current && scrub === null && !storyCameraTweenRef.current && !userTransformedViewRef.current &&
+      constrainedDeck.beats.length === p.presets.length &&
+      constrainedDeck.beats.every((beat, i) => beat.id === p.presets[i]?.id &&
+        beat.title === p.presets[i]?.name && beat.caption === beat.title &&
+        !beat.camera && beat.simAction === 'reset-pause' && beat.paramTweenMs === 0);
+    const previousConstrainedStory = m03StockStoryCameraRef.current;
+    const applyConstrainedStoryCamera = (camera: CameraTransform, zoomBase: number) => {
+      cameraRef.current = camera;
+      baseScaleRef.current = zoomBase;
+      viewportRef.current = { ...viewportRef.current, ...camera };
+      setOverlayViewport(viewportRef.current);
+      setZoomPercent(Math.round(100*camera.scale/Math.max(1e-6, zoomBase)));
+    };
+    if (previousConstrainedStory && (!constrainedStockStory || cameraRef.current !== previousConstrainedStory.applied)) {
+      m03StockStoryCameraRef.current = null;
+      if (!userTransformedViewRef.current && !storyCameraTweenRef.current &&
+          cameraRef.current === previousConstrainedStory.applied && previousConstrainedStory.applied !== previousConstrainedStory.original) {
+        applyConstrainedStoryCamera(previousConstrainedStory.original, previousConstrainedStory.zoomBase);
+      }
+    }
+    if (constrainedStockStory && drawState !== null && !dragModeRef.current) {
+      const v=viewportRef.current, box=canvas.getBoundingClientRect(), shell=canvas.closest('[data-testid="app-shell"]');
+      const read=(id:string)=>shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
+      const title=read('fullscreen-title'), panel=read('fullscreen-formula'), controls=read('fullscreen-controls'), hud=read('story-hud');
+      if(title&&panel&&controls&&hud&&box.width>0&&box.height>0){
+        const safe={left:28,top:Math.max(24,title.bottom-box.top+18),
+          right:Math.min(v.width-28,panel.left-box.left-20),
+          bottom:Math.min(v.height-22,controls.top-box.top-16,hud.top-box.top-16)};
+        const key=JSON.stringify([constrainedStockVariant,v.width,v.height,v.dpr,...Object.values(safe).map(Math.round)]);
+        const prior=m03StockStoryCameraRef.current;
+        if(prior?.key!==key){
+          const original=prior?.original??cameraRef.current,zoomBase=prior?.zoomBase??baseScaleRef.current;
+          const model=p as unknown as ConstrainedStagePlugin;
+          const fit=model.fitConstrainedViewport(pm as ConstrainedVelocityParams,{...v,...original},safe);
+          if(fit){
+            m03StockStoryCameraRef.current={key,original,applied:fit,zoomBase};
+            applyConstrainedStoryCamera(fit,fit.scale);
+          }
         }
       }
     }
@@ -930,24 +1386,40 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){constrainedFitKeyRef.current=key;cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
       }
     }
+    // Only generated, camera-free preset beats opt into M04 automatic framing.
+    // An authored Story camera or a teacher's manual camera always wins.
+    const projectileDeck=p.meta.id==='mech-projectile-coupling'?requestedStoryDeckRef.current:undefined;
+    const projectileBeat=projectileDeck&&projectileDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const projectileStockStory=Boolean(projectileDeck&&projectileBeat&&curPresentationStock());
+    function curPresentationStock(){
+      return !!projectileDeck&&!!projectileBeat&&latestRef.current.presentationMode&&
+        projectileDeck.id==='mech-projectile-coupling:presets'&&projectileDeck.modelId===p.meta.id&&
+        projectileDeck.beats.length===p.presets.length&&projectileDeck.beats.every((item,i)=>
+          item.id===p.presets[i]?.id&&item.title===p.presets[i]?.name&&item.caption===item.title&&
+          !item.camera&&item.simAction==='reset-pause'&&item.paramTweenMs===0);
+    }
     const projectileAutomatic=p.meta.id==='mech-projectile-coupling'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||projectileStockStory)&&!storyCameraTweenRef.current&&
+      latestRef.current.activeFrameId==='ground'&&!dragModeRef.current&&scrub===null;
     if(projectileAutomatic&&drawState!==null){
       const model=p as unknown as ProjectileStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as ProjectileCouplingParams,ss=drawState as ProjectileCouplingState;
-      const key=JSON.stringify([pp.mode,pp.v0,pp.inclineDeg,pp.troughRadius,pp.launchAngleDeg,pp.dragCoeff,pp.mass,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const box=canvas.getBoundingClientRect();
+      const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+      const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+      const title=projectileStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():undefined;
+      const hud=projectileStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():undefined;
+      const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?(projectileStockStory?Math.min(v.width-26,panel.left-box.left-16):panel.left-box.left-16):v.width-300):v.width-26;
+      const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?(projectileStockStory?Math.min(v.height-18,dock.top-box.top-14):dock.top-box.top-14):v.height-180):v.height-76;
+      const safe=projectileStockStory?{left:30,right,top:Math.max(28,title?title.bottom-box.top+16:90),bottom:Math.min(bottom,hud?hud.top-box.top-14:v.height-18)}:actualLane();
+      // Quantized overlay geometry catches HUD reflow after beat changes without
+      // jittering the camera for subpixel font/layout changes.
+      const key=JSON.stringify([pp.mode,pp.v0,pp.inclineDeg,pp.troughRadius,pp.launchAngleDeg,pp.dragCoeff,pp.mass,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,projectileStockStory?projectileBeat?.id:null,...([safe.left,safe.top,safe.right,safe.bottom].map(Math.round))]);
       const fresh=projectileSafeRef.current?.key!==key;
-      if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        projectileSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
-      }
-      const safe=projectileSafeRef.current!.safe;
-      if(fresh||!model.projectileBoundsFit(pp,ss,v,safe)){
-        const next=model.fitProjectileViewport(pp,ss,v,safe);
+      if(fresh)projectileSafeRef.current={key,safe};
+      const lane=projectileSafeRef.current!.safe;
+      if(fresh||!model.projectileBoundsFit(pp,ss,v,lane)){
+        const next=model.fitProjectileViewport(pp,ss,v,lane);
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }
@@ -976,59 +1448,119 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // A narrow workbench must instead start from the measured unobscured
       // lane, once per layout change. Keep manual/story/presentation cameras
       // and the desktop gold framing on the existing path.
+      const referenceReframe=fresh&&!cur.presentationMode&&!requestedStoryDeckRef.current&&
+        v.width>=900&&v.height>=360&&pp.rodMode==='single'&&pp.circuitLoad==='battery';
       const narrowReframe=fresh&&safe.right-safe.left<600&&!cur.presentationMode&&!requestedStoryDeckRef.current;
       let candidate=v;
-      if(narrowReframe){
-        const seed={...v,scale:1.5};
+      if(narrowReframe||referenceReframe){
+        // The reference requires the genuine connected apparatus to use its
+        // lane. Fit a generous seed with the existing isotropic bounds solver.
+        // Do not distort rail width, hide the load, or change physical x/y.
+        const seed={...v,scale:referenceReframe?3.4:1.5};
         const bounds=model.inductionScreenBounds(ss,pp,seed,safe);
         candidate={...seed,offsetX:seed.offsetX+(safe.left+safe.right-bounds.left-bounds.right)/2,
           offsetY:seed.offsetY+(safe.top+safe.bottom-bounds.top-bounds.bottom)/2};
       }
-      if(narrowReframe||!model.inductionBoundsFit(ss,pp,v,safe)){
-        const next=model.fitInductionViewport(ss,pp,candidate,safe);
+      if(narrowReframe||referenceReframe||!model.inductionBoundsFit(ss,pp,v,safe)){
+        // Do not abruptly re-center an untouched, already running stock lesson
+        // when only one edge reaches the lane. Manual, authored and fresh
+        // layout camera ownership retain their existing behavior.
+        const passiveUnequal=pp.rodMode==='double'&&pp.circuitLoad==='resistor'&&
+          pp.railWidth===1.2&&pp.railWidth2===.6&&pp.magneticB===1.5&&pp.mass1===2&&pp.mass2===1&&
+          pp.resistorR===1.5&&pp.rodResistance1===.5&&pp.rodResistance2===.5&&pp.externalForce===0&&
+          pp.frictionMu===0&&pp.inclineDeg===0&&pp.v1Initial===4&&pp.v2Initial===0;
+        const edgeFollow=!fresh&&!inductionStoryAutomatic&&ss.t>0&&(passiveUnequal||isStockConstantForceTwoRod(pp));
+        const next=model.fitInductionViewport(ss,pp,candidate,safe,edgeFollow);
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }
+    // M05 generated preset Story has no authored camera. Keep the physical
+    // moving apparatus in the measured safe lane; never take over a teacher
+    // camera, custom authored deck, or a non-ground reference frame.
+    const contactDeck=p.meta.id==='mech-block-conveyor'?requestedStoryDeckRef.current:undefined;
+    const contactBeat=contactDeck&&contactDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const contactStockStory=Boolean(contactDeck&&contactBeat&&latestRef.current.presentationMode&&
+      contactDeck.id==='mech-block-conveyor:presets'&&contactDeck.modelId===p.meta.id&&
+      contactDeck.beats.length===p.presets.length&&contactDeck.beats.every((item,i)=>
+        item.id===p.presets[i]?.id&&item.title===p.presets[i]?.name&&item.caption===item.title&&
+        !item.camera&&item.simAction==='reset-pause'&&item.paramTweenMs===0));
     const contactAutomatic=p.meta.id==='mech-block-conveyor'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||contactStockStory)&&!storyCameraTweenRef.current&&
+      latestRef.current.activeFrameId==='ground'&&!dragModeRef.current&&(!contactStockStory||scrub===null);
     if(contactAutomatic&&drawState!==null){
       const model=p as unknown as ContactStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as BlockConveyorParams,ss=drawState as BlockConveyorState;
-      const key=JSON.stringify([cur.resetNonce,pp.systemMode,pp.carrierLengthM,pp.inclineDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
-      const fresh=contactSafeRef.current?.key!==key;
-      if(fresh){
+      const baseKey=JSON.stringify([cur.resetNonce,pp.systemMode,pp.carrierLengthM,pp.inclineDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,contactStockStory?contactBeat?.id:null]);
+      let key=baseKey;
+      let safe=contactSafeRef.current?.safe;
+      if(contactStockStory||contactSafeRef.current?.key!==baseKey||!safe){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        contactSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        if(contactStockStory){
+          const title=document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect();
+          const hud=document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect();
+          safe={left:30,right:Math.min(right,v.width-26),top:Math.max(28,title?title.bottom-box.top+16:90),bottom:Math.min(bottom,hud?hud.top-box.top-14:v.height-18)};
+          key=JSON.stringify([baseKey,Math.round(safe.right),Math.round(safe.top),Math.round(safe.bottom)]);
+        }else safe={left:30,right,top:cur.presentationMode?90:28,bottom};
       }
-      const safe=contactSafeRef.current!.safe;
-      if(fresh||!model.contactBoundsFit(ss,pp,v,safe)){
-        const next=model.fitContactViewport(ss,pp,v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
+      if(!safe)throw new Error('M05 camera safe lane unavailable');
+      const fresh=contactSafeRef.current?.key!==key;
+      if(fresh)contactSafeRef.current={key,safe};
+      // Retain the explicitly qualified built-in story camera and compact
+      // layout. In reference-sized direct views remove only unused padding.
+      const tightHorizontal=!contactDeck&&v.width>=900&&v.height>=360;
+      if(fresh||!model.contactBoundsFit(ss,pp,v,safe,tightHorizontal)){
+        const next=model.fitContactViewport(ss,pp,v,safe,!fresh,tightHorizontal);
+        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
+          // Native Canvas and pointer handlers read viewportRef. Only a visible ruler
+          // needs React overlay updates during the continuous pan.
+          if(fresh||cur.measureTool!=='none')setOverlayViewport(next);
+          if(fresh||next.scale!==v.scale)setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));
+        }
       }
     }
+    // Only the exact built-in M06 threshold deck uses responsive auto-fit.
+    // User-authored/lesson decks and their explicit camera commands retain ownership.
+    const verticalDeck=p.meta.id==='mech-vertical-circular'?requestedStoryDeckRef.current:undefined;
+    const verticalBeat=verticalDeck&&verticalDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const verticalBuiltinStory=Boolean(verticalDeck&&verticalBeat&&!verticalBeat.camera&&latestRef.current.presentationMode&&
+      verticalDeck.id==='m06-loop-threshold'&&isSimulationPluginV3(p)&&p.storyDecks?.some(deck=>deck===verticalDeck));
     const verticalAutomatic=p.meta.id==='mech-vertical-circular'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||verticalBuiltinStory)&&!storyCameraTweenRef.current&&
+      latestRef.current.activeFrameId==='ground'&&!dragModeRef.current&&(!verticalBuiltinStory||scrub===null);
     if(verticalAutomatic&&drawState!==null){
       const model=p as unknown as VerticalStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as VerticalCircularParams,ss=drawState as VerticalCircularState;
-      const key=JSON.stringify([cur.resetNonce,pp.trackMode,pp.radius,pp.vLaunch,pp.startAngleDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
-      const fresh=verticalSafeRef.current?.key!==key;
-      if(fresh){
+      const baseKey=JSON.stringify([cur.resetNonce,pp.trackMode,pp.radius,pp.vLaunch,pp.startAngleDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,verticalBuiltinStory?verticalBeat?.id:null]);
+      let key=baseKey;
+      let safe=verticalSafeRef.current?.safe;
+      if(verticalBuiltinStory||verticalSafeRef.current?.key!==baseKey||!safe){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        verticalSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        if(verticalBuiltinStory){
+          const title=document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect();
+          const hud=document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect();
+          safe={left:30,right:Math.min(right,v.width-26),top:Math.max(28,title?title.bottom-box.top+16:90),bottom:Math.min(bottom,hud?hud.top-box.top-14:v.height-18)};
+          key=JSON.stringify([baseKey,Math.round(safe.right),Math.round(safe.top),Math.round(safe.bottom)]);
+        }else safe=actualLane();
       }
-      const safe=verticalSafeRef.current!.safe;
-      if(fresh||!model.verticalBoundsFit(ss,pp,v,safe)){
-        const next=model.fitVerticalViewport(ss,pp,v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
+      if(safe){
+        const fresh=verticalSafeRef.current?.key!==key;
+        if(fresh)verticalSafeRef.current={key,safe};
+        if(fresh||!model.verticalBoundsFit(ss,pp,v,safe)){
+          const next=model.fitVerticalViewport(ss,pp,v,safe,!fresh);
+          if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
+            if(fresh||cur.measureTool!=='none')setOverlayViewport(next);
+            const percent=Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100);
+            if(fresh||percent!==Math.round(v.scale/Math.max(1e-6,baseScaleRef.current)*100))setZoomPercent(percent);
+          }
+        }
       }
     }
     const turntableAutomatic=p.meta.id==='mech-conical-turntable'&&!userTransformedViewRef.current&&
@@ -1052,12 +1584,56 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }
+    const springDeck=p.meta.id==='mech-spring-separation'?requestedStoryDeckRef.current:null;
+    const springBeat=springDeck&&springDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const stockHorizontalSpring=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&
+      pm.springK===30&&pm.inclineDeg===0&&pm.initialComp===1&&pm.externalForce===0;
+    const springHorizontalStory=stockHorizontalSpring&&!!springDeck&&springDeck.id==='mech-spring-separation:presets'&&
+      springBeat?.id==='horizontal-natural-length-sep'&&springBeat.simAction==='reset-pause'&&!springBeat.camera&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
+      !userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const springInclineStory=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===40&&
+      pm.inclineDeg===30&&pm.initialComp===1.2&&pm.externalForce===0&&
+      springDeck?.id==='mech-spring-separation:presets'&&springBeat?.id==='incline-spring-sep'&&
+      springBeat.simAction==='reset-pause'&&!springBeat.camera&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const exactRecontact=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
+      pm.inclineDeg===30&&pm.initialComp===1.2&&pm.externalForce===0;
+    const springRecontactStory=exactRecontact&&springDeck?.id==='mech-spring-separation:presets'&&springBeat?.id==='spring-recontact'&&
+      springBeat.simAction==='reset-pause'&&!springBeat.camera&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const exactEarlySeparation=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
+      pm.inclineDeg===0&&pm.initialComp===1&&pm.externalForce===12;
+    const springEarlyStory=exactEarlySeparation&&springDeck?.id==='mech-spring-separation:presets'&&springBeat?.id==='external-pull-early-sep'&&
+      springBeat.simAction==='reset-pause'&&!springBeat.camera&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const exactTangentSpring=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
+      pm.inclineDeg===30&&pm.initialComp===.98&&pm.externalForce===0;
+    const springTangentStory=exactTangentSpring&&springDeck?.id==='mech-spring-separation:presets'&&springBeat?.id==='spring-zero-tangent'&&
+      springBeat.simAction==='reset-pause'&&!springBeat.camera&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const exactImmediateRelease=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
+      pm.inclineDeg===30&&pm.initialComp===.4&&pm.externalForce===30;
+    const springImmediateStory=exactImmediateRelease&&springDeck?.id==='mech-spring-separation:presets'&&springBeat?.id==='spring-initial-release'&&
+      springBeat.simAction==='reset-pause'&&!springBeat.camera&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const springNamedStory=springHorizontalStory||springInclineStory||springRecontactStory||springEarlyStory||springTangentStory||springImmediateStory;
+    const oldSpringStory=springStockStoryCameraRef.current;
+    if(oldSpringStory&&(!springNamedStory||cameraRef.current!==oldSpringStory.applied)){
+      springStockStoryCameraRef.current=null;
+      if(p.meta.id==='mech-spring-separation'&&cameraRef.current===oldSpringStory.applied&&
+          !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldSpringStory.original;baseScaleRef.current=oldSpringStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldSpringStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldSpringStory.original.scale/Math.max(1e-6,oldSpringStory.zoomBase)));
+      }
+    }
     const springAutomatic=p.meta.id==='mech-spring-separation'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||springNamedStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(springAutomatic&&drawState!==null){
       const model=p as unknown as SpringStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as SpringSepParams,ss=drawState as SpringSepState;
-      const key=JSON.stringify([cur.resetNonce,pp.mass1,pp.mass2,pp.springK,pp.inclineDeg,pp.initialComp,pp.externalForce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pp.mass1,pp.mass2,pp.springK,pp.inclineDeg,pp.initialComp,pp.externalForce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,springNamedStory,springInclineStory,springRecontactStory,springEarlyStory,springTangentStory,springImmediateStory]);
       const fresh=springSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1066,13 +1642,28 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const right=docked?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=docked?v.height-28:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        springSafeRef.current={key,safe:{left:30,right,top:docked?28:cur.presentationMode?90:28,bottom}};
+        const directBottom=docked?v.height-28:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const hud=springNamedStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=springNamedStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=springNamedStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
+        const top=title?.height?Math.max(90,title.bottom-box.top+1):docked?28:cur.presentationMode?90:28;
+        springSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
       const safe=springSafeRef.current!.safe;
-      if(fresh||!model.springBoundsFit(ss,pp,v,safe)){
-        const next=model.fitSpringViewport(ss,pp,v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
+      if(fresh||(springEarlyStory||springImmediateStory)&&ss.t>=1.10||!model.springBoundsFit(ss,pp,v,safe)){
+        // Reserve the proven educational interval through 1.73 s, not
+        // an invented terminal position of the indefinitely coasting block.
+        // An authored stock story reserves its complete finite lesson interval.
+        // Direct presentation instead starts centered on the real apparatus;
+        // as the physical gap grows the existing bounds guard refits the view.
+        // Do not reserve future empty space at t=0 on the reference desktop.
+        const referenceDirect=!springDeck&&v.width>=900&&v.height>=360;
+        const plannedHorizon=stockHorizontalSpring&&cur.presentationMode&&(springHorizontalStory||(!springDeck&&!referenceDirect));
+        const finiteStory=springInclineStory||springRecontactStory;
+        const next=springImmediateStory?fitImmediateReleaseStory(ss,pp,v,safe):springTangentStory?(fresh?fitTangentSpringStory(pp,v,safe):null):springEarlyStory?fitEarlySeparationStory(ss,pp,v,safe):finiteStory&&fresh?fitInclineSpringStory(pp,v,safe):finiteStory?null:model.fitSpringViewport(ss,pp,v,safe,plannedHorizon?5.35:undefined);
+        if(next){
+          if(springNamedStory){const owner=springStockStoryCameraRef.current;springStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }
     const collisionAutomatic=p.meta.id==='mech-collision-recoil'&&!userTransformedViewRef.current&&
@@ -1083,12 +1674,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const key=JSON.stringify([cur.resetNonce,pp.mode,pp.mass1,pp.mass2,pp.radius1,pp.radius2,pp.impactParamB,pp.blockLength,pp.v10,pp.v20,pp.restitutionE,pp.dragForceF,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       const fresh=collisionSafeRef.current?.key!==key;
       if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        collisionSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        collisionSafeRef.current={key,safe:actualLane()};
       }
       const safe=collisionSafeRef.current!.safe;
       if(fresh||!model.collisionBoundsFit(ss,pp,v,safe)){
@@ -1102,12 +1688,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const model=p as unknown as RollingStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as RigidRollingParams;
       const key=JSON.stringify([cur.resetNonce,pp.scenario,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       if(rollingFitKeyRef.current!==key){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(v.height-175,dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        const next=model.fitRollingViewport(pp,v,{left:30,right,top:cur.presentationMode?90:28,bottom});
+        const next=model.fitRollingViewport(pp,v,actualLane());
         if(next){rollingFitKeyRef.current=key;cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
       }
     }
@@ -1117,14 +1698,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const model=p as unknown as AdvancedStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as ChaosNormalCoriolisParams,ss=drawState as ChaosNormalCoriolisState;
       const key=JSON.stringify([cur.resetNonce,pp.mode,pp.l1M,pp.l2M,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       const fresh=advancedSafeRef.current?.key!==key;
-      if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(v.height-175,dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        advancedSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
-      }
+      if(fresh)advancedSafeRef.current={key,safe:actualLane()};
       const safe=advancedSafeRef.current!.safe,b=model.advancedViewBounds(ss,pp,v);
       if(fresh||b.left<safe.left-.5||b.right>safe.right+.5||b.top<safe.top-.5||b.bottom>safe.bottom+.5){
         const next=model.fitAdvancedViewport(ss,pp,v,safe);
@@ -1136,29 +1710,63 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const model=p as unknown as RelativityStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as RelativityQuantumParams;
       const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       if(relativityFitKeyRef.current!==key){
-        const box=canvas.getBoundingClientRect(),panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect(),dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||(!cur.oscilloscopeCollapsed&&pp.mode!=='minkowski-relativity')?Math.min(v.height-175,dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        const next=model.fitRelativityViewport(pp,v,{left:30,right,top:cur.presentationMode?90:28,bottom});
+        const next=model.fitRelativityViewport(pp,v,actualLane());
         if(next){relativityFitKeyRef.current=key;cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
       }
     }
+    const capDeck=p.meta.id==='em-capacitor-millikan'?requestedStoryDeckRef.current:null;
+    const capBeat=capDeck&&capDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const capDistanceStockStory=!!capDeck&&capDeck.id==='em-capacitor-millikan:presets'&&
+      ((capBeat?.id==='open-switch-distance-invariant'&&pm.switchMode==='open-const-q')||
+       (capBeat?.id==='closed-switch-const-u'&&pm.switchMode==='closed-const-u'&&pm.groundMode==='bottom'))&&
+      capBeat.simAction==='reset-pause'&&!capBeat.camera&&
+      pm.oilDropEnabled===false&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const oldCapStory=capDistanceStockStoryCameraRef.current;
+    if(oldCapStory&&(!capDistanceStockStory||cameraRef.current!==oldCapStory.applied)){
+      capDistanceStockStoryCameraRef.current=null;
+      if(p.meta.id==='em-capacitor-millikan'&&cameraRef.current===oldCapStory.applied&&
+          !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldCapStory.original;baseScaleRef.current=oldCapStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldCapStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldCapStory.original.scale/Math.max(1e-6,oldCapStory.zoomBase)));
+      }
+    }
     const capacitorAutomatic=p.meta.id==='em-capacitor-millikan'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||capDistanceStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(capacitorAutomatic&&drawState!==null){
       const model=p as unknown as CapacitorStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as CapacitorMillikanParams;
-      const key=JSON.stringify([cur.resetNonce,pp.distanceMm,pp.areaRatioS,pp.sourceVoltageU0,pp.switchMode,pp.groundMode,pp.dielectricEr,pp.refDistanceMm,pp.refAreaRatioS,pp.refDielectricEr,pp.probeFracP,pp.oilDropEnabled,pp.dropChargeSteps,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pp.distanceMm,pp.areaRatioS,pp.sourceVoltageU0,pp.switchMode,pp.groundMode,pp.dielectricEr,pp.refDistanceMm,pp.refAreaRatioS,pp.refDielectricEr,pp.probeFracP,pp.oilDropEnabled,pp.dropChargeSteps,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,capDistanceStockStory]);
       if(capacitorSafeRef.current?.key!==key){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        const safe={left:30,right,top:cur.presentationMode?90:28,bottom};
+        const directBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const hud=capDistanceStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=capDistanceStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=capDistanceStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
+        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+        const safe={left:30,right,top,bottom};
         capacitorSafeRef.current={key,safe};
         ctx.save();const next=model.fitCapacitorViewport(pp,v,safe,(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});ctx.restore();
-        if(next){cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
+        if(next){
+          if(capDistanceStockStory){const owner=capDistanceStockStoryCameraRef.current;capDistanceStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
+      }
+    }
+    const b5Automatic=p.meta.id==='builder-custom-ode-lab'&&!userTransformedViewRef.current&&
+      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current&&scrub===null;
+    if(b5Automatic&&drawState!==null){
+      const model=p as unknown as B5StagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as CustomOdeParams,ss=drawState as CustomOdeState;
+      const key=JSON.stringify([cur.resetNonce,pp,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const fresh=b5SafeRef.current?.key!==key;
+      if(fresh)b5SafeRef.current={key,safe:actualLane()};
+      const safe=b5SafeRef.current!.safe;
+      if(fresh||!model.b5BoundsFit(pp,ss,v,safe)){
+        const next=model.fitB5Viewport(pp,ss,v,safe);
+        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
     const acAutomatic=p.meta.id==='em-ac-field-oscilloscope'&&!userTransformedViewRef.current&&
@@ -1168,12 +1776,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const key=JSON.stringify([cur.resetNonce,pp.mode,pp.pendulumLengthL,pp.eqFieldAccelX,pp.eqFieldAccelY,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       const fresh=acSafeRef.current?.key!==key;
       if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        acSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        acSafeRef.current={key,safe:actualLane()};
       }
       const safe=acSafeRef.current!.safe;
       if(fresh||!model.acScopeBoundsFit(ss,pp,v,safe)){
@@ -1188,12 +1791,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const key=JSON.stringify([cur.resetNonce,pp.mode,pp.loopSizeL,pp.zoneHeightH,pp.fieldProfile,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       const fresh=wireSafeRef.current?.key!==key;
       if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        wireSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        wireSafeRef.current={key,safe:actualLane()};
       }
       const safe=wireSafeRef.current!.safe;
       if(fresh||!model.wireBoundsFit(ss,pp,v,safe)){
@@ -1208,12 +1806,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const key=JSON.stringify([cur.resetNonce,pp.mode,pp.cylinderRadiusR,pp.pendulumLengthL,pp.particleInitRadius,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       const fresh=eddySafeRef.current?.key!==key;
       if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        eddySafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        eddySafeRef.current={key,safe:actualLane()};
       }
       const safe=eddySafeRef.current!.safe;
       if(fresh||!model.eddyBoundsFit(ss,pp,v,safe)){
@@ -1221,51 +1814,239 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
+    const generatorDeck=p.meta.id==='em-ac-generator-rms'?requestedStoryDeckRef.current:null;
+    const generatorBeat=generatorDeck&&generatorDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const exactHalfWave=pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&pm.coilAreaS===.2&&
+      pm.freqHz===2&&pm.loadR===10&&pm.dcOffsetV===0&&pm.dutyCycleD===.5;
+    const generatorStockStory=!!generatorDeck&&generatorDeck.id==='em-ac-generator-rms:presets'&&
+      ((generatorBeat?.id==='sine-ac-neutral-plane'&&pm.waveform==='sine')||
+       (generatorBeat?.id==='full-wave-rectifier-rms'&&pm.waveform==='full-wave')||
+       (generatorBeat?.id==='half-wave-rectifier-rms'&&exactHalfWave)||
+       (generatorBeat!==null&&generatorBeat!==undefined&&generatorBeat.id===stockSyntheticGeneratorBeat(pm)))&&
+      generatorBeat.simAction==='reset-pause'&&!generatorBeat.camera&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const oldGeneratorStory=generatorStockStoryCameraRef.current;
+    if(oldGeneratorStory&&(!generatorStockStory||cameraRef.current!==oldGeneratorStory.applied)){
+      generatorStockStoryCameraRef.current=null;
+      if(p.meta.id==='em-ac-generator-rms'&&cameraRef.current===oldGeneratorStory.applied&&
+        !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldGeneratorStory.original;baseScaleRef.current=oldGeneratorStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldGeneratorStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldGeneratorStory.original.scale/Math.max(1e-6,oldGeneratorStory.zoomBase)));
+      }
+    }
+    const generatorCoilRoom=p.meta.id==='em-ac-generator-rms'&&(pm.waveform==='sine'||pm.waveform==='full-wave'||exactHalfWave)&&!latestRef.current.presentationMode&&
+      !generatorDeck&&(latestRef.current.activeFrameId==='ground'||latestRef.current.activeFrameId==='coil-frame');
     const generatorAutomatic=p.meta.id==='em-ac-generator-rms'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||generatorStockStory)&&
+      (latestRef.current.activeFrameId==='ground'||generatorCoilRoom)&&!dragModeRef.current;
     if(generatorAutomatic&&drawState!==null){
       const model=p as unknown as GeneratorStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as AcGeneratorParams;
-      const key=JSON.stringify([cur.resetNonce,pp.waveform,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pp.waveform,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,generatorStockStory,generatorCoilRoom]);
       const fresh=generatorSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        generatorSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        const directBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const hud=generatorStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=generatorStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const bottom=generatorStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
+        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+        generatorSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
       const safe=generatorSafeRef.current!.safe;
-      if(fresh||!model.generatorBoundsFit(pp,v,safe)){
-        const next=model.fitGeneratorViewport(pp,v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+      // Ground and coil share one genuine base camera. Reserve both
+      // effective coordinate ranges, rather than cancelling reference motion.
+      const origin=generatorCoilRoom?(p as SimulationPluginV2<ParamRecord,unknown>).referenceFrames?.find(f=>f.id==='coil-frame')?.getOrigin(drawState,pm,readDisplayedLayers()):null;
+      const shift=origin?.y===0&&Number.isFinite(origin.x)?-origin.x:0;
+      const shifted=shift?{...v,offsetX:v.offsetX+shift*getPixelsPerMeter(v)}:v;
+      if(fresh||!model.generatorBoundsFit(pp,v,safe)||!model.generatorBoundsFit(pp,shifted,safe)){
+        let next=model.fitGeneratorViewport(pp,v,safe);
+        if(next&&shift){
+          const bounds=model.generatorDiagramBounds(pp),left=bounds.minX+Math.min(0,shift),right=bounds.maxX+Math.max(0,shift);
+          const ppm=Math.min(getPixelsPerMeter(next),(safe.right-safe.left-54)/(right-left));
+          next={...next,scale:ppm/(.24*Math.min(v.width,v.height)),
+            offsetX:(safe.left+safe.right)/2-(left+right)*ppm/2-.45*v.width,
+            offsetY:(safe.top+safe.bottom)/2+(bounds.minY+bounds.maxY)*ppm/2-.5*v.height};
+        }
+        if(next){
+          if(generatorStockStory){const owner=generatorStockStoryCameraRef.current;generatorStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+      }
+    }
+    const x01Deck=p.meta.id==='exp-mechanics-error-lab'?requestedStoryDeckRef.current:null;
+    const x01Beat=x01Deck&&x01Deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const x01PaperStockStory=x01Deck?.id==='exp-mechanics-error-lab:presets'&&!!x01Beat&&
+      x01Beat.simAction==='reset-pause'&&!x01Beat.camera&&pm.cartMassKg===.4&&
+      ((x01Beat.id==='af-under-compensated-f-intercept'&&pm.scenario==='under-compensated'&&
+        pm.trackTiltDeg===0&&pm.frictionForceN===.06&&pm.readingNoiseMm===0)||
+       (x01Beat.id==='af-over-compensated-a-intercept'&&pm.scenario==='over-compensated'&&
+        pm.trackTiltDeg===4&&pm.frictionForceN===.05&&pm.readingNoiseMm===.15&&pm.seed===20261122&&pm.phyphoxOverlayCsv==='')||
+       (x01Beat.id==='af-heavy-hanger-bend'&&pm.scenario==='heavy-hanger-bend'&&
+        pm.trackTiltDeg===0&&pm.frictionForceN===0&&pm.readingNoiseMm===0&&pm.seed===20261122&&pm.phyphoxOverlayCsv===''))&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const previousX01=x01PaperStockStoryCameraRef.current;
+    if(previousX01&&(!x01PaperStockStory||cameraRef.current!==previousX01.applied)){
+      x01PaperStockStoryCameraRef.current=null;
+      if(p.meta.id==='exp-mechanics-error-lab'&&cameraRef.current===previousX01.applied&&!userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=previousX01.original;baseScaleRef.current=previousX01.zoomBase;
+        viewportRef.current={...viewportRef.current,...previousX01.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*previousX01.original.scale/Math.max(1e-6,previousX01.zoomBase)));
+      }
+    }
+    if(x01PaperStockStory&&drawState!==null&&!dragModeRef.current){
+      const vp=viewportRef.current,box=canvas.getBoundingClientRect();
+      const read=(id:string)=>document.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
+      const title=read('fullscreen-title'),panel=read('fullscreen-formula'),hud=read('story-hud'),controls=read('fullscreen-controls');
+      const mark=classroomMarkScale(vp.width,vp.height);
+      const compactX01=vp.width<800;
+      const upperPad=compactX01?60:50+Math.min(58,Math.max(0,(vp.width-690)*.045));
+      const lowerPad=compactX01?98:Math.max(108,110*mark);
+      const right=Math.min(vp.width-20,panel&&panel.left>box.left?panel.left-box.left-15:vp.width-20);
+      const bottom=Math.min(vp.height-lowerPad,hud?.height?hud.top-box.top-14:vp.height-lowerPad,controls?.height?controls.top-box.top-14:vp.height-lowerPad);
+      const top=Math.max(upperPad,title?.height?title.bottom-box.top+12:upperPad);
+      const key=JSON.stringify([x01Beat?.id,vp.width,vp.height,vp.dpr,right,bottom,top,latestRef.current.resetNonce]);
+      const prior=x01PaperStockStoryCameraRef.current;
+      if(prior?.key!==key&&right>265&&bottom-top>=155&&box.width>0){
+        const original=prior?.original??cameraRef.current,zoomBase=prior?.zoomBase??baseScaleRef.current;
+        // The paper strip and a-F diagram share an immutable world fit.
+        // Leave the surrounding CSS text lanes to their native labels.
+        const fitted=fitAtomicCamera({...vp,scale:3.4},
+          {minX:-1.75,maxX:1.75,minY:-1.10,maxY:1.34},[],{left:24,right,top,bottom});
+        if(fitted){
+          const next=fitted.camera;x01PaperStockStoryCameraRef.current={key,original,applied:next,zoomBase};
+          cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);
+        }
+      }
+    }
+    const lcDeck=p.meta.id==='em-lc-rlc-oscillation'?requestedStoryDeckRef.current:null;
+    const lcBeat=lcDeck&&lcDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const lcStockStory=!!lcDeck&&lcDeck.id==='em-lc-rlc-oscillation:presets'&&
+      ((lcBeat?.id==='lc-free-energy-exchange'&&pm.mode==='lc-undamped')||
+       (lcBeat?.id==='rlc-damped-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.1&&
+        pm.resistanceR===.8&&pm.initialChargeC===.5&&pm.driveVoltAmpUm===0)||
+       (lcBeat?.id==='rlc-overdamped-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.25&&
+        pm.resistanceR===3&&pm.initialChargeC===.5)||
+       (lcBeat?.id==='rlc-critical-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.25&&
+        pm.resistanceR===2&&pm.initialChargeC===.5)||
+       (lcBeat?.id==='rlc-series-resonance-peak'&&isExactE09SeriesPeak(pm))||
+       (lcBeat?.id==='rlc-detuned-driven'&&isExactE09DetunedDrive(pm))||
+       (lcBeat?.id==='lc-zero-excitation'&&isExactE09ZeroExcitation(pm))||
+       (lcBeat?.id==='lc-lossless-resonance'&&isExactE09LosslessPeak(pm))||
+       (lcBeat?.id==='lc-lossless-detuned'&&isExactE09LosslessDetunedDrive(pm)))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const oldLcStockCamera=lcStockStoryCameraRef.current;
+    if(oldLcStockCamera&&(!lcStockStory||cameraRef.current!==oldLcStockCamera.applied)){
+      lcStockStoryCameraRef.current=null;
+      if(p.meta.id==='em-lc-rlc-oscillation'&&cameraRef.current===oldLcStockCamera.applied&&
+        !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldLcStockCamera.original;baseScaleRef.current=oldLcStockCamera.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldLcStockCamera.original};
+        setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldLcStockCamera.original.scale/Math.max(1e-6,oldLcStockCamera.zoomBase)));
       }
     }
     const lcAutomatic=p.meta.id==='em-lc-rlc-oscillation'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||lcStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(lcAutomatic&&drawState!==null){
       const model=p as unknown as LcStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as LcRlcParams;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,lcStockStory]);
       const fresh=lcSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        lcSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        const directBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const hud=lcStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const bottom=lcStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
+        const title=lcStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+        lcSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
       const safe=lcSafeRef.current!.safe;
       if(fresh||!model.lcBoundsFit(v,safe)){
         const next=model.fitLcViewport(v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+        if(next){
+          if(lcStockStory){const owner=lcStockStoryCameraRef.current;lcStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+      }
+    }
+    // Exact stock generated Story takes a real dock lane. At UHD the
+    // legacy 45%-anchored camera cropped the left wave endpoint, so fit
+    // its authored world bounds to the measured large stage only.
+    const w01WideStoryStock=p.meta.id==='wave-vibration-coupling'&&!!requestedStoryDeckRef.current&&
+      viewportRef.current.height>=1200&&!!canvas.closest('[data-w01-stock-story="true"]');
+    const hemiDeck=p.meta.id==='mech-dynamic-equilibrium'?requestedStoryDeckRef.current:null;
+    const hemiBeat=hemiDeck&&hemiDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const hemiV=viewportRef.current;
+    const hemiLane=hemiDeck?.id==='mech-dynamic-equilibrium:presets'&&hemiBeat?.id==='hemisphere-suspended-rope'&&
+      hemiBeat.simAction==='reset-pause'&&!hemiBeat.camera&&hemiV.width<=1060&&hemiV.height>=390&&
+      pm.mode==='hemisphere-suspension'&&pm.radiusM===1&&pm.anchorHeightM===.6&&pm.sweepAngleDeg===35&&pm.mass===2&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
+      !userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null&&!dragModeRef.current;
+    const oldHemiLane=hemisphereStoryLaneRef.current;
+    if(oldHemiLane&&(!hemiLane||oldHemiLane.applied!==cameraRef.current)){
+      hemisphereStoryLaneRef.current=null;
+      if(p.meta.id==='mech-dynamic-equilibrium'&&cameraRef.current===oldHemiLane.applied&&
+        !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldHemiLane.original;baseScaleRef.current=oldHemiLane.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldHemiLane.original};setOverlayViewport(viewportRef.current);
+      }
+    }
+    if(hemiLane&&!hemisphereStoryLaneRef.current){
+      // Keep the fixed upper support and the actual ink above it below
+      // the real host title while preserving horizontal/physical scale.
+      const shell=canvas.getBoundingClientRect();
+      const title=document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect();
+      if(title?.height&&shell.height){
+        const v=viewportRef.current,ppm=getPixelsPerMeter(v),anchorY=.5*v.height+v.offsetY-1.6*ppm;
+        const target=title.bottom-shell.top+46;
+        const allowed=v.height-49-(.5*v.height+v.offsetY+.65*ppm);
+        const shift=Math.max(0,Math.min(target-anchorY,allowed));
+        if(shift>0.5){
+          const original=cameraRef.current,applied={...original,offsetY:original.offsetY+shift};
+          hemisphereStoryLaneRef.current={original,applied,zoomBase:baseScaleRef.current};
+          cameraRef.current=applied;viewportRef.current={...v,...applied};setOverlayViewport(viewportRef.current);
+        }
+      }
+    }
+    const waveDeck=p.meta.id==='wave-vibration-coupling'?requestedStoryDeckRef.current:null;
+    const waveBeat=waveDeck&&waveDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const waveCausalStory=waveDeck?.id==='wave-vibration-coupling:presets'&&
+      (waveBeat?.id==='causal-wavefront-startup'&&pm.direction==='right'||waveBeat?.id==='causal-wavefront-left'&&pm.direction==='left')&&
+      waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&isStockCausalWaveTeaching(pm)&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
+      !userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const waveInterferenceStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockInterferenceBeat(pm)&&
+      waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
+    const waveStandingStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockStandingBeat(pm)&&
+      waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
+    const waveDopplerStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockDopplerBeat(pm)&&
+      waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
+    const waveBoundedStory=waveCausalStory||waveInterferenceStory||waveStandingStory||waveDopplerStory;
+    const priorCausal=waveCausalStoryCameraRef.current;
+    if(priorCausal&&(!waveBoundedStory||cameraRef.current!==priorCausal.applied)){
+      waveCausalStoryCameraRef.current=null;
+      if(p.meta.id==='wave-vibration-coupling'&&cameraRef.current===priorCausal.applied&&
+         !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=priorCausal.original;baseScaleRef.current=priorCausal.zoomBase;
+        viewportRef.current={...viewportRef.current,...priorCausal.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*priorCausal.original.scale/Math.max(1e-6,baseScaleRef.current)));
       }
     }
     const waveAutomatic=p.meta.id==='wave-vibration-coupling'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||w01WideStoryStock||waveBoundedStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(waveAutomatic&&drawState!==null){
       const model=p as unknown as WaveStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as WaveCouplingParams;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.amplitude,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.amplitude,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,w01WideStoryStock,waveCausalStory,waveInterferenceStory||waveStandingStory||waveDopplerStory?waveBeat?.id:null]);
       const fresh=waveSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1273,32 +2054,77 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        waveSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        const hud=waveBoundedStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=waveInterferenceStory||waveStandingStory||waveDopplerStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        waveSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+11:90):28,
+          bottom:hud?.height?Math.min(bottom,hud.top-box.top-14):bottom}};
       }
       const safe=waveSafeRef.current!.safe;
       if(fresh||!model.waveBoundsFit(pp,v,safe)){
         const next=model.fitWaveViewport(pp,v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+        if(next){
+          if(waveBoundedStory){const owner=waveCausalStoryCameraRef.current;waveCausalStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+        }
+      }
+    }
+    const rippleDeck=p.meta.id==='wave-2d-ripple-fdtd'?requestedStoryDeckRef.current:null;
+    const rippleBeat=rippleDeck&&rippleDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const rippleInvalidStockStory=rippleBeat?.id==='fdtd-overlap-invalid'&&pm.mode==='double-slit'&&pm.slitWidthCells===20&&pm.slitSepCells===14;
+    const rippleSingleStockStory=rippleBeat?.id==='fdtd-single-slit-diffraction'&&pm.mode==='single-slit';
+    const rippleRefractionStockStory=rippleBeat?.id==='fdtd-refraction-snell'&&pm.mode==='refraction-prism'&&
+      pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1;
+    const exactRippleDouble=pm.mode==='double-slit'&&pm.waveSpeed===1&&pm.wavelengthCells===10&&
+      pm.slitWidthCells===5&&pm.slitSepCells===30&&pm.amplitude===1;
+    const rippleDoubleStockStory=rippleBeat?.id==='fdtd-double-slit-interference'&&exactRippleDouble;
+    const rippleFastStockStory=rippleBeat?.id==='fdtd-double-slit-fast'&&pm.mode==='double-slit'&&pm.waveSpeed===2&&
+      pm.wavelengthCells===10&&pm.slitWidthCells===5&&pm.slitSepCells===30&&pm.amplitude===1;
+    const rippleObstacleStockStory=rippleBeat?.id==='fdtd-obstacle-shadow-bend'&&pm.mode==='obstacle-diffraction'&&pm.waveSpeed===1&&
+      pm.wavelengthCells===12&&pm.slitWidthCells===5&&pm.slitSepCells===28&&pm.amplitude===1;
+    const rippleStockStory=!!rippleDeck&&rippleDeck.id==='wave-2d-ripple-fdtd:presets'&&
+      (rippleSingleStockStory||rippleInvalidStockStory||rippleRefractionStockStory||rippleDoubleStockStory||rippleFastStockStory||rippleObstacleStockStory)&&rippleBeat?.simAction==='reset-pause'&&!rippleBeat.camera&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const priorRippleStory=rippleStockStoryCameraRef.current;
+    if(priorRippleStory&&(!rippleStockStory||cameraRef.current!==priorRippleStory.applied)){
+      rippleStockStoryCameraRef.current=null;
+      if(p.meta.id==='wave-2d-ripple-fdtd'&&cameraRef.current===priorRippleStory.applied&&
+          !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=priorRippleStory.original;
+        baseScaleRef.current=priorRippleStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...priorRippleStory.original};
+        setOverlayViewport(viewportRef.current);setZoomPercent(Math.round(100*priorRippleStory.original.scale/Math.max(1e-6,priorRippleStory.zoomBase)));
       }
     }
     const rippleAutomatic=p.meta.id==='wave-2d-ripple-fdtd'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||rippleStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(p.meta.id==='wave-2d-ripple-fdtd'&&drawState!==null){
       const model=p as unknown as RippleStagePlugin,cur=latestRef.current,v=viewportRef.current;
-      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,rippleStockStory,rippleInvalidStockStory,rippleRefractionStockStory,rippleDoubleStockStory,rippleFastStockStory,rippleObstacleStockStory]);
       const fresh=rippleSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        rippleSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        const hud=rippleStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const baselineBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+        const bottom=rippleStockStory?Math.min(baselineBottom,v.height-16,hud&&hud.height>0?hud.top-box.top-16:v.height-16):baselineBottom;
+        const title=rippleStockStory&&(rippleInvalidStockStory||rippleRefractionStockStory||rippleDoubleStockStory||rippleFastStockStory||rippleObstacleStockStory)?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+        rippleSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
       const safe=rippleSafeRef.current!.safe;
       if(rippleAutomatic&&(fresh||!model.rippleBoundsFit(v,safe))){
         const next=model.fitRippleViewport(v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+        if(next){
+          if(rippleStockStory){
+            const owner=rippleStockStoryCameraRef.current;
+            rippleStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};
+          }
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
+          setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+        }
       }
     }
     const rippleCrop=p.meta.id==='wave-2d-ripple-fdtd'&&drawState!==null&&userTransformedViewRef.current&&!latestRef.current.presentationMode&&
@@ -1390,6 +2216,163 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+
+
+    // Open and analytically clipped Kepler trajectories need live following.
+    // Keep the original closed-orbit, binary and Hohmann fits independent.
+    const m10ClosedGuide = p.meta.id === 'astro-orbital-mechanics' && pm.mode === 'kepler-ellipse' &&
+      readDisplayedLayers().has('orbit')
+      ? (p as unknown as OrbitStagePlugin).orbitAnalyticalGuide(pm as AstroOrbitalParams)
+      : null;
+    const m10ClosedPresentationAutomatic = Boolean(
+      m10ClosedGuide?.closed &&
+      m10ClosedGuide.points.length &&
+      latestRef.current.presentationMode &&
+      !showThreeRef.current &&
+      !userTransformedViewRef.current &&
+      !requestedStoryDeckRef.current &&
+      latestRef.current.activeFrameId === 'ground' &&
+      scrub === null &&
+      !dragModeRef.current
+    );
+    if (m10ClosedPresentationAutomatic && drawState !== null) {
+      const cur = latestRef.current, v = viewportRef.current;
+      const bounds = {
+        minX: Math.min(0, ...m10ClosedGuide!.points.map((q) => q.x)),
+        maxX: Math.max(1, ...m10ClosedGuide!.points.map((q) => q.x)),
+        minY: Math.min(-0.2, ...m10ClosedGuide!.points.map((q) => q.y)),
+        maxY: Math.max(0.45, ...m10ClosedGuide!.points.map((q) => q.y))
+      };
+      const box = canvas.getBoundingClientRect();
+      const shell = canvas.closest('[data-testid="app-shell"]');
+      const title = shell?.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect();
+      const panelNode = shell?.querySelector<HTMLElement>('[data-testid="fullscreen-formula"]');
+      const panel = panelNode?.getBoundingClientRect();
+      const controls = shell?.querySelector('[data-testid="fullscreen-controls"]')?.getBoundingClientRect();
+      const docked = panelNode?.dataset.layout === 'docked';
+      const mark = classroomMarkScale(v.width, v.height);
+      const fontPx = Math.round(14 * mark);
+      const readout = orbitReadoutLaneRef.current;
+      const legendTop = Math.max(94 - fontPx, readout?.top ?? 12);
+      const legendX = Math.max(18, readout?.left ?? 18);
+      const maxLegendWidth = Math.max(180, (readout?.right ?? v.width - 18) - legendX);
+      ctx.save();
+      ctx.font = `${fontPx}px sans-serif`;
+      const legendLines = ctx.measureText('虚线：解析轨道 · 实线：真实积分轨迹').width <= maxLegendWidth ? 1 : 2;
+      ctx.restore();
+      const legendBottom = legendTop + fontPx + (legendLines - 1) * (fontPx + 6) + 12;
+      const titleBottom = !docked && title && title.height > 0 ? title.bottom - box.top + 12 : 24;
+      const right = docked ? v.width - 24 : panel && panel.width > 0 ? panel.left - box.left - 20 : v.width - 340;
+      const bottom = docked ? v.height - 24 : controls && controls.height > 0 ? controls.top - box.top - 16 : v.height - 88;
+      const safe = { left: 24, right, top: Math.max(24, titleBottom, legendBottom), bottom };
+      const key = JSON.stringify([cur.resetNonce, pm.v0Ratio, v.width, v.height, docked,
+        Math.round(safe.left), Math.round(safe.right), Math.round(safe.top), Math.round(safe.bottom)]);
+      if (m10ClosedSafeRef.current?.key !== key && safe.right - safe.left >= 180 && safe.bottom - safe.top >= 140) {
+        const handles = (p as SimulationPluginV2<ParamRecord, unknown>).getControlHandles?.(drawState, pm) ?? [];
+        ctx.save();
+        ctx.font = 'bold 12px sans-serif';
+        const content: AtomicCameraContent[] = handles.map((h) => {
+          const w = ctx.measureText(h.label).width;
+          return {
+            x: h.position.x,
+            y: h.position.y,
+            leftPx: -15,
+            rightPx: w + 18,
+            topPx: -28,
+            bottomPx: 16
+          };
+        });
+        ctx.restore();
+        content.push({ x: 0, y: 0, leftPx: -20 * mark, rightPx: 20 * mark, topPx: -20 * mark, bottomPx: 48 * mark });
+        const natural = { ...v, ...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord, unknown>, pm, v.width, v.height) };
+        const fit = fitAtomicCamera(natural, bounds, content, safe);
+        if (fit) {
+          m10ClosedSafeRef.current = { key, safe };
+          cameraRef.current = fit.camera;
+          viewportRef.current = fit.camera;
+          baseScaleRef.current = fit.camera.scale;
+          setOverlayViewport(fit.camera);
+          setZoomPercent(100);
+        }
+      }
+    }
+
+    const m10OpenAutomatic=p.meta.id==='astro-orbital-mechanics'&&pm.mode==='kepler-ellipse'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&
+      latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current&&readDisplayedLayers().has('orbit')&&
+      !(p as unknown as OrbitStagePlugin).orbitAnalyticalGuide(pm as AstroOrbitalParams)?.closed;
+    if(m10OpenAutomatic&&drawState!==null){
+      const model=p as unknown as OrbitStagePlugin,cur=latestRef.current,v=viewportRef.current,ss=drawState as AstroOrbitalState;
+      const key=JSON.stringify([cur.resetNonce,pm.v0Ratio,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const fresh=m10OpenSafeRef.current?.key!==key;
+      if(fresh){
+        const box=canvas.getBoundingClientRect(),panelNode=document.querySelector<HTMLElement>(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const panel=panelNode?.getBoundingClientRect(),dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+        const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
+        const right=docked?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-340):v.width-26;
+        const bottom=docked?v.height-28:dock&&dock.height>0?dock.top-box.top-16:cur.presentationMode||cur.oscilloscopeCollapsed?v.height-84:v.height-220;
+        m10OpenSafeRef.current={key,safe:{left:30,right,top:112,bottom}};
+      }
+      const safe=m10OpenSafeRef.current!.safe;
+      if(fresh||!model.openOrbitViewportFits(ss,v,safe)){
+        const next=model.fitOpenOrbitViewport(ss,v,safe,!fresh);
+        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
+          if(fresh||cur.measureTool!=='none')setOverlayViewport(next);
+          const percent=Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100);
+          if(fresh||percent!==Math.round(v.scale/Math.max(1e-6,baseScaleRef.current)*100))setZoomPercent(percent);
+        }
+      }
+    }
+
+    // O01's direct Newton presentation reserves the actual classroom chrome.
+    // Compact generated Newton story inherits the measured classroom lanes.
+    // Workbench, authored Story and manual movement retain camera authority.
+    const o01Deck=p.meta.id==='optics-wave-interference'?requestedStoryDeckRef.current:null;
+    const o01Beat=o01Deck&&o01Deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const o01StockNewtonStory=o01Deck?.id==='optics-wave-interference:presets'&&
+      (o01Beat?.id==='newtons-rings-standard'||o01Beat?.id==='newton-bright-center')&&
+      o01Beat.simAction==='reset-pause'&&!o01Beat.camera;
+    const o01NewtonDirect=p.meta.id==='optics-wave-interference'&&pm.mode==='newtons-rings'&&
+      latestRef.current.presentationMode&&(!o01Deck||o01StockNewtonStory)&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&scrub===null;
+    const o01Saved=o01NewtonPresentationRef.current;
+    if(o01Saved&&(!o01NewtonDirect||userTransformedViewRef.current||cameraRef.current!==o01Saved.applied)){
+      o01NewtonPresentationRef.current=null;
+      if(p.meta.id==='optics-wave-interference'&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
+          cameraRef.current===o01Saved.applied&&o01Saved.applied!==o01Saved.original){
+        cameraRef.current=o01Saved.original;baseScaleRef.current=o01Saved.baseScale;
+        viewportRef.current={...viewportRef.current,...o01Saved.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*o01Saved.original.scale/Math.max(1e-6,o01Saved.baseScale)));
+      }
+    }
+    let o01NewtonClassroom: (NonNullable<ReturnType<typeof newtonPresentationChrome>>['style'] & { tightStoryRail?:boolean; stockStoryAxes?:boolean }) | undefined;
+    if(o01NewtonDirect&&drawState!==null){
+      const v=viewportRef.current, box=canvas.getBoundingClientRect(), shell=canvas.closest('[data-testid="app-shell"]');
+      const read=(id:string)=>shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
+      const title=read('fullscreen-title'),formula=read('fullscreen-formula'),controls=read('fullscreen-controls');
+      const storyHud=o01StockNewtonStory?read('story-hud'):undefined;
+      const lane=title&&formula&&controls?newtonPresentationChrome(v,window.innerWidth,window.innerHeight,box,title,formula,controls,storyHud):null;
+      if(lane){
+        o01NewtonClassroom=o01StockNewtonStory?{...lane.style,stockStoryAxes:true,tightStoryRail:v.width<=710}:lane.style;
+        if(!userTransformedViewRef.current&&!storyCameraTweenRef.current&&!dragModeRef.current){
+          const key=JSON.stringify([v.width,v.height,v.dpr,lane.safe,lane.style.fontPx]);
+          const previous=o01NewtonPresentationRef.current;
+          if(previous?.key!==key){
+            const original=previous?.original??cameraRef.current,baseScale=previous?.baseScale??baseScaleRef.current;
+            const next=fitNewtonPresentation({...v,...original},lane)?.camera;
+            const applied=next&&[next.scale-original.scale,next.offsetX-original.offsetX,next.offsetY-original.offsetY]
+              .some(n=>Math.abs(n)>1e-7)?next:original;
+            o01NewtonPresentationRef.current={key,original,baseScale,applied};
+            if(cameraRef.current!==applied){
+              cameraRef.current=applied;baseScaleRef.current=applied===original?baseScale:applied.scale;
+              viewportRef.current={...viewportRef.current,...applied};setOverlayViewport(viewportRef.current);
+              setZoomPercent(Math.round(100*applied.scale/Math.max(1e-6,baseScaleRef.current)));
+            }
+          }
+        }
+      }
+    }
+
     // O01's apparatus, fringe image, curve and wavelength rail occupy a
     // fixed teaching-world rectangle. Keep the default normal-workbench
     // camera if it fits; otherwise minimally translate or reduce its scale.
@@ -1501,13 +2484,29 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     // Keep real teaching geometry in the uncovered stage, without altering
     // state, story camera ownership or a teacher's manual pan/zoom.
+    const orbitDeck=p.meta.id==='stse-gravity-assist-rendezvous'?requestedStoryDeckRef.current:null;
+    const orbitBeat=orbitDeck&&orbitDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const orbitStockStory=orbitDeck?.id==='stse-gravity-assist-rendezvous:presets'&&orbitBeat?.id==='rendezvous-prograde-paradox'&&
+      orbitBeat.simAction==='reset-pause'&&!orbitBeat.camera&&pm.mode==='rendezvous'&&pm.rendezvousBurn==='prograde-boost'&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!userTransformedViewRef.current&&
+      !storyCameraTweenRef.current&&!showThreeRef.current;
+    const previousOrbitStory=orbitCompareStockCameraRef.current;
+    if(previousOrbitStory&&(!orbitStockStory||cameraRef.current!==previousOrbitStory.applied)){
+      orbitCompareStockCameraRef.current=null;
+      if(p.meta.id==='stse-gravity-assist-rendezvous'&&cameraRef.current===previousOrbitStory.applied&&
+          !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=previousOrbitStory.original;baseScaleRef.current=previousOrbitStory.base;
+        viewportRef.current={...viewportRef.current,...previousOrbitStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*previousOrbitStory.original.scale/Math.max(1e-6,previousOrbitStory.base)));
+      }
+    }
     const orbitCompareAutomatic=p.meta.id==='stse-gravity-assist-rendezvous'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||orbitStockStory)&&!dragModeRef.current;
     if(orbitCompareAutomatic&&drawState!==null){
       const cur=latestRef.current,v=viewportRef.current,s=drawState as GravityAssistRendezvousState;
       const relative=pm.mode==='gravity-assist'&&cur.activeFrameId==='planet-frame';
       const origin=relative?s.planetPos:{x:0,y:0};
-      const key=JSON.stringify([cur.resetNonce,pm.mode,cur.activeFrameId,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const key=JSON.stringify([cur.resetNonce,pm.mode,cur.activeFrameId,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,orbitStockStory]);
       const fresh=orbitCompareSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1516,13 +2515,19 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const docked=cur.presentationMode&&panelNode?.dataset.layout==='docked';
         const right=docked?v.width-48:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-72:v.width-356):v.width-72;
-        const bottom=docked?v.height-36:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-48:v.height-210):v.height-80;
-        orbitCompareSafeRef.current={key,safe:{left:docked?48:72,right,top:104,bottom}};
+        const directBottom=docked?v.height-36:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-48:v.height-210):v.height-80;
+        const hud=orbitStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const bottom=orbitStockStory?Math.min(directBottom,v.height-24,hud?.height?hud.top-box.top-14:v.height-24):directBottom;
+        const readout=orbitReadoutLaneRef.current;
+        const inset=readout ? readout.top + Math.max(12,Math.min(25,v.height*.016))*4+18 : 104;
+        orbitCompareSafeRef.current={key,safe:{left:docked?48:72,right,top:Math.max(72,inset),bottom}};
       }
       const safe=orbitCompareSafeRef.current!.safe;
+      const velocity=relative?{x:s.vel.x-s.planetVel.x,y:s.vel.y-s.planetVel.y}:s.vel;
       const points=[{x:s.pos.x-origin.x,y:s.pos.y-origin.y},{x:s.planetPos.x-origin.x,y:s.planetPos.y-origin.y},
+        {x:s.pos.x-origin.x+.42*velocity.x,y:s.pos.y-origin.y+.42*velocity.y},
         ...s.trail.map(q=>({x:relative?q.x-q.px:q.x,y:relative?q.y-q.py:q.y}))];
-      if(pm.mode==='rendezvous')points.push({x:-1,y:-1},{x:1,y:1});
+      if(pm.mode==='rendezvous'){const horizon=orbitStockStory?1.48:1;points.push({x:-horizon,y:-horizon},{x:horizon,y:horizon});}
       for(const h of (p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[])points.push({x:h.position.x-origin.x,y:h.position.y-origin.y});
       const minX=Math.min(...points.map(q=>q.x)),maxX=Math.max(...points.map(q=>q.x)),minY=Math.min(...points.map(q=>q.y)),maxY=Math.max(...points.map(q=>q.y));
       const effective=computeEffectiveViewport(v,drawState).effectiveVp;
@@ -1530,12 +2535,63 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fits=first.x>=safe.left&&first.y>=safe.top&&last.x<=safe.right&&last.y<=safe.bottom;
       if((fresh||!fits)&&safe.right-safe.left>128&&safe.bottom-safe.top>128){
         const unitPpm=getPixelsPerMeter({...v,scale:1});
-        const ppm=Math.min((safe.right-safe.left-24)/Math.max(2.4,maxX-minX),(safe.bottom-safe.top-24)/Math.max(2.4,maxY-minY),1.25*unitPpm);
+        const ppm=Math.min((safe.right-safe.left-24)/Math.max(2.4,maxX-minX),(safe.bottom-safe.top-24)/Math.max(2.4,maxY-minY),(orbitStockStory?2.05:1.25)*unitPpm);
         if(Number.isFinite(ppm)&&ppm>0&&unitPpm>0){
           const anchor=worldToScreen(0,0,{...v,scale:1,offsetX:0,offsetY:0});
           const next={...v,scale:ppm/unitPpm,offsetX:(safe.left+safe.right)/2-(minX+maxX)*ppm/2-anchor.x,offsetY:(safe.top+safe.bottom)/2+(minY+maxY)*ppm/2-anchor.y};
+          if(orbitStockStory){const owner=orbitCompareStockCameraRef.current;orbitCompareStockCameraRef.current={original:owner?.original??cameraRef.current,applied:next,base:owner?.base??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
           setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+        }
+      }
+    }
+    // Scoped Bob studio camera ownership. Only the static viewport basis can
+    // change; computeEffectiveViewport still uses the engine's true frame
+    // origin for each paint, hit test, and pointer sample.
+    const m11BobStudio=p.meta.id==='mech-shm-resonance'&&pm.mode==='pendulum-compare'&&
+      latestRef.current.activeFrameId==='shm-bob'&&!latestRef.current.presentationMode&&!userTransformedViewRef.current&&
+      !requestedStoryDeckRef.current&&!showThreeRef.current&&!masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'&&drawState!==null;
+    const previousBob=m11BobStudioCameraRef.current;
+    const applyBobCamera=(camera:CameraTransform)=>{
+      cameraRef.current=camera;
+      viewportRef.current={...viewportRef.current,...camera};
+      setOverlayViewport(viewportRef.current);
+      setZoomPercent(Math.round(100*camera.scale/Math.max(1e-6,baseScaleRef.current)));
+    };
+    if(previousBob&&(!m11BobStudio||cameraRef.current!==previousBob.applied)){
+      m11BobStudioCameraRef.current=null;
+      if(!userTransformedViewRef.current&&cameraRef.current===previousBob.applied&&previousBob.applied!==previousBob.original)
+        applyBobCamera(previousBob.original);
+    }
+    const m11Host=m11BobStudio?readM11BobStudioHost(canvas,viewportRef.current):undefined;
+    if(m11BobStudio){
+      const saved=m11BobStudioCameraRef.current;
+      if(!m11Host){
+        m11BobStudioCameraRef.current=null;
+        if(saved&&cameraRef.current===saved.applied&&saved.applied!==saved.original)applyBobCamera(saved.original);
+      }else{
+        const v=viewportRef.current,original=saved?.original??cameraRef.current;
+        const measureHost={...m11Host,obstacles:m11Host.obstacles.filter(o=>o.id!=='tools-menu')};
+        const L=Number(pm.lengthL),q=Math.abs(Number(pm.initialAngleDeg))*Math.PI/180;
+        const mark=classroomMarkScale(v.width,v.height);
+        const key=JSON.stringify([v.width,v.height,v.dpr,L,q,original,measureHost,document.fonts.status]);
+        if(saved?.key!==key){
+          ctx.save();
+          ctx.font=(13*mark)+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+          const label=ctx.measureText('理想刚性杆 · 无阻尼自由摆');
+          ctx.font='bold 12px monospace';ctx.textAlign='left';
+          // Include the longest signed release displacement and vertical coordinate.
+          const badgeText='随动参考系锁定: ('+(-L*Math.sin(q)).toFixed(2)+', '+(-L).toFixed(2)+') m';
+          const lockRight=12+14+ctx.measureText(badgeText).width;
+          ctx.restore();
+          const origin=worldToScreen(0,0,{...v,...original});
+          const fit=fitPendulumBobStudio({host:measureHost,base:{...origin,ppm:getPixelsPerMeter({...v,...original})},
+            length:L,release:q,ink:{left:label.actualBoundingBoxLeft,right:label.actualBoundingBoxRight,
+              above:16*mark+label.actualBoundingBoxAscent,lockRight}});
+          const applied=fit.status==='FIT'?{scale:fit.ppm/getPixelsPerMeter({...v,scale:1}),
+            offsetX:fit.x-.45*v.width,offsetY:fit.y-.5*v.height}:original;
+          m11BobStudioCameraRef.current={key,original,applied,fit};
+          if(cameraRef.current!==applied)applyBobCamera(applied);
         }
       }
     }
@@ -1555,6 +2611,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
 
     const { effectiveVp: vp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);
+    if (canvas.dataset.m11FollowCardLayout && (drawState === null || p.meta.id !== 'mech-shm-resonance' || pm.mode !== 'pendulum-compare' ||
+        latestRef.current.activeFrameId !== 'shm-bob' || latestRef.current.presentationMode)) delete canvas.dataset.m11FollowCardLayout;
+    let atwoodHud: ReturnType<typeof b4AtwoodStudioHudLanes> | undefined;
     const presentationBounds=latestRef.current.presentationMode?presentationDiagramBounds(p.meta.id,pm):null;
     if(presentationBounds){
       const a=worldToScreen(presentationBounds.minX,presentationBounds.maxY,vp),b=worldToScreen(presentationBounds.maxX,presentationBounds.minY,vp);
@@ -1573,42 +2632,287 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if (drawState !== null) {
       const layerSet = readDisplayedLayers();
       const contactSharedLabels: CanvasLabel[] | undefined = p.meta.id === 'mech-block-conveyor' && showFbd && !masked ? [] : undefined;
+      const contactFbdObstacles: LabelObstacle[] | undefined = contactSharedLabels ? [] : undefined;
       // M02's model labels must avoid the angle annotation painted below by
       // the host. Keep both idle and hover slots free for visible handles so
       // a hover does not cause the surrounding labels to jump.
       const hostLabelObstacles: LabelObstacle[] = [];
-      if(p.meta.id==='mech-dynamic-equilibrium'&&!masked){
+      if(measuredLaneModels.includes(p.meta.id))for(const {rect:r} of intersectingLaneObstacles(vp.width,vp.height,readMeasuredObstacles())){
+        const left=Math.max(0,r.left),right=Math.min(vp.width,r.right),top=Math.max(0,r.top),bottom=Math.min(vp.height,r.bottom);
+        hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
+      }
+      if((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation')&&!masked){
+        const hm=classroomHandleMark(p.meta.id,vp),springHandle=p.meta.id==='mech-spring-separation';
         const box=(left:number,top:number,right:number,bottom:number)=>hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
         ctx.save();
         for(const h of (p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[]){
           const idle=h.showWhenIdle!==false;
           if(!idle&&h.id!==hoveredHandleIdRef.current)continue;
           const s=worldToScreen(h.position.x,h.position.y,vp);
-          box(s.x-18,s.y-18,s.x+18,s.y+18);
+          box(s.x-18*hm,s.y-18*hm,s.x+18*hm,s.y+18*hm);
           if(idle){
-            ctx.font='bold 11px sans-serif';
-            box(s.x+6,s.y-12,s.x+14+ctx.measureText(h.label).width,s.y+10);
+            ctx.font='bold '+Math.round(11*hm)+'px sans-serif';
+            const tw=ctx.measureText(h.label).width;
+            const lx=springHandle?Math.max(6,Math.min(vp.width-tw-6,s.x-tw/2)):s.x+10*hm;
+            const ly=s.y+(springHandle?-12:4)*hm;
+            box(lx-4*hm,ly-14*hm,lx+tw+4*hm,ly+4*hm);
           }
-          ctx.font='bold 12px sans-serif';
-          const width=ctx.measureText(h.label).width+14;
-          const x=Math.max(6,Math.min(vp.width-width-6,s.x+14));
-          const y=Math.max(18,Math.min(vp.height-8,s.y-16));
-          box(x-4,y-17,x+width+4,y+13);
+          ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
+          const width=ctx.measureText(h.label).width+14*hm;
+          const x=Math.max(6*hm,Math.min(vp.width-width-6*hm,s.x+14*hm));
+          const y=Math.max(18*hm,Math.min(vp.height-8*hm,s.y-16*hm));
+          box(x-4*hm,y-17*hm,x+width+4*hm,y+13*hm);
         }
         ctx.restore();
       }
+      // M07 reserves the same enlarged handle/tooltip geometry the stage
+      // actually paints, but only for non-compact M07. The model owns labels.
+      const m07HandleLayout = p.meta.id==='mech-conical-turntable'&&!masked ? classroomHandleMark(p.meta.id,vp) : 1;
+      if(m07HandleLayout>1){
+        const hm=m07HandleLayout, mask=(x:number,y:number,width:number,height:number)=>hostLabelObstacles.push({x,y,width,height});
+        ctx.save();
+        for(const h of (p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[]){
+          const idle=h.showWhenIdle!==false;
+          if(!idle&&h.id!==hoveredHandleIdRef.current)continue;
+          const s=worldToScreen(h.position.x,h.position.y,vp);
+          mask(s.x,s.y,36*hm,36*hm);
+          ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
+          const w=ctx.measureText(h.label).width+14*hm;
+          const tipX=Math.max(6*hm, Math.min(vp.width-w-6*hm, s.x+14*hm));
+          const tipY=Math.max(18*hm,Math.min(vp.height-8*hm,s.y-16*hm))-2*hm;
+          mask(tipX+w/2,tipY,w+6*hm,28*hm);
+          if(idle&&(h.id==='length'||!layerSet.has('turntable'))){
+            ctx.font='bold '+Math.round(11*hm)+'px sans-serif';
+            const tw=ctx.measureText(h.label).width;
+            const pos=h.id==='length'?turntableLengthCaption(s.x,s.y,vp.width,vp.height,tw,Number(pm.pendulumLength)*getPixelsPerMeter(vp),hm):{x:s.x+10*hm,y:s.y+4*hm};
+            mask(pos.x+tw/2,pos.y-4*hm,tw+6*hm,16*hm);
+          }
+        }
+        ctx.restore();
+      }
+      // Default compact keeps its established inboard lane. In the wide
+      // stock e=0 lesson the target stays on the right, so a stable left cue
+      // avoids the right plate without flipping sides during playback.
+      const b4StockInelasticCue=pm.restitution===0&&pm.massRatio===2&&pm.friction===0;
+      const b4WideInelasticCue=p.meta.id==='builder-mechanics-lab'&&pm.scenario==='elastic-collision'&&
+        b4StockInelasticCue&&vp.width>=1700&&vp.height>=900&&!showThreeRef.current&&scrub===null;
+      // Medium classroom canvases can also bring either stock handle right
+      // up to a wall. Stay on the old ink path unless the true plate intrudes.
+      const b4AdaptiveRailCue=p.meta.id==='builder-mechanics-lab'&&pm.scenario==='elastic-collision'&&
+        (b4StockInelasticCue||(pm.restitution===1&&pm.massRatio===1&&pm.friction===0))&&
+        vp.width>=1400&&vp.height>=800&&!showThreeRef.current&&scrub===null;
+      const collisionReadoutLane=(()=>{
+        if(p.meta.id!=='builder-mechanics-lab'||pm.scenario!=='elastic-collision'||!cradleAutomatic||
+          !drawState||(!cradleSafeRef.current?.collisionFixed&&!b4WideInelasticCue&&!b4AdaptiveRailCue)||!latestRef.current.presentationMode)return undefined;
+        const bodies=(drawState as SandboxState).bodies;
+        const left=bodies.find(b=>b.id==='left-wall'&&!b.dynamic&&b.shape==='box');
+        const right=bodies.find(b=>b.id==='right-wall'&&!b.dynamic&&b.shape==='box');
+        if(!left||!right)return undefined;
+        return b4CollisionInboardLane(vp.width,worldToScreen(left.x+left.halfW,left.y,vp).x,
+          worldToScreen(right.x-right.halfW,right.y,vp).x);
+      })();
+      const collisionMassCaption=(()=>{
+        if(!collisionReadoutLane||masked)return null;
+        const mass=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)?.find(h=>h.id==='mass-ratio');
+        if(!mass)return null;
+        const anchor=worldToScreen(mass.position.x,mass.position.y,vp),ppm=getPixelsPerMeter(vp);
+        const balls=(drawState as SandboxState).bodies.filter(b=>b.dynamic&&b.shape==='ball').map(ball=>{
+          const center=worldToScreen(ball.x,ball.y,vp);
+          return b4PaintedBlockBox(center.x,center.y,ball.halfW*ppm,ball.halfH*ppm,0);
+        });
+        ctx.save();ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.font='bold 11px sans-serif';
+        const idle=ctx.measureText(mass.label);
+        ctx.textBaseline='middle';ctx.font='bold 12px sans-serif';
+        const hover=ctx.measureText(mass.label);
+        ctx.restore();
+        if (b4AdaptiveRailCue&&!cradleSafeRef.current?.collisionFixed&&!b4WideInelasticCue) {
+          const {left,right}=collisionReadoutLane;
+          const idleLeft=anchor.x+10-idle.actualBoundingBoxLeft;
+          const idleRight=anchor.x+10+Math.max(idle.width,idle.actualBoundingBoxRight);
+          const hoverWidth=hover.width+14;
+          const hoverLeft=Math.max(6,Math.min(vp.width-hoverWidth-6,anchor.x+14));
+          if(idleLeft>=left&&idleRight<=right&&hoverLeft>=left&&hoverLeft+hoverWidth<=right)return null;
+        }
+        return layoutB4CollisionMassCaption(collisionReadoutLane,anchor.x,anchor.y,vp.height,idle,hover,balls,b4StockInelasticCue&&(b4WideInelasticCue||b4AdaptiveRailCue)?"left":"right");
+      })();
+      const collisionHostObstacles=collisionMassCaption?.obstacles.map(b=>({x:b.left,y:b.top,width:b.right-b.left,height:b.bottom-b.top}));
       // The S02 readout is screen-space, not world-space. Keep it below the
       // fullscreen title and left of the formula card using the shell's layout
       // (left 68px, top 24px, formula width min(320px,38vw), right 24px).
       const presentationReadoutArea = p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
+        : (p.meta.id === 'stse-gravity-assist-rendezvous' || p.meta.id === 'astro-orbital-mechanics') ? orbitReadoutLaneRef.current : collisionReadoutLane;
+      // The normalized M11 reference circle is not physical apparatus. In
+      // Bob-follow studio only, offer a measured, unobstructed HUD lane.
+      // The effective world transform above still owns every physical point.
+      const m11Follow = p.meta.id === 'mech-shm-resonance' && pm.mode === 'pendulum-compare' &&
+        latestRef.current.activeFrameId === 'shm-bob' && !latestRef.current.presentationMode && layerSet.has('referenceCircle');
+      const m11BobLayout=m11Follow?m11BobStudioCameraRef.current?.fit:undefined;
+      const m11LegacyHost=m11Follow&&!m11BobLayout&&!masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'
+        ? readM11BobStudioHost(canvas,vp):undefined;
+      const m11FollowHost=m11LegacyHost?{area:{left:12,right:m11LegacyHost.visible.right-12,top:72},
+        obstacles:m11LegacyHost.obstacles.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))}:undefined;
+      // W01 named slope-rule and its proven probe-only classroom lineage.
+      // The preset selector remains custom after editing. No camera, SVG,
+      // workbench, other preset or authored/manual/reference view is changed.
+      const w01SlopePresentation=p.meta.id==='wave-vibration-coupling'&&pm.mode==='transverse'&&
+        latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&scrub===null&&
+        !userTransformedViewRef.current&&!showThreeRef.current&&
+        ((!requestedStoryDeckRef.current&&w01SlopeLineageRef.current)||w01WideStoryStock) ? (() => {
+          const box=canvas.getBoundingClientRect(),shell=canvas.closest('[data-testid="app-shell"]');
+          if(!shell||box.width<=0||box.height<=0)return undefined;
+          const sx=vp.width/box.width,sy=vp.height/box.height,obstacles:LabelObstacle[]=[];
+          for(const id of ['fullscreen-title','fullscreen-formula','fullscreen-controls']){
+            const r=shell.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
+            if(!r||r.width<=0||r.height<=0||r.left>=box.right||r.right<=box.left||r.top>=box.bottom||r.bottom<=box.top)continue;
+            obstacles.push({x:((r.left+r.right)/2-box.left)*sx,y:((r.top+r.bottom)/2-box.top)*sy,
+              width:r.width*sx+4,height:r.height*sy+4});
+          }
+          return {markScale:classroomMarkScale(window.innerWidth,window.innerHeight),obstacles};
+        })() : undefined;
+      // A flat O01 contact keeps its physical camera. Only its compact direct
+      // header captions see measured title/panel/controls rectangles.
+      const o01DirectFlatContact=p.meta.id==='optics-wave-interference'&&pm.mode==='thin-film-wedge'&&
+        pm.wedgeAngleDeg===0&&pm.defectMode==='flat'&&latestRef.current.presentationMode&&
+        latestRef.current.activeFrameId==='ground'&&!requestedStoryDeckRef.current&&!userTransformedViewRef.current&&
+        !showThreeRef.current&&scrub===null&&window.innerWidth>window.innerHeight;
+      // Generated flat-contact Story uses a different Canvas lane from the
+      // direct fullscreen lesson; only forward this flag to its own renderer.
+      const o01FlatContactStoryRail=p.meta.id==='optics-wave-interference'&&pm.mode==='thin-film-wedge'&&
+        pm.wedgeAngleDeg===0&&pm.defectMode==='flat'&&latestRef.current.presentationMode&&!!requestedStoryDeckRef.current&&
+        latestRef.current.activeFrameId==='ground'&&!userTransformedViewRef.current&&!showThreeRef.current&&
+        !masked&&scrub===null&&window.innerWidth<=1280&&window.innerHeight<=720;
+      const o01FlatContactWideFont=o01DirectFlatContact&&!masked
+        ? wideFlatContactCaptionFont(window.innerWidth,window.innerHeight):undefined;
+      const o01FlatContactChrome=o01DirectFlatContact&&window.innerWidth<=1280&&window.innerHeight<=720
+        ? (() => {
+          const b=canvas.getBoundingClientRect(),shell=canvas.closest<HTMLElement>('[data-testid="app-shell"]');
+          if(!shell||shell.dataset.appMode!=='stage'||shell.dataset.lessonSegment!==undefined||b.width<=0||b.height<=0)return undefined;
+          const sx=vp.width/b.width,sy=vp.height/b.height;
+          const read=(id:string)=>{
+            const node=shell.querySelector<HTMLElement>('[data-testid="'+id+'"]');
+            if(!node)return undefined;
+            const style=getComputedStyle(node),r=node.getBoundingClientRect();
+            if(style.visibility!=='visible'||Number(style.opacity)<=0||r.width<=0||r.height<=0)return undefined;
+            return {left:(r.left-b.left)*sx,right:(r.right-b.left)*sx,top:(r.top-b.top)*sy,bottom:(r.bottom-b.top)*sy};
+          };
+          const title=read('fullscreen-title');
+          if(!title)return undefined;
+          const other=['fullscreen-formula','fullscreen-controls','right-control-panel','stage-tool-dock'].flatMap(id=>{
+            const rect=read(id);return rect?[rect]:[];
+          });
+          return {title,other};
+        })()
         : undefined;
+      // Share only this paint's labels with the two witnessed E04 fallbacks.
+      // If native forces are enabled the native path still owns all arrows.
+      const inductionDrivenIdeal = p.meta.id === 'em-induction-double-rod' && isDrivenIdealSingleCapacitor(pm as InductionParams);
+      const inductionFallbackLabelOptIn = p.meta.id === 'em-induction-double-rod' &&
+        ((pm.rodMode === 'single' && pm.circuitLoad === 'battery') || inductionDrivenIdeal);
+      const inductionIdealForceConnector = inductionDrivenIdeal && !masked && vp.width >= 1700 && vp.height >= 900 ? (() => {
+        const h = (p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState, pm)
+          ?.find(x => x.id === 'external-force-rod1' && x.showWhenIdle !== false);
+        if (!h?.origin) return undefined;
+        const start = worldToScreen(h.origin.x,h.origin.y,vp);
+        const end = worldToScreen(h.position.x,h.position.y,vp);
+        const hm = classroomHandleMark(p.meta.id,vp),g = 3*hm,r = 16*hm;
+        return [
+          {left:Math.min(start.x,end.x)-g,right:Math.max(start.x,end.x)+g,top:Math.min(start.y,end.y)-g,bottom:Math.max(start.y,end.y)+g},
+          {left:end.x-r,right:end.x+r,top:end.y-r,bottom:end.y+r}
+        ];
+      })():undefined;
+      const inductionFallbackLabels: import('../stage/autoFbdLabelAvoidance.js').FbdLabelRect[] | undefined =
+        inductionFallbackLabelOptIn && showFbd && !masked && !layerSet.has('forceVectors') ? [] : undefined;
       if (contactSharedLabels) {
         // Preserve the velocity and ground-friction layers; only the block
         // friction vector is already owned by the generic FBD overlay.
-        (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels);
+        (p as unknown as ContactStagePlugin).renderContactCanvas(ctx, drawState as BlockConveyorState, pm as BlockConveyorParams, { ...vp, theme: currentTheme }, layerSet, true, contactSharedLabels, contactFbdObstacles);
+      } else if(p.meta.id==='mech-vertical-circular'&&!masked&&(showFbd||verticalBuiltinStory)){
+        // The built-in Story may have a compact title/formula lane. The
+        // apparatus camera and the text resolver need the same real host
+        // occlusions; fitting physical bounds alone cannot constrain text.
+        const verticalHostObstacles=verticalBuiltinStory?(()=>{
+          const b=canvas.getBoundingClientRect();
+          return Array.from(document.querySelectorAll('[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'))
+            .filter(el=>el.getClientRects().length).map(el=>{
+              const r=el.getBoundingClientRect();
+              const left=Math.max(0,r.left-b.left-6),right=Math.min(vp.width,r.right-b.left+6);
+              const top=Math.max(0,r.top-b.top-6),bottom=Math.min(vp.height,r.bottom-b.top+6);
+              return {x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top};
+            }).filter(r=>r.width>0&&r.height>0);
+        })():hostLabelObstacles;
+        (p as unknown as VerticalStagePlugin).renderVerticalCanvas(ctx,drawState as VerticalCircularState,pm as VerticalCircularParams,{...vp,theme:currentTheme,hostLabelObstacles:verticalHostObstacles},layerSet,showFbd,showFbd&&showFbdComp);
+      } else if(p.meta.id==='mech-conical-turntable'&&showFbd&&!masked){
+        (p as unknown as TurntableStagePlugin).renderTurntableCanvas(ctx,drawState as ConicalTurntableState,pm as ConicalTurntableParams,{...vp,theme:currentTheme,...(m07HandleLayout>1?{hostLabelObstacles}:{})},layerSet,true,showFbdComp);
       } else {
-        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea, ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...(p.meta.id==='mech-dynamic-equilibrium'?{hostLabelObstacles}:{}) }, layerSet);
+        const m11ForcedGroundTheoryCard=p.meta.id==='mech-shm-resonance'&&(isExactM11Forced(pm)||isExactM11Undamped(pm))&&
+          !latestRef.current.presentationMode&&!requestedStoryDeckRef.current&&
+          latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&
+          !masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'&&!dragModeRef.current;
+        const referenceChartLane = p.meta.id==='exp-mechanics-error-lab'&&!latestRef.current.presentationMode&&
+          !requestedStoryDeckRef.current&&vp.width>=900
+          ? (()=>{const r=canvas.getBoundingClientRect();const panel=latestRef.current.rightSidebarOpen?document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect():null;
+             const right=panel&&panel.width>0?panel.left-r.left-20:vp.width-20;
+             const native={left:Math.max(55,vp.width*.055),right:Math.min(vp.width-20,right)};
+             const originX=worldToScreen(0,0,vp).x,ppm=getPixelsPerMeter(vp);
+             if(!userTransformedViewRef.current&&scrub===null){
+               x01ReferenceLaneRef.current={width:vp.width,height:vp.height,ppm,originX,lane:native};
+               return native;
+             }
+             const base=x01ReferenceLaneRef.current;
+             // A pan or zoom changes the same data-axis projection continuously,
+             // instead of abruptly dropping the wide chart back to its old aspect.
+             if(base&&base.width===vp.width&&base.height===vp.height&&base.ppm>0){
+               const project=(x:number)=>originX+(x-base.originX)*ppm/base.ppm;
+               return {left:project(base.lane.left),right:project(base.lane.right)};
+             }
+             return native;})():undefined;
+        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, referenceChartLane, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
+          ...(m11ForcedGroundTheoryCard ? { m11ForcedGroundTheoryCard:true } : {}),
+          ...(m11StockView&&m11ForcedStory&&m11StockStoryCameraRef.current?.theoryCard
+            ? { m11ForcedStoryTheoryCard:m11StockStoryCameraRef.current.theoryCard } : {}),
+          ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
+          ...(orbitStockStory && vp.width<=1500 ? { orbitProgradeStoryClearance: true } : {}),
+          ...((chaseStockStory||chaseBothLockCaption) && vp.width<=1150 ? { chaseCompactStockCaptionLane:true } : {}),
+          ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
+          ...(o01FlatContactChrome ? { o01FlatContactChrome } : {}),
+          ...(o01FlatContactWideFont ? { o01FlatContactWideFont } : {}),
+          ...(o01FlatContactStoryRail ? { o01FlatContactStoryRail } : {}),
+          ...(inductionFallbackLabels ? { inductionFallbackLabels } : {}),
+          ...(inductionIdealForceConnector ? { inductionIdealForceConnector } : {}),
+          ...(w01SlopePresentation ? { w01SlopePresentation } : {}),
+          ...(p.meta.id === B4_CLASSROOM_HAN_MODEL ? { b4StatusFontFamily: B4_CLASSROOM_HAN_FAMILY } : {}), ...(p.meta.id==='stse-gravity-assist-rendezvous'?{observationFrameId:latestRef.current.activeFrameId}:{}), ...(inductionAutomatic?{inductionLabelSafe:inductionSafeRef.current?.safe}:{}), ...(p.meta.id==='builder-optics-ray'&&pm.sceneMode==='tir-interface'&&workbenchAutomatic&&!latestRef.current.presentationMode?{opticalLabelRight:workbenchLaneRef.current??vp.width}:{}), ...(p.meta.id==='builder-composite-em-field'?{backgroundSymbolOcclusions:b1BackgroundOcclusionsRef.current}:{}), ...((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation'||m07HandleLayout>1||measuredLaneModels.includes(p.meta.id))?{hostLabelObstacles}:{}), ...(collisionHostObstacles?{hostLabelObstacles:collisionHostObstacles}:{}) }, layerSet);
+      }
+
+      if (inductionFallbackLabels && inductionDrivenIdeal) {
+        // This numeric handle is painted by the host *after* Auto-FBD.
+        // Reserve its actual idle ink and hover plate, not just the plugin's
+        // own labels. Both poses are reserved to prevent hover reflow.
+        const handle = (p as SimulationPluginV2<ParamRecord, unknown>).getControlHandles?.(drawState, pm)
+          ?.find(h => h.id === 'external-force-rod1');
+        if (handle) {
+          const anchor = worldToScreen(handle.position.x, handle.position.y, vp);
+          const hm = classroomHandleMark(p.meta.id, vp);
+          const layout = inductionForceReadoutLayout(pm as InductionParams, vp);
+          ctx.save();
+          ctx.font = `bold ${layout.fontSize}px sans-serif`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'alphabetic';
+          const ink = ctx.measureText(handle.label);
+          const x = anchor.x + 10*hm;
+          const y = anchor.y - layout.bottomRise - Math.max(0, ink.actualBoundingBoxDescent ?? layout.fontSize/4);
+          inductionFallbackLabels.push({ left: x-ink.actualBoundingBoxLeft, right: x+ink.actualBoundingBoxRight,
+            top: y-ink.actualBoundingBoxAscent, bottom: y+ink.actualBoundingBoxDescent });
+          ctx.textBaseline = 'middle';
+          const w = ctx.measureText(handle.label).width + 14*hm;
+          const left = Math.max(6*hm, Math.min(vp.width-w-6*hm, anchor.x+14*hm));
+          const cy = Math.max(6+layout.hoverHeight/2, Math.min(vp.height-6-layout.hoverHeight/2,
+            anchor.y-layout.bottomRise-layout.hoverHeight/2));
+          inductionFallbackLabels.push({ left, right: left+w, top: cy-layout.hoverHeight/2, bottom: cy+layout.hoverHeight/2 });
+          inductionFallbackLabels.push({ left: anchor.x-16*hm, right: anchor.x+16*hm,
+            top: anchor.y-16*hm, bottom: anchor.y+16*hm });
+          ctx.restore();
+        }
       }
 
       // An acknowledgement is produced only after the real selector drawing call.
@@ -1647,13 +2951,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // E04 already draws these same collinear forces with its local
         // collision-aware labels. Keep the independent Auto-FBD control as
         // a fallback when the model's own force layer is hidden, not a duplicate.
-        if(p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors')){
+        if(p.meta.id!=='mech-vertical-circular'&&p.meta.id!=='mech-conical-turntable'&&(p.meta.id!=='em-induction-double-rod'||!layerSet.has('forceVectors'))){
           renderAutoFbdToCanvas(ctx, {
             vectors,
-            viewport: contactSharedLabels ? { ...vp, theme: currentTheme } : vp,
+            viewport: contactSharedLabels || p.meta.id==='mech-projectile-coupling' ? { ...vp, theme: currentTheme } : vp,
+            paperContrast: p.meta.id==='mech-projectile-coupling',
             frameOrigin: { x: 0, y: 0 },
             showComponents: showFbdComp,
-            ...(contactSharedLabels ? { sharedLabels: contactSharedLabels } : {})
+            ...(inductionFallbackLabels?.length ? { nativeLabelObstacles: inductionFallbackLabels,
+              labelBounds: (inductionAutomatic ? inductionSafeRef.current?.safe : undefined) } : {}),
+            ...(contactSharedLabels ? { sharedLabels: contactSharedLabels, sharedObstacles: contactFbdObstacles } : {})
           });
         }
         if (vectors.length !== fbdCountRef.current) {
@@ -1665,20 +2972,34 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         setFbdCount(0);
       }
 
-      if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height);
+      if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height, contactFbdObstacles);
 
       // V2 画布直操手柄渲染
       if (!masked && v2.getControlHandles) {
         const handles = v2.getControlHandles(drawState, pm);
+        const hm=classroomHandleMark(p.meta.id,vp);
         ctx.save();
         for (const h of handles) {
           const sPos = worldToScreen(h.position.x, h.position.y, vp);
           const hovered = h.id === hoveredHandleIdRef.current;
           const showHandle = h.showWhenIdle !== false || hovered;
-          // E04's external-force control is drawn by the web shell, not the
-          // model renderer. Preserve its semantic green on white paper.
+          const dampedAngleInk=p.meta.id==='mech-shm-resonance'&&h.id==='initial-angle'&&isExactM11Damped(pm);
+          const angleCaptionPx=dampedAngleInk?Math.max(13,Math.round(13*classroomMarkScale(vp.width,vp.height))):0;
+          const angleClearance=dampedAngleInk ? .082*getPixelsPerMeter(vp)+12 : 0;
+          const inboardCaption=h.id==='mass-ratio'?collisionMassCaption:null;
+          // E04's shell handle shows the force magnitude, not the in-scene
+          // arrow label. Match the scene typography and preserve its paper color.
+          const inductionForceHandle = p.meta.id === 'em-induction-double-rod' && h.id === 'external-force-rod1';
+          const inductionForceReadout = inductionForceHandle ? inductionForceReadoutLayout(pm as InductionParams, vp) : null;
+          const atwoodMassText = p.meta.id === 'builder-mechanics-lab' && pm.scenario === 'atwood-constrained' && h.id === 'mass-ratio'
+            ? b4AtwoodTypography(vp.width, vp.height) : null;
+          // Incline mass typography is visual only. Use scenario, not the live
+          // mass value, so the tooltip does not jump during a legitimate drag.
+          const inclineMassText = p.meta.id === 'builder-mechanics-lab' && pm.scenario === 'incline-slide' &&
+            h.id === 'mass-ratio' && vp.width >= 1400 && vp.height >= 850
+            ? b4AtwoodTypography(vp.width, vp.height) : null;
           const paperHandleColor = currentTheme === 'projector'
-            ? p.meta.id === 'em-induction-double-rod' && h.id === 'external-force-rod1'
+            ? inductionForceHandle
               ? '#166534'
               : p.meta.id === 'stse-em-devices-suite' && h.id === 'device-b-field'
                 ? '#075985'
@@ -1700,21 +3021,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             : undefined;
           // S02 uses matching magnetic/electric cue colors on white Canvas.
           // The hover tooltip retains its bright semantic text on its dark card.
-          const handleColor = paperHandleColor ?? h.color ?? '#38bdf8';
+          const handleColor = currentTheme === 'projector' && atwoodMassText ? B4_ATWOOD_MASS_PAPER_INK : paperHandleColor ?? h.color ?? '#38bdf8';
           if (showHandle && hovered) {
             ctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
             ctx.shadowColor = h.color ?? '#38bdf8';
-            ctx.shadowBlur = 18;
+            ctx.shadowBlur = 18*hm;
             ctx.beginPath();
-            ctx.arc(sPos.x, sPos.y, 15, 0, Math.PI * 2);
+            ctx.arc(sPos.x, sPos.y, 15*hm, 0, Math.PI * 2);
             ctx.fill();
             ctx.shadowBlur = 0;
           }
           if (showHandle && h.origin) {
             const sOrig = worldToScreen(h.origin.x, h.origin.y, vp);
-            ctx.setLineDash([4, 3]);
+            ctx.setLineDash([4*hm, 3*hm]);
             ctx.strokeStyle = handleColor;
-            ctx.lineWidth = 1.6;
+            ctx.lineWidth = 1.6*hm;
             ctx.beginPath();
             ctx.moveTo(sOrig.x, sOrig.y);
             ctx.lineTo(sPos.x, sPos.y);
@@ -1724,22 +3045,39 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           if (showHandle) {
             ctx.fillStyle = handleColor;
             ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2*hm;
             ctx.beginPath();
-            ctx.arc(sPos.x, sPos.y, hovered ? 9 : 7, 0, Math.PI * 2);
+            ctx.arc(sPos.x, sPos.y, (hovered ? 9 : 7)*hm, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
-            ctx.font = hovered ? 'bold 12px sans-serif' : 'bold 11px sans-serif';
+            if (inductionForceReadout) {
+              ctx.font = `bold ${inductionForceReadout.fontSize}px sans-serif`;
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'alphabetic';
+            } else if (atwoodMassText || inclineMassText) {
+              const type = atwoodMassText ?? inclineMassText!;
+              ctx.font = `bold ${hovered ? type.massHoverPx : type.massIdlePx}px sans-serif`;
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'alphabetic';
+            } else if(dampedAngleInk){
+              ctx.font='bold '+angleCaptionPx+'px sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+            } else {
+              ctx.font = 'bold '+Math.round((hovered?12:11)*hm)+'px sans-serif';
+              if(inboardCaption){ctx.textAlign='left';ctx.textBaseline='alphabetic';}
+            }
           }
           // S02's electric handle lies to the left of the chamber. Put its
           // label outside the field region, without changing the drag anchor.
-          const labelOutsideLeft = (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') ||
-            (p.meta.id === 'astro-orbital-mechanics' && h.id === 'periapsis-speed' && latestRef.current.presentationMode &&
-              document.querySelector('[data-testid="fullscreen-formula"]')?.getAttribute('data-layout') !== 'docked');
+          const sonicStockProbe = p.meta.id === 'wave-vibration-coupling' && h.id === 'wave-probe' &&
+            Number(pm.sourceSpeedRatio) >= 1 && stockDopplerBeat(pm) !== null && readDisplayedLayers().has('probeParticle');
+          const labelOutsideLeft = p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field';
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
           const redundantAnchoredLabel = (
+            // P has a separate causal-status label above the dot. Keep coordinates
+            // available on hover without the idle green line over the envelope.
+            sonicStockProbe ||
             (p.meta.id === 'modern-photoelectric-compton' && ['anode-voltage-point','incident-wavelength','compton-scatter-angle'].includes(h.id) && readDisplayedLayers().has('apparatus')) ||
             (p.meta.id === 'thermo-cycles-kinetic-md' && ['md-speed-scale','carnot-t-hot'].includes(h.id) && readDisplayedLayers().has('mainView')) ||
             (p.meta.id === 'thermo-piston-gas-laws' && h.id === 'thermo-control') ||
@@ -1751,22 +3089,31 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (p.meta.id === 'optics-wave-interference' && h.id === 'wavelength-tune')
           );
           if (showHandle && hovered) {
-            const labelWidth = ctx.measureText(h.label).width + 14;
-            const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14;
-            const labelX = Math.max(6, Math.min(vp.width - labelWidth - 6, preferredLabelX));
-            const labelY = Math.max(18, Math.min(vp.height - 8, sPos.y - 16));
+            const labelWidth = inboardCaption?.hover.width ?? (ctx.measureText(h.label).width + 14*hm);
+            const preferredLabelX = sonicStockProbe ? sPos.x - labelWidth - 14*hm : labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14*hm;
+            const labelX = inboardCaption?.hover.left ?? Math.max(6*hm, Math.min(vp.width - labelWidth - 6*hm, preferredLabelX));
+            const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? (atwoodMassText ?? inclineMassText)?.massHoverHeight ?? 22*hm;
+            const labelCenterY = inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
+              ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2,
+                sPos.y - inductionForceReadout.bottomRise - labelHeight / 2))
+              : atwoodMassText || inclineMassText
+                ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2, sPos.y - 18))
+                : sonicStockProbe
+                  ? Math.max(labelHeight/2+6, Math.min(vp.height-labelHeight/2-6,sPos.y+18*hm+labelHeight/2))
+                  : Math.max(18*hm, Math.min(vp.height - 8*hm, sPos.y - 16*hm)) - 2*hm;
             ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
             ctx.beginPath();
-            ctx.roundRect(labelX, labelY - 13, labelWidth, 22, 6);
+            ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6*hm);
             ctx.fill();
             ctx.fillStyle = h.color ?? '#7dd3fc';
             ctx.textBaseline = 'middle';
-            ctx.fillText(h.label, labelX + 7, labelY - 2);
+            ctx.fillText(h.label, inboardCaption?.hover.textX ?? labelX + 7*hm, labelCenterY);
             ctx.textBaseline = 'alphabetic';
           } else if (showHandle && !redundantAnchoredLabel) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
             const isPhotoelectricSample = plugin.meta.id === 'modern-photoelectric-compton' && h.id === 'anode-voltage-point';
-            const textWidth = ctx.measureText(h.label).width;
+            const textMetrics = ctx.measureText(h.label);
+            const textWidth = textMetrics.width;
             const launchHandleLabel = p.meta.id==='builder-composite-em-field'&&h.id==='launch-velocity';
             // E10's planar velocity handle sits on the axial field line.
             // Offset only the idle text, never the draggable point or vector.
@@ -1774,28 +3121,44 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             // S01 mirror spacing handle also lies on the horizontal magnetic axis.
             const mirrorSpacingLabel = p.meta.id==='stse-tokamak-magnetic-mirror' && h.id==='mirror-coil-span';
             const axisHandleLabel = magneticVelocityLabel || mirrorSpacingLabel;
-            const labelX = axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
+            const turntableLengthLabel=p.meta.id==='mech-conical-turntable'&&h.id==='length';
+            const lengthCaption=turntableLengthLabel?turntableLengthCaption(sPos.x,sPos.y,vp.width,vp.height,textWidth,Number(pm.pendulumLength)*getPixelsPerMeter(vp),hm):null;
+            const labelX = dampedAngleInk
+              ? Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+angleClearance+textWidth<vp.width-6?sPos.x+angleClearance:sPos.x-angleClearance-textWidth))
+              : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
-              labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10;
-            const labelY = axisHandleLabel
-              ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
-              : sPos.y + (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12 : 4);
+              labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10*hm;
+            const labelY = lengthCaption?lengthCaption.y:inductionForceReadout
+              ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
+              : axisHandleLabel
+                ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
+                : sPos.y + ((atwoodMassText ?? inclineMassText)?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12*hm : 4*hm));
+            if(dampedAngleInk)ctx.fillStyle=currentTheme==='projector'?'#075985':'#bae6fd';
+            if (inclineMassText && currentTheme === 'projector') ctx.fillStyle='#9d174d';
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
-            ctx.fillText(h.label, labelX, labelY);
+            if (turntableLengthLabel && hm>1 && currentTheme==='projector') ctx.fillStyle='#92400e';
+            ctx.fillText(h.label, inboardCaption?.idle.x ?? labelX, inboardCaption?.idle.y ?? labelY);
           }
         }
         ctx.restore();
       }
 
+      // Atwood's engine caption is already in the first left lane. In the
+      // compact studio keep COM/replay in later lanes rather than on top of
+      // it or behind the floating inspector. These are screen-space only.
+      const hasAutoFbdBadge = !latestRef.current.presentationMode && latestRef.current.autoFbdEnabled && !latestRef.current.poeMasked && fbdCountRef.current > 0;
+      if (isB4AtwoodNarrowStudio(p.meta.id, pm.scenario, latestRef.current.presentationMode, window.innerWidth)) {
+        atwoodHud = b4AtwoodStudioHudLanes(b4AtwoodTypography(vp.width, vp.height).statusBaseline,
+          latestRef.current.activeFrameId !== 'ground', hasAutoFbdBadge);
+      }
       // 若锁定在运动随动参考系，标注无遮挡角标提示
       if (latestRef.current.activeFrameId !== 'ground') {
         const scale=p.meta.id==='em-capacitor-millikan'?(p as unknown as CapacitorStagePlugin).displayLengthPerM:1;
         const text=p.meta.id==='em-capacitor-millikan'?
           '随动参考系 · 相对板间中面 y='+(frameOrigin.y/scale*1000).toFixed(3)+' mm（水平位置仅示意）':
-          p.meta.id==='stse-gravity-assist-rendezvous'?`观察参考系 · 归一化坐标 (${frameOrigin.x.toFixed(2)}, ${frameOrigin.y.toFixed(2)})`:`随动参考系锁定: (${frameOrigin.x.toFixed(2)}, ${frameOrigin.y.toFixed(2)}) m`;
-        const hasAutoFbdBadge = !latestRef.current.presentationMode && latestRef.current.autoFbdEnabled && !latestRef.current.poeMasked && fbdCountRef.current > 0;
-        const badgeY = latestRef.current.presentationMode ? vp.height - 20 : (hasAutoFbdBadge ? 56 : 24);
+          (p.meta.id==='stse-gravity-assist-rendezvous'||p.meta.id==='astro-orbital-mechanics')?`观察参考系 · 归一化坐标 (${frameOrigin.x.toFixed(2)}, ${frameOrigin.y.toFixed(2)})`:`随动参考系锁定: (${frameOrigin.x.toFixed(2)}, ${frameOrigin.y.toFixed(2)}) m`;
+        const badgeY = atwoodHud?.referenceBaseline ?? (latestRef.current.presentationMode ? vp.height - 20 : (hasAutoFbdBadge ? 56 : 24));
         ctx.save();
         ctx.font = 'bold 12px monospace';
         const textWidth = ctx.measureText(text).width;
@@ -1812,9 +3175,20 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     // 回放时间游标提示
     if (scrub !== null && frame) {
       ctx.save();
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.92)';
+      ctx.fillStyle = atwoodHud && currentTheme === 'projector' ? '#92400e' : 'rgba(251, 191, 36, 0.92)';
       ctx.font = 'bold 14px system-ui, sans-serif';
-      ctx.fillText(p.meta.id==='modern-rutherford-bohr'?`演示回放 ${frame.t.toFixed(3)} s`:p.meta.id==='thermo-cycles-kinetic-md'?`时间轴回放 t* = ${frame.t.toFixed(3)}（约化）`:`时间轴回放 t = ${frame.t.toFixed(3)} s`, vp.width - 210, 28);
+      const replayText=p.meta.id==='modern-rutherford-bohr'||p.meta.id==='astro-orbital-mechanics'?`演示回放 ${frame.t.toFixed(3)} s`:p.meta.id==='thermo-cycles-kinetic-md'?`时间轴回放 t* = ${frame.t.toFixed(3)}（约化）`:`时间轴回放 t = ${frame.t.toFixed(3)} s`;
+      let replayX=atwoodHud?.replay.x ?? vp.width-210;
+      if(p.meta.id==='mech-dynamic-equilibrium'&&pm.mode==='active-pulley-knot'&&!latestRef.current.presentationMode&&latestRef.current.rightSidebarOpen){
+        const panel=canvas.closest('[data-testid="app-shell"]')?.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect();
+        const box=canvas.getBoundingClientRect();
+        if(panel?.width&&box.width&&panel.left<box.right&&panel.bottom>box.top){
+          const ink=ctx.measureText(replayText);
+          const right=(panel.left-box.left)*vp.width/box.width;
+          replayX=Math.max(12,Math.min(replayX,right-ink.width-14));
+        }
+      }
+      ctx.fillText(replayText,replayX,atwoodHud?.replay.y ?? 28);
       ctx.restore();
     }
 
@@ -1829,8 +3203,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.b3View=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,automatic:workbenchAutomatic,usableWidth:workbenchLaneRef.current});
     }
     else delete canvas.dataset.b3View;
-    if(p.meta.id==='mech-kinematics-chase'&&frame&&drawState!==null){canvas.dataset.chaseRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.chaseViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.chaseAutoFit=String(chaseAutomatic);}
+    if(p.meta.id==='mech-kinematics-chase'&&frame&&drawState!==null){canvas.dataset.chaseRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.chaseViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:chaseStockStory,safe:chaseSafeRef.current?.safe});canvas.dataset.chaseAutoFit=String(chaseAutomatic);}
     if(p.meta.id==='mech-dynamic-equilibrium'&&frame&&drawState!==null){const layers=readDisplayedLayers();canvas.dataset.equilibriumRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.equilibriumView=layers.has('angle-curve')?'angle-curve':layers.has('aux-circle')?'aux-circle':layers.has('triangle')?'triangle':'none';canvas.dataset.equilibriumViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
+    // Exact canvas pose and simulation time for measured mechanics evidence.
+    if(frame&&drawState!==null&&['mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'].includes(p.meta.id)){
+      const automatic=projectileAutomatic||verticalAutomatic||collisionAutomatic||rollingAutomatic;
+      canvas.dataset.measuredMechanics=JSON.stringify({model:p.meta.id,t:frame.t,physics:p.engine.computeObservables(drawState,pm),
+        width:vp.width,height:vp.height,dpr:vp.dpr,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,automatic,lane:actualLane()});
+    }
     if(p.meta.id==='mech-projectile-coupling'&&frame&&drawState!==null){canvas.dataset.projectileRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.projectileViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.projectileAutoFit=String(projectileAutomatic);}
     if(p.meta.id==='em-induction-double-rod'&&frame&&drawState!==null){const model=p as unknown as InductionStagePlugin,ss=drawState as InductionState,pp=pm as InductionParams;
       canvas.dataset.inductionRendered=JSON.stringify({t:frame.t,rodMode:pp.rodMode,x1:ss.x1,x2:ss.x2,v1:ss.v1,v2:ss.v2,current:ss.current,railWidth:pp.railWidth,railWidth2:pp.railWidth2,magneticB:pp.magneticB});
@@ -1838,7 +3218,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='mech-block-conveyor'&&frame&&drawState!==null){canvas.dataset.contactRendered=JSON.stringify({t:frame.t,mode:pm.systemMode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.contactViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.contactAutoFit=String(contactAutomatic);}
     if(p.meta.id==='mech-vertical-circular'&&frame&&drawState!==null){canvas.dataset.verticalRendered=JSON.stringify({t:frame.t,mode:pm.trackMode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.verticalViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.verticalAutoFit=String(verticalAutomatic);}
     if(p.meta.id==='mech-conical-turntable'&&frame&&drawState!==null){canvas.dataset.turntableRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.turntableViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.turntableAutoFit=String(turntableAutomatic);}
-    if(p.meta.id==='mech-spring-separation'&&frame&&drawState!==null){canvas.dataset.springRendered=JSON.stringify({t:frame.t,inclineDeg:pm.inclineDeg,initialComp:pm.initialComp,externalForce:pm.externalForce,...p.engine.computeObservables(drawState,pm)});canvas.dataset.springViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.springAutoFit=String(springAutomatic);}
+    if(p.meta.id==='mech-spring-separation'&&frame&&drawState!==null){canvas.dataset.springRendered=JSON.stringify({t:frame.t,inclineDeg:pm.inclineDeg,initialComp:pm.initialComp,externalForce:pm.externalForce,...p.engine.computeObservables(drawState,pm)});canvas.dataset.springViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:springHorizontalStory,inclineStockStory:springInclineStory,recontactStockStory:springRecontactStory,earlyStockStory:springEarlyStory,tangentStockStory:springTangentStory,immediateStockStory:springImmediateStory,safe:springSafeRef.current?.safe});canvas.dataset.springAutoFit=String(springAutomatic);}
     if(p.meta.id==='em-wireframe-rotation'&&frame&&drawState!==null){
       const model=p as unknown as WireStagePlugin,st=drawState as WireframeState,b=model.wireDiagramBounds(st,pm as WireframeParams);
       canvas.dataset.wireRendered=JSON.stringify({t:frame.t,mode:pm.mode,loopShape:pm.loopShape,fieldProfile:pm.fieldProfile,magneticB:pm.magneticB,loopSizeL:pm.loopSizeL,omegaRadS:pm.omegaRadS,eventCount:st.events.length,...p.engine.computeObservables(drawState,pm)});
@@ -1852,7 +3232,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-ac-generator-rms'&&frame&&drawState!==null){
       const model=p as unknown as GeneratorStagePlugin,b=model.generatorDiagramBounds(pm as AcGeneratorParams);
       canvas.dataset.generatorRendered=JSON.stringify({t:frame.t,waveform:pm.waveform,freqHz:pm.freqHz,dutyCycleD:pm.dutyCycleD,loadR:pm.loadR,...p.engine.computeObservables(drawState,pm)});
-      canvas.dataset.generatorView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:generatorSafeRef.current?.safe});
+      canvas.dataset.generatorView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:generatorSafeRef.current?.safe,stockStory:generatorStockStory,automatic:generatorAutomatic});
     }
     if(p.meta.id==='wave-2d-ripple-fdtd'&&frame&&drawState!==null){
       const st=drawState as WaveFdtdState,model=p as unknown as RippleStagePlugin;
@@ -1867,9 +3247,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-lc-rlc-oscillation'&&frame&&drawState!==null){
       const model=p as unknown as LcStagePlugin,b=model.lcDiagramBounds();
       canvas.dataset.lcRendered=JSON.stringify({t:frame.t,mode:pm.mode,inductanceH:pm.inductanceH,capacitanceF:pm.capacitanceF,resistanceR:pm.resistanceR,initialChargeC:pm.initialChargeC,driveVoltAmpUm:pm.driveVoltAmpUm,driveOmega:pm.driveOmega,...p.engine.computeObservables(drawState,pm)});
-      canvas.dataset.lcView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:lcSafeRef.current?.safe});
+      canvas.dataset.lcView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:lcSafeRef.current?.safe,automatic:lcAutomatic,stockStory:lcStockStory});
     }
-    if(p.meta.id==='stse-gravity-assist-rendezvous'&&frame&&drawState!==null){canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:latestRef.current.activeFrameId,frameOrigin,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
+    if(p.meta.id==='stse-gravity-assist-rendezvous'&&frame&&drawState!==null){canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:latestRef.current.activeFrameId,frameOrigin,
+      trailCount:(drawState as GravityAssistRendezvousState).trail.length,
+      trailStart:(drawState as GravityAssistRendezvousState).trail[0]?.t,
+      readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
@@ -1900,13 +3283,22 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-capacitor-millikan'&&frame&&drawState!==null){
       const model=p as unknown as CapacitorStagePlugin;
       ctx.save();const layout=model.capacitorLayout(drawState as CapacitorMillikanState,pm as CapacitorMillikanParams,vp,readDisplayedLayers(),(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});ctx.restore();
-      canvas.dataset.capacitorView=JSON.stringify({scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,boxes:layout.boxes,automatic:capacitorAutomatic,safe:capacitorSafeRef.current?.safe});
+      canvas.dataset.capacitorView=JSON.stringify({scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,boxes:layout.boxes,automatic:capacitorAutomatic,stockStory:capDistanceStockStory,safe:capacitorSafeRef.current?.safe});
       canvas.dataset.capacitorRendered=JSON.stringify({t:frame.t,switchMode:pm.switchMode,groundMode:pm.groundMode,sourceVoltageU0:pm.sourceVoltageU0,distanceMm:pm.distanceMm,areaRatioS:pm.areaRatioS,dielectricEr:pm.dielectricEr,oilDropEnabled:pm.oilDropEnabled,dropChargeSteps:pm.dropChargeSteps,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='em-electrostatic-field'&&frame&&drawState!==null)canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...p.engine.computeObservables(drawState,pm)});
     if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null)canvas.dataset.shmRendered=JSON.stringify({t:frame.t,mode:pm.mode,lengthL:pm.lengthL,initialAngleDeg:pm.initialAngleDeg,gravityG:pm.gravityG,massM:pm.massM,dampingGamma:pm.dampingGamma,driveAccelAmp:pm.driveAccelAmp,driveOmega:pm.driveOmega,...p.engine.computeObservables(drawState,pm)});
     if(p.meta.id==='mech-collision-recoil'&&frame&&drawState!==null){canvas.dataset.collisionRendered=JSON.stringify({t:frame.t,mode:pm.mode,impactParamB:pm.impactParamB,blockLength:pm.blockLength,v10:pm.v10,dragForceF:pm.dragForceF,...p.engine.computeObservables(drawState,pm)});canvas.dataset.collisionViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.collisionAutoFit=String(collisionAutomatic);}
     if(p.meta.id==='mech-constrained-velocity'&&frame&&drawState!==null){canvas.dataset.constrainedRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.constrainedViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.constrainedAutoFit=String(constrainedAutomatic);}
-    if(p.meta.id==='builder-custom-ode-lab'&&frame&&drawState!==null){canvas.dataset.odeRendered=JSON.stringify({t:frame.t,template:pm.template,...p.engine.computeObservables(drawState,pm)});}
+    if(frame&&drawState!==null&&(p.meta.id==='comp-chaos-normal-coriolis'||p.meta.id==='comp-relativity-quantum-tunneling')){
+      const advanced=p.meta.id==='comp-chaos-normal-coriolis';
+      const bounds=advanced?(p as unknown as AdvancedStagePlugin).advancedViewBounds(drawState as ChaosNormalCoriolisState,pm as ChaosNormalCoriolisParams,vp):(p as unknown as RelativityStagePlugin).relativityViewBounds(pm as RelativityQuantumParams,vp);
+      canvas.dataset.referenceLane=JSON.stringify({model:p.meta.id,t:frame.t,mode:pm.mode,bounds,lane:actualLane(),automatic:advanced?advancedAutomatic:relativityAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+    }else delete canvas.dataset.referenceLane;
+    if(p.meta.id==='builder-custom-ode-lab'&&frame&&drawState!==null){
+      canvas.dataset.odeRendered=JSON.stringify({t:frame.t,template:pm.template,...p.engine.computeObservables(drawState,pm)});
+      const bounds=(p as unknown as B5StagePlugin).b5DisplayBounds(pm as CustomOdeParams,drawState as CustomOdeState);
+      canvas.dataset.odeView=JSON.stringify({bounds,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:b5SafeRef.current?.safe,automatic:b5Automatic});
+    }
     if(p.meta.id==='builder-mechanics-lab'&&frame&&drawState!==null){
       canvas.dataset.b4Rendered=JSON.stringify({t:frame.t,scenario:pm.scenario,...p.engine.computeObservables(drawState,pm)});canvas.dataset.b4Viewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.b4AutoFit=String(cradleAutomatic);
     }
@@ -1918,6 +3310,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='astro-orbital-mechanics'&&frame&&drawState!==null){
       const model=p as unknown as OrbitStagePlugin;
       canvas.dataset.m10Rendered=JSON.stringify(model.orbitRenderSnapshot(drawState as AstroOrbitalState,pm as AstroOrbitalParams,readDisplayedLayers()));
+      canvas.dataset.m10Viewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,openAutomatic:m10OpenAutomatic,safe:m10OpenAutomatic?m10OpenSafeRef.current?.safe:undefined});
       if(pm.mode==='binary-lagrange')canvas.dataset.m10BinaryView=JSON.stringify({automatic:m10BinaryAutomatic,radius:m10BinaryRadius,safe:m10BinarySafeRef.current?.safe,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
       else delete canvas.dataset.m10BinaryView;
       if(pm.mode==='hohmann-transfer')canvas.dataset.m10HohmannView=JSON.stringify({automatic:m10HohmannAutomatic,safe:m10HohmannSafeRef.current?.safe,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
@@ -1937,12 +3330,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   };
 
   const syncingPlotRef = useRef(false);
-  const syncUPlotData = (force = false) => {
+  const syncUPlotData = (force = false, liveTail?: SnapshotFrame) => {
     const plot = uplotInstanceRef.current;
     if (!plot || latestRef.current.oscilloscopeCollapsed) return;
     const now = performance.now();
-    if (!force && now - lastPlotSyncMsRef.current < 50) return;
-    const snaps = snapshotsRef.current;
+    if (!force && !liveTail && now - lastPlotSyncMsRef.current < 50) return;
+    const recorded = snapshotsRef.current;
+    // The display may pin the current render sample without adding it to export/history.
+    const snaps=liveTail && liveTail.t>(recorded.at(-1)?.t??-1)+1e-10 ? [...recorded,liveTail] : recorded;
     const { channelA: chA, channelB: chB } = latestRef.current;
     const ts: number[] = new Array(snaps.length);
     const circuit=latestRef.current.plugin.meta.id==='builder-circuit-mna';
@@ -1969,6 +3364,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(latestRef.current.plugin.meta.id==='em-induction-double-rod'){
         uplotWrapRef.current.dataset.e04LastSample=JSON.stringify({t:plot.data[0].at(-1)??null,a:plot.data[1]?.at(-1)??null,b:plot.data[2]?.at(-1)??null});
       }else delete uplotWrapRef.current.dataset.e04LastSample;
+      if(latestRef.current.plugin.meta.id==='mech-dynamic-equilibrium'&&latestRef.current.params.mode==='active-pulley-knot'){
+        uplotWrapRef.current.dataset.pulleyLiveSample=JSON.stringify({t:plot.data[0].at(-1)??null,a:plot.data[1]?.at(-1)??null,b:plot.data[2]?.at(-1)??null});
+      }else delete uplotWrapRef.current.dataset.pulleyLiveSample;
       const emptyCircuit = (mechanics||(circuit && latestRef.current.params.topology !== 'divider-lamp')) && snaps.length < 2;
       uplotWrapRef.current.style.visibility = emptyCircuit ? 'hidden' : '';
       if (circuitScopeEmptyRef.current) circuitScopeEmptyRef.current.style.display = emptyCircuit ? 'grid' : 'none';
@@ -2189,7 +3587,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   // Publish its paused frame before paint, without changing continuous cadence.
   useLayoutEffect(()=>{
     const current=latestRef.current;
-    if(!['em-induction-double-rod','comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','mech-constrained-velocity','mech-projectile-coupling','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd','thermo-piston-gas-laws','thermo-cycles-kinetic-md','modern-rutherford-bohr','modern-nuclear-recoil-decay'].includes(current.plugin.meta.id)&&current.plugin.meta.id!=='stse-gravity-assist-rendezvous'&&!(current.plugin.meta.id==='stse-em-launch-regen-brake'&&current.params.mode==='regen-brake')&&!(current.plugin.meta.id==='exp-mechanics-error-lab'&&current.params.scenario!=='synthetic-tape')||isPlaying)return;
+    if(!['em-induction-double-rod','comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','mech-kinematics-chase','mech-dynamic-equilibrium','mech-constrained-velocity','mech-projectile-coupling','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd','thermo-piston-gas-laws','thermo-cycles-kinetic-md','modern-rutherford-bohr','modern-nuclear-recoil-decay'].includes(current.plugin.meta.id)&&current.plugin.meta.id!=='stse-gravity-assist-rendezvous'&&!(current.plugin.meta.id==='stse-em-launch-regen-brake'&&current.params.mode==='regen-brake')&&!(current.plugin.meta.id==='exp-mechanics-error-lab'&&current.params.scenario!=='synthetic-tape')||isPlaying)return;
     if(current.scrubTime===null&&simStateModelIdRef.current===current.plugin.meta.id&&
       simStateResetNonceRef.current===current.resetNonce&&simStateRef.current!==null&&simulationTimeRef.current>lastSnapshotTRef.current){
       const state=simStateRef.current,t=simulationTimeRef.current;
@@ -2247,7 +3645,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     lastSnapshotTRef.current = stepT;
 
     renderFrameToCanvas();
-    syncUPlotData(latestRef.current.plugin.meta.id==='exp-mechanics-error-lab'||['em-induction-double-rod','comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd'].includes(latestRef.current.plugin.meta.id));
+    syncUPlotData(latestRef.current.plugin.meta.id==='exp-mechanics-error-lab'||['em-induction-double-rod','comp-relativity-quantum-tunneling','comp-chaos-normal-coriolis','comp-rigid-rolling-slip','mech-kinematics-chase','mech-dynamic-equilibrium','mech-constrained-velocity','mech-projectile-coupling','mech-block-conveyor','mech-vertical-circular','mech-conical-turntable','mech-spring-separation','mech-collision-recoil','mech-shm-resonance','em-electrostatic-field','em-capacitor-millikan','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','em-ac-generator-rms','em-lc-rlc-oscillation','em-3d-magnetic-fields','wave-vibration-coupling','wave-2d-ripple-fdtd'].includes(latestRef.current.plugin.meta.id));
     emitTelemetrySummary(true);
   }, [stepOnceNonce]);
 
@@ -2257,7 +3655,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     emitTelemetrySummary(true);
   }, [activeLayers, strobeEnabled, poeMasked, theme, scrubTime, autoFbdEnabled, fbdComponentsEnabled, activeFrameId]);
 
-  useEffect(()=>{if(cradleStage){cradleSafeRef.current=null;renderFrameToCanvas();}else if(chaseStage){chaseSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='mech-constrained-velocity'){constrainedFitKeyRef.current='';renderFrameToCanvas();}else if(plugin.meta.id==='mech-projectile-coupling'){projectileSafeRef.current=null;renderFrameToCanvas();}else if(inductionStage){inductionSafeRef.current=null;renderFrameToCanvas();}else if(contactStage){contactSafeRef.current=null;renderFrameToCanvas();}else if(verticalStage){verticalSafeRef.current=null;renderFrameToCanvas();}else if(turntableStage){turntableSafeRef.current=null;renderFrameToCanvas();}else if(springStage){springSafeRef.current=null;renderFrameToCanvas();}else if(collisionStage){collisionSafeRef.current=null;renderFrameToCanvas();}else if(rollingStage){rollingFitKeyRef.current='';renderFrameToCanvas();}else if(advancedStage){advancedSafeRef.current=null;renderFrameToCanvas();}else if(capacitorStage){capacitorSafeRef.current=null;renderFrameToCanvas();}else if(acStage){acSafeRef.current=null;renderFrameToCanvas();}else if(wireStage){wireSafeRef.current=null;renderFrameToCanvas();}else if(eddyStage){eddySafeRef.current=null;renderFrameToCanvas();}else if(generatorStage){generatorSafeRef.current=null;renderFrameToCanvas();}else if(lcStage){lcSafeRef.current=null;renderFrameToCanvas();}else if(waveStage){waveSafeRef.current=null;renderFrameToCanvas();}else if(rippleStage){rippleSafeRef.current=null;renderFrameToCanvas();}else if(transformerStage){transformerSafeRef.current=null;renderFrameToCanvas();}else if(orbitCompareStage){orbitCompareSafeRef.current=null;renderFrameToCanvas();}},[orbitCompareStage,chaseStage,cradleStage,inductionStage,contactStage,verticalStage,turntableStage,springStage,collisionStage,rollingStage,advancedStage,capacitorStage,acStage,wireStage,eddyStage,generatorStage,lcStage,waveStage,rippleStage,transformerStage,plugin.meta.id,rightSidebarOpen,oscilloscopeCollapsed,presentationMode]);
+  useEffect(()=>{if(cradleStage){cradleSafeRef.current=null;renderFrameToCanvas();}else if(chaseStage){chaseSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='mech-constrained-velocity'){constrainedFitKeyRef.current='';renderFrameToCanvas();}else if(plugin.meta.id==='mech-projectile-coupling'){projectileSafeRef.current=null;renderFrameToCanvas();}else if(inductionStage){inductionSafeRef.current=null;renderFrameToCanvas();}else if(contactStage){contactSafeRef.current=null;renderFrameToCanvas();}else if(verticalStage){verticalSafeRef.current=null;renderFrameToCanvas();}else if(turntableStage){turntableSafeRef.current=null;renderFrameToCanvas();}else if(springStage){springSafeRef.current=null;renderFrameToCanvas();}else if(collisionStage){collisionSafeRef.current=null;renderFrameToCanvas();}else if(rollingStage){rollingFitKeyRef.current='';renderFrameToCanvas();}else if(advancedStage){advancedSafeRef.current=null;renderFrameToCanvas();}else if(relativityStage){relativityFitKeyRef.current='';renderFrameToCanvas();}else if(capacitorStage){capacitorSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='builder-custom-ode-lab'){b5SafeRef.current=null;renderFrameToCanvas();}else if(acStage){acSafeRef.current=null;renderFrameToCanvas();}else if(wireStage){wireSafeRef.current=null;renderFrameToCanvas();}else if(eddyStage){eddySafeRef.current=null;renderFrameToCanvas();}else if(generatorStage){generatorSafeRef.current=null;renderFrameToCanvas();}else if(lcStage){lcSafeRef.current=null;renderFrameToCanvas();}else if(waveStage){waveSafeRef.current=null;renderFrameToCanvas();}else if(rippleStage){rippleSafeRef.current=null;renderFrameToCanvas();}else if(transformerStage){transformerSafeRef.current=null;renderFrameToCanvas();}else if(orbitCompareStage){orbitCompareSafeRef.current=null;renderFrameToCanvas();}},[orbitCompareStage,chaseStage,cradleStage,inductionStage,contactStage,verticalStage,turntableStage,springStage,collisionStage,rollingStage,advancedStage,relativityStage,capacitorStage,acStage,wireStage,eddyStage,generatorStage,lcStage,waveStage,rippleStage,transformerStage,plugin.meta.id,rightSidebarOpen,oscilloscopeCollapsed,presentationMode]);
 
   useEffect(()=>{if(['builder-circuit-mna','builder-optics-ray'].includes(plugin.meta.id)){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[plugin.meta.id,rightSidebarOpen,presentationMode]);
   useEffect(()=>{if(thermalCycleStage||quantumStaticStage||workbenchDiagramBounds(plugin.meta.id,params)||plugin.meta.id==='astro-orbital-mechanics'||plugin.meta.id==='builder-circuit-mna'){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[thermalCycleStage,quantumStaticStage,plugin.meta.id,params.mode,params.device,params.scenario,rightSidebarOpen,presentationMode,oscilloscopeCollapsed]);
@@ -2269,7 +3667,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       renderFrameToCanvas();
     }
   },[inductionStage,presentationMode,rightSidebarOpen,oscilloscopeCollapsed]);
-  useEffect(()=>{if(m10BinaryStage||m10HohmannStage){m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;renderFrameToCanvas();}},[m10BinaryStage,m10HohmannStage,rightSidebarOpen,oscilloscopeCollapsed,presentationMode,activeLayers]);
+  useEffect(()=>{if(m10BinaryStage||m10HohmannStage||m10KeplerStage){m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;renderFrameToCanvas();}},[m10BinaryStage,m10HohmannStage,m10KeplerStage,rightSidebarOpen,oscilloscopeCollapsed,presentationMode,activeLayers]);
 
   useEffect(()=>{if(waveOpticsStage){o01FitKeyRef.current='';renderFrameToCanvas();}},[waveOpticsStage,rightSidebarOpen,presentationMode]);
 
@@ -2362,6 +3760,31 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     return () => ro.disconnect();
   }, [showThree]);
 
+  // Recompute the readout lane when the real classroom chrome moves or
+  // changes size, not during the animation loop.
+  useEffect(() => {
+    if ((!orbitCompareStage && plugin.meta.id !== 'astro-orbital-mechanics') || showThree) return;
+    const canvas=canvasRef.current;
+    const shell=canvas?.closest('[data-testid="app-shell"]');
+    if(!canvas||!shell)return;
+    const title=shell.querySelector('[data-testid="fullscreen-title"]');
+    const panel=shell.querySelector(presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+    const update=()=>{
+      const next=resolveCanvasReadoutLane(canvas.getBoundingClientRect(),title?.getBoundingClientRect()??null,panel?.getBoundingClientRect()??null);
+      const previous=orbitReadoutLaneRef.current;
+      if(previous&&next.left===previous.left&&next.right===previous.right&&next.top===previous.top)return;
+      orbitReadoutLaneRef.current=next;
+      orbitCompareSafeRef.current=null;
+      renderFrameToCanvas();
+    };
+    const observer=new ResizeObserver(update);
+    observer.observe(canvas);
+    if(title)observer.observe(title);
+    if(panel)observer.observe(panel);
+    update();
+    return ()=>{observer.disconnect();orbitReadoutLaneRef.current=undefined;};
+  },[orbitCompareStage,plugin.meta.id,showThree,presentationMode,rightSidebarOpen]);
+
   // Only B1's decorative field marks use these measured host-control rectangles.
   // Observe layout changes, not the physics/render loop; a paused canvas also redraws.
   useEffect(() => {
@@ -2410,6 +3833,23 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       b1BackgroundOcclusionsRef.current = [];
     };
   }, [plugin.meta.id, showThree, presentationMode, rightSidebarOpen, oscilloscopeCollapsed]);
+
+  // A paused Canvas is not repainted by browser text layout. Redraw the
+  // current committed view once the actual B4 web face has finished loading.
+  useLayoutEffect(() => {
+    b4StatusRepaintRef.current = plugin.meta.id === B4_CLASSROOM_HAN_MODEL ? renderFrameToCanvas : null;
+  });
+  useEffect(() => {
+    if (plugin.meta.id !== B4_CLASSROOM_HAN_MODEL || typeof document === 'undefined') return;
+    return onB4ClassroomHanReady(document.fonts, () => {
+      const current = latestRef.current;
+      if (current.plugin.meta.id === B4_CLASSROOM_HAN_MODEL && !current.isPlaying &&
+          simStateModelIdRef.current === current.plugin.meta.id &&
+          simStateResetNonceRef.current === current.resetNonce) {
+        b4StatusRepaintRef.current?.();
+      }
+    });
+  }, [plugin.meta.id]);
 
   // 主 60fps requestAnimationFrame 固定物理步长循环
   useEffect(() => {
@@ -2501,8 +3941,60 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         simulationTimeRef.current = simT;
         simStateRef.current = cur;
         renderFrameToCanvas();
-        syncUPlotData(freezeHit);
-        emitTelemetrySummary(freezeHit);
+        // These two teaching sweeps change the drawn rope geometry and both
+        // tension readouts together. Publish one current display sample, without
+        // changing the solver, durable sample cadence, or paused replay behavior.
+        const alignedKnotSweep=p.meta.id==='mech-dynamic-equilibrium'&&
+          (pm.mode==='active-pulley-knot'||pm.mode==='dead-knot-rotate'||
+            (pm.mode==='hemisphere-similar'&&pm.mass===2&&pm.sweepAngleDeg===30)||
+            (pm.mode==='hemisphere-suspension'&&pm.mass===2&&pm.sweepAngleDeg===35&&pm.radiusM===1&&pm.anchorHeightM===.6)||
+            (pm.mode==='fixed-rod'&&pm.mass===2&&pm.sweepAngleDeg===60&&pm.baseAngleDeg===30&&pm.pullForceN===8&&pm.rodLengthM===1.2))&&
+          pm.autoSweep===true&&latestRef.current.scrubTime==null;
+        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null||stockStandingBeat(pm)!==null||stockDopplerBeat(pm)!==null)&&latestRef.current.scrubTime==null;
+        const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
+          pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
+        const alignedSyntheticGenerator=p.meta.id==='em-ac-generator-rms'&&stockSyntheticGeneratorBeat(pm)!==null&&latestRef.current.scrubTime==null;
+        const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
+          pm.coilAreaS===.2&&pm.freqHz===2&&pm.loadR===10&&pm.dcOffsetV===0&&pm.dutyCycleD===.5&&latestRef.current.scrubTime==null;
+        const alignedStaticDipole=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
+          pm.q1MicroC===3&&pm.x1===-1.2&&pm.x2===1.2&&((pm.q2MicroC===-3&&pm.startY===.9)||(pm.q2MicroC===3&&pm.startY===1))&&latestRef.current.scrubTime==null;
+        const alignedSpringRecontact=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
+          pm.inclineDeg===30&&pm.initialComp===1.2&&pm.externalForce===0&&latestRef.current.scrubTime==null;
+        const alignedDampedOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
+          pm.inductanceH===.25&&pm.capacitanceF===.1&&pm.resistanceR===.8&&pm.initialChargeC===.5&&
+          pm.driveVoltAmpUm===0&&latestRef.current.scrubTime==null;
+        // Free decay mode never applies the hidden drive setting.
+        const alignedOverdampedOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
+          pm.inductanceH===.25&&pm.capacitanceF===.25&&pm.resistanceR===3&&pm.initialChargeC===.5&&latestRef.current.scrubTime==null;
+        const alignedEarlySeparation=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
+          pm.inclineDeg===0&&pm.initialComp===1&&pm.externalForce===12&&latestRef.current.scrubTime==null;
+        const alignedSmallAnglePendulum=p.meta.id==='mech-shm-resonance'&&pm.mode==='pendulum-compare'&&
+          pm.lengthL===1&&pm.initialAngleDeg===2&&pm.gravityG===9.8&&pm.massM===1&&
+          pm.dampingGamma===0&&pm.driveAccelAmp===0&&latestRef.current.scrubTime==null;
+        const alignedCriticalOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
+          pm.inductanceH===.25&&pm.capacitanceF===.25&&pm.resistanceR===2&&pm.initialChargeC===.5&&latestRef.current.scrubTime==null;
+        const alignedTangentSpring=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&
+          pm.springK===30&&pm.inclineDeg===30&&pm.initialComp===.98&&pm.externalForce===0&&latestRef.current.scrubTime==null;
+        const alignedDoubleRipple=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='double-slit'&&pm.waveSpeed===1&&
+          pm.wavelengthCells===10&&pm.slitWidthCells===5&&pm.slitSepCells===30&&pm.amplitude===1&&latestRef.current.scrubTime==null;
+        const alignedImmediateRelease=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&
+          pm.springK===30&&pm.inclineDeg===30&&pm.initialComp===.4&&pm.externalForce===30&&latestRef.current.scrubTime==null;
+        const alignedAdditionalRipple=p.meta.id==='wave-2d-ripple-fdtd'&&pm.amplitude===1&&pm.slitWidthCells===5&&
+          ((pm.mode==='double-slit'&&pm.waveSpeed===2&&pm.wavelengthCells===10&&pm.slitSepCells===30)||
+           (pm.mode==='obstacle-diffraction'&&pm.waveSpeed===1&&pm.wavelengthCells===12&&pm.slitSepCells===28))&&latestRef.current.scrubTime==null;
+        const alignedDampedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Damped(pm)&&latestRef.current.scrubTime==null;
+        const alignedSeriesPeak=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(pm)&&latestRef.current.scrubTime==null;
+        const alignedForcedPendulum=p.meta.id==='mech-shm-resonance'&&(isExactM11Forced(pm)||isExactM11Undamped(pm))&&latestRef.current.scrubTime==null;
+        const alignedDetunedDrive=p.meta.id==='em-lc-rlc-oscillation'&&(isExactE09DetunedDrive(pm)||isExactE09ZeroExcitation(pm)||isExactE09LosslessPeak(pm)||isExactE09LosslessDetunedDrive(pm))&&latestRef.current.scrubTime==null;
+        if(alignedDetunedDrive||alignedForcedPendulum||alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedSyntheticGenerator||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
+          const previous=snapshotsRef.current.at(-1);
+          const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
+          syncUPlotData(true,sample);
+          flushSync(()=>emitTelemetrySummary(true));
+        }else{
+          syncUPlotData(freezeHit);
+          emitTelemetrySummary(freezeHit);
+        }
       }
     };
 
@@ -2541,122 +4033,197 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     '#4ade80': '#166534', '#fb7185': '#be123c'
   };
   const scopeColor = (color: string) => theme === 'projector' && semanticScope ? paperColors[color] ?? '#334155' : color;
-  const scopeColorA = scopeColor(specA?.color ?? '#38bdf8');
-  const scopeColorB = scopeColor(specB?.color ?? '#f472b6');
+  const m07MixedScope = m07TensionEnergyScopeStyle(turntableStage,params.mode,theme,channelA,channelB);
+  const scopeColorA = m07MixedScope?.a ?? scopeColor(specA?.color ?? '#38bdf8');
+  const scopeColorB = m07MixedScope?.b ?? scopeColor(specB?.color ?? '#f472b6');
 
   useEffect(() => {
     const wrap = uplotWrapRef.current;
     if (!wrap || oscilloscopeCollapsed || presentationMode) return;
 
-    const width = Math.max(1, wrap.clientWidth);
-    const height = heroScope ? (wrap.parentElement?.clientHeight || 152) : measuredScope ? 104 : 84;
+    const density = window.matchMedia('(min-width: 1000px) and (min-height: 500px) and (orientation: landscape)');
+    const measureHeight = () => (heroScope || density.matches)
+      ? (wrap.parentElement?.clientHeight || (heroScope ? 152 : 104)) : measuredScope ? 104 : 84;
+    // uPlot has no public API to update the axis font metrics in place.
+    // Reuse its instance for geometry-only resizes; rebind the chart view (not
+    // the physics or sampling state) when the actual CSS font size changes.
+    const axisPixels = () => density.matches ? Math.round(parseFloat(getComputedStyle(wrap).fontSize)) : 0;
     const textColor = theme === 'projector' ? '#0f172a' : '#cbd5e1';
     const gridColor = theme === 'projector' ? 'rgba(15, 23, 42, 0.12)' : 'rgba(148, 163, 184, 0.16)';
+    const zeroStandingOrInterference=plugin.meta.id==='wave-vibration-coupling'&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+    const waveNodeSpan=zeroStandingOrInterference&&stockInterferenceBeat(params)==='interference-anti-phase-misconception'?1:
+      zeroStandingOrInterference&&stockStandingBeat(params)==='standing-wave-node'?1.2:0;
+    const antiPhaseNodeScale=waveNodeSpan>0;
+    delete wrap.dataset.waveNodeTicks;
+    const zeroExcitationScope=plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09ZeroExcitation(params);
+    const zeroSignedRails=zeroExcitationScope&&splitScopeUnits&&[channelA,channelB].includes('currentI')&&[channelA,channelB].includes('uDriveV');
+    const zeroEnergyRail=zeroExcitationScope&&!splitScopeUnits&&[channelA,channelB].every(k=>k==='totalEmEnergyJ'||k==='jouleHeatJ');
+    const makeZeroRange=(signed:boolean)=>(_u:uPlot,min:number,max:number):[number,number]=>[
+      Math.min(signed?-1:0,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)];
+    const createPlot = (width: number, height: number, axisPx: number) => {
+      const axisFont = axisPx > 0 ? {
+        font: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif',
+        labelFont: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif'
+      } : {};
+      const xAxisSize = heroScope ? Math.max(30, axisPx + 15) : measuredScope ? Math.max(24, axisPx + 10) : undefined;
+      const yAxisSize = Math.max(54, Math.ceil(axisPx * 4));
+      // The compact ideal LC charge/current example needs a readable
+      // numerical scale on both true axes; uPlot's default 50px value
+      // spacing leaves only zero in this shallow teaching dock.
+      const stockSeriesPair = splitScopeUnits&&
+        ((channelA==='currentI'&&channelB==='uDriveV')||(channelB==='currentI'&&channelA==='uDriveV'))&&
+        plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params)||isExactE09LosslessPeak(params)||isExactE09LosslessDetunedDrive(params));
+      const quantitativeLcPair = stockSeriesPair || (plugin.meta.id==='em-lc-rlc-oscillation'&&params.mode==='lc-undamped'&&splitScopeUnits&&
+        ((channelA==='chargeQ'&&channelB==='currentI')||(channelB==='chargeQ'&&channelA==='currentI')));
+      const lcAxisSpacing = quantitativeLcPair||zeroSignedRails||zeroEnergyRail ? {space:Math.max(16,axisPx+9)} : {};
 
-    const opts: uPlot.Options = {
-      width,
-      height,
-      cursor: {
-        drag: { x: false, y: false },
-        points: { size: 7 }
-      },
-      legend: { show: false },
-      scales: {
-        x: { time: false, ...(measuredScope ? { range: (_u: uPlot, min: number, max: number): [number,number] => {
-          const lo = Number.isFinite(min) ? min : 0;
-          return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
-        }} : {}) },
-        y: { auto: true },
-        ...(splitScopeUnits ? { y2: { auto: true } } : {})
-      },
-      axes: [
-        {
-          stroke: textColor,
-          grid: { stroke: gridColor, width: 1 },
-          values: (_u, splits) => splits.map((v) => measuredScope ? Number(v.toPrecision(4)) + (thermalCycleStage||orbitCompareStage||relativityStage?'*':'s') : `${v.toFixed(1)}s`),
-          ...(deviceScope||atomicStage ? { label: '演示时间（非物理飞行时间）', labelSize: 13 } : {}),
-          ...(heroScope ? { size: 30 } : measuredScope ? { size: 24 } : {})
+      const opts: uPlot.Options = {
+        width,
+        height,
+        cursor: {
+          drag: { x: false, y: false },
+          points: { size: 7 }
         },
-        {
-          stroke: semanticScope ? scopeColorA : textColor,
-          grid: { stroke: gridColor, width: 1 },
-          ...(semanticScope ? { size: 54, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {})
+        legend: { show: false },
+        scales: {
+          x: { time: false, ...(measuredScope ? { range: (_u: uPlot, min: number, max: number): [number,number] => {
+            const lo = Number.isFinite(min) ? min : 0;
+            return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
+          }} : {}) },
+          y: { auto: true, ...(antiPhaseNodeScale?{range:(_u:uPlot,min:number,max:number):[number,number]=>[
+            Math.min(-waveNodeSpan,Number.isFinite(min)?min:0),Math.max(waveNodeSpan,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },
+          ...(splitScopeUnits ? { y2: { auto: true,...(zeroSignedRails?{range:makeZeroRange(true)}:{}) } } : {})
         },
-        ...(splitScopeUnits ? [{
-          scale: 'y2', side: 1 as const, stroke: scopeColorB, size: 54,
-          grid: { show: false },
-          values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString())
-        }] : [])
-      ],
-      series: [
-        { label: atomicStage?'演示时间 (s)':thermalCycleStage||orbitCompareStage||relativityStage?'约化时间 t*':'时间 t (s)' },
-        {
-          label: specA ? `${specA.label} (${specA.unit})` : '通道 A',
-          stroke: scopeColorA,
-          width: 2.2,
-          fill: contactPair ? undefined : (plot) => {
-            const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
-            const color = semanticScope ? scopeColorA : '#38bdf8';
-            gradient.addColorStop(0, color + '40');
-            gradient.addColorStop(1, color + '02');
-            return gradient;
-          }
-        },
-        {
-          label: specB ? `${specB.label} (${specB.unit})` : '通道 B',
-          ...(splitScopeUnits ? { scale: 'y2' } : {}),
-          stroke: scopeColorB,
-          width: 2.0,
-          dash: channelA === channelB ? [4, 4] : undefined,
-          fill: contactPair ? undefined : (plot) => {
-            const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
-            const color = semanticScope ? scopeColorB : '#fb923c';
-            gradient.addColorStop(0, color + '32');
-            gradient.addColorStop(1, color + '02');
-            return gradient;
-          }
-        }
-      ],
-      hooks: {
-        draw: [(u) => { if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=plugin as unknown as ContactStagePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
-        setCursor: [
-          (u) => {
-            const idx = u.cursor.idx;
-            if (idx === null || idx === undefined) return;
-            if (latestRef.current.isPlaying || syncingPlotRef.current) return;
-            const tVal = u.data[0]?.[idx];
-            if (typeof tVal === 'number' && Number.isFinite(tVal)) {
-              latestRef.current.onScrubTime(tVal);
+        axes: [
+          {
+            stroke: textColor,
+            grid: { stroke: gridColor, width: 1 },
+            values: (_u, splits) => {
+            if(measuredScope)return splits.map(v=>Number(v.toPrecision(4))+(thermalCycleStage||orbitCompareStage||relativityStage?'*':'s'));
+            // uPlot may choose sub-tenth-second ticks after expanding the instrument.
+            // Formatting them all to tenths made different x positions look identical.
+            let spacing=Infinity;
+            for(let i=1;i<splits.length;i++){
+              const step=Math.abs(splits[i]!-splits[i-1]!);
+              if(step>0)spacing=Math.min(spacing,step);
+            }
+            const decimals=Number.isFinite(spacing)?Math.max(1,Math.min(6,Math.ceil(-Math.log10(spacing)-1e-8))):1;
+            return splits.map(v=>v.toFixed(decimals)+'s');
+          },
+            ...(deviceScope||atomicStage||orbitScope ? { label: orbitScope?'演示时间（非物理秒或 τ）':'演示时间（非物理飞行时间）', labelSize: Math.max(13, axisPx + 3) } : {}),
+            ...axisFont,
+            ...(xAxisSize !== undefined ? { size: xAxisSize } : {})
+          },
+          {
+            stroke: semanticScope ? scopeColorA : textColor,
+            grid: { stroke: gridColor, width: 1 },
+            ...axisFont,
+            ...lcAxisSpacing,
+            ...(semanticScope ? { size: yAxisSize, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {}),
+            ...(antiPhaseNodeScale?{space:20,values:(_u:uPlot,splits:number[])=>{
+              wrap.dataset.waveNodeTicks=JSON.stringify(splits);
+              return splits.map(x=>String(Number(x.toPrecision(3))));
+            }}:{})
+          },
+          ...(splitScopeUnits ? [{
+            scale: 'y2', side: 1 as const, stroke: scopeColorB, size: yAxisSize, ...axisFont, ...lcAxisSpacing,
+            grid: { show: false },
+            values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString())
+          }] : [])
+        ],
+        series: [
+          { label: atomicStage||orbitScope?'演示时间 (s)':thermalCycleStage||orbitCompareStage||relativityStage?'约化时间 t*':'时间 t (s)' },
+          {
+            label: specA ? `${specA.label} (${specA.unit})` : '通道 A',
+            stroke: scopeColorA,
+            width: 2.2,
+            fill: contactPair || m07MixedScope ? undefined : (plot) => {
+              const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
+              const color = semanticScope ? scopeColorA : '#38bdf8';
+              gradient.addColorStop(0, color + '40');
+              gradient.addColorStop(1, color + '02');
+              return gradient;
+            }
+          },
+          {
+            label: specB ? `${specB.label} (${specB.unit})` : '通道 B',
+            ...(splitScopeUnits ? { scale: 'y2' } : {}),
+            stroke: scopeColorB,
+            width: 2.0,
+            dash: m07MixedScope?.dashB ?? (channelA === channelB ? [4, 4] : undefined),
+            fill: contactPair || m07MixedScope ? undefined : (plot) => {
+              const gradient = plot.ctx.createLinearGradient(0, plot.bbox.top, 0, plot.bbox.top + plot.bbox.height);
+              const color = semanticScope ? scopeColorB : '#fb923c';
+              gradient.addColorStop(0, color + '32');
+              gradient.addColorStop(1, color + '02');
+              return gradient;
             }
           }
-        ]
-      }
+        ],
+        hooks: {
+          draw: [(u) => { if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=plugin as unknown as ContactStagePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
+          setCursor: [
+            (u) => {
+              const idx = u.cursor.idx;
+              if (idx === null || idx === undefined) return;
+              if (latestRef.current.isPlaying || syncingPlotRef.current) return;
+              const tVal = u.data[0]?.[idx];
+              if (typeof tVal === 'number' && Number.isFinite(tVal)) {
+                latestRef.current.onScrubTime(tVal);
+              }
+            }
+          ]
+        }
+      };
+
+      return new uPlot(opts, [[0], [0], [0]], wrap);
     };
 
-    const plot = new uPlot(opts, [[0], [0], [0]], wrap);
-    uplotInstanceRef.current = plot;
-    // A new instance must receive its snapshot history even if the old one just synced.
-    syncUPlotData(true);
-
-    const ro = new ResizeObserver(() => {
-      if (!uplotWrapRef.current) return;
-      plot.setSize({
-        width: Math.max(1, uplotWrapRef.current.clientWidth),
-        height: heroScope ? (uplotWrapRef.current.parentElement?.clientHeight || 152) : measuredScope ? 104 : 84
-      });
-    });
+    let plot: uPlot | null = null;
+    let previous = { width: 0, height: 0, axisPx: -1 };
+    let pending = 0;
+    const reconcile = () => {
+      pending = 0;
+      const width = wrap.clientWidth;
+      const height = measureHeight();
+      if (uplotWrapRef.current !== wrap || width < 1 || height < 1) return;
+      const axisPx = axisPixels();
+      if (!plot || axisPx !== previous.axisPx) {
+        plot?.destroy();
+        // A presentation resize does not reset the source history, simulation
+        // clock, channels, or the inspected playback sample.
+        plot = createPlot(width, height, axisPx);
+        uplotInstanceRef.current = plot;
+        syncUPlotData(true);
+      } else if (width !== previous.width || height !== previous.height) {
+        plot.setSize({ width, height });
+      }
+      wrap.dataset.scopeAxisCssPx = axisPx ? String(axisPx) : 'uplot-default';
+      wrap.dataset.scopePlotSize = [width, height].join('x');
+      previous = { width, height, axisPx };
+    };
+    const schedule = () => {
+      if (!pending) pending = requestAnimationFrame(reconcile);
+    };
+    reconcile();
+    const ro = new ResizeObserver(schedule);
     ro.observe(wrap);
-    if (heroScope && wrap.parentElement) ro.observe(wrap.parentElement);
+    if (wrap.parentElement) ro.observe(wrap.parentElement);
+    density.addEventListener('change', schedule);
+    window.addEventListener('resize', schedule, { passive: true });
 
     return () => {
+      if (pending) cancelAnimationFrame(pending);
       ro.disconnect();
-      plot.destroy();
+      density.removeEventListener('change', schedule);
+      window.removeEventListener('resize', schedule);
+      plot?.destroy();
       uplotInstanceRef.current = null;
     };
-  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope]);
+  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params)||isExactE09LosslessPeak(params)||isExactE09LosslessDetunedDrive(params)),plugin.meta.id==='wave-vibration-coupling'&&(stockInterferenceBeat(params)==='interference-anti-phase-misconception'||stockStandingBeat(params)==='standing-wave-node'),plugin.meta.id==='wave-vibration-coupling'&&stockStandingBeat(params),plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09ZeroExcitation(params)]);
 
   return (
-    <div className="relative flex flex-1 min-h-0">
+    <div className="relative flex flex-1 min-h-0" data-b4-atwood-studio={atwoodStudio ? 'true' : undefined}>
       {/* 主 Canvas 画布容器 */}
       <div
         ref={stageBoxRef}
@@ -2729,7 +4296,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   };
                   dragModeRef.current = null;
                   hoveredHandleIdRef.current = null;
-                  if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
+                  if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
                   canvas.style.cursor = 'grabbing';
                   return;
                 }
@@ -2741,7 +4308,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 const handles = v2.getControlHandles(state, latestRef.current.params);
                 for (const h of handles) {
                   const hs = worldToScreen(h.position.x, h.position.y, effectiveVp);
-                  if (Math.hypot(hs.x - sx, hs.y - sy) <= 14) {
+                  if (Math.hypot(hs.x - sx, hs.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp)) {
                     canvas.setPointerCapture?.(e.pointerId);
                     dragModeRef.current = { kind: 'handle', handle: h };
                     hoveredHandleIdRef.current = h.id;
@@ -2755,7 +4322,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               // Like OrbitControls' start, pointer-down establishes camera
               // ownership before the first movement; a resize/fit cannot race
               // the teacher between gesture start and its first delta.
-              if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
+              if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
               canvas.style.cursor = 'grabbing';
             }}
             onPointerMove={(e) => {
@@ -2809,7 +4376,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   nearestId = v2.getControlHandles(state, latestRef.current.params)
                     .find((handle) => {
                       const handleScreen = worldToScreen(handle.position.x, handle.position.y, effectiveVp);
-                      return Math.hypot(handleScreen.x - sx, handleScreen.y - sy) <= 14;
+                      return Math.hypot(handleScreen.x - sx, handleScreen.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp);
                     })?.id ?? null;
                 }
                 if (nearestId !== hoveredHandleIdRef.current) {
@@ -2849,7 +4416,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               if (e.pointerType === 'touch') hoveredHandleIdRef.current = null;
               const canvas = canvasRef.current;
               if (canvas) canvas.style.cursor = hoveredHandleIdRef.current ? 'pointer' : 'grab';
-              if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
+              if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10KeplerStage||m10HohmannStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
             }}
             onPointerCancel={(e) => {
               activePointersRef.current.clear();
@@ -2858,7 +4425,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               hoveredHandleIdRef.current = null;
               const canvas = canvasRef.current;
               if (canvas) canvas.style.cursor = 'grab';
-              if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
+              if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10KeplerStage||m10HohmannStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
             }}
             onPointerLeave={(e) => {
               if (e.pointerType === 'touch' || dragModeRef.current) return;
@@ -2875,12 +4442,22 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         {/* V2 实测工具箱叠加层（虚拟直尺 / 0.1° 量角器 / 三点圆规） */}
         <RulerToolboxOverlay
           activeTool={measureTool}
-          measurementSpace={capacitorStage?{kind:'vertical',factor:1000/DISPLAY_LENGTH_PER_M,unit:'mm'}:acStage&&params.mode==='oscilloscope-lissajous'?{kind:'metric',factor:CRT_CM_PER_DRAW_UNIT,unit:'cm'}:acStage&&(params.mode==='ac-square-wave'||params.mode==='ac-sine-wave')?{kind:'horizontal',factor:1,unit:'m'}:undefined}
-          viewport={overlayViewport}
-          frameOrigin={computeEffectiveViewport(overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).frameOrigin}
+          rulerRecoveryBounds={contactStage?contactSafeRef.current?.safe:verticalStage?verticalSafeRef.current?.safe:orbitCompareStage?orbitCompareSafeRef.current?.safe:
+            constrainedScope&&params.mode==='dual-rope-pull'&&!presentationMode ? {
+              left:18, top:18,
+              right:overlayViewport.width-(rightSidebarOpen?Math.min(320,overlayViewport.width/3):18),
+              bottom:overlayViewport.height-(oscilloscopeCollapsed?18:Math.min(170,overlayViewport.height/4))
+            } : undefined}
+          measurementSpace={chaseScope?{kind:'horizontal',factor:1,unit:'m'}:orbitCompareStage?{kind:'metric',factor:1,unit:'LU'}:orbitScope?{kind:'metric',factor:1,unit:params.mode==='binary-lagrange'?'a':'r₁'}:capacitorStage?{kind:'vertical',factor:1000/DISPLAY_LENGTH_PER_M,unit:'mm'}:acStage&&params.mode==='oscilloscope-lissajous'?{kind:'metric',factor:CRT_CM_PER_DRAW_UNIT,unit:'cm'}:acStage&&(params.mode==='ac-square-wave'||params.mode==='ac-sine-wave')?{kind:'horizontal',factor:1,unit:'m'}:undefined}
+          viewport={(contactStage||verticalStage)?viewportRef.current:overlayViewport}
+          frameOrigin={computeEffectiveViewport((contactStage||verticalStage)?viewportRef.current:overlayViewport, readDisplayedFrame(plugin.meta.id)?.state ?? null).projectionOrigin}
         />
 
-        {!presentationMode && <AutoFbdBadge active={autoFbdEnabled && !poeMasked} count={fbdCount} />}
+        {!presentationMode && (atwoodStudio
+          ? <div data-b4-atwood-force-hud style={{ '--pf-atwood-force-hud-top':
+              b4AtwoodStudioHudLanes(b4AtwoodTypography(overlayViewport.width, overlayViewport.height).statusBaseline, false, false).forceTop + 'px'
+            } as React.CSSProperties}><AutoFbdBadge active={autoFbdEnabled && !poeMasked} count={fbdCount} /></div>
+          : <AutoFbdBadge active={autoFbdEnabled && !poeMasked} count={fbdCount} />)}
 
         {!presentationMode && (
           <>
@@ -2983,9 +4560,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       </div>
 
       {!presentationMode && !oscilloscopeCollapsed && !transformerStage && !waveOpticsStage && !thermoStaticStage && !mechanicsTapeStaticStage && (
-        <div data-testid="floating-scope-dock" data-scope-units={splitScopeUnits ? 'separate' : 'shared'} className={`pf-floating-glass pf-compact-scope absolute bottom-3 left-1/2 z-10 w-[min(410px,calc(100%-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 px-3 pt-2 shadow-2xl ${heroScope ? 'pf-hero-scope' : ''} ${thermalCycleStage ? 'min-[768px]:max-[1023px]:left-auto min-[768px]:max-[1023px]:right-3 min-[768px]:max-[1023px]:translate-x-0' : ''}`}>
+        <div data-testid="floating-scope-dock" data-b4-atwood-replay={atwoodStudio && scrubTime !== null ? 'true' : undefined} data-scope-units={splitScopeUnits ? 'separate' : 'shared'} className={`pf-floating-glass pf-compact-scope absolute bottom-3 left-1/2 z-10 w-[min(410px,calc(100%-24px))] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 px-3 pt-2 shadow-2xl ${heroScope ? 'pf-hero-scope' : ''} ${thermalCycleStage ? 'min-[768px]:max-[1023px]:left-auto min-[768px]:max-[1023px]:right-3 min-[768px]:max-[1023px]:translate-x-0' : ''}`}>
           <div className="mb-1 flex h-7 items-center justify-between gap-2 text-xs">
-            <span className="shrink-0 font-semibold" style={{color:equilibriumScope?'var(--pf-text-muted)':undefined}} title={x01Scope?'运行采样时间，不是纸带各测点的打点时刻':equilibriumScope?'准静态参数扫描时间，不是物体运动时间':undefined}>{x01Scope||equilibriumScope?'示波器 · 演示':'示波器'}</span>
+            <span className="shrink-0 font-semibold" style={{color:equilibriumScope?'var(--pf-text-muted)':undefined}} title={x01Scope?'运行采样时间，不是纸带各测点的打点时刻':equilibriumScope?'准静态参数扫描时间，不是物体运动时间':orbitScope?'横轴为演示时间 tSim，非实际物理秒或归一化时间 τ':undefined}>{x01Scope||equilibriumScope||orbitScope?'示波器 · 演示':'示波器'}</span>
             <div className="flex min-w-0 items-center gap-1.5">
               <button
                 type="button"
@@ -3017,7 +4594,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               </button>
             </div>
             {scrubTime !== null && (
-              <button type="button" onClick={() => onScrubTime(null)} className="truncate text-[11px] text-amber-300">
+              <button type="button" data-testid={atwoodStudio ? 'btn-b4-atwood-return-latest' : undefined}
+                onClick={() => onScrubTime(null)} className="truncate text-[11px] text-amber-300">
                 回放 {scrubTime.toFixed(2)}s · 回到最新
               </button>
             )}
@@ -3032,7 +4610,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               <ChevronDown className="h-4 w-4" />
             </button>
           </div>
-          <div className={`relative overflow-hidden ${heroScope ? 'pf-hero-scope-chart' : measuredScope ? 'h-[104px]' : 'h-[76px]'}`}>
+          <div className={`pf-scope-plot-frame relative overflow-hidden ${heroScope ? 'pf-hero-scope-chart' : measuredScope ? 'h-[104px]' : 'h-[76px]'}`}>
             <div ref={uplotWrapRef} data-testid="uplot-container" className="w-full" />
             {heroScope && <div data-testid="scope-empty" className="pf-scope-empty absolute inset-0 place-items-center text-xs" style={{color:'var(--pf-text-muted)'}}>运行或单步后显示真实采样曲线</div>}
             {measuredScope && <div ref={circuitScopeEmptyRef} data-testid={x01Scope?'x01-scope-empty':relativityStage?'f12-scope-empty':advancedStage?'f11-scope-empty':rollingStage?'f10-scope-empty':atomicStage?'f04-scope-empty':thermalCycleStage?'f02-scope-empty':thermoStage?'f01-scope-empty':rippleStage?'ripple-scope-empty':waveStage?'wave-scope-empty':magneticStage?'magnetic-scope-empty':lcStage?'lc-scope-empty':generatorStage?'generator-scope-empty':eddyStage?'eddy-scope-empty':wireStage?'wire-scope-empty':acStage?'ac-scope-empty':capacitorStage?'capacitor-scope-empty':electroStage?'electro-scope-empty':shmStage?'shm-scope-empty':collisionStage?'collision-scope-empty':springStage?'spring-scope-empty':turntableStage?'turntable-scope-empty':verticalStage?'vertical-scope-empty':contactStage?'contact-scope-empty':equilibriumScope?'equilibrium-scope-empty':constrainedScope?'constrained-scope-empty':projectileScope?'projectile-scope-empty':chaseScope?'chase-scope-empty':odeScope?'ode-scope-empty':mechanicsScope?'b4-scope-empty':'b2-scope-empty'} className="absolute inset-0 place-items-center text-xs" style={{display:'grid',color:'var(--pf-text-muted)'}}>运行或单步后显示真实采样曲线</div>}

@@ -1,0 +1,32 @@
+{
+  "status": "SCOPED PASS, NOT A–G PROMOTION",
+  "preset": "single-rod-battery-drive",
+  "viewport": [
+    1280,
+    720,
+    1
+  ],
+  "latestReportSource": "1528f811293d04798e3368f31f43c8c06c2c932d",
+  "run": 47404516561,
+  "artifact": 15880070591,
+  "zipSha256": "4e9e2d2605464a9137cc58b17242aea62d6dd0d26e67c834a6871149cf49bcde",
+  "buildArtifact": 15878851742,
+  "buildZipSha256": "e779daaa1de975faa2574562803c521177766cb032f756d15d58a4f9a214cb71",
+  "buildInventorySha256": "523b002e831a8f287700ab7868f18b5ba35b2d286870321ada9ba06ec1067e66",
+  "forceLabelClearanceCSS": 6.390625,
+  "identicalCyanRawPixelCountOnOff": 383,
+  "scope": "Opt-in active only for E04 single-battery, Auto-FBD on with native forceVectors layer off while unmasked. Native overlay coexist and restoration share exact raw canvas hash. Trusted 57 steps reach same .9499999999999978 s, velocity .845612436075686 and force label 3.55 N; physical and camera states retained.",
+  "originals": {
+    "fallback": "774f691c2f46108ab96cad164df78d73237d6293c1b60322ed2e1ad7a6041524",
+    "noForce": "9bfefec7fae0e396c42c3257f01448283bb9e2e4912044196c9bd6ee6bb5d067"
+  },
+  "before": {
+    "knownOverlapRun": 47400627519,
+    "artifact": 15874039574,
+    "firstCandidateRun": 47404055918,
+    "firstCandidateArtifact": 15877993004,
+    "retainedFailure": "Raw originals already visibly clear; test recorder used clearRect whereas Stage actually repaints an opaque background via fillRect. Kept red archive. Second witness resets per actual full backing paint; no product code changed between native candidates."
+  },
+  "strictDelta": 0,
+  "next": "Review the full A–G dependency map and recover exact battery file-origin transport where missing. Overall hardware/BYOK/L3 not signed."
+}

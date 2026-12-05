@@ -1,0 +1,22 @@
+{
+  "status": "SCOPED WIDE FONT PASS; NOT A–G",
+  "candidate": "a2b0f0bb75a5b5be9e833e7af430e1d9198f2c01",
+  "run": 47405167677,
+  "originalArtifact": 15879617036,
+  "originalZipSha256": "1ec95415b3f40072c6389aa3b0e168ab56440ac49aad99f953a399fbb4645446",
+  "buildArtifact": 15878842342,
+  "buildZipSha256": "45cf7ff77e593a8c0cd50f74cff4a2cebe321f53cc1e74f3a81afb7a4f04f180",
+  "buildInventorySha256": "996011e0d52a3ac2649e39f4d0bf677d67e91cc64d67b04555ee16a8a935dc54",
+  "firstScreenGzipBytes": 350966,
+  "cssFontByWidth": {
+    "1280Direct": 12,
+    "1920Direct": 16,
+    "2560Direct": 19,
+    "3840Direct": 24,
+    "3840StudioNegative": 12
+  },
+  "wideOriginalSha256": "048ede57767b7117cf676f46723f39ec6912b801f96556129a088f85c6edf166",
+  "compactOriginalSha256": "47db2252245bd833c7224af425e9c6053ffe93201b82890e1dab6b163787c286",
+  "compactSameExactBytesAsOld": true,
+  "rootReview": "Five actual images hash/CRC verified; 4K native captions and aligned ticks directly inspected. In direct UHD, measured real Canvas glyph extents: contact heading 26 px, angle 19 px, 5.0 tick 18 px, x/mm 24 px. Neither labels nor physical aperture collide with fullscreen title; aperture 853×454 matching the old stock closed contact, no physical movement. Dark h=0 unchanged. Shared Stage only opts in for this direct stock geometry, wide aspect, ground automatic non-Story mode. Latest B4 patch touches disjoint product paths; touched preimages match exact source. Fresh whole-project L3 not run."
+}

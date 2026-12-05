@@ -1,0 +1,132 @@
+{
+  "kind": "PF_V4_QUALIFIED_M10_FOUR_PRESETS",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "sourceIntegratedFrom": "4a9e658a3f19f54e679f04ec32f623d51cf43935",
+  "sourceBase": "adb1ad57f5a423e85fc38feef480fe4bb23b4250",
+  "exactCandidateIdentities": [
+    [
+      "apps/web/src/App.tsx",
+      "ce0ea3fbe5e25a0c18c3736eb4f151b41d44e404"
+    ],
+    [
+      "simulations/astro-orbital-mechanics/plugin.ts",
+      "a2c117f455ef83efa0f4aee7ccfce3bce7b86d39"
+    ],
+    [
+      "simulations/astro-orbital-mechanics/rocheFraming.test.ts",
+      "661d36712a8991c574c37da0ebcd4f36172ea5ed"
+    ]
+  ],
+  "dependencyReview": {
+    "candidateToCanonOnlyExcludedVerifierAndDocs": true,
+    "sharedHostDeltaBeforeRebind": "The underlying M10 Stage, force origin, camera, offline isolation paths and engine unchanged; current base shared changes for other model IDs. Final only shared-runtime change is a fullscreen dock portrait padding guard for Hohmann mode, 16→8 each vertical edge: no font, overlay behavior in other presets, horizontal padding, camera, solver or state changes. Kepler and solar retain R1 exact rebind."
+  },
+  "priorPhysicalEvidence": {
+    "run": 47365926469,
+    "head": "5e3e3651946e3a2df37aed395dd803f9fce91e73",
+    "rawHistoricalReadback": 89,
+    "nativeVP9DecodedFrames": [
+      518,
+      922,
+      398,
+      254
+    ],
+    "scope": "Complete actual prior trajectories and necessary controls, camera/morph/history, compact/4K, 3D and Story evidence. Raw CRC, images hashes, VP9 sizes visually inspected by root. Archived physical roots use correct attractive displacement convention; see R1 erratum."
+  },
+  "r1": {
+    "run": 47375224853,
+    "source": "dd0cf3d8e64d6c1de50011590645ef1a9cfa9b37",
+    "supported": [
+      {
+        "preset": "kepler-ellipse-second-law",
+        "id": 15861206488,
+        "images": 5
+      },
+      {
+        "preset": "solar-escape-velocity",
+        "id": 15860278686,
+        "images": 3
+      }
+    ],
+    "unsupportedProofPreserved": "docs/v4-m10-dot-47375224853-integration-result.json"
+  },
+  "r2": {
+    "run": 47376206146,
+    "dist": {
+      "id": 15859439683,
+      "archiveSha256": "68ed6f62fe4f354f0f7c7fd6861570df78e6ef917d85750c4284ab4d3540e585",
+      "fullFileTreeSha256": "883ebd52dbef2465a265b573a1f5780dc9a908c17171c4d48defdffd5b79b274",
+      "indexSha256": "3fa5efc30c9ef428a5d9b5210ef5af1b849581288328e6dbf2b4d21c3579994b",
+      "entryGzipBytes": 347886,
+      "crcEntries": 648
+    },
+    "actualTests": {
+      "id": 15859304970,
+      "sha256": "91aefc37a7e000af0874dee14042043f7ba05d8702c874b329025332cc7aa68a",
+      "passed": 142,
+      "failed": 0,
+      "discoveredPaths": 7,
+      "types": "simulations+web PASS"
+    },
+    "presets": [
+      {
+        "name": "hohmann-geo-transfer",
+        "id": 15861481955,
+        "sha256": "72a2e08db59b10c55dbc8c4a7a24f987caa7b7f028151d3e19929686b91cf451",
+        "report": "b814e39fb6950788953a014c45902fa7a6ac7d7d1d0c29e2ac70c3e37ae62580",
+        "nativeOriginals": 4,
+        "portraitOuterScrollClient": [
+          309,
+          309
+        ],
+        "previousOuterScrollClient": [
+          325,
+          318
+        ],
+        "portraitInnerScrollClient": [
+          100,
+          100
+        ],
+        "rawVisual": "Both formulas, green terms including Δv2, contact arrows/target label intervals visible; foreground controls attached outside the formula dock. Same-time compact → portrait → compact → workbench."
+      },
+      {
+        "name": "binary-lagrange-roche",
+        "id": 15860374196,
+        "sha256": "a4090beb003742db5961a20cb5f602d2c72d4f4a5131be43169244ab09e774a8",
+        "report": "08cabdbee6a5531e3157eb2ffe159115e806557a8c9ff8760cb899fe7d5add2b",
+        "nativeOriginals": 3,
+        "actualPointCenters": 5,
+        "maxCssDistance": 3.411e-12,
+        "rawMeasuredGlyphsPresent": true,
+        "rawVisual": "On real projector CSS capture all five marks, distinct labels, primaries, co-rotating velocity and formula box legible; dock/titles don't obscure markers."
+      }
+    ]
+  },
+  "modelSingleFile": {
+    "command": "pnpm export:singlefile -- --model=astro-orbital-mechanics",
+    "exactSource": "4a9e658a3f19f54e679f04ec32f623d51cf43935",
+    "actualBytes": 2170195,
+    "sha256": "41c2147dce617eea310bb7dd79a511778f0f61af90e6dbbd0b35d55040bb7e8f",
+    "noCDNNoUnrelatedModelNoExcludedDependencyGate": true,
+    "localNewBrowserOfflineReplay": false,
+    "priorS3ProofReused": true
+  },
+  "gateCoverage": {
+    "A": "Four preset initial/required event/return proof in original four actual browser archives; exact rebind by preset.",
+    "B": "Original full four sizes, two themes, both modes plus compactDPR2 and portrait, with current changed portrait witness. Reuse unaffected visual center/drawing.",
+    "C": "Independent physical oracle archived exact; five binary centers now independently confirmed on the actual Canvas using valid brackets.",
+    "D": "Representative actual complete periods or physical scheduled events. Four real VP9 assets decoded/regarded separately; paused held and exit parity also observed on each newer scoped capture.",
+    "E": "Actual original/contact sheet review across all four, current selected views clear. PDF/printer or real display not claimed.",
+    "F": "Existing actual preset, drag, Step, Reset, speed, layer, camera, units, replay, 2D/3D continuity and applicable Story tests retained from same plugin and unchanged relevant paths. R1/R2 trusted direct switching, return and same-time portrait reflow; no prerequisite dependent on the changed vertical padding.",
+    "G": "Only formula/label avoidance and guarded App padding; physics solver unchanged. Exact targeted tests and selected singlefile guards passed."
+  },
+  "notClaimed": [
+    "Hardware iPad, GPU, projector; no-system-CJK entire app; BYOK",
+    "Whole-candidate L3, release/merge, untested models"
+  ],
+  "strictCount": {
+    "was": 55,
+    "now": 59,
+    "total": 258
+  }
+}

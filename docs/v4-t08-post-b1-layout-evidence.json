@@ -1,0 +1,102 @@
+{
+  "productionRuntime": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+  "sharedBuild": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "matrixHarness": "f80e2c7bf8f7a3f69d529878687605db6b8f3de9",
+  "caseCount": 172,
+  "pngCount": 344,
+  "fontProbePNGCount": 1,
+  "scope": "43 default or explicit civilian model compositions at four sizes and in two views, no strict visual, physical device or all-presets sign-off",
+  "archives": {
+    "v4-T08-layout-10": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15697522715",
+      "archiveSha256": "e69a191237df7fdf638f398c9432d3a0135162466f875a1ad5c004355975e574",
+      "reportSha256": "d2844c9bd13912f70c876d539c7abeaa137b7d5a39e01ee19c53442ace0a804e",
+      "rows": 14,
+      "pngCount": 28
+    },
+    "v4-T08-layout-2": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15697147914",
+      "archiveSha256": "89207a1e0ea4bbdf08172124db61237ede35fe721ecd3146497e4cf71d5c235d",
+      "reportSha256": "4d655856df823772fefe496e706cf28fc3482c69186a24234502c345ee74f4b1",
+      "rows": 15,
+      "pngCount": 30
+    },
+    "v4-T08-layout-9": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15697036730",
+      "archiveSha256": "4c40b0dd78a920016b4ac060634431d0bf83aae86baa88d753f51b92a94423e1",
+      "reportSha256": "3507db47f6dd1536436611023f483a073076884c03e8f6d68c0d1a4f4b427882",
+      "rows": 14,
+      "pngCount": 28
+    },
+    "v4-T08-layout-0": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15696742687",
+      "archiveSha256": "ce0ebf20ef485a6be1490d2c14fc37e36af439856be195200e750e7d62927a8a",
+      "reportSha256": "55fb9863fe2f86480ce502568216bd84878bf05335a9d18870758c1627993866",
+      "fontProbePNGHash": "ae3320e97a28358810f92db2e4d180023946484f2ffb65ff3c7c87668463a923",
+      "rows": 15,
+      "pngCount": 31
+    },
+    "v4-T08-layout-11": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15696679493",
+      "archiveSha256": "5acfb39e2505f3f3e4f402fcdb1940e1f49b58788133548e5776897da1ed199a",
+      "reportSha256": "c0d9dda68882a7701828c4b27a3ed6fdf099931527f06daa2b9fa4670c20395b",
+      "rows": 14,
+      "pngCount": 28
+    },
+    "v4-T08-layout-3": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15696637804",
+      "archiveSha256": "933489ddbf888c4aba4b71a6b413c83849e2c64bc468892389f1ec51c70c2716",
+      "reportSha256": "559bf0a973d407e96d76e2bcfe0e426c8db51671d4628275f6fb1a288d9a62ba",
+      "rows": 15,
+      "pngCount": 30
+    },
+    "v4-T08-layout-6": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15696569531",
+      "archiveSha256": "d525eb5ce776ccee43d15c983edee74c255ea5dcf26fe34206c76f5cfc3e914c",
+      "reportSha256": "bf5210c0d90aa2c65b34275291346d9ded671be901eecd225cb3b645a7d25f2a",
+      "rows": 14,
+      "pngCount": 28
+    },
+    "v4-T08-layout-4": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15696173380",
+      "archiveSha256": "8335b673d61f5052302bc9a62dd1d43eb69f7df14703c2a65ec992c30d659ca7",
+      "reportSha256": "56c5f849dcb2d26ef56533960295f09cda3c94ea1d1cd0ba71cfff31968579a6",
+      "rows": 14,
+      "pngCount": 28
+    },
+    "v4-T08-layout-5": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15696094975",
+      "archiveSha256": "60b0f1a14bad3b715c413c4caad4b2500ec73f7bc43cf1b83abbfe94ce3fd73b",
+      "reportSha256": "acafc5435f48fd3c91b0bfbf276a210d313dd9890a6291386a195e93ea19bd7c",
+      "rows": 14,
+      "pngCount": 28
+    },
+    "v4-T08-layout-8": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15695903229",
+      "archiveSha256": "cc62ad06dae579488870b89b0c4d78dd060ec38ded2727b7a4bda90f1e137c08",
+      "reportSha256": "6331c117b6f681f302a3c44ef8ed85fe97b21eb445601dfe16caa92656748206",
+      "rows": 14,
+      "pngCount": 28
+    },
+    "v4-T08-layout-7": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15695568660",
+      "archiveSha256": "7665581e793e2baacc96f48493224449b1adb921ddbce9abe27ce5b5dd2ee893",
+      "reportSha256": "d188d6bf72e35f62ccdf926c82294e92f3233f4d1f7717d3b3fd6f7c532ba7f2",
+      "rows": 14,
+      "pngCount": 28
+    },
+    "v4-T08-layout-1": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47060108941/artifacts/15695508813",
+      "archiveSha256": "225e783a337bd14c4cf945d3d50f15397f703303e4221f4871fe9189b384610f",
+      "reportSha256": "63ae872ec09caac9ddfc5b6271886f6a0f23ccee04bdce90083dbd9d38a7b7ea",
+      "rows": 15,
+      "pngCount": 30
+    }
+  }
+}

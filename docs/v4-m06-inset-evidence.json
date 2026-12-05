@@ -1,0 +1,288 @@
+{
+  "artifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/47030775960/artifacts/15683832610",
+  "archiveSHA256": "3ad8a07f2b3e722cc7dec4082a74a98a8ae18b9f9c70421e03b2fb85cb229506",
+  "imageEvidence": {
+    "requalification-m06-inset/1440-release-inset.png": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "7b000d85c0fddc5955f6e3c752cfe963e4b2e18ff944640d5be82737a90a9f35"
+    },
+    "requalification-m06-inset/1920-release-inset.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7cc9d0d8f5e4b2208047d4334e2ba54047b122195eb63c1d5038495e7fa919d2"
+    },
+    "ui-audit/H25_M06_critical_loop.png": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "6c6b155c327c5fc7b6943ea6184a81bd9c8b698f528411ff1f8b34cc3601afe9"
+    },
+    "ui-audit/H25_M06_dome_release.png": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "3c4c15c5ff794c3f85ad2e005a8f29971aa05a0de4470ec8264293402ab45d34"
+    },
+    "ui-audit/H25_M06_free_follow.png": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "932ba25a224e372a90b4919533ce8db0bf9d986589db7e514897490de6ef16bd"
+    },
+    "ui-audit/H25_M06_initial_release.png": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "242f44b35381723baa416c9686409d66c3d66ff0f0f18feb69bb5814b5d516c3"
+    },
+    "ui-audit/H25_M06_inner_release.png": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "2dd1edda63145e9bb7ca24f37f2fe3ce8eb989ca3f370c2ad826414f298df1a9"
+    },
+    "ui-audit/H25_M06_rod_compression.png": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "9fde2c98c3d0c3263f5da86d3d108658a0b7560609a85d8d39743909d664f852"
+    },
+    "ui-audit/H25_M06_rod_paper.png": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "626f0f6d96f4d37ecf85d3e22fc17d055649d8a11de460e18664c5ea2d7abf5a"
+    },
+    "ui-audit/H25_M06_side_turn.png": {
+      "size": [
+        1440,
+        900
+      ],
+      "sha256": "a2bc4e80f27dfa161df70d234502c40063024f42ec4595ca58196c2c383c8145"
+    }
+  },
+  "render": {
+    "source": "195e1643eb53a48fa62837211d8f29fe08cfc8c1",
+    "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+    "browser": "158.0.8127.36",
+    "chart": [
+      {
+        "width": 1440,
+        "height": 900,
+        "state": {
+          "t": 2.1625000000000023,
+          "mode": "outer-dome",
+          "x": 10.1638996784193,
+          "y": -26.93499997894503,
+          "speed": 24.084944597195737,
+          "normalForceN": 0,
+          "energy": 26.079278331332716,
+          "thetaDeg": 159.32604308977687,
+          "vx": 4.330127018922194,
+          "vy": -23.69249999999975,
+          "derailed": 1,
+          "derailTime": 0,
+          "derailAngleDeg": 29.999999999999996,
+          "kineticEnergy": 290.042278124994,
+          "potentialEnergy": -263.9629997936613
+        },
+        "paint": {
+          "x": 117,
+          "y": 216.42399999999998,
+          "clientWidth": 1392,
+          "clientHeight": 852
+        },
+        "name": "1440-release-inset.png",
+        "hash": "7b000d85c0fddc5955f6e3c752cfe963e4b2e18ff944640d5be82737a90a9f35"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "state": {
+          "t": 2.1958333333333373,
+          "mode": "outer-dome",
+          "x": 10.308237245716713,
+          "y": -27.730194423389474,
+          "speed": 24.406359158241905,
+          "normalForceN": 0,
+          "energy": 26.079278331332432,
+          "thetaDeg": 159.60822233133015,
+          "vx": 4.330127018922194,
+          "vy": -24.019166666666404,
+          "derailed": 1,
+          "derailTime": 0,
+          "derailAngleDeg": 29.999999999999996,
+          "kineticEnergy": 297.8351836805493,
+          "potentialEnergy": -271.75590534921685
+        },
+        "paint": {
+          "x": 117,
+          "y": 258.256,
+          "clientWidth": 1862,
+          "clientHeight": 1018
+        },
+        "name": "1920-release-inset.png",
+        "hash": "7cc9d0d8f5e4b2208047d4334e2ba54047b122195eb63c1d5038495e7fa919d2"
+      }
+    ]
+  },
+  "independent": {
+    "target": "M06",
+    "source": "195e1643eb53a48fa62837211d8f29fe08cfc8c1",
+    "build": {
+      "source": "195e1643eb53a48fa62837211d8f29fe08cfc8c1",
+      "run": "47030775960",
+      "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+      "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+      "entryGzipBytes": 332106
+    },
+    "browser": "158.0.8127.36",
+    "errors": [],
+    "external": [],
+    "results": {
+      "immediate": {
+        "t": 0,
+        "mode": "outer-dome",
+        "x": 0.7999999999999999,
+        "y": 1.385640646055102,
+        "speed": 5,
+        "normalForceN": 0,
+        "energy": 26.07927833134,
+        "thetaDeg": 29.999999999999996,
+        "vx": 4.330127018922194,
+        "vy": -2.4999999999999996,
+        "derailed": 1,
+        "derailTime": 0,
+        "derailAngleDeg": 29.999999999999996,
+        "kineticEnergy": 12.5,
+        "potentialEnergy": 13.579278331340001
+      },
+      "step": {
+        "t": 0.016666666666666666,
+        "mode": "outer-dome",
+        "x": 0.8721687836487032,
+        "y": 1.342612868277324,
+        "speed": 5.083634963728655,
+        "normalForceN": 0,
+        "energy": 26.07927833134,
+        "thetaDeg": 33.007977332550844,
+        "vx": 4.330127018922194,
+        "vy": -2.6633333333333336,
+        "derailed": 1,
+        "derailTime": 0,
+        "derailAngleDeg": 29.999999999999996,
+        "kineticEnergy": 12.921672222222222,
+        "potentialEnergy": 13.157606109117776
+      },
+      "late": {
+        "t": 2.145833333333335,
+        "mode": "outer-dome",
+        "x": 10.091730894770594,
+        "y": -26.541486090056143,
+        "speed": 23.92429066927098,
+        "normalForceN": 0,
+        "energy": 26.079278331333,
+        "thetaDeg": 159.18195559343724,
+        "vx": 4.330127018922194,
+        "vy": -23.529166666666423,
+        "derailed": 1,
+        "derailTime": 0,
+        "derailAngleDeg": 29.999999999999996,
+        "kineticEnergy": 286.18584201388325,
+        "potentialEnergy": -260.10656368255025
+      },
+      "dome": {
+        "t": 2.1625000000000023,
+        "mode": "outer-dome",
+        "x": 1.4797490139788652,
+        "y": 0.6585989925769898,
+        "speed": 4.295388882601038,
+        "normalForceN": 0,
+        "energy": 15.679452953640796,
+        "thetaDeg": 66.00735889030491,
+        "vx": 2.1553282069003186,
+        "vy": -3.7154980787658123,
+        "derailed": 1,
+        "derailTime": 2.0292738208693097,
+        "derailAngleDeg": 48.19147298938906,
+        "kineticEnergy": 9.225182826386295,
+        "potentialEnergy": 6.454270127254501
+      },
+      "inner": {
+        "t": 0.7166666666666653,
+        "mode": "inner-loop",
+        "x": 1.076997042783569,
+        "y": 0.861174545584565,
+        "speed": 1.3859938334979682,
+        "normalForceN": 0,
+        "energy": 9.399999999975934,
+        "thetaDeg": 51.353918848010544,
+        "vx": -1.14340682566373,
+        "vy": 0.7833260735606764,
+        "derailed": 1,
+        "derailTime": 0.5693585335702317,
+        "derailAngleDeg": 62.82214502987543,
+        "kineticEnergy": 0.9604894532471968,
+        "potentialEnergy": 8.439510546728737
+      },
+      "critical": {
+        "t": 1.0958333333333308,
+        "mode": "inner-loop",
+        "x": -1.088870611737011,
+        "y": 1.1723313485936762,
+        "speed": 4.9053343991497504,
+        "normalForceN": 7.8584114695398855,
+        "energy": 23.519999999958948,
+        "thetaDeg": 42.88617810938991,
+        "vx": -3.5941733071613604,
+        "vy": -3.3382965424854953,
+        "derailed": 0,
+        "kineticEnergy": 12.031152783740922,
+        "potentialEnergy": 11.488847216218026
+      },
+      "side": {
+        "t": 1.1458333333333306,
+        "mode": "inner-loop",
+        "x": 1.420521003942795,
+        "y": -0.7362880396674623,
+        "speed": 3.798847927659383,
+        "normalForceN": 13.529292728889445,
+        "energy": -1.3677947663381929e-13,
+        "thetaDeg": 117.39872478263474,
+        "vx": -1.7481539335319551,
+        "vy": -3.372714545015445,
+        "derailed": 0,
+        "kineticEnergy": 7.215622788740994,
+        "potentialEnergy": -7.215622788741131
+      },
+      "rod": {
+        "t": 0.6499999999999989,
+        "mode": "light-rod",
+        "x": 0.8165351737156237,
+        "y": 1.1372204316161383,
+        "speed": 2.833810074840219,
+        "normalForceN": -2.224486206837306,
+        "energy": 15.15999999997112,
+        "thetaDeg": 35.678709520469795,
+        "vx": -2.3019047974485396,
+        "vy": 1.6527897155262448,
+        "derailed": 0,
+        "kineticEnergy": 4.015239770132964,
+        "potentialEnergy": 11.144760229838155
+      },
+      "manualPan": true
+    }
+  }
+}

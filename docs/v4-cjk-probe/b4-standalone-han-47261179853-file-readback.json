@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "B4_EXACT_STANDALONE_CORE_HAN_FILE_URL_SCOPE_PASS",
+  "candidateSource": "9670d85e482e25fd611a20a83499e5c05eb2acb5",
+  "verifier": "d8c7bf62cbe820598171e4d7bbcdeb0f6abc5be0",
+  "actualBrowser": {
+    "run": 47261179853,
+    "artifact": 15806396636,
+    "rawZipSha256": "550e90af717af866f1fc8382abdf9605cfe7eb6eb59c5471de246decb49b9dec",
+    "reportSha256": "d40e76b36c721c8d04c914c3f8733ab06a20db359ce77eb64e789f3340d01526",
+    "artifactReceiptSha256": "c7ee47ef9942fa459f775b4a3de94b84b3ed8cacc33779a917659d089c38597c",
+    "verifiedOriginals": 13,
+    "distinctOriginals": 12,
+    "viewport": [
+      1280,
+      720,
+      1
+    ],
+    "profile": "Chrome 158 file://, deliberately Latin-only fontconfig tested, no app HTTP/extra file reads, one background proxy CONNECT denial retained. One trusted Step 0→1/60 and Reset→0, six distinct actual preset states and paired viewport/backing pixels."
+  },
+  "reusedPackage": {
+    "run": 47259419373,
+    "artifact": 15805004037,
+    "noNewExportInBrowserRun": true,
+    "exactHtmlSha256": "110a86cca40a211a0b2e289384ea4ea75c76701961fb0e664e2be3dfc32adbc4",
+    "bytes": 2486213,
+    "exclusiveLimit": 2500000,
+    "allowedAdditionalBytes": 13786,
+    "standaloneHanGlyphs": 158,
+    "standaloneHanBytes": 50256,
+    "embeddedOflBytes": 4301,
+    "unchangedKaTeXFaces": 20,
+    "exactWasmUnchanged": true
+  },
+  "measured": {
+    "coreHeaderApprovedHan": [
+      13,
+      26,
+      2,
+      4
+    ],
+    "sixNamedButtonApprovedHan": [
+      14,
+      15,
+      15,
+      10,
+      15,
+      10
+    ],
+    "sixPaintedStatusApprovedHan": [
+      9,
+      12,
+      12,
+      12,
+      12,
+      14
+    ],
+    "subtitle": "CSS line y32..48, typographic Range y31..48, actual visible ink y33..47, clear collar; old R1 HOLD was font-metric, not physical clipping."
+  },
+  "integration": {
+    "fromBase": "30c9749f16ad31dea6c6a4f8c9d11bdc7a2480ad",
+    "pathsCopiedExactly": 9,
+    "conflictingPaths": 0,
+    "note": "Exact verified standalone paths integrated over unrelated M11/document updates. Last candidate's packaged output, not a claim that integration-head HTML was rebuilt."
+  },
+  "outstanding": [
+    "Visible non-core Han tofu remains in original photos: parameter/sidebar and scope text, some physical subject labels such as 球, formula and OS UI. Core/readout proof is not all-CJK.",
+    "No broad hardware, classroom projector, model motion, theme, strict preset or release acceptance."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "review": "ACTUAL_STOCK_DISK_PRINT_SCOPED_PASS_NOT_STRICT",
+  "source": "da5b88b357bd2f5866e8b2725213244a84bc91d5",
+  "sourcePlugin": "d8b4d8b1b7215b4406a95ca25a2a8e7a927c99c3",
+  "sourceTest": "deb9af17b2cb60b23649c14970713e726c0b762a",
+  "baseline": {
+    "run": 47395381566,
+    "artifact": 15873990038,
+    "observedCollisions": [
+      "T ↔ 无静态解",
+      "f_B ↔ T_A"
+    ]
+  },
+  "nativeR1": {
+    "run": 47395886214,
+    "artifact": 15871873819,
+    "rawSha256": "57d67ceac9f8ca7166ccf5b6c462459a4fe6971abd61f20cd954c7e953d7fdee",
+    "unchangedCases": [
+      "friction-flip",
+      "a-dominant",
+      "balanced",
+      "steady-cone exact bytes"
+    ],
+    "reportedFailure": "Base R1 correctly rejected breakout overlapping ω1²/ω2². Other cases did not trigger the R2 criterion, based on physical plot label spacing 44.24px, 30.16px (closest), and single tick; candidate threshold .14R ≈24.48px."
+  },
+  "nativeR2": {
+    "run": 47396479263,
+    "artifact": 15871174600,
+    "archiveSha256": "de793b06e53ad6c5fcfdacf1e4b78e1854825aed2d9924a8b803e7aef23235ea",
+    "dist": "ab1233a41234d1dbe81be075b4b34d608579aa287f9dd23280f729380d768326",
+    "svgSha256": "33c8e192716d2d777b4ce1fa4a62587e92e4dcf01ed8b06dc96034edc37edc3f",
+    "nativeScene": "four stock disk previews read; no text bbox overlap in the scoped stock images; actual second caption moved by 20.982 SVG px in breakout alone",
+    "allNonCaptionBytesIdenticalInRetest": true
+  },
+  "localVerification": "20/20 M07 engine/model with source-bound vectors, and simulation package typecheck",
+  "noProductionChangesOutsideExport": true,
+  "strictPromotions": 0
+}

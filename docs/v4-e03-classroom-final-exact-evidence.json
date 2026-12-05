@@ -1,0 +1,975 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "source": "7befdee16be67e9c3663698b4f8e7ec1ba9c9710",
+  "build": {
+    "source": "b3ce8b45d9629c2a6afdf5d53baabe769db0d3a7",
+    "run": "47131679014",
+    "indexSha256": "c62845142c273b35fe2311ec170649970b94051474b9c5a19b84d1b237b23a54",
+    "distSha256": "e343c444d23f7bedbcef3603d707be139f7ed4ca9c327fcb43f50c2aca6c2bf8",
+    "entryGzipBytes": 332137
+  },
+  "buildArchiveSha256": "512bb4c00980626c42623207db10975bb8f6e4f2cfa00691cd81bc8fc0e01592",
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+  "archiveSha256": "cce9111cea76de51a1ca0fe8d85171843bb15bc244bf1b54d5f2ac592a41a4b1",
+  "reportSha256": "8a193a09c8c9c7845446921c66908f8cac14b354eeb9c14be9d12a6e23e40ac0",
+  "photos": {
+    "square-wave-four-phases-adjusted-view.png": "f888f22a46412fe45603421c5b3d1ed4c890666fac5bd8454a5d3da208b0bf75",
+    "square-wave-four-phases-compact-full.png": "3d257cad50242c629fc9387fc7fc3aa3941c2d2828953c5c98c3f92f83952e11",
+    "square-wave-four-phases-end-light-full.png": "fbef964559e7c3bc5fb94980c6f64481675c225c3e9727f3c098536211c059d5",
+    "square-wave-four-phases-motion-00.jpg": "1453f5555a60789af4564cd49f28f092d8fbce78def998d9228a089d1d65101b",
+    "square-wave-four-phases-motion-01.jpg": "622f59e94f07b06a771483e4d81487c6cc6dffdd5d4e8d68b67f80f4faf8b185",
+    "square-wave-four-phases-motion-02.jpg": "496500bd30d51e6900335a53998f196e8b40886da2dac05aada558ddbf376ffc",
+    "square-wave-four-phases-motion-03.jpg": "a7bb49aafec391242228e1f6552e7bc2dfe6e75f9e23995c94a22eace6f320ac",
+    "square-wave-four-phases-motion-04.jpg": "8ede7eea69807d9cb1706b833465d6a07b58e8c48f4d459978cb645cf807ed41",
+    "square-wave-four-phases-motion-05.jpg": "da179c199817a9ea2ed976edb0bf3e7f4e36a607946d3d6eb60c29550ed4bdfe",
+    "square-wave-four-phases-motion-06.jpg": "559f7120fcd9c5e7f1823944943f47947d5b611e4efebab34bbc4c5568ec5863",
+    "square-wave-four-phases-motion-07.jpg": "215aeae9202ef8c2ff74d4391909172a325a827b425da22ccdfa4696c69c561d",
+    "square-wave-four-phases-motion-08.jpg": "7f4f57e78acad05affc255d1a463c08d7483b92b86583309ead7baba40bcf6ec",
+    "square-wave-four-phases-motion-09.jpg": "0cf7cd6887f1af158714c9036f909133e760f48e1879bf5c3ca65783b84e5745",
+    "square-wave-four-phases-motion-10.jpg": "87cd8875bed9a3c54fcba59c9e03832d6cdddedeb1528d1e91187b02ce9dd15f",
+    "square-wave-four-phases-motion-11.jpg": "eadd6c82ca218e7a307f660405199915144208a8739a6891978ac5ea3a403337",
+    "square-wave-four-phases-motion-12.jpg": "186a8a6e24be64fee0937992008b40b4069c388d74c6f6adc72f16adeb1c6782",
+    "square-wave-four-phases-motion-13.jpg": "df18f136a3cebb8795b4f682604a0ba9fea3a12d321cdb4e6b61fa6878a70f23",
+    "square-wave-four-phases-motion-14.jpg": "c45b0552952fdab97cc546cdbdc35ef28ad51f0c17ac3054a80f18af2a8a63ef",
+    "square-wave-four-phases-motion-15.jpg": "7bd0ad29a9c0d6ae843ca5bfaa1d3fe178789c3c794753b592f73b57fae811c8",
+    "square-wave-four-phases-motion-16.jpg": "1665378226bd542324e95704b8e1e70db9dfaad126cac8cd7432c7031a55d5ef",
+    "square-wave-four-phases-motion-17.jpg": "6f24be6c63bbeb97285b717c9b15d1cd687972f8309c764d18bfcbf7aee3a4d1",
+    "sine-wave-acceleration-adjusted-view.png": "2cce7704dde6a8867e85676cd6b02fa1eabae2aee86545f227ccc2c19bcc28da",
+    "sine-wave-acceleration-compact-full.png": "b36d2e6bc2948d672ba11b987e95f421b677741bd24576252b7c96282282581a",
+    "sine-wave-acceleration-end-light-full.png": "40b7b059bc48ecbcc2513cfc5c36fad2e096707fa9eb8bff0fbad23073935301",
+    "sine-wave-acceleration-motion-00.jpg": "d2629b6e6acca6fa7563e2790aafe3d4b5399e8af1eb04ea67386218c7966f61",
+    "sine-wave-acceleration-motion-01.jpg": "8ff383f4b23c181c792a4eac54f4bfa192da92140fce2f00a7fd73c94f058b2c",
+    "sine-wave-acceleration-motion-02.jpg": "4f4f4f5177eec15546103b1d81d1827d1d4defe8454da22940323f51e1b88c54",
+    "sine-wave-acceleration-motion-03.jpg": "f4a651741d13644a6196ff8893615b66216012b6b7fd0c55caf4ae88caa97e9b",
+    "sine-wave-acceleration-motion-04.jpg": "de6d3c9d0daba03227d9284db06071716f9584babc963775e786bb15eac3e9a4",
+    "sine-wave-acceleration-motion-05.jpg": "0fc25e4b68828df76b84b13c2b74bb3917420d541cfa37573363a636224323ad",
+    "sine-wave-acceleration-motion-06.jpg": "8980193912005547974127249a006742520ac04d6bcb39281b27b4fe47c9a1e1",
+    "sine-wave-acceleration-motion-07.jpg": "0a0fabae1cfa52015ba12cb2c2e84e80bf0f49aff8b4239b63e039ccd8d8b53a",
+    "sine-wave-acceleration-motion-08.jpg": "98baf7ece8890d11282c4e6f620fec456445bef93033a09a27083035a5f62c1a",
+    "sine-wave-acceleration-motion-09.jpg": "d4ab6497beda6fa06de92e3c1658d29828465b62fbb7a7c0f81c8f13073c75c9",
+    "sine-wave-acceleration-motion-10.jpg": "e42b107ecb986d4b5424388da0810d99d1c1f9333d3d4369a9c0660822934ba3",
+    "sine-wave-acceleration-motion-11.jpg": "67a02784a0a0c66e8f31d575713004f3c69384935e4d7873b1e42b448d6d38bc",
+    "sine-wave-acceleration-motion-12.jpg": "27d19bfc88c87a0321a10ac7530626cdcd1e276b6106a4869a49ed92a890d616",
+    "sine-wave-acceleration-motion-13.jpg": "59f468fe19bb4d9c5c8c3fb53b2fd1ba8a78a425d4651b0ae0efe4001bae4012",
+    "sine-wave-acceleration-motion-14.jpg": "332497d3d2f9540f1160cda6ba3798605c08737321bf72abf307f036f9d95e2b",
+    "sine-wave-acceleration-motion-15.jpg": "8a70c67f0d4621322cc34b0ad663da610af5b9fabb64303f9a0433fb5a153817",
+    "sine-wave-acceleration-motion-16.jpg": "7fdd6c4c58213003f8ded25783027666f0f79ca2f35edc8cb0e0205a38f95524",
+    "oscilloscope-lissajous-2to1-adjusted-view.png": "3ae30c2894918389098b732e5a4b2ef4b173b9a20554bdb9b2ae7f96763f4a0e",
+    "oscilloscope-lissajous-2to1-compact-full.png": "4b8a271fd3d898a8acdd9ef30b8b9ced8864428f4734ac6c8115515b34ed6225",
+    "oscilloscope-lissajous-2to1-end-light-full.png": "1f7d7c650c64d025a12e83f36cbc3d57deba1d0a0c343c010a440f39d00a2ad4",
+    "oscilloscope-lissajous-2to1-motion-00.jpg": "340ec157f4bcb778b8ff0bb64d7591c78a9c9113fd0f3cc3934ed7481e51f6d4",
+    "oscilloscope-lissajous-2to1-motion-01.jpg": "200938267f935f9070adbfb0167d61361fda876b06e6bd6d24586d868c7a0901",
+    "oscilloscope-lissajous-2to1-motion-02.jpg": "70b09c850ace9aad5715b064f3c061b663cd6435d04ee65a74ba47ab22bd1f95",
+    "oscilloscope-lissajous-2to1-motion-03.jpg": "78d00c9a244147240935ba1d9643b30752240ecf88db386ebf84ea53b3ebcd3a",
+    "oscilloscope-lissajous-2to1-motion-04.jpg": "47b17436ef9622d7d0a1ff1c5c2f761463448eb12a4a10cddc4b959fde1d4ec9",
+    "oscilloscope-lissajous-2to1-motion-05.jpg": "a025b6bd8a6bacacbee7a78b72de2d93273f285d7f24fa4acf78bedf2a62dbd0",
+    "oscilloscope-lissajous-2to1-motion-06.jpg": "4d4c13fb4c413bd3fa481b3a7677c8cac2775a9d0fe28e739fe4b6b8ee8b7f55",
+    "oscilloscope-lissajous-2to1-motion-07.jpg": "fadc81f077d44d861767db0470196bce119b29f89f8ca64a4e1df975cfd42305",
+    "oscilloscope-lissajous-2to1-motion-08.jpg": "d7537e88b8790021291f7fedf5759b1b3f3815443e1d46879159b9f844870dee",
+    "oscilloscope-lissajous-2to1-motion-09.jpg": "383a1f738bd0ed87e2ae30ede5164e7cea898ddaaa625c1a3078d474d649e6d5",
+    "oscilloscope-lissajous-2to1-motion-10.jpg": "9018aebad3826c2aedc51f8dbb272cbf1566649b7f9489f244524e7c0c6516cb",
+    "oscilloscope-lissajous-2to1-motion-11.jpg": "77478b7c96abe0457e0b34ed7287ade843ad18069892ca9e5fc4f0347531ede8",
+    "oscilloscope-lissajous-2to1-motion-12.jpg": "5ffa36f133064a90e6fd2d23b1c4c2b041d1a82f8ba01c874498bf12b9488772",
+    "oscilloscope-lissajous-2to1-motion-13.jpg": "fd2244f0fd38f19490ffc6dcff4169ce5452b9369e3ce25f757fd2610034dbc6",
+    "crt-plate-contact-adjusted-view.png": "3af82908300bb4987159a1e74d4adc80a36554d81fdb9c0263c445c90874ea39",
+    "crt-plate-contact-compact-full.png": "b47e088eb4c02b98082e0e762946d9207b7d63fa4ae271a1fa20c20f2402b663",
+    "crt-plate-contact-end-light-full.png": "79f327a0a46db99ef9ba8bfe61992e00ed73164313a7000411fadb41da49af5f",
+    "crt-plate-contact-motion-00.jpg": "581f7088766b681402af3ff2cfa9c913a0d2fdd57e30cd7611a4d0d8972a7bbb",
+    "crt-plate-contact-motion-01.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-02.jpg": "d892426c764e5d313ab09e9718993be6b6fb8659d30f08bef06fcbb1420227d0",
+    "crt-plate-contact-motion-03.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-04.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-05.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-06.jpg": "d892426c764e5d313ab09e9718993be6b6fb8659d30f08bef06fcbb1420227d0",
+    "crt-plate-contact-motion-07.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-08.jpg": "581f7088766b681402af3ff2cfa9c913a0d2fdd57e30cd7611a4d0d8972a7bbb",
+    "crt-plate-contact-motion-09.jpg": "581f7088766b681402af3ff2cfa9c913a0d2fdd57e30cd7611a4d0d8972a7bbb",
+    "crt-plate-contact-motion-10.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-11.jpg": "d892426c764e5d313ab09e9718993be6b6fb8659d30f08bef06fcbb1420227d0",
+    "crt-plate-contact-motion-12.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-13.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-14.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-15.jpg": "d892426c764e5d313ab09e9718993be6b6fb8659d30f08bef06fcbb1420227d0",
+    "crt-plate-contact-motion-16.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-17.jpg": "581f7088766b681402af3ff2cfa9c913a0d2fdd57e30cd7611a4d0d8972a7bbb",
+    "crt-plate-contact-motion-18.jpg": "581f7088766b681402af3ff2cfa9c913a0d2fdd57e30cd7611a4d0d8972a7bbb",
+    "crt-plate-contact-motion-19.jpg": "2f09191b679b7027eafb7b374ccc7556a9664400a8ac80024b5e777cc78a9a4d",
+    "crt-plate-contact-motion-20.jpg": "d892426c764e5d313ab09e9718993be6b6fb8659d30f08bef06fcbb1420227d0",
+    "crt-screen-miss-adjusted-view.png": "810912f28bf1d38e24bfa443177e20594471d398cc1b9c1e546a35c15ec95e97",
+    "crt-screen-miss-compact-full.png": "1c8339843882888d817107a31cd1721ef736eb58bffa2fa2b94f99f1192ea756",
+    "crt-screen-miss-end-light-full.png": "8f493f518cec70f7f89c32d393d0e1fcff0c9a57c40f9ec4dcc46287d1e6d4d7",
+    "crt-screen-miss-motion-00.jpg": "b1fa8c69682730de053a20f4510bf1dce7ed06c6e3146a0a356e05989302c307",
+    "crt-screen-miss-motion-01.jpg": "4d760b5dc769d6a5a793c7dcc02f7e05d865da8046c9e1ce4eefecfcf5679613",
+    "crt-screen-miss-motion-02.jpg": "eec26884f17d6e9eca0ab1e9e2b7b3ef87d5d5e16d6342ade221ab141afba56b",
+    "crt-screen-miss-motion-03.jpg": "654aee4004f87f09f27e7e05acbfbab4f7d326544772f47bfedddd9152f5e6d0",
+    "crt-screen-miss-motion-04.jpg": "654aee4004f87f09f27e7e05acbfbab4f7d326544772f47bfedddd9152f5e6d0",
+    "crt-screen-miss-motion-05.jpg": "26b80a7d7ef2d78052d693a836640737001216030f01290433788d0e5740e38a",
+    "crt-screen-miss-motion-06.jpg": "b7048478eb565044b3afa2c40234137cc6eaa13280593ac00529d72912e53bbb",
+    "crt-screen-miss-motion-07.jpg": "652058b404cb7dcd448e43367489c21e4390ae639722e0e88b9deef0bb7db56a",
+    "crt-screen-miss-motion-08.jpg": "bf077b61af5660bb2ed042196efe626c4aef95cb7d1e01289f92a2b5e691568d",
+    "crt-screen-miss-motion-09.jpg": "5e77a444b45821ffbcae6c018a6f6e602ee7fa7bfa1170af8f74c957db89ca05",
+    "crt-screen-miss-motion-10.jpg": "47121f083b8b8dcee379b9d61a8a5d0456306a4ce4acbb16ea5f018dd0dd4bfc",
+    "crt-screen-miss-motion-11.jpg": "47121f083b8b8dcee379b9d61a8a5d0456306a4ce4acbb16ea5f018dd0dd4bfc",
+    "crt-screen-miss-motion-12.jpg": "1d0ff094d2fc1c725e7e5dc3c8ea3fa70c982efe54d6fe99680d661ddff7b2d4",
+    "crt-screen-miss-motion-13.jpg": "4d011dc91d3c4686e011ee631d815f6220e06bab3a633f243ff2ee649145e639",
+    "crt-screen-miss-motion-14.jpg": "a6f9b5e47d68c1c03052691455b9ab67aabaf499455309a08ff6226dbd14c556",
+    "crt-screen-miss-motion-15.jpg": "36c44e774e11a860369551b9c1c31470cc83463a19e28bdd070c4f8dc4786cae",
+    "crt-no-acceleration-adjusted-view.png": "4c73848b4135cf90cfce666547c61fe4190f36052683678e86280992b9936d12",
+    "crt-no-acceleration-compact-full.png": "b1471148fcd5d5bcbb9c8a8d8559115845c182288703b3b37455e242468973f1",
+    "crt-no-acceleration-end-light-full.png": "8f2fa9b52901736073f683aea65c5eba4522acd3547a06b452309dd2c08c9b5c",
+    "crt-no-acceleration-motion-00.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-01.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-02.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-03.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-04.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-05.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-06.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-07.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-08.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-09.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-10.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-11.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-12.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "crt-no-acceleration-motion-13.jpg": "e6c7e753f90dbaec626a2fe2605e0da1b9c2a02d1d94c08ad07b8a51f41e934b",
+    "equivalent-gravity-tilted-adjusted-view.png": "820043a68f377957d7c3e864d04aec8417c3963f84fcb320491e0e1e44706638",
+    "equivalent-gravity-tilted-compact-full.png": "d4bd7c39c65e8548e21823b4df9b579aee23955a690c2864e79b36a852872ee5",
+    "equivalent-gravity-tilted-compact-force.png": "5c70523f8fe8e59a32adab0221456d4096627177282af0cf63df2768e7962be0",
+    "equivalent-gravity-tilted-end-light-full.png": "7ea60216d26d95a83f28a5cba0a7eca5abd4b6b230b29b02b33f509521e56eba",
+    "equivalent-gravity-tilted-motion-00.jpg": "a7b4cbfbe01c37e7dfee7bcea2845724825b7fa6bc1257e94047305f2cd57483",
+    "equivalent-gravity-tilted-motion-01.jpg": "6c03148c4e7289a726736d0593eec5b9e58c5f6f80ce3091b0f2a2ca03fd0d6a",
+    "equivalent-gravity-tilted-motion-02.jpg": "e6ceebc51c9b214079f64d0c3d1e1b0d0eea00e9969a0995d5b57f8de86e7a16",
+    "equivalent-gravity-tilted-motion-03.jpg": "af98b4498750e8e7471995cfaaefc83a7c1d2194e5c8e4dc42be675bacb0585e",
+    "equivalent-gravity-tilted-motion-04.jpg": "df19d1e36edf44e1d0b6a8f54e822c9a64ca8eb4b0dc8ee0b064041d3e9c2786",
+    "equivalent-gravity-tilted-motion-05.jpg": "bd9ee9e4d950f4cbaf3085c087a3698fffbe9cbb76db6d24654c6f013728d044",
+    "equivalent-gravity-tilted-motion-06.jpg": "7369ccc436ee240ea5bb49ca4ad4030b48f0954ec9ae88753d750dadb1d7a1b6",
+    "equivalent-gravity-tilted-motion-07.jpg": "66c2ca127642594fb3f49eaf667302819a63c22191c6ffd643e441812e0a1617",
+    "equivalent-gravity-tilted-motion-08.jpg": "0bf6802eea8c383c61d09bbbf3aad7ec8063c88cd6f3d40f6c7b7f1f01314977",
+    "equivalent-gravity-tilted-motion-09.jpg": "37838256ea0e971e9a4c1b886b6eed5d8cc7bb19f0728781b8207c203b7effd5",
+    "equivalent-gravity-tilted-motion-10.jpg": "b32bd2efed64faf90245a9fed44cc85fec6f8c7f1cb265121f7e44b3697b4e6b",
+    "equivalent-gravity-tilted-motion-11.jpg": "c91e8fe0fd9bafa438dc21469e980c42dba34ca30147e367a4bd7070f312f115",
+    "equivalent-gravity-tilted-motion-12.jpg": "134b296ecd18a3f9dd243a6d4515bbc69dfd0e0acec3c817413b35134bedf982",
+    "equivalent-gravity-tilted-motion-13.jpg": "f4c85680f5f730c872e2f54fdbfff0d8a7327fad60bf589ab52d2658212d6b78",
+    "equivalent-gravity-tilted-motion-14.jpg": "0732fe88cee7ac8d359dc8ef4ebf89607da55b4c0132f15e33b5064513759193",
+    "equivalent-gravity-tilted-motion-15.jpg": "ddd35a259314557ad9a0206775c7cacb9d756596542a80672ca727638acd5d65",
+    "equivalent-gravity-tilted-motion-16.jpg": "682acb0a7274fed0f701976a0c592c70dc95512d80450b34f2b1edca7c9a6104",
+    "equivalent-gravity-tilted-motion-17.jpg": "9730b17778fa0292512a9e1ae1a0b76bb8fd212e17b4de4783ec288934a52279",
+    "equivalent-gravity-tilted-motion-18.jpg": "886fada0a54b1f4adb69dd5474b8b8c9e852f4c61b57898f811bce6b3cdd0b64",
+    "equivalent-gravity-tilted-motion-19.jpg": "430c10f1b97ecbcfb6448b786fd546939e8a3874cf840f32c63ea96139466005",
+    "equivalent-gravity-zero-adjusted-view.png": "0449f13e819ab9343f02701735f2701f1d51fe59af253700065391acd7eb8bed",
+    "equivalent-gravity-zero-compact-full.png": "e0827a62f3ccf56cf1ac880866f84c7675c4731d36d93623ffc3465debd933e2",
+    "equivalent-gravity-zero-compact-force.png": "efc91384a56e8d7f5283913b216d70edf683ac80caa3910c7e2477915cc6bb95",
+    "equivalent-gravity-zero-end-light-full.png": "74df45d272ae7ac5ff9aa0751a4c0b630fffe87d4807018034d6f4d0a8d3b424",
+    "equivalent-gravity-zero-motion-00.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-01.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-02.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-03.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-04.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-05.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-06.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-07.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-08.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-09.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-10.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-11.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-12.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-gravity-zero-motion-13.jpg": "02a77280a84f4ab4fffc799c8e65e6d61eae8cafa2a3f90158d613510b30d3f1",
+    "equivalent-rod-compression-adjusted-view.png": "3f854045f6a77525622ec36f704dc9c52bcbb857aac9ee878fdb47f5d2ba645c",
+    "equivalent-rod-compression-compact-full.png": "e32d756deb598498bab9d805a132a83a0b6947818cd01ab6a361e0963ced369e",
+    "equivalent-rod-compression-compact-force.png": "cf9f4b7de85a883133b6ce9109a35e21d949a4e0d44adde6281c8d6b8189293d",
+    "equivalent-rod-compression-end-light-full.png": "f06345faf10e3c240ad48002f99c216d23f71468beb71878360f3333a9aaf0e4",
+    "equivalent-rod-compression-motion-00.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-01.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-02.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-03.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-04.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-05.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-06.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-07.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-08.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-09.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-10.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-11.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-12.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f",
+    "equivalent-rod-compression-motion-13.jpg": "a826f91c4210c0379b2ab7de2a22e60eacaeee9ffb85272a17c1c2891f5d076f"
+  },
+  "dimensions": {
+    "square-wave-four-phases-adjusted-view.png": [
+      1920,
+      1080
+    ],
+    "square-wave-four-phases-compact-full.png": [
+      1280,
+      720
+    ],
+    "square-wave-four-phases-end-light-full.png": [
+      1920,
+      1080
+    ],
+    "square-wave-four-phases-motion-00.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-01.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-02.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-03.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-04.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-05.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-06.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-07.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-08.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-09.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-10.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-11.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-12.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-13.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-14.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-15.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-16.jpg": [
+      1920,
+      987
+    ],
+    "square-wave-four-phases-motion-17.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-adjusted-view.png": [
+      1920,
+      1080
+    ],
+    "sine-wave-acceleration-compact-full.png": [
+      1280,
+      720
+    ],
+    "sine-wave-acceleration-end-light-full.png": [
+      1920,
+      1080
+    ],
+    "sine-wave-acceleration-motion-00.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-01.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-02.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-03.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-04.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-05.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-06.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-07.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-08.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-09.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-10.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-11.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-12.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-13.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-14.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-15.jpg": [
+      1920,
+      987
+    ],
+    "sine-wave-acceleration-motion-16.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-adjusted-view.png": [
+      1920,
+      1080
+    ],
+    "oscilloscope-lissajous-2to1-compact-full.png": [
+      1280,
+      720
+    ],
+    "oscilloscope-lissajous-2to1-end-light-full.png": [
+      1920,
+      1080
+    ],
+    "oscilloscope-lissajous-2to1-motion-00.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-01.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-02.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-03.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-04.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-05.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-06.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-07.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-08.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-09.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-10.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-11.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-12.jpg": [
+      1920,
+      987
+    ],
+    "oscilloscope-lissajous-2to1-motion-13.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-adjusted-view.png": [
+      1920,
+      1080
+    ],
+    "crt-plate-contact-compact-full.png": [
+      1280,
+      720
+    ],
+    "crt-plate-contact-end-light-full.png": [
+      1920,
+      1080
+    ],
+    "crt-plate-contact-motion-00.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-01.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-02.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-03.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-04.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-05.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-06.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-07.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-08.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-09.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-10.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-11.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-12.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-13.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-14.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-15.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-16.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-17.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-18.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-19.jpg": [
+      1920,
+      987
+    ],
+    "crt-plate-contact-motion-20.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-adjusted-view.png": [
+      1920,
+      1080
+    ],
+    "crt-screen-miss-compact-full.png": [
+      1280,
+      720
+    ],
+    "crt-screen-miss-end-light-full.png": [
+      1920,
+      1080
+    ],
+    "crt-screen-miss-motion-00.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-01.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-02.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-03.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-04.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-05.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-06.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-07.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-08.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-09.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-10.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-11.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-12.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-13.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-14.jpg": [
+      1920,
+      987
+    ],
+    "crt-screen-miss-motion-15.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-adjusted-view.png": [
+      1920,
+      1080
+    ],
+    "crt-no-acceleration-compact-full.png": [
+      1280,
+      720
+    ],
+    "crt-no-acceleration-end-light-full.png": [
+      1920,
+      1080
+    ],
+    "crt-no-acceleration-motion-00.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-01.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-02.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-03.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-04.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-05.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-06.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-07.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-08.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-09.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-10.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-11.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-12.jpg": [
+      1920,
+      987
+    ],
+    "crt-no-acceleration-motion-13.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-adjusted-view.png": [
+      1920,
+      1080
+    ],
+    "equivalent-gravity-tilted-compact-full.png": [
+      1280,
+      720
+    ],
+    "equivalent-gravity-tilted-compact-force.png": [
+      1280,
+      720
+    ],
+    "equivalent-gravity-tilted-end-light-full.png": [
+      1920,
+      1080
+    ],
+    "equivalent-gravity-tilted-motion-00.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-01.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-02.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-03.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-04.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-05.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-06.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-07.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-08.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-09.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-10.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-11.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-12.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-13.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-14.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-15.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-16.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-17.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-18.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-tilted-motion-19.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-adjusted-view.png": [
+      1920,
+      1080
+    ],
+    "equivalent-gravity-zero-compact-full.png": [
+      1280,
+      720
+    ],
+    "equivalent-gravity-zero-compact-force.png": [
+      1280,
+      720
+    ],
+    "equivalent-gravity-zero-end-light-full.png": [
+      1920,
+      1080
+    ],
+    "equivalent-gravity-zero-motion-00.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-01.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-02.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-03.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-04.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-05.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-06.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-07.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-08.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-09.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-10.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-11.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-12.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-gravity-zero-motion-13.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-adjusted-view.png": [
+      1920,
+      1080
+    ],
+    "equivalent-rod-compression-compact-full.png": [
+      1280,
+      720
+    ],
+    "equivalent-rod-compression-compact-force.png": [
+      1280,
+      720
+    ],
+    "equivalent-rod-compression-end-light-full.png": [
+      1920,
+      1080
+    ],
+    "equivalent-rod-compression-motion-00.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-01.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-02.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-03.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-04.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-05.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-06.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-07.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-08.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-09.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-10.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-11.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-12.jpg": [
+      1920,
+      987
+    ],
+    "equivalent-rod-compression-motion-13.jpg": [
+      1920,
+      987
+    ]
+  },
+  "cases": {
+    "square-wave-four-phases": {
+      "motionSamples": 18,
+      "last": 2.1958333333333373,
+      "maximumSampleStep": 0.13333333333333997,
+      "resumed": 2.3625000000000123,
+      "forceOverlayVerified": false
+    },
+    "sine-wave-acceleration": {
+      "motionSamples": 17,
+      "last": 2.17916666666667,
+      "maximumSampleStep": 0.1374999999999995,
+      "resumed": 2.3291666666666773,
+      "forceOverlayVerified": false
+    },
+    "oscilloscope-lissajous-2to1": {
+      "motionSamples": 14,
+      "last": 1.799999999999995,
+      "maximumSampleStep": 0.1333333333333336,
+      "resumed": 1.9624999999999944,
+      "forceOverlayVerified": false
+    },
+    "crt-plate-contact": {
+      "motionSamples": 21,
+      "last": 1.7958333333333283,
+      "maximumSampleStep": 0.13333333333333286,
+      "resumed": 1.9624999999999944,
+      "forceOverlayVerified": false
+    },
+    "crt-screen-miss": {
+      "motionSamples": 16,
+      "last": 1.7958333333333283,
+      "maximumSampleStep": 0.13333333333333297,
+      "resumed": 1.9624999999999944,
+      "forceOverlayVerified": false
+    },
+    "crt-no-acceleration": {
+      "motionSamples": 14,
+      "last": 1.7958333333333283,
+      "maximumSampleStep": 0.1374999999999995,
+      "resumed": 1.9624999999999944,
+      "forceOverlayVerified": false
+    },
+    "equivalent-gravity-tilted": {
+      "motionSamples": 20,
+      "last": 2.6458333333333597,
+      "maximumSampleStep": 0.1374999999999995,
+      "resumed": 2.8125000000000346,
+      "forceOverlayVerified": true
+    },
+    "equivalent-gravity-zero": {
+      "motionSamples": 14,
+      "last": 1.7458333333333285,
+      "maximumSampleStep": 0.1374999999999995,
+      "resumed": 1.9124999999999945,
+      "forceOverlayVerified": true
+    },
+    "equivalent-rod-compression": {
+      "motionSamples": 14,
+      "last": 1.7458333333333285,
+      "maximumSampleStep": 0.1374999999999995,
+      "resumed": 1.9124999999999945,
+      "forceOverlayVerified": true
+    }
+  },
+  "scope": "Reuses reviewed physical cycles and four-size workbench/fullscreen matrix from same product dependency history where unchanged. Exact revised rendered compact force cards and nine scene reviews. No physical projector or 30fps real capture claim."
+}

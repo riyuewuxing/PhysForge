@@ -1,0 +1,23 @@
+{
+  "scope": "W02 true authored invalid double-slit stock native repair; not final strict admission",
+  "source": "2e2756692d2820fe6f25ae6c8b859027c46bfe36",
+  "latestHarness": "9ad5f8ed21ca0502c5690632a94e4fca2f06cfaa",
+  "old": {
+    "run": 47425321239,
+    "artifact": 15890480887,
+    "zip": "0dc9c4c4daac90ab915e6997b9c0983933a35bafe2b7cef3bfbdcf03af2dfe06",
+    "actualGap": "1024 generated Story headers overlapped, panel covered right, false wait on invalid request"
+  },
+  "current": {
+    "run": 47425714477,
+    "artifact": 15890373450,
+    "zip": "4f4b7cf9e5a7462dc5681ab548d8222249911c86b80130415a6191328f733954",
+    "viewport": [
+      1024,
+      1280,
+      3840
+    ],
+    "verified": "Independent CRC and 1024 original read. Actual authored sixth beat fits measured formula/title/HUD and shows width 20, spacing 14, a<d required, no false received data, fieldTime=outerTime=screen samples=0. Real Run/Step at invalid leaves them zero, valid neighboring returns 2 apertures and real Step=1/60. Adjacent valid Story retains manual/authored behavior."
+  },
+  "pending": "Real exact SVG download and physically offline file native evidence 47426578567; no active invalid dynamics applicable. Full L3/device/BYOK not signed."
+}

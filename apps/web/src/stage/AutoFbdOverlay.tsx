@@ -1,5 +1,6 @@
 import React from 'react';
-import type { CanvasLabel, ForceVectorItem, Viewport } from '@physforge/sim-sdk';
+import type { CanvasLabel, ForceVectorItem, LabelObstacle, Viewport } from '@physforge/sim-sdk';
+import { avoidNativeFbdLabels, type FbdLabelRect } from './autoFbdLabelAvoidance.js';
 import { worldToScreen } from './ViewportController.js';
 
 interface AutoFbdOverlayProps {
@@ -9,6 +10,13 @@ interface AutoFbdOverlayProps {
   readonly showComponents: boolean;
   /** Optional common label pass for a model that supplies native labels. */
   readonly sharedLabels?: CanvasLabel[];
+  /** Opt-in obstacles from the actual painted force shafts. */
+  readonly sharedObstacles?: LabelObstacle[];
+  /** Model-scoped projector contrast without changing legacy overlays. */
+  readonly paperContrast?: boolean;
+  /** Resolved model labels from the same Canvas paint; opt-in only. */
+  readonly nativeLabelObstacles?: readonly FbdLabelRect[];
+  readonly labelBounds?: FbdLabelRect | undefined;
 }
 
 interface PlacedLabel {
@@ -75,8 +83,8 @@ export function renderAutoFbdToCanvas(
     const dxPx = item.force.x * pxPerForceUnit;
     const dyPx = -item.force.y * pxPerForceUnit;
     const end = { x: start.x + dxPx, y: start.y + dyPx };
-    const paperColor = item.id === 'gravity' ? '#92400e' : item.id === 'normal' ? '#0369a1' : item.id === 'friction' ? '#9d174d' : '#be123c';
-    const color = props.sharedLabels && viewport.theme === 'projector' ? paperColor : item.color ?? '#f43f5e';
+    const paperColor = item.id === 'gravity' || (props.paperContrast && item.id === 'mg') ? '#92400e' : item.id === 'normal' ? '#0369a1' : item.id === 'friction' || (props.paperContrast && item.id === 'drag') ? '#9d174d' : '#be123c';
+    const color = (props.sharedLabels || props.paperContrast) && viewport.theme === 'projector' ? paperColor : item.color ?? '#f43f5e';
 
     if (showComponents && Math.abs(dxPx) > 8 && Math.abs(dyPx) > 8) {
       ctx.save();
@@ -97,6 +105,16 @@ export function renderAutoFbdToCanvas(
     }
 
     drawArrowHead(ctx, start.x, start.y, end.x, end.y, color);
+    if (props.sharedObstacles) {
+      // Short boxes follow the shaft rather than blocking its whole diagonal
+      // bounding rectangle. Include the head and the stroke clearance.
+      const steps = Math.max(1, Math.ceil(Math.hypot(dxPx, dyPx) / 7));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        props.sharedObstacles.push({x: start.x + t * dxPx, y: start.y + t * dyPx,
+          width: i === steps ? 20 : 12, height: i === steps ? 20 : 12});
+      }
+    }
 
     labels.push({
       id: item.id,
@@ -136,9 +154,17 @@ export function renderAutoFbdToCanvas(
 
   ctx.font = 'bold 12px ui-monospace, SFMono-Regular, Menlo, monospace';
   ctx.textAlign = 'left';
+  const occupied = props.nativeLabelObstacles?.length ? [...props.nativeLabelObstacles] : undefined;
   for (const lbl of labels) {
     const w = ctx.measureText(lbl.text).width + 10;
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    if (occupied) {
+      const bounds = props.labelBounds ?? { left: 8, top: 8, right: viewport.width - 8, bottom: viewport.height - 8 };
+      const placed = avoidNativeFbdLabels(lbl.x, lbl.y, w, bounds, occupied);
+      lbl.x = placed.x;
+      lbl.y = placed.y;
+      occupied.push({ left: lbl.x - 4, right: lbl.x - 4 + w, top: lbl.y - 12, bottom: lbl.y + 5 });
+    }
+    ctx.fillStyle = props.paperContrast && viewport.theme === 'projector' ? 'rgba(255,255,255,0.94)' : 'rgba(15, 23, 42, 0.85)';
     ctx.fillRect(lbl.x - 4, lbl.y - 12, w, 17);
     ctx.fillStyle = lbl.color;
     ctx.fillText(lbl.text, lbl.x, lbl.y);

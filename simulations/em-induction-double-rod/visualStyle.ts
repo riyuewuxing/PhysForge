@@ -1,4 +1,4 @@
-import { drawMetallicRail } from '@physforge/sim-sdk';
+import { classroomMarkScale, drawMetallicRail } from '@physforge/sim-sdk';
 
 export function inductionVisualPalette(projector: boolean) {
   return projector ? {
@@ -21,7 +21,20 @@ export function inductionVisualPalette(projector: boolean) {
 /** Share label typography between the renderer and the conservative camera fit. */
 export function inductionLabelSizes(width:number,height:number) {
   const roomy=width>=900&&height>=480;
-  return {velocity:roomy?15:14,current:roomy?16:15,force:width>=1100||roomy?17:15};
+  const scale=classroomMarkScale(width,height);
+  const px=(size:number)=>Math.round(size*scale);
+  return {velocity:px(roomy?15:14),current:px(roomy?16:15),force:px(width>=1100||roomy?17:15)};
+}
+
+/** Scale field and load key labels for projection without enlarging compact controls. */
+export function inductionFixedLabelSizes(width:number,height:number) {
+  const scale=classroomMarkScale(width,height);
+  return {field:Math.round(14*scale),load:Math.round(13*scale)};
+}
+
+/** Shared type scale for secondary scene labels and their conservative camera fit. */
+export function inductionSecondaryLabelSize(width:number,height:number):number {
+  return Math.max(13,Math.round(14*classroomMarkScale(width,height)));
 }
 
 /** Signed screen length; separate physical quantities have separate display scales. */

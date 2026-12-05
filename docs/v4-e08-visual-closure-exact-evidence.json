@@ -1,0 +1,381 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "harness": "3be4baec6c1080da2f340cd40c8802c372d1cdd2",
+  "build": {
+    "source": "55d9620e2093717d94e129c597c6f5114bc653ee",
+    "run": "47124379759",
+    "indexSha256": "1ea4e214cbed9a518c13701aa02abbeaf1841fd9a832ee0b140bb2c130f405fa",
+    "distSha256": "15bf048e7b02053581dc2dad6684ad050a642db23279087714109a275c8a6607",
+    "entryGzipBytes": 332112
+  },
+  "archive": {
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47125694225/artifacts/15732840342",
+    "sha256": "fec901b5b4c08ff3223f00e07997330004a1994bd4a9d4202c2b081727ba77a8",
+    "reportSha256": "551efa653e86f0b3713ac39244541e83b51eeb2e28fcc813c6f58c428727f96d",
+    "images": 28
+  },
+  "cases": {
+    "primary-resistor-parallel-users": {
+      "physicalParameter": "primaryR0",
+      "initial": 10,
+      "actual": 24,
+      "screens": [
+        {
+          "filename": "primary-resistor-parallel-users-adjusted.png",
+          "sha256": "233cebac4f4eb04c9958e350d6a00f779637acfe8c20a2f5d44f04a290926bca",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 18,
+          "visualIssues": 0
+        },
+        {
+          "filename": "primary-resistor-parallel-users-teacher-camera.png",
+          "sha256": "d633a85027e32147c092abd12da887af46072bd1605e7e99268741c23e0458cb",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 17,
+          "visualIssues": 0
+        },
+        {
+          "filename": "primary-resistor-parallel-users-compact-full.png",
+          "sha256": "823d6650297ce34c959a076ddacecc039de3639b01c08b43f09ec08fd48cd534",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "labels": 17,
+          "visualIssues": 0
+        },
+        {
+          "filename": "primary-resistor-parallel-users-projection-full.png",
+          "sha256": "ab4991fb357859b9df4a04ec2db8056d578ca01567b092989e86f554ae4d6a1d",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "labels": 17,
+          "visualIssues": 0
+        }
+      ]
+    },
+    "multi-tap-dual-secondary": {
+      "physicalParameter": "primaryR0",
+      "initial": 0,
+      "actual": 24,
+      "screens": [
+        {
+          "filename": "multi-tap-dual-secondary-adjusted.png",
+          "sha256": "52ea7f24912eeb974aa2612a3bc0822abd8bf52dd3971930e7d27f47a86e08a3",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 18,
+          "visualIssues": 0
+        },
+        {
+          "filename": "multi-tap-dual-secondary-teacher-camera.png",
+          "sha256": "71cbc9271bf72351a5c88dca0991610214cbe8b520ff539295bdce492fe80ef8",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 17,
+          "visualIssues": 0
+        },
+        {
+          "filename": "multi-tap-dual-secondary-compact-full.png",
+          "sha256": "22e096451435fa99b93ee9df2b0b1ccd7e9b631042975fe8dcc219a920d38b41",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "labels": 17,
+          "visualIssues": 0
+        },
+        {
+          "filename": "multi-tap-dual-secondary-projection-full.png",
+          "sha256": "07490e677a349384d10697f869b7890f17797a890fa5db03ec30a2dbf9e32a37",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "labels": 17,
+          "visualIssues": 0
+        }
+      ]
+    },
+    "multi-tap-open-load": {
+      "physicalParameter": "primaryR0",
+      "initial": 10,
+      "actual": 24,
+      "screens": [
+        {
+          "filename": "multi-tap-open-load-adjusted.png",
+          "sha256": "29c794050b1489acecbde3ee064982ad8ced85a58f9dad8fac16f6dc79e5dad3",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 17,
+          "visualIssues": 0
+        },
+        {
+          "filename": "multi-tap-open-load-teacher-camera.png",
+          "sha256": "91d9f13cf552519d3ba833357ac7594793f762b5b1794ae6b1c45973dc903b0f",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 16,
+          "visualIssues": 0
+        },
+        {
+          "filename": "multi-tap-open-load-compact-full.png",
+          "sha256": "570545af420baceb4f34ea4eda2c3f5cff46b39e462377a1e7bac9da5dea6065",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "labels": 16,
+          "visualIssues": 0
+        },
+        {
+          "filename": "multi-tap-open-load-projection-full.png",
+          "sha256": "e1bcf204e30100f21f6e2eb149f6d40a3d583de5c8842b1a2d27efb3eeab17e6",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "labels": 16,
+          "visualIssues": 0
+        }
+      ]
+    },
+    "grid-10x-reference": {
+      "physicalParameter": "stepUpRatioK1",
+      "initial": 10,
+      "actual": 30,
+      "screens": [
+        {
+          "filename": "grid-10x-reference-adjusted.png",
+          "sha256": "84faa0383b30b77f76474eea3fc87d1c3353dd96ddc554dfbd539879e3bf4cab",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 17,
+          "visualIssues": 0
+        },
+        {
+          "filename": "grid-10x-reference-teacher-camera.png",
+          "sha256": "477d176bf9466d46c46819ff505fa5be0a3d4df5d459c2e0cd7865a6a63f0119",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 16,
+          "visualIssues": 0
+        },
+        {
+          "filename": "grid-10x-reference-compact-full.png",
+          "sha256": "2ee6af73acc4612017107fe1bc2083c37e63ab5e987be3579014c7c5b4f7f84a",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "labels": 16,
+          "visualIssues": 0
+        },
+        {
+          "filename": "grid-10x-reference-projection-full.png",
+          "sha256": "1c139a8b45b1d7485f347987fffaf64487d62fb7a0f25a65a470e080b2b10770",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "labels": 16,
+          "visualIssues": 0
+        }
+      ]
+    },
+    "high-voltage-10x-vs-20x": {
+      "physicalParameter": "stepUpRatioK1",
+      "initial": 20,
+      "actual": 30,
+      "screens": [
+        {
+          "filename": "high-voltage-10x-vs-20x-adjusted.png",
+          "sha256": "84faa0383b30b77f76474eea3fc87d1c3353dd96ddc554dfbd539879e3bf4cab",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 17,
+          "visualIssues": 0
+        },
+        {
+          "filename": "high-voltage-10x-vs-20x-teacher-camera.png",
+          "sha256": "477d176bf9466d46c46819ff505fa5be0a3d4df5d459c2e0cd7865a6a63f0119",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 16,
+          "visualIssues": 0
+        },
+        {
+          "filename": "high-voltage-10x-vs-20x-compact-full.png",
+          "sha256": "2ee6af73acc4612017107fe1bc2083c37e63ab5e987be3579014c7c5b4f7f84a",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "labels": 16,
+          "visualIssues": 0
+        },
+        {
+          "filename": "high-voltage-10x-vs-20x-projection-full.png",
+          "sha256": "1c139a8b45b1d7485f347987fffaf64487d62fb7a0f25a65a470e080b2b10770",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "labels": 16,
+          "visualIssues": 0
+        }
+      ]
+    },
+    "grid-infeasible-request": {
+      "physicalParameter": "stepUpRatioK1",
+      "initial": 5,
+      "actual": 30,
+      "screens": [
+        {
+          "filename": "grid-infeasible-request-adjusted.png",
+          "sha256": "1b1a2404f1082723b99a07ffba8dae2e1da1ecafa7beadc616c328e1c7b4cc72",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 11,
+          "visualIssues": 0
+        },
+        {
+          "filename": "grid-infeasible-request-teacher-camera.png",
+          "sha256": "3b0f3d5b45ed031c71aa99c54b203b27c44fe0c6a472005a3009c18b6ed752e8",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 10,
+          "visualIssues": 0
+        },
+        {
+          "filename": "grid-infeasible-request-compact-full.png",
+          "sha256": "9d2e0a09982b74181f1d48ccac3d77c7fa5904c3c045658ab2aa7aaa4405a811",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "labels": 10,
+          "visualIssues": 0
+        },
+        {
+          "filename": "grid-infeasible-request-projection-full.png",
+          "sha256": "bfe00fdb9941c4fa723951de77d6f9616d5cd8657dde7556d4ce8796c8b2f80f",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "labels": 10,
+          "visualIssues": 0
+        }
+      ]
+    },
+    "grid-zero-power": {
+      "physicalParameter": "stepUpRatioK1",
+      "initial": 20,
+      "actual": 30,
+      "screens": [
+        {
+          "filename": "grid-zero-power-adjusted.png",
+          "sha256": "074a2643443192911a4e65f2484b931511cfbbbed68f2c3e5aea9c61ac1a7665",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 16,
+          "visualIssues": 0
+        },
+        {
+          "filename": "grid-zero-power-teacher-camera.png",
+          "sha256": "70a2c2247296e6465d45142e6f4fb278c35a2bbed5c161fcffe091f9c9347d21",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "chalkboard",
+          "labels": 15,
+          "visualIssues": 0
+        },
+        {
+          "filename": "grid-zero-power-compact-full.png",
+          "sha256": "8837f87fb3ac03c4e4b4e71cc9d477874cb52e3ec25536fb25d5f0dc79d00236",
+          "viewport": [
+            1280,
+            720
+          ],
+          "theme": "chalkboard",
+          "labels": 15,
+          "visualIssues": 0
+        },
+        {
+          "filename": "grid-zero-power-projection-full.png",
+          "sha256": "51f46d6e2064be82dd653cb1bb862ad0e4815bde013e770ad0ce4840572d2559",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "theme": "projector",
+          "labels": 15,
+          "visualIssues": 0
+        }
+      ]
+    }
+  },
+  "reuse": {
+    "physical": "docs/v4-e08-grid-branch-exact-evidence.json",
+    "fourSizeTypography": "https://github.com/riyuewuxing/PhysForge/actions/runs/47113889436/artifacts/15724620134"
+  },
+  "scope": "Actual renderer and Canvas drag change, layer toggles, teacher pan/zoom/reset, compact and 1080p fullscreen including the projector theme; visual review of all seven original rendered outputs. Static RMS steady-state model: discrete physical updates, not a continuous wave animation. Does not qualify real projector hardware, iPad or all themes."
+}

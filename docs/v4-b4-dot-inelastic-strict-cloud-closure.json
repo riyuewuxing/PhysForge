@@ -1,0 +1,61 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "builder-mechanics-lab",
+  "preset": "inelastic-collision",
+  "before": 74,
+  "after": 75,
+  "eligible": 258,
+  "exactMidVisualSource": "3162a2718d21bca1e73881bcb84139eb4eb6e909",
+  "A": [
+    47403167814,
+    15878268704,
+    47408985768,
+    15881130922,
+    "Actual stock workbench, named direct fullscreen and Story select/return; no artificial numerical conditions."
+  ],
+  "B": [
+    47404283631,
+    15880135148,
+    47406091857,
+    15880087646,
+    47411273343,
+    15882775087,
+    47412358203,
+    15882710916,
+    "Representative actual compact, 1920 projector, 2560 Chalkboard and 4K; expanded native 15/17/22px stock caption sizing. Authentic R1 contact visuals retained. Worst post-fix intermediate native mass-to-steel clearance 29.751 CSS px; closest speed clearance 5.999 CSS px."
+  ],
+  "E": [
+    15880135148,
+    15880087646,
+    15882775087,
+    15880544640,
+    15882710916,
+    "Independent native review of actual moving-ball, near-wall and ruler images. R2 old source revealed three intermediate mass cues off plate, retained as true red. Latest shared Stage opt-in scopes placement to relevant stock and uses actual steel boundaries; original 4K pointer cue+stable zero are separate. Real SVG source same actual geometries for both stock masses; no invented print difference."
+  ],
+  "F": [
+    47403167814,
+    47408440765,
+    15880362092,
+    47408985768,
+    15881130922,
+    47411273343,
+    15882775087,
+    47404283631,
+    15880135148,
+    "Actual m2 pointer drag +0.5 and restoration, independent channel A/B, native Step/Reset fullscreen/story, actual center-of-mass toggles preserve physical state and equal offsets, wheel/pan/camera reset, true two ruler drags show 2.400m at t=0. File-origin Step/Reset and actual current/plot from exact model. 3D does not apply."
+  ],
+  "G": "No change to Rapier solver, object masses, units, control hit anchors, time or hidden constraints. Shared Stage only chooses cue layout from actual wall geometry. No hardware, BYOK or final L3 proven.",
+  "C": "e=0, m₂=2; measured soon after first hit ≈0.8666667 m/s each, momentum≈2.6 kg·m/s, energy≈1.126667 J. Target reaches the right wall around 3.96 s and arrests; near-zero residual floating velocity is not a second elastic rebound.",
+  "D": [
+    47234082917,
+    15788541785,
+    "Root CRC verified and decoded 502 genuine native 944×582 VP8 frames, inspected original-derived motion, full mechanical event sequence not synthetic. Raw artifact SHA256 35ef845ea9ed39f59cc9d2c92546176fdfded1012f64b1df91cca281f38a31a2."
+  ],
+  "newVisualRawSHA": "0a15684950be40485b09368abe0fcf8ff6d7d0681eabd98e66b4c5e7c63ae686",
+  "notRun": [
+    "hardware",
+    "BYOK",
+    "L3",
+    "full system-CJK-free variants"
+  ]
+}

@@ -3,9 +3,23 @@ import { createWorldMapper,resolvePluginParams } from '@physforge/sim-sdk';
 import { opticsRayStudioPlugin } from './plugin.js';
 import { createInitialState,type OpticsParams } from './engine.js';
 import { opticalScene } from './sceneGeometry.js';
-import { heroBeamStyle,heroRayPaintGeometry,resolveOpticsSliceCamera,TIR_WINDOW,tirCriticalEquation } from './visualStyle.js';
+import { heroBeamStyle,heroRayPaintGeometry,resolveOpticsSliceCamera,TIR_WINDOW,tirCriticalEquation,resolveTirInkScale } from './visualStyle.js';
 
 describe('B3 hero presentation geometry',()=>{
+  it('keeps optical ink proportional in large viewports without scaling by DPR or camera zoom',()=>{
+    const base=resolveTirInkScale(976,650,754);
+    expect(base).toEqual({beam:1,font:1,detail:1});
+    for(const ratio of [1,2,3,4]){
+      const s=resolveTirInkScale(976*ratio,650*ratio,754*ratio);
+      expect(s.beam).toBeCloseTo(base.beam*ratio,10);
+      expect(s.font).toBeCloseTo(base.font*ratio,10);
+      expect(heroBeamStyle(1,s.beam,false)!.coreWidth).toBeCloseTo(heroBeamStyle(1,base.beam,false)!.coreWidth*ratio,10);
+    }
+    expect(resolveTirInkScale(390,844,390)).toEqual({beam:.76,font:.82,detail:1});
+    expect(resolveTirInkScale(3840,2160,3000).beam).toBeGreaterThan(3);
+    expect(resolveTirInkScale(1920,1080,650).beam).toBe(1);
+    expect(resolveTirInkScale(NaN,1080)).toEqual({beam:.76,font:.82,detail:1});
+  });
   it('does not reserve the inspector twice in a standalone optical slice',()=>{
     for(const [width,height] of [[1100,819],[684,640],[800,520]] as const){
       for(const angle of [0,35,41,50,85]){
@@ -92,7 +106,15 @@ describe('H73 B3 live critical-angle formula',()=>{
     for(const [n1,n2] of [[1.5,1],[1.6,1.4],[2,1],[1.5,1.5],[1,1.5]] as const){
       const p=resolvePluginParams<OpticsParams>(opticsRayStudioPlugin.paramSchema,{sceneMode:'tir-interface',incidentAngleDeg:35,n1,n2,animateSweep:false});
       const s=createInitialState(p),f=opticsRayStudioPlugin.formatFormulas?.(s,p)[0];
-      expect(f?.latex).toContain(tirCriticalEquation(s.criticalAngleDeg));
+      // The reference formula card intentionally breaks long equalities
+      // across lines. Remove only the exact alignment marker (\\{}), not
+      // mathematical tokens, before checking the full original equation.
+      const semanticLatex=f?.latex.replaceAll(String.raw`\\{}`,'');
+      expect(semanticLatex).toContain(tirCriticalEquation(s.criticalAngleDeg));
+      expect(f?.latex).toContain(String.raw`\begin{gathered}`);
+      expect(f?.latex).toContain(String.raw`\end{gathered}`);
+      if(n1>n2) expect(f?.substitutedLatex).toContain('C='+s.criticalAngleDeg!.toFixed(1)+String.raw`^\circ`);
+      else expect(f?.substitutedLatex).not.toContain('C=');
       if(n1>n2){expect(s.criticalAngleDeg).toBeCloseTo(Math.asin(n2/n1)*180/Math.PI,10);expect(f?.latex).toContain(s.criticalAngleDeg!.toFixed(1)+'^\\circ');}
       else{expect(s.criticalAngleDeg).toBeNull();expect(f?.latex).toContain('无临界角');expect(f?.latex).not.toContain('C=0');}
     }

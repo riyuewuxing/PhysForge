@@ -1,0 +1,94 @@
+name: V4 B4 exact classroom candidate build
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-b4-exact-candidate-build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 386f546add0c86d5c335a25cff81be365bcf784f
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --check scripts/requalification-layout.mjs && node --check scripts/requalification-resize.mjs && node --check scripts/requalification-s04.mjs && node --check scripts/requalification-flagship.mjs
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Check scoped classroom label geometry
+        run: |
+          mkdir -p artifacts/requalification-t02/build
+          pnpm exec vitest run simulations/mech-free-sandbox/cradleLabelLayout.test.ts --reporter=json --outputFile=artifacts/requalification-t02/build/b4-label-tests.json
+      - name: Build exact B4 classroom checkpoint under /PhysForge/
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Bind provenance to exact SHA and complete dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          function walk(dir){
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+              .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          }
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!js)throw Error('No bundled entry on /PhysForge/');
+          const {gzipSync}=await import('node:zlib');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+            run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const json=JSON.stringify(provenance,null,2);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
+          fs.writeFileSync('artifacts/requalification-t02/build/provenance.json',json);
+          console.log(json);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requalification-t02-build-evidence
+          path: artifacts/requalification-t02/build
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Prepare one licensed CJK font for all browser runners
+        timeout-minutes: 4
+        run: |
+          work="$(mktemp -d)"
+          out="$GITHUB_WORKSPACE/artifacts/runner-fonts"
+          mkdir -p "$out"
+          cd "$work"
+          apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 download fonts-noto-cjk
+          dpkg-deb -x fonts-noto-cjk*.deb unpacked
+          install -m 0644 unpacked/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc "$out/"
+          install -m 0644 unpacked/usr/share/doc/fonts-noto-cjk/copyright "$out/LICENSE.txt"
+          (cd "$out"; sha256sum NotoSansCJK-Regular.ttc > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

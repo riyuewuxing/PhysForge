@@ -1,0 +1,86 @@
+{
+  "scope": "E09 rlc-detuned-driven only, low-energy ideal teaching circuit. Do not count neighboring stock or L3.",
+  "base": "6373555026ae3b385652ba5ee6378f7133a9b11e",
+  "candidate": {
+    "sharedSource": "d517926bb278114170809f0f9e85ba781c89b53a",
+    "localFormulaSource": "fb0a2b2c3e43a0bc2c3602f2d5d85be2eb2d1b5e"
+  },
+  "evidence": {
+    "physicalHistory": {
+      "run": 47109686651,
+      "artifact": 15721521100,
+      "actualSamples": 391,
+      "windowS": [
+        0,
+        6.495833
+      ],
+      "maxResidualA": 8.32e-10,
+      "lateObservedPeakA": 5.881747,
+      "particularPeakA": 5.882353
+    },
+    "actualMediaAndStory": {
+      "source": "3e649e2925044a4055e7505779c8837c4c2ca7e9",
+      "run": 47469114447,
+      "artifact": 15910468824,
+      "frames": 151,
+      "format": "VP9",
+      "maxPtsGapSeconds": 0.04,
+      "actualArrowTurnWindowSeconds": [
+        0.3625,
+        0.37917
+      ],
+      "oldWholeRunRedForActualSharedClockAndShallowAxis": true
+    },
+    "actualIsolatedFile": {
+      "run": 47469114447,
+      "artifact": 15911280113,
+      "t": 0.1,
+      "currentA": 3.1038767,
+      "particularAtSameMomentA": 0.528447,
+      "networkRequests": 0
+    },
+    "actualClockAxes": {
+      "run": 47469390812,
+      "artifact": 15910942009,
+      "sha256": "b828583045958eb6ca5212f209178bc2f03806046a979151b0f38124da320c65",
+      "observations": 78,
+      "maxLagSeconds": 0,
+      "heldCount": 84,
+      "rails": {
+        "A": [
+          -5,
+          0,
+          5
+        ],
+        "V": [
+          -10,
+          0,
+          10
+        ],
+        "sameJ": [
+          0,
+          20
+        ]
+      }
+    },
+    "reviewedFormulaFraming": {
+      "run": 47469758559,
+      "webArtifact": 15910952546,
+      "webSha256": "de85107edd5bfec56899fdde1002494951f73879c4ac41c141c58e795f5a4b90",
+      "fileArtifact": 15911083830,
+      "fileSha256": "8e0cc3f8579b0404bf95ed8f94ea086b74b72a5a67dbf79502eb3e4cf48a9736",
+      "webRightInkClearanceCss": 63.203,
+      "fileRightInkClearanceCss": 129.203,
+      "originalFileProbeRed": "The |Z| stem theoretical box exactly equals the legal left edge; no ink beyond it. The original pixel data and visual readback show the complete stem. This run was not all green."
+    }
+  },
+  "A_G": {
+    "A": "Native Story 6 at compact width, with measured safe fit, true return preserving state and no formula/title overlap. Authentic UHD model typography 20 px.",
+    "B": "Actual 1024/1280 sidebar, compact caption/curve and source symbols separated; final actual three reference rows do not clip and keep signed phase distinct.",
+    "C": "Actual 0-q/0-i startup and transient decomposition for .8 Ω, .25 H, .1 F, 10 V and 4 rad/s. -1.500 Ω and -1.081 rad are the theoretical reference, not instantaneous current.",
+    "D": "151 continuous VP9 frames include true sign change and active time; new 78 Canvas, DOM, uPlot observations match exactly; real A/V axes separate, J/J use one physical axis.",
+    "E": "Actual reversible receiver frequency 4→8 rad/s changes referenced detuning to +.750 Ω/+0.753 rad; trusted Pause, Step, Reset and Canvas layer restores witnessed.",
+    "F": "Actual downloaded SVG opened in native browser; print references and signed instantaneous values still separated. Delta later limited to formatted UI/geometry preserving print.",
+    "G": "True file local network zero, real .1 s transport and physical readout; final narrower numeric print UI inspected directly despite a strict parser at the exact legal left boundary."
+  }
+}

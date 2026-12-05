@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "scope": "Measured bundle feasibility, no bundled font, product acceptance OPEN",
+  "priorBrowserProbe": "docs/v4-cjk-probe/study.json",
+  "sourceInputs": {
+    "product": "65400adfef0466f37abe4eb51b89104a3936c70f",
+    "distArtifact": 15777100001,
+    "distArchiveSha256": "eded72588a23df8b52776dda97b11c297083d94e2b10a451e1fa83a1879ba5e7",
+    "runnerFontArtifact": 15775662885,
+    "runnerFontArchiveSha256": "2621dc71598e4db2f6549f0d56c76215fffbf6bef5ef70ac93d445cba35fdaea",
+    "notoFontSha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "runnerLicenseSha256": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+    "face": 2
+  },
+  "priorExactStandalone": {
+    "source": "55d9620e2093717d94e129c597c6f5114bc653ee",
+    "report": "docs/v4-t08-post-f01-visual-exact-evidence.json",
+    "model": "builder-mechanics-lab",
+    "uncompressedBytes": 2485590,
+    "htmlSha256": "88e5ee90c8680322c316e4e16d7dc4f1dd533f02d5f93750c291c2e1cb157368",
+    "contract": "strictly smaller than 2,500,000 bytes",
+    "remainingBytesBeforeLimit": 14410
+  },
+  "subsetMethod": "Read Noto Sans CJK SC from TTC face 2; collect distinct chars in U+3400–9FFF, F900–FAFF, 3000–303F, FF00–FFEF, and use fontTools.subset --font-number=2 --flavor=woff2 --text-file. Exact B4 public plugin chunk = largest candidate asset containing Udwadia-Kalaba. Sample includes only demonstrated Atwood classroom title, controls and status. Count equivalent base64 4*ceil(fontBytes/3), excluding CSS and license overhead.",
+  "subsets": [
+    {
+      "label": "53 distinct checked example glyphs from section/labels",
+      "sample": "引擎状态 首次接触滑轮 碰撞前一瞬 引擎状态轻绳约束 运行 暂停 受力 分镜讲课 黑屏 刷屏 退出全屏 实时数值 自由力学约束与多刚体建模器 全屏课堂投影模式",
+      "glyphs": 53,
+      "missing": 0,
+      "woff2Bytes": 19184,
+      "woff2Sha256": "7551974da079c972f2d7fde3652da266883fef80675da27eba9ef9f1d3bc72a9",
+      "base64Bytes": 25580,
+      "projectionOldPlusBase64Only": 2511170
+    },
+    {
+      "label": "260 distinct CJK glyphs emitted in exact public B4 plugin chunk",
+      "glyphs": 260,
+      "missing": 0,
+      "woff2Bytes": 80048,
+      "woff2Sha256": "351e347d9f5c5dea9c306e2304ed0b030435d41b31345418e0b1363c060dda3d",
+      "base64Bytes": 106732,
+      "projectionOldPlusBase64Only": 2592322
+    }
+  ],
+  "conclusion": "Naive directly inlined blanket WOFF2 is unsupported by even the earlier exact B4 HTML headroom. This is a conditional size projection, not a claim every way of compressing/repacking cannot meet the gate. Do not weaken the 2.5 MB limit. Web same-origin/prefetched candidate and standalone separately; test exact no-CJK system renderer with source-based font coverage, Canvas readiness and repaint, offline relaunch at root/Pages, and real standalone network-disabled open; exclude arbitrary user text promise. No font bytes redistributed.",
+  "primaryLicenseReferences": [
+    "https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE",
+    "https://openfontlicense.org/ofl-faq/"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "kind": "M07_DOT_SCOPED_HANDLE_CANDIDATE_NOT_SIGNED",
+  "base": "c5ae2ed4af8d482150c3f3f84b5125b8a3f6684f",
+  "stageCandidate": "5bb7d15c1f863c121225732b1a0933c4f9923c21",
+  "reviewBranch": "review/v4-dot-m07-classroom-scale",
+  "scopedPaths": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0df850790e7824cd1f73ef712db98de8be2d5f7a"
+    },
+    {
+      "path": "apps/web/src/stage/turntableHandleLayout.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37f3fd7fe55a4736c4723399877cd85f733ab8cb"
+    },
+    {
+      "path": "apps/web/src/stage/turntableHandleLayout.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9477342c643488c477f456f57549bf07828b49f"
+    },
+    {
+      "path": "simulations/mech-conical-turntable/plugin.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afcda366a3a05c575974b9db3c053f1f9b1ecf77"
+    }
+  ],
+  "productionCalculation": "Only M07 scales real canvas markers, hit tests and captions above baseline. 1024 and 1280 scale=1, 1920=1.5, 2560/3840=2 capped; for 4K actual candidate 14 CSS px hit radius becomes 28 CSS px; marker-origin and solve equations unchanged. M07 labels reserve modeled actual CSS rectangle before Canvas label resolver, and length text uses same location for reserve and paint. Never assume this untested geometry passes visual, valid drag, compact panels or frame timings.",
+  "local": {
+    "matchedTestFiles": 2,
+    "passed": 21,
+    "failed": 0,
+    "sha256": "dc2b061517811386a7a0b4e9dc8b1e08b63ebc7c1db309606cda5cc095574240",
+    "typescript": [
+      "web PASS",
+      "simulations PASS"
+    ],
+    "native": "NOT_RUN in managed shell"
+  },
+  "reuse": {
+    "priorRun": 47365360322,
+    "origins": [
+      15855299767,
+      15856274539
+    ],
+    "scope": "Root re-downloaded same-sha ZIPs and verified CRC for the friction and conical examples. Prior solver and physical event footprints unchanged. No new CI claim or repeat of full-cycle archive."
+  },
+  "candidateWitness": {
+    "head": "19b654c1b6c83250784d33595dc4993a26e61a81",
+    "run": 47379327787,
+    "verdict": "IN_PROGRESS",
+    "selectedPresets": [
+      "conical-pendulum-steady",
+      "turntable-friction-flip"
+    ],
+    "check": "same state before hover, +20 CSS real hit in UHD, font and clip/overlap checks, actual length/radius drag, full-screen and same-state compact return, compact hit range not inflated"
+  }
+}

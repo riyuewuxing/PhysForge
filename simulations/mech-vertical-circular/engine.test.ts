@@ -190,3 +190,33 @@ it('captures a same-sign guard excursion around a near-side angular turning poin
     expect(events).toHaveLength(1);expect(Math.abs(events[0]!.time-tExact)).toBeLessThan(2e-7);
   }
 });
+
+
+describe('M06 continuous classroom camera',()=>{
+  it('uses a larger constrained view without changing the world geometry',()=>{
+    const p:VerticalCircularParams={trackMode:'inner-loop',mass:1,radius:1.6,vLaunch:Math.sqrt(5*9.8*1.6),startAngleDeg:0};
+    const s=createInitialState(p),v={width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0},safe={left:30,right:960,top:90,bottom:600};
+    const fit=fitVerticalViewport(s,p,v,safe)!;
+    const diameter=.24*Math.min(v.width,v.height)*fit.scale*2*p.radius;
+    expect(diameter/(safe.bottom-safe.top)).toBeGreaterThan(.58);
+    expect(verticalBoundsFit(s,p,fit,safe)).toBe(true);
+  });
+  it('does not snap to a larger scale on transition from full history to local flight',()=>{
+    const p:VerticalCircularParams={trackMode:'outer-dome',mass:1,radius:1.6,vLaunch:5,startAngleDeg:30};
+    let s=createInitialState(p);
+    const safe={left:30,right:960,top:90,bottom:600};
+    let v=fitVerticalViewport(s,p,{width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0},safe)!;
+    for(let i=0;i<360;i++){
+      s=stepVerticalCircular(s,p,1/60).nextState;
+      if(!verticalBoundsFit(s,p,v,safe)){
+        const old=v,next=fitVerticalViewport(s,p,v,safe,true)!;
+        expect(next.scale).toBeLessThanOrEqual(old.scale+1e-12);
+        expect(next.scale/old.scale).toBeGreaterThan(.9);
+        expect(verticalBoundsFit(s,p,next,{left:safe.left-1e-6,right:safe.right+1e-6,top:safe.top-1e-6,bottom:safe.bottom+1e-6})).toBe(true);
+        v=next;
+      }
+    }
+    expect(.24*Math.min(v.width,v.height)*v.scale).toBeGreaterThanOrEqual(18-1e-6);
+    expect(s.t).toBeCloseTo(6,10);
+  });
+});

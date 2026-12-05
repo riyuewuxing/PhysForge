@@ -1,0 +1,777 @@
+{
+  "run": 47208431612,
+  "artifact": 15774772680,
+  "archiveSha256": "cc85bb335bbe04485d8465991a7c9be01c0e774c4216714b1fd10da881510224",
+  "reviewedOriginals": 4,
+  "newDirected": 2,
+  "strictIncrease": 0,
+  "scope": "Static 2D workbench comparison of two named optical Bohr presets only. Verify actual controls, state and measurable Canvas strokes; not full visual sign-off.",
+  "checked": {
+    "bohr-balmer-ensemble-vs-single--ensemble--1920x1080.png": "dea10438b8bd5995bcee62cc0c1e07e063561a60b61d364ca0e9ff3d19e7d4a8",
+    "bohr-balmer-ensemble-vs-single--one-adjacent-cascade--1920x1080.png": "9c12964565f66dc0da1872e3bbe97f67726ef9f20edf5adfe0e2b409ee98a142",
+    "bohr-photon-vs-electron-excitation--electron-n3--1920x1080.png": "da112b87eb26d496c6eba46c24d995492f1126a5671bea20c431f554736f5467",
+    "bohr-photon-vs-electron-excitation--photon-transmitted--1920x1080.png": "465ed6c4956a5f36bb655bc99140a00dfc30bb07edf114dc5c911a7a4e65f2da",
+    "report.json": "c6f37e2f5125cc853702d6e75bbb09283c84c9d4b8bc3fa9fc91615895ca0abd"
+  },
+  "reportSha256": "c6f37e2f5125cc853702d6e75bbb09283c84c9d4b8bc3fa9fc91615895ca0abd",
+  "source": "aab3845c123430c4e311bc8c941f89ad6c05a49d",
+  "product": "654f896c5a1fe67cb209222b582a87d549ca19fa",
+  "build": {
+    "source": "654f896c5a1fe67cb209222b582a87d549ca19fa",
+    "run": "47201815271",
+    "indexSha256": "a6b9ac6d4895706571c85f7e6b6029ff7b57427c92b99770357cc2585fa30031",
+    "distSha256": "3b12d7e1538c742e87dc2a62b38b9b0f792ba73a3c5a06a2153924f94c389ab6",
+    "entryGzipBytes": 333332
+  },
+  "rows": [
+    {
+      "preset": "bohr-balmer-ensemble-vs-single",
+      "status": "DIRECTIONAL_BROWSER_PASS",
+      "frames": [
+        {
+          "phase": "ensemble",
+          "inputs": {
+            "mode": "bohr",
+            "excitedLevelN": 6,
+            "populationMode": "ensemble",
+            "probeKind": "photon",
+            "probeEnergyEv": 12.09
+          },
+          "marker": {
+            "mode": "bohr",
+            "t": 0,
+            "outerTime": 0,
+            "excitedLevelN": 6,
+            "populationMode": "ensemble",
+            "probeKind": "photon",
+            "probeEnergyEv": 12.09,
+            "bohrLinesCount": 15,
+            "totalCombinationLines": 15,
+            "maxSingleAtomLines": 5,
+            "hAlphaNm": 656.3869328816485,
+            "excitationAccepted": 1,
+            "reachedLevel": 3,
+            "ionized": 0,
+            "absorbedEnergyEv": 12.088888888888889,
+            "resonanceMismatchEv": 0.0011111111111112848
+          },
+          "independent": {
+            "n": 6,
+            "population": "ensemble",
+            "count": 15,
+            "ensembleLimit": 15,
+            "singleLimit": 5,
+            "visible": [
+              {
+                "upper": 6,
+                "lower": 2,
+                "nm": 410.24183305103026
+              },
+              {
+                "upper": 5,
+                "lower": 2,
+                "nm": 434.1183418529421
+              },
+              {
+                "upper": 4,
+                "lower": 2,
+                "nm": 486.2125428752951
+              },
+              {
+                "upper": 3,
+                "lower": 2,
+                "nm": 656.3869328816485
+              }
+            ]
+          },
+          "visibleRail": {
+            "status": "MEASURED",
+            "axis": {
+              "a": {
+                "op": "M",
+                "x": 885.1032,
+                "y": 416.80639999999994
+              },
+              "b": {
+                "op": "L",
+                "x": 1305.3336,
+                "y": 416.80639999999994
+              },
+              "ticks": [
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 885.1032,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 885.1032,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1011.17232,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1011.17232,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1116.22992,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1116.22992,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1305.3336,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1305.3336,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                }
+              ]
+            },
+            "resolutionNmPerPx": 0.9518587898448091,
+            "peaks": [
+              {
+                "start": {
+                  "op": "M",
+                  "x": 916.8745439994192,
+                  "y": 416.80639999999994
+                },
+                "tip": {
+                  "op": "L",
+                  "x": 916.8745439994192,
+                  "y": 365.4992
+                },
+                "ink": "#7d00dc",
+                "nm": 410.24183305103026
+              },
+              {
+                "start": {
+                  "op": "M",
+                  "x": 941.9586311104965,
+                  "y": 416.80639999999994
+                },
+                "tip": {
+                  "op": "L",
+                  "x": 941.9586311104965,
+                  "y": 365.4992
+                },
+                "ink": "#2800ff",
+                "nm": 434.11834185294214
+              },
+              {
+                "start": {
+                  "op": "M",
+                  "x": 996.6875484437561,
+                  "y": 416.80639999999994
+                },
+                "tip": {
+                  "op": "L",
+                  "x": 996.6875484437561,
+                  "y": 365.4992
+                },
+                "ink": "#00efff",
+                "nm": 486.2125428752952
+              },
+              {
+                "start": {
+                  "op": "M",
+                  "x": 1175.4686783990708,
+                  "y": 416.80639999999994
+                },
+                "tip": {
+                  "op": "L",
+                  "x": 1175.4686783990708,
+                  "y": 365.4992
+                },
+                "ink": "#ff0000",
+                "nm": 656.3869328816486
+              }
+            ]
+          },
+          "readouts": {
+            "status": "MEASURED",
+            "observed": [
+              {
+                "text": "实际选中谱线 15 条",
+                "x": 1095.2184,
+                "y": 111.40639999999996
+              },
+              {
+                "text": "群体上限 15；单原子最多 5",
+                "x": 1095.2184,
+                "y": 160.27039999999994
+              },
+              {
+                "text": "群体：全部允许的 n 对（不表示强度）",
+                "x": 442.88400000000007,
+                "y": 805.2752
+              },
+              {
+                "text": "独立基态探针：光子 12.09 eV",
+                "x": 1095.2184,
+                "y": 543.8527999999999
+              },
+              {
+                "text": "激发至 n=3",
+                "x": 1095.2184,
+                "y": 597.6032
+              },
+              {
+                "text": "吸收能级差 12.0889 eV",
+                "x": 1095.2184,
+                "y": 653.7968
+              },
+              {
+                "text": "输入共振容差 ±0.005 eV（非线宽）",
+                "x": 1095.2184,
+                "y": 702.6607999999999
+              }
+            ]
+          },
+          "paintSerial": 10,
+          "file": "bohr-balmer-ensemble-vs-single--ensemble--1920x1080.png",
+          "sha256": "dea10438b8bd5995bcee62cc0c1e07e063561a60b61d364ca0e9ff3d19e7d4a8"
+        },
+        {
+          "phase": "one-adjacent-cascade",
+          "inputs": {
+            "mode": "bohr",
+            "excitedLevelN": 6,
+            "populationMode": "single-atom",
+            "probeKind": "photon",
+            "probeEnergyEv": 12.09
+          },
+          "marker": {
+            "mode": "bohr",
+            "t": 0,
+            "outerTime": 0,
+            "excitedLevelN": 6,
+            "populationMode": "single-atom",
+            "probeKind": "photon",
+            "probeEnergyEv": 12.09,
+            "bohrLinesCount": 5,
+            "totalCombinationLines": 15,
+            "maxSingleAtomLines": 5,
+            "hAlphaNm": 656.3869328816485,
+            "excitationAccepted": 1,
+            "reachedLevel": 3,
+            "ionized": 0,
+            "absorbedEnergyEv": 12.088888888888889,
+            "resonanceMismatchEv": 0.0011111111111112848
+          },
+          "independent": {
+            "n": 6,
+            "population": "single-atom",
+            "count": 5,
+            "ensembleLimit": 15,
+            "singleLimit": 5,
+            "visible": [
+              {
+                "upper": 3,
+                "lower": 2,
+                "nm": 656.3869328816485
+              }
+            ]
+          },
+          "visibleRail": {
+            "status": "MEASURED",
+            "axis": {
+              "a": {
+                "op": "M",
+                "x": 885.1032,
+                "y": 416.80639999999994
+              },
+              "b": {
+                "op": "L",
+                "x": 1305.3336,
+                "y": 416.80639999999994
+              },
+              "ticks": [
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 885.1032,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 885.1032,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1011.17232,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1011.17232,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1116.22992,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1116.22992,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1305.3336,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1305.3336,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                }
+              ]
+            },
+            "resolutionNmPerPx": 0.9518587898448091,
+            "peaks": [
+              {
+                "start": {
+                  "op": "M",
+                  "x": 1175.4686783990708,
+                  "y": 416.80639999999994
+                },
+                "tip": {
+                  "op": "L",
+                  "x": 1175.4686783990708,
+                  "y": 365.4992
+                },
+                "ink": "#ff0000",
+                "nm": 656.3869328816486
+              }
+            ]
+          },
+          "readouts": {
+            "status": "MEASURED",
+            "observed": [
+              {
+                "text": "实际选中谱线 5 条",
+                "x": 1095.2184,
+                "y": 111.40639999999996
+              },
+              {
+                "text": "群体上限 15；单原子最多 5",
+                "x": 1095.2184,
+                "y": 160.27039999999994
+              },
+              {
+                "text": "单原子：一种逐级级联示例",
+                "x": 442.88400000000007,
+                "y": 805.2752
+              },
+              {
+                "text": "独立基态探针：光子 12.09 eV",
+                "x": 1095.2184,
+                "y": 543.8527999999999
+              },
+              {
+                "text": "激发至 n=3",
+                "x": 1095.2184,
+                "y": 597.6032
+              },
+              {
+                "text": "吸收能级差 12.0889 eV",
+                "x": 1095.2184,
+                "y": 653.7968
+              },
+              {
+                "text": "输入共振容差 ±0.005 eV（非线宽）",
+                "x": 1095.2184,
+                "y": 702.6607999999999
+              }
+            ]
+          },
+          "paintSerial": 12,
+          "file": "bohr-balmer-ensemble-vs-single--one-adjacent-cascade--1920x1080.png",
+          "sha256": "9c12964565f66dc0da1872e3bbe97f67726ef9f20edf5adfe0e2b409ee98a142"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "preset": "bohr-photon-vs-electron-excitation",
+      "status": "DIRECTIONAL_BROWSER_PASS",
+      "frames": [
+        {
+          "phase": "electron-n3",
+          "inputs": {
+            "mode": "bohr",
+            "excitedLevelN": 4,
+            "populationMode": "single-atom",
+            "probeKind": "electron",
+            "probeEnergyEv": 12.5
+          },
+          "marker": {
+            "mode": "bohr",
+            "t": 0,
+            "outerTime": 0,
+            "excitedLevelN": 4,
+            "populationMode": "single-atom",
+            "probeKind": "electron",
+            "probeEnergyEv": 12.5,
+            "bohrLinesCount": 3,
+            "totalCombinationLines": 6,
+            "maxSingleAtomLines": 3,
+            "hAlphaNm": 656.3869328816485,
+            "excitationAccepted": 1,
+            "reachedLevel": 3,
+            "ionized": 0,
+            "absorbedEnergyEv": 12.088888888888889,
+            "residualElectronEv": 0.4111111111111114
+          },
+          "independent": {
+            "n": 4,
+            "population": "single-atom",
+            "count": 3,
+            "ensembleLimit": 6,
+            "singleLimit": 3,
+            "visible": [
+              {
+                "upper": 3,
+                "lower": 2,
+                "nm": 656.3869328816485
+              }
+            ]
+          },
+          "visibleRail": {
+            "status": "MEASURED",
+            "axis": {
+              "a": {
+                "op": "M",
+                "x": 885.1032,
+                "y": 416.80639999999994
+              },
+              "b": {
+                "op": "L",
+                "x": 1305.3336,
+                "y": 416.80639999999994
+              },
+              "ticks": [
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 885.1032,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 885.1032,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1011.17232,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1011.17232,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1116.22992,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1116.22992,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1305.3336,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1305.3336,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                }
+              ]
+            },
+            "resolutionNmPerPx": 0.9518587898448091,
+            "peaks": [
+              {
+                "start": {
+                  "op": "M",
+                  "x": 1175.4686783990708,
+                  "y": 416.80639999999994
+                },
+                "tip": {
+                  "op": "L",
+                  "x": 1175.4686783990708,
+                  "y": 365.4992
+                },
+                "ink": "#ff0000",
+                "nm": 656.3869328816486
+              }
+            ]
+          },
+          "readouts": {
+            "status": "MEASURED",
+            "observed": [
+              {
+                "text": "实际选中谱线 3 条",
+                "x": 1095.2184,
+                "y": 111.40639999999996
+              },
+              {
+                "text": "群体上限 6；单原子最多 3",
+                "x": 1095.2184,
+                "y": 160.27039999999994
+              },
+              {
+                "text": "单原子：一种逐级级联示例",
+                "x": 442.88400000000007,
+                "y": 805.2752
+              },
+              {
+                "text": "独立基态探针：电子 12.50 eV",
+                "x": 1095.2184,
+                "y": 543.8527999999999
+              },
+              {
+                "text": "激发至 n=3",
+                "x": 1095.2184,
+                "y": 597.6032
+              },
+              {
+                "text": "入射电子剩余动能 0.411 eV",
+                "x": 1095.2184,
+                "y": 653.7968
+              }
+            ]
+          },
+          "paintSerial": 10,
+          "file": "bohr-photon-vs-electron-excitation--electron-n3--1920x1080.png",
+          "sha256": "da112b87eb26d496c6eba46c24d995492f1126a5671bea20c431f554736f5467"
+        },
+        {
+          "phase": "photon-transmitted",
+          "inputs": {
+            "mode": "bohr",
+            "excitedLevelN": 4,
+            "populationMode": "single-atom",
+            "probeKind": "photon",
+            "probeEnergyEv": 12.5
+          },
+          "marker": {
+            "mode": "bohr",
+            "t": 0,
+            "outerTime": 0,
+            "excitedLevelN": 4,
+            "populationMode": "single-atom",
+            "probeKind": "photon",
+            "probeEnergyEv": 12.5,
+            "bohrLinesCount": 3,
+            "totalCombinationLines": 6,
+            "maxSingleAtomLines": 3,
+            "hAlphaNm": 656.3869328816485,
+            "excitationAccepted": 0,
+            "reachedLevel": 1,
+            "ionized": 0,
+            "transmittedPhotonEv": 12.5
+          },
+          "independent": {
+            "n": 4,
+            "population": "single-atom",
+            "count": 3,
+            "ensembleLimit": 6,
+            "singleLimit": 3,
+            "visible": [
+              {
+                "upper": 3,
+                "lower": 2,
+                "nm": 656.3869328816485
+              }
+            ]
+          },
+          "visibleRail": {
+            "status": "MEASURED",
+            "axis": {
+              "a": {
+                "op": "M",
+                "x": 885.1032,
+                "y": 416.80639999999994
+              },
+              "b": {
+                "op": "L",
+                "x": 1305.3336,
+                "y": 416.80639999999994
+              },
+              "ticks": [
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 885.1032,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 885.1032,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1011.17232,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1011.17232,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1116.22992,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1116.22992,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                },
+                {
+                  "a": {
+                    "op": "M",
+                    "x": 1305.3336,
+                    "y": 416.80639999999994
+                  },
+                  "b": {
+                    "op": "L",
+                    "x": 1305.3336,
+                    "y": 424.13599999999997
+                  },
+                  "ink": "#e2e8f0"
+                }
+              ]
+            },
+            "resolutionNmPerPx": 0.9518587898448091,
+            "peaks": [
+              {
+                "start": {
+                  "op": "M",
+                  "x": 1175.4686783990708,
+                  "y": 416.80639999999994
+                },
+                "tip": {
+                  "op": "L",
+                  "x": 1175.4686783990708,
+                  "y": 365.4992
+                },
+                "ink": "#ff0000",
+                "nm": 656.3869328816486
+              }
+            ]
+          },
+          "readouts": {
+            "status": "MEASURED",
+            "observed": [
+              {
+                "text": "实际选中谱线 3 条",
+                "x": 1095.2184,
+                "y": 111.40639999999996
+              },
+              {
+                "text": "群体上限 6；单原子最多 3",
+                "x": 1095.2184,
+                "y": 160.27039999999994
+              },
+              {
+                "text": "单原子：一种逐级级联示例",
+                "x": 442.88400000000007,
+                "y": 805.2752
+              },
+              {
+                "text": "独立基态探针：光子 12.50 eV",
+                "x": 1095.2184,
+                "y": 543.8527999999999
+              },
+              {
+                "text": "未激发，仍为基态",
+                "x": 1095.2184,
+                "y": 597.6032
+              },
+              {
+                "text": "光子未吸收 12.500 eV",
+                "x": 1095.2184,
+                "y": 653.7968
+              },
+              {
+                "text": "输入共振容差 ±0.005 eV（非线宽）",
+                "x": 1095.2184,
+                "y": 702.6607999999999
+              }
+            ]
+          },
+          "paintSerial": 12,
+          "file": "bohr-photon-vs-electron-excitation--photon-transmitted--1920x1080.png",
+          "sha256": "465ed6c4956a5f36bb655bc99140a00dfc30bb07edf114dc5c911a7a4e65f2da"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

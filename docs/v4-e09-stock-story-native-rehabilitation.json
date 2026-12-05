@@ -1,0 +1,46 @@
+{
+  "scope": "exact ideal LC stock production – rendered physics, energy card and un-authored staged Story fit. Strict pending compact independent numbers.",
+  "candidate": "2bad46c601a5181b6e16ce7c073bfef5be466073",
+  "pluginBlob": "73af091230451c2465d42d7de7079afdc1cab94e",
+  "stockStory": {
+    "compact": {
+      "run": 47425043857,
+      "artifact": 15890395549,
+      "zip": "d56b1e6c7ec192085100dee82a48fb7678489bd6606627782eeb011fe8ce85a8",
+      "real": [
+        1024,
+        1280
+      ],
+      "note": "actual observed initial-camera no collision at compact and trusted own camera/neighbor maintained; old wider hold retained"
+    },
+    "wide": {
+      "run": 47425437399,
+      "artifact": 15891865242,
+      "zip": "5546fffc94c40158c2cff6bf0bd5e60c93fdec626ab5a2cb78e29ecaf8cd9d2c",
+      "real": [
+        1920,
+        2560,
+        3840
+      ],
+      "titleGapCss": [
+        23,
+        23,
+        23
+      ],
+      "formulaGapCss": [
+        135.521,
+        124.138,
+        109.006
+      ]
+    }
+  },
+  "model": {
+    "motionArtifact": 15889199204,
+    "onlineVP9sha256": "2af538956562d687aee1cda4219a89ccdbd22c4c5c420311cb0ccdb00717769f",
+    "frames": 205,
+    "offlineArtifact": 15889574409,
+    "layerArtifact": 15889749867,
+    "capacitanceModelUnchanged": true
+  },
+  "pending": "True compact mixed C/A charts have both channels and timing but some original axes display only 0. R2 working branch for actual distinct ticks. No whole L3/device release or strict count."
+}

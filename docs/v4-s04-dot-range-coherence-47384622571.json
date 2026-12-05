@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "scope": "S04 two stock flyby slider coherence, not full strict qualification",
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "run": 47384622571,
+  "job": 145221553314,
+  "artifact": 15863974619,
+  "artifactBytes": 612911,
+  "zipSha256": "f4c4b5fb0bdc371c4658a993ae903f87818dd00faea8189b7424253298f1fb0c",
+  "reportSha256": "82356738c4f56f0ed8288c957dbc594e33ab4093dd70efa863893e9f37dce392",
+  "raw": {
+    "scope": "S04 model only; range controls for the two existing flyby presets (no animation replay)",
+    "source": "3fb5798c98f79c6340015368a406f8dd327e71cc",
+    "indexSha256": "bf3b62f4a00358baa030628f31eaf422701496c5cae1acff9e2770961aaebdb9",
+    "photos": {
+      "slingshot-trailing-speedup-adjusted.png": "526abb345563cfb4036509b6f7b0c008e446dbc19ba44447d6c42bc6ef6b27cc",
+      "slingshot-leading-braking-adjusted.png": "904a6437bef2c95beeb64f479229131c46b852bef35aedc7616b98303c2e308a"
+    },
+    "cases": [
+      {
+        "preset": "slingshot-trailing-speedup",
+        "side": "trailing",
+        "start": {
+          "impactParam": 0.38,
+          "muPlanet": 0.16,
+          "y": -0.38
+        },
+        "after": {
+          "impactParam": 0.39,
+          "muPlanet": 0.17,
+          "y": -0.39
+        },
+        "restored": true
+      },
+      {
+        "preset": "slingshot-leading-braking",
+        "side": "leading",
+        "start": {
+          "impactParam": 0.38,
+          "muPlanet": 0.16,
+          "y": 0.38
+        },
+        "after": {
+          "impactParam": 0.39,
+          "muPlanet": 0.17,
+          "y": 0.39
+        },
+        "restored": true
+      }
+    ],
+    "pageErrors": [],
+    "external": [],
+    "browser": "158.0.8127.88",
+    "status": "S04_RANGE_NATIVE_CONTROLS_PASS"
+  },
+  "rootReadback": "All two actual 1024×576 RGB PNGs match runner report (SHA-256 and ZIP CRC); review showed same 0.17 after keyboard step for both sides. Real measured y changes sign by preset and magnitude by one hundredth. Only S04 schema/minor UI control resolution changes; stock physics/defaults/old motion remain applicable.",
+  "oldWitness": "docs/v4-s04-dot-paused-47384100952-readback.json",
+  "tested": {
+    "engineDirected": "11/11 actual local Vitest; hosted matching test and app typecheck complete",
+    "sourcePatch": [
+      "steps μp .02→.01",
+      "step b .04→.01"
+    ],
+    "fixedDefaults": {
+      "b": 0.38,
+      "μp": 0.16
+    },
+    "testBlob": "b7ff4b7fc593975a2d5eced76f88bfd78c9f6c69",
+    "pluginBlob": "d8cb0baf892964c5749816d7b82250e76009a0cb"
+  },
+  "noProductFileOtherThanPlugin": true
+}

@@ -1,0 +1,67 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-spring-separation",
+  "preset": "external-pull-early-sep",
+  "source": "3a7544bd68e47261ab8591b9bac7be94d0910f83",
+  "evidence": [
+    {
+      "run": 47347270427,
+      "artifact": 15847904046,
+      "scope": "actual complete old release band 101 images 99 physical changes, original retained",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847904046"
+    },
+    {
+      "run": 47459740832,
+      "artifact": 15906673350,
+      "scope": "true F12→14N, Step and offline release/reset",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47459740832/artifacts/15906673350"
+    },
+    {
+      "run": 47459819779,
+      "artifact": 15905183964,
+      "scope": "1024 86 actual held/play layout states and 1280 92 aligned actual samples",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47459819779/artifacts/15905183964"
+    },
+    {
+      "run": 47460346070,
+      "artifact": 15905623776,
+      "scope": "exact local real SVG and formula at 1280, UHD and offline",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47460346070/artifacts/15905623776"
+    },
+    {
+      "run": 47460913282,
+      "artifact": 15906852063,
+      "scope": "combined render actual free-state SVG; only natural length text coordinates differ",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47460913282/artifacts/15906852063"
+    }
+  ],
+  "workerSave": "9d8869b6e41db11ab3cadcb7d5b290d1545887e5",
+  "roots": {
+    "releaseSeconds": 0.356668643278213,
+    "releaseCompressionM": 0.2,
+    "velocityMps": 4,
+    "firstNaturalLengthCrossingSeconds": 0.4054720455228267,
+    "terminalNotClaimed": true
+  },
+  "checks": {
+    "A": "Independent force/contact and positive-gap witness at first free frame before natural length.",
+    "B": "Exact 1024 Story 3 fits both physical solids through 1.566s and continues by enlarging the visible domain, without freezing or changing engine.",
+    "C": "Separate a₁/a₂ and N lines verified real 1280/3840/file; authentic diagram labels including 2.01×10⁻⁵m and natural length text. Root inspected both original red and new final PNG.",
+    "D": "Original actual native 101 CDP frames and 99 samples guard real first release and later crossing; exact original media reused.",
+    "E": "Real same-RAF workbench DOM and plot lag 0s over 92 changed samples; maximum numerical display error .000485431.",
+    "F": "Compartment state, actual plots, no fictitious terminal, no replacement of independent plots with labels.",
+    "G": "Trusted real F 12→14→12 switch, file original transitions including Step/Reset and no HTTP; actual SVG free phase only one reference coordinate pair differs from local approved source."
+  },
+  "artworkMinimum": {
+    "toTextPx": 9.324005126953125,
+    "toPhysicalGeometryPx": 16.206435058593797
+  },
+  "strictAfter": 122,
+  "notClaimed": [
+    "other M08 presets",
+    "real iPad or projector",
+    "BYOK",
+    "L3",
+    "merge or publish"
+  ]
+}

@@ -1,0 +1,819 @@
+{
+  "induction": {
+    "run": 47178107220,
+    "count": 96,
+    "frameCount": 733,
+    "verdict": "SECONDARY_FONT_SCALE_VERIFIED_PARTIAL_NOT_STRICT",
+    "remaining": "Compact force overlay numeric F外=value stays 11px while rendered in-scene marker reaches22; no claim about strict/hardware.",
+    "data": {
+      "double-rod-constant-force": {
+        "id": 15762630518,
+        "build": {
+          "source": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+          "run": "47177199542",
+          "indexSha256": "4fcc81efa56411e99c4127f37de43d3e21c63f4401968b40d6b858e63619c370",
+          "distSha256": "fbb51c32bf1592c3f4278d549a1eea436aeb8c9cf193cf1bbf69c42b79fa67d9",
+          "entryGzipBytes": 332253
+        },
+        "samples": 127,
+        "photos": {
+          "E04-1024x576-studio-chalkboard.png": "29768c82daaf0227aef6ab1ca2bbd4da9c58b65d7f73057bdd857abb38beb454",
+          "E04-1024x576-fullscreen-chalkboard.png": "d9d24faf22b2be33fb6bed40a129efc7449fa07a8ce558ba0c25bc8a0f03eb85",
+          "E04-1024x576-studio-projector.png": "45732fdb2782124649907fa7ec8d07d95a878e58aa8ef82f09b301108da19e91",
+          "E04-1024x576-fullscreen-projector.png": "77adbaeb69a8a1c6cc2ef856f5b678f323a489283b7b0fe9986409d706e24d0d",
+          "E04-1920x1080-studio-chalkboard.png": "ff5d9d90a554ce0c5efb95e39b3be663c10ce614cd4aa2028c56a2c8b292d079",
+          "E04-1920x1080-fullscreen-chalkboard.png": "8deefe4625437f2940950d704c0e72b92d4a818a21346059299fed1da1043e30",
+          "E04-1920x1080-studio-projector.png": "e4654d44a4b0e575d671ec47626174424d759bd378684d9bbb47c1b244ce5fcb",
+          "E04-1920x1080-fullscreen-projector.png": "1a22e1d1d2f3b0bb332955a2c5961a4d3eb81f5fd5b20977d8af3f239e65584d",
+          "E04-2560x1440-studio-chalkboard.png": "9bcac72d28615801fba1047aed0211e69f2a33cf8933c06b5aae701fb268f4ab",
+          "E04-2560x1440-fullscreen-chalkboard.png": "89cca30f4c6f22a39f899ba4b531be3436715b4e42ea66fef02347a343e0e7bc",
+          "E04-2560x1440-studio-projector.png": "77b0c7c43cabe2857a64b35d59921df2a15d26ece3a5681e28e2cde761414363",
+          "E04-2560x1440-fullscreen-projector.png": "43cd9d5d3125fe3fddff623395baf8786ce84906793c7a7a711e8fb10785d85f",
+          "E04-3840x2160-studio-chalkboard.png": "473c582e7c49340cefe0adad974ebaf77fb46f76a8e209b3f399f14b1cebc4bf",
+          "E04-3840x2160-fullscreen-chalkboard.png": "60a30bc4f78fec0125e944c16a6efd4b572d08a54f9f82cbb8a97d223d3519cf",
+          "E04-3840x2160-studio-projector.png": "bccdb23c5fd4197a1ceac3dad20331081d701e946bc941d8d85cb43cc58f2dfb",
+          "E04-3840x2160-fullscreen-projector.png": "3d49e3990487d035286ccfe0aaae31eb8bd1b22a0cdd5301f3a5e834e14ef7c1"
+        },
+        "reportSha256": "64351f32035bd30ec25187ec45e749836ce312d1f0e9cb00a9ea7cc3bcbbfc42",
+        "labelSizes4kProjector": {
+          "B = 1.5 T · 垂直纸面向里": 22,
+          "杆2 v₂=2.96 m/s": 22,
+          "v₁ = 5.06 m/s": 23,
+          "I = 1.26 A": 25,
+          "F安 = 1.89 N": 27,
+          "F安₂ = 1.89 N": 22,
+          "F外": 22,
+          "F外=6.0N": 11
+        }
+      },
+      "single-rod-capacitor": {
+        "id": 15762017245,
+        "build": {
+          "source": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+          "run": "47177199542",
+          "indexSha256": "4fcc81efa56411e99c4127f37de43d3e21c63f4401968b40d6b858e63619c370",
+          "distSha256": "fbb51c32bf1592c3f4278d549a1eea436aeb8c9cf193cf1bbf69c42b79fa67d9",
+          "entryGzipBytes": 332253
+        },
+        "samples": 120,
+        "photos": {
+          "E04-1024x576-studio-chalkboard.png": "96d9ab23ca9fecc5e6979ea5b9761b4706f2d61aeb25c653502b656c81772a1c",
+          "E04-1024x576-fullscreen-chalkboard.png": "64564a9e48e5a262df537936fb375a4a74e9d9177f9b073d88c7b037907a5f3a",
+          "E04-1024x576-studio-projector.png": "4ce0a3edaff89e10374afde123c0441530a16c2171b5668d2515a9c1938b34f2",
+          "E04-1024x576-fullscreen-projector.png": "9caa21afbaafdd1e5c1120aba3adcb0f019467f004822cc93439780f599cc000",
+          "E04-1920x1080-studio-chalkboard.png": "99284c5e3ef8a673ee1d254b558416de366c1e1455e160376fd0c6dec8161fc0",
+          "E04-1920x1080-fullscreen-chalkboard.png": "ccf76d0ce2d63378dec1d919fad705512531add4d93965d51330986cefe71112",
+          "E04-1920x1080-studio-projector.png": "a17786bf4668d8bf9738dd417f77c2e595c98f2f8c7bc371f556ca163eae77fd",
+          "E04-1920x1080-fullscreen-projector.png": "9eecdf493bed245d91e00dfac5a85d0fe6a894b8476958ec096ae42da0d10348",
+          "E04-2560x1440-studio-chalkboard.png": "689505e434f9283227cd4a005ec715515a4ad492fb62f3cfe2416800592028d5",
+          "E04-2560x1440-fullscreen-chalkboard.png": "97716672178c735b3138d92863adf551f7bb10bf4005169f0bb7c1a205670d22",
+          "E04-2560x1440-studio-projector.png": "f3c0273dd980c0d2fb8c8f024f77376d72f0a0c50d70f7f19dde2bc80837a71c",
+          "E04-2560x1440-fullscreen-projector.png": "4f06c40c3861fbec8c9c85fd3c0063bd8033ac3f43f676dc3b88d49362ec14d4",
+          "E04-3840x2160-studio-chalkboard.png": "a58578f840ffa900fa4caafb46ebb171e4f239e765be5764116a0f5e5f92330f",
+          "E04-3840x2160-fullscreen-chalkboard.png": "c4394ba44321c3d4d287783b7049f6d6178611153c7793219265e4d406e9b042",
+          "E04-3840x2160-studio-projector.png": "4bde4b55fb8a203a10aec0fa70172b137a8aee17cd0df808d829471ddda382ea",
+          "E04-3840x2160-fullscreen-projector.png": "0df2fd6bce87216c1346552b52c81a1b9751ef0eaedcdbf4c8ff0ae8a55d998d"
+        },
+        "reportSha256": "d96b189f822c8ff55faa6d4604433e181e87a7e0a86c28bc17f78ada402e224d",
+        "labelSizes4kProjector": {
+          "B = 2 T · 垂直纸面向里": 22,
+          "电容 C": 20,
+          "v = 2.00 m/s": 23
+        }
+      },
+      "double-rod-momentum-conservation": {
+        "id": 15761352648,
+        "build": {
+          "source": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+          "run": "47177199542",
+          "indexSha256": "4fcc81efa56411e99c4127f37de43d3e21c63f4401968b40d6b858e63619c370",
+          "distSha256": "fbb51c32bf1592c3f4278d549a1eea436aeb8c9cf193cf1bbf69c42b79fa67d9",
+          "entryGzipBytes": 332253
+        },
+        "samples": 122,
+        "photos": {
+          "E04-1024x576-studio-chalkboard.png": "7dd25ba43fb400ff9757a88144d09e48842dd7775fea7ff6af8319bd8e629505",
+          "E04-1024x576-fullscreen-chalkboard.png": "b74d4a557fb8eaa1e87e14af99f27fb5eae3e9e6c5b4e4fe8e74ebd27d99d4e9",
+          "E04-1024x576-studio-projector.png": "291ab41c2ff5089d9e93216c50c1c9688e63f9572cf44a5bc687526c0e45e9eb",
+          "E04-1024x576-fullscreen-projector.png": "9c8d92658c5a3bd281fe8c5107dea580ee7dc757eae960b4f2189461fb0e9341",
+          "E04-1920x1080-studio-chalkboard.png": "80007ec497c58c6a1a8bb5f6b67b1a0549a0a63f7bed900336edc7977f6c3b59",
+          "E04-1920x1080-fullscreen-chalkboard.png": "5f5ed3aa9c8956074b2e779cf215ed6724ec896f60abb38db0400941d871c84f",
+          "E04-1920x1080-studio-projector.png": "2b186913764694e32088315bbf5dcdb2784362d607dc6852a4b72ad7639698e4",
+          "E04-1920x1080-fullscreen-projector.png": "efd0671baf82c4a6902935adbfeeca0a4506087938603ba2e3f82237c8d4e2f6",
+          "E04-2560x1440-studio-chalkboard.png": "e3301baf7d61506493e6fd31cec3dd8204f6b83b8def719baa1e457cd0324b5d",
+          "E04-2560x1440-fullscreen-chalkboard.png": "aa32904d9370ab8568235439853dc0c11210999f3270ca89e7290b957f06ce50",
+          "E04-2560x1440-studio-projector.png": "4232990b8890ea800a4fccc88d13634ad33a5912ce3ae53cccbad6976269630f",
+          "E04-2560x1440-fullscreen-projector.png": "9d7be28bc8897efc233f03bb710dd5f167c8371ad43ae7ff9a865eb1b15efdf0",
+          "E04-3840x2160-studio-chalkboard.png": "298eec709be0080eecc5280da0ec32201ae6368ad0a5cf7102599f9dbd59f530",
+          "E04-3840x2160-fullscreen-chalkboard.png": "0ddb90cd977bb9e7c6fc7c4e95cfa62cbe11f89e29b74ea264cf00616d88f99f",
+          "E04-3840x2160-studio-projector.png": "203a00e7a98bbd956f11cfe0beb751536406b530e26e715b3d9a48158bfb1842",
+          "E04-3840x2160-fullscreen-projector.png": "c74a512e51653cdd023196967af5907143ce8d16d3f682dff091bafc73b65bed"
+        },
+        "reportSha256": "d57d9a33cc0de17b2b7f3cc526086d151ff75224cd97054f9a5f837934d1f0de",
+        "labelSizes4kProjector": {
+          "B = 1.5 T · 垂直纸面向里": 22,
+          "杆2 v₂=3.77 m/s": 22,
+          "v₁ = 4.11 m/s": 23,
+          "I = 0.20 A": 25,
+          "F安 = 0.30 N": 27,
+          "F安₂ = 0.30 N": 22
+        }
+      },
+      "single-rod-battery-drive": {
+        "id": 15761321999,
+        "build": {
+          "source": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+          "run": "47177199542",
+          "indexSha256": "4fcc81efa56411e99c4127f37de43d3e21c63f4401968b40d6b858e63619c370",
+          "distSha256": "fbb51c32bf1592c3f4278d549a1eea436aeb8c9cf193cf1bbf69c42b79fa67d9",
+          "entryGzipBytes": 332253
+        },
+        "samples": 124,
+        "photos": {
+          "E04-1024x576-studio-chalkboard.png": "a1d1252b2468727862c98adaed21b9cbe7f5b9da851c76d3d27497b967f9005c",
+          "E04-1024x576-fullscreen-chalkboard.png": "a35ec9c28283648e32f3b78c5b2345d2723765b4958b014e3bc3147205e0784b",
+          "E04-1024x576-studio-projector.png": "5b9c2b6d4a0e51bfb5d5f037d4a913d380bb893c1b17b8f3e0e551ed60dea17f",
+          "E04-1024x576-fullscreen-projector.png": "f1aab7995844df1f7c8cd808e9e0f10bcf251248f3adb5372e5499860ca4f70b",
+          "E04-1920x1080-studio-chalkboard.png": "6d1e44ec61815b88518e657f25573e53042d0ee5b85a2f91080be2c92dd82d01",
+          "E04-1920x1080-fullscreen-chalkboard.png": "9deff313d52bd212d77c1e28307bf8f0d1c43da5180ece37cc6a70c4bfba84dc",
+          "E04-1920x1080-studio-projector.png": "96d6193cd2692953b9822ef4cfc018b28ebff87674fad804b39e69a94d0b5688",
+          "E04-1920x1080-fullscreen-projector.png": "9bc04a09e064b877f2fbc71c888f3f718f9b5000eb869a9fbf60f728275905d0",
+          "E04-2560x1440-studio-chalkboard.png": "bbf1cc5db77c50a82d57e87969d5659fdc1acbc0decb3237212f4a29bdf44a24",
+          "E04-2560x1440-fullscreen-chalkboard.png": "66ccca9f5490af3054861c5c8fa14c9f1e3ed987c7d852095c4fb7a51ed9cb2c",
+          "E04-2560x1440-studio-projector.png": "2abeb573f1b7a4180c8e4276eec078b91389e1ec65b96dcea261274efecd97af",
+          "E04-2560x1440-fullscreen-projector.png": "b386784817f807da9048db39285dc903066061fa6395534dd60c9f805c7e9013",
+          "E04-3840x2160-studio-chalkboard.png": "96864e8987a1bf2e55c6c53bb8f0bbba571b6598b8492106535fc959dcb86c0b",
+          "E04-3840x2160-fullscreen-chalkboard.png": "99b91b344b3993b63663d14c05426d342879a54ef5bb6ba93bfefbd6c3c9a987",
+          "E04-3840x2160-studio-projector.png": "470f8b291944aacf47d60515781d4b76e1eff5eeca79c7ebf790941142d190ce",
+          "E04-3840x2160-fullscreen-projector.png": "e907dea7a62aed80c9440954d2646e195935577eee7c9846e75bbb8d3a0f32a2"
+        },
+        "reportSha256": "95547e0896f5e38ab0b896267c55ecc6d3a5809d2a7da98aa8d057c40a03ceb1",
+        "labelSizes4kProjector": {
+          "B = 1.5 T · 垂直纸面向里": 22,
+          "电源 E": 20,
+          "v = 1.60 m/s": 23,
+          "I = 1.80 A": 25,
+          "F安 = 2.70 N": 27
+        }
+      },
+      "unequal-double-rod-momentum": {
+        "id": 15762850035,
+        "build": {
+          "source": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+          "run": "47177199542",
+          "indexSha256": "4fcc81efa56411e99c4127f37de43d3e21c63f4401968b40d6b858e63619c370",
+          "distSha256": "fbb51c32bf1592c3f4278d549a1eea436aeb8c9cf193cf1bbf69c42b79fa67d9",
+          "entryGzipBytes": 332253
+        },
+        "samples": 122,
+        "photos": {
+          "E04-1024x576-studio-chalkboard.png": "7bc023d400bae6885a5c0542ea70adf17c6d852f7da0c67cdddcfca2436fea80",
+          "E04-1024x576-fullscreen-chalkboard.png": "480e995a07f1f9b1489de2d488eb3819692cb48f1b8a753bafa634c1c22d3115",
+          "E04-1024x576-studio-projector.png": "a3565b15030759f39fb639c792239fdba914a31af39b3594e107b0d6750a2c58",
+          "E04-1024x576-fullscreen-projector.png": "0ea394a3b3e98e9506c98d9d14064d00d592a6de03b65fa29255d99b68eb40b2",
+          "E04-1920x1080-studio-chalkboard.png": "d7f9bd5985d4856de73e824a109f5807ba364ab5d8938f4375c608fc004dba5c",
+          "E04-1920x1080-fullscreen-chalkboard.png": "41e3aa6b99e61d2dfc9c21e7bc9b2ee4b20cff8ec79f9d4575e95c4d399c7651",
+          "E04-1920x1080-studio-projector.png": "dadae6ab5518f3b3ec1ca42db8549eca3c9a3524ff48db60265e00ada7b755e4",
+          "E04-1920x1080-fullscreen-projector.png": "344ddad075295f0fadeab252490084f3bd7bd8a9556fa5645aafaa1093993fdc",
+          "E04-2560x1440-studio-chalkboard.png": "6d5d3dc0cb8e6fdae2074faa5e05bc53c7c85b4c544b3cb0078e46bb19363c87",
+          "E04-2560x1440-fullscreen-chalkboard.png": "292144c67fd72eee9cc022f45cc7b66100275f09828cd3da8508d9c412af9c24",
+          "E04-2560x1440-studio-projector.png": "0b0b0a42faa6a654c7e31415345f5a4c0de5902c6f50b0df81752b80a1e819dc",
+          "E04-2560x1440-fullscreen-projector.png": "83468e0d821d44d92b580c0f6bf5c685191931ef9bc2dc6cb690d827f1e8212c",
+          "E04-3840x2160-studio-chalkboard.png": "5d9d7976841d3143af0737b52002a7d62c83bec3dc2a1f67f79dd14c8cbfe7c9",
+          "E04-3840x2160-fullscreen-chalkboard.png": "b600e7b51eefc300b21af5ff04f4b738ae92b3c1f05282aafb21c97bae822caa",
+          "E04-3840x2160-studio-projector.png": "d3445386766956b2ecb193c6332cd92b696e2563661f89aa963edd3bfb856e9e",
+          "E04-3840x2160-fullscreen-projector.png": "6b17175fd3f7614d73ea85e83801d4a6e7cb419738490cec18fe0c1b0c41c366"
+        },
+        "reportSha256": "0bed3ff6737e46ece8b7bacd868b905e5c660c412bef25bbef3090139787e92c",
+        "labelSizes4kProjector": {
+          "B = 1.5 T · 垂直纸面向里": 22,
+          "不同杆长 · 连接线为示意": 22,
+          "杆2 v₂=2.30 m/s": 22,
+          "v₁ = 1.70 m/s": 23,
+          "I = 0.39 A": 25,
+          "F安 = 0.71 N": 27,
+          "F安₂ = 0.35 N": 22
+        }
+      },
+      "single-rod-ideal-cap-constant-force": {
+        "id": 15759914127,
+        "build": {
+          "source": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+          "run": "47177199542",
+          "indexSha256": "4fcc81efa56411e99c4127f37de43d3e21c63f4401968b40d6b858e63619c370",
+          "distSha256": "fbb51c32bf1592c3f4278d549a1eea436aeb8c9cf193cf1bbf69c42b79fa67d9",
+          "entryGzipBytes": 332253
+        },
+        "samples": 118,
+        "photos": {
+          "E04-1024x576-studio-chalkboard.png": "7fc1eae0bb2ab8f491e93214aa1f44f908bffb167d6e67e3da60e8d1f9c7f07e",
+          "E04-1024x576-fullscreen-chalkboard.png": "d2d5a1a9d3b7eb2b3d9abb23915c7681319a90c7abd14157208ba8b9a924c91e",
+          "E04-1024x576-studio-projector.png": "91f5221453a5caf38bddde26c43a07e1ccecc7c5ec983f21dfe298893ee0246e",
+          "E04-1024x576-fullscreen-projector.png": "299ca45843032324689251164d5fe1caceec5c8bc10a241d417d0a6c8904031a",
+          "E04-1920x1080-studio-chalkboard.png": "36cd69bf0c8a3f47f7128b59a526e3b09191f7b5b80b92e94dcd62fd59cba31d",
+          "E04-1920x1080-fullscreen-chalkboard.png": "8319f981ec548bf9d69073ebdd549b6ade5b1da679a5908f028815a9867bcb25",
+          "E04-1920x1080-studio-projector.png": "e86fd5ec8e739cd68d6c28cee556feed5f4123da63f3259cbea20c520188c6a3",
+          "E04-1920x1080-fullscreen-projector.png": "913a825415734f62f4924cebccdfc1c3e181654f35e118612f8709a18a44dbb4",
+          "E04-2560x1440-studio-chalkboard.png": "f433750da50fa323802049340e1cee0e51e49f5b74c7ffc7c62ab3e5d8c3cd76",
+          "E04-2560x1440-fullscreen-chalkboard.png": "86f543f34a1a19f1060914609ccbc07c948dcea4060de96d4fba83b3cda6c86b",
+          "E04-2560x1440-studio-projector.png": "1b61e8ec1068e95c4aae76d1cc1c89c741bbd19584e90786bfa3c77c7b8eb7a1",
+          "E04-2560x1440-fullscreen-projector.png": "b8f3fd5ed49eb59cafec2cba7fa952d82c57de624c65f4fd7f6624e7825c6879",
+          "E04-3840x2160-studio-chalkboard.png": "86f14c3fae515133927a3665cfaea31f5c4c2fc40d75cd1f21ce521a20ace46b",
+          "E04-3840x2160-fullscreen-chalkboard.png": "464283d5c6cb84f91c4052d3ea73ed39f01b3808dca99b0e72aa8dab79054d5d",
+          "E04-3840x2160-studio-projector.png": "a79ab0ef353e6ed5710e1973508bc5a3e6de54fa084e1d874c0a8405e4b7cc08",
+          "E04-3840x2160-fullscreen-projector.png": "a09acd94bc239e1e5834898cd70a3f7f2cf67cc88b6a85512620906dc4cf778a"
+        },
+        "reportSha256": "c7c65b4877988f210dfa61261a9f5a778fa51165f63ac60063995e228d5e2d79",
+        "labelSizes4kProjector": {
+          "B = 2 T · 垂直纸面向里": 22,
+          "电容 C": 20,
+          "v = 4.39 m/s": 23,
+          "I = 1.00 A": 25,
+          "F安 = 2.00 N": 27,
+          "F外": 22,
+          "F外=4.0N": 11
+        }
+      }
+    }
+  },
+  "elastic": {
+    "run": 47179595554,
+    "artifact": 15763320168,
+    "verdict": "Valid explicit elapsed row only; full CI remained red due next row insufficient samples; do not repeat verified case.",
+    "data": {
+      "model": "builder-mechanics-lab",
+      "preset": "elastic-equal-mass",
+      "scenario": "elastic-collision",
+      "images": [
+        {
+          "file": "elastic-equal-mass-initial-1280x720.png",
+          "sha256": "6cb77d3941da0312df79a1a051a07ca883335c52654c260de38445613fb688c0",
+          "phase": "initial",
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "elastic-equal-mass-paused-1280x720.png",
+          "sha256": "88a002ebc86f22f5389b3d0fc30bd78a36d941bf82ac69debb6268e8012e2bdf",
+          "phase": "paused",
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "elastic-equal-mass-studio-1920x1080.png",
+          "sha256": "4816f30cee37cf39701fa05eb403b4f1c072c5e391c022da81e7776acc1fa034",
+          "phase": "studio",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "elastic-equal-mass-fullscreen-1920x1080.png",
+          "sha256": "fc8ca9ba8078fa9eb0d1a10d1e1e0bfadf0da535383728acb4f06965a62ce405",
+          "phase": "fullscreen",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "elastic-equal-mass-studio-3840x2160.png",
+          "sha256": "e1605c1045c3787749834813e99093bfe6b5df63fab8dc620dea05cb43f8067c",
+          "phase": "studio",
+          "viewport": [
+            3840,
+            2160
+          ]
+        },
+        {
+          "file": "elastic-equal-mass-fullscreen-3840x2160.png",
+          "sha256": "7d52ca2869f8ec2b7aa8bbe8cd0bafcd44ccb3b38a99b7d5ba7ac237ecf764fe",
+          "phase": "fullscreen",
+          "viewport": [
+            3840,
+            2160
+          ]
+        }
+      ],
+      "layouts": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "canvas": {
+            "x": 58.59375,
+            "y": 62.4375,
+            "width": 1862,
+            "height": 1018
+          },
+          "titleFits": true,
+          "formulaVisible": true,
+          "titleFormulaClear": true,
+          "documentFits": true
+        },
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "canvas": {
+            "x": 1,
+            "y": 93.78125,
+            "width": 1462,
+            "height": 913
+          },
+          "documentFits": true,
+          "mode": "fullscreen"
+        },
+        {
+          "viewport": [
+            3840,
+            2160
+          ],
+          "canvas": {
+            "x": 97,
+            "y": 116.1875,
+            "width": 3744,
+            "height": 2044
+          },
+          "titleFits": true,
+          "formulaVisible": true,
+          "titleFormulaClear": true,
+          "documentFits": true
+        },
+        {
+          "viewport": [
+            3840,
+            2160
+          ],
+          "canvas": {
+            "x": 1,
+            "y": 122.65625,
+            "width": 2979,
+            "height": 1937
+          },
+          "documentFits": true,
+          "mode": "fullscreen"
+        }
+      ],
+      "checks": [
+        {
+          "eventTimeS": 0.7499999999999986,
+          "preVelocityMps": [
+            2.5999999046325684,
+            0
+          ],
+          "postVelocityMps": [
+            0,
+            2.5999999046325684
+          ],
+          "postMomentumKgMps": 2.5999999046325684,
+          "postKineticEnergyJ": 3.379999752044874,
+          "analyticPostKineticEnergyJ": 3.3800000000000003,
+          "result": "DIRECTED_RAPIER_COLLISION_ORACLE_PASS_NOT_STRICT_SIGNOFF"
+        }
+      ],
+      "status": "DIRECTED_B4_PHYSICS_AND_RENDERED_LABELS_PASS_NOT_STRICT_SIGNOFF",
+      "initial": {
+        "t": 0,
+        "scenario": "elastic-collision",
+        "kineticEnergy": 3.3800000000000003,
+        "potentialEnergy": 4.9,
+        "totalMomentumX": 2.6,
+        "primaryX": -1.8,
+        "primaryVx": 2.6,
+        "constraintTensionN": 0,
+        "rapierActive": 1,
+        "secondaryVx": 0,
+        "engineUnavailable": 0
+      },
+      "independentOracle": {
+        "massesKg": [
+          1,
+          1
+        ],
+        "incomingVelocitiesMps": [
+          2.6,
+          0
+        ],
+        "restitution": 1,
+        "contactTimeS": 0.7307692307692307,
+        "formula": "v1=((m1-e*m2)v1+(1+e)m2*v2)/(m1+m2); v2=((1+e)m1*v1+(m2-e*m1)v2)/(m1+m2)",
+        "expectedPostVelocitiesMps": {
+          "v1": 0,
+          "v2": 2.6
+        },
+        "expectedInitialEnergyJ": 3.38,
+        "expectedPostEnergyJ": 3.3800000000000003,
+        "collisionSemantics": "equal-mass elastic head-on exchange"
+      },
+      "runningClockMaximumLagS": 0.1491666666666669,
+      "pausedState": {
+        "t": 1.1124999999999974,
+        "scenario": "elastic-collision",
+        "kineticEnergy": 3.379999752044874,
+        "potentialEnergy": 4.898647983074188,
+        "totalMomentumX": 2.5999999046325684,
+        "primaryX": 0.10332965850830078,
+        "primaryVx": 0,
+        "constraintTensionN": 0,
+        "rapierActive": 1,
+        "secondaryVx": 2.5999999046325684,
+        "engineUnavailable": 0
+      },
+      "frameCount": 61,
+      "reportSha256": "b192e718a7d448d8796914e1a40a04b52f33bfca18751dd79da318c24bcf0dfa",
+      "source": "8e56c15b9c445e509ffbecc4704c81dfe9d21cdf",
+      "build": {
+        "source": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+        "run": "47177199542",
+        "indexSha256": "4fcc81efa56411e99c4127f37de43d3e21c63f4401968b40d6b858e63619c370",
+        "distSha256": "fbb51c32bf1592c3f4278d549a1eea436aeb8c9cf193cf1bbf69c42b79fa67d9",
+        "entryGzipBytes": 332253
+      }
+    },
+    "retry": "First case used 1280; second remained 3840, causing sparse actual frames: independently reset viewport for two remaining safe cases."
+  },
+  "halfLife": {
+    "run": 47181388357,
+    "artifact": 15761699859,
+    "case": "half-life-mc-ensemble only",
+    "data": {
+      "status": "DIRECTED_HALF_LIFE_COUNTS_PASS",
+      "scope": {
+        "model": "modern-nuclear-recoil-decay",
+        "preset": "half-life-mc-ensemble",
+        "mode": "half-life-mc",
+        "marker": "data-nuclear-rendered",
+        "n0": 1600,
+        "halfLifeS": 2,
+        "seed": 20261122,
+        "claim": "One software-browser educational count preset, directed evidence only; not strict visual/model/release acceptance."
+      },
+      "product": {
+        "source": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+        "run": "47177199542",
+        "indexSha256": "4fcc81efa56411e99c4127f37de43d3e21c63f4401968b40d6b858e63619c370",
+        "distSha256": "fbb51c32bf1592c3f4278d549a1eea436aeb8c9cf193cf1bbf69c42b79fa67d9",
+        "entryGzipBytes": 332253
+      },
+      "provenance": {
+        "source": "67988d3826cbdea95dd15a1a4e07b9e2a63e1c23",
+        "harnessSha256": "b295123018cf54b29c2ecfa019c15ba5601cadc558ae756b6831f94f80204e24",
+        "verifiedExtractedDistFiles": 645,
+        "pathsSinceBuild": [
+          ".github/workflows/v4-visual-requalification-e04-classroom-sample.yml",
+          ".github/workflows/v4-visual-requalification-t07-b4-collision-incline.yml",
+          ".github/workflows/v4-visual-requalification-t07-half-life-counts.yml",
+          "scripts/requalification-b4-collision-incline.mjs",
+          "scripts/requalification-e04-visual-closure.mjs",
+          "scripts/requalification-half-life-counts.mjs"
+        ],
+        "checks": [
+          "exact build manifest",
+          "complete extracted dist tree SHA-256",
+          "index SHA-256",
+          "source ancestry/no runtime changes"
+        ]
+      },
+      "inputArchive": {
+        "artifactId": 15761671664,
+        "name": "requalification-t02-dist",
+        "publishedZipSha256": "35f8761f774c5711d00f91c0aa62acae90e287afcd50f57104cc11dd79cae809"
+      },
+      "checkpoints": [
+        {
+          "k": 0,
+          "seconds": 0,
+          "survivalProbability": 1,
+          "meanCounts": 1600,
+          "binomialSigmaCounts": 0,
+          "sanityBandCounts": 0,
+          "referenceSeededCount": 1600,
+          "state": {
+            "mode": "half-life-mc",
+            "t": 0,
+            "outerTime": 0,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 1600,
+            "remainingFraction": 1,
+            "expectedRemainingCount": 1600
+          },
+          "readouts": {
+            "sample": "1600.000 个",
+            "expected": "1600.000 个",
+            "sampleTimeS": 0,
+            "displayedClockS": 0
+          }
+        },
+        {
+          "k": 1,
+          "seconds": 2,
+          "survivalProbability": 0.5,
+          "meanCounts": 800,
+          "binomialSigmaCounts": 20,
+          "sanityBandCounts": 80,
+          "referenceSeededCount": 786,
+          "state": {
+            "mode": "half-life-mc",
+            "t": 1.9999999999999942,
+            "outerTime": 1.9999999999999942,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 786,
+            "remainingFraction": 0.49125,
+            "expectedRemainingCount": 800.0000000000016
+          },
+          "readouts": {
+            "sample": "786.000 个",
+            "expected": "800.000 个",
+            "sampleTimeS": 1.9999999999999942,
+            "displayedClockS": 2
+          }
+        },
+        {
+          "k": 2,
+          "seconds": 4,
+          "survivalProbability": 0.25,
+          "meanCounts": 400,
+          "binomialSigmaCounts": 17.320508075688775,
+          "sanityBandCounts": 70,
+          "referenceSeededCount": 408,
+          "state": {
+            "mode": "half-life-mc",
+            "t": 4.000000000000093,
+            "outerTime": 4.000000000000093,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 408,
+            "remainingFraction": 0.255,
+            "expectedRemainingCount": 399.9999999999871
+          },
+          "readouts": {
+            "sample": "408.000 个",
+            "expected": "400.000 个",
+            "sampleTimeS": 4.000000000000093,
+            "displayedClockS": 4
+          }
+        },
+        {
+          "k": 3,
+          "seconds": 6,
+          "survivalProbability": 0.125,
+          "meanCounts": 200,
+          "binomialSigmaCounts": 13.228756555322953,
+          "sanityBandCounts": 53,
+          "referenceSeededCount": 204,
+          "state": {
+            "mode": "half-life-mc",
+            "t": 5.99999999999998,
+            "outerTime": 5.99999999999998,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 204,
+            "remainingFraction": 0.1275,
+            "expectedRemainingCount": 200.00000000000142
+          },
+          "readouts": {
+            "sample": "204.000 个",
+            "expected": "200.000 个",
+            "sampleTimeS": 5.99999999999998,
+            "displayedClockS": 6
+          }
+        },
+        {
+          "k": 4,
+          "seconds": 8,
+          "survivalProbability": 0.0625,
+          "meanCounts": 100,
+          "binomialSigmaCounts": 9.682458365518542,
+          "sanityBandCounts": 39,
+          "referenceSeededCount": 100,
+          "state": {
+            "mode": "half-life-mc",
+            "t": 7.999999999999866,
+            "outerTime": 7.999999999999866,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 100,
+            "remainingFraction": 0.0625,
+            "expectedRemainingCount": 100.00000000000465
+          },
+          "readouts": {
+            "sample": "100.000 个",
+            "expected": "100.000 个",
+            "sampleTimeS": 7.999999999999866,
+            "displayedClockS": 8
+          }
+        }
+      ],
+      "images": [
+        {
+          "file": "one-half-life-studio.png",
+          "bytes": 566594,
+          "sha256": "b1838625b1344d6f969de656c91f1fba8465abb55bd958e8fe682f5ce1c2e0a7",
+          "view": "studio",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "state": {
+            "mode": "half-life-mc",
+            "t": 1.9999999999999942,
+            "outerTime": 1.9999999999999942,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 786,
+            "remainingFraction": 0.49125,
+            "expectedRemainingCount": 800.0000000000016
+          }
+        },
+        {
+          "file": "four-half-lives-studio.png",
+          "bytes": 562200,
+          "sha256": "fc50a982733478b15bc13bc1f7f3efca9b8583b0ed966e54867b7d24011324f7",
+          "view": "studio",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "state": {
+            "mode": "half-life-mc",
+            "t": 7.999999999999866,
+            "outerTime": 7.999999999999866,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 100,
+            "remainingFraction": 0.0625,
+            "expectedRemainingCount": 100.00000000000465
+          }
+        },
+        {
+          "file": "four-half-lives-fullscreen.png",
+          "bytes": 483720,
+          "sha256": "010c3e752517a363d92e70fe86e80b3a7ab4e7d26de0c9b8ab9449f484d4aa09",
+          "view": "fullscreen",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "state": {
+            "mode": "half-life-mc",
+            "t": 7.999999999999866,
+            "outerTime": 7.999999999999866,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 100,
+            "remainingFraction": 0.0625,
+            "expectedRemainingCount": 100.00000000000465
+          }
+        },
+        {
+          "file": "fullscreen-after-real-play-and-pause.png",
+          "bytes": 484272,
+          "sha256": "7994464509797b92debd8df056e852968acef380078afb942bc92c627ab29a84",
+          "view": "fullscreen",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "state": {
+            "mode": "half-life-mc",
+            "t": 8.516666666666504,
+            "outerTime": 8.516666666666504,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 76,
+            "remainingFraction": 0.0475,
+            "expectedRemainingCount": 83.60532082885565
+          }
+        }
+      ],
+      "continuity": {
+        "enteredFullscreen": {
+          "mode": "half-life-mc",
+          "t": 7.999999999999866,
+          "outerTime": 7.999999999999866,
+          "nucleiCountN0": 1600,
+          "halfLifeS": 2,
+          "seed": 20261122,
+          "remainingCount": 100,
+          "remainingFraction": 0.0625,
+          "expectedRemainingCount": 100.00000000000465
+        },
+        "pausedInFullscreen": {
+          "mode": "half-life-mc",
+          "t": 8.516666666666504,
+          "outerTime": 8.516666666666504,
+          "nucleiCountN0": 1600,
+          "halfLifeS": 2,
+          "seed": 20261122,
+          "remainingCount": 76,
+          "remainingFraction": 0.0475,
+          "expectedRemainingCount": 83.60532082885565
+        },
+        "exitedFullscreen": {
+          "state": {
+            "mode": "half-life-mc",
+            "t": 8.516666666666504,
+            "outerTime": 8.516666666666504,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 76,
+            "remainingFraction": 0.0475,
+            "expectedRemainingCount": 83.60532082885565
+          },
+          "readouts": {
+            "sample": "76.000 个",
+            "expected": "83.605 个",
+            "sampleTimeS": 8.516666666666504,
+            "displayedClockS": 8.52
+          }
+        },
+        "sameSeedReplay": {
+          "k": 1,
+          "seconds": 2,
+          "survivalProbability": 0.5,
+          "meanCounts": 800,
+          "binomialSigmaCounts": 20,
+          "sanityBandCounts": 80,
+          "referenceSeededCount": 786,
+          "state": {
+            "mode": "half-life-mc",
+            "t": 1.9999999999999942,
+            "outerTime": 1.9999999999999942,
+            "nucleiCountN0": 1600,
+            "halfLifeS": 2,
+            "seed": 20261122,
+            "remainingCount": 786,
+            "remainingFraction": 0.49125,
+            "expectedRemainingCount": 800.0000000000016
+          },
+          "readouts": {
+            "sample": "786.000 个",
+            "expected": "800.000 个",
+            "sampleTimeS": 1.9999999999999942,
+            "displayedClockS": 2
+          }
+        }
+      },
+      "sampleCounts": {
+        "step": 481,
+        "live": 31,
+        "resetReplay": 121
+      },
+      "reportSha256": "f5ebd203a00e04483dc2d593325bdd48a04946ac2d4058c666b7ce41bd06233d"
+    }
+  },
+  "artifactSha256s": [
+    [
+      15762850035,
+      "sha256:ddd28ef53e9a2a2249ba137f4e1844f07d465466b11d1e9ed6be74b80951247a"
+    ],
+    [
+      15762630518,
+      "sha256:b4496ef708869b75dc7c3aff1f39ea0b8f64adf266a7501aa29759b16bbec9ec"
+    ],
+    [
+      15762017245,
+      "sha256:bde9aee27fb4fba10a381a12857d2eac6c775875bd9ec843c388ce7031992f88"
+    ],
+    [
+      15761352648,
+      "sha256:da057cd13854249ee0207680ad3bf58de7b00793f7e5c42e55981752e87c9d62"
+    ],
+    [
+      15761321999,
+      "sha256:5af25cc37b7710ccd9b988a135a86bbf850c88828dcc44c4cfb71b0d1745a7c7"
+    ],
+    [
+      15759914127,
+      "sha256:30ff8ccc0a22f24f7e7272363263c294ee7cf2f9e31cb45f3470372c5e652e62"
+    ],
+    [
+      15761699859,
+      "sha256:c47e609aa86749b572f3bebe29506766a8d2b704d1fa003d78b6485b8c04bbd0"
+    ],
+    [
+      15763320168,
+      "sha256:9c2acc7a51b290a9e9516e1aa6d73c3b1d61cf8a5af84e1309035959181d9cb0"
+    ]
+  ]
+}

@@ -4,6 +4,14 @@ import { createInitialState, type OpticsParams } from './engine.js';
 type Point = { x: number; y: number };
 export const TIR_WINDOW = { halfWidth: 2.55, halfHeight: 2.42 };
 
+/** CSS-pixel teaching ink follows the actual visible optical lane, not DPR
+ * or user zoom. Preserve the compact minimum without the old UHD ceiling. */
+export function resolveTirInkScale(width:number,height:number,usableWidth=width){
+  if(![width,height,usableWidth].every(Number.isFinite))return {beam:.76,font:.82,detail:1};
+  const beam=Math.max(.76,Math.min(width,height,usableWidth)/650);
+  return {beam,font:Math.max(.82,beam),detail:Math.max(1,beam)};
+}
+
 /** The standalone canvas is already to the left of its inspector. Do not
  * reserve the floating workbench inspector a second time. Keep an isotropic
  * world-to-screen scale; no model coordinates or physical angles change. */
@@ -33,7 +41,7 @@ export function heroBeamStyle(power:number,scale:number,paper:boolean) {
 
 /** A finite viewing window on two half spaces. Feathered decorative tint
  * never adds top/side refracting interfaces or clips the true optical rays. */
-export function drawTirMediumWindow(ctx:CanvasRenderingContext2D,left:number,right:number,top:number,bottom:number,hit:Point,paper:boolean){
+export function drawTirMediumWindow(ctx:CanvasRenderingContext2D,left:number,right:number,top:number,bottom:number,hit:Point,paper:boolean,detail=1,dpr=1){
   if(![left,right,top,bottom,hit.x,hit.y].every(Number.isFinite)||right<=left||top>=hit.y||bottom<=hit.y)return;
   const w=right-left;
   // The reference glass tint is a shallow viewing band. Leave the physical
@@ -67,11 +75,11 @@ export function drawTirMediumWindow(ctx:CanvasRenderingContext2D,left:number,rig
   ctx.fillStyle=lower;
   ctx.beginPath();ctx.moveTo(left,hit.y);ctx.lineTo(right,hit.y);ctx.lineTo(right,tintBottom);ctx.lineTo(left,tintBottom);ctx.closePath();ctx.fill();
   // Only this horizontal line is the actual material interface.
-  ctx.strokeStyle=paper?'#64748b':'rgba(143,212,250,.72)';ctx.lineWidth=1.5;
-  if(!paper){ctx.shadowColor='#78c9ec';ctx.shadowBlur=9;}
+  ctx.strokeStyle=paper?'#64748b':'rgba(143,212,250,.72)';ctx.lineWidth=1.5*detail;
+  if(!paper){ctx.shadowColor='#78c9ec';ctx.shadowBlur=9*detail*dpr;}
   ctx.beginPath();ctx.moveTo(left,hit.y);ctx.lineTo(right,hit.y);ctx.stroke();
   if(!paper){
-    ctx.shadowBlur=0;ctx.strokeStyle='rgba(206,236,255,.36)';ctx.lineWidth=.8;
+    ctx.shadowBlur=0;ctx.strokeStyle='rgba(206,236,255,.36)';ctx.lineWidth=.8*detail;
     ctx.stroke();
   }
   ctx.restore();
@@ -93,7 +101,7 @@ export function heroRayPaintGeometry(from:Point,to:Point,incident:boolean,scale:
 
 /** Real ray centerline and direction, with a soft multiscale warm/cool halo.
  * The tip stays on the ray and the incidence arrow leaves the handle clear. */
-export function drawTirHeroRay(ctx:CanvasRenderingContext2D,from:Point,to:Point,color:string,power:number,incident:boolean,transmitted:boolean,paper:boolean,scale:number){
+export function drawTirHeroRay(ctx:CanvasRenderingContext2D,from:Point,to:Point,color:string,power:number,incident:boolean,transmitted:boolean,paper:boolean,scale:number,dpr=1){
   const style=heroBeamStyle(power,scale,paper),g=heroRayPaintGeometry(from,to,incident,scale);
   if(!style||!g)return;
   ctx.save();ctx.lineCap='round';ctx.strokeStyle=color;ctx.fillStyle=color;
@@ -101,11 +109,11 @@ export function drawTirHeroRay(ctx:CanvasRenderingContext2D,from:Point,to:Point,
   if(!paper){
     // Keep each broad halo faint: the bright, softly blurred core supplies
     // the light, rather than an opaque-looking wide rectangular stripe.
-    ctx.globalAlpha=style.outerAlpha;ctx.lineWidth=style.outerWidth;ctx.shadowColor=color;ctx.shadowBlur=25*scale;ctx.stroke();
-    ctx.shadowBlur=12*scale;ctx.globalAlpha=style.transitionAlpha;ctx.lineWidth=style.transitionWidth;ctx.stroke();
-    ctx.shadowBlur=8*scale;ctx.globalAlpha=style.middleAlpha;ctx.lineWidth=style.middleWidth;ctx.stroke();
-    ctx.shadowBlur=4*scale;ctx.globalAlpha=style.innerAlpha;ctx.lineWidth=style.innerWidth;ctx.stroke();
-    ctx.shadowBlur=13*scale;
+    ctx.globalAlpha=style.outerAlpha;ctx.lineWidth=style.outerWidth;ctx.shadowColor=color;ctx.shadowBlur=25*scale*dpr;ctx.stroke();
+    ctx.shadowBlur=12*scale*dpr;ctx.globalAlpha=style.transitionAlpha;ctx.lineWidth=style.transitionWidth;ctx.stroke();
+    ctx.shadowBlur=8*scale*dpr;ctx.globalAlpha=style.middleAlpha;ctx.lineWidth=style.middleWidth;ctx.stroke();
+    ctx.shadowBlur=4*scale*dpr;ctx.globalAlpha=style.innerAlpha;ctx.lineWidth=style.innerWidth;ctx.stroke();
+    ctx.shadowBlur=13*scale*dpr;
   }
   ctx.lineCap=incident?'round':'butt';
   ctx.globalAlpha=style.coreAlpha;ctx.lineWidth=style.coreWidth;ctx.stroke();
@@ -118,7 +126,7 @@ export function drawTirHeroRay(ctx:CanvasRenderingContext2D,from:Point,to:Point,
   ctx.beginPath();ctx.moveTo(g.tip.x,g.tip.y);ctx.lineTo(g.corner1.x,g.corner1.y);ctx.lineTo(g.corner2.x,g.corner2.y);ctx.closePath();ctx.fill();ctx.restore();
 }
 
-export function drawTirHitRing(ctx:CanvasRenderingContext2D,p:Point,warm:string,paper:boolean,scale:number){
+export function drawTirHitRing(ctx:CanvasRenderingContext2D,p:Point,warm:string,paper:boolean,scale:number,dpr=1){
   ctx.save();
   if(!paper){
     const g=ctx.createRadialGradient(p.x,p.y,3*scale,p.x,p.y,27*scale);
@@ -126,7 +134,7 @@ export function drawTirHitRing(ctx:CanvasRenderingContext2D,p:Point,warm:string,
     ctx.fillStyle=g;ctx.fillRect(p.x-27*scale,p.y-27*scale,54*scale,54*scale);
   }
   ctx.strokeStyle=warm;ctx.lineWidth=2.5*scale;ctx.fillStyle=paper?'#fff':'#14191f';
-  if(!paper){ctx.shadowColor=warm;ctx.shadowBlur=13*scale;}
+  if(!paper){ctx.shadowColor=warm;ctx.shadowBlur=13*scale*dpr;}
   ctx.beginPath();ctx.arc(p.x,p.y,10*scale,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
   ctx.restore();
 }

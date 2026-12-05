@@ -1,0 +1,24 @@
+{
+  "preset": "rlc-damped-decay",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "before": 119,
+  "after": 120,
+  "eligible": 258,
+  "source": "02d6774390a80245cfd14a8591ce3592e941bd80",
+  "product": "9e686c3e001c2ffa7739ccb049c511e2d7d0dc83",
+  "worker": "https://github.com/riyuewuxing/PhysForge/blob/81b78302018c2011ba6eed172338c3a4e93196ff/docs/v4-luna-b-e09-rlc-damped-receipt.md",
+  "refs": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47457595283/artifacts/15906370081",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47458133571/artifacts/15906031220",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47458075397/artifacts/15905346778",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47459221314/artifacts/15906593001"
+  ],
+  "A": "Actual named passive ideal underdamped preset in stock mode. Real waveform and finite energy shown at pause and in generated Story 3. Actually exercised app and offline, not other presets.",
+  "B": "Actual 1024 and UHD views, existing native area corrected from genuine overlapping geometry/title to zero rectangles. 4K main charge ink 18px and font20 vs previous 11. Camera does not change between real stages.",
+  "C": "Independent alpha=1.6 s⁻¹, ωd≈6.118823416, measured T≈1.026861682369s agreeing damped ideal (±4e−11 s) and differs from T0≈.993458827s. At actual t1.966667 passive E_em≈.00186355 J and heat≈1.24813645 J, source zero; verified mono energy, per-frame q/i absolute residual ≤2.3e−10. Stayed in the ideal model presented to school.",
+  "D": "Real original VP9 native 1280×720 decoded 156 frames including 1.9911s true uninterrupted playback, actual 118 changing physics samples, prior physical window used beyond frame. Corrected new live 64 advancing samples natively all values within display rounding and Canvas/readout/plot exactly same timestamps; previous 60/72 mismatches and observed 83.33/50 ms lag retained. No hardware FPS.",
+  "E": "Actual sign reversal and directional arrow retained; true monochrome SVG unchanged and visually looked at with actual q and currents; transparent density controls readable. Not external printer.",
+  "F": "True resistor .8→1 and revised Td, real Step/Reset and exact online layers, scope J/J and C/A true curves with measured timestamps and units. Actual 6 offline trusted steps to .1s and no network. Supported Canvas only, not mobile/real hardware.",
+  "G": "Only exact stock Story camera, pub guard and local modeled underdamped unit label/formula; no solver/energy clock changes, neighboring modes retained, independent E09 over damped not promoted."
+}

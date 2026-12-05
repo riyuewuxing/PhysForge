@@ -1,0 +1,50 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-dynamic-equilibrium",
+  "preset": "hinged-rod-compression-tension",
+  "before": 83,
+  "after": 84,
+  "eligible": 258,
+  "remaining": 174,
+  "isolated": "8d7e04cfc85fe58d47221724fc0026270b786c76",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47423617870/artifacts/15888657725",
+    "Live browser stock α=30°, β=60°, C=+9.80 N, T=16.9741 N. Actual drag β=106° C=−7.77719 N, manually held through real Step; return with physical pose restored. Selector identity may be blank after intentional intermediate Story params; no claimed hidden preset."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847759603",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47423617870/artifacts/15888657725",
+    "Four authentic direct/native desktop sizes × two themes, original projector golds retained. Actual 1024 native classroom Story 5/6 has distinct formula, title, force arrows and construction; no false hardware claim."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847759603",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47423617870/artifacts/15888657725",
+    "Weightless two-force rod, D=sin(α+β)>0, C=mg cosβ/D, rope tension positive; force and moment checks, sign at β90° is valid zero rod load only. Singular/infeasible beyond valid parameter range is not a measurement."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847759603",
+    "Genuine 297-frame VP9 contains actual direction change, only scoped inspected PTS 8.000–9.160 s used here. It is a continuous quasistatic control demonstration through compression to tension, neither a physical rod trajectory nor full demonstration cycle. Held formula/force values exact; scheduled moving formula telemetry is throttled."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47423617870/artifacts/15888657725",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425698205/artifacts/15889383684",
+    "Native download verified SHA. Actual SVG lines |C| solid and T dashed with sample key, same 358 true vertices and real intersection. Root directly reviewed original paper near-crossing raster and byte-equivalence of five unrelated SVGs."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847759603",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47423617870/artifacts/15888657725",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424721752/artifacts/15887979423",
+    "Trusted angle handle and Step, instrument expand, independently swapped N to ° and N axes; native times t=7/60 with 8 samples, SVG, file animations and direct file layer toggles. Exact raster restoring despite real layer differences."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424721752/artifacts/15887979423",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47425698205/artifacts/15889383684",
+    "Only exact stock worksheet production path changed, no solver, App, shared UI or plot. Old original file 2,156,181 bytes in genuine disconnected origin with exposed controls; no false physical print/hardware/BYOK/final L3."
+  ],
+  "raw": {
+    "printZip": "3af87144e2dbd1ddd520e3dfb32bc169577e714ece05783691ec9ea2f929bca1",
+    "printSvg": "c54eb458c88d9e4e3cac80fc99932eac9e97cec44c71a999865057a9fb0dac3b",
+    "fileLayerZip": "af4b325982442420fa0871bc8a132b4e9cb9007c7efaccf77ec0aa29f76659c2",
+    "solMotionWebm": "a0149b8417f7a922ee5e3661e56b4a3b1bc4b03c4781499a2314c3741a4b7daa"
+  }
+}

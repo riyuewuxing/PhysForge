@@ -1,0 +1,51 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "wave-vibration-coupling",
+  "preset": "transverse-slope-rule",
+  "eligible": 258,
+  "before": 78,
+  "after": 79,
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47413324333/artifacts/15881679555",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416855504/artifacts/15884097147",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417325580/artifacts/15883763112",
+    "Actual studio and direct speech distinct from native generated 1/13 Story. Real four-click return retained exact wave and named ID at 1280 and UHD."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47274316232/artifacts/15812252774",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47413324333/artifacts/15881679555",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47418160734/artifacts/15884418679",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416855504/artifacts/15884097147",
+    "1280/1920/2560/UHD real direct/Story representative. 2560 current originals retained on red harness: legacy assertion expected automatic only at widths >=3840, contradicting preceding correct intermediate automatic assertion. Root independently replayed the saved measurements against actual PNG hashes, measured both endpoints and no card hit, equality of true paused state, and visually inspected both. No assertion about 2560 exit, which the red runner did not reach."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47415516675/artifacts/15885160862",
+    "Stock right-moving .8 Hz λ 2.4 m, c 1.92 m/s. v_y=-c∂xy, actual probe positive and negative crossings, measured real spatial/time curves. True .05 s substituted positive slope 1.352 and v_y−2.596, matching real native data with 1→4 samples."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47274316232/artifacts/15812252774",
+    "Root independently CRC verified and ffprobe decoded 183 actual 1280×720 VP8 frames, 181 active. Reviewed a montage derived from real video; true probe moves and genuine history grows consistently over t .0041667→1.5291667 > full 1.25s period, maximum active PTS gap .055s. Video is actual Canvas, not claimed to show DOM formula."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416855504/artifacts/15884097147",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47418160734/artifacts/15884418679",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417325623/artifacts/15885258227",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417325580/artifacts/15883763112",
+    "Root reviewed all new actual Story, final SVG and file-origin images, as well as true video. Formula no longer covers cyan or ghost wave; final print/file labels (including 0) do not encroach on true waveform and axes. Stock-only."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416414406/artifacts/15884491789",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47415516675/artifacts/15885160862",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416981328/artifacts/15885001400",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416855504/artifacts/15884097147",
+    "Trusted Play, Step/Reset, direction and probe control, independent dual-axis channels, genuine Ghost off/on restoration, ruler λ=2.400 m true measurement, camera pan/zoom/reset, wavefront reference/Ground, genuine SVG, real user JSON→file, offline trusted frequency and exact reset. File-only last label adjustment verified exact geometry."
+  ],
+  "G": "No wave physics, phase, clocks or axes altered. Shared exact no-op Story identity does not invent a named preset after changed custom inputs. Final all-model L3 and real device/BYOK not claimed.",
+  "sourceReceipts": {
+    "owner": "fef026018858e8595af3b52d0b7b5a816b7101bd",
+    "continuousZIP": "405cee562d3620ede3c508246b655571d4556bc954831631d4c38aac94530835",
+    "continuousVP8": "39d0c5ee441e602690b3e6591075870ee4d4cd98d6af9c0f17a727156106f871",
+    "intermediateZIP": "b6f70d427702cf641b084e52408d9e1be7881daa6311b19d8851af34efab4c8c"
+  }
+}

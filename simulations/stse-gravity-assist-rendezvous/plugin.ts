@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, drawGlowVectorArrow, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { gravityAssistPresets } from './presets.js';
 import {
   checkInvariants,
@@ -30,9 +30,10 @@ const paramSchema: readonly ParamFieldSpec<GravityAssistRendezvousParams>[] = [
       { value: 'leading', label: '前侧初始偏置' }
     ]
   },
-  { key: 'muPlanet', kind: 'number', label: '行星引力参数 μ_p', defaultValue: 0.16, min: 0.05, max: 0.4, step: 0.02 },
+  // Keep preset values and two-decimal direct edits on the native range lattice.
+  { key: 'muPlanet', kind: 'number', label: '行星引力参数 μ_p', defaultValue: 0.16, min: 0.05, max: 0.4, step: 0.01 },
   { key: 'planetOrbitRadius', kind: 'number', label: '行星轨道半径 r_p', defaultValue: 5.0, min: 2.0, max: 8.0, step: 0.5 },
-  { key: 'impactParam', kind: 'number', label: '初始横向偏置 b', defaultValue: 0.38, min: 0.15, max: 1.2, step: 0.04 },
+  { key: 'impactParam', kind: 'number', label: '初始横向偏置 b', defaultValue: 0.38, min: 0.15, max: 1.2, step: 0.01 },
   {
     key: 'rendezvousBurn',
     kind: 'select',
@@ -134,6 +135,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const trace=state.trail.map(q=>({x:relative?q.x-q.px:q.x,y:relative?q.y-q.py:q.y}));
     const body=relative?{x:0,y:0}:state.planetPos;
     const craft=relative?{x:state.pos.x-state.planetPos.x,y:state.pos.y-state.planetPos.y}:state.pos;
+    if (state.trail.at(-1)?.t !== state.t) trace.push(craft);
     const points=[...trace,body,craft,{x:0,y:0}];
     const minX=Math.min(...points.map(q=>q.x),relative?0:-1)-.5,maxX=Math.max(...points.map(q=>q.x),relative?0:1)+.5;
     const minY=Math.min(...points.map(q=>q.y),relative?0:-1)-.55,maxY=Math.max(...points.map(q=>q.y),relative?0:1)+.55;
@@ -155,34 +157,107 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const muted=paper?'#64748b':'#94a3b8',traceColor=paper?'#0369a1':'#38bdf8',targetColor=paper?'#15803d':'#4ade80';
     const relative=params.mode==='gravity-assist'&&viewport.observationFrameId==='planet-frame';
     const labels:CanvasLabel[]=[];
+    const size=Math.max(12,Math.min(25,viewport.height*.016));
+    const weight=Math.max(2,Math.min(6,viewport.height*.003));
+    const font=size+'px system-ui, "Noto Sans CJK SC", sans-serif';
+    // Scale real classroom entity labels separately from the fixed readout lane.
+    // Compact rendering and the actual world geometry remain unchanged.
+    const entityMark=classroomMarkScale(viewport.width,viewport.height);
+    const entitySize=Math.round(size*entityMark);
+    const entityFont=entityMark>1?entitySize+'px system-ui, "Noto Sans CJK SC", sans-serif':font;
+    const obstacles:LabelObstacle[]=[];
+    const storyOrbitClearance=params.mode==='rendezvous'&&(viewport as typeof viewport & {orbitProgradeStoryClearance?: boolean}).orbitProgradeStoryClearance===true;
+    const reserveOpticalInk=entityMark>1||storyOrbitClearance;
+    const reserveSegment=(a:{x:number;y:number},b:{x:number;y:number},padding:number)=>{
+      const n=Math.max(1,Math.min(24,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/Math.max(8,padding))));
+      for(let i=0;i<=n;i++)obstacles.push({x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n,width:padding*2,height:padding*2});
+    };
+    const clearance=Math.max(17,size*1.4);
     ctx.save();
     if(params.mode==='rendezvous'){
       const c=m.toScreen(0,0);
-      ctx.strokeStyle=muted;ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(c.x,c.y,m.len(1),0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      const targetOrbitRadius=m.len(1);
+      ctx.strokeStyle=muted;ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(c.x,c.y,targetOrbitRadius,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      if(reserveOpticalInk){
+        // The faint dashed reference orbit is real classroom geometry too.
+        // Keep label glyphs off the ring without changing its center/radius.
+        const n=Math.min(384,Math.max(32,Math.ceil(2*Math.PI*targetOrbitRadius/7)));
+        for(let i=0;i<n;i++){
+          const a=2*Math.PI*i/n;
+          obstacles.push({x:c.x+targetOrbitRadius*Math.cos(a),y:c.y+targetOrbitRadius*Math.sin(a),width:10,height:10});
+        }
+      }
       ctx.fillStyle=paper?'#b45309':'#fbbf24';ctx.beginPath();ctx.arc(c.x,c.y,Math.max(4,m.len(.07)),0,Math.PI*2);ctx.fill();
       labels.push({id:'central',x:c.x,y:c.y+17,text:'中心体（符号）',color:muted,font:'12px ui-sans-serif, system-ui'});
     }
-    ctx.strokeStyle=traceColor;ctx.lineWidth=2;ctx.beginPath();
+    // Every stored point is real, and the moving frame uses the planet
+    // position of that point's own instant. Append the actual current endpoint.
+    const body=m.toScreen(state.planetPos.x,state.planetPos.y),craft=m.toScreen(state.pos.x,state.pos.y);
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+    // Only the recent screen-space segments are near the current probe label.
+    // Reserve their actual painted locations, not a second/modified trajectory.
+    const latestTrail: {x:number;y:number}[]=[];
+    let previousPaintedTrail:{x:number;y:number}|undefined;
     state.trail.forEach((q,i)=>{
-      // The host translates by the CURRENT origin. Add that origin back after
-      // transforming each historical point by its OWN historical planet location.
       const pt=relative?m.toScreen(q.x-q.px+state.planetPos.x,q.y-q.py+state.planetPos.y):m.toScreen(q.x,q.y);
       if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);
-    });ctx.stroke();
-    const body=m.toScreen(state.planetPos.x,state.planetPos.y),craft=m.toScreen(state.pos.x,state.pos.y);
+      if(reserveOpticalInk&&i>=state.trail.length-24)latestTrail.push(pt);
+      if(storyOrbitClearance&&previousPaintedTrail&&Math.min(Math.hypot(pt.x-body.x,pt.y-body.y),Math.hypot(previousPaintedTrail.x-body.x,previousPaintedTrail.y-body.y))<96){
+        reserveSegment(previousPaintedTrail,pt,Math.max(6,weight*1.35));
+      }
+      previousPaintedTrail=pt;
+    });
+    ctx.lineTo(craft.x,craft.y);
+    if(reserveOpticalInk){
+      latestTrail.push(craft);
+      for(let i=1;i<latestTrail.length;i++)
+        reserveSegment(latestTrail[i-1]!,latestTrail[i]!,Math.max(6,weight*1.35));
+    }
+    ctx.strokeStyle=traceColor;ctx.lineWidth=weight*2.15;ctx.globalAlpha=paper?.13:.22;ctx.stroke();
+    ctx.lineWidth=weight;ctx.globalAlpha=1;ctx.stroke();
+
+    const bodyRadius=Math.max(5,Math.min(size*.9,m.len(.065)));
+    const probeRadius=Math.max(5,size*.39);
     ctx.fillStyle=params.mode==='rendezvous'?targetColor:(paper?'#b45309':'#f59e0b');
-    ctx.beginPath();ctx.arc(body.x,body.y,Math.max(4,m.len(.065)),0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle=traceColor;ctx.lineWidth=2;ctx.beginPath();ctx.arc(craft.x,craft.y,Math.max(3,m.len(.045)),0,Math.PI*2);ctx.stroke();
+    ctx.beginPath();ctx.arc(body.x,body.y,bodyRadius,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=traceColor;ctx.fillStyle=paper?'#e0f2fe':'#0d1a2b';ctx.lineWidth=weight;
+    ctx.beginPath();ctx.arc(craft.x,craft.y,probeRadius,0,Math.PI*2);ctx.fill();ctx.stroke();
+
+    // All velocity arrows use the same normalized display interval, rather
+    // than normalizing each vector to the same screen length.
+    const velocity=relative?{x:state.vel.x-state.planetVel.x,y:state.vel.y-state.planetVel.y}:state.vel;
+    const velocityHue=paper?'#9a3412':'#fcd34d';
+    const tip=m.toScreen(state.pos.x+.42*velocity.x,state.pos.y+.42*velocity.y);
+    const arrowLength=Math.hypot(tip.x-craft.x,tip.y-craft.y);
+    if(arrowLength>probeRadius*1.8){
+      drawGlowVectorArrow(ctx,craft.x,craft.y,tip.x,tip.y,velocityHue,Math.max(1.8,weight*.8),Math.min(size*.8,arrowLength*.27));
+      labels.push({id:'velocity',x:tip.x,y:tip.y-clearance,text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity.x,velocity.y).toFixed(3),color:velocityHue,font:entityFont});
+      if(reserveOpticalInk)reserveSegment(craft,tip,Math.max(6,weight*1.35));
+    }
+    if(reserveOpticalInk){
+      obstacles.push({x:body.x,y:body.y,width:2*(bodyRadius+5),height:2*(bodyRadius+5)});
+      obstacles.push({x:craft.x,y:craft.y,width:2*(probeRadius+5),height:2*(probeRadius+5)});
+    }
+    const entityClearance=entityMark>1?Math.max(clearance,entitySize*1.4):clearance;
+    const central=m.toScreen(0,0),dx=body.x-central.x,dy=body.y-central.y;
+    const orbitRadius=Math.hypot(dx,dy);
+    const bodyCaption=storyOrbitClearance&&orbitRadius>0?
+      {x:body.x+(bodyRadius+entityClearance+8)*dx/orbitRadius,y:body.y+(bodyRadius+entityClearance+8)*dy/orbitRadius}:
+      {x:body.x,y:body.y-bodyRadius-entityClearance*.6};
     labels.push(
-      {id:'body',x:body.x,y:body.y-18,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:ink,font:'13px ui-sans-serif, system-ui'},
-      {id:'craft',x:craft.x,y:craft.y+18,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font:'13px ui-sans-serif, system-ui'}
+      {id:'body',x:bodyCaption.x,y:bodyCaption.y,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:ink,font:entityFont},
+      {id:'craft',x:craft.x,y:craft.y+probeRadius+entityClearance*.6,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font:entityFont}
     );
     // Headers are screen anchors, not world-space data.
     const title=params.mode==='rendezvous'?'中心体惯性系 · 归一化相位比较（非对接）':relative?'行星平移系 · 局部二体近似':'局部惯性系 · 匀速平移行星、忽略太阳引力';
     const line=params.mode==='rendezvous'?'目标领先角 '+(state.targetAngleRad-state.chaserAngleRad).toFixed(3)+' rad': '比动能变化 '+(state.helioEnergyCurrent-state.helioEnergyInitial).toFixed(4)+'；等效速率残差 '+state.planetFrameSpeedRelErr.toExponential(2);
-    ctx.fillStyle=ink;ctx.font='bold 14px ui-sans-serif, system-ui';ctx.textAlign='center';ctx.fillText(title,viewport.width*.5,49);
-    ctx.fillStyle=muted;ctx.font='12px ui-sans-serif, system-ui';ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,viewport.width*.5,68);
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    const safe=viewport.presentationReadoutArea;
+    const mid=safe?(safe.left+safe.right)/2:viewport.width*.5;
+    const top=Math.max(12,safe?.top??12);
+    const width=Math.max(120,(safe?safe.right-safe.left:viewport.width)-24);
+    ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+size,width);
+    ctx.fillStyle=muted;ctx.font=font;ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,mid,top+size*2.3,width);
+    resolveAndDrawLabels(ctx,labels.map(label=>({...label,height:Math.max(22,Math.ceil((label.font===entityFont&&entityMark>1?entitySize:size)*1.25))})),viewport.width,viewport.height,obstacles);ctx.restore();
   },
   formatFormulas: (state, params) => params.mode==='gravity-assist'?[
     {id:'slingshot-rendezvous',label:'局部二体近似 · 参考系速度变换',latex:'\\mathbf{v}_{\\rm local}=\\mathbf{V}_{p}+\\mathbf{v}_{\\rm rel}',substitutedLatex:'\\Delta K_{\\rm local}='+ (state.helioEnergyCurrent-state.helioEnergyInitial).toFixed(4)},

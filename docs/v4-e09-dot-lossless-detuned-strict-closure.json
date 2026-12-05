@@ -1,0 +1,44 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "lc-lossless-detuned",
+  "prior": "3ee77f67b81fb87aab3668d16de768ec3019f40b",
+  "verifiedExactNarrowStage": "100dc10583220adf06126bcd944bb999ee3e7ad6",
+  "verifiedModelBlobs": [
+    {
+      "path": "simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts",
+      "sha": "cd39f6518b76141467ff715eac6c03e18b0d4e17"
+    },
+    {
+      "path": "simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.test.ts",
+      "sha": "79d5aa15d4eda054f2b19af113a5f14970d00ed8"
+    },
+    {
+      "path": "simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.ts",
+      "sha": "e08b2eb741cf15ce4752b0800e00c2900464ba71"
+    },
+    {
+      "path": "simulations/em-lc-rlc-oscillation/plugin.ts",
+      "sha": "0b27cf76c55488a5d94c46503da1eb5e8b851ab7"
+    }
+  ],
+  "agentReceipt": "https://github.com/riyuewuxing/PhysForge/blob/65efd8bf7e082c791f3923d0a3d411db3bdac45e/docs/v4-luna-b-e09-lossless-detuned-receipt.md",
+  "artifacts": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474146741/artifacts/15912704514",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474581006/artifacts/15912947757",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474775652/artifacts/15914140128",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474785365/artifacts/15913456428",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474487177/artifacts/15913216980",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47475348185/artifacts/15913906897",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47475348185/artifacts/15913551501"
+  ],
+  "gates": {
+    "A": "R=0, L=.25 H, C=.1 F, U_m=10 V, ω=4 rad/s with zero initial state; the natural mode persists, no attracting steady state.",
+    "B": "True generated Story8 1024/1920/UHD; later scoped 1024 ordinary and Story8 raw images show clear circuit, right axes and total-energy indicator; compact occlusion history retained.",
+    "C": "Reference signed ΔX −1.500Ω, particular peak 6.667A, phase −π/2; distinguish instantaneous current and source/heat accounting; real A/V separate and J/J share axis.",
+    "D": "Native VP9 197 actual 1280x720 frames, 7.88s including controls / 3.0285s actual active. Actual near cancellation q~.027C with i≈−3.749A, multiple reversals, representative cycles; 48 refreshed live Canvas/readout/plot samples share timestamp, fixed early shot after hold.",
+    "E": "Exact forced-plus-free analytic curve; actual .05 s q=.049419 C, i=+1.953593 A while standalone particular i≈−1.324462 A. Actual zero Joule heat, finite signed source-work conservation. No claim long-run asymptotic amplitude.",
+    "F": "True 4→8→4 rad/s rail and original native layer/raster restoration. Genuine native SVG and current sign/energy shown; only output typography updated after previously sealed worksheet.",
+    "G": "Latest true Web and offline file visual native proofs, zero HTTP; measurable minimum target stroke clearance after allowance 2.0795 CSS px online and 4.7267 offline; no device, real BYOK, or global L3."
+  }
+}

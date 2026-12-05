@@ -1,0 +1,61 @@
+name: V4 UI reference replica Sol R1
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-ui-reference-sol-r1.yml'
+      - 'scripts/ui-reference-sol-r1.mjs'
+      - 'apps/web/src/index.css'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'apps/web/src/App.tsx'
+      - 'simulations/exp-mechanics-error-lab/**'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  native-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Build exact current web
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/ui-reference-sol-r1
+          pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner-only CJK and native Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Native source image metrics, shell ratios, flagships and X01
+        run: |
+          node --check scripts/ui-reference-sol-r1.mjs
+          node scripts/ui-reference-sol-r1.mjs
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-ui-reference-sol-r1-${{ github.sha }}
+          path: artifacts/ui-reference-sol-r1/
+          if-no-files-found: error
+          retention-days: 14

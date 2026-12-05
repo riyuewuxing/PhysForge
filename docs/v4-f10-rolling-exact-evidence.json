@@ -1,0 +1,231 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47070928967/artifacts/15700309601",
+  "archiveSha256": "6cef23d7efb84fc834fc11ea4a717506e8a28f67e8d5b61a465a33191513fd84",
+  "reportSha256": "c5386166c15f8c4c549528ca94a4534f09ac8f5117463e39c6c50004984b4cce",
+  "scope": "three educational rolling defaults and one fullscreen viewport; all event screenshot hashes and full report link; not continuous visual sign-off",
+  "source": "b06abc691bfd8d0134655c67e7769e8c726297f6",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.36",
+  "rows": {
+    "solid-sphere-slip-to-roll": {
+      "theory": {
+        "lockS": 0.8163265306122448,
+        "returnS": null,
+        "reversalS": null,
+        "lockVelocity": 5
+      },
+      "frames": {
+        "before-lock": {
+          "t": 0.6999999999999987,
+          "x": 4.299750000000007,
+          "v": 5.285000000000068,
+          "omega": 35.72916666666667,
+          "u": 0.9975000000000671,
+          "f": -4.9,
+          "heat": 13.715712499999965,
+          "mode": "slipping",
+          "viewBounds": {
+            "left": 150.086592178771,
+            "right": 958.9134078212289,
+            "top": 90,
+            "bottom": 725
+          }
+        },
+        "after-lock": {
+          "t": 0.8499999999999982,
+          "x": 5.066326530612259,
+          "v": 5.0000000000000595,
+          "omega": 41.66666666666716,
+          "u": 0,
+          "f": 0,
+          "heat": 14.000000000000002,
+          "mode": "pure-rolling",
+          "viewBounds": {
+            "left": 150.086592178771,
+            "right": 958.9134078212289,
+            "top": 90,
+            "bottom": 725
+          }
+        },
+        "sustained-roll": {
+          "t": 1.4499999999999962,
+          "x": 8.066326530612344,
+          "v": 5.0000000000000595,
+          "omega": 41.66666666666716,
+          "u": 0,
+          "f": 0,
+          "heat": 14.000000000000002,
+          "mode": "pure-rolling",
+          "viewBounds": {
+            "left": 150.086592178771,
+            "right": 958.9134078212289,
+            "top": 90,
+            "bottom": 725
+          }
+        }
+      }
+    },
+    "bowling-backspin-return": {
+      "theory": {
+        "lockS": 1.7881438289601554,
+        "returnS": 3.7388461878257795,
+        "reversalS": 1.3605442176870748,
+        "lockVelocity": -1.2571428571428571
+      },
+      "frames": {
+        "before-reversal": {
+          "t": 1.2458333333333302,
+          "x": 2.7017453125000266,
+          "v": 0.33725000000001415,
+          "omega": -43.69270833333418,
+          "u": 5.5803750000001155,
+          "f": -5.88,
+          "heat": 87.83411853124963,
+          "mode": "slipping",
+          "viewBounds": {
+            "left": 150.086592178771,
+            "right": 958.9134078212289,
+            "top": 90,
+            "bottom": 725
+          }
+        },
+        "after-reversal": {
+          "t": 1.3958333333333297,
+          "x": 2.7192578125000306,
+          "v": -0.10374999999998581,
+          "omega": -34.505208333334096,
+          "u": 4.036875000000106,
+          "f": -5.88,
+          "heat": 92.07532578124975,
+          "mode": "slipping",
+          "viewBounds": {
+            "left": 150.086592178771,
+            "right": 958.9134078212289,
+            "top": 90,
+            "bottom": 725
+          }
+        },
+        "before-lock": {
+          "t": 1.6624999999999954,
+          "x": 2.5870578125000367,
+          "v": -0.887749999999985,
+          "omega": -18.171875000000806,
+          "u": 1.292875000000112,
+          "f": -5.88,
+          "heat": 96.25384978124991,
+          "mode": "slipping",
+          "viewBounds": {
+            "left": 150.086592178771,
+            "right": 958.9134078212289,
+            "top": 90,
+            "bottom": 725
+          }
+        },
+        "after-lock": {
+          "t": 1.8291666666666615,
+          "x": 2.400739969457208,
+          "v": -1.257142857142875,
+          "omega": -10.476190476190625,
+          "u": 0,
+          "f": 0,
+          "heat": 96.73142857142857,
+          "mode": "pure-rolling",
+          "viewBounds": {
+            "left": 150.086592178771,
+            "right": 958.9134078212289,
+            "top": 90,
+            "bottom": 725
+          }
+        },
+        "before-return": {
+          "t": 3.6125000000000744,
+          "x": 0.15883520755241454,
+          "v": -1.257142857142875,
+          "omega": -10.476190476190625,
+          "u": 0,
+          "f": 0,
+          "heat": 96.73142857142857,
+          "mode": "pure-rolling",
+          "viewBounds": {
+            "left": 150.086592178771,
+            "right": 958.9134078212289,
+            "top": 90,
+            "bottom": 725
+          }
+        },
+        "after-return": {
+          "t": 3.7791666666667494,
+          "x": -0.05068860197139809,
+          "v": -1.257142857142875,
+          "omega": -10.476190476190625,
+          "u": 0,
+          "f": 0,
+          "heat": 96.73142857142857,
+          "mode": "pure-rolling",
+          "viewBounds": {
+            "left": 150.086592178771,
+            "right": 958.9134078212289,
+            "top": 90,
+            "bottom": 725
+          }
+        }
+      }
+    },
+    "four-rigid-bodies-incline-race": {
+      "theory": null,
+      "frames": {
+        "late-race": {
+          "t": 2.1125,
+          "raceExtent": 8,
+          "distance": {
+            "solid-sphere": 6.601000094924439,
+            "solid-cylinder": 6.160933421929475,
+            "hollow-sphere": 5.544840079736528,
+            "thin-ring": 4.620700066447107
+          },
+          "viewBounds": {
+            "left": 252.87500000000006,
+            "right": 856.125,
+            "top": 90,
+            "bottom": 725
+          }
+        },
+        "growing-track": {
+          "t": 3.6125000000000744,
+          "raceExtent": 19.303320224369134,
+          "distance": {
+            "solid-sphere": 19.303320224369134,
+            "solid-cylinder": 18.01643220941119,
+            "hollow-sphere": 16.214788988470072,
+            "thin-ring": 13.512324157058393
+          },
+          "viewBounds": {
+            "left": 252.87500000000006,
+            "right": 856.125,
+            "top": 90,
+            "bottom": 725
+          }
+        }
+      }
+    }
+  },
+  "photos": {
+    "solid-sphere-slip-to-roll-before-lock.png": "471ecbdbcfb49a20a0ec510922835f8e40c37cde154d8b2c0afc2cd904d60b57",
+    "solid-sphere-slip-to-roll-after-lock.png": "8a3200dfc75e2992bc0327ad235629e0f68a0e9d7d15cdd67337680c49149510",
+    "solid-sphere-slip-to-roll-sustained-roll.png": "200e811fa8d7134530817a0e4885fe06850cee4379d160f571371a26b4f6f152",
+    "bowling-backspin-return-before-reversal.png": "838c25ec68595afac119d1c55586adb7b499e3bb4e597840f1af6f40c69cdfef",
+    "bowling-backspin-return-after-reversal.png": "708ec8f3e53557ea1c6bebf2a86c66024257e741b3727231ffd3df4939e0b9e1",
+    "bowling-backspin-return-before-lock.png": "7471b074b7979f1fb7c390824e07a9d7c61936ddbb81cf0a19e73dc1c428b05d",
+    "bowling-backspin-return-after-lock.png": "b0aaa69ca561a10c0583de15f1800c6ed835a3b6cb721d88e738ccdc66beb4ab",
+    "bowling-backspin-return-before-return.png": "48755aae4c3c379179c29c261ce2f8d22cf447bab92bf8dd5fad4bcdf8aa040a",
+    "bowling-backspin-return-after-return.png": "4ffe5928e27d83a86d973bbc9740369949db8f3937621f665ca335b2377ba1ab",
+    "four-rigid-bodies-incline-race-late-race.png": "997a84028afe4cea583d64377c6be27df2fa8d91e33526c7ac96622370096c7d",
+    "four-rigid-bodies-incline-race-growing-track.png": "c5d56eb63661c5c11e53d1707629c11a6d6794b9439ee1c0da3329132aa1a75c"
+  }
+}

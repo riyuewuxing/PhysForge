@@ -1,4 +1,4 @@
-import { createWorldMapper,defineSimulationPlugin,resolveAndDrawLabels,type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale,createWorldMapper,defineSimulationPlugin,resolveAndDrawLabels,type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { collisionRecoilPresets } from './presets.js';
 import { checkInvariants,computeObservables,createInitialState,stepCollisionRecoil,type CollisionRecoilParams,type CollisionRecoilState } from './engine.js';
 import { collisionDiagram,collisionForceVectors,collisionInitialView,fitCollisionViewport,collisionBoundsFit,type CollisionRole } from './diagram.js';
@@ -62,15 +62,15 @@ export const mechCollisionRecoilPlugin=Object.assign(defineSimulationPlugin<Coll
       ...(s.impact&&p.mode==='collision-2d-oblique'?[{id:'dot',label:'碰后速度内积（非零速度正交条件）',latex:'\\mathbf v_1\\cdot\\mathbf v_2',substitutedLatex:o.vDotProduct!.toFixed(6)+'\\,\\mathrm{m^2/s^2}'}]:[])];
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
-    const m=createWorldMapper(vp),d=collisionDiagram(s,p),paper=vp.theme==='projector';
+    const m=createWorldMapper(vp),d=collisionDiagram(s,p),paper=vp.theme==='projector',mark=classroomMarkScale(vp.width,vp.height),fontPx=Math.round(13*mark);
     const palette:Record<CollisionRole,string>=paper?{track:'#64748b',body1:'#0369a1',body2:'#be185d',block:'#92400e',boat:'#0369a1',person:'#be185d',velocity1:'#0369a1',velocity2:'#be185d',p1:'#0369a1',p2:'#be185d',total:'#166534',axis:'#475569',ink:'#0f172a',guide:'#64748b',event:'#b45309',ghost:'#94a3b8',force:'#9d174d',heat:'#b45309',cm:'#be185d'}:{track:'#64748b',body1:'#38bdf8',body2:'#f472b6',block:'#d97706',boat:'#38bdf8',person:'#f472b6',velocity1:'#38bdf8',velocity2:'#f472b6',p1:'#38bdf8',p2:'#f472b6',total:'#4ade80',axis:'#cbd5e1',ink:'#e2e8f0',guide:'#94a3b8',event:'#fbbf24',ghost:'#64748b',force:'#c4b5fd',heat:'#fbbf24',cm:'#fb7185'};
     const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string}>=[];
     for(const [i,{primitive:q,role,layer}] of d.items.entries()){
       if(layer!=='always'&&!layers.has(layer))continue;
-      const color=palette[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=role==='heat'?3.3:role==='person'?2.4:1.7;
+      const color=palette[role];ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=(role==='heat'?3.3:role==='person'?2.4:1.7)*mark;
       if(q.kind==='line'||q.kind==='arrow'){
         const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
-        if(q.kind==='arrow'){const ang=Math.atan2(b.y-a.y,b.x-a.x);if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-8*Math.cos(ang-.4),b.y-8*Math.sin(ang-.4));ctx.lineTo(b.x-8*Math.cos(ang+.4),b.y-8*Math.sin(ang+.4));ctx.closePath();ctx.fill();}if(q.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*14,y:(a.y+b.y)/2-Math.cos(ang)*14,text:q.label,color,font:'bold 13px sans-serif'});}
+        if(q.kind==='arrow'){const ang=Math.atan2(b.y-a.y,b.x-a.x);if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-8*Math.cos(ang-.4),b.y-8*Math.sin(ang-.4));ctx.lineTo(b.x-8*Math.cos(ang+.4),b.y-8*Math.sin(ang+.4));ctx.closePath();ctx.fill();}if(q.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*14,y:(a.y+b.y)/2-Math.cos(ang)*14,text:q.label,color,font:'bold '+fontPx+'px sans-serif'});}
       }else if(q.kind==='circle'){
         const c=m.toScreen(q.cx,q.cy),r=m.len(q.r),rr=q.fill?Math.max(role==='body1'&&p.mode==='bullet-block'?3:1,r):r;
         ctx.setLineDash(q.dashed?[5,4]:[]);
@@ -82,10 +82,10 @@ export const mechCollisionRecoilPlugin=Object.assign(defineSimulationPlugin<Coll
       }else if(q.kind==='polyline'){
         const pts=q.points.map(pt=>m.toScreen(pt.x,pt.y));ctx.beginPath();pts.forEach((a,j)=>j===0?ctx.moveTo(a.x,a.y):ctx.lineTo(a.x,a.y));if(q.closed)ctx.closePath();
         if(role==='boat'){ctx.fillStyle=paper?'#bfdbfe':'#075985';ctx.fill();}ctx.stroke();
-      }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});}
+      }else if(q.kind==='text'){const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:fontPx+'px sans-serif'});}
       ctx.restore();
     }
-    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height),vp.width,vp.height);
+    resolveAndDrawLabels(ctx,labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height),vp.width,vp.height,vp.hostLabelObstacles??[]);
   }
 }),{fitCollisionViewport,collisionBoundsFit});
 export default mechCollisionRecoilPlugin;

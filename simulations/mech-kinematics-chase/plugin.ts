@@ -34,7 +34,7 @@ const paramSchema: readonly ParamFieldSpec<KinematicsChaseParams>[] = [
 /** View extent is an explicitly labelled ten-second teaching horizon, not a physics limit. */
 function teachingExtent(p:KinematicsChaseParams):number {
   const q=stepKinematicsChase(createInitialState(p),p,10).nextState;
-  return Math.max(30,q.xA,q.xB,p.xB0)*1.12;
+  return Math.max(30,q.xA,q.xB,p.xB0)*1.04;
 }
 /** Only the horizontal coordinate represents physical displacement. The two
  * schematic lanes expand with the displayed range to remain legible as the
@@ -42,7 +42,7 @@ function teachingExtent(p:KinematicsChaseParams):number {
 export function chaseSceneLayout(s:KinematicsChaseState,p:KinematicsChaseParams){
   const extent=teachingExtent(p),range=Math.max(extent,s.xA,s.xB);
   const lane=range*.085;
-  return {extent,lane,minX:-extent*.08,maxX:range*1.04,minY:-lane*2,maxY:lane*2.25};
+  return {extent,lane,minX:-extent*.02,maxX:range*1.02,minY:-lane*2,maxY:lane*2.25};
 }
 export interface ChaseSafeRect {left:number;right:number;top:number;bottom:number}
 export function chaseSafeRect(width:number,height:number,occlusion?:{right?:number;bottom?:number;top?:number}):ChaseSafeRect{
@@ -50,19 +50,22 @@ export function chaseSafeRect(width:number,height:number,occlusion?:{right?:numb
     top:Math.max(20,occlusion?.top??0),bottom:Math.min(height-20,occlusion?.bottom??Infinity)};
 }
 function carText(x:number,v:number){return 'x='+x.toFixed(2)+' m · v='+v.toFixed(2)+' m/s';}
-function chaseLabelPadding(s:KinematicsChaseState){
-  // 12 px monospace labels: reserve conservatively above their measured
-  // browser width; the real projection audit checks the actual text metrics.
+// Keep schematic glyphs and text readable on large classroom CSS viewports.
+// Scale screen marks only; physical coordinates and axis units are unchanged.
+function chaseMarkScale(v:{width:number;height:number}){return Math.max(1,Math.min(3,v.width/1280,v.height/720));}
+function chaseLabelPadding(s:KinematicsChaseState,v:{width:number;height:number}){
+  // Camera padding reserves half the 13 px monospace label width on either side of a car.
   const chars=Math.max(carText(s.xA,s.vA).length,carText(s.xB,s.vB).length);
-  return {x:Math.max(94,Math.ceil(chars*4.2)+8),top:24,bottom:28+15*Math.max(0,s.events.length-1)};
+  const mark=chaseMarkScale(v);
+  return {x:mark*Math.max(104,Math.ceil(chars*4.3)+12),top:26*mark,bottom:mark*(32+17*Math.max(0,s.events.length-1))};
 }
 export function chaseBoundsInViewport(s:KinematicsChaseState,p:KinematicsChaseParams,v:Viewport,safe:ChaseSafeRect):boolean{
-  const b=chaseSceneLayout(s,p),m=createWorldMapper(v),pad=chaseLabelPadding(s);
+  const b=chaseSceneLayout(s,p),m=createWorldMapper(v),pad=chaseLabelPadding(s,v);
   return m.toX(b.minX)>=safe.left+pad.x&&m.toX(b.maxX)<=safe.right-pad.x&&
     m.toY(b.maxY)>=safe.top+pad.top&&m.toY(b.minY)<=safe.bottom-pad.bottom;
 }
 export function chaseFitViewport(s:KinematicsChaseState,p:KinematicsChaseParams,v:Viewport,safe:ChaseSafeRect):Viewport|null{
-  const b=chaseSceneLayout(s,p),pad=chaseLabelPadding(s);
+  const b=chaseSceneLayout(s,p),pad=chaseLabelPadding(s,v);
   // Headroom keeps growth from forcing a React state update on every frame.
   const left=safe.left+pad.x+12,right=safe.right-pad.x-12;
   const top=safe.top+pad.top+8,bottom=safe.bottom-pad.bottom-8;
@@ -72,6 +75,22 @@ export function chaseFitViewport(s:KinematicsChaseState,p:KinematicsChaseParams,
   return {...v,scale:ppm/base,
     offsetX:(left+right)/2-.45*v.width-(b.minX+b.maxX)*ppm/2,
     offsetY:(top+bottom)/2-.5*v.height+(b.minY+b.maxY)*ppm/2};
+}
+const stockBothBrakingPrintParams=kinematicsChasePresets.find(item=>item.id==='both-braking-lock')?.params;
+function usesStockBothBrakingPrintNotation(p:KinematicsChaseParams):boolean {
+  return stockBothBrakingPrintParams!==undefined&&Object.entries(stockBothBrakingPrintParams)
+    .every(([key,value])=>Object.is(p[key as keyof KinematicsChaseParams],value));
+}
+
+const stockBrakePrintParams=kinematicsChasePresets.find(item=>item.id==='brake-safe-margin')?.params;
+function usesStockBrakePrintNotation(p:KinematicsChaseParams):boolean {
+  return stockBrakePrintParams!==undefined&&Object.entries(stockBrakePrintParams)
+    .every(([key,value])=>p[key as keyof KinematicsChaseParams]===value);
+}
+const stockCatchupPrintParams=kinematicsChasePresets.find(item=>item.id==='catchup-acceleration')?.params;
+function usesStockCatchupPrintNotation(p:KinematicsChaseParams):boolean {
+  return stockCatchupPrintParams!==undefined&&Object.entries(stockCatchupPrintParams)
+    .every(([key,value])=>p[key as keyof KinematicsChaseParams]===value);
 }
 function tickStep(span:number,minimumStep=0):number{
   const raw=Math.max(span/8,minimumStep),pow=10**Math.floor(Math.log10(raw)),r=raw/pow;
@@ -104,20 +123,26 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
   referenceFrames:[{id:'car-a',label:'A车随动坐标（平移）',description:'仅平移原点；A 加速时为非惯性参考系。',getOrigin:s=>({x:s.xA,y:0}),getVelocity:s=>({x:s.vA,y:0})}],
   sceneSerializer:{exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'mech-kinematics-chase',title:'追及相遇多过程',params}),importScene:dsl=>dsl.params as Partial<KinematicsChaseParams>},
   exportDiagramIR:(s,p,options)=>{
-    const {extent,lane,maxX:span}=chaseSceneLayout(s,p),w=extent*.035,h=w*.56,margin=span*.10;
+    const {extent,lane,maxX:span}=chaseSceneLayout(s,p),w=extent*.045,h=w*.56,margin=span*.045;
+    // Use the same unambiguous plain worksheet notation in SVG and TikZ.
+    // The absolute distance is d, not the signed position difference.
+    const shortLabels=usesStockBrakePrintNotation(p)||usesStockCatchupPrintNotation(p)||usesStockBothBrakingPrintNotation(p);
+    const xName=(body:'A'|'B')=>shortLabels?'x('+body+')':'x_'+body;
+    const vName=(body:'A'|'B')=>shortLabels?'v('+body+')':'v_'+body;
+    const distanceName=shortLabels?'d':'|\\Delta x|';
     const primitives:DiagramPrimitive[]=[
       {kind:'line',x1:-margin,y1:0,x2:span+margin,y2:0},
       {kind:'line',x1:s.xA,y1:-lane,x2:s.xA,y2:lane,dashed:true},
       {kind:'line',x1:s.xB,y1:-lane,x2:s.xB,y2:lane,dashed:true},
       {kind:'block',cx:s.xA,cy:lane,width:w,height:h,label:'A'},
       {kind:'block',cx:s.xB,cy:-lane,width:w,height:h,label:'B'},
-      {kind:'mathLabel',x:s.xA,y:lane+h*1.4,text:'x_A='+s.xA.toFixed(2)+' m',align:'middle'},
-      {kind:'mathLabel',x:s.xB,y:-lane-h*1.4,text:'x_B='+s.xB.toFixed(2)+' m',align:'middle'},
-      {kind:'mathLabel',x:span*.5,y:lane*2.3,text:'|\\Delta x|='+Math.abs(s.xB-s.xA).toFixed(2)+' m',align:'middle'}
+      {kind:'mathLabel',x:s.xA,y:lane+h*1.4,text:xName('A')+'='+s.xA.toFixed(2)+' m',align:'middle'},
+      {kind:'mathLabel',x:s.xB,y:-lane-h*1.4,text:xName('B')+'='+s.xB.toFixed(2)+' m',align:'middle'},
+      {kind:'mathLabel',x:span*.5,y:lane*2.3,text:distanceName+'='+Math.abs(s.xB-s.xA).toFixed(2)+' m',align:'middle'}
     ];
     if(options?.showVelocityVectors!==false){
-      if(s.vA>0)primitives.push({kind:'arrow',x1:s.xA,y1:lane+h,x2:s.xA+s.vA*.5,y2:lane+h,label:'v_A'});
-      if(s.vB>0)primitives.push({kind:'arrow',x1:s.xB,y1:-lane+h,x2:s.xB+s.vB*.5,y2:-lane+h,label:'v_B'});
+      if(s.vA>0)primitives.push({kind:'arrow',x1:s.xA,y1:lane+h,x2:s.xA+s.vA*.5,y2:lane+h,label:vName('A')});
+      if(s.vB>0)primitives.push({kind:'arrow',x1:s.xB,y1:-lane+h,x2:s.xB+s.vB*.5,y2:-lane+h,label:vName('B')});
     }
     return {width:900,height:440,viewBox:{minX:-margin,maxX:span+margin+Math.max(s.vA,s.vB)*.5,minY:-lane*2.9,maxY:lane*2.9},title:'一维质点追及相遇（分行仅为示意）',primitives};
   },
@@ -127,43 +152,54 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     {id:'chase-gap',label:'实际间距与历史最小间距',latex:String.raw`\begin{gathered}d=|\Delta x|\\d_{\min}=\min_{0\le u\le t}d(u)\end{gathered}`,substitutedLatex:`d_{\\min}=${s.minGap.toFixed(3)}\\,\\mathrm m`}
   ],
   renderCanvas:(ctx,s,p,vp,layers)=>{
-    const m=createWorldMapper(vp),paper=vp.theme==='projector',{extent,lane,maxX:span}=chaseSceneLayout(s,p);
+    const m=createWorldMapper(vp),paper=vp.theme==='projector',{extent,lane,minX,maxX:span}=chaseSceneLayout(s,p);
+    const mark=chaseMarkScale(vp),font=Math.round(13*mark),smallFont=Math.round(12*mark);
     const axis=paper?'#64748b':'#64748b',ink=paper?'#1e293b':'#e2e8f0',blue=paper?'#0369a1':'#38bdf8',pink=paper?'#be185d':'#f472b6',amber=paper?'#92400e':'#fbbf24';
-    const line=(x1:number,y1:number,x2:number,y2:number,color:string,width=1,dashed=false)=>{const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);};
-    const text=(x:number,y:number,label:string,color:string,align:CanvasTextAlign='center')=>{const q=m.toScreen(x,y);ctx.fillStyle=color;ctx.font='12px system-ui';ctx.textAlign=align;ctx.fillText(label,q.x,q.y);};
+    const line=(x1:number,y1:number,x2:number,y2:number,color:string,width=1,dashed=false)=>{const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width*mark;ctx.setLineDash(dashed?[5*mark,5*mark]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);};
+    const text=(x:number,y:number,label:string,color:string,align:CanvasTextAlign='center')=>{const q=m.toScreen(x,y);ctx.fillStyle=color;ctx.font=font+'px system-ui';ctx.textAlign=align;ctx.fillText(label,q.x,q.y);};
     ctx.save();
-    line(-extent*.08,0,span,0,axis,1.5);
-    line(-extent*.08,lane,span,lane,axis,1,true);
-    line(-extent*.08,-lane,span,-lane,axis,1,true);
+    line(minX,0,span,0,axis,1.5);
+    line(minX,lane,span,lane,axis,1,true);
+    line(minX,-lane,span,-lane,axis,1,true);
     // Keep physical tick spacing readable at narrow widths or long-run zoom.
-    ctx.font='12px system-ui';
-    const minTickPx=Math.max(26,ctx.measureText(String(Number(span.toPrecision(5)))).width+10);
+    ctx.font=font+'px system-ui';
+    const minTickPx=Math.max(28*mark,ctx.measureText(String(Number(span.toPrecision(5)))).width+10*mark);
     const tick=tickStep(span,minTickPx/Math.max(1e-9,m.ppm));
     for(let x=0;x<=span;x+=tick){line(x,-lane*.10,x,lane*.10,axis,1);text(x,-lane*.27,String(Number(x.toPrecision(5))),ink);}
     text(span,0,'x / m',ink,'left');
     // When the cars are visible their own letters identify the lanes. A second
     // fixed letter can collide with a car's position/speed readout near x=0.
     if(!layers.has('cars')){
-      text(-extent*.055,lane*1.55,'A',blue,'left');text(-extent*.055,-lane*1.55,'B',pink,'left');
+      text(minX+extent*.04,lane*1.55,'A',blue,'left');text(minX+extent*.04,-lane*1.55,'B',pink,'left');
     }
     if(layers.has('cars')){
-      const size=Math.max(10,Math.min(30,m.len(extent*.035))),height=size*.62;
+      const size=Math.max(24*mark,Math.min(44*mark,m.len(extent*.065))),height=size*.62;
       for(const car of [{name:'A',x:s.xA,v:s.vA,a:s.aACurrent,y:lane,c:blue},{name:'B',x:s.xB,v:s.vB,a:s.aBCurrent,y:-lane,c:pink}]){
         const q=m.toScreen(car.x,car.y);
         line(car.x,0,car.x,car.y,car.c,1,true);
-        ctx.fillStyle=car.c;ctx.beginPath();ctx.roundRect(q.x-size*.5,q.y-height*.5,size,height,Math.min(4,height*.2));ctx.fill();
-        ctx.fillStyle=paper?'#fff':'#0f172a';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(car.name,q.x,q.y+4);
-        ctx.fillStyle=car.c;ctx.font='12px ui-monospace,monospace';ctx.fillText(carText(car.x,car.v),q.x,q.y+(car.name==='A'?-height*.5-10:height*.5+16));
+        // This screen-space car glyph is schematic; its center remains at the true x coordinate.
+        ctx.fillStyle=car.c;ctx.beginPath();ctx.roundRect(q.x-size*.5,q.y-height*.10,size,height*.42,Math.min(5*mark,height*.18));ctx.fill();
+        ctx.strokeStyle=ink;ctx.lineWidth=Math.max(1.2*mark,size*.025);ctx.stroke();
+        ctx.fillStyle=paper?'#f8fafc':'#e2e8f0';ctx.beginPath();
+        ctx.moveTo(q.x-size*.27,q.y-height*.09);ctx.lineTo(q.x-size*.12,q.y-height*.40);
+        ctx.lineTo(q.x+size*.17,q.y-height*.40);ctx.lineTo(q.x+size*.31,q.y-height*.09);
+        ctx.closePath();ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=mark;ctx.stroke();
+        ctx.fillStyle=ink;
+        for(const wheelX of [q.x-size*.28,q.x+size*.28]){
+          ctx.beginPath();ctx.arc(wheelX,q.y+height*.27,Math.max(2*mark,size*.055),0,Math.PI*2);ctx.fill();
+        }
+        ctx.fillStyle=paper?'#fff':'#0f172a';ctx.font='bold '+smallFont+'px system-ui';ctx.textAlign='center';ctx.fillText(car.name,q.x,q.y+height*.20);
+        ctx.fillStyle=car.c;ctx.font=font+'px ui-monospace,monospace';ctx.fillText(carText(car.x,car.v),q.x,q.y+(car.name==='A'?-height*.5-12*mark:height*.5+17*mark));
       }
       // The vertical distance marker is schematic, not a second physical coordinate.
       // Keep a fixed pixel gap above A's speed readout even at very small zoom.
-      const gapY=Math.min(m.toY(lane*2),m.toY(lane)-height*.5-28);
+      const gapY=Math.min(m.toY(lane*2),m.toY(lane)-height*.5-32*mark);
       const gapLeft=m.toX(Math.min(s.xA,s.xB)),gapRight=m.toX(Math.max(s.xA,s.xB));
       if(gapRight>gapLeft){
-        ctx.strokeStyle=amber;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gapLeft,gapY);ctx.lineTo(gapRight,gapY);ctx.stroke();
+        ctx.strokeStyle=amber;ctx.lineWidth=2*mark;ctx.beginPath();ctx.moveTo(gapLeft,gapY);ctx.lineTo(gapRight,gapY);ctx.stroke();
       }
-      ctx.fillStyle=amber;ctx.font='12px system-ui';ctx.textAlign='center';
-      ctx.fillText(`d = ${Math.abs(s.xB-s.xA).toFixed(2)} m`,(gapLeft+gapRight)/2,gapY-7);
+      ctx.fillStyle=amber;ctx.font=font+'px system-ui';ctx.textAlign='center';
+      ctx.fillText(`d = ${Math.abs(s.xB-s.xA).toFixed(2)} m`,(gapLeft+gapRight)/2,gapY-7*mark);
     }
     if(layers.has('eventPins')){
       // Same-instant events are distinct records; combine their labels into one readable pin.
@@ -172,14 +208,15 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
       const labelRows: {left:number;right:number}[][]=[];
       for(const [t,evs] of groups){
         // Stop positions belong to their own car, not always A.
-        for(const ev of evs){if(!ev.position)continue;const q=m.toScreen(ev.position.x,0);ctx.fillStyle=amber;ctx.beginPath();ctx.arc(q.x,q.y,4,0,Math.PI*2);ctx.fill();}
+        for(const ev of evs){if(!ev.position)continue;const q=m.toScreen(ev.position.x,0);ctx.fillStyle=amber;ctx.beginPath();ctx.arc(q.x,q.y,4*mark,0,Math.PI*2);ctx.fill();}
         const ev=evs[0]!,x=ev.position?.x??s.xA,q=m.toScreen(x,-lane*2);
-        ctx.fillStyle=amber;ctx.textAlign='center';ctx.font='11px system-ui';
+        ctx.fillStyle=amber;ctx.textAlign='center';ctx.font=smallFont+'px system-ui';
         const names=evs.map(e=>e.id.startsWith('stop-a')?'A停':e.id.startsWith('stop-b')?'B停':e.id.startsWith('co-vel')?'共速':'相遇').join(' / ');
-        const label=names+' '+t.toFixed(3)+'s', half=ctx.measureText(label).width/2+5;
+        const label=names+' '+t.toFixed(3)+'s', half=ctx.measureText(label).width/2+5*mark;
         let row=0;while(labelRows[row]?.some(b=>q.x-half<b.right&&q.x+half>b.left))row++;
         (labelRows[row]??=[]).push({left:q.x-half,right:q.x+half});
-        ctx.fillText(label,q.x,q.y+row*15);
+        const compact=(vp as typeof vp & {chaseCompactStockCaptionLane?:boolean}).chaseCompactStockCaptionLane;
+        ctx.fillText(label,q.x,q.y+row*17*mark+(compact?17*mark:0));
       }
     }
     ctx.restore();

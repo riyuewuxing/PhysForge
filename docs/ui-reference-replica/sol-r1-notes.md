@@ -1,0 +1,3 @@
+# Sol R1 shared shell candidate
+
+Initial reference-normalized candidate; not strict sign-off. Replaces hard caps with normalized desktop landscape sizes from original 01/04 composition; rail full-height with real reserved flex lane; common graphite/glass material for every plugin; real uPlot chart font/geometry instead of scaling canvas. Portrait/compact and projector semantics preserved. Reference exact pixel sampling and real baseline tests follow. Special B2/E10 lanes are provisional and must be verified; all existing physical evidence remains historical. No model camera, solver or physics data changed in this commit.

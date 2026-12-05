@@ -1,8 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useSyncExternalStore } from 'react';
 import { X } from 'lucide-react';
+import { classroomCompressionStep } from '../../../../simulations/mech-spring-separation/classroomCompression.js';
+import { mToMm } from '@physforge/physics-core';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
 import type { TelemetrySummary } from '../store/useClassroomStore.js';
+import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL } from '../stage/b4ClassroomHan.js';
 import { KatexFormulaCard } from './KatexFormulaCard.js';
 import { EnergyBarChart } from './EnergyBarChart.js';
 
@@ -27,6 +30,21 @@ const CONTEXT_CORE_KEYS: Readonly<Record<string, readonly string[]>> = {
   'mech-kinematics-chase':['xB0','vA0','aA']
 };
 
+// Keep the wide inspector's legacy copy and match its existing index.css breakpoint.
+const WIDE_WORKBENCH_INSPECTOR = '(min-width: 1600px) and (min-height: 850px)';
+const legacyPresetSnapshot = () => false;
+
+// All compact Han glyphs already belong to the authored B4 web font subset.
+// Leave unknown IDs on the original option path rather than guessing.
+const B4_COMPACT_PRESET_LABELS: ReadonlyMap<string, string> = new Map([
+  ['elastic-equal-mass', '等质量弹性碰撞'],
+  ['inelastic-collision', '完全非弹性碰撞'],
+  ['incline-slide-impact', '斜面滑块撞击'],
+  ['newtons-cradle-chain', '多球连锁动量传递'],
+  ['atwood-udwadia-analytical', '阿特伍德机张力'],
+  ['ideal-spring-oscillator', '理想弹簧振子'],
+]);
+
 export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   plugin,
   activePresetId,
@@ -39,6 +57,22 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
   onClose
 }) => {
   const [showLiveSubstituted, setShowLiveSubstituted] = useState(false);
+  const presetInspector = useMemo(() => {
+    const query = plugin.meta.id === B4_CLASSROOM_HAN_MODEL &&
+      typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia(WIDE_WORKBENCH_INSPECTOR) : undefined;
+    return {
+      getSnapshot: () => query?.matches === false,
+      subscribe: (changed: () => void) => {
+        query?.addEventListener?.('change', changed);
+        return () => query?.removeEventListener?.('change', changed);
+      },
+    };
+  }, [plugin.meta.id]);
+  const compactB4Picker = useSyncExternalStore(presetInspector.subscribe, presetInspector.getSnapshot, legacyPresetSnapshot);
+  const activePreset = activePresetId ? plugin.presets.find((preset) => preset.id === activePresetId) : undefined;
+  const fullB4PresetName = compactB4Picker && activePreset && B4_COMPACT_PRESET_LABELS.has(activePreset.id)
+    ? activePreset.name : undefined;
   const x01 = plugin.meta.id==='exp-mechanics-error-lab';
   const x01Synthetic = x01&&params.scenario==='synthetic-tape';
   const x01ZeroNoise = x01Synthetic||Number(params.readingNoiseMm)===0;
@@ -107,14 +141,21 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       const min = field.min ?? 0;
       const max = field.max ?? 100;
       const progress = max > min ? Math.max(0, Math.min(100, ((numberValue - min) / (max - min)) * 100)) : 0;
-      const decimals = String(field.step ?? '').split('.')[1]?.length ?? 1;
+      const effectiveStep = classroomCompressionStep(plugin.meta.id==='mech-spring-separation',field.key,params,numberValue,field.step);
+      const decimals = String(effectiveStep ?? '').split('.')[1]?.length ?? 1;
+      const showForcedDriveFrequency=plugin.meta.id==='mech-shm-resonance'&&params.mode==='forced-resonance'&&field.key==='driveOmega';
+      const showHallThicknessMm = plugin.meta.id === 'stse-em-devices-suite' &&
+        params.device === 'hall-sensor' && field.key === 'hallThicknessM';
       const shortLabel = plugin.meta.id==='builder-circuit-mna' && params.topology==='divider-lamp' && field.key==='sliderR' ? '滑片下段 Rₚ' : field.label.replace(/（[^）]*）/g, '');
       return (
         <div key={field.key} className="space-y-0.5">
           <div className="flex items-baseline justify-between gap-2 text-[11px] font-medium">
             <label htmlFor={`param-${field.key}`} className="min-w-0 truncate text-slate-300">{shortLabel}</label>
             <span data-testid={`param-value-${field.key}`} className="shrink-0 font-mono tabular-nums text-slate-100">
-              {plugin.meta.id==='builder-circuit-mna'&&field.key==='capacitance'&&numberValue<.01?numberValue.toPrecision(6):numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}
+              {showHallThicknessMm
+                ? `${mToMm(numberValue).toFixed(2)} mm`
+                : showForcedDriveFrequency ? `${numberValue.toFixed(3)} ${field.unit ?? ''}`
+                : <>{plugin.meta.id==='builder-circuit-mna'&&field.key==='capacitance'&&numberValue<.01?numberValue.toPrecision(6):numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}</>}
             </span>
           </div>
           <input
@@ -123,7 +164,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
             data-testid={`param-slider-${field.key}`}
             min={field.min}
             max={field.max}
-            step={field.step}
+            step={effectiveStep}
             value={numberValue}
             onChange={(event) => onUpdateParam(field.key, Number(event.target.value))}
             className="pf-slider pf-touch-target"
@@ -220,19 +261,35 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
             id="preset-select"
             data-testid="preset-select"
             aria-label="课堂预设"
+            aria-describedby={fullB4PresetName ? 'b4-preset-full-name' : undefined}
             value={activePresetId ?? ''}
             onChange={(event) => onApplyPreset(event.target.value)}
             className="min-w-0 flex-1 truncate bg-transparent text-xs font-medium text-slate-100 outline-none cursor-pointer"
           >
             {!activePresetId && <option value="" className="bg-slate-900">自定义参数</option>}
-            {plugin.presets.map((preset, index) => (
-              <option key={preset.id} value={preset.id} data-testid={`preset-btn-${preset.id}`} className="bg-slate-900 text-slate-100">
-                {/^[0-9]+\s*[.、]/.test(preset.name) ? preset.name : `${index + 1}. ${preset.name}`}
-              </option>
-            ))}
+            {plugin.presets.map((preset, index) => {
+              const shortLabel = compactB4Picker ? B4_COMPACT_PRESET_LABELS.get(preset.id) : undefined;
+              const label = shortLabel ? `${index + 1}. ${shortLabel}`
+                : /^[0-9]+\s*[.、]/.test(preset.name) ? preset.name : `${index + 1}. ${preset.name}`;
+              return (
+                <option key={preset.id} value={preset.id} data-testid={`preset-btn-${preset.id}`} className="bg-slate-900 text-slate-100">
+                  {label}
+                </option>
+              );
+            })}
           </select>
-          {activePresetId && <span data-testid="active-preset-description" className="sr-only">{plugin.presets.find((preset) => preset.id === activePresetId)?.description}</span>}
+          {activePresetId && <span data-testid="active-preset-description" className="sr-only">{activePreset?.description}</span>}
         </div>
+        {fullB4PresetName && (
+          <details data-testid="b4-preset-full-detail" className="rounded-lg border px-2.5 text-sm"
+            style={{borderColor: 'var(--pf-border)', color: 'var(--pf-text)',
+              fontFamily: `"${B4_CLASSROOM_HAN_FAMILY}", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif`}}>
+            <summary className="cursor-pointer rounded py-1 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-400">完整预设</summary>
+            <p id="b4-preset-full-name" data-testid="b4-preset-full-name" className="mt-1 pb-1.5 leading-relaxed [overflow-wrap:anywhere]">
+              {fullB4PresetName}
+            </p>
+          </details>
+        )}
 
         {keyReadouts.length > 0 && (
           <section data-testid="panel-key-readouts" data-sample-time={telemetry.t}
@@ -411,7 +468,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
 
   </section>
         ) : plugin.meta.id==='em-ac-generator-rms' ? (
-          <section data-testid="generator-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">纯电阻负载 · 实际采样</div>{([['uInstV','有向负载电压 u','V'],['uRmsV','有效值 Uᵣₘₛ','V'],['currentA','有向负载电流 i','A'],['pInstW','瞬时功率 p','W'],['pAvgW','平均功率 P','W'],['jouleHeatJ','累计焦耳热 Q','J'],['sourceEmfV','参考源电动势 e','V'],['fluxWb','单匝磁通 Φ','Wb']] as const).filter(([k])=>k!=='sourceEmfV'&&k!=='fluxWb'||['sine','half-wave','full-wave'].includes(String(params.waveform))).map(([k,label,unit])=>{const v=telemetry.observables[k];return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'generator-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(3)+' '+unit:'—'}</span></div>;})}<div className="text-[10px]">{['sine','half-wave','full-wave'].includes(String(params.waveform))?'恒定转速、理想整流器；负载电压不总等于源电动势。':'独立教学波形，幅值由 NBSω 标定，不是该线圈直接输出。'}</div></section>
+          <section data-testid="generator-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">纯电阻负载 · 实际采样</div>{([['uInstV','有向负载电压 u','V'],['uRmsV','有效值 Uᵣₘₛ','V'],['currentA','有向负载电流 i','A'],['pInstW','瞬时功率 p','W'],['pAvgW','平均功率 P','W'],['jouleHeatJ','累计焦耳热 Q','J'],['sourceEmfV','参考源电动势 e','V'],['fluxWb','单匝磁通 Φ','Wb']] as const).filter(([k])=>k!=='sourceEmfV'&&k!=='fluxWb'||['sine','half-wave','full-wave'].includes(String(params.waveform))).map(([k,label,unit])=>{const v=telemetry.observables[k];return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'generator-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(3)+' '+unit:'—'}</span></div>;})}<div className="text-[10px]">{params.waveform==='sine'?'恒定转速 · 未整流；纯电阻直连理想交流源，负载电压 u=e。':['half-wave','full-wave'].includes(String(params.waveform))?'恒定转速、理想整流器；负载电压不总等于源电动势。':'独立教学波形，幅值由 NBSω 标定，不是该线圈直接输出。'}</div></section>
         ) : plugin.meta.id==='em-eddy-vortex-field' ? (
           <section data-testid="eddy-readouts" data-sample-time={telemetry.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">{params.mode==='betatron-vortex'?(telemetry.observables.boundaryAmbiguous===1?'理想边界切向不适定 · 暂停':'有向试探荷质比 · 单位质量功—能'):'整块/开槽 · 各自单位质量能量'}</div>{(params.mode==='betatron-vortex'?[['bCurrent','柱内有向 B','T'],['bLocal','所在处 Bz','T'],['Ex','感生 Eₓ','V/m'],['Ey','感生 Eᵧ','V/m'],['particleRadius','实际径向位置 r','m'],['particleSpeed','速率','m/s'],['specificKineticEnergy','单位质量动能','J/kg'],['specificElectricWork','单位质量电功','J/kg'],['specificEnergyResidual','功—能残差','J/kg']]:[['solidAngleDeg','整块板有向角','°'],['slottedAngleDeg','开槽板有向角','°'],['solidOmega','整块板角速度','rad/s'],['slottedOmega','开槽板角速度','rad/s'],['solidEnergySpecific','整块板机械能/m','J/kg'],['slottedEnergySpecific','开槽板机械能/m','J/kg'],['solidHeatSpecific','整块板耗散热/m','J/kg'],['slottedHeatSpecific','开槽板耗散热/m','J/kg'],['solidResidualSpecific','整块板能量残差','J/kg'],['slottedResidualSpecific','开槽板能量残差','J/kg']]).filter(([k])=>typeof telemetry.observables[k!]==='number').map(([k,label,unit])=>{const v=telemetry.observables[k!]!;return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'eddy-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{Number.isFinite(v)?(k!.toLowerCase().includes('residual')?v.toExponential(2):v.toFixed(4))+' '+unit:'—'}</span></div>;})}<div className="text-[10px]">{params.mode==='betatron-vortex'?'外加线性时变磁场；示教荷质比并非真实电子值，磁力不做功。':'有限极区与剩余阻尼为等效模型，不从 B 虚构涡流分布。'}</div></section>
         ) : plugin.meta.id==='em-wireframe-rotation' ? (

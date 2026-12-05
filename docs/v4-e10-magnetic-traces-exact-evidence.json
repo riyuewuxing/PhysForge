@@ -1,0 +1,210 @@
+{
+  "harnessSource": "53c7857a989bddc62aa7b4f883ba50ada93113db",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "buildArtifact": 15722203505,
+  "buildArchiveSha256": "cab850cec10dab80786748522a22bf5bce3f5aaea54168934d183302754180ae",
+  "run": 47117238924,
+  "artifact": 15726087703,
+  "archiveSha256": "b1e76c1b45a36169a672c444c9a03c580896b5df90d124d20c267efd2f6ae82e",
+  "reportSha256": "834bdc4eafcbe4461a31be40f651b4f0410660f573a6c55fb28c1405bcfbe70b",
+  "browser": "158.0.8127.36",
+  "rendererConfiguration": "SwiftShader requested in runner; driver string not archived",
+  "imageSize": [
+    1440,
+    900
+  ],
+  "photos": {
+    "helmholtz-uniform-core-3d-1.png": "4b3eab619559a40b028cdc1be23037fab5f0cab0b9e51bb3162a6e00ae155353",
+    "helmholtz-uniform-core-3d-2.png": "710c99915b8f404cda89dab5e65c3258f385400a606ec0bb4d71ff671ae9ecbf",
+    "helmholtz-uniform-core-3d-3.png": "4ef792d937f03d8b23b217b55bd9227cc419b8c47a9d876306fff12cf63ff793",
+    "helmholtz-uniform-core-3d-full.png": "2cf138793b67e37ea73685f2b8f1ef94299ac15e4977b0ededeb296fbbc0bfcc",
+    "single-loop-biot-savart-1.png": "f4633de5b3f176e5f67864d093d89d9cd83ccc91fc824b6f1cbed057af36c7fa",
+    "single-loop-biot-savart-2.png": "19fcee1abccf1fa654a9a644f2e95f9143bcd494a2bcbbfcdfd52485b7d54b5b",
+    "single-loop-biot-savart-3.png": "29db34a0012847bc159bfbf904ce2770fb127492a137d78fbcbe54e446fa3338",
+    "single-loop-biot-savart-full.png": "1b1480d441463a9ed1a384eeb09186efe168b6b21076f0bc9ccbb978f24d2e31",
+    "finite-solenoid-3d-1.png": "0974b6f5a7fb9d64944cc413a626f2c872958725c49bc285b17d63614d9ff395",
+    "finite-solenoid-3d-2.png": "ad1d28b0fb6acc0209cec0e911e0da4c2da0826649afd3ff73470794088f9eb3",
+    "finite-solenoid-3d-3.png": "e9f02c03676d0d499074aaf23ad7d2ca87eb79ad018afd73ceea4ad19e6c9225",
+    "finite-solenoid-3d-full.png": "36f5bac028187badbd4f1ffa4e916c44f0f60bbcd8fc273e061bb92a408fae15",
+    "uniform-3d-helical-pitch-1.png": "b38ae3191ddaa87a54033f9849922352bb607beac1e79a2b5da2266d9b8e28a5",
+    "uniform-3d-helical-pitch-2.png": "e7f80a7736382493d517968bd7833828b35f129af391b01f78227fa6689b2f75",
+    "uniform-3d-helical-pitch-3.png": "3055c5d50361bd89876930b4f40e7c2727576d5654f0a95d9714e35244882dbd",
+    "uniform-3d-helical-pitch-full.png": "c6e4d413d5fb18eb02fba87010ec1bfe7aa03f8585ac9001fb46a3a4699a80ed",
+    "uniform-negative-charge-1.png": "b47bf3e31cdbf6fe36619396711ff4d07cba4979ce2e3bfaea7c3d852d0b4ee7",
+    "uniform-negative-charge-2.png": "35d9fb3efd0aba7c3ad09e403fefd2631f3218d93a65f7e06b1c383e06ac01e0",
+    "uniform-negative-charge-3.png": "963e02303bdc84d33eae879addc72038c2e4eb663d740973665ab53d01d2c3b7",
+    "uniform-negative-charge-full.png": "bb0bda89136a9363ce9d12f9161e0b80100b5f02f2cb01c18e2eaf23f67487ba",
+    "uniform-negative-field-1.png": "b7380e6a99aa8afced2ff54ecedc127d2334ccc410ff7231ad2f6791399b1fb4",
+    "uniform-negative-field-2.png": "c838315505063947b703ec007b5c0cca5312c0953485967bad71c6123af9d335",
+    "uniform-negative-field-3.png": "ca179f321ee9607d2cf30304fa2007d732a7b9a31b3107d1b9af5297a657793a",
+    "uniform-negative-field-full.png": "9cd2f6cda1dcf964e7d236f96f49aa033b556ade77b8bdb14087e1a3db57fc64",
+    "uniform-zero-field-1.png": "62b6dec530714554b142b49bfbff370383f549b9562c91e5b5244fc0ef9683ab",
+    "uniform-zero-field-2.png": "368428c83006088fd2464db0d8783e8c762df6d6f65971f508429b7fd98c145d",
+    "uniform-zero-field-3.png": "edf09f67ce433ef5dbbdec4250a574f72dc4c6063d9ae3eaed482c4f63f644b7",
+    "uniform-zero-field-full.png": "311688a96e4f48e16e011dfb7ac44babca2dfb2040ce37124ef5bf625136bd01",
+    "uniform-parallel-only-1.png": "405a152b3e7a79a6a6cc6b9fd778ffd4506ad9e9688d4f279f38ec08dc7dc160",
+    "uniform-parallel-only-2.png": "5344d527c70887a5234827f1e3754f0d37193f8e99a3c32e2ebaeb6d8253f6e6",
+    "uniform-parallel-only-3.png": "1df07c47e43e5bfb514444c977c581daceac86d386f6644feb38b94816b9be9f",
+    "uniform-parallel-only-full.png": "10f2268529bae813e06cc50b03604fd06715b6a75015a1301dd11a459811c929",
+    "finite-wire-reverse-1.png": "b2b52d7647fe391d0f01e66d5f15c88b0b494d889eac6b0a9c5277f6ffee3534",
+    "finite-wire-reverse-2.png": "70f32293873aca0d51f44aebdec7deea06dc1d1c1bac0a0ffdf406bc370feae8",
+    "finite-wire-reverse-3.png": "cffce22ff49635ace75fa3f677f4bc5345e2cff581280d26198498dbc2c8aa86",
+    "finite-wire-reverse-full.png": "964e9e0c0759510ab47ba6da8f11a2f7e0599a0c773824f53ab98675c5eee65c"
+  },
+  "cases": {
+    "helmholtz-uniform-core-3d": {
+      "initialGraphics": {
+        "field": "true",
+        "force": "true",
+        "lines": 7,
+        "conductors": 2,
+        "arrow": 1
+      },
+      "renderedSamples": 24,
+      "checkpointTimes": [
+        0.2958333333333329,
+        0.6124999999999985,
+        0.9791666666666639
+      ],
+      "maxRelativeFieldError": 3.985186705510733e-07
+    },
+    "single-loop-biot-savart": {
+      "initialGraphics": {
+        "field": "true",
+        "force": "true",
+        "lines": 7,
+        "conductors": 1,
+        "arrow": 1
+      },
+      "renderedSamples": 24,
+      "checkpointTimes": [
+        0.3291666666666661,
+        0.5958333333333319,
+        0.9624999999999972
+      ],
+      "maxRelativeFieldError": 1.587100490777037e-14
+    },
+    "finite-solenoid-3d": {
+      "initialGraphics": {
+        "field": "true",
+        "force": "true",
+        "lines": 33,
+        "conductors": 10,
+        "arrow": 1
+      },
+      "renderedSamples": 22,
+      "checkpointTimes": [
+        0.26666666666666633,
+        0.4833333333333322,
+        0.8291666666666644
+      ],
+      "maxRelativeFieldError": 3.758333701377881e-15
+    },
+    "uniform-3d-helical-pitch": {
+      "initialGraphics": {
+        "field": "true",
+        "force": "true",
+        "lines": 5,
+        "conductors": 0,
+        "arrow": 0
+      },
+      "renderedSamples": 72,
+      "checkpointTimes": [
+        0.900000000000014,
+        1.779166666666597,
+        3.3458333333334496
+      ],
+      "maxRelativeFieldError": 0
+    },
+    "uniform-negative-charge": {
+      "initialGraphics": {
+        "field": "true",
+        "force": "true",
+        "lines": 5,
+        "conductors": 0,
+        "arrow": 0
+      },
+      "renderedSamples": 26,
+      "checkpointTimes": [
+        0.24999999999999914,
+        0.46666666666666506,
+        0.9666666666666633
+      ],
+      "maxRelativeFieldError": 0
+    },
+    "uniform-negative-field": {
+      "initialGraphics": {
+        "field": "true",
+        "force": "true",
+        "lines": 5,
+        "conductors": 0,
+        "arrow": 0
+      },
+      "renderedSamples": 25,
+      "checkpointTimes": [
+        0.22916666666666588,
+        0.4624999999999984,
+        0.9791666666666633
+      ],
+      "maxRelativeFieldError": 0
+    },
+    "uniform-zero-field": {
+      "initialGraphics": {
+        "field": "false",
+        "force": "false",
+        "lines": 0,
+        "conductors": 0,
+        "arrow": 0
+      },
+      "renderedSamples": 29,
+      "checkpointTimes": [
+        0.34999999999999937,
+        0.6166666666666651,
+        1.1458333333333377
+      ],
+      "maxRelativeFieldError": 0
+    },
+    "uniform-parallel-only": {
+      "initialGraphics": {
+        "field": "true",
+        "force": "false",
+        "lines": 5,
+        "conductors": 0,
+        "arrow": 0
+      },
+      "renderedSamples": 28,
+      "checkpointTimes": [
+        0.3291666666666675,
+        0.6291666666666744,
+        1.1291666666666687
+      ],
+      "maxRelativeFieldError": 0
+    },
+    "finite-wire-reverse": {
+      "initialGraphics": {
+        "field": "true",
+        "force": "true",
+        "lines": 9,
+        "conductors": 1,
+        "arrow": -1
+      },
+      "renderedSamples": 26,
+      "checkpointTimes": [
+        0.26666666666666633,
+        0.5166666666666655,
+        0.9666666666666639
+      ],
+      "maxRelativeFieldError": 2.6418855879125834e-08
+    }
+  },
+  "limits": [
+    "Runner WebGL, no physical GPU, actual projection, full gestures or strict visual.",
+    "Nonuniform cases compare numerical quadrature at rendered locations; do not infer ideal filament field at the excluded singularity."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "af-over-compensated-a-intercept",
+  "model": "exp-mechanics-error-lab",
+  "files": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "sha": "5b3836ea27d0b6b644b153a288888ad88e7c06e0"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/geometry.ts",
+      "sha": "018ebe2a9530579e4aab8632465cc38e03060fc6"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/overCompensatedLesson.test.ts",
+      "sha": "ef4e026db9a8ae79338a9438952031691713c09c"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/overCompensatedLesson.ts",
+      "sha": "7be3c17b9234875a2a176c3a1f6661eed7986baa"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/plugin.ts",
+      "sha": "a0f40fbd18388b434c291499ff9b68d360a7b8a3"
+    }
+  ],
+  "integratedPrior": "83d5d1e797f0b2bdea6da2a3b7655faaa16115a9",
+  "exactNativeCompact": "6feb89ae12c8b1149f6c8dc13167081bbc3ce3fc",
+  "independentLocalReceipt": "https://github.com/riyuewuxing/PhysForge/blob/e36ef92b982ba843d62bac12727023f538ef983b/simulations/exp-mechanics-error-lab/V4_X01_OVER_COMPENSATED_LUNA_A_RECEIPT.md",
+  "artifacts": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474008123/artifacts/15912388998",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474211734/artifacts/15912274944",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474506338/artifacts/15912649720",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474284598/artifacts/15913371192",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47474567583/artifacts/15912999205"
+  ],
+  "A": "Verified 4° tilted stock and F=0 theoretical positive ordinate .558613442692428 m/s², independent vs OLS .6086124206551385; six simulated sweep points start at .098 N.",
+  "B": "True 1024/1920/UHD Story 2 on exact stock. Compact apparatus285.45x199px, paper-note clearance22px and axis-label to 0.6 tick 5.057px; tall views untouched by final local guard.",
+  "C": "Seven sampled readings per tape, seeded .15mm uncertainty, separate fitted line and analytic curve; physical marks and curves retained.",
+  "D": "Actual timed discrete acquisition, not continuous footage of a real cart. Real demo synchronized Step preserves tape measurements.",
+  "E": "Authentic native view exit restores physical values; both inscriptions read from real simulation; no inferred point on F=0 axis.",
+  "F": "Real ruler and mass operations, true two layers recover exactly; actual updated native SVG changes only relevant text coordinate/annotation as documented.",
+  "G": "Real 1024 and 1280 file origin, no network, true Step/Reset and two clock paths; 1024 ticks 12px with ≥14.6669px intertick clearance; no hardware or global L3 sign."
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "review": "SCOPED_CONTROL_PASS_DISK_PRINT_VISUAL_HOLD",
+  "caseIds": [
+    "turntable-friction-flip",
+    "conical-pendulum-steady"
+  ],
+  "source": "b5d60d89703e0d8a9095dce3cd87acd77e3f2bd4",
+  "run": 47395381566,
+  "artifact": 15873990038,
+  "rawSha256": "8cfc748d6c86b3890942c42b9b3eb1845e7ce75db78890626ad72db2fc66ff0d",
+  "crc": "9/9",
+  "dist": "1a5fdbdb487765c68a6e3461b82ff015322dcd8dc8a0f02f3e585ce836644ea4",
+  "steps": [
+    0,
+    0.016666666666666666,
+    0.03333333333333333
+  ],
+  "uPlotSamples": [
+    1,
+    3
+  ],
+  "scopeAAndBIndependentlySwitched": true,
+  "exactByteReturnOfCanvasForGroundReference": true,
+  "svgReviewed": [
+    {
+      "preset": "turntable-friction-flip",
+      "size": 7049,
+      "sha256": "066d8429771753066f7a4edab865dc275cc7f160dc90117a55475152e08a237b",
+      "realVisualHold": [
+        "T and 无静态解",
+        "f_B and T_A"
+      ]
+    },
+    {
+      "preset": "conical-pendulum-steady",
+      "size": 3525,
+      "sha256": "a9c0d55a302650f67ad2ed945973c5e143845142dc5ca7980cde72b8a98197c9",
+      "realVisualHold": []
+    }
+  ],
+  "openNext": {
+    "proposal": "80406428ed2028f2c2e019b8201425380bff13f0",
+    "scope": "M07 disk print only: caption lanes, identical physical vector geometry, no new renderer change"
+  },
+  "strictPromotions": 0
+}

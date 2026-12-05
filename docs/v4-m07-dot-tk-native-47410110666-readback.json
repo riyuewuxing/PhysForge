@@ -1,0 +1,24 @@
+{
+  "status": "SCOPED_ACTUAL_ONLINE_AND_FILE_COINCIDENT_M07_TK_VISIBLE",
+  "candidate": "596baac1f91a10de91cf0d2e9ece86efd6a617f8",
+  "run": 47410110666,
+  "archive": 15880937428,
+  "archiveSha256": "f589c455a68fb3d9da6b459a769e8cc3a6a49049dd84998897c2bbbbadef530d",
+  "distArtifact": 15880533011,
+  "distArchiveSha256": "030c9035a39b6203b4bc6aa8323d1e3b062c6263a989bf17aeb2bfeb3c42a36c",
+  "htmlSha256": "fdce69b65784a338fe3a3aac84edfc7db6afe50ad546bb4b04ff1565737d3fdf",
+  "model": "mech-conical-turntable",
+  "witnessPreset": "turntable-friction-flip",
+  "physicalChannels": [
+    [
+      "tensionN",
+      2.79
+    ],
+    [
+      "kineticEnergy",
+      7.0227
+    ]
+  ],
+  "rootReview": "Actual two browser hosts, light/dark and both channel orders. Exact normalized overlapping T/K remain on y/y2. The independently measured Canvas interior retained both raster colors: 283/524 colored pixels in both file cases, 91/170 both web cases, and 4 samples t=0..0.05 s. Both hues directly viewed, verified original screenshots and SHA/CRC. Physical data retained, A solid, B dashed 7/4. Only the selected disk T/K pair changes, not cone or other channels.",
+  "limitations": "Scoped proof; does not force the other disk rows through their independent A–G evidence or imply real projector/hardware/BYOK."
+}

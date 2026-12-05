@@ -1,0 +1,124 @@
+{
+  "status": "ACTUAL_ATWOOD_STORY_VISUAL_HOLD_NOT_STRICT",
+  "strict": "NOT_REVIEWED",
+  "product": {
+    "source": "c031350ffbe67957265386a2b4aafe30667e57b3",
+    "run": "47224874252",
+    "indexSha256": "1cb02b2496a7bb952873108e461faf491d6fe23200bd613e21b5d384e8b92e4f",
+    "distSha256": "5f37d6e125e2927cd9c84003ca5ece3086cea4585a8a26ff528210a5871ea18e",
+    "entryGzipBytes": 337170,
+    "entry": "assets/index-DQwDsD39.js",
+    "stampSha256": "178209dffd03f5920d0175a21379bf5401b2bafbb9fda8d5696054adeebdf3f1"
+  },
+  "source": "f27ec637176c9ae9fca233368958358a15b925b2",
+  "at768": {
+    "observed": {
+      "canvasCm": [
+        690,
+        549
+      ],
+      "ppm": 105.42857142857142,
+      "leftMassCss": 46.38857142857137,
+      "rightMassCss": 50.60571428571433,
+      "apparatusCss": {
+        "w": 107.53712088448663,
+        "h": 191.87999367850165
+      },
+      "safeHeightCss": 483,
+      "apparatusHeightFraction": 0.3972670676573533,
+      "bodyWithinReferenceSafe": true
+    },
+    "sourceGuardMatches": false,
+    "holds": [],
+    "actualFormulaGapCss": 7.5625,
+    "actualCaptionGapCss": 3.25
+  },
+  "boundary": {
+    "reached": true,
+    "triedViewportCssHeights": [
+      576,
+      600,
+      612,
+      618,
+      621,
+      622,
+      623,
+      624,
+      672,
+      768
+    ],
+    "nearestCanvases": [
+      {
+        "width": 690,
+        "height": 404,
+        "scale": 1.167961911825449,
+        "offsetX": 33.367544130294036,
+        "offsetY": 63.297831848083455
+      },
+      {
+        "width": 690,
+        "height": 405,
+        "scale": 0.6613756613756614,
+        "offsetX": 34.49999999999999,
+        "offsetY": -24.3
+      }
+    ],
+    "nearestViewportHeights": [
+      623,
+      624
+    ],
+    "before": {
+      "observed": {
+        "canvasCm": [
+          690,
+          404
+        ],
+        "ppm": 113.24558697059553,
+        "leftMassCss": 49.82805826706203,
+        "rightMassCss": 54.357881745885834,
+        "apparatusCss": {
+          "w": 115.51048099280206,
+          "h": 206.10695876474873
+        },
+        "safeHeightCss": 338,
+        "apparatusHeightFraction": 0.6097839016708542,
+        "bodyWithinReferenceSafe": true
+      },
+      "sourceGuardMatches": true,
+      "holds": [],
+      "actualFormulaGapCss": 7.5625,
+      "actualCaptionGapCss": 3.25
+    },
+    "after": {
+      "observed": {
+        "canvasCm": [
+          690,
+          405
+        ],
+        "ppm": 64.28571428571429,
+        "leftMassCss": 28.285714285714334,
+        "rightMassCss": 30.85714285714289,
+        "apparatusCss": {
+          "w": 65.57142857142861,
+          "h": 116.99999782017301
+        },
+        "safeHeightCss": 339,
+        "apparatusHeightFraction": 0.3451327369326637,
+        "bodyWithinReferenceSafe": true
+      },
+      "sourceGuardMatches": false,
+      "holds": [],
+      "actualFormulaGapCss": 7.5625,
+      "actualCaptionGapCss": 3.25
+    },
+    "actualAfterToBeforeLinearRatio": 0.5676663965935046,
+    "conditionalCameraHold": "OBSERVED_SHRINK_OVER_15_PERCENT_ON_INCREASING_ONE_CSS_PX",
+    "limits": "Native CSS marks and full-page originals; interpretation/strict signoff separate. No Play, hidden stepping or source simulation."
+  },
+  "id": 15785076766,
+  "name": "v4-B4-atwood-story-fallback-edge-native-evidence",
+  "digest": "sha256:94c042b76f6c70505e49b6e5bb85ea4eaf331ba821e0806e511460a795b5f21f",
+  "run": 47228597397,
+  "reportSha256": "323c1029afe550a19910cefb3cc28304e82fa5c10c43961b7809d8324b0bd80c",
+  "review": "ZIP SHA/CRC and all native PNGs checked. Direct side-by-side visual inspection confirms the one-CSS-pixel-taller stage snaps to a much smaller, higher apparatus without shell/layout collision. Retain B/E hold, no additional physics coverage or strict promotion."
+}

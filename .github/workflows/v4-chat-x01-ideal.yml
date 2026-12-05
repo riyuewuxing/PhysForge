@@ -1,0 +1,77 @@
+name: V4 Chat X01 compensated-origin qualification
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-chat-x01-ideal.yml'
+      - 'scripts/requalification-chat-x01-ideal.mjs'
+      - 'simulations/exp-mechanics-error-lab/**'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  mechanics-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Exact X01 model suite including all four lessons
+        run: pnpm exec vitest run simulations/exp-mechanics-error-lab
+      - name: Web typecheck
+        run: pnpm --filter @physforge/web typecheck
+  native-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Build exact current web and real singlefile
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/chat-x01-ideal
+          pnpm --filter @physforge/web build
+          node apps/singlefile-exporter/export.mjs --model exp-mechanics-error-lab --preset af-ideal-compensated-origin --out artifacts/chat-x01-ideal/x01-ideal.html 2>&1 | tee artifacts/chat-x01-ideal/export.log
+          test -s artifacts/chat-x01-ideal/x01-ideal.html
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner-only CJK and native Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Actual workbench, fullscreen, story, SVG and disconnected file
+        run: |
+          node --check scripts/requalification-chat-x01-ideal.mjs
+          node scripts/requalification-chat-x01-ideal.mjs
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-chat-x01-ideal-${{ github.sha }}
+          path: artifacts/chat-x01-ideal/
+          if-no-files-found: error
+          retention-days: 14

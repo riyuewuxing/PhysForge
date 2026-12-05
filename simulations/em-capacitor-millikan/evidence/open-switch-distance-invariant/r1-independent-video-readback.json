@@ -1,0 +1,50 @@
+{
+  "source": "R1 exact public GitHub raw 15893413281, independent ffprobe/ffmpeg check; not a generated clip or an exact per-frame d reconstruction.",
+  "width": 1280,
+  "height": 720,
+  "codec": "vp9",
+  "frames": 216,
+  "firstPtsS": 0,
+  "lastPtsS": 8.6,
+  "maxGapS": 0.040000000000000924,
+  "mediaSha256": "b57381359aa3c7814ff9261a76fe90d9bc9f795b63f771532a290446d99c862a",
+  "crcEntries": 26,
+  "noBadCRC": true,
+  "jointPlateRasters": 168,
+  "boardOnlyWindow": {
+    "startS": 0.8,
+    "endS": 4.4,
+    "validRows": 89,
+    "first": [
+      21,
+      0.84,
+      164.994,
+      480,
+      315.006
+    ],
+    "mostSeparated": [
+      34,
+      1.36,
+      110,
+      525.491,
+      415.491
+    ],
+    "closest": [
+      59,
+      2.36,
+      176.5,
+      457.5,
+      281
+    ],
+    "last": [
+      109,
+      4.36,
+      154.5,
+      478.5,
+      324
+    ],
+    "uniquePairRoundedToPixel": 14
+  },
+  "support": "Encoded frame crop x340..659; independently detected wide red and cyan physical plate strokes, not an optical-flow fit or simplified figure.",
+  "wallSemantics": "Media starts when native browser page opens. Pointer active wall span in trace differs and is not inferred from video PTS. Compressed red/cyan stroke support may select either edge; values approximate visual movement, not metrology for D."
+}

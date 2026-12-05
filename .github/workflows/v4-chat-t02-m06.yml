@@ -1,0 +1,185 @@
+name: V4 Chat Turn 2 M06 dynamic classroom qualification
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-chat']
+    paths:
+      - 'simulations/mech-vertical-circular/**'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'apps/web/src/stage/AutoFbdOverlay.tsx'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --check scripts/requalification-chat-m06.mjs
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Check actual M06 test discovery and results
+        run: |
+          mkdir -p artifacts/chat-m06-build
+          pnpm exec vitest run simulations/mech-vertical-circular/engine.test.ts simulations/mech-vertical-circular/flightContext.test.ts simulations/mech-vertical-circular/releaseInset.test.ts simulations/mech-vertical-circular/velocityGlyph.test.ts --reporter=json --outputFile=artifacts/chat-m06-build/m06-tests.json
+          node -e 'const r=require("./artifacts/chat-m06-build/m06-tests.json"); for(const name of ["engine.test.ts","flightContext.test.ts","releaseInset.test.ts","velocityGlyph.test.ts"]){const f=r.testResults.find(x=>x.name.endsWith("/simulations/mech-vertical-circular/"+name)); if(!f||!f.assertionResults.length||f.assertionResults.some(a=>a.status!=="passed"))throw Error("M06 actual test discovery or result failure "+name); console.log(name,"actual passed",f.assertionResults.length)}'
+      - name: Build exact M06 classroom checkpoint under /PhysForge/
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Bind provenance to exact SHA and complete dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          function walk(dir){
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+              .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          }
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!js)throw Error('No bundled entry on /PhysForge/');
+          const {gzipSync}=await import('node:zlib');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+            run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const json=JSON.stringify(provenance,null,2);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
+          fs.writeFileSync('artifacts/chat-m06-build/provenance.json',json);
+          console.log(json);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chat-m06-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m06-build-evidence
+          path: artifacts/chat-m06-build
+          if-no-files-found: warn
+          retention-days: 14
+  m06:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [smooth-dome-derail, inner-loop-subcritical, light-rod-full-loop, inner-loop-critical, outer-launch-release, inner-loop-side-turn]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-m06-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real playback and visual matrix
+        timeout-minutes: 5
+        run: node scripts/requalification-chat-m06.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m06-${{ matrix.preset }}
+          path: artifacts/chat-m06/
+          if-no-files-found: warn
+          retention-days: 14
+
+  strict-supplemental:
+    needs: build
+    env:
+      PHYSFORGE_M06_BASE: ${{ github.sha }}
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [smooth-dome-derail, inner-loop-subcritical, light-rod-full-loop, inner-loop-critical, outer-launch-release, inner-loop-side-turn]
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-m06-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner CJK fonts and browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Actual radius handle, layer paint, measurement and authored Story
+        timeout-minutes: 4
+        run: |
+          node --check scripts/requalification-chat-m06-strict.mjs
+          node scripts/requalification-chat-m06-strict.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-m06-strict-${{ matrix.preset }}
+          path: artifacts/chat-m06-strict/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,11 @@
+{
+  "status": "Scoped compact PASS, strict not signed",
+  "source": "28f61302fdacbea1da5c873104a07b56d6587ede",
+  "preset": "single-rod-ideal-cap-constant-force",
+  "run": 47406134750,
+  "artifact": 15879527717,
+  "originalZipSha256": "c7fd0fbc1a801b1cdb68d09d5d50c4865ba371c77ac5050d400082188cf4cf82",
+  "review": "CRC and physical original crop independently rechecked. The four small actual views move the Ampère glyph clear by 5.221875 CSS px; only the label moves, the external-force readout, all 21 field marks, current, phase and physical geometry unchanged. Battery rendering predicate and behavior unchanged. 1280 generic fallback is bit-for-bit negative and remains visually obscured; a separate shared-stage delta is required, not waived.",
+  "fallbackHoldArtifact": 15879890684,
+  "strictAfter": 68
+}

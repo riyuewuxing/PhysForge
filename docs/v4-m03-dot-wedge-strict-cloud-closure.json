@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "review": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "wedge-vertical-rod",
+  "model": "mech-constrained-velocity",
+  "scope": "Only standard 37° stock 2 m / 2 m/s M03 wedge; no other preset or custom-angle blanket approval",
+  "ledgerCountBefore": 62,
+  "ledgerCountAfter": 63,
+  "denominator": 258,
+  "stageBlob": "e8aaf89d7a1ef2d863097cbcfa0f82b59b1c85a9",
+  "productionPrintBlob": "331bbbacf8b640139cd0cc9e2992aed3d66ae6fc",
+  "isolatedOwnerCheckpoint": "dc1eb94a165332312f97722c22bce98583c7ebd6",
+  "isolationReceipt": "simulations/mech-constrained-velocity/V4_M03_WEDGE_LUNA_A_RECEIPT.md",
+  "gates": {
+    "A": [
+      47327300470,
+      15836889592,
+      "Native runs from initial to terminating left apex, fullscreen workbench return with two terminal steps held."
+    ],
+    "B": [
+      47327300470,
+      15836889592,
+      "16 actual matrix cases and 21 original shots, root read both UHD themes/modes and compact terminal. Story remediation validated separately."
+    ],
+    "C": [
+      47329679183,
+      15838442161,
+      "46 observed t,x,y,v,projection samples independently recomputed; max residual on compared values 0; 0.7499999999999986 s vs analytical .75; not extended past boundary."
+    ],
+    "D": [
+      47329679183,
+      15838442161,
+      "48/48 unique native compositor JPEG SHA verified; native images sampled through whole motion, ramp translation/contact coherent; derived video not counted as original video."
+    ],
+    "E": [
+      47395066947,
+      15871848082,
+      47395502817,
+      15872264191,
+      "Root viewed real 1920 & 4K corrected Story and stock print. Cassette 1280 exact. Both upper/normal/tangent glyphs and diagram present. 20 SVG physical nodes and geometry unchanged, 14 other captions unchanged. The distinct custom 15° lower caption is explicitly open, not part of the stock pass."
+    ],
+    "F": [
+      47337797534,
+      15842089391,
+      47394395244,
+      15872701954,
+      47395502668,
+      15871738635,
+      47395066947,
+      15871848082,
+      "Real play/pause, 1/60 steps, half speed and sample counts, follow/Ground, actual angle drag, ruler 2.504 m and protractor 37°, view/layers, fullscreen exit, Story return/manual camera; native SVG off-line or fonted direct-file smoke are actual. No E04/other preset inference."
+    ],
+    "G": [
+      47395770456,
+      15872479406,
+      "Stock motion physical dependency unchanged; 14/14 engine + 1/1 boat output, separate 6/6 new tests; the print-only narrow allowance retains exact vectors and every other primitive. Stage stock HUD fix does not alter normal workbench physics or export."
+    ]
+  },
+  "strictBoundaries": {
+    "custom15LowerCaption": "OPEN",
+    "noInstalledCjk": "OPEN_GLOBAL",
+    "hardware": "NOT_RUN",
+    "realBYOK": "NOT_RUN",
+    "L3": "NOT_RUN"
+  },
+  "ordinaryRawHashes": [
+    "7520f198a8509a73557f46f6564722330b5d94bce4f3ba06d754068f83957a97",
+    "5e6f2d0d969d328719a136523adce463d4a55dff17d1a90631dddbe498979c19"
+  ],
+  "currentPrintedSvg": "c443264119bdc7932f6c12c1241612dcc02672dfe2f4b0ae49172664d6900654"
+}

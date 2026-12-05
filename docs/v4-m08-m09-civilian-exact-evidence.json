@@ -1,0 +1,104 @@
+{
+  "harnessSource": "2490463b04b089c1ad38ffea2449011030b8579d",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "buildArtifact": 15722203505,
+  "buildArchiveSha256": "cab850cec10dab80786748522a22bf5bce3f5aaea54168934d183302754180ae",
+  "run": 47122589559,
+  "artifact": 15731227126,
+  "archiveSha256": "afa58e8233a76e524654c639b3e970e2d015a918a93082296a8204be0450fe52",
+  "reportSha256": "16e15eb42e53f3fb15dfb4409b7d1ad1df02aecd7d36a5c3ab83ffaafc49cb77",
+  "photoSize": [
+    1440,
+    900
+  ],
+  "photos": {
+    "spring-zero-tangent-1.png": "5035d33a64591e5c8378a46c610da8d79d77aa0d03ccf8ccfb0ced42314e9fd5",
+    "spring-zero-tangent-2.png": "2f5f2ba9535d01003b0ac5f218199e4e6377d1f9d2c6f2f8732f40527ba98e26",
+    "spring-zero-tangent-3.png": "46600de8f9a36fc26e85a68d105f86e52b567a2dfb25d2b87bd6520d9077fb15",
+    "spring-zero-tangent-4.png": "735f742c46534257834d472f249055256a630e99cdd37a0481696dff57f94a1c",
+    "spring-zero-tangent-full.png": "67c0caceb045bfaf44c09d346de0f8c40ec5b7f7e4d6268135b8f8c86d5b00e1",
+    "spring-initial-release-1.png": "23fa6eee3fbaaeeac76645daea8024d8e6a97738daf8debd0a5b75dad7673009",
+    "spring-initial-release-2.png": "a47b46924793fcd7ab694b3f00a49581c943dfdb3b7a99fab9c7d0aa17fae66b",
+    "spring-initial-release-3.png": "e4581ba5a567797073f37ec8a8047a8b11b0af7c725ab5953b45725ccc23a3ec",
+    "spring-initial-release-4.png": "ebd6ffe53a14b91d7c5a0f832dc7c6c5539e3527a57ba182d6adf1336eebb959",
+    "spring-initial-release-full.png": "dda44f09ba64d667d3247341bf2e91992785d8e932044eda439071214b8c8245",
+    "boat-person-recoil-1.png": "9025056ee81f2a0a5d97261f6524e2b4e0869086ec3ff5f8b06aa64e77db4f98",
+    "boat-person-recoil-2.png": "6202a902dedf7853ac6eea1747bb8df055aac8c17ac0c15178c5ed03e380fbd8",
+    "boat-person-recoil-3.png": "2f71737ea9edc8ef740e760464b72c26ec60769b5100a6340692324d481b63c8",
+    "boat-person-recoil-4.png": "782d607d28ecbb2e87cc3eccbc6ca12fc273a3e36e3e856ad84bcb2f7466eaee",
+    "boat-person-recoil-5.png": "bbc3840c1a043d1d4c5bc970162ae67c15afba21a9ec4f5226da94b858a7c4b1",
+    "boat-person-recoil-full.png": "eb33344ad250bf7e2bba2f0df545fd3222e586d9c0fd3d8127978f1169df5244",
+    "boat-zero-speed-1.png": "7a46f73b5fd231184ed2c67da01259372dc31394197e766a0a6af9f155ade1bf",
+    "boat-zero-speed-2.png": "9294d96c1605f8f34a638a4cd5f003230158f146b7a96c839a10487eee364e54",
+    "boat-zero-speed-3.png": "65b985dc298d97d7cebf6a50fc55bcedb735bab105a73b684df36ae67266674c",
+    "boat-zero-speed-full.png": "d87a82d2c14cb7a65a3bb7401e8b0059e6d2ab020ff4a30a028cad0a62377107"
+  },
+  "cases": {
+    "spring-zero-tangent": {
+      "samples": 132,
+      "edges": [
+        [
+          0.9791666666666644,
+          0.99345882657961,
+          0.9999999999999977
+        ]
+      ],
+      "predicted": null,
+      "checkpointTimes": [
+        0.42916666666666636,
+        1.0166666666666644,
+        1.5166666666666626,
+        2.2500000000000067
+      ]
+    },
+    "spring-initial-release": {
+      "samples": 74,
+      "edges": [],
+      "predicted": null,
+      "checkpointTimes": [
+        0.1625000000000001,
+        0.4958333333333328,
+        0.8499999999999982,
+        1.2166666666666637
+      ]
+    },
+    "boat-person-recoil": {
+      "samples": 185,
+      "edges": [
+        [
+          2.6833333333333615,
+          2.7,
+          2.700000000000029
+        ]
+      ],
+      "predicted": null,
+      "checkpointTimes": [
+        0.24583333333333368,
+        0.9999999999999977,
+        1.3833333333333298,
+        2.6500000000000266,
+        3.066666666666714
+      ]
+    },
+    "boat-zero-speed": {
+      "samples": 183,
+      "edges": [],
+      "predicted": null,
+      "checkpointTimes": [
+        0.44583333333333297,
+        1.3458333333333299,
+        3.029166666666712
+      ]
+    }
+  },
+  "limits": [
+    "Directed classroom conditions only; not fully signed across displays.",
+    "Civilian-only scenes; three other contexts of recoil were not executed."
+  ]
+}

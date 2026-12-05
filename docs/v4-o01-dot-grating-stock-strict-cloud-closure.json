@@ -1,0 +1,53 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "optics-wave-interference",
+  "preset": "grating-missing-order-3",
+  "eligible": 258,
+  "before": 75,
+  "after": 76,
+  "remaining": 182,
+  "integrationPreimage": "a988f65beceeb2c06c6774156362c580ffe7ac6a",
+  "midRenderProduct": "65477b8121dbd20c53f926c6daf8438962d33a2d",
+  "finalExportIntegration": "895e805a30f39a2a6ea114a738f6b27a2fa54320",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47408841618/artifacts/15879654769",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47408142417/artifacts/15881475234",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47410004405/artifacts/15880443136",
+    "Native stock, compact Story / fullscreen return, actual generated stock HTML and exact reload."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47408841618/artifacts/15879654769",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47413537053/artifacts/15881129475",
+    "Native compact 1024/1280, 1920 projector, 2560 Chalkboard, and 4K; intermediate heading clearances 30.143/58.625 CSS px, disclaimer-to-pattern gaps 4.9375/4.1875 CSS px, 5 aligned q ticks in both. Inspected true images."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47410004405/artifacts/15880443136",
+    "Stock d/a=3. Orders 3,6,9,12,15,18 missing in visible order range; measured native raster, independent physical check."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47408142417/artifacts/15881475234",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47407721722/artifacts/15881240109",
+    "An analytically static, disabled-clock diffraction experiment. Actual wavelength redraw applies; t=outerTime=0 on stock and Story. No fictitious continuous motion."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47413537053/artifacts/15881129475",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47408841618/artifacts/15879654769",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47411906561/artifacts/15880708907",
+    "Visual review of original-origin aperture, fringe, calibrated axis, absent orders, stock/custom physical boundaries, dark/light layouts. Final stock canvas exact RGBA equality across final export changes; zero contact and dense Newton unchanged."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47407721722/artifacts/15881240109",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47408142417/artifacts/15881475234",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47410004405/artifacts/15880443136",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47411906561/artifacts/15880708907",
+    "First run overall failed two invalid static Play locators; retained actual passing pointer 633→520, keyboard 525 then preset restoration, separately rendered/restored layers, wheel and reset, verified SVG, Story/return and generated native file modes. Dedicated run verifies actually disabled static motion rather than pretending Play succeeded."
+  ],
+  "G": "Only stock grating row; display/title/axis and export layout scoped. No physics preset, hardware, BYOK, universal CJK or final L3 promotion.",
+  "rawSHA256": {
+    "intermediate": "95102992e591ecd5a4d087354eeaf310677b072fd7f2689949a7613e10da4a07",
+    "compact": "ce4f673cca89913507f8c63b6698205901d80d1cf86a7ecc39c5167ee95c4b01",
+    "stockFile": "5af058d17883c6761194f51508650b36c0395993eca92629cabe5921acee8b5c",
+    "finalFile": "9ea39db0b0b622fdea6551d47602d0f352cd7213349c69f61115e3e9e9c6e798"
+  }
+}

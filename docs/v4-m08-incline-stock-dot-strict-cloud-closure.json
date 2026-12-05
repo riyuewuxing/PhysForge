@@ -1,0 +1,49 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-spring-separation",
+  "preset": "incline-spring-sep",
+  "before": 97,
+  "after": 98,
+  "eligible": 258,
+  "remaining": 160,
+  "source": "ceb71d93186bb3ad473c4e87fd8cd97cb7827bbf",
+  "worker": "20a11f62e9c272ec5beea400cb571fa34ccb658a",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440628243/artifacts/15898586239",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440157776/artifacts/15898650654",
+    "Actual generated stock Story 2/6, first contact, free gap and exact first recontact. Both bodies visible and fixed camera through all three; previous genuine formula obstruction preserved."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847479358",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440628243/artifacts/15898586239",
+    "Reuse actual native ordinary 4K and true compact 1024 original on root-fixed Story (root opened original); projected geometry within actual formula/HUD safe lane. Statically validated current scope unchanged on the ordinary mode."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847479358",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440628243/artifacts/15898586239",
+    "k=40 classroom stock 30°: actual first separation .555390894, true free interval, .813103815m gap at t=.9958333 and first recontact t=1.609588970, freezes before collision. Same signed +2.238484 and −2.437934 m/s at stop. This is not k=30 sibling."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847479358",
+    "99 packed source-native CDP originals, 98 actual advancing states, 64 separated. Original motion arc and analytic residuals verified by Luna; no pre-rendered simulation or claim revised physics. Restored real Story holds only at key proven states."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47441109534/artifacts/15898906529",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47442272527/artifacts/15898948215",
+    "Actual stock initial five caption ink clear and signed horizontal byte control unchanged. Held terminal native 1160×540 SVG shows eight annotations apart from physical diagram, 115.36 px horizontal clear gap and at least 36px row separation; root viewed original and original terminal crossing. Preserved all arrow/geometry paths in IR. No claim arbitrary free-phase worksheet redesigned or physical print."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440157776/artifacts/15898650654",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440628243/artifacts/15898586239",
+    "Actual user-created JSON and real disconnected file, modeled first terminal with frictionless bodies, N=0, Step does not advance halted state. Actual play→pause→resume→exact stop, Story return physical state exact (name may clear), not an assertion of preserved selected name."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47442272527/artifacts/15898948215",
+    "Only named incline story fit and exact limited worksheet changes. Solver and original undistorted slopes unchanged, other stock tested including actual signed horizontal byte-identical. No real hardware, BYOK, global L3, or other idealized phases accepted here."
+  ],
+  "raw": {
+    "story": "58a1a8709c5963e43a03de6c907a2000cd27295839c68cffbd8aa316fe25ea67",
+    "terminalPrint": "0d6a831718cfbeba347f082df3087c11f42f6d805f64e00f3ad7af045889752d",
+    "oldTerminalAndInitial": "80a3910ef046163b4380632e4fe2b76d1fc1d1056865552ded581aea0c86e939"
+  }
+}

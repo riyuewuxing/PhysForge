@@ -1,0 +1,22 @@
+{
+  "status": "SCOPED STATIC PHASE PASS / 4K TYPOGRAPHY HOLD / A–G NOT SIGNED",
+  "model": "optics-wave-interference",
+  "preset": "wedge-zero-angle",
+  "run": 47404384668,
+  "artifact": 15879830590,
+  "zipSha256": "77db6434c164ca4277fc9aca7f69950319ee941ad223552f4eec51fb23f8c30b",
+  "activation": "e97b4435f30fea26058eb7defcf0babea1746ee7",
+  "product": "266bca94784f6904b22d25d6c16ced85ab43e8dd",
+  "distArchive": 15878238189,
+  "observations": {
+    "direct1280": "Two trusted switch actions live changed pi/zero/pi, during t=outerTime=0 and with unchanged wavelength and zero angle. Actual app pattern returned from uniform opaque black to uniform opaque [255,226,0,255] then exactly to black. Visual and full Canvas inputs read back.",
+    "direct3840": "Paused same state, full-size image confirmed dark uniform geometry and no animation fabricated. Native same original ink thresholds yield contact heading 13 px, angle 9 px, 5.0 tick 9 px, x/mm 11 px tall (threshold r/g/b >=95, neighboring channel gaps <=34/32). Classroom 4K captions do not yet pass readability."
+  },
+  "photoHashes": {
+    "dark1280": "47db2252245bd833c7224af425e9c6053ffe93201b82890e1dab6b163787c286",
+    "bright1280": "e230fa5b42cc6980c6423779bfd8e983c1809c543af1a21b160c036e3b6698f7",
+    "restored1280": "94f866b08f1ab6612a56e51535fd904e73aaaaf0c61bff76e71ae327a9a187b4",
+    "dark3840": "e47923b6939c811e7845a920c693d262bfa87b73fe402bb61a3d161bb0d45ba0"
+  },
+  "strictDelta": 0
+}

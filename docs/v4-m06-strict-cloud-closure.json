@@ -1,0 +1,151 @@
+{
+  "kind": "physforge-strict-cloud-per-preset-a-to-g-closure",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-vertical-circular",
+  "product": "988cefccfd86c8456f0ef1db09c98e33935450c5",
+  "proofSource": "89dcbffd1fa9d2b61b4338f211a340c3f94b8c67",
+  "master": "docs/V4_DOT_REMAINING_MASTER_TASK.md#6-259-预设动画验收方法必须实际执行",
+  "build": {
+    "source": "988cefccfd86c8456f0ef1db09c98e33935450c5",
+    "run": 47361869277,
+    "artifact": 15855831074,
+    "testsArtifact": 15853249591,
+    "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+    "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+    "entryGzipBytes": 347763,
+    "actualModelVitest": [
+      26,
+      26
+    ],
+    "webTypecheck": "PASS",
+    "exactBuildReceiptVerifiedInBrowserReports": true
+  },
+  "gates": {
+    "A": "Each of six registry stock presets actual browser workbench and fullscreen, initial/event/intermediate/representative cycle or long free-flight states; 1327 actual final matrix playback states and 96 size/theme/mode rows. No fake end for nonterminal free flight. Actual point drawn within 2 CSS px of physics projection.",
+    "B": "Every stock preset 1280/1920/2560/3840 CSS viewport both themes and workbench/fullscreen, six compact 1024×576 or 768 DPR2; built-in authored threshold deck tested at 1280×720 and compact 1024×576 DPR2. Actual main labels 15→45px true fullscreen, 43px 3744×2044 workbench; 4K radius hover 12→36px and real +20px pointer hit. Correct size assertion uses actual Canvas, not browser outer dimensions. Physical hardware not run.",
+    "C": "26/26 actual tests (engine17,flightContext4,releaseInset2,velocityGlyph3). Final actual render states independently checked energy, true radius, signed reaction, ballistic x/y/vx/vy and release event. Dome td=2.0292738208693097s θ=48.19147298938906°, inner td=.5693585335702317s θ=62.82214502987543°, initial release t=0 θ=30°. Rod compression/tension and full revolution, critical zero-reaction touch no release, side zero-speed reversal. Maximum absolute energy drift 7.6863e-11 J. All six actual handle drags increase radius by .4m, state radius and unchanged launch speed independently checked.",
+    "D": "Historical native 1280 free-speech recordings from 2d48f7fc with capture source9b45f66b: 1333 actual JPEG frames, 1314 actual render states, max native interval .112427s, six derived timestamped VFR WebMs. Exact CRC/SHA and chronological sampled contact sheets reviewed. Since historical source, M06 plugin changes confined to mark scaling (old/new both1 at 1280), built-in Story and host occlusions (not active in ordinary playback), and scoped stage interaction changes; no M06 solver, geometry, or preset changes. Final candidate adds six real WebM and 1327 actual playback samples, physical point present and correctly projected, zoom-out only and >=17.9px/m physical teaching scale; verify changed product directly and distinguish historical native source. No claim every Story intermediate frame.",
+    "E": "Six final 127-image matrix contact sheets, six final 94-image supplement contact sheets, all six chronological native sampled sheets, before/final compact threshold originals reviewed. Main apparatus, short speed direction-only label, zero-speed omission, actual contact/free paths, local event inset in far flight and force/angle labels checked. Actual initial compact formula obstruction and subsequent two title collisions repaired via exact built-in safe camera and real host obstacle rectangles, final two-size three-beat issues zero. 4K original text size actual paint readback plus matrix review. No hardware/project-wide flagship gold signoff.",
+    "F": "Actual six radius pointer drags and slider/state radius agreement; 24 layer toggles with actual differing Canvas then byte-identical restore, same state/camera; actual ruler/protractor projections through ground→ball-follow→step→ground; existing six standard control reports from86fcb362 26 PNG include pause/step/reset, scope sync and .5/1 speed, final changes affect built-in Story only. Actual zoom/pan/recenter, force layer both themes and no fictitious detached constraint. Authored three-beat threshold comparison in two sizes: auto-freeze at detached N=0, near-critical N=.0471971682N without release, positive above-critical; navigation/back and exit, actual manual wheel/pan retains camera. Custom author decks preserved by identity guard; not all authored decks tested. 3D N/A.",
+    "G": "No solver, true physical dimensions, or registry preset edits. Built-in first beat fixed camera replaced by responsive camera, preserves physics thresholds and user-authored explicit cameras. Primary mark sizes and host obstacles affect display only. Earlier actual failures preserved: 4K handle, compact title/formula occlusions, erroneous font regex and outer-window versus Canvas dimension gate. Corrected pure capture-only run6/6 on exact final dist, six supplemental jobs on final build success, model26/26. No weakened physical/visual assertions or fake animation."
+  },
+  "presets": [
+    {
+      "registryPreset": "smooth-dome-derail",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "finalMatrixStates": 167,
+      "maxEnergyResidualJ": 5.4356519285647664e-12,
+      "historicalNativeFrames": 174,
+      "historicalNativeStates": 172,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.5007690977840253,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47362803680/artifacts/15854807648",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361869277/artifacts/15854977109",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47329679183/artifacts/15837932660",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361192747/artifacts/15855417502"
+    },
+    {
+      "registryPreset": "inner-loop-subcritical",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "finalMatrixStates": 84,
+      "maxEnergyResidualJ": 4.361488947779435e-11,
+      "historicalNativeFrames": 89,
+      "historicalNativeStates": 86,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.5075132419468568,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47362803680/artifacts/15855112449",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361869277/artifacts/15854199942",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47329679183/artifacts/15838187430",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361192747/artifacts/15855417502"
+    },
+    {
+      "registryPreset": "light-rod-full-loop",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "finalMatrixStates": 245,
+      "maxEnergyResidualJ": 6.354916592954396e-11,
+      "historicalNativeFrames": 253,
+      "historicalNativeStates": 249,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.49411655825268336,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47362803680/artifacts/15855941907",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361869277/artifacts/15854397398",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47329679183/artifacts/15838961969",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361192747/artifacts/15855417502"
+    },
+    {
+      "registryPreset": "inner-loop-critical",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "finalMatrixStates": 252,
+      "maxEnergyResidualJ": 7.686296044084884e-11,
+      "historicalNativeFrames": 241,
+      "historicalNativeStates": 238,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.4905493273542597,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47362803680/artifacts/15854682320",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361869277/artifacts/15854277468",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47329679183/artifacts/15839745648",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361192747/artifacts/15855417502"
+    },
+    {
+      "registryPreset": "outer-launch-release",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "finalMatrixStates": 365,
+      "maxEnergyResidualJ": 7.481304464818095e-11,
+      "historicalNativeFrames": 368,
+      "historicalNativeStates": 364,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.5016634485509437,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47362803680/artifacts/15854248286",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361869277/artifacts/15856305294",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47329679183/artifacts/15838047728",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361192747/artifacts/15855417502"
+    },
+    {
+      "registryPreset": "inner-loop-side-turn",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+      "finalMatrixStates": 214,
+      "maxEnergyResidualJ": 7.895906151134113e-13,
+      "historicalNativeFrames": 208,
+      "historicalNativeStates": 205,
+      "matrixRows": 16,
+      "halfNormalRateRatio": 0.49511624645423735,
+      "matrix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47362803680/artifacts/15856291308",
+      "supplemental": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361869277/artifacts/15854672262",
+      "native": "https://github.com/riyuewuxing/PhysForge/actions/runs/47329679183/artifacts/15838577066",
+      "controls": "https://github.com/riyuewuxing/PhysForge/actions/runs/47361192747/artifacts/15855417502"
+    }
+  ],
+  "evidenceCounts": {
+    "finalMatrixPNG": 127,
+    "finalSupplementPNG": 94,
+    "finalStillPNG": 221,
+    "finalWebM": 6,
+    "finalMatrixStates": 1327,
+    "historicalNativeJPEG": 1333,
+    "historicalNativeStates": 1314,
+    "historicalNativeKeyPNG": 12,
+    "historicalDerivedWebM": 6,
+    "priorControlPNG": 26,
+    "layerRestores": 24,
+    "builtinStoryBeats": 6
+  },
+  "failuresRetained": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47360494818/artifacts/15855095543",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47361192704/artifacts/15855810662",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47361869277"
+  ],
+  "counts": {
+    "before": 49,
+    "after": 55,
+    "inScope": 258,
+    "ledgerRows": 259
+  },
+  "exclusions": [
+    "Other models and final whole release",
+    "Actual hardware, BYOK, full L3, four flagship gold comparison",
+    "Full cartesian of viewport/theme/Story combinations, all intermediate Story frames and all custom author decks",
+    "Historical native video is not represented as new-source native compositor capture",
+    "No main merge/deploy/release"
+  ],
+  "review": "Sol independently verified ZIP CRC, exact report/source/build and 221 final PNG/6 WebM hashes, historical 1333 JPEG/12 key PNG/6 derived video hashes and 26 previous control PNG hashes. All final matrix/supplement and sampled native contact sheets visually reviewed; original compact threshold before/after images reviewed. Strict scope six M06 stock presets with actual built-in deck checks, not whole release."
+}

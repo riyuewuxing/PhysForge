@@ -1,0 +1,106 @@
+{
+  "status": "HOSTED_STORY_LAYER_SCOPE_AND_FILE_PASS_NOT_STRICT",
+  "preset": "ideal-spring-oscillator",
+  "run": 47417157961,
+  "artifact": 15885298569,
+  "archiveSHA256": "2f092353964af6fa676cb18c369f34862a000b3cadd3e0252b404c6fb24b0088",
+  "rootVerification": "CRC, original dimensions and every PNG SHA; all three genuine original images directly read. Stock Story is 6/6, actual 8 Steps, independent channel A changes without B or simulated state change; two layer restores exact. True generated file origin exhibits non-zero kinetic and decreasing spring energy at t=8/60, constant total; exact reset and reload. Prior scope 47414704936, continuous full period 47200938010. Remaining stock print and other applicable camera/ruler must be resolved before promotion.",
+  "report": {
+    "source": "6ab66da84972d36f0daf71dba2a3d91349700e9e",
+    "status": "PASS_SCOPED_CURRENT_SPRING_STORY_LAYERS_SCOPE_FILE",
+    "phases": [
+      {
+        "name": "webGeneratedStoryAndLayers",
+        "errors": [],
+        "http": [],
+        "story": {
+          "progress": "6/6",
+          "actual": {
+            "file": "01-generated-spring-stock-story.png",
+            "sha256": "c57ba2faa00084fbb5bdd5dd47e221d4b87cda30df8f2cd4e62db4f92204b750"
+          }
+        },
+        "layers": [
+          {
+            "label": "瞬时速度读数标签",
+            "offDifferent": true,
+            "restored": true
+          },
+          {
+            "label": "刚体与约束边界",
+            "offDifferent": true,
+            "restored": true
+          }
+        ],
+        "channel": {
+          "A": [
+            "kineticEnergy",
+            "primaryVx"
+          ],
+          "B": "springPotentialEnergy",
+          "t": 0.13333333333333333,
+          "state": {
+            "t": 0.13333333333333333,
+            "scenario": "spring-oscillator",
+            "kineticEnergy": 4.927553733327895,
+            "potentialEnergy": 13.049446266672174,
+            "totalMomentumX": -3.1392845469399218,
+            "primaryX": 0.5842845965532009,
+            "primaryVx": -3.1392845469399218,
+            "springPotentialEnergy": 10.697446266672173,
+            "springMechanicalEnergy": 15.625000000000068,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "engineUnavailable": 0
+          },
+          "shaft": {
+            "file": "02-spring-scope-real-samples.png",
+            "sha256": "7f3e986493da6c18fb90bed343e1fb421177324c88eaa207a906ac18b7660eb5"
+          }
+        },
+        "status": "PASS_SCOPED"
+      },
+      {
+        "name": "standaloneAnalyticEnergy",
+        "errors": [],
+        "http": [],
+        "file": {
+          "sha256": "bc9664334ca8c467dec88fd43a3a8f3e1e09c47d5638d10f3063a8079191d0a3",
+          "bytes": 2494215
+        },
+        "actual": {
+          "state": {
+            "t": 0.13333333333333333,
+            "scenario": "spring-oscillator",
+            "kineticEnergy": 4.927553733327895,
+            "potentialEnergy": 13.049446266672174,
+            "totalMomentumX": -3.1392845469399218,
+            "primaryX": 0.5842845965532009,
+            "primaryVx": -3.1392845469399218,
+            "springPotentialEnergy": 10.697446266672173,
+            "springMechanicalEnergy": 15.625000000000068,
+            "constraintTensionN": 0,
+            "rapierActive": 0,
+            "engineUnavailable": 0
+          },
+          "formula": [
+            "E=15.625\\ \\mathrm J"
+          ],
+          "original": {
+            "file": "03-stock-origin-spring-energy.png",
+            "sha256": "b014530871beef718d4b64dbd605e7673ce394459a361ddb7e401d7d5b0e9d94"
+          }
+        },
+        "resetAndReload": true,
+        "status": "PASS_SCOPED"
+      }
+    ],
+    "holds": [],
+    "retained": {
+      "visual": 47414704936,
+      "fullPeriod": 47200938010
+    },
+    "browser": "158.0.8127.88"
+  },
+  "strictAfter": 77
+}

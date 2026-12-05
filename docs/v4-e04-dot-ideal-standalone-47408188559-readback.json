@@ -1,0 +1,19 @@
+{
+  "status": "STANDALONE PASS; NEW WIDE NATIVE CONNECTOR/LIVE-SPEED OVERLAP HOLD",
+  "preset": "single-rod-ideal-cap-constant-force",
+  "source": "1a5e275a5ef1940ffabe178e2ef8edf529b6dc4e",
+  "run": 47408188559,
+  "artifact": 15881240804,
+  "zipSha256": "9accf122af2860bab35a42916f753d7cecf6f82c05f2d3a1f5ba815e40467a95",
+  "htmlBytes": 2169495,
+  "htmlSha256": "7dfd7f713269ed684fdb71467d1a6df6439b5a04aac6f5ebd29b5b4b5d4d19f7",
+  "fileResult": "True offline browser file:, 2 trusted Steps and Reset, renderer/summary/2-channel real uPlot samples track x=1+t², v=2t, I=1 A and reset. No HTTP. All four native file images and exact artifact hashes verified.",
+  "preExistingWideHold": {
+    "parentRun": 47404519595,
+    "artifact": 15878612468,
+    "original": "3840x2160-projector-fullscreen-idle.png",
+    "finding": "Default numeric F外=4.0N label itself is legible, but actual host handle's green dashed connector traverses native cyan v=1.00 m/s. Speed ink x1620.104–1780.504, y1086.031–1105.031 CSS; connector aligns y1095.0625 and ends at x1798.790. Confirmed in native 4K idle and hover crop. This is separate from repaired gray cross/native Ampère overlap and shared fallback labels. Keep both true arrow/drag geometry and move only speed label if practical."
+  },
+  "videoReadback": "Original raw 15879890684 checksum/CRC checked, VP9 decoded 146×1280×720 originals and actual live contact images reviewed. This adds no repeat playback; root retains authentic width hold.",
+  "strictAfter": 68
+}

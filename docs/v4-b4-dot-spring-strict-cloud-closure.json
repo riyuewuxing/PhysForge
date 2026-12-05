@@ -1,0 +1,45 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "builder-mechanics-lab",
+  "preset": "ideal-spring-oscillator",
+  "eligible": 258,
+  "before": 77,
+  "after": 78,
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417157961/artifacts/15885298569",
+    "Actual named Story 6/6 plus studio, fullscreen and sealed generated stock file."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47414704936/artifacts/15885005166",
+    "1280/1920/2560/3840 stock original screen matrix; native speed/status 22/20px at 4K."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47200938010/artifacts/15771497389",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47414704936/artifacts/15885005166",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417157961/artifacts/15885298569",
+    "Horizontal undamped analytic oscillator. Engine x and v match 20 N/m and trusted 40 N/m variant. Formula ω=6.325 rad/s at k=40. Two independent displayed energies conserve 15.625 J at stock; 8 true Steps follow continuous solution. WASM dynamics inactive."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47200938010/artifacts/15771497389",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47192721382/artifacts/15766179936",
+    "Use already reviewed true compact native cycle; 83 actual paint states span 1.4125 s, >1.405 s theoretical. Verified fixed post and rail, actual cart across extrema; separate native VP8 original of full compact swing, not sparse screenshot."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47414704936/artifacts/15885005166",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417157961/artifacts/15885298569",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47418012299/artifacts/15885224990",
+    "Root reviewed physical rail/mass proportions, native Story, worksheet with spring geometry, and ruler; on maximum compression there is genuinely less horizontal span, not camera tracking. Separate 4K label fixes retained."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47414704936/artifacts/15885005166",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417157961/artifacts/15885298569",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47418012299/artifacts/15885224990",
+    "True k mouse, Step/Reset, both independent layer restores exact, channel A changed leaving B and physical state exact. Camera pan +37/+18 restore, true endpoint ruler predicted 2.265104 m and showed 2.265 m, genuine SVG download, genuine native offline no HTTP and exact reset/reload. No direct physical handle or 3D belongs to this lesson."
+  ],
+  "G": "Only this stock ideal spring. No altered solver, energy, axes, or physically measured hardware, BYOK or final L3 claim.",
+  "newArtifacts": {
+    "printRulerZIP": "08fad5cbd39408aaacf6a5311842c35e5139b118e9e59516bda12aa952805fe2",
+    "svg": "b6c6d09818de3d4535af12405a8603cb2f4c016ba8d72f3f09abd03834a91039",
+    "storyFileZIP": "2f092353964af6fa676cb18c369f34862a000b3cadd3e0252b404c6fb24b0088"
+  }
+}

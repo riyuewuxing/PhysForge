@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react';
 import { build } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { b4CompressionPlugin, finalizeB4Html } from './b4-compression.mjs';
+import { embedB4StandaloneHan } from './b4-standalone-han.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../..');
@@ -181,7 +182,8 @@ async function main() {
   }
 
   const builtHtml = fs.readFileSync(builtHtmlPath, 'utf8');
-  const html = pluginDirName === 'mech-free-sandbox' ? finalizeB4Html(builtHtml) : builtHtml;
+  const html = pluginDirName === 'mech-free-sandbox'
+    ? embedB4StandaloneHan(finalizeB4Html(builtHtml)) : builtHtml;
   const distDir = path.resolve(__dirname, 'dist');
   fs.mkdirSync(distDir, { recursive: true });
   const finalOutPath = out

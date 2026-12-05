@@ -1,0 +1,566 @@
+{
+  "pack": "T06",
+  "presets": 51,
+  "product": "e01c4f0ac045b1271dd9f03732647743e2cc57f5",
+  "level": "OBSERVED_ASSERTIONS_ONLY",
+  "counts": {
+    "passed": 56,
+    "failed": 0,
+    "pending": 50
+  },
+  "results": [
+    {
+      "model": "builder-optics-ray",
+      "preset": "double-slit-interference",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Independent per-mode optical geometry, all boundary cases and visual ray labels."
+      ]
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "optical-fiber",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Independent per-mode optical geometry, all boundary cases and visual ray labels."
+      ]
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "parallel-glass-slab",
+      "passed": [
+        "positive lateral shift and glass-bend toward normal"
+      ],
+      "failed": [],
+      "pending": [
+        "Independent per-mode optical geometry, all boundary cases and visual ray labels."
+      ]
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "prism-dispersion",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Independent per-mode optical geometry, all boundary cases and visual ray labels."
+      ]
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "thin-lens-real-image",
+      "passed": [
+        "finite positive image distance and inverted image"
+      ],
+      "failed": [],
+      "pending": [
+        "Independent per-mode optical geometry, all boundary cases and visual ray labels."
+      ]
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "tir-water-air",
+      "passed": [
+        "measured critical-angle crossing; reflected fraction reaches 1 with zero transmitted share",
+        "interface power closure"
+      ],
+      "failed": [],
+      "pending": [
+        "Independent per-mode optical geometry, all boundary cases and visual ray labels."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "air-wedge-concave-defect",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "air-wedge-flat-fringes",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-missing-order-3",
+      "passed": [
+        "first missing order is 3"
+      ],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-overlap-invalid",
+      "passed": [
+        "invalid overlapping grating rejected"
+      ],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-rational-missing",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-single-slit",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newton-bright-center",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newton-dense-outer-rings",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newtons-rings-standard",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "wedge-convex-defect",
+      "passed": [],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "wedge-zero-angle",
+      "passed": [
+        "parallel-film boundary is dark for this half-wave-loss preset"
+      ],
+      "failed": [],
+      "pending": [
+        "Other spacing, missing-order, and defect measurements and visual profiles."
+      ]
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "carnot-crossed-reservoirs",
+      "passed": [
+        "crossed reservoirs rejected without invented cycle work"
+      ],
+      "failed": [],
+      "pending": [
+        "Sample-dwell convergence or full phase/event timings by mode."
+      ]
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "carnot-ideal-cycle",
+      "passed": [
+        "closed cycle: zero delta U and total heat equals work"
+      ],
+      "failed": [],
+      "pending": [
+        "Sample-dwell convergence or full phase/event timings by mode."
+      ]
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "kinetic-md-300-maxwell",
+      "passed": [
+        "positive kinetic energy and relative drift below one part per million"
+      ],
+      "failed": [],
+      "pending": [
+        "Sample-dwell convergence or full phase/event timings by mode."
+      ]
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "md-400-pollen",
+      "passed": [
+        "positive kinetic energy and relative drift below one part per million"
+      ],
+      "failed": [],
+      "pending": [
+        "Sample-dwell convergence or full phase/event timings by mode."
+      ]
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "md-fast-sample",
+      "passed": [
+        "positive kinetic energy and relative drift below one part per million"
+      ],
+      "failed": [],
+      "pending": [
+        "Sample-dwell convergence or full phase/event timings by mode."
+      ]
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "rect-pv-thermo-cycle",
+      "passed": [
+        "closed cycle: zero delta U and total heat equals work"
+      ],
+      "failed": [],
+      "pending": [
+        "Sample-dwell convergence or full phase/event timings by mode."
+      ]
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "rect-pv-wide",
+      "passed": [
+        "closed cycle: zero delta U and total heat equals work"
+      ],
+      "failed": [],
+      "pending": [
+        "Sample-dwell convergence or full phase/event timings by mode."
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "cylinder-cooling-hit-pin",
+      "passed": [
+        "positive thermodynamic state and ideal gas closure",
+        "positive pin reaction by captured late frame"
+      ],
+      "failed": [],
+      "pending": [
+        "Pin/pump step neighbors and sign/oracle for individual stages."
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "cylinder-pin-detach",
+      "passed": [
+        "positive thermodynamic state and ideal gas closure",
+        "reaction vanishes by captured late frame"
+      ],
+      "failed": [],
+      "pending": [
+        "Pin/pump step neighbors and sign/oracle for individual stages."
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-horizontal-reference",
+      "passed": [
+        "positive thermodynamic state and ideal gas closure",
+        "retained plus spilled mercury equals original column"
+      ],
+      "failed": [],
+      "pending": [
+        "Pin/pump step neighbors and sign/oracle for individual stages."
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-spill-conserved",
+      "passed": [
+        "positive thermodynamic state and ideal gas closure",
+        "retained plus spilled mercury equals original column"
+      ],
+      "failed": [],
+      "pending": [
+        "Pin/pump step neighbors and sign/oracle for individual stages."
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-tube-inverted-spill",
+      "passed": [
+        "positive thermodynamic state and ideal gas closure",
+        "retained plus spilled mercury equals original column"
+      ],
+      "failed": [],
+      "pending": [
+        "Pin/pump step neighbors and sign/oracle for individual stages."
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "pump-injection-stages",
+      "passed": [
+        "positive thermodynamic state and ideal gas closure",
+        "measured terminal pump stage equals requested integer count"
+      ],
+      "failed": [],
+      "pending": [
+        "Pin/pump step neighbors and sign/oracle for individual stages."
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "pump-zero-stroke",
+      "passed": [
+        "positive thermodynamic state and ideal gas closure",
+        "measured terminal pump stage equals requested integer count"
+      ],
+      "failed": [],
+      "pending": [
+        "Pin/pump step neighbors and sign/oracle for individual stages."
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "vacuum-pump-boyle-strokes",
+      "passed": [
+        "positive thermodynamic state and ideal gas closure",
+        "measured terminal pump stage equals requested integer count"
+      ],
+      "failed": [],
+      "pending": [
+        "Pin/pump step neighbors and sign/oracle for individual stages."
+      ]
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-double-slit-fast",
+      "passed": [
+        "valid numerical domain and Courant bounded by 2D stability limit",
+        "stepped real field from reset"
+      ],
+      "failed": [],
+      "pending": [
+        "Screen wavefront and diffraction/measurement plateau not implied by solver steps."
+      ]
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-double-slit-interference",
+      "passed": [
+        "valid numerical domain and Courant bounded by 2D stability limit",
+        "stepped real field from reset"
+      ],
+      "failed": [],
+      "pending": [
+        "Screen wavefront and diffraction/measurement plateau not implied by solver steps."
+      ]
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-obstacle-shadow-bend",
+      "passed": [
+        "valid numerical domain and Courant bounded by 2D stability limit",
+        "stepped real field from reset"
+      ],
+      "failed": [],
+      "pending": [
+        "Screen wavefront and diffraction/measurement plateau not implied by solver steps."
+      ]
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-overlap-invalid",
+      "passed": [
+        "overlap refusal: no valid aperture, time advance or averaging"
+      ],
+      "failed": [],
+      "pending": []
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-refraction-snell",
+      "passed": [
+        "valid numerical domain and Courant bounded by 2D stability limit",
+        "stepped real field from reset"
+      ],
+      "failed": [],
+      "pending": [
+        "Screen wavefront and diffraction/measurement plateau not implied by solver steps."
+      ]
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-single-slit-diffraction",
+      "passed": [
+        "valid numerical domain and Courant bounded by 2D stability limit",
+        "stepped real field from reset"
+      ],
+      "failed": [],
+      "pending": [
+        "Screen wavefront and diffraction/measurement plateau not implied by solver steps."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "causal-wavefront-left",
+      "passed": [
+        "wave speed equals frequency times wavelength",
+        "causal left/right probe is quiet before its computed arrival"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "causal-wavefront-startup",
+      "passed": [
+        "wave speed equals frequency times wavelength",
+        "causal left/right probe is quiet before its computed arrival"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-moving-source",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-offaxis",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-sonic-boundary",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-two-branches",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-anti-phase-misconception",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-causal-two-arrivals",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-in-phase",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "standing-wave-node",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "standing-wave-nodes",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "supersonic-mach-cone",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "transverse-slope-rule",
+      "passed": [
+        "wave speed equals frequency times wavelength"
+      ],
+      "failed": [],
+      "pending": [
+        "Per-branch causal, Doppler, interference and node event frames."
+      ]
+    }
+  ]
+}

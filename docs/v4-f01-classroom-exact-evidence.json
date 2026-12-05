@@ -1,0 +1,272 @@
+{
+  "source": "c166c9431927982d31e73baa022cfc9a011d9d71",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.36",
+  "photos": {
+    "cylinder-pin-detach-start-bench.png": "03a311fee3115d5642c3c0cb0b5f61c427afb7de5d49a3b85dcb602efa12213e",
+    "cylinder-pin-detach-start-full.png": "73d7247c131a9bc6a09574b6eb48660981b9f93789b741d6e7d97afd4e34781c",
+    "cylinder-pin-detach-first-phase-mid-bench.png": "e7c069aea2e639c83bb9dd29ce7a1ef71b4dbe38c04e0fd3afbca3c0f05aca6d",
+    "cylinder-pin-detach-first-phase-mid-full.png": "c064b3f85a40d9f6c319ae1fca97511f3fc39447cda4c924a90f794627e4771b",
+    "cylinder-pin-detach-before-corner-bench.png": "a8740ab2906343c67dee7d747511b1a236611c89a621d501ed50704f37f89310",
+    "cylinder-pin-detach-before-corner-full.png": "9e0f77f89e550858fb80c02c238ca7e8a78b55494d0947bd7222e32a5f9216d9",
+    "cylinder-pin-detach-after-corner-bench.png": "b38a5586b231c054be2200aa2862cd999b407a8f94e391faad419f9ab7cf086f",
+    "cylinder-pin-detach-after-corner-full.png": "4e30db8e054553c03040a2bbeac38b06630278e898e8014f957614d00fb94a9e",
+    "cylinder-pin-detach-second-phase-mid-bench.png": "b02963f54d20e9fd7deadd21333794dc7e68b73c73fb822ab60f261913164b88",
+    "cylinder-pin-detach-second-phase-mid-full.png": "7f122d1d4cafe33d23d6f2e47dd361d2b822a31dc6e228104bc85bd7ef37fc35",
+    "cylinder-pin-detach-target-bench.png": "3b8023f847527bf2ff791d7a1eedfaf824508e8dca77fc5234acd4d1a04e306e",
+    "cylinder-pin-detach-target-full.png": "03b28c6d81cfe94781cadbab1c58162a67448e71be4072ed7d21f054cd40b863",
+    "cylinder-cooling-hit-pin-start-bench.png": "4ec3c7fdf1d5a80cdd6c620ccea5431a8227ea04d0d469f1fa436f51e840cf04",
+    "cylinder-cooling-hit-pin-start-full.png": "a254ae3765b59486af093e064c4d2a24a123a2fbf632f76284557370f41ccab8",
+    "cylinder-cooling-hit-pin-first-phase-mid-bench.png": "60e30e0fba7e25a8b3155e1519343f08eba69ceb0c3e3d01d41c47ecdc07df00",
+    "cylinder-cooling-hit-pin-first-phase-mid-full.png": "e83250c9b108fa5a14a178166fac1190ae44293f86d3bb73413d6c1166ca81e5",
+    "cylinder-cooling-hit-pin-before-corner-bench.png": "9ed13f883e8bb16db19cd58b773c6da3f4e131fdb86d4ff7f9158d8efd40ee94",
+    "cylinder-cooling-hit-pin-before-corner-full.png": "e1fc18173c65d642e6c2a62fc428d902842dc70e6833f50bda79c0a15f646a29",
+    "cylinder-cooling-hit-pin-after-corner-bench.png": "af78c8a6267b70d67ec75a135a0887f6494e09ac2c82b7acd16febc9b2e418a5",
+    "cylinder-cooling-hit-pin-after-corner-full.png": "6d8790b857d649f53cc60ce4e3f0f1ab12318002d7cf0243332bfe4b487fd831",
+    "cylinder-cooling-hit-pin-second-phase-mid-bench.png": "43892449008bd0ddf2cabc9598b2cce87850a8cf5914d67675587b529f68bc1e",
+    "cylinder-cooling-hit-pin-second-phase-mid-full.png": "7d8774117e03c4e91d795e9679fda3f7a0577d494f758ba131c885e93cee7462",
+    "cylinder-cooling-hit-pin-target-bench.png": "1ce3fc7818868e8722f868fcefc06fdcd7e1f5b458ab36434ce68bd375199eff",
+    "cylinder-cooling-hit-pin-target-full.png": "77f877f1b1872e9a1671676b443941746331c877f28141ad588434f77f03f5f8",
+    "mercury-tube-inverted-spill-default-bench.png": "feaafd7eadb89a0a91e2f1348d32aae1464b4f3265ac7a1a992556210adea231",
+    "mercury-tube-inverted-spill-default-full.png": "37348ff3d29246f492b353bd70e2e1821c625d761e4c411677e04c81ab2cf9dc",
+    "mercury-tube-inverted-spill-control-0-bench.png": "6fba5f27c246740c71214fed3290a21ecde19ed9fdd67d1efa94e1d06fd6ce49",
+    "mercury-tube-inverted-spill-control-0-full.png": "3b9728822bcd047151fc88c3d8a165354ddfd6cfa1821d6d68d93294e6ba3308",
+    "mercury-tube-inverted-spill-control-1-bench.png": "e0b6994ce7bcaf8c049292ec737e3f1a73e0cb4307cf7989dd38ed416f428822",
+    "mercury-tube-inverted-spill-control-1-full.png": "37348ff3d29246f492b353bd70e2e1821c625d761e4c411677e04c81ab2cf9dc",
+    "mercury-tube-inverted-spill-control-2-bench.png": "67e4b6e7eb0d2c773738ea53525bc1f48d72a2254dafa230a23f49a8b8ed7dd4",
+    "mercury-tube-inverted-spill-control-2-full.png": "4c80187b5e21646f4cfd5bc712578e436150c7c3ca880610988a89ef5e0c3a0d",
+    "mercury-spill-conserved-default-bench.png": "ad0d8b6f5135bfee081baad6a301e4d2e311feaf9e2a945860a0c2fde48f26f6",
+    "mercury-spill-conserved-default-full.png": "864c97f6ca1c7406c703d86950ac010541a9c85b883826399590867398b79f64",
+    "mercury-spill-conserved-control-0-bench.png": "f972ada7a0c3e8ab679bb776e83793adbf82a17666b5fc4fbf04868b0dfa3c21",
+    "mercury-spill-conserved-control-0-full.png": "fcd6c9e4aa17689a0ac6df10cd45a0dc833a3a9324b668fc5c977871cf3cea33",
+    "mercury-spill-conserved-control-1-bench.png": "d86a6592a4712cf7d844805709268ac35699701424da35cccbaef6c18bd38d36",
+    "mercury-spill-conserved-control-1-full.png": "bfb8d102b38541482cfa4485d774eb7cc1d913cb54e64dc5ed1b74a2b41a2f13",
+    "mercury-spill-conserved-control-2-bench.png": "7f14b2575a1bdc6734749cc23926accf3c7835962ca7225717a0c064fcb8e8c2",
+    "mercury-spill-conserved-control-2-full.png": "8923451dc0872942b2d2a6e1212fbf15036edde9d82ce13e593429d68227e5e7",
+    "mercury-horizontal-reference-default-bench.png": "ed471c9c259a9c8278ed3671545be1fb809012d52208e944e1eecd9348f999b5",
+    "mercury-horizontal-reference-default-full.png": "8923451dc0872942b2d2a6e1212fbf15036edde9d82ce13e593429d68227e5e7",
+    "mercury-horizontal-reference-control-0-bench.png": "f972ada7a0c3e8ab679bb776e83793adbf82a17666b5fc4fbf04868b0dfa3c21",
+    "mercury-horizontal-reference-control-0-full.png": "fcd6c9e4aa17689a0ac6df10cd45a0dc833a3a9324b668fc5c977871cf3cea33",
+    "mercury-horizontal-reference-control-1-bench.png": "d86a6592a4712cf7d844805709268ac35699701424da35cccbaef6c18bd38d36",
+    "mercury-horizontal-reference-control-1-full.png": "bfb8d102b38541482cfa4485d774eb7cc1d913cb54e64dc5ed1b74a2b41a2f13",
+    "mercury-horizontal-reference-control-2-bench.png": "7f14b2575a1bdc6734749cc23926accf3c7835962ca7225717a0c064fcb8e8c2",
+    "mercury-horizontal-reference-control-2-full.png": "8923451dc0872942b2d2a6e1212fbf15036edde9d82ce13e593429d68227e5e7",
+    "vacuum-pump-boyle-strokes-default-bench.png": "366faf25508a83c1cfdbbdfae6e2ccd2e19332905b34fd6b1cc8bb5152c476d4",
+    "vacuum-pump-boyle-strokes-default-full.png": "bc2250a1d61def6ec3237bf15f68609482bdeddd639209247f41b33f44405376",
+    "vacuum-pump-boyle-strokes-control-0-bench.png": "7ded81af356aabe3369f27824f37667746f06c8eaf690e73ac4f17a81637f312",
+    "vacuum-pump-boyle-strokes-control-0-full.png": "747650d6f6a00291cd2e81812cb549de7333b205fe756128ba772482d8f28885",
+    "vacuum-pump-boyle-strokes-control-1-bench.png": "d1644b45cc5d30caad1bc66dd5ce8f0b0fd0cf7447dff2092667526419a12592",
+    "vacuum-pump-boyle-strokes-control-1-full.png": "6aba0c86d85fc5f983c6822de5a7a7e86f7acf2795e27d2fe0fa6a1a68eb2ff5",
+    "vacuum-pump-boyle-strokes-control-2-bench.png": "ee0606ce934aec160b89ca5c7b7dc9ed5e69d61306b4cd05b92c3ba8679e7af2",
+    "vacuum-pump-boyle-strokes-control-2-full.png": "dc0634e10e325a75ee0442577ee0ab3e1eb4c5ff0fb266453056b32bbf38d1f6",
+    "pump-injection-stages-default-bench.png": "6beeb80b6c82412c05f76a66099971f4ea89f26206bc9ecf693251c599ebf949",
+    "pump-injection-stages-default-full.png": "9e17ae5d8ea5d972ab998b9874ed355d48eb5d05fd85d16ca8db09c3dc598e44",
+    "pump-injection-stages-control-0-bench.png": "441fc1f9beaee838817ebdb21ca488977a7dc8a3efea7506c170aa785f893fa8",
+    "pump-injection-stages-control-0-full.png": "793abfd6658a9d82efc12ca3cda422284490bdfcd7a375516fd80e5f0dcc87c9",
+    "pump-injection-stages-control-1-bench.png": "f08e94904c9681ef84a3f2d3b54eac594621a6b9ea51f42f36b40a424146b620",
+    "pump-injection-stages-control-1-full.png": "f0d43fcc22e865c2698620598c0ccdbdc776b5f227d134637985e113e4d0d2dc",
+    "pump-injection-stages-control-2-bench.png": "e61772fa590ba95e99b6000da8e34f7720a4691840436cd6082139baf7cb2799",
+    "pump-injection-stages-control-2-full.png": "58afcb23a0285fd999ecf90f1eac0d7578ca08a5b15971cdffa2e5c6eee10f46",
+    "pump-zero-stroke-default-bench.png": "6cd2f4c1b8510e2421f9e1c00f7ee3e37bbf79b08bb634fec877d407742bf844",
+    "pump-zero-stroke-default-full.png": "747650d6f6a00291cd2e81812cb549de7333b205fe756128ba772482d8f28885",
+    "pump-zero-stroke-control-0-bench.png": "d1644b45cc5d30caad1bc66dd5ce8f0b0fd0cf7447dff2092667526419a12592",
+    "pump-zero-stroke-control-0-full.png": "6aba0c86d85fc5f983c6822de5a7a7e86f7acf2795e27d2fe0fa6a1a68eb2ff5",
+    "pump-zero-stroke-control-1-bench.png": "7ded81af356aabe3369f27824f37667746f06c8eaf690e73ac4f17a81637f312",
+    "pump-zero-stroke-control-1-full.png": "747650d6f6a00291cd2e81812cb549de7333b205fe756128ba772482d8f28885"
+  },
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47097331802/artifacts/15714130869",
+  "archiveSha256": "5e76024f72e4b2967ca63be5d1829cd3c7a828438e7494c1f9aa93653123f4ae",
+  "reportSha256": "d0caa0d0e2cd31b9606b19d5b988c5e916f33887b30b64011bc0b2459ff7731f",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "rows": {
+    "cylinder-pin-detach": {
+      "kind": "dynamic",
+      "states": [
+        {
+          "tag": "start",
+          "time": 0
+        },
+        {
+          "tag": "first-phase-mid",
+          "time": 0.26666666666666694
+        },
+        {
+          "tag": "before-corner",
+          "time": 0.39583333333333315
+        },
+        {
+          "tag": "after-corner",
+          "time": 0.6458333333333323
+        },
+        {
+          "tag": "second-phase-mid",
+          "time": 1.595833333333329
+        },
+        {
+          "tag": "target",
+          "time": 2.729166666666697
+        }
+      ]
+    },
+    "cylinder-cooling-hit-pin": {
+      "kind": "dynamic",
+      "states": [
+        {
+          "tag": "start",
+          "time": 0
+        },
+        {
+          "tag": "first-phase-mid",
+          "time": 1.045833333333331
+        },
+        {
+          "tag": "before-corner",
+          "time": 2.04583333333333
+        },
+        {
+          "tag": "after-corner",
+          "time": 2.279166666666675
+        },
+        {
+          "tag": "second-phase-mid",
+          "time": 2.7458333333333647
+        },
+        {
+          "tag": "target",
+          "time": 3.400000000000064
+        }
+      ]
+    },
+    "mercury-tube-inverted-spill": {
+      "kind": "static",
+      "states": [
+        {
+          "tag": "default",
+          "time": 0
+        },
+        {
+          "tag": "control-0",
+          "time": 0
+        },
+        {
+          "tag": "control-1",
+          "time": 0
+        },
+        {
+          "tag": "control-2",
+          "time": 0
+        }
+      ]
+    },
+    "mercury-spill-conserved": {
+      "kind": "static",
+      "states": [
+        {
+          "tag": "default",
+          "time": 0
+        },
+        {
+          "tag": "control-0",
+          "time": 0
+        },
+        {
+          "tag": "control-1",
+          "time": 0
+        },
+        {
+          "tag": "control-2",
+          "time": 0
+        }
+      ]
+    },
+    "mercury-horizontal-reference": {
+      "kind": "static",
+      "states": [
+        {
+          "tag": "default",
+          "time": 0
+        },
+        {
+          "tag": "control-0",
+          "time": 0
+        },
+        {
+          "tag": "control-1",
+          "time": 0
+        },
+        {
+          "tag": "control-2",
+          "time": 0
+        }
+      ]
+    },
+    "vacuum-pump-boyle-strokes": {
+      "kind": "static",
+      "states": [
+        {
+          "tag": "default",
+          "time": 0
+        },
+        {
+          "tag": "control-0",
+          "time": 0
+        },
+        {
+          "tag": "control-1",
+          "time": 0
+        },
+        {
+          "tag": "control-2",
+          "time": 0
+        }
+      ]
+    },
+    "pump-injection-stages": {
+      "kind": "static",
+      "states": [
+        {
+          "tag": "default",
+          "time": 0
+        },
+        {
+          "tag": "control-0",
+          "time": 0
+        },
+        {
+          "tag": "control-1",
+          "time": 0
+        },
+        {
+          "tag": "control-2",
+          "time": 0
+        }
+      ]
+    },
+    "pump-zero-stroke": {
+      "kind": "static",
+      "states": [
+        {
+          "tag": "default",
+          "time": 0
+        },
+        {
+          "tag": "control-0",
+          "time": 0
+        },
+        {
+          "tag": "control-1",
+          "time": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+name: V4 O01 wedge flat, pit and bump genuine disconnected file
+on:
+  push:
+    branches: ['cloud/v4-dot-o01-wedge-profile-native']
+    paths:
+      - '.github/workflows/v4-dot-o01-wedge-real-file.yml'
+      - 'scripts/dot-o01-wedge-real-file.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PHYSFORGE_PRODUCT_SHA: '752baa20f0fe81ce97b2c8a47238ba11026fdc75'
+jobs:
+  disconnected-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    env:
+      PHYSFORGE_O01_SCOPE: file
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Export only this exact constant-force rods file
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/o01-wedge-real-file
+          node apps/singlefile-exporter/export.mjs --model optics-wave-interference --preset air-wedge-flat-fringes --out artifacts/o01-wedge-real-file/optics-wave-interference.html 2>&1 | tee artifacts/o01-wedge-real-file/export.log
+          test -s artifacts/o01-wedge-real-file/optics-wave-interference.html
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/o01-wedge-real-file
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/o01-wedge-real-file/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Open real file offline, only native stock step and reset
+        run: node scripts/dot-o01-wedge-real-file.mjs
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-o01-wedge-real-file-actual-file-${{ github.sha }}
+          path: artifacts/o01-wedge-real-file/
+          if-no-files-found: error
+          retention-days: 14

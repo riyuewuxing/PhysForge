@@ -1,0 +1,4203 @@
+{
+  "model": "em-ac-generator-rms",
+  "preset": "full-wave-rectifier-rms",
+  "status": "SCOPED_NATIVE_R1_WITNESS_PRESERVED",
+  "product": "8b5d04f9b3f71b4a3cf165b593ed1f9b25b16ab4",
+  "build": {
+    "bytes": 20626522,
+    "sha256": "db7b054d8f12fc26049289b83798f585ebed34abdf4353625c787cc16c4c840e",
+    "crc": 648,
+    "manifest": {
+      "source": "8b5d04f9b3f71b4a3cf165b593ed1f9b25b16ab4",
+      "harness": "460beaeab420dd0291f9aa1b5c74677c5081e5a8",
+      "run": "47440348699",
+      "files": 647,
+      "indexSha256": "e1da00afca0849b96d4f61aada9cb4edc47d9d478ccfd963b18112144b354f71",
+      "distSha256": "46ef84671b5a7ee4788f18f3f23f13f7a09dfd682119f210964db2e4467caa44"
+    }
+  },
+  "archive": {
+    "id": 15896956330,
+    "zip": "b2d456d92598f706986f82227fae92f61f61acf3975d0edf05f474981e122a57",
+    "bytes": 5506268,
+    "files": 17,
+    "reportSha": "b0180e9a69f6731614504ae4b3b3cc246ae617c459d61d7e5bd107e101b14454",
+    "originalImages": [
+      [
+        "02-negative-source-positive-load-held.png",
+        450390,
+        "e8d8dcbaa2b5af0db0fb0897c780948804238e9ae1845deb5457f82c6b2943ca"
+      ],
+      [
+        "03-separate-native-e-versus-load.png",
+        449815,
+        "8469badc7a4b1bf9e4e159b47f833623af2cb81bd9662d7d878b6096fc60bbbb"
+      ],
+      [
+        "01-positive-source-and-load.png",
+        449131,
+        "01408ff51a40f19519de5810cfe6190ba5766dd71c4eb197c0d11c8e3f0118ba"
+      ],
+      [
+        "03-shared-native-e-versus-load.png",
+        446961,
+        "2cfbdc86e2673d62e90bd23052d6f9621624665768a6f466f413d76fa64dd852"
+      ],
+      [
+        "04-real-coil-frame-held-negative-e.png",
+        449068,
+        "461b8ce6fd2ce2a0854d17838302499867024f56b0676fbca56c738ed5f86873"
+      ],
+      [
+        "05-native-full-wave-svg-positive-load-negative-e.png",
+        19282,
+        "07c16424cb62fbd6276e608c96227f75fd9f7e69dc4d08dd5d9df1f4c028a06c"
+      ],
+      [
+        "4K-ordinary-direct.png",
+        335996,
+        "96796012ef3381eada6ccaee245c56f3639e612baf473350cec7065a1e72a50c"
+      ],
+      [
+        "4K-workbench.png",
+        481794,
+        "ef3b73f3ace239a775aff22168fe4b23b52a462a36bed2de62cb54691ce42ab2"
+      ],
+      [
+        "compact-generated-5.png",
+        258117,
+        "6d6b6be7f89877dace26584f99a61f753e4d4eb1df1d65d3c9d37b287df57bea"
+      ],
+      [
+        "compact-ordinary-direct.png",
+        284856,
+        "2fde5467abc55a125f2e6d266ca24732754f4a512c9012085b5918368fa32efc"
+      ],
+      [
+        "compact-workbench.png",
+        320414,
+        "e2fc1762aca1e9b043ebdebc75ddf78a2615908e51cdc1de8c74d5ee7dc0c15e"
+      ],
+      [
+        "font.txt",
+        17,
+        "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+      ],
+      [
+        "full-wave-held-negative-native.svg",
+        7508,
+        "221fa381a621f75c8d15ffba2b3adb8acd3e328a436c2d5fbb4f36233a0eb107"
+      ],
+      [
+        "native-short-cusp-render-trace.json",
+        24728,
+        "313b9253207f625aa793c3164bd9fedcfe423bb4039fd8cbd10b4f807fe1b385"
+      ],
+      [
+        "report.json",
+        464420,
+        "b0180e9a69f6731614504ae4b3b3cc246ae617c459d61d7e5bd107e101b14454"
+      ],
+      [
+        "stock-full-wave-real-short-cusp.webm",
+        1568532,
+        "9a4f24fc8f6e0d2f5d08d81024347e9ad6982692266b43d57ec0cd086903cb03"
+      ],
+      [
+        "web-typecheck.txt",
+        97,
+        "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c"
+      ]
+    ]
+  },
+  "earlierCycle": {
+    "archive": 15700760540,
+    "challenge": {
+      "negativeSource": 28,
+      "maxRectError": 0,
+      "maxHeatError": 1.3322676295501878e-14,
+      "nearNegative": {
+        "t": 0.3833333333333332,
+        "waveform": "full-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": 0.010452846326765124,
+        "fluxLinkageWbTurn": 0.10452846326765124,
+        "sourceEmfV": -12.49753072129266,
+        "uInstV": 12.49753072129266,
+        "uRmsV": 8.885765876316732,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 1.249753072129266,
+        "pInstW": 15.618827412965384,
+        "pAvgW": 7.895683520871486,
+        "jouleHeatJ": 3.0919960670475843,
+        "referencePhase": 0.7666666666666664
+      }
+    }
+  },
+  "trace": {
+    "frames": 175,
+    "width": 1280,
+    "height": 720,
+    "pts": [
+      0,
+      6.96
+    ],
+    "maxGapS": 0.040000000000000036,
+    "videoSHA": "9a4f24fc8f6e0d2f5d08d81024347e9ad6982692266b43d57ec0cd086903cb03",
+    "traceSHA": "313b9253207f625aa793c3164bd9fedcfe423bb4039fd8cbd10b4f807fe1b385",
+    "visibleWarmCoilRows": [
+      36,
+      [
+        56,
+        2.24,
+        284,
+        289,
+        6
+      ],
+      [
+        42,
+        1.68,
+        232,
+        341,
+        110
+      ]
+    ],
+    "truePaintCoilSpan": [
+      1.3318982397108812,
+      99.64642908566464
+    ],
+    "actuallyBracketed": [
+      {
+        "t": 0.24583333333333368,
+        "waveform": "full-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": -0.09986295347545741,
+        "fluxLinkageWbTurn": -0.9986295347545742,
+        "sourceEmfV": 0.6576730226056609,
+        "uInstV": 0.6576730226056609,
+        "uRmsV": 8.885765876316732,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 0.06576730226056608,
+        "pInstW": 0.04325338046632661,
+        "pAvgW": 7.895683520871486,
+        "jouleHeatJ": 1.9738607841101756,
+        "referencePhase": 0.49166666666666736
+      },
+      {
+        "t": 0.254166666666667,
+        "waveform": "full-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": -0.09986295347545737,
+        "fluxLinkageWbTurn": -0.9986295347545737,
+        "sourceEmfV": -0.6576730226057637,
+        "uInstV": 0.6576730226057637,
+        "uRmsV": 8.885765876316732,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 0.06576730226057637,
+        "pInstW": 0.04325338046634013,
+        "pAvgW": 7.895683520871486,
+        "jouleHeatJ": 1.9739809763255667,
+        "referencePhase": 0.508333333333334
+      }
+    ],
+    "note": "Independent native video coil raster and trace wall clocks; absolute physical phase is not inferred from compressed frame PTS."
+  },
+  "held": {
+    "w": {
+      "data": {
+        "t": 0.3291666666666667,
+        "waveform": "full-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": -0.0544639035015027,
+        "fluxLinkageWbTurn": -0.544639035015027,
+        "sourceEmfV": -10.539045180157295,
+        "uInstV": 10.539045180157295,
+        "uRmsV": 8.885765876316732,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 1.0539045180157296,
+        "pInstW": 11.107147330939672,
+        "pAvgW": 7.895683520871486,
+        "jouleHeatJ": 2.3119970557751652,
+        "referencePhase": 0.6583333333333334
+      },
+      "labels": {
+        "uInstV": "10.539 V",
+        "uRmsV": "8.886 V",
+        "currentA": "1.054 A",
+        "sourceEmfV": "-10.539 V",
+        "fluxWb": "-0.054 Wb",
+        "pInstW": "11.107 W",
+        "pAvgW": "7.896 W",
+        "jouleHeatJ": "2.312 J"
+      },
+      "times": {
+        "tCanvas": 0.3291666666666667,
+        "tReadout": 0.3291666666666667,
+        "tScope": 0.3291666666666667
+      }
+    },
+    "plot": {
+      "shared": {
+        "a": "sourceEmfV",
+        "b": "uInstV",
+        "units": [
+          "V",
+          "V"
+        ],
+        "clocks": {
+          "tCanvas": 0.3291666666666667,
+          "tReadout": 0.3291666666666667,
+          "tScope": 0.3291666666666667
+        },
+        "n": 21,
+        "title": [
+          "参考线圈源电动势 e (V) · 点击切换",
+          "负载瞬时电压 u(t) (V) · 点击切换"
+        ],
+        "capt": "03-shared-native-e-versus-load.png",
+        "actualPlot": {
+          "ticks": [
+            {
+              "s": "0s",
+              "anchor": {
+                "x": 54,
+                "y": 95
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1",
+              "box": [
+                47.056640625,
+                95.125,
+                60.69140625,
+                104.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "0.1s",
+              "anchor": {
+                "x": 147,
+                "y": 95
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1",
+              "box": [
+                134.33203125,
+                95.125,
+                159.416015625,
+                104.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "0.2s",
+              "anchor": {
+                "x": 239,
+                "y": 95
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1",
+              "box": [
+                226.33203125,
+                95.125,
+                251.416015625,
+                104.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "0.3s",
+              "anchor": {
+                "x": 332,
+                "y": 95
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1",
+              "box": [
+                319.33203125,
+                95.125,
+                344.416015625,
+                104.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "0",
+              "anchor": {
+                "x": 39,
+                "y": 51
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#60a5fa",
+              "box": [
+                31.365234375,
+                45.125,
+                38.365234375,
+                54.125
+              ],
+              "maxWidth": null
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#60a5fa",
+              "p": [
+                {
+                  "x": 54.100000001490116,
+                  "y": 51.100000001490116
+                },
+                {
+                  "x": 69.10000000149012,
+                  "y": 45.100000001490116
+                },
+                {
+                  "x": 85.10000000149012,
+                  "y": 39.100000001490116
+                },
+                {
+                  "x": 100.10000000149012,
+                  "y": 34.100000001490116
+                },
+                {
+                  "x": 116.10000000149012,
+                  "y": 30.100000001490116
+                },
+                {
+                  "x": 131.10000000149012,
+                  "y": 26.100000001490116
+                },
+                {
+                  "x": 147.10000000149012,
+                  "y": 24.100000001490116
+                },
+                {
+                  "x": 162.10000000149012,
+                  "y": 23.100000001490116
+                },
+                {
+                  "x": 178.10000000149012,
+                  "y": 23.100000001490116
+                },
+                {
+                  "x": 193.10000000149012,
+                  "y": 24.100000001490116
+                },
+                {
+                  "x": 208.10000000149012,
+                  "y": 26.100000001490116
+                },
+                {
+                  "x": 224.10000000149012,
+                  "y": 30.100000001490116
+                },
+                {
+                  "x": 239.10000000149012,
+                  "y": 34.100000001490116
+                },
+                {
+                  "x": 255.10000000149012,
+                  "y": 39.100000001490116
+                },
+                {
+                  "x": 270.1000000014901,
+                  "y": 45.100000001490116
+                },
+                {
+                  "x": 286.1000000014901,
+                  "y": 51.100000001490116
+                },
+                {
+                  "x": 301.1000000014901,
+                  "y": 57.100000001490116
+                },
+                {
+                  "x": 317.1000000014901,
+                  "y": 62.100000001490116
+                },
+                {
+                  "x": 332.1000000014901,
+                  "y": 67.10000000149012
+                },
+                {
+                  "x": 347.1000000014901,
+                  "y": 72.10000000149012
+                },
+                {
+                  "x": 359.1000000014901,
+                  "y": 74.10000000149012
+                }
+              ]
+            },
+            {
+              "color": "#60a5fa",
+              "p": [
+                {
+                  "x": 57.700000009536744,
+                  "y": 51.74000000953674
+                },
+                {
+                  "x": 72.70000000953674,
+                  "y": 45.74000000953674
+                },
+                {
+                  "x": 88.70000000953674,
+                  "y": 39.74000000953674
+                },
+                {
+                  "x": 103.70000000953674,
+                  "y": 34.74000000953674
+                },
+                {
+                  "x": 119.70000000953674,
+                  "y": 30.740000009536743
+                },
+                {
+                  "x": 134.70000000953675,
+                  "y": 26.740000009536743
+                },
+                {
+                  "x": 150.70000000953675,
+                  "y": 24.740000009536743
+                },
+                {
+                  "x": 165.70000000953675,
+                  "y": 23.740000009536743
+                },
+                {
+                  "x": 181.70000000953675,
+                  "y": 23.740000009536743
+                },
+                {
+                  "x": 196.70000000953675,
+                  "y": 24.740000009536743
+                },
+                {
+                  "x": 211.70000000953675,
+                  "y": 26.740000009536743
+                },
+                {
+                  "x": 227.70000000953675,
+                  "y": 30.740000009536743
+                },
+                {
+                  "x": 242.70000000953675,
+                  "y": 34.74000000953674
+                },
+                {
+                  "x": 258.7000000095367,
+                  "y": 39.74000000953674
+                },
+                {
+                  "x": 273.7000000095367,
+                  "y": 45.74000000953674
+                },
+                {
+                  "x": 289.7000000095367,
+                  "y": 51.74000000953674
+                },
+                {
+                  "x": 304.7000000095367,
+                  "y": 57.74000000953674
+                },
+                {
+                  "x": 320.7000000095367,
+                  "y": 62.74000000953674
+                },
+                {
+                  "x": 335.7000000095367,
+                  "y": 67.74000000953674
+                },
+                {
+                  "x": 350.7000000095367,
+                  "y": 72.74000000953674
+                },
+                {
+                  "x": 362.7000000095367,
+                  "y": 74.74000000953674
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "p": [
+                {
+                  "x": 54,
+                  "y": 51
+                },
+                {
+                  "x": 69,
+                  "y": 45
+                },
+                {
+                  "x": 85,
+                  "y": 39
+                },
+                {
+                  "x": 100,
+                  "y": 34
+                },
+                {
+                  "x": 116,
+                  "y": 30
+                },
+                {
+                  "x": 131,
+                  "y": 26
+                },
+                {
+                  "x": 147,
+                  "y": 24
+                },
+                {
+                  "x": 162,
+                  "y": 23
+                },
+                {
+                  "x": 178,
+                  "y": 23
+                },
+                {
+                  "x": 193,
+                  "y": 24
+                },
+                {
+                  "x": 208,
+                  "y": 26
+                },
+                {
+                  "x": 224,
+                  "y": 30
+                },
+                {
+                  "x": 239,
+                  "y": 34
+                },
+                {
+                  "x": 255,
+                  "y": 39
+                },
+                {
+                  "x": 270,
+                  "y": 45
+                },
+                {
+                  "x": 286,
+                  "y": 51
+                },
+                {
+                  "x": 301,
+                  "y": 45
+                },
+                {
+                  "x": 317,
+                  "y": 39
+                },
+                {
+                  "x": 332,
+                  "y": 34
+                },
+                {
+                  "x": 347,
+                  "y": 30
+                },
+                {
+                  "x": 359,
+                  "y": 27
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "p": [
+                {
+                  "x": 57.49999998807906,
+                  "y": 51.69999998807907
+                },
+                {
+                  "x": 72.49999998807907,
+                  "y": 45.69999998807907
+                },
+                {
+                  "x": 88.49999998807907,
+                  "y": 39.69999998807907
+                },
+                {
+                  "x": 103.49999998807907,
+                  "y": 34.69999998807907
+                },
+                {
+                  "x": 119.49999998807907,
+                  "y": 30.69999998807907
+                },
+                {
+                  "x": 134.49999998807908,
+                  "y": 26.69999998807907
+                },
+                {
+                  "x": 150.49999998807908,
+                  "y": 24.69999998807907
+                },
+                {
+                  "x": 165.49999998807908,
+                  "y": 23.69999998807907
+                },
+                {
+                  "x": 181.4999999880791,
+                  "y": 23.69999998807907
+                },
+                {
+                  "x": 196.4999999880791,
+                  "y": 24.69999998807907
+                },
+                {
+                  "x": 211.4999999880791,
+                  "y": 26.69999998807907
+                },
+                {
+                  "x": 227.4999999880791,
+                  "y": 30.69999998807907
+                },
+                {
+                  "x": 242.4999999880791,
+                  "y": 34.69999998807907
+                },
+                {
+                  "x": 258.4999999880791,
+                  "y": 39.69999998807907
+                },
+                {
+                  "x": 273.4999999880791,
+                  "y": 45.69999998807907
+                },
+                {
+                  "x": 289.4999999880791,
+                  "y": 51.69999998807907
+                },
+                {
+                  "x": 304.4999999880791,
+                  "y": 45.69999998807907
+                },
+                {
+                  "x": 320.4999999880791,
+                  "y": 39.69999998807907
+                },
+                {
+                  "x": 335.4999999880791,
+                  "y": 34.69999998807907
+                },
+                {
+                  "x": 350.4999999880791,
+                  "y": 30.69999998807907
+                },
+                {
+                  "x": 362.4999999880791,
+                  "y": 27.69999998807907
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "separate": {
+        "a": "sourceEmfV",
+        "b": "currentA",
+        "units": [
+          "V",
+          "A"
+        ],
+        "clocks": {
+          "tCanvas": 0.3291666666666667,
+          "tReadout": 0.3291666666666667,
+          "tScope": 0.3291666666666667
+        },
+        "n": 21,
+        "title": [
+          "参考线圈源电动势 e (V) · 点击切换",
+          "负载电流 i(t) (A) · 点击切换"
+        ],
+        "capt": "03-separate-native-e-versus-load.png",
+        "actualPlot": {
+          "ticks": [
+            {
+              "s": "0s",
+              "anchor": {
+                "x": 54,
+                "y": 95
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1",
+              "box": [
+                47.056640625,
+                95.125,
+                60.69140625,
+                104.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "0.1s",
+              "anchor": {
+                "x": 138,
+                "y": 95
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1",
+              "box": [
+                125.33203125,
+                95.125,
+                150.416015625,
+                104.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "0.2s",
+              "anchor": {
+                "x": 222,
+                "y": 95
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1",
+              "box": [
+                209.33203125,
+                95.125,
+                234.416015625,
+                104.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "0.3s",
+              "anchor": {
+                "x": 306,
+                "y": 95
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1",
+              "box": [
+                293.33203125,
+                95.125,
+                318.416015625,
+                104.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "0",
+              "anchor": {
+                "x": 39,
+                "y": 51
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#60a5fa",
+              "box": [
+                31.365234375,
+                45.125,
+                38.365234375,
+                54.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "0",
+              "anchor": {
+                "x": 345,
+                "y": 80
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#a78bfa",
+              "box": [
+                345,
+                74.125,
+                352,
+                83.125
+              ],
+              "maxWidth": null
+            },
+            {
+              "s": "1",
+              "anchor": {
+                "x": 345,
+                "y": 35
+              },
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#a78bfa",
+              "box": [
+                346,
+                29.125,
+                352,
+                38.125
+              ],
+              "maxWidth": null
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#60a5fa",
+              "p": [
+                {
+                  "x": 54.100000001490116,
+                  "y": 51.100000001490116
+                },
+                {
+                  "x": 68.10000000149012,
+                  "y": 45.100000001490116
+                },
+                {
+                  "x": 82.10000000149012,
+                  "y": 39.100000001490116
+                },
+                {
+                  "x": 96.10000000149012,
+                  "y": 34.100000001490116
+                },
+                {
+                  "x": 110.10000000149012,
+                  "y": 30.100000001490116
+                },
+                {
+                  "x": 124.10000000149012,
+                  "y": 26.100000001490116
+                },
+                {
+                  "x": 138.10000000149012,
+                  "y": 24.100000001490116
+                },
+                {
+                  "x": 152.10000000149012,
+                  "y": 23.100000001490116
+                },
+                {
+                  "x": 166.10000000149012,
+                  "y": 23.100000001490116
+                },
+                {
+                  "x": 180.10000000149012,
+                  "y": 24.100000001490116
+                },
+                {
+                  "x": 194.10000000149012,
+                  "y": 26.100000001490116
+                },
+                {
+                  "x": 208.10000000149012,
+                  "y": 30.100000001490116
+                },
+                {
+                  "x": 222.10000000149012,
+                  "y": 34.100000001490116
+                },
+                {
+                  "x": 236.10000000149012,
+                  "y": 39.100000001490116
+                },
+                {
+                  "x": 250.10000000149012,
+                  "y": 45.100000001490116
+                },
+                {
+                  "x": 264.1000000014901,
+                  "y": 51.100000001490116
+                },
+                {
+                  "x": 278.1000000014901,
+                  "y": 57.100000001490116
+                },
+                {
+                  "x": 292.1000000014901,
+                  "y": 62.100000001490116
+                },
+                {
+                  "x": 306.1000000014901,
+                  "y": 67.10000000149012
+                },
+                {
+                  "x": 320.1000000014901,
+                  "y": 72.10000000149012
+                },
+                {
+                  "x": 330.1000000014901,
+                  "y": 74.10000000149012
+                }
+              ]
+            },
+            {
+              "color": "#a78bfa",
+              "p": [
+                {
+                  "x": 54,
+                  "y": 80
+                },
+                {
+                  "x": 68,
+                  "y": 68
+                },
+                {
+                  "x": 82,
+                  "y": 57
+                },
+                {
+                  "x": 96,
+                  "y": 47
+                },
+                {
+                  "x": 110,
+                  "y": 38
+                },
+                {
+                  "x": 124,
+                  "y": 31
+                },
+                {
+                  "x": 138,
+                  "y": 26
+                },
+                {
+                  "x": 152,
+                  "y": 24
+                },
+                {
+                  "x": 166,
+                  "y": 24
+                },
+                {
+                  "x": 180,
+                  "y": 26
+                },
+                {
+                  "x": 194,
+                  "y": 31
+                },
+                {
+                  "x": 208,
+                  "y": 38
+                },
+                {
+                  "x": 222,
+                  "y": 47
+                },
+                {
+                  "x": 236,
+                  "y": 57
+                },
+                {
+                  "x": 250,
+                  "y": 68
+                },
+                {
+                  "x": 264,
+                  "y": 80
+                },
+                {
+                  "x": 278,
+                  "y": 68
+                },
+                {
+                  "x": 292,
+                  "y": 57
+                },
+                {
+                  "x": 306,
+                  "y": 47
+                },
+                {
+                  "x": 320,
+                  "y": 38
+                },
+                {
+                  "x": 330,
+                  "y": 33
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "image": "02-negative-source-positive-load-held.png"
+  },
+  "structuralHolds": [
+    {
+      "kind": "actual near rather than exact neutral reads “|Φ| 最大”",
+      "singleTruth": {
+        "s": {
+          "t": 0.24583333333333368,
+          "waveform": "full-wave",
+          "freqHz": 2,
+          "dutyCycleD": 0.5,
+          "loadR": 10,
+          "fluxWb": -0.09986295347545741,
+          "fluxLinkageWbTurn": -0.9986295347545742,
+          "sourceEmfV": 0.6576730226056609,
+          "uInstV": 0.6576730226056609,
+          "uRmsV": 8.885765876316732,
+          "uPeakV": 12.566370614359172,
+          "loadPeakAbsV": 12.566370614359172,
+          "currentA": 0.06576730226056608,
+          "pInstW": 0.04325338046632661,
+          "pAvgW": 7.895683520871486,
+          "jouleHeatJ": 1.9738607841101756,
+          "referencePhase": 0.49166666666666736
+        },
+        "wallMs": 1930.2999999999884,
+        "coil": [
+          {
+            "x": 278.38444911372903,
+            "y": 176.33300970873785
+          },
+          {
+            "x": 197.44079360471756,
+            "y": 176.33300970873785
+          },
+          {
+            "x": 197.44079360471756,
+            "y": 347.3776699029126
+          },
+          {
+            "x": 278.38444911372903,
+            "y": 347.3776699029126
+          }
+        ],
+        "dots": [
+          {
+            "x": 683.6155339805828,
+            "y": 178.1682951888161,
+            "fill": "#38bdf8",
+            "r": 4
+          },
+          {
+            "x": 683.6155339805828,
+            "y": 389.9271088667142,
+            "fill": "#f472b6",
+            "r": 4
+          }
+        ],
+        "phaseInk": {
+          "s": "中性面附近 · |Φ| 最大、e≈0",
+          "anchor": {
+            "x": 237.9126213592233,
+            "y": 74.36407766990294
+          },
+          "font": "13px sans-serif",
+          "color": "#fbbf24",
+          "box": [
+            158.9699944060983,
+            66.94220266990294,
+            316.6252678435983,
+            80.94220266990294
+          ],
+          "maxWidth": null
+        }
+      }
+    },
+    {
+      "kind": "actual full-wave symbolic card lacks the load rectification equation",
+      "file": "02-negative-source-positive-load-held.png"
+    },
+    {
+      "kind": "actual full-wave nonnegative load graph headline reads ±",
+      "label": {
+        "s": "u / V · ±12.6 · Urms=8.89",
+        "anchor": {
+          "x": 686.904854368932,
+          "y": 94.1
+        },
+        "font": "13px sans-serif",
+        "color": "#38bdf8",
+        "box": [
+          613.795723509557,
+          88.678125,
+          759.784004759557,
+          97.678125
+        ],
+        "maxWidth": null
+      },
+      "file": "02-negative-source-positive-load-held.png"
+    },
+    {
+      "kind": "real printed RMS caption has visible raw TeX markup",
+      "literal": {
+        "x": "459.014",
+        "y": "102.672",
+        "text-anchor": "start",
+        "font-size": "13",
+        "font-family": "Times New Roman, serif",
+        "fill": "#111827",
+        "text": "U_{\\rm rms}=8.89\\,\\mathrm V",
+        "bbox": [
+          459.0140380859375,
+          90.85334777832031,
+          622.3136596679688,
+          105.2983627319336
+        ]
+      },
+      "file": "05-native-full-wave-svg-positive-load-negative-e.png"
+    },
+    {
+      "kind": "actual full-wave coil reference overlaps shared host",
+      "file": "04-real-coil-frame-held-negative-e.png",
+      "contacts": [
+        {
+          "k": "voltage",
+          "via": "right-control-panel",
+          "area": 10405.161474219984
+        },
+        {
+          "k": "heat",
+          "via": "right-control-panel",
+          "area": 13584.51636912053
+        },
+        {
+          "k": "理想全波整流 · 负载",
+          "via": "right-control-panel",
+          "area": 649.6205703883461
+        },
+        {
+          "k": "u / V · ±12.6 · Urms=8.89",
+          "via": "right-control-panel",
+          "area": 461.3375962340697
+        },
+        {
+          "k": "p / W · 0–15.8 · Pavg=7.90",
+          "via": "right-control-panel",
+          "area": 672.1695293537596
+        },
+        {
+          "k": "t/T · T=0.50 s",
+          "via": "right-control-panel",
+          "area": 93.90598831917396
+        }
+      ]
+    },
+    {
+      "kind": "E07 full-wave generated-5 native chrome intersects actual ink",
+      "file": "compact-generated-5.png",
+      "areas": [
+        {
+          "k": "voltage",
+          "via": "fullscreen-formula",
+          "area": 9529.157227596917
+        },
+        {
+          "k": "heat",
+          "via": "fullscreen-formula",
+          "area": 12440.844158251542
+        },
+        {
+          "k": "中性面附近 · |Φ| 最大、e≈0",
+          "via": "fullscreen-title",
+          "area": 2207.173828125
+        },
+        {
+          "k": "理想全波整流 · 负载",
+          "via": "fullscreen-formula",
+          "area": 1165.3971495573462
+        },
+        {
+          "k": "u / V · ±12.6 · Urms=8.89",
+          "via": "fullscreen-formula",
+          "area": 771.2295804063809
+        },
+        {
+          "k": "p / W · 0–15.8 · Pavg=7.90",
+          "via": "fullscreen-formula",
+          "area": 1085.358841583508
+        },
+        {
+          "k": "t/T · T=0.50 s",
+          "via": "fullscreen-formula",
+          "area": 256.3697953314087
+        }
+      ]
+    },
+    {
+      "kind": "true 4K E07 full-wave teaching labels stay fixed-small",
+      "file": "4K-workbench.png",
+      "fonts": [
+        [
+          "B →  ·  线圈斜投影",
+          13
+        ],
+        [
+          "源 e = 0.00 V",
+          13
+        ],
+        [
+          "中性面附近 · |Φ| 最大、e≈0",
+          13
+        ],
+        [
+          "理想全波整流 · 负载",
+          14
+        ],
+        [
+          "u / V · ±12.6 · Urms=8.89",
+          13
+        ],
+        [
+          "p / W · 0–15.8 · Pavg=7.90",
+          13
+        ],
+        [
+          "t/T · T=0.50 s",
+          11
+        ]
+      ]
+    },
+    {
+      "kind": "true 4K E07 full-wave teaching labels stay fixed-small",
+      "file": "4K-ordinary-direct.png",
+      "fonts": [
+        [
+          "B →  ·  线圈斜投影",
+          13
+        ],
+        [
+          "源 e = 0.00 V",
+          13
+        ],
+        [
+          "中性面附近 · |Φ| 最大、e≈0",
+          13
+        ],
+        [
+          "理想全波整流 · 负载",
+          14
+        ],
+        [
+          "u / V · ±12.6 · Urms=8.89",
+          13
+        ],
+        [
+          "p / W · 0–15.8 · Pavg=7.90",
+          13
+        ],
+        [
+          "t/T · T=0.50 s",
+          11
+        ]
+      ]
+    }
+  ],
+  "exactCompactStory": {
+    "raw": {
+      "state": {
+        "t": 0,
+        "waveform": "full-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": 0.1,
+        "fluxLinkageWbTurn": 1,
+        "sourceEmfV": 0,
+        "uInstV": 0,
+        "uRmsV": 8.885765876316732,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 0,
+        "pInstW": 0,
+        "pAvgW": 7.895683520871486,
+        "jouleHeatJ": 0,
+        "referencePhase": 0
+      },
+      "view": {
+        "bounds": {
+          "minX": -2.55,
+          "maxX": 2.6,
+          "minY": -1.2,
+          "maxY": 1.18
+        },
+        "width": 1024,
+        "height": 433,
+        "scale": 1.3787270104346587,
+        "offsetX": 47.61806722689073,
+        "offsetY": -1.4327731092436977,
+        "safe": {
+          "left": 30,
+          "right": 663,
+          "top": 90,
+          "bottom": 417
+        },
+        "stockStory": false,
+        "automatic": false
+      },
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "w": 1024,
+        "h": 433,
+        "back": [
+          1024,
+          433
+        ]
+      },
+      "labels": [
+        {
+          "s": "N",
+          "anchor": {
+            "x": 193.20798319327736,
+            "y": 215.06722689075627
+          },
+          "font": "bold 15px sans-serif",
+          "color": "#e2e8f0",
+          "box": [
+            188.79172342765236,
+            209.20785189075627,
+            197.79172342765236,
+            219.20785189075627
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "S",
+          "anchor": {
+            "x": 413.8550420168067,
+            "y": 215.06722689075627
+          },
+          "font": "bold 15px sans-serif",
+          "color": "#e2e8f0",
+          "box": [
+            408.8526006105567,
+            209.20785189075627,
+            418.8526006105567,
+            219.20785189075627
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "B →  ·  线圈斜投影",
+          "anchor": {
+            "x": 300.6659663865546,
+            "y": 83.25210084033614
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            247.1364253709296,
+            75.83022584033614,
+            355.1955074021796,
+            88.83022584033614
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "源 e = 0.00 V",
+          "anchor": {
+            "x": 300.6659663865546,
+            "y": 328.2563025210084
+          },
+          "font": "13px sans-serif",
+          "color": "#fbbf24",
+          "box": [
+            262.5451167771796,
+            320.8344275210084,
+            339.1159175584296,
+            333.8344275210084
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "中性面附近 · |Φ| 最大、e≈0",
+          "anchor": {
+            "x": 300.6659663865546,
+            "y": 51.73109243697482
+          },
+          "font": "13px sans-serif",
+          "color": "#fbbf24",
+          "box": [
+            221.7233394334296,
+            44.30921743697482,
+            379.3786128709296,
+            58.30921743697482
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "理想全波整流 · 负载",
+          "anchor": {
+            "x": 691.813025210084,
+            "y": 31.672268907563023
+          },
+          "font": "bold 14px sans-serif",
+          "color": "#e2e8f0",
+          "box": [
+            628.592322085084,
+            22.531643907563023,
+            754.033728335084,
+            38.53164390756302
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "u / V · ±12.6 · Urms=8.89",
+          "anchor": {
+            "x": 691.813025210084,
+            "y": 68.92436974789916
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            618.703894350709,
+            63.50249474789916,
+            764.692175600709,
+            72.50249474789916
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "p / W · 0–15.8 · Pavg=7.90",
+          "anchor": {
+            "x": 691.813025210084,
+            "y": 232.26050420168067
+          },
+          "font": "13px sans-serif",
+          "color": "#f472b6",
+          "box": [
+            613.949499819459,
+            226.83862920168067,
+            769.446570131959,
+            238.83862920168067
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "0",
+          "anchor": {
+            "x": 519.8802521008403,
+            "y": 349.74789915966386
+          },
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            516.8214142102153,
+            344.77914915966386,
+            522.8214142102153,
+            352.77914915966386
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "½",
+          "anchor": {
+            "x": 691.813025210084,
+            "y": 349.74789915966386
+          },
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            687.226111147584,
+            344.77914915966386,
+            696.226111147584,
+            352.77914915966386
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "1",
+          "anchor": {
+            "x": 863.7457983193277,
+            "y": 349.74789915966386
+          },
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            860.6869604287027,
+            344.77914915966386,
+            866.6869604287027,
+            352.77914915966386
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "t/T · T=0.50 s",
+          "anchor": {
+            "x": 691.813025210084,
+            "y": 396.8067226890756
+          },
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            658.955359194459,
+            391.8379726890756,
+            725.170691225709,
+            399.8379726890756
+          ],
+          "maxWidth": null
+        }
+      ],
+      "dots": [
+        {
+          "x": 519.8802521008403,
+          "y": 144.8613445378151,
+          "fill": "#38bdf8",
+          "r": 4
+        },
+        {
+          "x": 519.8802521008403,
+          "y": 326.82352941176475,
+          "fill": "#f472b6",
+          "r": 4
+        }
+      ],
+      "lines": [
+        {
+          "color": "#38bdf8",
+          "width": 1.399999976158142,
+          "dash": [],
+          "p": [
+            {
+              "x": 218.99789915966386,
+              "y": 306.7647058823529
+            },
+            {
+              "x": 388.0651260504202,
+              "y": 306.7647058823529
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "width": 1.399999976158142,
+          "dash": [],
+          "p": [
+            {
+              "x": 373.73739495798316,
+              "y": 299.60084033613447
+            },
+            {
+              "x": 388.0651260504202,
+              "y": 306.7647058823529
+            },
+            {
+              "x": 373.73739495798316,
+              "y": 313.9285714285715
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "width": 1.399999976158142,
+          "dash": [],
+          "p": [
+            {
+              "x": 218.99789915966386,
+              "y": 111.9075630252101
+            },
+            {
+              "x": 388.0651260504202,
+              "y": 111.9075630252101
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "width": 1.399999976158142,
+          "dash": [],
+          "p": [
+            {
+              "x": 373.73739495798316,
+              "y": 104.74369747899159
+            },
+            {
+              "x": 388.0651260504202,
+              "y": 111.9075630252101
+            },
+            {
+              "x": 373.73739495798316,
+              "y": 119.07142857142858
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "width": 1.399999976158142,
+          "dash": [],
+          "p": [
+            {
+              "x": 300.6659663865546,
+              "y": 309.6302521008403
+            },
+            {
+              "x": 300.6659663865546,
+              "y": 113.34033613445379
+            }
+          ]
+        },
+        {
+          "color": "#f59e0b",
+          "width": 5,
+          "dash": [],
+          "p": [
+            {
+              "x": 269.1449579831933,
+              "y": 140.56302521008405
+            },
+            {
+              "x": 332.18697478991595,
+              "y": 140.56302521008405
+            },
+            {
+              "x": 332.18697478991595,
+              "y": 289.57142857142856
+            },
+            {
+              "x": 269.1449579831933,
+              "y": 289.57142857142856
+            }
+          ]
+        },
+        {
+          "color": "#fde68a",
+          "width": 1.7999999523162842,
+          "dash": [],
+          "p": [
+            {
+              "x": 269.1449579831933,
+              "y": 140.56302521008405
+            },
+            {
+              "x": 332.18697478991595,
+              "y": 140.56302521008405
+            },
+            {
+              "x": 332.18697478991595,
+              "y": 289.57142857142856
+            },
+            {
+              "x": 269.1449579831933,
+              "y": 289.57142857142856
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "width": 2.299999952316284,
+          "dash": [],
+          "p": [
+            {
+              "x": 519.8802521008403,
+              "y": 144.8613445378151
+            },
+            {
+              "x": 522.0294117647059,
+              "y": 142.8363298392507
+            },
+            {
+              "x": 524.1785714285714,
+              "y": 140.81443756657552
+            },
+            {
+              "x": 526.3277310924369,
+              "y": 138.7987853311243
+            },
+            {
+              "x": 528.4768907563025,
+              "y": 136.79248112254675
+            },
+            {
+              "x": 530.6260504201681,
+              "y": 134.79861851651265
+            },
+            {
+              "x": 532.7752100840336,
+              "y": 132.82027190464248
+            },
+            {
+              "x": 534.9243697478992,
+              "y": 130.86049175401828
+            },
+            {
+              "x": 537.0735294117646,
+              "y": 128.92229990358464
+            },
+            {
+              "x": 539.2226890756302,
+              "y": 127.00868490469202
+            },
+            {
+              "x": 541.3718487394958,
+              "y": 125.12259741296705
+            },
+            {
+              "x": 543.5210084033613,
+              "y": 123.26694563861568
+            },
+            {
+              "x": 545.6701680672269,
+              "y": 121.44459086217364
+            },
+            {
+              "x": 547.8193277310925,
+              "y": 119.65834302261925
+            },
+            {
+              "x": 549.968487394958,
+              "y": 117.91095638465133
+            },
+            {
+              "x": 552.1176470588235,
+              "y": 116.20512529181246
+            },
+            {
+              "x": 554.266806722689,
+              "y": 114.54348001200673
+            },
+            {
+              "x": 556.4159663865546,
+              "y": 112.92858268181715
+            },
+            {
+              "x": 558.5651260504202,
+              "y": 111.36292335587676
+            },
+            {
+              "x": 560.7142857142857,
+              "y": 109.84891616738491
+            },
+            {
+              "x": 562.8634453781513,
+              "y": 108.38889560568884
+            },
+            {
+              "x": 565.0126050420168,
+              "y": 106.98511291667027
+            },
+            {
+              "x": 567.1617647058823,
+              "y": 105.63973263148748
+            },
+            {
+              "x": 569.3109243697479,
+              "y": 104.3548292290251
+            },
+            {
+              "x": 571.4600840336134,
+              "y": 103.1323839371981
+            },
+            {
+              "x": 573.609243697479,
+              "y": 101.97428167804183
+            },
+            {
+              "x": 575.7584033613446,
+              "y": 100.88230816129902
+            },
+            {
+              "x": 577.90756302521,
+              "y": 99.85814713098465
+            },
+            {
+              "x": 580.0567226890756,
+              "y": 98.90337776917478
+            },
+            {
+              "x": 582.2058823529412,
+              "y": 98.01947226102232
+            },
+            {
+              "x": 584.3550420168067,
+              "y": 97.20779352475398
+            },
+            {
+              "x": 586.5042016806723,
+              "y": 96.46959311014952
+            },
+            {
+              "x": 588.6533613445378,
+              "y": 95.80600926874243
+            },
+            {
+              "x": 590.8025210084033,
+              "y": 95.2180651987186
+            },
+            {
+              "x": 592.9516806722689,
+              "y": 94.706667467219
+            },
+            {
+              "x": 595.1008403361344,
+              "y": 94.27260461247876
+            },
+            {
+              "x": 597.25,
+              "y": 93.91654592795837
+            },
+            {
+              "x": 599.3991596638655,
+              "y": 93.63904043034171
+            },
+            {
+              "x": 601.5483193277311,
+              "y": 93.44051601299212
+            },
+            {
+              "x": 603.6974789915967,
+              "y": 93.3212787861718
+            },
+            {
+              "x": 605.8466386554621,
+              "y": 93.28151260504202
+            },
+            {
+              "x": 607.9957983193277,
+              "y": 93.3212787861718
+            },
+            {
+              "x": 610.1449579831933,
+              "y": 93.44051601299212
+            },
+            {
+              "x": 612.2941176470588,
+              "y": 93.63904043034171
+            },
+            {
+              "x": 614.4432773109244,
+              "y": 93.91654592795837
+            },
+            {
+              "x": 616.5924369747898,
+              "y": 94.27260461247876
+            },
+            {
+              "x": 618.7415966386554,
+              "y": 94.706667467219
+            },
+            {
+              "x": 620.890756302521,
+              "y": 95.2180651987186
+            },
+            {
+              "x": 623.0399159663865,
+              "y": 95.80600926874243
+            },
+            {
+              "x": 625.1890756302521,
+              "y": 96.46959311014952
+            },
+            {
+              "x": 627.3382352941176,
+              "y": 97.20779352475398
+            },
+            {
+              "x": 629.4873949579832,
+              "y": 98.01947226102229
+            },
+            {
+              "x": 631.6365546218487,
+              "y": 98.90337776917477
+            },
+            {
+              "x": 633.7857142857142,
+              "y": 99.85814713098465
+            },
+            {
+              "x": 635.9348739495798,
+              "y": 100.88230816129902
+            },
+            {
+              "x": 638.0840336134454,
+              "y": 101.97428167804182
+            },
+            {
+              "x": 640.2331932773109,
+              "y": 103.1323839371981
+            },
+            {
+              "x": 642.3823529411765,
+              "y": 104.3548292290251
+            },
+            {
+              "x": 644.531512605042,
+              "y": 105.63973263148748
+            },
+            {
+              "x": 646.6806722689075,
+              "y": 106.98511291667029
+            },
+            {
+              "x": 648.829831932773,
+              "y": 108.38889560568884
+            },
+            {
+              "x": 650.9789915966386,
+              "y": 109.84891616738489
+            },
+            {
+              "x": 653.1281512605042,
+              "y": 111.36292335587676
+            },
+            {
+              "x": 655.2773109243697,
+              "y": 112.92858268181715
+            },
+            {
+              "x": 657.4264705882352,
+              "y": 114.54348001200673
+            },
+            {
+              "x": 659.5756302521008,
+              "y": 116.20512529181246
+            },
+            {
+              "x": 661.7247899159663,
+              "y": 117.91095638465131
+            },
+            {
+              "x": 663.8739495798319,
+              "y": 119.65834302261926
+            },
+            {
+              "x": 666.0231092436975,
+              "y": 121.44459086217364
+            },
+            {
+              "x": 668.172268907563,
+              "y": 123.2669456386157
+            },
+            {
+              "x": 670.3214285714286,
+              "y": 125.12259741296705
+            },
+            {
+              "x": 672.4705882352941,
+              "y": 127.00868490469198
+            },
+            {
+              "x": 674.6197478991596,
+              "y": 128.92229990358464
+            },
+            {
+              "x": 676.7689075630252,
+              "y": 130.86049175401826
+            },
+            {
+              "x": 678.9180672268908,
+              "y": 132.82027190464245
+            },
+            {
+              "x": 681.0672268907563,
+              "y": 134.79861851651265
+            },
+            {
+              "x": 683.2163865546219,
+              "y": 136.79248112254675
+            },
+            {
+              "x": 685.3655462184875,
+              "y": 138.7987853311243
+            },
+            {
+              "x": 687.5147058823529,
+              "y": 140.81443756657552
+            },
+            {
+              "x": 689.6638655462185,
+              "y": 142.83632983925074
+            },
+            {
+              "x": 691.813025210084,
+              "y": 144.8613445378151
+            }
+          ]
+        },
+        {
+          "color": "#f472b6",
+          "width": 2.299999952316284,
+          "dash": [],
+          "p": [
+            {
+              "x": 519.8802521008403,
+              "y": 326.82352941176475
+            },
+            {
+              "x": 522.0294117647059,
+              "y": 326.719735520464
+            },
+            {
+              "x": 524.1785714285714,
+              "y": 326.40899377041654
+            },
+            {
+              "x": 526.3277310924369,
+              "y": 325.8932199878436
+            },
+            {
+              "x": 528.4768907563025,
+              "y": 325.17559408962694
+            },
+            {
+              "x": 530.6260504201681,
+              "y": 324.26054047806383
+            },
+            {
+              "x": 532.7752100840336,
+              "y": 323.15370076295585
+            },
+            {
+              "x": 534.9243697478992,
+              "y": 321.861898979208
+            },
+            {
+              "x": 537.0735294117646,
+              "y": 320.3930995143851
+            },
+            {
+              "x": 539.2226890756302,
+              "y": 318.75635800561287
+            },
+            {
+              "x": 541.3718487394958,
+              "y": 316.96176550856467
+            },
+            {
+              "x": 543.5210084033613,
+              "y": 315.0203862827476
+            },
+            {
+              "x": 545.6701680672269,
+              "y": 312.9441895766628
+            },
+            {
+              "x": 547.8193277310925,
+              "y": 310.74597583340864
+            },
+            {
+              "x": 549.968487394958,
+              "y": 308.43929777169274
+            },
+            {
+              "x": 552.1176470588235,
+              "y": 306.0383768288136
+            },
+            {
+              "x": 554.266806722689,
+              "y": 303.5580154807716
+            },
+            {
+              "x": 556.4159663865546,
+              "y": 301.0135059800811
+            },
+            {
+              "x": 558.5651260504202,
+              "y": 298.4205360739491
+            },
+            {
+              "x": 560.7142857142857,
+              "y": 295.795092284097
+            },
+            {
+              "x": 562.8634453781513,
+              "y": 293.1533613445378
+            },
+            {
+              "x": 565.0126050420168,
+              "y": 290.51163040497863
+            },
+            {
+              "x": 567.1617647058823,
+              "y": 287.8861866151265
+            },
+            {
+              "x": 569.3109243697479,
+              "y": 285.2932167089946
+            },
+            {
+              "x": 571.4600840336134,
+              "y": 282.74870720830404
+            },
+            {
+              "x": 573.609243697479,
+              "y": 280.268345860262
+            },
+            {
+              "x": 575.7584033613446,
+              "y": 277.86742491738295
+            },
+            {
+              "x": 577.90756302521,
+              "y": 275.560746855667
+            },
+            {
+              "x": 580.0567226890756,
+              "y": 273.3625331124129
+            },
+            {
+              "x": 582.2058823529412,
+              "y": 271.286336406328
+            },
+            {
+              "x": 584.3550420168067,
+              "y": 269.34495718051096
+            },
+            {
+              "x": 586.5042016806723,
+              "y": 267.5503646834628
+            },
+            {
+              "x": 588.6533613445378,
+              "y": 265.9136231746906
+            },
+            {
+              "x": 590.8025210084033,
+              "y": 264.4448237098676
+            },
+            {
+              "x": 592.9516806722689,
+              "y": 263.15302192611983
+            },
+            {
+              "x": 595.1008403361344,
+              "y": 262.0461822110118
+            },
+            {
+              "x": 597.25,
+              "y": 261.1311285994487
+            },
+            {
+              "x": 599.3991596638655,
+              "y": 260.413502701232
+            },
+            {
+              "x": 601.5483193277311,
+              "y": 259.8977289186591
+            },
+            {
+              "x": 603.6974789915967,
+              "y": 259.5869871686117
+            },
+            {
+              "x": 605.8466386554621,
+              "y": 259.48319327731093
+            },
+            {
+              "x": 607.9957983193277,
+              "y": 259.5869871686117
+            },
+            {
+              "x": 610.1449579831933,
+              "y": 259.8977289186591
+            },
+            {
+              "x": 612.2941176470588,
+              "y": 260.413502701232
+            },
+            {
+              "x": 614.4432773109244,
+              "y": 261.1311285994487
+            },
+            {
+              "x": 616.5924369747898,
+              "y": 262.0461822110118
+            },
+            {
+              "x": 618.7415966386554,
+              "y": 263.15302192611983
+            },
+            {
+              "x": 620.890756302521,
+              "y": 264.4448237098676
+            },
+            {
+              "x": 623.0399159663865,
+              "y": 265.9136231746906
+            },
+            {
+              "x": 625.1890756302521,
+              "y": 267.5503646834628
+            },
+            {
+              "x": 627.3382352941176,
+              "y": 269.34495718051096
+            },
+            {
+              "x": 629.4873949579832,
+              "y": 271.286336406328
+            },
+            {
+              "x": 631.6365546218487,
+              "y": 273.36253311241285
+            },
+            {
+              "x": 633.7857142857142,
+              "y": 275.560746855667
+            },
+            {
+              "x": 635.9348739495798,
+              "y": 277.86742491738295
+            },
+            {
+              "x": 638.0840336134454,
+              "y": 280.26834586026195
+            },
+            {
+              "x": 640.2331932773109,
+              "y": 282.74870720830404
+            },
+            {
+              "x": 642.3823529411765,
+              "y": 285.2932167089946
+            },
+            {
+              "x": 644.531512605042,
+              "y": 287.8861866151265
+            },
+            {
+              "x": 646.6806722689075,
+              "y": 290.51163040497863
+            },
+            {
+              "x": 648.829831932773,
+              "y": 293.1533613445378
+            },
+            {
+              "x": 650.9789915966386,
+              "y": 295.795092284097
+            },
+            {
+              "x": 653.1281512605042,
+              "y": 298.4205360739491
+            },
+            {
+              "x": 655.2773109243697,
+              "y": 301.01350598008105
+            },
+            {
+              "x": 657.4264705882352,
+              "y": 303.5580154807716
+            },
+            {
+              "x": 659.5756302521008,
+              "y": 306.0383768288136
+            },
+            {
+              "x": 661.7247899159663,
+              "y": 308.43929777169274
+            },
+            {
+              "x": 663.8739495798319,
+              "y": 310.74597583340864
+            },
+            {
+              "x": 666.0231092436975,
+              "y": 312.9441895766628
+            },
+            {
+              "x": 668.172268907563,
+              "y": 315.0203862827476
+            },
+            {
+              "x": 670.3214285714286,
+              "y": 316.96176550856467
+            },
+            {
+              "x": 672.4705882352941,
+              "y": 318.75635800561287
+            },
+            {
+              "x": 674.6197478991596,
+              "y": 320.393099514385
+            },
+            {
+              "x": 676.7689075630252,
+              "y": 321.861898979208
+            },
+            {
+              "x": 678.9180672268908,
+              "y": 323.1537007629558
+            },
+            {
+              "x": 681.0672268907563,
+              "y": 324.26054047806383
+            },
+            {
+              "x": 683.2163865546219,
+              "y": 325.17559408962694
+            },
+            {
+              "x": 685.3655462184875,
+              "y": 325.8932199878436
+            },
+            {
+              "x": 687.5147058823529,
+              "y": 326.40899377041654
+            },
+            {
+              "x": 689.6638655462185,
+              "y": 326.719735520464
+            },
+            {
+              "x": 691.813025210084,
+              "y": 326.82352941176475
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "width": 2.299999952316284,
+          "dash": [],
+          "p": [
+            {
+              "x": 691.813025210084,
+              "y": 144.8613445378151
+            },
+            {
+              "x": 693.9621848739496,
+              "y": 142.83632983925077
+            },
+            {
+              "x": 696.1113445378151,
+              "y": 140.81443756657558
+            },
+            {
+              "x": 698.2605042016806,
+              "y": 138.7987853311243
+            },
+            {
+              "x": 700.4096638655462,
+              "y": 136.79248112254675
+            },
+            {
+              "x": 702.5588235294117,
+              "y": 134.79861851651265
+            },
+            {
+              "x": 704.7079831932773,
+              "y": 132.82027190464248
+            },
+            {
+              "x": 706.8571428571429,
+              "y": 130.8604917540183
+            },
+            {
+              "x": 709.0063025210084,
+              "y": 128.92229990358464
+            },
+            {
+              "x": 711.155462184874,
+              "y": 127.00868490469199
+            },
+            {
+              "x": 713.3046218487394,
+              "y": 125.12259741296705
+            },
+            {
+              "x": 715.453781512605,
+              "y": 123.26694563861571
+            },
+            {
+              "x": 717.6029411764705,
+              "y": 121.44459086217367
+            },
+            {
+              "x": 719.7521008403361,
+              "y": 119.65834302261925
+            },
+            {
+              "x": 721.9012605042017,
+              "y": 117.91095638465133
+            },
+            {
+              "x": 724.0504201680673,
+              "y": 116.20512529181246
+            },
+            {
+              "x": 726.1995798319327,
+              "y": 114.54348001200674
+            },
+            {
+              "x": 728.3487394957983,
+              "y": 112.92858268181715
+            },
+            {
+              "x": 730.4978991596638,
+              "y": 111.36292335587673
+            },
+            {
+              "x": 732.6470588235294,
+              "y": 109.84891616738491
+            },
+            {
+              "x": 734.796218487395,
+              "y": 108.38889560568884
+            },
+            {
+              "x": 736.9453781512605,
+              "y": 106.98511291667029
+            },
+            {
+              "x": 739.094537815126,
+              "y": 105.6397326314875
+            },
+            {
+              "x": 741.2436974789916,
+              "y": 104.35482922902509
+            },
+            {
+              "x": 743.3928571428571,
+              "y": 103.1323839371981
+            },
+            {
+              "x": 745.5420168067227,
+              "y": 101.97428167804183
+            },
+            {
+              "x": 747.6911764705882,
+              "y": 100.88230816129902
+            },
+            {
+              "x": 749.8403361344538,
+              "y": 99.85814713098465
+            },
+            {
+              "x": 751.9894957983194,
+              "y": 98.90337776917478
+            },
+            {
+              "x": 754.1386554621848,
+              "y": 98.01947226102232
+            },
+            {
+              "x": 756.2878151260504,
+              "y": 97.20779352475398
+            },
+            {
+              "x": 758.4369747899159,
+              "y": 96.46959311014952
+            },
+            {
+              "x": 760.5861344537815,
+              "y": 95.80600926874243
+            },
+            {
+              "x": 762.7352941176471,
+              "y": 95.2180651987186
+            },
+            {
+              "x": 764.8844537815125,
+              "y": 94.706667467219
+            },
+            {
+              "x": 767.0336134453781,
+              "y": 94.27260461247876
+            },
+            {
+              "x": 769.1827731092437,
+              "y": 93.91654592795837
+            },
+            {
+              "x": 771.3319327731092,
+              "y": 93.63904043034171
+            },
+            {
+              "x": 773.4810924369748,
+              "y": 93.44051601299212
+            },
+            {
+              "x": 775.6302521008404,
+              "y": 93.3212787861718
+            },
+            {
+              "x": 777.7794117647059,
+              "y": 93.28151260504202
+            },
+            {
+              "x": 779.9285714285713,
+              "y": 93.3212787861718
+            },
+            {
+              "x": 782.0777310924369,
+              "y": 93.44051601299212
+            },
+            {
+              "x": 784.2268907563025,
+              "y": 93.63904043034171
+            },
+            {
+              "x": 786.376050420168,
+              "y": 93.91654592795837
+            },
+            {
+              "x": 788.5252100840336,
+              "y": 94.27260461247876
+            },
+            {
+              "x": 790.6743697478992,
+              "y": 94.706667467219
+            },
+            {
+              "x": 792.8235294117646,
+              "y": 95.21806519871859
+            },
+            {
+              "x": 794.9726890756302,
+              "y": 95.80600926874243
+            },
+            {
+              "x": 797.1218487394958,
+              "y": 96.46959311014952
+            },
+            {
+              "x": 799.2710084033613,
+              "y": 97.20779352475398
+            },
+            {
+              "x": 801.4201680672269,
+              "y": 98.01947226102229
+            },
+            {
+              "x": 803.5693277310924,
+              "y": 98.90337776917477
+            },
+            {
+              "x": 805.718487394958,
+              "y": 99.85814713098465
+            },
+            {
+              "x": 807.8676470588234,
+              "y": 100.88230816129902
+            },
+            {
+              "x": 810.0168067226891,
+              "y": 101.97428167804182
+            },
+            {
+              "x": 812.1659663865546,
+              "y": 103.13238393719809
+            },
+            {
+              "x": 814.3151260504201,
+              "y": 104.35482922902509
+            },
+            {
+              "x": 816.4642857142857,
+              "y": 105.6397326314875
+            },
+            {
+              "x": 818.6134453781513,
+              "y": 106.98511291667026
+            },
+            {
+              "x": 820.7626050420167,
+              "y": 108.38889560568884
+            },
+            {
+              "x": 822.9117647058823,
+              "y": 109.84891616738491
+            },
+            {
+              "x": 825.0609243697479,
+              "y": 111.36292335587672
+            },
+            {
+              "x": 827.2100840336134,
+              "y": 112.92858268181715
+            },
+            {
+              "x": 829.359243697479,
+              "y": 114.54348001200673
+            },
+            {
+              "x": 831.5084033613446,
+              "y": 116.20512529181246
+            },
+            {
+              "x": 833.65756302521,
+              "y": 117.91095638465129
+            },
+            {
+              "x": 835.8067226890755,
+              "y": 119.65834302261923
+            },
+            {
+              "x": 837.9558823529412,
+              "y": 121.44459086217361
+            },
+            {
+              "x": 840.1050420168067,
+              "y": 123.26694563861568
+            },
+            {
+              "x": 842.2542016806723,
+              "y": 125.12259741296704
+            },
+            {
+              "x": 844.4033613445378,
+              "y": 127.00868490469198
+            },
+            {
+              "x": 846.5525210084033,
+              "y": 128.92229990358464
+            },
+            {
+              "x": 848.7016806722688,
+              "y": 130.86049175401828
+            },
+            {
+              "x": 850.8508403361345,
+              "y": 132.82027190464248
+            },
+            {
+              "x": 853,
+              "y": 134.79861851651262
+            },
+            {
+              "x": 855.1491596638655,
+              "y": 136.79248112254675
+            },
+            {
+              "x": 857.2983193277311,
+              "y": 138.79878533112426
+            },
+            {
+              "x": 859.4474789915967,
+              "y": 140.81443756657555
+            },
+            {
+              "x": 861.5966386554621,
+              "y": 142.8363298392507
+            },
+            {
+              "x": 863.7457983193277,
+              "y": 144.8613445378151
+            }
+          ]
+        },
+        {
+          "color": "#f472b6",
+          "width": 2.299999952316284,
+          "dash": [],
+          "p": [
+            {
+              "x": 691.813025210084,
+              "y": 326.82352941176475
+            },
+            {
+              "x": 693.9621848739496,
+              "y": 326.719735520464
+            },
+            {
+              "x": 696.1113445378151,
+              "y": 326.40899377041654
+            },
+            {
+              "x": 698.2605042016806,
+              "y": 325.8932199878436
+            },
+            {
+              "x": 700.4096638655462,
+              "y": 325.17559408962694
+            },
+            {
+              "x": 702.5588235294117,
+              "y": 324.26054047806383
+            },
+            {
+              "x": 704.7079831932773,
+              "y": 323.15370076295585
+            },
+            {
+              "x": 706.8571428571429,
+              "y": 321.8618989792081
+            },
+            {
+              "x": 709.0063025210084,
+              "y": 320.393099514385
+            },
+            {
+              "x": 711.155462184874,
+              "y": 318.75635800561287
+            },
+            {
+              "x": 713.3046218487394,
+              "y": 316.9617655085647
+            },
+            {
+              "x": 715.453781512605,
+              "y": 315.0203862827476
+            },
+            {
+              "x": 717.6029411764705,
+              "y": 312.9441895766628
+            },
+            {
+              "x": 719.7521008403361,
+              "y": 310.74597583340864
+            },
+            {
+              "x": 721.9012605042017,
+              "y": 308.43929777169274
+            },
+            {
+              "x": 724.0504201680673,
+              "y": 306.0383768288137
+            },
+            {
+              "x": 726.1995798319327,
+              "y": 303.5580154807716
+            },
+            {
+              "x": 728.3487394957983,
+              "y": 301.0135059800811
+            },
+            {
+              "x": 730.4978991596638,
+              "y": 298.4205360739491
+            },
+            {
+              "x": 732.6470588235294,
+              "y": 295.795092284097
+            },
+            {
+              "x": 734.796218487395,
+              "y": 293.1533613445378
+            },
+            {
+              "x": 736.9453781512605,
+              "y": 290.51163040497863
+            },
+            {
+              "x": 739.094537815126,
+              "y": 287.8861866151266
+            },
+            {
+              "x": 741.2436974789916,
+              "y": 285.2932167089945
+            },
+            {
+              "x": 743.3928571428571,
+              "y": 282.74870720830404
+            },
+            {
+              "x": 745.5420168067227,
+              "y": 280.268345860262
+            },
+            {
+              "x": 747.6911764705882,
+              "y": 277.867424917383
+            },
+            {
+              "x": 749.8403361344538,
+              "y": 275.560746855667
+            },
+            {
+              "x": 751.9894957983194,
+              "y": 273.3625331124129
+            },
+            {
+              "x": 754.1386554621848,
+              "y": 271.286336406328
+            },
+            {
+              "x": 756.2878151260504,
+              "y": 269.34495718051096
+            },
+            {
+              "x": 758.4369747899159,
+              "y": 267.5503646834628
+            },
+            {
+              "x": 760.5861344537815,
+              "y": 265.9136231746906
+            },
+            {
+              "x": 762.7352941176471,
+              "y": 264.4448237098676
+            },
+            {
+              "x": 764.8844537815125,
+              "y": 263.15302192611983
+            },
+            {
+              "x": 767.0336134453781,
+              "y": 262.0461822110118
+            },
+            {
+              "x": 769.1827731092437,
+              "y": 261.1311285994487
+            },
+            {
+              "x": 771.3319327731092,
+              "y": 260.413502701232
+            },
+            {
+              "x": 773.4810924369748,
+              "y": 259.8977289186591
+            },
+            {
+              "x": 775.6302521008404,
+              "y": 259.5869871686117
+            },
+            {
+              "x": 777.7794117647059,
+              "y": 259.48319327731093
+            },
+            {
+              "x": 779.9285714285713,
+              "y": 259.5869871686117
+            },
+            {
+              "x": 782.0777310924369,
+              "y": 259.8977289186591
+            },
+            {
+              "x": 784.2268907563025,
+              "y": 260.413502701232
+            },
+            {
+              "x": 786.376050420168,
+              "y": 261.1311285994487
+            },
+            {
+              "x": 788.5252100840336,
+              "y": 262.0461822110118
+            },
+            {
+              "x": 790.6743697478992,
+              "y": 263.1530219261198
+            },
+            {
+              "x": 792.8235294117646,
+              "y": 264.44482370986753
+            },
+            {
+              "x": 794.9726890756302,
+              "y": 265.9136231746906
+            },
+            {
+              "x": 797.1218487394958,
+              "y": 267.5503646834628
+            },
+            {
+              "x": 799.2710084033613,
+              "y": 269.34495718051096
+            },
+            {
+              "x": 801.4201680672269,
+              "y": 271.286336406328
+            },
+            {
+              "x": 803.5693277310924,
+              "y": 273.36253311241285
+            },
+            {
+              "x": 805.718487394958,
+              "y": 275.560746855667
+            },
+            {
+              "x": 807.8676470588234,
+              "y": 277.86742491738295
+            },
+            {
+              "x": 810.0168067226891,
+              "y": 280.26834586026195
+            },
+            {
+              "x": 812.1659663865546,
+              "y": 282.74870720830404
+            },
+            {
+              "x": 814.3151260504201,
+              "y": 285.29321670899446
+            },
+            {
+              "x": 816.4642857142857,
+              "y": 287.8861866151266
+            },
+            {
+              "x": 818.6134453781513,
+              "y": 290.51163040497863
+            },
+            {
+              "x": 820.7626050420167,
+              "y": 293.1533613445378
+            },
+            {
+              "x": 822.9117647058823,
+              "y": 295.795092284097
+            },
+            {
+              "x": 825.0609243697479,
+              "y": 298.42053607394905
+            },
+            {
+              "x": 827.2100840336134,
+              "y": 301.0135059800811
+            },
+            {
+              "x": 829.359243697479,
+              "y": 303.5580154807716
+            },
+            {
+              "x": 831.5084033613446,
+              "y": 306.0383768288136
+            },
+            {
+              "x": 833.65756302521,
+              "y": 308.4392977716926
+            },
+            {
+              "x": 835.8067226890755,
+              "y": 310.7459758334086
+            },
+            {
+              "x": 837.9558823529412,
+              "y": 312.9441895766627
+            },
+            {
+              "x": 840.1050420168067,
+              "y": 315.0203862827476
+            },
+            {
+              "x": 842.2542016806723,
+              "y": 316.96176550856467
+            },
+            {
+              "x": 844.4033613445378,
+              "y": 318.75635800561287
+            },
+            {
+              "x": 846.5525210084033,
+              "y": 320.393099514385
+            },
+            {
+              "x": 848.7016806722688,
+              "y": 321.861898979208
+            },
+            {
+              "x": 850.8508403361345,
+              "y": 323.15370076295585
+            },
+            {
+              "x": 853,
+              "y": 324.26054047806383
+            },
+            {
+              "x": 855.1491596638655,
+              "y": 325.17559408962694
+            },
+            {
+              "x": 857.2983193277311,
+              "y": 325.8932199878436
+            },
+            {
+              "x": 859.4474789915967,
+              "y": 326.40899377041654
+            },
+            {
+              "x": 861.5966386554621,
+              "y": 326.719735520464
+            },
+            {
+              "x": 863.7457983193277,
+              "y": 326.82352941176475
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "width": 1.399999976158142,
+          "dash": [],
+          "p": [
+            {
+              "x": 519.8802521008403,
+              "y": 144.8613445378151
+            },
+            {
+              "x": 863.7457983193277,
+              "y": 144.8613445378151
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "width": 1.399999976158142,
+          "dash": [],
+          "p": [
+            {
+              "x": 519.8802521008403,
+              "y": 196.44117647058823
+            },
+            {
+              "x": 519.8802521008403,
+              "y": 93.28151260504202
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "width": 1.399999976158142,
+          "dash": [],
+          "p": [
+            {
+              "x": 519.8802521008403,
+              "y": 326.82352941176475
+            },
+            {
+              "x": 863.7457983193277,
+              "y": 326.82352941176475
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "width": 1.399999976158142,
+          "dash": [],
+          "p": [
+            {
+              "x": 519.8802521008403,
+              "y": 326.82352941176475
+            },
+            {
+              "x": 519.8802521008403,
+              "y": 259.48319327731093
+            }
+          ]
+        },
+        {
+          "color": "#fbbf24",
+          "width": 1.7999999523162842,
+          "dash": [
+            5,
+            4
+          ],
+          "p": [
+            {
+              "x": 519.8802521008403,
+              "y": 293.1533613445378
+            },
+            {
+              "x": 863.7457983193277,
+              "y": 293.1533613445378
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "width": 1.399999976158142,
+          "dash": [
+            3,
+            4
+          ],
+          "p": [
+            {
+              "x": 519.8802521008403,
+              "y": 326.82352941176475
+            },
+            {
+              "x": 519.8802521008403,
+              "y": 93.28151260504202
+            }
+          ]
+        }
+      ],
+      "chrome": [
+        {
+          "id": "fullscreen-formula",
+          "box": [
+            680,
+            24,
+            1000,
+            398.390625
+          ]
+        },
+        {
+          "id": "fullscreen-title",
+          "box": [
+            68,
+            24,
+            495.5,
+            76
+          ]
+        },
+        {
+          "id": "fullscreen-controls",
+          "box": [
+            303.953125,
+            518,
+            720.03125,
+            572
+          ]
+        },
+        {
+          "id": "story-hud",
+          "box": [
+            336.8125,
+            437.25,
+            687.1875,
+            514
+          ]
+        }
+      ]
+    },
+    "facts": {
+      "ppm": 143.27731092436974,
+      "body": {
+        "coil": [
+          269.1449579831933,
+          140.56302521008405,
+          332.18697478991595,
+          289.57142857142856
+        ],
+        "voltage": [
+          519.8802521008403,
+          93.28151260504202,
+          863.7457983193277,
+          144.8613445378151
+        ],
+        "heat": [
+          519.8802521008403,
+          259.48319327731093,
+          863.7457983193277,
+          326.82352941176475
+        ]
+      },
+      "labels": [
+        {
+          "s": "B →  ·  线圈斜投影",
+          "anchor": {
+            "x": 300.6659663865546,
+            "y": 83.25210084033614
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            247.1364253709296,
+            75.83022584033614,
+            355.1955074021796,
+            88.83022584033614
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "源 e = 0.00 V",
+          "anchor": {
+            "x": 300.6659663865546,
+            "y": 328.2563025210084
+          },
+          "font": "13px sans-serif",
+          "color": "#fbbf24",
+          "box": [
+            262.5451167771796,
+            320.8344275210084,
+            339.1159175584296,
+            333.8344275210084
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "中性面附近 · |Φ| 最大、e≈0",
+          "anchor": {
+            "x": 300.6659663865546,
+            "y": 51.73109243697482
+          },
+          "font": "13px sans-serif",
+          "color": "#fbbf24",
+          "box": [
+            221.7233394334296,
+            44.30921743697482,
+            379.3786128709296,
+            58.30921743697482
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "理想全波整流 · 负载",
+          "anchor": {
+            "x": 691.813025210084,
+            "y": 31.672268907563023
+          },
+          "font": "bold 14px sans-serif",
+          "color": "#e2e8f0",
+          "box": [
+            628.592322085084,
+            22.531643907563023,
+            754.033728335084,
+            38.53164390756302
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "u / V · ±12.6 · Urms=8.89",
+          "anchor": {
+            "x": 691.813025210084,
+            "y": 68.92436974789916
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            618.703894350709,
+            63.50249474789916,
+            764.692175600709,
+            72.50249474789916
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "p / W · 0–15.8 · Pavg=7.90",
+          "anchor": {
+            "x": 691.813025210084,
+            "y": 232.26050420168067
+          },
+          "font": "13px sans-serif",
+          "color": "#f472b6",
+          "box": [
+            613.949499819459,
+            226.83862920168067,
+            769.446570131959,
+            238.83862920168067
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "t/T · T=0.50 s",
+          "anchor": {
+            "x": 691.813025210084,
+            "y": 396.8067226890756
+          },
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            658.955359194459,
+            391.8379726890756,
+            725.170691225709,
+            399.8379726890756
+          ],
+          "maxWidth": null
+        }
+      ],
+      "barCollisions": [
+        {
+          "k": "voltage",
+          "via": "fullscreen-formula",
+          "area": 9529.157227596917
+        },
+        {
+          "k": "heat",
+          "via": "fullscreen-formula",
+          "area": 12440.844158251542
+        },
+        {
+          "k": "中性面附近 · |Φ| 最大、e≈0",
+          "via": "fullscreen-title",
+          "area": 2207.173828125
+        },
+        {
+          "k": "理想全波整流 · 负载",
+          "via": "fullscreen-formula",
+          "area": 1165.3971495573462
+        },
+        {
+          "k": "u / V · ±12.6 · Urms=8.89",
+          "via": "fullscreen-formula",
+          "area": 771.2295804063809
+        },
+        {
+          "k": "p / W · 0–15.8 · Pavg=7.90",
+          "via": "fullscreen-formula",
+          "area": 1085.358841583508
+        },
+        {
+          "k": "t/T · T=0.50 s",
+          "via": "fullscreen-formula",
+          "area": 256.3697953314087
+        }
+      ],
+      "ph": 0,
+      "dots": [
+        {
+          "x": 519.8802521008403,
+          "y": 144.8613445378151,
+          "fill": "#38bdf8",
+          "r": 4
+        },
+        {
+          "x": 519.8802521008403,
+          "y": 326.82352941176475,
+          "fill": "#f472b6",
+          "r": 4
+        }
+      ],
+      "curveCounts": [
+        [
+          81,
+          81
+        ],
+        [
+          81,
+          81
+        ]
+      ],
+      "nativeAreaPixels2": 11578.010733705261,
+      "averageAreaPixels2": 11578.010733705265,
+      "actualCamera": {
+        "bounds": {
+          "minX": -2.55,
+          "maxX": 2.6,
+          "minY": -1.2,
+          "maxY": 1.18
+        },
+        "width": 1024,
+        "height": 433,
+        "scale": 1.3787270104346587,
+        "offsetX": 47.61806722689073,
+        "offsetY": -1.4327731092436977,
+        "safe": {
+          "left": 30,
+          "right": 663,
+          "top": 90,
+          "bottom": 417
+        },
+        "stockStory": false,
+        "automatic": false
+      }
+    },
+    "caption": "理想全波整流 · 负载电压非负"
+  },
+  "exactCoilTransition": {
+    "before": {
+      "ppm": 164.4660194174757,
+      "body": {
+        "coil": [
+          188.08940681639098,
+          176.33300970873785,
+          287.7358359020556,
+          347.3776699029126
+        ],
+        "voltage": [
+          489.54563106796104,
+          122.05922330097088,
+          884.2640776699027,
+          181.26699029126212
+        ],
+        "heat": [
+          489.54563106796104,
+          312.8398058252427,
+          884.2640776699027,
+          390.13883495145626
+        ]
+      },
+      "labels": [
+        {
+          "s": "B →  ·  线圈斜投影",
+          "anchor": {
+            "x": 237.9126213592233,
+            "y": 110.54660194174755
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            184.3830803435983,
+            103.12472694174755,
+            292.4421623748483,
+            116.12472694174755
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "源 e = -10.54 V",
+          "anchor": {
+            "x": 237.9126213592233,
+            "y": 391.783495145631
+          },
+          "font": "13px sans-serif",
+          "color": "#fbbf24",
+          "box": [
+            194.0122307342233,
+            384.36162014563104,
+            282.1421135467233,
+            397.361620145631
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "θ=237° · Φ=-0.054 Wb",
+          "anchor": {
+            "x": 237.9126213592233,
+            "y": 74.36407766990294
+          },
+          "font": "13px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            172.3127678435983,
+            68.94220266990294,
+            303.2824944060983,
+            77.94220266990294
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "理想全波整流 · 负载",
+          "anchor": {
+            "x": 686.904854368932,
+            "y": 51.3388349514563
+          },
+          "font": "bold 14px sans-serif",
+          "color": "#e2e8f0",
+          "box": [
+            623.684151243932,
+            42.198209951456306,
+            749.125557493932,
+            58.1982099514563
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "u / V · ±12.6 · Urms=8.89",
+          "anchor": {
+            "x": 686.904854368932,
+            "y": 94.1
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            613.795723509557,
+            88.678125,
+            759.784004759557,
+            97.678125
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "p / W · 0–15.8 · Pavg=7.90",
+          "anchor": {
+            "x": 686.904854368932,
+            "y": 281.5912621359223
+          },
+          "font": "13px sans-serif",
+          "color": "#f472b6",
+          "box": [
+            609.041328978307,
+            276.1693871359223,
+            764.538399290807,
+            288.1693871359223
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "t/T · T=0.50 s",
+          "anchor": {
+            "x": 686.904854368932,
+            "y": 439.478640776699
+          },
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            654.047188353307,
+            434.509890776699,
+            720.262520384557,
+            442.509890776699
+          ],
+          "maxWidth": null
+        }
+      ],
+      "barCollisions": [],
+      "ph": 0.6583333333333334,
+      "dots": [
+        {
+          "x": 749.4019417475728,
+          "y": 131.61117872273422,
+          "fill": "#38bdf8",
+          "r": 4
+        },
+        {
+          "x": 749.4019417475728,
+          "y": 335.7691465784422,
+          "fill": "#f472b6",
+          "r": 4
+        }
+      ],
+      "curveCounts": [
+        [
+          81,
+          81
+        ],
+        [
+          81,
+          81
+        ]
+      ],
+      "nativeAreaPixels2": 15255.67635026862,
+      "averageAreaPixels2": 15255.676350268628,
+      "actualCamera": {
+        "bounds": {
+          "minX": -2.55,
+          "maxX": 2.6,
+          "minY": -1.2,
+          "maxY": 1.18
+        },
+        "width": 1232,
+        "height": 672,
+        "scale": 1.019754584681769,
+        "offsetX": -78.01165048543692,
+        "offsetY": -74.14466019417478,
+        "safe": {
+          "left": 30,
+          "right": 931,
+          "top": 28,
+          "bottom": 499
+        },
+        "stockStory": false,
+        "automatic": true
+      }
+    },
+    "after": {
+      "ppm": 164.4660194174757,
+      "body": {
+        "coil": [
+          426.56513497173074,
+          176.33300970873785,
+          526.2115640573954,
+          347.3776699029126
+        ],
+        "voltage": [
+          728.0213592233009,
+          122.05922330097088,
+          1122.7398058252425,
+          181.26699029126212
+        ],
+        "heat": [
+          728.0213592233009,
+          312.8398058252427,
+          1122.7398058252425,
+          390.13883495145626
+        ]
+      },
+      "labels": [
+        {
+          "s": "B →  ·  线圈斜投影",
+          "anchor": {
+            "x": 476.38834951456306,
+            "y": 110.54660194174755
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            422.85880849893806,
+            103.12472694174755,
+            530.9178905301881,
+            116.12472694174755
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "源 e = -10.54 V",
+          "anchor": {
+            "x": 476.38834951456306,
+            "y": 391.783495145631
+          },
+          "font": "13px sans-serif",
+          "color": "#fbbf24",
+          "box": [
+            432.48795888956306,
+            384.36162014563104,
+            520.6178417020631,
+            397.361620145631
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "θ=237° · Φ=-0.054 Wb",
+          "anchor": {
+            "x": 476.38834951456306,
+            "y": 74.36407766990294
+          },
+          "font": "13px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            410.78849599893806,
+            68.94220266990294,
+            541.7582225614381,
+            77.94220266990294
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "理想全波整流 · 负载",
+          "anchor": {
+            "x": 925.3805825242717,
+            "y": 51.3388349514563
+          },
+          "font": "bold 14px sans-serif",
+          "color": "#e2e8f0",
+          "box": [
+            862.1598793992717,
+            42.198209951456306,
+            987.6012856492717,
+            58.1982099514563
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "u / V · ±12.6 · Urms=8.89",
+          "anchor": {
+            "x": 925.3805825242717,
+            "y": 94.1
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            852.2714516648967,
+            88.678125,
+            998.2597329148967,
+            97.678125
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "p / W · 0–15.8 · Pavg=7.90",
+          "anchor": {
+            "x": 925.3805825242717,
+            "y": 281.5912621359223
+          },
+          "font": "13px sans-serif",
+          "color": "#f472b6",
+          "box": [
+            847.5170571336467,
+            276.1693871359223,
+            1003.0141274461467,
+            288.1693871359223
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "t/T · T=0.50 s",
+          "anchor": {
+            "x": 925.3805825242717,
+            "y": 439.478640776699
+          },
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            892.5229165086467,
+            434.509890776699,
+            958.7382485398967,
+            442.509890776699
+          ],
+          "maxWidth": null
+        }
+      ],
+      "barCollisions": [
+        {
+          "k": "voltage",
+          "via": "right-control-panel",
+          "area": 10405.161474219984
+        },
+        {
+          "k": "heat",
+          "via": "right-control-panel",
+          "area": 13584.51636912053
+        },
+        {
+          "k": "理想全波整流 · 负载",
+          "via": "right-control-panel",
+          "area": 649.6205703883461
+        },
+        {
+          "k": "u / V · ±12.6 · Urms=8.89",
+          "via": "right-control-panel",
+          "area": 461.3375962340697
+        },
+        {
+          "k": "p / W · 0–15.8 · Pavg=7.90",
+          "via": "right-control-panel",
+          "area": 672.1695293537596
+        },
+        {
+          "k": "t/T · T=0.50 s",
+          "via": "right-control-panel",
+          "area": 93.90598831917396
+        }
+      ],
+      "ph": 0.6583333333333334,
+      "dots": [
+        {
+          "x": 987.8776699029127,
+          "y": 131.61117872273422,
+          "fill": "#38bdf8",
+          "r": 4
+        },
+        {
+          "x": 987.8776699029127,
+          "y": 335.7691465784422,
+          "fill": "#f472b6",
+          "r": 4
+        }
+      ],
+      "curveCounts": [
+        [
+          81,
+          81
+        ],
+        [
+          81,
+          81
+        ]
+      ],
+      "nativeAreaPixels2": 15255.67635026862,
+      "averageAreaPixels2": 15255.676350268624,
+      "actualCamera": {
+        "bounds": {
+          "minX": -2.55,
+          "maxX": 2.6,
+          "minY": -1.2,
+          "maxY": 1.18
+        },
+        "width": 1232,
+        "height": 672,
+        "scale": 1.019754584681769,
+        "offsetX": 160.46407766990285,
+        "offsetY": -74.14466019417478,
+        "safe": {
+          "left": 30,
+          "right": 931,
+          "top": 28,
+          "bottom": 499
+        },
+        "stockStory": false,
+        "automatic": false
+      }
+    },
+    "initial": {
+      "bounds": {
+        "minX": -2.55,
+        "maxX": 2.6,
+        "minY": -1.2,
+        "maxY": 1.18
+      },
+      "width": 1232,
+      "height": 672,
+      "scale": 1.019754584681769,
+      "offsetX": -78.01165048543692,
+      "offsetY": -74.14466019417478,
+      "safe": {
+        "left": 30,
+        "right": 931,
+        "top": 28,
+        "bottom": 499
+      },
+      "stockStory": false,
+      "automatic": true
+    },
+    "translated": {
+      "bounds": {
+        "minX": -2.55,
+        "maxX": 2.6,
+        "minY": -1.2,
+        "maxY": 1.18
+      },
+      "width": 1232,
+      "height": 672,
+      "scale": 1.019754584681769,
+      "offsetX": 160.46407766990285,
+      "offsetY": -74.14466019417478,
+      "safe": {
+        "left": 30,
+        "right": 931,
+        "top": 28,
+        "bottom": 499
+      },
+      "stockStory": false,
+      "automatic": false
+    },
+    "file": "04-real-coil-frame-held-negative-e.png",
+    "returnExact": true
+  },
+  "physicalExportR1": {
+    "held": {
+      "t": 0.3291666666666667,
+      "waveform": "full-wave",
+      "freqHz": 2,
+      "dutyCycleD": 0.5,
+      "loadR": 10,
+      "fluxWb": -0.0544639035015027,
+      "fluxLinkageWbTurn": -0.544639035015027,
+      "sourceEmfV": -10.539045180157295,
+      "uInstV": 10.539045180157295,
+      "uRmsV": 8.885765876316732,
+      "uPeakV": 12.566370614359172,
+      "loadPeakAbsV": 12.566370614359172,
+      "currentA": 1.0539045180157296,
+      "pInstW": 11.107147330939672,
+      "pAvgW": 7.895683520871486,
+      "jouleHeatJ": 2.3119970557751652,
+      "referencePhase": 0.6583333333333334
+    },
+    "file": "05-native-full-wave-svg-positive-load-negative-e.png",
+    "name": "full-wave-held-negative-native.svg",
+    "bytes": 7508,
+    "sha256": "221fa381a621f75c8d15ffba2b3adb8acd3e328a436c2d5fbb4f36233a0eb107",
+    "raw": {
+      "valid": true,
+      "size": "0 0 900 520",
+      "text": [
+        {
+          "x": "655.674",
+          "y": "81.367",
+          "text-anchor": "middle",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "理想全波整流 · u/V"
+        },
+        {
+          "x": "655.674",
+          "y": "278.027",
+          "text-anchor": "middle",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "p/W · 虚线平均功率"
+        },
+        {
+          "x": "459.014",
+          "y": "102.672",
+          "text-anchor": "start",
+          "font-size": "13",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "U_{\\rm rms}=8.89\\,\\mathrm V"
+        },
+        {
+          "x": "852.334",
+          "y": "414.05",
+          "text-anchor": "end",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "t/T = 1"
+        },
+        {
+          "x": "208.272",
+          "y": "99.394",
+          "text-anchor": "middle",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "B →（斜投影）"
+        },
+        {
+          "x": "208.272",
+          "y": "386.19",
+          "text-anchor": "middle",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "源 e = -10.54 V"
+        }
+      ],
+      "liveText": [
+        {
+          "x": "655.674",
+          "y": "81.367",
+          "text-anchor": "middle",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "理想全波整流 · u/V",
+          "bbox": [
+            606.2347412109375,
+            70.86153411865234,
+            705.6412811279297,
+            83.99336624145508
+          ]
+        },
+        {
+          "x": "655.674",
+          "y": "278.027",
+          "text-anchor": "middle",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "p/W · 虚线平均功率",
+          "bbox": [
+            605.013916015625,
+            267.52154541015625,
+            706.3342056274414,
+            280.653377532959
+          ]
+        },
+        {
+          "x": "459.014",
+          "y": "102.672",
+          "text-anchor": "start",
+          "font-size": "13",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "U_{\\rm rms}=8.89\\,\\mathrm V",
+          "bbox": [
+            459.0140380859375,
+            90.85334777832031,
+            622.3136596679688,
+            105.2983627319336
+          ]
+        },
+        {
+          "x": "852.334",
+          "y": "414.05",
+          "text-anchor": "end",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "t/T = 1",
+          "bbox": [
+            819.812255859375,
+            403.5445556640625,
+            852.8887786865234,
+            416.67638778686523
+          ]
+        },
+        {
+          "x": "208.272",
+          "y": "99.394",
+          "text-anchor": "middle",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "B →（斜投影）",
+          "bbox": [
+            167.2350311279297,
+            88.88853454589844,
+            249.3089828491211,
+            102.02036666870117
+          ]
+        },
+        {
+          "x": "208.272",
+          "y": "386.19",
+          "text-anchor": "middle",
+          "font-size": "12",
+          "font-family": "Times New Roman, serif",
+          "fill": "#111827",
+          "text": "源 e = -10.54 V",
+          "bbox": [
+            170.63084411621094,
+            375.6845703125,
+            246.43603515625,
+            388.81640243530273
+          ]
+        }
+      ],
+      "polylines": [
+        {
+          "points": "459.014,178.058 461.472,175.742 463.93,173.429 466.388,171.124 468.847,168.829 471.305,166.548 473.763,164.285 476.221,162.044 478.68,159.827 481.138,157.638 483.596,155.481 486.054,153.358 488.513,151.274 490.971,149.231 493.429,147.232 495.887,145.281 498.346,143.38 500.804,141.533 503.262,139.742 505.72,138.01 508.179,136.34 510.637,134.735 513.095,133.196 515.553,131.726 518.012,130.328 520.47,129.003 522.928,127.754 525.386,126.583 527.845,125.491 530.303,124.48 532.761,123.551 535.219,122.707 537.678,121.948 540.136,121.275 542.594,120.69 545.052,120.194 547.511,119.787 549.969,119.469 552.427,119.242 554.885,119.106 557.344,119.06 559.802,119.106 562.26,119.242 564.718,119.469 567.177,119.787 569.635,120.194 572.093,120.69 574.551,121.275 577.01,121.948 579.468,122.707 581.926,123.551 584.384,124.48 586.843,125.491 589.301,126.583 591.759,127.754 594.217,129.003 596.676,130.328 599.134,131.726 601.592,133.196 604.05,134.735 606.509,136.34 608.967,138.01 611.425,139.742 613.883,141.533 616.342,143.38 618.8,145.281 621.258,147.232 623.717,149.231 626.175,151.274 628.633,153.358 631.091,155.481 633.55,157.638 636.008,159.827 638.466,162.044 640.924,164.285 643.383,166.548 645.841,168.829 648.299,171.124 650.757,173.429 653.216,175.742 655.674,178.058",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "points": "459.014,386.19 461.472,386.072 463.93,385.716 466.388,385.126 468.847,384.305 471.305,383.259 473.763,381.993 476.221,380.515 478.68,378.835 481.138,376.963 483.596,374.91 486.054,372.69 488.513,370.315 490.971,367.8 493.429,365.162 495.887,362.416 498.346,359.579 500.804,356.668 503.262,353.702 505.72,350.699 508.179,347.678 510.637,344.656 513.095,341.653 515.553,338.687 518.012,335.777 520.47,332.94 522.928,330.193 525.386,327.555 527.845,325.041 530.303,322.666 532.761,320.445 535.219,318.392 537.678,316.52 540.136,314.84 542.594,313.363 545.052,312.097 547.511,311.05 549.969,310.229 552.427,309.639 554.885,309.284 557.344,309.165 559.802,309.284 562.26,309.639 564.718,310.229 567.177,311.05 569.635,312.097 572.093,313.363 574.551,314.84 577.01,316.52 579.468,318.392 581.926,320.445 584.384,322.666 586.843,325.041 589.301,327.555 591.759,330.193 594.217,332.94 596.676,335.777 599.134,338.687 601.592,341.653 604.05,344.656 606.509,347.678 608.967,350.699 611.425,353.702 613.883,356.668 616.342,359.579 618.8,362.416 621.258,365.162 623.717,367.8 626.175,370.315 628.633,372.69 631.091,374.91 633.55,376.963 636.008,378.835 638.466,380.515 640.924,381.993 643.383,383.259 645.841,384.305 648.299,385.126 650.757,385.716 653.216,386.072 655.674,386.19",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "points": "655.674,178.058 658.132,175.742 660.59,173.429 663.049,171.124 665.507,168.829 667.965,166.548 670.423,164.285 672.882,162.044 675.34,159.827 677.798,157.638 680.256,155.481 682.715,153.358 685.173,151.274 687.631,149.231 690.089,147.232 692.548,145.281 695.006,143.38 697.464,141.533 699.922,139.742 702.381,138.01 704.839,136.34 707.297,134.735 709.755,133.196 712.214,131.726 714.672,130.328 717.13,129.003 719.588,127.754 722.047,126.583 724.505,125.491 726.963,124.48 729.421,123.551 731.88,122.707 734.338,121.948 736.796,121.275 739.254,120.69 741.713,120.194 744.171,119.787 746.629,119.469 749.087,119.242 751.546,119.106 754.004,119.06 756.462,119.106 758.92,119.242 761.379,119.469 763.837,119.787 766.295,120.194 768.753,120.69 771.212,121.275 773.67,121.948 776.128,122.707 778.586,123.551 781.045,124.48 783.503,125.491 785.961,126.583 788.419,127.754 790.878,129.003 793.336,130.328 795.794,131.726 798.252,133.196 800.711,134.735 803.169,136.34 805.627,138.01 808.085,139.742 810.544,141.533 813.002,143.38 815.46,145.281 817.918,147.232 820.377,149.231 822.835,151.274 825.293,153.358 827.751,155.481 830.21,157.638 832.668,159.827 835.126,162.044 837.584,164.285 840.043,166.548 842.501,168.829 844.959,171.124 847.417,173.429 849.876,175.742 852.334,178.058",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "points": "655.674,386.19 658.132,386.072 660.59,385.716 663.049,385.126 665.507,384.305 667.965,383.259 670.423,381.993 672.882,380.515 675.34,378.835 677.798,376.963 680.256,374.91 682.715,372.69 685.173,370.315 687.631,367.8 690.089,365.162 692.548,362.416 695.006,359.579 697.464,356.668 699.922,353.702 702.381,350.699 704.839,347.678 707.297,344.656 709.755,341.653 712.214,338.687 714.672,335.777 717.13,332.94 719.588,330.193 722.047,327.555 724.505,325.041 726.963,322.666 729.421,320.445 731.88,318.392 734.338,316.52 736.796,314.84 739.254,313.363 741.713,312.097 744.171,311.05 746.629,310.229 749.087,309.639 751.546,309.284 754.004,309.165 756.462,309.284 758.92,309.639 761.379,310.229 763.837,311.05 766.295,312.097 768.753,313.363 771.212,314.84 773.67,316.52 776.128,318.392 778.586,320.445 781.045,322.666 783.503,325.041 785.961,327.555 788.419,330.193 790.878,332.94 793.336,335.777 795.794,338.687 798.252,341.653 800.711,344.656 803.169,347.678 805.627,350.699 808.085,353.702 810.544,356.668 813.002,359.579 815.46,362.416 817.918,365.162 820.377,367.8 822.835,370.315 825.293,372.69 827.751,374.91 830.21,376.963 832.668,378.835 835.126,380.515 837.584,381.993 840.043,383.259 842.501,384.305 844.959,385.126 847.417,385.716 849.876,386.072 852.334,386.19",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "points": "158.625,173.142 257.919,173.142 257.919,343.581 158.625,343.581 158.625,173.142",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        }
+      ],
+      "lines": [
+        {
+          "x1": "459.014",
+          "y1": "178.058",
+          "x2": "852.334",
+          "y2": "178.058",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "x1": "459.014",
+          "y1": "386.19",
+          "x2": "852.334",
+          "y2": "386.19",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "x1": "459.014",
+          "y1": "347.678",
+          "x2": "852.334",
+          "y2": "347.678",
+          "stroke": "#111827",
+          "stroke-width": "1.5",
+          "stroke-dasharray": "5,4"
+        },
+        {
+          "x1": "82.082",
+          "y1": "132.171",
+          "x2": "339.379",
+          "y2": "132.171",
+          "stroke": "#111827",
+          "stroke-width": "1.8",
+          "marker-end": "url(#pf-arrow)"
+        }
+      ],
+      "livePolylines": [
+        {
+          "points": "459.014,178.058 461.472,175.742 463.93,173.429 466.388,171.124 468.847,168.829 471.305,166.548 473.763,164.285 476.221,162.044 478.68,159.827 481.138,157.638 483.596,155.481 486.054,153.358 488.513,151.274 490.971,149.231 493.429,147.232 495.887,145.281 498.346,143.38 500.804,141.533 503.262,139.742 505.72,138.01 508.179,136.34 510.637,134.735 513.095,133.196 515.553,131.726 518.012,130.328 520.47,129.003 522.928,127.754 525.386,126.583 527.845,125.491 530.303,124.48 532.761,123.551 535.219,122.707 537.678,121.948 540.136,121.275 542.594,120.69 545.052,120.194 547.511,119.787 549.969,119.469 552.427,119.242 554.885,119.106 557.344,119.06 559.802,119.106 562.26,119.242 564.718,119.469 567.177,119.787 569.635,120.194 572.093,120.69 574.551,121.275 577.01,121.948 579.468,122.707 581.926,123.551 584.384,124.48 586.843,125.491 589.301,126.583 591.759,127.754 594.217,129.003 596.676,130.328 599.134,131.726 601.592,133.196 604.05,134.735 606.509,136.34 608.967,138.01 611.425,139.742 613.883,141.533 616.342,143.38 618.8,145.281 621.258,147.232 623.717,149.231 626.175,151.274 628.633,153.358 631.091,155.481 633.55,157.638 636.008,159.827 638.466,162.044 640.924,164.285 643.383,166.548 645.841,168.829 648.299,171.124 650.757,173.429 653.216,175.742 655.674,178.058",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "points": "459.014,386.19 461.472,386.072 463.93,385.716 466.388,385.126 468.847,384.305 471.305,383.259 473.763,381.993 476.221,380.515 478.68,378.835 481.138,376.963 483.596,374.91 486.054,372.69 488.513,370.315 490.971,367.8 493.429,365.162 495.887,362.416 498.346,359.579 500.804,356.668 503.262,353.702 505.72,350.699 508.179,347.678 510.637,344.656 513.095,341.653 515.553,338.687 518.012,335.777 520.47,332.94 522.928,330.193 525.386,327.555 527.845,325.041 530.303,322.666 532.761,320.445 535.219,318.392 537.678,316.52 540.136,314.84 542.594,313.363 545.052,312.097 547.511,311.05 549.969,310.229 552.427,309.639 554.885,309.284 557.344,309.165 559.802,309.284 562.26,309.639 564.718,310.229 567.177,311.05 569.635,312.097 572.093,313.363 574.551,314.84 577.01,316.52 579.468,318.392 581.926,320.445 584.384,322.666 586.843,325.041 589.301,327.555 591.759,330.193 594.217,332.94 596.676,335.777 599.134,338.687 601.592,341.653 604.05,344.656 606.509,347.678 608.967,350.699 611.425,353.702 613.883,356.668 616.342,359.579 618.8,362.416 621.258,365.162 623.717,367.8 626.175,370.315 628.633,372.69 631.091,374.91 633.55,376.963 636.008,378.835 638.466,380.515 640.924,381.993 643.383,383.259 645.841,384.305 648.299,385.126 650.757,385.716 653.216,386.072 655.674,386.19",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "points": "655.674,178.058 658.132,175.742 660.59,173.429 663.049,171.124 665.507,168.829 667.965,166.548 670.423,164.285 672.882,162.044 675.34,159.827 677.798,157.638 680.256,155.481 682.715,153.358 685.173,151.274 687.631,149.231 690.089,147.232 692.548,145.281 695.006,143.38 697.464,141.533 699.922,139.742 702.381,138.01 704.839,136.34 707.297,134.735 709.755,133.196 712.214,131.726 714.672,130.328 717.13,129.003 719.588,127.754 722.047,126.583 724.505,125.491 726.963,124.48 729.421,123.551 731.88,122.707 734.338,121.948 736.796,121.275 739.254,120.69 741.713,120.194 744.171,119.787 746.629,119.469 749.087,119.242 751.546,119.106 754.004,119.06 756.462,119.106 758.92,119.242 761.379,119.469 763.837,119.787 766.295,120.194 768.753,120.69 771.212,121.275 773.67,121.948 776.128,122.707 778.586,123.551 781.045,124.48 783.503,125.491 785.961,126.583 788.419,127.754 790.878,129.003 793.336,130.328 795.794,131.726 798.252,133.196 800.711,134.735 803.169,136.34 805.627,138.01 808.085,139.742 810.544,141.533 813.002,143.38 815.46,145.281 817.918,147.232 820.377,149.231 822.835,151.274 825.293,153.358 827.751,155.481 830.21,157.638 832.668,159.827 835.126,162.044 837.584,164.285 840.043,166.548 842.501,168.829 844.959,171.124 847.417,173.429 849.876,175.742 852.334,178.058",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "points": "655.674,386.19 658.132,386.072 660.59,385.716 663.049,385.126 665.507,384.305 667.965,383.259 670.423,381.993 672.882,380.515 675.34,378.835 677.798,376.963 680.256,374.91 682.715,372.69 685.173,370.315 687.631,367.8 690.089,365.162 692.548,362.416 695.006,359.579 697.464,356.668 699.922,353.702 702.381,350.699 704.839,347.678 707.297,344.656 709.755,341.653 712.214,338.687 714.672,335.777 717.13,332.94 719.588,330.193 722.047,327.555 724.505,325.041 726.963,322.666 729.421,320.445 731.88,318.392 734.338,316.52 736.796,314.84 739.254,313.363 741.713,312.097 744.171,311.05 746.629,310.229 749.087,309.639 751.546,309.284 754.004,309.165 756.462,309.284 758.92,309.639 761.379,310.229 763.837,311.05 766.295,312.097 768.753,313.363 771.212,314.84 773.67,316.52 776.128,318.392 778.586,320.445 781.045,322.666 783.503,325.041 785.961,327.555 788.419,330.193 790.878,332.94 793.336,335.777 795.794,338.687 798.252,341.653 800.711,344.656 803.169,347.678 805.627,350.699 808.085,353.702 810.544,356.668 813.002,359.579 815.46,362.416 817.918,365.162 820.377,367.8 822.835,370.315 825.293,372.69 827.751,374.91 830.21,376.963 832.668,378.835 835.126,380.515 837.584,381.993 840.043,383.259 842.501,384.305 844.959,385.126 847.417,385.716 849.876,386.072 852.334,386.19",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        },
+        {
+          "points": "158.625,173.142 257.919,173.142 257.919,343.581 158.625,343.581 158.625,173.142",
+          "fill": "none",
+          "stroke": "#111827",
+          "stroke-width": "1.5"
+        }
+      ]
+    },
+    "returnExact": true
+  },
+  "disconnected": {
+    "id": 15898010530,
+    "sha": "f440955623e3345ae2c5fac668f16e3d171093a3fcb83fec6c25f5c09807b8ec",
+    "crc": 6,
+    "report": "cbc7442ebb985d55f04a032a7384d0b1e1abbefe5443e51a0300bbec7f9273f6",
+    "after": {
+      "data": {
+        "t": 0.33333333333333337,
+        "waveform": "full-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": -0.04999999999999996,
+        "fluxLinkageWbTurn": -0.4999999999999996,
+        "sourceEmfV": -10.88279618540531,
+        "uInstV": 10.88279618540531,
+        "uRmsV": 8.885765876316732,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 1.088279618540531,
+        "pInstW": 11.843525281307235,
+        "pAvgW": 7.895683520871486,
+        "jouleHeatJ": 2.3598246023220293,
+        "referencePhase": 0.6666666666666667
+      },
+      "labels": {
+        "uInstV": "10.883 V",
+        "uRmsV": "8.886 V",
+        "currentA": "1.088 A",
+        "sourceEmfV": "-10.883 V",
+        "fluxWb": "-0.050 Wb",
+        "pInstW": "11.844 W",
+        "pAvgW": "7.896 W",
+        "jouleHeatJ": "2.360 J"
+      },
+      "times": {
+        "tCanvas": 0.33333333333333337,
+        "tReadout": 0.33333333333333337,
+        "tScope": 0.33333333333333337
+      }
+    },
+    "returnExact": true
+  },
+  "originalsGit": [
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-native-short-cusp.webm",
+      "from": "stock-full-wave-real-short-cusp.webm",
+      "rawSha": "9a4f24fc8f6e0d2f5d08d81024347e9ad6982692266b43d57ec0cd086903cb03",
+      "bytes": 1568532,
+      "sha": "cca2b9d78f747241019e4a01afc86606fc68a9b4",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-native-cusp-trace.json",
+      "from": "native-short-cusp-render-trace.json",
+      "rawSha": "313b9253207f625aa793c3164bd9fedcfe423bb4039fd8cbd10b4f807fe1b385",
+      "bytes": 24728,
+      "sha": "194774dc43eb80e475615723fe94e2e87d17def3",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-story-obstruction.png",
+      "from": "compact-generated-5.png",
+      "rawSha": "6d6b6be7f89877dace26584f99a61f753e4d4eb1df1d65d3c9d37b287df57bea",
+      "bytes": 258117,
+      "sha": "6aa2ac2a0658a47d39350dda3596c4719ce385a9",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-coil-obstruction.png",
+      "from": "04-real-coil-frame-held-negative-e.png",
+      "rawSha": "461b8ce6fd2ce2a0854d17838302499867024f56b0676fbca56c738ed5f86873",
+      "bytes": 449068,
+      "sha": "170dd243b9411cd8cbcc86dafdd1fdff864a54bc",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-printed-literal-native.png",
+      "from": "05-native-full-wave-svg-positive-load-negative-e.png",
+      "rawSha": "07c16424cb62fbd6276e608c96227f75fd9f7e69dc4d08dd5d9df1f4c028a06c",
+      "bytes": 19282,
+      "sha": "8e69b220050e1f1330f1766d470abfaee25340de",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-printed-literal-native.svg",
+      "from": "full-wave-held-negative-native.svg",
+      "rawSha": "221fa381a621f75c8d15ffba2b3adb8acd3e328a436c2d5fbb4f36233a0eb107",
+      "bytes": 7508,
+      "sha": "56a9e5286fb74a8380b257729f7e2f696eb25abb",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-file-negative-source-positive-load.png",
+      "from": "file-real-negative-source-and-positive-load.png",
+      "rawSha": "026122162a7e2d5aa17df1b3bdf3530a27fd7473a66b5f45439fcb4c3062b90d",
+      "bytes": 168266,
+      "sha": "06b74520ba67fc1f498115f28cd24698482b9a64",
+      "type": "blob",
+      "mode": "100644"
+    }
+  ]
+}

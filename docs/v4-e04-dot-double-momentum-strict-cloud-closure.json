@@ -1,0 +1,51 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-induction-double-rod",
+  "preset": "double-rod-momentum-conservation",
+  "before": 79,
+  "after": 80,
+  "eligible": 258,
+  "afterCode": "38851ef851f317dcd8f87ea81d2e89dd8a8d3053",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47418877540/artifacts/15884713280",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417593772/artifacts/15884939638",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419525624/artifacts/15886301324",
+    "Actual studio/whole direct/three authored Story beats and exact file origin. First fixed WebGL keyframe is correct authored view, not an inactive auto-follow claim."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47418877540/artifacts/15884713280",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47420146266/artifacts/15886103089",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47420674157/artifacts/15884739777",
+    "Native CSS 1280/1920/2560/3840 and separate 1024 compact 3D; mid layouts read from immutable red run before the genuine 4K 2.265px margin held. Final UHD 6.765625 CSS px worst original, label sizes 27/22; old widths unaffected by guard. Root directly visual review actual mid/wide."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416702882/artifacts/15885033423",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417593772/artifacts/15884939638",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419525624/artifacts/15886301324",
+    "p=12, Δv=6e^-1.35t, I=3.6e^-1.35t, Q asymptotic to12 J. Actual finite authored freezes I=.04980245 at t=3.1708 and Q≈11.90050 at t=1.775. Not exact equality at finite t. Actual offline velocities and current decoded on independent plot axes."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416702882/artifacts/15885033423",
+    "Root independently CRC verified and decoded 512 native VP9 1280×720 frames, inspected real movement, signed arrows, charts and declining current across actual 141 physical times through 5.34583 s. Includes true runtime pauses; observed playback did not match physical seconds due software environment; no GPU/hardware claim."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417593772/artifacts/15884939638",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47418877540/artifacts/15884713280",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47420674157/artifacts/15884739777",
+    "Old actual force glyph and physical crosses were held; exact labels now clear at compact, real Story and UHD without moving marks or endpoints. Actors/circuit/teaching SVG original visually read, actual folded orbit remains within canvas. Perspective active measured, no fabricated automatic fit."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47416702882/artifacts/15885033423",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47417593772/artifacts/15884939638",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419241925/artifacts/15884244721",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47420674157/artifacts/15884739777",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419525624/artifacts/15886301324",
+    "Trusted channels and Ground→rod1→Ground, exact dual layer restore on controlled current source, actual authored 3D→2D and two auto-freezes, genuine teacher pointer orbit after the authored view, stock named return, true SVG, offline current channel/Step/reset/reload. Current approved from independently zero raw changed pixels; old RGB readback sequence remains unresolved/red and not relabeled."
+  ],
+  "G": "Production changes label boxes for exact two equal civilian rods only. The analytic process, circuit, fixed cross meanings, camera owners, physics frame or time were not changed. Hardware, BYOK and full final L3 still NOT_RUN.",
+  "raw": {
+    "nativeMotionZIP": "42de0f97cfe2c0f49bd2b0d343afa82ead2f4b5a050e2f63ab21404c3d89462d",
+    "nativeMotionFile": "f058c68ec88fe03b4bd758fc14841731f7f6a4c4129634682063e98398367683",
+    "wideAnd3DZIP": "f338b66a329c688b52f328f37510ffce63fba045087b5d0b0de4af79437d9843"
+  }
+}

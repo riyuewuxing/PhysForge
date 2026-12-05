@@ -1,0 +1,63 @@
+name: V4 E04 integrated initial exact 6N notation gutters
+on:
+  push:
+    branches: ['cloud/v4-dot-e04-both-integrated']
+    paths:
+      - '.github/workflows/v4-dot-e04-constant-notation-initial.yml'
+      - 'scripts/dot-e04-constant-notation-initial.mjs'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PHYSFORGE_PRODUCT_SHA: 'c4c4e8ddf0ea07cbdff09b43185e96a873dd946e'
+jobs:
+  current-web-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    env:
+      PHYSFORGE_E04_UNEQUAL_SCOPE: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22,cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-e04-constant-native-close-exact-web-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47444960036
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/e04-constant-notation-initial
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e04-constant-notation-initial/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Target native chart, orbit and held SVG
+        run: node scripts/dot-e04-constant-notation-initial.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e04-constant-notation-initial-actual-web-${{ github.sha }}
+          path: artifacts/e04-constant-notation-initial/
+          if-no-files-found: error
+          retention-days: 14

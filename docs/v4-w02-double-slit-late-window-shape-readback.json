@@ -1,0 +1,51 @@
+{
+  "status": "REAL_FINITE_RECEIVER_WINDOW_ANALYSIS_NOT_A_STEADY_STATE_CLAIM",
+  "scope": "exact stock ordinary double slit only",
+  "artifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/47462678856/artifacts/15908286899",
+  "nativeArchiveSha256": "88135113ae793673a427cfbce1d67bcae025c7cf088156391c21209428cda968",
+  "productSource": "03f0ded3df869a3ac0b697054c6e32d920e7cb3a",
+  "intervalBoundaryTimesSeconds": [
+    19.591666666666665,
+    23.525,
+    27.525,
+    31.641666666666666
+  ],
+  "cumulativeFrameCounters": [
+    2461,
+    3405,
+    4365,
+    5353
+  ],
+  "estimator": "For each adjacent pair of exact observed cumulative profiles M_a,M_b of sizes n_a<n_b, form (n_b M_b−n_a M_a)/(n_b−n_a) per cell. Compare J=26..123 inclusive without altering any model output.",
+  "measurements": {
+    "absoluteRelativeL2": [
+      0.22080010417246482,
+      0.8933755628377579
+    ],
+    "unitNormL2ShapeDifference": [
+      0.023526473236245436,
+      0.013340727726861464
+    ],
+    "observedCenterWindowMeans": [
+      0.2735488032448595,
+      0.22806465392932296,
+      0.11969312188415392
+    ],
+    "observedStrongCentralPeakJ": 75,
+    "lastInnerSideLobesJ": [
+      39,
+      110
+    ],
+    "mirroredLateDifference": 0.03197606540304389,
+    "signedDisplay": "The field-color ramp depicts instantaneous signed displacement; the receiver curve depicts the mean of squared displacement in its actual observed time window. It is not energy flux."
+  },
+  "theoryVsMeasured": {
+    "pointSourceFirstFringeMeters": 1.961,
+    "paraxialSpacingMeters": 1.833,
+    "finiteActualInnerSideLobeAbsMeters": [
+      1.8,
+      1.75
+    ]
+  },
+  "conclusion": "Across the last adjacent windows the profile is similar only after normalization (1.33% unit-norm shape difference), while absolute amplitude changed substantially (89.3% relative L2). Keep the physical finite-window results and normalized-shape scope separate. No finding about cause or whole-field convergence."
+}

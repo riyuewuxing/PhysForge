@@ -1,6 +1,6 @@
 import { orbitalStoryDecks } from './storyDecks.js';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type DiagramPrimitive, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { astroOrbitalPresets } from './presets.js';
 import {
   checkInvariants,
@@ -28,35 +28,12 @@ export function orbitDisplayTrail(state:AstroOrbitalState,corotating:boolean){
   return history.map(p=>orbitDisplayXY(p.x,p.y,p.tNorm,corotating));
 }
 
-type OrbitGuide={points:readonly {x:number;y:number}[];closed:boolean;kind:'kepler'|'transfer'|'clipped'};
-let orbitGuideCache:{key:string;guide:OrbitGuide|null}|null=null;
-export function orbitAnalyticalGuide(p:AstroOrbitalParams):OrbitGuide|null{
-  const key=[p.mode,p.v0Ratio,p.r2OverR1].join(':');
-  if(orbitGuideCache?.key===key)return orbitGuideCache.guide;
-  let guide:OrbitGuide|null=null;
-  if(p.mode!=='binary-lagrange'){
-    const transfer=p.mode==='hohmann-transfer',rho=Math.max(1.1,p.r2OverR1);
-    const v2=transfer?2*rho/(1+rho):Math.max(.5,p.v0Ratio)**2;
-    const ex=v2-1,e=Math.abs(ex);
-    // "closed" describes the displayed guide, not physical orbital type.
-    const closed=!transfer&&e<1&&v2/(1-e)<=6;
-    const n=closed?128:256,points:{x:number;y:number}[]=[];
-    for(let i=0;i<(closed?n:n+1);i++){
-      const theta=transfer?Math.PI*i/n:closed?2*Math.PI*i/n:-Math.PI+2*Math.PI*i/n;
-      const denominator=1+ex*Math.cos(theta);
-      if(denominator<=0)continue;
-      const radius=v2/denominator;
-      if(radius>6)continue;
-      points.push({x:radius*Math.cos(theta),y:radius*Math.sin(theta)});
-    }
-    guide={points,closed,kind:transfer?'transfer':closed?'kepler':'clipped'};
-  }
-  orbitGuideCache={key,guide};return guide;
-}
+import { closedKeplerOrbitBounds, orbitAnalyticalGuide } from './orbitGuide.js';
+export { closedKeplerOrbitBounds, orbitAnalyticalGuide };
 export function orbitRenderSnapshot(state:AstroOrbitalState,params:AstroOrbitalParams,layers:ReadonlySet<string>){
   const corotating=params.mode==='binary-lagrange'&&layers.has('corotatingView');
   const obs=computeObservables(state,params),history=orbitDisplayTrail(state,corotating);
-  return {mode:params.mode,tSim:state.tSim,tNorm:state.tNorm,position:{x:state.xNorm,y:state.yNorm},
+  return {mode:params.mode,tSim:state.tSim,tNorm:state.tNorm,tPhysicalS:obs.tPhysicalS,position:{x:state.xNorm,y:state.yNorm},
     velocity:{x:state.vxNorm,y:state.vyNorm},energy:obs.energyNorm,angularMomentum:obs.angularMomNorm,
     eccentricity:obs.eccentricity,jacobi:obs.jacobiConstant,jacobi0:state.jacobi0,corotating,
     historyCount:history.length,historyFirst:history[0],historyLast:history.at(-1),
@@ -125,6 +102,43 @@ export function fitBinaryRocheViewport(viewport: Viewport, radius: number, safe:
     offsetX: (safe.left + safe.right) / 2 - anchor.x, offsetY: (safe.top + safe.bottom) / 2 - anchor.y };
 }
 
+
+/** Actual visible history for an open or analytically clipped Kepler orbit.
+ * The physical state/guide are never rescaled; only the camera is fitted. */
+export function openOrbitBounds(state:AstroOrbitalState,safe:BinaryRocheSafeRect){
+  let minX=-1.2,maxX=1.5,minY=-1.2,maxY=1.2;
+  const add=(x:number,y:number)=>{minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);};
+  for(const q of state.trailNorm)add(q.x,q.y);
+  add(state.xNorm,state.yNorm);add(state.xNorm+.35*state.vxNorm,state.yNorm+.35*state.vyNorm);
+  minX-=.18;maxX+=.18;minY-=.18;maxY+=.18;
+  // At very large distances keep a meaningful display scale, and crop old
+  // history in camera space only. The original trail and engine stay intact.
+  const crop=(lo:number,hi:number,position:number,span:number)=>{
+    if(span<=0||hi-lo<=span)return [lo,hi] as const;
+    const start=Math.max(lo,Math.min(hi-span,position-span/2));return [start,start+span] as const;
+  };
+  [minX,maxX]=crop(minX,maxX,state.xNorm,.88*(safe.right-safe.left-48)/18);
+  [minY,maxY]=crop(minY,maxY,state.yNorm,.88*(safe.bottom-safe.top-48)/18);
+  return {minX,maxX,minY,maxY};
+}
+export function openOrbitViewportFits(state:AstroOrbitalState,v:Viewport,safe:BinaryRocheSafeRect){
+  const b=openOrbitBounds(state,safe),m=createWorldMapper(v),a=m.toScreen(b.minX,b.maxY),z=m.toScreen(b.maxX,b.minY);
+  return a.x>=safe.left+24-1e-6&&a.y>=safe.top+24-1e-6&&z.x<=safe.right-24+1e-6&&z.y<=safe.bottom-24+1e-6;
+}
+export function fitOpenOrbitViewport(state:AstroOrbitalState,v:Viewport,safe:BinaryRocheSafeRect,preserve=false):Viewport|null{
+  const w=safe.right-safe.left-48,h=safe.bottom-safe.top-48;
+  if(w<72||h<72)return null;
+  const b=openOrbitBounds(state,safe),unit=createWorldMapper({...v,scale:1,offsetX:0,offsetY:0}),old=createWorldMapper(v);
+  const limit=Math.min(w/(b.maxX-b.minX),h/(b.maxY-b.minY));
+  const ppm=preserve?Math.min(old.ppm,.998*limit):.88*limit;
+  if(!Number.isFinite(ppm)||ppm<=0)return null;
+  const x0=v.width*.45,y0=v.height*.5;
+  const cur=old.toScreen(state.xNorm,state.yNorm);
+  const ox=preserve?Math.max(safe.left+24-b.minX*ppm,Math.min(safe.right-24-b.maxX*ppm,cur.x-state.xNorm*ppm)):(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2;
+  const oy=preserve?Math.max(safe.top+24+b.maxY*ppm,Math.min(safe.bottom-24+b.minY*ppm,cur.y+state.yNorm*ppm)):(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2;
+  return {...v,scale:ppm/unit.ppm,offsetX:ox-x0,offsetY:oy-y0};
+}
+
 const paramSchema: readonly ParamFieldSpec<AstroOrbitalParams>[] = [
   {
     key: 'mode',
@@ -149,11 +163,17 @@ const paramSchema: readonly ParamFieldSpec<AstroOrbitalParams>[] = [
   },
   { key: 'r1Ratio', kind: 'number', label: '初始半径尺度比 r₁/L₀', unit: '', min: 0.5, max: 2, step: 0.1, defaultValue: 1 },
   { key: 'r2OverR1', kind: 'number', label: '霍曼目标半径比 r₂/r₁', unit: '', min: 1.2, max: 3.5, step: 0.1, defaultValue: 2.4 },
-  { key: 'v0Ratio', kind: 'number', label: '初速度比 v₀/v_环', unit: '', min: 0.7, max: 1.45, step: 0.02, defaultValue: 1.2 },
+  { key: 'v0Ratio', kind: 'number', label: '初速度比 v₀/v_环', unit: '', min: 0.7, max: 1.45, step: 0.01, defaultValue: 1.2 },
   { key: 'massRatioQ', kind: 'number', label: '双星次星质量比 q', unit: '', min: 0.01, max: 0.4, step: 0.01, defaultValue: 0.03 },
   { key: 'simSpeed', kind: 'number', label: '仿真倍率', unit: 'x', min: 0.5, max: 4, step: 0.5, defaultValue: 1 }
 ];
 
+
+const MODE_PARAM_KEYS: Readonly<Record<AstroOrbitalParams['mode'], readonly (keyof AstroOrbitalParams)[]>> = {
+  'kepler-ellipse': ['mode', 'scaleRegime', 'v0Ratio', 'r1Ratio', 'simSpeed'],
+  'hohmann-transfer': ['mode', 'scaleRegime', 'r2OverR1', 'r1Ratio', 'simSpeed'],
+  'binary-lagrange': ['mode', 'scaleRegime', 'massRatioQ', 'r1Ratio', 'simSpeed']
+};
 
 const liveFormulas: readonly LiveFormulaSpec[] = [
   {
@@ -239,6 +259,7 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
     offsetRatioX: 0.05
   },
   paramSchema,
+  getParamFields: (p) => MODE_PARAM_KEYS[p.mode].flatMap((k) => paramSchema.filter((f) => f.key === k)),
   presets: astroOrbitalPresets,
   engine: {
     createInitialState,
@@ -292,34 +313,43 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
       }
     }
   ],
-  getControlHandles: (state, params) =>
-    params.mode === 'kepler-ellipse'
-      ? [
-          {
-            id: 'periapsis-speed',
-            label: `v₀/v_环=${params.v0Ratio.toFixed(2)}`,
-            position: { x: 1, y: params.v0Ratio - 1 },
-            handleKind: 'vector',
-            color: '#4ade80',
-            onDrag: (wp) => ({
-              v0Ratio: Number(Math.max(0.7, Math.min(1.45, 1 + wp.y)).toFixed(2))
-            })
-          }
-        ]
-      : state.hohmannPhase === 'transfer'
-        ? [
-            {
-              id: 'target-r2',
-              label: `r₂/r₁=${params.r2OverR1.toFixed(1)}`,
-              position: { x: -params.r2OverR1, y: 0 },
-              handleKind: 'point',
-              color: '#fbbf24',
-              onDrag: (wp) => ({
-                r2OverR1: Number(Math.max(1.2, Math.min(3.5, -wp.x)).toFixed(1))
-              })
-            }
-          ]
-        : [],
+  getControlHandles: (state, params) => {
+    if (state.tNorm > 1e-12) return [];
+    if (params.mode === 'kepler-ellipse') {
+      const vLabel = Math.abs(params.v0Ratio - Math.SQRT2) < 1e-4
+        ? 'v₀/v_环=√2≈1.414'
+        : `v₀/v_环=${params.v0Ratio.toFixed(2)}`;
+      return [
+        {
+          id: 'periapsis-speed',
+          label: vLabel,
+          position: { x: 1, y: 0.35 * params.v0Ratio },
+          origin: { x: 1, y: 0 },
+          handleKind: 'vector',
+          color: '#4ade80',
+          onDrag: (wp) => ({
+            v0Ratio: Number(Math.max(0.7, Math.min(1.45, wp.y / 0.35)).toFixed(2))
+          })
+        }
+      ];
+    }
+    if (params.mode === 'hohmann-transfer' && state.hohmannPhase === 'transfer') {
+      const r2 = Math.max(1.2, Math.min(3.5, params.r2OverR1));
+      return [
+        {
+          id: 'target-r2',
+          label: `r₂/r₁=${r2.toFixed(1)}`,
+          position: { x: -r2, y: 0 },
+          handleKind: 'point',
+          color: '#fbbf24',
+          onDrag: (wp) => ({
+            r2OverR1: Number(Math.max(1.2, Math.min(3.5, -wp.x)).toFixed(1))
+          })
+        }
+      ];
+    }
+    return [];
+  },
   sceneSerializer: {
     exportScene: (_s, params) => ({
       schemaVersion: '2.0',
@@ -355,7 +385,14 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
     const baseExtent = params.mode === 'hohmann-transfer' ? params.r2OverR1 + 0.6 : 2.6;
     const m = createWorldMapper(viewport);
     const baseViewScale = (0.42 / 0.24) / baseExtent;
-    const markerRadius = (pixels: number) => m.len(pixels / (Math.min(viewport.width, viewport.height) * 0.24 * baseViewScale));
+    const mark=classroomMarkScale(viewport.width,viewport.height),fontPx=Math.round(14*mark);
+    // The shell owns the title/formula layout. Reserve the measured lane, not a fixed 94px baseline.
+    const legendX=Math.max(18,viewport.presentationReadoutArea?.left??18);
+    const legendY=Math.max(94,(viewport.presentationReadoutArea?.top??0)+fontPx);
+    const markerRadius = (pixels: number) => Math.max(pixels*mark,Math.min(pixels*mark*1.5,m.len(pixels / (Math.min(viewport.width, viewport.height) * 0.24 * baseViewScale))));
+    const labels:CanvasLabel[]=[],obstacles:LabelObstacle[]=[];
+    const circleObstacle=(x:number,y:number,r:number)=>obstacles.push({x,y,width:2*r+8*mark,height:2*r+8*mark});
+    const reserve=(a:{x:number;y:number},b:{x:number;y:number})=>{const n=Math.max(1,Math.min(128,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/10)));for(let i=0;i<=n;i++){const f=i/n;obstacles.push({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,width:12*mark,height:12*mark});}};
     const useCorotating = params.mode === 'binary-lagrange' && activeLayers.has('corotatingView');
 
     const mapPoint = (x: number, y: number): { px: number; py: number } => {
@@ -366,7 +403,25 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
 
     ctx.save();
     const paper=viewport.theme==='projector';
+    const maxLegendWidth=Math.max(180,(viewport.presentationReadoutArea?.right??viewport.width-18)-legendX);
+    const drawLegendLines=(parts:readonly string[],startY:number,color:string)=>{
+      ctx.font=`${fontPx}px sans-serif`;ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+      const lines:string[]=[];
+      for(const part of parts){
+        const candidate=lines.length?lines[lines.length-1]+' · '+part:part;
+        if(lines.length&&ctx.measureText(candidate).width<=maxLegendWidth)lines[lines.length-1]=candidate;
+        else lines.push(part);
+      }
+      lines.forEach((line,idx)=>{
+        const y=startY+idx*(fontPx+6),w=ctx.measureText(line).width;
+        ctx.fillText(line,legendX,y);
+        obstacles.push({x:legendX+w/2,y:y-fontPx/2,width:w+8,height:fontPx+8});
+      });
+      return startY+lines.length*(fontPx+6);
+    };
+    const label=(id:string,x:number,y:number,value:string,color:string)=>{if(x>=0&&x<=viewport.width&&y>=0&&y<=viewport.height)labels.push({id,x,y,text:value,color,font:`600 ${fontPx}px sans-serif`,height:fontPx+8,bgColor:paper?'rgba(255,255,255,.90)':'rgba(15,23,42,.86)'});};
     const star=(x:number,y:number,r:number,cold=false)=>{
+      circleObstacle(x,y,r);
       const color=cold?'#60a5fa':'#fbbf24';
       if(!paper){const halo=ctx.createRadialGradient(x,y,r*.2,x,y,r*2.6);halo.addColorStop(0,cold?'rgba(96,165,250,.35)':'rgba(251,191,36,.35)');halo.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=halo;ctx.beginPath();ctx.arc(x,y,r*2.6,0,Math.PI*2);ctx.fill();}
       const gradient=ctx.createRadialGradient(x-r*.28,y-r*.34,r*.05,x,y,r);gradient.addColorStop(0,paper?'#ffffff':cold?'#e0f2fe':'#fff4c2');gradient.addColorStop(.55,color);gradient.addColorStop(1,cold?'#1d4ed8':'#b45309');
@@ -380,7 +435,7 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
       const cr = Math.cos(rot);
       const sr = Math.sin(rot);
       ctx.strokeStyle = paper?'rgba(51,65,85,.6)':'rgba(125,211,252,.45)';
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.2*mark;
       for (const c of contours) {
         ctx.beginPath();
         for (const seg of c.segments) {
@@ -404,9 +459,9 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
         const ly = lp.x * sr + lp.y * cr;
         ctx.beginPath();
         const point = m.toScreen(lx, ly);
-        ctx.arc(point.x, point.y, markerRadius(3.5), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillText(lp.id, point.x + 6, point.y - 4);
+        const rr=markerRadius(3.5);ctx.arc(point.x, point.y, rr, 0, Math.PI * 2);
+        ctx.fill();circleObstacle(point.x,point.y,rr);
+        label('lagrange-'+lp.id,point.x+16*mark,point.y-14*mark,lp.id,paper?'#92400e':'#fbbf24');
       }
     }
 
@@ -427,14 +482,17 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
     }
 
     if (activeLayers.has('orbit')) {
+      let nextLegendY=legendY;
       const guide=orbitAnalyticalGuide(params);
       if(guide&&guide.points.length>1){
-        ctx.strokeStyle=paper?'#64748b':'#67c6e8';ctx.lineWidth=1.5;ctx.setLineDash([6,5]);ctx.beginPath();
+        ctx.strokeStyle=paper?'#64748b':'#67c6e8';ctx.lineWidth=1.6*mark;ctx.setLineDash([6*mark,5*mark]);ctx.beginPath();
         guide.points.forEach((pt,i)=>{const a=m.toScreen(pt.x,pt.y);if(i===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);});
         if(guide.closed)ctx.closePath();ctx.stroke();ctx.setLineDash([]);
-        ctx.font='12px sans-serif';ctx.fillStyle=paper?'#334155':'#94a3b8';ctx.fillText((guide.kind==='transfer'?'虚线：解析转移半椭圆':guide.kind==='clipped'?'虚线：解析轨道（有限显示范围）':'虚线：解析轨道')+' · 实线：真实积分轨迹',18,94);
+        const parts=[guide.kind==='transfer'?'虚线：解析转移半椭圆':guide.kind==='clipped'?'虚线：解析轨道（有限显示范围）':'虚线：解析轨道','实线：真实积分轨迹',...(guide.kind==='transfer'?['点火箭头仅示方向']:[])];
+        nextLegendY=drawLegendLines(parts,legendY,paper?'#334155':'#94a3b8');
       }
       if (params.mode === 'hohmann-transfer') {
+        const r2 = Math.max(1.1, params.r2OverR1);
         ctx.strokeStyle = paper?'#94a3b8':'rgba(148,163,184,0.55)';
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
@@ -442,7 +500,7 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
         ctx.arc(origin.x, origin.y, m.len(1), 0, Math.PI * 2);
         ctx.stroke();
         ctx.beginPath();
-        ctx.arc(origin.x, origin.y, params.r2OverR1 * m.ppm, 0, Math.PI * 2);
+        ctx.arc(origin.x, origin.y, r2 * m.ppm, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
       }
@@ -450,7 +508,7 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
       const history=orbitDisplayTrail(state,useCorotating);
       if(history.length>1){
         ctx.strokeStyle=paper?'#b45309':'#ffcb75';
-        ctx.lineWidth=2.6;ctx.shadowColor=paper?'transparent':'#fbbf24';ctx.shadowBlur=paper?0:8;ctx.beginPath();
+        ctx.lineWidth=2.6*mark;ctx.shadowColor=paper?'transparent':'#fbbf24';ctx.shadowBlur=paper?0:8;ctx.beginPath();
         history.forEach((point,i)=>{const p=m.toScreen(point.x,point.y);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
         ctx.stroke();ctx.shadowBlur=0;
       }
@@ -461,68 +519,91 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
         const p2 = { x: (1 - q) * Math.cos(state.tNorm), y: (1 - q) * Math.sin(state.tNorm) };
         const c1 = mapPoint(p1.x, p1.y);
         const c2 = mapPoint(p2.x, p2.y);
-        star(c1.px,c1.py,markerRadius(14));star(c2.px,c2.py,markerRadius(7),true);
+        const r1=Math.min(markerRadius(14),.30*m.ppm),r2=Math.min(markerRadius(7),.18*m.ppm);
+        star(c1.px,c1.py,r1);star(c2.px,c2.py,r2,true);
+        label('primary-1',c1.px,c1.py+r1+20*mark,'M₁',paper?'#92400e':'#fbbf24');
+        label('primary-2',c2.px,c2.py+r2+20*mark,'M₂',paper?'#1e40af':'#93c5fd');
       } else {
-        const origin=m.toScreen(0,0);star(origin.x,origin.y,markerRadius(16));
+        const origin=m.toScreen(0,0);const rr=markerRadius(16);star(origin.x,origin.y,rr);
+        label('central',origin.x,origin.y+rr+18*mark,'M',paper?'#92400e':'#fbbf24');
       }
 
       const sat = mapPoint(state.xNorm, state.yNorm);
       ctx.fillStyle = paper?'#15803d':'#4ade80';
       ctx.beginPath();
-      ctx.arc(sat.px, sat.py, markerRadius(6), 0, Math.PI * 2);
-      ctx.fill();
-      const drawArrow=(x:number,y:number,dx:number,dy:number,color:string,label:string)=>{
+      const satR=markerRadius(6);ctx.arc(sat.px, sat.py, satR, 0, Math.PI * 2);
+      ctx.fill();circleObstacle(sat.px,sat.py,satR);
+      const drawArrow=(x:number,y:number,dx:number,dy:number,color:string,label:string,labelOffset?:{x:number;y:number})=>{
         const a=m.toScreen(x,y),b=m.toScreen(x+dx,y+dy),angle=Math.atan2(b.y-a.y,b.x-a.x);
         if(Math.hypot(dx,dy)<1e-8)return;
-        ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-        ctx.moveTo(b.x-8*Math.cos(angle-.45),b.y-8*Math.sin(angle-.45));ctx.lineTo(b.x,b.y);
-        ctx.lineTo(b.x-8*Math.cos(angle+.45),b.y-8*Math.sin(angle+.45));ctx.stroke();
-        ctx.font='12px sans-serif';ctx.fillText(label,b.x+4,b.y-4);
+        const tip=Math.min(10*mark,.45*Math.hypot(b.x-a.x,b.y-a.y));
+        ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2*mark;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.moveTo(b.x-tip*Math.cos(angle-.45),b.y-tip*Math.sin(angle-.45));ctx.lineTo(b.x,b.y);
+        ctx.lineTo(b.x-tip*Math.cos(angle+.45),b.y-tip*Math.sin(angle+.45));ctx.stroke();reserve(a,b);
+        labels.push({
+          id:'vector-'+label,
+          x:labelOffset?b.x+labelOffset.x:b.x+Math.sin(angle)*20*mark,
+          y:labelOffset?b.y+labelOffset.y:b.y-Math.cos(angle)*20*mark,
+          text:label,color,font:`600 ${fontPx}px sans-serif`,height:fontPx+8,bgColor:paper?'rgba(255,255,255,.90)':'rgba(15,23,42,.86)'
+        });
       };
       const v=orbitDisplayVelocity(state,useCorotating),position=orbitDisplayXY(state.xNorm,state.yNorm,state.tNorm,useCorotating);
       drawArrow(position.x,position.y,v.x*.35,v.y*.35,paper?'#166534':'#4ade80','v');
       for(const burn of orbitalBurnMarkers(state,params)){
         const p=m.toScreen(burn.x,burn.y);ctx.strokeStyle='#fb923c';ctx.lineWidth=2;
         ctx.beginPath();ctx.arc(p.x,p.y,markerRadius(8),0,Math.PI*2);ctx.stroke();
-        drawArrow(burn.x,burn.y,burn.dx*.45,burn.dy*.45,paper?'#b45309':'#fb923c','Δv'+burn.index);
+        // Place Δv labels ahead of the tangential burn tip so they stay clear of radial Auto-FBD vectors.
+        drawArrow(burn.x,burn.y,burn.dx*.45,burn.dy*.45,paper?'#b45309':'#fb923c','Δv'+burn.index,{x:burn.dx*20*mark,y:-burn.dy*20*mark});
       }
-      if(useCorotating){ctx.font='12px sans-serif';ctx.fillStyle=viewport.theme==='projector'?'#475569':'#94a3b8';ctx.fillText('共转系 · 实线为各历史点按自身时刻转换',18,94);}
+      if(params.mode==='binary-lagrange'){
+        nextLegendY=drawLegendLines(useCorotating?['共转系 · 实线为各历史点按自身时刻转换']:['惯性系 · 两主星绕共同质心旋转'],nextLegendY,paper?'#475569':'#94a3b8');
+      }
+      if(params.mode==='kepler-ellipse'&&!(orbitAnalyticalGuide(params)?.closed)){
+        const origin=m.toScreen(0,0);
+        if(origin.x<0||origin.x>viewport.width||origin.y<0||origin.y>viewport.height){
+          drawLegendLines(['局部视野 · 中心天体在画面外'],nextLegendY,paper?'#475569':'#94a3b8');
+        }
+      }
 
     }
 
+    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);
     ctx.restore();
   },
   formatFormulas: (state, params) => {
     const obs = computeObservables(state, params);
+    const tPhysLatex = Number.isFinite(obs.tPhysicalS)
+      ? (Math.abs(obs.tPhysicalS!) >= 1e4 ? `${obs.tPhysicalS!.toExponential(3)}\\text{ s}` : `${obs.tPhysicalS!.toFixed(1)}\\text{ s}`)
+      : '\\text{—}';
     if (params.mode === 'binary-lagrange') {
       const display = orbitDisplayXY(state.xNorm, state.yNorm, state.tNorm, true);
       return [{ id: 'binary-jacobi',label:'三体共转系雅可比积分（U 为正引力势函数）',
         latex:'C=2U+x^2+y^2-|\\mathbf v_{\\rm rot}|^2',
-        substitutedLatex:`C=${obs.jacobiConstant!.toFixed(7)},\\quad \\tau=${state.tNorm.toFixed(3)}`},
+        substitutedLatex:`C=${obs.jacobiConstant!.toFixed(7)},\\; \\tau=${state.tNorm.toFixed(3)},\\; t_{\\rm phys}=${tPhysLatex}`},
         { id: 'binary-state', label: '共转系试探粒子位置（双星间距为长度单位）',
         latex: 'r_1/a=q,\\quad r_2/a=1-q',
-        substitutedLatex: `\\begin{aligned}x_{\\rm rot}/a&=${display.x.toFixed(3)}\\\\y_{\\rm rot}/a&=${display.y.toFixed(3)}\\\\q&=${binaryMassRatio(params.massRatioQ).toFixed(3)}\\end{aligned}` }];
+        substitutedLatex: `x_{\\rm rot}/a=${display.x.toFixed(3)},\\; y_{\\rm rot}/a=${display.y.toFixed(3)},\\; q=${binaryMassRatio(params.massRatioQ).toFixed(3)}` }];
     }
     const items = [{ id: 'orbit-state', label: '归一化二体轨道状态（τ 为物理归一化时间）',
-      latex: 'r/r_1,\\quad v/v_{c1},\\quad e',
-      substitutedLatex: `\\begin{aligned}r/r_1&=${(obs.rNorm ?? 0).toFixed(4)}\\\\v/v_{c1}&=${(obs.speedNorm ?? 0).toFixed(4)}\\\\e&=${(obs.eccentricity ?? 0).toFixed(4)}\\end{aligned}` }];
+      latex: 'r/r_1,\\quad v/v_{c1},\\quad e,\\quad \\tau,\\quad t_{\\rm phys}',
+      substitutedLatex: `\\begin{gathered}r/r_1=${(obs.rNorm ?? 0).toFixed(4)},\\; v/v_{c1}=${(obs.speedNorm ?? 0).toFixed(4)}\\\\e=${(obs.eccentricity ?? 0).toFixed(4)},\\; \\tau=${state.tNorm.toFixed(3)},\\; t_{\\rm phys}=${tPhysLatex}\\end{gathered}` }];
     items.push({id:'orbit-integrals',label:'归一化比机械能与比角动量',
-      latex:'\\begin{gathered}\\varepsilon=\\tfrac12v^2-1/r\\\\h_z=xv_y-yv_x\\end{gathered}',
-      substitutedLatex: `\\begin{aligned}\\varepsilon&=${(obs.energyNorm??0).toFixed(5)}\\\\h_z&=${(obs.angularMomNorm??0).toFixed(5)}\\end{aligned}`});
+      latex:'\\varepsilon=\\tfrac12v^2-1/r,\\; h_z=xv_y-yv_x',
+      substitutedLatex: `\\varepsilon=${(obs.energyNorm??0).toFixed(5)},\\; h_z=${(obs.angularMomNorm??0).toFixed(5)}`});
     if (params.mode === 'hohmann-transfer') {
       const dv2 = state.hohmannPhase === 'circularized'
         ? `${(state.deltaV2SI / 1000).toFixed(3)}\\text{ km/s}` : '\\text{待点火}';
       items.push({ id: 'hohmann-dv', label: '霍曼转移实际脉冲速度增量',
-        latex: '\\begin{gathered}\\Delta v_1=\\sqrt{GM/r_1}\\\\\\times\\left(\\sqrt{\\frac{2r_2}{r_1+r_2}}-1\\right)\\end{gathered}',
-        substitutedLatex: `\\begin{aligned}\\Delta v_1&=${(state.deltaV1SI / 1000).toFixed(3)}\\text{ km/s}\\\\\\Delta v_2&=${dv2}\\end{aligned}` });
+        latex: '\\Delta v_1=\\sqrt{GM/r_1}\\left(\\sqrt{\\frac{2r_2}{r_1+r_2}}-1\\right)',
+        substitutedLatex: `\\Delta v_1=${(state.deltaV1SI / 1000).toFixed(3)}\\text{ km/s},\\; \\Delta v_2=${dv2}` });
     } else if (state.sectors.length >= 2) {
       const previous = state.sectors[state.sectors.length - 2], last = state.sectors[state.sectors.length - 1];
       if (previous && last) items.push({ id: 'kepler-area', label: '最近两个完整等时区间的数值扫过面积',
         latex: '\\Delta A=\\frac12|\\mathbf r\\times\\mathbf v|\\Delta t',
-        substitutedLatex: `\\begin{aligned}A_{n-1}/r_1^2&=${previous.areaDimless.toFixed(5)}\\\\A_n/r_1^2&=${last.areaDimless.toFixed(5)}\\end{aligned}` });
+        substitutedLatex: `A_{n-1}/r_1^2=${previous.areaDimless.toFixed(5)},\\; A_n/r_1^2=${last.areaDimless.toFixed(5)}` });
     }
     return items;
   }
-}), { orbitAnalyticalGuide,orbitRenderSnapshot,binaryRocheFrameRadius,binaryRocheViewportFits,fitBinaryRocheViewport,storyDecks: orbitalStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 8.5, sceneDepthRadius: 8, default3DAzimuthRad: 0.5, default3DPolarRad: 0.92 } });
+}), { orbitAnalyticalGuide,orbitRenderSnapshot,binaryRocheFrameRadius,binaryRocheViewportFits,fitBinaryRocheViewport,openOrbitViewportFits,fitOpenOrbitViewport,storyDecks: orbitalStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 8.5, sceneDepthRadius: 8, default3DAzimuthRad: 0.5, default3DPolarRad: 0.92 } });
 
 export default astroOrbitalMechanicsPlugin;

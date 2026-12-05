@@ -47,6 +47,12 @@ describe('V3 live formula model bindings', () => {
       }
       const html = renderInteractiveLatex(spec.latex);
       expect(html).not.toContain('katex-error');
+      if(spec.readOnly===true){
+        expect(spec.bindings).toHaveLength(0);
+        expect(html).not.toContain('data-param="');
+        expect(Object.keys(spec.when??{}).length).toBeGreaterThan(0);
+        continue;
+      }
       expect(spec.bindings.length).toBeGreaterThan(0);
       const keys = new Set<string>();
       for (const binding of spec.bindings) {

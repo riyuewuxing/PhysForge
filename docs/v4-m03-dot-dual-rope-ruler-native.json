@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "scope": "M03 dual-rope normal-workbench explicit recovery only, unrelated wedge control negative; no physics, viewport, shared overlay source or other model changes",
+  "source": "c0f61cb22f5ea16a2a79a743556e8853027b82e6",
+  "stageBlob": "8fe71365a3efb66ddbdcba99549e659cf3401333",
+  "run": 47399913112,
+  "artifact": 15873734419,
+  "sha256": "4347e2d97c839e9d10cd12b584f9e2438cc5a7ef44c36d32316e8d70e39e6fae",
+  "rawWitness": {
+    "source": "c0f61cb22f5ea16a2a79a743556e8853027b82e6",
+    "dist": "de6d19aee8bd63395377eeccb9c246e8ff8d222c72d3dde729cff926be2c7394",
+    "buildReusedFrom": 47399568411,
+    "buildArtifact": 15873504201,
+    "cases": [
+      {
+        "width": 1280,
+        "height": 720,
+        "before": [
+          {
+            "x": 36.69953155517578,
+            "y": 205.21340942382812,
+            "live": false
+          },
+          {
+            "x": 338.8457336425781,
+            "y": 205.21340942382812,
+            "live": true
+          }
+        ],
+        "after": [
+          {
+            "x": 362.9268798828125,
+            "y": 385,
+            "live": true
+          },
+          {
+            "x": 665.0731201171875,
+            "y": 385,
+            "live": true
+          }
+        ],
+        "didRecover": true,
+        "result": "L=3.000 m (Δx=3.00, Δy=0.00)",
+        "mode": "dual-rope-pull"
+      },
+      {
+        "width": 1024,
+        "height": 576,
+        "before": [
+          {
+            "x": 48.71831130981445,
+            "y": 177.47686767578125,
+            "live": true
+          },
+          {
+            "x": 265.01611328125,
+            "y": 177.47686767578125,
+            "live": true
+          }
+        ],
+        "after": [
+          {
+            "x": 277.8511047363281,
+            "y": 313,
+            "live": true
+          },
+          {
+            "x": 494.1488952636719,
+            "y": 313,
+            "live": true
+          }
+        ],
+        "didRecover": true,
+        "mode": "dual-rope-pull"
+      }
+    ],
+    "errors": [],
+    "outside": [],
+    "photos": {
+      "1280-before-recover.png": "c526573727cc52d3e18d9f78878508ac08dac917525a31813c8d43545ae7a07c",
+      "1280-measured-recovered-pulleys.png": "56ca1b58cd379eb3b0318c8a1d9920d89cfa436d2edf99d18ac5218694c38f26",
+      "1024-before-recover.png": "28cf06f98f0abc2fbf8f511b7d66effce32f08d738103c6bf12479965badb5d2",
+      "1024-both-handles-available.png": "a2df7a3ddab8bdb5e6ef3fe154f8e82f5a54a713e5c9b56d0b26356d584e386d"
+    },
+    "browser": "158.0.8127.88",
+    "status": "M03_DUAL_EXPLICIT_RULER_RECOVERY_NATIVE_PASS_PENDING_VISUAL"
+  },
+  "initialR1Failure": {
+    "run": 47399568411,
+    "artifact": 15873504201,
+    "realHold": "SVG measurement was queried with HTMLElement.innerText after real pointer input; wrong output path kept only sealed dist. R2 reuses this exact actual bundle and uses SVG textContent."
+  },
+  "rootVisual": "1280 original shows the exact 3 m two pulleys and both handles readable. The previous outside-left handle was not draggable. No scope-wide global calibration assertion.",
+  "strictSigned": false
+}

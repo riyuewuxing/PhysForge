@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "status": "SCOPED_UHD_AND_NAMED_COMPACT_STILLS_PASS_CUSTOM_AND_MOTION_HOLD",
+  "testedProduct": "081c7979d18e182fa87219ef371a1a2ebd45c46c",
+  "build": {
+    "run": 47270434043,
+    "artifact": 15810788940,
+    "sha256": "6138a5e7a8d27a731a94f48cbef0436c557f42816740818449bbcea7564caa67",
+    "targetedTests": 2,
+    "webTypecheck": true
+  },
+  "uhd": {
+    "run": 47271263014,
+    "artifact": 15811632344,
+    "zipSha256": "0a22dc2e620670f69342614c273dabba7751b02b7b0d766e72ecfc923c0711fb",
+    "reportSha256": "72ec43e4cf338eec2e78a99427afb6a5ff86c582a7ac27dcd70f107e3bf7c680",
+    "scoredRawPngSha256": "e9e32f7f62cfbb00b8adf7bbe6d7ec607bbd9d19d7fb8cc9437866372a639302",
+    "dimensions": [
+      3840,
+      2160
+    ],
+    "phase": 0,
+    "unscoredWarmupDuplicate": true,
+    "verified": "Before/after exact native formula, font, glass and paint geometry; all 24 raw-color regions positive, font range 17.16–20.28 CSS, nine signed labels same row, signed down cue clear of probe."
+  },
+  "compact": {
+    "first": {
+      "run": 47271263014,
+      "artifact": 15810473787,
+      "kind": "metadata only; expected system ffprobe unavailable before browser"
+    },
+    "r2": {
+      "run": 47271751266,
+      "artifact": 15811767224,
+      "workflow": "31fe4023f99e68cfd2377944ee8eb182c5bbe02e",
+      "zipSha256": "34ddb74bf83210a3343ac007bf1bb097615fae2594406519308e01e58714c66f",
+      "reportSha256": "df59bcd21f6acd15037f3e1d92fd97f0006ddad9e616ec2db8cc60f033e33227",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "verified": "Actual named static and control before/restored verified byte-identical; direct trusted canvas drag and trusted named selector event. No WebM or signed live playback reached.",
+      "namedBeforeAndRestoredSha256": "5eab6a78cafe65c9c0a2888df7c99520592c7b31dd7ca42054d11242b29b8fcd",
+      "customSha256": "98698fd4f3e024d4d1946e10e4375f1b42a158ee7b484db6a72c692b56a21651",
+      "dragActualProbeX": [
+        1.5,
+        1.1
+      ],
+      "customGenuineHold": {
+        "beforeAfterRestoredRowY": [
+          405.7537362637363,
+          351.42032967032964,
+          405.7537362637363
+        ],
+        "spread": [
+          0,
+          27,
+          0
+        ],
+        "fontCSS": [
+          12,
+          11,
+          12
+        ],
+        "arrowVisibleBeyondHandleCSS": [
+          16,
+          10.99918976008064,
+          16
+        ]
+      },
+      "instrumentationHolds": [
+        "Recorder waited for onstart at t=0 before first genuine Canvas reset/repaint; no Play or frame verdict.",
+        "Actual trusted native select records aria-label 课堂预设; matcher expected test id preset-select. Exact state and raw image positively show restore."
+      ]
+    }
+  },
+  "priorPhysicsRunUntouched": 47084489600,
+  "productionChangesPromoted": false,
+  "strictLedgerCountsChanged": false
+}

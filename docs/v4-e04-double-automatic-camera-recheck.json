@@ -1,0 +1,29 @@
+{
+  "type": "later independent visual audit overrides earlier strict status for this preset",
+  "cameraHold": true,
+  "priorReceipt": "docs/v4-e04-dot-constant-force-strict-cloud-closure.json",
+  "driven": {
+    "run": 47444827104,
+    "artifact": 15897829217,
+    "framePairZeroBased": [
+      68,
+      69
+    ],
+    "nativeWidth": 1280,
+    "actualFinding": "Both physical rods advance and velocities continue coherently, but the unchanged magnetic field landmarks and both rails translate by approximately 19–20 CSS px between adjacent video frames around physical t≈1.02. Genuine physical motion does not explain the field landmark jump. Earlier strict counted stable physics, not this later detected camera transient."
+  },
+  "unequal": {
+    "run": 47445765113,
+    "artifact": 15900495208,
+    "physicalTimes": [
+      0.345833,
+      0.3625
+    ],
+    "observedCorrectionCss": [
+      20.6304,
+      17.06
+    ],
+    "sameZoom": true
+  },
+  "resolution": "Preserve genuine source, controls, timing and original screenshots; rectify only exact stock automatic camera following, then repeat the affected trajectory portions. Do not rewrite existing positive non-camera receipts or pass a green build."
+}

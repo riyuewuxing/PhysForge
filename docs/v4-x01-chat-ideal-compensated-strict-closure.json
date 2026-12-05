@@ -1,0 +1,21 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "af-ideal-compensated-origin",
+  "model": "exp-mechanics-error-lab",
+  "exactNative": "12f3ce85b90fcd34b06344030333e604ab401663",
+  "productX01": "f8be885cf2a07140d498ff3c3e715dfbeb96e54f",
+  "artifacts": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47486791849/artifacts/15918623728",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47486313017/artifacts/15918517061",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47079997898/artifacts/15706476857"
+  ],
+  "archiveSHA256": "1650f484de4022cbcb2c3784d967a69ae03ecc2936195d949118dbbe67ce1dbc",
+  "A": "Independent exact stock law, zero theoretical intercept, six positive force samples, seven simulated tape readings; at m=.04 kg a=.890909090909, OLS intercept .0475747503560765, F-intercept -.022445743906753586, R² .9988707603208132. 39/39 actual X01 tests and web typecheck; no solver change.",
+  "B": "Four actual workbench/direct/story viewport widths 1024,1280,1920,3840; original ZIP and 14 PNG hashes verified, final contact sheet viewed, compact and UHD original reviews from same X01 product. 1024 legend split, UHD actual summary 31–34px. No physical display or global layout claim.",
+  "C": "Actual rendered stock readouts independently verified for six sweep points and all seven dots; finite mass law and unconstrained fit remain distinct. Historical seeded report verified separately; no claim of real experimental data.",
+  "D": "Native play, pause, single step and reset pass with stable measured sweep and raw dots; discrete simulated acquisition, not cart footage or continuous moving-body trajectory. Offline true step at two sizes.",
+  "E": "Canvas teaching header distinguishes theoretical origin and OLS; actual SVG preview viewed, solid theory, dashed OLS, six simulated circles and worksheet note preserved. Actual downloaded SVG and preview hashes in report.",
+  "F": "Native hanger zero/restore, ruler 5→0 offsets shift readings by −5cm without changing raw dots, exact layer toggle/restore, true Story 4 selection, native clock and reset verified.",
+  "G": "Genuine file:// export at 1024×800 and 1280×800, actual step, no external requests or page errors across six native phases; no L3, hardware, or final release signoff.",
+  "limits": "Strict cloud review of this stock only; no claim for other parameter combinations, physical 4K display, or full L3. Preserve historical signed rows; E01 equal remains HOLD."
+}

@@ -1,0 +1,1934 @@
+{
+  "model": "em-capacitor-millikan",
+  "preset": "closed-switch-const-u",
+  "product": "464c3a1b1eedf03cbe5a84a3a2be312690dd2e0b",
+  "source": "ababaa165528ee4dd5bcadbc4a33a7348ac888aa",
+  "scope": "file",
+  "phases": {
+    "actual-disconnected-closed-stock-switch-slider-and-step": "SCOPED_ASSERTED_PENDING_VISUAL"
+  },
+  "red": [],
+  "holds": [],
+  "images": {
+    "closed-exact-file-d16.png": {
+      "sha256": "3288d955e600f01f9c5ba8dd3b6982757769c6efe3cf7697b98d072f6a8630a4",
+      "bytes": 164338,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "source": "native viewport original"
+    },
+    "closed-exact-file-d20-real-input.png": {
+      "sha256": "dbe647b38dfbce0e37b28eb4ac66d2dcb773b77a4062de8eef8b9297439bccdb",
+      "bytes": 164841,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "source": "native viewport original"
+    }
+  },
+  "requests": [],
+  "errors": [],
+  "browser": "159.0.8154.6",
+  "file": {
+    "scheme": "file:",
+    "bytes": 2155772,
+    "sha256": "2c80300c7fbed7f87b91ff368b86670aca00146ebc564bebddbece52e40f578a",
+    "initial": {
+      "t": 0,
+      "switchMode": "closed-const-u",
+      "groundMode": "bottom",
+      "sourceVoltageU0": 200,
+      "distanceMm": 16,
+      "areaRatioS": 0.85,
+      "dielectricEr": 2.5,
+      "oilDropEnabled": false,
+      "dropChargeSteps": 2,
+      "capacitancePF": 47.03787275550001,
+      "chargeNC": 9.407574551100002,
+      "voltageV": 200,
+      "fieldE": 12500,
+      "fieldEy": -12500,
+      "phiPV": 100,
+      "phiTopV": 200,
+      "phiBottomV": 0,
+      "storedEnergyUJ": 0.9407574551100001,
+      "electrometerAngleDeg": 32
+    },
+    "selectedBorder": "var(--pf-accent)",
+    "initialFormulas": [
+      "C=\\frac{\\varepsilon_0\\varepsilon_r S}{d}",
+      "C=47.038\\,\\mathrm{pF}",
+      "\\begin{aligned}U&=U_0\\\\Q&=CU_0\\end{aligned}",
+      "\\begin{aligned}Q&=9.408\\,\\mathrm{nC}\\\\U&=200.00\\,\\mathrm V\\end{aligned}",
+      "\\begin{aligned}E_y&=-\\frac{U}{d}\\\\\\varphi_P&=\\varphi_{\\rm bot}+Uf_P\\end{aligned}",
+      "\\begin{aligned}E_y&=-12500.0\\,\\mathrm{V/m}\\\\\\varphi_P&=100.00\\,\\mathrm V\\end{aligned}"
+    ],
+    "file": "closed-exact-file-d16.png",
+    "inputBefore": {
+      "value": "16",
+      "active": true
+    },
+    "after": {
+      "adjusted": {
+        "t": 0,
+        "switchMode": "closed-const-u",
+        "groundMode": "bottom",
+        "sourceVoltageU0": 200,
+        "distanceMm": 20,
+        "areaRatioS": 0.85,
+        "dielectricEr": 2.5,
+        "oilDropEnabled": false,
+        "dropChargeSteps": 2,
+        "capacitancePF": 37.630298204400006,
+        "chargeNC": 7.526059640880002,
+        "voltageV": 200,
+        "fieldE": 10000,
+        "fieldEy": -10000,
+        "phiPV": 100,
+        "phiTopV": 200,
+        "phiBottomV": 0,
+        "storedEnergyUJ": 0.7526059640880002,
+        "electrometerAngleDeg": 32
+      },
+      "actual": {
+        "v": {
+          "t": 0.016666666666666666,
+          "switchMode": "closed-const-u",
+          "groundMode": "bottom",
+          "sourceVoltageU0": 200,
+          "distanceMm": 20,
+          "areaRatioS": 0.85,
+          "dielectricEr": 2.5,
+          "oilDropEnabled": false,
+          "dropChargeSteps": 2,
+          "capacitancePF": 37.630298204400006,
+          "chargeNC": 7.526059640880002,
+          "voltageV": 200,
+          "fieldE": 10000,
+          "fieldEy": -10000,
+          "phiPV": 100,
+          "phiTopV": 200,
+          "phiBottomV": 0,
+          "storedEnergyUJ": 0.7526059640880002,
+          "electrometerAngleDeg": 32
+        },
+        "times": {
+          "canvas": 0.016666666666666666,
+          "scope": 0.016666666666666666,
+          "inspector": 0.016666666666666666
+        },
+        "labels": {
+          "capacitancePF": "37.630 pF",
+          "chargeNC": "7.526 nC",
+          "voltageV": "200.000 V",
+          "fieldEy": "-10000.000 V/m",
+          "phiPV": "100.000 V",
+          "storedEnergyUJ": "0.753 μJ"
+        }
+      },
+      "draw": {
+        "s": {
+          "t": 0.016666666666666666,
+          "switchMode": "closed-const-u",
+          "groundMode": "bottom",
+          "sourceVoltageU0": 200,
+          "distanceMm": 20,
+          "areaRatioS": 0.85,
+          "dielectricEr": 2.5,
+          "oilDropEnabled": false,
+          "dropChargeSteps": 2,
+          "capacitancePF": 37.630298204400006,
+          "chargeNC": 7.526059640880002,
+          "voltageV": 200,
+          "fieldE": 10000,
+          "fieldEy": -10000,
+          "phiPV": 100,
+          "phiTopV": 200,
+          "phiBottomV": 0,
+          "storedEnergyUJ": 0.7526059640880002,
+          "electrometerAngleDeg": 32
+        },
+        "v": {
+          "width": 940,
+          "height": 403,
+          "scale": 1.43261054062661,
+          "offsetX": -11.872108602414755,
+          "offsetY": 10.5,
+          "boxes": [
+            {
+              "id": "top-plate",
+              "left": 263.63769533370925,
+              "right": 683.3239698019265,
+              "top": 104.00000001060461,
+              "bottom": 117.00653595741598
+            },
+            {
+              "id": "bottom-plate",
+              "left": 201.28475416347663,
+              "right": 620.9710286316938,
+              "top": 306.99346404258404,
+              "bottom": 319.9999999893954
+            },
+            {
+              "id": "top-potential",
+              "left": 424.82214116156786,
+              "right": 522.1395239740679,
+              "top": 82.00000001060461,
+              "bottom": 100.00000001060461
+            },
+            {
+              "id": "overlap",
+              "left": 408.52453373969286,
+              "right": 538.4371313959429,
+              "top": 61.00000001060461,
+              "bottom": 79.00000001060461
+            },
+            {
+              "id": "bottom-potential",
+              "left": 369.69918046008524,
+              "right": 452.55660233508524,
+              "top": 323.9999999893954,
+              "bottom": 341.9999999893954
+            },
+            {
+              "id": "field-label",
+              "left": 358.70503983508524,
+              "right": 463.55074296008524,
+              "top": 344.9999999893954,
+              "bottom": 362.9999999893954
+            },
+            {
+              "id": "gap",
+              "left": 100.47809439351929,
+              "right": 161.02985220601929,
+              "top": 203,
+              "bottom": 221
+            },
+            {
+              "id": "gap-line",
+              "left": 161.7161267166549,
+              "right": 178.34357769538363,
+              "top": 115.00653595741598,
+              "bottom": 308.99346404258404
+            },
+            {
+              "id": "ground",
+              "left": 616.9710286316938,
+              "right": 662.5396560785156,
+              "top": 306.99346404258404,
+              "bottom": 351.1764705745117
+            },
+            {
+              "id": "probe-dot",
+              "left": 348.9710286582054,
+              "right": 358.9710286582054,
+              "top": 207,
+              "bottom": 217
+            },
+            {
+              "id": "probe",
+              "left": 432.22985600531786,
+              "right": 514.7318091303179,
+              "top": 40.00000001060461,
+              "bottom": 58.00000001060461
+            },
+            {
+              "id": "meter",
+              "left": 736.1344273125827,
+              "right": 834.3566495253787,
+              "top": 162.88888889360206,
+              "bottom": 261.11111110639797
+            },
+            {
+              "id": "meter-title",
+              "left": 730.9691712314807,
+              "right": 839.5219056064807,
+              "top": 265.11111110639797,
+              "bottom": 283.11111110639797
+            },
+            {
+              "id": "mode",
+              "left": 747.9396302158557,
+              "right": 822.5514466221057,
+              "top": 286.11111110639797,
+              "bottom": 304.11111110639797
+            }
+          ],
+          "safe": {
+            "left": 26,
+            "right": 914,
+            "top": 28,
+            "bottom": 375
+          }
+        },
+        "canvas": {
+          "x": 11,
+          "y": 72,
+          "w": 940,
+          "h": 403,
+          "back": [
+            940,
+            403
+          ]
+        },
+        "rounds": [
+          {
+            "a": {
+              "x": 265.63769533370925,
+              "y": 106.00000001060461
+            },
+            "b": {
+              "x": 681.3239698019265,
+              "y": 115.00653595741598
+            },
+            "r": 3,
+            "color": "#fb7185",
+            "width": 1.5
+          },
+          {
+            "a": {
+              "x": 203.28475416347666,
+              "y": 308.99346404258404
+            },
+            "b": {
+              "x": 618.9710286316938,
+              "y": 317.9999999893954
+            },
+            "r": 3,
+            "color": "#38bdf8",
+            "width": 1.5
+          }
+        ],
+        "dielectric": [
+          {
+            "a": {
+              "x": 265.63769533370925,
+              "y": 115.00653595741598
+            },
+            "b": {
+              "x": 618.9710286316938,
+              "y": 308.99346404258404
+            },
+            "dash": [
+              4,
+              4
+            ]
+          }
+        ],
+        "lines": [
+          {
+            "p": [
+              {
+                "x": 316.11388580484993,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 316.11388580484993,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 366.59007627599055,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 366.59007627599055,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 417.06626674713124,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 417.06626674713124,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 467.5424572182719,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 467.5424572182719,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 518.0186476894125,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 518.0186476894125,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 568.4948381605532,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 568.4948381605532,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 170.02985220601929,
+                "y": 308.99346404258404
+              },
+              {
+                "x": 170.02985220601929,
+                "y": 115.00653595741598
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 1
+          },
+          {
+            "p": [
+              {
+                "x": 161.7161267166549,
+                "y": 308.99346404258404
+              },
+              {
+                "x": 178.34357769538363,
+                "y": 308.99346404258404
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 161.7161267166549,
+                "y": 115.00653595741598
+              },
+              {
+                "x": 178.34357769538363,
+                "y": 115.00653595741598
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 618.9710286316938,
+                "y": 308.99346404258404
+              },
+              {
+                "x": 646.683446929575,
+                "y": 308.99346404258404
+              }
+            ],
+            "color": "#fbbf24",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 646.683446929575,
+                "y": 308.99346404258404
+              },
+              {
+                "x": 646.683446929575,
+                "y": 332.54901959578297
+              }
+            ],
+            "color": "#fbbf24",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 632.8272377806344,
+                "y": 332.54901959578297
+              },
+              {
+                "x": 660.5396560785156,
+                "y": 332.54901959578297
+              }
+            ],
+            "color": "#fbbf24",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 636.5684142508484,
+                "y": 340.16993462770023
+              },
+              {
+                "x": 656.7984796083016,
+                "y": 340.16993462770023
+              }
+            ],
+            "color": "#fbbf24",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 640.3095907210622,
+                "y": 347.7908496596176
+              },
+              {
+                "x": 653.0573031380877,
+                "y": 347.7908496596176
+              }
+            ],
+            "color": "#fbbf24",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 785.2455384189807,
+                "y": 176.19555555913757
+              },
+              {
+                "x": 785.2455384189807,
+                "y": 170.07111111530583
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 2
+          },
+          {
+            "p": [
+              {
+                "x": 791.4629149485133,
+                "y": 176.73950552234382
+              },
+              {
+                "x": 792.5264135654071,
+                "y": 170.70810515116577
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 2
+          },
+          {
+            "p": [
+              {
+                "x": 797.4913796383403,
+                "y": 178.35482776758255
+              },
+              {
+                "x": 799.5860630048098,
+                "y": 172.5997325173006
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 2
+          },
+          {
+            "p": [
+              {
+                "x": 803.1477606394119,
+                "y": 180.99244154582462
+              },
+              {
+                "x": 806.2099828613278,
+                "y": 175.68851707339982
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 2
+          },
+          {
+            "p": [
+              {
+                "x": 808.2601916772771,
+                "y": 184.57220429711515
+              },
+              {
+                "x": 812.1969086819857,
+                "y": 179.88060766372695
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 2
+          },
+          {
+            "p": [
+              {
+                "x": 812.6733341218657,
+                "y": 188.98534674170352
+              },
+              {
+                "x": 817.3649307552538,
+                "y": 185.04862973699494
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 2
+          },
+          {
+            "p": [
+              {
+                "x": 816.2530968731561,
+                "y": 194.0977777795688
+              },
+              {
+                "x": 821.5570213455809,
+                "y": 191.0355555576529
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 2
+          },
+          {
+            "p": [
+              {
+                "x": 818.8907106513982,
+                "y": 199.7541587806403
+              },
+              {
+                "x": 824.6458059016801,
+                "y": 197.65947541417083
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 2
+          },
+          {
+            "p": [
+              {
+                "x": 820.5060328966368,
+                "y": 205.7826234704674
+              },
+              {
+                "x": 826.5374332678149,
+                "y": 204.71912485357365
+              }
+            ],
+            "color": "#94a3b8",
+            "width": 2
+          },
+          {
+            "p": [
+              {
+                "x": 785.2455384189807,
+                "y": 212
+              },
+              {
+                "x": 803.2203998599728,
+                "y": 183.23420858125186
+              }
+            ],
+            "color": "#fb7185",
+            "width": 2.4000000953674316
+          }
+        ],
+        "labels": [
+          {
+            "s": "+",
+            "anchor": {
+              "x": 316.11388580484993,
+              "y": 123.00653595741598
+            },
+            "box": [
+              312.60997955484993,
+              118.31903595741598,
+              319.60997955484993,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 366.59007627599055,
+              "y": 123.00653595741598
+            },
+            "box": [
+              363.08617002599055,
+              118.31903595741598,
+              370.08617002599055,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 417.06626674713124,
+              "y": 123.00653595741598
+            },
+            "box": [
+              413.56236049713124,
+              118.31903595741598,
+              420.56236049713124,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 467.5424572182719,
+              "y": 123.00653595741598
+            },
+            "box": [
+              464.0385509682719,
+              118.31903595741598,
+              471.0385509682719,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 518.0186476894125,
+              "y": 123.00653595741598
+            },
+            "box": [
+              514.5147414394125,
+              118.31903595741598,
+              521.5147414394125,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 568.4948381605532,
+              "y": 123.00653595741598
+            },
+            "box": [
+              564.9909319105532,
+              118.31903595741598,
+              571.9909319105532,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 316.11388580484993,
+              "y": 300.99346404258404
+            },
+            "box": [
+              312.60997955484993,
+              299.30596404258404,
+              319.60997955484993,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 366.59007627599055,
+              "y": 300.99346404258404
+            },
+            "box": [
+              363.08617002599055,
+              299.30596404258404,
+              370.08617002599055,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 417.06626674713124,
+              "y": 300.99346404258404
+            },
+            "box": [
+              413.56236049713124,
+              299.30596404258404,
+              420.56236049713124,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 467.5424572182719,
+              "y": 300.99346404258404
+            },
+            "box": [
+              464.0385509682719,
+              299.30596404258404,
+              471.0385509682719,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 518.0186476894125,
+              "y": 300.99346404258404
+            },
+            "box": [
+              514.5147414394125,
+              299.30596404258404,
+              521.5147414394125,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 568.4948381605532,
+              "y": 300.99346404258404
+            },
+            "box": [
+              564.9909319105532,
+              299.30596404258404,
+              571.9909319105532,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "200 V",
+            "anchor": {
+              "x": 785.2455384189807,
+              "y": 233.67111110894305
+            },
+            "box": [
+              767.1840149814807,
+              227.79611110894305,
+              803.0824524814807,
+              236.79611110894305
+            ],
+            "font": "bold 12px monospace",
+            "color": "#e2e8f0"
+          },
+          {
+            "s": "上板 φ=200.0 V",
+            "anchor": {
+              "x": 473.4808325678179,
+              "y": 91.00000001060461
+            },
+            "box": [
+              426.8221411615679,
+              83.57812501060461,
+              519.4686255365679,
+              97.57812501060461
+            ],
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0"
+          },
+          {
+            "s": "正对 340 cm² · εr=2.5",
+            "anchor": {
+              "x": 473.4808325678179,
+              "y": 70.00000001060461
+            },
+            "box": [
+              411.5245337396929,
+              62.57812501060461,
+              535.2071509271929,
+              75.57812501060461
+            ],
+            "font": "13px sans-serif",
+            "color": "#94a3b8"
+          },
+          {
+            "s": "下板 φ=0.0 V",
+            "anchor": {
+              "x": 411.12789139758524,
+              "y": 332.99999998939535
+            },
+            "box": [
+              371.69918046008524,
+              325.57812498939535,
+              449.88570389758524,
+              339.57812498939535
+            ],
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0"
+          },
+          {
+            "s": "Eᵧ=-1.00e+4 V/m",
+            "anchor": {
+              "x": 411.12789139758524,
+              "y": 353.99999998939535
+            },
+            "box": [
+              362.70503983508524,
+              348.57812498939535,
+              459.72164139758524,
+              360.57812498939535
+            ],
+            "font": "13px sans-serif",
+            "color": "#4ade80"
+          },
+          {
+            "s": "d=20 mm",
+            "anchor": {
+              "x": 130.75397329976929,
+              "y": 212
+            },
+            "box": [
+              103.47809439351929,
+              206.578125,
+              157.20075064351929,
+              215.578125
+            ],
+            "font": "13px sans-serif",
+            "color": "#94a3b8"
+          },
+          {
+            "s": "● P · 100.0 V",
+            "anchor": {
+              "x": 473.4808325678179,
+              "y": 49.00000001060461
+            },
+            "box": [
+              436.2298560053179,
+              43.57812501060461,
+              512.0609106928179,
+              52.57812501060461
+            ],
+            "font": "bold 13px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "静电计 · 指针示意",
+            "anchor": {
+              "x": 785.2455384189807,
+              "y": 274.11111110639797
+            },
+            "box": [
+              733.9691712314807,
+              266.68923610639797,
+              836.5219056064807,
+              279.68923610639797
+            ],
+            "font": "13px sans-serif",
+            "color": "#94a3b8"
+          },
+          {
+            "s": "电源 U 恒定",
+            "anchor": {
+              "x": 785.2455384189807,
+              "y": 295.11111110639797
+            },
+            "box": [
+              750.9396302158557,
+              286.68923610639797,
+              819.5514466221057,
+              301.68923610639797
+            ],
+            "font": "bold 13px sans-serif",
+            "color": "#fbbf24"
+          }
+        ],
+        "plot": {
+          "ticks": [
+            {
+              "s": "0s",
+              "anchor": {
+                "x": 50,
+                "y": 115
+              },
+              "box": [
+                43.056640625,
+                115.125,
+                56.69140625,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.01s",
+              "anchor": {
+                "x": 132,
+                "y": 115
+              },
+              "box": [
+                115.5146484375,
+                115.125,
+                148.2333984375,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.02s",
+              "anchor": {
+                "x": 214,
+                "y": 115
+              },
+              "box": [
+                197.5146484375,
+                115.125,
+                230.2333984375,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.03s",
+              "anchor": {
+                "x": 297,
+                "y": 115
+              },
+              "box": [
+                280.5146484375,
+                115.125,
+                313.2333984375,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.04s",
+              "anchor": {
+                "x": 379,
+                "y": 115
+              },
+              "box": [
+                362.5146484375,
+                115.125,
+                395.2333984375,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.05s",
+              "anchor": {
+                "x": 461,
+                "y": 115
+              },
+              "box": [
+                444.5146484375,
+                115.125,
+                477.2333984375,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.06s",
+              "anchor": {
+                "x": 543,
+                "y": 115
+              },
+              "box": [
+                526.5146484375,
+                115.125,
+                559.2333984375,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.07s",
+              "anchor": {
+                "x": 625,
+                "y": 115
+              },
+              "box": [
+                608.5146484375,
+                115.125,
+                641.2333984375,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.08s",
+              "anchor": {
+                "x": 708,
+                "y": 115
+              },
+              "box": [
+                691.5146484375,
+                115.125,
+                724.2333984375,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.09s",
+              "anchor": {
+                "x": 790,
+                "y": 115
+              },
+              "box": [
+                773.5146484375,
+                115.125,
+                806.2333984375,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0.1s",
+              "anchor": {
+                "x": 872,
+                "y": 115
+              },
+              "box": [
+                859.33203125,
+                115.125,
+                884.416015625,
+                124.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#cbd5e1"
+            },
+            {
+              "s": "0",
+              "anchor": {
+                "x": 35,
+                "y": 100
+              },
+              "box": [
+                27.365234375,
+                94.125,
+                34.365234375,
+                103.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#38bdf8"
+            },
+            {
+              "s": "50",
+              "anchor": {
+                "x": 35,
+                "y": 45
+              },
+              "box": [
+                19.73046875,
+                39.125,
+                34.365234375,
+                48.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#38bdf8"
+            },
+            {
+              "s": "0",
+              "anchor": {
+                "x": 887,
+                "y": 100
+              },
+              "box": [
+                887,
+                94.125,
+                894,
+                103.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#fbbf24"
+            },
+            {
+              "s": "200",
+              "anchor": {
+                "x": 887,
+                "y": 59
+              },
+              "box": [
+                887,
+                53.125,
+                909.26953125,
+                62.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#fbbf24"
+            },
+            {
+              "s": "400",
+              "anchor": {
+                "x": 887,
+                "y": 17
+              },
+              "box": [
+                887,
+                11.125,
+                909.26953125,
+                20.125
+              ],
+              "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+              "color": "#fbbf24"
+            }
+          ],
+          "curves": []
+        },
+        "chrome": []
+      },
+      "formulas": [
+        "C=\\frac{\\varepsilon_0\\varepsilon_r S}{d}",
+        "C=37.630\\,\\mathrm{pF}",
+        "\\begin{aligned}U&=U_0\\\\Q&=CU_0\\end{aligned}",
+        "\\begin{aligned}Q&=7.526\\,\\mathrm{nC}\\\\U&=200.00\\,\\mathrm V\\end{aligned}",
+        "\\begin{aligned}E_y&=-\\frac{U}{d}\\\\\\varphi_P&=\\varphi_{\\rm bot}+Uf_P\\end{aligned}",
+        "\\begin{aligned}E_y&=-10000.0\\,\\mathrm{V/m}\\\\\\varphi_P&=100.00\\,\\mathrm V\\end{aligned}"
+      ],
+      "file": "closed-exact-file-d20-real-input.png",
+      "geometry": {
+        "top": {
+          "a": {
+            "x": 265.63769533370925,
+            "y": 106.00000001060461
+          },
+          "b": {
+            "x": 681.3239698019265,
+            "y": 115.00653595741598
+          },
+          "r": 3,
+          "color": "#fb7185",
+          "width": 1.5
+        },
+        "bottom": {
+          "a": {
+            "x": 203.28475416347666,
+            "y": 308.99346404258404
+          },
+          "b": {
+            "x": 618.9710286316938,
+            "y": 317.9999999893954
+          },
+          "r": 3,
+          "color": "#38bdf8",
+          "width": 1.5
+        },
+        "fields": [
+          {
+            "p": [
+              {
+                "x": 316.11388580484993,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 316.11388580484993,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 366.59007627599055,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 366.59007627599055,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 417.06626674713124,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 417.06626674713124,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 467.5424572182719,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 467.5424572182719,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 518.0186476894125,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 518.0186476894125,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          },
+          {
+            "p": [
+              {
+                "x": 568.4948381605532,
+                "y": 151.86405229359792
+              },
+              {
+                "x": 568.4948381605532,
+                "y": 272.1359477064021
+              }
+            ],
+            "color": "#4ade80",
+            "width": 1.5
+          }
+        ],
+        "needle": {
+          "p": [
+            {
+              "x": 785.2455384189807,
+              "y": 212
+            },
+            {
+              "x": 803.2203998599728,
+              "y": 183.23420858125186
+            }
+          ],
+          "color": "#fb7185",
+          "width": 2.4000000953674316
+        },
+        "chosen": [
+          {
+            "s": "200 V",
+            "anchor": {
+              "x": 785.2455384189807,
+              "y": 233.67111110894305
+            },
+            "box": [
+              767.1840149814807,
+              227.79611110894305,
+              803.0824524814807,
+              236.79611110894305
+            ],
+            "font": "bold 12px monospace",
+            "color": "#e2e8f0"
+          },
+          {
+            "s": "上板 φ=200.0 V",
+            "anchor": {
+              "x": 473.4808325678179,
+              "y": 91.00000001060461
+            },
+            "box": [
+              426.8221411615679,
+              83.57812501060461,
+              519.4686255365679,
+              97.57812501060461
+            ],
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0"
+          },
+          {
+            "s": "正对 340 cm² · εr=2.5",
+            "anchor": {
+              "x": 473.4808325678179,
+              "y": 70.00000001060461
+            },
+            "box": [
+              411.5245337396929,
+              62.57812501060461,
+              535.2071509271929,
+              75.57812501060461
+            ],
+            "font": "13px sans-serif",
+            "color": "#94a3b8"
+          },
+          {
+            "s": "下板 φ=0.0 V",
+            "anchor": {
+              "x": 411.12789139758524,
+              "y": 332.99999998939535
+            },
+            "box": [
+              371.69918046008524,
+              325.57812498939535,
+              449.88570389758524,
+              339.57812498939535
+            ],
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0"
+          },
+          {
+            "s": "Eᵧ=-1.00e+4 V/m",
+            "anchor": {
+              "x": 411.12789139758524,
+              "y": 353.99999998939535
+            },
+            "box": [
+              362.70503983508524,
+              348.57812498939535,
+              459.72164139758524,
+              360.57812498939535
+            ],
+            "font": "13px sans-serif",
+            "color": "#4ade80"
+          },
+          {
+            "s": "d=20 mm",
+            "anchor": {
+              "x": 130.75397329976929,
+              "y": 212
+            },
+            "box": [
+              103.47809439351929,
+              206.578125,
+              157.20075064351929,
+              215.578125
+            ],
+            "font": "13px sans-serif",
+            "color": "#94a3b8"
+          },
+          {
+            "s": "● P · 100.0 V",
+            "anchor": {
+              "x": 473.4808325678179,
+              "y": 49.00000001060461
+            },
+            "box": [
+              436.2298560053179,
+              43.57812501060461,
+              512.0609106928179,
+              52.57812501060461
+            ],
+            "font": "bold 13px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "静电计 · 指针示意",
+            "anchor": {
+              "x": 785.2455384189807,
+              "y": 274.11111110639797
+            },
+            "box": [
+              733.9691712314807,
+              266.68923610639797,
+              836.5219056064807,
+              279.68923610639797
+            ],
+            "font": "13px sans-serif",
+            "color": "#94a3b8"
+          },
+          {
+            "s": "电源 U 恒定",
+            "anchor": {
+              "x": 785.2455384189807,
+              "y": 295.11111110639797
+            },
+            "box": [
+              750.9396302158557,
+              286.68923610639797,
+              819.5514466221057,
+              301.68923610639797
+            ],
+            "font": "bold 13px sans-serif",
+            "color": "#fbbf24"
+          }
+        ],
+        "scale": 138.56209148940573,
+        "view": {
+          "width": 940,
+          "height": 403,
+          "scale": 1.43261054062661,
+          "offsetX": -11.872108602414755,
+          "offsetY": 10.5,
+          "boxes": [
+            {
+              "id": "top-plate",
+              "left": 263.63769533370925,
+              "right": 683.3239698019265,
+              "top": 104.00000001060461,
+              "bottom": 117.00653595741598
+            },
+            {
+              "id": "bottom-plate",
+              "left": 201.28475416347663,
+              "right": 620.9710286316938,
+              "top": 306.99346404258404,
+              "bottom": 319.9999999893954
+            },
+            {
+              "id": "top-potential",
+              "left": 424.82214116156786,
+              "right": 522.1395239740679,
+              "top": 82.00000001060461,
+              "bottom": 100.00000001060461
+            },
+            {
+              "id": "overlap",
+              "left": 408.52453373969286,
+              "right": 538.4371313959429,
+              "top": 61.00000001060461,
+              "bottom": 79.00000001060461
+            },
+            {
+              "id": "bottom-potential",
+              "left": 369.69918046008524,
+              "right": 452.55660233508524,
+              "top": 323.9999999893954,
+              "bottom": 341.9999999893954
+            },
+            {
+              "id": "field-label",
+              "left": 358.70503983508524,
+              "right": 463.55074296008524,
+              "top": 344.9999999893954,
+              "bottom": 362.9999999893954
+            },
+            {
+              "id": "gap",
+              "left": 100.47809439351929,
+              "right": 161.02985220601929,
+              "top": 203,
+              "bottom": 221
+            },
+            {
+              "id": "gap-line",
+              "left": 161.7161267166549,
+              "right": 178.34357769538363,
+              "top": 115.00653595741598,
+              "bottom": 308.99346404258404
+            },
+            {
+              "id": "ground",
+              "left": 616.9710286316938,
+              "right": 662.5396560785156,
+              "top": 306.99346404258404,
+              "bottom": 351.1764705745117
+            },
+            {
+              "id": "probe-dot",
+              "left": 348.9710286582054,
+              "right": 358.9710286582054,
+              "top": 207,
+              "bottom": 217
+            },
+            {
+              "id": "probe",
+              "left": 432.22985600531786,
+              "right": 514.7318091303179,
+              "top": 40.00000001060461,
+              "bottom": 58.00000001060461
+            },
+            {
+              "id": "meter",
+              "left": 736.1344273125827,
+              "right": 834.3566495253787,
+              "top": 162.88888889360206,
+              "bottom": 261.11111110639797
+            },
+            {
+              "id": "meter-title",
+              "left": 730.9691712314807,
+              "right": 839.5219056064807,
+              "top": 265.11111110639797,
+              "bottom": 283.11111110639797
+            },
+            {
+              "id": "mode",
+              "left": 747.9396302158557,
+              "right": 822.5514466221057,
+              "top": 286.11111110639797,
+              "bottom": 304.11111110639797
+            }
+          ],
+          "safe": {
+            "left": 26,
+            "right": 914,
+            "top": 28,
+            "bottom": 375
+          }
+        },
+        "canvas": {
+          "x": 11,
+          "y": 72,
+          "w": 940,
+          "h": 403,
+          "back": [
+            940,
+            403
+          ]
+        },
+        "paint": {
+          "t": 0.016666666666666666,
+          "switchMode": "closed-const-u",
+          "groundMode": "bottom",
+          "sourceVoltageU0": 200,
+          "distanceMm": 20,
+          "areaRatioS": 0.85,
+          "dielectricEr": 2.5,
+          "oilDropEnabled": false,
+          "dropChargeSteps": 2,
+          "capacitancePF": 37.630298204400006,
+          "chargeNC": 7.526059640880002,
+          "voltageV": 200,
+          "fieldE": 10000,
+          "fieldEy": -10000,
+          "phiPV": 100,
+          "phiTopV": 200,
+          "phiBottomV": 0,
+          "storedEnergyUJ": 0.7526059640880002,
+          "electrometerAngleDeg": 32
+        },
+        "dielectric": {
+          "a": {
+            "x": 265.63769533370925,
+            "y": 115.00653595741598
+          },
+          "b": {
+            "x": 618.9710286316938,
+            "y": 308.99346404258404
+          },
+          "dash": [
+            4,
+            4
+          ]
+        },
+        "positive": [
+          {
+            "s": "+",
+            "anchor": {
+              "x": 316.11388580484993,
+              "y": 123.00653595741598
+            },
+            "box": [
+              312.60997955484993,
+              118.31903595741598,
+              319.60997955484993,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 366.59007627599055,
+              "y": 123.00653595741598
+            },
+            "box": [
+              363.08617002599055,
+              118.31903595741598,
+              370.08617002599055,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 417.06626674713124,
+              "y": 123.00653595741598
+            },
+            "box": [
+              413.56236049713124,
+              118.31903595741598,
+              420.56236049713124,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 467.5424572182719,
+              "y": 123.00653595741598
+            },
+            "box": [
+              464.0385509682719,
+              118.31903595741598,
+              471.0385509682719,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 518.0186476894125,
+              "y": 123.00653595741598
+            },
+            "box": [
+              514.5147414394125,
+              118.31903595741598,
+              521.5147414394125,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          },
+          {
+            "s": "+",
+            "anchor": {
+              "x": 568.4948381605532,
+              "y": 123.00653595741598
+            },
+            "box": [
+              564.9909319105532,
+              118.31903595741598,
+              571.9909319105532,
+              125.31903595741598
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#fb7185"
+          }
+        ],
+        "negative": [
+          {
+            "s": "−",
+            "anchor": {
+              "x": 316.11388580484993,
+              "y": 300.99346404258404
+            },
+            "box": [
+              312.60997955484993,
+              299.30596404258404,
+              319.60997955484993,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 366.59007627599055,
+              "y": 300.99346404258404
+            },
+            "box": [
+              363.08617002599055,
+              299.30596404258404,
+              370.08617002599055,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 417.06626674713124,
+              "y": 300.99346404258404
+            },
+            "box": [
+              413.56236049713124,
+              299.30596404258404,
+              420.56236049713124,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 467.5424572182719,
+              "y": 300.99346404258404
+            },
+            "box": [
+              464.0385509682719,
+              299.30596404258404,
+              471.0385509682719,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 518.0186476894125,
+              "y": 300.99346404258404
+            },
+            "box": [
+              514.5147414394125,
+              299.30596404258404,
+              521.5147414394125,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          },
+          {
+            "s": "−",
+            "anchor": {
+              "x": 568.4948381605532,
+              "y": 300.99346404258404
+            },
+            "box": [
+              564.9909319105532,
+              299.30596404258404,
+              571.9909319105532,
+              301.30596404258404
+            ],
+            "font": "bold 12px sans-serif",
+            "color": "#38bdf8"
+          }
+        ],
+        "contacts": [],
+        "actualGapCSS": 193.98692808516807,
+        "actualGapMm": 20.000000000000004,
+        "actualAngleDeg": 32.00000000000004,
+        "pieces": [
+          {
+            "id": "top-plate",
+            "left": 263.63769533370925,
+            "right": 683.3239698019265,
+            "top": 104.00000001060461,
+            "bottom": 117.00653595741598
+          },
+          {
+            "id": "bottom-plate",
+            "left": 201.28475416347663,
+            "right": 620.9710286316938,
+            "top": 306.99346404258404,
+            "bottom": 319.9999999893954
+          },
+          {
+            "id": "top-potential",
+            "left": 424.82214116156786,
+            "right": 522.1395239740679,
+            "top": 82.00000001060461,
+            "bottom": 100.00000001060461
+          },
+          {
+            "id": "overlap",
+            "left": 408.52453373969286,
+            "right": 538.4371313959429,
+            "top": 61.00000001060461,
+            "bottom": 79.00000001060461
+          },
+          {
+            "id": "bottom-potential",
+            "left": 369.69918046008524,
+            "right": 452.55660233508524,
+            "top": 323.9999999893954,
+            "bottom": 341.9999999893954
+          },
+          {
+            "id": "field-label",
+            "left": 358.70503983508524,
+            "right": 463.55074296008524,
+            "top": 344.9999999893954,
+            "bottom": 362.9999999893954
+          },
+          {
+            "id": "gap",
+            "left": 100.47809439351929,
+            "right": 161.02985220601929,
+            "top": 203,
+            "bottom": 221
+          },
+          {
+            "id": "gap-line",
+            "left": 161.7161267166549,
+            "right": 178.34357769538363,
+            "top": 115.00653595741598,
+            "bottom": 308.99346404258404
+          },
+          {
+            "id": "probe",
+            "left": 432.22985600531786,
+            "right": 514.7318091303179,
+            "top": 40.00000001060461,
+            "bottom": 58.00000001060461
+          },
+          {
+            "id": "meter",
+            "left": 736.1344273125827,
+            "right": 834.3566495253787,
+            "top": 162.88888889360206,
+            "bottom": 261.11111110639797
+          },
+          {
+            "id": "meter-title",
+            "left": 730.9691712314807,
+            "right": 839.5219056064807,
+            "top": 265.11111110639797,
+            "bottom": 283.11111110639797
+          },
+          {
+            "id": "mode",
+            "left": 747.9396302158557,
+            "right": 822.5514466221057,
+            "top": 286.11111110639797,
+            "bottom": 304.11111110639797
+          }
+        ]
+      }
+    },
+    "returnStock": true
+  },
+  "status": "SCOPED_NOT_STRICT"
+}

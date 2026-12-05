@@ -31,13 +31,18 @@ import type { StoryCameraCapture } from './presentation/storyCamera.js';
 import { SimulationStage, type RecordedTelemetryFrame, type StoryNavigation } from './components/SimulationStage.js';
 import { LeftCatalogSidebar } from './components/LeftCatalogSidebar.js';
 import { RightControlPanel } from './components/RightControlPanel.js';
-import { TeachingPackDrawer } from './components/TeachingPackDrawer.js';
 import type { MeasureToolKind } from './stage/RulerToolboxOverlay.js';
 import { KatexFormulaCard, StageFormulaReadouts } from './components/KatexFormulaCard.js';
 import { buildPresenterWindowUrl, PresenterSyncBridge, commandMatchesStage, type StageSnapshotPayload } from './presentation/presenterSync.js';
 
 const LazyExcalidrawOverlay = React.lazy(() =>
   import('./components/ExcalidrawOverlay.js').then((m) => ({ default: m.ExcalidrawOverlay }))
+);
+
+// Teaching packs contain eager JSON imports, but are only needed when the
+// teacher opens the drawer. Preserve the full offline pack in the PWA cache.
+const LazyTeachingPackDrawer = React.lazy(() =>
+  import('./components/TeachingPackDrawer.js').then((m) => ({ default: m.TeachingPackDrawer }))
 );
 
 const LazyAnalysisLabDrawer = React.lazy(() =>
@@ -103,12 +108,15 @@ const ClassroomApp: React.FC = () => {
     if(window.matchMedia('(max-height: 440px)').matches&&current.selectedPluginId==='em-induction-double-rod')current.setOscilloscopeCollapsed(true);
   },[]);
   const [portraitViewport,setPortraitViewport]=useState(()=>window.matchMedia('(orientation: portrait)').matches);
+  const wideLandscapeQuery = '(min-width: 1600px) and (orientation: landscape)';
+  const [wideLandscapeViewport,setWideLandscapeViewport]=useState(()=>window.matchMedia(wideLandscapeQuery).matches);
   useEffect(()=>{
     const query=window.matchMedia('(orientation: portrait)');
-    const sync=()=>setPortraitViewport(query.matches);
-    sync();query.addEventListener('change',sync);
-    return ()=>query.removeEventListener('change',sync);
-  },[]);
+    const wide=window.matchMedia(wideLandscapeQuery);
+    const sync=()=>{setPortraitViewport(query.matches);setWideLandscapeViewport(wide.matches);};
+    sync();query.addEventListener('change',sync);wide.addEventListener('change',sync);
+    return ()=>{query.removeEventListener('change',sync);wide.removeEventListener('change',sync);};
+  },[wideLandscapeQuery]);
   const [labFrames, setLabFrames] = useState<readonly RecordedTelemetryFrame[]>([]);
   const [presenterSession, setPresenterSession] = useState(() => new URLSearchParams(window.location.search).get('session'));
   const [presenterError, setPresenterError] = useState<string | null>(null);
@@ -160,6 +168,8 @@ const ClassroomApp: React.FC = () => {
   const relativityModel=plugin.meta.id==='comp-relativity-quantum-tunneling',relativityStatic=relativityModel&&store.params.mode==='minkowski-relativity';
   const nuclearStatic=plugin.meta.id==='modern-nuclear-recoil-decay'&&store.params.mode!=='half-life-mc';
   const mechanicsTapeStatic=plugin.meta.id==='exp-mechanics-error-lab'&&store.params.scenario==='synthetic-tape';
+  const projectileHalted=plugin.meta.id==='mech-projectile-coupling'&&Boolean(store.telemetry.observables.terminal);
+  const projectileLocked=()=>plugin.meta.id==='mech-projectile-coupling'&&Boolean(useClassroomStore.getState().telemetry.observables.terminal);
   const thermoStatic=mechanicsTapeStatic||(plugin.meta.id==='thermo-piston-gas-laws'&&store.params.mode!=='stop-pin-cylinder')||(thermalCycle&&store.params.mode!=='kinetic-md-box')||quantumStatic||atomicStatic||nuclearStatic||relativityStatic;
   const v2Plugin = plugin as SimulationPluginV2<ParamRecord, unknown>;
   const liveFormulas = selectLiveFormulas(isSimulationPluginV3(plugin) ? plugin.liveFormulas : undefined, store.params);
@@ -196,9 +206,23 @@ const ClassroomApp: React.FC = () => {
   // Keep the formula card outside graph-rich 2D stages; an overlay hides actual plotted data.
   const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium'].includes(plugin.meta.id);
   const densePresentationLayout = portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
-  const reservePresentationTitle = portraitMechanicsLayout || ['em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const reservePresentationTitle = portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
-  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
+  // On big landscape M07 Story, the overlay hides the sweep's right plotted endpoint.
+  const dockTurntableStorySweep = wideLandscapeViewport && store.appMode === 'story' &&
+    plugin.meta.id === 'mech-conical-turntable' && store.params.mode === 'turntable-dual' && store.activeLayers.includes('sweep');
+  // W01's generated slope beat uses the whole real wave from -4 to +4 m.
+  // Dock only this witnessed Story chart; keep direct presentation and
+  // other beats' existing viewport choices.
+  const dockWaveSlopeStory = store.appMode === 'story' &&
+    storyDeck?.id === 'wave-vibration-coupling:presets' &&
+    (storyDeck.beats[store.storyBeatIndex]?.id === 'transverse-slope-rule' ||
+      (store.storyBeatIndex < 0 && store.activePresetId === 'transverse-slope-rule'));
+  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || dockTurntableStorySweep || dockWaveSlopeStory || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
+  // The Hohmann card has two stacked formulas plus a three-row readout.
+  // Recover vertical padding only in its portrait dock; the math stays full size.
+  const compactHohmannPortrait = dockPresentationFormula && portraitViewport &&
+    plugin.meta.id === 'astro-orbital-mechanics' && store.params.mode === 'hohmann-transfer';
   const portraitDockedControls=portraitViewport&&dockPresentationFormula;
   const dockPresentationControls=store.appMode === 'story' || portraitDockedControls || densePresentationLayout;
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
@@ -264,7 +288,7 @@ const ClassroomApp: React.FC = () => {
           case 'CMD_NEXT_BEAT': navigatePresentation('next'); break;
           case 'CMD_PREV_BEAT': navigatePresentation('prev'); break;
           case 'CMD_GOTO_BEAT': if (state.appMode === 'story') storyNavigationRef.current?.goTo(cmd.index); break;
-          case 'CMD_TOGGLE_PLAY': state.togglePlaying(); break;
+          case 'CMD_TOGGLE_PLAY': if (!projectileLocked()) state.togglePlaying(); break;
           case 'CMD_RESET_SIM': resetPresentation(); break;
           case 'CMD_TOGGLE_MORPH_2D': if (snapshot().canMorph) state.toggleView3d(); break;
           case 'CMD_TOGGLE_BLACKOUT': state.toggleBlackout(); break;
@@ -332,7 +356,7 @@ const ClassroomApp: React.FC = () => {
           if (useClassroomStore.getState().isLessonTransitioning && command !== 'exit') return;
           if (command === 'next') navigatePresentation('next');
           else if (command === 'prev') navigatePresentation('prev');
-          else if (command === 'play-toggle') store.togglePlaying();
+          else if (command === 'play-toggle' && !projectileLocked()) store.togglePlaying();
           else if (command === 'blackout') store.toggleBlackout();
           else if (command === 'mirror' && has3dView) store.toggleView3d();
           else if (command === 'exit') store.setAppMode('studio');
@@ -365,11 +389,11 @@ const ClassroomApp: React.FC = () => {
 
       if (e.key === ' ') {
         e.preventDefault();
-        store.togglePlaying();
+        if (!projectileLocked()) store.togglePlaying();
       } else if (e.key === 'r' || e.key === 'R') {
         store.triggerReset();
       } else if (e.key === 's' || e.key === 'S') {
-        store.triggerStepOnce();
+        if (!projectileLocked()) store.triggerStepOnce();
       } else if (e.key === 'p' || e.key === 'P') {
         store.togglePoeMask();
       } else if (e.key === 'b' || e.key === 'B') {
@@ -429,7 +453,7 @@ const ClassroomApp: React.FC = () => {
             {plugin.meta.id==='em-induction-double-rod'&&store.params.rodMode==='double'?'电磁感应·双杆切割':(plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title.replace(/\s*\([A-Z]\d+\)$/, '')}
           </div>
           <div className="font-mono text-[11px] tabular-nums text-slate-400">
-            {thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${store.telemetry.t.toFixed(2)} s`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${store.telemetry.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':`t = ${store.telemetry.t.toFixed(2)} s`}
+            {thermoStatic?(mechanicsTapeStatic?'独立合成纸带（非实测）· 调参比较':relativityStatic?'静态洛伦兹事件 · 调参比较':nuclearStatic?'静态理想化 · 调参比较':atomicStatic?'静态能级与谱线比较':quantumStatic?'静态量子实验 · 调参比较':thermalCycle?'静态解析循环 · 调参比较':'独立等温状态 · 调参比较'):atomic?`演示时间 ${store.telemetry.t.toFixed(2)} s`:plugin.meta.id==='astro-orbital-mechanics'?`演示时间 ${store.telemetry.t.toFixed(2)} s · τ = ${(store.telemetry.observables.tNorm??0).toFixed(2)} · 物理 ${Number.isFinite(store.telemetry.observables.tPhysicalS)?(Math.abs(store.telemetry.observables.tPhysicalS!)>=1e4?`${store.telemetry.observables.tPhysicalS!.toExponential(2)} s`:`${store.telemetry.observables.tPhysicalS!.toFixed(1)} s`):'—'}`:thermalCycle||relativityModel||plugin.meta.id==='stse-gravity-assist-rendezvous'?`t* = ${store.telemetry.t.toFixed(2)}（约化）`:plugin.meta.id==='optics-wave-interference'?'静态归一化光强 · 调参比较':plugin.meta.id==='em-transformer-grid'?'稳态有效值 · 调参比较':`t = ${store.telemetry.t.toFixed(2)} s`}
           </div>
         </div>
 
@@ -437,13 +461,13 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="btn-play-pause"
-            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying}
+            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.togglePlaying}
             aria-label={store.isPlaying ? '暂停' : '运行'}
-            className={plugin.meta.id==='optics-wave-interference'||thermoStatic?"grid h-7 w-7 place-items-center rounded-full text-slate-400 opacity-40 cursor-not-allowed":"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer"}
+            className={plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted?"grid h-7 w-7 place-items-center rounded-full text-slate-400 opacity-40 cursor-not-allowed":"grid h-7 w-7 place-items-center rounded-full bg-sky-400 text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.7)] transition hover:bg-sky-300 cursor-pointer"}
           >
             {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
           </button>
-          <button type="button" data-testid="btn-step" disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.triggerStepOnce} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">前移</button>
+          <button type="button" data-testid="btn-step" disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.triggerStepOnce} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">前移</button>
           <button type="button" data-testid="btn-reset" onClick={store.triggerReset} className="h-7 rounded-full px-2.5 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer">重置</button>
           <select aria-label="播放倍速" disabled={plugin.meta.id==='optics-wave-interference'||thermoStatic} value={store.playbackSpeed} onChange={(e) => store.setPlaybackSpeed(Number(e.target.value))} className="h-7 rounded-full bg-transparent px-1.5 font-mono text-[11px] text-slate-300 outline-none cursor-pointer">
             {SPEED_OPTIONS.map((speed) => <option key={speed} value={speed}>{speed.toFixed(1)}x</option>)}
@@ -469,8 +493,8 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="menu-btn-play-pause"
-            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying}
-            className={plugin.meta.id==='optics-wave-interference'||thermoStatic?"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border opacity-40 cursor-not-allowed":"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-sky-400 transition cursor-pointer"}
+            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.togglePlaying}
+            className={plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted?"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border opacity-40 cursor-not-allowed":"pf-touch-target inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-sky-400 transition cursor-pointer"}
           >
             {store.isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
             <span>{store.isPlaying ? '暂停' : '运行'}</span>
@@ -479,7 +503,7 @@ const ClassroomApp: React.FC = () => {
           <button
             type="button"
             data-testid="menu-btn-step"
-            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.triggerStepOnce}
+            disabled={plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.triggerStepOnce}
             className="pf-touch-target inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
             style={{ borderColor: 'var(--pf-border)' }}
           >
@@ -820,7 +844,7 @@ const ClassroomApp: React.FC = () => {
         )}
 
         <section className="relative flex min-h-0 min-w-0 flex-1 flex-col">
-          <div data-testid="presentation-stage-layout" inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockPresentationFormula ? "flex-row max-sm:flex-col portrait:flex-col" : "flex-col"}`}>
+          <div data-testid="presentation-stage-layout" data-w01-stock-story={dockWaveSlopeStory ? "true" : undefined} inert={store.isBlackout} className={`relative flex min-h-0 min-w-0 flex-1 ${dockPresentationFormula ? "flex-row max-sm:flex-col portrait:flex-col" : "flex-col"}`}>
           <div data-testid="presentation-stage-area" className="relative flex min-h-0 min-w-0 flex-1 flex-col">
           <SimulationStage
             plugin={plugin}
@@ -871,8 +895,8 @@ const ClassroomApp: React.FC = () => {
             <>
               <div data-testid="fullscreen-title" className={`pointer-events-none z-20 text-slate-100 drop-shadow-lg ${reservePresentationTitle ? "relative order-first mt-4 mb-2 ml-[68px] shrink-0" : "absolute left-[68px] top-6"}`}
                 style={{ maxWidth: hasPresentationFormula && !dockPresentationFormula
-                  ? 'min(620px, calc(100% - min(320px, 38vw) - 108px))'
-                  : 'min(620px, calc(100% - 92px))' }}>
+                  ? 'min(var(--pf-stage-title-cap, 620px), calc(100% - min(var(--pf-stage-formula-ideal, 320px), 38vw) - 108px))'
+                  : 'min(var(--pf-stage-title-cap, 620px), calc(100% - 92px))' }}>
                 <div className={`${reservePresentationTitle && portraitViewport ? "break-words" : "truncate"} text-2xl font-semibold tracking-tight`}>{storyDeck?.title ?? (plugin.meta.id === 'em-induction-double-rod' && store.params.rodMode === 'double' ? '电磁感应·双杆切割' : (plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title)}</div>
                 <div className="mt-1 text-xs tracking-wide text-slate-400">{store.lessonPresentation ? (store.isLessonTransitioning ? '正在切换实验…' : (store.lessonPresentation.preview ? '单实验预览' : '整课演说')) : store.appMode === 'story' ? '分镜讲课模式' : '全屏课堂演说模式'}</div>
               </div>
@@ -900,7 +924,7 @@ const ClassroomApp: React.FC = () => {
           )}
           </div>
               {store.fullscreenPresentation && hasPresentationFormula && (
-                <div data-testid="fullscreen-formula" data-layout={dockPresentationFormula ? "docked" : "overlay"} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 p-4 text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? `m-2 ${densePresentationLayout ? "w-[min(320px,31vw)]" : "w-[min(320px,25vw)]"} max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none max-sm:max-h-[25vh] max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:max-h-[25vh] portrait:self-stretch` : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
+                <div data-testid="fullscreen-formula" data-layout={dockPresentationFormula ? "docked" : "overlay"} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 ${compactHohmannPortrait ? "py-2" : "py-4"} text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? `m-2 ${densePresentationLayout ? "w-[min(320px,31vw)]" : "w-[min(320px,25vw)]"} max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none max-sm:max-h-[25vh] max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:max-h-[25vh] portrait:self-stretch` : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
                   {liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
                     <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} interactionFields={['builder-circuit-mna','circuit-dc-capacitor-mna','optics-wave-interference'].includes(plugin.meta.id)?plugin.getParamFields?.(store.params):undefined} highlightedId={highlightedFormulaId}
                       showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
@@ -925,7 +949,7 @@ const ClassroomApp: React.FC = () => {
                   onUnblackout={store.toggleBlackout} />
               </Suspense>
               <div data-testid="fullscreen-controls" inert={store.isBlackout} className={`z-30 flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-950/80 p-2 text-slate-100 shadow-2xl backdrop-blur-2xl ${dockPresentationControls ? 'relative mx-auto my-1 max-w-full shrink-0 flex-wrap justify-center' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} ${portraitDockedControls?'[&>button]:whitespace-nowrap [&>button]:shrink-0 max-sm:[&>button]:px-2 max-sm:gap-1 max-sm:p-1.5':''}` }>
-                <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
+                <button type="button" data-testid="btn-play-pause" disabled={store.isLessonTransitioning||plugin.meta.id==='em-transformer-grid'||plugin.meta.id==='optics-wave-interference'||thermoStatic||projectileHalted} onClick={store.togglePlaying} aria-label={store.isPlaying ? '暂停' : '运行'} className="grid h-9 w-9 place-items-center rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 disabled:opacity-40 disabled:cursor-not-allowed">
                   {store.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 fill-current" />}
                 </button>
                 <button type="button" data-testid="btn-reset" disabled={store.isLessonTransitioning} onClick={resetPresentation} className="grid h-9 w-9 place-items-center rounded-full text-slate-200 hover:bg-white/10" aria-label="复位" title="复位"><RotateCcw className="h-4 w-4" /></button>
@@ -973,7 +997,8 @@ const ClassroomApp: React.FC = () => {
       </main>
 
       {teachingPackOpen && (
-        <TeachingPackDrawer
+        <Suspense fallback={<div role="status" className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/70 text-sky-300 font-semibold">正在按需加载教研导学案...</div>}>
+        <LazyTeachingPackDrawer
           modelId={plugin.meta.id}
           onLoadPreset={(presetId, enablePoeMask) => {
             store.applyPreset(presetId);
@@ -985,6 +1010,7 @@ const ClassroomApp: React.FC = () => {
           }}
           onClose={() => setTeachingPackOpen(false)}
         />
+        </Suspense>
       )}
 
       {analysisLabOpen && (
@@ -1096,3 +1122,4 @@ export const App: React.FC = () => {
 };
 
 export default App;
+

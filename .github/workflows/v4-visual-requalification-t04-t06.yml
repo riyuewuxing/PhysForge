@@ -1,0 +1,87 @@
+name: V4 T04 extended and T05-T06 preset evidence
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths: ['.github/workflows/v4-visual-requalification-t04-t06.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        include:
+          - {pack: T04, mode: extended, shard: 0, parts: 3}
+          - {pack: T04, mode: extended, shard: 1, parts: 3}
+          - {pack: T04, mode: extended, shard: 2, parts: 3}
+          - {pack: T05, mode: sweep, shard: 0, parts: 6}
+          - {pack: T05, mode: sweep, shard: 1, parts: 6}
+          - {pack: T05, mode: sweep, shard: 2, parts: 6}
+          - {pack: T05, mode: sweep, shard: 3, parts: 6}
+          - {pack: T05, mode: sweep, shard: 4, parts: 6}
+          - {pack: T05, mode: sweep, shard: 5, parts: 6}
+          - {pack: T06, mode: sweep, shard: 0, parts: 4}
+          - {pack: T06, mode: sweep, shard: 1, parts: 4}
+          - {pack: T06, mode: sweep, shard: 2, parts: 4}
+          - {pack: T06, mode: sweep, shard: 3, parts: 4}
+    env:
+      PHYSFORGE_PRODUCT_SHA: e01c4f0ac045b1271dd9f03732647743e2cc57f5
+      V4_QUAL_PACK: ${{ matrix.pack }}
+      T04_MODE: ${{ matrix.mode }}
+      T04_SHARD: ${{ matrix.shard }}
+      T04_PARTS: ${{ matrix.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46930358860
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 46930358860
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and use the same CJK runner font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Use available Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Capture actual physics preset evidence
+        timeout-minutes: 7
+        run: node scripts/requalification-mechanics.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-${{ matrix.pack }}-${{ matrix.mode }}-${{ matrix.shard }}
+          path: |
+            artifacts/t04-extended/
+            artifacts/t05/
+            artifacts/t06/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+

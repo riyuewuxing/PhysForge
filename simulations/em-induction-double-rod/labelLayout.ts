@@ -1,6 +1,6 @@
 import type { InductionSafeRect } from './viewport.js';
 
-export type InductionLabel={id:string;x:number;y:number;text:string;color:string;font?:string};
+export type InductionLabel={id:string;x:number;y:number;text:string;color:string;font?:string;localObstacles?:readonly InductionSafeRect[]};
 type Placed=InductionLabel&{box:InductionSafeRect};
 
 export const inductionSegmentBox=(x1:number,y1:number,x2:number,y2:number,pad:number):InductionSafeRect=>({
@@ -17,6 +17,8 @@ export function placeInductionLabels(labels:readonly InductionLabel[],obstacles:
   const occupied=[...obstacles];
   for(const label of labels){
     const font=label.font??'600 13px system-ui, sans-serif';
+    // Some marks obstruct one annotation without constraining all labels.
+    const blocked=label.localObstacles?.length?[...occupied,...label.localObstacles]:occupied;
     const hw=measure(label.text,font)/2+5,hh=Math.max(11,(Number(font.match(/([\d.]+)px/)?.[1])||13)/2+4);
     const minX=Math.min((safe.left+safe.right)/2,safe.left+hw),maxX=Math.max(minX,safe.right-hw);
     const minY=Math.min((safe.top+safe.bottom)/2,safe.top+hh),maxY=Math.max(minY,safe.bottom-hh);
@@ -26,7 +28,7 @@ export function placeInductionLabels(labels:readonly InductionLabel[],obstacles:
     let best={x:bx,y:by,box:box(bx,by)},score=Infinity;
     const consider=(x:number,y:number)=>{
       x=clamp(x,minX,maxX);y=clamp(y,minY,maxY);
-      const b=box(x,y),area=occupied.reduce((sum,q)=>sum+overlap(b,q),0);
+      const b=box(x,y),area=blocked.reduce((sum,q)=>sum+overlap(b,q),0);
       const distance=(x-bx)**2+(y-by)**2;
       const rank=area*1e7+distance;
       if(rank<score){score=rank;best={x,y,box:b};}
@@ -35,7 +37,7 @@ export function placeInductionLabels(labels:readonly InductionLabel[],obstacles:
     if(score>0){
       // Boundary candidates find the nearest clear side of each conductor;
       // the bounded grid handles intersections with previously placed labels.
-      for(const q of occupied){
+      for(const q of blocked){
         consider(q.left-hw-2,by);consider(q.right+hw+2,by);
         consider(bx,q.top-hh-2);consider(bx,q.bottom+hh+2);
       }
@@ -52,9 +54,10 @@ export function placeInductionLabels(labels:readonly InductionLabel[],obstacles:
   return placed;
 }
 
-export function drawInductionLabels(ctx:CanvasRenderingContext2D,labels:readonly InductionLabel[],obstacles:readonly InductionSafeRect[],safe:InductionSafeRect):void{
+export function drawInductionLabels(ctx:CanvasRenderingContext2D,labels:readonly InductionLabel[],obstacles:readonly InductionSafeRect[],safe:InductionSafeRect):Placed[]{
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
   const placed=placeInductionLabels(labels,obstacles,safe,(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});
   for(const label of placed){ctx.font=label.font!;ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);}
   ctx.restore();
+  return placed;
 }

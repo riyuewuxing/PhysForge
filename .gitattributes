@@ -2,3 +2,6 @@
 # Preserve the exact Git blob on checkout, including original LF or CRLF bytes.
 content/benchmarks/** -text
 docs/parallel-luna/evidence/L8/** -text
+
+# Embedded license byte count is validated during standalone B4 export.
+apps/singlefile-exporter/typography/b4-standalone-han.OFL.txt text eol=lf

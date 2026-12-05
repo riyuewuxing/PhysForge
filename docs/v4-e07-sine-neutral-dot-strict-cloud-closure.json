@@ -1,0 +1,60 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-ac-generator-rms",
+  "preset": "sine-ac-neutral-plane",
+  "before": 87,
+  "after": 88,
+  "eligible": 258,
+  "remaining": 170,
+  "source": "657d818808c74f6610135ca68e2bc921e7e4ec1d",
+  "worker": "27317c4f194938021378ec251ba5bc1124da01ab",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429897171/artifacts/15893566026",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47430333834/artifacts/15892902396",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428462029/artifacts/15890969419",
+    "True workbench/direct and un-authored generated Story step 1/6 plus actual disconnected file. Adjacent half-wave neither inherited fit nor lost own waveform. No WebGL claimed for 2.5D canvas."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429897171/artifacts/15893566026",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47430333834/artifacts/15892902396",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428462029/artifacts/15892711010",
+    "Five real native widths 1024/1280/1920/2560/3840; true Story separation from formula 43 CSS px, 1920/2560 title margins 91.38/145.68 CSS. Actual 1280 coil and first Story reviewed by root. New 4K label ink sizes measured, no external display claim."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427093474/artifacts/15890473316",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428462029/artifacts/15892711010",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428462029/artifacts/15890969419",
+    "Exact θ=kπ means coil plane perpendicular B, |Φ|=BS and e=0. Actual adjacent 1/240 numerical e=.657673 V, Φ≈.09986295Wb with true approximation, not rounded zero; exact alternate .25s e within numerical noise, Φ sign reversed. Unrectified ideal resistive model u=e; authentic equal-area comparison and U_RMS≈8.885766V at load control."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427093474/artifacts/15890473316",
+    "Root independent direct decode 369 true VP9 1280×720 frames/14.76s incl controls; actual 0.5× browser playback 2.1719 wall seconds, 129 recorded real phases to t=1.0708333, max painted interval .0125 physical. Actual phase-film witness; no full duration claim beyond this case."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429897171/artifacts/15893566026",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47430333834/artifacts/15892902396",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429512890/artifacts/15892311946",
+    "Actual displayed geometry and signed equations; real SVG downloaded includes readable Uᵣₘₛ = 8.89 V without literal TeX, unchanged 81/81/5 genuine waveform points and non-sine negative."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427093474/artifacts/15890473316",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428462029/artifacts/15890969419",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429512890/artifacts/15892311946",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429897171/artifacts/15893566026",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427830997/artifacts/15890531767",
+    "Native two independent layer restore with exact RGBA, shared V/V and separate V/Wb synchronized, actual Steps and load R10→12 decreases mean power from 7.89568→6.57974 W while U_RMS stays. Coil coordinates same camera scale with actual 186.083CSS shift and 43px dock gap; returning Ground exact. Actual Web and blocked-network file caption and rectifier negatives. Workbook 2.5D axis is a translated sign convention, not spatial rotation."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428462029/artifacts/15890969419",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427830997/artifacts/15890531767",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429897171/artifacts/15893566026",
+    "Byte-reusable physical engine with isolated text, scope and camera behavior, exact actual old evidence. No external monitor/iPad/GPU/projector/BYOK/full L3 or physical print."
+  ],
+  "raw": {
+    "nativeStage": "2aaad1517d4e34af6884e6113fba112b2d8d817230642dc9ac824b95769961a1",
+    "middle": "b4c98ca2bc126823b44d74a2b72b0a8ba177e64a8980471487221459c4a97505",
+    "recordedVp9": "8ce1512461e1d6548bd9fcc693a8c231f0073a9295fcfde46c7ffc0f08348acb",
+    "exactSvg": "918fde5b281f6c3278e1f7e868e52eab49d2fd9e3425f184848ae2f69e933cda",
+    "offline": "f4cc5fb364c39d9ae05cf3eaa9e626172e8fd45fd36c0bb2ca0a3dee91f239aa"
+  }
+}

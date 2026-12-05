@@ -30,7 +30,8 @@ export function contactDiagram(s:BlockConveyorState,p:BlockConveyorParams,hideBl
     const stride=Math.max(.8,(sup.right-sup.left)/120);
     for(let x=first;x<=sup.right;x+=stride){const q=world(p,x,-.10);push({kind:'circle',cx:q.x,cy:q.y,r:.035,fill:true},'support','carrier');}
   }
-  label(world(p,(sup.left+sup.right)/2,-depth-.26),sup.finite?'有限承载面 L='+((p.carrierLengthM??0).toFixed(1))+' m':'理想无限支撑（示意段）','ink','carrier');
+  // Put the support identity away from the carrier velocity arrow, not across it.
+  label(world(p,sup.center+(s.vCarrier<0?1:-1)*.28*(sup.right-sup.left),-depth-.26),sup.finite?(p.systemMode==='plank'?'有限木板 L=':'有限传送带 L=')+((p.carrierLengthM??0).toFixed(1))+' m':p.systemMode==='plank'?'无限长木板 · 示意段':'无限传送带 · 示意段','ink','carrier');
   push({kind:'block',cx:B.x,cy:B.y,width:.55,height:.42,angleDeg:a*180/Math.PI,label:'m₁'},'block','block');
   // The material interval is distinct from the accumulated slip path;
   // only its intersection with this visible, unwrapped support is drawn.
@@ -44,7 +45,12 @@ export function contactDiagram(s:BlockConveyorState,p:BlockConveyorParams,hideBl
   if(s.terminal)label(world(p,s.xBlock,1.0),'边界 · 接触段结束','event','eventPins');
   const phase=s.coMovingLocked?'共速锁定':'相对滑动';
   label(world(p,s.xBlock,.99+(s.terminal?.4:0)),phase+(s.plankStopped?' · 木板静止':''),'ink','forceAndVelocity');
-  const points:Point[]=[world(p,sup.left,-depth-1),world(p,sup.right,1.5),world(p,sup.left,1.5),world(p,sup.right,-depth-1),B];
+  // On an incline, broad empty normal-direction margins at *both* ends
+  // needlessly shrink the actual apparatus. Reserve the real support corners
+  // and the local FBD/velocity clearance only around the moving block.
+  const points:Point[]=Math.abs(a)>1e-10
+    ?[world(p,sup.left),world(p,sup.right),world(p,sup.left,-depth),world(p,sup.right,-depth),B,world(p,s.xBlock,1.5),world(p,s.xBlock,-1.4)]
+    :[world(p,sup.left,-depth-1),world(p,sup.right,1.5),world(p,sup.left,1.5),world(p,sup.right,-depth-1),B];
   for(const {primitive:q} of items){
     if(q.kind==='line'||q.kind==='arrow')points.push({x:q.x1,y:q.y1},{x:q.x2,y:q.y2});
     if(q.kind==='text')points.push({x:q.x,y:q.y});
@@ -60,15 +66,34 @@ export function contactInitialView(s:BlockConveyorState,p:BlockConveyorParams,v:
 }
 
 export type ContactSafeRect={left:number;right:number;top:number;bottom:number};
-export function contactBoundsFit(s:BlockConveyorState,p:BlockConveyorParams,v:Viewport,safe:ContactSafeRect){
-  const b=contactDiagram(s,p).bounds,ppm=.24*Math.min(v.width,v.height)*v.scale;
+// Display-only envelope for the horizontal infinite-support illustration.
+ // The real block/support/force coordinates and export diagram bounds stay
+ // untouched. Avoid making vertical padding proportional to belt length.
+function contactCameraBounds(s:BlockConveyorState,p:BlockConveyorParams,tightHorizontal:boolean){
+  const b=contactDiagram(s,p).bounds;
+  if(!tightHorizontal||Math.abs(incline(p))>1e-10||contactSupport(s,p).finite)return b;
+  const span=Math.max(3,(b.maxX-b.minX)/1.2,(b.maxY-b.minY)/1.24);
+  const trim=Math.max(0,.12*span-.24);
+  return {...b,minY:b.minY+trim,maxY:b.maxY-trim};
+}
+export function contactBoundsFit(s:BlockConveyorState,p:BlockConveyorParams,v:Viewport,safe:ContactSafeRect,tightHorizontal=false){
+  const b=contactCameraBounds(s,p,tightHorizontal),ppm=.24*Math.min(v.width,v.height)*v.scale;
   const x=.45*v.width+v.offsetX,y=.5*v.height+v.offsetY;
   return x+b.minX*ppm>=safe.left&&x+b.maxX*ppm<=safe.right&&y-b.maxY*ppm>=safe.top&&y-b.minY*ppm<=safe.bottom;
 }
-export function fitContactViewport(s:BlockConveyorState,p:BlockConveyorParams,v:Viewport,safe:ContactSafeRect):Viewport|null{
-  const b=contactDiagram(s,p).bounds,w=safe.right-safe.left,h=safe.bottom-safe.top;
+export function fitContactViewport(s:BlockConveyorState,p:BlockConveyorParams,v:Viewport,safe:ContactSafeRect,preserveScale=false,tightHorizontal=false):Viewport|null{
+  const b=contactCameraBounds(s,p,tightHorizontal),w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<=30||h<=30||v.width<=0||v.height<=0)return null;
-  // Leave breathing room before the next camera adjustment.
+  // On playback translate only the amount required to retain the diagram.
+  // A fresh layout still uses the centered fit. Never alter engine coordinates.
+  const currentPpm=.24*Math.min(v.width,v.height)*v.scale;
+  if(preserveScale&&Number.isFinite(currentPpm)&&currentPpm>0&&(b.maxX-b.minX)*currentPpm<w&&(b.maxY-b.minY)*currentPpm<h){
+    const x=.45*v.width+v.offsetX,y=.5*v.height+v.offsetY;
+    const dx=Math.max(safe.left-x-b.minX*currentPpm,Math.min(0,safe.right-x-b.maxX*currentPpm));
+    const dy=Math.max(safe.top-y+b.maxY*currentPpm,Math.min(0,safe.bottom-y+b.minY*currentPpm));
+    return {...v,offsetX:v.offsetX+dx,offsetY:v.offsetY+dy};
+  }
+  // Leave breathing room for a new layout or a genuinely larger diagram.
   const ppm=.86*Math.min(w/(b.maxX-b.minX),h/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};

@@ -1,0 +1,99 @@
+{
+  "harnessSource": "72d0e7c62fa941001e894f7625210bbdf04fe93c",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "buildArtifact": 15722203505,
+  "buildArchiveSha256": "cab850cec10dab80786748522a22bf5bce3f5aaea54168934d183302754180ae",
+  "run": 47117824707,
+  "artifact": 15724818478,
+  "archiveSha256": "759cd8a27f934c540f159be0f4f8d13ed5910b16143e15f33baea549c1b26675",
+  "reportSha256": "d44955e874ca33f9e740816dccf1bc2c73c8f510b4bde9739c4b4aad8c431dcd",
+  "imageSize": [
+    1440,
+    900
+  ],
+  "photos": {
+    "betatron-vortex-acceleration-1.png": "5c48ed4ec24579c0152a94961ef728f5c68cd1a7263ceb296724bea21f1000bc",
+    "betatron-vortex-acceleration-2.png": "4a76f93fecd7a58786dff1a209e701e1c19e07e49c74667199542f01b27fb953",
+    "betatron-vortex-acceleration-3.png": "655ad21f0014fa55a57ea491b9e2e8a838a84980ce90a0c8b04d165def3aad60",
+    "betatron-vortex-acceleration-end-full.png": "cff7236eea8b75c665469c703266366f2253a65fb040dc5bd50d61f226bf2acd",
+    "vortex-negative-charge-1.png": "104f1c9334ecce2219e80496b686b4df2f0bf9d6dd4dd0c67b3a0c7ef7f51f68",
+    "vortex-negative-charge-2.png": "f997dc6005986f73c93ff72988add0e1fed48f3ae6269dd716f31afc2a0ae878",
+    "vortex-negative-charge-3.png": "0f65d590e1e664b7c4f8257f7354b3b999974c6bf0805e69a4c701bf5b623e2d",
+    "vortex-negative-charge-end-full.png": "e21991a02bd81bd96a484cfc7502d7ac046962aac7b74d16bddde0c02982d1ea",
+    "vortex-zero-ramp-1.png": "1fcd6c99d12f64b8b6570c71e842b0077302fcd572efd66a51c60c2b2bd77d71",
+    "vortex-zero-ramp-2.png": "1b039e0823b3d46f707035277991aac8ef9bf7121dc9c40a29b8e2013e002479",
+    "vortex-zero-ramp-3.png": "9dfcb2cac2ebf29fb6db5765f4b485b333e3ca2496517c619e31cd116b4c3c61",
+    "vortex-zero-ramp-end-full.png": "024f15ec49821004d94ba27ab74c8a28880707706cee7ecba814a10e48b8c17d",
+    "eddy-solid-vs-slotted-pendulum-1.png": "3740f9fa274642af2a5ca9fc500bc77c8aed56eb4f036bed7e610411aa296a69",
+    "eddy-solid-vs-slotted-pendulum-2.png": "0049425f9a183091b9555116888b017bb175326989e752012e8ba0cdd3202e3b",
+    "eddy-solid-vs-slotted-pendulum-3.png": "fc6f61f2b8de014643b5cf8f4bf31d0edfa79c98fee11d203a0b1ded13b4d356",
+    "eddy-solid-vs-slotted-pendulum-end-full.png": "8f1568a0fb71c68894cf124aa3aef64b785d2527ff9616fa2c5c0a631790996c",
+    "eddy-zero-damping-1.png": "4eeb02679ef1d5c9b220c8c24bb1b4d4e29d435c4dbcac1ee1f058d0bbb56ef7",
+    "eddy-zero-damping-2.png": "73a934e35390306d2e72eddba42b6e0734ed7bf46909745b7886280b435d872f",
+    "eddy-zero-damping-3.png": "2fcb0164fc75549c3510dcc207a9b5b81431786a44fafb3d14bb2a738528585f",
+    "eddy-zero-damping-end-full.png": "2ba784bdf2bb1f3f9efeeaf5355869cd1afb876a95dc6ae4156623a33b356cac"
+  },
+  "cases": {
+    "betatron-vortex-acceleration": {
+      "renderedSamples": 137,
+      "checkpointTimes": [
+        0.3999999999999998,
+        0.8958333333333314,
+        2.300000000000009
+      ],
+      "eventBrackets": [],
+      "maxSampledWorkError": 0.00012823631711600392
+    },
+    "vortex-negative-charge": {
+      "renderedSamples": 138,
+      "checkpointTimes": [
+        0.42916666666666636,
+        0.899999999999998,
+        2.2958333333333423
+      ],
+      "eventBrackets": [],
+      "maxSampledWorkError": 0.00015161737735436276
+    },
+    "vortex-zero-ramp": {
+      "renderedSamples": 199,
+      "checkpointTimes": [
+        0.7499999999999986,
+        1.8499999999999948,
+        3.295833333333392
+      ],
+      "eventBrackets": [],
+      "maxSampledWorkError": 0
+    },
+    "eddy-solid-vs-slotted-pendulum": {
+      "renderedSamples": 228,
+      "checkpointTimes": [
+        0.39583333333333315,
+        1.4458333333333295,
+        3.8458333333334194
+      ],
+      "eventBrackets": [],
+      "maxSampledWorkError": 0
+    },
+    "eddy-zero-damping": {
+      "renderedSamples": 231,
+      "checkpointTimes": [
+        0.3833333333333332,
+        1.4499999999999962,
+        3.8333333333334187
+      ],
+      "eventBrackets": [],
+      "maxSampledWorkError": 0
+    }
+  },
+  "limits": [
+    "Five directed preset cases; previous outer-field and neutral exit have separately indexed evidence. No crossing occurred in these five traces; do not count a new boundary event.",
+    "Pendulums use the specified equivalent damping law, not a Maxwell solver of material eddy currents.",
+    "Same frozen state in both display modes is not independent strict visual or true device sign-off."
+  ]
+}

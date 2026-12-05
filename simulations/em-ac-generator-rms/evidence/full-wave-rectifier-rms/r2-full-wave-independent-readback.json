@@ -1,0 +1,1070 @@
+{
+  "model": "em-ac-generator-rms",
+  "preset": "full-wave-rectifier-rms",
+  "status": "STOPPED_SCOPED_NATIVE_READBACK_NOT_STRICT_SIGNED",
+  "product": "8c3c84ab1aa2566e11b9c72bc14d3335f484f7ad",
+  "harness": "23694cd9af1ce78cd463e441c97b171d8abf63c7",
+  "run": 47441268828,
+  "artifacts": {
+    "web": 15896852636,
+    "exactDist": 15898986515,
+    "file": 15897011847
+  },
+  "readback": {
+    "web": {
+      "bytes": 1914194,
+      "sha256": "cdfdf153cd39993c6095a8354d9ad50714dc307863c05b7b4581c633bc31d53f",
+      "crc": 12,
+      "entries": [
+        [
+          "4K-ordinary-direct-updated.png",
+          358669,
+          "2c7cefca02e93241f33e3cb3170549834bc16e960569edf3b9a7373170358ff8"
+        ],
+        [
+          "4K-workbench-updated.png",
+          502779,
+          "d2471ca217a154ef2c5aa4631151a9d017e4eda2d9aba3e9ca0ac10dbc5c4af3"
+        ],
+        [
+          "compact-ordinary-direct-updated.png",
+          284498,
+          "f04c1a12d291f9010146e14fc13699e3408fd4f1d3f7907396cc7cf5097dc1e0"
+        ],
+        [
+          "compact-workbench-updated.png",
+          322560,
+          "0df52dd06add8c03f97dab835081c272a2339c75a39e0a4c8a198ed4eb3d771b"
+        ],
+        [
+          "e07-model-tests.txt",
+          627,
+          "2b3b3583595e0726635ff106271889a0fcec31d2583b5658e1904ae6ffcc6bfc"
+        ],
+        [
+          "font.txt",
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        [
+          "full-wave-readable-native-worksheet.svg",
+          7500,
+          "e85a4b2872ed2527c38ecb9a75eb27ef3c2eddf2015700ebbab8d0902b66577c"
+        ],
+        [
+          "report.json",
+          341615,
+          "4f8b151cf8124987010459e34d1a00996165c61afef59c32831d9718332fa2fe"
+        ],
+        [
+          "simulations-types.txt",
+          108,
+          "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273"
+        ],
+        [
+          "updated-near-not-exact-neutral.png",
+          440230,
+          "23535c2afe4db0c702ab4beba7512de710093fbc13e9228728e54edf05ee0112"
+        ],
+        [
+          "updated-true-worksheet-readable-rms.png",
+          18467,
+          "d4168e36258340457fed5f4654ed7e952a3f18e7d16e426e23decfc9157fb85e"
+        ],
+        [
+          "web-typecheck.txt",
+          97,
+          "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c"
+        ]
+      ],
+      "reportSha": "4f8b151cf8124987010459e34d1a00996165c61afef59c32831d9718332fa2fe"
+    },
+    "dist": {
+      "bytes": 20626950,
+      "sha256": "40a0285214321597af1b9db1435d3a655a26998c92fa719d2421e1bdb5b9c180",
+      "crc": 648,
+      "build": {
+        "source": "8c3c84ab1aa2566e11b9c72bc14d3335f484f7ad",
+        "harness": "23694cd9af1ce78cd463e441c97b171d8abf63c7",
+        "run": "47441268828",
+        "files": 647,
+        "indexSha256": "c8b7b4456833af50e0bd527813429ede867d34bb1f853d0269a8045ced7ebe78",
+        "distSha256": "4ad6567ccb98b56e7463d7cf31c87de8baeb600c15322774b715b6a3e77dbaf2"
+      }
+    },
+    "file": {
+      "bytes": 1320965,
+      "sha256": "984f5e1f0c73f9fa869521461886b4f6cdfbf1cede03e16cc9245a969e74b146",
+      "crc": 5,
+      "entries": [
+        [
+          "em-ac-generator-rms.html",
+          2148859,
+          "1abed30e67292d0cedd54bbfc07bd861923c7632b2b124d1b59a9102af591984"
+        ],
+        [
+          "file-updated-only-teaching-law-and-axis.png",
+          155831,
+          "e637ac84b5dcd1f5ff93a83e9bb8535a5ed358d78e2fecc4da20ae8abaf458d7"
+        ],
+        [
+          "export.log",
+          166,
+          "77e0c27698a107a7ec50ffb7011918cd9b3ae7f62110561acf9ad00242915980"
+        ],
+        [
+          "font.txt",
+          17,
+          "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e"
+        ],
+        [
+          "report.json",
+          55098,
+          "6a9a57991ec4a3c8a82bc71175e012326f8173f6ad8f37ed57e2321633484cbe"
+        ]
+      ],
+      "reportSha": "6a9a57991ec4a3c8a82bc71175e012326f8173f6ad8f37ed57e2321633484cbe"
+    },
+    "browser": "159.0.8154.6",
+    "phase": {
+      "compact-affected-ordinary-ink-and-formula": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW",
+      "4K-affected-ordinary-ink-and-formula": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW",
+      "actual-short-near-label-only": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW",
+      "actual-readable-full-wave-SVG": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW"
+    },
+    "filePhase": {
+      "true-file-updated-captions-only": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW"
+    },
+    "errors": [
+      [],
+      []
+    ],
+    "red": [
+      [],
+      []
+    ],
+    "tests": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.1 \u001b[39m\u001b[90m/home/runner/work/PhysForge/PhysForge\u001b[39m\n\n \u001b[32m✓\u001b[39m simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 10\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m simulations/em-ac-generator-rms/full-wave-classroom.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m10 passed\u001b[39m\u001b[22m\u001b[90m (10)\u001b[39m\n\u001b[2m   Start at \u001b[22m 22:47:44\n\u001b[2m   Duration \u001b[22m 232ms\u001b[2m (transform 79%, import 11%, tests 8%, worker 2%)\u001b[22m\n\n",
+    "types": "\n> @physforge/simulations@0.1.0 typecheck /home/runner/work/PhysForge/PhysForge/simulations\n> tsc --noEmit\n\n",
+    "ordinary": {
+      "compact": {
+        "workbench": {
+          "file": "compact-workbench-updated.png",
+          "formulas": [
+            "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\left|e\\right|,\\quad T_u=\\tfrac{T}{2}\\end{gathered}",
+            "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+            "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}"
+          ],
+          "fonts": [
+            [
+              "B →  ·  线圈斜投影",
+              13
+            ],
+            [
+              "源 e = 0.00 V",
+              13
+            ],
+            [
+              "中性面 · 线圈平面 ⟂ B · e=0",
+              13
+            ],
+            [
+              "理想全波整流 · 负载",
+              14
+            ],
+            [
+              "u / V · 0–12.6 · Urms=8.89",
+              13
+            ],
+            [
+              "p / W · 0–15.8 · Pavg=7.90",
+              13
+            ],
+            [
+              "t/T · 源 T=0.50 s · Tᵤ=0.25 s",
+              11
+            ]
+          ],
+          "outside": [],
+          "mutual": [],
+          "boxes": [
+            [
+              "B →  ·  线圈斜投影",
+              [
+                178.7034686931129,
+                126.35385315533982,
+                286.7625507243629,
+                139.35385315533983
+              ]
+            ],
+            [
+              "源 e = 0.00 V",
+              [
+                194.1121600993629,
+                322.5888046116505,
+                270.6829608806129,
+                335.5888046116505
+              ]
+            ],
+            [
+              "中性面 · 线圈平面 ⟂ B · e=0",
+              [
+                151.7071308024879,
+                101.10725121359226,
+                312.5289081462379,
+                114.10725121359226
+              ]
+            ],
+            [
+              "理想全波整流 · 负载",
+              [
+                482.2996852245145,
+                83.32248179611653,
+                607.7410914745145,
+                99.32248179611653
+              ]
+            ],
+            [
+              "u / V · 0–12.6 · Urms=8.89",
+              [
+                468.7486598338895,
+                116.87812500000001,
+                622.0621363963895,
+                125.87812500000001
+              ]
+            ],
+            [
+              "p / W · 0–15.8 · Pavg=7.90",
+              [
+                467.6568629588895,
+                247.7014259708738,
+                623.1539332713895,
+                259.7014259708738
+              ]
+            ],
+            [
+              "t/T · 源 T=0.50 s · Tᵤ=0.25 s",
+              [
+                477.0899684276395,
+                384.32154126213595,
+                614.4508082713895,
+                395.32154126213595
+              ]
+            ]
+          ],
+          "camera": {
+            "bounds": {
+              "minX": -2.55,
+              "maxX": 2.6,
+              "minY": -1.2,
+              "maxY": 1.18
+            },
+            "width": 976,
+            "height": 528,
+            "scale": 0.9055972344807295,
+            "offsetX": -89.56893203883493,
+            "offsetY": -73.64757281553398,
+            "safe": {
+              "left": 30,
+              "right": 675,
+              "top": 28,
+              "bottom": 355
+            },
+            "stockStory": false,
+            "automatic": true
+          },
+          "canvas": {
+            "x": 49,
+            "y": 49,
+            "w": 976,
+            "h": 528,
+            "back": [
+              976,
+              528
+            ]
+          },
+          "artBody": {
+            "coil": [
+              157.98640776699034,
+              130.67864077669904,
+              208.47961165048545,
+              250.02621359223298
+            ],
+            "voltage": [
+              358.8116504854369,
+              92.80873786407768,
+              634.2291262135923,
+              134.121359223301
+            ],
+            "heat": [
+              358.8116504854369,
+              225.9271844660194,
+              634.2291262135923,
+              279.8631067961165
+            ]
+          },
+          "contacts": []
+        },
+        "ordinary-direct": {
+          "file": "compact-ordinary-direct-updated.png",
+          "formulas": [
+            "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\left|e\\right|,\\quad T_u=\\tfrac{T}{2}\\end{gathered}",
+            "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+            "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}",
+            "e=0.00\\,\\mathrm V,\\;E_m=12.57\\,\\mathrm V",
+            "U_{\\rm rms}=8.89\\,\\mathrm V,\\;P_{\\rm avg}=7.90\\,\\mathrm W",
+            "u=0.00\\,\\mathrm V,\\;Q=0.000\\,\\mathrm J"
+          ],
+          "fonts": [
+            [
+              "B →  ·  线圈斜投影",
+              13
+            ],
+            [
+              "源 e = 0.00 V",
+              13
+            ],
+            [
+              "中性面 · 线圈平面 ⟂ B · e=0",
+              13
+            ],
+            [
+              "理想全波整流 · 负载",
+              14
+            ],
+            [
+              "u / V · 0–12.6 · Urms=8.89",
+              13
+            ],
+            [
+              "p / W · 0–15.8 · Pavg=7.90",
+              13
+            ],
+            [
+              "t/T · 源 T=0.50 s · Tᵤ=0.25 s",
+              11
+            ]
+          ],
+          "outside": [],
+          "mutual": [],
+          "boxes": [
+            [
+              "B →  ·  线圈斜投影",
+              [
+                128.14036189699632,
+                175.52084344660193,
+                236.19944392824632,
+                188.52084344660193
+              ]
+            ],
+            [
+              "源 e = 0.00 V",
+              [
+                143.54905330324632,
+                367.77132888349513,
+                220.11985408449632,
+                380.77132888349513
+              ]
+            ],
+            [
+              "中性面 · 线圈平面 ⟂ B · e=0",
+              [
+                101.14402400637132,
+                150.78686286407768,
+                261.9658013501213,
+                163.78686286407768
+              ]
+            ],
+            [
+              "理想全波整流 · 负载",
+              [
+                425.3754133798543,
+                133.32830703883494,
+                550.8168196298543,
+                149.32830703883494
+              ]
+            ],
+            [
+              "u / V · 0–12.6 · Urms=8.89",
+              [
+                411.8243879892293,
+                166.278125,
+                565.1378645517293,
+                175.278125
+              ]
+            ],
+            [
+              "p / W · 0–15.8 · Pavg=7.90",
+              [
+                410.7325911142293,
+                294.44511529126214,
+                566.2296614267293,
+                306.44511529126214
+              ]
+            ],
+            [
+              "t/T · 源 T=0.50 s · Tᵤ=0.25 s",
+              [
+                420.1656965829793,
+                428.82833737864075,
+                557.5265364267293,
+                439.82833737864075
+              ]
+            ]
+          ],
+          "camera": {
+            "bounds": {
+              "minX": -2.55,
+              "maxX": 2.6,
+              "minY": -1.2,
+              "maxY": 1.18
+            },
+            "width": 1024,
+            "height": 576,
+            "scale": 0.8132753505933117,
+            "offsetX": -117.11067961165054,
+            "offsetY": -2.6242718446602,
+            "safe": {
+              "left": 30,
+              "right": 663,
+              "top": 90,
+              "bottom": 483
+            },
+            "stockStory": false,
+            "automatic": true
+          },
+          "canvas": {
+            "x": 1,
+            "y": 1,
+            "w": 1024,
+            "h": 576,
+            "back": [
+              1024,
+              576
+            ]
+          },
+          "artBody": {
+            "coil": [
+              155.93592233009707,
+              226.9135922330097,
+              205.4038834951456,
+              343.8378640776699
+            ],
+            "voltage": [
+              352.683495145631,
+              189.8126213592233,
+              622.5087378640776,
+              230.28640776699027
+            ],
+            "heat": [
+              352.683495145631,
+              320.2281553398058,
+              622.5087378640776,
+              373.06893203883493
+            ]
+          },
+          "contacts": []
+        }
+      },
+      "4K": {
+        "workbench": {
+          "file": "4K-workbench-updated.png",
+          "formulas": [
+            "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\left|e\\right|,\\quad T_u=\\tfrac{T}{2}\\end{gathered}",
+            "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+            "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}"
+          ],
+          "fonts": [
+            [
+              "B →  ·  线圈斜投影",
+              22
+            ],
+            [
+              "源 e = 0.00 V",
+              22
+            ],
+            [
+              "中性面 · 线圈平面 ⟂ B · e=0",
+              22
+            ],
+            [
+              "理想全波整流 · 负载",
+              23
+            ],
+            [
+              "u / V · 0–12.6 · Urms=8.89",
+              22
+            ],
+            [
+              "p / W · 0–15.8 · Pavg=7.90",
+              22
+            ],
+            [
+              "t/T · 源 T=0.50 s · Tᵤ=0.25 s",
+              20
+            ]
+          ],
+          "outside": [],
+          "mutual": [],
+          "boxes": [
+            [
+              "B →  ·  线圈斜投影",
+              [
+                701.5469081841626,
+                438.42368021844663,
+                885.1084316216626,
+                461.42368021844663
+              ]
+            ],
+            [
+              "源 e = 0.00 V",
+              [
+                728.3154628716626,
+                1432.5103307038835,
+                857.6660488091626,
+                1453.5103307038835
+              ]
+            ],
+            [
+              "中性面 · 线圈平面 ⟂ B · e=0",
+              [
+                657.6684902154126,
+                310.65814623786423,
+                928.7514980279126,
+                332.65814623786423
+              ]
+            ],
+            [
+              "理想全波整流 · 负载",
+              [
+                2275.0620695540047,
+                227.63405643203885,
+                2480.5015226790047,
+                252.63405643203885
+              ]
+            ],
+            [
+              "u / V · 0–12.6 · Urms=8.89",
+              [
+                2249.3604093977547,
+                383.34843750000005,
+                2507.9678312727547,
+                399.34843750000005
+              ]
+            ],
+            [
+              "p / W · 0–15.8 · Pavg=7.90",
+              [
+                2247.5127531477547,
+                1045.4062044902912,
+                2509.8154875227547,
+                1066.4062044902912
+              ]
+            ],
+            [
+              "t/T · 源 T=0.50 s · Tᵤ=0.25 s",
+              [
+                2253.8628508040047,
+                1601.3816595873786,
+                2502.7007414290047,
+                1621.3816595873786
+              ]
+            ]
+          ],
+          "camera": {
+            "bounds": {
+              "minX": -2.55,
+              "maxX": 2.6,
+              "minY": -1.2,
+              "maxY": 1.18
+            },
+            "width": 3744,
+            "height": 2044,
+            "scale": 1.1838560567198018,
+            "offsetX": -146.88131067961172,
+            "offsetY": -152.5340867718446,
+            "safe": {
+              "left": 30,
+              "right": 3074.875,
+              "top": 28,
+              "bottom": 1722.546875
+            },
+            "stockStory": false,
+            "automatic": true
+          },
+          "canvas": {
+            "x": 97,
+            "y": 116.1875,
+            "w": 3744,
+            "h": 2044,
+            "back": [
+              3744,
+              2044
+            ]
+          },
+          "artBody": {
+            "coil": [
+              568.0621359223301,
+              567.474651092233,
+              823.5932038834951,
+              1171.4571753640778
+            ],
+            "voltage": [
+              1584.3788834951456,
+              375.8263501213593,
+              2978.1847087378637,
+              584.897223907767
+            ],
+            "heat": [
+              1584.3788834951456,
+              1049.4991656553398,
+              2978.1847087378637,
+              1322.4528064320389
+            ]
+          },
+          "contacts": []
+        },
+        "ordinary-direct": {
+          "file": "4K-ordinary-direct-updated.png",
+          "formulas": [
+            "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\left|e\\right|,\\quad T_u=\\tfrac{T}{2}\\end{gathered}",
+            "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+            "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}",
+            "e=0.00\\,\\mathrm V,\\;E_m=12.57\\,\\mathrm V",
+            "U_{\\rm rms}=8.89\\,\\mathrm V,\\;P_{\\rm avg}=7.90\\,\\mathrm W",
+            "u=0.00\\,\\mathrm V,\\;Q=0.000\\,\\mathrm J"
+          ],
+          "fonts": [
+            [
+              "B →  ·  线圈斜投影",
+              22
+            ],
+            [
+              "源 e = 0.00 V",
+              22
+            ],
+            [
+              "中性面 · 线圈平面 ⟂ B · e=0",
+              22
+            ],
+            [
+              "理想全波整流 · 负载",
+              23
+            ],
+            [
+              "u / V · 0–12.6 · Urms=8.89",
+              22
+            ],
+            [
+              "p / W · 0–15.8 · Pavg=7.90",
+              22
+            ],
+            [
+              "t/T · 源 T=0.50 s · Tᵤ=0.25 s",
+              20
+            ]
+          ],
+          "outside": [],
+          "mutual": [],
+          "boxes": [
+            [
+              "B →  ·  线圈斜投影",
+              [
+                579.772332941444,
+                528.816474514563,
+                763.333856378944,
+                551.816474514563
+              ]
+            ],
+            [
+              "源 e = 0.00 V",
+              [
+                606.540887628944,
+                1482.835376213592,
+                735.891473566444,
+                1503.835376213592
+              ]
+            ],
+            [
+              "中性面 · 线圈平面 ⟂ B · e=0",
+              [
+                535.893914972694,
+                406.20585558252424,
+                806.976922785194,
+                428.20585558252424
+              ]
+            ],
+            [
+              "理想全波整流 · 负载",
+              [
+                2089.3196848452667,
+                326.46216626213584,
+                2294.7591379702667,
+                351.46216626213584
+              ]
+            ],
+            [
+              "u / V · 0–12.6 · Urms=8.89",
+              [
+                2063.6180246890167,
+                476.0843749999999,
+                2322.2254465640167,
+                492.0843749999999
+              ]
+            ],
+            [
+              "p / W · 0–15.8 · Pavg=7.90",
+              [
+                2061.7703684390167,
+                1111.4303094660193,
+                2324.0731028140167,
+                1132.4303094660193
+              ]
+            ],
+            [
+              "t/T · 源 T=0.50 s · Tᵤ=0.25 s",
+              [
+                2068.1204660952667,
+                1644.9115898058253,
+                2316.9583567202667,
+                1664.9115898058253
+              ]
+            ]
+          ],
+          "camera": {
+            "bounds": {
+              "minX": -2.55,
+              "maxX": 2.6,
+              "minY": -1.2,
+              "maxY": 1.18
+            },
+            "width": 3840,
+            "height": 2160,
+            "scale": 1.0750790801420353,
+            "offsetX": -249.83146237864094,
+            "offsetY": -26.51070995145642,
+            "safe": {
+              "left": 30,
+              "right": 2954.203125,
+              "top": 90,
+              "bottom": 2028.125
+            },
+            "stockStory": false,
+            "automatic": true
+          },
+          "canvas": {
+            "x": 1,
+            "y": 1,
+            "w": 3840,
+            "h": 2160,
+            "back": [
+              3840,
+              2160
+            ]
+          },
+          "artBody": {
+            "coil": [
+              547.4424757281553,
+              763.6823725728154,
+              792.663713592233,
+              1343.2962075242717
+            ],
+            "voltage": [
+              1522.7542172330095,
+              579.7664441747572,
+              2860.324605582524,
+              780.4020024271844
+            ],
+            "heat": [
+              1522.7542172330095,
+              1226.2587985436892,
+              2860.324605582524,
+              1488.199666262136
+            ]
+          },
+          "contacts": []
+        }
+      }
+    },
+    "newNear": {
+      "state": {
+        "t": 0.004166666666666667,
+        "waveform": "full-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": 0.09986295347545739,
+        "fluxLinkageWbTurn": 0.9986295347545738,
+        "sourceEmfV": 0.6576730226057168,
+        "uInstV": 0.6576730226057168,
+        "uRmsV": 8.885765876316732,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 0.06576730226057168,
+        "pInstW": 0.043253380466333965,
+        "pAvgW": 7.895683520871486,
+        "jouleHeatJ": 0.000060096107695460136,
+        "referencePhase": 0.008333333333333333
+      },
+      "file": "updated-near-not-exact-neutral.png",
+      "labels": [
+        "B →  ·  线圈斜投影",
+        "源 e = 0.66 V",
+        "近中性面 · |Φ|≈BS · e≈0",
+        "理想全波整流 · 负载",
+        "u / V · 0–12.6 · Urms=8.89",
+        "p / W · 0–15.8 · Pavg=7.90",
+        "t/T · 源 T=0.50 s · Tᵤ=0.25 s"
+      ]
+    },
+    "svg": {
+      "old": "221fa381a621f75c8d15ffba2b3adb8acd3e328a436c2d5fbb4f36233a0eb107",
+      "new": "e85a4b2872ed2527c38ecb9a75eb27ef3c2eddf2015700ebbab8d0902b66577c",
+      "sameAnchoredAttrs": {
+        "x": "459.014",
+        "y": "102.672",
+        "text-anchor": "start",
+        "font-size": "13",
+        "font-family": "Times New Roman, serif",
+        "fill": "#111827"
+      },
+      "oldText": "U_{\\rm rms}=8.89\\,\\mathrm V",
+      "newText": "Uᵣₘₛ = 8.89 V",
+      "otherwiseSameXMLAfterExcludingTwoActualPhaseDependentNodes": true,
+      "phaseState": {
+        "t": 0.33333333333333337,
+        "waveform": "full-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": -0.04999999999999996,
+        "fluxLinkageWbTurn": -0.4999999999999996,
+        "sourceEmfV": -10.88279618540531,
+        "uInstV": 10.88279618540531,
+        "uRmsV": 8.885765876316732,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 1.088279618540531,
+        "pInstW": 11.843525281307235,
+        "pAvgW": 7.895683520871486,
+        "jouleHeatJ": 2.3598246023220293,
+        "referencePhase": 0.6666666666666667
+      },
+      "coilWidth": 107.03200000000001,
+      "expectedCoilWidth": 107.03186619600638,
+      "letterInkToCrest": 13.761637268066409,
+      "preview": "updated-true-worksheet-readable-rms.png",
+      "returnExact": true,
+      "nativeText": [
+        {
+          "text": "理想全波整流 · u/V",
+          "bbox": [
+            606.2347412109375,
+            70.86153411865234,
+            705.6412811279297,
+            83.99336624145508
+          ]
+        },
+        {
+          "text": "p/W · 虚线平均功率",
+          "bbox": [
+            605.013916015625,
+            267.52154541015625,
+            706.3342056274414,
+            280.653377532959
+          ]
+        },
+        {
+          "text": "Uᵣₘₛ = 8.89 V",
+          "bbox": [
+            459.0140380859375,
+            90.85334777832031,
+            534.4900512695312,
+            105.2983627319336
+          ]
+        },
+        {
+          "text": "t/T = 1",
+          "bbox": [
+            819.812255859375,
+            403.5445556640625,
+            852.8887786865234,
+            416.67638778686523
+          ]
+        },
+        {
+          "text": "B →（斜投影）",
+          "bbox": [
+            167.2350311279297,
+            88.88853454589844,
+            249.3089828491211,
+            102.02036666870117
+          ]
+        },
+        {
+          "text": "源 e = -10.88 V",
+          "bbox": [
+            170.63084411621094,
+            375.6845703125,
+            246.43603515625,
+            388.81640243530273
+          ]
+        }
+      ]
+    },
+    "fileNative": {
+      "scheme": "file:",
+      "bytes": 2148859,
+      "sha256": "1abed30e67292d0cedd54bbfc07bd861923c7632b2b124d1b59a9102af591984",
+      "init": {
+        "t": 0,
+        "waveform": "full-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": 0.1,
+        "fluxLinkageWbTurn": 1,
+        "sourceEmfV": 0,
+        "uInstV": 0,
+        "uRmsV": 8.885765876316732,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 0,
+        "pInstW": 0,
+        "pAvgW": 7.895683520871486,
+        "jouleHeatJ": 0,
+        "referencePhase": 0
+      },
+      "formulas": [
+        "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\left|e\\right|,\\quad T_u=\\tfrac{T}{2}\\end{gathered}",
+        "e=0.00\\,\\mathrm V,\\;E_m=12.57\\,\\mathrm V",
+        "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+        "U_{\\rm rms}=8.89\\,\\mathrm V,\\;P_{\\rm avg}=7.90\\,\\mathrm W",
+        "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}",
+        "u=0.00\\,\\mathrm V,\\;Q=0.000\\,\\mathrm J"
+      ],
+      "img": "file-updated-only-teaching-law-and-axis.png"
+    }
+  },
+  "preservedR1": [
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-native-short-cusp.webm",
+      "from": "stock-full-wave-real-short-cusp.webm",
+      "rawSha": "9a4f24fc8f6e0d2f5d08d81024347e9ad6982692266b43d57ec0cd086903cb03",
+      "bytes": 1568532,
+      "sha": "cca2b9d78f747241019e4a01afc86606fc68a9b4",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-native-cusp-trace.json",
+      "from": "native-short-cusp-render-trace.json",
+      "rawSha": "313b9253207f625aa793c3164bd9fedcfe423bb4039fd8cbd10b4f807fe1b385",
+      "bytes": 24728,
+      "sha": "194774dc43eb80e475615723fe94e2e87d17def3",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-story-obstruction.png",
+      "from": "compact-generated-5.png",
+      "rawSha": "6d6b6be7f89877dace26584f99a61f753e4d4eb1df1d65d3c9d37b287df57bea",
+      "bytes": 258117,
+      "sha": "6aa2ac2a0658a47d39350dda3596c4719ce385a9",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-coil-obstruction.png",
+      "from": "04-real-coil-frame-held-negative-e.png",
+      "rawSha": "461b8ce6fd2ce2a0854d17838302499867024f56b0676fbca56c738ed5f86873",
+      "bytes": 449068,
+      "sha": "170dd243b9411cd8cbcc86dafdd1fdff864a54bc",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-printed-literal-native.png",
+      "from": "05-native-full-wave-svg-positive-load-negative-e.png",
+      "rawSha": "07c16424cb62fbd6276e608c96227f75fd9f7e69dc4d08dd5d9df1f4c028a06c",
+      "bytes": 19282,
+      "sha": "8e69b220050e1f1330f1766d470abfaee25340de",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-printed-literal-native.svg",
+      "from": "full-wave-held-negative-native.svg",
+      "rawSha": "221fa381a621f75c8d15ffba2b3adb8acd3e328a436c2d5fbb4f36233a0eb107",
+      "bytes": 7508,
+      "sha": "56a9e5286fb74a8380b257729f7e2f696eb25abb",
+      "type": "blob",
+      "mode": "100644"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r1-full-wave-file-negative-source-positive-load.png",
+      "from": "file-real-negative-source-and-positive-load.png",
+      "rawSha": "026122162a7e2d5aa17df1b3bdf3530a27fd7473a66b5f45439fcb4c3062b90d",
+      "bytes": 168266,
+      "sha": "06b74520ba67fc1f498115f28cd24698482b9a64",
+      "type": "blob",
+      "mode": "100644"
+    }
+  ],
+  "durableSelectedR2": [
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r2-full-wave-4k-workbench.png",
+      "sha": "1d5aac73cc7bbb037d1e2b5af0f35788d0393d74",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 502779,
+      "rawSha": "d2471ca217a154ef2c5aa4631151a9d017e4eda2d9aba3e9ca0ac10dbc5c4af3",
+      "from": "4K-workbench-updated.png"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r2-full-wave-4k-ordinary-fullscreen.png",
+      "sha": "d55c8e8c93925b2898c20888eb968c9ba784297a",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 358669,
+      "rawSha": "2c7cefca02e93241f33e3cb3170549834bc16e960569edf3b9a7373170358ff8",
+      "from": "4K-ordinary-direct-updated.png"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r2-full-wave-near-neutral-actual.png",
+      "sha": "6ab50331048b65e15abe88e7f1efae41e34f5485",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 440230,
+      "rawSha": "23535c2afe4db0c702ab4beba7512de710093fbc13e9228728e54edf05ee0112",
+      "from": "updated-near-not-exact-neutral.png"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r2-full-wave-readable-native-worksheet.svg",
+      "sha": "c06f854adbe1dbfb87f16aaaf2b2eb3705fb1be8",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 7500,
+      "rawSha": "e85a4b2872ed2527c38ecb9a75eb27ef3c2eddf2015700ebbab8d0902b66577c",
+      "from": "full-wave-readable-native-worksheet.svg"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r2-full-wave-readable-original-preview.png",
+      "sha": "c0abdd1780cb03a5350949189036c62932c0e734",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 18467,
+      "rawSha": "d4168e36258340457fed5f4654ed7e952a3f18e7d16e426e23decfc9157fb85e",
+      "from": "updated-true-worksheet-readable-rms.png"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/evidence/full-wave-rectifier-rms/r2-full-wave-actual-file-teaching-law.png",
+      "sha": "c3c8da1c5eaa75284bbc7f0b7bca7111d0641644",
+      "type": "blob",
+      "mode": "100644",
+      "bytes": 155831,
+      "rawSha": "e637ac84b5dcd1f5ff93a83e9bb8535a5ed358d78e2fecc4da20ae8abaf458d7",
+      "from": "file-updated-only-teaching-law-and-axis.png"
+    }
+  ],
+  "sharedBoundary": "Root separate shared-only candidate 47440909050/art15898247379; combined product signoff not inferred. At compact default, final real-time u/Q line isn't claimed to be visible on initial screen; root may verify shared formula scrolling during combination."
+}

@@ -12,7 +12,8 @@ export const verticalCircularStoryDecks: readonly StoryDeck[] = [{
       speakerNotes: '最高点由重力和法向约束力提供向心力。机械能守恒给出临界底部速度 √(5gR)。本镜使用 0.96 倍临界速度；真实引擎检测法向力过零并切换自由抛体。',
       paramPatch: { ...inner, vLaunch: 0.96 * criticalSpeed }, paramTweenMs: 0, simAction: 'reset-play',
       autoFreeze: { observableKey: 'normalForceN', operator: '<=', threshold: 0, badgeText: 'N=0：约束失效' },
-      camera: { view2D: { centerX: 0, centerY: 0, zoom: 1 }, durationMs: 500 },
+      // Built-in comparison uses the same measured safe lane in all three beats;
+      // a fixed 1× center camera clipped the release and gravity labels on compact screens.
       layerOverrides: { showFbd: true, highlightFormulaId: 'critical-speed' } },
     { id: 'm06-critical', title: '临界初速', caption: '临界时最高点 N=0，速率为 √(gR)。',
       speakerNotes: '初速设为 √(5gR)。最高点机械能差是 2mgR，且 N=0 时 mg=mv²/R。为了课堂画面稳定，当法向力降至 0.05 N 即近临界定格；这是显示阈值，不是替代引擎的精确事件定位。',

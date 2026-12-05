@@ -1,0 +1,130 @@
+{
+  "kind": "physforge-exact-native-o01-dense-static-readback",
+  "status": "PASS_SCOPED_STATIC_ONLY",
+  "scope": {
+    "model": "O01",
+    "preset": "newton-dense-outer-rings",
+    "mode": "direct chalkboard fullscreen, dark, paused at actual t=0",
+    "limits": [
+      "No new phase, wavelength-change, or motion replay",
+      "No full O01 or all-mode strict promotion",
+      "No physical display hardware claim"
+    ],
+    "preservedCounters": {
+      "baseline": 258,
+      "narrowDirectional": 243,
+      "broadDirectional": 248,
+      "strict": 40,
+      "denominator": 258
+    }
+  },
+  "source": {
+    "testRun": 47276885407,
+    "workflowHead": "087db9bb214c27d3ba293d268afb716a2aa4b34e",
+    "dist": {
+      "source": "0d40153cc26f1e8550572296135258c45bcb47e3",
+      "run": 47272971387,
+      "distArtifact": 15812570783,
+      "distZipSha256": "56e3cfd1217104c209504e66d8c74708290087b847e75bc0fde660437147c383",
+      "distTreeSha256": "9c28c3927e5beafaf5133ffb98fb9bbd81d34adbdff689c6cff79df54e44c71b",
+      "indexSha256": "a9ef04e3cbd5f497b925d9a4eab038e615943f893f65931e66cb312814eb7da9",
+      "stampSha256": "7189740cbe7d1b11d1068a9ff435b4081152e7d8d95e20f96dea78a11d11f615",
+      "fontsRun": 47230312704,
+      "fontsArtifact": 15785562503,
+      "fontsZipSha256": "733c9bfd5a33f2de819501d80cfa597baf5ca3d2e46ec0a31cfb6bc34c245254",
+      "fontsTtcSha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a"
+    },
+    "equalScopedFilesAtCanonicalParent": [
+      {
+        "path": "simulations/optics-wave-interference/presets.ts",
+        "blob": "c5eff48375cfe37128e4cceb4176df68e4c65ee6"
+      },
+      {
+        "path": "simulations/optics-wave-interference/engine.ts",
+        "blob": "d367b362ea9024128a56a06e35942a9fe539c27a"
+      },
+      {
+        "path": "simulations/optics-wave-interference/sceneGeometry.ts",
+        "blob": "e2751fd25775678b3c8589e51c3a27889ef2c359"
+      },
+      {
+        "path": "simulations/optics-wave-interference/plugin.ts",
+        "blob": "6fd553d971292ae39a26d9092ea7ab03793798e4"
+      },
+      {
+        "path": "apps/web/src/stage/o01NewtonPresentation.ts",
+        "blob": "c8b6ad1bc7393eb5699b2d0cb59fd2f663a2f0af"
+      },
+      {
+        "path": "apps/web/src/components/SimulationStage.tsx",
+        "blob": "36b0d121ff4076079cf80fcdb23aae4cbe224584"
+      }
+    ],
+    "checkedCanonicalParent": "7a37fe0e39b23afc0eeb96359acaab07eee14348",
+    "physicsReusedRuns": [
+      47084119564,
+      46931703389
+    ]
+  },
+  "photos": [
+    {
+      "scope": "compact",
+      "viewportCss": [
+        1024,
+        576
+      ],
+      "devicePixelRatio": 2,
+      "original": [
+        2048,
+        1152
+      ],
+      "archive": 15814237017,
+      "archiveSha256": "5c14c2d4d8168d643620fe91735ffb12765b7c0c5aa589a145a19f71cb0a8eee",
+      "archiveBytes": 1465376,
+      "zipCrcFiles": 7,
+      "reportSha256": "bb5f46e406ecfac4c0ea015b976788b6c43583fa119869a78abbddd1b54a8da8",
+      "scoredPngSha256": "83a9184edf0ac40a8363f54ae671771ff56755af114ad2829260ee7e9d446756",
+      "fullyOpaque": true,
+      "labelsCss": 12,
+      "minChromeClearanceCss": 12.063,
+      "formulaGreenInkPixels": 943,
+      "backingAnnulus": [
+        340,
+        340
+      ]
+    },
+    {
+      "scope": "UHD",
+      "viewportCss": [
+        3840,
+        2160
+      ],
+      "devicePixelRatio": 1,
+      "original": [
+        3840,
+        2160
+      ],
+      "archive": 15813947634,
+      "archiveSha256": "68545a18c8ad673f8296eea68d38946fd5551fd73a3ee37e5b5ea5dc3cd82c75",
+      "archiveBytes": 3728209,
+      "zipCrcFiles": 7,
+      "reportSha256": "7fb5dee23345cda94424ebc36c9554cbb517f4dd4b2133ed6578edfbcc249db5",
+      "scoredPngSha256": "69bd916684a5a56a902a86d4a91b625bc7334d485e11744934c29713cb3c7d3b",
+      "fullyOpaque": true,
+      "labelsCss": 18.72,
+      "minChromeClearanceCss": 131.295,
+      "formulaGreenInkPixels": 2315,
+      "backingAnnulus": [
+        681,
+        681
+      ]
+    }
+  ],
+  "affirmations": [
+    "Actual rendered center dark and inner structure resolved; the filtered display's weak outer structure is disclosed, not claimed as physical loss.",
+    "Both extent labels and filter disclosure visible; five signed ticks share a measured row with zero reported spread.",
+    "Scored captures followed same-page warm-up and stable KaTeX/native paint; only a trusted fullscreen click, no Play or Step, and no app HTTP or errors. Playwright service-worker warning expected.",
+    "Actual original ZIPs checked by independent and root; unscored warm-ups not counted."
+  ],
+  "artifactRetentionDays": 14
+}

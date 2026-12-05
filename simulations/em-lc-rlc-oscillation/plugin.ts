@@ -1,5 +1,12 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, drawAnchoredDiagramText, type CanvasLabel, type LabelObstacle, type DiagramPrimitive, type ParamFieldSpec, type Viewport, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, drawAnchoredDiagramText, classroomMarkScale, type CanvasLabel, type LabelObstacle, type DiagramPrimitive, type ParamFieldSpec, type Viewport, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { lcRlcPresets } from './presets.js';
+import { stockOverdampedCaption, stockOverdampedFormula, stockOverdampedRates } from './overdampedClassroom.js';
+import { stockCriticalCaption, stockCriticalFormula, stockCriticalRate } from './criticalClassroom.js';
+import { isSeriesResonanceClassroom, stockSeriesReferenceValues } from './seriesResonanceClassroom.js';
+import { detunedRlcReferenceValues, isDetunedRlcClassroom } from './detunedClassroom.js';
+import { isZeroExcitationClassroom, zeroExcitationPeriodCaption, zeroExcitationSvgTitle } from './zeroExcitationClassroom.js';
+import { isLosslessResonanceClassroom, losslessCurrentCaption, losslessEnvelopeCaption, losslessResonanceFormula, losslessResonanceSvgTitle } from './losslessResonanceClassroom.js';
+import { isLosslessDetunedClassroom, losslessDetunedFormula, losslessDetunedReferenceCaption, losslessDetunedStatus, losslessDetunedSuperposition, losslessDetunedSvgTitle } from './losslessDetunedClassroom.js';
 import {
   checkInvariants,
   computeImpedanceSummary,
@@ -40,6 +47,14 @@ const bounds={minX:-3.15,maxX:3.15,minY:-2.46,maxY:1.65};
 const rail={left:-2.6,right:2.6,y:-2.18};
 const freqX=(w:number)=>rail.left+(rail.right-rail.left)*(w-1)/34;
 const dampLabels=['无阻尼','欠阻尼','临界阻尼','过阻尼'];
+// Stock passive circuit, including resistance edits that remain genuinely underdamped.
+// The engine has no adjustable initial current; its stock epoch starts from rest.
+function isStockDampedClassroom(s:LcRlcState,p:LcRlcParams):boolean{
+  return p.mode==='rlc-damped'&&p.inductanceH===.25&&p.capacitanceF===.1&&
+    p.initialChargeC===.5&&p.driveVoltAmpUm===0&&s.initialEnergyJ===1.25&&
+    (s.t===0?s.currentI===0:s.t>0)&&s.dampingRegime===1&&
+    s.dampedPeriod!==undefined&&s.dampedPeriod>0;
+}
 const responseLabels=['无外部驱动','有吸引的周期稳态参考','无阻尼特解参考 · 非稳态吸引','理想精确谐振 · 无有限周期稳态','零驱动 · 退化无激发'];
 export function lcDiagramBounds(){return bounds;}
 export function fitLcViewport(v:Viewport,safe:SafeRect):Viewport|null{
@@ -107,7 +122,8 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
       const y=-.42,h=1.43;
       line(.14,y,2.94,y,'muted');line(.14,y+h,2.94,y+h,'muted',true);label(1.52,1.29,'标尺 '+number(maxE)+' J','muted',2.8);
       for(const k of keys){rect(k.x-.26,y,.52,h,'muted');if(k.v>0)rect(k.x-.26,y,.52,h*k.v/maxE,k.t,true);label(k.x,y-.19,k.n,k.t,.84);label(k.x,y-.42,number(k.v)+' J',k.t,.84);}
-      label(1.52,-1.10,s.measuredPeriod===null?'实测周期：等待两次向上过零':'实测过零间隔 '+number(s.measuredPeriod)+' s','muted',2.8);
+      label(1.52,-1.10,stockCriticalRate(s,p)!==null?stockCriticalCaption:stockOverdampedRates(s,p)?stockOverdampedCaption:
+        s.measuredPeriod===null?'实测周期：等待两次向上过零':'实测过零间隔 '+number(s.measuredPeriod)+' s','muted',2.8);
     }
     // Shared power/energy ledger. Keep the reference and stack on one scale.
     const bx=-2.8,by=driven?-1.38:-1.50,bw=5.6,bh=.12;
@@ -121,7 +137,9 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
     if(!driven)label(0,by-.62,'初始 '+number(s.initialEnergyJ)+' J · 账本残差 '+s.energyResidualJ.toExponential(1)+' J','muted',5.6);
   }
   if(driven&&layers.has('phasorPlot')){
-    label(1.52,1.49,'解析响应参考（非时域实测）','ink');
+    const series=isSeriesResonanceClassroom(p),detuned=isDetunedRlcClassroom(p),classroomResponse=series||detuned;
+    const zeroExcitation=isZeroExcitationClassroom(p),losslessResonance=isLosslessResonanceClassroom(p),losslessDetuned=isLosslessDetunedClassroom(p);
+    label(1.52,classroomResponse?1.56:1.49,'解析响应参考（非时域实测）','ink',classroomResponse?2.74:undefined);
     const x0=.36,x1=2.88,y0=.52,y1=1.16,w0=computeLcNaturalOmega(p),L=p.inductanceH,C=p.capacitanceF;
     if(ref.responseKind===1){
       const amp=(w:number)=>p.driveVoltAmpUm/Math.hypot(R,w*L-1/(w*C)),
@@ -132,13 +150,17 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
       poly(ws.map(w=>({x:X(w),y:Y(amp(w))})),'electric',true);
       if(w0>=1&&w0<=35)line(X(w0),y0,X(w0),y1,'gold',true);
       if(ref.referenceCurrentPeak!==undefined){circle(X(p.driveOmega),Y(ref.referenceCurrentPeak),.045,'gold',true);}
-      label(1.62,1.28,'Iₘ(ω) · 峰值标尺 '+maxI.toFixed(2)+' A','electric');
+      // The peak scale belongs in its own measured caption slot above the curve.
+      label(1.62,classroomResponse?1.32:1.28,'Iₘ(ω) · 峰值标尺 '+maxI.toFixed(2)+' A','electric',series?2.32:detuned?2.62:undefined);
       label(x0,y0-.12,'1','muted');label(x1,y0-.12,'35 rad/s','muted');
-      label(1.55,y0-.12,'ω₀='+w0.toFixed(2),'gold');
+      // Keep the natural-frequency label under the real analytic peak even
+      // as the selected drive-frequency marker moves away from that peak.
+      label(classroomResponse?X(w0):1.55,y0-(classroomResponse ? .20 : .12),'ω₀='+w0.toFixed(2),'gold',classroomResponse ? .80 : undefined);
     }else{
-      label(1.52,1.08,responseLabels[ref.responseKind]??'—',ref.responseKind===3?'heat':'gold');
-      label(1.52,.79,ref.responseKind===3?'电流随时间增长，不绘有限峰值':ref.responseKind===4?'零初态、零源：实际电流为零':'失谐特解有限，齐次振荡不会衰减','muted');
-      if(ref.referenceCurrentPeak!==undefined)label(1.52,.55,'特解 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A','electric');
+      label(1.52,1.08,losslessDetuned?losslessDetunedStatus:(responseLabels[ref.responseKind]??'—'),ref.responseKind===3?'heat':'gold');
+      label(1.52,.79,losslessDetuned?losslessDetunedSuperposition:losslessResonance?losslessCurrentCaption:ref.responseKind===3?'电流随时间增长，不绘有限峰值':ref.responseKind===4?'零初态、零源：实际电流为零':'失谐特解有限，齐次振荡不会衰减','muted');
+      if(losslessDetuned)label(1.52,.55,'自然频率 ω₀='+w0.toFixed(2)+' rad/s','muted');
+      else if(ref.referenceCurrentPeak!==undefined)label(1.52,.55,'特解 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A','electric');
     }
     // One common isotropic scale for the impedance vectors; no separate clipping.
     const cx=1.05,cy=-.24,scale=Math.min(1.45/Math.max(.001,R),.43/Math.max(.001,ref.xl,ref.xc));
@@ -152,7 +174,8 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
     label(.53,cy+.30,'X_L='+ref.xl.toFixed(2),'magnetic');label(.53,cy-.32,'X_C='+ref.xc.toFixed(2),'negative');
     label(2.14,cy+.24,'R='+R.toFixed(2)+' Ω','wire');
     label(2.14,cy-.23,'|Z|='+ref.zMag.toFixed(3)+' Ω','electric');
-    label(1.55,-.91,ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold');
+    // Reserve the exact stock reference caption above the independent energy ledger.
+    label(1.55,-.91,zeroExcitation?zeroExcitationPeriodCaption:losslessResonance?losslessEnvelopeCaption:ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):losslessDetuned?losslessDetunedReferenceCaption(ref.referenceCurrentPeak):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold',classroomResponse?2.72:undefined);
   }
   if(driven){
     line(rail.left,rail.y,rail.right,rail.y,'gold');
@@ -194,19 +217,68 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
   getControlHandles:(_s,p)=>p.mode==='rlc-ac-resonance'?[{id:'drive-omega',label:'ω='+p.driveOmega.toFixed(2),position:{x:freqX(p.driveOmega),y:rail.y},handleKind:'point',showWhenIdle:false,color:'#fbbf24',
     onDrag:wp=>({driveOmega:Math.round(Math.max(1,Math.min(35,1+(wp.x-rail.left)/(rail.right-rail.left)*34))*10)/10})}]:[],
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-lc-rlc-oscillation',title:'LC 电磁振荡与 RLC 谐振',params:p}),importScene:dsl=>dsl.params as Partial<LcRlcParams>},
-  exportDiagramIR:(s,p)=>({width:960,height:530,viewBox:bounds,title:p.mode==='rlc-ac-resonance'?'串联 RLC 受迫振荡与参考响应':'LC/RLC 自由振荡与能量',
+  exportDiagramIR:(s,p)=>({width:960,height:530,viewBox:bounds,title:stockCriticalRate(s,p)!==null?'RLC 临界阻尼：非振荡衰减与能量':
+      stockOverdampedRates(s,p)?'RLC 过阻尼：非振荡衰减与能量':
+      isZeroExcitationClassroom(p)?zeroExcitationSvgTitle:
+      isLosslessResonanceClassroom(p)?losslessResonanceSvgTitle:
+      isLosslessDetunedClassroom(p)?losslessDetunedSvgTitle:
+      p.mode==='rlc-ac-resonance'?'串联 RLC 受迫振荡与参考响应':'LC/RLC 自由振荡与能量',
     primitives:lcScene(s,p,new Set(['circuit','energyBars','phasorPlot'])).map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',
+      // Classroom marks are CSS-sized, independent of zoom/DPR; the authored slots are unchanged.
+      classroomBoost=(p.mode==='lc-undamped'||isStockDampedClassroom(s,p))?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0,
       colors:Record<Tone,string>=paper?{ink:'#0f172a',muted:'#475569',wire:'#0369a1',electric:'#92400e',magnetic:'#166534',heat:'#be123c',positive:'#b91c1c',negative:'#075985',gold:'#92400e'}:
         {ink:'#e2e8f0',muted:'#94a3b8',wire:'#38bdf8',electric:'#fbbf24',magnetic:'#4ade80',heat:'#fb7185',positive:'#fb7185',negative:'#38bdf8',gold:'#fbbf24'};
     const labels:CanvasLabel[]=[],reserved:LabelObstacle[]=[],anchored:{q:Extract<DiagramPrimitive,{kind:'text'}>;slot:number;color:string;fontPx:number}[]=[];
     const path=(points:readonly Point[])=>{if(!points.length)return;const a=m.toScreen(points[0]!.x,points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const q of points.slice(1)){const b=m.toScreen(q.x,q.y);ctx.lineTo(b.x,b.y);}};
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+    const passiveNonOscillatoryStock=stockCriticalRate(s,p)!==null||stockOverdampedRates(s,p)!==null;
+    const drivenClassroom=isSeriesResonanceClassroom(p)||isDetunedRlcClassroom(p);
+    const zeroExcitation=isZeroExcitationClassroom(p),losslessResonance=isLosslessResonanceClassroom(p),losslessDetuned=isLosslessDetunedClassroom(p);
+    const markBoost=classroomBoost+((passiveNonOscillatoryStock||drivenClassroom||zeroExcitation||losslessResonance||losslessDetuned)?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
+    // The generic collision resolver can migrate compact right-hand text onto
+    // its own thin impedance axes, the energy border, or the drive rail.
+    // Retain the authored right-hand lanes only for this exact compact lesson.
+    const pxPerMetre=m.len(1),compactLosslessDetuned=losslessDetuned&&v.width<=1250&&pxPerMetre>0&&pxPerMetre<=96;
     lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow,slot},i)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wire'||tone==='magnetic'?2.5:1.8;
       ctx.shadowBlur=glow&&!paper?6:0;ctx.shadowColor=color;
-      if(q.kind==='text'){const a=m.toScreen(q.x,q.y);if(slot!==undefined){const fontPx=11;ctx.font=fontPx+'px sans-serif';reserved.push({...a,width:Math.min(ctx.measureText(q.text).width,m.len(slot)-3)+6,height:16});anchored.push({q,slot,color,fontPx});}else labels.push({id:'e09-'+i,x:a.x,y:a.y,text:q.text,color,font:tone==='ink'?'bold 13px sans-serif':'12px sans-serif'});return;}
+      if(q.kind==='text'){
+        const a=m.toScreen(q.x,q.y);
+        const compactSlot=compactLosslessDetuned&&q.x>=.33&&q.y>-1.02&&q.y<=1.5
+          ?(q.x<1?1.08:q.x>1.9?1.32:3.04):undefined;
+        const widthWorld=slot??compactSlot;
+        if(widthWorld!==undefined){
+          const isDrivenReference=drivenClassroom&&q.text.startsWith('参考 Iₘ=');
+          const baseFontPx=(compactSlot!==undefined?(tone==='ink'?13:12):isDrivenReference?12:11)+markBoost;
+          // A UHD full-width Story canvas loses height to its controls.
+          // Keep only the exact zero charge readout at the same 20px floor
+          // as the independently witnessed ordinary and direct UHD views.
+          const uhdZeroCharge=zeroExcitation&&v.width>=3840&&v.height>=1900&&q.text==='q=0.000 C';
+          const uhdLosslessCharge=losslessResonance&&v.width>=3840&&v.height>=1900&&q.text.startsWith('q=');
+          const uhdLosslessDetunedCharge=losslessDetuned&&v.width>=3840&&v.height>=1900&&q.text.startsWith('q=');
+          const fontPx=uhdZeroCharge||uhdLosslessCharge||uhdLosslessDetunedCharge?Math.max(20,baseFontPx):baseFontPx;
+          ctx.font=fontPx+'px sans-serif';
+          const width=Math.min(ctx.measureText(q.text).width,m.len(widthWorld)-3);
+          // Keep the existing Y clearance above the ledger. On compact views,
+          // clear the X_C label's measured width plus the two layout boxes'
+          // half-padding (6 + 3 CSS px), without relocating that label.
+          const anchor=compactSlot!==undefined&&q.x<1
+            // The two reactance labels retain their heights, but their ink
+            // must leave the vertical line at x=1.05 clear as fit shrinks.
+            ?{...q,x:Math.min(q.x,1.05-(width/2+6)/pxPerMetre)}
+            :isDrivenReference&&m.len(1)>0
+              ?{...q,x:Math.max(q.x,.53+(.5*(ctx.measureText('X_C='+s.reference.xc.toFixed(2)).width+width)+12)/m.len(1))}
+              :q;
+          reserved.push({...m.toScreen(anchor.x,anchor.y),width:width+6,height:fontPx+5});
+          anchored.push({q:anchor,slot:widthWorld,color,fontPx});
+        }else{
+          const font=(tone==='ink'?'bold ':'')+((tone==='ink'?13:12)+markBoost)+'px sans-serif';
+          labels.push({id:'e09-'+i,x:a.x,y:a.y,text:q.text,color,font});
+        }
+        return;
+      }
       if(q.kind==='line'||q.kind==='arrow'){
         const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
         if(q.kind==='arrow'){const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n>2){const u=dx/n,w=dy/n;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-8*u+4*w,b.y-8*w-4*u);ctx.lineTo(b.x-8*u-4*w,b.y-8*w+4*u);ctx.closePath();ctx.fill();}}
@@ -219,17 +291,37 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     });ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,reserved);for(const {q,slot,color,fontPx} of anchored)drawAnchoredDiagramText(ctx,m,q,{widthWorld:slot,fontPx},color);ctx.restore();
   },
   formatFormulas:(s,p)=>{
-    const driven=p.mode==='rlc-ac-resonance',ref=computeImpedanceSummary(p),items=[
+    const ideal=p.mode==='lc-undamped',driven=p.mode==='rlc-ac-resonance',ref=computeImpedanceSummary(p),items=[
       {id:'lc-kvl',label:'有向瞬时电压与电流',latex:'u_L+Ri+q/C=u_s',
         substitutedLatex:'i='+s.currentI.toFixed(3)+'\\,\\mathrm A,\\;q='+s.chargeQ.toFixed(3)+'\\,\\mathrm C'},
-      {id:'lc-energy',label:'实际功—热账本',latex:'E_C+E_L+Q_{\\rm heat}=E_0+W_s',
-        substitutedLatex:'Q_{\\rm heat}='+s.jouleHeatJ.toFixed(3)+'\\,\\mathrm J,\\;W_s='+s.sourceWorkJ.toFixed(3)+'\\,\\mathrm J'}
+      {id:'lc-energy',label:ideal?'理想 LC · 电场能与磁场能互补守恒':'实际功—热账本',
+        latex:ideal?'E_C+E_L=E_0':'E_C+E_L+Q_{\\rm heat}=E_0+W_s',
+        substitutedLatex:ideal
+          ?'E_C='+s.energyElectricJ.toFixed(3)+'\\,\\mathrm J,\\;E_L='+s.energyMagneticJ.toFixed(3)+'\\,\\mathrm J'
+          :'Q_{\\rm heat}='+s.jouleHeatJ.toFixed(3)+'\\,\\mathrm J,\\;W_s='+s.sourceWorkJ.toFixed(3)+'\\,\\mathrm J'}
     ];
-    if(!driven){items.unshift({id:'lc-period',label:dampLabels[s.dampingRegime]??'自由响应',latex:'T_0=2\\pi\\sqrt{LC}',
-      substitutedLatex:'T_0='+s.naturalPeriod.toFixed(3)+'\\,\\mathrm s'+(s.measuredPeriod===null?'':',\\;T_{\\rm meas}='+s.measuredPeriod.toFixed(3)+'\\,\\mathrm s')});}
-    else items.unshift({id:'lc-reference',label:responseLabels[ref.responseKind]??'解析参考',latex:'|Z|=\\sqrt{R^2+(X_L-X_C)^2}',
-      substitutedLatex:'|Z|='+ref.zMag.toFixed(3)+'\\,\\Omega'+(ref.referenceCurrentPeak===undefined?'':',\\;I_m='+ref.referenceCurrentPeak.toFixed(3)+'\\,\\mathrm A')});
-    return items;
+    if(!driven){
+      const measured=s.measuredPeriod===null?'':',\\;T_{\\rm meas}='+s.measuredPeriod.toFixed(3)+'\\,\\mathrm s';
+      const damped=isStockDampedClassroom(s,p)?s.dampedPeriod:undefined;
+      items.unshift(damped===undefined
+        ?{id:'lc-period',label:dampLabels[s.dampingRegime]??'自由响应',latex:'T_0=2\\pi\\sqrt{LC}',
+          substitutedLatex:'T_0='+s.naturalPeriod.toFixed(3)+'\\,\\mathrm s'+measured}
+        :{id:'lc-period',label:'欠阻尼 · 理论周期与过零实测',
+          latex:'T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}',
+          substitutedLatex:'T_d='+damped.toFixed(3)+'\\,\\mathrm s,\\;T_0='+s.naturalPeriod.toFixed(3)+'\\,\\mathrm s'+measured});
+    }
+    else {
+      const series=isSeriesResonanceClassroom(p),detuned=isDetunedRlcClassroom(p)?detunedRlcReferenceValues(ref):null;
+      const losslessDetuned=isLosslessDetunedClassroom(p)?losslessDetunedFormula(ref):null;
+      items.unshift(losslessDetuned??(isLosslessResonanceClassroom(p)?losslessResonanceFormula(s.t,p,ref.zMag):{id:'lc-reference',label:series?'稳态参考 · 净电抗与峰值':detuned?'受迫稳态参考 · 实际另含衰减瞬态':responseLabels[ref.responseKind]??'解析参考',
+        latex:'|Z|=\\sqrt{R^2+(X_L-X_C)^2}',
+        substitutedLatex:series?stockSeriesReferenceValues(ref):detuned??('|Z|='+ref.zMag.toFixed(3)+'\\,\\Omega'+
+          (ref.referenceCurrentPeak===undefined?'':',\\;I_m='+ref.referenceCurrentPeak.toFixed(3)+'\\,\\mathrm A'))}));
+    }
+    const repeated=stockCriticalRate(s,p);
+    if(repeated!==null)return items.map(item=>item.id==='lc-period'?stockCriticalFormula(repeated):item);
+    const rates=stockOverdampedRates(s,p);
+    return rates?items.map(item=>item.id==='lc-period'?stockOverdampedFormula(rates):item):items;
   }
 }),{lcDiagramBounds,fitLcViewport,lcBoundsFit});
 export default emLcRlcOscillationPlugin;

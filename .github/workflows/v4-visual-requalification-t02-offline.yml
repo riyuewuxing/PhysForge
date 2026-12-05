@@ -1,0 +1,94 @@
+name: V4 T02 same-dist export and offline regression
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths: ['.github/workflows/v4-visual-requalification-t02-offline.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CANDIDATE_SHA: 19a51cc1d36f9ea7d21418c50d8429cd0c813e3b
+      PHYSFORGE_DELIVERY_REPORT: artifacts/t02-offline/subpath-export.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 19a51cc1d36f9ea7d21418c50d8429cd0c813e3b
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46924408548
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Verify artifact source and entry bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const dir='apps/web/dist/';
+          const p=JSON.parse(fs.readFileSync(dir+'t02-build-provenance.json','utf8'));
+          assert.equal(p.source,process.env.CANDIDATE_SHA);
+          assert.equal(p.run,'46924408548');
+          assert.equal(p.indexSha256,createHash('sha256').update(fs.readFileSync(dir+'index.html')).digest('hex'));
+          JS
+      - name: Use runner Chrome or install Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Reuse existing /PhysForge/ real export and lifecycle checks
+        timeout-minutes: 4
+        run: pnpm test:e2e:subpath
+      - name: Offline same-origin reload with real service worker
+        if: always()
+        timeout-minutes: 2
+        run: |
+          mkdir -p artifacts/t02-offline
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {startDistServer,launchBrowser} from './scripts/visual-audit.mjs';
+          const {server,origin}=await startDistServer();
+          let browser;
+          try {
+            browser=await launchBrowser();
+            const context=await browser.newContext({viewport:{width:1920,height:1080},serviceWorkers:'allow'});
+            const page=await context.newPage();
+            const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            const url=origin+'/PhysForge/?model=mech-block-conveyor';
+            await page.goto(url,{waitUntil:'domcontentloaded'});
+            await page.getByTestId('preset-select').waitFor({state:'visible'});
+            await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:25000});
+            await context.setOffline(true);
+            await page.reload({waitUntil:'domcontentloaded'});
+            await page.getByTestId('simulation-canvas').waitFor({state:'visible'});
+            await page.getByTestId('preset-select').waitFor({state:'visible'});
+            assert.equal(await page.getByTestId('app-shell').getAttribute('data-model-id'),'mech-block-conveyor');
+            assert.deepEqual(errors,[]);
+            const report={candidate:process.env.CANDIDATE_SHA,offlineReload:'PASS',serviceWorker:true,browser:browser.version(),errors};
+            fs.writeFileSync('artifacts/t02-offline/offline-pwa.json',JSON.stringify(report,null,2));
+            console.log(report);
+          } finally {
+            if(browser)await browser.close();
+            await new Promise(r=>server.close(r));
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requalification-t02-offline-and-export
+          path: artifacts/t02-offline
+          if-no-files-found: warn
+          retention-days: 14

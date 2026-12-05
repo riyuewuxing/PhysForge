@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "status": "OFFLINE_FUNCTIONAL_ONLY_FONT_ENVIRONMENT_VISUAL_OPEN_NOT_STRICT",
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "offline": {
+    "run": 47389104995,
+    "artifact": 15868363402,
+    "bytes": 193189,
+    "zipSha256": "1b2937257c474c12572c90de2bc67d04e74486dd68f228738b15f5378b8db08c",
+    "doc": {
+      "modelId": "mech-constrained-velocity",
+      "presetId": "boat-dock-winch",
+      "status": "M03_BOAT_SINGLEFILE_OFFLINE_REPLAY_PASS_AUTOMATION_ONLY",
+      "sourceSha": "447d5a00ba5a9c7ab145211ca4b4de769efea310",
+      "exportCommand": null,
+      "bundleSourceSha": "414ce12f5377e49b46f95e5ce20a033df6f715a6",
+      "bundleSourceRunId": 47387427624,
+      "bundleBytes": 2158762,
+      "bundleSha256": "a3c4a3d4c130ad552b118a9d39a8da94a320fb2da2c46f70c56801f97bc56af6",
+      "parameterPanel": {
+        "expandedBefore": "true",
+        "expandedAfter": "true"
+      },
+      "driveInput": {
+        "type": "range",
+        "min": "0",
+        "max": "5",
+        "step": "0.5",
+        "value": "1.5",
+        "disabled": false,
+        "ariaDisabled": null
+      },
+      "driveFocus": {
+        "documentActiveElementIsRangeInput": true
+      },
+      "driveFocusAfterStep": true,
+      "driveAfterKeyboard": 2,
+      "drivePointerFallback": null,
+      "pagesControlComparison": {
+        "runId": 47385654163,
+        "selector": "param-slider-driveSpeed",
+        "observed": "actual Pages UI ArrowRight changed 1.5 to 2",
+        "expectedRange": {
+          "type": "range",
+          "min": "0",
+          "max": "5",
+          "step": "0.5",
+          "initialValue": 1.5,
+          "disabled": false,
+          "ariaDisabled": null
+        }
+      },
+      "browser": "158.0.8127.88",
+      "origin": "file:",
+      "initial": {
+        "modelId": "mech-constrained-velocity",
+        "clockTimeS": 0,
+        "backingCanvas": {
+          "width": 940,
+          "height": 483
+        },
+        "initialCanvasSha256": "d46f6cfba7af1f401c81fac3de8fb28c4bb1236e4f793b920f04d0c1398be0b4",
+        "presetDriveSpeed": 1.5
+      },
+      "replay": {
+        "directFileOrigin": true,
+        "oneUserStepSeconds": 0.016666666666666666,
+        "steppedCanvasSha256": "bd49d8047fb3704aa05ee5894af69c9346f5fe6afc0dd735381091ea0e9d4b3d",
+        "parameterKeyboard": {
+          "before": 1.5,
+          "after": 2,
+          "expected": 2,
+          "delivered": true,
+          "control": {
+            "type": "range",
+            "min": "0",
+            "max": "5",
+            "step": "0.5",
+            "value": "1.5",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "focusedBeforeStep": true,
+          "focusedAfterStep": true
+        },
+        "parameterPointerFallback": null,
+        "clockResetAfterParameterChangeS": 0
+      },
+      "pageErrors": [],
+      "externalHttpRequests": []
+    },
+    "rootScreenshot": "1280×800 original sidebar detail shows repeated tofu where Chinese titles/controls should be; mathematical glyphs still render. Environment font behavior verified visually, but no-font product visual or universal failure not yet established. Replay screenshot only with verified runner CJK on the same sealed HTML to isolate."
+  },
+  "reusedHistoricalMotion": {
+    "run": 47329679183,
+    "artifact": 15839800580,
+    "rootEvidence": {
+      "historicalMotionNativeSlots": 98,
+      "fixedPhysicsNativeSamples": 97,
+      "maxNativeCompositorGapS": 0.1363518238067627,
+      "terminalMoment": 1.6209299653768494,
+      "terminalExactAnalyticMoment": 1.6209299655201044,
+      "maxRealPhysicalPositionResidualM": 4.440892098500626e-16,
+      "maxVelocityResidualMPerS": 1.0658141036401503e-14,
+      "maxProjectionErrorMPerS": 4.440892098500626e-16,
+      "terminalAngle": 79.99999996179821,
+      "oldMotionProductSource": "2d48f7fc60259f04358fbfec91e9baf39c6d33c5",
+      "oldMotionDistSha256": "351afbcbb2ba694205fd5374d9883b2937137c1bf7add5b5970f05fb923b913d",
+      "derivedVideo": {
+        "file": "playback.webm",
+        "kind": "derived from retained actual timestamped JPEG frames",
+        "sha256": "3242822bc5284917af9f4bdc2745c05e1e50c291ddc47dd80b9045b798b7a028",
+        "duration": 2
+      },
+      "nativeZipSha256": "d86ab093b43fc813cd51da063d8c0846ff5cd1bd33c75da824d73f56a072b6bc",
+      "nativeReportSha256": "aac53af83b2934ab17930b1b730188e96336a43c1d1c1df5636f290434f9b16c",
+      "offlineReportSha256": "7f1024565a57b6d79d7361e9d0f8726f9fb8007ebeef94d188a500c2f979bbac",
+      "offlinePngs": {
+        "singlefile-parameter-reset.png": "9632198c0a4feeedabb4ca9f14f0bf879f99597ed8895f1597e1f142af914166",
+        "singlefile-initial.png": "4904c4cabe439aa78ca19ab4fa8fcc784fba4e2c662ec1e35e5d3fdf024e6ece",
+        "singlefile-after-step.png": "0d55c1a4320ce40dba6683284954e7d3ed62b06e9b78e59270fe00369794c0b1"
+      }
+    },
+    "visual": "Five original CDP frames show approach through terminal; derived VP9 is a convenience only, not replacement for the timestamped originals. Actual fullscreen geometry is stable in ground reference.",
+    "scopeBridge": "No M03 source blob changed in two-direction comparison to newer canonical. Shared Stage changes affecting M03 are bounded to non-ground anchor and shared paused chart events; these were actually checked in current runs 47383199737 and 47385654163, not inferred from old film."
+  },
+  "requires": "Do not promote based on offline functional success. Complete model cloud landmark evidence and separate offline font behavior; no physical tablet or projector signoff."
+}

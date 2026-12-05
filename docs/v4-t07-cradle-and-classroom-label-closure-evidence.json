@@ -1,0 +1,464 @@
+{
+  "distProduct": "654f896c5a1fe67cb209222b582a87d549ca19fa",
+  "distBuildRun": 47201815271,
+  "directedIncrease": 1,
+  "strictIncrease": 0,
+  "limitations": [
+    "Cradle is four free rolling/sliding simulation disks on a finite support; reuse earlier contact transfer, newly observed geometric full exit and free fall; no exact contact solver timestamp/internal impulse chronology or visual/hardware approval.",
+    "Hall now reads thickness in mm while slider and signed physical results remain SI; no new directional count or wider module scope.",
+    "Spring 4K teacher text now 22/20 and roughly 10px from physical block; fixed camera remains. Compact compressed pose/other visual gates not waived."
+  ],
+  "archives": [
+    {
+      "run": 47202831570,
+      "id": 15772687703,
+      "zip": "b54ec7e90852e44bd2130326db2ef4cb208a3b38352022ba572775821cddd1e4"
+    },
+    {
+      "run": 47202733249,
+      "id": 15771388998,
+      "zip": "3a28290421c1fd4932f02bc4f1a4f8b12359cd8218064212d4f8fa01796549d8"
+    },
+    {
+      "run": 47202733230,
+      "id": 15773547361,
+      "zip": "9a39b5467ac9653f617d04d0802b6a18e42bbbc94b654fdc9a3b0da08112b8fa"
+    }
+  ],
+  "verifiedRecords": {
+    "15771388998": {
+      "reportSha256": "0ca93277753b3043603e20a9d0d211fd22755d7603a1840249e5583f6ac989d9",
+      "source": "ac6673e1990b3e19cbcddae09b3cf314f075eec3",
+      "product": "654f896c5a1fe67cb209222b582a87d549ca19fa",
+      "checked": {
+        "hall-electron-vs-hole--electron-0p50mm--1920x1080.png": "9dd02face469178c68970d548931f4f9a9534e7fd3c771e290a9c7bf60291805",
+        "hall-electron-vs-hole--electron-0p60mm-one-step--1920x1080.png": "3ab17fc8dfd2c5dc0fb09ef4f54b0efaef19bb90eae98d586cdb9a9e05a204e1",
+        "hall-electron-vs-hole--electron-0p50mm-restored--1920x1080.png": "cb8d81e923945e7b5e49156986f5aca27ab4131a438a80c66e68ac7684f8bacf",
+        "hall-electron-vs-hole--hole-0p50mm-restored--1920x1080.png": "8b191e0af1db9b72bf7229dfe77e124fcf5e7681edb49103bd0c22cc42d6f127",
+        "report.json": "0ca93277753b3043603e20a9d0d211fd22755d7603a1840249e5583f6ac989d9"
+      },
+      "measured": [
+        {
+          "phase": "electron-0p50mm",
+          "values": {
+            "voltageMv": -14.9796
+          },
+          "controls": {
+            "carrier": "electron",
+            "B": {
+              "value": 0.8,
+              "min": 0.2,
+              "max": 4,
+              "step": 0.1,
+              "readout": "0.8 T"
+            },
+            "I": {
+              "value": 3,
+              "min": 0.5,
+              "max": 8,
+              "step": 0.5,
+              "readout": "3.0 A"
+            },
+            "n": {
+              "value": 2.01e+24,
+              "min": 1e+22,
+              "max": 1e+26,
+              "step": 1e+23,
+              "readout": "2e+24 /m³"
+            },
+            "d": {
+              "value": 0.0005,
+              "min": 0.0002,
+              "max": 0.003,
+              "step": 0.0001,
+              "readout": "0.50 mm"
+            }
+          },
+          "file": "hall-electron-vs-hole--electron-0p50mm--1920x1080.png",
+          "sha256": "9dd02face469178c68970d548931f4f9a9534e7fd3c771e290a9c7bf60291805"
+        },
+        {
+          "phase": "electron-0p60mm-one-step",
+          "values": {
+            "voltageMv": -12.483
+          },
+          "controls": {
+            "carrier": "electron",
+            "B": {
+              "value": 0.8,
+              "min": 0.2,
+              "max": 4,
+              "step": 0.1,
+              "readout": "0.8 T"
+            },
+            "I": {
+              "value": 3,
+              "min": 0.5,
+              "max": 8,
+              "step": 0.5,
+              "readout": "3.0 A"
+            },
+            "n": {
+              "value": 2.01e+24,
+              "min": 1e+22,
+              "max": 1e+26,
+              "step": 1e+23,
+              "readout": "2e+24 /m³"
+            },
+            "d": {
+              "value": 0.0006,
+              "min": 0.0002,
+              "max": 0.003,
+              "step": 0.0001,
+              "readout": "0.60 mm"
+            }
+          },
+          "file": "hall-electron-vs-hole--electron-0p60mm-one-step--1920x1080.png",
+          "sha256": "3ab17fc8dfd2c5dc0fb09ef4f54b0efaef19bb90eae98d586cdb9a9e05a204e1"
+        },
+        {
+          "phase": "electron-0p50mm-restored",
+          "values": {
+            "voltageMv": -14.9796
+          },
+          "controls": {
+            "carrier": "electron",
+            "B": {
+              "value": 0.8,
+              "min": 0.2,
+              "max": 4,
+              "step": 0.1,
+              "readout": "0.8 T"
+            },
+            "I": {
+              "value": 3,
+              "min": 0.5,
+              "max": 8,
+              "step": 0.5,
+              "readout": "3.0 A"
+            },
+            "n": {
+              "value": 2.01e+24,
+              "min": 1e+22,
+              "max": 1e+26,
+              "step": 1e+23,
+              "readout": "2e+24 /m³"
+            },
+            "d": {
+              "value": 0.0005,
+              "min": 0.0002,
+              "max": 0.003,
+              "step": 0.0001,
+              "readout": "0.50 mm"
+            }
+          },
+          "file": "hall-electron-vs-hole--electron-0p50mm-restored--1920x1080.png",
+          "sha256": "cb8d81e923945e7b5e49156986f5aca27ab4131a438a80c66e68ac7684f8bacf"
+        },
+        {
+          "phase": "hole-0p50mm-restored",
+          "values": {
+            "voltageMv": 14.9796
+          },
+          "controls": {
+            "carrier": "hole",
+            "B": {
+              "value": 0.8,
+              "min": 0.2,
+              "max": 4,
+              "step": 0.1,
+              "readout": "0.8 T"
+            },
+            "I": {
+              "value": 3,
+              "min": 0.5,
+              "max": 8,
+              "step": 0.5,
+              "readout": "3.0 A"
+            },
+            "n": {
+              "value": 2.01e+24,
+              "min": 1e+22,
+              "max": 1e+26,
+              "step": 1e+23,
+              "readout": "2e+24 /m³"
+            },
+            "d": {
+              "value": 0.0005,
+              "min": 0.0002,
+              "max": 0.003,
+              "step": 0.0001,
+              "readout": "0.50 mm"
+            }
+          },
+          "file": "hall-electron-vs-hole--hole-0p50mm-restored--1920x1080.png",
+          "sha256": "8b191e0af1db9b72bf7229dfe77e124fcf5e7681edb49103bd0c22cc42d6f127"
+        }
+      ]
+    },
+    "15773547361": {
+      "reportSha256": "71587583f41767b5df90ba7b93d7e40ff311da93d4c4a3b11b3ab6467675b4a0",
+      "source": "ac6673e1990b3e19cbcddae09b3cf314f075eec3",
+      "product": {
+        "source": "654f896c5a1fe67cb209222b582a87d549ca19fa",
+        "run": "47201815271",
+        "indexSha256": "a6b9ac6d4895706571c85f7e6b6029ff7b57427c92b99770357cc2585fa30031",
+        "distSha256": "3b12d7e1538c742e87dc2a62b38b9b0f792ba73a3c5a06a2153924f94c389ab6",
+        "entryGzipBytes": 333332
+      },
+      "checked": {
+        "ideal-spring-oscillator-live-initial.png": "b006316443e652132fb450344cc46f25c8d3c98187c4bfa6044144d73c5817c3",
+        "ideal-spring-oscillator-live-period-quarter-1.png": "d238c60d31a85140898cc3d137502c6646b6f5e2b482c7bbc671b224df8fc0a3",
+        "ideal-spring-oscillator-live-period-quarter-2.png": "7a98168783460f855de7f0f7d08652b1ec0118bb6fcf4d836af7e66055424040",
+        "ideal-spring-oscillator-live-period-quarter-3.png": "eab1cd6da88436aac0ef1ceb5e09787abbfc806f7e99e5cbfe6332caa5770150",
+        "ideal-spring-oscillator-live-period-quarter-4.png": "510e66cedb9c9bd81b87fc50d2625ca968d71736b52e9251fa9571cd3c08eaa6",
+        "ideal-spring-oscillator-initial-1280x720-studio-chalkboard.png": "66ad44290fc59e19e717056084bd4604ff404fa8f80d96ad8e0afd97d896ef4c",
+        "ideal-spring-oscillator-paused-result-1280x720-fullscreen-chalkboard.png": "6ec78220940dbe94f9a1ba04069a9660f18f47dec371c3e83edce57362707ad9",
+        "ideal-spring-oscillator-paused-result-1280x720-studio-chalkboard.png": "51fa63bcd05c3a16fbc066620f7a618f5fd33ff138db43c73c67fd5d68187308",
+        "ideal-spring-oscillator-spring-extended-layout-1920x1080-studio-chalkboard.png": "af83c49a70d9de16f7e0d70a45becfa19d508395f5731d737853be54a17d2f4d",
+        "ideal-spring-oscillator-spring-extended-layout-1920x1080-fullscreen-chalkboard.png": "9819fbe01d2349812374ce732f2151f33eb282a5fbb43deea3df3f7f91efd3b0",
+        "ideal-spring-oscillator-spring-extended-layout-2560x1440-studio-chalkboard.png": "44f9d0b708776b638e391c520a37829296c0ecfcce2f1e02f748da04dae1d0a5",
+        "ideal-spring-oscillator-spring-extended-layout-2560x1440-fullscreen-chalkboard.png": "597bfc9ba2baddeeb8aa7654636b5e39bb564cf26add09df16ab20b3e223d367",
+        "ideal-spring-oscillator-spring-extended-layout-3840x2160-studio-chalkboard.png": "2ad730e5c71b8b0617a4ca1bce1acc72f155ffc02de06bdb78ae0189a942991c",
+        "ideal-spring-oscillator-spring-extended-layout-3840x2160-fullscreen-chalkboard.png": "40876d87f29a4e707e98f57a077f29c8184286fba9d647dd3b565c45826f0595",
+        "ideal-spring-oscillator-spring-extended-projector-3840x2160-fullscreen-projector.png": "2819dd5c3500ca49e34298b49a23ccc6a7b7ffdb0fc7ed57572916c8901ffede",
+        "ideal-spring-oscillator-live-canvas.webm": "d6956d4c6a2c3326f9c1316c168cfd3a294544e5233443ad71cf41839e2eb1d1"
+      },
+      "measured": {
+        "spring": {
+          "camera": {
+            "width": 944,
+            "height": 582,
+            "scale": 1.0425635893975005,
+            "offsetX": 212.4846952595937,
+            "offsetY": -139.80027088036115
+          },
+          "observed": 84,
+          "travelPx": 364.052001953125,
+          "minCoilCss": 155.830260779656,
+          "maxCoilCss": 519.8822573363431,
+          "fixedRailTopCss": 325.9500614347092,
+          "anchorStable": true,
+          "durationPhysicalS": 1.4124999999999963,
+          "railOmittedFromSubject": true
+        },
+        "type": [
+          {
+            "velocityPx": 22,
+            "statusPx": 20,
+            "gapToMassCss": 9.999999999999886,
+            "color": "#4ade80"
+          },
+          {
+            "velocityPx": 22,
+            "statusPx": 20,
+            "gapToMassCss": 10,
+            "color": "#4ade80"
+          },
+          {
+            "velocityPx": 22,
+            "statusPx": 20,
+            "gapToMassCss": 10,
+            "color": "#334155"
+          }
+        ],
+        "remainingProxies": [
+          {
+            "file": "ideal-spring-oscillator-live-period-quarter-1.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.4808542825666962,
+                  0.3002583137464801
+                ]
+              }
+            ]
+          },
+          {
+            "file": "ideal-spring-oscillator-live-period-quarter-2.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.29792315841291245,
+                  0.3002583137464801
+                ]
+              }
+            ]
+          },
+          {
+            "file": "ideal-spring-oscillator-live-period-quarter-3.png",
+            "hints": [
+              {
+                "kind": "small-subject-review",
+                "apparatusRatio": [
+                  0.4981274257531038,
+                  0.3002583137464801
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "15772687703": {
+      "reportSha256": "2404c540441d70b6b0ae6551b0f51ecc9994ee6aa28f5bd463729cd8cf503914",
+      "source": "c9324c8d9a63e82e2a200cc22df7d45986037d23",
+      "product": {
+        "source": "654f896c5a1fe67cb209222b582a87d549ca19fa",
+        "run": "47201815271",
+        "indexSha256": "a6b9ac6d4895706571c85f7e6b6029ff7b57427c92b99770357cc2585fa30031",
+        "distSha256": "3b12d7e1538c742e87dc2a62b38b9b0f792ba73a3c5a06a2153924f94c389ab6",
+        "entryGzipBytes": 333332,
+        "manifestSha256": "2647d31c1d880a8cbc95619a8c74849a6642fc036f897b18a4183d24787aa2bd",
+        "entry": "assets/index-CeJLFCfZ.js"
+      },
+      "checked": {
+        "newtons-cradle-chain-last-level-before-right-edge.png": "7290cca874b22cb5ddfd8de6b49204632f76a006fc4ad35dd29d489c16216df3",
+        "newtons-cradle-chain-first-measurable-descent-near-edge.png": "4ab31cf37fa8448ed9284a627e63e2127430f0a857c9bead13fd19719c2898e4",
+        "newtons-cradle-chain-first-disc-clear-to-right.png": "87a6a55ab93a8cbaaf6d1a27ad9eb867d8a0126bd877a4fcb5353deffe849329",
+        "newtons-cradle-chain-measured-free-fall-end.png": "f845f3e9a26cc7b078a20cf98bbed507f70491543c23bb01dd372b4dd69ca5f1",
+        "newtons-cradle-chain-paused-fullscreen.png": "152c787595a75c58cade79c2e0c475597ec846a56623fd1bd4927c12db03df93"
+      },
+      "measured": {
+        "proof": {
+          "levels": {
+            "lastNearLevel": {
+              "t": 1.845833333333328,
+              "x": 4.966886426208138,
+              "y": -0.960067242383957,
+              "vx": 3,
+              "railWorld": {
+                "left": -5.0000001170136334,
+                "right": 4.999999882986366,
+                "bottom": -1.499999986561097,
+                "top": -1.1999999865610966
+              }
+            },
+            "firstResolvedDescent": {
+              "t": 1.9124999999999945,
+              "x": 5.166898335866756,
+              "y": -0.9687869552043068,
+              "vx": 3,
+              "railWorld": {
+                "left": -5.0000001170136334,
+                "right": 4.999999882986366,
+                "bottom": -1.499999986561097,
+                "top": -1.1999999865610966
+              }
+            },
+            "earliestFullClearance": {
+              "t": 1.9499999999999944,
+              "x": 5.279405275176208,
+              "y": -0.9911813907325926,
+              "vx": 3,
+              "railWorld": {
+                "left": -5.0000001170136334,
+                "right": 4.999999882986366,
+                "bottom": -1.499999986561097,
+                "top": -1.1999999865610966
+              }
+            },
+            "freeFallEnd": {
+              "t": 2.200000000000004,
+              "x": 6.029450896901944,
+              "y": -1.4926663313399475,
+              "vx": 3,
+              "railWorld": {
+                "left": -5.0000001170136334,
+                "right": 4.999999882986366,
+                "bottom": -1.499999986561097,
+                "top": -1.1999999865610966
+              }
+            }
+          },
+          "resolution": {
+            "levelToleranceM": 0.004,
+            "descentDeltaM": 0.005,
+            "guaranteedDiscBeyondRailM": 0.03940527517620751,
+            "maxFrameGapS": 0.02083333333333437
+          },
+          "freeFall": {
+            "samples": 16,
+            "spanS": 0.25000000000000977,
+            "intermediatePhysicalTimeS": 2.079166666666665,
+            "vxMps": 3.000182486902826,
+            "ayMps2": -9.800027103795577,
+            "initialVyMps": -0.7809397624292934
+          },
+          "energy": {
+            "deltaKJ": 5.203021379526518,
+            "deltaUJ": -5.21947226524353,
+            "residualJ": -0.016450885717011587
+          },
+          "sampleCount": 36
+        },
+        "priorContact": {
+          "claim": "Pre/post chain momentum transfer only; no exact internal impact ordering or impulse",
+          "run": 46934092359,
+          "artifact": 15637117466,
+          "source": "969cf62507e3a9d25700465b35298a7a769390f4",
+          "product": "dcd04be82a2567d53cbf9dc66efe8fd833021b2f",
+          "archiveSha256": "b666ceb3471343cde9ee16838a5204eecc3de5a233b73b53ecceb9e318679921",
+          "reportSha256": "7bfda23be1d6cbfd3a7a8be15b6968a909c0c7b986451e21cf8b1192d7f0e25a",
+          "originalTimesS": [
+            0.4624999999999996,
+            0.6958333333333321
+          ],
+          "renderedTelemetryTransitionS": [
+            0.49999999999999944,
+            0.5333333333333327
+          ]
+        },
+        "limits": {
+          "startS": 1.6,
+          "endByS": 2.45,
+          "afterClearS": 0.24,
+          "levelMinX": 4.65,
+          "levelToleranceM": 0.004,
+          "descentDeltaM": 0.005,
+          "beyondRightM": 0.02
+        },
+        "events": [
+          {
+            "file": "newtons-cradle-chain-last-level-before-right-edge.png",
+            "dimensions": [
+              1462,
+              913
+            ],
+            "phase": "last-level-before-right-edge",
+            "definition": "last observed near-level ball centre still inside the finite rail"
+          },
+          {
+            "file": "newtons-cradle-chain-first-measurable-descent-near-edge.png",
+            "dimensions": [
+              1462,
+              913
+            ],
+            "phase": "first-measurable-descent-near-edge",
+            "definition": "first observed fall above the declared displacement resolution, not exact contact loss"
+          },
+          {
+            "file": "newtons-cradle-chain-first-disc-clear-to-right.png",
+            "dimensions": [
+              1462,
+              913
+            ],
+            "phase": "first-disc-clear-to-right",
+            "definition": "entire disc is horizontally beyond the finite rectangular rail, with explicit margin"
+          },
+          {
+            "file": "newtons-cradle-chain-measured-free-fall-end.png",
+            "dimensions": [
+              1462,
+              913
+            ],
+            "phase": "measured-free-fall-end",
+            "definition": "measured post-clearance motion; QA manually pauses, engine has no rail-exit halt"
+          }
+        ]
+      }
+    }
+  }
+}

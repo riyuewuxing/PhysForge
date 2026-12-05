@@ -1,0 +1,179 @@
+{
+  "workflowURL": "https://github.com/riyuewuxing/PhysForge/actions/runs/47128190386/artifacts/15733987153",
+  "sha256": "7d456c16cc1c177ba4f381b0f134dbf2128431b91be357b618c55c655e2dc93a",
+  "reportSha256": "c7ada073ed4731cadaf909004c5faa0d9528b8c19fcaec47d5964f5fe207c57b",
+  "build": {
+    "source": "9eb3213c6ede4e9a0beadb3d89b682b9005ac194",
+    "run": "47127026280",
+    "indexSha256": "e204492fe59b040674f7f247ca0c2169bbd611654738eabb8853bc4e0647979c",
+    "distSha256": "b2ca807d59472c5401d710079466577a222ccb0fe6e0b1d85d93a9a918de8e95",
+    "entryGzipBytes": 332119
+  },
+  "harness": "92f21c6f2f9791d6caf9d43287bbde8e9d25c0e1",
+  "photos": {
+    "divider-lamp-measurement-adjusted-studio.png": "ec3747e263842c740b481232b08490a82ad541d4bb69dde04b34c2f0c9d73da3",
+    "divider-lamp-measurement-teacher-camera.png": "4bff6f41b7def4ff1f38283b3f10c9567839fd8b15611b129fae3881a790d5a4",
+    "divider-lamp-measurement-compact-full.png": "d6d6b791e2de136ac2fdeb54c721a634e07252a370b720cf900525b5d8f17804",
+    "divider-lamp-measurement-projector-initial.png": "8e17e2e59e0def92c178f60a0c1f4af2d67efa9aac1c62ff001959b25634f57e",
+    "rc-charging-curve-adjusted-studio.png": "7f28dbd0bb7fa7984fea8ebb6680736ad85a00f6078228cdb2250200a760786a",
+    "rc-charging-curve-teacher-camera.png": "8b91c088f6325093a58588dc034fa9ff6b9281a4078edb8da2fb8c1bd3aedcc0",
+    "rc-charging-curve-compact-full.png": "e38cc59e349b5241b8b1f4cebd757184b8aea4eb8f047e55bfb974e0907e66dc",
+    "rc-charging-curve-projector-initial.png": "0ef60c7b2ab805c507be4ff72afe6cdc384ea4ee898f832143c0a781df69824d",
+    "rc-charging-curve-motion-00.jpg": "203994a9bdfdc3899fb7c67822f77a0155d4864a2bc435143e660aecb5ebd099",
+    "rc-charging-curve-motion-01.jpg": "3f857ce25552df29ef43e0fe42b37093aa26ba048355f77910c356a6335930fa",
+    "rc-charging-curve-motion-02.jpg": "9453f875b8f169f1ca71c2c09a8a47707c96e7d4a9c781599f8dab2b79e9bec4",
+    "rc-charging-curve-motion-03.jpg": "278f60b94e57690159bbaadfd6140923448fa289132eea877357be94d7440ba1",
+    "rc-charging-curve-motion-04.jpg": "327ee1897839e288b3e875a3ecede287827e11d245b209a8a27a88cf673ed7e2",
+    "rc-charging-curve-motion-05.jpg": "5c9df0d99828350954afbfd60b8e3a2715ad5eaa2ff75d946edfb3a0cd0611e7",
+    "rc-charging-curve-motion-06.jpg": "cb9329aacca9a27b2f02fd46fd5396a0007266a68b9ac9130de5bb7593d91d5c",
+    "rc-charging-curve-motion-07.jpg": "d2d35e43b9d20330dc3053fded889eae39a7f22565c24b8c5121e321f7f76ea8",
+    "rc-charging-curve-motion-08.jpg": "8b4ac7feb6bf2ce4db6cb5086a630524de365fc2ab02dc091ba0bde7185397fb",
+    "rc-charging-curve-motion-09.jpg": "756114b118534ee2a41453fd69daf7f380343a457d3e6df3b0ac4c5ccf87b067",
+    "rc-charging-curve-motion-10.jpg": "3272c457161037858137be879c8e352b8fd410a487621a115968b3fbd44a7616",
+    "rc-charging-curve-motion-11.jpg": "5c7dd8badc69f5061370954c28f3cda6c053ffeb50d6a01e52e6cd542e8117ab",
+    "rc-charging-curve-motion-12.jpg": "5ca0627668ad4866b9d7dc87326d8b415ac6045b43511e598381b3dc83c07f76",
+    "rc-charging-curve-motion-13.jpg": "cd151e906539db44f53ac8cf8abaa8e75ab96b7ba662afe30f0635e7c899e68d",
+    "rc-charging-curve-motion-14.jpg": "ebfd40bf5d9240a89c8d020e88a23ecd2ee29e8d9ae3fe54fdc54cc4741ec8f8",
+    "rc-charging-curve-motion-15.jpg": "27fd5a7cc178c0997e268e30fa7b14f01ba0279d1e90eb45ff1bfd54ad08ea5e",
+    "rc-charging-curve-motion-16.jpg": "d4be43c31beaa13fb56dbb67076ea9f9a156de599fadf778ec47ff06577ce4b1",
+    "rc-charging-curve-motion-17.jpg": "40f5b74905a52682c092dca109b994171005c8cd2eae96982eb227c4f9a04e20",
+    "rc-charging-curve-motion-18.jpg": "bf14319c772f997f9f755f9877a6d4481eef1cb13873a7683f7c14bc1e1ec0d4",
+    "rc-charging-curve-motion-19.jpg": "a3f3203b7d4ab9e36dffe95690a2ae353370c97d0d1eb3ff63ee243136747bdf",
+    "rc-charging-curve-motion-20.jpg": "83872484cd450b0450ca0a388442b64388055e2d9736214dd928aa07b7b93592",
+    "rc-charging-curve-projector-terminal.png": "84c615ae133520fbd5af24ed33f83d20d651740b516b7b6458c00eaa7809a465",
+    "rc-discharging-curve-adjusted-studio.png": "d526ea7ac3d2e5b1bde266cb02328599b90706aa2ffaf4ab742ae97611a6fbab",
+    "rc-discharging-curve-teacher-camera.png": "cf1bdaf55acdd26ff7361500fa70af0b88a3aade73b76142a775c590d4a9a7ca",
+    "rc-discharging-curve-compact-full.png": "0a216575ef0d7a204d76482cf490a941de94e8a1186232547471989b3b42d6ee",
+    "rc-discharging-curve-projector-initial.png": "6d72a9a77a925be99d2fd5fe1f2a68448dffbb23b3d69a3c68aac27a8d7e6f78",
+    "rc-discharging-curve-motion-00.jpg": "0ef98b286574b36780e657351e8d308ddea680f944739c4bd838710a983800d6",
+    "rc-discharging-curve-motion-01.jpg": "dfd73367541e93dc255a50b1ddc9d88cafe377722c65371487644a2b7ea50785",
+    "rc-discharging-curve-motion-02.jpg": "558c953b856399f3be729b86477914c85d4fcd404bd3b53b91b530abc5ef4707",
+    "rc-discharging-curve-motion-03.jpg": "fb29b6ac13e5dd2ac90eb3fede575f9f69e96b5dbd8248708a0bb5e82528047a",
+    "rc-discharging-curve-motion-04.jpg": "f8e0ccf70d3b005268d4e71c8af66d66745fc401c71f04de4d66ac8111d0dc76",
+    "rc-discharging-curve-motion-05.jpg": "62caf740890a2c3b2e2abac2dd03815ba09c346200cdcd160698c05c55a11ce6",
+    "rc-discharging-curve-motion-06.jpg": "ffe19e622daedd5b45b6acf6b6ff73f95a3c0e0269b7591bf42f8122db92a4ec",
+    "rc-discharging-curve-motion-07.jpg": "a8d65de0d30a95a0ae2dc585c35a4b07d2f198d5ed67cae6c24dbfbce60a8bf5",
+    "rc-discharging-curve-motion-08.jpg": "4015978de541cdf98095b4cfc2e91367b7385f2eae858aab7219201ba79c9734",
+    "rc-discharging-curve-motion-09.jpg": "a7d42ef35315adeda4cb5fedb9ababdbae80af590251a3e67fdf87793613fad4",
+    "rc-discharging-curve-motion-10.jpg": "d24bcb5f32ee237459f1da2a59f4bec5b9543d912a9ac78974a8ff896dd7393c",
+    "rc-discharging-curve-motion-11.jpg": "5219c9394f633ccb921b381a91aebf795b8eac81924f64d602e174b13d9a8368",
+    "rc-discharging-curve-motion-12.jpg": "ac4b8e3e065619021c699ca676607a6e87741313e2ad71f72248323f23b2b07a",
+    "rc-discharging-curve-motion-13.jpg": "b897cd5c508af51240b39e575b30103d764421571725e3df888b0ca5af409c0a",
+    "rc-discharging-curve-motion-14.jpg": "3d169968280773a59df182419c78ac0b5cc71f3ba531735b0bd45412eb692d3f",
+    "rc-discharging-curve-motion-15.jpg": "492816badf201dce2e0b94430e229ace3aa6448b23aee114c0fec43fb6556323",
+    "rc-discharging-curve-motion-16.jpg": "fb872b9ee8d505c2357adbaf05209dc50f3c56fa381971581bbe26f27e0e1cba",
+    "rc-discharging-curve-motion-17.jpg": "cd2f06b04fe5a86836b8f7673ce92ecf3d1336ff7503fdd6640a9bcb96f454e0",
+    "rc-discharging-curve-motion-18.jpg": "0741deb511bd26ff12c72676a427dd6f791ca63917b475f6c8d846f51d85f500",
+    "rc-discharging-curve-projector-terminal.png": "675406234de9f286b6252bda610d48f6455bea9cd09c6f2a08752c4ec24c4e3d",
+    "closed-circuit-max-power-adjusted-studio.png": "516e53f4be32e46ee5a595dee06427ca159c89f6bb47a92af7a93a99dd9c7f06",
+    "closed-circuit-max-power-teacher-camera.png": "198979cece38bfcad401b0e0899e608dd5849db6f9544fa22b670723c98308ea",
+    "closed-circuit-max-power-compact-full.png": "9738dad0a85e95a38d846998df80e78d97c250da930a5cb0409510791778b639",
+    "closed-circuit-max-power-projector-initial.png": "273c503ddd30139c514642c4a6cebeeafbdd67b4d6bee59567bb8df9c8218c34",
+    "bridge-capacitor-polarity-adjusted-studio.png": "c0f41b62200b629ae1ed1c87f022a657efb1fa2132b8bb28eafb964463ae6aea",
+    "bridge-capacitor-polarity-teacher-camera.png": "c558f4963cff97616d8e9d5fb235d023a3f666424689c5777f706f1627e44cf2",
+    "bridge-capacitor-polarity-compact-full.png": "9733b029b28d0694afd4fde00af6d1cd844bb91b6b794941e833b98da3d5cc3b",
+    "bridge-capacitor-polarity-projector-initial.png": "0aad6a59e9dcaff2c15bcb44c299dc0512a3d83d8b3fc4bc274af34c1fc987d5",
+    "nonlinear-diode-iv-adjusted-studio.png": "f7ef2b0016376c25975871756fee4064f02fcac925aa6aacdc6f0ce1b70c9eba",
+    "nonlinear-diode-iv-teacher-camera.png": "f03496cc47189ae3518ae14ca05155b55b3e623abcd25fab5b262942d028fbd5",
+    "nonlinear-diode-iv-compact-full.png": "fc7c8b5577ab66065a9caebe84f9498505bdf03bda253ae7688e767d7c37ea18",
+    "nonlinear-diode-iv-projector-initial.png": "5582948c403ddd46f7645c95a37cc946307129d7f64e9875701f388fc6f4cabf",
+    "closed-power-short-circuit-adjusted-studio.png": "2b26e2c2a80330c2d5c10218eea68791e7d0daabef1710f55088677cd33fd797",
+    "closed-power-short-circuit-teacher-camera.png": "54a127dcf364fdc121120f3da742622d9d2a507af4e2635c366282b00d6fd0aa",
+    "closed-power-short-circuit-compact-full.png": "141fdc51fe8e3a6a3eb8d464434a1739b52983543066682422a77e6ce04511eb",
+    "closed-power-short-circuit-projector-initial.png": "1d9fc087bf7c89b96acdab308fd34d4149ae3fe5bdf1320928fdcc32cec0fc47",
+    "series-parallel-branches-adjusted-studio.png": "48c849b946e7e5f1679a097ca55c34ce92d692ebf2933694e8a8edfbed18d153",
+    "series-parallel-branches-teacher-camera.png": "48c24ae628ffdd4f9f1b0ef6b649ab6efa532047495cf5346e9eb73ab9088ed7",
+    "series-parallel-branches-compact-full.png": "d62c212fbe67da46a1ce363a739e7c68af380768142031df4ae025925f25a5e9",
+    "series-parallel-branches-projector-initial.png": "0cdf7b4f915105b0227fd3cdd1a1aa6f8d9ea7c272d46d372600b5c475c0c473",
+    "nonlinear-lamp-iv-adjusted-studio.png": "1405d4d4f970265870ddd88e60a33e3453f2ea024e04e23b210c2f18488e9e52",
+    "nonlinear-lamp-iv-teacher-camera.png": "df1e3d1c7857d8ee8ad0d069dd74cc9ff12f3fde5310d1e750ec613e49de073a",
+    "nonlinear-lamp-iv-compact-full.png": "2f01c32083ff544ace87a6c68552cee1f0d4fe55baa7ff31537d15d938f43df1",
+    "nonlinear-lamp-iv-projector-initial.png": "6245c33f90d03605efa39252d713cfa54c74f6534c0c38e3380daff46fff89d9"
+  },
+  "cases": {
+    "divider-lamp-measurement": {
+      "photos": [
+        "divider-lamp-measurement-adjusted-studio.png",
+        "divider-lamp-measurement-teacher-camera.png",
+        "divider-lamp-measurement-compact-full.png",
+        "divider-lamp-measurement-projector-initial.png"
+      ],
+      "motionSamples": 0
+    },
+    "rc-charging-curve": {
+      "photos": [
+        "rc-charging-curve-adjusted-studio.png",
+        "rc-charging-curve-teacher-camera.png",
+        "rc-charging-curve-compact-full.png",
+        "rc-charging-curve-projector-initial.png",
+        "rc-charging-curve-projector-terminal.png"
+      ],
+      "motionSamples": 21
+    },
+    "rc-discharging-curve": {
+      "photos": [
+        "rc-discharging-curve-adjusted-studio.png",
+        "rc-discharging-curve-teacher-camera.png",
+        "rc-discharging-curve-compact-full.png",
+        "rc-discharging-curve-projector-initial.png",
+        "rc-discharging-curve-projector-terminal.png"
+      ],
+      "motionSamples": 19
+    },
+    "closed-circuit-max-power": {
+      "photos": [
+        "closed-circuit-max-power-adjusted-studio.png",
+        "closed-circuit-max-power-teacher-camera.png",
+        "closed-circuit-max-power-compact-full.png",
+        "closed-circuit-max-power-projector-initial.png"
+      ],
+      "motionSamples": 0
+    },
+    "bridge-capacitor-polarity": {
+      "photos": [
+        "bridge-capacitor-polarity-adjusted-studio.png",
+        "bridge-capacitor-polarity-teacher-camera.png",
+        "bridge-capacitor-polarity-compact-full.png",
+        "bridge-capacitor-polarity-projector-initial.png"
+      ],
+      "motionSamples": 0
+    },
+    "nonlinear-diode-iv": {
+      "photos": [
+        "nonlinear-diode-iv-adjusted-studio.png",
+        "nonlinear-diode-iv-teacher-camera.png",
+        "nonlinear-diode-iv-compact-full.png",
+        "nonlinear-diode-iv-projector-initial.png"
+      ],
+      "motionSamples": 0
+    },
+    "closed-power-short-circuit": {
+      "photos": [
+        "closed-power-short-circuit-adjusted-studio.png",
+        "closed-power-short-circuit-teacher-camera.png",
+        "closed-power-short-circuit-compact-full.png",
+        "closed-power-short-circuit-projector-initial.png"
+      ],
+      "motionSamples": 0
+    },
+    "series-parallel-branches": {
+      "photos": [
+        "series-parallel-branches-adjusted-studio.png",
+        "series-parallel-branches-teacher-camera.png",
+        "series-parallel-branches-compact-full.png",
+        "series-parallel-branches-projector-initial.png"
+      ],
+      "motionSamples": 0
+    },
+    "nonlinear-lamp-iv": {
+      "photos": [
+        "nonlinear-lamp-iv-adjusted-studio.png",
+        "nonlinear-lamp-iv-teacher-camera.png",
+        "nonlinear-lamp-iv-compact-full.png",
+        "nonlinear-lamp-iv-projector-initial.png"
+      ],
+      "motionSamples": 0
+    }
+  },
+  "scope": "Baseline before latest typographic/header fix; image/interaction sample only, not visually signed."
+}

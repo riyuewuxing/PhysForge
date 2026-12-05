@@ -1,0 +1,255 @@
+{
+  "status": "HOSTED_SOURCE_AND_NATIVE_SCOPE_PASS_NOT_STRICT",
+  "model": "optics-wave-interference",
+  "preset": "wedge-zero-angle",
+  "run": 47415737501,
+  "artifact": 15884615913,
+  "zipSHA256": "e930d5a53e5654fbdab272435105721d64136d1f906b545d1c0d960866d27cb8",
+  "beforeNative": {
+    "run": 47414257723,
+    "artifact": 15883481560,
+    "rawPermanent": "https://github.com/riyuewuxing/PhysForge/blob/5d2c352315681541bf15c3c0a8727803d1e3d6a1/docs/evidence/o01-zero-final-f/47414257723-15883481560-native-raw.zip"
+  },
+  "ownership": "Luna retained actual control and print checks; root fixed compact Story x/mm ink and an optional strictly-positive threshold selector, then independently opened actual hosted originals.",
+  "verifiedLocal62": true,
+  "evidence": {
+    "source": "b84ec76a9c8669a4448ff025a9368c2223b899be",
+    "browser": "158.0.8127.88",
+    "indexSha256": "67a636721d45821be68e7850648fcc2eed983a39669a33d2d02d7d3767cf48c3",
+    "distSha256": "c08dec046069f6625ded97e50efc2f8e5d29d2baf9bbc0bf46da21c0100d0a6c",
+    "images": [
+      {
+        "file": "zero-dark-native-compact-formula.png",
+        "bytes": 212770,
+        "sha256": "a2300548cdcecebcd12ee901a661aade15abcf8e06c36c70615fc76a2b90dbaa",
+        "source": "native viewport original"
+      },
+      {
+        "file": "zero-bright-native-compact-formula.png",
+        "bytes": 212724,
+        "sha256": "899c2989caaf22374bdccbd57194f6af6705a38f683fc2e59db1efd392ddc120",
+        "source": "native viewport original"
+      },
+      {
+        "file": "zero-angle-generated-story-actual-beat.png",
+        "bytes": 274890,
+        "sha256": "4b71e95452b07a3844ea3718788ad57c13eed0ca6a28f753128f99a612e16eba",
+        "source": "native viewport original"
+      }
+    ],
+    "formula": {
+      "dark": {
+        "math": "h(x)\\equiv0,\\quad I/I_0=\\cos^2(\\delta/2)",
+        "row": "\\begin{gathered}\\alpha=0,\\quad\\delta=\\pi,\\quad I/I_0=0.00\\\\\\text{无有限条纹间距}\\end{gathered}",
+        "read": {
+          "mode": "thin-film-wedge",
+          "wavelengthNm": 589,
+          "refractiveIndexN2": 1,
+          "wedgeAngleDeg": 0,
+          "defectMode": "flat",
+          "lensRadiusR": 2,
+          "slitWidthMicron": 4,
+          "gratingPitchMicron": 12,
+          "slitCountN": 6,
+          "halfWaveLoss": true,
+          "outerTime": 0,
+          "t": 0,
+          "centerIntensity": 0
+        },
+        "file": "zero-dark-native-compact-formula.png"
+      },
+      "bright": {
+        "math": "h(x)\\equiv0,\\quad I/I_0=\\cos^2(\\delta/2)",
+        "row": "\\begin{gathered}\\alpha=0,\\quad\\delta=0,\\quad I/I_0=1.00\\\\\\text{无有限条纹间距}\\end{gathered}",
+        "read": {
+          "mode": "thin-film-wedge",
+          "wavelengthNm": 589,
+          "refractiveIndexN2": 1,
+          "wedgeAngleDeg": 0,
+          "defectMode": "flat",
+          "lensRadiusR": 2,
+          "slitWidthMicron": 4,
+          "gratingPitchMicron": 12,
+          "slitCountN": 6,
+          "halfWaveLoss": false,
+          "outerTime": 0,
+          "t": 0,
+          "centerIntensity": 1
+        },
+        "file": "zero-bright-native-compact-formula.png"
+      },
+      "positive": {
+        "read": {
+          "mode": "thin-film-wedge",
+          "wavelengthNm": 589,
+          "refractiveIndexN2": 1,
+          "wedgeAngleDeg": 0.012,
+          "defectMode": "flat",
+          "lensRadiusR": 2,
+          "slitWidthMicron": 4,
+          "gratingPitchMicron": 12,
+          "slitCountN": 6,
+          "halfWaveLoss": true,
+          "outerTime": 0,
+          "t": 0,
+          "centerIntensity": 0.1181660257072366,
+          "wedgeFringeSpacingMm": 1.4061339016569165,
+          "fringeSpacingM": 0.0014061339016569166
+        },
+        "tex": "\\Delta x=\\frac{\\htmlClass{pf-live-var}{\\htmlData{param=wavelengthNm}{\\lambda}}}{2\\htmlClass{pf-live-var}{\\htmlData{param=refractiveIndexN2}{n}}\\tan \\htmlClass{pf-live-var}{\\htmlData{param=wedgeAngleDeg}{\\alpha}}}"
+      },
+      "pointer": [
+        {
+          "type": "pointermove",
+          "k": "wedgeAngleDeg",
+          "trust": true
+        },
+        {
+          "type": "pointerdown",
+          "k": "wedgeAngleDeg",
+          "trust": true
+        },
+        {
+          "type": "gotpointercapture",
+          "k": "wedgeAngleDeg",
+          "trust": true
+        },
+        {
+          "type": "pointermove",
+          "k": "wedgeAngleDeg",
+          "trust": true
+        },
+        {
+          "type": "pointermove",
+          "k": "wedgeAngleDeg",
+          "trust": true
+        },
+        {
+          "type": "pointermove",
+          "k": "wedgeAngleDeg",
+          "trust": true
+        },
+        {
+          "type": "pointermove",
+          "k": "wedgeAngleDeg",
+          "trust": true
+        },
+        {
+          "type": "pointermove",
+          "k": "wedgeAngleDeg",
+          "trust": true
+        },
+        {
+          "type": "pointerup",
+          "trust": true
+        }
+      ],
+      "crossed": {
+        "math": "h(x)\\equiv0,\\quad I/I_0=\\cos^2(\\delta/2)",
+        "row": "\\begin{gathered}\\alpha=0,\\quad\\delta=\\pi,\\quad I/I_0=0.00\\\\\\text{无有限条纹间距}\\end{gathered}"
+      },
+      "positiveRestored": true,
+      "otherModesIndependent": true
+    },
+    "storyClearance": {
+      "axis": {
+        "text": "x / mm",
+        "anchor": {
+          "x": 424.8,
+          "y": 407.86051
+        },
+        "ink": {
+          "left": 405.65986328125,
+          "right": 443.82806091308595,
+          "top": 402.42301,
+          "bottom": 414.42301
+        }
+      },
+      "rail": {
+        "a": {
+          "x": 239.40480000000002,
+          "y": 432.31615999999997
+        },
+        "b": {
+          "x": 610.1952,
+          "y": 432.31615999999997
+        }
+      },
+      "railGap": 17.89314999999999,
+      "tickGap": 11.893149999999991,
+      "ticks": [
+        {
+          "text": "0.0",
+          "anchor": {
+            "x": 193.05600000000004,
+            "y": 385.96736
+          },
+          "ink": {
+            "left": 184.7279360351563,
+            "right": 201.72401452636723,
+            "top": 381.52986,
+            "bottom": 390.52986
+          }
+        },
+        {
+          "text": "5.0",
+          "anchor": {
+            "x": 308.928,
+            "y": 385.96736
+          },
+          "ink": {
+            "left": 300.59993603515625,
+            "right": 317.5960145263672,
+            "top": 381.52986,
+            "bottom": 390.52986
+          }
+        },
+        {
+          "text": "10.0",
+          "anchor": {
+            "x": 424.8,
+            "y": 385.96736
+          },
+          "ink": {
+            "left": 414.141911315918,
+            "right": 436.7980392456055,
+            "top": 381.52986,
+            "bottom": 390.52986
+          }
+        },
+        {
+          "text": "15.0",
+          "anchor": {
+            "x": 540.672,
+            "y": 385.96736
+          },
+          "ink": {
+            "left": 530.013911315918,
+            "right": 552.6700392456055,
+            "top": 381.52986,
+            "bottom": 390.52986
+          }
+        },
+        {
+          "text": "20.0",
+          "anchor": {
+            "x": 656.544,
+            "y": 385.96736
+          },
+          "ink": {
+            "left": 644.885911315918,
+            "right": 668.5420392456055,
+            "top": 381.52986,
+            "bottom": 390.52986
+          }
+        }
+      ]
+    },
+    "errorCounts": {
+      "errors": 0,
+      "consoleErrors": 0,
+      "external": 0
+    }
+  },
+  "next": "The new formula uses the same model in the file host, but must be verified on the actually generated current singlefile before the full stock row is promoted."
+}

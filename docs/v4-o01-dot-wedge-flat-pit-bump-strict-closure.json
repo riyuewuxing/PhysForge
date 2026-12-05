@@ -1,0 +1,73 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "optics-wave-interference",
+  "presets": [
+    "air-wedge-flat-fringes",
+    "air-wedge-concave-defect",
+    "wedge-convex-defect"
+  ],
+  "onlyThese": true,
+  "before": 108,
+  "after": 111,
+  "total": 258,
+  "exactProduct": "326ca663004be54ab81bd4a8e8f3f6844993ae92",
+  "A": {
+    "native1280and1024": [
+      47450465131,
+      15900928846
+    ],
+    "nativeDisconnected": [
+      47450561871,
+      15900534494
+    ],
+    "observedInputs": [
+      "real preset change on both web and singlefile",
+      "real convex phase change",
+      "actual factory reload and return"
+    ]
+  },
+  "B": {
+    "native": [
+      1280,
+      1024
+    ],
+    "retainedModelRepresentative": "O01 four-size native representative plus current compact-risk actual originals for these three."
+  },
+  "C": {
+    "signedH10MmMicrons": [
+      2.094395133016679,
+      2.4943951330166794,
+      1.694395133016679
+    ],
+    "idealFringeMm": [
+      1.4061339016569165,
+      1.2700564273030215,
+      1.4061339016569165
+    ],
+    "minMatchedNewCorrelation": 0.9999836495148295,
+    "comparison": "Took real raster source fed to actual Canvas and a separate pixel-footprint model; signs positively distinguished from alternatives (approx .42–.56 wrong sign). Nominal spacing far from defect; not uniform within curved region."
+  },
+  "D": "Real static adjustment and changed optical phase. Both Play and Step disabled in actual file; t=outerTime=0, no invented clock or motion.",
+  "E": {
+    "oldWebAffected": [
+      47449941479,
+      15902595583
+    ],
+    "intermediateHeadingOnly": 15901851737,
+    "actualCorrectedWeb": [
+      47450465131,
+      15900928846
+    ],
+    "zip": "139ad73a33fdd2664f9e497f5227fdb9c9a3f5f89a4c60ac7a874de27e6f55c8",
+    "rootViewed": true,
+    "notes": "1024 title cleared of specimen and actual wavelength rail clear of the x/mm unit; changes preserve aligned 5 ticks. Old native holds not erased."
+  },
+  "F": {
+    "offlineZip": "d8491ab8f23cc843f4176910c3af075d1be201143f93d811fed7dd0a4f7e7",
+    "actualFileBytes": 2167779,
+    "actualFileSha": "e30b87477e37514034fc482878e10b62fb0d87e03bf07791ecc885a10b2c2f91",
+    "outboundRequests": 0,
+    "sharedInherited": "Existing O01 layer and export routes not modified; these three actual input and offline changes are evidenced separately."
+  },
+  "G": "Exact positive nominal angle n=1 classroom family drawing only. Electrical hardware, projectors/real devices, release, and completed L3 are not implied."
+}

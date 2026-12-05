@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "model": "em-induction-double-rod",
+  "preset": "single-rod-battery-drive",
+  "review": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "scope": "This stock preset only. No other E04 row, final release, hardware/BYOK or global no-system-CJK claim.",
+  "before": 67,
+  "after": 68,
+  "applicable": 258,
+  "stockProductBase": "71937f2a0b23b448e9d5a8d7a641b989628472db",
+  "A": {
+    "evidence": [
+      47387986960,
+      15869497556,
+      47398841064,
+      15875917271
+    ],
+    "result": "Actual stock, 2D paused start, acceleration and late plateau retained; 1280 video, studio and fullscreen captured and state bound to the physical engine."
+  },
+  "B": {
+    "evidence": [
+      15869497556,
+      15877862763,
+      15878938333
+    ],
+    "result": "All twenty viewport form/theme rows viewed in an original-derived root matrix with corrected compact four substituted. Source influence remains label policy only; exact current representative ordinary and UHD both themes carry 21 true field crosses and measured clearances 5.314/30.734 CSS px, native 17/27px. True 4K crops read in both themes. The body spans the clear lesson lane and exact rod stays in contact. No live projector/iPad claim."
+  },
+  "C": {
+    "evidence": [
+      47387986960,
+      15869497556,
+      47406226856,
+      15880325134
+    ],
+    "result": "Fixed R=2, m=4.5, E=6, BL=1.5; verified exact analytic v=4(1−exp(−t/4)) and I=3exp(−t/4), energy/work/heat balance, observed decaying current and speed rise. Native file exact same triplet; no changed engine."
+  },
+  "D": {
+    "evidence": [
+      47398841064,
+      15875917271
+    ],
+    "result": "Authentic 493 decoded VP9 1280×720 frames; start/end boundary films retained, 966 actual rendered/RAF states, 16.0958 sim seconds at 1×, max PTS gap 40ms. Root read actual clip keyframes and independent rect progression; real world distance continues even though pedagogical window constrains late relative screen x."
+  },
+  "E": {
+    "evidence": [
+      15869497556,
+      15877862763,
+      15880070591,
+      15878938333
+    ],
+    "result": "Reviewed visually: complete field, rails, bodies and real vector signs, unoccluded red force/cyan speed; corrected worksheet positive upper long plate 26 vs lower 14 retaining actual current arrows. Shared fallback resolves a label only; 6.390625 CSS gap with 383/383 true native cyan glyph pixels and no native duplication. Candidate compact and both 4K themes checked in original detail."
+  },
+  "F": {
+    "evidence": [
+      47387986960,
+      47400627519,
+      15874039574,
+      47404516561,
+      15880070591,
+      47406226856,
+      15880325134
+    ],
+    "result": "Trusted B/R/E sliders, layers with exactly restored native buffer, zoom/pan/reset, 1x/2x, stepped and paused controls, direct fullscreen enter/exit, independent channels with correct split units, true Ground/rod follow and WebGL2 return. The actual E04 built-in Story switches all beats to double rod/resistor, so it is N/A to this stock battery case. Native real file load offline: two trusted Steps advance 0→1/60→2/60, Canvas + summary + actual plot data agree; Reset returns 0 with one point, zero HTTP. Offline file 2,169,311 bytes SHA 2d6910b662bea45a22135c6456253cf856e5fbb8e04b6b56506709e6e7212146, raw archive e50d63258f5c50dbceb15aa27240a33634f19ca0d9d434d88a0d65e59e05b716."
+  },
+  "G": "Battery labeling, print orientation, scoped fallback only. No engine, force direction, interaction anchor, plot units or preset values changed. Repair retains old failures: worksheet from 47400627519, compact mark overlap in 15869497556 and assurance recorder artifact 15877993004. Included scoped exact current before/after originals; unrelated current Stage edits are O01/B4 guards.",
+  "limitations": {
+    "hardware": "NOT_RUN",
+    "BYOK": "NOT_RUN",
+    "noSystemCjk": "NOT_CERTIFIED",
+    "globalL3": "NOT_RUN"
+  }
+}
