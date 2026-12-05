@@ -808,12 +808,19 @@ export const SingleFileApp: React.FC = () => {
   const antiPhaseNodeScale=waveSlice&&params.mode==='interference'&&params.amplitude===.5&&params.frequency===1.5&&
     params.wavelength===1.2&&params.sourceSeparation===3.6&&params.probeX===0&&params.probeY===1.4&&
     params.causalFront===false&&params.phaseDiffDeg===180&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+  const zeroExcitationScope=lcSlice&&params.mode==='rlc-ac-resonance'&&params.inductanceH===.25&&params.capacitanceF===.1&&
+    params.resistanceR===0&&params.driveVoltAmpUm===0&&typeof params.driveOmega==='number'&&
+    Math.abs(params.driveOmega-1/Math.sqrt(.25*.1))<=1e-12;
   useEffect(() => {
     const wrap = uplotWrapRef.current;
     if (!wrap||mechanicsTapeStatic) return;
     const specA = channels.find((c) => c.key === channelA) ?? channels[0];
     const specB = channels.find((c) => c.key === channelB) ?? channels[1] ?? channels[0];
     const split=measuredScope&&specA?.unit!==specB?.unit;
+    const zeroSignedRails=zeroExcitationScope&&split&&[channelA,channelB].includes('currentI')&&[channelA,channelB].includes('uDriveV');
+    const zeroEnergyRail=zeroExcitationScope&&!split&&[channelA,channelB].every(k=>k==='totalEmEnergyJ'||k==='jouleHeatJ');
+    const makeZeroRange=(signed:boolean)=>(_u:uPlot,min:number,max:number):[number,number]=>[
+      Math.min(signed?-1:0,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)];
     // An exact interference node is identically zero in this ideal stock
     // lesson. Use the two contributors' 2A length scale, not the ruler uPlot
     // derives from a constant zero series. Physical samples are preserved.
@@ -843,8 +850,8 @@ export const SingleFileApp: React.FC = () => {
             return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
           }},
           y: { auto: true, ...(antiPhaseNodeScale?{range:(_u:uPlot,min:number,max:number):[number,number]=>[
-            Math.min(-1,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)]}: {}) },
-          ...(split ? { y2: { auto: true } } : {})
+            Math.min(-1,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },
+          ...(split ? { y2: { auto: true,...(zeroSignedRails?{range:makeZeroRange(true)}:{}) } } : {})
         }} : {}),
         axes: [
           { stroke: textColor, grid: { stroke: gridColor }, ...(measuredScope ? {
@@ -887,7 +894,7 @@ export const SingleFileApp: React.FC = () => {
       plot.destroy();
       uplotRef.current = null;
     };
-  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,antiPhaseNodeScale]);
+  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,antiPhaseNodeScale,zeroExcitationScope]);
 
   return (
     <div

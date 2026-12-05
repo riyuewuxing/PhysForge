@@ -1,0 +1,90 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "lc-zero-excitation",
+  "base": "85d4f6c73c5d49d7c30d0dab63e494a6900420e6",
+  "scopedModel": "d275baf54e5a50da65ef789456ecabd36e12ceab",
+  "host": "68be5d62b892f046f82bcfdb962f05afdecbc769",
+  "claim": "Only exact zero-input teaching state of the ideal low-energy model. Physical samples stay zero while truthful time advances; no measured oscillation period or fictional steady-state amplitude.",
+  "proof": {
+    "initialActiveAndPositive": {
+      "run": 47470549452,
+      "artifact": 15910798986,
+      "sha": "0323d949d719956e0626c0eed5ac8352885d7b9977ed2c3bb00d3610f9b54c4d",
+      "states": 28,
+      "actualStartStopWallS": 0.5622,
+      "samplet": 0.529167,
+      "fifteenActualZero": true,
+      "fullCanvasSame": true,
+      "actualPositive2V": {
+        "instantCurrentA": 0.262729,
+        "EJ": 0.00872564,
+        "WJ": 0.00872564
+      },
+      "actualReturnZero": true,
+      "wholeRunHadSameClockAndAxisRed": true
+    },
+    "realShared": {
+      "run": 47471103061,
+      "artifact": 15911302887,
+      "sha": "2de99aca1de6f143e82ec4b65234ce06fc055de236f5c4b24b1d646488c82752",
+      "actualTicks": 28,
+      "lagS": 0,
+      "separateAandV": [
+        -1,
+        0,
+        1
+      ],
+      "commonEnergyJ": [
+        0,
+        0.5,
+        1
+      ],
+      "story9Fixed": true,
+      "oldUHDQCssPx": 19
+    },
+    "file": {
+      "run": 47471496232,
+      "artifact": 15911753735,
+      "sha": "1166ae6ee870b3c3da383a736e1ed9efac5a66e230d665e54887d088aa792d0d",
+      "positiveStepCount": 4,
+      "actualt": 0.06666666666666667,
+      "eachSignedAxis": [
+        -1,
+        0,
+        1
+      ],
+      "reset": true,
+      "net": 0
+    },
+    "modelTextAndPrint": {
+      "run": 47470999460,
+      "web": 15910634905,
+      "file": 15910804531,
+      "scope": "1024/UHD live wording and exported actual SVG text; primitive geometry and numeric values unchanged. No measurable period means no crossings, not a failure to acquire a late frame."
+    },
+    "finalOnlyUhdQ": {
+      "run": 47471666315,
+      "artifact": 15912315702,
+      "sha": "e6eefd58dd7e6a7283009795a21acef0a4214966519330888ac5cc397f29314c",
+      "qCssPx": 20,
+      "qActualInkPx": 18,
+      "unchangedOtherLabels": 18,
+      "diffPixels": 725,
+      "diffOnlyInsideInk": [
+        600,
+        723,
+        692,
+        741
+      ]
+    }
+  },
+  "A_G": {
+    "A": "True generated ninth Story at 1024/UHD, safe automatic camera and unobscured product marks; exits preserving state.",
+    "B": "Actual 1024, UHD direct and final UHD Story glyphs, dedicated no-measurable-period label, zero signal and root chart rails read in original images.",
+    "C": "All physical zero values and absent period; independently observed real reversible 2V contrast suppresses any claim of manufactured motion.",
+    "D": "Recorded true continuous browser artefact shows time advances while physical canvas remains identical; 28 final sampled clocks coincide.",
+    "E": "Real reversible positive control, stable pause, layer restoration, true Step and zero reset.",
+    "F": "Actual native worksheet with no circuit current arrow, separate static impedance reference, final title/instruction limited to observed zero case.",
+    "G": "Actual file:// no network, four Steps and unchanged state, preserved camera, two physically meaningful signed axes and exact reset."
+  }
+}
