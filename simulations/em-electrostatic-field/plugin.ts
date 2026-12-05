@@ -333,8 +333,20 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     const captionHeight = Math.max(22, captionFont + 4);
     const captionAnchors = stockCaptions
       ? [m.toScreen(params.x1, -.15), m.toScreen(params.x2, -.15)] : [];
+    // Host chrome can overlap a full-size backing canvas in workbench mode.
+    // Read actual bounds only for this preset; the standalone canvas has no
+    // floating chrome. Never use guessed breakpoint panel widths.
+    const hostRects = isEqualStockPair(params) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
+      const canvas=ctx.canvas,b=canvas.getBoundingClientRect();
+      if(!b.width||!b.height)return [];
+      return Array.from(canvas.ownerDocument.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'))
+        .filter(el=>el.getClientRects().length&&canvas.ownerDocument.defaultView?.getComputedStyle(el).visibility!=='hidden').map(el=>{
+          const r=el.getBoundingClientRect(),x=viewport.width/b.width,y=viewport.height/b.height;
+          return {left:(r.left-b.left)*x-6,right:(r.right-b.left)*x+6,top:(r.top-b.top)*y-6,bottom:(r.bottom-b.top)*y+6};
+        }).filter(r=>r.right>0&&r.left<viewport.width&&r.bottom>0&&r.top<viewport.height);
+    })() : [];
     const captionObstacles: LabelObstacle[] | undefined = stockCaptions
-      ? [...(viewport.hostLabelObstacles ?? [])] : undefined;
+      ? [...(viewport.hostLabelObstacles ?? []), ...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))] : undefined;
     // Only retain geometry within the label resolver's search radius. These
     // are obstacles for text placement, not changes to the sampled field.
     const captionSearch = 8 * Math.max(captionHeight + 5, 24) + 100;
@@ -540,12 +552,14 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           if(x<halfBorder||y<halfBorder||x+w>viewport.width-halfBorder||y+h>viewport.height-halfBorder)return false;
           const blocked=(cx:number,cy:number,r:number)=>cx+r>=x&&cx-r<=x+w&&cy+r>=y&&cy-r<=y+h;
           if(activeLayers.has('particle')&&blocked(home.x,home.y,pad))return false;
+          if(hostRects.some(r=>x<r.right&&x+w>r.left&&y<r.bottom&&y+h>r.top))return false;
           return [params.x1,params.x2].every(q=>{
             const c=m.toScreen(q,0);
             return !blocked(c.x,c.y,Math.max(5,m.len(.095))+8);
           });
         };
-        const candidate=[[left,top],[rightInsetX,top],[left,bottom],[rightInsetX,bottom]].find(([x,y])=>safe(x!,y!));
+        const candidates=[[left,top],[rightInsetX,top],...hostRects.map(r=>[r.left-w-margin,top]),[viewport.width/2-w/2,top],[left,bottom],[rightInsetX,bottom],...hostRects.map(r=>[r.left-w-margin,bottom])];
+        const candidate=candidates.find(([x,y])=>safe(x!,y!));
         if(candidate){profileLeft=candidate[0]!;placedTop=candidate[1]!;}
       }
       if (captionObstacles) avoid(profileLeft,placedTop,profileLeft+200*u,placedTop+114*u,3);
