@@ -34,15 +34,15 @@
       0.0004931424658257549,
       0.0004981785560667883
     ],
-    "actualTrustedRadio": [
+    "wholeRunWasRedForStory": true,
+    "actualTrustedKeyboard": [
       "3.065",
       "3.070",
       "3.065"
-    ],
-    "wholeRunWasRedForStory": true
+    ]
   },
   "localGroundPrintFile": {
-    "source": "05aa128b",
+    "source": "05aa128ba3893777eace585f9325220432337ffb",
     "run": 47467974049,
     "artifact": 15910416562,
     "zipSha": "d66c9e83babe767ac265b7d80fa3ca8b8a7a0dc63cf269772968354cee67d838",
@@ -57,7 +57,7 @@
   "realMotionBaseline": {
     "run": 47467142601,
     "artifact": 15909088938,
-    "zipSha": "7d1a9e02…e395",
+    "zipSha": "7d1a9e02315019e9e3bb8628dffaf47d027aaafe36d7ddddb964531a6211e395",
     "nCdpDistinct": 161,
     "lateTime": [
       14.0125,
@@ -70,7 +70,8 @@
       2.049994,
       2.050055
     ],
-    "wholeRunNotStrictBecauseEarlierClockSliderAndSvgWereRed": true
+    "wholeRunNotStrictBecauseEarlierClockSliderAndSvgWereRed": true,
+    "source": "6f1daa26cd8429ef8b2df96ae1f96685124368a0"
   },
   "A_G": {
     "A": "Three actual built-in Story4 viewport runs with artwork verified vs drawings and host title/formula/HUD. True curve separates from rod.",
@@ -79,7 +80,7 @@
     "D": "Archived real continuous 161 distinct native frames; 174 new active same-paint clocks, trusted pause/Step and unchanged analytic curve between held and playing states.",
     "E": "Native range grid .005 with trusted keyboard reversible calibration; Scripted Story exit yields exact state; gain only while active, no fake frames or Q/W in prior presets.",
     "F": "Authentic native SVG of actual signed angle (positive and negative), no incorrect conversion of degrees to radians; angle discrepancy at most 1.0621e-5 rad in measured SVG.",
-    "G": "Real standalone local file with zero network; checked short actual heat/work at .400 s, six valid controls including keyboard range, held state/reset; later Story-only viewport flag absent in file."
+    "G": "Real standalone local file with zero network; checked short actual heat/work at .400 s, actual keyboard range change, held state and reset, held state/reset; later Story-only viewport flag absent in file."
   },
   "limits": "No global L3, hardware, BYOK, final launch or unverified preset signoff."
 }
