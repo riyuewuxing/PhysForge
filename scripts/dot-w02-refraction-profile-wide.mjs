@@ -46,8 +46,13 @@ try{
   assert.ok(labels.length>=6&&Math.min(...labels.map(x=>x[1]))>=need);
  };
  await capture('01-native-1024-generated-story-after-real-screen',11);
- const form=id('fullscreen-formula'),old=(await form.evaluate(el=>el.scrollTop)),bnd=await form.boundingBox();await pg.mouse.move(bnd.x+bnd.width/2,bnd.y+bnd.height*.6);await pg.mouse.wheel(0,305);await flush();
- r.formulaScroll={old,after:await form.evaluate(el=>el.scrollTop)};assert.ok(r.formulaScroll.after>old);await pg.screenshot({path:out+'/02-true-scrolled-compact-formula.png'});
+ const form=id('stage-formula-values'),value=form.locator('[data-readout-id="refraction"]'),old=await form.evaluate(el=>el.scrollTop),bnd=await form.boundingBox();
+ const before=await value.boundingBox();await pg.mouse.move(bnd.x+bnd.width/2,bnd.y+bnd.height*.6);await pg.mouse.wheel(0,305);
+ await pg.waitForFunction(n=>document.querySelector('[data-testid="stage-formula-values"]').scrollTop>n,old,{timeout:5000});await flush();
+ const after=await value.boundingBox();
+ r.formulaScroll={old,after:await form.evaluate(el=>el.scrollTop),rawValue:await value.locator('annotation').innerText().catch(()=>''),before,afterBox:after,viewport:bnd};
+ assert.ok(after.y>=bnd.y-1&&after.y+after.height<=bnd.y+bnd.height+1);
+ await pg.screenshot({path:out+'/02-true-scrolled-compact-formula.png'});
  await id('btn-exit-fullscreen-speech').click();await id('topbar').waitFor();
  for(const [width,height,px] of []){
   await pg.setViewportSize({width,height});
