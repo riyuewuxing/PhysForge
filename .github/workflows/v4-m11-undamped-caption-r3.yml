@@ -1,0 +1,63 @@
+name: "V4 M11 exact undamped rod caption: single real compact Story6"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m11-undamped-resonance']
+    paths: ['.github/workflows/v4-m11-undamped-caption-r3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-undamped-caption-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify/install runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m11-undamped-host-close
+          path: root-story6-before
+          run-id: '47470509104'
+          github-token: ${{ github.token }}
+      - name: Exact rod legend and unchanged forced/custom counterexamples
+        run: |
+          mkdir -p artifacts/v4-m11-undamped-caption-r3/
+          set -o pipefail
+          pnpm exec vitest run simulations/mech-shm-resonance/undampedPrint.test.ts | tee artifacts/v4-m11-undamped-caption-r3/caption-tests.log
+      - name: Build final caption on exact product, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: One real compact Story 6 initial original only
+        run: |
+          node --check scripts/dot-m11-undamped-caption-r3.mjs
+          node scripts/dot-m11-undamped-caption-r3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-undamped-caption-r3
+          path: artifacts/v4-m11-undamped-caption-r3/
+          if-no-files-found: warn
+          retention-days: 30
