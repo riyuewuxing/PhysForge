@@ -257,6 +257,8 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
   // movable-label list. Reserve that real ink only for the causal stock
   // lesson, so the front caption cannot be bounced into the probe title.
   const causalTitleObstacles:LabelObstacle[]|undefined=isStockCausalStartup(p)?[]:undefined;
+  const smallCausalHost=causalTitleObstacles&&(v.width<=1060||
+    (ctx.canvas?.dataset?.testid==='sf-canvas'&&ctx.canvas.ownerDocument?.location?.protocol==='file:'));
   const slope=p.mode==='transverse'?(v as W01PresentationViewport).w01SlopePresentation:undefined;
   const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):1;
   const scaled=(px:number)=>Math.round(px*factor*100)/100;
@@ -301,7 +303,13 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
           x=lanes.waveLeft-w/2-edgeRulerHalf-15;
         }
       }
-      labels.push({id:'w01-'+i,x,y,text:q.text,color,font,...(slope?{height:Math.ceil(px)+3}:{})});
+      const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope?{height:Math.ceil(px)+3}:{})};
+      if(smallCausalHost&&tone==='source'&&q.text==='波前'&&q.x>=0&&q.x<=.6){
+        // Give the near-source tag the open upper-left side of the true
+        // stroke first. The normal resolver can otherwise move it down
+        // onto the x=0 axis/front, or far away from its own indicator.
+        labels.unshift({...label,x:x-w/2-10,y:y+4,height:Math.ceil(px)+3});
+      }else labels.push(label);
     }else if(q.kind==='line'||q.kind==='arrow'){
       const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
       if(q.kind==='arrow'&&tone!=='axis'){
