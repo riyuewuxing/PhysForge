@@ -1,0 +1,80 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-shm-resonance",
+  "preset": "undamped-resonance",
+  "sourceBase": "408c546caf25ee9f2190e7c4b4385ae0e7ab03c2",
+  "localFinal": "3ced549a44d3bb60701abba305317d996770a225",
+  "hostStoryClock": {
+    "src": "53622a96d5e33d7bd4cfeefc55b9075739a5e601",
+    "run": 47470509104,
+    "artifact": 15911331891,
+    "sha": "f307d7e3808ee4fbd3c9b41c7f92c68827c06a9c43fbb5e5ac30de2512fd0200",
+    "n": 140,
+    "maxLagS": 5.240252676230739e-14,
+    "readoutMaxJ": 0.0004971048366741414,
+    "storyWidth": [
+      1024,
+      1920,
+      3840
+    ],
+    "rodCSS": [
+      133.333333,
+      329.628165,
+      761.748418
+    ],
+    "cardMinCSS": [
+      12,
+      16.457143,
+      30
+    ]
+  },
+  "captionFinal": {
+    "src": "e7c35560b60eb4427b45740c8a974a61bebbed81",
+    "run": 47471018621,
+    "artifact": 15911712967,
+    "sha": "ff0da54d38146d810f469e2753b88586bb3bbd3f8d30bda9168af4ee03f4edc6",
+    "actual": "理想刚性杆 · 无阻受迫摆",
+    "css12plus": true
+  },
+  "rawMotion": {
+    "source": "cdc00e2dd08bc18948ff41d61b4b026469522e82",
+    "run": 47470169298,
+    "artifact": 15911301577,
+    "sha": "a2421fbd33c0aa4bf7500c687a3fae428903bbb298317948c4aa71e28e833dab",
+    "frames": 217,
+    "observedWallS": 8.433,
+    "numericalSamples": 507,
+    "actualMaxThetaRad": 1.08669,
+    "linearMaxThetaRad": 1.04799,
+    "largestDifferenceRad": 0.58158,
+    "energyBalanceJ": 4.395e-11,
+    "heatJ": 0
+  },
+  "nativeOrdinaryFilePrint": {
+    "run": 47470667335,
+    "artifact": 15911742112,
+    "sha": "0dd42c9c85f43d1733c03250c5267e31a46e02c80725fd287f1f95f70480fc0e",
+    "filesScreenWidth": [
+      1024,
+      1280
+    ],
+    "axisMinCSS": 12,
+    "actualZeroNoArc": true,
+    "actualSignedSVGAnglesRad": [
+      0.018898137,
+      -0.095160369
+    ],
+    "maxRelativePixelClearance": 69.023,
+    "actualFileWitnessS": 0.45
+  },
+  "A_G": {
+    "A": "True fixed generated 6/6 at three viewport sizes; real graphical model and card kept in independent unobscured spaces.",
+    "B": "Verified native UI and actual no-damping caption, clean formula/text/card; ordinary narrow and UHD originals observed.",
+    "C": "Ideal linear forced equation has no finite periodic particular solution at this exact zero-damping setting, not a physical assertion of unbounded nonlinear motion; actual 8.433s observation stays finite with zero Q and E−W balance.",
+    "D": "217 distinct original browser animation frames, 140 final true same-clock advancing states, held pause and trusted Step.",
+    "E": "Actual input tests preserve native correct release, layer and user-controlled playback; not a statement about other physics modes.",
+    "F": "Actual native worksheets distinguish initial zero/no arc and true positive/negative angles; only target preset reformatted, five stock and custom negatives checked.",
+    "G": "Real disconnected model files 1024/1280, correct custom-vs-preset state, visible equations, real finite-time movement and zero HTTP; no claim late rod label packaging was byte-identical before the final one-line label correction."
+  },
+  "scope": "Only this educational preset. M11 all six now strict cloud accepted; not final global L3 or hardware/publish."
+}
