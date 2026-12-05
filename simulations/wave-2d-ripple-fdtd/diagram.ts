@@ -77,12 +77,15 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
   }
   return out;
 }
+function stockRefractionInk(p:WaveFdtdParams):boolean{
+  return p.mode==='refraction-prism'&&p.waveSpeed===1&&p.refractiveIndexN===1.75&&p.wavelengthCells===11&&p.amplitude===1;
+}
 export function rippleExport(s:WaveFdtdState,p:WaveFdtdParams):DiagramIR{
   const marks=rippleScene(s,p);
   const primitives=marks.map(({primitive:m}):DiagramPrimitive=>
     !s.geometry.valid&&p.mode==='double-slit'&&m.kind==='text'
       ? {...m,kind:'mathLabel',fontSize:m.y===.69?32:30}
-      : m);
+      : stockRefractionInk(p)&&m.kind==='text'?{...m,kind:'mathLabel',fontSize:m.text.startsWith('二维波动池')?21:16}:m);
   const contours:DiagramPrimitive[]=[];
   if(s.geometry.valid&&s.allFinite&&p.amplitude>0&&s.maxAmplitude>0){
     const levels=[-.7,-.35,.35,.7].map(v=>v*p.amplitude);
@@ -262,7 +265,8 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
       }
     }
   }
-  const growth=singleSlitWideInkGrowth(v,!s.geometry.valid&&p.mode==='double-slit'?'single-slit':p.mode);
+  const measuredLabels=p.mode==='single-slit'||stockRefractionInk(p);
+  const growth=singleSlitWideInkGrowth(v,measuredLabels||!s.geometry.valid&&p.mode==='double-slit'?'single-slit':p.mode);
   const labels:CanvasLabel[]=[];
   // A numbered axis is a rigid coordinate reference, not a floating callout.
   // In single-slit mode the generic collision resolver was shifting only −1
@@ -272,7 +276,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
   let tickFont='',tickInk=0;
   const compactProfileNotes: {text:string; y:number; unit:boolean}[]=[];
   const profileWidth=m.len(profile.maxX-profile.minX);
-  if(p.mode==='single-slit'&&layers.has('screenProfile')&&s.geometry.valid&&tickGap>0&&tickLeft>=0&&tickRight<=v.width){
+  if(measuredLabels&&layers.has('screenProfile')&&s.geometry.valid&&tickGap>0&&tickLeft>=0&&tickRight<=v.width){
     ctx.save();
     for(let px=11+growth;px>=8;px--){
       ctx.font=`${px}px system-ui`;
@@ -288,9 +292,13 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
         axisTicks.push({text:q.text,y:a.y});continue;
       }
       if(tickFont&&profileWidth<100&&(q.text==='y/m'||q.text==='尚未开始平均'||q.text.startsWith('等待 t ≥ '))){
-        const unit=q.text==='y/m';compactProfileNotes.push({text:q.text,y:unit?m.toY(profile.maxY)+11:a.y,unit});continue;
+        const unit=q.text==='y/m';
+        // The measured peak already occupies the first in-box line. Keep the
+        // unit above the profile only in the compact refraction readout.
+        const unitY=m.toY(profile.maxY)+(stockRefractionInk(p)&&s.screenAverageSamples>0?-9:11);
+        compactProfileNotes.push({text:q.text,y:unit?unitY:a.y,unit});continue;
       }
-      labels.push({id:p.mode==='single-slit'&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
+      labels.push({id:measuredLabels&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
         x:a.x,y:a.y,text:q.text,color,font:`${bold?'bold ':''}${px}px system-ui`,...(growth?{height:px+3}:{})});}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.setLineDash(q.dashed?[5,5]:[]);if(q.hatch)ctx.fillRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.setLineDash([]);}
     else if(q.kind==='line'){
@@ -311,7 +319,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
       const rgb=rippleColor((i/47*2-1)*scale,scale,paper),a=m.toScreen(x+i*.042,y+.08);
       ctx.fillStyle='rgb('+rgb.join(',')+')';ctx.fillRect(a.x,a.y,m.len(.043),m.len(.16));
     }
-    if(p.mode==='single-slit'){
+    if(measuredLabels){
       const first=m.toScreen(x,y+.08),last=m.toScreen(x+47*.042,y+.08);
       singleSlitBand={left:first.x,right:last.x+m.len(.043),top:first.y,bottom:first.y+m.len(.16)};
     }else{
@@ -321,7 +329,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
     }
   }
   ctx.globalAlpha=1;
-  if(p.mode==='single-slit')drawSingleSlitCanvasLabels(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'));
+  if(measuredLabels)drawSingleSlitCanvasLabels(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'));
   else resolveAndDrawLabels(ctx,labels,v.width,v.height);
   if(tickFont&&axisTicks.length){
     ctx.font=tickFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=colors.muted;
