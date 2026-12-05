@@ -1,0 +1,92 @@
+{
+  "status": "R1_ACTUAL_EVIDENCE_SAVED_LOCAL_R3_PENDING",
+  "base": "56bc1559b7797e4cc588d99f1ca08f4082ab3e3e",
+  "productDistCandidate": "62e3930f242aa8016bca9348830578e671ce29c5",
+  "dist": 15908001908,
+  "r1": {
+    "source": "227bf83f349560c2b32865c86e4a937709358f91",
+    "run": 47463632187,
+    "artifact": 15907997566,
+    "archive": {
+      "count": 18,
+      "bytes": 6364854,
+      "sha": "453894e6ac97c2bc2d5df21f5b5dd199591829e1f67bd5d207dafa0a9bf8d569",
+      "crc": null
+    }
+  },
+  "r2": {
+    "source": "d1ac3349bd2174ed57a8b638d8388f0e1e36890c",
+    "run": 47464022075,
+    "job": 145496213218,
+    "firstStop": "historical horizontal and incline generic-IR comparators still included exact initial-release newly edited case",
+    "tests": {
+      "passed": 41,
+      "failed": 2
+    },
+    "build": "NOT_REACHED",
+    "browser": "NOT_REACHED",
+    "artifacts": []
+  },
+  "r3": {
+    "source": "4a3715fa85401db0322214cf21524e03f3593751",
+    "run": 47464162590,
+    "ownership": "model-local and narrow tests/probes only",
+    "stage": "root independently verified separate candidate run47463938233 artifact15906993833; no integrated claim here"
+  },
+  "evidence": [
+    {
+      "path": "simulations/mech-spring-separation/evidence/spring-initial-release/r1-before-real-t0-SVG.svg",
+      "sha": "070e1d97d85a65396e495758d1cf75fc0f6eb122",
+      "sha256": "ca19ae666f0e07266aae2895956991e494672377e8989d4be75c0640a77defe2",
+      "len": 7764
+    },
+    {
+      "path": "simulations/mech-spring-separation/evidence/spring-initial-release/r1-before-real-t0-SVG-native.png",
+      "sha": "b219b290b83ba9875cfb2d3f640e2eee5a756c36",
+      "sha256": "4930537d562415508d8468f836e89e481bf6391e7eed4fedeb73977d1e9bed7f",
+      "len": 30982
+    },
+    {
+      "path": "simulations/mech-spring-separation/evidence/spring-initial-release/r1-before-real-free-SVG.svg",
+      "sha": "8c8996404c1d58c06005f57ad4efb17fac5f7611",
+      "sha256": "eb9ce13fc32b362ada84663c66ca16395ca2d0d6b48f3a93a6bd7d1866d0415a",
+      "len": 8764
+    },
+    {
+      "path": "simulations/mech-spring-separation/evidence/spring-initial-release/r1-before-real-free-SVG-native.png",
+      "sha": "81f10c5c4ac12f8b5f6cd96fa7c77e30bded57a7",
+      "sha256": "558c7bb1b181726bd1781ddc901a6b26faf4eadfbf07e15677a4a6c660cac38d",
+      "len": 35110
+    },
+    {
+      "path": "simulations/mech-spring-separation/evidence/spring-initial-release/r1-actual-Story6-m2-hidden-by-formula.png",
+      "sha": "6abde4a9f56ffc4b5922b56569ee9c20dc828263",
+      "sha256": "b71de3300bbac4cba812a220c43a555a0755777b691922c113ba5ae73dc2c6e3",
+      "len": 267464
+    },
+    {
+      "path": "simulations/mech-spring-separation/evidence/spring-initial-release/r1-actual-Story6-m2-offstage.png",
+      "sha": "f12221140328b97c7bf41926ea23f4962b974e33",
+      "sha256": "33b320f4745b7afa69b42e7d0674ec5183ce38d9a69a25be0bee1299d631eeef",
+      "len": 264411
+    },
+    {
+      "path": "simulations/mech-spring-separation/evidence/spring-initial-release/r1-actual-file-positive-gap.png",
+      "sha": "a2df537655088371b16589c919fc0a7b48a7277d",
+      "sha256": "57b0d2408b1bc9c83656d6050c9bd05476eaa5606ff5d5277e0bae987e0b07e4",
+      "len": 166281
+    },
+    {
+      "path": "simulations/mech-spring-separation/evidence/spring-initial-release/r1-actual-user-scene.json",
+      "sha": "5ef0ad5fd0a0aff7b36ff4c0d75c3d37f85ca84d",
+      "sha256": "0b781ef1f9bd162f34cbe20445c24b02256e4dd9a692136f35be55ba239ed1d2",
+      "len": 343
+    },
+    {
+      "path": "simulations/mech-spring-separation/evidence/spring-initial-release/r1-actual-continuous-clock-layout-and-input-report.json",
+      "sha": "083f968e1bf963267c27ce471bf53ce65ab32cec",
+      "sha256": "e0a21919d730bdbfa686a1db26cd4d29285a49057827142847b1f5ff614e4101",
+      "len": 250601
+    }
+  ]
+}
