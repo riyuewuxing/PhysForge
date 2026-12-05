@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
-const base='85d4f6c73c5d49d7c30d0dab63e494a6900420e6',model='exp-mechanics-error-lab',stock='af-heavy-hanger-bend';
+const base='c89760c0034cc66833324b1fcc97c8b67a832bba',model='exp-mechanics-error-lab',stock='af-heavy-hanger-bend';
 const dir=path.resolve('artifacts/v4-dot-x01-heavy-story-host'),f=n=>path.join(dir,n),dist=path.resolve('apps/web/dist');
 const sha=b=>createHash('sha256').update(b).digest('hex'),git=(...q)=>execFileSync('git',q,{encoding:'utf8'}).trim();
 const tid=(p,k)=>p.getByTestId(k);
@@ -90,7 +90,7 @@ async function wait(p,e={}){
 async function start(p){
  await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
  await p.waitForFunction(model=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===model,model);
- await tid(p,'preset-select').selectOption(stock);await wait(p,{m:.04,t:0,offset:0});await settle(p);
+ await tid(p,'preset-select').selectOption(stock);await wait(p,{m:.2,t:0,offset:0});await settle(p);
 }
 async function phase(label,width,height,fn,offline=false){
  const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',acceptDownloads:true,offline});
@@ -151,12 +151,12 @@ async function reading(p,r){
 }
 async function story(p,r){
  await start(p);await openFull(p);await tid(p,'btn-toggle-story').click();
- const hud=tid(p,'story-hud');await hud.getByRole('button',{name:/未满足.*导致.*向下弯曲/}).click();await wait(p,{m:.04,t:0});await settle(p);
+ const hud=tid(p,'story-hud');await hud.getByRole('button',{name:/未满足.*导致.*向下弯曲/}).click();await wait(p,{m:.2,t:0});await settle(p);
  r.progress=(await tid(p,'story-progress').innerText()).trim();assert.equal(r.progress,'3/4');
  r.initial=await shot(p,'actual-Story3-'+p.viewportSize().width+'.png');save();
  const raw=r.initial.snapshot.paint,paper=raw.paper;
- const summary=raw.labels.filter(x=>x.t.startsWith('a 真/逐差='));
- const caption=raw.labels.filter(x=>x.t.startsWith('预先正向运动 · 恒阻力'));
+ const summary=raw.labels.filter(x=>x.t.startsWith('精确 a=F/(M+F/g)'));
+ const caption=raw.labels.filter(x=>x.t.startsWith('预先正向 · 50 Hz'));
  r.paperLegibility={paper,summary,caption,summaryToPaper:paper[1]-summary[0]?.rect[3],captionToPaper:paper[1]-caption[0]?.rect[3]};
  assert.ok(summary.length===1&&caption.length===1&&summary[0].t.includes('F/(M+F/g)')&&summary[0].t.includes('OLS')&&summary[0].t.includes('m≪M'),'separate finite mass curve, small mass asymptote and six-point OLS');
  assert.ok(summary[0].rect[3]+3<=caption[0].rect[1]&&r.paperLegibility.captionToPaper>=4,'both rows clear each other and the true white paper tape');

@@ -35,10 +35,14 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts"
           install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
           fc-cache -f
-      - name: Seal exact Pages once, do not publish
-        env:
-          VITE_BASE_PATH: /PhysForge/
-        run: pnpm --filter @physforge/web build
+      - name: Verify exact native production scope
+        run: git diff --quiet "c89760c0034cc66833324b1fcc97c8b67a832bba" HEAD -- apps packages simulations
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-heavy-hanger-story-sealed
+          path: apps/web/dist
+          run-id: '47475230298'
+          github-token: ${{ github.token }}
       - name: Observe true native deck, active-tape brackets, ruler and actual worksheet
         run: |
           node --check scripts/dot-x01-heavy-story-host.mjs
@@ -50,10 +54,3 @@ jobs:
           path: artifacts/v4-dot-x01-heavy-story-host/
           if-no-files-found: warn
           retention-days: 30
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: v4-x01-heavy-hanger-story-sealed
-          path: apps/web/dist/
-          if-no-files-found: ignore
-          retention-days: 15
