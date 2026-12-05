@@ -99,6 +99,9 @@ function initialView(p:AcGeneratorParams,v:{width:number;height:number}){
   const q=fitGeneratorViewport(p,full,{left:26,right:v.width-26,top:24,bottom:v.height-24})??full;
   return {scale:q.scale,offsetRatioX:q.offsetX/v.width,offsetRatioY:q.offsetY/v.height};
 }
+const isStockSyntheticClassroom=(p:AcGeneratorParams):boolean=>p.turnsN===10&&p.magneticB===.5&&p.coilAreaS===.2&&p.freqHz===2&&p.loadR===10&&
+      ((p.waveform==='duty-square'&&p.dcOffsetV===0)||(p.waveform==='dc-plus-sine'&&p.dcOffsetV===10&&p.dutyCycleD===.5)||
+       (p.waveform==='sawtooth'&&p.dcOffsetV===0&&p.dutyCycleD===.5));
 const waveName:Record<AcGeneratorParams['waveform'],string>={
   sine:'正弦交流', 'half-wave':'理想半波整流','full-wave':'理想全波整流',
   'duty-square':'独立脉冲波','sawtooth':'独立锯齿波','dc-plus-sine':'独立 DC + AC 波'
@@ -150,7 +153,7 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       {kind:'line',x1:g.left,y1:powerBase+powerHeight*s.pAvgW/pScale(s,p),x2:g.right,y2:powerBase+powerHeight*s.pAvgW/pScale(s,p),dashed:true},
       {kind:'text',x:(g.left+g.right)/2,y:1.08,text:waveName[p.waveform]+(p.waveform==='half-wave'?' · u = max(0, e) · u/V':' · u/V'),align:'middle'},
       {kind:'text',x:(g.left+g.right)/2,y:-.12,text:'p/W · 虚线平均功率',align:'middle'},
-      {kind:'mathLabel',x:g.left,y:.95,text:isGeneratorLoad(p)?'Uᵣₘₛ = '+s.uRmsV.toFixed(2)+' V':'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V'},
+      {kind:'mathLabel',x:g.left,y:.95,text:isGeneratorLoad(p)||isStockSyntheticClassroom(p)?'Uᵣₘₛ = '+s.uRmsV.toFixed(2)+' V':'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V'},
       {kind:'text',x:g.right,y:-.95,text:p.freqHz>0?'t/T = 1':'静止恒值',align:'end'}
     ];
     for(const seg of waveformSegments(s,p)){
@@ -168,9 +171,7 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
     const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',
       blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24',rose=paper?'#be123c':'#f472b6',labels:CanvasLabel[]=[];
     // Scale CSS ink for signed generator stock and exact synthetic classroom controls without changing graph geometry.
-    const stockSyntheticInk=p.turnsN===10&&p.magneticB===.5&&p.coilAreaS===.2&&p.freqHz===2&&p.loadR===10&&
-      ((p.waveform==='duty-square'&&p.dcOffsetV===0)||(p.waveform==='dc-plus-sine'&&p.dcOffsetV===10&&p.dutyCycleD===.5)||
-       (p.waveform==='sawtooth'&&p.dcOffsetV===0&&p.dutyCycleD===.5));
+    const stockSyntheticInk=isStockSyntheticClassroom(p);
     const calculatedBoost=isGeneratorLoad(p)||stockSyntheticInk?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
     // The inner canvas of the real UHD classroom is shorter than the screen.
     // Keep its last three synthetic axis marks at 20 CSS px while leaving

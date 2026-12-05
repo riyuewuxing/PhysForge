@@ -69,7 +69,10 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   const isolated={...stock,waveform:'sawtooth' as const};
   const non=plugin.exportDiagramIR?.(fixture(isolated,0),isolated);
   expect(non?.primitives.filter(p=>p.kind==='polyline').map(p=>p.points.length)).toEqual([81,81]);
-  expect(non?.primitives.find(p=>p.kind==='mathLabel')).toEqual({kind:'mathLabel',x:-2.25,y:.95,text:'U_{\\rm rms}=7.26\\,\\mathrm V'});
+  expect(non?.primitives.find(p=>p.kind==='mathLabel')).toEqual({kind:'mathLabel',x:-2.25,y:.95,text:'Uᵣₘₛ = 7.26 V'});
+  const altered={...isolated,freqHz:3};
+  const other=plugin.exportDiagramIR?.(fixture(altered,0),altered);
+  expect(other?.primitives.find(p=>p.kind==='mathLabel')).toMatchObject({text:expect.stringContaining('U_{\\rm rms}=')});
  });
 
 });
