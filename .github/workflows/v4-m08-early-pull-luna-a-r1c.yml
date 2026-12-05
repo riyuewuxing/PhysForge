@@ -1,0 +1,54 @@
+name: "V4 M08 early pull: native controls and file on exact sealed dist"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m08-external-pull-early-sep']
+    paths: ['.github/workflows/v4-m08-early-pull-luna-a-r1c.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m08-early-pull-native-r1c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m08-early-pull-exact-dist-r1
+          path: apps/web/dist/
+          run-id: '47459509019'
+          github-token: ${{ github.token }}
+      - name: Read trusted numeric controls, actual worksheets and file origin, no Story replay
+        run: |
+          node --check scripts/dot-m08-early-pull-r1c-native.mjs
+          node scripts/dot-m08-early-pull-r1c-native.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-early-pull-native-r1c
+          path: artifacts/v4-m08-early-pull-native-r1c/
+          if-no-files-found: warn
+          retention-days: 30
