@@ -1474,3 +1474,8 @@ input[type="range"].pf-slider::-moz-range-thumb {
   background:#82e6f0; border-color:#a0f5fa; box-shadow:0 0 10px rgba(84,184,198,.55);
 }
 [data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-moz-range-progress {background:#54b8c6;}
+
+/* M11 formulas may wrap at KaTeX semantic breakpoints instead of hiding their tails. */
+[data-model-id="mech-shm-resonance"] .pf-katex-row .katex {
+  white-space: normal;
+}
