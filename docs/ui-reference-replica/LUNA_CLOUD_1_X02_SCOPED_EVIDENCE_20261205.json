@@ -1,0 +1,189 @@
+{
+  "model": "exp-electrical-error-lab (X02)",
+  "product": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "sharedWebDistArtifact": 15940551496,
+  "scopedPhase": "Transferred original browser artifacts, exact two circuit wiring interventions, half bias, bulb, actual caliper/micrometer operation and two reset semantics.",
+  "owner": "CL1 / Luna",
+  "online": [
+    {
+      "id": 15941103769,
+      "run": 47540707920,
+      "zip": "13d7ac5eec26a33a36ddd39d75a6ac0e39323f74d7132dfa39693beacd1a6fc8",
+      "manifest": "dab611aa65ebab0d1b82201584f55bec3f0eb57e58cc42edf49eb68c20185d4d",
+      "zipCrcVerified": true,
+      "allReferencedSHA256Verified": true,
+      "consideredRows": 10,
+      "rawPng": 27,
+      "actualRenderedStates": 0,
+      "actualSvg": [
+        {
+          "file": "X02-emf-voltmeter-across-source-hd--native.svg",
+          "sha256": "4418247575e3505c8552b991b3fb018d2121f66fc4c7b1ab9d147695ba168c8a"
+        },
+        {
+          "file": "X02-caliper-micrometer-drill-hd--native.svg",
+          "sha256": "57c00bd171471f2d642b07121e95f78a729ce8f1f0363000ffaeff9079454c8e"
+        }
+      ],
+      "standalone": null,
+      "firstRunFailedChecks": [
+        {
+          "case": "X02-caliper-micrometer-drill-hd",
+          "issues": [
+            "actual-pointer-drags: AssertionError [ERR_ASSERTION]: expected 12.991, got 23.46, relative tolerance 1e-8"
+          ]
+        }
+      ]
+    }
+  ],
+  "offline": [
+    {
+      "id": 15941253396,
+      "run": 47540707920,
+      "zip": "c92bae6a69f5b55647aa8d77aa21cbea6f2b0df8f7b1e5008d977f5bacffe296",
+      "manifest": "e2206354878f82b0134765066efc186c12c9e26d095c6d610896e5c5b07ed93b",
+      "zipCrcVerified": true,
+      "allReferencedSHA256Verified": true,
+      "consideredRows": 1,
+      "rawPng": 2,
+      "actualRenderedStates": 0,
+      "actualSvg": [],
+      "standalone": {
+        "file": "exp-electrical-error-lab.html",
+        "bytes": 2161433,
+        "gzip": 1166220,
+        "sha256": "e77e29ba6dd272c8104d18ae9725b9c8c33ff5b56c6eab1782165e4a4d03ec1a"
+      },
+      "firstRunFailedChecks": []
+    }
+  ],
+  "exactInitialWorkflowCommit": "6c5849756df66fabc9a2e9c8408ce5edf55f4803",
+  "exactFollowupWorkflowCommit": "7c3ee5e7adc784dcc0ee5ac0f5ee60f58e75c1d7",
+  "initialRedDisposition": "Both instrument mouse drags passed, but the first dedicated job expected the calibrated non-stock state after selecting the stock preset. Preserve that run's error. Recheck tests calibrated restore with actual slider controls and separately verifies real stock restore and invariants. No product edit.",
+  "focus": {
+    "run": 47540958581,
+    "id": 15940664440,
+    "zipCRC": "PASS",
+    "allReferencedSHA256": "PASS",
+    "key": "X02-caliper-micrometer-drill-hd",
+    "checks": {
+      "stock-actual": "PASS",
+      "actual-pointer-drags": "PASS",
+      "instrument-restore-and-drag": "PASS",
+      "real-layer-and-camera": "PASS",
+      "stock-story-nav": "PASS"
+    },
+    "errors": [],
+    "handles": [
+      {
+        "k": "caliperHandle",
+        "realPointer": [
+          347.4359488,
+          260.959968
+        ],
+        "sourceMm": 12.991,
+        "targetMm": 15.4,
+        "readout": {
+          "requested": [
+            15.4,
+            5.996
+          ],
+          "readout": [
+            15.4,
+            6
+          ],
+          "caliperDivisions": 50
+        }
+      },
+      {
+        "k": "microHandle",
+        "realPointer": [
+          353.8302688,
+          478.366848
+        ],
+        "sourceMm": 5.996,
+        "targetMm": 8.4,
+        "readout": {
+          "requested": [
+            15.4,
+            8.4
+          ],
+          "readout": [
+            15.4,
+            8.4
+          ],
+          "caliperDivisions": 50
+        }
+      }
+    ],
+    "restoreCalibrated": {
+      "requested": [
+        12.991,
+        5.996
+      ],
+      "readout": [
+        13,
+        6
+      ],
+      "caliperDivisions": 50
+    },
+    "restoreStock": {
+      "requested": [
+        23.46,
+        5.73
+      ],
+      "readout": [
+        23.46,
+        5.73
+      ],
+      "caliperDivisions": 50
+    },
+    "cameraManual": "112%",
+    "story": {
+      "first": "1/4",
+      "second": "2/4",
+      "caption": "半偏法测电流表内阻 R_g（严格偏小且随电源电压 E 增大趋近真值）"
+    },
+    "layer": {
+      "name": "MNA 误差曲线 / 刻度尺视图",
+      "before": "4e569ca2aa9d324a1625d8cdf8ae5d03b226bdd08c363b0186982b420b8a0770",
+      "off": "b6a1189ae4bf295fae8541a45072ca8bb859901856f77305b8eb4159b34960f4",
+      "restored": "4e569ca2aa9d324a1625d8cdf8ae5d03b226bdd08c363b0186982b420b8a0770"
+    },
+    "zipSha": "430e373ddf32c53969f884d25b126a9a7033fa4f6f9c3463dcffe99b45955df2",
+    "manifest": "db27dbe698cc5502d4450b21eb0e7b00355ede91cb44414b28862f6a70ff2319",
+    "images": 6,
+    "frames": 0,
+    "detectedTests": [
+      {
+        "file": "exp-electrical-error-lab/engine.test.ts",
+        "tests": 19,
+        "status": "passed"
+      },
+      {
+        "file": "exp-electrical-error-lab/parallel-luna-reference.test.ts",
+        "tests": 2,
+        "status": "passed"
+      },
+      {
+        "file": "thermo-cycles-kinetic-md/classroomLabels.test.ts",
+        "tests": 8,
+        "status": "passed"
+      },
+      {
+        "file": "thermo-cycles-kinetic-md/engine.test.ts",
+        "tests": 18,
+        "status": "passed"
+      }
+    ]
+  },
+  "coverage": {
+    "A": "All four stock presets have actual 1280 workbench and direct speech with observable real circuit/scale/control response.",
+    "B": "Calculated compact/phone/QHD/UHD/projector high-risk selections; no actual hardware claims and no exhaustive viewport Cartesian product.",
+    "C": "Independent MNA-relevant terminal equations, finite meter loading, half deflection, nonlinear bulb load/current splitting, and real quantization from observed inputs. No fictitious electrical dynamics.",
+    "D": "Analytic/discrete measurement lesson, not a real clock-driven circuit process. Native midpoint inputs and real pointer drag before/after saved.",
+    "E": "Representative original pages checked: two actual circuits, wide classroom meters and phone. Phone instrument drawing and scale lettering small and title elides; send to Sol, no global strict.",
+    "F": "Real calibrated stock and non-stock restore, both brushless pointer handles, actual layer pixels, camera zoom 112%→100%, first two Story beats and native/true standalone exports.",
+    "G": "No physics, framework, end-device or algorithm edits."
+  }
+}

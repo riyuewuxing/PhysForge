@@ -4,7 +4,7 @@
   "branch": "assist/v4-cloud-luna-1-integrated-evidence",
   "task_id": "PF-V4-CL1-EVIDENCE-02",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:13:48Z",
+  "updated_at_utc": "2026-12-05T16:17:57Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "last_evidence": [
     {
@@ -104,6 +104,16 @@
         15941237519,
         15940429944
       ]
+    },
+    {
+      "model": "X02",
+      "path": "docs/ui-reference-replica/LUNA_CLOUD_1_X02_SCOPED_EVIDENCE_20261205.json",
+      "run": 47540707920,
+      "focusedRun": 47540958581,
+      "initialAssets": [
+        15941103769,
+        15941253396
+      ]
     }
   ],
   "completed": [
@@ -114,13 +124,13 @@
     "N02 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
     "O01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
     "S01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
-    "CL1 scoped N01/N02/O01/S01 portability gap documented and visual blockers passed to Sol, accurate separate targeted recheck and original failures preserved."
+    "CL1 scoped N01/N02/O01/S01 portability gap documented and visual blockers passed to Sol, accurate separate targeted recheck and original failures preserved.",
+    "X02 scoped actual controls/rendering evidence and transfer completed."
   ],
   "remaining": [
-    "X02 measurement and true pointer evidence, T02 P–V leg/oracle and MD actual timestamps, scope matrix or repairs as appropriate.",
-    "N02/S01 shared speech lane visual defects held for Sol only; no strict ledger change."
+    "Persist final night-shift handoff and pass proven visual issues to Sol. Strict, full display combinations and hardware remain separate."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Read real X02/T02 public-runner jobs against the same sealed candidate while preserving the scoped CL1 handoff."
+  "next_action": "Save STOPPED after verifying exact branch diff and evidence index."
 }
