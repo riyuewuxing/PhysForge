@@ -1,0 +1,4773 @@
+{
+  "model": "em-ac-generator-rms",
+  "preset": "half-wave-rectifier-rms",
+  "product": "f6b3ff6501e1698f9e846bb5d4835f8e253a131c",
+  "source": "c0a5fda7555b86ab7ff0c46239afa25b152dd804",
+  "scope": "web",
+  "build": {
+    "source": "f6b3ff6501e1698f9e846bb5d4835f8e253a131c",
+    "harness": "c0a5fda7555b86ab7ff0c46239afa25b152dd804",
+    "run": "47455623019",
+    "files": 646,
+    "indexSha256": "921fd71d58927fc0127073e280e52e937a34ce6a0d800cce23ea5110afb58abe",
+    "distSha256": "755c88e734418631fdeb2b65f362f01d0bba4582d5a0c6d35ae648c07fd48e2b"
+  },
+  "phase": {
+    "native-held-real-polarity-contrast": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW",
+    "two-actual-unit-axis-modes": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW",
+    "actual-held-layer-restoration": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW",
+    "actual-held-coil-reference": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW",
+    "actual-stock-worksheet": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW",
+    "actual-load-resistance-control": "RED",
+    "affected-UHD-two-view-caption-only": "SCOPED_ASSERTED_PENDING_ORIGINAL_REVIEW"
+  },
+  "red": [
+    {
+      "name": "actual-load-resistance-control",
+      "error": "page.waitForFunction: Timeout 7000ms exceeded.\n    at tuneR (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e07-half-wave-native.mjs:296:10)\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e07-half-wave-native.mjs:35:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e07-half-wave-native.mjs:385:18"
+    }
+  ],
+  "holds": [
+    {
+      "kind": "actual half-wave coil reference overlaps shared host",
+      "file": "04-real-coil-frame-held-negative-e.png",
+      "contacts": [
+        {
+          "k": "voltage",
+          "via": "right-control-panel",
+          "area": 10405.161474219984
+        },
+        {
+          "k": "heat",
+          "via": "right-control-panel",
+          "area": 13584.51636912053
+        },
+        {
+          "k": "理想半波整流 · 负载",
+          "via": "right-control-panel",
+          "area": 649.6205703883461
+        },
+        {
+          "k": "u / V · 0–12.6 · Urms=6.28",
+          "via": "right-control-panel",
+          "area": 494.3009751403197
+        },
+        {
+          "k": "p / W · 0–15.8 · Pavg=3.95",
+          "via": "right-control-panel",
+          "area": 672.1695293537596
+        },
+        {
+          "k": "t/T · 源 T=0.50 s · Tᵤ=T",
+          "via": "right-control-panel",
+          "area": 390.15589018886294
+        }
+      ]
+    }
+  ],
+  "images": {
+    "01-real-positive-half-load-conducting.png": {
+      "sha256": "d32bfdd3c7f6ef1211ca02da8c85b9c0cac048e8a0f1e2baaf878c24cc470776",
+      "bytes": 445122,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "native original viewport"
+    },
+    "02-real-negative-half-load-cutoff.png": {
+      "sha256": "727119988ca43804aaddc17bb8c73c6198e510e6bb369fd81232edbcd211ade8",
+      "bytes": 442547,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "native original viewport"
+    },
+    "03-shared-native-e-versus-load.png": {
+      "sha256": "087736588fafe65be10673bd71bbef645f42f10382e8ebc134e7c696d13e6300",
+      "bytes": 440486,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "native original viewport"
+    },
+    "03-separate-native-e-versus-load.png": {
+      "sha256": "e9e37c0c4642f5fb0643f8acad30b6bb0946eb2d87afbc08f155e81807cad808",
+      "bytes": 444767,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "native original viewport"
+    },
+    "layer-curves-off.png": {
+      "sha256": "a66b6edda8c91e6100f4fb582cb9046d0c255124ddc11b4445042549a99d0795",
+      "bytes": 436598,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "native original viewport"
+    },
+    "layer-coil-off.png": {
+      "sha256": "e142294bd78a0d06552029bf0c7567df82d0f28ac289fbbe57dae5100abbaf44",
+      "bytes": 438218,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "native original viewport"
+    },
+    "04-real-coil-frame-held-negative-e.png": {
+      "sha256": "b8f8242a7c0c53c599ef0c884e09f0a60b583d93fd8463fb39348515dc9fc636",
+      "bytes": 453581,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "native original viewport"
+    },
+    "05-actual-readable-half-wave-SVG-preview.png": {
+      "sha256": "6a8c53c4719f690e0fea9c535ccc62fa3977982c058abd729f97e6be53794c3f",
+      "bytes": 15206,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "native locator capture"
+    },
+    "stopped-actual-load-resistance-control.png": {
+      "sha256": "7fe49df7b17ea488d0f08dd5b6c651ca10462f71c05f656935b3b6c260b4be15",
+      "bytes": 443926,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "kind": "native original viewport"
+    },
+    "4K-workbench-actual-half-wave.png": {
+      "sha256": "c5812705898af5499b5d3f6296b1bf3465dee993e5479302e2d36857ff8c7e9b",
+      "bytes": 2080564,
+      "viewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "kind": "native original viewport"
+    },
+    "4K-direct-actual-half-wave.png": {
+      "sha256": "bc6fe763d9ff2ba1279eb08cafc5e4f1c9925e5c4eecc4bf726bb154a2e141ed",
+      "bytes": 1902129,
+      "viewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "kind": "native original viewport"
+    }
+  },
+  "errors": [],
+  "requests": [],
+  "browser": "159.0.8154.6",
+  "witness": {
+    "initial": {
+      "t": 0,
+      "waveform": "half-wave",
+      "freqHz": 2,
+      "dutyCycleD": 0.5,
+      "loadR": 10,
+      "fluxWb": 0.1,
+      "fluxLinkageWbTurn": 1,
+      "sourceEmfV": 0,
+      "uInstV": 0,
+      "uRmsV": 6.283185307179585,
+      "uPeakV": 12.566370614359172,
+      "loadPeakAbsV": 12.566370614359172,
+      "currentA": 0,
+      "pInstW": 0,
+      "pAvgW": 3.947841760435742,
+      "jouleHeatJ": 0,
+      "referencePhase": 0
+    },
+    "on": {
+      "data": {
+        "t": 0.11666666666666665,
+        "waveform": "half-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": 0.010452846326765368,
+        "fluxLinkageWbTurn": 0.10452846326765368,
+        "sourceEmfV": 12.497530721292657,
+        "uInstV": 12.497530721292657,
+        "uRmsV": 6.283185307179585,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 1.2497530721292658,
+        "pInstW": 15.618827412965377,
+        "pAvgW": 3.947841760435742,
+        "jouleHeatJ": 0.8558456933881561,
+        "referencePhase": 0.2333333333333333
+      },
+      "labels": {
+        "uInstV": "12.498 V",
+        "uRmsV": "6.283 V",
+        "currentA": "1.250 A",
+        "sourceEmfV": "12.498 V",
+        "fluxWb": "0.010 Wb",
+        "pInstW": "15.619 W",
+        "pAvgW": "3.948 W",
+        "jouleHeatJ": "0.856 J"
+      },
+      "times": {
+        "tCanvas": 0.11666666666666665,
+        "tReadout": 0.11666666666666665,
+        "tScope": 0.11666666666666665
+      },
+      "actual": "01-real-positive-half-load-conducting.png",
+      "facts": {
+        "ppm": 164.4660194174757,
+        "body": {
+          "coil": [
+            159.24430681693434,
+            176.33300970873785,
+            316.58093590151225,
+            347.3776699029126
+          ],
+          "voltage": [
+            489.54563106796104,
+            122.05922330097088,
+            884.2640776699027,
+            181.26699029126212
+          ],
+          "heat": [
+            489.54563106796104,
+            312.8398058252427,
+            884.2640776699027,
+            390.13883495145626
+          ]
+        },
+        "labels": [
+          {
+            "s": "B →  ·  线圈斜投影",
+            "anchor": {
+              "x": 237.9126213592233,
+              "y": 110.54660194174755
+            },
+            "font": "13px sans-serif",
+            "color": "#38bdf8",
+            "box": [
+              184.3830803435983,
+              103.12472694174755,
+              292.4421623748483,
+              116.12472694174755
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "源 e = 12.50 V",
+            "anchor": {
+              "x": 237.9126213592233,
+              "y": 391.783495145631
+            },
+            "font": "13px sans-serif",
+            "color": "#fbbf24",
+            "box": [
+              196.1767815154733,
+              384.36162014563104,
+              279.9775627654733,
+              397.361620145631
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "θ=84° · Φ=0.010 Wb",
+            "anchor": {
+              "x": 237.9126213592233,
+              "y": 74.36407766990294
+            },
+            "font": "13px sans-serif",
+            "color": "#94a3b8",
+            "box": [
+              178.0923088592233,
+              68.94220266990294,
+              297.5029533904733,
+              77.94220266990294
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "理想半波整流 · 负载",
+            "anchor": {
+              "x": 686.904854368932,
+              "y": 51.3388349514563
+            },
+            "font": "bold 14px sans-serif",
+            "color": "#e2e8f0",
+            "box": [
+              623.684151243932,
+              42.198209951456306,
+              749.125557493932,
+              58.1982099514563
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "u / V · 0–12.6 · Urms=6.28",
+            "anchor": {
+              "x": 686.904854368932,
+              "y": 94.1
+            },
+            "font": "13px sans-serif",
+            "color": "#38bdf8",
+            "box": [
+              610.133125853307,
+              88.678125,
+              763.446602415807,
+              97.678125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "p / W · 0–15.8 · Pavg=3.95",
+            "anchor": {
+              "x": 686.904854368932,
+              "y": 281.5912621359223
+            },
+            "font": "13px sans-serif",
+            "color": "#f472b6",
+            "box": [
+              609.041328978307,
+              276.1693871359223,
+              764.538399290807,
+              288.1693871359223
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "t/T · 源 T=0.50 s · Tᵤ=T",
+            "anchor": {
+              "x": 686.904854368932,
+              "y": 439.478640776699
+            },
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "box": [
+              630.097481322057,
+              433.509890776699,
+              743.992989134557,
+              444.509890776699
+            ],
+            "maxWidth": null
+          }
+        ],
+        "barCollisions": [],
+        "ph": 0.2333333333333333,
+        "dots": [
+          {
+            "x": 581.6466019417475,
+            "y": 122.3835696435546,
+            "fill": "#38bdf8",
+            "r": 4
+          },
+          {
+            "x": 581.6466019417475,
+            "y": 313.68439044892034,
+            "fill": "#f472b6",
+            "r": 4
+          }
+        ],
+        "curveCounts": [
+          [
+            81,
+            81
+          ],
+          [
+            81,
+            81
+          ]
+        ],
+        "nativeAreaPixels2": 7627.838175134309,
+        "averageAreaPixels2": 7627.838175134314,
+        "actualCamera": {
+          "bounds": {
+            "minX": -2.55,
+            "maxX": 2.6,
+            "minY": -1.2,
+            "maxY": 1.18
+          },
+          "width": 1232,
+          "height": 672,
+          "scale": 1.019754584681769,
+          "offsetX": -78.01165048543692,
+          "offsetY": -74.14466019417478,
+          "safe": {
+            "left": 30,
+            "right": 931,
+            "top": 28,
+            "bottom": 499
+          },
+          "stockStory": false,
+          "automatic": true
+        }
+      }
+    },
+    "shortTrace": {
+      "trace": [
+        {
+          "s": {
+            "t": 0.12083333333333332,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": 0.005233595624294397,
+            "fluxLinkageWbTurn": 0.05233595624294397,
+            "sourceEmfV": 12.549148840171048,
+            "uInstV": 12.549148840171048,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2549148840171047,
+            "pInstW": 15.748113661276637,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 0.921223173542702,
+            "referencePhase": 0.24166666666666664
+          },
+          "wall": 1147.1999999999825,
+          "dots": [
+            {
+              "x": 584.935922330097,
+              "y": 122.14036548789036,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 584.935922330097,
+              "y": 313.0515319099849,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.12916666666666665,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.0052335956242943625,
+            "fluxLinkageWbTurn": -0.052335956242943626,
+            "sourceEmfV": 12.549148840171048,
+            "uInstV": 12.549148840171048,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2549148840171047,
+            "pInstW": 15.748113661276637,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.0526977066751693,
+            "referencePhase": 0.2583333333333333
+          },
+          "wall": 1163.6999999999825,
+          "dots": [
+            {
+              "x": 591.514563106796,
+              "y": 122.14036548789036,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 591.514563106796,
+              "y": 313.0515319099849,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.1416666666666667,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.02079116908177596,
+            "fluxLinkageWbTurn": -0.2079116908177596,
+            "sourceEmfV": 12.291765266367223,
+            "uInstV": 12.291765266367223,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.2291765266367223,
+            "pInstW": 15.10874933634717,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.246335250440065,
+            "referencePhase": 0.2833333333333334
+          },
+          "wall": 1181,
+          "dots": [
+            {
+              "x": 601.3825242718447,
+              "y": 123.35305506490252,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 601.3825242718447,
+              "y": 316.18123191913173,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.15000000000000005,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.030901699437494802,
+            "fluxLinkageWbTurn": -0.309016994374948,
+            "sourceEmfV": 11.951328658966222,
+            "uInstV": 11.951328658966222,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.1951328658966223,
+            "pInstW": 14.283425671462737,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.3690107111797694,
+            "referencePhase": 0.3000000000000001
+          },
+          "wall": 1198.0999999999767,
+          "dots": [
+            {
+              "x": 607.9611650485436,
+              "y": 124.95705767986053,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 607.9611650485436,
+              "y": 320.2212062824541,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.1583333333333334,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.04067366430758011,
+            "fluxLinkageWbTurn": -0.40673664307580115,
+            "sourceEmfV": 11.479950793801278,
+            "uInstV": 11.479950793801278,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.1479950793801277,
+            "pInstW": 13.178927022809859,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.4836157232319578,
+            "referencePhase": 0.3166666666666668
+          },
+          "wall": 1213.7999999999884,
+          "dots": [
+            {
+              "x": 614.5398058252426,
+              "y": 127.17800370012007,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 614.5398058252426,
+              "y": 325.62774727326234,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.16666666666666677,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.0500000000000001,
+            "fluxLinkageWbTurn": -0.500000000000001,
+            "sourceEmfV": 10.882796185405299,
+            "uInstV": 10.882796185405299,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.08827961854053,
+            "pInstW": 11.843525281307212,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.588017158113715,
+            "referencePhase": 0.33333333333333354
+          },
+          "wall": 1230.5,
+          "dots": [
+            {
+              "x": 621.1184466019417,
+              "y": 129.99155997632025,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 621.1184466019417,
+              "y": 332.1645631067962,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.17083333333333345,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.05446390350150283,
+            "fluxLinkageWbTurn": -0.5446390350150283,
+            "sourceEmfV": 10.539045180157284,
+            "uInstV": 10.539045180157284,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 1.0539045180157285,
+            "pInstW": 11.107147330939648,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.635844704660579,
+            "referencePhase": 0.3416666666666669
+          },
+          "wall": 1247.0999999999767,
+          "dots": [
+            {
+              "x": 624.4077669902913,
+              "y": 131.61117872273428,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 624.4077669902913,
+              "y": 335.7691465784423,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.1833333333333335,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.06691306063588597,
+            "fluxLinkageWbTurn": -0.6691306063588597,
+            "sourceEmfV": 9.338633297092187,
+            "uInstV": 9.338633297092187,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0.9338633297092187,
+            "pInstW": 8.721007185755889,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.7599802468587569,
+            "referencePhase": 0.366666666666667
+          },
+          "wall": 1263.7999999999884,
+          "dots": [
+            {
+              "x": 634.2757281553398,
+              "y": 137.26704462435598,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 634.2757281553398,
+              "y": 347.4493460250273,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.19166666666666685,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.07431448254773956,
+            "fluxLinkageWbTurn": -0.7431448254773956,
+            "sourceEmfV": 8.408543188916273,
+            "uInstV": 8.408543188916273,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0.8408543188916273,
+            "pInstW": 7.070359855987024,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.8257776095326856,
+            "referencePhase": 0.3833333333333337
+          },
+          "wall": 1280.3999999999942,
+          "dots": [
+            {
+              "x": 640.8543689320389,
+              "y": 141.64926126389463,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 640.8543689320389,
+              "y": 355.52929475167196,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.2000000000000002,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.0809016994374949,
+            "fluxLinkageWbTurn": -0.809016994374949,
+            "sourceEmfV": 7.3863273219618,
+            "uInstV": 7.3863273219618,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0.73863273219618,
+            "pInstW": 5.455783130715938,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.8779199206484538,
+            "referencePhase": 0.4000000000000004
+          },
+          "wall": 1297,
+          "dots": [
+            {
+              "x": 647.4330097087379,
+              "y": 146.46553803319995,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 647.4330097087379,
+              "y": 363.4326772126917,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.20833333333333356,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.086602540378444,
+            "fluxLinkageWbTurn": -0.86602540378444,
+            "sourceEmfV": 6.283185307179557,
+            "uInstV": 6.283185307179557,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0.6283185307179557,
+            "pInstW": 3.9478417604357063,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9170039714833598,
+            "referencePhase": 0.41666666666666713
+          },
+          "wall": 1313.7999999999884,
+          "dots": [
+            {
+              "x": 654.011650485437,
+              "y": 151.66310679611664,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 654.011650485437,
+              "y": 370.81407766990304,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.21666666666666692,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.09135454576426022,
+            "fluxLinkageWbTurn": -0.9135454576426022,
+            "sourceEmfV": 5.111203399330793,
+            "uInstV": 5.111203399330793,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0.5111203399330793,
+            "pInstW": 2.612440018933065,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9441972619494607,
+            "referencePhase": 0.43333333333333385
+          },
+          "wall": 1330.1999999999825,
+          "dots": [
+            {
+              "x": 660.590291262136,
+              "y": 157.18502190161706,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 660.590291262136,
+              "y": 377.35089350343685,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.22500000000000028,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.09510565162951547,
+            "fluxLinkageWbTurn": -0.9510565162951546,
+            "sourceEmfV": 3.8832220774508923,
+            "uInstV": 3.8832220774508923,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0.38832220774508924,
+            "pInstW": 1.5079413702802023,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9611869752451303,
+            "referencePhase": 0.45000000000000057
+          },
+          "wall": 1347,
+          "dots": [
+            {
+              "x": 667.1689320388351,
+              "y": 162.97078409227026,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 667.1689320388351,
+              "y": 382.75743449424505,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.22916666666666696,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.09659258262890692,
+            "fluxLinkageWbTurn": -0.9659258262890692,
+            "sourceEmfV": 3.2524160428127726,
+            "uInstV": 3.2524160428127726,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0.32524160428127724,
+            "pInstW": 1.0578210115545894,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9665071062125385,
+            "referencePhase": 0.4583333333333339
+          },
+          "wall": 1363.5999999999767,
+          "dots": [
+            {
+              "x": 670.4582524271847,
+              "y": 165.9428925761826,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 670.4582524271847,
+              "y": 384.96078184393673,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.241666666666667,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.09945218953682738,
+            "fluxLinkageWbTurn": -0.9945218953682738,
+            "sourceEmfV": 1.3135434091707106,
+            "uInstV": 1.3135434091707106,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0.13135434091707104,
+            "pInstW": 0.17253962877758128,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9734409015907928,
+            "referencePhase": 0.483333333333334
+          },
+          "wall": 1380.3999999999942,
+          "dots": [
+            {
+              "x": 680.3262135922332,
+              "y": 175.07809339425793,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 680.3262135922332,
+              "y": 389.29425032777874,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.25000000000000033,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.1,
+            "fluxLinkageWbTurn": -1,
+            "sourceEmfV": -4.8686369816346866e-14,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.5000000000000007
+          },
+          "wall": 1397,
+          "dots": [
+            {
+              "x": 686.9048543689322,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 686.9048543689322,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.254166666666667,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.09986295347545737,
+            "fluxLinkageWbTurn": -0.9986295347545737,
+            "sourceEmfV": -0.6576730226057637,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.508333333333334
+          },
+          "wall": 1414.6999999999825,
+          "dots": [
+            {
+              "x": 690.1941747572818,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 690.1941747572818,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.26666666666666694,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.0978147600733805,
+            "fluxLinkageWbTurn": -0.978147600733805,
+            "sourceEmfV": -2.612695361874061,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.5333333333333339
+          },
+          "wall": 1431,
+          "dots": [
+            {
+              "x": 700.0621359223303,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 700.0621359223303,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.27500000000000024,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.09510565162951527,
+            "fluxLinkageWbTurn": -0.9510565162951528,
+            "sourceEmfV": -3.8832220774509683,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.5500000000000005
+          },
+          "wall": 1447.0999999999767,
+          "dots": [
+            {
+              "x": 706.6407766990293,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 706.6407766990293,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.2791666666666669,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.09335804264972009,
+            "fluxLinkageWbTurn": -0.9335804264972009,
+            "sourceEmfV": -4.503384470294245,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.5583333333333338
+          },
+          "wall": 1463.5,
+          "dots": [
+            {
+              "x": 709.9300970873787,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 709.9300970873787,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.29166666666666685,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.08660254037844375,
+            "fluxLinkageWbTurn": -0.8660254037844375,
+            "sourceEmfV": -6.283185307179613,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.5833333333333337
+          },
+          "wall": 1480.3999999999942,
+          "dots": [
+            {
+              "x": 719.7980582524273,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 719.7980582524273,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.30000000000000016,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.08090169943749465,
+            "fluxLinkageWbTurn": -0.8090169943749465,
+            "sourceEmfV": -7.3863273219618435,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.6000000000000003
+          },
+          "wall": 1497,
+          "dots": [
+            {
+              "x": 726.3766990291263,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 726.3766990291263,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.30833333333333346,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.07431448254773934,
+            "fluxLinkageWbTurn": -0.7431448254773934,
+            "sourceEmfV": -8.408543188916303,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.6166666666666669
+          },
+          "wall": 1513.5999999999767,
+          "dots": [
+            {
+              "x": 732.9553398058254,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 732.9553398058254,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.31666666666666676,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.06691306063588574,
+            "fluxLinkageWbTurn": -0.6691306063588575,
+            "sourceEmfV": -9.338633297092212,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.6333333333333335
+          },
+          "wall": 1530.2999999999884,
+          "dots": [
+            {
+              "x": 739.5339805825242,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 739.5339805825242,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.32500000000000007,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.05877852522924726,
+            "fluxLinkageWbTurn": -0.5877852522924726,
+            "sourceEmfV": -10.166407384630524,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.6500000000000001
+          },
+          "wall": 1547,
+          "dots": [
+            {
+              "x": 746.1126213592233,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 746.1126213592233,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.3291666666666667,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.0544639035015027,
+            "fluxLinkageWbTurn": -0.544639035015027,
+            "sourceEmfV": -10.539045180157295,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.6583333333333334
+          },
+          "wall": 1563.5999999999767,
+          "dots": [
+            {
+              "x": 749.4019417475728,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 749.4019417475728,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.3416666666666667,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.040673664307580015,
+            "fluxLinkageWbTurn": -0.40673664307580015,
+            "sourceEmfV": -11.479950793801283,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.6833333333333333
+          },
+          "wall": 1580.8999999999942,
+          "dots": [
+            {
+              "x": 759.2699029126213,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 759.2699029126213,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.35,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.030901699437494757,
+            "fluxLinkageWbTurn": -0.30901699437494756,
+            "sourceEmfV": -11.951328658966222,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.7
+          },
+          "wall": 1597.8999999999942,
+          "dots": [
+            {
+              "x": 765.8485436893203,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 765.8485436893203,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.35416666666666663,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.025881904510252154,
+            "fluxLinkageWbTurn": -0.2588190451025215,
+            "sourceEmfV": -12.138181919129547,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.7083333333333333
+          },
+          "wall": 1613.5,
+          "dots": [
+            {
+              "x": 769.1378640776697,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 769.1378640776697,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        },
+        {
+          "s": {
+            "t": 0.3666666666666666,
+            "waveform": "half-wave",
+            "freqHz": 2,
+            "dutyCycleD": 0.5,
+            "loadR": 10,
+            "fluxWb": -0.010452846326765424,
+            "fluxLinkageWbTurn": -0.10452846326765423,
+            "sourceEmfV": -12.497530721292657,
+            "uInstV": 0,
+            "uRmsV": 6.283185307179585,
+            "uPeakV": 12.566370614359172,
+            "loadPeakAbsV": 12.566370614359172,
+            "currentA": 0,
+            "pInstW": 0,
+            "pAvgW": 3.947841760435742,
+            "jouleHeatJ": 1.9739208802178712,
+            "referencePhase": 0.7333333333333332
+          },
+          "wall": 1630.5,
+          "dots": [
+            {
+              "x": 779.0058252427183,
+              "y": 181.26699029126212,
+              "fill": "#38bdf8",
+              "r": 4
+            },
+            {
+              "x": 779.0058252427183,
+              "y": 390.13883495145626,
+              "fill": "#f472b6",
+              "r": 4
+            }
+          ],
+          "nativeCanvas": true
+        }
+      ],
+      "clicks": [
+        {
+          "trusted": true,
+          "wall": 1117.3999999999942
+        },
+        {
+          "trusted": true,
+          "wall": 1638.3999999999942
+        }
+      ]
+    },
+    "off": {
+      "data": {
+        "t": 0.3666666666666666,
+        "waveform": "half-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": -0.010452846326765424,
+        "fluxLinkageWbTurn": -0.10452846326765423,
+        "sourceEmfV": -12.497530721292657,
+        "uInstV": 0,
+        "uRmsV": 6.283185307179585,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 0,
+        "pInstW": 0,
+        "pAvgW": 3.947841760435742,
+        "jouleHeatJ": 1.9739208802178712,
+        "referencePhase": 0.7333333333333332
+      },
+      "labels": {
+        "uInstV": "0.000 V",
+        "uRmsV": "6.283 V",
+        "currentA": "0.000 A",
+        "sourceEmfV": "-12.498 V",
+        "fluxWb": "-0.010 Wb",
+        "pInstW": "0.000 W",
+        "pAvgW": "3.948 W",
+        "jouleHeatJ": "1.974 J"
+      },
+      "times": {
+        "tCanvas": 0.3666666666666666,
+        "tReadout": 0.3666666666666666,
+        "tScope": 0.3666666666666666
+      },
+      "formula": [
+        "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e),\\quad T_u=T\\end{gathered}",
+        "e=-12.50\\,\\mathrm V,\\;E_m=12.57\\,\\mathrm V",
+        "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}=\\frac{E_m}{2}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+        "U_{\\rm rms}=6.28\\,\\mathrm V,\\;P_{\\rm avg}=3.95\\,\\mathrm W",
+        "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}",
+        "u=0.00\\,\\mathrm V,\\;Q=1.974\\,\\mathrm J"
+      ],
+      "facts": {
+        "ppm": 164.4660194174757,
+        "body": {
+          "coil": [
+            159.2443068169344,
+            176.33300970873785,
+            316.58093590151225,
+            347.3776699029126
+          ],
+          "voltage": [
+            489.54563106796104,
+            122.05922330097088,
+            884.2640776699027,
+            181.26699029126212
+          ],
+          "heat": [
+            489.54563106796104,
+            312.8398058252427,
+            884.2640776699027,
+            390.13883495145626
+          ]
+        },
+        "labels": [
+          {
+            "s": "B →  ·  线圈斜投影",
+            "anchor": {
+              "x": 237.9126213592233,
+              "y": 110.54660194174755
+            },
+            "font": "13px sans-serif",
+            "color": "#38bdf8",
+            "box": [
+              184.3830803435983,
+              103.12472694174755,
+              292.4421623748483,
+              116.12472694174755
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "源 e = -12.50 V",
+            "anchor": {
+              "x": 237.9126213592233,
+              "y": 391.783495145631
+            },
+            "font": "13px sans-serif",
+            "color": "#fbbf24",
+            "box": [
+              194.0122307342233,
+              384.36162014563104,
+              282.1421135467233,
+              397.361620145631
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "θ=264° · Φ=-0.010 Wb",
+            "anchor": {
+              "x": 237.9126213592233,
+              "y": 74.36407766990294
+            },
+            "font": "13px sans-serif",
+            "color": "#94a3b8",
+            "box": [
+              172.3127678435983,
+              68.94220266990294,
+              303.2824944060983,
+              77.94220266990294
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "理想半波整流 · 负载",
+            "anchor": {
+              "x": 686.904854368932,
+              "y": 51.3388349514563
+            },
+            "font": "bold 14px sans-serif",
+            "color": "#e2e8f0",
+            "box": [
+              623.684151243932,
+              42.198209951456306,
+              749.125557493932,
+              58.1982099514563
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "u / V · 0–12.6 · Urms=6.28",
+            "anchor": {
+              "x": 686.904854368932,
+              "y": 94.1
+            },
+            "font": "13px sans-serif",
+            "color": "#38bdf8",
+            "box": [
+              610.133125853307,
+              88.678125,
+              763.446602415807,
+              97.678125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "p / W · 0–15.8 · Pavg=3.95",
+            "anchor": {
+              "x": 686.904854368932,
+              "y": 281.5912621359223
+            },
+            "font": "13px sans-serif",
+            "color": "#f472b6",
+            "box": [
+              609.041328978307,
+              276.1693871359223,
+              764.538399290807,
+              288.1693871359223
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "t/T · 源 T=0.50 s · Tᵤ=T",
+            "anchor": {
+              "x": 686.904854368932,
+              "y": 439.478640776699
+            },
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "box": [
+              630.097481322057,
+              433.509890776699,
+              743.992989134557,
+              444.509890776699
+            ],
+            "maxWidth": null
+          }
+        ],
+        "barCollisions": [],
+        "ph": 0.7333333333333332,
+        "dots": [
+          {
+            "x": 779.0058252427183,
+            "y": 181.26699029126212,
+            "fill": "#38bdf8",
+            "r": 4
+          },
+          {
+            "x": 779.0058252427183,
+            "y": 390.13883495145626,
+            "fill": "#f472b6",
+            "r": 4
+          }
+        ],
+        "curveCounts": [
+          [
+            81,
+            81
+          ],
+          [
+            81,
+            81
+          ]
+        ],
+        "nativeAreaPixels2": 7627.838175134309,
+        "averageAreaPixels2": 7627.838175134314,
+        "actualCamera": {
+          "bounds": {
+            "minX": -2.55,
+            "maxX": 2.6,
+            "minY": -1.2,
+            "maxY": 1.18
+          },
+          "width": 1232,
+          "height": 672,
+          "scale": 1.019754584681769,
+          "offsetX": -78.01165048543692,
+          "offsetY": -74.14466019417478,
+          "safe": {
+            "left": 30,
+            "right": 931,
+            "top": 28,
+            "bottom": 499
+          },
+          "stockStory": false,
+          "automatic": true
+        }
+      },
+      "actual": "02-real-negative-half-load-cutoff.png"
+    }
+  },
+  "plot": {
+    "shared": {
+      "a": "sourceEmfV",
+      "b": "uInstV",
+      "units": [
+        "V",
+        "V"
+      ],
+      "clocks": {
+        "tCanvas": 0.3666666666666666,
+        "tReadout": 0.3666666666666666,
+        "tScope": 0.3666666666666666
+      },
+      "n": 23,
+      "title": [
+        "参考线圈源电动势 e (V) · 点击切换",
+        "负载瞬时电压 u(t) (V) · 点击切换"
+      ],
+      "capt": "03-shared-native-e-versus-load.png",
+      "actualPlot": {
+        "ticks": [
+          {
+            "s": "0s",
+            "anchor": {
+              "x": 54,
+              "y": 95
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#cbd5e1",
+            "box": [
+              47.056640625,
+              95.125,
+              60.69140625,
+              104.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "0.1s",
+            "anchor": {
+              "x": 137,
+              "y": 95
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#cbd5e1",
+            "box": [
+              124.33203125,
+              95.125,
+              149.416015625,
+              104.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "0.2s",
+            "anchor": {
+              "x": 220,
+              "y": 95
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#cbd5e1",
+            "box": [
+              207.33203125,
+              95.125,
+              232.416015625,
+              104.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "0.3s",
+            "anchor": {
+              "x": 304,
+              "y": 95
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#cbd5e1",
+            "box": [
+              291.33203125,
+              95.125,
+              316.416015625,
+              104.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "0",
+            "anchor": {
+              "x": 39,
+              "y": 49
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#60a5fa",
+            "box": [
+              31.365234375,
+              43.125,
+              38.365234375,
+              52.125
+            ],
+            "maxWidth": null
+          }
+        ],
+        "strokes": [
+          {
+            "color": "#60a5fa",
+            "p": [
+              {
+                "x": 54.100000001490116,
+                "y": 49.100000001490116
+              },
+              {
+                "x": 68.10000000149012,
+                "y": 43.100000001490116
+              },
+              {
+                "x": 82.10000000149012,
+                "y": 38.100000001490116
+              },
+              {
+                "x": 96.10000000149012,
+                "y": 33.100000001490116
+              },
+              {
+                "x": 109.10000000149012,
+                "y": 29.100000001490116
+              },
+              {
+                "x": 123.10000000149012,
+                "y": 26.100000001490116
+              },
+              {
+                "x": 137.10000000149012,
+                "y": 23.100000001490116
+              },
+              {
+                "x": 151.10000000149012,
+                "y": 22.100000001490116
+              },
+              {
+                "x": 165.10000000149012,
+                "y": 22.100000001490116
+              },
+              {
+                "x": 179.10000000149012,
+                "y": 23.100000001490116
+              },
+              {
+                "x": 193.10000000149012,
+                "y": 26.100000001490116
+              },
+              {
+                "x": 207.10000000149012,
+                "y": 29.100000001490116
+              },
+              {
+                "x": 220.10000000149012,
+                "y": 33.100000001490116
+              },
+              {
+                "x": 234.10000000149012,
+                "y": 38.100000001490116
+              },
+              {
+                "x": 248.10000000149012,
+                "y": 43.100000001490116
+              },
+              {
+                "x": 262.1000000014901,
+                "y": 49.100000001490116
+              },
+              {
+                "x": 276.1000000014901,
+                "y": 54.100000001490116
+              },
+              {
+                "x": 290.1000000014901,
+                "y": 59.100000001490116
+              },
+              {
+                "x": 304.1000000014901,
+                "y": 64.10000000149012
+              },
+              {
+                "x": 317.1000000014901,
+                "y": 68.10000000149012
+              },
+              {
+                "x": 331.1000000014901,
+                "y": 71.10000000149012
+              },
+              {
+                "x": 345.1000000014901,
+                "y": 74.10000000149012
+              },
+              {
+                "x": 359.1000000014901,
+                "y": 75.10000000149012
+              }
+            ]
+          },
+          {
+            "color": "#38bdf8",
+            "p": [
+              {
+                "x": 54,
+                "y": 49
+              },
+              {
+                "x": 68,
+                "y": 43
+              },
+              {
+                "x": 82,
+                "y": 38
+              },
+              {
+                "x": 96,
+                "y": 33
+              },
+              {
+                "x": 109,
+                "y": 29
+              },
+              {
+                "x": 123,
+                "y": 26
+              },
+              {
+                "x": 137,
+                "y": 23
+              },
+              {
+                "x": 151,
+                "y": 22
+              },
+              {
+                "x": 165,
+                "y": 22
+              },
+              {
+                "x": 179,
+                "y": 23
+              },
+              {
+                "x": 193,
+                "y": 26
+              },
+              {
+                "x": 207,
+                "y": 29
+              },
+              {
+                "x": 220,
+                "y": 33
+              },
+              {
+                "x": 234,
+                "y": 38
+              },
+              {
+                "x": 248,
+                "y": 43
+              },
+              {
+                "x": 262,
+                "y": 49
+              },
+              {
+                "x": 276,
+                "y": 49
+              },
+              {
+                "x": 290,
+                "y": 49
+              },
+              {
+                "x": 304,
+                "y": 49
+              },
+              {
+                "x": 317,
+                "y": 49
+              },
+              {
+                "x": 331,
+                "y": 49
+              },
+              {
+                "x": 345,
+                "y": 49
+              },
+              {
+                "x": 359,
+                "y": 49
+              }
+            ]
+          }
+        ]
+      },
+      "held": {
+        "t": 0.3666666666666666,
+        "waveform": "half-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": -0.010452846326765424,
+        "fluxLinkageWbTurn": -0.10452846326765423,
+        "sourceEmfV": -12.497530721292657,
+        "uInstV": 0,
+        "uRmsV": 6.283185307179585,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 0,
+        "pInstW": 0,
+        "pAvgW": 3.947841760435742,
+        "jouleHeatJ": 1.9739208802178712,
+        "referencePhase": 0.7333333333333332
+      },
+      "paintedTail": {
+        "tail": [
+          49,
+          49,
+          49
+        ],
+        "eLast": {
+          "x": 359.1000000014901,
+          "y": 75.10000000149012
+        },
+        "uLast": {
+          "x": 359,
+          "y": 49
+        }
+      }
+    },
+    "separate": {
+      "a": "sourceEmfV",
+      "b": "currentA",
+      "units": [
+        "V",
+        "A"
+      ],
+      "clocks": {
+        "tCanvas": 0.3666666666666666,
+        "tReadout": 0.3666666666666666,
+        "tScope": 0.3666666666666666
+      },
+      "n": 23,
+      "title": [
+        "参考线圈源电动势 e (V) · 点击切换",
+        "负载电流 i(t) (A) · 点击切换"
+      ],
+      "capt": "03-separate-native-e-versus-load.png",
+      "actualPlot": {
+        "ticks": [
+          {
+            "s": "0s",
+            "anchor": {
+              "x": 54,
+              "y": 95
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#cbd5e1",
+            "box": [
+              47.056640625,
+              95.125,
+              60.69140625,
+              104.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "0.1s",
+            "anchor": {
+              "x": 129,
+              "y": 95
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#cbd5e1",
+            "box": [
+              116.33203125,
+              95.125,
+              141.416015625,
+              104.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "0.2s",
+            "anchor": {
+              "x": 205,
+              "y": 95
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#cbd5e1",
+            "box": [
+              192.33203125,
+              95.125,
+              217.416015625,
+              104.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "0.3s",
+            "anchor": {
+              "x": 280,
+              "y": 95
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#cbd5e1",
+            "box": [
+              267.33203125,
+              95.125,
+              292.416015625,
+              104.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "0",
+            "anchor": {
+              "x": 39,
+              "y": 49
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#60a5fa",
+            "box": [
+              31.365234375,
+              43.125,
+              38.365234375,
+              52.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "0",
+            "anchor": {
+              "x": 345,
+              "y": 80
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#a78bfa",
+            "box": [
+              345,
+              74.125,
+              352,
+              83.125
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "1",
+            "anchor": {
+              "x": 345,
+              "y": 35
+            },
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#a78bfa",
+            "box": [
+              346,
+              29.125,
+              352,
+              38.125
+            ],
+            "maxWidth": null
+          }
+        ],
+        "strokes": [
+          {
+            "color": "#60a5fa",
+            "p": [
+              {
+                "x": 54.100000001490116,
+                "y": 49.100000001490116
+              },
+              {
+                "x": 67.10000000149012,
+                "y": 43.100000001490116
+              },
+              {
+                "x": 79.10000000149012,
+                "y": 38.100000001490116
+              },
+              {
+                "x": 92.10000000149012,
+                "y": 33.100000001490116
+              },
+              {
+                "x": 104.10000000149012,
+                "y": 29.100000001490116
+              },
+              {
+                "x": 117.10000000149012,
+                "y": 26.100000001490116
+              },
+              {
+                "x": 129.10000000149012,
+                "y": 23.100000001490116
+              },
+              {
+                "x": 142.10000000149012,
+                "y": 22.100000001490116
+              },
+              {
+                "x": 154.10000000149012,
+                "y": 22.100000001490116
+              },
+              {
+                "x": 167.10000000149012,
+                "y": 23.100000001490116
+              },
+              {
+                "x": 179.10000000149012,
+                "y": 26.100000001490116
+              },
+              {
+                "x": 192.10000000149012,
+                "y": 29.100000001490116
+              },
+              {
+                "x": 205.10000000149012,
+                "y": 33.100000001490116
+              },
+              {
+                "x": 217.10000000149012,
+                "y": 38.100000001490116
+              },
+              {
+                "x": 230.10000000149012,
+                "y": 43.100000001490116
+              },
+              {
+                "x": 242.10000000149012,
+                "y": 49.100000001490116
+              },
+              {
+                "x": 255.10000000149012,
+                "y": 54.100000001490116
+              },
+              {
+                "x": 267.1000000014901,
+                "y": 59.100000001490116
+              },
+              {
+                "x": 280.1000000014901,
+                "y": 64.10000000149012
+              },
+              {
+                "x": 292.1000000014901,
+                "y": 68.10000000149012
+              },
+              {
+                "x": 305.1000000014901,
+                "y": 71.10000000149012
+              },
+              {
+                "x": 317.1000000014901,
+                "y": 74.10000000149012
+              },
+              {
+                "x": 330.1000000014901,
+                "y": 75.10000000149012
+              }
+            ]
+          },
+          {
+            "color": "#a78bfa",
+            "p": [
+              {
+                "x": 54,
+                "y": 80
+              },
+              {
+                "x": 67,
+                "y": 68
+              },
+              {
+                "x": 79,
+                "y": 57
+              },
+              {
+                "x": 92,
+                "y": 47
+              },
+              {
+                "x": 104,
+                "y": 38
+              },
+              {
+                "x": 117,
+                "y": 31
+              },
+              {
+                "x": 129,
+                "y": 26
+              },
+              {
+                "x": 142,
+                "y": 24
+              },
+              {
+                "x": 154,
+                "y": 24
+              },
+              {
+                "x": 167,
+                "y": 26
+              },
+              {
+                "x": 179,
+                "y": 31
+              },
+              {
+                "x": 192,
+                "y": 38
+              },
+              {
+                "x": 205,
+                "y": 47
+              },
+              {
+                "x": 217,
+                "y": 57
+              },
+              {
+                "x": 230,
+                "y": 68
+              },
+              {
+                "x": 242,
+                "y": 80
+              },
+              {
+                "x": 255,
+                "y": 80
+              },
+              {
+                "x": 267,
+                "y": 80
+              },
+              {
+                "x": 280,
+                "y": 80
+              },
+              {
+                "x": 292,
+                "y": 80
+              },
+              {
+                "x": 305,
+                "y": 80
+              },
+              {
+                "x": 317,
+                "y": 80
+              },
+              {
+                "x": 330,
+                "y": 80
+              }
+            ]
+          }
+        ]
+      },
+      "held": {
+        "t": 0.3666666666666666,
+        "waveform": "half-wave",
+        "freqHz": 2,
+        "dutyCycleD": 0.5,
+        "loadR": 10,
+        "fluxWb": -0.010452846326765424,
+        "fluxLinkageWbTurn": -0.10452846326765423,
+        "sourceEmfV": -12.497530721292657,
+        "uInstV": 0,
+        "uRmsV": 6.283185307179585,
+        "uPeakV": 12.566370614359172,
+        "loadPeakAbsV": 12.566370614359172,
+        "currentA": 0,
+        "pInstW": 0,
+        "pAvgW": 3.947841760435742,
+        "jouleHeatJ": 1.9739208802178712,
+        "referencePhase": 0.7333333333333332
+      },
+      "paintedTail": {
+        "tail": [
+          80,
+          80,
+          80
+        ],
+        "eLast": {
+          "x": 330.1000000014901,
+          "y": 75.10000000149012
+        },
+        "uLast": {
+          "x": 330,
+          "y": 80
+        }
+      }
+    }
+  },
+  "layers": {
+    "on": "0391d0f11ea0e77b112373fa3687a307f3e85759ce459238f2059aaff08403c0",
+    "before": {
+      "t": 0.3666666666666666,
+      "waveform": "half-wave",
+      "freqHz": 2,
+      "dutyCycleD": 0.5,
+      "loadR": 10,
+      "fluxWb": -0.010452846326765424,
+      "fluxLinkageWbTurn": -0.10452846326765423,
+      "sourceEmfV": -12.497530721292657,
+      "uInstV": 0,
+      "uRmsV": 6.283185307179585,
+      "uPeakV": 12.566370614359172,
+      "loadPeakAbsV": 12.566370614359172,
+      "currentA": 0,
+      "pInstW": 0,
+      "pAvgW": 3.947841760435742,
+      "jouleHeatJ": 1.9739208802178712,
+      "referencePhase": 0.7333333333333332
+    },
+    "curves": {
+      "off": "7402886ae2fe07faa96161cab0a88de6af0d0f730bcc3cf0f9a8e67fa326e12a",
+      "geometry": {
+        "u": 0,
+        "w": 0,
+        "coil": true
+      },
+      "photo": "layer-curves-off.png",
+      "restored": "0391d0f11ea0e77b112373fa3687a307f3e85759ce459238f2059aaff08403c0"
+    },
+    "coil": {
+      "off": "4d793cc4629f2fbd81be7aa0462353feeee71dc46ddef06d6d6ad7ad39fcb55d",
+      "geometry": {
+        "u": 2,
+        "w": 2,
+        "coil": false
+      },
+      "photo": "layer-coil-off.png",
+      "restored": "0391d0f11ea0e77b112373fa3687a307f3e85759ce459238f2059aaff08403c0"
+    }
+  },
+  "reference": {
+    "before": {
+      "ppm": 164.4660194174757,
+      "body": {
+        "coil": [
+          159.2443068169344,
+          176.33300970873785,
+          316.58093590151225,
+          347.3776699029126
+        ],
+        "voltage": [
+          489.54563106796104,
+          122.05922330097088,
+          884.2640776699027,
+          181.26699029126212
+        ],
+        "heat": [
+          489.54563106796104,
+          312.8398058252427,
+          884.2640776699027,
+          390.13883495145626
+        ]
+      },
+      "labels": [
+        {
+          "s": "B →  ·  线圈斜投影",
+          "anchor": {
+            "x": 237.9126213592233,
+            "y": 110.54660194174755
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            184.3830803435983,
+            103.12472694174755,
+            292.4421623748483,
+            116.12472694174755
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "源 e = -12.50 V",
+          "anchor": {
+            "x": 237.9126213592233,
+            "y": 391.783495145631
+          },
+          "font": "13px sans-serif",
+          "color": "#fbbf24",
+          "box": [
+            194.0122307342233,
+            384.36162014563104,
+            282.1421135467233,
+            397.361620145631
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "θ=264° · Φ=-0.010 Wb",
+          "anchor": {
+            "x": 237.9126213592233,
+            "y": 74.36407766990294
+          },
+          "font": "13px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            172.3127678435983,
+            68.94220266990294,
+            303.2824944060983,
+            77.94220266990294
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "理想半波整流 · 负载",
+          "anchor": {
+            "x": 686.904854368932,
+            "y": 51.3388349514563
+          },
+          "font": "bold 14px sans-serif",
+          "color": "#e2e8f0",
+          "box": [
+            623.684151243932,
+            42.198209951456306,
+            749.125557493932,
+            58.1982099514563
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "u / V · 0–12.6 · Urms=6.28",
+          "anchor": {
+            "x": 686.904854368932,
+            "y": 94.1
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            610.133125853307,
+            88.678125,
+            763.446602415807,
+            97.678125
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "p / W · 0–15.8 · Pavg=3.95",
+          "anchor": {
+            "x": 686.904854368932,
+            "y": 281.5912621359223
+          },
+          "font": "13px sans-serif",
+          "color": "#f472b6",
+          "box": [
+            609.041328978307,
+            276.1693871359223,
+            764.538399290807,
+            288.1693871359223
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "t/T · 源 T=0.50 s · Tᵤ=T",
+          "anchor": {
+            "x": 686.904854368932,
+            "y": 439.478640776699
+          },
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            630.097481322057,
+            433.509890776699,
+            743.992989134557,
+            444.509890776699
+          ],
+          "maxWidth": null
+        }
+      ],
+      "barCollisions": [],
+      "ph": 0.7333333333333332,
+      "dots": [
+        {
+          "x": 779.0058252427183,
+          "y": 181.26699029126212,
+          "fill": "#38bdf8",
+          "r": 4
+        },
+        {
+          "x": 779.0058252427183,
+          "y": 390.13883495145626,
+          "fill": "#f472b6",
+          "r": 4
+        }
+      ],
+      "curveCounts": [
+        [
+          81,
+          81
+        ],
+        [
+          81,
+          81
+        ]
+      ],
+      "nativeAreaPixels2": 7627.838175134309,
+      "averageAreaPixels2": 7627.838175134314,
+      "actualCamera": {
+        "bounds": {
+          "minX": -2.55,
+          "maxX": 2.6,
+          "minY": -1.2,
+          "maxY": 1.18
+        },
+        "width": 1232,
+        "height": 672,
+        "scale": 1.019754584681769,
+        "offsetX": -78.01165048543692,
+        "offsetY": -74.14466019417478,
+        "safe": {
+          "left": 30,
+          "right": 931,
+          "top": 28,
+          "bottom": 499
+        },
+        "stockStory": false,
+        "automatic": true
+      }
+    },
+    "after": {
+      "ppm": 164.4660194174757,
+      "body": {
+        "coil": [
+          397.72003497227416,
+          176.33300970873785,
+          555.056664056852,
+          347.3776699029126
+        ],
+        "voltage": [
+          728.0213592233009,
+          122.05922330097088,
+          1122.7398058252425,
+          181.26699029126212
+        ],
+        "heat": [
+          728.0213592233009,
+          312.8398058252427,
+          1122.7398058252425,
+          390.13883495145626
+        ]
+      },
+      "labels": [
+        {
+          "s": "B →  ·  线圈斜投影",
+          "anchor": {
+            "x": 476.38834951456306,
+            "y": 110.54660194174755
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            422.85880849893806,
+            103.12472694174755,
+            530.9178905301881,
+            116.12472694174755
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "源 e = -12.50 V",
+          "anchor": {
+            "x": 476.38834951456306,
+            "y": 391.783495145631
+          },
+          "font": "13px sans-serif",
+          "color": "#fbbf24",
+          "box": [
+            432.48795888956306,
+            384.36162014563104,
+            520.6178417020631,
+            397.361620145631
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "θ=264° · Φ=-0.010 Wb",
+          "anchor": {
+            "x": 476.38834951456306,
+            "y": 74.36407766990294
+          },
+          "font": "13px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            410.78849599893806,
+            68.94220266990294,
+            541.7582225614381,
+            77.94220266990294
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "理想半波整流 · 负载",
+          "anchor": {
+            "x": 925.3805825242717,
+            "y": 51.3388349514563
+          },
+          "font": "bold 14px sans-serif",
+          "color": "#e2e8f0",
+          "box": [
+            862.1598793992717,
+            42.198209951456306,
+            987.6012856492717,
+            58.1982099514563
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "u / V · 0–12.6 · Urms=6.28",
+          "anchor": {
+            "x": 925.3805825242717,
+            "y": 94.1
+          },
+          "font": "13px sans-serif",
+          "color": "#38bdf8",
+          "box": [
+            848.6088540086467,
+            88.678125,
+            1001.9223305711467,
+            97.678125
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "p / W · 0–15.8 · Pavg=3.95",
+          "anchor": {
+            "x": 925.3805825242717,
+            "y": 281.5912621359223
+          },
+          "font": "13px sans-serif",
+          "color": "#f472b6",
+          "box": [
+            847.5170571336467,
+            276.1693871359223,
+            1003.0141274461467,
+            288.1693871359223
+          ],
+          "maxWidth": null
+        },
+        {
+          "s": "t/T · 源 T=0.50 s · Tᵤ=T",
+          "anchor": {
+            "x": 925.3805825242717,
+            "y": 439.478640776699
+          },
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "box": [
+            868.5732094773967,
+            433.509890776699,
+            982.4687172898967,
+            444.509890776699
+          ],
+          "maxWidth": null
+        }
+      ],
+      "barCollisions": [
+        {
+          "k": "voltage",
+          "via": "right-control-panel",
+          "area": 10405.161474219984
+        },
+        {
+          "k": "heat",
+          "via": "right-control-panel",
+          "area": 13584.51636912053
+        },
+        {
+          "k": "理想半波整流 · 负载",
+          "via": "right-control-panel",
+          "area": 649.6205703883461
+        },
+        {
+          "k": "u / V · 0–12.6 · Urms=6.28",
+          "via": "right-control-panel",
+          "area": 494.3009751403197
+        },
+        {
+          "k": "p / W · 0–15.8 · Pavg=3.95",
+          "via": "right-control-panel",
+          "area": 672.1695293537596
+        },
+        {
+          "k": "t/T · 源 T=0.50 s · Tᵤ=T",
+          "via": "right-control-panel",
+          "area": 390.15589018886294
+        }
+      ],
+      "ph": 0.7333333333333332,
+      "dots": [
+        {
+          "x": 1017.4815533980579,
+          "y": 181.26699029126212,
+          "fill": "#38bdf8",
+          "r": 4
+        },
+        {
+          "x": 1017.4815533980579,
+          "y": 390.13883495145626,
+          "fill": "#f472b6",
+          "r": 4
+        }
+      ],
+      "curveCounts": [
+        [
+          81,
+          81
+        ],
+        [
+          81,
+          81
+        ]
+      ],
+      "nativeAreaPixels2": 7627.8381751343095,
+      "averageAreaPixels2": 7627.838175134312,
+      "actualCamera": {
+        "bounds": {
+          "minX": -2.55,
+          "maxX": 2.6,
+          "minY": -1.2,
+          "maxY": 1.18
+        },
+        "width": 1232,
+        "height": 672,
+        "scale": 1.019754584681769,
+        "offsetX": 160.46407766990285,
+        "offsetY": -74.14466019417478,
+        "safe": {
+          "left": 30,
+          "right": 931,
+          "top": 28,
+          "bottom": 499
+        },
+        "stockStory": false,
+        "automatic": false
+      }
+    },
+    "initial": {
+      "bounds": {
+        "minX": -2.55,
+        "maxX": 2.6,
+        "minY": -1.2,
+        "maxY": 1.18
+      },
+      "width": 1232,
+      "height": 672,
+      "scale": 1.019754584681769,
+      "offsetX": -78.01165048543692,
+      "offsetY": -74.14466019417478,
+      "safe": {
+        "left": 30,
+        "right": 931,
+        "top": 28,
+        "bottom": 499
+      },
+      "stockStory": false,
+      "automatic": true
+    },
+    "translated": {
+      "bounds": {
+        "minX": -2.55,
+        "maxX": 2.6,
+        "minY": -1.2,
+        "maxY": 1.18
+      },
+      "width": 1232,
+      "height": 672,
+      "scale": 1.019754584681769,
+      "offsetX": 160.46407766990285,
+      "offsetY": -74.14466019417478,
+      "safe": {
+        "left": 30,
+        "right": 931,
+        "top": 28,
+        "bottom": 499
+      },
+      "stockStory": false,
+      "automatic": false
+    },
+    "file": "04-real-coil-frame-held-negative-e.png",
+    "returnExact": true
+  },
+  "svg": {
+    "name": "half-wave-actual-worksheet.svg",
+    "sha": "a4910112b40bb6cdb4d9a512e24d4845f1898a377a0c2c445624c92bac9ef09c",
+    "bytes": 7463,
+    "raw": {
+      "valid": true,
+      "xmlText": [
+        "理想半波整流 · u = max(0, e) · u/V",
+        "p/W · 虚线平均功率",
+        "Uᵣₘₛ = 6.28 V",
+        "t/T = 1",
+        "B →（斜投影）",
+        "源 e = 0.00 V"
+      ],
+      "text": [
+        {
+          "text": "理想半波整流 · u = max(0, e) · u/V",
+          "box": [
+            568.921875,
+            70.86153411865234,
+            742.9634552001953,
+            83.99336624145508
+          ],
+          "x": "655.674",
+          "y": "81.367"
+        },
+        {
+          "text": "p/W · 虚线平均功率",
+          "box": [
+            605.013916015625,
+            267.52154541015625,
+            706.3342056274414,
+            280.653377532959
+          ],
+          "x": "655.674",
+          "y": "278.027"
+        },
+        {
+          "text": "Uᵣₘₛ = 6.28 V",
+          "box": [
+            459.0140380859375,
+            90.85334777832031,
+            534.4900512695312,
+            105.2983627319336
+          ],
+          "x": "459.014",
+          "y": "102.672"
+        },
+        {
+          "text": "t/T = 1",
+          "box": [
+            819.812255859375,
+            403.5445556640625,
+            852.8887786865234,
+            416.67638778686523
+          ],
+          "x": "852.334",
+          "y": "414.05"
+        },
+        {
+          "text": "B →（斜投影）",
+          "box": [
+            167.2350311279297,
+            88.88853454589844,
+            249.3089828491211,
+            102.02036666870117
+          ],
+          "x": "208.272",
+          "y": "99.394"
+        },
+        {
+          "text": "源 e = 0.00 V",
+          "box": [
+            175.62709045410156,
+            375.6845703125,
+            241.4505157470703,
+            388.81640243530273
+          ],
+          "x": "208.272",
+          "y": "386.19"
+        }
+      ],
+      "poly": [
+        [
+          [
+            459.014,
+            178.058
+          ],
+          [
+            461.472,
+            175.742
+          ],
+          [
+            463.93,
+            173.429
+          ],
+          [
+            466.388,
+            171.124
+          ],
+          [
+            468.847,
+            168.829
+          ],
+          [
+            471.305,
+            166.548
+          ],
+          [
+            473.763,
+            164.285
+          ],
+          [
+            476.221,
+            162.044
+          ],
+          [
+            478.68,
+            159.827
+          ],
+          [
+            481.138,
+            157.638
+          ],
+          [
+            483.596,
+            155.481
+          ],
+          [
+            486.054,
+            153.358
+          ],
+          [
+            488.513,
+            151.274
+          ],
+          [
+            490.971,
+            149.231
+          ],
+          [
+            493.429,
+            147.232
+          ],
+          [
+            495.887,
+            145.281
+          ],
+          [
+            498.346,
+            143.38
+          ],
+          [
+            500.804,
+            141.533
+          ],
+          [
+            503.262,
+            139.742
+          ],
+          [
+            505.72,
+            138.01
+          ],
+          [
+            508.179,
+            136.34
+          ],
+          [
+            510.637,
+            134.735
+          ],
+          [
+            513.095,
+            133.196
+          ],
+          [
+            515.553,
+            131.726
+          ],
+          [
+            518.012,
+            130.328
+          ],
+          [
+            520.47,
+            129.003
+          ],
+          [
+            522.928,
+            127.754
+          ],
+          [
+            525.386,
+            126.583
+          ],
+          [
+            527.845,
+            125.491
+          ],
+          [
+            530.303,
+            124.48
+          ],
+          [
+            532.761,
+            123.551
+          ],
+          [
+            535.219,
+            122.707
+          ],
+          [
+            537.678,
+            121.948
+          ],
+          [
+            540.136,
+            121.275
+          ],
+          [
+            542.594,
+            120.69
+          ],
+          [
+            545.052,
+            120.194
+          ],
+          [
+            547.511,
+            119.787
+          ],
+          [
+            549.969,
+            119.469
+          ],
+          [
+            552.427,
+            119.242
+          ],
+          [
+            554.885,
+            119.106
+          ],
+          [
+            557.344,
+            119.06
+          ],
+          [
+            559.802,
+            119.106
+          ],
+          [
+            562.26,
+            119.242
+          ],
+          [
+            564.718,
+            119.469
+          ],
+          [
+            567.177,
+            119.787
+          ],
+          [
+            569.635,
+            120.194
+          ],
+          [
+            572.093,
+            120.69
+          ],
+          [
+            574.551,
+            121.275
+          ],
+          [
+            577.01,
+            121.948
+          ],
+          [
+            579.468,
+            122.707
+          ],
+          [
+            581.926,
+            123.551
+          ],
+          [
+            584.384,
+            124.48
+          ],
+          [
+            586.843,
+            125.491
+          ],
+          [
+            589.301,
+            126.583
+          ],
+          [
+            591.759,
+            127.754
+          ],
+          [
+            594.217,
+            129.003
+          ],
+          [
+            596.676,
+            130.328
+          ],
+          [
+            599.134,
+            131.726
+          ],
+          [
+            601.592,
+            133.196
+          ],
+          [
+            604.05,
+            134.735
+          ],
+          [
+            606.509,
+            136.34
+          ],
+          [
+            608.967,
+            138.01
+          ],
+          [
+            611.425,
+            139.742
+          ],
+          [
+            613.883,
+            141.533
+          ],
+          [
+            616.342,
+            143.38
+          ],
+          [
+            618.8,
+            145.281
+          ],
+          [
+            621.258,
+            147.232
+          ],
+          [
+            623.717,
+            149.231
+          ],
+          [
+            626.175,
+            151.274
+          ],
+          [
+            628.633,
+            153.358
+          ],
+          [
+            631.091,
+            155.481
+          ],
+          [
+            633.55,
+            157.638
+          ],
+          [
+            636.008,
+            159.827
+          ],
+          [
+            638.466,
+            162.044
+          ],
+          [
+            640.924,
+            164.285
+          ],
+          [
+            643.383,
+            166.548
+          ],
+          [
+            645.841,
+            168.829
+          ],
+          [
+            648.299,
+            171.124
+          ],
+          [
+            650.757,
+            173.429
+          ],
+          [
+            653.216,
+            175.742
+          ],
+          [
+            655.674,
+            178.058
+          ]
+        ],
+        [
+          [
+            459.014,
+            386.19
+          ],
+          [
+            461.472,
+            386.072
+          ],
+          [
+            463.93,
+            385.716
+          ],
+          [
+            466.388,
+            385.126
+          ],
+          [
+            468.847,
+            384.305
+          ],
+          [
+            471.305,
+            383.259
+          ],
+          [
+            473.763,
+            381.993
+          ],
+          [
+            476.221,
+            380.515
+          ],
+          [
+            478.68,
+            378.835
+          ],
+          [
+            481.138,
+            376.963
+          ],
+          [
+            483.596,
+            374.91
+          ],
+          [
+            486.054,
+            372.69
+          ],
+          [
+            488.513,
+            370.315
+          ],
+          [
+            490.971,
+            367.8
+          ],
+          [
+            493.429,
+            365.162
+          ],
+          [
+            495.887,
+            362.416
+          ],
+          [
+            498.346,
+            359.579
+          ],
+          [
+            500.804,
+            356.668
+          ],
+          [
+            503.262,
+            353.702
+          ],
+          [
+            505.72,
+            350.699
+          ],
+          [
+            508.179,
+            347.678
+          ],
+          [
+            510.637,
+            344.656
+          ],
+          [
+            513.095,
+            341.653
+          ],
+          [
+            515.553,
+            338.687
+          ],
+          [
+            518.012,
+            335.777
+          ],
+          [
+            520.47,
+            332.94
+          ],
+          [
+            522.928,
+            330.193
+          ],
+          [
+            525.386,
+            327.555
+          ],
+          [
+            527.845,
+            325.041
+          ],
+          [
+            530.303,
+            322.666
+          ],
+          [
+            532.761,
+            320.445
+          ],
+          [
+            535.219,
+            318.392
+          ],
+          [
+            537.678,
+            316.52
+          ],
+          [
+            540.136,
+            314.84
+          ],
+          [
+            542.594,
+            313.363
+          ],
+          [
+            545.052,
+            312.097
+          ],
+          [
+            547.511,
+            311.05
+          ],
+          [
+            549.969,
+            310.229
+          ],
+          [
+            552.427,
+            309.639
+          ],
+          [
+            554.885,
+            309.284
+          ],
+          [
+            557.344,
+            309.165
+          ],
+          [
+            559.802,
+            309.284
+          ],
+          [
+            562.26,
+            309.639
+          ],
+          [
+            564.718,
+            310.229
+          ],
+          [
+            567.177,
+            311.05
+          ],
+          [
+            569.635,
+            312.097
+          ],
+          [
+            572.093,
+            313.363
+          ],
+          [
+            574.551,
+            314.84
+          ],
+          [
+            577.01,
+            316.52
+          ],
+          [
+            579.468,
+            318.392
+          ],
+          [
+            581.926,
+            320.445
+          ],
+          [
+            584.384,
+            322.666
+          ],
+          [
+            586.843,
+            325.041
+          ],
+          [
+            589.301,
+            327.555
+          ],
+          [
+            591.759,
+            330.193
+          ],
+          [
+            594.217,
+            332.94
+          ],
+          [
+            596.676,
+            335.777
+          ],
+          [
+            599.134,
+            338.687
+          ],
+          [
+            601.592,
+            341.653
+          ],
+          [
+            604.05,
+            344.656
+          ],
+          [
+            606.509,
+            347.678
+          ],
+          [
+            608.967,
+            350.699
+          ],
+          [
+            611.425,
+            353.702
+          ],
+          [
+            613.883,
+            356.668
+          ],
+          [
+            616.342,
+            359.579
+          ],
+          [
+            618.8,
+            362.416
+          ],
+          [
+            621.258,
+            365.162
+          ],
+          [
+            623.717,
+            367.8
+          ],
+          [
+            626.175,
+            370.315
+          ],
+          [
+            628.633,
+            372.69
+          ],
+          [
+            631.091,
+            374.91
+          ],
+          [
+            633.55,
+            376.963
+          ],
+          [
+            636.008,
+            378.835
+          ],
+          [
+            638.466,
+            380.515
+          ],
+          [
+            640.924,
+            381.993
+          ],
+          [
+            643.383,
+            383.259
+          ],
+          [
+            645.841,
+            384.305
+          ],
+          [
+            648.299,
+            385.126
+          ],
+          [
+            650.757,
+            385.716
+          ],
+          [
+            653.216,
+            386.072
+          ],
+          [
+            655.674,
+            386.19
+          ]
+        ],
+        [
+          [
+            655.674,
+            178.058
+          ],
+          [
+            658.132,
+            178.058
+          ],
+          [
+            660.59,
+            178.058
+          ],
+          [
+            663.049,
+            178.058
+          ],
+          [
+            665.507,
+            178.058
+          ],
+          [
+            667.965,
+            178.058
+          ],
+          [
+            670.423,
+            178.058
+          ],
+          [
+            672.882,
+            178.058
+          ],
+          [
+            675.34,
+            178.058
+          ],
+          [
+            677.798,
+            178.058
+          ],
+          [
+            680.256,
+            178.058
+          ],
+          [
+            682.715,
+            178.058
+          ],
+          [
+            685.173,
+            178.058
+          ],
+          [
+            687.631,
+            178.058
+          ],
+          [
+            690.089,
+            178.058
+          ],
+          [
+            692.548,
+            178.058
+          ],
+          [
+            695.006,
+            178.058
+          ],
+          [
+            697.464,
+            178.058
+          ],
+          [
+            699.922,
+            178.058
+          ],
+          [
+            702.381,
+            178.058
+          ],
+          [
+            704.839,
+            178.058
+          ],
+          [
+            707.297,
+            178.058
+          ],
+          [
+            709.755,
+            178.058
+          ],
+          [
+            712.214,
+            178.058
+          ],
+          [
+            714.672,
+            178.058
+          ],
+          [
+            717.13,
+            178.058
+          ],
+          [
+            719.588,
+            178.058
+          ],
+          [
+            722.047,
+            178.058
+          ],
+          [
+            724.505,
+            178.058
+          ],
+          [
+            726.963,
+            178.058
+          ],
+          [
+            729.421,
+            178.058
+          ],
+          [
+            731.88,
+            178.058
+          ],
+          [
+            734.338,
+            178.058
+          ],
+          [
+            736.796,
+            178.058
+          ],
+          [
+            739.254,
+            178.058
+          ],
+          [
+            741.713,
+            178.058
+          ],
+          [
+            744.171,
+            178.058
+          ],
+          [
+            746.629,
+            178.058
+          ],
+          [
+            749.087,
+            178.058
+          ],
+          [
+            751.546,
+            178.058
+          ],
+          [
+            754.004,
+            178.058
+          ],
+          [
+            756.462,
+            178.058
+          ],
+          [
+            758.92,
+            178.058
+          ],
+          [
+            761.379,
+            178.058
+          ],
+          [
+            763.837,
+            178.058
+          ],
+          [
+            766.295,
+            178.058
+          ],
+          [
+            768.753,
+            178.058
+          ],
+          [
+            771.212,
+            178.058
+          ],
+          [
+            773.67,
+            178.058
+          ],
+          [
+            776.128,
+            178.058
+          ],
+          [
+            778.586,
+            178.058
+          ],
+          [
+            781.045,
+            178.058
+          ],
+          [
+            783.503,
+            178.058
+          ],
+          [
+            785.961,
+            178.058
+          ],
+          [
+            788.419,
+            178.058
+          ],
+          [
+            790.878,
+            178.058
+          ],
+          [
+            793.336,
+            178.058
+          ],
+          [
+            795.794,
+            178.058
+          ],
+          [
+            798.252,
+            178.058
+          ],
+          [
+            800.711,
+            178.058
+          ],
+          [
+            803.169,
+            178.058
+          ],
+          [
+            805.627,
+            178.058
+          ],
+          [
+            808.085,
+            178.058
+          ],
+          [
+            810.544,
+            178.058
+          ],
+          [
+            813.002,
+            178.058
+          ],
+          [
+            815.46,
+            178.058
+          ],
+          [
+            817.918,
+            178.058
+          ],
+          [
+            820.377,
+            178.058
+          ],
+          [
+            822.835,
+            178.058
+          ],
+          [
+            825.293,
+            178.058
+          ],
+          [
+            827.751,
+            178.058
+          ],
+          [
+            830.21,
+            178.058
+          ],
+          [
+            832.668,
+            178.058
+          ],
+          [
+            835.126,
+            178.058
+          ],
+          [
+            837.584,
+            178.058
+          ],
+          [
+            840.043,
+            178.058
+          ],
+          [
+            842.501,
+            178.058
+          ],
+          [
+            844.959,
+            178.058
+          ],
+          [
+            847.417,
+            178.058
+          ],
+          [
+            849.876,
+            178.058
+          ],
+          [
+            852.334,
+            178.058
+          ]
+        ],
+        [
+          [
+            655.674,
+            386.19
+          ],
+          [
+            658.132,
+            386.19
+          ],
+          [
+            660.59,
+            386.19
+          ],
+          [
+            663.049,
+            386.19
+          ],
+          [
+            665.507,
+            386.19
+          ],
+          [
+            667.965,
+            386.19
+          ],
+          [
+            670.423,
+            386.19
+          ],
+          [
+            672.882,
+            386.19
+          ],
+          [
+            675.34,
+            386.19
+          ],
+          [
+            677.798,
+            386.19
+          ],
+          [
+            680.256,
+            386.19
+          ],
+          [
+            682.715,
+            386.19
+          ],
+          [
+            685.173,
+            386.19
+          ],
+          [
+            687.631,
+            386.19
+          ],
+          [
+            690.089,
+            386.19
+          ],
+          [
+            692.548,
+            386.19
+          ],
+          [
+            695.006,
+            386.19
+          ],
+          [
+            697.464,
+            386.19
+          ],
+          [
+            699.922,
+            386.19
+          ],
+          [
+            702.381,
+            386.19
+          ],
+          [
+            704.839,
+            386.19
+          ],
+          [
+            707.297,
+            386.19
+          ],
+          [
+            709.755,
+            386.19
+          ],
+          [
+            712.214,
+            386.19
+          ],
+          [
+            714.672,
+            386.19
+          ],
+          [
+            717.13,
+            386.19
+          ],
+          [
+            719.588,
+            386.19
+          ],
+          [
+            722.047,
+            386.19
+          ],
+          [
+            724.505,
+            386.19
+          ],
+          [
+            726.963,
+            386.19
+          ],
+          [
+            729.421,
+            386.19
+          ],
+          [
+            731.88,
+            386.19
+          ],
+          [
+            734.338,
+            386.19
+          ],
+          [
+            736.796,
+            386.19
+          ],
+          [
+            739.254,
+            386.19
+          ],
+          [
+            741.713,
+            386.19
+          ],
+          [
+            744.171,
+            386.19
+          ],
+          [
+            746.629,
+            386.19
+          ],
+          [
+            749.087,
+            386.19
+          ],
+          [
+            751.546,
+            386.19
+          ],
+          [
+            754.004,
+            386.19
+          ],
+          [
+            756.462,
+            386.19
+          ],
+          [
+            758.92,
+            386.19
+          ],
+          [
+            761.379,
+            386.19
+          ],
+          [
+            763.837,
+            386.19
+          ],
+          [
+            766.295,
+            386.19
+          ],
+          [
+            768.753,
+            386.19
+          ],
+          [
+            771.212,
+            386.19
+          ],
+          [
+            773.67,
+            386.19
+          ],
+          [
+            776.128,
+            386.19
+          ],
+          [
+            778.586,
+            386.19
+          ],
+          [
+            781.045,
+            386.19
+          ],
+          [
+            783.503,
+            386.19
+          ],
+          [
+            785.961,
+            386.19
+          ],
+          [
+            788.419,
+            386.19
+          ],
+          [
+            790.878,
+            386.19
+          ],
+          [
+            793.336,
+            386.19
+          ],
+          [
+            795.794,
+            386.19
+          ],
+          [
+            798.252,
+            386.19
+          ],
+          [
+            800.711,
+            386.19
+          ],
+          [
+            803.169,
+            386.19
+          ],
+          [
+            805.627,
+            386.19
+          ],
+          [
+            808.085,
+            386.19
+          ],
+          [
+            810.544,
+            386.19
+          ],
+          [
+            813.002,
+            386.19
+          ],
+          [
+            815.46,
+            386.19
+          ],
+          [
+            817.918,
+            386.19
+          ],
+          [
+            820.377,
+            386.19
+          ],
+          [
+            822.835,
+            386.19
+          ],
+          [
+            825.293,
+            386.19
+          ],
+          [
+            827.751,
+            386.19
+          ],
+          [
+            830.21,
+            386.19
+          ],
+          [
+            832.668,
+            386.19
+          ],
+          [
+            835.126,
+            386.19
+          ],
+          [
+            837.584,
+            386.19
+          ],
+          [
+            840.043,
+            386.19
+          ],
+          [
+            842.501,
+            386.19
+          ],
+          [
+            844.959,
+            386.19
+          ],
+          [
+            847.417,
+            386.19
+          ],
+          [
+            849.876,
+            386.19
+          ],
+          [
+            852.334,
+            386.19
+          ]
+        ],
+        [
+          [
+            172.217,
+            173.142
+          ],
+          [
+            244.326,
+            173.142
+          ],
+          [
+            244.326,
+            343.581
+          ],
+          [
+            172.217,
+            343.581
+          ],
+          [
+            172.217,
+            173.142
+          ]
+        ]
+      ],
+      "zero": 178.058
+    },
+    "graphTop": 118.31,
+    "clearance": 13.011637268066409,
+    "nonTargetByteHash": "a25cef65a06f02f4ca309f72e91d97da0c446a4d94b43cb21fb721bff67da2e6",
+    "native": "05-actual-readable-half-wave-SVG-preview.png"
+  },
+  "uhd": {
+    "workbench": {
+      "facts": {
+        "ppm": 580.752427184466,
+        "body": {
+          "coil": [
+            568.0621359223301,
+            567.474651092233,
+            823.5932038834951,
+            1171.4571753640778
+          ],
+          "voltage": [
+            1584.3788834951456,
+            375.8263501213593,
+            2978.1847087378637,
+            584.897223907767
+          ],
+          "heat": [
+            1584.3788834951456,
+            1049.4991656553398,
+            2978.1847087378637,
+            1322.4528064320389
+          ]
+        },
+        "labels": [
+          {
+            "s": "B →  ·  线圈斜投影",
+            "anchor": {
+              "x": 695.8276699029126,
+              "y": 335.17368021844663
+            },
+            "font": "22px sans-serif",
+            "color": "#38bdf8",
+            "box": [
+              604.5469081841626,
+              322.23618021844663,
+              788.1084316216626,
+              345.23618021844663
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "源 e = 0.00 V",
+            "anchor": {
+              "x": 695.8276699029126,
+              "y": 1328.2603307038835
+            },
+            "font": "22px sans-serif",
+            "color": "#fbbf24",
+            "box": [
+              631.3154628716626,
+              1316.3228307038835,
+              760.6660488091626,
+              1337.3228307038835
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "中性面 · 线圈平面 ⟂ B · e=0",
+            "anchor": {
+              "x": 695.8276699029126,
+              "y": 207.40814623786423
+            },
+            "font": "22px sans-serif",
+            "color": "#fbbf24",
+            "box": [
+              560.6684902154126,
+              194.47064623786423,
+              831.7514980279126,
+              216.47064623786423
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "理想半波整流 · 负载",
+            "anchor": {
+              "x": 2281.2817961165047,
+              "y": 126.10280643203885
+            },
+            "font": "bold 23px sans-serif",
+            "color": "#e2e8f0",
+            "box": [
+              2178.0620695540047,
+              111.44655643203885,
+              2383.5015226790047,
+              136.44655643203885
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "u / V · 0–12.6 · Urms=6.28",
+            "anchor": {
+              "x": 2281.2817961165047,
+              "y": 277.09843750000005
+            },
+            "font": "22px sans-serif",
+            "color": "#38bdf8",
+            "box": [
+              2152.3604093977547,
+              267.16093750000005,
+              2410.9678312727547,
+              283.16093750000005
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "p / W · 0–15.8 · Pavg=3.95",
+            "anchor": {
+              "x": 2281.2817961165047,
+              "y": 939.1562044902913
+            },
+            "font": "22px sans-serif",
+            "color": "#f472b6",
+            "box": [
+              2150.5127531477547,
+              929.2187044902913,
+              2412.8154875227547,
+              950.2187044902913
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "t/T · 源 T=0.50 s · Tᵤ=T",
+            "anchor": {
+              "x": 2281.2817961165047,
+              "y": 1496.6785345873786
+            },
+            "font": "20px sans-serif",
+            "color": "#94a3b8",
+            "box": [
+              2177.9956633040047,
+              1485.1941595873786,
+              2384.3511320540047,
+              1505.1941595873786
+            ],
+            "maxWidth": null
+          }
+        ],
+        "barCollisions": [],
+        "ph": 0,
+        "dots": [
+          {
+            "x": 1584.3788834951456,
+            "y": 584.897223907767,
+            "fill": "#38bdf8",
+            "r": 4
+          },
+          {
+            "x": 1584.3788834951456,
+            "y": 1322.4528064320389,
+            "fill": "#f472b6",
+            "r": 4
+          }
+        ],
+        "curveCounts": [
+          [
+            81,
+            81
+          ],
+          [
+            81,
+            81
+          ]
+        ],
+        "nativeAreaPixels2": 95111.09363394282,
+        "averageAreaPixels2": 95111.09363394289,
+        "actualCamera": {
+          "bounds": {
+            "minX": -2.55,
+            "maxX": 2.6,
+            "minY": -1.2,
+            "maxY": 1.18
+          },
+          "width": 3744,
+          "height": 2044,
+          "scale": 1.1838560567198018,
+          "offsetX": -146.88131067961172,
+          "offsetY": -152.5340867718446,
+          "safe": {
+            "left": 30,
+            "right": 3074.875,
+            "top": 28,
+            "bottom": 1722.546875
+          },
+          "stockStory": false,
+          "automatic": true
+        }
+      },
+      "formula": [
+        "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e),\\quad T_u=T\\end{gathered}",
+        "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}=\\frac{E_m}{2}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+        "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}"
+      ],
+      "photo": "4K-workbench-actual-half-wave.png"
+    },
+    "direct": {
+      "facts": {
+        "ppm": 557.3209951456311,
+        "body": {
+          "coil": [
+            547.4424757281553,
+            763.6823725728154,
+            792.663713592233,
+            1343.2962075242717
+          ],
+          "voltage": [
+            1522.7542172330095,
+            579.7664441747572,
+            2860.324605582524,
+            780.4020024271844
+          ],
+          "heat": [
+            1522.7542172330095,
+            1226.2587985436892,
+            2860.324605582524,
+            1488.199666262136
+          ]
+        },
+        "labels": [
+          {
+            "s": "B →  ·  线圈斜投影",
+            "anchor": {
+              "x": 670.053094660194,
+              "y": 540.753974514563
+            },
+            "font": "22px sans-serif",
+            "color": "#38bdf8",
+            "box": [
+              578.772332941444,
+              527.816474514563,
+              762.333856378944,
+              550.816474514563
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "源 e = 0.00 V",
+            "anchor": {
+              "x": 670.053094660194,
+              "y": 1493.772876213592
+            },
+            "font": "22px sans-serif",
+            "color": "#fbbf24",
+            "box": [
+              605.540887628944,
+              1481.835376213592,
+              734.891473566444,
+              1502.835376213592
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "中性面 · 线圈平面 ⟂ B · e=0",
+            "anchor": {
+              "x": 670.053094660194,
+              "y": 418.14335558252424
+            },
+            "font": "22px sans-serif",
+            "color": "#fbbf24",
+            "box": [
+              534.893914972694,
+              405.20585558252424,
+              805.976922785194,
+              427.20585558252424
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "理想半波整流 · 负载",
+            "anchor": {
+              "x": 2191.5394114077667,
+              "y": 340.11841626213584
+            },
+            "font": "bold 23px sans-serif",
+            "color": "#e2e8f0",
+            "box": [
+              2088.3196848452667,
+              325.46216626213584,
+              2293.7591379702667,
+              350.46216626213584
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "u / V · 0–12.6 · Urms=6.28",
+            "anchor": {
+              "x": 2191.5394114077667,
+              "y": 485.0218749999999
+            },
+            "font": "22px sans-serif",
+            "color": "#38bdf8",
+            "box": [
+              2062.6180246890167,
+              475.0843749999999,
+              2321.2254465640167,
+              491.0843749999999
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "p / W · 0–15.8 · Pavg=3.95",
+            "anchor": {
+              "x": 2191.5394114077667,
+              "y": 1120.3678094660193
+            },
+            "font": "22px sans-serif",
+            "color": "#f472b6",
+            "box": [
+              2060.7703684390167,
+              1110.4303094660193,
+              2323.0731028140167,
+              1131.4303094660193
+            ],
+            "maxWidth": null
+          },
+          {
+            "s": "t/T · 源 T=0.50 s · Tᵤ=T",
+            "anchor": {
+              "x": 2191.5394114077667,
+              "y": 1655.3959648058253
+            },
+            "font": "20px sans-serif",
+            "color": "#94a3b8",
+            "box": [
+              2088.2532785952667,
+              1643.9115898058253,
+              2294.6087473452667,
+              1663.9115898058253
+            ],
+            "maxWidth": null
+          }
+        ],
+        "barCollisions": [],
+        "ph": 0,
+        "dots": [
+          {
+            "x": 1522.7542172330095,
+            "y": 780.4020024271844,
+            "fill": "#38bdf8",
+            "r": 4
+          },
+          {
+            "x": 1522.7542172330095,
+            "y": 1488.199666262136,
+            "fill": "#f472b6",
+            "r": 4
+          }
+        ],
+        "curveCounts": [
+          [
+            81,
+            81
+          ],
+          [
+            81,
+            81
+          ]
+        ],
+        "nativeAreaPixels2": 87591.08703969294,
+        "averageAreaPixels2": 87591.08703969281,
+        "actualCamera": {
+          "bounds": {
+            "minX": -2.55,
+            "maxX": 2.6,
+            "minY": -1.2,
+            "maxY": 1.18
+          },
+          "width": 3840,
+          "height": 2160,
+          "scale": 1.0750790801420353,
+          "offsetX": -249.83146237864094,
+          "offsetY": -26.51070995145642,
+          "safe": {
+            "left": 30,
+            "right": 2954.203125,
+            "top": 90,
+            "bottom": 2028.125
+          },
+          "stockStory": false,
+          "automatic": true
+        }
+      },
+      "formula": [
+        "\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e),\\quad T_u=T\\end{gathered}",
+        "\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}=\\frac{E_m}{2}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}",
+        "\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}",
+        "e=0.00\\,\\mathrm V,\\;E_m=12.57\\,\\mathrm V",
+        "U_{\\rm rms}=6.28\\,\\mathrm V,\\;P_{\\rm avg}=3.95\\,\\mathrm W",
+        "u=0.00\\,\\mathrm V,\\;Q=0.000\\,\\mathrm J"
+      ],
+      "photo": "4K-direct-actual-half-wave.png"
+    }
+  },
+  "status": "RED_PRESERVE_ACTUAL_PARTIAL"
+}
