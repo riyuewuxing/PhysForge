@@ -1,0 +1,100 @@
+name: V4 night CL6 C02 exact portrait legend repair proof
+on:
+  push:
+    branches: ['assist/v4-dot-overnight-cl6-teaching']
+    paths:
+      - '.github/workflows/v4-night-cl6-c02-legend.yml'
+      - 'scripts/v4-night-cl6-c02-legend.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  c02-legend:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Reject any productive change beyond the authorized C02 caption
+        run: |
+          set -euo pipefail
+          git diff --name-only 453365a4279b215a0aac2802737f8b9ba1d49522 HEAD > "$RUNNER_TEMP/cl6-change-paths.txt"
+          python3 - "$RUNNER_TEMP/cl6-change-paths.txt" <<'PY'
+          import pathlib,sys
+          names=pathlib.Path(sys.argv[1]).read_text().splitlines()
+          production=[n for n in names if n!='LUNA_CL6_RUN_STATE.json' and not n.startswith(('docs/v4-night-cl6-','scripts/v4-night-cl6-','.github/workflows/v4-night-cl6-'))]
+          assert production==['simulations/comp-chaos-normal-coriolis/plugin.ts'],production
+          PY
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Retrieve the actual old C02 cropped portrait and wide originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/c02-before.zip"
+          gh api 'repos/riyuewuxing/PhysForge/actions/artifacts/15940812268/zip' > "$zip"
+          printf '%s  %s\n' b192dd58c67fd6edc2cb65b5353cf02b6bd74c56b033c9d30b7ec5a304ddaa85 "$zip" | sha256sum -c -
+          unzip -tq "$zip"
+          mkdir -p artifacts/cl6-c02-before artifacts/v4-night-cl6-c02-legend
+          unzip -q "$zip" -d artifacts/cl6-c02-before
+      - name: Targeted discovery-checked C02 tests and one new exact web build
+        run: |
+          set -euo pipefail
+          report='artifacts/v4-night-cl6-c02-legend/c02-targeted-vitest.json'
+          pnpm exec vitest run simulations/comp-chaos-normal-coriolis/engine.test.ts --reporter=json --outputFile="$report"
+          node - "$report" <<'JS'
+          const fs=require('node:fs'),r=JSON.parse(fs.readFileSync(process.argv[2]));
+          const s=r.testResults.filter(x=>x.name.endsWith('/simulations/comp-chaos-normal-coriolis/engine.test.ts'));
+          if(s.length!==1||s[0].assertionResults.length===0||s[0].assertionResults.some(x=>x.status!=='passed'))throw Error('exact target test discovery missing');
+          console.log('CL6_C02_TARGET_TESTS',s[0].assertionResults.length);
+          JS
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prove actual narrow before/after glyphs and unchanged wide paint
+        run: |
+          set -euo pipefail
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then
+            export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+          node --check scripts/v4-night-cl6-c02-legend.mjs
+          node scripts/v4-night-cl6-c02-legend.mjs
+      - name: Keep actual scoped PNGs and reports, including failure
+        if: always()
+        run: |
+          set -euo pipefail
+          cd artifacts/v4-night-cl6-c02-legend
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-night-cl6-c02-legend
+          path: artifacts/v4-night-cl6-c02-legend/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

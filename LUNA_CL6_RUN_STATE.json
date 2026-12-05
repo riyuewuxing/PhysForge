@@ -4,7 +4,7 @@
   "branch": "assist/v4-dot-overnight-cl6-teaching",
   "task_id": "PF-V4-NIGHT-CL6-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:08:42.838Z",
+  "updated_at_utc": "2026-12-05T16:11:50.721Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "product_state": "UNVERIFIED_SHARED_CANDIDATE",
   "last_evidence": [
@@ -85,6 +85,15 @@
       "archive_zip_sha256": "ef0888ea6b445aebbda04b45a766c0d78c69e116a729a4c16c2ddcc1949447f6",
       "receipt": "docs/v4-night-cl6-civ-geometry.json",
       "conclusion": "success"
+    },
+    {
+      "scope": "B5",
+      "run_id": 47540278545,
+      "job_id": 145736769223,
+      "artifact_id": 15941167714,
+      "archive_zip_sha256": "9d9a380ab02eee0f308f5ed8cb48a3cf55b0aa6a820e10d0a6819f49f90d1905",
+      "receipt": "docs/v4-night-cl6-b5-media.json",
+      "conclusion": "success"
     }
   ],
   "completed": [
@@ -95,23 +104,23 @@
     {
       "model": "stse-em-launch-regen-brake",
       "status": "SCOPED_CIVILIAN_EVIDENCE_ONLY"
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "status": "SCOPED_EVIDENCE_WITH_HARMONIC_MEDIA_RECOVERED"
     }
   ],
   "remaining": [
     {
-      "model": "builder-custom-ode-lab",
-      "action": "B5 media density recovery only"
-    },
-    {
       "model": "comp-chaos-normal-coriolis",
-      "action": "C02 actual portrait legend overflow, exact public local correction"
+      "action": "one authorized model-local portrait legend repair, verify corrected actual rendering and wide no regression"
     }
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Decode all original B5 VP8 files, recapture deficient clip only with same shared product. Then C02 model-local portrait legend adjustment and isolated exact build, preserving geometry/physics and using full-quality raw PNGs.",
+  "next_action": "Verify the one-file C02 viewport legend candidate on a fresh exact public web build; preserve old positive/broken portrait witness, unchanged full-width markers/paths and visible quantitative lines. Shared title layout remains Sol-owned.",
   "watchdog": {
-    "check_after_utc": "2026-12-05T16:18:42.838Z",
-    "on_dependency_or_queue_delay": "retain exact primary and geometry evidence and continue independent C02 source review; never auto-resume after actual quota stop"
+    "check_after_utc": "2026-12-05T16:21:50.721Z",
+    "on_dependency_or_queue_delay": "retain exact B5 media and C02 primary raw evidence; no broader model or general build retry"
   }
 }

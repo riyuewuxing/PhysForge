@@ -1,0 +1,131 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "recovery_audit_sha": "ef53ceecca0e3082c9f8d8a4ba1ef0fcb3ad8eaa",
+  "run": 47540278545,
+  "job": {
+    "id": 145736769223,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 15941167714,
+    "name": "v4-night-cl6-b5-media",
+    "digest": "sha256:9d9a380ab02eee0f308f5ed8cb48a3cf55b0aa6a820e10d0a6819f49f90d1905",
+    "bytes": 1062799
+  },
+  "report_sha256": "9a269177e7d1a37eced968b3a5661e6969c54010c620cc1cc4d6344757daa169",
+  "decodedOriginals": [
+    {
+      "preset": "harmonic-undamped",
+      "file": "harmonic-undamped-1920x1080-motion.webm",
+      "sha256": "96e67d9acdc1404dfbc4dd1fc6a81cb85dc44e5893c7bbd258b5eefefe5d076f",
+      "archive": 15940827818,
+      "priorRun": 47539473835,
+      "decoded": {
+        "codec": "vp8",
+        "width": 1920,
+        "height": 1080,
+        "frames": 22,
+        "firstPTS": 0,
+        "lastPTS": 1.975,
+        "maxPTSGap": 0.2469999999999999,
+        "probe": "harmonic-undamped-original-frames.json",
+        "probeSha256": "d01c707e8de661e75270eb1e03243a2d7e47576ea7ac0a8ef2d7936f1e028ad6",
+        "minimumFrames": 25
+      }
+    },
+    {
+      "preset": "nonlinear-duffing-expr",
+      "file": "nonlinear-duffing-expr-1920x1080-motion.webm",
+      "sha256": "140b3ca8fdc21388cb31e809726c38580116ecac3efc76e2d75ccf8467512e9f",
+      "archive": 15940827818,
+      "priorRun": 47539473835,
+      "decoded": {
+        "codec": "vp8",
+        "width": 1920,
+        "height": 1080,
+        "frames": 57,
+        "firstPTS": 0,
+        "lastPTS": 5.061,
+        "maxPTSGap": 0.22699999999999987,
+        "probe": "nonlinear-duffing-expr-original-frames.json",
+        "probeSha256": "8232b55ec6178d9ec13f137e6f03545652db8ad62e4315f82803e5dff8bd233c",
+        "minimumFrames": 25
+      }
+    },
+    {
+      "preset": "kepler-elliptical-orbit",
+      "file": "kepler-elliptical-orbit-1920x1080-motion.webm",
+      "sha256": "14bf7e088b756993da107e21caaa9ef49a060b575860c216971343a17f0d5708",
+      "archive": 15940827818,
+      "priorRun": 47539473835,
+      "decoded": {
+        "codec": "vp8",
+        "width": 1920,
+        "height": 1080,
+        "frames": 40,
+        "firstPTS": 0,
+        "lastPTS": 3.335,
+        "maxPTSGap": 0.262,
+        "probe": "kepler-elliptical-orbit-original-frames.json",
+        "probeSha256": "781aca3853e95700a14d79c2ba882288ee20a3364ff50df7ae4100267b075ab1",
+        "minimumFrames": 25
+      }
+    },
+    {
+      "preset": "lagrangian-driven-pendulum",
+      "file": "lagrangian-driven-pendulum-1920x1080-motion.webm",
+      "sha256": "ce5dd520db025bb778b4526e46b3bec468e3ce91e2df051596fa8e2e79c2e825",
+      "archive": 15940827818,
+      "priorRun": 47539473835,
+      "decoded": {
+        "codec": "vp8",
+        "width": 1920,
+        "height": 1080,
+        "frames": 52,
+        "firstPTS": 0,
+        "lastPTS": 4.684,
+        "maxPTSGap": 0.278,
+        "probe": "lagrangian-driven-pendulum-original-frames.json",
+        "probeSha256": "575b5035cd4b4743ceebb39bf2d1b0bc45a01db68b3526d275763f82e9b509ad",
+        "minimumFrames": 25
+      }
+    }
+  ],
+  "deficientScopeReplay": [
+    {
+      "preset": "harmonic-undamped",
+      "file": "harmonic-undamped-recovered.webm",
+      "sha256": "3ba22308323eac70d5c6ea16acccdfcd54e4079fa41978b137a7c3bb18143bab",
+      "trace": "harmonic-undamped-recovered-rendered-states.json",
+      "traceSha256": "cd4e2cbfacea79468377eb6a9cd77b98f46fa3eefe746f6ec9ee1435ffb25ce7",
+      "renderedSamples": 326,
+      "finalT": 1.6624999999999954,
+      "error": null,
+      "errors": [],
+      "external": [],
+      "late": {
+        "file": "harmonic-undamped-recovered-late.png",
+        "sha256": "c79a4afd462a56859a7001c34a250ef0f9adab669b3867a6eac632124400b584"
+      },
+      "harmonic": {
+        "worstX": 4.656437291306048e-9,
+        "worstV": 2.459367587359651e-8
+      },
+      "decoded": {
+        "codec": "vp8",
+        "width": 1280,
+        "height": 720,
+        "frames": 146,
+        "firstPTS": 0,
+        "lastPTS": 5.662,
+        "maxPTSGap": 0.133,
+        "probe": "harmonic-undamped-recovered-frames.json",
+        "probeSha256": "68b302c339a03ecd6a019bbfed7dedd38a6b3a232e10842c0c45a204e66ed3f7",
+        "minimumFrames": 25
+      }
+    }
+  ],
+  "boundaries": "Only the deficient harmonic recording was resampled. Product/physics, frame threshold >=25 and original failed capture retained; no full build or repeat static matrix. This is not a strict or physical device sign-off."
+}
