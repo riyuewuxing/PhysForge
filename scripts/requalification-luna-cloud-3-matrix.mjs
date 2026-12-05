@@ -139,110 +139,120 @@ const checkFormula = async (page, hostTestId, required) => {
   return result;
 };
 
-const formulaHasScrollableOverflow = (page, hostTestId) => page.evaluate((testId) => {
+const formulaTailScrollCandidate = (page, hostTestId) => page.evaluate((testId) => {
   const host = document.querySelector(`[data-testid="${testId}"]`);
-  if (!host) return false;
-  let element = host;
+  if (!host) return null;
+  const rows = [...host.querySelectorAll('.pf-katex-row, .pf-live-formula-markup')]
+    .filter((row) => row.getClientRects().length);
+  const row = rows.at(-1);
+  const ink = row?.querySelector('.katex-html');
+  if (!row || !ink) return null;
+  const range = document.createRange();
+  range.selectNodeContents(ink);
+  const rects = [...range.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0);
+  if (!rects.length) return null;
+  const inkTop = Math.min(...rects.map((rect) => rect.top));
+  const inkBottom = Math.max(...rects.map((rect) => rect.bottom));
+  let element = row.parentElement;
   while (element && element !== document.documentElement) {
     const style = getComputedStyle(element);
-    if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) return true;
+    if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) {
+      const rect = element.getBoundingClientRect();
+      const clippedTop = inkTop < rect.top - 2;
+      const clippedBottom = inkBottom > rect.bottom + 2;
+      if (clippedTop || clippedBottom) {
+        const direction = clippedBottom ? 1 : -1;
+        const maxScroll = element.scrollHeight - element.clientHeight;
+        const canScroll = direction > 0 ? element.scrollTop < maxScroll - .5 : element.scrollTop > .5;
+        const candidate = {
+        elementTestId: element.dataset.testid ?? null, initialScrollTop: element.scrollTop,
+        scrollHeight: element.scrollHeight, clientHeight: element.clientHeight,
+        left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom,
+        inkTop, inkBottom, rowText: ink.textContent ?? row.textContent?.trim() ?? '',
+        direction, wheelDelta: clippedBottom ? inkBottom - rect.bottom + 4 : inkTop - rect.top - 4
+        };
+        return canScroll && candidate.elementTestId ? candidate : { ...candidate, blocked: true };
+      }
+    }
     element = element.parentElement;
   }
-  return false;
+  return null;
 }, hostTestId);
+
+const formulaHasScrollableOverflow = async (page, hostTestId) => Boolean(await formulaTailScrollCandidate(page, hostTestId));
 
 const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTestId, physicalState, captureTailPhoto) => {
   const target = page.getByTestId(hostTestId);
   const visibleInputsBefore = await readInputs(page);
-  const candidate = await target.evaluate((host) => {
-    let element = host;
-    while (element && element !== document.documentElement) {
-      const style = getComputedStyle(element);
-      if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) {
-        const rect = element.getBoundingClientRect();
-        return { elementTestId: element.dataset.testid ?? null, initialScrollTop: element.scrollTop,
-          scrollHeight: element.scrollHeight, clientHeight: element.clientHeight,
-          left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
-      }
-      element = element.parentElement;
-    }
-    return null;
-  });
+  const candidate = await formulaTailScrollCandidate(page, hostTestId);
   assert.ok(candidate,
-    `${model.code}/${preset}/${mode} formula content overflows but has no scrollable host: ${JSON.stringify(await inspectFormula(page, hostTestId))}`);
+    `${model.code}/${preset}/${mode} final formula ink is clipped without a scrollable host: ${JSON.stringify(await inspectFormula(page, hostTestId))}`);
+  assert.equal(candidate.blocked, undefined,
+    `${model.code}/${preset}/${mode} final formula row cannot be exposed by its nearest scrollport: ${JSON.stringify(candidate)}`);
 
   const hostBox = await target.boundingBox();
   assert.ok(hostBox, `${model.code}/${preset} ${hostTestId} formula host is not on screen`);
-  await page.mouse.move(Math.min(hostBox.x + Math.max(12, hostBox.width / 2), candidate.right - 8),
-    Math.max(candidate.top + 12, Math.min(hostBox.y + Math.min(hostBox.height / 2, 36), candidate.bottom - 12)));
-  await page.mouse.wheel(0, 8000);
-  await settle(page);
-  const afterWheel = await target.evaluate((host) => {
-    let element = host;
-    while (element && element !== document.documentElement) {
-      const style = getComputedStyle(element);
-      if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) {
-        return { scrollTop: element.scrollTop, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight };
-      }
-      element = element.parentElement;
-    }
-    return null;
-  });
-  assert.ok(afterWheel && afterWheel.scrollTop > candidate.initialScrollTop,
-    `${model.code}/${preset}/${mode} formula did not respond to a real wheel gesture: ${JSON.stringify({ candidate, afterWheel })}`);
-
-  const tail = await target.evaluate((host) => {
-    let element = host;
-    while (element && element !== document.documentElement) {
-      const style = getComputedStyle(element);
-      if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) {
-        element.scrollTop = element.scrollHeight;
-        const scroller = element.getBoundingClientRect();
-        const rows = [...host.querySelectorAll('.pf-katex-row, .pf-live-formula-markup')]
-          .filter((row) => row.getClientRects().length);
-        const row = rows.at(-1);
-        const ink = row?.querySelector('.katex-html');
-        const range = document.createRange();
-        if (ink) range.selectNodeContents(ink);
-        const rects = ink ? [...range.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0) : [];
-        const rowBox = row?.getBoundingClientRect();
-        return { scrollTop: element.scrollTop, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight,
-          scrollerTop: scroller.top, scrollerBottom: scroller.bottom, lastText: ink?.textContent ?? row?.textContent?.trim() ?? '',
-          lastInkTop: rects.length ? Math.min(...rects.map((rect) => rect.top)) : null,
-          lastInkBottom: rects.length ? Math.max(...rects.map((rect) => rect.bottom)) : null,
-          lastRowTop: rowBox?.top ?? null, lastRowBottom: rowBox?.bottom ?? null };
-      }
-      element = element.parentElement;
-    }
-    return null;
-  });
-  assert.ok(tail && tail.scrollTop >= afterWheel.scrollTop,
-    `${model.code}/${preset}/${mode} formula did not reach its final row after scrolling: ${JSON.stringify({ candidate, afterWheel, tail })}`);
-  assert.ok(tail.lastText && tail.lastInkTop !== null && tail.lastInkBottom !== null,
-    `${model.code}/${preset}/${mode} final formula row has no rendered ink: ${JSON.stringify(tail)}`);
-  assert.ok(tail.lastInkTop >= tail.scrollerTop - 1 && tail.lastInkBottom <= tail.scrollerBottom + 1,
-    `${model.code}/${preset}/${mode} scrolling cannot expose the final formula row: ${JSON.stringify(tail)}`);
+  const originalScrollTops = new Map();
+  const scrollSteps = [];
+  let current = candidate, lastScrollerTestId = candidate.elementTestId, scrollInfo = null;
+  for (let attempt = 0; current && attempt < 4; attempt++) {
+    assert.equal(current.blocked, undefined,
+      `${model.code}/${preset}/${mode} final formula row cannot be exposed by its nearest scrollport: ${JSON.stringify(current)}`);
+    const pointerX = Math.min(Math.max(hostBox.x + hostBox.width / 2, current.left + 8), current.right - 8);
+    const pointerY = Math.max(8, Math.min((current.top + current.bottom) / 2, viewport.height - 8));
+    await page.mouse.move(pointerX, pointerY);
+    await page.mouse.wheel(0, current.direction * Math.max(4, Math.ceil(Math.abs(current.wheelDelta))));
+    await settle(page);
+    const moved = await page.evaluate((testId) => {
+      const element = document.querySelector(`[data-testid="${testId}"]`);
+      return element ? { scrollTop: element.scrollTop, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight } : null;
+    }, current.elementTestId);
+    assert.ok(moved && (current.direction > 0 ? moved.scrollTop > current.initialScrollTop + .5 : moved.scrollTop < current.initialScrollTop - .5),
+      `${model.code}/${preset}/${mode} formula did not respond to a real wheel gesture: ${JSON.stringify({ current, moved })}`);
+    originalScrollTops.set(current.elementTestId, current.initialScrollTop);
+    scrollSteps.push({ scrollerTestId: current.elementTestId, direction: current.direction,
+      delta: current.wheelDelta, scrollTop: moved.scrollTop });
+    lastScrollerTestId = current.elementTestId;
+    current = await formulaTailScrollCandidate(page, hostTestId);
+  }
+  assert.equal(current, null,
+    `${model.code}/${preset}/${mode} scrolling did not expose every clipped tail formula row: ${JSON.stringify(current)}`);
+  scrollInfo = await target.evaluate((host, scrollerTestId) => {
+    const element = scrollerTestId ? document.querySelector(`[data-testid="${scrollerTestId}"]`) : host.closest('[data-testid="right-control-panel"],[data-testid="fullscreen-formula"],[data-testid="stage-formula-values"]');
+    const rect = element?.getBoundingClientRect();
+    const rows = [...host.querySelectorAll('.pf-katex-row, .pf-live-formula-markup')].filter(row => row.getClientRects().length);
+    const row = rows.at(-1), ink = row?.querySelector('.katex-html'), range = document.createRange();
+    if (ink) range.selectNodeContents(ink);
+    const rects = ink ? [...range.getClientRects()].filter(rect => rect.width > 0 && rect.height > 0) : [];
+    return { scrollTop: element?.scrollTop ?? null, scrollHeight: element?.scrollHeight ?? null,
+      clientHeight: element?.clientHeight ?? null, scrollerTop: rect?.top ?? null, scrollerBottom: rect?.bottom ?? null,
+      lastText: ink?.textContent ?? row?.textContent?.trim() ?? '',
+      lastInkTop: rects.length ? Math.min(...rects.map(rect => rect.top)) : null,
+      lastInkBottom: rects.length ? Math.max(...rects.map(rect => rect.bottom)) : null };
+  }, lastScrollerTestId);
+  assert.ok(scrollInfo.scrollTop !== null,
+    `${model.code}/${preset}/${mode} final formula scrollport disappeared: ${JSON.stringify({ candidate, scrollInfo })}`);
+  assert.ok(scrollInfo.lastText && scrollInfo.lastInkTop !== null && scrollInfo.lastInkBottom !== null,
+    `${model.code}/${preset}/${mode} final formula row has no rendered ink: ${JSON.stringify(scrollInfo)}`);
+  assert.ok(scrollInfo.lastInkTop >= scrollInfo.scrollerTop - 2 && scrollInfo.lastInkBottom <= scrollInfo.scrollerBottom + 2,
+    `${model.code}/${preset}/${mode} scrolling cannot expose the final formula row: ${JSON.stringify({ candidate, scrollInfo })}`);
   assert.deepEqual(await readState(page, model.key), physicalState,
     `${model.code}/${preset}/${mode} formula scrolling mutated physical state`);
   assert.deepEqual(await readInputs(page), visibleInputsBefore,
     `${model.code}/${preset}/${mode} formula scrolling mutated physical parameters`);
   const photo = captureTailPhoto ? await takePhoto(page, model, preset, viewport, `${mode}-formula-scroll-end`) : null;
-  await target.evaluate((host, prior) => {
-    let element = host;
-    while (element && element !== document.documentElement) {
-      const style = getComputedStyle(element);
-      if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) {
-        element.scrollTop = prior;
-        return;
-      }
-      element = element.parentElement;
+  await target.evaluate((host, priorScrollTops) => {
+    for (const [testId, prior] of priorScrollTops) {
+      const element = document.querySelector(`[data-testid="${testId}"]`);
+      if (element) element.scrollTop = prior;
     }
-  }, candidate.initialScrollTop);
+  }, [...originalScrollTops]);
   await settle(page);
   return { overflow: true, mode, hostTestId, scrollerTestId: candidate.elementTestId,
-    initialScrollTop: candidate.initialScrollTop, wheelScrollTop: afterWheel.scrollTop, finalScrollTop: tail.scrollTop,
+    initialScrollTop: candidate.initialScrollTop, wheelSteps: scrollSteps,
+    finalScrollTop: scrollInfo.scrollTop,
     clientHeight: candidate.clientHeight, scrollHeight: candidate.scrollHeight,
-    finalFormulaText: tail.lastText, finalFormulaVisible: true, stateUnchanged: true, paramsUnchanged: true, photo };
+    finalFormulaText: scrollInfo.lastText, finalFormulaVisible: true, stateUnchanged: true, paramsUnchanged: true, photo };
 };
 
 const inspectOverlayBoxes = (page, requireStory) => page.evaluate((story) => {

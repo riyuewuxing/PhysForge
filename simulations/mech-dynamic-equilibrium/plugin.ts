@@ -302,7 +302,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     return [
       {id:'eq-forces',label:'准静态平衡条件（非运动轨迹）',latex:'\\vec{F}_1+\\vec{F}_2+m\\vec g=\\mathbf 0',substitutedLatex:angle},
       {id:'eq-law',label:s.status==='balanced'?'解析力值':statusLabel(s),latex:law,substitutedLatex:s.status==='balanced'?
-        pair(first,second):
+        s.mode==='fixed-rod'?first+'\\quad '+second:pair(first,second):
         '\\text{无可靠有限平衡解}'},
       ...(s.minPullForceN!==undefined?[{id:'eq-bound',
          label:hemisphereBound?'切线可行域 / 可达最小 / 球顶分配不唯一':inclineBound?'可选角域最小 / 区间外理论极限':'理论拉力下界'+(s.mode==='active-pulley-knot'?'（竖直绳极限不在滑块范围内）':s.sphere?'（球顶连续极限）':''),

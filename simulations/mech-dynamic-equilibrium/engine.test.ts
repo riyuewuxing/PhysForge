@@ -122,6 +122,20 @@ it('keeps the hemisphere rope outside the solid sphere and avoids the nonunique 
 });
 
 import { mechDynamicEquilibriumPlugin, equilibriumGeometry } from './plugin.js';
+it('keeps the fixed-support force and moment readouts on compact live rows',()=>{
+  const params={mode:'fixed-rod' as const,mass:2,baseAngleDeg:30,sweepAngleDeg:60,autoSweep:false,rodLengthM:1.2,pullForceN:8};
+  const state=createInitialState(params);
+  const formulas=mechDynamicEquilibriumPlugin.formatFormulas!(state,params);
+  const law=formulas.find(item=>item.id==='eq-law');
+  const moment=formulas.find(item=>item.id==='eq-moment');
+  expect(law?.substitutedLatex).toContain('|R|=');
+  expect(law?.substitutedLatex).toContain('T=');
+  expect(law?.substitutedLatex).toContain('\\quad');
+  expect(law?.substitutedLatex).not.toContain('\\\\');
+  expect(moment?.latex).toContain('M_O');
+  expect(moment?.substitutedLatex).toContain('M_O=');
+});
+
 it('shares physical geometry between handles, canvas vectors and diagram export',()=>{
   for(const mode of ['dead-knot-rotate','active-pulley-knot','hemisphere-similar','hemisphere-suspension'] as const){
     const p:EquilibriumParams={mode,mass:2,baseAngleDeg:37,sweepAngleDeg:35,autoSweep:false};
