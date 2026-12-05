@@ -238,33 +238,60 @@ async function auditInteractions(page, model, ids) {
       const match = text.match(/\bt\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);
       return match ? Number(match[1]) : null;
     });
+    // E08 solves steady-state RMS values. Its optional clock moves a schematic
+    // AC phase marker only; audit that visible motion instead of requiring a
+    // transient-time readout that would misrepresent its physical model.
+    const quasiStatic = model.code === 'E08';
     const parameterStartTime = await readParameterTime();
-    assert.ok(Number.isFinite(parameterStartTime), 'simulation time is absent during parameter interaction');
+    if (!quasiStatic) assert.ok(Number.isFinite(parameterStartTime), 'simulation time is absent during parameter interaction');
     const playAfterParameter = page.getByTestId('btn-play-pause');
     assert.equal(await playAfterParameter.isDisabled(), false, 'valid preset unexpectedly disabled playback');
+    const quasiStaticStartCanvas = quasiStatic ? await fingerprint(page) : null;
     await playAfterParameter.click();
     await page.waitForFunction(() => document.querySelector('[data-testid="btn-play-pause"]')?.getAttribute('aria-label') === '暂停', undefined, { timeout: 5000 });
-    await page.waitForFunction((before) => {
-      const text = document.querySelector('[data-testid="topbar"]')?.textContent ?? '';
-      const match = text.match(/\bt\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);
-      return match && Number(match[1]) > before + 0.75;
-    }, parameterStartTime, { timeout: 7000 });
+    let quasiStaticAnimatedCanvas = null;
+    if (quasiStatic) {
+      for (let attempt = 0; attempt < 12; attempt += 1) {
+        await page.waitForTimeout(100);
+        quasiStaticAnimatedCanvas = await fingerprint(page);
+        if (quasiStaticStartCanvas && quasiStaticAnimatedCanvas?.hash !== quasiStaticStartCanvas.hash) break;
+      }
+      result.playback = { mode: 'quasistatic-phase-marker', beforeHash: quasiStaticStartCanvas?.hash ?? null,
+        animatedHash: quasiStaticAnimatedCanvas?.hash ?? null, visibleCanvasChanged: Boolean(quasiStaticStartCanvas && quasiStaticAnimatedCanvas?.hash !== quasiStaticStartCanvas.hash) };
+      assert.ok(quasiStaticStartCanvas && quasiStaticAnimatedCanvas && quasiStaticAnimatedCanvas.hash !== quasiStaticStartCanvas.hash,
+        'quasistatic AC phase marker did not move during playback');
+    } else {
+      await page.waitForFunction((before) => {
+        const text = document.querySelector('[data-testid="topbar"]')?.textContent ?? '';
+        const match = text.match(/\bt\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);
+        return match && Number(match[1]) > before + 0.75;
+      }, parameterStartTime, { timeout: 7000 });
+    }
     const parameterDynamicTime = await readParameterTime(), afterCanvas = await fingerprint(page);
     await playAfterParameter.click();
     await page.waitForFunction(() => document.querySelector('[data-testid="btn-play-pause"]')?.getAttribute('aria-label') === '运行', undefined, { timeout: 5000 });
     Object.assign(result.parameterDrag, {
       beforeCanvasHash: beforeCanvas.hash, afterCanvasHash: afterCanvas?.hash ?? null,
       canvasChangedAfterPlayback: Boolean(afterCanvas && afterCanvas.hash !== beforeCanvas.hash),
-      parameterStartTime, parameterDynamicTime
+      parameterStartTime: quasiStatic ? null : parameterStartTime,
+      parameterDynamicTime: quasiStatic ? null : parameterDynamicTime
     });
     assert.ok(afterCanvas && afterCanvas.hash !== beforeCanvas.hash, 'parameter change did not produce a different evolving canvas');
     result.parameterDrag.screenshot = await screenshot(page, model.code + '_' + slug(ids[0]) + '_1920x1080_studio-after-drag.png');
     await page.getByTestId('btn-reset').click();
-    await page.waitForFunction(() => {
-      const text = document.querySelector('[data-testid="topbar"]')?.textContent ?? '';
-      const match = text.match(/\bt\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);
-      return match && Number(match[1]) <= 0.001;
-    }, undefined, { timeout: 5000 });
+    if (quasiStatic) {
+      await frames(page);
+      const resetCanvas = await fingerprint(page);
+      result.playback.resetHash = resetCanvas?.hash ?? null;
+      assert.ok(resetCanvas && quasiStaticStartCanvas && resetCanvas.hash === quasiStaticStartCanvas.hash,
+        'quasistatic marker did not return to its initial phase on reset');
+    } else {
+      await page.waitForFunction(() => {
+        const text = document.querySelector('[data-testid="topbar"]')?.textContent ?? '';
+        const match = text.match(/\bt\s*=\s*([0-9]+(?:\.[0-9]+)?)\s*s/i);
+        return match && Number(match[1]) <= 0.001;
+      }, undefined, { timeout: 5000 });
+    }
 
     await preset.selectOption(ids[1] ?? ids[0]);
     await frames(page);

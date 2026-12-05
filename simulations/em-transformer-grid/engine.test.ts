@@ -1,6 +1,6 @@
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
-import { emTransformerGridPlugin, transformerScene } from './plugin.js';
+import { emTransformerGridPlugin, fitTransformerViewport, transformerBoundsFit, transformerScene } from './plugin.js';
 import { transformerGridPresets } from './presets.js';
 import {
   createInitialState,
@@ -170,4 +170,53 @@ it('E08 multi-winding power ledger and adjustment rail occupy distinct authored 
   expect(efficiency.y).toBeLessThan(bar.y-.1);
   expect(rail.position.y).toBeLessThan(efficiency.y-.2);
   expect(total.text).toContain(s.current.pInW.toFixed(1));
+});
+
+describe('E08 portrait workbench composition',()=>{
+  const layers=new Set(['topology','powerWaterfall']);
+  const phone={width:390,height:844,dpr:2,scale:1,offsetX:0,offsetY:0};
+  const safe={left:30,right:360,top:24,bottom:820};
+
+  it('fits the complete portrait bounds while keeping the adjustment rail in its hit-test world row',()=>{
+    for(const preset of transformerGridPresets){
+      const p=getPreset(transformerGridPresets.indexOf(preset));
+      const fitted=fitTransformerViewport(phone,safe,p);
+      expect(fitted).not.toBeNull();
+      expect(transformerBoundsFit(fitted!,safe,p)).toBe(true);
+      expect(emTransformerGridPlugin.getControlHandles!(createInitialState(p),p)[0]?.position.y).toBe(-2.22);
+    }
+  });
+
+  it('keeps every independent multi-tap readout in separate authored portrait rows',()=>{
+    for(const index of [0,2,6]){
+      const p=getPreset(index),s=createInitialState(p);
+      const marks=transformerScene(s,p,layers,true).map(mark=>mark.primitive).filter((mark)=>mark.kind==='text');
+      const text=marks.map((mark)=>mark.kind==='text'?mark.text:'');
+      expect(text.some(row=>row.includes('U₀=')&&row.includes('U₁='))).toBe(true);
+      expect(text.some(row=>row.includes('U₂=')&&row.includes('n₂='))).toBe(true);
+      expect(text.some(row=>row.includes('I₂=')&&row.includes('R₂'))).toBe(true);
+      expect(text.some(row=>row.includes('U₃=')&&row.includes('n₃='))).toBe(true);
+      expect(text.some(row=>row.includes('I₃=')&&row.includes('R₃='))).toBe(true);
+      expect(text.some(row=>row.startsWith('P₀='))).toBe(true);
+      const readoutY=marks.filter((mark)=>mark.kind==='text'&&/^(U₀=|I₁=|U₂=|I₂=|U₃=|I₃=|P₀=|P₂=)/.test(mark.text)).map(mark=>mark.kind==='text'?mark.y:0);
+      expect(new Set(readoutY).size).toBe(readoutY.length);
+    }
+  });
+
+  it('preserves valid grid measurements and reports only the request boundary for an infeasible portrait case',()=>{
+    const valid=getPreset(3),validState=createInitialState(valid);
+    const values=transformerScene(validState,valid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text').map(mark=>mark.kind==='text'?mark.text:'');
+    for(const fragment of ['U₀=','P发=','U送=','I线=','压降=','线损=','U受=','U用户=','P用户='])
+      expect(values.some(row=>row.includes(fragment))).toBe(true);
+
+    const invalid={...getPreset(4),sourceU0:100,stepUpRatioK1:5,genPowerKw:200,lineResistanceR:50},invalidState=createInitialState(invalid);
+    const invalidValues=transformerScene(invalidState,invalid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text').map(mark=>mark.kind==='text'?mark.text:'').join('\n');
+    expect(invalidValues).toContain('P请求=200.00 kW');
+    expect(invalidValues).toContain('上限 5.00 kW');
+    expect(invalidValues).toContain('U送=500 V');
+    expect(invalidValues).not.toContain('I线=');
+    expect(invalidValues).not.toContain('线损=');
+    expect(invalidValues).not.toContain('P用户=');
+    expect(invalidValues).not.toContain('η=');
+  });
 });
