@@ -1,0 +1,305 @@
+{
+  "base": "f10ef79b7d24d5bbc6a5d17a443a48c4bc35c3f8",
+  "oldActualRootBaseline": {
+    "run": 47453767189,
+    "artifact": 15903947385,
+    "source": "9d36b6ae59cb4dc6b1b89879031ac70ccad5e58e",
+    "zipSha256": "4c19322f3f00728d63518819c748a3ed15208492157e9a4995a716e590ef05f7",
+    "crc": 8,
+    "hold": {
+      "time": 0.3625,
+      "e": -12.41165773939991,
+      "u": 0,
+      "p": 0,
+      "uRms": 6.283185307179586
+    },
+    "crops": {
+      "1280-actual-u-heading": {
+        "box": [
+          604,
+          118,
+          868,
+          168
+        ],
+        "rootOriginalMember": "01-actual-workbench-negative-source-load-zero.png",
+        "rootOriginalSha": "8f4a10b48bd59cca138e428689e6d207c738e52210d6a380753814b91b1e151a",
+        "sha": "cc34398a84bdbe9a459839a9e447e5315aacaf122734b32cffd09164cf7b5e6e",
+        "bytes": 5491
+      },
+      "3840-actual-u-heading": {
+        "box": [
+          2061,
+          461,
+          2325,
+          511
+        ],
+        "rootOriginalMember": "3840-direct-negative-real-hold.png",
+        "rootOriginalSha": "dfea5bbf1d10c425e7e3c98a9aae18d8554bbc1a0859d460833bd211d4bc6fbc",
+        "sha": "36b853ef55f30f17325c396053e2ffcc509b63de54882cfdf7d3384cf8aa8b0c",
+        "bytes": 4859
+      }
+    }
+  },
+  "oldTruePrint": {
+    "run": 47454731759,
+    "artifact": 15903694774,
+    "candidateContext": "legacy exact Web dist 15898205258 reused; no build",
+    "rawArchiveSha": "c564abfc2edaff104475a72b75cb8e144271f9f3cb5dd9ae0d3727803cfcd799",
+    "rawArchiveBytes": 18309,
+    "crc": 3,
+    "stageScope": "actual legacy worksheet only",
+    "rawReport": {
+      "source": "f59c2326d6987c3e3c0aae687c010483be5d2daf",
+      "prod": "8b5d04f9b3f71b4a3cf165b593ed1f9b25b16ab4",
+      "model": "em-ac-generator-rms",
+      "preset": "half-wave-rectifier-rms",
+      "raw": {
+        "actual-half-wave-unreadable-print.svg": {
+          "bytes": 7454,
+          "sha256": "3e0866addd007502d755d6959dd8fbc087bb79c07e9c7af6c545fb38e3bda344"
+        },
+        "actual-half-wave-unreadable-print-preview.png": {
+          "bytes": 15698,
+          "sha256": "034aff891e38bd0a86386ced7335e366a247e3670101a669db241a93db634afe"
+        }
+      },
+      "errors": [],
+      "external": [],
+      "status": "ACTUAL_BASELINE_PRINT_LITERAL_HOLD",
+      "seal": {
+        "source": "8b5d04f9b3f71b4a3cf165b593ed1f9b25b16ab4",
+        "harness": "460beaeab420dd0291f9aa1b5c74677c5081e5a8",
+        "run": "47440348699",
+        "files": 647,
+        "indexSha256": "e1da00afca0849b96d4f61aada9cb4edc47d9d478ccfd963b18112144b354f71",
+        "distSha256": "46ef84671b5a7ee4788f18f3f23f13f7a09dfd682119f210964db2e4467caa44"
+      },
+      "browser": "158.0.8127.88",
+      "preview": [
+        {
+          "text": "理想半波整流 · u/V",
+          "box": [
+            605.7423095703125,
+            69.54834747314453,
+            706.1337356567383,
+            83.99336242675781
+          ],
+          "x": "655.674",
+          "y": "81.367"
+        },
+        {
+          "text": "p/W · 虚线平均功率",
+          "box": [
+            604.5214233398438,
+            266.2083740234375,
+            706.8265991210938,
+            280.6533889770508
+          ],
+          "x": "655.674",
+          "y": "278.027"
+        },
+        {
+          "text": "U_{\\rm rms}=6.28\\,\\mathrm V",
+          "box": [
+            459.0140380859375,
+            90.85334777832031,
+            622.3136596679688,
+            105.2983627319336
+          ],
+          "x": "459.014",
+          "y": "102.672"
+        },
+        {
+          "text": "t/T = 1",
+          "box": [
+            819.812255859375,
+            403.5445556640625,
+            852.8887786865234,
+            416.67638778686523
+          ],
+          "x": "852.334",
+          "y": "414.05"
+        },
+        {
+          "text": "B →（斜投影）",
+          "box": [
+            166.8246612548828,
+            87.57534790039062,
+            249.71935272216797,
+            102.0203628540039
+          ],
+          "x": "208.272",
+          "y": "99.394"
+        },
+        {
+          "text": "源 e = 0.00 V",
+          "box": [
+            175.54501342773438,
+            375.6845703125,
+            241.53258514404297,
+            388.81640243530273
+          ],
+          "x": "208.272",
+          "y": "386.19"
+        }
+      ]
+    },
+    "files": {
+      "actual-half-wave-unreadable-print.svg": [
+        7454,
+        "3e0866addd007502d755d6959dd8fbc087bb79c07e9c7af6c545fb38e3bda344"
+      ],
+      "report.json": [
+        2357,
+        "e4269325f16ec2fe2cbc140c1d4fc8447cecaabce41d8a070cf80525b8b02f3e"
+      ],
+      "actual-half-wave-unreadable-print-preview.png": [
+        15698,
+        "034aff891e38bd0a86386ced7335e366a247e3670101a669db241a93db634afe"
+      ]
+    },
+    "nonTargetSvgExpected": {
+      "bytes": 7148,
+      "sha256": "a25cef65a06f02f4ca309f72e91d97da0c446a4d94b43cb21fb721bff67da2e6",
+      "meaning": "both targeted label lines removed, all other source bytes retained"
+    }
+  },
+  "oldTwoCycleWitness": {
+    "archive": "47067855050/15700760540",
+    "zipSha256": "c4d31bd69b00da993250a83be929b78c6e425fe5a1d7bf543e3095ac7c737f81",
+    "zipBytes": 8375243,
+    "crc": 17,
+    "reportSha": "4835237521151c4fed6d0cb221b7e9467ffe0115b212909301962d17cfccab81",
+    "rows": 65,
+    "start": 0,
+    "end": 1.0624999999999976,
+    "maxGap": 0.020833333333333398,
+    "negative": 29,
+    "positive": 34,
+    "boundaryBracketsDerived": [
+      [
+        0.25,
+        0.24583333333333368,
+        0.2625000000000003
+      ],
+      [
+        0.5,
+        0.49999999999999944,
+        0.5124999999999994
+      ],
+      [
+        0.75,
+        0.7458333333333319,
+        0.7624999999999985
+      ],
+      [
+        1,
+        0.995833333333331,
+        1.0124999999999977
+      ]
+    ],
+    "residual": {
+      "sourceEmfV": 1.6653345369377348e-14,
+      "uInstV": 1.6653345369377348e-14,
+      "uRmsV": 8.881784197001252e-16,
+      "pInstW": 2.1316282072803006e-14,
+      "pAvgW": 1.3322676295501878e-15,
+      "jouleHeatJ": 9.769962616701378e-15,
+      "fluxWb": 1.1362438767648086e-16,
+      "currentA": 1.6653345369377348e-15
+    },
+    "archivePhotoHashes": {
+      "half-wave-rectifier-rms-fullscreen-cycle.png": "47973c7d52a147050779a118f8eea04858fd6c99621625efef5a20bf9d4de288",
+      "half-wave-rectifier-rms-studio-cycle.png": "5af702264d51dcc02a4d4b8a24636a3011bb7a7f488b810463b9d1f02847b983"
+    }
+  },
+  "sourceClosure": [
+    [
+      "8b5d04f9b3f71b4a3cf165b593ed1f9b25b16ab4",
+      [
+        [
+          "packages/export-studio/src/svgRenderer.ts",
+          "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+        ],
+        [
+          "apps/web/src/components/ExportStudioDrawer.tsx",
+          "ba24dc7b11c8422f774dc0c99d9d95d42e5b620b"
+        ],
+        [
+          "simulations/em-ac-generator-rms/plugin.ts",
+          "8fb130799371739af4051f1392bcd08d6421ff3d"
+        ],
+        [
+          "simulations/em-ac-generator-rms/engine.ts",
+          "2d6b0aa7978e2771bdfdfd907e221f897334e06c"
+        ],
+        [
+          "simulations/em-ac-generator-rms/presets.ts",
+          "c16231567d1f286e0eee37d9dfa9f8d10853b942"
+        ],
+        [
+          "packages/sim-sdk/src/visualKit.ts",
+          "fd2964fd757e77b2473f167a4df79a81a3540832"
+        ]
+      ]
+    ],
+    [
+      "f10ef79b7d24d5bbc6a5d17a443a48c4bc35c3f8",
+      [
+        [
+          "packages/export-studio/src/svgRenderer.ts",
+          "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+        ],
+        [
+          "apps/web/src/components/ExportStudioDrawer.tsx",
+          "ba24dc7b11c8422f774dc0c99d9d95d42e5b620b"
+        ],
+        [
+          "simulations/em-ac-generator-rms/plugin.ts",
+          "59a01583d9cf20129d341e52c2b4379cea0ff5ad"
+        ],
+        [
+          "simulations/em-ac-generator-rms/engine.ts",
+          "2d6b0aa7978e2771bdfdfd907e221f897334e06c"
+        ],
+        [
+          "simulations/em-ac-generator-rms/presets.ts",
+          "c16231567d1f286e0eee37d9dfa9f8d10853b942"
+        ],
+        [
+          "packages/sim-sdk/src/visualKit.ts",
+          "fd2964fd757e77b2473f167a4df79a81a3540832"
+        ]
+      ]
+    ],
+    [
+      "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+      [
+        [
+          "packages/export-studio/src/svgRenderer.ts",
+          "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+        ],
+        [
+          "apps/web/src/components/ExportStudioDrawer.tsx",
+          "ba24dc7b11c8422f774dc0c99d9d95d42e5b620b"
+        ],
+        [
+          "simulations/em-ac-generator-rms/plugin.ts",
+          "529fb18969a6ae04fedd75b8cb0c7422e01ed605"
+        ],
+        [
+          "simulations/em-ac-generator-rms/engine.ts",
+          "2d6b0aa7978e2771bdfdfd907e221f897334e06c"
+        ],
+        [
+          "simulations/em-ac-generator-rms/presets.ts",
+          "c16231567d1f286e0eee37d9dfa9f8d10853b942"
+        ],
+        [
+          "packages/sim-sdk/src/visualKit.ts",
+          "fd2964fd757e77b2473f167a4df79a81a3540832"
+        ]
+      ]
+    ]
+  ]
+}
