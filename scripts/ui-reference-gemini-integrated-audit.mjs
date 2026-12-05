@@ -153,12 +153,29 @@ const outDir = path.resolve('artifacts/ui-reference-gemini-model-audit', tagArg)
 fs.mkdirSync(outDir, { recursive: true });
 
 const sourceSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
-if(process.env.GITHUB_ACTIONS==='true')assert.equal(JSON.parse(fs.readFileSync('apps/web/dist/t02-build-provenance.json','utf8')).source,sourceSha);
 const hash = (buf) => createHash('sha256').update(buf).digest('hex');
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+let verifiedBuild=null;
+if(process.env.GITHUB_ACTIONS==='true'){
+  const root='apps/web/dist',build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json','utf8'));
+  const expected=process.env.PHYSFORGE_AUDIT_PRODUCT_SHA??sourceSha;
+  assert.equal(build.source,expected,'wrong product source');
+  if(expected!==sourceSha){
+    assert.equal(git('merge-base',expected,sourceSha),expected);
+    const allow=new Set(['scripts/ui-reference-gemini-integrated-audit.mjs','.github/workflows/v4-batch-a-camera-recheck.yml']);
+    const diff=git('diff','--name-only',expected,sourceSha).split('\n').filter(Boolean);
+    assert.ok(diff.every(p=>allow.has(p)),'replay contains non-harness changes: '+diff.join(','));
+  }
+  const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+  assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));
+  assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
+  verifiedBuild=build;
+}
 
 const report = {
   tag: tagArg,
   sourceSha,
+  verifiedBuild,
   capturedAt: new Date().toISOString(),
   note: 'Integrated candidate: enforce actual preset, theme, CSS/DPR coordinates and full inventory.',
   rows: [],
@@ -319,6 +336,17 @@ function batchAFrame(frame,model){
   assert.ok(d&&Number.isFinite(d[model.clock]),'missing '+model.snapshot+' clock');
   return {time:d[model.clock],state:d};
 }
+function batchAPhysics(frame,model){
+  const {state}=batchAFrame(frame,model);
+  if(model.code==='S04'){const {readoutLane,...physics}=state;return physics;}
+  return state;
+}
+async function currentBatchA(page,model){
+  return {geom:{dataset:await page.getByTestId('simulation-canvas').evaluate(c=>({...c.dataset}))}};
+}
+function assertBatchAState(a,b,model,context){
+  assert.deepEqual(batchAPhysics(a,model),batchAPhysics(b,model),context);
+}
 async function batchAPlay(page,row,model){
   const play=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
   await play.waitFor({state:'visible'});
@@ -413,14 +441,27 @@ try {
             const cx = canvasBox.x + canvasBox.w * 0.45;
             const cy = canvasBox.y + canvasBox.h * 0.45;
             await page.mouse.move(cx, cy);
-            await page.mouse.down();
+            // The stage dispatches left-button hits to physical handles.
+            // Middle-button pan selects the camera path, not a mass/angle/voltage
+            // parameter. Preserve original preset data through the entire audit.
+            await page.mouse.down({button:'middle'});
             await page.mouse.move(cx + 42, cy - 28, { steps: 4 });
-            await page.mouse.up();
+            await page.mouse.up({button:'middle'});
+            if(batchA){
+              row.frames.manualPan=await captureFrame(page,`${basePrefix}__manual_pan`,vp.theme);
+              assertBatchAState(row.frames.studio,row.frames.manualPan,mod,'pan modified a physical parameter/state');
+              row.manualPanGeometry={before:row.frames.studio.metrics.fgBboxCss,after:row.frames.manualPan.metrics.fgBboxCss};
+              if(mod.code==='M11'){
+                const a=row.manualPanGeometry.before,b=row.manualPanGeometry.after;
+                assert.ok(a&&b&&Math.max(Math.abs(a.left-b.left),Math.abs(a.right-b.right),Math.abs(a.top-b.top),Math.abs(a.bottom-b.bottom))>10,'M11 camera pan did not move foreground');
+              }
+            }
             await page.mouse.wheel(0, -180);
             await page.waitForTimeout(120);
             const zoomAfter = await page.evaluate(() => document.querySelector('[data-testid="viewport-zoom-badge"]')?.textContent ?? null);
             assert.ok(zoomAfter && zoomAfter !== '100%', `${mod.code} camera zoom was overridden or ignored: ${zoomAfter}`);
             row.interactive = { zoomAfterManualWheel: zoomAfter };
+            if(batchA)assertBatchAState(row.frames.studio,await currentBatchA(page,mod),mod,'wheel zoom modified physical state');
             const resetViewBtn = page.getByTestId('btn-reset-view');
             if(measured){
               const manual=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-reference-lane'));
@@ -432,6 +473,7 @@ try {
               await resetViewBtn.click();
               await page.waitForTimeout(80);
             }
+            if(batchA)assertBatchAState(row.frames.studio,await currentBatchA(page,mod),mod,'view reset modified physical state');
           }
 
           if (true) {
@@ -449,6 +491,7 @@ try {
               if(batchA){
                 row.batchAFullscreen=batchAFrame(row.frames.fullscreen,mod);
                 assert.equal(row.batchAFullscreen.time,row.batchAStudio.time,'fullscreen reset physical/demo clock');
+                assertBatchAState(row.frames.studio,row.frames.fullscreen,mod,'fullscreen modified physical state');
               }
               if(batchA&&!row.batchAStatic&&vp.tag==='1920x1080'){
                 await batchAPlay(page,row,mod);
@@ -458,6 +501,7 @@ try {
                 await page.waitForTimeout(180);
                 const paused=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-'+mod.snapshot.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())));
                 assert.equal(paused[mod.clock],row.batchALate.time,'rendered clock advanced while paused');
+                assertBatchAState(row.frames.fullscreenLate,await currentBatchA(page,mod),mod,'paused physical state changed');
               }else if(measured&&vp.tag==='1920x1080'&&row.measuredFullscreen.mode!=='minkowski-relativity'){
                 const playBtn=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
                 await playBtn.waitFor({state:'visible'});assert.ok(await playBtn.isEnabled(),'dynamic preset play disabled');
@@ -484,6 +528,7 @@ try {
                 row.frames.studioReturn=await captureFrame(page,`${basePrefix}__studio_return`,vp.theme);
                 row.batchAReturn=batchAFrame(row.frames.studioReturn,mod);
                 assert.equal(row.batchAReturn.time,(row.batchALate??row.batchAFullscreen).time,'return reset rendered clock');
+                assertBatchAState(row.frames.fullscreenLate??row.frames.fullscreen,row.frames.studioReturn,mod,'exit fullscreen modified physical state');
               }
               if(measured){
                 row.frames.studioReturn=await captureFrame(page,`${basePrefix}__studio_return`,vp.theme);

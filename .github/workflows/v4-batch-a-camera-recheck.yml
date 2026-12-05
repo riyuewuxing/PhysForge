@@ -1,0 +1,73 @@
+name: V4 batch A exact product camera-only recheck
+on:
+  push:
+    branches: ['cloud/v4-batch-a-camera-recheck']
+    paths:
+      - 'scripts/ui-reference-gemini-integrated-audit.mjs'
+      - '.github/workflows/v4-batch-a-camera-recheck.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  camera:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PHYSFORGE_AUDIT_PRODUCT_SHA: 3a43d80d65e641fc8bef6766ec08a8a3e07d2173
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: batch-a-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47507329785
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Recheck all nine initial manual camera gestures without physical state edits
+        run: |
+          node --check scripts/ui-reference-gemini-integrated-audit.mjs
+          node scripts/ui-reference-gemini-integrated-audit.mjs --tag=batch-a-camera --models=B5,M01,M10,M11,E02,E09,S02,S04,N03 --vp=1920x1080
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/ui-reference-gemini-model-audit/batch-a-camera/report.json','utf8'));
+          assert.equal(r.rows.length,9);assert.deepEqual(r.errors,[]);assert.ok(r.rows.every(x=>x.issues.length===0&&x.interactive));
+          const m=r.rows.find(x=>x.code==='M11');
+          assert.ok(m.frames.manualPan&&m.frames.fullscreenLate);
+          assert.equal(m.batchAStudio.state.initialAngleDeg,2);
+          assert.equal(m.batchALate.state.initialAngleDeg,2);
+          assert.ok(Math.abs(m.batchALate.state.thetaDeg)<=2+1e-8);
+          assert.ok(Math.abs(m.batchALate.state.mechanicalEnergy-m.batchAStudio.state.mechanicalEnergy)<1e-10);
+          console.log('M11 unchanged 2 degree preset: '+JSON.stringify({before:m.batchAStudio,after:m.batchALate,pan:m.manualPanGeometry}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch-a-camera-recheck
+          path: artifacts/ui-reference-gemini-model-audit/batch-a-camera/
+          if-no-files-found: error
+          retention-days: 14
