@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "agent": "Luna Cloud 1",
+  "branch": "assist/v4-cloud-luna-1-nuclear-optics",
+  "task_id": "PF-V4-LUNA-CL1-20261205",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-05T12:42:02Z",
+  "latest_product_sha": "e293743fb2869f61a14ada5e40f74e7d6767a572",
+  "last_evidence": [
+    "Started from the shared product integration baseline e293743fb2869f61a14ada5e40f74e7d6767a572.",
+    "Verified riyuewuxing/PhysForge is public and the connected GitHub principal has push permission.",
+    "Read CLOUD_LUNA_REMAINING_MISSION_20261205.md, CHAT_SESSION_HANDOFF.md, and AGENTS.md from cloud/v4-visual-requalification-t02-dot.",
+    "Read B handoff and LUNA_RUN_STATE.json from assist/v4-reference-batch3-luna-b; remote head is cd0045963d66f92439571f983775176950c7732f, product source is 75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e."
+  ],
+  "completed": [
+    "Created the independent CL1 branch from the exact shared integration baseline.",
+    "Confirmed B product history branches from ab29326a79bde963e4ccf1adb634176d4ad5aaf8; scoped three-way review is in progress."
+  ],
+  "remaining": [
+    "N01: selectively inherit B photoelectric/Compton framing and complete its scientific, visual, subject framing, font, formula, label, interaction, preset, and five-environment review.",
+    "N02: selectively inherit B Rutherford/Bohr framing and complete its scientific, visual, subject framing, font, formula, label, interaction, preset, and five-environment review.",
+    "O01: review complete real preset set and all applicable acceptance dimensions; B reported no source change and did not deliver a CL1 final matrix.",
+    "S01: selectively inherit B tokamak/magnetic-mirror framing and complete its scientific, visual, subject framing, font, formula, label, interaction, preset, and five-environment review.",
+    "Finish per-model commits, CL1 handoff/evidence, and accurate STOPPED status when work ends."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Complete three-way path review and inspect original reference images, then finish N01 first."
+}
