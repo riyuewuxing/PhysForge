@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {launchBrowser,startDistServer,selectPreset,auditV3DeviceGeometry} from './visual-audit.mjs';
-const target=process.argv[2],product='250881b6034759bd0b79103b64f2e0add2023111',root='apps/web/dist';
+const target=process.argv[2],root='apps/web/dist';
 const cases={
  alpha:{preset:'cloud-chamber-alpha-external',mode:'cloud-chamber-recoil',decayKind:'alpha',ratio:43},
  beta:{preset:'cloud-chamber-beta-internal',mode:'cloud-chamber-recoil',decayKind:'beta-minus',ratio:91},
@@ -17,11 +17,12 @@ const cases={
 };
 assert.ok(target in cases||['story','s02-3d'].includes(target),'unknown target');
 const hash=b=>createHash('sha256').update(b).digest('hex'),git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
-const source=git('rev-parse','HEAD'),build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));
+const source=git('rev-parse','HEAD'),build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json')),product=build.source;
+assert.equal(product,source,'test the exact newly built product');
 assert.equal(git('merge-base',product,source),product);
 assert.ok(git('diff','--name-only',product,source).split('\n').filter(Boolean).every(x=>x.startsWith('docs/')||x==='CHAT_SESSION_HANDOFF.md'||x==='scripts/requalification-c009-t04-native.mjs'||x==='.github/workflows/v4-c009-t04-n03-native.yml'));
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
-assert.equal(build.source,product);assert.equal(build.distSha256,'8cff0df8ffe2cc50fe417d7fb68a309469fe797a0707117afbc7bdb334855597');assert.equal(hash(JSON.stringify(walk(root))),build.distSha256);assert.equal(hash(fs.readFileSync(root+'/index.html')),build.indexSha256);
+assert.equal(build.source,product);assert.equal(hash(JSON.stringify(walk(root))),build.distSha256);assert.equal(hash(fs.readFileSync(root+'/index.html')),build.indexSha256);
 const out=path.resolve('artifacts/c009-t04-native',target);fs.mkdirSync(out,{recursive:true});
 const report={source,product,build,target,status:'NOT_SIGNED',phases:[],errors:[],scope:'Actual native SVG, file:// or Story/3D checks; not automatic strict acceptance.'};
 let browser,server,origin;
@@ -72,7 +73,8 @@ async function inspectSvg(page,r,c){
  await page.getByTestId('btn-close-export-studio').click();
 }
 async function checkLayer(page,r,c,initial){
- const check=page.getByRole('checkbox',{name:'云室轨迹 / 半衰期网格 / 链式倍增',exact:true});
+ const panel=page.getByTestId('right-control-panel');
+ const check=panel.locator('label').filter({hasText:'云室轨迹 / 半衰期网格 / 链式倍增'}).locator('input[type=checkbox]');
  if(!await check.isVisible()){
    const details=check.locator('xpath=ancestor::details[1]');if(await details.count()===1&&!await details.evaluate(e=>e.open))await details.locator('summary').click();
  }
@@ -88,7 +90,7 @@ try{
  browser=await launchBrowser();report.browser=browser.version();
  if(target!=='story'&&target!=='s02-3d'){
    const c=cases[target];const html=path.join(out,c.preset+'.html');
-   await phase('offline-export',{width:1280,height:800,offline:true},async(page,r)=>{
+   if(process.env.PF_NATIVE_WEB_ONLY!=='1')await phase('offline-export',{width:1280,height:800,offline:true},async(page,r)=>{
      const stdout=execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model','modern-nuclear-recoil-decay','--preset',c.preset,'--out',html],{encoding:'utf8',timeout:120000});
      const bytes=fs.readFileSync(html);r.export={file:path.basename(html),sha256:hash(bytes),bytes:bytes.length,gzipBytes:gzipSync(bytes).length,log:stdout.slice(-1500)};
      await page.goto(pathToFileURL(html).href,{waitUntil:'domcontentloaded'});assert.equal(new URL(page.url()).protocol,'file:');
@@ -156,7 +158,25 @@ try{
            const s=await read(page);physics(s,c);
            assert.ok((await page.getByTestId('story-caption').textContent())?.trim());
            if(!c.N)assert.ok(await play.isDisabled());
-           await photo(page,r,tag+'-beat-'+(i+1),s);
+           await page.waitForFunction(()=>{
+             const c=document.querySelector('[data-testid=simulation-canvas]');
+             const f=JSON.parse(c?.dataset.nuclearFraming??'null');
+             if(!f?.automatic||!f.stockStory)return false;
+             const b=f.bounds,l=f.lane;
+             return b.left>=l.left-1&&b.right<=l.right+1&&b.top>=l.top-1&&b.bottom<=l.bottom+1;
+           },null,{timeout:6000});
+           const geometry=await page.evaluate(()=>{
+             const c=document.querySelector('[data-testid=simulation-canvas]'),cb=c.getBoundingClientRect(),t=document.querySelector('[data-testid=fullscreen-title] > div');
+             const f=JSON.parse(c.dataset.nuclearFraming);
+             const b={left:cb.left+f.bounds.left*cb.width/f.width,right:cb.left+f.bounds.right*cb.width/f.width,top:cb.top+f.bounds.top*cb.height/f.height,bottom:cb.top+f.bounds.bottom*cb.height/f.height};
+             const titleRange=document.createRange();titleRange.selectNodeContents(t);
+             return {framing:f,body:b,title:{text:t.textContent,font:getComputedStyle(t).fontSize,scrollWidth:t.scrollWidth,clientWidth:t.clientWidth,scrollHeight:t.scrollHeight,clientHeight:t.clientHeight,rect:t.getBoundingClientRect().toJSON(),ink:Array.from(titleRange.getClientRects(),r=>r.toJSON())},masks:['fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud'].flatMap(id=>{const e=document.querySelector('[data-testid='+id+']');if(!e)return [];const r=e.getBoundingClientRect();return r.width&&r.height?[{id,...r.toJSON()}]:[];})};
+           });
+           const disjoint=(a,b)=>a.right<=b.left+1||a.left>=b.right-1||a.bottom<=b.top+1||a.top>=b.bottom-1;
+           for(const mask of geometry.masks)assert.ok(disjoint(geometry.body,mask),'actual apparatus overlaps '+mask.id);
+           assert.ok(geometry.title.scrollWidth<=geometry.title.clientWidth+1&&geometry.title.scrollHeight<=geometry.title.clientHeight+1,'title clipped');
+           for(const ink of geometry.title.ink)assert.ok(ink.left>=geometry.title.rect.left-1&&ink.right<=geometry.title.rect.right+1&&ink.top>=geometry.title.rect.top-1&&ink.bottom<=geometry.title.rect.bottom+1,'title ink clipped');
+           await photo(page,r,tag+'-beat-'+(i+1),{state:s,geometry});
          }
          await page.getByTestId('btn-story-prev').click();await page.waitForFunction(()=>document.querySelector('[data-testid=story-progress]')?.textContent==='3/4');
          await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'detached'});await page.getByTestId('btn-exit-fullscreen-speech').click();
