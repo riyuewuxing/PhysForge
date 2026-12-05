@@ -107,6 +107,7 @@ function verifyDist() {
   const paths=git(['diff','--name-only',PRODUCT,report.auditSha]).split('\n').filter(Boolean);
   assert.ok(paths.length>0&&paths.every(f=>SCOPED_PATHS.has(f)),'sealed dist consumer diff includes product paths '+JSON.stringify(paths));
   assert.equal(p.source,PRODUCT);assert.equal(p.sourceTree,PRODUCT_TREE);assert.equal(p.base,'/PhysForge/');
+  assert.equal(p.visibleRepo,'riyuewuxing/PhysForge');assert.equal(sha(fs.readFileSync('pnpm-lock.yaml')),p.lockfileSha256);
   assert.equal(String(p.runId),DIST_RUN);assert.equal(p.auditTriggerSha,DIST_TRIGGER);
   const files=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
     const fin=path.join(dir,e.name);if(e.isDirectory())return files(fin);
@@ -127,7 +128,7 @@ function observePaint(){
   const key=c=>map.get(c.canvas);
   const fresh=c=>{
     const r=c.canvas.getBoundingClientRect();
-    const q={sx:r.width/c.canvas.width,sy:r.height/c.canvas.height,text:[],arcs:[],insets:[]};
+    const q={sx:r.width/c.canvas.width,sy:r.height/c.canvas.height,text:[],arcs:[],insets:[],straightInk:[]};
     map.set(c.canvas,q);return q;
   };
   const coord=(c,q,x,y)=>{
@@ -160,6 +161,36 @@ function observePaint(){
       return orig.apply(this,arguments);
     };
   }
+
+  // Track actual browser Canvas operations for semantic field arrows.
+  // Restrict to two-vertex straight strokes on the known electric-field palettes.
+  // This never replaces a call's data, WebGL state, or playback behavior.
+  const inkColors=new Set(['#0369a1','#38bdf8','#166534','#4ade80']);
+  const linePath=new WeakMap();
+  const begin=proto.beginPath,move=proto.moveTo,line=proto.lineTo,stroke=proto.stroke;
+  proto.beginPath=function(){
+    if(isTarget(this)&&inkColors.has(this.strokeStyle))linePath.set(this,{points:[],count:0});
+    else linePath.delete(this);
+    return begin.apply(this,arguments);
+  };
+  proto.moveTo=function(x,y){
+    const v=linePath.get(this);
+    if(v){v.count++;if(v.count===1)v.points.push([x,y]);}
+    return move.apply(this,arguments);
+  };
+  proto.lineTo=function(x,y){
+    const v=linePath.get(this);
+    if(v){v.count++;if(v.count===2)v.points.push([x,y]);}
+    return line.apply(this,arguments);
+  };
+  proto.stroke=function(){
+    const v=linePath.get(this),q=key(this);
+    if(v?.count===2&&v.points.length===2&&q&&q.straightInk.length<150&&inkColors.has(this.strokeStyle)){
+      const [a,b]=v.points.map(pt=>coord(this,q,...pt));
+      q.straightInk.push({a,b,color:this.strokeStyle,width:this.lineWidth,dash:this.getLineDash()});
+    }
+    return stroke.apply(this,arguments);
+  };
   const arc=proto.arc,rr=proto.roundRect;
   proto.arc=function(x,y,r){
     if(isTarget(this)){
@@ -297,6 +328,21 @@ function reviewGeometry(row,stageName,spec,o){
       if(intersects(b,c))issue(row,'B/meter-behind-'+a.id,{stageName,meter:b,chrome:c});
     }
   }
+  if(model===E02&&row.frames[stageName]?.state){
+    const s=row.frames[stageName].state;
+    const marks=lines.filter(v=>v.text==='+'||v.text==='−');
+    const arrows=o.paint.straightInk?.filter(v=>['#166534','#4ade80'].includes(v.color)&&Math.abs(v.a[0]-v.b[0])<1&&Math.abs(v.a[1]-v.b[1])>.25)??[];
+    const down=Math.sign(-s.fieldEy);
+    if(s.fieldEy===0)check(row,'E/zero-field-ink',arrows.length===0&&marks.length===0,{stageName,arrows,marks});
+    else{
+      check(row,'E/electrical-arrow-direction',arrows.length>=2&&arrows.every(v=>Math.sign(v.b[1]-v.a[1])===down),{stageName,physicalEy:s.fieldEy,arrows});
+      const plus=marks.filter(v=>v.text==='+'),minus=marks.filter(v=>v.text==='−');
+      const topSigned=s.chargeNC>0?plus:minus,bottomSigned=s.chargeNC>0?minus:plus;
+      check(row,'E/polarity-paint',topSigned.length>=2&&bottomSigned.length>=2&&Math.max(...topSigned.map(v=>v.y))<Math.min(...bottomSigned.map(v=>v.y)),
+        {stageName,physicalQ:s.chargeNC,topSigned,bottomSigned});
+    }
+  }
+
 }
 async function photo(p,name,{element}={}){
   const file=path.join(out,name+'.png');
@@ -374,17 +420,39 @@ async function measureFormula(p,loc,row,tag,{pointer=false}={}){
          scroll:e.scrollHeight-e.clientHeight,at:e.scrollTop};
     });
     if(entry.scroll<=1||entry.bottom-entry.top<4)continue;
-    await p.mouse.move(entry.right-9,(entry.top+entry.bottom)/2);
-    // Direct and generated Story can share the panel scroll position.
-    // The observer must demonstrate both directions, not require positive
-    // wheel travel from a card already at its legitimate bottom limit.
-    if(entry.at>1){
-      await p.mouse.wheel(0,-Math.max(300,entry.scroll+40));
-      await settle(p);
+    const anchor=()=>target.evaluate(e=>{
+      const r=e.getBoundingClientRect(),l=Math.max(0,r.left),right=Math.min(innerWidth,r.right),
+        t=Math.max(0,r.top),bottom=Math.min(innerHeight,r.bottom);
+      for(const x of [right-9,l+9,(l+right)/2])for(const f of [.52,.34,.69]){
+        const y=t+(bottom-t)*f,hit=document.elementFromPoint(x,y);
+        // Probe real hit ownership; don't send wheel through an overlapping
+        // DOM widget or a different nested vertical scroll container.
+        let owner=hit;
+        while(owner&&owner!==e&&!((getComputedStyle(owner).overflowY==='auto'||getComputedStyle(owner).overflowY==='scroll')&&owner.scrollHeight>owner.clientHeight+1))owner=owner.parentElement;
+        if(owner===e&&hit&&e.contains(hit))return {x,y,hit:hit.closest('[data-testid]')?.dataset.testid??null};
+      }
+      return null;
+    });
+    async function wheel(towardsEnd){
+      const at=await anchor();
+      if(!at)return {hit:null,top:await target.evaluate(e=>e.scrollTop)};
+      await p.mouse.move(at.x,at.y);
+      await p.mouse.wheel(0,(towardsEnd?1:-1)*Math.max(300,entry.scroll+40));
+      const top=await target.evaluate((e,last)=>new Promise(resolve=>{
+        const end=performance.now()+750;
+        const tick=()=>{
+          if(performance.now()>end||(last?e.scrollTop>=e.scrollHeight-e.clientHeight-2:e.scrollTop<=2))resolve(e.scrollTop);
+          else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }),towardsEnd);
+      return {hit:at,top};
     }
-    const from=await target.evaluate(e=>e.scrollTop);
-    check(row,'F/formula-scroll-start-unreachable',from<=2,{tag,entry,from});
-    await p.mouse.wheel(0,Math.max(300,entry.scroll+40));
+    // Direct and generated Story can share an already-bottom scroll position.
+    const asc=entry.at>1?await wheel(false):{hit:null,top:entry.at};
+    const from=asc.top;
+    check(row,'F/formula-scroll-start-unreachable',from<=2,{tag,entry,from,asc});
+    const desc=await wheel(true);
     await settle(p);
     const after=await target.evaluate(e=>{
       const h=e.getBoundingClientRect(),items=[...e.querySelectorAll('.katex-html')];
@@ -392,8 +460,8 @@ async function measureFormula(p,loc,row,tag,{pointer=false}={}){
       return {scroll:e.scrollTop,max:e.scrollHeight-e.clientHeight,tail:b?{top:b.top,bottom:b.bottom}:null,
         visible:!!b&&b.top>=Math.max(0,h.top)-1&&b.bottom<=Math.min(innerHeight,h.bottom)+1};
     });
-    row.formulas[tag].wheels??=[];row.formulas[tag].wheels.push({entry,from,after});
-    check(row,'F/formula-scroll-unreachable',after.scroll>from&&after.scroll>=after.max-2,{tag,entry,from,after});
+    row.formulas[tag].wheels??=[];row.formulas[tag].wheels.push({entry,from,after,asc,desc});
+    check(row,'F/formula-scroll-unreachable',!!desc.hit&&after.scroll>from&&after.scroll>=after.max-2,{tag,entry,from,after,asc,desc});
     if(target!==loc)check(row,'F/formula-tail-clipped',after.visible,{tag,after});
   }
 }
@@ -598,6 +666,17 @@ async function parameterChecks(p,row,spec,initial){
   if(key in s)assert.notEqual(s[key],initial[key],'stock and changed values must differ');
   row.params={plan:spec.change,state:s};
 }
+
+async function signedReadout(p,s,offline=false){
+  const keys=[['capacitancePF','pF'],['chargeNC','nC'],['voltageV','V'],['fieldEy','V/m'],['phiPV','V']];
+  if(s.oilDropEnabled)keys.push(['dropHeightMm','mm'],['dropVyMmS','mm/s'],['dropAcceleration','m/s²']);
+  const wanted=Object.fromEntries(keys.map(([key,unit])=>[key,s[key].toFixed(3)+' '+unit]));
+  const prefix=offline?'sf-capacitor-':'capacitor-';
+  await p.waitForFunction(([prefix,wanted])=>Object.entries(wanted).every(([k,v])=>document.querySelector('[data-testid="'+prefix+k+'"]')?.textContent===v),
+    [prefix,wanted],{timeout:3000});
+  return {sampleTime:s.t,values:wanted};
+}
+
 function axisChecks(row,pair,state){
   const units=unitsFor(state),a=units[pair.A?.key],b=units[pair.B?.key];
   check(row,'F/axes-units',!!a&&!!b&&pair.A.title.includes('('+a+')')&&pair.B.title.includes('('+b+')'),{a,b,pair});
@@ -629,6 +708,7 @@ async function recordMotion(p,row,spec,initial){
   if(hit)await p.waitForFunction(()=>document.querySelector('[data-testid="topbar-transport"] [data-testid="btn-play-pause"]')?.getAttribute('aria-label')==='运行');
   const final=await read(p);
   await validateSync(p,final);
+  if(model===E02)row.currentDomReadouts=await signedReadout(p,final);
   row.trace=await p.evaluate(()=>{cancelAnimationFrame(window.__cl4MotionRequest);return window.__cl4Motion;});
   assert.ok(row.trace.length>=3,'not enough distinct actual painted samples: '+row.trace.length);
   assert.equal(row.trace[0].render.t,0);
@@ -675,12 +755,20 @@ async function exportSvg(p,row,spec){
     const d=new DOMParser().parseFromString(raw,'image/svg+xml'),e=d.documentElement;
     const count=(tag)=>[...e.querySelectorAll(tag)].filter(x=>!x.closest('defs')).length;
     return {root:e.localName,viewBox:e.getAttribute('viewBox'),lines:count('line'),circles:count('circle'),polylines:count('polyline'),paths:count('path'),
-      text:[...e.querySelectorAll('text')].map(x=>x.textContent.trim()),parseError:!!d.querySelector('parsererror')};
+      text:[...e.querySelectorAll('text')].map(x=>x.textContent.trim()),
+      arrowShafts:[...e.querySelectorAll('line[marker-end]')].filter(x=>!x.closest('defs')).map(x=>['x1','y1','x2','y2'].map(k=>Number(x.getAttribute(k)))),
+      parseError:!!d.querySelector('parsererror')};
   },xml);
   row.svg={...fmt(file),observed,suggestedName:download.suggestedFilename()};
   assert.ok(observed.root==='svg'&&!observed.parseError&&observed.viewBox&&observed.circles>=1&&!/NaN|Infinity/.test(xml),'not actual finite printable SVG');
   if(spec.mode==='uniform')assert.ok(['A','B','C'].every(l=>observed.text.some(t=>t.startsWith(l+' '))),'native SVG named potential points missing');
-  if(model===E02)assert.ok(['上板','下板','P '].every(l=>observed.text.some(t=>t.startsWith(l))),'native SVG signed readings missing');
+  if(model===E02){
+    assert.ok(['上板','下板','P '].every(l=>observed.text.some(t=>t.startsWith(l))),'native SVG signed readings missing');
+    const state=await read(p),down=Math.sign(-state.fieldEy);
+    const arrows=observed.arrowShafts;
+    assert.ok(state.fieldEy===0?arrows.length===0:arrows.length===5&&arrows.every(([x1,y1,x2,y2])=>x1===x2&&Math.sign(y2-y1)===down),
+      'native SVG signed electric field differs from actual canvas sample');
+  }
   row.svgPreview=await photo(p,row.name+'-svg-preview',{element:preview});
 }
 async function controlsCase(spec){
@@ -694,7 +782,13 @@ async function controlsCase(spec){
     // Restore by real preset selector even when a distinct diagnostic failed.
     await openStock(p,spec,'chalkboard');
     initial=await read(p);
-    await checkPortion(row,'F/parameters',()=>parameterChecks(p,row,spec,initial));
+    await checkPortion(row,'F/parameters',async()=>{
+      await parameterChecks(p,row,spec,initial);
+      if(model===E02&&row.params){
+        row.changedDomReadouts=await signedReadout(p,await read(p));
+        await record(p,row,'actual-parameter-changed',spec);
+      }
+    });
     await openStock(p,spec,'chalkboard');
     await checkPortion(row,'E/svg',()=>exportSvg(p,row,spec));
   },{video:motion});
@@ -715,6 +809,7 @@ async function offlineCase(spec){
     await step.click();await settle(p);
     const sampled=await read(p,'sf-canvas');must(sampled.t,1/60,'true offline single step',1e-8);
     checkRenderedPhysics(spec,sampled,first);
+    if(model===E02)row.fileDomReadouts=await signedReadout(p,sampled,true);
     await record(p,row,'step',spec,{canvas:'sf-canvas'});
     await rst.click();await wait(p,'sf-canvas','t',0);
     const back=await read(p,'sf-canvas');assert.deepEqual(back,first,'offline reset restores exact initial scope');

@@ -12,8 +12,8 @@ concurrency:
   group: v4-dot-overnight-cl4-electrostatic
   cancel-in-progress: false
 env:
-  CL4_MODEL: em-electrostatic-field
-  CL4_FOCUS: e01-tail
+  CL4_MODEL: em-capacitor-millikan
+  CL4_FOCUS: ""
 jobs:
   native:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-dot-overnight-cl4-electrostatic'

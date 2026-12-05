@@ -4,25 +4,27 @@
   "branch": "assist/v4-dot-overnight-cl4-electrostatic",
   "task_id": "PF-V4-NIGHT-CL4-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:05:55.563Z",
+  "updated_at_utc": "2026-12-05T16:08:23.930Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "last_evidence": [
     "CL1 dist run 47538721018 / artifact 15940551496; browser evidence for CL4 NOT_RUN",
     "E01 motion run 47539484521 job 145734291846 artifact 15940199342 (HOLD; candidate 453365a; audit 8890c4c; ZIP ec8c99de79c7fd186e5766c9db3cf20382f97082664ee2669c9a4e6d954f8a09)",
-    "E01 field job 145734292116 artifact 15941241505 with 3 test files / 22 actual passes and genuine display evidence; original 14 false-positive observer holds retained."
+    "E01 field job 145734292116 artifact 15941241505 with 3 test files / 22 actual passes and genuine display evidence; original 14 false-positive observer holds retained.",
+    "E01 tail-only follow-up 47540008522 / 15940918185 and 15940603286, 20/22 targeted rows pass; two compact workbench->direct follow-ups still HOLD where pointer could not prove fresh vertical travel."
   ],
   "completed": [
     "Task intake, exact public Git ref and manifest producer verified, historical A–G provenance and 14-row gap plan",
     "E01/E02 dual-model evidence harness with branch-only E01 trigger prepared",
     "E01 motion original capture/exports/offline/trace: 56 cases, 192 PNG, 153 samples, 4 SVG, 4 genuine disconnected file HTML, 3 native video; 8 portrait observer holds retained",
-    "E01 field original 58 cases / 196 PNG / 84 painted times / 4 SVG / 4 real file://; all 14 holds isolated to end-position formula observer."
+    "E01 field original 58 cases / 196 PNG / 84 painted times / 4 SVG / 4 real file://; all 14 holds isolated to end-position formula observer.",
+    "E01 original per-preset browser, export, offline, targeted tests and scoped repeat disposition. 112/114 automated scopes evidenced; two intermittent compact direct formula reachability holds remain for Sol."
   ],
   "remaining": [
-    "E01 eight unsigned stock browser/controls/export/offline witness; dipole impact-only",
-    "E02 six unsigned stock browser/controls/export/offline witness; open/closed impact-only",
-    "Sol independent review and strict decision (outside CL4)"
+    "E02 6 unsigned stock and 2 signed impact-only current browser witness",
+    "E01 two compact formula direct view reachability holds (shared owner Sol), retain both original runs",
+    "Sol visual and strict decision outside CL4"
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Verify just the 22 exact reachable-tail diagnostic rows from original E01 red; no rerun of remaining 92 rows, 22 targeted tests, exports, videos or files. Then dispatch E02."
+  "next_action": "Run branch-only E02 field/motion on sealed shared dist, read each job status and artifacts, diagnose observed scope without editing shared host. Preserve two original E01 compact findings."
 }
