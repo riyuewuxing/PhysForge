@@ -7,7 +7,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  m02-hemisphere-native:
+  m11-reference-native:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,13 +35,13 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts"
           install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
           fc-cache -f
-      - name: Validate all targeted M02 engine, drawing, and sheet tests
+      - name: Validate targeted M11 engine tests
         run: pnpm exec vitest run simulations/mech-shm-resonance/engine.test.ts
       - name: Build the isolated exact Pages scope once, no deploy
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Only real worksheet and short same-RAF diagnostic
+      - name: Verify real compact and UHD Story with same-RAF workbench
         run: |
           node --check scripts/dot-m11-small-angle-native.mjs
           node scripts/dot-m11-small-angle-native.mjs

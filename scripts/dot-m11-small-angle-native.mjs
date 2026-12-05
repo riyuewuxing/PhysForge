@@ -115,7 +115,7 @@ const inventory=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.n
 const shot=async(p,n,loc)=>{const b=await (loc||p).screenshot({path:path.join(OUT,n),timeout:12000});report.screens[n]={sha:sha(b),size:[b.readUInt32BE(16),b.readUInt32BE(20)]};};
 let browser,server,origin,failed=false;fs.mkdirSync(OUT,{recursive:true});
 async function one(name,v,fn,theme='chalkboard'){
- const row=report.cases[name]={errors:[],outside:[],phase:'load exact stock zero',status:'ACTIVE'};
+ const row=report.cases[name]={errors:[],outside:[],phase:'load exact stock two degrees',status:'ACTIVE'};
  const context=await browser.newContext({viewport:{width:v[0],height:v[1]},deviceScaleFactor:v[2],locale:'zh-CN',acceptDownloads:true,serviceWorkers:'block'});
  await context.addInitScript(install);const p=await context.newPage();p.setDefaultTimeout(11000);
  p.on('pageerror',e=>row.errors.push(e.message));p.on('request',e=>{if(/^https?:/.test(e.url())&&!e.url().startsWith(origin+'/'))row.outside.push(e.url());});
@@ -162,7 +162,7 @@ async function rawClock(p,r){
  r.witness={n:rows.length,t:[rows[0]?.s.t,rows.at(-1)?.s.t],smallAngleMaxDegreeError:m(q=>q.s.thetaLinearRad,q=>dt*Math.cos(w*q.s.t))*180/Math.PI,
   actualRodMaxRadError:m(q=>q.s.thetaRad,q=>q.actual),domLag:m(q=>q.s.t,q=>q.dom),chartLag:m(q=>q.s.t,q=>q.plot),
   energyResidualMax:m(q=>q.s.energyResidual,()=>0)};
- await shot(p,'1280-workbench-real-small-angle-held.png');assert.ok(rows.length>=80&&r.witness.actualRodMaxRadError<.0005);
+ await shot(p,'1280-workbench-real-small-angle-held.png');assert.ok(rows.length>=80&&r.witness.actualRodMaxRadError<.0005&&r.witness.domLag<=1e-10&&r.witness.chartLag<=1e-10);
 }
 try{
  report.distSha256=sha(JSON.stringify(inventory(dist)));const x=await startDistServer();server=x.server;origin=x.origin;browser=await launchBrowser();

@@ -3720,7 +3720,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedDampedOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
           pm.inductanceH===.25&&pm.capacitanceF===.1&&pm.resistanceR===.8&&pm.initialChargeC===.5&&
           pm.driveVoltAmpUm===0&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator) {
+        const alignedSmallAnglePendulum=p.meta.id==='mech-shm-resonance'&&pm.mode==='pendulum-compare'&&
+          pm.lengthL===1&&pm.initialAngleDeg===2&&pm.gravityG===9.8&&pm.massM===1&&
+          pm.dampingGamma===0&&pm.driveAccelAmp===0&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedSmallAnglePendulum) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
