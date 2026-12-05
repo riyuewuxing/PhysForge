@@ -261,3 +261,6 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 - 新任务书 [CLOUD_LUNA_REMAINING_MISSION_20261205.md](docs/ui-reference-replica/CLOUD_LUNA_REMAINING_MISSION_20261205.md)，提交022e291313df065d49e34d6115a44dcc9c8af175。共同运行时继承e8cd7fcf、带最新交接候选e293743f；按模型目录三方迁移B/C旧成果，不整体合并覆盖Sol。
 - CL1 分支 assist/v4-cloud-luna-1-nuclear-optics：N01/N02/O01/S01；CL2 assist/v4-cloud-luna-2-wave-em：W01/W02/E07/E08（先做已在远端的E07/E08）；CL3 assist/v4-cloud-luna-3-mechanics：M02/M03/M07。各独占其4/4/3模型，公共UI/宿主及其余工作仍由Sol。新三线为已分派待用户启动（ASSIGNED / NOT_OBSERVED），不得声称正在运行，独立状态文件 LUNA_CLOUD_1_RUN_STATE.json / LUNA_CLOUD_2_RUN_STATE.json / LUNA_CLOUD_3_RUN_STATE.json。
 - 后续Sol每轮开工/关键检查/收尾查三条远端ref、状态/HEAD、交接、CI和真实证据，且核B是否补传。RUNNING/UNKNOWN不重复派发；明确STOPPED后审查并决定下一任务。禁止本地MCP、设备凭据弹窗、私库runner和未授权main合并/部署。仅在实际可观察的施工轮进行追踪，不承诺Chat后台运行。严格台账155/258暂不升签。
+
+### 簇009 Turn3 · S02内部标签与定向验收
+- 用户确认CL1/CL2/CL3均已启动；开工查三条目标远端ref尚不存在，执行器内部未直接观测，保留独占11模型，不重派。原B已补传HEAD cd0045963d66f92439571f983775176950c7732f、产品75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e、STOPPED交接已读；C原STOPPED仍有效。共同候选e293743fb2869f61a14ada5e40f74e7d6767a572；公开仓已核。优先S02内部标签，保持其他线边界。
