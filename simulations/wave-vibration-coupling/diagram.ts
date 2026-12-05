@@ -166,13 +166,24 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
     text(0,-2.86,'有限历程马赫包络 · α='+(alpha*180/Math.PI).toFixed(1)+'°','source');
   }else text(0,-2.86,'波前：每隔一个源周期发出的等相位标记','muted');
   if(inside(point(s.sourceX,0),b)){
-    const q=point(s.sourceX,0);circle(q,.08,'source',true);if(beta>0)arrow(q,point(Math.min(b.maxX,q.x+.5),0),'source');text(q.x,.24,'S','source');
+    const q=point(s.sourceX,0);circle(q,.08,'source',true);if(beta>0)arrow(q,point(Math.min(b.maxX,q.x+.5),0),'source');
+    // Use opposite sides of the horizontal axis when the source and receiver
+    // approach one another in the exact sonic lessons. The actual dots and
+    // finite envelope are not displaced, even when S and P coincide.
+    const separateSourceCaption=isStockUpperDoppler(p)&&layers.has('probeParticle')&&Math.abs(s.sourceX-p.probeX)<1.35;
+    text(q.x,separateSourceCaption?-.34:.24,'S','source');
   }else text(s.sourceX>b.maxX?3.3:-3.3,.22,'S 已离开视窗 · '+s.sourceX.toFixed(2)+' m','source');
   if(layers.has('probeParticle')){
     const q=point(p.probeX,p.probeY);circle(q,.075,'probe',true);text(q.x,q.y+.22,'P · '+(!s.probeSampleDefined?'奇异域':s.arrivalCount===0?'未到达':s.arrivalCount+' 支接收'),'probe');
     if(s.probeSampleDefined&&s.arrivalCount>0){for(const tau of s.retardedTimes){const x=-2+beta*c*tau,segment=clipSegment(point(x,0),q,b);if(segment.length===2)line(segment[0]!,segment[1]!,'muted',true);}}
   }
   return marks;
+}
+function isStockUpperDoppler(p:WaveCouplingParams):boolean{
+  return p.mode==='doppler'&&p.probeY===0&&
+    ((p.sourceSpeedRatio===1.15&&p.amplitude===.45&&p.frequency===2&&p.wavelength===.9&&p.probeX===2)||
+     (p.sourceSpeedRatio===1&&p.amplitude===.45&&p.frequency===1.5&&p.wavelength===2&&p.probeX===0)||
+     (p.sourceSpeedRatio===1.2&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===0));
 }
 function isStockSlopeConfiguration(p:WaveCouplingParams) {
   return p.mode==='transverse' && p.direction==='right' && p.causalFront===false
@@ -285,9 +296,7 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
   const stockDopplerWide=p.mode==='doppler'&&
     ((p.sourceSpeedRatio===.55&&p.amplitude===.45&&p.frequency===1.8&&p.wavelength===1&&p.probeX===2&&p.probeY===0)||
      (p.sourceSpeedRatio===.5&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===1.4&&p.probeY===1.1)||
-     (p.probeY===0&&((p.sourceSpeedRatio===1.15&&p.amplitude===.45&&p.frequency===2&&p.wavelength===.9&&p.probeX===2)||
-     (p.sourceSpeedRatio===1&&p.amplitude===.45&&p.frequency===1.5&&p.wavelength===2&&p.probeX===0)||
-     (p.sourceSpeedRatio===1.2&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===0))))&&
+     isStockUpperDoppler(p))&&
     ctx.canvas?.dataset?.testid!=='sf-canvas'&&v.width>=1600&&v.height>=820;
   const wideFactor=stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide?1+Math.min(.87,Math.max(0,(v.height-740)/1410)):1;
   const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):wideFactor;
