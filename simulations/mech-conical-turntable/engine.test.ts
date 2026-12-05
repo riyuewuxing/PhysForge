@@ -24,7 +24,7 @@ describe('M07 mech-conical-turntable verification', () => {
 
     const dualPreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='turntable-friction-flip');
     expect(dualPreset).toBeDefined();
-    expect(mechConicalTurntablePlugin.meta.title).toBe('圆锥摆与圆盘');
+    expect(mechConicalTurntablePlugin.meta.title).toBe('圆盘与摆');
     const dualParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,dualPreset!.params) as ConicalTurntableParams;
     const dualState=createInitialState(dualParams);
     const dualFormulas=mechConicalTurntablePlugin.formatFormulas?.(dualState,dualParams)??[];

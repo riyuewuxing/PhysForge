@@ -301,7 +301,7 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
   }
 
 export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<ConicalTurntableParams,ConicalTurntableState>({
-  meta:{id:'mech-conical-turntable',title:'圆锥摆与圆盘',textbookRef:'人教版 必修第二册 第六章 第2–3节',curriculumTags:['物理观念','科学思维'],difficulty:'压轴专题',version:'2.0.0'},
+  meta:{id:'mech-conical-turntable',title:'圆盘与摆',textbookRef:'人教版 必修第二册 第六章 第2–3节',curriculumTags:['物理观念','科学思维'],difficulty:'压轴专题',version:'2.0.0'},
   defaultView:{minScale:.001,scale:(p,v)=>turntableInitialView(createInitialState(p),p,v).scale,offsetRatioX:(p,v)=>turntableInitialView(createInitialState(p),p,v).offsetRatioX,offsetRatioY:(p,v)=>turntableInitialView(createInitialState(p),p,v).offsetRatioY},
   paramSchema,presets:conicalTurntablePresets,
   getParamFields:p=>paramSchema.filter(f=>p.mode==='turntable-dual'?f.key!=='pendulumLength':!['massB','radiusA','radiusB','mu'].includes(f.key)),
