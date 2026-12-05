@@ -13,7 +13,12 @@ describe('W02 equation presentation', () => {
     for (let idx = 0; idx < waveFdtdPresets.length - 1; idx += 1) {
       const params = getPreset(idx);
       const state = createInitialState(params);
-      const screen = wave2dRippleFdtdPlugin.formatFormulas!(state, params).find((item) => item.id === 'fdtd-screen');
+      const formulas = wave2dRippleFdtdPlugin.formatFormulas!(state, params);
+      const cfl = formulas.find((item) => item.id === 'fdtd-cfl');
+      expect(cfl?.latex).toContain('r=\\frac{c_0\\Delta t}{\\Delta x}');
+      expect(cfl?.latex).toContain('r<\\frac{1}{\\sqrt2}');
+      expect(cfl?.latex.split('\\\\').length - 1).toBeGreaterThanOrEqual(1);
+      const screen = formulas.find((item) => item.id === 'fdtd-screen');
       expect(screen).toBeDefined();
       expect(screen!.latex).toContain('\\langle u^2\\rangle_j');
       expect(screen!.latex).toContain('\\frac{1}{N}');

@@ -201,7 +201,10 @@ async function auditInteractions(page, model, ids) {
     const sliders = await page.locator('[data-testid^="param-slider-"]').evaluateAll((nodes) => nodes
       .filter((n) => n instanceof HTMLInputElement && n.type === 'range' && !n.disabled)
       .map((n) => ({ id: n.dataset.testid ?? '', key: n.id.replace(/^param-/, ''), min: n.min, max: n.max, value: n.value })));
-    const slider = sliders.find((s) => Number(s.max) > Number(s.min));
+    const preferredSliderKey = model.id === 'wave-2d-ripple-fdtd' ? 'slitSepCells'
+      : model.id === 'wave-vibration-coupling' ? 'amplitude' : null;
+    const slider = sliders.find((s) => s.key === preferredSliderKey && Number(s.max) > Number(s.min))
+      ?? sliders.find((s) => Number(s.max) > Number(s.min));
     assert.ok(slider, 'no adjustable numeric slider visible');
     const control = page.getByTestId(slider.id), box = await control.boundingBox();
     assert.ok(box && box.width > 60 && box.height > 4, 'parameter slider hit area is unusable');
