@@ -1,0 +1,4 @@
+product=eca9440a574fa95316139003d9ca2c34b44c6615
+harness=914bd50d0b2dda5ac5d3893a0b75a54afde474e3
+scope=file
+0adf49d1f7a19e23d3e797b3bb9baa8c9991f296b09d2173a7a4ae6e3354b0c6  artifacts/e09-zero-native/em-lc-rlc-oscillation.html

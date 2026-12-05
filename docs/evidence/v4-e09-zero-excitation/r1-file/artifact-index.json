@@ -1,0 +1,58 @@
+{
+  "run": 47470549452,
+  "artifact": 15911636009,
+  "raw": {
+    "zipBytes": 1491801,
+    "zipSha256": "2d4d1f02cd94316f96aea1d13ae50e84f6fb8c439d1fa2588bdfff60d85cc541",
+    "crcValid": true,
+    "members": {
+      "em-lc-rlc-oscillation.html": {
+        "bytes": 2160367,
+        "sha256": "0adf49d1f7a19e23d3e797b3bb9baa8c9991f296b09d2173a7a4ae6e3354b0c6",
+        "gitBlob": "bbea2ce060ada365b4b995f5ef2b5c2b729eb6c6"
+      },
+      "exact-scope-paths.txt": {
+        "bytes": 173,
+        "sha256": "f209cd173861df5def26356dfc673cd6ac43c5e30eaa6cce81e9cf4ad8c3beaa",
+        "gitBlob": "c0acb885ea0632b39b305d64d9938dc3426b9610"
+      },
+      "export.log": {
+        "bytes": 159,
+        "sha256": "c6c301e14e3d8a630e868b1c34f3d162c868899b552274fbfffea8072bca201f",
+        "gitBlob": "187ec9d450a07854f9e5dfed2d2f2bc814042a76"
+      },
+      "file-zero-native-initial.png": {
+        "bytes": 161855,
+        "sha256": "0710f0b71583d040545fdbaad9c3d57ec01e2388afffb79ff51628c6b68ff6f2",
+        "gitBlob": "5afc08c61ec5096f0bdbb5604ff76f830ad538a5"
+      },
+      "file-zero-real-four-native-steps.png": {
+        "bytes": 167550,
+        "sha256": "c74c686237d475692338fe8e65d18dc47cc56e0f71c38dedf559e858284969ca",
+        "gitBlob": "ee1d4c09fd0a343129a369e4817d8719d28cc016"
+      },
+      "report.json": {
+        "bytes": 30263,
+        "sha256": "04d76e854a73bc16de6c2f89cb948bbb65de57d7b84d9eb6918112a41f11c819",
+        "gitBlob": "7e11662c974335929ef0972b2bded7f7cfe33309"
+      },
+      "source.txt": {
+        "bytes": 228,
+        "sha256": "7b9f270d194b077713514d8ba25b0d79cb7b64db70d7b769a3b35a7979356f5a",
+        "gitBlob": "0a7fb155dce1c89fe7b8fa018c6cdb6d150cd583"
+      }
+    }
+  },
+  "scopeStatus": "ACTUAL_SCOPED_PASS",
+  "observedNativeAxisIssue": "The original 1280 standalone paints both signed A and V rails as 0/50/100 with the actual zero data flush at the bottom. These are fallback scale ticks, not measured samples; leave scale interpretation to root. Native file time, true zero data, reset and no net passed.",
+  "confirmedScope": [
+    "genuine local file",
+    "four native steps",
+    "unchanged true Canvas",
+    "held clocks",
+    "no fabricated amplitude, phase or measured period",
+    "exact Reset",
+    "no network or errors"
+  ],
+  "htmlInOriginalActionsArtifact": true
+}
