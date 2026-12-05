@@ -1,4 +1,4 @@
-name: V4 M02 true composed hemisphere Story and ideal force sweep samples
+name: V4 M02 composed hemisphere including strict stock-specific neighboring guards
 on:
   push:
     branches: ['cloud/v4-dot-m02-hemisphere-composed']

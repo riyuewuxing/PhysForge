@@ -22,7 +22,12 @@ describe('smooth incline classroom caption',()=>{
     for(const a of equilibriumPresets){
       if(a.id==='similar-triangle-support')continue;
       const p=a.params as EquilibriumParams,v=createInitialState(p).minPullForceN; saw.add(a.id);
-      expect(bounds(p)?.latex).toBe(v===undefined?undefined:'F_{2,\\min}='+v.toFixed(2)+'\\,\\mathrm N');
+      const text=bounds(p)?.latex;
+      if(a.id==='hemisphere-suspended-rope'){
+        expect(text).toContain('T_{\\min,[1^\\circ,51^\\circ]}=7.3550');
+        expect(text).toContain('\\lim_{\\theta\\to0^+}T=7.3500');
+        expect(text).toContain('分配不唯一');
+      }else expect(text).toBe(v===undefined?undefined:'F_{2,\\min}='+v.toFixed(2)+'\\,\\mathrm N');
     }
     expect(saw.size).toBe(5);
   });

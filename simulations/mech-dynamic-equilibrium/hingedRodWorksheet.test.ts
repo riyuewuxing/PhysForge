@@ -36,7 +36,13 @@ describe('M02 stock hinged-rod monochrome function plot',()=>{
     expect(out).toContainEqual({kind:'text',x:3.65-3.55,y:1.03-3.25,text:'T / N',align:'end'});
   });
   it('does not opt any other named preset or changed hinged angle into its print styling',()=>{
-    for(const di of equilibriumPresets.filter(p=>p.id!==hinge))expect(traces(worksheet(stock(di.id))),di.id).toHaveLength(0);
+    for(const di of equilibriumPresets.filter(p=>p.id!==hinge)){
+      const q=traces(worksheet(stock(di.id)));
+      if(di.id==='hemisphere-suspended-rope'){
+        expect(q.map(path=>path.dashed),di.id).toEqual([false,true]);
+        expect(q.every(path=>path.points.length<179)).toBe(true);
+      }else expect(q,di.id).toHaveLength(0);
+    }
     const p=stock(hinge);
     for(const changed of [{...p,baseAngleDeg:45},{...p,sweepAngleDeg:106},{...p,autoSweep:false}]){
       expect(traces(worksheet(changed))).toHaveLength(0);
