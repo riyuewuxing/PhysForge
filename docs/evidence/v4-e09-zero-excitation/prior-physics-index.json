@@ -1,0 +1,107 @@
+{
+  "run": 47109686651,
+  "artifact": 15721521100,
+  "standingReuse": "exact engine/RK4/presets, historic traces and original static photos, not prior video or current layout",
+  "currentBase": "eca9440a574fa95316139003d9ca2c34b44c6615",
+  "matching": {
+    "rk4": {
+      "path": "packages/physics-core/src/integrators/index.ts",
+      "priorBuilt": "4a757f50ff702a9ac848de6d7c960b6388e71890",
+      "current": "4a757f50ff702a9ac848de6d7c960b6388e71890"
+    },
+    "engine": {
+      "path": "simulations/em-lc-rlc-oscillation/engine.ts",
+      "priorBuilt": "a8f99131f3406ce4553772c87db94c72e5d14386",
+      "current": "a8f99131f3406ce4553772c87db94c72e5d14386"
+    },
+    "presets": {
+      "path": "simulations/em-lc-rlc-oscillation/presets.ts",
+      "priorBuilt": "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+      "current": "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+    }
+  },
+  "source": "6c40e5a0cc5c3523953a531597c49dadc5adb45f",
+  "build": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "n": 154,
+  "t": [
+    0,
+    2.5500000000000216
+  ],
+  "sampleGap": 0.02083333333333437,
+  "pose": {
+    "t": 2.5500000000000216,
+    "mode": "rlc-ac-resonance",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.1,
+    "resistanceR": 0,
+    "initialChargeC": 0.5,
+    "driveVoltAmpUm": 0,
+    "driveOmega": 6.324555320336758,
+    "chargeQ": 0,
+    "currentI": 0,
+    "energyElectricJ": 0,
+    "energyMagneticJ": 0,
+    "initialEnergyJ": 0,
+    "totalEmEnergyJ": 0,
+    "jouleHeatJ": 0,
+    "sourceWorkJ": 0,
+    "energyResidualJ": 0,
+    "uCapV": 0,
+    "uResV": 0,
+    "uIndV": 0,
+    "uDriveV": 0,
+    "lossPowerW": 0,
+    "drivePowerW": 0,
+    "naturalPeriod": 0.9934588265796102,
+    "dampingRegime": 0,
+    "responseKind": 4,
+    "dampedPeriod": 0.9934588265796102,
+    "impedanceR": 0,
+    "reactanceL": 1.5811388300841895,
+    "reactanceC": 1.5811388300841895,
+    "impedanceMag": 0
+  },
+  "observedZeroFields": [
+    "chargeQ",
+    "currentI",
+    "energyElectricJ",
+    "energyMagneticJ",
+    "totalEmEnergyJ",
+    "initialEnergyJ",
+    "sourceWorkJ",
+    "jouleHeatJ",
+    "energyResidualJ",
+    "uCapV",
+    "uIndV",
+    "uResV",
+    "uDriveV",
+    "drivePowerW",
+    "lossPowerW"
+  ],
+  "crossings": [],
+  "tPoints": [
+    0.9499999999999978,
+    2.5500000000000216
+  ],
+  "oldCRC": 27,
+  "oldZipSha": "cc06fa1f6c50085bedd1568b37849d2f456256af6e62295657ed3b8ddced3cb4",
+  "fullMedia": [],
+  "zeroPhotos": {
+    "lc-zero-excitation-1.png": {
+      "bytes": 588252,
+      "sha256": "d168650481ae9bc995d61dd38a84f33843c2f60447d09f6be04962923bfa4ab4"
+    },
+    "lc-zero-excitation-2.png": {
+      "bytes": 587996,
+      "sha256": "5e027f8b40bf85e1caebcf06e3419402df4ccd0c8f2d9d35a91e5da5cdb50e72"
+    }
+  },
+  "errors": [],
+  "network": []
+}

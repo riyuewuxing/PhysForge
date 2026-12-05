@@ -1,0 +1,92 @@
+name: V4 E09 zero excitation genuine zero state, plot and disconnected file
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-zero-excitation']
+    paths:
+      - '.github/workflows/v4-dot-e09-zero-excitation-native.yml'
+      - 'scripts/requalification-e09-zero-excitation-native.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [web, file]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PHYSFORGE_ZERO_PRODUCT: eca9440a574fa95316139003d9ca2c34b44c6615
+      PHYSFORGE_ZERO_SCOPE: ${{ matrix.scope }}
+      PHYSFORGE_ZERO_OUT: artifacts/e09-zero-native
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact zero baseline and only local evidence probe
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_ZERO_PRODUCT" HEAD)" = "$PHYSFORGE_ZERO_PRODUCT"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = 'a8f99131f3406ce4553772c87db94c72e5d14386'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = '569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = '94b4623e7fddfcfa67c2ce123cacae1fefdaf740'
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 'd2c352d3ceb36c2d8c07172a4c21d37f36dcf686'
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = '9dd4fa5873a40e048837ce7710da3fc4e679ed99'
+          mkdir -p "$PHYSFORGE_ZERO_OUT"
+          git diff --name-only "$PHYSFORGE_ZERO_PRODUCT" HEAD | tee "$PHYSFORGE_ZERO_OUT/exact-scope-paths.txt" | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e09-zero-excitation-native.yml|scripts/requalification-e09-zero-excitation-native.mjs|docs/evidence/v4-e09-zero-excitation/*) ;;
+              *) echo "Unexpected production change $f" >&2; exit 1 ;;
+            esac
+          done
+          printf 'product=%s\nharness=%s\nscope=%s\n' "$PHYSFORGE_ZERO_PRODUCT" "$GITHUB_SHA" "$PHYSFORGE_ZERO_SCOPE" > "$PHYSFORGE_ZERO_OUT/source.txt"
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Build the exact existing application once, no deploy
+        if: matrix.scope == 'web'
+        run: |
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+          sha256sum apps/web/dist/index.html >> "$PHYSFORGE_ZERO_OUT/source.txt"
+      - name: Build the actual selected zero-excitation standalone
+        if: matrix.scope == 'file'
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset lc-zero-excitation --out "$PHYSFORGE_ZERO_OUT/em-lc-rlc-oscillation.html" 2>&1 | tee "$PHYSFORGE_ZERO_OUT/export.log"
+          sha256sum "$PHYSFORGE_ZERO_OUT/em-lc-rlc-oscillation.html" >> "$PHYSFORGE_ZERO_OUT/source.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Known CJK font and genuine Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          pnpm exec playwright install --with-deps chromium
+      - name: Genuine native browser recording sidecar and decoder
+        if: matrix.scope == 'web'
+        run: |
+          pnpm exec playwright install ffmpeg
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Actual controls and causal zero state in a genuine browser
+        run: node scripts/requalification-e09-zero-excitation-native.mjs
+        timeout-minutes: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-zero-native-r1-${{ matrix.scope }}
+          path: artifacts/e09-zero-native/
+          if-no-files-found: error
+          retention-days: 30
