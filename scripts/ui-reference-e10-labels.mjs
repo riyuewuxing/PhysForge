@@ -34,7 +34,7 @@ try{
     await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
     if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();
    }
-   const capture=async(mode,phase)=>{
+   const capture=async(mode,phase,focus='body')=>{
     await stage.waitFor();
     await page.waitForFunction(()=>{const n=document.querySelector('[data-testid="three-stage-container"]');return n?.dataset.e10SolenoidBounds&&JSON.parse(n.dataset.magneticRendered||'null')?.geometryType==='finite-solenoid'&&n.querySelector('.pf-3d-label');});
     await settle();
@@ -50,6 +50,23 @@ try{
     const expected=22*Math.min(w/1024,h/571);
     assert.equal(s.state.geometryType,'finite-solenoid');assert.ok(s.state.fieldDefined);
     assert.equal(s.auto,'true','expected automatic view');
+    assert.equal(s.bounds.mode,focus);
+    assert.equal(s.bounds.fitOverlaps,0,'selected physical fit samples overlap a host panel');
+    const legend=s.overlays.find(o=>o.id==='e10-legend-stack');
+    const panel=s.overlays.find(o=>o.id==='right-control-panel');
+    const dock=s.overlays.find(o=>o.id==='floating-scope-dock');
+    const title=s.overlays.find(o=>o.id==='fullscreen-title');
+    const bw=s.bounds.body.right-s.bounds.body.left;
+    if(focus==='body'){
+     assert.ok(bw>=w*(mode==='studio'?.24:.30),'reference coil width too small '+JSON.stringify({w,mode,bw,safe:s.bounds.safe}));
+     assert.ok(s.bounds.body.visible,'conductor not visible');
+    }
+    if(mode==='studio'){
+     assert.ok(legend&&legend.top-s.stage.top<=14*w/1024,'legend wastes workbench top lane');
+     assert.ok(legend.width>=w*.55&&legend.height<=h*.17,'legend is not a readable responsive strip '+JSON.stringify(legend));
+     if(panel)assert.ok(legend.right<=panel.left-1,'legend covers inspector');
+     if(dock)assert.ok(legend.bottom<=dock.top-1,'legend covers scope');
+    }else if(legend&&title)assert.ok(legend.top>=title.bottom-1,'legend covers title');
     const state=s.state,v=state.velocity,a=state.a,B=state.B,qm=state.qOverM*1e6;
     near(Math.hypot(v.x,v.y,v.z),Math.hypot(state.vPerp,state.vParallel),1e-8,'speed');
     near(v.x*a.x+v.y*a.y+v.z*a.z,0,1e-8,'magnetic work');
@@ -70,6 +87,20 @@ try{
    };
    await capture('studio','initial');
    const initial=await read();
+   if(w===1024){
+    const initialBody=row.frames.at(-1).bounds;
+    await page.getByTestId('e10-frame-domain').click();
+    await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="three-stage-container"]')?.dataset.e10SolenoidBounds||'null')?.mode==='domain');
+    await capture('studio','domain','domain');
+    const domain=row.frames.at(-1).bounds;
+    assert.equal(domain.samples,initialBody.samples,'camera removed field geometry');
+    assert.equal(domain.bodySamples,initialBody.bodySamples);
+    assert.ok(initialBody.body.right-initialBody.body.left>1.25*(domain.body.right-domain.body.left),'close-up did not enlarge real coil');
+    assert.deepEqual(await read(),initial,'domain toggle changed simulation');
+    await page.getByTestId('e10-frame-body').click();
+    await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="three-stage-container"]')?.dataset.e10SolenoidBounds||'null')?.mode==='body');
+    await settle();assert.deepEqual(await read(),initial);
+   }
    await page.getByTestId('btn-fullscreen-speech').click();
    await page.getByTestId('btn-exit-fullscreen-speech').waitFor();
    if(!await stage.isVisible())await page.getByTestId('btn-view-3d-fullscreen').click();
@@ -91,6 +122,6 @@ try{
   finally{await context.close();fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));console.log('E10_REFERENCE',JSON.stringify({w,h,theme,frames:row.frames.map(f=>({mode:f.mode,phase:f.phase,fonts:f.labels.map(l=>l.font),labels:f.labels.map(l=>l.text),t:f.state.t,body:f.bounds.body})),errors:row.errors}));}
  }
  assert.equal(report.rows.length,4);
- assert.equal(report.rows.reduce((n,r)=>n+r.frames.length,0),9);
+ assert.equal(report.rows.reduce((n,r)=>n+r.frames.length,0),10);
  assert.ok(report.rows.every(r=>!r.errors.length),JSON.stringify(report.rows.map(r=>r.errors)));
 }finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));await browser?.close();await new Promise(r=>server.close(r));}

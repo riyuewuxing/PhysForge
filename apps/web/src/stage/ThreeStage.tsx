@@ -261,7 +261,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   initialB1AutoFit=true,b1AutoFitAllowed=true,b1ResetViewNonce=0,b1ScopeCollapsed=false
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [e10Mode,setE10Mode]=useState<E10FrameMode>('domain');
+  const [e10Mode,setE10Mode]=useState<E10FrameMode>('body');
   const [e10Automatic,setE10Automatic]=useState(initialB1AutoFit&&b1AutoFitAllowed);
   // A teacher's explicit choice survives layout changes. The untouched default
   // can favor the conductor in a narrow portrait presentation.
@@ -1215,7 +1215,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           }
           const compactStage=(rw<600&&rh>rw)||rh<440;
           const compactPresentation=b1Policy.presentation&&compactStage;
-          const mode:E10FrameMode=solenoid?(e10ModeRequest.current.mode??(compactStage?'body':'domain')):'domain';
+          // The original reference is a conductor close-up. Retain every real
+          // field mesh and the explicit whole-domain option; label the crop.
+          // Never override a teacher's requested domain/manual/story view.
+          const mode:E10FrameMode=solenoid?(e10ModeRequest.current.mode??'body'):'domain';
           if(solenoid&&mode!==lastE10EffectiveMode){lastE10EffectiveMode=mode;setE10Mode(mode);}
           const fitPoints=e10FrameSamples(mode,magneticBodyPoints,magneticScenePoints);
           const initialVectorKey=solenoid?[p.qOverM,p.vPerp,p.vParallel,frameLayers.has('handednessTriad')]:null;

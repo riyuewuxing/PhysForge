@@ -1411,6 +1411,30 @@ input[type="range"].pf-slider::-moz-range-thumb {
   #root [data-testid="three-stage-container"] :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
     font-size:calc(11 * var(--pf-ref-unit)); border-radius:calc(5 * var(--pf-ref-unit));
   }
+  /* Workbench has its own header above the canvas. The old 360px cap and
+     classroom top inset squeezed a 4K legend into a 1631px tall column,
+     and the 1024px camera into a 167px high strip. Use the actual lane. */
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] {
+    left:calc(12 * var(--pf-ref-unit)); top:calc(10 * var(--pf-ref-unit));
+    width:min(calc(680 * var(--pf-ref-unit)),calc(100% - 24 * var(--pf-ref-unit)));
+    max-width:none; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+    gap:calc(6 * var(--pf-ref-unit)); align-items:start;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="e10-legend-stack"] {
+    width:min(calc(680 * var(--pf-ref-unit)),calc(100% - var(--pf-shell-inspector) - 40 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] > :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+    position:static; inset:auto; min-width:0; width:100%; max-width:none;
+    padding:calc(4 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    column-gap:calc(6 * var(--pf-ref-unit)); row-gap:calc(2 * var(--pf-ref-unit));
+    line-height:1.35; overflow-wrap:break-word;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] > div {
+    gap:calc(4 * var(--pf-ref-unit)); margin-bottom:calc(2 * var(--pf-ref-unit));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] button {
+    padding:calc(3 * var(--pf-ref-unit)) calc(7 * var(--pf-ref-unit));
+  }
 }
 [data-theme="chalkboard"] #root [data-testid="topbar-actions"] .pf-top-action {
   border-color:rgba(205,207,218,.13);
