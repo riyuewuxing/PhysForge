@@ -31,7 +31,7 @@ describe('M07 mech-conical-turntable verification', () => {
     const feasibility=dualFormulas.find(formula=>formula.id==='static-feasibility')?.latex??'';
     expect(feasibility).toContain('T_{\\min}\\!=\\!\\max(0,Q_A\\!-\\!F_A,Q_B\\!-\\!F_B)');
     const threshold=dualFormulas.find(formula=>formula.id==='critical-omegas')?.latex??'';
-    expect(feasibility).toContain('T_{\\max}=\\min(Q_A+F_A,Q_B+F_B)');
+    expect(feasibility).toContain('T_{\\max}\\!=\\!\\min(Q_A\\!+\\!F_A,Q_B\\!+\\!F_B)');
     expect(feasibility).toContain('\\scriptstyle');
     expect(threshold).toContain('r_D=\\frac{|D|}{m_A+m_B}');
     expect(threshold).toContain('\\omega_3=\\sqrt{\\frac{\\mu g}{r_D}}');
