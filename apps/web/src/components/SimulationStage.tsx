@@ -650,6 +650,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const rippleStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const transformerSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const orbitReadoutLaneRef=useRef<Viewport['presentationReadoutArea']>(undefined);
+  const x01ReferenceLaneRef=useRef<{width:number;height:number;ppm:number;originX:number;lane:{left:number;right:number}}|null>(null);
   const orbitCompareSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const orbitCompareStockCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;base:number}|null>(null);
   const m10BinarySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -684,7 +685,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     userTransformedViewRef.current = false;
     m11StockStoryCameraRef.current = null;
     m03StockStoryCameraRef.current = null;
-    workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;
+    workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;x01ReferenceLaneRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
     cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
     cameraRef.current = initialCamera;
@@ -2835,10 +2836,23 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&
           !masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'&&!dragModeRef.current;
         const referenceChartLane = p.meta.id==='exp-mechanics-error-lab'&&!latestRef.current.presentationMode&&
-          !requestedStoryDeckRef.current&&!userTransformedViewRef.current&&scrub===null&&vp.width>=900
+          !requestedStoryDeckRef.current&&vp.width>=900
           ? (()=>{const r=canvas.getBoundingClientRect();const panel=latestRef.current.rightSidebarOpen?document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect():null;
              const right=panel&&panel.width>0?panel.left-r.left-20:vp.width-20;
-             return {left:Math.max(55,vp.width*.055),right:Math.min(vp.width-20,right)};})():undefined;
+             const native={left:Math.max(55,vp.width*.055),right:Math.min(vp.width-20,right)};
+             const originX=worldToScreen(0,0,vp).x,ppm=getPixelsPerMeter(vp);
+             if(!userTransformedViewRef.current&&scrub===null){
+               x01ReferenceLaneRef.current={width:vp.width,height:vp.height,ppm,originX,lane:native};
+               return native;
+             }
+             const base=x01ReferenceLaneRef.current;
+             // A pan or zoom changes the same data-axis projection continuously,
+             // instead of abruptly dropping the wide chart back to its old aspect.
+             if(base&&base.width===vp.width&&base.height===vp.height&&base.ppm>0){
+               const project=(x:number)=>originX+(x-base.originX)*ppm/base.ppm;
+               return {left:project(base.lane.left),right:project(base.lane.right)};
+             }
+             return native;})():undefined;
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, referenceChartLane, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11ForcedGroundTheoryCard ? { m11ForcedGroundTheoryCard:true } : {}),
           ...(m11StockView&&m11ForcedStory&&m11StockStoryCameraRef.current?.theoryCard

@@ -11,7 +11,7 @@ export function useReferenceFormulaFit(ref: RefObject<HTMLElement | null>): void
     const root = ref.current;
     if (!root) return;
     let pending = 0, disposed = false;
-    const last = new WeakMap<HTMLElement, { width: number; text: string; base: number; fitted: number }>();
+    let last = new WeakMap<HTMLElement, { width: number; text: string; base: number; fitted: number }>();
     const fit = () => {
       pending = 0;
       if (disposed || !root.isConnected) return;
@@ -66,7 +66,7 @@ export function useReferenceFormulaFit(ref: RefObject<HTMLElement | null>): void
     const changes = new MutationObserver(schedule);
     changes.observe(root,{childList:true,subtree:true,characterData:true});
     window.addEventListener('resize',schedule);
-    void document.fonts.ready.then(schedule);
+    void document.fonts.ready.then(()=>{last=new WeakMap();schedule();});
     fit();
     return () => {
       disposed = true;

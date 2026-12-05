@@ -159,7 +159,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const idealLesson=exactIdealCompensatedLesson(params);
     const numericInkLesson=overLesson||heavyLesson||idealLesson;
     const lesson=exactUnderLesson(params)||numericInkLesson;
-    const standardLegible=lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:Math.max(10,Math.round(11*classroomMarkScale(viewport.width,viewport.height)));
+    const referenceInk=viewport.referenceChartLane?Math.max(12,Math.round(12*Math.min(viewport.width/972,viewport.height/514))):0;
+    const standardLegible=Math.max(referenceInk,lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:Math.max(10,Math.round(11*classroomMarkScale(viewport.width,viewport.height))));
     const legible=idealLesson?Math.max(standardLegible,Math.min(34,Math.round(viewport.height/60))):standardLegible;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
     // Measure the text actually painted, not a proxy based on string length.

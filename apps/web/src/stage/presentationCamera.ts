@@ -103,8 +103,11 @@ export function fitPresentationDiagram(id: string, p: ParamRecord, viewport: Vie
   }
   const bounds = presentationDiagramBounds(id, p);
   if (!bounds) return null;
-  const margin = 24;
-  return fitAtomicCamera(viewport, bounds, [], {
+  const f01Wide=id==='thermo-piston-gas-laws'&&viewport.width>=750&&viewport.height>=420;
+  const margin = f01Wide ? 20 : 24;
+  // The complete apparatus envelope is known. On a wide classroom stage,
+  // fit it to available space rather than capping at the smaller initial view.
+  return fitAtomicCamera(f01Wide ? {...viewport,scale:Math.max(2.2,viewport.scale)} : viewport, bounds, [], {
     left: margin, right: viewport.width - margin,
     top: margin, bottom: viewport.height - margin
   });

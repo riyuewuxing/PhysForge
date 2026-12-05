@@ -812,7 +812,7 @@ export const opticsRayStudioPlugin = Object.assign(defineSimulationPlugin<Optics
     if (params.sceneMode === 'tir-interface') {
       const c=state.criticalAngleDeg;
       const critical='\\\\ '+tirCriticalEquation(c);
-      const base=state.isTotalInternalReflection?'\\theta_1\\ge C,\\quad R=1':'n_1\\sin\\theta_1=n_2\\sin\\theta_2';
+      const base=state.isTotalInternalReflection?'\\theta_1\\ge C,\\quad R=1':'n_1\\sin\\theta_1\\\\{}=n_2\\sin\\theta_2';
       const result=state.refractedAngleDeg===null?'\\text{无传播折射光}':'\\theta_2='+state.refractedAngleDeg.toFixed(1)+'^\\circ';
       return [{id:'snell-eq',label:'无吸收介质界面（临界角仅 n₁>n₂）',
         latex:'\\begin{gathered}'+base+critical+'\\end{gathered}',
