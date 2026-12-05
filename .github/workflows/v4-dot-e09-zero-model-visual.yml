@@ -1,0 +1,111 @@
+name: V4 E09 exact zero-excitation native class visuals and print
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-zero-excitation']
+    paths: ['.github/workflows/v4-dot-e09-zero-model-visual.yml', 'scripts/requalification-e09-zero-model-visual.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  model:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [model-web, model-file]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PHYSFORGE_ZERO_PRODUCT: c20fc1d9c87314b2c3fed71df6be13dd52209adc
+      PHYSFORGE_ZERO_SCOPE: ${{ matrix.scope }}
+      PHYSFORGE_ZERO_OUT: ${{ github.workspace }}/artifacts/e09-zero-model
+      PHYSFORGE_ZERO_ORIGINAL_SVG: ${{ github.workspace }}/worker/docs/evidence/v4-e09-zero-excitation/r1-web/actual-zero-excitation-held-worksheet.svg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 68be5d62b892f046f82bcfdb962f05afdecbc769
+          path: fixture
+          persist-credentials: false
+      - name: Seal the root fixture and only three zero-excitation model paths
+        run: |
+          set -euxo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C fixture rev-parse HEAD)" = "68be5d62b892f046f82bcfdb962f05afdecbc769"
+          test "$(git -C fixture rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = "57aa281642c2e3fe45dd38c6e10fed2e022b0262"
+          test "$(git -C fixture rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = "b4cf238af6f336e013e9d91efe95bb89457eeb84"
+          test "$(git -C fixture rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "94b4623e7fddfcfa67c2ce123cacae1fefdaf740"
+          test "$(git -C fixture rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = "a8f99131f3406ce4553772c87db94c72e5d14386"
+          mkdir -p "$PHYSFORGE_ZERO_OUT"
+          printf 'fixture=%s\nproduct=%s\nharness=%s\n' "68be5d62b892f046f82bcfdb962f05afdecbc769" "$PHYSFORGE_ZERO_PRODUCT" "$GITHUB_SHA" > "$PHYSFORGE_ZERO_OUT/source.txt"
+          pin(){
+            test "$(git -C worker rev-parse "HEAD:$1")" = "$2"
+            cp "worker/$1" "fixture/$1"
+            test "$(git -C fixture hash-object "$1")" = "$2"
+            printf '%s %s\n' "$2" "$1" >> "$PHYSFORGE_ZERO_OUT/source.txt"
+          }
+          pin 'simulations/em-lc-rlc-oscillation/plugin.ts' '2ac15977d8ea8634e50bd81eaa1fbb97f6e51fc9'
+          pin 'simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.ts' '84a1ed0b22f0232728566c1fa0196edd8cc6acb8'
+          pin 'simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts' '5877dea687eb5ceaee5423baf92cdddcc8f02bab'
+          git -C fixture status --short --untracked-files=all | tee "$PHYSFORGE_ZERO_OUT/exact-product-paths.txt"
+          test "$(wc -l < "$PHYSFORGE_ZERO_OUT/exact-product-paths.txt")" = 3
+          if grep -v -E '^[? M]{2} simulations/em-lc-rlc-oscillation/(plugin\.ts|zeroExcitationClassroom\.ts|zeroExcitationClassroom\.test\.ts)$' "$PHYSFORGE_ZERO_OUT/exact-product-paths.txt"; then exit 1; fi
+          cp "worker/scripts/requalification-e09-zero-model-visual.mjs" "fixture/scripts/requalification-e09-zero-model-visual.mjs"
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: fixture/pnpm-lock.yaml
+      - working-directory: fixture
+        run: pnpm install --frozen-lockfile
+      - name: Verify the true scoped presentation controls and build exact Web once
+        if: matrix.scope == 'model-web'
+        working-directory: fixture
+        run: |
+          set -o pipefail
+          pnpm --filter @physforge/simulations typecheck
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts --reporter=default --reporter=json --outputFile.json="$PHYSFORGE_ZERO_OUT/tests.json"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const q=JSON.parse(fs.readFileSync(process.env.PHYSFORGE_ZERO_OUT+'/tests.json','utf8'));
+          const t=q.testResults.find(x=>x.name.endsWith('/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts'));
+          if(!t||t.status!=='passed'||t.assertionResults.length!==11||t.assertionResults.some(x=>x.status!=='passed'))throw Error('Local test discovery/readback failed');
+          JS
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+          sha256sum apps/web/dist/index.html >> "$PHYSFORGE_ZERO_OUT/source.txt"
+      - name: Actual updated zero-stock standalone only
+        if: matrix.scope == 'model-file'
+        working-directory: fixture
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset lc-zero-excitation --out "$PHYSFORGE_ZERO_OUT/em-lc-rlc-oscillation.html" 2>&1 | tee "$PHYSFORGE_ZERO_OUT/export.log"
+          sha256sum "$PHYSFORGE_ZERO_OUT/em-lc-rlc-oscillation.html" >> "$PHYSFORGE_ZERO_OUT/source.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Genuine browser and exact linked CJK test font
+        working-directory: fixture
+        run: |
+          (cd ../artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 ../artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          pnpm exec playwright install --with-deps chromium
+      - name: Native typography, changed caption and exact SVG two-text diff; no other replay
+        working-directory: fixture
+        run: node scripts/requalification-e09-zero-model-visual.mjs
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-zero-r2-${{ matrix.scope }}
+          path: artifacts/e09-zero-model/
+          if-no-files-found: error
+          retention-days: 30
