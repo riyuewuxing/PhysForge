@@ -3,9 +3,9 @@
   "agent": "Luna Cloud 2",
   "branch": "assist/v4-cloud-luna-2-wave-em",
   "task_id": "PF-V4-CL2-WAVE-EM-20261205",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:18:41Z",
-  "latest_product_sha": "46e766f1fdde3785f8ff1f6ae4911865e297a38c",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-05T16:57:51 UTC:00Z",
+  "latest_product_sha": "49b0824c789e96749bf39bea81fb8df27061104a",
   "last_evidence": [
     "Repository riyuewuxing/PhysForge was read from GitHub and verified public; the isolated branch was created at the shared integration baseline e293743fb2869f61a14ada5e40f74e7d6767a572.",
     "B branch HEAD cd0045963d66f92439571f983775176950c7732f and product 75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e were verified STOPPED from its handoff and state file.",
@@ -17,19 +17,24 @@
     "Manually reviewed all seven E08 390x844 DPR2 screenshots, the direct-speech screen, and Story screen from run 47537142281. The portrait rail no longer crosses its slider guidance; full values and 13px labels remain visible. Story's shared host title is cropped at the viewport top and remains an out-of-scope host issue.",
     "W01 run 47537374009 failed its targeted-test gate; corrected assertion commit d74291e14dcabd2f37f572e0e5f9b6157d83dd4a passed tests/build in run 47537776997 but its browser audit found 40 formula-overflow rows. Commit 0f1127aeb363f56b3d9a5fef01fcc6c89b35762b passed tests/build but run 47538907214 found 20 retarded-formula overflow rows. Commit 66aabec40749c1517d2470acb01c5d3040711b00 run 47539360266 kept the same 20 aligned-column overflows. Commit 5b39e1d14b0969607a9cafadd94239d736dad984 run 47539942596 stopped at the targeted-test gate because one assertion still expected aligned after the formula switched to gathered.",
     "W01 product SHA 46e766f1fdde3785f8ff1f6ae4911865e297a38c passed public Actions run 47540684257 (artifact 15941735413): 34 model assertions, 65/65 workbench rows across 13 presets and five environments, 13/13 direct-speech rows, 13/13 Story rows, and one dynamic-interaction row; failed rows, formula overflow, browser issues, and runtime errors were all zero.",
-    "Manually reviewed all 13 W01 390x844 DPR2 captures, direct-speech and Story captures from run 47540684257. The first phone review found the Doppler arrival-state text crossed the receiver marker; the model-owned label lane was moved and re-reviewed on the passing run. Formula cards retain full equations and values without font reduction. Story numerical readouts remain available in the host's scrollable formula pane."
+    "Manually reviewed all 13 W01 390x844 DPR2 captures, direct-speech and Story captures from run 47540684257. The first phone review found the Doppler arrival-state text crossed the receiver marker; the model-owned label lane was moved and re-reviewed on the passing run. Formula cards retain full equations and values without font reduction. Story numerical readouts remain available in the host's scrollable formula pane.",
+    "W01 product fix commit 49b0824c789e96749bf39bea81fb8df27061104a scopes Doppler display equations to beta<1, beta=1, and beta>1; sonic and supersonic states no longer display a subsonic forward-frequency branch. W01 targeted public run 47543777910 passed 34 assertions and all 65 workbench, 13 direct-speech, 13 Story and one interaction rows.",
+    "Final all-model acceptance source SHA 3301b2f06c89f007c3ae298313b4dfe0bbe3b88b passed public Actions run 47544355115 (run 25), artifact 15943365521: 112 assertions; 160/160 studio rows; 32/32 direct-speech rows; 32/32 Story rows; 4/4 interactions; one invalid-configuration row; zero failed rows, browser issues, or errors.",
+    "Manually reviewed the final source screenshots for W01 subsonic/sonic/supersonic formula cards at top and scrolled positions, W01 direct speech and Story, W02 invalid 20-cell-width / 14-cell-separation interaction, E07 portrait generator/readouts, and E08 multi-tap portrait. W01's 13 mobile presets were also manually reviewed after the receiver-label correction; no mobile layout code changed afterward.",
+    "The W02 invalid request remains 20 cells wide with 14-cell center separation, displays the warning above the tank, and remains at t=0.00 s without starting the solver. No merge or deployment was performed."
   ],
   "completed": [
     "W02: invalid 20-cell-width / 14-cell-separation request remains unchanged, displays the warning above the tank, and does not start solving; all six presets pass the five-environment workbench, direct-speech, Story, formula-overflow, and real dynamic-interaction checks. Product SHA 91b7efd4271042f20911dffae7dcf179bcf6791f; Actions run 47525907585; artifact 15935034438.",
     "E07: portrait generator is vertically composed with the coil apparatus above the separate voltage/power plot; waveform, readout, labels and duty rail no longer collide in reviewed phone captures, with full numerical values and font sizes preserved. All six presets pass five-environment workbench, direct-speech, Story, engine tests, and interaction. Product SHA 0604fa7be70309f3658ef1ad520cd138c3dd810b; Actions run 47527852405; artifact 15935374527.",
     "E08: a portrait-only rail obstacle prevents the generic label placer from drawing slider guidance across the adjustment line; guidance names the active control and full range, while the apparatus keeps its dynamic R₀/k₁ readout and the real handle hit row. All seven presets pass five-environment workbench, direct-speech, Story, formula/layout tests, and parameter interaction. Product SHA f40d4264ff9d87148a01015baad5f0bf475e0246; Actions run 47537142281; artifact 15939488515. Manually reviewed seven phone captures. Story host-title top crop remains outside this model's allowed files.",
-    "W01: Doppler distance equations use a gathered coordinate form, and the receiver arrival text sits off the physical marker. Product SHA 46e766f1fdde3785f8ff1f6ae4911865e297a38c; Actions run 47540684257; artifact 15941735413. Manually reviewed all 13 phone presets plus direct speech and Story."
+    "W01: Doppler formula display now separates subsonic (beta<1), sonic (beta=1), and supersonic (beta>1) domains while preserving valid rear-branch and Mach-envelope equations. Product code SHA 49b0824c789e96749bf39bea81fb8df27061104a; targeted run 47543777910 and final four-model run 47544355115 both pass. Final run artifact 15943365521. Manually reviewed formula top/lower screenshots, direct-speech/Story, and mobile captures; no font scaling or physical-value substitution.",
+    "Final four-model source requalification: W01/W02/E07/E08 all passed on acceptance source SHA 3301b2f06c89f007c3ae298313b4dfe0bbe3b88b; 112 assertions and every visual/interaction row passed in public Actions run 47544355115."
   ],
   "remaining": [
-    "Add the nonnegative lower bound for retarded emission time (0 ≤ τ ≤ t) and capture W01 narrow-workbench formula screenshots for the transverse, standing, interference, and Doppler layouts for manual review.",
-    "Run and manually review the final four-model matrix on the final product source, including the unchanged W02 invalid-configuration boundary; record final report/artifact identities and stop."
+    "Shared Story/Presenter host behavior can crop the lower formula rail at its initial scroll position for W01, and the E08 Story host title remains clipped at the top edge; content is in the host-managed scrollable panel and shared-host files are outside the owned model boundary.",
+    "Physical hardware/GPU measurements remain NOT_RUN."
   ],
-  "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Finish the W01 retarded-time lower-bound and formula screenshot capture, then run the final [CL2:ALL] public acceptance matrix."
+  "all_assigned_tasks_done": true,
+  "stop_reason": "All assigned W01/W02/E07/E08 Cloud model work and final four-model acceptance completed. Only shared Story host presentation and physical hardware/GPU validation remain outside this model-owned Cloud scope; no merge or deployment performed.",
+  "next_action": "None in assigned model scope. STOPPED after the final four-model matrix."
 }
