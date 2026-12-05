@@ -50,6 +50,18 @@ describe('M08 stock initially infeasible contact: local math and worksheet prese
     }
     expect(labels(plugin.exportDiagramIR!(at(1/60),p).primitives)[2]!.text).toContain('4.17×10^-4 m');
   });
+  it('moves only the natural-length caption away from m₂ gravity at first contact and keeps the clear free-frame anchor',()=>{
+    for(const t of [0,1/60,17/60]){
+      const s=at(t),proto=springDiagram(s,p).items.map(v=>v.primitive);
+      const caption=(pr:readonly DiagramPrimitive[])=>pr.flatMap(q=>q.kind==='text'&&q.text==='s=0（弹簧原长）'?[q]:[])[0]!;
+      const before=caption(proto),after=caption(plugin.exportDiagramIR!(s,p).primitives);
+      const arrow=proto.flatMap(q=>q.kind==='arrow'&&q.label==='m₂g'?[q]:[])[0]!;
+      expect(after.x).toEqual(before.x);
+      if(t<17/60){
+        expect(after.y).toBeCloseTo(arrow.y2-.128,12);expect(after.y).toBeLessThan(before.y);
+      }else expect(after).toEqual(before);
+    }
+  });
   it('matches the independent free motion, never inventing recollision, attraction, or an end of the classroom model',()=>{
     const w=Math.sqrt(30);
     for(const t of [1/240,1/60,.52,1.217,3,8]){

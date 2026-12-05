@@ -114,8 +114,15 @@ function initialReleaseWorksheet(s:SpringSepState,p:SpringSepParams,gap:number,r
   // Neither the incident block outlines nor their arrow geometry can
   // separate crowded captions at t=0. Preserve the actual strokes,
   // markers and both construction landmarks; set the readout in a lane.
+  const block2Gravity=ink.find(q=>q.kind==='arrow'&&q.label==='m₂g');
   const geometry=ink.flatMap<DiagramPrimitive>(q=>{
     if(q.kind==='text'&&(q.text==='m₁'||q.text==='m₂'||q.text.startsWith('间隙 ')))return [];
+    if(q.kind==='text'&&q.text==='s=0（弹簧原长）'&&block2Gravity?.kind==='arrow'){
+      // Keep the datum and guide, but give the caption clearance below
+      // the actual m₂ gravity tip while the two blocks are still near it.
+      const y=Math.min(q.y,block2Gravity.y2-.128);
+      return [y===q.y?q:{...q,y}];
+    }
     if(q.kind==='arrow'&&q.label!=='+s'){
       const {label:_,...arrow}=q;return [arrow];
     }
