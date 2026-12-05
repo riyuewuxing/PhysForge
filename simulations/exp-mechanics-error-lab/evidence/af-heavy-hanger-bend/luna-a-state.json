@@ -1,22 +1,17 @@
 {
-  "status": "BASELINE_WITNESS_PENDING",
+  "status": "BASELINE_READ_AND_MODEL_DELTA_PENDING_WITNESS",
   "scope": "X01 af-heavy-hanger-bend only",
   "base": "2e96fd19b93e132e29917cfe2e1f111ab02bc58b",
   "strictLedgerAdmission": false,
-  "sealedBaseline": {
-    "source": "6feb89ae12c8b1149f6c8dc13167081bbc3ce3fc",
-    "run": 47474567583,
-    "id": 15913565760
+  "nativeBaseline": {
+    "run": 47475008716,
+    "artifact": 15913910823,
+    "zip": "b3f1b808b4ca209c7b61f54cb193db3886d4a76cb07418c76ff092ebd4b8c001",
+    "sealedProducer": "6feb89ae12c8b1149f6c8dc13167081bbc3ce3fc",
+    "productTipDiff": [],
+    "actualOrdinary": "summary paints on actual white paper; 7.44782px",
+    "actualStory": "6px reads/true 233.906×163.066 chart with no DOM overlap; root owns camera",
+    "nativeControl": "m=.2→.5→0→.2 kg, layer backing pixels restored exact, ruler 0→4→0 cm, real Step curve stable and plot at 1/60, actual prepatch SVG and fixture"
   },
-  "prev": [
-    [
-      46932343808,
-      15632474573
-    ],
-    [
-      47079997898,
-      15706476857
-    ]
-  ],
-  "next": "Read actual compact native stock, old versus true optics of the six-point bend, genuine mass/origin/ruler/Step, real Story3 and real worksheet. No shared edit or ledger."
+  "next": "Complete root-owned Story fit plus local R2 actual normal/direct desktop/UHD, worksheet, zero-network standalone; do not replay existing controls or let an old label count replace visual review."
 }
