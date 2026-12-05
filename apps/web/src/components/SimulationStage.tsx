@@ -3661,7 +3661,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // changing the solver, durable sample cadence, or paused replay behavior.
         const alignedKnotSweep=p.meta.id==='mech-dynamic-equilibrium'&&
           (pm.mode==='active-pulley-knot'||pm.mode==='dead-knot-rotate'||
-            (pm.mode==='hemisphere-similar'&&pm.mass===2&&pm.sweepAngleDeg===30))&&
+            (pm.mode==='hemisphere-similar'&&pm.mass===2&&pm.sweepAngleDeg===30)||
+            (pm.mode==='fixed-rod'&&pm.mass===2&&pm.sweepAngleDeg===60&&pm.baseAngleDeg===30&&pm.pullForceN===8&&pm.rodLengthM===1.2))&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
         const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&isStockCausalWaveTeaching(pm)&&latestRef.current.scrubTime==null;
         const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
