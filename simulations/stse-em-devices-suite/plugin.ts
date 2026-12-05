@@ -106,7 +106,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
   {
     "id": "cyclotron-energy",
     "title": "经典回旋加速器极限动能（非相对论）",
-    "latex": "E_{\\max}=\\frac{q^2 \\htmlClass{pf-live-var}{\\htmlData{param=bFieldT}{B}}^2 \\htmlClass{pf-live-var}{\\htmlData{param=cyclotronRadiusM}{R}}^2}{2m}",
+    "latex": "E_{\\max}=\\allowbreak\\frac{q^2 \\htmlClass{pf-live-var}{\\htmlData{param=bFieldT}{B}}^2 \\htmlClass{pf-live-var}{\\htmlData{param=cyclotronRadiusM}{R}}^2}{2m}",
     "bindings": [
       {
         "tokenKey": "bFieldT",
