@@ -72,3 +72,26 @@ export function fitTangentSpringStory(p:SpringSepParams,v:Viewport,safe:Safe):Vi
     offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,
     offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
+
+let immediateEnvelope:EarlyBounds|null=null;
+/** True initial-release geometry has no terminal. Keep a fixed view over a
+ * short lesson opening, then fit each expanded physical frame. */
+export function fitImmediateReleaseStory(s:SpringSepState,p:SpringSepParams,v:Viewport,safe:Safe):Viewport|null{
+  if(p.mass1!==1||p.mass2!==2||p.springK!==30||p.inclineDeg!==30||p.initialComp!==.4||p.externalForce!==30)return null;
+  if(!immediateEnvelope){
+    let q=createInitialState(p);
+    let observed=springDiagram(q,p).bounds;
+    for(let i=0;i<264&&!q.terminal;i++){
+      q=stepSpringSeparation(q,p,1/240).nextState;
+      observed=unionEarly(observed,springDiagram(q,p).bounds);
+    }
+    immediateEnvelope=observed;
+  }
+  const b=s.t>=EARLY_LESSON_T?unionEarly(immediateEnvelope,springDiagram(s,p).bounds):immediateEnvelope;
+  if(safe.right-safe.left<70||safe.bottom-safe.top<70)return null;
+  const ppm=.92*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
+  if(!Number.isFinite(ppm)||ppm<=0)return null;
+  return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),
+    offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,
+    offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
+}

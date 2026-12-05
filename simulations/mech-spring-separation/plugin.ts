@@ -106,6 +106,51 @@ function tangentWorksheet(s:SpringSepState,p:SpringSepParams,ink:DiagramPrimitiv
     ]};
 }
 
+const infeasibleInitialStock=springSepPresets.find(scene=>scene.id==='spring-initial-release')?.params;
+function isClassroomInitialReleaseStock(p:SpringSepParams):boolean {
+  return infeasibleInitialStock!==undefined&&Object.entries(infeasibleInitialStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
+}
+function initialReleaseWorksheet(s:SpringSepState,p:SpringSepParams,gap:number,required:number,ink:DiagramPrimitive[],bounds:ReturnType<typeof springDiagram>['bounds']){
+  // Neither the incident block outlines nor their arrow geometry can
+  // separate crowded captions at t=0. Preserve the actual strokes,
+  // markers and both construction landmarks; set the readout in a lane.
+  const block2Gravity=ink.find(q=>q.kind==='arrow'&&q.label==='m₂g');
+  const geometry=ink.flatMap<DiagramPrimitive>(q=>{
+    if(q.kind==='text'&&(q.text==='m₁'||q.text==='m₂'||q.text.startsWith('间隙 ')))return [];
+    if(q.kind==='text'&&q.text==='s=0（弹簧原长）'&&block2Gravity?.kind==='arrow'){
+      // Keep the datum and guide, but give the caption clearance below
+      // the actual m₂ gravity tip while the two blocks are still near it.
+      const y=Math.min(q.y,block2Gravity.y2-.128);
+      return [y===q.y?q:{...q,y}];
+    }
+    if(q.kind==='arrow'&&q.label!=='+s'){
+      const {label:_,...arrow}=q;return [arrow];
+    }
+    return [q];
+  });
+  const {minX,maxX,minY,maxY}=bounds,h=maxY-minY;
+  // Reserve a reading fraction even as the true free-block extent grows;
+  // never shorten the ruler or the evolving physical gap for print.
+  const lane=Math.max((maxX-minX)*.90,h*1.18),x=maxX+lane*.10,dy=h/8.6;
+  const note=(i:number,text:string,fontSize=16):DiagramPrimitive=>({
+    kind:'mathLabel',x,y:maxY-(i+.86)*dy,text,align:'start',fontSize
+  });
+  const phase=s.t===0?'初始接触不可行 · 立即分离':'两块已分离 · 继续远离';
+  const signed=(v:number)=>(v>0?'+':'')+v.toFixed(3);
+  const length=gap>0&&gap<.0005?gap.toExponential(2).replace(/e([+-]?\d+)$/,'×10^$1'):gap.toFixed(3);
+  return {width:1240,height:540,viewBox:{...bounds,maxX:maxX+lane},title:phase,
+    primitives:[...geometry,
+      note(0,phase,20),
+      note(1,'左下 m₁ 拴轻弹簧；右上 m₂ 受恒力 F外'),
+      note(2,'此图 t='+s.t.toFixed(3)+' s；实际间隙 d='+length+' m'),
+      note(3,'实际块间力 Fₙ='+s.normalForceN.toFixed(3)+' N；不画块间力箭'),
+      note(4,'若初始仍接触，所需 Fₙ,req='+required.toFixed(3)+' N（不可行）'),
+      note(5,'沿坡 v₁='+signed(s.v1)+' m/s；v₂='+signed(s.v2)+' m/s'),
+      note(6,'沿坡 F弹='+signed(-p.springK*s.s1)+' N（m₁）；F外='+signed(p.externalForce)+' N（m₂）'),
+      note(7,'重力竖直向下；支持力 N₁/N₂ 垂直斜面')
+    ]};
+}
+
 const recontactStock=springSepPresets.find(scene=>scene.id==='spring-recontact')?.params;
 function isClassroomRecontactStock(p:SpringSepParams):boolean {
   return recontactStock!==undefined&&Object.entries(recontactStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
@@ -194,6 +239,9 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   exportDiagramIR:(s,p,opts)=>{
     const d=springDiagram(s,p,opts);
     const ink=d.items.map(i=>i.primitive);
+    if(opts?.showForceLabels!==false&&isClassroomInitialReleaseStock(p)&&s.release?.t===0&&s.release.requiredNormalForce<0&&!s.terminal){
+      return initialReleaseWorksheet(s,p,computeObservables(s,p).gap??0,s.release.requiredNormalForce,ink,d.bounds);
+    }
     if(opts?.showForceLabels!==false&&isClassroomZeroTangentStock(p)&&!s.separated&&!s.terminal){
       if(s.t>0&&Math.abs(s.s1)<.0015&&s.normalForceN<.03){
         return tangentWorksheet(s,p,ink,d.bounds);
@@ -255,12 +303,16 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     const constraint=s.release?.t===0&&s.release.requiredNormalForce<0&&s.t===0?
       '\\\\F_{N,\\mathrm{req}}(0)='+s.release.requiredNormalForce.toFixed(3)+'\\,\\mathrm N':'';
     const liveContact='\\begin{gathered}F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N,\\quad a_1='+o.a1!.toFixed(3)+',\\quad a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}\\\\\\text{'+phase+'}\\quad d='+gapText+'\\,\\mathrm m'+constraint+'\\end{gathered}';
+    const stockInitialRelease=isClassroomInitialReleaseStock(p);
     // Separate the axes and gap into pronounceable rows; the measured
     // values, units and very small positive gap are the same observables.
+    // The negative constraint at t=0 is hypothetical, never an actual force.
+    const infeasibleConstraint=stockInitialRelease&&constraint?
+      '\\\\'+'\\text{若仍接触：}\\,'+constraint.slice(2):'';
     const stockLiveContact='\\begin{gathered}F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N\\\\'+
       'a_1='+o.a1!.toFixed(3)+',\\;a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}\\\\'+
-      '\\text{'+phase+'}\\\\d='+gapText+'\\,\\mathrm m\\end{gathered}';
-    const compactLive=isHorizontalNaturalStock(p)||isClassroomRecontactStock(p)||isClassroomEarlyPullStock(p)||isClassroomZeroTangentStock(p);
+      '\\text{'+phase+'}\\\\d='+gapText+'\\,\\mathrm m'+infeasibleConstraint+'\\end{gathered}';
+    const compactLive=isHorizontalNaturalStock(p)||isClassroomRecontactStock(p)||isClassroomEarlyPullStock(p)||isClassroomZeroTangentStock(p)||stockInitialRelease;
     return [
       {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:compactLive?stockLiveContact:liveContact},
       {id:'critical',label:'真正越界时的临界位置（不是必然分离）',latex:'s_c=-\\frac{m_1F}{m_2k}',substitutedLatex:'s_c='+(-p.mass1*f/(p.mass2*p.springK)).toFixed(3)+'\\,\\mathrm m'},
