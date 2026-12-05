@@ -1,0 +1,52 @@
+{
+  "preset": "causal-wavefront-startup",
+  "status": "INTEGRATED_ACTUAL_REVIEW_PARTIAL",
+  "exactComposedCandidate": "50735555af8a3e05866286f75c32ffd0dd11df10",
+  "stage": "fbcf833cff68b07d749b8af47aef913e7020bf26",
+  "diagram": "6920d5aca76f0348a41f4e9b70ef24c7fadd8a71",
+  "run": 47453620211,
+  "artifact": 15903702786,
+  "sha256": "721bc9ae3050c9680e4845e13ec8526384cab997d6ad9248b2b62eacbe5290fc",
+  "rootReviewedOriginals": [
+    "09-direct-1024-fullscreen-start.png",
+    "10-generated-story2-1024-start.png",
+    "11-generated-story2-1024-after-arrival.png",
+    "19-composed-real-file-start.png"
+  ],
+  "clock": {
+    "nativeRAF": 49,
+    "domLag": 0,
+    "plotLag": 0,
+    "formulaAgree": 49,
+    "oldDeltasS": {
+      "dom": 0.0875,
+      "chart": 0.0666667
+    }
+  },
+  "story": {
+    "zeroAndRunningNoIntersections": true,
+    "heldTimeS": 1.4458333333,
+    "realGeneratedBeatSequence": "Stock causal true → beat 1 continuous oscillatory causal false → beat 2 causal true; retain actual state but no heuristic restoration of cleared preset UI id."
+  },
+  "file": {
+    "actualNoRequests": true,
+    "initialFrontInkGapCSS": 9.999923706054688
+  },
+  "olderRaw": {
+    "cdp": {
+      "run": 47450305223,
+      "artifact": 15900928676,
+      "uniqueFrames": 25
+    },
+    "labels": {
+      "run": 47453274406,
+      "artifact": 15904236065
+    },
+    "permanentWorkerReceipt": "https://github.com/riyuewuxing/PhysForge/blob/260e3e8e56b4d9ded401f3d0e650251bd19d0cb4/simulations/wave-vibration-coupling/V4_W01_CAUSAL_STARTUP_LUNA_A_RECEIPT.md"
+  },
+  "remaining": [
+    "Look at exact QHD/UHD layouts and any relevant absolute text sizes.",
+    "Complete still-unwitnessed applicable waveform and probe controls or establish exact existing reuse."
+  ],
+  "strictIncrement": 0
+}
