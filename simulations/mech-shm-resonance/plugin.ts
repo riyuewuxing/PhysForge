@@ -53,6 +53,24 @@ function isExactForcedPeakStock(p:ShmResonanceParams):boolean{
   return !!forcedPeakStock&&Object.entries(forcedPeakStock).every(([key,value])=>p[key as keyof ShmResonanceParams]===value);
 }
 
+/** Plain standalone teaching canvas: dock left if possible, otherwise right.
+ * When neither side is verified at native teaching size, keep the world card.
+ * Sub-620px canvases include the overlapping compact parameter drawer. */
+export function placeForcedStandaloneTheoryCard(input:{
+  width:number;height:number;pivotX:number;worldX:number;worldY:number;rigHalfWidth:number
+}):{x:number;y:number}|null{
+  const {width,height,pivotX,worldX,worldY,rigHalfWidth}=input;
+  const {width:cardW,height:cardH}=PENDULUM_CARD;
+  const edge=12,gap=14;
+  if(![width,height,pivotX,worldX,worldY,rigHalfWidth].every(Number.isFinite)||
+     width<620||height<cardH+2*edge||pivotX<0||pivotX>width||rigHalfWidth<=0)return null;
+  const usableRight=width-cardW-edge;
+  const leftLimit=Math.min(usableRight,pivotX-rigHalfWidth-gap-cardW);
+  const rightLimit=Math.max(edge,pivotX+rigHalfWidth+gap);
+  const x=leftLimit>=edge?Math.min(Math.max(edge,worldX),leftLimit):rightLimit<=usableRight?rightLimit:null;
+  return x===null?null:{x,y:Math.min(Math.max(edge,worldY),height-cardH-edge)};
+}
+
 export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams, ShmResonanceState>({
   meta: {
     id: 'mech-shm-resonance',
@@ -406,6 +424,20 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       const y=Math.max(86,Math.min(origin.y,viewport.height-cardH-28));
       if(x>=18&&y+cardH<=viewport.height-28){origin={x,y};u=1;}
     }
+    // The standalone host identifies only a plain rendering surface; the
+    // exact model fingerprint, presentation geometry and fallback live here.
+    let standaloneCardFits=false;
+    const plainStandalone=(viewport as typeof viewport&{standaloneTeachingCanvas?:true}).standaloneTeachingCanvas===true;
+    if(plainStandalone&&!viewport.m11ForcedGroundTheoryCard&&!viewport.m11ForcedStoryTheoryCard&&
+       isExactForcedPeakStock(params)&&activeLayers.has('resonanceCurve')&&u>0&&u<1){
+      ctx.save();ctx.font=(13*mark)+'px sans-serif';ctx.textAlign='center';
+      const caption=ctx.measureText(rodCaption);ctx.restore();
+      const half=Math.max(caption.actualBoundingBoxLeft,caption.actualBoundingBoxRight,caption.width/2,
+        m.len(L)+Math.max(4,m.len(.08))+12)+2;
+      const slot=placeForcedStandaloneTheoryCard({width:viewport.width,height:viewport.height,
+        pivotX,worldX:origin.x,worldY:origin.y,rigHalfWidth:half});
+      if(slot){origin=slot;u=1;standaloneCardFits=true;}
+    }
     const forcedStoryCard=viewport.m11ForcedStoryTheoryCard;
     if(forcedStoryCard&&isExactForcedPeakStock(params)&&activeLayers.has('resonanceCurve')){
       origin={x:forcedStoryCard.x,y:forcedStoryCard.y};u=forcedStoryCard.scale;
@@ -443,7 +475,7 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       ctx.fillText('A = '+phase.radius.toFixed(3)+' m',left+10,top+151);
       ctx.fillText('X = Lθlin = '+phase.x.toFixed(3)+' m',left+10,top+169);
     }
-    if(activeLayers.has('resonanceCurve')&&params.mode==='forced-resonance'&&cardW>=142&&viewport.height>=300){
+    if(activeLayers.has('resonanceCurve')&&params.mode==='forced-resonance'&&cardW>=142&&(viewport.height>=300||standaloneCardFits)){
       panel();ctx.fillText('线性理论幅频响应',left+10,top+20);
       ctx.font='12px sans-serif';ctx.fillStyle=ink;
       const w0=computeNaturalOmega(params), gamma=effectiveDamping(params);
