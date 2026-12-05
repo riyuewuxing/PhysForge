@@ -92,8 +92,40 @@
     "D": "Archived real continuous 161 distinct native frames; 174 new active same-paint clocks, trusted pause/Step and unchanged analytic curve between held and playing states.",
     "E": "Native range grid .005 with trusted keyboard reversible calibration; Scripted Story exit yields exact state; gain only while active, no fake frames or Q/W in prior presets.",
     "F": "Authentic native SVG of actual signed angle (positive and negative), no incorrect conversion of degrees to radians; angle discrepancy at most 1.0621e-5 rad in measured SVG.",
-    "G": "True offline simulation/keyboard, no network and exact state are proven, but the actual 1280×800 file theory card is only about 104×81 CSS px with ~5 px axis labels; G visual is not accepted until a targeted fix and native readback."
+    "G": "Actual same scene, zero-network files in named and unnamed form with correct selection read back. Full 238×184 theory card and 11px minimum on both 1024/1280, true .4s hold with same geometry, trusted keyboard and reset; early compact hold evidence remains archived."
   },
   "limits": "No global L3, hardware, BYOK, final launch or unverified preset signoff.",
-  "status": "HOLD_G_STANDALONE_THEORY_CARD_VISUAL_LEGIBILITY"
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "standaloneLegibilityFinal": {
+    "source": "19f8512b0c824f61d636705f785228c1cdd9b5a4",
+    "run": 47469596977,
+    "artifact": 15910609116,
+    "zipSha": "44fe960e32917833b205d3e154e8c6e88162d907a3f1146939df17f54fd42e3e",
+    "fullOriginalReceipt": "35672ce69be22acef681448f68b4944429d52f83",
+    "screen": [
+      [
+        1024,
+        576
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "cardCss": [
+      238,
+      184
+    ],
+    "axisMinCss": 11,
+    "oneUnchangedSibling": "native undamped load; same canvas and true screenshot",
+    "bundleIsolation": "forced and unrelated W02 exports passed the original gate"
+  },
+  "standaloneIdentityFinal": {
+    "source": "3af818a2385c98bbefd0059ed345a0e2404f50a7",
+    "run": 47469827890,
+    "artifact": 15910837816,
+    "zipSha": "e9352583b3de4937087ded9c3441843a4c2b4dcc3f70f063e85d294abc496533",
+    "before": "Unnamed user snapshot falsely highlighted small-angle despite stock forced parameters.",
+    "after": "Unnamed snapshot highlights none; exact named CLI highlights forced; a true selection leaves numeric state identical; zero network/errors."
+  }
 }

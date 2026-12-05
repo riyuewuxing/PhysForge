@@ -1,0 +1,71 @@
+{
+  "status": "TWO_EXACT_STRICT_PASSES_ANTI_PHASE_HELD_SEPARATELY",
+  "source": "6bb326af14f66a8ad797b5ce056a858d2b13c6c4",
+  "integratedBase": "7fc7234c229a6325c93dbfd24f6ebd0c8e0df742",
+  "cases": {
+    "interference-in-phase": {
+      "realLive": 41,
+      "realCdp": 52,
+      "scope": "steady equal-phase equal path difference; at the independent probe the theoretical sum amplitude is 1 m, while actual y changes with time",
+      "initialArrivalCount": [
+        2
+      ],
+      "fileHoldSeconds": 0.4499999999999996,
+      "svgVectorItems": 27
+    },
+    "interference-causal-two-arrivals": {
+      "realLive": 102,
+      "realCdp": 105,
+      "scope": "finite causal starts with separate t=.500 and .833333 s arrivals, observed zero, one then two contributors; dashed lines are nodes and not frozen own-source phase contours",
+      "initialArrivalCount": [
+        0,
+        1,
+        2
+      ],
+      "fileHoldSeconds": 0.9791666666666644,
+      "svgVectorItems": 16
+    }
+  },
+  "evidence": {
+    "priorPhysics": [
+      47084489600,
+      15707998390
+    ],
+    "compactAndClock": {
+      "source": "1baf6e8ed356b9d9b9f06fa4d5d2a2cdc9ab2103",
+      "run": 47469413093,
+      "artifact": 15910918548,
+      "archive": "88e02ed092db7bd71bc0fe751ba072b2c66a1cf678cf79ac20fa28b53a8c096c",
+      "actualLagSeconds": 0
+    },
+    "uhd": {
+      "run": 47469648811,
+      "artifact": 15911475308,
+      "archive": "fdee4b59e34262ec6838f753382ee388c9568226766c264ea164a5f4b5dfd1e3",
+      "actualMinCaptionCss": 20.57
+    },
+    "rawRealContinuousAndFile": {
+      "source": "c3e7f1455ddea4a2915c6990cf915e1d5da91184",
+      "run": 47469581499,
+      "artifact": 15911255940,
+      "archive": "825ffda928cc3794baa6892bae2eb96fd4e7db12296d1a531cdb92670b343449",
+      "overallRedReason": "composited screenshot hashes were focus-sensitive; actual native continuous frames and isolated-via-CLI network-free file phases pass and are retained"
+    },
+    "layerBackBufferAndRealSvg": {
+      "run": 47469939847,
+      "artifact": 15911316292,
+      "archive": "486799c850771fcb312d2047a723e0f69b8654426bf61d9949fede6f5494d97a",
+      "scope": "two true native held buffer reversals and print originals pass; anti-phase axis observer initially did not read actual ink and remains held separately"
+    }
+  },
+  "A_G": {
+    "A": "1024 and UHD Story 3 and 10 real generated panning into safe reservations; physical field, axes and headings visible.",
+    "B": "Runtime ink measured and UHD enlarged to 20.57 minimum with zero reserved overlaps; model code and field topology stay the same.",
+    "C": "Independent signed distance and two-source thresholds evaluated from actual samples, not image heuristics.",
+    "D": "52+105 continuous native screen frames plus 41+102 active true engine/readout/uPlot samples with zero observed lag.",
+    "E": "Actual native Play/Pause and positive visible background layer click, original backing raster byte-identical after restoration, exact engine state held throughout; file Step and reset.",
+    "F": "Actual downloaded/opened SVGs, no embedded raster and no false printed instantaneous heat-map legend.",
+    "G": "Two true stock HTML files through original isolator plus real offline paused/Step/Play/Reset with actual chart and readout, named preset state correct and zero HTTP."
+  },
+  "excludedFromThisUpdate": "anti-phase exact zero chart and remaining hold, plus global L3, physical hardware/BYOK or publication"
+}

@@ -71,6 +71,13 @@ function isStockCausalWaveTeaching(p:Record<string,unknown>):boolean{
   return p.mode==='transverse'&&p.causalFront===true&&p.frequency===1&&p.wavelength===2&&
     ((p.amplitude===.65&&p.direction==='right'&&p.probeX===2.6)||(p.amplitude===.6&&p.direction==='left'&&p.probeX===-2.4));
 }
+function stockInterferenceBeat(p:Record<string,unknown>):string|null{
+  if(p.mode!=='interference'||p.amplitude!==.5||p.frequency!==1.5)return null;
+  if(p.causalFront===false&&p.wavelength===1.2&&p.sourceSeparation===3.6&&p.probeX===0&&p.probeY===1.4)
+    return p.phaseDiffDeg===0?'interference-in-phase':p.phaseDiffDeg===180?'interference-anti-phase-misconception':null;
+  return p.causalFront===true&&p.wavelength===2&&p.sourceSeparation===4&&p.probeX===.5&&p.probeY===0&&p.phaseDiffDeg===180
+    ?'interference-causal-two-arrivals':null;
+}
 import type {WaveFdtdState} from '../../../../simulations/wave-2d-ripple-fdtd/engine.js';
 type RippleStagePlugin=typeof import('../../../../simulations/wave-2d-ripple-fdtd/plugin.js').wave2dRippleFdtdPlugin;
 import type {TransformerGridParams} from '../../../../simulations/em-transformer-grid/engine.js';
@@ -143,6 +150,12 @@ function isExactE09SeriesPeak(p:ParamRecord):boolean{
 function isExactM11Forced(p:ParamRecord):boolean{
   return p.mode==='forced-resonance'&&p.lengthL===1&&p.gravityG===9.8&&p.massM===1&&p.initialAngleDeg===2&&
     p.dampingGamma===.45&&p.driveAccelAmp===.8&&p.driveOmega===3.065;
+}
+function isExactE09DetunedDrive(p:ParamRecord):boolean{
+  // Driven startup ignores the hidden free-release charge. The engine
+  // initializes the physical q and i to zero in both relevant hosts.
+  return p.mode==='rlc-ac-resonance'&&p.inductanceH===.25&&p.capacitanceF===.1&&p.resistanceR===.8&&
+    p.driveVoltAmpUm===10&&p.driveOmega===4;
 }
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
 
@@ -1813,7 +1826,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         pm.resistanceR===3&&pm.initialChargeC===.5)||
        (lcBeat?.id==='rlc-critical-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.25&&
         pm.resistanceR===2&&pm.initialChargeC===.5)||
-       (lcBeat?.id==='rlc-series-resonance-peak'&&isExactE09SeriesPeak(pm)))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
+       (lcBeat?.id==='rlc-series-resonance-peak'&&isExactE09SeriesPeak(pm))||
+       (lcBeat?.id==='rlc-detuned-driven'&&isExactE09DetunedDrive(pm)))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const oldLcStockCamera=lcStockStoryCameraRef.current;
@@ -1899,8 +1913,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&isStockCausalWaveTeaching(pm)&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
       !userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const waveInterferenceStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockInterferenceBeat(pm)&&
+      waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
+    const waveBoundedStory=waveCausalStory||waveInterferenceStory;
     const priorCausal=waveCausalStoryCameraRef.current;
-    if(priorCausal&&(!waveCausalStory||cameraRef.current!==priorCausal.applied)){
+    if(priorCausal&&(!waveBoundedStory||cameraRef.current!==priorCausal.applied)){
       waveCausalStoryCameraRef.current=null;
       if(p.meta.id==='wave-vibration-coupling'&&cameraRef.current===priorCausal.applied&&
          !userTransformedViewRef.current&&!storyCameraTweenRef.current){
@@ -1910,10 +1928,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
     }
     const waveAutomatic=p.meta.id==='wave-vibration-coupling'&&!userTransformedViewRef.current&&
-      (!requestedStoryDeckRef.current||w01WideStoryStock||waveCausalStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||w01WideStoryStock||waveBoundedStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(waveAutomatic&&drawState!==null){
       const model=p as unknown as WaveStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as WaveCouplingParams;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.amplitude,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,w01WideStoryStock,waveCausalStory]);
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.amplitude,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,w01WideStoryStock,waveCausalStory,waveInterferenceStory?waveBeat?.id:null]);
       const fresh=waveSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1921,15 +1939,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        const hud=waveCausalStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
-        waveSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,
+        const hud=waveBoundedStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const title=waveInterferenceStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        waveSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+11:90):28,
           bottom:hud?.height?Math.min(bottom,hud.top-box.top-14):bottom}};
       }
       const safe=waveSafeRef.current!.safe;
       if(fresh||!model.waveBoundsFit(pp,v,safe)){
         const next=model.fitWaveViewport(pp,v,safe);
         if(next){
-          if(waveCausalStory){const owner=waveCausalStoryCameraRef.current;waveCausalStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          if(waveBoundedStory){const owner=waveCausalStoryCameraRef.current;waveCausalStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
         }
       }
@@ -3772,7 +3791,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (pm.mode==='hemisphere-suspension'&&pm.mass===2&&pm.sweepAngleDeg===35&&pm.radiusM===1&&pm.anchorHeightM===.6)||
             (pm.mode==='fixed-rod'&&pm.mass===2&&pm.sweepAngleDeg===60&&pm.baseAngleDeg===30&&pm.pullForceN===8&&pm.rodLengthM===1.2))&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
-        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&isStockCausalWaveTeaching(pm)&&latestRef.current.scrubTime==null;
+        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null)&&latestRef.current.scrubTime==null;
         const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
           pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
         const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
@@ -3806,7 +3825,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedDampedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Damped(pm)&&latestRef.current.scrubTime==null;
         const alignedSeriesPeak=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(pm)&&latestRef.current.scrubTime==null;
         const alignedForcedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Forced(pm)&&latestRef.current.scrubTime==null;
-        if(alignedForcedPendulum||alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
+        const alignedDetunedDrive=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09DetunedDrive(pm)&&latestRef.current.scrubTime==null;
+        if(alignedDetunedDrive||alignedForcedPendulum||alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
@@ -3882,7 +3902,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // spacing leaves only zero in this shallow teaching dock.
       const stockSeriesPair = splitScopeUnits&&
         ((channelA==='currentI'&&channelB==='uDriveV')||(channelB==='currentI'&&channelA==='uDriveV'))&&
-        plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(params);
+        plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params));
       const quantitativeLcPair = stockSeriesPair || (plugin.meta.id==='em-lc-rlc-oscillation'&&params.mode==='lc-undamped'&&splitScopeUnits&&
         ((channelA==='chargeQ'&&channelB==='currentI')||(channelB==='chargeQ'&&channelA==='currentI')));
       const lcAxisSpacing = quantitativeLcPair ? {space:Math.max(16,axisPx+9)} : {};
@@ -4025,7 +4045,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       plot?.destroy();
       uplotInstanceRef.current = null;
     };
-  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(params)]);
+  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params))]);
 
   return (
     <div className="relative flex flex-1 min-h-0" data-b4-atwood-studio={atwoodStudio ? 'true' : undefined}>

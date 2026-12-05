@@ -220,7 +220,10 @@ export const SingleFileApp: React.FC = () => {
   }, []);
 
   const [activePresetId, setActivePresetId] = useState<string | null>(
-    __INITIAL_PRESET_DATA__?.presetId ?? initialPreset?.id ?? null
+    // Embedded custom params without an explicit matching preset must not
+    // inherit the first row's selected appearance. Keep that fallback for
+    // an actual stock export without a user scene.
+    __INITIAL_PRESET_DATA__ ? __INITIAL_PRESET_DATA__.presetId ?? null : initialPreset?.id ?? null
   );
   const [params, setParams] = useState<ParamRecord>(() =>
     resolvePluginParams(
@@ -479,6 +482,8 @@ export const SingleFileApp: React.FC = () => {
         const standaloneHan = mechanicsSlice ? b4StandaloneHanRef.current : undefined;
         const sceneViewport = standaloneHan
           ? { ...vp, b4StatusFontFamily: standaloneHan, b4SubjectFontFamily: standaloneHan }
+          // Reuse the known slice capability; never retain a foreign model slug in HTML.
+          : shmSlice&&!masked ? { ...vp, standaloneTeachingCanvas: true as const }
           : measuredScope||opticalSlice||transformerSlice||waveOpticsSlice||thermoSlice||quantumSlice||atomicSlice||(regenSlice&&pm.mode==='regen-brake')
             ? { ...vp, theme: th } : vp;
         targetPlugin.renderCanvas(ctx, drawState, pm, sceneViewport, layerSet);
@@ -1084,6 +1089,7 @@ export const SingleFileApp: React.FC = () => {
               <button
                 key={preset.id}
                 data-preset-id={preset.id}
+                aria-pressed={preset.id === activePresetId}
                 type="button"
                 onClick={() => {
                   setActivePresetId(preset.id);
