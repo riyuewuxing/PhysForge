@@ -1,0 +1,65 @@
+# V4 M08 原厂恒拉力提前脱离 · Luna A 独立回执
+
+**SAVE+STOPPED。仅 mech-spring-separation / external-pull-early-sep 教材理想光滑水平双块。** 实证了弹簧仍压缩时脱离及其后运动，修复已证工作台/教室代入截字、初始和刚脱离印刷问题的一部分。**共享 Story3 丢主体、live 跨样本与此前存在的一个自由压缩 SVG 字组仍为 HOLD（见第4节）**。不改严格台账、不做现实装置、不以其他 M08 已签案例代替本行。
+
+## 1. 工作边界与准确源
+
+- 独立分支 cloud/v4-dot-luna-a-m08-external-pull-early-sep，首次以真实 canonical **3a72ca9d30abd5b5217adadd75d19cfb1ed92c78** 起工。专用脚本 YAML 初次提交 **aedb64cbcf613928917306983bd69c4cc9ce582c** [run 47459475222](https://github.com/riyuewuxing/PhysForge/actions/runs/47459475222) 因显示标题未引用冒号，0 jobs/0 build/0 originals。R1b **8e99b94f6a8400e9b4c916f336e8651fb743bd4e** 只修引号；不作为产品红。其真实工作台探针首次试图在闭合「更多参数与图层」内用键，实际没有收到 ArrowRight，12s 超时，无法给离线输入。这是探针导航红，并不否定实际文件执行。独立相位仍真正录下了 Story3 视觉红，真实第一停止 PNG 与旧 Sol workbench 的 SHA 相同。
+- [R1b 47459509019](https://github.com/riyuewuxing/PhysForge/actions/runs/47459509019)，job 145481287972，[原档 15905863066](https://github.com/riyuewuxing/PhysForge/actions/runs/47459509019/artifacts/15905863066)，1203488 bytes / 6 CRC / **97a6803c9984d758a0d1f0dcfaa62b4e7b814a4fddcacf2a5d87d2f921e195b6**。[封存 dist 15906172893](https://github.com/riyuewuxing/PhysForge/actions/runs/47459509019/artifacts/15906172893) 646 文件 **ab44d2c6cd99b69a437d9e0f0b71055722767308b9232820b46f0bf840d456c8**，index **9bd4a0c7189af306212b81b0fa035ff72baa494ae74a9525a9074e5a30f8f055**。
+- [R1c 47459740832](https://github.com/riyuewuxing/PhysForge/actions/runs/47459740832)，job 145482042425，源 **415ac094c6584dc11dac2f66c6812d41601dd187**，[原档 15906673350](https://github.com/riyuewuxing/PhysForge/actions/runs/47459740832/artifacts/15906673350)：6512810 bytes / 18 CRC / **c201b22cd3ca828c48b73622bb9d33ec276a6cd285041909070a58c901168aba**。打开真正的「更多参数与图层」再用可信键，测试通过。下载并比对上述封存 dist（646/同 index SHA），**没有重建、没有重录 Story3**。R1b/R1c 产品 Stage **a1d38af16e05806c0e11f658e90bfd571c6ec3f2**，模型 plugin **a83ec0a0c8d51362017c62efbeedb031e0a38289**。
+- R2 合入当时真实 canonical **9a9ca4ea168411b51c366ca1c49c40ee70361691** 作隔离基线以保留根线已集成的 recontact。唯一生产局部 diff **5ae08508f7c91cf911942fce8d335b8798c6318b**：模型 plugin **7ea5c5ef5e9406a3b7977418a918a0cff15c0324 → 00ec8edb4d285289d0f247c3c94ff392409d856d**；专用测试 **e8993a3790952ccbdf2c40c4fa0ed351f126ebc1**。recontact 专项正例文件 **d5feb08221fc7dd75e0b95e032235ac06cca1633** 逐字节保留；只在两个原负控中将本来源 exact 新正例分出，旧正例和其他负控可运行。R2 Stage **40150be06340979d260057ad63b0d2d69785994a** 沿用该 canonical，**本包没改 Apps、Packages、Stage、引擎或 Canvas**。
+- [R2 47460346070](https://github.com/riyuewuxing/PhysForge/actions/runs/47460346070)，job 145484063029，7 suites **35/35**，[受影响原件 15905623776](https://github.com/riyuewuxing/PhysForge/actions/runs/47460346070/artifacts/15905623776) 4391186 bytes / 11 CRC / **ca3086957c48f1e8c2a445d5fcd12f52b1ad67b55adf0f41cb8d97fb0deb33a9**。实际 646 文件 dist **0c33b4f3a63e36798b8e00205412487a51764ed409c4e251475597bc70dad0e6** / index **52cd49f1aa3fda99aeaba5b042a6815c2d551107c963bdd428cfc63476c11cb4**，[封存 dist 15906831154](https://github.com/riyuewuxing/PhysForge/actions/runs/47460346070/artifacts/15906831154)。独立负控五个其他 stock 和 F=14 custom 的 t=0/.37/.96/2.05 状态，实际 SVG 从生产 serializer 返回的字节和公式均相同（包含 recontact、已签水平与 k=40 斜面）。R2 仅重验局部真实图/电子题图、受影响已导场景的 file 初始数学，未重做已证运动、Story、基准尺/量角器、文件单步或复位。
+- 引擎 **fde1fa39b9b0813e693f34c1a458f575975b87ae**，预设 **f2f14ccf9fcbf4974bf932be92dbef5db16cfdfd**，共源几何 **ce32a3fcd70cf1c3603e84e13fe31d4156969889**，file host **c5adcf7fd59d4e3c41905aa5dc571b56127fae00**。Chromium 158.0.8127.88；来自[已验 CJK runner](https://github.com/riyuewuxing/PhysForge/actions/runs/47417328507)，不主张产品内嵌 CJK；不合并 main、不部署或使用用户电脑。
+
+## 2. 独立可复算的物理
+
+[模型规格](PHYSICS_SPEC.md) 下水平正向向右，m₁=1kg、m₂=2kg、k=30N/m，原厂压缩 1m、恒力 F=12N **只拉 m₂**。两个本体均 .34 m 宽、.24 m 高，实际中心间距 .34+d，d=s₂−s₁。共动相 s=.4−1.4cos(√10t)，N=−20s−4。t=0 的 N=16N、a₁=a₂=14m/s²，E₀=15J。解析临界坐标 s_c=−.200m（不是原长），**tₛ=acos(3/7)/√10=.356668643278213s**，共速+4m/s，N=0但弹簧本身还以+6N推 m₁，两者刚脱离的规定初值一致。实际旧原生 t=.3625 对照仍有压缩 .176576533m 且 d=3.974343e−6m、N=0；这不是“弹簧原长才分开”。
+
+令 u=t−tₛ>0、w=√30。独立自由解 s₁=−.2cos(wu)+4sin(wu)/w，s₂=−.2+4u+3u²。由于 sin x<x（x>0）及 1−cos x≤x²/2，d=4(u−sin(wu)/w)+.2((wu)²/2−1+cos(wu))>0。实际 m₁ 首次真正经过自然长在 **.405472045522827 s**，严格迟于先前脱离；R1c 可信步骤 .400000s 下 s₁=−.02269075m、.416667s 下 s₁=+.04639824m，均已脱离。该 stock 不再次接触且没有模型终点，优质取景不得把真实继续运动换做人造停机。守恒的是 E−W=15J（W=12(s₂+1)），不是 E 自身；实际旧 99 状态残差最大 4.2633e−14J。
+
+## 3. A–G 的实际范围
+
+| 门 | 实际见证 / 继承 / 边界 |
+| --- | --- |
+| A · 真预设/交互事件 | R1c 在「更多参数与图层」中真实 ArrowRight 12→14 N，t=0、N=15.333333N、a₁=a₂=14.666667m/s²、真实临界式显示 s_c=−.233m，原厂重选恢复。原厂 21/60s（N=.530784N，有接触）→22/60s（s₁=−.159728085m、d=2.00600791e−5m、N=0，弹簧自身仍约4.792N）为可信 Step，不扩大/伪造本来小于像素的 d。实际接触与自由前/后的可复算数值见上。 |
+| B · 设备宽度与边界 | 复用原同模型 1280/1920/2560/UHD × chalkboard/projector × workbench/direct 的16真原图，旧 1280 chalk workbench SHA 5a2c7d1c2f1a86ebabe5746b23ba2aa550c309ebdf3e4cff161a30476b336c16 与 R1b 真初始同字节；旧 4K projector 初始 SHA fe950fcec6aa9cfaa3173171a61dd2aabab1910001392d34b64c2502f8ed7269。R1c/R2 当前4K实际强开口补图，t=.75 候选两块分别 x1604.690–1765.516、2294.265–2455.091、y1083.713–1197.238，真宽高160.826×113.524px，零公式/HUD 交叠。4K 数学改动另见红前后，不冒称其他分辨率新公式/DPR全组合。 |
+| C · 真力、相位、功与图 | 独立验证各段和临界时间/共同速度，真 d 从 0 到正、FN 从正到真零，实际 W=12(s₂+1)；工作台暂停再 Step，Canvas/公式/示波器真值 t=.7458333333、46样本，N/a₁ 混单位双轴；独立切 A/B 两个 v 到共同 m/s 轴并恢复，保持相同 t、样本和位形。真4K .75s 数据 d=1.117819085m、v₁=−1.28986959、v₂=+6.35998814m/s。运行中不同钟见下，没有把齐整的暂停数据冒充任意帧同步。 |
+| D · 连续真实，非终点 | [Sol 同行 47347270427/art15847904046](https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847904046)：16,489,694 bytes / 124 CRC / **1fae6e8d96f0a9c64a41e7d38cb6be0905c7abaa38411ff3ace908bf64df6262**，源 ac561dc73e919799202f09ce24c25214ee0a8433；chat-m08-native/m08/external-pull-early-sep/raw/ 确认 **101 张不同字节的真实 CDP JPEG**，原生 1280×720、99 真状态、墙钟跨度 1.794349s/相邻最大 .144415s，衍生播放 WebM SHA 509ed2c8305d77195f4f38a1a9ee893c30869f5f12acc582e3d7a0c82c3a1019。这里原生目视首态、压缩附近的开离、自由可见两块。旧实探针以 t≈1.65s 作为采样尾（d=9.606457m、terminal=0），并不伪造停止或周期。新数据只补当前真实数学和取景缺口。 |
+| E · 真视觉 | 原始直演/4K与当前实拍均读图。真实工作台 216/270、晚自由 216/287 及 4K 811/848 截字，初始 SVG 力文字重合/刚脱离 d 字粘轴均非想象；R2 实看原 PNG 和 PNG/SVG，分行与目标字净空真修。**除共享 Story3 外，自由压缩 PDF式真 SVG 仍有一个继承字对 HOLD**：下方 m₁g 与 s=0 的原位字群见第4节，未把六字通过化成整页 PASS。 |
+| F · 适用动作、纸面和离线 | 可信实际键盘滑杆、实际预设/复位、暂停/继续、一步跨事件及后续继续；复用 [同源时间、尺/量角与参考系原件 47347270427/art15847794265](https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15847794265) 47 CRC / b9a206d125a5d1d0aeee05ee7390b7adf4ec0e2301db212e37223ac4546e3d3d，本行报告 7e79e47dd1c620fce0011e5da5a02cd6be4e285ab37d29c603d2193b448f7943。不重跑已验动作。R1b 实际进入并退出生成 3/6，真实 hold 状态保持；此镜布局真红不是 N/A。R1c 真 file 导入实际下载原 JSON，步到压缩自由、暂停、下一步正常继续、重置和能量读数，HTTP=0；独立观测停帧 t=.6458333333、v₁=1.043、v₂=5.735m/s、FN=.000N、W=26.490J、E=41.490J。R2 仅补新布局初始 t=0 真 file KaTeX。3D/再碰终态不适用。 |
+| G · 保留引擎、准确负控 | 现只精确显示条件；没有把位姿/速度、真实物理箭头、大小/尺度、初始边界、外力或接触曲线改来过关。当前两次实际 SVG 下载的线、多段线、多边形坐标及边角逐数组对比，回归零变化；五个其他 stock 的真序列化和公式、近原厂 custom 逐字节负控，7 suites 35/35。非常规工程、物理打印硬件、未装 CJK、全站最终 L3 与根线名义严格签核均未冒领。 |
+
+## 4. 保留红档、修复目标和精确剩余项
+
+- **共享 Story3 真实遮挡**（R1b 1024×576）：Canvas 1024×433，三态同 1.90796634/+155.294828/+56.5，无对应安全拍。真 t=.429166667/d=.007767184m：m₂ x671.771–739.185/y226.414–274，公式 x680–1000/y24–350.719，矩形物体实遮 2816.398/3207.967px²（约87.79%）；原图只剩粉块窄边。到真实 t=.7625/d=1.215584449m：m₁ x722.546–789.959 全在公式下，m₂ x1030.980–1098.394 全出 Canvas，开始可见不能洗白运行红。按真实 k30 正向无终态，需要根线镜头连续控制；已给根线量化 x 范围，隔离没重拍也没动 Stage。
+- **共享时钟真错相**（R1c 同 RAF 一次同时读真实 Canvas、DOM 自身钟/式与 uPlot 末样钟）：44 不同物理在动时点，DOM 37/44、图末 43/44 不同钟，最大 δt 分别 87.5、66.667ms。真实 Canvas t=.3625 已脱离、N=0、d≈3.9743e−6m且弹簧仍压缩；同一 RAF 的 DOM 自己 t=.2791667 写「共同运动」和 **5.780 N**，plot t=.3166667 也还在接触段。最大可见 a₁ 误差约10.242526m/s²（true t=.4625 → −6.980526，DOM t=.3791667 → +3.262）；按公式自身的钟独立算 a₁/N 最大舍入误差仅 .000433/.000319。实际软件 Chromium RAF 中位16.50ms、p95 21.20ms、最大24.40ms。不声称图表端点有自己未读的值；只测取完真实样本的图末钟与确实不同的公式显示。根的原子钟合成另验。
+- **已修数学**：R1c 真4K原图 10-actual-UHD-visible-free-gap.png SHA 375e6e590f695bc3eef8b0c420db34f3e23183d41693f9baa80a8532e1935b27，t=.7458333 的容器 x2988.203–3799、y444.031–559.766，scroll848/811，原像素 a₂ 的单位只剩 m/；工作台也真的裁右半部和 d 指数。R2 原像素目视真 1280 初态/压缩自由/晚自由三帧 216/216，现4K真 .75s 811/811，文件 273/273。带号 a₂=+6.000m/s²、a₁与 d 均保留，现学者能直接见 m/s² 及 d=2.01×10⁻⁵m。
+- **已修两套局部纸印**：真 960×540 初态 m₁/m₂、F₂₁ 原贴轴（几何距=0），F弹/F外 字框实际交317.054px²，F弹/F₁₂交124.664px²。修改把六字移槽（共轴的**真箭**不分出来画）；真实之后六字最小到线/轮廓 6.468px，最小字距 26.760px。真第一自由压缩 .3666667s 旧「间隙 0.000 m」压事件线/N₁，N₁ 与它旧盒交177.653px²，R2 仅此新增「间隙 2.01×10⁻⁵ m」保留极小正距，距离真线 53.419px、到其他文字 55.359px；两质量标记最小6.584px 到真线。两初态与刚脱离的实际新旧下载 SVG 线、多段线、多边形和角度数组实等；自由晚态与移动共动期 worksheet 不另宣称全部经目视。
+- **SVG 继承的另一个残红（获知后核实，未改）**：真正 R2 34-after-actual-free-compressed-worksheet-native.png SHA **39ceb07431f9ae3bf8e71eabca602e37244d9c8a50dac408fc6165db62716b41**, 同样 .3666667s。原 PNG 局部 (538,354)–(665,420) 实看，下侧未改的 m₁g 与 s=0（弹簧原长）确实挤碰。Chromium getBBox m₁g x570.346–591.254/y374.574–389.574，s=0 x553.627–643.081/y385.372–400.372，交 **20.908×4.202=87.854px²**；后者框也过 m₂ 真重力轴 x638.998。只提出未落地建议：exact firstFree 只移 s=0 的文字槽，world x−.09m / y−.06m，原自然长线和所有箭头不动；依这张真 SVG 估算字间 9.324px、距几何 16.207px。这是待根决定、可用同一封存状态补验的窄建议，不当作新通过。
+- **文件证据**：GUI 实获 JSON 340 B，SHA **7f3ad6bc26f3ab7f9b532f02f249c416b0e11fcc229708905cd98d3fac386497**。R1c 真 file: HTML **7f7d04935c55c9481294efa1e77066921254644ff5e1a667ca02a93fd71f8b68** / 2,156,939B；R2 同输入真 file **0a5c1a480d5a27180b03a02f7fee3268620f80bcaa96d7392bbb7b60c76de2e3** / 2,158,317B，只复验受影响初始版式。不宣称所有系统字体/真实硬件/全站最终门禁。
+
+## 5. 无损入仓原件
+
+| 原件 | Bytes | SHA-256 |
+| --- | ---: | --- |
+| [r1b-actual-story3-initial-1024.png](evidence/external-pull-early-sep/r1b-actual-story3-initial-1024.png) | 253907 | d50ed867541f122b04b102a11042892118f9a0c9c0cce8e69ddb6e59f454689d |
+| [r1b-actual-story3-m2-occluded-1024.png](evidence/external-pull-early-sep/r1b-actual-story3-m2-occluded-1024.png) | 259001 | 60d8ef50b4fe525c45bcfec7877ede5b156d28fbccc9cbcb7adf70d7b3b72524 |
+| [r1b-actual-story3-both-bodies-lost-1024.png](evidence/external-pull-early-sep/r1b-actual-story3-both-bodies-lost-1024.png) | 256892 | 78bf1c3ad9d6a98103de4a21a7bb5b8ae0a8d5d3e113a1fdc3d18aef243c78ed |
+| [r1b-actual-story3-and-harness-red-report.json](evidence/external-pull-early-sep/r1b-actual-story3-and-harness-red-report.json) | 43084 | 9e878548d7dc7d581165fd22c7ba12a660c1246ebefcf1bdb37c9fa534f40a9a |
+| [r1c-early-detachment-positive-gap-workbench.png](evidence/external-pull-early-sep/r1c-early-detachment-positive-gap-workbench.png) | 447917 | 31973c4f2b002faf34f533163957f166835cc660f5aa75fbecf4aa49211b33c2 |
+| [r1c-actual-coupled-worksheet.svg](evidence/external-pull-early-sep/r1c-actual-coupled-worksheet.svg) | 7826 | d1384658dae340795d943c31dd8c1d45ecd18f1f28d170786724abdc98381e91 |
+| [r1c-actual-coupled-worksheet-native.png](evidence/external-pull-early-sep/r1c-actual-coupled-worksheet-native.png) | 20092 | 11b3cfc2e20ed85a6a6245a0d5389852ba06b293fbfd0e26cc39a3c348f0bf91 |
+| [r1c-actual-free-compressed-worksheet.svg](evidence/external-pull-early-sep/r1c-actual-free-compressed-worksheet.svg) | 8656 | 5de0fc13c8eaaacf029fef54428e9f4a486a0661af0f913d2becaa795899968e |
+| [r1c-actual-free-compressed-worksheet-native.png](evidence/external-pull-early-sep/r1c-actual-free-compressed-worksheet-native.png) | 24209 | a9d7d167b5f1311882f42e0d9b2b19af27aa6e9bd1d561c10dc688b27ae443d0 |
+| [r1c-actual-file-open-compressed.png](evidence/external-pull-early-sep/r1c-actual-file-open-compressed.png) | 165683 | a128e5ee3ebceec042a75138ab01c7915143c61ec617dc5a0d173e8584956149 |
+| [r1c-actual-downloaded-scene.json](evidence/external-pull-early-sep/r1c-actual-downloaded-scene.json) | 340 | 7f3ad6bc26f3ab7f9b532f02f249c416b0e11fcc229708905cd98d3fac386497 |
+| [r1c-actual-workbench-controls-live-file-report.json](evidence/external-pull-early-sep/r1c-actual-workbench-controls-live-file-report.json) | 251638 | b1de54476eccae23a629a977acb236d9a630b0f62e5c0be4dec9978a2e5a9395 |
+| [r2-actual-coupled-worksheet.svg](evidence/external-pull-early-sep/r2-actual-coupled-worksheet.svg) | 7752 | 7ca122995304f9c2281a01e889f456799e22f4314126bc680ffec9f7a8d137e0 |
+| [r2-actual-coupled-worksheet-native.png](evidence/external-pull-early-sep/r2-actual-coupled-worksheet-native.png) | 20464 | 98de54338dba5644424ab44b26998972689a0333056fe6920716a12b6829fe72 |
+| [r2-actual-free-compressed-worksheet.svg](evidence/external-pull-early-sep/r2-actual-free-compressed-worksheet.svg) | 8665 | 4728161372ad56f2ac5010a88d817ad6303cbbbfd1376d6b59bed4ca59d9af08 |
+| [r2-actual-free-compressed-worksheet-native.png](evidence/external-pull-early-sep/r2-actual-free-compressed-worksheet-native.png) | 24911 | 39ceb07431f9ae3bf8e71eabca602e37244d9c8a50dac408fc6165db62716b41 |
+| [r2-actual-workbench-open-compressed-formula.png](evidence/external-pull-early-sep/r2-actual-workbench-open-compressed-formula.png) | 440787 | cc6553dbfde11aa795e7cc0c27edb29305d05b9b91174dd53a7d079ac866ab5a |
+| [r2-actual-file-origin-folded-formula.png](evidence/external-pull-early-sep/r2-actual-file-origin-folded-formula.png) | 142035 | 0d8f376791e17eb720b28c742c1cebef2d8f735678df5a9ce68ec7de3e24f530 |
+| [r2-actual-folded-formulas-and-native-SVG-report.json](evidence/external-pull-early-sep/r2-actual-folded-formulas-and-native-SVG-report.json) | 113497 | 4082f810e6c1837cefb965de63afc205364d60b00d6b89192b95729d6e32503f |
+
+**STOPPED：** 局部包封存，根线决策共享 Story3、原子时钟及单一印刷残红；未启动下一包或变更 strict。
