@@ -71,7 +71,14 @@ describe('X01 exact large-hanger bend: changing total mass is not a linear calib
     for(const v of [...mechanicsErrorPresets.filter(x=>x.id!==stock.id).map(x=>resolvePluginParams(plugin.paramSchema,x.params)),
       {...p,readingNoiseMm:.1},{...p,trackTiltDeg:.5}]){
       expect(exactHeavyHangerLesson(v)).toBe(false);
-      expect(graphItems(createInitialState(v),v).some(x=>x.role==='worksheet-note')).toBe(false);
+      const notes=graphItems(createInitialState(v),v).filter(x=>x.role==='worksheet-note');
+      // The compensated-origin stock now has its own distinct worksheet note.
+      // Preserve the negative control against heavy-hanger text in every neighbor.
+      if(v.scenario==='ideal-compensated'){
+        expect(notes).toHaveLength(1);
+        expect(notes[0]!.primitive).toMatchObject({kind:'text',text:expect.stringContaining('理论过原点')});
+        expect(notes[0]!.primitive).not.toMatchObject({text:expect.stringContaining('m≪M 才')});
+      }else expect(notes).toHaveLength(0);
     }
   });
 });
