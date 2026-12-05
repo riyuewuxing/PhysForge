@@ -1,0 +1,56 @@
+name: V4 Dot E09 overdamped title only exact XML proof
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-rlc-overdamped']
+    paths:
+      - '.github/workflows/v4-dot-e09-overdamped-svg-title.yml'
+      - 'scripts/requalification-e09-overdamped-svg-title.test.ts'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  held-original-xml-title-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact print production and renderer
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "f4d48d98e998f83fe30b2e82bb026d7682df65c9"
+          test "$(git rev-parse HEAD:packages/export-studio/src/svgRenderer.ts)" = "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+          git merge-base --is-ancestor 'b9fc2c334e5b096b089695584a19f61e30ac7fd5' HEAD
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Exact archived old SVG and its genuine held report, no rerender matrix
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-e09-rlc-overdamped-actual-web-0a4452d015c426ed15d8e8cdf744510f6216c549
+          repository: riyuewuxing/PhysForge
+          run-id: 47459560201
+          github-token: ${{ github.token }}
+          path: artifacts/e09-original-overdamped-svg
+      - name: Regenerate exactly the original body using the production renderer, change only its title
+        env:
+          PHYSFORGE_ORIGINAL_WORKSHEET: artifacts/e09-original-overdamped-svg
+          PHYSFORGE_TITLE_PROOF_OUT: artifacts/e09-overdamped-title-only
+        run: |
+          set -euo pipefail
+          test -s "$PHYSFORGE_ORIGINAL_WORKSHEET/actual-rlc-overdamped-circuit-energy-worksheet.svg"
+          mkdir -p "$PHYSFORGE_TITLE_PROOF_OUT"
+          pnpm exec vitest run scripts/requalification-e09-overdamped-svg-title.test.ts | tee "$PHYSFORGE_TITLE_PROOF_OUT/test.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-overdamped-actual-xml-title-${{ github.sha }}
+          path: artifacts/e09-overdamped-title-only/
+          if-no-files-found: error
+          retention-days: 30
