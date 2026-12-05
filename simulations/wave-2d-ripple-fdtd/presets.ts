@@ -4,7 +4,7 @@ import type { WaveFdtdParams } from './engine.js';
 export const waveFdtdPresets: readonly PresetSpec<WaveFdtdParams>[] = [
   {
     id: 'fdtd-double-slit-interference',
-    name: '2D FDTD 双缝干涉（惠更斯-菲涅耳极大 Δy=Lλ/d）',
+    name: '2D FDTD 双缝干涉（近轴条纹间距 Δy≈Lλ/d）',
     description: '平面波穿经双缝并向右侧探测屏传播，右屏实时统计时间平均波强 ⟨u²(y)⟩ 明暗干涉条纹',
     curriculumNotes: '选择性必修一 第三、四章 · 双缝干涉物理波动检验',
     params: {

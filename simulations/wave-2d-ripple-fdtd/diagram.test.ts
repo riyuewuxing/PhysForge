@@ -132,7 +132,16 @@ describe('W02 single-slit signed legend paint only',()=>{
       expect(hidden.bars.filter(b=>b.color.startsWith('rgb('))).toHaveLength(0);
       expect(hidden.texts.some(t=>['−2.00','+2.00'].includes(t.text))).toBe(false);
     }
-    const legacy=p('fdtd-double-slit-interference'),old=recordingCanvas();
+    const exact=p('fdtd-double-slit-interference'),stock=recordingCanvas();
+    const nearV:Viewport={width:1440,height:900,dpr:1,scale:1,offsetX:0,offsetY:0};
+    const nearFit=fitRippleViewport(nearV,{left:38,right:1382,top:70,bottom:790})!;
+    renderRipple(stock.ctx,createInitialState(exact),exact,nearFit,new Set(['waveField','screenProfile']));
+    const bars=stock.bars.slice(-48),f=bars[0]!,l=bars.at(-1)!;
+    const band={left:f.x,right:l.x+l.width,top:f.y,bottom:f.y+f.height};
+    const endpoint=stock.texts.filter(t=>['−2.00','+2.00'].includes(t.text));
+    expect(endpoint.map(x=>x.text)).toEqual(['−2.00','+2.00']);
+    expect(endpoint.every(x=>pixelIntersection(x.ink,band)===0&&Number.parseFloat(x.font)>=14)).toBe(true);
+    const legacy=p('fdtd-double-slit-fast'),old=recordingCanvas();
     const v:Viewport={width:1440,height:900,dpr:1,scale:1,offsetX:0,offsetY:0};
     const fitted=fitRippleViewport(v,{left:38,right:1382,top:70,bottom:790})!;
     renderRipple(old.ctx,createInitialState(legacy),legacy,fitted,new Set(['waveField','screenProfile']));
