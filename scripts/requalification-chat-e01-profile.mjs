@@ -32,7 +32,7 @@ async function phase(name,options,task){
   proto.roundRect=function(x,y,w,h,...a){if(w===200&&h===114)get(this).profile=[...tx(this,x,y),...tx(this,x+w,y+h)];return rr.call(this,x,y,w,h,...a)};
   CanvasRenderingContext2D.prototype.fillText=function(t,x,y,...a){
    const list=data.get(this.canvas)||[],m=this.measureText(String(t)),z=this.getTransform();
-   list.push({text:String(t),x,y,transform:[z.a,z.b,z.c,z.d,z.e,z.f],width:m.width});
+   list.push({text:String(t),x,y,transform:[z.a,z.b,z.c,z.d,z.e,z.f],width:m.width,height:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent});
    if(list.length>1500)list.splice(0,list.length-1500);data.set(this.canvas,list);
    return fill.call(this,t,x,y,...a);
   };
@@ -104,7 +104,9 @@ try{
     const cv=read('simulation-canvas'),g=window.__e01Geom.get(cv),v=JSON.parse(cv?.dataset.electroRendered||'null');
     if(v&&g?.trial&&g?.profile&&(!rows.length||v.t>rows.at(-1).v.t)){
      const [l,t,r,b]=g.profile,[x,y]=g.trial.p;
-     rows.push({v,gap:Math.hypot(Math.max(l-x,x-r,0),Math.max(t-y,y-b,0))-g.trial.r,profile:g.profile,dom:Number(read('electro-readouts')?.dataset.sampleTime),plot:Number(read('uplot-container')?.dataset.lastSampleT)});
+     const captions=(window.__e01Ink.get(cv)||[]).filter(z=>/^q[₁₂](=|$)/.test(z.text));
+     const captionGap=Math.min(...captions.map(z=>Math.hypot(Math.max(Math.abs(z.x-x)-z.width/2,0),Math.max(Math.abs(z.y-y)-Math.max(12,z.height)/2,0))-g.trial.r));
+     rows.push({v,captionGap,gap:Math.hypot(Math.max(l-x,x-r,0),Math.max(t-y,y-b,0))-g.trial.r,profile:g.profile,dom:Number(read('electro-readouts')?.dataset.sampleTime),plot:Number(read('uplot-container')?.dataset.lastSampleT)});
     }
     if(rows.length>=90&&rows.at(-1).v.t>=2.5)ok(rows);else if(ms>end)no(new Error('complete representative field crossing was not observed'));else requestAnimationFrame(tick);
    }requestAnimationFrame(tick);
@@ -116,6 +118,7 @@ try{
   assert.ok(rows[0].v.px< -1.2&&rows.some(r=>Math.abs(r.v.px)<.08)&&rows.at(-1).v.px>2.9,'left-source approach, midplane crossing and exit through right field region');
   assert.ok(rows.every(r=>r.v.energyResidual<1e-5),'conservative energy tolerance');
   assert.ok(rows.every(r=>r.gap>=3&&JSON.stringify(r.profile)===JSON.stringify(rows[0].profile)),'stable inset and moving trial gap');
+  assert.ok(rows.every(r=>Number.isFinite(r.captionGap)&&r.captionGap>=3),'moving particle must not cross source text');
   assert.ok(rows.every(r=>Number.isFinite(r.dom)&&Number.isFinite(r.plot)&&Math.abs(r.v.t-r.dom)<1e-8&&Math.abs(r.v.t-r.plot)<1e-8),'all three clocks must agree');
   const transport=p.getByTestId('topbar-transport');
   const sample=()=>p.getByTestId('simulation-canvas').evaluate(e=>JSON.parse(e.dataset.electroRendered));
@@ -206,5 +209,5 @@ try{
   await p.waitForFunction(before=>{const g=window.__e01Geom.get(document.querySelector('[data-testid=sf-canvas]'));return g?.trial&&g.trial.p.join(',')!==before.join(',')},before);
   await snap('equal-offline-step-'+width,'φ* 中垂线 · x=0.00 m','y','sf-canvas');
  });
-}finally{report.status=report.holds.length?'HOLD':'NATIVE_PROFILE_PASS_NOT_STRICT';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({source:report.source,status:report.status,holds:report.holds,cases:report.cases.map(c=>({name:c.name,status:c.status,error:c.error,photos:c.photos.length,errors:c.errors,external:c.external})),controls:report.controls,teachingPack:report.teachingPack,live:report.live&&{pauseStepReset:report.live.pauseStepReset,samples:report.live.rows.length,frames:report.live.frames.length,minGap:Math.min(...report.live.rows.map(r=>r.gap)),maxClockError:Math.max(...report.live.rows.map(r=>Math.max(Math.abs(r.v.t-r.dom),Math.abs(r.v.t-r.plot))))}}));await browser?.close();if(server)await new Promise(r=>server.close(r))}
+}finally{report.status=report.holds.length?'HOLD':'NATIVE_PROFILE_PASS_NOT_STRICT';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({source:report.source,status:report.status,holds:report.holds,cases:report.cases.map(c=>({name:c.name,status:c.status,error:c.error,photos:c.photos.length,errors:c.errors,external:c.external})),controls:report.controls,teachingPack:report.teachingPack,live:report.live&&{pauseStepReset:report.live.pauseStepReset,samples:report.live.rows.length,frames:report.live.frames.length,minGap:Math.min(...report.live.rows.map(r=>r.gap)),minCaptionGap:Math.min(...report.live.rows.map(r=>r.captionGap)),maxClockError:Math.max(...report.live.rows.map(r=>Math.max(Math.abs(r.v.t-r.dom),Math.abs(r.v.t-r.plot))))}}));await browser?.close();if(server)await new Promise(r=>server.close(r))}
 if(report.holds.length)process.exitCode=1;

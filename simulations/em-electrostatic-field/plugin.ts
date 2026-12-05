@@ -181,6 +181,19 @@ function linesFor(p:ElectrostaticParams){
   if(lineCache?.key!==key)lineCache={key,value:traceFieldLines(p)};
   return lineCache.value;
 }
+// Forecast only the representative stock teaching segment for stable label
+// clearance. This does not drive the actual simulation or draw a fake trail.
+let equalPathCache:{key:string;points:{x:number;y:number}[]}|null=null;
+function equalTeachingPath(p:ElectrostaticParams):readonly {x:number;y:number}[]{
+  if(!isEqualStockPair(p)||p.testChargeRatio!==-.4||p.v0x!==2||p.v0y!==-.3||p.startY!==1||p.x1!==-1.2||p.x2!==1.2)return [];
+  const key=JSON.stringify([p.x1,p.x2,p.q1MicroC,p.q2MicroC,p.startY,p.v0x,p.v0y,p.testChargeRatio]);
+  if(equalPathCache?.key!==key){
+    let state=createInitialState(p);const points=[{x:state.px,y:state.py}];
+    for(let i=0;i<106;i++){state=stepElectrostatic(state,p,.025).nextState;points.push({x:state.px,y:state.py});}
+    equalPathCache={key,points};
+  }
+  return equalPathCache.points;
+}
 const allChannels:readonly TelemetryChannelSpec[]=[
   {key:'phi',label:'所在处电势 φ',unit:'V',color:'#fbbf24'},
   {key:'eMag',label:'场强大小 |E|',unit:'V/m',color:'#38bdf8'},
@@ -542,6 +555,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       let profileLeft=compactStory&&crossing&&rightInsetX>home.x+20?rightInsetX:a.x;
       let placedTop=profileTop;
       if (isEqualStockPair(params)) {
+        const route=activeLayers.has('particle')?equalTeachingPath(params).map(p=>m.toScreen(p.x,p.y)):[];
         // Reserve a stable inset rail using initial geometry, not the moving
         // particle. Keep it inside the backing Canvas in every host.
         const w=200*u,h=114*u,pad=Math.max(5,m.len(.04))+6;
@@ -552,6 +566,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           if(x<halfBorder||y<halfBorder||x+w>viewport.width-halfBorder||y+h>viewport.height-halfBorder)return false;
           const blocked=(cx:number,cy:number,r:number)=>cx+r>=x&&cx-r<=x+w&&cy+r>=y&&cy-r<=y+h;
           if(activeLayers.has('particle')&&blocked(home.x,home.y,pad))return false;
+          if(route.some(c=>blocked(c.x,c.y,pad)))return false;
           if(hostRects.some(r=>x<r.right&&x+w>r.left&&y<r.bottom&&y+h>r.top))return false;
           return [params.x1,params.x2].every(q=>{
             const c=m.toScreen(q,0);
@@ -585,7 +600,15 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       const separation=Math.abs(points[1]!.x-points[0]!.x);
       const home=m.toScreen(-2.2,params.startY);
       const fixed=[...captionObstacles];
-      if(activeLayers.has('particle'))fixed.push({x:home.x,y:home.y,width:Math.max(6,m.len(.08))+8,height:Math.max(6,m.len(.08))+8});
+      if(activeLayers.has('particle')){
+        const pad=Math.max(3,m.len(.04))+4;
+        fixed.push({x:home.x,y:home.y,width:pad*2,height:pad*2});
+        const route=equalTeachingPath(params).map(p=>m.toScreen(p.x,p.y));
+        for(let i=1;i<route.length;i++){
+          const a=route[i-1]!,b=route[i]!;
+          fixed.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:Math.abs(a.x-b.x)+2*pad,height:Math.abs(a.y-b.y)+2*pad});
+        }
+      }
       ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
       for(const [i,label] of labels.entries()){
         ctx.font=label.font??'bold 12px sans-serif';
