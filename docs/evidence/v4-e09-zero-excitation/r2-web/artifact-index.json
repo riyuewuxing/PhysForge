@@ -1,0 +1,78 @@
+{
+  "status": "ACTUAL_SCOPED_PASS",
+  "fixture": "68be5d62b892f046f82bcfdb962f05afdecbc769",
+  "product": "c20fc1d9c87314b2c3fed71df6be13dd52209adc",
+  "run": 47470999460,
+  "artifact": 15910634905,
+  "raw": {
+    "zipBytes": 4533999,
+    "zipSha256": "f4945506cec02d026dd9da5a85aaa10ef111e5625865e56f55e0d287f58fed63",
+    "crcValid": true,
+    "members": {
+      "04-original-zero-workbook-preview.png": {
+        "bytes": 28298,
+        "sha256": "9bf3093f27f63de72038f713d376c099678fa97a682eb43b2c65d1b07a7d258b",
+        "gitBlob": "3b733bc14037270a7a5c5b82e638a983b8b21b91"
+      },
+      "1024-actual-zero-ordinary.png": {
+        "bytes": 332127,
+        "sha256": "fff2219bc07979796d4a2986a358d771f0c56cf75d459d4c6b293dc9e0c9e6f8",
+        "gitBlob": "054768fe6a07e4ba93d6688f0445c18ed3c10013"
+      },
+      "1024-actual-zero-direct.png": {
+        "bytes": 298615,
+        "sha256": "b0af825fdcbfcad329570873ebe71d18721a4744582008917e37f1c246ed4435",
+        "gitBlob": "8df41d0a398e0fe1e908d48e114dce007fd5ccac"
+      },
+      "3840-actual-zero-direct.png": {
+        "bytes": 1809846,
+        "sha256": "fe40af2cce000993b5d61c5be0b8e5ba539c5d5c98e3e234570e4f8ab2d3df78",
+        "gitBlob": "1adee586a3177464b04f9f68bfcc4b1bb6e7c5d7"
+      },
+      "3840-actual-zero-ordinary.png": {
+        "bytes": 2122703,
+        "sha256": "219f07658e192bb461883af1b4647d728929681f63a3a37516ace0fd340b964d",
+        "gitBlob": "cdb04e5562cc02179de83dcec14197297b0debb7"
+      },
+      "exact-product-paths.txt": {
+        "bytes": 180,
+        "sha256": "fd8aa45473e17ce119efc229ea11aadd084ea51e3c3369f50b66b3b50528c3a5",
+        "gitBlob": "deabc1070999a550170777c8d26ff5c750a40bc4"
+      },
+      "actual-zero-excitation-held-worksheet.svg": {
+        "bytes": 8149,
+        "sha256": "e5f8fe074603414dd4322be99c839f01a663e670c3955644fedbab5ff3105217",
+        "gitBlob": "729dfb9abd4440bbda52aff59269a2b0b4d4af06"
+      },
+      "report.json": {
+        "bytes": 70983,
+        "sha256": "70a41e6fa939a5bafeff7cd1efe726287ebcd99f74109d4f8410795372cc750e",
+        "gitBlob": "8eb82172819bf6f3607f2669333cbb4f3daa66df"
+      },
+      "source.txt": {
+        "bytes": 532,
+        "sha256": "28c526843fc4a5ed3751ceabcdf21a7a8f071975616997a9db5ad85deb2e93fd",
+        "gitBlob": "cb5c04ff7add3e8ba6eeea6eacc55a6d9af78305"
+      },
+      "tests.json": {
+        "bytes": 5299,
+        "sha256": "24d0f0712f3554f440e348b2e5ccedd433aaa3a207dfa831f904da14b5498cc1",
+        "gitBlob": "73c63e736c70d21800e507231cfb1b813780c44b"
+      }
+    }
+  },
+  "rawInGit": [
+    "exact-product-paths.txt",
+    "source.txt",
+    "tests.json",
+    "actual-zero-excitation-held-worksheet.svg",
+    "04-original-zero-workbook-preview.png",
+    "report.json",
+    "1024-actual-zero-direct.png",
+    "1024-actual-zero-ordinary.png",
+    "3840-actual-zero-direct.png",
+    "3840-actual-zero-ordinary.png"
+  ],
+  "htmlKeptInActionsOnly": false,
+  "noSharedOrFullTimeReplay": true
+}

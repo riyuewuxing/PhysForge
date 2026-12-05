@@ -1,0 +1,53 @@
+{
+  "status": "ACTUAL_SCOPED_PASS",
+  "fixture": "68be5d62b892f046f82bcfdb962f05afdecbc769",
+  "product": "c20fc1d9c87314b2c3fed71df6be13dd52209adc",
+  "run": 47470999460,
+  "artifact": 15910804531,
+  "raw": {
+    "zipBytes": 1328831,
+    "zipSha256": "2ac899bda2654766574cf44662012128b37a0b6e3230f06535874049e826ed08",
+    "crcValid": true,
+    "members": {
+      "em-lc-rlc-oscillation.html": {
+        "bytes": 2161746,
+        "sha256": "bdaf8197cb04f32e6f3649ebef90b75cce387537539d1c3139601fa97ae4f078",
+        "gitBlob": "f52c8469468e2e4a9d73ecdd6eb701246a0650de"
+      },
+      "exact-product-paths.txt": {
+        "bytes": 180,
+        "sha256": "fd8aa45473e17ce119efc229ea11aadd084ea51e3c3369f50b66b3b50528c3a5",
+        "gitBlob": "deabc1070999a550170777c8d26ff5c750a40bc4"
+      },
+      "export.log": {
+        "bytes": 158,
+        "sha256": "7c296a04225180226ead8ffc9f7b34141aa25074b63f9caabe47675e65ac8603",
+        "gitBlob": "f44771b3287b6fe88d0283e69c2d89b328480a4f"
+      },
+      "file-zero-actual-revised-caption.png": {
+        "bytes": 162414,
+        "sha256": "f5a7805d05c0d20f3f5c31c16c9cb772fc91425f3c32eaf1ccce1af3f2c94831",
+        "gitBlob": "77c93fb434b23d6546c9572a5ef6e1dc65793219"
+      },
+      "report.json": {
+        "bytes": 16255,
+        "sha256": "a24f38c02ca2e7353e2b1123f46bc0997db5fe3fb0cc3e4c70f207887b9663b7",
+        "gitBlob": "26e1df0d045c891645c1897f0b70d8a7fff955c0"
+      },
+      "source.txt": {
+        "bytes": 597,
+        "sha256": "9d04cd680bf3c211bb5014c63c50c915e7ead4271e859c061e9cd8ef2f928417",
+        "gitBlob": "99fceca88b18c3cbe47c8475c55b876bcef11d1e"
+      }
+    }
+  },
+  "rawInGit": [
+    "export.log",
+    "exact-product-paths.txt",
+    "source.txt",
+    "report.json",
+    "file-zero-actual-revised-caption.png"
+  ],
+  "htmlKeptInActionsOnly": true,
+  "noSharedOrFullTimeReplay": true
+}

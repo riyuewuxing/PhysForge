@@ -1,0 +1,7 @@
+fixture=68be5d62b892f046f82bcfdb962f05afdecbc769
+product=c20fc1d9c87314b2c3fed71df6be13dd52209adc
+harness=31b436f5da58856265b342d073dd92aca5e4ad77
+2ac15977d8ea8634e50bd81eaa1fbb97f6e51fc9 simulations/em-lc-rlc-oscillation/plugin.ts
+84a1ed0b22f0232728566c1fa0196edd8cc6acb8 simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.ts
+5877dea687eb5ceaee5423baf92cdddcc8f02bab simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts
+aa357625590cb23148d3049632853f218f2df6cd9f2917c371c251e61450de41  apps/web/dist/index.html

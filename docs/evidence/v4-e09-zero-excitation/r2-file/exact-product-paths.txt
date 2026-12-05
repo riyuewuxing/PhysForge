@@ -1,0 +1,3 @@
+ M simulations/em-lc-rlc-oscillation/plugin.ts
+?? simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts
+?? simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.ts
