@@ -509,8 +509,18 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       // the backing Canvas. Move only that inset, not its scale or samples.
       const halfBorder = u / 2;
       const profileTop = stockCaptions && a.y < halfBorder ? 6 + halfBorder : a.y;
-      if (captionObstacles) avoid(a.x,profileTop,a.x+200*u,profileTop+114*u,3);
-      ctx.save();ctx.translate(a.x,profileTop);ctx.scale(u,u);
+      // Keep the optional trial marker visible next to the stock scene's
+      // inset in the one compact generated lesson. Use the initial trial
+      // coordinate for a stable rail; don't move the plot while it plays.
+      const home=m.toScreen(-2.2,params.startY),margin=16;
+      const compactStory=stockCaptions&&viewport.width<=1060&&activeLayers.has('particle')&&
+        ctx.canvas?.dataset?.testid==='simulation-canvas'&&
+        !!ctx.canvas.ownerDocument?.querySelector('[data-testid="story-hud"]');
+      const crossing=home.x>=a.x-5&&home.x<=a.x+200*u+5&&home.y>=profileTop-5&&home.y<=profileTop+114*u+5;
+      const rightInsetX=viewport.width-200*u-margin;
+      const profileLeft=compactStory&&crossing&&rightInsetX>home.x+20?rightInsetX:a.x;
+      if (captionObstacles) avoid(profileLeft,profileTop,profileLeft+200*u,profileTop+114*u,3);
+      ctx.save();ctx.translate(profileLeft,profileTop);ctx.scale(u,u);
       const samples=Array.from({length:101},(_,i)=>evalPointChargePotentialAndField(-2.8+i*5.6/100,.25,params).phi);
       const max=Math.max(1,...samples.map(Math.abs));
       ctx.fillStyle=paper?'rgba(248,250,252,.96)':'rgba(15,23,42,.90)';ctx.strokeStyle=guide;ctx.lineWidth=1;

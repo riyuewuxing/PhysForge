@@ -37,9 +37,26 @@
     }
   },
   "stillUnverified": [
-    "Current exact offline captions and generated Story paths",
-    "Intermediate/compact and scope control on composed product",
-    "Optional illustrative trace/full motion remains separate from static source field"
+    "Live-physics–readout/graph synchronization of exact current trial",
+    "Full strict sign-off; no actual hardware"
   ],
-  "strictInc": 0
+  "strictInc": 0,
+  "storyTrial": {
+    "source": "a82679a8654511e1484fccf47be22e800eb7ac9e",
+    "run": 47457218999,
+    "artifact": 15904863975,
+    "sha256": "4caa3b4a3cf89ff161b493f8880f22ccd8f5bf54cf02b37aea71ee08de3dfb82",
+    "scope": "1024 generated Story only, fixed upper-right inset; retain same physical field and 101 displaced potential samples.",
+    "initialClearanceCss": 417.2312069,
+    "minimumObservedClearanceCss": 230.5517121,
+    "actualTrialDrawChanges": 55,
+    "nativeUniqueFrames": 60,
+    "staticInsetThroughMotion": true
+  },
+  "naturalCurrentFile": {
+    "run": 47455630604,
+    "artifact": 15904905805,
+    "usesSameUnchangedNonStoryScope": true,
+    "noHttp": true
+  }
 }
