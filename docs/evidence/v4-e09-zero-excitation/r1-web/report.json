@@ -1,0 +1,5459 @@
+{
+  "model": "em-lc-rlc-oscillation",
+  "preset": "lc-zero-excitation",
+  "scope": "web",
+  "fixture": "914bd50d0b2dda5ac5d3893a0b75a54afde474e3",
+  "product": "eca9440a574fa95316139003d9ca2c34b44c6615",
+  "run": "47470549452",
+  "net": [],
+  "errors": [],
+  "red": [],
+  "holds": [
+    {
+      "kind": "shared-zero-active-clock-lag",
+      "frame": "02-zero-native-after-actual-advance.png",
+      "n": 28,
+      "readout": {
+        "exact": 5,
+        "maxLag": 0.08750000000000013,
+        "missing": 0
+      },
+      "plot": {
+        "exact": 3,
+        "maxLag": 0.0625000000000002,
+        "missing": 0
+      }
+    },
+    {
+      "kind": "shared-zero-actual-host-collision",
+      "frame": "1024-actual-zero-generated-ninth.png",
+      "view": {
+        "bounds": {
+          "minX": -3.15,
+          "maxX": 3.15,
+          "minY": -2.46,
+          "maxY": 1.65
+        },
+        "width": 1024,
+        "height": 433,
+        "scale": 0.7983869306166639,
+        "offsetX": 51.19999999999999,
+        "offsetY": -33.602189781021906,
+        "safe": {
+          "left": 30,
+          "right": 663,
+          "top": 90,
+          "bottom": 417
+        },
+        "automatic": false,
+        "stockStory": false
+      },
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "width": 1024,
+        "height": 433,
+        "back": [
+          1024,
+          433
+        ]
+      },
+      "groups": {
+        "circuit": {
+          "left": 263.50973236009725,
+          "top": 84.99513381995132,
+          "right": 496.2360097323601,
+          "bottom": 278.31143552311437
+        },
+        "right": {
+          "left": 539.3795620437957,
+          "top": 72.54987834549875,
+          "right": 755.9270072992701,
+          "bottom": 267.5255474452555
+        },
+        "ledger": {
+          "left": 279.68856447688563,
+          "top": 287.4379562043796,
+          "right": 744.3114355231144,
+          "bottom": 297.3941605839416
+        },
+        "rail": {
+          "left": 296.28223844282235,
+          "top": 340.5377128953771,
+          "right": 727.7177615571777,
+          "bottom": 367.9172749391728
+        }
+      },
+      "overlays": [
+        {
+          "id": "fullscreen-formula",
+          "left": 679,
+          "right": 999,
+          "top": 23,
+          "bottom": 289.328125
+        },
+        {
+          "id": "fullscreen-title",
+          "left": 67,
+          "right": 458.65625,
+          "top": 23,
+          "bottom": 75
+        },
+        {
+          "id": "fullscreen-controls",
+          "left": 329.96875,
+          "right": 692.03125,
+          "top": 517,
+          "bottom": 571
+        },
+        {
+          "id": "story-hud",
+          "left": 369.203125,
+          "right": 652.78125,
+          "top": 436.25,
+          "bottom": 513
+        }
+      ],
+      "shared": [
+        [
+          "right",
+          "fullscreen-formula"
+        ],
+        [
+          "ledger",
+          "fullscreen-formula"
+        ]
+      ],
+      "visibleInk": [
+        {
+          "s": "解析响应参考（非时域实测）",
+          "ink": [
+            552.6119221411193,
+            50.85306417274937,
+            714.6119221411193,
+            65.85306417274937
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "s": "零驱动 · 退化无激发",
+          "ink": [
+            584.7798908911193,
+            86.60447080291968,
+            691.4439533911193,
+            98.60447080291968
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "s": "零初态、零源：实际电流为零",
+          "ink": [
+            560.1119221411193,
+            109.66529805352795,
+            716.1119221411193,
+            122.66529805352795
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "s": "|Z|=0.000 Ω",
+          "ink": [
+            659.0991864355232,
+            216.20544403892944,
+            721.0347333105232,
+            228.20544403892944
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "s": "零驱动 · 退化无激发",
+          "ink": [
+            587.2689419860097,
+            251.71152676399024,
+            693.9330044860097,
+            263.71152676399026
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "s": "串联 RLC · 有向瞬时量",
+          "ink": [
+            328.48056973274026,
+            42.3499847931873,
+            439.31748379524026,
+            54.3499847931873
+          ],
+          "overlay": "fullscreen-title"
+        }
+      ]
+    },
+    {
+      "kind": "model-zero-UHD-classroom-text",
+      "frame": "3840-actual-zero-ordinary.png",
+      "font": "11px sans-serif",
+      "ink": {
+        "s": "q=0.000 C",
+        "x": 769.3313184306568,
+        "y": 592.1504333941605,
+        "at": {
+          "x": 769.3313184306568,
+          "y": 592.1504333941605
+        },
+        "left": 743.7971387431568,
+        "right": 794.9216504619068,
+        "top": 587.1816833941605,
+        "bottom": 597.1816833941605,
+        "font": "11px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": 539.1504333941607
+      }
+    },
+    {
+      "kind": "model-zero-UHD-classroom-text",
+      "frame": "3840-actual-zero-direct.png",
+      "font": "11px sans-serif",
+      "ink": {
+        "s": "q=0.000 C",
+        "x": 608.0386904761905,
+        "y": 739.4397693452381,
+        "at": {
+          "x": 608.0386904761905,
+          "y": 739.4397693452381
+        },
+        "left": 582.5045107886905,
+        "right": 633.6290225074405,
+        "top": 734.4710193452381,
+        "bottom": 744.4710193452381,
+        "font": "11px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": 609.0435267857143
+      }
+    },
+    {
+      "kind": "shared-zero-actual-host-collision",
+      "frame": "3840-actual-zero-generated-ninth.png",
+      "view": {
+        "bounds": {
+          "minX": -3.15,
+          "maxX": 3.15,
+          "minY": -2.46,
+          "maxY": 1.65
+        },
+        "width": 3840,
+        "height": 1968,
+        "scale": 0.9663950045826494,
+        "offsetX": 192,
+        "offsetY": -184.86131386861314,
+        "safe": {
+          "left": 30,
+          "right": 2954.203125,
+          "top": 121.65625,
+          "bottom": 1952
+        },
+        "automatic": false,
+        "stockStory": false
+      },
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "width": 3840,
+        "height": 1968,
+        "back": [
+          3840,
+          1968
+        ]
+      },
+      "groups": {
+        "circuit": {
+          "left": 552.9391727493914,
+          "top": 260.53041362530405,
+          "right": 1833.2749391727493,
+          "bottom": 1324.0535279805354
+        },
+        "right": {
+          "left": 2070.6277372262775,
+          "top": 192.0632603406325,
+          "right": 3261.956204379562,
+          "bottom": 1264.7153284671533
+        },
+        "ledger": {
+          "left": 641.9464720194646,
+          "top": 1374.2627737226278,
+          "right": 3198.0535279805354,
+          "bottom": 1429.036496350365
+        },
+        "rail": {
+          "left": 733.2360097323599,
+          "top": 1666.389294403893,
+          "right": 3106.76399026764,
+          "bottom": 1817.0170316301705
+        }
+      },
+      "overlays": [
+        {
+          "id": "fullscreen-formula",
+          "left": 2970.203125,
+          "right": 3815,
+          "top": 23,
+          "bottom": 528.5625
+        },
+        {
+          "id": "fullscreen-title",
+          "left": 67,
+          "right": 837.546875,
+          "top": 23,
+          "bottom": 120.65625
+        },
+        {
+          "id": "fullscreen-controls",
+          "left": 1579.9375,
+          "right": 2258.0625,
+          "top": 2062.125,
+          "bottom": 2155
+        },
+        {
+          "id": "story-hud",
+          "left": 1743.171875,
+          "right": 2094.8125,
+          "top": 1971.359375,
+          "bottom": 2058.125
+        }
+      ],
+      "shared": [
+        [
+          "right",
+          "fullscreen-formula"
+        ]
+      ],
+      "visibleInk": []
+    },
+    {
+      "kind": "model-zero-UHD-classroom-text",
+      "frame": "3840-actual-zero-generated-ninth.png",
+      "font": "11px sans-serif",
+      "ink": {
+        "s": "q=0.000 C",
+        "x": 1029.92700729927,
+        "y": 662.2043795620438,
+        "at": {
+          "x": 1029.92700729927,
+          "y": 662.2043795620438
+        },
+        "left": 1004.3928276117699,
+        "right": 1055.51733933052,
+        "top": 657.2356295620438,
+        "bottom": 667.2356295620438,
+        "font": "11px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": 613.2043795620439
+      }
+    }
+  ],
+  "photos": {
+    "01-zero-real-paused-start.png": {
+      "sha256": "427f3d4259a87faefde6dc1fc430700188697e9be63e7a7e76a708ed25531a6e",
+      "bytes": 453417,
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "observed": "native viewport"
+    },
+    "02-zero-native-after-actual-advance.png": {
+      "sha256": "0ae04941259ce13be1631d1dea679c93c0fd09487d6506a88def28501450d364",
+      "bytes": 454723,
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "observed": "native viewport"
+    },
+    "03-zero-separate-actual-axes.png": {
+      "sha256": "0ae04941259ce13be1631d1dea679c93c0fd09487d6506a88def28501450d364",
+      "bytes": 454723,
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "observed": "native viewport"
+    },
+    "03-zero-shared-actual-axes.png": {
+      "sha256": "5c5596744eb773212b02b2253733713ef56573c01e9fa1d8d668edbc6aa60586",
+      "bytes": 454005,
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "observed": "native viewport"
+    },
+    "04-original-zero-workbook-preview.png": {
+      "sha256": "1ea7a5d82b752eab12e917cc36899de1eb562ddb565094bb161471b3ca04631c",
+      "bytes": 27765,
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "observed": "native locator"
+    },
+    "05-actual-positive-source-two-steps.png": {
+      "sha256": "232548cbb4925564893b8084eef27a6bbe76c9b3219f3420cbec47dd55f0d6b7",
+      "bytes": 462975,
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "observed": "native viewport"
+    },
+    "1024-actual-zero-ordinary.png": {
+      "sha256": "e7963fe98248cd6eaf2c232364b9c4cbf4f6fba9a452af511e93d23f2aefb742",
+      "bytes": 331329,
+      "size": {
+        "width": 1024,
+        "height": 576
+      },
+      "observed": "native viewport"
+    },
+    "1024-actual-zero-direct.png": {
+      "sha256": "03e7e3c657b68e7c3a66d5140b19d984ad55f4462611028b14b3409057255670",
+      "bytes": 297721,
+      "size": {
+        "width": 1024,
+        "height": 576
+      },
+      "observed": "native viewport"
+    },
+    "1024-actual-zero-generated-ninth.png": {
+      "sha256": "d898f5370f058fe59d0cc2a323dfc8f87cbd346c1c8cb11e922216bd9308e837",
+      "bytes": 264431,
+      "size": {
+        "width": 1024,
+        "height": 576
+      },
+      "observed": "native viewport"
+    },
+    "3840-actual-zero-ordinary.png": {
+      "sha256": "f058e226ea3c0a8300db8f66349f7eeefeb9c33b206a9caea8c32e96c0e0ce61",
+      "bytes": 2083350,
+      "size": {
+        "width": 3840,
+        "height": 2160
+      },
+      "observed": "native viewport"
+    },
+    "3840-actual-zero-direct.png": {
+      "sha256": "8e514a7b4875c515b481257e475a205e5911735ab4e3df4237dc5e5cb1bc3ff7",
+      "bytes": 1763820,
+      "size": {
+        "width": 3840,
+        "height": 2160
+      },
+      "observed": "native viewport"
+    },
+    "3840-actual-zero-generated-ninth.png": {
+      "sha256": "010a9335c1b2eb73cd25b0e86895e8ca1a6b7873d2b2e4a63792ef9de8223a59",
+      "bytes": 1695365,
+      "size": {
+        "width": 3840,
+        "height": 2160
+      },
+      "observed": "native viewport"
+    }
+  },
+  "phases": {
+    "true-zero-release-not-faked-oscillation": "NATIVE_SCOPE_ASSERTED",
+    "true-static-zero-charts-under-active-time": "NATIVE_SCOPE_ASSERTED",
+    "actual-layers-restore-zero-held-canvas": "NATIVE_SCOPE_ASSERTED",
+    "actual-zero-worksheet-print": "NATIVE_SCOPE_ASSERTED",
+    "trusted-reversible-positive-control-and-zero-step": "NATIVE_SCOPE_ASSERTED",
+    "decode-genuine-browser-original": "NATIVE_SCOPE_ASSERTED",
+    "actual-ready-ordinary-and-direct-1024": "NATIVE_SCOPE_ASSERTED",
+    "actual-generated-zero-ninth-1024": "NATIVE_SCOPE_ASSERTED",
+    "actual-ready-ordinary-and-direct-3840": "NATIVE_SCOPE_ASSERTED",
+    "actual-generated-zero-ninth-3840": "NATIVE_SCOPE_ASSERTED"
+  },
+  "views": {
+    "1024": {
+      "ordinary": {
+        "frame": "1024-actual-zero-ordinary.png",
+        "state": {
+          "t": 0,
+          "mode": "rlc-ac-resonance",
+          "inductanceH": 0.25,
+          "capacitanceF": 0.1,
+          "resistanceR": 0,
+          "initialChargeC": 0.5,
+          "driveVoltAmpUm": 0,
+          "driveOmega": 6.324555320336758,
+          "chargeQ": 0,
+          "currentI": 0,
+          "energyElectricJ": 0,
+          "energyMagneticJ": 0,
+          "initialEnergyJ": 0,
+          "totalEmEnergyJ": 0,
+          "jouleHeatJ": 0,
+          "sourceWorkJ": 0,
+          "energyResidualJ": 0,
+          "uCapV": 0,
+          "uResV": 0,
+          "uIndV": 0,
+          "uDriveV": 0,
+          "lossPowerW": 0,
+          "drivePowerW": 0,
+          "naturalPeriod": 0.9934588265796102,
+          "dampingRegime": 0,
+          "responseKind": 4,
+          "dampedPeriod": 0.9934588265796102,
+          "impedanceR": 0,
+          "reactanceL": 1.5811388300841895,
+          "reactanceC": 1.5811388300841895,
+          "impedanceMag": 0
+        },
+        "view": {
+          "bounds": {
+            "minX": -3.15,
+            "maxX": 3.15,
+            "minY": -2.46,
+            "maxY": 1.65
+          },
+          "width": 976,
+          "height": 528,
+          "scale": 0.5433747450170808,
+          "offsetX": -86.69999999999999,
+          "offsetY": -100.38686131386862,
+          "safe": {
+            "left": 30,
+            "right": 675,
+            "top": 28,
+            "bottom": 355
+          },
+          "automatic": true,
+          "stockStory": false
+        },
+        "canvas": {
+          "x": 49,
+          "y": 49,
+          "width": 976,
+          "height": 528,
+          "back": [
+            976,
+            528
+          ]
+        },
+        "overlays": [
+          {
+            "id": "right-control-panel",
+            "left": 691,
+            "right": 963,
+            "top": 21,
+            "bottom": 515
+          },
+          {
+            "id": "floating-scope-dock",
+            "left": 282,
+            "right": 692,
+            "top": 369,
+            "bottom": 515
+          }
+        ],
+        "groups": {
+          "circuit": {
+            "left": 146.27493917274936,
+            "top": 82.3625304136253,
+            "right": 339.4172749391727,
+            "bottom": 242.79805352798053
+          },
+          "right": {
+            "left": 375.2226277372263,
+            "top": 72.0340632603406,
+            "right": 554.9379562043796,
+            "bottom": 233.84671532846716
+          },
+          "ledger": {
+            "left": 159.70194647201944,
+            "top": 250.37226277372264,
+            "right": 545.2980535279805,
+            "bottom": 258.6350364963504
+          },
+          "rail": {
+            "left": 173.47323600973232,
+            "top": 294.4403892944039,
+            "right": 531.5267639902677,
+            "bottom": 317.16301703163015
+          }
+        },
+        "shared": [],
+        "visibleInk": [],
+        "flow": [],
+        "zeroEnergyPaint": [],
+        "qInk": {
+          "s": "q=0.000 C",
+          "x": 218.22992700729927,
+          "y": 142.95620437956202,
+          "at": {
+            "x": 218.22992700729927,
+            "y": 142.95620437956202
+          },
+          "left": 192.69574731979927,
+          "right": 243.82025903854927,
+          "top": 137.98745437956202,
+          "bottom": 147.98745437956202,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 89.95620437956207
+        },
+        "labels": [
+          {
+            "s": "解析响应参考（非时域实测）",
+            "x": 457.161800486618,
+            "y": 61.017031630170294,
+            "at": {
+              "x": 457.161800486618,
+              "y": 61.017031630170294
+            },
+            "left": 371.661800486618,
+            "right": 533.661800486618,
+            "top": 52.595156630170294,
+            "bottom": 67.5951566301703,
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 457.161800486618,
+            "y": 89.24817518248173,
+            "at": {
+              "x": 457.161800486618,
+              "y": 89.24817518248173
+            },
+            "left": 403.829769236618,
+            "right": 510.493831736618,
+            "top": 82.56067518248173,
+            "bottom": 94.56067518248173,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零初态、零源：实际电流为零",
+            "x": 457.161800486618,
+            "y": 136.21654501216543,
+            "at": {
+              "x": 457.161800486618,
+              "y": 136.21654501216543
+            },
+            "left": 379.161800486618,
+            "right": 535.161800486618,
+            "top": 128.52904501216543,
+            "bottom": 141.52904501216543,
+            "font": "12px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "X_L=1.58",
+            "x": 388.9939172749392,
+            "y": 159.4817518248175,
+            "at": {
+              "x": 388.9939172749392,
+              "y": 159.4817518248175
+            },
+            "left": 363.1364953999392,
+            "right": 415.1775110249392,
+            "top": 153.7942518248175,
+            "bottom": 165.7942518248175,
+            "font": "12px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "X_C=1.58",
+            "x": 388.9939172749392,
+            "y": 202.1727493917275,
+            "at": {
+              "x": 388.9939172749392,
+              "y": 202.1727493917275
+            },
+            "left": 362.1404016499392,
+            "right": 416.1736047749392,
+            "top": 196.4852493917275,
+            "bottom": 208.4852493917275,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "R=0.00 Ω",
+            "x": 499.852798053528,
+            "y": 163.61313868613138,
+            "at": {
+              "x": 499.852798053528,
+              "y": 163.61313868613138
+            },
+            "left": 474.185805866028,
+            "right": 525.549087116028,
+            "top": 157.92563868613138,
+            "bottom": 166.92563868613138,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "|Z|=0.000 Ω",
+            "x": 499.852798053528,
+            "y": 195.9756690997567,
+            "at": {
+              "x": 499.852798053528,
+              "y": 195.9756690997567
+            },
+            "left": 469.399673053528,
+            "right": 531.335219928528,
+            "top": 190.2881690997567,
+            "bottom": 202.2881690997567,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 459.22749391727496,
+            "y": 226.27250608272507,
+            "at": {
+              "x": 459.22749391727496,
+              "y": 226.27250608272507
+            },
+            "left": 405.89546266727496,
+            "right": 512.559525167275,
+            "top": 219.58500608272507,
+            "bottom": 231.58500608272507,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "串联 RLC · 有向瞬时量",
+            "x": 245.77250608272504,
+            "y": 52.75425790754255,
+            "at": {
+              "x": 245.77250608272504,
+              "y": 52.75425790754255
+            },
+            "left": 190.85404905147504,
+            "right": 301.69096311397504,
+            "top": 45.78550790754255,
+            "bottom": 57.78550790754255,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 193.2408759124088
+          },
+          {
+            "s": "R=0 · 理想导线",
+            "x": 245.77250608272504,
+            "y": 76.16545012165447,
+            "at": {
+              "x": 245.77250608272504,
+              "y": 76.16545012165447
+            },
+            "left": 208.64213498897504,
+            "right": 282.90287717647504,
+            "top": 69.19670012165447,
+            "bottom": 81.19670012165447,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 155.3698296836983
+          },
+          {
+            "s": "u源=0.000 V",
+            "x": 245.77250608272504,
+            "y": 237.97810218978103,
+            "at": {
+              "x": 245.77250608272504,
+              "y": 237.97810218978103
+            },
+            "left": 215.04179319210004,
+            "right": 277.16630491085004,
+            "top": 232.00935218978103,
+            "bottom": 243.00935218978103,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 182.91240875912413
+          },
+          {
+            "s": "i=0.000 A",
+            "x": 212.03284671532845,
+            "y": 123.67639902676399,
+            "at": {
+              "x": 212.03284671532845,
+              "y": 123.67639902676399
+            },
+            "left": 188.63904788720345,
+            "right": 236.08973148095345,
+            "top": 118.70764902676399,
+            "bottom": 126.70764902676397,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 86.51338199513384
+          },
+          {
+            "s": "q=0.000 C",
+            "x": 218.22992700729927,
+            "y": 142.95620437956202,
+            "at": {
+              "x": 218.22992700729927,
+              "y": 142.95620437956202
+            },
+            "left": 192.69574731979927,
+            "right": 243.82025903854927,
+            "top": 137.98745437956202,
+            "bottom": 147.98745437956202,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 89.95620437956207
+          },
+          {
+            "s": "uC=0.000 V",
+            "x": 218.22992700729927,
+            "y": 162.2360097323601,
+            "at": {
+              "x": 218.22992700729927,
+              "y": 162.2360097323601
+            },
+            "left": 189.02729028854927,
+            "right": 248.09564966354927,
+            "top": 157.2672597323601,
+            "bottom": 165.2672597323601,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 89.95620437956207
+          },
+          {
+            "s": "uL=0.000 V",
+            "x": 282.2664233576642,
+            "y": 175.31873479318733,
+            "at": {
+              "x": 282.2664233576642,
+              "y": 175.31873479318733
+            },
+            "left": 253.97687257641422,
+            "right": 311.2190600764142,
+            "top": 170.34998479318733,
+            "bottom": 178.34998479318733,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 76.18491484184915
+          },
+          {
+            "s": "C=0.10 F",
+            "x": 220.2956204379562,
+            "y": 193.2214111922141,
+            "at": {
+              "x": 220.2956204379562,
+              "y": 193.2214111922141
+            },
+            "left": 197.5194973910812,
+            "right": 243.3525052035812,
+            "top": 188.2526611922141,
+            "bottom": 196.2526611922141,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 83.0705596107056
+          },
+          {
+            "s": "L=0.25 H",
+            "x": 287.08637469586375,
+            "y": 193.2214111922141,
+            "at": {
+              "x": 287.08637469586375,
+              "y": 193.2214111922141
+            },
+            "left": 264.61103289898875,
+            "right": 309.61786883648875,
+            "top": 188.2526611922141,
+            "bottom": 196.2526611922141,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 64.4793187347932
+          },
+          {
+            "s": "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+            "x": 352.5,
+            "y": 279.98053527980534,
+            "at": {
+              "x": 352.5,
+              "y": 279.98053527980534
+            },
+            "left": 225.170166015625,
+            "right": 479.329833984375,
+            "top": 273.01178527980534,
+            "bottom": 285.01178527980534,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 382.5961070559611
+          },
+          {
+            "s": "ω=6.32 rad/s",
+            "x": 229.54605416779427,
+            "y": 297.1946472019465,
+            "at": {
+              "x": 229.54605416779427,
+              "y": 297.1946472019465
+            },
+            "left": 197.57998971466927,
+            "right": 262.0121186209193,
+            "top": 292.2258972019465,
+            "bottom": 300.2258972019465,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 134.71289537712897
+          }
+        ],
+        "zeroTheory": [
+          {
+            "s": "解析响应参考（非时域实测）",
+            "x": 457.161800486618,
+            "y": 61.017031630170294,
+            "at": {
+              "x": 457.161800486618,
+              "y": 61.017031630170294
+            },
+            "left": 371.661800486618,
+            "right": 533.661800486618,
+            "top": 52.595156630170294,
+            "bottom": 67.5951566301703,
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 457.161800486618,
+            "y": 89.24817518248173,
+            "at": {
+              "x": 457.161800486618,
+              "y": 89.24817518248173
+            },
+            "left": 403.829769236618,
+            "right": 510.493831736618,
+            "top": 82.56067518248173,
+            "bottom": 94.56067518248173,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零初态、零源：实际电流为零",
+            "x": 457.161800486618,
+            "y": 136.21654501216543,
+            "at": {
+              "x": 457.161800486618,
+              "y": 136.21654501216543
+            },
+            "left": 379.161800486618,
+            "right": 535.161800486618,
+            "top": 128.52904501216543,
+            "bottom": 141.52904501216543,
+            "font": "12px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 459.22749391727496,
+            "y": 226.27250608272507,
+            "at": {
+              "x": 459.22749391727496,
+              "y": 226.27250608272507
+            },
+            "left": 405.89546266727496,
+            "right": 512.559525167275,
+            "top": 219.58500608272507,
+            "bottom": 231.58500608272507,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          }
+        ],
+        "interior": [],
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "|Z|=0.000\\,\\Omega",
+          "u_L+Ri+q/C=u_s",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ]
+      },
+      "direct": {
+        "frame": "1024-actual-zero-direct.png",
+        "state": {
+          "t": 0,
+          "mode": "rlc-ac-resonance",
+          "inductanceH": 0.25,
+          "capacitanceF": 0.1,
+          "resistanceR": 0,
+          "initialChargeC": 0.5,
+          "driveVoltAmpUm": 0,
+          "driveOmega": 6.324555320336758,
+          "chargeQ": 0,
+          "currentI": 0,
+          "energyElectricJ": 0,
+          "energyMagneticJ": 0,
+          "initialEnergyJ": 0,
+          "totalEmEnergyJ": 0,
+          "jouleHeatJ": 0,
+          "sourceWorkJ": 0,
+          "energyResidualJ": 0,
+          "uCapV": 0,
+          "uResV": 0,
+          "uIndV": 0,
+          "uDriveV": 0,
+          "lossPowerW": 0,
+          "drivePowerW": 0,
+          "naturalPeriod": 0.9934588265796102,
+          "dampingRegime": 0,
+          "responseKind": 4,
+          "dampedPeriod": 0.9934588265796102,
+          "impedanceR": 0,
+          "reactanceL": 1.5811388300841895,
+          "reactanceC": 1.5811388300841895,
+          "impedanceMag": 0
+        },
+        "view": {
+          "bounds": {
+            "minX": -3.15,
+            "maxX": 3.15,
+            "minY": -2.46,
+            "maxY": 1.65
+          },
+          "width": 1024,
+          "height": 576,
+          "scale": 0.6142566684689557,
+          "offsetX": -114.30000000000001,
+          "offsetY": -35.8905109489051,
+          "safe": {
+            "left": 30,
+            "right": 663,
+            "top": 90,
+            "bottom": 483
+          },
+          "automatic": true,
+          "stockStory": false
+        },
+        "canvas": {
+          "x": 1,
+          "y": 1,
+          "width": 1024,
+          "height": 576,
+          "back": [
+            1024,
+            576
+          ]
+        },
+        "overlays": [
+          {
+            "id": "fullscreen-formula",
+            "left": 679,
+            "right": 999,
+            "top": 23,
+            "bottom": 289.328125
+          },
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "right": 458.65625,
+            "top": 23,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 329.96875,
+            "right": 692.03125,
+            "top": 497,
+            "bottom": 551
+          }
+        ],
+        "groups": {
+          "circuit": {
+            "left": 92.18004866180044,
+            "top": 151.90997566909977,
+            "right": 330.3661800486618,
+            "bottom": 349.7615571776156
+          },
+          "right": {
+            "left": 374.521897810219,
+            "top": 139.17274939172748,
+            "right": 596.1496350364964,
+            "bottom": 338.7226277372263
+          },
+          "ledger": {
+            "left": 108.7384428223844,
+            "top": 359.10218978102193,
+            "right": 584.2615571776156,
+            "bottom": 369.2919708029197
+          },
+          "rail": {
+            "left": 125.72141119221408,
+            "top": 413.44768856447695,
+            "right": 567.2785888077859,
+            "bottom": 441.4695863746959
+          }
+        },
+        "shared": [],
+        "visibleInk": [],
+        "flow": [],
+        "zeroEnergyPaint": [],
+        "qInk": {
+          "s": "q=0.000 C",
+          "x": 180.91605839416056,
+          "y": 226.63503649635038,
+          "at": {
+            "x": 180.91605839416056,
+            "y": 226.63503649635038
+          },
+          "left": 155.38187870666056,
+          "right": 206.50639042541056,
+          "top": 221.66628649635038,
+          "bottom": 231.66628649635038,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 111.6350364963504
+        },
+        "labels": [
+          {
+            "s": "解析响应参考（非时域实测）",
+            "x": 475.57055961070563,
+            "y": 125.58637469586374,
+            "at": {
+              "x": 475.57055961070563,
+              "y": 125.58637469586375
+            },
+            "left": 390.07055961070563,
+            "right": 552.0705596107057,
+            "top": 117.16449969586375,
+            "bottom": 132.16449969586375,
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 475.57055961070563,
+            "y": 160.4014598540146,
+            "at": {
+              "x": 475.57055961070563,
+              "y": 160.4014598540146
+            },
+            "left": 422.23852836070563,
+            "right": 528.9025908607057,
+            "top": 153.7139598540146,
+            "bottom": 165.7139598540146,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零初态、零源：实际电流为零",
+            "x": 475.57055961070563,
+            "y": 185.02676399026763,
+            "at": {
+              "x": 475.57055961070563,
+              "y": 185.02676399026763
+            },
+            "left": 397.57055961070563,
+            "right": 553.5705596107057,
+            "top": 177.33926399026763,
+            "bottom": 190.33926399026763,
+            "font": "12px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "X_L=1.58",
+            "x": 391.5048661800487,
+            "y": 247.01459854014598,
+            "at": {
+              "x": 391.5048661800487,
+              "y": 247.01459854014598
+            },
+            "left": 365.6474443050487,
+            "right": 417.6884599300487,
+            "top": 241.32709854014598,
+            "bottom": 253.32709854014598,
+            "font": "12px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "X_C=1.58",
+            "x": 391.5048661800487,
+            "y": 299.661800486618,
+            "at": {
+              "x": 391.5048661800487,
+              "y": 299.661800486618
+            },
+            "left": 364.6513505550487,
+            "right": 418.6845536800487,
+            "top": 293.974300486618,
+            "bottom": 305.974300486618,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "R=0.00 Ω",
+            "x": 528.2177615571777,
+            "y": 252.1094890510949,
+            "at": {
+              "x": 528.2177615571777,
+              "y": 252.1094890510949
+            },
+            "left": 502.5507693696777,
+            "right": 553.9140506196777,
+            "top": 246.4219890510949,
+            "bottom": 255.4219890510949,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "|Z|=0.000 Ω",
+            "x": 528.2177615571777,
+            "y": 292.01946472019466,
+            "at": {
+              "x": 528.2177615571777,
+              "y": 292.01946472019466
+            },
+            "left": 497.7646365571777,
+            "right": 559.7001834321777,
+            "top": 286.33196472019466,
+            "bottom": 298.33196472019466,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 478.11800486618006,
+            "y": 329.38199513381994,
+            "at": {
+              "x": 478.11800486618006,
+              "y": 329.38199513381994
+            },
+            "left": 424.78597361618006,
+            "right": 531.4500361161801,
+            "top": 322.69449513381994,
+            "bottom": 334.69449513381994,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "串联 RLC · 有向瞬时量",
+            "x": 214.88199513381994,
+            "y": 115.39659367396592,
+            "at": {
+              "x": 214.88199513381994,
+              "y": 115.39659367396592
+            },
+            "left": 159.96353810256994,
+            "right": 270.80045216506994,
+            "top": 108.42784367396592,
+            "bottom": 120.42784367396592,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 239.00729927007305
+          },
+          {
+            "s": "R=0 · 理想导线",
+            "x": 214.88199513381994,
+            "y": 144.2676399026764,
+            "at": {
+              "x": 214.88199513381994,
+              "y": 144.2676399026764
+            },
+            "left": 177.75162404006994,
+            "right": 252.01236622756994,
+            "top": 137.2988899026764,
+            "bottom": 149.2988899026764,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 192.30413625304138
+          },
+          {
+            "s": "u源=0.000 V",
+            "x": 214.88199513381994,
+            "y": 343.8175182481752,
+            "at": {
+              "x": 214.88199513381994,
+              "y": 343.8175182481752
+            },
+            "left": 184.15128224319494,
+            "right": 246.27579396194494,
+            "top": 337.8487682481752,
+            "bottom": 348.8487682481752,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 226.2700729927008
+          },
+          {
+            "s": "i=0.000 A",
+            "x": 173.2737226277372,
+            "y": 202.8588807785888,
+            "at": {
+              "x": 173.2737226277372,
+              "y": 202.8588807785888
+            },
+            "left": 149.8799237996122,
+            "right": 197.3306073933622,
+            "top": 197.8901307785888,
+            "bottom": 205.8901307785888,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 107.38929440389296
+          },
+          {
+            "s": "q=0.000 C",
+            "x": 180.91605839416056,
+            "y": 226.63503649635038,
+            "at": {
+              "x": 180.91605839416056,
+              "y": 226.63503649635038
+            },
+            "left": 155.38187870666056,
+            "right": 206.50639042541056,
+            "top": 221.66628649635038,
+            "bottom": 231.66628649635038,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 111.6350364963504
+          },
+          {
+            "s": "uC=0.000 V",
+            "x": 180.91605839416056,
+            "y": 250.41119221411194,
+            "at": {
+              "x": 180.91605839416056,
+              "y": 250.41119221411196
+            },
+            "left": 151.71342167541056,
+            "right": 210.78178105041056,
+            "top": 245.44244221411196,
+            "bottom": 253.44244221411196,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 111.6350364963504
+          },
+          {
+            "s": "uL=0.000 V",
+            "x": 259.8868613138686,
+            "y": 266.54501216545015,
+            "at": {
+              "x": 259.8868613138686,
+              "y": 266.54501216545015
+            },
+            "left": 231.59731053261862,
+            "right": 288.8394980326186,
+            "top": 261.57626216545015,
+            "bottom": 269.57626216545015,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 94.65206812652069
+          },
+          {
+            "s": "C=0.10 F",
+            "x": 183.46350364963502,
+            "y": 288.62287104622874,
+            "at": {
+              "x": 183.46350364963502,
+              "y": 288.62287104622874
+            },
+            "left": 160.68738060276002,
+            "right": 206.52038841526002,
+            "top": 283.65412104622874,
+            "bottom": 291.65412104622874,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 103.14355231143554
+          },
+          {
+            "s": "L=0.25 H",
+            "x": 265.830900243309,
+            "y": 288.62287104622874,
+            "at": {
+              "x": 265.830900243309,
+              "y": 288.62287104622874
+            },
+            "left": 243.35555844643397,
+            "right": 288.362394383934,
+            "top": 283.65412104622874,
+            "bottom": 291.65412104622874,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 80.21654501216545
+          },
+          {
+            "s": "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+            "x": 346.5,
+            "y": 395.6155717761558,
+            "at": {
+              "x": 346.5,
+              "y": 395.6155717761558
+            },
+            "left": 219.170166015625,
+            "right": 473.329833984375,
+            "top": 388.6468217761558,
+            "bottom": 400.6468217761558,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 472.5231143552312
+          },
+          {
+            "s": "ω=6.32 rad/s",
+            "x": 194.87128234826926,
+            "y": 416.8442822384429,
+            "at": {
+              "x": 194.87128234826926,
+              "y": 416.8442822384429
+            },
+            "left": 162.90521789514426,
+            "right": 227.33734680139426,
+            "top": 411.8755322384429,
+            "bottom": 419.8755322384429,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 166.82968369829686
+          }
+        ],
+        "zeroTheory": [
+          {
+            "s": "解析响应参考（非时域实测）",
+            "x": 475.57055961070563,
+            "y": 125.58637469586374,
+            "at": {
+              "x": 475.57055961070563,
+              "y": 125.58637469586375
+            },
+            "left": 390.07055961070563,
+            "right": 552.0705596107057,
+            "top": 117.16449969586375,
+            "bottom": 132.16449969586375,
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 475.57055961070563,
+            "y": 160.4014598540146,
+            "at": {
+              "x": 475.57055961070563,
+              "y": 160.4014598540146
+            },
+            "left": 422.23852836070563,
+            "right": 528.9025908607057,
+            "top": 153.7139598540146,
+            "bottom": 165.7139598540146,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零初态、零源：实际电流为零",
+            "x": 475.57055961070563,
+            "y": 185.02676399026763,
+            "at": {
+              "x": 475.57055961070563,
+              "y": 185.02676399026763
+            },
+            "left": 397.57055961070563,
+            "right": 553.5705596107057,
+            "top": 177.33926399026763,
+            "bottom": 190.33926399026763,
+            "font": "12px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 478.11800486618006,
+            "y": 329.38199513381994,
+            "at": {
+              "x": 478.11800486618006,
+              "y": 329.38199513381994
+            },
+            "left": 424.78597361618006,
+            "right": 531.4500361161801,
+            "top": 322.69449513381994,
+            "bottom": 334.69449513381994,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          }
+        ],
+        "interior": [],
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "u_L+Ri+q/C=u_s",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "|Z|=0.000\\,\\Omega",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ]
+      },
+      "story": {
+        "caption": "零初态零驱动 · 无激发",
+        "png": "1024-actual-zero-generated-ninth.png",
+        "progress": "9/9",
+        "actual": {
+          "frame": "1024-actual-zero-generated-ninth.png",
+          "state": {
+            "t": 0,
+            "mode": "rlc-ac-resonance",
+            "inductanceH": 0.25,
+            "capacitanceF": 0.1,
+            "resistanceR": 0,
+            "initialChargeC": 0.5,
+            "driveVoltAmpUm": 0,
+            "driveOmega": 6.324555320336758,
+            "chargeQ": 0,
+            "currentI": 0,
+            "energyElectricJ": 0,
+            "energyMagneticJ": 0,
+            "initialEnergyJ": 0,
+            "totalEmEnergyJ": 0,
+            "jouleHeatJ": 0,
+            "sourceWorkJ": 0,
+            "energyResidualJ": 0,
+            "uCapV": 0,
+            "uResV": 0,
+            "uIndV": 0,
+            "uDriveV": 0,
+            "lossPowerW": 0,
+            "drivePowerW": 0,
+            "naturalPeriod": 0.9934588265796102,
+            "dampingRegime": 0,
+            "responseKind": 4,
+            "dampedPeriod": 0.9934588265796102,
+            "impedanceR": 0,
+            "reactanceL": 1.5811388300841895,
+            "reactanceC": 1.5811388300841895,
+            "impedanceMag": 0
+          },
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 1024,
+            "height": 433,
+            "scale": 0.7983869306166639,
+            "offsetX": 51.19999999999999,
+            "offsetY": -33.602189781021906,
+            "safe": {
+              "left": 30,
+              "right": 663,
+              "top": 90,
+              "bottom": 417
+            },
+            "automatic": false,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 1,
+            "y": 1,
+            "width": 1024,
+            "height": 433,
+            "back": [
+              1024,
+              433
+            ]
+          },
+          "overlays": [
+            {
+              "id": "fullscreen-formula",
+              "left": 679,
+              "right": 999,
+              "top": 23,
+              "bottom": 289.328125
+            },
+            {
+              "id": "fullscreen-title",
+              "left": 67,
+              "right": 458.65625,
+              "top": 23,
+              "bottom": 75
+            },
+            {
+              "id": "fullscreen-controls",
+              "left": 329.96875,
+              "right": 692.03125,
+              "top": 517,
+              "bottom": 571
+            },
+            {
+              "id": "story-hud",
+              "left": 369.203125,
+              "right": 652.78125,
+              "top": 436.25,
+              "bottom": 513
+            }
+          ],
+          "groups": {
+            "circuit": {
+              "left": 263.50973236009725,
+              "top": 84.99513381995132,
+              "right": 496.2360097323601,
+              "bottom": 278.31143552311437
+            },
+            "right": {
+              "left": 539.3795620437957,
+              "top": 72.54987834549875,
+              "right": 755.9270072992701,
+              "bottom": 267.5255474452555
+            },
+            "ledger": {
+              "left": 279.68856447688563,
+              "top": 287.4379562043796,
+              "right": 744.3114355231144,
+              "bottom": 297.3941605839416
+            },
+            "rail": {
+              "left": 296.28223844282235,
+              "top": 340.5377128953771,
+              "right": 727.7177615571777,
+              "bottom": 367.9172749391728
+            }
+          },
+          "shared": [
+            [
+              "right",
+              "fullscreen-formula"
+            ],
+            [
+              "ledger",
+              "fullscreen-formula"
+            ]
+          ],
+          "visibleInk": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "ink": [
+                552.6119221411193,
+                50.85306417274937,
+                714.6119221411193,
+                65.85306417274937
+              ],
+              "overlay": "fullscreen-formula"
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "ink": [
+                584.7798908911193,
+                86.60447080291968,
+                691.4439533911193,
+                98.60447080291968
+              ],
+              "overlay": "fullscreen-formula"
+            },
+            {
+              "s": "零初态、零源：实际电流为零",
+              "ink": [
+                560.1119221411193,
+                109.66529805352795,
+                716.1119221411193,
+                122.66529805352795
+              ],
+              "overlay": "fullscreen-formula"
+            },
+            {
+              "s": "|Z|=0.000 Ω",
+              "ink": [
+                659.0991864355232,
+                216.20544403892944,
+                721.0347333105232,
+                228.20544403892944
+              ],
+              "overlay": "fullscreen-formula"
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "ink": [
+                587.2689419860097,
+                251.71152676399024,
+                693.9330044860097,
+                263.71152676399026
+              ],
+              "overlay": "fullscreen-formula"
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "ink": [
+                328.48056973274026,
+                42.3499847931873,
+                439.31748379524026,
+                54.3499847931873
+              ],
+              "overlay": "fullscreen-title"
+            }
+          ],
+          "flow": [],
+          "zeroEnergyPaint": [],
+          "qInk": {
+            "s": "q=0.000 C",
+            "x": 350.2116788321168,
+            "y": 158.007299270073,
+            "at": {
+              "x": 350.2116788321168,
+              "y": 158.007299270073
+            },
+            "left": 324.6774991446168,
+            "right": 375.8020108633668,
+            "top": 153.038549270073,
+            "bottom": 163.038549270073,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 109.00729927007302
+          },
+          "labels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 638.1119221411193,
+              "y": 59.27493917274937,
+              "at": {
+                "x": 638.1119221411193,
+                "y": 59.27493917274937
+              },
+              "left": 552.6119221411193,
+              "right": 714.6119221411193,
+              "top": 50.85306417274937,
+              "bottom": 65.85306417274937,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "x": 638.1119221411193,
+              "y": 93.29197080291968,
+              "at": {
+                "x": 638.1119221411193,
+                "y": 93.29197080291968
+              },
+              "left": 584.7798908911193,
+              "right": 691.4439533911193,
+              "top": 86.60447080291968,
+              "bottom": 98.60447080291968,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零初态、零源：实际电流为零",
+              "x": 638.1119221411193,
+              "y": 117.35279805352796,
+              "at": {
+                "x": 638.1119221411193,
+                "y": 117.35279805352795
+              },
+              "left": 560.1119221411193,
+              "right": 716.1119221411193,
+              "top": 109.66529805352795,
+              "bottom": 122.66529805352795,
+              "font": "12px sans-serif",
+              "color": "#94a3b8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.58",
+              "x": 555.9732360097323,
+              "y": 177.91970802919707,
+              "at": {
+                "x": 555.9732360097323,
+                "y": 177.91970802919707
+              },
+              "left": 530.1158141347323,
+              "right": 582.1568297597323,
+              "top": 172.23220802919707,
+              "bottom": 184.23220802919707,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=1.58",
+              "x": 555.9732360097323,
+              "y": 229.36009732360097,
+              "at": {
+                "x": 555.9732360097323,
+                "y": 229.36009732360094
+              },
+              "left": 529.1197203847323,
+              "right": 583.1529235097323,
+              "top": 223.67259732360094,
+              "bottom": 235.67259732360094,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=0.00 Ω",
+              "x": 689.5523114355232,
+              "y": 182.8978102189781,
+              "at": {
+                "x": 689.5523114355232,
+                "y": 182.8978102189781
+              },
+              "left": 663.8853192480232,
+              "right": 715.2486004980232,
+              "top": 177.2103102189781,
+              "bottom": 186.2103102189781,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=0.000 Ω",
+              "x": 689.5523114355232,
+              "y": 221.89294403892944,
+              "at": {
+                "x": 689.5523114355232,
+                "y": 221.89294403892944
+              },
+              "left": 659.0991864355232,
+              "right": 721.0347333105232,
+              "top": 216.20544403892944,
+              "bottom": 228.20544403892944,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "x": 640.6009732360097,
+              "y": 258.39902676399026,
+              "at": {
+                "x": 640.6009732360097,
+                "y": 258.39902676399026
+              },
+              "left": 587.2689419860097,
+              "right": 693.9330044860097,
+              "top": 251.71152676399024,
+              "bottom": 263.71152676399026,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 383.39902676399026,
+              "y": 49.3187347931873,
+              "at": {
+                "x": 383.39902676399026,
+                "y": 49.3187347931873
+              },
+              "left": 328.48056973274026,
+              "right": 439.31748379524026,
+              "top": 42.3499847931873,
+              "bottom": 54.3499847931873,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 233.4598540145986
+            },
+            {
+              "s": "R=0 · 理想导线",
+              "x": 383.39902676399026,
+              "y": 77.52798053527978,
+              "at": {
+                "x": 383.39902676399026,
+                "y": 77.52798053527978
+              },
+              "left": 346.26865567024026,
+              "right": 420.52939785774026,
+              "top": 70.55923053527978,
+              "bottom": 82.55923053527978,
+              "font": "11px sans-serif",
+              "color": "#94a3b8",
+              "factor": 1,
+              "maxWidth": 187.82725060827252
+            },
+            {
+              "s": "u源=0.000 V",
+              "x": 383.39902676399026,
+              "y": 272.5036496350365,
+              "at": {
+                "x": 383.39902676399026,
+                "y": 272.5036496350365
+              },
+              "left": 352.66831387336526,
+              "right": 414.79282559211526,
+              "top": 266.5348996350365,
+              "bottom": 277.5348996350365,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 221.01459854014604
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 342.7445255474452,
+              "y": 134.77615571776155,
+              "at": {
+                "x": 342.7445255474452,
+                "y": 134.77615571776155
+              },
+              "left": 319.3507267193202,
+              "right": 366.8014103130702,
+              "top": 129.80740571776155,
+              "bottom": 137.80740571776155,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 104.85888077858883
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 350.2116788321168,
+              "y": 158.007299270073,
+              "at": {
+                "x": 350.2116788321168,
+                "y": 158.007299270073
+              },
+              "left": 324.6774991446168,
+              "right": 375.8020108633668,
+              "top": 153.038549270073,
+              "bottom": 163.038549270073,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 109.00729927007302
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 350.2116788321168,
+              "y": 181.23844282238443,
+              "at": {
+                "x": 350.2116788321168,
+                "y": 181.23844282238443
+              },
+              "left": 321.0090421133668,
+              "right": 380.0774014883668,
+              "top": 176.26969282238443,
+              "bottom": 184.26969282238443,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 109.00729927007302
+            },
+            {
+              "s": "uL=0.000 V",
+              "x": 427.3722627737226,
+              "y": 197.00243309002434,
+              "at": {
+                "x": 427.3722627737226,
+                "y": 197.00243309002434
+              },
+              "left": 399.0827119924726,
+              "right": 456.3248994924726,
+              "top": 192.03368309002434,
+              "bottom": 200.03368309002434,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 92.41362530413626
+            },
+            {
+              "s": "C=0.10 F",
+              "x": 352.7007299270073,
+              "y": 218.57420924574208,
+              "at": {
+                "x": 352.7007299270073,
+                "y": 218.57420924574208
+              },
+              "left": 329.9246068801323,
+              "right": 375.7576146926323,
+              "top": 213.60545924574208,
+              "bottom": 221.60545924574208,
+              "font": "11px sans-serif",
+              "color": "#94a3b8",
+              "factor": 1,
+              "maxWidth": 100.71046228710463
+            },
+            {
+              "s": "L=0.25 H",
+              "x": 433.18004866180047,
+              "y": 218.57420924574208,
+              "at": {
+                "x": 433.18004866180047,
+                "y": 218.57420924574208
+              },
+              "left": 410.70470686492547,
+              "right": 455.71154280242547,
+              "top": 213.60545924574208,
+              "bottom": 221.60545924574208,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 78.30900243309003
+            },
+            {
+              "s": "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+              "x": 512,
+              "y": 323.1143552311436,
+              "at": {
+                "x": 512,
+                "y": 323.1143552311436
+              },
+              "left": 384.670166015625,
+              "right": 638.829833984375,
+              "top": 316.1456052311436,
+              "bottom": 328.1456052311436,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 461.62287104622874
+            },
+            {
+              "s": "ω=6.32 rad/s",
+              "x": 363.84701226578744,
+              "y": 343.8564476885645,
+              "at": {
+                "x": 363.84701226578744,
+                "y": 343.8564476885646
+              },
+              "left": 331.88094781266244,
+              "right": 396.31307671891244,
+              "top": 338.8876976885646,
+              "bottom": 346.8876976885646,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 162.93673965936742
+            }
+          ],
+          "zeroTheory": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 638.1119221411193,
+              "y": 59.27493917274937,
+              "at": {
+                "x": 638.1119221411193,
+                "y": 59.27493917274937
+              },
+              "left": 552.6119221411193,
+              "right": 714.6119221411193,
+              "top": 50.85306417274937,
+              "bottom": 65.85306417274937,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "x": 638.1119221411193,
+              "y": 93.29197080291968,
+              "at": {
+                "x": 638.1119221411193,
+                "y": 93.29197080291968
+              },
+              "left": 584.7798908911193,
+              "right": 691.4439533911193,
+              "top": 86.60447080291968,
+              "bottom": 98.60447080291968,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零初态、零源：实际电流为零",
+              "x": 638.1119221411193,
+              "y": 117.35279805352796,
+              "at": {
+                "x": 638.1119221411193,
+                "y": 117.35279805352795
+              },
+              "left": 560.1119221411193,
+              "right": 716.1119221411193,
+              "top": 109.66529805352795,
+              "bottom": 122.66529805352795,
+              "font": "12px sans-serif",
+              "color": "#94a3b8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "x": 640.6009732360097,
+              "y": 258.39902676399026,
+              "at": {
+                "x": 640.6009732360097,
+                "y": 258.39902676399026
+              },
+              "left": 587.2689419860097,
+              "right": 693.9330044860097,
+              "top": 251.71152676399024,
+              "bottom": 263.71152676399026,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            }
+          ],
+          "interior": []
+        },
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "u_L+Ri+q/C=u_s",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "|Z|=0.000\\,\\Omega",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ],
+        "exitSame": true
+      }
+    },
+    "3840": {
+      "ordinary": {
+        "frame": "3840-actual-zero-ordinary.png",
+        "state": {
+          "t": 0,
+          "mode": "rlc-ac-resonance",
+          "inductanceH": 0.25,
+          "capacitanceF": 0.1,
+          "resistanceR": 0,
+          "initialChargeC": 0.5,
+          "driveVoltAmpUm": 0,
+          "driveOmega": 6.324555320336758,
+          "chargeQ": 0,
+          "currentI": 0,
+          "energyElectricJ": 0,
+          "energyMagneticJ": 0,
+          "initialEnergyJ": 0,
+          "totalEmEnergyJ": 0,
+          "jouleHeatJ": 0,
+          "sourceWorkJ": 0,
+          "energyResidualJ": 0,
+          "uCapV": 0,
+          "uResV": 0,
+          "uIndV": 0,
+          "uDriveV": 0,
+          "lossPowerW": 0,
+          "drivePowerW": 0,
+          "naturalPeriod": 0.9934588265796102,
+          "dampingRegime": 0,
+          "responseKind": 4,
+          "dampedPeriod": 0.9934588265796102,
+          "impedanceR": 0,
+          "reactanceL": 1.5811388300841895,
+          "reactanceC": 1.5811388300841895,
+          "impedanceMag": 0
+        },
+        "view": {
+          "bounds": {
+            "minX": -3.15,
+            "maxX": 3.15,
+            "minY": -2.46,
+            "maxY": 1.65
+          },
+          "width": 3744,
+          "height": 2044,
+          "scale": 0.8186417841350787,
+          "offsetX": -132.36249999999995,
+          "offsetY": -309.3716925182482,
+          "safe": {
+            "left": 30,
+            "right": 3074.875,
+            "top": 28,
+            "bottom": 1722.546875
+          },
+          "automatic": true,
+          "stockStory": false
+        },
+        "canvas": {
+          "x": 97,
+          "y": 116.1875,
+          "width": 3744,
+          "height": 2044,
+          "back": [
+            3744,
+            2044
+          ]
+        },
+        "overlays": [
+          {
+            "id": "right-control-panel",
+            "left": 3090.875,
+            "right": 3731,
+            "top": 21,
+            "bottom": 1743.578125
+          },
+          {
+            "id": "floating-scope-dock",
+            "left": 1275.8046875,
+            "right": 2466.1953125,
+            "top": 1736.546875,
+            "bottom": 2031.8125
+          }
+        ],
+        "groups": {
+          "circuit": {
+            "left": 349.66672369221374,
+            "top": 238.74866940389285,
+            "right": 1476.1348464111923,
+            "bottom": 1174.4601581508516
+          },
+          "right": {
+            "left": 1684.9631614963505,
+            "top": 178.50973236009713,
+            "right": 2733.1206660583944,
+            "bottom": 1122.2530793795622
+          },
+          "ledger": {
+            "left": 427.97734184914816,
+            "top": 1218.6353786496352,
+            "right": 2676.897658150852,
+            "bottom": 1266.8265282846714
+          },
+          "rail": {
+            "left": 508.29592457420904,
+            "top": 1475.65484336983,
+            "right": 2596.579075425791,
+            "bottom": 1608.1805048661802
+          }
+        },
+        "shared": [],
+        "visibleInk": [],
+        "flow": [],
+        "zeroEnergyPaint": [],
+        "qInk": {
+          "s": "q=0.000 C",
+          "x": 769.3313184306568,
+          "y": 592.1504333941605,
+          "at": {
+            "x": 769.3313184306568,
+            "y": 592.1504333941605
+          },
+          "left": 743.7971387431568,
+          "right": 794.9216504619068,
+          "top": 587.1816833941605,
+          "bottom": 597.1816833941605,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 539.1504333941607
+        },
+        "labels": [
+          {
+            "s": "解析响应参考（非时域实测）",
+            "x": 2162.8587287104624,
+            "y": 114.25486618004845,
+            "at": {
+              "x": 2162.8587287104624,
+              "y": 114.25486618004845
+            },
+            "left": 2077.3587287104624,
+            "right": 2239.3587287104624,
+            "top": 105.83299118004845,
+            "bottom": 120.83299118004845,
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 2162.8587287104624,
+            "y": 278.90796076642323,
+            "at": {
+              "x": 2162.8587287104624,
+              "y": 278.90796076642323
+            },
+            "left": 2109.5266974604624,
+            "right": 2216.1907599604624,
+            "top": 272.22046076642323,
+            "bottom": 284.22046076642323,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零初态、零源：实际电流为零",
+            "x": 2162.8587287104624,
+            "y": 395.36990571776147,
+            "at": {
+              "x": 2162.8587287104624,
+              "y": 395.36990571776147
+            },
+            "left": 2084.8587287104624,
+            "right": 2240.8587287104624,
+            "top": 387.68240571776147,
+            "bottom": 400.68240571776147,
+            "font": "12px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "X_L=1.58",
+            "x": 1765.2817442214114,
+            "y": 688.5327326642335,
+            "at": {
+              "x": 1765.2817442214114,
+              "y": 688.5327326642335
+            },
+            "left": 1739.4243223464114,
+            "right": 1791.4653379714114,
+            "top": 682.8452326642335,
+            "bottom": 694.8452326642335,
+            "font": "12px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "X_C=1.58",
+            "x": 1765.2817442214114,
+            "y": 937.5203391119221,
+            "at": {
+              "x": 1765.2817442214114,
+              "y": 937.5203391119221
+            },
+            "left": 1738.4282285964114,
+            "right": 1792.4614317214114,
+            "top": 931.8328391119221,
+            "bottom": 943.8328391119221,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "R=0.00 Ω",
+            "x": 2411.8463351581513,
+            "y": 712.6283074817518,
+            "at": {
+              "x": 2411.8463351581513,
+              "y": 712.6283074817518
+            },
+            "left": 2386.1793429706513,
+            "right": 2437.5426242206513,
+            "top": 706.9408074817518,
+            "bottom": 715.9408074817518,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "|Z|=0.000 Ω",
+            "x": 2411.8463351581513,
+            "y": 901.3769768856448,
+            "at": {
+              "x": 2411.8463351581513,
+              "y": 901.3769768856448
+            },
+            "left": 2381.3932101581513,
+            "right": 2443.3287570331513,
+            "top": 895.6894768856448,
+            "bottom": 907.6894768856448,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 2174.9065161192216,
+            "y": 1078.0778588807786,
+            "at": {
+              "x": 2174.9065161192216,
+              "y": 1078.0778588807786
+            },
+            "left": 2121.5744848692216,
+            "right": 2228.2385473692216,
+            "top": 1071.3903588807786,
+            "bottom": 1083.3903588807786,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "串联 RLC · 有向瞬时量",
+            "x": 929.9684838807784,
+            "y": 66.06371654501197,
+            "at": {
+              "x": 929.9684838807784,
+              "y": 66.06371654501197
+            },
+            "left": 875.0500268495284,
+            "right": 985.8869409120284,
+            "top": 59.09496654501197,
+            "bottom": 71.09496654501197,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 1141.539803832117
+          },
+          {
+            "s": "R=0 · 理想导线",
+            "x": 929.9684838807784,
+            "y": 202.60530717761543,
+            "at": {
+              "x": 929.9684838807784,
+              "y": 202.60530717761543
+            },
+            "left": 892.8381127870284,
+            "right": 967.0988549745284,
+            "top": 195.63655717761543,
+            "bottom": 207.63655717761543,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 920.6637013381996
+          },
+          {
+            "s": "u源=0.000 V",
+            "x": 929.9684838807784,
+            "y": 1146.3486541970804,
+            "at": {
+              "x": 929.9684838807784,
+              "y": 1146.3486541970804
+            },
+            "left": 899.2377709901534,
+            "right": 961.3622827089034,
+            "top": 1140.3799041970804,
+            "bottom": 1151.3799041970804,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 1081.3008667883214
+          },
+          {
+            "s": "i=0.000 A",
+            "x": 733.1879562043794,
+            "y": 479.70441757907537,
+            "at": {
+              "x": 733.1879562043794,
+              "y": 479.70441757907537
+            },
+            "left": 709.7941573762544,
+            "right": 757.2448409700044,
+            "top": 474.73566757907537,
+            "bottom": 482.73566757907537,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 519.0707877128955
+          },
+          {
+            "s": "q=0.000 C",
+            "x": 769.3313184306568,
+            "y": 592.1504333941605,
+            "at": {
+              "x": 769.3313184306568,
+              "y": 592.1504333941605
+            },
+            "left": 743.7971387431568,
+            "right": 794.9216504619068,
+            "top": 587.1816833941605,
+            "bottom": 597.1816833941605,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 539.1504333941607
+          },
+          {
+            "s": "uC=0.000 V",
+            "x": 769.3313184306568,
+            "y": 704.5964492092457,
+            "at": {
+              "x": 769.3313184306568,
+              "y": 704.5964492092457
+            },
+            "left": 740.1286817119068,
+            "right": 799.1970410869068,
+            "top": 699.6276992092457,
+            "bottom": 707.6276992092457,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 539.1504333941607
+          },
+          {
+            "s": "uL=0.000 V",
+            "x": 1142.8127281021898,
+            "y": 780.8991027980535,
+            "at": {
+              "x": 1142.8127281021898,
+              "y": 780.8991027980535
+            },
+            "left": 1114.5231773209398,
+            "right": 1171.7653648209398,
+            "top": 775.9303527980535,
+            "bottom": 783.9303527980535,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 458.8318506690998
+          },
+          {
+            "s": "C=0.10 F",
+            "x": 781.379105839416,
+            "y": 885.3132603406326,
+            "at": {
+              "x": 781.3791058394161,
+              "y": 885.3132603406326
+            },
+            "left": 758.6029827925411,
+            "right": 804.4359906050411,
+            "top": 880.3445103406326,
+            "bottom": 888.3445103406326,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 498.99114203163026
+          },
+          {
+            "s": "L=0.25 H",
+            "x": 1170.924232055961,
+            "y": 885.3132603406326,
+            "at": {
+              "x": 1170.924232055961,
+              "y": 885.3132603406326
+            },
+            "left": 1148.448890259086,
+            "right": 1193.455726196586,
+            "top": 880.3445103406326,
+            "bottom": 888.3445103406326,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 390.5610553527981
+          },
+          {
+            "s": "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+            "x": 1552.4375,
+            "y": 1391.320331508516,
+            "at": {
+              "x": 1552.4375,
+              "y": 1391.320331508516
+            },
+            "left": 1425.107666015625,
+            "right": 1679.267333984375,
+            "top": 1384.351581508516,
+            "bottom": 1396.351581508516,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 2245.9203163017037
+          },
+          {
+            "s": "ω=6.32 rad/s",
+            "x": 835.3306057870443,
+            "y": 1491.718559914842,
+            "at": {
+              "x": 835.3306057870443,
+              "y": 1491.718559914842
+            },
+            "left": 803.3645413339193,
+            "right": 867.7966702401693,
+            "top": 1486.749809914842,
+            "bottom": 1494.749809914842,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 800.1858272506084
+          }
+        ],
+        "zeroTheory": [
+          {
+            "s": "解析响应参考（非时域实测）",
+            "x": 2162.8587287104624,
+            "y": 114.25486618004845,
+            "at": {
+              "x": 2162.8587287104624,
+              "y": 114.25486618004845
+            },
+            "left": 2077.3587287104624,
+            "right": 2239.3587287104624,
+            "top": 105.83299118004845,
+            "bottom": 120.83299118004845,
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 2162.8587287104624,
+            "y": 278.90796076642323,
+            "at": {
+              "x": 2162.8587287104624,
+              "y": 278.90796076642323
+            },
+            "left": 2109.5266974604624,
+            "right": 2216.1907599604624,
+            "top": 272.22046076642323,
+            "bottom": 284.22046076642323,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零初态、零源：实际电流为零",
+            "x": 2162.8587287104624,
+            "y": 395.36990571776147,
+            "at": {
+              "x": 2162.8587287104624,
+              "y": 395.36990571776147
+            },
+            "left": 2084.8587287104624,
+            "right": 2240.8587287104624,
+            "top": 387.68240571776147,
+            "bottom": 400.68240571776147,
+            "font": "12px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 2174.9065161192216,
+            "y": 1078.0778588807786,
+            "at": {
+              "x": 2174.9065161192216,
+              "y": 1078.0778588807786
+            },
+            "left": 2121.5744848692216,
+            "right": 2228.2385473692216,
+            "top": 1071.3903588807786,
+            "bottom": 1083.3903588807786,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          }
+        ],
+        "interior": [],
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "|Z|=0.000\\,\\Omega",
+          "u_L+Ri+q/C=u_s",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ]
+      },
+      "direct": {
+        "frame": "3840-actual-zero-direct.png",
+        "state": {
+          "t": 0,
+          "mode": "rlc-ac-resonance",
+          "inductanceH": 0.25,
+          "capacitanceF": 0.1,
+          "resistanceR": 0,
+          "initialChargeC": 0.5,
+          "driveVoltAmpUm": 0,
+          "driveOmega": 6.324555320336758,
+          "chargeQ": 0,
+          "currentI": 0,
+          "energyElectricJ": 0,
+          "energyMagneticJ": 0,
+          "initialEnergyJ": 0,
+          "totalEmEnergyJ": 0,
+          "jouleHeatJ": 0,
+          "sourceWorkJ": 0,
+          "energyResidualJ": 0,
+          "uCapV": 0,
+          "uResV": 0,
+          "uIndV": 0,
+          "uDriveV": 0,
+          "lossPowerW": 0,
+          "drivePowerW": 0,
+          "naturalPeriod": 0.9934588265796102,
+          "dampingRegime": 0,
+          "responseKind": 4,
+          "dampedPeriod": 0.9934588265796102,
+          "impedanceR": 0,
+          "reactanceL": 1.5811388300841895,
+          "reactanceC": 1.5811388300841895,
+          "impedanceMag": 0
+        },
+        "view": {
+          "bounds": {
+            "minX": -3.15,
+            "maxX": 3.15,
+            "minY": -2.46,
+            "maxY": 1.65
+          },
+          "width": 3840,
+          "height": 2160,
+          "scale": 0.8745477920463454,
+          "offsetX": -235.8984375,
+          "offsetY": -204.5505580357143,
+          "safe": {
+            "left": 30,
+            "right": 2954.203125,
+            "top": 90,
+            "bottom": 2028.125
+          },
+          "automatic": true,
+          "stockStory": false
+        },
+        "canvas": {
+          "x": 1,
+          "y": 1,
+          "width": 3840,
+          "height": 2160,
+          "back": [
+            3840,
+            2160
+          ]
+        },
+        "overlays": [
+          {
+            "id": "fullscreen-formula",
+            "left": 2970.203125,
+            "right": 3815,
+            "top": 23,
+            "bottom": 528.5625
+          },
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "right": 837.546875,
+            "top": 23,
+            "bottom": 120.65625
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 1579.9375,
+            "right": 2258.0625,
+            "top": 2042.125,
+            "bottom": 2135
+          }
+        ],
+        "groups": {
+          "circuit": {
+            "left": 134.2716641865079,
+            "top": 340.4780629960318,
+            "right": 1405.9621031746033,
+            "bottom": 1396.819853670635
+          },
+          "right": {
+            "left": 1641.7122023809525,
+            "top": 272.4732266865078,
+            "right": 2824.9963541666666,
+            "bottom": 1337.8823288690476
+          },
+          "ledger": {
+            "left": 222.6779513888889,
+            "top": 1446.6900669642857,
+            "right": 2761.5251736111113,
+            "bottom": 1501.0939360119046
+          },
+          "rail": {
+            "left": 313.351066468254,
+            "top": 1736.844035218254,
+            "right": 2670.852058531746,
+            "bottom": 1886.4546750992063
+          }
+        },
+        "shared": [],
+        "visibleInk": [],
+        "flow": [],
+        "zeroEnergyPaint": [],
+        "qInk": {
+          "s": "q=0.000 C",
+          "x": 608.0386904761905,
+          "y": 739.4397693452381,
+          "at": {
+            "x": 608.0386904761905,
+            "y": 739.4397693452381
+          },
+          "left": 582.5045107886905,
+          "right": 633.6290225074405,
+          "top": 734.4710193452381,
+          "bottom": 744.4710193452381,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 609.0435267857143
+        },
+        "labels": [
+          {
+            "s": "解析响应参考（非时域实测）",
+            "x": 2181.2172371031747,
+            "y": 199.93473462301586,
+            "at": {
+              "x": 2181.2172371031747,
+              "y": 199.93473462301586
+            },
+            "left": 2095.7172371031747,
+            "right": 2257.7172371031747,
+            "top": 191.51285962301586,
+            "bottom": 206.51285962301586,
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 2181.2172371031747,
+            "y": 385.8146205357142,
+            "at": {
+              "x": 2181.2172371031747,
+              "y": 385.8146205357142
+            },
+            "left": 2127.8852058531747,
+            "right": 2234.5492683531747,
+            "top": 379.1271205357142,
+            "bottom": 391.1271205357142,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零初态、零源：实际电流为零",
+            "x": 2181.2172371031747,
+            "y": 517.2906374007937,
+            "at": {
+              "x": 2181.2172371031747,
+              "y": 517.2906374007937
+            },
+            "left": 2103.2172371031747,
+            "right": 2259.2172371031747,
+            "top": 509.6031374007937,
+            "bottom": 522.6031374007937,
+            "font": "12px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "X_L=1.58",
+            "x": 1732.3853174603175,
+            "y": 848.2475074404762,
+            "at": {
+              "x": 1732.3853174603175,
+              "y": 848.2475074404762
+            },
+            "left": 1706.5278955853175,
+            "right": 1758.5689112103175,
+            "top": 842.5600074404762,
+            "bottom": 854.5600074404762,
+            "font": "12px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "X_C=1.58",
+            "x": 1732.3853174603175,
+            "y": 1129.334164186508,
+            "at": {
+              "x": 1732.3853174603175,
+              "y": 1129.334164186508
+            },
+            "left": 1705.5318018353175,
+            "right": 1759.5650049603175,
+            "top": 1123.646664186508,
+            "bottom": 1135.646664186508,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "R=0.00 Ω",
+            "x": 2462.3038938492064,
+            "y": 875.4494419642857,
+            "at": {
+              "x": 2462.303893849206,
+              "y": 875.4494419642857
+            },
+            "left": 2436.636901661706,
+            "right": 2488.000182911706,
+            "top": 869.7619419642857,
+            "bottom": 878.7619419642857,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "|Z|=0.000 Ω",
+            "x": 2462.3038938492064,
+            "y": 1088.5312624007936,
+            "at": {
+              "x": 2462.303893849206,
+              "y": 1088.5312624007936
+            },
+            "left": 2431.850768849206,
+            "right": 2493.786315724206,
+            "top": 1082.8437624007936,
+            "bottom": 1094.8437624007936,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 2194.8182043650795,
+            "y": 1288.0121155753968,
+            "at": {
+              "x": 2194.8182043650795,
+              "y": 1288.0121155753968
+            },
+            "left": 2141.4861731150795,
+            "right": 2248.1502356150795,
+            "top": 1281.3246155753968,
+            "bottom": 1293.3246155753968,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "串联 RLC · 有向瞬时量",
+            "x": 789.3849206349206,
+            "y": 145.53086557539677,
+            "at": {
+              "x": 789.3849206349206,
+              "y": 145.53086557539677
+            },
+            "left": 734.4664636036706,
+            "right": 845.3033776661706,
+            "top": 138.56211557539677,
+            "bottom": 150.56211557539677,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 1289.0918898809525
+          },
+          {
+            "s": "R=0 · 理想导线",
+            "x": 789.3849206349206,
+            "y": 299.67516121031747,
+            "at": {
+              "x": 789.3849206349206,
+              "y": 299.67516121031747
+            },
+            "left": 752.2545495411706,
+            "right": 826.5152917286706,
+            "top": 292.70641121031747,
+            "bottom": 304.70641121031747,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 1039.7408234126983
+          },
+          {
+            "s": "u源=0.000 V",
+            "x": 789.3849206349206,
+            "y": 1365.0842633928573,
+            "at": {
+              "x": 789.3849206349206,
+              "y": 1365.0842633928573
+            },
+            "left": 758.6542077442956,
+            "right": 820.7787194630456,
+            "top": 1359.1155133928573,
+            "bottom": 1370.1155133928573,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 1221.0870535714287
+          },
+          {
+            "s": "i=0.000 A",
+            "x": 567.2357886904762,
+            "y": 612.497408234127,
+            "at": {
+              "x": 567.2357886904762,
+              "y": 612.497408234127
+            },
+            "left": 543.8419898623512,
+            "right": 591.2926734561012,
+            "top": 607.528658234127,
+            "bottom": 615.528658234127,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 586.375248015873
+          },
+          {
+            "s": "q=0.000 C",
+            "x": 608.0386904761905,
+            "y": 739.4397693452381,
+            "at": {
+              "x": 608.0386904761905,
+              "y": 739.4397693452381
+            },
+            "left": 582.5045107886905,
+            "right": 633.6290225074405,
+            "top": 734.4710193452381,
+            "bottom": 744.4710193452381,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 609.0435267857143
+          },
+          {
+            "s": "uC=0.000 V",
+            "x": 608.0386904761905,
+            "y": 866.3821304563492,
+            "at": {
+              "x": 608.0386904761905,
+              "y": 866.3821304563492
+            },
+            "left": 578.8360537574405,
+            "right": 637.9044131324405,
+            "top": 861.4133804563492,
+            "bottom": 869.4133804563492,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 609.0435267857143
+          },
+          {
+            "s": "uL=0.000 V",
+            "x": 1029.668675595238,
+            "y": 952.521589781746,
+            "at": {
+              "x": 1029.668675595238,
+              "y": 952.521589781746
+            },
+            "left": 1001.379124813988,
+            "right": 1058.621312313988,
+            "top": 947.552839781746,
+            "bottom": 955.552839781746,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 518.3704117063492
+          },
+          {
+            "s": "C=0.10 F",
+            "x": 621.6396577380953,
+            "y": 1070.3966393849207,
+            "at": {
+              "x": 621.6396577380953,
+              "y": 1070.3966393849207
+            },
+            "left": 598.8635346912203,
+            "right": 644.6965425037203,
+            "top": 1065.4278893849207,
+            "bottom": 1073.4278893849207,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 563.7069692460318
+          },
+          {
+            "s": "L=0.25 H",
+            "x": 1061.404265873016,
+            "y": 1070.3966393849207,
+            "at": {
+              "x": 1061.404265873016,
+              "y": 1070.3966393849207
+            },
+            "left": 1038.928924076141,
+            "right": 1083.935760013641,
+            "top": 1065.4278893849207,
+            "bottom": 1073.4278893849207,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 441.2982638888889
+          },
+          {
+            "s": "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+            "x": 1492.1015625,
+            "y": 1641.6372643849206,
+            "at": {
+              "x": 1492.1015625,
+              "y": 1641.6372643849206
+            },
+            "left": 1364.771728515625,
+            "right": 1618.931396484375,
+            "top": 1634.6685143849206,
+            "bottom": 1646.6685143849206,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 2535.847222222222
+          },
+          {
+            "s": "ω=6.32 rad/s",
+            "x": 682.5464914679849,
+            "y": 1754.9786582341271,
+            "at": {
+              "x": 682.5464914679849,
+              "y": 1754.9786582341271
+            },
+            "left": 650.5804270148599,
+            "right": 715.0125559211099,
+            "top": 1750.0099082341271,
+            "bottom": 1758.0099082341271,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 903.7311507936508
+          }
+        ],
+        "zeroTheory": [
+          {
+            "s": "解析响应参考（非时域实测）",
+            "x": 2181.2172371031747,
+            "y": 199.93473462301586,
+            "at": {
+              "x": 2181.2172371031747,
+              "y": 199.93473462301586
+            },
+            "left": 2095.7172371031747,
+            "right": 2257.7172371031747,
+            "top": 191.51285962301586,
+            "bottom": 206.51285962301586,
+            "font": "bold 13px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 2181.2172371031747,
+            "y": 385.8146205357142,
+            "at": {
+              "x": 2181.2172371031747,
+              "y": 385.8146205357142
+            },
+            "left": 2127.8852058531747,
+            "right": 2234.5492683531747,
+            "top": 379.1271205357142,
+            "bottom": 391.1271205357142,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零初态、零源：实际电流为零",
+            "x": 2181.2172371031747,
+            "y": 517.2906374007937,
+            "at": {
+              "x": 2181.2172371031747,
+              "y": 517.2906374007937
+            },
+            "left": 2103.2172371031747,
+            "right": 2259.2172371031747,
+            "top": 509.6031374007937,
+            "bottom": 522.6031374007937,
+            "font": "12px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "零驱动 · 退化无激发",
+            "x": 2194.8182043650795,
+            "y": 1288.0121155753968,
+            "at": {
+              "x": 2194.8182043650795,
+              "y": 1288.0121155753968
+            },
+            "left": 2141.4861731150795,
+            "right": 2248.1502356150795,
+            "top": 1281.3246155753968,
+            "bottom": 1293.3246155753968,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          }
+        ],
+        "interior": [],
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "u_L+Ri+q/C=u_s",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "|Z|=0.000\\,\\Omega",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ]
+      },
+      "story": {
+        "caption": "零初态零驱动 · 无激发",
+        "png": "3840-actual-zero-generated-ninth.png",
+        "progress": "9/9",
+        "actual": {
+          "frame": "3840-actual-zero-generated-ninth.png",
+          "state": {
+            "t": 0,
+            "mode": "rlc-ac-resonance",
+            "inductanceH": 0.25,
+            "capacitanceF": 0.1,
+            "resistanceR": 0,
+            "initialChargeC": 0.5,
+            "driveVoltAmpUm": 0,
+            "driveOmega": 6.324555320336758,
+            "chargeQ": 0,
+            "currentI": 0,
+            "energyElectricJ": 0,
+            "energyMagneticJ": 0,
+            "initialEnergyJ": 0,
+            "totalEmEnergyJ": 0,
+            "jouleHeatJ": 0,
+            "sourceWorkJ": 0,
+            "energyResidualJ": 0,
+            "uCapV": 0,
+            "uResV": 0,
+            "uIndV": 0,
+            "uDriveV": 0,
+            "lossPowerW": 0,
+            "drivePowerW": 0,
+            "naturalPeriod": 0.9934588265796102,
+            "dampingRegime": 0,
+            "responseKind": 4,
+            "dampedPeriod": 0.9934588265796102,
+            "impedanceR": 0,
+            "reactanceL": 1.5811388300841895,
+            "reactanceC": 1.5811388300841895,
+            "impedanceMag": 0
+          },
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 3840,
+            "height": 1968,
+            "scale": 0.9663950045826494,
+            "offsetX": 192,
+            "offsetY": -184.86131386861314,
+            "safe": {
+              "left": 30,
+              "right": 2954.203125,
+              "top": 121.65625,
+              "bottom": 1952
+            },
+            "automatic": false,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 1,
+            "y": 1,
+            "width": 3840,
+            "height": 1968,
+            "back": [
+              3840,
+              1968
+            ]
+          },
+          "overlays": [
+            {
+              "id": "fullscreen-formula",
+              "left": 2970.203125,
+              "right": 3815,
+              "top": 23,
+              "bottom": 528.5625
+            },
+            {
+              "id": "fullscreen-title",
+              "left": 67,
+              "right": 837.546875,
+              "top": 23,
+              "bottom": 120.65625
+            },
+            {
+              "id": "fullscreen-controls",
+              "left": 1579.9375,
+              "right": 2258.0625,
+              "top": 2062.125,
+              "bottom": 2155
+            },
+            {
+              "id": "story-hud",
+              "left": 1743.171875,
+              "right": 2094.8125,
+              "top": 1971.359375,
+              "bottom": 2058.125
+            }
+          ],
+          "groups": {
+            "circuit": {
+              "left": 552.9391727493914,
+              "top": 260.53041362530405,
+              "right": 1833.2749391727493,
+              "bottom": 1324.0535279805354
+            },
+            "right": {
+              "left": 2070.6277372262775,
+              "top": 192.0632603406325,
+              "right": 3261.956204379562,
+              "bottom": 1264.7153284671533
+            },
+            "ledger": {
+              "left": 641.9464720194646,
+              "top": 1374.2627737226278,
+              "right": 3198.0535279805354,
+              "bottom": 1429.036496350365
+            },
+            "rail": {
+              "left": 733.2360097323599,
+              "top": 1666.389294403893,
+              "right": 3106.76399026764,
+              "bottom": 1817.0170316301705
+            }
+          },
+          "shared": [
+            [
+              "right",
+              "fullscreen-formula"
+            ]
+          ],
+          "visibleInk": [],
+          "flow": [],
+          "zeroEnergyPaint": [],
+          "qInk": {
+            "s": "q=0.000 C",
+            "x": 1029.92700729927,
+            "y": 662.2043795620438,
+            "at": {
+              "x": 1029.92700729927,
+              "y": 662.2043795620438
+            },
+            "left": 1004.3928276117699,
+            "right": 1055.51733933052,
+            "top": 657.2356295620438,
+            "bottom": 667.2356295620438,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 613.2043795620439
+          },
+          "labels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 2613.800486618005,
+              "y": 119.03163017031625,
+              "at": {
+                "x": 2613.800486618005,
+                "y": 119.03163017031625
+              },
+              "left": 2528.300486618005,
+              "right": 2690.300486618005,
+              "top": 110.60975517031625,
+              "bottom": 125.60975517031625,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "x": 2613.800486618005,
+              "y": 306.17518248175173,
+              "at": {
+                "x": 2613.800486618005,
+                "y": 306.17518248175173
+              },
+              "left": 2560.468455368005,
+              "right": 2667.132517868005,
+              "top": 299.48768248175173,
+              "bottom": 311.48768248175173,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零初态、零源：实际电流为零",
+              "x": 2613.800486618005,
+              "y": 438.54501216545003,
+              "at": {
+                "x": 2613.800486618005,
+                "y": 438.54501216545003
+              },
+              "left": 2535.800486618005,
+              "right": 2691.800486618005,
+              "top": 430.85751216545003,
+              "bottom": 443.85751216545003,
+              "font": "12px sans-serif",
+              "color": "#94a3b8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.58",
+              "x": 2161.917274939173,
+              "y": 771.7518248175182,
+              "at": {
+                "x": 2161.917274939173,
+                "y": 771.7518248175182
+              },
+              "left": 2136.059853064173,
+              "right": 2188.100868689173,
+              "top": 766.0643248175182,
+              "bottom": 778.0643248175182,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=1.58",
+              "x": 2161.917274939173,
+              "y": 1054.749391727494,
+              "at": {
+                "x": 2161.917274939173,
+                "y": 1054.749391727494
+              },
+              "left": 2135.063759314173,
+              "right": 2189.096962439173,
+              "top": 1049.061891727494,
+              "bottom": 1061.061891727494,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=0.00 Ω",
+              "x": 2896.7980535279808,
+              "y": 799.1386861313869,
+              "at": {
+                "x": 2896.7980535279808,
+                "y": 799.1386861313869
+              },
+              "left": 2871.1310613404808,
+              "right": 2922.4943425904808,
+              "top": 793.4511861313869,
+              "bottom": 802.4511861313869,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=0.000 Ω",
+              "x": 2896.7980535279808,
+              "y": 1013.669099756691,
+              "at": {
+                "x": 2896.7980535279808,
+                "y": 1013.669099756691
+              },
+              "left": 2866.3449285279808,
+              "right": 2928.2804754029808,
+              "top": 1007.981599756691,
+              "bottom": 1019.981599756691,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "x": 2627.493917274939,
+              "y": 1214.5060827250609,
+              "at": {
+                "x": 2627.493917274939,
+                "y": 1214.5060827250609
+              },
+              "left": 2574.161886024939,
+              "right": 2680.825948524939,
+              "top": 1207.8185827250609,
+              "bottom": 1219.8185827250609,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 1212.5060827250609,
+              "y": 64.25790754257889,
+              "at": {
+                "x": 1212.5060827250609,
+                "y": 64.25790754257889
+              },
+              "left": 1157.5876256938109,
+              "right": 1268.4245397563109,
+              "top": 57.28915754257889,
+              "bottom": 69.28915754257889,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 1297.8759124087594
+            },
+            {
+              "s": "R=0 · 理想导线",
+              "x": 1212.5060827250609,
+              "y": 219.45012165450112,
+              "at": {
+                "x": 1212.5060827250609,
+                "y": 219.45012165450112
+              },
+              "left": 1175.3757116313109,
+              "right": 1249.6364538188109,
+              "top": 212.48137165450112,
+              "bottom": 224.48137165450112,
+              "font": "11px sans-serif",
+              "color": "#94a3b8",
+              "factor": 1,
+              "maxWidth": 1046.829683698297
+            },
+            {
+              "s": "u源=0.000 V",
+              "x": 1212.5060827250609,
+              "y": 1292.102189781022,
+              "at": {
+                "x": 1212.5060827250609,
+                "y": 1292.102189781022
+              },
+              "left": 1181.7753698344359,
+              "right": 1243.8998815531859,
+              "top": 1286.133439781022,
+              "bottom": 1297.133439781022,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 1229.4087591240877
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 988.846715328467,
+              "y": 534.3990267639903,
+              "at": {
+                "x": 988.846715328467,
+                "y": 534.3990267639903
+              },
+              "left": 965.452916500342,
+              "right": 1012.903600094092,
+              "top": 529.4302767639903,
+              "bottom": 537.4302767639903,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 590.38199513382
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 1029.92700729927,
+              "y": 662.2043795620438,
+              "at": {
+                "x": 1029.92700729927,
+                "y": 662.2043795620438
+              },
+              "left": 1004.3928276117699,
+              "right": 1055.51733933052,
+              "top": 657.2356295620438,
+              "bottom": 667.2356295620438,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 613.2043795620439
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 1029.92700729927,
+              "y": 790.0097323600974,
+              "at": {
+                "x": 1029.92700729927,
+                "y": 790.0097323600975
+              },
+              "left": 1000.7243705805199,
+              "right": 1059.79272995552,
+              "top": 785.0409823600975,
+              "bottom": 793.0409823600975,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 613.2043795620439
+            },
+            {
+              "s": "uL=0.000 V",
+              "x": 1454.4233576642334,
+              "y": 876.7347931873479,
+              "at": {
+                "x": 1454.4233576642334,
+                "y": 876.7347931873479
+              },
+              "left": 1426.1338068829834,
+              "right": 1483.3759943829834,
+              "top": 871.7660431873479,
+              "bottom": 879.7660431873479,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 521.9148418491485
+            },
+            {
+              "s": "C=0.10 F",
+              "x": 1043.6204379562043,
+              "y": 995.4111922141119,
+              "at": {
+                "x": 1043.6204379562043,
+                "y": 995.4111922141119
+              },
+              "left": 1020.8443149093293,
+              "right": 1066.6773227218293,
+              "top": 990.4424422141119,
+              "bottom": 998.4424422141119,
+              "font": "11px sans-serif",
+              "color": "#94a3b8",
+              "factor": 1,
+              "maxWidth": 567.5596107055962
+            },
+            {
+              "s": "L=0.25 H",
+              "x": 1486.3746958637469,
+              "y": 995.4111922141119,
+              "at": {
+                "x": 1486.3746958637469,
+                "y": 995.4111922141119
+              },
+              "left": 1463.8993540668719,
+              "right": 1508.9061900043719,
+              "top": 990.4424422141119,
+              "bottom": 998.4424422141119,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 444.3187347931874
+            },
+            {
+              "s": "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+              "x": 1920,
+              "y": 1570.5352798053527,
+              "at": {
+                "x": 1920,
+                "y": 1570.5352798053527
+              },
+              "left": 1792.670166015625,
+              "right": 2046.829833984375,
+              "top": 1563.5665298053527,
+              "bottom": 1575.5665298053527,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 2553.1070559610707
+            },
+            {
+              "s": "ω=6.32 rad/s",
+              "x": 1104.941334341986,
+              "y": 1684.6472019464723,
+              "at": {
+                "x": 1104.941334341986,
+                "y": 1684.6472019464723
+              },
+              "left": 1072.975269888861,
+              "right": 1137.407398795111,
+              "top": 1679.6784519464723,
+              "bottom": 1687.6784519464723,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 909.8953771289539
+            }
+          ],
+          "zeroTheory": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 2613.800486618005,
+              "y": 119.03163017031625,
+              "at": {
+                "x": 2613.800486618005,
+                "y": 119.03163017031625
+              },
+              "left": 2528.300486618005,
+              "right": 2690.300486618005,
+              "top": 110.60975517031625,
+              "bottom": 125.60975517031625,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "x": 2613.800486618005,
+              "y": 306.17518248175173,
+              "at": {
+                "x": 2613.800486618005,
+                "y": 306.17518248175173
+              },
+              "left": 2560.468455368005,
+              "right": 2667.132517868005,
+              "top": 299.48768248175173,
+              "bottom": 311.48768248175173,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零初态、零源：实际电流为零",
+              "x": 2613.800486618005,
+              "y": 438.54501216545003,
+              "at": {
+                "x": 2613.800486618005,
+                "y": 438.54501216545003
+              },
+              "left": 2535.800486618005,
+              "right": 2691.800486618005,
+              "top": 430.85751216545003,
+              "bottom": 443.85751216545003,
+              "font": "12px sans-serif",
+              "color": "#94a3b8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "零驱动 · 退化无激发",
+              "x": 2627.493917274939,
+              "y": 1214.5060827250609,
+              "at": {
+                "x": 2627.493917274939,
+                "y": 1214.5060827250609
+              },
+              "left": 2574.161886024939,
+              "right": 2680.825948524939,
+              "top": 1207.8185827250609,
+              "bottom": 1219.8185827250609,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            }
+          ],
+          "interior": []
+        },
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "u_L+Ri+q/C=u_s",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "|Z|=0.000\\,\\Omega",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ],
+        "exitSame": true
+      }
+    },
+    "zeroMotionHeld": {
+      "frame": "02-zero-native-after-actual-advance.png",
+      "state": {
+        "t": 0.529166666666666,
+        "mode": "rlc-ac-resonance",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.324555320336758,
+        "chargeQ": 0,
+        "currentI": 0,
+        "energyElectricJ": 0,
+        "energyMagneticJ": 0,
+        "initialEnergyJ": 0,
+        "totalEmEnergyJ": 0,
+        "jouleHeatJ": 0,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 0,
+        "uCapV": 0,
+        "uResV": 0,
+        "uIndV": 0,
+        "uDriveV": 0,
+        "lossPowerW": 0,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 0,
+        "responseKind": 4,
+        "dampedPeriod": 0.9934588265796102,
+        "impedanceR": 0,
+        "reactanceL": 1.5811388300841895,
+        "reactanceC": 1.5811388300841895,
+        "impedanceMag": 0
+      },
+      "view": {
+        "bounds": {
+          "minX": -3.15,
+          "maxX": 3.15,
+          "minY": -2.46,
+          "maxY": 1.65
+        },
+        "width": 1232,
+        "height": 672,
+        "scale": 0.6441774804001082,
+        "offsetX": -73.89999999999998,
+        "offsetY": -114.57664233576642,
+        "safe": {
+          "left": 30,
+          "right": 931,
+          "top": 28,
+          "bottom": 499
+        },
+        "automatic": true,
+        "stockStory": false
+      },
+      "canvas": {
+        "x": 49,
+        "y": 49,
+        "width": 1232,
+        "height": 672,
+        "back": [
+          1232,
+          672
+        ]
+      },
+      "overlays": [
+        {
+          "id": "right-control-panel",
+          "left": 947,
+          "right": 1219,
+          "top": 21,
+          "bottom": 659
+        },
+        {
+          "id": "floating-scope-dock",
+          "left": 410,
+          "right": 820,
+          "top": 513,
+          "bottom": 659
+        }
+      ],
+      "groups": {
+        "circuit": {
+          "left": 169.34063260340628,
+          "top": 98.82968369829682,
+          "right": 460.7603406326034,
+          "bottom": 340.90024330900246
+        },
+        "right": {
+          "left": 514.7846715328467,
+          "top": 83.24574209245739,
+          "right": 785.9452554744526,
+          "bottom": 327.39416058394164
+        },
+        "ledger": {
+          "left": 189.59975669099754,
+          "top": 352.3284671532847,
+          "right": 771.4002433090025,
+          "bottom": 364.79562043795625
+        },
+        "rail": {
+          "left": 210.3783454987834,
+          "top": 418.81995133819953,
+          "right": 750.6216545012167,
+          "bottom": 453.1046228710463
+        }
+      },
+      "shared": [],
+      "visibleInk": [],
+      "flow": [],
+      "zeroEnergyPaint": [],
+      "qInk": {
+        "s": "q=0.000 C",
+        "x": 277.90875912408757,
+        "y": 190.25547445255475,
+        "at": {
+          "x": 277.90875912408757,
+          "y": 190.25547445255475
+        },
+        "left": 252.37457943658757,
+        "right": 303.49909115533757,
+        "top": 185.28672445255475,
+        "bottom": 195.28672445255475,
+        "font": "11px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": 137.25547445255478
+      },
+      "labels": [
+        {
+          "s": "解析响应参考（非时域实测）",
+          "x": 638.4172749391728,
+          "y": 66.62287104622868,
+          "at": {
+            "x": 638.4172749391728,
+            "y": 66.62287104622868
+          },
+          "left": 552.9172749391728,
+          "right": 714.9172749391728,
+          "top": 58.20099604622868,
+          "bottom": 73.20099604622868,
+          "font": "bold 13px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "零驱动 · 退化无激发",
+          "x": 638.4172749391728,
+          "y": 109.21897810218975,
+          "at": {
+            "x": 638.4172749391728,
+            "y": 109.21897810218975
+          },
+          "left": 585.0852436891728,
+          "right": 691.7493061891728,
+          "top": 102.53147810218975,
+          "bottom": 114.53147810218975,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "零初态、零源：实际电流为零",
+          "x": 638.4172749391728,
+          "y": 139.3479318734793,
+          "at": {
+            "x": 638.4172749391728,
+            "y": 139.3479318734793
+          },
+          "left": 560.4172749391728,
+          "right": 716.4172749391728,
+          "top": 131.6604318734793,
+          "bottom": 144.6604318734793,
+          "font": "12px sans-serif",
+          "color": "#94a3b8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "X_L=1.58",
+          "x": 535.5632603406326,
+          "y": 215.1897810218978,
+          "at": {
+            "x": 535.5632603406326,
+            "y": 215.1897810218978
+          },
+          "left": 509.7058384656326,
+          "right": 561.7468540906326,
+          "top": 209.5022810218978,
+          "bottom": 221.5022810218978,
+          "font": "12px sans-serif",
+          "color": "#4ade80",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "X_C=1.58",
+          "x": 535.5632603406326,
+          "y": 279.6034063260341,
+          "at": {
+            "x": 535.5632603406326,
+            "y": 279.6034063260341
+          },
+          "left": 508.7097447156326,
+          "right": 562.7429478406326,
+          "top": 273.9159063260341,
+          "bottom": 285.9159063260341,
+          "font": "12px sans-serif",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "R=0.00 Ω",
+          "x": 702.8309002433091,
+          "y": 221.42335766423358,
+          "at": {
+            "x": 702.8309002433091,
+            "y": 221.42335766423358
+          },
+          "left": 677.1639080558091,
+          "right": 728.5271893058091,
+          "top": 215.73585766423358,
+          "bottom": 224.73585766423358,
+          "font": "12px sans-serif",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "|Z|=0.000 Ω",
+          "x": 702.8309002433091,
+          "y": 270.25304136253044,
+          "at": {
+            "x": 702.8309002433091,
+            "y": 270.25304136253044
+          },
+          "left": 672.3777752433091,
+          "right": 734.3133221183091,
+          "top": 264.56554136253044,
+          "bottom": 276.56554136253044,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "零驱动 · 退化无激发",
+          "x": 641.5340632603406,
+          "y": 315.96593673965936,
+          "at": {
+            "x": 641.5340632603406,
+            "y": 315.96593673965936
+          },
+          "left": 588.2020320103406,
+          "right": 694.8660945103406,
+          "top": 309.27843673965936,
+          "bottom": 321.27843673965936,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "串联 RLC · 有向瞬时量",
+          "x": 319.46593673965936,
+          "y": 54.15571776155713,
+          "at": {
+            "x": 319.46593673965936,
+            "y": 54.15571776155713
+          },
+          "left": 264.54747970840936,
+          "right": 375.38439377090936,
+          "top": 47.18696776155713,
+          "bottom": 59.18696776155713,
+          "font": "11px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": 293.09489051094897
+        },
+        {
+          "s": "R=0 · 理想导线",
+          "x": 319.46593673965936,
+          "y": 89.47931873479317,
+          "at": {
+            "x": 319.46593673965936,
+            "y": 89.47931873479317
+          },
+          "left": 282.33556564590936,
+          "right": 356.59630783340936,
+          "top": 82.51056873479317,
+          "bottom": 94.51056873479317,
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "factor": 1,
+          "maxWidth": 235.95377128953774
+        },
+        {
+          "s": "u源=0.000 V",
+          "x": 319.46593673965936,
+          "y": 333.6277372262774,
+          "at": {
+            "x": 319.46593673965936,
+            "y": 333.6277372262774
+          },
+          "left": 288.73522384903436,
+          "right": 350.85973556778436,
+          "top": 327.6589872262774,
+          "bottom": 338.6589872262774,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 277.51094890510956
+        },
+        {
+          "s": "i=0.000 A",
+          "x": 268.55839416058393,
+          "y": 161.1654501216545,
+          "at": {
+            "x": 268.55839416058393,
+            "y": 161.1654501216545
+          },
+          "left": 245.16459533245893,
+          "right": 292.61527892620893,
+          "top": 156.1967001216545,
+          "bottom": 164.1967001216545,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 132.0608272506083
+        },
+        {
+          "s": "q=0.000 C",
+          "x": 277.90875912408757,
+          "y": 190.25547445255475,
+          "at": {
+            "x": 277.90875912408757,
+            "y": 190.25547445255475
+          },
+          "left": 252.37457943658757,
+          "right": 303.49909115533757,
+          "top": 185.28672445255475,
+          "bottom": 195.28672445255475,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 137.25547445255478
+        },
+        {
+          "s": "uC=0.000 V",
+          "x": 277.90875912408757,
+          "y": 219.34549878345499,
+          "at": {
+            "x": 277.90875912408757,
+            "y": 219.345498783455
+          },
+          "left": 248.70612240533757,
+          "right": 307.77448178033757,
+          "top": 214.376748783455,
+          "bottom": 222.376748783455,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 137.25547445255478
+        },
+        {
+          "s": "uL=0.000 V",
+          "x": 374.52919708029196,
+          "y": 239.08515815085158,
+          "at": {
+            "x": 374.52919708029196,
+            "y": 239.0851581508516
+          },
+          "left": 346.23964629904196,
+          "right": 403.48183379904196,
+          "top": 234.1164081508516,
+          "bottom": 242.1164081508516,
+          "font": "11px sans-serif",
+          "color": "#4ade80",
+          "factor": 1,
+          "maxWidth": 116.47688564476887
+        },
+        {
+          "s": "C=0.10 F",
+          "x": 281.0255474452555,
+          "y": 266.09732360097325,
+          "at": {
+            "x": 281.0255474452555,
+            "y": 266.09732360097325
+          },
+          "left": 258.2494243983805,
+          "right": 304.0824322108805,
+          "top": 261.12857360097325,
+          "bottom": 269.12857360097325,
+          "font": "11px sans-serif",
+          "color": "#94a3b8",
+          "factor": 1,
+          "maxWidth": 126.86618004866182
+        },
+        {
+          "s": "L=0.25 H",
+          "x": 381.801703163017,
+          "y": 266.09732360097325,
+          "at": {
+            "x": 381.801703163017,
+            "y": 266.09732360097325
+          },
+          "left": 359.326361366142,
+          "right": 404.333197303642,
+          "top": 261.12857360097325,
+          "bottom": 269.12857360097325,
+          "font": "11px sans-serif",
+          "color": "#4ade80",
+          "factor": 1,
+          "maxWidth": 98.81508515815086
+        },
+        {
+          "s": "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+          "x": 480.5,
+          "y": 397.0024330900244,
+          "at": {
+            "x": 480.5,
+            "y": 397.0024330900244
+          },
+          "left": 353.170166015625,
+          "right": 607.329833984375,
+          "top": 390.0336830900244,
+          "bottom": 402.0336830900244,
+          "font": "11px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": 578.8004866180049
+        },
+        {
+          "s": "ω=6.32 rad/s",
+          "x": 294.982915652467,
+          "y": 422.9756690997567,
+          "at": {
+            "x": 294.982915652467,
+            "y": 422.9756690997568
+          },
+          "left": 263.016851199342,
+          "right": 327.448980105592,
+          "top": 418.0069190997568,
+          "bottom": 426.0069190997568,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 204.7858880778589
+        }
+      ],
+      "zeroTheory": [
+        {
+          "s": "解析响应参考（非时域实测）",
+          "x": 638.4172749391728,
+          "y": 66.62287104622868,
+          "at": {
+            "x": 638.4172749391728,
+            "y": 66.62287104622868
+          },
+          "left": 552.9172749391728,
+          "right": 714.9172749391728,
+          "top": 58.20099604622868,
+          "bottom": 73.20099604622868,
+          "font": "bold 13px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "零驱动 · 退化无激发",
+          "x": 638.4172749391728,
+          "y": 109.21897810218975,
+          "at": {
+            "x": 638.4172749391728,
+            "y": 109.21897810218975
+          },
+          "left": 585.0852436891728,
+          "right": 691.7493061891728,
+          "top": 102.53147810218975,
+          "bottom": 114.53147810218975,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "零初态、零源：实际电流为零",
+          "x": 638.4172749391728,
+          "y": 139.3479318734793,
+          "at": {
+            "x": 638.4172749391728,
+            "y": 139.3479318734793
+          },
+          "left": 560.4172749391728,
+          "right": 716.4172749391728,
+          "top": 131.6604318734793,
+          "bottom": 144.6604318734793,
+          "font": "12px sans-serif",
+          "color": "#94a3b8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "零驱动 · 退化无激发",
+          "x": 641.5340632603406,
+          "y": 315.96593673965936,
+          "at": {
+            "x": 641.5340632603406,
+            "y": 315.96593673965936
+          },
+          "left": 588.2020320103406,
+          "right": 694.8660945103406,
+          "top": 309.27843673965936,
+          "bottom": 321.27843673965936,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": null
+        }
+      ],
+      "interior": []
+    }
+  },
+  "distIndex": "8ffb199941f096c3c63e2a3a01d330f6b1fe8022265f76ed3865a4d443b2cd01",
+  "browser": "159.0.8154.6",
+  "motion": {
+    "before": "b9f0a6a71190a18b0c16186b700092b0e6bd1362f1b31341de104439a2502e1d",
+    "init": "01-zero-real-paused-start.png",
+    "start": {
+      "t": 0,
+      "mode": "rlc-ac-resonance",
+      "inductanceH": 0.25,
+      "capacitanceF": 0.1,
+      "resistanceR": 0,
+      "initialChargeC": 0.5,
+      "driveVoltAmpUm": 0,
+      "driveOmega": 6.324555320336758,
+      "chargeQ": 0,
+      "currentI": 0,
+      "energyElectricJ": 0,
+      "energyMagneticJ": 0,
+      "initialEnergyJ": 0,
+      "totalEmEnergyJ": 0,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 0,
+      "energyResidualJ": 0,
+      "uCapV": 0,
+      "uResV": 0,
+      "uIndV": 0,
+      "uDriveV": 0,
+      "lossPowerW": 0,
+      "drivePowerW": 0,
+      "naturalPeriod": 0.9934588265796102,
+      "dampingRegime": 0,
+      "responseKind": 4,
+      "dampedPeriod": 0.9934588265796102,
+      "impedanceR": 0,
+      "reactanceL": 1.5811388300841895,
+      "reactanceC": 1.5811388300841895,
+      "impedanceMag": 0
+    },
+    "held": {
+      "after": "b9f0a6a71190a18b0c16186b700092b0e6bd1362f1b31341de104439a2502e1d",
+      "png": "02-zero-native-after-actual-advance.png",
+      "s": {
+        "t": 0.529166666666666,
+        "mode": "rlc-ac-resonance",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.324555320336758,
+        "chargeQ": 0,
+        "currentI": 0,
+        "energyElectricJ": 0,
+        "energyMagneticJ": 0,
+        "initialEnergyJ": 0,
+        "totalEmEnergyJ": 0,
+        "jouleHeatJ": 0,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 0,
+        "uCapV": 0,
+        "uResV": 0,
+        "uIndV": 0,
+        "uDriveV": 0,
+        "lossPowerW": 0,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 0,
+        "responseKind": 4,
+        "dampedPeriod": 0.9934588265796102,
+        "impedanceR": 0,
+        "reactanceL": 1.5811388300841895,
+        "reactanceC": 1.5811388300841895,
+        "impedanceMag": 0
+      },
+      "time": {
+        "t": 0.529166666666666,
+        "readout": "0.529166666666666",
+        "plot": "0.529166666666666",
+        "n": "33",
+        "title": "零驱动 · 退化无激发",
+        "measurement": {
+          "chargeQ": "0.000 C",
+          "currentI": "0.000 A",
+          "energyElectricJ": "0.000 J",
+          "energyMagneticJ": "0.000 J",
+          "sourceWorkJ": "0.000 J",
+          "jouleHeatJ": "0.000 J",
+          "uDriveV": "0.000 V",
+          "measuredPeriod": "—",
+          "naturalPeriod": "0.993 s",
+          "referenceCurrentPeak": null
+        }
+      },
+      "n": 28,
+      "t0": 0,
+      "t1": 0.44583333333333297,
+      "clicks": [
+        {
+          "trust": true,
+          "wall": 937.6000000000058
+        },
+        {
+          "trust": true,
+          "wall": 1499.8000000000175
+        }
+      ],
+      "maxGap": 0.020833333333333398,
+      "readout": {
+        "exact": 5,
+        "maxLag": 0.08750000000000013,
+        "missing": 0
+      },
+      "plot": {
+        "exact": 3,
+        "maxLag": 0.0625000000000002,
+        "missing": 0
+      },
+      "stable": {
+        "t": 0.529166666666666,
+        "readout": "0.529166666666666",
+        "plot": "0.529166666666666",
+        "n": "33",
+        "title": "零驱动 · 退化无激发",
+        "measurement": {
+          "chargeQ": "0.000 C",
+          "currentI": "0.000 A",
+          "energyElectricJ": "0.000 J",
+          "energyMagneticJ": "0.000 J",
+          "sourceWorkJ": "0.000 J",
+          "jouleHeatJ": "0.000 J",
+          "uDriveV": "0.000 V",
+          "measuredPeriod": "—",
+          "naturalPeriod": "0.993 s",
+          "referenceCurrentPeak": null
+        }
+      }
+    },
+    "formula": [
+      "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+      "|Z|=0.000\\,\\Omega",
+      "u_L+Ri+q/C=u_s",
+      "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+      "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+      "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+    ]
+  },
+  "axes": {
+    "separate": {
+      "png": "03-zero-separate-actual-axes.png",
+      "n": "33",
+      "time": {
+        "t": 0.529166666666666,
+        "readout": "0.529166666666666",
+        "plot": "0.529166666666666",
+        "n": "33",
+        "title": "零驱动 · 退化无激发",
+        "measurement": {
+          "chargeQ": "0.000 C",
+          "currentI": "0.000 A",
+          "energyElectricJ": "0.000 J",
+          "energyMagneticJ": "0.000 J",
+          "sourceWorkJ": "0.000 J",
+          "jouleHeatJ": "0.000 J",
+          "uDriveV": "0.000 V",
+          "measuredPeriod": "—",
+          "naturalPeriod": "0.993 s",
+          "referenceCurrentPeak": null
+        }
+      },
+      "titles": [
+        "有向电流 i (A) · 点击切换",
+        "有向源电压 (V) · 点击切换"
+      ],
+      "native": [
+        {
+          "color": "#f472b6",
+          "points": 33,
+          "left": 54.100000001490116,
+          "right": 330.1000000014901,
+          "minY": 80.10000000149012,
+          "maxY": 80.10000000149012
+        },
+        {
+          "color": "#38bdf8",
+          "points": 33,
+          "left": 54,
+          "right": 330,
+          "minY": 80,
+          "maxY": 80
+        }
+      ],
+      "rails": {
+        "left": [
+          {
+            "s": "0",
+            "x": 39,
+            "y": 80,
+            "at": {
+              "x": 39,
+              "y": 80
+            },
+            "left": 31.365234375,
+            "right": 38.365234375,
+            "top": 74.125,
+            "bottom": 83.125,
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#f472b6",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "50",
+            "x": 39,
+            "y": 49,
+            "at": {
+              "x": 39,
+              "y": 49
+            },
+            "left": 23.73046875,
+            "right": 38.365234375,
+            "top": 43.125,
+            "bottom": 52.125,
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#f472b6",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "100",
+            "x": 39,
+            "y": 17,
+            "at": {
+              "x": 39,
+              "y": 17
+            },
+            "left": 17.095703125,
+            "right": 38.365234375,
+            "top": 11.125,
+            "bottom": 20.125,
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#f472b6",
+            "factor": 1,
+            "maxWidth": null
+          }
+        ],
+        "right": [
+          {
+            "s": "0",
+            "x": 345,
+            "y": 80,
+            "at": {
+              "x": 345,
+              "y": 80
+            },
+            "left": 345,
+            "right": 352,
+            "top": 74.125,
+            "bottom": 83.125,
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "50",
+            "x": 345,
+            "y": 49,
+            "at": {
+              "x": 345,
+              "y": 49
+            },
+            "left": 345,
+            "right": 359.634765625,
+            "top": 43.125,
+            "bottom": 52.125,
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "100",
+            "x": 345,
+            "y": 17,
+            "at": {
+              "x": 345,
+              "y": 17
+            },
+            "left": 346,
+            "right": 367.26953125,
+            "top": 11.125,
+            "bottom": 20.125,
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          }
+        ]
+      },
+      "allTicks": [
+        {
+          "s": "0s",
+          "x": 54,
+          "y": 95,
+          "at": {
+            "x": 54,
+            "y": 95
+          },
+          "left": 47.056640625,
+          "right": 60.69140625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.1s",
+          "x": 106,
+          "y": 95,
+          "at": {
+            "x": 106,
+            "y": 95
+          },
+          "left": 93.33203125,
+          "right": 118.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.2s",
+          "x": 158,
+          "y": 95,
+          "at": {
+            "x": 158,
+            "y": 95
+          },
+          "left": 145.33203125,
+          "right": 170.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.3s",
+          "x": 210,
+          "y": 95,
+          "at": {
+            "x": 210,
+            "y": 95
+          },
+          "left": 197.33203125,
+          "right": 222.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.4s",
+          "x": 263,
+          "y": 95,
+          "at": {
+            "x": 263,
+            "y": 95
+          },
+          "left": 250.33203125,
+          "right": 275.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.5s",
+          "x": 315,
+          "y": 95,
+          "at": {
+            "x": 315,
+            "y": 95
+          },
+          "left": 302.33203125,
+          "right": 327.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0",
+          "x": 39,
+          "y": 80,
+          "at": {
+            "x": 39,
+            "y": 80
+          },
+          "left": 31.365234375,
+          "right": 38.365234375,
+          "top": 74.125,
+          "bottom": 83.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#f472b6",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "50",
+          "x": 39,
+          "y": 49,
+          "at": {
+            "x": 39,
+            "y": 49
+          },
+          "left": 23.73046875,
+          "right": 38.365234375,
+          "top": 43.125,
+          "bottom": 52.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#f472b6",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "100",
+          "x": 39,
+          "y": 17,
+          "at": {
+            "x": 39,
+            "y": 17
+          },
+          "left": 17.095703125,
+          "right": 38.365234375,
+          "top": 11.125,
+          "bottom": 20.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#f472b6",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0",
+          "x": 345,
+          "y": 80,
+          "at": {
+            "x": 345,
+            "y": 80
+          },
+          "left": 345,
+          "right": 352,
+          "top": 74.125,
+          "bottom": 83.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "50",
+          "x": 345,
+          "y": 49,
+          "at": {
+            "x": 345,
+            "y": 49
+          },
+          "left": 345,
+          "right": 359.634765625,
+          "top": 43.125,
+          "bottom": 52.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "100",
+          "x": 345,
+          "y": 17,
+          "at": {
+            "x": 345,
+            "y": 17
+          },
+          "left": 346,
+          "right": 367.26953125,
+          "top": 11.125,
+          "bottom": 20.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        }
+      ],
+      "sharedAxisLeftOnly": false
+    },
+    "shared": {
+      "png": "03-zero-shared-actual-axes.png",
+      "n": "33",
+      "time": {
+        "t": 0.529166666666666,
+        "readout": "0.529166666666666",
+        "plot": "0.529166666666666",
+        "n": "33",
+        "title": "零驱动 · 退化无激发",
+        "measurement": {
+          "chargeQ": "0.000 C",
+          "currentI": "0.000 A",
+          "energyElectricJ": "0.000 J",
+          "energyMagneticJ": "0.000 J",
+          "sourceWorkJ": "0.000 J",
+          "jouleHeatJ": "0.000 J",
+          "uDriveV": "0.000 V",
+          "measuredPeriod": "—",
+          "naturalPeriod": "0.993 s",
+          "referenceCurrentPeak": null
+        }
+      },
+      "titles": [
+        "总电磁储能 (J) · 点击切换",
+        "累计焦耳热 (J) · 点击切换"
+      ],
+      "native": [
+        {
+          "color": "#38bdf8",
+          "points": 33,
+          "left": 54.100000001490116,
+          "right": 359.1000000014901,
+          "minY": 80.10000000149012,
+          "maxY": 80.10000000149012
+        },
+        {
+          "color": "#fb7185",
+          "points": 33,
+          "left": 54,
+          "right": 359,
+          "minY": 80,
+          "maxY": 80
+        }
+      ],
+      "rails": {
+        "left": [
+          {
+            "s": "0",
+            "x": 39,
+            "y": 80,
+            "at": {
+              "x": 39,
+              "y": 80
+            },
+            "left": 31.365234375,
+            "right": 38.365234375,
+            "top": 74.125,
+            "bottom": 83.125,
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "50",
+            "x": 39,
+            "y": 49,
+            "at": {
+              "x": 39,
+              "y": 49
+            },
+            "left": 23.73046875,
+            "right": 38.365234375,
+            "top": 43.125,
+            "bottom": 52.125,
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          {
+            "s": "100",
+            "x": 39,
+            "y": 17,
+            "at": {
+              "x": 39,
+              "y": 17
+            },
+            "left": 17.095703125,
+            "right": 38.365234375,
+            "top": 11.125,
+            "bottom": 20.125,
+            "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          }
+        ],
+        "right": []
+      },
+      "allTicks": [
+        {
+          "s": "0s",
+          "x": 54,
+          "y": 95,
+          "at": {
+            "x": 54,
+            "y": 95
+          },
+          "left": 47.056640625,
+          "right": 60.69140625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.1s",
+          "x": 112,
+          "y": 95,
+          "at": {
+            "x": 112,
+            "y": 95
+          },
+          "left": 99.33203125,
+          "right": 124.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.2s",
+          "x": 169,
+          "y": 95,
+          "at": {
+            "x": 169,
+            "y": 95
+          },
+          "left": 156.33203125,
+          "right": 181.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.3s",
+          "x": 227,
+          "y": 95,
+          "at": {
+            "x": 227,
+            "y": 95
+          },
+          "left": 214.33203125,
+          "right": 239.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.4s",
+          "x": 285,
+          "y": 95,
+          "at": {
+            "x": 285,
+            "y": 95
+          },
+          "left": 272.33203125,
+          "right": 297.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0.5s",
+          "x": 342,
+          "y": 95,
+          "at": {
+            "x": 342,
+            "y": 95
+          },
+          "left": 329.33203125,
+          "right": 354.416015625,
+          "top": 95.125,
+          "bottom": 104.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#cbd5e1",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "0",
+          "x": 39,
+          "y": 80,
+          "at": {
+            "x": 39,
+            "y": 80
+          },
+          "left": 31.365234375,
+          "right": 38.365234375,
+          "top": 74.125,
+          "bottom": 83.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "50",
+          "x": 39,
+          "y": 49,
+          "at": {
+            "x": 39,
+            "y": 49
+          },
+          "left": 23.73046875,
+          "right": 38.365234375,
+          "top": 43.125,
+          "bottom": 52.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "100",
+          "x": 39,
+          "y": 17,
+          "at": {
+            "x": 39,
+            "y": 17
+          },
+          "left": 17.095703125,
+          "right": 38.365234375,
+          "top": 11.125,
+          "bottom": 20.125,
+          "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        }
+      ],
+      "sharedAxisLeftOnly": true
+    }
+  },
+  "layers": {
+    "t": 0.529166666666666,
+    "initial": "b9f0a6a71190a18b0c16186b700092b0e6bd1362f1b31341de104439a2502e1d",
+    "layer": {
+      "phasor": {
+        "off": "2d94a10b65190d6a0ec42cdab3584dc811f85ac2a2085ade7a843434dd5a848f",
+        "display": [
+          "串联 RLC · 有向瞬时量",
+          "R=0 · 理想导线",
+          "u源=0.000 V",
+          "i=0.000 A",
+          "q=0.000 C",
+          "uC=0.000 V",
+          "uL=0.000 V",
+          "C=0.10 F",
+          "L=0.25 H",
+          "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+          "ω=6.32 rad/s"
+        ],
+        "on": "b9f0a6a71190a18b0c16186b700092b0e6bd1362f1b31341de104439a2502e1d"
+      },
+      "circuit": {
+        "off": "8d1431866248664ddf0ae158c6edc608a9b0c99ba777997b4fc505daf0a0320e",
+        "display": [
+          "解析响应参考（非时域实测）",
+          "零驱动 · 退化无激发",
+          "零初态、零源：实际电流为零",
+          "X_L=1.58",
+          "X_C=1.58",
+          "R=0.00 Ω",
+          "|Z|=0.000 Ω",
+          "零驱动 · 退化无激发",
+          "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+          "ω=6.32 rad/s"
+        ],
+        "on": "b9f0a6a71190a18b0c16186b700092b0e6bd1362f1b31341de104439a2502e1d"
+      }
+    }
+  },
+  "svg": {
+    "file": "actual-zero-excitation-held-worksheet.svg",
+    "png": "04-original-zero-workbook-preview.png",
+    "bytes": 8126,
+    "sha": "e064782460a7c4ce99dc184ac55e642e71518c77daf062af0f67cd6716372e01",
+    "actual": {
+      "title": "串联 RLC 受迫振荡与参考响应",
+      "valid": true,
+      "tx": [
+        "串联 RLC · 有向瞬时量",
+        "R=0 · 理想导线",
+        "u源=0.000 V",
+        "i=0.000 A",
+        "q=0.000 C",
+        "uC=0.000 V",
+        "uL=0.000 V",
+        "C=0.10 F",
+        "L=0.25 H",
+        "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+        "解析响应参考（非时域实测）",
+        "零驱动 · 退化无激发",
+        "零初态、零源：实际电流为零",
+        "X_L=1.58",
+        "X_C=1.58",
+        "R=0.00 Ω",
+        "|Z|=0.000 Ω",
+        "零驱动 · 退化无激发",
+        "ω=6.32 rad/s"
+      ],
+      "seen": [
+        "串联 RLC · 有向瞬时量",
+        "R=0 · 理想导线",
+        "u源=0.000 V",
+        "i=0.000 A",
+        "q=0.000 C",
+        "uC=0.000 V",
+        "uL=0.000 V",
+        "C=0.10 F",
+        "L=0.25 H",
+        "储能 0.000 + 热 0.000 = 0.000 J · 初始+源功 0.000 J",
+        "解析响应参考（非时域实测）",
+        "零驱动 · 退化无激发",
+        "零初态、零源：实际电流为零",
+        "X_L=1.58",
+        "X_C=1.58",
+        "R=0.00 Ω",
+        "|Z|=0.000 Ω",
+        "零驱动 · 退化无激发",
+        "ω=6.32 rad/s"
+      ],
+      "arrow": [
+        [
+          [
+            "x1",
+            "601.095"
+          ],
+          [
+            "y1",
+            "245.971"
+          ],
+          [
+            "x2",
+            "601.095"
+          ],
+          [
+            "y2",
+            "196.38"
+          ],
+          [
+            "stroke",
+            "#111827"
+          ],
+          [
+            "stroke-width",
+            "1.8"
+          ],
+          [
+            "marker-end",
+            "url(#pf-arrow)"
+          ]
+        ],
+        [
+          [
+            "x1",
+            "601.095"
+          ],
+          [
+            "y1",
+            "245.971"
+          ],
+          [
+            "x2",
+            "601.095"
+          ],
+          [
+            "y2",
+            "295.562"
+          ],
+          [
+            "stroke",
+            "#111827"
+          ],
+          [
+            "stroke-width",
+            "1.8"
+          ],
+          [
+            "marker-end",
+            "url(#pf-arrow)"
+          ]
+        ]
+      ],
+      "curves": [
+        81,
+        41
+      ]
+    },
+    "t": 0.529166666666666
+  },
+  "controls": {
+    "heldT": 0.529166666666666,
+    "initial": {
+      "t": 0,
+      "mode": "rlc-ac-resonance",
+      "inductanceH": 0.25,
+      "capacitanceF": 0.1,
+      "resistanceR": 0,
+      "initialChargeC": 0.5,
+      "driveVoltAmpUm": 0,
+      "driveOmega": 6.324555320336758,
+      "chargeQ": 0,
+      "currentI": 0,
+      "energyElectricJ": 0,
+      "energyMagneticJ": 0,
+      "initialEnergyJ": 0,
+      "totalEmEnergyJ": 0,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 0,
+      "energyResidualJ": 0,
+      "uCapV": 0,
+      "uResV": 0,
+      "uIndV": 0,
+      "uDriveV": 0,
+      "lossPowerW": 0,
+      "drivePowerW": 0,
+      "naturalPeriod": 0.9934588265796102,
+      "dampingRegime": 0,
+      "responseKind": 4,
+      "dampedPeriod": 0.9934588265796102,
+      "impedanceR": 0,
+      "reactanceL": 1.5811388300841895,
+      "reactanceC": 1.5811388300841895,
+      "impedanceMag": 0
+    },
+    "tick": {
+      "t": 0.016666666666666666,
+      "mode": "rlc-ac-resonance",
+      "inductanceH": 0.25,
+      "capacitanceF": 0.1,
+      "resistanceR": 0,
+      "initialChargeC": 0.5,
+      "driveVoltAmpUm": 0,
+      "driveOmega": 6.324555320336758,
+      "chargeQ": 0,
+      "currentI": 0,
+      "energyElectricJ": 0,
+      "energyMagneticJ": 0,
+      "initialEnergyJ": 0,
+      "totalEmEnergyJ": 0,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 0,
+      "energyResidualJ": 0,
+      "uCapV": 0,
+      "uResV": 0,
+      "uIndV": 0,
+      "uDriveV": 0,
+      "lossPowerW": 0,
+      "drivePowerW": 0,
+      "naturalPeriod": 0.9934588265796102,
+      "dampingRegime": 0,
+      "responseKind": 4,
+      "dampedPeriod": 0.9934588265796102,
+      "impedanceR": 0,
+      "reactanceL": 1.5811388300841895,
+      "reactanceC": 1.5811388300841895,
+      "impedanceMag": 0
+    },
+    "drive0": {
+      "s": {
+        "t": 0,
+        "mode": "rlc-ac-resonance",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 2,
+        "driveOmega": 6.324555320336758,
+        "chargeQ": 0,
+        "currentI": 0,
+        "energyElectricJ": 0,
+        "energyMagneticJ": 0,
+        "initialEnergyJ": 0,
+        "totalEmEnergyJ": 0,
+        "jouleHeatJ": 0,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 0,
+        "uCapV": 0,
+        "uResV": 0,
+        "uIndV": 2,
+        "uDriveV": 2,
+        "lossPowerW": 0,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 0,
+        "responseKind": 3,
+        "dampedPeriod": 0.9934588265796102,
+        "impedanceR": 0,
+        "reactanceL": 1.5811388300841895,
+        "reactanceC": 1.5811388300841895,
+        "impedanceMag": 0
+      },
+      "analytic": {
+        "q": 0,
+        "i": 0
+      }
+    },
+    "pos": {
+      "s": {
+        "t": 0.03333333333333333,
+        "mode": "rlc-ac-resonance",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 2,
+        "driveOmega": 6.324555320336758,
+        "chargeQ": 0.004411595715345305,
+        "currentI": 0.26272919953215795,
+        "energyElectricJ": 0.00009731088377826524,
+        "energyMagneticJ": 0.008628329035851059,
+        "initialEnergyJ": 0,
+        "totalEmEnergyJ": 0.008725639919629324,
+        "jouleHeatJ": 0,
+        "sourceWorkJ": 0.00872563991967205,
+        "energyResidualJ": -4.272623921330876e-14,
+        "uCapV": 0.044115957153453046,
+        "uResV": 0,
+        "uIndV": 1.9116039637837843,
+        "uDriveV": 1.9557199209372373,
+        "lossPowerW": 0,
+        "drivePowerW": 0.5138247293369356,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 0,
+        "responseKind": 3,
+        "dampedPeriod": 0.9934588265796102,
+        "impedanceR": 0,
+        "reactanceL": 1.5811388300841895,
+        "reactanceC": 1.5811388300841895,
+        "impedanceMag": 0
+      },
+      "analytic": {
+        "q": 0.004411595715954413,
+        "i": 0.26272919954111484
+      }
+    },
+    "arrows": [
+      {
+        "color": "#fbbf24",
+        "kind": 2,
+        "points": [
+          {
+            "x": 270.63625304136247,
+            "y": 98.8296836982968
+          },
+          {
+            "x": 224.92335766423355,
+            "y": 98.8296836982968
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "trust": true,
+        "value": "2"
+      },
+      {
+        "trust": true,
+        "value": "0"
+      }
+    ],
+    "png": "05-actual-positive-source-two-steps.png",
+    "raw": {
+      "base": "b9f0a6a71190a18b0c16186b700092b0e6bd1362f1b31341de104439a2502e1d",
+      "nonzero": "0841a686c9ed0f46041ed8aac42c4f42a207da875887d49361e92dcf65a061fb",
+      "restored": "b9f0a6a71190a18b0c16186b700092b0e6bd1362f1b31341de104439a2502e1d"
+    },
+    "exactStateBack": true
+  },
+  "video": {
+    "name": "actual-zero-time-advances-circuit-invariant.webm",
+    "bytes": 1425301,
+    "sha256": "b8aa589f73045b300d254ab156f8cb33ebd3d0151a36c22e2d9d73feab40abf3",
+    "duration": 6.68,
+    "track": {
+      "codec_name": "vp9",
+      "width": 1280,
+      "height": 720,
+      "nb_read_frames": "167"
+    },
+    "trueRunningNativeStates": 28
+  },
+  "status": "ACTUAL_PRODUCT_HOLDS"
+}
