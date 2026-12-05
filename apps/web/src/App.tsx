@@ -206,6 +206,10 @@ const ClassroomApp: React.FC = () => {
   // Keep the formula card outside graph-rich 2D stages; an overlay hides actual plotted data.
   const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium'].includes(plugin.meta.id);
   const densePresentationLayout = portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  // Direct portrait titles share a narrow lane with the actual formula card.
+  // Keep the full model name without changing authored Story poses or desktop reference typography.
+  const wrapDirectPortraitTitle = portraitViewport && store.appMode !== 'story' &&
+    ['mech-shm-resonance', 'modern-nuclear-recoil-decay', 'stse-em-devices-suite'].includes(plugin.meta.id);
   const reservePresentationTitle = portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
   // On big landscape M07 Story, the overlay hides the sweep's right plotted endpoint.
@@ -897,7 +901,7 @@ const ClassroomApp: React.FC = () => {
                 style={{ maxWidth: hasPresentationFormula && !dockPresentationFormula
                   ? 'min(var(--pf-stage-title-cap, 620px), calc(100% - min(var(--pf-stage-formula-ideal, 320px), 38vw) - 108px))'
                   : 'min(var(--pf-stage-title-cap, 620px), calc(100% - 92px))' }}>
-                <div className={`${reservePresentationTitle && portraitViewport ? "break-words" : "truncate"} text-2xl font-semibold tracking-tight`}>{storyDeck?.title ?? (plugin.meta.id === 'em-induction-double-rod' && store.params.rodMode === 'double' ? '电磁感应·双杆切割' : (plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title)}</div>
+                <div className={`${wrapDirectPortraitTitle ? "whitespace-normal break-words leading-tight" : reservePresentationTitle && portraitViewport ? "break-words" : "truncate"} text-2xl font-semibold tracking-tight`}>{storyDeck?.title ?? (plugin.meta.id === 'em-induction-double-rod' && store.params.rodMode === 'double' ? '电磁感应·双杆切割' : (plugin.meta.id==='builder-optics-ray'?OPTICS_TITLES[String(store.params.sceneMode)]:undefined) ?? WORKBENCH_TITLES[plugin.meta.id] ?? plugin.meta.title)}</div>
                 <div className="mt-1 text-xs tracking-wide text-slate-400">{store.lessonPresentation ? (store.isLessonTransitioning ? '正在切换实验…' : (store.lessonPresentation.preview ? '单实验预览' : '整课演说')) : store.appMode === 'story' ? '分镜讲课模式' : '全屏课堂演说模式'}</div>
               </div>
               {laserPointer && !store.isBlackout && <div data-testid="stage-laser-pointer" aria-hidden="true" className="pointer-events-none absolute z-40 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-500 shadow-[0_0_14px_5px_rgba(239,68,68,0.7)]" style={{ left: `${laserPointer.x * 100}%`, top: `${laserPointer.y * 100}%` }} />}
