@@ -33,7 +33,8 @@ describe('M07 mech-conical-turntable verification', () => {
     expect(feasibility).toContain('Q_B-F_B');
     expect(feasibility).toContain('Q_A+F_A');
     expect(feasibility).toContain('Q_B+F_B');
-    expect(threshold).toContain('\\omega_3^2|D|=\\mu(m_A+m_B)g');
+    expect(threshold).toContain('r_D=\\frac{|D|}{m_A+m_B}');
+    expect(threshold).toContain('\\omega_3=\\sqrt{\\frac{\\mu g}{r_D}}');
   });
   it('keeps stock omega values representable in the native range, including A-dominant 1.72', () => {
     const range=mechConicalTurntablePlugin.paramSchema.find(f=>f.key==='omega');
