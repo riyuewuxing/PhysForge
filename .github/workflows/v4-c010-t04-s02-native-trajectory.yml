@@ -1,0 +1,64 @@
+name: V4 C010 T04 S02 actual native trajectory
+on:
+  push:
+    branches: ['cloud/v4-c010-t04-s02-native-trajectory']
+    paths:
+      - 'scripts/requalification-c010-t04-s02-native-trajectory.mjs'
+      - '.github/workflows/v4-c010-t04-s02-native-trajectory.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  focused:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [beams, classic, relative, sensors]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c010-t04-n03-final-readability-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47532519402
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - run: |
+          node --check scripts/requalification-c010-t04-s02-native-trajectory.mjs
+          node scripts/requalification-c010-t04-s02-native-trajectory.mjs ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c010-t04-s02-native-trajectory-${{ matrix.group }}
+          path: artifacts/c010-t04-s02-native-trajectory/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
