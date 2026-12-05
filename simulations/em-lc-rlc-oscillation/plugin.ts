@@ -2,6 +2,7 @@ import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, drawAn
 import { lcRlcPresets } from './presets.js';
 import { stockOverdampedCaption, stockOverdampedFormula, stockOverdampedRates } from './overdampedClassroom.js';
 import { stockCriticalCaption, stockCriticalFormula, stockCriticalRate } from './criticalClassroom.js';
+import { isSeriesResonanceClassroom, stockSeriesReferenceValues } from './seriesResonanceClassroom.js';
 import {
   checkInvariants,
   computeImpedanceSummary,
@@ -132,7 +133,8 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
     if(!driven)label(0,by-.62,'初始 '+number(s.initialEnergyJ)+' J · 账本残差 '+s.energyResidualJ.toExponential(1)+' J','muted',5.6);
   }
   if(driven&&layers.has('phasorPlot')){
-    label(1.52,1.49,'解析响应参考（非时域实测）','ink');
+    const series=isSeriesResonanceClassroom(p);
+    label(1.52,series?1.56:1.49,'解析响应参考（非时域实测）','ink',series?2.74:undefined);
     const x0=.36,x1=2.88,y0=.52,y1=1.16,w0=computeLcNaturalOmega(p),L=p.inductanceH,C=p.capacitanceF;
     if(ref.responseKind===1){
       const amp=(w:number)=>p.driveVoltAmpUm/Math.hypot(R,w*L-1/(w*C)),
@@ -143,9 +145,12 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
       poly(ws.map(w=>({x:X(w),y:Y(amp(w))})),'electric',true);
       if(w0>=1&&w0<=35)line(X(w0),y0,X(w0),y1,'gold',true);
       if(ref.referenceCurrentPeak!==undefined){circle(X(p.driveOmega),Y(ref.referenceCurrentPeak),.045,'gold',true);}
-      label(1.62,1.28,'Iₘ(ω) · 峰值标尺 '+maxI.toFixed(2)+' A','electric');
+      // The peak scale belongs in its own measured caption slot above the curve.
+      label(1.62,series?1.32:1.28,'Iₘ(ω) · 峰值标尺 '+maxI.toFixed(2)+' A','electric',series?2.32:undefined);
       label(x0,y0-.12,'1','muted');label(x1,y0-.12,'35 rad/s','muted');
-      label(1.55,y0-.12,'ω₀='+w0.toFixed(2),'gold');
+      // Keep the natural-frequency label under the real analytic peak even
+      // as the selected drive-frequency marker moves away from that peak.
+      label(series?X(w0):1.55,y0-(series ? .20 : .12),'ω₀='+w0.toFixed(2),'gold',series ? .80 : undefined);
     }else{
       label(1.52,1.08,responseLabels[ref.responseKind]??'—',ref.responseKind===3?'heat':'gold');
       label(1.52,.79,ref.responseKind===3?'电流随时间增长，不绘有限峰值':ref.responseKind===4?'零初态、零源：实际电流为零':'失谐特解有限，齐次振荡不会衰减','muted');
@@ -219,7 +224,7 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     const path=(points:readonly Point[])=>{if(!points.length)return;const a=m.toScreen(points[0]!.x,points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const q of points.slice(1)){const b=m.toScreen(q.x,q.y);ctx.lineTo(b.x,b.y);}};
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
     const passiveNonOscillatoryStock=stockCriticalRate(s,p)!==null||stockOverdampedRates(s,p)!==null;
-    const markBoost=classroomBoost+(passiveNonOscillatoryStock?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
+    const markBoost=classroomBoost+((passiveNonOscillatoryStock||isSeriesResonanceClassroom(p))?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
     lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow,slot},i)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wire'||tone==='magnetic'?2.5:1.8;
       ctx.shadowBlur=glow&&!paper?6:0;ctx.shadowColor=color;
@@ -267,8 +272,13 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
           latex:'T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}',
           substitutedLatex:'T_d='+damped.toFixed(3)+'\\,\\mathrm s,\\;T_0='+s.naturalPeriod.toFixed(3)+'\\,\\mathrm s'+measured});
     }
-    else items.unshift({id:'lc-reference',label:responseLabels[ref.responseKind]??'解析参考',latex:'|Z|=\\sqrt{R^2+(X_L-X_C)^2}',
-      substitutedLatex:'|Z|='+ref.zMag.toFixed(3)+'\\,\\Omega'+(ref.referenceCurrentPeak===undefined?'':',\\;I_m='+ref.referenceCurrentPeak.toFixed(3)+'\\,\\mathrm A')});
+    else {
+      const series=isSeriesResonanceClassroom(p);
+      items.unshift({id:'lc-reference',label:series?'稳态参考 · 净电抗与峰值':responseLabels[ref.responseKind]??'解析参考',
+        latex:'|Z|=\\sqrt{R^2+(X_L-X_C)^2}',
+        substitutedLatex:series?stockSeriesReferenceValues(ref):'|Z|='+ref.zMag.toFixed(3)+'\\,\\Omega'+
+          (ref.referenceCurrentPeak===undefined?'':',\\;I_m='+ref.referenceCurrentPeak.toFixed(3)+'\\,\\mathrm A')});
+    }
     const repeated=stockCriticalRate(s,p);
     if(repeated!==null)return items.map(item=>item.id==='lc-period'?stockCriticalFormula(repeated):item);
     const rates=stockOverdampedRates(s,p);

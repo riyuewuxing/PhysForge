@@ -1,0 +1,56 @@
+name: V4 E09 native series-resonance Story clocks and distinct axes
+on:
+  push:
+    branches: ['cloud/v4-dot-e09-series-peak-stage']
+    paths: ['.github/workflows/v4-e09-series-peak-stage.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  e09-series-shared:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Verify sibling series models and shared types
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation
+      - name: Build the isolated exact Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Measure genuine running clocks and both distinct native axis scales
+        run: |
+          node --check scripts/dot-e09-series-peak-stage.mjs
+          node scripts/dot-e09-series-peak-stage.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-series-peak-stage
+          path: artifacts/v4-e09-series-peak-stage/
+          if-no-files-found: warn
+          retention-days: 30
