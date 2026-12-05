@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { electrostaticPresets } from './presets.js';
 import { pointChargePotentialProfile } from './potentialProfile.js';
 import {
@@ -576,7 +576,44 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       ctx.fillStyle=ink;ctx.fillText('−2.8',31,106);ctx.textAlign='right';ctx.fillText('2.8 '+profile.axis+'/m',190,106);ctx.restore();
     }
 
-    resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, captionObstacles);
+    if (isEqualStockPair(params) && captionObstacles) {
+      // In a dense radial field the generic eight-ray grid may skip the
+      // nearby empty sectors. Search fine concentric rings about the actual
+      // source, keeping each label on its own source's side of the midplane.
+      // No line or contour is erased to make room for text.
+      const points=[m.toScreen(params.x1,0),m.toScreen(params.x2,0)];
+      const separation=Math.abs(points[1]!.x-points[0]!.x);
+      const home=m.toScreen(-2.2,params.startY);
+      const fixed=[...captionObstacles];
+      if(activeLayers.has('particle'))fixed.push({x:home.x,y:home.y,width:Math.max(6,m.len(.08))+8,height:Math.max(6,m.len(.08))+8});
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const [i,label] of labels.entries()){
+        ctx.font=label.font??'bold 12px sans-serif';
+        const source=points[i],other=points[1-i];
+        if(!source||!other)continue;
+        const w=ctx.measureText(label.text).width+8,h=Math.max(15,captionFont+5);
+        const limit=Math.min(210*classroomMarkScale(viewport.width,viewport.height),separation*.85);
+        const step=Math.max(8,captionFont*.65);
+        let found:LabelObstacle|undefined;
+        for(let radius=Math.max(16,Math.max(5,m.len(.095))+h/2+4);radius<=limit&&!found;radius+=step){
+          // Prefer the lower/outward sector at equal distance; retain the
+          // source identity even when positions are dragged.
+          for(let k=0;k<24;k++){
+            const angle=Math.PI/2+(i===0?1:-1)*k*Math.PI/12;
+            const x=source.x+radius*Math.cos(angle),y=source.y+radius*Math.sin(angle);
+            if(x-w/2<8||x+w/2>viewport.width-8||y-h/2<8||y+h/2>viewport.height-8)continue;
+            if(Math.abs(x-other.x)<Math.abs(x-source.x))continue;
+            if(fixed.some(o=>Math.abs(x-o.x)*2<w+o.width&&Math.abs(y-o.y)*2<h+o.height))continue;
+            found={x,y,width:w,height:h};break;
+          }
+        }
+        if(!found)found=resolveLabelBoxes([label],(text,font)=>{ctx.font=font??'bold 12px sans-serif';return ctx.measureText(text).width},viewport.width,viewport.height,fixed)[0];
+        if(found){fixed.push(found);ctx.font=label.font??'bold 12px sans-serif';ctx.fillStyle=label.color;ctx.fillText(label.text,found.x,found.y);}
+      }
+      ctx.restore();
+    } else {
+      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, captionObstacles);
+    }
     ctx.restore();
   },
   formatFormulas:(state,params)=>{

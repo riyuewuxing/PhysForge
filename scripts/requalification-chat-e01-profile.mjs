@@ -64,7 +64,7 @@ async function phase(name,options,task){
 }
 try{
  browser=await launchBrowser();report.browser=browser.version();const site=await startDistServer();origin=site.origin;server=site.server;
- for(const [width,height] of [[1024,576],[1280,720],[3840,2160]])await phase('web-'+width,{viewport:{width,height}},async(p,snap)=>{
+ for(const [width,height] of [[1024,576],[1280,720],[1920,1080],[2560,1440],[3840,2160]])await phase('web-'+width,{viewport:{width,height}},async(p,snap)=>{
   await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
   await p.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
   await p.getByTestId('preset-select').waitFor();
@@ -97,15 +97,29 @@ try{
      const [l,t,r,b]=g.profile,[x,y]=g.trial.p;
      rows.push({v,gap:Math.hypot(Math.max(l-x,x-r,0),Math.max(t-y,y-b,0))-g.trial.r,profile:g.profile,dom:Number(read('electro-readouts')?.dataset.sampleTime),plot:Number(read('uplot-container')?.dataset.lastSampleT)});
     }
-    if(rows.length>=48)ok(rows);else if(ms>end)no(new Error('48 active physical samples were not observed'));else requestAnimationFrame(tick);
+    if(rows.length>=90&&rows.at(-1).v.t>=2.5)ok(rows);else if(ms>end)no(new Error('complete representative field crossing was not observed'));else requestAnimationFrame(tick);
    }requestAnimationFrame(tick);
   }));
   await play.click();await cdp.send('Page.stopScreencast');await cdp.detach();
   report.live={rows,frames};fs.writeFileSync(path.join(out,'live-raw.json'),JSON.stringify(report.live));
   await snap('equal-live-after','φ* 中垂线 · x=0.00 m','y');
-  assert.ok(new Set(frames.map(f=>f.sha256)).size>=20,'actual native frames');
+  assert.ok(new Set(frames.map(f=>f.sha256)).size>=80,'actual native frames spanning the field crossing');
+  assert.ok(rows[0].v.px< -1.2&&rows.some(r=>Math.abs(r.v.px)<.08)&&rows.at(-1).v.px>2.9,'left-source approach, midplane crossing and exit through right field region');
+  assert.ok(rows.every(r=>r.v.energyResidual<1e-5),'conservative energy tolerance');
   assert.ok(rows.every(r=>r.gap>=3&&JSON.stringify(r.profile)===JSON.stringify(rows[0].profile)),'stable inset and moving trial gap');
   assert.ok(rows.every(r=>Number.isFinite(r.dom)&&Number.isFinite(r.plot)&&Math.abs(r.v.t-r.dom)<1e-8&&Math.abs(r.v.t-r.plot)<1e-8),'all three clocks must agree');
+  const transport=p.getByTestId('topbar-transport');
+  const sample=()=>p.getByTestId('simulation-canvas').evaluate(e=>JSON.parse(e.dataset.electroRendered));
+  const paused=await sample();
+  await p.evaluate(()=>new Promise(r=>setTimeout(r,150)));
+  assert.equal((await sample()).t,paused.t,'pause freezes physics');
+  await transport.getByTestId('btn-step').click();
+  await p.waitForFunction(t=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]').dataset.electroRendered).t>t,paused.t);
+  assert.ok((await sample()).t-paused.t<.03,'single step rather than uncontrolled playback');
+  await transport.getByTestId('btn-reset').click();
+  await p.waitForFunction(()=>{const v=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]').dataset.electroRendered);return v.t===0&&Math.abs(v.px+2.2)<1e-8});
+  await snap('equal-live-reset','φ* 中垂线 · x=0.00 m','y');
+  report.live.pauseStepReset=true;
   for(const {v} of rows){const x=v.px,y=v.py;assert.ok(Number.isFinite(x)&&Number.isFinite(y));let phi=0,ex=0,ey=0;for(const a of [-1.2,1.2]){const dx=x-a,d=Math.sqrt(dx*dx+y*y+.0001);phi+=3/d;ex+=3*dx/d**3;ey+=3*y/d**3}assert.ok(Math.abs(v.phi-phi)<1e-8&&Math.abs(v.Ex-ex)<1e-8&&Math.abs(v.Ey-ey)<1e-8,'independent softened field oracle')}
  });
  await phase('equal-controls-and-print',{viewport:{width:1280,height:720}},async(p,snap)=>{
@@ -145,6 +159,30 @@ try{
   report.controls={draggedX1:-1.5,restoredX1:-1.2,layerPixelsRestored:true,svgSha256:hash(svg),svgBytes:Buffer.byteLength(svg),previewSha256:hash(previewPng)};
   await p.getByTestId('btn-close-export-studio').click();
  });
+ await phase('equal-projector-dpr2',{viewport:{width:1280,height:720},deviceScaleFactor:2},async(p,snap)=>{
+  await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
+  await p.getByTestId('preset-select').waitFor();await selectPreset(p,'equal-same-sign-charges',true);
+  const theme=p.getByTestId('btn-theme');if(!await theme.isVisible())await p.getByTestId('btn-tools-menu').click();await theme.click();
+  await p.waitForFunction(()=>[...document.querySelectorAll('button')].some(e=>e.dataset.testid==='btn-theme'&&e.textContent.includes('投影白底')));
+  const menu=p.getByTestId('btn-tools-menu');if(await menu.getAttribute('aria-expanded')==='true')await menu.click();
+  await snap('equal-projector-dpr2','φ* 中垂线 · x=0.00 m','y');
+  await p.getByTestId('btn-fullscreen-speech').click();
+  await snap('equal-projector-direct-dpr2','φ* 中垂线 · x=0.00 m','y');
+ });
+ await phase('teaching-pack-deferred',{viewport:{width:1280,height:720}},async(p)=>{
+  const requests=[];p.on('request',r=>{if(/TeachingPackDrawer-[^/]+\.js/.test(r.url()))requests.push(r.url())});
+  await p.goto(origin+'/PhysForge/?model=em-induction-double-rod',{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='em-induction-double-rod');
+  await p.getByTestId('preset-select').waitFor();assert.equal(requests.length,0,'teaching pack must not be eagerly requested');
+  const b=p.getByTestId('btn-teaching-pack-menu');if(!await b.isVisible())await p.getByTestId('btn-tools-menu').click();await b.click();
+  const drawer=p.getByTestId('teaching-pack-drawer');await drawer.waitFor();assert.ok(requests.length>=1,'actual lazy chunk requested on opening');
+  const exportButton=drawer.getByTestId('btn-export-handout-md');await exportButton.waitFor();
+  const [dl]=await Promise.all([p.waitForEvent('download'),exportButton.click()]);const file=path.join(out,'teaching-pack.md');await dl.saveAs(file);
+  const raw=fs.readFileSync(file,'utf8');assert.ok(raw.includes('学习目标')&&raw.includes('POE'));
+  const screenshot=await p.screenshot({path:path.join(out,'teaching-pack-lazy.png')});report.teachingPack={requests,bytes:Buffer.byteLength(raw),sha256:hash(raw),screenshotSha256:hash(screenshot)};
+  const worker=fs.readFileSync(path.join('apps/web/dist','sw.js'),'utf8');assert.ok(requests.every(u=>worker.includes(new URL(u).pathname.split('/').at(-1))),'PWA worker precaches lazy asset');
+ });
  await phase('opposite-regression',{viewport:{width:1280,height:720}},async(p,snap)=>{
   await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
   await p.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
@@ -159,5 +197,5 @@ try{
   await p.waitForFunction(before=>{const g=window.__e01Geom.get(document.querySelector('[data-testid=sf-canvas]'));return g?.trial&&g.trial.p.join(',')!==before.join(',')},before);
   await snap('equal-offline-step-'+width,'φ* 中垂线 · x=0.00 m','y','sf-canvas');
  });
-}finally{report.status=report.holds.length?'HOLD':'NATIVE_PROFILE_PASS_NOT_STRICT';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({source:report.source,status:report.status,holds:report.holds,cases:report.cases.map(c=>({name:c.name,status:c.status,error:c.error,photos:c.photos.length,errors:c.errors,external:c.external})),controls:report.controls,live:report.live&&{samples:report.live.rows.length,frames:report.live.frames.length,minGap:Math.min(...report.live.rows.map(r=>r.gap)),maxClockError:Math.max(...report.live.rows.map(r=>Math.max(Math.abs(r.v.t-r.dom),Math.abs(r.v.t-r.plot))))}}));await browser?.close();if(server)await new Promise(r=>server.close(r))}
+}finally{report.status=report.holds.length?'HOLD':'NATIVE_PROFILE_PASS_NOT_STRICT';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({source:report.source,status:report.status,holds:report.holds,cases:report.cases.map(c=>({name:c.name,status:c.status,error:c.error,photos:c.photos.length,errors:c.errors,external:c.external})),controls:report.controls,teachingPack:report.teachingPack,live:report.live&&{pauseStepReset:report.live.pauseStepReset,samples:report.live.rows.length,frames:report.live.frames.length,minGap:Math.min(...report.live.rows.map(r=>r.gap)),maxClockError:Math.max(...report.live.rows.map(r=>Math.max(Math.abs(r.v.t-r.dom),Math.abs(r.v.t-r.plot))))}}));await browser?.close();if(server)await new Promise(r=>server.close(r))}
 if(report.holds.length)process.exitCode=1;
