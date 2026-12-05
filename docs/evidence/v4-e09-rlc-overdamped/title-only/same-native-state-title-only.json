@@ -1,0 +1,18 @@
+{
+  "originalRun": 47459560201,
+  "originalArtifact": 15905348468,
+  "originalName": "actual-rlc-overdamped-circuit-energy-worksheet.svg",
+  "stateT": 1.2791666666666635,
+  "changedLines1Based": [
+    2
+  ],
+  "titleBefore": "LC/RLC 自由振荡与能量",
+  "titleAfter": "RLC 过阻尼：非振荡衰减与能量",
+  "shaBefore": "69e62a61051668dcf70f3b0f224ac5bd1816ec36a1b4461be1c4cc835ab116a7",
+  "shaAfter": "2a36986fd16642c9b2d86e6214d5475f64749113ad303ec47aad8ac53c6bda5d",
+  "bytesBefore": 7762,
+  "bytesAfter": 7774,
+  "bodyByteExactlyEqual": true,
+  "rawBrowserOriginalByteExactlyEqual": true,
+  "source": "actual model IR and production export-studio renderDiagramToSvg at the retained native pose; not a second screenshot/test or a replacement proof for the UI"
+}

@@ -1,0 +1,1950 @@
+{
+  "status": "SCOPED_WORK_SAVE_STOPPED_NO_CANONICAL_STRICT",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-overdamped-decay",
+  "canonicalAtIsolation": "3a72ca9d30abd5b5217adadd75d19cfb1ed92c78",
+  "oldProof": {
+    "artifact": 15721521100,
+    "report": "v4-luna-b-e09-overdamped-47109686651-old-readback.json",
+    "stage": "245d9511f6cd10f92ae076a6e3c950b495c0a1c9"
+  },
+  "presentationSource": "ba1617596321a79d3fc38378534700795fbcb0e7",
+  "presentationBlobs": {
+    "plugin.ts": "768a04d52395a1a6ac71ef072a59b72b6fe69bcc",
+    "overdampedClassroom.ts": "9a0330c3cd0f61f8a6fcb96a9440cf994a3fdf4d",
+    "overdampedClassroom.test.ts": "92cf4f63d4d3d109eca810962fd9967499eee9b7"
+  },
+  "soleNewSvgMetadataSource": "b9fc2c334e5b096b089695584a19f61e30ac7fd5",
+  "soleNewSvgMetadataPlugin": "f4d48d98e998f83fe30b2e82bb026d7682df65c9",
+  "runtimeDependencies": {
+    "simulations/em-lc-rlc-oscillation/engine.ts": [
+      "a8f99131f3406ce4553772c87db94c72e5d14386",
+      "a8f99131f3406ce4553772c87db94c72e5d14386"
+    ],
+    "simulations/em-lc-rlc-oscillation/presets.ts": [
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+    ],
+    "packages/physics-core/src/integrators/index.ts": [
+      "4a757f50ff702a9ac848de6d7c960b6388e71890",
+      "4a757f50ff702a9ac848de6d7c960b6388e71890"
+    ]
+  },
+  "webSeal": {
+    "artifact": 15905792555,
+    "bytes": 20644387,
+    "crc": 647,
+    "sha256": "cf30e42db805acce08a8598967d6d64028c49caa1a4bf690fe5f68d91fdf790e",
+    "seal": {
+      "source": "ba1617596321a79d3fc38378534700795fbcb0e7",
+      "harness": "0a4452d015c426ed15d8e8cdf744510f6216c549",
+      "run": "47459560201",
+      "files": 646,
+      "indexSha256": "b35801c7566802527a91b56c76ffa1d164a894064d79d2a1947b29b2cf2e1f4b",
+      "distSha256": "8a5d6ce6fbb2c81405c869897cfbb20d7b00eec4d13f8b0e9ec6bde8db5ed8e8"
+    }
+  },
+  "r1": {
+    "run": 47459560201,
+    "harness": "0a4452d015c426ed15d8e8cdf744510f6216c549",
+    "actualWebArtifact": 15905348468,
+    "webArchive": {
+      "sha": "42717653e58eae5919d3a9900b72b4527e0709101779360aeb1cc805f6f0369f",
+      "archiveBytes": 11882093,
+      "crc": true,
+      "members": {
+        "01-actual-passive-overdamped-start.png": {
+          "bytes": 446473,
+          "sha256": "d07006fdf4dba8df959ad5a60401002782eae170ed8ee291e96185fc4dacda28",
+          "gitSha1": "5b7beb256029dfe8bb9d02db809cce0ea17696a6",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "05-actual-circuit-off.png": {
+          "bytes": 444728,
+          "sha256": "8b6c6f48d60bae63cbf0d0756acadc00211c9749de2c20cf1fce4e149916756e",
+          "gitSha1": "6fe6da0d54728ee12dee24aa5cd905db9a2c0a29",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "02-real-overdamped-current-and-heat.png": {
+          "bytes": 457759,
+          "sha256": "1fc317144a28451f2cfa2d8d47691e18b5d91a3467a0d8d1bdbe3c0ec451ac7a",
+          "gitSha1": "148cc4671f492ff24a815c1aca63e496857082e9",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "05-actual-energy-off.png": {
+          "bytes": 447635,
+          "sha256": "af3fb93aba4330c1b686d11f7f9db910d9f256dfdcca572deab2334b8f568bef",
+          "gitSha1": "fbac2e31c3ce88c55fe83d76235df8758c721f96",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "06-actual-keyboard-R3p2-distinct-real-rates.png": {
+          "bytes": 443542,
+          "sha256": "7e2178bc073b6ed687bb6bf07a747bd66d8461b47bfd4b5f2a9a812649d146f5",
+          "gitSha1": "27d21374092f332f5d70cf8cda5adc44ce2ffb12",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "06-actual-overdamped-native-SVG.png": {
+          "bytes": 29574,
+          "sha256": "472631a6b4ec96a801e86612fff7f1f8d5923ffe82379b7d8ac29a351898e825",
+          "gitSha1": "77725d6500fb02f6f992b285f80a8cb89edb9cf8",
+          "nativeSize": [
+            862,
+            422
+          ]
+        },
+        "1024-actual-generated-overdamped-fifth.png": {
+          "bytes": 255998,
+          "sha256": "5b3a9573727c4022801aa78f290fae7b7d8d07d7dc062e099e1f7d9c58400fb5",
+          "gitSha1": "3feeabd97e58b786fa4d88d4a47cfc7c9f541f07",
+          "nativeSize": [
+            1024,
+            576
+          ]
+        },
+        "1024-direct-fullscreen-overdamped.png": {
+          "bytes": 287570,
+          "sha256": "6dc7fe6df3dc31e5c2139e18b05948b05cf0f442a7e957fee7dadb2be624aa4c",
+          "gitSha1": "a6351d023e543f675a32017437fe7a7248358c81",
+          "nativeSize": [
+            1024,
+            576
+          ]
+        },
+        "1024-ordinary-workbench-overdamped.png": {
+          "bytes": 326309,
+          "sha256": "89aeb5eab03398bfb4204a16d037465d00fd51ee63b089541aeb1fa314126375",
+          "gitSha1": "22f0a31f625aebca4d9d2343716978d7dd836751",
+          "nativeSize": [
+            1024,
+            576
+          ]
+        },
+        "3840-direct-fullscreen-overdamped.png": {
+          "bytes": 1835736,
+          "sha256": "27212531fc19e01aa20d1e195c342f8c3aa159bae8f9bed431cb07d52c95af92",
+          "gitSha1": "5b967bb40b8ab370cb39f7ffd346aebd538887f0",
+          "nativeSize": [
+            3840,
+            2160
+          ]
+        },
+        "3840-ordinary-workbench-overdamped.png": {
+          "bytes": 2063594,
+          "sha256": "4cbb3a426de4fcf71a55a4ac68349d9fe5fdae67eec0dfccbbe7a06eda1c69a6",
+          "gitSha1": "f16a899b53c55f5fdd5ebd9b56fcb195ec670f5e",
+          "nativeSize": [
+            3840,
+            2160
+          ]
+        },
+        "actual-rlc-overdamped-circuit-energy-worksheet.svg": {
+          "bytes": 7762,
+          "sha256": "69e62a61051668dcf70f3b0f224ac5bd1816ec36a1b4461be1c4cc835ab116a7",
+          "gitSha1": "bd2dcf89f8f4e9d835251a96d7af376c9a5110fc"
+        },
+        "actual-rlc-overdamped-native.webm": {
+          "bytes": 3988978,
+          "sha256": "4887f03516ad156d633f473ff9ee9142ebd3158c41ee884f14bc92e86cc70e36",
+          "gitSha1": "8193add6eaf9ddfa0938c4845aa1a0e76c6cf9ec"
+        },
+        "font.txt": {
+          "bytes": 17,
+          "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+          "gitSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+        },
+        "native-overdamped-real-frame-trajectory.json": {
+          "bytes": 52885,
+          "sha256": "55bf05e71e4ce925ebaba7ceb71ed23105614bcdcf7eba47ce0819ec9df507dd",
+          "gitSha1": "5611294bf8735a06c6920da21eb34c078bdd1e02"
+        },
+        "report.json": {
+          "bytes": 237123,
+          "sha256": "7026bdd9dffa3f1fc37f1b2cf124a8cb711af4008af2995d7c3cfb63a7e9968e",
+          "gitSha1": "2470feb1afd0d897c10ae8ddd4ac2dff4afc539f"
+        },
+        "simulations-typecheck.txt": {
+          "bytes": 108,
+          "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+          "gitSha1": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd"
+        },
+        "stopped-one-genuinely-advancing-overdamped-native-clip.png": {
+          "bytes": 455209,
+          "sha256": "1f727e16e67ac884afcaab2b5afa3d4e67c8d4611851f91a99ea9ca644af41db",
+          "gitSha1": "e3b6f7b7c89c0d91bba4ac0c5278140fe7d1711a",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "stopped-same-clock-real-JJ-and-CA-axes.png": {
+          "bytes": 455209,
+          "sha256": "1f727e16e67ac884afcaab2b5afa3d4e67c8d4611851f91a99ea9ca644af41db",
+          "gitSha1": "e3b6f7b7c89c0d91bba4ac0c5278140fe7d1711a",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "targeted-unit.txt": {
+          "bytes": 630,
+          "sha256": "14a5698ba3099ba1d5b13199b4307c1d1fd5186fab69e8894b9fde147eb97e7b",
+          "gitSha1": "d77d49b2a0c8f58a26241de8cc029b4ba534973d"
+        },
+        "web-typecheck.txt": {
+          "bytes": 97,
+          "sha256": "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c",
+          "gitSha1": "311e27ed69671225a3095a0ff64911b56e09a4c4"
+        }
+      }
+    },
+    "actualOfflineArtifact": 15905208698,
+    "fileArchive": {
+      "sha": "a57be4e22e06b640afd32b206fd12471b7d834ccd31738bfd148569e3e794cb8",
+      "archiveBytes": 1497639,
+      "crc": true,
+      "members": {
+        "file-true-rlc-overdamped-stock.png": {
+          "bytes": 162659,
+          "sha256": "67a09a7cb62dc0f7228f12e28206bd4a92748a713593e0584dc125cf8a0784e5",
+          "gitSha1": "2e372bd87e6f0366001700ad55177ab32c274c3f",
+          "nativeSize": [
+            1280,
+            760
+          ]
+        },
+        "export.log": {
+          "bytes": 162,
+          "sha256": "aa116dfa8ceeabaaff6b9d9df4eb9fad199a28f17c8ce73897f69664d6f80ba2",
+          "gitSha1": "0f64ec0346554fa1b6a9f8750d4db87a2c5f879d"
+        },
+        "font.txt": {
+          "bytes": 17,
+          "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+          "gitSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+        },
+        "em-lc-rlc-oscillation.html": {
+          "bytes": 2156996,
+          "sha256": "e2d96d3f6a54713afa6c1f64f57906471c85d7f3af54830cae339b81e9215273",
+          "gitSha1": "46c3d031e0bdfc58d15248e11cbc7929fdb3299e"
+        },
+        "report.json": {
+          "bytes": 3023,
+          "sha256": "600832cdaba8c178cbf6c1e00a6ed88cce05208d0cccc9e601738def43101337",
+          "gitSha1": "9140212520e64f50095b180a808ef04bc6a94ad9"
+        },
+        "singlefile-typecheck.txt": {
+          "bytes": 129,
+          "sha256": "bfdae025d9f4ee5c0f4ecf71e195739d3ef2680ebc0577bc21bfd61fc0f7f5a9",
+          "gitSha1": "afa268f7df261a9835c8f501be40505be052bcbb"
+        },
+        "stopped-true-overdamped-file-only.png": {
+          "bytes": 177730,
+          "sha256": "f5f699ab4b9d7b01595c1d27e9e039eebe25e3e4fb10f80eb1cdffbe26423590",
+          "gitSha1": "676da1bf81a74fd34fc909c7239f70c7324a33da",
+          "nativeSize": [
+            1280,
+            760
+          ]
+        }
+      }
+    },
+    "webRejections": [
+      {
+        "name": "one-genuinely-advancing-overdamped-native-clip",
+        "error": "locator.textContent: Timeout 12500ms exceeded.\nCall log:\n  - waiting for getByTestId('lc-dampedPeriod')\n\n    at find (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:196:75)\n    at synchronized (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:198:19)\n    at async traceMotion (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:269:13)\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:75:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:441:4"
+      },
+      {
+        "name": "same-clock-real-JJ-and-CA-axes",
+        "error": "locator.textContent: Timeout 12500ms exceeded.\nCall log:\n  - waiting for getByTestId('lc-dampedPeriod')\n\n    at find (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:196:75)\n    at synchronized (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:198:19)\n    at async axes (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:278:125)\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:75:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:443:5"
+      }
+    ],
+    "webHolds": [
+      {
+        "kind": "export metadata still calls the passive non-oscillator a free oscillator",
+        "title": "LC/RLC 自由振荡与能量",
+        "preview": null,
+        "photo": "06-actual-overdamped-native-SVG.png",
+        "actualFile": "actual-rlc-overdamped-circuit-energy-worksheet.svg"
+      },
+      {
+        "kind": "actual generated overdamped Story shared overlay geometry",
+        "canvas": {
+          "x": 1,
+          "y": 1,
+          "width": 1024,
+          "height": 433,
+          "back": [
+            1024,
+            433
+          ]
+        },
+        "overlays": [
+          {
+            "id": "fullscreen-formula",
+            "left": 679,
+            "right": 999,
+            "top": 23,
+            "bottom": 296.234375
+          },
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "right": 458.65625,
+            "top": 23,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 329.96875,
+            "right": 692.03125,
+            "top": 517,
+            "bottom": 571
+          },
+          {
+            "id": "story-hud",
+            "left": 369.203125,
+            "right": 652.78125,
+            "top": 436.25,
+            "bottom": 513
+          }
+        ],
+        "hit": [
+          [
+            "actualEnergy",
+            "fullscreen-formula"
+          ]
+        ],
+        "text": [
+          {
+            "text": "过阻尼衰减 · 无振荡周期",
+            "via": "fullscreen-formula",
+            "ink": [
+              578.2242268286193,
+              267.19426703163015,
+              697.9996174536193,
+              279.19426703163015
+            ]
+          },
+          {
+            "text": "自由 LC/RLC · 过阻尼",
+            "via": "fullscreen-title",
+            "ink": [
+              330.92173184211526,
+              42.3499847931873,
+              436.87632168586526,
+              54.3499847931873
+            ]
+          },
+          {
+            "text": "电磁储能与耗散 · 同一标尺",
+            "via": "fullscreen-formula",
+            "ink": [
+              572.7242268286193,
+              42.3499847931873,
+              703.4996174536193,
+              54.3499847931873
+            ]
+          }
+        ],
+        "photo": "1024-actual-generated-overdamped-fifth.png"
+      }
+    ],
+    "fileRejected": [
+      {
+        "name": "true-overdamped-file-only",
+        "error": "locator.textContent: Timeout 12500ms exceeded.\nCall log:\n  - waiting for getByTestId('sf-lc-dampedPeriod')\n\n    at find (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:196:75)\n    at synchronized (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:198:19)\n    at async file (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:417:14)\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:75:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:437:7"
+      }
+    ],
+    "webMask": false,
+    "motion": {
+      "n": 69,
+      "first": 0.016666666666666666,
+      "last": 1.2791666666666635,
+      "maxGap": 0.033333333333333215,
+      "clicks": [
+        {
+          "trusted": true,
+          "wallMs": 922.3000000000029
+        },
+        {
+          "trusted": true,
+          "wallMs": 2233.300000000003
+        }
+      ],
+      "playbackWallS": 1.311
+    },
+    "heldClockScope": "active readings sampled in MutationObserver before any subsequent DOM callbacks; don't infer phase alignment or sustained final frame mismatch",
+    "activeClockDiscrepancies": {
+      "readouts": {
+        "of": 69,
+        "present": 69,
+        "matched": 0,
+        "minLagS": 0.012499999999999956,
+        "maxLagS": 0.11666666666666625
+      },
+      "chart": {
+        "of": 69,
+        "present": 69,
+        "matched": 19,
+        "minLagS": 0,
+        "maxLagS": 0.06666666666666643
+      }
+    },
+    "actualOrdinaryDirectAndDecodedFilm": {
+      "video": {
+        "sha256": "4887f03516ad156d633f473ff9ee9142ebd3158c41ee884f14bc92e86cc70e36",
+        "nBytes": 3988978,
+        "meta": {
+          "codec_name": "vp9",
+          "width": 1280,
+          "height": 720,
+          "nb_read_frames": "793"
+        },
+        "duration": 31.72,
+        "ptsRange": [
+          0,
+          31.68
+        ],
+        "maxPtsGap": 0.0400000000000027
+      },
+      "states": 69,
+      "absResidual": {
+        "q": 1.1834644375596781e-11,
+        "i": 1.240524349910288e-10,
+        "E": 1.0020728691273462e-10
+      },
+      "last": {
+        "t": 1.2791666666666635,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.25,
+        "resistanceR": 3,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.325,
+        "chargeQ": 0.08292349761821093,
+        "currentI": -0.12669466793377446,
+        "energyElectricJ": 0.013752612914474866,
+        "energyMagneticJ": 0.002006442360356172,
+        "initialEnergyJ": 0.5,
+        "totalEmEnergyJ": 0.015759055274831037,
+        "jouleHeatJ": 0.4842409448253762,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 1.0020728691273462e-10,
+        "uCapV": 0.3316939904728437,
+        "uResV": -0.38008400380132334,
+        "uIndV": 0.04839001332847964,
+        "uDriveV": 0,
+        "lossPowerW": 0.04815461664854813,
+        "drivePowerW": 0,
+        "naturalPeriod": 1.5707963267948966,
+        "dampingRegime": 3,
+        "responseKind": 0
+      },
+      "viz": {
+        "1024:workbench": {
+          "mins": 11,
+          "ink": 10,
+          "coil": 81,
+          "physicalSlots": 3,
+          "widths": [
+            192.45377128953774,
+            192.45377128953774
+          ],
+          "hit": [],
+          "text": [],
+          "scene": [
+            976,
+            528
+          ],
+          "png": "1024-ordinary-workbench-overdamped.png"
+        },
+        "1024:direct": {
+          "mins": 11,
+          "ink": 10,
+          "coil": 81,
+          "physicalSlots": 3,
+          "widths": [
+            237.33698296836985,
+            237.33698296836985
+          ],
+          "hit": [],
+          "text": [],
+          "scene": [
+            1024,
+            576
+          ],
+          "png": "1024-direct-fullscreen-overdamped.png"
+        },
+        "3840:workbench": {
+          "mins": 20,
+          "ink": 18,
+          "coil": 81,
+          "physicalSlots": 3,
+          "widths": [
+            1122.4521935827252,
+            1122.4521935827252
+          ],
+          "hit": [],
+          "text": [],
+          "scene": [
+            3744,
+            2044
+          ],
+          "png": "3840-ordinary-workbench-overdamped.png"
+        },
+        "3840:direct": {
+          "mins": 20,
+          "ink": 18,
+          "coil": 81,
+          "physicalSlots": 3,
+          "widths": [
+            1267.156783234127,
+            1267.156783234127
+          ],
+          "hit": [],
+          "text": [],
+          "scene": [
+            3840,
+            2160
+          ],
+          "png": "3840-direct-fullscreen-overdamped.png"
+        }
+      }
+    },
+    "generatedStory": {
+      "caption": "过阻尼 · 非振荡衰减",
+      "progress": "5/9",
+      "authored": false,
+      "view": {
+        "bounds": {
+          "minX": -3.15,
+          "maxX": 3.15,
+          "minY": -2.46,
+          "maxY": 1.65
+        },
+        "width": 1024,
+        "height": 433,
+        "scale": 0.7983869306166639,
+        "offsetX": 51.19999999999999,
+        "offsetY": -33.602189781021906,
+        "safe": {
+          "left": 30,
+          "right": 663,
+          "top": 90,
+          "bottom": 417
+        },
+        "automatic": false,
+        "stockStory": false
+      },
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "width": 1024,
+        "height": 433,
+        "back": [
+          1024,
+          433
+        ]
+      },
+      "overlays": [
+        {
+          "id": "fullscreen-formula",
+          "left": 679,
+          "right": 999,
+          "top": 23,
+          "bottom": 296.234375
+        },
+        {
+          "id": "fullscreen-title",
+          "left": 67,
+          "right": 458.65625,
+          "top": 23,
+          "bottom": 75
+        },
+        {
+          "id": "fullscreen-controls",
+          "left": 329.96875,
+          "right": 692.03125,
+          "top": 517,
+          "bottom": 571
+        },
+        {
+          "id": "story-hud",
+          "left": 369.203125,
+          "right": 652.78125,
+          "top": 436.25,
+          "bottom": 513
+        }
+      ],
+      "facts": {
+        "ppm": 82.96836982968371,
+        "coilPoints": 81,
+        "stockGroups": {
+          "actualCircuit": {
+            "left": 263.50973236009725,
+            "top": 89.97323600973233,
+            "right": 495.4063260340633,
+            "bottom": 243.04987834549877
+          },
+          "actualEnergy": {
+            "left": 524.0304136253042,
+            "top": 99.09975669099755,
+            "right": 755.9270072992701,
+            "bottom": 217.74452554744525
+          },
+          "actualLedger": {
+            "left": 279.68856447688563,
+            "top": 297.3941605839416,
+            "right": 744.3114355231144,
+            "bottom": 307.3503649635037
+          }
+        },
+        "hit": [
+          [
+            "actualEnergy",
+            "fullscreen-formula"
+          ]
+        ],
+        "fontMinPx": 11,
+        "textSamples": [
+          {
+            "s": "i=0.000 A",
+            "x": 342.7445255474452,
+            "y": 134.77615571776155,
+            "at": {
+              "x": 342.7445255474452,
+              "y": 134.77615571776155
+            },
+            "left": 319.3507267193202,
+            "right": 366.8014103130702,
+            "top": 129.80740571776155,
+            "bottom": 137.80740571776155,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 104.85888077858883
+          },
+          {
+            "s": "q=0.500 C",
+            "x": 350.2116788321168,
+            "y": 158.007299270073,
+            "at": {
+              "x": 350.2116788321168,
+              "y": 158.007299270073
+            },
+            "left": 324.6774991446168,
+            "right": 375.8020108633668,
+            "top": 153.038549270073,
+            "bottom": 163.038549270073,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 109.00729927007302
+          },
+          {
+            "s": "uC=2.000 V",
+            "x": 350.2116788321168,
+            "y": 181.23844282238443,
+            "at": {
+              "x": 350.2116788321168,
+              "y": 181.23844282238443
+            },
+            "left": 321.0090421133668,
+            "right": 380.0774014883668,
+            "top": 176.26969282238443,
+            "bottom": 184.26969282238443,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 109.00729927007302
+          },
+          {
+            "s": "uL=-2.000 V",
+            "x": 427.3722627737226,
+            "y": 197.00243309002434,
+            "at": {
+              "x": 427.3722627737226,
+              "y": 197.00243309002434
+            },
+            "left": 397.2511690237226,
+            "right": 458.1564424612226,
+            "top": 192.03368309002434,
+            "bottom": 200.03368309002434,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 92.41362530413626
+          },
+          {
+            "s": "标尺 0.500 J",
+            "x": 638.1119221411193,
+            "y": 75.8686131386861,
+            "at": {
+              "x": 638.1119221411193,
+              "y": 75.8686131386861
+            },
+            "left": 606.5423420629943,
+            "right": 668.1815022192443,
+            "top": 69.8998631386861,
+            "bottom": 80.8998631386861,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 229.31143552311437
+          },
+          {
+            "s": "过阻尼衰减 · 无振荡周期",
+            "x": 638.1119221411193,
+            "y": 274.16301703163015,
+            "at": {
+              "x": 638.1119221411193,
+              "y": 274.16301703163015
+            },
+            "left": 578.2242268286193,
+            "right": 697.9996174536193,
+            "top": 267.19426703163015,
+            "bottom": 279.19426703163015,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 229.31143552311437
+          },
+          {
+            "s": "储能 0.500 + 热 0.000 = 0.500 J · 初始+源功 0.500 J",
+            "x": 512,
+            "y": 333.0705596107056,
+            "at": {
+              "x": 512,
+              "y": 333.0705596107056
+            },
+            "left": 384.670166015625,
+            "right": 638.829833984375,
+            "top": 326.1018096107056,
+            "bottom": 338.1018096107056,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 461.62287104622874
+          },
+          {
+            "s": "初始 0.500 J · 账本残差 0.0e+0 J",
+            "x": 512,
+            "y": 358.79075425790757,
+            "at": {
+              "x": 512,
+              "y": 358.79075425790757
+            },
+            "left": 431.76123046875,
+            "right": 591.73876953125,
+            "top": 351.82200425790757,
+            "bottom": 363.82200425790757,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 461.62287104622874
+          }
+        ],
+        "outlineStrokeCount": 4,
+        "physicalSlotCount": 3,
+        "stage": [
+          1024,
+          433
+        ],
+        "actualTextHostContacts": [
+          {
+            "text": "过阻尼衰减 · 无振荡周期",
+            "via": "fullscreen-formula",
+            "ink": [
+              578.2242268286193,
+              267.19426703163015,
+              697.9996174536193,
+              279.19426703163015
+            ]
+          },
+          {
+            "text": "自由 LC/RLC · 过阻尼",
+            "via": "fullscreen-title",
+            "ink": [
+              330.92173184211526,
+              42.3499847931873,
+              436.87632168586526,
+              54.3499847931873
+            ]
+          },
+          {
+            "text": "电磁储能与耗散 · 同一标尺",
+            "via": "fullscreen-formula",
+            "ink": [
+              572.7242268286193,
+              42.3499847931873,
+              703.4996174536193,
+              54.3499847931873
+            ]
+          }
+        ],
+        "circuitWidthCSS": 231.89659367396595,
+        "energyWidthCSS": 231.89659367396595
+      },
+      "photo": "1024-actual-generated-overdamped-fifth.png"
+    },
+    "restoration": {
+      "base": "3354d8ddac7746ab27f70678b94568cd00fa20722a7e4557def4f448039540ba",
+      "first": {
+        "t": 1.2791666666666635,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.25,
+        "resistanceR": 3,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.325,
+        "chargeQ": 0.08292349761821093,
+        "currentI": -0.12669466793377446,
+        "energyElectricJ": 0.013752612914474866,
+        "energyMagneticJ": 0.002006442360356172,
+        "initialEnergyJ": 0.5,
+        "totalEmEnergyJ": 0.015759055274831037,
+        "jouleHeatJ": 0.4842409448253762,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 1.0020728691273462e-10,
+        "uCapV": 0.3316939904728437,
+        "uResV": -0.38008400380132334,
+        "uIndV": 0.04839001332847964,
+        "uDriveV": 0,
+        "lossPowerW": 0.04815461664854813,
+        "drivePowerW": 0,
+        "naturalPeriod": 1.5707963267948966,
+        "dampingRegime": 3,
+        "responseKind": 0
+      },
+      "circuit": {
+        "actual": {
+          "coil": false,
+          "energy": true
+        },
+        "off": "23420945e2217f20212338696e7e354d2a3f396075630243dcfe6002e470b6e7",
+        "original": "05-actual-circuit-off.png",
+        "restored": "3354d8ddac7746ab27f70678b94568cd00fa20722a7e4557def4f448039540ba"
+      },
+      "energy": {
+        "actual": {
+          "coil": true,
+          "energy": false
+        },
+        "off": "259336f21fd95901b8b394cf349faad7f57ae51c55fe1d26ad9ced0353de758c",
+        "original": "05-actual-energy-off.png",
+        "restored": "3354d8ddac7746ab27f70678b94568cd00fa20722a7e4557def4f448039540ba"
+      }
+    },
+    "changedResistance": {
+      "previous": {
+        "t": 1.2791666666666635,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.25,
+        "resistanceR": 3,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.325,
+        "chargeQ": 0.08292349761821093,
+        "currentI": -0.12669466793377446,
+        "energyElectricJ": 0.013752612914474866,
+        "energyMagneticJ": 0.002006442360356172,
+        "initialEnergyJ": 0.5,
+        "totalEmEnergyJ": 0.015759055274831037,
+        "jouleHeatJ": 0.4842409448253762,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 1.0020728691273462e-10,
+        "uCapV": 0.3316939904728437,
+        "uResV": -0.38008400380132334,
+        "uIndV": 0.04839001332847964,
+        "uDriveV": 0,
+        "lossPowerW": 0.04815461664854813,
+        "drivePowerW": 0,
+        "naturalPeriod": 1.5707963267948966,
+        "dampingRegime": 3,
+        "responseKind": 0
+      },
+      "next": {
+        "t": 0,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.25,
+        "resistanceR": 3.2,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.325,
+        "chargeQ": 0.5,
+        "currentI": 0,
+        "energyElectricJ": 0.5,
+        "energyMagneticJ": 0,
+        "initialEnergyJ": 0.5,
+        "totalEmEnergyJ": 0.5,
+        "jouleHeatJ": 0,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 0,
+        "uCapV": 2,
+        "uResV": 0,
+        "uIndV": -2,
+        "uDriveV": 0,
+        "lossPowerW": 0,
+        "drivePowerW": 0,
+        "naturalPeriod": 1.5707963267948966,
+        "dampingRegime": 3,
+        "responseKind": 0
+      },
+      "events": [
+        {
+          "type": "keydown",
+          "trust": true,
+          "value": "3",
+          "key": "ArrowRight"
+        },
+        {
+          "type": "input",
+          "trust": true,
+          "value": "3.2",
+          "key": null
+        },
+        {
+          "type": "change",
+          "trust": true,
+          "value": "3.2",
+          "key": null
+        }
+      ],
+      "value": "3.2",
+      "display": "3.2 Ω",
+      "formula": [
+        "\\lambda_{\\pm}=-\\frac{R}{2L}\\pm\\sqrt{\\left(\\frac{R}{2L}\\right)^2-\\frac{1}{LC}}",
+        "\\lambda_+=-1.404\\,\\mathrm{s}^{-1},\\;\\lambda_-=-11.396\\,\\mathrm{s}^{-1}",
+        "u_L+Ri+q/C=u_s",
+        "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+        "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+        "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+      ],
+      "photo": "06-actual-keyboard-R3p2-distinct-real-rates.png",
+      "step": {
+        "t": 0.016666666666666666,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.25,
+        "resistanceR": 3.2,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.325,
+        "chargeQ": 0.49896423898051406,
+        "currentI": -0.11998189781115322,
+        "energyElectricJ": 0.4979306235628071,
+        "energyMagneticJ": 0.0017994569752957518,
+        "initialEnergyJ": 0.5,
+        "totalEmEnergyJ": 0.49973008053810286,
+        "jouleHeatJ": 0.0002699194982603867,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 3.6363245747850215e-11,
+        "uCapV": 1.9958569559220563,
+        "uResV": -0.38394207299569033,
+        "uIndV": -1.6119148829263659,
+        "uDriveV": 0,
+        "lossPowerW": 0.04606609856757125,
+        "drivePowerW": 0,
+        "naturalPeriod": 1.5707963267948966,
+        "dampingRegime": 3,
+        "responseKind": 0
+      },
+      "resetExact": true
+    },
+    "oldNativePrint": {
+      "name": "actual-rlc-overdamped-circuit-energy-worksheet.svg",
+      "bytes": 7762,
+      "sha": "69e62a61051668dcf70f3b0f224ac5bd1816ec36a1b4461be1c4cc835ab116a7",
+      "pose": {
+        "t": 1.2791666666666635,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.25,
+        "resistanceR": 3,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.325,
+        "chargeQ": 0.08292349761821093,
+        "currentI": -0.12669466793377446,
+        "energyElectricJ": 0.013752612914474866,
+        "energyMagneticJ": 0.002006442360356172,
+        "initialEnergyJ": 0.5,
+        "totalEmEnergyJ": 0.015759055274831037,
+        "jouleHeatJ": 0.4842409448253762,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 1.0020728691273462e-10,
+        "uCapV": 0.3316939904728437,
+        "uResV": -0.38008400380132334,
+        "uIndV": 0.04839001332847964,
+        "uDriveV": 0,
+        "lossPowerW": 0.04815461664854813,
+        "drivePowerW": 0,
+        "naturalPeriod": 1.5707963267948966,
+        "dampingRegime": 3,
+        "responseKind": 0
+      },
+      "info": {
+        "title": "LC/RLC 自由振荡与能量",
+        "visiblePreview": null,
+        "valid": true,
+        "size": "0 0 960 530",
+        "poly": [
+          81
+        ],
+        "line": [
+          {
+            "x1": "165.153",
+            "y1": "98.35",
+            "x2": "165.153",
+            "y2": "200.993",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x1": "165.153",
+            "y1": "221.752",
+            "x2": "165.153",
+            "y2": "301.328",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x1": "165.153",
+            "y1": "98.35",
+            "x2": "262.029",
+            "y2": "98.35",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x1": "340.453",
+            "y1": "98.35",
+            "x2": "437.328",
+            "y2": "98.35",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x1": "437.328",
+            "y1": "98.35",
+            "x2": "437.328",
+            "y2": "121.416",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x1": "437.328",
+            "y1": "275.956",
+            "x2": "437.328",
+            "y2": "301.328",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x1": "165.153",
+            "y1": "301.328",
+            "x2": "437.328",
+            "y2": "301.328",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x1": "196.292",
+            "y1": "82.204",
+            "x2": "247.036",
+            "y2": "82.204",
+            "stroke": "#111827",
+            "stroke-width": "1.8",
+            "marker-end": "url(#pf-arrow)"
+          },
+          {
+            "x1": "496.146",
+            "y1": "266.73",
+            "x2": "819.066",
+            "y2": "266.73",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x1": "496.146",
+            "y1": "101.81",
+            "x2": "819.066",
+            "y2": "101.81",
+            "stroke": "#111827",
+            "stroke-width": "1.5",
+            "stroke-dasharray": "5,4"
+          },
+          {
+            "x1": "802.92",
+            "y1": "395.321",
+            "x2": "802.92",
+            "y2": "373.409",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          }
+        ],
+        "rect": [
+          {
+            "x": "0",
+            "y": "0",
+            "width": "960",
+            "height": "530",
+            "fill": "#ffffff"
+          },
+          {
+            "x": "135.168",
+            "y": "198.109",
+            "width": "59.971",
+            "height": "5.766",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "135.168",
+            "y": "218.869",
+            "width": "59.971",
+            "height": "5.766",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "262.029",
+            "y": "87.971",
+            "width": "78.423",
+            "height": "20.759",
+            "fill": "url(#pf-hatch)",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "516.905",
+            "y": "101.81",
+            "width": "59.971",
+            "height": "164.92",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "516.905",
+            "y": "262.194",
+            "width": "59.971",
+            "height": "4.536",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "620.701",
+            "y": "101.81",
+            "width": "59.971",
+            "height": "164.92",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "620.701",
+            "y": "266.068",
+            "width": "59.971",
+            "height": "0.662",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "724.496",
+            "y": "101.81",
+            "width": "59.971",
+            "height": "164.92",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "724.496",
+            "y": "107.008",
+            "width": "59.971",
+            "height": "159.722",
+            "fill": "url(#pf-hatch)",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "157.08",
+            "y": "377.445",
+            "width": "17.764",
+            "height": "13.839",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "174.844",
+            "y": "377.445",
+            "width": "2.592",
+            "height": "13.839",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "177.436",
+            "y": "377.445",
+            "width": "625.484",
+            "height": "13.839",
+            "fill": "url(#pf-hatch)",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          },
+          {
+            "x": "157.08",
+            "y": "377.445",
+            "width": "645.839",
+            "height": "13.839",
+            "fill": "none",
+            "stroke": "#111827",
+            "stroke-width": "1.5"
+          }
+        ],
+        "labels": [
+          "自由 LC/RLC · 过阻尼",
+          "+",
+          "−",
+          "R=3.00 Ω",
+          "i=-0.127 A",
+          "q=0.083 C",
+          "uC=0.332 V",
+          "uL=0.048 V",
+          "C=0.25 F",
+          "L=0.25 H",
+          "正向：流入上板 · 电流随符号反向",
+          "电磁储能与耗散 · 同一标尺",
+          "标尺 0.500 J",
+          "电场能",
+          "0.014 J",
+          "磁场能",
+          "0.002 J",
+          "焦耳热",
+          "0.484 J",
+          "过阻尼衰减 · 无振荡周期",
+          "储能 0.016 + 热 0.484 = 0.500 J · 初始+源功 0.500 J",
+          "初始 0.500 J · 账本残差 1.0e-10 J"
+        ],
+        "printed": [
+          {
+            "t": "自由 LC/RLC · 过阻尼",
+            "b": [
+              243.6568603515625,
+              21.905506134033203,
+              358.8251495361328,
+              35.28987216949463
+            ]
+          },
+          {
+            "t": "+",
+            "b": [
+              205.59007263183594,
+              186.8255157470703,
+              212.36590814590454,
+              200.20988178253174
+            ]
+          },
+          {
+            "t": "−",
+            "b": [
+              205.59007263183594,
+              214.50450134277344,
+              212.36590814590454,
+              227.88886737823486
+            ]
+          },
+          {
+            "t": "R=3.00 Ω",
+            "b": [
+              277.4210205078125,
+              58.81050491333008,
+              325.5072593688965,
+              72.1948709487915
+            ]
+          },
+          {
+            "t": "i=-0.127 A",
+            "b": [
+              218.71414184570312,
+              140.69351196289062,
+              271.4574203491211,
+              154.07787799835205
+            ]
+          },
+          {
+            "t": "q=0.083 C",
+            "b": [
+              229.75189208984375,
+              172.98550415039062,
+              280.4901924133301,
+              186.36987018585205
+            ]
+          },
+          {
+            "t": "uC=0.332 V",
+            "b": [
+              225.53790283203125,
+              205.2775115966797,
+              285.3906669616699,
+              218.6618776321411
+            ]
+          },
+          {
+            "t": "uL=0.048 V",
+            "b": [
+              333.1285400390625,
+              227.1905059814453,
+              392.308406829834,
+              240.57487201690674
+            ]
+          },
+          {
+            "t": "C=0.25 F",
+            "b": [
+              235.86785888671875,
+              257.1755065917969,
+              281.27722549438477,
+              270.5598726272583
+            ]
+          },
+          {
+            "t": "L=0.25 H",
+            "b": [
+              347.0885314941406,
+              257.1755065917969,
+              394.501895904541,
+              270.5598726272583
+            ]
+          },
+          {
+            "t": "正向：流入上板 · 电流随符号反向",
+            "b": [
+              211.9212646484375,
+              332.1394958496094,
+              390.56072998046875,
+              345.5238618850708
+            ]
+          },
+          {
+            "t": "电磁储能与耗散 · 同一标尺",
+            "b": [
+              584.0481567382812,
+              21.905506134033203,
+              726.5498352050781,
+              35.28987216949463
+            ]
+          },
+          {
+            "t": "标尺 0.500 J",
+            "b": [
+              623.1033325195312,
+              58.81050491333008,
+              686.8411483764648,
+              72.1948709487915
+            ]
+          },
+          {
+            "t": "电场能",
+            "b": [
+              528.8220825195312,
+              277.93450927734375,
+              564.9598693847656,
+              291.3188753128052
+            ]
+          },
+          {
+            "t": "0.014 J",
+            "b": [
+              529.574951171875,
+              304.46051025390625,
+              564.8866729736328,
+              317.8448762893677
+            ]
+          },
+          {
+            "t": "磁场能",
+            "b": [
+              631.2786254882812,
+              277.93450927734375,
+              668.7548522949219,
+              291.3188753128052
+            ]
+          },
+          {
+            "t": "0.002 J",
+            "b": [
+              633.3699340820312,
+              304.46051025390625,
+              668.6816558837891,
+              317.8448762893677
+            ]
+          },
+          {
+            "t": "焦耳热",
+            "b": [
+              736.4130859375,
+              277.93450927734375,
+              772.5508728027344,
+              291.3188753128052
+            ]
+          },
+          {
+            "t": "0.484 J",
+            "b": [
+              737.1659545898438,
+              304.46051025390625,
+              772.4776763916016,
+              317.8448762893677
+            ]
+          },
+          {
+            "t": "过阻尼衰减 · 无振荡周期",
+            "b": [
+              590.0711669921875,
+              334.4455261230469,
+              720.5269165039062,
+              347.8298921585083
+            ]
+          },
+          {
+            "t": "储能 0.016 + 热 0.484 = 0.500 J · 初始+源功 0.500 J",
+            "b": [
+              350.6422119140625,
+              416.3285217285156,
+              610.0481567382812,
+              429.71288776397705
+            ]
+          },
+          {
+            "t": "初始 0.500 J · 账本残差 1.0e-10 J",
+            "b": [
+              396.59869384765625,
+              452.0804748535156,
+              564.0902557373047,
+              465.46484088897705
+            ]
+          }
+        ],
+        "arrows": [
+          {
+            "x1": "196.292",
+            "y1": "82.204",
+            "x2": "247.036",
+            "y2": "82.204",
+            "stroke": "#111827",
+            "stroke-width": "1.8",
+            "marker-end": "url(#pf-arrow)"
+          }
+        ],
+        "circles": 0
+      },
+      "png": "06-actual-overdamped-native-SVG.png"
+    }
+  },
+  "r2": {
+    "run": 47459962989,
+    "harness": "24a0c8d993533d213befcfa1c547f29862046ae6",
+    "webHeldArtifact": 15906529800,
+    "webHeldArchive": {
+      "sha": "70feb8dab72eaa72aa40207856676801f0a7fa7a84e94e220f0b05d9950a0123",
+      "archiveBytes": 1374140,
+      "crc": true,
+      "members": {
+        "04-actual-separate-axes.png": {
+          "bytes": 457397,
+          "sha256": "9910ec8df7717173d6524ada49be9052219551dad9f933eed4d2da7b5242fa67",
+          "gitSha1": "92ae8b9055b4e44a5bb1579fcd3b401968fada28",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "01-real-overdamped-step-held-absence.png": {
+          "bytes": 455774,
+          "sha256": "768327877f37ad1e5e129eab45f10ab42b459f5f4d8c432cc3a3a39ee3c6ef64",
+          "gitSha1": "452b98ed10b67a196a5a4764b07edebeb962f7cc",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "04-actual-shared-axes.png": {
+          "bytes": 455774,
+          "sha256": "768327877f37ad1e5e129eab45f10ab42b459f5f4d8c432cc3a3a39ee3c6ef64",
+          "gitSha1": "452b98ed10b67a196a5a4764b07edebeb962f7cc",
+          "nativeSize": [
+            1280,
+            720
+          ]
+        },
+        "font.txt": {
+          "bytes": 17,
+          "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+          "gitSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+        },
+        "report.json": {
+          "bytes": 41698,
+          "sha256": "ad456c5ad6658d94708eb19e8b67d05f90ea077c7401784f16b2d2114153ab9f",
+          "gitSha1": "a64d0776428bb32ef2b636f08087d701dc6ce111"
+        }
+      }
+    },
+    "fileArtifact": 15906273455,
+    "fileArchive": {
+      "sha": "528c7abc40c84f6092fac10006f9028c6d5aad8f33c2a983ae12e1fbccd98d04",
+      "archiveBytes": 332854,
+      "crc": true,
+      "members": {
+        "file-six-genuine-steps-overdamped-ledger.png": {
+          "bytes": 177730,
+          "sha256": "f5f699ab4b9d7b01595c1d27e9e039eebe25e3e4fb10f80eb1cdffbe26423590",
+          "gitSha1": "676da1bf81a74fd34fc909c7239f70c7324a33da",
+          "nativeSize": [
+            1280,
+            760
+          ]
+        },
+        "file-true-rlc-overdamped-stock.png": {
+          "bytes": 162659,
+          "sha256": "67a09a7cb62dc0f7228f12e28206bd4a92748a713593e0584dc125cf8a0784e5",
+          "gitSha1": "2e372bd87e6f0366001700ad55177ab32c274c3f",
+          "nativeSize": [
+            1280,
+            760
+          ]
+        },
+        "report.json": {
+          "bytes": 5643,
+          "sha256": "b9c327d70c0dcd35b5767fdcc17cfbbcfb7e7a8fdd60078c14b216b03e0b7dc8",
+          "gitSha1": "f790d2af8909d85a21497bef57e888526b48a598"
+        },
+        "font.txt": {
+          "bytes": 17,
+          "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+          "gitSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+        }
+      }
+    },
+    "held": {
+      "state": {
+        "t": 1.0999999999999974,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.25,
+        "resistanceR": 3,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.325,
+        "chargeQ": 0.10903343296194885,
+        "currentI": -0.16658067152361777,
+        "energyElectricJ": 0.02377657900693559,
+        "energyMagneticJ": 0.00346864001565743,
+        "initialEnergyJ": 0.5,
+        "totalEmEnergyJ": 0.02724521902259302,
+        "jouleHeatJ": 0.4727547810776094,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 1.0020240193142627e-10,
+        "uCapV": 0.4361337318477954,
+        "uResV": -0.4997420145708533,
+        "uIndV": 0.06360828272305791,
+        "uDriveV": 0,
+        "lossPowerW": 0.08324736037577832,
+        "drivePowerW": 0,
+        "naturalPeriod": 1.5707963267948966,
+        "dampingRegime": 3,
+        "responseKind": 0
+      },
+      "clocks": {
+        "canvas": 1.0999999999999974,
+        "readouts": 1.0999999999999974,
+        "chart": 1.0999999999999974
+      },
+      "actualPeriodControls": {
+        "dampedPeriod": {
+          "count": 0,
+          "val": null,
+          "actualAvailable": false
+        },
+        "measuredPeriod": {
+          "count": 1,
+          "val": "—",
+          "actualAvailable": false
+        }
+      },
+      "genuineSteps": 66,
+      "axes": {
+        "shared": {
+          "a": "totalEmEnergyJ",
+          "b": "jouleHeatJ",
+          "n": 67,
+          "rails": {
+            "left": [
+              {
+                "s": "0",
+                "x": 39,
+                "y": 80,
+                "at": {
+                  "x": 39,
+                  "y": 80
+                },
+                "left": 31.365234375,
+                "right": 38.365234375,
+                "top": 74.125,
+                "bottom": 83.125,
+                "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                "color": "#38bdf8",
+                "factor": 1,
+                "maxWidth": null
+              },
+              {
+                "s": "0.5",
+                "x": 39,
+                "y": 23,
+                "at": {
+                  "x": 39,
+                  "y": 23
+                },
+                "left": 19.916015625,
+                "right": 38.365234375,
+                "top": 17.125,
+                "bottom": 26.125,
+                "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                "color": "#38bdf8",
+                "factor": 1,
+                "maxWidth": null
+              }
+            ],
+            "right": []
+          },
+          "labels": [
+            "总电磁储能 (J) · 点击切换",
+            "累计焦耳热 (J) · 点击切换"
+          ]
+        },
+        "separate": {
+          "a": "chargeQ",
+          "b": "currentI",
+          "n": 67,
+          "rails": {
+            "left": [
+              {
+                "s": "0.25",
+                "x": 39,
+                "y": 55,
+                "at": {
+                  "x": 39,
+                  "y": 55
+                },
+                "left": 12.28125,
+                "right": 38.365234375,
+                "top": 49.125,
+                "bottom": 58.125,
+                "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                "color": "#38bdf8",
+                "factor": 1,
+                "maxWidth": null
+              },
+              {
+                "s": "0.5",
+                "x": 39,
+                "y": 22,
+                "at": {
+                  "x": 39,
+                  "y": 22
+                },
+                "left": 19.916015625,
+                "right": 38.365234375,
+                "top": 16.125,
+                "bottom": 25.125,
+                "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                "color": "#38bdf8",
+                "factor": 1,
+                "maxWidth": null
+              }
+            ],
+            "right": [
+              {
+                "s": "-0.5",
+                "x": 345,
+                "y": 69,
+                "at": {
+                  "x": 345,
+                  "y": 69
+                },
+                "left": 345,
+                "right": 367.779296875,
+                "top": 63.125,
+                "bottom": 72.125,
+                "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                "color": "#f472b6",
+                "factor": 1,
+                "maxWidth": null
+              },
+              {
+                "s": "0",
+                "x": 345,
+                "y": 17,
+                "at": {
+                  "x": 345,
+                  "y": 17
+                },
+                "left": 345,
+                "right": 352,
+                "top": 11.125,
+                "bottom": 20.125,
+                "font": "12px system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                "color": "#f472b6",
+                "factor": 1,
+                "maxWidth": null
+              }
+            ]
+          },
+          "labels": [
+            "上板电荷 q (C) · 点击切换",
+            "有向电流 i (A) · 点击切换"
+          ]
+        }
+      }
+    },
+    "file": {
+      "status": "SCOPED_NATIVE_NOT_STRICT",
+      "phases": {
+        "true-overdamped-file-only": "SCOPED_ASSERTED_PENDING_VISUAL"
+      },
+      "red": [],
+      "holds": [],
+      "errors": [],
+      "network": [],
+      "file": {
+        "scheme": "file:",
+        "bytes": 2156996,
+        "sha256": "e2d96d3f6a54713afa6c1f64f57906471c85d7f3af54830cae339b81e9215273",
+        "start": {
+          "t": 0,
+          "mode": "rlc-damped",
+          "inductanceH": 0.25,
+          "capacitanceF": 0.25,
+          "resistanceR": 3,
+          "initialChargeC": 0.5,
+          "driveVoltAmpUm": 10,
+          "driveOmega": 6.325,
+          "chargeQ": 0.5,
+          "currentI": 0,
+          "energyElectricJ": 0.5,
+          "energyMagneticJ": 0,
+          "initialEnergyJ": 0.5,
+          "totalEmEnergyJ": 0.5,
+          "jouleHeatJ": 0,
+          "sourceWorkJ": 0,
+          "energyResidualJ": 0,
+          "uCapV": 2,
+          "uResV": 0,
+          "uIndV": -2,
+          "uDriveV": 0,
+          "lossPowerW": 0,
+          "drivePowerW": 0,
+          "naturalPeriod": 1.5707963267948966,
+          "dampingRegime": 3,
+          "responseKind": 0
+        },
+        "a": [
+          "\\lambda_{\\pm}=-\\frac{R}{2L}\\pm\\sqrt{\\left(\\frac{R}{2L}\\right)^2-\\frac{1}{LC}}",
+          "\\lambda_+=-1.528\\,\\mathrm{s}^{-1},\\;\\lambda_-=-10.472\\,\\mathrm{s}^{-1}",
+          "u_L+Ri+q/C=u_s",
+          "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ],
+        "initial": "file-true-rlc-overdamped-stock.png",
+        "after": {
+          "state": {
+            "t": 0.09999999999999999,
+            "mode": "rlc-damped",
+            "inductanceH": 0.25,
+            "capacitanceF": 0.25,
+            "resistanceR": 3,
+            "initialChargeC": 0.5,
+            "driveVoltAmpUm": 10,
+            "driveOmega": 6.325,
+            "chargeQ": 0.4724935531557415,
+            "currentI": -0.45383133432633377,
+            "energyElectricJ": 0.446500315547475,
+            "energyMagneticJ": 0.02574536000205257,
+            "initialEnergyJ": 0.5,
+            "totalEmEnergyJ": 0.47224567554952757,
+            "jouleHeatJ": 0.027754324539565098,
+            "sourceWorkJ": 0,
+            "energyResidualJ": 8.909262216860725e-11,
+            "uCapV": 1.889974212622966,
+            "uResV": -1.3614940029790012,
+            "uIndV": -0.5284802096439647,
+            "uDriveV": 0,
+            "lossPowerW": 0.6178886400492616,
+            "drivePowerW": 0,
+            "naturalPeriod": 1.5707963267948966,
+            "dampingRegime": 3,
+            "responseKind": 0
+          },
+          "labels": {
+            "chargeQ": "0.472 C",
+            "currentI": "-0.454 A",
+            "energyElectricJ": "0.447 J",
+            "energyMagneticJ": "0.026 J",
+            "totalEmEnergyJ": "0.472 J",
+            "jouleHeatJ": "0.028 J",
+            "naturalPeriod": "1.571 s",
+            "dampedPeriod": null,
+            "measuredPeriod": "—"
+          },
+          "optionalRendered": {
+            "dampedPeriod": {
+              "count": 0,
+              "val": null,
+              "actualAvailable": false
+            },
+            "measuredPeriod": {
+              "count": 1,
+              "val": "—",
+              "actualAvailable": false
+            }
+          },
+          "clocks": {
+            "canvas": 0.09999999999999999,
+            "readouts": 0.09999999999999999,
+            "chart": 0.09999999999999999
+          },
+          "formula": [
+            "\\lambda_{\\pm}=-\\frac{R}{2L}\\pm\\sqrt{\\left(\\frac{R}{2L}\\right)^2-\\frac{1}{LC}}",
+            "\\lambda_+=-1.528\\,\\mathrm{s}^{-1},\\;\\lambda_-=-10.472\\,\\mathrm{s}^{-1}",
+            "u_L+Ri+q/C=u_s",
+            "i=-0.454\\,\\mathrm A,\\;q=0.472\\,\\mathrm C",
+            "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+            "Q_{\\rm heat}=0.028\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+          ],
+          "signs": {
+            "plateColors": [
+              "#fb7185",
+              "#38bdf8"
+            ],
+            "plateRects": [
+              {
+                "a": {
+                  "x": 214.6496350364963,
+                  "y": 171.96715328467153
+                },
+                "b": {
+                  "x": 259.05839416058393,
+                  "y": 176.23722627737223
+                },
+                "color": "#fb7185"
+              },
+              {
+                "a": {
+                  "x": 214.6496350364963,
+                  "y": 187.33941605839414
+                },
+                "b": {
+                  "x": 259.05839416058393,
+                  "y": 191.60948905109487
+                },
+                "color": "#38bdf8"
+              }
+            ],
+            "otherWidthHeightMatches": [],
+            "shaft": [
+              {
+                "x": 259.9124087591241,
+                "y": 86.13868613138683
+              },
+              {
+                "x": 297.4890510948905,
+                "y": 86.13868613138683
+              }
+            ],
+            "actualQ": 0.4724935531557415,
+            "actualI": -0.45383133432633377
+          },
+          "photo": "file-six-genuine-steps-overdamped-ledger.png"
+        },
+        "resetExact": true
+      }
+    }
+  },
+  "r3TitleOnly": {
+    "run": 47460247465,
+    "harness": "0f8ec31989bad096b8c450ae1c2161bdb20e044b",
+    "artifact": 15906704326,
+    "archive": {
+      "sha": "e04a5de67b9f40a8784d0a6b1ae7de03460985342cee07f327be3c69cb927e19",
+      "archiveBytes": 3246,
+      "crc": true,
+      "members": {
+        "overdamped-corrected-metadata-only.svg": {
+          "bytes": 7774,
+          "sha256": "2a36986fd16642c9b2d86e6214d5475f64749113ad303ec47aad8ac53c6bda5d",
+          "gitSha1": "1b19a88cae88a6bef0d82e1aec2493e482baf208"
+        },
+        "same-native-state-title-only.json": {
+          "bytes": 777,
+          "sha256": "9f08342ea77fc3ff65abab8ed970ef8bc96e8ba73df1c976aa1736425480784c",
+          "gitSha1": "cfb1ff1526aca9f37e958f4c0e31f8714453a50a"
+        },
+        "test.log": {
+          "bytes": 482,
+          "sha256": "460cab335b90cf03a18926903aa880411983065a256880746fa42731c8849428",
+          "gitSha1": "50d7e8af35b04a9b1e66d1ed655912b4c9c76d79"
+        }
+      }
+    },
+    "actualDiff": {
+      "originalRun": 47459560201,
+      "originalArtifact": 15905348468,
+      "originalName": "actual-rlc-overdamped-circuit-energy-worksheet.svg",
+      "stateT": 1.2791666666666635,
+      "changedLines1Based": [
+        2
+      ],
+      "titleBefore": "LC/RLC 自由振荡与能量",
+      "titleAfter": "RLC 过阻尼：非振荡衰减与能量",
+      "shaBefore": "69e62a61051668dcf70f3b0f224ac5bd1816ec36a1b4461be1c4cc835ab116a7",
+      "shaAfter": "2a36986fd16642c9b2d86e6214d5475f64749113ad303ec47aad8ac53c6bda5d",
+      "bytesBefore": 7762,
+      "bytesAfter": 7774,
+      "bodyByteExactlyEqual": true,
+      "rawBrowserOriginalByteExactlyEqual": true,
+      "source": "actual model IR and production export-studio renderDiagramToSvg at the retained native pose; not a second screenshot/test or a replacement proof for the UI"
+    }
+  },
+  "exclusions": [
+    "No published/main or SDK/Stage/ledger edits",
+    "Story host geometry and active readout/plot timing belong to root, no local strict promotion",
+    "No external hardware, high energy or actual circuit build"
+  ]
+}

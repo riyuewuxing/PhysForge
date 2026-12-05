@@ -1,0 +1,84 @@
+{
+  "product": "ba1617596321a79d3fc38378534700795fbcb0e7",
+  "source": "0a4452d015c426ed15d8e8cdf744510f6216c549",
+  "scope": "file",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-overdamped-decay",
+  "build": null,
+  "phases": {
+    "true-overdamped-file-only": "RED"
+  },
+  "red": [
+    {
+      "name": "true-overdamped-file-only",
+      "error": "locator.textContent: Timeout 12500ms exceeded.\nCall log:\n  - waiting for getByTestId('sf-lc-dampedPeriod')\n\n    at find (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:196:75)\n    at synchronized (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:198:19)\n    at async file (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:417:14)\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:75:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-overdamped-native.mjs:437:7"
+    }
+  ],
+  "holds": [],
+  "errors": [],
+  "network": [],
+  "images": {
+    "file-true-rlc-overdamped-stock.png": {
+      "sha256": "67a09a7cb62dc0f7228f12e28206bd4a92748a713593e0584dc125cf8a0784e5",
+      "bytes": 162659,
+      "viewport": {
+        "width": 1280,
+        "height": 760
+      },
+      "origin": "native original viewport"
+    },
+    "stopped-true-overdamped-file-only.png": {
+      "sha256": "f5f699ab4b9d7b01595c1d27e9e039eebe25e3e4fb10f80eb1cdffbe26423590",
+      "bytes": 177730,
+      "viewport": {
+        "width": 1280,
+        "height": 760
+      },
+      "origin": "native original viewport"
+    }
+  },
+  "browser": "159.0.8154.6",
+  "file": {
+    "scheme": "file:",
+    "bytes": 2156996,
+    "sha256": "e2d96d3f6a54713afa6c1f64f57906471c85d7f3af54830cae339b81e9215273",
+    "start": {
+      "t": 0,
+      "mode": "rlc-damped",
+      "inductanceH": 0.25,
+      "capacitanceF": 0.25,
+      "resistanceR": 3,
+      "initialChargeC": 0.5,
+      "driveVoltAmpUm": 10,
+      "driveOmega": 6.325,
+      "chargeQ": 0.5,
+      "currentI": 0,
+      "energyElectricJ": 0.5,
+      "energyMagneticJ": 0,
+      "initialEnergyJ": 0.5,
+      "totalEmEnergyJ": 0.5,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 0,
+      "energyResidualJ": 0,
+      "uCapV": 2,
+      "uResV": 0,
+      "uIndV": -2,
+      "uDriveV": 0,
+      "lossPowerW": 0,
+      "drivePowerW": 0,
+      "naturalPeriod": 1.5707963267948966,
+      "dampingRegime": 3,
+      "responseKind": 0
+    },
+    "a": [
+      "\\lambda_{\\pm}=-\\frac{R}{2L}\\pm\\sqrt{\\left(\\frac{R}{2L}\\right)^2-\\frac{1}{LC}}",
+      "\\lambda_+=-1.528\\,\\mathrm{s}^{-1},\\;\\lambda_-=-10.472\\,\\mathrm{s}^{-1}",
+      "u_L+Ri+q/C=u_s",
+      "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+      "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+      "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+    ],
+    "initial": "file-true-rlc-overdamped-stock.png"
+  },
+  "status": "RED_PRESERVE_ACTUAL_PARTIAL"
+}
