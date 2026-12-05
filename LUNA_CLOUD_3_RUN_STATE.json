@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "agent": "Luna Cloud 3",
+  "branch": "assist/v4-cloud-luna-3-mechanics",
+  "task_id": "PF-V4-LUNA-CLOUD-3-MECHANICS-01",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-05T13:06:37Z",
+  "latest_product_sha": "e293743fb2869f61a14ada5e40f74e7d6767a572",
+  "base_sha": "e293743fb2869f61a14ada5e40f74e7d6767a572",
+  "source_lineage": {
+    "inherited_branch": "assist/v4-reference-batch3-luna-c",
+    "inherited_head": "b8f32333c002dad85f1138575b146d6319141db6",
+    "inherited_product_sha": "dee1a0cab220f786abf4c81dba12774c330458d5",
+    "inherited_scope": ["M02", "M07"],
+    "migration": "Three-way source diff from C base 14eb24379b727679dd964c464440b7e4ba5f5a42 to C product dee1a0cab220f786abf4c81dba12774c330458d5; five model-owned files apply cleanly to the requested e293 baseline. No generated artifacts copied."
+  },
+  "model_progress": {
+    "M02": {
+      "model_id": "mech-dynamic-equilibrium",
+      "source_changes_migrated": true,
+      "unit_regression": "PASS: 7 test files, 36 assertions",
+      "visual_dynamic_interaction_acceptance": "PENDING_PUBLIC_RUNNER_AND_IMAGE_REVIEW"
+    },
+    "M03": {
+      "model_id": "mech-constrained-velocity",
+      "source_repair_decision": "PENDING_ACTUAL_PRESET_AND_SCREENSHOT_REVIEW",
+      "unit_regression": "PASS: 3 test files, 25 assertions",
+      "visual_dynamic_interaction_acceptance": "PENDING_PUBLIC_RUNNER_AND_IMAGE_REVIEW"
+    },
+    "M07": {
+      "model_id": "mech-conical-turntable",
+      "source_changes_migrated": "LOCAL_PATCH_REVIEWED_PENDING_MODEL_COMMIT",
+      "unit_regression": "PASS: 2 test files, 26 assertions on the full local worktree; rerun in public CI after its independent commit",
+      "visual_dynamic_interaction_acceptance": "PENDING_PUBLIC_RUNNER_AND_IMAGE_REVIEW"
+    }
+  },
+  "last_evidence": [
+    "The public repository riyuewuxing/PhysForge is confirmed public and push permission is available through the authorized GitHub connector.",
+    "Created the isolated local and remote construction branch from the exact common baseline e293743fb2869f61a14ada5e40f74e7d6767a572.",
+    "Read the requested mission, CHAT_SESSION_HANDOFF.md, AGENTS.md, C handoff, and C run state; C marked M03 screenshot acceptance incomplete and is STOPPED.",
+    "Verified the assigned model IDs: M02 mech-dynamic-equilibrium, M03 mech-constrained-velocity, and M07 mech-conical-turntable.",
+    "Applied the C branch M02/M07 model-local formula-display edits and their tests in the worktree; M07 will be pushed in its own model milestone. Physical solvers, simulation initial conditions, shared hosts, global CSS, and other work lines are untouched.",
+    "Ran the three assigned model test suites directly with the installed Vitest binary after the pnpm wrapper attempted an unwritable home-cache path: 12 files and 87 assertions passed (M02 36, M03 25, M07 26).",
+    "Added a branch-only public ubuntu-latest workflow and exact viewport browser audit. Pending public-runner execution and actual screenshot review; no static screenshot or automated result will be treated as dynamic demonstration acceptance."
+  ],
+  "completed": [
+    "Created the independent construction branch at the requested shared baseline.",
+    "Migrated the C M02 and M07 formula-display source/test changes without importing unrelated branch changes.",
+    "Passed all 87 affected model regression assertions across M02, M03, and M07 on the current local worktree; public CI must independently reproduce them on the pushed source."
+  ],
+  "remaining": [
+    "Run the branch-only public workflow and inspect the actual screenshots for every M02/M03/M07 preset at 1024x571 DPR1 chalkboard, 1920x1080 DPR1 chalkboard, 3840x2160 DPR1 chalkboard, 390x844 DPR2 chalkboard, and 1920x1080 DPR1 projector.",
+    "Verify workbench, direct speech, Story beats and previous/next navigation, readable formulas, camera zoom/pan/reset with exact physical state preservation, and actual per-preset playback/terminal evidence.",
+    "Decide M03 repairs from the current stock presets and actual screenshots; implement only reproduced model-owned issues and keep constraints and trajectory physics unchanged.",
+    "Commit and push each completed model independently; update this state with actual source SHAs, test reports, artifact IDs/checksums, observed limitations, and the STOPPED handoff."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Commit the M02 work and public-runner audit harness, then inspect actual M03/M07/M02 captures and motion proof before closing any model."
+}

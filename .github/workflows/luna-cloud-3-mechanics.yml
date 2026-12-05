@@ -1,0 +1,279 @@
+name: Luna Cloud 3 mechanics requalification
+
+on:
+  push:
+    branches:
+      - assist/v4-cloud-luna-3-mechanics
+    paths:
+      - .github/workflows/luna-cloud-3-mechanics.yml
+      - scripts/requalification-luna-cloud-3-matrix.mjs
+      - simulations/mech-dynamic-equilibrium/**
+      - simulations/mech-constrained-velocity/**
+      - simulations/mech-conical-turntable/**
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/assist/v4-cloud-luna-3-mechanics'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check audit scripts
+        run: |
+          node --check scripts/requalification-luna-cloud-3-matrix.mjs
+          node --check scripts/requalification-chat-luna-m02-visual.mjs
+          node --check scripts/requalification-chat-hydrogen-m03.mjs
+          node --check scripts/requalification-chat-hydrogen-m07.mjs
+      - name: Run owned model regression suites
+        run: |
+          mkdir -p artifacts/luna-cloud-3/build
+          pnpm exec vitest run \
+            simulations/mech-dynamic-equilibrium/*.test.ts \
+            simulations/mech-constrained-velocity/*.test.ts \
+            simulations/mech-conical-turntable/*.test.ts \
+            --reporter=json --outputFile=artifacts/luna-cloud-3/build/model-tests.json
+      - name: Verify the discovered model test report
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const report=JSON.parse(fs.readFileSync('artifacts/luna-cloud-3/build/model-tests.json','utf8'));
+          const expected=['mech-dynamic-equilibrium','mech-constrained-velocity','mech-conical-turntable'];
+          for(const id of expected){
+            const files=report.testResults.filter(row=>row.name.includes(`/simulations/${id}/`));
+            const assertions=files.flatMap(row=>row.assertionResults??[]);
+            if(!files.length||!assertions.length||assertions.some(row=>row.status!=='passed')) throw Error(`${id}: missing or failing assertions`);
+            console.log(`${id}: ${files.length} files, ${assertions.length} assertions passed`);
+          }
+          if(report.numFailedTests!==0||report.numPassedTests<80) throw Error(`unexpected aggregate: ${report.numPassedTests} passed, ${report.numFailedTests} failed`);
+          JS
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Build exact /PhysForge/ distribution
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Bind build provenance to the exact commit and dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {gzipSync} from 'node:zlib';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(entry=>{
+            const file=path.join(dir,entry.name);
+            return entry.isDirectory()?walk(file):entry.name==='t02-build-provenance.json'?[]:[[path.relative(root,file).replace(/\\/g,'/'),hash(fs.readFileSync(file))]];
+          });
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const entry=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!entry) throw Error('No bundled app entry in /PhysForge/');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',entry))).length;
+          if(entryGzipBytes>=350*1024) throw Error(`first-screen JS gzip budget exceeded: ${entryGzipBytes}`);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,
+            indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const json=JSON.stringify(provenance,null,2)+'\n';
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
+          fs.writeFileSync('artifacts/luna-cloud-3/build/provenance.json',json);
+          console.log(json);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luna-cloud-3-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: luna-cloud-3-build-evidence
+          path: artifacts/luna-cloud-3/build
+          if-no-files-found: warn
+          retention-days: 14
+
+  exact-matrix:
+    needs: build
+    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/assist/v4-cloud-luna-3-mechanics'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: luna-cloud-3-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install public runner CJK font
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Install public runner Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Capture workbench, speech, Story, formulas, camera and exact interactions
+        env:
+          PHYSFORGE_PRODUCT_SHA: ${{ github.sha }}
+        run: node scripts/requalification-luna-cloud-3-matrix.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: luna-cloud-3-exact-viewport-evidence
+          path: artifacts/requalification-luna-cloud-3-matrix
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 14
+
+  m02-dynamics:
+    needs: build
+    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/assist/v4-cloud-luna-3-mechanics'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: luna-cloud-3-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install public runner CJK font
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright install ffmpeg
+      - name: Verify all M02 presets, live playback, formulas and controls
+        env:
+          PHYSFORGE_PRODUCT_SHA: ${{ github.sha }}
+        run: node scripts/requalification-chat-luna-m02-visual.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: luna-cloud-3-m02-dynamics
+          path: artifacts/requalification-chat-luna-m02
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 14
+
+  constrained-turntable-dynamics:
+    needs: build
+    if: github.repository == 'riyuewuxing/PhysForge' && github.ref == 'refs/heads/assist/v4-cloud-luna-3-mechanics'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: m03
+            preset: boat-dock-winch
+          - model: m03
+            preset: ladder-sliding-wall
+          - model: m03
+            preset: wedge-vertical-rod
+          - model: m03
+            preset: dual-rope-asymmetric
+          - model: m07
+            preset: turntable-friction-flip
+          - model: m07
+            preset: turntable-breakout
+          - model: m07
+            preset: conical-pendulum-steady
+          - model: m07
+            preset: turntable-a-dominant
+          - model: m07
+            preset: turntable-balanced
+          - model: m07
+            preset: conical-pendulum-rest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: luna-cloud-3-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install public runner CJK font
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright install ffmpeg
+      - name: Check physical oracle, trajectories, force ownership and viewport proof
+        env:
+          PHYSFORGE_PRODUCT_SHA: ${{ github.sha }}
+        run: node scripts/requalification-chat-hydrogen-${{ matrix.model }}.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: luna-cloud-3-${{ matrix.model }}-${{ matrix.preset }}
+          path: artifacts/chat-hydrogen-${{ matrix.model }}/${{ matrix.preset }}
+          if-no-files-found: warn
+          include-hidden-files: true
+          retention-days: 14
