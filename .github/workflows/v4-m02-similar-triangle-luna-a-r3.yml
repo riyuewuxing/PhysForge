@@ -1,0 +1,66 @@
+name: V4 M02 actual compact force caption and domain readback
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m02-similar-triangle']
+    paths: ['.github/workflows/v4-m02-similar-triangle-luna-a-r3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m02-similar-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m02-similar-triangle-native-r1
+          path: m02-similar-r1
+          run-id: '47454111207'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m02-similar-triangle-held-r2
+          path: m02-similar-r2
+          run-id: '47454423958'
+          github-token: ${{ github.token }}
+      - name: Mode-only force bound and protected other presets
+        run: pnpm exec vitest run simulations/mech-dynamic-equilibrium/similarTriangleClassroom.test.ts
+      - name: Build only isolated current Pages dist, no deployment
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: One classroom preset, actual actions and native originals
+        run: |
+          node --check scripts/dot-m02-similar-triangle-caption-r3.mjs
+          node scripts/dot-m02-similar-triangle-caption-r3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m02-similar-triangle-caption-r3
+          path: artifacts/v4-m02-similar-triangle-r3/
+          if-no-files-found: warn
+          retention-days: 30

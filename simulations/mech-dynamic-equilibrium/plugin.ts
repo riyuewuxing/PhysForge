@@ -253,6 +253,12 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       s.mode==='fixed-rod'?pair('R_x=T_0\\cos\\beta','R_y=mg-T_0\\sin\\beta'):
       s.sphere?pair('N=\\frac{mgR}{R+h}','T=\\frac{mgL}{R+h}'):pair('N=\\frac{mg}{\\cos\\theta}','F=mg\\tan\\theta');
     const n=(value:number)=>value.toFixed(2)+'\\,\\mathrm N';
+    const inclineRange=s.mode==='hemisphere-similar'?angleRange(s.mode):undefined;
+    const inclineBound=inclineRange?pair(
+      'F_{\\min,['+inclineRange[0]+'^\\circ,'+inclineRange[1]+'^\\circ]}='+
+        n(s.gravity.mag*Math.tan(inclineRange[0]*Math.PI/180)),
+      'F\\to0\\,\\mathrm N\\;(\\theta\\to0^\\circ,\\;\\text{角域外})'
+    ):undefined;
     const first=s.rod?.axialForceN!==undefined?'C='+n(s.rod.axialForceN):s.mode==='fixed-rod'?'|R|='+n(s.force1.mag):isSupport(s)?'N='+n(s.force1.mag):'T_1='+n(s.force1.mag);
     const second=(s.mode==='hemisphere-similar'?'F=':s.rod||s.sphere?'T=':'T_2=')+n(s.force2.mag);
     return [
@@ -260,13 +266,20 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       {id:'eq-law',label:s.status==='balanced'?'解析力值':statusLabel(s),latex:law,substitutedLatex:s.status==='balanced'?
         pair(first,second):
         '\\text{无可靠有限平衡解}'},
-      ...(s.minPullForceN!==undefined?[{id:'eq-bound',label:'理论拉力下界'+(s.mode==='active-pulley-knot'?'（竖直绳极限不在滑块范围内）':s.sphere?'（球顶连续极限）':''),latex:'F_{2,\\min}='+s.minPullForceN.toFixed(2)+'\\,\\mathrm N'}]:[]),
+      ...(s.minPullForceN!==undefined?[{id:'eq-bound',
+         label:inclineBound?'可选角域最小 / 区间外理论极限':'理论拉力下界'+(s.mode==='active-pulley-knot'?'（竖直绳极限不在滑块范围内）':s.sphere?'（球顶连续极限）':''),
+         latex:inclineBound??'F_{2,\\min}='+s.minPullForceN.toFixed(2)+'\\,\\mathrm N'}]:[]),
       ...(s.mode==='fixed-rod'?[{id:'eq-moment',label:'固定支座力矩（逆时针为正）',latex:'M_O=L(R_y\\cos\\alpha-R_x\\sin\\alpha)',...(s.rod?.supportMomentNm!==undefined?{substitutedLatex:'M_O='+s.rod.supportMomentNm.toFixed(3)+'\\,\\mathrm{N\\cdot m}'}:{})}]:[])
     ];
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
     const m=createWorldMapper(vp),paper=vp.theme==='projector',g=equilibriumGeometry(s);
     const mark=Math.max(1,Math.min(3,vp.width/1280,vp.height/720)),fontPx=Math.round(13*mark),font='bold '+fontPx+'px sans-serif',labelHeight=fontPx+7*mark;
+    // Only compact free presentation needs an alternate gravity caption.
+    // The generated beat has a lower canvas and already clears its panel.
+    const compactInclineSpeech=s.mode==='hemisphere-similar'&&vp.width<=1060&&
+      !!ctx.canvas?.closest?.('[data-testid="presentation-stage-layout"]')&&
+      !ctx.canvas?.closest?.('[data-testid="app-shell"][data-app-mode="story"]');
     const ink=paper?'#334155':'#cbd5e1';
     const color=(c:string)=>paper?({'#38bdf8':'#0369a1','#f472b6':'#9d174d','#fbbf24':'#92400e'}[c]??c):c;
     const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string;height:number}>=[];
@@ -336,7 +349,10 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       }
       ctx.font=font;
       const clearance=Math.abs(nx)*(ctx.measureText(value).width/2+8*mark)+Math.abs(ny)*labelHeight/2+8*mark;
-      const pos={x:mid.x+nx*clearance,y:mid.y+ny*clearance};
+      // Reserve the open slot below this lower triangle vertex rather than
+      // letting the right formula panel cover the unit. No vector is moved.
+      const pos=compactInclineSpeech&&a.id==='tri-mg'?
+        {x:q.x,y:q.y+labelHeight/2+10*mark}:{x:mid.x+nx*clearance,y:mid.y+ny*clearance};
       labels.push({id:a.id,x:pos.x,y:pos.y,text:value,color:color(a.color),font,height:labelHeight});
 
     };
