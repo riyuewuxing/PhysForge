@@ -104,7 +104,7 @@ import {
   type CameraTransform
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
-import { fitPendulumPresentation } from '../stage/pendulumPresentation.js';
+import { fitForcedPendulumStory, fitPendulumPresentation } from '../stage/pendulumPresentation.js';
 import { fitNewtonPresentation, newtonPresentationChrome } from '../stage/o01NewtonPresentation.js';
 import { wideFlatContactCaptionFont } from '../../../../simulations/optics-wave-interference/flatContactCaptions.js';
 import { nextW01SlopeLineage } from '../stage/w01SlopeLineage.js';
@@ -609,7 +609,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const rutherfordFitKeyRef=useRef('');
   const atomicFitKeyRef=useRef('');
   const b1FitAtRef=useRef(-Infinity);
-  const m11StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number } | null>(null);
+  const m11StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number; theoryCard?: Viewport['m11ForcedStoryTheoryCard'] } | null>(null);
   const m03StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number } | null>(null);
   const m11BobStudioCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; fit: BobStudioLayout } | null>(null);
   const workbenchFitKeyRef=useRef('');
@@ -1197,13 +1197,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const seeded = { ...v, ...original };
           // The compact repair already fits; the wider stationary beat
           // uses the full safe fit rather than leaving a tiny but nonclipped rig.
-          const fit = m11DampedStory || m11ForcedStory
+          const forcedSplit=m11ForcedStory?fitForcedPendulumStory(seeded,Number(pm.lengthL),safe):null;
+          const fit = forcedSplit?.camera ?? (m11DampedStory || m11ForcedStory
             ? fitPendulumPresentation(seeded,Number(pm.lengthL),m11ForcedStory?'forced-resonance':'damped-free',safe)?.camera ?? null
             : m11Beat.id === 'zero-angle-equilibrium' && v.height >= 800
             ? fitPendulumPresentation(seeded, Number(pm.lengthL), 'pendulum-compare', safe)?.camera ?? null
-            : fitM11StockStoryViewport(seeded, Number(pm.lengthL), safe);
+            : fitM11StockStoryViewport(seeded, Number(pm.lengthL), safe));
           const applied = fit ?? original;
-          m11StockStoryCameraRef.current = { key, original, applied, zoomBase };
+          m11StockStoryCameraRef.current = { key, original, applied, zoomBase, theoryCard:forcedSplit?.theoryCard };
           if (cameraRef.current !== applied) applyM11StoryCamera(applied, fit ? fit.scale : zoomBase);
         }
       }
@@ -2710,6 +2711,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           !masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'&&!dragModeRef.current;
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11ForcedGroundTheoryCard ? { m11ForcedGroundTheoryCard:true } : {}),
+          ...(m11StockView&&m11ForcedStory&&m11StockStoryCameraRef.current?.theoryCard
+            ? { m11ForcedStoryTheoryCard:m11StockStoryCameraRef.current.theoryCard } : {}),
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(orbitStockStory && vp.width<=1500 ? { orbitProgradeStoryClearance: true } : {}),
           ...((chaseStockStory||chaseBothLockCaption) && vp.width<=1150 ? { chaseCompactStockCaptionLane:true } : {}),

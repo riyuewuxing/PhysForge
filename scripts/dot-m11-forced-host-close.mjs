@@ -97,7 +97,7 @@ function install(){
       const th=window.__forceTheory;
       if(th){
         if(key==='fillText'&&(name==='线性理论幅频响应'||name==='A/rad'||name.startsWith('ω峰=')||name.includes('ω/(rad/s)'))){
-          const pos=xy(this,a[1],a[2]),[x0,y0]=xy(this,0,0),[x1,y1]=xy(this,1,1),f=parseFloat(this.font);
+          const pos=xy(this,a[1],a[2]),[x0,y0]=xy(this,0,0),[x1,y1]=xy(this,1,1),f=Number(this.font.match(/([\d.]+)px/)?.[1]);
           const b=this.measureText(name),c=this.canvas.getBoundingClientRect();
           th.text.push({t:name,px:f*Math.abs(y1-y0),l:pos[0]-b.actualBoundingBoxLeft*(x1-x0)+c.left,r:pos[0]+b.actualBoundingBoxRight*(x1-x0)+c.left,
             y:pos[1]-b.actualBoundingBoxAscent*(y1-y0)+c.top,b:pos[1]+b.actualBoundingBoxDescent*(y1-y0)+c.top});
@@ -242,7 +242,7 @@ async function story(p,r){
  r.return={s:await read(p),id:await tid(p,'preset-select').inputValue()};assert.deepEqual(r.return.s,r.left.s);
  const w=p.viewportSize().width;
  for(const scope of [r.start,r.cross,r.left]){
-  assert.ok(scope.cuts?.len>=w*.16&&scope.cuts.bodyOnCanvas,'rod uses the safe classroom lane');
+  assert.ok(scope.cuts?.len>=(scope.paint.canvas.bottom-scope.paint.canvas.top)*.30&&scope.cuts.bodyOnCanvas,'rod uses the safe classroom lane');
   assert.ok(Object.values(scope.cuts.overlap).every(v=>v.label===0&&v.bob===0),'actual caption/body clear all real reservations');
   assert.ok(scope.theory.cssTextMinimum>=(w<1400?9:12),'native theory card axis ink is readable');
   for(const ink of scope.theory.text)for(const b of Object.values(scope.boxes).filter(Boolean)){
@@ -297,8 +297,7 @@ try{
  const rows=walk(dist).sort().map(x=>[x,sha(fs.readFileSync(path.join(dist,x)))]);
  report.dist={files:rows.length,manifest:sha(JSON.stringify(rows)),index:sha(fs.readFileSync(path.join(dist,'index.html')))};
  const host=await startDistServer();server=host.server;origin=host.origin;browser=await launchBrowser();report.browser=browser.version();save();
- await phase('true-stock-omega-slider-identity',{width:1280,height:720},nativeFrequency);
- await phase('true-short-three-clock-play-hold-step',{width:1280,height:720},clocks);
+ // Keyboard and all three live clocks from 47467859123; this correction changes only Story placement.
  for(const width of [1024,1920,3840])await phase('safe-real-generated-Story4-'+width,{width,height:width*9/16},story);
 
 }catch(e){report.failure=String(e.stack??e);report.holds.push('init');}

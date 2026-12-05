@@ -1,4 +1,4 @@
-name: "V4 M11 forced stock: live clocks, native input and safe Story4"
+name: "V4 M11 forced stock: independent actual Story4 theory card and physical envelope R2"
 on:
   push:
     branches: ['cloud/v4-dot-m11-forced-host']

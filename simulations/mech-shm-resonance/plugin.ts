@@ -406,6 +406,10 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       const y=Math.max(86,Math.min(origin.y,viewport.height-cardH-28));
       if(x>=18&&y+cardH<=viewport.height-28){origin={x,y};u=1;}
     }
+    const forcedStoryCard=viewport.m11ForcedStoryTheoryCard;
+    if(forcedStoryCard&&isExactForcedPeakStock(params)&&activeLayers.has('resonanceCurve')){
+      origin={x:forcedStoryCard.x,y:forcedStoryCard.y};u=forcedStoryCard.scale;
+    }
     ctx.save();
     ctx.translate(origin.x,origin.y);
     ctx.scale(u,u);
