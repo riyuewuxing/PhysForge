@@ -1,0 +1,125 @@
+name: V4 overnight CL2 native induction evidence
+on:
+  push:
+    branches: ['assist/v4-dot-overnight-cl2-induction']
+    paths:
+      - '.github/workflows/v4-dot-overnight-cl2-induction.yml'
+      - 'scripts/v4-dot-overnight-cl2-induction.mjs'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-dot-overnight-cl2-induction
+  cancel-in-progress: false
+env:
+  CL2_MODEL: em-wireframe-rotation
+jobs:
+  native:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-dot-overnight-cl2-induction'
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [a, b]
+    env:
+      AUDIT_GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: cl1-integrated-exact-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47538721018
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/cl2-runner-fonts
+      - name: Set up standard runner exact font and Chromium
+        run: |
+          (cd artifacts/cl2-runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/cl2-runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          pnpm exec playwright install chromium
+          node --check scripts/v4-dot-overnight-cl2-induction.mjs
+      - name: Run focused real browser matrix and selected controls/export/file
+        id: audit
+        timeout-minutes: 19
+        run: node scripts/v4-dot-overnight-cl2-induction.mjs "$CL2_MODEL" "$AUDIT_GROUP"
+      - name: Exact candidate L1 targeted tests with discovery guard
+        if: "!cancelled() && (steps.audit.outcome == 'success' || steps.audit.outcome == 'failure') && matrix.group == 'a'"
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="artifacts/v4-dot-night-cl2-$AUDIT_GROUP"
+          mkdir -p "$dir"
+          case "$CL2_MODEL" in
+            em-wireframe-rotation|em-eddy-vortex-field) count=1 ;;
+            *) exit 2 ;;
+          esac
+          mapfile -t tests < <(git ls-files "simulations/$CL2_MODEL" | grep -E '\.test\.ts$')
+          test "${#tests[@]}" -eq "$count"
+          printf '%s\n' "${tests[@]}" > "$dir/expected-tests.txt"
+          pnpm exec vitest run "${tests[@]}" --reporter=json --outputFile="$dir/targeted-tests.json"
+          CL2_OUT="$dir" node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const dir=process.env.CL2_OUT;
+          const want=fs.readFileSync(dir+'/expected-tests.txt','utf8').trim().split('\n');
+          const j=JSON.parse(fs.readFileSync(dir+'/targeted-tests.json','utf8'));
+          assert.equal(j.testResults.length,want.length);
+          const observed={};
+          for(const file of want){
+            const item=j.testResults.find(row=>row.name===file||row.name.endsWith('/'+file));
+            assert.ok(item&&item.status==='passed'&&item.assertionResults.length>0&&item.assertionResults.every(r=>r.status==='passed'),file);
+            observed[file]=item.assertionResults.length;
+          }
+          fs.writeFileSync(dir+'/targeted-per-file.json',JSON.stringify(observed,null,2)+'\n');
+          console.log('CL2_DISCOVERED_TESTS '+JSON.stringify(observed));
+          NODE
+      - name: Emit original hash index
+        if: "!cancelled()"
+        run: |
+          dir="artifacts/v4-dot-night-cl2-$AUDIT_GROUP"
+          if [ -f "$dir/summary.json" ]; then
+            printf '## CL2 raw report: %s / %s\n\n' "$CL2_MODEL" "$AUDIT_GROUP" >> "$GITHUB_STEP_SUMMARY"
+            cat "$dir/summary.json" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -d "$dir" ]; then
+            (cd "$dir"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+          fi
+      - id: originals
+        if: "!cancelled()"
+        uses: actions/upload-artifact@v4
+        with:
+          name: cl2-${{ env.CL2_MODEL }}-${{ matrix.group }}-${{ github.sha }}
+          path: artifacts/v4-dot-night-cl2-${{ matrix.group }}/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+      - name: Record upload identity
+        if: "!cancelled()"
+        env:
+          CL2_JOB_ARTIFACT: ${{ steps.originals.outputs.artifact-id }}
+          CL2_JOB_DIGEST: ${{ steps.originals.outputs.artifact-digest }}
+        run: printf '%s\n' "CL2_ARTIFACT $CL2_JOB_ARTIFACT sha256:$CL2_JOB_DIGEST"

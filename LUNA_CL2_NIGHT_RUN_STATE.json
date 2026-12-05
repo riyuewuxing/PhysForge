@@ -4,14 +4,15 @@
   "branch": "assist/v4-dot-overnight-cl2-induction",
   "task_id": "PF-V4-NIGHT-CL2-INDUCTION-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T17:05:24.561Z",
+  "updated_at_utc": "2026-12-05T17:08:51.321Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "last_evidence": [
     "CL1 sealed product public Actions 47538721018 / 15940551496, verified GitHub metadata",
     "Original CL2 state STOPPED/all_assigned_tasks_done=true at edef92b442749b62e03188489fdea426e4db6692, not touched"
   ],
   "completed": [
-    "Precise branch intake, public repo and remote lease, 15 corresponding ledger rows, historical directed physics reuse and current UI scope separated"
+    "Precise branch intake, public repo and remote lease, 15 corresponding ledger rows, historical directed physics reuse and current UI scope separated",
+    "Branch-only E05/E06 native harness and E05 first trigger prepared"
   ],
   "remaining": [
     "E05 eight current candidate stock captures and targeted native interaction/exports/offline",
@@ -20,5 +21,5 @@
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Prepare exact E05 browser and test workflow on common sealed dist only; finalize E05 report before E06."
+  "next_action": "Observe standard Actions two jobs and preserve exact E05 evidence/hold transcript. No repeated full builds or source overrides; persist E05 before triggering E06."
 }
