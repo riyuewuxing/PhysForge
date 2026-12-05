@@ -48,6 +48,18 @@ describe('N01 physically anchored classroom labels',()=>{
     expect(title?.textSlot?.compactText).toContain('eV');
     expect(title?.primitive.kind==='text'&&title.primitive.text).toContain('纵轴 eV');
   });
+  it('explains what each photoelectric chart measures and which parameter moves it',()=>{
+    const formulas=modernPhotoelectricComptonPlugin.formatFormulas!(s,p);
+    expect(formulas[0]?.label).toContain('I–U 图');
+    expect(formulas[0]?.label).toContain('光强改电流');
+    expect(formulas[0]?.label).toContain('频率定遏止点');
+    expect(formulas[1]?.label).toContain('E_km–ν 图');
+    expect(formulas[1]?.label).toContain('h/e');
+    expect(formulas[1]?.label).toContain('光强无关');
+    const ivTitle=quantumGeometry(s,p).marks.find(m=>m.primitive.kind==='text'&&m.primitive.text.includes('I–U 经验伏安曲线'));
+    expect(ivTitle?.textSlot?.compactText).toContain('光强改 I');
+    expect(ivTitle?.textSlot?.compactText).toContain('ν 定 U_c');
+  });
   it('retains the measured wavelength when the light is closed or ultraviolet',()=>{
     for(const p2 of [{...p,intensityRel:0},{...p,wavelengthNm:200}]){
       const text=quantumGeometry(createInitialState(p2),p2).marks.find(m=>m.primitive.kind==='text'&&m.primitive.x===-1.20&&m.primitive.y===1.28);
