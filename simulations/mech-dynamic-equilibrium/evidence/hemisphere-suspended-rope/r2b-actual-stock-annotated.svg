@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="860" viewBox="0 0 900 860">
+  <title>准静态动态平衡 · 构型与解析图解</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="900" height="860" fill="#ffffff"/>
+  <polyline points="497.644,260.267 497.501,254.422 497.071,248.592 496.355,242.789 495.356,237.029 494.075,231.325 492.516,225.691 490.682,220.139 488.578,214.685 486.209,209.34 483.58,204.118 480.698,199.031 477.571,194.092 474.204,189.312 470.607,184.703 466.789,180.277 462.758,176.042 458.523,172.011 454.097,168.193 449.488,164.596 444.708,161.229 439.769,158.102 434.682,155.22 429.46,152.591 424.115,150.222 418.661,148.118 413.109,146.284 407.475,144.725 401.771,143.444 396.011,142.445 390.208,141.729 384.378,141.299 378.533,141.156 372.689,141.299 366.858,141.729 361.056,142.445 355.296,143.444 349.592,144.725 343.957,146.284 338.406,148.118 332.951,150.222 327.607,152.591 322.385,155.22 317.298,158.102 312.359,161.229 307.579,164.596 302.97,168.193 298.543,172.011 294.309,176.042 290.278,180.277 286.459,184.703 282.862,189.312 279.496,194.092 276.368,199.031 273.487,204.118 270.858,209.34 268.489,214.685 266.385,220.139 264.551,225.691 262.992,231.325 261.711,237.029 260.711,242.789 259.996,248.592 259.566,254.422 259.422,260.267" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <line x1="259.422" y1="260.267" x2="497.644" y2="260.267" stroke="#111827" stroke-width="1.5"/>
+  <line x1="378.533" y1="260.267" x2="378.533" y2="69.689" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="378.533" y1="260.267" x2="310.214" y2="162.697" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="310.214" y1="162.697" x2="378.533" y2="69.689" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="378.533" cy="69.689" r="4.169" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <text x="408.311" y="62.542" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">S</text>
+  <text x="363.049" y="274.56" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">O</text>
+  <text x="422.604" y="190.204" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">R=1.0m</text>
+  <text x="415.458" y="105.422" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">h=0.6m</text>
+  <text x="318.169" y="116.193" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">L=0.97m</text>
+  <circle cx="310.214" cy="162.697" r="7.147" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <line x1="310.214" y1="162.697" x2="262.39" y2="94.397" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="254.39" y="88.397" text-anchor="end" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">N=12.25N</text>
+  <line x1="310.214" y1="162.697" x2="358.038" y2="97.591" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="346.126" y="79.725" text-anchor="end" font-size="13" font-family="Times New Roman, serif" fill="#111827">T=11.87N</text>
+  <line x1="310.214" y1="162.697" x2="310.214" y2="296.101" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="318.214" y="310.101" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">mg=19.60N</text>
+  <line x1="646.533" y1="194.756" x2="646.533" y2="328.16" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="654.533" y="342.16" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">mg=19.60N</text>
+  <line x1="646.533" y1="328.16" x2="598.71" y2="259.861" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="590.71" y="253.861" text-anchor="end" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">N=12.25N</text>
+  <line x1="598.71" y1="259.861" x2="646.533" y2="194.756" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="654.533" y="188.756" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">T=11.87N</text>
+  <text x="646.533" y="123.289" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">力矢量三角形</text>
+  <text x="268.951" y="498.489" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">解析力—角度函数</text>
+  <text x="146.267" y="524.693" text-anchor="start" font-size="12" font-family="Times New Roman, serif" fill="#111827">N / N</text>
+  <text x="390.444" y="524.693" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">T / N</text>
+  <line x1="146.267" y1="739.093" x2="390.444" y2="739.093" stroke="#111827" stroke-width="1.5"/>
+  <text x="139.12" y="739.093" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">0</text>
+  <line x1="146.267" y1="691.747" x2="390.444" y2="691.747" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="139.12" y="691.747" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">5</text>
+  <line x1="146.267" y1="644.4" x2="390.444" y2="644.4" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="139.12" y="644.4" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">10</text>
+  <line x1="146.267" y1="597.053" x2="390.444" y2="597.053" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="139.12" y="597.053" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">15</text>
+  <line x1="146.267" y1="549.707" x2="390.444" y2="549.707" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="139.12" y="549.707" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">20</text>
+  <line x1="146.267" y1="739.093" x2="146.267" y2="549.707" stroke="#111827" stroke-width="1.5"/>
+  <line x1="146.267" y1="739.093" x2="390.444" y2="739.093" stroke="#111827" stroke-width="1.5"/>
+  <line x1="146.267" y1="739.093" x2="146.267" y2="743.858" stroke="#111827" stroke-width="1.5"/>
+  <text x="146.267" y="754.578" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">1°</text>
+  <line x1="268.356" y1="739.093" x2="268.356" y2="743.858" stroke="#111827" stroke-width="1.5"/>
+  <text x="268.356" y="754.578" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">26°</text>
+  <line x1="390.444" y1="739.093" x2="390.444" y2="743.858" stroke="#111827" stroke-width="1.5"/>
+  <text x="390.444" y="754.578" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">51°</text>
+  <text x="390.444" y="768.871" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">θ / °</text>
+  <polyline points="146.267,623.094 151.15,623.094 156.034,623.094 160.917,623.094 165.801,623.094 170.684,623.094 175.568,623.094 180.452,623.094 185.335,623.094 190.219,623.094 195.102,623.094 199.986,623.094 204.869,623.094 209.753,623.094 214.636,623.094 219.52,623.094 224.404,623.094 229.287,623.094 234.171,623.094 239.054,623.094 243.938,623.094 248.821,623.094 253.705,623.094 258.588,623.094 263.472,623.094 268.356,623.094 273.239,623.094 278.123,623.094 283.006,623.094 287.89,623.094 292.773,623.094 297.657,623.094 302.54,623.094 307.424,623.094 312.308,623.094 317.191,623.094 322.075,623.094 326.958,623.094 331.842,623.094 336.725,623.094 341.609,623.094 346.492,623.094 351.376,623.094 356.26,623.094 361.143,623.094 366.027,623.094 370.91,623.094 375.794,623.094 380.677,623.094 385.561,623.094 390.444,623.094" fill="none" stroke="#111827" stroke-width="1.2"/>
+  <polyline points="146.267,669.447 151.15,669.306 156.034,669.071 160.917,668.744 165.801,668.326 170.684,667.819 175.568,667.225 180.452,666.546 185.335,665.784 190.219,664.943 195.102,664.025 199.986,663.034 204.869,661.972 209.753,660.843 214.636,659.65 219.52,658.396 224.404,657.084 229.287,655.717 234.171,654.299 239.054,652.833 243.938,651.321 248.821,649.765 253.705,648.17 258.588,646.537 263.472,644.868 268.356,643.167 273.239,641.435 278.123,639.674 283.006,637.887 287.89,636.075 292.773,634.24 297.657,632.384 302.54,630.508 307.424,628.615 312.308,626.705 317.191,624.78 322.075,622.841 326.958,620.89 331.842,618.927 336.725,616.954 341.609,614.972 346.492,612.982 351.376,610.985 356.26,608.982 361.143,606.973 366.027,604.96 370.91,602.943 375.794,600.923 380.677,598.901 385.561,596.878 390.444,594.854" fill="none" stroke="#111827" stroke-width="1.35" stroke-dasharray="5,4"/>
+  <line x1="312.308" y1="739.093" x2="312.308" y2="549.707" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <circle cx="312.308" cy="623.094" r="2.74" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="312.308" cy="626.705" r="2.74" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <text x="268.951" y="793.884" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">每 1° 解析采样 · 无解断开</text>
+  <line x1="198.676" y1="521.716" x2="230.836" y2="521.716" stroke="#111827" stroke-width="1.2"/>
+  <line x1="308.258" y1="521.716" x2="340.418" y2="521.716" stroke="#111827" stroke-width="1.35" stroke-dasharray="5,4"/>
+</svg>
