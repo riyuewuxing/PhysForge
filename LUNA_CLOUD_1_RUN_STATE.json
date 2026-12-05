@@ -4,8 +4,8 @@
   "branch": "assist/v4-cloud-luna-1-nuclear-optics",
   "task_id": "PF-V4-LUNA-CL1-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T13:55:21Z",
-  "latest_product_sha": "cb844d59403c45762684a5c118e77c44815b7ed6",
+  "updated_at_utc": "2026-12-05T14:55:31Z",
+  "latest_product_sha": "ddb6bc17dfe5f9f0c108180e6cdfe53d8f39c12b",
   "last_evidence": [
     "Started from the shared product integration baseline e293743fb2869f61a14ada5e40f74e7d6767a572; B source and run state were reviewed against the common ancestor ab29326a79bde963e4ccf1adb634176d4ad5aaf8.",
     "Read CLOUD_LUNA_REMAINING_MISSION_20261205.md, CHAT_SESSION_HANDOFF.md, and AGENTS.md from cloud/v4-visual-requalification-t02-dot.",
@@ -15,20 +15,24 @@
     "N02: 15 tests passed; all 3 stock presets were present in each of five environments, with 15/15 real Chrome screenshots and zero page errors. Matrix evidence: work/cl1/five-environment/matrix-report-modern-rutherford-bohr.json; mobile, 1024x571, desktop, and full-screen formula frames were visually reviewed.",
     "N02 interaction: probe energy 12.09→12.10 eV changed photon excitation accepted→rejected; Bohr mode stayed static; Rutherford mode advanced to t=0.2958 s and paused; full-screen controls and formula panel were visible. Evidence: work/cl1/five-environment/interactive-modern-rutherford-bohr.json.",
     "O01: 9 test files / 56 tests passed; all 11 stock presets were present in each of five environments, with 55/55 real Chrome screenshots and zero page errors. Matrix evidence: work/cl1/five-environment/matrix-report-optics-wave-interference.json; zero-angle mobile/1024, Newton rings, grating projector, and UHD wedge frames were visually reviewed.",
-    "O01 interaction: wedge angle 0.012→0.014° changed computed spacing 1.4061→1.2053 mm and center intensity 0.1182→0.6455; static optics playback stayed disabled; full-screen live formula was reviewed. Evidence: work/cl1/five-environment/interactive-optics-wave-interference.json."
+    "O01 interaction: wedge angle 0.012→0.014° changed computed spacing 1.4061→1.2053 mm and center intensity 0.1182→0.6455; static optics playback stayed disabled; full-screen live formula was reviewed. Evidence: work/cl1/five-environment/interactive-optics-wave-interference.json.",
+    "S01: 11 model tests passed; the four assigned model suites passed together (13 files / 103 tests).",
+    "S01: all 3 stock presets were captured in five environments (15 real Chrome screenshots), with zero page errors. Matrix evidence: work/cl1/five-environment/matrix-report-stse-tokamak-magnetic-mirror.json. The UHD field/coil framing, projector torus, mobile magnetic mirror, and final full-screen formula/readout were visually reviewed.",
+    "S01 interaction: pitch angle 52→54° changed parallel velocity 1.2313→1.1756 m/s; manual camera orbit left physics state identical; reset view re-framed both mirror coils; playback advanced to 0.05 s then paused; story advanced 1/3→2/3. Full-screen equations and all live values including relative magnetic-moment error ε_μ=0.11% were visible. Evidence: work/cl1/five-environment/interactive-stse-tokamak-magnetic-mirror.json.",
+    "Final source build succeeded and @physforge/web typecheck passed after S01 presentation updates."
   ],
   "completed": [
     "Created the independent CL1 branch from the exact shared integration baseline.",
     "Completed a scoped three-way B review against the shared base; only model-owned files were carried forward, without replacing the integrated baseline tree.",
     "N01 (modern-photoelectric-compton) complete: science, labels, framing, 9/9 presets across five viewports, fullscreen formula, and parameter response. Product commit 35ca161f3f8332c56409d0e4db568e2e4460e396.",
     "N02 (modern-rutherford-bohr) complete: science, compact viewport labels, framing, all presets across five environments, responsive screenshots, probe response, Bohr static semantics, Rutherford playback, and fullscreen formula. Product commit ff3e8b3caa93a73fd805028364249e17178c28cd.",
-    "O01 (optics-wave-interference) complete: scientifically correct zero-angle contact annotation and profile tick placement, 11/11 presets across five environments, all required visual frames and parameter response. Product commit cb844d59403c45762684a5c118e77c44815b7ed6."
+    "O01 (optics-wave-interference) complete: scientifically correct zero-angle contact annotation and profile tick placement, 11/11 presets across five environments, all required visual frames and parameter response. Product commit cb844d59403c45762684a5c118e77c44815b7ed6.",
+    "S01 (stse-tokamak-magnetic-mirror) complete: magnetic-mirror and tokamak framing, all 3 presets across five environments, 3D camera independence, pitch-angle response, playback/story controls, and full-screen live formulas/readouts. Product commit ddb6bc17dfe5f9f0c108180e6cdfe53d8f39c12b."
   ],
   "remaining": [
-    "S01: complete five-environment screenshots, manual camera and playback/story checks, and final visual acceptance for tokamak/magnetic-mirror presets.",
-    "Finish final CL1 handoff/evidence and accurate STOPPED status when all assigned model work is complete."
+    "Write final CL1 handoff/evidence and mark STOPPED after all assigned model work is complete."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Complete S01 (tokamak/magnetic mirror) five-environment matrix, camera/playback/story interaction checks, and final visual review."
+  "next_action": "Write and push final CL1 handoff, verify remote evidence/state, then mark STOPPED."
 }
