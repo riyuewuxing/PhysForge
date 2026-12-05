@@ -4,7 +4,7 @@
   "branch": "assist/v4-cloud-luna-3-mechanics",
   "task_id": "PF-V4-LUNA-CLOUD-3-MECHANICS-01",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T13:06:37Z",
+  "updated_at_utc": "2026-12-05T13:26:24Z",
   "latest_product_sha": "e293743fb2869f61a14ada5e40f74e7d6767a572",
   "base_sha": "e293743fb2869f61a14ada5e40f74e7d6767a572",
   "source_lineage": {
@@ -19,19 +19,19 @@
       "model_id": "mech-dynamic-equilibrium",
       "source_changes_migrated": true,
       "unit_regression": "PASS: 7 test files, 36 assertions",
-      "visual_dynamic_interaction_acceptance": "PENDING_PUBLIC_RUNNER_AND_IMAGE_REVIEW"
+      "visual_dynamic_interaction_acceptance": "PENDING_SCROLL-INTERACTION_MATRIX_AND_DYNAMICS_RERUN"
     },
     "M03": {
       "model_id": "mech-constrained-velocity",
-      "source_repair_decision": "PENDING_ACTUAL_PRESET_AND_SCREENSHOT_REVIEW",
+      "source_repair_decision": "NO_REPRODUCED_SOURCE_DEFECT_IN_60_FIRST-RUN_PRESET/MODE/VIEWPORT_CAPTURES; PHYSICAL_AND_DYNAMIC_AUDIT_PENDING",
       "unit_regression": "PASS: 3 test files, 25 assertions",
-      "visual_dynamic_interaction_acceptance": "PENDING_PUBLIC_RUNNER_AND_IMAGE_REVIEW"
+      "visual_dynamic_interaction_acceptance": "PENDING_PHYSICAL_AND_DYNAMIC_RERUN"
     },
     "M07": {
       "model_id": "mech-conical-turntable",
-      "source_changes_migrated": "LOCAL_PATCH_REVIEWED_PENDING_MODEL_COMMIT",
+      "source_changes_migrated": "C_PATCH_COMMITTED_IN_THIS_MODEL_MILESTONE; FIXES_FIVE_REPRODUCED_HORIZONTAL_FORMULA_CLIPS_FROM_FIRST_REAL_CAPTURE",
       "unit_regression": "PASS: 2 test files, 26 assertions on the full local worktree; rerun in public CI after its independent commit",
-      "visual_dynamic_interaction_acceptance": "PENDING_PUBLIC_RUNNER_AND_IMAGE_REVIEW"
+      "visual_dynamic_interaction_acceptance": "PENDING_PUBLIC_MATRIX_AND_DYNAMIC_RERUN"
     }
   },
   "last_evidence": [
@@ -41,20 +41,23 @@
     "Verified the assigned model IDs: M02 mech-dynamic-equilibrium, M03 mech-constrained-velocity, and M07 mech-conical-turntable.",
     "Applied the C branch M02/M07 model-local formula-display edits and their tests in the worktree; M07 will be pushed in its own model milestone. Physical solvers, simulation initial conditions, shared hosts, global CSS, and other work lines are untouched.",
     "Ran the three assigned model test suites directly with the installed Vitest binary after the pnpm wrapper attempted an unwritable home-cache path: 12 files and 87 assertions passed (M02 36, M03 25, M07 26).",
-    "Added a branch-only public ubuntu-latest workflow and exact viewport browser audit. Pending public-runner execution and actual screenshot review; no static screenshot or automated result will be treated as dynamic demonstration acceptance."
+    "Public Actions run 47523531092 on source b76747ed6f3903e011aa7cd36f239141bef05b4c: 12 files/87 assertions, web typecheck, and build succeeded. The M02/M03/M07 per-preset physics audits stopped before browser launch because the build provenance and existing audit scripts sorted dist paths differently. The exact browser matrix completed and uploaded artifact 15934775676 (SHA256 2c49ea8e3bb13a2baa2f05a57081b22b2caa82f5434c03652287485d3aba8c53): 163 real screenshots, 55/54/54 workbench/direct/Story checks before M07 formula assertions stopped four viewports; all 90 M02 and 60 M03 screenshots were captured. The script reported five M07 formula overflows matching real screenshot rows (four long static-feasibility inequalities and one mobile D=0 label).",
+    "Manually reviewed M03 preset contact sheets across the five exact viewports: boat/dock, ladder, wedge, and dual-rope force/velocity geometry remained legible in workbench, direct speech, and Story; no reproduced M03 source defect was identified. M03 physical and dynamic gates still need a successful public run.",
+    "Manually reviewed M02 phone captures and found intentional vertical formula scrolling: the direct/Story panel has scrollHeight 477 px and clientHeight 209 px on the 390x844 viewport, with lower formula rows below the initial screenshot. Added a real wheel-scroll and tail-row screenshot assertion to the matrix so the next run verifies those equations are reachable while physical state and parameters stay unchanged.",
+    "Corrected the workflow and exact-matrix script to use the existing audit's bytewise filename ordering; this M07 milestone pushes that correction along with the model-local C formula repair."
   ],
   "completed": [
     "Created the independent construction branch at the requested shared baseline.",
-    "Migrated the C M02 and M07 formula-display source/test changes without importing unrelated branch changes.",
+    "Migrated the C M02 and M07 formula-display source/test changes without importing unrelated branch changes. M02 is already pushed; this commit is the separate M07 model milestone.",
     "Passed all 87 affected model regression assertions across M02, M03, and M07 on the current local worktree; public CI must independently reproduce them on the pushed source."
   ],
   "remaining": [
-    "Run the branch-only public workflow and inspect the actual screenshots for every M02/M03/M07 preset at 1024x571 DPR1 chalkboard, 1920x1080 DPR1 chalkboard, 3840x2160 DPR1 chalkboard, 390x844 DPR2 chalkboard, and 1920x1080 DPR1 projector.",
+    "Run the branch-only public workflow after this M07 milestone; manually review its 240 main screenshots and use added phone scroll-tail captures to verify all M02/M03/M07 formula content is reachable.",
     "Verify workbench, direct speech, Story beats and previous/next navigation, readable formulas, camera zoom/pan/reset with exact physical state preservation, and actual per-preset playback/terminal evidence.",
     "Decide M03 repairs from the current stock presets and actual screenshots; implement only reproduced model-owned issues and keep constraints and trajectory physics unchanged.",
     "Commit and push each completed model independently; update this state with actual source SHAs, test reports, artifact IDs/checksums, observed limitations, and the STOPPED handoff."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Commit the M02 work and public-runner audit harness, then inspect actual M03/M07/M02 captures and motion proof before closing any model."
+  "next_action": "Push M07 plus the provenance-order and mobile formula-scroll audit fixes; inspect the new exact browser and per-preset dynamics evidence."
 }

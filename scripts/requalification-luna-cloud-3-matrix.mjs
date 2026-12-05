@@ -10,7 +10,7 @@ const OUT = 'artifacts/requalification-luna-cloud-3-matrix';
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const source = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const build = JSON.parse(fs.readFileSync(path.join(DIST, 't02-build-provenance.json'), 'utf8'));
-const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
   .flatMap((entry) => {
     const file = path.join(dir, entry.name);
     return entry.isDirectory() ? walk(file) : entry.name === 't02-build-provenance.json'
@@ -94,6 +94,7 @@ const readInputs = (page) => page.evaluate(() => [...document.querySelectorAll('
 const inspectFormula = async (page, hostTestId) => page.evaluate((testId) => {
   const host = document.querySelector(`[data-testid="${testId}"]`);
   if (!host || !host.getClientRects().length) return { visible: false, rows: [] };
+  const hostBox = host.getBoundingClientRect();
   const rows = [...host.querySelectorAll('.pf-katex-row, .pf-live-formula-markup')]
     .filter((row) => row.getClientRects().length)
     .map((row) => {
@@ -110,11 +111,15 @@ const inspectFormula = async (page, hostTestId) => page.evaluate((testId) => {
         scrollWidth: row.scrollWidth,
         inkLeft: rects.length ? Math.min(...rects.map((rect) => rect.left)) : null,
         inkRight: rects.length ? Math.max(...rects.map((rect) => rect.right)) : null,
+        inkTop: rects.length ? Math.min(...rects.map((rect) => rect.top)) : null,
+        inkBottom: rects.length ? Math.max(...rects.map((rect) => rect.bottom)) : null,
         top: box.top,
         bottom: box.bottom
       };
     });
-  return { visible: true, rows };
+  return { visible: true, host: { left: hostBox.left, top: hostBox.top, right: hostBox.right, bottom: hostBox.bottom,
+    clientWidth: host.clientWidth, scrollWidth: host.scrollWidth, clientHeight: host.clientHeight,
+    scrollHeight: host.scrollHeight, scrollTop: host.scrollTop }, rows };
 }, hostTestId);
 
 const checkFormula = async (page, hostTestId, required) => {
@@ -128,10 +133,89 @@ const checkFormula = async (page, hostTestId, required) => {
     assert.ok(row.text && !row.error, `${hostTestId} contains an empty or failed formula row`);
     assert.ok(row.scrollWidth <= row.clientWidth + 1, `${hostTestId} formula clips horizontally: ${JSON.stringify(row)}`);
     assert.ok(row.inkLeft !== null && row.inkLeft >= -1, `${hostTestId} formula ink is missing or clipped left: ${JSON.stringify(row)}`);
-    const host = await page.getByTestId(hostTestId).boundingBox();
-    assert.ok(host && row.inkRight <= host.x + host.width + 1, `${hostTestId} formula ink clips right: ${JSON.stringify(row)}`);
+    assert.ok(row.inkLeft >= result.host.left - 1, `${hostTestId} formula ink clips left: ${JSON.stringify(row)}`);
+    assert.ok(row.inkRight <= result.host.right + 1, `${hostTestId} formula ink clips right: ${JSON.stringify(row)}`);
   }
   return result;
+};
+
+const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTestId, physicalState, inputs) => {
+  const target = page.getByTestId(hostTestId);
+  const candidate = await target.evaluate((host) => {
+    let element = host;
+    while (element && element !== document.documentElement) {
+      const style = getComputedStyle(element);
+      if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) {
+        const rect = element.getBoundingClientRect();
+        return { elementTestId: element.dataset.testid ?? null, initialScrollTop: element.scrollTop,
+          scrollHeight: element.scrollHeight, clientHeight: element.clientHeight,
+          left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
+      }
+      element = element.parentElement;
+    }
+    return null;
+  });
+  if (!candidate) return { overflow: false, mode, hostTestId };
+
+  const hostBox = await target.boundingBox();
+  assert.ok(hostBox, `${model.code}/${preset} ${hostTestId} formula host is not on screen`);
+  await page.mouse.move(Math.min(hostBox.x + Math.max(12, hostBox.width / 2), candidate.right - 8),
+    Math.max(candidate.top + 12, Math.min(hostBox.y + Math.min(hostBox.height / 2, 36), candidate.bottom - 12)));
+  await page.mouse.wheel(0, 8000);
+  await settle(page);
+
+  const tail = await target.evaluate((host) => {
+    let element = host;
+    while (element && element !== document.documentElement) {
+      const style = getComputedStyle(element);
+      if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) {
+        element.scrollTop = element.scrollHeight;
+        const scroller = element.getBoundingClientRect();
+        const rows = [...host.querySelectorAll('.pf-katex-row, .pf-live-formula-markup')]
+          .filter((row) => row.getClientRects().length);
+        const row = rows.at(-1);
+        const ink = row?.querySelector('.katex-html');
+        const range = document.createRange();
+        if (ink) range.selectNodeContents(ink);
+        const rects = ink ? [...range.getClientRects()].filter((rect) => rect.width > 0 && rect.height > 0) : [];
+        const rowBox = row?.getBoundingClientRect();
+        return { scrollTop: element.scrollTop, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight,
+          scrollerTop: scroller.top, scrollerBottom: scroller.bottom, lastText: ink?.textContent ?? row?.textContent?.trim() ?? '',
+          lastInkTop: rects.length ? Math.min(...rects.map((rect) => rect.top)) : null,
+          lastInkBottom: rects.length ? Math.max(...rects.map((rect) => rect.bottom)) : null,
+          lastRowTop: rowBox?.top ?? null, lastRowBottom: rowBox?.bottom ?? null };
+      }
+      element = element.parentElement;
+    }
+    return null;
+  });
+  assert.ok(tail && tail.scrollTop > candidate.initialScrollTop,
+    `${model.code}/${preset}/${mode} formula scroll did not respond to a real wheel gesture: ${JSON.stringify({ candidate, tail })}`);
+  assert.ok(tail.lastText && tail.lastInkTop !== null && tail.lastInkBottom !== null,
+    `${model.code}/${preset}/${mode} final formula row has no rendered ink: ${JSON.stringify(tail)}`);
+  assert.ok(tail.lastInkTop >= tail.scrollerTop - 1 && tail.lastInkBottom <= tail.scrollerBottom + 1,
+    `${model.code}/${preset}/${mode} scrolling cannot expose the final formula row: ${JSON.stringify(tail)}`);
+  assert.deepEqual(await readState(page, model.key), physicalState,
+    `${model.code}/${preset}/${mode} formula scrolling mutated physical state`);
+  assert.deepEqual(await readInputs(page), inputs,
+    `${model.code}/${preset}/${mode} formula scrolling mutated physical parameters`);
+  const photo = await takePhoto(page, model, preset, viewport, `${mode}-formula-scroll-end`);
+  await target.evaluate((host, prior) => {
+    let element = host;
+    while (element && element !== document.documentElement) {
+      const style = getComputedStyle(element);
+      if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) {
+        element.scrollTop = prior;
+        return;
+      }
+      element = element.parentElement;
+    }
+  }, candidate.initialScrollTop);
+  await settle(page);
+  return { overflow: true, mode, hostTestId, scrollerTestId: candidate.elementTestId,
+    initialScrollTop: candidate.initialScrollTop, finalScrollTop: tail.scrollTop,
+    clientHeight: candidate.clientHeight, scrollHeight: candidate.scrollHeight,
+    finalFormulaText: tail.lastText, finalFormulaVisible: true, stateUnchanged: true, paramsUnchanged: true, photo };
 };
 
 const inspectOverlayBoxes = (page, requireStory) => page.evaluate((story) => {
@@ -273,14 +357,17 @@ try {
           const optionName = (await select.locator(`option[value="${preset}"]`).textContent())?.trim() ?? preset;
           const initial = await readState(page, model.key);
           const currentView = await readView(page, model.key);
+          const initialInputs = await readInputs(page);
           assert.ok(initial && currentView && initial.t === 0);
           const formulaWorkbench = await checkFormula(page, 'formula-card', true);
           if (viewport.tag === '1024x571-dpr1-chalkboard') await exerciseCameraWithoutChangingInitialState(page, model, preset, viewport);
           const workbenchLayout = await inspectOverlayBoxes(page, false);
           await takePhoto(page, model, preset, viewport, 'workbench');
+          const workbenchFormulaScroll = viewport.width <= 390
+            ? await exerciseFormulaScroll(page, model, preset, viewport, 'workbench', 'formula-card', initial, initialInputs) : null;
           report.modeCoverage.workbench.push({ model: model.code, preset, viewport: viewport.tag,
             initialState: initial, cameraRestored: viewport.tag === '1024x571-dpr1-chalkboard', formula: formulaWorkbench,
-            layout: workbenchLayout });
+            layout: workbenchLayout, formulaScroll: workbenchFormulaScroll });
 
           await page.getByTestId('btn-fullscreen-speech').click();
           await page.getByTestId('fullscreen-title').waitFor({ state: 'visible' });
@@ -289,8 +376,10 @@ try {
           const directFormula = await checkFormula(page, 'fullscreen-formula', true);
           const directLayout = checkOverlayBoxes(await inspectOverlayBoxes(page, false), false);
           await takePhoto(page, model, preset, viewport, 'direct-speech');
+          const directFormulaScroll = viewport.width <= 390
+            ? await exerciseFormulaScroll(page, model, preset, viewport, 'direct-speech', 'fullscreen-formula', initial, initialInputs) : null;
           report.modeCoverage.directSpeech.push({ model: model.code, preset, viewport: viewport.tag,
-            stateUnchanged: true, formula: directFormula, layout: directLayout });
+            stateUnchanged: true, formula: directFormula, layout: directLayout, formulaScroll: directFormulaScroll });
 
           const storyToggle = page.getByTestId('btn-toggle-story');
           assert.ok(await storyToggle.isEnabled(), `${model.code} has no applicable Story deck`);
@@ -324,8 +413,10 @@ try {
           const storyFormula = await checkFormula(page, 'fullscreen-formula', true);
           const storyLayout = checkOverlayBoxes(await inspectOverlayBoxes(page, true), true);
           await takePhoto(page, model, preset, viewport, 'story');
+          const storyFormulaScroll = viewport.width <= 390
+            ? await exerciseFormulaScroll(page, model, preset, viewport, 'story', 'fullscreen-formula', initial, initialInputs) : null;
           report.modeCoverage.story.push({ model: model.code, preset, viewport: viewport.tag, progress: targetProgress,
-            caption, initialTime: storyState.t, formula: storyFormula, layout: storyLayout });
+            caption, initialTime: storyState.t, formula: storyFormula, layout: storyLayout, formulaScroll: storyFormulaScroll });
 
           const neighbor = presetIndex < model.presets.length - 1 ? presetIndex + 1 : presetIndex - 1;
           const moved = presetIndex < model.presets.length - 1 ? next : page.getByTestId('btn-story-prev');
