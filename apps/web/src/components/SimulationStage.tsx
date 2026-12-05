@@ -1772,7 +1772,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const lcStockStory=!!lcDeck&&lcDeck.id==='em-lc-rlc-oscillation:presets'&&
       ((lcBeat?.id==='lc-free-energy-exchange'&&pm.mode==='lc-undamped')||
        (lcBeat?.id==='rlc-damped-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.1&&
-        pm.resistanceR===.8&&pm.initialChargeC===.5&&pm.driveVoltAmpUm===0))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
+        pm.resistanceR===.8&&pm.initialChargeC===.5&&pm.driveVoltAmpUm===0)||
+       (lcBeat?.id==='rlc-overdamped-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.25&&
+        pm.resistanceR===3&&pm.initialChargeC===.5))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const oldLcStockCamera=lcStockStoryCameraRef.current;
@@ -3720,7 +3722,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedDampedOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
           pm.inductanceH===.25&&pm.capacitanceF===.1&&pm.resistanceR===.8&&pm.initialChargeC===.5&&
           pm.driveVoltAmpUm===0&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator) {
+        // Free decay mode never applies the hidden drive setting.
+        const alignedOverdampedOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
+          pm.inductanceH===.25&&pm.capacitanceF===.25&&pm.resistanceR===3&&pm.initialChargeC===.5&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
