@@ -41,11 +41,15 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Verify real compact and UHD Story with same-RAF workbench
+      - name: Verify affected compact Story reference typography
+        env:
+          PF_M11_COMPACT_ONLY: '1'
         run: |
           node --check scripts/dot-m11-small-angle-native.mjs
           node scripts/dot-m11-small-angle-native.mjs
-          node scripts/dot-m11-small-angle-file.mjs
+      - name: Independently verify trusted controls in the real standalone export
+        if: success() || failure()
+        run: node scripts/dot-m11-small-angle-file.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

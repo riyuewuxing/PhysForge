@@ -335,7 +335,7 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       // Preserve the reference circle/scale and the card bounds. In the
       // compact 2° example only, draw the three captions at legible CSS size.
       const exactSmallAngleCaption=viewport.width>=960&&u>=.75&&u<1&&
-        viewport.observationFrameId==='ground'&&params.mode==='pendulum-compare'&&
+        viewport.observationFrameId===undefined&&params.mode==='pendulum-compare'&&
         params.initialAngleDeg===2&&params.lengthL===1&&params.gravityG===9.8&&
         params.massM===1&&params.dampingGamma===0&&params.driveAccelAmp===0;
       if(exactSmallAngleCaption)ctx.font='bold '+Math.max(13,13/u)+'px sans-serif';

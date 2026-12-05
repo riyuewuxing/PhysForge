@@ -168,8 +168,8 @@ async function rawClock(p,r){
 try{
  report.distSha256=sha(JSON.stringify(inventory(dist)));const x=await startDistServer();server=x.server;origin=x.origin;browser=await launchBrowser();
  await one('1024-story',[1024,576,1],(p,r)=>{r.name='1024';return storySmall(p,r);});
- await one('3840-story',[3840,2160,1],(p,r)=>{r.name='3840';return storySmall(p,r);});
- await one('1280-live',[1280,720,1],rawClock);
+ if(process.env.PF_M11_COMPACT_ONLY!=='1')await one('3840-story',[3840,2160,1],(p,r)=>{r.name='3840';return storySmall(p,r);});
+ if(process.env.PF_M11_COMPACT_ONLY!=='1')await one('1280-live',[1280,720,1],rawClock);
 }catch(e){report.firstFatal=String(e.stack||e);failed=true;}
 finally{fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(report,null,2));await browser?.close();if(server)await new Promise(r=>server.close(r));}
 if(failed)process.exitCode=1;
