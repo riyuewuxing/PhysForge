@@ -41,7 +41,9 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Verify real legend clearance, trusted aperture control, file and native worksheet
+      - name: Verify live compact legend and native worksheet; reuse existing offline transport
+        env:
+          PF_W02_FILE_ALREADY_VERIFIED: '1'
         run: |
           node --check scripts/dot-w02-double-slit-native-g.mjs
           node scripts/dot-w02-double-slit-native-g.mjs

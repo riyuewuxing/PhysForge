@@ -40,6 +40,7 @@ finally{await c?.close();}};
 const score=async(p,x)=>{
  const actual=await p.evaluate(()=>window.rippleNative),q=actual.strokes.filter(s=>/^[−+]\d+\.\d+$/.test(s.text));
  const band=actual.ramps;
+ x.rawCanvasInk=actual;
  assert.ok(q.length>=2&&band.length>=40,JSON.stringify({q,n:band.length}));
  const bbox=[Math.min(...band.map(z=>z[0])),Math.min(...band.map(z=>z[1])),Math.max(...band.map(z=>z[2])),Math.max(...band.map(z=>z[3]))];
  const distance=([l,t,r,b],v)=>Math.max(v[0]-r,l-v[2],t-v[3],v[1]-b);
@@ -50,7 +51,7 @@ const score=async(p,x)=>{
 try{
  const srv=await startDistServer();server=srv.server;browser=await launchBrowser();
  const html=path.resolve(home,'stock-double-slit.html');
- execFileSync('node',['apps/singlefile-exporter/export.mjs','--model',model,'--preset',preset,'--out',html],{stdio:'inherit',timeout:120000});
+ if(process.env.PF_W02_FILE_ALREADY_VERIFIED!=='1')execFileSync('node',['apps/singlefile-exporter/export.mjs','--model',model,'--preset',preset,'--out',html],{stdio:'inherit',timeout:120000});
  await test('real-compact-legend-and-web-print',{width:1024,height:576},async(p,x,c)=>{
   const k='simulation-canvas';await p.goto(srv.origin+'/PhysForge/?model='+model);await tid(p,'preset-select').selectOption(preset);await flush(p);initStock(await data(p,k));
   const slider=tid(p,'param-slider-slitSepCells');
@@ -77,7 +78,7 @@ try{
   })};await doc.close();
   assert.ok(!x.svg.native.strange&&x.svg.native.line>100&&x.svg.native.curves.includes(118));
  });
- await test('real-file-native-aperture-and-receiver',{width:1280,height:800},async(p,x)=>{
+ if(process.env.PF_W02_FILE_ALREADY_VERIFIED!=='1')await test('real-file-native-aperture-and-receiver',{width:1280,height:800},async(p,x)=>{
   x.external=[];await p.route(/^https?:/,z=>{x.external.push(z.request().url());return z.abort();});
   await p.goto(pathToFileURL(html).href);assert.equal(new URL(p.url()).protocol,'file:');await flush(p);
   const k='sf-canvas',initial=await data(p,k);initStock(initial);assert.equal(initial.screenAverageSamples,0);

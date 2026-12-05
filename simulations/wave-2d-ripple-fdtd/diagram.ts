@@ -123,7 +123,7 @@ const crosses=(a:LegendRect,b:LegendRect)=>a.left<b.right&&a.right>b.left&&a.top
  */
 export function fitSingleSlitLegend(
   band:LegendRect,v:Pick<Viewport,'width'|'height'>,peers:readonly LegendRect[],scale:number,
-  measure:(text:string,font:string)=>LegendTextMetrics
+  measure:(text:string,font:string)=>LegendTextMetrics,exactStockLane=false
 ):{endpoints:readonly [LegendEndpoint,LegendEndpoint];font:string;lane:'inline'|'below'|'above'}|null{
   const safe={left:legendGap,right:v.width-legendGap,top:legendGap,bottom:v.height-legendGap};
   if(!crosses(band,safe)||safe.left>=safe.right||safe.top>=safe.bottom)return null;
@@ -159,10 +159,12 @@ export function fitSingleSlitLegend(
     if(first+separation>last)continue;
     const xn=Math.max(first,Math.min(last-separation,band.left)),xp=Math.max(xn+separation,Math.min(last,band.right));
     for(const extra of [0,8,16,24]){
-      const below=pair(xn,xp,band.bottom+legendGap+Math.max(n.top,p.top)+extra,'below');
-      if(below)return below;
-      const above=pair(xn,xp,band.top-legendGap-Math.max(n.bottom,p.bottom)-extra,'above');
-      if(above)return above;
+      for(const dx of exactStockLane?[0,16,-16,32,-32,48,-48,64,-64,80,-80]:[0]){
+        const below=pair(xn+dx,xp+dx,band.bottom+legendGap+Math.max(n.top,p.top)+extra,'below');
+        if(below)return below;
+        const above=pair(xn+dx,xp+dx,band.top-legendGap-Math.max(n.bottom,p.bottom)-extra,'above');
+        if(above)return above;
+      }
     }
   }
   // An off-screen/extremely clipped manually panned scene can lack any complete two-label lane.
@@ -205,7 +207,7 @@ export function fitSingleSlitGridCaption(
 
 function drawSingleSlitCanvasLabels(
   ctx:CanvasRenderingContext2D,labels:readonly CanvasLabel[],band:LegendRect|undefined,scale:number,color:string,
-  v:Viewport,m:ReturnType<typeof createWorldMapper>,showProfile:boolean
+  v:Viewport,m:ReturnType<typeof createWorldMapper>,showProfile:boolean,exactStockLane=false
 ){
   ctx.save();
   ctx.textAlign='center';ctx.textBaseline='middle';
@@ -228,10 +230,10 @@ function drawSingleSlitCanvasLabels(
   const topPeers=caption?resolved.filter(l=>l!==caption&&l.y-l.height/2<tankBounds.top).map(ink):[];
   const fit=caption?fitSingleSlitGridCaption({x:caption.x,y:caption.y,ink:ink(caption)},tankBounds,v,[...topPeers,...external]):null;
   const drawn=fit?resolved.map(l=>l===caption?{...l,...fit}:l):resolved;
-  const peers=[...drawn.map(fromBox),...external,tankBounds];
+  const peers=[...drawn.map(exactStockLane?ink:fromBox),...external,tankBounds];
   if(showProfile)peers.push(physicalBox(profile));
   for(const label of drawn){ctx.font=label.font??defaultFont;ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);}
-  const layout=band?fitSingleSlitLegend(band,v,peers,scale,measureText):null;
+  const layout=band?fitSingleSlitLegend(band,v,peers,scale,measureText,exactStockLane):null;
   if(layout){
     ctx.font=layout.font;ctx.fillStyle=color;
     for(const label of layout.endpoints)ctx.fillText(label.text,label.x,label.y);
@@ -333,7 +335,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
     }
   }
   ctx.globalAlpha=1;
-  if(measuredLabels)drawSingleSlitCanvasLabels(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'));
+  if(measuredLabels)drawSingleSlitCanvasLabels(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'),stockDouble);
   else resolveAndDrawLabels(ctx,labels,v.width,v.height);
   if(tickFont&&axisTicks.length){
     ctx.font=tickFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=colors.muted;
