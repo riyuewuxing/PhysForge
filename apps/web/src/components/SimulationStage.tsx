@@ -1853,7 +1853,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       ((x01Beat.id==='af-under-compensated-f-intercept'&&pm.scenario==='under-compensated'&&
         pm.trackTiltDeg===0&&pm.frictionForceN===.06&&pm.readingNoiseMm===0)||
        (x01Beat.id==='af-over-compensated-a-intercept'&&pm.scenario==='over-compensated'&&
-        pm.trackTiltDeg===4&&pm.frictionForceN===.05&&pm.readingNoiseMm===.15&&pm.seed===20261122&&pm.phyphoxOverlayCsv===''))&&latestRef.current.presentationMode&&
+        pm.trackTiltDeg===4&&pm.frictionForceN===.05&&pm.readingNoiseMm===.15&&pm.seed===20261122&&pm.phyphoxOverlayCsv==='')||
+       (x01Beat.id==='af-heavy-hanger-bend'&&pm.scenario==='heavy-hanger-bend'&&
+        pm.trackTiltDeg===0&&pm.frictionForceN===0&&pm.readingNoiseMm===0&&pm.seed===20261122&&pm.phyphoxOverlayCsv===''))&&latestRef.current.presentationMode&&
       latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const previousX01=x01PaperStockStoryCameraRef.current;
     if(previousX01&&(!x01PaperStockStory||cameraRef.current!==previousX01.applied)){
