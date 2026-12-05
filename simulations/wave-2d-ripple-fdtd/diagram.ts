@@ -85,7 +85,14 @@ function stockRefractionInk(p:WaveFdtdParams):boolean{
 }
 export function rippleExport(s:WaveFdtdState,p:WaveFdtdParams):DiagramIR{
   const marks=rippleScene(s,p);
-  const primitives=marks.map(({primitive:m}):DiagramPrimitive=>
+  const relocateStockSlits=stockDoubleSlitInk(p)&&s.geometry.apertures.length===2;
+  const printable=relocateStockSlits?marks.filter(({primitive:m})=>m.kind!=='text'||m.text!=='S1'&&m.text!=='S2'&&!m.text.startsWith('d=')):marks;
+  if(relocateStockSlits){
+    const [upper,lower]=s.geometry.apertures,y=(j:number)=>{const a=gridY(j);return (a>=0?'+':'−')+Math.abs(a).toFixed(2);};
+    printable.push({tone:'ink',primitive:{kind:'text',x:tank.minX+.2,y:tank.maxY+.16,align:'start',
+      text:'S1 '+y(upper!.centerJ)+' m · S2 '+y(lower!.centerJ)+' m · d='+(s.geometry.separationCells*DX).toFixed(2)+' m'}});
+  }
+  const primitives=printable.map(({primitive:m}):DiagramPrimitive=>
     !s.geometry.valid&&p.mode==='double-slit'&&m.kind==='text'
       ? {...m,kind:'mathLabel',fontSize:m.y===.69?32:30}
       : stockRefractionInk(p)&&m.kind==='text'?{...m,kind:'mathLabel',fontSize:m.text.startsWith('二维波动池')?21:16}:m);
