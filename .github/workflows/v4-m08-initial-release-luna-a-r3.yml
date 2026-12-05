@@ -1,0 +1,100 @@
+name: "V4 M08 initial release: exact local math and actual worksheet"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m08-initial-release']
+    paths: ['.github/workflows/v4-m08-initial-release-luna-a-r3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m08-initial-release-local-changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install runner CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m08-initial-release-native-r1
+          run-id: '47463632187'
+          path: native-initial-release-r1
+          github-token: ${{ github.token }}
+      - name: Exact model suite plus signed-stock worksheet and formula negative controls
+        run: |
+          model=simulations/mech-spring-separation
+          old="$model/v4InitialReleaseProofOriginal.ts"
+          probe="$model/v4InitialReleaseProofOriginal.test.ts"
+          trap 'rm -f "$old" "$probe"' EXIT
+          git show 56bc1559b7797e4cc588d99f1ca08f4082ab3e3e:$model/plugin.ts > "$old"
+          cat > "$probe" <<'EOF'
+          import {expect,it} from 'vitest';
+          import {resolvePluginParams} from '@physforge/sim-sdk';
+          import {renderDiagramToSvg} from '../../packages/export-studio/src/svgRenderer.js';
+          import before from './v4InitialReleaseProofOriginal.js';
+          import after from './plugin.js';
+          import {createInitialState,stepSpringSeparation} from './engine.js';
+          import {springSepPresets} from './presets.js';
+          it('preserves five signed stocks and two distinct custom calibrations byte-for-byte',()=>{
+            const nominal={monochrome:true,showForceLabels:true,showTrajectory:true,showVelocityVectors:true};
+            const target=springSepPresets.find(p=>p.id==='spring-initial-release')!;
+            const others=springSepPresets.filter(p=>p.id!==target.id);
+            expect(others).toHaveLength(5);
+            for(const {id,params} of [...others,...[.5,.6].map(initialComp=>({...target,id:'custom-'+initialComp,params:{...target.params,initialComp}}))]){
+              const p=resolvePluginParams(after.paramSchema,params),s=createInitialState(p);
+              for(const v of [s,...[1/60,.37,1,2.05].map(t=>stepSpringSeparation(s,p,t).nextState)]){
+                expect(renderDiagramToSvg(after.exportDiagramIR!(v,p,nominal)),id).toBe(renderDiagramToSvg(before.exportDiagramIR!(v,p,nominal)));
+                expect(after.formatFormulas?.(v,p),id).toEqual(before.formatFormulas?.(v,p));
+              }
+            }
+            const p=resolvePluginParams(after.paramSchema,target.params),s=createInitialState(p);
+            const quiet={...nominal,showForceLabels:false};
+            for(const v of [s,...[1/60,17/60,1.22].map(t=>stepSpringSeparation(s,p,t).nextState)]){
+              expect(renderDiagramToSvg(after.exportDiagramIR!(v,p,quiet))).toBe(renderDiagramToSvg(before.exportDiagramIR!(v,p,quiet)));
+            }
+          });
+          EOF
+          pnpm exec vitest run "$model/engine.test.ts" "$model/classroomHandle.test.ts" "$model/horizontalStockPrintFormula.test.ts" "$model/inclineStockPrint.test.ts" "$model/springRecontactStockLayout.test.ts" "$model/earlyPullStockLayout.test.ts" "$model/zeroTangentStockLayout.test.ts" "$model/springInitialReleaseStockLayout.test.ts" "$probe"
+      - name: Build exact Pages bundle, no deployment
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Real local affected formulas and worksheets only
+        run: |
+          node --check scripts/dot-m08-spring-initial-release-r3.mjs
+          node scripts/dot-m08-spring-initial-release-r3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-initial-release-native-r3
+          path: artifacts/v4-m08-initial-release-r3/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-initial-release-exact-dist-r3
+          path: apps/web/dist/
+          if-no-files-found: ignore
+          retention-days: 15
