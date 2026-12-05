@@ -1,0 +1,49 @@
+{
+  "source": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "sourceTree": "c2bab72df4534813d8b895f149c7de039f3c5151",
+  "workflowTrigger": "cf172f3299dfed188c4ce087ab5a2c8f38f69fed",
+  "run": 47538721018,
+  "job": 145731908479,
+  "job_status": "completed/success",
+  "repository": "riyuewuxing/PhysForge",
+  "visibility": "public",
+  "runner": "ubuntu-latest / ubuntu26 image 20261129.15.1",
+  "node": "22.23.5",
+  "pnpm": "10.34.9",
+  "base": "/PhysForge/",
+  "lockSha256": "f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9",
+  "dist": {
+    "name": "cl1-integrated-exact-dist",
+    "artifactId": 15940551496,
+    "zipSha256": "75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24",
+    "bytes": 33515689,
+    "files": 651,
+    "manifestSha256": "d5c1cb1fd21c32a8d0ada0f47158894ab8ff3e0002eb1aebdf19c6384b1899ee",
+    "indexSha256": "ba7e63025936c24260b669d82b0cc0bf9bb6dba7e367523c123bf0f1ad59d2a9",
+    "entrySha256": "20bef10e83146b069d875629e5b7b6630f4e7d9c0753d6b016bdb1df34fe3cf7",
+    "entryGzipBytes": 332837
+  },
+  "proof": {
+    "name": "cl1-integrated-dist-proof",
+    "artifactId": 15940407115,
+    "zipSha256": "9dc7eba21004e681c6c3f43d387377d0ec2142e5ba6d9b700462584b0c3d3853",
+    "manifestFile": "DIST_SHA256_MANIFEST.json"
+  },
+  "tests": {
+    "discoveredFiles": 13,
+    "passed": 103,
+    "webTypecheck": "PASS",
+    "N01": 21,
+    "N02": 15,
+    "O01": 56,
+    "S01": 11
+  },
+  "verifiedBy": [
+    "public repository and exact branch source readback",
+    "runner checkout/tree and clean index check",
+    "completed build, source binding, budget checks and test discovery",
+    "GitHub run/job/artifact API and runner job-log digest match"
+  ],
+  "packetBytesIndependentlyUnpacked": false,
+  "scope": "Scoped L2 build/typecheck/tests only. Does not change strict counts, replace original visual review, prove a consumer's dist until its own verification, or run final release/hardware."
+}

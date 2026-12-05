@@ -1,32 +1,72 @@
 {
   "schema_version": 1,
-  "agent": "Luna",
+  "agent": "Luna Cloud 1",
   "branch": "assist/v4-cloud-luna-1-integrated-evidence",
   "task_id": "PF-V4-CL1-EVIDENCE-02",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T15:51:31Z",
+  "updated_at_utc": "2026-12-05T15:55:39Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "last_evidence": [
     {
-      "kind": "exact-public-candidate",
-      "ref": "cloud/v4-c010-t04-cl1-integration@453365a4279b215a0aac2802737f8b9ba1d49522",
-      "note": "Unverified product."
-    },
-    {
-      "kind": "state-restoration",
-      "ref": "assist/v4-cloud-luna-1-integrated-evidence@64b448947155e80433843a949e44a22b2237a344",
-      "note": "User clarified the exhausted-quota stop condition does not currently apply; resumed after pinned HEAD readback."
+      "source": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "sourceTree": "c2bab72df4534813d8b895f149c7de039f3c5151",
+      "workflowTrigger": "cf172f3299dfed188c4ce087ab5a2c8f38f69fed",
+      "run": 47538721018,
+      "job": 145731908479,
+      "job_status": "completed/success",
+      "repository": "riyuewuxing/PhysForge",
+      "visibility": "public",
+      "runner": "ubuntu-latest / ubuntu26 image 20261129.15.1",
+      "node": "22.23.5",
+      "pnpm": "10.34.9",
+      "base": "/PhysForge/",
+      "lockSha256": "f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9",
+      "dist": {
+        "name": "cl1-integrated-exact-dist",
+        "artifactId": 15940551496,
+        "zipSha256": "75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24",
+        "bytes": 33515689,
+        "files": 651,
+        "manifestSha256": "d5c1cb1fd21c32a8d0ada0f47158894ab8ff3e0002eb1aebdf19c6384b1899ee",
+        "indexSha256": "ba7e63025936c24260b669d82b0cc0bf9bb6dba7e367523c123bf0f1ad59d2a9",
+        "entrySha256": "20bef10e83146b069d875629e5b7b6630f4e7d9c0753d6b016bdb1df34fe3cf7",
+        "entryGzipBytes": 332837
+      },
+      "proof": {
+        "name": "cl1-integrated-dist-proof",
+        "artifactId": 15940407115,
+        "zipSha256": "9dc7eba21004e681c6c3f43d387377d0ec2142e5ba6d9b700462584b0c3d3853",
+        "manifestFile": "DIST_SHA256_MANIFEST.json"
+      },
+      "tests": {
+        "discoveredFiles": 13,
+        "passed": 103,
+        "webTypecheck": "PASS",
+        "N01": 21,
+        "N02": 15,
+        "O01": 56,
+        "S01": 11
+      },
+      "verifiedBy": [
+        "public repository and exact branch source readback",
+        "runner checkout/tree and clean index check",
+        "completed build, source binding, budget checks and test discovery",
+        "GitHub run/job/artifact API and runner job-log digest match"
+      ],
+      "packetBytesIndependentlyUnpacked": false,
+      "scope": "Scoped L2 build/typecheck/tests only. Does not change strict counts, replace original visual review, prove a consumer's dist until its own verification, or run final release/hardware."
     }
   ],
   "completed": [
-    "Public repo identity and exact isolated branch verified.",
-    "Original CL1 closure observed at a5f9b211f42a3aea17f0ad629d0dd1290865f037 per dated dispatch and follow-up."
+    "Original CL1 STOPPED state independently read at a5f9b211f42a3aea17f0ad629d0dd1290865f037. Candidate includes only 11 model-owned paths over Sol ffe5306a81e191f675165b313a7c6b5c41eb90fd.",
+    "Shared candidate web dist built once at exact product SHA and hash manifest; uploaded 15940551496, informed CL4/CL5/CL6.",
+    "Scoped 13 actually discovered test files / 103 tests passed; web typecheck and web build passed."
   ],
   "remaining": [
-    "Produce and attest a reusable public standard-runner dist, pinned to the exact candidate.",
-    "N01/N02/O01/S01 integrated evidence by model; then X02 and T02 scoped evidence."
+    "Perform independent downloadable original/interaction/LaTeX/export capture for only needed N01, N02, O01 and S01 paths.",
+    "Track any shared failure with exact reproduction and preserve candidate, then proceed X02 and T02 independently."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Run only the scoped branch-specific standard-runner workflow and inspect the exact source/dist package; then fill evidence gaps."
+  "next_action": "Use exact artifact 15940551496 and manifest verification to run the branch-only integrated browser evidence shards; do not re-build unchanged app."
 }
