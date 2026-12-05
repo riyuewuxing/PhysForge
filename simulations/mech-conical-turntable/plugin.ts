@@ -30,6 +30,7 @@ import {
   turntableDiagram,
   turntableForceVectors,
   turntableInitialView,
+  turntablePortraitLayout,
   type TurntableRole
 } from './diagram.js';
 import { conicalTurntablePresets } from './presets.js';
@@ -71,6 +72,16 @@ const format=(x:number|null)=>x===null?'\\text{不存在}':x.toFixed(3);
 const staticADominantDisk=(p:ConicalTurntableParams,s:ConicalTurntableState)=>
   p.mode==='turntable-dual'&&!s.slippingOut&&p.massA*p.radiusA>p.massB*p.radiusB;
 
+const translateTurntablePrimitive=(q:DiagramPrimitive,dx:number,dy:number):DiagramPrimitive=>{
+  switch(q.kind){
+    case 'line':case 'arrow':return {...q,x1:q.x1+dx,y1:q.y1+dy,x2:q.x2+dx,y2:q.y2+dy};
+    case 'circle':case 'arc':case 'block':return {...q,cx:q.cx+dx,cy:q.cy+dy};
+    case 'polyline':case 'trajectory':return {...q,points:q.points.map(pt=>({x:pt.x+dx,y:pt.y+dy}))};
+    case 'text':return {...q,x:q.x+dx,y:q.y+dy};
+    default:return q;
+  }
+};
+
 // A below-threshold shaft remains to scale (not painted). Expose direction
 // through text only, using the same zero tolerance as force-vector creation.
 export function dominantAWeakBForceCue(p:ConicalTurntableParams,s:ConicalTurntableState,shaftPx:number):string|null{
@@ -78,7 +89,13 @@ export function dominantAWeakBForceCue(p:ConicalTurntableParams,s:ConicalTurntab
   return s.frictionBN<0?'f_B 向外':'f_B 向内';
 }
 function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableState,p:ConicalTurntableParams,vp:Viewport,layers:ReadonlySet<string>,autoFbd=false,components=false){
-    const m=createWorldMapper(vp),d=turntableDiagram(s,p),paper=vp.theme==='projector';
+    const m=createWorldMapper(vp),raw=turntableDiagram(s,p),portrait=turntablePortraitLayout(p,vp),paper=vp.theme==='projector';
+    const d=portrait?{...raw,items:raw.items.map(item=>{
+      const offset=item.layer==='sweep'?{x:portrait.plotOffsetX,y:portrait.plotOffsetY}:{x:0,y:portrait.bodyOffsetY};
+      let primitive=translateTurntablePrimitive(item.primitive,offset.x,offset.y);
+      if(primitive.kind==='text'&&item.layer==='sweep'&&primitive.text==='初始半径下静态可行域 · f,T–ω²')primitive={...primitive,text:'静态可行域'};
+      return {...item,primitive};
+    })}:raw;
     const mark=classroomMarkScale(vp.width,vp.height);
     const fontPx=Math.round(13*mark),boldPx=Math.round(13.5*mark);
     const pillBg=paper?'rgba(248,250,252,0.88)':'rgba(15,23,42,0.84)';
@@ -96,8 +113,9 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
     // Subtle physical backdrops & 3D cone / plot helpers
     if(p.mode==='turntable-dual'){
       const R=diskRadius(p);
+      const plotX=portrait?.plotOffsetX??0,plotY=portrait?.plotOffsetY??0;
       if(layers.has('sweep')){
-        const tl=m.toScreen(1.16*R,1.02*R),br=m.toScreen(3.86*R,-.96*R);
+        const tl=m.toScreen(1.16*R+plotX,1.02*R+plotY),br=m.toScreen(3.86*R+plotX,-.96*R+plotY);
         ctx.save();
         ctx.fillStyle=paper?'rgba(241,245,249,0.72)':'rgba(15,23,42,0.52)';
         ctx.strokeStyle=paper?'rgba(100,116,139,0.28)':'rgba(148,163,184,0.22)';
@@ -105,9 +123,9 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
         ctx.beginPath();ctx.roundRect(tl.x,tl.y,br.x-tl.x,br.y-tl.y,12*mark);ctx.fill();ctx.stroke();
         // Legend swatches next to T, fA, fB
         const q=staticForceSweep(p),x0=1.46*R,x1=3.68*R,y0=-.72*R,y1=.72*R,yr=Math.max(1,q.yMax-q.yMin),bottom=q.yMin-.10*yr,top=q.yMax+.10*yr;
-        const at=(x:number,y:number)=>({x:x0+(x1-x0)*x/q.xMax,y:y0+(y1-y0)*(y-bottom)/(top-bottom)});
+        const at=(x:number,y:number)=>({x:x0+(x1-x0)*x/q.xMax+plotX,y:y0+(y1-y0)*(y-bottom)/(top-bottom)+plotY});
         for(const [idx,[role,dashed]] of ([['tension',false],['friction-a',true],['friction-b',false]] as const).entries()){
-          const lx=m.toScreen(x0+.26*R+idx*.67*R,.89*R);
+          const lx=m.toScreen(x0+.26*R+idx*.67*R+plotX,.89*R+plotY);
           ctx.strokeStyle=colors[role];ctx.lineWidth=2.2*mark;ctx.setLineDash(dashed?[4*mark,3*mark]:[]);
           ctx.beginPath();ctx.moveTo(lx.x-10*mark,lx.y);ctx.lineTo(lx.x+6*mark,lx.y);ctx.stroke();ctx.setLineDash([]);
         }

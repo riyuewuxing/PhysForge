@@ -4,6 +4,7 @@ import { computeCriticalOmegas,diskRadius,staticFeasibility,type ConicalTurntabl
 type Point={x:number;y:number};
 type Bounds={minX:number;maxX:number;minY:number;maxY:number};
 export type TurntableSafeRect={left:number;right:number;top:number;bottom:number};
+export type TurntablePortraitLayout={bodyOffsetY:number;plotOffsetX:number;plotOffsetY:number;bounds:Bounds};
 export type TurntableRole='disk'|'rim'|'guide'|'rope'|'block-a'|'block-b'|'friction-a'|'friction-b'|'tension'|'velocity'|'ink'|'event'|'plot-axis'|'plot-limit'|'gravity'|'net'|'bob'|'orbit'|'top-bob'|'pivot';
 type Item={primitive:DiagramPrimitive;role:TurntableRole;layer:'turntable'|'forces'|'construction'|'sweep'|'always'};
 export function turntableForceVectors(s:ConicalTurntableState,p:ConicalTurntableParams):ForceVectorItem[]{
@@ -40,13 +41,20 @@ function bounds(p:ConicalTurntableParams):Bounds{
   }
   const L=p.pendulumLength;return {minX:-1.35*L,maxX:3.7*L,minY:1.1-1.43*L,maxY:1.1+1.02*L};
 }
+export function turntablePortraitLayout(p:ConicalTurntableParams,v:{width:number;height:number}):TurntablePortraitLayout|null{
+  if(p.mode!=='turntable-dual'||v.width>520||v.height<=v.width*1.25)return null;
+  const R=diskRadius(p);
+  return {bodyOffsetY:1.8*R,plotOffsetX:-2.51*R,plotOffsetY:-1.95*R,
+    bounds:{minX:-1.35*R,maxX:1.35*R,minY:-3.5*R,maxY:3.02*R}};
+}
+const boundsForViewport=(p:ConicalTurntableParams,v:Viewport)=>turntablePortraitLayout(p,v)?.bounds??bounds(p);
 export function turntableBoundsFit(_s:ConicalTurntableState,p:ConicalTurntableParams,v:Viewport,safe:TurntableSafeRect){
-  const b=bounds(p),ppm=.24*Math.min(v.width,v.height)*v.scale,ox=.45*v.width+v.offsetX,oy=.5*v.height+v.offsetY;
+  const b=boundsForViewport(p,v),ppm=.24*Math.min(v.width,v.height)*v.scale,ox=.45*v.width+v.offsetX,oy=.5*v.height+v.offsetY;
   return ox+b.minX*ppm>=safe.left&&ox+b.maxX*ppm<=safe.right&&oy-b.maxY*ppm>=safe.top&&oy-b.minY*ppm<=safe.bottom;
 }
 export function fitTurntableViewport(_s:ConicalTurntableState,p:ConicalTurntableParams,v:Viewport,safe:TurntableSafeRect):Viewport|null{
   if(safe.right-safe.left<70||safe.bottom-safe.top<70)return null;
-  const b=bounds(p),ppm=.93*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
+  const b=boundsForViewport(p,v),ppm=.93*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }

@@ -139,8 +139,9 @@ const checkFormula = async (page, hostTestId, required) => {
   return result;
 };
 
-const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTestId, physicalState, inputs) => {
+const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTestId, physicalState) => {
   const target = page.getByTestId(hostTestId);
+  const visibleInputsBefore = await readInputs(page);
   const candidate = await target.evaluate((host) => {
     let element = host;
     while (element && element !== document.documentElement) {
@@ -163,6 +164,19 @@ const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTe
     Math.max(candidate.top + 12, Math.min(hostBox.y + Math.min(hostBox.height / 2, 36), candidate.bottom - 12)));
   await page.mouse.wheel(0, 8000);
   await settle(page);
+  const afterWheel = await target.evaluate((host) => {
+    let element = host;
+    while (element && element !== document.documentElement) {
+      const style = getComputedStyle(element);
+      if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) {
+        return { scrollTop: element.scrollTop, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight };
+      }
+      element = element.parentElement;
+    }
+    return null;
+  });
+  assert.ok(afterWheel && afterWheel.scrollTop > candidate.initialScrollTop,
+    `${model.code}/${preset}/${mode} formula did not respond to a real wheel gesture: ${JSON.stringify({ candidate, afterWheel })}`);
 
   const tail = await target.evaluate((host) => {
     let element = host;
@@ -189,15 +203,15 @@ const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTe
     }
     return null;
   });
-  assert.ok(tail && tail.scrollTop > candidate.initialScrollTop,
-    `${model.code}/${preset}/${mode} formula scroll did not respond to a real wheel gesture: ${JSON.stringify({ candidate, tail })}`);
+  assert.ok(tail && tail.scrollTop >= afterWheel.scrollTop,
+    `${model.code}/${preset}/${mode} formula did not reach its final row after scrolling: ${JSON.stringify({ candidate, afterWheel, tail })}`);
   assert.ok(tail.lastText && tail.lastInkTop !== null && tail.lastInkBottom !== null,
     `${model.code}/${preset}/${mode} final formula row has no rendered ink: ${JSON.stringify(tail)}`);
   assert.ok(tail.lastInkTop >= tail.scrollerTop - 1 && tail.lastInkBottom <= tail.scrollerBottom + 1,
     `${model.code}/${preset}/${mode} scrolling cannot expose the final formula row: ${JSON.stringify(tail)}`);
   assert.deepEqual(await readState(page, model.key), physicalState,
     `${model.code}/${preset}/${mode} formula scrolling mutated physical state`);
-  assert.deepEqual(await readInputs(page), inputs,
+  assert.deepEqual(await readInputs(page), visibleInputsBefore,
     `${model.code}/${preset}/${mode} formula scrolling mutated physical parameters`);
   const photo = await takePhoto(page, model, preset, viewport, `${mode}-formula-scroll-end`);
   await target.evaluate((host, prior) => {
@@ -213,7 +227,7 @@ const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTe
   }, candidate.initialScrollTop);
   await settle(page);
   return { overflow: true, mode, hostTestId, scrollerTestId: candidate.elementTestId,
-    initialScrollTop: candidate.initialScrollTop, finalScrollTop: tail.scrollTop,
+    initialScrollTop: candidate.initialScrollTop, wheelScrollTop: afterWheel.scrollTop, finalScrollTop: tail.scrollTop,
     clientHeight: candidate.clientHeight, scrollHeight: candidate.scrollHeight,
     finalFormulaText: tail.lastText, finalFormulaVisible: true, stateUnchanged: true, paramsUnchanged: true, photo };
 };
@@ -357,14 +371,13 @@ try {
           const optionName = (await select.locator(`option[value="${preset}"]`).textContent())?.trim() ?? preset;
           const initial = await readState(page, model.key);
           const currentView = await readView(page, model.key);
-          const initialInputs = await readInputs(page);
           assert.ok(initial && currentView && initial.t === 0);
           const formulaWorkbench = await checkFormula(page, 'formula-card', true);
           if (viewport.tag === '1024x571-dpr1-chalkboard') await exerciseCameraWithoutChangingInitialState(page, model, preset, viewport);
           const workbenchLayout = await inspectOverlayBoxes(page, false);
           await takePhoto(page, model, preset, viewport, 'workbench');
           const workbenchFormulaScroll = viewport.width <= 390
-            ? await exerciseFormulaScroll(page, model, preset, viewport, 'workbench', 'formula-card', initial, initialInputs) : null;
+            ? await exerciseFormulaScroll(page, model, preset, viewport, 'workbench', 'formula-card', initial) : null;
           report.modeCoverage.workbench.push({ model: model.code, preset, viewport: viewport.tag,
             initialState: initial, cameraRestored: viewport.tag === '1024x571-dpr1-chalkboard', formula: formulaWorkbench,
             layout: workbenchLayout, formulaScroll: workbenchFormulaScroll });
@@ -377,7 +390,7 @@ try {
           const directLayout = checkOverlayBoxes(await inspectOverlayBoxes(page, false), false);
           await takePhoto(page, model, preset, viewport, 'direct-speech');
           const directFormulaScroll = viewport.width <= 390
-            ? await exerciseFormulaScroll(page, model, preset, viewport, 'direct-speech', 'fullscreen-formula', initial, initialInputs) : null;
+            ? await exerciseFormulaScroll(page, model, preset, viewport, 'direct-speech', 'fullscreen-formula', initial) : null;
           report.modeCoverage.directSpeech.push({ model: model.code, preset, viewport: viewport.tag,
             stateUnchanged: true, formula: directFormula, layout: directLayout, formulaScroll: directFormulaScroll });
 
@@ -414,7 +427,7 @@ try {
           const storyLayout = checkOverlayBoxes(await inspectOverlayBoxes(page, true), true);
           await takePhoto(page, model, preset, viewport, 'story');
           const storyFormulaScroll = viewport.width <= 390
-            ? await exerciseFormulaScroll(page, model, preset, viewport, 'story', 'fullscreen-formula', initial, initialInputs) : null;
+            ? await exerciseFormulaScroll(page, model, preset, viewport, 'story', 'fullscreen-formula', initial) : null;
           report.modeCoverage.story.push({ model: model.code, preset, viewport: viewport.tag, progress: targetProgress,
             caption, initialTime: storyState.t, formula: storyFormula, layout: storyLayout, formulaScroll: storyFormulaScroll });
 

@@ -183,7 +183,7 @@ describe('H26 dynamic and energetic checks',()=>{
 });
 
 import { staticFeasibility } from './engine.js';
-import { turntableDiagram,staticForceSweep,fitTurntableViewport,turntableBoundsFit } from './diagram.js';
+import { turntableDiagram,staticForceSweep,fitTurntableViewport,turntableBoundsFit,turntablePortraitLayout } from './diagram.js';
 describe('H26 M07 linked diagrams and parameter-domain contracts',()=>{
   const p:ConicalTurntableParams={mode:'turntable-dual',omega:1.7,massA:1,massB:2,radiusA:.6,radiusB:1.5,mu:.3,pendulumLength:1.5};
   it('samples only the real piecewise-linear feasible domain and includes all three thresholds',()=>{
@@ -240,6 +240,18 @@ describe('H26 M07 linked diagrams and parameter-domain contracts',()=>{
     expect(d.items.some(i=>i.role==='top-bob')).toBe(true);
     expect(d.items.some(i=>i.role==='disk')).toBe(false);
   });
+});
+
+it('stacks the disk and force sweep inside the portrait formula-safe viewport',()=>{
+  const params:ConicalTurntableParams={mode:'turntable-dual',omega:4,massA:2.5,massB:1,radiusA:.6,radiusB:1.5,mu:.3,pendulumLength:1.5};
+  const state=createInitialState(params),before=structuredClone(state),viewport={width:390,height:844,dpr:1,scale:1,offsetX:0,offsetY:0};
+  const layout=turntablePortraitLayout(params,viewport);
+  expect(layout).toMatchObject({bodyOffsetY:1.8*diskRadius(params),plotOffsetX:-2.51*diskRadius(params),plotOffsetY:-1.95*diskRadius(params)});
+  const safe={left:30,right:200,top:90,bottom:760},fit=fitTurntableViewport(state,params,viewport,safe);
+  expect(fit).not.toBeNull();
+  expect(turntableBoundsFit(state,params,fit!,safe)).toBe(true);
+  expect(turntablePortraitLayout(params,{width:1024,height:571})).toBeNull();
+  expect(state).toEqual(before);
 });
 
 it('uses exact Coulomb onset and near-critical motion without low-speed drag regularization',()=>{
