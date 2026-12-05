@@ -245,8 +245,16 @@ try {
           if(vp.width<900)await page.getByTestId('btn-close-parameter-panel').click();
           const basePrefix = `${mod.code}_${presetId}_${vp.tag}`;
           row.frames.studio = await captureFrame(page, `${basePrefix}__studio`, vp.theme);
-          const measured=['C02','C03'].includes(mod.code);
+          const measured=['B5','C02','C03'].includes(mod.code);
           if(measured)row.measuredStudio=verifyMeasuredLane(row.frames.studio,mod.id);
+          if(mod.code==='B5'){
+            const v=JSON.parse(row.frames.studio.geom.dataset.odeView);
+            assert.ok(v.ordinateScale>0&&Number.isFinite(v.ordinateScale));
+            if(presetId==='harmonic-undamped'){
+              assert.equal(v.ordinateScale,4);
+              assert.ok(Math.abs((v.chartBounds.maxX-v.chartBounds.minX)/(v.chartBounds.maxY-v.chartBounds.minY)-1)<1e-9);
+            }else if(presetId==='kepler-elliptical-orbit')assert.equal(v.ordinateScale,1);
+          }
 
           if (vp.tag === '1920x1080' && presetId === mod.presets[0]) {
             const canvasBox = row.frames.studio.geom.canvas;
@@ -284,6 +292,7 @@ try {
               if(measured){
                 row.measuredFullscreen=verifyMeasuredLane(row.frames.fullscreen,mod.id);
                 assert.equal(row.measuredFullscreen.t,row.measuredStudio.t,'fullscreen changed paused physical time');
+                if(mod.code==='B5')assert.deepEqual(row.measuredFullscreen.physics,row.measuredStudio.physics);
               }
               if(measured&&vp.tag==='1920x1080'&&row.measuredFullscreen.mode!=='minkowski-relativity'){
                 const playBtn=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
@@ -311,6 +320,7 @@ try {
                 row.frames.studioReturn=await captureFrame(page,`${basePrefix}__studio_return`,vp.theme);
                 row.measuredReturn=verifyMeasuredLane(row.frames.studioReturn,mod.id);
                 assert.equal(row.measuredReturn.t,(row.measuredLate??row.measuredFullscreen).t,'exit fullscreen changed paused physical time');
+                if(mod.code==='B5')assert.deepEqual(row.measuredReturn.physics,(row.measuredLate??row.measuredFullscreen).physics);
               }
             }
           }

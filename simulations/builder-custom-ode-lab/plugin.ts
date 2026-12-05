@@ -148,9 +148,16 @@ function phaseBounds(p: CustomOdeParams): PhaseBounds {
   const vBase = Math.max(2.6, Math.abs(p.initialVel) * 1.35 + wEff * xBase * 0.85);
   return { minX: -xBase, maxX: xBase, minY: -vBase, maxY: vBase };
 }
-function phaseExtent(p: CustomOdeParams): number {
-  const b = phaseBounds(p);
-  return Math.max(Math.abs(b.minX), Math.abs(b.maxX), Math.abs(b.minY), Math.abs(b.maxY));
+// Different physical dimensions need independent chart scales. This fixed
+// display factor is not a new integration variable or a claim about the
+// frequency of an arbitrary expression. Kepler remains spatially isotropic.
+export function b5ChartOrdinateScale(p:CustomOdeParams):number{
+  if(p.template==='kepler-2d')return 1;
+  if(p.template==='lagrangian-pendulum')return Math.sqrt(9.8/pendulumLength(p));
+  return Math.sqrt(Math.max(.5,p.stiffness)/Math.max(.1,p.mass));
+}
+export function b5ChartPoint(p:CustomOdeParams,x:number,y:number){
+  return {x,y:y/b5ChartOrdinateScale(p)};
 }
 export type B5SafeRect={left:number;right:number;top:number;bottom:number};
 export function b5DisplayBounds(p:CustomOdeParams,s?:CustomOdeState):PhaseBounds{
@@ -162,8 +169,12 @@ export function b5DisplayBounds(p:CustomOdeParams,s?:CustomOdeState):PhaseBounds
   }
   return b;
 }
+export function b5ChartBounds(p:CustomOdeParams,s?:CustomOdeState):PhaseBounds{
+  const b=b5DisplayBounds(p,s),factor=b5ChartOrdinateScale(p);
+  return {...b,minY:b.minY/factor,maxY:b.maxY/factor};
+}
 export function fitB5Viewport(p:CustomOdeParams,s:CustomOdeState|undefined,v:Viewport,safe:B5SafeRect):Viewport|null{
-  const b=b5DisplayBounds(p,s),w=safe.right-safe.left,h=safe.bottom-safe.top;
+  const b=b5ChartBounds(p,s),w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<120||h<100)return null;
   const base=.24*Math.min(v.width,v.height),pad=Math.max(12,Math.min(w,h)*.045);
   const ppm=Math.min((w-2*pad)/Math.max(.4,b.maxX-b.minX),(h-2*pad)/Math.max(.4,b.maxY-b.minY));
@@ -171,7 +182,7 @@ export function fitB5Viewport(p:CustomOdeParams,s:CustomOdeState|undefined,v:Vie
   return {...v,scale:ppm/base,offsetX:(safe.left+safe.right)/2-.45*v.width-(b.minX+b.maxX)*ppm/2,offsetY:(safe.top+safe.bottom)/2-.5*v.height+(b.minY+b.maxY)*ppm/2};
 }
 export function b5BoundsFit(p:CustomOdeParams,s:CustomOdeState,v:Viewport,safe:B5SafeRect){
-  const b=b5DisplayBounds(p,s),m=createWorldMapper(v);
+  const b=b5ChartBounds(p,s),m=createWorldMapper(v);
   return m.toX(b.minX)>=safe.left+4&&m.toX(b.maxX)<=safe.right-4&&m.toY(b.maxY)>=safe.top+4&&m.toY(b.minY)<=safe.bottom-4;
 }
 function computeB5DefaultView(p:CustomOdeParams,v:{width:number;height:number}){
@@ -229,9 +240,9 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
   getControlHandles:(state,params)=>state.t===0?[{
     id:'initial-pos',
     label:params.template==='kepler-2d'?'初始半径':params.template==='lagrangian-pendulum'?'初始角相点':'初始相点',
-    position:{x:state.x,y:params.template==='kepler-2d'?0:state.vx},
+    position:b5ChartPoint(params,state.x,params.template==='kepler-2d'?0:state.vx),
     handleKind:'point',color:'#38bdf8',
-    onDrag:(wp):Record<string,number>=>{if(params.template==='kepler-2d')return {initialPos:Math.round(Math.max(.4,Math.min(2.5,wp.x))*10)/10};return {initialPos:Math.round(Math.max(-2.5,Math.min(2.5,wp.x))*10)/10,initialVel:Math.round(Math.max(-4,Math.min(4,wp.y))*10)/10};}
+    onDrag:(wp):Record<string,number>=>{if(params.template==='kepler-2d')return {initialPos:Math.round(Math.max(.4,Math.min(2.5,wp.x))*10)/10};return {initialPos:Math.round(Math.max(-2.5,Math.min(2.5,wp.x))*10)/10,initialVel:Math.round(Math.max(-4,Math.min(4,wp.y*b5ChartOrdinateScale(params)))*10)/10};}
   }]:[],
   sceneSerializer: {
     exportScene: (_s, params) => ({
@@ -243,7 +254,8 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
     importScene: (dsl) => dsl.params as Partial<CustomOdeParams>
   },
   exportDiagramIR:(state,params)=>{
-    const extent=Math.max(phaseExtent(params),...state.trail.map(p=>Math.max(Math.abs(p.x),Math.abs(p.y))))*1.12;
+    const bounds=b5ChartBounds(params,state),factor=b5ChartOrdinateScale(params);
+    const extent=Math.max(Math.abs(bounds.minX),Math.abs(bounds.maxX),Math.abs(bounds.minY),Math.abs(bounds.maxY))*1.12;
     const [xLabel,yLabel]=axisNames(params);
     const primitives:DiagramPrimitive[]=[
       {kind:'line',x1:-extent,y1:0,x2:extent,y2:0,dashed:true},
@@ -252,9 +264,24 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
       {kind:'mathLabel',x:extent*.08,y:extent*.88,text:yLabel,align:'start'}
     ];
     if(params.template==='kepler-2d')primitives.push({kind:'circle',cx:0,cy:0,r:KEPLER_CORE_RADIUS,fill:true});
-    if(state.trail.length>=2)primitives.push({kind:'trajectory',points:state.trail});
-    primitives.push({kind:'circle',cx:state.x,cy:params.template==='kepler-2d'?state.y:state.vx,r:.08,fill:true});
-    return {width:720,height:440,viewBox:{minX:-extent,minY:-extent,maxX:extent,maxY:extent},title:'微分方程相轨迹与轨道图',primitives};
+    if(params.template!=='kepler-2d'){
+      // DiagramIR is a drawing coordinate system, with the original physical
+      // tick values restored explicitly, not an exported normalized velocity.
+      const stepX=niceTickStep(2*extent),stepY=niceTickStep(2*extent*factor);
+      for(let x=Math.ceil(-extent/stepX)*stepX;x<extent*.80;x+=stepX){
+        if(Math.abs(x)<1e-6)continue;
+        primitives.push({kind:'line',x1:x,y1:-extent*.025,x2:x,y2:extent*.025},{kind:'mathLabel',x,y:-extent*.10,text:String(Number(x.toPrecision(5))),align:'middle'});
+      }
+      for(let y=Math.ceil(-extent*factor/stepY)*stepY;y<extent*.80*factor;y+=stepY){
+        if(Math.abs(y)<1e-6)continue;
+        const py=y/factor;
+        primitives.push({kind:'line',x1:-extent*.025,y1:py,x2:extent*.025,y2:py},{kind:'mathLabel',x:-extent*.05,y:py,text:String(Number(y.toPrecision(5))),align:'end'});
+      }
+    }
+    if(state.trail.length>=2)primitives.push({kind:'trajectory',points:state.trail.map(q=>b5ChartPoint(params,q.x,q.y))});
+    const point=b5ChartPoint(params,state.x,params.template==='kepler-2d'?state.y:state.vx);
+    primitives.push({kind:'circle',cx:point.x,cy:point.y,r:.08,fill:true});
+    return {width:720,height:440,viewBox:{minX:-extent,minY:-extent,maxX:extent,maxY:extent},title:params.template==='kepler-2d'?'二维轨道图（等比例）':'微分方程相轨迹（横纵轴独立刻度）',primitives};
   },
   formatFormulas:(s,p)=>{
     const o=computeObservables(s,p),orbit=p.template==='kepler-2d',pend=p.template==='lagrangian-pendulum',custom=p.template==='custom-expr';
@@ -267,10 +294,11 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
   },
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {
     const m = createWorldMapper(viewport);
+    const ordinateScale=b5ChartOrdinateScale(params);
     const paper = viewport.theme === 'projector';
     const mark = classroomMarkScale(viewport.width, viewport.height);
     const toScr = (wx: number, wy: number) => {
-      const point = m.toScreen(wx, wy);
+      const point = m.toScreen(wx, wy/ordinateScale);
       return { sx: point.x, sy: point.y };
     };
     const bounds = b5DisplayBounds(params,state);
@@ -364,7 +392,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
       for (let gy = yStart; gy <= bounds.maxY + 1e-6; gy += yStep) {
         if (Math.abs(gy) < 1e-6) continue;
         const pt = toScr(0, gy);
-        if (m.len(yStep) < 24 * mark) continue;
+        if (m.len(yStep/ordinateScale) < 24 * mark) continue;
         ctx.beginPath();
         ctx.moveTo(pt.sx - 3 * mark, pt.sy);
         ctx.lineTo(pt.sx + 3 * mark, pt.sy);
@@ -394,7 +422,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
           id: 'axis-y-title',
           x: top.sx + 28 * mark,
           y: top.sy + 12 * mark,
-          text: yl,
+          text: params.template==='kepler-2d'?yl:yl+' · 独立刻度',
           color: inkColor,
           font: axisFont,
           bgColor: labelBg
@@ -490,6 +518,6 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
 
     resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, viewport.hostLabelObstacles ?? []);
   }
-}),{b5DisplayBounds,fitB5Viewport,b5BoundsFit});
+}),{b5DisplayBounds,b5ChartBounds,b5ChartOrdinateScale,fitB5Viewport,b5BoundsFit});
 
 export default builderCustomOdeLabPlugin;

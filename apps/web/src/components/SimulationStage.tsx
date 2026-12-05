@@ -3296,8 +3296,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }else delete canvas.dataset.referenceLane;
     if(p.meta.id==='builder-custom-ode-lab'&&frame&&drawState!==null){
       canvas.dataset.odeRendered=JSON.stringify({t:frame.t,template:pm.template,...p.engine.computeObservables(drawState,pm)});
-      const bounds=(p as unknown as B5StagePlugin).b5DisplayBounds(pm as CustomOdeParams,drawState as CustomOdeState);
-      canvas.dataset.odeView=JSON.stringify({bounds,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:b5SafeRef.current?.safe,automatic:b5Automatic});
+      const model=p as unknown as B5StagePlugin,pp=pm as CustomOdeParams,ss=drawState as CustomOdeState;
+      const bounds=model.b5DisplayBounds(pp,ss),chartBounds=model.b5ChartBounds(pp,ss),ordinateScale=model.b5ChartOrdinateScale(pp);
+      canvas.dataset.odeView=JSON.stringify({bounds,chartBounds,ordinateScale,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:b5SafeRef.current?.safe,automatic:b5Automatic});
+      const a=worldToScreen(chartBounds.minX,chartBounds.maxY,vp),b=worldToScreen(chartBounds.maxX,chartBounds.minY,vp);
+      canvas.dataset.referenceLane=JSON.stringify({model:p.meta.id,t:frame.t,mode:pp.template,bounds:{left:a.x,right:b.x,top:a.y,bottom:b.y},lane:actualLane(),automatic:b5Automatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,ordinateScale,physics:p.engine.computeObservables(drawState,pm)});
     }
     if(p.meta.id==='builder-mechanics-lab'&&frame&&drawState!==null){
       canvas.dataset.b4Rendered=JSON.stringify({t:frame.t,scenario:pm.scenario,...p.engine.computeObservables(drawState,pm)});canvas.dataset.b4Viewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.b4AutoFit=String(cradleAutomatic);
@@ -4296,7 +4299,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   };
                   dragModeRef.current = null;
                   hoveredHandleIdRef.current = null;
-                  if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
+                  if(autoFrameStage||plugin.meta.id==='builder-custom-ode-lab'||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
                   canvas.style.cursor = 'grabbing';
                   return;
                 }
@@ -4322,7 +4325,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               // Like OrbitControls' start, pointer-down establishes camera
               // ownership before the first movement; a resize/fit cannot race
               // the teacher between gesture start and its first delta.
-              if(autoFrameStage||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
+              if(autoFrameStage||plugin.meta.id==='builder-custom-ode-lab'||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
               canvas.style.cursor = 'grabbing';
             }}
             onPointerMove={(e) => {

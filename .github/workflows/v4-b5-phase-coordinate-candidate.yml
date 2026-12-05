@@ -1,0 +1,87 @@
+name: V4 B5 phase chart focused public candidate
+on:
+  push:
+    branches: ['cloud/v4-b5-phase-coordinate-candidate']
+    paths:
+      - 'simulations/builder-custom-ode-lab/**'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'scripts/ui-reference-gemini-integrated-audit.mjs'
+      - '.github/workflows/v4-b5-phase-coordinate-candidate.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  phase-chart:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PHYSFORGE_PRODUCT_SHA: ${{ github.sha }}
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify discovered B5 tests and shared geometry
+        run: |
+          mkdir -p artifacts/b5-phase
+          pnpm exec vitest run simulations/builder-custom-ode-lab apps/web/src/stage/measuredDiagramLane.test.ts --reporter=json --outputFile=artifacts/b5-phase/tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/b5-phase/tests.json','utf8'));
+          for(const p of ['simulations/builder-custom-ode-lab/framing.test.ts','simulations/builder-custom-ode-lab/engine.test.ts','apps/web/src/stage/measuredDiagramLane.test.ts']){
+            const t=r.testResults.find(x=>x.name.endsWith('/'+p));assert.ok(t&&t.status==='passed'&&t.assertionResults.length&&t.assertionResults.every(x=>x.status==='passed'));console.log(p,t.assertionResults.length);
+          }
+          JS
+          pnpm exec vitest run simulations/coordinate-alignment.test.ts -t builder-custom-ode-lab
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm --filter @physforge/web build
+      - name: Bind exact product provenance
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
+          const root='apps/web/dist',hash=b=>createHash('sha256').update(b).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          const html=fs.readFileSync(root+'/index.html'),js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];assert.ok(js);
+          const entryGzipBytes=gzipSync(fs.readFileSync(root+'/assets/'+js)).length;assert.ok(entryGzipBytes<350*1024);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(provenance));fs.writeFileSync('artifacts/b5-phase/provenance.json',JSON.stringify(provenance));console.log(provenance);
+          JS
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: All four presets and five actual browser environments
+        run: |
+          node --check scripts/ui-reference-gemini-integrated-audit.mjs
+          node scripts/ui-reference-gemini-integrated-audit.mjs --tag=b5-phase --models=B5 --all-presets
+      - name: Independent rendered physics and formula domain checks
+        run: node scripts/requalification-b5-dynamics.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-b5-phase-evidence
+          path: |
+            artifacts/b5-phase/
+            artifacts/ui-reference-gemini-model-audit/b5-phase/
+            artifacts/requalification-b5-dynamics/
+          if-no-files-found: error
+          retention-days: 14
