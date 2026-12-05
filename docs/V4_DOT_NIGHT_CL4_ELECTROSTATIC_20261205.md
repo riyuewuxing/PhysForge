@@ -1,0 +1,38 @@
+# PF-V4-NIGHT-CL4-20261205 · E01/E02 夜间证据增量
+
+状态：RUNNING（开工检查点，未执行本线浏览器；不改严格台账）。
+只写独立分支 `assist/v4-dot-overnight-cl4-electrostatic`。任务源：`d7a31672cf275be81e3bcaa4b8e917daf24c25c2:docs/ui-reference-replica/DOT_OVERNIGHT_LUNA_QUEUE_20261205.md`。顺序 E01 → E02。公共仓 `riyuewuxing/PhysForge` 实查 public；标准 runner，严禁用户设备、私库和交互授权。N03/S02、共享宿主/SDK/样式、物理/引擎、集成、签收/发布均不在此线。
+
+## 施工身份与复用边界
+
+- 产品候选（未签收）`453365a4279b215a0aac2802737f8b9ba1d49522`，tree `c2bab72df4534813d8b895f149c7de039f3c5151`。相对 Sol 的 `ffe5306a81e191f675165b313a7c6b5c41eb90fd` 仅 CL1 四模型 11 个路径，不触及本线或共享代码。
+- CL1 精确共享构建 [47538721018 / 15940551496](https://github.com/riyuewuxing/PhysForge/actions/runs/47538721018/artifacts/15940551496)，名 `cl1-integrated-exact-dist`，ZIP SHA256 `75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24`；651 路径清单 SHA256 `d5c1cb1fd21c32a8d0ada0f47158894ab8ff3e0002eb1aebdf19c6384b1899ee`，index `ba7e63025936c24260b669d82b0cc0bf9bb6dba7e367523c123bf0f1ad59d2a9`，base `/PhysForge/`。承接任务只下载、验证并复用，不重复 Web build。目标单文件切片不是 Web dist，必要时只生成各自适用切片。
+- 两型号的 `engine.ts`、`presets.ts`、`packages/physics-core` 的树与历史定向生产 `d3573e91b523fcac879ba897853921c83ea6e1bc` 完全相同；engine 对 sim-sdk 为 type-only 导入。旧独立求解/定向事件可作为物理复用依据，不代替本候选现画、读数与界面同期。S2/发行与实物环境一律未覆盖。共同 host Stage、公式组件、单文件 shell 均与历史签收有不同 blob。
+- E01 `engine` `d2d4a74c2aae2d62db132d4ce000d5378991703a`、`presets` `1f142e2e78a46e6769d6f19e447fe8cd5901b0d7`、`plugin` `60c72c1270478ab3283c8f99670112c89f15bf67`。E02 `engine` `e63c92964486337598e83ed083efc9873b60b58a`、`presets` `c81b4acb19f6079abab95e881b2b390191ae1575`、`plugin` `4ee5b43c890225f52074627423da9ae3a967f42f`、`layout` `1b8b37a3c2da2ef0b9bed3f503dd96fe65b45e89`。
+- [E01 历史方向 47110087901 / 15719404652](https://github.com/riyuewuxing/PhysForge/actions/runs/47110087901/artifacts/15719404652)、[E02 历史方向 47111637501 / 15722795746](https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746) 已由 GitHub API 独立核对运行成功、未过期、包 SHA 与两份 repo exact-evidence 一致。仅继承原范围、非候选当前视觉签收。
+- [同号静电 native profile 47489419726 / 15920380045](https://github.com/riyuewuxing/PhysForge/actions/runs/47489419726/artifacts/15920380045)（源 `90e2741a810f2e72f686615f20fa4a57a1cf513a`，相同 E01 plugin）已经独立确认有成功产物。覆盖旧宿主 5 档 workbench/direct、单同号 native playback、SVG/layer、CJK/DPR2 和旧 shell file；新检查补其紧凑 1024×571、手机、双主题 Story 及实际 host/formula/file 闭包差异，不重做同号软化模型积分证明。
+- [E02 旧集成 47507329785 / 15927009564](https://github.com/riyuewuxing/PhysForge/actions/runs/47507329785/artifacts/15927009564)（源 `3a43d80d65e641fc8bef6766ec08a8a3e07d2173`），曾真实跑过八个预设的画布/部分运输；切分当前缺 Story、真实 layer/chart、SVG/file 与变化的 host 几何。旧 E02 oil 分支读回仅 `ac20dbd1f04432c4b886b6af73a0096d32d081e3`，无本夜新证据，未写该分支。
+- 签收仅历史参考：E01 反号偶极 `a038daeb0b440c63c5ebd1a750109eeaecd5d97c` 后本模型 plugin、Stage/formula/file shell 变更，重点核对非同号影响边界（紧凑 Story、由实际 ink 观测到的正负号/inset、紧凑公式）。E02 断开/闭合均已有原图与原始精确复核，历史产品 `464c3a1b1eedf03cbe5a84a3a2be312690dd2e0b` / `76497330e788b515f2c3eb54191882bccc47c42f`；layout/host 变更需实际 Story 仪表与可达性复验，不重做原有 Q/U 守恒或正式签收。
+
+## A–G 缺口与适用性
+
+A（实际 stock/模式/交互）、B（多视口原图与可读性）、C（独立物理/教学真值）、D（实际时序或真实静态/边界）、E（原图语义/适用 SVG）、F（同步控制/轴/层/真离线）、G（范围/证据完整性）。下表为验收前线索与待补项，不是通过状态。共同的 G 始终保持两层：现候选产品与审计器各自精确 SHA；Sol 独立签收，未跑 L3、实体设备、系统字体零依赖、真 BYOK。
+
+| 未签预设 | 可复用 C/D（限历史实验） | 主要 A/B/E/F 缺口及本候选观察边界 |
+|---|---|---|
+| E01 equal-same-sign-charges | 同号中心 E=0 不是 φ=0，实际剖面为点电荷连线中垂方向；历史 RK45 运动及坡度/常数 | 补当前宿主两主题 Story/紧凑公式尾部与真限位、反号邻居非回归；拍摄场线/等势线/粒子/剖面，确认正号；出图与 file 以现依赖差异判断，不复算旧全轨迹 |
+| E01 uniform-three-point-trisection | 三点 φ=(0,4,12)，中值等势线与 E 垂直 | 真三点标记/构造线 × 模式与方程可滚；修改一个电势的同步反证，轴单位与实际下载 SVG/切片 |
+| E01 uniform-reordered-potential | φ=(4,12,0)，中值顶点 A，不套用 B | 比较相同 4V 等势点，但实际标号和排序不同；Story 切至对应编号、现层、SVG/file |
+| E01 uniform-equal-potential | φ=(4,4,4)，E=0、无唯一等势线；试探粒子可匀速 | 画布真实零场文字与无伪造构造、关闭空层是无效/适用性观察；不是禁用整个时轴 |
+| E01 deflection-capacitor-tube | 进板→出板；y_exit 有向 +0.25 m，出板后 E=0 的理想模型 | 当前实际图/公式/时间/轴同步，多视口极板与粒子，检查相邻终止路径与下载/file |
+| E01 deflection-plate-contact | 首次触板 ≈0.45355339 s，终止冻结；无 y_exit | 终止实录，暂停/单步/重置负控，不能再显“出射位移”；现相位公式标签可见 |
+| E01 deflection-negative-charge | 同一极板场方向不变，q<0 反向，y_exit≈−0.25 m | 分离场箭头/力/运动符号，实际轨道与轴，不用镜像伪造 |
+| E01 deflection-neutral | 零荷质比，初始和后续位置不动，历史观测时钟可前进；不声称退出 | 不同于零场；不伪造成实际轨道/触板，报告启用/禁用和实测时钟两者 |
+| E02 millikan-oil-drop-balance | 示教质量给出重力与有向电场力相消，无恢复力；已有高低偏置解析 | 本候选 stock 真冻结位置非“动画不运行”；可用控件轻微正/负变动恢复；真实油滴高度/速度和正负、终止、层、公式尾部与 SVG/file |
+| E02 top-plate-grounded-potential | 只改变绝对势参考；同 U / E / Q，φ上=0 | 现接地标记、探针和两板同时可见；切换接地前后同图和 DOM，根/子路径等复核本范围 |
+| E02 millikan-free-fall | U=0、β=0；触下板、保留向下接触前速度 | UI 核对无电场箭头是假拒绝；保留真实终止前后帧与时间/公式 |
+| E02 millikan-rise-contact | 负滴在此向上、首次触上板、保留触板前上行速度 | 现接触符号/方向证据，与 free-fall 相反，不能借用其截图 |
+| E02 capacitor-reversed-polarity | 上板负势、外场方向向上，正对介质区域边界 | 有向箭头和板极性、零压正控与非油滴层。静态比较不能称电路瞬态 |
+| E02 capacitor-reference-double-gap | 保持参考 Q 与 E，板距加倍 U 加倍，仅同面积/介质 | 真实板距参数与当前 U、Q 和示意仪表同步；看显著阈值截断与遮挡；非油滴，无接触事件 |
+
+所有原始 PNG/动态样本、SVG 与 HTML 仅存公共 Actions artifact，不提交大产物。几何告警先记录再区分模型局部/共享/探针噪声，未实看原图不可自动超越为视觉通过。此处只讨论教学仿真。

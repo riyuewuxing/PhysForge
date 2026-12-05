@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "agent": "Luna-CL4",
+  "branch": "assist/v4-dot-overnight-cl4-electrostatic",
+  "task_id": "PF-V4-NIGHT-CL4-20261205",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-05T15:55:36.965Z",
+  "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "last_evidence": [
+    "CL1 dist run 47538721018 / artifact 15940551496; browser evidence for CL4 NOT_RUN"
+  ],
+  "completed": [
+    "Task intake, exact public Git ref and manifest producer verified, historical A–G provenance and 14-row gap plan"
+  ],
+  "remaining": [
+    "E01 eight unsigned stock browser/controls/export/offline witness; dipole impact-only",
+    "E02 six unsigned stock browser/controls/export/offline witness; open/closed impact-only",
+    "Sol independent review and strict decision (outside CL4)"
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Build E01 probe only; consume exact shared dist, run targeted same-product public browser audit. Check first runner terminal/conclusion or timeout, preserve originals and red; proceed to E02 when E01 work package is dispositioned."
+}
