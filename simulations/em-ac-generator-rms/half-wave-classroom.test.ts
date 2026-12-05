@@ -10,7 +10,7 @@ function params(id=stock){
  return resolvePluginParams(plugin.paramSchema,preset.params);
 }
 function formulas(p:AcGeneratorParams,t=0){
- const s=stepAcGeneratorRms(createInitialState(p),p,t).state;
+ const s=stepAcGeneratorRms(createInitialState(p),p,t).nextState;
  const f=plugin.formatFormulas?.(s,p);
  if(!f)throw new Error('required E07 formula');
  return {s,f};

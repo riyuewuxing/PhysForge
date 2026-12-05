@@ -1,0 +1,14 @@
+
+> @physforge/simulations@0.1.0 typecheck /home/runner/work/PhysForge/PhysForge/simulations
+> tsc --noEmit
+
+em-ac-generator-rms/half-wave-classroom.test.ts(13,56): error TS2339: Property 'state' does not exist on type 'StepResult<AcGeneratorState>'.
+mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts(47,11): error TS2532: Object is possibly 'undefined'.
+mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts(47,47): error TS2532: Object is possibly 'undefined'.
+mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts(48,11): error TS2532: Object is possibly 'undefined'.
+mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts(48,36): error TS2532: Object is possibly 'undefined'.
+mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts(49,11): error TS2532: Object is possibly 'undefined'.
+mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts(49,36): error TS2532: Object is possibly 'undefined'.
+/home/runner/work/PhysForge/PhysForge/simulations:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @physforge/simulations@0.1.0 typecheck: `tsc --noEmit`
+Exit status 1

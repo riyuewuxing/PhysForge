@@ -1,0 +1,19 @@
+{
+  "run": 47455220872,
+  "job": 145466844400,
+  "product": "f6b3ff6501e1698f9e846bb5d4835f8e253a131c",
+  "head": "b537e71160dc3ede6c28eb64628b06db5e7377d4",
+  "artifact": 15903882918,
+  "archiveSha": "d77943a7f64178b49fc836b33024e13fe43956dac47268546451f1ed1ef4b939",
+  "archiveBytes": 519,
+  "crc": 1,
+  "rawFile": [
+    1070,
+    "32d79e9a40c569a443d510d61e12ea7194192c26b6cf2d94d33a21b565d060cd"
+  ],
+  "affected": [
+    "our StepResult type uses nextState, not state (fixed in test only)",
+    "inherited f10 M02 test-only optional tuple lookups: stockDeadKnotWorksheet.test.ts lines 47–49; six TS2532"
+  ],
+  "scope": "no Web build/browser reached; no own production change; standalone job distinct"
+}
