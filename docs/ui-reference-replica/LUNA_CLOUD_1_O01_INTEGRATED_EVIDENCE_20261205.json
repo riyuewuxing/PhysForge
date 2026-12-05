@@ -1,0 +1,302 @@
+{
+  "model": "optics-wave-interference",
+  "coveredStock": 7,
+  "recordedInventory": 11,
+  "online": [
+    {
+      "id": 15940244633,
+      "run": 47539599572,
+      "zipSha256": "2bda46d7b23f3e80cf8232c483474f10ee9e91b124a3ee78d2edeede88aae0d7",
+      "sha256Manifest": "30446a704de296b3fa5321910b19fe0e32b72fad79e4b32892743147753cdbb0",
+      "archiveCrc": "PASS",
+      "referencedSha256": "PASS",
+      "memberCount": 52,
+      "rows": 15,
+      "rawPng": 47,
+      "cdpJpeg": 0,
+      "actualRenderedStates": 0,
+      "svgs": [
+        {
+          "file": "O01-air-wedge-flat-fringes-hd--native.svg",
+          "sha256": "48d883576bdcc09de4529453c0932d687aa52ff44c6f46dbe0a8dbecf4524379"
+        },
+        {
+          "file": "O01-wedge-zero-angle-hd--native.svg",
+          "sha256": "b3b55b5985532488873c83596b2103d9dc96ff654559b85f523157fedf10b854"
+        }
+      ],
+      "html": null,
+      "browser": "158.0.8127.88",
+      "traceEvents": [],
+      "actualTailScrollCases": [],
+      "failures": [
+        {
+          "row": "O01-air-wedge-flat-fringes-hd",
+          "errors": [
+            "real-layer-roundtrip: AssertionError [ERR_ASSERTION]: actual canvas was not restored by layer reset"
+          ]
+        },
+        {
+          "row": "O01-wedge-zero-angle-hd",
+          "errors": [
+            "real-layer-roundtrip: AssertionError [ERR_ASSERTION]: actual canvas was not restored by layer reset"
+          ]
+        }
+      ],
+      "index": [
+        {
+          "row": "O01-air-wedge-flat-fringes-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "real-layer-roundtrip": "FAIL",
+            "camera-roundtrip": "PASS",
+            "native-svg-download": "PASS",
+            "speech-formula": "PASS",
+            "stock-story-navigation": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 8,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-air-wedge-concave-defect-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-newtons-rings-standard-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-wedge-zero-angle-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "real-layer-roundtrip": "FAIL",
+            "camera-roundtrip": "PASS",
+            "native-svg-download": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 6,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-wedge-convex-defect-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-newton-bright-center-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-newton-dense-outer-rings-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-wedge-zero-angle-desktop",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-wedge-zero-angle-uhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-wedge-zero-angle-phone",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-wedge-zero-angle-compact",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "stock-story-navigation": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 4,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-wedge-zero-angle-projector",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-air-wedge-flat-fringes-compact",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-wedge-convex-defect-qhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "O01-newton-dense-outer-rings-compact",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        }
+      ]
+    }
+  ],
+  "offline": {
+    "id": 15941226507,
+    "run": 47539715404,
+    "zipSha256": "b9598ab059e6266357fa94384a15e8f1ba6ee1da28089a4715654f49b9c23787",
+    "sha256Manifest": "9435f065304427b964377ba24f10b87922b49211ceb30255905a1ee4d6f3c3e1",
+    "archiveCrc": "PASS",
+    "referencedSha256": "PASS",
+    "memberCount": 4,
+    "rows": 1,
+    "rawPng": 2,
+    "cdpJpeg": 0,
+    "actualRenderedStates": 0,
+    "svgs": [],
+    "html": {
+      "file": "optics-wave-interference.html",
+      "bytes": 2170517,
+      "gzip": 1169325,
+      "sha256": "88b3a3fe3ff4daccc38a1f98b0db3a6c9a328411913c3dfbcc254848720b3d89"
+    },
+    "browser": "158.0.8127.88",
+    "traceEvents": [],
+    "actualTailScrollCases": [],
+    "failures": [],
+    "index": [
+      {
+        "row": "O01-standalone",
+        "checks": {
+          "phase": {
+            "from": 0,
+            "to": 1,
+            "periodicSpacing": "undefined"
+          }
+        },
+        "rawPng": 2,
+        "trace": 0,
+        "offline": {
+          "phase": {
+            "from": 0,
+            "to": 1,
+            "periodicSpacing": "undefined"
+          }
+        }
+      }
+    ]
+  },
+  "abcd": {
+    "A": "4 wedge + 3 Newton profile/axis affected stock cases selected; grating behavior/physics unchanged and not re-audited.",
+    "B": "Selected 1024/1920/QHD/UHD/mobile/projector for affected profiles, no duplication of prior strict receipts.",
+    "C": "Zero contact phase and missing periodic spacing, positive-wedge independent spacing, ring center phase on actual states.",
+    "D": "Static; no fictitious clock or animation.",
+    "E": "Axis and blank field sampled in original PNGers (not synthesized); compact positive and zero contact mobile/UHD/projector compared. First duplicate-frame label counts invalid; focused same-frame axis and crops pending.",
+    "F": "Static parameter and layer/axis evidence, two native SVGs, 1024 zero-contact Story step and offline phase 0→1. Initial layer screenshot equality failure retained.",
+    "G": "No code/physics change in this line, untouched historical strict."
+  },
+  "visuallyReviewed": [
+    "Positive flat wedge 1024 direct; wedge zero phone, UHD and projector."
+  ],
+  "residual": "Source only changed intensity-axis 0/1 gutter decision; check extreme manual Newton fit fallback and zero contact native axis if clipping found. All 11 existing strict counts unchanged.",
+  "candidate": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "exactDistArtifact": 15940551496,
+  "runJobs": "Initial online jobs retain audit failures; standalone 4/4 checks and each fast branch package decoded on readback.",
+  "initialBrowserHarness": "926c63ed87896a9a2de995c888f4d503056d5928",
+  "offlineHarness": "0201ec2dcb4984bc7cae56528fa86759f6f51022",
+  "evidenceBoundary": "No strict signature, no shared/physics changes, no physical hardware or L3; tests and automated geometry never replace eye review. All source/build/browser/export work used the allowlisted public GitHub repository and standard runner. Public artifact ZIP and referenced files were independently re-read without generating substitute originals.",
+  "knownAuditIssue": "Initial draw observer did not clear on the host's full-canvas fillRect, and visually included old paints; numerical label overlaps in those initial reports are not a single-frame measurement. Locator screenshot restore initially mixed visible overlays and the canvas; preserve FAIL and use raw backing RGBA/actual geometry to resolve. Follow-up run 47540189770 was intentionally blocked before browser by audit closure rejection of the newly added offline-only file, which is individually allowlisted at 86a224cfd1309ce5ab0a38986d819fea9d5104f0."
+}
