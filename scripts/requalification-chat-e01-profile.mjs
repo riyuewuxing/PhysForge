@@ -19,8 +19,11 @@ async function phase(name,options,task){
   const proto=CanvasRenderingContext2D.prototype;
   const tx=(c,x,y)=>{const m=c.getTransform(),r=c.canvas.getBoundingClientRect();return [(m.a*x+m.c*y+m.e)*r.width/c.canvas.width,(m.b*x+m.d*y+m.f)*r.height/c.canvas.height]};
   const get=c=>{if(!geom.has(c.canvas))geom.set(c.canvas,{sources:[]});return geom.get(c.canvas)};
-  const clear=proto.clearRect,fill=proto.fillText,arc=proto.arc,rr=proto.roundRect;
-  proto.clearRect=function(...a){data.set(this.canvas,[]);geom.set(this.canvas,{sources:[]});return clear.apply(this,a)};
+  const clear=proto.clearRect,bg=proto.fillRect,fill=proto.fillText,arc=proto.arc,rr=proto.roundRect;
+  const reset=c=>{data.set(c.canvas,[]);geom.set(c.canvas,{sources:[]})};
+  const whole=(c,x,y,w,h)=>{const m=c.getTransform();return x===0&&y===0&&w*m.a>=c.canvas.width-2&&h*m.d>=c.canvas.height-2};
+  proto.clearRect=function(...a){if(whole(this,...a))reset(this);return clear.apply(this,a)};
+  proto.fillRect=function(...a){if(whole(this,...a))reset(this);return bg.apply(this,a)};
   proto.arc=function(x,y,r,...a){const color=this.fillStyle,p=tx(this,x,y),radius=tx(this,x+r,y)[0]-p[0];
    if(['#4ade80','#166534'].includes(color))get(this).trial={p,r:radius};
    if(['#fb7185','#be123c','#38bdf8','#0369a1'].includes(color))get(this).sources.push({p,r:radius,color});
@@ -51,7 +54,7 @@ async function phase(name,options,task){
     const [l,t,r,bottom]=profile,[x,y]=trial.p;
     assert.ok(l>=0&&t>=0&&r<=stage[0]+.01&&bottom<=stage[1]+.01,'whole inset within actual Canvas '+JSON.stringify(geometry));
     assert.ok(Math.hypot(Math.max(l-x,x-r,0),Math.max(t-y,y-bottom,0))-trial.r>=3,'inset must not cover trial particle '+JSON.stringify(geometry));
-    assert.ok(signs.filter(z=>z.text==='+').length>=2&&signs.some(z=>z.text==='q₁=+3 μC')&&signs.some(z=>z.text==='q₂=+3 μC'),'both native source signs and values');
+    assert.ok(signs.filter(z=>z.text==='+').length===2&&signs.some(z=>z.text==='q₁=+3 μC')&&signs.some(z=>z.text==='q₂=+3 μC'),'both native source signs and values');
    }
  };
  try{await task(p,snap);assert.deepEqual(row.errors,[]);assert.deepEqual(row.external,[]);row.status='NATIVE_SCOPED_PASS'}
@@ -119,12 +122,12 @@ try{
   assert.equal(coordinates.sources.length,2,'actual two signed native source circles');
   const [a,b]=coordinates.sources,ppm=(b.p[0]-a.p[0])/2.4;
   const x=coordinates.rect.x+a.p[0],y=coordinates.rect.y+a.p[1];
-  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-.3*ppm,y,{steps:8});await p.mouse.up();
+  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-.3*ppm,y,{steps:8});await p.mouse.up();await p.mouse.move(10,10);
   await snap('equal-source-dragged','φ* 中垂线 · x=-0.15 m','y');
   const param=p.locator('#param-x1');
   if(!await param.isVisible()){const detail=p.locator('details').filter({has:param});if(await detail.count()===1&&!await detail.evaluate(e=>e.open))await detail.locator('summary').click()}
   assert.ok(Math.abs(Number(await param.inputValue())+1.5)<1e-8,'real drag updated the actual parameter');
-  await param.fill('-1.2');await snap('equal-source-restored','φ* 中垂线 · x=0.00 m','y');
+  await param.fill('-1.2');await p.mouse.move(10,10);await snap('equal-source-restored','φ* 中垂线 · x=0.00 m','y');
   const detail=p.locator('[data-testid=right-control-panel] details').filter({hasText:'图层'});
   const box=p.getByRole('checkbox',{name:'电势剖面（坐标见图）',exact:true});
   if(!await box.isVisible()&&await detail.count()===1)await detail.locator('summary').click();
@@ -155,5 +158,5 @@ try{
   await p.waitForFunction(before=>{const g=window.__e01Geom.get(document.querySelector('[data-testid=sf-canvas]'));return g?.trial&&g.trial.p.join(',')!==before.join(',')},before);
   await snap('equal-offline-step-'+width,'φ* 中垂线 · x=0.00 m','y','sf-canvas');
  });
-}finally{report.status=report.holds.length?'HOLD':'NATIVE_PROFILE_PASS_NOT_STRICT';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));await browser?.close();if(server)await new Promise(r=>server.close(r))}
+}finally{report.status=report.holds.length?'HOLD':'NATIVE_PROFILE_PASS_NOT_STRICT';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({source:report.source,status:report.status,holds:report.holds,cases:report.cases.map(c=>({name:c.name,status:c.status,error:c.error,photos:c.photos.length,errors:c.errors,external:c.external})),controls:report.controls,live:report.live&&{samples:report.live.rows.length,frames:report.live.frames.length,minGap:Math.min(...report.live.rows.map(r=>r.gap)),maxClockError:Math.max(...report.live.rows.map(r=>Math.max(Math.abs(r.v.t-r.dom),Math.abs(r.v.t-r.plot))))}}));await browser?.close();if(server)await new Promise(r=>server.close(r))}
 if(report.holds.length)process.exitCode=1;
