@@ -36,12 +36,14 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   expect(row.some(x=>x.text==='近中性面 · |Φ|≈BS · e≈0')).toBe(true);
   expect(row.some(x=>x.text.endsWith('e=0'))).toBe(false);
  });
- it('does not assign a direction to a zero field, and preserves the half-wave comparison',()=>{
-  const zero={...stock,magneticB:0},half={...stock,waveform:'half-wave' as const};
+ it('does not assign a direction to a zero field or a physical coil to the independent sawtooth',()=>{
+  const zero={...stock,magneticB:0},isolated={...stock,waveform:'sawtooth' as const};
   expect(labels(zero,0).some(x=>x.text==='无磁场 · Φ=0，e=0')).toBe(true);
   expect(plugin.formatFormulas?.(fixture(zero,0),zero).find(x=>x.id==='ac-rms-eq')?.latex).not.toContain('\\theta=k');
-  expect(labels(half,0,3840,2160).find(x=>x.text.includes('中性面'))?.font).toBe('13px sans-serif');
-  expect(plugin.formatFormulas?.(fixture(half,0),half).find(x=>x.id==='ac-rms-eq')?.latex).toBe('\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}');
+  const marks=labels(isolated,0,3840,2160);
+  expect(marks.find(x=>x.text.startsWith('u / V'))?.font).toBe('13px sans-serif');
+  expect(marks.some(x=>x.text.includes('中性面'))).toBe(false);
+  expect(plugin.formatFormulas?.(fixture(isolated,0),isolated).find(x=>x.id==='ac-rms-eq')?.latex).toBe('A=NBS\\omega\\;\\text{(幅值标定)}');
  });
  it('keeps the compact ink size and lets the actual sine plot time axis use 20px at 4K',()=>{
   const axis=(w:number,h:number)=>labels(stock,0,w,h).find(x=>x.text.startsWith('t/T'));
@@ -49,14 +51,14 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   expect(axis(3840,2160)?.font).toBe('20px sans-serif');
  });
 
- it('prints a readable voltage RMS label at the original sine slot, with exact half-wave negative controls',()=>{
+ it('prints a readable voltage RMS label at the original sine slot, preserving exact independent-wave output',()=>{
   const ir=plugin.exportDiagramIR?.(fixture(stock,0),stock);
   expect(ir?.primitives.filter(p=>p.kind==='polyline').map(p=>p.points.length)).toEqual([81,81,5]);
   expect(ir?.primitives.find(p=>p.kind==='mathLabel')).toEqual({kind:'mathLabel',x:.08,y:.95,text:'Uᵣₘₛ = 8.89 V'});
-  const half={...stock,waveform:'half-wave' as const};
-  const non=plugin.exportDiagramIR?.(fixture(half,0),half);
-  expect(non?.primitives.filter(p=>p.kind==='polyline').map(p=>p.points.length)).toEqual([81,81,81,81,5]);
-  expect(non?.primitives.find(p=>p.kind==='mathLabel')).toEqual({kind:'mathLabel',x:.08,y:.95,text:'U_{\\rm rms}=6.28\\,\\mathrm V'});
+  const isolated={...stock,waveform:'sawtooth' as const};
+  const non=plugin.exportDiagramIR?.(fixture(isolated,0),isolated);
+  expect(non?.primitives.filter(p=>p.kind==='polyline').map(p=>p.points.length)).toEqual([81,81]);
+  expect(non?.primitives.find(p=>p.kind==='mathLabel')).toEqual({kind:'mathLabel',x:-2.25,y:.95,text:'U_{\\rm rms}=7.26\\,\\mathrm V'});
  });
 
 });

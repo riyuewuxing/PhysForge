@@ -43,13 +43,16 @@ describe('ideal full-wave rectifier classroom wording',()=>{
   expect(ink(stock,.25-1/240).map(x=>x.text)).toContain('近中性面 · |Φ|≈BS · e≈0');
   expect(ink(stock,.25).map(x=>x.text)).toContain('中性面 · 线圈平面 ⟂ B · e=0');
  });
- it('grows full-wave classroom fonts without shrinking or moving the existing compact and unrelated half-wave presentation',()=>{
+ it('distinguishes each rectifier’s physically different period while keeping the full-wave font gate',()=>{
   const u=(q:AcGeneratorParams,w:number,h:number)=>ink(q,0,w,h).find(x=>x.text.startsWith('t/T'));
   expect(u(stock,1024,576)?.font).toBe('11px sans-serif');
   expect(u(stock,3840,2160)?.font).toBe('20px sans-serif');
   const half={...stock,waveform:'half-wave' as const};
-  expect(u(half,3840,2160)).toEqual({text:'t/T · T=0.50 s',font:'11px sans-serif'});
-  expect(plugin.formatFormulas?.(at(half,0),half)?.[0]?.latex).toBe('\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}');
+  expect(u(half,1024,576)).toEqual({text:'t/T · 源 T=0.50 s · Tᵤ=T',font:'11px sans-serif'});
+  expect(u(half,3840,2160)).toEqual({text:'t/T · 源 T=0.50 s · Tᵤ=T',font:'20px sans-serif'});
+  const hc=plugin.formatFormulas?.(at(half,0),half)?.[0]?.latex;
+  expect(hc).toBe('\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e),\\quad T_u=T\\end{gathered}');
+  expect(hc).not.toContain('\\tfrac{T}{2}');
  });
  it('prints a readable RMS number without substituting the actual two-lobed load and power polylines',()=>{
   const p=plugin.exportDiagramIR?.(at(stock,1/3),stock);
