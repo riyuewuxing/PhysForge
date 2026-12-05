@@ -1,0 +1,97 @@
+name: V4 Dot Luna-B E07 half-wave Web-only after test type fixes
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e07-half-wave']
+    paths:
+      - '.github/workflows/v4-dot-e07-half-wave-web-only.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PHYSFORGE_PRODUCT_SHA: 'f6b3ff6501e1698f9e846bb5d4835f8e253a131c'
+jobs:
+  current-web-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    env:
+      PHYSFORGE_E07_SCOPE: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact isolated half-wave render/physics sources
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:simulations/em-ac-generator-rms/plugin.ts)" = "2fa6762a5992d9127d8efacf8732335e787e2146"
+          test "$(git rev-parse HEAD:simulations/em-ac-generator-rms/engine.ts)" = "2d6b0aa7978e2771bdfdfd907e221f897334e06c"
+          test "$(git rev-parse HEAD:simulations/em-ac-generator-rms/presets.ts)" = "c16231567d1f286e0eee37d9dfa9f8d10853b942"
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          test "$(git rev-parse HEAD:simulations/mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts)" = "78633dea014023f89efbd85bfa06ae1a4c150f74"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e07-half-wave-web-only.yml|.github/workflows/v4-dot-e07-half-wave-native.yml|scripts/requalification-e07-half-wave-native.mjs|simulations/em-ac-generator-rms/half-wave-classroom.test.ts|simulations/mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts|docs/v4-luna-b-e07-half-wave-47455220872-type-red.json|docs/evidence/v4-e07-half-wave/r2-web-prerun-red/simulations-typecheck.txt) ;;
+              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Web types and one exact build, no replay of old numeric suite
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e07-half-wave
+          pnpm --filter @physforge/simulations typecheck | tee artifacts/e07-half-wave/simulations-typecheck.txt
+          pnpm exec vitest run simulations/em-ac-generator-rms/half-wave-classroom.test.ts simulations/em-ac-generator-rms/full-wave-classroom.test.ts simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts | tee artifacts/e07-half-wave/targeted-unit.txt
+          pnpm --filter @physforge/web typecheck | tee artifacts/e07-half-wave/web-typecheck.txt
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist', h=b=>createHash('sha256').update(b).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,f),h(fs.readFileSync(f))]];
+          });
+          const rows=walk(root);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),JSON.stringify({source:process.env.PHYSFORGE_PRODUCT_SHA,harness:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,
+            files:rows.length,indexSha256:h(fs.readFileSync(path.join(root,'index.html'))),distSha256:h(JSON.stringify(rows))},null,2)+'\n');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-e07-half-wave-exact-web-dist
+          path: apps/web/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/e07-half-wave
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e07-half-wave/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Real stock graph, print, controls and affected UHD captions only
+        run: node scripts/requalification-e07-half-wave-native.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e07-half-wave-actual-web-${{ github.sha }}
+          path: artifacts/e07-half-wave/
+          if-no-files-found: error
+          retention-days: 14
