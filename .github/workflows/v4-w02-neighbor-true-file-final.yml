@@ -1,0 +1,56 @@
+name: V4 W02 final two isolated actual late receivers, recorded with the existing export audit
+on:
+  push:
+    branches: ['cloud/v4-dot-w02-neighbors-combined']
+    paths: ['.github/workflows/v4-w02-neighbor-true-file-final.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  w02-scoped-motion-and-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Verify scoped wave physics and shared TypeScript
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run simulations/wave-2d-ripple-fdtd
+      - name: Build the isolated exact Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Read only actual offline effects after the already-proven Web motion
+        run: |
+          node --check scripts/dot-w02-neighbor-true-file-final.mjs
+          node scripts/dot-w02-neighbor-true-file-final.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w02-neighbor-true-file-final
+          path: artifacts/v4-w02-neighbor-true-file-final/
+          if-no-files-found: warn
+          retention-days: 30
