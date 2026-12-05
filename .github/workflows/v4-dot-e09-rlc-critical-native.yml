@@ -29,7 +29,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "06f2a1fad4f4434e2377597d141d07f44c6d7b56"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/criticalClassroom.ts)" = "5b7f01b34c370cf6a1cfb712a7cee018b1dbe6d4"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts)" = "3b632f8dab8dc3d85fa26eca46cf3501625e267d"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts)" = "2ae4b76fa91a5983fd8831582bae4abe867a4450"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts)" = "20a007ebd77d905eb8b89e443a7c1535405072c9"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts)" = "7118f746b912f8df894b16a1a63375e3c55b4c11"
           test "$(git rev-parse HEAD:packages/physics-core/src/integrators/index.ts)" = "4a757f50ff702a9ac848de6d7c960b6388e71890"
@@ -38,7 +38,7 @@ jobs:
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e09-rlc-critical-native.yml|scripts/requalification-e09-rlc-critical-native.mjs|docs/v4-luna-b-e09-critical-47109686651-old-readback.json|docs/evidence/v4-e09-rlc-critical/old-direction/*|simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts) ;;
+              .github/workflows/v4-dot-e09-rlc-critical-native.yml|scripts/requalification-e09-rlc-critical-native.mjs|docs/v4-luna-b-e09-critical-47109686651-old-readback.json|docs/evidence/v4-e09-rlc-critical/*|docs/v4-luna-b-e09-critical-47461943302-readback.json|simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done

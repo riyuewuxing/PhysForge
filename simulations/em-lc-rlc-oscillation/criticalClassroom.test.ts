@@ -25,9 +25,10 @@ function label(width:number,height:number) {
 describe('E09 critical stock presentation and neighboring physical boundaries',()=>{
   it('shows the repeated real root with its polynomial/exponential initial-condition term, not a period',()=>{
     const p=params(id),s=createInitialState(p);
-    // This presentation witness follows the real six native Step buttons, not one .1 s outer chunk.
+    // A native Step is four FIXED_DT=1/240 calls, not a single 1/60 engine call.
+    // Match six genuine browser Step clicks at the identical original tolerance.
     let a=s;
-    for(let k=0;k<6;k++)a=stepLcRlcOscillation(a,p,1/60).nextState;
+    for(let k=0;k<24;k++)a=stepLcRlcOscillation(a,p,1/240).nextState;
     expect(p.driveVoltAmpUm).toBe(10); // stored but the free mode has no effective source
     for(const z of [s,a]){
       expect(stockCriticalRate(z,p)).toBe(-4);
