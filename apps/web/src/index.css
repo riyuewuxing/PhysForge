@@ -1479,3 +1479,29 @@ input[type="range"].pf-slider::-moz-range-thumb {
 [data-model-id="mech-shm-resonance"] .pf-katex-row .katex {
   white-space: normal;
 }
+
+/* Direct classroom formulas: allocate space for actual expressions, not
+   the short reference hero equations. Story camera geometry is unchanged. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-app-mode="stage"]:is([data-model-id="mech-shm-resonance"],[data-model-id="stse-em-devices-suite"]) [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    width: min(26vw, calc(258 * var(--pf-ref-unit)));
+    max-height: calc(100% - 32 * var(--pf-ref-unit));
+  }
+  #root [data-testid="app-shell"][data-app-mode="stage"]:is([data-model-id="mech-shm-resonance"],[data-model-id="stse-em-devices-suite"]) [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] {
+    max-height:none;
+    overflow-y:visible;
+  }
+}
+/* Device equations may wrap at real mathematical boundaries, rather than
+   shrinking a multi-equation row to a miniature single line. */
+[data-model-id="stse-em-devices-suite"] .pf-katex-row .katex {
+  white-space:normal;
+}
+@media (orientation:portrait) {
+  [data-model-id="stse-em-devices-suite"][data-app-mode="stage"] [data-testid="fullscreen-formula"] .pf-katex-row .katex {
+    font-size:16px;
+  }
+  [data-model-id="stse-em-devices-suite"][data-app-mode="stage"] [data-testid="stage-formula-values"] .pf-katex-row .katex {
+    font-size:14px;
+  }
+}
