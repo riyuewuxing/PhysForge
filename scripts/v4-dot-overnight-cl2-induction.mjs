@@ -102,7 +102,7 @@ function verifyDist() {
 function observePaint(){
   const map=new WeakMap();window.__pfNightCl4=map;
   const proto=CanvasRenderingContext2D.prototype;
-  const isTarget=c=>['simulation-canvas','sf-canvas'].includes(c.canvas.dataset.testid);
+  const isTarget=c=>['simulation-canvas','sf-canvas'].includes(c.canvas.dataset.testid)||!!c.canvas.closest('[data-testid="uplot-container"]');
   const key=c=>map.get(c.canvas);
   const fresh=c=>{
     const r=c.canvas.getBoundingClientRect();
@@ -570,7 +570,8 @@ async function axis(p){
     };
     return {units:scope?.dataset.scopeUnits??null,A:channel('a'),B:channel('b'),count:Number(q?.dataset.sampleCount||0),
       last:Number(q?.dataset.lastSampleT??NaN),plotA:q?.dataset.plotChannelA,plotB:q?.dataset.plotChannelB,
-      plotSize:q?.querySelector('canvas')?[q.querySelector('canvas').width,q.querySelector('canvas').height]:null};
+      plotSize:q?.querySelector('canvas')?[q.querySelector('canvas').width,q.querySelector('canvas').height]:null,
+      actualInk:window.__pfNightCl4?.get(q?.querySelector('canvas'))?.text?.filter(t=>t.kind==='fillText')??[]};
   });
 }
 
@@ -616,6 +617,8 @@ function axisChecks(row,pair,state){
   check(row,'F/axes-units',!!a&&!!b&&pair.A.title.includes('('+a+')')&&pair.B.title.includes('('+b+')'),{a,b,pair});
   if(a&&b)check(row,'F/axes-split',pair.units===(a===b?'shared':'separate'),{a,b,pair});
   check(row,'F/plot-binding',pair.A?.key===pair.plotA&&pair.B?.key===pair.plotB&&pair.count>=2&&pair.plotSize?.every(x=>x>0),pair);
+  const wallTicks=[...new Set(pair.actualInk.filter(t=>/^-?\d+(?:\.\d+)?s$/.test(t.text)).map(t=>t.text))];
+  check(row,'F/real-time-ink',wallTicks.length>=2,{wallTicks,ink:pair.actualInk.map(t=>[t.text,t.font])});
 }
 
 
@@ -778,11 +781,58 @@ async function exportSvg(p,row,spec){
   }
   row.svgPreview=await photo(p,row.name+'-svg-preview',{element:preview});
 }
+
+async function representativePointer(p,row,spec,first){
+  // Use world and viewport measurements from the existing current painted
+  // state. Move the real handle with trusted mouse events, never set store data.
+  const canvas=K(p),rect=await canvas.boundingBox(),initial=await readScene(p);
+  const v=initial.view;
+  assert.ok(rect&&v&&v.width>0&&v.height>0,'real handle coordinate provenance missing');
+  const k=Math.min(v.width,v.height)*.24*v.scale,wx=v.width*.45+v.offsetX,wy=v.height*.5+v.offsetY;
+  const coord=(x,y)=>({x:rect.x+(wx+x*k)*rect.width/v.width,y:rect.y+(wy-y*k)*rect.height/v.height});
+  const param=model===E05?'loopSizeL':'cylinderRadiusR';
+  const from=first[param],expected=Number((from+.2).toFixed(1));
+  const a=coord(from,0),b=coord(expected,0);
+  assert.ok(k>40,'insufficient real handle control scale');
+  await p.mouse.move(a.x,a.y);await settle(p);
+  await p.mouse.down({button:'left'});
+  await p.mouse.move(b.x,b.y,{steps:4});
+  await p.mouse.up({button:'left'});await p.mouse.move(8,8);await settle(p);
+  const changed=await read(p);
+  assert.equal(changed.t,0);
+  must(changed[param],expected,'trusted pointer reached requested model parameter');
+  checkRenderedPhysics(spec,changed);
+  row.pointer={pageFrom:a,pageTo:b,actualParam:param,stock:from,observed:changed[param],rendered:changed};
+  await record(p,row,'native-handle',spec);
+}
+async function representativeFrame(p,row,spec,first){
+  const capture=async()=>({state:await read(p),view:await readScene(p),pixels:await datum(p)});
+  const before=await capture(),sel=T(p,'select-reference-frame');
+  const id=model===E05?'loop-comoving':'eddy-probe';
+  await toolsMenu(p);await sel.selectOption(id);assert.equal(await sel.inputValue(),id);
+  if(await T(p,'tools-menu').isVisible())await T(p,'btn-tools-menu').click();
+  await p.mouse.move(8,8);await settle(p);
+  const frame=await capture();
+  assert.deepEqual(frame.state,first,'switching reference frame affects camera, not simulation history');
+  assert.notEqual(frame.pixels,before.pixels,'exact canvas changes in the actual moving frame');
+  row.referenceFrame={id,before,after:frame};
+  row.referenceFrame.photo=await photo(p,row.name+'-reference-frame');
+  await toolsMenu(p);await sel.selectOption('ground');assert.equal(await sel.inputValue(),'ground');
+  if(await T(p,'tools-menu').isVisible())await T(p,'btn-tools-menu').click();
+  await p.mouse.move(8,8);await settle(p);
+  assert.deepEqual(await read(p),first,'ground frame recovers same paused state');
+}
+
 async function controlsCase(spec){
   await withPage(spec.id+'-controls',[1280,720,1],async(p,row)=>{
     const initial=await openStock(p,spec,'chalkboard');
     await checkPortion(row,'F/camera',()=>cameraChecks(p,row,initial));
     await checkPortion(row,'F/layers',()=>layerChecks(p,row,spec));
+    if(spec.id==='outer-region-1overr-decay'){
+      await checkPortion(row,'F/native-follow',()=>representativeFrame(p,row,spec,initial));
+      await checkPortion(row,'F/native-handle',()=>representativePointer(p,row,spec,initial));
+      await openStock(p,spec,'chalkboard');
+    }
     await checkPortion(row,'D/motion',()=>recordMotion(p,row,spec,initial));
     await openStock(p,spec,'chalkboard');
     await checkPortion(row,'F/parameters',()=>paramChecks(p,row,spec,initial));
@@ -835,7 +885,7 @@ finally{
   const f=path.join(out,'report.json');fs.writeFileSync(f,JSON.stringify(report,null,2)+'\n');
   const summary={product:PRODUCT,auditSha:report.auditSha,model,group,browser:report.browser,result:report.result,rows:report.rows.length,
     passed:report.rows.filter(r=>r.result==='SCOPED_PASS').length,
-    images:report.rows.reduce((n,r)=>n+Object.keys(r.frames).length+(['directTail','storyTail','failure','svgPreview'].filter(k=>r[k]).length),0),
+    images:report.rows.reduce((n,r)=>n+Object.keys(r.frames).length+(['directTail','storyTail','failure','svgPreview'].filter(k=>r[k]).length+(r.referenceFrame?.photo?1:0)),0),
     samples:report.rows.reduce((n,r)=>n+(r.trace?.length||0),0),
     svg:report.rows.filter(r=>r.svg).length,html:report.rows.filter(r=>r.offline).length,video:report.rows.filter(r=>r.nativeWebM).length,
     faults:report.issues,holds:report.rows.filter(r=>r.result==='HOLD').map(r=>[r.name,[...new Set(r.issues.map(x=>x.key))]]),

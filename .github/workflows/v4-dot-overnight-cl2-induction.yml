@@ -12,7 +12,7 @@ concurrency:
   group: v4-dot-overnight-cl2-induction
   cancel-in-progress: false
 env:
-  CL2_MODEL: em-wireframe-rotation
+  CL2_MODEL: em-eddy-vortex-field
 jobs:
   native:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-dot-overnight-cl2-induction'
