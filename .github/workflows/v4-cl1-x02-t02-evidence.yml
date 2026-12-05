@@ -1,0 +1,154 @@
+name: V4 CL1 X02 and T02 scoped evidence
+on:
+  push:
+    branches: ['assist/v4-cloud-luna-1-integrated-evidence']
+    paths:
+      - '.github/workflows/v4-cl1-x02-t02-evidence.yml'
+      - 'scripts/requalification-cl1-x02-t02-evidence.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-cloud-luna-1-integrated-evidence'
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scope: [X02, T02-MD, T02-PV]
+    env:
+      SCOPE: ${{ matrix.scope }}
+      CL1_PRODUCT: '453365a4279b215a0aac2802737f8b9ba1d49522'
+      CL1_DIST_SHA: '75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Download once per runner and verify producer ZIP and each dist file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          a="$RUNNER_TEMP/cl1-product-15940551496.zip"
+          curl --fail --silent --show-error --location --max-time 60 \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/riyuewuxing/PhysForge/actions/artifacts/15940551496/zip -o "$a"
+          python3 scripts/requalification-cl1-readback.py extract "$a" apps/web/dist "$CL1_DIST_SHA"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install lab CJK font and find available Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo 'CL1_CHROME=1' >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - run: node --check scripts/requalification-cl1-x02-t02-evidence.mjs
+      - name: Actual browser lab and thermal evidence with exact reusable dist
+        run: node scripts/requalification-cl1-x02-t02-evidence.mjs "$SCOPE"
+      - if: always()
+        run: python3 scripts/requalification-cl1-readback.py validate "artifacts/cl1-evidence/$SCOPE"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cl1-scoped-${{ matrix.scope }}
+          path: artifacts/cl1-evidence/${{ matrix.scope }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  isolated-file:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-cloud-luna-1-integrated-evidence'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - scope: X02
+            model: exp-electrical-error-lab
+            preset: caliper-micrometer-drill
+          - scope: T02
+            model: thermo-cycles-kinetic-md
+            preset: kinetic-md-300-maxwell
+    env:
+      CL1_PRODUCT: '453365a4279b215a0aac2802737f8b9ba1d49522'
+      CL1_FILE: '1'
+      SCOPE: ${{ matrix.scope }}
+      MODEL: ${{ matrix.model }}
+      PRESET: ${{ matrix.preset }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '453365a4279b215a0aac2802737f8b9ba1d49522'
+          path: product
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install locked dependencies for exact product slice
+        run: pnpm install --frozen-lockfile
+        working-directory: product
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install lab CJK font and find available Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo 'CL1_CHROME=1' >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - name: One exact standalone per model, no second web build
+        run: |
+          test "$(git -C product rev-parse HEAD)" = "$CL1_PRODUCT"
+          dest="$GITHUB_WORKSPACE/artifacts/cl1-evidence/offline-$SCOPE"
+          mkdir -p "$dest"
+          (cd product; node apps/singlefile-exporter/export.mjs --model "$MODEL" --preset "$PRESET" --out "$dest/$MODEL.html")
+      - run: node scripts/requalification-cl1-x02-t02-evidence.mjs "$SCOPE"
+      - if: always()
+        run: python3 scripts/requalification-cl1-readback.py validate "artifacts/cl1-evidence/offline-$SCOPE"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cl1-scoped-offline-${{ matrix.scope }}
+          path: artifacts/cl1-evidence/offline-${{ matrix.scope }}/
+          if-no-files-found: error
+          retention-days: 14
