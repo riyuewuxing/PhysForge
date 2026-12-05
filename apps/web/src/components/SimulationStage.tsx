@@ -83,10 +83,17 @@ function stockStandingBeat(p:Record<string,unknown>):string|null{
   if(p.amplitude===.45&&p.frequency===1.2&&p.probeX===.5)return 'standing-wave-nodes';
   return p.amplitude===.6&&p.frequency===1&&p.probeX===1?'standing-wave-node':null;
 }
-function stockSubsonicDopplerBeat(p:Record<string,unknown>):string|null{
+function stockDopplerBeat(p:Record<string,unknown>):string|null{
   if(p.mode!=='doppler')return null;
   if(p.sourceSpeedRatio===.55&&p.amplitude===.45&&p.frequency===1.8&&p.wavelength===1&&p.probeX===2&&p.probeY===0)return 'doppler-moving-source';
-  return p.sourceSpeedRatio===.5&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===1.4&&p.probeY===1.1?'doppler-offaxis':null;
+  if(p.sourceSpeedRatio===.5&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===1.4&&p.probeY===1.1)return 'doppler-offaxis';
+  if(p.probeY!==0)return null;
+  if(p.sourceSpeedRatio===1.15&&p.amplitude===.45&&p.frequency===2&&p.wavelength===.9&&p.probeX===2)return 'supersonic-mach-cone';
+  if(p.frequency===1.5&&p.wavelength===2&&p.probeX===0){
+    if(p.sourceSpeedRatio===1&&p.amplitude===.45)return 'doppler-sonic-boundary';
+    if(p.sourceSpeedRatio===1.2&&p.amplitude===.5)return 'doppler-two-branches';
+  }
+  return null;
 }
 import type {WaveFdtdState} from '../../../../simulations/wave-2d-ripple-fdtd/engine.js';
 type RippleStagePlugin=typeof import('../../../../simulations/wave-2d-ripple-fdtd/plugin.js').wave2dRippleFdtdPlugin;
@@ -1987,7 +1994,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const waveStandingStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockStandingBeat(pm)&&
       waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
-    const waveDopplerStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockSubsonicDopplerBeat(pm)&&
+    const waveDopplerStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockDopplerBeat(pm)&&
       waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
     const waveBoundedStory=waveCausalStory||waveInterferenceStory||waveStandingStory||waveDopplerStory;
@@ -3005,11 +3012,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           }
           // S02's electric handle lies to the left of the chamber. Put its
           // label outside the field region, without changing the drag anchor.
+          const sonicStockProbe = p.meta.id === 'wave-vibration-coupling' && h.id === 'wave-probe' &&
+            Number(pm.sourceSpeedRatio) >= 1 && stockDopplerBeat(pm) !== null && readDisplayedLayers().has('probeParticle');
           const labelOutsideLeft = p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field';
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
           const redundantAnchoredLabel = (
+            // P has a separate causal-status label above the dot. Keep coordinates
+            // available on hover without the idle green line over the envelope.
+            sonicStockProbe ||
             (p.meta.id === 'modern-photoelectric-compton' && ['anode-voltage-point','incident-wavelength','compton-scatter-angle'].includes(h.id) && readDisplayedLayers().has('apparatus')) ||
             (p.meta.id === 'thermo-cycles-kinetic-md' && ['md-speed-scale','carnot-t-hot'].includes(h.id) && readDisplayedLayers().has('mainView')) ||
             (p.meta.id === 'thermo-piston-gas-laws' && h.id === 'thermo-control') ||
@@ -3022,7 +3034,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           );
           if (showHandle && hovered) {
             const labelWidth = inboardCaption?.hover.width ?? (ctx.measureText(h.label).width + 14*hm);
-            const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14*hm;
+            const preferredLabelX = sonicStockProbe ? sPos.x - labelWidth - 14*hm : labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14*hm;
             const labelX = inboardCaption?.hover.left ?? Math.max(6*hm, Math.min(vp.width - labelWidth - 6*hm, preferredLabelX));
             const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? (atwoodMassText ?? inclineMassText)?.massHoverHeight ?? 22*hm;
             const labelCenterY = inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
@@ -3030,7 +3042,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 sPos.y - inductionForceReadout.bottomRise - labelHeight / 2))
               : atwoodMassText || inclineMassText
                 ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2, sPos.y - 18))
-                : Math.max(18*hm, Math.min(vp.height - 8*hm, sPos.y - 16*hm)) - 2*hm;
+                : sonicStockProbe
+                  ? Math.max(labelHeight/2+6, Math.min(vp.height-labelHeight/2-6,sPos.y+18*hm+labelHeight/2))
+                  : Math.max(18*hm, Math.min(vp.height - 8*hm, sPos.y - 16*hm)) - 2*hm;
             ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
             ctx.beginPath();
             ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6*hm);
@@ -3865,7 +3879,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (pm.mode==='hemisphere-suspension'&&pm.mass===2&&pm.sweepAngleDeg===35&&pm.radiusM===1&&pm.anchorHeightM===.6)||
             (pm.mode==='fixed-rod'&&pm.mass===2&&pm.sweepAngleDeg===60&&pm.baseAngleDeg===30&&pm.pullForceN===8&&pm.rodLengthM===1.2))&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
-        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null||stockStandingBeat(pm)!==null||stockSubsonicDopplerBeat(pm)!==null)&&latestRef.current.scrubTime==null;
+        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null||stockStandingBeat(pm)!==null||stockDopplerBeat(pm)!==null)&&latestRef.current.scrubTime==null;
         const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
           pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
         const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
