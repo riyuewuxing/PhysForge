@@ -1,0 +1,377 @@
+{
+  "modelScope": [
+    "N01",
+    "N02",
+    "O01",
+    "S01"
+  ],
+  "candidate": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "classification": "Scoped handoff complete; real visual blockers remain open for Sol; not strict signoff.",
+  "initial": {
+    "run": 47539599572,
+    "scope": "54 rows, 175 raw PNG, 8 previews, 8 actual SVG, 172 native CDP JPEGs, 362 sampled physical states",
+    "verdict": "Original job FAIL retained; applied checks/readback available in each model receipt."
+  },
+  "isolated": {
+    "run": 47539715404,
+    "scope": "4/4 actual independently transferred file:// HTML slices, 8 screenshots, zero outward requests/no page errors",
+    "verdict": "Scoped online/offline builds exact same product source; no hardware use."
+  },
+  "focused": {
+    "run": 47540311679,
+    "build": "reused exact artifact 15940551496",
+    "producerSource": "453365a4279b215a0aac2802737f8b9ba1d49522",
+    "harness": "86a224cfd1309ce5ab0a38986d819fea9d5104f0",
+    "verdict": "5/5 scoped data collection jobs; 58 further original PNG; application failures remain as documented, do not conflate with CI green.",
+    "artifacts": [
+      {
+        "name": "cl1-integrated-recheck-S01",
+        "id": 15941525730,
+        "run": 47540311679,
+        "zipSha256": "3e2566833093418198b3ebe61af7e7b4cd2e1c73722bad750e192323e658971b",
+        "sha256Manifest": "d8cda082b0fcbb3f48b4df635c1f54ad443ffd6c709e92c4b4f9aad392795e12",
+        "rows": 3,
+        "originalPng": 11,
+        "result": "CRC and references independently re-read",
+        "issues": []
+      },
+      {
+        "name": "cl1-integrated-recheck-N01-photo",
+        "id": 15941415965,
+        "run": 47540311679,
+        "zipSha256": "ecdd104dbaac98d36f2d4129643df796b760078dfe20c254d180d43c2d1b2384",
+        "sha256Manifest": "037b38703ec9f7e3c3b58ff27ebbd7ca83a228e3effa740ffc5508e44045747e",
+        "rows": 3,
+        "originalPng": 9,
+        "result": "CRC and references independently re-read",
+        "issues": []
+      },
+      {
+        "name": "cl1-integrated-recheck-N01-compton",
+        "id": 15941252548,
+        "run": 47540311679,
+        "zipSha256": "a6b5e4205d83c201ca685103edad9589f7603832e723f0b4c84e25f7673e0642",
+        "sha256Manifest": "a2639db7317b8b998690972f3c98150d04ea98bcc91336e985b6172e0c8a5eb3",
+        "rows": 3,
+        "originalPng": 9,
+        "result": "CRC and references independently re-read",
+        "issues": []
+      },
+      {
+        "name": "cl1-integrated-recheck-N02",
+        "id": 15941237519,
+        "run": 47540311679,
+        "zipSha256": "77837d7d09d1d2b8901412ae232719da330c44179f2b3f7ee573a9f6faf66ac0",
+        "sha256Manifest": "840fcfba1be41765cbddc901dfca506a6e55128bb5e309bc39154085ec7a11fb",
+        "rows": 4,
+        "originalPng": 11,
+        "result": "CRC and references independently re-read",
+        "issues": []
+      },
+      {
+        "name": "cl1-integrated-recheck-O01-axis",
+        "id": 15940429944,
+        "run": 47540311679,
+        "zipSha256": "f80f8fdfa43a8a68a53c5b223db066d950f338483e38a99bf77394f9c482634b",
+        "sha256Manifest": "31dce11a797d9a94fd8b28bb25252e9ea71f5083b22e48366e872cbad9013a42",
+        "rows": 6,
+        "originalPng": 18,
+        "result": "CRC and references independently re-read",
+        "issues": []
+      }
+    ]
+  },
+  "priorObserverOnly": {
+    "run": 47540189770,
+    "reason": "Pinning guard refused new offline-only script before browser. Preserve red; follow-up accepts that file by exact name only."
+  },
+  "validation": {
+    "N01": {
+      "layerRestoredPixelDifferences": [
+        0,
+        0
+      ],
+      "layerDisabledPixelDifferences": [
+        11125,
+        8316
+      ],
+      "frameNote": "Single-frame 16–33 draw-text measurements in tested slots: no measured overlap or crop. Phone text remains small and display is not actual iPad/projector hardware."
+    },
+    "N02": {
+      "layerRestoredPixelDifferences": [
+        0
+      ],
+      "layerDisabledPixelDifferences": [
+        16991
+      ],
+      "frameNote": "Stock Bohr compact and UHD draw-ink intersects title/dock; 1024 1:1 crop confirms real title collision and transport covering rail legends."
+    },
+    "O01": {
+      "layerRestoredPixelDifferences": [
+        0,
+        0
+      ],
+      "layerDisabledPixelDifferences": [
+        11177,
+        4022
+      ],
+      "frameNote": "Affected axis cases rechecked, no measured text/DOM intersection in 12 focus PNG frames; no change to the 11 historical strict rows. O01 native thumbnails looked distinct and were not claimed full original set reviewed."
+    },
+    "S01": {
+      "renderedLines": [
+        8,
+        0,
+        8
+      ],
+      "physicsStateChangedOnLayer": false,
+      "gridTargetPitchDegrees": 48,
+      "frameNote": "True on-grid 48° round trip, before/after projected position/current and clock retained. Phone 2D two ink-to-chrome intersections; 3D projection and working controls verified."
+    }
+  },
+  "visualIssuesForSol": [
+    {
+      "model": "N02",
+      "viewport": "1024×571 headless Chrome (actual visible crop)",
+      "evidence": {
+        "key": "N02-bohr-photon-vs-electron-excitation-compact",
+        "mode": "speech-initial",
+        "file": "N02-bohr-photon-vs-electron-excitation-compact--speech-initial.png",
+        "sha256": "718796a676a4d07b4d02b3298d81dfd7ff1028a54a19965533b9bf1337d6040f",
+        "collisions": [
+          {
+            "text": "氢原子能级 · Eₙ = −13.6/n² eV",
+            "overlay": "fullscreen-title",
+            "intersection": [
+              267.26,
+              19.98,
+              349.33,
+              24.56
+            ],
+            "font": "12px sans-serif",
+            "ink": [
+              267.26,
+              10.56,
+              431.57,
+              24.56
+            ]
+          },
+          {
+            "text": "能级高度按能量线性标尺",
+            "overlay": "fullscreen-title",
+            "intersection": [
+              283.37,
+              34.56,
+              349.33,
+              48.56
+            ],
+            "font": "12px sans-serif",
+            "ink": [
+              283.37,
+              34.56,
+              415.37,
+              48.56
+            ]
+          },
+          {
+            "text": "5",
+            "overlay": "fullscreen-controls",
+            "intersection": [
+              476.43,
+              510.7,
+              483.43,
+              519.7
+            ],
+            "font": "12px sans-serif",
+            "ink": [
+              476.43,
+              510.7,
+              483.43,
+              519.7
+            ]
+          },
+          {
+            "text": "15 eV",
+            "overlay": "fullscreen-controls",
+            "intersection": [
+              595.73,
+              534.7,
+              624.17,
+              543.7
+            ],
+            "font": "12px sans-serif",
+            "ink": [
+              595.73,
+              534.7,
+              624.17,
+              543.7
+            ]
+          },
+          {
+            "text": "探针与发光初态独立",
+            "overlay": "fullscreen-controls",
+            "intersection": [
+              466.58,
+              544.63,
+              574.58,
+              557.63
+            ],
+            "font": "12px sans-serif",
+            "ink": [
+              466.58,
+              544.63,
+              574.58,
+              557.63
+            ]
+          },
+          {
+            "text": "E=12.50 eV",
+            "overlay": "fullscreen-controls",
+            "intersection": [
+              586.99,
+              506.06,
+              642.41,
+              508.08
+            ],
+            "font": "bold 11px sans-serif",
+            "ink": [
+              586.99,
+              498.08,
+              642.41,
+              508.08
+            ]
+          }
+        ]
+      },
+      "triage": "Physical simulation and manual camera good. Bohr auto-fit is deliberately applied in the workbench and excluded in direct presentation by the host. Inspect occupied title/dock safe lane at actual direct viewport, keep body/axis and actual handles in one projection. No shared-file edits performed."
+    },
+    {
+      "model": "N02",
+      "viewport": "3840×2160 headless Chrome",
+      "evidence": {
+        "key": "N02-bohr-balmer-ensemble-vs-single-uhd",
+        "mode": "speech-initial",
+        "file": "N02-bohr-balmer-ensemble-vs-single-uhd--speech-initial.png",
+        "sha256": "b473088b8357c5dbcb68e6e8071751167cdf81de62cb4ad113e396e5f7ee03a8",
+        "collisions": [
+          {
+            "text": "E=0 连续态",
+            "overlay": "fullscreen-title",
+            "intersection": [
+              1065.85,
+              199.75,
+              1158.39,
+              212.19
+            ],
+            "font": "19px sans-serif",
+            "ink": [
+              1065.85,
+              199.75,
+              1158.39,
+              218.75
+            ]
+          },
+          {
+            "text": "5",
+            "overlay": "fullscreen-controls",
+            "intersection": [
+              1792.34,
+              1939.13,
+              1802.34,
+              1953.13
+            ],
+            "font": "19px sans-serif",
+            "ink": [
+              1792.34,
+              1939.13,
+              1802.34,
+              1953.13
+            ]
+          },
+          {
+            "text": "15 eV",
+            "overlay": "fullscreen-controls",
+            "intersection": [
+              2265.79,
+              1939.13,
+              2311.32,
+              1953.13
+            ],
+            "font": "19px sans-serif",
+            "ink": [
+              2265.79,
+              1939.13,
+              2311.32,
+              1953.13
+            ]
+          },
+          {
+            "text": "探针与左侧发光初始 n 独立",
+            "overlay": "fullscreen-controls",
+            "intersection": [
+              1928.26,
+              2075.83,
+              2156.37,
+              2094.83
+            ],
+            "font": "19px sans-serif",
+            "ink": [
+              1928.26,
+              2075.83,
+              2156.37,
+              2094.83
+            ]
+          }
+        ]
+      },
+      "triage": "Map screenshot region to true title/dock boxes; seek per-mode safe lane rather than scaling physical spectrum."
+    },
+    {
+      "model": "S01",
+      "viewport": "390×844 CSS DPR2",
+      "evidence": {
+        "key": "S01-mirror-trapped-bounce-phone",
+        "mode": "speech-flat-2d",
+        "file": "S01-mirror-trapped-bounce-phone--speech-flat-2d.png",
+        "sha256": "b722c25dae1dc434907f51ee878547869a86ea153adb7745b1de84022db66f03",
+        "collisions": [
+          {
+            "text": "θ₀=52° · θc≈38.7°",
+            "overlay": "fullscreen-controls",
+            "intersection": [
+              17.52,
+              739,
+              132.19,
+              750
+            ],
+            "font": "600 12px system-ui, sans-serif",
+            "ink": [
+              13,
+              739,
+              132.19,
+              750
+            ]
+          },
+          {
+            "text": "z_c=1.5 m",
+            "overlay": "fullscreen-formula",
+            "intersection": [
+              217.81,
+              407,
+              257.2,
+              408.56
+            ],
+            "font": "bold 11px sans-serif",
+            "ink": [
+              206.38,
+              407,
+              257.2,
+              418
+            ]
+          }
+        ]
+      },
+      "triage": "Actual 2D fallback handle label sits on formula-card bottom edge; lower pitch/cutoff text box intersects bottom transport. Use actual fitted/docked safe insets; do not move physical event markers or tweak engine."
+    }
+  ],
+  "remaining": "Subject actual touch target hardware, full late-state SVG, all original pixel-level combinations and strict A–G judged by Sol; no global ledger, main, release or deploy touched."
+}

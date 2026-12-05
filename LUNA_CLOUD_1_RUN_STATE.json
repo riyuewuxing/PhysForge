@@ -4,7 +4,7 @@
   "branch": "assist/v4-cloud-luna-1-integrated-evidence",
   "task_id": "PF-V4-CL1-EVIDENCE-02",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:08:48Z",
+  "updated_at_utc": "2026-12-05T16:13:48Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "last_evidence": [
     {
@@ -92,6 +92,18 @@
         15941177230,
         15941221490
       ]
+    },
+    {
+      "stage": "CL1 scoped final handoff",
+      "path": "docs/ui-reference-replica/LUNA_CLOUD_1_CL1_RECHECK_20261205.json",
+      "run": 47540311679,
+      "artifactIds": [
+        15941525730,
+        15941415965,
+        15941252548,
+        15941237519,
+        15940429944
+      ]
     }
   ],
   "completed": [
@@ -101,13 +113,14 @@
     "N01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
     "N02 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
     "O01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
-    "S01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately."
+    "S01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
+    "CL1 scoped N01/N02/O01/S01 portability gap documented and visual blockers passed to Sol, accurate separate targeted recheck and original failures preserved."
   ],
   "remaining": [
-    "Check targeted actual layer restoration, S01 stock grid and single-frame drawn ink; keep visual defects open and route shared problems to Sol.",
-    "Continue X02 instrument/wiring proof, then T02 cycles/MD on the exact reusable dist."
+    "X02 measurement and true pointer evidence, T02 P–V leg/oracle and MD actual timestamps, scope matrix or repairs as appropriate.",
+    "N02/S01 shared speech lane visual defects held for Sol only; no strict ledger change."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Finish readback of targeted CL1 recheck without rebuilding unchanged product."
+  "next_action": "Read real X02/T02 public-runner jobs against the same sealed candidate while preserving the scoped CL1 handoff."
 }
