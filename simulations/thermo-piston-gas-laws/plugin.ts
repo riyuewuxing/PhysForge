@@ -1,5 +1,15 @@
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ForceVectorItem, type ParamFieldSpec, type ParamValue } from '@physforge/sim-sdk';
+import {
+  classroomMarkScale,
+  createWorldMapper,
+  defineSimulationPlugin,
+  resolveAndDrawLabels,
+  type CanvasLabel,
+  type DiagramPrimitive,
+  type ForceVectorItem,
+  type ParamFieldSpec,
+  type ParamValue
+} from '@physforge/sim-sdk';
 import { thermoGasPresets } from './presets.js';
 import { makeThermoApparatus, makeThermoPlot, thermoControl } from './sceneGeometry.js';
 import {
@@ -50,6 +60,29 @@ const paramSchema: readonly ParamFieldSpec<ThermoGasParams>[] = [
   }
 ];
 
+function computeT01DefaultView(p: ThermoGasParams, viewport: { width: number; height: number }) {
+  const w = Math.max(1, viewport.width);
+  const h = Math.max(1, viewport.height);
+  const base = Math.max(1, 0.24 * Math.min(w, h));
+  const isDesktopWorkbench = w >= 900 && h >= 420 && (h < 960 || Math.abs(w / h - 16 / 9) > 0.04);
+  const safeLeft = w < 640 ? 16 : 24;
+  const safeRight = isDesktopWorkbench ? Math.max(safeLeft + 180, w - 296) : w - (w < 640 ? 16 : 36);
+  const safeTop = w < 640 ? 56 : 30;
+  const hasBottomScope = isDesktopWorkbench && p.mode === 'stop-pin-cylinder';
+  const safeBottom = hasBottomScope ? Math.max(safeTop + 140, h - 156) : isDesktopWorkbench ? h - 48 : h - (w < 640 ? 175 : 68);
+  const minX = -2.38, maxX = 2.38, minY = -1.46, maxY = 1.54;
+  const ppm = Math.max(0.45 * base, Math.min(2.2 * base, Math.min((safeRight - safeLeft) / (maxX - minX), (safeBottom - safeTop) / (maxY - minY))));
+  const scale = ppm / base;
+  const cxScreen = 0.5 * (safeLeft + safeRight);
+  const cyScreen = 0.5 * (safeTop + safeBottom);
+  const cyWorld = 0.5 * (minY + maxY);
+  return {
+    scale,
+    offsetRatioX: (cxScreen - 0.45 * w) / w,
+    offsetRatioY: (cyScreen - 0.5 * h + cyWorld * ppm) / h
+  };
+}
+
 export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams, ThermoGasState>({
   meta: {
     id: 'thermo-piston-gas-laws',
@@ -61,7 +94,11 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
   },
   paramSchema,
   presets: thermoGasPresets,
-  defaultView:{scale:1.12},
+  defaultView: {
+    scale: (p, vp) => computeT01DefaultView(p, vp).scale,
+    offsetRatioX: (p, vp) => computeT01DefaultView(p, vp).offsetRatioX,
+    offsetRatioY: (p, vp) => computeT01DefaultView(p, vp).offsetRatioY
+  },
   getParamFields:p=>{
     const keys=p.mode==='stop-pin-cylinder'?['mode','initialTempK','targetTempK','heatingRateKPerS','pinVolumeL','molesN','pistonAreaCm2','pistonMassKg']:
       p.mode==='mercury-tube-tilt'?['mode','tubeTiltDeg','mercuryCm','tubeLengthCm','pistonAreaCm2','targetTempK']:
@@ -116,14 +153,14 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
   },
   renderCanvas:(ctx,s,p,viewport,layers)=>{
     const m=createWorldMapper(viewport),projector=viewport.theme==='projector',ink=projector?'#334155':'#cbd5e1',accent=projector?'#075985':'#67e8f9';
+    const mark=classroomMarkScale(viewport.width,viewport.height);
     const labels:CanvasLabel[]=[],teachingLabels:CanvasLabel[]=[];
-    // CSS-pixel typography, independent from model coordinates and device DPR.
-    // Keep phase/axis headings readable without scaling tick labels equally.
-    const teachingPx=Math.min(34,Math.max(14,Math.round(viewport.height/55)));
-    const bodyPx=Math.min(23,Math.max(12,Math.round(viewport.height/85)));
-    const teachingFont='600 '+teachingPx+'px sans-serif',bodyFont=bodyPx+'px sans-serif';
+    const teachingPx=Math.min(34,Math.max(13,Math.round(14*mark)));
+    const bodyPx=Math.min(23,Math.max(11,Math.round(11.5*mark)));
+    const teachingFont='600 '+teachingPx+'px system-ui, sans-serif',bodyFont='500 '+bodyPx+'px system-ui, sans-serif';
+    const strokeScale=Math.max(1,mark*0.85);
     const line=(x1:number,y1:number,x2:number,y2:number,color:string,width=1.5)=>{
-      const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width*strokeScale;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     };
     const path=(points:readonly {x:number;y:number}[],closed=false)=>{
       ctx.beginPath();for(let i=0;i<points.length;i++){const v=points[i]!,q=m.toScreen(v.x,v.y);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}if(closed)ctx.closePath();
@@ -133,18 +170,17 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
         const v=items[i]!;
         if(v.kind==='text'){
           const q=m.toScreen(v.x,v.y);
-          // Upper captions carry the process; axis units and stroke index
-          // are semantic labels, unlike intermediate scale numerals.
           const isTeaching=v.y>=1 || v.text==='V / L' || v.text==='操作级次 k';
           (isTeaching?teachingLabels:labels).push({id:prefix+i,x:q.x,y:q.y,text:v.text,
             color:isTeaching?(projector?'#0f172a':'#e2e8f0'):ink,font:isTeaching?teachingFont:bodyFont});
         }
         else if(v.kind==='line'){ctx.setLineDash(v.dashed?[3,4]:[]);line(v.x1,v.y1,v.x2,v.y2,v.dashed?(projector?'#cbd5e1':'#475569'):color);ctx.setLineDash([]);}
-        else if(v.kind==='polyline'){ctx.setLineDash(v.dashed?[4,4]:[]);path(v.points,v.closed);ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.stroke();ctx.setLineDash([]);}
-        else if(v.kind==='circle'){const q=m.toScreen(v.cx,v.cy);ctx.beginPath();ctx.arc(q.x,q.y,m.len(v.r),0,2*Math.PI);ctx.fillStyle=accent;ctx.fill();}
+        else if(v.kind==='polyline'){ctx.setLineDash(v.dashed?[4,4]:[]);path(v.points,v.closed);ctx.strokeStyle=color;ctx.lineWidth=1.8*strokeScale;ctx.stroke();ctx.setLineDash([]);}
+        else if(v.kind==='circle'){const q=m.toScreen(v.cx,v.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(3*mark,m.len(v.r)),0,2*Math.PI);ctx.fillStyle=accent;ctx.fill();}
         else if(v.kind==='arrow'){
           line(v.x1,v.y1,v.x2,v.y2,accent,2);const a=m.toScreen(v.x1,v.y1),b=m.toScreen(v.x2,v.y2),theta=Math.atan2(b.y-a.y,b.x-a.x);
-          ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-7*Math.cos(theta-.5),b.y-7*Math.sin(theta-.5));ctx.lineTo(b.x-7*Math.cos(theta+.5),b.y-7*Math.sin(theta+.5));ctx.closePath();ctx.fillStyle=accent;ctx.fill();
+          const head=7*strokeScale;
+          ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-head*Math.cos(theta-.5),b.y-head*Math.sin(theta-.5));ctx.lineTo(b.x-head*Math.cos(theta+.5),b.y-head*Math.sin(theta+.5));ctx.closePath();ctx.fillStyle=accent;ctx.fill();
         }
       }
     };
@@ -160,13 +196,12 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
     }
     if(layers.has('pvCurve'))draw(makeThermoPlot(s,p).primitives,'plot-',accent);
     const control=thermoControl(p),q=m.toScreen(control.position.x,control.position.y);
-    // Match the visible grasp target to the host hit radius without changing the world anchor.
-    const controlRadius=Math.min(12,Math.max(7,Math.round(viewport.height/115)));
-    line(control.position.x,-1,control.position.x,1,projector?'#92400e':'#fbbf24',Math.min(2.6,Math.max(1.6,viewport.height/660)));
+    const controlRadius=Math.min(14,Math.max(7,Math.round(7.5*mark)));
+    line(control.position.x,-1,control.position.x,1,projector?'#92400e':'#fbbf24',1.8);
     ctx.beginPath();ctx.arc(q.x,q.y,controlRadius,0,2*Math.PI);ctx.fillStyle=projector?'#92400e':'#fbbf24';ctx.fill();
-    ctx.strokeStyle=projector?'#fff':'#111827';ctx.lineWidth=1.4;ctx.stroke();
+    ctx.strokeStyle=projector?'#fff':'#111827';ctx.lineWidth=1.4*strokeScale;ctx.stroke();
     const label=m.toScreen(control.position.x,-1.34);labels.push({id:'control',x:label.x,y:label.y,text:control.label,color:projector?'#92400e':'#fbbf24',font:bodyFont});
-    resolveAndDrawLabels(ctx,[...teachingLabels,...labels],viewport.width,viewport.height);ctx.restore();
+    resolveAndDrawLabels(ctx,[...teachingLabels,...labels],viewport.width,viewport.height,viewport.hostLabelObstacles??[]);ctx.restore();
   },
   formatFormulas:(s,p)=>{
     const read='P='+ (s.pressurePa/1000).toFixed(3)+'\\,\\mathrm{kPa},\\quad V='+(s.volumeM3*1000).toFixed(3)+'\\,\\mathrm{L}';

@@ -24,9 +24,9 @@ export function coriolisFrames(s:State,p:Params){
 export function advancedBounds(s:State,p:Params):DiagramIR['viewBox']{
   if(p.mode==='double-pendulum'){
     const r=p.l1M+p.l2M;
-    return {minX:-r-.30,minY:-r-.50,maxX:2.65*r+.30,maxY:r+.70};
+    return {minX:-r-.30,minY:-r-.58,maxX:2.65*r+.30,maxY:r+.72};
   }
-  if(p.mode==='normal-modes')return {minX:-3.1,minY:-1.96,maxX:3.1,maxY:1.76};
+  if(p.mode==='normal-modes')return {minX:-3.1,minY:-2.02,maxX:3.1,maxY:1.80};
   const {r,right}=coriolisFrames(s,p),pad=Math.max(.39,.09*r),u=Math.max(.18,.05*r);
   return {minX:-right.x-r-pad,minY:-r-3*u,maxX:right.x+r+pad,maxY:r+3.5*u};
 }

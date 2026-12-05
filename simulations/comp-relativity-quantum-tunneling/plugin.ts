@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import {relativityItems,relativityDiagram,relativityBounds,relativityViewBounds,fitRelativityViewport,relativityEventPoint,potentialHandle} from './geometry.js';
 import { relativityQuantumPresets } from './presets.js';
 import {
@@ -117,23 +117,25 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
   exportDiagramIR:relativityDiagram,
   renderCanvas:(ctx,s,p,vp,layers)=>{
     if(!layers.has('main'))return;
-    const m=createWorldMapper(vp),paper=vp.theme==='projector';
+    const m=createWorldMapper(vp),paper=vp.theme==='projector',mark=classroomMarkScale(vp.width,vp.height);
+    const strokeScale=Math.max(1,mark*0.85);
     const colors=paper?{ink:'#172033',muted:'#64748b',main:'#0369a1',imag:'#6d28d9',green:'#166534',warm:'#92400e'}:{ink:'#e2e8f0',muted:'#94a3b8',main:'#38bdf8',imag:'#c4b5fd',green:'#4ade80',warm:'#fbbf24'};
     const trace=(points:readonly {x:number;y:number}[])=>{if(points.length<2)return;ctx.beginPath();points.forEach((p,i)=>{const q=m.toScreen(p.x,p.y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.stroke();};
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
     for(const {role,primitive:d} of relativityItems(s,p)){
-      ctx.strokeStyle=colors[role];ctx.fillStyle=colors[role];ctx.lineWidth=role==='muted'?1:1.8;
+      ctx.strokeStyle=colors[role];ctx.fillStyle=colors[role];ctx.lineWidth=(role==='muted'?1:1.8)*strokeScale;
       ctx.setLineDash('dashed' in d&&d.dashed?[4,4]:[]);
       if(d.kind==='line'||d.kind==='arrow'){
         trace([{x:d.x1,y:d.y1},{x:d.x2,y:d.y2}]);
         if(d.kind==='arrow'){
           const x=m.toScreen(d.x1,d.y1),y=m.toScreen(d.x2,d.y2),angle=Math.atan2(y.y-x.y,y.x-x.x);
-          ctx.beginPath();ctx.moveTo(y.x,y.y);ctx.lineTo(y.x-8*Math.cos(angle-.42),y.y-8*Math.sin(angle-.42));ctx.moveTo(y.x,y.y);ctx.lineTo(y.x-8*Math.cos(angle+.42),y.y-8*Math.sin(angle+.42));ctx.stroke();
+          const head=8*strokeScale;
+          ctx.beginPath();ctx.moveTo(y.x,y.y);ctx.lineTo(y.x-head*Math.cos(angle-.42),y.y-head*Math.sin(angle-.42));ctx.moveTo(y.x,y.y);ctx.lineTo(y.x-head*Math.cos(angle+.42),y.y-head*Math.sin(angle+.42));ctx.stroke();
         }
       }else if(d.kind==='trajectory'||d.kind==='polyline')trace(d.points);
-      else if(d.kind==='circle'){const q=m.toScreen(d.cx,d.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(1.5,m.len(d.r)),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();}
+      else if(d.kind==='circle'){const q=m.toScreen(d.cx,d.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(2*mark,m.len(d.r)),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();}
       else if(d.kind==='rect'){const q=m.toScreen(d.x,d.y+d.height);ctx.strokeRect(q.x,q.y,m.len(d.width),m.len(d.height));}
-      else if(d.kind==='text'){const q=m.toScreen(d.x,d.y);ctx.font='500 '+Math.max(10,Math.min(14,m.len(.10)))+'px system-ui,sans-serif';ctx.textAlign=d.align==='start'?'left':d.align==='end'?'right':'center';ctx.textBaseline='middle';ctx.fillText(d.text,q.x,q.y);}
+      else if(d.kind==='text'){const q=m.toScreen(d.x,d.y);ctx.font='500 '+Math.max(10,Math.min(Math.round(15*mark),m.len(.105)))+'px system-ui,sans-serif';ctx.textAlign=d.align==='start'?'left':d.align==='end'?'right':'center';ctx.textBaseline='middle';ctx.fillText(d.text,q.x,q.y);}
     }
     ctx.restore();
     if(ctx.canvas?.dataset)ctx.canvas.dataset.relativityQuantumRendered=JSON.stringify({t:s.t,mode:p.mode,params:p,bounds:relativityViewBounds(p,vp),obs:computeObservables(s),

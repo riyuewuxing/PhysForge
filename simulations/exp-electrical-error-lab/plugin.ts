@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, type ParamFieldSpec, type DiagramPrimitive } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type ParamFieldSpec, type DiagramPrimitive } from '@physforge/sim-sdk';
 import { electricalDiagram, electricalItems, caliperX, microX, CALIPER_ZERO_X, CALIPER_MM_WORLD, CALIPER_RULER_Y, MICRO_ZERO_X, MICRO_MM_WORLD, MICRO_RULER_Y, type Role } from './geometry.js';
 import { electricalErrorPresets } from './presets.js';
 import {
@@ -120,7 +120,26 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
     };
     return keys[params.mode].map(key=>telemetryChannels.find(f=>f.key===key)!);
   },
-  defaultView: {scale:.83,offsetRatioY:-.035},
+  defaultView: {
+    scale: (_p, vp) => {
+      const w = Math.max(1, vp.width), h = Math.max(1, vp.height), base = Math.max(1, 0.24 * Math.min(w, h));
+      const isDesktopWorkbench = w >= 900 && h >= 420 && (h < 960 || Math.abs(w / h - 16 / 9) > 0.04);
+      const safeRight = isDesktopWorkbench ? Math.max(220, w - 296) : w - (w < 640 ? 16 : 36);
+      const safeLeft = w < 640 ? 16 : 26;
+      const safeTop = w < 640 ? 56 : 30;
+      const safeBottom = isDesktopWorkbench ? h - 40 : h - (w < 640 ? 175 : 68);
+      const ppm = Math.max(0.55 * base, Math.min(1.85 * base, Math.min((safeRight - safeLeft) / 4.5, (safeBottom - safeTop) / 3.76)));
+      return ppm / base;
+    },
+    offsetRatioX: (_p, vp) => {
+      const w = Math.max(1, vp.width), h = Math.max(1, vp.height);
+      const isDesktopWorkbench = w >= 900 && h >= 420 && (h < 960 || Math.abs(w / h - 16 / 9) > 0.04);
+      const safeRight = isDesktopWorkbench ? Math.max(220, w - 296) : w - (w < 640 ? 16 : 36);
+      const safeLeft = w < 640 ? 16 : 26;
+      return (0.5 * (safeLeft + safeRight) - 0.45 * w) / w;
+    },
+    offsetRatioY: -0.02
+  },
   getControlHandles: (state, params) => {
     if (params.mode !== 'caliper-micrometer') return [];
     const divisions = Number(params.vernierDivisions) || 50;
@@ -169,10 +188,11 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
   exportDiagramIR: electricalDiagram,
   renderCanvas: (ctx,state,params,viewport,activeLayers) => {
     if (!activeLayers.has('main')) return;
-    const m=createWorldMapper(viewport),screen=m.toScreen,paper=viewport.theme==='projector';
+    const m=createWorldMapper(viewport),screen=m.toScreen,paper=viewport.theme==='projector',mark=classroomMarkScale(viewport.width,viewport.height);
+    const strokeScale=Math.max(1,mark*0.85);
     const colors:Record<Role,string>=paper?{ink:'#172033',muted:'#475569',reference:'#64748b',fit:'#0369a1',measured:'#166534',selected:'#b45309'}:{ink:'#e2e8f0',muted:'#94a3b8',reference:'#94a3b8',fit:'#38bdf8',measured:'#4ade80',selected:'#fbbf24'};
-    const label=(x:number,y:number,value:string,align:CanvasTextAlign='center',size=11,color=colors.ink)=>{
-      const p=screen(x,y);ctx.save();ctx.fillStyle=color;ctx.font=size+'px ui-sans-serif,system-ui';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(value,p.x,p.y);ctx.restore();
+    const label=(x:number,y:number,value:string,align:CanvasTextAlign='center',size=Math.round(11*mark),color=colors.ink)=>{
+      const p=screen(x,y);ctx.save();ctx.fillStyle=color;ctx.font='500 '+size+'px ui-sans-serif,system-ui';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(value,p.x,p.y);ctx.restore();
     };
     const trace=(points:readonly {x:number;y:number}[],closed=false)=>{
       if(points.length<2)return;
@@ -196,22 +216,23 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
         const z=screen(cx,cy);ctx.beginPath();ctx.arc(z.x,z.y,m.len(r),0,Math.PI*2);ctx.stroke();
         if(p.element==='lamp'){
           const size=r*.66;path([[-size,-size],[size,size]]);path([[-size,size],[size,-size]]);
-        }else label(cx,cy,p.element==='ammeter'?'A':'V','center',Math.max(10,Math.min(15,m.len(r))),colors.ink);
+        }else label(cx,cy,p.element==='ammeter'?'A':'V','center',Math.max(10,Math.min(Math.round(16*mark),m.len(r))),colors.ink);
       }
     }
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
     const items=electricalItems(state,params);
-    const font=Math.max(9,Math.min(12,m.len(.067)));
+    const font=Math.max(10,Math.min(Math.round(14.5*mark),m.len(.076)));
     for(const {role,primitive:p} of items){
       const color=colors[role];ctx.strokeStyle=color;ctx.fillStyle=color;
-      ctx.lineWidth=role==='fit'||role==='selected'?2:1.25;
+      ctx.lineWidth=(role==='fit'||role==='selected'?2:1.25)*strokeScale;
       ctx.setLineDash('dashed' in p&&p.dashed?[5,4]:[]);
       if(p.kind==='line'||p.kind==='arrow'){
-        if(p.kind==='line'&&p.strokeWidth!==undefined)ctx.lineWidth=p.strokeWidth;
+        if(p.kind==='line'&&p.strokeWidth!==undefined)ctx.lineWidth=p.strokeWidth*strokeScale;
         line(p.x1,p.y1,p.x2,p.y2);
         if(p.kind==='arrow'){
           const a=screen(p.x1,p.y1),b=screen(p.x2,p.y2),angle=Math.atan2(b.y-a.y,b.x-a.x);
-          ctx.beginPath();ctx.moveTo(b.x-7*Math.cos(angle-.45),b.y-7*Math.sin(angle-.45));ctx.lineTo(b.x,b.y);ctx.lineTo(b.x-7*Math.cos(angle+.45),b.y-7*Math.sin(angle+.45));ctx.stroke();
+          const head=7*strokeScale;
+          ctx.beginPath();ctx.moveTo(b.x-head*Math.cos(angle-.45),b.y-head*Math.sin(angle-.45));ctx.lineTo(b.x,b.y);ctx.lineTo(b.x-head*Math.cos(angle+.45),b.y-head*Math.sin(angle+.45));ctx.stroke();
         }
       }else if(p.kind==='polyline')trace(p.points,p.closed);
       else if(p.kind==='circle'){
