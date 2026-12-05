@@ -80,6 +80,12 @@ function computeS04DefaultView(params: GravityAssistRendezvousParams, view: { wi
   };
 }
 
+/** Visible marker sizes are symbolic, not physical planet/craft radii.
+ * Keep the former Story/reference export sizes unchanged. */
+export function orbitEntityGlyphs(size:number,mark:number,bodyWorldPx:number,direct:boolean){
+  const body=Math.max(5,Math.min(size*.9,bodyWorldPx)),probe=Math.max(5,size*.39);
+  return direct?{body:Math.max(body,8*mark),probe:Math.max(probe,6*mark)}:{body,probe};
+}
 export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
   GravityAssistRendezvousParams,
   GravityAssistRendezvousState
@@ -251,8 +257,9 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     ctx.strokeStyle=traceColor;ctx.lineWidth=weight*2.15;ctx.globalAlpha=paper?.13:.22;ctx.stroke();
     ctx.lineWidth=weight;ctx.globalAlpha=1;ctx.stroke();
 
-    const bodyRadius=Math.max(5,Math.min(size*.9,m.len(.065)));
-    const probeRadius=Math.max(5,size*.39);
+    const direct=(viewport as typeof viewport & {directApparatusMarks?:boolean}).directApparatusMarks===true;
+    const glyph=orbitEntityGlyphs(size,entityMark,m.len(.065),direct);
+    const bodyRadius=glyph.body,probeRadius=glyph.probe;
     ctx.fillStyle=params.mode==='rendezvous'?targetColor:(paper?'#b45309':'#f59e0b');
     ctx.beginPath();ctx.arc(body.x,body.y,bodyRadius,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle=traceColor;ctx.fillStyle=paper?'#e0f2fe':'#0d1a2b';ctx.lineWidth=weight;
@@ -264,12 +271,12 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const velocityHue=paper?'#9a3412':'#fcd34d';
     const tip=m.toScreen(state.pos.x+.42*velocity.x,state.pos.y+.42*velocity.y);
     const arrowLength=Math.hypot(tip.x-craft.x,tip.y-craft.y);
-    if(arrowLength>probeRadius*1.8){
+    if(arrowLength>Math.max(5,size*.39)*1.8){
       drawGlowVectorArrow(ctx,craft.x,craft.y,tip.x,tip.y,velocityHue,Math.max(1.8,weight*.8),Math.min(size*.8,arrowLength*.27));
       labels.push({id:'velocity',x:tip.x,y:tip.y-clearance,text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity.x,velocity.y).toFixed(3),color:velocityHue,font:entityFont});
       if(reserveOpticalInk)reserveSegment(craft,tip,Math.max(6,weight*1.35));
     }
-    if(reserveOpticalInk){
+    if(reserveOpticalInk||direct){
       obstacles.push({x:body.x,y:body.y,width:2*(bodyRadius+5),height:2*(bodyRadius+5)});
       obstacles.push({x:craft.x,y:craft.y,width:2*(probeRadius+5),height:2*(probeRadius+5)});
     }

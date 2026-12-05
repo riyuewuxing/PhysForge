@@ -1,6 +1,6 @@
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
-import { stseGravityAssistRendezvousPlugin } from './plugin.js';
+import { stseGravityAssistRendezvousPlugin, orbitEntityGlyphs } from './plugin.js';
 import { gravityAssistPresets } from './presets.js';
 import {
   createInitialState,
@@ -162,4 +162,12 @@ describe('S04 measured presentation trail', () => {
     const trace=stseGravityAssistRendezvousPlugin.exportDiagramIR!(b,p).primitives.find(x=>x.kind==='trajectory');
     expect(trace&&trace.kind==='trajectory'&&trace.points.at(-1)).toEqual(b.pos);
   });
+});
+
+it('enlarges direct symbolic entity markers without changing Story/reference geometry',()=>{
+ for(const size of [12,18,25])for(const mark of [1,1.5,3])for(const bodyWorldPx of [2,8,25]){
+  const original=orbitEntityGlyphs(size,mark,bodyWorldPx,false),direct=orbitEntityGlyphs(size,mark,bodyWorldPx,true);
+  expect(original).toEqual({body:Math.max(5,Math.min(size*.9,bodyWorldPx)),probe:Math.max(5,size*.39)});
+  expect(direct.body).toBeGreaterThanOrEqual(original.body);expect(direct.probe).toBeGreaterThanOrEqual(original.probe);
+ }
 });

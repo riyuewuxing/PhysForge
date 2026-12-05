@@ -436,6 +436,7 @@ try {
           const batchA=Boolean(mod.snapshot);
           if(batchA){
             row.batchAStudio=batchAFrame(row.frames.studio,mod);
+            if(mod.code==='M11')row.pendulumStudio=JSON.parse(row.frames.studio.geom.dataset.pendulumFraming??'null');
             if(mod.code==='N03')row.nuclearStudio=verifyFiniteFraming(row.frames.studio,'nuclearFraming');
             if(mod.code==='S02')row.deviceStudio=verifyFiniteFraming(row.frames.studio,'deviceFraming');
             assert.equal(row.batchAStudio.time,0,'selected preset is not at initial time');
@@ -506,6 +507,7 @@ try {
               }
               if(batchA){
                 row.batchAFullscreen=batchAFrame(row.frames.fullscreen,mod);
+                if(mod.code==='M11')row.pendulumFull=JSON.parse(row.frames.fullscreen.geom.dataset.pendulumFraming??'null');
                 if(mod.code==='N03')row.nuclearFull=verifyFiniteFraming(row.frames.fullscreen,'nuclearFraming');
                 if(mod.code==='S02')row.deviceFull=verifyFiniteFraming(row.frames.fullscreen,'deviceFraming');
                 assert.equal(row.batchAFullscreen.time,row.batchAStudio.time,'fullscreen reset physical/demo clock');
@@ -515,6 +517,7 @@ try {
                 await batchAPlay(page,row,mod);
                 row.frames.fullscreenLate=await captureFrame(page,`${basePrefix}__fullscreen_late`,vp.theme);
                 row.batchALate=batchAFrame(row.frames.fullscreenLate,mod);
+                if(mod.code==='M11')row.pendulumLate=JSON.parse(row.frames.fullscreenLate.geom.dataset.pendulumFraming??'null');
                 if(mod.code==='N03')row.nuclearLate=verifyFiniteFraming(row.frames.fullscreenLate,'nuclearFraming');
                 if(mod.code==='S02')row.deviceLate=verifyFiniteFraming(row.frames.fullscreenLate,'deviceFraming');
                 assert.ok(row.batchALate.time>row.batchAFullscreen.time,'rendered clock did not advance');

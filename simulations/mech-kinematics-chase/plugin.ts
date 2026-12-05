@@ -53,6 +53,13 @@ function carText(x:number,v:number){return 'x='+x.toFixed(2)+' m · v='+v.toFixe
 // Keep schematic glyphs and text readable on large classroom CSS viewports.
 // Scale screen marks only; physical coordinates and axis units are unchanged.
 function chaseMarkScale(v:{width:number;height:number}){return Math.max(1,Math.min(3,v.width/1280,v.height/720));}
+/** Car is a schematic point marker: only its anchor represents metres.
+ * Grow the direct classroom glyph when lane separation permits it. Never
+ * enlarge the authored Story artwork or change the physical coordinate. */
+export function chaseCarGlyphSize(extentPx:number,lanePx:number,mark:number,direct:boolean){
+  const original=Math.max(24*mark,Math.min(44*mark,extentPx*.065));
+  return direct?Math.max(original,Math.min(64*mark,extentPx*.105,lanePx*1.15)):original;
+}
 function chaseLabelPadding(s:KinematicsChaseState,v:{width:number;height:number}){
   // Camera padding reserves half the 13 px monospace label width on either side of a car.
   const chars=Math.max(carText(s.xA,s.vA).length,carText(s.xB,s.vB).length);
@@ -173,7 +180,7 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
       text(minX+extent*.04,lane*1.55,'A',blue,'left');text(minX+extent*.04,-lane*1.55,'B',pink,'left');
     }
     if(layers.has('cars')){
-      const size=Math.max(24*mark,Math.min(44*mark,m.len(extent*.065))),height=size*.62;
+      const size=chaseCarGlyphSize(m.len(extent),m.len(lane),mark,(vp as typeof vp & {directApparatusMarks?:boolean}).directApparatusMarks===true),height=size*.62;
       for(const car of [{name:'A',x:s.xA,v:s.vA,a:s.aACurrent,y:lane,c:blue},{name:'B',x:s.xB,v:s.vB,a:s.aBCurrent,y:-lane,c:pink}]){
         const q=m.toScreen(car.x,car.y);
         line(car.x,0,car.x,car.y,car.c,1,true);

@@ -140,7 +140,7 @@ import {
   type CameraTransform
 } from '../stage/ViewportController.js';
 import { RulerToolboxOverlay, type MeasureToolKind } from '../stage/RulerToolboxOverlay.js';
-import { fitForcedPendulumStory, fitPendulumPresentation } from '../stage/pendulumPresentation.js';
+import { fitForcedPendulumStory, fitPendulumPresentation, fitPendulumDirect, pendulumDirectBounds } from '../stage/pendulumPresentation.js';
 import { fitNewtonPresentation, newtonPresentationChrome } from '../stage/o01NewtonPresentation.js';
 import { wideFlatContactCaptionFont } from '../../../../simulations/optics-wave-interference/flatContactCaptions.js';
 import { nextW01SlopeLineage } from '../stage/w01SlopeLineage.js';
@@ -953,7 +953,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const frame=readDisplayedFrame(p.meta.id);
     const drawState=frame?.state??null;
-    const measuredLaneModels=['stse-em-devices-suite','modern-nuclear-recoil-decay','builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
+    const measuredLaneModels=['stse-gravity-assist-rendezvous','stse-em-devices-suite','modern-nuclear-recoil-decay','builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
     const readMeasuredObstacles=():LaneObstacle[]=>{
       const cur=latestRef.current,box=canvas.getBoundingClientRect();
       const ids:ReadonlyArray<[LaneObstacle['role'],string]>=cur.presentationMode
@@ -1332,24 +1332,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
     }
 
-    const pendulumAutomatic=p.meta.id==='mech-shm-resonance'&&latestRef.current.presentationMode&&
-      !userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    const pendulumAutomatic=p.meta.id==='mech-shm-resonance'&&
+      !userTransformedViewRef.current&&!requestedStoryDeckRef.current&&!showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     if(pendulumAutomatic&&drawState!==null){
-      const cur=latestRef.current,v=viewportRef.current;
-      const key=JSON.stringify([pm.mode,pm.lengthL,v.width,v.height,cur.resetNonce]);
+      const cur=latestRef.current,v=viewportRef.current,safe=finiteLane();
+      const key=JSON.stringify(['M11-direct',pm.mode,pm.lengthL,pm.initialAngleDeg,v.width,v.height,cur.resetNonce,cur.presentationMode,
+        ...[safe.left,safe.right,safe.top,safe.bottom].map(Math.round)]);
       if(key!==workbenchFitKeyRef.current){
-        const box=canvas.getBoundingClientRect();
-        const readBox=(id:string)=>document.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
-        const panel=readBox('fullscreen-formula'),title=readBox('fullscreen-title'),controls=readBox('fullscreen-controls');
-        if(panel&&title&&controls&&box.width>0&&box.height>0){
-          const safe={left:24,top:Math.max(24,title.bottom-box.top+18),
-            right:Math.min(v.width-24,panel.left-box.left-24),
-            bottom:Math.min(v.height-24,controls.top-box.top-18)};
-          const fit=fitPendulumPresentation(v,Number(pm.lengthL),String(pm.mode),safe);
-          workbenchFitKeyRef.current=key;
-          if(fit){cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;
-            setOverlayViewport(fit.camera);setZoomPercent(100);}
-        }
+        const fit=fitPendulumDirect(v,Number(pm.lengthL),String(pm.mode),Number(pm.initialAngleDeg),safe);
+        if(fit){workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;
+          setOverlayViewport(fit.camera);setZoomPercent(100);}
       }
     }
     // Stock ladder, wide wedge and dual-rope beats need a separate HUD-aware
@@ -2545,7 +2537,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const cur=latestRef.current,v=viewportRef.current,s=drawState as GravityAssistRendezvousState;
       const relative=pm.mode==='gravity-assist'&&cur.activeFrameId==='planet-frame';
       const origin=relative?s.planetPos:{x:0,y:0};
-      const key=JSON.stringify([cur.resetNonce,pm.mode,cur.activeFrameId,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,orbitStockStory]);
+      const key=JSON.stringify([cur.resetNonce,pm.mode,cur.activeFrameId,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,orbitStockStory,...(!requestedStoryDeckRef.current?Object.values(finiteLane()).map(Math.round):[])]);
       const fresh=orbitCompareSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -2559,7 +2551,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const bottom=orbitStockStory?Math.min(directBottom,v.height-24,hud?.height?hud.top-box.top-14:v.height-24):directBottom;
         const readout=orbitReadoutLaneRef.current;
         const inset=readout ? readout.top + Math.max(12,Math.min(25,v.height*.016))*4+18 : 104;
-        orbitCompareSafeRef.current={key,safe:{left:docked?48:72,right,top:Math.max(72,inset),bottom}};
+        const lane=finiteLane();
+        const direct=!requestedStoryDeckRef.current;
+        orbitCompareSafeRef.current={key,safe:direct?{left:lane.left+24,right:lane.right-24,top:Math.max(lane.top+52,inset),bottom:lane.bottom-24}:{left:docked?48:72,right,top:Math.max(72,inset),bottom}};
       }
       const safe=orbitCompareSafeRef.current!.safe;
       const velocity=relative?{x:s.vel.x-s.planetVel.x,y:s.vel.y-s.planetVel.y}:s.vel;
@@ -2574,7 +2568,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const fits=first.x>=safe.left&&first.y>=safe.top&&last.x<=safe.right&&last.y<=safe.bottom;
       if((fresh||!fits)&&safe.right-safe.left>128&&safe.bottom-safe.top>128){
         const unitPpm=getPixelsPerMeter({...v,scale:1});
-        const ppm=Math.min((safe.right-safe.left-24)/Math.max(2.4,maxX-minX),(safe.bottom-safe.top-24)/Math.max(2.4,maxY-minY),(orbitStockStory?2.05:1.25)*unitPpm);
+        const ppm=Math.min((safe.right-safe.left-24)/Math.max(2.4,maxX-minX),(safe.bottom-safe.top-24)/Math.max(2.4,maxY-minY),(orbitStockStory||!requestedStoryDeckRef.current?2.05:1.25)*unitPpm);
         if(Number.isFinite(ppm)&&ppm>0&&unitPpm>0){
           const anchor=worldToScreen(0,0,{...v,scale:1,offsetX:0,offsetY:0});
           const next={...v,scale:ppm/unitPpm,offsetX:(safe.left+safe.right)/2-(minX+maxX)*ppm/2-anchor.x,offsetY:(safe.top+safe.bottom)/2+(minY+maxY)*ppm/2-anchor.y};
@@ -2778,7 +2772,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // The S02 readout is screen-space, not world-space. Keep it below the
       // fullscreen title and left of the formula card using the shell's layout
       // (left 68px, top 24px, formula width min(320px,38vw), right 24px).
-      const presentationReadoutArea = deviceReadoutArea ?? (p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
+      const directOrbitReadout=p.meta.id==='stse-gravity-assist-rendezvous'&&!requestedStoryDeckRef.current?finiteLane():undefined;
+      const presentationReadoutArea = (directOrbitReadout?{left:directOrbitReadout.left,right:directOrbitReadout.right,top:directOrbitReadout.top}:undefined) ?? deviceReadoutArea ?? (p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
         : (p.meta.id === 'stse-gravity-assist-rendezvous' || p.meta.id === 'astro-orbital-mechanics') ? orbitReadoutLaneRef.current : collisionReadoutLane);
       // The normalized M11 reference circle is not physical apparatus. In
@@ -2911,6 +2906,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ...(m11StockView&&m11ForcedStory&&m11StockStoryCameraRef.current?.theoryCard
             ? { m11ForcedStoryTheoryCard:m11StockStoryCameraRef.current.theoryCard } : {}),
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
+          ...((p.meta.id==='mech-kinematics-chase'||p.meta.id==='stse-gravity-assist-rendezvous')&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null ? {directApparatusMarks:true}:{}),
           ...(orbitStockStory && vp.width<=1500 ? { orbitProgradeStoryClearance: true } : {}),
           ...((chaseStockStory||chaseBothLockCaption) && vp.width<=1150 ? { chaseCompactStockCaptionLane:true } : {}),
           ...(o01NewtonClassroom ? { o01NewtonClassroom } : {}),
@@ -3336,6 +3332,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.capacitorView=JSON.stringify({scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,boxes:layout.boxes,automatic:capacitorAutomatic,stockStory:capDistanceStockStory,safe:capacitorSafeRef.current?.safe});
       canvas.dataset.capacitorRendered=JSON.stringify({t:frame.t,switchMode:pm.switchMode,groundMode:pm.groundMode,sourceVoltageU0:pm.sourceVoltageU0,distanceMm:pm.distanceMm,areaRatioS:pm.areaRatioS,dielectricEr:pm.dielectricEr,oilDropEnabled:pm.oilDropEnabled,dropChargeSteps:pm.dropChargeSteps,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='em-electrostatic-field'&&frame&&drawState!==null)canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...p.engine.computeObservables(drawState,pm)});
+    if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null){const b=pendulumDirectBounds(Number(pm.lengthL),String(pm.mode),Number(pm.initialAngleDeg)),l=worldToScreen(b.minX,b.maxY,vp),r=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.pendulumFraming=JSON.stringify({automatic:pendulumAutomatic,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,bounds:{left:l.x,top:l.y,right:r.x,bottom:r.y},lane:finiteLane()});}else delete canvas.dataset.pendulumFraming;
     if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null)canvas.dataset.shmRendered=JSON.stringify({t:frame.t,mode:pm.mode,lengthL:pm.lengthL,initialAngleDeg:pm.initialAngleDeg,gravityG:pm.gravityG,massM:pm.massM,dampingGamma:pm.dampingGamma,driveAccelAmp:pm.driveAccelAmp,driveOmega:pm.driveOmega,...p.engine.computeObservables(drawState,pm)});
     if(p.meta.id==='mech-collision-recoil'&&frame&&drawState!==null){canvas.dataset.collisionRendered=JSON.stringify({t:frame.t,mode:pm.mode,impactParamB:pm.impactParamB,blockLength:pm.blockLength,v10:pm.v10,dragForceF:pm.dragForceF,...p.engine.computeObservables(drawState,pm)});canvas.dataset.collisionViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.collisionAutoFit=String(collisionAutomatic);}
     if(p.meta.id==='mech-constrained-velocity'&&frame&&drawState!==null){canvas.dataset.constrainedRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.constrainedViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.constrainedAutoFit=String(constrainedAutomatic);}
@@ -3711,7 +3708,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   useEffect(()=>{if(cradleStage){cradleSafeRef.current=null;renderFrameToCanvas();}else if(chaseStage){chaseSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='mech-constrained-velocity'){constrainedFitKeyRef.current='';renderFrameToCanvas();}else if(plugin.meta.id==='mech-projectile-coupling'){projectileSafeRef.current=null;renderFrameToCanvas();}else if(inductionStage){inductionSafeRef.current=null;renderFrameToCanvas();}else if(contactStage){contactSafeRef.current=null;renderFrameToCanvas();}else if(verticalStage){verticalSafeRef.current=null;renderFrameToCanvas();}else if(turntableStage){turntableSafeRef.current=null;renderFrameToCanvas();}else if(springStage){springSafeRef.current=null;renderFrameToCanvas();}else if(collisionStage){collisionSafeRef.current=null;renderFrameToCanvas();}else if(rollingStage){rollingFitKeyRef.current='';renderFrameToCanvas();}else if(advancedStage){advancedSafeRef.current=null;renderFrameToCanvas();}else if(relativityStage){relativityFitKeyRef.current='';renderFrameToCanvas();}else if(capacitorStage){capacitorSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='builder-custom-ode-lab'){b5SafeRef.current=null;renderFrameToCanvas();}else if(acStage){acSafeRef.current=null;renderFrameToCanvas();}else if(wireStage){wireSafeRef.current=null;renderFrameToCanvas();}else if(eddyStage){eddySafeRef.current=null;renderFrameToCanvas();}else if(generatorStage){generatorSafeRef.current=null;renderFrameToCanvas();}else if(lcStage){lcSafeRef.current=null;renderFrameToCanvas();}else if(waveStage){waveSafeRef.current=null;renderFrameToCanvas();}else if(rippleStage){rippleSafeRef.current=null;renderFrameToCanvas();}else if(transformerStage){transformerSafeRef.current=null;renderFrameToCanvas();}else if(orbitCompareStage){orbitCompareSafeRef.current=null;renderFrameToCanvas();}},[orbitCompareStage,chaseStage,cradleStage,inductionStage,contactStage,verticalStage,turntableStage,springStage,collisionStage,rollingStage,advancedStage,relativityStage,capacitorStage,acStage,wireStage,eddyStage,generatorStage,lcStage,waveStage,rippleStage,transformerStage,plugin.meta.id,rightSidebarOpen,oscilloscopeCollapsed,presentationMode]);
 
   useEffect(()=>{if(['builder-circuit-mna','builder-optics-ray'].includes(plugin.meta.id)){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[plugin.meta.id,rightSidebarOpen,presentationMode]);
-  useEffect(()=>{if(thermalCycleStage||quantumStaticStage||plugin.meta.id==='stse-em-devices-suite'||workbenchDiagramBounds(plugin.meta.id,params)||plugin.meta.id==='astro-orbital-mechanics'||plugin.meta.id==='builder-circuit-mna'){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[thermalCycleStage,quantumStaticStage,plugin.meta.id,params.mode,params.device,params.scenario,rightSidebarOpen,presentationMode,oscilloscopeCollapsed]);
+  useEffect(()=>{if(thermalCycleStage||quantumStaticStage||shmStage||plugin.meta.id==='stse-em-devices-suite'||workbenchDiagramBounds(plugin.meta.id,params)||plugin.meta.id==='astro-orbital-mechanics'||plugin.meta.id==='builder-circuit-mna'){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[thermalCycleStage,quantumStaticStage,plugin.meta.id,params.mode,params.device,params.scenario,rightSidebarOpen,presentationMode,oscilloscopeCollapsed]);
   useEffect(()=>{
     if(inductionStage&&!presentationMode&&window.matchMedia('(max-height: 440px)').matches&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'){
       // A mutually exclusive instrument can free substantial vertical space.

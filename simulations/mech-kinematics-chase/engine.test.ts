@@ -98,7 +98,7 @@ describe('H12 analytic event boundaries',()=>{
   });
 });
 
-import { mechKinematicsChasePlugin } from './plugin.js';
+import { mechKinematicsChasePlugin, chaseCarGlyphSize } from './plugin.js';
 import { resolveInitialCameraTransform, worldToScreen, screenToWorld } from '@physforge/sim-sdk';
 describe('H12 real metre geometry and teaching contracts',()=>{
   const p:KinematicsChaseParams={scenario:'accelerate-chase',vA0:0,aA:2,reactionTime:0,xB0:16,vB0:8,aB:0};
@@ -193,4 +193,14 @@ describe('H14 safe camera and real metre coordinates',()=>{
     expect(model.chaseBoundsInViewport(stepKinematicsChase(initial,p,9.7).nextState,p,fit,safe)).toBe(true);
     expect(model.chaseBoundsInViewport(stepKinematicsChase(initial,p,12.2).nextState,p,fit,safe)).toBe(false);
   });
+});
+
+it('enlarges only direct schematic markers, bounded by lane separation, without changing stock Story sizes',()=>{
+ for(const mark of [1,1.5,3])for(const extent of [180,400,800,1500]){
+  const lane=extent*.085,old=chaseCarGlyphSize(extent,lane,mark,false),direct=chaseCarGlyphSize(extent,lane,mark,true);
+  expect(old).toBe(Math.max(24*mark,Math.min(44*mark,extent*.065)));
+  expect(direct).toBeGreaterThanOrEqual(old);expect(direct).toBeLessThanOrEqual(64*mark);
+  if(direct>old)expect(direct).toBeLessThanOrEqual(lane*1.15);
+ }
+ expect(chaseCarGlyphSize(500,42.5,1,true)).toBeGreaterThan(chaseCarGlyphSize(500,42.5,1,false));
 });
