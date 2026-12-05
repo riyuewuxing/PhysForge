@@ -1,6 +1,7 @@
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
 import type { DiagramPrimitive } from '@physforge/sim-sdk';
 import { computeTrueCartAcceleration, type MechanicsErrorParams, type MechanicsErrorState } from './engine.js';
+import { exactOverCompensatedLesson, overCompensatedIntercepts } from './overCompensatedLesson.js';
 
 export const graphBox = { left: -1.75, right: 1.75, bottom: -1.10, top: .52 };
 export const tapeY = 1.20;
@@ -82,5 +83,9 @@ export function graphItems(state:MechanicsErrorState,params:MechanicsErrorParams
   push('legend',{kind:'circle',cx:1.02,cy:-1.36,r:.025,fill:true});
   text('measured',1.10,-1.36,'纸带测点','start');
   if(g.data.overlay.length)text('overlay',0,-1.55,'方点：CSV 对照样例（非已核实实测）');
+  // Worksheet-only text above the plot: no extra intercept point or altered curve.
+  // Canvas presents the same explanation in its measured header, not on the plotted ink.
+  if(exactOverCompensatedLesson(params))push('legend',{kind:'mathLabel',x:0,y:.80,
+    text:overCompensatedIntercepts(state)+' · 六圆点为模拟逐差',align:'middle',fontSize:13});
   return items;
 }
