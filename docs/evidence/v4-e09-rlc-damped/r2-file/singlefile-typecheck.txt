@@ -1,0 +1,4 @@
+
+> @physforge/singlefile-exporter@0.1.0 typecheck /home/runner/work/PhysForge/PhysForge/apps/singlefile-exporter
+> tsc --noEmit
+

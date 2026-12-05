@@ -1,0 +1,155 @@
+{
+  "product": "c6b754bced0d4da6118889e26e2f63108bcdb195",
+  "source": "00542b06a5ab5749393cf91ea04bc3e58d7ee2d1",
+  "scope": "file",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-damped-decay",
+  "build": null,
+  "phases": {
+    "true-damped-file-only": "SCOPED_ASSERTED_PENDING_VISUAL"
+  },
+  "red": [],
+  "holds": [],
+  "errors": [],
+  "network": [],
+  "images": {
+    "file-true-rlc-damped-stock.png": {
+      "sha256": "ad569023c3e104fcb4b755fc7943f7c4153c692d8dede0f64bdf5b07e7510834",
+      "bytes": 162805,
+      "viewport": {
+        "width": 1280,
+        "height": 760
+      },
+      "origin": "native original viewport"
+    },
+    "file-six-genuine-steps-thermal-rlc.png": {
+      "sha256": "04e4b5c06ba12df2f42a4e71ad2d1ebdfca3b6da14290dfb949d2dec047e81e0",
+      "bytes": 177479,
+      "viewport": {
+        "width": 1280,
+        "height": 760
+      },
+      "origin": "native original viewport"
+    }
+  },
+  "browser": "159.0.8154.6",
+  "file": {
+    "scheme": "file:",
+    "bytes": 2156550,
+    "sha256": "384120651a8ff5b250b4a4935c0eca2932cb1372e9301f839a39edca258909a7",
+    "start": {
+      "t": 0,
+      "mode": "rlc-damped",
+      "inductanceH": 0.25,
+      "capacitanceF": 0.1,
+      "resistanceR": 0.8,
+      "initialChargeC": 0.5,
+      "driveVoltAmpUm": 0,
+      "driveOmega": 6.325,
+      "chargeQ": 0.5,
+      "currentI": 0,
+      "energyElectricJ": 1.25,
+      "energyMagneticJ": 0,
+      "initialEnergyJ": 1.25,
+      "totalEmEnergyJ": 1.25,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 0,
+      "energyResidualJ": 0,
+      "uCapV": 5,
+      "uResV": 0,
+      "uIndV": -5,
+      "uDriveV": 0,
+      "lossPowerW": 0,
+      "drivePowerW": 0,
+      "naturalPeriod": 0.9934588265796102,
+      "dampingRegime": 1,
+      "responseKind": 0,
+      "dampedPeriod": 1.026861682334237
+    },
+    "a": [
+      "T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}",
+      "T_d=1.027\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s",
+      "u_L+Ri+q/C=u_s",
+      "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+      "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+      "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+    ],
+    "initial": "file-true-rlc-damped-stock.png",
+    "after": {
+      "state": {
+        "t": 0.09999999999999999,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0.8,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.325,
+        "chargeQ": 0.4127654464608888,
+        "currentI": -1.5999132043140674,
+        "energyElectricJ": 0.8518765689602843,
+        "energyMagneticJ": 0.31996528266731333,
+        "initialEnergyJ": 1.25,
+        "totalEmEnergyJ": 1.1718418516275977,
+        "jouleHeatJ": 0.07815814841840937,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 4.600697600665171e-11,
+        "uCapV": 4.127654464608888,
+        "uResV": -1.2799305634512539,
+        "uIndV": -2.847723901157634,
+        "uDriveV": 0,
+        "lossPowerW": 2.0477778090708054,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 0,
+        "dampedPeriod": 1.026861682334237
+      },
+      "labels": {
+        "chargeQ": "0.413 C",
+        "currentI": "-1.600 A",
+        "energyElectricJ": "0.852 J",
+        "energyMagneticJ": "0.320 J",
+        "totalEmEnergyJ": "1.172 J",
+        "jouleHeatJ": "0.078 J",
+        "naturalPeriod": "0.993 s",
+        "dampedPeriod": "1.027 s",
+        "measuredPeriod": "—"
+      },
+      "clocks": {
+        "canvas": 0.09999999999999999,
+        "readouts": 0.09999999999999999,
+        "chart": 0.09999999999999999
+      },
+      "formula": [
+        "T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}",
+        "T_d=1.027\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s",
+        "u_L+Ri+q/C=u_s",
+        "i=-1.600\\,\\mathrm A,\\;q=0.413\\,\\mathrm C",
+        "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+        "Q_{\\rm heat}=0.078\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+      ],
+      "signs": {
+        "plateColors": [
+          "#fb7185",
+          "#38bdf8"
+        ],
+        "shaft": [
+          {
+            "x": 259.9124087591241,
+            "y": 86.13868613138683
+          },
+          {
+            "x": 297.4890510948905,
+            "y": 86.13868613138683
+          }
+        ],
+        "actualQ": 0.4127654464608888,
+        "actualI": -1.5999132043140674
+      },
+      "photo": "file-six-genuine-steps-thermal-rlc.png"
+    },
+    "resetExact": true
+  },
+  "status": "SCOPED_NATIVE_NOT_STRICT"
+}

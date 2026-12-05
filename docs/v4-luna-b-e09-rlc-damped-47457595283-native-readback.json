@@ -1,0 +1,547 @@
+{
+  "status": "ACTUAL_WEB_AND_FILE_READBACK_ORIGINALS_SAVED_SHARED_STORY_RED_FOR_ROOT",
+  "base": "271b710b4655acd21cfe0151ff9247923cd28cad",
+  "source": "c6b754bced0d4da6118889e26e2f63108bcdb195",
+  "harness": "00542b06a5ab5749393cf91ea04bc3e58d7ee2d1",
+  "ci": 47457595283,
+  "web": {
+    "artifact": 15905009266,
+    "sha": "335de66303624b9c70c52a1b966c18a7042f0f5f0fd214cdb77efb1adc72aeac",
+    "archiveBytes": 6120458,
+    "crc": true,
+    "members": {
+      "1024-actual-generated-damped-third.png": {
+        "bytes": 258057,
+        "sha256": "2dc7e77908fcee40055ed7d8e478bfb0ed67eaa7fde97740c862e52c5a3b574d",
+        "gitSha1": "1716bef19165994941330022c4a88b514c411a86",
+        "nativeSize": [
+          1024,
+          576
+        ]
+      },
+      "1024-direct-fullscreen-damped.png": {
+        "bytes": 287162,
+        "sha256": "ce2ce6d3478f79f024763d63e9dc20a6396c022f957f0ddb22920b21995d56ca",
+        "gitSha1": "6db6e9e07181bed4247d9dffa8b9c6e6920fc74e",
+        "nativeSize": [
+          1024,
+          576
+        ]
+      },
+      "01-real-damped-start.png": {
+        "bytes": 446754,
+        "sha256": "c1f9f9ec4ed39c8f17d3b15c36c88cf6b51ecbe38752a605cf7b5b964276fa52",
+        "gitSha1": "5aa52c973228446ab2495cb635a2c9d49a1bcc8f",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "1024-ordinary-workbench-damped.png": {
+        "bytes": 326712,
+        "sha256": "0fbb0c8279d327a2f3fa9624f9e1babad59a1c61264b2ab7a0a828e8410f598d",
+        "gitSha1": "6a2236247faf96f4291dae0a6f7f9f3523733c2e",
+        "nativeSize": [
+          1024,
+          576
+        ]
+      },
+      "3840-direct-fullscreen-damped.png": {
+        "bytes": 1834004,
+        "sha256": "4e09df0c2defe844f788b21c0bfafd3d6f11c372d058cceb0b3a11f1fdb6386b",
+        "gitSha1": "1ad75c99209ff1587749b1696425d15523da3718",
+        "nativeSize": [
+          3840,
+          2160
+        ]
+      },
+      "3840-ordinary-workbench-damped.png": {
+        "bytes": 2086861,
+        "sha256": "854f0c5e156f31c19d5a94526b30d35391a4c91e874420062cee50c101e0a4d4",
+        "gitSha1": "644b6b847c789cf9cdfce022e46a9abafe9d4037",
+        "nativeSize": [
+          3840,
+          2160
+        ]
+      },
+      "actual-rlc-damped-native.webm": {
+        "bytes": 476062,
+        "sha256": "c8507c9c725ca850412aa52a90ceb241f7822a5ab67423d72d33fe8a607d9900",
+        "gitSha1": "aab81b5f56b2f4432f9b13f4665e2386b37011b4"
+      },
+      "font.txt": {
+        "bytes": 17,
+        "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+        "gitSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+      },
+      "native-damped-real-frame-trajectory.json": {
+        "bytes": 26061,
+        "sha256": "4d841b8a25a91277d852c440f8151e5a2c7f1f27ca2d8745897d7941cb8cbdce",
+        "gitSha1": "2aa3a1eae28c3373fed93084da989392a98cacba"
+      },
+      "report.json": {
+        "bytes": 205555,
+        "sha256": "787df8301a546fc07a163f3410e35a86f1034efa7cf5b8ca50eccce8aed00c57",
+        "gitSha1": "29236479a4bb7c91237eaae71e20212e2794a90b"
+      },
+      "simulations-typecheck.txt": {
+        "bytes": 108,
+        "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+        "gitSha1": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd"
+      },
+      "stopped-one-genuinely-advancing-damped-native-clip.png": {
+        "bytes": 455455,
+        "sha256": "53ac4b576437c8dcfd580469573523e153b89f6e3753c086bd35a282a3cd2f59",
+        "gitSha1": "9d7259298c40bc5346ce7a6a98e9b68979be77df",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "targeted-unit.txt": {
+        "bytes": 490,
+        "sha256": "83f8ee0f82ddfd10f4c79a05d7209e1d610c16053cd02887ef170857cbfe1273",
+        "gitSha1": "c21ab5ed56b8ddfc523f5dc792cec17bc7136bd5"
+      },
+      "web-typecheck.txt": {
+        "bytes": 97,
+        "sha256": "a2edb7fd8f7a737964a98affe2b1628e692801ab08b09f9b857cf8447885f23c",
+        "gitSha1": "311e27ed69671225a3095a0ff64911b56e09a4c4"
+      }
+    },
+    "views": [
+      {
+        "width": "1024",
+        "mode": "workbench",
+        "x": 49,
+        "y": 49,
+        "stage": [
+          976,
+          528
+        ],
+        "nominalMinCSS": 11,
+        "qInk": {
+          "s": "q=0.500 C",
+          "x": 218.22992700729927,
+          "y": 142.95620437956202,
+          "at": {
+            "x": 218.22992700729927,
+            "y": 142.95620437956202
+          },
+          "left": 192.69574731979927,
+          "right": 243.82025903854927,
+          "top": 137.98745437956202,
+          "bottom": 147.98745437956202,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 89.95620437956207
+        },
+        "physicalSlots": 3,
+        "coilPoints": 81,
+        "widths": [
+          192.45377128953774,
+          192.45377128953774
+        ],
+        "hit": [],
+        "actualTextHostContacts": [],
+        "photo": "1024-ordinary-workbench-damped.png",
+        "formula": [
+          "T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}",
+          "T_d=1.027\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s",
+          "u_L+Ri+q/C=u_s",
+          "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ]
+      },
+      {
+        "width": "1024",
+        "mode": "direct",
+        "x": 1,
+        "y": 1,
+        "stage": [
+          1024,
+          576
+        ],
+        "nominalMinCSS": 11,
+        "qInk": {
+          "s": "q=0.500 C",
+          "x": 180.91605839416056,
+          "y": 226.63503649635038,
+          "at": {
+            "x": 180.91605839416056,
+            "y": 226.63503649635038
+          },
+          "left": 155.38187870666056,
+          "right": 206.50639042541056,
+          "top": 221.66628649635038,
+          "bottom": 231.66628649635038,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 111.6350364963504
+        },
+        "physicalSlots": 3,
+        "coilPoints": 81,
+        "widths": [
+          237.33698296836985,
+          237.33698296836985
+        ],
+        "hit": [],
+        "actualTextHostContacts": [],
+        "photo": "1024-direct-fullscreen-damped.png",
+        "formula": [
+          "T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}",
+          "u_L+Ri+q/C=u_s",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "T_d=1.027\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s",
+          "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ]
+      },
+      {
+        "width": "3840",
+        "mode": "workbench",
+        "x": 97,
+        "y": 116.1875,
+        "stage": [
+          3744,
+          2044
+        ],
+        "nominalMinCSS": 20,
+        "qInk": {
+          "s": "q=0.500 C",
+          "x": 769.3313184306568,
+          "y": 592.1504333941605,
+          "at": {
+            "x": 769.3313184306568,
+            "y": 592.1504333941605
+          },
+          "left": 722.9055371806568,
+          "right": 815.3137403056568,
+          "top": 583.6660583941605,
+          "bottom": 601.6660583941605,
+          "font": "20px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 539.1504333941607
+        },
+        "physicalSlots": 3,
+        "coilPoints": 81,
+        "widths": [
+          1122.4521935827252,
+          1122.4521935827252
+        ],
+        "hit": [],
+        "actualTextHostContacts": [],
+        "photo": "3840-ordinary-workbench-damped.png",
+        "formula": [
+          "T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}",
+          "T_d=1.027\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s",
+          "u_L+Ri+q/C=u_s",
+          "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ]
+      },
+      {
+        "width": "3840",
+        "mode": "direct",
+        "x": 1,
+        "y": 1,
+        "stage": [
+          3840,
+          2160
+        ],
+        "nominalMinCSS": 20,
+        "qInk": {
+          "s": "q=0.500 C",
+          "x": 608.0386904761905,
+          "y": 739.4397693452381,
+          "at": {
+            "x": 608.0386904761905,
+            "y": 739.4397693452381
+          },
+          "left": 561.6129092261905,
+          "right": 654.0211123511905,
+          "top": 730.9553943452381,
+          "bottom": 748.9553943452381,
+          "font": "20px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 609.0435267857143
+        },
+        "physicalSlots": 3,
+        "coilPoints": 81,
+        "widths": [
+          1267.156783234127,
+          1267.156783234127
+        ],
+        "hit": [],
+        "actualTextHostContacts": [],
+        "photo": "3840-direct-fullscreen-damped.png",
+        "formula": [
+          "T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}",
+          "u_L+Ri+q/C=u_s",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "T_d=1.027\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s",
+          "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ]
+      }
+    ],
+    "rejects": [
+      {
+        "name": "one-genuinely-advancing-damped-native-clip",
+        "error": "AssertionError [ERR_ASSERTION]: actual uninterrupted frame density and physical duration\n    at traceMotion (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-damped-native.mjs:232:10)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-damped-native.mjs:66:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-rlc-damped-native.mjs:380:4"
+      }
+    ],
+    "holds": [
+      {
+        "kind": "actual generated damped Story shared overlay geometry",
+        "canvas": {
+          "x": 1,
+          "y": 1,
+          "width": 1024,
+          "height": 433,
+          "back": [
+            1024,
+            433
+          ]
+        },
+        "overlays": [
+          {
+            "id": "fullscreen-formula",
+            "left": 679,
+            "right": 999,
+            "top": 23,
+            "bottom": 296.25
+          },
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "right": 458.65625,
+            "top": 23,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 329.96875,
+            "right": 692.03125,
+            "top": 517,
+            "bottom": 571
+          },
+          {
+            "id": "story-hud",
+            "left": 343.296875,
+            "right": 678.703125,
+            "top": 436.25,
+            "bottom": 513
+          }
+        ],
+        "hit": [
+          [
+            "actualEnergy",
+            "fullscreen-formula"
+          ]
+        ],
+        "text": [
+          {
+            "text": "实测周期：等待两次向上过零",
+            "via": "fullscreen-formula",
+            "ink": [
+              566.6119221411193,
+              267.19426703163015,
+              709.6119221411193,
+              279.19426703163015
+            ]
+          }
+        ],
+        "photo": "1024-actual-generated-damped-third.png"
+      }
+    ],
+    "partialClip": {
+      "name": "actual-rlc-damped-native.webm",
+      "bytes": 476062,
+      "sha": "c8507c9c725ca850412aa52a90ceb241f7822a5ab67423d72d33fe8a607d9900",
+      "stream": {
+        "codec_name": "vp9",
+        "width": 1280,
+        "height": 720,
+        "nb_read_frames": "64"
+      },
+      "duration": 2.56,
+      "note": "original Playwright camera recording; contains actual live physics plus pauses and controls, not a wall-to-physical cycle equivalence",
+      "trace": {
+        "n": 36,
+        "first": 0.016666666666666666,
+        "last": 0.612499999999999,
+        "maxGap": 0.033333333333333326,
+        "clicks": [
+          {
+            "trusted": true,
+            "wallMs": 960.6999999999534
+          },
+          {
+            "trusted": true,
+            "wallMs": 1604.4000000000233
+          }
+        ],
+        "playbackWallS": 0.6437000000000699
+      }
+    }
+  },
+  "story": {
+    "titleActualGlyphCollision": true,
+    "fixedByRootSeparately": true,
+    "sourceStillRed": true,
+    "note": "All Canvas groups and overlays in browser report are Canvas-relative CSS; add canvas.x/y=1/1 to get page coordinates."
+  },
+  "seal": {
+    "artifact": 15905471034,
+    "crc": 647,
+    "bytes": 20640925,
+    "sha": "ee7f43a156e9a8b44cb8d66fe6fbbc3df2ed4aa9fb814af89ef76aba3089a567",
+    "seal": {
+      "source": "c6b754bced0d4da6118889e26e2f63108bcdb195",
+      "harness": "00542b06a5ab5749393cf91ea04bc3e58d7ee2d1",
+      "run": "47457595283",
+      "files": 646,
+      "indexSha256": "6953a3e6251914d5f2fb2830f266edea5d5668fed167521c16d95c1bcb538d38",
+      "distSha256": "9df466f7596d8352b9ead034920f86c07ae28fe0fc7f70ea7e641578ba332228"
+    }
+  },
+  "file": {
+    "artifact": 15906370081,
+    "sha": "dc6f0395b39d50217af4a692823875606ff31859a03cd10b8838ff02f933ccec",
+    "archiveBytes": 1498189,
+    "crc": true,
+    "members": {
+      "em-lc-rlc-oscillation.html": {
+        "bytes": 2156550,
+        "sha256": "384120651a8ff5b250b4a4935c0eca2932cb1372e9301f839a39edca258909a7",
+        "gitSha1": "4dc0615b019bc8c2134fa5e75d2924f3305552fa"
+      },
+      "export.log": {
+        "bytes": 158,
+        "sha256": "6bf52551dde74867523a21aa14f7df4567c92a75cf4bc4ef48eab3c68c5f2556",
+        "gitSha1": "70885fa88fc1f583c35097831b89bdcb1a55376e"
+      },
+      "file-six-genuine-steps-thermal-rlc.png": {
+        "bytes": 177479,
+        "sha256": "04e4b5c06ba12df2f42a4e71ad2d1ebdfca3b6da14290dfb949d2dec047e81e0",
+        "gitSha1": "be03e7c8cf2c5b4cb76cdf5bcfabcc625f822876",
+        "nativeSize": [
+          1280,
+          760
+        ]
+      },
+      "file-true-rlc-damped-stock.png": {
+        "bytes": 162805,
+        "sha256": "ad569023c3e104fcb4b755fc7943f7c4153c692d8dede0f64bdf5b07e7510834",
+        "gitSha1": "f1a82fc0690cff958bd973e643333ea65eeaddef",
+        "nativeSize": [
+          1280,
+          760
+        ]
+      },
+      "font.txt": {
+        "bytes": 17,
+        "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+        "gitSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+      },
+      "report.json": {
+        "bytes": 4534,
+        "sha256": "2b0e9279999c7dac3c2350f519a60b89931964021b534b81bea85058b4e9e944",
+        "gitSha1": "64c761a0a3b0513ae315f7e559c8d8763853fc10"
+      },
+      "singlefile-typecheck.txt": {
+        "bytes": 129,
+        "sha256": "bfdae025d9f4ee5c0f4ecf71e195739d3ef2680ebc0577bc21bfd61fc0f7f5a9",
+        "gitSha1": "afa268f7df261a9835c8f501be40505be052bcbb"
+      }
+    },
+    "actualOffline": true,
+    "rawInArtifactOnly": [
+      "em-lc-rlc-oscillation.html"
+    ],
+    "resetExact": true,
+    "after": {
+      "state": {
+        "t": 0.09999999999999999,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0.8,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.325,
+        "chargeQ": 0.4127654464608888,
+        "currentI": -1.5999132043140674,
+        "energyElectricJ": 0.8518765689602843,
+        "energyMagneticJ": 0.31996528266731333,
+        "initialEnergyJ": 1.25,
+        "totalEmEnergyJ": 1.1718418516275977,
+        "jouleHeatJ": 0.07815814841840937,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 4.600697600665171e-11,
+        "uCapV": 4.127654464608888,
+        "uResV": -1.2799305634512539,
+        "uIndV": -2.847723901157634,
+        "uDriveV": 0,
+        "lossPowerW": 2.0477778090708054,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 0,
+        "dampedPeriod": 1.026861682334237
+      },
+      "labels": {
+        "chargeQ": "0.413 C",
+        "currentI": "-1.600 A",
+        "energyElectricJ": "0.852 J",
+        "energyMagneticJ": "0.320 J",
+        "totalEmEnergyJ": "1.172 J",
+        "jouleHeatJ": "0.078 J",
+        "naturalPeriod": "0.993 s",
+        "dampedPeriod": "1.027 s",
+        "measuredPeriod": "—"
+      },
+      "clocks": {
+        "canvas": 0.09999999999999999,
+        "readouts": 0.09999999999999999,
+        "chart": 0.09999999999999999
+      },
+      "formula": [
+        "T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}",
+        "T_d=1.027\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s",
+        "u_L+Ri+q/C=u_s",
+        "i=-1.600\\,\\mathrm A,\\;q=0.413\\,\\mathrm C",
+        "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+        "Q_{\\rm heat}=0.078\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+      ],
+      "signs": {
+        "plateColors": [
+          "#fb7185",
+          "#38bdf8"
+        ],
+        "shaft": [
+          {
+            "x": 259.9124087591241,
+            "y": 86.13868613138683
+          },
+          {
+            "x": 297.4890510948905,
+            "y": 86.13868613138683
+          }
+        ],
+        "actualQ": 0.4127654464608888,
+        "actualI": -1.5999132043140674
+      },
+      "photo": "file-six-genuine-steps-thermal-rlc.png"
+    },
+    "network": [],
+    "errors": []
+  }
+}
