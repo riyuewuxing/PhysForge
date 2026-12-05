@@ -36,6 +36,43 @@ const inclineStock=springSepPresets.find(scene=>scene.id==='incline-spring-sep')
 function isClassroomInclineStock(p:SpringSepParams):boolean {
   return inclineStock!==undefined&&Object.entries(inclineStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
 }
+const earlyPullStock=springSepPresets.find(scene=>scene.id==='external-pull-early-sep')?.params;
+function isClassroomEarlyPullStock(p:SpringSepParams):boolean {
+  return earlyPullStock!==undefined&&Object.entries(earlyPullStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
+}
+function earlyPullWorksheetLabels(q:DiagramPrimitive, hasForces:boolean, firstFree:boolean, gap:number):DiagramPrimitive[] {
+  if(firstFree&&q.kind==='text'&&q.text.startsWith('间隙 ')){
+    const exactGap=gap>0&&gap<.0005
+      ?gap.toExponential(2).replace(/e([+-]?\d+)$/,(_match,exponent:string)=>'×10'+String(Number(exponent)).replace(/[-0-9]/g,d=>d==='-'?'⁻':('⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]??d)))
+      :gap.toFixed(3);
+    // Preserve the true gap bracket even when the positive spacing is subpixel.
+    // Its caption sits to the right of the release marker, not across that ink.
+    return [{...q,x:q.x+.80,y:q.y+.16,text:'间隙 '+exactGap+' m'}];
+  }
+  if(!hasForces)return [q];
+  if(q.kind==='text'&&(q.text==='m₁'||q.text==='m₂')){
+    // Identify each original block near its top-left corner, off its real axes.
+    return [{...q,x:q.x-.09,y:q.y+.042}];
+  }
+  if(!firstFree&&q.kind==='arrow'&&q.label){
+    const slots:Readonly<Record<string,readonly [number,number]>>={
+      'F弹':[.005,.22], 'F外':[.17,.385], 'F₂₁':[0,.22], 'F₁₂':[.12,.095]
+    };
+    const shift=slots[q.label];
+    if(shift){
+      const {label,...geometry}=q;
+      // Co-directed arrows may physically share part of a shaft; put only
+      // their captions in distinct slots, never counterfeit an offset force.
+      return [geometry,{kind:'mathLabel',x:q.x2+shift[0],y:q.y2+shift[1],text:label,align:'middle',fontSize:13}];
+    }
+  }
+  return [q];
+}
+
+const recontactStock=springSepPresets.find(scene=>scene.id==='spring-recontact')?.params;
+function isClassroomRecontactStock(p:SpringSepParams):boolean {
+  return recontactStock!==undefined&&Object.entries(recontactStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
+}
 function inclineStockWorksheetLabels(primitive:DiagramPrimitive,p:SpringSepParams):DiagramPrimitive[] {
   const {point}=springCoordinates(p);
   const at=(x:number,y:number,s:number,h:number)=>{
@@ -118,10 +155,19 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   exportDiagramIR:(s,p,opts)=>{
     const d=springDiagram(s,p,opts);
     const ink=d.items.map(i=>i.primitive);
+    if(isClassroomEarlyPullStock(p)){
+      const firstFree=s.separated&&!!s.release&&s.s1<0&&s.t-s.release.t<Math.PI/(2*Math.sqrt(p.springK/p.mass1));
+      if((s.t===0&&!s.separated)||firstFree){
+        const gap=computeObservables(s,p).gap??0;
+        const primitives=ink.flatMap(q=>earlyPullWorksheetLabels(q,opts?.showForceLabels!==false,firstFree,gap));
+        return {width:960,height:540,viewBox:d.bounds,title:'弹簧连接体 · 真实斜面与接触几何',primitives};
+      }
+    }
     // The exact named classroom regime is the tested target. A no-forces
     // worksheet needs no clearance from the removed lines.
     const showForces=opts?.showForceLabels!==false;
-    if(showForces&&isClassroomInclineStock(p)&&s.terminal){
+    const classroomIncline=isClassroomInclineStock(p)||isClassroomRecontactStock(p);
+    if(showForces&&classroomIncline&&s.terminal){
       // At first recontact the two bodies really are adjacent; moving their
       // labels locally would misassign them. Preserve every physical stroke
       // and move the annotations into a distinct classroom reading lane.
@@ -151,7 +197,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
         ]};
     }
     const primitives=showForces&&isHorizontalNaturalStock(p)?ink.flatMap(horizontalStockWorksheetLabels):
-      showForces&&isClassroomInclineStock(p)&&!s.separated?ink.flatMap(q=>inclineStockWorksheetLabels(q,p)):ink;
+      showForces&&classroomIncline&&!s.separated?ink.flatMap(q=>inclineStockWorksheetLabels(q,p)):ink;
     return {width:960,height:540,viewBox:d.bounds,title:'弹簧连接体 · 真实斜面与接触几何',primitives};
   },
   formatFormulas:(s,p)=>{
@@ -166,8 +212,9 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     const stockLiveContact='\\begin{gathered}F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N\\\\'+
       'a_1='+o.a1!.toFixed(3)+',\\;a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}\\\\'+
       '\\text{'+phase+'}\\\\d='+gapText+'\\,\\mathrm m\\end{gathered}';
+    const compactLive=isHorizontalNaturalStock(p)||isClassroomRecontactStock(p)||isClassroomEarlyPullStock(p);
     return [
-      {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:isHorizontalNaturalStock(p)?stockLiveContact:liveContact},
+      {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:compactLive?stockLiveContact:liveContact},
       {id:'critical',label:'真正越界时的临界位置（不是必然分离）',latex:'s_c=-\\frac{m_1F}{m_2k}',substitutedLatex:'s_c='+(-p.mass1*f/(p.mass2*p.springK)).toFixed(3)+'\\,\\mathrm m'},
       {id:'energy',label:'实际机械能与外力功',latex:'\\begin{gathered}E=K+U_s+U_g\\\\E-E_0=W\\end{gathered}',substitutedLatex:'E-E_0='+(o.energy!-s.initialEnergy).toFixed(3)+',\\quad W='+s.externalWork.toFixed(3)+'\\,\\mathrm J'}
     ];

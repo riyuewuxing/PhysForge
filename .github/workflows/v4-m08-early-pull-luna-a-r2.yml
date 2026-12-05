@@ -1,0 +1,95 @@
+name: "V4 M08 early pull: prove local folded captions and true microscopic worksheet gap"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m08-external-pull-early-sep']
+    paths: ['.github/workflows/v4-m08-early-pull-luna-a-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m08-early-pull-local-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m08-early-pull-native-r1c
+          path: native-early-pull-r1c
+          run-id: '47459740832'
+          github-token: ${{ github.token }}
+      - name: Model-local and exact other-stock worksheet comparisons
+        run: |
+          model=simulations/mech-spring-separation
+          old="$model/v4EarlyPullProofOriginal.ts"
+          probe="$model/v4EarlyPullProofOriginal.test.ts"
+          trap 'rm -f "$old" "$probe"' EXIT
+          git show 9a9ca4ea168411b51c366ca1c49c40ee70361691:$model/plugin.ts > "$old"
+          cat > "$probe" <<'EOF'
+          import {expect,it} from 'vitest';
+          import {resolvePluginParams} from '@physforge/sim-sdk';
+          import {renderDiagramToSvg} from '../../packages/export-studio/src/svgRenderer.js';
+          import before from './v4EarlyPullProofOriginal.js';
+          import after from './plugin.js';
+          import {createInitialState,stepSpringSeparation} from './engine.js';
+          import {springSepPresets} from './presets.js';
+          it('keeps actual other stock SVG strings and formulas byte exact, including new recontact',()=>{
+            const opts={monochrome:true,showForceLabels:true,showTrajectory:true,showVelocityVectors:true};
+            const known=springSepPresets.filter(p=>p.id!=='external-pull-early-sep');
+            expect(known).toHaveLength(5);
+            const ext=springSepPresets.find(x=>x.id==='external-pull-early-sep')!;
+            for(const {id,params} of [...known,{...ext,id:'not-stock-pull',params:{...ext.params,externalForce:14}}]){
+              const p=resolvePluginParams(after.paramSchema,params),s=createInitialState(p);
+              for(const v of [s,...[.37,.96,2.05].map(t=>stepSpringSeparation(s,p,t).nextState)]){
+                expect(renderDiagramToSvg(after.exportDiagramIR!(v,p,opts)),id).toBe(renderDiagramToSvg(before.exportDiagramIR!(v,p,opts)));
+                expect(after.formatFormulas?.(v,p),id).toEqual(before.formatFormulas?.(v,p));
+              }
+            }
+          });
+          EOF
+          pnpm exec vitest run "$model/engine.test.ts" "$model/classroomHandle.test.ts" "$model/horizontalStockPrintFormula.test.ts" "$model/inclineStockPrint.test.ts" "$model/springRecontactStockLayout.test.ts" "$model/earlyPullStockLayout.test.ts" "$probe"
+      - name: Build exact current Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Read affected formula/actual SVG pages and file formula only
+        run: |
+          node --check scripts/dot-m08-early-pull-local-layout.mjs
+          node scripts/dot-m08-early-pull-local-layout.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-early-pull-native-r2
+          path: artifacts/v4-m08-early-pull-native-r2/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-early-pull-exact-dist-r2
+          path: apps/web/dist/
+          if-no-files-found: ignore
+          retention-days: 15

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <title>弹簧连接体 · 真实斜面与接触几何</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <line x1="113.666" y1="334.249" x2="857.606" y2="334.249" stroke="#111827" stroke-width="1.5"/>
+  <line x1="122.683" y1="334.249" x2="104.648" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="156.499" y1="334.249" x2="138.464" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="190.314" y1="334.249" x2="172.279" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="224.13" y1="334.249" x2="206.095" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="257.945" y1="334.249" x2="239.91" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="291.761" y1="334.249" x2="273.726" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="325.576" y1="334.249" x2="307.541" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="359.392" y1="334.249" x2="341.357" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="393.207" y1="334.249" x2="375.172" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="427.022" y1="334.249" x2="408.988" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="460.838" y1="334.249" x2="442.803" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="494.653" y1="334.249" x2="476.618" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="528.469" y1="334.249" x2="510.434" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="562.284" y1="334.249" x2="544.249" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="596.1" y1="334.249" x2="578.065" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="629.915" y1="334.249" x2="611.88" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="663.731" y1="334.249" x2="645.696" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="697.546" y1="334.249" x2="679.511" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="731.362" y1="334.249" x2="713.327" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="765.177" y1="334.249" x2="747.142" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="798.993" y1="334.249" x2="780.958" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="832.808" y1="334.249" x2="814.773" y2="356.793" stroke="#111827" stroke-width="1.5"/>
+  <line x1="181.297" y1="334.249" x2="181.297" y2="237.312" stroke="#111827" stroke-width="1.5"/>
+  <line x1="181.297" y1="334.249" x2="154.244" y2="316.214" stroke="#111827" stroke-width="1.5"/>
+  <line x1="181.297" y1="309.451" x2="154.244" y2="291.416" stroke="#111827" stroke-width="1.5"/>
+  <line x1="181.297" y1="284.653" x2="154.244" y2="266.618" stroke="#111827" stroke-width="1.5"/>
+  <line x1="181.297" y1="259.855" x2="154.244" y2="241.82" stroke="#111827" stroke-width="1.5"/>
+  <polyline points="181.297,307.197 212.142,307.197 212.142,307.197 216.533,298.43 220.924,294.798 225.315,298.43 229.707,307.197 234.098,315.964 238.489,319.596 242.88,315.964 247.271,307.197 251.662,298.43 256.054,294.798 260.445,298.43 264.836,307.197 269.227,315.964 273.618,319.596 278.009,315.964 282.401,307.197 286.792,298.43 291.183,294.798 295.574,298.43 299.965,307.197 304.356,315.964 308.747,319.596 313.139,315.964 317.53,307.197 321.921,298.43 326.312,294.798 330.703,298.43 335.094,307.197 339.486,315.964 343.877,319.596 348.268,315.964 352.659,307.197 357.05,298.43 361.441,294.798 365.833,298.43 370.224,307.197 374.615,315.964 379.006,319.596 383.397,315.964 387.788,307.197 392.18,298.43 396.571,294.798 400.962,298.43 405.353,307.197 409.744,315.964 414.135,319.596 418.526,315.964 422.918,307.197 427.309,298.43 431.7,294.798 436.091,298.43 440.482,307.197 444.873,315.964 449.265,319.596 453.656,315.964 458.047,307.197 462.438,298.43 466.829,294.798 471.22,298.43 475.612,307.197 480.003,315.964 484.394,319.596 488.785,315.964 493.176,307.197 524.021,307.197" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polygon points="524.021,334.249 600.67,334.249 600.67,280.145 524.021,280.145" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <text x="562.346" y="307.197" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">m₁</text>
+  <polygon points="600.674,334.249 677.323,334.249 677.323,280.145 600.674,280.145" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <text x="638.998" y="307.197" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">m₂</text>
+  <line x1="598.354" y1="370.319" x2="598.354" y2="248.584" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="598.354" y="397.372" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">s=0（弹簧原长）</text>
+  <line x1="688.529" y1="374.828" x2="830.554" y2="374.828" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="838.554" y="388.828" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">+s</text>
+  <line x1="591.591" y1="370.319" x2="591.591" y2="180.953" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="591.591" y="160.663" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">分离 0.357 s</text>
+  <text x="591.591" y="129.102" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">s=-0.200 m</text>
+  <line x1="600.67" y1="264.364" x2="600.674" y2="264.364" stroke="#111827" stroke-width="1.5"/>
+  <line x1="600.67" y1="273.382" x2="600.67" y2="250.838" stroke="#111827" stroke-width="1.5"/>
+  <line x1="600.674" y1="273.382" x2="600.674" y2="250.838" stroke="#111827" stroke-width="1.5"/>
+  <text x="600.672" y="237.312" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">间隙 0.000 m</text>
+  <line x1="562.346" y1="257.601" x2="656.888" y2="257.601" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="664.888" y="271.601" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">v1</text>
+  <line x1="638.998" y1="257.601" x2="733.682" y2="257.601" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="741.682" y="271.601" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">v2</text>
+  <line x1="562.346" y1="307.197" x2="562.346" y2="372.574" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="570.346" y="386.574" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">m₁g</text>
+  <line x1="562.346" y1="307.197" x2="562.346" y2="241.82" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="570.346" y="235.82" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">N₁</text>
+  <line x1="638.998" y1="307.197" x2="638.998" y2="437.95" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="646.998" y="451.95" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">m₂g</text>
+  <line x1="638.998" y1="307.197" x2="638.998" y2="176.444" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="646.998" y="170.444" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">N₂</text>
+  <line x1="562.346" y1="307.197" x2="594.312" y2="307.197" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="602.312" y="321.197" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">F弹</text>
+  <line x1="638.998" y1="307.197" x2="719.051" y2="307.197" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="727.051" y="321.197" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">F外</text>
+</svg>

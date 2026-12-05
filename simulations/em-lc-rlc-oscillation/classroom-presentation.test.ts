@@ -39,7 +39,7 @@ describe('E09 ideal LC presentation (not a repeated solver matrix)',()=>{
     expect(energy(after)?.substitutedLatex).toBe('E_C=1.236\\,\\mathrm J,\\;E_L=0.014\\,\\mathrm J');
   });
 
-  it.each(['rlc-damped-decay','rlc-series-resonance-peak'])('keeps the previous loss and source formula and large text baseline for %s',id=>{
+  it.each(['rlc-critical-decay','rlc-series-resonance-peak'])('keeps the previous loss and source formula and large text baseline for %s',id=>{
     const p=params(id),s=createInitialState(p);
     expect(plugin.formatFormulas?.(s,p).find(item=>item.id==='lc-energy')).toEqual({
       id:'lc-energy',label:'实际功—热账本',latex:'E_C+E_L+Q_{\\rm heat}=E_0+W_s',
@@ -55,5 +55,48 @@ describe('E09 ideal LC presentation (not a repeated solver matrix)',()=>{
     expect(projector?.font).toBe('20px sans-serif');
     expect(find(3840,2160,2)).toEqual(projector);
     expect(find(1280,720)?.font).toBe('11px sans-serif');
+  });
+});
+
+describe('E09 damped stock zero-initial-current classroom presentation',()=>{
+  const p=params('rlc-damped-decay');
+  const period=(state:ReturnType<typeof createInitialState>,q= p)=>plugin.formatFormulas?.(state,q).find(f=>f.id==='lc-period');
+  it('separates the true theoretical damped period from T0 and waits for a measured crossing pair',()=>{
+    const start=createInitialState(p);
+    expect(start.currentI).toBe(0);
+    expect(start.dampedPeriod).toBeCloseTo(1.026861682334237,12);
+    expect(period(start)).toMatchObject({
+      latex:'T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}',
+      substitutedLatex:'T_d=1.027\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s'
+    });
+    const measured=stepLcRlcOscillation(start,p,1.95).nextState;
+    expect(measured.measuredPeriod).toBeCloseTo(start.dampedPeriod!,7);
+    expect(period(measured)?.substitutedLatex).toContain('T_{\\rm meas}=1.027\\,\\mathrm s');
+  });
+  it('uses the actual edited resistance for theory without changing the passive energy ledger',()=>{
+    const q={...p,resistanceR:1}, start=createInitialState(q);
+    expect(period(start,q)?.substitutedLatex).toBe('T_d=1.047\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s');
+    const energy=plugin.formatFormulas?.(start,q).find(f=>f.id==='lc-energy');
+    expect(energy).toMatchObject({
+      latex:'E_C+E_L+Q_{\\rm heat}=E_0+W_s',
+      substitutedLatex:'Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J'
+    });
+  });
+  it('does not teach a damped oscillation period when not available, nor to a different stock initial condition',()=>{
+    for(const q of [{...p,resistanceR:0},{...p,resistanceR:2*Math.sqrt(p.inductanceH/p.capacitanceF)},
+      {...p,resistanceR:4},{...p,initialChargeC:.4},{...p,capacitanceF:.25},{...p,driveVoltAmpUm:1}]){
+      const state=createInitialState(q);
+      expect(period(state,q)?.latex).toBe('T_0=2\\pi\\sqrt{LC}');
+      expect(period(state,q)?.substitutedLatex).not.toContain('T_d=');
+    }
+    const start=createInitialState(p);
+    expect(period({...start,currentI:.1})?.latex).toBe('T_0=2\\pi\\sqrt{LC}');
+  });
+  it('keeps compact text and existing slots while enlarging classroom numbers at UHD',()=>{
+    const id='rlc-damped-decay',get=(w:number,h:number,dpr=1)=>nativeLabelCalls(id,w,h,dpr).find(x=>x.text==='q=0.500 C');
+    expect(get(1024,576)?.font).toBe('11px sans-serif');
+    expect(get(1280,720)?.font).toBe('11px sans-serif');
+    expect(get(3840,2160)?.font).toBe('20px sans-serif');
+    expect(get(3840,2160,2)).toEqual(get(3840,2160));
   });
 });
