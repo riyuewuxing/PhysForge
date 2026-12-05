@@ -1,0 +1,49 @@
+{
+  "scope": "ACTUAL_SCOPED_PASS",
+  "run": 47472268455,
+  "artifact": 15912261749,
+  "raw": {
+    "zipBytes": 1514589,
+    "zipSha256": "e60e9f21160952b3f5e453e581f1c232fe2ffdcb455cb7d01ea60d330ccb1fe1",
+    "crcValid": true,
+    "members": {
+      "em-lc-rlc-oscillation.html": {
+        "bytes": 2161837,
+        "sha256": "e21e4bf60f282a04c687e2ee351ea1461e79fb27bc43b6ce6c84530b5b45d05d",
+        "gitBlob": "511feeba80413343ccbe307c665bbcf976eaf26f"
+      },
+      "exact-scope-paths.txt": {
+        "bytes": 182,
+        "sha256": "f74ea39bf1e9f88e170717a9ce0a500d3ae47bb57ffb5091415c86f0a7b11053",
+        "gitBlob": "8a3f8a7a15473748f649b5512916280ddd3499b0"
+      },
+      "export.log": {
+        "bytes": 163,
+        "sha256": "552e6ad9b9a381842c1cc0c607825e6c6690819dd4d98ae5c59e4b363c263565",
+        "gitBlob": "de84ae0bda0ac0e0128fb12193943d4c0354e416"
+      },
+      "file-lossless-actual-unreleased.png": {
+        "bytes": 167381,
+        "sha256": "451b164095aeb9f5b877331e613995cecadf3a3e64035463c4bf4649d80e721f",
+        "gitBlob": "0b08f8ce17e6bc7dd0526c63a11ce0c963d1b90d"
+      },
+      "file-lossless-after-four-real-native-steps.png": {
+        "bytes": 184178,
+        "sha256": "29a591d4e2b66dbb40d2fb5800d2d98bc25cd0b1be25b7e667f484eb264da3ef",
+        "gitBlob": "51c2256b740b31a1039cf0d9f39fd60894aac60d"
+      },
+      "report.json": {
+        "bytes": 22428,
+        "sha256": "42e6e4e381c9da2ff535c79dd7cc4185afb4b8cb76dc87fff9e7271fbf9956db",
+        "gitBlob": "e975c3a173373640cbe19e1bc1ce8f1ac682463e"
+      },
+      "source.txt": {
+        "bytes": 232,
+        "sha256": "af84dc7fc92429e2f921f4b3d5f1035e2044781e1afc006053d557b4dca99f06",
+        "gitBlob": "8da1b977a55ce796e7f855944cb7020d8896b208"
+      }
+    }
+  },
+  "htmlInOriginalArtifact": true,
+  "notedIndependentWordingConcern": "Real note '电流随时间增长，不绘有限峰值' can imply a monotone instantaneous current; our measured later native sign change and old exact data contradict that reading. The actual finite file data/reset/zero-network are already valid and must not be replayed unnecessarily."
+}
