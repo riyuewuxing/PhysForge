@@ -1,0 +1,60 @@
+name: "V4 M11 forced stock: live clocks, native input and safe Story4"
+on:
+  push:
+    branches: ['cloud/v4-dot-m11-forced-host']
+    paths: ['.github/workflows/v4-m11-forced-host-close.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-forced-resonance-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - run: pnpm exec vitest run simulations/mech-shm-resonance apps/web/src/stage/pendulumPresentation.test.ts
+      - name: Build exact Pages bundle, no deployment
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Observe only changed native keyboard, live clocks and Story4 geometry
+        run: |
+          node --check scripts/dot-m11-forced-host-close.mjs
+          node scripts/dot-m11-forced-host-close.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-forced-host-close
+          path: artifacts/v4-m11-forced-host-close/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-forced-host-exact-dist
+          path: apps/web/dist/
+          if-no-files-found: ignore
+          retention-days: 15
