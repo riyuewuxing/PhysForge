@@ -1,5 +1,5 @@
 {
-  "status": "BASELINE_ORIGINALS_PINNED_WAITING_EXACT_SHARED_BUILD",
+  "status": "R2_REPLAY_PENDING",
   "scope": "X01 af-heavy-hanger-bend only",
   "base": "2e96fd19b93e132e29917cfe2e1f111ab02bc58b",
   "strictLedgerAdmission": false,
@@ -13,7 +13,7 @@
     "actualStory": "6px reads/true 233.906×163.066 chart with no DOM overlap; root owns camera",
     "nativeControl": "m=.2→.5→0→.2 kg, layer backing pixels restored exact, ruler 0→4→0 cm, real Step curve stable and plot at 1/60, actual prepatch SVG and fixture"
   },
-  "next": "Root has model blobs and owns exact Story3. Reuse forthcoming combined Pages artifact for Luna normal/direct and true SVG; file is cut from this same actual user JSON. No product build replay.",
+  "next": "Same combined build for Web, only true file built inside Luna. Check final native PNG/controls/print in next actual upload.",
   "r2ModelCandidate": "e3d424e7893abf5270b5185b520025d3074c75fa",
   "r2Blobs": [
     [
@@ -183,5 +183,10 @@
       "sha": "8b64ffb1aadc0867091afe9ef937f4bcd94287d9",
       "sha256": "089b9de54957fcf48bc2fa4a8ff544213152629da73e3804eb9010673ef3c446"
     }
-  ]
+  ],
+  "rootBuild": {
+    "source": "c89760c0034cc66833324b1fcc97c8b67a832bba",
+    "run": 47475230298,
+    "name": "v4-x01-heavy-hanger-story-sealed"
+  }
 }

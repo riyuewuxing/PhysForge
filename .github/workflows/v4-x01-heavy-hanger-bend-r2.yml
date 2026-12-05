@@ -1,0 +1,85 @@
+name: "V4 X01 heavy-hanger-bend: exact stock model delta, print and offline"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-f-mechanics-heavy-hanger']
+    paths: ['.github/workflows/v4-x01-heavy-hanger-bend-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-native-model-and-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify regular runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-heavy-hanger-bend-r1
+          path: native-x01-heavy-r1
+          run-id: '47475008716'
+          github-token: ${{ github.token }}
+      - name: Exact related tests detected, no root-wide replay
+        run: |
+          mkdir -p artifacts/v4-x01-heavy-hanger-bend-r2
+          pnpm exec vitest run simulations/exp-mechanics-error-lab --reporter=default --reporter=json --outputFile=artifacts/v4-x01-heavy-hanger-bend-r2/x01-tests.json
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const r=JSON.parse(fs.readFileSync("artifacts/v4-x01-heavy-hanger-bend-r2/x01-tests.json"));assert.equal(r.success,true);for(const [n,min] of [["engine.test.ts",1],["heavyHangerLesson.test.ts",4],["underCompensatedLesson.test.ts",2],["overCompensatedLesson.test.ts",4]]){const s=r.testResults.find(q=>q.name.endsWith("/"+n));assert.ok(s?.assertionResults?.length>=min,n);assert.ok(s.assertionResults.every(q=>q.status==="passed"),n);};console.log(JSON.stringify(r.testResults.map(x=>[x.name,x.assertionResults.length])))'
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Export intact real user's portable file through production gate
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --preset-file native-x01-heavy-r1/actual-user-scene-x01-heavy.json --out artifacts/v4-x01-heavy-hanger-bend-r2/x01-heavy-actual-user.html 2>&1 | tee artifacts/v4-x01-heavy-hanger-bend-r2/export-file.log
+      - name: Reuse only the root's exact combined Pages artifact (no rebuild)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47475230298" --jq '.head_sha')" = c89760c0034cc66833324b1fcc97c8b67a832bba
+          for n in $(seq 1 36); do
+            id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47475230298/artifacts?name=v4-x01-heavy-hanger-story-sealed" --jq '.artifacts[0].id // empty')"
+            if test -n "$id"; then echo "EVIDENCE_WEB_ARTIFACT=$id" >> "$GITHUB_ENV"; exit 0; fi
+            if test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47475230298" --jq '.status')" = completed; then exit 1; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-heavy-hanger-story-sealed
+          path: apps/web/dist
+          run-id: '47475230298'
+          github-token: ${{ github.token }}
+      - name: Native actual stock model visual, worksheet and true file origin
+        env:
+          EVIDENCE_WEB_PRODUCT: c89760c0034cc66833324b1fcc97c8b67a832bba
+          EVIDENCE_WEB_RUN: '47475230298'
+        run: |
+          node --check scripts/dot-x01-heavy-hanger-bend-r2.mjs
+          node scripts/dot-x01-heavy-hanger-bend-r2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-x01-heavy-hanger-bend-r2
+          path: artifacts/v4-x01-heavy-hanger-bend-r2/
+          if-no-files-found: warn
+          retention-days: 30
