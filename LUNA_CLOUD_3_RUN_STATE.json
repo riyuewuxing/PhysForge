@@ -4,8 +4,8 @@
   "branch": "assist/v4-cloud-luna-3-mechanics",
   "task_id": "PF-V4-LUNA-CLOUD-3-MECHANICS-01",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05 15:30:23",
-  "latest_product_sha": "22c9aee5bc8d23e47f852c74ac250d22b79378e5",
+  "updated_at_utc": "2026-12-05 16:02:46",
+  "latest_product_sha": "42ed20fb63b5e45cb4bbb102bb1292aaabd2e826",
   "base_sha": "e293743fb2869f61a14ada5e40f74e7d6767a572",
   "source_lineage": {
     "inherited_branch": "assist/v4-reference-batch3-luna-c",
@@ -62,9 +62,63 @@
     },
     "M03": {
       "model_id": "mech-constrained-velocity",
-      "source_repair_decision": "NO_REPRODUCED_SOURCE_DEFECT_IN_60_RUN_47525201234_PRESET/MODE/VIEWPORT_CAPTURES; MANUAL_REVIEW_AND_ALL_4_PHYSICAL/DYNAMIC_AUDITS_PASS",
-      "unit_regression": "PASS: 3 test files, 25 assertions",
-      "visual_dynamic_interaction_acceptance": "M03_PRESET/MODE/VIEWPORT_AND_PHYSICAL_AUDITS_PASS; FINAL_MATRIX_RE-RUN_PENDING_COMMON_M02_SCROLL_ASSERTION_FIX"
+      "source_commits": [
+        "da84ddda41a8fbf8e6b313b6e2ea5329263a4fd9",
+        "124cfe450b3e46ec70f5ca955cdbec2cbc627a48"
+      ],
+      "source_repairs": [
+        "Shorten portrait dual-rope projection labels to keep them clear of the formula pane.",
+        "Shorten the presentation title to 关联速度 so it fits the phone safe area; geometry and physics initial state remain unchanged."
+      ],
+      "unit_regression": "PASS: public run 47538116413, 3 files / 26 assertions.",
+      "physical_dynamics": "PASS: all four M03 preset jobs in public run 47538116413.",
+      "visual_dynamic_interaction_acceptance": "PASS: all 4 presets × 3 modes × 5 exact viewports; 60 M03 screenshots, four camera-invariance checks with state and inputs unchanged, and no M03-specific matrix errors. Manual phone review confirms the dual-rope title, projected velocity labels, and formula remain visible.",
+      "status": "ACCEPTED",
+      "product_sha": "42ed20fb63b5e45cb4bbb102bb1292aaabd2e826",
+      "evidence": {
+        "workflow_run": "https://github.com/riyuewuxing/PhysForge/actions/runs/47538116413",
+        "build_artifact": {
+          "id": 15939993604,
+          "sha256": "5a1b8db57a7fdf1e511db8307665d2a24cee7865e1db7eb53705e5941e82700e"
+        },
+        "exact_matrix_artifact": {
+          "id": 15940656053,
+          "sha256": "2213b514f458f769e24d7110fd3d5629669f0947bedfc71efa5af7f8be03c442",
+          "model_errors": 0,
+          "overall_matrix_errors": "Two M07 formula-scroll checks; no M03 errors."
+        },
+        "dynamics_artifacts": [
+          {
+            "preset": "boat-dock-winch",
+            "id": 15940286643,
+            "sha256": "dc5bd848394dc8b31b3b1f867d29780f7d8a37252094866a31b0b1c5247618c3"
+          },
+          {
+            "preset": "ladder-sliding-wall",
+            "id": 15939738294,
+            "sha256": "7f0e3735d122baa6fb709e8b991a41fdf959449fa4550949e7370e9aad3051c3"
+          },
+          {
+            "preset": "wedge-vertical-rod",
+            "id": 15940027689,
+            "sha256": "c50bdf05b148ce3ef13e4de2339667fd9ad4090541ea86b385f4d152b6b61d06"
+          },
+          {
+            "preset": "dual-rope-asymmetric",
+            "id": 15940043535,
+            "sha256": "3207b0287e10a7a81b4b7c0a6e8efbb5af40cbd14d6ace89fd1d69a106659560"
+          }
+        ],
+        "screenshots": {
+          "workbench": 20,
+          "direct_speech": 20,
+          "story": 20,
+          "all_presets": 4,
+          "viewports": 5
+        },
+        "camera_invariance_presets": 4,
+        "external_requests": 0
+      }
     },
     "M07": {
       "model_id": "mech-conical-turntable",
@@ -87,20 +141,21 @@
     "Run 47525201234 exact-matrix artifact 15934942445 (26,652,219 bytes, SHA256 e0b1dc5d59dd49a2fbe1b6d351b5d66d9690d1dbe38865708aa0fc9fd4016715) contains 231 files: all 60 M03 and 90 M07 exact-preset/mode/viewport screenshots and 25/24/24 M02 workbench/direct/Story checks. No M03 source defect appeared. All M07 formula overflow checks passed after the M07 C patch; manual mobile review then reproduced cramped, partly obscured side-by-side M07 disk/sweep geometry on the 390x844 viewport.",
     "Implemented a model-local M07 portrait presentation layout that stacks the disk above the static-force sweep in the formula-safe region and shortens the mobile sweep caption. The bounds/fit regression passes locally; no physics, initial state, shared host, global CSS, or other model source changed.",
     "The run 47525201234 exact matrix stopped at the first M02 mobile direct-speech formula-scroll check because the audit compared hidden full-screen sliders with workbench slider values. Corrected the audit to compare controls visible in the current mode, and to assert the real wheel gesture moved the scroll container before recording the final-row screenshot. This check is local and awaits a public rerun.",
-    "M02 ACCEPTED on public Actions run 47534818025 at product 22c9aee5bc8d23e47f852c74ac250d22b79378e5: 7 test files/37 assertions, exact 6-preset × 3-mode × 5-viewport matrix (90 screenshots), six live playback/control audits, 49 visible formula-tail wheel checks with physical state and parameters unchanged, and six zoom/pan/reset invariance checks. Matrix artifact 15939206994 SHA256 6145b80adf02b57031e58dcf395ede638f2d4abe2c0e68e47d7f6936b9997603; M02-specific dynamic artifact 15938592573 SHA256 983216c3f94d31bbce401206f4c86c7260ef1fa60122f3feb1467828135ab9ed. Manual review passed M02 screenshot composition, force geometry, formula legibility, and fixed-support moment readout."
+    "M02 ACCEPTED on public Actions run 47534818025 at product 22c9aee5bc8d23e47f852c74ac250d22b79378e5: 7 test files/37 assertions, exact 6-preset × 3-mode × 5-viewport matrix (90 screenshots), six live playback/control audits, 49 visible formula-tail wheel checks with physical state and parameters unchanged, and six zoom/pan/reset invariance checks. Matrix artifact 15939206994 SHA256 6145b80adf02b57031e58dcf395ede638f2d4abe2c0e68e47d7f6936b9997603; M02-specific dynamic artifact 15938592573 SHA256 983216c3f94d31bbce401206f4c86c7260ef1fa60122f3feb1467828135ab9ed. Manual review passed M02 screenshot composition, force geometry, formula legibility, and fixed-support moment readout.",
+    "M03 ACCEPTED on public run 47538116413 at product 42ed20fb63b5e45cb4bbb102bb1292aaabd2e826. M03-specific matrix coverage is 20 screenshots per mode across four presets and five exact viewports; all four camera invariance checks preserve state/inputs; all four physical audits and 26 assertions pass. Artifact 15940656053 has two M07-only formula-scroll errors and zero M03 errors."
   ],
   "completed": [
     "Created the independent construction branch at the requested shared baseline.",
     "Migrated the C M02 and M07 formula-display source/test changes without importing unrelated branch changes. M02 is already pushed; this commit is the separate M07 model milestone.",
     "Passed all 87 model regression assertions and the public M02 dynamics plus all 10 M03/M07 physical-dynamics jobs in run 47525201234; the shared exact matrix still needs a rerun after its test-harness fix and M07 portrait layout change.",
-    "M02 accepted independently after run 47534818025; all 6 presets passed live dynamic/control checks and the full visual interaction matrix with initial physics state preserved."
+    "M02 accepted independently after run 47534818025; all 6 presets passed live dynamic/control checks and the full visual interaction matrix with initial physics state preserved.",
+    "M03 ACCEPTED on run 47538116413: four physical preset audits, 60 exact-matrix screenshots, four camera invariance checks, 26 M03 assertions, and manual phone review."
   ],
   "remaining": [
-    "Complete M03 mobile dual-rope Story label/title adjustment; run public build, regression, physical dynamics, and exact matrix, then record M03 acceptance.",
-    "Compact M07 static feasibility and critical-omega formulas to fit without host wheel capture; rerun the full public workflow and manually inspect final screenshot evidence.",
+    "Compact M07 critical-omega formulas, rerun the public workflow, and manually inspect the final screenshots.",
     "Write final reproducible Cloud Luna 3 evidence handoff and STOPPED root state; list any cloud-only work not performed."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Push the isolated M03 portrait-caption repair, validate it on the public runner, and record its evidence before the M07 formula-density repair."
+  "next_action": "Finish M07 compact-formula browser acceptance on the latest product source, inspect all assigned-model evidence, then write the final handoff and STOPPED state."
 }
