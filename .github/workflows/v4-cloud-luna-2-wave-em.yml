@@ -1,0 +1,64 @@
+name: Luna Cloud 2 · W01 W02 E07 E08
+
+on:
+  push:
+    branches: ['assist/v4-cloud-luna-2-wave-em']
+    paths:
+      - '.github/workflows/v4-cloud-luna-2-wave-em.yml'
+      - 'scripts/luna-cloud-2-*.mjs'
+      - 'simulations/wave-vibration-coupling/**'
+      - 'simulations/wave-2d-ripple-fdtd/**'
+      - 'simulations/em-ac-generator-rms/**'
+      - 'simulations/em-transformer-grid/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: luna-cloud-2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  model-acceptance:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-cloud-luna-2-wave-em'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install frozen workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install runner CJK font
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y fonts-noto-cjk
+          fc-match -f '%{family}\n' 'Noto Sans CJK SC'
+      - name: Install headless Chromium on the public runner
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run discovered model tests and verify each file result
+        run: node scripts/luna-cloud-2-run-tests.mjs
+      - name: Build exact /PhysForge/ web output
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Capture source-derived five-environment and interaction matrix
+        run: node scripts/luna-cloud-2-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: luna-cloud-2-${{ github.run_id }}-${{ github.sha }}
+          path: |
+            artifacts/luna-cloud-2-tests/
+            artifacts/luna-cloud-2-audit/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
