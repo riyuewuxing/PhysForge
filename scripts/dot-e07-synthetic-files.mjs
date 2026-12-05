@@ -11,7 +11,7 @@ const sha=b=>createHash('sha256').update(b).digest('hex'),file=n=>path.join(out,
 const shot=async(p,n)=>({n,sha:sha(await p.screenshot({path:file(n)}))});
 const settle=p=>p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
 const close=(x,y,e)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<e,x+' vs '+y);
-const volts=4*Math.PI,f=2,R=10,T=1/f,w=2*Math.PI*f;
+const volts=4*Math.PI,f=2,R=10,w=2*Math.PI*f;
 
 function expected(s,mode){
  const {t}=s,n=Math.floor(f*t),p=f*t-n,v=volts*Math.sin(w*t),sinInt=t/2-Math.sin(2*w*t)/(4*w);
