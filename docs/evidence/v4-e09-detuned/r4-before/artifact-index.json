@@ -1,0 +1,38 @@
+{
+  "status": "REAL_ORDINARY_NARROW_FORMULA_CLIPPING_ONLY",
+  "scope": "Original root proof had valid shared clocks and axes; this measure is the independent formula card overflow, not a failure of those checks.",
+  "source": "d517926bb278114170809f0f9e85ba781c89b53a",
+  "run": 47469390812,
+  "artifact": 15910942009,
+  "raw": {
+    "zipBytes": 954447,
+    "zipSha256": "b828583045958eb6ca5212f209178bc2f03806046a979151b0f38124da320c65",
+    "crcValid": true,
+    "members": {
+      "04-actual-separate-scales.png": {
+        "bytes": 470157,
+        "sha256": "1cf22b892ccdc0ae9e689cd221e885d86d012efa1e58d6918a1470d3519c963d",
+        "gitBlob": "0d73c765a23e2b18a4e795f34f5c2aa972f082d8"
+      },
+      "04-actual-shared-scales.png": {
+        "bytes": 467952,
+        "sha256": "76b5de017bea2cac21043c00f255f8d1be53a208567c4d13b2802ca83ad2f048",
+        "gitBlob": "b3fdde01fea5e00ade0e8cb075447cd40bf787cb"
+      },
+      "raw-same-raf.json": {
+        "bytes": 72776,
+        "sha256": "bff57dd9b936beaa722f17d6d9c2633b1881c9c05037ed59748f1ddfa5572654",
+        "gitBlob": "a00dd5eff547d7544111d30a39ce5338f28b14de"
+      },
+      "report.json": {
+        "bytes": 37357,
+        "sha256": "383313992f4e9c1cac3a42aaa09cb81a73bcb5ecfe53e847bb48ac5608c1650a",
+        "gitBlob": "39f8e4846969230b80a395a3411b225fd828e6fc"
+      }
+    }
+  },
+  "retained": [
+    "04-actual-separate-scales.png"
+  ],
+  "visualObservation": "Viewed native original region x960-1280 CSS px, y470-625. The KaTeX row visibly ends in 'ra'; the final d in rad meets the right overflow boundary and is not wholly visible."
+}
