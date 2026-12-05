@@ -1,0 +1,57 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-series-resonance-peak",
+  "productLocal": "0c7118fcc194d3a4aefad0a82abc74a34866ca4f",
+  "proofShared": "7e22af7eb1cca418ebd3c666ef681b05ee325a58",
+  "canonBase": "61400d369fcf954a55847d87ecfdb934c870a0d6",
+  "evidence": [
+    {
+      "run": 47109686651,
+      "id": 15721521100,
+      "scope": "old authentic 308 physical states spanning5.129s, valid late response only",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100"
+    },
+    {
+      "run": 47464004436,
+      "id": 15908508371,
+      "scope": "real motion/controls/Vectors+SVG; qualified localized existing Web path",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47464004436/artifacts/15908508371"
+    },
+    {
+      "run": 47464004436,
+      "id": 15907953814,
+      "scope": "true offline file/Step/Reset and actual non-steady early value vs reference",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47464004436/artifacts/15907953814"
+    },
+    {
+      "run": 47464686128,
+      "id": 15908183646,
+      "scope": "root combined shared 73 live exact clocks, distinct real A/V axes, native1024/UHD Story2",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47464686128/artifacts/15908183646"
+    },
+    {
+      "run": 47466996690,
+      "id": 15909833945,
+      "scope": "true final 1024 reference label has true ink clearance and strict neighbor-anchor negative control",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47466996690/artifacts/15909833945"
+    }
+  ],
+  "checks": {
+    "A": "Exact real frequency1/√LC gives net reactance about0 and analytic reference Z=R=2 Ω, phase0, peak5 A. Actual initial i=0 and at .100s ≈2.363A, not model-reference4.033A; archived late current tracks stable reference in stated window; transient pronounced separately.",
+    "B": "True 1024 second and UHD Story avoid title and UI. 20px wide direct type and true curve/ω0 alignment; final actual held reference only moved, now 17.887px clear of energy and 11.674px clear of XC; six exact neighbor anchors same (0,0).",
+    "C": "Actual sign of ΔX, the frequency marker and opposition of inductive/capacitive phasors distinguish steady theory from instantaneous readings. The real later |uL+uC| small is not asserted for t0.",
+    "D": "Native raw VP9 171 frames (paused portions not counted as motion); only 1.3246s actual changing time and 77 states newly witnessed, old real later window reused.",
+    "E": "Actual root composed logic fixes true 73 progressing readouts and chart with zero lag. Independently check physical/source/heat.",
+    "F": "Actual A/V both nonzero ticks with distinct native data (A ±5 and V ±10 around0); actual J/J shared scale retained. Real slider ω0→13.2 moves to +2.5424Ω net, actual independent visualization proves detuned reference.",
+    "G": "Actual offline HTML Step and Reset, zero HTTP; two layers, real frequencies and actual native print had matched physical labels. No separate lab or device conclusions."
+  },
+  "strictAfter": 131,
+  "notClaimed": [
+    "other RLC presets",
+    "whole app L3",
+    "hardware",
+    "BYOK",
+    "main merge/deploy"
+  ]
+}

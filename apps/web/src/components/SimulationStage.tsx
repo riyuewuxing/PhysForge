@@ -134,6 +134,11 @@ function isExactM11Damped(p:ParamRecord):boolean{
   return p.mode==='damped-free'&&p.lengthL===1&&p.gravityG===9.8&&p.massM===1&&
     p.initialAngleDeg===45&&p.dampingGamma===.25&&p.driveAccelAmp===0&&p.driveOmega===3;
 }
+function isExactE09SeriesPeak(p:ParamRecord):boolean{
+  return p.mode==='rlc-ac-resonance'&&p.inductanceH===.25&&p.capacitanceF===.1&&p.resistanceR===2&&
+    p.initialChargeC===0&&p.driveVoltAmpUm===10&&typeof p.driveOmega==='number'&&
+    Math.abs(p.driveOmega-1/Math.sqrt(.25*.1))<=1e-12;
+}
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
 
 function isM11StockComparisonBeat(
@@ -1799,7 +1804,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
        (lcBeat?.id==='rlc-overdamped-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.25&&
         pm.resistanceR===3&&pm.initialChargeC===.5)||
        (lcBeat?.id==='rlc-critical-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.25&&
-        pm.resistanceR===2&&pm.initialChargeC===.5))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
+        pm.resistanceR===2&&pm.initialChargeC===.5)||
+       (lcBeat?.id==='rlc-series-resonance-peak'&&isExactE09SeriesPeak(pm)))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const oldLcStockCamera=lcStockStoryCameraRef.current;
@@ -3782,7 +3788,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           ((pm.mode==='double-slit'&&pm.waveSpeed===2&&pm.wavelengthCells===10&&pm.slitSepCells===30)||
            (pm.mode==='obstacle-diffraction'&&pm.waveSpeed===1&&pm.wavelengthCells===12&&pm.slitSepCells===28))&&latestRef.current.scrubTime==null;
         const alignedDampedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Damped(pm)&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum) {
+        const alignedSeriesPeak=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(pm)&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
@@ -3856,8 +3863,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // The compact ideal LC charge/current example needs a readable
       // numerical scale on both true axes; uPlot's default 50px value
       // spacing leaves only zero in this shallow teaching dock.
-      const quantitativeLcPair = plugin.meta.id==='em-lc-rlc-oscillation'&&params.mode==='lc-undamped'&&splitScopeUnits&&
-        ((channelA==='chargeQ'&&channelB==='currentI')||(channelB==='chargeQ'&&channelA==='currentI'));
+      const stockSeriesPair = splitScopeUnits&&
+        ((channelA==='currentI'&&channelB==='uDriveV')||(channelB==='currentI'&&channelA==='uDriveV'))&&
+        plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(params);
+      const quantitativeLcPair = stockSeriesPair || (plugin.meta.id==='em-lc-rlc-oscillation'&&params.mode==='lc-undamped'&&splitScopeUnits&&
+        ((channelA==='chargeQ'&&channelB==='currentI')||(channelB==='chargeQ'&&channelA==='currentI')));
       const lcAxisSpacing = quantitativeLcPair ? {space:Math.max(16,axisPx+9)} : {};
 
       const opts: uPlot.Options = {
@@ -3998,7 +4008,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       plot?.destroy();
       uplotInstanceRef.current = null;
     };
-  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined]);
+  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(params)]);
 
   return (
     <div className="relative flex flex-1 min-h-0" data-b4-atwood-studio={atwoodStudio ? 'true' : undefined}>
