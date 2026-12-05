@@ -46,6 +46,32 @@ const layers={
 const sizes=[[1024,571,1],[1280,720,1],[1920,1080,1],[2560,1440,1],[3840,2160,1],[390,844,2]];
 const themes=['chalkboard','projector'];
 const [model,group]=process.argv.slice(2);
+const focused=process.env.CL4_FOCUS==='e01-tail';
+const focusCases=new Set([
+  "dipole-opposite-charges-1024x571-chalkboard",
+  "dipole-opposite-charges-390x844-projector",
+  "equal-same-sign-charges-1024x571-chalkboard",
+  "equal-same-sign-charges-1024x571-projector",
+  "equal-same-sign-charges-390x844-chalkboard",
+  "equal-same-sign-charges-390x844-projector",
+  "uniform-three-point-trisection-1024x571-chalkboard",
+  "uniform-three-point-trisection-1024x571-projector",
+  "uniform-three-point-trisection-390x844-chalkboard",
+  "uniform-reordered-potential-1024x571-chalkboard",
+  "uniform-reordered-potential-1024x571-projector",
+  "uniform-reordered-potential-390x844-chalkboard",
+  "uniform-equal-potential-1024x571-chalkboard",
+  "uniform-equal-potential-1024x571-projector",
+  "deflection-capacitor-tube-390x844-chalkboard",
+  "deflection-capacitor-tube-390x844-projector",
+  "deflection-plate-contact-390x844-chalkboard",
+  "deflection-plate-contact-390x844-projector",
+  "deflection-negative-charge-390x844-chalkboard",
+  "deflection-negative-charge-390x844-projector",
+  "deflection-neutral-390x844-chalkboard",
+  "deflection-neutral-390x844-projector"
+]);
+if(focused)assert.equal(model,E01,'focused exact E01 replay only');
 const inventory=modules[model];
 assert.ok(inventory&&['field','motion'].includes(group),'explicit E01/E02 group required');
 const selected=inventory.filter(x=>model===E01?(x.mode!=='tube')===(group==='field'):(x.mode!=='oil')===(group==='field'));
@@ -58,7 +84,7 @@ const rects=['right-control-panel','floating-scope-dock','fullscreen-title','ful
 const T=(page,id)=>page.getByTestId(id);
 const K=(page)=>T(page,'simulation-canvas');
 const report={schema:'pf-v4-night-cl4-probe/v1',repository:'riyuewuxing/PhysForge',product:PRODUCT,model,group,
-  auditSha:git(['rev-parse','HEAD']),runner:process.env.RUNNER_OS??null,runId:process.env.GITHUB_RUN_ID??null,
+  scope:focused?'only-previous-formula-scroll-observer-holds':'complete-model-evidence',auditSha:git(['rev-parse','HEAD']),runner:process.env.RUNNER_OS??null,runId:process.env.GITHUB_RUN_ID??null,
   runAttempt:process.env.GITHUB_RUN_ATTEMPT??null, rows:[],issues:[],
   boundaries:['Acts only on classroom simulations.','Rendered samples are not encoded video frame counts.',
     'Geometry is measured browser triage, not independent visual sign-off.','Physical devices, system-CJK independence, BYOK and L3 NOT_RUN.']};
@@ -349,6 +375,15 @@ async function measureFormula(p,loc,row,tag,{pointer=false}={}){
     });
     if(entry.scroll<=1||entry.bottom-entry.top<4)continue;
     await p.mouse.move(entry.right-9,(entry.top+entry.bottom)/2);
+    // Direct and generated Story can share the panel scroll position.
+    // The observer must demonstrate both directions, not require positive
+    // wheel travel from a card already at its legitimate bottom limit.
+    if(entry.at>1){
+      await p.mouse.wheel(0,-Math.max(300,entry.scroll+40));
+      await settle(p);
+    }
+    const from=await target.evaluate(e=>e.scrollTop);
+    check(row,'F/formula-scroll-start-unreachable',from<=2,{tag,entry,from});
     await p.mouse.wheel(0,Math.max(300,entry.scroll+40));
     await settle(p);
     const after=await target.evaluate(e=>{
@@ -357,8 +392,8 @@ async function measureFormula(p,loc,row,tag,{pointer=false}={}){
       return {scroll:e.scrollTop,max:e.scrollHeight-e.clientHeight,tail:b?{top:b.top,bottom:b.bottom}:null,
         visible:!!b&&b.top>=Math.max(0,h.top)-1&&b.bottom<=Math.min(innerHeight,h.bottom)+1};
     });
-    row.formulas[tag].wheels??=[];row.formulas[tag].wheels.push({entry,after});
-    check(row,'F/formula-scroll-unreachable',after.scroll>entry.at&&after.scroll>=after.max-2,{tag,entry,after});
+    row.formulas[tag].wheels??=[];row.formulas[tag].wheels.push({entry,from,after});
+    check(row,'F/formula-scroll-unreachable',after.scroll>from&&after.scroll>=after.max-2,{tag,entry,from,after});
     if(target!==loc)check(row,'F/formula-tail-clipped',after.visible,{tag,after});
   }
 }
@@ -409,7 +444,7 @@ async function matrixCase(spec,vp,theme){
   await withPage(spec.id+'-'+vp[0]+'x'+vp[1]+'-'+theme,vp,async(p,row)=>{
     const first=await openStock(p,spec,theme);
     row.theme=theme;
-    if(!spec.signed){
+    if(!spec.signed&&!focused){
       try{await measureFormula(p,T(p,'formula-card'),row,'workbench');}
       catch(e){issue(row,'F/workbench-formula-probe',String(e));}
       if(vp[0]<900)await T(p,'btn-close-parameter-panel').click();
@@ -692,6 +727,10 @@ try{
   const served=await startDistServer();origin=served.origin;server=served.server;
   browser=await launchBrowser();report.browser=browser.version();
   for(const spec of selected){
+    if(focused){
+      for(const vp of sizes)for(const theme of themes)if(focusCases.has(spec.id+'-'+vp[0]+'x'+vp[1]+'-'+theme))await matrixCase(spec,vp,theme);
+      continue;
+    }
     if(spec.signed){
       for(const [vp,theme] of [[sizes[0],'chalkboard'],[sizes[5],'projector']])await matrixCase(spec,vp,theme);
       continue;
@@ -704,7 +743,7 @@ try{
 finally{
   await browser?.close();
   if(server)await new Promise(r=>server.close(r));
-  const expected=selected.reduce((n,s)=>n+(s.signed?2:14),0);
+  const expected=focused?[...focusCases].filter(n=>selected.some(s=>n.startsWith(s.id+'-'))).length:selected.reduce((n,s)=>n+(s.signed?2:14),0);
   report.expectedRows=expected;
   if(report.rows.length!==expected)report.issues.push('Missing matrix rows: expected '+expected+'; observed '+report.rows.length);
   report.result=report.issues.length||report.rows.some(r=>r.result!=='SCOPED_PASS')?'HOLD':'SCOPED_AUTOMATED_PASS_NOT_STRICT';

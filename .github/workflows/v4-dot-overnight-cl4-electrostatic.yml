@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 env:
   CL4_MODEL: em-electrostatic-field
+  CL4_FOCUS: e01-tail
 jobs:
   native:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-dot-overnight-cl4-electrostatic'
@@ -59,7 +60,7 @@ jobs:
           install -D -m 0644 artifacts/cl4-runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
-          if [ "$AUDIT_GROUP" = motion ] || ! command -v google-chrome >/dev/null; then
+          if { [ "$AUDIT_GROUP" = motion ] && [ "$CL4_FOCUS" != e01-tail ]; } || ! command -v google-chrome >/dev/null; then
             pnpm exec playwright install chromium
           fi
           node --check scripts/v4-dot-overnight-cl4-electrostatic.mjs
@@ -68,7 +69,7 @@ jobs:
         timeout-minutes: 19
         run: node scripts/v4-dot-overnight-cl4-electrostatic.mjs "$CL4_MODEL" "$AUDIT_GROUP"
       - name: Exact candidate L1 targeted tests with discovery guard
-        if: "!cancelled() && (steps.audit.outcome == 'success' || steps.audit.outcome == 'failure') && matrix.group == 'field'"
+        if: "!cancelled() && (steps.audit.outcome == 'success' || steps.audit.outcome == 'failure') && matrix.group == 'field' && env.CL4_FOCUS == ''"
         timeout-minutes: 4
         shell: bash
         run: |
