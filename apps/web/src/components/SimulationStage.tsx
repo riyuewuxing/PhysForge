@@ -173,6 +173,10 @@ function isExactE09LosslessAtNatural(p:ParamRecord):boolean{
 }
 function isExactE09ZeroExcitation(p:ParamRecord):boolean{return p.driveVoltAmpUm===0&&isExactE09LosslessAtNatural(p);}
 function isExactE09LosslessPeak(p:ParamRecord):boolean{return p.driveVoltAmpUm===10&&isExactE09LosslessAtNatural(p);}
+function isExactE09LosslessDetunedDrive(p:ParamRecord):boolean{
+  return p.mode==='rlc-ac-resonance'&&p.inductanceH===.25&&p.capacitanceF===.1&&p.resistanceR===0&&
+    p.driveVoltAmpUm===10&&p.driveOmega===4;
+}
 function isExactM11Undamped(p:ParamRecord):boolean{
   return p.mode==='forced-resonance'&&p.lengthL===1&&p.gravityG===9&&p.massM===1&&p.initialAngleDeg===0&&
     p.dampingGamma===0&&p.driveAccelAmp===.8&&p.driveOmega===3;
@@ -1892,7 +1896,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
        (lcBeat?.id==='rlc-series-resonance-peak'&&isExactE09SeriesPeak(pm))||
        (lcBeat?.id==='rlc-detuned-driven'&&isExactE09DetunedDrive(pm))||
        (lcBeat?.id==='lc-zero-excitation'&&isExactE09ZeroExcitation(pm))||
-       (lcBeat?.id==='lc-lossless-resonance'&&isExactE09LosslessPeak(pm)))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
+       (lcBeat?.id==='lc-lossless-resonance'&&isExactE09LosslessPeak(pm))||
+       (lcBeat?.id==='lc-lossless-detuned'&&isExactE09LosslessDetunedDrive(pm)))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const oldLcStockCamera=lcStockStoryCameraRef.current;
@@ -3896,7 +3901,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedDampedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Damped(pm)&&latestRef.current.scrubTime==null;
         const alignedSeriesPeak=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(pm)&&latestRef.current.scrubTime==null;
         const alignedForcedPendulum=p.meta.id==='mech-shm-resonance'&&(isExactM11Forced(pm)||isExactM11Undamped(pm))&&latestRef.current.scrubTime==null;
-        const alignedDetunedDrive=p.meta.id==='em-lc-rlc-oscillation'&&(isExactE09DetunedDrive(pm)||isExactE09ZeroExcitation(pm)||isExactE09LosslessPeak(pm))&&latestRef.current.scrubTime==null;
+        const alignedDetunedDrive=p.meta.id==='em-lc-rlc-oscillation'&&(isExactE09DetunedDrive(pm)||isExactE09ZeroExcitation(pm)||isExactE09LosslessPeak(pm)||isExactE09LosslessDetunedDrive(pm))&&latestRef.current.scrubTime==null;
         if(alignedDetunedDrive||alignedForcedPendulum||alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
@@ -3983,7 +3988,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // spacing leaves only zero in this shallow teaching dock.
       const stockSeriesPair = splitScopeUnits&&
         ((channelA==='currentI'&&channelB==='uDriveV')||(channelB==='currentI'&&channelA==='uDriveV'))&&
-        plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params)||isExactE09LosslessPeak(params));
+        plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params)||isExactE09LosslessPeak(params)||isExactE09LosslessDetunedDrive(params));
       const quantitativeLcPair = stockSeriesPair || (plugin.meta.id==='em-lc-rlc-oscillation'&&params.mode==='lc-undamped'&&splitScopeUnits&&
         ((channelA==='chargeQ'&&channelB==='currentI')||(channelB==='chargeQ'&&channelA==='currentI')));
       const lcAxisSpacing = quantitativeLcPair||zeroSignedRails||zeroEnergyRail ? {space:Math.max(16,axisPx+9)} : {};
@@ -4131,7 +4136,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       plot?.destroy();
       uplotInstanceRef.current = null;
     };
-  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params)||isExactE09LosslessPeak(params)),plugin.meta.id==='wave-vibration-coupling'&&(stockInterferenceBeat(params)==='interference-anti-phase-misconception'||stockStandingBeat(params)==='standing-wave-node'),plugin.meta.id==='wave-vibration-coupling'&&stockStandingBeat(params),plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09ZeroExcitation(params)]);
+  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params)||isExactE09LosslessPeak(params)||isExactE09LosslessDetunedDrive(params)),plugin.meta.id==='wave-vibration-coupling'&&(stockInterferenceBeat(params)==='interference-anti-phase-misconception'||stockStandingBeat(params)==='standing-wave-node'),plugin.meta.id==='wave-vibration-coupling'&&stockStandingBeat(params),plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09ZeroExcitation(params)]);
 
   return (
     <div className="relative flex flex-1 min-h-0" data-b4-atwood-studio={atwoodStudio ? 'true' : undefined}>
