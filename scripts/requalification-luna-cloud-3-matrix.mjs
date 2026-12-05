@@ -164,7 +164,31 @@ const formulaTailScrollCandidate = (page, hostTestId) => page.evaluate((testId) 
         const direction = clippedBottom ? 1 : -1;
         const maxScroll = element.scrollHeight - element.clientHeight;
         const canScroll = direction > 0 ? element.scrollTop < maxScroll - .5 : element.scrollTop > .5;
-        if (canScroll && !element.dataset.luna3ScrollRef) {
+        // A nested scrollport can itself sit below the visible edge of the
+        // presentation panel. A wheel gesture cannot reach that element yet;
+        // scroll the first visible outer panel, then re-evaluate the inner one.
+        let visibleTop = Math.max(0, rect.top), visibleBottom = Math.min(innerHeight, rect.bottom);
+        let visibleLeft = Math.max(0, rect.left), visibleRight = Math.min(innerWidth, rect.right);
+        let clipper = element.parentElement;
+        while (clipper && clipper !== document.documentElement) {
+          const clipStyle = getComputedStyle(clipper);
+          const clipRect = clipper.getBoundingClientRect();
+          if (/auto|scroll|hidden|clip/.test(clipStyle.overflowY)) {
+            visibleTop = Math.max(visibleTop, clipRect.top);
+            visibleBottom = Math.min(visibleBottom, clipRect.bottom);
+          }
+          if (/auto|scroll|hidden|clip/.test(clipStyle.overflowX)) {
+            visibleLeft = Math.max(visibleLeft, clipRect.left);
+            visibleRight = Math.min(visibleRight, clipRect.right);
+          }
+          clipper = clipper.parentElement;
+        }
+        const pointerX = (visibleLeft + visibleRight) / 2;
+        const pointerY = (visibleTop + visibleBottom) / 2;
+        const hit = visibleBottom > visibleTop && visibleRight > visibleLeft
+          ? document.elementFromPoint(pointerX, pointerY) : null;
+        const canReceiveWheel = Boolean(hit && (hit === element || element.contains(hit)));
+        if (canScroll && canReceiveWheel && !element.dataset.luna3ScrollRef) {
           const ordinal = document.querySelectorAll('[data-luna3-scroll-ref]').length;
           element.dataset.luna3ScrollRef = `${testId}-scroll-${ordinal}`;
         }
@@ -172,10 +196,13 @@ const formulaTailScrollCandidate = (page, hostTestId) => page.evaluate((testId) 
           elementTestId: element.dataset.testid ?? null, scrollRef: canScroll ? element.dataset.luna3ScrollRef : null,
           initialScrollTop: element.scrollTop, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight,
           left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom,
+          pointerX, pointerY, canReceiveWheel,
           inkTop, inkBottom, rowText: ink.textContent ?? row.textContent?.trim() ?? '',
           direction, wheelDelta: clippedBottom ? inkBottom - rect.bottom + 4 : inkTop - rect.top - 4
         };
-        return canScroll ? candidate : { ...candidate, blocked: true };
+        if (canScroll && canReceiveWheel) return candidate;
+        if (canScroll) { element = element.parentElement; continue; }
+        return { ...candidate, blocked: true };
       }
     }
     element = element.parentElement;
@@ -202,8 +229,8 @@ const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTe
   for (let attempt = 0; current && attempt < 4; attempt++) {
     assert.equal(current.blocked, undefined,
       `${model.code}/${preset}/${mode} final formula row cannot be exposed by its nearest scrollport: ${JSON.stringify(current)}`);
-    const pointerX = Math.min(Math.max(hostBox.x + hostBox.width / 2, current.left + 8), current.right - 8);
-    const pointerY = Math.max(8, Math.min((current.top + current.bottom) / 2, viewport.height - 8));
+    const pointerX = Math.max(8, Math.min(current.pointerX, viewport.width - 8));
+    const pointerY = Math.max(8, Math.min(current.pointerY, viewport.height - 8));
     await page.mouse.move(pointerX, pointerY);
     await page.mouse.wheel(0, current.direction * Math.max(4, Math.ceil(Math.abs(current.wheelDelta))));
     await settle(page);
