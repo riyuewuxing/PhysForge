@@ -157,6 +157,10 @@ function isExactE09DetunedDrive(p:ParamRecord):boolean{
   return p.mode==='rlc-ac-resonance'&&p.inductanceH===.25&&p.capacitanceF===.1&&p.resistanceR===.8&&
     p.driveVoltAmpUm===10&&p.driveOmega===4;
 }
+function isExactM11Undamped(p:ParamRecord):boolean{
+  return p.mode==='forced-resonance'&&p.lengthL===1&&p.gravityG===9&&p.massM===1&&p.initialAngleDeg===0&&
+    p.dampingGamma===0&&p.driveAccelAmp===.8&&p.driveOmega===3;
+}
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
 
 function isM11StockComparisonBeat(
@@ -1169,8 +1173,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const m11Beat = m11Deck && m11Deck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
     const m11DampedStory=m11Beat?.id==='damped-phase-spiral'&&m11Deck?.id===M11_STOCK_STORY&&
       m11Beat.simAction==='reset-pause'&&!m11Beat.camera&&isExactM11Damped(pm);
-    const m11ForcedStory=m11Beat?.id==='forced-resonance-peak'&&m11Deck?.id===M11_STOCK_STORY&&
-      m11Beat.simAction==='reset-pause'&&!m11Beat.camera&&isExactM11Forced(pm);
+    const m11ForcedStory=m11Deck?.id===M11_STOCK_STORY&&m11Beat!=null&&
+      ((m11Beat.id==='forced-resonance-peak'&&isExactM11Forced(pm))||
+       (m11Beat.id==='undamped-resonance'&&isExactM11Undamped(pm)))&&
+      m11Beat.simAction==='reset-pause'&&!m11Beat.camera;
     const m11StockView = m11Deck && m11Beat &&
       (m11DampedStory||m11ForcedStory||(pm.mode==='pendulum-compare'&&isM11StockComparisonBeat(m11Deck,m11Beat,p.presets)))&&
       latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' && scrub === null &&
@@ -2726,7 +2732,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       } else if(p.meta.id==='mech-conical-turntable'&&showFbd&&!masked){
         (p as unknown as TurntableStagePlugin).renderTurntableCanvas(ctx,drawState as ConicalTurntableState,pm as ConicalTurntableParams,{...vp,theme:currentTheme,...(m07HandleLayout>1?{hostLabelObstacles}:{})},layerSet,true,showFbdComp);
       } else {
-        const m11ForcedGroundTheoryCard=p.meta.id==='mech-shm-resonance'&&isExactM11Forced(pm)&&
+        const m11ForcedGroundTheoryCard=p.meta.id==='mech-shm-resonance'&&(isExactM11Forced(pm)||isExactM11Undamped(pm))&&
           !latestRef.current.presentationMode&&!requestedStoryDeckRef.current&&
           latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&
           !masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'&&!dragModeRef.current;
@@ -3824,7 +3830,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
            (pm.mode==='obstacle-diffraction'&&pm.waveSpeed===1&&pm.wavelengthCells===12&&pm.slitSepCells===28))&&latestRef.current.scrubTime==null;
         const alignedDampedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Damped(pm)&&latestRef.current.scrubTime==null;
         const alignedSeriesPeak=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(pm)&&latestRef.current.scrubTime==null;
-        const alignedForcedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Forced(pm)&&latestRef.current.scrubTime==null;
+        const alignedForcedPendulum=p.meta.id==='mech-shm-resonance'&&(isExactM11Forced(pm)||isExactM11Undamped(pm))&&latestRef.current.scrubTime==null;
         const alignedDetunedDrive=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09DetunedDrive(pm)&&latestRef.current.scrubTime==null;
         if(alignedDetunedDrive||alignedForcedPendulum||alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
           const previous=snapshotsRef.current.at(-1);
