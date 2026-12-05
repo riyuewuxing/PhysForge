@@ -1,0 +1,61 @@
+name: V4 W02 stock double-slit actual finite receiver diagnostic
+on:
+  push:
+    branches: ['cloud/v4-dot-w02-double-slit-layout']
+    paths: ['.github/workflows/v4-w02-double-slit-layout.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  w02-double-slit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Validate the unchanged W02 solver
+        run: pnpm exec vitest run simulations/wave-2d-ripple-fdtd
+      - name: Build the isolated exact Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Observe the actual stock first Story, UHD and finite Web receiver once
+        run: |
+          node --check scripts/dot-w02-double-slit-layout.mjs
+          node scripts/dot-w02-double-slit-layout.mjs
+      - name: Read actual disjoint late receiver intervals, not old early windows
+        if: success() || failure()
+        run: |
+          node --check scripts/dot-w02-double-slit-late-exact.mjs
+          node scripts/dot-w02-double-slit-late-exact.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w02-double-slit-layout
+          path: |
+            artifacts/v4-w02-double-slit-layout/
+            artifacts/v4-w02-double-slit-late/
+          if-no-files-found: warn
+          retention-days: 30
