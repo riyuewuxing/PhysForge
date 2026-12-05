@@ -5,7 +5,129 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { startDistServer, launchBrowser } from './visual-audit.mjs';
 
+const BATCH_A_MODELS = [
+  {
+    "code": "M01",
+    "id": "mech-kinematics-chase",
+    "presets": [
+      "brake-safe-margin",
+      "catchup-acceleration",
+      "both-braking-lock"
+    ],
+    "snapshot": "chaseRendered",
+    "clock": "t"
+  },
+  {
+    "code": "M10",
+    "id": "astro-orbital-mechanics",
+    "presets": [
+      "kepler-ellipse-second-law",
+      "hohmann-geo-transfer",
+      "solar-escape-velocity",
+      "binary-lagrange-roche"
+    ],
+    "snapshot": "m10Rendered",
+    "clock": "tSim"
+  },
+  {
+    "code": "M11",
+    "id": "mech-shm-resonance",
+    "presets": [
+      "small-angle-pendulum-reference",
+      "large-angle-nonisochronous",
+      "damped-phase-spiral",
+      "forced-resonance-peak",
+      "zero-angle-equilibrium",
+      "undamped-resonance"
+    ],
+    "snapshot": "shmRendered",
+    "clock": "t"
+  },
+  {
+    "code": "E02",
+    "id": "em-capacitor-millikan",
+    "presets": [
+      "open-switch-distance-invariant",
+      "closed-switch-const-u",
+      "millikan-oil-drop-balance",
+      "top-plate-grounded-potential",
+      "millikan-free-fall",
+      "millikan-rise-contact",
+      "capacitor-reversed-polarity",
+      "capacitor-reference-double-gap"
+    ],
+    "snapshot": "capacitorRendered",
+    "clock": "t",
+    "staticPresets": [
+      "open-switch-distance-invariant",
+      "closed-switch-const-u",
+      "top-plate-grounded-potential",
+      "capacitor-reversed-polarity",
+      "capacitor-reference-double-gap"
+    ]
+  },
+  {
+    "code": "E09",
+    "id": "em-lc-rlc-oscillation",
+    "presets": [
+      "lc-free-energy-exchange",
+      "rlc-series-resonance-peak",
+      "rlc-damped-decay",
+      "rlc-critical-decay",
+      "rlc-overdamped-decay",
+      "rlc-detuned-driven",
+      "lc-lossless-resonance",
+      "lc-lossless-detuned",
+      "lc-zero-excitation"
+    ],
+    "snapshot": "lcRendered",
+    "clock": "t"
+  },
+  {
+    "code": "S02",
+    "id": "stse-em-devices-suite",
+    "presets": [
+      "cyclotron-classic-vs-rel",
+      "hall-electron-vs-hole",
+      "mhd-peak-power",
+      "velocity-selector-spectrometer",
+      "cyclotron-gap-classroom",
+      "flowmeter-open-circuit"
+    ],
+    "snapshot": "deviceRendered",
+    "clock": "demoTime"
+  },
+  {
+    "code": "S04",
+    "id": "stse-gravity-assist-rendezvous",
+    "presets": [
+      "slingshot-trailing-speedup",
+      "slingshot-leading-braking",
+      "rendezvous-prograde-paradox"
+    ],
+    "snapshot": "orbitCompareRendered",
+    "clock": "outerTime"
+  },
+  {
+    "code": "N03",
+    "id": "modern-nuclear-recoil-decay",
+    "presets": [
+      "cloud-chamber-alpha-external",
+      "cloud-chamber-beta-internal",
+      "half-life-mc-ensemble",
+      "chain-fission-control-rod"
+    ],
+    "snapshot": "nuclearRendered",
+    "clock": "outerTime",
+    "staticPresets": [
+      "cloud-chamber-alpha-external",
+      "cloud-chamber-beta-internal",
+      "chain-fission-control-rod"
+    ]
+  }
+];
 const TARGET_MODELS = [
+  ...BATCH_A_MODELS,
   { id: 'builder-custom-ode-lab', code: 'B5', presets: ['harmonic-undamped', 'nonlinear-duffing-expr', 'kepler-elliptical-orbit', 'lagrangian-driven-pendulum'], evolving: true },
   { id: 'comp-chaos-normal-coriolis', code: 'C02', presets: ['chaos-double-pendulum', 'coupled-normal-modes-beat', 'coriolis-rotating-disk'], evolving: true },
   { id: 'comp-relativity-quantum-tunneling', code: 'C03', presets: ['tdse-sub-barrier-tunneling', 'tdse-double-barrier-resonance', 'minkowski-lorentz-twins'], evolving: true },
@@ -191,6 +313,27 @@ function verifyMeasuredLane(frame, model, automatic=true) {
   return d;
 }
 
+// Exact model-specific rendered snapshots, not a sleep or UI timer proxy.
+function batchAFrame(frame,model){
+  const d=JSON.parse(frame.geom.dataset[model.snapshot]??'null');
+  assert.ok(d&&Number.isFinite(d[model.clock]),'missing '+model.snapshot+' clock');
+  return {time:d[model.clock],state:d};
+}
+async function batchAPlay(page,row,model){
+  const play=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
+  await play.waitFor({state:'visible'});
+  assert.equal(await play.getAttribute('aria-label'),'运行');
+  assert.ok(await play.isEnabled(),'applicable evolving preset must permit playback');
+  const start=row.batchAFullscreen.time;
+  await play.click();
+  await page.waitForFunction(({snapshot,clock,start,code})=>{
+    const d=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[snapshot]??'null');
+    return d&&Number.isFinite(d[clock])&&(d[clock]>start+.02||(code==='E02'&&d.terminal===1&&d[clock]>start));
+  },{snapshot:model.snapshot,clock:model.clock,start,code:model.code},{timeout:12000});
+  // Terminal oil-drop events legitimately auto-pause before the usual interval.
+  if(await play.getAttribute('aria-label')==='暂停')await play.click();
+  await page.waitForFunction(()=>document.querySelector('[data-testid="fullscreen-controls"] [data-testid="btn-play-pause"]')?.getAttribute('aria-label')==='运行');
+}
 let browser, server;
 try {
   const served = await startDistServer();
@@ -201,6 +344,9 @@ try {
     : TARGET_MODELS;
 
   const activeViewports = vpFilter ? VIEWPORTS.filter((v) => vpFilter.includes(v.tag)) : VIEWPORTS;
+  assert.ok(models.length&&activeViewports.length,'empty model/viewport selection');
+  if(modelFilter)assert.ok(modelFilter.every(id=>models.some(m=>m.code===id||m.id===id)),'unknown requested model');
+  report.expectedRows=models.reduce((n,m)=>n+(fullPresets?m.presets.length:1)*activeViewports.length,0);
   for (const mod of models) {
     const presetList = fullPresets ? mod.presets : [mod.presets[0]];
     for (const presetId of presetList) {
@@ -245,8 +391,22 @@ try {
           if(vp.width<900)await page.getByTestId('btn-close-parameter-panel').click();
           const basePrefix = `${mod.code}_${presetId}_${vp.tag}`;
           row.frames.studio = await captureFrame(page, `${basePrefix}__studio`, vp.theme);
-          const measured=['C02','C03'].includes(mod.code);
+          const measured=['B5','C02','C03'].includes(mod.code);
           if(measured)row.measuredStudio=verifyMeasuredLane(row.frames.studio,mod.id);
+          const batchA=Boolean(mod.snapshot);
+          if(batchA){
+            row.batchAStudio=batchAFrame(row.frames.studio,mod);
+            assert.equal(row.batchAStudio.time,0,'selected preset is not at initial time');
+            row.batchAStatic=mod.staticPresets?.includes(presetId)??false;
+          }
+          if(mod.code==='B5'){
+            const v=JSON.parse(row.frames.studio.geom.dataset.odeView);
+            assert.ok(v.ordinateScale>0&&Number.isFinite(v.ordinateScale));
+            if(presetId==='harmonic-undamped'){
+              assert.equal(v.ordinateScale,4);
+              assert.ok(Math.abs((v.chartBounds.maxX-v.chartBounds.minX)/(v.chartBounds.maxY-v.chartBounds.minY)-1)<1e-9);
+            }else if(presetId==='kepler-elliptical-orbit')assert.equal(v.ordinateScale,1);
+          }
 
           if (vp.tag === '1920x1080' && presetId === mod.presets[0]) {
             const canvasBox = row.frames.studio.geom.canvas;
@@ -276,7 +436,7 @@ try {
 
           if (true) {
             const fsBtn = page.getByTestId('btn-fullscreen-speech');
-            if(measured)await fsBtn.waitFor({state:'visible'});
+            if(measured||batchA)await fsBtn.waitFor({state:'visible'});
             if (await fsBtn.isVisible()) {
               await fsBtn.click();
               await page.getByTestId('btn-exit-fullscreen-speech').waitFor({ state: 'visible' });
@@ -284,8 +444,21 @@ try {
               if(measured){
                 row.measuredFullscreen=verifyMeasuredLane(row.frames.fullscreen,mod.id);
                 assert.equal(row.measuredFullscreen.t,row.measuredStudio.t,'fullscreen changed paused physical time');
+                if(mod.code==='B5')assert.deepEqual(row.measuredFullscreen.physics,row.measuredStudio.physics);
               }
-              if(measured&&vp.tag==='1920x1080'&&row.measuredFullscreen.mode!=='minkowski-relativity'){
+              if(batchA){
+                row.batchAFullscreen=batchAFrame(row.frames.fullscreen,mod);
+                assert.equal(row.batchAFullscreen.time,row.batchAStudio.time,'fullscreen reset physical/demo clock');
+              }
+              if(batchA&&!row.batchAStatic&&vp.tag==='1920x1080'){
+                await batchAPlay(page,row,mod);
+                row.frames.fullscreenLate=await captureFrame(page,`${basePrefix}__fullscreen_late`,vp.theme);
+                row.batchALate=batchAFrame(row.frames.fullscreenLate,mod);
+                assert.ok(row.batchALate.time>row.batchAFullscreen.time,'rendered clock did not advance');
+                await page.waitForTimeout(180);
+                const paused=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-'+mod.snapshot.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())));
+                assert.equal(paused[mod.clock],row.batchALate.time,'rendered clock advanced while paused');
+              }else if(measured&&vp.tag==='1920x1080'&&row.measuredFullscreen.mode!=='minkowski-relativity'){
                 const playBtn=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
                 await playBtn.waitFor({state:'visible'});assert.ok(await playBtn.isEnabled(),'dynamic preset play disabled');
                 await playBtn.click();
@@ -307,10 +480,16 @@ try {
                 }
               }
               await page.getByTestId('btn-exit-fullscreen-speech').click();
+              if(batchA){
+                row.frames.studioReturn=await captureFrame(page,`${basePrefix}__studio_return`,vp.theme);
+                row.batchAReturn=batchAFrame(row.frames.studioReturn,mod);
+                assert.equal(row.batchAReturn.time,(row.batchALate??row.batchAFullscreen).time,'return reset rendered clock');
+              }
               if(measured){
                 row.frames.studioReturn=await captureFrame(page,`${basePrefix}__studio_return`,vp.theme);
                 row.measuredReturn=verifyMeasuredLane(row.frames.studioReturn,mod.id);
                 assert.equal(row.measuredReturn.t,(row.measuredLate??row.measuredFullscreen).t,'exit fullscreen changed paused physical time');
+                if(mod.code==='B5')assert.deepEqual(row.measuredReturn.physics,(row.measuredLate??row.measuredFullscreen).physics);
               }
             }
           }
@@ -338,6 +517,8 @@ try {
   if (server) await new Promise((r) => server.close(r));
   writeReport();
 }
+if(report.rows.length!==report.expectedRows)report.errors.push('row count mismatch '+report.rows.length+'/'+report.expectedRows);
+writeReport();
 if (report.errors.length || report.rows.some((r) => r.issues.length > 0)) {
   process.exitCode = 1;
 }

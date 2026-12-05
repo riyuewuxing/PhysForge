@@ -8,3 +8,5 @@
 - 在线/离线共享模式展示字段与真实通道；自定义输入显式应用，不按键自动运行，不被枚举回退替换。任意表达式的量纲由建模者负责。相图坐标是 x-v 或 θ-ω，禁止把速度坐标当作实际空间力的纵坐标；初值手柄与相点重合，只在初始态可编辑。轨道核心、相图坐标标注与 DiagramIR 一致。
 
 - 有限核心近点步长上限为 min(1/240, 0.005 sqrt(R³/μ))，参数固定时子步规则确定；零角动量穿核 1 秒、μ=1/6/40 的能量偏差测试阈值 1e-4。该有限范围测试不构成对任意轨迹的精度保证。
+
+- V4 B5 display contract: chart ordinate is v/f or ω/f with fixed positive f=√(k/m) for scalar templates (display reference only for arbitrary expressions), f=√(g/L) for pendulum, and f=1 for Kepler. Raw state, telemetry and integrator are unchanged; numeric ticks retain actual velocity/angular-velocity units. Initial-condition handle inverts this transform; DiagramIR applies the same chart transform and original-unit ticks. Kepler x-y coordinates, core radius and force geometry remain isotropic.

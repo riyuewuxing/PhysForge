@@ -20,7 +20,7 @@ export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanPara
   const px=mapper.toX,py=mapper.toY,top=py(d),bottom=py(-d),plateHeight=Math.max(7,mapper.len(.065));
   // A large classroom view has spare physical space for readable text.
   // Do not change the already verified desktop span or the unrelated experiments.
-  const boost=(isOpenDistanceStudy(p)||isClosedVoltageStudy(p))?Math.max(0,Math.min(9,Math.round(30*(classroomMarkScale(v.width,v.height)-1.26)))):0;
+  const boost=(isOpenDistanceStudy(p)||isClosedVoltageStudy(p)||p.oilDropEnabled||p.groundMode==='top')?Math.max(0,Math.min(9,Math.round(30*(classroomMarkScale(v.width,v.height)-1.26)))):0;
   const FONT=(13+boost)+'px sans-serif',BOLD='bold '+FONT;
   const glyphFont='bold '+(12+boost)+'px sans-serif',meterValueFont='bold '+(12+boost)+'px monospace';
   const labelHalfHeight=9+Math.ceil(boost*.6),firstRow=15+Math.ceil(boost/2);

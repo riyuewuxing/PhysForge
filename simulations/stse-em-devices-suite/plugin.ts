@@ -3,7 +3,7 @@ import { flightReadout } from './particleFlight.js';
 import { cyclotronReadout, cyclotronHistory, CYCL_DISPLAY_RADIUS } from './cyclotronFlight.js';
 import { deviceDiagramPoint, getDeviceSchematic, deeOutline, deviceCueColor } from './deviceGeometry.js';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { emDevicesPresets } from './presets.js';
 import {
   checkInvariants,
@@ -398,6 +398,33 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
     }
   }
 ];
+function computeS02DefaultView(params: EmDevicesParams, viewport: { width: number; height: number }) {
+  const w = Math.max(1, viewport.width);
+  const h = Math.max(1, viewport.height);
+  const base = Math.max(1, 0.24 * Math.min(w, h));
+  const availW = 0.62 * w;
+  const availH = 0.62 * h;
+  const bounds = params.device === 'cyclotron'
+    ? { minX: -1.45, maxX: 1.48, minY: -1.22, maxY: 1.32 }
+    : params.device === 'mass-spectrometer'
+      ? { minX: -1.52, maxX: 1.48, minY: -1.25, maxY: 0.72 }
+      : { minX: -1.78, maxX: 1.48, minY: -1.28, maxY: 1.44 };
+  const ppm = Math.max(
+    0.55 * base,
+    Math.min(1.65 * base, Math.min(availW / (bounds.maxX - bounds.minX), availH / (bounds.maxY - bounds.minY)))
+  );
+  const scale = ppm / base;
+  const cxScreen = 0.42 * w;
+  const cyScreen = 0.48 * h;
+  const cxWorld = 0.5 * (bounds.minX + bounds.maxX);
+  const cyWorld = 0.5 * (bounds.minY + bounds.maxY);
+  return {
+    scale,
+    offsetRatioX: (cxScreen - 0.45 * w - cxWorld * ppm) / w,
+    offsetRatioY: (cyScreen - 0.5 * h + cyWorld * ppm) / h
+  };
+}
+
 export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmDevicesParams, EmDevicesState>({
   meta: {
     id: 'stse-em-devices-suite',
@@ -408,6 +435,11 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     version: '2.0.0'
   },
   renderMode: 'hybrid',
+  defaultView: {
+    scale: (p, v) => computeS02DefaultView(p, v).scale,
+    offsetRatioX: (p, v) => computeS02DefaultView(p, v).offsetRatioX,
+    offsetRatioY: (p, v) => computeS02DefaultView(p, v).offsetRatioY
+  },
   paramSchema,
   presets: emDevicesPresets,
   engine: {
@@ -475,6 +507,12 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     if (!activeLayers.has('main')) return;
     ctx.save();
     const m = createWorldMapper(viewport);
+    const mark = classroomMarkScale(viewport.width, viewport.height);
+    const strokeScale = Math.max(1, mark * 0.85);
+    const bodyPx = Math.round(12 * mark);
+    const terminalPx = Math.round(14 * mark);
+    const summaryPx = Math.round(14 * mark);
+    const subPx = Math.round(11.5 * mark);
     const diagram = getDeviceSchematic(params.device,params);
     // Presentation palette is local to Canvas; keep the chalkboard, 3D and
     // exported diagram's semantic colors and geometry unchanged.
@@ -488,7 +526,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     } as const;
 
     ctx.strokeStyle = projector ? '#64748b' : 'rgba(148,163,184,0.35)';
-    ctx.lineWidth = 1;
+    ctx.lineWidth = strokeScale;
     const bRailTop = m.toScreen(1.28, 0.6);
     const bRailBottom = m.toScreen(1.28, -0.6);
     const eRailTop = m.toScreen(-1.65, 0.6);
@@ -503,7 +541,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     for (const part of diagram.parts) {
       ctx.strokeStyle = part.material==='copper'?(projector?'#b45309':'#d97706'):part.material==='glass'?(projector?'#475569':'#64748b'):(projector?'#475569':'#94a3b8');
       ctx.fillStyle = part.material==='copper'?'rgba(217,119,6,0.18)':part.material==='glass'?'rgba(56,189,248,0.035)':'rgba(148,163,184,0.12)';
-      ctx.lineWidth=2;
+      ctx.lineWidth=2*strokeScale;
       ctx.beginPath();
       if (part.kind==='dee') {
         deeOutline(part).forEach((p,i)=>{const q=m.toScreen(p.x,p.y);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});
@@ -515,38 +553,38 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       ctx.fill();ctx.stroke();
     }
     for (const field of diagram.fields) {
-      const point=m.toScreen(field.x,field.y),radius=Math.max(3,m.len(0.045));
-      ctx.strokeStyle=magnetic;ctx.fillStyle=magnetic;ctx.lineWidth=1.25;
+      const point=m.toScreen(field.x,field.y),radius=Math.max(3*mark,m.len(0.045));
+      ctx.strokeStyle=magnetic;ctx.fillStyle=magnetic;ctx.lineWidth=1.25*strokeScale;
       ctx.beginPath();ctx.arc(point.x,point.y,radius,0,Math.PI*2);ctx.stroke();
-      ctx.beginPath();ctx.arc(point.x,point.y,1.5,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(point.x,point.y,1.5*mark,0,Math.PI*2);ctx.fill();
     }
     for (const cue of diagram.cues) {
       const a=m.toScreen(cue.x,cue.y),b=m.toScreen(cue.x+cue.dx,cue.y+cue.dy);
-      const angle=Math.atan2(b.y-a.y,b.x-a.x),size=8;
-      ctx.strokeStyle=projector?projectorCueColors[cue.kind]:deviceCueColor(cue.kind);ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2;
+      const angle=Math.atan2(b.y-a.y,b.x-a.x),size=8*strokeScale;
+      ctx.strokeStyle=projector?projectorCueColors[cue.kind]:deviceCueColor(cue.kind);ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2*strokeScale;
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
       ctx.moveTo(b.x-size*Math.cos(angle-.45),b.y-size*Math.sin(angle-.45));ctx.lineTo(b.x,b.y);
       ctx.lineTo(b.x-size*Math.cos(angle+.45),b.y-size*Math.sin(angle+.45));ctx.stroke();
-      ctx.font='600 12px system-ui, sans-serif';
+      ctx.font=`600 ${bodyPx}px system-ui, sans-serif`;
       // The MHD current arrow sits immediately below the presentation readout.
       // Label its right end instead of painting into the readout's second line.
       if(cue.id==='mhd-load-current'){
-        ctx.fillText(cue.label,Math.max(a.x,b.x)+8,(a.y+b.y)/2+4);
+        ctx.fillText(cue.label,Math.max(a.x,b.x)+8*mark,(a.y+b.y)/2+4*mark);
       }else{
-        ctx.fillText(cue.label,(a.x+b.x)/2+6,(a.y+b.y)/2-8);
+        ctx.fillText(cue.label,(a.x+b.x)/2+6*mark,(a.y+b.y)/2-8*mark);
       }
     }
-    ctx.fillStyle=annotation;ctx.font='12px system-ui, sans-serif';ctx.textAlign='center';
+    ctx.fillStyle=annotation;ctx.font=`${bodyPx}px system-ui, sans-serif`;ctx.textAlign='center';
     for (const label of diagram.labels) {
       const p=m.toScreen(label.x,label.y);
       const terminal=/^(上|下) /.test(label.text);
       ctx.fillStyle=terminal?(projector?'#0f172a':'#f8fafc'):annotation;
-      ctx.font=terminal?'bold 14px system-ui, sans-serif':'12px system-ui, sans-serif';
+      ctx.font=terminal?`bold ${terminalPx}px system-ui, sans-serif`:`${bodyPx}px system-ui, sans-serif`;
       let baseline=p.y;
       // Keep the cyclotron hardware caption separate from the two live readout lines.
       // This is a Canvas-only placement; the shared 3D/export geometry stays unchanged.
       if(params.device==='cyclotron'&&label.text.startsWith('D 形盒')&&viewport.presentationReadoutArea){
-        baseline=Math.max(baseline,viewport.presentationReadoutArea.top+48);
+        baseline=Math.max(baseline,viewport.presentationReadoutArea.top+summaryPx+subPx+22);
       }
       if(params.device==='mhd-generator'&&label.text.startsWith('下 ')){
         // Clear the actual lower electrode and its conductor, in CSS pixels.
@@ -554,7 +592,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         const electrode=diagram.parts.find(part=>part.id==='mhd-electrode-lower');
         if(electrode){
           const edge=m.toScreen(label.x,electrode.y-electrode.height/2).y;
-          baseline=edge+ctx.measureText(label.text).actualBoundingBoxAscent+4;
+          baseline=edge+ctx.measureText(label.text).actualBoundingBoxAscent+4*mark;
         }
       }
       ctx.fillText(label.text,p.x,baseline);
@@ -565,21 +603,21 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     if(state.cyclotron){
       const sign=Math.sign(state.cyclotron.rfVoltageV),a=m.toScreen(-0.25-sign*0.14,CYCL_DISPLAY_RADIUS+0.12),b=m.toScreen(-0.25+sign*0.14,CYCL_DISPLAY_RADIUS+0.12);
       if(Math.abs(state.cyclotron.rfVoltageV)>1e-6){
-        ctx.strokeStyle=electric;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(b.x-sign*7,b.y-4);ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-sign*7,b.y+4);ctx.stroke();
+        ctx.strokeStyle=electric;ctx.lineWidth=2*strokeScale;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(b.x-sign*7*strokeScale,b.y-4*strokeScale);ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-sign*7*strokeScale,b.y+4*strokeScale);ctx.stroke();
       }
     }
     if(state.cyclotron){
       const history=cyclotronHistory(params,state.cyclotron);
-      ctx.strokeStyle=projector?'#a16207':'rgba(251,191,36,0.46)';ctx.lineWidth=1.2;
+      ctx.strokeStyle=projector?'#a16207':'rgba(251,191,36,0.46)';ctx.lineWidth=1.2*strokeScale;
       for(const arc of history){
         ctx.beginPath();arc.points.forEach((v,i)=>{const w=deviceDiagramPoint(v.x,v.y),q=m.toScreen(w.x,w.y);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();
       }
-      if(history.length){const q=m.toScreen(-0.25,-1.08);ctx.textAlign='center';ctx.fillStyle=projector?'#334155':'#cbd5e1';ctx.font='11px system-ui, sans-serif';ctx.fillText(projector?'细线：抽样历史圆弧 · 粗线：最近实际轨迹':'浅色：抽样历史圆弧 · 亮色：最近实际轨迹',q.x,q.y);ctx.textAlign='left';}
+      if(history.length){const q=m.toScreen(-0.25,-1.08);ctx.textAlign='center';ctx.fillStyle=projector?'#334155':'#cbd5e1';ctx.font=`${subPx}px system-ui, sans-serif`;ctx.fillText(projector?'细线：抽样历史圆弧 · 粗线：最近实际轨迹':'浅色：抽样历史圆弧 · 亮色：最近实际轨迹',q.x,q.y);ctx.textAlign='left';}
     }
     // Draw particle trail & head
     if (state.trail.length > 1) {
       ctx.strokeStyle = state.cyclotron?(projector?'#78350f':'#ffd37a'):magnetic;
-      ctx.lineWidth = state.cyclotron?2.8:2.4;
+      ctx.lineWidth = (state.cyclotron?2.8:2.4)*strokeScale;
       if(state.cyclotron&&!projector){ctx.shadowColor='#f59e0b';ctx.shadowBlur=5;}
       ctx.beginPath();
       state.trail.forEach((p, idx) => {
@@ -596,11 +634,11 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     ctx.beginPath();
     const world = deviceDiagramPoint(state.particlePos.x,state.particlePos.y);
     const particle = m.toScreen(world.x,world.y);
-    ctx.arc(particle.x, particle.y, m.len(0.03), 0, Math.PI * 2);
+    ctx.arc(particle.x, particle.y, Math.max(3.5*mark, m.len(0.03)), 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = viewport.theme === 'projector' ? '#0f172a' : '#e2e8f0';
-    ctx.font = 'bold 14px ui-sans-serif, system-ui';
+    ctx.font = `bold ${summaryPx}px ui-sans-serif, system-ui`;
     const summaryMap: Record<EmDevicesParams['device'], string> = {
       'velocity-selector': `速度选择器 v_sel = E/B = ${state.selectedSpeed.toFixed(0)} m/s`,
       'mass-spectrometer': `质谱仪偏转半径 R = ${state.spectrometerRadiusM.toExponential(3)} m`,
@@ -612,14 +650,14 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     ctx.textAlign = 'center';
     const area = viewport.presentationReadoutArea;
     const x = area ? (area.left + area.right) / 2 : viewport.width * 0.5;
-    const y = area ? area.top + 14 : 28;
+    const y = area ? area.top + summaryPx : Math.max(28, summaryPx + 14);
     const paintReadout = (text: string, baseline: number) => {
       if (area) ctx.fillText(text, x, baseline, Math.max(1, area.right - area.left));
       else ctx.fillText(text, x, baseline);
     };
     paintReadout(summaryMap[params.device], y);
-    ctx.font='11px system-ui, sans-serif';ctx.fillStyle=viewport.theme==='projector'?'#475569':'#94a3b8';
-    paintReadout(state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放', y + 18);
+    ctx.font=`${subPx}px system-ui, sans-serif`;ctx.fillStyle=viewport.theme==='projector'?'#475569':'#94a3b8';
+    paintReadout(state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放', y + summaryPx + 5);
     ctx.restore();
   },
   getControlHandles: (_state, params) => {

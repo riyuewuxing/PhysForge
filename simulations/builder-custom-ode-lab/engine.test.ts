@@ -139,10 +139,10 @@ describe('H11 mode presentation and editable expression contract',()=>{
     expect(plugin.getForceVectors!(s,p)).toEqual([]);
   });
   it('uses the visible phase point as the initial-condition handle and does not edit history',()=>{
-    const p=resolvePluginParams<CustomOdeParams>(plugin.paramSchema,{template:'harmonic-custom',initialPos:1,initialVel:2});
+    const p=resolvePluginParams<CustomOdeParams>(plugin.paramSchema,{template:'harmonic-custom',mass:1,stiffness:16,initialPos:1,initialVel:2});
     const s=createInitialState(p),h=plugin.getControlHandles!(s,p)[0]!;
-    expect(h.position).toEqual({x:1,y:2});
-    expect(h.onDrag({x:-.7,y:1.4})).toMatchObject({initialPos:-.7,initialVel:1.4});
+    expect(h.position).toEqual({x:1,y:.5});
+    expect(h.onDrag({x:-.7,y:.35})).toMatchObject({initialPos:-.7,initialVel:1.4});
     expect(plugin.getControlHandles!(stepCustomOde(s,p,.02).nextState,p)).toEqual([]);
   });
 });
