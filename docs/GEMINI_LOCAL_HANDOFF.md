@@ -12,6 +12,7 @@
 - **独立施工分支**：`assist/v4-reference-secondary-gemini`
 - **隔离工作树**：`D:\project code\44-PhysForge\scratch\wt-gemini-v4-ref`
 - **起始基线检查点**：`73491985bce46e2b95a0df8036db63ca16f70c76`（`docs(ui): prioritize original reference replica and isolate Gemini secondary UI work`）
+- **产品交付提交 SHA**：`861ec3fab6c44851e8d618bf4bbb2b54a29e9a98`
 - **当前运行状态**：`STOPPED`（会话簇 001 · Turn 6 全部验收通过并完成独立分支提交推送）
 - **任务总体进度**：
   - [x] 环境冷启动、远程定向同步与独立工作树建立（`73491985bce46e2b95a0df8036db63ca16f70c76`）
@@ -36,7 +37,7 @@
 | Turn 3 | 已收尾 | 刷新任务 A 最终测量基准，完成 `secondary-reference.css` 与全部 11 个二级界面组件重构 | 工作树未提交（零越界） | 统一中性深灰毛玻璃（`#2d3037` / `#373b43`）、青绿 `#54b8c6` 与主蓝 `#4a99fb` 控件系统；核实零公共文件改动。 |
 | Turn 4 | 已收尾 | 落盘测量图文报告、编写无头浏览器审计脚本、完成全量包构建与前端 `tsc` 类型检查 | 工作树未提交 | 7 个 workspace 包构建成功；`tsc -p apps/web/tsconfig.json --noEmit` 退出码 `0`。 |
 | Turn 5 | 已收尾 | 完成 `@physforge/web` 生产构建（`/PhysForge/`）与二级界面关联 Vitest 回归 | 工作树未提交 | 主包 gzip `302.90 kB < 350 KB`；Vitest `21` 文件 / `130` 用例全绿（`exit_code=0`）。 |
-| Turn 6 | `STOPPED` | 运行多分辨率与白底投影浏览器审计、修复 `CommandPalette` 高度溢出并复验通过、多模态核验截图、落盘交接单并推送分支 | 见 `git log -1`（已推送至 `origin/assist/v4-reference-secondary-gemini`） | 修复 `CommandPalette` 在 `1280×720`~`2560×1440` 下的底部溢出后重跑全矩阵审计，`result: "PASS"`、`pageErrors: 0`；多模态查验 7 张代表性运行截图全部通过并推送远端。 |
+| Turn 6 | `STOPPED` | 运行多分辨率与白底投影浏览器审计、修复 `CommandPalette` 高度溢出并复验通过、多模态核验截图、落盘交接单并推送分支 | 产品 `861ec3fab6c44851e8d618bf4bbb2b54a29e9a98`（已推送至 `origin/assist/v4-reference-secondary-gemini`） | 修复 `CommandPalette` 在 `1280×720`~`2560×1440` 下的底部溢出后重跑全矩阵审计，`result: "PASS"`、`pageErrors: 0`；多模态查验 7 张代表性运行截图全部通过并推送远端。 |
 
 ---
 

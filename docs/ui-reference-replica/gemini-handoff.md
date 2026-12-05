@@ -5,6 +5,7 @@
 - **目标仓库**：`riyuewuxing/PhysForge`
 - **独立施工分支**：`assist/v4-reference-secondary-gemini`
 - **起始检查点**：`73491985bce46e2b95a0df8036db63ca16f70c76`
+- **产品交付提交 SHA**：`861ec3fab6c44851e8d618bf4bbb2b54a29e9a98`
 - **隔离施工工作树**：`D:\project code\44-PhysForge\scratch\wt-gemini-v4-ref`
 
 ---
