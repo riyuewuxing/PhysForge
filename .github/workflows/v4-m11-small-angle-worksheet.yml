@@ -35,7 +35,7 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts"
           install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
           fc-cache -f
-      - name: Verify M11 source and shared TypeScript guard
+      - name: Verify original worksheet negatives plus the exact new signed case
         run: |
           pnpm --filter @physforge/web typecheck
           pnpm exec vitest run simulations/mech-shm-resonance/engine.test.ts simulations/mech-shm-resonance/zeroPrint.test.ts
