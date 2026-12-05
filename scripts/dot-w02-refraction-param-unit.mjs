@@ -25,14 +25,18 @@ try{
   await i.scrollIntoViewIfNeeded();await p.evaluate(()=>document.fonts.ready);
   const init=await read();assert.equal(init.refractiveIndexN,1.75);assert.equal(await i.inputValue(),'1.75');assert.equal(await i.getAttribute('step'),'0.05');
   const before=await snap('initial-n175'),affected={t:init.fieldTime,n:init.refractiveIndexN};
-  await i.press('ArrowRight');await p.waitForFunction(k=>JSON.parse(document.querySelector('[data-testid="'+k+'"]').dataset.rippleRendered).refractiveIndexN===1.8,k);
-  const changed=await read();assert.deepEqual([changed.refractiveIndexN,changed.fieldTime,changed.screenAverageSamples],[1.8,0,0]);
+  await i.evaluate(el=>{window.__nProbe=[];for(const ev of ['keydown','input','change'])el.addEventListener(ev,e=>window.__nProbe.push({event:e.type,trusted:e.isTrusted,key:e.key,value:el.value}));});
+  await i.press('ArrowRight');
+  try{await p.waitForFunction(k=>Math.abs((JSON.parse(document.querySelector('[data-testid="'+k+'"]').dataset.rippleRendered).refractiveIndexN??0)-1.8)<1e-8,k,{timeout:5000});}finally{
+   r.cases[k]={actual:await read(),controlValue:await i.inputValue(),events:await p.evaluate(()=>window.__nProbe)};
+  }
+  const changed=await read();assert.ok(Math.abs(changed.refractiveIndexN-1.8)<1e-8);assert.deepEqual([changed.fieldTime,changed.screenAverageSamples],[0,0]);
   assert.equal(await i.inputValue(),'1.8');
   const after=await snap('actual-keyboard-increment');
   if(offline)await p.getByRole('button',{name:/波速梯度斜界面折射/}).click();else await p.getByTestId('preset-select').selectOption(preset);
   await p.waitForFunction(k=>JSON.parse(document.querySelector('[data-testid="'+k+'"]').dataset.rippleRendered).refractiveIndexN===1.75,k);
   assert.equal(await i.inputValue(),'1.75');assert.deepEqual(await read(),init);assert.deepEqual(seen,[]);
-  r.cases[k]={affected,changedN:changed.refractiveIndexN,exactReset:true,seen,before:H(before),after:H(after)};
+  assert.ok(r.cases[k].events.some(e=>e.event==='keydown'&&e.trusted&&e.key==='ArrowRight'));r.cases[k]={...r.cases[k],affected,changedN:changed.refractiveIndexN,exactReset:true,seen,before:H(before),after:H(after)};
   await c.close();
  }
  assert.deepEqual(r.errors,[]);
