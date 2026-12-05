@@ -756,10 +756,10 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         latex: 'U_H=\\frac{IB}{nq_cd}',
         substitutedLatex: `U_H=${scientificLatex(state.hallVoltageV * 1000)}\\text{ mV}` }];
       case 'mhd-generator': return [{ id, label: '磁流体发电机输出功率与实际负载端电压',
-        latex: 'P_R=\\frac{(Bdv)^2R}{(R+r)^2},\\quad r=\\rho d/S',
+        latex: 'P_R=\\frac{(Bdv)^2R}{(R+r)^2},\\allowbreak\\quad r=\\rho d/S',
         substitutedLatex: `\\begin{aligned}P_R&=${scientificLatex(state.mhdOutputWatt)}\\text{ W},\\\\r&=${state.mhdInternalOhm.toFixed(3)}\\ \\Omega,\\\\U_R&=${scientificLatex(state.mhdTerminalVoltageV)}\\text{ V},\\\\I_R&=${scientificLatex(state.mhdLoadCurrentA)}\\text{ A}\\end{aligned}` }];
       case 'em-flowmeter': return [{ id, label: '电磁流量计体积流量与开路电压 U=V下−V上',
-        latex: 'Q=\\frac{\\pi D^2v}{4}=\\frac{\\pi DU}{4B}',
+        latex: 'Q=\\frac{\\pi D^2v}{4}\\allowbreak=\\frac{\\pi DU}{4B}',
         substitutedLatex: `\\begin{aligned}Q&=${scientificLatex(state.flowRateM3ps)}\\text{ m}^3/\\text{s},\\\\U&=${scientificLatex(state.flowVoltageV)}\\text{ V}\\end{aligned}` }];
     }
   }
