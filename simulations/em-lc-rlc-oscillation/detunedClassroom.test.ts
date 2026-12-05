@@ -20,7 +20,11 @@ describe('E09 detuned classroom reference is not actual current',()=>{
     expect([s.chargeQ,s.currentI,s.initialEnergyJ]).toEqual([0,0,0]);
     const f=plugin.formatFormulas?.(s,p)??[];
     expect(f[0]?.label).toBe('受迫稳态参考 · 实际另含衰减瞬态');
-    expect(f[0]?.substitutedLatex).toContain('X_L-X_C=-1.500\\,\\Omega,\\;\\varphi=-1.081\\,\\mathrm{rad}');
+    const rows=f[0]?.substitutedLatex?.split('\\\\');
+    expect(rows).toHaveLength(3);
+    expect(rows?.[0]).toContain('X_L-X_C=-1.500\\,\\Omega');
+    expect(rows?.[0]).not.toContain('\\varphi');
+    expect(rows?.[1]).toBe('\\varphi=-1.081\\,\\mathrm{rad}');
     expect(f[0]?.substitutedLatex).toContain('|Z|=1.700\\,\\Omega,\\;I_m=5.882\\,\\mathrm A');
     expect(f[1]?.substitutedLatex).toBe('i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C');
   });
@@ -34,7 +38,8 @@ describe('E09 detuned classroom reference is not actual current',()=>{
       expect(f.some(x=>x.primitive.kind==='circle'&&x.primitive.r===.045&&Math.abs(x.primitive.cx-trueX(q.driveOmega))<1e-10)).toBe(true);
     }
     const f=detunedRlcReferenceValues(computeImpedanceSummary(other));
-    expect(f).toContain('X_L-X_C=0.750\\,\\Omega,\\;\\varphi=0.753\\,\\mathrm{rad}');
+    expect(f?.split('\\\\')[0]).toContain('X_L-X_C=0.750\\,\\Omega');
+    expect(f?.split('\\\\')[1]).toBe('\\varphi=0.753\\,\\mathrm{rad}');
     expect(f).not.toContain('5.882');
   });
   it.each(['rlc-series-resonance-peak','lc-lossless-resonance','lc-lossless-detuned','lc-zero-excitation','lc-free-energy-exchange','rlc-damped-decay','rlc-critical-decay','rlc-overdamped-decay'])

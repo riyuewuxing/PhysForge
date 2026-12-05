@@ -11,6 +11,6 @@ export function isDetunedRlcClassroom(p:LcRlcParams):boolean{
 
 export function detunedRlcReferenceValues(ref:ImpedanceSummary):string|null{
   if(ref.responseKind!==1||ref.phaseRad===undefined||ref.referenceCurrentPeak===undefined)return null;
-  return '\\begin{gathered}X_L-X_C='+(ref.xl-ref.xc).toFixed(3)+'\\,\\Omega,\\;\\varphi='+ref.phaseRad.toFixed(3)+
+  return '\\begin{gathered}X_L-X_C='+(ref.xl-ref.xc).toFixed(3)+'\\,\\Omega\\\\\\varphi='+ref.phaseRad.toFixed(3)+
     '\\,\\mathrm{rad}\\\\|Z|='+ref.zMag.toFixed(3)+'\\,\\Omega,\\;I_m='+ref.referenceCurrentPeak.toFixed(3)+'\\,\\mathrm A\\end{gathered}';
 }
