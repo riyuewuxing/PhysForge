@@ -78,6 +78,11 @@ function stockInterferenceBeat(p:Record<string,unknown>):string|null{
   return p.causalFront===true&&p.wavelength===2&&p.sourceSeparation===4&&p.probeX===.5&&p.probeY===0&&p.phaseDiffDeg===180
     ?'interference-causal-two-arrivals':null;
 }
+function stockStandingBeat(p:Record<string,unknown>):string|null{
+  if(p.mode!=='standing'||p.wavelength!==2)return null;
+  if(p.amplitude===.45&&p.frequency===1.2&&p.probeX===.5)return 'standing-wave-nodes';
+  return p.amplitude===.6&&p.frequency===1&&p.probeX===1?'standing-wave-node':null;
+}
 import type {WaveFdtdState} from '../../../../simulations/wave-2d-ripple-fdtd/engine.js';
 type RippleStagePlugin=typeof import('../../../../simulations/wave-2d-ripple-fdtd/plugin.js').wave2dRippleFdtdPlugin;
 import type {TransformerGridParams} from '../../../../simulations/em-transformer-grid/engine.js';
@@ -1927,7 +1932,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const waveInterferenceStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockInterferenceBeat(pm)&&
       waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
-    const waveBoundedStory=waveCausalStory||waveInterferenceStory;
+    const waveStandingStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockStandingBeat(pm)&&
+      waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
+    const waveBoundedStory=waveCausalStory||waveInterferenceStory||waveStandingStory;
     const priorCausal=waveCausalStoryCameraRef.current;
     if(priorCausal&&(!waveBoundedStory||cameraRef.current!==priorCausal.applied)){
       waveCausalStoryCameraRef.current=null;
@@ -1942,7 +1950,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       (!requestedStoryDeckRef.current||w01WideStoryStock||waveBoundedStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(waveAutomatic&&drawState!==null){
       const model=p as unknown as WaveStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as WaveCouplingParams;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.amplitude,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,w01WideStoryStock,waveCausalStory,waveInterferenceStory?waveBeat?.id:null]);
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.amplitude,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,w01WideStoryStock,waveCausalStory,waveInterferenceStory||waveStandingStory?waveBeat?.id:null]);
       const fresh=waveSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1951,7 +1959,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const hud=waveBoundedStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
-        const title=waveInterferenceStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const title=waveInterferenceStory||waveStandingStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
         waveSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+11:90):28,
           bottom:hud?.height?Math.min(bottom,hud.top-box.top-14):bottom}};
       }
@@ -3802,7 +3810,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (pm.mode==='hemisphere-suspension'&&pm.mass===2&&pm.sweepAngleDeg===35&&pm.radiusM===1&&pm.anchorHeightM===.6)||
             (pm.mode==='fixed-rod'&&pm.mass===2&&pm.sweepAngleDeg===60&&pm.baseAngleDeg===30&&pm.pullForceN===8&&pm.rodLengthM===1.2))&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
-        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null)&&latestRef.current.scrubTime==null;
+        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null||stockStandingBeat(pm)!==null)&&latestRef.current.scrubTime==null;
         const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
           pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
         const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
@@ -3901,8 +3909,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const axisPixels = () => density.matches ? Math.round(parseFloat(getComputedStyle(wrap).fontSize)) : 0;
     const textColor = theme === 'projector' ? '#0f172a' : '#cbd5e1';
     const gridColor = theme === 'projector' ? 'rgba(15, 23, 42, 0.12)' : 'rgba(148, 163, 184, 0.16)';
-    const antiPhaseNodeScale=plugin.meta.id==='wave-vibration-coupling'&&stockInterferenceBeat(params)==='interference-anti-phase-misconception'&&
-      [channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+    const zeroStandingOrInterference=plugin.meta.id==='wave-vibration-coupling'&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+    const waveNodeSpan=zeroStandingOrInterference&&stockInterferenceBeat(params)==='interference-anti-phase-misconception'?1:
+      zeroStandingOrInterference&&stockStandingBeat(params)==='standing-wave-node'?1.2:0;
+    const antiPhaseNodeScale=waveNodeSpan>0;
     delete wrap.dataset.waveNodeTicks;
     const zeroExcitationScope=plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09ZeroExcitation(params);
     const zeroSignedRails=zeroExcitationScope&&splitScopeUnits&&[channelA,channelB].includes('currentI')&&[channelA,channelB].includes('uDriveV');
@@ -3940,7 +3950,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
           }} : {}) },
           y: { auto: true, ...(antiPhaseNodeScale?{range:(_u:uPlot,min:number,max:number):[number,number]=>[
-            Math.min(-1,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },
+            Math.min(-waveNodeSpan,Number.isFinite(min)?min:0),Math.max(waveNodeSpan,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },
           ...(splitScopeUnits ? { y2: { auto: true,...(zeroSignedRails?{range:makeZeroRange(true)}:{}) } } : {})
         },
         axes: [
@@ -4069,7 +4079,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       plot?.destroy();
       uplotInstanceRef.current = null;
     };
-  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params)),plugin.meta.id==='wave-vibration-coupling'&&stockInterferenceBeat(params)==='interference-anti-phase-misconception',plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09ZeroExcitation(params)]);
+  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&(isExactE09SeriesPeak(params)||isExactE09DetunedDrive(params)),plugin.meta.id==='wave-vibration-coupling'&&(stockInterferenceBeat(params)==='interference-anti-phase-misconception'||stockStandingBeat(params)==='standing-wave-node'),plugin.meta.id==='wave-vibration-coupling'&&stockStandingBeat(params),plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09ZeroExcitation(params)]);
 
   return (
     <div className="relative flex flex-1 min-h-0" data-b4-atwood-studio={atwoodStudio ? 'true' : undefined}>

@@ -1,0 +1,58 @@
+{
+  "status": "TWO_STRICT_STANDING_PRESETS",
+  "source": "45ffb0cd21835b92a8c4c2eec6950afd6ee32caa",
+  "integratedBase": "e6941302b01a627511206e4d223c90ad9b8a40fc",
+  "actual": {
+    "physicsAndStory": {
+      "source": "a39bacb2d4d19650c6a3c59f96dc30944c59f1b8",
+      "run": 47470616623,
+      "artifact": 15911108642,
+      "sha": "f8f2ca5150dfa4b918474676bf0b23785d7e391da9f88ffc2d89f9dfc5b8ac06",
+      "zeroLagAcrossActive": [
+        52,
+        67
+      ],
+      "maxAntinodeDisplacementM": 0.9,
+      "actualNodeDisplacementM": 0
+    },
+    "realMotionPrintAndFile": {
+      "source": "0b746c4a17fd8140cd48ccd56fbbad001b118e9e",
+      "run": 47471048986,
+      "artifact": 15911981035,
+      "sha": "8593e141c2c55e6ac1b61c42c3581b851b5bf7e983d86ecf7ac3985438f0552a"
+    },
+    "liveLawAndWebRuler": {
+      "source": "559e5ff0aaa5a0604632e21afcc361ed075a00c6",
+      "run": 47471556656,
+      "artifact": 15911417954,
+      "sha": "43097fe0ea5ac3a4c102e1557413a3cdaad2c0db85c96909a7e8e31316084746",
+      "fourStoryAndOneWebSubphasesActuallyPassed": true,
+      "storedFileSameModeDOMMarkerRedInThisRun": true
+    },
+    "finalRealFile": {
+      "run": 47471808771,
+      "artifact": 15912300769,
+      "sha": "9f5094f529ac2d83af2ad24e40e0b743f12368bd83d8b1e903aa9c03b144ab0a",
+      "signedVisibleMeterTicks": [
+        -1,
+        0,
+        1
+      ],
+      "physicalRulerReferenceM": 1.2,
+      "sameModeAntinodeActualAtSeconds": 0.4,
+      "sameModeAntinodeYActualM": -0.8929032311830299,
+      "sameModeActualA": 0.9,
+      "nodeZeroAgain": true,
+      "outsideRequests": 0
+    }
+  },
+  "A_G": {
+    "A": "Actual native generated Story 6/9 rectangles and real images at 1024/UHD, no observed protected-chrome collisions.",
+    "B": "Actual spatial plot, fixed-particle graph and formula separate; UHD labels scale, main displacement law is visible, node and antinode axes truthful.",
+    "C": "Fixed node x=1m is exactly stationary while surrounding true wave changes; true x=.5m antinode in other immutable preset reaches 0.9m.",
+    "D": "Both original native continuous films captured; 52/67 final active clocks coincided; changed glyphs/axes did not change solver.",
+    "E": "Actual graphical layer toggled and restored backing raster; genuine Play, Pause, Step and Reset; switches within the same standing mode preserve correct chart selection.",
+    "F": "Two actual SVGs show dashed envelopes, true hollow nodes and sample curves; inspected native files, no raster fake.",
+    "G": "True disconnected selected HTMLs and final node meter ruler in both directions; exact numerical comparison to known spatial law."
+  }
+}

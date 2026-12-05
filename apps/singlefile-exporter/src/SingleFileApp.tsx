@@ -805,9 +805,13 @@ export const SingleFileApp: React.FC = () => {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const antiPhaseNodeScale=waveSlice&&params.mode==='interference'&&params.amplitude===.5&&params.frequency===1.5&&
+  const waveLengthChannels=waveSlice&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+  const isInterferenceNode=waveSlice&&params.mode==='interference'&&params.amplitude===.5&&params.frequency===1.5&&
     params.wavelength===1.2&&params.sourceSeparation===3.6&&params.probeX===0&&params.probeY===1.4&&
     params.causalFront===false&&params.phaseDiffDeg===180&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+  const waveNodeSpan=isInterferenceNode?1:waveLengthChannels&&params.mode==='standing'&&params.amplitude===.6&&
+    params.frequency===1&&params.wavelength===2&&params.probeX===1?1.2:0;
+  const antiPhaseNodeScale=waveNodeSpan>0;
   const zeroExcitationScope=lcSlice&&params.mode==='rlc-ac-resonance'&&params.inductanceH===.25&&params.capacitanceF===.1&&
     params.resistanceR===0&&params.driveVoltAmpUm===0&&typeof params.driveOmega==='number'&&
     Math.abs(params.driveOmega-1/Math.sqrt(.25*.1))<=1e-12;
@@ -850,7 +854,7 @@ export const SingleFileApp: React.FC = () => {
             return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
           }},
           y: { auto: true, ...(antiPhaseNodeScale?{range:(_u:uPlot,min:number,max:number):[number,number]=>[
-            Math.min(-1,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },
+            Math.min(-waveNodeSpan,Number.isFinite(min)?min:0),Math.max(waveNodeSpan,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },
           ...(split ? { y2: { auto: true,...(zeroSignedRails?{range:makeZeroRange(true)}:{}) } } : {})
         }} : {}),
         axes: [
@@ -869,7 +873,7 @@ export const SingleFileApp: React.FC = () => {
         hooks: {
           // uPlot commits scale changes during its draw; reading immediately
           // after setData may return the previous frame's range.
-          draw: [(u) => { if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=targetPlugin as unknown as ContactSlicePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
+          draw: [(u) => { if(!antiPhaseNodeScale) delete wrap.dataset.waveNodeTicks; if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=targetPlugin as unknown as ContactSlicePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
           setCursor: [
             (u) => {
               const idx = u.cursor.idx;
@@ -894,7 +898,7 @@ export const SingleFileApp: React.FC = () => {
       plot.destroy();
       uplotRef.current = null;
     };
-  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,antiPhaseNodeScale,zeroExcitationScope]);
+  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,waveNodeSpan,zeroExcitationScope]);
 
   return (
     <div
