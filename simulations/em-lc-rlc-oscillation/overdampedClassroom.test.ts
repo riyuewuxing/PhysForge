@@ -12,8 +12,9 @@ function params(presetId:string) {
   if(!match)throw Error('Missing actual fixture '+presetId);
   return resolvePluginParams(plugin.paramSchema,match.params);
 }
-function label(id:string, width:number, height:number) {
-  const p=params(id),s=createInitialState(p),calls:{text:string;font:string}[]=[];
+function label(id:string, width:number, height:number, initialCharge?:number) {
+  const base=params(id),p=initialCharge===undefined?base:{...base,initialChargeC:initialCharge},
+    s=createInitialState(p),calls:{text:string;font:string}[]=[];
   const no=()=>{};
   const ctx={font:'10px sans-serif',save:no,restore:no,setLineDash:no,beginPath:no,moveTo:no,
     lineTo:no,closePath:no,fill:no,stroke:no,arc:no,fillRect:no,strokeRect:no,
@@ -21,7 +22,7 @@ function label(id:string, width:number, height:number) {
     fillText(s:string){calls.push({text:s,font:this.font});}};
   const v:Viewport={width,height,dpr:1,scale:1,offsetX:0,offsetY:0};
   plugin.renderCanvas?.(ctx as unknown as CanvasRenderingContext2D,s,p,v,layers);
-  return calls.find(x=>x.text==='q=0.500 C')?.font;
+  return calls.find(x=>x.text==='q='+s.chargeQ.toFixed(3)+' C')?.font;
 }
 describe('E09 scoped classroom overdamped presentation',()=>{
   it('replaces a non-applicable period card and waiting caption at the actual passive stock',()=>{
@@ -51,7 +52,7 @@ describe('E09 scoped classroom overdamped presentation',()=>{
       .toBe('\\lambda_+=-1.404\\,\\mathrm{s}^{-1},\\;\\lambda_-=-11.396\\,\\mathrm{s}^{-1}');
   });
   it.each(['rlc-critical-decay','rlc-damped-decay','lc-free-energy-exchange','rlc-series-resonance-peak'])
-    ('does not change the %s formula pathway or waiting caption',preset=>{
+    ('does not inject overdamped roots or captions into %s',preset=>{
       const p=params(preset),s=createInitialState(p);
       expect(stockOverdampedRates(s,p)).toBeNull();
       expect(plugin.formatFormulas?.(s,p).some(q=>q.id==='lc-overdamped-roots')).toBe(false);
@@ -64,9 +65,9 @@ describe('E09 scoped classroom overdamped presentation',()=>{
     expect(stockOverdampedRates({...s,currentI:.2},p)).toBeNull();
     expect(stockOverdampedRates({...s,uDriveV:.2},p)).toBeNull();
   });
-  it('scales only the stock affected Canvas glyphs, keeping the adjacent critical negative intact',()=>{
+  it('scales the exact stock and keeps the non-stock critical initial charge negative at 11px',()=>{
     expect(label(id,1024,576)).toBe('11px sans-serif');
     expect(label(id,3840,2160)).toBe('20px sans-serif');
-    expect(label('rlc-critical-decay',3840,2160)).toBe('11px sans-serif');
+    expect(label('rlc-critical-decay',3840,2160,.6)).toBe('11px sans-serif');
   });
 });
