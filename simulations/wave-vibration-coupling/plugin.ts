@@ -136,14 +136,14 @@ const liveFormulas: readonly LiveFormulaSpec[] = [{
 },{
   id:'sonic-arrival-wave',
   title:'声速边界 · 迟滞方程',
-  latex:'\\begin{aligned}\\Delta x&=x_P-x_S(\\tau)\\\\\\Delta y&=y_P-y_S(\\tau)\\\\d(\\tau)&=\\sqrt{\\Delta x^2+\\Delta y^2}\\\\c(t-\\tau)&=d(\\tau)\\\\\\tau&\\le t\\\\\\beta&=1\\end{aligned}',
+  latex:'\\begin{aligned}\\Delta x&=x_P-x_S(\\tau)\\\\\\Delta y&=y_P-y_S(\\tau)\\\\d(\\tau)^2&=\\Delta x^2\\\\&+\\Delta y^2\\\\d(\\tau)&\\ge0\\\\c(t-\\tau)&=d(\\tau)\\\\\\tau&\\le t\\\\\\beta&=1\\end{aligned}',
   readOnly:true,
   bindings:[],
   when:{mode:['doppler'],sourceSpeedRatio:[1]}
 },{
   id:'retarded-wave',
   title:'因果到达 · 单支发射时间',
-  latex:'\\begin{aligned}\\Delta x&=x_P-x_S(\\tau)\\\\\\Delta y&=y_P-y_S(\\tau)\\\\d(\\tau)&=\\sqrt{\\Delta x^2+\\Delta y^2}\\\\c(t-\\tau)&=d(\\tau)\\\\\\tau&\\le t\\end{aligned}',
+  latex:'\\begin{aligned}\\Delta x&=x_P-x_S(\\tau)\\\\\\Delta y&=y_P-y_S(\\tau)\\\\d(\\tau)^2&=\\Delta x^2\\\\&+\\Delta y^2\\\\d(\\tau)&\\ge0\\\\c(t-\\tau)&=d(\\tau)\\\\\\tau&\\le t\\end{aligned}',
   readOnly:true,
   bindings:[],
   when:{mode:['doppler'],sourceSpeedRatio:[.5,.55]}
@@ -382,7 +382,7 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
     const f=(n:number|undefined,d=3)=>n===undefined?'\\text{未定义}':n.toFixed(d);
     if(p.mode==='doppler'){
       const d=computeDopplerFrequencies(p);
-      return [{id:'retarded-wave',label:'因果接收时间 · 等幅标量模型',latex:'\\begin{aligned}\\Delta x&=x_P-x_S(\\tau)\\\\\\Delta y&=y_P-y_S(\\tau)\\\\d(\\tau)&=\\sqrt{\\Delta x^2+\\Delta y^2}\\\\c(t-\\tau)&=d(\\tau)\\\\\\tau&\\le t\\end{aligned}',
+      return [{id:'retarded-wave',label:'因果接收时间 · 等幅标量模型',latex:'\\begin{aligned}\\Delta x&=x_P-x_S(\\tau)\\\\\\Delta y&=y_P-y_S(\\tau)\\\\d(\\tau)^2&=\\Delta x^2\\\\&+\\Delta y^2\\\\d(\\tau)&\\ge0\\\\c(t-\\tau)&=d(\\tau)\\\\\\tau&\\le t\\end{aligned}',
         substitutedLatex:'\\begin{aligned}\\beta&='+p.sourceSpeedRatio.toFixed(2)+'\\\\N_{\\rm branch}&='+s.arrivalCount+'\\\\f_{\\rm local}&='+f(s.localFrequencyHz,2)+'\\end{aligned}'},
         {id:'doppler-formula',label:'轴上单支频率（须已接收）',latex:'\\begin{aligned}\\beta&<1\\\\f_{\\rm front}&=\\frac{f}{1-\\beta}\\\\f_{\\rm back}&=\\frac{f}{1+\\beta}\\end{aligned}',
         substitutedLatex:'\\begin{aligned}f_{\\rm front}&='+f(d.frontFreq,2)+'\\\\f_{\\rm back}&='+f(d.backFreq,2)+'\\end{aligned}'},

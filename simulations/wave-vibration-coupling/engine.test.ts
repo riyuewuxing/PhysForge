@@ -37,7 +37,9 @@ describe('W01 live and substituted equation layout',()=>{
     expect(retarded?.latex).toContain('c(t-\\tau)&=d(\\tau)');
     expect(retarded?.latex).toContain('\\Delta x&=x_P-x_S(\\tau)');
     expect(retarded?.latex).toContain('\\Delta y&=y_P-y_S(\\tau)');
-    expect(retarded?.latex).toContain('d(\\tau)&=\\sqrt{\\Delta x^2+\\Delta y^2}');
+    expect(retarded?.latex).toContain('d(\\tau)^2&=\\Delta x^2');
+    expect(retarded?.latex).toContain('&+\\Delta y^2');
+    expect(retarded?.latex).toContain('d(\\tau)&\\ge0');
     expect(retarded?.latex).toContain('\\tau&\\le t');
     expect(retarded?.substitutedLatex).toContain('N_{\\rm branch}');
     expect(doppler?.latex).toContain('\\beta&<1');
@@ -48,7 +50,9 @@ describe('W01 live and substituted equation layout',()=>{
     const sonic=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='sonic-arrival-wave');
     expect(live?.latex).toContain('\\begin{aligned}');
     expect(live?.latex).toContain('\\Delta x&=x_P-x_S(\\tau)');
-    expect(sonic?.latex).toContain('d(\\tau)&=\\sqrt{\\Delta x^2+\\Delta y^2}');
+    expect(sonic?.latex).toContain('d(\\tau)^2&=\\Delta x^2');
+    expect(sonic?.latex).toContain('&+\\Delta y^2');
+    expect(sonic?.latex).toContain('d(\\tau)&\\ge0');
     expect(sonic?.latex).toContain('\\beta&=1');
   });
 
