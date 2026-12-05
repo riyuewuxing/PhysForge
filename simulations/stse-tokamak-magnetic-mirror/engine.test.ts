@@ -1,6 +1,6 @@
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
-import { stseTokamakMagneticMirrorPlugin,fusionVelocityVectors,fusionEventPoints } from './plugin.js';
+import { stseTokamakMagneticMirrorPlugin,fusionVelocityVectors,fusionEventPoints,fusionSafeRect } from './plugin.js';
 import { tokamakMirrorPresets } from './presets.js';
 import {
   createInitialState,
@@ -19,6 +19,20 @@ function getPreset(idx: number): TokamakMirrorParams {
 }
 
 describe('stse-tokamak-magnetic-mirror physics invariants (S01)', () => {
+  it('frames the single coil in the free canvas across narrow and UHD overlay scales',()=>{
+    const phone=fusionSafeRect(342,754,false,true);
+    expect(phone.left).toBeLessThanOrEqual(18);
+    expect(phone.right).toBeGreaterThanOrEqual(324);
+    expect(phone.bottom).toBeLessThanOrEqual(509);
+
+    const classroom=fusionSafeRect(972,509,false,true);
+    expect(972-classroom.right).toBeGreaterThanOrEqual(230);
+
+    const uhd=fusionSafeRect(3643,1926,false,true);
+    expect(3643-uhd.right).toBeGreaterThanOrEqual(800);
+    expect(1926-uhd.bottom).toBeGreaterThanOrEqual(500);
+  });
+
   it('enforces divergence-free B field (< 1e-12) and conserves Boris kinetic energy (< 1e-8) with adiabatic mu < 5% bounce', () => {
     const params = getPreset(0);
     // Finite difference div(B) check

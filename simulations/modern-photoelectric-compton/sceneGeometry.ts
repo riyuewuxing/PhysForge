@@ -5,7 +5,7 @@ type Tone='ink'|'grid'|'beam'|'cathode'|'anode'|'electron'|'current'|'reference'
 export interface QuantumMark {primitive:DiagramPrimitive;tone:Tone;layer:'apparatus'|'characteristic';textSlot?:AnchoredDiagramTextSlot}
 export { QUANTUM_BOUNDS } from './sceneBounds.js';
 export const IV_PLOT={x:.18,y:.26,width:2.06,height:.98,uMin:-7,uMax:6,iMax:7.5};
-export const EK_PLOT={x:.18,y:-1.36,width:2.06,height:.91,fMax:16,kMax:6};
+export const EK_PLOT={x:.18,y:-1.58,width:2.06,height:.91,fMax:16,kMax:6};
 export const graphX=(u:number)=>IV_PLOT.x+(u-IV_PLOT.uMin)/(IV_PLOT.uMax-IV_PLOT.uMin)*IV_PLOT.width;
 export const graphY=(i:number)=>IV_PLOT.y+i/IV_PLOT.iMax*IV_PLOT.height;
 export const graphV=(x:number)=>IV_PLOT.uMin+(x-IV_PLOT.x)/IV_PLOT.width*(IV_PLOT.uMax-IV_PLOT.uMin);
@@ -104,7 +104,7 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  text(-1.20,-1.28,'W₀ = '+pe.workFunctionEv.toFixed(2)+' eV · hν = '+pe.photonEnergyEv.toFixed(3)+' eV');
  text(-1.20,-1.48,pe.stoppingDefined?'遏止电压幅值 '+pe.stoppingVoltageV.toFixed(3)+' V':p.intensityRel===0?'未测得遏止电压（无光）':'未过阈，不存在遏止电压测量','alert');
  layer='characteristic';
- text(1.21,1.49,'I–U 经验伏安特性（mA / V）');
+ text(1.21,1.49,'I–U 经验伏安曲线（mA / V）· 光强改电流，ν 决定遏止电压','ink','middle',{widthWorld:2.16,compactText:'I–U(mA/V)：光强改 I，ν 定 U_c'});
  const {x,y,width,height,uMin,uMax,iMax}=IV_PLOT;
  line(x,y,x+width,y);line(graphX(0),y,graphX(0),y+height);
  for(const u of [-7,-3,0,3,6]){line(graphX(u),y,graphX(u),y-.027);text(graphX(u),y-.105,String(u),'ink','middle',{widthWorld:.41});}
@@ -121,7 +121,7 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  circle(graphX(p.anodeVoltageV),graphY(pe.currentMa),.033,'active',true);
  text(1.21,-.012,'U_AK（V） · 实点为当前值');
  const q=EK_PLOT;
- text(1.21,-.20,'最大初动能–频率（纵轴 eV；能量许可）','ink','middle',{widthWorld:2.16,compactText:'最大初动能(eV)–频率'});
+ text(1.21,-.38,'最大初动能–频率（纵轴 eV）','ink','middle',{widthWorld:2.16,compactText:'最大初动能(eV)–频率'});
  line(q.x,q.y,q.x+q.width,q.y);line(q.x,q.y,q.x,q.y+q.height);
  for(const f of [0,4,8,12,16]){line(ekX(f),q.y,ekX(f),q.y-.027);text(ekX(f),q.y-.10,String(f),'ink','middle',{widthWorld:.42});}
  for(const k of [2,4,6]){line(q.x,ekY(k),q.x+q.width,ekY(k),'grid',true);text(q.x-.055,ekY(k),String(k),'ink','end',{widthWorld:.32});}
@@ -129,6 +129,6 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  if(curves.cutoff14<=q.fMax){const cx=ekX(curves.cutoff14);circle(cx,q.y,.023,'current');line(cx,q.y,cx,q.y+.14,'current',true);text(cx,q.y+.19,'ν₀','current');}
  if(curves.kinematicPoint){const a=curves.kinematicPoint;circle(ekX(a.frequency14),ekY(a.kineticEv),.030,'active',pe.emissionActive);}
  else if(curves.currentFreq14<=q.fMax){const X=ekX(curves.currentFreq14);line(X,q.y,X,q.y+.10,'alert',true);text(X,q.y+.16,'未过阈','alert');}
- text(1.21,-1.66,'ν / 10¹⁴ Hz · 阈上斜率 h/e');
+ text(1.21,-1.98,'ν / 10¹⁴ Hz · 阈上斜率 h/e');
  return {marks,curves};
 }

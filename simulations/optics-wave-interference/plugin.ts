@@ -409,9 +409,13 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
         const separation=(scaleWidth+leftTickWidth)/2+12+3;
         const legacyScaleX=m.toX(-2.13);
         const fittedScaleX=Math.min(legacyScaleX,m.toX(-2)-separation);
+        const firstTickY=m.toY(baseline-.11);
+        const contactColumnNeedsShift=isFlatWedgeContact(p)&&Math.abs(firstTickY-m.toY(baseline))<22;
         // With an extreme manual pan there may be no room for a left gutter.
         // Don't relocate the zero-contact column into the edge clamp there.
-        const scaleX=newton || fittedScaleX-(scaleWidth+12)/2>=8 ? fittedScaleX : legacyScaleX;
+        const scaleX=newton || denseProfileAxis || gratingLesson || contactColumnNeedsShift
+          ? fittedScaleX-(scaleWidth+12)/2>=8 ? fittedScaleX : legacyScaleX
+          : legacyScaleX;
         labelPixel('i1',scaleX,m.toY(baseline+height),'1');
         labelPixel('i0',scaleX,m.toY(baseline),'0');
       }else{
