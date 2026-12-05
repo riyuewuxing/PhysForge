@@ -1,0 +1,193 @@
+{
+  "model": "5c995faacdfe8b227b98e8d0e0fe0b473057a622",
+  "harness": "c7791d94006d184ca1ad99577d39955536c87b22",
+  "rootHostSource": "36901fe15bc0e28fa17e8286d9dffb897a84554d",
+  "verifiedRuntimeDependencies": {
+    "simulations/em-lc-rlc-oscillation/engine.ts": {
+      "prior": "a8f99131f3406ce4553772c87db94c72e5d14386",
+      "now": "a8f99131f3406ce4553772c87db94c72e5d14386",
+      "exact": true
+    },
+    "simulations/em-lc-rlc-oscillation/presets.ts": {
+      "prior": "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+      "now": "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+      "exact": true
+    },
+    "packages/physics-core/src/integrators/index.ts": {
+      "prior": "4a757f50ff702a9ac848de6d7c960b6388e71890",
+      "now": "4a757f50ff702a9ac848de6d7c960b6388e71890",
+      "exact": true
+    },
+    "packages/physics-core/src/index.ts": {
+      "prior": "2e579364c8d6888c7f3a1f9c290507e3480da25a",
+      "now": "2e579364c8d6888c7f3a1f9c290507e3480da25a",
+      "exact": true
+    }
+  },
+  "blob": {
+    "plugin": "0b27cf76c55488a5d94c46503da1eb5e8b851ab7",
+    "helper": "e08b2eb741cf15ce4752b0800e00c2900464ba71",
+    "narrowTests": "79d5aa15d4eda054f2b19af113a5f14970d00ed8",
+    "classroomPresentationTest": "cd39f6518b76141467ff715eac6c03e18b0d4e17",
+    "testedStage": "100dc10583220adf06126bcd944bb999ee3e7ad6"
+  },
+  "run": 47475348185,
+  "webDistIndexSHA256": "c43cf951db341679911975f5b8000cbec920c59ddf5259596e2958b8d50c4836",
+  "byScope": {
+    "web": {
+      "artifact": 15913906897,
+      "status": "ACTUAL_SCOPED_PASS",
+      "archive": {
+        "zipBytes": 617071,
+        "zipSha256": "09e71d008f83ff4ba1d77d9812e3289bef1bb109a9577cff62eda74d53e48d6f",
+        "crcValid": true,
+        "members": {
+          "1024-ordinary-lossless-detuned-new-line-clearance.png": {
+            "bytes": 336017,
+            "sha256": "11f094a7d83560799535d3ef61349a5cd8306d1c6e8311d384a668b0e0d253aa",
+            "gitBlob": "ec7cf848650094ba758e67bbbe8c3b945636eae2"
+          },
+          "compact-tests.log": {
+            "bytes": 635,
+            "sha256": "cf63b3da702dcf3cf5a794d7e22281252c7931962a54c9f05dd931ea4531cd37",
+            "gitBlob": "1f65fa5efd2fe4a1be9779ecbef63122127cde6b"
+          },
+          "1024-generated-Story8-lossless-detuned-new-line-clearance.png": {
+            "bytes": 273666,
+            "sha256": "43f1b87a1a11b6b731c86577a476887a664d81800dbe89b587efe50381af4411",
+            "gitBlob": "cd295fd4e83f0a767be9f14c9fb196befda43233"
+          },
+          "model-types.log": {
+            "bytes": 108,
+            "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+            "gitBlob": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd"
+          },
+          "report.json": {
+            "bytes": 57072,
+            "sha256": "1209fd9087300a206aeec819abf62fafffaca0d71d70a46c4da47f61b452a898",
+            "gitBlob": "ececad606d17afc954c0ac7438748104280bbe1b"
+          },
+          "source-delta.txt": {
+            "bytes": 2097,
+            "sha256": "ecde6ec4f8673677b35feb19414d87e172796613ba3aa407ce33f7b795734c61",
+            "gitBlob": "fe3959e9430568bf26e9dc7330e77cdf08975e44"
+          },
+          "source.txt": {
+            "bytes": 325,
+            "sha256": "d0832e81dfbc6a52145456db0eb29d6fe82ca8cebd3a6b23b2e78616037bfef8",
+            "gitBlob": "6212ba8084a3265a3f0506dc26d9df8dadbe0736"
+          }
+        }
+      },
+      "rawMirrors": {
+        "1024-ordinary-lossless-detuned-new-line-clearance.png": "ec7cf848650094ba758e67bbbe8c3b945636eae2",
+        "compact-tests.log": "1f65fa5efd2fe4a1be9779ecbef63122127cde6b",
+        "1024-generated-Story8-lossless-detuned-new-line-clearance.png": "cd295fd4e83f0a767be9f14c9fb196befda43233",
+        "model-types.log": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd",
+        "report.json": "ececad606d17afc954c0ac7438748104280bbe1b",
+        "source-delta.txt": "fe3959e9430568bf26e9dc7330e77cdf08975e44",
+        "source.txt": "6212ba8084a3265a3f0506dc26d9df8dadbe0736"
+      },
+      "measuredAfterStrokeClearanceCSS": {
+        "1024-ordinary-lossless-detuned-new-line-clearance.png": 2.0795316301703224,
+        "1024-generated-Story8-lossless-detuned-new-line-clearance.png": 2.0795316301703224
+      }
+    },
+    "file": {
+      "artifact": 15913551501,
+      "status": "ACTUAL_SCOPED_PASS",
+      "archive": {
+        "zipBytes": 1350025,
+        "zipSha256": "abbae34ab443477634d44bf49f15232b15c2446fa7fe6d5095e5b8891428dc0a",
+        "crcValid": true,
+        "members": {
+          "em-lc-rlc-oscillation.html": {
+            "bytes": 2164234,
+            "sha256": "b4b4f1bebf15976a0f8a5cf1e0b64c537dcf68ce1778532a13c48d819a41dca7",
+            "gitBlob": "ab361b4861458c257ecc5f2c357a9f6dbe49f767"
+          },
+          "file-same-three-step-state-new-line-clearance.png": {
+            "bytes": 180966,
+            "sha256": "f2412b8a51af3194d5aab3b678355f231356c924296a910a0fd79fa250b88736",
+            "gitBlob": "1bba0a9e33e16415c5cf5f2f8ed29c271ece94de"
+          },
+          "export.log": {
+            "bytes": 175,
+            "sha256": "e5014c7906dd5426434ac00163d31457a44caef0269b85af9458fc8f510597cb",
+            "gitBlob": "56151607120d3fc5e77c510dfe70ad81bd06c397"
+          },
+          "report.json": {
+            "bytes": 30470,
+            "sha256": "d889bbc6d56165815ba1e36171010d4f499537aebad28a7579a2ff0168433df7",
+            "gitBlob": "3653b992e273e6dbb2f75324051088ff6e7ac8bc"
+          },
+          "source-delta.txt": {
+            "bytes": 2097,
+            "sha256": "ecde6ec4f8673677b35feb19414d87e172796613ba3aa407ce33f7b795734c61",
+            "gitBlob": "fe3959e9430568bf26e9dc7330e77cdf08975e44"
+          },
+          "source.txt": {
+            "bytes": 370,
+            "sha256": "37afad18414df9f3ede55d47cd7d2dddc4d49b5c81c77936e186869e4467205e",
+            "gitBlob": "5e3dbe967bb66cb9fbf0d2b31314a01cd0867c18"
+          }
+        }
+      },
+      "rawMirrors": {
+        "file-same-three-step-state-new-line-clearance.png": "1bba0a9e33e16415c5cf5f2f8ed29c271ece94de",
+        "export.log": "56151607120d3fc5e77c510dfe70ad81bd06c397",
+        "report.json": "3653b992e273e6dbb2f75324051088ff6e7ac8bc",
+        "source-delta.txt": "fe3959e9430568bf26e9dc7330e77cdf08975e44",
+        "source.txt": "5e3dbe967bb66cb9fbf0d2b31314a01cd0867c18"
+      },
+      "measuredAfterStrokeClearanceCSS": {
+        "file-same-three-step-state-new-line-clearance.png": 4.726733576642346
+      }
+    }
+  },
+  "referenceRootHost": {
+    "run": 47474775652,
+    "artifact": 15914140128,
+    "archive": {
+      "zipBytes": 3590302,
+      "zipSha256": "c0265c856b8224719a783c6b2e76342f283a4fb647d137f3e82fdd488aff49be",
+      "crcValid": true,
+      "members": {
+        "04-actual-separate-scales.png": {
+          "bytes": 464464,
+          "sha256": "4fe44c4f9cac7f635ef15c03a3eeedc07f6b6f57334f2b7d1760dee0247c6dc2",
+          "gitBlob": "0b8a0db0cac37464a4224578ee3a07e48a22a24e"
+        },
+        "04-actual-shared-scales.png": {
+          "bytes": 459917,
+          "sha256": "72fe729c403c74c4a446681b2cdc2f768f9e455da9d55619a700606835e80cdd",
+          "gitBlob": "40cccc11bdd1bf30c92b74b57790aeb61ae60307"
+        },
+        "1024-actual-lossless-detuned-story8.png": {
+          "bytes": 272214,
+          "sha256": "ed9942821a537d2a8bebad2236fabcc10bb6467e27edca7832f0255ed301940e",
+          "gitBlob": "eea5d4c545f847f67c45935733920d33d556b358"
+        },
+        "1920-actual-lossless-detuned-story8.png": {
+          "bytes": 663107,
+          "sha256": "ac1bd81c5f9e7113fbabd945b879128f54eeea8b7eb5f27376ab9deb4af3e985",
+          "gitBlob": "b96f12c312be07a371e05ac796b867dbfdc42d77"
+        },
+        "3840-actual-lossless-detuned-story8.png": {
+          "bytes": 1773994,
+          "sha256": "e3ba0752daf830039f7645fb4d67f2c4746a1474d5d97aaf72578dea93a37fc2",
+          "gitBlob": "5453c0238e4cdc6ed8af618b6967f2bbf1e583aa"
+        },
+        "report.json": {
+          "bytes": 31955,
+          "sha256": "ad437299a8b91d8b53f3054051841d5c1c50e0541a4dd895588752df8b57e4e2",
+          "gitBlob": "14cdd3d1d8dd8b9871149a0ab79f312eab8fd708"
+        }
+      }
+    },
+    "mirroredKnownCompactExample": {
+      "1024-actual-lossless-detuned-story8.png": "eea5d4c545f847f67c45935733920d33d556b358",
+      "report.json": "14cdd3d1d8dd8b9871149a0ab79f312eab8fd708"
+    }
+  }
+}

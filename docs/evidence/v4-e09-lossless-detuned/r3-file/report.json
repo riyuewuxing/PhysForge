@@ -1,0 +1,1027 @@
+{
+  "model": "em-lc-rlc-oscillation",
+  "preset": "lc-lossless-detuned",
+  "mode": "file",
+  "fixture": "c7791d94006d184ca1ad99577d39955536c87b22",
+  "product": "5c995faacdfe8b227b98e8d0e0fe0b473057a622",
+  "hostVerifiedSource": "36901fe15bc0e28fa17e8286d9dffb897a84554d",
+  "run": "47475348185",
+  "net": [],
+  "errors": [],
+  "red": [],
+  "photos": {
+    "file-same-three-step-state-new-line-clearance.png": {
+      "sha": "f2412b8a51af3194d5aab3b678355f231356c924296a910a0fd79fa250b88736",
+      "bytes": 180966,
+      "viewport": {
+        "width": 1280,
+        "height": 760
+      },
+      "source": "actual native viewport"
+    }
+  },
+  "views": {
+    "file-same-three-step-state-new-line-clearance": {
+      "frame": "file-same-three-step-state-new-line-clearance.png",
+      "state": {
+        "t": 0.049999999999999996,
+        "mode": "rlc-ac-resonance",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 4,
+        "chargeQ": 0.049418829304569624,
+        "currentI": 1.9535926897143314,
+        "energyElectricJ": 0.012211103449170946,
+        "energyMagneticJ": 0.4770655496631595,
+        "initialEnergyJ": 0,
+        "totalEmEnergyJ": 0.48927665311233043,
+        "jouleHeatJ": 0,
+        "sourceWorkJ": 0.48927665311370033,
+        "energyResidualJ": -1.3699041900849807e-12,
+        "uCapV": 0.4941882930456962,
+        "uResV": 0,
+        "uIndV": 9.30647748536672,
+        "uDriveV": 9.800665778412416,
+        "lossPowerW": 0,
+        "drivePowerW": 19.146509019039915,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 0,
+        "responseKind": 2,
+        "dampedPeriod": 0.9934588265796102,
+        "impedanceR": 0,
+        "reactanceL": 1,
+        "reactanceC": 2.5,
+        "impedanceMag": 1.5,
+        "referenceCurrentPeak": 6.666666666666667,
+        "referencePhaseRad": -1.5707963267948966
+      },
+      "view": {
+        "bounds": {
+          "minX": -3.15,
+          "maxX": 3.15,
+          "minY": -2.46,
+          "maxY": 1.65
+        },
+        "width": 940,
+        "height": 443,
+        "scale": 0.8032492461814768,
+        "offsetX": 47,
+        "offsetY": -34.58759124087592
+      },
+      "canvas": {
+        "x": 11,
+        "y": 72,
+        "width": 940,
+        "height": 443,
+        "back": [
+          940,
+          443
+        ]
+      },
+      "overlays": [],
+      "groups": {
+        "circuit": {
+          "left": 214.22262773722625,
+          "top": 86.13868613138685,
+          "right": 453.77372262773724,
+          "bottom": 285.1240875912409
+        },
+        "right": {
+          "left": 498.1824817518248,
+          "top": 59.66423357664232,
+          "right": 721.0802919708029,
+          "bottom": 274.021897810219
+        },
+        "ledger": {
+          "left": 230.87591240875912,
+          "top": 294.51824817518246,
+          "right": 709.1240875912408,
+          "bottom": 304.7664233576642
+        },
+        "rail": {
+          "left": 247.95620437956202,
+          "top": 349.1751824817518,
+          "right": 692.043795620438,
+          "bottom": 377.35766423357666
+        }
+      },
+      "host": [],
+      "ink": [],
+      "inner": [],
+      "type": [
+        {
+          "s": "串联 RLC · 有向瞬时量",
+          "x": 337.62773722627736,
+          "y": 49.41605839416056,
+          "at": {
+            "x": 337.62773722627736,
+            "y": 49.41605839416056
+          },
+          "left": 282.70928019502736,
+          "right": 393.54619425752736,
+          "top": 42.44730839416056,
+          "bottom": 54.44730839416056,
+          "font": "11px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": 240.39416058394164
+        },
+        {
+          "s": "u源=9.801 V",
+          "x": 337.62773722627736,
+          "y": 279.1459854014598,
+          "at": {
+            "x": 337.62773722627736,
+            "y": 279.1459854014598
+          },
+          "left": 306.89702433565236,
+          "right": 369.02153605440236,
+          "top": 273.1772354014598,
+          "bottom": 284.1772354014598,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 227.58394160583944
+        },
+        {
+          "s": "i=1.954 A",
+          "x": 295.7810218978102,
+          "y": 137.3795620437956,
+          "at": {
+            "x": 295.7810218978102,
+            "y": 137.3795620437956
+          },
+          "left": 272.3872230696852,
+          "right": 319.8379066634352,
+          "top": 132.4108120437956,
+          "bottom": 140.4108120437956,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 108.02189781021899
+        },
+        {
+          "s": "q=0.049 C",
+          "x": 303.46715328467155,
+          "y": 161.2919708029197,
+          "at": {
+            "x": 303.46715328467155,
+            "y": 161.2919708029197
+          },
+          "left": 277.93297359717155,
+          "right": 329.05748531592155,
+          "top": 156.3232208029197,
+          "bottom": 166.3232208029197,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 112.29197080291972
+        },
+        {
+          "s": "uC=0.494 V",
+          "x": 303.46715328467155,
+          "y": 185.20437956204378,
+          "at": {
+            "x": 303.46715328467155,
+            "y": 185.20437956204375
+          },
+          "left": 274.26451656592155,
+          "right": 333.33287594092155,
+          "top": 180.23562956204375,
+          "bottom": 188.23562956204375,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 112.29197080291972
+        },
+        {
+          "s": "uL=9.306 V",
+          "x": 382.8905109489051,
+          "y": 201.43065693430657,
+          "at": {
+            "x": 382.8905109489051,
+            "y": 201.43065693430657
+          },
+          "left": 354.6009601676551,
+          "right": 411.8431476676551,
+          "top": 196.46190693430657,
+          "bottom": 204.46190693430657,
+          "font": "11px sans-serif",
+          "color": "#4ade80",
+          "factor": 1,
+          "maxWidth": 95.21167883211679
+        },
+        {
+          "s": "储能 0.489 + 热 0.000 = 0.489 J · 初始+源功 0.489 J",
+          "x": 470,
+          "y": 331.24087591240874,
+          "at": {
+            "x": 470,
+            "y": 331.24087591240874
+          },
+          "left": 342.670166015625,
+          "right": 596.829833984375,
+          "top": 324.27212591240874,
+          "bottom": 336.27212591240874,
+          "font": "11px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": 475.24817518248176
+        },
+        {
+          "s": "解析响应参考（非时域实测）",
+          "x": 599.8102189781022,
+          "y": 59.66423357664232,
+          "at": {
+            "x": 599.8102189781022,
+            "y": 59.66423357664232
+          },
+          "left": 515.3102189781022,
+          "right": 676.3102189781022,
+          "top": 51.24235857664232,
+          "bottom": 66.24235857664232,
+          "font": "13px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        },
+        {
+          "s": "无损失谐 · 特解不吸引",
+          "x": 599.8102189781022,
+          "y": 94.6788321167883,
+          "at": {
+            "x": 599.8102189781022,
+            "y": 94.6788321167883
+          },
+          "left": 540.4781877281022,
+          "right": 657.1422502281022,
+          "top": 87.9913321167883,
+          "bottom": 99.9913321167883,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        },
+        {
+          "s": "实际＝特解＋不衰减自由项",
+          "x": 599.8102189781022,
+          "y": 119.44525547445254,
+          "at": {
+            "x": 599.8102189781022,
+            "y": 119.44525547445254
+          },
+          "left": 527.8102189781022,
+          "right": 671.8102189781022,
+          "top": 111.75775547445254,
+          "bottom": 124.75775547445254,
+          "font": "12px sans-serif",
+          "color": "#94a3b8",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        },
+        {
+          "s": "自然频率 ω₀=6.32 rad/s",
+          "x": 599.8102189781022,
+          "y": 139.94160583941604,
+          "at": {
+            "x": 599.8102189781022,
+            "y": 139.94160583941604
+          },
+          "left": 537.7809221031022,
+          "right": 662.8395158531022,
+          "top": 132.25410583941604,
+          "bottom": 145.25410583941604,
+          "font": "12px sans-serif",
+          "color": "#94a3b8",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        },
+        {
+          "s": "X_L=1.00",
+          "x": 515.2627737226278,
+          "y": 181.7883211678832,
+          "at": {
+            "x": 515.2627737226278,
+            "y": 181.7883211678832
+          },
+          "left": 489.4053518476278,
+          "right": 541.4463674726278,
+          "top": 176.1008211678832,
+          "bottom": 188.1008211678832,
+          "font": "12px sans-serif",
+          "color": "#4ade80",
+          "factor": 1,
+          "maxWidth": 89.23357664233578
+        },
+        {
+          "s": "X_C=2.50",
+          "x": 515.2627737226278,
+          "y": 234.73722627737226,
+          "at": {
+            "x": 515.2627737226278,
+            "y": 234.73722627737223
+          },
+          "left": 488.4092580976278,
+          "right": 542.4424612226278,
+          "top": 229.04972627737223,
+          "bottom": 241.04972627737223,
+          "font": "12px sans-serif",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": 89.23357664233578
+        },
+        {
+          "s": "|Z|=1.500 Ω",
+          "x": 652.7591240875913,
+          "y": 227.05109489051094,
+          "at": {
+            "x": 652.7591240875913,
+            "y": 227.05109489051094
+          },
+          "left": 622.3059990875913,
+          "right": 684.2415459625913,
+          "top": 221.36359489051094,
+          "bottom": 233.36359489051094,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 109.72992700729928
+        },
+        {
+          "s": "特解 6.667 A · 非实际峰值",
+          "x": 602.3722627737227,
+          "y": 264.62773722627736,
+          "at": {
+            "x": 602.3722627737227,
+            "y": 264.62773722627736
+          },
+          "left": 532.6896455862227,
+          "right": 672.0548799612227,
+          "top": 256.94023722627736,
+          "bottom": 269.94023722627736,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        },
+        {
+          "s": "ω=4.00 rad/s",
+          "x": 316.2773722627737,
+          "y": 352.59124087591243,
+          "at": {
+            "x": 316.2773722627737,
+            "y": 352.5912408759125
+          },
+          "left": 284.3113078096487,
+          "right": 348.7434367158987,
+          "top": 347.6224908759125,
+          "bottom": 355.6224908759125,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 167.8029197080292
+        }
+      ],
+      "reference": [
+        {
+          "s": "解析响应参考（非时域实测）",
+          "x": 599.8102189781022,
+          "y": 59.66423357664232,
+          "at": {
+            "x": 599.8102189781022,
+            "y": 59.66423357664232
+          },
+          "left": 515.3102189781022,
+          "right": 676.3102189781022,
+          "top": 51.24235857664232,
+          "bottom": 66.24235857664232,
+          "font": "13px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        },
+        {
+          "s": "无损失谐 · 特解不吸引",
+          "x": 599.8102189781022,
+          "y": 94.6788321167883,
+          "at": {
+            "x": 599.8102189781022,
+            "y": 94.6788321167883
+          },
+          "left": 540.4781877281022,
+          "right": 657.1422502281022,
+          "top": 87.9913321167883,
+          "bottom": 99.9913321167883,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        },
+        {
+          "s": "实际＝特解＋不衰减自由项",
+          "x": 599.8102189781022,
+          "y": 119.44525547445254,
+          "at": {
+            "x": 599.8102189781022,
+            "y": 119.44525547445254
+          },
+          "left": 527.8102189781022,
+          "right": 671.8102189781022,
+          "top": 111.75775547445254,
+          "bottom": 124.75775547445254,
+          "font": "12px sans-serif",
+          "color": "#94a3b8",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        },
+        {
+          "s": "自然频率 ω₀=6.32 rad/s",
+          "x": 599.8102189781022,
+          "y": 139.94160583941604,
+          "at": {
+            "x": 599.8102189781022,
+            "y": 139.94160583941604
+          },
+          "left": 537.7809221031022,
+          "right": 662.8395158531022,
+          "top": 132.25410583941604,
+          "bottom": 145.25410583941604,
+          "font": "12px sans-serif",
+          "color": "#94a3b8",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        },
+        {
+          "s": "特解 6.667 A · 非实际峰值",
+          "x": 602.3722627737227,
+          "y": 264.62773722627736,
+          "at": {
+            "x": 602.3722627737227,
+            "y": 264.62773722627736
+          },
+          "left": 532.6896455862227,
+          "right": 672.0548799612227,
+          "top": 256.94023722627736,
+          "bottom": 269.94023722627736,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 256.6204379562044
+        }
+      ],
+      "q": {
+        "s": "q=0.049 C",
+        "x": 303.46715328467155,
+        "y": 161.2919708029197,
+        "at": {
+          "x": 303.46715328467155,
+          "y": 161.2919708029197
+        },
+        "left": 277.93297359717155,
+        "right": 329.05748531592155,
+        "top": 156.3232208029197,
+        "bottom": 166.3232208029197,
+        "font": "11px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": 112.29197080291972
+      }
+    }
+  },
+  "phases": {
+    "actual-compact-offline-canvas-line-clearance": "ACTUAL_SCOPE_ASSERTED"
+  },
+  "holds": [],
+  "compactProof": {
+    "file-same-three-step-state-new-line-clearance.png": {
+      "frame": "file-same-three-step-state-new-line-clearance.png",
+      "canvas": {
+        "x": 11,
+        "y": 72,
+        "width": 940,
+        "height": 443,
+        "back": [
+          940,
+          443
+        ]
+      },
+      "view": {
+        "bounds": {
+          "minX": -3.15,
+          "maxX": 3.15,
+          "minY": -2.46,
+          "maxY": 1.65
+        },
+        "width": 940,
+        "height": 443,
+        "scale": 0.8032492461814768,
+        "offsetX": 47,
+        "offsetY": -34.58759124087592
+      },
+      "segments": [
+        {
+          "a": {
+            "x": 502.45255474452557,
+            "y": 207.40875912408757
+          },
+          "b": {
+            "x": 712.5401459854015,
+            "y": 207.40875912408757
+          },
+          "label": "horizontal impedance axis",
+          "color": "#94a3b8"
+        },
+        {
+          "a": {
+            "x": 559.6715328467153,
+            "y": 250.96350364963502
+          },
+          "b": {
+            "x": 559.6715328467153,
+            "y": 161.2919708029197
+          },
+          "label": "vertical impedance axis",
+          "color": "#94a3b8"
+        },
+        {
+          "a": {
+            "x": 247.95620437956202,
+            "y": 373.0875912408759
+          },
+          "b": {
+            "x": 692.043795620438,
+            "y": 373.0875912408759
+          },
+          "label": "frequency rail",
+          "color": "#fbbf24"
+        },
+        {
+          "a": {
+            "x": 230.87591240875912,
+            "y": 294.51824817518246
+          },
+          "b": {
+            "x": 709.1240875912408,
+            "y": 294.51824817518246
+          },
+          "label": "energy top rail",
+          "color": "#94a3b8"
+        },
+        {
+          "a": {
+            "x": 230.87591240875912,
+            "y": 304.7664233576642
+          },
+          "b": {
+            "x": 709.1240875912408,
+            "y": 304.7664233576642
+          },
+          "label": "energy bottom rail",
+          "color": "#94a3b8"
+        }
+      ],
+      "labels": [
+        {
+          "label": "解析响应参考（非时域实测）",
+          "font": "13px sans-serif",
+          "at": {
+            "x": 599.8102189781022,
+            "y": 59.66423357664232
+          },
+          "ink": {
+            "left": 515.3102189781022,
+            "right": 676.3102189781022,
+            "top": 51.24235857664232,
+            "bottom": 66.24235857664232
+          },
+          "clearance": [
+            {
+              "name": "horizontal impedance axis",
+              "distanceAfterStrokeAllowance": 139.91640054744525
+            },
+            {
+              "name": "vertical impedance axis",
+              "distanceAfterStrokeAllowance": 93.79961222627739
+            },
+            {
+              "name": "frequency rail",
+              "distanceAfterStrokeAllowance": 305.59523266423355
+            },
+            {
+              "name": "energy top rail",
+              "distanceAfterStrokeAllowance": 227.02588959854015
+            },
+            {
+              "name": "energy bottom rail",
+              "distanceAfterStrokeAllowance": 237.2740647810219
+            }
+          ]
+        },
+        {
+          "label": "无损失谐 · 特解不吸引",
+          "font": "12px sans-serif",
+          "at": {
+            "x": 599.8102189781022,
+            "y": 94.6788321167883
+          },
+          "ink": {
+            "left": 540.4781877281022,
+            "right": 657.1422502281022,
+            "top": 87.9913321167883,
+            "bottom": 99.9913321167883
+          },
+          "clearance": [
+            {
+              "name": "horizontal impedance axis",
+              "distanceAfterStrokeAllowance": 106.16742700729927
+            },
+            {
+              "name": "vertical impedance axis",
+              "distanceAfterStrokeAllowance": 60.05063868613141
+            },
+            {
+              "name": "frequency rail",
+              "distanceAfterStrokeAllowance": 271.8462591240876
+            },
+            {
+              "name": "energy top rail",
+              "distanceAfterStrokeAllowance": 193.27691605839416
+            },
+            {
+              "name": "energy bottom rail",
+              "distanceAfterStrokeAllowance": 203.52509124087592
+            }
+          ]
+        },
+        {
+          "label": "实际＝特解＋不衰减自由项",
+          "font": "12px sans-serif",
+          "at": {
+            "x": 599.8102189781022,
+            "y": 119.44525547445254
+          },
+          "ink": {
+            "left": 527.8102189781022,
+            "right": 671.8102189781022,
+            "top": 111.75775547445254,
+            "bottom": 124.75775547445254
+          },
+          "clearance": [
+            {
+              "name": "horizontal impedance axis",
+              "distanceAfterStrokeAllowance": 81.40100364963503
+            },
+            {
+              "name": "vertical impedance axis",
+              "distanceAfterStrokeAllowance": 35.28421532846717
+            },
+            {
+              "name": "frequency rail",
+              "distanceAfterStrokeAllowance": 247.07983576642334
+            },
+            {
+              "name": "energy top rail",
+              "distanceAfterStrokeAllowance": 168.5104927007299
+            },
+            {
+              "name": "energy bottom rail",
+              "distanceAfterStrokeAllowance": 178.75866788321167
+            }
+          ]
+        },
+        {
+          "label": "自然频率 ω₀=6.32 rad/s",
+          "font": "12px sans-serif",
+          "at": {
+            "x": 599.8102189781022,
+            "y": 139.94160583941604
+          },
+          "ink": {
+            "left": 537.7809221031022,
+            "right": 662.8395158531022,
+            "top": 132.25410583941604,
+            "bottom": 145.25410583941604
+          },
+          "clearance": [
+            {
+              "name": "horizontal impedance axis",
+              "distanceAfterStrokeAllowance": 60.904653284671525
+            },
+            {
+              "name": "vertical impedance axis",
+              "distanceAfterStrokeAllowance": 14.787864963503665
+            },
+            {
+              "name": "frequency rail",
+              "distanceAfterStrokeAllowance": 226.58348540145985
+            },
+            {
+              "name": "energy top rail",
+              "distanceAfterStrokeAllowance": 148.01414233576642
+            },
+            {
+              "name": "energy bottom rail",
+              "distanceAfterStrokeAllowance": 158.26231751824818
+            }
+          ]
+        },
+        {
+          "label": "X_L=1.00",
+          "font": "12px sans-serif",
+          "at": {
+            "x": 515.2627737226278,
+            "y": 181.7883211678832
+          },
+          "ink": {
+            "left": 489.4053518476278,
+            "right": 541.4463674726278,
+            "top": 176.1008211678832,
+            "bottom": 188.1008211678832
+          },
+          "clearance": [
+            {
+              "name": "horizontal impedance axis",
+              "distanceAfterStrokeAllowance": 18.05793795620437
+            },
+            {
+              "name": "vertical impedance axis",
+              "distanceAfterStrokeAllowance": 16.97516537408751
+            },
+            {
+              "name": "frequency rail",
+              "distanceAfterStrokeAllowance": 183.7367700729927
+            },
+            {
+              "name": "energy top rail",
+              "distanceAfterStrokeAllowance": 105.16742700729927
+            },
+            {
+              "name": "energy bottom rail",
+              "distanceAfterStrokeAllowance": 115.41560218978103
+            }
+          ]
+        },
+        {
+          "label": "X_C=2.50",
+          "font": "12px sans-serif",
+          "at": {
+            "x": 515.2627737226278,
+            "y": 234.73722627737223
+          },
+          "ink": {
+            "left": 488.4092580976278,
+            "right": 542.4424612226278,
+            "top": 229.04972627737223,
+            "bottom": 241.04972627737223
+          },
+          "clearance": [
+            {
+              "name": "horizontal impedance axis",
+              "distanceAfterStrokeAllowance": 20.390967153284663
+            },
+            {
+              "name": "vertical impedance axis",
+              "distanceAfterStrokeAllowance": 15.97907162408751
+            },
+            {
+              "name": "frequency rail",
+              "distanceAfterStrokeAllowance": 130.78786496350367
+            },
+            {
+              "name": "energy top rail",
+              "distanceAfterStrokeAllowance": 52.218521897810234
+            },
+            {
+              "name": "energy bottom rail",
+              "distanceAfterStrokeAllowance": 62.46669708029199
+            }
+          ]
+        },
+        {
+          "label": "R=0.00 Ω",
+          "font": "12px sans-serif",
+          "at": {
+            "x": 652.7591240875913,
+            "y": 186.91240875912408
+          },
+          "ink": {
+            "left": 627.0921319000913,
+            "right": 678.4554131500913,
+            "top": 181.22490875912408,
+            "bottom": 190.22490875912408
+          },
+          "clearance": [
+            {
+              "name": "horizontal impedance axis",
+              "distanceAfterStrokeAllowance": 15.93385036496349
+            },
+            {
+              "name": "vertical impedance axis",
+              "distanceAfterStrokeAllowance": 66.17059905337601
+            },
+            {
+              "name": "frequency rail",
+              "distanceAfterStrokeAllowance": 181.61268248175182
+            },
+            {
+              "name": "energy top rail",
+              "distanceAfterStrokeAllowance": 103.04333941605839
+            },
+            {
+              "name": "energy bottom rail",
+              "distanceAfterStrokeAllowance": 113.29151459854015
+            }
+          ]
+        },
+        {
+          "label": "|Z|=1.500 Ω",
+          "font": "12px sans-serif",
+          "at": {
+            "x": 652.7591240875913,
+            "y": 227.05109489051094
+          },
+          "ink": {
+            "left": 622.3059990875913,
+            "right": 684.2415459625913,
+            "top": 221.36359489051094,
+            "bottom": 233.36359489051094
+          },
+          "clearance": [
+            {
+              "name": "horizontal impedance axis",
+              "distanceAfterStrokeAllowance": 12.704835766423372
+            },
+            {
+              "name": "vertical impedance axis",
+              "distanceAfterStrokeAllowance": 61.38446624087601
+            },
+            {
+              "name": "frequency rail",
+              "distanceAfterStrokeAllowance": 138.47399635036496
+            },
+            {
+              "name": "energy top rail",
+              "distanceAfterStrokeAllowance": 59.904653284671525
+            },
+            {
+              "name": "energy bottom rail",
+              "distanceAfterStrokeAllowance": 70.15282846715328
+            }
+          ]
+        },
+        {
+          "label": "特解 6.667 A · 非实际峰值",
+          "font": "12px sans-serif",
+          "at": {
+            "x": 602.3722627737227,
+            "y": 264.62773722627736
+          },
+          "ink": {
+            "left": 532.6896455862227,
+            "right": 672.0548799612227,
+            "top": 256.94023722627736,
+            "bottom": 269.94023722627736
+          },
+          "clearance": [
+            {
+              "name": "horizontal impedance axis",
+              "distanceAfterStrokeAllowance": 48.281478102189794
+            },
+            {
+              "name": "vertical impedance axis",
+              "distanceAfterStrokeAllowance": 4.726733576642346
+            },
+            {
+              "name": "frequency rail",
+              "distanceAfterStrokeAllowance": 101.89735401459853
+            },
+            {
+              "name": "energy top rail",
+              "distanceAfterStrokeAllowance": 23.328010948905103
+            },
+            {
+              "name": "energy bottom rail",
+              "distanceAfterStrokeAllowance": 33.57618613138686
+            }
+          ]
+        }
+      ],
+      "minimum": 4.726733576642346,
+      "actual": {
+        "t": 0.049999999999999996,
+        "mode": "rlc-ac-resonance",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 4,
+        "chargeQ": 0.049418829304569624,
+        "currentI": 1.9535926897143314,
+        "energyElectricJ": 0.012211103449170946,
+        "energyMagneticJ": 0.4770655496631595,
+        "initialEnergyJ": 0,
+        "totalEmEnergyJ": 0.48927665311233043,
+        "jouleHeatJ": 0,
+        "sourceWorkJ": 0.48927665311370033,
+        "energyResidualJ": -1.3699041900849807e-12,
+        "uCapV": 0.4941882930456962,
+        "uResV": 0,
+        "uIndV": 9.30647748536672,
+        "uDriveV": 9.800665778412416,
+        "lossPowerW": 0,
+        "drivePowerW": 19.146509019039915,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 0,
+        "responseKind": 2,
+        "dampedPeriod": 0.9934588265796102,
+        "impedanceR": 0,
+        "reactanceL": 1,
+        "reactanceC": 2.5,
+        "impedanceMag": 1.5,
+        "referenceCurrentPeak": 6.666666666666667,
+        "referencePhaseRad": -1.5707963267948966
+      }
+    }
+  },
+  "chromium": "159.0.8154.6",
+  "file": {
+    "sha": "b4b4f1bebf15976a0f8a5cf1e0b64c537dcf68ce1778532a13c48d819a41dca7",
+    "bytes": 2164234,
+    "protocol": "file:",
+    "initial": {
+      "t": 0,
+      "mode": "rlc-ac-resonance",
+      "inductanceH": 0.25,
+      "capacitanceF": 0.1,
+      "resistanceR": 0,
+      "initialChargeC": 0.5,
+      "driveVoltAmpUm": 10,
+      "driveOmega": 4,
+      "chargeQ": 0,
+      "currentI": 0,
+      "energyElectricJ": 0,
+      "energyMagneticJ": 0,
+      "initialEnergyJ": 0,
+      "totalEmEnergyJ": 0,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 0,
+      "energyResidualJ": 0,
+      "uCapV": 0,
+      "uResV": 0,
+      "uIndV": 10,
+      "uDriveV": 10,
+      "lossPowerW": 0,
+      "drivePowerW": 0,
+      "naturalPeriod": 0.9934588265796102,
+      "dampingRegime": 0,
+      "responseKind": 2,
+      "dampedPeriod": 0.9934588265796102,
+      "impedanceR": 0,
+      "reactanceL": 1,
+      "reactanceC": 2.5,
+      "impedanceMag": 1.5,
+      "referenceCurrentPeak": 6.666666666666667,
+      "referencePhaseRad": -1.5707963267948966
+    },
+    "held": {
+      "t": 0.049999999999999996,
+      "mode": "rlc-ac-resonance",
+      "inductanceH": 0.25,
+      "capacitanceF": 0.1,
+      "resistanceR": 0,
+      "initialChargeC": 0.5,
+      "driveVoltAmpUm": 10,
+      "driveOmega": 4,
+      "chargeQ": 0.049418829304569624,
+      "currentI": 1.9535926897143314,
+      "energyElectricJ": 0.012211103449170946,
+      "energyMagneticJ": 0.4770655496631595,
+      "initialEnergyJ": 0,
+      "totalEmEnergyJ": 0.48927665311233043,
+      "jouleHeatJ": 0,
+      "sourceWorkJ": 0.48927665311370033,
+      "energyResidualJ": -1.3699041900849807e-12,
+      "uCapV": 0.4941882930456962,
+      "uResV": 0,
+      "uIndV": 9.30647748536672,
+      "uDriveV": 9.800665778412416,
+      "lossPowerW": 0,
+      "drivePowerW": 19.146509019039915,
+      "naturalPeriod": 0.9934588265796102,
+      "dampingRegime": 0,
+      "responseKind": 2,
+      "dampedPeriod": 0.9934588265796102,
+      "impedanceR": 0,
+      "reactanceL": 1,
+      "reactanceC": 2.5,
+      "impedanceMag": 1.5,
+      "referenceCurrentPeak": 6.666666666666667,
+      "referencePhaseRad": -1.5707963267948966
+    }
+  },
+  "status": "ACTUAL_SCOPED_PASS"
+}

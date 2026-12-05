@@ -1,0 +1,6 @@
+modelCandidate=5c995faacdfe8b227b98e8d0e0fe0b473057a622
+harness=c7791d94006d184ca1ad99577d39955536c87b22
+knownHostFixture=36901fe15bc0e28fa17e8286d9dffb897a84554d
+knownHostSourceBlob=100dc10583220adf06126bcd944bb999ee3e7ad6
+scope=file
+b4b4f1bebf15976a0f8a5cf1e0b64c537dcf68ce1778532a13c48d819a41dca7  artifacts/e09-lossless-detuned-compact-r3/em-lc-rlc-oscillation.html
