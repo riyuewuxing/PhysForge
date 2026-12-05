@@ -1,62 +1,39 @@
 # PhysForge — Gemini 本地交接总账（Gemini Local Handoff Log）
 
 > **固定入口**：新会话开始时，只需用户发送「读取交接文件 `docs/GEMINI_LOCAL_HANDOFF.md`」，即从本文件接续当前会话簇与最新 Turn，无需用户重复背景。
-> **并行专项状态文件**：[docs/ui-reference-replica/gemini-handoff.md](ui-reference-replica/gemini-handoff.md)（V4 概念图复刻任务书指定交接单）。
-> **工程与文件边界**：遵循 [AGENTS.md](../AGENTS.md) 与 [V4_UI_REFERENCE_REPLICA_MISSION.md](V4_UI_REFERENCE_REPLICA_MISSION.md)。仅在独立分支 `assist/v4-reference-secondary-gemini`（隔离工作树 `scratch/wt-gemini-v4-ref`）修改二级界面组件、`apps/web/src/secondary-reference.css` 及 Gemini 测量/测试/交接文件；严禁修改 `App.tsx`、`index.css`、`main.tsx`、`SimulationStage.tsx`、`LeftCatalogSidebar.tsx`、`RightControlPanel.tsx`、公共相机与求解器。
+> **并行专项状态文件**：
+> - 第一批（二级界面）：[docs/ui-reference-replica/gemini-handoff.md](ui-reference-replica/gemini-handoff.md)（已由 Sol 集成）
+> - 第二批（六模型取景与可读性）：[docs/ui-reference-replica/gemini-model-framing-handoff.md](ui-reference-replica/gemini-model-framing-handoff.md)（已交付 `assist/v4-reference-model-framing-gemini`，产品 SHA `24e130c870131366f3ce66c8773ccb4a91020187`）
+> - 第三批（19 模型全预设取景与可读性）：[docs/ui-reference-replica/gemini-batch3-handoff.md](ui-reference-replica/gemini-batch3-handoff.md)（当前施工线）
+> **工程与文件边界**：遵循 [AGENTS.md](../AGENTS.md)（含 §10 公开构建资源强制门禁、§11 禁止触发设备身份授权弹窗）与 [docs/ui-reference-replica/gemini-batch3-task.md](ui-reference-replica/gemini-batch3-task.md)。仅在独立分支 `assist/v4-reference-model-framing-gemini-batch3`（隔离工作树 `scratch/wt-gemini-v4-batch3`）修改分配的 19 个模型目录及 Gemini 独立审计/交接文件。
 
 ---
 
 ## 一、当前权威状态快照
 
 - **目标仓库**：`riyuewuxing/PhysForge`（本地主路径 `D:\project code\44-PhysForge`）
-- **独立施工分支**：`assist/v4-reference-secondary-gemini`
-- **隔离工作树**：`D:\project code\44-PhysForge\scratch\wt-gemini-v4-ref`
-- **起始基线检查点**：`73491985bce46e2b95a0df8036db63ca16f70c76`（`docs(ui): prioritize original reference replica and isolate Gemini secondary UI work`）
-- **产品交付提交 SHA**：`861ec3fab6c44851e8d618bf4bbb2b54a29e9a98`
-- **当前运行状态**：`STOPPED`（会话簇 001 · Turn 6 全部验收通过并完成独立分支提交推送）
-- **任务总体进度**：
-  - [x] 环境冷启动、远程定向同步与独立工作树建立（`73491985bce46e2b95a0df8036db63ca16f70c76`）
-  - [x] 完整阅读任务书 `docs/V4_UI_REFERENCE_REPLICA_MISSION.md`
-  - [x] 建立按会话簇与 Turn 管理的 Gemini 本地交接文件 `docs/GEMINI_LOCAL_HANDOFF.md`
-  - [x] **任务 A**：`docs/ui-benchmark/` 四张原始概念图精确像素测量、色值采样、字体候选分析与输出 `docs/ui-reference-replica/gemini-reference-measurements.json` + 对比报告 + 边界框核验图
-  - [x] **任务 B**：全面排查并按原图设计语言改造 11 个独立二级界面组件与 `apps/web/src/secondary-reference.css`
-  - [x] **验收与推送**：多分辨率（`1024×571` 原图分辨率、`1280×720`、`1920×1080`、`2560×1440`、`3840×2160`、窄屏竖屏 `390×844`、投影白底）真实浏览器截图、构建与单测验证、提交并推送至 `origin/assist/v4-reference-secondary-gemini`
+- **当前批次独立分支**：`assist/v4-reference-model-framing-gemini-batch3`
+- **隔离工作树**：`D:\project code\44-PhysForge\scratch\wt-gemini-v4-batch3`
+- **任务书基线提交**：`ebac22fca1f45243e3d36419847b53fb038c6013`（代码基线 `ab29326a79bde963e4ccf1adb634176d4ad5aaf8`）
+- **当前运行状态**：`RUNNING`（会话簇 003 · 工作包 A 8 模型已验收持久化，继续推进工作包 B 6 模型与工作包 C 5 模型）
+- **第三批总体进度（19 模型）**：
+  - [x] **工作包 A（8 模型）**：`M01`、`M10`、`M11`、`E02`、`E09`、`S02`、`S04`、`N03` — 已修（`E02`/`S02`/`S04`/`N03`）与 `NO_CHANGE`（`M01`/`M10`/`M11`/`E09`）实机验毕并提交推送
+  - [ ] **工作包 B（6 模型）**：`N01`、`N02`、`O01`、`S01`、`W01`、`W02`（含 `W02` 坐标对齐修复） — 进行中
+  - [ ] **工作包 C（5 模型）**：`M02`、`M03`、`M07`、`E07`、`E08` — 待施工
 
 ---
 
 ## 二、会话簇记录
 
-### 会话簇 001（V4 原始概念图一比一复刻 · Gemini 辅助施工线）
+### 会话簇 003（V4 原始概念图复刻专项第三批 · 19 模型全预设取景与可读性）
 
-#### Turn 汇总表
-
-| Turn | 状态 | 主要施工内容 | 代码/文档检查点 | 关键结果与备注 |
+| 阶段 / Turn | 状态 | 主要施工内容 | 检查点 | 关键结果与备注 |
 |---|---|---|---|---|
-| Turn 1（代写补录） | 已收尾 | 仓库冷启动核查、历史交接读取、Git 远程状态与系统代理诊断 | 基线 `73491985` | 定位主仓库 `D:\project code\44-PhysForge`，确认主工作区含其他并行线未跟踪文件；定位 `git` 子进程未自动继承 Windows 系统代理的根因。 |
-| Turn 2 | 已收尾 | 定向同步 `origin`、建立隔离工作树、创建交接总账、初版任务 A 像素采样 | 基线 `73491985` | 于 `scratch/wt-gemini-v4-ref` 检出独立分支 `assist/v4-reference-secondary-gemini`；完成四张概念图无损解码与初版色彩边界提取。 |
-| Turn 3 | 已收尾 | 刷新任务 A 最终测量基准，完成 `secondary-reference.css` 与全部 11 个二级界面组件重构 | 工作树未提交（零越界） | 统一中性深灰毛玻璃（`#2d3037` / `#373b43`）、青绿 `#54b8c6` 与主蓝 `#4a99fb` 控件系统；核实零公共文件改动。 |
-| Turn 4 | 已收尾 | 落盘测量图文报告、编写无头浏览器审计脚本、完成全量包构建与前端 `tsc` 类型检查 | 工作树未提交 | 7 个 workspace 包构建成功；`tsc -p apps/web/tsconfig.json --noEmit` 退出码 `0`。 |
-| Turn 5 | 已收尾 | 完成 `@physforge/web` 生产构建（`/PhysForge/`）与二级界面关联 Vitest 回归 | 工作树未提交 | 主包 gzip `302.90 kB < 350 KB`；Vitest `21` 文件 / `130` 用例全绿（`exit_code=0`）。 |
-| Turn 6 | `STOPPED` | 运行多分辨率与白底投影浏览器审计、修复 `CommandPalette` 高度溢出并复验通过、多模态核验截图、落盘交接单并推送分支 | 产品 `861ec3fab6c44851e8d618bf4bbb2b54a29e9a98`（已推送至 `origin/assist/v4-reference-secondary-gemini`） | 修复 `CommandPalette` 在 `1280×720`~`2560×1440` 下的底部溢出后重跑全矩阵审计，`result: "PASS"`、`pageErrors: 0`；多模态查验 7 张代表性运行截图全部通过并推送远端。 |
+| 冷启动与基建（Turn 1–11） | 已收尾 | 隔离工作树检出、任务书与宪法 §10/§11 通读、离线依赖装配 | 基线 `ebac22fc` | 检出 `scratch/wt-gemini-v4-batch3` 分支 `assist/v4-reference-model-framing-gemini-batch3`；`pnpm install --offline` 成功。 |
+| 工作包 A 施工与实机验收（Turn 12–55） | 已交付 | 完成工作包 A 8 模型全预设基线采样、视觉诊断、`S02`/`N03`/`S04`/`E02` 修复与 `M01`/`M10`/`M11`/`E09` `NO_CHANGE` 核验、215 组多分辨率实机验收与分支推送 | 见本批最新提交 | 33 文件 / 262 用例 Vitest 全绿、`tsc --noEmit` 通过、主包 gzip `328.97 kB`、`215` 组多分辨率实机矩阵 `0` 页错/外网。 |
+| 工作包 B 施工与验收（进行中） | `RUNNING` | `N01`/`N02`/`O01`/`S01`/`W01`/`W02` 诊断与修复（含 `W02` `fdtd-overlap-invalid` 坐标对齐修复） | 进行中 | 已完成源码与断言预检，定位 `W02` `!g.valid` 分支零几何根因。 |
 
----
+### 历史会话簇摘要
 
-#### Turn 1–5 历史摘要
-
-- **Turn 1（代写补录）**：排查 `git fetch origin` TLS 握手失败原因（命令行子进程未自动继承用户代理），规避 URL 参数拦截与全量分支 fetch 超时。
-- **Turn 2**：通过临时内存环境变量同步 `origin`，建立隔离工作树 `scratch/wt-gemini-v4-ref`，创建本交接总账，完成四张概念图（`1024×571`）无损像素测量与叠加核验图生成。
-- **Turn 3**：刷新 `docs/ui-reference-replica/gemini-reference-measurements.json`，编写 `apps/web/src/secondary-reference.css` 并完成 `AnalysisLabDrawer`、`FitResidualPanel`、`ExportStudioDrawer`、`AiCopilotDrawer`、`AiVaultPanel`、`ControlledIntentPanel`、`TeachingPackDrawer`、`CommandPalette`、`LessonEditorPanel`、`BeatAdvancedFields`、`ExcalidrawOverlay` 共 11 个二级组件重构。
-- **Turn 4**：产出 `docs/ui-reference-replica/gemini-reference-report.md` 与 `scripts/ui-reference-secondary-gemini-audit.mjs`，跑通 7 个 workspace 包编译与 `tsc --noEmit`（退出码 `0`）。
-- **Turn 5**：跑通 `VITE_BASE_PATH=/PhysForge/ vite build`（主包 gzip `302.90 kB < 350 KB`）与 `21` 文件 / `130` 用例 Vitest 回归（`exit_code=0`）。
-
----
-
-#### Turn 6 详细记录（最终收尾）
-
-- **目标**：执行全分辨率与投影白底真实浏览器审计，修复任何几何溢出或视觉瑕疵，人工多模态核验实机运行截图，持久化交接单并提交推送至 `origin/assist/v4-reference-secondary-gemini`。
-- **已完成动作**：
-  1. 修复 `scripts/ui-reference-secondary-gemini-audit.mjs` 第 299 行语法引号并首次运行无头浏览器审计；审计捕获 `CommandPalette` 因外层 `pt-[6vh]` 与固定 `max-height: calc(100dvh - 2.5rem)` 叠加，在 `1280×720`、`1920×1080`、`2560×1440` 视口下底部超出视口 `3px–46px`。
-  2. 在 `apps/web/src/secondary-reference.css` 中将 `.pf-sec-palette-shell` 调整为 `max-height: calc(100dvh - max(5.5rem, 9vh))`，重新构建 `@physforge/web` 并重跑 `node scripts/ui-reference-secondary-gemini-audit.mjs`，全部 7 组视口/主题与 4 项端到端交互测试通过（`result: "PASS"`, `pageErrors: []`）。
-  3. 调用 `read_image` 逐张核验 `ref-1024x571__analysis-lab.png`、`fhd-1920x1080__command-palette-lesson-editor.png`、`fhd-1920x1080__ai-copilot-result.png`、`fhd-1920x1080__export-studio.png`、`uhd-3840x2160__analysis-lab.png`、`portrait-390x844__command-palette.png` 与 `projector-1920x1080__teaching-pack.png` 共 7 张代表性运行截图，确认玻璃材质、圆角描边、等宽数字、窄屏折叠与白底投影对比度均符合原图设计语言。
-  4. 写入 [docs/ui-reference-replica/gemini-handoff.md](ui-reference-replica/gemini-handoff.md) 与更新本交接总账，提交并推送至 `origin/assist/v4-reference-secondary-gemini`。
-- **当前状态**：`STOPPED`（已交付至独立分支，未合并 `main`，未触碰 Sol 分支，未部署或发布）。
+- **会话簇 002（第二批六模型取景与可读性）**：分支 `assist/v4-reference-model-framing-gemini`（工作树 `scratch/wt-gemini-v4-model-framing`），产品 SHA `24e130c870131366f3ce66c8773ccb4a91020187`（`STOPPED`，待 Sol 集成验收）。
+- **会话簇 001（第一批二级界面重构）**：分支 `assist/v4-reference-secondary-gemini`（工作树 `scratch/wt-gemini-v4-ref`），产品 SHA `861ec3fab6c44851e8d618bf4bbb2b54a29e9a98`（已由 Sol 集成）。

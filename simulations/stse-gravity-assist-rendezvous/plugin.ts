@@ -47,6 +47,39 @@ const paramSchema: readonly ParamFieldSpec<GravityAssistRendezvousParams>[] = [
   { key: 'deltaVFraction', kind: 'number', label: '点火变轨 Δv/v₀', defaultValue: 0.06, min: 0.01, max: 0.16, step: 0.01 }
 ];
 
+function computeS04DefaultView(params: GravityAssistRendezvousParams, view: { width: number; height: number }) {
+  const w = Math.max(1, view.width);
+  const h = Math.max(1, view.height);
+  const base = Math.max(1, 0.24 * Math.min(w, h));
+  const availW = 0.62 * w;
+  const availH = 0.60 * h;
+  const cxScreen = 0.42 * w;
+  const cyScreen = 0.47 * h;
+  if (params.mode === 'rendezvous') {
+    const span = 2.68;
+    const ppm = Math.max(0.55 * base, Math.min(1.45 * base, Math.min(availW / span, availH / span)));
+    return {
+      scale: ppm / base,
+      offsetRatioX: (cxScreen - 0.45 * w) / w,
+      offsetRatioY: (cyScreen - 0.5 * h) / h
+    };
+  }
+  const minX = params.planetOrbitRadius - 3.75;
+  const maxX = params.planetOrbitRadius + 0.95;
+  const minY = -1.62;
+  const maxY = 1.62;
+  const ppm = Math.max(
+    0.32 * base,
+    Math.min(1.35 * base, Math.min(availW / (maxX - minX), availH / (maxY - minY)))
+  );
+  const cxWorld = 0.5 * (minX + maxX);
+  return {
+    scale: ppm / base,
+    offsetRatioX: (cxScreen - 0.45 * w - cxWorld * ppm) / w,
+    offsetRatioY: (cyScreen - 0.5 * h) / h
+  };
+}
+
 export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
   GravityAssistRendezvousParams,
   GravityAssistRendezvousState
@@ -60,7 +93,9 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     version: '2.0.0'
   },
   defaultView: {
-    scale:(params,view)=>params.mode==='rendezvous'?.78:Math.min(.60,.40*view.width/(.24*Math.min(view.width,view.height)*params.planetOrbitRadius))
+    scale: (params, view) => computeS04DefaultView(params, view).scale,
+    offsetRatioX: (params, view) => computeS04DefaultView(params, view).offsetRatioX,
+    offsetRatioY: (params, view) => computeS04DefaultView(params, view).offsetRatioY
   },
   paramSchema,
   presets: gravityAssistPresets,
@@ -165,7 +200,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const entityMark=classroomMarkScale(viewport.width,viewport.height);
     const entitySize=Math.round(size*entityMark);
     const entityFont=entityMark>1?entitySize+'px system-ui, "Noto Sans CJK SC", sans-serif':font;
-    const obstacles:LabelObstacle[]=[];
+    const obstacles:LabelObstacle[]=[...(viewport.hostLabelObstacles??[])];
     const storyOrbitClearance=params.mode==='rendezvous'&&(viewport as typeof viewport & {orbitProgradeStoryClearance?: boolean}).orbitProgradeStoryClearance===true;
     const reserveOpticalInk=entityMark>1||storyOrbitClearance;
     const reserveSegment=(a:{x:number;y:number},b:{x:number;y:number},padding:number)=>{
@@ -187,8 +222,8 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
           obstacles.push({x:c.x+targetOrbitRadius*Math.cos(a),y:c.y+targetOrbitRadius*Math.sin(a),width:10,height:10});
         }
       }
-      ctx.fillStyle=paper?'#b45309':'#fbbf24';ctx.beginPath();ctx.arc(c.x,c.y,Math.max(4,m.len(.07)),0,Math.PI*2);ctx.fill();
-      labels.push({id:'central',x:c.x,y:c.y+17,text:'中心体（符号）',color:muted,font:'12px ui-sans-serif, system-ui'});
+      ctx.fillStyle=paper?'#b45309':'#fbbf24';ctx.beginPath();ctx.arc(c.x,c.y,Math.max(4*entityMark,m.len(.07)),0,Math.PI*2);ctx.fill();
+      labels.push({id:'central',x:c.x,y:c.y+17*entityMark,text:'中心体（符号）',color:muted,font:`${Math.round(12*entityMark)}px ui-sans-serif, system-ui`});
     }
     // Every stored point is real, and the moving frame uses the planet
     // position of that point's own instant. Append the actual current endpoint.

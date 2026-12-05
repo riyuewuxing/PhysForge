@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { nuclearRecoilPresets } from './presets.js';
 import {
   checkInvariants,
@@ -80,6 +80,33 @@ function halfLifePlot(state: NuclearRecoilDecayState) {
   return {sample,expected,maxT,ticksX,ticksY,cursor:coord(state.t,state.remainingCount/state.decayedFlags.length)};
 }
 
+function computeN03DefaultView(params: NuclearRecoilDecayParams, viewport: { width: number; height: number }) {
+  const w = Math.max(1, viewport.width);
+  const h = Math.max(1, viewport.height);
+  const base = Math.max(1, 0.24 * Math.min(w, h));
+  const availW = 0.62 * w;
+  const availH = 0.56 * h;
+  const bounds = params.mode === 'cloud-chamber-recoil'
+    ? { minX: -2.02, maxX: 2.02, minY: -1.56, maxY: 1.66 }
+    : params.mode === 'half-life-mc'
+      ? { minX: -1.92, maxX: 2.24, minY: -1.40, maxY: 1.64 }
+      : { minX: -1.92, maxX: 2.22, minY: -1.24, maxY: 1.22 };
+  const ppm = Math.max(
+    0.55 * base,
+    Math.min(1.45 * base, Math.min(availW / (bounds.maxX - bounds.minX), availH / (bounds.maxY - bounds.minY)))
+  );
+  const scale = ppm / base;
+  const cxScreen = 0.42 * w;
+  const cyScreen = 0.45 * h;
+  const cxWorld = 0.5 * (bounds.minX + bounds.maxX);
+  const cyWorld = 0.5 * (bounds.minY + bounds.maxY);
+  return {
+    scale,
+    offsetRatioX: (cxScreen - 0.45 * w - cxWorld * ppm) / w,
+    offsetRatioY: (cyScreen - 0.5 * h + cyWorld * ppm) / h
+  };
+}
+
 export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
   NuclearRecoilDecayParams,
   NuclearRecoilDecayState
@@ -91,6 +118,11 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     curriculumTags: ['物理观念', '科学思维', '科学态度与责任'],
     difficulty: '高三一轮',
     version: '2.0.0'
+  },
+  defaultView: {
+    scale: (p, v) => computeN03DefaultView(p, v).scale,
+    offsetRatioX: (p, v) => computeN03DefaultView(p, v).offsetRatioX,
+    offsetRatioY: (p, v) => computeN03DefaultView(p, v).offsetRatioY
   },
   paramSchema,
   presets: nuclearRecoilPresets,
@@ -185,6 +217,13 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     const m = createWorldMapper(viewport);
     if (!activeLayers.has('main')) return;
     ctx.save();
+    const mark = classroomMarkScale(viewport.width, viewport.height);
+    const strokeScale = Math.max(1, mark * 0.85);
+    const titlePx = Math.round(14 * mark);
+    const bodyPx = Math.round(13 * mark);
+    const smallPx = Math.round(12 * mark);
+    const tickPx = Math.round(11 * mark);
+    const hostObstacles = viewport.hostLabelObstacles ?? [];
     const labels: CanvasLabel[] = [];
 
     if (params.mode === 'cloud-chamber-recoil') {
@@ -195,7 +234,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       const daughterColor=projector?'#b45309':'#f59e0b';
 
       ctx.strokeStyle = 'rgba(56,189,248,0.35)';
-      ctx.lineWidth = 1;
+      ctx.lineWidth = strokeScale;
       ctx.beginPath();
       const magneticTop = m.toScreen(1.65, 0.4);
       const magneticBottom = m.toScreen(1.65, -0.8);
@@ -207,7 +246,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
         if (pts.length < 2) return;
         ctx.strokeStyle = color;
         ctx.lineWidth = lw;
-        ctx.setLineDash(dashed?[5,3]:[]);
+        ctx.setLineDash(dashed?[5*strokeScale,3*strokeScale]:[]);
         ctx.beginPath();
         pts.forEach((p, idx) => {
           const point = m.toScreen(p.x, p.y);
@@ -219,30 +258,30 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
         ctx.stroke();ctx.setLineDash([]);
       };
 
-      drawTrack(g.emitted,emittedColor,Math.max(1.25,m.len(0.014)));
-      drawTrack(g.daughter,daughterColor,Math.max(1,m.len(0.012)),true);
+      drawTrack(g.emitted,emittedColor,Math.max(1.25*strokeScale,m.len(0.014)));
+      drawTrack(g.daughter,daughterColor,Math.max(1*strokeScale,m.len(0.012)),true);
       const origin=m.toScreen(0,0);
-      ctx.strokeStyle=projector?'#be123c':'#f43f5e';ctx.lineWidth=1;
-      ctx.beginPath();ctx.arc(origin.x,origin.y,Math.max(1,m.len(0.009)),0,2*Math.PI);ctx.stroke();
+      ctx.strokeStyle=projector?'#be123c':'#f43f5e';ctx.lineWidth=strokeScale;
+      ctx.beginPath();ctx.arc(origin.x,origin.y,Math.max(2*mark,m.len(0.009)),0,2*Math.PI);ctx.stroke();
       if(g.inset){
         const tl=m.toScreen(-1.85,.81),br=m.toScreen(-.25,-.81);
-        ctx.strokeStyle=projector?'#94a3b8':'rgba(148,163,184,.55)';ctx.lineWidth=1;ctx.setLineDash([5,4]);
+        ctx.strokeStyle=projector?'#94a3b8':'rgba(148,163,184,.55)';ctx.lineWidth=strokeScale;ctx.setLineDash([5*strokeScale,4*strokeScale]);
         ctx.strokeRect(tl.x,tl.y,br.x-tl.x,br.y-tl.y);ctx.setLineDash([]);
-        drawTrack(g.inset.points,daughterColor,Math.max(1.5,m.len(.015)),true);
+        drawTrack(g.inset.points,daughterColor,Math.max(1.5*strokeScale,m.len(.015)),true);
         const o=m.toScreen(g.inset.origin.x,g.inset.origin.y);
-        ctx.strokeStyle=projector?'#be123c':'#f43f5e';ctx.beginPath();ctx.arc(o.x,o.y,Math.max(1.5,m.len(.012)),0,2*Math.PI);ctx.stroke();
+        ctx.strokeStyle=projector?'#be123c':'#f43f5e';ctx.beginPath();ctx.arc(o.x,o.y,Math.max(2*mark,m.len(.012)),0,2*Math.PI);ctx.stroke();
         labels.push(
-          {id:'daughter-inset-title',...m.toScreen(-1.05,1.02),text:'子核局部放大',color:ink,font:'bold 13px ui-sans-serif, system-ui'},
-          {id:'daughter-inset-factor',...m.toScreen(-1.05,-1.02),text:'×'+g.inset.factor.toPrecision(4)+'（相对主图）',color:ink,font:'12px ui-sans-serif, system-ui'}
+          {id:'daughter-inset-title',...m.toScreen(-1.05,1.02),text:'子核局部放大',color:ink,font:`bold ${bodyPx}px ui-sans-serif, system-ui`,height:bodyPx+6},
+          {id:'daughter-inset-factor',...m.toScreen(-1.05,-1.02),text:'×'+g.inset.factor.toPrecision(4)+'（相对主图）',color:ink,font:`${smallPx}px ui-sans-serif, system-ui`,height:smallPx+6}
         );
       }
-      labels.push({id:'recoil-legend',...m.toScreen(RECOIL_LEGEND_POSITION.x,RECOIL_LEGEND_POSITION.y),text:'实线：出射粒子；虚线：反冲子核',color:ink,font:'12px ui-sans-serif, system-ui'});
+      labels.push({id:'recoil-legend',...m.toScreen(RECOIL_LEGEND_POSITION.x,RECOIL_LEGEND_POSITION.y),text:'实线：出射粒子；虚线：反冲子核',color:ink,font:`${smallPx}px ui-sans-serif, system-ui`,height:smallPx+6});
 
       labels.push(
-        { id: 'cloud-chamber-summary', ...m.toScreen(-0.1, 1.55), text: `${params.decayKind === 'alpha' ? 'α 二体理想化' : 'β⁻ 端点理想化'} | Q = ${state.recoil.qValueMev.toFixed(3)} MeV`, color: ink, font: 'bold 14px ui-sans-serif, system-ui' },
-        { id: 'cloud-chamber-radius', ...m.toScreen(-0.1, 1.32), text: state.recoil.radiusRatioMeasured === undefined ? '无有限圆半径／无法拟合' : `数值拟合 R₁/R₂ = ${state.recoil.radiusRatioMeasured.toFixed(6)}（同一比例，轨迹截段）`, color: ink, font: '13px ui-sans-serif, system-ui' }
+        { id: 'cloud-chamber-summary', ...m.toScreen(-0.1, 1.55), text: `${params.decayKind === 'alpha' ? 'α 二体理想化' : 'β⁻ 端点理想化'} | Q = ${state.recoil.qValueMev.toFixed(3)} MeV`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 },
+        { id: 'cloud-chamber-radius', ...m.toScreen(-0.1, 1.32), text: state.recoil.radiusRatioMeasured === undefined ? '无有限圆半径／无法拟合' : `数值拟合 R₁/R₂ = ${state.recoil.radiusRatioMeasured.toFixed(6)}（同一比例，轨迹截段）`, color: ink, font: `${bodyPx}px ui-sans-serif, system-ui`, height: bodyPx + 6 }
       );
-      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height);
+      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, hostObstacles);
       ctx.restore();
       return;
     }
@@ -272,14 +311,14 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       const pw = graphBottomRight.x - px0;
       const ph = py0 - graphTopLeft.y;
       ctx.strokeStyle = '#475569';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.5 * strokeScale;
       ctx.beginPath();
       ctx.moveTo(px0, py0 - ph);
       ctx.lineTo(px0, py0);
       ctx.lineTo(px0 + pw, py0);
       ctx.stroke();
       ctx.strokeStyle = 'rgba(148,163,184,0.35)';
-      ctx.lineWidth = 1;
+      ctx.lineWidth = strokeScale;
       ctx.beginPath();
       const halfLifeRailA = m.toScreen(0.15, -1.02);
       const halfLifeRailB = m.toScreen(2.1, -1.02);
@@ -289,7 +328,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
 
       const plot=halfLifePlot(state);
       const drawPoly = (points: readonly {x:number;y:number}[], col:string, dash:boolean) => {
-        ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.setLineDash(dash?[5,4]:[]);
+        ctx.strokeStyle=col;ctx.lineWidth=2.5*strokeScale;ctx.setLineDash(dash?[5*strokeScale,4*strokeScale]:[]);
         ctx.beginPath();
         points.forEach((d,i)=>{const p=m.toScreen(d.x,d.y);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
         ctx.stroke();ctx.setLineDash([]);
@@ -297,17 +336,17 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       drawPoly(plot.expected,projector?'#b45309':'#f59e0b',true);
       drawPoly(plot.sample,projector?'#0369a1':'#38bdf8',false);
       const cursor=m.toScreen(plot.cursor.x,plot.cursor.y);
-      ctx.fillStyle=projector?'#0369a1':'#38bdf8';ctx.beginPath();ctx.arc(cursor.x,cursor.y,Math.max(2,m.len(.025)),0,2*Math.PI);ctx.fill();
+      ctx.fillStyle=projector?'#0369a1':'#38bdf8';ctx.beginPath();ctx.arc(cursor.x,cursor.y,Math.max(3*mark,m.len(.025)),0,2*Math.PI);ctx.fill();
       // Axis ticks have fixed anchors; the graph and exported diagram use the same tick coordinates.
-      ctx.font='11px ui-sans-serif, system-ui';ctx.fillStyle=muted;ctx.strokeStyle=muted;ctx.lineWidth=1;
+      ctx.font=`${tickPx}px ui-sans-serif, system-ui`;ctx.fillStyle=muted;ctx.strokeStyle=muted;ctx.lineWidth=strokeScale;
       for(const tick of plot.ticksX){const a=m.toScreen(tick.x,-.9),b=m.toScreen(tick.x,-.95),p=m.toScreen(tick.x,-1.1);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='center';ctx.fillText(tick.text,p.x,p.y);}
-      for(const tick of plot.ticksY){const a=m.toScreen(.1,tick.y),b=m.toScreen(.15,tick.y),p=m.toScreen(.06,tick.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='right';ctx.fillText(tick.text,p.x,p.y+4);}
+      for(const tick of plot.ticksY){const a=m.toScreen(.1,tick.y),b=m.toScreen(.15,tick.y),p=m.toScreen(.06,tick.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='right';ctx.fillText(tick.text,p.x,p.y+4*mark);}
       const yl=m.toScreen(.15,1.04),xl=m.toScreen(2.1,-1.3);ctx.textAlign='center';ctx.fillText('N/N₀',yl.x,yl.y);ctx.textAlign='right';ctx.fillText('t / s',xl.x,xl.y);
-      labels.push({id:'half-life-grid-legend',...m.toScreen(-1.05,1.15),text:'绿色：未衰变；灰色：已衰变',font:'12px ui-sans-serif, system-ui',color:muted});
-      labels.push({id:'half-life-legend',...m.toScreen(1.05,1.53),text:'样本阶梯 / 理论期望（虚线）',font:'12px ui-sans-serif, system-ui',color:muted});
+      labels.push({id:'half-life-grid-legend',...m.toScreen(-1.05,1.15),text:'绿色：未衰变；灰色：已衰变',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
+      labels.push({id:'half-life-legend',...m.toScreen(1.05,1.53),text:'样本阶梯 / 理论期望（虚线）',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
 
-      labels.push({ id: 'half-life-summary', ...m.toScreen(1.05, 1.28), text: `N(t) = ${state.remainingCount} / ${n} (${((100 * state.remainingCount) / n).toFixed(1)}%) | t / T₁/₂ = ${(state.t / state.halfLifeS).toFixed(2)}`, color: ink, font: 'bold 14px ui-sans-serif, system-ui' });
-      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height);
+      labels.push({ id: 'half-life-summary', ...m.toScreen(1.05, 1.28), text: `N(t) = ${state.remainingCount} / ${n} (${((100 * state.remainingCount) / n).toFixed(1)}%) | t / T₁/₂ = ${(state.t / state.halfLifeS).toFixed(2)}`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
+      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, hostObstacles);
       ctx.restore();
       return;
     }
@@ -324,12 +363,12 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       ctx.fillStyle = state.kEff > 1.02 ? '#ef4444' : state.kEff < 0.98 ? '#38bdf8' : '#4ade80';
       ctx.fillRect(barTopLeft.x, barTopLeft.y, m.len(Math.max(0.04, barW - 0.1)), m.len(h));
       ctx.fillStyle = '#e2e8f0';
-      ctx.font = '12px ui-sans-serif, system-ui';
+      ctx.font = `${smallPx}px ui-sans-serif, system-ui`;
       const label = m.toScreen(bx0 + idx * barW + 0.05, by0 - 0.04);
       ctx.fillText(`G${g.generation}`, label.x, label.y);
     });
     ctx.strokeStyle = 'rgba(148,163,184,0.35)';
-    ctx.lineWidth = 1;
+    ctx.lineWidth = strokeScale;
     ctx.beginPath();
     const rodRailTop = m.toScreen(1.85, 0.65);
     const rodRailBottom = m.toScreen(1.85, -0.9);
@@ -337,8 +376,8 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     ctx.lineTo(rodRailBottom.x, rodRailBottom.y);
     ctx.stroke();
     const regime = state.kEff > 1.02 ? '期望增长' : state.kEff < 0.98 ? '期望下降' : '期望近似不变';
-    labels.push({ id: 'chain-reaction-summary', ...m.toScreen(0, 1.05), text: `抽象代际期望（非时间仿真） → ${regime}`, color: '#e2e8f0', font: 'bold 14px ui-sans-serif, system-ui' });
-    resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height);
+    labels.push({ id: 'chain-reaction-summary', ...m.toScreen(0, 1.05), text: `抽象代际期望（非时间仿真） → ${regime}`, color: '#e2e8f0', font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
+    resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, hostObstacles);
     ctx.restore();
   },
   getControlHandles: (state, params) => {
