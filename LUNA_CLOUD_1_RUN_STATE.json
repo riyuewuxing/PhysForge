@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "agent": "Luna",
+  "branch": "assist/v4-cloud-luna-1-integrated-evidence",
+  "task_id": "PF-V4-CL1-EVIDENCE-02",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-05T15:50:29Z",
+  "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "last_evidence": [
+    {
+      "kind": "source-baseline",
+      "ref": "cloud/v4-c010-t04-cl1-integration@453365a4279b215a0aac2802737f8b9ba1d49522",
+      "note": "Exact public repo branch/ref verified; candidate is unverified and not accepted."
+    }
+  ],
+  "completed": [
+    "Confirmed original CL1 task STOPPED at a5f9b211f42a3aea17f0ad629d0dd1290865f037 per dispatch."
+  ],
+  "remaining": [
+    "Create one exact public-runner dist from product 453365a4279b215a0aac2802737f8b9ba1d49522 with artifact and SHA manifest.",
+    "Read latest CL1 receipts and A–G contract; map only evidence gaps for N01/N02/O01/S01.",
+    "Run actual integrated-build targeted tests and evidence; repair only reproducible model-owned low-risk defects.",
+    "After CL1, proceed X02 then T02 on independent scoped edits and reports."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Add a branch-specific, public-standard-runner workflow that checks out the pinned integrated candidate, builds one reusable exact dist, and persists source/toolchain/manifest provenance."
+}
