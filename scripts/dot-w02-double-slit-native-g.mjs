@@ -22,7 +22,8 @@ const addTrace=p=>p.addInitScript(()=>{
  const tagged=c=>c.canvas?.dataset?.testid==='simulation-canvas';
  const reset=()=>window.rippleNative={strokes:[],ramps:[]};
  proto.clearRect=function(){if(tagged(this))reset();return clear.apply(this,arguments);};
- proto.fillRect=function(x,y,w,h){if(tagged(this)&&String(this.fillStyle).startsWith('#')&&w>0&&h>w*3.5&&h<w*4.0){
+ proto.fillRect=function(x,y,w,h){if(tagged(this)&&x===0&&y===0&&w>=this.canvas.clientWidth&&h>=this.canvas.clientHeight)reset();
+ if(tagged(this)&&String(this.fillStyle).startsWith('#')&&w>0&&h>w*3.5&&h<w*4.0){
     const m=this.getTransform(),rec=window.rippleNative??(window.rippleNative={strokes:[],ramps:[]});rec.ramps.push([m.a*x+m.e,m.d*y+m.f,m.a*(x+w)+m.e,m.d*(y+h)+m.f]);
  }return fill.apply(this,arguments);};
  proto.fillText=function(text,x,y){if(tagged(this)&&typeof text==='string'){const m=this.getTransform(),b=this.measureText(text),rec=window.rippleNative??(window.rippleNative={strokes:[],ramps:[]});
