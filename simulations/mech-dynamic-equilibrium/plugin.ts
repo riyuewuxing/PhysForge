@@ -108,7 +108,8 @@ function hemisphereAngleTeachingBound(s:EquilibriumState):string|undefined {
     '\\theta\\in['+lo+'^\\circ,'+hi+'^\\circ]',
     'T_{\\min}='+n(Tmin),
     '\\theta\\to0^+:T\\to'+n(s.minPullForceN),
-    '\\theta=0^\\circ:N+T=mg',
+    '\\theta=0^\\circ',
+    'N+T=mg',
     '\\text{分配不唯一}'
   ].join('\\\\')+'\\end{gathered}';
 }

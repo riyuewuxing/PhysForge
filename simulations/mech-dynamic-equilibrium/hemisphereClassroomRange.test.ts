@@ -14,7 +14,8 @@ describe('hemisphere signed geometry and classroom lower-bound distinction',()=>
     expect(f).toContain('R+h\\ge R\\sec\\theta');
     expect(f).toContain('T_{\\min}=7.3550\\,\\mathrm N');
     expect(f).toContain('\\theta\\to0^+:T\\to7.3500\\,\\mathrm N');
-    expect(f).toContain('\\theta=0^\\circ:N+T=mg');
+    expect(f).toContain('\\theta=0^\\circ');
+    expect(f).toContain('N+T=mg');
     expect(items(stock).find(i=>i.id==='eq-law')?.latex).toBe('\\begin{gathered}N=\\frac{mgR}{R+h}\\\\T=\\frac{mgL}{R+h}\\end{gathered}');
     const nearPole=before({...stock,sweepAngleDeg:0});
     expect(nearPole.activeAngleDeg).toBe(1);
