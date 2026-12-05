@@ -4,6 +4,7 @@ on:
     branches: ['cloud/v4-visual-requalification-t02-dot']
     paths:
       - '.github/workflows/v4-m04-boundary-recheck.yml'
+      - 'scripts/requalification-m04-classroom-boundaries.mjs'
 permissions:
   contents: read
   actions: read

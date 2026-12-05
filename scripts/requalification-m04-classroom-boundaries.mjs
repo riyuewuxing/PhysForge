@@ -15,7 +15,8 @@ const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-
 assert.equal(build.distSha256,digest(JSON.stringify(walk(dist))));
 assert.equal(build.indexSha256,digest(fs.readFileSync(dist+'/index.html')));
 assert.equal(git(['merge-base',build.source,source]),build.source);
-assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(s=>s==='simulations/coordinate-alignment.test.ts'||/^(scripts\/|docs\/|\.github\/workflows\/)/.test(s)));
+const runtimeDiff=git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).filter(s=>s!=='CHAT_SESSION_HANDOFF.md'&&s!=='simulations/coordinate-alignment.test.ts'&&!/^(scripts\/|docs\/|\.github\/workflows\/)/.test(s));
+assert.deepEqual(runtimeDiff,[],'archive must be rebuilt if runtime code differs from the harness checkout');
 if(process.env.PHYSFORGE_PRODUCT_SHA)assert.equal(build.source,process.env.PHYSFORGE_PRODUCT_SHA);
 fs.mkdirSync(out,{recursive:true});
 const {server,origin}=await startDistServer();

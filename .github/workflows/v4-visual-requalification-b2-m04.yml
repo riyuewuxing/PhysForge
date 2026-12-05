@@ -1,9 +1,8 @@
 name: V4 M04 classroom boundaries (focused directed evidence)
 on:
-  push:
-    branches: ['cloud/v4-visual-requalification-t02-dot']
-    paths:
-      - 'scripts/requalification-m04-classroom-boundaries.mjs'
+  # Historical archive replay only. Automatic M04 script verification is
+  # owned by v4-m04-boundary-recheck.yml with the current product artifact.
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
