@@ -1,0 +1,324 @@
+{
+  "archive": [
+    1488735,
+    "65c1394252820f2b3f1943c3468200d2056b1e1da50003a89e8f443cc0b4beda",
+    3
+  ],
+  "names": [
+    "actual-Story1-1024.png",
+    "actual-Story1-3840.png",
+    "report.json"
+  ],
+  "read": {
+    "report.json": {
+      "sha": "5d884132d2a0d0c3a1be2ff566cb237ec38b2a4cf37351906589b1fbfdf687a2",
+      "top": [
+        "source",
+        "base",
+        "run",
+        "scope",
+        "prior",
+        "rows",
+        "holds",
+        "stops",
+        "blobs",
+        "dist",
+        "browser",
+        "status"
+      ],
+      "source": "6dca82b2cb35e5a472fe1a8e5a953b2f4792c8c7",
+      "rows": [
+        {
+          "label": "generated-Story1-1024",
+          "viewport": [
+            1024,
+            576
+          ],
+          "progress": "1/4",
+          "status": "WITNESSED",
+          "initial": {
+            "visual": {
+              "nativeSheetPxMin": 12,
+              "wholeLabelPxMin": 11,
+              "nativeSweepPointError": 6.355287432313019e-14,
+              "graph": [
+                206.70901639344387,
+                127.00000000000087,
+                489.2909836065561,
+                323.9999999999991
+              ],
+              "overlap": {
+                "fullscreen-title": {
+                  "apparatus": 0,
+                  "text": []
+                },
+                "fullscreen-formula": {
+                  "apparatus": 0,
+                  "text": []
+                },
+                "fullscreen-controls": {
+                  "apparatus": 0,
+                  "text": []
+                },
+                "story-hud": {
+                  "apparatus": 0,
+                  "text": []
+                },
+                "sf-parameter-panel": {
+                  "apparatus": 0,
+                  "text": []
+                }
+              },
+              "overflow": [],
+              "labelCount": 32,
+              "ppm": 80.73770491803205,
+              "graphSized": [
+                282.5819672131122,
+                196.99999999999824
+              ],
+              "captureCanvas": [
+                1,
+                77,
+                691,
+                434
+              ]
+            },
+            "paper": [
+              206.7090163934439,
+              127.00000000000088,
+              489.29098360655604,
+              164.13934426229562
+            ],
+            "outline": {
+              "simulation-canvas": [
+                1,
+                77,
+                691,
+                434
+              ],
+              "sf-canvas": null,
+              "fullscreen-title": [
+                68,
+                16,
+                666.5625,
+                68
+              ],
+              "fullscreen-formula": [
+                698.5625,
+                8,
+                1016,
+                205.25
+              ],
+              "fullscreen-controls": [
+                330.96875,
+                518,
+                693.03125,
+                572
+              ],
+              "story-hud": [
+                232.15625,
+                437.25,
+                791.84375,
+                514
+              ],
+              "sf-parameter-panel": null
+            },
+            "texts": [
+              {
+                "t": "x0=0.00",
+                "px": 12,
+                "rect": [
+                  216.2768794825829,
+                  376.98770491803185,
+                  267.1518794825829,
+                  385.98770491803185
+                ]
+              },
+              {
+                "t": "预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm",
+                "px": 12,
+                "rect": [
+                  184.29139709472656,
+                  99.5553278688535,
+                  511.01914978027344,
+                  113.5553278688535
+                ]
+              },
+              {
+                "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+                "px": 13,
+                "rect": [
+                  29.568756103515625,
+                  148.375,
+                  592.5513610839844,
+                  163.375
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "generated-Story1-3840",
+          "viewport": [
+            3840,
+            2160
+          ],
+          "progress": "1/4",
+          "status": "WITNESSED",
+          "initial": {
+            "visual": {
+              "nativeSheetPxMin": 16.14,
+              "wholeLabelPxMin": 11,
+              "nativeSweepPointError": 2.5421149729252077e-13,
+              "graph": [
+                310.4772028688594,
+                172.6562500000049,
+                2674.5227971311406,
+                1820.733749999995
+              ],
+              "overlap": {
+                "fullscreen-title": {
+                  "apparatus": 0,
+                  "text": []
+                },
+                "fullscreen-formula": {
+                  "apparatus": 0,
+                  "text": []
+                },
+                "fullscreen-controls": {
+                  "apparatus": 0,
+                  "text": []
+                },
+                "story-hud": {
+                  "apparatus": 0,
+                  "text": []
+                },
+                "sf-parameter-panel": {
+                  "apparatus": 0,
+                  "text": []
+                }
+              },
+              "overflow": [],
+              "labelCount": 32,
+              "ppm": 675.4415983606517,
+              "graphSized": [
+                2364.045594262281,
+                1648.0774999999903
+              ],
+              "captureCanvas": [
+                1,
+                122.65625,
+                2980,
+                1968.65625
+              ]
+            },
+            "paper": [
+              310.4772028688594,
+              172.656250000005,
+              2674.5227971311406,
+              483.3593852459047
+            ],
+            "outline": {
+              "simulation-canvas": [
+                1,
+                122.65625,
+                2980,
+                1968.65625
+              ],
+              "sf-canvas": null,
+              "fullscreen-title": [
+                68,
+                16,
+                1388,
+                113.65625
+              ],
+              "fullscreen-formula": [
+                2987.203125,
+                8,
+                3832,
+                393.453125
+              ],
+              "fullscreen-controls": [
+                1580.9375,
+                2063.125,
+                2259.0625,
+                2156
+              ],
+              "story-hud": [
+                1559.828125,
+                1972.359375,
+                2280.15625,
+                2059.125
+              ],
+              "sf-parameter-panel": null
+            },
+            "texts": [
+              {
+                "t": "x0=0.00",
+                "px": 16.14,
+                "rect": [
+                  444.7294786797256,
+                  529.5900256147569,
+                  513.6865099297256,
+                  541.5900256147569
+                ]
+              },
+              {
+                "t": "预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm",
+                "px": 16.14,
+                "rect": [
+                  1272.517562866211,
+                  131.8515625,
+                  1711.7747344970703,
+                  148.8515625
+                ]
+              },
+              {
+                "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+                "px": 16.14,
+                "rect": [
+                  991.847119140625,
+                  164.8515625,
+                  1690.7576416015625,
+                  182.8515625
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "files": {
+    "actual-Story1-1024.png": [
+      219289,
+      "4c3edd701c30bbfe21378f6c43a8e4c321624b26f23d529b42975edff11278f2",
+      [
+        1024,
+        576
+      ]
+    ],
+    "actual-Story1-3840.png": [
+      1319220,
+      "b46e24b26fe476be35aecb5d4c668a3a95fe36c67015777637466155f75032cd",
+      [
+        3840,
+        2160
+      ]
+    ],
+    "report.json": [
+      51315,
+      "5d884132d2a0d0c3a1be2ff566cb237ec38b2a4cf37351906589b1fbfdf687a2",
+      null
+    ]
+  },
+  "actualCaptionVsPaper": "R2 screenshot has a true white-on-white overlap; preserve raw region. Global host overlaps zero did not catch inner tape/summary collision.",
+  "preserved": [
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/root-intermediate-original/1024-summary-under-paper-before.png",
+      "blob": "c26cc73b92ea183a5c0916bc7e81b2453801481e",
+      "sha256": "4c3edd701c30bbfe21378f6c43a8e4c321624b26f23d529b42975edff11278f2",
+      "bytes": 219289
+    }
+  ]
+}

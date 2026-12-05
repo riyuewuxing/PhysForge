@@ -1,0 +1,152 @@
+{
+  "source": "3d6a24261bc19c014444e6757252ebd2264ba2d8",
+  "run": 47472513286,
+  "artifact": 15911384314,
+  "archive": {
+    "bytes": 1288655,
+    "sha256": "a0ea6bb8f0243b4b888bf4563157286caec3df57e203dedde880f56cbaed2ca3",
+    "entries": 4,
+    "crc": null
+  },
+  "html": {
+    "file": "x01-actual-under-compensated.html",
+    "bytes": 2156008,
+    "sha256": "f7d04e16ea8c59f7f35d1d73ae2e85031f1f4bae54fb1a2e0517bf03f6b2cc8c",
+    "sourceSha256": "5dc4949d49fa35cb6e4b96e7374efc3545fe915182b47c1c02110d9155f28a35"
+  },
+  "files": {
+    "export-file.log": [
+      190,
+      "9df041679e54959ba4b07c554e995719a8b658cb4e12ac228c2ac1e5d87f8588",
+      null
+    ],
+    "report.json": [
+      24399,
+      "1e2dc32325ebaedb464c2e9edc1bb79086ca3cecc2d95c5d0ec42f66ee4c6523",
+      null
+    ],
+    "61-real-1024-offline-readable-side.png": [
+      120653,
+      "faad161767c56f1fcaa24da08f86cdda50b91d27cabe7f7b0d884d434c6d2b9e",
+      [
+        1024,
+        576
+      ]
+    ],
+    "x01-actual-under-compensated.html": [
+      2156008,
+      "f7d04e16ea8c59f7f35d1d73ae2e85031f1f4bae54fb1a2e0517bf03f6b2cc8c",
+      null
+    ]
+  },
+  "prior": {
+    "original": {
+      "file": "51-file-compact-real-user-fixture.png",
+      "bytes": 116853,
+      "sha256": "18680f691999f839f98089efc8850364969d789cc612635b7fa270ef2431e479"
+    },
+    "graph": [
+      246.728,
+      168.91343999999998,
+      390.872,
+      269.4024
+    ],
+    "physics": {
+      "a": 0.7545454545454546,
+      "firstInterval": 0.018772727272727274,
+      "lastInterval": 0.056500000000000127,
+      "v0": 0.15,
+      "vEnd": 0.6027272727272728,
+      "fitF": 0.04725729928036964,
+      "fitA": -0.10169706468949369,
+      "F0": 0.06,
+      "sampleForces": [
+        0.098,
+        0.196,
+        0.294,
+        0.392,
+        0.49000000000000005,
+        0.588
+      ],
+      "measuredA": [
+        0.09268292682926829,
+        0.3238095238095237,
+        0.5441860465116282,
+        0.7545454545454552,
+        0.9555555555555557,
+        1.1478260869565218
+      ]
+    }
+  },
+  "ink": {
+    "readingRows": 3,
+    "sideClearance": 54.900801041666625,
+    "headerCenterY": 135.78844,
+    "noteCenterY": 151.03844,
+    "cross": 0
+  },
+  "proof": {
+    "caption": {
+      "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+      "px": 13,
+      "rect": [
+        89.41348266601562,
+        129.28844,
+        615.8619079589844,
+        142.28844
+      ]
+    },
+    "layout": {
+      "nativeSheetPxMin": 12,
+      "wholeLabelPxMin": 12,
+      "nativeSweepPointError": 2.842170943040401e-14,
+      "graph": [
+        246.728,
+        168.91343999999998,
+        390.872,
+        269.4024
+      ],
+      "overlap": {
+        "fullscreen-title": {
+          "apparatus": 0,
+          "text": []
+        },
+        "fullscreen-formula": {
+          "apparatus": 0,
+          "text": []
+        },
+        "fullscreen-controls": {
+          "apparatus": 0,
+          "text": []
+        },
+        "story-hud": {
+          "apparatus": 0,
+          "text": []
+        },
+        "sf-parameter-panel": {
+          "apparatus": 0,
+          "text": []
+        }
+      },
+      "overflow": [],
+      "labelCount": 31,
+      "ppm": 41.184000000000005,
+      "graphSized": [
+        144.144,
+        100.48896000000002
+      ],
+      "captureCanvas": [
+        11,
+        124,
+        695,
+        344
+      ]
+    },
+    "threeDifferences": 7,
+    "measuredRole": "圆点：模拟逐差",
+    "readingOverlap": 0,
+    "markerCount": 6
+  },
+  "compactCaptionManuallySeen": true,
+  "discoveredRemaining": "These real readings/legend were fixed (12px, no glyph cross) but the old short graph's a-title vs 1.5 tick ink boxes intersect 66.1814px², F label spans the horizontal line, and F0 tick and a=-.5 tick intersect 3.913px². Preserve as prior baseline before final short-axis correction."
+}
