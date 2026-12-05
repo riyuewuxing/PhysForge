@@ -1,0 +1,45 @@
+{
+  "preset": "dipole-opposite-charges",
+  "status": "INTEGRATED_LOCAL_NATIVE_SIGN_CAPTIONS_AND_PRINT_NOT_STRICT",
+  "scope": "Only two ideal static point charges; no unrelated model or real apparatus.",
+  "workerStop": "fb56dd7ecd614b7ae1c997eb562d9a81664b6e41",
+  "workerDurableReceipt": "https://github.com/riyuewuxing/PhysForge/blob/fb56dd7ecd614b7ae1c997eb562d9a81664b6e41/docs/v4-luna-b-e01-dipole-native-receipt.md",
+  "product": {
+    "plugin": "1d8e10e43b2e86964ba33e34f285e66b1ee0b651",
+    "engine": "d2d4a74c2aae2d62db132d4ce000d5378991703a",
+    "presets": "1f142e2e78a46e6769d6f19e447fe8cd5901b0d7",
+    "isolatedTest": "da9e78088cccdd8c6e05469b9f3631c9672584a3"
+  },
+  "trueNative": {
+    "run": 47453798230,
+    "artifact": 15904296038,
+    "sha256": "6d73954fc9102b2c607e69b88959210c039d8c13525e00db2e0fd17c66d88a0e",
+    "rawRunConclusion": "red from erroneous SVG whitespace and unpainted defs assertion",
+    "rootActuallyOpened": [
+      "actual-1280-stock-fullscreen-captions.png",
+      "actual-dipole-signed-worksheet-preview.png"
+    ],
+    "fourNativeCaptions": {
+      "fontCss": [
+        12,
+        12,
+        22,
+        20
+      ],
+      "fieldInkIntersections": 0,
+      "equipotentialInkIntersections": 0
+    },
+    "realPrint": {
+      "noOtherSvgNumberGeometryChanged": true,
+      "nonTextBytes": 166889,
+      "minGapSvgUnits": 9.2556664,
+      "actualGeometryCount": 1347
+    }
+  },
+  "stillUnverified": [
+    "Current exact offline captions and generated Story paths",
+    "Intermediate/compact and scope control on composed product",
+    "Optional illustrative trace/full motion remains separate from static source field"
+  ],
+  "strictInc": 0
+}

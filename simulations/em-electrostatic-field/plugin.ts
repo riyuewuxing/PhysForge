@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { electrostaticPresets } from './presets.js';
 import {
   checkInvariants,
@@ -150,6 +150,12 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
     }
   }
 ];
+// This exact classroom charge pair remains the same lesson while a source
+// is dragged. Other point-charge pairs and modes retain their display rules.
+function isOppositeStockPair(p: ElectrostaticParams): boolean {
+  return p.mode === 'dipole-point-charges' && p.q1MicroC === 3 && p.q2MicroC === -3;
+}
+
 // Static geometry is independent of simulation time and particle initial conditions.
 let contourCache:{key:string;value:ReturnType<typeof extractElectrostaticIsolines>}|null=null;
 let lineCache:{key:string;value:ReturnType<typeof traceFieldLines>}|null=null;
@@ -238,6 +244,9 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
             position: { x: params.x1, y: 0 },
             handleKind: 'point',
             color: params.q1MicroC >= 0 ? '#f43f5e' : '#38bdf8',
+            // The diagram already has its signed mark. An idle filled point
+            // would cover it; hover and the hit area are still available.
+            ...(isOppositeStockPair(params) ? { showWhenIdle: false } : {}),
             onDrag: (wp) => ({ x1: Number(Math.max(-2.2, Math.min(-0.3, wp.x)).toFixed(1)) })
           },
           {
@@ -246,6 +255,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
             position: { x: params.x2, y: 0 },
             handleKind: 'point',
             color: params.q2MicroC >= 0 ? '#f43f5e' : '#38bdf8',
+            ...(isOppositeStockPair(params) ? { showWhenIdle: false } : {}),
             onDrag: (wp) => ({ x2: Number(Math.max(0.3, Math.min(2.2, wp.x)).toFixed(1)) })
           }
         ]
@@ -263,8 +273,10 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     const primitives:DiagramPrimitive[]=[];
     if(params.mode==='dipole-point-charges'){
       for(const [x,q] of [[params.x1,params.q1MicroC],[params.x2,params.q2MicroC]] as const){
-        primitives.push({kind:'circle',cx:x,cy:0,r:.10},
-          {kind:'text',x,y:-.22,text:(q>0?'+':'')+q+' μC',align:'middle'});
+        primitives.push({kind:'circle',cx:x,cy:0,r:.10});
+        if (!isOppositeStockPair(params)) {
+          primitives.push({kind:'text',x,y:-.22,text:(q>0?'+':'')+q+' μC',align:'middle'});
+        }
       }
       for(const pts of linesFor(params)){
         primitives.push({kind:'polyline',points:pts});
@@ -291,11 +303,40 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       primitives.push({kind:'line',x1:seg.a.x,y1:seg.a.y,x2:seg.b.x,y2:seg.b.y,dashed:true});
     primitives.push({kind:'trajectory',points:state.trail,strokeWidth:2},{kind:'circle',cx:state.px,cy:state.py,r:.05,fill:true});
     const pts=[...state.trail,{x:state.px,y:state.py}];
-    return {width:720,height:440,viewBox:{minX:Math.min(-3.4,...pts.map(p=>p.x-.2)),minY:Math.min(-2.4,...pts.map(p=>p.y-.2)),maxX:Math.max(3.4,...pts.map(p=>p.x+.2)),maxY:Math.max(2.4,...pts.map(p=>p.y+.2))},title:'静电场与粒子运动',primitives};
+    const viewBox={minX:Math.min(-3.4,...pts.map(p=>p.x-.2)),minY:Math.min(-2.4,...pts.map(p=>p.y-.2)),maxX:Math.max(3.4,...pts.map(p=>p.x+.2)),maxY:Math.max(2.4,...pts.map(p=>p.y+.2))};
+    if (isOppositeStockPair(params)) {
+      // Put the two values in the worksheet margin directly over their sources.
+      // Field, contour and trajectory primitives retain all their original ink.
+      const y=viewBox.maxY+(viewBox.maxY-viewBox.minY)*.025;
+      primitives.push(
+        {kind:'mathLabel',x:params.x1,y,text:'+'+params.q1MicroC+' μC',align:'middle',fontSize:14},
+        {kind:'mathLabel',x:params.x2,y,text:params.q2MicroC+' μC',align:'middle',fontSize:14}
+      );
+    }
+    return {width:720,height:440,viewBox,title:'静电场与粒子运动',primitives};
   },
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {
     const m = createWorldMapper(viewport);
     const labels: CanvasLabel[] = [];
+    const stockCaptions = isOppositeStockPair(params);
+    const captionFont = stockCaptions && viewport.height >= 1700
+      ? Math.max(20, Math.round(14 * classroomMarkScale(viewport.width, viewport.height)))
+      : 12;
+    const captionHeight = Math.max(22, captionFont + 4);
+    const captionAnchors = stockCaptions
+      ? [m.toScreen(params.x1, -.15), m.toScreen(params.x2, -.15)] : [];
+    const captionObstacles: LabelObstacle[] | undefined = stockCaptions
+      ? [...(viewport.hostLabelObstacles ?? [])] : undefined;
+    // Only retain geometry within the label resolver's search radius. These
+    // are obstacles for text placement, not changes to the sampled field.
+    const captionSearch = 8 * Math.max(captionHeight + 5, 24) + 100;
+    const avoid = (ax:number,ay:number,bx:number,by:number,pad:number) => {
+      if (!captionObstacles) return;
+      const x=(ax+bx)/2,y=(ay+by)/2,width=Math.abs(bx-ax)+2*pad,height=Math.abs(by-ay)+2*pad;
+      if (captionAnchors.some(a=>Math.abs(x-a.x)<=captionSearch+width/2 && Math.abs(y-a.y)<=captionSearch+height/2)) {
+        captionObstacles.push({x,y,width,height});
+      }
+    };
     const paper=viewport.theme==='projector';
     const ink=paper?'#0f172a':'#e2e8f0', guide=paper?'#64748b':'#94a3b8';
     const blue=paper?'#0369a1':'#38bdf8', gold=paper?'#92400e':'#fbbf24',green=paper?'#166534':'#4ade80';
@@ -305,6 +346,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;
       ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
       ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-h*ux+h*.45*uy,y2-h*uy-h*.45*ux);ctx.lineTo(x2-h*ux-h*.45*uy,y2-h*uy+h*.45*ux);ctx.closePath();ctx.fill();
+      if (captionObstacles) avoid(x1,y1,x2,y2,2.5+h+width/2);
     };
     ctx.save();
 
@@ -320,6 +362,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           const b = m.toScreen(seg.b.x, seg.b.y);
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
+          if (captionObstacles) avoid(a.x,a.y,b.x,b.y,3.1);
         }
         ctx.stroke();
       }
@@ -334,11 +377,13 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         for (const pts of lines) {
           if (pts.length < 2) continue;
           ctx.beginPath();
-          const first = m.toScreen(pts[0]!.x, pts[0]!.y);
-          ctx.moveTo(first.x, first.y);
+          let previous = m.toScreen(pts[0]!.x, pts[0]!.y);
+          ctx.moveTo(previous.x, previous.y);
           for (let i = 1; i < pts.length; i++) {
             const point = m.toScreen(pts[i]!.x, pts[i]!.y);
             ctx.lineTo(point.x, point.y);
+            if (captionObstacles) avoid(previous.x,previous.y,point.x,point.y,3.25);
+            previous=point;
           }
           ctx.stroke();
           const k=Math.floor(pts.length/2),at=pts[k]!,field=evalPointChargePotentialAndField(at.x,at.y,params);
@@ -430,7 +475,8 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         ctx.save();if(!paper&&q!==0){ctx.shadowColor=color;ctx.shadowBlur=14;}
         ctx.arc(point.x, point.y,r,0,Math.PI*2);ctx.fill();ctx.restore();
         ctx.fillStyle=paper?'#fff':'#0f172a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 13px sans-serif';ctx.fillText(q>0?'+':q<0?'−':'0',point.x,point.y);ctx.textBaseline='alphabetic';
-        labels.push({ id: `charge-${label}`, x: point.x, y: point.y + m.len(0.15), text: `${label}${q > 0 ? '+' : ''}${q} μC`, color: ink, font: 'bold 12px sans-serif' });
+        if (captionObstacles) avoid(point.x-r,point.y-r,point.x+r,point.y+r,3);
+        labels.push({ id: `charge-${label}`, x: point.x, y: point.y + m.len(0.15), text: `${label}${q > 0 ? '+' : ''}${q} μC`, color: ink, font: `bold ${captionFont}px sans-serif`, ...(stockCaptions ? {height:captionHeight} : {}) });
       };
       drawCharge(params.x1, params.q1MicroC, 'q₁=');
       drawCharge(params.x2, params.q2MicroC, 'q₂=');
@@ -459,7 +505,12 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     if (activeLayers.has('profileCurve') && params.mode === 'dipole-point-charges') {
       // World-anchored inset respects pan/zoom; plot an honest range, not a clipped curve.
       const a=m.toScreen(-3.1,2.15),u=m.len(1.8)/200;
-      ctx.save();ctx.translate(a.x,a.y);ctx.scale(u,u);
+      // The standalone host can put the world-anchored top slightly outside
+      // the backing Canvas. Move only that inset, not its scale or samples.
+      const halfBorder = u / 2;
+      const profileTop = stockCaptions && a.y < halfBorder ? 6 + halfBorder : a.y;
+      if (captionObstacles) avoid(a.x,profileTop,a.x+200*u,profileTop+114*u,3);
+      ctx.save();ctx.translate(a.x,profileTop);ctx.scale(u,u);
       const samples=Array.from({length:101},(_,i)=>evalPointChargePotentialAndField(-2.8+i*5.6/100,.25,params).phi);
       const max=Math.max(1,...samples.map(Math.abs));
       ctx.fillStyle=paper?'rgba(248,250,252,.96)':'rgba(15,23,42,.90)';ctx.strokeStyle=guide;ctx.lineWidth=1;
@@ -472,7 +523,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       ctx.fillStyle=ink;ctx.fillText('−2.8',31,106);ctx.textAlign='right';ctx.fillText('2.8 x/m',190,106);ctx.restore();
     }
 
-    resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height);
+    resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, captionObstacles);
     ctx.restore();
   },
   formatFormulas:(state,params)=>{
