@@ -1,0 +1,130 @@
+{
+  "canonicalAtStart": "83d5d1e797f0b2bdea6da2a3b7655faaa16115a9",
+  "preset": "lc-lossless-detuned",
+  "priorLongTimed": {
+    "run": 47109686651,
+    "artifact": 15721521100,
+    "built": {
+      "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+      "run": "47100761554",
+      "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+      "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+      "entryGzipBytes": 332091
+    },
+    "probe": "6c40e5a0cc5c3523953a531597c49dadc5adb45f",
+    "rawZipSha256": "cc06fa1f6c50085bedd1568b37849d2f456256af6e62295657ed3b8ddced3cb4",
+    "crcCheckedMembers": 27,
+    "photos": {
+      "lc-lossless-detuned-1.png": {
+        "bytes": 595268,
+        "sha256": "d960e4c34a0280ca14018524ac381a4faf5614911518e76746f5e77284e4baa5",
+        "gitBlob": "f861e5900e304d3246f0877def478c53d5c54947"
+      },
+      "lc-lossless-detuned-2.png": {
+        "bytes": 595797,
+        "sha256": "7328ce076a9d39a0b966bec5516e63d359f87d9f26a585317dd8c3f1d9b34d94",
+        "gitBlob": "43ec36eda95d1c47fe90a62fb2d7342b5989dbd9"
+      },
+      "lc-lossless-detuned-3.png": {
+        "bytes": 602913,
+        "sha256": "4a294e8455cfbda74accdcd5459da57bdd67c72254c17d014be4dab583376a8c",
+        "gitBlob": "6dec690ad1652ec5367f9fd5eff430c326eb69bc"
+      }
+    },
+    "rawReport": {
+      "bytes": 2311990,
+      "sha256": "64f698ef6c9c335d1a509fc22e330148458452d61312ef12ccb636911a774953",
+      "gitBlob": "370747b7e48e1a38fe1625feaa09f747b78af042"
+    },
+    "actualDirectionalSummary": {
+      "renderedSamples": 303,
+      "pausedTimes": [
+        0.44583333333333297,
+        1.7458333333333285,
+        5.045833333333367
+      ],
+      "chargeCrossings": [
+        [
+          0.5958333333333324,
+          0.612499999999999,
+          0.13980239080340165,
+          -0.044206803920636945
+        ],
+        [
+          1.212499999999997,
+          1.2291666666666636,
+          -0.0786998168021506,
+          0.20482721264711495
+        ],
+        [
+          1.812499999999995,
+          1.8291666666666615,
+          0.19517592130726,
+          -0.05066837518989818
+        ],
+        [
+          2.4291666666666822,
+          2.4458333333333497,
+          -0.027465620869778207,
+          0.058556205865086294
+        ],
+        [
+          2.695833333333362,
+          2.7125000000000297,
+          0.02695013412836785,
+          -0.0366172406824699
+        ],
+        [
+          3.029166666666712,
+          3.0458333333333796,
+          -0.0869851679217546,
+          0.020014791144848953
+        ],
+        [
+          3.6458333333334094,
+          3.662500000000077,
+          0.08522151024648761,
+          -0.17138625462317483
+        ],
+        [
+          4.245833333333413,
+          4.262500000000078,
+          -0.23705561772062617,
+          0.04226532006492763
+        ],
+        [
+          4.862500000000044,
+          4.87916666666671,
+          0.06132965073115257,
+          -0.10506364607165636
+        ]
+      ],
+      "maxChargeErrorC": 2.5496738054187063e-9,
+      "maxCurrentErrorA": 1.6803071822835136e-8
+    },
+    "motionRecordedInArchive": false
+  },
+  "sealedSharedBuild": {
+    "run": 47473822381,
+    "artifact": 15912688731,
+    "manifest": {
+      "zip": "4867440d358af7c167707e3714859bf66a486fa890ea1bbcce911153d8c02b7f",
+      "sha": "60cfcd5d7c49b08ff1549349c3e01eacf228b1f7e46bebf6936117e4e6437303",
+      "source": "c5790ccce4768597af851488854016d0fa3e506d",
+      "parent": "",
+      "index": "ac0c545b017795221176fd2dbffef3210f99a61139b84fd1695dd1c6e05cb52e",
+      "sumfile": "60cfcd5d7c49b08ff1549349c3e01eacf228b1f7e46bebf6936117e4e6437303  dist.tgz",
+      "bytes": 20496699
+    },
+    "gitCommitParentVerified": "83d5d1e797f0b2bdea6da2a3b7655faaa16115a9",
+    "onlyDiff": ".github/workflows/v4-dot-integrated-e09-x01-w01-l1.yml"
+  },
+  "currentProductionBlobs": {
+    "engine": "a8f99131f3406ce4553772c87db94c72e5d14386",
+    "presets": "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+    "rk4Integrator": "4a757f50ff702a9ac848de6d7c960b6388e71890",
+    "plugin": "7ff2f9e92fd423e012d0f76459c0ec62ab68e5ed",
+    "webStage": "8d7904da4dbf52f63f80856755288b5b0d9074bd",
+    "standalone": "ffbeb331cdcdcca1493f277d31f008803569443f"
+  }
+}
