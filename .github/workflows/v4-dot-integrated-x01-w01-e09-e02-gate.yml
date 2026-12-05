@@ -1,0 +1,42 @@
+name: V4 exact integrated 150 lessons scoped regression and shared sealed dist
+on:
+  push:
+    branches: ['cloud/v4-dot-integrated-x01-w01-e09-e02-gate']
+    paths: ['.github/workflows/v4-dot-integrated-x01-w01-e09-e02-gate.yml']
+permissions:
+  contents: read
+jobs:
+  scoped-l1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec vitest run apps/web/src/presentation/liveFormulaSpecs.test.ts apps/web/src/presentation/liveFormulaEngine.test.ts simulations/wave-vibration-coupling simulations/em-lc-rlc-oscillation simulations/exp-mechanics-error-lab simulations/em-capacitor-millikan
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - name: Seal reusable exact-build bits
+        run: |
+          mkdir -p artifacts/v4-l1-dist
+          tar -C apps/web -czf artifacts/v4-l1-dist/dist.tgz dist
+          (cd artifacts/v4-l1-dist && sha256sum dist.tgz > SHA256SUMS)
+          printf '%s\n' "$GITHUB_SHA" > artifacts/v4-l1-dist/source.txt
+          git log -1 --pretty=%P > artifacts/v4-l1-dist/parent.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-integrated-150-scoped-dist
+          path: artifacts/v4-l1-dist
+          if-no-files-found: error
+          retention-days: 7
