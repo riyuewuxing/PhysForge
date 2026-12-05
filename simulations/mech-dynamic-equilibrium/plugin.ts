@@ -103,12 +103,14 @@ function hemisphereAngleTeachingBound(s:EquilibriumState):string|undefined {
   // Four digits distinguish the reachable 1° value from the one-sided
   // numerical limit even for wide h/R in the existing slider domain.
   const n=(v:number)=>v.toFixed(4)+'\\,\\mathrm N';
-  return '\\begin{gathered}'+[
-    '(1+h/R)\\cos\\theta\\ge1',
-    'T_{\\min,['+lo+'^\\circ,'+hi+'^\\circ]}='+n(Tmin),
-    '\\lim_{\\theta\\to0^+}T='+n(s.minPullForceN),
-    '\\theta=0^\\circ:\\ N+T=mg\\ (\\text{分配不唯一})'
-  ].join('\\\\')+'\\end{gathered}';
+  return '\\begin{aligned}'+[
+    '(1+h/R)\\cos\\theta&\\ge1',
+    '\\theta&\\in['+lo+'^\\circ,'+hi+'^\\circ]',
+    'T_{\\min}&='+n(Tmin),
+    '\\lim_{\\theta\\to0^+}T&='+n(s.minPullForceN),
+    '\\theta=0^\\circ:\\quad N+T&=mg',
+    '&\\text{分配不唯一}'
+  ].join('\\\\')+'\\end{aligned}';
 }
 const statusLabel = (s: EquilibriumState) => s.status === 'infeasible' ? '无平衡解：绳不可受压' :
   s.status === 'singular' ? '奇异构型：无有限解' : '近奇异：无法可靠求解';
@@ -286,11 +288,12 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       s.sphere?pair('N=\\frac{mgR}{R+h}','T=\\frac{mgL}{R+h}'):pair('N=\\frac{mg}{\\cos\\theta}','F=mg\\tan\\theta');
     const n=(value:number)=>value.toFixed(2)+'\\,\\mathrm N';
     const inclineRange=s.mode==='hemisphere-similar'?angleRange(s.mode):undefined;
-    const inclineBound=inclineRange?pair(
-      'F_{\\min,['+inclineRange[0]+'^\\circ,'+inclineRange[1]+'^\\circ]}='+
-        n(s.gravity.mag*Math.tan(inclineRange[0]*Math.PI/180)),
-      'F\\to0\\,\\mathrm N\\;(\\theta\\to0^\\circ,\\;\\text{角域外})'
-    ):undefined;
+    const inclineBound=inclineRange?'\\begin{aligned}'+[
+      '\\theta&\\in['+inclineRange[0]+'^\\circ,'+inclineRange[1]+'^\\circ]',
+      'F_{\\min}&='+n(s.gravity.mag*Math.tan(inclineRange[0]*Math.PI/180)),
+      '\\theta\\to0^+&:\\quad F\\to0\\,\\mathrm N',
+      '&\\text{角域外}'
+    ].join('\\\\')+'\\end{aligned}':undefined;
     const hemisphereBound=hemisphereAngleTeachingBound(s);
     const first=s.rod?.axialForceN!==undefined?'C='+n(s.rod.axialForceN):s.mode==='fixed-rod'?'|R|='+n(s.force1.mag):isSupport(s)?'N='+n(s.force1.mag):'T_1='+n(s.force1.mag);
     const second=(s.mode==='hemisphere-similar'?'F=':s.rod||s.sphere?'T=':'T_2=')+n(s.force2.mag);
@@ -302,7 +305,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
       ...(s.minPullForceN!==undefined?[{id:'eq-bound',
          label:hemisphereBound?'切线可行域 / 可达最小 / 球顶分配不唯一':inclineBound?'可选角域最小 / 区间外理论极限':'理论拉力下界'+(s.mode==='active-pulley-knot'?'（竖直绳极限不在滑块范围内）':s.sphere?'（球顶连续极限）':''),
          latex:hemisphereBound??inclineBound??'F_{2,\\min}='+s.minPullForceN.toFixed(2)+'\\,\\mathrm N'}]:[]),
-      ...(s.mode==='fixed-rod'?[{id:'eq-moment',label:'固定支座力矩（逆时针为正）',latex:'M_O=L(R_y\\cos\\alpha-R_x\\sin\\alpha)',...(s.rod?.supportMomentNm!==undefined?{substitutedLatex:'M_O='+s.rod.supportMomentNm.toFixed(3)+'\\,\\mathrm{N\\cdot m}'}:{})}]:[])
+      ...(s.mode==='fixed-rod'?[{id:'eq-moment',label:'固定支座力矩（逆时针为正）',latex:'\\begin{aligned}M_O&=L(R_y\\cos\\alpha\\\\&\\quad-R_x\\sin\\alpha)\\end{aligned}',...(s.rod?.supportMomentNm!==undefined?{substitutedLatex:'M_O='+s.rod.supportMomentNm.toFixed(3)+'\\,\\mathrm{N\\cdot m}'}:{})}]:[])
     ];
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
