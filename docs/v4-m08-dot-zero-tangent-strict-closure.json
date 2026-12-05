@@ -1,0 +1,65 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-spring-separation",
+  "preset": "spring-zero-tangent",
+  "currentExact": "62e3930f242aa8016bca9348830578e671ce29c5",
+  "previous": "223b39c77224acc493ff40a553df4af1166c082f",
+  "workerCheckpoint": "c81911218d29046d10f0ab582c22d588e54f2559",
+  "evidence": [
+    {
+      "run": 47122589559,
+      "id": 15731227126,
+      "scope": "old true 132 physical samples at zero-contact turning bound",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47122589559/artifacts/15731227126"
+    },
+    {
+      "run": 47347270427,
+      "id": 15848925638,
+      "scope": "original 130 unique 1280 images through the complete 1.987s cycle, no separation",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15848925638"
+    },
+    {
+      "run": 47461156085,
+      "id": 15906823065,
+      "scope": "baseline trusted original layers/Step/offline/plot plus preimage of actual compact obstruction",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47461156085/artifacts/15906823065"
+    },
+    {
+      "run": 47462600479,
+      "id": 15907134641,
+      "scope": "real 40/40 and authentic vector/SVG/formula local proof including close but nonzero force at held t1",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47462600479/artifacts/15907134641"
+    },
+    {
+      "run": 47462995965,
+      "id": 15907447196,
+      "scope": "true combined current camera, synchronous output, and genuine 0.98→1.00→0.98 both origins",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47462995965/artifacts/15907447196"
+    }
+  ],
+  "parameters": {
+    "m1": 1,
+    "m2": 2,
+    "k": 30,
+    "inclineDeg": 30,
+    "initialCompressionM": 0.98,
+    "externalPullN": 0
+  },
+  "checks": {
+    "A": "Theoretical time t=π/√10=.9934588266s at natural spring length with q'=N=0 and joint common acceleration −4.9 m/s². Real held t=1.000s has forces .00209649N not zero and returns still joined; sample is not confused with the limiting event.",
+    "B": "Exact real 1024 Story5 before/tangent/return, physical polygons and formula clear, no invented camera stop. Native late 4K formula fits 811/811.",
+    "C": "True print locality: initial force text F12 clears guide 5.887px; late native side notes distance at least119.086px to geometry. Marker only conveys direction; all physical strokes unchanged in world orientation. Root physically saw original images.",
+    "D": "Existing original 130 unique frames and 128 physical states through actual t2.1125 greater than true period 1.986917653s; all coupled, d=0, no release or terminal, no fake replay.",
+    "E": "Exact current 73 actual active states clocks consistent and meter rounding verified; physical spectrum and uPlot vs real held phase, not mere green CI.",
+    "F": "Actual no-gap chart modes and closed-slice time for both normal force and distinct velocities; coincident m1/m2 v data retained.",
+    "G": "True browser+offline exact 0.98→0.99→1.00→0.99→0.98; native slider step .01 in local threshold lane, original recontact 1.2 and .1 remain. Original true offline movement, controls and file reset separately witnessed."
+  },
+  "strictAfter": 125,
+  "notClaimed": [
+    "initial-release neighbor",
+    "external hardware",
+    "BYOK",
+    "global L3",
+    "deployment"
+  ]
+}

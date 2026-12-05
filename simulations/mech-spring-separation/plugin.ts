@@ -70,11 +70,47 @@ function earlyPullWorksheetLabels(q:DiagramPrimitive, hasForces:boolean, firstFr
   return [q];
 }
 
+const zeroTangentStock=springSepPresets.find(scene=>scene.id==='spring-zero-tangent')?.params;
+function isClassroomZeroTangentStock(p:SpringSepParams):boolean {
+  return zeroTangentStock!==undefined&&Object.entries(zeroTangentStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
+}
+function tangentWorksheet(s:SpringSepState,p:SpringSepParams,ink:DiagramPrimitive[],bounds:ReturnType<typeof springDiagram>['bounds']){
+  // Near the true turn, the contact and spring shafts can be far below
+  // one printed pixel. Keep their actual geometry AND marker types, and
+  // move the scoreable reading to a lane apart from the force origins.
+  const geometry=ink.flatMap<DiagramPrimitive>(q=>{
+    if(q.kind==='text')return q.text==='θ'?[q]:[];
+    if(q.kind==='arrow'&&q.label!=='+s'){
+      const {label:_,...arrow}=q;return [arrow];
+    }
+    return [q];
+  });
+  const {minY,maxY,maxX}=bounds,x=maxX+.31,dy=(maxY-minY)/8.6;
+  const note=(row:number,text:string,fontSize=16):DiagramPrimitive=>({
+    kind:'mathLabel',x,y:maxY-(row+.85)*dy,text,align:'start',fontSize
+  });
+  const normal=s.normalForceN===0?'0':s.normalForceN.toPrecision(4);
+  const turn=Math.PI/Math.sqrt(p.springK/(p.mass1+p.mass2));
+  const v=(s.v1>0?'+':'')+s.v1.toFixed(3);
+  return {width:1160,height:540,viewBox:{...bounds,maxX:maxX+3.42},
+    title:'零力转折附近 · 两块仍相贴',
+    primitives:[...geometry,
+      note(0,'零力转折附近 · 两块仍相贴',20),
+      note(1,'左下 m₁，右上 m₂；s=0 是弹簧原长'),
+      note(2,'此帧 t='+s.t.toFixed(3)+' s；间隙 d=0.000 m'),
+      note(3,'块间力 Fₙ='+normal+' N（此帧'+(s.normalForceN>0?'非零':'为零')+'）'),
+      note(4,'沿上坡正向 v₁=v₂='+v+' m/s'),
+      note(5,'理论首次转折 t*='+turn.toFixed(6)+' s：v=0、Fₙ=0，不脱离'),
+      note(6,'重力竖直向下；支持力垂直斜面向外'),
+      note(7,'箭尖只示方向；微小力大小以读数为准')
+    ]};
+}
+
 const recontactStock=springSepPresets.find(scene=>scene.id==='spring-recontact')?.params;
 function isClassroomRecontactStock(p:SpringSepParams):boolean {
   return recontactStock!==undefined&&Object.entries(recontactStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
 }
-function inclineStockWorksheetLabels(primitive:DiagramPrimitive,p:SpringSepParams):DiagramPrimitive[] {
+function inclineStockWorksheetLabels(primitive:DiagramPrimitive,p:SpringSepParams,tangentInitial=false):DiagramPrimitive[] {
   const {point}=springCoordinates(p);
   const at=(x:number,y:number,s:number,h:number)=>{
     const q=point(s,h);
@@ -89,7 +125,9 @@ function inclineStockWorksheetLabels(primitive:DiagramPrimitive,p:SpringSepParam
     // Force captions occupy disjoint slots in the local slope basis.
     // The arrowheads, force origins and every endpoint remain unchanged.
     const offset=primitive.label==='F弹'?[.045,.20]:
-      primitive.label==='F₁₂'?[.22,.08]:
+      // In this stock's deeper initial compression the contact caption
+      // would cross the s=0 dashed construction normal. Only move the text.
+      primitive.label==='F₁₂'?(tangentInitial?[.12,.16]:[.22,.08]):
       primitive.label==='F₂₁'?[-.015,.195]:null;
     if(offset&&primitive.label){
       const {label,...arrow}=primitive;
@@ -156,6 +194,15 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   exportDiagramIR:(s,p,opts)=>{
     const d=springDiagram(s,p,opts);
     const ink=d.items.map(i=>i.primitive);
+    if(opts?.showForceLabels!==false&&isClassroomZeroTangentStock(p)&&!s.separated&&!s.terminal){
+      if(s.t>0&&Math.abs(s.s1)<.0015&&s.normalForceN<.03){
+        return tangentWorksheet(s,p,ink,d.bounds);
+      }
+      if(s.t===0){
+        return {width:960,height:540,viewBox:d.bounds,title:'弹簧连接体 · 真实斜面与接触几何',
+          primitives:ink.flatMap(q=>inclineStockWorksheetLabels(q,p,true))};
+      }
+    }
     if(isClassroomEarlyPullStock(p)){
       const firstFree=s.separated&&!!s.release&&s.s1<0&&s.t-s.release.t<Math.PI/(2*Math.sqrt(p.springK/p.mass1));
       if((s.t===0&&!s.separated)||firstFree){
@@ -213,7 +260,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     const stockLiveContact='\\begin{gathered}F_N='+s.normalForceN.toFixed(3)+'\\,\\mathrm N\\\\'+
       'a_1='+o.a1!.toFixed(3)+',\\;a_2='+o.a2!.toFixed(3)+'\\,\\mathrm{m/s^2}\\\\'+
       '\\text{'+phase+'}\\\\d='+gapText+'\\,\\mathrm m\\end{gathered}';
-    const compactLive=isHorizontalNaturalStock(p)||isClassroomRecontactStock(p)||isClassroomEarlyPullStock(p);
+    const compactLive=isHorizontalNaturalStock(p)||isClassroomRecontactStock(p)||isClassroomEarlyPullStock(p)||isClassroomZeroTangentStock(p);
     return [
       {id:'contact',label:s.terminal?'首次再接触 · 碰撞前冻结':s.separated?'自由相 · 两体加速度独立':'共同运动 · 单边接触',latex:s.separated?'\\begin{aligned}a_1&=-ks_1/m_1-g\\sin\\theta\\\\a_2&=F/m_2-g\\sin\\theta\\end{aligned}':'F_N=\\frac{-m_2ks-m_1F}{m_1+m_2}',substitutedLatex:compactLive?stockLiveContact:liveContact},
       {id:'critical',label:'真正越界时的临界位置（不是必然分离）',latex:'s_c=-\\frac{m_1F}{m_2k}',substitutedLatex:'s_c='+(-p.mass1*f/(p.mass2*p.springK)).toFixed(3)+'\\,\\mathrm m'},

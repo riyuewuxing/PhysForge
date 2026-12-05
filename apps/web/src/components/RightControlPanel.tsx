@@ -1,5 +1,6 @@
 import React, { useMemo, useState, useSyncExternalStore } from 'react';
 import { X } from 'lucide-react';
+import { classroomCompressionStep } from '../../../../simulations/mech-spring-separation/classroomCompression.js';
 import { mToMm } from '@physforge/physics-core';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord } from '@physforge/sim-sdk';
@@ -140,7 +141,8 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       const min = field.min ?? 0;
       const max = field.max ?? 100;
       const progress = max > min ? Math.max(0, Math.min(100, ((numberValue - min) / (max - min)) * 100)) : 0;
-      const decimals = String(field.step ?? '').split('.')[1]?.length ?? 1;
+      const effectiveStep = classroomCompressionStep(plugin.meta.id,field.key,params,numberValue,field.step);
+      const decimals = String(effectiveStep ?? '').split('.')[1]?.length ?? 1;
       const showHallThicknessMm = plugin.meta.id === 'stse-em-devices-suite' &&
         params.device === 'hall-sensor' && field.key === 'hallThicknessM';
       const shortLabel = plugin.meta.id==='builder-circuit-mna' && params.topology==='divider-lamp' && field.key==='sliderR' ? '滑片下段 Rₚ' : field.label.replace(/（[^）]*）/g, '');
@@ -160,7 +162,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
             data-testid={`param-slider-${field.key}`}
             min={field.min}
             max={field.max}
-            step={field.step}
+            step={effectiveStep}
             value={numberValue}
             onChange={(event) => onUpdateParam(field.key, Number(event.target.value))}
             className="pf-slider pf-touch-target"
