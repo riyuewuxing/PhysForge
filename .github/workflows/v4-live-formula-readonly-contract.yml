@@ -1,0 +1,25 @@
+name: V4 explicit conditional readonly formula contract
+on:
+  push:
+    branches: ['cloud/v4-dot-live-formula-readonly-contract']
+    paths: ['.github/workflows/v4-live-formula-readonly-contract.yml']
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec vitest run apps/web/src/presentation/liveFormulaSpecs.test.ts apps/web/src/presentation/liveFormulaEngine.test.ts simulations/em-induction-double-rod
+      - run: pnpm --filter @physforge/web typecheck

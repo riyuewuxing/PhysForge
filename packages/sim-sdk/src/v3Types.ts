@@ -26,6 +26,8 @@ export interface LiveFormulaSpec {
    */
   latex: string;
   bindings: LiveFormulaVarBinding[];
+  /** A conditional explanatory companion card with no editable parameter token. */
+  readOnly?: true;
   /** Optional conjunction of exact parameter values. Only show a law in the physical modes in which it applies. */
   when?: Readonly<Record<string, readonly ParamValue[]>>;
   /** Optional strict lower bounds for physical-domain limits, combined with when. */

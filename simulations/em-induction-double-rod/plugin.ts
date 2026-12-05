@@ -338,6 +338,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
     id: unequalRodMomentumId,
     title: '水平、无摩擦、无外力：加权动量守恒',
     latex: unequalRodMomentumLatex,
+    readOnly: true,
     bindings: [],
     // The classroom live card uses exact declarative conditions. This adds
     // the symbolic law only for these two stock widths, not any equal rod.
