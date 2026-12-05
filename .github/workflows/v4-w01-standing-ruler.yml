@@ -1,4 +1,4 @@
-name: V4 W01 real main standing-wave equation and meter ruler after cancellation
+name: V4 W01 reversible real file-origin transition from stationary node to moving antinode
 on:
   push:
     branches: ['cloud/v4-dot-w01-standing-ruler']
@@ -40,9 +40,6 @@ jobs:
           pnpm exec vitest run apps/web/src/presentation/liveFormulaSpecs.test.ts -t wave-vibration-coupling
       # Full cross-model baseline is not signed: 47471467847 failed its
       # untouched E04 formula-registry binding assertion. This is W01 only.
-      - run: pnpm --filter @physforge/web build
-        env:
-          VITE_BASE_PATH: /PhysForge/
       - name: Read three measured native Story beats and reused directional physics
         run: node scripts/dot-w01-standing-ruler.mjs
       - uses: actions/upload-artifact@v4

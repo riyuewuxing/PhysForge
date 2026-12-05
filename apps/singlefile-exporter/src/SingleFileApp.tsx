@@ -866,7 +866,7 @@ export const SingleFileApp: React.FC = () => {
         hooks: {
           // uPlot commits scale changes during its draw; reading immediately
           // after setData may return the previous frame's range.
-          draw: [(u) => { if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=targetPlugin as unknown as ContactSlicePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
+          draw: [(u) => { if(!antiPhaseNodeScale) delete wrap.dataset.waveNodeTicks; if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=targetPlugin as unknown as ContactSlicePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
           setCursor: [
             (u) => {
               const idx = u.cursor.idx;
@@ -889,6 +889,7 @@ export const SingleFileApp: React.FC = () => {
     return () => {
       ro.disconnect();
       plot.destroy();
+      delete wrap.dataset.waveNodeTicks;
       uplotRef.current = null;
     };
   }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,waveNodeSpan]);

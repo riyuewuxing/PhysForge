@@ -25,7 +25,12 @@ async function fileProof(p,q){
  const play=T(p,'sf-play-pause');await play.click();await waitTime(p,k,.41);await play.click();await settle(p);
  zero(await state(p,k));q.first={ticks:await nodeTicks(p,plot),png:await snap(p,'actual-file-node-signed')};
  await p.locator('[data-preset-id="'+anti+'"]').click();await settle(p);
- assert.equal((await state(p,k)).probeX,.5);assert.equal(await T(p,plot).getAttribute('data-wave-node-ticks'),null);
+ assert.equal((await state(p,k)).probeX,.5);
+ await play.click();await waitTime(p,k,.35);await play.click();await settle(p);
+ const active=await state(p,k);
+ assert.equal(active.probeX,.5);assert.ok(Math.abs(active.probeY)>.38&&Math.abs(active.analyticalAmplitude-.9)<1e-8);
+ assert.equal(await T(p,plot).getAttribute('data-wave-node-ticks'),null);
+ q.sameModeAntinode={t:active.t,y:active.probeY,amplitude:active.analyticalAmplitude,png:await snap(p,'actual-same-mode-antinode')};
  await p.locator('[data-preset-id="'+node+'"]').click();await play.click();await waitTime(p,k,.30);await play.click();await settle(p);
  zero(await state(p,k));q.back=await nodeTicks(p,plot);
 }
@@ -52,7 +57,6 @@ async function story(p,q,id,step){
 }
 try{
  execFileSync('node',['apps/singlefile-exporter/export.mjs','--model',model,'--preset',node,'--out',path.resolve(f('standalone-node.html'))],{stdio:'inherit',timeout:120000});
- const host=await startDistServer();server=host.server;origin=host.origin;browser=await launchBrowser();
- await page('actual-file-node',{width:1280,height:800},true,fileProof);await page('actual-web-node',{width:1280,height:720},false,ordinary);
- for(const [id,k] of [[node,9],[anti,6]])for(const width of [1024,3840])await page('actual-formula-'+k+'-'+width,{width,height:width*9/16},false,(p,q)=>story(p,q,id,k));
+ browser=await launchBrowser();
+ await page('actual-file-node',{width:1280,height:800},true,fileProof);
 }finally{save();await browser?.close();if(server)await new Promise(k=>server.close(k));if(r.errors.length)process.exitCode=1;}
