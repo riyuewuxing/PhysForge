@@ -139,6 +139,10 @@ function isExactE09SeriesPeak(p:ParamRecord):boolean{
     p.initialChargeC===0&&p.driveVoltAmpUm===10&&typeof p.driveOmega==='number'&&
     Math.abs(p.driveOmega-1/Math.sqrt(.25*.1))<=1e-12;
 }
+function isExactM11Forced(p:ParamRecord):boolean{
+  return p.mode==='forced-resonance'&&p.lengthL===1&&p.gravityG===9.8&&p.massM===1&&p.initialAngleDeg===2&&
+    p.dampingGamma===.45&&p.driveAccelAmp===.8&&p.driveOmega===3.065;
+}
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
 
 function isM11StockComparisonBeat(
@@ -1151,8 +1155,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const m11Beat = m11Deck && m11Deck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
     const m11DampedStory=m11Beat?.id==='damped-phase-spiral'&&m11Deck?.id===M11_STOCK_STORY&&
       m11Beat.simAction==='reset-pause'&&!m11Beat.camera&&isExactM11Damped(pm);
+    const m11ForcedStory=m11Beat?.id==='forced-resonance-peak'&&m11Deck?.id===M11_STOCK_STORY&&
+      m11Beat.simAction==='reset-pause'&&!m11Beat.camera&&isExactM11Forced(pm);
     const m11StockView = m11Deck && m11Beat &&
-      (m11DampedStory||(pm.mode==='pendulum-compare'&&isM11StockComparisonBeat(m11Deck,m11Beat,p.presets)))&&
+      (m11DampedStory||m11ForcedStory||(pm.mode==='pendulum-compare'&&isM11StockComparisonBeat(m11Deck,m11Beat,p.presets)))&&
       latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' && scrub === null &&
       !showThreeRef.current && !storyCameraTweenRef.current && !userTransformedViewRef.current &&
       (m11Beat.id !== 'zero-angle-equilibrium' || pm.initialAngleDeg === 0);
@@ -1191,8 +1197,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const seeded = { ...v, ...original };
           // The compact repair already fits; the wider stationary beat
           // uses the full safe fit rather than leaving a tiny but nonclipped rig.
-          const fit = m11DampedStory
-            ? fitPendulumPresentation(seeded,Number(pm.lengthL),'damped-free',safe)?.camera ?? null
+          const fit = m11DampedStory || m11ForcedStory
+            ? fitPendulumPresentation(seeded,Number(pm.lengthL),m11ForcedStory?'forced-resonance':'damped-free',safe)?.camera ?? null
             : m11Beat.id === 'zero-angle-equilibrium' && v.height >= 800
             ? fitPendulumPresentation(seeded, Number(pm.lengthL), 'pendulum-compare', safe)?.camera ?? null
             : fitM11StockStoryViewport(seeded, Number(pm.lengthL), safe);
@@ -2698,7 +2704,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       } else if(p.meta.id==='mech-conical-turntable'&&showFbd&&!masked){
         (p as unknown as TurntableStagePlugin).renderTurntableCanvas(ctx,drawState as ConicalTurntableState,pm as ConicalTurntableParams,{...vp,theme:currentTheme,...(m07HandleLayout>1?{hostLabelObstacles}:{})},layerSet,true,showFbdComp);
       } else {
+        const m11ForcedGroundTheoryCard=p.meta.id==='mech-shm-resonance'&&isExactM11Forced(pm)&&
+          !latestRef.current.presentationMode&&!requestedStoryDeckRef.current&&
+          latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&
+          !masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'&&!dragModeRef.current;
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
+          ...(m11ForcedGroundTheoryCard ? { m11ForcedGroundTheoryCard:true } : {}),
           ...(m11Follow ? { observationFrameId: 'shm-bob', hostLabelObstacles: m11FollowHost?.obstacles, m11BobStudioLayout: m11BobLayout } : {}),
           ...(orbitStockStory && vp.width<=1500 ? { orbitProgradeStoryClearance: true } : {}),
           ...((chaseStockStory||chaseBothLockCaption) && vp.width<=1150 ? { chaseCompactStockCaptionLane:true } : {}),
@@ -3789,7 +3800,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
            (pm.mode==='obstacle-diffraction'&&pm.waveSpeed===1&&pm.wavelengthCells===12&&pm.slitSepCells===28))&&latestRef.current.scrubTime==null;
         const alignedDampedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Damped(pm)&&latestRef.current.scrubTime==null;
         const alignedSeriesPeak=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(pm)&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
+        const alignedForcedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Forced(pm)&&latestRef.current.scrubTime==null;
+        if(alignedForcedPendulum||alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
