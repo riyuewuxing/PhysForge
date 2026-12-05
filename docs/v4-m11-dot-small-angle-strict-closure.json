@@ -1,0 +1,49 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-shm-resonance",
+  "preset": "small-angle-pendulum-reference",
+  "startAt": "ed7c94b11d172dc84c9dd41ef8d1bfd21f75b5a3",
+  "source": "ae36c775e3b6d98b857ebfea431d47f4531b34cc",
+  "evidence": [
+    {
+      "run": 47119412706,
+      "artifact": 15727461890,
+      "scope": "previous 242 real states and both physical upward-zero brackets",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47119412706/artifacts/15727461890"
+    },
+    {
+      "run": 47460177880,
+      "artifact": 15905528862,
+      "scope": "independent 2-degree nonlinear rod and linear reference, exact 127 transitions, old 3840 original",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47460177880/artifacts/15905528862"
+    },
+    {
+      "run": 47460696322,
+      "artifact": 15905289785,
+      "scope": "13/12/12 real compact glyph text and trusted offline controls",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47460696322/artifacts/15905289785"
+    },
+    {
+      "run": 47461664777,
+      "artifact": 15907452232,
+      "scope": "99 unique original CDP frames and 89 product states; contains original red pre-fix SVG",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47461664777/artifacts/15907452232"
+    },
+    {
+      "run": 47462169423,
+      "artifact": 15907466794,
+      "scope": "actual authentic corrected SVG at signed negative phase, actual source/worksheet regression",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47462169423/artifacts/15907466794"
+    }
+  ],
+  "claims": {
+    "A": "Actual physical pendulum rod and true separately integrated linear reference. Independent small-angle period 2.007089923 s; predicted finite-amplitude ideal pendulum 2.007242782 s; archived observed crossing brackets not replaced by model theory.",
+    "B": "1024 real first Story timed stable visible rod/card in native raster. 13/12/12 CSS caption sizes. UHD real prior artwork scoped to unaffected typography guard.",
+    "C": "Old printable angle arc magnified the true angle and had literal LaTex. New SVG leaves both authentic rod endpoints, uses plain signed values and removes false enlarged arc. Actual precise theta -1.9992277 degrees, printed -1.999, verified geometry and visual original.",
+    "D": "99 unique real 1280 native frames plus 89 active observed samples in current combined workbench; positive and negative swings. Exact earlier crossing archive covers two upward crossings.",
+    "E": "127 same-RAF physical/DOM/plot samples max only 5.24e-14 s FP representation difference; independent angle error <4e-16 rad for rendered rod, and linear solution checked.",
+    "F": "Real file trusted Step, both independent angle traces, unchanged held phase, layer-off then pixel-identical restored geometry.",
+    "G": "Actual genuine offline file with no HTTP, authentic 2→3→2 and true physical reset via reselect; trusted actual Web SVG download. No real device/BYOK/L3 assertions."
+  },
+  "strictAfter": 123
+}

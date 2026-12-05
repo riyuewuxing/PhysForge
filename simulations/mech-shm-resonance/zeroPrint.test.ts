@@ -44,8 +44,10 @@ describe('M11 declared stock zero worksheet, no invented period',()=>{
       ]});
     }
   });
-  it('keeps all five nonzero/other-mode stocks and custom zero parameters on their exact prior path',()=>{
-    const negatives=model.presets.filter(x=>x.id!==stock.id).map(x=>resolvePluginParams(model.paramSchema,x.params));
+  it('keeps four other stocks, nonstock two degrees and custom zero on their exact prior path',()=>{
+    const known=model.presets.find(x=>x.id==='small-angle-pendulum-reference')!;
+    const negatives=model.presets.filter(x=>x.id!==stock.id&&x.id!==known.id).map(x=>resolvePluginParams(model.paramSchema,x.params));
+    negatives.push({...resolvePluginParams(model.paramSchema,known.params),driveOmega:3.14});
     expect(negatives).toHaveLength(5);
     for(const p of [...negatives,{...params,lengthL:1.1},{...params,initialAngleDeg:1},{...params,gravityG:9.9}]){
       const s=createInitialState(p);
@@ -53,5 +55,24 @@ describe('M11 declared stock zero worksheet, no invented period',()=>{
     }
     const perturbed={...createInitialState(params),omega:.01};
     expect(JSON.stringify(worksheet(perturbed,params))).toBe(JSON.stringify(before(perturbed,params)));
+  });
+});
+
+describe('M11 exact stock small-angle worksheet',()=>{
+  it('preserves all rig vectors and both signed angles without a false enlarged arc',()=>{
+    const p=resolvePluginParams(model.paramSchema,model.presets.find(x=>x.id==='small-angle-pendulum-reference')!.params);
+    let s=createInitialState(p);
+    for(let i=0;i<=60;i++){
+      if(i===0||i===60){
+        const a=worksheet(s,p),prior=before(s,p);
+        expect(a.viewBox).toEqual(prior.viewBox);
+        expect(a.primitives.filter(q=>q.kind==='line'||q.kind==='circle')).toEqual(prior.primitives.filter(q=>q.kind==='line'||q.kind==='circle'));
+        expect(a.primitives.some(q=>q.kind==='arcAngle'||q.kind==='mathLabel')).toBe(false);
+        expect(a.primitives).toContainEqual(expect.objectContaining({kind:'text',text:'实线：θ = '+radToDeg(s.theta).toFixed(3)+'°'}));
+        expect(a.primitives).toContainEqual(expect.objectContaining({kind:'text',text:'虚线参考：θlin = '+radToDeg(s.thetaLinear).toFixed(3)+'°'}));
+        if(i===60)expect(s.theta).toBeLessThan(0);
+      }
+      s=stepShmResonance(s,p,1/60).nextState;
+    }
   });
 });

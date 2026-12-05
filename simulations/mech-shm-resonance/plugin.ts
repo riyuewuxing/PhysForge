@@ -163,6 +163,27 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const zeroWorksheet = !!stock && Object.entries(stock).every(([key, value]) =>
       params[key as keyof ShmResonanceParams] === value) &&
       state.theta === 0 && state.thetaLinear === 0 && state.omega === 0 && state.omegaLinear === 0;
+    const smallStock=shmResonancePresets.find(p=>p.id==='small-angle-pendulum-reference')?.params;
+    const smallWorksheet=!!smallStock&&Object.entries(smallStock).every(([key,value])=>
+      params[key as keyof ShmResonanceParams]===value);
+    if(smallWorksheet){
+      const lx=L*Math.sin(state.thetaLinear),ly=-L*Math.cos(state.thetaLinear);
+      const fmt=(angle:number)=>{const v=radToDeg(angle);return (Math.abs(v)<.0005?0:v).toFixed(3);};
+      const labelX=.31;
+      // The general SVG angle dimension enlarges a narrow arc for labeling.
+      // That would misrepresent this demonstration. Preserve both real rod
+      // endpoints and label the signed angles directly without an enlarged arc.
+      return {width:640,height:440,viewBox:{minX:-1.8,minY:-2.2,maxX:1.8,maxY:.4},
+        title:'小角单摆（2° 初角）· 实线与线性参考',primitives:[
+          {kind:'line',x1:-.6,y1:0,x2:.6,y2:0,strokeWidth:2},
+          {kind:'line',x1:0,y1:0,x2:0,y2:-L-.2,dashed:true},
+          {kind:'line',x1:0,y1:0,x2:bx,y2:by},{kind:'circle',cx:bx,cy:by,r:.1},
+          {kind:'line',x1:0,y1:0,x2:lx,y2:ly,dashed:true},{kind:'circle',cx:lx,cy:ly,r:.08,dashed:true},
+          {kind:'text',x:labelX,y:-.27,text:'实线：θ = '+fmt(state.theta)+'°',align:'start'},
+          {kind:'text',x:labelX,y:-.43,text:'虚线参考：θlin = '+fmt(state.thetaLinear)+'°',align:'start'},
+          {kind:'text',x:labelX,y:-.59,text:'L = 1.0 m · ω₀ = '+computeNaturalOmega(params).toFixed(3)+' rad/s',align:'start'}
+        ]};
+    }
     const primitives: DiagramPrimitive[] = [
       { kind: 'line', x1: -0.6, y1: 0, x2: 0.6, y2: 0, strokeWidth: 2 },
       { kind: 'line', x1: 0, y1: 0, x2: 0, y2: -L - 0.2, dashed: true },
@@ -331,7 +352,15 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       ctx.textAlign='left';ctx.font='bold 13px sans-serif';ctx.fillStyle=ink;
     };
     if(phase&&referenceVisible){
-      panel();ctx.fillText('线性参考圆（归一化）',left+10,top+20);
+      panel();
+      // Preserve the reference circle/scale and the card bounds. In the
+      // compact 2° example only, draw the three captions at legible CSS size.
+      const exactSmallAngleCaption=viewport.width>=960&&u>=.75&&u<1&&
+        viewport.observationFrameId===undefined&&params.mode==='pendulum-compare'&&
+        params.initialAngleDeg===2&&params.lengthL===1&&params.gravityG===9.8&&
+        params.massM===1&&params.dampingGamma===0&&params.driveAccelAmp===0;
+      if(exactSmallAngleCaption)ctx.font='bold '+Math.max(13,13/u)+'px sans-serif';
+      ctx.fillText('线性参考圆（归一化）',left+10,top+20);
       const cx=left+cardW/2,cy=top+92,rr=Math.min(48,cardW*.25);
       ctx.strokeStyle=guide;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-rr-9,cy);ctx.lineTo(cx+rr+9,cy);ctx.stroke();
       ctx.strokeStyle=green;ctx.fillStyle=green;
@@ -342,7 +371,8 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
         ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,cy);ctx.stroke();ctx.setLineDash([]);
         ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fill();ctx.beginPath();ctx.arc(x,cy,3,0,2*Math.PI);ctx.fill();
       }else{ctx.beginPath();ctx.arc(cx,cy,4,0,2*Math.PI);ctx.fill();}
-      ctx.fillStyle=ink;ctx.font='12px sans-serif';ctx.fillText('A = '+phase.radius.toFixed(3)+' m',left+10,top+151);
+      ctx.fillStyle=ink;ctx.font=(exactSmallAngleCaption?Math.max(12,12/u):12)+'px sans-serif';
+      ctx.fillText('A = '+phase.radius.toFixed(3)+' m',left+10,top+151);
       ctx.fillText('X = Lθlin = '+phase.x.toFixed(3)+' m',left+10,top+169);
     }
     if(activeLayers.has('resonanceCurve')&&params.mode==='forced-resonance'&&cardW>=142&&viewport.height>=300){

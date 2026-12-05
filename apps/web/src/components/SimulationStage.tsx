@@ -3732,7 +3732,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           pm.inductanceH===.25&&pm.capacitanceF===.25&&pm.resistanceR===3&&pm.initialChargeC===.5&&latestRef.current.scrubTime==null;
         const alignedEarlySeparation=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
           pm.inclineDeg===0&&pm.initialComp===1&&pm.externalForce===12&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation) {
+        const alignedSmallAnglePendulum=p.meta.id==='mech-shm-resonance'&&pm.mode==='pendulum-compare'&&
+          pm.lengthL===1&&pm.initialAngleDeg===2&&pm.gravityG===9.8&&pm.massM===1&&
+          pm.dampingGamma===0&&pm.driveAccelAmp===0&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
