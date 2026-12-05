@@ -1,0 +1,18 @@
+{
+  "status": "BASELINE_WITNESS_PENDING",
+  "model": "exp-mechanics-error-lab",
+  "preset": "af-over-compensated-a-intercept",
+  "base": "4a716e089860c2135a6d8e115dbb1d4e555f8bd4",
+  "strictLedgerAdmission": false,
+  "crediblePrior": {
+    "baseline": [
+      46932343808,
+      15633644317
+    ],
+    "seedRepeat": [
+      47079997898,
+      15706476857
+    ]
+  },
+  "next": "Read actual native visuals and both scoped control+worksheet outcomes before changing exact stock labels; host sharing and global ledger remain root's."
+}

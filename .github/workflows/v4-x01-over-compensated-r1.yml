@@ -1,0 +1,64 @@
+name: "V4 X01 over-compensated: native stock baseline"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-f-mechanics-over-compensated']
+    paths: ['.github/workflows/v4-x01-over-compensated-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-model-from-sealed-product:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify regular runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Wait only for the named shared sealed Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 36); do
+            if test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47473822381/artifacts?name=v4-integrated-e09-x01-w01-l1-dist" --jq '.total_count')" = 1; then exit 0; fi
+            if test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47473822381" --jq '.status')" = completed; then exit 1; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-integrated-e09-x01-w01-l1-dist
+          path: apps/web/dist
+          run-id: '47473822381'
+          github-token: ${{ github.token }}
+      - name: Native exact stock, ruler/mass/Step and actual worksheet
+        run: |
+          node --check scripts/dot-x01-over-compensated-r1.mjs
+          node scripts/dot-x01-over-compensated-r1.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-x01-over-compensated-r1
+          path: artifacts/v4-x01-over-compensated-r1/
+          if-no-files-found: warn
+          retention-days: 30
