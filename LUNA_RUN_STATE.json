@@ -3,32 +3,31 @@
   "agent": "Luna",
   "branch": "assist/v4-reference-batch3-luna-b",
   "task_id": "PF-V4-LUNA-B3-B-20261205",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T11:58:15Z",
-  "latest_product_sha": "14eb24379b727679dd964c464440b7e4ba5f5a42",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-05T12:16:05Z",
+  "latest_product_sha": "75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e",
   "last_evidence": [
-    "Gemini worktree pkgB-final report: 225 preset-by-viewport rows, 356 PNG frames, all recorded PNG hashes match, O01/W01/W02/N01/N02 have no row issues",
-    "Targeted physics/diagram tests: 8 files, 109 passed; N01/N02 responsive geometry and W02 invalid-overlap assertions included",
-    "Targeted browser interaction audit: W01 amplitude 0.60→0.65→0.60 and W02 wavelength 10→11→10 reflected in rendered datasets; W01 progressed t=0→0.9208s; W02 valid geometry progressed and invalid overlap remained halted; 19 rows, 0 issues",
-    "Vite production build passed; direct package typechecks passed for apps/web and 9 workspace packages; scripts typecheck has pre-existing errors in two untouched test files; Corepack pnpm bootstrap blocked by registry DNS ENOTFOUND",
-    "S01 repaired to true-geometry responsive fit with camera auto-fit/manual-orbit checks; final product-SHA matrix pending"
+    "Targeted six-model tests before the final W02 mobile label adjustment: 8 files, 109 passed.",
+    "Post-adjustment W02 tests: 2 files, 21 passed; Vite production build completed successfully with /PhysForge/ base path and 328.99 KiB gzip main entry.",
+    "N01/W02 browser matrix report at source SHA 03f8620586d7f2424fc2312404d1a3285844e0a0: 75 rows, 0 automated issues. Manual review found W02 invalid-status text inside the portrait tank; code and regression were corrected at 75eaaedf, but a post-fix screenshot was not captured.",
+    "N02 and S01 reports each contain 15 rows and 0 automated issues; their reports record HEAD 14eb24379b727679dd964c464440b7e4ba5f5a42 while the modified working tree content was later committed in 03f8620586d7f2424fc2312404d1a3285844e0a0.",
+    "W01/W02 dynamic-interaction audit: 19 rows, 0 issues; amplitude 0.60→0.65→0.60 and wavelengthCells 10→11→10 were reflected in rendered data; valid simulations advanced and the invalid W02 geometry stayed halted.",
+    "Corepack pnpm typecheck could not start because registry.npmjs.org DNS resolution returned ENOTFOUND; direct workspace checks passed earlier, with two pre-existing errors limited to untouched scripts test files."
   ],
   "completed": [
-    "Read repository and batch handoff instructions",
-    "Created isolated worktree and branch from the committed Gemini package A checkpoint",
-    "Imported all five existing uncommitted Gemini package B changes without modifying the Gemini worktree",
-    "Inspected pkgB-final inventory, coverage, and image hashes"
+    "Read repository and batch handoff instructions.",
+    "Created the independent worktree and branch and preserved the Gemini worktree.",
+    "Committed scoped B-package model, test, and audit-harness work in 03f8620586d7f2424fc2312404d1a3285844e0a0.",
+    "Committed the W02 portrait invalid-status placement fix and coordinate regression in 75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e.",
+    "Saved the independent interim handoff and selected B-only browser evidence."
   ],
   "remaining": [
-    "Commit scoped product and audit-harness changes, then capture final product-SHA browser matrices for N01, N02, S01, and W02",
-    "Review final screenshots for N01/N02/S01/W02 and revalidate reused Gemini O01/W01 all-preset evidence and hashes",
-    "Assemble independent pkgB-final report with 225 preset-by-viewport rows and B-only screenshots/hashes",
-    "Write the independent B handoff with source SHA, checks, screenshot paths and hashes, limitations, and STOPPED status",
-    "Push the independent branch through the already-authorized noninteractive connection",
-    "Write the independent B handoff with source SHA, checks, screenshot paths and hashes, limitations, and STOPPED status",
-    "Commit and push the independent branch through an already-authorized noninteractive connection"
+    "Run and visually inspect post-75eaaedf final-SHA browser matrices for all six models; specifically capture W02 invalid geometry at 390×844.",
+    "Revalidate or reuse O01 and W01 full-preset evidence in the independent B path and assemble the 225-row pkgB-final report.",
+    "Complete cross-model review of preset inventory, coordinates, physics, workbench/direct presentation, projector theme, resolutions, and manual camera ownership.",
+    "Complete final Sol integration acceptance."
   ],
   "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Finalize the scoped diff and commit the product/audit changes so final browser evidence is tied to a fixed product SHA."
+  "stop_reason": "Manual stop requested by the user on 2026-12-05; current work was to be pushed before all assigned acceptance evidence was complete.",
+  "next_action": "If this work package is resumed, first capture and review the post-fix W02 invalid-overlap portrait screenshot at 390×844, then complete the missing final-SHA matrix and aggregate report."
 }

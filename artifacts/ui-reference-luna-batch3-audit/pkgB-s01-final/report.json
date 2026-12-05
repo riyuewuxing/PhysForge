@@ -1,0 +1,4852 @@
+{
+  "tag": "audit",
+  "pkg": "B",
+  "sourceSha": "14eb24379b727679dd964c464440b7e4ba5f5a42",
+  "capturedAt": "2026-12-05T10:47:24.470Z",
+  "note": "Headless stateless Chromium desktop browser verification against built /PhysForge/ bundle (zero user browser profile, zero external network requests, full DOM option inventory, explicit html[data-theme] assertion, DPR-normalized CSS bounding boxes, and genuine state progression checks).",
+  "rows": [
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce",
+      "presetLabel": "1. 磁瓶往复反射约束（θ = 52° > 逃逸锥角 38.7°）",
+      "domPresetCount": 3,
+      "viewport": "1024x571",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-trapped-bounce_1024x571__studio.png",
+          "sha256": "09c866f598ba08aeb2eea6a662ac5108876731ebe28cf79cf39efd0b3512c238",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "mirror-trapped-bounce",
+            "canvas": {
+              "x": 53,
+              "y": 62.984375,
+              "w": 970,
+              "h": 507,
+              "right": 1023,
+              "bottom": 569.984375
+            },
+            "backing": {
+              "width": 970,
+              "height": 507
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 1.576021507213444,
+                  "z": 1.2313229506513166
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.2313229506513166,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  4.075856380210787,
+                  2.5374909547098494,
+                  4.9424981984793686
+                ],
+                "quaternion": [
+                  -0.2494613395580304,
+                  0.23906336353759633,
+                  0.06369793771312074,
+                  0.9362480018729543
+                ],
+                "target": [
+                  1.2812477289117559,
+                  -0.8061827524488249,
+                  -0.17299862471490662
+                ],
+                "projection": [
+                  1.361629026597688,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.004137361648914,
+                  -1,
+                  0,
+                  0,
+                  -0.10020686808244571,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 206.02126952069779,
+                "right": 529.294358690247,
+                "top": 72.98984589127012,
+                "bottom": 264.80438776508925,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 1024,
+                "h": 61.984375,
+                "right": 1024,
+                "bottom": 61.984375
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 52,
+                "h": 571,
+                "right": 52,
+                "bottom": 571
+              },
+              {
+                "id": "right-control-panel",
+                "x": 808.015625,
+                "y": 70.96875,
+                "w": 200,
+                "h": 384.453125,
+                "right": 1008.015625,
+                "bottom": 455.421875
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 279,
+                "y": 426.09375,
+                "w": 369,
+                "h": 131.921875,
+                "right": 648,
+                "bottom": 558.015625
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 65,
+                "y": 508.015625,
+                "w": 162.140625,
+                "h": 49.984375,
+                "right": 227.140625,
+                "bottom": 558
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 14035,
+            "avail": 351470,
+            "density": 0.0399,
+            "availCss": {
+              "left": 54,
+              "top": 64,
+              "right": 1022,
+              "bottom": 569,
+              "width": 969,
+              "height": 506
+            },
+            "fgBboxCss": {
+              "left": 96,
+              "top": 140,
+              "right": 584,
+              "bottom": 474,
+              "width": 489,
+              "height": 335
+            },
+            "occupancyX": 0.5046,
+            "occupancyY": 0.6621,
+            "occupancyArea": 0.3341
+          }
+        },
+        "fullscreen": {
+          "file": "S01_mirror-trapped-bounce_1024x571__fullscreen.png",
+          "sha256": "46e80c50a892ff74879aa7cb3f8ccabf5e1a773f318e84e07240786173a93e9d",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1022,
+              "h": 569,
+              "right": 1023,
+              "bottom": 570
+            },
+            "backing": {
+              "width": 1022,
+              "height": 569
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 1.576021507213444,
+                  "z": 1.2313229506513166
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.2313229506513166,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  3.842562038660739,
+                  2.8570794250153138,
+                  4.372897567925939
+                ],
+                "quaternion": [
+                  -0.24946133955803046,
+                  0.23906336353759622,
+                  0.06369793771312071,
+                  0.9362480018729543
+                ],
+                "target": [
+                  1.2024892488128702,
+                  -0.30169630134480563,
+                  -0.4597232583177304
+                ],
+                "projection": [
+                  1.450387160284514,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0042019646880536,
+                  -1,
+                  0,
+                  0,
+                  -0.10021009823440268,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 171.73646931852664,
+                "right": 555.5680680263424,
+                "top": 134.7425747009301,
+                "bottom": 373.24573433814925,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 67.984375,
+                "y": 19.984375,
+                "w": 281.390625,
+                "h": 39.5,
+                "right": 349.375,
+                "bottom": 59.484375
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 835.984375,
+                "y": 15.984375,
+                "w": 172.03125,
+                "h": 263.328125,
+                "right": 1008.015625,
+                "bottom": 279.3125
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 306.8359375,
+                "y": 506.0625,
+                "w": 410.328125,
+                "h": 51.953125,
+                "right": 717.1640625,
+                "bottom": 558.015625
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 18347,
+            "avail": 499087,
+            "density": 0.0368,
+            "availCss": {
+              "left": 1,
+              "top": 1,
+              "right": 1022,
+              "bottom": 569,
+              "width": 1022,
+              "height": 569
+            },
+            "fgBboxCss": {
+              "left": 51,
+              "top": 139,
+              "right": 557,
+              "bottom": 526,
+              "width": 507,
+              "height": 388
+            },
+            "occupancyX": 0.4961,
+            "occupancyY": 0.6819,
+            "occupancyArea": 0.3383
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce",
+      "presetLabel": "1. 磁瓶往复反射约束（θ = 52° > 逃逸锥角 38.7°）",
+      "domPresetCount": 3,
+      "viewport": "1920x1080",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-trapped-bounce_1920x1080__studio.png",
+          "sha256": "aba787340b6f3c6ebc49c22916b80ee5b5fb439999b08322f8ad8c86235fae37",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "mirror-trapped-bounce",
+            "canvas": {
+              "x": 98.5,
+              "y": 117.25,
+              "w": 1821,
+              "h": 962,
+              "right": 1919.5,
+              "bottom": 1079.25
+            },
+            "backing": {
+              "width": 1821,
+              "height": 962
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 1.576021507213444,
+                  "z": 1.2313229506513166
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.2313229506513166,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  2.2762526192298194,
+                  1.7114715331113164,
+                  3.2309423740600702
+                ],
+                "quaternion": [
+                  -0.2494613395580303,
+                  0.2390633635375964,
+                  0.06369793771312071,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.5056247955012335,
+                  -0.4070367942041529,
+                  -0.010170116997547926
+                ],
+                "projection": [
+                  1.3762194839293997,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0046066602767603,
+                  -1,
+                  0,
+                  0,
+                  -0.100230333013838,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 298.9668306970456,
+                "right": 1289.422701939188,
+                "top": 81.04993829148289,
+                "bottom": 675.5677670837971,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 116.25,
+                "right": 1920,
+                "bottom": 116.25
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 97.5,
+                "h": 1080,
+                "right": 97.5,
+                "bottom": 1080
+              },
+              {
+                "id": "right-control-panel",
+                "x": 1515,
+                "y": 133.125,
+                "w": 375,
+                "h": 685.375,
+                "right": 1890,
+                "bottom": 818.5
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 523.125,
+                "y": 809.875,
+                "w": 691.875,
+                "h": 245.75,
+                "right": 1215,
+                "bottom": 1055.625
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 110.5,
+                "y": 985.5,
+                "w": 277.859375,
+                "h": 81.5,
+                "right": 388.359375,
+                "bottom": 1067
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 47244,
+            "avail": 573300,
+            "density": 0.0824,
+            "availCss": {
+              "left": 99,
+              "top": 118.5,
+              "right": 1918.5,
+              "bottom": 1077,
+              "width": 1821,
+              "height": 960
+            },
+            "fgBboxCss": {
+              "left": 184.5,
+              "top": 207,
+              "right": 1381.5,
+              "bottom": 948,
+              "width": 1198.5,
+              "height": 742.5
+            },
+            "occupancyX": 0.6582,
+            "occupancyY": 0.7734,
+            "occupancyArea": 0.509
+          }
+        },
+        "fullscreen": {
+          "file": "S01_mirror-trapped-bounce_1920x1080__fullscreen.png",
+          "sha256": "c065e47c9d8819b7c57fea7f51fe5151ba75b52b4ebd4fb2339699b05475ca69",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1918,
+              "h": 1078,
+              "right": 1919,
+              "bottom": 1079
+            },
+            "backing": {
+              "width": 1918,
+              "height": 1078
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 1.576021507213444,
+                  "z": 1.2313229506513166
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.2313229506513166,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  1.1235829824317483,
+                  1.0792821610960557,
+                  3.3311848080569577
+                ],
+                "quaternion": [
+                  -0.1670867022187951,
+                  0.11099834502003704,
+                  0.018934676178934157,
+                  0.9794911328758722
+                ],
+                "target": [
+                  0.3512953362437469,
+                  -0.13346804613043478,
+                  -0.03253471256175857
+                ],
+                "projection": [
+                  1.4641741458498008,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0047375146137196,
+                  -1,
+                  0,
+                  0,
+                  -0.10023687573068599,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 122.3339151865179,
+                "right": 1511.8835572684222,
+                "top": 196.4134059140433,
+                "bottom": 823.9054800454443,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 127.484375,
+                "y": 37.5,
+                "w": 527.890625,
+                "h": 70.578125,
+                "right": 655.375,
+                "bottom": 108.078125
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 1567.453125,
+                "y": 30,
+                "w": 322.546875,
+                "h": 466.171875,
+                "right": 1890,
+                "bottom": 496.171875
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 576.6875,
+                "y": 959.875,
+                "w": 766.625,
+                "h": 95.75,
+                "right": 1343.3125,
+                "bottom": 1055.625
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 79227,
+            "avail": 798413,
+            "density": 0.0992,
+            "availCss": {
+              "left": 1.5,
+              "top": 1.5,
+              "right": 1917,
+              "bottom": 1077,
+              "width": 1917,
+              "height": 1077
+            },
+            "fgBboxCss": {
+              "left": 106.5,
+              "top": 210,
+              "right": 1488,
+              "bottom": 1002,
+              "width": 1383,
+              "height": 793.5
+            },
+            "occupancyX": 0.7214,
+            "occupancyY": 0.7368,
+            "occupancyArea": 0.5315
+          }
+        },
+        "fullscreenLate": {
+          "file": "S01_mirror-trapped-bounce_1920x1080__fullscreen_late.png",
+          "sha256": "9b186ee363ecdf3e496405729b1893713791651aeecccd4ab68611e0fd3baf3c",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1918,
+              "h": 1078,
+              "right": 1919,
+              "bottom": 1079
+            },
+            "backing": {
+              "width": 1918,
+              "height": 1078
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0.9374999999999979,
+                "position": {
+                  "x": 0.053061055338884944,
+                  "y": -0.0060062236013913,
+                  "z": 0.8833945630073501
+                },
+                "velocity": {
+                  "x": -1.0472296330926198,
+                  "y": -1.6583766688398782,
+                  "z": 0.3912760148798445
+                },
+                "bField": {
+                  "x": -0.08137820797535258,
+                  "y": 0.009211571655686633,
+                  "z": 3.854836725609283
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 515,
+                "muDev": 0.0012786433198980181,
+                "vParallel": 0.40932849094411883,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  1.1235829824317483,
+                  1.0792821610960555,
+                  3.3311848080569577
+                ],
+                "quaternion": [
+                  -0.1670867022187951,
+                  0.11099834502003704,
+                  0.018934676178934153,
+                  0.9794911328758722
+                ],
+                "target": [
+                  0.3512953362437469,
+                  -0.13346804613043478,
+                  -0.03253471256175857
+                ],
+                "projection": [
+                  1.4641741458498008,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0047375146137196,
+                  -1,
+                  0,
+                  0,
+                  -0.10023687573068599,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 122.33391518651769,
+                "right": 1511.8835572684225,
+                "top": 196.41340591404318,
+                "bottom": 823.9054800454442,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 127.484375,
+                "y": 37.5,
+                "w": 527.890625,
+                "h": 70.578125,
+                "right": 655.375,
+                "bottom": 108.078125
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 1567.453125,
+                "y": 30,
+                "w": 322.546875,
+                "h": 702,
+                "right": 1890,
+                "bottom": 732
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 576.6875,
+                "y": 959.875,
+                "w": 766.625,
+                "h": 95.75,
+                "right": 1343.3125,
+                "bottom": 1055.625
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 80745,
+            "avail": 764344,
+            "density": 0.1056,
+            "availCss": {
+              "left": 1.5,
+              "top": 1.5,
+              "right": 1917,
+              "bottom": 1077,
+              "width": 1917,
+              "height": 1077
+            },
+            "fgBboxCss": {
+              "left": 106.5,
+              "top": 210,
+              "right": 1486.5,
+              "bottom": 1002,
+              "width": 1381.5,
+              "height": 793.5
+            },
+            "occupancyX": 0.7207,
+            "occupancyY": 0.7368,
+            "occupancyArea": 0.531
+          },
+          "dynamicEvidence": {
+            "before": {
+              "renderer": "three3d",
+              "t": 0,
+              "position": {
+                "x": 0.04,
+                "y": 0,
+                "z": 0
+              },
+              "trailLength": 1
+            },
+            "after": {
+              "renderer": "three3d",
+              "t": 0.9374999999999979,
+              "position": {
+                "x": 0.053061055338884944,
+                "y": -0.0060062236013913,
+                "z": 0.8833945630073501
+              },
+              "trailLength": 515
+            },
+            "progressed": true
+          },
+          "pixelStateChanged": null
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard",
+      "interactive": {
+        "renderer": "three3d",
+        "cameraBefore": {
+          "position": [
+            2.2762526192298194,
+            1.7114715331113164,
+            3.2309423740600702
+          ],
+          "quaternion": [
+            -0.2494613395580303,
+            0.2390633635375964,
+            0.06369793771312071,
+            0.9362480018729543
+          ],
+          "target": [
+            0.5056247955012335,
+            -0.4070367942041529,
+            -0.010170116997547926
+          ],
+          "projection": [
+            1.3762194839293997,
+            0,
+            0,
+            0,
+            0,
+            2.6050890646938014,
+            0,
+            0,
+            0,
+            0,
+            -1.0046066602767603,
+            -1,
+            0,
+            0,
+            -0.100230333013838,
+            0
+          ]
+        },
+        "cameraAfterManual": {
+          "position": [
+            1.3252199430865994,
+            0.8800020312673774,
+            3.5595984925940014
+          ],
+          "quaternion": [
+            -0.1670867022187951,
+            0.11099834502003707,
+            0.018934676178934164,
+            0.9794911328758722
+          ],
+          "target": [
+            0.5056247955012335,
+            -0.40703679420415295,
+            -0.01017011699754793
+          ],
+          "projection": [
+            1.3762194839293997,
+            0,
+            0,
+            0,
+            0,
+            2.6050890646938014,
+            0,
+            0,
+            0,
+            0,
+            -1.0046066602767603,
+            -1,
+            0,
+            0,
+            -0.100230333013838,
+            0
+          ]
+        },
+        "cameraHeld": {
+          "position": [
+            1.3252199430865994,
+            0.8800020312673774,
+            3.5595984925940014
+          ],
+          "quaternion": [
+            -0.1670867022187951,
+            0.11099834502003707,
+            0.018934676178934164,
+            0.9794911328758722
+          ],
+          "target": [
+            0.5056247955012335,
+            -0.40703679420415295,
+            -0.01017011699754793
+          ],
+          "projection": [
+            1.3762194839293997,
+            0,
+            0,
+            0,
+            0,
+            2.6050890646938014,
+            0,
+            0,
+            0,
+            0,
+            -1.0046066602767603,
+            -1,
+            0,
+            0,
+            -0.100230333013838,
+            0
+          ]
+        },
+        "cameraAfterReset": {
+          "position": [
+            1.0425770638053216,
+            0.833549786157437,
+            3.24299328586668
+          ],
+          "quaternion": [
+            -0.1670867022187951,
+            0.11099834502003704,
+            0.018934676178934157,
+            0.9794911328758722
+          ],
+          "target": [
+            0.3082189565805923,
+            -0.3196383440828887,
+            0.04447688774847358
+          ],
+          "projection": [
+            1.3762194839293997,
+            0,
+            0,
+            0,
+            0,
+            2.6050890646938014,
+            0,
+            0,
+            0,
+            0,
+            -1.0047781841475032,
+            -1,
+            0,
+            0,
+            -0.10023890920737516,
+            0
+          ]
+        },
+        "autoFitAfterManual": false,
+        "autoFitAfterReset": true,
+        "inputEvents": [
+          {
+            "type": "pointermove",
+            "x": 918,
+            "y": 550,
+            "button": -1,
+            "target": "three-stage-container"
+          },
+          {
+            "type": "pointerdown",
+            "x": 918,
+            "y": 550,
+            "button": 0,
+            "target": "three-stage-container"
+          },
+          {
+            "type": "pointermove",
+            "x": 928,
+            "y": 543,
+            "button": -1,
+            "target": "three-stage-container"
+          },
+          {
+            "type": "pointermove",
+            "x": 939,
+            "y": 536,
+            "button": -1,
+            "target": "three-stage-container"
+          },
+          {
+            "type": "pointermove",
+            "x": 949,
+            "y": 529,
+            "button": -1,
+            "target": "three-stage-container"
+          },
+          {
+            "type": "pointermove",
+            "x": 960,
+            "y": 522,
+            "button": -1,
+            "target": "three-stage-container"
+          },
+          {
+            "type": "pointerup",
+            "x": 960,
+            "y": 522,
+            "button": 0,
+            "target": "three-stage-container"
+          },
+          {
+            "type": "wheel",
+            "x": 959,
+            "y": 522,
+            "button": 0,
+            "target": "three-stage-container"
+          }
+        ],
+        "orbitPhases": [
+          "idle",
+          "gesture",
+          "damping",
+          "damping",
+          "idle"
+        ]
+      }
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce",
+      "presetLabel": "1. 磁瓶往复反射约束（θ = 52° > 逃逸锥角 38.7°）",
+      "domPresetCount": 3,
+      "viewport": "3840x2160",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-trapped-bounce_3840x2160__studio.png",
+          "sha256": "91797e022519da08fac5f5a542660a10622de014861c119de2e0927c1e7ba111",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "mirror-trapped-bounce",
+            "canvas": {
+              "x": 196,
+              "y": 233.5,
+              "w": 3643,
+              "h": 1926,
+              "right": 3839,
+              "bottom": 2159.5
+            },
+            "backing": {
+              "width": 3643,
+              "height": 1926
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 1.576021507213444,
+                  "z": 1.2313229506513166
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.2313229506513166,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  1.7371669007863346,
+                  1.4634296170630101,
+                  2.6451431022311094
+                ],
+                "quaternion": [
+                  -0.24946133955803024,
+                  0.2390633635375965,
+                  0.06369793771312073,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.296543002154642,
+                  -0.260237934570779,
+                  0.0080987441802715
+                ],
+                "projection": [
+                  1.377271901894115,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0047814486649678,
+                  -1,
+                  0,
+                  0,
+                  -0.10023907243324838,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 457.26598451557555,
+                "right": 2963.8278575916834,
+                "top": 107.50698890618587,
+                "bottom": 1614.0906214357042,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 3840,
+                "h": 232.5,
+                "right": 3840,
+                "bottom": 232.5
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 195,
+                "h": 2160,
+                "right": 195,
+                "bottom": 2160
+              },
+              {
+                "id": "right-control-panel",
+                "x": 3030,
+                "y": 266.25,
+                "w": 750,
+                "h": 1347.765625,
+                "right": 3780,
+                "bottom": 1614.015625
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 1046.25,
+                "y": 1621.75,
+                "w": 1383.75,
+                "h": 489.5,
+                "right": 2430,
+                "bottom": 2111.25
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 208,
+                "y": 1998,
+                "w": 525.734375,
+                "h": 149,
+                "right": 733.734375,
+                "bottom": 2147
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 61199,
+            "avail": 580828,
+            "density": 0.1054,
+            "availCss": {
+              "left": 198,
+              "top": 234,
+              "right": 3837,
+              "bottom": 2157,
+              "width": 3642,
+              "height": 1926
+            },
+            "fgBboxCss": {
+              "left": 507,
+              "top": 360,
+              "right": 3012,
+              "bottom": 1959,
+              "width": 2508,
+              "height": 1602
+            },
+            "occupancyX": 0.6886,
+            "occupancyY": 0.8318,
+            "occupancyArea": 0.5728
+          }
+        },
+        "fullscreen": {
+          "file": "S01_mirror-trapped-bounce_3840x2160__fullscreen.png",
+          "sha256": "037a07fe3eca7533a37c22ee79f8d57636e9f935c2155b13c7a39b8d7b128f38",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 3838,
+              "h": 2158,
+              "right": 3839,
+              "bottom": 2159
+            },
+            "backing": {
+              "width": 3838,
+              "height": 2158
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 1.576021507213444,
+                  "z": 1.2313229506513166
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.2313229506513166,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  1.7253309267602268,
+                  1.5296008582748408,
+                  2.5684168813686283
+                ],
+                "quaternion": [
+                  -0.2494613395580303,
+                  0.23906336353759644,
+                  0.06369793771312073,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.29735098066847526,
+                  -0.17893854593740838,
+                  -0.04548287680393295
+                ],
+                "projection": [
+                  1.4647686820242896,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0047884098224071,
+                  -1,
+                  0,
+                  0,
+                  -0.10023942049112036,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 355.31836723364944,
+                "right": 3185.2876176072905,
+                "top": 181.79554575199074,
+                "bottom": 1915.1195853552463,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 254.96875,
+                "y": 75,
+                "w": 1055.78125,
+                "h": 137.1875,
+                "right": 1310.75,
+                "bottom": 212.1875
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 3134.890625,
+                "y": 60,
+                "w": 645.109375,
+                "h": 898.984375,
+                "right": 3780,
+                "bottom": 958.984375
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 1155.3828125,
+                "y": 1921.75,
+                "w": 1529.234375,
+                "h": 189.5,
+                "right": 2684.6171875,
+                "bottom": 2111.25
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 81378,
+            "avail": 806877,
+            "density": 0.1009,
+            "availCss": {
+              "left": 0,
+              "top": 0,
+              "right": 3837,
+              "bottom": 2157,
+              "width": 3840,
+              "height": 2160
+            },
+            "fgBboxCss": {
+              "left": 324,
+              "top": 267,
+              "right": 3102,
+              "bottom": 1983,
+              "width": 2781,
+              "height": 1719
+            },
+            "occupancyX": 0.7242,
+            "occupancyY": 0.7958,
+            "occupancyArea": 0.5764
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce",
+      "presetLabel": "1. 磁瓶往复反射约束（θ = 52° > 逃逸锥角 38.7°）",
+      "domPresetCount": 3,
+      "viewport": "390x844",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-trapped-bounce_390x844__studio.png",
+          "sha256": "88b33405abfe28acdc05291ad0cae790217ef56007a71740eeca76c5775df376",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 49,
+              "y": 89,
+              "w": 340,
+              "h": 754,
+              "right": 389,
+              "bottom": 843
+            },
+            "backing": {
+              "width": 680,
+              "height": 1508
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 1.576021507213444,
+                  "z": 1.2313229506513166
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.2313229506513166,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  14.792104830524075,
+                  12.230887175901382,
+                  23.529224448237116
+                ],
+                "quaternion": [
+                  -0.24946133955803024,
+                  0.2390633635375964,
+                  0.06369793771312071,
+                  0.9362480018729543
+                ],
+                "target": [
+                  2.2543899216447016,
+                  -2.77014979189889,
+                  0.5790912492022587
+                ],
+                "projection": [
+                  5.777168102291549,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.605089064693802,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.7227732925334116,
+                  -1,
+                  0,
+                  0,
+                  -34.43908680566219,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 61.10912328346672,
+                "right": 168.40514116874604,
+                "top": 241.49988330504715,
+                "bottom": 305.5088238181843,
+                "visible": true
+              }
+            },
+            "dpr": 2,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 88,
+                "right": 390,
+                "bottom": 88
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 88,
+                "w": 48,
+                "h": 756,
+                "right": 48,
+                "bottom": 844
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 60,
+                "y": 567,
+                "w": 318,
+                "h": 201,
+                "right": 378,
+                "bottom": 768
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 61,
+                "y": 773,
+                "w": 186.21875,
+                "h": 58,
+                "right": 247.21875,
+                "bottom": 831
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 5571,
+            "avail": 709908,
+            "density": 0.0078,
+            "availCss": {
+              "left": 50,
+              "top": 90,
+              "right": 388.5,
+              "bottom": 842.5,
+              "width": 339,
+              "height": 753
+            },
+            "fgBboxCss": {
+              "left": 110,
+              "top": 332,
+              "right": 359,
+              "bottom": 799.5,
+              "width": 249.5,
+              "height": 468
+            },
+            "occupancyX": 0.736,
+            "occupancyY": 0.6215,
+            "occupancyArea": 0.4574
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce",
+      "presetLabel": "1. 磁瓶往复反射约束（θ = 52° > 逃逸锥角 38.7°）",
+      "domPresetCount": 3,
+      "viewport": "1920x1080-projector",
+      "theme": "projector",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-trapped-bounce_1920x1080-projector__studio.png",
+          "sha256": "6a53f5fd0707fcfb80be506db426655f8d9a5e1ec70c051f5824010bf505f11e",
+          "geom": {
+            "htmlTheme": "projector",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "mirror-trapped-bounce",
+            "canvas": {
+              "x": 98.5,
+              "y": 117.25,
+              "w": 1821,
+              "h": 962,
+              "right": 1919.5,
+              "bottom": 1079.25
+            },
+            "backing": {
+              "width": 1821,
+              "height": 962
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 1.576021507213444,
+                  "z": 1.2313229506513166
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.2313229506513166,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  2.326318027179529,
+                  1.641993867222709,
+                  3.1096712599984135
+                ],
+                "quaternion": [
+                  -0.24946130827755794,
+                  0.23906333356094778,
+                  0.06369792972590484,
+                  0.9362480184052782
+                ],
+                "target": [
+                  0.6274971733244963,
+                  -0.3905993217144661,
+                  0
+                ],
+                "projection": [
+                  1.376219656110848,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050893906214703,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0046435966345593,
+                  -1,
+                  0,
+                  0,
+                  -0.10023217983172798,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 252.9029528144831,
+                "right": 1265.790244849873,
+                "top": 66.38448819365126,
+                "bottom": 674.576517459117,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 116.25,
+                "right": 1920,
+                "bottom": 116.25
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 97.5,
+                "h": 1080,
+                "right": 97.5,
+                "bottom": 1080
+              },
+              {
+                "id": "right-control-panel",
+                "x": 1515,
+                "y": 133.125,
+                "w": 375,
+                "h": 685.375,
+                "right": 1890,
+                "bottom": 818.5
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 523.125,
+                "y": 809.875,
+                "w": 691.875,
+                "h": 245.75,
+                "right": 1215,
+                "bottom": 1055.625
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 110.5,
+                "y": 985.5,
+                "w": 277.859375,
+                "h": 81.5,
+                "right": 388.359375,
+                "bottom": 1067
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 44481,
+            "avail": 573300,
+            "density": 0.0776,
+            "availCss": {
+              "left": 99,
+              "top": 118.5,
+              "right": 1918.5,
+              "bottom": 1077,
+              "width": 1821,
+              "height": 960
+            },
+            "fgBboxCss": {
+              "left": 181.5,
+              "top": 207,
+              "right": 1383,
+              "bottom": 948,
+              "width": 1203,
+              "height": 742.5
+            },
+            "occupancyX": 0.6606,
+            "occupancyY": 0.7734,
+            "occupancyArea": 0.511
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "projector"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-loss-cone-escape",
+      "presetLabel": "2. 逃逸锥泄漏穿出（θ = 22° < 临界角 θ_c）",
+      "domPresetCount": 3,
+      "viewport": "1024x571",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-loss-cone-escape_1024x571__studio.png",
+          "sha256": "fbcee2b4f2e7f31d94ead064bf77369f723070ead91c13f30514bb6a45d572a7",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "mirror-loss-cone-escape",
+            "canvas": {
+              "x": 53,
+              "y": 62.984375,
+              "w": 970,
+              "h": 507,
+              "right": 1023,
+              "bottom": 569.984375
+            },
+            "backing": {
+              "width": 970,
+              "height": 507
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 0.749213186831824,
+                  "z": 1.8543677091335748
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.8543677091335748,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  2.4403801060906294,
+                  1.768182461682061,
+                  3.278546662040923
+                ],
+                "quaternion": [
+                  -0.24946131202696062,
+                  0.23906333715406894,
+                  0.06369793068328451,
+                  0.9362480164236475
+                ],
+                "target": [
+                  0.6493021781448678,
+                  -0.3747938253867945,
+                  0
+                ],
+                "projection": [
+                  1.3616291765341404,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.60508935155447,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.004596248227446,
+                  -1,
+                  0,
+                  0,
+                  -0.10022981241137231,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 154.27890514740383,
+                "right": 657.7310597790905,
+                "top": 47.086090999050086,
+                "bottom": 350.5359679620668,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 1024,
+                "h": 61.984375,
+                "right": 1024,
+                "bottom": 61.984375
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 52,
+                "h": 571,
+                "right": 52,
+                "bottom": 571
+              },
+              {
+                "id": "right-control-panel",
+                "x": 808.015625,
+                "y": 70.96875,
+                "w": 200,
+                "h": 384.453125,
+                "right": 1008.015625,
+                "bottom": 455.421875
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 279,
+                "y": 426.09375,
+                "w": 369,
+                "h": 131.921875,
+                "right": 648,
+                "bottom": 558.015625
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 65,
+                "y": 508.015625,
+                "w": 162.140625,
+                "h": 49.984375,
+                "right": 227.140625,
+                "bottom": 558
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 13993,
+            "avail": 351470,
+            "density": 0.0398,
+            "availCss": {
+              "left": 54,
+              "top": 64,
+              "right": 1022,
+              "bottom": 569,
+              "width": 969,
+              "height": 506
+            },
+            "fgBboxCss": {
+              "left": 96,
+              "top": 140,
+              "right": 584,
+              "bottom": 474,
+              "width": 489,
+              "height": 335
+            },
+            "occupancyX": 0.5046,
+            "occupancyY": 0.6621,
+            "occupancyArea": 0.3341
+          }
+        },
+        "fullscreen": {
+          "file": "S01_mirror-loss-cone-escape_1024x571__fullscreen.png",
+          "sha256": "f72323c38317407a9858ce764fac18ef3f78f405685ed615f45f089201faf00b",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1022,
+              "h": 569,
+              "right": 1023,
+              "bottom": 570
+            },
+            "backing": {
+              "width": 1022,
+              "height": 569
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 0.749213186831824,
+                  "z": 1.8543677091335748
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.8543677091335748,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  3.842562038660739,
+                  2.8570794250153138,
+                  4.372897567925939
+                ],
+                "quaternion": [
+                  -0.24946133955803046,
+                  0.23906336353759622,
+                  0.06369793771312071,
+                  0.9362480018729543
+                ],
+                "target": [
+                  1.2024892488128702,
+                  -0.30169630134480563,
+                  -0.4597232583177304
+                ],
+                "projection": [
+                  1.450387160284514,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0042019646880536,
+                  -1,
+                  0,
+                  0,
+                  -0.10021009823440268,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 171.73646931852664,
+                "right": 555.5680680263424,
+                "top": 134.7425747009301,
+                "bottom": 373.24573433814925,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 67.984375,
+                "y": 19.984375,
+                "w": 281.390625,
+                "h": 39.5,
+                "right": 349.375,
+                "bottom": 59.484375
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 835.984375,
+                "y": 15.984375,
+                "w": 172.03125,
+                "h": 263.328125,
+                "right": 1008.015625,
+                "bottom": 279.3125
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 306.8359375,
+                "y": 506.0625,
+                "w": 410.328125,
+                "h": 51.953125,
+                "right": 717.1640625,
+                "bottom": 558.015625
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 18365,
+            "avail": 499087,
+            "density": 0.0368,
+            "availCss": {
+              "left": 1,
+              "top": 1,
+              "right": 1022,
+              "bottom": 569,
+              "width": 1022,
+              "height": 569
+            },
+            "fgBboxCss": {
+              "left": 51,
+              "top": 139,
+              "right": 557,
+              "bottom": 526,
+              "width": 507,
+              "height": 388
+            },
+            "occupancyX": 0.4961,
+            "occupancyY": 0.6819,
+            "occupancyArea": 0.3383
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-loss-cone-escape",
+      "presetLabel": "2. 逃逸锥泄漏穿出（θ = 22° < 临界角 θ_c）",
+      "domPresetCount": 3,
+      "viewport": "1920x1080",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-loss-cone-escape_1920x1080__studio.png",
+          "sha256": "a8194653b47b5cf701227554a834671f6fe99209c806cd9e1dc8e37234909492",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "mirror-loss-cone-escape",
+            "canvas": {
+              "x": 98.5,
+              "y": 117.25,
+              "w": 1821,
+              "h": 962,
+              "right": 1919.5,
+              "bottom": 1079.25
+            },
+            "backing": {
+              "width": 1821,
+              "height": 962
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 0.749213186831824,
+                  "z": 1.8543677091335748
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.8543677091335748,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  2.3263180161303354,
+                  1.6419938631964293,
+                  3.1096711144175475
+                ],
+                "quaternion": [
+                  -0.2494613154641017,
+                  0.23906334044794406,
+                  0.06369793156093072,
+                  0.9362480146070533
+                ],
+                "target": [
+                  0.6274971733244963,
+                  -0.3905993217144661,
+                  0
+                ],
+                "projection": [
+                  1.3762196165529537,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050893157410897,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0046435966598786,
+                  -1,
+                  0,
+                  0,
+                  -0.10023217983299393,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 252.9029579585923,
+                "right": 1265.7902461644994,
+                "top": 66.38448582891907,
+                "bottom": 674.5765222460749,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 116.25,
+                "right": 1920,
+                "bottom": 116.25
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 97.5,
+                "h": 1080,
+                "right": 97.5,
+                "bottom": 1080
+              },
+              {
+                "id": "right-control-panel",
+                "x": 1515,
+                "y": 133.125,
+                "w": 375,
+                "h": 685.375,
+                "right": 1890,
+                "bottom": 818.5
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 523.125,
+                "y": 809.875,
+                "w": 691.875,
+                "h": 245.75,
+                "right": 1215,
+                "bottom": 1055.625
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 110.5,
+                "y": 985.5,
+                "w": 277.859375,
+                "h": 81.5,
+                "right": 388.359375,
+                "bottom": 1067
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 47225,
+            "avail": 573300,
+            "density": 0.0824,
+            "availCss": {
+              "left": 99,
+              "top": 118.5,
+              "right": 1918.5,
+              "bottom": 1077,
+              "width": 1821,
+              "height": 960
+            },
+            "fgBboxCss": {
+              "left": 186,
+              "top": 207,
+              "right": 1381.5,
+              "bottom": 948,
+              "width": 1197,
+              "height": 742.5
+            },
+            "occupancyX": 0.6573,
+            "occupancyY": 0.7734,
+            "occupancyArea": 0.5084
+          }
+        },
+        "fullscreen": {
+          "file": "S01_mirror-loss-cone-escape_1920x1080__fullscreen.png",
+          "sha256": "91c8422972feda7e17c2ef98401c366bf3f09f63b5f162c2cebd3399bfc58fda",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1918,
+              "h": 1078,
+              "right": 1919,
+              "bottom": 1079
+            },
+            "backing": {
+              "width": 1918,
+              "height": 1078
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 0.749213186831824,
+                  "z": 1.8543677091335748
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.8543677091335748,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  2.178790853538353,
+                  1.84545633430985,
+                  2.9832148030514167
+                ],
+                "quaternion": [
+                  -0.2494613395580303,
+                  0.2390633635375965,
+                  0.06369793771312074,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.4757173568858441,
+                  -0.19222506679393667,
+                  -0.13424032174489425
+                ],
+                "projection": [
+                  1.4641741458498008,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.004641392730396,
+                  -1,
+                  0,
+                  0,
+                  -0.1002320696365198,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 235.45945919039448,
+                "right": 1389.716650881195,
+                "top": 152.17078434701764,
+                "bottom": 867.6041556409181,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 127.484375,
+                "y": 37.5,
+                "w": 527.890625,
+                "h": 70.578125,
+                "right": 655.375,
+                "bottom": 108.078125
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 1567.453125,
+                "y": 30,
+                "w": 322.546875,
+                "h": 466.171875,
+                "right": 1890,
+                "bottom": 496.171875
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 576.6875,
+                "y": 959.875,
+                "w": 766.625,
+                "h": 95.75,
+                "right": 1343.3125,
+                "bottom": 1055.625
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 62406,
+            "avail": 798413,
+            "density": 0.0782,
+            "availCss": {
+              "left": 1.5,
+              "top": 1.5,
+              "right": 1917,
+              "bottom": 1077,
+              "width": 1917,
+              "height": 1077
+            },
+            "fgBboxCss": {
+              "left": 102,
+              "top": 163.5,
+              "right": 1381.5,
+              "bottom": 1006.5,
+              "width": 1281,
+              "height": 844.5
+            },
+            "occupancyX": 0.6682,
+            "occupancyY": 0.7841,
+            "occupancyArea": 0.524
+          }
+        },
+        "fullscreenLate": {
+          "file": "S01_mirror-loss-cone-escape_1920x1080__fullscreen_late.png",
+          "sha256": "402000194d877f83760552920fda1fb9582bba62c8918ef7090c10e94f5e2dd0",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1918,
+              "h": 1078,
+              "right": 1919,
+              "bottom": 1079
+            },
+            "backing": {
+              "width": 1918,
+              "height": 1078
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0.9416666666666645,
+                "position": {
+                  "x": 0.023880926938079583,
+                  "y": -0.0016603070261583927,
+                  "z": 1.6465402476104998
+                },
+                "velocity": {
+                  "x": -0.5231659518752904,
+                  "y": 1.1689200694398603,
+                  "z": 1.5362041719963933
+                },
+                "bField": {
+                  "x": -0.06826546415589203,
+                  "y": 0.004746115177014397,
+                  "z": 7.206761782988274
+                },
+                "escaped": true,
+                "reflectionCount": 0,
+                "escapeEvent": {
+                  "id": "fusion-escape",
+                  "label": "首次穿过磁喉",
+                  "time": 0.8483354081835037,
+                  "position": {
+                    "x": 0.03239843520252784,
+                    "y": 0.0024998312129732615,
+                    "z": 1.5000000000586267
+                  },
+                  "metrics": {
+                    "boundaryDistance": 5.862665908296094e-11,
+                    "bracketWidth": 9.928971994631677e-11
+                  }
+                },
+                "trailLength": 732,
+                "muDev": 0.005274956009504935,
+                "vParallel": 1.5418601219524495,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  2.357290297448431,
+                  1.8503002851286645,
+                  2.894666292286487
+                ],
+                "quaternion": [
+                  -0.2494613395580303,
+                  0.23906336353759652,
+                  0.06369793771312074,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.6860736497681521,
+                  -0.1492652573371488,
+                  -0.16447526161370893
+                ],
+                "projection": [
+                  1.4641741458498008,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0046579540187999,
+                  -1,
+                  0,
+                  0,
+                  -0.10023289770093999,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 169.3072032066886,
+                "right": 1460.3512464211715,
+                "top": 153.05595933941566,
+                "bottom": 866.8464549866196,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 127.484375,
+                "y": 37.5,
+                "w": 527.890625,
+                "h": 70.578125,
+                "right": 655.375,
+                "bottom": 108.078125
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 1567.453125,
+                "y": 30,
+                "w": 322.546875,
+                "h": 702,
+                "right": 1890,
+                "bottom": 732
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 576.6875,
+                "y": 959.875,
+                "w": 766.625,
+                "h": 95.75,
+                "right": 1343.3125,
+                "bottom": 1055.625
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 65323,
+            "avail": 764344,
+            "density": 0.0855,
+            "availCss": {
+              "left": 1.5,
+              "top": 1.5,
+              "right": 1917,
+              "bottom": 1077,
+              "width": 1917,
+              "height": 1077
+            },
+            "fgBboxCss": {
+              "left": 106.5,
+              "top": 165,
+              "right": 1423.5,
+              "bottom": 1002,
+              "width": 1318.5,
+              "height": 838.5
+            },
+            "occupancyX": 0.6878,
+            "occupancyY": 0.7786,
+            "occupancyArea": 0.5355
+          },
+          "dynamicEvidence": {
+            "before": {
+              "renderer": "three3d",
+              "t": 0,
+              "position": {
+                "x": 0.04,
+                "y": 0,
+                "z": 0
+              },
+              "trailLength": 1
+            },
+            "after": {
+              "renderer": "three3d",
+              "t": 0.9374999999999979,
+              "position": {
+                "x": 0.028280921781995382,
+                "y": -0.003962062433596669,
+                "z": 1.6401579461000908
+              },
+              "trailLength": 726
+            },
+            "progressed": true
+          },
+          "pixelStateChanged": null
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-loss-cone-escape",
+      "presetLabel": "2. 逃逸锥泄漏穿出（θ = 22° < 临界角 θ_c）",
+      "domPresetCount": 3,
+      "viewport": "3840x2160",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-loss-cone-escape_3840x2160__studio.png",
+          "sha256": "aff6dcad872f0abc14c4ed05e8b6cee7cec9d700a1aa530fea6ecb524e131f28",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "mirror-loss-cone-escape",
+            "canvas": {
+              "x": 196,
+              "y": 233.5,
+              "w": 3643,
+              "h": 1926,
+              "right": 3839,
+              "bottom": 2159.5
+            },
+            "backing": {
+              "width": 3643,
+              "height": 1926
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 0.749213186831824,
+                  "z": 1.8543677091335748
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.8543677091335748,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  1.7371669007863346,
+                  1.4634296170630101,
+                  2.6451431022311094
+                ],
+                "quaternion": [
+                  -0.24946133955803024,
+                  0.2390633635375965,
+                  0.06369793771312073,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.296543002154642,
+                  -0.260237934570779,
+                  0.0080987441802715
+                ],
+                "projection": [
+                  1.377271901894115,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0047814486649678,
+                  -1,
+                  0,
+                  0,
+                  -0.10023907243324838,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 457.26598451557555,
+                "right": 2963.8278575916834,
+                "top": 107.50698890618587,
+                "bottom": 1614.0906214357042,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 3840,
+                "h": 232.5,
+                "right": 3840,
+                "bottom": 232.5
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 195,
+                "h": 2160,
+                "right": 195,
+                "bottom": 2160
+              },
+              {
+                "id": "right-control-panel",
+                "x": 3030,
+                "y": 266.25,
+                "w": 750,
+                "h": 1347.765625,
+                "right": 3780,
+                "bottom": 1614.015625
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 1046.25,
+                "y": 1621.75,
+                "w": 1383.75,
+                "h": 489.5,
+                "right": 2430,
+                "bottom": 2111.25
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 208,
+                "y": 1998,
+                "w": 525.734375,
+                "h": 149,
+                "right": 733.734375,
+                "bottom": 2147
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 61181,
+            "avail": 580828,
+            "density": 0.1053,
+            "availCss": {
+              "left": 198,
+              "top": 234,
+              "right": 3837,
+              "bottom": 2157,
+              "width": 3642,
+              "height": 1926
+            },
+            "fgBboxCss": {
+              "left": 507,
+              "top": 360,
+              "right": 3012,
+              "bottom": 1959,
+              "width": 2508,
+              "height": 1602
+            },
+            "occupancyX": 0.6886,
+            "occupancyY": 0.8318,
+            "occupancyArea": 0.5728
+          }
+        },
+        "fullscreen": {
+          "file": "S01_mirror-loss-cone-escape_3840x2160__fullscreen.png",
+          "sha256": "8fe55a296a8d77a39897db343a4fb86a13c8e3c35f2344026dde4346f07eb2ca",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 3838,
+              "h": 2158,
+              "right": 3839,
+              "bottom": 2159
+            },
+            "backing": {
+              "width": 3838,
+              "height": 2158
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 0.749213186831824,
+                  "z": 1.8543677091335748
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.8543677091335748,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  1.7253309267602268,
+                  1.5296008582748408,
+                  2.5684168813686283
+                ],
+                "quaternion": [
+                  -0.2494613395580303,
+                  0.23906336353759644,
+                  0.06369793771312073,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.29735098066847526,
+                  -0.17893854593740838,
+                  -0.04548287680393295
+                ],
+                "projection": [
+                  1.4647686820242896,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0047884098224071,
+                  -1,
+                  0,
+                  0,
+                  -0.10023942049112036,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 355.31836723364944,
+                "right": 3185.2876176072905,
+                "top": 181.79554575199074,
+                "bottom": 1915.1195853552463,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 254.96875,
+                "y": 75,
+                "w": 1055.78125,
+                "h": 137.1875,
+                "right": 1310.75,
+                "bottom": 212.1875
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 3134.890625,
+                "y": 60,
+                "w": 645.109375,
+                "h": 898.984375,
+                "right": 3780,
+                "bottom": 958.984375
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 1155.3828125,
+                "y": 1921.75,
+                "w": 1529.234375,
+                "h": 189.5,
+                "right": 2684.6171875,
+                "bottom": 2111.25
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 81449,
+            "avail": 806877,
+            "density": 0.1009,
+            "availCss": {
+              "left": 0,
+              "top": 0,
+              "right": 3837,
+              "bottom": 2157,
+              "width": 3840,
+              "height": 2160
+            },
+            "fgBboxCss": {
+              "left": 324,
+              "top": 267,
+              "right": 3102,
+              "bottom": 1983,
+              "width": 2781,
+              "height": 1719
+            },
+            "occupancyX": 0.7242,
+            "occupancyY": 0.7958,
+            "occupancyArea": 0.5764
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-loss-cone-escape",
+      "presetLabel": "2. 逃逸锥泄漏穿出（θ = 22° < 临界角 θ_c）",
+      "domPresetCount": 3,
+      "viewport": "390x844",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-loss-cone-escape_390x844__studio.png",
+          "sha256": "243f89319effa747eaed4d81c5def3910f45b16169547ce1a1a763780ace53c4",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 49,
+              "y": 89,
+              "w": 340,
+              "h": 754,
+              "right": 389,
+              "bottom": 843
+            },
+            "backing": {
+              "width": 680,
+              "height": 1508
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 0.749213186831824,
+                  "z": 1.8543677091335748
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.8543677091335748,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  14.792104830524075,
+                  12.230887175901382,
+                  23.529224448237116
+                ],
+                "quaternion": [
+                  -0.24946133955803024,
+                  0.2390633635375964,
+                  0.06369793771312071,
+                  0.9362480018729543
+                ],
+                "target": [
+                  2.2543899216447016,
+                  -2.77014979189889,
+                  0.5790912492022587
+                ],
+                "projection": [
+                  5.777168102291549,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.605089064693802,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.7227732925334116,
+                  -1,
+                  0,
+                  0,
+                  -34.43908680566219,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 61.10912328346672,
+                "right": 168.40514116874604,
+                "top": 241.49988330504715,
+                "bottom": 305.5088238181843,
+                "visible": true
+              }
+            },
+            "dpr": 2,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 88,
+                "right": 390,
+                "bottom": 88
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 88,
+                "w": 48,
+                "h": 756,
+                "right": 48,
+                "bottom": 844
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 60,
+                "y": 567,
+                "w": 318,
+                "h": 201,
+                "right": 378,
+                "bottom": 768
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 61,
+                "y": 773,
+                "w": 186.21875,
+                "h": 58,
+                "right": 247.21875,
+                "bottom": 831
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 5574,
+            "avail": 709908,
+            "density": 0.0079,
+            "availCss": {
+              "left": 50,
+              "top": 90,
+              "right": 388.5,
+              "bottom": 842.5,
+              "width": 339,
+              "height": 753
+            },
+            "fgBboxCss": {
+              "left": 110,
+              "top": 332,
+              "right": 359,
+              "bottom": 799.5,
+              "width": 249.5,
+              "height": 468
+            },
+            "occupancyX": 0.736,
+            "occupancyY": 0.6215,
+            "occupancyArea": 0.4574
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-loss-cone-escape",
+      "presetLabel": "2. 逃逸锥泄漏穿出（θ = 22° < 临界角 θ_c）",
+      "domPresetCount": 3,
+      "viewport": "1920x1080-projector",
+      "theme": "projector",
+      "frames": {
+        "studio": {
+          "file": "S01_mirror-loss-cone-escape_1920x1080-projector__studio.png",
+          "sha256": "025b595a45f1522d3b5ba202b25d18ea04563f70df4961fc685b3d7abe3e6e1d",
+          "geom": {
+            "htmlTheme": "projector",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "mirror-loss-cone-escape",
+            "canvas": {
+              "x": 98.5,
+              "y": 117.25,
+              "w": 1821,
+              "h": 962,
+              "right": 1919.5,
+              "bottom": 1079.25
+            },
+            "backing": {
+              "width": 1821,
+              "height": 962
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 0.04,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 0,
+                  "y": 0.749213186831824,
+                  "z": 1.8543677091335748
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 2.5
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.8543677091335748,
+                "mode": "magnetic-mirror"
+              },
+              "cameraPose": {
+                "position": [
+                  2.2762526192298194,
+                  1.7114715331113164,
+                  3.2309423740600702
+                ],
+                "quaternion": [
+                  -0.2494613395580303,
+                  0.2390633635375964,
+                  0.06369793771312071,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.5056247955012335,
+                  -0.4070367942041529,
+                  -0.010170116997547926
+                ],
+                "projection": [
+                  1.3762194839293997,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0046066602767603,
+                  -1,
+                  0,
+                  0,
+                  -0.100230333013838,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 298.9668306970456,
+                "right": 1289.422701939188,
+                "top": 81.04993829148289,
+                "bottom": 675.5677670837971,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 116.25,
+                "right": 1920,
+                "bottom": 116.25
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 97.5,
+                "h": 1080,
+                "right": 97.5,
+                "bottom": 1080
+              },
+              {
+                "id": "right-control-panel",
+                "x": 1515,
+                "y": 133.125,
+                "w": 375,
+                "h": 685.375,
+                "right": 1890,
+                "bottom": 818.5
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 523.125,
+                "y": 809.875,
+                "w": 691.875,
+                "h": 245.75,
+                "right": 1215,
+                "bottom": 1055.625
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 110.5,
+                "y": 985.5,
+                "w": 277.859375,
+                "h": 81.5,
+                "right": 388.359375,
+                "bottom": 1067
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 44415,
+            "avail": 573300,
+            "density": 0.0775,
+            "availCss": {
+              "left": 99,
+              "top": 118.5,
+              "right": 1918.5,
+              "bottom": 1077,
+              "width": 1821,
+              "height": 960
+            },
+            "fgBboxCss": {
+              "left": 181.5,
+              "top": 207,
+              "right": 1383,
+              "bottom": 948,
+              "width": 1203,
+              "height": 742.5
+            },
+            "occupancyX": 0.6606,
+            "occupancyY": 0.7734,
+            "occupancyArea": 0.511
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "projector"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "tokamak-helical-confinement",
+      "presetLabel": "3. 托卡马克环向与极向场（单粒子示意）",
+      "domPresetCount": 3,
+      "viewport": "1024x571",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_tokamak-helical-confinement_1024x571__studio.png",
+          "sha256": "ae86eae5300dce8b8b7cbb3ab38dcdeba7e1a2d71d656ee9b260385bb239cd5e",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "tokamak-helical-confinement",
+            "canvas": {
+              "x": 53,
+              "y": 62.984375,
+              "w": 970,
+              "h": 507,
+              "right": 1023,
+              "bottom": 569.984375
+            },
+            "backing": {
+              "width": 970,
+              "height": 507
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 1.68,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 1.0889444430272832,
+                  "y": 1.4620880554069016,
+                  "z": 1.2314619434787524
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 2.4999999999999996,
+                  "z": 0.2
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.5556349186104048,
+                "mode": "tokamak"
+              },
+              "cameraPose": {
+                "position": [
+                  2.4403801121683326,
+                  1.7681824638967507,
+                  3.278546742118923
+                ],
+                "quaternion": [
+                  -0.24946130827755794,
+                  0.23906333356094778,
+                  0.06369792972590484,
+                  0.9362480184052782
+                ],
+                "target": [
+                  0.6493021781448678,
+                  -0.3747938253867945,
+                  0
+                ],
+                "projection": [
+                  1.3616291969536962,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050893906214703,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0045962482138016,
+                  -1,
+                  0,
+                  0,
+                  -0.10022981241069008,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 157.83735417971505,
+                "right": 700.0858794542931,
+                "top": -165.78528838481938,
+                "bottom": 436.7829962645393,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 1024,
+                "h": 61.984375,
+                "right": 1024,
+                "bottom": 61.984375
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 52,
+                "h": 571,
+                "right": 52,
+                "bottom": 571
+              },
+              {
+                "id": "right-control-panel",
+                "x": 808.015625,
+                "y": 70.96875,
+                "w": 200,
+                "h": 359.53125,
+                "right": 1008.015625,
+                "bottom": 430.5
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 279,
+                "y": 426.09375,
+                "w": 369,
+                "h": 131.921875,
+                "right": 648,
+                "bottom": 558.015625
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 65,
+                "y": 508.015625,
+                "w": 162.140625,
+                "h": 49.984375,
+                "right": 227.140625,
+                "bottom": 558
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 11654,
+            "avail": 356570,
+            "density": 0.0327,
+            "availCss": {
+              "left": 54,
+              "top": 64,
+              "right": 1022,
+              "bottom": 569,
+              "width": 969,
+              "height": 506
+            },
+            "fgBboxCss": {
+              "left": 96,
+              "top": 152,
+              "right": 508,
+              "bottom": 478,
+              "width": 413,
+              "height": 327
+            },
+            "occupancyX": 0.4262,
+            "occupancyY": 0.6462,
+            "occupancyArea": 0.2754
+          }
+        },
+        "fullscreen": {
+          "file": "S01_tokamak-helical-confinement_1024x571__fullscreen.png",
+          "sha256": "4460aea92b3645af35823d760f216660899407378def1e8f1ce5a3d72bac2f4d",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1022,
+              "h": 569,
+              "right": 1023,
+              "bottom": 570
+            },
+            "backing": {
+              "width": 1022,
+              "height": 569
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 1.68,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 1.0889444430272832,
+                  "y": 1.4620880554069016,
+                  "z": 1.2314619434787524
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 2.4999999999999996,
+                  "z": 0.2
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.5556349186104048,
+                "mode": "tokamak"
+              },
+              "cameraPose": {
+                "position": [
+                  6.863916441582354,
+                  5.339685299762936,
+                  7.739791008987031
+                ],
+                "quaternion": [
+                  -0.24946133955803046,
+                  0.23906336353759627,
+                  0.06369793771312073,
+                  0.9362480018729543
+                ],
+                "target": [
+                  2.1217521905780727,
+                  -0.33418603593921764,
+                  -0.9406824268200421
+                ],
+                "projection": [
+                  1.450387160284514,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0034658275269017,
+                  -1,
+                  0,
+                  0,
+                  -0.10017329137634509,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 255.5047060968945,
+                "right": 474.42646571597516,
+                "top": 134.91997412713985,
+                "bottom": 373.36493028545095,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 67.984375,
+                "y": 19.984375,
+                "w": 281.390625,
+                "h": 39.5,
+                "right": 349.375,
+                "bottom": 59.484375
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 835.984375,
+                "y": 15.984375,
+                "w": 172.03125,
+                "h": 222.734375,
+                "right": 1008.015625,
+                "bottom": 238.71875
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 306.8359375,
+                "y": 506.0625,
+                "w": 410.328125,
+                "h": 51.953125,
+                "right": 717.1640625,
+                "bottom": 558.015625
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 18917,
+            "avail": 506127,
+            "density": 0.0374,
+            "availCss": {
+              "left": 1,
+              "top": 1,
+              "right": 1022,
+              "bottom": 569,
+              "width": 1022,
+              "height": 569
+            },
+            "fgBboxCss": {
+              "left": 55,
+              "top": 145,
+              "right": 467,
+              "bottom": 540,
+              "width": 413,
+              "height": 396
+            },
+            "occupancyX": 0.4041,
+            "occupancyY": 0.696,
+            "occupancyArea": 0.2812
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "tokamak-helical-confinement",
+      "presetLabel": "3. 托卡马克环向与极向场（单粒子示意）",
+      "domPresetCount": 3,
+      "viewport": "1920x1080",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_tokamak-helical-confinement_1920x1080__studio.png",
+          "sha256": "2af8dba34de664a37993a247b7842d2122ce3791d336c1aa084d17d39d2b04b8",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "tokamak-helical-confinement",
+            "canvas": {
+              "x": 98.5,
+              "y": 117.25,
+              "w": 1821,
+              "h": 962,
+              "right": 1919.5,
+              "bottom": 1079.25
+            },
+            "backing": {
+              "width": 1821,
+              "height": 962
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 1.68,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 1.0889444430272832,
+                  "y": 1.4620880554069016,
+                  "z": 1.2314619434787524
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 2.4999999999999996,
+                  "z": 0.2
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.5556349186104048,
+                "mode": "tokamak"
+              },
+              "cameraPose": {
+                "position": [
+                  2.326318027179529,
+                  1.641993867222709,
+                  3.1096712599984135
+                ],
+                "quaternion": [
+                  -0.24946130827755794,
+                  0.23906333356094778,
+                  0.06369792972590484,
+                  0.9362480184052782
+                ],
+                "target": [
+                  0.6274971733244963,
+                  -0.3905993217144661,
+                  0
+                ],
+                "projection": [
+                  1.376219656110848,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050893906214703,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0046435966345593,
+                  -1,
+                  0,
+                  0,
+                  -0.10023217983172798,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 259.52626410809023,
+                "right": 1356.3097855057888,
+                "top": -377.629084945791,
+                "bottom": 845.7797539389896,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 116.25,
+                "right": 1920,
+                "bottom": 116.25
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 97.5,
+                "h": 1080,
+                "right": 97.5,
+                "bottom": 1080
+              },
+              {
+                "id": "right-control-panel",
+                "x": 1515,
+                "y": 133.125,
+                "w": 375,
+                "h": 638.65625,
+                "right": 1890,
+                "bottom": 771.78125
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 523.125,
+                "y": 809.875,
+                "w": 691.875,
+                "h": 245.75,
+                "right": 1215,
+                "bottom": 1055.625
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 110.5,
+                "y": 985.5,
+                "w": 277.859375,
+                "h": 81.5,
+                "right": 388.359375,
+                "bottom": 1067
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 47508,
+            "avail": 581112,
+            "density": 0.0818,
+            "availCss": {
+              "left": 99,
+              "top": 118.5,
+              "right": 1918.5,
+              "bottom": 1077,
+              "width": 1821,
+              "height": 960
+            },
+            "fgBboxCss": {
+              "left": 223.5,
+              "top": 226.5,
+              "right": 1141.5,
+              "bottom": 975,
+              "width": 919.5,
+              "height": 750
+            },
+            "occupancyX": 0.5049,
+            "occupancyY": 0.7813,
+            "occupancyArea": 0.3945
+          }
+        },
+        "fullscreen": {
+          "file": "S01_tokamak-helical-confinement_1920x1080__fullscreen.png",
+          "sha256": "dafe20fe8ffa3d94fd7de66daac07393863d07ce2eaeb51e93373911e76a3673",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1918,
+              "h": 1078,
+              "right": 1919,
+              "bottom": 1079
+            },
+            "backing": {
+              "width": 1918,
+              "height": 1078
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 1.68,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 1.0889444430272832,
+                  "y": 1.4620880554069016,
+                  "z": 1.2314619434787524
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 2.4999999999999996,
+                  "z": 0.2
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.5556349186104048,
+                "mode": "tokamak"
+              },
+              "cameraPose": {
+                "position": [
+                  3.7477493957569363,
+                  3.5665223616799047,
+                  5.062498049886786
+                ],
+                "quaternion": [
+                  -0.2494613395580303,
+                  0.23906336353759639,
+                  0.06369793771312071,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.7589667015812254,
+                  -0.009475338849952233,
+                  -0.40843197466851977
+                ],
+                "projection": [
+                  1.4641741458498008,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0040589507862347,
+                  -1,
+                  0,
+                  0,
+                  -0.10020294753931175,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 474.5148320227272,
+                "right": 1153.9381609766824,
+                "top": 151.15809466664712,
+                "bottom": 871.1817444058483,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 127.484375,
+                "y": 37.5,
+                "w": 527.890625,
+                "h": 70.578125,
+                "right": 655.375,
+                "bottom": 108.078125
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 1567.453125,
+                "y": 30,
+                "w": 322.546875,
+                "h": 387.609375,
+                "right": 1890,
+                "bottom": 417.609375
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 576.6875,
+                "y": 959.875,
+                "w": 766.625,
+                "h": 95.75,
+                "right": 1343.3125,
+                "bottom": 1055.625
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 70303,
+            "avail": 809697,
+            "density": 0.0868,
+            "availCss": {
+              "left": 1.5,
+              "top": 1.5,
+              "right": 1917,
+              "bottom": 1077,
+              "width": 1917,
+              "height": 1077
+            },
+            "fgBboxCss": {
+              "left": 165,
+              "top": 183,
+              "right": 1117.5,
+              "bottom": 1035,
+              "width": 954,
+              "height": 853.5
+            },
+            "occupancyX": 0.4977,
+            "occupancyY": 0.7925,
+            "occupancyArea": 0.3944
+          }
+        },
+        "fullscreenLate": {
+          "file": "S01_tokamak-helical-confinement_1920x1080__fullscreen_late.png",
+          "sha256": "9f9fab1f21f537d4bdf0a2aa5c3117fae41b9de1ce8ae5166c7637b7227e2aed",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 1918,
+              "h": 1078,
+              "right": 1919,
+              "bottom": 1079
+            },
+            "backing": {
+              "width": 1918,
+              "height": 1078
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0.9249999999999979,
+                "position": {
+                  "x": 1.061166046980936,
+                  "y": 1.2395012454382135,
+                  "z": 0.12341699589177853
+                },
+                "velocity": {
+                  "x": -0.5204884279992674,
+                  "y": 1.9480860812898575,
+                  "z": -0.8798024870410359
+                },
+                "bField": {
+                  "x": -2.0143443440280335,
+                  "y": 1.6050435100911489,
+                  "z": 0.17039739003777016
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 445,
+                "muDev": 0.042493124403840385,
+                "vParallel": 1.5594423179518673,
+                "mode": "tokamak"
+              },
+              "cameraPose": {
+                "position": [
+                  3.747749395756937,
+                  3.566522361679906,
+                  5.062498049886788
+                ],
+                "quaternion": [
+                  -0.2494613395580303,
+                  0.23906336353759639,
+                  0.06369793771312071,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.7589667015812254,
+                  -0.009475338849952233,
+                  -0.40843197466851977
+                ],
+                "projection": [
+                  1.4641741458498008,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0040589507862347,
+                  -1,
+                  0,
+                  0,
+                  -0.10020294753931175,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 474.5148320227273,
+                "right": 1153.9381609766824,
+                "top": 151.1580946666473,
+                "bottom": 871.1817444058482,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 127.484375,
+                "y": 37.5,
+                "w": 527.890625,
+                "h": 70.578125,
+                "right": 655.375,
+                "bottom": 108.078125
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 1567.453125,
+                "y": 30,
+                "w": 322.546875,
+                "h": 542.875,
+                "right": 1890,
+                "bottom": 572.875
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 576.6875,
+                "y": 959.875,
+                "w": 766.625,
+                "h": 95.75,
+                "right": 1343.3125,
+                "bottom": 1055.625
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 70911,
+            "avail": 787346,
+            "density": 0.0901,
+            "availCss": {
+              "left": 1.5,
+              "top": 1.5,
+              "right": 1917,
+              "bottom": 1077,
+              "width": 1917,
+              "height": 1077
+            },
+            "fgBboxCss": {
+              "left": 166.5,
+              "top": 184.5,
+              "right": 1117.5,
+              "bottom": 1035,
+              "width": 952.5,
+              "height": 852
+            },
+            "occupancyX": 0.4969,
+            "occupancyY": 0.7911,
+            "occupancyArea": 0.3931
+          },
+          "dynamicEvidence": {
+            "before": {
+              "renderer": "three3d",
+              "t": 0,
+              "position": {
+                "x": 1.68,
+                "y": 0,
+                "z": 0
+              },
+              "trailLength": 1
+            },
+            "after": {
+              "renderer": "three3d",
+              "t": 0.9208333333333313,
+              "position": {
+                "x": 1.0641160479000529,
+                "y": 1.2322547661958847,
+                "z": 0.1281052782160998
+              },
+              "trailLength": 443
+            },
+            "progressed": true
+          },
+          "pixelStateChanged": null
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "tokamak-helical-confinement",
+      "presetLabel": "3. 托卡马克环向与极向场（单粒子示意）",
+      "domPresetCount": 3,
+      "viewport": "3840x2160",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_tokamak-helical-confinement_3840x2160__studio.png",
+          "sha256": "8eb86320d45d5a1e42fb553e4b489f7974da034487a562f031845c9ec6176b19",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "tokamak-helical-confinement",
+            "canvas": {
+              "x": 196,
+              "y": 233.5,
+              "w": 3643,
+              "h": 1926,
+              "right": 3839,
+              "bottom": 2159.5
+            },
+            "backing": {
+              "width": 3643,
+              "height": 1926
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 1.68,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 1.0889444430272832,
+                  "y": 1.4620880554069016,
+                  "z": 1.2314619434787524
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 2.4999999999999996,
+                  "z": 0.2
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.5556349186104048,
+                "mode": "tokamak"
+              },
+              "cameraPose": {
+                "position": [
+                  2.9680222519814023,
+                  2.9994332507670003,
+                  4.5164792791962425
+                ],
+                "quaternion": [
+                  -0.24946133955803018,
+                  0.2390633635375965,
+                  0.06369793771312071,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.4042854958527,
+                  -0.06800847477088323,
+                  -0.17640937460025802
+                ],
+                "projection": [
+                  1.377271901894115,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0042346268497977,
+                  -1,
+                  0,
+                  0,
+                  -0.1002117313424899,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 982.989611066289,
+                "right": 2428.589278734855,
+                "top": 104.76782419737988,
+                "bottom": 1623.5674133032705,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 3840,
+                "h": 232.5,
+                "right": 3840,
+                "bottom": 232.5
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 195,
+                "h": 2160,
+                "right": 195,
+                "bottom": 2160
+              },
+              {
+                "id": "right-control-panel",
+                "x": 3030,
+                "y": 266.25,
+                "w": 750,
+                "h": 1254.3125,
+                "right": 3780,
+                "bottom": 1520.5625
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 1046.25,
+                "y": 1621.75,
+                "w": 1383.75,
+                "h": 489.5,
+                "right": 2430,
+                "bottom": 2111.25
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 208,
+                "y": 1998,
+                "w": 525.734375,
+                "h": 149,
+                "right": 733.734375,
+                "bottom": 2147
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 67066,
+            "avail": 588640,
+            "density": 0.1139,
+            "availCss": {
+              "left": 198,
+              "top": 234,
+              "right": 3837,
+              "bottom": 2157,
+              "width": 3642,
+              "height": 1926
+            },
+            "fgBboxCss": {
+              "left": 825,
+              "top": 408,
+              "right": 2562,
+              "bottom": 1965,
+              "width": 1740,
+              "height": 1560
+            },
+            "occupancyX": 0.4778,
+            "occupancyY": 0.81,
+            "occupancyArea": 0.387
+          }
+        },
+        "fullscreen": {
+          "file": "S01_tokamak-helical-confinement_3840x2160__fullscreen.png",
+          "sha256": "32fb9a7178867e51a5d247a2dd1f69c5ab4a87980486ff5833a8bcb2a0eea989",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 1,
+              "y": 1,
+              "w": 3838,
+              "h": 2158,
+              "right": 3839,
+              "bottom": 2159
+            },
+            "backing": {
+              "width": 3838,
+              "height": 2158
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 1.68,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 1.0889444430272832,
+                  "y": 1.4620880554069016,
+                  "z": 1.2314619434787524
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 2.4999999999999996,
+                  "z": 0.2
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.5556349186104048,
+                "mode": "tokamak"
+              },
+              "cameraPose": {
+                "position": [
+                  2.855114550232701,
+                  3.048703409079421,
+                  4.257116585376945
+                ],
+                "quaternion": [
+                  -0.24946133955803024,
+                  0.23906336353759652,
+                  0.06369793771312073,
+                  0.9362480018729543
+                ],
+                "target": [
+                  0.3828160893618069,
+                  0.09066513204901502,
+                  -0.26839539165581994
+                ],
+                "projection": [
+                  1.4647686820242896,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050890646938014,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.004274425543051,
+                  -1,
+                  0,
+                  0,
+                  -0.10021372127715256,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 935.056511922657,
+                "right": 2614.1810177960865,
+                "top": 176.8804296472475,
+                "bottom": 1930.272525970185,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": null,
+            "masks": [
+              {
+                "id": "fullscreen-title",
+                "x": 254.96875,
+                "y": 75,
+                "w": 1055.78125,
+                "h": 137.1875,
+                "right": 1310.75,
+                "bottom": 212.1875
+              },
+              {
+                "id": "fullscreen-formula",
+                "x": 3134.890625,
+                "y": 60,
+                "w": 645.109375,
+                "h": 740.359375,
+                "right": 3780,
+                "bottom": 800.359375
+              },
+              {
+                "id": "fullscreen-controls",
+                "x": 1155.3828125,
+                "y": 1921.75,
+                "w": 1529.234375,
+                "h": 189.5,
+                "right": 2684.6171875,
+                "bottom": 2111.25
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 98210,
+            "avail": 818378,
+            "density": 0.12,
+            "availCss": {
+              "left": 0,
+              "top": 0,
+              "right": 3837,
+              "bottom": 2157,
+              "width": 3840,
+              "height": 2160
+            },
+            "fgBboxCss": {
+              "left": 519,
+              "top": 261,
+              "right": 2535,
+              "bottom": 2040,
+              "width": 2019,
+              "height": 1782
+            },
+            "occupancyX": 0.5258,
+            "occupancyY": 0.825,
+            "occupancyArea": 0.4338
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "tokamak-helical-confinement",
+      "presetLabel": "3. 托卡马克环向与极向场（单粒子示意）",
+      "domPresetCount": 3,
+      "viewport": "390x844",
+      "theme": "chalkboard",
+      "frames": {
+        "studio": {
+          "file": "S01_tokamak-helical-confinement_390x844__studio.png",
+          "sha256": "d4dba488cdfb10da6eedafc423d7eb8007061c2c138ee936776348f040368e18",
+          "geom": {
+            "htmlTheme": "chalkboard",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": null,
+            "canvas": {
+              "x": 49,
+              "y": 89,
+              "w": 340,
+              "h": 754,
+              "right": 389,
+              "bottom": 843
+            },
+            "backing": {
+              "width": 680,
+              "height": 1508
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 1.68,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 1.0889444430272832,
+                  "y": 1.4620880554069016,
+                  "z": 1.2314619434787524
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 2.4999999999999996,
+                  "z": 0.2
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.5556349186104048,
+                "mode": "tokamak"
+              },
+              "cameraPose": {
+                "position": [
+                  16.161586444837308,
+                  13.401702686229555,
+                  25.66160009080788
+                ],
+                "quaternion": [
+                  -0.2494613395580303,
+                  0.2390633635375965,
+                  0.06369793771312074,
+                  0.9362480018729543
+                ],
+                "target": [
+                  2.46971218029184,
+                  -2.9802547512822994,
+                  0.5987923623266864
+                ],
+                "projection": [
+                  5.777168102291549,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.605089064693802,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.8813631893144378,
+                  -1,
+                  0,
+                  0,
+                  -44.44173037687938,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 62.71953896606046,
+                "right": 166.90857580731836,
+                "top": 218.08627414991093,
+                "bottom": 329.1575927280277,
+                "visible": true
+              }
+            },
+            "dpr": 2,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 390,
+                "h": 88,
+                "right": 390,
+                "bottom": 88
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 88,
+                "w": 48,
+                "h": 756,
+                "right": 48,
+                "bottom": 844
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 60,
+                "y": 567,
+                "w": 318,
+                "h": 201,
+                "right": 378,
+                "bottom": 768
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 61,
+                "y": 773,
+                "w": 186.21875,
+                "h": 58,
+                "right": 247.21875,
+                "bottom": 831
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 14303,
+            "avail": 709908,
+            "density": 0.0201,
+            "availCss": {
+              "left": 50,
+              "top": 90,
+              "right": 388.5,
+              "bottom": 842.5,
+              "width": 339,
+              "height": 753
+            },
+            "fgBboxCss": {
+              "left": 117,
+              "top": 311.5,
+              "right": 343,
+              "bottom": 800,
+              "width": 226.5,
+              "height": 489
+            },
+            "occupancyX": 0.6681,
+            "occupancyY": 0.6494,
+            "occupancyArea": 0.4339
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "chalkboard"
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "tokamak-helical-confinement",
+      "presetLabel": "3. 托卡马克环向与极向场（单粒子示意）",
+      "domPresetCount": 3,
+      "viewport": "1920x1080-projector",
+      "theme": "projector",
+      "frames": {
+        "studio": {
+          "file": "S01_tokamak-helical-confinement_1920x1080-projector__studio.png",
+          "sha256": "8b7053a3c34924234d90ef176be6660fc4c6ebb232c56e85cd6af86750ecb149",
+          "geom": {
+            "htmlTheme": "projector",
+            "modelId": "stse-tokamak-magnetic-mirror",
+            "presetId": "tokamak-helical-confinement",
+            "canvas": {
+              "x": 98.5,
+              "y": 117.25,
+              "w": 1821,
+              "h": 962,
+              "right": 1919.5,
+              "bottom": 1079.25
+            },
+            "backing": {
+              "width": 1821,
+              "height": 962
+            },
+            "renderer": "three3d",
+            "threeStage": {
+              "rendered": {
+                "t": 0,
+                "position": {
+                  "x": 1.68,
+                  "y": 0,
+                  "z": 0
+                },
+                "velocity": {
+                  "x": 1.0889444430272832,
+                  "y": 1.4620880554069016,
+                  "z": 1.2314619434787524
+                },
+                "bField": {
+                  "x": 0,
+                  "y": 2.4999999999999996,
+                  "z": 0.2
+                },
+                "escaped": false,
+                "reflectionCount": 0,
+                "trailLength": 1,
+                "muDev": 0,
+                "vParallel": 1.5556349186104048,
+                "mode": "tokamak"
+              },
+              "cameraPose": {
+                "position": [
+                  2.326318027179529,
+                  1.641993867222709,
+                  3.1096712599984135
+                ],
+                "quaternion": [
+                  -0.24946130827755794,
+                  0.23906333356094778,
+                  0.06369792972590484,
+                  0.9362480184052782
+                ],
+                "target": [
+                  0.6274971733244963,
+                  -0.3905993217144661,
+                  0
+                ],
+                "projection": [
+                  1.376219656110848,
+                  0,
+                  0,
+                  0,
+                  0,
+                  2.6050893906214703,
+                  0,
+                  0,
+                  0,
+                  0,
+                  -1.0046435966345593,
+                  -1,
+                  0,
+                  0,
+                  -0.10023217983172798,
+                  0
+                ]
+              },
+              "autoFit": "true",
+              "orbitPhase": "idle",
+              "morphT": "0",
+              "screenBounds": {
+                "left": 259.52626410809023,
+                "right": 1356.3097855057888,
+                "top": -377.629084945791,
+                "bottom": 845.7797539389896,
+                "visible": true
+              }
+            },
+            "dpr": 1,
+            "zoom": "100%",
+            "masks": [
+              {
+                "id": "topbar",
+                "x": 0,
+                "y": 0,
+                "w": 1920,
+                "h": 116.25,
+                "right": 1920,
+                "bottom": 116.25
+              },
+              {
+                "id": "left-catalog-rail",
+                "x": 0,
+                "y": 0,
+                "w": 97.5,
+                "h": 1080,
+                "right": 97.5,
+                "bottom": 1080
+              },
+              {
+                "id": "right-control-panel",
+                "x": 1515,
+                "y": 133.125,
+                "w": 375,
+                "h": 638.65625,
+                "right": 1890,
+                "bottom": 771.78125
+              },
+              {
+                "id": "floating-scope-dock",
+                "x": 523.125,
+                "y": 809.875,
+                "w": 691.875,
+                "h": 245.75,
+                "right": 1215,
+                "bottom": 1055.625
+              },
+              {
+                "id": "stage-tool-dock",
+                "x": 110.5,
+                "y": 985.5,
+                "w": 277.859375,
+                "h": 81.5,
+                "right": 388.359375,
+                "bottom": 1067
+              }
+            ],
+            "dataset": {
+              "engine": "three.js r187"
+            }
+          },
+          "metrics": {
+            "fg": 45328,
+            "avail": 581112,
+            "density": 0.078,
+            "availCss": {
+              "left": 99,
+              "top": 118.5,
+              "right": 1918.5,
+              "bottom": 1077,
+              "width": 1821,
+              "height": 960
+            },
+            "fgBboxCss": {
+              "left": 213,
+              "top": 226.5,
+              "right": 1144.5,
+              "bottom": 975,
+              "width": 933,
+              "height": 750
+            },
+            "occupancyX": 0.5124,
+            "occupancyY": 0.7813,
+            "occupancyArea": 0.4003
+          }
+        }
+      },
+      "issues": [],
+      "verifiedHtmlTheme": "projector"
+    }
+  ],
+  "errors": []
+}
