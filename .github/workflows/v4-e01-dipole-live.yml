@@ -1,4 +1,4 @@
-name: V4 E01 compare actual painted trial positions with visible field values
+name: V4 E01 require same-frame normalized fields at actual painted trial position
 on:
   push:
     branches: ['cloud/v4-dot-e01-dipole-live']

@@ -233,7 +233,7 @@ async function view(p,key,local=false){
   }
   report.live={n:rows.length,roundedMisses,worst:sum,canvasRecoveredTrialExtent:[rows[0],rows.at(-1)],maxDomVersusUPlotS:Math.max(...rows.map(x=>Math.abs(x.dom-x.plot)))};
   await capture(p,'01-real-held-dipole-readout-and-trace.png');
-  assert.ok(rows.every(q=>[q.e,q.ex,q.ey,q.phi,q.dom,q.plot].every(Number.isFinite)));
+  assert.ok(rows.every(q=>[q.e,q.ex,q.ey,q.phi,q.dom,q.plot].every(Number.isFinite)));assert.equal(roundedMisses,0);assert.ok(report.live.maxDomVersusUPlotS<1e-8);
  }finally{await c.close();}
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);
 }catch(e){error??=e;report.red.push({error:String(e.stack??e)});}

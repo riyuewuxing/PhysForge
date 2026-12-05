@@ -3663,7 +3663,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&isStockCausalWaveTeaching(pm)&&latestRef.current.scrubTime==null;
         const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
           pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction) {
+        const alignedStaticDipole=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
+          pm.q1MicroC===3&&pm.q2MicroC===-3&&pm.x1===-1.2&&pm.x2===1.2&&pm.startY===.9&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedStaticDipole) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
