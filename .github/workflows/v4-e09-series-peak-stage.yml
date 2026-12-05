@@ -43,7 +43,7 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Measure genuine running clocks and both distinct native axis scales
+      - name: Measure true Chrome clocks, Story and both distinct scale axes
         run: |
           node --check scripts/dot-e09-series-peak-stage.mjs
           node scripts/dot-e09-series-peak-stage.mjs

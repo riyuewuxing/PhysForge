@@ -4,8 +4,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
-import {chromium} from 'playwright';
-import {startDistServer} from './visual-audit.mjs';
+import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
 const model='em-lc-rlc-oscillation',preset='rlc-series-resonance-peak',dist='apps/web/dist',out='artifacts/v4-e09-series-peak-stage';
 const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -245,7 +244,7 @@ async function axes(p){
 }
 
 try{
- const h=await startDistServer();server=h.server;origin=h.origin;browser=await chromium.launch({headless:true});
+ const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();
  {
   const {p,c}=await context({width:1280,height:720});await open(p);
   const v=by(p,'btn-toggle-formula-values');if(await v.getAttribute('aria-pressed')!=='true')await v.click();await play(p).click();
