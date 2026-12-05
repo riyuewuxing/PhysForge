@@ -1,0 +1,54 @@
+name: V4 M02 only exact prior fixed-rod file stock reset
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m02-fixed-rod-moment']
+    paths: ['.github/workflows/v4-m02-fixed-rod-moment-luna-a-file-reset.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m02-fixed-rod-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m02-fixed-rod-native-r1
+          path: fixed-rod-r1
+          run-id: '47455608168'
+          github-token: ${{ github.token }}
+      - name: Only the fixed-rod file's actual restore and reset
+        run: |
+          node --check scripts/dot-m02-fixed-rod-file-reset.mjs
+          node scripts/dot-m02-fixed-rod-file-reset.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m02-fixed-rod-file-reset
+          path: artifacts/v4-m02-fixed-rod-file-reset/
+          if-no-files-found: warn
+          retention-days: 30
