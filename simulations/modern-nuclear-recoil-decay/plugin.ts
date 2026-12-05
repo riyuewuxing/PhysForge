@@ -480,10 +480,10 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     }));
   },
   formatFormulas: (state, params) => {
-    if(params.mode==='half-life-mc')return [{id:'half-life',label:'样本与理论期望',latex:'\\mathbb{E}[N(t)]=N_0\\,2^{-t/T_{1/2}}',substitutedLatex:'N_{\\rm sample}='+state.remainingCount+',\\quad \\mathbb{E}[N]='+ (state.decayedFlags.length*2**(-state.t/state.halfLifeS)).toFixed(2)}];
+    if(params.mode==='half-life-mc')return [{id:'half-life',label:'样本与理论期望',latex:'\\mathbb{E}[N(t)]=\\allowbreak N_0\\,2^{-t/T_{1/2}}',substitutedLatex:'N_{\\rm sample}='+state.remainingCount+',\\allowbreak\\; \\mathbb{E}[N]='+ (state.decayedFlags.length*2**(-state.t/state.halfLifeS)).toFixed(2)}];
     if(params.mode==='chain-fission')return [{id:'generation-expectation',label:'抽象代际期望；非时间轨迹',latex:'\\mathbb{E}[N_g]'}];
     const r=state.recoil;
-    return [{id:'nuclear-einstein',label:params.decayKind==='alpha'?'α 二体理想化':'β⁻ 端点理想化',latex:'Q=\\Delta m c^2=K_1+K_2',substitutedLatex:'Q='+r.qValueMev.toFixed(4)+'\\,\\mathrm{MeV},\\quad K_1+K_2='+(r.emittedKineticMev+r.daughterKineticMev).toFixed(4)+'\\,\\mathrm{MeV}'},
+    return [{id:'nuclear-einstein',label:params.decayKind==='alpha'?'α 二体理想化':'β⁻ 端点理想化',latex:'Q=\\Delta m c^2\\allowbreak=K_1+K_2',substitutedLatex:'Q='+r.qValueMev.toFixed(4)+'\\,\\mathrm{MeV},\\allowbreak\\; K_1+K_2='+(r.emittedKineticMev+r.daughterKineticMev).toFixed(4)+'\\,\\mathrm{MeV}'},
       ...(r.radiusRatioMeasured===undefined?[]:[{id:'recoil-ratio',label:'同动量大小的理想磁轨迹',latex:'R_1/R_2=|q_2/q_1|',substitutedLatex:'R_1/R_2='+r.radiusRatioMeasured.toFixed(6)}])];
   }
 });
