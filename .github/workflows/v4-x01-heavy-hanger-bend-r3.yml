@@ -1,0 +1,59 @@
+name: "V4 X01 heavy-hanger: actual narrow workbench header ink"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-f-mechanics-heavy-hanger']
+    paths: ['.github/workflows/v4-x01-heavy-hanger-bend-r3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  only-heavy-compact-workbench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-heavy-hanger-bend-r2
+          path: native-x01-heavy-r2
+          run-id: '47475377638'
+          github-token: ${{ github.token }}
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Build only new model header delta, no deployment
+        run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - name: Only the changed desktop scene, no footage or file replay
+        run: |
+          node --check scripts/dot-x01-heavy-hanger-bend-r3.mjs
+          node scripts/dot-x01-heavy-hanger-bend-r3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-x01-heavy-hanger-bend-r3
+          path: artifacts/v4-x01-heavy-hanger-bend-r3/
+          if-no-files-found: warn
+          retention-days: 30

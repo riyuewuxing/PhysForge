@@ -226,8 +226,21 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       const rulerAsc=Math.max(0,...lessonTape.ticks.filter(x=>x.major).map(x=>
         measure(Number(x.reading.toPrecision(5)).toString()+' cm',legible).a));
       const summaryY=6+h.a,noteY=summaryY+h.d+5+n.a;
-      return Math.max(h.w,n.w)+24<=viewport.width&&noteY+n.d+4<=tapeTop-m.len(.05)-rulerAsc
-        ?{summaryY,noteY}:null;
+      const rulerInkTop=tapeTop-m.len(.05)-rulerAsc;
+      if(Math.max(h.w,n.w)+24>viewport.width)return null;
+      if(noteY+n.d+4<=rulerInkTop)return {summaryY,noteY};
+      // The true compact heavy-hanger workbench is about 1px short of
+      // the standard two-row reserve. Use only real remaining ink space;
+      // otherwise an unpinned heading is sent across the white paper.
+      if(heavyLesson){
+        const measuredGap=Math.min(5,rulerInkTop-3-(summaryY+h.d+n.a+n.d));
+        if(measuredGap>=3){
+          const edge=Math.max(h.w,n.w)/2+12;
+          const centerX=Math.max(edge,Math.min(viewport.width-edge,edgeX+plotWidth/2));
+          return {summaryY,noteY:summaryY+h.d+measuredGap+n.a,centerX};
+        }
+      }
+      return null;
     })();
     // A real short standalone canvas can have less than 80px below a
     // 145px-wide chart despite ample unused width at its right edge.
@@ -370,8 +383,9 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         }
       }
     }else if(shortSide||pinnedHead){
-      compactText('under-pinned-summary',fineSummary,viewport.width/2,pinnedHead?.summaryY??shortSummaryY,ink,summaryCss);
-      compactText('under-pinned-note',shortTapeNote,viewport.width/2,pinnedHead?.noteY??noteY,ink,legible);
+      const headerX=pinnedHead?.centerX??viewport.width/2;
+      compactText('under-pinned-summary',fineSummary,headerX,pinnedHead?.summaryY??shortSummaryY,ink,summaryCss);
+      compactText('under-pinned-note',shortTapeNote,headerX,pinnedHead?.noteY??noteY,ink,legible);
     }else{
     labels.push({id:'mechanics-error-summary',x:viewport.width*.45,y:26,text:state.syntheticTapeOnly?'合成纸带 · 指定 a='+state.aTrueMps2.toFixed(4)+' m/s²':
       lesson?fineSummary:

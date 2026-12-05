@@ -1,5 +1,5 @@
 {
-  "status": "R2_REPLAY_PENDING",
+  "status": "R3_ONLY_EXACT_COMPACT_HEADER_PENDING",
   "scope": "X01 af-heavy-hanger-bend only",
   "base": "2e96fd19b93e132e29917cfe2e1f111ab02bc58b",
   "strictLedgerAdmission": false,
@@ -13,7 +13,7 @@
     "actualStory": "6px reads/true 233.906×163.066 chart with no DOM overlap; root owns camera",
     "nativeControl": "m=.2→.5→0→.2 kg, layer backing pixels restored exact, ruler 0→4→0 cm, real Step curve stable and plot at 1/60, actual prepatch SVG and fixture"
   },
-  "next": "Same combined build for Web, only true file built inside Luna. Check final native PNG/controls/print in next actual upload.",
+  "next": "One true 1024 workbench header witness and real existing compact-file readback. Root owns Story3; don't re-run all unaffected proof.",
   "r2ModelCandidate": "e3d424e7893abf5270b5185b520025d3074c75fa",
   "r2Blobs": [
     [
@@ -188,5 +188,16 @@
     "source": "c89760c0034cc66833324b1fcc97c8b67a832bba",
     "run": 47475230298,
     "name": "v4-x01-heavy-hanger-story-sealed"
+  },
+  "r2": {
+    "run": 47475377638,
+    "artifact": 15913821225,
+    "zip": "8e5f4863d4f5c8d2411e2ca10a24e018b4cc730e6590cdf7f417dc06cde74ddf",
+    "strict": false,
+    "failedKinds": [
+      "R2 1024 normal has actual heading ink over white paper",
+      "1024 file witness captured real page and exact canvas but used over-rigid fixed-pixel sag check before next assertions; normalized true geometry readback pending"
+    ],
+    "exactNeighborEvidence": "35 local tests, zero common edits, actual controls/1280 file/worksheet and 1024 direct/UHD artifacts preserved"
   }
 }
