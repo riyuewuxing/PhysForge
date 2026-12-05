@@ -1,6 +1,7 @@
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { mechanicsErrorPresets } from './presets.js';
 import { exactHeavyHangerLesson, heavyHangerSummary } from './heavyHangerLesson.js';
+import { exactIdealCompensatedLesson, idealCompensatedIntercepts } from './idealCompensatedLesson.js';
 import { exactOverCompensatedLesson, overCompensatedIntercepts } from './overCompensatedLesson.js';
 import { afGeometry, graphItems, tapeGeometry, tapeY, type GraphRole } from './geometry.js';
 import {
@@ -155,7 +156,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const compact=viewport.width<600;
     const overLesson=exactOverCompensatedLesson(params);
     const heavyLesson=exactHeavyHangerLesson(params);
-    const numericInkLesson=overLesson||heavyLesson;
+    const idealLesson=exactIdealCompensatedLesson(params);
+    const numericInkLesson=overLesson||heavyLesson||idealLesson;
     const lesson=exactUnderLesson(params)||numericInkLesson;
     const legible=lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:10;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
@@ -204,7 +206,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const shortTapeNote=heavyLesson?
       '预先正向 · 50 Hz 每5点取样 · T=0.10 s · x/cm · '+activeA:
       '预先正向运动 · 恒阻力 · 50 Hz 每5点取样 · T=0.10 s · x/cm';
-    const lessonIntercepts=overLesson?overCompensatedIntercepts(state):underIntercepts(state);
+    const lessonIntercepts=idealLesson?idealCompensatedIntercepts(state):overLesson?overCompensatedIntercepts(state):underIntercepts(state);
     const fineSummary=heavyLesson?heavyHangerSummary(state,params):activeA+' · '+lessonIntercepts;
     const shortYTitleRight=edgeX-m.len(.06)-3*legible-8;
     // The validated short numeric-ink lessons leave room for actual ruler glyphs.
