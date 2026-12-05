@@ -1,4 +1,4 @@
-name: V4 W02 real oblique wave refraction raster and measured phase angles
+name: V4 W02 native continuous refraction and real receiving profile
 on:
   push:
     branches: ['cloud/v4-dot-w02-refraction-native-angle']
@@ -7,7 +7,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  w01-stock-causal-native:
+  w02-native-refraction:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -39,14 +39,14 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Actual short wavefront, native controls, and stock file
+      - name: Actual refraction from start through measured receiver
         run: |
-          node --check scripts/dot-w02-refraction-native-angle.mjs
-          node scripts/dot-w02-refraction-native-angle.mjs
+          node --check scripts/dot-w02-refraction-native-angle-r2.mjs
+          node scripts/dot-w02-refraction-native-angle-r2.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-w02-refraction-native-angle
+          name: v4-w02-refraction-native-angle-r2
           path: artifacts/w02-refraction-native-angle/
           if-no-files-found: warn
           retention-days: 30
