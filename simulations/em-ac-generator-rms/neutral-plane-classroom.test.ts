@@ -41,9 +41,20 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   expect(labels(zero,0).some(x=>x.text==='无磁场 · Φ=0，e=0')).toBe(true);
   expect(plugin.formatFormulas?.(fixture(zero,0),zero).find(x=>x.id==='ac-rms-eq')?.latex).not.toContain('\\theta=k');
   const marks=labels(isolated,0,3840,2160);
-  expect(marks.find(x=>x.text.startsWith('u / V'))?.font).toBe('13px sans-serif');
+  expect(marks.find(x=>x.text.startsWith('u / V'))?.font).toBe('22px sans-serif');
+  expect(labels({...isolated,freqHz:3},0,3840,2160).find(x=>x.text.startsWith('u / V'))?.font).toBe('13px sans-serif');
+  expect(marks.some(x=>x.text==='N'||x.text==='S')).toBe(false);
   expect(marks.some(x=>x.text.includes('中性面'))).toBe(false);
   expect(plugin.formatFormulas?.(fixture(isolated,0),isolated).find(x=>x.id==='ac-rms-eq')?.latex).toBe('A=NBS\\omega\\;\\text{(幅值标定)}');
+ });
+ it('labels realized square and DC-shifted voltage bounds without changing the voltage zero axis',()=>{
+  const d=resolvePluginParams(plugin.paramSchema,acGeneratorPresets.find(q=>q.id==='duty-square-wave-rms')!.params);
+  const c=resolvePluginParams(plugin.paramSchema,acGeneratorPresets.find(q=>q.id==='dc-ac-superposition')!.params);
+  const voltage=(p:AcGeneratorParams)=>labels(p,0).find(x=>x.text.startsWith('u / V'))?.text;
+  expect(voltage(d)).toContain('u / V · 0–12.6 · Urms=6.28');
+  expect(voltage({...d,dutyCycleD:0})).toContain('u / V · 0 · Urms=0.00');
+  expect(voltage({...d,dutyCycleD:1})).toContain('u / V · 12.6 · Urms=12.57');
+  expect(voltage(c)).toContain('u / V · −2.6 至 22.6 · Urms=13.38');
  });
  it('keeps the compact ink size and lets the actual sine plot time axis use 20px at 4K',()=>{
   const axis=(w:number,h:number)=>labels(stock,0,w,h).find(x=>x.text.startsWith('t/T'));
@@ -58,7 +69,10 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   const isolated={...stock,waveform:'sawtooth' as const};
   const non=plugin.exportDiagramIR?.(fixture(isolated,0),isolated);
   expect(non?.primitives.filter(p=>p.kind==='polyline').map(p=>p.points.length)).toEqual([81,81]);
-  expect(non?.primitives.find(p=>p.kind==='mathLabel')).toEqual({kind:'mathLabel',x:-2.25,y:.95,text:'U_{\\rm rms}=7.26\\,\\mathrm V'});
+  expect(non?.primitives.find(p=>p.kind==='mathLabel')).toEqual({kind:'mathLabel',x:-2.25,y:.95,text:'Uᵣₘₛ = 7.26 V'});
+  const altered={...isolated,freqHz:3};
+  const other=plugin.exportDiagramIR?.(fixture(altered,0),altered);
+  expect(other?.primitives.find(p=>p.kind==='mathLabel')).toMatchObject({text:expect.stringContaining('U_{\\rm rms}=')});
  });
 
 });

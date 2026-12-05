@@ -61,6 +61,12 @@ import type {WireframeParams,WireframeState} from '../../../../simulations/em-wi
 type WireStagePlugin=typeof import('../../../../simulations/em-wireframe-rotation/plugin.js').emWireframeRotationPlugin;
 import type {EddyVortexParams,EddyVortexState} from '../../../../simulations/em-eddy-vortex-field/engine.js';
 type EddyStagePlugin=typeof import('../../../../simulations/em-eddy-vortex-field/plugin.js').emEddyVortexFieldPlugin;
+function stockSyntheticGeneratorBeat(p:Record<string,unknown>):string|null{
+  if(p.turnsN!==10||p.magneticB!==.5||p.coilAreaS!==.2||p.freqHz!==2||p.loadR!==10)return null;
+  if(p.waveform==='duty-square'&&p.dcOffsetV===0&&typeof p.dutyCycleD==='number'&&p.dutyCycleD>=0&&p.dutyCycleD<=1)return 'duty-square-wave-rms';
+  if(p.waveform==='dc-plus-sine'&&p.dcOffsetV===10&&p.dutyCycleD===.5)return 'dc-ac-superposition';
+  return p.waveform==='sawtooth'&&p.dcOffsetV===0&&p.dutyCycleD===.5?'sawtooth-wave-rms':null;
+}
 import type {AcGeneratorParams} from '../../../../simulations/em-ac-generator-rms/engine.js';
 type GeneratorStagePlugin=typeof import('../../../../simulations/em-ac-generator-rms/plugin.js').emAcGeneratorRmsPlugin;
 import type {LcRlcParams} from '../../../../simulations/em-lc-rlc-oscillation/engine.js';
@@ -1795,7 +1801,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const generatorStockStory=!!generatorDeck&&generatorDeck.id==='em-ac-generator-rms:presets'&&
       ((generatorBeat?.id==='sine-ac-neutral-plane'&&pm.waveform==='sine')||
        (generatorBeat?.id==='full-wave-rectifier-rms'&&pm.waveform==='full-wave')||
-       (generatorBeat?.id==='half-wave-rectifier-rms'&&exactHalfWave))&&
+       (generatorBeat?.id==='half-wave-rectifier-rms'&&exactHalfWave)||
+       (generatorBeat!==null&&generatorBeat!==undefined&&generatorBeat.id===stockSyntheticGeneratorBeat(pm)))&&
       generatorBeat.simAction==='reset-pause'&&!generatorBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
@@ -3889,6 +3896,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null||stockStandingBeat(pm)!==null||stockDopplerBeat(pm)!==null)&&latestRef.current.scrubTime==null;
         const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
           pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
+        const alignedSyntheticGenerator=p.meta.id==='em-ac-generator-rms'&&stockSyntheticGeneratorBeat(pm)!==null&&latestRef.current.scrubTime==null;
         const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
           pm.coilAreaS===.2&&pm.freqHz===2&&pm.loadR===10&&pm.dcOffsetV===0&&pm.dutyCycleD===.5&&latestRef.current.scrubTime==null;
         const alignedStaticDipole=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
@@ -3921,7 +3929,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedSeriesPeak=p.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(pm)&&latestRef.current.scrubTime==null;
         const alignedForcedPendulum=p.meta.id==='mech-shm-resonance'&&(isExactM11Forced(pm)||isExactM11Undamped(pm))&&latestRef.current.scrubTime==null;
         const alignedDetunedDrive=p.meta.id==='em-lc-rlc-oscillation'&&(isExactE09DetunedDrive(pm)||isExactE09ZeroExcitation(pm)||isExactE09LosslessPeak(pm)||isExactE09LosslessDetunedDrive(pm))&&latestRef.current.scrubTime==null;
-        if(alignedDetunedDrive||alignedForcedPendulum||alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
+        if(alignedDetunedDrive||alignedForcedPendulum||alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedSyntheticGenerator||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum||alignedSeriesPeak) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
