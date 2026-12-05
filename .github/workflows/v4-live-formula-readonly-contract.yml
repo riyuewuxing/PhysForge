@@ -1,4 +1,4 @@
-name: V4 explicit conditional readonly formula contract
+name: V4 readonly formula contract and exact driven marker positive and negatives
 on:
   push:
     branches: ['cloud/v4-dot-live-formula-readonly-contract']

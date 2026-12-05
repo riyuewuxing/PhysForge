@@ -50,12 +50,18 @@ describe('E04 passive unequal rails presentation',()=>{
     ]) expect(live(q)).toBeUndefined();
   });
 
-  it('keeps all field positions and sign semantics, changing SVG-sized radius only on the passive unequal lesson',()=>{
+  it('keeps all field positions and sign semantics, changing SVG-sized radius only on the passive unequal and exact driven stock lessons',()=>{
     const p=paramsFor(target),m=marks(p),f=marks({...p,externalForce:0.01});
     expect(m).toHaveLength(21);
     expect(m.map(({radius,...x})=>x)).toEqual(f.map(({radius,...x})=>x));
     expect(m.every(x=>x.symbol==='cross'&&x.radius===6.5)).toBe(true);
     expect(marks({...p,magneticB:-p.magneticB}).every(x=>x.symbol==='dot'&&x.radius===6.5)).toBe(true);
-    for(const preset of plugin.presets.filter(x=>x.id!==target))expect(marks(paramsFor(preset.id)).every(x=>x.radius===0.035)).toBe(true);
+    const drivenId='double-rod-constant-force',driven=paramsFor(drivenId);
+    expect(marks(driven).length).toBeGreaterThan(0);
+    expect(marks(driven).every(x=>x.symbol==='cross'&&x.radius===6.5)).toBe(true);
+    expect(marks({...driven,externalForce:6.01}).every(x=>x.symbol==='cross'&&x.radius===0.035)).toBe(true);
+    expect(marks({...driven,magneticB:-driven.magneticB}).every(x=>x.symbol==='dot'&&x.radius===0.035)).toBe(true);
+    for(const preset of plugin.presets.filter(x=>![target,drivenId].includes(x.id)))
+      expect(marks(paramsFor(preset.id)).every(x=>x.radius===0.035)).toBe(true);
   });
 });
