@@ -50,7 +50,13 @@ describe('M08 exact external-pull early departure local formula and actual print
     for(const options of [{showForceLabels:true},{showForceLabels:false}]){
       const prototype=springDiagram(currently,p,options),diagram=plugin.exportDiagramIR!(currently,p,options);
       expect(diagram.viewBox).toEqual(prototype.bounds);
-      expect(withoutQualifiedCaptions(diagram.primitives)).toEqual(withoutQualifiedCaptions(prototype.items.map(q=>q.primitive)));
+      const baseline=prototype.items.map(q=>q.primitive);
+      const ref0=baseline.find(q=>q.kind==='text'&&q.text==='s=0（弹簧原长）');
+      const ref1=diagram.primitives.find(q=>q.kind==='text'&&q.text==='s=0（弹簧原长）');
+      if(ref0?.kind!=='text'||ref1?.kind!=='text')throw Error('missing natural length label');
+      expect(ref1).toEqual({...ref0,x:ref0.x-.09,y:ref0.y-.06});
+      const normalize=diagram.primitives.map(q=>q===ref1?ref0:q);
+      expect(withoutQualifiedCaptions(normalize)).toEqual(withoutQualifiedCaptions(baseline));
       expect(diagram.primitives).toContainEqual(expect.objectContaining({kind:'text',text:'间隙 2.01×10⁻⁵ m'}));
       expect(diagram.primitives.some(q=>q.kind==='text'&&q.text==='间隙 0.000 m')).toBe(false);
     }

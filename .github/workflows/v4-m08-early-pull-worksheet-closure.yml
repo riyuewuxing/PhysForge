@@ -1,4 +1,4 @@
-name: "V4 M08 early pull: prove local folded captions and true microscopic worksheet gap"
+name: "V4 M08 early pull: prove the exact reference-label clearance with native SVG"
 on:
   push:
     branches: ['cloud/v4-dot-m08-early-story-live']
