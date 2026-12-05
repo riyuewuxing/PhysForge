@@ -1,4 +1,4 @@
-name: V4 W01 authentic interference-family playback, vectors and isolated files
+name: V4 W01 held layer and printable vectors, true anti-phase ±1 m in both hosts
 on:
   push:
     branches: ['cloud/v4-dot-w01-interference-family']

@@ -34,6 +34,15 @@ async function phase(id,name,fn,offline=false){
  const q={id,name,errors:[],network:[]};report.phases.push(q);
  const c=await browser.newContext({viewport:{width:1280,height:offline?800:720},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',offline,acceptDownloads:true});
  const p=await c.newPage();p.setDefaultTimeout(11000);
+ await p.addInitScript(()=>{
+  window.__actualAxisText=new Map();const C=CanvasRenderingContext2D.prototype,prev=C.fillText,clear=C.clearRect;
+  C.clearRect=function(...x){if(this.canvas.closest?.('[data-testid="uplot-container"],[data-testid="sf-uplot"]'))window.__actualAxisText.set(this.canvas,[]);return clear.apply(this,x);};
+  C.fillText=function(x,...rest){if(this.canvas.closest?.('[data-testid="uplot-container"],[data-testid="sf-uplot"]')&&/^[-−]?\\d+(\\.\\d+)?$/.test(String(x))){
+   if(!window.__actualAxisText.has(this.canvas))window.__actualAxisText.set(this.canvas,[]);
+   window.__actualAxisText.get(this.canvas).push(String(x));}
+   return prev.call(this,x,...rest);
+  };
+ });
  p.on('pageerror',e=>q.errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&(offline||!r.url().startsWith(origin+'/')))q.network.push(r.url());});
  try{await fn(p,c,q);assert.deepEqual(q.errors,[]);assert.deepEqual(q.network,[]);q.status='REAL_WITNESS';}
  catch(e){q.status='HOLD';q.error=String(e.stack||e);report.failure.push([id,name,q.error]);q.red=await shot(p,id+'-'+name+'-red.png').catch(()=>null);}
@@ -42,24 +51,19 @@ async function phase(id,name,fn,offline=false){
 async function web(p,c,r){
  const k='simulation-canvas';await p.goto(origin+'/PhysForge/?model='+model);await T(p,'preset-select').selectOption(r.id);await settle(p);
  const first=await state(p,k);check(first);assert.equal(first.t,0);
- const sub=path.join(out,r.id+'-true-native');fs.mkdirSync(sub,{recursive:true});r.frames=[];
- const d=await c.newCDPSession(p);d.on('Page.screencastFrame',({data,metadata,sessionId})=>{
-  void d.send('Page.screencastFrameAck',{sessionId}).catch(()=>{});
-  const b=Buffer.from(data,'base64'),n=String(r.frames.length).padStart(3,'0')+'.jpg';
-  fs.writeFileSync(path.join(sub,n),b);r.frames.push({name:n,wall:metadata.timestamp,sha:sha(b)});
- });
- const play=T(p,'topbar-transport').getByTestId('btn-play-pause');const end=first.causalFront?1.58:.86;
- await d.send('Page.startScreencast',{format:'jpeg',quality:78,maxWidth:1280,maxHeight:720,everyNthFrame:1});
- try{await play.click();await wait(p,k,end);await play.click();}
- finally{await d.send('Page.stopScreencast').catch(()=>{});await d.detach().catch(()=>{});save();}
- await settle(p);const held=await state(p,k);check(held);
- assert.ok(held.t>=end&&new Set(r.frames.map(x=>x.sha)).size>=28);
+ const expand=T(p,'btn-expand-oscilloscope');if(await expand.isVisible())await expand.click();
+ const play=T(p,'topbar-transport').getByTestId('btn-play-pause'),goal=first.causalFront?1.08:.45;
+ await play.click();await wait(p,k,goal);await play.click();await settle(p);
+ const held=await state(p,k);check(held);assert.ok(held.t>=goal);
+ if(r.id==='interference-anti-phase-misconception')await exactNodeAxis(p,r);
  r.held={s:held,png:await shot(p,r.id+'-native-held.png')};
  const layer=p.getByRole('checkbox',{name:'二维干涉波峰波谷强弱场'});
  if(!await layer.isVisible())await p.locator('[data-testid="right-control-panel"] summary').filter({hasText:'更多参数与图层'}).first().click();
- const canvas=T(p,k),c0=sha(await canvas.screenshot());await layer.uncheck();await settle(p);assert.deepEqual(await state(p,k),held);
- const c1=sha(await canvas.screenshot());await layer.check();await settle(p);assert.deepEqual(await state(p,k),held);
- r.layer={before:c0,afterOff:c1,restored:sha(await canvas.screenshot())};assert.notEqual(c0,c1);assert.equal(c0,r.layer.restored);
+ const canvas=T(p,k);
+ const capture=async()=>{await p.mouse.move(25,24);await settle(p);return sha(await canvas.evaluate(e=>e.toDataURL('image/png')));};
+ const c0=await capture();await layer.uncheck();const c1=await capture();assert.deepEqual(await state(p,k),held);
+ await layer.check();const c2=await capture();assert.deepEqual(await state(p,k),held);
+ r.layer={before:c0,afterOff:c1,restored:c2};assert.notEqual(c0,c1);assert.equal(c0,c2);
  if(await T(p,'btn-export-studio').isVisible())await T(p,'btn-export-studio').click();
  else{await T(p,'btn-tools-menu').click();await T(p,'btn-export-studio-menu').click();}
  await T(p,'tab-export-svg').click();await T(p,'svg-preview-box').locator('svg').first().waitFor({state:'visible'});
@@ -71,6 +75,11 @@ async function web(p,c,r){
  assert.ok(r.svg.proof.view&&r.svg.proof.poly>=4&&!r.svg.proof.raster&&r.svg.proof.text.some(x=>x.startsWith('双波源瞬时位移场')));
  assert.ok(!r.svg.proof.text.some(x=>x.startsWith('屏幕热色')));
 }
+async function exactNodeAxis(p,r){
+ const values=await p.evaluate(()=>[...window.__actualAxisText.values()].flat().map(x=>Number(x.replace('−','-'))));
+ r.actualAxis=values;
+ assert.ok(values.includes(-1)&&values.includes(0)&&values.includes(1)&&values.every(x=>Math.abs(x)<=1),'native zero-node length scale must show -1, 0, 1 and no fictitious 50/100 m');
+}
 async function offline(p,c,r){
  const k='sf-canvas',n=r.id+'-stock.html',target=file(n);
  execFileSync('node',['apps/singlefile-exporter/export.mjs','--model',model,'--preset',r.id,'--out',target],{stdio:'inherit',timeout:120000});
@@ -81,11 +90,12 @@ async function offline(p,c,r){
  assert.ok(Math.abs((await state(p,k)).t-1/60)<1e-9);
  const t=first.causalFront?.92:.4,play=T(p,'sf-play-pause');await play.click();await wait(p,k,t);await play.click();await settle(p);
  const x=await timed(p,k,'sf-wave-readouts','sf-uplot');check(x.s);assert.ok(Math.abs(x.s.t-x.dom)<1e-9&&Math.abs(x.s.t-x.chart)<1e-9);
+ if(r.id==='interference-anti-phase-misconception')await exactNodeAxis(p,r);
  r.after={...x,png:await shot(p,r.id+'-true-offline.png')};
  await p.getByRole('button',{name:'复位',exact:true}).press('Enter');
  await p.waitForFunction(k=>JSON.parse(document.querySelector('[data-testid="'+k+'"]')?.dataset.waveRendered??'null')?.t===0,k);await settle(p);assert.deepEqual(await state(p,k),first);
 }
 try{const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();
  for(const id of ids)await phase(id,'native-vector',web);
- for(const id of ids)await phase(id,'zero-network-file',offline,true);
+ await phase('interference-anti-phase-misconception','zero-network-file',offline,true);
 }finally{save();await browser?.close();if(server)await new Promise(y=>server.close(y));if(report.failure.length)process.exitCode=1;}

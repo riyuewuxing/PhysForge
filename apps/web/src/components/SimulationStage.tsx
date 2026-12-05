@@ -3867,6 +3867,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const axisPixels = () => density.matches ? Math.round(parseFloat(getComputedStyle(wrap).fontSize)) : 0;
     const textColor = theme === 'projector' ? '#0f172a' : '#cbd5e1';
     const gridColor = theme === 'projector' ? 'rgba(15, 23, 42, 0.12)' : 'rgba(148, 163, 184, 0.16)';
+    const antiPhaseNodeScale=plugin.meta.id==='wave-vibration-coupling'&&stockInterferenceBeat(params)==='interference-anti-phase-misconception'&&
+      [channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
     const createPlot = (width: number, height: number, axisPx: number) => {
       const axisFont = axisPx > 0 ? {
         font: axisPx + 'px system-ui, "Noto Sans CJK SC", sans-serif',
@@ -3897,7 +3899,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const lo = Number.isFinite(min) ? min : 0;
             return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
           }} : {}) },
-          y: { auto: true },
+          y: { auto: true, ...(antiPhaseNodeScale?{range:(_u:uPlot,min:number,max:number):[number,number]=>[
+            Math.min(-1,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)]}: {}) },
           ...(splitScopeUnits ? { y2: { auto: true } } : {})
         },
         axes: [
@@ -3925,6 +3928,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             grid: { stroke: gridColor, width: 1 },
             ...axisFont,
             ...lcAxisSpacing,
+            ...(antiPhaseNodeScale?{space:20}:{}),
             ...(semanticScope ? { size: yAxisSize, values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(3)).toString()) } : {})
           },
           ...(splitScopeUnits ? [{
@@ -4022,7 +4026,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       plot?.destroy();
       uplotInstanceRef.current = null;
     };
-  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(params)]);
+  }, [plugin.meta.id, channelA, channelB, theme, oscilloscopeCollapsed, presentationMode, heroScope, splitScopeUnits, deviceScope,semanticScope,circuitScope,mechanicsScope,measuredScope,odeScope,chaseScope,(turntableStage||plugin.meta.id==='em-lc-rlc-oscillation')?params.mode:undefined,plugin.meta.id==='em-lc-rlc-oscillation'&&isExactE09SeriesPeak(params),plugin.meta.id==='wave-vibration-coupling'&&stockInterferenceBeat(params)==='interference-anti-phase-misconception']);
 
   return (
     <div className="relative flex flex-1 min-h-0" data-b4-atwood-studio={atwoodStudio ? 'true' : undefined}>
