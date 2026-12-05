@@ -238,29 +238,11 @@ async function axes(p){
 
 try{
  const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();
- {
-  const {p,c}=await context({width:1280,height:720});await open(p);
-  const v=by(p,'btn-toggle-formula-values');if(await v.getAttribute('aria-pressed')!=='true')await v.click();await play(p).click();
-  const rows=await p.evaluate(()=>new Promise((ok,no)=>{
-   const q=k=>document.querySelector('[data-testid="'+k+'"]'),arr=[];let t=-1,deadline=performance.now()+5400;
-   function step(ms){const s=JSON.parse(q('simulation-canvas')?.dataset.lcRendered??'null');
-    if(s&&s.t>t){t=s.t;arr.push({s,dom:Number(q('lc-readouts')?.dataset.sampleTime),plot:Number(q('uplot-container')?.dataset.lastSampleT)});}
-    if(t>=.80)ok(arr);else if(ms>deadline)no(Error('actual first-cycle capture did not advance'));else requestAnimationFrame(step);
-   }requestAnimationFrame(step);
-  }));
-  await play(p).click();await settle(p);
-  const maxLag=Math.max(...rows.flatMap(x=>[Math.abs(x.s.t-x.dom),Math.abs(x.s.t-x.plot)]));
-  report.actualActive={n:rows.length,maxLag,final:rows.at(-1).s.t};fs.writeFileSync(path.join(out,'raw-same-raf.json'),JSON.stringify(rows));
-  rows.forEach(x=>physical(x.s));assert.ok(rows.length>=34&&maxLag<1e-9);
-  await axes(p);
-  assert.deepEqual(report.holds,[]);
-  await c.close();
- }
  for(const width of [1024,1920,3840]){
   const {p,c}=await context({width,height:width*9/16});await open(p);
   if(!await by(p,'btn-fullscreen-speech').isVisible())await by(p,'btn-tools-menu').click();
   await by(p,'btn-fullscreen-speech').click();await by(p,'btn-toggle-story').click();const hud=by(p,'story-hud');
-  await hud.getByRole('button',{name:/第\\s*7\\s*镜/}).click();await settle(p);
+  await hud.getByRole('button',{name:/第\s*7\s*镜/}).click();await settle(p);
   const camera=await canvas(p).evaluate(x=>JSON.parse(x.dataset.lcView??'null'));
   const state=await read(p),record={camera,state,step:(await by(p,'story-progress').innerText()).trim(),png:await photo(p,width+'-actual-lossless-story7')};
   report.phases[width]=record;physical(state);
@@ -271,6 +253,6 @@ try{
   assert.ok(chrome.every(x=>Math.max(0,Math.min(rx,x[2])-Math.max(lx,x[0]))*Math.max(0,Math.min(bottom,x[3])-Math.max(top,x[1]))<.01),'actual usable bounds clear host reservations');
   await c.close();
  }
- assert.deepEqual(report.errors,[]);assert.deepEqual(report.network,[]);report.status='ACTUAL_LOSSLESS_STOCK_CLOCKS_AXES_STORY_CLOSED';
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.network,[]);report.status='ACTUAL_LOSSLESS_STOCK_STORY_ONLY';
 }catch(e){report.status='HOLD';report.failure=String(e.stack??e);process.exitCode=1;}
 finally{await browser?.close();if(server)await new Promise(r=>server.close(r));fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));}

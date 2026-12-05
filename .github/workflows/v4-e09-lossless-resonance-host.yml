@@ -54,3 +54,5 @@ jobs:
           path: artifacts/v4-e09-lossless-resonance-host/
           if-no-files-found: warn
           retention-days: 30
+
+# R2 only: native Story 7 at three widths; reuse positive same-source clocks and scales.
