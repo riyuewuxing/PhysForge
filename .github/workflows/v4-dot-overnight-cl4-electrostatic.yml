@@ -12,8 +12,8 @@ concurrency:
   group: v4-dot-overnight-cl4-electrostatic
   cancel-in-progress: false
 env:
-  CL4_MODEL: em-capacitor-millikan
-  CL4_FOCUS: ""
+  CL4_MODEL: em-electrostatic-field
+  CL4_FOCUS: e01-last2
 jobs:
   native:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-dot-overnight-cl4-electrostatic'
@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        group: [field, motion]
+        group: [field]
     env:
       AUDIT_GROUP: ${{ matrix.group }}
     steps:
@@ -68,56 +68,32 @@ jobs:
         id: audit
         timeout-minutes: 19
         run: node scripts/v4-dot-overnight-cl4-electrostatic.mjs "$CL4_MODEL" "$AUDIT_GROUP"
-      - name: Exact candidate L1 targeted tests with discovery guard
-        if: "!cancelled() && (steps.audit.outcome == 'success' || steps.audit.outcome == 'failure') && matrix.group == 'field' && env.CL4_FOCUS == ''"
-        timeout-minutes: 4
-        shell: bash
-        run: |
-          set -euo pipefail
-          dir="artifacts/v4-dot-night-cl4-$AUDIT_GROUP"
-          mkdir -p "$dir"
-          case "$CL4_MODEL" in
-            em-electrostatic-field) count=3 ;;
-            em-capacitor-millikan) count=4 ;;
-            *) exit 2 ;;
-          esac
-          mapfile -t tests < <(git ls-files "simulations/$CL4_MODEL" | grep -E '\.test\.ts$')
-          test "${#tests[@]}" -eq "$count"
-          printf '%s\n' "${tests[@]}" > "$dir/expected-tests.txt"
-          pnpm exec vitest run "${tests[@]}" --reporter=json --outputFile="$dir/targeted-tests.json"
-          CL4_OUT="$dir" node --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
-          import fs from 'node:fs';
-          const dir=process.env.CL4_OUT;
-          const want=fs.readFileSync(dir+'/expected-tests.txt','utf8').trim().split('\n');
-          const j=JSON.parse(fs.readFileSync(dir+'/targeted-tests.json','utf8'));
-          assert.equal(j.testResults.length,want.length);
-          const observed={};
-          for(const file of want){
-            const item=j.testResults.find(row=>row.name===file||row.name.endsWith('/'+file));
-            assert.ok(item&&item.status==='passed'&&item.assertionResults.length>0&&item.assertionResults.every(r=>r.status==='passed'),file);
-            observed[file]=item.assertionResults.length;
-          }
-          fs.writeFileSync(dir+'/targeted-per-file.json',JSON.stringify(observed,null,2)+'\n');
-          console.log('CL4_DISCOVERED_TESTS '+JSON.stringify(observed));
-          NODE
+      - name: Replay two actual advanced E02 damping controls
+        id: audit-e02
+        if: "!cancelled() && (steps.audit.outcome == 'success' || steps.audit.outcome == 'failure')"
+        timeout-minutes: 3
+        run: CL4_FOCUS=e02-damping node scripts/v4-dot-overnight-cl4-electrostatic.mjs em-capacitor-millikan motion
       - name: Emit original hash index
         if: "!cancelled()"
         run: |
-          dir="artifacts/v4-dot-night-cl4-$AUDIT_GROUP"
-          if [ -f "$dir/summary.json" ]; then
-            printf '## CL4 raw report: %s / %s\n\n' "$CL4_MODEL" "$AUDIT_GROUP" >> "$GITHUB_STEP_SUMMARY"
-            cat "$dir/summary.json" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          if [ -d "$dir" ]; then
-            (cd "$dir"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
-          fi
+          for group in field motion; do
+            dir="artifacts/v4-dot-night-cl4-$group"
+            if [ -f "$dir/summary.json" ]; then
+              printf '## CL4 exact residual report: %s\n\n' "$group" >> "$GITHUB_STEP_SUMMARY"
+              cat "$dir/summary.json" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            if [ -d "$dir" ]; then
+              (cd "$dir"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS)
+            fi
+          done
       - id: originals
         if: "!cancelled()"
         uses: actions/upload-artifact@v4
         with:
-          name: cl4-${{ env.CL4_MODEL }}-${{ matrix.group }}-${{ github.sha }}
-          path: artifacts/v4-dot-night-cl4-${{ matrix.group }}/
+          name: cl4-residual-interactions-${{ github.sha }}
+          path: |
+            artifacts/v4-dot-night-cl4-field/
+            artifacts/v4-dot-night-cl4-motion/
           if-no-files-found: warn
           compression-level: 0
           retention-days: 14

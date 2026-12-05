@@ -46,7 +46,10 @@ const layers={
 const sizes=[[1024,571,1],[1280,720,1],[1920,1080,1],[2560,1440,1],[3840,2160,1],[390,844,2]];
 const themes=['chalkboard','projector'];
 const [model,group]=process.argv.slice(2);
-const focused=process.env.CL4_FOCUS==='e01-tail';
+const lastTwo=process.env.CL4_FOCUS==='e01-last2';
+const dampingOnly=process.env.CL4_FOCUS==='e02-damping';
+if(dampingOnly)assert.equal(model,E02,'focused exact E02 damping replay only');
+const focused=process.env.CL4_FOCUS==='e01-tail'||lastTwo;
 const focusCases=new Set([
   "dipole-opposite-charges-1024x571-chalkboard",
   "dipole-opposite-charges-390x844-projector",
@@ -71,6 +74,11 @@ const focusCases=new Set([
   "deflection-neutral-390x844-chalkboard",
   "deflection-neutral-390x844-projector"
 ]);
+if(lastTwo){
+  const last=new Set(["uniform-three-point-trisection-1024x571-chalkboard","uniform-equal-potential-1024x571-chalkboard"]);
+  for(const n of focusCases)if(!last.has(n))focusCases.delete(n);
+  assert.equal(focusCases.size,2);
+}
 if(focused)assert.equal(model,E01,'focused exact E01 replay only');
 const inventory=modules[model];
 assert.ok(inventory&&['field','motion'].includes(group),'explicit E01/E02 group required');
@@ -84,7 +92,7 @@ const rects=['right-control-panel','floating-scope-dock','fullscreen-title','ful
 const T=(page,id)=>page.getByTestId(id);
 const K=(page)=>T(page,'simulation-canvas');
 const report={schema:'pf-v4-night-cl4-probe/v1',repository:'riyuewuxing/PhysForge',product:PRODUCT,model,group,
-  scope:focused?'only-previous-formula-scroll-observer-holds':'complete-model-evidence',auditSha:git(['rev-parse','HEAD']),runner:process.env.RUNNER_OS??null,runId:process.env.GITHUB_RUN_ID??null,
+  scope:focused?'only-previous-formula-scroll-observer-holds':dampingOnly?'only-two-advanced-damping-control-holds':'complete-model-evidence',auditSha:git(['rev-parse','HEAD']),runner:process.env.RUNNER_OS??null,runId:process.env.GITHUB_RUN_ID??null,
   runAttempt:process.env.GITHUB_RUN_ATTEMPT??null, rows:[],issues:[],
   boundaries:['Acts only on classroom simulations.','Rendered samples are not encoded video frame counts.',
     'Geometry is measured browser triage, not independent visual sign-off.','Physical devices, system-CJK independence, BYOK and L3 NOT_RUN.']};
@@ -541,7 +549,7 @@ async function changeParam(p,key,value){
   const panel=T(p,'right-control-panel');
   const el=typeof value==='string'?panel.locator('#param-'+key):T(p,'param-slider-'+key);
   if(!await el.isVisible()){
-    const d=panel.locator('details').filter({has:panel.getByText('更多参数与图层',{exact:false})});
+    const d=panel.locator('details').filter({hasText:'更多参数与图层'});
     if(await d.count()===1&&(await d.getAttribute('open'))===null)await d.locator('summary').click();
   }
   if(typeof value==='string')await el.selectOption(value);
@@ -816,12 +824,37 @@ async function offlineCase(spec){
     row.offline={source:PRODUCT,urlProtocol:'file:',onLine:false,time:[first.t,sampled.t,back.t],network:row.external};
   },{offline:true});
 }
+
+async function dampingCase(spec){
+  await withPage(spec.id+'-advanced-damping',[1280,720,1],async(p,row)=>{
+    const stock=await openStock(p,spec,'chalkboard');
+    assert.equal(stock.terminalVelocityMmS,undefined,'stock is explicitly undamped');
+    await parameterChecks(p,row,spec,stock);
+    const held=await read(p);
+    assert.ok(held.terminalVelocityMmS!==undefined,'actual damped cap state missing');
+    row.changedDomReadouts=await signedReadout(p,held);
+    row.frames.beforeStep={image:await photo(p,row.name+'-beta4'),state:held};
+    await T(p,'btn-step').click();
+    await settle(p);
+    const stepped=await read(p);
+    must(stepped.t,1/60,'real damped single step before contact',1e-8);
+    checkRenderedPhysics({...spec,beta:4},stepped,held);
+    assert.equal(Math.sign(stepped.dropVyMmS),spec.hit,'signed damping direction from actual browser');
+    assert.equal(stepped.terminal,0,'before first contact');
+    row.stepDomReadouts=await signedReadout(p,stepped);
+    row.frames.step={image:await photo(p,row.name+'-step'),state:stepped};
+    await openStock(p,spec,'chalkboard');
+    assert.deepEqual(await read(p),stock,'actual re-selection restores stock before further work');
+  });
+}
+
 let browser,server,origin;
 try{
   report.dist=verifyDist();
   const served=await startDistServer();origin=served.origin;server=served.server;
   browser=await launchBrowser();report.browser=browser.version();
   for(const spec of selected){
+    if(dampingOnly){if(spec.mode==='oil'&&spec.hit)await dampingCase(spec);continue;}
     if(focused){
       for(const vp of sizes)for(const theme of themes)if(focusCases.has(spec.id+'-'+vp[0]+'x'+vp[1]+'-'+theme))await matrixCase(spec,vp,theme);
       continue;
@@ -838,7 +871,7 @@ try{
 finally{
   await browser?.close();
   if(server)await new Promise(r=>server.close(r));
-  const expected=focused?[...focusCases].filter(n=>selected.some(s=>n.startsWith(s.id+'-'))).length:selected.reduce((n,s)=>n+(s.signed?2:14),0);
+  const expected=dampingOnly?2:focused?[...focusCases].filter(n=>selected.some(s=>n.startsWith(s.id+'-'))).length:selected.reduce((n,s)=>n+(s.signed?2:14),0);
   report.expectedRows=expected;
   if(report.rows.length!==expected)report.issues.push('Missing matrix rows: expected '+expected+'; observed '+report.rows.length);
   report.result=report.issues.length||report.rows.some(r=>r.result!=='SCOPED_PASS')?'HOLD':'SCOPED_AUTOMATED_PASS_NOT_STRICT';

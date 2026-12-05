@@ -62,3 +62,33 @@ A（实际 stock/模式/交互）、B（多视口原图与可读性）、C（独
 ## E02 发车配置
 
 复用同一产品 dist，目标静态/油滴两分片。除相同矩阵外，新增真实 Canvas 矢量画笔（只观察两点箭线、原始符号，不改变数据）与可见 signed DOM 读数；实际 SVG marker-end、极性、零场分别验证。公式/读数验证指针确实打在真实竖向滚动容器、给浏览器有限真实滚动时间，并保留 E01 原始红。仅生成适用 E02 单文件切片，不重建 Web；绝不涉及实体装置、电源、连线或实验操作说明。
+
+## E02 原始证据与实际缺陷（同源，未签）
+
+精确产品 `453365a4279b215a0aac2802737f8b9ba1d49522`，审计 `6d39c545080d4a281ad9b9f30023a1d790dcadc3`；公开标准 Ubuntu / Chrome 158.0.8127.88。两个工作均为失败结论，保持原红，附件可查：
+
+| 分片 | Run / artifact（原 PNG / JSON / SVG / HTML / 适用 WebM） | ZIP SHA256 | report SHA256 | 实际结果 |
+|---|---|---|---|---|
+| Field | [47540248473 / 15941470824](https://github.com/riyuewuxing/PhysForge/actions/runs/47540248473/artifacts/15941470824)；job `145736673489` | `sha256:3a6a661bc72d614b7dc813f910c6fce8159e9cbd7feb33bd9d1c1fdd45630582` | `803e4e9b7c68133fe68378b343782764720ff5c857b9bb413d57cfe86dd6833d` | 11/46 scoped，35 HOLD；147 PNG、64实际采样、3 SVG、3 断网文件 |
+| Motion | [47540248473 / 15941208060](https://github.com/riyuewuxing/PhysForge/actions/runs/47540248473/artifacts/15941208060)；job `145736673182` | `sha256:6221efaed1352fc7b7912a99b0c0b1c8384a390b430077670f24aa87eb4e3100` | `c5420b6d288c9979454bb106ee5b35253ec8803808e4a7d96284153cb713ac78` | 10/42 scoped，32 HOLD；133 PNG、33实际采样、3 SVG、3 断网文件、2 WebM |
+
+总计 21/88 机械检查案例通过，67 HOLD；280 原 PNG、97实绘样本、6原生下载 SVG、6 真的断网 HTML 打开并进动/复位、2原生 WebM。6份 HTML 中 **5份完整已过机械检查，另1份真实逻辑可操作但原图有裁切**，不是断网失效。测试门禁另计实际发现 4 文件共17断言全通过（`closed-voltage-presentation.test.ts` 2、`distance-study-presentation.test.ts` 2、`engine.test.ts` 11、`parallel-luna-formulas.test.ts` 2）；无标准设备或 strict 推断。
+
+| stock | 机械行通过 | hold | 1280真实控制 / SVG状态 | 断网文件综合 |
+|---|---:|---:|---|---|
+| `open-switch-distance-invariant` | 1/2 | 1 | 已签影响域限定 / 未重跑 | 不重跑 |
+| `closed-switch-const-u` | 1/2 | 1 | 已签影响域限定 / 未重跑 | 不重跑 |
+| `top-plate-grounded-potential` | 4/14 | 10 | SCOPED_PASS; 21样本 | SCOPED_PASS |
+| `capacitor-reversed-polarity` | 2/14 | 12 | SCOPED_PASS; 21样本 | SCOPED_PASS |
+| `capacitor-reference-double-gap` | 3/14 | 11 | SCOPED_PASS; 22样本 | HOLD |
+| `millikan-oil-drop-balance` | 4/14 | 10 | SCOPED_PASS; 25样本 | SCOPED_PASS |
+| `millikan-free-fall` | 3/14 | 11 | HOLD; 4样本 | SCOPED_PASS |
+| `millikan-rise-contact` | 3/14 | 11 | HOLD; 4样本 | SCOPED_PASS |
+
+### Sol 白天可直接复现的重点
+
+1. E02 非已签的 generated Story 多次将仪表或原生字置于公式卡下/画布外。具体：反向极性 stock → 黑板 → 1280×720 → 全屏 → 第7镜，`-200 V` 画笔盒 x=1343.05…1385.17，画布宽1280，实际越界；平衡 stock → 同档第3镜，`静电计 · 指针示意` [940.05,357.14,1049.88,371.14] 对上公式卡 [1043.97,19,1259,485.55]。证据是同源原图和真实画笔/DOM，不用 CSS 比例猜出画。保留其他视口相关告警，DOM 标题空白区的盒相交未一律定性为可见文字重叠。查看 `SimulationStage.tsx` 中 `capDistanceStockStory` 与 `capacitorAutomatic`：前者仅两组已签距离 stock，后者在其他 generated story 中被排除；再核对 `App.tsx` E02 公式浮层尺寸与当前可用画布。不要直接扩大自动镜头条件到作者有意设置的 camera / 手动视图。
+2. 已签闭合 stock 在 390×844/DPR2 投影 direct 读到 Q=+9.4075745511 nC，原生上板 `+` 标记 y=427.240、下板 `−` y=421.723，CSS 屏幕向下为正，符号实际行序翻转。多个 390 的油滴和 E02 静态场箭头被缩到太小而无足够可辨直箭线。物理符号和 SVG 有独立读数，区别为画布构图/像素标签边界问题。另两个已签 stock 的 1024×571 黑板定点机械检查通过；不改历史签收，仅记手机影响域。
+3. `capacitor-reference-double-gap-file` 在真正断网 1024×571 单文件，实际画布 684×220，`正对 400 cm² · εr=1` 原生字盒 y=-13.9825…0.0175。真实 file:// 载入、断网读数、单步/复位与 SVG 均可独立复核。代码层可验证的排查线：standalone safe y=28..192（164px），用于完整“上方三行＋右表下两行”的 `capacitorContentBounds` 零缩放名义高度约165px，`fitCapacitorViewport` 可能返回 null 并留下无适配构图。勿动解算器/物理 d/文字阈值；建议另案查实际 safe/fit 与一次局部紧凑重排，同时验证上/下符号净空。本线不对未经独立视觉复核的共享闭包强塞补丁。
+4. 两个油滴终止 stock 的原始 motion/终止独立断言已过，仅在额外阻尼切换处原探针错误地以带 panel 祖先限定的相对 `has` 查找折叠分组，出现控件确实存在而未展开。最后只重放这两个真实控件，同时对 E01 两个 Direct 本轮剩余案例做一次有边界的滚动命中/真实停稳二诊。结构性红不重复执行，不改产品，不替 Sol 仲裁。
+
