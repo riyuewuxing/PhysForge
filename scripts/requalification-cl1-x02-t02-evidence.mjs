@@ -8,7 +8,7 @@ import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 import {startDistServer} from './visual-audit.mjs';
 
-const scope=process.argv[2],fileOnly=process.env.CL1_FILE==='1';
+const scope=process.argv[2],fileOnly=process.env.CL1_FILE==='1',gapOnly=process.env.CL1_NEXT_RECHECK==='1';
 const directories={
   X02:{model:'exp-electrical-error-lab',marker:'electricalErrorRendered',presets:[
     'emf-voltmeter-across-source','half-bias-rg-bias','bulb-divider-vs-limit','caliper-micrometer-drill']},
@@ -238,8 +238,11 @@ async function dragMeters(p,row){
     row.handles??=[];row.handles.push({k,realPointer:local,sourceMm:s[key],targetMm:end[key],readout:readInstrument(end)});
   }
   await photo(p,row,'instrument-dragged');
+  await control(p,'targetVernierMm',sample.targetV);await control(p,'targetMicrometerMm',sample.targetM);
+  const calibrated=await read(p);near(calibrated.targetV,sample.targetV);near(calibrated.targetM,sample.targetM);
   await choose(p,row.preset);
-  near((await read(p)).targetV,sample.targetV);near((await read(p)).targetM,sample.targetM);
+  const stock=await read(p);near(stock.targetV,row.beforeInstrument.targetV);near(stock.targetM,row.beforeInstrument.targetM);
+  row.restoreCalibrated=readInstrument(calibrated);row.restoreStock=readInstrument(stock);
 }
 async function electrical(p,row){
   row.observations=[];
@@ -262,6 +265,7 @@ async function electrical(p,row){
       await speech(p,row,'bulb-'+wiring);
     }
   }else{
+    row.beforeInstrument=await read(p);
     await apply([['vernierDivisions','50'],['targetVernierMm',12.989],['targetMicrometerMm',5.994]],readInstrument);
     await photo(p,row,'instrument-before-round');
     await apply([['targetVernierMm',12.991],['targetMicrometerMm',5.996]],readInstrument);
@@ -343,6 +347,105 @@ async function cycles(p,row){
   await choose(p,row.preset);
   assert.deepEqual(checkCycle(await read(p)),row.cycleBefore);
 }
+async function focusedInteraction(p,row){
+  const inStudio=await read(p),main=tk(p,'simulation-canvas');
+  assert.equal(inStudio.t,0);
+  const aside=tk(p,'right-control-panel');
+  const group=aside.getByText(/更多参数与图层/).locator('xpath=ancestor::details[1]');
+  const layer=code==='X02'?'MNA 误差曲线 / 刻度尺视图':'真实分子盒 / 循环路径';
+  if(!await group.evaluate(e=>e.open))await group.locator('summary').click();
+  const cb=group.getByRole('checkbox',{name:layer,exact:true});
+  await cb.scrollIntoViewIfNeeded();
+  await p.mouse.move(1,1);await settle(p);
+  const pixels=()=>main.evaluate(async e=>{
+    const b=e.getContext('2d').getImageData(0,0,e.width,e.height).data,
+      raw=new Uint8Array(await crypto.subtle.digest('SHA-256',b));
+    return [...raw].map(n=>n.toString(16).padStart(2,'0')).join('');
+  });
+  const before=await pixels();
+  await cb.uncheck();await p.mouse.move(1,1);await settle(p);const off=await pixels();
+  await cb.check();await p.mouse.move(1,1);await settle(p);const restored=await pixels();
+  assert.notEqual(off,before);assert.equal(restored,before);
+  row.layer={name:layer,before,off,restored};
+  assert.deepEqual(await read(p),inStudio);
+  const bb=await main.boundingBox(),x=bb.x+bb.width*.37,y=bb.y+bb.height*.43;
+  assert.ok(await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.dataset.testid==='simulation-canvas',[x,y]));
+  await p.mouse.move(x,y);await p.mouse.down({button:'middle'});await p.mouse.move(x+47,y-31,{steps:5});await p.mouse.up({button:'middle'});
+  await p.mouse.wheel(0,-170);await p.mouse.move(1,1);await settle(p);
+  const manual=await tk(p,'viewport-zoom-badge').textContent();assert.ok(manual&&manual!=='100%');
+  assert.equal((await read(p)).t,inStudio.t);
+  await tk(p,'btn-reset-view').click();await settle(p);
+  assert.equal(await tk(p,'viewport-zoom-badge').textContent(),'100%');
+  assert.deepEqual(await read(p),inStudio);
+  row.cameraManual=manual;
+}
+async function focusedStory(p,row){
+  await tk(p,'btn-fullscreen-speech').click();await tk(p,'btn-exit-fullscreen-speech').waitFor();
+  try{
+    const togg=tk(p,'btn-toggle-story'),pg=tk(p,'story-progress');
+    await togg.click();await pg.waitFor();
+    const first=await pg.textContent();
+    assert.match(first??'',/^1\/\d+$/);
+    await photo(p,row,'story-first');
+    await tk(p,'btn-story-next').click();
+    await p.waitForFunction(()=>/^2\/\d+$/.test(document.querySelector('[data-testid="story-progress"]')?.textContent??''));
+    row.story={first,second:await pg.textContent(),caption:await tk(p,'story-caption').textContent()};
+    await photo(p,row,'story-second');await checkFormula(p,'fullscreen-formula',row);
+    await togg.click();
+  }finally{
+    if(await tk(p,'app-shell').getAttribute('data-app-mode')==='story')await tk(p,'btn-toggle-story').click();
+    await tk(p,'btn-exit-fullscreen-speech').click();
+  }
+  assert.equal(await tk(p,'app-shell').getAttribute('data-app-mode'),'studio');
+}
+async function recordMdClip(p,row){
+  const context=p.context(),cdp=await context.newCDPSession(p),files=[];
+  const bar=tk(p,'topbar-transport'),play=bar.getByTestId('btn-play-pause');
+  const b0=await read(p);assert.equal(b0.t,0);
+  await cdp.send('Page.enable');
+  cdp.on('Page.screencastFrame',({sessionId,data,metadata})=>{
+    cdp.send('Page.screencastFrameAck',{sessionId}).catch(()=>{});
+    if(files.length>=120)return;
+    const b=Buffer.from(data,'base64'),file=row.key+'--cdp-'+String(files.length).padStart(3,'0')+'.jpg';
+    fs.writeFileSync(path.join(root,file),b);
+    files.push({file,sha256:hash(b),timestamp:metadata.timestamp});
+  });
+  await cdp.send('Page.startScreencast',{format:'jpeg',quality:78,maxWidth:1000,maxHeight:560,everyNthFrame:3});
+  try{
+    await play.click();
+    await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.thermalRendered||'null')?.t>=1.6,null,{timeout:22000});
+    await play.click();await settle(p);
+    row.clipFinal=mdFrame(await read(p),b0);
+  }finally{
+    await cdp.send('Page.stopScreencast');await cdp.detach();
+    const file=row.key+'--cdp-index.json',body=JSON.stringify({source:row.key,frames:files});
+    fs.writeFileSync(path.join(root,file),body);
+    row.trace={file,sha256:hash(body),frames:files,samples:0};
+  }
+  assert.ok(files.length>=12&&row.clipFinal.t>=1.6&&row.clipFinal.collisions>0);
+  await photo(p,row,'clip-paused-end');
+  await bar.getByTestId('btn-reset').click();await settle(p);
+  assert.deepEqual(await read(p),b0);
+}
+async function measureFormulaTail(p,row){
+  await tk(p,'btn-fullscreen-speech').click();
+  try{
+    const host=tk(p,'fullscreen-formula');await host.waitFor();
+    const a=await host.evaluate(e=>{
+      const ka=e.querySelectorAll('.katex-html'),end=ka[ka.length-1];
+      if(!end)return null;
+      const p0=e.scrollTop, initial=e.scrollHeight-e.clientHeight;
+      end.scrollIntoView({block:'end',inline:'nearest'});
+      const r=e.getBoundingClientRect(),ink=end.getBoundingClientRect();
+      return {before:p0,after:e.scrollTop,requiredVerticalScroll:initial,readable:ink.top>=Math.max(0,r.top)-2&&ink.bottom<=Math.min(innerHeight,r.bottom)+2,
+        notes:'Genuine native scroll position and last Katex ink.'};
+    });
+    assert.ok(a?.readable,'actual mobile formula tail not reachable');
+    row.formulaTail=a;
+    await photo(p,row,'speech-tail');
+  }finally{await tk(p,'btn-exit-fullscreen-speech').click();}
+}
+
 function errors(p,row,origin){
   p.on('pageerror',e=>row.errors.push('pageerror:'+e.message));
   p.on('console',m=>{if(m.type()==='error')row.errors.push('console:'+m.text());});
@@ -374,6 +477,14 @@ async function browserCase(index,tag){
       return true;
     });
     if(!go)return;
+    if(gapOnly){
+      if(code==='X02')await test(row,'instrument-restore-and-drag',()=>electrical(p,row));
+      if(tag==='hd')await test(row,'real-layer-and-camera',()=>focusedInteraction(p,row));
+      if(scope==='T02-MD')await test(row,'actual-browser-frame-clip',()=>recordMdClip(p,row));
+      if(tag==='phone')await test(row,'actual-formula-tail',()=>measureFormulaTail(p,row));
+      if(tag==='hd')await test(row,'stock-story-nav',()=>focusedStory(p,row));
+      return;
+    }
     if(tag==='hd'){
       if(code==='X02')await test(row,'instrument-or-circuit-control',()=>electrical(p,row));
       else if(scope==='T02-MD')await test(row,'true-simulation-raf',()=>md(p,row));
@@ -435,8 +546,9 @@ try{
   if(fileOnly)await openOffline();
   else{
     const r=await startDistServer();origin=r.origin;server=r.server;
-    for(const [index,tag] of cases[scope])await browserCase(index,tag);
-    assert.equal(report.rows.length,cases[scope].length);
+    const select=gapOnly?{X02:[[3,'hd']], 'T02-MD':[[3,'hd']], 'T02-PV':[[6,'phone']]}[scope]:cases[scope];
+    for(const [index,tag] of select)await browserCase(index,tag);
+    assert.equal(report.rows.length,select.length);
   }
   if(report.rows.some(x=>x.errors.length))process.exitCode=1;
 }catch(e){report.issues.push(String(e.stack??e));process.exitCode=1;}

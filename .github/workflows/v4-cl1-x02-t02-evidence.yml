@@ -1,4 +1,4 @@
-name: V4 CL1 X02 and T02 scoped evidence
+name: V4 CL1 X02 and T02 focused interaction recheck
 on:
   push:
     branches: ['assist/v4-cloud-luna-1-integrated-evidence']
@@ -19,6 +19,7 @@ jobs:
       matrix:
         scope: [X02, T02-MD, T02-PV]
     env:
+      CL1_NEXT_RECHECK: '1'
       SCOPE: ${{ matrix.scope }}
       CL1_PRODUCT: '453365a4279b215a0aac2802737f8b9ba1d49522'
       CL1_DIST_SHA: '75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24'
@@ -63,6 +64,22 @@ jobs:
           else
             pnpm exec playwright install --with-deps chromium
           fi
+      - name: Exact four scoped model test files and discoverability
+        if: matrix.scope == 'X02'
+        run: |
+          b="$RUNNER_TEMP/cl1-static-tests.json"
+          pnpm exec vitest run simulations/exp-electrical-error-lab/engine.test.ts simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts simulations/thermo-cycles-kinetic-md/engine.test.ts simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts --reporter=json --outputFile="$b"
+          node --input-type=module - "$b" <<'JS'
+          import assert from 'node:assert/strict';import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          assert.equal(r.testResults.length,4);
+          for(const f of ['simulations/exp-electrical-error-lab/engine.test.ts','simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts','simulations/thermo-cycles-kinetic-md/engine.test.ts','simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts']){
+            const t=r.testResults.find(x=>x.name.endsWith('/'+f));
+            assert.ok(t&&t.status==='passed'&&t.assertionResults.length>0&&t.assertionResults.every(x=>x.status==='passed'),f);console.log('CL1_TEST',f,t.assertionResults.length);
+          }
+          JS
+          mkdir -p artifacts/cl1-evidence/X02
+          cp "$b" artifacts/cl1-evidence/X02/targeted-tests.json
       - run: node --check scripts/requalification-cl1-x02-t02-evidence.mjs
       - name: Actual browser lab and thermal evidence with exact reusable dist
         run: node scripts/requalification-cl1-x02-t02-evidence.mjs "$SCOPE"
@@ -71,84 +88,8 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cl1-scoped-${{ matrix.scope }}
+          name: cl1-scoped-recheck-${{ matrix.scope }}
           path: artifacts/cl1-evidence/${{ matrix.scope }}/
           if-no-files-found: error
           compression-level: 0
-          retention-days: 14
-  isolated-file:
-    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-cloud-luna-1-integrated-evidence'
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        include:
-          - scope: X02
-            model: exp-electrical-error-lab
-            preset: caliper-micrometer-drill
-          - scope: T02
-            model: thermo-cycles-kinetic-md
-            preset: kinetic-md-300-maxwell
-    env:
-      CL1_PRODUCT: '453365a4279b215a0aac2802737f8b9ba1d49522'
-      CL1_FILE: '1'
-      SCOPE: ${{ matrix.scope }}
-      MODEL: ${{ matrix.model }}
-      PRESET: ${{ matrix.preset }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          ref: '453365a4279b215a0aac2802737f8b9ba1d49522'
-          path: product
-          persist-credentials: false
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - name: Install locked dependencies for exact product slice
-        run: pnpm install --frozen-lockfile
-        working-directory: product
-      - uses: actions/download-artifact@v4
-        with:
-          name: requalification-runner-fonts
-          repository: riyuewuxing/PhysForge
-          run-id: 47505311002
-          github-token: ${{ github.token }}
-          path: artifacts/runner-fonts
-      - name: Install lab CJK font and find available Chromium
-        run: |
-          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
-          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
-          fc-cache "$HOME/.local/share/fonts/physforge"
-          if command -v google-chrome >/dev/null; then
-            google-chrome --version
-            echo 'CL1_CHROME=1' >> "$GITHUB_ENV"
-          else
-            pnpm exec playwright install --with-deps chromium
-          fi
-      - name: One exact standalone per model, no second web build
-        run: |
-          test "$(git -C product rev-parse HEAD)" = "$CL1_PRODUCT"
-          dest="$GITHUB_WORKSPACE/artifacts/cl1-evidence/offline-$SCOPE"
-          mkdir -p "$dest"
-          (cd product; node apps/singlefile-exporter/export.mjs --model "$MODEL" --preset "$PRESET" --out "$dest/$MODEL.html")
-      - run: node scripts/requalification-cl1-x02-t02-evidence.mjs "$SCOPE"
-      - if: always()
-        run: python3 scripts/requalification-cl1-readback.py validate "artifacts/cl1-evidence/offline-$SCOPE"
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: cl1-scoped-offline-${{ matrix.scope }}
-          path: artifacts/cl1-evidence/offline-${{ matrix.scope }}/
-          if-no-files-found: error
           retention-days: 14
