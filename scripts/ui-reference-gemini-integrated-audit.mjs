@@ -381,6 +381,34 @@ async function batchAPlay(page,row,model){
   if(await play.getAttribute('aria-label')==='暂停')await play.click();
   await page.waitForFunction(()=>document.querySelector('[data-testid="fullscreen-controls"] [data-testid="btn-play-pause"]')?.getAttribute('aria-label')==='运行');
 }
+// A title can be visually ellipsized even when its surrounding stage passed.
+// Read native line rectangles, not a screenshot bounding-box proxy.
+async function verifyDirectPortraitTitle(page) {
+  const result=await page.evaluate(()=>{
+    const root=document.querySelector('[data-testid="fullscreen-title"]');
+    if(!root||!root.firstElementChild||!root.lastElementChild)return null;
+    const box=e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
+    const panel=document.querySelector('[data-testid="fullscreen-formula"]');
+    const measure=e=>{
+      const range=document.createRange();range.selectNodeContents(e);
+      const style=getComputedStyle(e);
+      const lines=Array.from(range.getClientRects(),r=>({left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height})).filter(r=>r.width>0&&r.height>0);
+      return {text:e.textContent,box:box(e),lines,clientWidth:e.clientWidth,scrollWidth:e.scrollWidth,clientHeight:e.clientHeight,scrollHeight:e.scrollHeight,fontSize:parseFloat(style.fontSize),whiteSpace:style.whiteSpace};
+    };
+    return {title:measure(root.firstElementChild),caption:measure(root.lastElementChild),formula:panel?box(panel):null,viewport:{width:innerWidth,height:innerHeight}};
+  });
+  assert.ok(result?.title.text?.trim()&&result.caption.text?.trim(),'missing actual presentation title/caption');
+  assert.ok(result.title.fontSize>=24,'portrait title reduced instead of wrapped');
+  for(const item of [result.title,result.caption]){
+    assert.ok(item.lines.length>0&&item.scrollWidth<=item.clientWidth+1&&item.scrollHeight<=item.clientHeight+1,'clipped title/caption '+JSON.stringify(item));
+    for(const line of item.lines){
+      assert.ok(line.left>=item.box.left-1&&line.right<=item.box.right+1&&line.top>=-1&&line.bottom<=result.viewport.height+1&&line.right<=result.viewport.width+1,'title line outside visible lane '+JSON.stringify(line));
+      const f=result.formula;
+      if(f)assert.ok(line.right<=f.left-1||line.left>=f.right+1||line.bottom<=f.top-1||line.top>=f.bottom+1,'title overlaps formula '+JSON.stringify({line,formula:f}));
+    }
+  }
+  return result;
+}
 let browser, server;
 try {
   const served = await startDistServer();
@@ -507,6 +535,7 @@ try {
               await fsBtn.click();
               await page.getByTestId('btn-exit-fullscreen-speech').waitFor({ state: 'visible' });
               row.frames.fullscreen = await captureFrame(page, `${basePrefix}__fullscreen`, vp.theme);
+              if(vp.tag==="390x844"&&["M11","N03","S02"].includes(mod.code))row.titleReadability=await verifyDirectPortraitTitle(page);
               if(measured){
                 row.measuredFullscreen=verifyMeasuredLane(row.frames.fullscreen,mod.id);
                 assert.equal(row.measuredFullscreen.t,row.measuredStudio.t,'fullscreen changed paused physical time');
