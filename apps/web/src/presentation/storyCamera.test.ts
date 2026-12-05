@@ -61,3 +61,13 @@ it('captures actual orbit geometry including nonzero target and rejects degenera
   expect(spatialViewFromOrbit([1, 2, 3], [1, 2, 3], 45)).toBeNull();
   expect(spatialViewFromOrbit([1, 2, 3], [0, 0, 0], 180)).toBeNull();
 });
+
+
+import { isStockS02Story } from './storyCamera.js';
+import type { StoryDeck } from '@physforge/sim-sdk';
+import { emDevicesStoryDecks } from '../../../../simulations/stse-em-devices-suite/storyDecks.js';
+it('only fits the actual stock S02 deck object, not a copied custom lesson',()=>{
+ const p={meta:{id:'stse-em-devices-suite'},storyDecks:emDevicesStoryDecks};
+ for(const d of emDevicesStoryDecks){expect(isStockS02Story(p,d)).toBe(true);expect(isStockS02Story(p,{...d} as StoryDeck)).toBe(false);}
+ expect(isStockS02Story(p,undefined)).toBe(false);
+});

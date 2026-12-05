@@ -1,3 +1,4 @@
+import { isStockS02Story } from '../presentation/storyCamera.js';
 import { m07TensionEnergyScopeStyle } from '../../../../simulations/mech-conical-turntable/scopeStyle.js';
 import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -511,6 +512,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const showThreeRef = useRef(showThree);
   showThreeRef.current = showThree;
   const storySpatialCommandRef = useRef<StorySpatialCommand | null>(null);
+  const s02FlatMorphPendingRef=useRef(false);
   const storyCameraTweenRef = useRef<{ from: StoryView2D; to: StoryView2D; start: number; duration: number } | null>(null);
   const storyCameraUiAtRef = useRef(-Infinity);
   // E04's two running story beats explicitly follow the growing circuit
@@ -735,7 +737,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     // orbit remains manual; an automatic camera remains automatic.
     const authoredInductionFit=inductionStage&&inductionStoryFollowRef.current&&inductionStoryMorphPendingRef.current;
     inductionStoryMorphPendingRef.current=false;
-    userTransformedViewRef.current=!(autoFrameStage&&b1Automatic===true)&&!authoredInductionFit;
+    const stockDeviceFlat=s02FlatMorphPendingRef.current&&isStockS02Story(latestRef.current.plugin,requestedStoryDeckRef.current);
+    s02FlatMorphPendingRef.current=false;
+    userTransformedViewRef.current=!(autoFrameStage&&b1Automatic===true)&&!authoredInductionFit&&!stockDeviceFlat;
+    if(stockDeviceFlat)workbenchFitKeyRef.current='';
     if(autoFrameStage){
       b1FitKeyRef.current=b1FitKey(aligned);b1FitAtRef.current=performance.now();
     }
@@ -969,8 +974,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
     const finiteLane=()=>measuredFiniteDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode);
-    const deviceDirect=p.meta.id==='stse-em-devices-suite'&&!requestedStoryDeckRef.current&&!showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
-    const deviceAutomatic=deviceDirect&&!userTransformedViewRef.current&&!dragModeRef.current;
+    const deviceStockStory=isStockS02Story(p,requestedStoryDeckRef.current);
+    const deviceDirect=p.meta.id==='stse-em-devices-suite'&&(!requestedStoryDeckRef.current||deviceStockStory)&&!showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
+    const deviceAutomatic=deviceDirect&&!userTransformedViewRef.current&&!dragModeRef.current&&!storyCameraTweenRef.current;
     const deviceLane=deviceDirect?measuredDeviceLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode):undefined;
     const compactDeviceHandles=Boolean(deviceLane&&pm.device==='velocity-selector'&&viewportRef.current.width<600&&deviceLane.right-deviceLane.left>=150&&deviceLane.bottom-deviceLane.top>=220);
     const deviceReadoutArea=deviceLane?{left:deviceLane.left,right:deviceLane.right,top:deviceLane.top}:undefined;
@@ -3560,6 +3566,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const duration = storyCameraDuration(camera.durationMs);
           let view = camera.view2D && validStoryView2D(camera.view2D) ? camera.view2D : undefined;
           const spatialView = camera.view3D && validStoryView3D(camera.view3D) ? camera.view3D : undefined;
+          const stockDevice=isStockS02Story(currentPlugin,requestedStoryDeckRef.current);
+          s02FlatMorphPendingRef.current=!!(stockDevice&&spatialView?.morphT===1&&showThreeRef.current);
+          if(stockDevice&&spatialView?.morphT===1&&!showThreeRef.current){
+            // In stock flat beats the apparatus, not a stale viewport pose, owns fit.
+            userTransformedViewRef.current=false;workbenchFitKeyRef.current='';
+            storyCallbacksRef.current.onStoryView3d?.(false);return;
+          }
           if (spec && spatialView) {
             if (spatialView.morphT < 1 || showThreeRef.current) {
               storySpatialCommandRef.current = { modelId: currentPlugin.meta.id, view: spatialView, durationMs: duration };
@@ -3611,6 +3624,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             inductionSafeRef.current=null;
             if(!inductionStoryMorphPendingRef.current&&!storyCameraTweenRef.current)userTransformedViewRef.current=false;
           }
+          if(isStockS02Story(latestRef.current.plugin,storyDeck)){
+            workbenchFitKeyRef.current='';
+            if(!s02FlatMorphPendingRef.current&&!storyCameraTweenRef.current)userTransformedViewRef.current=false;
+          }
           storyCallbacksRef.current.onStoryBeat?.(index);
         },
         onAutoFreezeTriggered: (badge) => storyCallbacksRef.current.onStoryFreeze?.(badge)
@@ -3635,6 +3652,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       storyCameraTweenRef.current = null;
       storySpatialCommandRef.current = null;
       inductionStoryFollowRef.current=false;inductionStoryMorphPendingRef.current=false;inductionStoryHudTopRef.current=null;
+      s02FlatMorphPendingRef.current=false;
       storyOwnerRef.current = undefined;
       storyParamsRef.current = null;
       storyDirtyRef.current = false;
@@ -3908,7 +3926,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const current=latestRef.current;
       const deck=requestedStoryDeckRef.current;
       const beat=deck&&deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
-      const allowed=current.plugin.meta.id==='stse-em-devices-suite'&&!deck||
+      const allowed=current.plugin.meta.id==='stse-em-devices-suite'&&(!deck||isStockS02Story(current.plugin,deck))||
         current.plugin.meta.id==='modern-nuclear-recoil-decay'&&deck?.id==='modern-nuclear-recoil-decay:presets'&&beat&&
         current.plugin.presets.some(p=>p.id===beat.id)&&beat.simAction==='reset-pause'&&!beat.camera;
       if(!allowed||!current.presentationMode)return;
@@ -4359,6 +4377,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               initialFlatViewport={initialFlatViewportRef.current}
               initialB1AutoFit={!userTransformedViewRef.current}
               b1AutoFitAllowed={!storyDeck&&activeFrameId==='ground'&&scrubTime===null}
+              stockDeviceStory={isStockS02Story(plugin,storyDeck)&&activeFrameId==='ground'&&scrubTime===null}
               b1ResetViewNonce={resetViewNonce}
               b1ScopeCollapsed={oscilloscopeCollapsed}
               onMorphProgress={onMorphProgress}

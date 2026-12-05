@@ -65,7 +65,7 @@ function buildDevicePart(group:THREE.Group,part:DevicePart) {
   object.position.set(part.x,-part.depth/2-0.035,-part.y);
 }
 function deviceDriver(root: THREE.Group): FlagshipSceneDriver {
-  const fixed=new THREE.Group(), moving=new THREE.Group();root.add(fixed,moving);
+  const fixed=new THREE.Group(), moving=new THREE.Group();fixed.name='s02-fixed-apparatus';root.add(fixed,moving);
   const marker=mesh(moving,'device-particle',new THREE.SphereGeometry(0.035,16,12),magneticFluxMaterial(0x4ade80));
   const track=bufferedTrail(moving,121,0x38bdf8);
   const cyclTrail=new DynamicTubeTrail(121,.009,6),cyclHalo=new DynamicTubeTrail(121,.023,6);

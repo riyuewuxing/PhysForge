@@ -1,3 +1,4 @@
+import { isStockS02Story } from './presentation/storyCamera.js';
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
@@ -178,6 +179,7 @@ const ClassroomApp: React.FC = () => {
   const morphProgressRef = useRef(store.view3dEnabled ? 0 : 1);
   const decks = useMemo(() => getStoryDecks(plugin, store.lessonPresentation?.deck), [plugin, store.lessonPresentation?.deck]);
   const storyDeck = store.appMode === 'story' ? decks.find((deck) => deck.id === store.activeDeckId) : undefined;
+  const s02StockStory = isStockS02Story(plugin,storyDeck);
   const resetPresentation = () => {
     const state = useClassroomStore.getState();
     if (state.isLessonTransitioning) return;
@@ -210,9 +212,9 @@ const ClassroomApp: React.FC = () => {
   // Keep the full model name without changing authored Story poses or desktop reference typography.
   const nuclearGeneratedStory = store.appMode === 'story' && plugin.meta.id === 'modern-nuclear-recoil-decay' &&
     storyDeck?.id === 'modern-nuclear-recoil-decay:presets';
-  const wrapDirectPortraitTitle = portraitViewport && (store.appMode !== 'story' || nuclearGeneratedStory) &&
+  const wrapDirectPortraitTitle = portraitViewport && (store.appMode !== 'story' || nuclearGeneratedStory || s02StockStory) &&
     ['mech-shm-resonance', 'modern-nuclear-recoil-decay', 'stse-em-devices-suite'].includes(plugin.meta.id);
-  const reservePresentationTitle = portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const reservePresentationTitle = s02StockStory || portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
   // On big landscape M07 Story, the overlay hides the sweep's right plotted endpoint.
   const dockTurntableStorySweep = wideLandscapeViewport && store.appMode === 'story' &&
@@ -224,7 +226,7 @@ const ClassroomApp: React.FC = () => {
     storyDeck?.id === 'wave-vibration-coupling:presets' &&
     (storyDeck.beats[store.storyBeatIndex]?.id === 'transverse-slope-rule' ||
       (store.storyBeatIndex < 0 && store.activePresetId === 'transverse-slope-rule'));
-  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (densePresentationLayout || dockTurntableStorySweep || dockWaveSlopeStory || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
+  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (s02StockStory || densePresentationLayout || dockTurntableStorySweep || dockWaveSlopeStory || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
   // The Hohmann card has two stacked formulas plus a three-row readout.
   // Recover vertical padding only in its portrait dock; the math stays full size.
   const compactHohmannPortrait = dockPresentationFormula && portraitViewport &&

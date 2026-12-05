@@ -1,4 +1,4 @@
-import type { StoryCameraKeyframe, Spatial3DFlattenSpec, Viewport } from '@physforge/sim-sdk';
+import type { StoryDeck, StoryCameraKeyframe, Spatial3DFlattenSpec, Viewport } from '@physforge/sim-sdk';
 import { clampZoomScale, getPixelsPerMeter, type CameraTransform } from '../stage/ViewportController.js';
 
 export type StoryView2D = NonNullable<StoryCameraKeyframe['view2D']>;
@@ -64,3 +64,11 @@ export function spatialViewFromOrbit(position: readonly [number, number, number]
 }
 export type StoryCameraCapture = (modelId: string, frameId: string) => StoryCameraKeyframe | null;
 export interface PaintedSpatialCamera { modelId: string; params: object; view: StoryView3D; }
+
+/** Only the immutable plugin-owned teaching decks receive responsive layout.
+ * A custom lesson with the same id is still an authored user camera. */
+export function isStockS02Story(plugin:{meta:{id:string};storyDecks?:readonly StoryDeck[]},deck:StoryDeck|undefined):boolean {
+ return plugin.meta.id==='stse-em-devices-suite'&&!!deck&&
+   (deck.id==='s02-particle-devices'||deck.id==='s02-field-sensors')&&
+   !!plugin.storyDecks?.includes(deck);
+}

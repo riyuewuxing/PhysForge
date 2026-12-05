@@ -58,6 +58,7 @@ interface ThreeStageProps {
   readonly onMorphProgress?: (progress: number) => void;
   readonly onMorphFlat?: (viewport: Viewport,b1Automatic?:boolean) => void;
   readonly initialB1AutoFit?:boolean;
+  readonly stockDeviceStory?:boolean;
   readonly b1AutoFitAllowed?:boolean;
   readonly b1ResetViewNonce?:number;
   readonly b1ScopeCollapsed?:boolean;
@@ -258,7 +259,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   presentationMode = false,
   theme = 'chalkboard',
   morphTarget = 0, initialFlatViewport, getFrameParams, storyCameraCommandRef, paintedCameraRef, onMorphProgress, onMorphFlat, onWebGLFallback,
-  initialB1AutoFit=true,b1AutoFitAllowed=true,b1ResetViewNonce=0,b1ScopeCollapsed=false
+  initialB1AutoFit=true,b1AutoFitAllowed=true,b1ResetViewNonce=0,b1ScopeCollapsed=false,stockDeviceStory=false
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [e10Mode,setE10Mode]=useState<E10FrameMode>('body');
@@ -295,6 +296,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   const themeRef = useRef(theme); themeRef.current = theme;
   const morphPropsRef = useRef({ morphTarget, onMorphProgress, onMorphFlat, onWebGLFallback });
   morphPropsRef.current = { morphTarget, onMorphProgress, onMorphFlat, onWebGLFallback };
+  const deviceStoryRef=useRef(stockDeviceStory);deviceStoryRef.current=stockDeviceStory;
   const initialViewportRef = useRef(initialFlatViewport);
   const b1PolicyRef=useRef({allowed:b1AutoFitAllowed,nonce:b1ResetViewNonce,presentation:presentationMode,scopeCollapsed:b1ScopeCollapsed});
   b1PolicyRef.current={allowed:b1AutoFitAllowed,nonce:b1ResetViewNonce,presentation:presentationMode,scopeCollapsed:b1ScopeCollapsed};
@@ -545,6 +547,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     controls.addEventListener('change', markDirty);
     let b1AutoFit=exitCamera?.autoFit??initialB1AutoFit,b1FramingKey='',b1FramedAt=-Infinity,b1RenderCount=0;
     let b1LastPolicy=b1PolicyRef.current;
+    let deviceStoryAuto=false,deviceStoryKey='';
+    const lockDeviceCamera=()=>{deviceStoryAuto=false;};
+    if(isDeviceStage)controls.addEventListener('start',lockDeviceCamera);
     const lockB1Camera=()=>{b1AutoFit=false;};
     if(isBoundedStage||isTokamak3d||isMag3d)controls.addEventListener('start',lockB1Camera);
     // OrbitControls continues applying its damping tail even after the change
@@ -968,6 +973,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
         renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
         controls.removeEventListener('change', markDirty);
+        if(isDeviceStage)controls.removeEventListener('start',lockDeviceCamera);
         if(isBoundedStage||isTokamak3d||isMag3d)controls.removeEventListener('start',lockB1Camera);
         if(isTokamak3d){
           controls.removeEventListener('start',startFusionOrbit);
@@ -1059,6 +1065,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             inductionOpeningAuto=false;
             inductionOpeningKey='';inductionOpeningCheckedAt=-Infinity;inductionSafe=null;
           }
+          if(isDeviceStage){deviceStoryAuto=deviceStoryRef.current&&command.view.morphT===0;deviceStoryKey='';}
           morph.startKeyframe(command.view, now, command.durationMs);
           if (isInductionStage) container.dataset.storyCameraApplied = JSON.stringify(command.view);
           if (storyCameraCommandRef) storyCameraCommandRef.current = null;
@@ -1154,6 +1161,25 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           if(points.length&&fit.right-fit.left>140&&fit.bottom-fit.top>140){
             morph.syncFromOrbitPosition(camera.position,controls.target,camera.fov);
             fitFusionSpatialFrame(morph,points,w,h,fit);
+            controls.target.copy(morph.getOrbitTarget());controls.update();dirty=true;
+          }
+        }
+      }
+      // Fit a stock S02 perspective after the authored orientation settles.
+      // Use fixed actual mesh corners, not a moving tracer's instantaneous position.
+      if(isDeviceStage&&deviceStoryRef.current&&deviceStoryAuto&&morph&&morph.getMorphT()===0&&!morph.isAnimating){
+        const w=renderer.domElement.clientWidth||width,h=renderer.domElement.clientHeight||height;
+        const cap=container.querySelector<HTMLElement>('[data-testid="s02-spatial-readout"]');
+        const box=renderer.domElement.getBoundingClientRect(),r=cap?.getBoundingClientRect();
+        const safe={left:12,right:w-12,top:12,bottom:Math.min(h-12,r?r.top-box.top-12:h-12)};
+        const key=JSON.stringify([w,h,safe,frameParams.device]);
+        if(key!==deviceStoryKey&&safe.right-safe.left>100&&safe.bottom-safe.top>100){
+          const root=scene.getObjectByName('s02-fixed-apparatus');
+          const points=root?inductionOpeningPoints(root):[];
+          if(points.length){
+            deviceStoryKey=key;
+            morph.syncFromOrbitPosition(camera.position,controls.target,camera.fov);
+            fitFusionSpatialFrame(morph,points,w,h,safe);
             controls.target.copy(morph.getOrbitTarget());controls.update();dirty=true;
           }
         }
@@ -1336,6 +1362,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         else delete container.dataset.paintedStoryCamera;
       }
       if(isTokamak3d&&lastFusionPalette)container.dataset.s01Palette=lastFusionPalette;
+      if(isDeviceStage){
+        const root=scene.getObjectByName('s02-fixed-apparatus'),points=root?inductionOpeningPoints(root):[];
+        if(points.length)container.dataset.s02SpatialBounds=JSON.stringify({bounds:projectFusionFrame(points,renderCamera,rw,rh),width:rw,height:rh,automatic:deviceStoryAuto&&deviceStoryRef.current,animating:morph?.isAnimating??false});
+      }
       if(isInductionStage){
         const root=scene.getObjectByName('physforge-flagship-em-induction-double-rod');
         const points=root?inductionOpeningPoints(root):[];
@@ -1481,7 +1511,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         {activeLayers.has('velocityComponents')&&<div><span className="text-amber-300">v</span> = <span className="text-sky-300">v∥</span> + <span className="text-pink-300">v⊥</span></div>}
       </div>}
       {fusionState&&fusionParams.mode==='tokamak'&&<div data-testid="s01-torus-status" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 rounded-lg border border-white/10 bg-slate-950/85 px-3 py-2 text-[11px] text-slate-200`}><div>给定外场 · 单粒子教学模型</div><div>{fusionStatus(fusionState,fusionParams)}</div></div>}
-      {plugin.meta.id === 'stse-em-devices-suite' && <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">{deviceFlight?flightReadout(deviceFlight):cyclotron?cyclotronReadout(params as EmDevicesParams,cyclotron):deviceState&&isSensorDevice((params as EmDevicesParams).device)?sensorReadout(deviceState,params as EmDevicesParams)+' · 蓝色箭头 B 出剖面 · 稳态示意': '归一化原理示意 · 蓝色箭头 B 垂直剖面 · 定量值见公式区'}{cyclotron&&cyclotron.arcIndex>=8&&<div className="mt-1 text-amber-200/80">浅色：抽样历史圆弧 · 亮色：最近实际轨迹</div>}</div>}
+      {plugin.meta.id === 'stse-em-devices-suite' && <div data-testid="s02-spatial-readout" className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">{deviceFlight?flightReadout(deviceFlight):cyclotron?cyclotronReadout(params as EmDevicesParams,cyclotron):deviceState&&isSensorDevice((params as EmDevicesParams).device)?sensorReadout(deviceState,params as EmDevicesParams)+' · 蓝色箭头 B 出剖面 · 稳态示意': '归一化原理示意 · 蓝色箭头 B 垂直剖面 · 定量值见公式区'}{cyclotron&&cyclotron.arcIndex>=8&&<div className="mt-1 text-amber-200/80">浅色：抽样历史圆弧 · 亮色：最近实际轨迹</div>}</div>}
       {plugin.meta.id === 'astro-orbital-mechanics' && <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">轨道使用归一化长度 · 天体尺寸为示意{params.mode === 'binary-lagrange' && activeLayers.has('corotatingView') ? ' · 共转系按各采样时刻变换历史轨迹' : params.mode === 'hohmann-transfer' ? ' · 橙色标记为引擎记录的点火' : ''}</div>}
       <div data-testid={e10Solenoid?'e10-legend-stack':undefined} className={e10Solenoid?`pointer-events-none absolute left-3 ${presentationMode?'top-[80px] [@media(min-height:440px)]:w-max [@media(min-height:440px)]:max-w-[calc(100%_-_24px)] [@media(min-height:440px)]:flex-row [@media(min-height:440px)]:flex-wrap':'top-3'} z-10 flex max-w-[360px] flex-col items-start gap-1`:'contents'}>
       {vectorsVisible && (
