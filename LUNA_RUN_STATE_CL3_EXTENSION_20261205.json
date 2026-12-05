@@ -4,7 +4,7 @@
   "task_id": "PF-V4-NIGHT-CL3-CONTACT-ROLLING-20261205",
   "branch": "assist/v4-dot-overnight-cl3-contact-rolling",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T17:34:21.878Z",
+  "updated_at_utc": "2026-12-05T18:16:50.887Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "completed": [
     "Read AGENTS §8–11, queue, contract and handoff; verified visibility=public, common exact product and prior independent CL3 STOPPED."
@@ -22,10 +22,10 @@
     }
   ],
   "remaining": [
-    "Isolated standalone rolling, three authorized presets",
-    "Collision seven generic presets: direct allowlisted isolation currently unverified (HOLD pending); no mixed source/bundle/offline/Story/evidence."
+    "Three standalone C01 stock presets in real browser, viewport and native audit",
+    "Seven generic collision cases HOLD: no positively verified safe isolation. Excluded mixed content untouched."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Parallel safe rolling preflight without touching any mixed collision entry. Only proceed with collision if positive isolation can be shown; otherwise report HOLD."
+  "next_action": "Run only C01 read-only exact-dist audit; independently check artifacts and preserve any failed steps."
 }

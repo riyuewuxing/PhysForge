@@ -1,0 +1,97 @@
+name: V4 overnight CL3 standalone rolling evidence
+on:
+  push:
+    branches: ['assist/v4-dot-overnight-cl3-contact-rolling']
+    paths:
+      - '.github/workflows/v4-dot-overnight-cl3-rolling.yml'
+      - 'scripts/requalification-dot-overnight-cl3-rolling.mjs'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  rolling:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        scope: [motion, views, native]
+    env:
+      SCOPE: ${{ matrix.scope }}
+      PF_ROLL_EXACT_ARCHIVE: artifacts/cl3-exact-browser-input.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Read and match the immutable public browser build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/assist/v4-dot-overnight-cl3-contact-rolling
+          test "$(gh api repos/riyuewuxing/PhysForge --jq .visibility)" = public
+          product=453365a4279b215a0aac2802737f8b9ba1d49522
+          test "$(git merge-base HEAD "$product")" = "$product"
+          test "$(git rev-parse "$product^{tree}")" = c2bab72df4534813d8b895f149c7de039f3c5151
+          gh api repos/riyuewuxing/PhysForge/actions/runs/47538721018/artifacts --jq '.artifacts[] | select(.id==15940551496 and .expired==false and .name=="cl1-integrated-exact-dist" and .digest=="sha256:75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24") | .id' | grep -x 15940551496
+          mkdir -p artifacts apps/web/dist
+          gh api repos/riyuewuxing/PhysForge/actions/artifacts/15940551496/zip > "$PF_ROLL_EXACT_ARCHIVE"
+          printf '%s  %s\n' 75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24 "$PF_ROLL_EXACT_ARCHIVE" | sha256sum -c -
+          unzip -tq "$PF_ROLL_EXACT_ARCHIVE"
+          unzip -q "$PF_ROLL_EXACT_ARCHIVE" -d apps/web/dist
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          name: requalification-runner-fonts
+          path: artifacts/cl3-fonts
+      - name: Install the runner's checked glyphs and browser resources
+        run: |
+          (cd artifacts/cl3-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/cl3-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          if [ "$SCOPE" = motion ]; then pnpm exec playwright install ffmpeg; fi
+      - name: Build only the three standalone rolling slices
+        if: matrix.scope == 'native'
+        run: |
+          mkdir -p artifacts/cl3-rolling/native
+          for p in solid-sphere-slip-to-roll bowling-backspin-return four-rigid-bodies-incline-race; do
+            node apps/singlefile-exporter/export.mjs --model=comp-rigid-rolling-slip --preset="$p" --out="$PWD/artifacts/cl3-rolling/native/$p.html"
+          done
+      - name: Real scoped rolling browser and native witness
+        run: |
+          node --check scripts/requalification-dot-overnight-cl3-rolling.mjs
+          node scripts/requalification-dot-overnight-cl3-rolling.mjs "$SCOPE"
+      - name: Verify original digests even on HOLD
+        if: always()
+        run: |
+          cd "artifacts/cl3-rolling/$SCOPE"
+          sha256sum -c SHA256SUMS
+      - name: Retain actual scoped artifacts including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cl3-rolling-${{ matrix.scope }}
+          path: |
+            artifacts/cl3-rolling/${{ matrix.scope }}/
+            !artifacts/cl3-rolling/${{ matrix.scope }}/video-raw/
+          if-no-files-found: error
+          retention-days: 28
+          compression-level: 0
