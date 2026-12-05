@@ -1,0 +1,126 @@
+{
+  "run": 47472268455,
+  "artifact": 15911244744,
+  "source": "e6941302b01a627511206e4d223c90ad9b8a40fc",
+  "fixture": "a9dab49286ecc19df74ec9dd616f795029dedded",
+  "rawReadback": {
+    "zipBytes": 10263821,
+    "zipSha256": "3944494cd9f35301d8c7868569307478a163792e6267adbdcbea852abc86d9e0",
+    "crcValid": true,
+    "members": {
+      "02-actual-lossless-held-after-reversal.png": {
+        "bytes": 465002,
+        "sha256": "d1e97f60c563baef99a85e8cc700fac9b90338d83d9130ff8a6bf05e6d56d003",
+        "gitBlob": "c55748e5e1e35f115aa7446cb09585c2519a75da"
+      },
+      "03-lossless-actual-separate-axes.png": {
+        "bytes": 465002,
+        "sha256": "d1e97f60c563baef99a85e8cc700fac9b90338d83d9130ff8a6bf05e6d56d003",
+        "gitBlob": "c55748e5e1e35f115aa7446cb09585c2519a75da"
+      },
+      "01-actual-lossless-paused-start.png": {
+        "bytes": 456776,
+        "sha256": "4b795fcd0dc8e681d8b08dde4c78116eb027bebd0f1e125944c323052541dcfa",
+        "gitBlob": "838483f4ff0b75775421a63c5830a9515fb8a05f"
+      },
+      "03-lossless-actual-shared-axes.png": {
+        "bytes": 462468,
+        "sha256": "f24fb75d7e7c4ffbe82ee23a5ca9330e191604e20de947ab84b5af13bf7c4777",
+        "gitBlob": "9116c5fdcf38a37e16de0391186e892af0fcba88"
+      },
+      "04-real-finite-sample-lossless-preview.png": {
+        "bytes": 30477,
+        "sha256": "579b2841d09c7872fcfbeaede09c3f7d46887406684720ee34ca153f62ca6567",
+        "gitBlob": "5da633013591cd264c81363f7d083c4a941d2344"
+      },
+      "05-real-lossless-8V-finite-control.png": {
+        "bytes": 461990,
+        "sha256": "bfd6fef11b02508d1b7bac84f762f3e16f65a56459767837c962dfea8df18313",
+        "gitBlob": "4cdd101340471a1794b2ea58b506a213b6e0eb14"
+      },
+      "1024-actual-lossless-direct.png": {
+        "bytes": 301459,
+        "sha256": "28bde550e28491e3e6f350ff51b910bc50f5a96f05dbcedae17da6af014b90aa",
+        "gitBlob": "042cfa8a2f88dabe30b35f2ef301b54177e665d5"
+      },
+      "1024-actual-lossless-generated-seventh.png": {
+        "bytes": 268026,
+        "sha256": "ff8dec4060898db3e28246c8f9bc3d69a5a4ae0a01ac2e00eb9df4e99dad37fb",
+        "gitBlob": "f1ef99732f453341723822f53ee293be6d5c27f3"
+      },
+      "1024-actual-lossless-ordinary.png": {
+        "bytes": 334710,
+        "sha256": "762c671217de1363ba8c11a6672a5bb8e29311a9435bea7ccdc47c38f7df5496",
+        "gitBlob": "0eb1f6e9c8226b76d537ea4efaf5459c3cf3ea56"
+      },
+      "3840-actual-lossless-direct.png": {
+        "bytes": 1768323,
+        "sha256": "1ecd6fa16af6f726037494e85a9aa64d11053ad0f0f1c4ab67ffd5b687e8f58f",
+        "gitBlob": "fbe81c94479842f9b5f9d31e5904273524474df5"
+      },
+      "3840-actual-lossless-generated-seventh.png": {
+        "bytes": 1705084,
+        "sha256": "444225824156ed378310e5af1cc297444e59c97a4a6a46a6ac30bf718ff3f95c",
+        "gitBlob": "39734bd961284f5d12ea1cc00fff044614ca5922"
+      },
+      "3840-actual-lossless-ordinary.png": {
+        "bytes": 2091995,
+        "sha256": "cb49122c3047119ba41d367b55ae9d8f38159eaac43957a80d7f14b308886990",
+        "gitBlob": "586caf0984d21f2bd52ba38939abafd37a7ccd30"
+      },
+      "actual-finite-time-lossless-worksheet.svg": {
+        "bytes": 8778,
+        "sha256": "644ae018ba1d923b276dd90b22f7df13fcc7f8356100c52b9b0542f61477a1d0",
+        "gitBlob": "806840010f296403409bd81a366e565751369012"
+      },
+      "actual-lossless-short-release-and-reversal.webm": {
+        "bytes": 1549491,
+        "sha256": "caa89e388c52fef0b4bba60d957f028d67f233db0f3ecaa72c9ef4eab392b69c",
+        "gitBlob": "2ee1e31d62c246b84b5a76e19a7b5221b149bd72"
+      },
+      "exact-scope-paths.txt": {
+        "bytes": 182,
+        "sha256": "f74ea39bf1e9f88e170717a9ce0a500d3ae47bb57ffb5091415c86f0a7b11053",
+        "gitBlob": "8a3f8a7a15473748f649b5512916280ddd3499b0"
+      },
+      "raw-actual-lossless-RAF-states.json": {
+        "bytes": 33301,
+        "sha256": "897964a96d892f339b6ce2c5867c20ff9ec3b5f64c1a848da7e9e0234a03f1e4",
+        "gitBlob": "c4b321ab9163b77d17b6fa0768f6e8ddf9fe8de5"
+      },
+      "report.json": {
+        "bytes": 173852,
+        "sha256": "cdaff68b70356aa807185bdea72bb204d57f9f870c7f6f92c7e3478e85375577",
+        "gitBlob": "b83c346b5322e3965189d5128027f84ffc5c8306"
+      },
+      "source.txt": {
+        "bytes": 199,
+        "sha256": "da817578e47271b17c0df917b44cb2a187492132298998a048bd1b4b4e379c1a",
+        "gitBlob": "bdd1449495a130dc08cc5431010dfff106708dd4"
+      }
+    }
+  },
+  "filmReadback": {
+    "durationBetweenFrames": 6.16,
+    "maxGap": 0.040000000000000036,
+    "n": 155,
+    "sizes": [
+      [
+        1280,
+        720
+      ]
+    ]
+  },
+  "archivedRaw": {
+    "report.json": "b83c346b5322e3965189d5128027f84ffc5c8306",
+    "source.txt": "bdd1449495a130dc08cc5431010dfff106708dd4",
+    "exact-scope-paths.txt": "8a3f8a7a15473748f649b5512916280ddd3499b0",
+    "raw-actual-lossless-RAF-states.json": "c4b321ab9163b77d17b6fa0768f6e8ddf9fe8de5",
+    "actual-finite-time-lossless-worksheet.svg": "806840010f296403409bd81a366e565751369012",
+    "actual-lossless-short-release-and-reversal.webm": "2ee1e31d62c246b84b5a76e19a7b5221b149bd72",
+    "1024-actual-lossless-generated-seventh.png": "f1ef99732f453341723822f53ee293be6d5c27f3",
+    "3840-actual-lossless-ordinary.png": "586caf0984d21f2bd52ba38939abafd37a7ccd30",
+    "01-actual-lossless-paused-start.png": "838483f4ff0b75775421a63c5830a9515fb8a05f",
+    "02-actual-lossless-held-after-reversal.png": "c55748e5e1e35f115aa7446cb09585c2519a75da"
+  }
+}
