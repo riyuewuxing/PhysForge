@@ -3662,7 +3662,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (pm.mode==='hemisphere-similar'&&pm.mass===2&&pm.sweepAngleDeg===30))&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
         const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&isStockCausalWaveTeaching(pm)&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave) {
+        const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
+          pm.coilAreaS===.2&&pm.freqHz===2&&pm.loadR===10&&pm.dcOffsetV===0&&pm.dutyCycleD===.5&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedHalfWave) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
