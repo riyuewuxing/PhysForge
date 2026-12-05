@@ -30,6 +30,14 @@ jobs:
         run: |
           mkdir -p "$PHYSFORGE_ZERO_OUT"
           printf 'product=%s\n' "$GITHUB_SHA" > "$PHYSFORGE_ZERO_OUT/source.txt"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
       - name: Build the exact existing application once, no deploy
         if: matrix.scope == 'web'
         run: |
@@ -53,14 +61,6 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
           fc-cache -f
           pnpm exec playwright install --with-deps chromium
-      - name: Genuine native browser recording sidecar and decoder
-        if: matrix.scope == 'web'
-        run: |
-          pnpm exec playwright install ffmpeg
-          if ! command -v ffprobe >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
       - name: Actual controls and causal zero state in a genuine browser
         run: node scripts/dot-e09-zero-shared.mjs
         timeout-minutes: 7
