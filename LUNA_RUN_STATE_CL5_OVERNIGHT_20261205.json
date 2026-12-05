@@ -4,7 +4,7 @@
   "branch": "assist/v4-dot-overnight-cl5-geometry",
   "task_id": "PF-V4-NIGHT-CL5-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:07:03.150Z",
+  "updated_at_utc": "2026-12-05T16:11:59.613Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "product_status": "INTEGRATED_CANDIDATE_UNVERIFIED",
   "last_evidence": [
@@ -44,6 +44,25 @@
         15940459012,
         15940867025
       ]
+    },
+    {
+      "status": "E10_B1_SCOPED_BROWSER_NATIVE_AND_STORY",
+      "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "run_id": 47540118383,
+      "artifact_ids": [
+        15940822491,
+        15941530244,
+        15941535166,
+        15940494652,
+        15940817737
+      ]
+    },
+    {
+      "status": "B1_VIEWPORT_RETURN_ONLY_HARNESS_MISMATCH",
+      "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "run_id": 47540118383,
+      "artifact_id": 15941162871,
+      "zip_sha256": "ac5434d6a6cd77014fcad937ad4eb120af2c969501ae4a265557d316e612c80b"
     }
   ],
   "completed": [
@@ -51,14 +70,15 @@
     "Verified riyuewuxing/PhysForge visibility=public; standard CI and deploy push gates both limited to main.",
     "Indexed old model numerical/visual receipts, exact source trees and A–G candidate gaps; previous host artifacts not reused as current.",
     "Exact shared producer ZIP was independently streamed; SHA256 and CRC matched. Binary preflight failed before first browser only because the guard read stamp.run instead of stamp.runId.",
-    "Exact candidate E10 native workbench/direct 9 stock and 12 viewport rows executed; 62 PNG + VP9 verified independently. E10 initial/paused SVG downloads passed online with separate offline probe still open."
+    "Exact candidate E10 native workbench/direct 9 stock and 12 viewport rows executed; 62 PNG + VP9 verified independently. E10 initial/paused SVG downloads passed online with separate offline probe still open.",
+    "Exact B1 five real stock rows and 256 samples; both real authored decks and representative native downloads/file:// work. External HTTP requests/page errors were empty in these scoped passes."
   ],
   "remaining": [
-    "E10: Story last projection, offline file:// and Sol shared-host late label defect",
-    "B1: scoped evidence gap audit (5 presets) after correcting the Canvas2D observer",
-    "Sol final visual arbitration / hardware NOT_RUN; no strict lift"
+    "Verify B1 eleven extra-width return interactions only, reusing 22 good initial originals and keeping the prior return-only failures.",
+    "Sol: late E10 B label collision and both mobile authored titles; retain B1 UHD small glyph observation for independent design decision.",
+    "Strict ledger authority and full-hardware/root-base/global gates remain separate."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Retry only the missing Canvas2D-dependent scopes from exact shared dist. Keep verified E10 matrix/SVG and the actual visual defect."
+  "next_action": "Run one public branch-only B1 matrix for actual 3D→2D→studio return, no repeated initial captures or new product."
 }

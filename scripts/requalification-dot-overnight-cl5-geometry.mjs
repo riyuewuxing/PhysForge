@@ -520,6 +520,7 @@ async function formulaAndFirst(page,row){
 }
 async function matrixRow(tag,e){
   const row={key:tag+'-'+e[0],preset:e[0],status:'INCOMPLETE'};
+  const returnOnly=shard==='b1-views'&&process.env.PHYSFORGE_CL5_B1_RETURN_ONLY==='1';
   report.rows.push(row);
   let ctx;
   try{
@@ -559,7 +560,7 @@ async function matrixRow(tag,e){
         row.actions.step={before:0,after:stepped,reset:0};
       }
     }
-    await geometry(page,row,'studio',code==='E10');await shot(page,row,'studio');
+    await geometry(page,row,'studio',code==='E10');if(!returnOnly)await shot(page,row,'studio');
     await formulaAndFirst(page,row);
     if(code==='B1'){await flatReady(page);await geometry(page,row,'direct-flat-initial',false);}
     await ensure3(page,true);
@@ -567,7 +568,7 @@ async function matrixRow(tag,e){
     checkStockInitial(initial,e);
     if(studio)pure(studio,initial);
     row.initial=initial;
-    await geometry(page,row,'direct-3d-initial',true);await shot(page,row,'direct-3d-initial');
+    await geometry(page,row,'direct-3d-initial',true);if(!returnOnly)await shot(page,row,'direct-3d-initial');
     if(core(tag)){
       const play=visible(page,'btn-play-pause');
       assert.equal(await play.getAttribute('aria-label'),'运行');
@@ -625,10 +626,22 @@ async function matrixRow(tag,e){
         row.actions.manualOrbit.resetRestoredAutomatic=true;
       }
     }else{
+      if(code==='B1'){
+        // Fullscreen exit alone intentionally preserves the selected view. Use
+        // the actual 2D control before testing the reverse morph and exit.
+        await page.getByTestId('btn-view-3d-fullscreen').click();
+        const reprojected=await flatReady(page);
+        assert.equal(await reprojected.getAttribute('data-b1-time'),'0','3D to 2D changed paused state');
+        await geometry(page,row,'direct-flat-return',false);
+      }
       await page.getByTestId('btn-exit-fullscreen-speech').click();
       await page.getByTestId('btn-fullscreen-speech').waitFor();
       if(code==='E10'){await ensure3(page,false);pure(initial,await snapshot(page));}
-      else assert.equal(await (await flatReady(page)).getAttribute('data-b1-time'),'0');
+      else {
+        assert.equal(await (await flatReady(page)).getAttribute('data-b1-time'),'0');
+        row.actions.returnView={after:'flat workbench',sameTime:true,t:0};
+        if(returnOnly)await shot(page,row,'studio-return');
+      }
     }
     row.status=row.diagnostics.length?'BROWSER_EXECUTED_WITH_VISUAL_DIAGNOSTICS':'SCOPED_BROWSER_ASSERTIONS_PASS_NOT_SIGNED';
   }catch(e){
