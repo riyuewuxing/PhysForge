@@ -35,7 +35,7 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts"
           install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
           fc-cache -f
-      - name: Verify unchanged real solver and shared scope
+      - name: Strictly verify original custom scale, same solver and exact classroom changes
         run: pnpm exec vitest run simulations/wave-2d-ripple-fdtd
       - name: Build the isolated exact Pages scope once, no deploy
         env:

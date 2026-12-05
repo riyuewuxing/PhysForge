@@ -145,7 +145,7 @@ describe('W02 single-slit signed legend paint only',()=>{
     const v:Viewport={width:1440,height:900,dpr:1,scale:1,offsetX:0,offsetY:0};
     const fitted=fitRippleViewport(v,{left:38,right:1382,top:70,bottom:790})!;
     renderRipple(old.ctx,createInitialState(legacy),legacy,fitted,new Set(['waveField','screenProfile']));
-    expect(old.texts.filter(t=>['−2.00','+2.00'].includes(t.text)).map(t=>t.font))
-      .toEqual(['11px system-ui','11px system-ui']);
+    const outsideStockEndpoints=old.texts.filter(t=>['−1.80','+1.80'].includes(t.text));
+    expect(outsideStockEndpoints.map(t=>t.font)).toEqual(['11px system-ui','11px system-ui']);
   });
 });
