@@ -4,8 +4,8 @@
   "branch": "assist/v4-cloud-luna-1-nuclear-optics",
   "task_id": "PF-V4-LUNA-CL1-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T13:51:12Z",
-  "latest_product_sha": "ff3e8b3caa93a73fd805028364249e17178c28cd",
+  "updated_at_utc": "2026-12-05T13:55:21Z",
+  "latest_product_sha": "cb844d59403c45762684a5c118e77c44815b7ed6",
   "last_evidence": [
     "Started from the shared product integration baseline e293743fb2869f61a14ada5e40f74e7d6767a572; B source and run state were reviewed against the common ancestor ab29326a79bde963e4ccf1adb634176d4ad5aaf8.",
     "Read CLOUD_LUNA_REMAINING_MISSION_20261205.md, CHAT_SESSION_HANDOFF.md, and AGENTS.md from cloud/v4-visual-requalification-t02-dot.",
@@ -13,20 +13,22 @@
     "N01: 2 test files / 21 tests passed; 9 stock presets were present in each of five environments and 45 real Chrome screenshots were captured with zero page errors. Screenshots are in work/cl1/five-environment/; threshold, high-energy stopping, Compton backscatter, 1024x571, mobile, and full-screen formula frames were visually reviewed.",
     "N01 interaction: anode voltage 0.00→0.10 V updated quantumRendered current 2.651→2.761 mA; fullscreen formula readout showed Uc=0.701 V and matching current. Interaction evidence: work/cl1/five-environment/interactive-modern-photoelectric-compton.json.",
     "N02: 15 tests passed; all 3 stock presets were present in each of five environments, with 15/15 real Chrome screenshots and zero page errors. Matrix evidence: work/cl1/five-environment/matrix-report-modern-rutherford-bohr.json; mobile, 1024x571, desktop, and full-screen formula frames were visually reviewed.",
-    "N02 interaction: probe energy 12.09→12.10 eV changed photon excitation accepted→rejected; Bohr mode stayed static; Rutherford mode advanced to t=0.2958 s and paused; full-screen controls and formula panel were visible. Evidence: work/cl1/five-environment/interactive-modern-rutherford-bohr.json."
+    "N02 interaction: probe energy 12.09→12.10 eV changed photon excitation accepted→rejected; Bohr mode stayed static; Rutherford mode advanced to t=0.2958 s and paused; full-screen controls and formula panel were visible. Evidence: work/cl1/five-environment/interactive-modern-rutherford-bohr.json.",
+    "O01: 9 test files / 56 tests passed; all 11 stock presets were present in each of five environments, with 55/55 real Chrome screenshots and zero page errors. Matrix evidence: work/cl1/five-environment/matrix-report-optics-wave-interference.json; zero-angle mobile/1024, Newton rings, grating projector, and UHD wedge frames were visually reviewed.",
+    "O01 interaction: wedge angle 0.012→0.014° changed computed spacing 1.4061→1.2053 mm and center intensity 0.1182→0.6455; static optics playback stayed disabled; full-screen live formula was reviewed. Evidence: work/cl1/five-environment/interactive-optics-wave-interference.json."
   ],
   "completed": [
     "Created the independent CL1 branch from the exact shared integration baseline.",
     "Completed a scoped three-way B review against the shared base; only model-owned files were carried forward, without replacing the integrated baseline tree.",
     "N01 (modern-photoelectric-compton) complete: science, labels, framing, 9/9 presets across five viewports, fullscreen formula, and parameter response. Product commit 35ca161f3f8332c56409d0e4db568e2e4460e396.",
-    "N02 (modern-rutherford-bohr) complete: science, compact viewport labels, framing, all presets across five environments, responsive screenshots, probe response, Bohr static semantics, Rutherford playback, and fullscreen formula. Product commit ff3e8b3caa93a73fd805028364249e17178c28cd."
+    "N02 (modern-rutherford-bohr) complete: science, compact viewport labels, framing, all presets across five environments, responsive screenshots, probe response, Bohr static semantics, Rutherford playback, and fullscreen formula. Product commit ff3e8b3caa93a73fd805028364249e17178c28cd.",
+    "O01 (optics-wave-interference) complete: scientifically correct zero-angle contact annotation and profile tick placement, 11/11 presets across five environments, all required visual frames and parameter response. Product commit cb844d59403c45762684a5c118e77c44815b7ed6."
   ],
   "remaining": [
-    "O01: review every stock preset and complete visual, subject framing, font, formula, label, interaction, and five-environment acceptance; B reported no source changes and supplied no final CL1 matrix.",
     "S01: complete five-environment screenshots, manual camera and playback/story checks, and final visual acceptance for tokamak/magnetic-mirror presets.",
-    "Finish per-model commits, CL1 handoff/evidence, and accurate STOPPED status when work ends."
+    "Finish final CL1 handoff/evidence and accurate STOPPED status when all assigned model work is complete."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Complete O01 (wave optics) preset and five-environment audit, then commit only its model-owned paths."
+  "next_action": "Complete S01 (tokamak/magnetic mirror) five-environment matrix, camera/playback/story interaction checks, and final visual review."
 }
