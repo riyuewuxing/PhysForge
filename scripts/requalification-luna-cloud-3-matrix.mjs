@@ -323,6 +323,17 @@ const takePhoto = async (page, model, preset, viewport, mode) => {
   const entry = { model: model.code, modelId: model.id, preset, viewport: viewport.tag, width: viewport.width,
     height: viewport.height, dpr: viewport.dpr, theme: viewport.theme, mode, file, sha256: hash(bytes), bytes: bytes.length };
   report.screenshots.push(entry);
+  if (model.code === 'M07' && preset === 'turntable-breakout' && mode === 'story'
+      && ['1024x571-dpr1-chalkboard', '1920x1080-dpr1-projector',
+        '3840x2160-dpr1-chalkboard', '390x844-dpr2-chalkboard'].includes(viewport.tag)) {
+    const preview = await page.screenshot({ type: 'jpeg', quality: viewport.width === 3840 ? 34 : 42, animations: 'disabled' });
+    const encoded = preview.toString('base64');
+    console.log(`LUNA3_PREVIEW_BEGIN ${viewport.tag}`);
+    for (let offset = 0, part = 0; offset < encoded.length; offset += 36000, part++) {
+      console.log(`LUNA3_PREVIEW_CHUNK ${viewport.tag} ${part} ${encoded.slice(offset, offset + 36000)}`);
+    }
+    console.log(`LUNA3_PREVIEW_END ${viewport.tag}`);
+  }
   return entry;
 };
 
@@ -531,6 +542,15 @@ try {
   if (server) await new Promise((resolve) => server.close(resolve));
   fs.writeFileSync(path.join(OUT, 'report.json'), `${JSON.stringify(report, null, 2)}\n`);
 }
+\nconsole.log('LUNA3_FINAL_REPORT '+JSON.stringify({
+  screenshots: report.screenshots.length,
+  modeCoverage: Object.fromEntries(Object.entries(report.modeCoverage).map(([key, rows]) => [key, rows.length])),
+  formulaScrolls: Object.fromEntries(Object.entries(report.modeCoverage).map(([key, rows]) =>
+    [key, rows.filter((row) => row.formulaScroll).length])),
+  cameraInvariance: report.cameraInvariance.length,
+  externalRequests: report.externalRequests.length,
+  errors: report.errors.length
+}));
 
 assert.deepEqual(report.errors, [], 'matrix or Story checks failed');
 assert.deepEqual(report.externalRequests, [], 'unexpected external network request');
