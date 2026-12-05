@@ -1,4 +1,4 @@
-name: V4 E09 exact passive overdamped real classroom and meter sync
+name: V4 E09 exact passive overdamped classroom and live clock
 on:
   push:
     branches: ['cloud/v4-dot-e09-overdamped-native']
