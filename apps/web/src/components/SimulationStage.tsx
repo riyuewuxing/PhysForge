@@ -1429,15 +1429,20 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // A narrow workbench must instead start from the measured unobscured
       // lane, once per layout change. Keep manual/story/presentation cameras
       // and the desktop gold framing on the existing path.
+      const referenceReframe=fresh&&!cur.presentationMode&&!requestedStoryDeckRef.current&&
+        v.width>=900&&v.height>=360&&pp.rodMode==='single'&&pp.circuitLoad==='battery';
       const narrowReframe=fresh&&safe.right-safe.left<600&&!cur.presentationMode&&!requestedStoryDeckRef.current;
       let candidate=v;
-      if(narrowReframe){
-        const seed={...v,scale:1.5};
+      if(narrowReframe||referenceReframe){
+        // The reference requires the genuine connected apparatus to use its
+        // lane. Fit a generous seed with the existing isotropic bounds solver.
+        // Do not distort rail width, hide the load, or change physical x/y.
+        const seed={...v,scale:referenceReframe?3.4:1.5};
         const bounds=model.inductionScreenBounds(ss,pp,seed,safe);
         candidate={...seed,offsetX:seed.offsetX+(safe.left+safe.right-bounds.left-bounds.right)/2,
           offsetY:seed.offsetY+(safe.top+safe.bottom-bounds.top-bounds.bottom)/2};
       }
-      if(narrowReframe||!model.inductionBoundsFit(ss,pp,v,safe)){
+      if(narrowReframe||referenceReframe||!model.inductionBoundsFit(ss,pp,v,safe)){
         // Do not abruptly re-center an untouched, already running stock lesson
         // when only one edge reaches the lane. Manual, authored and fresh
         // layout camera ownership retain their existing behavior.

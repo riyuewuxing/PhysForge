@@ -78,14 +78,18 @@ export function applyFluxEndpointFade(geometry: THREE.TubeGeometry, closed: bool
 }
 
 /** Screen-space midnight gradient for E10 only; deterministic local texture. */
-export function createMagneticBackdrop(): THREE.DataTexture {
+export function createMagneticBackdrop(referenceMagnetic=false): THREE.DataTexture {
   const size = 96, data = new Uint8Array(size*size*4);
   for (let y=0;y<size;y++) for (let x=0;x<size;x++) {
     const u=(x+0.5)/size, v=(y+0.5)/size;
     const glow=Math.exp(-3.8*((u-.49)**2+(v-.56)**2));
     const i=4*(y*size+x);
-    data[i]=Math.round(6+7*glow); data[i+1]=Math.round(9+11*glow);
-    data[i+2]=Math.round(15+15*glow); data[i+3]=255;
+    // Renderer tone mapping brightens the dark source texture. E10's
+    // reference sample at (97,91) is RGB 10/15/21; the prior actual was
+    // 21/30/40. Lower the underlying gradient, not the physical field ink.
+    data[i]=Math.round(referenceMagnetic?3+4*glow:6+7*glow);
+    data[i+1]=Math.round(referenceMagnetic?5+6*glow:9+11*glow);
+    data[i+2]=Math.round(referenceMagnetic?8+8*glow:15+15*glow); data[i+3]=255;
   }
   const texture=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);
   texture.colorSpace=THREE.SRGBColorSpace;

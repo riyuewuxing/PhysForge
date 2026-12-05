@@ -11,6 +11,8 @@ const report={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).
 let browser,server,origin;
 const settle=async p=>p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
 const patches01=[['stage-background',.095,.16,.009],['rail',.013,.69,.005],['transport-face',.582,.035,.006],['inspector-top-face',.807,.141,.006],['inspector-bottom-face',.809,.789,.005],['scope-face',.289,.768,.005],['formula-background',.815,.536,.005]];
+const patches02=[['stage-background',.095,.16,.009],['rail',.013,.69,.005],['transport-face',.582,.035,.006],['inspector-top-face',.807,.141,.006],['upper-medium',.39,.405,.006]];
+const patches03=[['stage-background',.095,.16,.009],['rail',.013,.69,.005],['transport-face',.582,.035,.006],['inspector-top-face',.807,.141,.006]];
 const patches04=[['stage-background',.095,.16,.009],['formula-top-face',.832,.041,.006],['formula-bottom-face',.835,.35,.006],['controls-face',.615,.933,.006]];
 async function imageMetrics(page,bytes,patches=[]){
  await page.goto('about:blank');
@@ -27,13 +29,14 @@ async function imageMetrics(page,bytes,patches=[]){
   })};
  },{data:bytes.toString('base64'),patches});
 }
+// Exact source size in addition to the 16:9 benchmark. Do not rescale a screenshot.
 const specs=[
- {name:'E04',model:'em-induction-double-rod',preset:'single-rod-battery-drive',sizes:[[1024,576],[1280,720],[1745,863],[1920,1080],[2560,1440],[3840,2160]]},
- {name:'X01',model:'exp-mechanics-error-lab',preset:'af-under-compensated-f-intercept',sizes:[[1024,576],[1280,720],[1745,863],[1920,1080],[2560,1440],[3840,2160]]},
- {name:'B2',model:'builder-circuit-mna',preset:'divider-lamp-measurement',sizes:[[1024,576],[1920,1080],[3840,2160]]},
- {name:'B3',model:'builder-optics-ray',preset:'tir-water-air',sizes:[[1024,576],[1920,1080],[3840,2160]]},
- {name:'E10',model:'em-3d-magnetic-fields',preset:'finite-solenoid-3d',sizes:[[1024,576],[1920,1080],[3840,2160]],fullscreen:true},
- {name:'E01',model:'em-electrostatic-field',preset:'equal-same-sign-charges',sizes:[[1024,576],[1920,1080],[3840,2160]]}
+ {name:'E04',model:'em-induction-double-rod',preset:'single-rod-battery-drive',sizes:[[1024,571],[1024,576],[1280,720],[1745,863],[1920,1080],[2560,1440],[3840,2160]]},
+ {name:'X01',model:'exp-mechanics-error-lab',preset:'af-under-compensated-f-intercept',sizes:[[1024,571],[1024,576],[1280,720],[1745,863],[1920,1080],[2560,1440],[3840,2160]]},
+ {name:'B2',model:'builder-circuit-mna',preset:'divider-lamp-measurement',sizes:[[1024,571],[1024,576],[1920,1080],[3840,2160]]},
+ {name:'B3',model:'builder-optics-ray',preset:'tir-water-air',sizes:[[1024,571],[1024,576],[1920,1080],[3840,2160]]},
+ {name:'E10',model:'em-3d-magnetic-fields',preset:'finite-solenoid-3d',sizes:[[1024,571],[1024,576],[1920,1080],[3840,2160]],fullscreen:true},
+ {name:'E01',model:'em-electrostatic-field',preset:'equal-same-sign-charges',sizes:[[1024,571],[1024,576],[1920,1080],[3840,2160]]}
 ];
 async function geometry(p){
  return p.evaluate(()=>{
@@ -45,6 +48,15 @@ async function geometry(p){
   return {viewport:{w:innerWidth,h:innerHeight,dpr:devicePixelRatio},boxes,elements,unit:s.getPropertyValue('--pf-ref-unit'),plot:document.querySelector('[data-testid="uplot-container"]')?.dataset,ink:window.__referenceInk,scroll:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],fonts:document.fonts.status};
  });
 }
+// CIE L*a*b* D65 from actual screenshot medians. Dynamic content and
+// differently tall cards are explicitly diagnostic rather than pixel-match gates.
+function lab(rgb){
+ const [r,g,b]=rgb.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});
+ const f=x=>x>216/24389?Math.cbrt(x):(24389/27*x+16)/116;
+ const X=f((.4124564*r+.3575761*g+.1804375*b)/.95047),Y=f(.2126729*r+.7151522*g+.072175*b),Z=f((.0193339*r+.119192*g+.9503041*b)/1.08883);
+ return [116*Y-16,500*(X-Y),200*(Y-Z)];
+}
+function deltaE(a,b){const A=lab(a),B=lab(b);return Math.round(100*Math.hypot(...A.map((v,i)=>v-B[i])))/100}
 function rectOverlap(a,b){return a&&b&&Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y))}
 function assess(row,mode){
  const g=row[mode],{w,h}=g.viewport,boxes=g.boxes;
@@ -70,7 +82,7 @@ try{
  const refDir='docs/ui-benchmark';fs.mkdirSync(path.join(out,'reference'),{recursive:true});
  const refs=fs.readdirSync(refDir).filter(f=>/\.(png)$/i.test(f)).sort();
  assert.ok(refs.length>=4,'original references must be present');
- for(const file of refs){const bytes=fs.readFileSync(path.join(refDir,file));const m=await imageMetrics(referencePage,bytes,file.startsWith('01')?patches01:file.startsWith('04')?patches04:[]);fs.copyFileSync(path.join(refDir,file),path.join(out,'reference',file));report.references.push({file,sha256:hash(bytes),...m});}
+ for(const file of refs){const bytes=fs.readFileSync(path.join(refDir,file));const m=await imageMetrics(referencePage,bytes,file.startsWith('01')?patches01:file.startsWith('02')?patches02:file.startsWith('03')?patches03:file.startsWith('04')?patches04:[]);fs.copyFileSync(path.join(refDir,file),path.join(out,'reference',file));report.references.push({file,sha256:hash(bytes),...m});}
  for(const spec of specs)for(const [width,height] of spec.sizes){
   const row={name:spec.name,model:spec.model,preset:spec.preset,width,height,errors:[],photos:[]};report.cases.push(row);
   const ctx=await browser.newContext({viewport:{width,height},locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block'});
@@ -86,7 +98,10 @@ try{
    proto.fillText=function(t,x,y,...a){const d=data(this);if(d&&d.texts.length<1200){const m=this.measureText(t);d.texts.push({text:String(t),font:this.font,color:this.fillStyle,...box(this,x,y,m.width,m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)})}return text.call(this,t,x,y,...a)};
   });
   const p=await ctx.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>row.errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))row.errors.push('external: '+r.url())});
-  const capture=async mode=>{await settle(p);row[mode]=await geometry(p);const file=spec.name+'-'+width+'x'+height+'-'+mode+'.png',b=await p.screenshot({path:path.join(out,file)});row.photos.push({file,sha256:hash(b)});if(spec.name==='E04'&&mode==='studio'&&width===1024)row.runtimePatches=await imageMetrics(referencePage,b,patches01);if(spec.name==='E10'&&mode==='direct'&&width===1024)row.runtimePatches=await imageMetrics(referencePage,b,patches04);return assess(row,mode);};
+  const capture=async mode=>{await settle(p);row[mode]=await geometry(p);const file=spec.name+'-'+width+'x'+height+'-'+mode+'.png',b=await p.screenshot({path:path.join(out,file)});row.photos.push({file,sha256:hash(b)});if(width===1024&&height===571){
+    const ref=spec.name==='E04'&&mode==='studio'?['01',patches01]:spec.name==='B3'&&mode==='studio'?['02',patches02]:spec.name==='B2'&&mode==='studio'?['03',patches03]:spec.name==='E10'&&mode==='direct'?['04',patches04]:null;
+    if(ref){row.runtimePatches=await imageMetrics(referencePage,b,ref[1]);const source=report.references.find(x=>x.file.startsWith(ref[0]));row.colorComparison=row.runtimePatches.patches.map(p=>{const a=source.patches.find(x=>x.name===p.name);return {name:p.name,reference:a.median,runtime:p.median,deltaE76:deltaE(a.median,p.median)};});}
+   }return assess(row,mode);};
   try{
    await p.goto(origin+'/PhysForge/?model='+spec.model,{waitUntil:'domcontentloaded'});await p.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,spec.model);
    await p.getByTestId('preset-select').waitFor({state:'visible'});await selectPreset(p,spec.preset,true);
@@ -104,6 +119,18 @@ try{
     await p.getByTestId('btn-exit-fullscreen-speech').click();
     await p.getByTestId('topbar-transport').waitFor({state:'visible'});
    }
+   if(width===1024&&height===571){
+    const rail=p.getByTestId('rail-btn-catalog');await rail.click();
+    const catalog=p.getByTestId('left-catalog-sidebar');await catalog.waitFor();
+    const file=spec.name+'-1024x571-catalog.png',b=await p.screenshot({path:path.join(out,file)});
+    row.photos.push({file,sha256:hash(b)});
+    row.catalog=await catalog.evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e),input=e.querySelector('input');return {x:r.x,y:r.y,w:r.width,h:r.height,font:input&&getComputedStyle(input).fontSize,background:s.backgroundImage};});
+    assert.ok(row.catalog.x>=51&&row.catalog.x<=53&&row.catalog.y===0&&row.catalog.w>300&&row.catalog.h===571,'real reference catalogue geometry');
+    await catalog.getByRole('searchbox').fill('电磁');
+    assert.ok(await catalog.getByTestId('model-card-em-induction-double-rod').isVisible(),'catalog filtering works');
+    await catalog.getByRole('button',{name:'收起模型目录',exact:true}).click();
+    await catalog.waitFor({state:'hidden'});
+   }
    if(row.errors.length||row.studioProblems?.length||row.directProblems?.length)throw Error(JSON.stringify({errors:row.errors,studio:row.studioProblems,direct:row.directProblems}));
    row.status='SHELL_GEOMETRY_CANDIDATE';
   }catch(e){row.status='HOLD';row.error=String(e.stack||e);report.holds.push(spec.name+'-'+width);try{await p.screenshot({path:path.join(out,spec.name+'-'+width+'-hold.png')})}catch{}}
@@ -113,7 +140,7 @@ try{
 }finally{
  report.status=report.holds.length?'HOLD':'SCOPED_SHELL_GEOMETRY_PASS_NOT_REFERENCE_SIGNOFF';
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
- console.log(JSON.stringify({source:report.source,status:report.status,references:report.references,holds:report.holds,cases:report.cases.map(r=>({name:r.name,width:r.width,height:r.height,status:r.status,error:r.error,studioProblems:r.studioProblems,directProblems:r.directProblems,studio:r.studio&&{boxes:r.studio.boxes,elements:r.studio.elements},direct:r.direct&&{boxes:r.direct.boxes,elements:r.direct.elements}}))}));
+ console.log(JSON.stringify({source:report.source,status:report.status,references:report.references,holds:report.holds,cases:report.cases.map(r=>({name:r.name,width:r.width,height:r.height,status:r.status,error:r.error,colorComparison:r.colorComparison,catalog:r.catalog,studioProblems:r.studioProblems,directProblems:r.directProblems,studio:r.studio&&{boxes:r.studio.boxes,elements:r.studio.elements},direct:r.direct&&{boxes:r.direct.boxes,elements:r.direct.elements}}))}));
  await browser?.close();if(server)await new Promise(r=>server.close(r));
 }
 if(report.holds.length)process.exitCode=1;
