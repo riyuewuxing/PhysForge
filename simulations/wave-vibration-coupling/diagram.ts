@@ -189,7 +189,14 @@ function printSlopeCaption(q:DiagramPrimitive,p:WaveCouplingParams):DiagramPrimi
 }
 export function waveExport(s:WaveCouplingState,p:WaveCouplingParams):DiagramIR{
   const stock=isStockSlopeConfiguration(p);
-  return {width:1000,height:640,viewBox:waveDiagramBounds(p),title:p.mode==='doppler'?'运动波源因果波前与马赫包络':p.mode==='interference'?'双波源等相位波前及干涉条纹':p.mode==='standing'?'驻波波节、包络与质点振动':'行波空间波形与实际质点采样',primitives:waveDiagramScene(s,p).filter(m=>m.primitive.kind!=='text'||!m.primitive.text.startsWith('屏幕热色')).map(m=>stock?printSlopeCaption(m.primitive,p):m.primitive),metadata:{model:'wave-vibration-coupling',mode:p.mode,t:String(s.t),notes:'二维等幅标量波示意；空间图 y(x,t) 与时间图 yP(t) 各有坐标。导出保留等相位线和条纹，不含瞬时位移热图。'}};
+  return {width:1000,height:640,viewBox:waveDiagramBounds(p),title:p.mode==='doppler'?'运动波源因果波前与马赫包络':p.mode==='interference'?'双波源等相位波前及干涉条纹':p.mode==='standing'?'驻波波节、包络与质点振动':'行波空间波形与实际质点采样',primitives:waveDiagramScene(s,p).filter(m=>m.primitive.kind!=='text'||!m.primitive.text.startsWith('屏幕热色')).map(m=>{
+    const q=m.primitive;
+    // The worksheet legend calls out thin source-phase contours. Keep the
+    // physical coordinates/dashes of all three families, but give phase curves
+    // a genuinely lighter native stroke than the solid reinforcement loci.
+    if(p.mode==='interference'&&m.tone==='wave'&&q.kind==='polyline')return {kind:'trajectory',points:q.points,strokeWidth:.58};
+    return stock?printSlopeCaption(q,p):q;
+  }),metadata:{model:'wave-vibration-coupling',mode:p.mode,t:String(s.t),notes:'二维等幅标量波示意；空间图 y(x,t) 与时间图 yP(t) 各有坐标。导出保留等相位线和条纹，不含瞬时位移热图。'}};
 }
 type Safe={left:number;right:number;top:number;bottom:number};
 export function fitWaveViewport(p:WaveCouplingParams,v:Viewport,safe:Safe):Viewport|null{

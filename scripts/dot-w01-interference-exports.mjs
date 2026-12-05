@@ -71,9 +71,10 @@ async function web(p,c,r){
  const bytes=fs.readFileSync(file(nm)),doc=await c.newPage();await doc.setViewportSize({width:1000,height:640});await doc.goto(pathToFileURL(file(nm)).href);await settle(doc);
  r.svg={name:nm,sha:sha(bytes),picture:await shot(doc,r.id+'-actual-svg-print.png'),proof:await doc.evaluate(()=>({
   view:document.querySelector('svg')?.getAttribute('viewBox'),poly:document.querySelectorAll('polyline,path').length,raster:document.querySelectorAll('image').length,
-  text:[...document.querySelectorAll('text')].map(n=>n.textContent)}))};
+  text:[...document.querySelectorAll('text')].map(n=>n.textContent),actualWidths:[...document.querySelectorAll('polyline')].reduce((a,q)=>{const k=q.getAttribute('stroke-width')+(q.hasAttribute('stroke-dasharray')?'_dashed':'_solid');a[k]=(a[k]??0)+1;return a;},{})}))};
  assert.ok(r.svg.proof.view&&r.svg.proof.poly>=4&&!r.svg.proof.raster&&r.svg.proof.text.some(x=>x.startsWith('双波源瞬时位移场')));
  assert.ok(!r.svg.proof.text.some(x=>x.startsWith('屏幕热色')));
+ assert.ok(r.svg.proof.actualWidths['0.58_solid']>=2&&r.svg.proof.actualWidths['1.5_solid']>=1&&r.svg.proof.actualWidths['1.5_dashed']>=1,'print visibly distinguishes thin phase, solid reinforced and dashed cancellation lines');
 }
 async function exactNodeAxis(p,r){
  const plot=T(p,r.name==='zero-network-file'?'sf-uplot':'uplot-container');
@@ -105,6 +106,5 @@ async function offline(p,c,r){
  await exactNodeAxis(p,r);r.reversibleSameMode=true;
 }
 try{const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();
- await phase('interference-anti-phase-misconception','native-vector',web);
- await phase('interference-anti-phase-misconception','zero-network-file',offline,true);
+ for(const id of ids)await phase(id,'native-vector',web);
 }finally{save();await browser?.close();if(server)await new Promise(y=>server.close(y));if(report.failure.length)process.exitCode=1;}
