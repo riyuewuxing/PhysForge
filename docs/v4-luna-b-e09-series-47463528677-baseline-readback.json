@@ -1,0 +1,2376 @@
+{
+  "status": "ORIGINAL_VISUAL_WITNESS_AND_VERIFICATION_REDS_NOT_MOTION_OR_STORY_SIGNOFF",
+  "base": "223b39c77224acc493ff40a553df4af1166c082f",
+  "actualSealProduct": "12c78dde6e5345226d0404c6bc5ef986f9f8b80b",
+  "harness": "a9d6c5f67441792b85e048087192f191aced02fc",
+  "compiledAsset": 15907009343,
+  "compiledSourceStageDifferences": {
+    "simulations/em-lc-rlc-oscillation/plugin.ts": [
+      "06f2a1fad4f4434e2377597d141d07f44c6d7b56",
+      "06f2a1fad4f4434e2377597d141d07f44c6d7b56"
+    ],
+    "simulations/em-lc-rlc-oscillation/engine.ts": [
+      "a8f99131f3406ce4553772c87db94c72e5d14386",
+      "a8f99131f3406ce4553772c87db94c72e5d14386"
+    ],
+    "simulations/em-lc-rlc-oscillation/presets.ts": [
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+    ],
+    "packages/physics-core/src/integrators/index.ts": [
+      "4a757f50ff702a9ac848de6d7c960b6388e71890",
+      "4a757f50ff702a9ac848de6d7c960b6388e71890"
+    ],
+    "packages/export-studio/src/svgRenderer.ts": [
+      "d3b6115240e8019d0ccc101fe49027a8eeb483ce",
+      "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
+    ],
+    "apps/web/src/components/SimulationStage.tsx": [
+      "e10193c1ff5ada665a283b63c39a91561b76c002",
+      "d6dd4dd818f3a06285af92322ddc55a7f4a0dc3e"
+    ]
+  },
+  "r1run": 47463528677,
+  "actualArtifact": 15908451536,
+  "archive": {
+    "sha": "96004a8f0663edcc0bf1fb1a836045952d6df16544364ee934f3dfa0b3c69298",
+    "archiveBytes": 6026555,
+    "crc": true,
+    "members": {
+      "01-true-resonant-initial-zero-current.png": {
+        "bytes": 461974,
+        "sha256": "c56fd4de670819742b2e91d68072912408571241afd580123cdb32e30b8bf86d",
+        "gitSha1": "99b84de8a09c9aaaf169959836b492b30af2102e",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "1024-direct-fullscreen-series-resonance.png": {
+        "bytes": 304527,
+        "sha256": "453541b22f5e868ab8f4bb104d4d8ced7f68d99b0786e00103d45d8661b19b7c",
+        "gitSha1": "3678fa838b2b50d311fc7b39facae8562c8c0f26",
+        "nativeSize": [
+          1024,
+          576
+        ]
+      },
+      "1024-ordinary-series-resonance.png": {
+        "bytes": 337451,
+        "sha256": "0e63adf03e863261c2af208133f9642c0c341087e4ce0617460b32865ddba0bb",
+        "gitSha1": "eb8f0f59360248a0c90e5ee26e334f3eff25ffe3",
+        "nativeSize": [
+          1024,
+          576
+        ]
+      },
+      "3840-direct-fullscreen-series-resonance.png": {
+        "bytes": 1821849,
+        "sha256": "a1a4ed433eab6b51c19cd69146991f64147f8a65c9fff90f9882962f87705d9a",
+        "gitSha1": "534bf75d60f0cda2a6ff52c7022130f5972a71cc",
+        "nativeSize": [
+          3840,
+          2160
+        ]
+      },
+      "3840-ordinary-series-resonance.png": {
+        "bytes": 2150396,
+        "sha256": "375c498f5fc6ac8bcb26da75fef82ea88e21a7874850458becddfc06e79cf0d5",
+        "gitSha1": "84127485d3b7af63c092948fb8da46e4434c557d",
+        "nativeSize": [
+          3840,
+          2160
+        ]
+      },
+      "actual-native-series-resonance.webm": {
+        "bytes": 289799,
+        "sha256": "78ce2f846f0864e3da9354ec90c86fbc522fb402adf1ab5c71a1ced03a6d86c0",
+        "gitSha1": "3a85b5d11d64b02508dce287bf6b9cf6734bf8eb"
+      },
+      "font.txt": {
+        "bytes": 17,
+        "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+        "gitSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+      },
+      "report.json": {
+        "bytes": 70993,
+        "sha256": "bdd560cd92ce997c765dda97b6b1af88155fa972a5f016bc3cd7daae3232033f",
+        "gitSha1": "1dddcc0956d238c4f9a0183d5f6c4d4bdb9e2224"
+      },
+      "stopped-actual-generated-series-beat-two.png": {
+        "bytes": 258264,
+        "sha256": "cfcdb239e0511d980598613cd7b8522b2c500764629c1096394272d84daf50a2",
+        "gitSha1": "601ff40f277765a1e6ef7c7694ecf343db3d9e2a",
+        "nativeSize": [
+          1024,
+          576
+        ]
+      },
+      "stopped-short-original-resonant-start-and-polarity-evolution.png": {
+        "bytes": 461974,
+        "sha256": "c56fd4de670819742b2e91d68072912408571241afd580123cdb32e30b8bf86d",
+        "gitSha1": "99b84de8a09c9aaaf169959836b492b30af2102e",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      }
+    }
+  },
+  "realResult": {
+    "status": "RED_PRESERVE_ACTUAL_PARTIAL",
+    "phases": {
+      "short-original-resonant-start-and-polarity-evolution": "RED_PRESERVE_NATIVE",
+      "independent-original-video-decoding": "NATIVE_ASSERTED_PENDING_VISUAL",
+      "ordinary-direct-1024": "NATIVE_ASSERTED_PENDING_VISUAL",
+      "actual-generated-series-beat-two": "RED_PRESERVE_NATIVE",
+      "ordinary-direct-3840": "NATIVE_ASSERTED_PENDING_VISUAL"
+    },
+    "red": [
+      {
+        "name": "short-original-resonant-start-and-polarity-evolution",
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 4.440892098500626e-16\n- 0\n\n    at motion (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-series-peak-native.mjs:221:77)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-series-peak-native.mjs:56:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-series-peak-native.mjs:414:4"
+      },
+      {
+        "name": "actual-generated-series-beat-two",
+        "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await beat.isVisible())\n\n    at file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-series-peak-native.mjs:371:59\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-series-peak-native.mjs:56:6)\n    at async views (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-series-peak-native.mjs:369:60)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-series-peak-native.mjs:429:3"
+      }
+    ],
+    "holds": [
+      {
+        "kind": "actual 4K primary classroom q smaller than accepted class minimum",
+        "mode": "3840 workbench",
+        "photo": "3840-ordinary-series-resonance.png",
+        "ink": {
+          "font": "11px sans-serif",
+          "height": 10,
+          "left": 743.7971387431568,
+          "right": 794.9216504619068
+        }
+      },
+      {
+        "kind": "actual 4K primary classroom q smaller than accepted class minimum",
+        "mode": "3840 direct",
+        "photo": "3840-direct-fullscreen-series-resonance.png",
+        "ink": {
+          "font": "11px sans-serif",
+          "height": 10,
+          "left": 582.5045107886905,
+          "right": 633.6290225074405
+        }
+      }
+    ],
+    "errors": [],
+    "network": [],
+    "video": {
+      "n": "actual-native-series-resonance.webm",
+      "bytes": 289799,
+      "sha": "78ce2f846f0864e3da9354ec90c86fbc522fb402adf1ab5c71a1ced03a6d86c0",
+      "stream": {
+        "codec_name": "vp9",
+        "width": 1280,
+        "height": 720,
+        "nb_read_frames": "42"
+      },
+      "duration": 1.68
+    },
+    "motion": {
+      "initial": {
+        "s": {
+          "t": 0,
+          "mode": "rlc-ac-resonance",
+          "inductanceH": 0.25,
+          "capacitanceF": 0.1,
+          "resistanceR": 2,
+          "initialChargeC": 0,
+          "driveVoltAmpUm": 10,
+          "driveOmega": 6.324555320336758,
+          "chargeQ": 0,
+          "currentI": 0,
+          "energyElectricJ": 0,
+          "energyMagneticJ": 0,
+          "initialEnergyJ": 0,
+          "totalEmEnergyJ": 0,
+          "jouleHeatJ": 0,
+          "sourceWorkJ": 0,
+          "energyResidualJ": 0,
+          "uCapV": 0,
+          "uResV": 0,
+          "uIndV": 10,
+          "uDriveV": 10,
+          "lossPowerW": 0,
+          "drivePowerW": 0,
+          "naturalPeriod": 0.9934588265796102,
+          "dampingRegime": 1,
+          "responseKind": 1,
+          "dampedPeriod": 1.282549830161864,
+          "impedanceR": 2,
+          "reactanceL": 1.5811388300841895,
+          "reactanceC": 1.5811388300841895,
+          "impedanceMag": 2,
+          "referenceCurrentPeak": 5,
+          "referencePhaseRad": 0
+        },
+        "reference": {
+          "xl": 1.5811388300841898,
+          "xc": 1.5811388300841893,
+          "dx": 4.440892098500626e-16,
+          "Z": 2,
+          "im": 5,
+          "phase": 2.220446049250313e-16,
+          "particularI": 5,
+          "particularQ": -1.7554167342883504e-16,
+          "transientI": -5,
+          "transientQ": 1.7554167342883504e-16
+        },
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "|Z|=2.000\\,\\Omega,\\;I_m=5.000\\,\\mathrm A",
+          "u_L+Ri+q/C=u_s",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ],
+        "appearance": {
+          "key": "real initial exact stock",
+          "stateT": 0,
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 1232,
+            "height": 672,
+            "scale": 0.6441774804001082,
+            "offsetX": -73.89999999999998,
+            "offsetY": -114.57664233576642,
+            "safe": {
+              "left": 30,
+              "right": 931,
+              "top": 28,
+              "bottom": 499
+            },
+            "automatic": true,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 49,
+            "y": 49,
+            "width": 1232,
+            "height": 672,
+            "back": [
+              1232,
+              672
+            ]
+          },
+          "overlays": [
+            {
+              "id": "right-control-panel",
+              "left": 947,
+              "right": 1219,
+              "top": 21,
+              "bottom": 659
+            },
+            {
+              "id": "floating-scope-dock",
+              "left": 410,
+              "right": 820,
+              "top": 513,
+              "bottom": 659
+            }
+          ],
+          "vectors": {
+            "start": {
+              "x": 589.5875912408759,
+              "y": 246.35766423357666
+            },
+            "up": {
+              "x": 589.5875912408759,
+              "y": 201.68369829683698
+            },
+            "down": {
+              "x": 589.5875912408759,
+              "y": 291.0316301703163
+            },
+            "horizontal": {
+              "x": 646.0961850300259,
+              "y": 246.35766423357666
+            },
+            "resultant": {
+              "x": 646.0961850300259,
+              "y": 246.35766423357666
+            },
+            "measuredUp": true,
+            "measuredDown": true,
+            "measuredR": true,
+            "measuredZ": true,
+            "measuredNet": false
+          },
+          "groups": {
+            "circuit": {
+              "left": 169.34063260340628,
+              "top": 98.82968369829682,
+              "right": 460.7603406326034,
+              "bottom": 340.90024330900246
+            },
+            "response": {
+              "left": 514.7846715328467,
+              "top": 83.24574209245739,
+              "right": 785.9452554744526,
+              "bottom": 327.39416058394164
+            },
+            "ledger": {
+              "left": 189.59975669099754,
+              "top": 352.3284671532847,
+              "right": 771.4002433090025,
+              "bottom": 364.79562043795625
+            },
+            "rail": {
+              "left": 210.3783454987834,
+              "top": 418.81995133819953,
+              "right": 750.6216545012167,
+              "bottom": 453.1046228710463
+            }
+          },
+          "circuitSource": {
+            "center": {
+              "x": 319.46593673965936,
+              "y": 296.22627737226276
+            },
+            "r": 23.895377128953783,
+            "stroke": "#fbbf24"
+          },
+          "selectedResponsePoint": {
+            "center": {
+              "x": 558.9021361592612,
+              "y": 100.90754257907541
+            },
+            "r": 4.67518248175179,
+            "stroke": "#fbbf24"
+          },
+          "railDot": {
+            "center": {
+              "x": 294.982915652467,
+              "y": 447.9099756690998
+            },
+            "r": 3.6362530413625223,
+            "stroke": "#fbbf24"
+          },
+          "coil": true,
+          "curve": 172,
+          "labels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 638.4172749391728,
+              "y": 66.62287104622868,
+              "at": {
+                "x": 638.4172749391728,
+                "y": 66.62287104622868
+              },
+              "left": 552.9172749391728,
+              "right": 714.9172749391728,
+              "top": 58.20099604622868,
+              "bottom": 73.20099604622868,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "Iₘ(ω) · 峰值标尺 5.00 A",
+              "x": 648.8065693430657,
+              "y": 115.44038929440387,
+              "at": {
+                "x": 648.8065693430657,
+                "y": 115.44038929440387
+              },
+              "left": 587.6132099680657,
+              "right": 710.9960224680657,
+              "top": 108.75288929440387,
+              "bottom": 121.75288929440387,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.58",
+              "x": 535.5632603406326,
+              "y": 215.1897810218978,
+              "at": {
+                "x": 535.5632603406326,
+                "y": 215.1897810218978
+              },
+              "left": 509.7058384656326,
+              "right": 561.7468540906326,
+              "top": 209.5022810218978,
+              "bottom": 221.5022810218978,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=1.58",
+              "x": 535.5632603406326,
+              "y": 279.6034063260341,
+              "at": {
+                "x": 535.5632603406326,
+                "y": 279.6034063260341
+              },
+              "left": 508.7097447156326,
+              "right": 562.7429478406326,
+              "top": 273.9159063260341,
+              "bottom": 285.9159063260341,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 702.8309002433091,
+              "y": 221.42335766423358,
+              "at": {
+                "x": 702.8309002433091,
+                "y": 221.42335766423358
+              },
+              "left": 677.1639080558091,
+              "right": 728.5271893058091,
+              "top": 215.73585766423358,
+              "bottom": 224.73585766423358,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=2.000 Ω",
+              "x": 702.8309002433091,
+              "y": 270.25304136253044,
+              "at": {
+                "x": 702.8309002433091,
+                "y": 270.25304136253044
+              },
+              "left": 672.3777752433091,
+              "right": 734.3133221183091,
+              "top": 264.56554136253044,
+              "bottom": 276.56554136253044,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "参考 Iₘ=5.000 A · 非瞬时电流",
+              "x": 641.5340632603406,
+              "y": 315.96593673965936,
+              "at": {
+                "x": 641.5340632603406,
+                "y": 315.96593673965936
+              },
+              "left": 563.1805476353406,
+              "right": 719.8875788853406,
+              "top": 308.27843673965936,
+              "bottom": 321.27843673965936,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 319.46593673965936,
+              "y": 54.15571776155713,
+              "at": {
+                "x": 319.46593673965936,
+                "y": 54.15571776155713
+              },
+              "left": 264.54747970840936,
+              "right": 375.38439377090936,
+              "top": 47.18696776155713,
+              "bottom": 59.18696776155713,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 293.09489051094897
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 319.46593673965936,
+              "y": 87.40145985401458,
+              "at": {
+                "x": 319.46593673965936,
+                "y": 87.40145985401458
+              },
+              "left": 295.93786056778436,
+              "right": 342.77086838028436,
+              "top": 82.43270985401458,
+              "bottom": 90.43270985401458,
+              "font": "11px sans-serif",
+              "color": "#fb7185",
+              "factor": 1,
+              "maxWidth": 158.03406326034067
+            },
+            {
+              "s": "u源=10.000 V",
+              "x": 319.46593673965936,
+              "y": 333.6277372262774,
+              "at": {
+                "x": 319.46593673965936,
+                "y": 333.6277372262774
+              },
+              "left": 285.67638595840936,
+              "right": 353.91857345840936,
+              "top": 327.6589872262774,
+              "bottom": 338.6589872262774,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 277.51094890510956
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 268.55839416058393,
+              "y": 161.1654501216545,
+              "at": {
+                "x": 268.55839416058393,
+                "y": 161.1654501216545
+              },
+              "left": 245.16459533245893,
+              "right": 292.61527892620893,
+              "top": 156.1967001216545,
+              "bottom": 164.1967001216545,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 132.0608272506083
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 277.90875912408757,
+              "y": 190.25547445255475,
+              "at": {
+                "x": 277.90875912408757,
+                "y": 190.25547445255475
+              },
+              "left": 252.37457943658757,
+              "right": 303.49909115533757,
+              "top": 185.28672445255475,
+              "bottom": 195.28672445255475,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 137.25547445255478
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 277.90875912408757,
+              "y": 219.34549878345499,
+              "at": {
+                "x": 277.90875912408757,
+                "y": 219.345498783455
+              },
+              "left": 248.70612240533757,
+              "right": 307.77448178033757,
+              "top": 214.376748783455,
+              "bottom": 222.376748783455,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 137.25547445255478
+            },
+            {
+              "s": "uL=10.000 V",
+              "x": 374.52919708029196,
+              "y": 239.08515815085158,
+              "at": {
+                "x": 374.52919708029196,
+                "y": 239.0851581508516
+              },
+              "left": 343.18080840841696,
+              "right": 406.54067168966696,
+              "top": 234.1164081508516,
+              "bottom": 242.1164081508516,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 116.47688564476887
+            },
+            {
+              "s": "ω=6.32 rad/s",
+              "x": 294.982915652467,
+              "y": 422.9756690997567,
+              "at": {
+                "x": 294.982915652467,
+                "y": 422.9756690997568
+              },
+              "left": 263.016851199342,
+              "right": 327.448980105592,
+              "top": 418.0069190997568,
+              "bottom": 426.0069190997568,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 204.7858880778589
+            }
+          ],
+          "qInk": {
+            "font": "11px sans-serif",
+            "height": 10,
+            "left": 252.37457943658757,
+            "right": 303.49909115533757
+          },
+          "groupHits": [],
+          "inkHits": []
+        },
+        "current": {
+          "arrow": null,
+          "physicalI": 0,
+          "physicalQ": 0,
+          "plateColors": [
+            "#94a3b8",
+            "#94a3b8"
+          ]
+        },
+        "original": "01-true-resonant-initial-zero-current.png"
+      }
+    }
+  },
+  "exactNativeViews": {
+    "1024": {
+      "workbench": {
+        "facts": {
+          "key": "1024 workbench",
+          "stateT": 0,
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 976,
+            "height": 528,
+            "scale": 0.5433747450170808,
+            "offsetX": -86.69999999999999,
+            "offsetY": -100.38686131386862,
+            "safe": {
+              "left": 30,
+              "right": 675,
+              "top": 28,
+              "bottom": 355
+            },
+            "automatic": true,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 49,
+            "y": 49,
+            "width": 976,
+            "height": 528,
+            "back": [
+              976,
+              528
+            ]
+          },
+          "overlays": [
+            {
+              "id": "right-control-panel",
+              "left": 691,
+              "right": 963,
+              "top": 21,
+              "bottom": 515
+            },
+            {
+              "id": "floating-scope-dock",
+              "left": 282,
+              "right": 692,
+              "top": 369,
+              "bottom": 515
+            }
+          ],
+          "vectors": {
+            "start": {
+              "x": 424.7992700729927,
+              "y": 180.13868613138686
+            },
+            "up": {
+              "x": 424.7992700729927,
+              "y": 150.53041362530413
+            },
+            "down": {
+              "x": 424.7992700729927,
+              "y": 209.7469586374696
+            },
+            "horizontal": {
+              "x": 462.2511015538579,
+              "y": 180.13868613138686
+            },
+            "resultant": {
+              "x": 462.2511015538579,
+              "y": 180.13868613138686
+            },
+            "measuredUp": true,
+            "measuredDown": true,
+            "measuredR": true,
+            "measuredZ": true,
+            "measuredNet": false
+          },
+          "groups": {
+            "circuit": {
+              "left": 146.27493917274936,
+              "top": 82.3625304136253,
+              "right": 339.4172749391727,
+              "bottom": 242.79805352798053
+            },
+            "response": {
+              "left": 375.2226277372263,
+              "top": 72.0340632603406,
+              "right": 554.9379562043796,
+              "bottom": 233.84671532846716
+            },
+            "ledger": {
+              "left": 159.70194647201944,
+              "top": 250.37226277372264,
+              "right": 545.2980535279805,
+              "bottom": 258.6350364963504
+            },
+            "rail": {
+              "left": 173.47323600973232,
+              "top": 294.4403892944039,
+              "right": 531.5267639902677,
+              "bottom": 317.16301703163015
+            }
+          },
+          "circuitSource": {
+            "center": {
+              "x": 245.77250608272504,
+              "y": 213.1897810218978
+            },
+            "r": 15.836982968369853,
+            "stroke": "#fbbf24"
+          },
+          "selectedResponsePoint": {
+            "center": {
+              "x": 404.462071506021,
+              "y": 83.73965936739658
+            },
+            "r": 3.0985401459853392,
+            "stroke": "#fbbf24"
+          },
+          "railDot": {
+            "center": {
+              "x": 229.54605416779427,
+              "y": 313.720194647202
+            },
+            "r": 2.409975669099765,
+            "stroke": "#fbbf24"
+          },
+          "coil": true,
+          "curve": 172,
+          "labels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 457.161800486618,
+              "y": 61.017031630170294,
+              "at": {
+                "x": 457.161800486618,
+                "y": 61.017031630170294
+              },
+              "left": 371.661800486618,
+              "right": 533.661800486618,
+              "top": 52.595156630170294,
+              "bottom": 67.5951566301703,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "Iₘ(ω) · 峰值标尺 5.00 A",
+              "x": 464.0474452554745,
+              "y": 102.47688564476883,
+              "at": {
+                "x": 464.0474452554745,
+                "y": 102.47688564476883
+              },
+              "left": 402.8540858804745,
+              "right": 526.2368983804745,
+              "top": 95.78938564476883,
+              "bottom": 108.78938564476883,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.58",
+              "x": 388.9939172749392,
+              "y": 159.4817518248175,
+              "at": {
+                "x": 388.9939172749392,
+                "y": 159.4817518248175
+              },
+              "left": 363.1364953999392,
+              "right": 415.1775110249392,
+              "top": 153.7942518248175,
+              "bottom": 165.7942518248175,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=1.58",
+              "x": 388.9939172749392,
+              "y": 202.1727493917275,
+              "at": {
+                "x": 388.9939172749392,
+                "y": 202.1727493917275
+              },
+              "left": 362.1404016499392,
+              "right": 416.1736047749392,
+              "top": 196.4852493917275,
+              "bottom": 208.4852493917275,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 499.852798053528,
+              "y": 163.61313868613138,
+              "at": {
+                "x": 499.852798053528,
+                "y": 163.61313868613138
+              },
+              "left": 474.185805866028,
+              "right": 525.549087116028,
+              "top": 157.92563868613138,
+              "bottom": 166.92563868613138,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=2.000 Ω",
+              "x": 499.852798053528,
+              "y": 195.9756690997567,
+              "at": {
+                "x": 499.852798053528,
+                "y": 195.9756690997567
+              },
+              "left": 469.399673053528,
+              "right": 531.335219928528,
+              "top": 190.2881690997567,
+              "bottom": 202.2881690997567,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "参考 Iₘ=5.000 A · 非瞬时电流",
+              "x": 459.22749391727496,
+              "y": 226.27250608272507,
+              "at": {
+                "x": 459.22749391727496,
+                "y": 226.27250608272507
+              },
+              "left": 380.87397829227496,
+              "right": 537.581009542275,
+              "top": 218.58500608272507,
+              "bottom": 231.58500608272507,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 245.77250608272504,
+              "y": 52.75425790754255,
+              "at": {
+                "x": 245.77250608272504,
+                "y": 52.75425790754255
+              },
+              "left": 190.85404905147504,
+              "right": 301.69096311397504,
+              "top": 45.78550790754255,
+              "bottom": 57.78550790754255,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 193.2408759124088
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 245.77250608272504,
+              "y": 74.78832116788318,
+              "at": {
+                "x": 245.77250608272504,
+                "y": 74.78832116788318
+              },
+              "left": 222.24442991085004,
+              "right": 269.07743772335004,
+              "top": 69.81957116788318,
+              "bottom": 77.81957116788318,
+              "font": "11px sans-serif",
+              "color": "#fb7185",
+              "factor": 1,
+              "maxWidth": 103.72749391727496
+            },
+            {
+              "s": "u源=10.000 V",
+              "x": 245.77250608272504,
+              "y": 237.97810218978103,
+              "at": {
+                "x": 245.77250608272504,
+                "y": 237.97810218978103
+              },
+              "left": 211.98295530147504,
+              "right": 280.22514280147504,
+              "top": 232.00935218978103,
+              "bottom": 243.00935218978103,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 182.91240875912413
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 212.03284671532845,
+              "y": 123.67639902676399,
+              "at": {
+                "x": 212.03284671532845,
+                "y": 123.67639902676399
+              },
+              "left": 188.63904788720345,
+              "right": 236.08973148095345,
+              "top": 118.70764902676399,
+              "bottom": 126.70764902676397,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 86.51338199513384
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 218.22992700729927,
+              "y": 142.95620437956202,
+              "at": {
+                "x": 218.22992700729927,
+                "y": 142.95620437956202
+              },
+              "left": 192.69574731979927,
+              "right": 243.82025903854927,
+              "top": 137.98745437956202,
+              "bottom": 147.98745437956202,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 89.95620437956207
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 218.22992700729927,
+              "y": 162.2360097323601,
+              "at": {
+                "x": 218.22992700729927,
+                "y": 162.2360097323601
+              },
+              "left": 189.02729028854927,
+              "right": 248.09564966354927,
+              "top": 157.2672597323601,
+              "bottom": 165.2672597323601,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 89.95620437956207
+            },
+            {
+              "s": "uL=10.000 V",
+              "x": 282.2664233576642,
+              "y": 175.31873479318733,
+              "at": {
+                "x": 282.2664233576642,
+                "y": 175.31873479318733
+              },
+              "left": 250.91803468578922,
+              "right": 314.2778979670392,
+              "top": 170.34998479318733,
+              "bottom": 178.34998479318733,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 76.18491484184915
+            },
+            {
+              "s": "ω=6.32 rad/s",
+              "x": 229.54605416779427,
+              "y": 297.1946472019465,
+              "at": {
+                "x": 229.54605416779427,
+                "y": 297.1946472019465
+              },
+              "left": 197.57998971466927,
+              "right": 262.0121186209193,
+              "top": 292.2258972019465,
+              "bottom": 300.2258972019465,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 134.71289537712897
+            }
+          ],
+          "qInk": {
+            "font": "11px sans-serif",
+            "height": 10,
+            "left": 192.69574731979927,
+            "right": 243.82025903854927
+          },
+          "groupHits": [],
+          "inkHits": []
+        },
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "|Z|=2.000\\,\\Omega,\\;I_m=5.000\\,\\mathrm A",
+          "u_L+Ri+q/C=u_s",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ],
+        "png": "1024-ordinary-series-resonance.png"
+      },
+      "direct": {
+        "facts": {
+          "key": "1024 direct",
+          "stateT": 0,
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 1024,
+            "height": 576,
+            "scale": 0.6142566684689557,
+            "offsetX": -114.30000000000001,
+            "offsetY": -35.8905109489051,
+            "safe": {
+              "left": 30,
+              "right": 663,
+              "top": 90,
+              "bottom": 483
+            },
+            "automatic": true,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 1,
+            "y": 1,
+            "width": 1024,
+            "height": 576,
+            "back": [
+              1024,
+              576
+            ]
+          },
+          "overlays": [
+            {
+              "id": "fullscreen-formula",
+              "left": 679,
+              "right": 999,
+              "top": 23,
+              "bottom": 289.328125
+            },
+            {
+              "id": "fullscreen-title",
+              "left": 67,
+              "right": 458.65625,
+              "top": 23,
+              "bottom": 75
+            },
+            {
+              "id": "fullscreen-controls",
+              "left": 329.96875,
+              "right": 692.03125,
+              "top": 497,
+              "bottom": 551
+            }
+          ],
+          "vectors": {
+            "start": {
+              "x": 435.66058394160586,
+              "y": 272.4890510948905
+            },
+            "up": {
+              "x": 435.66058394160586,
+              "y": 235.9756690997567
+            },
+            "down": {
+              "x": 435.66058394160586,
+              "y": 309.00243309002434
+            },
+            "horizontal": {
+              "x": 481.84676481376823,
+              "y": 272.4890510948905
+            },
+            "resultant": {
+              "x": 481.84676481376823,
+              "y": 272.4890510948905
+            },
+            "measuredUp": true,
+            "measuredDown": true,
+            "measuredR": true,
+            "measuredZ": true,
+            "measuredNet": false
+          },
+          "groups": {
+            "circuit": {
+              "left": 92.18004866180044,
+              "top": 151.90997566909977,
+              "right": 330.3661800486618,
+              "bottom": 349.7615571776156
+            },
+            "response": {
+              "left": 374.521897810219,
+              "top": 139.17274939172748,
+              "right": 596.1496350364964,
+              "bottom": 338.7226277372263
+            },
+            "ledger": {
+              "left": 108.7384428223844,
+              "top": 359.10218978102193,
+              "right": 584.2615571776156,
+              "bottom": 369.2919708029197
+            },
+            "rail": {
+              "left": 125.72141119221408,
+              "top": 413.44768856447695,
+              "right": 567.2785888077859,
+              "bottom": 441.4695863746959
+            }
+          },
+          "circuitSource": {
+            "center": {
+              "x": 214.88199513381994,
+              "y": 313.24817518248176
+            },
+            "r": 19.530413625304135,
+            "stroke": "#fbbf24"
+          },
+          "selectedResponsePoint": {
+            "center": {
+              "x": 410.5804344720894,
+              "y": 153.60827250608273
+            },
+            "r": 3.821167883211672,
+            "stroke": "#fbbf24"
+          },
+          "railDot": {
+            "center": {
+              "x": 194.87128234826926,
+              "y": 437.2238442822385
+            },
+            "r": 2.972019464720205,
+            "stroke": "#fbbf24"
+          },
+          "coil": true,
+          "curve": 172,
+          "labels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 475.57055961070563,
+              "y": 125.58637469586374,
+              "at": {
+                "x": 475.57055961070563,
+                "y": 125.58637469586375
+              },
+              "left": 390.07055961070563,
+              "right": 552.0705596107057,
+              "top": 117.16449969586375,
+              "bottom": 132.16449969586375,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "Iₘ(ω) · 峰值标尺 5.00 A",
+              "x": 484.06204379562047,
+              "y": 170.4184914841849,
+              "at": {
+                "x": 484.06204379562047,
+                "y": 170.4184914841849
+              },
+              "left": 422.86868442062047,
+              "right": 546.2514969206204,
+              "top": 163.7309914841849,
+              "bottom": 176.7309914841849,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.58",
+              "x": 391.5048661800487,
+              "y": 247.01459854014598,
+              "at": {
+                "x": 391.5048661800487,
+                "y": 247.01459854014598
+              },
+              "left": 365.6474443050487,
+              "right": 417.6884599300487,
+              "top": 241.32709854014598,
+              "bottom": 253.32709854014598,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=1.58",
+              "x": 391.5048661800487,
+              "y": 299.661800486618,
+              "at": {
+                "x": 391.5048661800487,
+                "y": 299.661800486618
+              },
+              "left": 364.6513505550487,
+              "right": 418.6845536800487,
+              "top": 293.974300486618,
+              "bottom": 305.974300486618,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 528.2177615571777,
+              "y": 252.1094890510949,
+              "at": {
+                "x": 528.2177615571777,
+                "y": 252.1094890510949
+              },
+              "left": 502.5507693696777,
+              "right": 553.9140506196777,
+              "top": 246.4219890510949,
+              "bottom": 255.4219890510949,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=2.000 Ω",
+              "x": 528.2177615571777,
+              "y": 292.01946472019466,
+              "at": {
+                "x": 528.2177615571777,
+                "y": 292.01946472019466
+              },
+              "left": 497.7646365571777,
+              "right": 559.7001834321777,
+              "top": 286.33196472019466,
+              "bottom": 298.33196472019466,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "参考 Iₘ=5.000 A · 非瞬时电流",
+              "x": 478.11800486618006,
+              "y": 329.38199513381994,
+              "at": {
+                "x": 478.11800486618006,
+                "y": 329.38199513381994
+              },
+              "left": 399.76448924118006,
+              "right": 556.4715204911801,
+              "top": 321.69449513381994,
+              "bottom": 334.69449513381994,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 214.88199513381994,
+              "y": 115.39659367396592,
+              "at": {
+                "x": 214.88199513381994,
+                "y": 115.39659367396592
+              },
+              "left": 159.96353810256994,
+              "right": 270.80045216506994,
+              "top": 108.42784367396592,
+              "bottom": 120.42784367396592,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 239.00729927007305
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 214.88199513381994,
+              "y": 142.56934306569343,
+              "at": {
+                "x": 214.88199513381994,
+                "y": 142.56934306569343
+              },
+              "left": 191.35391896194494,
+              "right": 238.18692677444494,
+              "top": 137.60059306569343,
+              "bottom": 145.60059306569343,
+              "font": "11px sans-serif",
+              "color": "#fb7185",
+              "factor": 1,
+              "maxWidth": 128.61800486618006
+            },
+            {
+              "s": "u源=10.000 V",
+              "x": 214.88199513381994,
+              "y": 343.8175182481752,
+              "at": {
+                "x": 214.88199513381994,
+                "y": 343.8175182481752
+              },
+              "left": 181.09244435256994,
+              "right": 249.33463185256994,
+              "top": 337.8487682481752,
+              "bottom": 348.8487682481752,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 226.2700729927008
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 173.2737226277372,
+              "y": 202.8588807785888,
+              "at": {
+                "x": 173.2737226277372,
+                "y": 202.8588807785888
+              },
+              "left": 149.8799237996122,
+              "right": 197.3306073933622,
+              "top": 197.8901307785888,
+              "bottom": 205.8901307785888,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 107.38929440389296
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 180.91605839416056,
+              "y": 226.63503649635038,
+              "at": {
+                "x": 180.91605839416056,
+                "y": 226.63503649635038
+              },
+              "left": 155.38187870666056,
+              "right": 206.50639042541056,
+              "top": 221.66628649635038,
+              "bottom": 231.66628649635038,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 111.6350364963504
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 180.91605839416056,
+              "y": 250.41119221411194,
+              "at": {
+                "x": 180.91605839416056,
+                "y": 250.41119221411196
+              },
+              "left": 151.71342167541056,
+              "right": 210.78178105041056,
+              "top": 245.44244221411196,
+              "bottom": 253.44244221411196,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 111.6350364963504
+            },
+            {
+              "s": "uL=10.000 V",
+              "x": 259.8868613138686,
+              "y": 266.54501216545015,
+              "at": {
+                "x": 259.8868613138686,
+                "y": 266.54501216545015
+              },
+              "left": 228.53847264199362,
+              "right": 291.8983359232436,
+              "top": 261.57626216545015,
+              "bottom": 269.57626216545015,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 94.65206812652069
+            },
+            {
+              "s": "ω=6.32 rad/s",
+              "x": 194.87128234826926,
+              "y": 416.8442822384429,
+              "at": {
+                "x": 194.87128234826926,
+                "y": 416.8442822384429
+              },
+              "left": 162.90521789514426,
+              "right": 227.33734680139426,
+              "top": 411.8755322384429,
+              "bottom": 419.8755322384429,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 166.82968369829686
+            }
+          ],
+          "qInk": {
+            "font": "11px sans-serif",
+            "height": 10,
+            "left": 155.38187870666056,
+            "right": 206.50639042541056
+          },
+          "groupHits": [],
+          "inkHits": []
+        },
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "u_L+Ri+q/C=u_s",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "|Z|=2.000\\,\\Omega,\\;I_m=5.000\\,\\mathrm A",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ],
+        "png": "1024-direct-fullscreen-series-resonance.png"
+      }
+    },
+    "3840": {
+      "workbench": {
+        "facts": {
+          "key": "3840 workbench",
+          "stateT": 0,
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 3744,
+            "height": 2044,
+            "scale": 0.8186417841350787,
+            "offsetX": -132.36249999999995,
+            "offsetY": -309.3716925182482,
+            "safe": {
+              "left": 30,
+              "right": 3074.875,
+              "top": 28,
+              "bottom": 1722.546875
+            },
+            "automatic": true,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 97,
+            "y": 116.1875,
+            "width": 3744,
+            "height": 2044,
+            "back": [
+              3744,
+              2044
+            ]
+          },
+          "overlays": [
+            {
+              "id": "right-control-panel",
+              "left": 3090.875,
+              "right": 3731,
+              "top": 21,
+              "bottom": 1782.8125
+            },
+            {
+              "id": "floating-scope-dock",
+              "left": 1275.8046875,
+              "right": 2466.1953125,
+              "top": 1736.546875,
+              "bottom": 2031.8125
+            }
+          ],
+          "vectors": {
+            "start": {
+              "x": 1974.1100593065694,
+              "y": 809.0106067518248
+            },
+            "up": {
+              "x": 1974.1100593065694,
+              "y": 636.325653892944
+            },
+            "down": {
+              "x": 1974.1100593065694,
+              "y": 981.6955596107056
+            },
+            "horizontal": {
+              "x": 2192.5411667757166,
+              "y": 809.0106067518248
+            },
+            "resultant": {
+              "x": 2192.5411667757166,
+              "y": 809.0106067518248
+            },
+            "measuredUp": true,
+            "measuredDown": true,
+            "measuredR": true,
+            "measuredZ": true,
+            "measuredNet": false
+          },
+          "groups": {
+            "circuit": {
+              "left": 349.66672369221374,
+              "top": 238.74866940389285,
+              "right": 1476.1348464111923,
+              "bottom": 1174.4601581508516
+            },
+            "response": {
+              "left": 1684.9631614963505,
+              "top": 178.50973236009713,
+              "right": 2733.1206660583944,
+              "bottom": 1122.2530793795622
+            },
+            "ledger": {
+              "left": 427.97734184914816,
+              "top": 1218.6353786496352,
+              "right": 2676.897658150852,
+              "bottom": 1266.8265282846714
+            },
+            "rail": {
+              "left": 508.29592457420904,
+              "top": 1475.65484336983,
+              "right": 2596.579075425791,
+              "bottom": 1608.1805048661802
+            }
+          },
+          "circuitSource": {
+            "center": {
+              "x": 929.9684838807784,
+              "y": 1001.7752052919708
+            },
+            "r": 92.36637013381994,
+            "stroke": "#fbbf24"
+          },
+          "selectedResponsePoint": {
+            "center": {
+              "x": 1855.4969867236373,
+              "y": 246.78052767639895
+            },
+            "r": 18.071681113138766,
+            "stroke": "#fbbf24"
+          },
+          "railDot": {
+            "center": {
+              "x": 835.3306057870443,
+              "y": 1588.100859184915
+            },
+            "r": 14.055751976885631,
+            "stroke": "#fbbf24"
+          },
+          "coil": true,
+          "curve": 172,
+          "labels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 2162.8587287104624,
+              "y": 114.25486618004845,
+              "at": {
+                "x": 2162.8587287104624,
+                "y": 114.25486618004845
+              },
+              "left": 2077.3587287104624,
+              "right": 2239.3587287104624,
+              "top": 105.83299118004845,
+              "bottom": 120.83299118004845,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "Iₘ(ω) · 峰值标尺 5.00 A",
+              "x": 2203.018020072993,
+              "y": 198.58937804136235,
+              "at": {
+                "x": 2203.018020072993,
+                "y": 198.58937804136235
+              },
+              "left": 2141.824660697993,
+              "right": 2265.207473197993,
+              "top": 191.90187804136235,
+              "bottom": 204.90187804136235,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.58",
+              "x": 1765.2817442214114,
+              "y": 688.5327326642335,
+              "at": {
+                "x": 1765.2817442214114,
+                "y": 688.5327326642335
+              },
+              "left": 1739.4243223464114,
+              "right": 1791.4653379714114,
+              "top": 682.8452326642335,
+              "bottom": 694.8452326642335,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=1.58",
+              "x": 1765.2817442214114,
+              "y": 937.5203391119221,
+              "at": {
+                "x": 1765.2817442214114,
+                "y": 937.5203391119221
+              },
+              "left": 1738.4282285964114,
+              "right": 1792.4614317214114,
+              "top": 931.8328391119221,
+              "bottom": 943.8328391119221,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 2411.8463351581513,
+              "y": 712.6283074817518,
+              "at": {
+                "x": 2411.8463351581513,
+                "y": 712.6283074817518
+              },
+              "left": 2386.1793429706513,
+              "right": 2437.5426242206513,
+              "top": 706.9408074817518,
+              "bottom": 715.9408074817518,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=2.000 Ω",
+              "x": 2411.8463351581513,
+              "y": 901.3769768856448,
+              "at": {
+                "x": 2411.8463351581513,
+                "y": 901.3769768856448
+              },
+              "left": 2381.3932101581513,
+              "right": 2443.3287570331513,
+              "top": 895.6894768856448,
+              "bottom": 907.6894768856448,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "参考 Iₘ=5.000 A · 非瞬时电流",
+              "x": 2174.9065161192216,
+              "y": 1078.0778588807786,
+              "at": {
+                "x": 2174.9065161192216,
+                "y": 1078.0778588807786
+              },
+              "left": 2096.5530004942216,
+              "right": 2253.2600317442216,
+              "top": 1070.3903588807786,
+              "bottom": 1083.3903588807786,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 929.9684838807784,
+              "y": 66.06371654501197,
+              "at": {
+                "x": 929.9684838807784,
+                "y": 66.06371654501197
+              },
+              "left": 875.0500268495284,
+              "right": 985.8869409120284,
+              "top": 59.09496654501197,
+              "bottom": 71.09496654501197,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 1141.539803832117
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 929.9684838807784,
+              "y": 194.57344890510933,
+              "at": {
+                "x": 929.9684838807784,
+                "y": 194.57344890510933
+              },
+              "left": 906.4404077089034,
+              "right": 953.2734155214034,
+              "top": 189.60469890510933,
+              "bottom": 197.60469890510933,
+              "font": "11px sans-serif",
+              "color": "#fb7185",
+              "factor": 1,
+              "maxWidth": 619.4690161192216
+            },
+            {
+              "s": "u源=10.000 V",
+              "x": 929.9684838807784,
+              "y": 1146.3486541970804,
+              "at": {
+                "x": 929.9684838807784,
+                "y": 1146.3486541970804
+              },
+              "left": 896.1789330995284,
+              "right": 964.4211205995284,
+              "top": 1140.3799041970804,
+              "bottom": 1151.3799041970804,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 1081.3008667883214
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 733.1879562043794,
+              "y": 479.70441757907537,
+              "at": {
+                "x": 733.1879562043794,
+                "y": 479.70441757907537
+              },
+              "left": 709.7941573762544,
+              "right": 757.2448409700044,
+              "top": 474.73566757907537,
+              "bottom": 482.73566757907537,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 519.0707877128955
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 769.3313184306568,
+              "y": 592.1504333941605,
+              "at": {
+                "x": 769.3313184306568,
+                "y": 592.1504333941605
+              },
+              "left": 743.7971387431568,
+              "right": 794.9216504619068,
+              "top": 587.1816833941605,
+              "bottom": 597.1816833941605,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 539.1504333941607
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 769.3313184306568,
+              "y": 704.5964492092457,
+              "at": {
+                "x": 769.3313184306568,
+                "y": 704.5964492092457
+              },
+              "left": 740.1286817119068,
+              "right": 799.1970410869068,
+              "top": 699.6276992092457,
+              "bottom": 707.6276992092457,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 539.1504333941607
+            },
+            {
+              "s": "uL=10.000 V",
+              "x": 1142.8127281021898,
+              "y": 780.8991027980535,
+              "at": {
+                "x": 1142.8127281021898,
+                "y": 780.8991027980535
+              },
+              "left": 1111.4643394303148,
+              "right": 1174.8242027115648,
+              "top": 775.9303527980535,
+              "bottom": 783.9303527980535,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 458.8318506690998
+            },
+            {
+              "s": "ω=6.32 rad/s",
+              "x": 835.3306057870443,
+              "y": 1491.718559914842,
+              "at": {
+                "x": 835.3306057870443,
+                "y": 1491.718559914842
+              },
+              "left": 803.3645413339193,
+              "right": 867.7966702401693,
+              "top": 1486.749809914842,
+              "bottom": 1494.749809914842,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 800.1858272506084
+            }
+          ],
+          "qInk": {
+            "font": "11px sans-serif",
+            "height": 10,
+            "left": 743.7971387431568,
+            "right": 794.9216504619068
+          },
+          "groupHits": [],
+          "inkHits": []
+        },
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "|Z|=2.000\\,\\Omega,\\;I_m=5.000\\,\\mathrm A",
+          "u_L+Ri+q/C=u_s",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ],
+        "png": "3840-ordinary-series-resonance.png"
+      },
+      "direct": {
+        "facts": {
+          "key": "3840 direct",
+          "stateT": 0,
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 3840,
+            "height": 2160,
+            "scale": 0.8745477920463454,
+            "offsetX": -235.8984375,
+            "offsetY": -204.5505580357143,
+            "safe": {
+              "left": 30,
+              "right": 2954.203125,
+              "top": 90,
+              "bottom": 2028.125
+            },
+            "automatic": true,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 1,
+            "y": 1,
+            "width": 3840,
+            "height": 2160,
+            "back": [
+              3840,
+              2160
+            ]
+          },
+          "overlays": [
+            {
+              "id": "fullscreen-formula",
+              "left": 2970.203125,
+              "right": 3815,
+              "top": 23,
+              "bottom": 528.5625
+            },
+            {
+              "id": "fullscreen-title",
+              "left": 67,
+              "right": 837.546875,
+              "top": 23,
+              "bottom": 120.65625
+            },
+            {
+              "id": "fullscreen-controls",
+              "left": 1579.9375,
+              "right": 2258.0625,
+              "top": 2042.125,
+              "bottom": 2135
+            }
+          ],
+          "vectors": {
+            "start": {
+              "x": 1968.1354166666667,
+              "y": 984.2571800595238
+            },
+            "up": {
+              "x": 1968.1354166666667,
+              "y": 789.3099826388889
+            },
+            "down": {
+              "x": 1968.1354166666667,
+              "y": 1179.2043774801587
+            },
+            "horizontal": {
+              "x": 2214.72628359295,
+              "y": 984.2571800595238
+            },
+            "resultant": {
+              "x": 2214.72628359295,
+              "y": 984.2571800595238
+            },
+            "measuredUp": true,
+            "measuredDown": true,
+            "measuredR": true,
+            "measuredZ": true,
+            "measuredNet": false
+          },
+          "groups": {
+            "circuit": {
+              "left": 134.2716641865079,
+              "top": 340.4780629960318,
+              "right": 1405.9621031746033,
+              "bottom": 1396.819853670635
+            },
+            "response": {
+              "left": 1641.7122023809525,
+              "top": 272.4732266865078,
+              "right": 2824.9963541666666,
+              "bottom": 1337.8823288690476
+            },
+            "ledger": {
+              "left": 222.6779513888889,
+              "top": 1446.6900669642857,
+              "right": 2761.5251736111113,
+              "bottom": 1501.0939360119046
+            },
+            "rail": {
+              "left": 313.351066468254,
+              "top": 1736.844035218254,
+              "right": 2670.852058531746,
+              "bottom": 1886.4546750992063
+            }
+          },
+          "circuitSource": {
+            "center": {
+              "x": 789.3849206349206,
+              "y": 1201.87265625
+            },
+            "r": 104.27408234126983,
+            "stroke": "#fbbf24"
+          },
+          "selectedResponsePoint": {
+            "center": {
+              "x": 1834.2309525273422,
+              "y": 349.5453745039682
+            },
+            "r": 20.401450892857156,
+            "stroke": "#fbbf24"
+          },
+          "railDot": {
+            "center": {
+              "x": 682.5464914679849,
+              "y": 1863.7863963293653
+            },
+            "r": 15.867795138888937,
+            "stroke": "#fbbf24"
+          },
+          "coil": true,
+          "curve": 172,
+          "labels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 2181.2172371031747,
+              "y": 199.93473462301586,
+              "at": {
+                "x": 2181.2172371031747,
+                "y": 199.93473462301586
+              },
+              "left": 2095.7172371031747,
+              "right": 2257.7172371031747,
+              "top": 191.51285962301586,
+              "bottom": 206.51285962301586,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "Iₘ(ω) · 峰值标尺 5.00 A",
+              "x": 2226.553794642857,
+              "y": 295.14150545634914,
+              "at": {
+                "x": 2226.553794642857,
+                "y": 295.14150545634914
+              },
+              "left": 2165.360435267857,
+              "right": 2288.743247767857,
+              "top": 288.45400545634914,
+              "bottom": 301.45400545634914,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.58",
+              "x": 1732.3853174603175,
+              "y": 848.2475074404762,
+              "at": {
+                "x": 1732.3853174603175,
+                "y": 848.2475074404762
+              },
+              "left": 1706.5278955853175,
+              "right": 1758.5689112103175,
+              "top": 842.5600074404762,
+              "bottom": 854.5600074404762,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=1.58",
+              "x": 1732.3853174603175,
+              "y": 1129.334164186508,
+              "at": {
+                "x": 1732.3853174603175,
+                "y": 1129.334164186508
+              },
+              "left": 1705.5318018353175,
+              "right": 1759.5650049603175,
+              "top": 1123.646664186508,
+              "bottom": 1135.646664186508,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 2462.3038938492064,
+              "y": 875.4494419642857,
+              "at": {
+                "x": 2462.303893849206,
+                "y": 875.4494419642857
+              },
+              "left": 2436.636901661706,
+              "right": 2488.000182911706,
+              "top": 869.7619419642857,
+              "bottom": 878.7619419642857,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=2.000 Ω",
+              "x": 2462.3038938492064,
+              "y": 1088.5312624007936,
+              "at": {
+                "x": 2462.303893849206,
+                "y": 1088.5312624007936
+              },
+              "left": 2431.850768849206,
+              "right": 2493.786315724206,
+              "top": 1082.8437624007936,
+              "bottom": 1094.8437624007936,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "参考 Iₘ=5.000 A · 非瞬时电流",
+              "x": 2194.8182043650795,
+              "y": 1288.0121155753968,
+              "at": {
+                "x": 2194.8182043650795,
+                "y": 1288.0121155753968
+              },
+              "left": 2116.4646887400795,
+              "right": 2273.1717199900795,
+              "top": 1280.3246155753968,
+              "bottom": 1293.3246155753968,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 789.3849206349206,
+              "y": 145.53086557539677,
+              "at": {
+                "x": 789.3849206349206,
+                "y": 145.53086557539677
+              },
+              "left": 734.4664636036706,
+              "right": 845.3033776661706,
+              "top": 138.56211557539677,
+              "bottom": 150.56211557539677,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 1289.0918898809525
+            },
+            {
+              "s": "R=2.00 Ω",
+              "x": 789.3849206349206,
+              "y": 290.6078497023809,
+              "at": {
+                "x": 789.3849206349206,
+                "y": 290.6078497023809
+              },
+              "left": 765.8568444630456,
+              "right": 812.6898522755456,
+              "top": 285.6390997023809,
+              "bottom": 293.6390997023809,
+              "font": "11px sans-serif",
+              "color": "#fb7185",
+              "factor": 1,
+              "maxWidth": 699.7166418650794
+            },
+            {
+              "s": "u源=10.000 V",
+              "x": 789.3849206349206,
+              "y": 1365.0842633928573,
+              "at": {
+                "x": 789.3849206349206,
+                "y": 1365.0842633928573
+              },
+              "left": 755.5953698536706,
+              "right": 823.8375573536706,
+              "top": 1359.1155133928573,
+              "bottom": 1370.1155133928573,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 1221.0870535714287
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 567.2357886904762,
+              "y": 612.497408234127,
+              "at": {
+                "x": 567.2357886904762,
+                "y": 612.497408234127
+              },
+              "left": 543.8419898623512,
+              "right": 591.2926734561012,
+              "top": 607.528658234127,
+              "bottom": 615.528658234127,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 586.375248015873
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 608.0386904761905,
+              "y": 739.4397693452381,
+              "at": {
+                "x": 608.0386904761905,
+                "y": 739.4397693452381
+              },
+              "left": 582.5045107886905,
+              "right": 633.6290225074405,
+              "top": 734.4710193452381,
+              "bottom": 744.4710193452381,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 609.0435267857143
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 608.0386904761905,
+              "y": 866.3821304563492,
+              "at": {
+                "x": 608.0386904761905,
+                "y": 866.3821304563492
+              },
+              "left": 578.8360537574405,
+              "right": 637.9044131324405,
+              "top": 861.4133804563492,
+              "bottom": 869.4133804563492,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 609.0435267857143
+            },
+            {
+              "s": "uL=10.000 V",
+              "x": 1029.668675595238,
+              "y": 952.521589781746,
+              "at": {
+                "x": 1029.668675595238,
+                "y": 952.521589781746
+              },
+              "left": 998.320286923363,
+              "right": 1061.680150204613,
+              "top": 947.552839781746,
+              "bottom": 955.552839781746,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 518.3704117063492
+            },
+            {
+              "s": "ω=6.32 rad/s",
+              "x": 682.5464914679849,
+              "y": 1754.9786582341271,
+              "at": {
+                "x": 682.5464914679849,
+                "y": 1754.9786582341271
+              },
+              "left": 650.5804270148599,
+              "right": 715.0125559211099,
+              "top": 1750.0099082341271,
+              "bottom": 1758.0099082341271,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 903.7311507936508
+            }
+          ],
+          "qInk": {
+            "font": "11px sans-serif",
+            "height": 10,
+            "left": 582.5045107886905,
+            "right": 633.6290225074405
+          },
+          "groupHits": [],
+          "inkHits": []
+        },
+        "formula": [
+          "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+          "u_L+Ri+q/C=u_s",
+          "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+          "|Z|=2.000\\,\\Omega,\\;I_m=5.000\\,\\mathrm A",
+          "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+          "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+        ],
+        "png": "3840-direct-fullscreen-series-resonance.png"
+      }
+    }
+  },
+  "nativePixelIndependentOriginals": [
+    {
+      "view": "1024:workbench",
+      "nativePageBrightOmegaLabelBox": [
+        486,
+        179,
+        529,
+        188
+      ],
+      "goldPixels": 96,
+      "predictedNominalLabelCenter": [
+        508.22749391727496,
+        185.07055961070557
+      ],
+      "nativePeakPage": [
+        453.462071506021,
+        132.7396593673966
+      ],
+      "actualLabelCenterXMinusPeakX": 54.037928493978995
+    },
+    {
+      "view": "1024:direct",
+      "nativePageBrightOmegaLabelBox": [
+        457,
+        213,
+        500,
+        222
+      ],
+      "goldPixels": 95,
+      "predictedNominalLabelCenter": [
+        479.11800486618006,
+        219.1435523114355
+      ],
+      "nativePeakPage": [
+        411.5804344720894,
+        154.60827250608273
+      ],
+      "actualLabelCenterXMinusPeakX": 66.9195655279106
+    },
+    {
+      "view": "3840:workbench",
+      "nativePageBrightOmegaLabelBox": [
+        2250,
+        662,
+        2293,
+        671
+      ],
+      "goldPixels": 95,
+      "predictedNominalLabelCenter": [
+        2271.9065161192216,
+        668.17864203163
+      ],
+      "nativePeakPage": [
+        1952.4969867236373,
+        362.96802767639895
+      ],
+      "actualLabelCenterXMinusPeakX": 319.0030132763627
+    },
+    {
+      "view": "3840:direct",
+      "nativePageBrightOmegaLabelBox": [
+        2174,
+        689,
+        2217,
+        698
+      ],
+      "goldPixels": 106,
+      "predictedNominalLabelCenter": [
+        2195.8182043650795,
+        695.1032118055555
+      ],
+      "nativePeakPage": [
+        1835.2309525273422,
+        350.5453745039682
+      ],
+      "actualLabelCenterXMinusPeakX": 360.2690474726578
+    }
+  ],
+  "oldReactiveActual": {
+    "earlyNetReactiveV": 10,
+    "lateN": 60,
+    "lateMaxActualReactiveVoltageSumAbsV": 4.864374796298421e-7,
+    "lateMaxActualSourceMinusResistanceDropAbsV": 4.864374796298421e-7,
+    "maxAbsInductorVObserved": 7.899158973599222,
+    "maxAbsCapacitorVObserved": 7.89915895664233,
+    "lastDampedFreeReference": 1.282549830161864,
+    "drivePeriod": 0.99345882657961,
+    "lastMeasuredChargePeriod": 0.9934588115247869
+  },
+  "probeRootCause": "The probe first used independent sqrt(40), one representable value above actual state 1/sqrt(L*C), then incorrectly required bitwise-zero theoretical reactance. No actual Play had happened before the assertion; the native 42 frames preserve an original paused startup but no motion evidence. The instantaneous visibility probe after generated HUD insertion did not reach a visible second button. The captured true first slide does not qualify the second."
+}
