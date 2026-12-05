@@ -36,7 +36,7 @@ const paramSchema: readonly ParamFieldSpec<ShmResonanceParams>[] = [
   { key: 'initialAngleDeg', kind: 'number', label: '初始摆角 θ₀', unit: '°', min: 0, max: 90, step: 1, defaultValue: 20 },
   { key: 'dampingGamma', kind: 'number', label: '阻尼系数 γ', unit: 's⁻¹', min: 0, max: 1.2, step: 0.05, defaultValue: 0.45 },
   { key: 'driveAccelAmp', kind: 'number', label: '受迫驱动幅值 F₀/mL', unit: 's⁻²', min: 0, max: 3, step: 0.1, defaultValue: 0.8 },
-  { key: 'driveOmega', kind: 'number', label: '驱动角频率 ωd', unit: 'rad/s', min: 0.5, max: 8, step: 0.05, defaultValue: 3.06 }
+  { key: 'driveOmega', kind: 'number', label: '驱动角频率 ωd', unit: 'rad/s', min: 0.5, max: 8, step: 0.005, defaultValue: 3.06 }
 ];
 
 const shmChannels: readonly TelemetryChannelSpec[] = [
@@ -47,6 +47,11 @@ const shmChannels: readonly TelemetryChannelSpec[] = [
     { key: 'heatLostJ', label: '累计耗散 Q', unit: 'J', color: '#fb923c' },
     { key: 'driveWorkJ', label: '外驱有符号功 W', unit: 'J', color: '#a78bfa' }
   ];
+
+const forcedPeakStock=shmResonancePresets.find(q=>q.id==='forced-resonance-peak')?.params;
+function isExactForcedPeakStock(p:ShmResonanceParams):boolean{
+  return !!forcedPeakStock&&Object.entries(forcedPeakStock).every(([key,value])=>p[key as keyof ShmResonanceParams]===value);
+}
 
 export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams, ShmResonanceState>({
   meta: {
@@ -159,6 +164,30 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const L = params.lengthL;
     const bx = L * Math.sin(state.theta);
     const by = -L * Math.cos(state.theta);
+    if(isExactForcedPeakStock(params)){
+      // The physical rod and its angular dimension share the same rays.
+      // The DiagramIR arc takes radians, not degrees; keep tiny angles tiny.
+      const theta=Math.atan2(Math.sin(state.theta),Math.cos(state.theta)),degrees=radToDeg(theta);
+      const shown=degrees!==0&&Math.abs(degrees)<.0005?degrees.toExponential(2):degrees.toFixed(3);
+      const amp=computeLinearResponseAmplitude(params,params.driveOmega);
+      const geometry:DiagramPrimitive[]=[
+        {kind:'line',x1:-.6,y1:0,x2:.6,y2:0,strokeWidth:2},
+        {kind:'line',x1:0,y1:0,x2:0,y2:-L-.2,dashed:true},
+        {kind:'line',x1:0,y1:0,x2:bx,y2:by},{kind:'circle',cx:bx,cy:by,r:.1}
+      ];
+      if(theta!==0)geometry.push({kind:'arc',cx:0,cy:0,r:Math.min(.35,.35*L),
+        startAngle:-Math.PI/2,endAngle:-Math.PI/2+theta});
+      const caption=(i:number,text:string,fontSize=14):DiagramPrimitive=>({
+        kind:'mathLabel',x:1.22,y:.26-i*.25,text,align:'start',fontSize
+      });
+      return {width:780,height:440,viewBox:{minX:-1.8,minY:-2.2,maxX:3.3,maxY:1.2},
+        title:'受迫单摆 · 实际角度与线性参考',primitives:[...geometry,
+          caption(0,'实际摆角 θ = '+shown+'°',15),
+          caption(1,'L = '+L.toFixed(1)+' m；ω₀ = '+computeNaturalOmega(params).toFixed(3)+' rad/s'),
+          caption(2,'驱动 ωd = '+params.driveOmega.toFixed(3)+' rad/s'),
+          caption(3,amp===null?'线性特解没有有限幅值':'线性特解 A = '+amp.toFixed(3)+' rad（非实测）')
+        ]};
+    }
     const dampedStock=shmResonancePresets.find(p=>p.id==='damped-phase-spiral')?.params;
     const dampedWorksheet=!!dampedStock&&Object.entries(dampedStock).every(([key,value])=>
       params[key as keyof ShmResonanceParams]===value);
@@ -364,6 +393,22 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
         followReceipt={status, painted:Boolean(referenceVisible), rect:{left:origin.x,top:origin.y,
           right:origin.x+u*cardW,bottom:origin.y+u*cardH}, ...(placed?{worldLeft:placed.worldLeft,clearance:placed.clearance}:{})};
       }
+    }
+    // This opt-in is absent in fullscreen, Story, tools, manual views and the
+    // standalone host. Only the exact ordinary Ground theory card moves.
+    if(viewport.m11ForcedGroundTheoryCard===true&&isExactForcedPeakStock(params)&&
+       activeLayers.has('resonanceCurve')&&u>0&&u<1&&viewport.width>=900&&viewport.height>=460){
+      // Leave the entire true/linear rod sweep and the outer bob + halo clear,
+      // including motion outside the observed transient, not just the t=0 pose.
+      const rigLeft=pivotX-m.len(L)-Math.max(4,m.len(.08))-12;
+      const roomRight=Math.min(viewport.width-18,rigLeft-16);
+      const x=Math.min(Math.max(18,origin.x),roomRight-cardW);
+      const y=Math.max(86,Math.min(origin.y,viewport.height-cardH-28));
+      if(x>=18&&y+cardH<=viewport.height-28){origin={x,y};u=1;}
+    }
+    const forcedStoryCard=viewport.m11ForcedStoryTheoryCard;
+    if(forcedStoryCard&&isExactForcedPeakStock(params)&&activeLayers.has('resonanceCurve')){
+      origin={x:forcedStoryCard.x,y:forcedStoryCard.y};u=forcedStoryCard.scale;
     }
     ctx.save();
     ctx.translate(origin.x,origin.y);

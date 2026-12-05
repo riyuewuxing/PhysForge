@@ -46,12 +46,16 @@ describe('M11 declared stock zero worksheet, no invented period',()=>{
   });
   it('keeps other stock and custom calibrations on their exact prior path',()=>{
     const known=model.presets.find(x=>x.id==='small-angle-pendulum-reference')!;
-    const negatives=model.presets.filter(x=>x.id!==stock.id&&x.id!==known.id&&x.id!=='damped-phase-spiral').map(x=>resolvePluginParams(model.paramSchema,x.params));
+    const negatives=model.presets.filter(x=>x.id!==stock.id&&x.id!==known.id&&x.id!=='damped-phase-spiral'&&x.id!=='forced-resonance-peak').map(x=>resolvePluginParams(model.paramSchema,x.params));
     negatives.push({...resolvePluginParams(model.paramSchema,known.params),driveOmega:3.14});
     const damped=model.presets.find(x=>x.id==='damped-phase-spiral')!;
     // Exact stock damped has its own real-angle proof; a changed gamma still
     // follows this older prototype with the unchanged generic export.
     negatives.push({...resolvePluginParams(model.paramSchema,damped.params),dampingGamma:.30});
+    // Forced stock has its own real-angle test; a custom frequency still
+    // stays byte-exact with this older prototype.
+    const forced=model.presets.find(x=>x.id==='forced-resonance-peak')!;
+    negatives.push({...resolvePluginParams(model.paramSchema,forced.params),driveOmega:3.15});
     expect(negatives).toHaveLength(5);
     for(const p of [...negatives,{...params,lengthL:1.1},{...params,initialAngleDeg:1},{...params,gravityG:9.9}]){
       const s=createInitialState(p);
