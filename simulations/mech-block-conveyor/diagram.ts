@@ -66,13 +66,23 @@ export function contactInitialView(s:BlockConveyorState,p:BlockConveyorParams,v:
 }
 
 export type ContactSafeRect={left:number;right:number;top:number;bottom:number};
-export function contactBoundsFit(s:BlockConveyorState,p:BlockConveyorParams,v:Viewport,safe:ContactSafeRect){
-  const b=contactDiagram(s,p).bounds,ppm=.24*Math.min(v.width,v.height)*v.scale;
+// Display-only envelope for the horizontal infinite-support illustration.
+ // The real block/support/force coordinates and export diagram bounds stay
+ // untouched. Avoid making vertical padding proportional to belt length.
+function contactCameraBounds(s:BlockConveyorState,p:BlockConveyorParams,tightHorizontal:boolean){
+  const b=contactDiagram(s,p).bounds;
+  if(!tightHorizontal||Math.abs(incline(p))>1e-10||contactSupport(s,p).finite)return b;
+  const span=Math.max(3,(b.maxX-b.minX)/1.2,(b.maxY-b.minY)/1.24);
+  const trim=Math.max(0,.12*span-.24);
+  return {...b,minY:b.minY+trim,maxY:b.maxY-trim};
+}
+export function contactBoundsFit(s:BlockConveyorState,p:BlockConveyorParams,v:Viewport,safe:ContactSafeRect,tightHorizontal=false){
+  const b=contactCameraBounds(s,p,tightHorizontal),ppm=.24*Math.min(v.width,v.height)*v.scale;
   const x=.45*v.width+v.offsetX,y=.5*v.height+v.offsetY;
   return x+b.minX*ppm>=safe.left&&x+b.maxX*ppm<=safe.right&&y-b.maxY*ppm>=safe.top&&y-b.minY*ppm<=safe.bottom;
 }
-export function fitContactViewport(s:BlockConveyorState,p:BlockConveyorParams,v:Viewport,safe:ContactSafeRect,preserveScale=false):Viewport|null{
-  const b=contactDiagram(s,p).bounds,w=safe.right-safe.left,h=safe.bottom-safe.top;
+export function fitContactViewport(s:BlockConveyorState,p:BlockConveyorParams,v:Viewport,safe:ContactSafeRect,preserveScale=false,tightHorizontal=false):Viewport|null{
+  const b=contactCameraBounds(s,p,tightHorizontal),w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<=30||h<=30||v.width<=0||v.height<=0)return null;
   // On playback translate only the amount required to retain the diagram.
   // A fresh layout still uses the centered fit. Never alter engine coordinates.

@@ -1490,8 +1490,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(!safe)throw new Error('M05 camera safe lane unavailable');
       const fresh=contactSafeRef.current?.key!==key;
       if(fresh)contactSafeRef.current={key,safe};
-      if(fresh||!model.contactBoundsFit(ss,pp,v,safe)){
-        const next=model.fitContactViewport(ss,pp,v,safe,!fresh);
+      // Retain the explicitly qualified built-in story camera and compact
+      // layout. In reference-sized direct views remove only unused padding.
+      const tightHorizontal=!contactDeck&&v.width>=900&&v.height>=360;
+      if(fresh||!model.contactBoundsFit(ss,pp,v,safe,tightHorizontal)){
+        const next=model.fitContactViewport(ss,pp,v,safe,!fresh,tightHorizontal);
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;
           // Native Canvas and pointer handlers read viewportRef. Only a visible ruler
           // needs React overlay updates during the continuous pan.
@@ -1631,7 +1634,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(fresh||(springEarlyStory||springImmediateStory)&&ss.t>=1.10||!model.springBoundsFit(ss,pp,v,safe)){
         // Reserve the proven educational interval through 1.73 s, not
         // an invented terminal position of the indefinitely coasting block.
-        const plannedHorizon=stockHorizontalSpring&&cur.presentationMode&&(springHorizontalStory||!springDeck);
+        // An authored stock story reserves its complete finite lesson interval.
+        // Direct presentation instead starts centered on the real apparatus;
+        // as the physical gap grows the existing bounds guard refits the view.
+        // Do not reserve future empty space at t=0 on the reference desktop.
+        const referenceDirect=!springDeck&&v.width>=900&&v.height>=360;
+        const plannedHorizon=stockHorizontalSpring&&cur.presentationMode&&(springHorizontalStory||(!springDeck&&!referenceDirect));
         const finiteStory=springInclineStory||springRecontactStory;
         const next=springImmediateStory?fitImmediateReleaseStory(ss,pp,v,safe):springTangentStory?(fresh?fitTangentSpringStory(pp,v,safe):null):springEarlyStory?fitEarlySeparationStory(ss,pp,v,safe):finiteStory&&fresh?fitInclineSpringStory(pp,v,safe):finiteStory?null:model.fitSpringViewport(ss,pp,v,safe,plannedHorizon?5.35:undefined);
         if(next){
