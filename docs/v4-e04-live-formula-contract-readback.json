@@ -1,0 +1,17 @@
+{
+  "source": "4a4151472e070b9c98a6b6df1d69d00ff25c1b8f",
+  "parent": "76125f5c103c9c6d3ef4e8819997b7367b171269",
+  "initialBaselineFailures": [
+    {
+      "id": 47471467847,
+      "target": "old E04 contract assumes every conditional formula is editable"
+    },
+    {
+      "id": 47471591046,
+      "target": "old passive magnetic mark regression expected all other presets to use old radius although driven original had intentionally been upgraded"
+    }
+  ],
+  "successfulRun": 47471793458,
+  "gate": "complete cross-model live specs and engine tests, E04 test directory, Web typecheck",
+  "scope": "Explicit metadata on the existing read-only conditional formula; zero mathematics/rendering delta; strengthen tested exact field-print positive and parameter negative, no newly signed presets."
+}
