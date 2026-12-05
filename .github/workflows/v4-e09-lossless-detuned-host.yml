@@ -35,26 +35,19 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts"
           install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
           fc-cache -f
-      - name: Verify sibling series models and shared types
-        run: |
-          pnpm --filter @physforge/web typecheck
-          pnpm exec vitest run simulations/em-lc-rlc-oscillation
-      - name: Build the isolated exact Pages scope once, no deploy
-        env:
-          VITE_BASE_PATH: /PhysForge/
-        run: pnpm --filter @physforge/web build
-      - name: Seal the exact one-build distribution for both verification lines
-        run: |
-          mkdir -p artifacts/e09-detuned-seal
-          tar -C apps/web -czf artifacts/e09-detuned-seal/dist.tgz dist
-          (cd artifacts/e09-detuned-seal && sha256sum dist.tgz > SHA256SUMS)
-          printf '%s\n' "$GITHUB_SHA" > artifacts/e09-detuned-seal/source.txt
-          git log -1 --pretty=%P > artifacts/e09-detuned-seal/parent.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: v4-e09-lossless-detuned-sealed-dist
-          path: artifacts/e09-detuned-seal/
-          retention-days: 10
+          path: sealed
+          run-id: '47474581006'
+          github-token: ${{ github.token }}
+      - name: Prove same production source and restore the exact witnessed dist
+        run: |
+          test "$(cat sealed/source.txt)" = "b080b3d69f1537ba22490643392522a80c8e2b64"
+          git diff --quiet "b080b3d69f1537ba22490643392522a80c8e2b64" HEAD -- apps packages simulations
+          (cd sealed && sha256sum -c SHA256SUMS)
+          mkdir -p apps/web
+          tar -C apps/web -xzf sealed/dist.tgz
       - name: Measure true Chrome clocks, Story and both distinct scale axes
         run: |
           node --check scripts/dot-e09-lossless-detuned-host.mjs

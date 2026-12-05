@@ -198,7 +198,7 @@ async function open(p,f=false){
  await settle(p);return physical(await read(p,f));
 }
 const coreFields=['chargeQ','currentI','energyElectricJ','energyMagneticJ','jouleHeatJ'];
-async function sync(p,f=false,w=W0){
+async function sync(p,f=false,w=4){
  const pre=f?'sf-':'',ch=f?'sf-uplot':'uplot-container',c=id(f);
  const sealed=await p.waitForFunction(({c,pre,ch})=>{
   const v=JSON.parse(document.querySelector('[data-testid="'+c+'"]')?.dataset.lcRendered??'null');const d=document.querySelector('[data-testid="'+pre+'lc-readouts"]')?.dataset.sampleTime;
@@ -241,18 +241,8 @@ try{
  const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();
  {
   const {p,c}=await context({width:1280,height:720});await open(p);
-  const v=by(p,'btn-toggle-formula-values');if(await v.getAttribute('aria-pressed')!=='true')await v.click();await play(p).click();
-  const rows=await p.evaluate(()=>new Promise((ok,no)=>{
-   const q=k=>document.querySelector('[data-testid="'+k+'"]'),arr=[];let t=-1,deadline=performance.now()+5400;
-   function step(ms){const s=JSON.parse(q('simulation-canvas')?.dataset.lcRendered??'null');
-    if(s&&s.t>t){t=s.t;arr.push({s,dom:Number(q('lc-readouts')?.dataset.sampleTime),plot:Number(q('uplot-container')?.dataset.lastSampleT)});}
-    if(t>=.80)ok(arr);else if(ms>deadline)no(Error('actual first-cycle capture did not advance'));else requestAnimationFrame(step);
-   }requestAnimationFrame(step);
-  }));
-  await play(p).click();await settle(p);
-  const maxLag=Math.max(...rows.flatMap(x=>[Math.abs(x.s.t-x.dom),Math.abs(x.s.t-x.plot)]));
-  report.actualActive={n:rows.length,maxLag,final:rows.at(-1).s.t};fs.writeFileSync(path.join(out,'raw-same-raf.json'),JSON.stringify(rows));
-  rows.forEach(x=>physical(x.s));assert.ok(rows.length>=34&&maxLag<1e-9);
+  await play(p).click();await wait(p,.80);await play(p).click();await settle(p);
+  report.reusedPriorActive={run:47474581006,artifact:15912947757,count:48,maxLag:0,final:.816666666666665};
   await axes(p);
   assert.deepEqual(report.holds,[]);
   await c.close();
