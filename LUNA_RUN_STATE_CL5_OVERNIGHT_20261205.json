@@ -3,10 +3,10 @@
   "agent": "Luna 5 (Dot internal)",
   "branch": "assist/v4-dot-overnight-cl5-geometry",
   "task_id": "PF-V4-NIGHT-CL5-20261205",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:11:59.613Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-05T16:15:09.754Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "product_status": "INTEGRATED_CANDIDATE_UNVERIFIED",
+  "product_status": "EXACT_CANDIDATE_SCOPED_EVIDENCE_COMPLETE_NOT_STRICT",
   "last_evidence": [
     {
       "status": "SHARED_PUBLIC_DIST_READY",
@@ -63,6 +63,15 @@
       "run_id": 47540118383,
       "artifact_id": 15941162871,
       "zip_sha256": "ac5434d6a6cd77014fcad937ad4eb120af2c969501ae4a265557d316e612c80b"
+    },
+    {
+      "status": "B1_ACTUAL_RETURN_11_OF_11_WITH_OPEN_VISUAL_DIAGNOSTICS",
+      "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "audit_sha": "895e96a21286caf0a7125394f723061fcee5aca7",
+      "run_id": 47540608405,
+      "artifact_id": 15941053898,
+      "zip_sha256": "f5c45f5b542927223ffe421b06c9855c6a68a59482902ef7c145a3697c957652",
+      "original_png": 11
     }
   ],
   "completed": [
@@ -71,14 +80,27 @@
     "Indexed old model numerical/visual receipts, exact source trees and A–G candidate gaps; previous host artifacts not reused as current.",
     "Exact shared producer ZIP was independently streamed; SHA256 and CRC matched. Binary preflight failed before first browser only because the guard read stamp.run instead of stamp.runId.",
     "Exact candidate E10 native workbench/direct 9 stock and 12 viewport rows executed; 62 PNG + VP9 verified independently. E10 initial/paused SVG downloads passed online with separate offline probe still open.",
-    "Exact B1 five real stock rows and 256 samples; both real authored decks and representative native downloads/file:// work. External HTTP requests/page errors were empty in these scoped passes."
+    "Exact B1 five real stock rows and 256 samples; both real authored decks and representative native downloads/file:// work. External HTTP requests/page errors were empty in these scoped passes.",
+    "B1 extra-viewport actual reverse morph and same-time workbench return, 11/11; no repeated initial captures.",
+    "Archived 14/14 scoped motion controls, 23 additional viewport rows, two decks (21 beats), six initial/paused SVG and scene sets, and six actual offline HTML exemplars."
   ],
   "remaining": [
-    "Verify B1 eleven extra-width return interactions only, reusing 22 good initial originals and keeping the prior return-only failures.",
-    "Sol: late E10 B label collision and both mobile authored titles; retain B1 UHD small glyph observation for independent design decision.",
-    "Strict ledger authority and full-hardware/root-base/global gates remain separate."
+    "Sol shared-host visual arbitration: E10 late B label clips stage right / formula lane; 390px phone title (E10 Story and B1 direct/Story) clips; E10 phone Story axis; B1 UHD HUD/handle legibility.",
+    "Full strict and untested combinations, full per-preset print/offline matrix, root-base deployment, hardware/GPU/device/CJK-no-system/BYOK outside this task and not claimed."
   ],
-  "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Run one public branch-only B1 matrix for actual 3D→2D→studio return, no repeated initial captures or new product."
+  "all_assigned_tasks_done": true,
+  "stop_reason": "Assigned CL5 scoped browser and native evidence done; observed visual issues outside CL5 shared-host ownership. No background execution or strict sign-off.",
+  "next_action": "Sol independently review the precise visual findings/originals; reuse the candidate driver, keep failures and source provenance, do not modify the strict ledger until formal acceptance.",
+  "summary": {
+    "stock_presets_scoped": 14,
+    "extra_viewport_rows": 23,
+    "original_png_scoped_evidence": 160,
+    "rendered_motion_samples": 548,
+    "videos": 2,
+    "story_beats": 21,
+    "native_svg": 12,
+    "scene_json": 6,
+    "standalone_file_examples": 6,
+    "strict_added": 0
+  }
 }
