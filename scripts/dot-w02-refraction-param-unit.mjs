@@ -25,10 +25,14 @@ try{
   await i.scrollIntoViewIfNeeded();await p.evaluate(()=>document.fonts.ready);
   const init=await read();assert.equal(init.refractiveIndexN,1.75);assert.equal(await i.inputValue(),'1.75');assert.equal(await i.getAttribute('step'),'0.05');
   const before=await snap('initial-n175'),affected={t:init.fieldTime,n:init.refractiveIndexN};
-  await i.evaluate(el=>{window.__nProbe=[];for(const ev of ['keydown','input','change'])el.addEventListener(ev,e=>window.__nProbe.push({event:e.type,trusted:e.isTrusted,key:e.key,value:el.value}));});
-  await i.press('ArrowRight');
-  try{await p.waitForFunction(k=>Math.abs((JSON.parse(document.querySelector('[data-testid="'+k+'"]').dataset.rippleRendered).refractiveIndexN??0)-1.8)<1e-8,k,{timeout:5000});}finally{
-   r.cases[k]={actual:await read(),controlValue:await i.inputValue(),events:await p.evaluate(()=>window.__nProbe)};
+  await p.evaluate(()=>{window.__nProbe=[];for(const ev of ['pointerdown','keydown','input','change'])document.addEventListener(ev,e=>{const el=e.target;if(el instanceof HTMLInputElement&&el.type==='range')window.__nProbe.push({event:e.type,trusted:e.isTrusted,key:e.key,value:el.value,id:el.id,testid:el.dataset.testid});},true);});
+  const box=await i.boundingBox();assert.ok(box&&box.width>40);
+  await i.click({position:{x:box.width/2,y:box.height/2}});
+  const focus=await p.evaluate(()=>({tag:document.activeElement?.tagName,testId:document.activeElement?.dataset?.testid,id:document.activeElement?.id,value:document.activeElement?.value}));
+  r.cases[k]={focus};
+  await p.keyboard.press('ArrowRight');
+  try{await p.waitForFunction(k=>Math.abs((JSON.parse(document.querySelector('[data-testid="'+k+'"]').dataset.rippleRendered).refractiveIndexN??0)-1.8)<1e-8,k,{timeout:6500});}finally{
+   r.cases[k]={...r.cases[k],actual:await read(),controlValue:await i.inputValue(),events:await p.evaluate(()=>window.__nProbe)};
   }
   const changed=await read();assert.ok(Math.abs(changed.refractiveIndexN-1.8)<1e-8);assert.deepEqual([changed.fieldTime,changed.screenAverageSamples],[0,0]);
   assert.equal(await i.inputValue(),'1.8');

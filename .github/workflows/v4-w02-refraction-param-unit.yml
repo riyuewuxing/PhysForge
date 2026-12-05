@@ -1,4 +1,4 @@
-name: V4 W02 capture actual index edit and avoid binary representation false negatives
+name: V4 W02 true native range click, focus and keyboard
 on:
   push:
     branches: ['cloud/v4-dot-w02-refraction-composed']
