@@ -301,7 +301,7 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
   }
 
 export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<ConicalTurntableParams,ConicalTurntableState>({
-  meta:{id:'mech-conical-turntable',title:'圆锥摆、水平圆盘双物块临界滑移 (M07)',textbookRef:'人教版 必修第二册 第六章 第2–3节',curriculumTags:['物理观念','科学思维'],difficulty:'压轴专题',version:'2.0.0'},
+  meta:{id:'mech-conical-turntable',title:'圆锥摆与圆盘',textbookRef:'人教版 必修第二册 第六章 第2–3节',curriculumTags:['物理观念','科学思维'],difficulty:'压轴专题',version:'2.0.0'},
   defaultView:{minScale:.001,scale:(p,v)=>turntableInitialView(createInitialState(p),p,v).scale,offsetRatioX:(p,v)=>turntableInitialView(createInitialState(p),p,v).offsetRatioX,offsetRatioY:(p,v)=>turntableInitialView(createInitialState(p),p,v).offsetRatioY},
   paramSchema,presets:conicalTurntablePresets,
   getParamFields:p=>paramSchema.filter(f=>p.mode==='turntable-dual'?f.key!=='pendulumLength':!['massB','radiusA','radiusB','mu'].includes(f.key)),
@@ -358,7 +358,7 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
     return {width:960,height:560,viewBox:d.bounds,title:p.mode==='turntable-dual'?'双物块圆盘 · 真实位置与静态可行域':'圆锥摆 · 截面正投影与同相位俯视',primitives};
   },
   formatFormulas:(s,p)=>p.mode==='conical-pendulum'?[{id:'cone-condition',label:s.rotatingCone?'非零半径圆锥摆':'竖直静止支（无实际周期）',latex:s.rotatingCone?'\\begin{gathered}T\\cos\\theta=mg\\\\r=L\\sin\\theta\\\\T\\sin\\theta=m\\omega^2r\\end{gathered}':'\\begin{gathered}\\omega\\le\\sqrt{g/L}\\\\\\theta=0\\\\T=mg\\end{gathered}',substitutedLatex:'\\begin{gathered}\\theta='+s.coneAngleDeg.toFixed(3)+'^\\circ\\\\T='+s.tensionN.toFixed(3)+'\\,\\mathrm{N}\\end{gathered}'}]:[
-    {id:'static-feasibility',label:'共转静态可行区间（非滑移力）',latex:'\\begin{gathered}\\scriptstyle T_{\\min}=\\max(0,Q_A-F_A,Q_B-F_B)\\\\\\scriptstyle T_{\\max}=\\min(Q_A+F_A,Q_B+F_B)\\end{gathered}',substitutedLatex:'\\begin{gathered}\\scriptstyle T_{\\min}='+s.staticTMin.toFixed(3)+'\\,\\mathrm{N}\\\\\\scriptstyle T_{\\max}='+s.staticTMax.toFixed(3)+'\\,\\mathrm{N}\\end{gathered}'},
+    {id:'static-feasibility',label:'共转静态可行区间（非滑移力）',latex:'\\begin{gathered}\\scriptstyle T_{\\min}\\!=\\!\\max(0,Q_A\\!-\\!F_A,Q_B\\!-\\!F_B)\\\\\\scriptstyle T_{\\max}\\!=\\!\\min(Q_A\\!+\\!F_A,Q_B\\!+\\!F_B)\\end{gathered}',substitutedLatex:'\\begin{gathered}\\scriptstyle T_{\\min}='+s.staticTMin.toFixed(3)+'\\,\\mathrm{N}\\\\\\scriptstyle T_{\\max}='+s.staticTMax.toFixed(3)+'\\,\\mathrm{N}\\end{gathered}'},
     {id:'critical-omegas',label:'静摩擦分段临界（rad/s）',latex:s.omega3===null?'\\begin{gathered}\\scriptstyle D=m_Br_B-m_Ar_A\\\\\\scriptstyle D=0\\\\\\scriptstyle\\text{无有限失稳阈值}\\end{gathered}':'\\begin{gathered}\\scriptstyle D=m_Br_B-m_Ar_A\\\\\\scriptstyle r_D=\\frac{|D|}{m_A+m_B}\\\\\\scriptstyle\\omega_3=\\sqrt{\\frac{\\mu g}{r_D}}\\end{gathered}',substitutedLatex:'\\begin{gathered}\\scriptstyle\\omega_1='+format(s.omega1)+'\\,\\mathrm{rad/s}\\\\\\scriptstyle\\omega_2='+format(s.omega2)+'\\,\\mathrm{rad/s}\\\\\\scriptstyle\\omega_3='+format(s.omega3)+'\\,\\mathrm{rad/s}\\end{gathered}'},
     ...(s.slippingOut?[{id:'kinetic-ledger',label:'二维滑移的实际能量账本',latex:'K-K_0=W_d-Q',substitutedLatex:'\\begin{gathered}\\Delta K='+(s.kineticEnergy-s.initialEnergy).toFixed(3)+'\\,\\mathrm{J}\\\\W-Q='+(s.diskWork-s.heat).toFixed(3)+'\\,\\mathrm{J}\\end{gathered}'}]:[])
   ],

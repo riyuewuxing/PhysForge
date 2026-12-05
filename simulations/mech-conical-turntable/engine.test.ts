@@ -24,11 +24,12 @@ describe('M07 mech-conical-turntable verification', () => {
 
     const dualPreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='turntable-friction-flip');
     expect(dualPreset).toBeDefined();
+    expect(mechConicalTurntablePlugin.meta.title).toBe('圆锥摆与圆盘');
     const dualParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,dualPreset!.params) as ConicalTurntableParams;
     const dualState=createInitialState(dualParams);
     const dualFormulas=mechConicalTurntablePlugin.formatFormulas?.(dualState,dualParams)??[];
     const feasibility=dualFormulas.find(formula=>formula.id==='static-feasibility')?.latex??'';
-    expect(feasibility).toContain('T_{\\min}=\\max(0,Q_A-F_A,Q_B-F_B)');
+    expect(feasibility).toContain('T_{\\min}\\!=\\!\\max(0,Q_A\\!-\\!F_A,Q_B\\!-\\!F_B)');
     const threshold=dualFormulas.find(formula=>formula.id==='critical-omegas')?.latex??'';
     expect(feasibility).toContain('T_{\\max}=\\min(Q_A+F_A,Q_B+F_B)');
     expect(feasibility).toContain('\\scriptstyle');
