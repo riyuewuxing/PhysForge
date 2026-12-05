@@ -1,0 +1,166 @@
+{
+  "model": "thermo-cycles-kinetic-md (T02)",
+  "product": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "sharedWebDistArtifact": 15940551496,
+  "scopedPhase": "Real MD rendered trajectories and pause windows; static P-V legs, reversal/invalid boundary, actual controls and geometry; no artificial cycling.",
+  "owner": "CL1 / Luna",
+  "online": [
+    {
+      "id": 15941625466,
+      "run": 47540707920,
+      "zip": "fba30ddbfa2d8b7e8743665347a0321cd03c08e1c76939e39dcd0ac70a0b42f5",
+      "manifest": "3f45a4ca6a32819818a67f4a4c7367174fe9da28b0559d9904cbe02780f10bd4",
+      "zipCrcVerified": true,
+      "allReferencedSHA256Verified": true,
+      "consideredRows": 8,
+      "rawPng": 25,
+      "actualRenderedStates": 727,
+      "actualSvg": [
+        {
+          "file": "T02-md-400-pollen-hd--native.svg",
+          "sha256": "73431623b2d7410c70e378df3f3f58996d566073d2b7f7ed7e77172c60505128"
+        }
+      ],
+      "standalone": null,
+      "firstRunFailedChecks": []
+    },
+    {
+      "id": 15940818414,
+      "run": 47540707920,
+      "zip": "b5ba347290e2ecf8bf116a020b7a5055028f62be7df6692044ffaa7ce846d127",
+      "manifest": "3490b9a8a2315ebee47d014538c6422a8cb76f06d914311aa1171d550fb5a16a",
+      "zipCrcVerified": true,
+      "allReferencedSHA256Verified": true,
+      "consideredRows": 8,
+      "rawPng": 20,
+      "actualRenderedStates": 0,
+      "actualSvg": [
+        {
+          "file": "T02-rect-pv-thermo-cycle-hd--native.svg",
+          "sha256": "b26f78d8f535244b2bc9b3a97913afc1763acd6efcc4d9dc77d2f86b26842423"
+        },
+        {
+          "file": "T02-carnot-crossed-reservoirs-hd--native.svg",
+          "sha256": "acaf35e5448ad9b4dbe95f970a2d89479ed8cc7b00a83457c6657fc12b9fc35a"
+        }
+      ],
+      "standalone": null,
+      "firstRunFailedChecks": []
+    }
+  ],
+  "offline": [
+    {
+      "id": 15940808554,
+      "run": 47540707920,
+      "zip": "0b9df7b6bfd888efb293899dd162d899103178e63e42b13073871df14bd67f99",
+      "manifest": "260212896966186e225622e2846bd753d21d954c19e5641f62e9c570140c19f2",
+      "zipCrcVerified": true,
+      "allReferencedSHA256Verified": true,
+      "consideredRows": 1,
+      "rawPng": 2,
+      "actualRenderedStates": 0,
+      "actualSvg": [],
+      "standalone": {
+        "file": "thermo-cycles-kinetic-md.html",
+        "bytes": 2158437,
+        "gzip": 1166266,
+        "sha256": "86ab38f9925961b2d29a1043f195bd5ff86aeb693d72ff7a8fc3a048323f9836"
+      },
+      "firstRunFailedChecks": []
+    }
+  ],
+  "focus": [
+    {
+      "run": 47540958581,
+      "id": 15941456661,
+      "zipCRC": "PASS",
+      "allReferencedSHA256": "PASS",
+      "key": "T02-md-400-pollen-hd",
+      "checks": {
+        "stock-actual": "PASS",
+        "real-layer-and-camera": "PASS",
+        "actual-browser-frame-clip": "PASS",
+        "stock-story-nav": "PASS"
+      },
+      "errors": [],
+      "cameraManual": "112%",
+      "clipFinal": {
+        "t": 1.9624999999999944,
+        "energy": 2839.9538851171383,
+        "wallImpulse": 4011.6245268572693,
+        "wallPressure": 51.10349715741759,
+        "collisions": 6857,
+        "trail": 241,
+        "gap": 0.0031500161078176214,
+        "minSpeed": 0.25413837051583976,
+        "maxSpeed": 9.221215391138665
+      },
+      "story": {
+        "first": "1/7",
+        "second": "2/7",
+        "caption": "卡诺理想热机循环（η_C = 1 - T_C/T_H）"
+      },
+      "layer": {
+        "name": "真实分子盒 / 循环路径",
+        "before": "a803610d5d7693ef1990f7e67734283f997ac985e5a9ca0a21bf276ad324764d",
+        "off": "d3de0db781a3d085e7ce9b86d7cb0e0e2f286ca143949a2d334ad4b9315eee2a",
+        "restored": "a803610d5d7693ef1990f7e67734283f997ac985e5a9ca0a21bf276ad324764d"
+      },
+      "zipSha": "1bd2965884fd802c678f4f6150f0055b50396096f409314398d45bb3b2a7159f",
+      "manifest": "c544a31e0a9f6abf9c90f0b1bafd66b2ec002f6ea92353793a04c7cd6b8341ab",
+      "images": 4,
+      "frames": 18,
+      "frameRange": [
+        1796487365.295624,
+        1796487367.31221
+      ]
+    },
+    {
+      "run": 47540958581,
+      "id": 15941208855,
+      "zipCRC": "PASS",
+      "allReferencedSHA256": "PASS",
+      "key": "T02-rect-pv-wide-phone",
+      "checks": {
+        "stock-actual": "PASS",
+        "actual-formula-tail": "PASS"
+      },
+      "errors": [],
+      "formulaTail": {
+        "before": 0,
+        "after": 0,
+        "requiredVerticalScroll": 8,
+        "readable": true,
+        "notes": "Genuine native scroll position and last Katex ink."
+      },
+      "zipSha": "739e8ed9e030b3e3bfc29d62d7aa31e8e9fd9e75d7762c0a5c75acebf4091d82",
+      "manifest": "65bc9b11450ca4f751631b10595c1792faed99b182e003b884cffde3c834a4fe",
+      "images": 2,
+      "frames": 0
+    }
+  ],
+  "exactInitialWorkflowCommit": "6c5849756df66fabc9a2e9c8408ce5edf55f4803",
+  "exactFollowupWorkflowCommit": "7c3ee5e7adc784dcc0ee5ac0f5ee60f58e75c1d7",
+  "mdTrace": {
+    "actualRenderedSamples": 727,
+    "eachModelSpan": [
+      4.029166666666758,
+      4.045833333333424,
+      4.045833333333424
+    ],
+    "maxRenderedStateGap": 0.03333333333333333,
+    "maxRelativeEnergyDrift": 2.5597300474912924e-15,
+    "recordedBrowserClipFrames": 18,
+    "clipPhysicsEnd": 1.9624999999999944,
+    "note": "Reduced-unit 2D disks only, genuine rAF and CDP frames measured separately. Positive pressure/impulse and wall/collision behavior, not empirical Maxwell convergence or a real-temperature bath."
+  },
+  "coverage": {
+    "A": "All seven stock cases; three actual MD continuities through >=4 units and all four analytic P–V cases with valid/inverted user controls.",
+    "B": "1280/1920/2560/3840, 1024, DPR2 portrait and projector distributed by risk.",
+    "C": "Observed wall momentum transfer formula, no penetration, energy and actual time/speed arrays, plus independent each-leg W/Q/dU and analytic closure/specific invalid-boundary behavior, no invented thermal cycle timing.",
+    "D": "Real continuous render-state data and 18 native CDP frames for the high-density example. Carnot/rectangular phases are a static ordered analytical relation, not an animation; invalid inputs correctly refuse.",
+    "E": "Representative original screenshots show actual PV axes and leg arrows/figure, MD particles/velocity histogram, and white projector. Compact numeric readouts still vertically cropped at first screen in several views. Valid phone last KaTeX ink proved visible; measured outer card scroll stayed zero in that case, so no blanket touch-scroll claim.",
+    "F": "Actual controls and disabled invalid/static transport; dynamic play/pause/reset/one step, tested layer restoration and manual camera/stage open/close, 2/7 Story transition, representative SVG and real offline MD/invalid branch.",
+    "G": "Exact unchanged scientific source; no accelerated substituted animation, display hardware unknown. True verification scoped."
+  }
+}

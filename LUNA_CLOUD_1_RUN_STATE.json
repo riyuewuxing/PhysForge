@@ -114,6 +114,17 @@
         15941103769,
         15941253396
       ]
+    },
+    {
+      "model": "T02",
+      "path": "docs/ui-reference-replica/LUNA_CLOUD_1_T02_SCOPED_EVIDENCE_20261205.json",
+      "run": 47540707920,
+      "focusedRun": 47540958581,
+      "initialAssets": [
+        15941625466,
+        15940818414,
+        15940808554
+      ]
     }
   ],
   "completed": [
@@ -125,7 +136,8 @@
     "O01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
     "S01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
     "CL1 scoped N01/N02/O01/S01 portability gap documented and visual blockers passed to Sol, accurate separate targeted recheck and original failures preserved.",
-    "X02 scoped actual controls/rendering evidence and transfer completed."
+    "X02 scoped actual controls/rendering evidence and transfer completed.",
+    "T02 scoped actual controls/rendering evidence and transfer completed."
   ],
   "remaining": [
     "Persist final night-shift handoff and pass proven visual issues to Sol. Strict, full display combinations and hardware remain separate."
