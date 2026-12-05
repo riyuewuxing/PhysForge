@@ -127,6 +127,13 @@ const paramSchema: readonly ParamFieldSpec<WaveCouplingParams>[] = [
 
 
 const liveFormulas: readonly LiveFormulaSpec[] = [{
+  id:'retarded-wave',
+  title:'因果到达 · 单支发射时间',
+  latex:'c(t-\\tau)=|\\mathbf{r}_P-\\mathbf{r}_S(\\tau)|',
+  readOnly:true,
+  bindings:[],
+  when:{mode:['doppler'],sourceSpeedRatio:[.5,.55]}
+}, {
   id: 'standing-wave',
   title: '驻波位移 · 等幅相向',
   latex: 'y=2\\htmlClass{pf-live-var}{\\htmlData{param=amplitude}{A}}\\sin(kx)\\cos(\\omega t)',

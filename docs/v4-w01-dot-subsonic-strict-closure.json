@@ -1,0 +1,51 @@
+{
+  "model": "wave-vibration-coupling",
+  "presets": [
+    "doppler-moving-source",
+    "doppler-offaxis"
+  ],
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "scope": "Only two subsonic stock scenes and published proof intervals; not other Doppler presets, hardware, BYOK or global L3.",
+  "sources": {
+    "priorIntegrated": "b9a7516db7bff825d9899f779b15fd2fb1dd228b",
+    "visualAndClock": "4c17e8ccea9030b3c7dfc0380597318b99cf1b59",
+    "independentNativeAndOffline": "0b00540a17d4cd1b4f0ed2dc3ed624112b58004b",
+    "integratedProductBlobs": [
+      {
+        "path": "apps/web/src/components/SimulationStage.tsx",
+        "sha": "400855eb18207fe3805f10ad6d09632ff9f1f88c"
+      },
+      {
+        "path": "simulations/wave-vibration-coupling/diagram.ts",
+        "sha": "7a8620d1bec780e76501e4b3ce6266665fc2a77b"
+      },
+      {
+        "path": "simulations/wave-vibration-coupling/plugin.ts",
+        "sha": "82a014b1bf4a65e074e99686f1c939d67dc702f9"
+      }
+    ]
+  },
+  "artifacts": {
+    "r1": {
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47472409697/artifacts/15911968097",
+      "status": "retained original compact overlap and clock-lag evidence"
+    },
+    "r2": {
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47472810320/artifacts/15912766351",
+      "archiveSha256": "67e1e4a3cc35704481c9c66213475ae1b7ff112086fb74ed50f8188fe166b3c7"
+    },
+    "native": {
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47472912040/artifacts/15912865604",
+      "archiveSha256": "6906bc8a7feacee28a84928a1de0f11d4446857a5adde4f9a1cf2d096d03cb3e"
+    }
+  },
+  "gates": {
+    "A": "Actual workbench and stock preset identity; receiver/source marks and wavefront geometry reviewed.",
+    "B": "True generated Story 5 and 12, 1024 and UHD; overlays clear, text at least 11px compact and 20.57px UHD.",
+    "C": "True layer reversibility with restored Canvas raster, formula is explicitly readonly for causal branch while wave speed retains lambda and f bindings; chart channels distinguish displacement m and local frequency Hz.",
+    "D": "Actual native CDP intervals 164/112 frames and distinct same-frame validation 167/107, Canvas/readout/plot all synchronized, traversing 0→1 arriving branches.",
+    "E": "Retarded emission relation c(t−τ)=|rP−rS(τ)|. On-axis approach 4 Hz in observed range; off-axis frequency varies, final sampled 2.750325199 Hz; no local received frequency before first arrival.",
+    "F": "Actual generated native SVG 8 and 7 polylines; personally read original on-axis print and off-axis real file; physical marks not replaced by static simulation.",
+    "G": "True file:// on both sides of first arrival with no external HTTP. Native run, single step, reset and layer restoration supported; off-axis file labels distinguish axis units, compact frequency scale shows sparse automatic ticks."
+  }
+}
