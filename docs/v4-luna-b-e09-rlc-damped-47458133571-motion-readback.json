@@ -1,0 +1,1014 @@
+{
+  "status": "SCOPED_SAVE_STOPPED_NOT_CANONICAL_STRICT",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-damped-decay",
+  "base": "271b710b4655acd21cfe0151ff9247923cd28cad",
+  "product": "c6b754bced0d4da6118889e26e2f63108bcdb195",
+  "harness": "4da42f72f2fbcf0440477ee0e094dee242e6ba7d",
+  "run": 47458133571,
+  "artifact": 15906031220,
+  "archive": {
+    "sha": "55633f212b431ac3665a9c04c9a17fa420fc03dd1883927aff7d256a7a7a118b",
+    "archiveBytes": 4882817,
+    "crc": true,
+    "members": {
+      "01-real-damped-start.png": {
+        "bytes": 446761,
+        "sha256": "75fb1c98c68ba6031b309e19bfb72eae01fe716d246e359849ad3daacc73ea1f",
+        "gitSha1": "0bb50a23d62db964ce913a9b4fadeac1475db43e",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "03-actual-measured-period-and-heat.png": {
+        "bytes": 452022,
+        "sha256": "f1735396b94d6a9ab09a307fd0916b9a283232a74a19b25868da00470afdba1a",
+        "gitSha1": "4545db4880f418e6741a2094b901ea6dce3794dc",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "02-live-damped-reversed-capacitor.png": {
+        "bytes": 455613,
+        "sha256": "19a4510faf2963147a0fa68a142fa6588591cba2ab3d54dc36bbcb269835ff11",
+        "gitSha1": "daec4ecd637047a40dbf0068604c301f60bf3749",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "04-actual-separate-axes.png": {
+        "bytes": 450520,
+        "sha256": "224ada1fd09381772f9bd8ee7d430a6196f2b5beb95cfa04dd89583615547160",
+        "gitSha1": "ae9ea18026257355cd51b0de67636c7af5e1bdc4",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "04-actual-shared-axes.png": {
+        "bytes": 452022,
+        "sha256": "f1735396b94d6a9ab09a307fd0916b9a283232a74a19b25868da00470afdba1a",
+        "gitSha1": "4545db4880f418e6741a2094b901ea6dce3794dc",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "05-actual-circuit-off.png": {
+        "bytes": 440469,
+        "sha256": "87e5d5ee11a5a7a35bb7e13ca80f838ecd70886b7f5c2afc7418f25481dd1a39",
+        "gitSha1": "bb695f27a7a8a6e9c6c63ec3cb2e66fb80bf5e62",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "05-actual-energy-off.png": {
+        "bytes": 444794,
+        "sha256": "43ea1c1336015b257ceb8dd0ab858b49e5e3752659cc0b4699ada9686bfcba7d",
+        "gitSha1": "3915e0012f93da4e60985ab804b7828246758b37",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "06-actual-keyboard-R1-new-damped-period.png": {
+        "bytes": 443386,
+        "sha256": "a7fa9aba9e653d52b0d72418769e425924d07c077ef0d7a27cdd0dd1c9ed6f58",
+        "gitSha1": "c66657f0d20719922f1ea129afd4d987c5712a97",
+        "nativeSize": [
+          1280,
+          720
+        ]
+      },
+      "actual-rlc-damped-native.webm": {
+        "bytes": 1277056,
+        "sha256": "99d956bc48ec1265861b313b717e910a7263fb6f571137f8966774155e72fe64",
+        "gitSha1": "21a8f8e67144436e9b09206f5b01642e2cc878e9"
+      },
+      "font.txt": {
+        "bytes": 17,
+        "sha256": "93318851a64a0998ccfc8057061c30e1d654addae305ebea7d8fee021f7e5f0e",
+        "gitSha1": "ad5fa5b5f4bfc8dbba3e1db51ad26d38a97e0e42"
+      },
+      "native-damped-real-frame-trajectory.json": {
+        "bytes": 85894,
+        "sha256": "41ae0c18cf72b50dfd87165a1321117f30c15687b1dbf3b6f5a48dd2a111f7b2",
+        "gitSha1": "caba6a1a6b6048cc65dc3e724fd634ff1ccea025"
+      },
+      "report.json": {
+        "bytes": 89530,
+        "sha256": "f6c8b05377fcd51d60780d9abe0c7569acd1d54c8cc9e587af23905ced3bf088",
+        "gitSha1": "1fbc8c4b255cdf509885f6f8c7893e662aaeb38b"
+      }
+    }
+  },
+  "priorWebR2Readback": "v4-luna-b-e09-rlc-damped-47457595283-native-readback.json",
+  "originalsPrefix": "evidence/v4-e09-rlc-damped/r3-motion/",
+  "note": "03-actual-measured-period-and-heat.png and 04-actual-shared-axes.png are byte-identical (both names retained; one distinct capture). Live trajectory is Canvas-only; the synchronized readouts/plot assertion applies to held state, not each live frame.",
+  "seal": {
+    "artifact": 15905471034,
+    "crc": 647,
+    "bytes": 20640925,
+    "sha": "ee7f43a156e9a8b44cb8d66fe6fbbc3df2ed4aa9fb814af89ef76aba3089a567",
+    "seal": {
+      "source": "c6b754bced0d4da6118889e26e2f63108bcdb195",
+      "harness": "00542b06a5ab5749393cf91ea04bc3e58d7ee2d1",
+      "run": "47457595283",
+      "files": 646,
+      "indexSha256": "6953a3e6251914d5f2fb2830f266edea5d5668fed167521c16d95c1bcb538d38",
+      "distSha256": "9df466f7596d8352b9ead034920f86c07ae28fe0fc7f70ea7e641578ba332228"
+    }
+  },
+  "actualReport": {
+    "phases": {
+      "one-genuinely-advancing-damped-native-clip": "SCOPED_ASSERTED_PENDING_VISUAL",
+      "same-clock-real-JJ-and-CA-axes": "SCOPED_ASSERTED_PENDING_VISUAL",
+      "same-time-direct-energy-and-circuit-restores": "SCOPED_ASSERTED_PENDING_VISUAL",
+      "real-resistance-control-new-physical-period": "SCOPED_ASSERTED_PENDING_VISUAL",
+      "independently-decode-original-native-clip": "SCOPED_ASSERTED_PENDING_VISUAL"
+    },
+    "red": [],
+    "ownHolds": [],
+    "errors": [],
+    "network": [],
+    "layer": {
+      "base": "1e2fbbbe5aca58dc80527e75fdab8f13a209f60f1e08996399da78d8bcfb06e3",
+      "first": {
+        "t": 1.966666666666661,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0.8,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.325,
+        "chargeQ": 0.01566424197910297,
+        "currentI": 0.07136999416852298,
+        "energyElectricJ": 0.0012268423838994588,
+        "energyMagneticJ": 0.0006367095084518755,
+        "initialEnergyJ": 1.25,
+        "totalEmEnergyJ": 0.0018635518923513343,
+        "jouleHeatJ": 1.2481364483004247,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 1.9277601737144323e-10,
+        "uCapV": 0.1566424197910297,
+        "uResV": 0.057095995334818385,
+        "uIndV": -0.21373841512584807,
+        "uDriveV": 0,
+        "lossPowerW": 0.004074940854092004,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 0,
+        "dampedPeriod": 1.026861682334237,
+        "measuredPeriod": 1.0268616823686458
+      },
+      "circuit": {
+        "actual": {
+          "coil": false,
+          "energy": true
+        },
+        "off": "eb3fe86ace932b805740c8e37042ab877768d1502c0e0f8d24c8c4c2bd606ed9",
+        "original": "05-actual-circuit-off.png",
+        "restored": "1e2fbbbe5aca58dc80527e75fdab8f13a209f60f1e08996399da78d8bcfb06e3"
+      },
+      "energy": {
+        "actual": {
+          "coil": true,
+          "energy": false
+        },
+        "off": "9978c64d947d9640069eee69cd38edbff12a84b0f1f9c28d8f8d31d355569b0c",
+        "original": "05-actual-energy-off.png",
+        "restored": "1e2fbbbe5aca58dc80527e75fdab8f13a209f60f1e08996399da78d8bcfb06e3"
+      }
+    },
+    "resistance": {
+      "previous": {
+        "t": 1.966666666666661,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0.8,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.325,
+        "chargeQ": 0.01566424197910297,
+        "currentI": 0.07136999416852298,
+        "energyElectricJ": 0.0012268423838994588,
+        "energyMagneticJ": 0.0006367095084518755,
+        "initialEnergyJ": 1.25,
+        "totalEmEnergyJ": 0.0018635518923513343,
+        "jouleHeatJ": 1.2481364483004247,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 1.9277601737144323e-10,
+        "uCapV": 0.1566424197910297,
+        "uResV": 0.057095995334818385,
+        "uIndV": -0.21373841512584807,
+        "uDriveV": 0,
+        "lossPowerW": 0.004074940854092004,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 0,
+        "dampedPeriod": 1.026861682334237,
+        "measuredPeriod": 1.0268616823686458
+      },
+      "next": {
+        "t": 0,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 1,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.325,
+        "chargeQ": 0.5,
+        "currentI": 0,
+        "energyElectricJ": 1.25,
+        "energyMagneticJ": 0,
+        "initialEnergyJ": 1.25,
+        "totalEmEnergyJ": 1.25,
+        "jouleHeatJ": 0,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 0,
+        "uCapV": 5,
+        "uResV": 0,
+        "uIndV": -5,
+        "uDriveV": 0,
+        "lossPowerW": 0,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 0,
+        "dampedPeriod": 1.0471975511965979
+      },
+      "events": [
+        {
+          "type": "keydown",
+          "trust": true,
+          "value": "0.8",
+          "key": "ArrowRight"
+        },
+        {
+          "type": "input",
+          "trust": true,
+          "value": "1",
+          "key": null
+        },
+        {
+          "type": "change",
+          "trust": true,
+          "value": "1",
+          "key": null
+        }
+      ],
+      "value": "1",
+      "display": "1.0 Ω",
+      "formula": [
+        "T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}",
+        "T_d=1.047\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s",
+        "u_L+Ri+q/C=u_s",
+        "i=0.000\\,\\mathrm A,\\;q=0.500\\,\\mathrm C",
+        "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+        "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+      ],
+      "photo": "06-actual-keyboard-R1-new-damped-period.png",
+      "step": {
+        "t": 0.016666666666666666,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 1,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.325,
+        "chargeQ": 0.4972854390122298,
+        "currentI": -0.3218682931586762,
+        "energyElectricJ": 1.2364640392679307,
+        "energyMagneticJ": 0.012949899767609942,
+        "initialEnergyJ": 1.25,
+        "totalEmEnergyJ": 1.2494139390355405,
+        "jouleHeatJ": 0.0005860609733939143,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 8.934408768368485e-12,
+        "uCapV": 4.972854390122298,
+        "uResV": -0.3218682931586762,
+        "uIndV": -4.650986096963622,
+        "uDriveV": 0,
+        "lossPowerW": 0.10359919814087953,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 0,
+        "dampedPeriod": 1.0471975511965979
+      },
+      "resetExact": true
+    },
+    "physicalTrace": {
+      "n": 118,
+      "first": 0.016666666666666666,
+      "last": 1.966666666666661,
+      "maxGap": 0.02083333333333337,
+      "clicks": [
+        {
+          "trusted": true,
+          "wallMs": 723
+        },
+        {
+          "trusted": true,
+          "wallMs": 2714.100000000035
+        }
+      ],
+      "playbackWallS": 1.991100000000035
+    },
+    "mid": {
+      "s": {
+        "t": 0.4499999999999996,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0.8,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.325,
+        "chargeQ": -0.20118954067495043,
+        "currentI": -0.6021151592228745,
+        "energyElectricJ": 0.20238615638498764,
+        "energyMagneticJ": 0.04531783312074844,
+        "initialEnergyJ": 1.25,
+        "totalEmEnergyJ": 0.24770398950573608,
+        "jouleHeatJ": 1.0022960106485888,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 1.5432477518118048e-10,
+        "uCapV": -2.0118954067495043,
+        "uResV": -0.48169212737829964,
+        "uIndV": 2.493587534127804,
+        "uDriveV": 0,
+        "lossPowerW": 0.29003413197279004,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 0,
+        "dampedPeriod": 1.026861682334237
+      },
+      "png": "02-live-damped-reversed-capacitor.png",
+      "signs": {
+        "plateColors": [
+          "#38bdf8",
+          "#fb7185"
+        ],
+        "plateRects": [
+          {
+            "a": {
+              "x": 169.86009732360088,
+              "y": 203.24209245742094
+            },
+            "b": {
+              "x": 223.8844282238442,
+              "y": 208.4367396593674
+            },
+            "color": "#38bdf8"
+          },
+          {
+            "a": {
+              "x": 169.86009732360088,
+              "y": 221.94282238442824
+            },
+            "b": {
+              "x": 223.8844282238442,
+              "y": 227.1374695863747
+            },
+            "color": "#fb7185"
+          }
+        ],
+        "otherWidthHeightMatches": [
+          {
+            "a": {
+              "x": 607.249391727494,
+              "y": 259.6722098144148
+            },
+            "b": {
+              "x": 661.2737226277372,
+              "y": 265.05839416058393
+            },
+            "color": "#4ade80"
+          }
+        ],
+        "shaft": [
+          {
+            "x": 224.92335766423355,
+            "y": 98.8296836982968
+          },
+          {
+            "x": 270.63625304136247,
+            "y": 98.8296836982968
+          }
+        ],
+        "actualQ": -0.20118954067495043,
+        "actualI": -0.6021151592228745
+      },
+      "facts": {
+        "ppm": 103.89294403892946,
+        "coilPoints": 81,
+        "stockGroups": {
+          "actualCircuit": {
+            "left": 169.34063260340628,
+            "top": 105.06326034063258,
+            "right": 459.7214111922141,
+            "bottom": 296.7457420924574
+          },
+          "actualEnergy": {
+            "left": 495.56447688564475,
+            "top": 116.49148418491482,
+            "right": 785.9452554744526,
+            "bottom": 265.05839416058393
+          },
+          "actualLedger": {
+            "left": 189.59975669099754,
+            "top": 364.79562043795625,
+            "right": 771.4002433090025,
+            "bottom": 377.2627737226278
+          }
+        },
+        "hit": [],
+        "fontMinPx": 11,
+        "textSamples": [
+          {
+            "s": "i=-0.602 A",
+            "x": 268.55839416058393,
+            "y": 161.1654501216545,
+            "at": {
+              "x": 268.55839416058393,
+              "y": 161.1654501216545
+            },
+            "left": 243.33305236370893,
+            "right": 294.44682189495893,
+            "top": 156.1967001216545,
+            "bottom": 164.1967001216545,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 132.0608272506083
+          },
+          {
+            "s": "q=-0.201 C",
+            "x": 277.90875912408757,
+            "y": 190.25547445255475,
+            "at": {
+              "x": 277.90875912408757,
+              "y": 190.25547445255475
+            },
+            "left": 250.54303646783757,
+            "right": 305.33063412408757,
+            "top": 185.28672445255475,
+            "bottom": 195.28672445255475,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 137.25547445255478
+          },
+          {
+            "s": "uC=-2.012 V",
+            "x": 277.90875912408757,
+            "y": 219.34549878345499,
+            "at": {
+              "x": 277.90875912408757,
+              "y": 219.345498783455
+            },
+            "left": 246.87457943658757,
+            "right": 309.60602474908757,
+            "top": 214.376748783455,
+            "bottom": 222.376748783455,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 137.25547445255478
+          },
+          {
+            "s": "uL=2.494 V",
+            "x": 374.52919708029196,
+            "y": 239.08515815085158,
+            "at": {
+              "x": 374.52919708029196,
+              "y": 239.0851581508516
+            },
+            "left": 346.23964629904196,
+            "right": 403.48183379904196,
+            "top": 234.1164081508516,
+            "bottom": 242.1164081508516,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 116.47688564476887
+          },
+          {
+            "s": "标尺 1.250 J",
+            "x": 638.4172749391728,
+            "y": 87.40145985401458,
+            "at": {
+              "x": 638.4172749391728,
+              "y": 87.40145985401458
+            },
+            "left": 606.8476948610478,
+            "right": 668.4868550172978,
+            "top": 81.43270985401458,
+            "bottom": 92.43270985401458,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 287.90024330900246
+          },
+          {
+            "s": "实测周期：等待两次向上过零",
+            "x": 638.4172749391728,
+            "y": 335.705596107056,
+            "at": {
+              "x": 638.4172749391728,
+              "y": 335.705596107056
+            },
+            "left": 566.9172749391728,
+            "right": 709.9172749391728,
+            "top": 328.736846107056,
+            "bottom": 340.736846107056,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 287.90024330900246
+          },
+          {
+            "s": "储能 0.248 + 热 1.002 = 1.250 J · 初始+源功 1.250 J",
+            "x": 480.5,
+            "y": 409.4695863746959,
+            "at": {
+              "x": 480.5,
+              "y": 409.4695863746959
+            },
+            "left": 353.170166015625,
+            "right": 607.329833984375,
+            "top": 402.5008363746959,
+            "bottom": 414.5008363746959,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 578.8004866180049
+          },
+          {
+            "s": "初始 1.250 J · 账本残差 1.5e-10 J",
+            "x": 480.5,
+            "y": 441.67639902676405,
+            "at": {
+              "x": 480.5,
+              "y": 441.67639902676405
+            },
+            "left": 398.582763671875,
+            "right": 561.917236328125,
+            "top": 434.70764902676405,
+            "bottom": 446.70764902676405,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 578.8004866180049
+          }
+        ],
+        "outlineStrokeCount": 3,
+        "physicalSlotCount": 3,
+        "stage": [
+          1232,
+          672
+        ],
+        "actualTextHostContacts": [],
+        "circuitWidthCSS": 290.3807785888078,
+        "energyWidthCSS": 290.3807785888078
+      }
+    },
+    "held": {
+      "state": {
+        "t": 1.966666666666661,
+        "mode": "rlc-damped",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 0.8,
+        "initialChargeC": 0.5,
+        "driveVoltAmpUm": 0,
+        "driveOmega": 6.325,
+        "chargeQ": 0.01566424197910297,
+        "currentI": 0.07136999416852298,
+        "energyElectricJ": 0.0012268423838994588,
+        "energyMagneticJ": 0.0006367095084518755,
+        "initialEnergyJ": 1.25,
+        "totalEmEnergyJ": 0.0018635518923513343,
+        "jouleHeatJ": 1.2481364483004247,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 1.9277601737144323e-10,
+        "uCapV": 0.1566424197910297,
+        "uResV": 0.057095995334818385,
+        "uIndV": -0.21373841512584807,
+        "uDriveV": 0,
+        "lossPowerW": 0.004074940854092004,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 0,
+        "dampedPeriod": 1.026861682334237,
+        "measuredPeriod": 1.0268616823686458
+      },
+      "labels": {
+        "chargeQ": "0.016 C",
+        "currentI": "0.071 A",
+        "energyElectricJ": "0.001 J",
+        "energyMagneticJ": "0.001 J",
+        "totalEmEnergyJ": "0.002 J",
+        "jouleHeatJ": "1.248 J",
+        "naturalPeriod": "0.993 s",
+        "dampedPeriod": "1.027 s",
+        "measuredPeriod": "1.027 s"
+      },
+      "clocks": {
+        "canvas": 1.966666666666661,
+        "readouts": 1.966666666666661,
+        "chart": 1.966666666666661
+      },
+      "formula": [
+        "T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}",
+        "T_d=1.027\\,\\mathrm s,\\;T_0=0.993\\,\\mathrm s,\\;T_{\\rm meas}=1.027\\,\\mathrm s",
+        "u_L+Ri+q/C=u_s",
+        "i=0.071\\,\\mathrm A,\\;q=0.016\\,\\mathrm C",
+        "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+        "Q_{\\rm heat}=1.248\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+      ],
+      "signs": {
+        "plateColors": [
+          "#fb7185",
+          "#38bdf8"
+        ],
+        "plateRects": [
+          {
+            "a": {
+              "x": 169.86009732360088,
+              "y": 203.24209245742094
+            },
+            "b": {
+              "x": 223.8844282238442,
+              "y": 208.4367396593674
+            },
+            "color": "#fb7185"
+          },
+          {
+            "a": {
+              "x": 169.86009732360088,
+              "y": 221.94282238442824
+            },
+            "b": {
+              "x": 223.8844282238442,
+              "y": 227.1374695863747
+            },
+            "color": "#38bdf8"
+          }
+        ],
+        "otherWidthHeightMatches": [],
+        "shaft": [
+          {
+            "x": 270.63625304136247,
+            "y": 98.8296836982968
+          },
+          {
+            "x": 224.92335766423355,
+            "y": 98.8296836982968
+          }
+        ],
+        "actualQ": 0.01566424197910297,
+        "actualI": 0.07136999416852298
+      },
+      "facts": {
+        "ppm": 103.89294403892946,
+        "coilPoints": 81,
+        "stockGroups": {
+          "actualCircuit": {
+            "left": 169.34063260340628,
+            "top": 105.06326034063258,
+            "right": 459.7214111922141,
+            "bottom": 296.7457420924574
+          },
+          "actualEnergy": {
+            "left": 495.56447688564475,
+            "top": 116.49148418491482,
+            "right": 785.9452554744526,
+            "bottom": 265.05839416058393
+          },
+          "actualLedger": {
+            "left": 189.59975669099754,
+            "top": 364.79562043795625,
+            "right": 771.4002433090025,
+            "bottom": 377.2627737226278
+          }
+        },
+        "hit": [],
+        "fontMinPx": 11,
+        "textSamples": [
+          {
+            "s": "i=0.071 A",
+            "x": 268.55839416058393,
+            "y": 161.1654501216545,
+            "at": {
+              "x": 268.55839416058393,
+              "y": 161.1654501216545
+            },
+            "left": 245.16459533245893,
+            "right": 292.61527892620893,
+            "top": 156.1967001216545,
+            "bottom": 164.1967001216545,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 132.0608272506083
+          },
+          {
+            "s": "q=0.016 C",
+            "x": 277.90875912408757,
+            "y": 190.25547445255475,
+            "at": {
+              "x": 277.90875912408757,
+              "y": 190.25547445255475
+            },
+            "left": 252.37457943658757,
+            "right": 303.49909115533757,
+            "top": 185.28672445255475,
+            "bottom": 195.28672445255475,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 137.25547445255478
+          },
+          {
+            "s": "uC=0.157 V",
+            "x": 277.90875912408757,
+            "y": 219.34549878345499,
+            "at": {
+              "x": 277.90875912408757,
+              "y": 219.345498783455
+            },
+            "left": 248.70612240533757,
+            "right": 307.77448178033757,
+            "top": 214.376748783455,
+            "bottom": 222.376748783455,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 137.25547445255478
+          },
+          {
+            "s": "uL=-0.214 V",
+            "x": 374.52919708029196,
+            "y": 239.08515815085158,
+            "at": {
+              "x": 374.52919708029196,
+              "y": 239.0851581508516
+            },
+            "left": 344.40810333029196,
+            "right": 405.31337676779196,
+            "top": 234.1164081508516,
+            "bottom": 242.1164081508516,
+            "font": "11px sans-serif",
+            "color": "#4ade80",
+            "factor": 1,
+            "maxWidth": 116.47688564476887
+          },
+          {
+            "s": "标尺 1.250 J",
+            "x": 638.4172749391728,
+            "y": 87.40145985401458,
+            "at": {
+              "x": 638.4172749391728,
+              "y": 87.40145985401458
+            },
+            "left": 606.8476948610478,
+            "right": 668.4868550172978,
+            "top": 81.43270985401458,
+            "bottom": 92.43270985401458,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 287.90024330900246
+          },
+          {
+            "s": "实测过零间隔 1.027 s",
+            "x": 638.4172749391728,
+            "y": 335.705596107056,
+            "at": {
+              "x": 638.4172749391728,
+              "y": 335.705596107056
+            },
+            "left": 585.8476948610478,
+            "right": 691.4868550172978,
+            "top": 328.736846107056,
+            "bottom": 340.736846107056,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 287.90024330900246
+          },
+          {
+            "s": "储能 0.002 + 热 1.248 = 1.250 J · 初始+源功 1.250 J",
+            "x": 480.5,
+            "y": 409.4695863746959,
+            "at": {
+              "x": 480.5,
+              "y": 409.4695863746959
+            },
+            "left": 353.170166015625,
+            "right": 607.329833984375,
+            "top": 402.5008363746959,
+            "bottom": 414.5008363746959,
+            "font": "11px sans-serif",
+            "color": "#e2e8f0",
+            "factor": 1,
+            "maxWidth": 578.8004866180049
+          },
+          {
+            "s": "初始 1.250 J · 账本残差 1.9e-10 J",
+            "x": 480.5,
+            "y": 441.67639902676405,
+            "at": {
+              "x": 480.5,
+              "y": 441.67639902676405
+            },
+            "left": 398.582763671875,
+            "right": 561.917236328125,
+            "top": 434.70764902676405,
+            "bottom": 446.70764902676405,
+            "font": "11px sans-serif",
+            "color": "#94a3b8",
+            "factor": 1,
+            "maxWidth": 578.8004866180049
+          }
+        ],
+        "outlineStrokeCount": 4,
+        "physicalSlotCount": 3,
+        "stage": [
+          1232,
+          672
+        ],
+        "actualTextHostContacts": [],
+        "circuitWidthCSS": 290.3807785888078,
+        "energyWidthCSS": 290.3807785888078
+      },
+      "png": "03-actual-measured-period-and-heat.png"
+    },
+    "pauseStable": true
+  },
+  "independentReadback": {
+    "archiveBytes": 4882817,
+    "crcCount": 12,
+    "video": {
+      "bytes": 1277056,
+      "sha256": "99d956bc48ec1265861b313b717e910a7263fb6f571137f8966774155e72fe64",
+      "stream": {
+        "codec_name": "vp9",
+        "width": 1280,
+        "height": 720,
+        "nb_read_frames": "156"
+      },
+      "duration": 6.24,
+      "PTS": [
+        0,
+        6.2
+      ],
+      "maxPtsGap": 0.040000000000000036,
+      "keyFrames": 2
+    },
+    "axis": {
+      "shared": {
+        "a": "totalEmEnergyJ",
+        "b": "jouleHeatJ",
+        "units": [
+          "J",
+          "J"
+        ],
+        "clocks": {
+          "canvas": 1.966666666666661,
+          "readouts": 1.966666666666661,
+          "chart": 1.966666666666661
+        },
+        "n": 119,
+        "titles": [
+          "总电磁储能 (J) · 点击切换",
+          "累计焦耳热 (J) · 点击切换"
+        ],
+        "paths": [
+          {
+            "points": 119,
+            "first": {
+              "x": 54.100000001490116,
+              "y": 24.100000001490116
+            },
+            "last": {
+              "x": 359.1000000014901,
+              "y": 80.10000000149012
+            },
+            "minY": 24.100000001490116,
+            "maxY": 80.10000000149012
+          },
+          {
+            "points": 119,
+            "first": {
+              "x": 54,
+              "y": 80
+            },
+            "last": {
+              "x": 359,
+              "y": 24
+            },
+            "minY": 24,
+            "maxY": 80
+          }
+        ],
+        "ticks": {
+          "left": [
+            "0",
+            "1"
+          ],
+          "right": []
+        },
+        "photo": "04-actual-shared-axes.png"
+      },
+      "separate": {
+        "a": "chargeQ",
+        "b": "currentI",
+        "units": [
+          "C",
+          "A"
+        ],
+        "clocks": {
+          "canvas": 1.966666666666661,
+          "readouts": 1.966666666666661,
+          "chart": 1.966666666666661
+        },
+        "n": 119,
+        "titles": [
+          "上板电荷 q (C) · 点击切换",
+          "有向电流 i (A) · 点击切换"
+        ],
+        "paths": [
+          {
+            "points": 119,
+            "first": {
+              "x": 54.100000001490116,
+              "y": 23.100000001490116
+            },
+            "last": {
+              "x": 330.1000000014901,
+              "y": 57.100000001490116
+            },
+            "minY": 23.100000001490116,
+            "maxY": 74.10000000149012
+          },
+          {
+            "points": 119,
+            "first": {
+              "x": 54,
+              "y": 39
+            },
+            "last": {
+              "x": 330,
+              "y": 38
+            },
+            "minY": 24,
+            "maxY": 74
+          }
+        ],
+        "ticks": {
+          "left": [
+            "0",
+            "0.5"
+          ],
+          "right": [
+            "-2",
+            "0"
+          ]
+        },
+        "photo": "04-actual-separate-axes.png"
+      }
+    },
+    "residualNative": {
+      "q": 3.7265607266689926e-11,
+      "i": 2.2715118674909718e-10,
+      "signedKVL": 0,
+      "energy": 1.9277601737144323e-10,
+      "inputWork": 0
+    },
+    "maxLiveWallSampleGapS": 0.0225
+  },
+  "rootSeparateStory": {
+    "run": 47458075397,
+    "artifact": 15905346778,
+    "sha256": "298239cdc1ab6d81a7ce957a4e2a3edd0946a37699105080567cc7688bb00837",
+    "nBytes": 3899872,
+    "harness": "77b9532877599080a8c1b6ba48e6e8d0f3dcc3b9",
+    "owner": "root",
+    "note": "Root independently verified real compact/UHD initial/advanced Story, not rerun in isolated branch. Native active-frame panel/chart clocks remain separate."
+  }
+}
