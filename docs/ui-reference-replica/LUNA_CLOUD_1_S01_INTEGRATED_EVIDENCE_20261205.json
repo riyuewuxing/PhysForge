@@ -1,0 +1,264 @@
+{
+  "model": "stse-tokamak-magnetic-mirror",
+  "coveredStock": 3,
+  "online": [
+    {
+      "id": 15941177230,
+      "run": 47539599572,
+      "zipSha256": "067a1738bbe3692f43ae14e098d138db4579783a6d6de2c7726e8269115a0b96",
+      "sha256Manifest": "d6d75fcc2394dd2251209699d0ab607208c8620ec047d1e714a2aa39a7b7b294",
+      "archiveCrc": "PASS",
+      "referencedSha256": "PASS",
+      "memberCount": 140,
+      "rows": 9,
+      "rawPng": 40,
+      "cdpJpeg": 90,
+      "actualRenderedStates": 181,
+      "svgs": [
+        {
+          "file": "S01-mirror-trapped-bounce-hd--native.svg",
+          "sha256": "bd23f14227e9659039fc39f408e22ba12e0ea4ef0c70eb835e921f13b3300473"
+        },
+        {
+          "file": "S01-mirror-loss-cone-escape-hd--native.svg",
+          "sha256": "f4a13c0b4cb997fbe4484f5bf1fade7b285505a30efd503fc2318ce4460d6477"
+        },
+        {
+          "file": "S01-tokamak-helical-confinement-hd--native.svg",
+          "sha256": "f5c1d8a39493f028e0a0893d34453b0dc226e5271892b7cb27f5a57777d81429"
+        }
+      ],
+      "html": null,
+      "browser": "158.0.8127.88",
+      "traceEvents": [
+        {
+          "type": "fusion-reflection",
+          "before": 1.1916666666666638,
+          "eventTime": 1.1956478244625002,
+          "after": 1.2166666666666637,
+          "physical": {
+            "vParallel": 3.1009313687317402e-12,
+            "bracketWidth": 6.208817162657587e-11
+          }
+        },
+        {
+          "type": "fusion-escape",
+          "before": 0.8374999999999982,
+          "eventTime": 0.8483354081835037,
+          "after": 0.8541666666666649,
+          "physical": {
+            "boundaryDistance": 5.862665908296094e-11,
+            "bracketWidth": 9.928971994631677e-11
+          }
+        }
+      ],
+      "actualTailScrollCases": [
+        "S01-mirror-trapped-bounce-hd",
+        "S01-mirror-loss-cone-escape-hd",
+        "S01-mirror-trapped-bounce-desktop",
+        "S01-mirror-trapped-bounce-qhd",
+        "S01-mirror-loss-cone-escape-compact",
+        "S01-mirror-trapped-bounce-phone"
+      ],
+      "failures": [
+        {
+          "row": "S01-mirror-trapped-bounce-hd",
+          "errors": [
+            "real-layer-roundtrip: AssertionError [ERR_ASSERTION]: actual canvas was not restored by layer reset"
+          ]
+        },
+        {
+          "row": "S01-tokamak-helical-confinement-hd",
+          "errors": [
+            "one-real-control-roundtrip: AssertionError [ERR_ASSERTION]: oracle actual=48 expected=47 absolute tolerance=1e-8"
+          ]
+        }
+      ],
+      "index": [
+        {
+          "row": "S01-mirror-trapped-bounce-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "native-playback": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "real-layer-roundtrip": "FAIL",
+            "camera-roundtrip": "PASS",
+            "native-svg-download": "PASS",
+            "speech-formula": "PASS",
+            "real-2d-3d": "PASS",
+            "stock-story-navigation": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 12,
+          "trace": 64,
+          "offline": null
+        },
+        {
+          "row": "S01-mirror-loss-cone-escape-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "native-playback": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "native-svg-download": "PASS",
+            "speech-formula": "PASS",
+            "real-2d-3d": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 6,
+          "trace": 51,
+          "offline": null
+        },
+        {
+          "row": "S01-tokamak-helical-confinement-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "native-playback": "PASS",
+            "one-real-control-roundtrip": "FAIL",
+            "native-svg-download": "PASS",
+            "speech-formula": "PASS",
+            "real-2d-3d": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 4,
+          "trace": 66,
+          "offline": null
+        },
+        {
+          "row": "S01-mirror-trapped-bounce-desktop",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "S01-mirror-trapped-bounce-qhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "S01-mirror-trapped-bounce-uhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "real-2d-3d": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "S01-mirror-loss-cone-escape-compact",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "S01-mirror-trapped-bounce-phone",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "real-2d-3d": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 4,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "S01-tokamak-helical-confinement-projector",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        }
+      ]
+    }
+  ],
+  "offline": {
+    "id": 15941221490,
+    "run": 47539715404,
+    "zipSha256": "3f4547b38314556a133afbcde672f4a78a4dabbbd51d395ad27c0f5be9516ead",
+    "sha256Manifest": "b494cced1829f07c1391899e70473effd1bad1cd9f4193b6132e43d37ddfe032",
+    "archiveCrc": "PASS",
+    "referencedSha256": "PASS",
+    "memberCount": 4,
+    "rows": 1,
+    "rawPng": 2,
+    "cdpJpeg": 0,
+    "actualRenderedStates": 0,
+    "svgs": [],
+    "html": {
+      "file": "stse-tokamak-magnetic-mirror.html",
+      "bytes": 2158939,
+      "gzip": 1165704,
+      "sha256": "e17b44dc155e3c9c51d6d42764a850c06765af758b2764c26f9889e07eb6b1e5"
+    },
+    "browser": "158.0.8127.88",
+    "traceEvents": [],
+    "actualTailScrollCases": [],
+    "failures": [],
+    "index": [
+      {
+        "row": "S01-standalone",
+        "checks": {
+          "motion": {
+            "oneStep": 0.016666666666666666,
+            "runPause": 0.19583333333333353,
+            "reset": 0
+          },
+          "projection": "2D classroom slice only"
+        },
+        "rawPng": 2,
+        "trace": 0,
+        "offline": {
+          "motion": {
+            "oneStep": 0.016666666666666666,
+            "runPause": 0.19583333333333353,
+            "reset": 0
+          },
+          "projection": "2D classroom slice only"
+        }
+      }
+    ]
+  },
+  "abcd": {
+    "A": "All three stock seeds real 1280 studio/direct, actual plotted positions and state.",
+    "B": "Selected 1024/1920/QHD/UHD/phone/projector. No all-combinations claim.",
+    "C": "Simulation reflection and escape event samples bracketed, and independent speed norm invariant from 181 real rendered points; these fixtures are nonoperational classroom demonstrations only.",
+    "D": "90 browser JPEG frames and true state capture, motion paused/reset/one-step. Trapped and escape events observed; helical display observed 1.5s, not full-device confinement certification.",
+    "E": "Actual compact/UHD/phone/projector selected images, 2D/3D teaching and color. Phone flat stage small and handle approaches formula; escalate shared clearance rather than claim pass.",
+    "F": "Real orbit pose/reset independent of physical state, 2D/3D reversal, stock Story 2/3, three SVG downloads; 2D true file:// motion. 47° off-grid preset intervention and screenshot layer restore FAIL, targeted on-grid and observed-geometry recheck.",
+    "G": "Nonoperational teaching only; no magnet/physical-device design, no changed solver."
+  },
+  "visuallyReviewed": [
+    "Trapped run late 1280 3D; loss-cone compact 3D; trapped phone flat; torus projector."
+  ],
+  "residual": "Corrected layer frame geometry, 48° in-range browser control, phone stage clearance. Actual GPU/device and physical performance not measured.",
+  "candidate": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "exactDistArtifact": 15940551496,
+  "runJobs": "Initial online jobs retain audit failures; standalone 4/4 checks and each fast branch package decoded on readback.",
+  "initialBrowserHarness": "926c63ed87896a9a2de995c888f4d503056d5928",
+  "offlineHarness": "0201ec2dcb4984bc7cae56528fa86759f6f51022",
+  "evidenceBoundary": "No strict signature, no shared/physics changes, no physical hardware or L3; tests and automated geometry never replace eye review. All source/build/browser/export work used the allowlisted public GitHub repository and standard runner. Public artifact ZIP and referenced files were independently re-read without generating substitute originals.",
+  "knownAuditIssue": "Initial draw observer did not clear on the host's full-canvas fillRect, and visually included old paints; numerical label overlaps in those initial reports are not a single-frame measurement. Locator screenshot restore initially mixed visible overlays and the canvas; preserve FAIL and use raw backing RGBA/actual geometry to resolve. Follow-up run 47540189770 was intentionally blocked before browser by audit closure rejection of the newly added offline-only file, which is individually allowlisted at 86a224cfd1309ce5ab0a38986d819fea9d5104f0."
+}
