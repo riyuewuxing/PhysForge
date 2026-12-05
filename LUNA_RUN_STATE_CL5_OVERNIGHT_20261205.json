@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "agent": "Luna 5 (Dot internal)",
+  "branch": "assist/v4-dot-overnight-cl5-geometry",
+  "task_id": "PF-V4-NIGHT-CL5-20261205",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-05T15:51:59.499Z",
+  "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "product_status": "INTEGRATED_CANDIDATE_UNVERIFIED",
+  "last_evidence": [],
+  "completed": [
+    "Verified exact existing branch at the authorised candidate; no branch recreation.",
+    "Verified riyuewuxing/PhysForge visibility=public; standard CI and deploy push gates both limited to main."
+  ],
+  "remaining": [
+    "em-3d-magnetic-fields: scoped evidence gap audit (9 presets)",
+    "builder-composite-em-field: scoped evidence gap audit (5 presets)"
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Index earlier artifacts and exact input closure, then reuse CL1's exact sealed build for independent, branch-only public-runner checks. No model or host edits without a measured local defect."
+}
