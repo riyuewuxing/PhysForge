@@ -1,0 +1,25 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "spring-recontact",
+  "before": 118,
+  "after": 119,
+  "eligible": 258,
+  "source": "04d3e1cc45ca44ebcc412a6c66957b0b89d6d89f",
+  "stage": "afa66a48f875e11d127fcb4fac9d0fb4464a8b48",
+  "plugin": "7ea5c5ef5e9406a3b7977418a918a0cff15c0324",
+  "links": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15849415363",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47458253371/artifacts/15905796606",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47458729335/artifacts/15906681395",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47459153479/artifacts/15905297946"
+  ],
+  "scope": "Exact k30 30° ideal two blocks and first recontact halt, not post-impact collision or real apparatus",
+  "A": "Real current 4/6 generated Story4 and workbench, true event bracket with pause single step/reset and same held state after return.",
+  "B": "Native 1024 previously 58.45% of m2 real polygon covered by right formula during free phase; after exact fit zero coverage at startup/separated/terminal with scale 0.81058 unchanged across phases. Both blocks and labels visible in actual original, and 4K terminal true row widths 811/811.",
+  "C": "Separate at original spring length then free event gap observed ~.46180m before m2 catches m1. Native event terminal t=1.6103797957873471, gap≈1.064e-12 m, actual normal force zero and approaching relatives near −3.65486m/s; v1+1.003 and v2−2.652m/s. No impulse or post-impact state is synthesized; earlier root agrees within 2.91e−13s.",
+  "D": "89 actual native CDP frames/88 unique physics states from verified same solver; independent current corrected 94 coherent browser snapshots with Canvas, DOM, plot zero time lag and a1 within .0005. Original geometry/finite scope was measured over actual physical trajectory and locked camera all phases.",
+  "E": "Current actual readouts folded into four readable lines no horizontal crop; true worksheet arrows remain physical, stock start text positive clearance min3.651px and terminal sidebar min115.361px from physical ink, actual new native 1160×540 and real file viewed. No hardware claim.",
+  "F": "Trusted block compression drag/reset, real question-aligned writeout, both graph quantities and last-point clock, no-net actual single file step/pause/recontact halt/reset and new verified formula. Effective physical exact 94/94.",
+  "G": "Local typography/worksheet and exact classroom finite dynamic fit/current publish only; solver/geometry/output physics unchanged through import. k40 and horizontal already qualified negative control unchanged; no release or L3.",
+  "worker": "https://github.com/riyuewuxing/PhysForge/blob/f06155da663b5e45770539682559ea5e34021593/simulations/mech-spring-separation/V4_M08_SPRING_RECONTACT_LUNA_A_RECEIPT.md"
+}

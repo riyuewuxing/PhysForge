@@ -61,11 +61,12 @@ describe('M08 exact incline worksheet caption clearance',()=>{
     const s=createInitialState(incline);
     expect(plugin.exportDiagramIR!(s,incline,without).primitives)
       .toEqual(springDiagram(s,incline,without).items.map(q=>q.primitive));
-    for(const v of [p,...springSepPresets.filter(q=>q.id!==target&&q.id!==horizontal).map(q=>get(q.id))]){
+    for(const v of [p,...springSepPresets.filter(q=>q.id!==target&&q.id!==horizontal&&q.id!=='spring-recontact').map(q=>get(q.id))]){
       const a=createInitialState(v);
       expect(plugin.exportDiagramIR!(a,v).primitives).toEqual(springDiagram(a,v).items.map(q=>q.primitive));
     }
     // Horizontal output is intentionally from its existing separate hook;
-    // the dedicated signed stock test and the native byte negative cover it.
+    // its signed stock test still covers it. The newly intentional recontact
+    // drawing change has its own stricter test and previous-SVG negatives.
   });
 });
