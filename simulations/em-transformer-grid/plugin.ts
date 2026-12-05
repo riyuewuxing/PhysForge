@@ -106,35 +106,35 @@ function transformerPortraitScene(s:TransformerGridState,p:TransformerGridParams
   if(layers.has('topology')){
     if(!grid){
       label(0,10.78,'理想多副线圈 · 有效值稳态','ink');
-      label(0,9.86,'原边 · n₁='+p.n1Ratio+' · R₀='+p.primaryR0+' Ω','source');
+      label(1.35,9.72,'原边 · n₁='+p.n1Ratio+' · R₀='+p.primaryR0+' Ω','source');
       // A shared magnetic core couples three electrically isolated winding loops.
-      rect(-.68,2.62,.12,6.15,'core',true);rect(-.44,2.62,.12,6.15,'core',true);
+      rect(-1.10,2.02,.12,6.95,'core',true);rect(-.86,2.02,.12,6.95,'core',true);
       sine(-2.12,8.48,.25,'source');
       line(-2.12,8.73,-2.12,8.96,'source');line(-2.12,8.96,-1.78,8.96,'source');
-      rect(-1.78,8.86,.48,.20,'heat');line(-1.30,8.96,-.80,8.96,'source');
-      coil(-.80,8.96,7.96,p.n1Ratio,-1,'source');line(-.80,7.96,-2.12,7.96,'source');line(-2.12,7.96,-2.12,8.23,'source');
-      label(1.35,7.68,'U₀='+value(c.uSourceV,'V'),'source');
-      label(1.35,7.28,'U₁='+value(c.u1,'V')+trend(c.u1,s.baseline.u1),'source');
-      label(1.35,6.88,'I₁='+value(c.i1,'A',2)+trend(c.i1,s.baseline.i1),'source');
-      label(1.35,6.48,'P₁='+power(c.pTransformerInW,false),'source');
+      rect(-1.78,8.86,.32,.20,'heat');line(-1.46,8.96,-1.04,8.96,'source');
+      coil(-1.04,8.96,7.96,p.n1Ratio,-1,'source');line(-1.04,7.96,-2.12,7.96,'source');line(-2.12,7.96,-2.12,8.23,'source');
+      label(1.35,8.80,'U₀='+value(c.uSourceV,'V'),'source');
+      label(1.35,8.35,'U₁='+value(c.u1,'V')+trend(c.u1,s.baseline.u1),'source');
+      label(1.35,7.90,'I₁='+value(c.i1,'A',2)+trend(c.i1,s.baseline.i1),'source');
+      label(1.35,7.45,'P₁='+power(c.pTransformerInW,false),'source');
 
-      const t2=6.20,b2=5.28,right=.90,sx=-.32;
-      label(1.35,6.72,'副边 2 · '+(p.parallelUsersCount>0?p.parallelUsersCount+' 户并联':'0 户 · 开路'),'load');
+      const t2=6.30,b2=5.45,right=-.35,sx=-.70;
+      label(1.35,6.90,'副边 2 · '+(p.parallelUsersCount>0?p.parallelUsersCount+' 户并联':'0 户 · 开路'),'load');
       coil(sx,t2,b2,p.n2Ratio,1,'load');
       if(p.parallelUsersCount>0){
-        line(sx,t2,right,t2,'load');line(right,t2,right,5.84,'load');rect(right-.22,5.58,.44,.26,'load');line(right,5.58,right,b2,'load');line(right,b2,sx,b2,'load');
+        line(sx,t2,right,t2,'load');line(right,t2,right,5.96,'load');rect(right-.18,5.70,.36,.26,'load');line(right,5.70,right,b2,'load');line(right,b2,sx,b2,'load');
       }else{
-        line(sx,t2,.20,t2,'load');dot(.20,t2,'load');dot(.58,t2,'load');line(.20,t2,.58,t2+.13,'gold');
+        line(sx,t2,-.98,t2,'load');dot(-.98,t2,'load');dot(-.62,t2,'load');line(-.98,t2,-.62,t2+.13,'gold');
       }
-      label(1.35,4.86,'U₂='+value(c.u2,'V')+trend(c.u2,s.baseline.u2)+' · n₂='+p.n2Ratio,'load');
-      label(1.35,4.43,'I₂='+value(c.i2,'A',2)+trend(c.i2,s.baseline.i2),'load');
-      label(1.35,4.00,p.parallelUsersCount>0?'N='+p.parallelUsersCount+' · R₂/N='+(p.loadR2/p.parallelUsersCount).toFixed(1)+' Ω':'N=0 · R₂ 开路','load');
+      label(1.35,5.05,'U₂='+value(c.u2,'V')+trend(c.u2,s.baseline.u2)+' · n₂='+p.n2Ratio,'load');
+      label(1.35,4.60,'I₂='+value(c.i2,'A',2)+trend(c.i2,s.baseline.i2),'load');
+      label(1.35,4.15,p.parallelUsersCount>0?'N='+p.parallelUsersCount+' · R₂/N='+(p.loadR2/p.parallelUsersCount).toFixed(1)+' Ω':'N=0 · R₂ 开路','load');
 
       const t3=2.90,b3=2.00;
       label(1.35,3.55,'副边 3 · S '+(p.branch3Closed?'闭合':'断开')+' · R₃='+p.loadR3+' Ω','load');
-      coil(sx,t3,b3,p.n3Ratio,1,'load');line(sx,t3,.88,t3,'load');dot(.88,t3,'load');dot(1.25,t3,'load');
-      line(.88,t3,1.25,t3+(p.branch3Closed?0:.15),p.branch3Closed?'load':'gold');
-      line(1.25,t3,right,t3,'load');line(right,t3,right,b3,'load');rect(right-.22,(t3+b3)/2-.13,.44,.26,'load');line(right,b3,sx,b3,'load');
+      coil(sx,t3,b3,p.n3Ratio,1,'load');line(sx,t3,right,t3,'load');dot(right,t3,'load');dot(right+.36,t3,'load');
+      line(right,t3,right+.36,t3+(p.branch3Closed?0:.15),p.branch3Closed?'load':'gold');
+      line(right+.36,t3,.10,t3,'load');line(.10,t3,.10,b3,'load');rect(-.08,(t3+b3)/2-.13,.36,.26,'load');line(.10,b3,sx,b3,'load');
       label(1.35,1.57,'U₃='+value(c.u3,'V')+trend(c.u3,s.baseline.u3)+' · n₃='+p.n3Ratio,'load');
       label(1.35,1.14,'I₃='+value(c.i3,'A',2)+trend(c.i3,s.baseline.i3),'load');
 
