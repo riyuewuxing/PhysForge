@@ -179,3 +179,7 @@ undefined
 ### M02 光滑斜面与水平拉力：已整合角域公式和紧凑标签
 
 [真原件和隔离回执](https://github.com/riyuewuxing/PhysForge/blob/a1edc57b36225db20e09605cdf53faefcee4a018/simulations/mech-dynamic-equilibrium/V4_M02_SIMILAR_TRIANGLE_LUNA_A_RECEIPT.md)逐项验证真实角度限位、复位、图层、断网版本及 SVG。10°–75° 最小是 3.46N；趋于 0N 只属角域外极限。1024 的真实 N 字无需改物理线已腾出 37.50px 净空。根实际核原图，保留量级与真实拖拽，自动扫描本体仍待当前合成逐帧审查。另使死结单测显式断言标签及箭头存在，保持原所有数值比较，修正全局 TypeScript 索引诊断。严格台账不变。
+
+### M02 光滑斜面与水平拉力严格通过 · 113/258（43.8%）
+
+真实原片扫完一整圈参数历程：141 张唯一 1280 原始画面、418 个真样本，近 75° 与 10° 处的力均符合独立静力解，读数及曲线零时差。修清 3.46N 角域内最小与角域外零极限，实际紧凑、真手柄、离线、图层和 SVG 均验。该扫角仅演示不同静平衡构型，不声明物体真实运动。详见 `docs/v4-m02-dot-similar-triangle-strict-closure.json`。

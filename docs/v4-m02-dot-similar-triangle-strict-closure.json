@@ -1,0 +1,30 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "similar-triangle-support",
+  "strict": {
+    "before": 112,
+    "after": 113,
+    "eligible": 258
+  },
+  "exactSource": "e3f939b1496c1c69d71404a133e2ef615852963c",
+  "product": {
+    "stage": "99ebba128810398da50e7994e8fa6eb08a054928",
+    "plugin": "3f9eb469bc6705dcf831f17f462fcbf4188e6ea3"
+  },
+  "nativeRun": 47456287147,
+  "artifact": 15904608471,
+  "zipSHA256": "b0e5aba43a569e259b5feb4e5b447dac9b0367ce484a5ee89d7f25e93cc0a1f3",
+  "A": "Actual 1280 workbench; 1024 classroom/Story3; trusted 42/10/75° physical angle input stops and settled t=0. The generated Story keeps the force diagram and its formula clear.",
+  "B": "Exact modified 1024 direct mg ink real 37.504 CSS px from formula and 13.938 px from arrow. 4K geometry remains unchanged; measured previous four widths and two themes reused where dependencies unchanged, not global matrix.",
+  "C": "Point-object ideal statics only: N=mg/cos θ, F=mg tan θ; force polygon closes and normal perpendicular. At 10°, F=3.45600882N with m=2kg; extrapolated θ→0 is outside reachable [10°,75°]. Actual endpoint errors on full sweep below 7.2e-14.",
+  "D": "Native 1280×720 actual continuous sweep 0.01667→7.02917s, 141 unique CDP original JPEGs and 418 actual rendered states; max sample gap .083331s in screenshot clock; 74.99815° at 2.195833s, 10.000269° at 5.679167s, verified at high and low with original frames 045/115. All sampled Canvas/visible readouts/chart times aligned. This is configuration scan time, not motion predicted by a dynamics engine.",
+  "E": "Old full actual 900×860 native SVG and real paper geometry unchanged; current 1024/4K/file labels and revised accessible bound visually reviewed. No external printer or display.",
+  "F": "True pointer limit, reset, independent field/force triangle layers with exact backing restoration, real angle-based graph, same-dependency ruler/angles, true file Home/End from original plus revised exact offline construction and formula.",
+  "G": "One mode's label/formula and exact 2kg/30° autoSweep current publish guard; no change solver/force geometry/statics or durable sample cadence. Other models and hardware/BYOK/L3 not claimed.",
+  "urls": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47454423958/artifacts/15903782204",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47454830260/artifacts/15904383886",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47456287147/artifacts/15904608471"
+  ],
+  "worker": "https://github.com/riyuewuxing/PhysForge/blob/a1edc57b36225db20e09605cdf53faefcee4a018/simulations/mech-dynamic-equilibrium/V4_M02_SIMILAR_TRIANGLE_LUNA_A_RECEIPT.md"
+}

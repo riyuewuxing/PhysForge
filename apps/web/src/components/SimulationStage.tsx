@@ -3655,7 +3655,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // tension readouts together. Publish one current display sample, without
         // changing the solver, durable sample cadence, or paused replay behavior.
         const alignedKnotSweep=p.meta.id==='mech-dynamic-equilibrium'&&
-          (pm.mode==='active-pulley-knot'||pm.mode==='dead-knot-rotate')&&
+          (pm.mode==='active-pulley-knot'||pm.mode==='dead-knot-rotate'||
+            (pm.mode==='hemisphere-similar'&&pm.mass===2&&pm.sweepAngleDeg===30))&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
         const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&isStockCausalWaveTeaching(pm)&&latestRef.current.scrubTime==null;
         if(alignedKnotSweep||alignedCausalWave) {
