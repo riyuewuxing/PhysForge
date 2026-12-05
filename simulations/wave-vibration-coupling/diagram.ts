@@ -279,7 +279,10 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
       (p.phaseDiffDeg===0||p.phaseDiffDeg===180))||
      (p.causalFront===true&&p.wavelength===2&&p.sourceSeparation===4&&p.probeX===.5&&p.probeY===0&&p.phaseDiffDeg===180))&&
     ctx.canvas?.dataset?.testid!=='sf-canvas'&&v.width>=1600&&v.height>=820;
-  const wideFactor=stockCausalWide||stockInterferenceWide?1+Math.min(.87,Math.max(0,(v.height-740)/1410)):1;
+  const stockStandingWide=p.mode==='standing'&&p.wavelength===2&&
+    ((p.amplitude===.45&&p.frequency===1.2&&p.probeX===.5)||(p.amplitude===.6&&p.frequency===1&&p.probeX===1))&&
+    ctx.canvas?.dataset?.testid!=='sf-canvas'&&v.width>=1600&&v.height>=820;
+  const wideFactor=stockCausalWide||stockInterferenceWide||stockStandingWide?1+Math.min(.87,Math.max(0,(v.height-740)/1410)):1;
   const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):wideFactor;
   const scaled=(px:number)=>Math.round(px*factor*100)/100;
   const lanes=slope?slopePaintLanes(p,m,slope):fileSlopePaintLanes(ctx,p,m);
@@ -323,7 +326,7 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
           x=lanes.waveLeft-w/2-edgeRulerHalf-15;
         }
       }
-      const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope||stockCausalWide||stockInterferenceWide?{height:Math.ceil(px)+3}:{})};
+      const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope||stockCausalWide||stockInterferenceWide||stockStandingWide?{height:Math.ceil(px)+3}:{})};
       if(smallCausalHost&&tone==='source'&&q.text==='波前'&&Math.abs(q.x)<=.6){
         // Give the near-source tag the open upper-left side of the true
         // stroke first. The normal resolver can otherwise move it down

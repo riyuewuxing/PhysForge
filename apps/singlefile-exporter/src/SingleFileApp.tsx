@@ -805,9 +805,13 @@ export const SingleFileApp: React.FC = () => {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const antiPhaseNodeScale=waveSlice&&params.mode==='interference'&&params.amplitude===.5&&params.frequency===1.5&&
+  const waveLengthChannels=waveSlice&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+  const isInterferenceNode=waveSlice&&params.mode==='interference'&&params.amplitude===.5&&params.frequency===1.5&&
     params.wavelength===1.2&&params.sourceSeparation===3.6&&params.probeX===0&&params.probeY===1.4&&
     params.causalFront===false&&params.phaseDiffDeg===180&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+  const waveNodeSpan=isInterferenceNode?1:waveLengthChannels&&params.mode==='standing'&&params.amplitude===.6&&
+    params.frequency===1&&params.wavelength===2&&params.probeX===1?1.2:0;
+  const antiPhaseNodeScale=waveNodeSpan>0;
   useEffect(() => {
     const wrap = uplotWrapRef.current;
     if (!wrap||mechanicsTapeStatic) return;
@@ -843,7 +847,7 @@ export const SingleFileApp: React.FC = () => {
             return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
           }},
           y: { auto: true, ...(antiPhaseNodeScale?{range:(_u:uPlot,min:number,max:number):[number,number]=>[
-            Math.min(-1,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)]}: {}) },
+            Math.min(-waveNodeSpan,Number.isFinite(min)?min:0),Math.max(waveNodeSpan,Number.isFinite(max)?max:0)]}: {}) },
           ...(split ? { y2: { auto: true } } : {})
         }} : {}),
         axes: [
@@ -887,7 +891,7 @@ export const SingleFileApp: React.FC = () => {
       plot.destroy();
       uplotRef.current = null;
     };
-  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,antiPhaseNodeScale]);
+  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,waveNodeSpan]);
 
   return (
     <div

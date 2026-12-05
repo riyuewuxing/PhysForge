@@ -127,6 +127,12 @@ const paramSchema: readonly ParamFieldSpec<WaveCouplingParams>[] = [
 
 
 const liveFormulas: readonly LiveFormulaSpec[] = [{
+  id: 'standing-wave',
+  title: '驻波位移 · 等幅相向',
+  latex: 'y=2A\\sin(kx)\\cos(\\omega t)',
+  bindings: [],
+  when: { mode: ['standing'] }
+}, {
   "id": "wave-speed",
   "title": "行波波速",
   "latex": "v=\\htmlClass{pf-live-var}{\\htmlData{param=wavelength}{\\lambda}}\\htmlClass{pf-live-var}{\\htmlData{param=frequency}{f}}",
