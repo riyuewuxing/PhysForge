@@ -32,7 +32,7 @@ describe('W01 live and substituted equation layout',()=>{
   const formulas=(params:WaveCouplingParams)=>waveVibrationCouplingPlugin.formatFormulas?.(createInitialState(params),params)??[];
 
   it('stacks the retarded-distance relation and keeps each Doppler branch condition explicit',()=>{
-    const q={...baseParams,mode:'doppler' as const,sourceSpeedRatio:1.15};
+    const q={...baseParams,mode:'doppler' as const,sourceSpeedRatio:.55};
     const rows=formulas(q),retarded=rows.find(row=>row.id==='retarded-wave'),doppler=rows.find(row=>row.id==='doppler-formula');
     expect(retarded?.latex).toContain('c(t-\\tau)=d(\\tau)');
     expect(retarded?.latex).toContain('\\Delta x=x_P-x_S(\\tau)');
@@ -44,15 +44,28 @@ describe('W01 live and substituted equation layout',()=>{
     expect(doppler?.latex).toContain('\\beta&<1');
     expect(doppler?.latex).toContain('f_{\\rm front}&=\\frac{f}{1-\\beta}');
     expect(doppler?.latex).toContain('f_{\\rm back}&=\\frac{f}{1+\\beta}');
-    expect(rows.find(row=>row.id==='mach-envelope')?.latex).toBe('\\sin\\alpha=1/\\beta');
+
+    const sonic=formulas({...q,sourceSpeedRatio:1}).find(row=>row.id==='doppler-formula');
+    expect(sonic?.latex).toContain('\\beta&=1');
+    expect(sonic?.latex).toContain('f_{\\rm front}&=\\text{未定义}');
+    expect(sonic?.latex).not.toContain('\\frac{f}{1-\\beta}');
+    expect(sonic?.latex).toContain('f_{\\rm back}&=\\frac{f}{1+\\beta}');
+    const supersonic=formulas({...q,sourceSpeedRatio:1.15});
+    const supersonicFrequency=supersonic.find(row=>row.id==='doppler-formula');
+    expect(supersonicFrequency?.latex).toContain('\\beta&>1');
+    expect(supersonicFrequency?.latex).not.toContain('f_{\\rm front}');
+    expect(supersonicFrequency?.latex).toContain('f_{\\rm back}&=\\frac{f}{1+\\beta}');
+    expect(supersonic.find(row=>row.id==='mach-envelope')?.latex).toContain('\\beta&>1');
+    expect(supersonic.find(row=>row.id==='mach-envelope')?.latex).toContain('\\sin\\alpha&=1/\\beta');
+
     const live=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='retarded-wave');
-    const sonic=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='sonic-arrival-wave');
+    const sonicLive=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='sonic-arrival-wave');
     expect(live?.latex).toContain('\\begin{gathered}');
     expect(live?.latex).toContain('\\Delta x=x_P-x_S(\\tau)');
-    expect(sonic?.latex).toContain('d(\\tau)^2=\\Delta x^2+\\Delta y^2');
-    expect(sonic?.latex).toContain('d(\\tau)\\ge0');
-    expect(sonic?.latex).toContain('0\\le\\tau\\le t');
-    expect(sonic?.latex).toContain('\\beta=1');
+    expect(sonicLive?.latex).toContain('d(\\tau)^2=\\Delta x^2+\\Delta y^2');
+    expect(sonicLive?.latex).toContain('d(\\tau)\\ge0');
+    expect(sonicLive?.latex).toContain('0\\le\\tau\\le t');
+    expect(sonicLive?.latex).toContain('\\beta=1');
   });
 
   it('stacks signed interference phase rows and retains the two-arrivals amplitude condition',()=>{

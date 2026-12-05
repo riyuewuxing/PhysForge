@@ -382,11 +382,25 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
     const f=(n:number|undefined,d=3)=>n===undefined?'\\text{未定义}':n.toFixed(d);
     if(p.mode==='doppler'){
       const d=computeDopplerFrequencies(p);
+      const frequencyRow=p.sourceSpeedRatio<1?{
+        id:'doppler-formula',label:'亚声速轴向单支频率（须已接收）',
+        latex:'\\begin{aligned}\\beta&<1\\\\f_{\\rm front}&=\\frac{f}{1-\\beta}\\\\f_{\\rm back}&=\\frac{f}{1+\\beta}\\end{aligned}',
+        substitutedLatex:'\\begin{aligned}f_{\\rm front}&='+f(d.frontFreq,2)+'\\\\f_{\\rm back}&='+f(d.backFreq,2)+'\\end{aligned}'
+      }:p.sourceSpeedRatio===1?{
+        id:'doppler-formula',label:'声速边界 · 前向周期频率未定义',
+        latex:'\\begin{aligned}\\beta&=1\\\\f_{\\rm front}&=\\text{未定义}\\\\f_{\\rm back}&=\\frac{f}{1+\\beta}\\end{aligned}',
+        substitutedLatex:'\\begin{aligned}f_{\\rm front}&=\\text{未定义}\\\\f_{\\rm back}&='+f(d.backFreq,2)+'\\end{aligned}'
+      }:{
+        id:'doppler-formula',label:'超声速后向轴向单支频率（须已接收）',
+        latex:'\\begin{aligned}\\beta&>1\\\\f_{\\rm back}&=\\frac{f}{1+\\beta}\\end{aligned}',
+        substitutedLatex:'\\begin{aligned}f_{\\rm back}&='+f(d.backFreq,2)+'\\end{aligned}'
+      };
+      const machRow=p.sourceSpeedRatio>1?[{id:'mach-envelope',label:'有限历程马赫包络，非真实激波强度',
+        latex:'\\begin{aligned}\\beta&>1\\\\\\sin\\alpha&=1/\\beta\\end{aligned}',
+        substitutedLatex:'\\alpha='+f(o.machAngleDeg,2)+'^\\circ'}]:[];
       return [{id:'retarded-wave',label:'因果接收时间 · 等幅标量模型',latex:'\\begin{gathered}\\Delta x=x_P-x_S(\\tau)\\\\\\Delta y=y_P-y_S(\\tau)\\\\d(\\tau)^2=\\Delta x^2+\\Delta y^2\\\\d(\\tau)\\ge0\\\\c(t-\\tau)=d(\\tau)\\\\0\\le\\tau\\le t\\end{gathered}',
         substitutedLatex:'\\begin{aligned}\\beta&='+p.sourceSpeedRatio.toFixed(2)+'\\\\N_{\\rm branch}&='+s.arrivalCount+'\\\\f_{\\rm local}&='+f(s.localFrequencyHz,2)+'\\end{aligned}'},
-        {id:'doppler-formula',label:'轴上单支频率（须已接收）',latex:'\\begin{aligned}\\beta&<1\\\\f_{\\rm front}&=\\frac{f}{1-\\beta}\\\\f_{\\rm back}&=\\frac{f}{1+\\beta}\\end{aligned}',
-        substitutedLatex:'\\begin{aligned}f_{\\rm front}&='+f(d.frontFreq,2)+'\\\\f_{\\rm back}&='+f(d.backFreq,2)+'\\end{aligned}'},
-        ...(p.sourceSpeedRatio>1?[{id:'mach-envelope',label:'有限历程马赫包络，非真实激波强度',latex:'\\sin\\alpha=1/\\beta',substitutedLatex:'\\alpha='+f(o.machAngleDeg,2)+'^\\circ'}]:[])];
+        frequencyRow,...machRow];
     }
     if(p.mode==='interference')return [{id:'interference-delta',label:'有符号波程差与两源到齐后的相位条件',latex:'\\begin{aligned}\\Delta r&=r_2-r_1\\\\\\Delta\\phi&=\\phi_0-k\\Delta r\\end{aligned}',
       substitutedLatex:'\\begin{aligned}\\Delta r&='+f(o.signedPathDifference)+'\\text{ m}\\\\\\Delta\\phi&='+f(o.phaseAtProbeDeg,1)+'^\\circ\\\\N&='+o.activeCount+'\\end{aligned}'},
