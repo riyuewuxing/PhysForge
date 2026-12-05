@@ -1915,8 +1915,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const exactRippleDouble=pm.mode==='double-slit'&&pm.waveSpeed===1&&pm.wavelengthCells===10&&
       pm.slitWidthCells===5&&pm.slitSepCells===30&&pm.amplitude===1;
     const rippleDoubleStockStory=rippleBeat?.id==='fdtd-double-slit-interference'&&exactRippleDouble;
+    const rippleFastStockStory=rippleBeat?.id==='fdtd-double-slit-fast'&&pm.mode==='double-slit'&&pm.waveSpeed===2&&
+      pm.wavelengthCells===10&&pm.slitWidthCells===5&&pm.slitSepCells===30&&pm.amplitude===1;
+    const rippleObstacleStockStory=rippleBeat?.id==='fdtd-obstacle-shadow-bend'&&pm.mode==='obstacle-diffraction'&&pm.waveSpeed===1&&
+      pm.wavelengthCells===12&&pm.slitWidthCells===5&&pm.slitSepCells===28&&pm.amplitude===1;
     const rippleStockStory=!!rippleDeck&&rippleDeck.id==='wave-2d-ripple-fdtd:presets'&&
-      (rippleSingleStockStory||rippleInvalidStockStory||rippleRefractionStockStory||rippleDoubleStockStory)&&rippleBeat?.simAction==='reset-pause'&&!rippleBeat.camera&&
+      (rippleSingleStockStory||rippleInvalidStockStory||rippleRefractionStockStory||rippleDoubleStockStory||rippleFastStockStory||rippleObstacleStockStory)&&rippleBeat?.simAction==='reset-pause'&&!rippleBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const priorRippleStory=rippleStockStoryCameraRef.current;
@@ -1934,7 +1938,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       (!requestedStoryDeckRef.current||rippleStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(p.meta.id==='wave-2d-ripple-fdtd'&&drawState!==null){
       const model=p as unknown as RippleStagePlugin,cur=latestRef.current,v=viewportRef.current;
-      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,rippleStockStory,rippleInvalidStockStory,rippleRefractionStockStory,rippleDoubleStockStory]);
+      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,rippleStockStory,rippleInvalidStockStory,rippleRefractionStockStory,rippleDoubleStockStory,rippleFastStockStory,rippleObstacleStockStory]);
       const fresh=rippleSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1944,7 +1948,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const hud=rippleStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
         const baselineBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const bottom=rippleStockStory?Math.min(baselineBottom,v.height-16,hud&&hud.height>0?hud.top-box.top-16:v.height-16):baselineBottom;
-        const title=rippleStockStory&&(rippleInvalidStockStory||rippleRefractionStockStory||rippleDoubleStockStory)?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const title=rippleStockStory&&(rippleInvalidStockStory||rippleRefractionStockStory||rippleDoubleStockStory||rippleFastStockStory||rippleObstacleStockStory)?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
         const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
         rippleSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
@@ -3751,7 +3755,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           pm.springK===30&&pm.inclineDeg===30&&pm.initialComp===.98&&pm.externalForce===0&&latestRef.current.scrubTime==null;
         const alignedDoubleRipple=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='double-slit'&&pm.waveSpeed===1&&
           pm.wavelengthCells===10&&pm.slitWidthCells===5&&pm.slitSepCells===30&&pm.amplitude===1&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple) {
+        const alignedAdditionalRipple=p.meta.id==='wave-2d-ripple-fdtd'&&pm.amplitude===1&&pm.slitWidthCells===5&&
+          ((pm.mode==='double-slit'&&pm.waveSpeed===2&&pm.wavelengthCells===10&&pm.slitSepCells===30)||
+           (pm.mode==='obstacle-diffraction'&&pm.waveSpeed===1&&pm.wavelengthCells===12&&pm.slitSepCells===28))&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedAdditionalRipple) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);

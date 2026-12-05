@@ -45,6 +45,7 @@ try{
      c.stock=await measure(p);assert.equal(c.stock.physics.outerTime,0);assert.equal(c.stock.physics.mode,mode);
      await snap(p,c,preset+'-'+width+'-native-stock-story');
      const a=c.stock.profile;c.profileChrome=[c.stock.formula,c.stock.controls,c.stock.story].map(q=>q?outside(a,q):null);
+     assert.ok(c.stock.v.automatic&&c.profileChrome.every(x=>x!==null&&x>10),JSON.stringify(c.profileChrome));
      if(width===1024){
       const play=id('fullscreen-controls').getByTestId('btn-play-pause');await play.click();
       const first=await p.evaluate(()=>new Promise((yes,no)=>{

@@ -141,7 +141,7 @@ describe('W02 single-slit signed legend paint only',()=>{
     const endpoint=stock.texts.filter(t=>['−2.00','+2.00'].includes(t.text));
     expect(endpoint.map(x=>x.text)).toEqual(['−2.00','+2.00']);
     expect(endpoint.every(x=>pixelIntersection(x.ink,band)===0&&Number.parseFloat(x.font)>=14)).toBe(true);
-    const legacy=p('fdtd-double-slit-fast'),old=recordingCanvas();
+    const legacy={...p('fdtd-double-slit-fast'),amplitude:.9},old=recordingCanvas();
     const v:Viewport={width:1440,height:900,dpr:1,scale:1,offsetX:0,offsetY:0};
     const fitted=fitRippleViewport(v,{left:38,right:1382,top:70,bottom:790})!;
     renderRipple(old.ctx,createInitialState(legacy),legacy,fitted,new Set(['waveField','screenProfile']));

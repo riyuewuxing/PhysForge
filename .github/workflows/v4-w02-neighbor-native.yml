@@ -35,13 +35,13 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts"
           install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
           fc-cache -f
-      - name: Verify unchanged real solver and source scope
+      - name: Verify unchanged real solver and shared scope
         run: pnpm exec vitest run simulations/wave-2d-ripple-fdtd
       - name: Build the isolated exact Pages scope once, no deploy
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Read native compact receiver and UHD without declaring pass
+      - name: Verify previously obstructed academic receiver cases safely
         run: |
           node --check scripts/dot-w02-neighbor-native.mjs
           node scripts/dot-w02-neighbor-native.mjs
