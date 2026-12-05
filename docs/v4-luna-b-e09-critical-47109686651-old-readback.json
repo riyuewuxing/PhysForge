@@ -1,0 +1,111 @@
+{
+  "status": "NATIVE_DIRECTION_REUSED_NOT_A_CURRENT_VIDEO_OR_SIGNOFF",
+  "base": "afaed1c303917474be350382eb1bcc6d753e1038",
+  "archive": {
+    "id": 15721521100,
+    "run": 47109686651,
+    "sha256": "cc06fa1f6c50085bedd1568b37849d2f456256af6e62295657ed3b8ddced3cb4",
+    "crc": 27,
+    "bytes": 15616147
+  },
+  "exactPhysicsDependencies": {
+    "simulations/em-lc-rlc-oscillation/engine.ts": [
+      "a8f99131f3406ce4553772c87db94c72e5d14386",
+      "a8f99131f3406ce4553772c87db94c72e5d14386"
+    ],
+    "simulations/em-lc-rlc-oscillation/presets.ts": [
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+      "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+    ],
+    "packages/physics-core/src/integrators/index.ts": [
+      "4a757f50ff702a9ac848de6d7c960b6388e71890",
+      "4a757f50ff702a9ac848de6d7c960b6388e71890"
+    ]
+  },
+  "source": "6c40e5a0cc5c3523953a531597c49dadc5adb45f",
+  "oldBuild": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "reportSha": "64f698ef6c9c335d1a509fc22e330148458452d61312ef12ccb636911a774953",
+  "nativeSize": [
+    1440,
+    900
+  ],
+  "artifact": 15721521100,
+  "run": 47109686651,
+  "photos": {
+    "rlc-critical-decay-1.png": "62e74b11e2c3139763cb8894b07054b60737c0f93d8c9d0cab1f8d40ce2f0de5",
+    "rlc-critical-decay-2.png": "bad78b59ce6ebbec3ab141a4d5564f1a7b6856b835ce45d8471a3fabdce75615",
+    "rlc-critical-decay-3.png": "92351e35a02f0ddb319a1a9bd2cc9e14f3f794b7c4235f3e4c011261b2c35f5c"
+  },
+  "n": 155,
+  "t": [
+    0,
+    2.562500000000022
+  ],
+  "maxInterval": 0.02083333333333437,
+  "last": {
+    "t": 2.562500000000022,
+    "mode": "rlc-damped",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.25,
+    "resistanceR": 2,
+    "initialChargeC": 0.5,
+    "driveVoltAmpUm": 10,
+    "driveOmega": 6.325,
+    "chargeQ": 0.00019888594229258122,
+    "currentI": -0.0007248287674637249,
+    "energyElectricJ": 7.91112360832159e-8,
+    "energyMagneticJ": 6.567209276787282e-8,
+    "initialEnergyJ": 0.5,
+    "totalEmEnergyJ": 1.447833288510887e-7,
+    "jouleHeatJ": 0.49999985526656227,
+    "sourceWorkJ": 0,
+    "energyResidualJ": 4.989109125830282e-11,
+    "uCapV": 0.0007955437691703249,
+    "uResV": -0.0014496575349274498,
+    "uIndV": 0.0006541137657571249,
+    "uDriveV": 0,
+    "lossPowerW": 0.000001050753484285965,
+    "drivePowerW": 0,
+    "naturalPeriod": 1.5707963267948966,
+    "dampingRegime": 2,
+    "responseKind": 0
+  },
+  "periodEverPresent": false,
+  "crossings": [],
+  "minimumQ": 0.00019888594229258122,
+  "positiveI": 0,
+  "minimumI": -0.7357588823193868,
+  "QEverIncreased": false,
+  "heatEverFell": false,
+  "storedEverRose": false,
+  "overDirectionReference": {
+    "t": 2.5458333333333547,
+    "q": 0.01197265833146872,
+    "heat": 0.4996714836299143
+  },
+  "err": {
+    "chargeQ": 4.592992652874273e-12,
+    "currentI": 2.4107271734408187e-11,
+    "energyElectricJ": 7.85027598482202e-12,
+    "energyMagneticJ": 4.3798298321462426e-12,
+    "totalEmEnergyJ": 1.1882994588319207e-11,
+    "jouleHeatJ": 5.934827629339168e-11,
+    "ledger": 4.9891202280605285e-11,
+    "KVL": 0,
+    "sourceWork": 0
+  },
+  "visualDefectObserved": "Critical old held original at t≈1.25 visibly says wait for two upward zero crossings and main right formula only gives T0. Actual stock remains positive q for the finite records and exact nonnegative-q closed form. R2 label only addresses this exact case; pre-existing comparisons unchanged.",
+  "physicalNote": "The hidden stored source amplitude is a non-active future parameter 10 V, not a drive in free RLC. Actual source voltage, active response, power and work remain zero.",
+  "formula": {
+    "lambda": -4,
+    "tauS": 0.25,
+    "q": "0.5(1+4t)exp(-4t)",
+    "i": "-8t exp(-4t)"
+  }
+}
