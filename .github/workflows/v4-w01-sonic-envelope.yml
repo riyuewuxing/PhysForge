@@ -38,8 +38,19 @@ jobs:
       - run: pnpm --filter @physforge/web build
         env:
           VITE_BASE_PATH: /PhysForge/
-      - name: Read three measured native Story beats and reused directional physics
-        run: node scripts/dot-w01-subsonic-foils.mjs
+      - name: Seal the shared build for any targeted follow-up
+        run: |
+          mkdir -p artifacts/sonic-build
+          tar -C apps/web -czf artifacts/sonic-build/dist.tgz dist
+          (cd artifacts/sonic-build && sha256sum dist.tgz > SHA256SUMS)
+          printf '%s\n' "$GITHUB_SHA" > artifacts/sonic-build/source.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-w01-sonic-sealed-dist
+          path: artifacts/sonic-build
+          retention-days: 7
+      - name: Read real native Story beats and independent axes
+        run: node scripts/dot-w01-sonic-envelope.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
