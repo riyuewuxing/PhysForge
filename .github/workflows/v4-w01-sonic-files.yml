@@ -1,0 +1,66 @@
+name: V4 W01 sonic native movies, measured vector rays and file-origin witnesses
+on:
+  push:
+    branches: ['cloud/v4-dot-w01-subsonic-foils']
+    paths: ['.github/workflows/v4-w01-sonic-files.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  left-wave-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Install the already verified runner glyph coverage
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-w01-sonic-sealed-dist
+          path: sealed
+          run-id: '47473736215'
+          github-token: ${{ github.token }}
+      - name: Verify unchanged native production blobs and archived dist
+        run: |
+          test "$(cat sealed/source.txt)" = "af2b771bd9aa1bdbb4c49aef395fb0f82774685c"
+          git diff --quiet "af2b771bd9aa1bdbb4c49aef395fb0f82774685c" HEAD -- apps packages simulations
+          (cd sealed && sha256sum -c SHA256SUMS)
+          mkdir -p apps/web
+          tar -C apps/web -xzf sealed/dist.tgz
+      - name: Read only missing compact sonic Story and exact singular sample
+        run: node scripts/dot-w01-sonic-compact-only.mjs
+      - name: Read native motion, finite envelope geometry and actual downloaded files
+        if: success() || failure()
+        run: node scripts/dot-w01-sonic-files.mjs
+        env:
+          DIST_SOURCE: 'af2b771bd9aa1bdbb4c49aef395fb0f82774685c'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w01-sonic-files
+          path: |
+            artifacts/v4-w01-sonic-files/
+            artifacts/v4-w01-sonic-compact/
+          if-no-files-found: warn
+          retention-days: 30
