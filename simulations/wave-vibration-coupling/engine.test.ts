@@ -44,17 +44,22 @@ describe('W01 live and substituted equation layout',()=>{
     expect(doppler?.latex).toContain('\\beta&<1');
     expect(doppler?.latex).toContain('f_{\\rm front}&=\\frac{f}{1-\\beta}');
     expect(doppler?.latex).toContain('f_{\\rm back}&=\\frac{f}{1+\\beta}');
+    expect(doppler?.substitutedLatex).toContain('f_{\\rm front}&=3.33');
+    expect(doppler?.substitutedLatex).toContain('f_{\\rm back}&=0.97');
 
     const sonic=formulas({...q,sourceSpeedRatio:1}).find(row=>row.id==='doppler-formula');
     expect(sonic?.latex).toContain('\\beta&=1');
     expect(sonic?.latex).toContain('f_{\\rm front}&=\\text{未定义}');
     expect(sonic?.latex).not.toContain('\\frac{f}{1-\\beta}');
     expect(sonic?.latex).toContain('f_{\\rm back}&=\\frac{f}{1+\\beta}');
+    expect(sonic?.substitutedLatex).toContain('f_{\\rm front}&=\\text{未定义}');
+    expect(sonic?.substitutedLatex).toContain('f_{\\rm back}&=0.75');
     const supersonic=formulas({...q,sourceSpeedRatio:1.15});
     const supersonicFrequency=supersonic.find(row=>row.id==='doppler-formula');
     expect(supersonicFrequency?.latex).toContain('\\beta&>1');
     expect(supersonicFrequency?.latex).not.toContain('f_{\\rm front}');
     expect(supersonicFrequency?.latex).toContain('f_{\\rm back}&=\\frac{f}{1+\\beta}');
+    expect(supersonicFrequency?.substitutedLatex).toContain('f_{\\rm back}&=0.70');
     expect(supersonic.find(row=>row.id==='mach-envelope')?.latex).toContain('\\beta&>1');
     expect(supersonic.find(row=>row.id==='mach-envelope')?.latex).toContain('\\sin\\alpha&=1/\\beta');
 
