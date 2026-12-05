@@ -428,7 +428,8 @@ async function verifyFormulaRows(page, selector, model, firstScreen=false) {
   const {rows,card,readouts,viewport}=receipt;
   assert.ok(rows.length>=(model==='M11'?3:1),'missing actual formula rows '+model);
   for(const r of rows){
-    const min=model==='S02'&&selector.includes('fullscreen-formula')&&viewport.width<500&&!r.readout?14:10.9;
+    const reference=Math.min(viewport.width/1024,viewport.height/571);
+    const min=firstScreen&&model==='M11'?(r.readout?16:22)*reference:model==='S02'&&selector.includes('fullscreen-formula')&&viewport.width<500&&!r.readout?14:10.9;
     assert.ok((r.latex||(r.live&&r.text))&&!r.error&&r.fontSize>=min&&r.scrollWidth<=r.clientWidth+1&&r.inkLeft!==null&&r.inkRight!==null&&r.inkLeft>=-1&&r.inkRight<=r.clientWidth+1,model+' formula overflow or illegibility '+JSON.stringify(r));
     if(firstScreen)assert.ok(r.inkTop>=card.top-1&&r.inkBottom<=card.bottom+1,model+' ink outside first screen '+JSON.stringify({r,card}));
   }
@@ -564,6 +565,10 @@ try {
             if (await fsBtn.isVisible()) {
               await fsBtn.click();
               await page.getByTestId('btn-exit-fullscreen-speech').waitFor({ state: 'visible' });
+              if(mod.code==='S02'){
+                await page.getByTestId('fullscreen-formula').getByTestId('live-formula-card').waitFor({state:'visible'});
+                await page.getByTestId('live-formula-card').locator('.pf-live-formula-markup .katex-html').first().waitFor({state:'attached'});
+              }
               row.frames.fullscreen = await captureFrame(page, `${basePrefix}__fullscreen`, vp.theme);
               if(vp.tag==="390x844"&&["M11","N03","S02"].includes(mod.code))row.titleReadability=await verifyDirectPortraitTitle(page);
               if(['M11','S02'].includes(mod.code))row.formulaFullscreen=await verifyFormulaRows(page,'[data-testid="fullscreen-formula"]',mod.code,vp.width>=1000&&vp.height>=500);
