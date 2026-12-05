@@ -1,0 +1,49 @@
+name: V4 E07 synthetic waveforms exact Story3 4 6 and active clocks
+on:
+  push:
+    branches: ['cloud/v4-dot-e07-synthetic-family']
+    paths: ['.github/workflows/v4-e07-synthetic-family.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  left-wave-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Install the already verified runner glyph coverage
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - run: pnpm exec vitest run simulations/em-ac-generator-rms
+      - run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - name: Read actual synthetic-wave stock views and active clocks
+        run: node scripts/dot-e07-synthetic-family.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e07-synthetic-family
+          path: artifacts/v4-e07-synthetic-family/
+          if-no-files-found: warn
+          retention-days: 30
