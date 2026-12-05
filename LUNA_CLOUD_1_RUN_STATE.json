@@ -3,38 +3,30 @@
   "agent": "Luna",
   "branch": "assist/v4-cloud-luna-1-integrated-evidence",
   "task_id": "PF-V4-CL1-EVIDENCE-02",
-  "status": "STOPPED",
-  "updated_at_utc": "2026-12-05T15:50:55Z",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-05T15:51:31Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "last_evidence": [
     {
-      "kind": "source-baseline",
+      "kind": "exact-public-candidate",
       "ref": "cloud/v4-c010-t04-cl1-integration@453365a4279b215a0aac2802737f8b9ba1d49522",
-      "note": "Exact public repo branch/ref verified; candidate remains unverified and unaccepted."
+      "note": "Unverified product."
     },
     {
-      "kind": "dispatch-baseline",
-      "ref": "original CL1 STOPPED @ a5f9b211f42a3aea17f0ad629d0dd1290865f037",
-      "note": "From the assigned integrated evidence followup document."
-    },
-    {
-      "kind": "stop-checkpoint",
-      "ref": "assist/v4-cloud-luna-1-integrated-evidence@a44e51d5eaa2d2b38059517e75c037d4e9fe23f6",
-      "note": "Branch created from 453365...; RUN_STATE was persisted. No runner, build, or Actions run was started."
+      "kind": "state-restoration",
+      "ref": "assist/v4-cloud-luna-1-integrated-evidence@64b448947155e80433843a949e44a22b2237a344",
+      "note": "User clarified the exhausted-quota stop condition does not currently apply; resumed after pinned HEAD readback."
     }
   ],
   "completed": [
-    "Verified repository visibility is public (private=false).",
-    "Verified target branch was absent by repository branch search, then created the isolated branch from exact base 453365a4279b215a0aac2802737f8b9ba1d49522.",
-    "Read assigned night queue, CL1 integrated evidence followup, AGENTS.md, visual contracts, state protocol, and handoff files.",
-    "Persisted initial RUNNING state before quota-stop instruction."
+    "Public repo identity and exact isolated branch verified.",
+    "Original CL1 closure observed at a5f9b211f42a3aea17f0ad629d0dd1290865f037 per dated dispatch and follow-up."
   ],
   "remaining": [
-    "The quota-stop instruction halted work before any build or workflow could be started; no reusable dist, ZIP, manifest hash, run ID, or artifact ID exists.",
-    "CL1 N01/N02/O01/S01 evidence gaps and A–G coverage were not reviewed to completion.",
-    "CL1 model-level evidence/repairs, X02, and T02 remain unstarted."
+    "Produce and attest a reusable public standard-runner dist, pinned to the exact candidate.",
+    "N01/N02/O01/S01 integrated evidence by model; then X02 and T02 scoped evidence."
   ],
   "all_assigned_tasks_done": false,
-  "stop_reason": "Immediately stopped on latest instruction that quota is exhausted; no more work, runner, CI, rerun, or substitute task. This is an explicit stopped checkpoint, not task completion.",
-  "next_action": "Do not resume automatically when quota changes. Wait for a new explicit user instruction."
+  "stop_reason": null,
+  "next_action": "Run only the scoped branch-specific standard-runner workflow and inspect the exact source/dist package; then fill evidence gaps."
 }
