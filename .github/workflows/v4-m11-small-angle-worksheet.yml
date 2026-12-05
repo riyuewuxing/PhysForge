@@ -1,0 +1,56 @@
+name: V4 M11 exact two degree original film and real exported worksheet
+on:
+  push:
+    branches: ['cloud/v4-dot-m11-small-angle-worksheet']
+    paths: ['.github/workflows/v4-m11-small-angle-worksheet.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m11-native-worksheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Verify M11 source and shared TypeScript guard
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run simulations/mech-shm-resonance/engine.test.ts simulations/mech-shm-resonance/zeroPrint.test.ts
+      - name: Build the isolated exact Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Capture actual live painted phase, then download actual SVG on a trusted click
+        run: |
+          node --check scripts/dot-m11-small-angle-worksheet.mjs
+          node scripts/dot-m11-small-angle-worksheet.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-small-angle-worksheet
+          path: artifacts/v4-m11-small-angle-worksheet/
+          if-no-files-found: warn
+          retention-days: 30
