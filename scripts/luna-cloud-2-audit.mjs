@@ -83,7 +83,7 @@ async function fingerprint(page) {
     if (!ctx || !canvas.width || !canvas.height) return null;
     const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let h = 2166136261;
-    for (let i = 0; i < data.length; i += 67) { h ^= data[i] ?? 0; h = Math.imul(h, 16777619); }
+    for (let i = 0; i < data.length; i += 1) { h ^= data[i] ?? 0; h = Math.imul(h, 16777619); }
     return { width: canvas.width, height: canvas.height, hash: (h >>> 0).toString(16) };
   });
 }
@@ -98,6 +98,11 @@ async function metrics(page) {
     };
     const canvas = document.querySelector('[data-testid="simulation-canvas"]');
     const shell = document.querySelector('[data-testid="app-shell"]');
+    const formulaNodes = [...document.querySelectorAll('[data-testid="formula-card"] .pf-right-formula, [data-testid="fullscreen-formula"] .pf-right-formula')];
+    const overflowingFormulas = formulaNodes.filter((n) => n.scrollWidth > n.clientWidth + 2).map((n) => ({
+      text: (n.textContent ?? '').trim(), scrollWidth: n.scrollWidth, clientWidth: n.clientWidth,
+      card: (n.closest('[data-testid="formula-card"]')?.textContent ?? '').trim()
+    }));
     return {
       viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
       modelId: shell?.dataset.modelId ?? null, appMode: shell?.dataset.appMode ?? null,
@@ -109,7 +114,7 @@ async function metrics(page) {
       katexCount: document.querySelectorAll('.katex').length,
       katexErrorCount: document.querySelectorAll('.katex-error').length,
       katexFontLoaded: document.fonts.check('16px KaTeX_Main'),
-      formulaOverflowCount: [...document.querySelectorAll('[data-testid="formula-card"] .pf-right-formula, [data-testid="fullscreen-formula"] .pf-right-formula')].filter((n) => n.scrollWidth > n.clientWidth + 2).length,
+      formulaOverflowCount: overflowingFormulas.length, overflowingFormulas,
       zoom: document.querySelector('[data-testid="viewport-zoom-badge"]')?.textContent?.trim() ?? null
     };
   });
@@ -213,12 +218,21 @@ async function auditInteractions(page, model, ids) {
     }, { id: slider.id, value: beforeValue }, { timeout: 7000 });
     await frames(page);
     const afterValue = await control.inputValue(), afterLabel = await label.innerText(), afterCanvas = await fingerprint(page);
+    result.parameterDrag = {
+      slider: slider.id, before: beforeValue, after: afterValue, beforeLabel, afterLabel,
+      beforeCanvasHash: beforeCanvas.hash, afterCanvasHash: afterCanvas?.hash ?? null,
+      canvasChanged: Boolean(afterCanvas && afterCanvas.hash !== beforeCanvas.hash),
+      gesture: 'mouse down/move/up on actual range input'
+    };
     assert.notEqual(afterValue, beforeValue, 'real drag did not change parameter');
     assert.notEqual(afterLabel, beforeLabel, 'displayed parameter did not synchronize');
     assert.ok(afterCanvas && afterCanvas.hash !== beforeCanvas.hash, 'parameter drag did not repaint canvas');
-    result.parameterDrag = { slider: slider.id, before: beforeValue, after: afterValue, beforeLabel, afterLabel, canvasChanged: true, gesture: 'mouse down/move/up on actual range input' };
+    result.parameterDrag.screenshot = await screenshot(page, model.code + '_' + slug(ids[0]) + '_1920x1080_studio-after-drag.png');
 
-    await page.getByTestId('preset-select').selectOption(ids[0]);
+    const preset = page.getByTestId('preset-select');
+    await preset.selectOption(ids[1] ?? ids[0]);
+    await frames(page);
+    await preset.selectOption(ids[0]);
     await frames(page);
     const reset = page.getByTestId('btn-reset-view');
     assert.equal(await reset.isVisible(), true, 'reset-view control is missing');
@@ -467,7 +481,7 @@ finally {
     studio: report.studioRows.filter((r) => r.issues.length).map(({ code, preset, viewport, issues, canvas }) => ({ code, preset, viewport, issues, canvas })),
     directSpeech: report.directSpeechRows.filter((r) => r.issues.length).map(({ code, preset, issues }) => ({ code, preset, issues })),
     story: report.storyRows.filter((r) => r.issues.length).map(({ code, preset, issues }) => ({ code, preset, issues })),
-    interaction: report.interactionRows.filter((r) => r.issues.length).map(({ code, issues }) => ({ code, issues })),
+    interaction: report.interactionRows.filter((r) => r.issues.length).map(({ code, parameterDrag, manualPanZoom, playback, issues }) => ({ code, parameterDrag, manualPanZoom, playback, issues })),
     invalidConfiguration: report.invalidConfigurationRows.filter((r) => r.issues.length).map(({ code, requested, timeBefore, timeAfter, issues }) => ({ code, requested, timeBefore, timeAfter, issues }))
   };
   console.log('CL2_FAILED_ROWS', JSON.stringify(failedRows));
