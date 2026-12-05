@@ -1,0 +1,178 @@
+{
+  "scope": "SCOPED_PASS_NOT_STRICT",
+  "cluster": 10,
+  "turn": 4,
+  "product": "ffe5306a81e191f675165b313a7c6b5c41eb90fd",
+  "intermediate": "bbea30f1f680aa3ddb241014778813bcda58b557",
+  "integrationCandidate": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "integrationStatus": "UNVERIFIED",
+  "runs": [
+    {
+      "id": 47532519402,
+      "jobs": "9/9",
+      "product": "bbea30f1f680aa3ddb241014778813bcda58b557",
+      "dist": 15937094894,
+      "treeSha256": "97627a5103166183f25c4eb4a79f62defa5c8bc8758f892a04fec374d517be15",
+      "png": 104,
+      "svg": 3,
+      "html": 1,
+      "frames": 1313,
+      "tests": 76,
+      "coordinateTests": 1
+    },
+    {
+      "id": 47532796180,
+      "jobs": "4/4",
+      "audit": "af3d91f357ed2ae5d0e2efa1cdf5f69f3a9a0ec2",
+      "rows": 34,
+      "png": 119,
+      "artifacts": [
+        [
+          15938257373,
+          "b8596230887cffb1672020984463ba3b960bf42af371fead8035c85c3083b040"
+        ],
+        [
+          15937968378,
+          "7def1cf208f0be6cdbd228377bb8c278215c87bd906c2d737026f5f2633a77a1"
+        ],
+        [
+          15937862432,
+          "20aa3af199507ab706090296e2c72967c58088355faa7c025add5dc4f9940f93"
+        ],
+        [
+          15937559423,
+          "4fdf24659c6d6d8b5ab45c137af497b68bc1b4aab0c7b643d6578f2a32dd1ea0"
+        ]
+      ]
+    },
+    {
+      "id": 47533406820,
+      "jobs": "10/10",
+      "product": "ffe5306a81e191f675165b313a7c6b5c41eb90fd",
+      "dist": 15937444218,
+      "distZipSha256": "7b199b87ad2b3a2cf5b0ccfc5d1c2c28ea1cab3b46276d38c83d1b90926fe28e",
+      "treeSha256": "5223ba290243b5d226553ec4c8b3882ff4c8b76dedc661d14f3615cd545fa147",
+      "indexSha256": "eeba1c91e5aac031c11c76bfd3cab496a38c3ee710597d3f77612eeefc3b2ffb",
+      "entryGzipBytes": 332629,
+      "tests": 76,
+      "coordinateTests": 1,
+      "png": 119,
+      "svg": 3,
+      "html": 1,
+      "frames": 496,
+      "actualGlyphs": 537,
+      "minGapCssPx": {
+        "p720": 9.361,
+        "p1080": 14.122,
+        "p1440": 17.541,
+        "p2160": 33.472,
+        "projector": 14.122
+      },
+      "artifacts": [
+        [
+          15938915006,
+          "7c46e826df1315cbc4aa0d7820f8d104bc6ee7a910fcda39ef5f0ae213fd19d9"
+        ],
+        [
+          15938660088,
+          "169425fa908f851565b5e45c2ab38fca60d59e48d73eff63838b896b91171de4"
+        ],
+        [
+          15938357273,
+          "20ca8c47d8ecf17f83d4bab4a9a7c7920c56bf971aac54d76ffc1fe2844181ec"
+        ],
+        [
+          15938351552,
+          "016118caece7856ac360edc758765c3e6aab14629d07e95680a68d93e4d04892"
+        ],
+        [
+          15938326860,
+          "0f84f3ce288913642c545c5354d84105354001d30b7b375ed6f97462c4fe9861"
+        ],
+        [
+          15938223739,
+          "8c64cdc1f5e162b4c50b7d198f03c5aac3599a313035ff39a9d51bb34fcc47fe"
+        ],
+        [
+          15938164145,
+          "86172211c44b3414a427d874407667af5192a9964f47e87db6d476e4acadbe2c"
+        ],
+        [
+          15937668740,
+          "95b9f77c422d603fdb46c838ac6d378b9a4752bd944946f699913bc2b6f309a6"
+        ],
+        [
+          15937529175,
+          "5cb336861d13f1051bb26bee1df9b660750080c516c099cb846b78365ced4a2b"
+        ],
+        [
+          15937379433,
+          "fb9c8b6d3eb324898ddaefe94c56aca8eb23a21853e4232619408d7e7bd2488c"
+        ]
+      ],
+      "lateSvg": [
+        {
+          "t": 2.1625000000000023,
+          "n": 748,
+          "stairVertices": 1707,
+          "theoryVertices": 121,
+          "sha256": "be17a4a1a057d393e5b058a5e119f68b442f42158055ac76f927e7899362b88f"
+        },
+        {
+          "t": 8.429166666666509,
+          "n": 79,
+          "stairVertices": 3045,
+          "theoryVertices": 121,
+          "sha256": "17f5edb74fa5960a3dbac3ac472f7026f43455e3219e68821c479ea7122626bb"
+        }
+      ]
+    },
+    {
+      "id": 47533866776,
+      "jobs": "4/4",
+      "audit": "0c822bbf8b809a782820a281f5d7f979da8664a8",
+      "product": "bbea30f1f680aa3ddb241014778813bcda58b557",
+      "rows": 8,
+      "png": 114,
+      "frames": 1793,
+      "framesByCase": {
+        "relative": 259,
+        "low": 204,
+        "hall": 252,
+        "mhd": 173,
+        "flow": 243,
+        "selector": 189,
+        "spectrometer": 89,
+        "classic": 384
+      },
+      "artifacts": [
+        [
+          15938745497,
+          "f929bb94ad88c6a1992bfbe2be777a7407c73bf944d124b5251e1d930e5d6cd1"
+        ],
+        [
+          15938576011,
+          "8baa79f16dfec260dd0262f34afb519c70e94c6cfadc8ce1f9f524f5a9b3eb06"
+        ],
+        [
+          15938536002,
+          "a6cacddb07fe0ed005d30259ecc58062f1b537e108359984f11d37fa32b21d89"
+        ],
+        [
+          15938461304,
+          "87529ab177d6e9b1cf579f19aa6a5a076975d43027efb6b5d239de97451ce09e"
+        ]
+      ],
+      "flowSeam": "t=2.2500000000000067, actual x=.695 and reference x=-1.195 are opposite endpoints of same periodic phase; both independently verified |(x+.25)/.7|=1.35 to 1e-6. Other frames max Euclidean error <3.46e-11 world units."
+    }
+  ],
+  "limitations": [
+    "All reported PNG/SVG/HTML hashes and ZIP CRC independently checked; contact sheets visually reviewed, not full-resolution inspection of every frame.",
+    "S02 large-screen labels remain visibly undersized; no strict promotion.",
+    "N03 two known blockers closed, full strict A–G reconciliation still open, including complete original visual/interaction evidence, not merely scoped automation.",
+    "No hardware/GPU actual device acceptance, no final main merge/release/deploy.",
+    "CL1 local-only evidence is agent reported, not independently accessible; integrated candidate not built/tested yet."
+  ],
+  "strictHistorical": "155/258",
+  "focusedHistorical": "255/258"
+}
