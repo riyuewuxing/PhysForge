@@ -13,13 +13,20 @@ interface RecordedGeometry {
   worldXs: number[];
   worldYs: number[];
   points: Array<{ x: number; y: number }>;
+  labelPlateCount?: number;
 }
 
 type Transform = [number, number, number, number, number, number];
 
-function createSpyContext(vp: Viewport, out: RecordedGeometry): CanvasRenderingContext2D {
+function createSpyContext(vp: Viewport, out: RecordedGeometry, separateLabelPlates = false): CanvasRenderingContext2D {
   const stack: Transform[] = [];
   let transform: Transform = [1, 0, 0, 1, 0, 0];
+  // M04 paints CSS-pixel rounded label plates after world geometry. They are
+  // allowed to reflow independently of the camera, so they must not enter
+  // index-matched world-coordinate statistics. Recognize only a closed,
+  // four-corner quadratic path filled immediately before its centered text.
+  let pathStart = 0, cornerCount = 0, pathClosed = false;
+  let filledPlate: { start: number; end: number } | null = null;
 
   const point = (x: number, y: number): void => {
     const [a, b, c, d, e, f] = transform;
@@ -59,8 +66,8 @@ function createSpyContext(vp: Viewport, out: RecordedGeometry): CanvasRenderingC
     transform: (a: number, b: number, c: number, d: number, e: number, f: number) => multiply([a, b, c, d, e, f]),
     setTransform: (a: number, b: number, c: number, d: number, e: number, f: number) => { transform = [a, b, c, d, e, f]; },
     resetTransform: () => { transform = [1, 0, 0, 1, 0, 0]; },
-    beginPath: () => undefined,
-    closePath: () => undefined,
+    beginPath: () => { pathStart = out.points.length; cornerCount = 0; pathClosed = false; filledPlate = null; },
+    closePath: () => { pathClosed = true; },
     moveTo: (x: number, y: number) => point(x, y),
     lineTo: (x: number, y: number) => point(x, y),
     arc: (x: number, y: number, radius = 0) => {
@@ -71,15 +78,18 @@ function createSpyContext(vp: Viewport, out: RecordedGeometry): CanvasRenderingC
       point(x, y - radius);
     },
     arcTo: (x1: number, y1: number, x2: number, y2: number) => { point(x1, y1); point(x2, y2); },
-    quadraticCurveTo: (cx: number, cy: number, x: number, y: number) => { point(cx, cy); point(x, y); },
+    quadraticCurveTo: (cx: number, cy: number, x: number, y: number) => { cornerCount++; point(cx, cy); point(x, y); },
     bezierCurveTo: (c1x: number, c1y: number, c2x: number, c2y: number, x: number, y: number) => {
       point(c1x, c1y); point(c2x, c2y); point(x, y);
     },
     ellipse: (x: number, y: number, radiusX = 0, radiusY = 0) => {
       point(x, y); point(x + radiusX, y); point(x - radiusX, y); point(x, y + radiusY); point(x, y - radiusY);
     },
-    stroke: () => undefined,
-    fill: () => undefined,
+    stroke: () => { filledPlate = null; },
+    fill: () => {
+      filledPlate = separateLabelPlates && pathClosed && cornerCount === 4 && out.points.length - pathStart === 13
+        ? { start: pathStart, end: out.points.length } : null;
+    },
     clip: () => undefined,
     setLineDash: () => undefined,
     rect: addRect,
@@ -87,7 +97,26 @@ function createSpyContext(vp: Viewport, out: RecordedGeometry): CanvasRenderingC
     fillRect: addRect,
     strokeRect: addRect,
     clearRect: () => undefined,
-    fillText: (text: string, _x: number, _y: number) => expect(typeof text).toBe('string'),
+    fillText: (text: string, x: number, y: number) => {
+      expect(typeof text).toBe('string');
+      if (filledPlate && filledPlate.end === out.points.length) {
+        const { start, end } = filledPlate;
+        const pts = out.points.slice(start, end);
+        const [a,b,c,d,e,f] = transform;
+        const tx=a*x+c*y+e, ty=b*x+d*y+f;
+        const minX=Math.min(...pts.map(q=>q.x)),maxX=Math.max(...pts.map(q=>q.x));
+        const minY=Math.min(...pts.map(q=>q.y)),maxY=Math.max(...pts.map(q=>q.y));
+        // Actual resolver centers text in the filled plate. Do not discard
+        // other rounded objects or merely nearby geometry.
+        if (Math.abs(tx-(minX+maxX)/2)<1e-7 && Math.abs(ty-(minY+maxY)/2)<1e-7) {
+          out.points.splice(start,end-start);
+          out.worldXs.splice(start,end-start);
+          out.worldYs.splice(start,end-start);
+          out.labelPlateCount=(out.labelPlateCount??0)+1;
+        }
+      }
+      filledPlate=null;
+    },
     strokeText: (text: string, _x: number, _y: number) => expect(typeof text).toBe('string'),
     measureText: (text: string) => ({ width: text.length * 7.5 }),
     createLinearGradient: () => gradientStub,
@@ -140,9 +169,13 @@ describe('Wave B: 全仓 43 单元坐标系与缩放平移锁死审计', () => {
         const panned: RecordedGeometry = { worldXs: [], worldYs: [], points: [] };
         const zoomed: RecordedGeometry = { worldXs: [], worldYs: [], points: [] };
 
-        plugin.renderCanvas(createSpyContext(baseVp, base), state, params, baseVp, layers);
-        plugin.renderCanvas(createSpyContext(pannedVp, panned), state, params, pannedVp, layers);
-        plugin.renderCanvas(createSpyContext(zoomedVp, zoomed), state, params, zoomedVp, layers);
+        const separateLabelPlates = modelId === 'mech-projectile-coupling';
+        plugin.renderCanvas(createSpyContext(baseVp, base, separateLabelPlates), state, params, baseVp, layers);
+        plugin.renderCanvas(createSpyContext(pannedVp, panned, separateLabelPlates), state, params, pannedVp, layers);
+        plugin.renderCanvas(createSpyContext(zoomedVp, zoomed, separateLabelPlates), state, params, zoomedVp, layers);
+        if (separateLabelPlates) {
+          for (const view of [base,panned,zoomed]) expect(view.labelPlateCount??0,'M04 label plate separation must be exercised').toBeGreaterThan(0);
+        }
 
         const context = `${modelId} (${preset?.id ?? 'default'})`;
         expect(base.worldXs.length, `${context} rendered no geometry`).toBeGreaterThan(0);
@@ -167,6 +200,7 @@ describe('Wave B: 全仓 43 单元坐标系与缩放平移锁死审计', () => {
         });
         expect(zoomRatios.length, `${context} had no measurable zoom geometry`).toBeGreaterThan(0);
         expect(median(zoomRatios), `${context} failed 2x zoom scaling`).toBeGreaterThan(1.45);
+        if (separateLabelPlates) console.info(`${context}: separated label plates ${[base,panned,zoomed].map(v=>v.labelPlateCount).join('/')}; pan median ${dxMedian.toFixed(3)},${dyMedian.toFixed(3)}; zoom median ${median(zoomRatios).toFixed(6)}`);
 
         if (plugin.getControlHandles) {
           const handles: ControlHandle[] = plugin.getControlHandles(state, params);
