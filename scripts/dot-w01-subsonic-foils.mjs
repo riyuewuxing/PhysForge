@@ -87,11 +87,12 @@ try{
      r.receivedFrequency=r.native.filter(x=>x.s.retardedTimes.length===1).map(x=>x.s.localFrequencyHz);
      r.clock=r.native.filter(q=>q.s.t>0).map(q=>[q.s.t,q.dom,q.plot]);
      r.maxLag=Math.max(...r.clock.flatMap(t=>[Math.abs(t[0]-t[1]),Math.abs(t[0]-t[2])]));
-     assert.ok(r.clock.length>=45);assert.deepEqual(r.actualArrivalCounts,[0,1]);
+     assert.ok(r.clock.length>=45&&r.maxLag<1e-9,'real active doppler Canvas, meter, uPlot clocks align');assert.deepEqual(r.actualArrivalCounts,[0,1]);
     }
     await pick(p,id);
     const full=tid(p,'btn-fullscreen-speech');if(!await full.isVisible())await tid(p,'btn-tools-menu').click();
     await full.click();await tid(p,'btn-toggle-story').click();await tid(p,'story-hud').getByRole('button',{name:caption}).click();
+    await tid(p,'fullscreen-formula').getByText('因果到达 · 单支发射时间',{exact:true}).waitFor();
     await ready(p);const x=await read(p);assert.equal(x.s.t,0);check(x.s);
     assert.equal((await tid(p,'story-progress').innerText()).trim(),n+'/13');
     r.story={...x,glyphs:ink(x),original:await original(p,width+'-'+id+'-story-initial.png')};
@@ -100,6 +101,8 @@ try{
     const y=await read(p);check(y.s);r.storyHeld={...y,glyphs:ink(y),original:await original(p,width+'-'+id+'-story-held.png')};
     for(const item of [r.story,r.storyHeld]){
      assert.ok(item.glyphs.length>=2,'actual native doppler title and regime labels painted');
+     assert.ok(item.glyphs.every(a=>Object.values(a.chrome).every(k=>k<.01)),'actual doppler labels are clear of host title, formula and transport');
+     if(width===3840)assert.ok(item.glyphs.every(a=>a.font>=20),'UHD real type is 20 CSS px or larger');
     }
     assert.deepEqual(r.errors,[]);assert.deepEqual(r.outside,[]);
    } catch(e){r.error=String(e.stack||e);report.failure.push({id,width,error:r.error});r.failureImage=await original(p,width+'-'+id+'-failure.png').catch(()=>null);}
