@@ -186,7 +186,7 @@ async function auditPreset(page, model, env, id, label, ids, external) {
     const base = model.code + '_' + slug(id) + '_' + env.tag + '_studio';
     row.screenshot = await screenshot(page, base + '.png');
     if (env.dpr === 2) row.cssScaleScreenshot = await screenshot(page, base + '_css-scale.png', true);
-    if (env.dpr === 2 && (model.code === 'W02' || model.code === 'E07' || model.code === 'E08' || (model.code === 'W01' && id === ids[0]))) {
+    if (env.dpr === 2 && (model.code === 'W01' || model.code === 'W02' || model.code === 'E07' || model.code === 'E08')) {
       await emitReviewImage(page, model.code + ' ' + id + ' studio ' + env.tag);
     }
     if (row.issues.length) console.log('CL2_ROW_ISSUES', JSON.stringify({ code: row.code, preset: row.preset, viewport: row.viewport, issues: row.issues, metrics: row.canvas }));

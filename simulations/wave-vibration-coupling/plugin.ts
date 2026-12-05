@@ -136,14 +136,14 @@ const liveFormulas: readonly LiveFormulaSpec[] = [{
 },{
   id:'sonic-arrival-wave',
   title:'声速边界 · 迟滞方程',
-  latex:'c(t-\\tau)=|\\mathbf{r}_P-\\mathbf{r}_S(\\tau)|\\quad(\\beta=1)',
+  latex:'\\begin{aligned}c(t-\\tau)&=d(\\tau)\\\\d(\\tau)&=|\\mathbf{r}_P-\\mathbf{r}_S(\\tau)|\\\\\\tau&\\le t\\\\\\beta&=1\\end{aligned}',
   readOnly:true,
   bindings:[],
   when:{mode:['doppler'],sourceSpeedRatio:[1]}
 },{
   id:'retarded-wave',
   title:'因果到达 · 单支发射时间',
-  latex:'c(t-\\tau)=|\\mathbf{r}_P-\\mathbf{r}_S(\\tau)|',
+  latex:'\\begin{aligned}c(t-\\tau)&=d(\\tau)\\\\d(\\tau)&=|\\mathbf{r}_P-\\mathbf{r}_S(\\tau)|\\\\\\tau&\\le t\\end{aligned}',
   readOnly:true,
   bindings:[],
   when:{mode:['doppler'],sourceSpeedRatio:[.5,.55]}
@@ -382,13 +382,13 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
     const f=(n:number|undefined,d=3)=>n===undefined?'\\text{未定义}':n.toFixed(d);
     if(p.mode==='doppler'){
       const d=computeDopplerFrequencies(p);
-      return [{id:'retarded-wave',label:'因果接收时间 · 等幅标量模型',latex:'c(t-\\tau)=|\\mathbf r_P-\\mathbf r_S(\\tau)|',
+      return [{id:'retarded-wave',label:'因果接收时间 · 等幅标量模型',latex:'\\begin{aligned}c(t-\\tau)&=d(\\tau)\\\\d(\\tau)&=|\\mathbf{r}_P-\\mathbf{r}_S(\\tau)|\\\\\\tau&\\le t\\end{aligned}',
         substitutedLatex:'\\begin{aligned}\\beta&='+p.sourceSpeedRatio.toFixed(2)+'\\\\N_{\\rm branch}&='+s.arrivalCount+'\\\\f_{\\rm local}&='+f(s.localFrequencyHz,2)+'\\end{aligned}'},
-        {id:'doppler-formula',label:'轴上单支频率（须已接收）',latex:"f_{\\rm front}=\\frac f{1-\\beta}\\ (\\beta<1),\\quad f_{\\rm back}=\\frac f{1+\\beta}",
+        {id:'doppler-formula',label:'轴上单支频率（须已接收）',latex:'\\begin{aligned}f_{\\rm front}&=\\frac{f}{1-\\beta}\\quad(\\beta<1)\\\\f_{\\rm back}&=\\frac{f}{1+\\beta}\\end{aligned}',
         substitutedLatex:'\\begin{aligned}f_{\\rm front}&='+f(d.frontFreq,2)+'\\\\f_{\\rm back}&='+f(d.backFreq,2)+'\\end{aligned}'},
         ...(p.sourceSpeedRatio>1?[{id:'mach-envelope',label:'有限历程马赫包络，非真实激波强度',latex:'\\sin\\alpha=1/\\beta',substitutedLatex:'\\alpha='+f(o.machAngleDeg,2)+'^\\circ'}]:[])];
     }
-    if(p.mode==='interference')return [{id:'interference-delta',label:'有符号波程差与两源到齐后的相位条件',latex:'\\Delta r=r_2-r_1,\\quad\\Delta\\phi=\\phi_0-k\\Delta r',
+    if(p.mode==='interference')return [{id:'interference-delta',label:'有符号波程差与两源到齐后的相位条件',latex:'\\begin{aligned}\\Delta r&=r_2-r_1\\\\\\Delta\\phi&=\\phi_0-k\\Delta r\\end{aligned}',
       substitutedLatex:'\\begin{aligned}\\Delta r&='+f(o.signedPathDifference)+'\\text{ m}\\\\\\Delta\\phi&='+f(o.phaseAtProbeDeg,1)+'^\\circ\\\\N&='+o.activeCount+'\\end{aligned}'},
       {id:'interference-amplitude',label:'两波均到达时的合振幅',latex:'A_{\\rm net}=2A|\\cos(\\Delta\\phi/2)|',substitutedLatex:'A_P='+f(o.analyticalAmplitude)+'\\text{ m}'}];
     if(p.mode==='standing')return [{id:'standing-wave',label:'等幅反向波叠加（无限延伸理想解）',latex:'y=2A\\sin(kx)\\cos(\\omega t)',substitutedLatex:'\\begin{aligned}k&='+k.toFixed(3)+'\\text{ rad/m}\\\\A_P&='+f(o.analyticalAmplitude)+'\\text{ m}\\\\y_P&='+f(o.probeY)+'\\text{ m}\\end{aligned}'},
