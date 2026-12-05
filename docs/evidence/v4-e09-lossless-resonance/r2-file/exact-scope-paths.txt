@@ -1,0 +1,2 @@
+.github/workflows/v4-dot-e09-lossless-resonance-local-r2.yml
+scripts/requalification-e09-lossless-resonance-local-r2.mjs
