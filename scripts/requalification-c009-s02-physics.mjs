@@ -19,6 +19,7 @@ const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.na
 assert.equal(build.source,product);assert.equal(build.distSha256,expectedDist);
 assert.equal(hash(JSON.stringify(walk(root))),expectedDist);assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
 const q=1.602176634e-19,m=1.67262192369e-27;
+const cyclotronOnly=process.env.PHYSFORGE_CYCLO_ONLY==='1';
 const near=(a,b,rtol=1e-8,atol=0,label='')=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=atol+rtol*Math.abs(b),label+' actual='+a+' expected='+b);
 fs.mkdirSync(out,{recursive:true});
 const report={source,product,build,scope:'Focused browser physical assertions only; not full visual, Story, export or offline acceptance.',rows:[],external:[]};
@@ -28,9 +29,9 @@ function installProbe(){
   CanvasRenderingContext2D.prototype.fillText=function(value,...args){
     if(this.canvas.dataset.testid==='simulation-canvas'){
       const s=String(value);
-      if(s.startsWith('真实洛伦兹轨迹 · ')||s.includes(' 次过缝 · t=')||s.startsWith('开路 ℰ=')||s.startsWith('开路 ε=')||s.startsWith('磁流体发电机 · P_R=')) {
+      if(s.startsWith('真实洛伦兹轨迹 · ')||s.includes(' 次过缝 · t=')||s.startsWith('开路 ℰ=')||s.startsWith('开路 ε=')||s.startsWith('磁流体发电机 · P_R=')||s.startsWith('当前 K=')) {
         const prev=text.get(this.canvas)??{};
-        text.set(this.canvas,{...prev,[s.startsWith('磁流体发电机')?'summary':'hud']:s});
+        text.set(this.canvas,{...prev,[(s.startsWith('磁流体发电机')||s.startsWith('当前 K='))?'summary':'hud']:s});
       }
     }
     return original.call(this,value,...args);
@@ -86,7 +87,7 @@ async function run(preset,device,fn){
 }
 try{
   browser=await launchBrowser();report.browser=browser.version();
-  await run('mhd-peak-power','mhd-generator',async(page,panel,row)=>{
+  if(!cyclotronOnly)await run('mhd-peak-power','mhd-generator',async(page,panel,row)=>{
     const load=panel.getByTestId('param-slider-mhdLoadOhm');await reveal(load);
     const eps=2*.4*1200,r=.2*.4/.1;
     row.oracle={epsilonV:eps,internalOhm:r,formula:'I=epsilon/(R+r), U=IR, P=I²R; P maximum at R=r'};
@@ -114,10 +115,12 @@ try{
     await run(preset,'cyclotron',async(page,panel,row)=>{
       const U=25000,Klim=q*q*B*B*R*R/(2*m);row.oracle={q,m,B,R,U,Klim,formula:'classical gap gain |q|U; K_limit=q²B²R²/(2m); discrete wall termination is not K_limit'};
       const start=await sample(page,()=>{const x=window.__pfDeviceSample?.();return x&&x.state.cyclotronGapCount===1&&x.hud?.includes('1 次过缝')?x:null;});
-      near(start.state.cyclotronMaxEnergyJ,Klim);near(start.state.cyclotronEnergyJ,q*U,1e-10,1e-30);
+      const verifyAnalyticSummary=s=>{const match=s.summary?.match(/理想经典上限 ([\d.]+) MeV/);assert.ok(match,'missing painted analytical upper limit '+s.summary);near(Number(match[1]),Klim/(q*1e6),0,0.000501,'classical analytical upper limit in painted HUD');};
+      verifyAnalyticSummary(start);near(start.state.cyclotronEnergyJ,q*U,1e-10,1e-30);
       await capture(page,row,'classical-initial',start);
       const end=await playTo(page,'到达装置外缘');
-      near(end.state.cyclotronMaxEnergyJ,Klim);
+      verifyAnalyticSummary(end);near(end.state.cyclotronMaxEnergyJ,end.state.cyclotronEnergyJ,1e-9,1e-30,'actual discrete terminal energy');
+      assert.ok(end.state.cyclotronEnergyJ<=Klim+q*U,'finite-wall termination beyond classical geometric allowance');
       near(end.state.cyclotronEnergyJ,end.state.cyclotronGapCount*q*U,1e-9,1e-30);
       assert.ok(end.state.cyclotronGapCount>1);near(end.state.cyclotronPhaseSlipRad,0,0,1e-8);
       const trace=(await page.evaluate(()=>window.__pfDeviceHistory)).filter(s=>s.state.device==='cyclotron'&&s.state.demoTime>0);
@@ -132,6 +135,7 @@ try{
         const initial=await sample(page,()=>{const x=window.__pfDeviceSample?.();return x&&x.state.demoTime===0&&x.state.cyclotronGapCount===1&&x.hud?.includes('1 次过缝')?x:null;});
         await capture(page,row,'relative-initial',initial);
         const detuned=await playTo(page,'失去加速同步');
+        verifyAnalyticSummary(detuned);near(detuned.state.cyclotronMaxEnergyJ,detuned.state.cyclotronEnergyJ,1e-9,1e-30,'relative discrete terminal energy');
         assert.ok(detuned.state.cyclotronPhaseSlipRad>=Math.PI/2);
         assert.ok(detuned.state.cyclotronEnergyJ<end.state.cyclotronEnergyJ);
         assert.ok(detuned.state.cyclotronEnergyJ<detuned.state.cyclotronGapCount*q*U);
@@ -139,7 +143,7 @@ try{
       }
     });
   }
-  await run('velocity-selector-spectrometer','velocity-selector',async(page,panel,row)=>{
+  if(!cyclotronOnly)await run('velocity-selector-spectrometer','velocity-selector',async(page,panel,row)=>{
     const E=200000,B=1,v=200000,mass=3.34e-27,B2=.5;
     row.oracle={E,B,v,mass,B2,q,selectedSpeed:E/B,radiusM:mass*v/(q*B2),formula:'v=E/B; r=mv/(|q|B2), magnetic force does no work'};
     const initial=await sample(page,()=>{const x=window.__pfDeviceSample?.();return x&&x.state.device==='velocity-selector'&&x.hud?.includes('飞行中')?x:null;});
@@ -161,5 +165,5 @@ try{
   if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));
   fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
   for(const r of report.rows)console.log(r.preset,r.status,r.errors.join('\n'));
-  if(report.rows.length!==4||report.rows.some(r=>r.status!=='FOCUSED_BROWSER_PASS')||report.external.length)process.exitCode=1;
+  if(report.rows.length!==(cyclotronOnly?2:4)||report.rows.some(r=>r.status!=='FOCUSED_BROWSER_PASS')||report.external.length)process.exitCode=1;
 }
