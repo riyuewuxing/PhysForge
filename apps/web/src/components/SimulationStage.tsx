@@ -1770,8 +1770,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const lcDeck=p.meta.id==='em-lc-rlc-oscillation'?requestedStoryDeckRef.current:null;
     const lcBeat=lcDeck&&lcDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const lcStockStory=!!lcDeck&&lcDeck.id==='em-lc-rlc-oscillation:presets'&&
-      lcBeat?.id==='lc-free-energy-exchange'&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
-      pm.mode==='lc-undamped'&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      ((lcBeat?.id==='lc-free-energy-exchange'&&pm.mode==='lc-undamped')||
+       (lcBeat?.id==='rlc-damped-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.1&&
+        pm.resistanceR===.8&&pm.initialChargeC===.5&&pm.driveVoltAmpUm===0))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const oldLcStockCamera=lcStockStoryCameraRef.current;
     if(oldLcStockCamera&&(!lcStockStory||cameraRef.current!==oldLcStockCamera.applied)){
@@ -3715,7 +3717,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           pm.q1MicroC===3&&pm.q2MicroC===-3&&pm.x1===-1.2&&pm.x2===1.2&&pm.startY===.9&&latestRef.current.scrubTime==null;
         const alignedSpringRecontact=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
           pm.inclineDeg===30&&pm.initialComp===1.2&&pm.externalForce===0&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact) {
+        const alignedDampedOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&
+          pm.inductanceH===.25&&pm.capacitanceF===.1&&pm.resistanceR===.8&&pm.initialChargeC===.5&&
+          pm.driveVoltAmpUm===0&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
