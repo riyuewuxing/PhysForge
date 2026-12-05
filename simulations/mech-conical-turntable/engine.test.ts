@@ -246,7 +246,9 @@ it('stacks the disk and force sweep inside the portrait formula-safe viewport',(
   const params:ConicalTurntableParams={mode:'turntable-dual',omega:4,massA:2.5,massB:1,radiusA:.6,radiusB:1.5,mu:.3,pendulumLength:1.5};
   const state=createInitialState(params),before=structuredClone(state),viewport={width:390,height:844,dpr:1,scale:1,offsetX:0,offsetY:0};
   const layout=turntablePortraitLayout(params,viewport);
-  expect(layout).toMatchObject({bodyOffsetY:1.8*diskRadius(params),plotOffsetX:-2.51*diskRadius(params),plotOffsetY:-1.95*diskRadius(params)});
+  expect(layout).toMatchObject({bodyOffsetY:0,plotOffsetX:-2.51*diskRadius(params),plotOffsetY:-3.8*diskRadius(params)});
+  expect(turntableDiagram(state,params).items.find(item=>item.role==='block-a')?.primitive)
+    .toMatchObject({kind:'block',cx:state.a.x,cy:state.a.y});
   const safe={left:30,right:200,top:90,bottom:760},fit=fitTurntableViewport(state,params,viewport,safe);
   expect(fit).not.toBeNull();
   expect(turntableBoundsFit(state,params,fit!,safe)).toBe(true);

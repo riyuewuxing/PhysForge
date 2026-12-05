@@ -44,8 +44,11 @@ function bounds(p:ConicalTurntableParams):Bounds{
 export function turntablePortraitLayout(p:ConicalTurntableParams,v:{width:number;height:number}):TurntablePortraitLayout|null{
   if(p.mode!=='turntable-dual'||v.width>520||v.height<=v.width*1.25)return null;
   const R=diskRadius(p);
-  return {bodyOffsetY:1.8*R,plotOffsetX:-2.51*R,plotOffsetY:-1.95*R,
-    bounds:{minX:-1.35*R,maxX:1.35*R,minY:-3.5*R,maxY:3.02*R}};
+  // Keep the disk apparatus at its physical world coordinates so the host's
+  // radius handles stay anchored to the displayed blocks. Stack only the
+  // presentation-only force sweep below it in a portrait viewport.
+  return {bodyOffsetY:0,plotOffsetX:-2.51*R,plotOffsetY:-3.8*R,
+    bounds:{minX:-1.35*R,maxX:1.35*R,minY:-5*R,maxY:1.65*R}};
 }
 const boundsForViewport=(p:ConicalTurntableParams,v:Viewport)=>turntablePortraitLayout(p,v)?.bounds??bounds(p);
 export function turntableBoundsFit(_s:ConicalTurntableState,p:ConicalTurntableParams,v:Viewport,safe:TurntableSafeRect){
