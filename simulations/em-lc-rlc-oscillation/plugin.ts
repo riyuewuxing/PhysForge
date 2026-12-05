@@ -40,6 +40,14 @@ const bounds={minX:-3.15,maxX:3.15,minY:-2.46,maxY:1.65};
 const rail={left:-2.6,right:2.6,y:-2.18};
 const freqX=(w:number)=>rail.left+(rail.right-rail.left)*(w-1)/34;
 const dampLabels=['无阻尼','欠阻尼','临界阻尼','过阻尼'];
+// Stock passive circuit, including resistance edits that remain genuinely underdamped.
+// The engine has no adjustable initial current; its stock epoch starts from rest.
+function isStockDampedClassroom(s:LcRlcState,p:LcRlcParams):boolean{
+  return p.mode==='rlc-damped'&&p.inductanceH===.25&&p.capacitanceF===.1&&
+    p.initialChargeC===.5&&p.driveVoltAmpUm===0&&s.initialEnergyJ===1.25&&
+    (s.t===0?s.currentI===0:s.t>0)&&s.dampingRegime===1&&
+    s.dampedPeriod!==undefined&&s.dampedPeriod>0;
+}
 const responseLabels=['无外部驱动','有吸引的周期稳态参考','无阻尼特解参考 · 非稳态吸引','理想精确谐振 · 无有限周期稳态','零驱动 · 退化无激发'];
 export function lcDiagramBounds(){return bounds;}
 export function fitLcViewport(v:Viewport,safe:SafeRect):Viewport|null{
@@ -198,9 +206,8 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     primitives:lcScene(s,p,new Set(['circuit','energyBars','phasorPlot'])).map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',
-      // The ideal-LC classroom labels are CSS-sized, independent of zoom/DPR.
-      // Keep compact at the authored size; large teaching surfaces can use their existing slots.
-      classroomBoost=p.mode==='lc-undamped'?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0,
+      // Classroom marks are CSS-sized, independent of zoom/DPR; the authored slots are unchanged.
+      classroomBoost=(p.mode==='lc-undamped'||isStockDampedClassroom(s,p))?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0,
       colors:Record<Tone,string>=paper?{ink:'#0f172a',muted:'#475569',wire:'#0369a1',electric:'#92400e',magnetic:'#166534',heat:'#be123c',positive:'#b91c1c',negative:'#075985',gold:'#92400e'}:
         {ink:'#e2e8f0',muted:'#94a3b8',wire:'#38bdf8',electric:'#fbbf24',magnetic:'#4ade80',heat:'#fb7185',positive:'#fb7185',negative:'#38bdf8',gold:'#fbbf24'};
     const labels:CanvasLabel[]=[],reserved:LabelObstacle[]=[],anchored:{q:Extract<DiagramPrimitive,{kind:'text'}>;slot:number;color:string;fontPx:number}[]=[];
@@ -243,8 +250,16 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
           ?'E_C='+s.energyElectricJ.toFixed(3)+'\\,\\mathrm J,\\;E_L='+s.energyMagneticJ.toFixed(3)+'\\,\\mathrm J'
           :'Q_{\\rm heat}='+s.jouleHeatJ.toFixed(3)+'\\,\\mathrm J,\\;W_s='+s.sourceWorkJ.toFixed(3)+'\\,\\mathrm J'}
     ];
-    if(!driven){items.unshift({id:'lc-period',label:dampLabels[s.dampingRegime]??'自由响应',latex:'T_0=2\\pi\\sqrt{LC}',
-      substitutedLatex:'T_0='+s.naturalPeriod.toFixed(3)+'\\,\\mathrm s'+(s.measuredPeriod===null?'':',\\;T_{\\rm meas}='+s.measuredPeriod.toFixed(3)+'\\,\\mathrm s')});}
+    if(!driven){
+      const measured=s.measuredPeriod===null?'':',\\;T_{\\rm meas}='+s.measuredPeriod.toFixed(3)+'\\,\\mathrm s';
+      const damped=isStockDampedClassroom(s,p)?s.dampedPeriod:undefined;
+      items.unshift(damped===undefined
+        ?{id:'lc-period',label:dampLabels[s.dampingRegime]??'自由响应',latex:'T_0=2\\pi\\sqrt{LC}',
+          substitutedLatex:'T_0='+s.naturalPeriod.toFixed(3)+'\\,\\mathrm s'+measured}
+        :{id:'lc-period',label:'欠阻尼 · 理论周期与过零实测',
+          latex:'T_d=\\frac{2\\pi}{\\sqrt{(LC)^{-1}-(R/(2L))^2}}',
+          substitutedLatex:'T_d='+damped.toFixed(3)+'\\,\\mathrm s,\\;T_0='+s.naturalPeriod.toFixed(3)+'\\,\\mathrm s'+measured});
+    }
     else items.unshift({id:'lc-reference',label:responseLabels[ref.responseKind]??'解析参考',latex:'|Z|=\\sqrt{R^2+(X_L-X_C)^2}',
       substitutedLatex:'|Z|='+ref.zMag.toFixed(3)+'\\,\\Omega'+(ref.referenceCurrentPeak===undefined?'':',\\;I_m='+ref.referenceCurrentPeak.toFixed(3)+'\\,\\mathrm A')});
     return items;
