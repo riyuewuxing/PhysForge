@@ -1,0 +1,72 @@
+name: V4 C010 T04 N03 S02 exact standard viewports
+on:
+  push:
+    branches: ['cloud/v4-c010-t04-standard-viewports']
+    paths:
+      - 'scripts/ui-reference-gemini-integrated-audit.mjs'
+      - '.github/workflows/v4-c010-t04-standard-viewports.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  focused:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        scope: [n03-half,n03-static,s02-standard,s02-manual]
+    env:
+      PHYSFORGE_AUDIT_PRODUCT_SHA: 'bbea30f1f680aa3ddb241014778813bcda58b557'
+      SCOPE: ${{ matrix.scope }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c010-t04-n03-final-readability-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47532519402
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - run: |
+          node --check scripts/ui-reference-gemini-integrated-audit.mjs
+          case "$SCOPE" in
+            n03-half) node scripts/ui-reference-gemini-integrated-audit.mjs --tag="$SCOPE" --models=N03 --presets=half-life-mc-ensemble --vp=1024x571,1280x720,1920x1080,2560x1440,3840x2160,390x844,1920x1080-projector ;;
+            n03-static) node scripts/ui-reference-gemini-integrated-audit.mjs --tag="$SCOPE" --models=N03 --presets=cloud-chamber-alpha-external,cloud-chamber-beta-internal,chain-fission-control-rod --vp=1280x720,1920x1080,2560x1440 ;;
+            s02-standard) node scripts/ui-reference-gemini-integrated-audit.mjs --tag="$SCOPE" --models=S02 --all-presets --vp=1280x720,2560x1440 ;;
+            s02-manual) node scripts/ui-reference-gemini-integrated-audit.mjs --tag="$SCOPE" --models=S02 --all-presets --vp=1920x1080 ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c010-t04-standard-${{ matrix.scope }}
+          path: artifacts/ui-reference-gemini-model-audit/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

@@ -137,6 +137,8 @@ const TARGET_MODELS = [
 ];
 
 const VIEWPORTS = [
+  { tag: '1280x720', width: 1280, height: 720, dpr: 1, theme: 'chalkboard' },
+  { tag: '2560x1440', width: 2560, height: 1440, dpr: 1, theme: 'chalkboard' },
   { tag: '1024x571', width: 1024, height: 571, dpr: 1, theme: 'chalkboard' },
   { tag: '1920x1080', width: 1920, height: 1080, dpr: 1, theme: 'chalkboard' },
   { tag: '3840x2160', width: 3840, height: 2160, dpr: 1, theme: 'chalkboard' },
@@ -146,7 +148,7 @@ const VIEWPORTS = [
 
 const tagArg = process.argv.find((a) => a.startsWith('--tag='))?.split('=')[1] ?? 'baseline';
 const modelFilter = process.argv.find((a) => a.startsWith('--models='))?.split('=')[1]?.split(',').filter(Boolean) ?? null;
-const vpFilter = process.argv.find((a) => a.startsWith('--vp='))?.split('=')[1]?.split(',').filter(Boolean) ?? null;
+const vpFilter = process.argv.find((a) => a.startsWith('--vp='))?.split('=')[1]?.split(',').filter(Boolean) ?? ['1024x571','1920x1080','3840x2160','390x844','1920x1080-projector'];
 const fullPresets = process.argv.includes('--all-presets');
 const explicitPresets=process.argv.find(a=>a.startsWith('--presets='))?.split('=')[1]?.split(',').filter(Boolean)??null;
 assert.ok(!explicitPresets||!fullPresets,'select explicit or all presets, not both');
@@ -164,7 +166,7 @@ if(process.env.GITHUB_ACTIONS==='true'){
   assert.equal(build.source,expected,'wrong product source');
   if(expected!==sourceSha){
     assert.equal(git('merge-base',expected,sourceSha),expected);
-    const allow=new Set(['scripts/ui-reference-gemini-integrated-audit.mjs','.github/workflows/v4-batch-a-camera-recheck.yml','.github/workflows/v4-c009-t02-s02-token-recheck.yml']);
+    const allow=new Set(['scripts/ui-reference-gemini-integrated-audit.mjs','.github/workflows/v4-batch-a-camera-recheck.yml','.github/workflows/v4-c009-t02-s02-token-recheck.yml','.github/workflows/v4-c010-t04-standard-viewports.yml']);
     const diff=git('diff','--name-only',expected,sourceSha).split('\n').filter(Boolean);
     assert.ok(diff.every(p=>allow.has(p)),'replay contains non-harness changes: '+diff.join(','));
   }
@@ -595,7 +597,7 @@ try {
             }else if(presetId==='kepler-elliptical-orbit')assert.equal(v.ordinateScale,1);
           }
 
-          if (vp.tag === '1920x1080' && presetId === mod.presets[0]) {
+          if (vp.tag === '1920x1080' && (presetId === mod.presets[0] || ['N03','S02'].includes(mod.code))) {
             const canvasBox = row.frames.studio.geom.canvas;
             const cx = canvasBox.x + canvasBox.w * 0.45;
             const cy = canvasBox.y + canvasBox.h * 0.45;
@@ -630,11 +632,20 @@ try {
               assert.ok(manual.scale>0&&manual.scale!==row.measuredStudio.scale,'manual scale unchanged');
               assert.ok(await resetViewBtn.isVisible(),'reset view control missing');
             }
+            if(['N03','S02'].includes(mod.code))await resetViewBtn.waitFor({state:'visible'});
             if (await resetViewBtn.isVisible()) {
               await resetViewBtn.click();
               await page.waitForTimeout(80);
             }
             if(batchA)assertBatchAState(row.frames.studio,await currentBatchA(page,mod),mod,'view reset modified physical state');
+            if(['N03','S02'].includes(mod.code)){
+              const key=mod.code==='N03'?'nuclearFraming':'deviceFraming';
+              await page.waitForFunction(key=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset[key]??'null')?.automatic===true,key);
+              const restored=await currentBatchA(page,mod);const f=JSON.parse(restored.geom.dataset[key]);
+              const initial=mod.code==='N03'?row.nuclearStudio:row.deviceStudio;
+              assert.ok(Math.abs(f.scale-initial.scale)<1e-8&&Math.abs(f.offsetX-initial.offsetX)<1&&Math.abs(f.offsetY-initial.offsetY)<1,'reset did not restore fitted camera');
+              row.manualResetFraming=f;
+            }
           }
 
           if (true) {
