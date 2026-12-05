@@ -1,0 +1,89 @@
+{
+  "status": "ACTUAL_NATIVE_SIDEBAR_FIT_PASS",
+  "run": 47469758559,
+  "artifact": 15910952546,
+  "combinedFixture": "d517926bb278114170809f0f9e85ba781c89b53a",
+  "localModel": "5c02de95171ff212da0a180e27182c21ace0d3b9",
+  "exactRaw": {
+    "zipBytes": 799572,
+    "zipSha256": "de85107edd5bfec56899fdde1002494951f73879c4ac41c141c58e795f5a4b90",
+    "crcValid": true,
+    "members": {
+      "report.json": {
+        "bytes": 13053,
+        "sha256": "3d6d8c151e1f1276e2bb2b3c216783c85f246727de6975a3fa3b3e93e0a3bef1",
+        "gitBlob": "095e45ba09f2488222cd70d5eaca45c5fbe2195a"
+      },
+      "source.txt": {
+        "bytes": 350,
+        "sha256": "a4dba89c8cb99ea813c2518c15d80e0b8888c1592387fdfef8d9a322d191f87a",
+        "gitBlob": "279aa0192918c392a8c16b7b42a84d74199f5154"
+      },
+      "targeted-unit.txt": {
+        "bytes": 638,
+        "sha256": "1c34118e3480dc23affa13d97157ebc66eca1587ad47df12dc39f8500b0fdb83",
+        "gitBlob": "31cb9e7cabeb44a5755a6831abbe83847969178e"
+      },
+      "web-1024-three-actual-reference-lines.png": {
+        "bytes": 336751,
+        "sha256": "ee456cc80813ef656fde519d75e5842f0c347eadf8ee871eeabdcb1bc0374d74",
+        "gitBlob": "f6ead9f397998ade2446ec6d3de4f9d72132da79"
+      },
+      "web-1280-three-actual-reference-lines.png": {
+        "bytes": 460117,
+        "sha256": "dce21a2a25b310b04143299e43989103cb75b67e317224b0540135b8d826a47d",
+        "gitBlob": "fcd9e140c06e9718f3f8e046716ee790a7d8132a"
+      }
+    }
+  },
+  "independentRawPixelReadback": [
+    {
+      "native": "web-1024-three-actual-reference-lines.png",
+      "dimensions": [
+        1024,
+        576
+      ],
+      "rad": {
+        "n": 71,
+        "x": [
+          902,
+          920
+        ],
+        "y": [
+          523,
+          531
+        ]
+      },
+      "radRoom": 63.203125,
+      "edge": [],
+      "overflow": [],
+      "client": 216,
+      "scroll": 216
+    },
+    {
+      "native": "web-1280-three-actual-reference-lines.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "rad": {
+        "n": 71,
+        "x": [
+          1158,
+          1176
+        ],
+        "y": [
+          553,
+          561
+        ]
+      },
+      "radRoom": 63.203125,
+      "edge": [],
+      "overflow": [],
+      "client": 216,
+      "scroll": 216
+    }
+  ],
+  "originalCIReportStatus": "FULL_NATIVE_GLYPH_BOUNDS_WITNESSED",
+  "noRepeatedMotionOrClocks": true
+}

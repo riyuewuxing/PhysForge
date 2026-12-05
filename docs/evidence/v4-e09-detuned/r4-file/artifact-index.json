@@ -1,0 +1,85 @@
+{
+  "status": "ORIGINAL_RASTER_DOM_CONFIRMED_FIT_CONSERVATIVE_WORKFLOW_RED_PRESERVED",
+  "run": 47469758559,
+  "artifact": 15911083830,
+  "combinedFixture": "d517926bb278114170809f0f9e85ba781c89b53a",
+  "localModel": "5c02de95171ff212da0a180e27182c21ace0d3b9",
+  "exactRaw": {
+    "zipBytes": 1332613,
+    "zipSha256": "8e0cc3f8579b0404bf95ed8f94ea086b74b72a5a67dbf79502eb3e4cf48a9736",
+    "crcValid": true,
+    "members": {
+      "em-lc-rlc-oscillation.html": {
+        "bytes": 2160299,
+        "sha256": "a477e030dc7a80bf34f8871375bd381cb6d0c0633313dbc5e3fe7a5c1d70a44f",
+        "gitBlob": "3f878161368a4bdb8d5fed5f4bec0e535f28ff38"
+      },
+      "file-1280-three-actual-reference-lines.png": {
+        "bytes": 168702,
+        "sha256": "4ee6096d9ee0e9ecdedea7aa5b854717b73afb614110b212f2f56a87cc74b701",
+        "gitBlob": "794dbe22cc2c0cbf22c85e4eb0770d95052af12b"
+      },
+      "report.json": {
+        "bytes": 7119,
+        "sha256": "0d33a0677468a6445c45adbdb2163002f736de2aad84757c83d81844e374fcf9",
+        "gitBlob": "0e0c02e621ac618b0a169fc2a40d65eb27dfaea3"
+      },
+      "export.log": {
+        "bytes": 170,
+        "sha256": "4ae705cfa2e821651e6f622a0d051bc865a53071103f1747902dd3e51cbf4dff",
+        "gitBlob": "6e128c23cdb4032ffe8d1c28fda0894b7bb55bb6"
+      },
+      "source.txt": {
+        "bytes": 427,
+        "sha256": "caadcbb23c455f8874fb5d840d32354f0abacd0329b67dcef08ed207d1baa905",
+        "gitBlob": "50c075e2ebd74fc9bb9430fc2843971c72f07a24"
+      }
+    }
+  },
+  "independentRawPixelReadback": [
+    {
+      "native": "file-1280-three-actual-reference-lines.png",
+      "dimensions": [
+        1280,
+        760
+      ],
+      "rad": {
+        "n": 56,
+        "x": [
+          1106,
+          1125
+        ],
+        "y": [
+          401,
+          412
+        ]
+      },
+      "radRoom": 129.203125,
+      "edge": [
+        {
+          "s": "∣",
+          "left": 984,
+          "right": 988,
+          "top": 420.375,
+          "bottom": 437.375,
+          "ink": {
+            "n": 16,
+            "x": [
+              985,
+              988
+            ],
+            "y": [
+              422,
+              436
+            ]
+          }
+        }
+      ],
+      "overflow": [],
+      "client": 273,
+      "scroll": 273
+    }
+  ],
+  "originalCIReportStatus": "ACTUAL_RED_PRESERVED",
+  "noRepeatedMotionOrClocks": true
+}

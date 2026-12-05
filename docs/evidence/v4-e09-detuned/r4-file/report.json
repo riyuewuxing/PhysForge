@@ -1,0 +1,291 @@
+{
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-detuned-driven",
+  "mode": "file",
+  "fixture": "d517926bb278114170809f0f9e85ba781c89b53a",
+  "product": "5c02de95171ff212da0a180e27182c21ace0d3b9",
+  "run": "47469758559",
+  "errors": [],
+  "network": [],
+  "examples": [
+    {
+      "width": 1280,
+      "height": 760,
+      "frame": "file-1280-three-actual-reference-lines.png",
+      "tex": "\\begin{gathered}X_L-X_C=-1.500\\,\\Omega\\\\\\varphi=-1.081\\,\\mathrm{rad}\\\\|Z|=1.700\\,\\Omega,\\;I_m=5.882\\,\\mathrm A\\end{gathered}",
+      "text": "XL​−XC​=−1.500Ωφ=−1.081rad∣Z∣=1.700Ω,Im​=5.882A​",
+      "client": 273,
+      "scroll": 273,
+      "row": {
+        "left": 984,
+        "right": 1257,
+        "top": 375.640625,
+        "bottom": 444.609375,
+        "width": 273,
+        "height": 68.96875
+      },
+      "panel": null,
+      "limit": {
+        "left": 984,
+        "right": 1257
+      },
+      "red": [
+        {
+          "s": "∣",
+          "left": 984,
+          "right": 988,
+          "top": 420.375,
+          "bottom": 437.375
+        }
+      ],
+      "rad": {
+        "s": "rad",
+        "left": 1105.796875,
+        "right": 1127.796875,
+        "top": 398.59375,
+        "bottom": 415.59375
+      },
+      "glyphs": [
+        {
+          "s": "X",
+          "left": 1006.53125,
+          "right": 1018.53125,
+          "top": 379.8125,
+          "bottom": 392.8125
+        },
+        {
+          "s": "L",
+          "left": 1018.53125,
+          "right": 1025.53125,
+          "top": 385,
+          "bottom": 394
+        },
+        {
+          "s": "−",
+          "left": 1029.46875,
+          "right": 1041.46875,
+          "top": 376.8125,
+          "bottom": 393.8125
+        },
+        {
+          "s": "X",
+          "left": 1044.6875,
+          "right": 1056.6875,
+          "top": 379.8125,
+          "bottom": 392.8125
+        },
+        {
+          "s": "C",
+          "left": 1056.6875,
+          "right": 1063.6875,
+          "top": 385,
+          "bottom": 394
+        },
+        {
+          "s": "=",
+          "left": 1069.15625,
+          "right": 1081.15625,
+          "top": 376.8125,
+          "bottom": 393.8125
+        },
+        {
+          "s": "−",
+          "left": 1085.1875,
+          "right": 1097.1875,
+          "top": 376.8125,
+          "bottom": 393.8125
+        },
+        {
+          "s": "1.500",
+          "left": 1097.1875,
+          "right": 1133.1875,
+          "top": 376.8125,
+          "bottom": 393.8125
+        },
+        {
+          "s": "Ω",
+          "left": 1135.59375,
+          "right": 1146.59375,
+          "top": 376.8125,
+          "bottom": 393.8125
+        },
+        {
+          "s": "φ",
+          "left": 1025.328125,
+          "right": 1035.328125,
+          "top": 401.59375,
+          "bottom": 414.59375
+        },
+        {
+          "s": "=",
+          "left": 1039.359375,
+          "right": 1051.359375,
+          "top": 398.59375,
+          "bottom": 415.59375
+        },
+        {
+          "s": "−",
+          "left": 1055.390625,
+          "right": 1067.390625,
+          "top": 398.59375,
+          "bottom": 415.59375
+        },
+        {
+          "s": "1.081",
+          "left": 1067.390625,
+          "right": 1103.390625,
+          "top": 398.59375,
+          "bottom": 415.59375
+        },
+        {
+          "s": "rad",
+          "left": 1105.796875,
+          "right": 1127.796875,
+          "top": 398.59375,
+          "bottom": 415.59375
+        },
+        {
+          "s": "∣",
+          "left": 984,
+          "right": 988,
+          "top": 420.375,
+          "bottom": 437.375
+        },
+        {
+          "s": "Z",
+          "left": 988,
+          "right": 998,
+          "top": 423.375,
+          "bottom": 436.375
+        },
+        {
+          "s": "∣",
+          "left": 999.03125,
+          "right": 1003.03125,
+          "top": 420.375,
+          "bottom": 437.375
+        },
+        {
+          "s": "=",
+          "left": 1007.0625,
+          "right": 1019.0625,
+          "top": 420.375,
+          "bottom": 437.375
+        },
+        {
+          "s": "1.700",
+          "left": 1023.09375,
+          "right": 1059.09375,
+          "top": 420.375,
+          "bottom": 437.375
+        },
+        {
+          "s": "Ω",
+          "left": 1061.5,
+          "right": 1072.5,
+          "top": 420.375,
+          "bottom": 437.375
+        },
+        {
+          "s": ",",
+          "left": 1072.5,
+          "right": 1076.5,
+          "top": 420.375,
+          "bottom": 437.375
+        },
+        {
+          "s": "I",
+          "left": 1082.9375,
+          "right": 1089.9375,
+          "top": 423.375,
+          "bottom": 436.375
+        },
+        {
+          "s": "m",
+          "left": 1089.9375,
+          "right": 1098.9375,
+          "top": 428.5625,
+          "bottom": 437.5625
+        },
+        {
+          "s": "=",
+          "left": 1103.6875,
+          "right": 1115.6875,
+          "top": 420.375,
+          "bottom": 437.375
+        },
+        {
+          "s": "5.882",
+          "left": 1119.71875,
+          "right": 1155.71875,
+          "top": 420.375,
+          "bottom": 437.375
+        },
+        {
+          "s": "A",
+          "left": 1158.125,
+          "right": 1169.125,
+          "top": 420.375,
+          "bottom": 437.375
+        }
+      ],
+      "clips": [
+        {
+          "tag": "DIV",
+          "id": null,
+          "x": "auto",
+          "left": 984,
+          "right": 1257
+        },
+        {
+          "tag": "ASIDE",
+          "id": "sf-parameter-panel",
+          "x": "auto",
+          "left": 961,
+          "right": 1280
+        },
+        {
+          "tag": "MAIN",
+          "id": null,
+          "x": "hidden",
+          "left": 0,
+          "right": 1280
+        },
+        {
+          "tag": "DIV",
+          "id": "singlefile-shell",
+          "x": "hidden",
+          "left": 0,
+          "right": 1280
+        },
+        {
+          "tag": "viewport",
+          "left": 0,
+          "right": 1280
+        }
+      ],
+      "actual": "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C"
+    }
+  ],
+  "red": [
+    {
+      "width": 1280,
+      "height": 760,
+      "error": "AssertionError [ERR_ASSERTION]: all painted text boxes must clear all horizontal overflow boundaries\n+ actual - expected\n\n+ [\n+   {\n+     bottom: 437.375,\n+     left: 984,\n+     right: 988,\n+     s: '∣',\n+     top: 420.375\n+   }\n+ ]\n- []\n\n    at inspect (file:///home/runner/work/PhysForge/PhysForge/fixture/scripts/requalification-e09-detuned-formula-fit.mjs:79:10)\n    at async file:///home/runner/work/PhysForge/PhysForge/fixture/scripts/requalification-e09-detuned-formula-fit.mjs:88:12"
+    }
+  ],
+  "photos": {
+    "file-1280-three-actual-reference-lines.png": {
+      "sha256": "4ee6096d9ee0e9ecdedea7aa5b854717b73afb614110b212f2f56a87cc74b701",
+      "bytes": 168702,
+      "width": 1280,
+      "height": 760
+    }
+  },
+  "browser": "159.0.8154.6",
+  "file": {
+    "sha256": "a477e030dc7a80bf34f8871375bd381cb6d0c0633313dbc5e3fe7a5c1d70a44f",
+    "bytes": 2160299
+  },
+  "status": "ACTUAL_RED_PRESERVED"
+}
