@@ -1,6 +1,6 @@
 # PF-V4-NIGHT-CL4-20261205 · E01/E02 夜间证据增量
 
-状态：RUNNING（E01 取证代码已提交，本线浏览器尚未返回证据；不改严格台账）。
+状态：STOPPED（E01/E02 机械证据、实际红和定点剩余交接已持久化；并非终验和全绿）。
 只写独立分支 `assist/v4-dot-overnight-cl4-electrostatic`。任务源：`d7a31672cf275be81e3bcaa4b8e917daf24c25c2:docs/ui-reference-replica/DOT_OVERNIGHT_LUNA_QUEUE_20261205.md`。顺序 E01 → E02。公共仓 `riyuewuxing/PhysForge` 实查 public；标准 runner，严禁用户设备、私库和交互授权。N03/S02、共享宿主/SDK/样式、物理/引擎、集成、签收/发布均不在此线。
 
 ## 施工身份与复用边界
@@ -92,3 +92,11 @@ A（实际 stock/模式/交互）、B（多视口原图与可读性）、C（独
 3. `capacitor-reference-double-gap-file` 在真正断网 1024×571 单文件，实际画布 684×220，`正对 400 cm² · εr=1` 原生字盒 y=-13.9825…0.0175。真实 file:// 载入、断网读数、单步/复位与 SVG 均可独立复核。代码层可验证的排查线：standalone safe y=28..192（164px），用于完整“上方三行＋右表下两行”的 `capacitorContentBounds` 零缩放名义高度约165px，`fitCapacitorViewport` 可能返回 null 并留下无适配构图。勿动解算器/物理 d/文字阈值；建议另案查实际 safe/fit 与一次局部紧凑重排，同时验证上/下符号净空。本线不对未经独立视觉复核的共享闭包强塞补丁。
 4. 两个油滴终止 stock 的原始 motion/终止独立断言已过，仅在额外阻尼切换处原探针错误地以带 panel 祖先限定的相对 `has` 查找折叠分组，出现控件确实存在而未展开。最后只重放这两个真实控件，同时对 E01 两个 Direct 本轮剩余案例做一次有边界的滚动命中/真实停稳二诊。结构性红不重复执行，不改产品，不替 Sol 仲裁。
 
+
+## 最小剩余诊断与停工回执
+
+- [最后四个原样复核 47540846250 / 15940709162](https://github.com/riyuewuxing/PhysForge/actions/runs/47540846250/artifacts/15940709162)，job `145738543048`，审计 `58ec8ddf525c849cddad41eadacec09f5a2c6af7`，同产品 `453365a4279b215a0aac2802737f8b9ba1d49522`，ZIP `sha256:ccdcc8e8283a7e8e54eee86ae5177b48a02e805e0866460c40ab91c4e596deb6`。E01 report `db5e05cd68c212994bda9e3e97ceb668f5e6c7f932f2d3c8e09500a232384bb0`（复查2：1 pass / 1 HOLD；8 PNG）；E02 report `f7c7b0f56d9002521cfc5bbc11815538e1c5d0ab70ebfd39485f6fbd9db35128`（两个真实控件全过；4 PNG）。工作流真实结论为失败，保留未清项，不能把该结论改绿。
+- E01 `uniform-equal-potential` 紧凑黑板 Direct 再验通过。同条件 `uniform-three-point-trisection` 唯一最终机械 HOLD：原生 `elementFromPoint` 命中 `stage-formula-values`（x=982.015625, y=259.00625），实滚后等待至 750ms，start=0、end=0、声明范围4 CSS px；最后一式 y367.296875..398.296875 在当前可见区内。证据仅支持“有 4px 名义滚动、未观察到真正位移，末式实际上可见”，不能定性为 formula ink 丢失，仍请 Sol 视觉/共享滚动仲裁。E01 八未签全部有实际图、模式、axis/control、SVG 与断网文件；114 个原 scope 以同源反证合并后 113 有 scoped PASS，1 HOLD。
+- E02 两个阻尼控件已独立恢复：真实展开参数组、`β=0→4`、停住时终速字段出现、实际单步 1/60 s 有符号速度分别向下/向上、还未触板、可见读数同步，重选实际复位。不重复已有真实接触时间线、文件或 SVG；88 个 scope 合并为 23 pass / 65 HOLD。仍须解决共享构图、手机符号逆序与一个单文件视觉裁切；不能把所有布局红写成探针误报。
+- 夜间只增量提交 4 个独立路径：`scripts/v4-dot-overnight-cl4-electrostatic.mjs`、`.github/workflows/v4-dot-overnight-cl4-electrostatic.yml`、本报告、`LUNA_CL4_RUN_STATE.json`。两模型 product paths/solver/global CSS/shared host/ledger 零修改，N03/S02/旧 E02 lane 不写，未发布/部署/合并/访问用户设备。派生 branch 确证保有同一产品、未因多个证据 job 重建 web。报告记录 GitHub artifact metadata 及原始 job log SHA；未宣称已独立目阅每张原图、物理屏幕测试或 BYOK。
+- 下一动作：优先以 E02 原红复现受遮仪表，再判断生成 Story 是否可沿用自动 fit，保持手动和作者镜头优先；分开处置容量太小的手机与 684×220 断网画布。新产品必须独立复核影响域并保留旧红；只复查实际变化与 65 已知视觉缺项。勿将当前线验收计入 155/258 严格签收台账。
