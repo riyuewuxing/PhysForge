@@ -41,7 +41,7 @@ type VerticalStagePlugin=typeof import('../../../../simulations/mech-vertical-ci
 import type { ConicalTurntableParams,ConicalTurntableState } from '../../../../simulations/mech-conical-turntable/engine.js';
 type TurntableStagePlugin=typeof import('../../../../simulations/mech-conical-turntable/plugin.js').mechConicalTurntablePlugin;
 import type { SpringSepParams,SpringSepState } from '../../../../simulations/mech-spring-separation/engine.js';
-import { fitInclineSpringStory,fitEarlySeparationStory } from '../stage/m08InclineStoryCamera.js';
+import { fitInclineSpringStory,fitEarlySeparationStory,fitTangentSpringStory } from '../stage/m08InclineStoryCamera.js';
 type SpringStagePlugin=typeof import('../../../../simulations/mech-spring-separation/plugin.js').mechSpringSeparationPlugin;
 import type { CollisionRecoilParams,CollisionRecoilState } from '../../../../simulations/mech-collision-recoil/engine.js';
 type CollisionStagePlugin=typeof import('../../../../simulations/mech-collision-recoil/plugin.js').mechCollisionRecoilPlugin;
@@ -1496,7 +1496,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const springEarlyStory=exactEarlySeparation&&springDeck?.id==='mech-spring-separation:presets'&&springBeat?.id==='external-pull-early-sep'&&
       springBeat.simAction==='reset-pause'&&!springBeat.camera&&latestRef.current.presentationMode&&
       latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
-    const springNamedStory=springHorizontalStory||springInclineStory||springRecontactStory||springEarlyStory;
+    const exactTangentSpring=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
+      pm.inclineDeg===30&&pm.initialComp===.98&&pm.externalForce===0;
+    const springTangentStory=exactTangentSpring&&springDeck?.id==='mech-spring-separation:presets'&&springBeat?.id==='spring-zero-tangent'&&
+      springBeat.simAction==='reset-pause'&&!springBeat.camera&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    const springNamedStory=springHorizontalStory||springInclineStory||springRecontactStory||springEarlyStory||springTangentStory;
     const oldSpringStory=springStockStoryCameraRef.current;
     if(oldSpringStory&&(!springNamedStory||cameraRef.current!==oldSpringStory.applied)){
       springStockStoryCameraRef.current=null;
@@ -1512,7 +1517,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(springAutomatic&&drawState!==null){
       const model=p as unknown as SpringStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as SpringSepParams,ss=drawState as SpringSepState;
-      const key=JSON.stringify([cur.resetNonce,pp.mass1,pp.mass2,pp.springK,pp.inclineDeg,pp.initialComp,pp.externalForce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,springNamedStory,springInclineStory,springRecontactStory,springEarlyStory]);
+      const key=JSON.stringify([cur.resetNonce,pp.mass1,pp.mass2,pp.springK,pp.inclineDeg,pp.initialComp,pp.externalForce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,springNamedStory,springInclineStory,springRecontactStory,springEarlyStory,springTangentStory]);
       const fresh=springSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1534,7 +1539,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // an invented terminal position of the indefinitely coasting block.
         const plannedHorizon=stockHorizontalSpring&&cur.presentationMode&&(springHorizontalStory||!springDeck);
         const finiteStory=springInclineStory||springRecontactStory;
-        const next=springEarlyStory?fitEarlySeparationStory(ss,pp,v,safe):finiteStory&&fresh?fitInclineSpringStory(pp,v,safe):finiteStory?null:model.fitSpringViewport(ss,pp,v,safe,plannedHorizon?5.35:undefined);
+        const next=springTangentStory?(fresh?fitTangentSpringStory(pp,v,safe):null):springEarlyStory?fitEarlySeparationStory(ss,pp,v,safe):finiteStory&&fresh?fitInclineSpringStory(pp,v,safe):finiteStory?null:model.fitSpringViewport(ss,pp,v,safe,plannedHorizon?5.35:undefined);
         if(next){
           if(springNamedStory){const owner=springStockStoryCameraRef.current;springStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
@@ -2992,7 +2997,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='mech-block-conveyor'&&frame&&drawState!==null){canvas.dataset.contactRendered=JSON.stringify({t:frame.t,mode:pm.systemMode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.contactViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.contactAutoFit=String(contactAutomatic);}
     if(p.meta.id==='mech-vertical-circular'&&frame&&drawState!==null){canvas.dataset.verticalRendered=JSON.stringify({t:frame.t,mode:pm.trackMode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.verticalViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.verticalAutoFit=String(verticalAutomatic);}
     if(p.meta.id==='mech-conical-turntable'&&frame&&drawState!==null){canvas.dataset.turntableRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.turntableViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.turntableAutoFit=String(turntableAutomatic);}
-    if(p.meta.id==='mech-spring-separation'&&frame&&drawState!==null){canvas.dataset.springRendered=JSON.stringify({t:frame.t,inclineDeg:pm.inclineDeg,initialComp:pm.initialComp,externalForce:pm.externalForce,...p.engine.computeObservables(drawState,pm)});canvas.dataset.springViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:springHorizontalStory,inclineStockStory:springInclineStory,recontactStockStory:springRecontactStory,earlyStockStory:springEarlyStory,safe:springSafeRef.current?.safe});canvas.dataset.springAutoFit=String(springAutomatic);}
+    if(p.meta.id==='mech-spring-separation'&&frame&&drawState!==null){canvas.dataset.springRendered=JSON.stringify({t:frame.t,inclineDeg:pm.inclineDeg,initialComp:pm.initialComp,externalForce:pm.externalForce,...p.engine.computeObservables(drawState,pm)});canvas.dataset.springViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:springHorizontalStory,inclineStockStory:springInclineStory,recontactStockStory:springRecontactStory,earlyStockStory:springEarlyStory,tangentStockStory:springTangentStory,safe:springSafeRef.current?.safe});canvas.dataset.springAutoFit=String(springAutomatic);}
     if(p.meta.id==='em-wireframe-rotation'&&frame&&drawState!==null){
       const model=p as unknown as WireStagePlugin,st=drawState as WireframeState,b=model.wireDiagramBounds(st,pm as WireframeParams);
       canvas.dataset.wireRendered=JSON.stringify({t:frame.t,mode:pm.mode,loopShape:pm.loopShape,fieldProfile:pm.fieldProfile,magneticB:pm.magneticB,loopSizeL:pm.loopSizeL,omegaRadS:pm.omegaRadS,eventCount:st.events.length,...p.engine.computeObservables(drawState,pm)});
@@ -3732,7 +3737,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           pm.inductanceH===.25&&pm.capacitanceF===.25&&pm.resistanceR===3&&pm.initialChargeC===.5&&latestRef.current.scrubTime==null;
         const alignedEarlySeparation=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
           pm.inclineDeg===0&&pm.initialComp===1&&pm.externalForce===12&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation) {
+        const alignedTangentSpring=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&
+          pm.springK===30&&pm.inclineDeg===30&&pm.initialComp===.98&&pm.externalForce===0&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedTangentSpring) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
