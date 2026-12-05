@@ -1,0 +1,26 @@
+{
+  "status": "IN_PROGRESS_NATIVE_READBACK",
+  "base": "4eabf58af0b96f688224936eafdaae53ac5619e9",
+  "branch": "cloud/v4-dot-luna-a-m11-undamped-resonance",
+  "scope": "exact undamped-resonance only, root owns Stage/clock/host",
+  "reused": [
+    {
+      "run": 47119412706,
+      "artifact": 15727461890,
+      "zip": "b09b6b9c01f98432bd8e9fed31e3c3dd834956675458e577482e805a89b9a7a2",
+      "usage": "directional numerical, PNGs, no video trace claim"
+    },
+    {
+      "run": 46930691732,
+      "artifact": 15632748207,
+      "zip": "9be1bc2fb15083d9fdbd8b014ff9b97ef31321f932b2b434e44b8ee0d1b973ee",
+      "usage": "native historical coarse captures only"
+    },
+    {
+      "run": 47469596977,
+      "artifact": 15910609116,
+      "usage": "actual negative file with old exact undamped from true UI; unchanged across forced only diff"
+    }
+  ],
+  "strictLedgerAdmission": false
+}
