@@ -1,0 +1,65 @@
+name: "V4 X01: actual compact offline final axis and label clearance"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-f-mechanics-under-compensated']
+    paths: ['.github/workflows/v4-x01-under-compensated-final-file.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  only-x01-short-standalone-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Install verified runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-under-compensated-r1
+          path: native-x01-r1
+          run-id: '47471640394'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-under-compensated-compact-file
+          path: old-x01-file
+          run-id: '47472513286'
+          github-token: ${{ github.token }}
+      - name: Build the same real user scene through intact exporter gate
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/v4-x01-under-compensated-final-file
+          node apps/singlefile-exporter/export.mjs --preset-file native-x01-r1/actual-user-scene-x01.json --out artifacts/v4-x01-under-compensated-final-file/x01-actual-under-compensated.html 2>&1 | tee artifacts/v4-x01-under-compensated-final-file/export-file.log
+      - name: Real short file snapshot only, no keyboard/ruler/timer replay
+        run: |
+          node --check scripts/dot-x01-under-compensated-final-file.mjs
+          node scripts/dot-x01-under-compensated-final-file.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-x01-under-compensated-compact-file
+          path: artifacts/v4-x01-under-compensated-final-file/
+          if-no-files-found: warn
+          retention-days: 30
