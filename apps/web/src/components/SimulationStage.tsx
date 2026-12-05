@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom';
 import uPlot from 'uplot';
 import { ChevronDown, Crosshair, MoveDiagonal2, RotateCcw, Ruler } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
-import {measuredDiagramLane,measuredFiniteDiagramLane,intersectingLaneObstacles,type LaneObstacle} from '../stage/measuredDiagramLane.js';
+import {measuredDiagramLane,measuredFiniteDiagramLane,measuredDeviceLane,intersectingLaneObstacles,type LaneObstacle} from '../stage/measuredDiagramLane.js';
 import type {CustomOdeParams,CustomOdeState} from '../../../../simulations/builder-custom-ode-lab/engine.js';
 type B5StagePlugin=typeof import('../../../../simulations/builder-custom-ode-lab/plugin.js').builderCustomOdeLabPlugin;
 import type {EmDevicesParams,EmDevicesState} from '../../../../simulations/stse-em-devices-suite/engine.js';
@@ -971,7 +971,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const finiteLane=()=>measuredFiniteDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode);
     const deviceDirect=p.meta.id==='stse-em-devices-suite'&&!requestedStoryDeckRef.current&&!showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     const deviceAutomatic=deviceDirect&&!userTransformedViewRef.current&&!dragModeRef.current;
-    const deviceLane=deviceDirect?finiteLane():undefined;
+    const deviceLane=deviceDirect?measuredDeviceLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode):undefined;
     const compactDeviceHandles=Boolean(deviceLane&&pm.device==='velocity-selector'&&viewportRef.current.width<600&&deviceLane.right-deviceLane.left>=150&&deviceLane.bottom-deviceLane.top>=220);
     const deviceReadoutArea=deviceLane?{left:deviceLane.left,right:deviceLane.right,top:deviceLane.top}:undefined;
     const deviceSafe=deviceLane?(()=>{const l=deviceLane,mark=classroomMarkScale(viewportRef.current.width,viewportRef.current.height);return {...l,top:l.top+2*Math.round(14*mark)+16,bottom:l.bottom-(compactDeviceHandles?42*mark:0)};})():undefined;
@@ -3884,6 +3884,41 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       b1BackgroundOcclusionsRef.current = [];
     };
   }, [plugin.meta.id, showThree, presentationMode, rightSidebarOpen, oscilloscopeCollapsed]);
+
+  // S02's lazy live formula card can expand without resizing the canvas.
+  // Repaint the same committed physical state when real overlay geometry
+  // changes; the playing loop already reads the measured lane every frame.
+  useEffect(()=>{
+    if(plugin.meta.id!=='stse-em-devices-suite'||showThree||!presentationMode)return;
+    const canvas=canvasRef.current,shell=canvas?.closest('[data-testid="app-shell"]');
+    if(!canvas||!shell)return;
+    const selectors=['fullscreen-title','fullscreen-formula','fullscreen-controls'];
+    let nodes:Element[]=[],signature='',pending=0,disposed=false;
+    const update=()=>{
+      pending=0;
+      if(disposed||canvasRef.current!==canvas)return;
+      const current=latestRef.current;
+      if(current.plugin.meta.id!=='stse-em-devices-suite'||!current.presentationMode||requestedStoryDeckRef.current)return;
+      const next=selectors.flatMap(id=>{const e=shell.querySelector('[data-testid="'+id+'"]');return e?[e]:[];});
+      if(next.length!==nodes.length||next.some((e,i)=>e!==nodes[i])){
+        nodes.forEach(e=>observer.unobserve(e));nodes=next;nodes.forEach(e=>observer.observe(e));
+      }
+      const box=canvas.getBoundingClientRect();
+      const key=JSON.stringify([box.width,box.height,...nodes.map(e=>{const r=e.getBoundingClientRect();return [r.left-box.left,r.top-box.top,r.width,r.height].map(x=>Math.round(x*10)/10);})]);
+      if(key===signature)return;
+      signature=key;
+      if(!current.isPlaying&&simStateModelIdRef.current===current.plugin.meta.id&&simStateResetNonceRef.current===current.resetNonce)renderFrameToCanvas();
+    };
+    const schedule=()=>{if(!pending&&!disposed)pending=requestAnimationFrame(update);};
+    const observer=new ResizeObserver(schedule);
+    observer.observe(canvas);
+    const mounts=new MutationObserver(schedule);
+    for(const id of ['presentation-stage-area','presentation-stage-layout']){
+      const e=shell.querySelector('[data-testid="'+id+'"]');if(e)mounts.observe(e,{childList:true});
+    }
+    schedule();
+    return ()=>{disposed=true;if(pending)cancelAnimationFrame(pending);observer.disconnect();mounts.disconnect();};
+  },[plugin.meta.id,showThree,presentationMode]);
 
   // A paused Canvas is not repainted by browser text layout. Redraw the
   // current committed view once the actual B4 web face has finished loading.
