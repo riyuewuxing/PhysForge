@@ -4,6 +4,7 @@ import { stockOverdampedCaption, stockOverdampedFormula, stockOverdampedRates } 
 import { stockCriticalCaption, stockCriticalFormula, stockCriticalRate } from './criticalClassroom.js';
 import { isSeriesResonanceClassroom, stockSeriesReferenceValues } from './seriesResonanceClassroom.js';
 import { detunedRlcReferenceValues, isDetunedRlcClassroom } from './detunedClassroom.js';
+import { isZeroExcitationClassroom, zeroExcitationPeriodCaption, zeroExcitationSvgTitle } from './zeroExcitationClassroom.js';
 import {
   checkInvariants,
   computeImpedanceSummary,
@@ -135,6 +136,7 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
   }
   if(driven&&layers.has('phasorPlot')){
     const series=isSeriesResonanceClassroom(p),detuned=isDetunedRlcClassroom(p),classroomResponse=series||detuned;
+    const zeroExcitation=isZeroExcitationClassroom(p);
     label(1.52,classroomResponse?1.56:1.49,'解析响应参考（非时域实测）','ink',classroomResponse?2.74:undefined);
     const x0=.36,x1=2.88,y0=.52,y1=1.16,w0=computeLcNaturalOmega(p),L=p.inductanceH,C=p.capacitanceF;
     if(ref.responseKind===1){
@@ -170,7 +172,7 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
     label(2.14,cy+.24,'R='+R.toFixed(2)+' Ω','wire');
     label(2.14,cy-.23,'|Z|='+ref.zMag.toFixed(3)+' Ω','electric');
     // Reserve the exact stock reference caption above the independent energy ledger.
-    label(1.55,-.91,ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold',classroomResponse?2.72:undefined);
+    label(1.55,-.91,zeroExcitation?zeroExcitationPeriodCaption:ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold',classroomResponse?2.72:undefined);
   }
   if(driven){
     line(rail.left,rail.y,rail.right,rail.y,'gold');
@@ -214,6 +216,7 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-lc-rlc-oscillation',title:'LC 电磁振荡与 RLC 谐振',params:p}),importScene:dsl=>dsl.params as Partial<LcRlcParams>},
   exportDiagramIR:(s,p)=>({width:960,height:530,viewBox:bounds,title:stockCriticalRate(s,p)!==null?'RLC 临界阻尼：非振荡衰减与能量':
       stockOverdampedRates(s,p)?'RLC 过阻尼：非振荡衰减与能量':
+      isZeroExcitationClassroom(p)?zeroExcitationSvgTitle:
       p.mode==='rlc-ac-resonance'?'串联 RLC 受迫振荡与参考响应':'LC/RLC 自由振荡与能量',
     primitives:lcScene(s,p,new Set(['circuit','energyBars','phasorPlot'])).map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,v,layers)=>{
@@ -227,7 +230,7 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
     const passiveNonOscillatoryStock=stockCriticalRate(s,p)!==null||stockOverdampedRates(s,p)!==null;
     const drivenClassroom=isSeriesResonanceClassroom(p)||isDetunedRlcClassroom(p);
-    const markBoost=classroomBoost+((passiveNonOscillatoryStock||drivenClassroom)?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
+    const markBoost=classroomBoost+((passiveNonOscillatoryStock||drivenClassroom||isZeroExcitationClassroom(p))?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
     lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow,slot},i)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wire'||tone==='magnetic'?2.5:1.8;
       ctx.shadowBlur=glow&&!paper?6:0;ctx.shadowColor=color;
