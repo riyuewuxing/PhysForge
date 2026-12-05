@@ -3,12 +3,13 @@
   "agent": "Luna 3 extension (Dot internal)",
   "task_id": "PF-V4-NIGHT-CL3-CONTACT-ROLLING-20261205",
   "branch": "assist/v4-dot-overnight-cl3-contact-rolling",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T18:47:46.262Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-05T18:59:25.778Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "completed": [
     "Read AGENTS §8–11, queue, contract and handoff; verified visibility=public, common exact product and prior independent CL3 STOPPED.",
-    "Verified C01 exact-product public Actions run 47552768463: 3/3 jobs succeeded, 3/3 stock motion presets, 9 representative viewport rows, 3 SVG and 3 offline browser rows; no browser errors or out-of-origin HTTP in scopes."
+    "Verified C01 exact-product public Actions run 47552768463: 3/3 jobs succeeded, 3/3 stock motion presets, 9 representative viewport rows, 3 SVG and 3 offline browser rows; no browser errors or out-of-origin HTTP in scopes.",
+    "Independently verified all three ZIP SHA/CRC and 52 named records, probed VP9 189 frames, and reviewed 9 representative original screenshots by source-derived contact images."
   ],
   "last_evidence": [
     {
@@ -36,10 +37,23 @@
     }
   ],
   "remaining": [
-    "C01 independent artifact-byte/selected original visual review pending; mobile title diagnostic remains Sol-owned.",
-    "Seven generic collision presets HOLD, no positively verified isolated entry; omitted mixed content untouched."
+    "Seven generic classroom collision presets HOLD; not run without positively verified segregation; excluded mixed content untouched.",
+    "Sol: shared portrait title truncation, cramped phone lanes and small desktop/UHD rolling objects; independent visual and hardware verdict stays open."
   ],
   "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Read back the public artifact archives and representative original screenshots without performing local builds or repeating the green proof; persist limit if unavailable."
+  "stop_reason": "Independent rolling package completed; collision isolation not positively verified so remaining scope is a genuine HOLD. No work continues in this line.",
+  "next_action": "Sol can reuse all same-product C01 evidence. Return to the remaining generic collision scope only if a dedicated non-mixed safe entry is independently established; do not broaden to excluded content.",
+  "summary": {
+    "rolling_presets_scoped": 3,
+    "extra_viewport_rows": 9,
+    "collision_generic_hold": 7,
+    "original_png": 39,
+    "independently_verified_files": 52,
+    "actual_motion_samples": 341,
+    "video_frames": 189,
+    "paused_svg": 3,
+    "scene_json": 3,
+    "actual_offline_html": 3,
+    "strict_added": 0
+  }
 }
