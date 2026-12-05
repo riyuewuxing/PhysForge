@@ -608,7 +608,25 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           }
         }
         if(!found)found=resolveLabelBoxes([label],(text,font)=>{ctx.font=font??'bold 12px sans-serif';return ctx.measureText(text).width},viewport.width,viewport.height,fixed)[0];
-        if(found){fixed.push(found);ctx.font=label.font??'bold 12px sans-serif';ctx.fillStyle=label.color;ctx.fillText(label.text,found.x,found.y);}
+        if(found){
+          fixed.push(found);ctx.font=label.font??'bold 12px sans-serif';ctx.fillStyle=label.color;ctx.fillText(label.text,found.x,found.y);
+          // Compact field sectors may have no room for the full numeric
+          // caption. In that case place an explicit short source ID near its
+          // own circle and keep the complete numeric caption in the clear.
+          if(Math.hypot(found.x-source.x,found.y-source.y)>.65*separation){
+            const tag=i===0?'q₁':'q₂',tw=ctx.measureText(tag).width+6,th=h;
+            let short:LabelObstacle|undefined;
+            for(let radius=Math.max(16,Math.max(5,m.len(.095))+th/2+3);radius<=separation*.55&&!short;radius+=Math.max(5,captionFont*.4)){
+              for(let k=0;k<32;k++){
+                const angle=Math.PI/2+(i===0?1:-1)*k*Math.PI/16,x=source.x+radius*Math.cos(angle),y=source.y+radius*Math.sin(angle);
+                if(x-tw/2<8||x+tw/2>viewport.width-8||y-th/2<8||y+th/2>viewport.height-8||Math.abs(x-other.x)<Math.abs(x-source.x))continue;
+                if(fixed.some(o=>Math.abs(x-o.x)*2<tw+o.width&&Math.abs(y-o.y)*2<th+o.height))continue;
+                short={x,y,width:tw,height:th};break;
+              }
+            }
+            if(short){fixed.push(short);ctx.fillText(tag,short.x,short.y);}
+          }
+        }
       }
       ctx.restore();
     } else {

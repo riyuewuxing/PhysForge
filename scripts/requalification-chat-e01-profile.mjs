@@ -47,7 +47,7 @@ async function phase(name,options,task){
    await p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
    const ink=await p.getByTestId(id).evaluate(e=>(window.__e01Ink.get(e)||[]).filter(z=>/φ\* 中垂线|φ\* 剖面|2.8 [xy]\/m/.test(z.text)).slice(-4));
    const b=await p.screenshot({path:path.join(out,file+'.png')});
-   const geometry=await p.getByTestId(id).evaluate(e=>{const v=window.__e01Geom.get(e),r=e.getBoundingClientRect();const chrome=e.dataset.testid==='simulation-canvas'?Array.from(document.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]')).filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>{const b=e.getBoundingClientRect();return {id:e.dataset.testid,rect:[b.left-r.left,b.top-r.top,b.right-r.left,b.bottom-r.top]}}):[];return {...v,chrome,stage:[r.width,r.height],signs:(window.__e01Ink.get(e)||[]).filter(z=>z.text==='+'||/^q[₁₂]=/.test(z.text))}});
+   const geometry=await p.getByTestId(id).evaluate(e=>{const v=window.__e01Geom.get(e),r=e.getBoundingClientRect();const chrome=e.dataset.testid==='simulation-canvas'?Array.from(document.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]')).filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>{const b=e.getBoundingClientRect();return {id:e.dataset.testid,rect:[b.left-r.left,b.top-r.top,b.right-r.left,b.bottom-r.top]}}):[];return {...v,chrome,stage:[r.width,r.height],signs:(window.__e01Ink.get(e)||[]).filter(z=>z.text==='+'||/^q[₁₂](=|$)/.test(z.text))}});
    row.photos.push({file:file+'.png',sha256:hash(b),ink,geometry});
    if(axis==='y'){
     const {profile,trial,stage,signs}=geometry;assert.ok(profile&&trial,'native inset and trial are actually painted');
@@ -56,6 +56,15 @@ async function phase(name,options,task){
     assert.ok(!geometry.chrome.some(({rect:[a,b,c,d]})=>l<c&&r>a&&t<d&&bottom>b),'inset must not sit behind host chrome '+JSON.stringify(geometry.chrome));
     assert.ok(Math.hypot(Math.max(l-x,x-r,0),Math.max(t-y,y-bottom,0))-trial.r>=3,'inset must not cover trial particle '+JSON.stringify(geometry));
     assert.ok(signs.filter(z=>z.text==='+').length===2&&signs.some(z=>z.text==='q₁=+3 μC')&&signs.some(z=>z.text==='q₂=+3 μC'),'both native source signs and values');
+    const src=signs.filter(z=>z.text==='+').sort((a,b)=>a.x-b.x),sep=Math.abs(src[1].x-src[0].x);
+    for(const [i,key] of ['q₁','q₂'].entries()){
+      const at=src[i],other=src[1-i],dist=z=>Math.hypot(z.x-at.x,z.y-at.y),full=signs.find(z=>z.text===key+'=+3 μC');
+      assert.ok(Math.abs(full.x-at.x)<=Math.abs(full.x-other.x),'full caption on source side');
+      if(dist(full)>.65*sep){
+        const tag=signs.find(z=>z.text===key);
+        assert.ok(tag&&dist(tag)<=.55*sep,'distant numeric caption requires nearby source ID '+key+' '+JSON.stringify({src,signs}));
+      }
+    }
    }
  };
  try{await task(p,snap);assert.deepEqual(row.errors,[]);assert.deepEqual(row.external,[]);row.status='NATIVE_SCOPED_PASS'}
