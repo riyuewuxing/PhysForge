@@ -159,7 +159,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const idealLesson=exactIdealCompensatedLesson(params);
     const numericInkLesson=overLesson||heavyLesson||idealLesson;
     const lesson=exactUnderLesson(params)||numericInkLesson;
-    const legible=lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:10;
+    const standardLegible=lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:10;
+    const legible=idealLesson?Math.max(standardLegible,Math.min(34,Math.round(viewport.height/60))):standardLegible;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
     // Measure the text actually painted, not a proxy based on string length.
     const compactText=(id:string,text:string,x:number,y:number,color=ink,size=11,align:CanvasTextAlign='center')=>{
@@ -193,8 +194,12 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const standardCsvY=standardLegendY+legible+4;
     const legendWide=lesson&&!compact&&compactGraph?widths(legendT):0;
     const csvWide=lesson&&state.csvOverlayPoints.length?widths(['方点：CSV 教学样例（非实测）']):0;
-    const normalFooter=lesson&&!compact&&compactGraph&&legendWide+6<=plotWidth/3&&
-      (!state.csvOverlayPoints.length||csvWide+8<=plotWidth)&&
+    // On the short ideal story the physical plot is narrower than three
+    // readable legend cells. Let the text footer use the adjacent empty space.
+    const footerWidth=idealLesson?Math.min(viewport.width-24,Math.max(plotWidth,3*(legendWide+8),4*(readWidth+8),csvWide+8)):plotWidth;
+    const footerX=idealLesson?Math.max(12,Math.min(viewport.width-12-footerWidth,edgeX+(plotWidth-footerWidth)/2)):edgeX;
+    const normalFooter=lesson&&!compact&&compactGraph&&legendWide+6<=footerWidth/3&&
+      (!state.csvOverlayPoints.length||csvWide+8<=footerWidth)&&
       (state.csvOverlayPoints.length?standardCsvY:standardLegendY)+legible<=viewport.height-8;
     const readStep=legible+5;
     const rightX=edgeX+plotWidth+m.len(.12)+26+legible;
@@ -257,7 +262,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const stockLegend=normalFooter||shortSide;
     const legendTop=shortSide?rightTop:standardLegendY,csvTop=shortSide?rightCsvY:standardCsvY;
     const readTop=shortSide?rightReadTop:(state.csvOverlayPoints.length?csvTop:legendTop)+legible+6;
-    const bandX=shortSide?rightX:edgeX,bandW=shortSide?rightWidth:plotWidth;
+    const bandX=shortSide?rightX:footerX,bandW=shortSide?rightWidth:footerWidth;
     const bandMid=bandX+bandW/2,legendCols=shortSide?2:3,readingCols=shortSide?rightReadCols:4;
     // When seven physical cells cannot fit 12px labels, use a verified
     // readout band. The paper itself and its hit targets stay put.
