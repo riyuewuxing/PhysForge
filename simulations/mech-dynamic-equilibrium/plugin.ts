@@ -103,14 +103,14 @@ function hemisphereAngleTeachingBound(s:EquilibriumState):string|undefined {
   // Four digits distinguish the reachable 1° value from the one-sided
   // numerical limit even for wide h/R in the existing slider domain.
   const n=(v:number)=>v.toFixed(4)+'\\,\\mathrm N';
-  return '\\begin{aligned}'+[
-    'R+h&\\ge R\\sec\\theta',
-    '\\theta&\\in['+lo+'^\\circ,'+hi+'^\\circ]',
-    'T_{\\min}&='+n(Tmin),
-    '\\lim_{\\theta\\to0^+}T&='+n(s.minPullForceN),
-    '\\theta=0^\\circ:\\quad N+T&=mg',
-    '&\\text{分配不唯一}'
-  ].join('\\\\')+'\\end{aligned}';
+  return '\\begin{gathered}'+[
+    'R+h\\ge R\\sec\\theta',
+    '\\theta\\in['+lo+'^\\circ,'+hi+'^\\circ]',
+    'T_{\\min}='+n(Tmin),
+    '\\theta\\to0^+:T\\to'+n(s.minPullForceN),
+    '\\theta=0^\\circ:N+T=mg',
+    '\\text{分配不唯一}'
+  ].join('\\\\')+'\\end{gathered}';
 }
 const statusLabel = (s: EquilibriumState) => s.status === 'infeasible' ? '无平衡解：绳不可受压' :
   s.status === 'singular' ? '奇异构型：无有限解' : '近奇异：无法可靠求解';
