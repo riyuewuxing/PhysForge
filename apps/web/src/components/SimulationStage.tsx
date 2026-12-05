@@ -387,9 +387,9 @@ function getHeroBackground(ctx: CanvasRenderingContext2D, width: number, height:
   if (cached?.width === width && cached.height === height && cached.dpr === dpr) return cached.gradient;
   const cx = width * 0.46, cy = height * 0.42;
   const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, Math.hypot(width, height) * 0.62));
-  gradient.addColorStop(0, '#14191f');
-  gradient.addColorStop(0.57, '#0e1217');
-  gradient.addColorStop(1, '#080b10');
+  gradient.addColorStop(0, '#111214');
+  gradient.addColorStop(0.57, '#0d0d0f');
+  gradient.addColorStop(1, '#08090b');
   heroBackgroundCache.set(ctx, { width, height, dpr, gradient });
   return gradient;
 }
@@ -1033,7 +1033,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           if(p.meta.id==='mech-dynamic-equilibrium')content.push({x:2.81,y:0,leftPx:0,rightPx:112,topPx:-18,bottomPx:18});
           const natural={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
           // The analytical-orbit legend is screen-space at y=94; keep the guide below it.
-          const fit=fitWorkbenchDiagram(natural,bounds,panelLeft,dockTop,content,kepler?112:24);
+          // X01 graph/paper geometry is finite. Fill the real free lane instead
+          // of treating the legacy .78 camera as a maximum. Preserve paper
+          // calibration, all labels, actual graph data and shared hit mapping.
+          const referenceX01=p.meta.id==='exp-mechanics-error-lab'&&v.width>=900&&v.height>=360;
+          const fit=referenceX01
+            ? fitAtomicCamera({...natural,scale:3.4},
+                {minX:-2.02,maxX:2.02,minY:-1.60,maxY:1.58},content,
+                {left:Math.max(16,v.width*.015),right:Math.min(v.width,panelLeft)-Math.max(12,v.width*.012),
+                 top:Math.max(18,v.height*.035),bottom:dockTop-Math.max(12,v.height*.015)})
+            : fitWorkbenchDiagram(natural,bounds,panelLeft,dockTop,content,kepler?112:24);
           if(fit){
             workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;
             baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);
@@ -2825,7 +2834,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           !latestRef.current.presentationMode&&!requestedStoryDeckRef.current&&
           latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&
           !masked&&!showFbd&&!strobe&&scrub===null&&measureTool==='none'&&!dragModeRef.current;
-        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
+        const referenceChartLane = p.meta.id==='exp-mechanics-error-lab'&&!latestRef.current.presentationMode&&
+          !requestedStoryDeckRef.current&&!userTransformedViewRef.current&&scrub===null&&vp.width>=900
+          ? (()=>{const r=canvas.getBoundingClientRect();const panel=latestRef.current.rightSidebarOpen?document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect():null;
+             const right=panel&&panel.width>0?panel.left-r.left-20:vp.width-20;
+             return {left:Math.max(55,vp.width*.055),right:Math.min(vp.width-20,right)};})():undefined;
+        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, referenceChartLane, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11ForcedGroundTheoryCard ? { m11ForcedGroundTheoryCard:true } : {}),
           ...(m11StockView&&m11ForcedStory&&m11StockStoryCameraRef.current?.theoryCard
             ? { m11ForcedStoryTheoryCard:m11StockStoryCameraRef.current.theoryCard } : {}),

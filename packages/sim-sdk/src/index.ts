@@ -132,6 +132,8 @@ export interface Viewport {
   m11ForcedGroundTheoryCard?: boolean;
   /** Fit-computed screen slot for the linear theory card in exact stock Story4. */
   m11ForcedStoryTheoryCard?: { x: number; y: number; scale: number };
+  /** Optional real Canvas CSS-pixel horizontal data-chart lane. Independent axes; no physics or apparatus transforms. */
+  referenceChartLane?: { left: number; right: number };
   /** Host-reserved screen-space region for readouts; never affects physical coordinates. */
   presentationReadoutArea?: { left: number; right: number; top: number };
   /** Canvas-local CSS pixel rectangles occupied by visible host controls. Presentation only. */

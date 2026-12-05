@@ -159,7 +159,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const idealLesson=exactIdealCompensatedLesson(params);
     const numericInkLesson=overLesson||heavyLesson||idealLesson;
     const lesson=exactUnderLesson(params)||numericInkLesson;
-    const standardLegible=lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:10;
+    const standardLegible=lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:Math.max(10,Math.round(11*classroomMarkScale(viewport.width,viewport.height)));
     const legible=idealLesson?Math.max(standardLegible,Math.min(34,Math.round(viewport.height/60))):standardLegible;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
     // Measure the text actually painted, not a proxy based on string length.
@@ -176,7 +176,14 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     };
     const tapeTop=toScreen(0,tapeY+.14).y,graphBottom=toScreen(0,-1.10).y;
     const compactTape=activeLayers.has('tape'),compactGraph=!state.syntheticTapeOnly&&activeLayers.has('afCurve');
-    const edgeX=toScreen(-1.75,0).x,plotWidth=m.len(3.5);
+    const nativeEdge=toScreen(-1.75,0).x,nativePlotWidth=m.len(3.5);
+    const lane=viewport.referenceChartLane;
+    // N and m/s² are distinct physical axes; their screen scales are independent.
+    // Do not apply this transform to the actual paper ruler, handles or exported geometry.
+    const graphWidth=lane&&compactGraph?Math.max(nativePlotWidth,Math.min((lane.right-lane.left)*.87,nativePlotWidth*2.15)):nativePlotWidth;
+    const graphLeft=lane&&graphWidth>nativePlotWidth?lane.left+(lane.right-lane.left-graphWidth)*.5:nativeEdge;
+    const graphToScreen=(x:number,y:number)=>{const q=toScreen(x,y);return {x:graphLeft+(q.x-nativeEdge)*graphWidth/nativePlotWidth,y:q.y};};
+    const edgeX=graphLeft,plotWidth=graphWidth;
     const labelText=(idx:number,reading:number)=>'x'+idx+'='+reading.toFixed(2);
     const lessonTape=lesson&&compactTape?tapeGeometry(state,params):undefined;
     const widths=(items:readonly string[])=>{
@@ -235,7 +242,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       const summaryY=6+h.a,noteY=summaryY+h.d+5+n.a;
       const rulerInkTop=tapeTop-m.len(.05)-rulerAsc;
       if(Math.max(h.w,n.w)+24>viewport.width)return null;
-      if(noteY+n.d+4<=rulerInkTop)return {summaryY,noteY};
+      if(noteY+n.d+4<=rulerInkTop)return {summaryY,noteY,...(lane?{centerX:(lane.left+lane.right)/2}:{})};
       // The true compact heavy-hanger workbench is about 1px short of
       // the standard two-row reserve. Use only real remaining ink space;
       // otherwise an unpinned heading is sent across the white paper.
@@ -266,20 +273,20 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const bandMid=bandX+bandW/2,legendCols=shortSide?2:3,readingCols=shortSide?rightReadCols:4;
     // When seven physical cells cannot fit 12px labels, use a verified
     // readout band. The paper itself and its hit targets stay put.
-    const readAsBand=!!lessonTape&&stockLegend&&readWidth+6>plotWidth/7&&
+    const readAsBand=!!lessonTape&&stockLegend&&readWidth+6>nativePlotWidth/7&&
       readWidth+6<=bandW/readingCols&&readTop+(Math.ceil(lessonTape.dots.length/readingCols)-1)*readStep+legible/2<=viewport.height-9;
     const put=(id:string,x:number,y:number,text:string,color=ink,font='11px ui-sans-serif, system-ui')=>{
-      const q=toScreen(x,y),r=lesson&&font==='11px ui-sans-serif, system-ui'?legible+'px ui-sans-serif, system-ui':font;
+      const q=(id.startsWith('axis-')?graphToScreen:toScreen)(x,y),r=lesson&&font==='11px ui-sans-serif, system-ui'?legible+'px ui-sans-serif, system-ui':font;
       labels.push({id,x:q.x,y:q.y,text,color,font:r});
     };
     // Quantitative labels must never be moved by collision avoidance.
-    const anchored=(x:number,y:number,text:string,align:CanvasTextAlign='center',size=10,color=ink)=>{
-      const q=toScreen(x,y);
+    const anchored=(x:number,y:number,text:string,align:CanvasTextAlign='center',size=10,color=ink,project=toScreen)=>{
+      const q=project(x,y);
       ctx.save();ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';
       ctx.font=size+'px ui-sans-serif, system-ui';ctx.fillText(text,q.x,q.y);ctx.restore();
     };
-    const line=(x1:number,y1:number,x2:number,y2:number)=>{
-      const a=toScreen(x1,y1),b=toScreen(x2,y2);
+    const line=(x1:number,y1:number,x2:number,y2:number,project=toScreen)=>{
+      const a=project(x1,y1),b=project(x2,y2);
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     };
     ctx.save();
@@ -327,31 +334,31 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         const color=colors[role];ctx.strokeStyle=color;ctx.fillStyle=color;
         ctx.lineWidth=role==='theory'?2.3:1.25;ctx.setLineDash('dashed' in p&&p.dashed?[5,4]:[]);
         if(p.kind==='line'||p.kind==='arrow'){
-          line(p.x1,p.y1,p.x2,p.y2);
+          line(p.x1,p.y1,p.x2,p.y2,graphToScreen);
           if(p.kind==='arrow'){
-            const a=toScreen(p.x1,p.y1),b=toScreen(p.x2,p.y2),angle=Math.atan2(b.y-a.y,b.x-a.x);
+            const a=graphToScreen(p.x1,p.y1),b=graphToScreen(p.x2,p.y2),angle=Math.atan2(b.y-a.y,b.x-a.x);
             ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-7*Math.cos(angle-.45),b.y-7*Math.sin(angle-.45));ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-7*Math.cos(angle+.45),b.y-7*Math.sin(angle+.45));ctx.stroke();
             if(p.label&&shortSide){
               if(p.label.startsWith('a /'))compactText('under-short-axis-y',p.label,shortYTitleRight,b.y,color,legible,'right');
               else compactText('under-short-axis-x',p.label,b.x,b.y-legible-2,color,legible,'right');
             }else if(p.label&&!compact){
-              const originalY=toScreen(p.x2,p.y2+.055).y;
+              const originalY=graphToScreen(p.x2,p.y2+.055).y;
               const clearY=numericInkLesson&&p.label.startsWith('F=mg')?b.y-bottomInk(p.label)-4:originalY;
               if(clearY<originalY)compactText(heavyLesson?'x01-heavy-force-axis':'x01-over-force-axis',p.label,b.x,clearY,color,legible);
               else put('axis-'+idx,p.x2,p.y2+.055,p.label,color);
             }
           }
         }else if(p.kind==='polyline'){
-          ctx.beginPath();p.points.forEach((v,i)=>{const q=toScreen(v.x,v.y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.stroke();
+          ctx.beginPath();p.points.forEach((v,i)=>{const q=graphToScreen(v.x,v.y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.stroke();
         }else if(p.kind==='circle'){
-          const q=toScreen(p.cx,p.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(2,m.len(p.r)),0,Math.PI*2);ctx.fill();
+          const q=graphToScreen(p.cx,p.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(2,m.len(p.r)),0,Math.PI*2);ctx.fill();
         }else if(p.kind==='rect'){
-          const a=toScreen(p.x,p.y+p.height);ctx.strokeRect(a.x,a.y,m.len(p.width),m.len(p.height));
+          const a=graphToScreen(p.x,p.y+p.height);ctx.strokeRect(a.x,a.y,m.len(p.width)*graphWidth/nativePlotWidth,m.len(p.height));
          }else if(p.kind==='text'){
-          if(compact){const q=toScreen(p.x,p.y);compactText('graph-tick-'+idx,p.text,q.x,q.y,color,10,p.align==='end'?'right':p.align==='start'?'left':'center');}
+          if(compact){const q=graphToScreen(p.x,p.y);compactText('graph-tick-'+idx,p.text,q.x,q.y,color,10,p.align==='end'?'right':p.align==='start'?'left':'center');}
           else if(shortSide&&role==='tick'&&p.align==='middle'){
-            const q=toScreen(p.x,p.y);compactText('under-short-force-tick-'+idx,p.text,q.x,q.y+8,color,legible);
-          }else anchored(p.x,p.y,p.text,p.align==='end'?'right':p.align==='start'?'left':'center',legible,color);
+            const q=graphToScreen(p.x,p.y);compactText('under-short-force-tick-'+idx,p.text,q.x,q.y+8,color,legible);
+          }else anchored(p.x,p.y,p.text,p.align==='end'?'right':p.align==='start'?'left':'center',legible,color,graphToScreen);
         }
       });
       ctx.setLineDash([]);
@@ -394,7 +401,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       compactText('under-pinned-summary',fineSummary,headerX,pinnedHead?.summaryY??shortSummaryY,ink,summaryCss);
       compactText('under-pinned-note',shortTapeNote,headerX,pinnedHead?.noteY??noteY,ink,legible);
     }else{
-    labels.push({id:'mechanics-error-summary',x:viewport.width*.45,y:26,text:state.syntheticTapeOnly?'合成纸带 · 指定 a='+state.aTrueMps2.toFixed(4)+' m/s²':
+    labels.push({id:'mechanics-error-summary',x:lane?(lane.left+lane.right)/2:viewport.width*.45,y:26,text:state.syntheticTapeOnly?'合成纸带 · 指定 a='+state.aTrueMps2.toFixed(4)+' m/s²':
       lesson?fineSummary:
       'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',
       color:ink,font:lesson?'bold '+Math.max(13,legible)+'px ui-sans-serif, system-ui':'bold 13px ui-sans-serif, system-ui'});
