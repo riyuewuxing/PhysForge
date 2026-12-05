@@ -1,5 +1,5 @@
 {
-  "status": "BASELINE_READ_AND_MODEL_DELTA_PENDING_WITNESS",
+  "status": "BASELINE_ORIGINALS_PINNED_WAITING_EXACT_SHARED_BUILD",
   "scope": "X01 af-heavy-hanger-bend only",
   "base": "2e96fd19b93e132e29917cfe2e1f111ab02bc58b",
   "strictLedgerAdmission": false,
@@ -13,5 +13,175 @@
     "actualStory": "6px reads/true 233.906×163.066 chart with no DOM overlap; root owns camera",
     "nativeControl": "m=.2→.5→0→.2 kg, layer backing pixels restored exact, ruler 0→4→0 cm, real Step curve stable and plot at 1/60, actual prepatch SVG and fixture"
   },
-  "next": "Complete root-owned Story fit plus local R2 actual normal/direct desktop/UHD, worksheet, zero-network standalone; do not replay existing controls or let an old label count replace visual review."
+  "next": "Root has model blobs and owns exact Story3. Reuse forthcoming combined Pages artifact for Luna normal/direct and true SVG; file is cut from this same actual user JSON. No product build replay.",
+  "r2ModelCandidate": "e3d424e7893abf5270b5185b520025d3074c75fa",
+  "r2Blobs": [
+    [
+      "plugin.ts",
+      "2ed60a2467243f2d8a290bcbfd314f01bbd92944"
+    ],
+    [
+      "geometry.ts",
+      "79829e2931957851c6eac32643de1760d43f37c1"
+    ],
+    [
+      "heavyHangerLesson.ts",
+      "bc01a958990c134214bd88272c695e9e078b2582"
+    ],
+    [
+      "heavyHangerLesson.test.ts",
+      "1ed7ce1b7b02098e4fd41b11ba9fa4276ba6062e"
+    ]
+  ],
+  "physical": {
+    "stock": {
+      "activeMassKg": 0.2,
+      "forceHangerWeightN": 1.9600000000000002,
+      "ropeTensionN": 1.3066666666666666,
+      "a": 3.2666666666666666,
+      "aApproxForSmallMass": 4.9,
+      "exactTangentAtZero": 2.5,
+      "fitSlope": 1.0472610096670245,
+      "aOLS": 0.713157894736843,
+      "fitF": -0.68097435897436,
+      "intervals": [
+        0.03133333333333334,
+        0.064,
+        0.09666666666666673,
+        0.12933333333333327,
+        0.16200000000000003,
+        0.19466666666666677
+      ],
+      "F": [
+        0.196,
+        0.49000000000000005,
+        0.9800000000000001,
+        1.9600000000000002,
+        3.43,
+        4.9
+      ],
+      "y": [
+        0.466666666666667,
+        1.088888888888889,
+        1.9600000000000017,
+        3.2666666666666666,
+        4.573333333333333,
+        5.444444444444445
+      ],
+      "slopes": [
+        2.1164021164021154,
+        1.777777777777781,
+        1.3333333333333313,
+        0.8888888888888888,
+        0.5925925925925927
+      ],
+      "tapeMaxResidualM": 5.551115123125783e-17
+    },
+    "max": {
+      "activeMassKg": 0.5,
+      "forceHangerWeightN": 4.9,
+      "ropeTensionN": 2.177777777777778,
+      "a": 5.444444444444445,
+      "aApproxForSmallMass": 12.25,
+      "exactTangentAtZero": 2.5,
+      "fitSlope": 1.0472610096670245,
+      "aOLS": 0.713157894736843,
+      "fitF": -0.68097435897436,
+      "intervals": [
+        0.04222222222222223,
+        0.09666666666666666,
+        0.15111111111111122,
+        0.20555555555555555,
+        0.25999999999999995,
+        0.3144444444444447
+      ],
+      "F": [
+        0.196,
+        0.49000000000000005,
+        0.9800000000000001,
+        1.9600000000000002,
+        3.43,
+        4.9
+      ],
+      "y": [
+        0.466666666666667,
+        1.088888888888889,
+        1.9600000000000017,
+        3.2666666666666666,
+        4.573333333333333,
+        5.444444444444445
+      ],
+      "slopes": [
+        2.1164021164021154,
+        1.777777777777781,
+        1.3333333333333313,
+        0.8888888888888888,
+        0.5925925925925927
+      ],
+      "tapeMaxResidualM": 0
+    },
+    "unloaded": {
+      "activeMassKg": 0,
+      "forceHangerWeightN": 0,
+      "ropeTensionN": 0,
+      "a": 0,
+      "aApproxForSmallMass": 0,
+      "exactTangentAtZero": 2.5,
+      "fitSlope": 1.0472610096670245,
+      "aOLS": 0.713157894736843,
+      "fitF": -0.68097435897436,
+      "intervals": [
+        0.015,
+        0.015,
+        0.01500000000000001,
+        0.01499999999999999,
+        0.015,
+        0.015000000000000019
+      ],
+      "F": [
+        0.196,
+        0.49000000000000005,
+        0.9800000000000001,
+        1.9600000000000002,
+        3.43,
+        4.9
+      ],
+      "y": [
+        0.466666666666667,
+        1.088888888888889,
+        1.9600000000000017,
+        3.2666666666666666,
+        4.573333333333333,
+        5.444444444444445
+      ],
+      "slopes": [
+        2.1164021164021154,
+        1.777777777777781,
+        1.3333333333333313,
+        0.8888888888888888,
+        0.5925925925925927
+      ],
+      "tapeMaxResidualM": 1.3877787807814457e-17
+    }
+  },
+  "originals": [
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-heavy-hanger-bend/before-1024-workbench-original.png",
+      "len": 315614,
+      "sha": "bde43984affb971cdae59b4c584187b3e1deb188",
+      "sha256": "1ec4a38cd8f574f0b71bbf56ad20f8a668764c42632d9904da83b810d4904eba"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-heavy-hanger-bend/before-worksheet-actual.svg",
+      "len": 6950,
+      "sha": "4b2fcd76283024b0034867f7cee161d1688cb8b8",
+      "sha256": "041dbbc1992db2113ce3efe5cf6c7ff41344ccc2a512b32ecfde510f69c16d13"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-heavy-hanger-bend/actual-user-scene.json",
+      "len": 475,
+      "sha": "8b64ffb1aadc0867091afe9ef937f4bcd94287d9",
+      "sha256": "089b9de54957fcf48bc2fa4a8ff544213152629da73e3804eb9010673ef3c446"
+    }
+  ]
 }
