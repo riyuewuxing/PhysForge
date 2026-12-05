@@ -44,12 +44,13 @@ describe('M08 horizontal stock worksheet semantic labels and compact equation',(
     for(const {id:scene,params} of cases){
       const s=createInitialState(params);
       // The exact incline stock has its own five-label worksheet test.
-      // The exact recontact stock has its own caption and folded-formula tests.
-      if(scene!=='incline-spring-sep'&&scene!=='spring-recontact'){
+      // Exact recontact and early pull now have independent true-geometry,
+      // caption and folded-formula tests; the other controls stay here.
+      if(scene!=='incline-spring-sep'&&scene!=='spring-recontact'&&scene!=='external-pull-early-sep'){
         const d=springDiagram(s,params);
         expect(plugin.exportDiagramIR!(s,params)).toEqual({title:'弹簧连接体 · 真实斜面与接触几何',width:960,height:540,viewBox:d.bounds,primitives:d.items.map(x=>x.primitive)});
       }
-      if(scene!=='spring-recontact')expect(formula(s,params).substitutedLatex).toMatch(/F_N=.*\\quad a_1=/);
+      if(scene!=='spring-recontact'&&scene!=='external-pull-early-sep')expect(formula(s,params).substitutedLatex).toMatch(/F_N=.*\\quad a_1=/);
     }
   });
   it('has separate flexible stock readout rows without rounding away the genuine microscopic gap',()=>{
