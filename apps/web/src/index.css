@@ -1276,8 +1276,8 @@ input[type="range"].pf-slider::-moz-range-thumb {
     width: min(var(--pf-ref-scope-width), calc(100% - 4 * var(--pf-ref-edge) - 280 * var(--pf-ref-unit)));
   }
   #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
-    left: calc(45.263671875vw - var(--pf-shell-rail)); right:auto;
-    translate:-50% 0; transform:none; width:var(--pf-ref-scope-width);
+    left: calc(27.24609375vw - var(--pf-shell-rail)); right:auto;
+    translate:none; transform:none; --tw-translate-x:0px; width:var(--pf-ref-scope-width);
   }
   #root [data-testid="fullscreen-title"] > div:first-child { white-space:normal; overflow-wrap:anywhere; text-overflow:clip; }
   #root [data-testid="fullscreen-title"].absolute { top:calc(20 * var(--pf-ref-unit)); }
