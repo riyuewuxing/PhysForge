@@ -50,7 +50,7 @@ jobs:
           git show 271b710b4655acd21cfe0151ff9247923cd28cad:$model/plugin.ts > "$old"
           cat > "$probe" <<'EOF'
           import { expect, it } from 'vitest';
-          import { renderDiagramToSvg } from '@physforge/export-studio';
+          import { renderDiagramToSvg } from '../../packages/export-studio/src/svgRenderer.js';
           import before from './v4SphereProofOriginal.js';
           import after from './plugin.js';
           import { createInitialState, type EquilibriumParams } from './engine.js';
