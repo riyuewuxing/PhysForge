@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <title>弹簧连接体 · 真实斜面与接触几何</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <line x1="294.354" y1="423.269" x2="711.518" y2="182.42" stroke="#111827" stroke-width="1.5"/>
+  <line x1="299.122" y1="420.517" x2="296.468" y2="437.941" stroke="#111827" stroke-width="1.5"/>
+  <line x1="317" y1="410.195" x2="314.346" y2="427.619" stroke="#111827" stroke-width="1.5"/>
+  <line x1="334.878" y1="399.873" x2="332.225" y2="417.297" stroke="#111827" stroke-width="1.5"/>
+  <line x1="352.757" y1="389.55" x2="350.103" y2="406.975" stroke="#111827" stroke-width="1.5"/>
+  <line x1="370.635" y1="379.228" x2="367.982" y2="396.652" stroke="#111827" stroke-width="1.5"/>
+  <line x1="388.514" y1="368.906" x2="385.86" y2="386.33" stroke="#111827" stroke-width="1.5"/>
+  <line x1="406.392" y1="358.584" x2="403.738" y2="376.008" stroke="#111827" stroke-width="1.5"/>
+  <line x1="424.271" y1="348.262" x2="421.617" y2="365.686" stroke="#111827" stroke-width="1.5"/>
+  <line x1="442.149" y1="337.94" x2="439.495" y2="355.364" stroke="#111827" stroke-width="1.5"/>
+  <line x1="460.028" y1="327.618" x2="457.374" y2="345.042" stroke="#111827" stroke-width="1.5"/>
+  <line x1="477.906" y1="317.296" x2="475.252" y2="334.72" stroke="#111827" stroke-width="1.5"/>
+  <line x1="495.784" y1="306.973" x2="493.131" y2="324.398" stroke="#111827" stroke-width="1.5"/>
+  <line x1="513.663" y1="296.651" x2="511.009" y2="314.075" stroke="#111827" stroke-width="1.5"/>
+  <line x1="531.541" y1="286.329" x2="528.888" y2="303.753" stroke="#111827" stroke-width="1.5"/>
+  <line x1="549.42" y1="276.007" x2="546.766" y2="293.431" stroke="#111827" stroke-width="1.5"/>
+  <line x1="567.298" y1="265.685" x2="564.645" y2="283.109" stroke="#111827" stroke-width="1.5"/>
+  <line x1="585.177" y1="255.363" x2="582.523" y2="272.787" stroke="#111827" stroke-width="1.5"/>
+  <line x1="603.055" y1="245.041" x2="600.401" y2="262.465" stroke="#111827" stroke-width="1.5"/>
+  <line x1="620.934" y1="234.719" x2="618.28" y2="252.143" stroke="#111827" stroke-width="1.5"/>
+  <line x1="638.812" y1="224.396" x2="636.158" y2="241.821" stroke="#111827" stroke-width="1.5"/>
+  <line x1="656.69" y1="214.074" x2="654.037" y2="231.498" stroke="#111827" stroke-width="1.5"/>
+  <line x1="674.569" y1="203.752" x2="671.915" y2="221.176" stroke="#111827" stroke-width="1.5"/>
+  <line x1="692.447" y1="193.43" x2="689.794" y2="210.854" stroke="#111827" stroke-width="1.5"/>
+  <line x1="710.326" y1="183.108" x2="707.672" y2="200.532" stroke="#111827" stroke-width="1.5"/>
+  <line x1="330.111" y1="402.625" x2="300.521" y2="351.374" stroke="#111827" stroke-width="1.5"/>
+  <line x1="330.111" y1="402.625" x2="310.303" y2="401.348" stroke="#111827" stroke-width="1.5"/>
+  <line x1="322.541" y1="389.514" x2="302.733" y2="388.237" stroke="#111827" stroke-width="1.5"/>
+  <line x1="314.972" y1="376.403" x2="295.164" y2="375.126" stroke="#111827" stroke-width="1.5"/>
+  <line x1="307.402" y1="363.293" x2="287.594" y2="362.015" stroke="#111827" stroke-width="1.5"/>
+  <polyline points="321.853,388.322 329.148,384.111 329.148,384.111 327.51,378.876 327.44,376.356 329.587,377.677 333.301,381.713 337.016,385.749 339.163,387.069 339.093,384.55 337.455,379.315 335.817,374.08 335.747,371.56 337.894,372.881 341.609,376.916 345.324,380.952 347.471,382.273 347.4,379.753 345.763,374.518 344.125,369.283 344.055,366.764 346.202,368.084 349.916,372.12 353.631,376.156 355.778,377.476 355.708,374.957 354.07,369.722 352.432,364.487 352.362,361.967 354.509,363.288 358.224,367.324 361.939,371.36 364.086,372.68 364.015,370.161 362.378,364.926 360.74,359.691 360.67,357.171 362.817,358.492 366.531,362.527 370.246,366.563 372.393,367.884 372.323,365.364 370.685,360.129 369.047,354.894 368.977,352.375 371.124,353.695 374.839,357.731 378.554,361.767 380.701,363.087 380.63,360.568 378.993,355.333 377.355,350.098 377.285,347.578 379.432,348.899 383.146,352.935 386.861,356.971 389.008,358.291 388.938,355.772 387.3,350.537 385.662,345.302 385.592,342.782 387.739,344.103 391.454,348.138 395.169,352.174 397.316,353.495 397.246,350.975 395.608,345.74 402.902,341.529" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polygon points="411.16,355.832 451.684,332.435 435.169,303.829 394.644,327.226" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <text x="415.496" y="294.528" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">m₁</text>
+  <polygon points="451.684,332.435 492.209,309.038 475.693,280.432 435.169,303.829" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <text x="456.02" y="271.131" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">m₂</text>
+  <line x1="585.46" y1="280.626" x2="548.3" y2="216.264" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="593.718" y="294.929" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">s=0（弹簧原长）</text>
+  <line x1="634.512" y1="255.485" x2="709.602" y2="212.132" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="717.602" y="206.132" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">+s</text>
+  <line x1="322.739" y1="433.898" x2="405.316" y2="433.898" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="322.739" y1="433.898" x2="394.253" y2="392.609" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <path d="M 368.156 433.898 A 45.417 45.417 0 0 0 362.072 411.189" fill="none" stroke="#111827" stroke-width="1.3"/>
+  <text x="379.903" y="418.581" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">θ</text>
+  <line x1="423.164" y1="329.83" x2="423.164" y2="351.56" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="431.164" y="365.56" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">m₁g</text>
+  <line x1="423.164" y1="329.83" x2="413.755" y2="313.533" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="405.755" y="307.533" text-anchor="end" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">N₁</text>
+  <line x1="463.689" y1="306.434" x2="463.689" y2="349.894" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="471.689" y="363.894" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">m₂g</text>
+  <line x1="463.689" y1="306.434" x2="444.87" y2="273.839" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="436.87" y="267.839" text-anchor="end" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">N₂</text>
+  <line x1="423.164" y1="329.83" x2="492.294" y2="289.918" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="483.895" y="262.984" text-anchor="middle" font-size="13" font-family="Times New Roman, serif" fill="#111827">F弹</text>
+  <line x1="423.164" y1="329.83" x2="377.078" y2="356.439" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="361.871" y="334.229" text-anchor="middle" font-size="13" font-family="Times New Roman, serif" fill="#111827">F₂₁</text>
+  <line x1="463.689" y1="306.434" x2="509.776" y2="279.825" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="530.492" y="255.151" text-anchor="middle" font-size="13" font-family="Times New Roman, serif" fill="#111827">F₁₂</text>
+</svg>

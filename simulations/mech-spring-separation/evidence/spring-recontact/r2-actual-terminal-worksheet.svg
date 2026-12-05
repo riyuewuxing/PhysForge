@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="540" viewBox="0 0 1160 540">
+  <title>弹簧连接体 · 首次再接触（碰撞前）</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1160" height="540" fill="#ffffff"/>
+  <line x1="159.01" y1="423.269" x2="576.173" y2="182.42" stroke="#111827" stroke-width="1.5"/>
+  <line x1="163.777" y1="420.517" x2="161.123" y2="437.941" stroke="#111827" stroke-width="1.5"/>
+  <line x1="181.656" y1="410.195" x2="179.002" y2="427.619" stroke="#111827" stroke-width="1.5"/>
+  <line x1="199.534" y1="399.873" x2="196.88" y2="417.297" stroke="#111827" stroke-width="1.5"/>
+  <line x1="217.412" y1="389.55" x2="214.759" y2="406.975" stroke="#111827" stroke-width="1.5"/>
+  <line x1="235.291" y1="379.228" x2="232.637" y2="396.652" stroke="#111827" stroke-width="1.5"/>
+  <line x1="253.169" y1="368.906" x2="250.516" y2="386.33" stroke="#111827" stroke-width="1.5"/>
+  <line x1="271.048" y1="358.584" x2="268.394" y2="376.008" stroke="#111827" stroke-width="1.5"/>
+  <line x1="288.926" y1="348.262" x2="286.272" y2="365.686" stroke="#111827" stroke-width="1.5"/>
+  <line x1="306.805" y1="337.94" x2="304.151" y2="355.364" stroke="#111827" stroke-width="1.5"/>
+  <line x1="324.683" y1="327.618" x2="322.029" y2="345.042" stroke="#111827" stroke-width="1.5"/>
+  <line x1="342.562" y1="317.296" x2="339.908" y2="334.72" stroke="#111827" stroke-width="1.5"/>
+  <line x1="360.44" y1="306.973" x2="357.786" y2="324.398" stroke="#111827" stroke-width="1.5"/>
+  <line x1="378.318" y1="296.651" x2="375.665" y2="314.075" stroke="#111827" stroke-width="1.5"/>
+  <line x1="396.197" y1="286.329" x2="393.543" y2="303.753" stroke="#111827" stroke-width="1.5"/>
+  <line x1="414.075" y1="276.007" x2="411.422" y2="293.431" stroke="#111827" stroke-width="1.5"/>
+  <line x1="431.954" y1="265.685" x2="429.3" y2="283.109" stroke="#111827" stroke-width="1.5"/>
+  <line x1="449.832" y1="255.363" x2="447.178" y2="272.787" stroke="#111827" stroke-width="1.5"/>
+  <line x1="467.711" y1="245.041" x2="465.057" y2="262.465" stroke="#111827" stroke-width="1.5"/>
+  <line x1="485.589" y1="234.719" x2="482.935" y2="252.143" stroke="#111827" stroke-width="1.5"/>
+  <line x1="503.468" y1="224.396" x2="500.814" y2="241.821" stroke="#111827" stroke-width="1.5"/>
+  <line x1="521.346" y1="214.074" x2="518.692" y2="231.498" stroke="#111827" stroke-width="1.5"/>
+  <line x1="539.224" y1="203.752" x2="536.571" y2="221.176" stroke="#111827" stroke-width="1.5"/>
+  <line x1="557.103" y1="193.43" x2="554.449" y2="210.854" stroke="#111827" stroke-width="1.5"/>
+  <line x1="574.981" y1="183.108" x2="572.328" y2="200.532" stroke="#111827" stroke-width="1.5"/>
+  <line x1="194.766" y1="402.625" x2="165.176" y2="351.374" stroke="#111827" stroke-width="1.5"/>
+  <line x1="194.766" y1="402.625" x2="174.959" y2="401.348" stroke="#111827" stroke-width="1.5"/>
+  <line x1="187.197" y1="389.514" x2="167.389" y2="388.237" stroke="#111827" stroke-width="1.5"/>
+  <line x1="179.627" y1="376.403" x2="159.819" y2="375.126" stroke="#111827" stroke-width="1.5"/>
+  <line x1="172.058" y1="363.293" x2="152.25" y2="362.015" stroke="#111827" stroke-width="1.5"/>
+  <polyline points="186.509,388.322 201.868,379.455 201.868,379.455 201.378,373.557 202.456,370.375 205.751,371.032 210.614,374.405 215.477,377.778 218.772,378.436 219.85,375.253 219.36,369.356 218.871,363.458 219.949,360.275 223.244,360.933 228.106,364.306 232.969,367.679 236.264,368.337 237.342,365.154 236.853,359.256 236.363,353.359 237.441,350.176 240.736,350.834 245.599,354.207 250.462,357.58 253.757,358.237 254.835,355.055 254.345,349.157 253.855,343.259 254.933,340.077 258.228,340.735 263.091,344.108 267.954,347.481 271.249,348.138 272.327,344.956 271.837,339.058 271.348,333.16 272.426,329.978 275.721,330.635 280.583,334.008 285.446,337.381 288.741,338.039 289.819,334.857 289.33,328.959 288.84,323.061 289.918,319.879 293.213,320.536 298.076,323.909 302.939,327.282 306.234,327.94 307.312,324.757 306.822,318.86 306.332,312.962 307.41,309.779 310.705,310.437 315.568,313.81 320.431,317.183 323.726,317.841 324.804,314.658 324.314,308.76 323.825,302.863 324.903,299.68 328.198,300.338 333.061,303.711 337.923,307.084 341.218,307.741 342.296,304.559 341.807,298.661 357.166,289.793" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polygon points="365.424,304.096 405.948,280.699 389.433,252.094 348.908,275.491" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polygon points="405.948,280.699 446.472,257.303 429.957,228.697 389.433,252.094" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <line x1="450.115" y1="280.626" x2="412.956" y2="216.264" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="499.168" y1="255.485" x2="574.257" y2="212.132" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="582.257" y="206.132" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">+s</text>
+  <line x1="187.394" y1="433.898" x2="269.971" y2="433.898" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="187.394" y1="433.898" x2="258.908" y2="392.609" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <path d="M 232.812 433.898 A 45.417 45.417 0 0 0 226.727 411.189" fill="none" stroke="#111827" stroke-width="1.3"/>
+  <text x="244.558" y="418.581" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">θ</text>
+  <line x1="470.378" y1="268.928" x2="412.574" y2="168.809" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="418.335" y1="302.154" x2="372.917" y2="223.488" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="362.289" y1="251.873" x2="381.223" y2="240.942" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="402.813" y1="228.477" x2="352.754" y2="257.379" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="377.428" y1="278.095" x2="377.428" y2="318.007" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="377.428" y1="278.095" x2="360.146" y2="248.161" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="417.953" y1="254.698" x2="417.953" y2="334.523" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="417.953" y1="254.698" x2="383.388" y2="194.83" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="377.428" y1="278.095" x2="424.851" y2="250.715" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="691.534" y="75.837" text-anchor="start" font-size="20" font-family="Times New Roman, serif" fill="#111827">首次再接触 · 碰撞前停止</text>
+  <text x="691.534" y="132.116" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">坡下左块 m₁；坡上右块 m₂</text>
+  <text x="691.534" y="188.395" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">分离 t = 0.738 s；s=0 为原长</text>
+  <text x="691.534" y="244.674" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">停止帧 t = 1.610 s；两块间尚无碰撞力</text>
+  <text x="691.534" y="300.953" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">沿坡 v₁=+1.003，v₂=-2.652 m/s</text>
+  <text x="691.534" y="357.233" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">竖直向下是重力；垂直斜面向外是支持力</text>
+  <text x="691.534" y="413.512" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">F弹只作用于坡下的 m₁；+s 指向上坡</text>
+  <text x="691.534" y="469.791" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">分离处的竖线为位置标记，不是额外的力</text>
+</svg>
