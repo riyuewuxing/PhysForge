@@ -1,0 +1,1248 @@
+{
+  "archive": {
+    "size": 3132655,
+    "sha256": "44fe960e32917833b205d3e154e8c6e88162d907a3f1146939df17f54fd42e3e",
+    "entries": 14,
+    "crc": null
+  },
+  "source": "19f8512b0c824f61d636705f785228c1cdd9b5a4",
+  "base": "a6ec4b2277d163d5d8abcd67fc3fa660c4bbe4ec",
+  "blobs": {
+    "simulations/mech-shm-resonance/plugin.ts": "9c50e36504c1290d89d0905ba9501236ee7c9286",
+    "simulations/mech-shm-resonance/engine.ts": "716bf8e8ee0c98ee42a2ca418c539185c7780699",
+    "simulations/mech-shm-resonance/presets.ts": "a8cd62d11ea7a31cc1c644fda5d01702c74907c4",
+    "apps/web/src/components/SimulationStage.tsx": "d57681f58bac31deae79fa232a4eda08d3c207e5",
+    "apps/singlefile-exporter/src/SingleFileApp.tsx": "5652f0c457fc4754f5dabcb046ad6a68dc36d4be",
+    "apps/singlefile-exporter/export.mjs": "95ebdc93b3b0e132f4d81fb29feed30c2842331a",
+    "packages/sim-sdk/src/index.ts": "dc92fee91e2474a0c522ad71c6268517cc9eee4e"
+  },
+  "browser": "158.0.8127.88",
+  "status": "ACTUAL_SCOPED_WITNESSES_PENDING_READBACK",
+  "red": [],
+  "failure": null,
+  "files": {
+    "compact-advanced-held.png": [
+      110219,
+      "36f0805e37196d37c614fc5b44e9611917fb5d5a0e9dd1e66e80516d7f083f5f",
+      [
+        1024,
+        576
+      ]
+    ],
+    "compact-after.png": [
+      99226,
+      "f18b4cd12e87149fc4fc73c6ba39d61fe82ada745c730311654a070c5919e8dd",
+      [
+        1024,
+        576
+      ]
+    ],
+    "compact-before.png": [
+      88166,
+      "da6606508034b4b4e75eb0001ab7104a038c59b0266a10882ec461d06e8fa1a9",
+      [
+        1024,
+        576
+      ]
+    ],
+    "desktop-after.png": [
+      133674,
+      "1fd2d10a74abcbb90adcf9db94081d1925d3e3d765d261181a9fcf7e1e5dc5b6",
+      [
+        1280,
+        800
+      ]
+    ],
+    "desktop-before.png": [
+      126262,
+      "7cb56ad020ae190e1fb589accf3ccce1ec9654f061aead0dbbb59da22f96432e",
+      [
+        1280,
+        800
+      ]
+    ],
+    "exact-forced-legible.html": [
+      2157929,
+      "23f21b1e4221cc91da043f69840ed0fe65f4856ddc7d8f79d0475629b621cb20",
+      null
+    ],
+    "export-m11.log": [
+      166,
+      "519054c9fdfb1a24f58cc13d552575c9f07af1aef72284ea375cca9c30d47c96",
+      null
+    ],
+    "export-w02.log": [
+      173,
+      "83038495e32a4c473e0250790b437181001f51d379b6060c68c1ea4fca87e1b3",
+      null
+    ],
+    "report.json": [
+      92958,
+      "936d379c0afaf04ff75c740b7dbfd9fe0ed8eee25703544e0edce183bba5ee5a",
+      null
+    ],
+    "typecheck.log": [
+      129,
+      "bfdae025d9f4ee5c0f4ecf71e195739d3ef2680ebc0577bc21bfd61fc0f7f5a9",
+      null
+    ],
+    "undamped-negative-after.png": [
+      126437,
+      "a152f78504522caaecc6b2503303e3baaea966b66340a7df01cf55bb252638d1",
+      [
+        1280,
+        800
+      ]
+    ],
+    "undamped-negative-before.png": [
+      126437,
+      "a152f78504522caaecc6b2503303e3baaea966b66340a7df01cf55bb252638d1",
+      [
+        1280,
+        800
+      ]
+    ],
+    "unrelated-export-isolation.html": [
+      2164241,
+      "1422aa218ae68a3dbe7b26294485d59612669a10ea6d07cfca84ee70023e7c15",
+      null
+    ],
+    "vitest.log": [
+      742,
+      "bd0e2f5a475385a0cf95160ec2e4add9ac0b02273fa50be3b5e7d0b0f8ceca27",
+      null
+    ]
+  },
+  "htmls": {
+    "before": {
+      "name": "forced-grid-real-file.html",
+      "bytes": 2156948,
+      "sha256": "0157b6a2d99603ac07f43e481e792b5b016bda6dd79d8fd25d23388629b8b3e6"
+    },
+    "scene": {
+      "name": "forced-user-scene.json",
+      "bytes": 423,
+      "sha256": "c8d8a944034b5eef6115f90f16a4b4174423f08b46715840c6a5f251a91bc2d3"
+    },
+    "after": {
+      "name": "exact-forced-legible.html",
+      "bytes": 2157929,
+      "sha256": "23f21b1e4221cc91da043f69840ed0fe65f4856ddc7d8f79d0475629b621cb20"
+    },
+    "unrelatedIsolation": {
+      "name": "unrelated-export-isolation.html",
+      "bytes": 2164241,
+      "sha256": "1422aa218ae68a3dbe7b26294485d59612669a10ea6d07cfca84ee70023e7c15"
+    }
+  },
+  "case": {
+    "desktop-previous": {
+      "status": "WITNESSED",
+      "file": "forced-grid-real-file.html",
+      "viewport": [
+        1280,
+        800
+      ],
+      "errors": [],
+      "outside": [],
+      "input": [],
+      "image": {
+        "file": "desktop-before.png",
+        "sha256": "7cb56ad020ae190e1fb589accf3ccce1ec9654f061aead0dbbb59da22f96432e",
+        "bytes": 126262
+      },
+      "initial": {
+        "canvas": [
+          11,
+          72,
+          951,
+          555
+        ],
+        "stageBox": [
+          10,
+          71,
+          950,
+          554.5
+        ],
+        "aside": [
+          960,
+          61,
+          1280,
+          800
+        ],
+        "rig": {
+          "rod": [
+            [
+              413.6,
+              222.18
+            ],
+            [
+              417.03871720909086,
+              320.65197696784554
+            ]
+          ],
+          "caption": {
+            "text": "理想刚性杆 · 受迫阻尼摆",
+            "px": 13,
+            "rect": [
+              339.1879135131836,
+              194.18,
+              488.01207122802737,
+              209.18
+            ]
+          }
+        },
+        "clock": 0,
+        "canvasBackingSha256": "c381c9e7afd905f1f13fab5c7f6c65205e7d2eafa3d7457a2126ce006509833d",
+        "mode": "side",
+        "navigatorOnline": false,
+        "state": {
+          "t": 0,
+          "driveOmega": 3.065,
+          "gravityG": 9.8,
+          "thetaRad": 0.03490658503988659,
+          "heatLostJ": 0,
+          "driveWorkJ": 0,
+          "energyResidual": 0,
+          "linearResponseDefined": 1
+        },
+        "chart": {
+          "rect": [
+            184.02044677734375,
+            187.6938018798828,
+            287.4790496826172,
+            267.67860412597656
+          ],
+          "text": [
+            {
+              "text": "线性理论幅频响应",
+              "px": 5.651100158691406,
+              "rect": [
+                188.36744689941406,
+                191.17140197753906,
+                233.57629459991585,
+                197.69190216064453
+              ]
+            },
+            {
+              "text": "A/rad",
+              "px": 4.781700134277344,
+              "rect": [
+                186.1939468383789,
+                199.8654022216797,
+                198.00207227678038,
+                204.64710235595703
+              ]
+            },
+            {
+              "text": "0.29",
+              "px": 4.781700134277344,
+              "rect": [
+                185.32454681396484,
+                206.8206024169922,
+                194.56969594443217,
+                210.29820251464844
+              ]
+            },
+            {
+              "text": "0",
+              "px": 4.781700134277344,
+              "rect": [
+                193.1491470336914,
+                248.5518035888672,
+                195.7573471069336,
+                252.02940368652344
+              ]
+            },
+            {
+              "text": "6.3 ω/(rad/s)",
+              "px": 4.781700134277344,
+              "rect": [
+                256.3869084408507,
+                248.11710357666016,
+                284.12404724617954,
+                253.33350372314453
+              ]
+            },
+            {
+              "text": "ω峰=3.065 rad/s",
+              "px": 4.781700134277344,
+              "rect": [
+                188.36744689941406,
+                256.8111038208008,
+                223.98868389672134,
+                262.02750396728516
+              ]
+            }
+          ],
+          "axes": [
+            [
+              194.88794708251953,
+              206.38590240478516
+            ],
+            [
+              194.88794708251953,
+              246.37830352783203
+            ],
+            [
+              280.9585494995117,
+              246.37830352783203
+            ]
+          ],
+          "marker": [
+            237.02287817307138,
+            206.3859039497113
+          ],
+          "vertexCount": 163
+        }
+      }
+    },
+    "desktop-candidate": {
+      "status": "WITNESSED",
+      "file": "exact-forced-legible.html",
+      "viewport": [
+        1280,
+        800
+      ],
+      "errors": [],
+      "outside": [],
+      "input": [],
+      "metric": {
+        "w": 198,
+        "h": 92,
+        "font": 11,
+        "side": "left",
+        "clearance": 13.999999936523466,
+        "inkGap": 5,
+        "maxAmplitudeGap": 0.73211669921875,
+        "rod": 98.53200000000001,
+        "analyticalError": 5.684341886080802e-14
+      },
+      "image": {
+        "file": "desktop-after.png",
+        "sha256": "1fd2d10a74abcbb90adcf9db94081d1925d3e3d765d261181a9fcf7e1e5dc5b6",
+        "bytes": 133674
+      },
+      "initial": {
+        "canvas": [
+          11,
+          72,
+          951,
+          555
+        ],
+        "stageBox": [
+          10,
+          71,
+          950,
+          554.5
+        ],
+        "aside": [
+          960,
+          61,
+          1280,
+          800
+        ],
+        "rig": {
+          "rod": [
+            [
+              413.6,
+              222.18
+            ],
+            [
+              417.03871720909086,
+              320.65197696784554
+            ]
+          ],
+          "caption": {
+            "text": "理想刚性杆 · 受迫阻尼摆",
+            "px": 13,
+            "rect": [
+              339.1879135131836,
+              194.18,
+              488.01207122802737,
+              209.18
+            ]
+          }
+        },
+        "clock": 0,
+        "canvasBackingSha256": "1b726d7ff802a534d05900bfcdb93792f7a71ec2fddefdcd9e6b9fe216d1bfc0",
+        "mode": "side",
+        "navigatorOnline": false,
+        "state": {
+          "t": 0,
+          "driveOmega": 3.065,
+          "gravityG": 9.8,
+          "thetaRad": 0.03490658503988659,
+          "heatLostJ": 0,
+          "driveWorkJ": 0,
+          "energyResidual": 0,
+          "linearResponseDefined": 1
+        },
+        "chart": {
+          "rect": [
+            41.18544006347656,
+            187.6938018798828,
+            279.18544006347656,
+            371.6938018798828
+          ],
+          "text": [
+            {
+              "text": "线性理论幅频响应",
+              "px": 13,
+              "rect": [
+                51.18544006347656,
+                195.6938018798828,
+                155.185546875,
+                210.6938018798828
+              ]
+            },
+            {
+              "text": "A/rad",
+              "px": 11,
+              "rect": [
+                46.18544006347656,
+                215.6938018798828,
+                73.34928894042969,
+                226.6938018798828
+              ]
+            },
+            {
+              "text": "0.29",
+              "px": 11,
+              "rect": [
+                44.18544006347656,
+                231.6938018798828,
+                65.45332336425781,
+                239.6938018798828
+              ]
+            },
+            {
+              "text": "0",
+              "px": 11,
+              "rect": [
+                62.18544006347656,
+                327.6938018798828,
+                68.18544006347656,
+                335.6938018798828
+              ]
+            },
+            {
+              "text": "6.3 ω/(rad/s)",
+              "px": 11,
+              "rect": [
+                207.65992736816406,
+                326.6938018798828,
+                271.46746826171875,
+                338.6938018798828
+              ]
+            },
+            {
+              "text": "ω峰=3.065 rad/s",
+              "px": 11,
+              "rect": [
+                51.18544006347656,
+                346.6938018798828,
+                133.12985229492188,
+                358.6938018798828
+              ]
+            }
+          ],
+          "axes": [
+            [
+              66.18544006347656,
+              230.6938018798828
+            ],
+            [
+              66.18544006347656,
+              322.6938018798828
+            ],
+            [
+              264.18544006347656,
+              322.6938018798828
+            ]
+          ],
+          "marker": [
+            163.11419531385496,
+            230.6938054338881
+          ],
+          "vertexCount": 163
+        }
+      }
+    },
+    "compact-previous": {
+      "status": "WITNESSED",
+      "file": "forced-grid-real-file.html",
+      "viewport": [
+        1024,
+        576
+      ],
+      "errors": [],
+      "outside": [],
+      "input": [],
+      "image": {
+        "file": "compact-before.png",
+        "sha256": "da6606508034b4b4e75eb0001ab7104a038c59b0266a10882ec461d06e8fa1a9",
+        "bytes": 88166
+      },
+      "initial": {
+        "canvas": [
+          11,
+          124,
+          695,
+          344
+        ],
+        "stageBox": [
+          10,
+          123,
+          694,
+          343
+        ],
+        "aside": [
+          704,
+          113,
+          1024,
+          576
+        ],
+        "rig": {
+          "rod": [
+            [
+              300.96000000000004,
+              101.2
+            ],
+            [
+              302.5262894120083,
+              146.05266031661702
+            ]
+          ],
+          "caption": {
+            "text": "理想刚性杆 · 受迫阻尼摆",
+            "px": 13,
+            "rect": [
+              226.54791351318363,
+              73.2,
+              375.3720712280274,
+              88.2
+            ]
+          }
+        },
+        "clock": 0,
+        "canvasBackingSha256": "2fb163930f5501f95e3d59e2daec3f45a82e22aed078daa5a0acb0fbb2e27caf",
+        "mode": "side",
+        "navigatorOnline": false,
+        "state": {
+          "t": 0,
+          "driveOmega": 3.065,
+          "gravityG": 9.8,
+          "thetaRad": 0.03490658503988659,
+          "heatLostJ": 0,
+          "driveWorkJ": 0,
+          "energyResidual": 0,
+          "linearResponseDefined": 1
+        },
+        "chart": null
+      }
+    },
+    "compact-candidate": {
+      "status": "WITNESSED",
+      "file": "exact-forced-legible.html",
+      "viewport": [
+        1024,
+        576
+      ],
+      "errors": [],
+      "outside": [],
+      "input": [
+        [
+          "click",
+          "sf-play-pause",
+          true,
+          null
+        ],
+        [
+          "click",
+          "sf-play-pause",
+          true,
+          null
+        ]
+      ],
+      "metric": {
+        "w": 198,
+        "h": 92,
+        "font": 11,
+        "side": "right",
+        "clearance": 14.000014343261682,
+        "inkGap": 5,
+        "maxAmplitudeGap": 0.73211669921875,
+        "rod": 44.88000000000001,
+        "analyticalError": 1.5631940186722204e-13
+      },
+      "heldMetric": {
+        "w": 198,
+        "h": 92,
+        "font": 11,
+        "side": "right",
+        "clearance": 14.000014343261682,
+        "inkGap": 5,
+        "maxAmplitudeGap": 0.73211669921875,
+        "rod": 44.879999999999995,
+        "analyticalError": 1.5631940186722204e-13
+      },
+      "image": {
+        "file": "compact-after.png",
+        "sha256": "f18b4cd12e87149fc4fc73c6ba39d61fe82ada745c730311654a070c5919e8dd",
+        "bytes": 99226
+      },
+      "heldImage": {
+        "file": "compact-advanced-held.png",
+        "sha256": "36f0805e37196d37c614fc5b44e9611917fb5d5a0e9dd1e66e80516d7f083f5f",
+        "bytes": 110219
+      },
+      "initial": {
+        "canvas": [
+          11,
+          124,
+          695,
+          344
+        ],
+        "stageBox": [
+          10,
+          123,
+          694,
+          343
+        ],
+        "aside": [
+          704,
+          113,
+          1024,
+          576
+        ],
+        "rig": {
+          "rod": [
+            [
+              300.96000000000004,
+              101.2
+            ],
+            [
+              302.5262894120083,
+              146.05266031661702
+            ]
+          ],
+          "caption": {
+            "text": "理想刚性杆 · 受迫阻尼摆",
+            "px": 13,
+            "rect": [
+              226.54791351318363,
+              73.2,
+              375.3720712280274,
+              88.2
+            ]
+          }
+        },
+        "clock": 0,
+        "canvasBackingSha256": "07a70bd8bbe5fa0c4341025a22b7281b1767d29f8d5056c6f3773c54a9b382e1",
+        "mode": "side",
+        "navigatorOnline": false,
+        "state": {
+          "t": 0,
+          "driveOmega": 3.065,
+          "gravityG": 9.8,
+          "thetaRad": 0.03490658503988659,
+          "heatLostJ": 0,
+          "driveWorkJ": 0,
+          "energyResidual": 0,
+          "linearResponseDefined": 1
+        },
+        "chart": {
+          "rect": [
+            391.3721008300781,
+            24,
+            629.3721008300781,
+            208
+          ],
+          "text": [
+            {
+              "text": "线性理论幅频响应",
+              "px": 13,
+              "rect": [
+                401.3721008300781,
+                32,
+                505.37220764160156,
+                47
+              ]
+            },
+            {
+              "text": "A/rad",
+              "px": 11,
+              "rect": [
+                396.3721008300781,
+                52,
+                423.53594970703125,
+                63
+              ]
+            },
+            {
+              "text": "0.29",
+              "px": 11,
+              "rect": [
+                394.3721008300781,
+                68,
+                415.6399841308594,
+                76
+              ]
+            },
+            {
+              "text": "0",
+              "px": 11,
+              "rect": [
+                412.3721008300781,
+                164,
+                418.3721008300781,
+                172
+              ]
+            },
+            {
+              "text": "6.3 ω/(rad/s)",
+              "px": 11,
+              "rect": [
+                557.8465881347656,
+                163,
+                621.6541290283203,
+                175
+              ]
+            },
+            {
+              "text": "ω峰=3.065 rad/s",
+              "px": 11,
+              "rect": [
+                401.3721008300781,
+                183,
+                483.31651306152344,
+                195
+              ]
+            }
+          ],
+          "axes": [
+            [
+              416.3721008300781,
+              67
+            ],
+            [
+              416.3721008300781,
+              159
+            ],
+            [
+              614.3721008300781,
+              159
+            ]
+          ],
+          "marker": [
+            513.3008560804565,
+            67.00000355400529
+          ],
+          "vertexCount": 163
+        }
+      },
+      "held": {
+        "canvas": [
+          11,
+          124,
+          695,
+          344
+        ],
+        "stageBox": [
+          10,
+          123,
+          694,
+          343
+        ],
+        "aside": [
+          704,
+          113,
+          1024,
+          576
+        ],
+        "rig": {
+          "rod": [
+            [
+              300.96000000000004,
+              101.2
+            ],
+            [
+              303.5092098594501,
+              146.00754321643268
+            ]
+          ],
+          "caption": {
+            "text": "理想刚性杆 · 受迫阻尼摆",
+            "px": 13,
+            "rect": [
+              226.54791351318363,
+              73.2,
+              375.3720712280274,
+              88.2
+            ]
+          }
+        },
+        "clock": 0.3999999999999998,
+        "canvasBackingSha256": "a71c7bf0d548b62b910fd43b56c7a29548c58c83190bf062d343066f13803983",
+        "mode": "side",
+        "navigatorOnline": false,
+        "state": {
+          "t": 0.3999999999999992,
+          "driveOmega": 3.065,
+          "gravityG": 9.8,
+          "thetaRad": 0.05683116328743018,
+          "heatLostJ": 0.0012480346910753257,
+          "driveWorkJ": 0.012558230278902986,
+          "energyResidual": 6.142794606311952e-13,
+          "linearResponseDefined": 1
+        },
+        "chart": {
+          "rect": [
+            391.3721008300781,
+            24,
+            629.3721008300781,
+            208
+          ],
+          "text": [
+            {
+              "text": "线性理论幅频响应",
+              "px": 13,
+              "rect": [
+                401.3721008300781,
+                32,
+                505.37220764160156,
+                47
+              ]
+            },
+            {
+              "text": "A/rad",
+              "px": 11,
+              "rect": [
+                396.3721008300781,
+                52,
+                423.53594970703125,
+                63
+              ]
+            },
+            {
+              "text": "0.29",
+              "px": 11,
+              "rect": [
+                394.3721008300781,
+                68,
+                415.6399841308594,
+                76
+              ]
+            },
+            {
+              "text": "0",
+              "px": 11,
+              "rect": [
+                412.3721008300781,
+                164,
+                418.3721008300781,
+                172
+              ]
+            },
+            {
+              "text": "6.3 ω/(rad/s)",
+              "px": 11,
+              "rect": [
+                557.8465881347656,
+                163,
+                621.6541290283203,
+                175
+              ]
+            },
+            {
+              "text": "ω峰=3.065 rad/s",
+              "px": 11,
+              "rect": [
+                401.3721008300781,
+                183,
+                483.31651306152344,
+                195
+              ]
+            }
+          ],
+          "axes": [
+            [
+              416.3721008300781,
+              67
+            ],
+            [
+              416.3721008300781,
+              159
+            ],
+            [
+              614.3721008300781,
+              159
+            ]
+          ],
+          "marker": [
+            513.3008560804565,
+            67.00000355400529
+          ],
+          "vertexCount": 163
+        }
+      }
+    },
+    "undamped-negative-before": {
+      "status": "WITNESSED",
+      "file": "forced-grid-real-file.html",
+      "viewport": [
+        1280,
+        800
+      ],
+      "errors": [],
+      "outside": [],
+      "input": [
+        [
+          "click",
+          "undamped-resonance",
+          true,
+          null
+        ]
+      ],
+      "image": {
+        "file": "undamped-negative-before.png",
+        "sha256": "a152f78504522caaecc6b2503303e3baaea966b66340a7df01cf55bb252638d1",
+        "bytes": 126437
+      },
+      "initial": {
+        "canvas": [
+          11,
+          72,
+          951,
+          555
+        ],
+        "stageBox": [
+          10,
+          71,
+          950,
+          554.5
+        ],
+        "aside": [
+          960,
+          61,
+          1280,
+          800
+        ],
+        "rig": {
+          "rod": [
+            [
+              413.6,
+              222.18
+            ],
+            [
+              413.6,
+              320.712
+            ]
+          ],
+          "caption": {
+            "text": "理想刚性杆 · 受迫阻尼摆",
+            "px": 13,
+            "rect": [
+              339.1879135131836,
+              194.18,
+              488.01207122802737,
+              209.18
+            ]
+          }
+        },
+        "clock": 0,
+        "canvasBackingSha256": "fda3ef4beab487327fc411157b1689dde8247c572fdab90f65b78a9a76d6b4f8",
+        "mode": "side",
+        "navigatorOnline": false,
+        "state": {
+          "t": 0,
+          "driveOmega": 3,
+          "gravityG": 9,
+          "thetaRad": 0,
+          "heatLostJ": 0,
+          "driveWorkJ": 0,
+          "energyResidual": 0,
+          "linearResponseDefined": 0
+        },
+        "chart": {
+          "rect": [
+            184.02044677734375,
+            187.6938018798828,
+            287.4790496826172,
+            267.67860412597656
+          ],
+          "text": [
+            {
+              "text": "线性理论幅频响应",
+              "px": 5.651100158691406,
+              "rect": [
+                188.36744689941406,
+                191.17140197753906,
+                233.57629459991585,
+                197.69190216064453
+              ]
+            },
+            {
+              "text": "γ = 0：暂态不衰减",
+              "px": 5.216400146484375,
+              "rect": [
+                188.36744689941406,
+                203.77770233154297,
+                230.6101316427812,
+                210.29820251464844
+              ]
+            },
+            {
+              "text": "ωd = ω₀ 时非零驱动无有限峰",
+              "px": 5.216400146484375,
+              "rect": [
+                188.36744689941406,
+                213.34110260009766,
+                255.199774652021,
+                218.99220275878906
+              ]
+            },
+            {
+              "text": "当前：无有限周期特解",
+              "px": 5.216400146484375,
+              "rect": [
+                188.8021469116211,
+                222.90450286865234,
+                240.53180654603057,
+                228.99030303955078
+              ]
+            }
+          ],
+          "axes": null,
+          "marker": null,
+          "vertexCount": 0
+        }
+      }
+    },
+    "undamped-negative-after": {
+      "status": "WITNESSED",
+      "file": "exact-forced-legible.html",
+      "viewport": [
+        1280,
+        800
+      ],
+      "errors": [],
+      "outside": [],
+      "input": [
+        [
+          "click",
+          "undamped-resonance",
+          true,
+          null
+        ]
+      ],
+      "image": {
+        "file": "undamped-negative-after.png",
+        "sha256": "a152f78504522caaecc6b2503303e3baaea966b66340a7df01cf55bb252638d1",
+        "bytes": 126437
+      },
+      "initial": {
+        "canvas": [
+          11,
+          72,
+          951,
+          555
+        ],
+        "stageBox": [
+          10,
+          71,
+          950,
+          554.5
+        ],
+        "aside": [
+          960,
+          61,
+          1280,
+          800
+        ],
+        "rig": {
+          "rod": [
+            [
+              413.6,
+              222.18
+            ],
+            [
+              413.6,
+              320.712
+            ]
+          ],
+          "caption": {
+            "text": "理想刚性杆 · 受迫阻尼摆",
+            "px": 13,
+            "rect": [
+              339.1879135131836,
+              194.18,
+              488.01207122802737,
+              209.18
+            ]
+          }
+        },
+        "clock": 0,
+        "canvasBackingSha256": "fda3ef4beab487327fc411157b1689dde8247c572fdab90f65b78a9a76d6b4f8",
+        "mode": "side",
+        "navigatorOnline": false,
+        "state": {
+          "t": 0,
+          "driveOmega": 3,
+          "gravityG": 9,
+          "thetaRad": 0,
+          "heatLostJ": 0,
+          "driveWorkJ": 0,
+          "energyResidual": 0,
+          "linearResponseDefined": 0
+        },
+        "chart": {
+          "rect": [
+            184.02044677734375,
+            187.6938018798828,
+            287.4790496826172,
+            267.67860412597656
+          ],
+          "text": [
+            {
+              "text": "线性理论幅频响应",
+              "px": 5.651100158691406,
+              "rect": [
+                188.36744689941406,
+                191.17140197753906,
+                233.57629459991585,
+                197.69190216064453
+              ]
+            },
+            {
+              "text": "γ = 0：暂态不衰减",
+              "px": 5.216400146484375,
+              "rect": [
+                188.36744689941406,
+                203.77770233154297,
+                230.6101316427812,
+                210.29820251464844
+              ]
+            },
+            {
+              "text": "ωd = ω₀ 时非零驱动无有限峰",
+              "px": 5.216400146484375,
+              "rect": [
+                188.36744689941406,
+                213.34110260009766,
+                255.199774652021,
+                218.99220275878906
+              ]
+            },
+            {
+              "text": "当前：无有限周期特解",
+              "px": 5.216400146484375,
+              "rect": [
+                188.8021469116211,
+                222.90450286865234,
+                240.53180654603057,
+                228.99030303955078
+              ]
+            }
+          ],
+          "axes": null,
+          "marker": null,
+          "vertexCount": 0
+        }
+      }
+    }
+  },
+  "negative": {
+    "canvasBackingSha256": "fda3ef4beab487327fc411157b1689dde8247c572fdab90f65b78a9a76d6b4f8",
+    "paintEqual": true,
+    "physicsEqual": true,
+    "oneUntargetedStockOnly": "undamped-resonance"
+  },
+  "logs": {
+    "export-m11.log": "Exported singlefile HTML for \"mech-shm-resonance\" -> /home/runner/work/PhysForge/PhysForge/artifacts/v4-m11-forced-offline-card/exact-forced-legible.html (2107.4 KB)\n",
+    "export-w02.log": "Exported singlefile HTML for \"wave-2d-ripple-fdtd\" -> /home/runner/work/PhysForge/PhysForge/artifacts/v4-m11-forced-offline-card/unrelated-export-isolation.html (2113.5 KB)\n",
+    "typecheck.log": "\n> @physforge/singlefile-exporter@0.1.0 typecheck /home/runner/work/PhysForge/PhysForge/apps/singlefile-exporter\n> tsc --noEmit\n\n",
+    "vitest.log": "\n RUN  v5.1.1 /home/runner/work/PhysForge/PhysForge\n\n ✓ simulations/mech-shm-resonance/forcedStandaloneCard.test.ts (3 tests) 6ms\n ✓ simulations/mech-shm-resonance/forcedPeakPrint.test.ts (3 tests) 13ms\n ✓ simulations/mech-shm-resonance/engine.test.ts (11 tests) 183ms\n\n Test Files  3 passed (3)\n      Tests  17 passed (17)\n   Start at  02:47:55\n   Duration  603ms (transform 63%, tests 21%, import 14%, worker 2%)\n\n"
+  },
+  "actualRun": 47469596977,
+  "actualJob": 145514688747,
+  "artifact": 15910609116,
+  "passScope": "only true exact forced offline theory card and one byte exact sibling",
+  "retained": [
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/desktop-before.png",
+      "blob": "a36784fc717f6ffc711fafc009eb05e424c29f28",
+      "sha256": "7cb56ad020ae190e1fb589accf3ccce1ec9654f061aead0dbbb59da22f96432e",
+      "bytes": 126262
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/desktop-after.png",
+      "blob": "54b4c3bf976bd4aca776e77296e51b9b682349d2",
+      "sha256": "1fd2d10a74abcbb90adcf9db94081d1925d3e3d765d261181a9fcf7e1e5dc5b6",
+      "bytes": 133674
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/compact-before.png",
+      "blob": "b03dc60230d527331cab9372565de1f2441d6d98",
+      "sha256": "da6606508034b4b4e75eb0001ab7104a038c59b0266a10882ec461d06e8fa1a9",
+      "bytes": 88166
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/compact-after.png",
+      "blob": "069ed50760b9917251e8f8215f758dbd31898213",
+      "sha256": "f18b4cd12e87149fc4fc73c6ba39d61fe82ada745c730311654a070c5919e8dd",
+      "bytes": 99226
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/compact-advanced-held.png",
+      "blob": "e74edbd5ae83ee223606a00f7bda2d56a5e2429d",
+      "sha256": "36f0805e37196d37c614fc5b44e9611917fb5d5a0e9dd1e66e80516d7f083f5f",
+      "bytes": 110219
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/undamped-byte-identical.png",
+      "blob": "6006cd8fa95eec409ba27d6396f4ea76daa265a3",
+      "sha256": "a152f78504522caaecc6b2503303e3baaea966b66340a7df01cf55bb252638d1",
+      "bytes": 126437
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/export-m11.log",
+      "blob": "f3c1d21af844c2666d81666ca8a921ab93099c4d",
+      "sha256": "519054c9fdfb1a24f58cc13d552575c9f07af1aef72284ea375cca9c30d47c96",
+      "bytes": 166
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/export-w02.log",
+      "blob": "e68efe4c7d4acb9d9a18c0e549eb957821544c31",
+      "sha256": "83038495e32a4c473e0250790b437181001f51d379b6060c68c1ea4fca87e1b3",
+      "bytes": 173
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/vitest.log",
+      "blob": "95452a25a543f90bfb08bac412cbfbedebfacc4a",
+      "sha256": "bd0e2f5a475385a0cf95160ec2e4add9ac0b02273fa50be3b5e7d0b0f8ceca27",
+      "bytes": 742
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/offline-card-original/typecheck.log",
+      "blob": "afa268f7df261a9835c8f501be40505be052bcbb",
+      "sha256": "bfdae025d9f4ee5c0f4ecf71e195739d3ef2680ebc0577bc21bfd61fc0f7f5a9",
+      "bytes": 129
+    }
+  ],
+  "originalGatePreserved": {
+    "exporterBlob": "95ebdc93b3b0e132f4d81fb29feed30c2842331a",
+    "downloadedM11OmitsW02Slug": true,
+    "downloadedW02OmitsM11Slug": true,
+    "otherGateSettingsUnchanged": true
+  },
+  "manualVisual": {
+    "done": true,
+    "scope": "actual full stock 1280x800 and 1024x576, plus native-size chart crops before/after and compact actual held; no obstructed body/curve/tick, compact rod remains intentionally unchanged",
+    "crossModelNative": false
+  },
+  "boundedFallback": "If actual host canvas is below 620px or 208px high, or neither full-rig-clear side fits, retain previous world-space card (below old 300px may still be absent). Pure branch tests only outside two observed widths.",
+  "openSeparate": "Existing user-scene preset label fallback can highlight first row despite true forced params because user scene has no presetId; root owns separate fix.",
+  "strictLedgerAdmission": false
+}

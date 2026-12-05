@@ -1,5 +1,5 @@
 {
-  "status": "IN_PROGRESS_ISOLATED",
+  "status": "STOPPED",
   "base": "a6ec4b2277d163d5d8abcd67fc3fa660c4bbe4ec",
   "scope": "only stock M11 forced-resonance-peak file-origin theory card readability, not old print/frequency reruns",
   "preimages": {
@@ -13,5 +13,13 @@
     "sha256": "8394c2dcf9ac0aa33d2d56c903334a4eae922d553125e856e36760740daaee38"
   },
   "expected": "true offline 1280 and compact + one real non-target control, unchanged bundle isolation",
-  "strictLedgerAdmission": false
+  "strictLedgerAdmission": false,
+  "actualProduct": "b4307b0dc43b51b4f6bd94b6cfc5fda5a33590dd",
+  "nativeRun": 47469596977,
+  "nativeArtifact": 15910609116,
+  "actualWitness": "19f8512b0c824f61d636705f785228c1cdd9b5a4",
+  "rawSHA256": "44fe960e32917833b205d3e154e8c6e88162d907a3f1146939df17f54fd42e3e",
+  "result": "1280 and compact 1024 real file theory card native legible, one true exact unchanged sibling, untouched cross-model gate",
+  "receipt": "../../V4_M11_FORCED_OFFLINE_CARD_LUNA_A_RECEIPT.md",
+  "remaining": "Root owns true user-scene named-preset highlight and independent admission; no work started outside this scoped package."
 }
