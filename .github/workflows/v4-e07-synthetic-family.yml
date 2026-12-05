@@ -60,3 +60,5 @@ jobs:
           retention-days: 30
 
 # Re-run with the exact stock positive and the existing non-stock physical/typography controls.
+
+# Only the measured UHD sub-viewport changed. Reuse R3 exact compact/no-clock-gap proofs.

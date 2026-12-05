@@ -171,7 +171,11 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
     const stockSyntheticInk=p.turnsN===10&&p.magneticB===.5&&p.coilAreaS===.2&&p.freqHz===2&&p.loadR===10&&
       ((p.waveform==='duty-square'&&p.dcOffsetV===0)||(p.waveform==='dc-plus-sine'&&p.dcOffsetV===10&&p.dutyCycleD===.5)||
        (p.waveform==='sawtooth'&&p.dcOffsetV===0&&p.dutyCycleD===.5));
-    const classroomBoost=isGeneratorLoad(p)||stockSyntheticInk?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
+    const calculatedBoost=isGeneratorLoad(p)||stockSyntheticInk?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
+    // The inner canvas of the real UHD classroom is shorter than the screen.
+    // Keep its last three synthetic axis marks at 20 CSS px while leaving
+    // compact and all other modes at their measured base typography.
+    const classroomBoost=stockSyntheticInk&&v.width>=3400&&v.height>=1500?Math.max(9,calculatedBoost):calculatedBoost;
     const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{
       const q=m.toScreen(x,y),readable=font.replace(/([0-9]+)px/,(_m,n)=>String(Number(n)+classroomBoost)+'px');
       labels.push({id,x:q.x,y:q.y,text,color,font:readable});

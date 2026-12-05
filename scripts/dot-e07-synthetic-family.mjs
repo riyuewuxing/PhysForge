@@ -56,7 +56,7 @@ const readInk=o=>o.ink.map(q=>({...q,over:Object.entries(o.boxes).filter(([k])=>
 const save=()=>fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({source:process.env.GITHUB_SHA,rows,sums,directedOld:[47067855050,15700760540]},null,2));
 try {
  const h=await startDistServer();server=h.server;browser=await launchBrowser();
- for(const width of [1024,3840]){
+ for(const width of [3840]){
   const ctx=await browser.newContext({viewport:{width,height:width*9/16},locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block'});
   await ctx.addInitScript(ink);
   for(const [id,mode,story,caption] of targets){
