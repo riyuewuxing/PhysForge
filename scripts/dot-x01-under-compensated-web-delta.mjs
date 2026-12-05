@@ -12,7 +12,7 @@ const tid=(p,k)=>p.getByTestId(k);
 const cap=async(p,n)=>{const b=await p.screenshot({path:f(n)});return {file:n,bytes:b.length,sha256:sha(b)};};
 const settle=p=>p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
 const near=(x,y,e,l)=>assert.ok(Number.isFinite(x)&&Math.abs(x-y)<=e,l+': '+x+' vs '+y);
-const report={source:git('rev-parse','HEAD'),base,run:process.env.GITHUB_RUN_ID,scope:'true ordinary/direct X01 label delta and native signed terminology worksheet; no repeated Story, physics, ruler, keyboard or offline',prior:{t07:[46932343808,15634368991],matchingF08:[47079997898,15706476857]},rows:[],holds:[],stops:[]};
+const report={source:git('rev-parse','HEAD'),base,run:process.env.GITHUB_RUN_ID,scope:'only actual SVG download of already observed X01 worksheet after correcting the button argument in the witness, exact sealed product; no repeated visual modes or tests',prior:{t07:[46932343808,15634368991],matchingF08:[47079997898,15706476857]},rows:[],holds:[],stops:[]};
 fs.mkdirSync(dir,{recursive:true});
 const save=()=>fs.writeFileSync(f('report.json'),JSON.stringify(report,null,2)+'\n');
 const G=9.8,M=.4,FRED=.06,T=.1;
@@ -180,7 +180,7 @@ async function domSvg(p){
 }
 async function realSvg(p,r,ctx){
  await start(p);await drawer(p);await tid(p,'tab-export-svg').click();await tid(p,'svg-preview-box').locator('svg').first().waitFor({state:'visible'});
- const dl=await download(p,'73-actual-teaching-af-worksheet.svg');
+ const dl=await download(p,'btn-download-svg','73-actual-teaching-af-worksheet.svg');
  const a=await ctx.newPage(),b=await ctx.newPage();
  try{
   for(const y of [a,b])await y.setViewportSize({width:760,height:460});
@@ -209,8 +209,6 @@ try{
  const rows=files(dist).sort().map(x=>[x,sha(fs.readFileSync(path.join(dist,x)))]);
  report.dist={source:git('rev-parse','HEAD'),productTreePreimage:exactStage,files:rows.length,manifest:sha(JSON.stringify(rows)),index:sha(fs.readFileSync(path.join(dist,'index.html')))};
  const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();report.browser=browser.version();save();
- await phase('actual-ordinary-1024',1024,576,workbench);
- await phase('actual-direct-UHD',3840,2160,direct);
  await phase('actual-worksheet-added-theory-vs-fit-label',1280,720,realSvg);
 }catch(e){report.error=String(e.stack??e);report.stops.push('init');}
 finally{

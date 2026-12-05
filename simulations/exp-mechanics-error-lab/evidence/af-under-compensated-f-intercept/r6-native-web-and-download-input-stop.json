@@ -1,0 +1,180 @@
+{
+  "rc": 47473158843,
+  "rawArtifact": 15912841875,
+  "archive": [
+    1807353,
+    "cf029acf147448d22efacc6ed48d796485338835486763398b6a4bb47e047dc6",
+    4
+  ],
+  "files": {
+    "72-actual-UHD-direct-readable.png": [
+      1408103,
+      "8f5030aaf048af1f9c65e95baa24a2345cf226a71f94c3b93f1c7432f9e5659c",
+      [
+        3840,
+        2160
+      ]
+    ],
+    "actual-worksheet-added-theory-vs-fit-label-stop.png": [
+      119859,
+      "fb24bfea0b49659b188120e72ea787c88a5754255be602b4330c489da64be079",
+      [
+        1280,
+        720
+      ]
+    ],
+    "71-actual-1024-ordinary-readable.png": [
+      328785,
+      "22f469f9587d08c8e92623fc8be8f1eafa7bc3180c82fd63e02c8869055f6176",
+      [
+        1024,
+        576
+      ]
+    ],
+    "report.json": [
+      48253,
+      "24dc4a9f23dea4059ce8f4ec80911609c7588af742c9e2f6541829e6cb9371ec",
+      null
+    ]
+  },
+  "dist": {
+    "source": "49dc0c087955f4e2f9577c857fce6f2b08666103",
+    "productTreePreimage": "267dcf91da3caab0dc66f3fd2b1b9b4d6ace288d",
+    "files": 646,
+    "manifest": "336bd4bbe7b60f43cbf574e1e82f2442ab2718901086a4e0de8b1efed2fe4f7e",
+    "index": "0f260a909ae7c4a9de6a70aea499e2553d77849342ab5a0042ad8065574a42fd"
+  },
+  "sealedProducer": {
+    "source": "5efc880ec771d8fded6cb75e12e5ed1d04eaccc6",
+    "run": 47472967938,
+    "artifact": 15912307716,
+    "sha256": "051841204841fb8b30bc3bcc4ad77237c90d4095302cfa582060ae69a3c7a737"
+  },
+  "exactWebVisuals": [
+    {
+      "label": "actual-ordinary-1024",
+      "proof": {
+        "minReadingPx": 12,
+        "plotPx": [
+          323.2352941176464,
+          225.34117647058775
+        ],
+        "fitVsTheory": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+        "criticalCollision": 0,
+        "legend": [
+          "实线：理论",
+          "虚线：OLS",
+          "圆点：模拟逐差",
+          "方点：CSV 教学样例（非实测）"
+        ],
+        "genericHandleTextSize": 11,
+        "readingRows": 2,
+        "canvas": [
+          49,
+          49,
+          1025,
+          577
+        ]
+      },
+      "actual": {
+        "file": "71-actual-1024-ordinary-readable.png",
+        "bytes": 328785,
+        "sha256": "22f469f9587d08c8e92623fc8be8f1eafa7bc3180c82fd63e02c8869055f6176"
+      }
+    },
+    {
+      "label": "actual-direct-UHD",
+      "proof": {
+        "minReadingPx": 16.14,
+        "plotPx": [
+          1269.1224000000002,
+          884.759616
+        ],
+        "fitVsTheory": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+        "criticalCollision": 0,
+        "legend": [
+          "实线：理论",
+          "虚线：OLS",
+          "圆点：模拟逐差",
+          "方点：CSV 教学样例（非实测）"
+        ],
+        "genericHandleTextSize": 11,
+        "readingRows": 1,
+        "canvas": [
+          1,
+          122.65625,
+          2980,
+          2059.65625
+        ]
+      },
+      "actual": {
+        "file": "72-actual-UHD-direct-readable.png",
+        "bytes": 1408103,
+        "sha256": "8f5030aaf048af1f9c65e95baa24a2345cf226a71f94c3b93f1c7432f9e5659c"
+      }
+    }
+  ],
+  "svgBeforeDownload": {
+    "row": "actual-worksheet-added-theory-vs-fit-label",
+    "rawError": "page.waitForEvent: Timeout 13500ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n    at download (/home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-web-delta.mjs:134:67)\n    at realSvg (/home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-web-delta.mjs:183:17)\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-web-delta.mjs:110:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-web-delta.mjs:214:2",
+    "input": [
+      [
+        "input",
+        "preset-select",
+        false,
+        null,
+        null,
+        null
+      ],
+      [
+        "pointerdown",
+        "btn-export-studio",
+        true,
+        null,
+        1123.969970703125,
+        23.5
+      ],
+      [
+        "pointerup",
+        "btn-export-studio",
+        true,
+        null,
+        1123.969970703125,
+        23.5
+      ],
+      [
+        "click",
+        "btn-export-studio",
+        true,
+        null,
+        1123,
+        23
+      ],
+      [
+        "pointerdown",
+        "tab-export-svg",
+        true,
+        null,
+        323.3999938964844,
+        137
+      ],
+      [
+        "pointerup",
+        "tab-export-svg",
+        true,
+        null,
+        323.3999938964844,
+        137
+      ],
+      [
+        "click",
+        "tab-export-svg",
+        true,
+        null,
+        323,
+        137
+      ]
+    ],
+    "chosenDiagnosis": "Preview reached, no native download button click recorded. Script supplied only the desired filename where download(p,id,file) required the button ID. Scoped proof fix, unrelated to product."
+  }
+}

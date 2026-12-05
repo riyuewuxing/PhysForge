@@ -1,4 +1,4 @@
-name: "V4 X01: actual ordinary 1024, direct UHD and new printed intercept"
+name: "V4 X01: exact SVG download only from sealed product"
 on:
   push:
     branches: ['cloud/v4-dot-luna-a-f-mechanics-under-compensated']
@@ -47,7 +47,7 @@ jobs:
           path: apps/web/dist
           run-id: '47472967938'
           github-token: ${{ github.token }}
-      - name: True compact workbench, direct UHD and actual SVG, no Story or input replay
+      - name: True SVG download only, reuse verified Web visuals
         run: |
           node --check scripts/dot-x01-under-compensated-web-delta.mjs
           node scripts/dot-x01-under-compensated-web-delta.mjs
