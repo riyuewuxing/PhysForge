@@ -183,7 +183,7 @@ describe('H26 dynamic and energetic checks',()=>{
 });
 
 import { staticFeasibility } from './engine.js';
-import { turntableDiagram,staticForceSweep,fitTurntableViewport,turntableBoundsFit,turntablePortraitLayout } from './diagram.js';
+import { turntableDiagram,staticForceSweep,fitTurntableViewport,turntableBoundsFit,turntablePortraitLayout,turntableInitialView } from './diagram.js';
 describe('H26 M07 linked diagrams and parameter-domain contracts',()=>{
   const p:ConicalTurntableParams={mode:'turntable-dual',omega:1.7,massA:1,massB:2,radiusA:.6,radiusB:1.5,mu:.3,pendulumLength:1.5};
   it('samples only the real piecewise-linear feasible domain and includes all three thresholds',()=>{
@@ -250,6 +250,10 @@ it('stacks the disk and force sweep inside the portrait formula-safe viewport',(
   const safe={left:30,right:200,top:90,bottom:760},fit=fitTurntableViewport(state,params,viewport,safe);
   expect(fit).not.toBeNull();
   expect(turntableBoundsFit(state,params,fit!,safe)).toBe(true);
+  const initial=turntableInitialView(state,params,viewport),storyViewport={...viewport,scale:initial.scale,
+    offsetX:initial.offsetRatioX*viewport.width,offsetY:initial.offsetRatioY*viewport.height};
+  const storySafe={left:28,right:Math.min(viewport.width-28,viewport.width*.52),top:30,bottom:viewport.height-170};
+  expect(turntableBoundsFit(state,params,storyViewport,storySafe)).toBe(true);
   expect(turntablePortraitLayout(params,{width:1024,height:571})).toBeNull();
   expect(state).toEqual(before);
 });

@@ -59,8 +59,13 @@ export function fitTurntableViewport(_s:ConicalTurntableState,p:ConicalTurntable
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
 export function turntableInitialView(s:ConicalTurntableState,p:ConicalTurntableParams,v:{width:number;height:number}){
+  const portrait=!!turntablePortraitLayout(p,v);
+  // The Story fallback reuses this model-owned camera without the automatic
+  // workbench/presentation refit. Reserve the right formula lane up front so
+  // portrait Story beats do not zoom the sweep underneath that panel.
+  const right=portrait?Math.min(v.width-28,v.width*.52):v.width>=1200?v.width-300:v.width-28;
   const full={...v,dpr:1,scale:1,offsetX:0,offsetY:0};
-  const f=fitTurntableViewport(s,p,full,{left:28,right:v.width>=1200?v.width-300:v.width-28,top:30,bottom:v.height>=650?v.height-170:v.height-28})??full;
+  const f=fitTurntableViewport(s,p,full,{left:28,right,top:30,bottom:v.height>=650?v.height-170:v.height-28})??full;
   return {scale:f.scale,offsetRatioX:f.offsetX/v.width,offsetRatioY:f.offsetY/v.height};
 }
 export function turntableDiagram(s:ConicalTurntableState,p:ConicalTurntableParams,opts?:DiagramExportOptions){
