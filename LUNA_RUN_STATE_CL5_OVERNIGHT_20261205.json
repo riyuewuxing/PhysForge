@@ -4,7 +4,7 @@
   "branch": "assist/v4-dot-overnight-cl5-geometry",
   "task_id": "PF-V4-NIGHT-CL5-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T15:59:11.382Z",
+  "updated_at_utc": "2026-12-05T16:02:12.034Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "product_status": "INTEGRATED_CANDIDATE_UNVERIFIED",
   "last_evidence": [
@@ -14,12 +14,20 @@
       "run_id": 47538721018,
       "artifact_id": 15940551496,
       "zip_sha256": "75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24"
+    },
+    {
+      "status": "PREFLIGHT_FAILED_RECEIPT_SCHEMA",
+      "audit_sha": "e518415f1196b22bd80e1b3d36af304f89611387",
+      "run_id": 47539362061,
+      "artifact_id": 15941026366,
+      "zip_sha256": "6a9a64e3c5e07270c8bb97ad480aa5c3738e736fc8baa2ebe635b5b3fc1fef35"
     }
   ],
   "completed": [
     "Verified exact existing branch at the authorised candidate; no branch recreation.",
     "Verified riyuewuxing/PhysForge visibility=public; standard CI and deploy push gates both limited to main.",
-    "Indexed old model numerical/visual receipts, exact source trees and A–G candidate gaps; previous host artifacts not reused as current."
+    "Indexed old model numerical/visual receipts, exact source trees and A–G candidate gaps; previous host artifacts not reused as current.",
+    "Exact shared producer ZIP was independently streamed; SHA256 and CRC matched. Binary preflight failed before first browser only because the guard read stamp.run instead of stamp.runId."
   ],
   "remaining": [
     "em-3d-magnetic-fields: scoped evidence gap audit (9 presets)",
@@ -27,5 +35,5 @@
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Run isolated CL5 exact archive checks and the two geometry/browser work packages; independently hash/review actual artifacts and preserve any failure."
+  "next_action": "Archive preflight rerun with producer's exact runId field and stronger provenance checks. Failed attempt preserved; no Web rebuild."
 }

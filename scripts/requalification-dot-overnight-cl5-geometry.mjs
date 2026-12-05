@@ -100,7 +100,12 @@ function verifyInput(){
   assert.equal(sha(JSON.stringify(files)),distDigest);
   assert.equal(sha(fs.readFileSync(path.join(dist,'index.html'))),indexDigest);
   assert.equal(stamp.source,lock);
-  assert.equal(String(stamp.run),buildRun);
+  assert.equal(stamp.runId,buildRun);
+  assert.equal(stamp.sourceTree,tree);
+  assert.equal(stamp.base,'/PhysForge/');
+  assert.equal(stamp.visibleRepo,'riyuewuxing/PhysForge');
+  assert.equal(stamp.distFiles,files.length);
+  assert.equal(stamp.lockfileSha256,sha(fs.readFileSync('pnpm-lock.yaml')));
   assert.equal(stamp.distSha256,distDigest);
   assert.equal(stamp.indexSha256,indexDigest);
   assert.ok(fs.readFileSync(path.join(dist,'index.html'),'utf8').includes('/PhysForge/assets/'),'wrong Pages base');
@@ -850,6 +855,6 @@ finally{
   });
   fs.writeFileSync(name('SHA256SUMS'),scan(out).join('\n')+'\n');
   console.log('CL5_SUMMARY '+JSON.stringify({product:lock,source:head,run:process.env.GITHUB_RUN_ID,shard,status:report.status,
-    rows:report.rows.length,failed:report.rows.filter(r=>r.status==='FAIL').map(r=>r.key),errors:report.errors.map(x=>x.split('\n')[0]),
+    rows:report.rows.length,failed:report.rows.filter(r=>r.status==='FAIL').map(r=>r.key),errors:report.errors.map(x=>x.split('\n').slice(0,8).join('\n')),
     reportSha256:sha(fs.readFileSync(name('report.json'))),manifestSha256:sha(fs.readFileSync(name('SHA256SUMS')))}));
 }
