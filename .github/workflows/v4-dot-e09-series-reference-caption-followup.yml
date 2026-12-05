@@ -1,0 +1,97 @@
+name: V4 E09 series resonance reference caption native addendum
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-series-resonance-peak']
+    paths:
+      - '.github/workflows/v4-dot-e09-series-reference-caption-followup.yml'
+      - 'scripts/requalification-e09-series-reference-slot.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PHYSFORGE_ROOT_FIXTURE: 7e22af7eb1cca418ebd3c666ef681b05ee325a58
+      PHYSFORGE_SLOT_PRODUCT: f4fd4afb0ef7736c2e1bcfda54e865e1fc0a2d3a
+      PHYSFORGE_SLOT_BLOB: a85eb091de24ca4c7e2f843a5d764f55a57fdb06
+      PHYSFORGE_ORIGINAL_ROOT: ${{ github.workspace }}/artifacts/series-caption-root-original
+      PHYSFORGE_FOLLOWUP_OUT: ${{ github.workspace }}/artifacts/series-caption-proof
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7e22af7eb1cca418ebd3c666ef681b05ee325a58
+          path: fixture
+          persist-credentials: false
+      - name: Pin exact combined fixture and the single model-local blob
+        run: |
+          set -euxo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C fixture rev-parse HEAD)" = "$PHYSFORGE_ROOT_FIXTURE"
+          target=simulations/em-lc-rlc-oscillation/plugin.ts
+          test "$(git -C worker rev-parse "HEAD:$target")" = "$PHYSFORGE_SLOT_BLOB"
+          test "$(git -C fixture rev-parse "HEAD:$target")" = 'e46beb720074da1af95a10f747f9e073f1034425'
+          cp "worker/$target" "fixture/$target"
+          test "$(git -C fixture hash-object "$target")" = "$PHYSFORGE_SLOT_BLOB"
+          test "$(git -C fixture diff --name-only)" = "$target"
+          mkdir -p "$PHYSFORGE_FOLLOWUP_OUT"
+          {
+            echo "runner=$GITHUB_SHA"
+            echo "combined-fixture=$PHYSFORGE_ROOT_FIXTURE"
+            echo "model-commit=$PHYSFORGE_SLOT_PRODUCT"
+            echo "model-blob=$PHYSFORGE_SLOT_BLOB"
+            git -C fixture diff --stat
+            git -C fixture diff -- "$target"
+          } > "$PHYSFORGE_FOLLOWUP_OUT/exact-fixture.txt"
+          cp worker/scripts/requalification-e09-series-reference-slot.mjs fixture/scripts/
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-e09-series-peak-stage
+          run-id: '47464686128'
+          github-token: ${{ github.token }}
+          path: ${{ env.PHYSFORGE_ORIGINAL_ROOT }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install exact previously witnessed classroom CJK font
+        working-directory: artifacts/runner-fonts
+        run: |
+          sha256sum -c SHA256SUMS
+          ls -l
+          install -D -m 644 NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          fc-match "Noto Sans CJK SC"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build exact existing web fixture plus model-local patch
+        working-directory: fixture
+        run: |
+          pnpm install --frozen-lockfile
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+          sha256sum apps/web/dist/index.html >> "$PHYSFORGE_FOLLOWUP_OUT/exact-fixture.txt"
+      - name: Native 1024 held second Story and adjacent non-stock evidence only
+        working-directory: fixture
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          node scripts/requalification-e09-series-reference-slot.mjs
+      - name: Preserve original evidence even on a red result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v4-e09-series-reference-caption-native
+          path: ${{ env.PHYSFORGE_FOLLOWUP_OUT }}
+          if-no-files-found: error
+          retention-days: 30
