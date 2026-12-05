@@ -1763,8 +1763,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const lcDeck=p.meta.id==='em-lc-rlc-oscillation'?requestedStoryDeckRef.current:null;
     const lcBeat=lcDeck&&lcDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const lcStockStory=!!lcDeck&&lcDeck.id==='em-lc-rlc-oscillation:presets'&&
-      lcBeat?.id==='lc-free-energy-exchange'&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
-      pm.mode==='lc-undamped'&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      ((lcBeat?.id==='lc-free-energy-exchange'&&pm.mode==='lc-undamped')||
+       (lcBeat?.id==='rlc-damped-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.1&&
+        pm.resistanceR===.8&&pm.initialChargeC===.5&&pm.driveVoltAmpUm===0))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const oldLcStockCamera=lcStockStoryCameraRef.current;
     if(oldLcStockCamera&&(!lcStockStory||cameraRef.current!==oldLcStockCamera.applied)){
