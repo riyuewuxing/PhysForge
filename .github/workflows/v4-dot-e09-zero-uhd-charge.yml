@@ -1,0 +1,86 @@
+name: V4 E09 genuine UHD ninth-beat single charge glyph
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-zero-excitation']
+    paths: ['.github/workflows/v4-dot-e09-zero-uhd-charge.yml', 'scripts/requalification-e09-zero-uhd-charge.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  uhd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      PHYSFORGE_ZERO_MODEL: 11f547d25f2b92c12379cf782456e24774ca8cd4
+      PHYSFORGE_ZERO_UHD_FIXTURE: 93f9e9e7851c5b24a280894ff5ec7e8c6d9dc2c7
+      PHYSFORGE_ZERO_UHD_OUT: ${{ github.workspace }}/artifacts/e09-zero-uhd-charge
+      PHYSFORGE_ZERO_UHD_BEFORE: ${{ github.workspace }}/artifacts/e09-zero-root-before
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 93f9e9e7851c5b24a280894ff5ec7e8c6d9dc2c7
+          path: fixture
+          persist-credentials: false
+      - name: Verify the already-accepted real fixture with only final q paint changed
+        run: |
+          set -euxo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C fixture rev-parse HEAD)" = "$PHYSFORGE_ZERO_UHD_FIXTURE"
+          test "$(git -C fixture rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = '2ac15977d8ea8634e50bd81eaa1fbb97f6e51fc9'
+          test "$(git -C fixture rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = '57aa281642c2e3fe45dd38c6e10fed2e022b0262'
+          test "$(git -C fixture rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 'b4cf238af6f336e013e9d91efe95bb89457eeb84'
+          test "$(git -C worker rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = 'cb33bb49540d889de13a70f35aecd39125f6803f'
+          test "$(git -C worker rev-parse HEAD:simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts)" = 'b82d02fa10fb23871c58d3508a7620d5f063017b'
+          cp worker/simulations/em-lc-rlc-oscillation/plugin.ts fixture/simulations/em-lc-rlc-oscillation/plugin.ts
+          test "$(git -C fixture diff --name-only)" = 'simulations/em-lc-rlc-oscillation/plugin.ts'
+          mkdir -p "$PHYSFORGE_ZERO_UHD_OUT"
+          printf 'fixture=%s\nproduct=%s\nworkflow=%s\nmodel-blob=%s\n' "$PHYSFORGE_ZERO_UHD_FIXTURE" "$PHYSFORGE_ZERO_MODEL" "$GITHUB_SHA" 'cb33bb49540d889de13a70f35aecd39125f6803f' > "$PHYSFORGE_ZERO_UHD_OUT/source.txt"
+          git -C fixture diff -- simulations/em-lc-rlc-oscillation/plugin.ts >> "$PHYSFORGE_ZERO_UHD_OUT/source.txt"
+          cp worker/simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts fixture/simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts
+          cp worker/scripts/requalification-e09-zero-uhd-charge.mjs fixture/scripts/requalification-e09-zero-uhd-charge.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: 'v4-e09-zero-shared-web'
+          run-id: '47471103061'
+          github-token: ${{ github.token }}
+          path: ${{ env.PHYSFORGE_ZERO_UHD_BEFORE }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: fixture/pnpm-lock.yaml
+      - name: Narrow local font unit and exact build
+        working-directory: fixture
+        run: |
+          set -o pipefail
+          pnpm install --frozen-lockfile
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts | tee "$PHYSFORGE_ZERO_UHD_OUT/local-test.txt"
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - name: Native UHD only, no repeated cycles, axes or file exercise
+        working-directory: fixture
+        run: |
+          (cd ../artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 ../artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          pnpm exec playwright install --with-deps chromium
+          node scripts/requalification-e09-zero-uhd-charge.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-zero-uhd-charge-only
+          path: ${{ env.PHYSFORGE_ZERO_UHD_OUT }}
+          if-no-files-found: error
+          retention-days: 30
