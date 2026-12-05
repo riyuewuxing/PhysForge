@@ -1,4 +1,4 @@
-name: V4 M08 tangent and reversible range at the adjoining decimal boundary
+name: V4 M08 combined exact worksheet and reversible range; parse genuine displayed metres
 on:
   push:
     branches: ['cloud/v4-dot-m08-tangent-combined']

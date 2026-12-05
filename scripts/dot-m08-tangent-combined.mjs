@@ -214,7 +214,8 @@ async function rangeCycle(p,r,offline){
   const text=offline?await el.evaluate(x=>x.parentElement.innerText):await tid(p,'param-value-initialComp').innerText();
   r[label]={range,render,text};save();
   assert.equal(range.value,v);assert.equal(range.valueAttr,v);assert.equal(range.step,expectedStep);assert.equal(range.mismatch,false);
-  assert.ok(text.includes(v.toString()+' m')||text.includes(v.toFixed(1)+' m'));
+  const shown=text.match(/(-?\d+(?:\.\d+)?)\s*m(?:\s|$)/u);
+  assert.ok(shown&&Number(shown[1])===v,JSON.stringify({text,v}));
  };
  await state(.98,'initialPrecision',.01);near(r.initialPrecision.render.normalForceN,19.6,1e-8,'actual calibrated force remains');
  r.initialPrecision.capture=await cap(p,offline?'file-actual-098-control.png':'workbench-actual-098-control.png');
