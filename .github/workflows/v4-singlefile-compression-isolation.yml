@@ -1,0 +1,33 @@
+name: V4 isolated true single-model HTML and calibrated M08 control
+on:
+  push:
+    branches: ['cloud/v4-dot-singlefile-compression-isolation']
+    paths: ['.github/workflows/v4-singlefile-compression-isolation.yml']
+permissions:
+  contents: read
+jobs:
+  isolated-offline-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Export with existing enforced audit and run actual offline controls
+        run: node scripts/dot-singlefile-compression-isolation.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-singlefile-compression-isolation-native
+          path: artifacts/v4-singlefile-compression-isolation/
+          if-no-files-found: warn
+          retention-days: 30
