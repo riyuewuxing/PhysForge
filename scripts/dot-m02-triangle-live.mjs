@@ -39,7 +39,7 @@ try{
  r.sweep={...r.sweep,errors,high,domLag:Math.max(...rows.map(o=>Math.abs(o.s.t-o.dom))),
   plotLag:Math.max(...rows.map(o=>Math.abs(o.s.t-o.chart))),
   mismatchedRoundedDisplays:rows.filter(o=>!Number.isFinite(o.angle)||Math.abs(o.angle-o.s.angleDeg)>.000501||Math.abs(o.N-o.s.force1)>.000501||Math.abs(o.F-o.s.force2)>.000501).length};
- assert.ok(rows.length>75&&high.angleDeg>74.9&&errors.every(e=>e<1e-8));assert.deepEqual(r.errors,[]);
+ assert.ok(rows.length>75&&high.angleDeg>74.9&&errors.every(e=>e<1e-8));assert.ok(r.sweep.domLag<1e-8&&r.sweep.plotLag<1e-8&&r.sweep.mismatchedRoundedDisplays===0);assert.deepEqual(r.errors,[]);
  r.status='ACTUAL_QUASISTATIC_SWEEP_PROVEN_NOT_HARDWARE';
 }catch(e){r.fail=String(e.stack??e);process.exitCode=1;}
 finally{await b?.close();if(sv)await new Promise(r=>sv.server.close(r));fs.writeFileSync(folder+'/report.json',JSON.stringify(r,null,2));}

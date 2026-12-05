@@ -1,4 +1,4 @@
-name: V4 M02 actual quasi-static triangle sweep with held force oracle
+name: V4 M02 true aligned similar-triangle state through high-angle reversal
 on:
   push:
     branches: ['cloud/v4-dot-m02-triangle-live']
