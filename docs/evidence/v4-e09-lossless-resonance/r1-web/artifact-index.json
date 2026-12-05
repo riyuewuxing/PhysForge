@@ -3,6 +3,8 @@
   "artifact": 15911244744,
   "source": "e6941302b01a627511206e4d223c90ad9b8a40fc",
   "fixture": "a9dab49286ecc19df74ec9dd616f795029dedded",
+  "originalStatus": "ACTUAL_PRODUCT_HOLDS",
+  "distIndexSHA256": "4b2521abba6c0e8c407d77276db233660e0e0a70d3b44e98891f8b621c48735f",
   "rawReadback": {
     "zipBytes": 10263821,
     "zipSha256": "3944494cd9f35301d8c7868569307478a163792e6267adbdcbea852abc86d9e0",
@@ -121,6 +123,14 @@
     "1024-actual-lossless-generated-seventh.png": "f1ef99732f453341723822f53ee293be6d5c27f3",
     "3840-actual-lossless-ordinary.png": "586caf0984d21f2bd52ba38939abafd37a7ccd30",
     "01-actual-lossless-paused-start.png": "838483f4ff0b75775421a63c5830a9515fb8a05f",
-    "02-actual-lossless-held-after-reversal.png": "c55748e5e1e35f115aa7446cb09585c2519a75da"
+    "02-actual-lossless-held-after-reversal.png": "c55748e5e1e35f115aa7446cb09585c2519a75da",
+    "03-lossless-actual-separate-axes.png": "c55748e5e1e35f115aa7446cb09585c2519a75da",
+    "03-lossless-actual-shared-axes.png": "9116c5fdcf38a37e16de0391186e892af0fcba88",
+    "04-real-finite-sample-lossless-preview.png": "5da633013591cd264c81363f7d083c4a941d2344",
+    "05-real-lossless-8V-finite-control.png": "4cdd101340471a1794b2ea58b506a213b6e0eb14",
+    "1024-actual-lossless-direct.png": "042cfa8a2f88dabe30b35f2ef301b54177e665d5",
+    "1024-actual-lossless-ordinary.png": "0eb1f6e9c8226b76d537ea4efaf5459c3cf3ea56",
+    "3840-actual-lossless-direct.png": "fbe81c94479842f9b5f9d31e5904273524474df5",
+    "3840-actual-lossless-generated-seventh.png": "39734bd961284f5d12ea1cc00fff044614ca5922"
   }
 }
