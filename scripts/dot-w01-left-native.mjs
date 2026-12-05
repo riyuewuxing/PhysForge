@@ -169,7 +169,12 @@ async function story(p,r){
  await stockPage(p);if(!await tid(p,'btn-fullscreen-speech').isVisible())await tid(p,'btn-tools-menu').click();
  await tid(p,'btn-fullscreen-speech').click();await tid(p,'btn-toggle-story').click();
  await tid(p,'story-hud').getByRole('button',{name:/第 8 镜/}).click();await settle(p);await waitState(p,{t:0,x:-2.4});
- const clip=async key=>{const o=await paintData(p);r[key]={o,measured:physicalPaint(o,false),photo:await shot(p,r.viewport.width+'-actual-stock-left-'+key+'.png')};};
+ const clip=async key=>{const o=await paintData(p);const proof=physicalPaint(o,false);
+  r[key]={o,measured:proof,photo:await shot(p,r.viewport.width+'-actual-stock-left-'+key+'.png')};
+  assert.equal(o.fit.automatic,true);
+  const right=o.boxes['fullscreen-formula'].left-o.rect.left;
+  assert.ok(proof.waveEdge[1].x<right-8&&proof.graphRect.right<right-8);
+ };
  await clip('initial');
  if(r.viewport.width===1024){
    const play=tid(p,'fullscreen-controls').getByTestId('btn-play-pause');await play.click();await waitState(p,{min:1.28});await play.click();await settle(p);await clip('after-causal-arrival');
@@ -189,6 +194,7 @@ async function actual(p,r){
  }));
  await play.click();await settle(p);for(const q of r.rows)physics(q.v);
  r.lag=r.rows.reduce((o,q)=>[Math.max(o[0],Math.abs(q.v.t-q.dom)),Math.max(o[1],Math.abs(q.v.t-q.chart))],[0,0]);
+ assert.ok(r.lag.every(x=>x<1e-9),JSON.stringify(r.lag));
  r.current=await paintData(p);r.measured=physicalPaint(r.current,false);r.native=await shot(p,'1280-real-left-held-after-cycle.png');
  assert.ok(r.rows.length>=80&&r.rows.some(q=>q.v.t<1.2&&q.v.probeY===0)&&r.rows.some(q=>q.v.t>1.2&&q.v.probeY>0)&&r.rows.some(q=>q.v.t>1.2&&q.v.probeY<0));
 }
