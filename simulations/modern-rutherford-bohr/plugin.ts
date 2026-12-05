@@ -1,6 +1,6 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { rutherfordBohrPresets } from './presets.js';
-import {atomicGeometry,ATOMIC_BOUNDS,RUTHERFORD_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint} from './sceneGeometry.js';
+import {atomicCanvasText,atomicGeometry,ATOMIC_BOUNDS,RUTHERFORD_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint} from './sceneGeometry.js';
 import {
   NUCLEAR_SCALE,
   solveBohrTransitions,
@@ -50,6 +50,27 @@ const paramSchema: readonly ParamFieldSpec<RutherfordBohrParams>[] = [
   { key: 'probeEnergyEv', kind: 'number', label: '探针入射能量 E_probe', unit: 'eV', defaultValue: 12.09, min: 5.0, max: 15.0, step: 0.01 }
 ];
 
+function computeN02DefaultView(params: RutherfordBohrParams, viewport: { width: number; height: number }) {
+  const w = Math.max(1, viewport.width);
+  const h = Math.max(1, viewport.height);
+  const base = Math.max(1, 0.24 * Math.min(w, h));
+  const b = params.mode === 'rutherford' ? RUTHERFORD_BOUNDS : ATOMIC_BOUNDS;
+  const ppm = Math.max(
+    0.55 * base,
+    Math.min(1.45 * base, Math.min((0.64 * w) / (b.maxX - b.minX), (0.62 * h) / (b.maxY - b.minY)))
+  );
+  const scale = ppm / base;
+  const cxScreen = 0.43 * w;
+  const cyScreen = 0.48 * h;
+  const cxWorld = 0.5 * (b.minX + b.maxX);
+  const cyWorld = 0.5 * (b.minY + b.maxY);
+  return {
+    scale,
+    offsetRatioX: (cxScreen - 0.45 * w - cxWorld * ppm) / w,
+    offsetRatioY: (cyScreen - 0.5 * h + cyWorld * ppm) / h
+  };
+}
+
 export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrParams, RutherfordBohrState>({
   meta: {
     id: 'modern-rutherford-bohr',
@@ -58,6 +79,11 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
     curriculumTags: ['物理观念', '科学思维', '科学探究'],
     difficulty: '高三一轮',
     version: '2.0.0'
+  },
+  defaultView: {
+    scale: (p, v) => computeN02DefaultView(p, v).scale,
+    offsetRatioX: (p, v) => computeN02DefaultView(p, v).offsetRatioX,
+    offsetRatioY: (p, v) => computeN02DefaultView(p, v).offsetRatioY
   },
   paramSchema,
   presets:rutherfordBohrPresets,
@@ -86,6 +112,10 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
   renderCanvas:(ctx,s,p,viewport,layers)=>{
     if(!layers.has('main'))return;
     const m=createWorldMapper(viewport),paper=viewport.theme==='projector';
+    const mark=classroomMarkScale(viewport.width,viewport.height);
+    const strokeScale=Math.max(1,mark*0.85);
+    const labelPx=Math.round(12*mark);
+    const labelFont=`${labelPx}px sans-serif`;
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',path:'#0369a1',sample:'#be123c',nucleus:'#92400e',force:'#be123c',velocity:'#166534',energy:'#075985',uv:'#7e22ce',ir:'#9a3412',visible:'#0369a1',alert:'#be123c'}:
       {ink:'#e2e8f0',grid:'#64748b',path:'#38bdf8',sample:'#fb7185',nucleus:'#fbbf24',force:'#fb7185',velocity:'#4ade80',energy:'#67e8f9',uv:'#c084fc',ir:'#fb923c',visible:'#38bdf8',alert:'#fb7185'};
     const labels:CanvasLabel[]=[];ctx.save();
@@ -95,20 +125,29 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
     atomicGeometry(s,p).marks.forEach(({primitive:v,tone,hex},i)=>{
       const color=hex&&tone==='visible'?hex:palette[tone];ctx.strokeStyle=color;ctx.fillStyle=color;
       if(v.kind==='text'){
-        const q=m.toScreen(v.x,v.y);ctx.font='12px sans-serif';const w=ctx.measureText(v.text).width;
-        labels.push({id:'atomic-'+i,x:q.x+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text:v.text,color,font:'12px sans-serif'});
+        const text=atomicCanvasText(v.text,viewport.width);
+        const q=m.toScreen(v.x,v.y);ctx.font=labelFont;const w=ctx.measureText(text).width;
+        labels.push({id:'atomic-'+i,x:q.x+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text,color,font:labelFont,height:labelPx+6});
       }else if(v.kind==='line'){
-        ctx.setLineDash(v.dashed?[4,4]:[]);drawLine(v.x1,v.y1,v.x2,v.y2,tone==='grid'?1:1.7);ctx.setLineDash([]);
+        ctx.setLineDash(v.dashed?[4*strokeScale,4*strokeScale]:[]);drawLine(v.x1,v.y1,v.x2,v.y2,(tone==='grid'?1:1.7)*strokeScale);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){
         const a=m.toScreen(v.x1,v.y1),b=m.toScreen(v.x2,v.y2),l=Math.hypot(b.x-a.x,b.y-a.y),theta=Math.atan2(b.y-a.y,b.x-a.x);
-        if(l>0){drawLine(v.x1,v.y1,v.x2,v.y2,1.8);const tip=Math.min(7,l*.34);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(theta-.5),b.y-tip*Math.sin(theta-.5));ctx.lineTo(b.x-tip*Math.cos(theta+.5),b.y-tip*Math.sin(theta+.5));ctx.closePath();ctx.fill();}
+        if(l>0){drawLine(v.x1,v.y1,v.x2,v.y2,1.8*strokeScale);const tip=Math.min(7*strokeScale,l*.34);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(theta-.5),b.y-tip*Math.sin(theta-.5));ctx.lineTo(b.x-tip*Math.cos(theta+.5),b.y-tip*Math.sin(theta+.5));ctx.closePath();ctx.fill();}
       }else if(v.kind==='circle'){
-        const q=m.toScreen(v.cx,v.cy);ctx.beginPath();ctx.arc(q.x,q.y,m.len(v.r),0,Math.PI*2);ctx.lineWidth=1.3;if(v.fill)ctx.fill();else ctx.stroke();
+        const q=m.toScreen(v.cx,v.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(2*mark,m.len(v.r)),0,Math.PI*2);ctx.lineWidth=1.3*strokeScale;if(v.fill)ctx.fill();else ctx.stroke();
       }else if(v.kind==='trajectory'||v.kind==='polyline'){
-        ctx.beginPath();ctx.lineWidth=2.8;v.points.forEach((q,j)=>{const a=m.toScreen(q.x,q.y);if(j===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);});ctx.stroke();
+        ctx.beginPath();ctx.lineWidth=2.8*strokeScale;v.points.forEach((q,j)=>{const a=m.toScreen(q.x,q.y);if(j===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);});ctx.stroke();
       }
     });
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    const handleObstacles:LabelObstacle[]=[];
+    if(p.mode==='bohr'){
+      const handleX=PROBE_RAIL.x+(p.probeEnergyEv-PROBE_RAIL.min)/(PROBE_RAIL.max-PROBE_RAIL.min)*PROBE_RAIL.w;
+      const handleLabel='E='+p.probeEnergyEv.toFixed(2)+' eV',point=m.toScreen(handleX,PROBE_RAIL.y);
+      ctx.font='bold 11px sans-serif';
+      const width=ctx.measureText(handleLabel).width;
+      handleObstacles.push({x:point.x+10+width/2,y:point.y+2,width:width+24,height:30});
+    }
+    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,[...(viewport.hostLabelObstacles??[]),...handleObstacles]);ctx.restore();
   },
   getControlHandles:(_s,p)=>p.mode==='rutherford'?[{id:'impact-param-b',label:'b='+p.impactParamFm.toFixed(0)+' fm',position:{x:IMPACT_RAIL_X,y:p.impactParamFm/65},origin:{x:IMPACT_RAIL_X,y:0},handleKind:'point',color:'#38bdf8',
     onDrag:world=>({impactParamFm:Math.max(-80,Math.min(80,Math.round(world.y*65/5)*5))})}]:
