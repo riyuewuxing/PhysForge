@@ -176,78 +176,78 @@ export function ControlledIntentPanel({prompt,busy,online,initialEvidenceText,be
     const a=document.createElement('a');a.href=url;a.download='physforge-verified-intent.json';a.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
-  return <section data-testid="controlled-intent-panel" className="min-w-0 rounded-xl border p-3 space-y-3 text-xs break-words" style={{borderColor:'var(--pf-border)'}}>
-    <div className="font-bold text-sm">受控建模 · 独立物理验证</div>
-    <p className="opacity-80">仅支持下列明确物理条件。AI 只能提取候选，必须由你核对；本地独立公式和实际时刻/事件校验不由 AI 决定。不能保证自由题干的完整语义。</p>
+  return <section data-testid="controlled-intent-panel" className="pf-sec-card min-w-0 p-3 space-y-3 text-xs break-words">
+    <div className="font-semibold text-sm">受控建模 · 独立物理验证</div>
+    <p style={{ color: 'var(--pf-ref-text-secondary)' }}>仅支持下列明确物理条件。AI 只能提取候选，必须由你核对；本地独立公式和实际时刻/事件校验不由 AI 决定。不能保证自由题干的完整语义。</p>
     <button type="button" data-testid="btn-extract-intent" disabled={busy||saving||!prompt.trim()} onClick={extract}
-      className="rounded-lg border px-3 py-2 disabled:opacity-40">{online?'在线提取候选条件（1 次 API 请求）':'离线提取明确格式条件'}</button>
+      className="pf-sec-btn px-3 py-2">{online?'在线提取候选条件（1 次 API 请求）':'离线提取明确格式条件'}</button>
     <label className="flex flex-col gap-1">导入历史验证证据 JSON（仅恢复待确认条件）
       <input data-testid="intent-evidence-import" type="file" accept=".json,application/json" disabled={busy||saving}
         onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)importEvidence(file);}}
-        className="max-w-full min-w-0 rounded border p-1"/>
+        className="pf-sec-input max-w-full min-w-0 p-1.5"/>
     </label>
-    {replay&&<div data-testid="intent-replay-state" className="rounded border p-2 space-y-1">
+    {replay&&<div data-testid="intent-replay-state" className="pf-sec-recessed p-2 space-y-1">
       <div>{replayMatched?'历史证据重放一致（不证明文件来源）':'历史记录未被信任：须确认条件并重新运行独立验证。'}</div>
       <button type="button" data-testid="btn-discard-intent-replay" disabled={busy||saving} onClick={()=>{clear();setSource('历史条件转为手动草稿');}}
-        className="rounded border px-2 py-1">放弃历史比对，保留条件</button>
+        className="pf-sec-btn px-2 py-1">放弃历史比对，保留条件</button>
     </div>}
-    <details className="opacity-80"><summary className="cursor-pointer">离线逐行格式示例</summary><pre className="whitespace-pre-wrap">{'kind=horizontal-conveyor\nmassBlock=2 kg\nmuBlockCarrier=0.25 1\nbeltVelocity=4 m/s\nblockInitialV=0 m/s\ntime=250 ms'}</pre></details>
-    {ambiguity&&<div data-testid="intent-ambiguity" className="rounded border p-2 space-y-2 break-words">
-      <div className="font-semibold text-amber-400">存在多个可能模板，尚未选择</div><div>{ambiguity.reason}</div>
-      {ambiguity.options.map(o=><div key={o.kind}><button type="button" data-testid={'intent-option-'+o.kind} disabled={busy||saving} className="rounded border px-2 py-1 text-left" onClick={()=>{setTemplate(o.kind);setSource('用户选择候选模板（空草稿）');}}>{INTENT_TEMPLATES[o.kind].title}</button><div>{o.reason}</div></div>)}
+    <details style={{ color: 'var(--pf-ref-text-muted)' }}><summary className="cursor-pointer">离线逐行格式示例</summary><pre className="pf-sec-mono whitespace-pre-wrap">{'kind=horizontal-conveyor\nmassBlock=2 kg\nmuBlockCarrier=0.25 1\nbeltVelocity=4 m/s\nblockInitialV=0 m/s\ntime=250 ms'}</pre></details>
+    {ambiguity&&<div data-testid="intent-ambiguity" className="pf-sec-recessed p-2 space-y-2 break-words">
+      <div className="font-semibold" style={{ color: 'var(--pf-ref-amber)' }}>存在多个可能模板，尚未选择</div><div>{ambiguity.reason}</div>
+      {ambiguity.options.map(o=><div key={o.kind}><button type="button" data-testid={'intent-option-'+o.kind} disabled={busy||saving} className="pf-sec-btn px-2 py-1 text-left" onClick={()=>{setTemplate(o.kind);setSource('用户选择候选模板（空草稿）');}}>{INTENT_TEMPLATES[o.kind].title}</button><div style={{ color: 'var(--pf-ref-text-muted)' }}>{o.reason}</div></div>)}
       <div>选择只会打开空白草稿；须自行核对物理量和模型假设。</div>
     </div>}
-    {(template||ambiguity)&&<button type="button" data-testid="btn-reject-intent" disabled={busy||saving} onClick={rejectDraft} className="rounded border px-2 py-1">拒绝候选 / 清空条件</button>}
-    {rejected&&<div data-testid="intent-rejected" role="status">已拒绝，未保留候选条件或验证结果。</div>}
+    {(template||ambiguity)&&<button type="button" data-testid="btn-reject-intent" disabled={busy||saving} onClick={rejectDraft} className="pf-sec-btn px-2 py-1">拒绝候选 / 清空条件</button>}
+    {rejected&&<div data-testid="intent-rejected" role="status" style={{ color: 'var(--pf-ref-text-muted)' }}>已拒绝，未保留候选条件或验证结果。</div>}
     <label className="flex flex-col gap-1">验证模板
       <select data-testid="intent-kind" value={kind} disabled={busy||saving} onChange={e=>setTemplate(e.target.value as IntentKind|'')}
-        className="min-w-0 max-w-full rounded-lg border p-2" style={{background:'var(--pf-surface-elevated)'}}>
+        className="pf-sec-select min-w-0 max-w-full p-2">
         <option value="">选择受控模型（无默认猜测）</option>
         {intentKinds.map(k=><option key={k} value={k}>{INTENT_TEMPLATES[k].title}</option>)}
       </select>
     </label>
     {template&&<><div className="flex flex-wrap justify-between items-center gap-2"><span data-testid="intent-source">{source} · {confirmed?'用户已确认条件':'待用户确认'}</span>
-      <button type="button" data-testid="btn-intent-example" disabled={busy||saving} onClick={loadExample} className="rounded border px-2 py-1">载入示例</button></div>
-      <div className="rounded border p-2 space-y-1" data-testid="intent-assumptions">{template.assumptions.map(t=><div key={t}>{t}</div>)}</div>
+      <button type="button" data-testid="btn-intent-example" disabled={busy||saving} onClick={loadExample} className="pf-sec-btn px-2 py-1">载入示例</button></div>
+      <div className="pf-sec-recessed p-2 space-y-1" data-testid="intent-assumptions">{template.assumptions.map(t=><div key={t}>{t}</div>)}</div>
       <div className="grid gap-2">{template.fields.map(f=><label key={f.key} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_70px] items-center gap-2">
-        <span>{f.label} <span className="opacity-70">({f.unit})</span></span>
+        <span>{f.label} <span style={{ color: 'var(--pf-ref-text-muted)' }}>({f.unit})</span></span>
         <input data-testid={'intent-value-'+f.key} value={draft[f.key]?.value??''} inputMode="decimal" disabled={busy||saving}
-          onChange={e=>edit(f.key,{value:e.target.value})} placeholder="必填" className="min-w-0 border rounded p-1.5"/>
+          onChange={e=>edit(f.key,{value:e.target.value})} placeholder="必填" className="pf-sec-input pf-sec-mono min-w-0 p-1.5"/>
         <input data-testid={'intent-unit-'+f.key} aria-label={f.label+'单位'} value={draft[f.key]?.unit??f.unit} disabled={busy||saving}
-          onChange={e=>edit(f.key,{unit:e.target.value})} className="min-w-0 border rounded p-1.5"/>
+          onChange={e=>edit(f.key,{unit:e.target.value})} className="pf-sec-input pf-sec-mono min-w-0 p-1.5"/>
       </label>)}</div>
-      {unresolved.length>0&&<div data-testid="intent-unresolved" className="rounded border p-2 text-amber-400">{confirmed?'提取时记录的问题（用户声明已处理）：':'提取时发现的问题（须核对和解决）：'}{unresolved.map((x,i)=><div key={i}>{x}</div>)}</div>}
+      {unresolved.length>0&&<div data-testid="intent-unresolved" className="pf-sec-badge-amber rounded-[8px] p-2">{confirmed?'提取时记录的问题（用户声明已处理）：':'提取时发现的问题（须核对和解决）：'}{unresolved.map((x,i)=><div key={i}>{x}</div>)}</div>}
       <label className="flex items-start gap-2"><input data-testid="intent-confirmed" type="checkbox" checked={confirmed} disabled={busy||saving}
         onChange={e=>{revision.current++;setConfirmed(e.target.checked);setResult(null);setError('');setReplayMatched(false);setSavedNotice('');setLessonNotice('');savedEvidence.current=undefined;}}/>
         <span>我已核对全部数值、原始单位和模型假设，已解决缺项或矛盾。不是由 AI 代为确认。</span></label>
-      <button type="button" data-testid="btn-verify-intent" disabled={busy||saving||!confirmed} onClick={verify} className="rounded-lg px-3 py-2 bg-sky-500 text-slate-950 font-semibold disabled:opacity-40">独立物理验证</button>
+      <button type="button" data-testid="btn-verify-intent" disabled={busy||saving||!confirmed} onClick={verify} className="pf-sec-btn-primary px-3 py-2">独立物理验证</button>
     </>}
-    {error&&<div role="alert" data-testid="intent-error" className="text-rose-400 break-words">{error}</div>}
-    {result&&<div data-testid="intent-verification-result" data-verification-status={result.status} className="space-y-2 rounded border p-2">
-      <div className={result.status==='verified'?'text-emerald-400 font-bold':'text-rose-400 font-bold'}>
+    {error&&<div role="alert" data-testid="intent-error" className="break-words font-medium" style={{ color: 'var(--pf-ref-coral)' }}>{error}</div>}
+    {result&&<div data-testid="intent-verification-result" data-verification-status={result.status} className="pf-sec-recessed space-y-2 p-2.5">
+      <div className="font-semibold" style={{ color: result.status==='verified' ? 'var(--pf-ref-emerald)' : 'var(--pf-ref-coral)' }}>
         {result.status==='verified'?'已确认条件的独立校验通过':'独立校验未通过'}</div>
-      <div>模型 {result.scene?.modelId??'未选定'} v{result.modelVersion??'未知'} · 实际演化 {result.actualTimeSeconds.toPrecision(7)} s · {result.steps} 步</div>
+      <div className="pf-sec-mono">模型 {result.scene?.modelId??'未选定'} v{result.modelVersion??'未知'} · 实际演化 {result.actualTimeSeconds.toPrecision(7)} s · {result.steps} 步</div>
       {result.compiled?.verification.target.kind==='initial'&&<div data-testid="intent-initial-target">初态观测：直接计算已确认条件，不推进仿真时钟。</div>}
-      {result.event&&<div data-testid="intent-event">目标事件 {result.event.label} · t={result.event.time.toPrecision(7)} s</div>}
-      {result.compiled?.verification.target.kind==='event'&&result.compiled.verification.target.expectedEventTimeSeconds!==undefined&&<div data-testid="intent-event-reference">独立事件时刻参考：{result.compiled.verification.target.expectedEventTimeSeconds.toPrecision(7)} s · 容差 {result.compiled.verification.target.eventTimeToleranceSeconds?.toExponential(2)} s</div>}
-      <div className="overflow-x-auto"><table className="w-full text-left" data-testid="intent-checks"><thead><tr><th>物理量</th><th>独立参考</th><th>引擎实算</th><th>单位</th><th>容差</th></tr></thead>
-        <tbody>{result.checks.map(c=><tr key={c.observable} className={c.passed?'':'text-rose-400'}><td>{c.observable}</td>
+      {result.event&&<div data-testid="intent-event" className="pf-sec-mono">目标事件 {result.event.label} · t={result.event.time.toPrecision(7)} s</div>}
+      {result.compiled?.verification.target.kind==='event'&&result.compiled.verification.target.expectedEventTimeSeconds!==undefined&&<div data-testid="intent-event-reference" className="pf-sec-mono">独立事件时刻参考：{result.compiled.verification.target.expectedEventTimeSeconds.toPrecision(7)} s · 容差 {result.compiled.verification.target.eventTimeToleranceSeconds?.toExponential(2)} s</div>}
+      <div className="overflow-x-auto"><table className="pf-sec-mono w-full text-left" data-testid="intent-checks"><thead><tr className="border-b pf-sec-divider"><th>物理量</th><th>独立参考</th><th>引擎实算</th><th>单位</th><th>容差</th></tr></thead>
+        <tbody>{result.checks.map(c=><tr key={c.observable} style={c.passed ? undefined : { color: 'var(--pf-ref-coral)' }}><td>{c.observable}</td>
           <td>{c.expected===null?'未定义':c.expected.toPrecision(8)}</td><td>{c.actual===null?'未定义':c.actual.toPrecision(8)}</td><td>{c.unit}</td><td>{c.tolerance.toExponential(2)}</td></tr>)}</tbody>
       </table></div>
       {result.checks.map(c=><div key={c.observable}>{c.observable}：{c.formula}</div>)}
       {result.invariants.length>0&&<div>引擎守恒律：{result.invariants.filter(i=>i.passed).length}/{result.invariants.length} 通过</div>}
-      {result.errors.map((e,i)=><div key={i} className="text-rose-400">{e}</div>)}
-      {result.scene&&<details><summary>实际场景与未参与独立条件的引擎默认值</summary><pre className="whitespace-pre-wrap break-all">{JSON.stringify({scene:result.scene,defaults:result.defaults},null,2)}</pre></details>}
+      {result.errors.map((e,i)=><div key={i} style={{ color: 'var(--pf-ref-coral)' }}>{e}</div>)}
+      {result.scene&&<details><summary>实际场景与未参与独立条件的引擎默认值</summary><pre className="pf-sec-mono whitespace-pre-wrap break-all">{JSON.stringify({scene:result.scene,defaults:result.defaults},null,2)}</pre></details>}
       <button type="button" data-testid="btn-apply-verified-intent" disabled={busy||saving||!confirmed||result.status!=='verified'||!result.scene}
         onClick={()=>{if(result.status==='verified'&&result.scene&&confirmed)onApply(result.scene);}}
-        className="rounded-lg bg-emerald-500 px-3 py-2 text-slate-950 font-semibold disabled:opacity-40">载入已验证场景初态</button>
+        className="pf-sec-btn-cyan px-3 py-2">载入已验证场景初态</button>
       {result.status==='verified'&&<button type="button" data-testid="btn-export-verified-intent" disabled={busy||saving}
-        onClick={downloadEvidence} className="rounded border px-3 py-2 mt-1">导出独立验证证据 JSON</button>}
+        onClick={downloadEvidence} className="pf-sec-btn px-3 py-2 mt-1">导出独立验证证据 JSON</button>}
       {result.status==='verified'&&<button type="button" data-testid="btn-save-intent-vault" disabled={busy||saving||!confirmed||!!savedNotice}
-        onClick={()=>void saveEvidence()} className="rounded border px-3 py-2 mt-1">{saving?'正在写入并回读…':'收藏当前验证证据至 Vault'}</button>}
+        onClick={()=>void saveEvidence()} className="pf-sec-btn px-3 py-2 mt-1">{saving?'正在写入并回读…':'收藏当前验证证据至 Vault'}</button>}
       {result.status==='verified'&&<div className="flex flex-wrap gap-2">
-        <button type="button" data-testid="btn-intent-create-lesson" disabled={busy||saving||!confirmed||!!lessonNotice} onClick={()=>void saveLesson()} className="rounded border px-3 py-2">创建独立课件草稿及源证据</button>
-        <button type="button" data-testid="btn-intent-open-analysis" disabled={busy||saving||!confirmed} onClick={()=>void openAnalysis()} className="rounded border px-3 py-2">载入初态并打开实验扫描</button>
+        <button type="button" data-testid="btn-intent-create-lesson" disabled={busy||saving||!confirmed||!!lessonNotice} onClick={()=>void saveLesson()} className="pf-sec-btn px-3 py-2">创建独立课件草稿及源证据</button>
+        <button type="button" data-testid="btn-intent-open-analysis" disabled={busy||saving||!confirmed} onClick={()=>void openAnalysis()} className="pf-sec-btn px-3 py-2">载入初态并打开实验扫描</button>
       </div>}
       {lessonNotice&&<div data-testid="intent-lesson-saved" role="status">{lessonNotice}</div>}
       {savedNotice&&<div data-testid="intent-vault-saved" role="status" className="opacity-90">{savedNotice}</div>}
