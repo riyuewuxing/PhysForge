@@ -1,0 +1,71 @@
+name: "V4 M11 forced stock: true compact offline theory card"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m11-forced-offline-card']
+    paths: ['.github/workflows/v4-m11-forced-standalone-card.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-offline-m11-legibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m11-forced-native-r1
+          path: forced-original
+          run-id: '47467142601'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m11-forced-native-r2
+          path: forced-before
+          run-id: '47467974049'
+          github-token: ${{ github.token }}
+      - name: Scoped tests, unchanged baseline files and standalone typecheck
+        run: |
+          mkdir -p artifacts/v4-m11-forced-offline-card
+          set -o pipefail
+          pnpm exec vitest run simulations/mech-shm-resonance/forcedStandaloneCard.test.ts simulations/mech-shm-resonance/forcedPeakPrint.test.ts simulations/mech-shm-resonance/engine.test.ts | tee artifacts/v4-m11-forced-offline-card/vitest.log
+          pnpm --filter @physforge/singlefile-exporter typecheck 2>&1 | tee artifacts/v4-m11-forced-offline-card/typecheck.log
+      - name: Build actual file with enforced original bundle isolation
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --preset-file forced-original/forced-user-scene.json --out artifacts/v4-m11-forced-offline-card/exact-forced-legible.html 2>&1 | tee artifacts/v4-m11-forced-offline-card/export-m11.log
+          node apps/singlefile-exporter/export.mjs --model wave-2d-ripple-fdtd --preset fdtd-obstacle-shadow-bend --out artifacts/v4-m11-forced-offline-card/unrelated-export-isolation.html 2>&1 | tee artifacts/v4-m11-forced-offline-card/export-w02.log
+      - name: True file-origin 1280/1024 readable theory card, one stock negative
+        run: |
+          node --check scripts/dot-m11-forced-standalone-card.mjs
+          node scripts/dot-m11-forced-standalone-card.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-forced-offline-card
+          path: artifacts/v4-m11-forced-offline-card/
+          if-no-files-found: warn
+          retention-days: 30
