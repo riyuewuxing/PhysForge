@@ -1,0 +1,98 @@
+name: "V4 M11 undamped: exact compact Ground, signed print and true file"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m11-undamped-resonance']
+    paths: ['.github/workflows/v4-m11-undamped-native-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-undamped-ground-print-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m11-undamped-native-r1
+          path: native-undamped-r1
+          run-id: '47470169298'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m11-undamped-host-sealed-dist
+          path: apps/web/dist
+          run-id: '47470509104'
+          github-token: ${{ github.token }}
+      - name: Real scoped tests and exact untouched worksheet negatives
+        run: |
+          mkdir -p artifacts/v4-m11-undamped-r2/
+          model=simulations/mech-shm-resonance
+          prev="$model/v4UndampedStockProofOriginal.ts"
+          tst="$model/v4UndampedStockProofOriginal.test.ts"
+          trap 'rm -f "$prev" "$tst"' EXIT
+          git show be7e6a9c60fed9f997e24d0d19cba1defe92b7dd:$model/plugin.ts > "$prev"
+          cat > "$tst" <<'EOF'
+          import {expect,it} from 'vitest';
+          import {resolvePluginParams} from '@physforge/sim-sdk';
+          import {renderDiagramToSvg} from '../../packages/export-studio/src/svgRenderer.js';
+          import {mechShmResonancePlugin as before} from './v4UndampedStockProofOriginal.js';
+          import {mechShmResonancePlugin as now} from './plugin.js';
+          import {createInitialState,stepShmResonance} from './engine.js';
+          import {shmResonancePresets} from './presets.js';
+          it('keeps exact previous SVGs and formulas for all five other stocks and adjacent detuned',()=>{
+            const target=shmResonancePresets.find(x=>x.id==='undamped-resonance')!;
+            const other=shmResonancePresets.filter(x=>x.id!==target.id);expect(other).toHaveLength(5);
+            for(const item of [...other,{...target,id:'detuned',params:{...target.params,driveOmega:3.005}}]){
+              const p=resolvePluginParams(now.paramSchema,item.params),s=createInitialState(p);
+              for(const q of [s,...[.55,1,1.25].map(t=>stepShmResonance(s,p,t).nextState)]){
+                expect(renderDiagramToSvg(now.exportDiagramIR!(q,p)),item.id).toBe(renderDiagramToSvg(before.exportDiagramIR!(q,p)));
+                expect(JSON.stringify(now.formatFormulas?.(q,p)),item.id).toBe(JSON.stringify(before.formatFormulas?.(q,p)));
+              }
+            }
+            const p=resolvePluginParams(now.paramSchema,target.params),s=createInitialState(p);
+            for(const q of [s,...[.55,1,1.25].map(t=>stepShmResonance(s,p,t).nextState)]){
+              expect(JSON.stringify(now.formatFormulas?.(q,p))).toBe(JSON.stringify(before.formatFormulas?.(q,p)));
+            }
+          });
+          EOF
+          set -o pipefail
+          pnpm exec vitest run "$model/engine.test.ts" "$model/zeroPrint.test.ts" "$model/dampedPrint.test.ts" "$model/forcedPeakPrint.test.ts" "$model/forcedStandaloneCard.test.ts" "$model/undampedPrint.test.ts" "$tst" | tee artifacts/v4-m11-undamped-r2/scoped-vitest.log
+      - name: Real user scene on original standalone isolation gate
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --preset-file native-undamped-r1/undamped-user-scene.json --out artifacts/v4-m11-undamped-r2/undamped-real-classroom.html 2>&1 | tee artifacts/v4-m11-undamped-r2/export-file.log
+      - name: Focused native Web, signed worksheet and offline card, never Story/continuous
+        run: |
+          node --check scripts/dot-m11-undamped-native-r2.mjs
+          node scripts/dot-m11-undamped-native-r2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-undamped-native-r2
+          path: artifacts/v4-m11-undamped-r2/
+          if-no-files-found: warn
+          retention-days: 30
