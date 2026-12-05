@@ -40,3 +40,16 @@ describe('export-studio vector backends', () => {
     expect(tikz).toContain('$B_0 = 2.0 T$');
   });
 });
+
+
+it('honors opt-in SVG print text size and preserves legacy and math defaults',()=>{
+  const ir: DiagramIR = {width:580,height:440,viewBox:{minX:-2,minY:-2,maxX:2,maxY:2},title:'print size',primitives:[
+    {kind:'text',x:0,y:1,text:'legacy'}, {kind:'text',x:0,y:0,text:'print',svgFontSize:18},
+    {kind:'mathLabel',x:0,y:-1,text:'math'}, {kind:'text',x:1,y:0,text:'invalid',svgFontSize:NaN}
+  ]};
+  const svg=renderDiagramToSvg(ir);
+  expect(svg).toMatch(/font-size="12"[^>]*>legacy<\/text>/);
+  expect(svg).toMatch(/font-size="18"[^>]*>print<\/text>/);
+  expect(svg).toMatch(/font-size="13"[^>]*>math<\/text>/);
+  expect(svg).toMatch(/font-size="12"[^>]*>invalid<\/text>/);
+});

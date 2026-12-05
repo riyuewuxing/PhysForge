@@ -288,7 +288,7 @@ export type DiagramPrimitive =
   | { kind: 'block'; cx: number; cy: number; width: number; height: number; angleDeg?: number; label?: string }
   | { kind: 'polyline'; points: readonly { x: number; y: number }[]; dashed?: boolean; closed?: boolean }
   | { kind: 'trajectory'; points: readonly { x: number; y: number }[]; dashed?: boolean; strokeWidth?: number }
-  | { kind: 'text'; x: number; y: number; text: string; align?: 'start' | 'middle' | 'end' }
+  | { kind: 'text'; x: number; y: number; text: string; align?: 'start' | 'middle' | 'end'; /** Optional SVG/PNG print font in SVG user units; legacy text defaults to 12. */ svgFontSize?: number }
   | { kind: 'mathLabel'; x: number; y: number; text: string; align?: 'start' | 'middle' | 'end'; fontSize?: number }
   | { kind: 'fieldSymbol'; x: number; y: number; symbol: 'cross' | 'dot' }
   | { kind: 'fieldMarker'; x: number; y: number; symbol: 'cross' | 'dot' | 'plus' | 'minus'; radius?: number }

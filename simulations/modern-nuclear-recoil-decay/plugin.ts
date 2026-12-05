@@ -92,20 +92,19 @@ function computeN03DefaultView(params: NuclearRecoilDecayParams, viewport: { wid
   const w = Math.max(1, viewport.width);
   const h = Math.max(1, viewport.height);
   const base = Math.max(1, 0.24 * Math.min(w, h));
-  const availW = 0.62 * w;
-  const availH = 0.56 * h;
+  // The viewport is the actual drawable canvas, not the outer window. Leave
+  // a real perimeter for fixed-pixel labels instead of reserving a second inspector.
+  const availW = 0.88 * w;
+  const availH = 0.82 * h;
   const bounds = params.mode === 'cloud-chamber-recoil'
     ? { minX: -2.02, maxX: 2.02, minY: -1.56, maxY: 1.66 }
     : params.mode === 'half-life-mc'
       ? { minX: -1.92, maxX: 2.24, minY: -1.40, maxY: 1.64 }
       : { minX: -1.92, maxX: 2.22, minY: -1.24, maxY: 1.22 };
-  const ppm = Math.max(
-    0.55 * base,
-    Math.min(1.45 * base, Math.min(availW / (bounds.maxX - bounds.minX), availH / (bounds.maxY - bounds.minY)))
-  );
+  const ppm = Math.min(availW / (bounds.maxX - bounds.minX), availH / (bounds.maxY - bounds.minY));
   const scale = ppm / base;
-  const cxScreen = 0.42 * w;
-  const cyScreen = 0.45 * h;
+  const cxScreen = 0.5 * w;
+  const cyScreen = 0.5 * h;
   const cxWorld = 0.5 * (bounds.minX + bounds.maxX);
   const cyWorld = 0.5 * (bounds.minY + bounds.maxY);
   return {
@@ -214,11 +213,16 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       primitives.push({kind:'text',x:0,y:1.05,text:'抽象代际期望（非时间轨迹）',align:'middle'});
     }
     return {
-      width: 680,
-      height: 400,
+      // Print-size aspect: preserve one physical scale while reducing unused side paper.
+      width: 580,
+      height: 440,
       viewBox: params.mode==='cloud-chamber-recoil'?RECOIL_EXPORT_BOUNDS:{ minX: -2.4, minY: -1.6, maxX: 2.4, maxY: 1.6 },
       title: '云室衰变径迹与核反应配图',
-      primitives
+      primitives: primitives.map(prim => prim.kind === 'text' ? {
+        ...prim,
+        svgFontSize: /^(?:G\d+|[\d.]+|N\/N₀|t \/ s)$/.test(prim.text) ? 14 :
+          /^(?:α 二体|β⁻ 端点|样本阶梯|抽象代际)/.test(prim.text) ? 18 : 16
+      } : prim)
     };
   },
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {

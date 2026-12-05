@@ -299,7 +299,8 @@ export function renderDiagramToSvg(ir: DiagramIR, options: SvgRenderOptions = {}
         );
       }
     } else if (prim.kind === 'text' || prim.kind === 'mathLabel') {
-      const size = prim.kind === 'mathLabel' ? (prim.fontSize ?? 13) : 12;
+      const size = prim.kind === 'mathLabel' ? (prim.fontSize ?? 13) :
+        typeof prim.svgFontSize === 'number' && Number.isFinite(prim.svgFontSize) ? Math.max(8, Math.min(64, prim.svgFontSize)) : 12;
       const anchor = prim.align ?? 'start';
       elements.push(
         `<text x="${fmt(m.sx(prim.x))}" y="${fmt(m.sy(prim.y))}" text-anchor="${anchor}" font-size="${size}" font-family="Times New Roman, serif" fill="${stroke}">${escapeXml(prim.text)}</text>`
