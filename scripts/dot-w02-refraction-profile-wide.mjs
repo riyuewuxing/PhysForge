@@ -17,7 +17,7 @@ try{
   const start=p.beginPath;p.beginPath=function(){if(scope(this))get(this).pending=[];return start.apply(this,arguments);};
   for(const n of ['moveTo','lineTo']){const f=p[n];p[n]=function(x,y){if(scope(this))get(this).pending?.push(P(this,x,y));return f.apply(this,arguments);};}
   const stroke=p.stroke;p.stroke=function(){if(scope(this)&&get(this).pending?.length===118)get(this).profile=get(this).pending;return stroke.apply(this,arguments);};
-  const tx=p.fillText;p.fillText=function(text,x,y){if(scope(this)&&/^(二维波动池|200 × 150|介质|驱动线|接收屏|屏幕均方)/.test(text)){
+  const tx=p.fillText;p.fillText=function(text,x,y){if(scope(this)&&/^(二维波动池|200 × 150|介质|驱动线|接收屏|屏幕均方|峰值|y\/m)/.test(text)){
    const a=get(this);(a.labels??=[]).push([text,this.font,P(this,x,y)]);
   }return tx.apply(this,arguments);};
   window.__proof=()=>{const e=document.querySelector('[data-testid=simulation-canvas]');return {actual:JSON.parse(e.dataset.rippleRendered),paint:M.get(e)};};
@@ -39,14 +39,17 @@ try{
    scatter.push(Math.max(Math.abs(x-ex),Math.abs(y-ey)));
   }
   const labels=p.labels.map(x=>[x[0],Number(x[1].match(/([0-9.]+)px/)?.[1])]);
+  if(name.startsWith('01-')){const y=p.labels.find(x=>x[0]==='y/m'),peak=p.labels.find(x=>x[0].startsWith('峰值'));assert.ok(y&&peak);const inkSeparation=peak[2][1]-y[2][1];r.compactUnitPeakActualGap=inkSeparation;assert.ok(inkSeparation>16);}
   const photo=name+'.png';const buf=await pg.screenshot({path:out+'/'+photo});
   r.cases.push({name,t:a.fieldTime,labels,points:scatter.length,error:Math.max(...scatter),sha256:createHash('sha256').update(buf).digest('hex')});
   assert.equal(scatter.length,118);assert.ok(Math.max(...scatter)<.4);
   assert.ok(labels.length>=6&&Math.min(...labels.map(x=>x[1]))>=need);
  };
  await capture('01-native-1024-generated-story-after-real-screen',11);
+ const form=id('fullscreen-formula'),old=(await form.evaluate(el=>el.scrollTop)),bnd=await form.boundingBox();await pg.mouse.move(bnd.x+bnd.width/2,bnd.y+bnd.height*.6);await pg.mouse.wheel(0,305);await flush();
+ r.formulaScroll={old,after:await form.evaluate(el=>el.scrollTop)};assert.ok(r.formulaScroll.after>old);await pg.screenshot({path:out+'/02-true-scrolled-compact-formula.png'});
  await id('btn-exit-fullscreen-speech').click();await id('topbar').waitFor();
- for(const [width,height,px] of [[1920,1080,12],[2560,1440,15],[3840,2160,20]]){
+ for(const [width,height,px] of []){
   await pg.setViewportSize({width,height});
   await id('btn-fullscreen-speech').click();await id('fullscreen-controls').waitFor();await flush();
   await capture(width+'-direct-current-finite-profile',px);

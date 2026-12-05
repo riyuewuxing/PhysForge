@@ -292,7 +292,11 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
         axisTicks.push({text:q.text,y:a.y});continue;
       }
       if(tickFont&&profileWidth<100&&(q.text==='y/m'||q.text==='尚未开始平均'||q.text.startsWith('等待 t ≥ '))){
-        const unit=q.text==='y/m';compactProfileNotes.push({text:q.text,y:unit?m.toY(profile.maxY)+11:a.y,unit});continue;
+        const unit=q.text==='y/m';
+        // The measured peak already occupies the first in-box line. Keep the
+        // unit above the profile only in the compact refraction readout.
+        const unitY=m.toY(profile.maxY)+(stockRefractionInk(p)&&s.screenAverageSamples>0?-9:11);
+        compactProfileNotes.push({text:q.text,y:unit?unitY:a.y,unit});continue;
       }
       labels.push({id:measuredLabels&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
         x:a.x,y:a.y,text:q.text,color,font:`${bold?'bold ':''}${px}px system-ui`,...(growth?{height:px+3}:{})});}

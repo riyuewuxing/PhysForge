@@ -1,4 +1,4 @@
-name: V4 W02 actual finite-screen profile vertices in HD QHD UHD and compact Story
+name: V4 W02 compact measured peak and axis unit actual gap and scroll
 on:
   push:
     branches: ['cloud/v4-dot-w02-refraction-composed']
