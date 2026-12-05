@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "exp-mechanics-error-lab",
+  "title": "力学实验真误差与纸带逐差仿真台 (X01)",
+  "params": {
+    "scenario": "over-compensated",
+    "cartMassKg": 0.4,
+    "hangerMassKg": 0.04,
+    "trackTiltDeg": 4,
+    "frictionForceN": 0.05,
+    "readingNoiseMm": 0.15,
+    "seed": 20261122,
+    "syntheticAccelerationMps2": 2.5,
+    "rulerOffsetCm": 0,
+    "phyphoxOverlayCsv": ""
+  },
+  "visibleLayers": [
+    "tape",
+    "afCurve"
+  ]
+}

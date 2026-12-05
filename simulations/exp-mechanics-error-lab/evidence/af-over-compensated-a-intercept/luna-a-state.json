@@ -1,28 +1,57 @@
 {
-  "status": "R2_EXACT_MODEL_WITNESS_PENDING",
+  "status": "BASELINE_ORIGINALS_PINNED_R2_RUNNING",
   "model": "exp-mechanics-error-lab",
   "preset": "af-over-compensated-a-intercept",
   "base": "4a716e089860c2135a6d8e115dbb1d4e555f8bd4",
+  "r2Source": "779907c611c1c7ff960b6ec5f403e8d8f61301cf",
+  "r2Run": 47474211734,
   "strictLedgerAdmission": false,
   "baseline": {
     "run": 47474008123,
     "artifact": 15912388998,
+    "source": "084a46a5f814ef350863ab17aae301a8456d18fe",
     "zip": "2d44c03e7e1ca8b8c915a90ed884dcffdc5c840d93a94e270b588d99e73cdbfa",
-    "nativeStory": "21-native-1024-Story2.png",
-    "visualRed": "Old 1024 summary sits on white paper, old 7.44782/6/10px readings in workbench/Story2/UHD."
-  },
-  "physical": {
-    "theory": 0.558613442692428,
-    "ols": 0.6086124206551385,
-    "samples": [
-      0.098,
-      0.196,
-      0.294,
-      0.392,
-      0.49,
-      0.588
+    "sealed": [
+      47473822381,
+      15912688731
     ],
-    "referenceG": 9.8
+    "red": "Old 1024 summary intersects real paper and says negative F intercept instead of positive a intercept; actual 7.44782px readings. Story2 233.9064×163.0662 and 6px; baseline 4K direct 10px."
   },
-  "next": "R2 one real base build, true SVG from actual button, and same browser user-scene zero-network file. Shared generated Story2 with root; not run again in Luna."
+  "measured": {
+    "analyticA": 0.558613442692428,
+    "olsA": 0.6086124206551385,
+    "activeTruth": 1.3987394933567527,
+    "activeDiff": 1.4084832166849275,
+    "ufitF": -0.30649386957344404,
+    "forcedNoF0": "six F=.098–.588 N, never zero; a real active m=0 tape differs but leaves sweep byte-identical",
+    "nativeChartStep": "t=1/60; Canvas t/a/aDiff = native plot t/a/b; seven tape readings/curve unchanged",
+    "ruler": "trusted 0→4→0; all true points and fitted quantities unchanged; actual pixel hit x387.856→423.657 y144.752",
+    "layer": "trusted off visibly changes backing PNG and on restores true original backing SHA"
+  },
+  "originals": [
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-over-compensated-a-intercept/before-1024-workbench-original.png",
+      "len": 315802,
+      "sha": "ef655dbaad1fdbad042a3ec12a7feb97e54f78fc",
+      "sha256": "bafb0d22fe03724f9e4b5dc06662b19cb67c7ae20c974c7e7f054637386d4a2e"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-over-compensated-a-intercept/before-worksheet-actual.svg",
+      "len": 6740,
+      "sha": "091fa044979fe0a23bbb681a3ff1177d1cfb7a0d",
+      "sha256": "d57cd44244eff5150219069ddd436966a6eee6a1f4fd254b815aa76ef78cd2a7"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-over-compensated-a-intercept/actual-user-scene.json",
+      "len": 481,
+      "sha": "97988936491e969d70442ab3086a31002b6bbb90",
+      "sha256": "f6f9dae159c5edb13b10c57e753ce1530976913f6edd15c2ff5ee754078d2766"
+    }
+  ],
+  "firstProbeOnlyStop": {
+    "run": 47473954570,
+    "artifact": 15913360761,
+    "reason": "Shared artifact was wrapped dist.tgz and had not been extracted; stopped before browser. Actual same exact seal corrected in R1."
+  },
+  "next": "R2 actual pressed button, native ordinary/direct and true custom user file; root owns independent stock Story2 host test."
 }
