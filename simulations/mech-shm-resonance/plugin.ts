@@ -159,6 +159,29 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const L = params.lengthL;
     const bx = L * Math.sin(state.theta);
     const by = -L * Math.cos(state.theta);
+    const dampedStock=shmResonancePresets.find(p=>p.id==='damped-phase-spiral')?.params;
+    const dampedWorksheet=!!dampedStock&&Object.entries(dampedStock).every(([key,value])=>
+      params[key as keyof ShmResonanceParams]===value);
+    if(dampedWorksheet){
+      // Diagram IR angles are radians and the solid rod must terminate on
+      // the very same end ray as the native angular arc. Do not magnify a
+      // small angle, or expose literal TeX in a plain-SVG worksheet label.
+      const theta=Math.atan2(Math.sin(state.theta),Math.cos(state.theta)),degrees=radToDeg(theta);
+      const shown=degrees!==0&&Math.abs(degrees)<.0005?degrees.toExponential(2):degrees.toFixed(3);
+      const primitives:DiagramPrimitive[]=[
+        {kind:'line',x1:-.6,y1:0,x2:.6,y2:0,strokeWidth:2},
+        {kind:'line',x1:0,y1:0,x2:0,y2:-L-.2,dashed:true},
+        {kind:'line',x1:0,y1:0,x2:bx,y2:by},{kind:'circle',cx:bx,cy:by,r:.1}
+      ];
+      if(theta!==0)primitives.push({kind:'arc',cx:0,cy:0,r:Math.min(.35,.35*L),
+        startAngle:-Math.PI/2,endAngle:-Math.PI/2+theta});
+      primitives.push(
+        {kind:'mathLabel',x:1.03,y:-.25,text:'实际摆角 θ = '+shown+'°',align:'start',fontSize:15},
+        {kind:'mathLabel',x:1.03,y:-.47,text:'L = '+L.toFixed(1)+' m；ω₀ = '+computeNaturalOmega(params).toFixed(3)+' rad/s',align:'start',fontSize:14}
+      );
+      return {width:760,height:440,viewBox:{minX:-1.8,minY:-2.2,maxX:2.8,maxY:.4},
+        title:'阻尼自由摆 · 真实角度',primitives};
+    }
     const stock = shmResonancePresets.find(p => p.id === 'zero-angle-equilibrium')?.params;
     const zeroWorksheet = !!stock && Object.entries(stock).every(([key, value]) =>
       params[key as keyof ShmResonanceParams] === value) &&
