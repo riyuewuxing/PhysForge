@@ -106,7 +106,15 @@ describe('H73 B3 live critical-angle formula',()=>{
     for(const [n1,n2] of [[1.5,1],[1.6,1.4],[2,1],[1.5,1.5],[1,1.5]] as const){
       const p=resolvePluginParams<OpticsParams>(opticsRayStudioPlugin.paramSchema,{sceneMode:'tir-interface',incidentAngleDeg:35,n1,n2,animateSweep:false});
       const s=createInitialState(p),f=opticsRayStudioPlugin.formatFormulas?.(s,p)[0];
-      expect(f?.latex).toContain(tirCriticalEquation(s.criticalAngleDeg));
+      // The reference formula card intentionally breaks long equalities
+      // across lines. Remove only the exact alignment marker (\\{}), not
+      // mathematical tokens, before checking the full original equation.
+      const semanticLatex=f?.latex.replaceAll(String.raw`\\{}`,'');
+      expect(semanticLatex).toContain(tirCriticalEquation(s.criticalAngleDeg));
+      expect(f?.latex).toContain(String.raw`\begin{gathered}`);
+      expect(f?.latex).toContain(String.raw`\end{gathered}`);
+      if(n1>n2) expect(f?.substitutedLatex).toContain('C='+s.criticalAngleDeg!.toFixed(1)+String.raw`^\circ`);
+      else expect(f?.substitutedLatex).not.toContain('C=');
       if(n1>n2){expect(s.criticalAngleDeg).toBeCloseTo(Math.asin(n2/n1)*180/Math.PI,10);expect(f?.latex).toContain(s.criticalAngleDeg!.toFixed(1)+'^\\circ');}
       else{expect(s.criticalAngleDeg).toBeNull();expect(f?.latex).toContain('无临界角');expect(f?.latex).not.toContain('C=0');}
     }
