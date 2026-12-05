@@ -1,6 +1,6 @@
 # PF-V4-NIGHT-CL4-20261205 · E01/E02 夜间证据增量
 
-状态：RUNNING（开工检查点，未执行本线浏览器；不改严格台账）。
+状态：RUNNING（E01 取证代码已提交，本线浏览器尚未返回证据；不改严格台账）。
 只写独立分支 `assist/v4-dot-overnight-cl4-electrostatic`。任务源：`d7a31672cf275be81e3bcaa4b8e917daf24c25c2:docs/ui-reference-replica/DOT_OVERNIGHT_LUNA_QUEUE_20261205.md`。顺序 E01 → E02。公共仓 `riyuewuxing/PhysForge` 实查 public；标准 runner，严禁用户设备、私库和交互授权。N03/S02、共享宿主/SDK/样式、物理/引擎、集成、签收/发布均不在此线。
 
 ## 施工身份与复用边界
@@ -36,3 +36,7 @@ A（实际 stock/模式/交互）、B（多视口原图与可读性）、C（独
 | E02 capacitor-reference-double-gap | 保持参考 Q 与 E，板距加倍 U 加倍，仅同面积/介质 | 真实板距参数与当前 U、Q 和示意仪表同步；看显著阈值截断与遮挡；非油滴，无接触事件 |
 
 所有原始 PNG/动态样本、SVG 与 HTML 仅存公共 Actions artifact，不提交大产物。几何告警先记录再区分模型局部/共享/探针噪声，未实看原图不可自动超越为视觉通过。此处只讨论教学仿真。
+
+## E01 发车配置
+
+仅本线 push 路径触发两个标准 `ubuntu-latest` 分片 (field/motion)，零重复 Web 构建。前置 code/lockfile diff 白名单，精确校验 651 个 dist 文件、index 与生产源。在 6 视口 × 2 主题 × 3 模式捕获适用未签 Stock；三个历史已签只验证当下 host 差异的紧凑/手机 direct + generated Story。含每图 PNG/IHDR 尺寸和散列、实际 Canvas `fillText` 度量、视图交叉覆盖、真实 KaTeX/滚动、控制像素开关、坐标轴/时钟、SVG 点击下载和目标单文件隔离上下文；仅相关事件留 native WebM。若实物、视觉或某个红项未独立核对，不能标通过。两分片有界超时（浏览器步骤 19 分钟，job 最长 26 分钟），失败保留并只修验证器错误或确证模型局部缺陷。

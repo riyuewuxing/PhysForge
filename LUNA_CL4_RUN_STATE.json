@@ -4,13 +4,14 @@
   "branch": "assist/v4-dot-overnight-cl4-electrostatic",
   "task_id": "PF-V4-NIGHT-CL4-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T15:55:36.965Z",
+  "updated_at_utc": "2026-12-05T16:00:40.718Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "last_evidence": [
     "CL1 dist run 47538721018 / artifact 15940551496; browser evidence for CL4 NOT_RUN"
   ],
   "completed": [
-    "Task intake, exact public Git ref and manifest producer verified, historical A–G provenance and 14-row gap plan"
+    "Task intake, exact public Git ref and manifest producer verified, historical A–G provenance and 14-row gap plan",
+    "E01/E02 dual-model evidence harness with branch-only E01 trigger prepared"
   ],
   "remaining": [
     "E01 eight unsigned stock browser/controls/export/offline witness; dipole impact-only",
@@ -19,5 +20,5 @@
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Build E01 probe only; consume exact shared dist, run targeted same-product public browser audit. Check first runner terminal/conclusion or timeout, preserve originals and red; proceed to E02 when E01 work package is dispositioned."
+  "next_action": "Watch exact E01 two-segment public Actions run; report first accessible original/reproducible fault and preserve evidence; only dispatch E02 after E01 disposition."
 }
