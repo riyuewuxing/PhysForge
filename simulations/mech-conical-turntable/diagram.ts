@@ -65,7 +65,7 @@ export function turntableInitialView(s:ConicalTurntableState,p:ConicalTurntableP
   // portrait Story beats do not zoom the sweep underneath that panel.
   const right=portrait?Math.min(v.width-28,v.width*.52):v.width>=1200?v.width-300:v.width-28;
   const full={...v,dpr:1,scale:1,offsetX:0,offsetY:0};
-  const f=fitTurntableViewport(s,p,full,{left:28,right,top:30,bottom:v.height>=650?v.height-170:v.height-28})??full;
+  const f=fitTurntableViewport(s,p,full,{left:28,right,top:portrait?96:30,bottom:v.height>=650?v.height-170:v.height-28})??full;
   return {scale:f.scale,offsetRatioX:f.offsetX/v.width,offsetRatioY:f.offsetY/v.height};
 }
 export function turntableDiagram(s:ConicalTurntableState,p:ConicalTurntableParams,opts?:DiagramExportOptions){

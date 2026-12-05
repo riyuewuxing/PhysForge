@@ -139,7 +139,19 @@ const checkFormula = async (page, hostTestId, required) => {
   return result;
 };
 
-const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTestId, physicalState) => {
+const formulaHasScrollableOverflow = (page, hostTestId) => page.evaluate((testId) => {
+  const host = document.querySelector(`[data-testid="${testId}"]`);
+  if (!host) return false;
+  let element = host;
+  while (element && element !== document.documentElement) {
+    const style = getComputedStyle(element);
+    if (element.scrollHeight > element.clientHeight + 2 && /auto|scroll/.test(style.overflowY)) return true;
+    element = element.parentElement;
+  }
+  return false;
+}, hostTestId);
+
+const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTestId, physicalState, captureTailPhoto) => {
   const target = page.getByTestId(hostTestId);
   const visibleInputsBefore = await readInputs(page);
   const candidate = await target.evaluate((host) => {
@@ -156,7 +168,8 @@ const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTe
     }
     return null;
   });
-  if (!candidate) return { overflow: false, mode, hostTestId };
+  assert.ok(candidate,
+    `${model.code}/${preset}/${mode} formula content overflows but has no scrollable host: ${JSON.stringify(await inspectFormula(page, hostTestId))}`);
 
   const hostBox = await target.boundingBox();
   assert.ok(hostBox, `${model.code}/${preset} ${hostTestId} formula host is not on screen`);
@@ -213,7 +226,7 @@ const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTe
     `${model.code}/${preset}/${mode} formula scrolling mutated physical state`);
   assert.deepEqual(await readInputs(page), visibleInputsBefore,
     `${model.code}/${preset}/${mode} formula scrolling mutated physical parameters`);
-  const photo = await takePhoto(page, model, preset, viewport, `${mode}-formula-scroll-end`);
+  const photo = captureTailPhoto ? await takePhoto(page, model, preset, viewport, `${mode}-formula-scroll-end`) : null;
   await target.evaluate((host, prior) => {
     let element = host;
     while (element && element !== document.documentElement) {
@@ -376,8 +389,8 @@ try {
           if (viewport.tag === '1024x571-dpr1-chalkboard') await exerciseCameraWithoutChangingInitialState(page, model, preset, viewport);
           const workbenchLayout = await inspectOverlayBoxes(page, false);
           await takePhoto(page, model, preset, viewport, 'workbench');
-          const workbenchFormulaScroll = viewport.width <= 390
-            ? await exerciseFormulaScroll(page, model, preset, viewport, 'workbench', 'formula-card', initial) : null;
+          const workbenchFormulaScroll = await formulaHasScrollableOverflow(page, 'formula-card')
+            ? await exerciseFormulaScroll(page, model, preset, viewport, 'workbench', 'formula-card', initial, viewport.width <= 390) : null;
           report.modeCoverage.workbench.push({ model: model.code, preset, viewport: viewport.tag,
             initialState: initial, cameraRestored: viewport.tag === '1024x571-dpr1-chalkboard', formula: formulaWorkbench,
             layout: workbenchLayout, formulaScroll: workbenchFormulaScroll });
@@ -389,8 +402,8 @@ try {
           const directFormula = await checkFormula(page, 'fullscreen-formula', true);
           const directLayout = checkOverlayBoxes(await inspectOverlayBoxes(page, false), false);
           await takePhoto(page, model, preset, viewport, 'direct-speech');
-          const directFormulaScroll = viewport.width <= 390
-            ? await exerciseFormulaScroll(page, model, preset, viewport, 'direct-speech', 'fullscreen-formula', initial) : null;
+          const directFormulaScroll = await formulaHasScrollableOverflow(page, 'fullscreen-formula')
+            ? await exerciseFormulaScroll(page, model, preset, viewport, 'direct-speech', 'fullscreen-formula', initial, viewport.width <= 390) : null;
           report.modeCoverage.directSpeech.push({ model: model.code, preset, viewport: viewport.tag,
             stateUnchanged: true, formula: directFormula, layout: directLayout, formulaScroll: directFormulaScroll });
 
@@ -426,8 +439,8 @@ try {
           const storyFormula = await checkFormula(page, 'fullscreen-formula', true);
           const storyLayout = checkOverlayBoxes(await inspectOverlayBoxes(page, true), true);
           await takePhoto(page, model, preset, viewport, 'story');
-          const storyFormulaScroll = viewport.width <= 390
-            ? await exerciseFormulaScroll(page, model, preset, viewport, 'story', 'fullscreen-formula', initial) : null;
+          const storyFormulaScroll = await formulaHasScrollableOverflow(page, 'fullscreen-formula')
+            ? await exerciseFormulaScroll(page, model, preset, viewport, 'story', 'fullscreen-formula', initial, viewport.width <= 390) : null;
           report.modeCoverage.story.push({ model: model.code, preset, viewport: viewport.tag, progress: targetProgress,
             caption, initialTime: storyState.t, formula: storyFormula, layout: storyLayout, formulaScroll: storyFormulaScroll });
 

@@ -252,7 +252,7 @@ it('stacks the disk and force sweep inside the portrait formula-safe viewport',(
   expect(turntableBoundsFit(state,params,fit!,safe)).toBe(true);
   const initial=turntableInitialView(state,params,viewport),storyViewport={...viewport,scale:initial.scale,
     offsetX:initial.offsetRatioX*viewport.width,offsetY:initial.offsetRatioY*viewport.height};
-  const storySafe={left:28,right:Math.min(viewport.width-28,viewport.width*.52),top:30,bottom:viewport.height-170};
+  const storySafe={left:28,right:Math.min(viewport.width-28,viewport.width*.52),top:96,bottom:viewport.height-170};
   expect(turntableBoundsFit(state,params,storyViewport,storySafe)).toBe(true);
   expect(turntablePortraitLayout(params,{width:1024,height:571})).toBeNull();
   expect(state).toEqual(before);
