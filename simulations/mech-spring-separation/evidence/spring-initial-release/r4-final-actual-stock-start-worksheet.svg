@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="540" viewBox="0 0 1240 540">
+  <title>初始接触不可行 · 立即分离</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1240" height="540" fill="#ffffff"/>
+  <line x1="178.763" y1="411.882" x2="541.876" y2="202.238" stroke="#111827" stroke-width="1.5"/>
+  <line x1="184.142" y1="408.776" x2="181.148" y2="428.436" stroke="#111827" stroke-width="1.5"/>
+  <line x1="204.315" y1="397.129" x2="201.321" y2="416.789" stroke="#111827" stroke-width="1.5"/>
+  <line x1="224.488" y1="385.482" x2="221.494" y2="405.142" stroke="#111827" stroke-width="1.5"/>
+  <line x1="244.661" y1="373.835" x2="241.667" y2="393.496" stroke="#111827" stroke-width="1.5"/>
+  <line x1="264.834" y1="362.188" x2="261.84" y2="381.849" stroke="#111827" stroke-width="1.5"/>
+  <line x1="285.007" y1="350.542" x2="282.013" y2="370.202" stroke="#111827" stroke-width="1.5"/>
+  <line x1="305.18" y1="338.895" x2="302.186" y2="358.555" stroke="#111827" stroke-width="1.5"/>
+  <line x1="325.353" y1="327.248" x2="322.359" y2="346.908" stroke="#111827" stroke-width="1.5"/>
+  <line x1="345.526" y1="315.601" x2="342.532" y2="335.261" stroke="#111827" stroke-width="1.5"/>
+  <line x1="365.699" y1="303.954" x2="362.705" y2="323.614" stroke="#111827" stroke-width="1.5"/>
+  <line x1="385.872" y1="292.307" x2="382.878" y2="311.968" stroke="#111827" stroke-width="1.5"/>
+  <line x1="406.045" y1="280.66" x2="403.05" y2="300.321" stroke="#111827" stroke-width="1.5"/>
+  <line x1="426.218" y1="269.013" x2="423.223" y2="288.674" stroke="#111827" stroke-width="1.5"/>
+  <line x1="446.391" y1="257.367" x2="443.396" y2="277.027" stroke="#111827" stroke-width="1.5"/>
+  <line x1="466.564" y1="245.72" x2="463.569" y2="265.38" stroke="#111827" stroke-width="1.5"/>
+  <line x1="486.737" y1="234.073" x2="483.742" y2="253.733" stroke="#111827" stroke-width="1.5"/>
+  <line x1="506.91" y1="222.426" x2="503.915" y2="242.086" stroke="#111827" stroke-width="1.5"/>
+  <line x1="527.083" y1="210.779" x2="524.088" y2="230.439" stroke="#111827" stroke-width="1.5"/>
+  <line x1="219.109" y1="388.588" x2="185.721" y2="330.759" stroke="#111827" stroke-width="1.5"/>
+  <line x1="219.109" y1="388.588" x2="196.759" y2="387.147" stroke="#111827" stroke-width="1.5"/>
+  <line x1="210.568" y1="373.794" x2="188.218" y2="372.353" stroke="#111827" stroke-width="1.5"/>
+  <line x1="202.027" y1="359.001" x2="179.677" y2="357.56" stroke="#111827" stroke-width="1.5"/>
+  <line x1="193.486" y1="344.207" x2="171.136" y2="342.766" stroke="#111827" stroke-width="1.5"/>
+  <polyline points="209.791,372.45 218.022,367.698 218.022,367.698 216.174,361.791 216.095,358.948 218.517,360.438 222.709,364.992 226.9,369.546 229.323,371.036 229.243,368.193 227.395,362.286 225.547,356.379 225.468,353.536 227.891,355.026 232.082,359.58 236.274,364.134 238.696,365.624 238.617,362.781 236.769,356.874 234.921,350.967 234.842,348.124 237.265,349.614 241.456,354.168 245.647,358.722 248.07,360.212 247.991,357.369 246.143,351.462 244.295,345.555 244.216,342.712 246.638,344.202 250.83,348.756 255.021,353.31 257.444,354.8 257.365,351.957 255.517,346.05 253.669,340.143 253.589,337.3 256.012,338.79 260.203,343.344 264.395,347.898 266.817,349.388 266.738,346.545 264.89,340.638 263.042,334.731 262.963,331.888 265.386,333.378 269.577,337.932 273.769,342.486 276.191,343.976 276.112,341.133 274.264,335.226 272.416,329.319 272.337,326.477 274.759,327.966 278.951,332.52 283.142,337.074 285.565,338.564 285.486,335.721 283.638,329.814 281.79,323.908 281.711,321.065 284.133,322.555 288.325,327.108 292.516,331.662 294.938,333.152 294.859,330.309 293.011,324.402 301.242,319.65" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polygon points="310.559,335.789 356.285,309.389 337.65,277.113 291.924,303.512" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polygon points="356.285,309.389 402.01,282.99 383.375,250.713 337.65,277.113" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <line x1="399.64" y1="313.049" x2="357.711" y2="240.426" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="408.958" y="358.774" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">s=0（弹簧原长）</text>
+  <line x1="454.988" y1="284.68" x2="539.714" y2="235.763" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="547.714" y="229.763" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">+s</text>
+  <line x1="210.791" y1="423.874" x2="303.966" y2="423.874" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="210.791" y1="423.874" x2="291.482" y2="377.287" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <path d="M 262.037 423.874 A 51.246 51.246 0 0 0 255.171 398.251" fill="none" stroke="#111827" stroke-width="1.3"/>
+  <text x="275.291" y="406.591" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">θ</text>
+  <line x1="368.708" y1="330.907" x2="303.486" y2="217.939" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="296.498" y="205.835" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">分离 0.000 s</text>
+  <text x="285.627" y="187.007" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">s=-0.400 m</text>
+  <line x1="324.105" y1="306.451" x2="324.105" y2="335.873" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="324.105" y1="306.451" x2="311.364" y2="284.384" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="369.83" y1="280.051" x2="369.83" y2="338.896" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="369.83" y1="280.051" x2="344.349" y2="235.917" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="324.105" y1="306.451" x2="355.306" y2="288.437" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="369.83" y1="280.051" x2="447.832" y2="235.017" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="681.014" y="76.4" text-anchor="start" font-size="20" font-family="Times New Roman, serif" fill="#111827">初始接触不可行 · 立即分离</text>
+  <text x="681.014" y="132.679" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">左下 m₁ 拴轻弹簧；右上 m₂ 受恒力 F外</text>
+  <text x="681.014" y="188.958" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">此图 t=0.000 s；实际间隙 d=0.000 m</text>
+  <text x="681.014" y="245.237" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">实际块间力 Fₙ=0.000 N；不画块间力箭</text>
+  <text x="681.014" y="301.516" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">若初始仍接触，所需 Fₙ,req=-2.000 N（不可行）</text>
+  <text x="681.014" y="357.795" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">沿坡 v₁=0.000 m/s；v₂=0.000 m/s</text>
+  <text x="681.014" y="414.074" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">沿坡 F弹=+12.000 N（m₁）；F外=+30.000 N（m₂）</text>
+  <text x="681.014" y="470.353" text-anchor="start" font-size="16" font-family="Times New Roman, serif" fill="#111827">重力竖直向下；支持力 N₁/N₂ 垂直斜面</text>
+</svg>
