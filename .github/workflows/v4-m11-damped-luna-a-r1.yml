@@ -1,0 +1,59 @@
+name: "V4 M11 stock damped pendulum: original motion, Story3, phase plot and file"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m11-damped-phase-spiral']
+    paths: ['.github/workflows/v4-m11-damped-luna-a-r1.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-damped-pendulum-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Seal one exact Pages build, no deployment
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Genuine continuous visual frames, E/Q and phase playback, generated Story3 and real file
+        run: |
+          node --check scripts/dot-m11-damped-phase-native-r1.mjs
+          node scripts/dot-m11-damped-phase-native-r1.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-damped-native-r1
+          path: artifacts/v4-m11-damped-native-r1/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-damped-exact-dist-r1
+          path: apps/web/dist/
+          if-no-files-found: ignore
+          retention-days: 15
