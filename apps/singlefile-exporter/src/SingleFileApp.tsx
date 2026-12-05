@@ -1203,7 +1203,7 @@ export const SingleFileApp: React.FC = () => {
             const val = params[field.key] ?? field.defaultValue;
             if (field.kind === 'number') {
               const numericValue=typeof val==='number'?val:field.defaultValue;
-              const effectiveStep=classroomCompressionStep(targetPlugin.meta.id,field.key,params,numericValue,field.step);
+              const effectiveStep=classroomCompressionStep(springSlice,field.key,params,numericValue,field.step);
               return (
                 <div key={field.key} className="text-xs space-y-0.5">
                   <div className="flex justify-between">
