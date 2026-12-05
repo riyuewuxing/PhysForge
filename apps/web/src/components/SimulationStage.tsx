@@ -2965,11 +2965,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           }
           // S02's electric handle lies to the left of the chamber. Put its
           // label outside the field region, without changing the drag anchor.
+          const sonicStockProbe = p.meta.id === 'wave-vibration-coupling' && h.id === 'wave-probe' &&
+            Number(pm.sourceSpeedRatio) >= 1 && stockDopplerBeat(pm) !== null && readDisplayedLayers().has('probeParticle');
           const labelOutsideLeft = p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field';
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
           const redundantAnchoredLabel = (
+            // P has a separate causal-status label above the dot. Keep coordinates
+            // available on hover without the idle green line over the envelope.
+            sonicStockProbe ||
             (p.meta.id === 'modern-photoelectric-compton' && ['anode-voltage-point','incident-wavelength','compton-scatter-angle'].includes(h.id) && readDisplayedLayers().has('apparatus')) ||
             (p.meta.id === 'thermo-cycles-kinetic-md' && ['md-speed-scale','carnot-t-hot'].includes(h.id) && readDisplayedLayers().has('mainView')) ||
             (p.meta.id === 'thermo-piston-gas-laws' && h.id === 'thermo-control') ||
@@ -2982,7 +2987,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           );
           if (showHandle && hovered) {
             const labelWidth = inboardCaption?.hover.width ?? (ctx.measureText(h.label).width + 14*hm);
-            const preferredLabelX = labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14*hm;
+            const preferredLabelX = sonicStockProbe ? sPos.x - labelWidth - 14*hm : labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14*hm;
             const labelX = inboardCaption?.hover.left ?? Math.max(6*hm, Math.min(vp.width - labelWidth - 6*hm, preferredLabelX));
             const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? (atwoodMassText ?? inclineMassText)?.massHoverHeight ?? 22*hm;
             const labelCenterY = inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
@@ -2990,7 +2995,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 sPos.y - inductionForceReadout.bottomRise - labelHeight / 2))
               : atwoodMassText || inclineMassText
                 ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2, sPos.y - 18))
-                : Math.max(18*hm, Math.min(vp.height - 8*hm, sPos.y - 16*hm)) - 2*hm;
+                : sonicStockProbe
+                  ? Math.max(labelHeight/2+6, Math.min(vp.height-labelHeight/2-6,sPos.y+18*hm+labelHeight/2))
+                  : Math.max(18*hm, Math.min(vp.height - 8*hm, sPos.y - 16*hm)) - 2*hm;
             ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
             ctx.beginPath();
             ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6*hm);
