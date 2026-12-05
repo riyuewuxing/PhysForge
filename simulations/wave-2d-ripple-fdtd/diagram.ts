@@ -77,6 +77,9 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
   }
   return out;
 }
+function stockDoubleSlitInk(p:WaveFdtdParams):boolean{
+  return p.mode==='double-slit'&&p.waveSpeed===1&&p.wavelengthCells===10&&p.slitWidthCells===5&&p.slitSepCells===30&&p.amplitude===1;
+}
 function stockRefractionInk(p:WaveFdtdParams):boolean{
   return p.mode==='refraction-prism'&&p.waveSpeed===1&&p.refractiveIndexN===1.75&&p.wavelengthCells===11&&p.amplitude===1;
 }
@@ -120,7 +123,7 @@ const crosses=(a:LegendRect,b:LegendRect)=>a.left<b.right&&a.right>b.left&&a.top
  */
 export function fitSingleSlitLegend(
   band:LegendRect,v:Pick<Viewport,'width'|'height'>,peers:readonly LegendRect[],scale:number,
-  measure:(text:string,font:string)=>LegendTextMetrics
+  measure:(text:string,font:string)=>LegendTextMetrics,exactStockLane=false
 ):{endpoints:readonly [LegendEndpoint,LegendEndpoint];font:string;lane:'inline'|'below'|'above'}|null{
   const safe={left:legendGap,right:v.width-legendGap,top:legendGap,bottom:v.height-legendGap};
   if(!crosses(band,safe)||safe.left>=safe.right||safe.top>=safe.bottom)return null;
@@ -156,10 +159,12 @@ export function fitSingleSlitLegend(
     if(first+separation>last)continue;
     const xn=Math.max(first,Math.min(last-separation,band.left)),xp=Math.max(xn+separation,Math.min(last,band.right));
     for(const extra of [0,8,16,24]){
-      const below=pair(xn,xp,band.bottom+legendGap+Math.max(n.top,p.top)+extra,'below');
-      if(below)return below;
-      const above=pair(xn,xp,band.top-legendGap-Math.max(n.bottom,p.bottom)-extra,'above');
-      if(above)return above;
+      for(const dx of exactStockLane?[0,16,-16,32,-32,48,-48,64,-64,80,-80]:[0]){
+        const below=pair(xn+dx,xp+dx,band.bottom+legendGap+Math.max(n.top,p.top)+extra,'below');
+        if(below)return below;
+        const above=pair(xn+dx,xp+dx,band.top-legendGap-Math.max(n.bottom,p.bottom)-extra,'above');
+        if(above)return above;
+      }
     }
   }
   // An off-screen/extremely clipped manually panned scene can lack any complete two-label lane.
@@ -202,7 +207,7 @@ export function fitSingleSlitGridCaption(
 
 function drawSingleSlitCanvasLabels(
   ctx:CanvasRenderingContext2D,labels:readonly CanvasLabel[],band:LegendRect|undefined,scale:number,color:string,
-  v:Viewport,m:ReturnType<typeof createWorldMapper>,showProfile:boolean
+  v:Viewport,m:ReturnType<typeof createWorldMapper>,showProfile:boolean,exactStockLane=false
 ){
   ctx.save();
   ctx.textAlign='center';ctx.textBaseline='middle';
@@ -225,10 +230,10 @@ function drawSingleSlitCanvasLabels(
   const topPeers=caption?resolved.filter(l=>l!==caption&&l.y-l.height/2<tankBounds.top).map(ink):[];
   const fit=caption?fitSingleSlitGridCaption({x:caption.x,y:caption.y,ink:ink(caption)},tankBounds,v,[...topPeers,...external]):null;
   const drawn=fit?resolved.map(l=>l===caption?{...l,...fit}:l):resolved;
-  const peers=[...drawn.map(fromBox),...external,tankBounds];
+  const peers=[...drawn.map(exactStockLane?ink:fromBox),...external,tankBounds];
   if(showProfile)peers.push(physicalBox(profile));
   for(const label of drawn){ctx.font=label.font??defaultFont;ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);}
-  const layout=band?fitSingleSlitLegend(band,v,peers,scale,measureText):null;
+  const layout=band?fitSingleSlitLegend(band,v,peers,scale,measureText,exactStockLane):null;
   if(layout){
     ctx.font=layout.font;ctx.fillStyle=color;
     for(const label of layout.endpoints)ctx.fillText(label.text,label.x,label.y);
@@ -265,7 +270,8 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
       }
     }
   }
-  const measuredLabels=p.mode==='single-slit'||stockRefractionInk(p);
+  const stockDouble=stockDoubleSlitInk(p);
+  const measuredLabels=p.mode==='single-slit'||stockRefractionInk(p)||stockDouble;
   const growth=singleSlitWideInkGrowth(v,measuredLabels||!s.geometry.valid&&p.mode==='double-slit'?'single-slit':p.mode);
   const labels:CanvasLabel[]=[];
   // A numbered axis is a rigid coordinate reference, not a floating callout.
@@ -295,7 +301,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
         const unit=q.text==='y/m';
         // The measured peak already occupies the first in-box line. Keep the
         // unit above the profile only in the compact refraction readout.
-        const unitY=m.toY(profile.maxY)+(stockRefractionInk(p)&&s.screenAverageSamples>0?-9:11);
+        const unitY=m.toY(profile.maxY)+((stockRefractionInk(p)||stockDouble)&&s.screenAverageSamples>0?-9:11);
         compactProfileNotes.push({text:q.text,y:unit?unitY:a.y,unit});continue;
       }
       labels.push({id:measuredLabels&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
@@ -329,7 +335,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
     }
   }
   ctx.globalAlpha=1;
-  if(measuredLabels)drawSingleSlitCanvasLabels(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'));
+  if(measuredLabels)drawSingleSlitCanvasLabels(ctx,labels,singleSlitBand,scale,colors.muted,v,m,layers.has('screenProfile'),stockDouble);
   else resolveAndDrawLabels(ctx,labels,v.width,v.height);
   if(tickFont&&axisTicks.length){
     ctx.font=tickFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=colors.muted;

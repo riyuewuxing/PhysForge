@@ -1,0 +1,56 @@
+name: V4 W02 native stock double-slit wave motion, layers and UHD
+on:
+  push:
+    branches: ['cloud/v4-dot-w02-double-slit-motion']
+    paths: ['.github/workflows/v4-w02-double-slit-motion.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  w02-native-motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Validate shared stage types and every W02 solver test
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run simulations/wave-2d-ripple-fdtd
+      - name: Build the isolated exact Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Capture actual native frames after the physical receiver starts
+        run: |
+          node --check scripts/dot-w02-double-slit-native-motion.mjs
+          node scripts/dot-w02-double-slit-native-motion.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w02-double-slit-motion
+          path: artifacts/v4-w02-double-slit-motion/
+          if-no-files-found: warn
+          retention-days: 30
