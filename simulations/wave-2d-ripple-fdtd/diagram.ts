@@ -77,6 +77,9 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
   }
   return out;
 }
+function stockDoubleSlitInk(p:WaveFdtdParams):boolean{
+  return p.mode==='double-slit'&&p.waveSpeed===1&&p.wavelengthCells===10&&p.slitWidthCells===5&&p.slitSepCells===30&&p.amplitude===1;
+}
 function stockRefractionInk(p:WaveFdtdParams):boolean{
   return p.mode==='refraction-prism'&&p.waveSpeed===1&&p.refractiveIndexN===1.75&&p.wavelengthCells===11&&p.amplitude===1;
 }
@@ -265,7 +268,8 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
       }
     }
   }
-  const measuredLabels=p.mode==='single-slit'||stockRefractionInk(p);
+  const stockDouble=stockDoubleSlitInk(p);
+  const measuredLabels=p.mode==='single-slit'||stockRefractionInk(p)||stockDouble;
   const growth=singleSlitWideInkGrowth(v,measuredLabels||!s.geometry.valid&&p.mode==='double-slit'?'single-slit':p.mode);
   const labels:CanvasLabel[]=[];
   // A numbered axis is a rigid coordinate reference, not a floating callout.
@@ -295,7 +299,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
         const unit=q.text==='y/m';
         // The measured peak already occupies the first in-box line. Keep the
         // unit above the profile only in the compact refraction readout.
-        const unitY=m.toY(profile.maxY)+(stockRefractionInk(p)&&s.screenAverageSamples>0?-9:11);
+        const unitY=m.toY(profile.maxY)+((stockRefractionInk(p)||stockDouble)&&s.screenAverageSamples>0?-9:11);
         compactProfileNotes.push({text:q.text,y:unit?unitY:a.y,unit});continue;
       }
       labels.push({id:measuredLabels&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,

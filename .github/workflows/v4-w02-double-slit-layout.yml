@@ -41,21 +41,14 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Observe the actual stock first Story, UHD and finite Web receiver once
+      - name: Verify real legend clearance, trusted aperture control, file and native worksheet
         run: |
-          node --check scripts/dot-w02-double-slit-layout.mjs
-          node scripts/dot-w02-double-slit-layout.mjs
-      - name: Read actual disjoint late receiver intervals, not old early windows
-        if: success() || failure()
-        run: |
-          node --check scripts/dot-w02-double-slit-late-exact.mjs
-          node scripts/dot-w02-double-slit-late-exact.mjs
+          node --check scripts/dot-w02-double-slit-native-g.mjs
+          node scripts/dot-w02-double-slit-native-g.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-w02-double-slit-layout
-          path: |
-            artifacts/v4-w02-double-slit-layout/
-            artifacts/v4-w02-double-slit-late/
+          name: v4-w02-double-slit-native-g
+          path: artifacts/v4-w02-double-slit-native-g/
           if-no-files-found: warn
           retention-days: 30
