@@ -219,6 +219,8 @@ async function rangeCycle(p,r,offline){
  await state(.98,'initialPrecision',.01);near(r.initialPrecision.render.normalForceN,19.6,1e-8,'actual calibrated force remains');
  r.initialPrecision.capture=await cap(p,offline?'file-actual-098-control.png':'workbench-actual-098-control.png');
  await el.press('ArrowRight');await state(.99,'trustedRight',.01);
+ await el.press('ArrowRight');await state(1,'trustedCrossDecimal',.01);
+ await el.press('ArrowLeft');await state(.99,'trustedUndoDecimal',.01);
  await el.press('ArrowLeft');await state(.98,'trustedLeft',.01);
  if(!offline){await tid(p,'preset-select').selectOption('spring-recontact');await settle(p);await state(1.2,'unchangedRecontact',.1);
   await tid(p,'preset-select').selectOption(stock);await settle(p);}
