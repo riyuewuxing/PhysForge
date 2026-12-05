@@ -1,4 +1,4 @@
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, drawGlowVectorArrow, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, drawGlowVectorArrow, resolveAndDrawLabels, resolveLabelBoxes, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { gravityAssistPresets } from './presets.js';
 import {
   checkInvariants,
@@ -260,10 +260,12 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const direct=(viewport as typeof viewport & {directApparatusMarks?:boolean}).directApparatusMarks===true;
     const glyph=orbitEntityGlyphs(size,entityMark,m.len(.065),direct);
     const bodyRadius=glyph.body,probeRadius=glyph.probe;
+    const closePair=direct&&params.mode==='rendezvous'&&Math.hypot(body.x-craft.x,body.y-craft.y)<bodyRadius+probeRadius+12*entityMark;
     ctx.fillStyle=params.mode==='rendezvous'?targetColor:(paper?'#b45309':'#f59e0b');
     ctx.beginPath();ctx.arc(body.x,body.y,bodyRadius,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle=traceColor;ctx.fillStyle=paper?'#e0f2fe':'#0d1a2b';ctx.lineWidth=weight;
-    ctx.beginPath();ctx.arc(craft.x,craft.y,probeRadius,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.beginPath();ctx.arc(craft.x,craft.y,probeRadius,0,Math.PI*2);if(!closePair)ctx.fill();ctx.stroke();
+    if(closePair){ctx.fillStyle=traceColor;ctx.beginPath();ctx.arc(craft.x,craft.y,Math.max(1.5,2*entityMark),0,Math.PI*2);ctx.fill();}
 
     // All velocity arrows use the same normalized display interval, rather
     // than normalizing each vector to the same screen length.
@@ -283,12 +285,12 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const entityClearance=entityMark>1?Math.max(clearance,entitySize*1.4):clearance;
     const central=m.toScreen(0,0),dx=body.x-central.x,dy=body.y-central.y;
     const orbitRadius=Math.hypot(dx,dy);
-    const bodyCaption=storyOrbitClearance&&orbitRadius>0?
+    const bodyCaption=closePair?{x:body.x-48*entityMark,y:body.y-25*entityMark}:storyOrbitClearance&&orbitRadius>0?
       {x:body.x+(bodyRadius+entityClearance+8)*dx/orbitRadius,y:body.y+(bodyRadius+entityClearance+8)*dy/orbitRadius}:
       {x:body.x,y:body.y-bodyRadius-entityClearance*.6};
     labels.push(
-      {id:'body',x:bodyCaption.x,y:bodyCaption.y,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:ink,font:entityFont},
-      {id:'craft',x:craft.x,y:craft.y+probeRadius+entityClearance*.6,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font:entityFont}
+      {id:'body',x:bodyCaption.x,y:bodyCaption.y,text:params.mode==='rendezvous'?'目标舱':'行星（符号）',color:closePair?targetColor:ink,font:entityFont},
+      {id:'craft',x:closePair?craft.x+48*entityMark:craft.x,y:closePair?craft.y+25*entityMark:craft.y+probeRadius+entityClearance*.6,text:params.mode==='rendezvous'?'追踪舱':'探测器',color:traceColor,font:entityFont}
     );
     // Headers are screen anchors, not world-space data.
     const title=params.mode==='rendezvous'?'中心体惯性系 · 归一化相位比较（非对接）':relative?'行星平移系 · 局部二体近似':'局部惯性系 · 匀速平移行星、忽略太阳引力';
@@ -299,7 +301,28 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const width=Math.max(120,(safe?safe.right-safe.left:viewport.width)-24);
     ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+size,width);
     ctx.fillStyle=muted;ctx.font=font;ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,mid,top+size*2.3,width);
-    resolveAndDrawLabels(ctx,labels.map(label=>({...label,height:Math.max(22,Math.ceil((label.font===entityFont&&entityMark>1?entitySize:size)*1.25))})),viewport.width,viewport.height,obstacles);ctx.restore();
+    const measured=labels.map(label=>({...label,height:Math.max(22,Math.ceil((label.font===entityFont&&entityMark>1?entitySize:size)*1.25))}));
+    if(closePair){
+      // Resolve the final caption boxes first. Leaders connect the resolved
+      // labels to the actual object centers, not to offset/fictitious orbits.
+      const boxes=resolveLabelBoxes(measured,(text,font)=>{ctx.font=font??entityFont;return ctx.measureText(text).width;},viewport.width,viewport.height,obstacles);
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const box of boxes){
+        if(box.id==='body'||box.id==='craft'){
+          const anchor=box.id==='body'?body:craft,radius=box.id==='body'?bodyRadius:probeRadius;
+          const dx=box.x-anchor.x,dy=box.y-anchor.y,d=Math.hypot(dx,dy);
+          if(d>radius+4){
+            const ex=Math.max(box.x-box.width/2,Math.min(box.x+box.width/2,anchor.x));
+            const ey=Math.max(box.y-box.height/2,Math.min(box.y+box.height/2,anchor.y));
+            ctx.strokeStyle=box.color;ctx.lineWidth=1.25*entityMark;ctx.beginPath();
+            ctx.moveTo(anchor.x+dx/d*radius,anchor.y+dy/d*radius);ctx.lineTo(ex,ey);ctx.stroke();
+          }
+        }
+        ctx.font=box.font??entityFont;ctx.fillStyle=box.color;ctx.fillText(box.text,box.x,box.y);
+      }
+      ctx.restore();
+    }else resolveAndDrawLabels(ctx,measured,viewport.width,viewport.height,obstacles);
+    ctx.restore();
   },
   formatFormulas: (state, params) => params.mode==='gravity-assist'?[
     {id:'slingshot-rendezvous',label:'局部二体近似 · 参考系速度变换',latex:'\\mathbf{v}_{\\rm local}=\\mathbf{V}_{p}+\\mathbf{v}_{\\rm rel}',substitutedLatex:'\\Delta K_{\\rm local}='+ (state.helioEnergyCurrent-state.helioEnergyInitial).toFixed(4)},

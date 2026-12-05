@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pendulumCardWorld, pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
-import { fitPendulumPresentation, fitPendulumDirect, pendulumDirectBounds } from './pendulumPresentation.js';
+import { fitPendulumPresentation, fitPendulumDirect, pendulumDirectBounds, measuredPendulumLane } from './pendulumPresentation.js';
 import { getPixelsPerMeter } from './ViewportController.js';
 
 describe('M11 classroom camera',()=>{
@@ -40,4 +40,20 @@ it('uses the free-release energy bound and never truncates the driven rotation e
   expect(fit!.contentBounds.right).toBeLessThanOrEqual(750+1e-6);
  }
  expect(pendulumDirectBounds(1,'pendulum-compare',2).maxX).toBeLessThan(pendulumTeachingBounds(1,'pendulum-compare').maxX);
+});
+
+it('fits below a tall portrait formula card without ignoring its actual rectangle',()=>{
+ const os=[{role:'title' as const,rect:{left:68,right:202,top:24,bottom:76}},
+  {role:'panel' as const,rect:{left:217,right:366,top:24,bottom:452}},
+  {role:'dock' as const,rect:{left:40,right:349,top:752,bottom:820}}];
+ const safe=measuredPendulumLane(390,844,os,true);
+ expect(safe.left).toBeCloseTo(13.65);expect(safe.right).toBeCloseTo(376.35);
+ expect(safe.top).toBeCloseTo(465.65);expect(safe.bottom).toBeCloseTo(738.35);
+ for(const mode of ['pendulum-compare','damped-free','forced-resonance']){
+  const fit=fitPendulumDirect({width:390,height:844,dpr:2,scale:1,offsetX:0,offsetY:0},1,mode,45,safe)!;
+  expect(fit).not.toBeNull();expect(fit.contentBounds.top).toBeGreaterThanOrEqual(safe.top-1e-6);
+  expect(fit.contentBounds.right).toBeLessThanOrEqual(safe.right+1e-6);
+ }
+ expect(measuredPendulumLane(390,844,os,false).right).toBeLessThan(220);
+ expect(measuredPendulumLane(390,844,os.map(o=>o.role==='panel'?{...o,rect:{...o.rect,bottom:650}}:o),true).right).toBeLessThan(220);
 });

@@ -1,6 +1,7 @@
 import { classroomMarkScale, type Viewport } from '@physforge/sim-sdk';
 import { PENDULUM_CARD, pendulumTeachingBounds, pendulumCardWorld } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
 import { fitAtomicCamera, type AtomicCameraSafeRect } from './atomicCamera.js';
+import { measuredDiagramLane, measuredFiniteDiagramLane, intersectingLaneObstacles, type LaneObstacle } from './measuredDiagramLane.js';
 
 export function fitPendulumPresentation(viewport:Viewport,length:number,mode:string,safe:AtomicCameraSafeRect) {
   if(!Number.isFinite(length)||length<.4||length>3||safe.right-safe.left<280||safe.bottom-safe.top<240)return null;
@@ -48,4 +49,16 @@ export function fitPendulumDirect(viewport:Viewport,length:number,mode:string,an
     [{x:0,y:0,leftPx:-117*mark,rightPx:117*mark,topPx:-40*mark,bottomPx:10*mark},
      {x:Math.max(0,length*Math.sin(Math.abs(angleDeg)*Math.PI/180)),y:-length*Math.cos(angleDeg*Math.PI/180),
        leftPx:-18*mark,rightPx:72*mark,topPx:-18*mark,bottomPx:18*mark}],safe);
+}
+
+/** A tall top-right card in portrait can leave a wider, usable rectangle
+ * below it. Choose that real lane only if the ordinary side lane cannot fit
+ * the M11 minimum. All other models and authored cameras stay unchanged. */
+export function measuredPendulumLane(w:number,h:number,os:readonly LaneObstacle[],presentation:boolean){
+  const side=measuredFiniteDiagramLane(w,h,os,presentation);
+  if(!presentation||w>=h||side.right-side.left>=220)return side;
+  const visible=intersectingLaneObstacles(w,h,os),edge=Math.max(12,Math.min(w,h)*.035);
+  const headerBottom=Math.max(edge,...visible.filter(o=>o.role==='title').map(o=>o.rect.bottom));
+  const below=measuredDiagramLane(w,h,visible.map(o=>o.role==='panel'&&o.rect.top<=headerBottom+edge?{...o,role:'title' as const}:o));
+  return below.right-below.left>=220&&below.bottom-below.top>=160?below:side;
 }

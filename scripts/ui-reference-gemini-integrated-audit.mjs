@@ -331,6 +331,13 @@ function verifyMeasuredLane(frame, model, automatic=true) {
 }
 
 // Exact model-specific rendered snapshots, not a sleep or UI timer proxy.
+function verifyPendulumFraming(frame){
+  const d=JSON.parse(frame.geom.dataset.pendulumFraming??'null');assert.ok(d&&d.automatic&&Number.isFinite(d.scale)&&d.scale>0,'M11 automatic direct pose absent');
+  const {bounds:b,lane:l}=d;
+  assert.ok(l.right-l.left>=220&&l.bottom-l.top>=160,'M11 lane cannot contain required teaching rig');
+  assert.ok(b.left>=l.left-1&&b.right<=l.right+1&&b.top>=l.top-1&&b.bottom<=l.bottom+1,JSON.stringify(d));
+  return d;
+}
 function verifyFiniteFraming(frame,key,automatic=true){
   const d=JSON.parse(frame.geom.dataset[key]??'null');
   assert.ok(d&&d.scale>0&&Number.isFinite(d.scale),'finite framing absent: '+key);
@@ -436,7 +443,7 @@ try {
           const batchA=Boolean(mod.snapshot);
           if(batchA){
             row.batchAStudio=batchAFrame(row.frames.studio,mod);
-            if(mod.code==='M11')row.pendulumStudio=JSON.parse(row.frames.studio.geom.dataset.pendulumFraming??'null');
+            if(mod.code==='M11')row.pendulumStudio=verifyPendulumFraming(row.frames.studio);
             if(mod.code==='N03')row.nuclearStudio=verifyFiniteFraming(row.frames.studio,'nuclearFraming');
             if(mod.code==='S02')row.deviceStudio=verifyFiniteFraming(row.frames.studio,'deviceFraming');
             assert.equal(row.batchAStudio.time,0,'selected preset is not at initial time');
@@ -507,7 +514,7 @@ try {
               }
               if(batchA){
                 row.batchAFullscreen=batchAFrame(row.frames.fullscreen,mod);
-                if(mod.code==='M11')row.pendulumFull=JSON.parse(row.frames.fullscreen.geom.dataset.pendulumFraming??'null');
+                if(mod.code==='M11')row.pendulumFull=verifyPendulumFraming(row.frames.fullscreen);
                 if(mod.code==='N03')row.nuclearFull=verifyFiniteFraming(row.frames.fullscreen,'nuclearFraming');
                 if(mod.code==='S02')row.deviceFull=verifyFiniteFraming(row.frames.fullscreen,'deviceFraming');
                 assert.equal(row.batchAFullscreen.time,row.batchAStudio.time,'fullscreen reset physical/demo clock');
@@ -517,7 +524,7 @@ try {
                 await batchAPlay(page,row,mod);
                 row.frames.fullscreenLate=await captureFrame(page,`${basePrefix}__fullscreen_late`,vp.theme);
                 row.batchALate=batchAFrame(row.frames.fullscreenLate,mod);
-                if(mod.code==='M11')row.pendulumLate=JSON.parse(row.frames.fullscreenLate.geom.dataset.pendulumFraming??'null');
+                if(mod.code==='M11')row.pendulumLate=verifyPendulumFraming(row.frames.fullscreenLate);
                 if(mod.code==='N03')row.nuclearLate=verifyFiniteFraming(row.frames.fullscreenLate,'nuclearFraming');
                 if(mod.code==='S02')row.deviceLate=verifyFiniteFraming(row.frames.fullscreenLate,'deviceFraming');
                 assert.ok(row.batchALate.time>row.batchAFullscreen.time,'rendered clock did not advance');
