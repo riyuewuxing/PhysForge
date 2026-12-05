@@ -1,4 +1,4 @@
-import {createWorldMapper,resolveAndDrawLabels,drawAnchoredDiagramText,drawGlowVectorArrow,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type LabelObstacle,type Viewport} from '@physforge/sim-sdk';
+import {createWorldMapper,resolveAndDrawLabels,anchoredDiagramTextLayout,drawAnchoredDiagramText,drawGlowVectorArrow,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type LabelObstacle,type Viewport} from '@physforge/sim-sdk';
 import {computeWaveSpeed,computeObservables,evaluateInterferenceAtPoint,evaluateStandingWave,evaluateTransverseWave,standingSpatialFactor,type WaveCouplingParams,type WaveCouplingState} from './engine.js';
 type Point={x:number;y:number};
 export type WaveBounds={minX:number;minY:number;maxX:number;maxY:number};
@@ -236,6 +236,11 @@ function fileSlopePaintLanes(ctx:CanvasRenderingContext2D,p:WaveCouplingParams,m
   return lanes;
 }
 
+function isStockCausalStartup(p:WaveCouplingParams){
+  return p.mode==='transverse'&&p.direction==='right'&&p.causalFront&&p.amplitude===.65
+    &&p.frequency===1&&p.wavelength===2&&p.probeX===2.6;
+}
+
 export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingState,p:WaveCouplingParams,v:Viewport,layers:ReadonlySet<string>){
   const m=createWorldMapper(v),paper=v.theme==='projector',colors:Record<Tone,string>=paper?{axis:'#64748b',ink:'#0f172a',muted:'#475569',wave:'#0369a1',ghost:'#a16207',probe:'#be185d',velocity:'#047857',source:'#92400e',node:'#be123c',antinode:'#047857',front:'#b45309'}:{axis:'#52677f',ink:'#e2e8f0',muted:'#9aadc3',wave:'#67e8f9',ghost:'#fbbf24',probe:'#f472b6',velocity:'#4ade80',source:'#f8cc87',node:'#fda4af',antinode:'#86efac',front:'#fbbf24'};
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
@@ -248,6 +253,10 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
     }
   }
   const labels:CanvasLabel[]=[];
+  // The probe title is painted in an authored anchored slot, outside the
+  // movable-label list. Reserve that real ink only for the causal stock
+  // lesson, so the front caption cannot be bounced into the probe title.
+  const causalTitleObstacles:LabelObstacle[]|undefined=isStockCausalStartup(p)?[]:undefined;
   const slope=p.mode==='transverse'?(v as W01PresentationViewport).w01SlopePresentation:undefined;
   const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):1;
   const scaled=(px:number)=>Math.round(px*factor*100)/100;
@@ -257,7 +266,23 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
     ctx.globalAlpha=p.mode==='interference'&&tone==='wave'?.27:tone==='muted'?.8:1;
     ctx.shadowBlur=!paper&&(tone==='wave'||tone==='probe')?4:0;ctx.shadowColor=color;
     if(q.kind==='text'){
-      if(slot!==undefined){ctx.globalAlpha=1;ctx.shadowBlur=0;drawAnchoredDiagramText(ctx,m,q,{widthWorld:slot,fontPx:scaled(tone==='probe'?12:11)},color);continue;}
+      if(slot!==undefined){
+        ctx.globalAlpha=1;ctx.shadowBlur=0;
+        const style={widthWorld:slot,fontPx:scaled(tone==='probe'?12:11)};
+        if(causalTitleObstacles&&tone==='probe'&&q.text.startsWith('探针 P(')){
+          const title=anchoredDiagramTextLayout(m,q,style);
+          ctx.save();ctx.font=title.font;ctx.textAlign=title.align;ctx.textBaseline='middle';
+          const ink=ctx.measureText(title.text);ctx.restore();
+          const shrink=Math.min(1,title.maxWidth/Math.max(1,ink.width));
+          causalTitleObstacles.push({
+            x:title.x+(ink.actualBoundingBoxRight-ink.actualBoundingBoxLeft)*.5*shrink,
+            y:title.y+(ink.actualBoundingBoxDescent-ink.actualBoundingBoxAscent)*.5,
+            width:Math.max(ink.width,ink.actualBoundingBoxLeft+ink.actualBoundingBoxRight)*shrink+10,
+            height:ink.actualBoundingBoxAscent+ink.actualBoundingBoxDescent+10
+          });
+        }
+        drawAnchoredDiagramText(ctx,m,q,style,color);continue;
+      }
       const a=m.toScreen(q.x,q.y),px=tone==='ink'?scaled(13):scaled(slope?12:11);
       const font=(tone==='ink'?'bold ':'')+px+'px system-ui';
       ctx.font=font;const w=ctx.measureText(q.text).width;
@@ -292,5 +317,5 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
     else if(q.kind==='polyline'||q.kind==='trajectory'){if(q.points.length<2)continue;ctx.setLineDash(q.dashed?[5,4]:[]);const a=m.toScreen(q.points[0]!.x,q.points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const b of q.points.slice(1)){const t=m.toScreen(b.x,b.y);ctx.lineTo(t.x,t.y);}ctx.stroke();ctx.setLineDash([]);}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));}
   }
-  ctx.globalAlpha=1;ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,slope?lanes?.safe:undefined);ctx.restore();
+  ctx.globalAlpha=1;ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,slope?lanes?.safe:causalTitleObstacles);ctx.restore();
 }
