@@ -162,7 +162,9 @@ const LazyThreeStage = React.lazy(() =>
 
 // Match the local classroom mark size for the audited model handles.
 // World positions and drag-to-parameter transforms remain unchanged.
-function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):number {
+function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>,handleId?:string):number {
+  // N03 half-life control is a screen-space semantic marker, not a world length.
+  if(modelId==='modern-nuclear-recoil-decay'&&handleId==='half-life-slider')return Math.max(1,Math.min(2.5,vp.width/1000,vp.height/600));
   if(modelId==='mech-conical-turntable')return turntableHandleScale(vp.width,vp.height);
   return modelId==='mech-vertical-circular'||modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }
@@ -1018,8 +1020,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const key=JSON.stringify(['N03',pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,nuclearStockStory?nuclearBeat?.id:null,...[safe.left,safe.right,safe.top,safe.bottom].map(Math.round)]);
       if(key!==workbenchFitKeyRef.current){
         const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[];
-        const hm=classroomHandleMark(p.meta.id,v);ctx.save();ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
+        ctx.save();
         const content=handles.flatMap(h=>{
+          const hm=classroomHandleMark(p.meta.id,v,h.id);ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
           const w=ctx.measureText(h.label).width;
           if(h.id==='half-life-slider'){
             // Fit the whole rail, including captions on either side of its midpoint.
@@ -3041,9 +3044,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // V2 画布直操手柄渲染
       if (!masked && v2.getControlHandles) {
         const handles = v2.getControlHandles(drawState, pm);
-        const hm=classroomHandleMark(p.meta.id,vp);
         ctx.save();
         for (const h of handles) {
+          const hm=classroomHandleMark(p.meta.id,vp,h.id);
           const sPos = worldToScreen(h.position.x, h.position.y, vp);
           const hovered = h.id === hoveredHandleIdRef.current;
           const showHandle = h.showWhenIdle !== false || hovered;
@@ -3155,7 +3158,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           );
           if (showHandle && hovered) {
             const labelWidth = inboardCaption?.hover.width ?? (ctx.measureText(h.label).width + 14*hm);
-            const preferredLabelX = sonicStockProbe ? sPos.x - labelWidth - 14*hm : labelOutsideLeft ? sPos.x - labelWidth - 14 : sPos.x + 14*hm;
+            const preferredLabelX = sonicStockProbe ? sPos.x - labelWidth - 14*hm : labelOutsideLeft ? sPos.x - labelWidth - (halfLifeControl?14*hm:14) : sPos.x + 14*hm;
             const labelX = inboardCaption?.hover.left ?? Math.max(6*hm, Math.min(vp.width - labelWidth - 6*hm, preferredLabelX));
             const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? (atwoodMassText ?? inclineMassText)?.massHoverHeight ?? 22*hm;
             const labelCenterY = halfLifeControl ? Math.max(labelHeight/2+6,Math.min(vp.height-labelHeight/2-6,sPos.y)) : inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
@@ -3203,7 +3206,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ? Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+angleClearance+textWidth<vp.width-6?sPos.x+angleClearance:sPos.x-angleClearance-textWidth))
               : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
-              labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10*hm;
+              labelOutsideLeft ? Math.max(6, sPos.x - (halfLifeControl?10*hm:10) - textWidth) : sPos.x + 10*hm;
             const labelY = lengthCaption?lengthCaption.y:inductionForceReadout
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
               : axisHandleLabel
@@ -4443,7 +4446,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 const handles = v2.getControlHandles(state, latestRef.current.params);
                 for (const h of handles) {
                   const hs = worldToScreen(h.position.x, h.position.y, effectiveVp);
-                  if (Math.hypot(hs.x - sx, hs.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp)) {
+                  if (Math.hypot(hs.x - sx, hs.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp,h.id)) {
                     canvas.setPointerCapture?.(e.pointerId);
                     dragModeRef.current = { kind: 'handle', handle: h };
                     hoveredHandleIdRef.current = h.id;
@@ -4511,7 +4514,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   nearestId = v2.getControlHandles(state, latestRef.current.params)
                     .find((handle) => {
                       const handleScreen = worldToScreen(handle.position.x, handle.position.y, effectiveVp);
-                      return Math.hypot(handleScreen.x - sx, handleScreen.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp);
+                      return Math.hypot(handleScreen.x - sx, handleScreen.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp,handle.id);
                     })?.id ?? null;
                 }
                 if (nearestId !== hoveredHandleIdRef.current) {
