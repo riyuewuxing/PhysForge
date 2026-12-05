@@ -56,6 +56,7 @@ const exactAuditPaths=new Set([
   '.github/workflows/v4-cl1-integrated-offline.yml',
   '.github/workflows/v4-cl1-x02-t02-evidence.yml',
   'scripts/requalification-cl1-integrated-evidence.mjs',
+  'scripts/requalification-cl1-integrated-offline.mjs',
   'scripts/requalification-cl1-x02-t02-evidence.mjs',
   'scripts/requalification-cl1-readback.py'
 ]);
