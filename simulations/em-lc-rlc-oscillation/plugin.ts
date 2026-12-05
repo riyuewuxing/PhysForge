@@ -168,7 +168,8 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
     label(.53,cy+.30,'X_L='+ref.xl.toFixed(2),'magnetic');label(.53,cy-.32,'X_C='+ref.xc.toFixed(2),'negative');
     label(2.14,cy+.24,'R='+R.toFixed(2)+' Ω','wire');
     label(2.14,cy-.23,'|Z|='+ref.zMag.toFixed(3)+' Ω','electric');
-    label(1.55,-.91,ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold');
+    // Reserve the exact stock reference caption above the independent energy ledger.
+    label(1.55,-.91,ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold',series?2.72:undefined);
   }
   if(driven){
     line(rail.left,rail.y,rail.right,rail.y,'gold');
@@ -231,7 +232,7 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
       if(q.kind==='text'){
         const a=m.toScreen(q.x,q.y);
         if(slot!==undefined){
-          const fontPx=11+markBoost;
+          const fontPx=(isSeriesResonanceClassroom(p)&&q.text.startsWith('参考 Iₘ=')?12:11)+markBoost;
           ctx.font=fontPx+'px sans-serif';
           reserved.push({...a,width:Math.min(ctx.measureText(q.text).width,m.len(slot)-3)+6,height:fontPx+5});
           anchored.push({q,slot,color,fontPx});
