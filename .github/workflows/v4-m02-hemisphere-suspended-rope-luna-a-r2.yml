@@ -1,0 +1,86 @@
+name: V4 M02 suspended hemisphere formula and exact printed annotations
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m02-hemisphere-suspended-rope']
+    paths: ['.github/workflows/v4-m02-hemisphere-suspended-rope-luna-a-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m02-sphere-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m02-hemisphere-native-r1
+          path: sphere-native-r1
+          run-id: '47456469831'
+          github-token: ${{ github.token }}
+      - name: Native model-local tests and byte-exact SVG negative controls
+        run: |
+          model=simulations/mech-dynamic-equilibrium
+          old="$model/v4SphereProofOriginal.ts"
+          probe="$model/v4SphereProofOriginal.test.ts"
+          trap 'rm -f "$old" "$probe"' EXIT
+          git show 271b710b4655acd21cfe0151ff9247923cd28cad:$model/plugin.ts > "$old"
+          cat > "$probe" <<'EOF'
+          import { expect, it } from 'vitest';
+          import { renderDiagramToSvg } from '@physforge/export-studio';
+          import before from './v4SphereProofOriginal.js';
+          import after from './plugin.js';
+          import { createInitialState, type EquilibriumParams } from './engine.js';
+          import { equilibriumPresets } from './presets.js';
+          it('keeps each of the other five worksheet SVG strings and formulas byte-exact', () => {
+            const options={ monochrome:true, showForceLabels:true,showTrajectory:true,showVelocityVectors:true };
+            const ids=[];
+            for(const preset of equilibriumPresets) {
+              if(preset.id==='hemisphere-suspended-rope')continue;
+              ids.push(preset.id);
+              const p=preset.params as EquilibriumParams, s=createInitialState(p);
+              expect(renderDiagramToSvg(after.exportDiagramIR!(s,p,options))).toBe(renderDiagramToSvg(before.exportDiagramIR!(s,p,options)));
+              expect(after.formatFormulas?.(s,p)).toEqual(before.formatFormulas?.(s,p));
+            }
+            expect(ids).toHaveLength(5);
+          });
+          EOF
+          pnpm exec vitest run "$model/hemisphereClassroomRange.test.ts" "$probe"
+      - name: Build only isolated Pages dist, no deployment
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: One classroom preset, genuine action and native static originals
+        run: |
+          node --check scripts/dot-m02-hemisphere-annotation-svg-r2.mjs
+          node scripts/dot-m02-hemisphere-annotation-svg-r2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m02-hemisphere-native-r2
+          path: artifacts/v4-m02-hemisphere-native-r2/
+          if-no-files-found: warn
+          retention-days: 30
