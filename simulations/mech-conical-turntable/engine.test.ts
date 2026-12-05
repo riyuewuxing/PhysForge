@@ -28,11 +28,12 @@ describe('M07 mech-conical-turntable verification', () => {
     const dualState=createInitialState(dualParams);
     const dualFormulas=mechConicalTurntablePlugin.formatFormulas?.(dualState,dualParams)??[];
     const feasibility=dualFormulas.find(formula=>formula.id==='static-feasibility')?.latex??'';
+    expect(feasibility).toContain('T\\ge0');
     const threshold=dualFormulas.find(formula=>formula.id==='critical-omegas')?.latex??'';
-    expect(feasibility).toContain('Q_A-F_A');
-    expect(feasibility).toContain('Q_B-F_B');
-    expect(feasibility).toContain('Q_A+F_A');
-    expect(feasibility).toContain('Q_B+F_B');
+    expect(feasibility).toContain('T\\ge Q_A-F_A');
+    expect(feasibility).toContain('T\\ge Q_B-F_B');
+    expect(feasibility).toContain('T\\le Q_A+F_A');
+    expect(feasibility).toContain('T\\le Q_B+F_B');
     expect(threshold).toContain('r_D=\\frac{|D|}{m_A+m_B}');
     expect(threshold).toContain('\\omega_3=\\sqrt{\\frac{\\mu g}{r_D}}');
   });
