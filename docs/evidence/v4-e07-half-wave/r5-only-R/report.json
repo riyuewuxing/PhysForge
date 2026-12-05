@@ -1,0 +1,151 @@
+{
+  "source": "ad7a0e90c4ad4cd8b0eb35be38a7d44e17f71b6c",
+  "model": "em-ac-generator-rms",
+  "preset": "half-wave-rectifier-rms",
+  "status": "EXACT_REUSED_DIST_REAL_R_CONTROL_NOT_STRICT",
+  "raw": {
+    "01-real-R10-open-advanced-slider.png": {
+      "bytes": 452513,
+      "sha256": "75379abf8bcc2ddee8d66b0ee38f622399262d97a66a3080764488add0bc84a9"
+    },
+    "02-real-pointer-R12-fresh-experiment.png": {
+      "bytes": 446535,
+      "sha256": "f0a00aad89a2a99ee4466cac19897d5119f7bb05574445a731a084a9bb05f6fc"
+    },
+    "03-actual-R12-positive-readouts.png": {
+      "bytes": 455200,
+      "sha256": "6e1a632795f7576e7358f13a5c6f2ddf578a14651b174a6c1ff3a658cc29d28b"
+    }
+  },
+  "errors": [],
+  "external": [],
+  "build": {
+    "source": "f6b3ff6501e1698f9e846bb5d4835f8e253a131c",
+    "harness": "c0a5fda7555b86ab7ff0c46239afa25b152dd804",
+    "run": "47455623019",
+    "files": 646,
+    "indexSha256": "921fd71d58927fc0127073e280e52e937a34ce6a0d800cce23ea5110afb58abe",
+    "distSha256": "755c88e734418631fdeb2b65f362f01d0bba4582d5a0c6d35ae648c07fd48e2b"
+  },
+  "before": {
+    "base": {
+      "t": 0.049999999999999996,
+      "waveform": "half-wave",
+      "freqHz": 2,
+      "dutyCycleD": 0.5,
+      "loadR": 10,
+      "fluxWb": 0.08090169943749476,
+      "fluxLinkageWbTurn": 0.8090169943749476,
+      "sourceEmfV": 7.386327321961827,
+      "uInstV": 7.386327321961827,
+      "uRmsV": 6.283185307179585,
+      "uPeakV": 12.566370614359172,
+      "loadPeakAbsV": 12.566370614359172,
+      "currentA": 0.7386327321961826,
+      "pInstW": 5.455783130715977,
+      "pAvgW": 3.947841760435742,
+      "jouleHeatJ": 0.0960009595694187,
+      "referencePhase": 0.09999999999999999
+    },
+    "control": {
+      "before": 10,
+      "min": 2,
+      "max": 30,
+      "step": 2,
+      "opened": true,
+      "hit": true,
+      "rect": [
+        1022,
+        459.625,
+        220,
+        44
+      ],
+      "x": 1100.5714285714287,
+      "y": 481.625
+    },
+    "original": "01-real-R10-open-advanced-slider.png"
+  },
+  "changed": {
+    "val": "12",
+    "visible": "12.0 Ω",
+    "atOnce": {
+      "t": 0,
+      "waveform": "half-wave",
+      "freqHz": 2,
+      "dutyCycleD": 0.5,
+      "loadR": 12,
+      "fluxWb": 0.1,
+      "fluxLinkageWbTurn": 1,
+      "sourceEmfV": 0,
+      "uInstV": 0,
+      "uRmsV": 6.283185307179585,
+      "uPeakV": 12.566370614359172,
+      "loadPeakAbsV": 12.566370614359172,
+      "currentA": 0,
+      "pInstW": 0,
+      "pAvgW": 3.2898681336964515,
+      "jouleHeatJ": 0,
+      "referencePhase": 0
+    },
+    "events": [
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "val": "10",
+        "x": 1100.5714111328125,
+        "y": 481.625
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "val": "12",
+        "x": null,
+        "y": null
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "val": "12",
+        "x": 1100.5714111328125,
+        "y": 481.625
+      },
+      {
+        "type": "change",
+        "trusted": true,
+        "val": "12",
+        "x": null,
+        "y": null
+      }
+    ],
+    "original": "02-real-pointer-R12-fresh-experiment.png"
+  },
+  "after": {
+    "later": {
+      "t": 0.11666666666666665,
+      "waveform": "half-wave",
+      "freqHz": 2,
+      "dutyCycleD": 0.5,
+      "loadR": 12,
+      "fluxWb": 0.010452846326765368,
+      "fluxLinkageWbTurn": 0.10452846326765368,
+      "sourceEmfV": 12.497530721292657,
+      "uInstV": 12.497530721292657,
+      "uRmsV": 6.283185307179585,
+      "uPeakV": 12.566370614359172,
+      "loadPeakAbsV": 12.566370614359172,
+      "currentA": 1.0414608934410547,
+      "pInstW": 13.01568951080448,
+      "pAvgW": 3.2898681336964515,
+      "jouleHeatJ": 0.71320474449013,
+      "referencePhase": 0.2333333333333333
+    },
+    "labels": {
+      "uInstV": "12.498 V",
+      "uRmsV": "6.283 V",
+      "currentA": "1.041 A",
+      "pInstW": "13.016 W",
+      "pAvgW": "3.290 W"
+    },
+    "original": "03-actual-R12-positive-readouts.png"
+  }
+}
