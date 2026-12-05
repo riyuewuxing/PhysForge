@@ -1505,3 +1505,23 @@ input[type="range"].pf-slider::-moz-range-thumb {
     font-size:14px;
   }
 }
+
+/* Separate mathematical hierarchy from numerical telemetry. The former
+   remains projection-sized; the latter uses its own readable reference unit
+   so every original expression can be visible at once. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="mech-shm-resonance"] [data-testid="fullscreen-formula"] .pf-katex-row .katex {
+    font-size:calc(24 * var(--pf-ref-unit));
+  }
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="mech-shm-resonance"] [data-testid="fullscreen-formula"] [data-testid="stage-formula-values"] .pf-katex-row .katex {
+    font-size:calc(18 * var(--pf-ref-unit));
+  }
+}
+[data-model-id="stse-em-devices-suite"] .pf-live-formula-markup .katex {
+  white-space:normal;
+}
+@media (orientation:portrait) {
+  [data-model-id="stse-em-devices-suite"][data-app-mode="stage"] [data-testid="fullscreen-formula"] .pf-live-formula-markup .katex {
+    font-size:16px;
+  }
+}
