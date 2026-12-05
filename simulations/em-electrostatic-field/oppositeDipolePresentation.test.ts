@@ -31,10 +31,31 @@ describe('E01 opposite-charge source presentation',()=>{
     expect(handles[1]?.onDrag({x:1.5,y:-.3})).toEqual({x2:1.5});
   });
 
-  it('retains the default idle control style on the same-sign negative control',()=>{
-    const p=parameters('equal-same-sign-charges'),handles=control(p);
+  it('retains the default idle control style on a non-stock equal positive pair',()=>{
+    const p={...parameters('equal-same-sign-charges'),q1MicroC:2,q2MicroC:2},handles=control(p);
     expect(handles).toHaveLength(2);
     expect(handles.every(h=>h.showWhenIdle===undefined)).toBe(true);
+  });
+
+  it('keeps both equal-stock signs visible and preserves actual independent drag anchors',()=>{
+    const p=parameters('equal-same-sign-charges'),handles=control(p);
+    expect(handles.map(h=>[h.id,h.position,h.showWhenIdle])).toEqual([
+      ['q1-pos',{x:-1.2,y:0},false],['q2-pos',{x:1.2,y:0},false]
+    ]);
+    expect(handles[0]?.onDrag({x:-1.5,y:.4})).toEqual({x1:-1.5});
+    expect(handles[1]?.onDrag({x:1.6,y:-.3})).toEqual({x2:1.6});
+    expect(control({...p,x1:-1.5})[0]?.showWhenIdle).toBe(false);
+  });
+  it('puts two explicitly positive equal-stock print marks above the true sources',()=>{
+    const p=parameters('equal-same-sign-charges'),ir=worksheet(p);
+    const marks=ir.primitives.filter(x=>x.kind==='mathLabel');
+    expect(marks.map(x=>[x.x,x.text,x.fontSize])).toEqual([[-1.2,'+3 μC',14],[1.2,'+3 μC',14]]);
+    expect(marks.every(x=>x.y>ir.viewBox.maxY)).toBe(true);
+    expect(ir.primitives.slice(0,2)).toEqual([
+      {kind:'circle',cx:-1.2,cy:0,r:.10},{kind:'circle',cx:1.2,cy:0,r:.10}
+    ]);
+    const moved=worksheet({...p,x1:-1.5});
+    expect(moved.primitives.filter(x=>x.kind==='mathLabel').map(x=>[x.x,x.text])).toEqual([[-1.5,'+3 μC'],[1.2,'+3 μC']]);
   });
 
   it('puts the signed stock print values above the field without moving their source columns',()=>{
@@ -52,7 +73,7 @@ describe('E01 opposite-charge source presentation',()=>{
   });
 
   it('does not reposition another dipole family’s worksheet captions',()=>{
-    const p=parameters('equal-same-sign-charges');
+    const p={...parameters('equal-same-sign-charges'),q1MicroC:2,q2MicroC:2};
     const ir=worksheet(p);
     const labels=ir.primitives.filter(x=>x.kind==='text');
     expect(labels.map(x=>[x.x,x.y,x.text])).toEqual([

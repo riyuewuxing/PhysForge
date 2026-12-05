@@ -12,7 +12,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 let browser,server,origin;
 async function phase(name,options,task){
  const row={name,photos:[],errors:[],external:[]};report.cases.push(row);
- const ctx=await browser.newContext({locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block',...options});
+ const ctx=await browser.newContext({locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block',acceptDownloads:true,...options});
  // Observe the actual Canvas ink without replacing the drawing implementation.
  await ctx.addInitScript(()=>{
   const data=new WeakMap(),geom=new WeakMap();window.__e01Ink=data;window.__e01Geom=geom;
@@ -68,6 +68,11 @@ try{
   await snap('equal-workbench-'+width,'φ* 中垂线 · x=0.00 m','y');
   await p.getByTestId('btn-fullscreen-speech').click();
   await snap('equal-direct-'+width,'φ* 中垂线 · x=0.00 m','y');
+  await p.getByTestId('btn-toggle-story').click();
+  const hud=p.getByTestId('story-hud');await hud.getByTestId('story-progress').waitFor({state:'visible'});
+  const beat=hud.getByRole('button',{name:/第 2 镜/});await beat.waitFor();assert.equal(await beat.count(),1);
+  await beat.click();assert.equal(await beat.getAttribute('aria-current'),'step');
+  await snap('equal-story-'+width,'φ* 中垂线 · x=0.00 m','y');
  });
  await phase('equal-live',{viewport:{width:1280,height:720}},async(p,snap)=>{
   await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
@@ -99,15 +104,56 @@ try{
   assert.ok(rows.every(r=>Number.isFinite(r.dom)&&Number.isFinite(r.plot)&&Math.abs(r.v.t-r.dom)<1e-8&&Math.abs(r.v.t-r.plot)<1e-8),'all three clocks must agree');
   for(const {v} of rows){const x=v.px,y=v.py;assert.ok(Number.isFinite(x)&&Number.isFinite(y));let phi=0,ex=0,ey=0;for(const a of [-1.2,1.2]){const dx=x-a,d=Math.sqrt(dx*dx+y*y+.0001);phi+=3/d;ex+=3*dx/d**3;ey+=3*y/d**3}assert.ok(Math.abs(v.phi-phi)<1e-8&&Math.abs(v.Ex-ex)<1e-8&&Math.abs(v.Ey-ey)<1e-8,'independent softened field oracle')}
  });
+ await phase('equal-controls-and-print',{viewport:{width:1280,height:720}},async(p,snap)=>{
+  await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
+  await p.getByTestId('preset-select').waitFor();await selectPreset(p,'equal-same-sign-charges',true);
+  await snap('equal-controls-initial','φ* 中垂线 · x=0.00 m','y');
+  const canvas=p.getByTestId('simulation-canvas');
+  const coordinates=await canvas.evaluate(e=>{
+    const v=window.__e01Geom.get(e),r=e.getBoundingClientRect();
+    const red=v.sources.filter(x=>['#fb7185','#be123c'].includes(x.color));
+    const distinct=[...new Map(red.map(x=>[x.p.join(','),x])).values()].sort((a,b)=>a.p[0]-b.p[0]);
+    return {rect:{x:r.x,y:r.y},sources:distinct};
+  });
+  assert.equal(coordinates.sources.length,2,'actual two signed native source circles');
+  const [a,b]=coordinates.sources,ppm=(b.p[0]-a.p[0])/2.4;
+  const x=coordinates.rect.x+a.p[0],y=coordinates.rect.y+a.p[1];
+  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-.3*ppm,y,{steps:8});await p.mouse.up();
+  await snap('equal-source-dragged','φ* 中垂线 · x=-0.15 m','y');
+  const param=p.locator('#param-x1');
+  if(!await param.isVisible()){const detail=p.locator('details').filter({has:param});if(await detail.count()===1&&!await detail.evaluate(e=>e.open))await detail.locator('summary').click()}
+  assert.ok(Math.abs(Number(await param.inputValue())+1.5)<1e-8,'real drag updated the actual parameter');
+  await param.fill('-1.2');await snap('equal-source-restored','φ* 中垂线 · x=0.00 m','y');
+  const detail=p.locator('[data-testid=right-control-panel] details').filter({hasText:'图层'});
+  const box=p.getByRole('checkbox',{name:'电势剖面（坐标见图）',exact:true});
+  if(!await box.isVisible()&&await detail.count()===1)await detail.locator('summary').click();
+  const initial=await canvas.evaluate(e=>e.toDataURL());
+  await box.uncheck();await p.waitForFunction(()=>!(window.__e01Geom.get(document.querySelector('[data-testid=simulation-canvas]'))||{}).profile);
+  const off=await canvas.evaluate(e=>e.toDataURL());assert.notEqual(off,initial,'real layer pixels must change');
+  await box.check();await snap('equal-layer-restored','φ* 中垂线 · x=0.00 m','y');
+  assert.equal(await canvas.evaluate(e=>e.toDataURL()),initial,'reversible pixel-exact layer restore');
+  await p.getByTestId('btn-export-studio').click();const preview=p.getByTestId('svg-preview-box');await preview.waitFor({state:'visible'});
+  const dl=p.waitForEvent('download');await p.getByTestId('btn-download-svg').click();
+  const file=path.join(out,'equal-field.svg');await (await dl).saveAs(file);
+  const svg=fs.readFileSync(file,'utf8');assert.ok(svg.includes('<svg')&&!/NaN|Infinity/.test(svg),'actual finite vector document');
+  const previewPng=await preview.screenshot({path:path.join(out,'equal-field-preview.png')});
+  report.controls={draggedX1:-1.5,restoredX1:-1.2,layerPixelsRestored:true,svgSha256:hash(svg),svgBytes:Buffer.byteLength(svg),previewSha256:hash(previewPng)};
+  await p.getByTestId('btn-close-export-studio').click();
+ });
  await phase('opposite-regression',{viewport:{width:1280,height:720}},async(p,snap)=>{
   await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
   await p.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
   await p.getByTestId('preset-select').waitFor();await selectPreset(p,'dipole-opposite-charges',true);
   await snap('opposite-workbench','φ* 剖面 · y=0.25 m','x');
  });
- await phase('offline-1280',{viewport:{width:1280,height:800},offline:true},async(p,snap)=>{
+ for(const width of [1024,1280])await phase('offline-'+width,{viewport:{width,height:800},offline:true},async(p,snap)=>{
   const file=path.join(out,'e01-profile.html');await p.goto(pathToFileURL(file).href,{waitUntil:'domcontentloaded'});
-  await snap('equal-offline','φ* 中垂线 · x=0.00 m','y','sf-canvas');
+  await snap('equal-offline-'+width,'φ* 中垂线 · x=0.00 m','y','sf-canvas');
+  const before=await p.getByTestId('sf-canvas').evaluate(e=>window.__e01Geom.get(e).trial.p);
+  await p.getByRole('button',{name:'单步',exact:true}).click();
+  await p.waitForFunction(before=>{const g=window.__e01Geom.get(document.querySelector('[data-testid=sf-canvas]'));return g?.trial&&g.trial.p.join(',')!==before.join(',')},before);
+  await snap('equal-offline-step-'+width,'φ* 中垂线 · x=0.00 m','y','sf-canvas');
  });
 }finally{report.status=report.holds.length?'HOLD':'NATIVE_PROFILE_PASS_NOT_STRICT';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report));await browser?.close();if(server)await new Promise(r=>server.close(r))}
 if(report.holds.length)process.exitCode=1;
