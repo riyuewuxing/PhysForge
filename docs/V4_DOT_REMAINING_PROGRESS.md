@@ -175,3 +175,7 @@ undefined
 ### W01 因果波前启动严格通过 · 112/258（43.4%）
 
 真实原件见波前 1.30s 到达前探针静止，到达后完成首个 1s 周期；既有25帧启动片与48帧后段原件重叠取证，不称为一条未剪影片。真实波形、虚线预测、探针和历史曲线图层可各自切换并复原，当前读数和图表同帧。QHD、4K、离线、真 SVG 和生成分镜均核清。仅签本预设，见 `docs/v4-w01-dot-causal-startup-strict-closure.json`。
+
+### M02 光滑斜面与水平拉力：已整合角域公式和紧凑标签
+
+[真原件和隔离回执](https://github.com/riyuewuxing/PhysForge/blob/a1edc57b36225db20e09605cdf53faefcee4a018/simulations/mech-dynamic-equilibrium/V4_M02_SIMILAR_TRIANGLE_LUNA_A_RECEIPT.md)逐项验证真实角度限位、复位、图层、断网版本及 SVG。10°–75° 最小是 3.46N；趋于 0N 只属角域外极限。1024 的真实 N 字无需改物理线已腾出 37.50px 净空。根实际核原图，保留量级与真实拖拽，自动扫描本体仍待当前合成逐帧审查。另使死结单测显式断言标签及箭头存在，保持原所有数值比较，修正全局 TypeScript 索引诊断。严格台账不变。

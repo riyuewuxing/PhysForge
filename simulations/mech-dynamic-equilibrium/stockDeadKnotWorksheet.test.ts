@@ -44,9 +44,11 @@ describe('M02 dead-knot exact classroom worksheet labels only',()=>{
    expect(arrows.filter(a=>a.label)).toHaveLength(4);
    const labels=ir.primitives.filter(d=>d.kind==='mathLabel').filter(d=>/^T[₁₂]=/.test(d.text));
    expect(labels).toHaveLength(2);
-   expect(labels[0].align).toBe('end');expect(labels[1].align).toBe('start');
-   expect(labels[0].y).toBeCloseTo(geom.arrows[0].to.y-.18,12);
-   expect(labels[1].y).toBeCloseTo(geom.arrows[1].to.y+(beta<0 ? .18 : -.18),12);
+   const [firstLabel,secondLabel]=labels,[firstArrow,secondArrow]=geom.arrows;
+   if(!firstLabel||!secondLabel||!firstArrow||!secondArrow)throw new Error('expected two worksheet labels and two geometric rope arrows');
+   expect(firstLabel.align).toBe('end');expect(secondLabel.align).toBe('start');
+   expect(firstLabel.y).toBeCloseTo(firstArrow.to.y-.18,12);
+   expect(secondLabel.y).toBeCloseTo(secondArrow.to.y+(beta<0 ? .18 : -.18),12);
   }
  });
 });
