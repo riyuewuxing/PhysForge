@@ -1,0 +1,21 @@
+{
+  "run": 47455424868,
+  "job": 145467543930,
+  "head": "289f6011297675cc04b2ebcb92108f57f9642608",
+  "artifact": 15903223848,
+  "zipSha": "6f0876eaca4f41db1af66b31a01af8fae1fedd150f083dc8e08407cefecbfcfa",
+  "bytes": 1702,
+  "crc": 2,
+  "raw": {
+    "simulations-typecheck.txt": [
+      108,
+      "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273"
+    ],
+    "targeted-unit.txt": [
+      4416,
+      "33d5f4dadd74b7cefaee9c6a4cfc13cdbc35149cd5b21daf5c3911fd3b6ec5ee"
+    ]
+  },
+  "observed": "Whole simulations typecheck success; new half classroom 4/4, all existing positive full/sine assertions success. Three stale explicit assertions demand old half-wave period wording, unscaled UHD and literal TeX. Build/browser not reached.",
+  "action": "Root approved only the three contradictions: keep full-wave T/2 and now explicitly check both half scales and exact half T plus no T/2. Move the two sine non-target checks to previously unaltered independent sawtooth, preserving exact font, formula, geometry and TeX assertions. No production or positive full/sine changes. Only the Web workflow is queued; true file remains valid."
+}

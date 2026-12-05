@@ -1,0 +1,30 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/home/runner/work/PhysForge/PhysForge[39m
+
+ [32m✓[39m simulations/em-ac-generator-rms/half-wave-classroom.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [31m❯[39m simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 31[2mms[22m[39m
+   [31m❯[39m stock sine neutral-plane teaching readouts [2m(6)[22m
+     [32m✓[39m calls only the exact intended phase neutral at 0 seconds[32m 9[2mms[22m[39m
+     [32m✓[39m calls only the exact intended phase neutral at 0.25 seconds[32m 2[2mms[22m[39m
+     [32m✓[39m does not round an off-neutral pose into an exact maximum or a falsely-zero induction[32m 1[2mms[22m[39m
+[31m     [31m×[31m does not assign a direction to a zero field, and preserves the half-wave comparison[39m[32m 10[2mms[22m[39m
+     [32m✓[39m keeps the compact ink size and lets the actual sine plot time axis use 20px at 4K[32m 2[2mms[22m[39m
+[31m     [31m×[31m prints a readable voltage RMS label at the original sine slot, with exact half-wave negative controls[39m[32m 5[2mms[22m[39m
+ [31m❯[39m simulations/em-ac-generator-rms/full-wave-classroom.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 30[2mms[22m[39m
+   [31m❯[39m ideal full-wave rectifier classroom wording [2m(4)[22m
+     [32m✓[39m separates the true signed source and nonnegative load, and only gives a finite minimum period for nonzero amplitude[32m 11[2mms[22m[39m
+     [32m✓[39m does not turn nonzero near-neutral induction into an exact maximum[32m 4[2mms[22m[39m
+[31m     [31m×[31m grows full-wave classroom fonts without shrinking or moving the existing compact and unrelated half-wave presentation[39m[32m 11[2mms[22m[39m
+     [32m✓[39m prints a readable RMS number without substituting the actual two-lobed load and power polylines[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m11 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 00:35:27
+[2m   Duration [22m 381ms[2m (transform 67%, import 17%, tests 13%, worker 3%)[22m
+
+
+::error file=/home/runner/work/PhysForge/PhysForge/simulations/em-ac-generator-rms/full-wave-classroom.test.ts,title=simulations/em-ac-generator-rms/full-wave-classroom.test.ts > ideal full-wave rectifier classroom wording > grows full-wave classroom fonts without shrinking or moving the existing compact and unrelated half-wave presentation,line=51,column=29::AssertionError: expected { …(2) } to deeply equal { text: 't/T · T=0.50 s', …(1) }%0A%0A- Expected%0A+ Received%0A%0A  {%0A-   "font": "11px sans-serif",%0A-   "text": "t/T · T=0.50 s",%0A+   "font": "20px sans-serif",%0A+   "text": "t/T · 源 T=0.50 s · Tᵤ=T",%0A  }%0A%0A ❯ simulations/em-ac-generator-rms/full-wave-classroom.test.ts:51:29%0A%0A
+
+::error file=/home/runner/work/PhysForge/PhysForge/simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts,title=simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts > stock sine neutral-plane teaching readouts > does not assign a direction to a zero field%2C and preserves the half-wave comparison,line=43,column=74::AssertionError: expected '22px sans-serif' to be '13px sans-serif' // Object.is equality%0A%0AExpected: "13px sans-serif"%0AReceived: "22px sans-serif"%0A%0A ❯ simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts:43:74%0A%0A
+
+::error file=/home/runner/work/PhysForge/PhysForge/simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts,title=simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts > stock sine neutral-plane teaching readouts > prints a readable voltage RMS label at the original sine slot%2C with exact half-wave negative controls,line=59,column=57::AssertionError: expected { kind: 'mathLabel', x: 0.08, …(2) } to deeply equal { kind: 'mathLabel', x: 0.08, …(2) }%0A%0A- Expected%0A+ Received%0A%0A  {%0A    "kind": "mathLabel",%0A-   "text": "U_{\\rm rms}=6.28\\,\\mathrm V",%0A+   "text": "Uᵣₘₛ = 6.28 V",%0A    "x": 0.08,%0A    "y": 0.95,%0A  }%0A%0A ❯ simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts:59:57%0A%0A

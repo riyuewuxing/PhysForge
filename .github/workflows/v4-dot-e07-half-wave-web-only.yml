@@ -1,4 +1,4 @@
-name: V4 Dot Luna-B E07 half-wave Web-only after test type fixes
+name: V4 Dot Luna-B E07 real half-wave Web-only with independent model controls
 on:
   push:
     branches: ['cloud/v4-dot-luna-b-e07-half-wave']
@@ -33,7 +33,7 @@ jobs:
           test "$(git rev-parse HEAD:simulations/mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts)" = "78633dea014023f89efbd85bfa06ae1a4c150f74"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e07-half-wave-web-only.yml|.github/workflows/v4-dot-e07-half-wave-native.yml|scripts/requalification-e07-half-wave-native.mjs|simulations/em-ac-generator-rms/half-wave-classroom.test.ts|simulations/mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts|docs/v4-luna-b-e07-half-wave-47455220872-type-red.json|docs/evidence/v4-e07-half-wave/r2-web-prerun-red/simulations-typecheck.txt) ;;
+              .github/workflows/v4-dot-e07-half-wave-web-only.yml|.github/workflows/v4-dot-e07-half-wave-native.yml|scripts/requalification-e07-half-wave-native.mjs|simulations/em-ac-generator-rms/half-wave-classroom.test.ts|simulations/mech-dynamic-equilibrium/stockDeadKnotWorksheet.test.ts|docs/v4-luna-b-e07-half-wave-47455220872-type-red.json|docs/evidence/v4-e07-half-wave/r2-web-prerun-red/simulations-typecheck.txt|simulations/em-ac-generator-rms/full-wave-classroom.test.ts|simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts|docs/v4-luna-b-e07-half-wave-47455220872-file-readback.json|docs/v4-luna-b-e07-half-wave-47455424868-legacy-gates-red.json|docs/evidence/v4-e07-half-wave/r2-file/*|docs/evidence/v4-e07-half-wave/r3-web-legacy-red/*) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done
