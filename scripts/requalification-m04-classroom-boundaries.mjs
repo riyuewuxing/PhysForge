@@ -54,11 +54,22 @@ try{
   await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.projectileRendered||'null')?.terminal===1);
   await settle();const event=await read();frames.push(await pic(id,'terminal-fullscreen'));
   const all=await page.evaluate(()=>{cancelAnimationFrame(window.pfM04RAF);return window.pfM04Trace;});
-  const before=all.findLast(x=>x.terminal===0);
-  const diagnostic={id,type,rate,first,before,event,all,frames};
+  const lastNonterminal=all.findLast(x=>x.terminal===0);
+  // A tolerance-resolved rim event can change only the terminal flag at the
+  // same floating-point time as the last nonterminal sample. Preserve a
+  // strictly earlier physical sample and explicitly verify the tied state.
+  const before=all.findLast(x=>x.terminal===0&&x.t<event.t);
+  const diagnostic={id,type,rate,first,before,lastNonterminal,event,all,frames};
   fs.writeFileSync(out+'/'+id+'-trace.json',JSON.stringify(diagnostic,null,2)+'\n');
   console.log('M04_BOUNDARY_TRACE '+JSON.stringify({id,rate,frames:all.length,before:before?.t,event:event.t,gap:before?event.t-before.t:null}));
   assert.ok(all.length>20&&before&&before.t<event.t&&event.t-before.t<.11,JSON.stringify({id,rate,samples:all.length,before:before?.t,event:event.t,gap:before?event.t-before.t:null}));
+  assert.deepEqual(all.at(-1),event,'terminal event must be present in the rendered trace');
+  assert.ok(lastNonterminal&&lastNonterminal.t<=event.t);
+  if(lastNonterminal.t===event.t){
+   assert.equal(type,'rim','same-time flag transition is only allowed for the exact rim event');
+   assert.deepEqual({...lastNonterminal,terminal:1},event,'same-time transition must not change kinematic or energy state');
+   close(event.x,2,1e-12);
+  }
   assert.equal(event.landed,type==='rim'?0:1);
   if(type==='incline'){
    const tan=Math.tan(37*Math.PI/180);
@@ -71,7 +82,7 @@ try{
    close(wall(event),0,1e-6);
   }else if(type==='rim'){
    assert.ok(before.x<2&&before.y>0&&event.y>0);
-   close(event.x,2,1e-6);assert.ok(!('impactTime' in event));
+   close(event.x,2,1e-6);close(event.t,2/first.vx,1e-7);assert.ok(!('impactTime' in event));
   }else{
    assert.ok(before.y>0);close(event.y,0,1e-6);
    for(const s of all)assert.ok(s.y<=first.speed**2/(2*9.8)-9.8*s.x*s.x/(2*first.speed**2)+1e-6);

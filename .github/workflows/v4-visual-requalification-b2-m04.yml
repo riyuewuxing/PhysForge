@@ -9,10 +9,11 @@ permissions:
   actions: read
 jobs:
   classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 9
     env:
-      PHYSFORGE_PRODUCT_SHA: 7339382ed35e83d857400e9cd3e3d9433162bda0
+      PHYSFORGE_PRODUCT_SHA: a4b9e264a7e45f3752cabf5b8ce54d6f68f3592f
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,14 +32,14 @@ jobs:
         with:
           name: requalification-t02-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47128439485
+          run-id: 47503335634
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           repository: riyuewuxing/PhysForge
-          run-id: 47128439485
+          run-id: 47503335634
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
       - name: Verify and install runner-only CJK font
