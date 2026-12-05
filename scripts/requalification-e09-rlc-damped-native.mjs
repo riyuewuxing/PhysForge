@@ -49,8 +49,13 @@ function verifyFormula(ann,s,expectMeasured=false){
 }
 function nativeSigns(d){
  const k=.24*Math.min(d.view.width,d.view.height)*d.view.scale,y=.5*d.view.height+d.view.offsetY;
- const plates=d.fills.filter(q=>Math.abs((q.b.x-q.a.x)/k-.52)<.022&&Math.abs((q.b.y-q.a.y)/k-.05)<.01).sort((a,b)=>a.a.y-b.a.y);
- assert.equal(plates.length,2,'real rendered upper/lower capacitor plates, not assumed symbols');
+ // At the genuine R2 reversed moment near .45 s, the magnetic-energy fill
+ // was also .52 wide and .05184 high. Locate the capacitor's actual column first.
+ const xc=.45*d.view.width+d.view.offsetX-2.73*k;
+ const possible=d.fills.filter(q=>Math.abs((q.b.x-q.a.x)/k-.52)<.022&&Math.abs((q.b.y-q.a.y)/k-.05)<.01);
+ const plates=possible.filter(q=>Math.abs((q.a.x+q.b.x)/2-xc)<=.8).sort((a,b)=>a.a.y-b.a.y);
+ assert.equal(plates.length,2,'real rendered upper/lower capacitor plates in their circuit column: '+JSON.stringify({t:d.state.t,xc,possible}));
+ for(const [j,h] of [.15,-.03].entries())need((plates[j].a.y+plates[j].b.y)/2,y-h*k,.8,'actual distinct capacitor plate y');
  const col=[...plates].map(p=>p.color),positive=['#fb7185','#b91c1c'],negative=['#38bdf8','#075985'];
  if(Math.abs(d.state.chargeQ)>1e-8){
   const [a,b]=d.state.chargeQ>0?[positive,negative]:[negative,positive];
@@ -60,7 +65,7 @@ function nativeSigns(d){
  if(Math.abs(d.state.currentI)>1e-7){
   assert.ok(shaft&&Math.sign(shaft.points[1].x-shaft.points[0].x)===-Math.sign(d.state.currentI),'native top current arrow reverses with actual signed current');
  }else assert.ok(!shaft);
- return {plateColors:col,shaft:shaft?.points??null,actualQ:d.state.chargeQ,actualI:d.state.currentI};
+ return {plateColors:col,plateRects:plates,otherWidthHeightMatches:possible.filter(q=>!plates.includes(q)),shaft:shaft?.points??null,actualQ:d.state.chargeQ,actualI:d.state.currentI};
 }
 async function phase(name,p,f){
  try{await f();report.phases[name]='SCOPED_ASSERTED_PENDING_VISUAL';}
@@ -215,33 +220,44 @@ async function traceMotion(p){
    r.clicks.push({trusted:e.isTrusted,wallMs:performance.now()});},true);
  });
  assert.equal(await p.getByLabel('播放倍速').inputValue(),'1');
+ let firstMidError,trace;
  try{
   await play(p).click();await wait(p,.435);
-  const d=await painted(p);physical(d.state);assert.ok(d.state.chargeQ<0);
-  report.motion.reversed={s:d.state,signs:nativeSigns(d),facts:coverage(d,'actual running reversed plate'),png:await photo(p,'02-live-damped-reversed-capacitor')};
+  const d=await painted(p);
+  report.motion.midOriginal={t:d.state.t,observed:d.state,view:d.view,fills:d.fills};
+  // Preserve the native mid-clip exception. It must not stop the product or be
+  // replaced by a follow-on short-duration error before saving the trajectory.
+  try{
+   const reversed=report.motion.reversed={s:d.state,png:await photo(p,'02-live-damped-reversed-capacitor')};
+   physical(d.state);assert.ok(d.state.chargeQ<0);
+   reversed.signs=nativeSigns(d);reversed.facts=coverage(d,'actual running reversed plate');
+  }catch(e){firstMidError=e;report.motion.midError=String(e.stack??e);}
   await wait(p,1.925);
  }finally{
   if((await play(p).getAttribute('aria-label'))==='暂停')await play(p).click();
   await settle(p);
-  const trace=await p.evaluate(()=>{const o=window.__rlcJustLive;o.mo.disconnect();return {frames:o.frames,clicks:o.clicks};});
+  trace=await p.evaluate(()=>{const o=window.__rlcJustLive;o.mo.disconnect();return {frames:o.frames,clicks:o.clicks};});
   fs.writeFileSync(path.join(out,'native-damped-real-frame-trajectory.json'),JSON.stringify(trace));
   report.motion.trace={n:trace.frames.length,first:trace.frames[0]?.s.t,last:trace.frames.at(-1)?.s.t,
    maxGap:Math.max(...[0,...trace.frames.slice(1).map((x,i)=>x.s.t-trace.frames[i].s.t)]),clicks:trace.clicks,
    playbackWallS:(trace.clicks[1]?.wallMs-trace.clicks[0]?.wallMs)/1000};
-  assert.equal(trace.clicks.length,2);assert.ok(trace.clicks.every(x=>x.trusted));
-  assert.ok(trace.frames.length>=58&&trace.frames.at(-1)?.s.t>=1.925&&report.motion.trace.maxGap<=.10,'actual uninterrupted frame density and physical duration');
-  let prev;
-  for(const f of trace.frames){
-   const s=physical(f.s);
-   if(prev){assert.ok(s.jouleHeatJ>=prev.jouleHeatJ-2e-9);assert.ok(s.totalEmEnergyJ<=prev.totalEmEnergyJ+2e-9);}
-   prev=s;
-  }
+ }
+ assert.equal(trace.clicks.length,2);assert.ok(trace.clicks.every(x=>x.trusted));
+ assert.ok(trace.frames.length>=58&&trace.frames.at(-1)?.s.t>=1.925&&report.motion.trace.maxGap<=.10,
+  'actual uninterrupted frame density and physical duration: '+JSON.stringify(report.motion.trace));
+ let prev;
+ for(const f of trace.frames){
+  const s=physical(f.s);
+  if(prev){assert.ok(s.jouleHeatJ>=prev.jouleHeatJ-2e-9);assert.ok(s.totalEmEnergyJ<=prev.totalEmEnergyJ+2e-9);}
+  prev=s;
  }
  const held=await synchronized(p),d=await painted(p),a=await notes(p,'[data-testid=formula-card]');
  assert.ok(Number.isFinite(held.state.measuredPeriod)&&held.state.currentI>0&&held.state.jouleHeatJ>1.20);
  verifyFormula(a,held.state,true);
  report.motion.held={...held,formula:a,signs:nativeSigns(d),facts:coverage(d,'actual natural period measured'),png:await photo(p,'03-actual-measured-period-and-heat')};
  await p.waitForTimeout(180);assert.deepEqual(await read(p),held.state);
+ report.motion.pauseStable=true;
+ if(firstMidError)throw firstMidError;
 }
 async function axes(p){
  const A=by(p,'scope-channel-a'),B=by(p,'scope-channel-b'),dock=by(p,'floating-scope-dock'),u=by(p,'uplot-container'),first=await synchronized(p);
@@ -363,9 +379,16 @@ async function file(p){
 }
 try{
  assert.match(product??'',/^[0-9a-f]{40}$/);
- if(scope==='web'){
+ if(scope==='web'||scope==='held-motion-sealed'){
   const b=JSON.parse(fs.readFileSync(path.join(dist,'t02-build-provenance.json'),'utf8'));report.build=b;
-  assert.equal(b.source,product);assert.equal(b.harness,source);assert.equal(b.run,process.env.GITHUB_RUN_ID);
+  assert.equal(b.source,product);
+  if(scope==='held-motion-sealed'){
+   assert.equal(b.harness,'00542b06a5ab5749393cf91ea04bc3e58d7ee2d1');assert.equal(b.run,'47457595283');
+   assert.equal(b.indexSha256,'6953a3e6251914d5f2fb2830f266edea5d5668fed167521c16d95c1bcb538d38');
+   assert.equal(b.distSha256,'9df466f7596d8352b9ead034920f86c07ae28fe0fc7f70ea7e641578ba332228');
+   assert.equal(b.files,646);assert.equal(files(dist).length,646);
+   report.sealedPrevious={artifact:15905471034,sha256:'ee7f43a156e9a8b44cb8d66fe6fbbc3df2ed4aa9fb814af89ef76aba3089a567'};
+  }else{assert.equal(b.harness,source);assert.equal(b.run,process.env.GITHUB_RUN_ID);}
   assert.equal(b.indexSha256,sha(fs.readFileSync(path.join(dist,'index.html'))));
   assert.equal(b.distSha256,sha(JSON.stringify(files(dist))));
   ({origin,server}=await startDistServer());
@@ -394,8 +417,10 @@ try{
     note:'original Playwright camera recording; contains actual live physics plus pauses and controls, not a wall-to-physical cycle equivalence'};
    assert.ok(s.width===1280&&s.height===720&&Number(s.nb_read_frames)>55);
   });
-  await views({width:1024,height:576},true);
-  await views({width:3840,height:2160},false);
+  if(scope==='web'){
+   await views({width:1024,height:576},true);
+   await views({width:3840,height:2160},false);
+  }
  }
  assert.deepEqual(report.errors,[]);assert.deepEqual(report.network,[]);
 }catch(e){failed??=e;report.red.push({name:'outer',error:String(e.stack??e)});}
