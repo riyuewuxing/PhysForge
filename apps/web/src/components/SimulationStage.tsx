@@ -1700,9 +1700,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     const generatorDeck=p.meta.id==='em-ac-generator-rms'?requestedStoryDeckRef.current:null;
     const generatorBeat=generatorDeck&&generatorDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const exactHalfWave=pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&pm.coilAreaS===.2&&
+      pm.freqHz===2&&pm.loadR===10&&pm.dcOffsetV===0&&pm.dutyCycleD===.5;
     const generatorStockStory=!!generatorDeck&&generatorDeck.id==='em-ac-generator-rms:presets'&&
       ((generatorBeat?.id==='sine-ac-neutral-plane'&&pm.waveform==='sine')||
-       (generatorBeat?.id==='full-wave-rectifier-rms'&&pm.waveform==='full-wave'))&&
+       (generatorBeat?.id==='full-wave-rectifier-rms'&&pm.waveform==='full-wave')||
+       (generatorBeat?.id==='half-wave-rectifier-rms'&&exactHalfWave))&&
       generatorBeat.simAction==='reset-pause'&&!generatorBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
@@ -1716,7 +1719,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         setZoomPercent(Math.round(100*oldGeneratorStory.original.scale/Math.max(1e-6,oldGeneratorStory.zoomBase)));
       }
     }
-    const generatorCoilRoom=p.meta.id==='em-ac-generator-rms'&&(pm.waveform==='sine'||pm.waveform==='full-wave')&&!latestRef.current.presentationMode&&
+    const generatorCoilRoom=p.meta.id==='em-ac-generator-rms'&&(pm.waveform==='sine'||pm.waveform==='full-wave'||exactHalfWave)&&!latestRef.current.presentationMode&&
       !generatorDeck&&(latestRef.current.activeFrameId==='ground'||latestRef.current.activeFrameId==='coil-frame');
     const generatorAutomatic=p.meta.id==='em-ac-generator-rms'&&!userTransformedViewRef.current&&
       (!requestedStoryDeckRef.current||generatorStockStory)&&
@@ -3663,7 +3666,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&isStockCausalWaveTeaching(pm)&&latestRef.current.scrubTime==null;
         const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
           pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction) {
+        const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
+          pm.coilAreaS===.2&&pm.freqHz===2&&pm.loadR===10&&pm.dcOffsetV===0&&pm.dutyCycleD===.5&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);

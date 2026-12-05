@@ -42,8 +42,8 @@ type WavePoint={phase:number;voltage:number};
 const centerX=-1.45, cameraSin=.4, cameraCos=Math.sqrt(1-cameraSin**2);
 const graph=(p:AcGeneratorParams)=>isGeneratorLoad(p)?{left:.08,right:2.48}:{left:-2.25,right:2.25};
 const voltageCenter=.49,voltageHalf=.36,powerBase=-.78,powerHeight=.47,railY=-1.12;
-// The sine and ideal full-wave cards say "e=0" only at a true neutral phase (roundoff tolerance).
-const classroomNeutralPhase=(s:AcGeneratorState,p:AcGeneratorParams)=>(p.waveform==='sine'||p.waveform==='full-wave')&&p.magneticB>0&&Math.abs(Math.sin(s.angleRad))<1e-10;
+// Physical source cards use e=0 only at the actual neutral phase (roundoff tolerance).
+const classroomNeutralPhase=(s:AcGeneratorState,p:AcGeneratorParams)=>isGeneratorLoad(p)&&p.magneticB>0&&Math.abs(Math.sin(s.angleRad))<1e-10;
 const classroomEmfText=(s:AcGeneratorState,p:AcGeneratorParams)=>(classroomNeutralPhase(s,p)?0:s.sourceEmfV).toFixed(2);
 const phaseX=(p:AcGeneratorParams,f:number)=>{const g=graph(p);return g.left+(g.right-g.left)*f;};
 const uScale=(s:AcGeneratorState)=>Math.max(1,s.loadPeakAbsV);
@@ -148,9 +148,9 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       {kind:'line',x1:g.left,y1:voltageCenter,x2:g.right,y2:voltageCenter},
       {kind:'line',x1:g.left,y1:powerBase,x2:g.right,y2:powerBase},
       {kind:'line',x1:g.left,y1:powerBase+powerHeight*s.pAvgW/pScale(s,p),x2:g.right,y2:powerBase+powerHeight*s.pAvgW/pScale(s,p),dashed:true},
-      {kind:'text',x:(g.left+g.right)/2,y:1.08,text:waveName[p.waveform]+' · u/V',align:'middle'},
+      {kind:'text',x:(g.left+g.right)/2,y:1.08,text:waveName[p.waveform]+(p.waveform==='half-wave'?' · u = max(0, e) · u/V':' · u/V'),align:'middle'},
       {kind:'text',x:(g.left+g.right)/2,y:-.12,text:'p/W · 虚线平均功率',align:'middle'},
-      {kind:'mathLabel',x:g.left,y:.95,text:(p.waveform==='sine'||p.waveform==='full-wave')?'Uᵣₘₛ = '+s.uRmsV.toFixed(2)+' V':'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V'},
+      {kind:'mathLabel',x:g.left,y:.95,text:isGeneratorLoad(p)?'Uᵣₘₛ = '+s.uRmsV.toFixed(2)+' V':'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V'},
       {kind:'text',x:g.right,y:-.95,text:p.freqHz>0?'t/T = 1':'静止恒值',align:'end'}
     ];
     for(const seg of waveformSegments(s,p)){
@@ -167,8 +167,8 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',
       blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24',rose=paper?'#be123c':'#f472b6',labels:CanvasLabel[]=[];
-    // Scale classroom CSS ink for sine and the full-wave comparison, not for other modes or the geometry.
-    const classroomBoost=(p.waveform==='sine'||p.waveform==='full-wave')?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
+    // Scale classroom CSS ink for the physical generator modes, not for the independent waveforms or geometry.
+    const classroomBoost=isGeneratorLoad(p)?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
     const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{
       const q=m.toScreen(x,y),readable=font.replace(/([0-9]+)px/,(_m,n)=>String(Number(n)+classroomBoost)+'px');
       labels.push({id,x:q.x,y:q.y,text,color,font:readable});
@@ -196,7 +196,7 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       label('generator-source',centerX,-.79,'源 e = '+classroomEmfText(s,p)+' V',gold);
       const phaseReading='θ='+(s.referencePhase*360).toFixed(0)+'° · Φ='+s.fluxWb.toFixed(3)+' Wb';
       const exact=classroomNeutralPhase(s,p);
-      const plane=(p.waveform==='sine'||p.waveform==='full-wave')
+      const plane=isGeneratorLoad(p)
         ?p.magneticB===0?'无磁场 · Φ=0，e=0'
           :exact?'中性面 · 线圈平面 ⟂ B · e=0'
             :s.atNeutralPlane?'近中性面 · |Φ|≈BS · e≈0':phaseReading
@@ -222,12 +222,14 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       ctx.setLineDash([3,4]);line([{x,y:powerBase},{x,y:voltageCenter+voltageHalf}],muted);ctx.setLineDash([]);
       for(const [q,c] of [[up,blue],[pp,rose]] as const){const pt=m.toScreen(q.x,q.y);ctx.fillStyle=c;ctx.beginPath();ctx.arc(pt.x,pt.y,4,0,2*Math.PI);ctx.fill();}
       label('wave-title',mid,1.28,waveName[p.waveform]+(isGeneratorLoad(p)?' · 负载':' · 幅值按 NBSω 标定'),ink,'bold 14px sans-serif');
-      const voltageRange=p.waveform==='full-wave'?'0–'+s.loadPeakAbsV.toFixed(1):'±'+us.toFixed(1);
+      const rectified=p.waveform==='half-wave'||p.waveform==='full-wave';
+      const voltageRange=rectified?'0–'+s.loadPeakAbsV.toFixed(1):'±'+us.toFixed(1);
       label('wave-voltage',mid,1.02,'u / V · '+voltageRange+' · Urms='+s.uRmsV.toFixed(2),blue);
-      label('wave-power',mid,-.12,'p / W · 0–'+ps.toFixed(1)+' · Pavg='+s.pAvgW.toFixed(2),rose);
+      const powerPeak=p.waveform==='half-wave'?s.loadPeakAbsV**2/Math.max(.1,p.loadR):ps;
+      label('wave-power',mid,-.12,'p / W · 0–'+powerPeak.toFixed(1)+' · Pavg='+s.pAvgW.toFixed(2),rose);
       for(const f of [0,.5,1])label('phase-'+f,phaseX(p,f),-.94,f===0?'0':f===.5?'½':'1',muted,'11px sans-serif');
-      const phaseCaption=p.freqHz>0?'t/T · '+(p.waveform==='full-wave'?'源 ':'')+'T='+(1/p.freqHz).toFixed(2)+' s'+
-        (p.waveform==='full-wave'&&s.uPeakV>0?' · Tᵤ='+(1/(2*p.freqHz)).toFixed(2)+' s':''):'f=0 · 无有限周期';
+      const phaseCaption=p.freqHz>0?'t/T · '+(rectified?'源 ':'')+'T='+(1/p.freqHz).toFixed(2)+' s'+
+        (s.uPeakV>0?(p.waveform==='half-wave'?' · Tᵤ=T':p.waveform==='full-wave'?' · Tᵤ='+(1/(2*p.freqHz)).toFixed(2)+' s':''):''):'f=0 · 无有限周期';
       label('phase-axis',mid,p.waveform==='duty-square'?-1.33:-1.08,phaseCaption,muted,'11px sans-serif');
     }
     if(p.waveform==='duty-square'){
@@ -240,16 +242,21 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
   },
   formatFormulas:(s,p)=>[
     {id:'ac-rms-eq',label:p.waveform==='sine'&&p.magneticB>0?'θ：从 B 到线圈法线的有向角'
-       :p.waveform==='full-wave'?'理想全波整流 · T 为源参考周期':isGeneratorLoad(p)?'理想源与负载有效值':'独立教学波形 · 热量等效',
+       :p.waveform==='full-wave'?'理想全波整流 · T 为源参考周期'
+         :p.waveform==='half-wave'?'理想半波整流 · 正半导通、负半截止':isGeneratorLoad(p)?'理想源与负载有效值':'独立教学波形 · 热量等效',
       latex:p.waveform==='sine'&&p.magneticB>0
         ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\\\theta=k\\pi:\\;|\\Phi|=BS,\\ e=0\\end{gathered}'
         :p.waveform==='full-wave'
           ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\left|e\\right|'+
             (p.freqHz>0&&s.uPeakV>0?',\\quad T_u=\\tfrac{T}{2}':'')+'\\end{gathered}'
-          :isGeneratorLoad(p)?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}':'A=NBS\\omega\\;\\text{(幅值标定)}',
+          :p.waveform==='half-wave'
+            ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e)'+
+              (p.freqHz>0&&s.uPeakV>0?',\\quad T_u=T':'')+'\\end{gathered}'
+            :isGeneratorLoad(p)?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}':'A=NBS\\omega\\;\\text{(幅值标定)}',
       substitutedLatex:(isGeneratorLoad(p)?'e='+classroomEmfText(s,p)+'\\,\\mathrm V,\\;E_m=':'A=')+s.uPeakV.toFixed(2)+'\\,\\mathrm V'},
     {id:'ac-rms-heat',label:'纯电阻负载 · 一参考周期热效应',
-      latex:p.freqHz>0?'\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}':'f=0,\\quad U_{\\rm rms}=|u|,\\quad P=u^2/R',
+      latex:p.freqHz>0?'\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}'+
+        (p.waveform==='half-wave'?'=\\frac{E_m}{2}':'')+'\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}':'f=0,\\quad U_{\\rm rms}=|u|,\\quad P=u^2/R',
       substitutedLatex:'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V,\\;P_{\\rm avg}='+s.pAvgW.toFixed(2)+'\\,\\mathrm W'},
     {id:'ac-rms-load',label:'实际累计热量（非平均功率乘任意时刻）',
       latex:'\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}',
