@@ -117,7 +117,10 @@ try{
       const toggle=p.getByTestId('btn-toggle-story');await toggle.click();
       const hud=p.getByTestId('story-hud');await hud.waitFor({state:'visible'});
       const beat=hud.getByRole('button',{name:/恰当平衡阻力|平衡.*原点|正确平衡/});
-      r.storyButtons=await hud.getByRole('button').allTextContents();
+      // HUD shell can appear before the asynchronous deck is mounted.
+      await hud.getByTestId('story-progress').waitFor({state:'visible'});
+      await beat.waitFor({state:'visible'});
+      r.storyButtons=await hud.getByRole('button').evaluateAll(bs=>bs.map(b=>b.getAttribute('aria-label')||b.textContent));
       assert.equal(await beat.count(),1,'identify exact compensated-origin story beat');
       await beat.click();assert.equal(await beat.getAttribute('aria-current'),'step');
       await snap(p,r,'story-'+width);
@@ -140,7 +143,7 @@ try{
   report.status=report.holds.length?'NATIVE_HOLDS_RETAINED':'NATIVE_SCOPED_PASS_NOT_STRICT';
 }finally{
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
-  console.log(JSON.stringify({source,status:report.status,phases:report.phases.map(p=>({name:p.name,status:p.status,error:p.error,photos:p.photos.length})),holds:report.holds}));
+  console.log(JSON.stringify({source,status:report.status,phases:report.phases.map(p=>({name:p.name,status:p.status,error:p.error,photos:p.photos.map(x=>({file:x.file,sha256:x.sha256,ink:x.ink})),storyButtons:p.storyButtons,svg:p.svg,hangerZeroAndRestore:p.hangerZeroAndRestore,layers:p.layers,discreteStep:p.discreteStep})),holds:report.holds}));
   await browser?.close();if(server)await new Promise(resolve=>server.close(resolve));
 }
 if(report.holds.length)process.exitCode=1;
