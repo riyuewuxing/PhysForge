@@ -1,12 +1,13 @@
 {
   "schema_version": 1,
   "agent": "Luna Cloud 3",
-  "branch": "assist/v4-cloud-luna-3-mechanics",
   "task_id": "PF-V4-LUNA-CLOUD-3-MECHANICS-01",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-05 16:02:46",
-  "latest_product_sha": "42ed20fb63b5e45cb4bbb102bb1292aaabd2e826",
+  "branch": "assist/v4-cloud-luna-3-mechanics",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-05T17:06:22Z",
   "base_sha": "e293743fb2869f61a14ada5e40f74e7d6767a572",
+  "latest_product_sha": "1ddc616a215f3b5f314ef287dcfd47fc51049946",
+  "run_validated_head_sha": "1ddc616a215f3b5f314ef287dcfd47fc51049946",
   "source_lineage": {
     "inherited_branch": "assist/v4-reference-batch3-luna-c",
     "inherited_head": "b8f32333c002dad85f1138575b146d6319141db6",
@@ -15,147 +16,270 @@
       "M02",
       "M07"
     ],
-    "migration": "Three-way source diff from C base 14eb24379b727679dd964c464440b7e4ba5f5a42 to C product dee1a0cab220f786abf4c81dba12774c330458d5; five model-owned files apply cleanly to the requested e293 baseline. No generated artifacts copied."
+    "migration": "Three-way comparison from C base 14eb24379b727679dd964c464440b7e4ba5f5a42 to C product dee1a0cab220f786abf4c81dba12774c330458d5. M02/M07 owned edits and relevant tests were retained. M03 was independently inspected against real presets and screenshots, then its title and portrait projection labels were repaired."
   },
   "model_progress": {
     "M02": {
       "model_id": "mech-dynamic-equilibrium",
-      "source_changes_migrated": true,
-      "unit_regression": "PASS: public run 47534818025, 7 files / 37 assertions",
-      "visual_dynamic_interaction_acceptance": "PASS: six real presets × three modes × five exact viewports; six live playback/control audits; formula scroll tails and zoom/pan/reset preserved initial state and inputs",
       "status": "ACCEPTED",
-      "product_sha": "22c9aee5bc8d23e47f852c74ac250d22b79378e5",
+      "source_sha": "22c9aee5bc8d23e47f852c74ac250d22b79378e5",
+      "unit_regression": "PASS: run 47545152757, 7 test files / 37 assertions.",
+      "visual_dynamic_interaction_acceptance": "PASS: six actual presets; workbench, direct speech and Story; six real playback/control audits; 90 core exact-viewport screenshots; formula-tail wheel and camera checks preserve initial physics state and parameters.",
       "evidence": {
-        "workflow_run": "https://github.com/riyuewuxing/PhysForge/actions/runs/47534818025",
-        "build_artifact": {
-          "id": 15938598228,
-          "sha256": "28e242177b6564c396ac8b6ec29f9bd60f98284dc5fd1561a6edfbbb9c492f19"
-        },
-        "dist_artifact": {
-          "id": 15938328735,
-          "sha256": "bf3c3304ef0f531aec7fe43d05b65b1bc5bcc1d45188acd91c97a732ad918b43"
-        },
+        "workflow_run": "https://github.com/riyuewuxing/PhysForge/actions/runs/47545152757",
         "dynamic_artifact": {
-          "id": 15938592573,
-          "sha256": "983216c3f94d31bbce401206f4c86c7260ef1fa60122f3feb1467828135ab9ed"
-        },
-        "exact_matrix_artifact": {
-          "id": 15939206994,
-          "sha256": "6145b80adf02b57031e58dcf395ede638f2d4abe2c0e68e47d7f6936b9997603"
-        },
-        "screenshots": {
-          "workbench": 30,
-          "direct_speech": 30,
-          "story": 30,
-          "all_presets": 6,
-          "viewports": 5
-        },
-        "formula_scroll_interactions": 49,
-        "camera_invariance_presets": 6,
-        "external_requests": 0,
-        "build": {
-          "entry_gzip_bytes": 332001,
-          "dist_sha256": "d7c450512f9a758b704aefbea45a6e8686b942636c89c32058a3eca1ba8b3bdc",
-          "index_sha256": "5eb13dc63682cd26b332271eb8da42d43f6a25554fd170c9de8f0f687aad6f29"
+          "id": 15942254798,
+          "name": "luna-cloud-3-m02-dynamics",
+          "sha256": "ae34cf25a67a5f880845d5bb1ae6f476b09485cb37af0b31211ab9d319d7dc8f"
         }
       }
     },
     "M03": {
       "model_id": "mech-constrained-velocity",
+      "status": "ACCEPTED",
+      "source_sha": "42ed20fb63b5e45cb4bbb102bb1292aaabd2e826",
       "source_commits": [
         "da84ddda41a8fbf8e6b313b6e2ea5329263a4fd9",
         "124cfe450b3e46ec70f5ca955cdbec2cbc627a48"
       ],
-      "source_repairs": [
-        "Shorten portrait dual-rope projection labels to keep them clear of the formula pane.",
-        "Shorten the presentation title to 关联速度 so it fits the phone safe area; geometry and physics initial state remain unchanged."
+      "repairs": [
+        "Shortened portrait dual-rope projection labels to clear the formula pane.",
+        "Shortened presentation title to 关联速度 to fit the phone safe area; physical geometry and initial conditions unchanged."
       ],
-      "unit_regression": "PASS: public run 47538116413, 3 files / 26 assertions.",
-      "physical_dynamics": "PASS: all four M03 preset jobs in public run 47538116413.",
-      "visual_dynamic_interaction_acceptance": "PASS: all 4 presets × 3 modes × 5 exact viewports; 60 M03 screenshots, four camera-invariance checks with state and inputs unchanged, and no M03-specific matrix errors. Manual phone review confirms the dual-rope title, projected velocity labels, and formula remain visible.",
-      "status": "ACCEPTED",
-      "product_sha": "42ed20fb63b5e45cb4bbb102bb1292aaabd2e826",
+      "unit_regression": "PASS: run 47545152757, 3 test files / 26 assertions.",
+      "visual_dynamic_interaction_acceptance": "PASS: all four stock presets across workbench, direct speech and Story; four live physical/trajectory/force audits; 60 core exact-viewport screenshots; four camera-invariance checks.",
       "evidence": {
-        "workflow_run": "https://github.com/riyuewuxing/PhysForge/actions/runs/47538116413",
-        "build_artifact": {
-          "id": 15939993604,
-          "sha256": "5a1b8db57a7fdf1e511db8307665d2a24cee7865e1db7eb53705e5941e82700e"
-        },
-        "exact_matrix_artifact": {
-          "id": 15940656053,
-          "sha256": "2213b514f458f769e24d7110fd3d5629669f0947bedfc71efa5af7f8be03c442",
-          "model_errors": 0,
-          "overall_matrix_errors": "Two M07 formula-scroll checks; no M03 errors."
-        },
+        "workflow_run": "https://github.com/riyuewuxing/PhysForge/actions/runs/47545152757",
         "dynamics_artifacts": [
           {
             "preset": "boat-dock-winch",
-            "id": 15940286643,
-            "sha256": "dc5bd848394dc8b31b3b1f867d29780f7d8a37252094866a31b0b1c5247618c3"
+            "id": 15942479206,
+            "sha256": "2e57ae3e9c8db2ba341f5a9f34ece107dc41553af9df2df883f9c800300e8f35"
           },
           {
             "preset": "ladder-sliding-wall",
-            "id": 15939738294,
-            "sha256": "7f0e3735d122baa6fb709e8b991a41fdf959449fa4550949e7370e9aad3051c3"
+            "id": 15943257918,
+            "sha256": "a0c339f5d8f888416c7f2d0e7ec3db14fc4c0c0685c6a23e7935a583889271b0"
           },
           {
             "preset": "wedge-vertical-rod",
-            "id": 15940027689,
-            "sha256": "c50bdf05b148ce3ef13e4de2339667fd9ad4090541ea86b385f4d152b6b61d06"
+            "id": 15943262768,
+            "sha256": "1a5c4db84de326ca27c3f2fb305d830bad218b510413ed57faba875c7170fe8c"
           },
           {
             "preset": "dual-rope-asymmetric",
-            "id": 15940043535,
-            "sha256": "3207b0287e10a7a81b4b7c0a6e8efbb5af40cbd14d6ace89fd1d69a106659560"
+            "id": 15943541951,
+            "sha256": "653f6b0f0bf9b089e6cbd541b851ff4f0e421995c5780d10da938990ca6a0706"
           }
-        ],
-        "screenshots": {
-          "workbench": 20,
-          "direct_speech": 20,
-          "story": 20,
-          "all_presets": 4,
-          "viewports": 5
-        },
-        "camera_invariance_presets": 4,
-        "external_requests": 0
+        ]
       }
     },
     "M07": {
       "model_id": "mech-conical-turntable",
-      "source_changes_migrated": "C_FORMULA_PATCH_COMMITTED_AT_48ed8ed; RUN_47525201234_CAPTURED_90_M07_IMAGES_WITH_CLIPPING_FIXED; PHONE_PORTRAIT_STACK_LAYOUT_FIX_IS_LOCAL_AND_AWAITS_PUBLIC_SCREENSHOTS",
-      "unit_regression": "PASS: 2 test files, 27 assertions including portrait fit test; public run 47525201234 passed the prior 26 M07 assertions",
-      "visual_dynamic_interaction_acceptance": "ALL_6_PHYSICAL/DYNAMIC_AUDITS_AND_90_RUN_47525201234_PRESET/MODE/VIEWPORT_FORMULA_CHECKS_PASS; MOBILE_PORTRAIT_LAYOUT_RE-RUN_PENDING"
+      "status": "ACCEPTED",
+      "source_sha": "652432b3139a970193f36aef26a26a08c59f692d",
+      "unit_regression": "PASS: run 47545152757, 2 test files / 27 assertions.",
+      "visual_dynamic_interaction_acceptance": "PASS: all six presets across workbench, direct speech and Story; six live physical/trajectory/force audits; 90 core exact-viewport screenshots; six camera-invariance checks. Critical equations are readable on phone, 1024, 1920 projector and 3840 viewports. Balanced radii retain the no-finite-threshold result.",
+      "physics_note": "Only formula presentation changed: signed imbalance D=m_Br_B-m_Ar_A, equivalent radius r_D=|D|/(m_A+m_B), and ω_3=√(μg/r_D) are on separate rows. Engine physics and initial conditions were not changed.",
+      "evidence": {
+        "workflow_run": "https://github.com/riyuewuxing/PhysForge/actions/runs/47545152757",
+        "dynamics_artifacts": [
+          {
+            "preset": "turntable-friction-flip",
+            "id": 15943301596,
+            "sha256": "61738935e9dce9042a5cb5c73bf94e444f50a761f16be8e39b87c74260a1b475"
+          },
+          {
+            "preset": "turntable-breakout",
+            "id": 15943187848,
+            "sha256": "1a0456bfa62b02d818f6b31ee54038edb1de9db5cdf5441d61c81cfcdd17508c"
+          },
+          {
+            "preset": "conical-pendulum-steady",
+            "id": 15943067891,
+            "sha256": "3046ac1e45f82c60b5f942947efc30c36081ad24e01ecc53747a9a82da8b9a24"
+          },
+          {
+            "preset": "turntable-a-dominant",
+            "id": 15942863137,
+            "sha256": "c767dc9e58f0f95476e77e6e82140f0c4d1037c8e4d5671a0b051595bd562565"
+          },
+          {
+            "preset": "turntable-balanced",
+            "id": 15943337610,
+            "sha256": "66b5afc1009da581b9a9d396537a53c1a8369bb81293609695f929b50211328a"
+          },
+          {
+            "preset": "conical-pendulum-rest",
+            "id": 15943585838,
+            "sha256": "7555679f1a13d0ddd74ec5fd6fd1d156e30ba3e330b4d35f65ebb3dbeec3870f"
+          }
+        ]
+      }
     }
   },
-  "last_evidence": [
-    "The public repository riyuewuxing/PhysForge is confirmed public and push permission is available through the authorized GitHub connector.",
-    "Created the isolated local and remote construction branch from the exact common baseline e293743fb2869f61a14ada5e40f74e7d6767a572.",
-    "Read the requested mission, CHAT_SESSION_HANDOFF.md, AGENTS.md, C handoff, and C run state; C marked M03 screenshot acceptance incomplete and is STOPPED.",
-    "Verified the assigned model IDs: M02 mech-dynamic-equilibrium, M03 mech-constrained-velocity, and M07 mech-conical-turntable.",
-    "Applied the C branch M02/M07 model-local formula-display edits and their tests in the worktree; M07 will be pushed in its own model milestone. Physical solvers, simulation initial conditions, shared hosts, global CSS, and other work lines are untouched.",
-    "Ran the three assigned model test suites directly with the installed Vitest binary after the pnpm wrapper attempted an unwritable home-cache path: 12 files and 87 assertions passed (M02 36, M03 25, M07 26).",
-    "Public Actions run 47523531092 on source b76747ed6f3903e011aa7cd36f239141bef05b4c: 12 files/87 assertions, web typecheck, and build succeeded. The M02/M03/M07 per-preset physics audits stopped before browser launch because the build provenance and existing audit scripts sorted dist paths differently. The exact browser matrix completed and uploaded artifact 15934775676 (SHA256 2c49ea8e3bb13a2baa2f05a57081b22b2caa82f5434c03652287485d3aba8c53): 163 real screenshots, 55/54/54 workbench/direct/Story checks before M07 formula assertions stopped four viewports; all 90 M02 and 60 M03 screenshots were captured. The script reported five M07 formula overflows matching real screenshot rows (four long static-feasibility inequalities and one mobile D=0 label).",
-    "Manually reviewed M03 preset contact sheets across the five exact viewports: boat/dock, ladder, wedge, and dual-rope force/velocity geometry remained legible in workbench, direct speech, and Story; no reproduced M03 source defect was identified. M03 physical and dynamic gates still need a successful public run.",
-    "Manually reviewed M02 phone captures and found intentional vertical formula scrolling: the direct/Story panel has scrollHeight 477 px and clientHeight 209 px on the 390x844 viewport, with lower formula rows below the initial screenshot. Added a real wheel-scroll and tail-row screenshot assertion to the matrix so the next run verifies those equations are reachable while physical state and parameters stay unchanged.",
-    "Public Actions run 47525201234 on 48ed8edaf456d57370507b3c0a2e39388affa820 passed build, typecheck, and all 12 model test files/87 assertions; /PhysForge/ entry gzip was 332011 bytes, dist SHA256 66b8ae56a7ac53025f8dbb86ec138ca148f95aeb5ac817858120d7c2139d19d2. M02 six-preset dynamic video/control audit passed; all four M03 and six M07 per-preset physical, trajectory, force, and terminal audits passed with zero external requests.",
-    "Run 47525201234 exact-matrix artifact 15934942445 (26,652,219 bytes, SHA256 e0b1dc5d59dd49a2fbe1b6d351b5d66d9690d1dbe38865708aa0fc9fd4016715) contains 231 files: all 60 M03 and 90 M07 exact-preset/mode/viewport screenshots and 25/24/24 M02 workbench/direct/Story checks. No M03 source defect appeared. All M07 formula overflow checks passed after the M07 C patch; manual mobile review then reproduced cramped, partly obscured side-by-side M07 disk/sweep geometry on the 390x844 viewport.",
-    "Implemented a model-local M07 portrait presentation layout that stacks the disk above the static-force sweep in the formula-safe region and shortens the mobile sweep caption. The bounds/fit regression passes locally; no physics, initial state, shared host, global CSS, or other model source changed.",
-    "The run 47525201234 exact matrix stopped at the first M02 mobile direct-speech formula-scroll check because the audit compared hidden full-screen sliders with workbench slider values. Corrected the audit to compare controls visible in the current mode, and to assert the real wheel gesture moved the scroll container before recording the final-row screenshot. This check is local and awaits a public rerun.",
-    "M02 ACCEPTED on public Actions run 47534818025 at product 22c9aee5bc8d23e47f852c74ac250d22b79378e5: 7 test files/37 assertions, exact 6-preset × 3-mode × 5-viewport matrix (90 screenshots), six live playback/control audits, 49 visible formula-tail wheel checks with physical state and parameters unchanged, and six zoom/pan/reset invariance checks. Matrix artifact 15939206994 SHA256 6145b80adf02b57031e58dcf395ede638f2d4abe2c0e68e47d7f6936b9997603; M02-specific dynamic artifact 15938592573 SHA256 983216c3f94d31bbce401206f4c86c7260ef1fa60122f3feb1467828135ab9ed. Manual review passed M02 screenshot composition, force geometry, formula legibility, and fixed-support moment readout.",
-    "M03 ACCEPTED on public run 47538116413 at product 42ed20fb63b5e45cb4bbb102bb1292aaabd2e826. M03-specific matrix coverage is 20 screenshots per mode across four presets and five exact viewports; all four camera invariance checks preserve state/inputs; all four physical audits and 26 assertions pass. Artifact 15940656053 has two M07-only formula-scroll errors and zero M03 errors."
-  ],
+  "final_validation": {
+    "workflow_run_id": 47545152757,
+    "workflow_run_url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47545152757",
+    "conclusion": "success",
+    "checked_out_sha": "1ddc616a215f3b5f314ef287dcfd47fc51049946",
+    "typecheck": "PASS",
+    "model_regressions": {
+      "test_files": 12,
+      "assertions": 90,
+      "per_model": {
+        "M02": 37,
+        "M03": 26,
+        "M07": 27
+      }
+    },
+    "build": {
+      "base_path": "/PhysForge/",
+      "entry_gzip_bytes": 332002,
+      "entry_budget_bytes": 358400,
+      "dist_sha256": "04a40ae23321cfb19eec590eb2b13715cfb00e076917a248471ff8902ec44a75",
+      "index_sha256": "d9f2feaeee2e41cfd45e7e389af36abf1c222da5570adfcb71897cce48bcd15f",
+      "build_artifact": {
+        "id": 15943675170,
+        "name": "luna-cloud-3-build-evidence",
+        "sha256": "2541caf67ec777d97c833cf355579a8dbcb1d9d4df8a72e9c029901b69537c40"
+      },
+      "distribution_artifact": {
+        "id": 15943356440,
+        "name": "luna-cloud-3-dist",
+        "sha256": "ad8e441c93e3c85dd56c031b7dbc412cbf114d53662b3eeaec0e7085fe7be95b"
+      }
+    },
+    "real_dynamic_jobs": {
+      "expected": 11,
+      "passed": 11,
+      "models": {
+        "M02": 6,
+        "M03": 4,
+        "M07": 6
+      },
+      "evidence_artifacts": {
+        "M02": {
+          "id": 15942254798,
+          "name": "luna-cloud-3-m02-dynamics",
+          "sha256": "ae34cf25a67a5f880845d5bb1ae6f476b09485cb37af0b31211ab9d319d7dc8f"
+        },
+        "M03": [
+          {
+            "preset": "boat-dock-winch",
+            "id": 15942479206,
+            "sha256": "2e57ae3e9c8db2ba341f5a9f34ece107dc41553af9df2df883f9c800300e8f35"
+          },
+          {
+            "preset": "ladder-sliding-wall",
+            "id": 15943257918,
+            "sha256": "a0c339f5d8f888416c7f2d0e7ec3db14fc4c0c0685c6a23e7935a583889271b0"
+          },
+          {
+            "preset": "wedge-vertical-rod",
+            "id": 15943262768,
+            "sha256": "1a5c4db84de326ca27c3f2fb305d830bad218b510413ed57faba875c7170fe8c"
+          },
+          {
+            "preset": "dual-rope-asymmetric",
+            "id": 15943541951,
+            "sha256": "653f6b0f0bf9b089e6cbd541b851ff4f0e421995c5780d10da938990ca6a0706"
+          }
+        ],
+        "M07": [
+          {
+            "preset": "turntable-friction-flip",
+            "id": 15943301596,
+            "sha256": "61738935e9dce9042a5cb5c73bf94e444f50a761f16be8e39b87c74260a1b475"
+          },
+          {
+            "preset": "turntable-breakout",
+            "id": 15943187848,
+            "sha256": "1a0456bfa62b02d818f6b31ee54038edb1de9db5cdf5441d61c81cfcdd17508c"
+          },
+          {
+            "preset": "conical-pendulum-steady",
+            "id": 15943067891,
+            "sha256": "3046ac1e45f82c60b5f942947efc30c36081ad24e01ecc53747a9a82da8b9a24"
+          },
+          {
+            "preset": "turntable-a-dominant",
+            "id": 15942863137,
+            "sha256": "c767dc9e58f0f95476e77e6e82140f0c4d1037c8e4d5671a0b051595bd562565"
+          },
+          {
+            "preset": "turntable-balanced",
+            "id": 15943337610,
+            "sha256": "66b5afc1009da581b9a9d396537a53c1a8369bb81293609695f929b50211328a"
+          },
+          {
+            "preset": "conical-pendulum-rest",
+            "id": 15943585838,
+            "sha256": "7555679f1a13d0ddd74ec5fd6fd1d156e30ba3e330b4d35f65ebb3dbeec3870f"
+          }
+        ]
+      }
+    },
+    "exact_interaction_matrix": {
+      "viewports": [
+        "1024x571-dpr1-chalkboard",
+        "1920x1080-dpr1-chalkboard",
+        "3840x2160-dpr1-chalkboard",
+        "390x844-dpr2-chalkboard",
+        "1920x1080-dpr1-projector"
+      ],
+      "modes": {
+        "workbench": 80,
+        "direct_speech": 80,
+        "story": 80
+      },
+      "core_screenshots": 240,
+      "formula_tail_screenshots": 13,
+      "total_screenshots": 253,
+      "formula_scroll_interactions": 52,
+      "formula_scroll_by_mode": {
+        "workbench": 10,
+        "direct_speech": 21,
+        "story": 21
+      },
+      "camera_invariance_checks": 16,
+      "external_requests": 0,
+      "browser_errors": 0,
+      "evidence_artifact": {
+        "id": 15943163618,
+        "name": "luna-cloud-3-exact-viewport-evidence",
+        "sha256": "404a4b3945d6bc6dc6a23e40b74df1e7c8f82a8ef0d6eafb697e612e1601b6c3"
+      }
+    }
+  },
+  "artifact_retention_expires_utc": "2026-12-19",
+  "scope_review": {
+    "compared_against": "e293743fb2869f61a14ada5e40f74e7d6767a572",
+    "changed_owned_areas": [
+      "simulations/mech-dynamic-equilibrium/**",
+      "simulations/mech-constrained-velocity/**",
+      "simulations/mech-conical-turntable/**"
+    ],
+    "added_line_infrastructure": [
+      ".github/workflows/luna-cloud-3-mechanics.yml",
+      "scripts/requalification-luna-cloud-3-matrix.mjs",
+      "LUNA_CLOUD_3_RUN_STATE.json",
+      "docs/ui-reference-replica/luna-cloud-3-handoff.md"
+    ],
+    "shared_host_or_global_css_changed": false,
+    "other_construction_lines_changed": false,
+    "merged_to_main": false,
+    "deployed": false
+  },
   "completed": [
-    "Created the independent construction branch at the requested shared baseline.",
-    "Migrated the C M02 and M07 formula-display source/test changes without importing unrelated branch changes. M02 is already pushed; this commit is the separate M07 model milestone.",
-    "Passed all 87 model regression assertions and the public M02 dynamics plus all 10 M03/M07 physical-dynamics jobs in run 47525201234; the shared exact matrix still needs a rerun after its test-harness fix and M07 portrait layout change.",
-    "M02 accepted independently after run 47534818025; all 6 presets passed live dynamic/control checks and the full visual interaction matrix with initial physics state preserved.",
-    "M03 ACCEPTED on run 47538116413: four physical preset audits, 60 exact-matrix screenshots, four camera invariance checks, 26 M03 assertions, and manual phone review."
+    "Created the independent branch from the exact shared baseline.",
+    "Inherited the C-line M02 and M07 owned source/test edits; completed strict real-preset and screenshot acceptance for M03.",
+    "Completed M02, M03 and M07 model source work, regression gates, public-runner dynamic demonstrations, exact viewport screenshots and real interaction checks.",
+    "Manually reviewed final M07 Story captures at 1024x571 chalkboard, 1920x1080 projector, 3840x2160 chalkboard, and 390x844 phone; confirmed formula and subject composition.",
+    "Committed reproducible public-runner evidence and STOPPED handoff."
   ],
-  "remaining": [
-    "Compact M07 critical-omega formulas, rerun the public workflow, and manually inspect the final screenshots.",
-    "Write final reproducible Cloud Luna 3 evidence handoff and STOPPED root state; list any cloud-only work not performed."
-  ],
-  "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Finish M07 compact-formula browser acceptance on the latest product source, inspect all assigned-model evidence, then write the final handoff and STOPPED state."
+  "remaining": [],
+  "all_assigned_tasks_done": true,
+  "stop_reason": "All assigned models are accepted and the reproducible handoff is committed; independent construction line stopped.",
+  "next_action": "None. STOPPED."
 }
