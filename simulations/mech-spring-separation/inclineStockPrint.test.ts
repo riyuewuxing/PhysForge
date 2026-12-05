@@ -61,12 +61,12 @@ describe('M08 exact incline worksheet caption clearance',()=>{
     const s=createInitialState(incline);
     expect(plugin.exportDiagramIR!(s,incline,without).primitives)
       .toEqual(springDiagram(s,incline,without).items.map(q=>q.primitive));
-    for(const v of [p,...springSepPresets.filter(q=>q.id!==target&&q.id!==horizontal&&q.id!=='spring-recontact'&&q.id!=='external-pull-early-sep').map(q=>get(q.id))]){
+    for(const v of [p,...springSepPresets.filter(q=>q.id!==target&&q.id!==horizontal&&q.id!=='spring-recontact'&&q.id!=='external-pull-early-sep'&&q.id!=='spring-zero-tangent').map(q=>get(q.id))]){
       const a=createInitialState(v);
       expect(plugin.exportDiagramIR!(a,v).primitives).toEqual(springDiagram(a,v).items.map(q=>q.primitive));
     }
     // Horizontal output is intentionally from its existing separate hook;
     // its signed stock test still covers it. The newly intentional recontact
-    // and early-pull changes have their own stricter tests and previous-SVG negatives.
+    // and early-pull/zero-tangent changes have their own stricter tests and previous-SVG negatives.
   });
 });

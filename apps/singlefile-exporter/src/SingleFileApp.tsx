@@ -1,4 +1,5 @@
 import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
+import { classroomCompressionStep } from '../../../simulations/mech-spring-separation/classroomCompression.js';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import katex from 'katex';
 import uPlot from 'uplot';
@@ -1201,6 +1202,8 @@ export const SingleFileApp: React.FC = () => {
           {(targetPlugin.getParamFields?.(params)??targetPlugin.paramSchema).filter(field=>circuitSlice?(CIRCUIT_FIELDS[String(params.topology)]??[]).includes(field.key):opticalSlice?(OPTICAL_FIELDS[String(params.sceneMode)]??[]).includes(field.key):mechanicsSlice?(MECHANICS_FIELDS[String(params.scenario)]??[]).includes(field.key):true).map((field) => {
             const val = params[field.key] ?? field.defaultValue;
             if (field.kind === 'number') {
+              const numericValue=typeof val==='number'?val:field.defaultValue;
+              const effectiveStep=classroomCompressionStep(targetPlugin.meta.id,field.key,params,numericValue,field.step);
               return (
                 <div key={field.key} className="text-xs space-y-0.5">
                   <div className="flex justify-between">
@@ -1214,7 +1217,7 @@ export const SingleFileApp: React.FC = () => {
                     data-testid={'sf-param-'+field.key}
                     min={field.min}
                     max={field.max}
-                    step={field.step}
+                    step={effectiveStep}
                     value={typeof val === 'number' ? val : field.defaultValue}
                     onChange={(e) => {
                       const next = resolvePluginParams(targetPlugin.paramSchema, {

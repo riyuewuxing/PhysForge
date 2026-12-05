@@ -47,3 +47,28 @@ export function fitEarlySeparationStory(s:SpringSepState,p:SpringSepParams,v:Vie
     offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,
     offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
+
+/** Classroom zero-force tangent: fit a stationary lane to a whole actual
+ * positive-contact cycle. This never changes the engine or adds a terminal. */
+let tangentEnvelope:EarlyBounds|null=null;
+export function fitTangentSpringStory(p:SpringSepParams,v:Viewport,safe:Safe):Viewport|null{
+  if(p.mass1!==1||p.mass2!==2||p.springK!==30||p.inclineDeg!==30||p.initialComp!==.98||p.externalForce!==0)return null;
+  if(!tangentEnvelope){
+    let q=createInitialState(p), envelope=springDiagram(q,p).bounds;
+    const period=2*Math.PI/Math.sqrt(p.springK/(p.mass1+p.mass2));
+    const count=Math.ceil(period*240);
+    for(let i=0;i<count;i++){
+      q=stepSpringSeparation(q,p,period/count).nextState;
+      if(q.separated||q.terminal)return null;
+      envelope=unionEarly(envelope,springDiagram(q,p).bounds);
+    }
+    tangentEnvelope=envelope;
+  }
+  const b=tangentEnvelope;
+  if(safe.right-safe.left<70||safe.bottom-safe.top<70)return null;
+  const ppm=.92*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
+  if(!Number.isFinite(ppm)||ppm<=0)return null;
+  return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),
+    offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,
+    offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
+}

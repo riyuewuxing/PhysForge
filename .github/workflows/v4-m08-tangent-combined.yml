@@ -1,0 +1,62 @@
+name: V4 M08 tangent and reversible range at the adjoining decimal boundary
+on:
+  push:
+    branches: ['cloud/v4-dot-m08-tangent-combined']
+    paths: ['.github/workflows/v4-m08-tangent-combined.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m08-tangent-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify the exact CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run simulations/mech-spring-separation
+      - name: Build exact current Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Measure actual Story5, active clocks and exact native stock range in two origins
+        run: |
+          node --check scripts/dot-m08-tangent-combined.mjs
+          node scripts/dot-m08-tangent-combined.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-tangent-combined-native
+          path: artifacts/v4-m08-tangent-combined/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-tangent-exact-dist
+          path: apps/web/dist/
+          if-no-files-found: ignore
+          retention-days: 15
