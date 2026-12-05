@@ -3,7 +3,7 @@ import { stepBorisPusher } from '@physforge/physics-core';
 import { describe, expect, it } from 'vitest';
 import { stseEmDevicesSuitePlugin } from './plugin.js';
 import { emDevicesPresets } from './presets.js';
-import { getDeviceSchematic } from './deviceGeometry.js';
+import { getDeviceSchematic, deviceClassroomGeometry, deviceDiagramPoint, deeOutline } from './deviceGeometry.js';
 import { getCyclotronPlan,sampleCyclotron,cyclotronHistory,C_LIGHT,CYCL_DISPLAY_RADIUS } from './cyclotronFlight.js';
 import { BEAM_LENGTH_M,RIGHT_X,SELECTOR_HALF_GAP,beamScale,sampleBeamFlight } from './particleFlight.js';
 import {
@@ -247,4 +247,25 @@ describe('stse-em-devices-suite physics invariants (S02)', () => {
       expect(Number.isFinite(st.selectedSpeed)).toBe(true);
     }
   });
+});
+
+it('derives camera domain from the real apparatus, cues, captions and finite particle path',()=>{
+  for(const device of ['velocity-selector','mass-spectrometer','cyclotron','hall-sensor','mhd-generator','em-flowmeter'] as const){
+    const p={...getPreset(0),device},d=getDeviceSchematic(device,p),f=deviceClassroomGeometry(p);
+    const check=(q:{x:number;y:number})=>{
+      expect(q.x).toBeGreaterThanOrEqual(f.bounds.minX-1e-8);expect(q.x).toBeLessThanOrEqual(f.bounds.maxX+1e-8);
+      expect(q.y).toBeGreaterThanOrEqual(f.bounds.minY-1e-8);expect(q.y).toBeLessThanOrEqual(f.bounds.maxY+1e-8);
+    };
+    for(const part of d.parts){
+      if(part.kind==='dee')deeOutline(part).forEach(check);
+      else{check({x:part.x-part.width/2,y:part.y-part.height/2});check({x:part.x+part.width/2,y:part.y+part.height/2});}
+    }
+    for(const c of d.cues){check(c);check({x:c.x+c.dx,y:c.y+c.dy});}
+    d.labels.forEach(check);f.captions.forEach(check);
+    let s=createInitialState(p);
+    for(let i=0;i<20;i++){
+      check(deviceDiagramPoint(s.particlePos.x,s.particlePos.y));s.trail.map(q=>deviceDiagramPoint(q.x,q.y)).forEach(check);
+      s=stepEmDevices(s,p,.3).nextState;
+    }
+  }
 });

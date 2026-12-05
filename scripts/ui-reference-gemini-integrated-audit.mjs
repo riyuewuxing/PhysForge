@@ -331,15 +331,15 @@ function verifyMeasuredLane(frame, model, automatic=true) {
 }
 
 // Exact model-specific rendered snapshots, not a sleep or UI timer proxy.
-function verifyNuclearFraming(frame,automatic=true){
-  const d=JSON.parse(frame.geom.dataset.nuclearFraming??'null');
-  assert.ok(d&&d.scale>0&&Number.isFinite(d.scale),'N03 framing absent');
+function verifyFiniteFraming(frame,key,automatic=true){
+  const d=JSON.parse(frame.geom.dataset[key]??'null');
+  assert.ok(d&&d.scale>0&&Number.isFinite(d.scale),'finite framing absent: '+key);
   assert.equal(d.automatic,automatic);
   const {bounds:b,lane:l}=d;
-  if(automatic&&l.right-l.left>=160&&l.bottom-l.top>=140){
+  if(automatic&&l.right-l.left>=(key==='deviceFraming'?150:160)&&l.bottom-l.top>=(key==='deviceFraming'?110:140)){
     assert.ok(b.left>=l.left-1&&b.right<=l.right+1&&b.top>=l.top-1&&b.bottom<=l.bottom+1,JSON.stringify(d));
     const used=Math.max((b.right-b.left)/(l.right-l.left),(b.bottom-b.top)/(l.bottom-l.top));
-    assert.ok(used>=.66,'finite diagram too small in measured lane '+used);
+    assert.ok(used>=(key==='deviceFraming'?.56:.66),'finite diagram too small in measured lane '+used);
   }
   return d;
 }
@@ -436,7 +436,8 @@ try {
           const batchA=Boolean(mod.snapshot);
           if(batchA){
             row.batchAStudio=batchAFrame(row.frames.studio,mod);
-            if(mod.code==='N03')row.nuclearStudio=verifyNuclearFraming(row.frames.studio);
+            if(mod.code==='N03')row.nuclearStudio=verifyFiniteFraming(row.frames.studio,'nuclearFraming');
+            if(mod.code==='S02')row.deviceStudio=verifyFiniteFraming(row.frames.studio,'deviceFraming');
             assert.equal(row.batchAStudio.time,0,'selected preset is not at initial time');
             row.batchAStatic=mod.staticPresets?.includes(presetId)??false;
           }
@@ -462,7 +463,8 @@ try {
             await page.mouse.up({button:'middle'});
             if(batchA){
               row.frames.manualPan=await captureFrame(page,`${basePrefix}__manual_pan`,vp.theme);
-              if(mod.code==='N03'){const pan=verifyNuclearFraming(row.frames.manualPan,false);assert.ok(Math.abs(pan.offsetX-row.nuclearStudio.offsetX)>20,'N03 pan unchanged');}
+              if(mod.code==='N03'){const pan=verifyFiniteFraming(row.frames.manualPan,'nuclearFraming',false);assert.ok(Math.abs(pan.offsetX-row.nuclearStudio.offsetX)>20,'N03 pan unchanged');}
+              if(mod.code==='S02'){const pan=verifyFiniteFraming(row.frames.manualPan,'deviceFraming',false);assert.ok(Math.abs(pan.offsetX-row.deviceStudio.offsetX)>20,'S02 pan unchanged');}
               assertBatchAState(row.frames.studio,row.frames.manualPan,mod,'pan modified a physical parameter/state');
               row.manualPanGeometry={before:row.frames.studio.metrics.fgBboxCss,after:row.frames.manualPan.metrics.fgBboxCss};
               if(mod.code==='M11'){
@@ -504,7 +506,8 @@ try {
               }
               if(batchA){
                 row.batchAFullscreen=batchAFrame(row.frames.fullscreen,mod);
-                if(mod.code==='N03')row.nuclearFull=verifyNuclearFraming(row.frames.fullscreen);
+                if(mod.code==='N03')row.nuclearFull=verifyFiniteFraming(row.frames.fullscreen,'nuclearFraming');
+                if(mod.code==='S02')row.deviceFull=verifyFiniteFraming(row.frames.fullscreen,'deviceFraming');
                 assert.equal(row.batchAFullscreen.time,row.batchAStudio.time,'fullscreen reset physical/demo clock');
                 assertBatchAState(row.frames.studio,row.frames.fullscreen,mod,'fullscreen modified physical state');
               }
@@ -512,7 +515,8 @@ try {
                 await batchAPlay(page,row,mod);
                 row.frames.fullscreenLate=await captureFrame(page,`${basePrefix}__fullscreen_late`,vp.theme);
                 row.batchALate=batchAFrame(row.frames.fullscreenLate,mod);
-                if(mod.code==='N03')row.nuclearLate=verifyNuclearFraming(row.frames.fullscreenLate);
+                if(mod.code==='N03')row.nuclearLate=verifyFiniteFraming(row.frames.fullscreenLate,'nuclearFraming');
+                if(mod.code==='S02')row.deviceLate=verifyFiniteFraming(row.frames.fullscreenLate,'deviceFraming');
                 assert.ok(row.batchALate.time>row.batchAFullscreen.time,'rendered clock did not advance');
                 await page.waitForTimeout(180);
                 const paused=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-'+mod.snapshot.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())));
@@ -543,7 +547,8 @@ try {
               if(batchA){
                 row.frames.studioReturn=await captureFrame(page,`${basePrefix}__studio_return`,vp.theme);
                 row.batchAReturn=batchAFrame(row.frames.studioReturn,mod);
-                if(mod.code==='N03')row.nuclearReturn=verifyNuclearFraming(row.frames.studioReturn);
+                if(mod.code==='N03')row.nuclearReturn=verifyFiniteFraming(row.frames.studioReturn,'nuclearFraming');
+                if(mod.code==='S02')row.deviceReturn=verifyFiniteFraming(row.frames.studioReturn,'deviceFraming');
                 assert.equal(row.batchAReturn.time,(row.batchALate??row.batchAFullscreen).time,'return reset rendered clock');
                 assertBatchAState(row.frames.fullscreenLate??row.frames.fullscreen,row.frames.studioReturn,mod,'exit fullscreen modified physical state');
               }

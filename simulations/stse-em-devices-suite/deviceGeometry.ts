@@ -156,3 +156,31 @@ export function deeOutline(part: DevicePart): {x:number;y:number}[] {
     return {x:center+part.width*Math.cos(angle),y:part.y+part.height/2*Math.sin(angle)};
   });
 }
+
+/** Finite normalized apparatus and display motion domain. No SI dimensions or
+ * trajectory are rescaled independently of the camera. Caption anchors let
+ * the host reserve their measured CSS-pixel ink separately. */
+export function deviceClassroomGeometry(p:EmDevicesParams){
+  const d=getDeviceSchematic(p.device,p),points:{x:number;y:number}[]=[{x:1.28,y:-.6},{x:1.28,y:.6}];
+  const captions=d.labels.map(q=>({...q,kind:'center' as 'center'|'cue'}));
+  if(p.device==='velocity-selector')points.push({x:-1.65,y:-.6},{x:-1.65,y:.6});
+  for(const q of d.parts){
+    if(q.kind==='dee')points.push(...deeOutline(q));
+    else points.push({x:q.x-q.width/2,y:q.y-q.height/2},{x:q.x+q.width/2,y:q.y+q.height/2});
+  }
+  for(const q of d.fields)points.push({x:q.x-.045,y:q.y-.045},{x:q.x+.045,y:q.y+.045});
+  for(const c of d.cues){
+    points.push({x:c.x,y:c.y},{x:c.x+c.dx,y:c.y+c.dy});
+    captions.push({x:c.id==='mhd-load-current'?Math.max(c.x,c.x+c.dx):c.x+c.dx/2,y:c.y+c.dy/2,text:c.label,kind:'cue'});
+  }
+  if(p.device==='cyclotron'){
+    points.push({x:-.25-CYCL_DISPLAY_RADIUS,y:-CYCL_DISPLAY_RADIUS},{x:-.25+CYCL_DISPLAY_RADIUS,y:CYCL_DISPLAY_RADIUS+.12});
+    captions.push({x:-.25,y:-1.08,text:'浅色：抽样历史圆弧 · 亮色：最近实际轨迹',kind:'center'});
+  }else{
+    const depth=p.device==='mass-spectrometer'?SPECTROMETER_DEPTH:p.device==='velocity-selector'?.82:0;
+    points.push(deviceDiagramPoint(-1.5,-depth),deviceDiagramPoint(1.5,depth));
+  }
+  points.push(...captions);
+  return {bounds:{minX:Math.min(...points.map(q=>q.x))-.035,maxX:Math.max(...points.map(q=>q.x))+.035,
+    minY:Math.min(...points.map(q=>q.y))-.035,maxY:Math.max(...points.map(q=>q.y))+.035},captions};
+}
