@@ -27,3 +27,16 @@ export function measuredFiniteDiagramLane(w:number,h:number,os:readonly LaneObst
     o.role==='panel'&&o.rect.top<=headerBottom+edge&&o.rect.bottom<=h*.4
       ?{...o,role:'title' as const}:o));
 }
+
+/** A live device formula card can grow after lazy KaTeX loads. In portrait,
+ * reserve its entire real height if the remaining full-width diagram lane
+ * accommodates the device and its two-line numerical readout. */
+export function measuredDeviceLane(w:number,h:number,os:readonly LaneObstacle[],presentation:boolean):LaneRect{
+ const ordinary=measuredFiniteDiagramLane(w,h,os,presentation);
+ if(!presentation||w>=h)return ordinary;
+ const visible=intersectingLaneObstacles(w,h,os),edge=Math.max(12,Math.min(w,h)*.035);
+ const titleBottom=Math.max(edge,...visible.filter(o=>o.role==='title').map(o=>o.rect.bottom));
+ const below=measuredDiagramLane(w,h,visible.map(o=>
+   o.role==='panel'&&o.rect.top<=titleBottom+edge?{...o,role:'title' as const}:o));
+ return below.right-below.left>=220&&below.bottom-below.top>=200?below:ordinary;
+}
