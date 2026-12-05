@@ -3,8 +3,8 @@
   "agent": "Luna Cloud 1",
   "branch": "assist/v4-cloud-luna-1-integrated-evidence",
   "task_id": "PF-V4-CL1-EVIDENCE-02",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:17:57Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-05T16:19:12Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "last_evidence": [
     {
@@ -140,9 +140,12 @@
     "T02 scoped actual controls/rendering evidence and transfer completed."
   ],
   "remaining": [
-    "Persist final night-shift handoff and pass proven visual issues to Sol. Strict, full display combinations and hardware remain separate."
+    "Sol: resolve confirmed N02 1024 title and 1024/UHD bottom transport occlusion and S01 phone flat projection pitch readout/handle clearance.",
+    "Sol: actual hardware, complete strict A–G / four flagship comparison and final L3 / integration; not signed here."
   ],
-  "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Save STOPPED after verifying exact branch diff and evidence index."
+  "all_assigned_tasks_done": true,
+  "stop_reason": "Finished the explicitly assigned scoped evidence/retakes for CL1 then X02 and T02; no remaining independent task in that package. Shared-stage defects and final strict remain with Sol. No quota exhaustion inferred.",
+  "next_action": "Sol read handoff and independently integrate/review exact compatible scopes. No automatic resumption, no deployment.",
+  "final_handoff_path": "docs/ui-reference-replica/LUNA_CLOUD_1_OVERNIGHT_HANDOFF_20261205.md",
+  "previous_checkpoint": "8556c892f592f60b5b8f68114d8c60364100337a"
 }
