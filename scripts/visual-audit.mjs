@@ -4017,6 +4017,12 @@ async function auditV3DeviceGeometry(page, origin, screenshot) {
   await page.goto(url.toString(), { waitUntil: 'networkidle' });
   await page.waitForFunction(() => document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id') === 'stse-em-devices-suite');
   const report = [];
+  const resetPaused = async () => {
+    const play=page.getByTestId('topbar').getByTestId('btn-play-pause');
+    if(await play.getAttribute('aria-label')==='暂停')await play.click();
+    await page.getByTestId('topbar').getByTestId('btn-reset').click();
+    await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.deviceRendered??'null')?.demoTime===0);
+  };
   for (const device of ['velocity-selector','mass-spectrometer','cyclotron','hall-sensor','mhd-generator','em-flowmeter']) {
     // The real model selector, not a synthetic scene or a screenshot mock.
     const deviceSelect = page.locator('#param-device');
@@ -4027,6 +4033,7 @@ async function auditV3DeviceGeometry(page, origin, screenshot) {
     if(device==='hall-sensor')await selectPreset(page,'hall-electron-vs-hole');
     if(device==='mhd-generator')await selectPreset(page,'mhd-peak-power');
     if(device==='em-flowmeter')await selectPreset(page,'flowmeter-open-circuit');
+    await resetPaused();
     const expectedScope={ 'velocity-selector':['selectedSpeed','particleSpeedMps','shared'], 'mass-spectrometer':['spectrometerRadiusM','particleSpeedMps','separate'],cyclotron:['cyclotronEnergyJ','cyclotronPhaseSlipRad','separate'],'hall-sensor':['hallVoltageMv','hallCurrentA','separate'],'mhd-generator':['mhdOutputWatt','mhdLoadCurrentA','separate'],'em-flowmeter':['flowVoltageMv','flowRateM3ps','separate']}[device];
     await page.waitForFunction(([a,b,units])=>document.querySelector('[data-testid="scope-channel-a"]')?.getAttribute('data-channel-key')===a&&document.querySelector('[data-testid="scope-channel-b"]')?.getAttribute('data-channel-key')===b&&document.querySelector('[data-testid="floating-scope-dock"]')?.getAttribute('data-scope-units')===units,expectedScope);
     if(screenshot)await screenshot('S02_'+device+'_scope');
@@ -4093,6 +4100,7 @@ async function auditV3DeviceGeometry(page, origin, screenshot) {
   const carrier=page.locator('#param-carrierType');
   if(!await carrier.isVisible())await page.getByText('更多参数与图层',{exact:false}).first().click();
   await carrier.selectOption('hole');
+  await resetPaused();
   await page.getByTestId('btn-fullscreen-speech').click();
   const sensorToggle=page.getByTestId('btn-view-3d-fullscreen');
   if((await sensorToggle.textContent())?.includes('3D 空间'))await sensorToggle.click();
@@ -4115,6 +4123,7 @@ async function auditV3DeviceGeometry(page, origin, screenshot) {
       if(!await checkbox.isVisible())await page.getByText('更多参数与图层',{exact:false}).first().click();
       await checkbox.check();
     }
+    await resetPaused();
     await page.getByTestId('btn-fullscreen-speech').click();
     const toggle=page.getByTestId('btn-view-3d-fullscreen');
     if((await toggle.textContent())?.includes('3D 空间'))await toggle.click();
