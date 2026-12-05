@@ -4,13 +4,22 @@
   "branch": "assist/v4-dot-overnight-cl5-geometry",
   "task_id": "PF-V4-NIGHT-CL5-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T15:51:59.499Z",
+  "updated_at_utc": "2026-12-05T15:59:11.382Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "product_status": "INTEGRATED_CANDIDATE_UNVERIFIED",
-  "last_evidence": [],
+  "last_evidence": [
+    {
+      "status": "SHARED_PUBLIC_DIST_READY",
+      "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "run_id": 47538721018,
+      "artifact_id": 15940551496,
+      "zip_sha256": "75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24"
+    }
+  ],
   "completed": [
     "Verified exact existing branch at the authorised candidate; no branch recreation.",
-    "Verified riyuewuxing/PhysForge visibility=public; standard CI and deploy push gates both limited to main."
+    "Verified riyuewuxing/PhysForge visibility=public; standard CI and deploy push gates both limited to main.",
+    "Indexed old model numerical/visual receipts, exact source trees and A–G candidate gaps; previous host artifacts not reused as current."
   ],
   "remaining": [
     "em-3d-magnetic-fields: scoped evidence gap audit (9 presets)",
@@ -18,5 +27,5 @@
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Index earlier artifacts and exact input closure, then reuse CL1's exact sealed build for independent, branch-only public-runner checks. No model or host edits without a measured local defect."
+  "next_action": "Run isolated CL5 exact archive checks and the two geometry/browser work packages; independently hash/review actual artifacts and preserve any failure."
 }

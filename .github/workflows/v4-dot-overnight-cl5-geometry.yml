@@ -1,0 +1,117 @@
+name: V4 overnight CL5 classroom field geometry
+on:
+  push:
+    branches: ['assist/v4-dot-overnight-cl5-geometry']
+    paths:
+      - '.github/workflows/v4-dot-overnight-cl5-geometry.yml'
+      - 'scripts/requalification-dot-overnight-cl5-geometry.mjs'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  classroom-evidence:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [e10-core, b1-core, e10-views, b1-views, e10-story, b1-story, e10-native, b1-native]
+    env:
+      SHARD: ${{ matrix.shard }}
+      PHYSFORGE_CL5_EXACT_ZIP: artifacts/cl5-exact-input.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Verify branch, approved product, and pinned shared archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/assist/v4-dot-overnight-cl5-geometry
+          test "$(gh api repos/riyuewuxing/PhysForge --jq .visibility)" = public
+          product=453365a4279b215a0aac2802737f8b9ba1d49522
+          test "$(git merge-base HEAD "$product")" = "$product"
+          test "$(git rev-parse "$product^{tree}")" = c2bab72df4534813d8b895f149c7de039f3c5151
+          gh api repos/riyuewuxing/PhysForge/actions/runs/47538721018/artifacts \
+            --jq '.artifacts[] | select(.id == 15940551496 and .name == "cl1-integrated-exact-dist" and .expired == false and .digest == "sha256:75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24") | .id' \
+            | grep -x 15940551496
+          mkdir -p artifacts
+          gh api repos/riyuewuxing/PhysForge/actions/artifacts/15940551496/zip > "$PHYSFORGE_CL5_EXACT_ZIP"
+          printf '%s  %s\n' 75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24 "$PHYSFORGE_CL5_EXACT_ZIP" | sha256sum -c -
+          unzip -tq "$PHYSFORGE_CL5_EXACT_ZIP"
+          mkdir -p apps/web/dist
+          unzip -q "$PHYSFORGE_CL5_EXACT_ZIP" -d apps/web/dist
+      - name: Install only test runner and workspace dependencies (no web rebuild)
+        run: pnpm install --frozen-lockfile
+      - name: Fetch existing verified public runner CJK font archive
+        uses: actions/download-artifact@v4
+        with:
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          name: requalification-runner-fonts
+          path: artifacts/cl5-runner-fonts
+      - name: Browser and runner CJK fonts
+        run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          if [ "$SHARD" = e10-core ] || [ "$SHARD" = b1-core ]; then pnpm exec playwright install ffmpeg; fi
+          (cd artifacts/cl5-runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/cl5-runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match 'Noto Sans CJK SC'
+      - name: Generate declared model-only offline slices
+        if: endsWith(matrix.shard, '-native')
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="artifacts/cl5-overnight/$SHARD"
+          mkdir -p "$OUT"
+          if [ "$SHARD" = e10-native ]; then
+            model=em-3d-magnetic-fields
+            presets=(finite-solenoid-3d uniform-3d-helical-pitch uniform-zero-field)
+          else
+            model=builder-composite-em-field
+            presets=(circle-magnetic-focusing crossed-eb-cycloid misconception-lorentz-work)
+          fi
+          for p in "${presets[@]}"; do
+            node apps/singlefile-exporter/export.mjs --model="$model" --preset="$p" --out="$PWD/$OUT/$p.html"
+          done
+      - name: Exact shared dist, real interaction and artifact digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check scripts/requalification-dot-overnight-cl5-geometry.mjs
+          node scripts/requalification-dot-overnight-cl5-geometry.mjs "$SHARD"
+      - name: Independently check emitted file hashes
+        if: always()
+        run: |
+          cd "artifacts/cl5-overnight/$SHARD"
+          test -s SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Keep original evidence even when a check failed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cl5-overnight-${{ matrix.shard }}
+          path: |
+            artifacts/cl5-overnight/${{ matrix.shard }}/
+            !artifacts/cl5-overnight/${{ matrix.shard }}/video-raw/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 28
