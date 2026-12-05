@@ -71,6 +71,11 @@ export function placeForcedStandaloneTheoryCard(input:{
   return x===null?null:{x,y:Math.min(Math.max(edge,worldY),height-cardH-edge)};
 }
 
+const undampedStock=shmResonancePresets.find(q=>q.id==='undamped-resonance')?.params;
+function isExactUndampedStock(p:ShmResonanceParams):boolean{
+  return !!undampedStock&&Object.entries(undampedStock).every(([key,value])=>p[key as keyof ShmResonanceParams]===value);
+}
+
 export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams, ShmResonanceState>({
   meta: {
     id: 'mech-shm-resonance',
@@ -182,6 +187,28 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const L = params.lengthL;
     const bx = L * Math.sin(state.theta);
     const by = -L * Math.cos(state.theta);
+    if(isExactUndampedStock(params)){
+      const theta=Math.atan2(Math.sin(state.theta),Math.cos(state.theta)),degrees=radToDeg(theta);
+      const shown=degrees!==0&&Math.abs(degrees)<.0005?degrees.toExponential(2):degrees.toFixed(3);
+      const geometry:DiagramPrimitive[]=[
+        {kind:'line',x1:-.6,y1:0,x2:.6,y2:0,strokeWidth:2},
+        {kind:'line',x1:0,y1:0,x2:0,y2:-L-.2,dashed:true},
+        {kind:'line',x1:0,y1:0,x2:bx,y2:by},{kind:'circle',cx:bx,cy:by,r:.1}
+      ];
+      // Coincident equilibrium/rod rays at true 0° need no angular stroke.
+      if(theta!==0)geometry.push({kind:'arc',cx:0,cy:0,r:Math.min(.35,.35*L),
+        startAngle:-Math.PI/2,endAngle:-Math.PI/2+theta});
+      const caption=(i:number,text:string,fontSize=14):DiagramPrimitive=>({
+        kind:'mathLabel',x:1.22,y:.26-i*.25,text,align:'start',fontSize
+      });
+      return {width:780,height:440,viewBox:{minX:-1.8,minY:-2.2,maxX:3.3,maxY:1.2},
+        title:'无阻尼受迫摆 · 线性谐振奇点',primitives:[...geometry,
+          caption(0,'实际摆角 θ = '+shown+'°',15),
+          caption(1,'L = '+L.toFixed(1)+' m；ωd = ω₀ = 3.000 rad/s'),
+          caption(2,'γ = 0；线性模型无有限周期特解'),
+          caption(3,'摆杆和角度取当前非线性状态')
+        ]};
+    }
     if(isExactForcedPeakStock(params)){
       // The physical rod and its angular dimension share the same rays.
       // The DiagramIR arc takes radians, not degrees; keep tiny angles tiny.
@@ -414,7 +441,10 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     }
     // This opt-in is absent in fullscreen, Story, tools, manual views and the
     // standalone host. Only the exact ordinary Ground theory card moves.
-    if(viewport.m11ForcedGroundTheoryCard===true&&isExactForcedPeakStock(params)&&
+    const exactUndamped=isExactUndampedStock(params);
+    const useForcedTeachingHosts=exactUndamped||isExactForcedPeakStock(params);
+    let placedStockTheory=false;
+    if(viewport.m11ForcedGroundTheoryCard===true&&useForcedTeachingHosts&&
        activeLayers.has('resonanceCurve')&&u>0&&u<1&&viewport.width>=900&&viewport.height>=460){
       // Leave the entire true/linear rod sweep and the outer bob + halo clear,
       // including motion outside the observed transient, not just the t=0 pose.
@@ -422,25 +452,25 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       const roomRight=Math.min(viewport.width-18,rigLeft-16);
       const x=Math.min(Math.max(18,origin.x),roomRight-cardW);
       const y=Math.max(86,Math.min(origin.y,viewport.height-cardH-28));
-      if(x>=18&&y+cardH<=viewport.height-28){origin={x,y};u=1;}
+      if(x>=18&&y+cardH<=viewport.height-28){origin={x,y};u=1;placedStockTheory=true;}
     }
     // The standalone host identifies only a plain rendering surface; the
     // exact model fingerprint, presentation geometry and fallback live here.
     let standaloneCardFits=false;
     const plainStandalone=(viewport as typeof viewport&{standaloneTeachingCanvas?:true}).standaloneTeachingCanvas===true;
     if(plainStandalone&&!viewport.m11ForcedGroundTheoryCard&&!viewport.m11ForcedStoryTheoryCard&&
-       isExactForcedPeakStock(params)&&activeLayers.has('resonanceCurve')&&u>0&&u<1){
+       useForcedTeachingHosts&&activeLayers.has('resonanceCurve')&&u>0&&u<1){
       ctx.save();ctx.font=(13*mark)+'px sans-serif';ctx.textAlign='center';
       const caption=ctx.measureText(rodCaption);ctx.restore();
       const half=Math.max(caption.actualBoundingBoxLeft,caption.actualBoundingBoxRight,caption.width/2,
         m.len(L)+Math.max(4,m.len(.08))+12)+2;
       const slot=placeForcedStandaloneTheoryCard({width:viewport.width,height:viewport.height,
         pivotX,worldX:origin.x,worldY:origin.y,rigHalfWidth:half});
-      if(slot){origin=slot;u=1;standaloneCardFits=true;}
+      if(slot){origin=slot;u=1;standaloneCardFits=true;placedStockTheory=true;}
     }
     const forcedStoryCard=viewport.m11ForcedStoryTheoryCard;
-    if(forcedStoryCard&&isExactForcedPeakStock(params)&&activeLayers.has('resonanceCurve')){
-      origin={x:forcedStoryCard.x,y:forcedStoryCard.y};u=forcedStoryCard.scale;
+    if(forcedStoryCard&&useForcedTeachingHosts&&activeLayers.has('resonanceCurve')){
+      origin={x:forcedStoryCard.x,y:forcedStoryCard.y};u=forcedStoryCard.scale;placedStockTheory=true;
     }
     ctx.save();
     ctx.translate(origin.x,origin.y);
@@ -481,7 +511,14 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       const w0=computeNaturalOmega(params), gamma=effectiveDamping(params);
       const peak=computeTheoreticalResonanceOmega(params);
       const amp=computeLinearResponseAmplitude(params,params.driveOmega);
-      if(gamma===0){
+      if(gamma===0&&exactUndamped&&placedStockTheory){
+        // Exact zero-state linear solution is finite at each shown time;
+        // there is no finite periodic particular amplitude or measured peak.
+        ctx.fillText('γ = 0，ωd = ω₀ = 3.000 rad/s',left+10,top+48);
+        ctx.fillText('线性模型：无有限周期特解',left+10,top+72);
+        ctx.fillText('θlin = (0.8/6) t sin(3t)',left+10,top+96);
+        ctx.fillText('实际摆角由非线性方程积分',left+10,top+121);
+      }else if(gamma===0){
         ctx.fillText('γ = 0：暂态不衰减',left+10,top+49);
         ctx.fillText('ωd = ω₀ 时非零驱动无有限峰',left+10,top+70);
         ctx.fillText(amp===null?'当前：无有限周期特解':'特解幅值 '+amp.toFixed(3)+' rad',left+10,top+93);
