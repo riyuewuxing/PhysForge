@@ -1,0 +1,14 @@
+{
+  "artifact": 15904273052,
+  "crc": 647,
+  "bytes": 20637982,
+  "sha": "809b355406e3c8fccc3726283bd5fe0f2f303aae512af8a44c8dd1dd7665543a",
+  "seal": {
+    "source": "f6b3ff6501e1698f9e846bb5d4835f8e253a131c",
+    "harness": "c0a5fda7555b86ab7ff0c46239afa25b152dd804",
+    "run": "47455623019",
+    "files": 646,
+    "indexSha256": "921fd71d58927fc0127073e280e52e937a34ce6a0d800cce23ea5110afb58abe",
+    "distSha256": "755c88e734418631fdeb2b65f362f01d0bba4582d5a0c6d35ae648c07fd48e2b"
+  }
+}
