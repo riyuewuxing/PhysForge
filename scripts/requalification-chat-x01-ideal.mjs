@@ -95,6 +95,20 @@ try{
         await input.fill('.04');await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]').dataset.mechanicsErrorRendered).m===.04);
         assert.deepEqual((await read(p)).rawDots,initial.rawDots);
         r.hangerZeroAndRestore=true;
+        const ruler=p.locator('#param-rulerOffsetCm');
+        if(!await ruler.isVisible()){const d=p.locator('details').filter({has:ruler});if(await d.count()===1&&!await d.evaluate(e=>e.open))await d.locator('summary').click();}
+        await ruler.fill('5');await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]').dataset.mechanicsErrorRendered).offset===5);
+        const shifted=await read(p);assert.deepEqual(shifted.rawDots,initial.rawDots);assert.deepEqual(shifted.curve,initial.curve);
+        for(let i=0;i<7;i++)near(shifted.dots[i].reading-initial.dots[i].reading,-5);
+        await ruler.fill('0');await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]').dataset.mechanicsErrorRendered).offset===0);
+        assert.deepEqual((await read(p)).dots,initial.dots);r.ruler=true;
+        const play=p.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
+        await play.click();await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]').dataset.mechanicsErrorRendered).t>.08);
+        await play.click();const paused=await read(p);assert.deepEqual(paused.rawDots,initial.rawDots);assert.deepEqual(paused.curve,initial.curve);
+        await settle(p);near((await read(p)).t,paused.t);await p.getByTestId('btn-step').click();
+        const stepped=await read(p);assert.ok(stepped.t>paused.t);assert.deepEqual(stepped.curve,initial.curve);
+        await p.getByRole('button',{name:'重置',exact:true}).click();await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]').dataset.mechanicsErrorRendered).t===0);
+        assert.deepEqual((await read(p)).rawDots,initial.rawDots);r.clock=true;
         const detail=p.locator('[data-testid=right-control-panel] details').filter({hasText:'图层'});
         for(const label of ['50Hz 打点纸带缩放刻度','a-F 拟合曲线与 CSV 实验叠加']){
           const box=p.getByRole('checkbox',{name:label,exact:true});
@@ -143,7 +157,7 @@ try{
   report.status=report.holds.length?'NATIVE_HOLDS_RETAINED':'NATIVE_SCOPED_PASS_NOT_STRICT';
 }finally{
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
-  console.log(JSON.stringify({source,status:report.status,phases:report.phases.map(p=>({name:p.name,status:p.status,error:p.error,photos:p.photos.map(x=>({file:x.file,sha256:x.sha256,ink:x.ink})),storyButtons:p.storyButtons,svg:p.svg,hangerZeroAndRestore:p.hangerZeroAndRestore,layers:p.layers,discreteStep:p.discreteStep})),holds:report.holds}));
+  console.log(JSON.stringify({source,status:report.status,phases:report.phases.map(p=>({name:p.name,status:p.status,error:p.error,photos:p.photos.map(x=>({file:x.file,sha256:x.sha256,ink:x.ink})),storyButtons:p.storyButtons,svg:p.svg,hangerZeroAndRestore:p.hangerZeroAndRestore,layers:p.layers,ruler:p.ruler,clock:p.clock,discreteStep:p.discreteStep})),holds:report.holds}));
   await browser?.close();if(server)await new Promise(resolve=>server.close(resolve));
 }
 if(report.holds.length)process.exitCode=1;
