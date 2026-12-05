@@ -1,4 +1,4 @@
-name: V4 W01 native fixed node vs moving antinode, Story 6 and 9
+name: V4 W01 native standing Story 6 and 9 safe margins and synchronized readouts
 on:
   push:
     branches: ['cloud/v4-dot-w01-standing-nodes']

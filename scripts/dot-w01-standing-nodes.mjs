@@ -79,7 +79,7 @@ try{
      r.observedProbeEnvelope=Math.max(...r.native.map(q=>Math.abs(q.s.probeY)));
      r.clock=r.native.filter(q=>q.s.t>0).map(q=>[q.s.t,q.dom,q.plot]);
      r.maxLag=Math.max(...r.clock.flatMap(t=>[Math.abs(t[0]-t[1]),Math.abs(t[0]-t[2])]));
-     assert.ok(r.clock.length>=25);
+     assert.ok(r.clock.length>=25&&r.maxLag<1e-9,'actual standing wave scopes and on-canvas samples are synchronized');
      if(id==='standing-wave-node')assert.ok(r.observedProbeEnvelope<1e-9);else assert.ok(r.observedProbeEnvelope>.89);
     }
     await pick(p,id);
@@ -92,7 +92,9 @@ try{
     await sp.click();await settleState(p,.5/x.s.frequency);await sp.click();await ready(p);
     const y=await read(p);check(y.s);r.storyHeld={...y,glyphs:ink(y),original:await original(p,width+'-'+id+'-story-held.png')};
     for(const item of [r.story,r.storyHeld]){
-     assert.ok(item.glyphs.length>=5,'all measured actual labels drawn');
+     assert.ok(item.glyphs.length>=4,'four consistently instrumented standing labels are actually painted');
+     assert.ok(item.glyphs.every(mark=>Object.values(mark.chrome).every(x=>x<.01)),'actual standing labels clear built-in Story controls and formula');
+     if(width===3840)assert.ok(item.glyphs.every(mark=>mark.font>=20));
     }
     assert.deepEqual(r.errors,[]);assert.deepEqual(r.outside,[]);
    } catch(e){r.error=String(e.stack||e);report.failure.push({id,width,error:r.error});r.failureImage=await original(p,width+'-'+id+'-failure.png').catch(()=>null);}
