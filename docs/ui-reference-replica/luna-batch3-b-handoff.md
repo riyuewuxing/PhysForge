@@ -11,7 +11,7 @@
 
 ## GitHub 推送状态
 
-本地产品提交及证据提交已保存于当前分支。按用户指示执行了一次禁交互推送；Git 返回配置的 `git-credential-manager.exe` 路径不存在，未收到成功推送确认。按认证阻塞规则停止，没有打开登录/凭据界面，也没有更换认证方式重试。因此远端分支更新状态未确认；本交接以本地分支 HEAD 为准。
+第一次禁交互推送遇到缺失的用户级 `git-credential-manager.exe`，没有成功确认；按认证规则停止，未打开登录/凭据界面。用户明确要求继续后，确认系统 `manager` 有已缓存的非交互授权（只检查存在性，不输出凭据），并仅用该 helper 重试。推送成功，GitHub 创建了 `origin/assist/v4-reference-batch3-luna-b`。整个过程没有使用 Edge、Windows Hello、通行密钥或 Actions/runner。此成功推送包含产品、交接及 241 个 B 包证据文件；后续若本交接再有更新，也会同步推送。
 
 ## 施工范围
 
