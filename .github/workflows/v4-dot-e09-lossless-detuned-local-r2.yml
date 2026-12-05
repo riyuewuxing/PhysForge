@@ -1,0 +1,86 @@
+name: V4 E09 exact lossless-detuned formula in real offline classroom
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-lossless-detuned']
+    paths:
+      - '.github/workflows/v4-dot-e09-lossless-detuned-local-r2.yml'
+      - 'scripts/requalification-e09-lossless-detuned-local-r2.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [file]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PHYSFORGE_LD_PRODUCT: 6ed715d856b477952d42e27c15302e3bcdc2a615
+      PHYSFORGE_LD_SCOPE: ${{ matrix.scope }}
+      PHYSFORGE_LD_OUT: artifacts/e09-lossless-detuned-local-r2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact existing lossless resonance product and only local evidence probe
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_LD_PRODUCT" HEAD)" = "$PHYSFORGE_LD_PRODUCT"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = 'a8f99131f3406ce4553772c87db94c72e5d14386'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = '569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = 'e9f6978b713dee916a1df2180595b817f3a1fcd3'
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = '8d7904da4dbf52f63f80856755288b5b0d9074bd'
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 'ffbeb331cdcdcca1493f277d31f008803569443f'
+          test "$(git rev-parse HEAD:packages/physics-core/src/integrators/index.ts)" = '4a757f50ff702a9ac848de6d7c960b6388e71890'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.ts)" = 'e08b2eb741cf15ce4752b0800e00c2900464ba71'
+          mkdir -p "$PHYSFORGE_LD_OUT"
+          git diff --name-only "$PHYSFORGE_LD_PRODUCT" HEAD | tee "$PHYSFORGE_LD_OUT/exact-scope-paths.txt" | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e09-lossless-detuned-local-r2.yml|scripts/requalification-e09-lossless-detuned-local-r2.mjs|docs/evidence/v4-e09-lossless-detuned/*) ;;
+              *) echo "Unexpected production change $f" >&2; exit 1 ;;
+            esac
+          done
+          printf 'product=%s\nharness=%s\nscope=%s\n' "$PHYSFORGE_LD_PRODUCT" "$GITHUB_SHA" "$PHYSFORGE_LD_SCOPE" > "$PHYSFORGE_LD_OUT/source.txt"
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck the model package and run new and neighboring exact E09 checks
+        run: |
+          set -o pipefail
+          pnpm --filter @physforge/simulations typecheck 2>&1 | tee "$PHYSFORGE_LD_OUT/model-types.log"
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.test.ts simulations/em-lc-rlc-oscillation/losslessResonanceClassroom.test.ts simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts simulations/em-lc-rlc-oscillation/zeroExcitationClassroom.test.ts 2>&1 | tee "$PHYSFORGE_LD_OUT/targeted-tests.log"
+      - name: Build only the actual selected stock lossless-detuned standalone
+        if: matrix.scope == 'file'
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset lc-lossless-detuned --out "$PHYSFORGE_LD_OUT/em-lc-rlc-oscillation.html" 2>&1 | tee "$PHYSFORGE_LD_OUT/export.log"
+          sha256sum "$PHYSFORGE_LD_OUT/em-lc-rlc-oscillation.html" >> "$PHYSFORGE_LD_OUT/source.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Known CJK font and genuine Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          pnpm exec playwright install --with-deps chromium
+      - name: Actual new finite-time mathematical reference in disconnected Chromium
+        run: node scripts/requalification-e09-lossless-detuned-local-r2.mjs
+        timeout-minutes: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-lossless-detuned-local-r2-${{ matrix.scope }}
+          path: artifacts/e09-lossless-detuned-local-r2/
+          if-no-files-found: error
+          retention-days: 30
