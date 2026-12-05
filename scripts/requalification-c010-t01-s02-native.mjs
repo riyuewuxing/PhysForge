@@ -22,7 +22,19 @@ const report={source,product,build,preset,changed,phases:[],errors:[],scope:'S02
 let browser,server,origin;
 const near=(a,b,tol=1e-7)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=tol*Math.max(Math.abs(b),1e-30),JSON.stringify({a,b,tol}));
 const settle=page=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
-async function photo(page,r,name,state){await settle(page);const file=name+'.png';r.photos.push({file,sha256:hash(await page.screenshot({path:path.join(out,file),animations:'disabled'})),state})}
+async function photo(page,r,name,state){await settle(page);const file=name+'.png';const entry={file,sha256:hash(await page.screenshot({path:path.join(out,file),animations:'disabled'})),state};r.photos.push(entry);
+ if(name==='offline-initial'||name==='offline-compact'){
+   const f=JSON.parse(await page.getByTestId('sf-canvas').getAttribute('data-device-framing')),q=f.bounds;
+   entry.framing=f;assert.ok(q.left>=30&&q.right<=f.width-30&&q.top>=77&&q.bottom<=f.height-29,JSON.stringify(f));
+   const availableW=f.width-2*Math.max(32,.055*f.width),availableH=f.height-Math.max(78,.15*f.height)-Math.max(30,.055*f.height);
+   assert.ok(Math.max((q.right-q.left)/availableW,(q.bottom-q.top)/availableH)>.995,'apparatus did not fit limiting safe dimension');
+   const ink=await page.getByTestId('sf-canvas').evaluate(c=>{const {width:w,height:h}=c,d=c.getContext('2d').getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1,n=0;
+     const colors=[[217,119,6],[56,189,248],[251,191,36],[74,222,128]];
+     for(let y=0;y<h;y++)for(let x=0;x<w;x++){let i=(y*w+x)*4;if(!colors.some(a=>Math.abs(d[i]-a[0])<14&&Math.abs(d[i+1]-a[1])<14&&Math.abs(d[i+2]-a[2])<14))continue;n++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+     return {w,h,n,x0,x1,y0,y1};
+   });entry.ink=ink;assert.ok(ink.n>25&&ink.x0>=3&&ink.x1<=ink.w-4&&ink.y0>=3&&ink.y1<=ink.h-4,'missing or clipped actual apparatus ink '+JSON.stringify(ink));
+ }
+}
 async function read(page){await page.waitForFunction(()=>!!document.querySelector('[data-testid=sf-canvas]')?.dataset.deviceRendered);await settle(page);return JSON.parse(await page.getByTestId('sf-canvas').getAttribute('data-device-rendered'))}
 async function waitState(page,fn){await page.waitForFunction(fn,null,{timeout:20000});return read(page)}
 function physics(s){

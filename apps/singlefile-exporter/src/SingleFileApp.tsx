@@ -81,6 +81,18 @@ function resolveSliceCamera(params:ParamRecord,width:number,height:number){
   if(opticalSlice)return (targetPlugin as unknown as OpticsSlicePlugin).resolveOpticsSliceCamera(params as OpticsParams,width,height);
   if(inductionScope)return (targetPlugin as unknown as InductionSlicePlugin).resolveInductionSliceCamera(params as InductionParams,width,height);
   if(magneticSlice)return (targetPlugin as unknown as MagneticSlicePlugin).resolveMagneticSliceCamera(params as Magnetic3dParams,width,height);
+  if(deviceScope){
+    // The standalone canvas already excludes its parameter panel and scope.
+    // Fit the actual schematic/path geometry, with fixed-pixel clearance for
+    // the two readout lines and captions. No device/trajectory rescaling.
+    const model=targetPlugin as unknown as typeof import('../../../simulations/stse-em-devices-suite/plugin.js').stseEmDevicesSuitePlugin;
+    const b=model.deviceClassroomGeometry(params as import('../../../simulations/stse-em-devices-suite/engine.js').EmDevicesParams).bounds;
+    const base=Math.max(1,.24*Math.min(width,height));
+    const left=Math.max(32,.055*width),right=width-left;
+    const top=Math.max(78,.15*height),bottom=height-Math.max(30,.055*height);
+    const ppm=Math.max(.1,Math.min(Math.max(1,right-left)/(b.maxX-b.minX),Math.max(1,bottom-top)/(b.maxY-b.minY)));
+    return {scale:ppm/base,offsetX:(left+right)/2-.45*width-(b.minX+b.maxX)/2*ppm,offsetY:(top+bottom)/2-.5*height+(b.minY+b.maxY)/2*ppm};
+  }
   return resolveInitialCameraTransform(targetPlugin as SimulationPluginV2<ParamRecord,unknown>,params,width,height);
 }
 const mechanicsSlice=targetPlugin.paramSchema.some(f=>f.key==='scenario'&&f.kind==='select'&&f.options.some(o=>o.value==='atwood-constrained'));
@@ -493,6 +505,11 @@ export const SingleFileApp: React.FC = () => {
       if(deviceScope&&frame){
         const s=drawState as import('../../../simulations/stse-em-devices-suite/engine.js').EmDevicesState;
         canvas.dataset.deviceRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm),inputSpeedMps:pm.particleSpeedMps,particlePos:s.particlePos,flight:s.flight,cyclotron:s.cyclotron,mhdEmfV:s.mhdEmfV,mhdInternalOhm:s.mhdInternalOhm,mhdInternalLossWatt:s.mhdInternalLossWatt});
+        const model=targetPlugin as unknown as typeof import('../../../simulations/stse-em-devices-suite/plugin.js').stseEmDevicesSuitePlugin;
+        const b=model.deviceClassroomGeometry(pm as import('../../../simulations/stse-em-devices-suite/engine.js').EmDevicesParams).bounds;
+        const view=viewportRef.current,ppm=getPixelsPerMeter(view);
+        const origin={x:.45*view.width+view.offsetX,y:.5*view.height+view.offsetY};
+        canvas.dataset.deviceFraming=JSON.stringify({width:view.width,height:view.height,ppm,bounds:{left:origin.x+b.minX*ppm,right:origin.x+b.maxX*ppm,top:origin.y-b.maxY*ppm,bottom:origin.y-b.minY*ppm}});
       }
       if(nuclearSlice&&frame)canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(atomicSlice&&frame)canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
