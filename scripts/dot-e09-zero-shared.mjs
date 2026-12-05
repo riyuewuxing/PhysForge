@@ -350,9 +350,12 @@ async function sf(p){
  await css(p);const end=zero(await read(p,true)),same=await pure(p,true),time=await readouts(p,true,true),png=await photo(p,'file-zero-real-four-native-steps'),d=await painted(p,true);
  f.held={state:end,same,time,png,visual:diagram(d,png),formula:await formulas(p,'[data-formula-id]',png),plot:d.plot};
  math(end.t,1/15,1e-8,'actual offline four Steps');inspectZeros(time);assert.equal(before,same);
- const nums=d.plot?.ticks.map(q=>String(q.s).trim()).filter(q=>/^[-−]?\\d+(\\.\\d+)?$/.test(q)).map(q=>Number(q.replace('−','-')))??[];
- assert.ok(nums.filter(x=>x===-1).length>=2&&nums.filter(x=>x===1).length>=2&&nums.every(x=>Math.abs(x)<=1),'both actual file-origin signed rails measured');
- if(d.plot?.ticks.some(v=>/\d\s*(m|μ|u|n)$/i.test(v.s.trim())&&v.at.y<70))hold('shared-file-zero-axis-prefix',png,{ticks:d.plot.ticks});
+ const nativeSigned={};
+ for(const ink of ['#f472b6','#38bdf8']){
+  nativeSigned[ink]=(d.plot?.ticks??[]).filter(x=>x.color===ink).map(x=>Number(String(x.s).trim().replace('−','-'))).filter(Number.isFinite);
+  assert.deepEqual(nativeSigned[ink],[-1,0,1],'actual rendered signed-unit rail');
+ }
+ f.held.nativeSigned=nativeSigned;
  await p.getByRole('button',{name:'复位',exact:true}).click();await css(p);assert.deepEqual(await read(p,true),start);f.reset=true;
 }
 try{

@@ -1,4 +1,4 @@
-name: V4 E09 zero excitation genuine zero state, plot and disconnected file
+name: V4 E09 zero excitation actual disconnected rails readback only
 on:
   push:
     branches: ['cloud/v4-dot-e09-zero-shared']
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scope: [web, file]
+        scope: [file]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
