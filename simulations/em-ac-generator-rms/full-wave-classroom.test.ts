@@ -51,7 +51,7 @@ describe('ideal full-wave rectifier classroom wording',()=>{
   expect(u(half,1024,576)).toEqual({text:'t/T · 源 T=0.50 s · Tᵤ=T',font:'11px sans-serif'});
   expect(u(half,3840,2160)).toEqual({text:'t/T · 源 T=0.50 s · Tᵤ=T',font:'20px sans-serif'});
   const hc=plugin.formatFormulas?.(at(half,0),half)?.[0]?.latex;
-  expect(hc).toBe('\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e),\\quad T_u=T\\end{gathered}');
+  expect(hc).toBe('\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e)\\\\T_u=T\\end{gathered}');
   expect(hc).not.toContain('\\tfrac{T}{2}');
  });
  it('prints a readable RMS number without substituting the actual two-lobed load and power polylines',()=>{

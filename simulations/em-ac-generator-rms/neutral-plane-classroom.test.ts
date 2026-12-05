@@ -26,7 +26,8 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   expect(labels(stock,t)).toContainEqual({text:'中性面 · 线圈平面 ⟂ B · e=0',font:'13px sans-serif'});
   const first=plugin.formatFormulas?.(real,stock).find(x=>x.id==='ac-rms-eq');
   expect(first?.label).toBe('θ：从 B 到线圈法线的有向角');
-  expect(first?.latex).toContain('\\theta=k\\pi:\\;|\\Phi|=BS,\\ e=0');
+  expect(first?.latex).toContain('\\theta=k\\pi\\Rightarrow|\\Phi|=BS');
+  expect(first?.latex).toContain('e=0');
   expect(first?.substitutedLatex).toContain('e=0.00');
  });
  it('does not round an off-neutral pose into an exact maximum or a falsely-zero induction',()=>{

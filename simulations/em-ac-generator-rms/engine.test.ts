@@ -15,6 +15,26 @@ function getPreset(idx: number): AcGeneratorParams {
 }
 
 describe('em-ac-generator-rms Simpson RMS & waveform tests (E07)', () => {
+  it('keeps generator and rectifier equations legible without losing RMS semantics', () => {
+    const sineParams=getPreset(0);
+    const sineState=createInitialState(sineParams);
+    const sine=emAcGeneratorRmsPlugin.formatFormulas?.(sineState,sineParams)??[];
+    const emf=sine.find(formula=>formula.id==='ac-rms-eq')?.latex??'';
+    expect(emf).toContain('\\Phi=BS\\cos\\theta');
+    expect(emf).toContain('\\theta=k\\pi\\Rightarrow|\\Phi|=BS');
+    expect(emf).toContain('e=0');
+
+    const halfParams=getPreset(1);
+    const halfState=createInitialState(halfParams);
+    const half=emAcGeneratorRmsPlugin.formatFormulas?.(halfState,halfParams)??[];
+    const waveform=half.find(formula=>formula.id==='ac-rms-eq')?.latex??'';
+    const heat=half.find(formula=>formula.id==='ac-rms-heat')?.latex??'';
+    expect(waveform).toContain('u=\\max(0,e)');
+    expect(waveform).toContain('T_u=T');
+    expect(heat).toContain('\\langle u^2\\rangle=\\frac1T\\int_0^T u^2dt');
+    expect(heat).toContain('U_{\\rm rms}=\\frac{E_m}{2}');
+    expect(heat).toContain('P_{\\rm avg}=\\frac{U_{\\rm rms}^2}{R}');
+  });
   it('computes RMS values across all 6 waveforms within < 1e-6 relative error', () => {
     const base = getPreset(0);
     const omega = 2 * Math.PI * base.freqHz;
