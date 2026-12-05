@@ -3984,7 +3984,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const wrap = uplotWrapRef.current;
     if (!wrap || oscilloscopeCollapsed || presentationMode) return;
 
-    const density = window.matchMedia('(min-width: 1600px) and (min-height: 850px)');
+    const density = window.matchMedia('(min-width: 1000px) and (min-height: 500px) and (orientation: landscape)');
     const measureHeight = () => (heroScope || density.matches)
       ? (wrap.parentElement?.clientHeight || (heroScope ? 152 : 104)) : measuredScope ? 104 : 84;
     // uPlot has no public API to update the axis font metrics in place.

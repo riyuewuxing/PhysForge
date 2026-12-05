@@ -642,52 +642,51 @@ input[type="range"].pf-slider::-moz-range-thumb {
   }
 }
 
-/* Reference-grade flagship material pass. Only the dark four-flagship shell
-   inherits these finishes. Keep the 48px/272px geometry, touch targets,
-   formula contents, and projector theme unchanged. */
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) {
+/* Original reference material is a shared dark-shell contract, not a four-model exception.
+   Projector contrast, physical color semantics and accessible controls are independent. */
+[data-theme="chalkboard"] [data-testid="app-shell"] {
   --pf-glass-gradient: radial-gradient(ellipse at 12% 0%, rgba(238,244,255,.10), transparent 66%), linear-gradient(157deg, rgba(66,71,80,.88) 0%, rgba(44,48,56,.90) 45%, rgba(36,40,47,.93) 100%);
   --pf-glass-shadow: 0 10px 28px rgba(0,0,0,.46), inset 0 1px 1px rgba(255,255,255,.23), inset 0 0 0 1px rgba(204,219,235,.035), inset 0 -1px 0 rgba(255,255,255,.07);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) :is([data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-formula"]) {
+[data-theme="chalkboard"] [data-testid="app-shell"] :is([data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-formula"]) {
   border-color: rgba(193,203,215,.22) !important;
   border-radius: 13px;
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="formula-card"] {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="formula-card"] {
   background: radial-gradient(ellipse at 48% 0%, rgba(140,151,168,.07), transparent 75%), linear-gradient(155deg, #16191f, #22262d);
   box-shadow: inset 0 1px 4px rgba(0,0,0,.48), 0 1px 0 rgba(238,245,255,.05);
   border-color: rgba(193,203,215,.15);
   border-radius: 8px;
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill {
   background: linear-gradient(155deg, rgba(90,95,104,.62), rgba(41,45,52,.87));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 7px rgba(0,0,0,.2);
   border-radius: 8px;
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill:hover,
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill[aria-expanded="true"] {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill:hover,
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill[aria-expanded="true"] {
   background: linear-gradient(155deg, rgba(116,127,140,.70), rgba(52,60,70,.95));
   border-color: rgba(103,232,249,.43);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button[aria-pressed="false"],
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button:not([aria-pressed]) {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-tool-dock"] button[aria-pressed="false"],
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-tool-dock"] button:not([aria-pressed]) {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button:not([aria-pressed]):not(:hover) {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-tool-dock"] button:not([aria-pressed]):not(:hover) {
   background-image: linear-gradient(150deg, rgba(255,255,255,.045), transparent);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="b2-potential-scale"] {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="b2-potential-scale"] {
   border-radius: 9px;
   border-color: rgba(193,203,215,.22);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="b2-component-toolbar"] button[aria-pressed="true"] {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="b2-component-toolbar"] button[aria-pressed="true"] {
   box-shadow: 0 0 10px rgba(34,211,238,.12), inset 0 1px 0 rgba(148,231,250,.16);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
   background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
   box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
   background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
   box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
 }
@@ -846,37 +845,41 @@ input[type="range"].pf-slider::-moz-range-thumb {
   }
 }
 
-/* T02: CSS viewport density. Retain the original compact/benchmark geometry.
-   Do not scale the whole stage: the canvas viewport and pointer mapping keep
-   their own CSS-pixel geometry. Floating reserves are measured by the stage. */
+/* Reference-replica R1: normalized 01/04 composition, provisional pixel measurements.
+   Layout is in CSS coordinates; the renderer and pointer mapping retain native geometry. */
 [data-testid="app-shell"] {
   --pf-shell-header: 48px;
   --pf-shell-rail: 48px;
   --pf-shell-inspector: 272px;
   --pf-stage-formula-ideal: 320px;
 }
-@media (min-width: 1600px) and (min-height: 850px) {
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
   [data-testid="app-shell"] {
-    --pf-shell-header: clamp(58px, 3.2vw, 88px);
-    --pf-shell-rail: clamp(52px, 3vw, 80px);
-    --pf-shell-inspector: clamp(304px, 17.5vw, 480px);
-    --pf-ui-body: clamp(14px, .79vw, 20px);
-    --pf-ui-title: clamp(20px, 1.2vw, 32px);
-    --pf-ui-hit: clamp(36px, 2vw, 54px);
-    --pf-ui-icon: clamp(17px, 1vw, 26px);
-    --pf-control-size: clamp(44px, 2.65vw, 62px);
-    --pf-slider-thumb: clamp(22px, 1.36vw, 33px);
-    --pf-slider-track: clamp(8px, .5vw, 12px);
-    --pf-stage-formula-ideal: clamp(352px, 23vw, 720px);
-    --pf-stage-title: clamp(28px, 1.7vw, 42px);
-    --pf-stage-title-cap: clamp(780px, 53vw, 1320px);
-    --pf-stage-caption: clamp(18px, 1.15vw, 26px);
-    --pf-stage-formula-font: clamp(20px, 1.26vw, 32px);
-    --pf-stage-hit: clamp(44px, 2.5vw, 56px);
+    /* 01 reference shown as 1024 x 571; use independent horizontal
+       occupancy and a uniform typography unit. No CSS transform or DPR-based zoom. */
+    --pf-ref-unit: min(0.09765625vw, 0.17513135vh);
+    --pf-shell-header: calc(62 * var(--pf-ref-unit));
+    --pf-shell-rail: 5.078125vw;
+    --pf-shell-inspector: 19.53125vw;
+    --pf-ref-scope-width: 36.03515625vw;
+    --pf-ref-edge: calc(16 * var(--pf-ref-unit));
+    --pf-ui-body: calc(13 * var(--pf-ref-unit));
+    --pf-ui-title: calc(18 * var(--pf-ref-unit));
+    --pf-ui-hit: calc(34 * var(--pf-ref-unit));
+    --pf-ui-icon: calc(17 * var(--pf-ref-unit));
+    --pf-control-size: calc(28 * var(--pf-ref-unit));
+    --pf-slider-thumb: calc(13 * var(--pf-ref-unit));
+    --pf-slider-track: calc(5 * var(--pf-ref-unit));
+    --pf-stage-formula-ideal: 16.8vw;
+    --pf-stage-title: calc(20 * var(--pf-ref-unit));
+    --pf-stage-title-cap: 65vw;
+    --pf-stage-caption: calc(14 * var(--pf-ref-unit));
+    --pf-stage-formula-font: calc(27 * var(--pf-ref-unit));
+    --pf-stage-hit: calc(40 * var(--pf-ref-unit));
   }
   [data-testid="app-shell"] [data-testid="topbar"] {
     height: var(--pf-shell-header);
-    padding-inline-start: calc(var(--pf-shell-rail) + 20px);
+    padding-inline: calc(var(--pf-shell-rail) + 16 * var(--pf-ref-unit)) var(--pf-ref-edge);
   }
   [data-testid="app-shell"] [data-testid="topbar"] > div:first-child {
     max-width: 32%;
@@ -899,7 +902,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
   [data-testid="topbar-transport"] > [data-testid="btn-play-pause"] { width: var(--pf-ui-hit); }
   [data-testid="app-shell"] [data-testid="tools-menu"] {
     top: var(--pf-shell-header);
-    width: clamp(340px, 22vw, 510px);
+    width: min(36vw, calc(100vw - var(--pf-shell-rail) - 2 * var(--pf-ref-edge)));
     max-height: calc(100dvh - var(--pf-shell-header) - 16px);
   }
   [data-testid="tools-menu"] :is(button, select) { min-height: var(--pf-ui-hit); font-size: var(--pf-ui-body); }
@@ -910,7 +913,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
   [data-testid="app-shell"] [data-testid="left-catalog-sidebar"] {
     top: var(--pf-shell-header);
     left: var(--pf-shell-rail);
-    width: clamp(350px, 23vw, 560px);
+    width: min(32vw, calc(100vw - var(--pf-shell-rail)));
     max-width: calc(100% - var(--pf-shell-rail));
   }
   [data-testid="left-catalog-sidebar"] :is(button, select, input) {
@@ -925,7 +928,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
     font-size: var(--pf-ui-body);
     line-height: 1.35;
   }
-  [data-testid="right-control-panel"] .pf-parameter-scroll { padding: clamp(14px, .9vw, 23px); }
+  [data-testid="right-control-panel"] .pf-parameter-scroll { padding: calc(12 * var(--pf-ref-unit)); }
   [data-testid="right-control-panel"] :is(label[for^="param-"], [data-testid^="param-value-"]) {
     white-space: normal;
     overflow-wrap: anywhere;
@@ -948,16 +951,16 @@ input[type="range"].pf-slider::-moz-range-thumb {
     width: var(--pf-slider-thumb);
     height: var(--pf-slider-thumb);
   }
-  [data-testid="right-control-panel"] .pf-katex-row { font-size: clamp(15px, .94vw, 24px); }
+  [data-testid="right-control-panel"] .pf-katex-row { font-size: calc(18 * var(--pf-ref-unit)); }
   .pf-katex-row:has(.katex) { max-width: 100%; }
   [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
-    width: min(clamp(486px, 31vw, 970px), calc(100% - 2 * (var(--pf-shell-inspector) + 28px)));
+    width: min(var(--pf-ref-scope-width), calc(100% - 2 * var(--pf-ref-edge)));
   }
-  [data-testid="app-shell"] .pf-hero-scope-chart { height: clamp(156px, 10vw, 260px); }
+  [data-testid="app-shell"] .pf-hero-scope-chart { height: calc(92 * var(--pf-ref-unit)); }
   [data-testid="floating-scope-dock"] :is(button, select, label, [class*="text-[10px]"], [class*="text-[11px]"], .text-xs),
   [data-testid="stage-tool-dock"] button { font-size: var(--pf-ui-body); }
   [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="three-axis-widget"] {
-    right: calc(var(--pf-shell-inspector) + 24px);
+    right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
   }
   [data-testid="app-shell"] [data-testid="fullscreen-title"] > div:first-child {
     font-size: var(--pf-stage-title);
@@ -972,10 +975,10 @@ input[type="range"].pf-slider::-moz-range-thumb {
     line-height: 1.22;
   }
   [data-testid="app-shell"] [data-testid="fullscreen-formula"][data-layout="overlay"] {
-    width: min(var(--pf-stage-formula-ideal), 38vw);
+    width: var(--pf-stage-formula-ideal);
   }
   [data-testid="app-shell"] [data-testid="fullscreen-formula"][data-layout="docked"] {
-    width: min(var(--pf-stage-formula-ideal), 25vw);
+    width: var(--pf-stage-formula-ideal);
   }
   [data-testid="app-shell"] [data-testid="fullscreen-formula"] :is(.pf-katex-row, .pf-live-formula-markup) .katex {
     font-size: var(--pf-stage-formula-font);
@@ -1000,13 +1003,13 @@ input[type="range"].pf-slider::-moz-range-thumb {
 }
 
 /* Let an actual chart wrapper size the plot; charts do not stretch Canvas pixels. */
-@media (min-width: 1600px) and (min-height: 850px) {
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
   [data-testid="floating-scope-dock"] > div:first-child { min-height: var(--pf-ui-hit); }
   [data-testid="floating-scope-dock"] > div:first-child button { min-height: var(--pf-ui-hit); }
-  [data-testid="floating-scope-dock"] > div:first-child :is([data-testid="scope-channel-a"], [data-testid="scope-channel-b"]) { max-width: clamp(152px, 9.5vw, 280px); }
+  [data-testid="floating-scope-dock"] > div:first-child :is([data-testid="scope-channel-a"], [data-testid="scope-channel-b"]) { max-width: 12vw; }
   [data-testid="btn-expand-oscilloscope"] { min-height: var(--pf-ui-hit); font-size: var(--pf-ui-body); }
-  [data-testid="floating-scope-dock"] .pf-scope-plot-frame:not(.pf-hero-scope-chart) { height: clamp(122px, 7.7vh, 184px); }
-  [data-testid="uplot-container"] { font-size: var(--pf-ui-body); }
+  [data-testid="floating-scope-dock"] .pf-scope-plot-frame:not(.pf-hero-scope-chart) { height: calc(92 * var(--pf-ref-unit)); }
+  [data-testid="uplot-container"] { font-size: calc(11 * var(--pf-ref-unit)); }
   [data-testid="three-stage-container"] :is([data-testid="three-vector-legend"], [data-testid="e10-focus-legend"], [data-testid="mirror-loss-cone"], [data-testid="b1-field-caption"], [data-testid="s01-torus-status"]) {
     font-size: var(--pf-ui-body);
     line-height: 1.35;
@@ -1024,36 +1027,152 @@ input[type="range"].pf-slider::-moz-range-thumb {
   }
 }
 
-/* UHD classroom density is tied to a large CSS viewport in both dimensions,
-   not a high backing-store DPR on a compact display. Keep a bounded stage lane. */
-@media (min-width: 3000px) and (min-height: 1600px) {
-  [data-testid="app-shell"] {
-    --pf-shell-header: clamp(90px, 3vw, 116px);
-    --pf-shell-rail: clamp(72px, 2.5vw, 98px);
-    --pf-shell-inspector: clamp(500px, 16.67vw, 668px);
-    --pf-ui-body: clamp(21px, .68vw, 29px);
-    --pf-ui-title: clamp(32px, 1.02vw, 42px);
-    --pf-ui-hit: clamp(52px, 1.7vw, 72px);
-    --pf-ui-icon: clamp(25px, .82vw, 35px);
-    --pf-control-size: clamp(60px, 1.95vw, 80px);
-    --pf-slider-thumb: clamp(30px, 1vw, 40px);
-    --pf-stage-formula-ideal: clamp(700px, 22vw, 860px);
-    --pf-stage-title: clamp(40px, 1.23vw, 53px);
-    --pf-stage-caption: clamp(25px, .83vw, 35px);
-    --pf-stage-formula-font: clamp(30px, 1.03vw, 44px);
-    --pf-stage-hit: clamp(56px, 1.95vw, 80px);
-  }
-  [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
-    width: min(clamp(720px, 31vw, 1220px), calc(100% - 2 * (var(--pf-shell-inspector) + 28px)));
-  }
-  [data-testid="app-shell"] .pf-hero-scope-chart { height: clamp(220px, 13vh, 310px); }
-  [data-testid="floating-scope-dock"] .pf-scope-plot-frame:not(.pf-hero-scope-chart) { height: clamp(170px, 10vh, 235px); }
-}
 
-/* The finite-solenoid legend must clear the actual large classroom title,
-   not the legacy fixed 64px header of the 1024×576 golden composition. */
-@media (min-width: 1600px) and (min-height: 850px) {
-  [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
-    top: calc(44px + 1.16 * var(--pf-stage-title) + 1.22 * var(--pf-stage-caption));
+/* The reference rail occupies the entire left edge, including the top row.
+   The real flex lane is reserved; no transformed Canvas or fake backdrop. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  #root [data-testid="app-shell"] > main:has(> [data-testid="left-catalog-rail"]) {
+    padding-inline-start: var(--pf-shell-rail);
+  }
+  #root [data-testid="app-shell"] [data-testid="left-catalog-rail"] {
+    position: fixed; inset: 0 auto 0 0; height: 100dvh;
+    width: var(--pf-shell-rail); z-index: 45;
+    padding-block: calc(11 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:first-child { width: 100%; }
+  #root [data-testid="left-catalog-rail"] > div:first-child button,
+  #root [data-testid="left-catalog-rail"] > div:last-child > button {
+    width: var(--pf-shell-rail); height: calc(42 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:first-child > div {
+    margin-top: calc(52 * var(--pf-ref-unit)); gap: calc(1 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass {
+    left: calc(var(--pf-shell-rail) + 8 * var(--pf-ref-unit));
+    width: calc(210 * var(--pf-ref-unit)); padding: calc(9 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass button {
+    width: 100%; font-size: var(--pf-ui-body); min-height: var(--pf-ui-hit);
+  }
+  #root [data-testid="topbar"] { border-bottom-color: transparent; }
+  #root [data-testid="topbar"] > div:first-child { max-width: 32vw; }
+  #root [data-testid="topbar"] > div:first-child > div:nth-child(2) {
+    font-family: inherit; color: var(--pf-text-muted);
+  }
+  #root [data-testid="topbar-transport"] {
+    width: 20.3125vw; height: calc(44 * var(--pf-ref-unit));
+    padding: calc(4 * var(--pf-ref-unit)); gap: calc(3 * var(--pf-ref-unit));
+  }
+  #root [data-testid="topbar-transport"] > :is(button,select) {
+    height: var(--pf-ui-hit); padding-inline: calc(4 * var(--pf-ref-unit));
+    min-width: 0; flex: 1 1 0; white-space: nowrap;
+  }
+  #root [data-testid="topbar-transport"] > [data-testid="btn-play-pause"] {
+    width: var(--pf-ui-hit); flex: 0 0 var(--pf-ui-hit); padding: 0;
+  }
+  #root [data-testid="topbar-actions"] { gap: calc(8 * var(--pf-ref-unit)); }
+  #root [data-testid="topbar-actions"] > button {
+    min-height: calc(38 * var(--pf-ref-unit)); border-radius: calc(7 * var(--pf-ref-unit));
+    padding-inline: calc(8 * var(--pf-ref-unit)); gap: calc(4 * var(--pf-ref-unit));
+    white-space: nowrap;
+  }
+  #root [data-testid="topbar-actions"] > button svg { width: calc(13 * var(--pf-ref-unit)); height: calc(13 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] {
+    width: var(--pf-shell-inspector); right: var(--pf-ref-edge);
+    top: calc(9 * var(--pf-ref-unit)); max-height: calc(100% - 22 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] > div:first-child {
+    min-height: calc(27 * var(--pf-ref-unit)); padding-inline: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="btn-close-parameter-panel"] {
+    min-height: calc(27 * var(--pf-ref-unit)); width: calc(27 * var(--pf-ref-unit)); height: calc(27 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll {
+    padding: calc(12 * var(--pf-ref-unit)); display: flex; flex-direction: column;
+    gap: calc(10 * var(--pf-ref-unit)); font-size: var(--pf-ui-body);
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > * { margin-block: 0; flex-shrink: 0; }
+  #root [data-testid="right-control-panel"] :is(label,select,summary,[data-testid^="param-value-"],.text-xs,.text-sm,[class*="text-[10px]"],[class*="text-[11px]"]) {
+    font-size: var(--pf-ui-body); line-height: 1.35;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    height: var(--pf-control-size); min-height: var(--pf-control-size);
+  }
+  #root [data-testid="right-control-panel"] :is(select, summary) { min-height: calc(28 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] .pf-katex-row { font-size: calc(18 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] {
+    border-radius: calc(7 * var(--pf-ref-unit)); padding: calc(27 * var(--pf-ref-unit)) calc(9 * var(--pf-ref-unit)) calc(9 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] > button {
+    top: calc(4 * var(--pf-ref-unit)); right: calc(5 * var(--pf-ref-unit)); font-size: calc(10 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] {
+    left: calc(45.263671875vw - var(--pf-shell-rail)); right: auto;
+    width: var(--pf-ref-scope-width); bottom: calc(13 * var(--pf-ref-unit));
+    padding: calc(7 * var(--pf-ref-unit)) calc(12 * var(--pf-ref-unit)) calc(5 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] > div:first-child {
+    min-height: calc(26 * var(--pf-ref-unit)); height: auto; font-size: var(--pf-ui-body);
+    gap: calc(5 * var(--pf-ref-unit)); margin-bottom: calc(2 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] > div:first-child button {
+    min-height: calc(22 * var(--pf-ref-unit)); height: auto; font-size: calc(11 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] .pf-scope-plot-frame { height: calc(90 * var(--pf-ref-unit)); }
+  #root [data-testid="btn-expand-oscilloscope"] { bottom: calc(13 * var(--pf-ref-unit)); min-height: var(--pf-ui-hit); }
+  #root [data-testid="stage-tool-dock"] .pf-touch-target {
+    min-width: calc(36 * var(--pf-ref-unit)); min-height: calc(36 * var(--pf-ref-unit));
+  }
+  #root [data-testid="stage-tool-dock"] svg { width: var(--pf-ui-icon); height: var(--pf-ui-icon); }
+  #root [data-testid="stage-tool-dock"] [data-testid="viewport-zoom-badge"] { font-size: calc(11 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-title"] > div:first-child { font-size: var(--pf-stage-title); font-weight: 500; }
+  #root [data-testid="fullscreen-title"] > div:nth-child(2) { font-size: var(--pf-stage-caption); }
+  #root [data-testid="fullscreen-title"].absolute { left: 6.64vw; top: calc(20 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    right: var(--pf-ref-edge); top: calc(16 * var(--pf-ref-unit));
+    width: var(--pf-stage-formula-ideal); padding: calc(12 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-formula"][data-layout="docked"] {
+    width: var(--pf-stage-formula-ideal);
+    min-width: calc(172 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] {
+    padding: calc(5 * var(--pf-ref-unit)); gap: calc(6 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"].absolute { bottom: calc(13 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-controls"] > :is(button,select) {
+    min-height: var(--pf-stage-hit); font-size: var(--pf-stage-caption);
+    padding-inline: calc(8 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] > [data-testid="btn-play-pause"] {
+    width: var(--pf-stage-hit); height: var(--pf-stage-hit); padding: 0;
+  }
+  #root [data-testid="fullscreen-controls"] svg { width: calc(20 * var(--pf-ref-unit)); height: calc(20 * var(--pf-ref-unit)); }
+  /* Large special instrument docks retain a separate lane. Reference material
+     does not justify obscuring a real B2, E10, or replay control. */
+  #root [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    left: auto; right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+    translate: none; transform: none;
+    width: min(var(--pf-ref-scope-width), calc(100% - var(--pf-shell-inspector) - 4 * var(--pf-ref-edge) - 280px));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"] [data-testid="three-axis-widget"] {
+    right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:not(:has([data-testid="right-control-panel"])) [data-testid="three-axis-widget"] {
+    right: var(--pf-ref-edge);
+  }
+  #root [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
+    top: calc(64 * var(--pf-ref-unit));
+  }
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) and (any-pointer: coarse) {
+  #root [data-testid="app-shell"] :is([data-testid="topbar-transport"], [data-testid="topbar-actions"], [data-testid="fullscreen-controls"]) > :is(button,select),
+  #root [data-testid="left-catalog-rail"] button,
+  #root [data-testid="right-control-panel"] :is(select,summary,input[type="range"]),
+  #root [data-testid="stage-tool-dock"] button {
+    min-height: 44px; min-width: 44px;
   }
 }
