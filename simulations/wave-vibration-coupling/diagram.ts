@@ -95,7 +95,11 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
     if(p.mode==='transverse'&&p.causalFront&&c>0){
       const front=obs.frontX??0;
       if(front>=-4&&front<=4){line(point(front,-a-.14),point(front,a+.14),'front',true);text(front,a+.42,'波前','source');}
-      else text(2.7,a+.35,'波前 x='+front.toFixed(2)+' m','source');
+      else if(front< -4&&p.direction==='left'&&isStockCausalStartup(p)){
+        // This is a status label, not an on-screen front marker. Keep it
+        // with the exited edge, without inventing a stroke at x=-4.
+        text(-2.65,a+.62,'波前已越过左边界 · x='+front.toFixed(2)+' m','source');
+      }else text(2.7,a+.35,'波前 x='+front.toFixed(2)+' m','source');
     }
     if(layers.has('probeParticle')){
       const pos=point(p.probeX,s.probeDisplacement),eq=point(p.probeX,0),v=s.probeVelocityY;
@@ -237,8 +241,8 @@ function fileSlopePaintLanes(ctx:CanvasRenderingContext2D,p:WaveCouplingParams,m
 }
 
 function isStockCausalStartup(p:WaveCouplingParams){
-  return p.mode==='transverse'&&p.direction==='right'&&p.causalFront&&p.amplitude===.65
-    &&p.frequency===1&&p.wavelength===2&&p.probeX===2.6;
+  return p.mode==='transverse'&&p.causalFront&&p.frequency===1&&p.wavelength===2&&
+    ((p.direction==='right'&&p.amplitude===.65&&p.probeX===2.6)||(p.direction==='left'&&p.amplitude===.6&&p.probeX===-2.4));
 }
 
 export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingState,p:WaveCouplingParams,v:Viewport,layers:ReadonlySet<string>){
@@ -308,11 +312,11 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
         }
       }
       const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope||stockCausalWide?{height:Math.ceil(px)+3}:{})};
-      if(smallCausalHost&&tone==='source'&&q.text==='波前'&&q.x>=0&&q.x<=.6){
+      if(smallCausalHost&&tone==='source'&&q.text==='波前'&&Math.abs(q.x)<=.6){
         // Give the near-source tag the open upper-left side of the true
         // stroke first. The normal resolver can otherwise move it down
         // onto the x=0 axis/front, or far away from its own indicator.
-        labels.unshift({...label,x:x-w/2-10,y:y+4,height:Math.ceil(px)+3});
+        labels.unshift({...label,x:x+(p.direction==='left'?1:-1)*(w/2+10),y:y+4,height:Math.ceil(px)+3});
       }else labels.push(label);
     }else if(q.kind==='line'||q.kind==='arrow'){
       const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
