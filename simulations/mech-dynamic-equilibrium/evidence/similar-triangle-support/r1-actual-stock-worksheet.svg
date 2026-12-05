@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="860" viewBox="0 0 900 860">
+  <title>准静态动态平衡 · 构型与解析图解</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="900" height="860" fill="#ffffff"/>
+  <line x1="227.312" y1="343" x2="528.688" y2="169" stroke="#111827" stroke-width="1.5"/>
+  <line x1="378" y1="256" x2="546" y2="256" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="378" y1="256" x2="294" y2="110.508" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <circle cx="378" cy="256" r="7.2" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <line x1="378" y1="256" x2="310.8" y2="139.606" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="302.8" y="133.606" text-anchor="end" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">N=22.63N</text>
+  <line x1="378" y1="256" x2="445.2" y2="256" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="453.2" y="270" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">F=11.32N</text>
+  <line x1="378" y1="256" x2="378" y2="372.394" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="386" y="386.394" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">mg=19.60N</text>
+  <line x1="648" y1="190" x2="648" y2="306.394" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="656" y="320.394" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">mg=19.60N</text>
+  <line x1="648" y1="306.394" x2="580.8" y2="190" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="572.8" y="184" text-anchor="end" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">N=22.63N</text>
+  <line x1="580.8" y1="190" x2="648" y2="190" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="656" y="204" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">F=11.32N</text>
+  <text x="648" y="118" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">力矢量三角形</text>
+  <text x="267.6" y="496" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">解析力—角度函数</text>
+  <text x="144" y="522.4" text-anchor="start" font-size="12" font-family="Times New Roman, serif" fill="#111827">N / N</text>
+  <text x="390" y="522.4" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">F / N</text>
+  <line x1="144" y1="738.4" x2="390" y2="738.4" stroke="#111827" stroke-width="1.5"/>
+  <text x="136.8" y="738.4" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">0</text>
+  <line x1="144" y1="690.7" x2="390" y2="690.7" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="136.8" y="690.7" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">20</text>
+  <line x1="144" y1="643" x2="390" y2="643" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="136.8" y="643" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">40</text>
+  <line x1="144" y1="595.3" x2="390" y2="595.3" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="136.8" y="595.3" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">60</text>
+  <line x1="144" y1="547.6" x2="390" y2="547.6" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="136.8" y="547.6" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">80</text>
+  <line x1="144" y1="738.4" x2="144" y2="547.6" stroke="#111827" stroke-width="1.5"/>
+  <line x1="144" y1="738.4" x2="390" y2="738.4" stroke="#111827" stroke-width="1.5"/>
+  <line x1="144" y1="738.4" x2="144" y2="743.2" stroke="#111827" stroke-width="1.5"/>
+  <text x="144" y="754" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">10°</text>
+  <line x1="267" y1="738.4" x2="267" y2="743.2" stroke="#111827" stroke-width="1.5"/>
+  <text x="267" y="754" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">42.5°</text>
+  <line x1="390" y1="738.4" x2="390" y2="743.2" stroke="#111827" stroke-width="1.5"/>
+  <text x="390" y="754" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">75°</text>
+  <text x="390" y="768.4" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">θ / °</text>
+  <line x1="144" y1="690.933" x2="147.785" y2="690.779" stroke="#111827" stroke-width="1.5"/>
+  <line x1="147.785" y1="690.779" x2="151.569" y2="690.61" stroke="#111827" stroke-width="1.5"/>
+  <line x1="151.569" y1="690.61" x2="155.354" y2="690.424" stroke="#111827" stroke-width="1.5"/>
+  <line x1="155.354" y1="690.424" x2="159.138" y2="690.223" stroke="#111827" stroke-width="1.5"/>
+  <line x1="159.138" y1="690.223" x2="162.923" y2="690.005" stroke="#111827" stroke-width="1.5"/>
+  <line x1="162.923" y1="690.005" x2="166.708" y2="689.77" stroke="#111827" stroke-width="1.5"/>
+  <line x1="166.708" y1="689.77" x2="170.492" y2="689.518" stroke="#111827" stroke-width="1.5"/>
+  <line x1="170.492" y1="689.518" x2="174.277" y2="689.248" stroke="#111827" stroke-width="1.5"/>
+  <line x1="174.277" y1="689.248" x2="178.062" y2="688.96" stroke="#111827" stroke-width="1.5"/>
+  <line x1="178.062" y1="688.96" x2="181.846" y2="688.654" stroke="#111827" stroke-width="1.5"/>
+  <line x1="181.846" y1="688.654" x2="185.631" y2="688.328" stroke="#111827" stroke-width="1.5"/>
+  <line x1="185.631" y1="688.328" x2="189.415" y2="687.983" stroke="#111827" stroke-width="1.5"/>
+  <line x1="189.415" y1="687.983" x2="193.2" y2="687.617" stroke="#111827" stroke-width="1.5"/>
+  <line x1="193.2" y1="687.617" x2="196.985" y2="687.23" stroke="#111827" stroke-width="1.5"/>
+  <line x1="196.985" y1="687.23" x2="200.769" y2="686.821" stroke="#111827" stroke-width="1.5"/>
+  <line x1="200.769" y1="686.821" x2="204.554" y2="686.39" stroke="#111827" stroke-width="1.5"/>
+  <line x1="204.554" y1="686.39" x2="208.338" y2="685.936" stroke="#111827" stroke-width="1.5"/>
+  <line x1="208.338" y1="685.936" x2="212.123" y2="685.457" stroke="#111827" stroke-width="1.5"/>
+  <line x1="212.123" y1="685.457" x2="215.908" y2="684.953" stroke="#111827" stroke-width="1.5"/>
+  <line x1="215.908" y1="684.953" x2="219.692" y2="684.422" stroke="#111827" stroke-width="1.5"/>
+  <line x1="219.692" y1="684.422" x2="223.477" y2="683.865" stroke="#111827" stroke-width="1.5"/>
+  <line x1="223.477" y1="683.865" x2="227.262" y2="683.278" stroke="#111827" stroke-width="1.5"/>
+  <line x1="227.262" y1="683.278" x2="231.046" y2="682.662" stroke="#111827" stroke-width="1.5"/>
+  <line x1="231.046" y1="682.662" x2="234.831" y2="682.014" stroke="#111827" stroke-width="1.5"/>
+  <line x1="234.831" y1="682.014" x2="238.615" y2="681.334" stroke="#111827" stroke-width="1.5"/>
+  <line x1="238.615" y1="681.334" x2="242.4" y2="680.619" stroke="#111827" stroke-width="1.5"/>
+  <line x1="242.4" y1="680.619" x2="246.185" y2="679.868" stroke="#111827" stroke-width="1.5"/>
+  <line x1="246.185" y1="679.868" x2="249.969" y2="679.078" stroke="#111827" stroke-width="1.5"/>
+  <line x1="249.969" y1="679.078" x2="253.754" y2="678.249" stroke="#111827" stroke-width="1.5"/>
+  <line x1="253.754" y1="678.249" x2="257.538" y2="677.377" stroke="#111827" stroke-width="1.5"/>
+  <line x1="257.538" y1="677.377" x2="261.323" y2="676.461" stroke="#111827" stroke-width="1.5"/>
+  <line x1="261.323" y1="676.461" x2="265.108" y2="675.497" stroke="#111827" stroke-width="1.5"/>
+  <line x1="265.108" y1="675.497" x2="268.892" y2="674.483" stroke="#111827" stroke-width="1.5"/>
+  <line x1="268.892" y1="674.483" x2="272.677" y2="673.415" stroke="#111827" stroke-width="1.5"/>
+  <line x1="272.677" y1="673.415" x2="276.462" y2="672.291" stroke="#111827" stroke-width="1.5"/>
+  <line x1="276.462" y1="672.291" x2="280.246" y2="671.106" stroke="#111827" stroke-width="1.5"/>
+  <line x1="280.246" y1="671.106" x2="284.031" y2="669.857" stroke="#111827" stroke-width="1.5"/>
+  <line x1="284.031" y1="669.857" x2="287.815" y2="668.539" stroke="#111827" stroke-width="1.5"/>
+  <line x1="287.815" y1="668.539" x2="291.6" y2="667.147" stroke="#111827" stroke-width="1.5"/>
+  <line x1="291.6" y1="667.147" x2="295.385" y2="665.676" stroke="#111827" stroke-width="1.5"/>
+  <line x1="295.385" y1="665.676" x2="299.169" y2="664.12" stroke="#111827" stroke-width="1.5"/>
+  <line x1="299.169" y1="664.12" x2="302.954" y2="662.472" stroke="#111827" stroke-width="1.5"/>
+  <line x1="302.954" y1="662.472" x2="306.738" y2="660.725" stroke="#111827" stroke-width="1.5"/>
+  <line x1="306.738" y1="660.725" x2="310.523" y2="658.871" stroke="#111827" stroke-width="1.5"/>
+  <line x1="310.523" y1="658.871" x2="314.308" y2="656.901" stroke="#111827" stroke-width="1.5"/>
+  <line x1="314.308" y1="656.901" x2="318.092" y2="654.805" stroke="#111827" stroke-width="1.5"/>
+  <line x1="318.092" y1="654.805" x2="321.877" y2="652.571" stroke="#111827" stroke-width="1.5"/>
+  <line x1="321.877" y1="652.571" x2="325.662" y2="650.187" stroke="#111827" stroke-width="1.5"/>
+  <line x1="325.662" y1="650.187" x2="329.446" y2="647.638" stroke="#111827" stroke-width="1.5"/>
+  <line x1="329.446" y1="647.638" x2="333.231" y2="644.908" stroke="#111827" stroke-width="1.5"/>
+  <line x1="333.231" y1="644.908" x2="337.015" y2="641.979" stroke="#111827" stroke-width="1.5"/>
+  <line x1="337.015" y1="641.979" x2="340.8" y2="638.828" stroke="#111827" stroke-width="1.5"/>
+  <line x1="340.8" y1="638.828" x2="344.585" y2="635.433" stroke="#111827" stroke-width="1.5"/>
+  <line x1="344.585" y1="635.433" x2="348.369" y2="631.764" stroke="#111827" stroke-width="1.5"/>
+  <line x1="348.369" y1="631.764" x2="352.154" y2="627.79" stroke="#111827" stroke-width="1.5"/>
+  <line x1="352.154" y1="627.79" x2="355.938" y2="623.471" stroke="#111827" stroke-width="1.5"/>
+  <line x1="355.938" y1="623.471" x2="359.723" y2="618.763" stroke="#111827" stroke-width="1.5"/>
+  <line x1="359.723" y1="618.763" x2="363.508" y2="613.613" stroke="#111827" stroke-width="1.5"/>
+  <line x1="363.508" y1="613.613" x2="367.292" y2="607.959" stroke="#111827" stroke-width="1.5"/>
+  <line x1="367.292" y1="607.959" x2="371.077" y2="601.724" stroke="#111827" stroke-width="1.5"/>
+  <line x1="371.077" y1="601.724" x2="374.862" y2="594.817" stroke="#111827" stroke-width="1.5"/>
+  <line x1="374.862" y1="594.817" x2="378.646" y2="587.127" stroke="#111827" stroke-width="1.5"/>
+  <line x1="378.646" y1="587.127" x2="382.431" y2="578.514" stroke="#111827" stroke-width="1.5"/>
+  <line x1="382.431" y1="578.514" x2="386.215" y2="568.808" stroke="#111827" stroke-width="1.5"/>
+  <line x1="386.215" y1="568.808" x2="390" y2="557.787" stroke="#111827" stroke-width="1.5"/>
+  <line x1="144" y1="730.157" x2="147.785" y2="729.313" stroke="#111827" stroke-width="1.5"/>
+  <line x1="147.785" y1="729.313" x2="151.569" y2="728.464" stroke="#111827" stroke-width="1.5"/>
+  <line x1="151.569" y1="728.464" x2="155.354" y2="727.608" stroke="#111827" stroke-width="1.5"/>
+  <line x1="155.354" y1="727.608" x2="159.138" y2="726.745" stroke="#111827" stroke-width="1.5"/>
+  <line x1="159.138" y1="726.745" x2="162.923" y2="725.874" stroke="#111827" stroke-width="1.5"/>
+  <line x1="162.923" y1="725.874" x2="166.708" y2="724.996" stroke="#111827" stroke-width="1.5"/>
+  <line x1="166.708" y1="724.996" x2="170.492" y2="724.108" stroke="#111827" stroke-width="1.5"/>
+  <line x1="170.492" y1="724.108" x2="174.277" y2="723.211" stroke="#111827" stroke-width="1.5"/>
+  <line x1="174.277" y1="723.211" x2="178.062" y2="722.304" stroke="#111827" stroke-width="1.5"/>
+  <line x1="178.062" y1="722.304" x2="181.846" y2="721.386" stroke="#111827" stroke-width="1.5"/>
+  <line x1="181.846" y1="721.386" x2="185.631" y2="720.456" stroke="#111827" stroke-width="1.5"/>
+  <line x1="185.631" y1="720.456" x2="189.415" y2="719.513" stroke="#111827" stroke-width="1.5"/>
+  <line x1="189.415" y1="719.513" x2="193.2" y2="718.558" stroke="#111827" stroke-width="1.5"/>
+  <line x1="193.2" y1="718.558" x2="196.985" y2="717.587" stroke="#111827" stroke-width="1.5"/>
+  <line x1="196.985" y1="717.587" x2="200.769" y2="716.602" stroke="#111827" stroke-width="1.5"/>
+  <line x1="200.769" y1="716.602" x2="204.554" y2="715.6" stroke="#111827" stroke-width="1.5"/>
+  <line x1="204.554" y1="715.6" x2="208.338" y2="714.582" stroke="#111827" stroke-width="1.5"/>
+  <line x1="208.338" y1="714.582" x2="212.123" y2="713.545" stroke="#111827" stroke-width="1.5"/>
+  <line x1="212.123" y1="713.545" x2="215.908" y2="712.488" stroke="#111827" stroke-width="1.5"/>
+  <line x1="215.908" y1="712.488" x2="219.692" y2="711.411" stroke="#111827" stroke-width="1.5"/>
+  <line x1="219.692" y1="711.411" x2="223.477" y2="710.312" stroke="#111827" stroke-width="1.5"/>
+  <line x1="223.477" y1="710.312" x2="227.262" y2="709.19" stroke="#111827" stroke-width="1.5"/>
+  <line x1="227.262" y1="709.19" x2="231.046" y2="708.043" stroke="#111827" stroke-width="1.5"/>
+  <line x1="231.046" y1="708.043" x2="234.831" y2="706.869" stroke="#111827" stroke-width="1.5"/>
+  <line x1="234.831" y1="706.869" x2="238.615" y2="705.668" stroke="#111827" stroke-width="1.5"/>
+  <line x1="238.615" y1="705.668" x2="242.4" y2="704.437" stroke="#111827" stroke-width="1.5"/>
+  <line x1="242.4" y1="704.437" x2="246.185" y2="703.174" stroke="#111827" stroke-width="1.5"/>
+  <line x1="246.185" y1="703.174" x2="249.969" y2="701.878" stroke="#111827" stroke-width="1.5"/>
+  <line x1="249.969" y1="701.878" x2="253.754" y2="700.546" stroke="#111827" stroke-width="1.5"/>
+  <line x1="253.754" y1="700.546" x2="257.538" y2="699.175" stroke="#111827" stroke-width="1.5"/>
+  <line x1="257.538" y1="699.175" x2="261.323" y2="697.764" stroke="#111827" stroke-width="1.5"/>
+  <line x1="261.323" y1="697.764" x2="265.108" y2="696.31" stroke="#111827" stroke-width="1.5"/>
+  <line x1="265.108" y1="696.31" x2="268.892" y2="694.809" stroke="#111827" stroke-width="1.5"/>
+  <line x1="268.892" y1="694.809" x2="272.677" y2="693.258" stroke="#111827" stroke-width="1.5"/>
+  <line x1="272.677" y1="693.258" x2="276.462" y2="691.654" stroke="#111827" stroke-width="1.5"/>
+  <line x1="276.462" y1="691.654" x2="280.246" y2="689.993" stroke="#111827" stroke-width="1.5"/>
+  <line x1="280.246" y1="689.993" x2="284.031" y2="688.271" stroke="#111827" stroke-width="1.5"/>
+  <line x1="284.031" y1="688.271" x2="287.815" y2="686.483" stroke="#111827" stroke-width="1.5"/>
+  <line x1="287.815" y1="686.483" x2="291.6" y2="684.625" stroke="#111827" stroke-width="1.5"/>
+  <line x1="291.6" y1="684.625" x2="295.385" y2="682.69" stroke="#111827" stroke-width="1.5"/>
+  <line x1="295.385" y1="682.69" x2="299.169" y2="680.673" stroke="#111827" stroke-width="1.5"/>
+  <line x1="299.169" y1="680.673" x2="302.954" y2="678.568" stroke="#111827" stroke-width="1.5"/>
+  <line x1="302.954" y1="678.568" x2="306.738" y2="676.366" stroke="#111827" stroke-width="1.5"/>
+  <line x1="306.738" y1="676.366" x2="310.523" y2="674.06" stroke="#111827" stroke-width="1.5"/>
+  <line x1="310.523" y1="674.06" x2="314.308" y2="671.64" stroke="#111827" stroke-width="1.5"/>
+  <line x1="314.308" y1="671.64" x2="318.092" y2="669.096" stroke="#111827" stroke-width="1.5"/>
+  <line x1="318.092" y1="669.096" x2="321.877" y2="666.417" stroke="#111827" stroke-width="1.5"/>
+  <line x1="321.877" y1="666.417" x2="325.662" y2="663.591" stroke="#111827" stroke-width="1.5"/>
+  <line x1="325.662" y1="663.591" x2="329.446" y2="660.602" stroke="#111827" stroke-width="1.5"/>
+  <line x1="329.446" y1="660.602" x2="333.231" y2="657.434" stroke="#111827" stroke-width="1.5"/>
+  <line x1="333.231" y1="657.434" x2="337.015" y2="654.068" stroke="#111827" stroke-width="1.5"/>
+  <line x1="337.015" y1="654.068" x2="340.8" y2="650.484" stroke="#111827" stroke-width="1.5"/>
+  <line x1="340.8" y1="650.484" x2="344.585" y2="646.656" stroke="#111827" stroke-width="1.5"/>
+  <line x1="344.585" y1="646.656" x2="348.369" y2="642.556" stroke="#111827" stroke-width="1.5"/>
+  <line x1="348.369" y1="642.556" x2="352.154" y2="638.153" stroke="#111827" stroke-width="1.5"/>
+  <line x1="352.154" y1="638.153" x2="355.938" y2="633.407" stroke="#111827" stroke-width="1.5"/>
+  <line x1="355.938" y1="633.407" x2="359.723" y2="628.273" stroke="#111827" stroke-width="1.5"/>
+  <line x1="359.723" y1="628.273" x2="363.508" y2="622.7" stroke="#111827" stroke-width="1.5"/>
+  <line x1="363.508" y1="622.7" x2="367.292" y2="616.623" stroke="#111827" stroke-width="1.5"/>
+  <line x1="367.292" y1="616.623" x2="371.077" y2="609.966" stroke="#111827" stroke-width="1.5"/>
+  <line x1="371.077" y1="609.966" x2="374.862" y2="602.64" stroke="#111827" stroke-width="1.5"/>
+  <line x1="374.862" y1="602.64" x2="378.646" y2="594.531" stroke="#111827" stroke-width="1.5"/>
+  <line x1="378.646" y1="594.531" x2="382.431" y2="585.501" stroke="#111827" stroke-width="1.5"/>
+  <line x1="382.431" y1="585.501" x2="386.215" y2="575.377" stroke="#111827" stroke-width="1.5"/>
+  <line x1="386.215" y1="575.377" x2="390" y2="563.942" stroke="#111827" stroke-width="1.5"/>
+  <line x1="219.692" y1="738.4" x2="219.692" y2="547.6" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <circle cx="219.692" cy="684.422" r="2.76" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="219.692" cy="711.411" r="2.76" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <text x="267.6" y="793.6" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">每 1° 解析采样 · 无解断开</text>
+</svg>
