@@ -382,7 +382,14 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
         ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
       }
     });
-    resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
+    // In portrait, the authored slider hint sits near the adjustable rail.
+    // Reserve the rail itself so collision resolution cannot relocate a
+    // readout onto the gold track when the canvas is short.
+    const fixedObstacles=portrait?(()=>{
+      const a=m.toScreen(rail.left,rail.y),b=m.toScreen(rail.right,rail.y);
+      return [{x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:Math.abs(b.x-a.x),height:8}];
+    })():[];
+    resolveAndDrawLabels(ctx,labels,v.width,v.height,fixedObstacles);ctx.restore();
   },
   formatFormulas:(s,p)=>{
     const c=s.current,grid=p.mode==='long-distance-grid';
