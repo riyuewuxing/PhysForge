@@ -6,6 +6,7 @@ import { isSeriesResonanceClassroom, stockSeriesReferenceValues } from './series
 import { detunedRlcReferenceValues, isDetunedRlcClassroom } from './detunedClassroom.js';
 import { isZeroExcitationClassroom, zeroExcitationPeriodCaption, zeroExcitationSvgTitle } from './zeroExcitationClassroom.js';
 import { isLosslessResonanceClassroom, losslessCurrentCaption, losslessEnvelopeCaption, losslessResonanceFormula, losslessResonanceSvgTitle } from './losslessResonanceClassroom.js';
+import { isLosslessDetunedClassroom, losslessDetunedFormula, losslessDetunedReferenceCaption, losslessDetunedStatus, losslessDetunedSuperposition, losslessDetunedSvgTitle } from './losslessDetunedClassroom.js';
 import {
   checkInvariants,
   computeImpedanceSummary,
@@ -137,7 +138,7 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
   }
   if(driven&&layers.has('phasorPlot')){
     const series=isSeriesResonanceClassroom(p),detuned=isDetunedRlcClassroom(p),classroomResponse=series||detuned;
-    const zeroExcitation=isZeroExcitationClassroom(p),losslessResonance=isLosslessResonanceClassroom(p);
+    const zeroExcitation=isZeroExcitationClassroom(p),losslessResonance=isLosslessResonanceClassroom(p),losslessDetuned=isLosslessDetunedClassroom(p);
     label(1.52,classroomResponse?1.56:1.49,'解析响应参考（非时域实测）','ink',classroomResponse?2.74:undefined);
     const x0=.36,x1=2.88,y0=.52,y1=1.16,w0=computeLcNaturalOmega(p),L=p.inductanceH,C=p.capacitanceF;
     if(ref.responseKind===1){
@@ -156,9 +157,10 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
       // as the selected drive-frequency marker moves away from that peak.
       label(classroomResponse?X(w0):1.55,y0-(classroomResponse ? .20 : .12),'ω₀='+w0.toFixed(2),'gold',classroomResponse ? .80 : undefined);
     }else{
-      label(1.52,1.08,responseLabels[ref.responseKind]??'—',ref.responseKind===3?'heat':'gold');
-      label(1.52,.79,losslessResonance?losslessCurrentCaption:ref.responseKind===3?'电流随时间增长，不绘有限峰值':ref.responseKind===4?'零初态、零源：实际电流为零':'失谐特解有限，齐次振荡不会衰减','muted');
-      if(ref.referenceCurrentPeak!==undefined)label(1.52,.55,'特解 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A','electric');
+      label(1.52,1.08,losslessDetuned?losslessDetunedStatus:(responseLabels[ref.responseKind]??'—'),ref.responseKind===3?'heat':'gold');
+      label(1.52,.79,losslessDetuned?losslessDetunedSuperposition:losslessResonance?losslessCurrentCaption:ref.responseKind===3?'电流随时间增长，不绘有限峰值':ref.responseKind===4?'零初态、零源：实际电流为零':'失谐特解有限，齐次振荡不会衰减','muted');
+      if(losslessDetuned)label(1.52,.55,'自然频率 ω₀='+w0.toFixed(2)+' rad/s','muted');
+      else if(ref.referenceCurrentPeak!==undefined)label(1.52,.55,'特解 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A','electric');
     }
     // One common isotropic scale for the impedance vectors; no separate clipping.
     const cx=1.05,cy=-.24,scale=Math.min(1.45/Math.max(.001,R),.43/Math.max(.001,ref.xl,ref.xc));
@@ -173,7 +175,7 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
     label(2.14,cy+.24,'R='+R.toFixed(2)+' Ω','wire');
     label(2.14,cy-.23,'|Z|='+ref.zMag.toFixed(3)+' Ω','electric');
     // Reserve the exact stock reference caption above the independent energy ledger.
-    label(1.55,-.91,zeroExcitation?zeroExcitationPeriodCaption:losslessResonance?losslessEnvelopeCaption:ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold',classroomResponse?2.72:undefined);
+    label(1.55,-.91,zeroExcitation?zeroExcitationPeriodCaption:losslessResonance?losslessEnvelopeCaption:ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):losslessDetuned?losslessDetunedReferenceCaption(ref.referenceCurrentPeak):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold',classroomResponse?2.72:undefined);
   }
   if(driven){
     line(rail.left,rail.y,rail.right,rail.y,'gold');
@@ -219,6 +221,7 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
       stockOverdampedRates(s,p)?'RLC 过阻尼：非振荡衰减与能量':
       isZeroExcitationClassroom(p)?zeroExcitationSvgTitle:
       isLosslessResonanceClassroom(p)?losslessResonanceSvgTitle:
+      isLosslessDetunedClassroom(p)?losslessDetunedSvgTitle:
       p.mode==='rlc-ac-resonance'?'串联 RLC 受迫振荡与参考响应':'LC/RLC 自由振荡与能量',
     primitives:lcScene(s,p,new Set(['circuit','energyBars','phasorPlot'])).map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,v,layers)=>{
@@ -232,8 +235,8 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
     const passiveNonOscillatoryStock=stockCriticalRate(s,p)!==null||stockOverdampedRates(s,p)!==null;
     const drivenClassroom=isSeriesResonanceClassroom(p)||isDetunedRlcClassroom(p);
-    const zeroExcitation=isZeroExcitationClassroom(p),losslessResonance=isLosslessResonanceClassroom(p);
-    const markBoost=classroomBoost+((passiveNonOscillatoryStock||drivenClassroom||zeroExcitation||losslessResonance)?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
+    const zeroExcitation=isZeroExcitationClassroom(p),losslessResonance=isLosslessResonanceClassroom(p),losslessDetuned=isLosslessDetunedClassroom(p);
+    const markBoost=classroomBoost+((passiveNonOscillatoryStock||drivenClassroom||zeroExcitation||losslessResonance||losslessDetuned)?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
     lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow,slot},i)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wire'||tone==='magnetic'?2.5:1.8;
       ctx.shadowBlur=glow&&!paper?6:0;ctx.shadowColor=color;
@@ -247,7 +250,8 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
           // as the independently witnessed ordinary and direct UHD views.
           const uhdZeroCharge=zeroExcitation&&v.width>=3840&&v.height>=1900&&q.text==='q=0.000 C';
           const uhdLosslessCharge=losslessResonance&&v.width>=3840&&v.height>=1900&&q.text.startsWith('q=');
-          const fontPx=uhdZeroCharge||uhdLosslessCharge?Math.max(20,baseFontPx):baseFontPx;
+          const uhdLosslessDetunedCharge=losslessDetuned&&v.width>=3840&&v.height>=1900&&q.text.startsWith('q=');
+          const fontPx=uhdZeroCharge||uhdLosslessCharge||uhdLosslessDetunedCharge?Math.max(20,baseFontPx):baseFontPx;
           ctx.font=fontPx+'px sans-serif';
           const width=Math.min(ctx.measureText(q.text).width,m.len(slot)-3);
           // Keep the existing Y clearance above the ledger. On compact views,
@@ -297,10 +301,11 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     }
     else {
       const series=isSeriesResonanceClassroom(p),detuned=isDetunedRlcClassroom(p)?detunedRlcReferenceValues(ref):null;
-      items.unshift(isLosslessResonanceClassroom(p)?losslessResonanceFormula(s.t,p,ref.zMag):{id:'lc-reference',label:series?'稳态参考 · 净电抗与峰值':detuned?'受迫稳态参考 · 实际另含衰减瞬态':responseLabels[ref.responseKind]??'解析参考',
+      const losslessDetuned=isLosslessDetunedClassroom(p)?losslessDetunedFormula(ref):null;
+      items.unshift(losslessDetuned??(isLosslessResonanceClassroom(p)?losslessResonanceFormula(s.t,p,ref.zMag):{id:'lc-reference',label:series?'稳态参考 · 净电抗与峰值':detuned?'受迫稳态参考 · 实际另含衰减瞬态':responseLabels[ref.responseKind]??'解析参考',
         latex:'|Z|=\\sqrt{R^2+(X_L-X_C)^2}',
         substitutedLatex:series?stockSeriesReferenceValues(ref):detuned??('|Z|='+ref.zMag.toFixed(3)+'\\,\\Omega'+
-          (ref.referenceCurrentPeak===undefined?'':',\\;I_m='+ref.referenceCurrentPeak.toFixed(3)+'\\,\\mathrm A'))});
+          (ref.referenceCurrentPeak===undefined?'':',\\;I_m='+ref.referenceCurrentPeak.toFixed(3)+'\\,\\mathrm A'))}));
     }
     const repeated=stockCriticalRate(s,p);
     if(repeated!==null)return items.map(item=>item.id==='lc-period'?stockCriticalFormula(repeated):item);

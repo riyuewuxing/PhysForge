@@ -1,0 +1,69 @@
+name: V4 E09 finite lossless detuning clocks and genuine auto-ranging
+on:
+  push:
+    branches: ['cloud/v4-dot-e09-lossless-detuned-host']
+    paths: ['.github/workflows/v4-e09-lossless-detuned-host.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  e09-series-shared:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Verify sibling series models and shared types
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation
+      - name: Build the isolated exact Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Seal the exact one-build distribution for both verification lines
+        run: |
+          mkdir -p artifacts/e09-detuned-seal
+          tar -C apps/web -czf artifacts/e09-detuned-seal/dist.tgz dist
+          (cd artifacts/e09-detuned-seal && sha256sum dist.tgz > SHA256SUMS)
+          printf '%s\n' "$GITHUB_SHA" > artifacts/e09-detuned-seal/source.txt
+          git log -1 --pretty=%P > artifacts/e09-detuned-seal/parent.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-e09-lossless-detuned-sealed-dist
+          path: artifacts/e09-detuned-seal/
+          retention-days: 10
+      - name: Measure true Chrome clocks, Story and both distinct scale axes
+        run: |
+          node --check scripts/dot-e09-lossless-detuned-host.mjs
+          node scripts/dot-e09-lossless-detuned-host.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-lossless-detuned-host
+          path: artifacts/v4-e09-lossless-detuned-host/
+          if-no-files-found: warn
+          retention-days: 30
+
