@@ -46,7 +46,7 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   expect(labels({...isolated,freqHz:3},0,3840,2160).find(x=>x.text.startsWith('u / V'))?.font).toBe('13px sans-serif');
   expect(marks.some(x=>x.text==='N'||x.text==='S')).toBe(false);
   expect(marks.some(x=>x.text.includes('中性面'))).toBe(false);
-  expect(plugin.formatFormulas?.(fixture(isolated,0),isolated).find(x=>x.id==='ac-rms-eq')?.latex).toBe('A=NBS\\omega\\;\\text{(幅值标定)}');
+  expect(plugin.formatFormulas?.(fixture(isolated,0),isolated).find(x=>x.id==='ac-rms-eq')?.latex).toBe('A=NBS\\omega');
  });
  it('labels realized square and DC-shifted voltage bounds without changing the voltage zero axis',()=>{
   const d=resolvePluginParams(plugin.paramSchema,acGeneratorPresets.find(q=>q.id==='duty-square-wave-rms')!.params);

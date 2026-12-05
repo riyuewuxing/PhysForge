@@ -264,7 +264,7 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
           :p.waveform==='half-wave'
             ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e)'+
               (p.freqHz>0&&s.uPeakV>0?'\\\\T_u=T':'')+'\\end{gathered}'
-            :isGeneratorLoad(p)?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}':'A=NBS\\omega\\;\\text{(幅值标定)}',
+            :isGeneratorLoad(p)?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}':'A=NBS\\omega',
       substitutedLatex:'\\begin{gathered}'+(isGeneratorLoad(p)?'e='+classroomEmfText(s,p)+'\\,\\mathrm V\\\\E_m=':'A=')+s.uPeakV.toFixed(2)+'\\,\\mathrm V\\end{gathered}'},
     {id:'ac-rms-heat',label:'纯电阻负载 · 一参考周期热效应',
       latex:p.freqHz>0?'\\begin{gathered}\\langle u^2\\rangle=\\frac1T\\int_0^T u^2dt\\\\U_{\\rm rms}=\\sqrt{\\langle u^2\\rangle}'+
