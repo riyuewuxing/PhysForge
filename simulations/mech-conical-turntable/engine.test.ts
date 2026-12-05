@@ -33,7 +33,8 @@ describe('M07 mech-conical-turntable verification', () => {
     const threshold=dualFormulas.find(formula=>formula.id==='critical-omegas')?.latex??'';
     expect(feasibility).toContain('T_{\\max}\\!=\\!\\min(Q_A\\!+\\!F_A,Q_B\\!+\\!F_B)');
     expect(feasibility).toContain('\\scriptstyle');
-    expect(threshold).toContain('r_D=\\frac{|m_Br_B-m_Ar_A|}{m_A+m_B}');
+    expect(threshold).toContain('D=m_Br_B-m_Ar_A');
+    expect(threshold).toContain('r_D=\\frac{|D|}{m_A+m_B}');
     expect(threshold).toContain('\\omega_3=\\sqrt{\\frac{\\mu g}{r_D}}');
     const sampled=dualFormulas.find(formula=>formula.id==='critical-omegas')?.substitutedLatex??'';
     const feasibilityValues=dualFormulas.find(formula=>formula.id==='static-feasibility')?.substitutedLatex??'';
