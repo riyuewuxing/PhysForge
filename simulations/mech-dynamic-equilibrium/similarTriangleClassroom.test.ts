@@ -12,7 +12,7 @@ describe('smooth incline classroom caption',()=>{
       const p={...stock,sweepAngleDeg};
       const signal=bounds(p);
       expect(signal?.latex).toContain('F_{\\min}&=3.46\\,\\mathrm N');
-      expect(signal?.latex).toContain('\\theta\\to0^+&:\\quad F\\to0\\,\\mathrm N');
+      expect(signal?.latex).toContain('\\lim_{\\theta\\to0^+}F&=0');
       expect(createInitialState(p).minPullForceN).toBe(0); // existing global theoretical limit is unchanged
     }
     expect(bounds({...stock,mass:3.5})?.latex).toContain('6.05\\,\\mathrm N');

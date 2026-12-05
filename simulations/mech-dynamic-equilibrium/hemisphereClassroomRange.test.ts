@@ -11,7 +11,7 @@ describe('hemisphere signed geometry and classroom lower-bound distinction',()=>
   it('shows h/R contact criterion, true legal minimum, and the excluded nonunique pole',()=>{
     expect(angleRange(stock.mode,stock)).toEqual([1,51]);
     const f=cap(stock)!;
-    expect(f).toContain('(1+h/R)\\cos\\theta&\\ge1');
+    expect(f).toContain('R+h&\\ge R\\sec\\theta');
     expect(f).toContain('T_{\\min}&=7.3550\\,\\mathrm N');
     expect(f).toContain('\\lim_{\\theta\\to0^+}T&=7.3500\\,\\mathrm N');
     expect(f).toContain('\\theta=0^\\circ:\\quad N+T&=mg');
@@ -35,7 +35,7 @@ describe('hemisphere signed geometry and classroom lower-bound distinction',()=>
       if(a.id==='hemisphere-suspended-rope')continue;
       const p=a.params as EquilibriumParams,s=before(p);
       if(a.id==='similar-triangle-support'){
-        expect(cap(p)).toBe('\\begin{aligned}\\theta&\\in[10^\\circ,75^\\circ]\\\\F_{\\min}&=3.46\\,\\mathrm N\\\\\\theta\\to0^+&:\\quad F\\to0\\,\\mathrm N\\\\&\\text{角域外}\\end{aligned}');
+        expect(cap(p)).toBe('\\begin{aligned}\\theta&\\in[10^\\circ,75^\\circ]\\\\F_{\\min}&=3.46\\,\\mathrm N\\\\\\lim_{\\theta\\to0^+}F&=0\\\\&\\text{角域外}\\end{aligned}');
       }else expect(cap(p)).toBe(s.minPullForceN===undefined?undefined:'F_{2,\\min}='+s.minPullForceN.toFixed(2)+'\\,\\mathrm N');
     }
   });

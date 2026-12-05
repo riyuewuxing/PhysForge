@@ -104,7 +104,7 @@ function hemisphereAngleTeachingBound(s:EquilibriumState):string|undefined {
   // numerical limit even for wide h/R in the existing slider domain.
   const n=(v:number)=>v.toFixed(4)+'\\,\\mathrm N';
   return '\\begin{aligned}'+[
-    '(1+h/R)\\cos\\theta&\\ge1',
+    'R+h&\\ge R\\sec\\theta',
     '\\theta&\\in['+lo+'^\\circ,'+hi+'^\\circ]',
     'T_{\\min}&='+n(Tmin),
     '\\lim_{\\theta\\to0^+}T&='+n(s.minPullForceN),
@@ -291,7 +291,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     const inclineBound=inclineRange?'\\begin{aligned}'+[
       '\\theta&\\in['+inclineRange[0]+'^\\circ,'+inclineRange[1]+'^\\circ]',
       'F_{\\min}&='+n(s.gravity.mag*Math.tan(inclineRange[0]*Math.PI/180)),
-      '\\theta\\to0^+&:\\quad F\\to0\\,\\mathrm N',
+      '\\lim_{\\theta\\to0^+}F&=0',
       '&\\text{角域外}'
     ].join('\\\\')+'\\end{aligned}':undefined;
     const hemisphereBound=hemisphereAngleTeachingBound(s);
