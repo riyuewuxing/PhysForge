@@ -5,7 +5,7 @@ import zlib from 'node:zlib';
 
 const REPO_ROOT = process.cwd();
 const BENCH_DIR = path.join(REPO_ROOT, 'docs', 'ui-benchmark');
-const OUT_DIR = path.join(REPO_ROOT, 'docs', 'ui-reference-replica');
+const OUT_DIR = process.env.PHYSFORGE_REFERENCE_MEASURE_OUT ? path.resolve(process.env.PHYSFORGE_REFERENCE_MEASURE_OUT) : path.join(REPO_ROOT, 'docs', 'ui-reference-replica');
 const CROPS_DIR = path.join(OUT_DIR, 'crops');
 
 fs.mkdirSync(CROPS_DIR, { recursive: true });

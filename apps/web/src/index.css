@@ -1424,3 +1424,20 @@ input[type="range"].pf-slider::-moz-range-thumb {
 [data-theme="chalkboard"] #root [data-testid="topbar-transport"] {
   background:linear-gradient(155deg,#303136,#27272c) !important;
 }
+
+/* Reference accent calibration; visible glow can be brighter than the sampled core. */
+[data-theme="chalkboard"] {
+  --pf-accent:#54b8c6;
+  --pf-accent-glow:rgba(84,184,198,.50);
+}
+[data-theme="chalkboard"] #root [data-testid="app-shell"] :is([data-testid="topbar-transport"],[data-testid="fullscreen-controls"]) > [data-testid="btn-play-pause"] {
+  background:radial-gradient(circle at 34% 24%,#83c6ff,#4a99fb 56%,#2d6dc8 100%);
+  color:#fff; box-shadow:0 0 0 3px rgba(74,153,251,.16),0 0 17px rgba(74,153,251,.54),inset 0 1px 1px rgba(255,255,255,.4);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-webkit-slider-runnable-track {
+  background:linear-gradient(to right,#54b8c6 0 var(--pf-progress),rgba(148,163,184,.20) var(--pf-progress) 100%);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-webkit-slider-thumb {
+  background:#82e6f0; border-color:#a0f5fa; box-shadow:0 0 10px rgba(84,184,198,.55);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-moz-range-progress {background:#54b8c6;}

@@ -3,12 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..');
 const distDir = path.resolve(repoRoot, 'apps/web/dist');
 const outDir = path.resolve(repoRoot, 'artifacts/ui-reference-secondary-gemini');
-const reportJsonPath = path.resolve(repoRoot, 'docs/ui-reference-replica/gemini-secondary-browser-audit.json');
+const reportJsonPath = path.join(outDir, 'report.json');
 const basePrefix = '/PhysForge/';
 
 fs.mkdirSync(outDir, { recursive: true });
@@ -144,6 +146,7 @@ async function inspectShellMetrics(page, testId) {
         borderRadius: cs.borderRadius,
         backdropFilter: cs.backdropFilter,
       },
+      scale: { referenceUnit: cs.getPropertyValue('--pf-sec-unit').trim(), bodyPx: parseFloat(cs.fontSize), controls: [...panel.querySelectorAll('button,input,select')].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().width>0).slice(0,12).map(e=>({id:e.dataset.testid||e.getAttribute('aria-label')||e.textContent?.trim().slice(0,24),font:parseFloat(getComputedStyle(e).fontSize),height:e.getBoundingClientRect().height})) },
       clippedOrHorizontalOverflow: clipped,
     };
   }, testId);
@@ -153,15 +156,16 @@ const VIEWPORTS = [
   { id: 'ref-1024x571', width: 1024, height: 571, label: 'Original Reference Resolution (1024x571)', captureAllDrawers: true },
   { id: 'hd-1280x720', width: 1280, height: 720, label: 'HD Desktop (1280x720)', captureAllDrawers: true },
   { id: 'fhd-1920x1080', width: 1920, height: 1080, label: 'Full HD Desktop (1920x1080)', captureAllDrawers: true },
-  { id: 'qhd-2560x1440', width: 2560, height: 1440, label: '2K QHD Desktop (2560x1440)', captureAllDrawers: false },
-  { id: 'uhd-3840x2160', width: 3840, height: 2160, label: '4K UHD Desktop (3840x2160)', captureAllDrawers: false },
-  { id: 'portrait-390x844', width: 390, height: 844, label: 'Narrow Portrait Viewport (390x844)', captureAllDrawers: false },
+  { id: 'qhd-2560x1440', width: 2560, height: 1440, label: '2K QHD Desktop (2560x1440)', captureAllDrawers: true },
+  { id: 'uhd-3840x2160', width: 3840, height: 2160, label: '4K UHD Desktop (3840x2160)', captureAllDrawers: true },
+  { id: 'portrait-390x844', width: 390, height: 844, label: 'Narrow Portrait Viewport (390x844)', captureAllDrawers: true },
 ];
 
 const { server, origin } = await startStaticServer();
 const browser = await launchBrowser();
 const auditReport = {
   generatedAtUtc: new Date().toISOString(),
+  source: execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   result: 'PENDING',
   externalRequestsBlocked: 0,
   pageErrors: [],
@@ -174,7 +178,7 @@ try {
   for (const vp of VIEWPORTS) {
     const context = await browser.newContext({
       viewport: { width: vp.width, height: vp.height },
-      serviceWorkers: 'block',
+      serviceWorkers: 'block', locale:'zh-CN', deviceScaleFactor:1,
     });
     await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => {
       auditReport.externalRequestsBlocked++;
@@ -226,7 +230,7 @@ try {
       await page.screenshot({ path: path.join(outDir, `${vp.id}__command-palette-lesson-editor.png`), animations: 'disabled' });
       auditReport.interactionChecks.commandPaletteSearchAndLessonEditor = 'PASS';
     }
-    await page.getByTestId('command-palette-modal').click({ position: { x: 8, y: 8 } });
+    await page.getByRole('button',{name:'关闭搜索面板',exact:true}).click();
     await page.getByTestId('command-palette-modal').waitFor({ state: 'hidden' });
 
     if (vp.captureAllDrawers) {
@@ -307,13 +311,24 @@ try {
     ...Object.values(auditReport.projectorThemeAudit),
   ];
   const anyClipped = allChecks.some((c) => !c.found || c.clippedOrHorizontalOverflow);
-  auditReport.result = !anyClipped && auditReport.pageErrors.length === 0 ? 'PASS' : 'FAIL';
+  auditReport.scaleIssues=[];
+  for(const vp of Object.values(auditReport.viewports)){
+    if(vp.width<1000||vp.height<500||vp.width<vp.height)continue;
+    const u=Math.min(vp.width/1024,vp.height/571);
+    for(const [name,r] of Object.entries(vp.drawers)){
+      if(!r.found||Math.abs(r.scale.bodyPx-14*u)>1.1) auditReport.scaleIssues.push({name,w:vp.width,actual:r.scale?.bodyPx,target:14*u});
+      const minRatio=(name==='analysisLab'||name==='exportStudio') ? .68 : name==='commandPalette' ? .56 : .38;
+      if(r.rect.width/vp.width<minRatio-.01)auditReport.scaleIssues.push({name,w:vp.width,ratio:r.rect.width/vp.width,minRatio});
+    }
+  }
+  auditReport.result = !anyClipped && auditReport.pageErrors.length === 0 && auditReport.scaleIssues.length===0 ? 'PASS' : 'FAIL';
 } catch (err) {
   auditReport.result = 'FAIL';
   auditReport.fatalError = err instanceof Error ? err.stack || err.message : String(err);
 } finally {
   await browser.close();
   server.close();
+  auditReport.photos=fs.readdirSync(outDir).filter(f=>f.endsWith('.png')).sort().map(file=>({file,sha256:createHash('sha256').update(fs.readFileSync(path.join(outDir,file))).digest('hex')}));
   fs.writeFileSync(reportJsonPath, JSON.stringify(auditReport, null, 2) + '\n', 'utf8');
   console.log('Saved browser audit report to:', reportJsonPath);
   console.log('Result:', auditReport.result, 'PageErrors:', auditReport.pageErrors.length);

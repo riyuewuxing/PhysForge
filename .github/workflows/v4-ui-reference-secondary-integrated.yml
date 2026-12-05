@@ -1,0 +1,63 @@
+name: V4 integrated secondary reference UI
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-ui-reference-secondary-integrated.yml'
+      - 'scripts/ui-reference-secondary-gemini-*.mjs'
+      - 'apps/web/src/secondary-reference.css'
+      - 'apps/web/src/components/*Drawer.tsx'
+      - 'apps/web/src/components/CommandPalette.tsx'
+      - 'apps/web/src/lessons/**'
+      - 'apps/web/src/index.css'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  native-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Build exact current web
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/ui-reference-secondary-gemini
+          pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner-only CJK and native Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Recompute original PNG measurements and test integrated secondary UI
+        run: |
+          node --check scripts/ui-reference-secondary-gemini-audit.mjs
+          PHYSFORGE_REFERENCE_MEASURE_OUT=artifacts/ui-reference-secondary-gemini/reference node scripts/ui-reference-secondary-gemini-measure.mjs
+          node scripts/ui-reference-secondary-gemini-audit.mjs
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-ui-reference-secondary-integrated-${{ github.sha }}
+          path: artifacts/ui-reference-secondary-gemini/
+          if-no-files-found: error
+          retention-days: 14
