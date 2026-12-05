@@ -1,5 +1,5 @@
 {
-  "status": "HOLD_F_PRINT_PHASE_CONTOUR_STROKE_DISTINCTION",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS_THREE_STOCK_PRESETS",
   "source": "6bb326af14f66a8ad797b5ce056a858d2b13c6c4",
   "integratedBase": "7fc7234c229a6325c93dbfd24f6ebd0c8e0df742",
   "cases": {
@@ -24,6 +24,18 @@
       ],
       "fileHoldSeconds": 0.9791666666666644,
       "svgVectorItems": 16
+    },
+    "interference-anti-phase-misconception": {
+      "realLive": 49,
+      "realCdp": 53,
+      "scope": "equidistant probe, opposite-phase inputs, zero displacement/amplitude throughout actual window; the surrounding field still moves",
+      "axisNativeWebFileMeters": [
+        -1,
+        0,
+        1
+      ],
+      "fileHoldSeconds": 0.4499999999999996,
+      "realSameModeRoundTrip": true
     }
   },
   "evidence": {
@@ -64,11 +76,53 @@
     "C": "Independent signed distance and two-source thresholds evaluated from actual samples, not image heuristics.",
     "D": "52+105 continuous native screen frames plus 41+102 active true engine/readout/uPlot samples with zero observed lag.",
     "E": "Actual native Play/Pause and positive visible background layer click, original backing raster byte-identical after restoration, exact engine state held throughout; file Step and reset.",
-    "F": "Actual downloaded/opened SVGs, no embedded raster and no false printed instantaneous heat-map legend.",
+    "F": "Three true downloaded/opened native SVGs use 0.58px source phase contours, 1.5px reinforcement and 1.5px dashed nodes; zero raster content, physical point/dash geometry untouched.",
     "G": "Two true stock HTML files through original isolator plus real offline paused/Step/Play/Reset with actual chart and readout, named preset state correct and zero HTTP."
   },
-  "excludedFromThisUpdate": "anti-phase exact zero chart and remaining hold, plus global L3, physical hardware/BYOK or publication",
+  "excludedFromThisUpdate": "All other W01 lessons; no global L3, actual hardware/BYOK or publication.",
   "laterPrintAudit": {
-    "conclusion": "Native SVG before change strokes all phase and reinforcement polylines at 1.5. The educational legend promises thin phase contours and the distinction should be real. Keep true A–E and G unchanged; all three final worksheet cases need narrow readback."
+    "conclusion": "Native SVG before change strokes all phase and reinforcement polylines at 1.5. The educational legend promises thin phase contours and the distinction should be real. Keep true A–E and G unchanged; all three final worksheet cases need narrow readback.",
+    "status": "CLOSED",
+    "actualRun": 47470581428,
+    "source": "44eb4972077368a03ad0168a357b4063b996e033",
+    "artifact": 15911252195,
+    "sha256": "c91a411c2de481acb323c3893216b62aa98235f67045859b0e672e9b2267787c",
+    "countsByPhaseVsReinforcedVsDashed": [
+      [
+        13,
+        7,
+        6
+      ],
+      [
+        13,
+        6,
+        7
+      ],
+      [
+        3,
+        5,
+        3
+      ]
+    ],
+    "strokeCss": [
+      0.58,
+      1.5,
+      1.5
+    ],
+    "observedNativeThreeOriginals": true
+  },
+  "antiPhaseFinal": {
+    "source": "60b21fea7222d02edf125a6aca0513bfff9f6cf7",
+    "run": 47470222087,
+    "artifact": 15910324807,
+    "sha256": "97d976238ac6a914e619a8e4c19921ab9061adc98d4440c3a22c952a1144513b",
+    "axisNativeWebAndFile": [
+      -1,
+      0,
+      1
+    ],
+    "networkRequests": 0,
+    "heldBackingPixelsRestored": true,
+    "noFalseOffScaleTick": true
   }
 }
