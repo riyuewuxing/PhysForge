@@ -511,6 +511,13 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     forceLabel.visible = false;
     fieldLabel.visible = false;
     scene.add(velocityLabel, forceLabel, fieldLabel);
+    // CSS2DRenderer normally attaches labels on its first render. Mount E10
+    // labels before layout so the very first paused frame can measure the
+    // real responsive font instead of using the detached 30x32 fallback.
+    if(isMag3d)for(const label of [velocityLabel,forceLabel,fieldLabel]){
+      label.element.style.display='none';
+      cssRenderer.domElement.appendChild(label.element);
+    }
 
     const performanceGuard = new PerformanceGuard();
     let lastConfigSig = '';
@@ -673,6 +680,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if (!item.obj.visible) continue;
         const projected = item.anchor.clone().project(activeCamera);
         if (![projected.x, projected.y, projected.z].every(Number.isFinite)) continue;
+        // A previously hidden vector can become visible after a slider change.
+        // Measure it before separation; the renderer still owns final visibility.
+        if(isMag3d)item.obj.element.style.display='';
         const rect = item.obj.element.getBoundingClientRect();
         activeLabels.push({
           obj: item.obj,
@@ -684,7 +694,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         });
       }
       const separated = isMag3d&&b1AutoFit&&b1PolicyRef.current.allowed&&latestParamsRef.current.geometryType==='finite-solenoid'
-        ? placeE10ScreenLabels(activeLabels,viewportWidth,viewportHeight,e10LabelObstacles)
+        ? placeE10ScreenLabels(activeLabels,viewportWidth,viewportHeight,e10LabelObstacles,
+          Math.max(6,...activeLabels.map(item=>6*(Number.parseFloat(getComputedStyle(item.obj.element).fontSize)||22)/22)))
         : separateScreenLabelBoxes(activeLabels);
       for (let i = 0; i < activeLabels.length; i++) {
         const item = activeLabels[i]!, next = separated[i]!;

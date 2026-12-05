@@ -15,6 +15,7 @@ on:
       - 'simulations/optics-ray-studio/visualStyle.ts'
       - 'simulations/optics-ray-studio/visualStyle.test.ts'
       - 'scripts/ui-reference-b3-ink.mjs'
+      - 'scripts/ui-reference-e10-labels.mjs'
       - 'simulations/optics-ray-studio/sceneGeometry.ts'
       - 'simulations/stse-gravity-assist-rendezvous/**'
       - 'simulations/mech-vertical-circular/**'
@@ -35,6 +36,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -78,7 +80,7 @@ jobs:
           }
           JS
       - name: B3 optical solver, actual render semantics and proportional ink contracts
-        run: pnpm exec vitest run simulations/optics-ray-studio
+        run: pnpm exec vitest run simulations/optics-ray-studio apps/web/src/stage/spatialMaterials.test.ts
       - name: Build one fresh /PhysForge/ candidate from the pushed branch
         env:
           VITE_BASE_PATH: /PhysForge/
@@ -150,7 +152,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        shard: [0,1,2,3,4,5,resize,s04,gold,flagship,b3-reference]
+        shard: [0,1,2,3,4,5,resize,s04,gold,flagship,b3-reference,e10-reference]
     env:
       SHARD: ${{ matrix.shard }}
     steps:
@@ -206,6 +208,9 @@ jobs:
             node --check scripts/ui-reference-b3-ink.mjs
             node scripts/ui-reference-b3-ink.mjs
             node scripts/requalification-b3-visual-closure.mjs
+          elif [ "$SHARD" = e10-reference ]; then
+            node --check scripts/ui-reference-e10-labels.mjs
+            node scripts/ui-reference-e10-labels.mjs
           elif [ "$SHARD" = gold ]; then
             PHYSFORGE_VISUAL_PHASE=online PHYSFORGE_VISUAL_FOCUS=P0 node scripts/visual-audit.mjs
           else

@@ -1396,6 +1396,15 @@ input[type="range"].pf-slider::-moz-range-thumb {
   }
   #root [data-testid="three-axis-widget"] { background:transparent; border-color:transparent; box-shadow:none; backdrop-filter:none; }
   #root [data-testid="three-axis-widget"] svg { width:calc(60 * var(--pf-ref-unit)); height:calc(60 * var(--pf-ref-unit)); }
+  /* E10 labels are actual CSS2D annotations, not rasterized text. Scale
+     with the same reference unit as title/formula; preserve other models. */
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"] .pf-3d-label {
+    font-size:calc(22 * var(--pf-ref-unit));
+    padding:calc(1 * var(--pf-ref-unit)) calc(7 * var(--pf-ref-unit));
+    border-radius:calc(6 * var(--pf-ref-unit));
+    text-shadow:0 calc(2 * var(--pf-ref-unit)) calc(10 * var(--pf-ref-unit)) rgba(0,0,0,.92),
+      0 0 calc(14 * var(--pf-ref-unit)) rgba(0,0,0,.75);
+  }
   #root [data-testid="three-stage-container"] [data-testid="e10-legend-stack"] {
     top:calc(72 * var(--pf-ref-unit));
   }

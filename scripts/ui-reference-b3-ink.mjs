@@ -45,7 +45,22 @@ try{
   try{
    await p.goto(origin+'/PhysForge/?model=builder-optics-ray',{waitUntil:'domcontentloaded'});
    await p.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='builder-optics-ray');
-   await selectPreset(p,'tir-water-air',true);
+   const portrait=w<1000;
+   if(portrait){
+    const picker=p.getByTestId('preset-select');
+    if(!await picker.isVisible()){
+     await p.getByTestId('btn-tools-menu').click();
+     await p.getByTestId('btn-tools-parameter-panel').click();
+    }
+    await picker.waitFor({state:'visible'});
+    // Exercise the real compact preset menu, not an injected store update.
+    await selectPreset(p,'parallel-glass-slab');
+    await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.b3Rendered||'null')?.mode==='parallel-slab');
+    await selectPreset(p,'tir-water-air');
+    assert.equal(await picker.inputValue(),'tir-water-air');
+    await p.getByTestId('btn-close-parameter-panel').click();
+    await picker.waitFor({state:'detached'});
+   }else await selectPreset(p,'tir-water-air',true);
    if(theme==='projector'&&await p.locator('html').getAttribute('data-theme')!==theme){
     await p.getByTestId('btn-tools-menu').click();await p.getByTestId('btn-theme').click();
     await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
@@ -81,22 +96,24 @@ try{
     const bytes=await p.screenshot({path:out+'/'+file,timeout:20000});
     row.frames.push({mode,angle,file,sha256:hash(bytes),...s});
    };
-   // Narrow portrait has an alternative overlay layout. Exercise direct view
-   // instead of assuming the desktop inspector is reachable simultaneously.
-   if(w>=1000)await capture('studio',35);
+   await capture('studio',35);
    await p.getByTestId('btn-fullscreen-speech').click();
    await p.getByTestId('fullscreen-controls').waitFor();
    await capture('direct',35);
    await p.getByTestId('btn-exit-fullscreen-speech').click();
-   if(w>=1000){
-    const slider=p.getByTestId('param-slider-incidentAngleDeg');
-    if(!await slider.isVisible())await p.locator('details').filter({has:slider}).locator('summary').click();
-    await slider.fill('50');await capture('studio',50);
+   if(portrait){
+    await p.getByTestId('btn-tools-menu').click();
+    await p.getByTestId('btn-tools-parameter-panel').click();
    }
+   const slider=p.getByTestId('param-slider-incidentAngleDeg');
+   if(!await slider.isVisible())await p.locator('details').filter({has:slider}).locator('summary').click();
+   await slider.fill('50');
+   if(portrait)await p.getByTestId('btn-close-parameter-panel').click();
+   await capture('studio',50);
    assert.deepEqual(row.errors,[]);
   }catch(e){row.errors.push(String(e.stack||e));try{await p.screenshot({path:out+'/'+w+'-'+h+'-'+dpr+'-'+theme+'-HOLD.png'})}catch{}}
   finally{await c.close();fs.writeFileSync(out+'/ink-report.json',JSON.stringify(report,null,2));console.log('B3_INK',JSON.stringify({w,h,dpr,theme,frames:row.frames.map(f=>({mode:f.mode,angle:f.angle,r:f.ink.ring.r,font:f.ink.labels[0]?.font,view:f.view})),errors:row.errors}));}
  }
- assert.equal(report.rows.length,6);assert.equal(report.rows.reduce((n,r)=>n+r.frames.length,0),16);
+ assert.equal(report.rows.length,6);assert.equal(report.rows.reduce((n,r)=>n+r.frames.length,0),18);
  assert.ok(report.rows.every(r=>!r.errors.length),JSON.stringify(report.rows.map(r=>r.errors)));
 }finally{fs.writeFileSync(out+'/ink-report.json',JSON.stringify(report,null,2));await browser?.close();await new Promise(r=>server.close(r));}
