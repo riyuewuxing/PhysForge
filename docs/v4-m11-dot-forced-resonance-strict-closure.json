@@ -52,7 +52,19 @@
       198,
       92
     ],
-    "uhdDirectImageSha": "19e6a4a567231a359699d5a0911199555e3243c5473fd44715551548a2c45251"
+    "uhdDirectImageSha": "19e6a4a567231a359699d5a0911199555e3243c5473fd44715551548a2c45251",
+    "standaloneVisualHold": {
+      "actualViewport": [
+        1280,
+        800
+      ],
+      "cardCssApprox": [
+        104,
+        81
+      ],
+      "axisCssApprox": 5,
+      "scopedReceipt": "67593d9e15512eb106a2895b0e24ef16d3e4879f"
+    }
   },
   "realMotionBaseline": {
     "run": 47467142601,
@@ -80,7 +92,8 @@
     "D": "Archived real continuous 161 distinct native frames; 174 new active same-paint clocks, trusted pause/Step and unchanged analytic curve between held and playing states.",
     "E": "Native range grid .005 with trusted keyboard reversible calibration; Scripted Story exit yields exact state; gain only while active, no fake frames or Q/W in prior presets.",
     "F": "Authentic native SVG of actual signed angle (positive and negative), no incorrect conversion of degrees to radians; angle discrepancy at most 1.0621e-5 rad in measured SVG.",
-    "G": "Real standalone local file with zero network; checked short actual heat/work at .400 s, actual keyboard range change, held state and reset, held state/reset; later Story-only viewport flag absent in file."
+    "G": "True offline simulation/keyboard, no network and exact state are proven, but the actual 1280×800 file theory card is only about 104×81 CSS px with ~5 px axis labels; G visual is not accepted until a targeted fix and native readback."
   },
-  "limits": "No global L3, hardware, BYOK, final launch or unverified preset signoff."
+  "limits": "No global L3, hardware, BYOK, final launch or unverified preset signoff.",
+  "status": "HOLD_G_STANDALONE_THEORY_CARD_VISUAL_LEGIBILITY"
 }
