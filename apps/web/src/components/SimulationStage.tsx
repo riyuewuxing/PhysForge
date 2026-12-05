@@ -1698,7 +1698,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const generatorBeat=generatorDeck&&generatorDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const generatorStockStory=!!generatorDeck&&generatorDeck.id==='em-ac-generator-rms:presets'&&
       ((generatorBeat?.id==='sine-ac-neutral-plane'&&pm.waveform==='sine')||
-       (generatorBeat?.id==='full-wave-rectifier-rms'&&pm.waveform==='full-wave'))&&
+       (generatorBeat?.id==='full-wave-rectifier-rms'&&pm.waveform==='full-wave')||
+       (generatorBeat?.id==='half-wave-rectifier-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
+        pm.coilAreaS===.2&&pm.freqHz===2&&pm.loadR===10&&pm.dcOffsetV===0&&pm.dutyCycleD===.5))&&
       generatorBeat.simAction==='reset-pause'&&!generatorBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
