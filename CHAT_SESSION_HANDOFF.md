@@ -232,3 +232,5 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 ### 簇009 Turn1 · 竖屏直演标题余项与证据范围核对（开工）
 - 新Chat从Turn1计数。权威入口41aaa456，产品efc08719，候选分支同步文档后b1c95c76。公开仓visibility=public已查询，run47512000805三项终态success已独立查询。Luna B/C目标远端搜索仍空，执行UNKNOWN，11模型独占不接管、不重派。
 - 逐行计数：台账259行含S03 railgun-capacitor-pulse OUT_OF_SCOPE一项，适用258，STRICT_CLOUD_MODEL_REVIEW_PASS 155，剩103；不虚增签收。计划隔离候选cloud/v4-c009-t01-portrait-title，优先M11/N03/S02直演竖屏全标题可见及画布/公式净空，保留其他模型、Story、物理和旧门禁。定向公开CI，旧证据按影响闭包复用。尚未修改产品。
+
+- 增量：隔离产品候选0e9608436c3d2924d618053e11c66b4d542032b2，3文件diff：App仅上述3模型直演portrait按原字号换行，不动Story/桌面/模型生产；audit真实Range行框、字号、视口及公式净空断言保留原几何/状态检查；workflow仅新公开分支标准runner。公开run47513378732已实查in_progress，等待实际结果，未签收。首次误指尚未创建的隔离分支写文档返回404，未改远端，已纠正权威入口后创建隔离分支。
