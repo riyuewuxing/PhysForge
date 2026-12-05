@@ -37,10 +37,17 @@ describe('M07 mech-conical-turntable verification', () => {
     expect(threshold).toContain('\\omega_3=\\sqrt{\\frac{\\mu g}{r_D}}');
     const sampled=dualFormulas.find(formula=>formula.id==='critical-omegas')?.substitutedLatex??'';
     expect(sampled).toContain('\\omega_1=');
-    expect(sampled).toContain('\\quad\\omega_2=');
-    expect(sampled).toContain('\\omega_3=');
+    expect(sampled).toContain(',\\;\\omega_2=');
+    expect(sampled).toContain(',\\;\\omega_3=');
     expect(sampled).toContain('\\scriptstyle');
     expect(dualFormulas.find(formula=>formula.id==='critical-omegas')?.label).toContain('rad/s');
+    const balancedPreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='turntable-balanced');
+    expect(balancedPreset).toBeDefined();
+    const balancedParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,balancedPreset!.params) as ConicalTurntableParams;
+    const balancedState=createInitialState(balancedParams);
+    const balancedThreshold=mechConicalTurntablePlugin.formatFormulas?.(balancedState,balancedParams)?.find(formula=>formula.id==='critical-omegas')?.latex??'';
+    expect(balancedThreshold).toContain('D=0');
+    expect(balancedThreshold).toContain('无有限失稳阈值');
   });
   it('keeps stock omega values representable in the native range, including A-dominant 1.72', () => {
     const range=mechConicalTurntablePlugin.paramSchema.find(f=>f.key==='omega');
