@@ -1,0 +1,311 @@
+{
+  "source": "25488ec3ccccbe5c9ce4af11e344101aab48646b",
+  "run": 47472169977,
+  "job": 145523091550,
+  "artifact": 15911299194,
+  "archive": {
+    "bytes": 1568870,
+    "sha256": "cf525beb49fd846ffd01f366f0e15aa3dc8fd3371ce3efbc9b55ea13623983df",
+    "entries": 7,
+    "crc": null
+  },
+  "html": {
+    "file": "x01-actual-under-compensated.html",
+    "bytes": 2155191,
+    "sha256": "2c6fde5c123d7c69e64e5a61ee70cb0482d903321022e0344643b37880c562e5",
+    "sourceSha256": "5dc4949d49fa35cb6e4b96e7374efc3545fe915182b47c1c02110d9155f28a35",
+    "knownArtifact": 15911823821
+  },
+  "files": {
+    "51-file-compact-real-user-fixture.png": [
+      116853,
+      "18680f691999f839f98089efc8850364969d789cc612635b7fa270ef2431e479",
+      [
+        1024,
+        576
+      ]
+    ],
+    "51-file-native-real-user-fixture.png": [
+      142495,
+      "a4f35f96c5f778e96b620a5e661922d39ce56fb18338912e3eab152d9a235869",
+      [
+        1280,
+        800
+      ]
+    ],
+    "52-file-native-mass-input.png": [
+      144408,
+      "da042af9370355676883bf0ec6a0e8eed4b1af3de68d6ef5639457f3810ccf5e",
+      [
+        1280,
+        800
+      ]
+    ],
+    "export-file.log": [
+      185,
+      "fd7e8915b9205b79654a888a74c43c509ad6eda6f913f726f94e479196397085",
+      null
+    ],
+    "report.json": [
+      102102,
+      "41860ff6d46ab80f34fb0be0b62082fdf84a12c2802a380ee0a4bf74fff1298f",
+      null
+    ],
+    "scoped-vitest.log": [
+      622,
+      "e85370103898b5d478b7c30c8223061209cb1d645b504da7373d6a9864552b9c",
+      null
+    ],
+    "x01-actual-under-compensated.html": [
+      2155191,
+      "2c6fde5c123d7c69e64e5a61ee70cb0482d903321022e0344643b37880c562e5",
+      null
+    ]
+  },
+  "holds": [
+    "compact offline legibility/plot layout separate from true motion fit"
+  ],
+  "status": "ACTUAL_FILE_WITH_KNOWN_SCOPE_LIMITS_MAY_APPLY",
+  "rows": [
+    {
+      "label": "exact-file-native-1280",
+      "status": "WITNESSED",
+      "outside": [],
+      "errors": [],
+      "proof": {
+        "caption": {
+          "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+          "px": 13,
+          "rect": [
+            152.06875610351562,
+            141.375,
+            715.0513610839844,
+            156.375
+          ]
+        },
+        "layout": {
+          "nativeSheetPxMin": 12,
+          "wholeLabelPxMin": 12,
+          "nativeSweepPointError": 1.2710574864626038e-13,
+          "graph": [
+            292.8044,
+            211.989512,
+            575.1956,
+            408.85652
+          ],
+          "overlap": {
+            "fullscreen-title": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-formula": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-controls": {
+              "apparatus": 0,
+              "text": []
+            },
+            "story-hud": {
+              "apparatus": 0,
+              "text": []
+            },
+            "sf-parameter-panel": {
+              "apparatus": 0,
+              "text": []
+            }
+          },
+          "overflow": [],
+          "labelCount": 31,
+          "ppm": 80.68320000000001,
+          "graphSized": [
+            282.3912,
+            196.867008
+          ],
+          "captureCanvas": [
+            11,
+            124,
+            951,
+            555
+          ]
+        },
+        "threeDifferences": 7,
+        "measuredRole": "圆点：模拟逐差",
+        "readingOverlap": 0,
+        "markerCount": 6
+      },
+      "initial": {
+        "file": "51-file-native-real-user-fixture.png",
+        "bytes": 142495,
+        "sha256": "a4f35f96c5f778e96b620a5e661922d39ce56fb18338912e3eab152d9a235869"
+      },
+      "controlNativeFrom": {
+        "min": "0",
+        "max": "0.5",
+        "step": "0.01",
+        "value": 0.04,
+        "attribute": "0.04"
+      },
+      "controlNativeTo": {
+        "min": "0",
+        "max": "0.5",
+        "step": "0.01",
+        "value": 0.03,
+        "attribute": "0.03"
+      },
+      "heldDemoT": 0.016666666666666666,
+      "physicalOnly": {
+        "a": 0.7545454545454546,
+        "firstInterval": 0.018772727272727274,
+        "lastInterval": 0.056500000000000127,
+        "v0": 0.15,
+        "vEnd": 0.6027272727272728,
+        "fitF": 0.04725729928036964,
+        "fitA": -0.10169706468949369,
+        "F0": 0.06,
+        "sampleForces": [
+          0.098,
+          0.196,
+          0.294,
+          0.392,
+          0.49000000000000005,
+          0.588
+        ],
+        "measuredA": [
+          0.09268292682926829,
+          0.3238095238095237,
+          0.5441860465116282,
+          0.7545454545454552,
+          0.9555555555555557,
+          1.1478260869565218
+        ]
+      }
+    },
+    {
+      "label": "exact-file-compact-1024",
+      "status": "WITNESSED",
+      "outside": [],
+      "errors": [],
+      "proof": {
+        "caption": {
+          "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+          "px": 13,
+          "rect": [
+            36.868756103515636,
+            276.375,
+            599.8513610839843,
+            291.375
+          ]
+        },
+        "layout": {
+          "nativeSheetPxMin": 6,
+          "wholeLabelPxMin": 6,
+          "nativeSweepPointError": 2.842170943040401e-14,
+          "graph": [
+            246.728,
+            168.91343999999998,
+            390.872,
+            269.4024
+          ],
+          "overlap": {
+            "fullscreen-title": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-formula": {
+              "apparatus": 0,
+              "text": []
+            },
+            "fullscreen-controls": {
+              "apparatus": 0,
+              "text": []
+            },
+            "story-hud": {
+              "apparatus": 0,
+              "text": []
+            },
+            "sf-parameter-panel": {
+              "apparatus": 0,
+              "text": []
+            }
+          },
+          "overflow": [],
+          "labelCount": 31,
+          "ppm": 41.184000000000005,
+          "graphSized": [
+            144.144,
+            100.48896000000002
+          ],
+          "captureCanvas": [
+            11,
+            124,
+            695,
+            344
+          ]
+        },
+        "threeDifferences": 7,
+        "measuredRole": null,
+        "readingOverlap": 54.97729687500009,
+        "markerCount": 6
+      },
+      "initial": {
+        "file": "51-file-compact-real-user-fixture.png",
+        "bytes": 116853,
+        "sha256": "18680f691999f839f98089efc8850364969d789cc612635b7fa270ef2431e479"
+      },
+      "physicalOnly": {
+        "a": 0.7545454545454546,
+        "firstInterval": 0.018772727272727274,
+        "lastInterval": 0.056500000000000127,
+        "v0": 0.15,
+        "vEnd": 0.6027272727272728,
+        "fitF": 0.04725729928036964,
+        "fitA": -0.10169706468949369,
+        "F0": 0.06,
+        "sampleForces": [
+          0.098,
+          0.196,
+          0.294,
+          0.392,
+          0.49000000000000005,
+          0.588
+        ],
+        "measuredA": [
+          0.09268292682926829,
+          0.3238095238095237,
+          0.5441860465116282,
+          0.7545454545454552,
+          0.9555555555555557,
+          1.1478260869565218
+        ]
+      }
+    }
+  ],
+  "trueCompactRedViewed": true,
+  "originals": [
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/offline-before-side-dock/compact-before-side-dock.png",
+      "gitBlob": "661f560a3057c2650f32c10c6c5c830506c8aa4a",
+      "sha256": "18680f691999f839f98089efc8850364969d789cc612635b7fa270ef2431e479",
+      "bytes": 116853
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/offline-before-side-dock/desktop-12px-actual.png",
+      "gitBlob": "8bb0279a0c4ce020c0b24c5b3bd7cce6b60a27d0",
+      "sha256": "a4f35f96c5f778e96b620a5e661922d39ce56fb18338912e3eab152d9a235869",
+      "bytes": 142495
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/offline-before-side-dock/desktop-real-input-mass.png",
+      "gitBlob": "e1dba4a03665bf578c7b3d70643f5b4d7a8e4143",
+      "sha256": "da042af9370355676883bf0ec6a0e8eed4b1af3de68d6ef5639457f3810ccf5e",
+      "bytes": 144408
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/offline-before-side-dock/scoped-vitest.log",
+      "gitBlob": "8c5aa9e995f18bef5673de20a023718307323a9c",
+      "sha256": "e85370103898b5d478b7c30c8223061209cb1d645b504da7373d6a9864552b9c",
+      "bytes": 622
+    }
+  ]
+}
