@@ -54,3 +54,5 @@ jobs:
           path: artifacts/v4-dot-x01-heavy-story-host/
           if-no-files-found: warn
           retention-days: 30
+
+# The exact immutable upstream sealed production is now present (15914320697).
