@@ -217,7 +217,15 @@ async function fileProof(p,r){
 }
 try{
  const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();
- await phase('actual-left-true-native-continuous-and-controls',{width:1280,height:720},actualMovie);
- await phase('actual-left-file-origin',{width:1280,height:800},fileProof,true);
+ for(const width of [1024,1280,3840])await phase('post-exit-label-'+width,{width,height:width*9/16},async(p,r,ctx)=>{
+  await stockPage(p);const play=tid(p,'topbar-transport').getByTestId('btn-play-pause');
+  await play.click();await waitState(p,{min:2.24});await play.click();await settle(p);
+  const snap=await paintData(p),shape=physicalPaint(snap,false);physics(snap.s);
+  const l=shape.labels.find(x=>x.text.startsWith('波前已越过左边界'));
+  assert.ok(snap.s.frontX< -4&&l&&l.box.right<shape.worldProjection.xZero,'true left-exit status belongs entirely to the left');
+  assert.ok(l.box.left>=0&&l.box.top>=0&&l.box.bottom<snap.rect.height,'left-exit label is fully visible');
+  r.state=snap.s;r.label=l;r.xZero=shape.worldProjection.xZero;r.original=await shot(p,'actual-exit-'+width+'.png');
+  if(width===1280){await originalSvg(p,r);assert.match(fs.readFileSync(f(r.svg.name),'utf8'),/波前已越过左边界/);}
+ });
 }catch(e){report.failure.push({name:'fatal',error:String(e.stack??e)});}
 finally{save();await browser?.close();if(server)await new Promise(r=>server.close(r));if(report.failure.length)process.exitCode=1;}

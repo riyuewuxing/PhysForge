@@ -1,4 +1,4 @@
-name: V4 W01 real continuous left-wave cycle, exact controls and isolated print
+name: V4 W01 isolated actual late left-front status and worksheet
 on:
   push:
     branches: ['cloud/v4-dot-w01-left-final-native']
@@ -38,7 +38,7 @@ jobs:
       - run: pnpm --filter @physforge/web build
         env:
           VITE_BASE_PATH: /PhysForge/
-      - name: Read native Story and one exact real wave cycle
+      - name: Read the actual late label at 1024, 1280 and UHD
         run: node scripts/dot-w01-left-final-native.mjs
       - uses: actions/upload-artifact@v4
         if: always()
