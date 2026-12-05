@@ -1,4 +1,4 @@
-name: V4 W01 actual wide native readability and remaining layer restoration
+name: V4 W01 retest sized labels in native resolution and compact unchanged
 on:
   push:
     branches: ['cloud/v4-dot-w01-causal-composed-proof']

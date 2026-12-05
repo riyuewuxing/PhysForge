@@ -260,7 +260,11 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
   const smallCausalHost=causalTitleObstacles&&(v.width<=1060||
     (ctx.canvas?.dataset?.testid==='sf-canvas'&&ctx.canvas.ownerDocument?.location?.protocol==='file:'));
   const slope=p.mode==='transverse'?(v as W01PresentationViewport).w01SlopePresentation:undefined;
-  const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):1;
+  const stockCausalWide=!!causalTitleObstacles&&ctx.canvas?.dataset?.testid!=='sf-canvas'
+    &&Number.isFinite(v.width)&&Number.isFinite(v.height)&&v.width>=1600&&v.height>=820;
+  // Keep the compact/files unchanged; use true CSS dimensions, never DPR.
+  const wideFactor=stockCausalWide?1+Math.min(.87,Math.max(0,(v.height-740)/1410)):1;
+  const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):wideFactor;
   const scaled=(px:number)=>Math.round(px*factor*100)/100;
   const lanes=slope?slopePaintLanes(p,m,slope):fileSlopePaintLanes(ctx,p,m);
   for(const [i,{primitive:q,tone,fill,slot}] of waveDiagramScene(s,p,layers).entries()){
@@ -303,7 +307,7 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
           x=lanes.waveLeft-w/2-edgeRulerHalf-15;
         }
       }
-      const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope?{height:Math.ceil(px)+3}:{})};
+      const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope||stockCausalWide?{height:Math.ceil(px)+3}:{})};
       if(smallCausalHost&&tone==='source'&&q.text==='波前'&&q.x>=0&&q.x<=.6){
         // Give the near-source tag the open upper-left side of the true
         // stroke first. The normal resolver can otherwise move it down

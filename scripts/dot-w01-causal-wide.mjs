@@ -352,7 +352,7 @@ async function wide(p,r){
  await tid(p,'btn-toggle-story').click();const hud=tid(p,'story-hud');await hud.getByRole('button',{name:/第 2 镜.*波源起振因果波前传播/}).click();
  await waitState(p,{t:0,x:2.6});await settle(p);const initial=await snap(p,r,'22-story-native-at-zero');
  const play=tid(p,'fullscreen-controls').getByTestId('btn-play-pause');await play.click();await waitState(p,{min:1.44,x:2.6});await play.click();await settle(p);
- const active=await snap(p,r,'23-story-native-after-wavefront');assert.deepEqual(Object.keys(initial.overlap),[]);assert.deepEqual(Object.keys(active.overlap),[]);
+ const active=await snap(p,r,'23-story-native-after-wavefront');assert.deepEqual(Object.keys(initial.overlap),[]);assert.deepEqual(Object.keys(active.overlap),[]);const width=active.css[0],need=width>=3840?20:width>=2560?15:12;for(const frame of [initial,active]){const fs=frame.shape.labels.map(x=>Number(x.font.match(/([\d.]+)px/)?.[1]));assert.ok(fs.length>=5&&Math.min(...fs)>=need,JSON.stringify({width,need,fs}));}
 }
 async function extra(p,r){
  await stockPage(p);const held=await state(p);const panel=tid(p,'right-control-panel'),details=panel.locator('details').filter({hasText:'当前时刻 y-x 波形'});
