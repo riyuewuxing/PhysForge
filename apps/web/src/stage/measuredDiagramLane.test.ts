@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {measuredDiagramLane,intersectingLaneObstacles,measuredFiniteDiagramLane} from './measuredDiagramLane.js';
+import {measuredDiagramLane,intersectingLaneObstacles,measuredFiniteDiagramLane,measuredDeviceLane} from './measuredDiagramLane.js';
 describe('measured diagram lane',()=>{
  it('does not reserve docked siblings twice',()=>{
   const outside=[{role:'panel' as const,rect:{left:800,right:1000,top:0,bottom:500}},{role:'dock' as const,rect:{left:0,right:800,top:500,bottom:550}}];
@@ -22,5 +22,20 @@ describe('finite portrait header lane',()=>{
    expect(measuredFiniteDiagramLane(844,390,os,true)).toEqual(measuredDiagramLane(844,390,os));
    const tall=os.map(o=>o.role==='panel'?{...o,rect:{...o.rect,bottom:650}}:o);
    expect(measuredFiniteDiagramLane(390,844,tall,true)).toEqual(measuredDiagramLane(390,844,tall));
+ });
+});
+
+describe('S02 live formula card lane',()=>{
+ it('reserves actual loaded panel height instead of fallback or side-only geometry',()=>{
+  const os=[{role:'title' as const,rect:{left:68,right:202,top:24,bottom:134}},
+    {role:'panel' as const,rect:{left:218,right:366,top:24,bottom:453}},
+    {role:'dock' as const,rect:{left:18,right:373,top:738,bottom:820}}];
+  const lane=measuredDeviceLane(390,844,os,true);
+  expect(lane.left).toBeCloseTo(13.65);expect(lane.right).toBeCloseTo(376.35);
+  expect(lane.top).toBeCloseTo(466.65);expect(lane.bottom).toBeCloseTo(724.35);
+  expect(measuredDeviceLane(390,844,os,false)).toEqual(measuredDiagramLane(390,844,os));
+  expect(measuredDeviceLane(844,390,os,true)).toEqual(measuredFiniteDiagramLane(844,390,os,true));
+  const tooTall=os.map(o=>o.role==='panel'?{...o,rect:{...o.rect,bottom:650}}:o);
+  expect(measuredDeviceLane(390,844,tooTall,true)).toEqual(measuredFiniteDiagramLane(390,844,tooTall,true));
  });
 });
