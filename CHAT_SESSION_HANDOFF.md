@@ -312,3 +312,8 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 
 ### 簇010 Turn2 — S02 原厂分镜真实取景（开工检查点）
 - 基于495b0930，候选7774a893a6ab900a6f503f750dd8bfdc75750361，分支 cloud/v4-c010-t02-s02-story-fit。原厂deck按对象身份限定；S02 dock真实公式区/标题，flat自动fit，作者3D方向完成后按实际固定mesh包络fit，用户orbit start释放自动所有权。审计强化真实非空2D/3D投影及DOM交集断言、五环境50镜；新增stock对象身份防回归测试。待公开CI实证，未签收。开工三Luna仍RUNNING，沿用独占模型边界。禁止私库runner、本地MCP/主线部署。
+
+#### 簇010 Turn2 中间验收
+- 7774a893 / public run 47527411902：build/typecheck、81/81定向 +1/1 S02坐标成功。build artifact15936091157，ZIP SHA256 5acb17bf914c8aae768d857d452484446cefb03b6416061655fb93b410814ec7；dist15935931784，tree e03af100c678ab62f3abc01e484ae56b37810e3f257eeb53e1394358b3ff1d10，入口gzip332361。五环境4/5 job，四环境40/40分镜状态及DOM无主体遮挡，40 PNG逐文件SHA/CRC核证，UHD在lazy buttons尚未挂载即count 0（artifact15935413366，保留HOLD）。实际手机报告发现底部公式dock的1px接边被误作右侧浮层，lane.right为负，自动flag并不等于实际fit；不签完整视觉。
+- 已提交7022f7e19be205fd9193fa3a7184f7edd869f39d：原厂S02底部真实dock分类，要求非退化lane、实际器件包络在lane内，UHD等真实buttons挂载，公式滚到底且物理状态不变；独立S02 SVG由680×400改580×510，正文14/16px、两行保留完整读数、不改轨迹几何。共享3D读数宽度变化限制在stock；新公开run47527830113，build已通过、5环境+6原生任务在执行。待实测/哈希/目检。
+- CL1 de385bce RUNNING 13:55:21Z，自报N01/N02/O01阶段完成、剩S01；CL2 0fb9ee39 RUNNING，CL3 0f4571e62 RUNNING，均不重派。全局strict155/258不变。
