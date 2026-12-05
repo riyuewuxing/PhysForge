@@ -1,0 +1,217 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "status": "SCOPED_LOCAL_VISUAL_PASS_NOT_STRICT",
+  "base_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "product_sha": "59c9d9998e105e7621def3bde67bd69e7a48de6c",
+  "verified_run": 47540902935,
+  "job_id": 145738714271,
+  "artifact": {
+    "id": 15940664442,
+    "zip_sha256": "7e2f3761d4d7122ed48adc55dacc4b7c7679e0f46c489f09651add32927e57fc",
+    "bytes": 3048037,
+    "report_sha256": "fe192f791258da35fe1120f2efd580eb94641876041a815411b918ee1b3117ef"
+  },
+  "dist": {
+    "source": "59c9d9998e105e7621def3bde67bd69e7a48de6c",
+    "tree": "bffd795da80133541721a5a27285f1eeab7ff531",
+    "siteBase": "/PhysForge/",
+    "distFiles": 651,
+    "distSha256": "4bcfc8d7b32b66bca04841e0438a4988270610c704ad0cffc3c66c8438f32837",
+    "indexSha256": "9139ffdee11171ff16b130174fce7b9808fdd5177a77c2aa1a9b6be072c0120b",
+    "node": "v22.23.5",
+    "lockfileSha256": "f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9"
+  },
+  "checks": {
+    "targeted_discovered_assertions": 22,
+    "web_typecheck": "PASS",
+    "web_build": "PASS",
+    "scoped_native_frames": 4,
+    "initial_caption_clearance_css_px": 4,
+    "late_caption_clearance_css_px": 4,
+    "late_model_time_s": 5.34583333333335,
+    "figure_physics_fit_unchanged": true,
+    "actual_wide_paint_records_unchanged": [
+      "1920x1080",
+      "3840x2160"
+    ],
+    "raw_checks": [
+      {
+        "label": "390x844",
+        "image": {
+          "file": "390x844-after.png",
+          "sha256": "657e06d23fcf9a399f567b9e93ae35269c16b49d7ac2e0a2e134f125d6e56711"
+        },
+        "legend": [
+          {
+            "text": "同一长度比例 · 参考圆半径 1 m",
+            "font": "500 10px system-ui, sans-serif",
+            "color": "#e2e8f0",
+            "at": {
+              "x": 108.40625,
+              "y": 472.4114858490566
+            },
+            "left": 37.407798767089844,
+            "right": 178.66349029541016,
+            "top": 466.0052358490566,
+            "bottom": 476.0052358490566
+          },
+          {
+            "text": "双系位置偏差 0.00e+0 m",
+            "font": "500 10px system-ui, sans-serif",
+            "color": "#e2e8f0",
+            "at": {
+              "x": 108.40625,
+              "y": 486.4114858490566
+            },
+            "left": 48.77738952636719,
+            "right": 167.2938995361328,
+            "top": 480.0052358490566,
+            "bottom": 490.0052358490566
+          }
+        ],
+        "radiusLabels": [
+          {
+            "text": "r=0 m",
+            "font": "500 10px system-ui, sans-serif",
+            "color": "#94a3b8",
+            "at": {
+              "x": 63.35233490566037,
+              "y": 458.4114858490566
+            },
+            "left": 47.46610443691037,
+            "right": 78.49735443691037,
+            "top": 453.0052358490566,
+            "bottom": 462.0052358490566
+          },
+          {
+            "text": "r=0 m",
+            "font": "500 10px system-ui, sans-serif",
+            "color": "#94a3b8",
+            "at": {
+              "x": 153.46016509433963,
+              "y": 458.4114858490566
+            },
+            "left": 137.57393462558963,
+            "right": 168.60518462558963,
+            "top": 453.0052358490566,
+            "bottom": 462.0052358490566
+          }
+        ],
+        "late": {
+          "time": 5.34583333333335,
+          "labels": [
+            {
+              "text": "同一长度比例 · 参考圆半径 5 m",
+              "font": "500 10px system-ui, sans-serif",
+              "color": "#e2e8f0",
+              "at": {
+                "x": 108.40625,
+                "y": 473.51277111872145
+              },
+              "left": 37.407798767089844,
+              "right": 178.66349029541016,
+              "top": 467.10652111872145,
+              "bottom": 477.10652111872145
+            },
+            {
+              "text": "双系位置偏差 5.86e-13 m",
+              "font": "500 10px system-ui, sans-serif",
+              "color": "#e2e8f0",
+              "at": {
+                "x": 108.40625,
+                "y": 487.51277111872145
+              },
+              "left": 47.98149108886719,
+              "right": 168.0897979736328,
+              "top": 481.10652111872145,
+              "bottom": 491.10652111872145
+            }
+          ],
+          "radiusLabels": [
+            {
+              "text": "r=4.811 m",
+              "font": "500 10px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "at": {
+                "x": 60.81178652968036,
+                "y": 459.51277111872145
+              },
+              "left": 33.79274356093036,
+              "right": 87.08961856093036,
+              "top": 454.10652111872145,
+              "bottom": 463.10652111872145
+            },
+            {
+              "text": "r=4.811 m",
+              "font": "500 10px system-ui, sans-serif",
+              "color": "#94a3b8",
+              "at": {
+                "x": 156.00071347031962,
+                "y": 459.51277111872145
+              },
+              "left": 128.98167050156962,
+              "right": 182.27854550156962,
+              "top": 454.10652111872145,
+              "bottom": 463.10652111872145
+            }
+          ],
+          "image": {
+            "file": "390x844-after-one-turn.png",
+            "sha256": "e4c3b34925ca501b88a991d6c05828bf13dada6dea4a827237e90581caccb98b"
+          }
+        }
+      },
+      {
+        "label": "1920x1080",
+        "image": {
+          "file": "1920x1080-after.png",
+          "sha256": "3a54ca7ef30391647fbd0d96689bf6af4df03fa5e96d65edea32d1ec1eaca886"
+        },
+        "legend": [
+          {
+            "text": "同一长度比例 · 参考圆半径 1 m · 双系位置偏差 0.00e+0 m",
+            "font": "500 16px system-ui, sans-serif",
+            "color": "#e2e8f0",
+            "at": {
+              "x": 783.2265625,
+              "y": 881.4081565457413
+            },
+            "left": 567.5934906005859,
+            "right": 999.2736968994141,
+            "top": 871.5644065457413,
+            "bottom": 888.5644065457413
+          }
+        ],
+        "radiusLabels": null,
+        "late": null
+      },
+      {
+        "label": "3840x2160",
+        "image": {
+          "file": "3840x2160-after.png",
+          "sha256": "79993ce361eecce46eb2beadec5bd40353ba7f29396d79451190303a82d65c21"
+        },
+        "legend": [
+          {
+            "text": "同一长度比例 · 参考圆半径 1 m · 双系位置偏差 0.00e+0 m",
+            "font": "500 23px system-ui, sans-serif",
+            "color": "#e2e8f0",
+            "at": {
+              "x": 1566.9453125,
+              "y": 1765.5112854889592
+            },
+            "left": 1257.53564453125,
+            "right": 1876.9501953125,
+            "top": 1751.4800354889592,
+            "bottom": 1774.4800354889592
+          }
+        ],
+        "radiusLabels": null,
+        "late": null
+      }
+    ]
+  },
+  "review": "Viewed original-resolution crops of the old clipping, fixed 390 DPR2 initial caption and fixed late caption; both lines preserve numerical values and units, the circle radius readouts stay separate. This doesn't certify unrelated trajectory/other labels or the general thumbnail sheet.",
+  "exclusions": "Shared portrait title, C03 portrait multigraph, physical display testing, L3 and strict sign-off still open. Print geometry and engine files unchanged. C02 previous 1024 offline witness stays on the old verified artifact; 390 offline not rerun.",
+  "preserved_first_red": "docs/v4-night-cl6-c02-legend-first-attempt.json"
+}
