@@ -81,6 +81,12 @@ export function fitConstrainedViewport(p:ConstrainedVelocityParams,v:Viewport,sa
     offsetY:(top+bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
 export const constrainedViewBounds=(p:ConstrainedVelocityParams)=>layout(p).bounds;
+export const constrainedPresentationText=(mode:ConstrainedVelocityParams['mode'],width:number,height:number,text:string)=>{
+  if(mode!=='dual-rope-pull'||width>=600||height<=width)return text;
+  return text==='速度空间 · 同帧统一比例'?'速度空间':
+    text==='左绳投影（左收绳速率）'?'左绳投影':
+    text==='右绳投影（右收绳速率）'?'右绳投影':text;
+};
 function initialCamera(p:ConstrainedVelocityParams,v:{width:number;height:number}){
   const b=layout(p).bounds,base=.24*Math.min(v.width,v.height),left=26,right=v.width>=1200?v.width-300:v.width-26;
   const top=30,bottom=v.height>=650?v.height-175:v.height-26;
@@ -154,7 +160,7 @@ function handle(s:ConstrainedVelocityState){
   return {origin,position};
 }
 export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<ConstrainedVelocityParams,ConstrainedVelocityState>({
-  meta:{id:'mech-constrained-velocity',title:'关联速度（绳拉船 / 靠墙杆 / 接触面分解）(M03)',textbookRef:'人教版 必修第二册 第五章 第1–2节',curriculumTags:['物理观念','科学思维'],difficulty:'高三一轮',version:'2.1.0'},
+  meta:{id:'mech-constrained-velocity',title:'关联速度 (M03)',textbookRef:'人教版 必修第二册 第五章 第1–2节',curriculumTags:['物理观念','科学思维'],difficulty:'高三一轮',version:'2.1.0'},
   defaultView:{scale:(p,v)=>initialCamera(p,v).scale,offsetRatioX:(p,v)=>initialCamera(p,v).offsetRatioX,offsetRatioY:(p,v)=>initialCamera(p,v).offsetRatioY},
   paramSchema,
   getParamFields:p=>paramSchema.filter(f=>(f.key!=='secondarySpeedRatio'||p.mode==='dual-rope-pull')&&(f.key!=='payloadMassKg'||p.mode==='rope-pull-boat'||p.mode==='dual-rope-pull')).map(f=>f.key==='heightOrLength'?{...f,label:p.mode==='rope-pull-boat'?'滑轮高度 H':p.mode==='ladder-wall'?'杆长 L':p.mode==='wedge-rod'?'斜面底长 D':'滑轮间距 D'}:f),
@@ -470,7 +476,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
         const q=m.toScreen(d.x,d.y);
         // Give semantic velocity-space headings and numeric rows first
         // choice of their authored slots; vector labels can move around them.
-        (d.x===L.cx?panelLabels:labels).push({id:'text-'+i,x:q.x,y:q.y,text:d.text,color,font:`600 ${fontPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
+        (d.x===L.cx?panelLabels:labels).push({id:'text-'+i,x:q.x,y:q.y,text:constrainedPresentationText(s.mode,vp.width,vp.height,d.text),color,font:`600 ${fontPx}px system-ui, "Noto Sans CJK SC", sans-serif`,bgColor:pillBg});
       }
       ctx.restore();
     }

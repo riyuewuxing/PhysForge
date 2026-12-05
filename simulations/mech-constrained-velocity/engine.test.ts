@@ -130,7 +130,7 @@ describe('H18 M03 geometry, orthogonal decomposition and terminal guards',()=>{
   });
 });
 
-import { mechConstrainedVelocityPlugin,constrainedGeometry,fitConstrainedViewport,constrainedViewBounds } from './plugin.js';
+import { mechConstrainedVelocityPlugin,constrainedGeometry,constrainedPresentationText,fitConstrainedViewport,constrainedViewBounds } from './plugin.js';
 it('shares actual geometry and vector decomposition with print and handle contracts',()=>{
   for(const mode of ['rope-pull-boat','ladder-wall','wedge-rod','dual-rope-pull'] as const){
     const p:ConstrainedVelocityParams={mode,driveSpeed:1.5,heightOrLength:3,initialAngleDeg:45,secondarySpeedRatio:.6};
@@ -157,6 +157,15 @@ it('shares actual geometry and vector decomposition with print and handle contra
     expect(g.vectors.some(x=>x.role==='parallel'&&x.primitive.kind==='arrow')).toBe(true);
     expect(g.vectors.some(x=>x.role==='perpendicular'&&x.primitive.kind==='arrow')).toBe(true);
   }
+});
+
+it('keeps mobile dual-rope projection labels clear of the formula panel',()=>{
+  expect(mechConstrainedVelocityPlugin.meta.title).toBe('关联速度 (M03)');
+  expect(constrainedPresentationText('dual-rope-pull',390,844,'速度空间 · 同帧统一比例')).toBe('速度空间');
+  expect(constrainedPresentationText('dual-rope-pull',390,844,'左绳投影（左收绳速率）')).toBe('左绳投影');
+  expect(constrainedPresentationText('dual-rope-pull',390,844,'右绳投影（右收绳速率）')).toBe('右绳投影');
+  expect(constrainedPresentationText('dual-rope-pull',1920,1080,'速度空间 · 同帧统一比例')).toBe('速度空间 · 同帧统一比例');
+  expect(constrainedPresentationText('ladder-wall',390,844,'速度空间 · 同帧统一比例')).toBe('速度空间 · 同帧统一比例');
 });
 
 it('fits the complete valid motion domain in the supplied safe rectangle and keeps the initial-angle handle honest',()=>{
