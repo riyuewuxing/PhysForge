@@ -2,12 +2,12 @@ import type {DiagramPrimitive} from '@physforge/sim-sdk';
 import {bohrEnergyEv,NUCLEAR_SCALE,PHOTON_INPUT_TOLERANCE_EV,RUTHERFORD_DEMO_DURATION_S,type RutherfordBohrParams,type RutherfordBohrState,type RutherfordTrajectoryResult} from './engine.js';
 type Tone='ink'|'grid'|'path'|'sample'|'nucleus'|'force'|'velocity'|'energy'|'uv'|'ir'|'visible'|'alert';
 export interface AtomicMark{primitive:DiagramPrimitive;tone:Tone;hex?:string}
-export const ATOMIC_BOUNDS={minX:-2.58,minY:-1.60,maxX:2.42,maxY:1.58};
+export const ATOMIC_BOUNDS={minX:-2.58,minY:-4.55,maxX:2.42,maxY:3.5};
 // Separate scattering bounds leave space for the legend above the reference
 // circle and tick labels on the opposite side of the interactive rail.
 export const RUTHERFORD_BOUNDS={minX:-2.80,minY:-1.60,maxX:2.55,maxY:1.95};
 export const IMPACT_RAIL_X=-160/65;
-export const PROBE_RAIL={x:.43,y:-1.19,w:1.72,min:5,max:15};
+export const PROBE_RAIL={x:.43,y:-3.55,w:1.72,min:5,max:15};
 export const atomicPoint=(r:RutherfordTrajectoryResult,p:{x:number;y:number})=>({x:-.64+1.37*p.x/r.viewRadiusFm,y:1.37*p.y/r.viewRadiusFm});
 const fmt=(v:number,d=3)=>v.toFixed(d);
 export function atomicGeometry(s:RutherfordBohrState,p:RutherfordBohrParams){
@@ -58,18 +58,18 @@ export function atomicGeometry(s:RutherfordBohrState,p:RutherfordBohrParams){
     return {marks};
   }
   const b=s.bohr,n=Math.max(2,Math.min(8,Math.round(p.excitedLevelN)));
-  const lx=-2.22,rx=-.51,y0=-1.15,y1=1.12,Y=(e:number)=>y0+(e+13.6)/13.6*(y1-y0);
-  text(-1.30,1.48,'氢原子能级 · Eₙ = −13.6/n² eV');
-  text(-1.30,1.29,'竖直位置按能量线性标尺');
+  const lx=-2.22,rx=-.51,y0=-1.0,y1=2.2,Y=(e:number)=>y0+(e+13.6)/13.6*(y1-y0);
+  text(-1.30,3.34,'氢原子能级 · Eₙ = −13.6/n² eV');
+  text(-1.30,2.94,'能级高度按能量线性标尺');
   line(lx-.13,y0,lx-.13,y1);text(lx-.13,y1+.05,'E/eV','ink','end');
   for(const e of [-13.6,-10,-5,0]){line(lx-.17,Y(e),lx-.13,Y(e));text(lx-.19,Y(e),String(e),'ink','end');}
-  line(lx,y1,rx,y1,'grid',true);text(rx+.04,y1,'连续态 E=0','ink','start');
+  line(lx,y1,rx,y1,'grid',true);text(rx+.04,y1-.26,'E=0 连续态','ink','start');
   for(let level=1;level<=n;level++){
     const e=bohrEnergyEv(level),y=Y(e);
     line(lx,y,rx,y,'energy');
     // Leader lines preserve exact levels while labels use an explicit
     // non-overlapping column instead of distorting high-n energy spacing.
-    const labelY=level===1?y0:-.56+(level-2)*1.48/Math.max(1,n-2);
+    const labelY=level===1?y0:-.45+(level-2)*.52;
     line(rx,y,rx+.12,labelY,'grid');
     text(rx+.14,labelY,'n='+level+'  '+fmt(e,3),'ink','start');
   }
@@ -80,30 +80,30 @@ export function atomicGeometry(s:RutherfordBohrState,p:RutherfordBohrParams){
     const x=lx+.08+(rx-lx-.16)*(i+.5)/Math.max(1,count),tone=toneFor(q);
     arrow(x,Y(bohrEnergyEv(q.upperN)),x,Y(bohrEnergyEv(q.lowerN)),tone,q.hex);
   });
-  text(-1.38,-1.37,p.populationMode==='ensemble'?'群体：全部允许的 n 对（不表示强度）':'单原子：一种逐级级联示例');
-  const sx=.43,sw=1.72,sy=.78,sh=.24;
-  text(1.29,1.47,'实际选中谱线 '+count+' 条');
-  text(1.29,1.27,'群体上限 '+b.totalCombinationLines+'；单原子最多 '+b.maxSingleAtomLines);
+  text(-.20,-.85,p.populationMode==='ensemble'?'群体：全部允许的 n 对（不表示强度）':'单原子：一种逐级级联示例');
+  const sx=.43,sw=1.72,sy=.75,sh=.20;
+  text(1.29,1.86,'实际选中谱线 '+count+' 条');
+  text(1.29,1.44,'群体上限 '+b.totalCombinationLines+'；单原子最多 '+b.maxSingleAtomLines);
   const minW=80,maxW=Math.max(20000,...b.spectralLines.map(l=>l.wavelengthNm))*1.01;
   const X=(w:number)=>sx+sw*Math.log(w/minW)/Math.log(maxW/minW);
   line(sx,sy,sx+sw,sy);
-  for(const w of [100,400,1000,10000])if(w<=maxW){line(X(w),sy,X(w),sy-.035);text(X(w),sy-.10,String(w));}
+  text(1.29,1.06,'波长 λ / nm（对数轴）');
+  for(const [w,label] of [[1000,'1k'],[10000,'10k']] as const)if(w<=maxW){line(X(w),sy,X(w),sy-.035);text(X(w),sy-.22,label);}
   for(const q of b.spectralLines)line(X(q.wavelengthNm),sy,X(q.wavelengthNm),sy+sh,toneFor(q),false,q.hex);
-  text(1.29,.58,'波长 λ / nm（对数轴）');
-  const vy=.22,vh=.21,V=(w:number)=>sx+sw*(w-380)/400;
+  text(1.29,.20,'可见光谱线（线性 nm 轴）');
+  const vy=-.12,vh=.18,V=(w:number)=>sx+sw*(w-380)/400;
   line(sx,vy,sx+sw,vy);
-  for(const w of [380,500,600,780]){line(V(w),vy,V(w),vy-.03);text(V(w),vy-.095,String(w));}
+  for(const w of [380,780]){line(V(w),vy,V(w),vy-.03);text(V(w),vy-.22,String(w));}
   for(const q of b.spectralLines.filter(visible))line(V(q.wavelengthNm),vy,V(q.wavelengthNm),vy+vh,'visible',false,q.hex);
-  text(1.29,.46,'可见光谱线（线性 nm 轴）');
-  text(1.29,-.04,'UV / IR 用示意颜色，不代表可见色');
-  text(1.29,-.30,'独立基态探针：'+(p.probeKind==='photon'?'光子':'电子')+' '+fmt(p.probeEnergyEv,2)+' eV');
-  text(1.29,-.52,b.ionized?'电离 · 无离散终态':b.excitationAccepted?'激发至 n='+b.reachedLevel:'未激发，仍为基态',b.excitationAccepted?'path':'alert');
+  text(1.29,-1.30,'UV / IR 用示意颜色，不代表可见色');
+  text(1.29,-1.75,'独立基态探针：'+(p.probeKind==='photon'?'光子':'电子')+' '+fmt(p.probeEnergyEv,2)+' eV');
+  text(1.29,-2.20,b.ionized?'电离 · 无离散终态':b.excitationAccepted?'激发至 n='+b.reachedLevel:'未激发，仍为基态',b.excitationAccepted?'path':'alert');
   const ledger=b.ionized?(p.probeKind==='photon'?'光电子动能 '+fmt(b.residualElectronEv??0,3)+' eV':'两电子总余能 '+fmt(b.ionizationExcessEv??0,3)+' eV（分配未定）'):
     b.residualElectronEv!==undefined?'入射电子剩余动能 '+fmt(b.residualElectronEv,3)+' eV':b.transmittedPhotonEv!==undefined?'光子未吸收 '+fmt(b.transmittedPhotonEv,3)+' eV':'吸收能级差 '+fmt(b.absorbedEnergyEv??0,4)+' eV';
-  text(1.29,-.75,ledger);
-  text(1.29,-.95,p.probeKind==='photon'?'输入共振容差 ±'+PHOTON_INPUT_TOLERANCE_EV.toFixed(3)+' eV（非线宽）':'允许的最高已建模能级，仅示例');
+  text(1.29,-2.65,ledger);
+  text(1.29,-3.10,p.probeKind==='photon'?'输入共振容差 ±'+PHOTON_INPUT_TOLERANCE_EV.toFixed(3)+' eV（非线宽）':'允许的最高已建模能级，仅示例');
   line(PROBE_RAIL.x,PROBE_RAIL.y,PROBE_RAIL.x+PROBE_RAIL.w,PROBE_RAIL.y,'grid');
-  text(PROBE_RAIL.x,PROBE_RAIL.y-.13,'5');text(PROBE_RAIL.x+PROBE_RAIL.w,PROBE_RAIL.y-.13,'15 eV');
-  text(1.29,-1.45,'探针与左侧发光初始 n 独立');
+  text(PROBE_RAIL.x,PROBE_RAIL.y-.16,'5');text(PROBE_RAIL.x+PROBE_RAIL.w,PROBE_RAIL.y-.16,'15 eV');
+  text(1.29,-4.20,'探针与左侧发光初始 n 独立');
   return {marks};
 }

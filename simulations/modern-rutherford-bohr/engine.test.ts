@@ -1,7 +1,9 @@
-import { resolvePluginParams } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, resolveInitialCameraTransform, resolveLabelBoxes, resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { modernRutherfordBohrPlugin } from './plugin.js';
 import { rutherfordBohrPresets } from './presets.js';
+import { atomicGeometry, ATOMIC_BOUNDS, PROBE_RAIL } from './sceneGeometry.js';
+import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../../apps/web/src/stage/atomicCamera.js';
 import {
   solveBohrTransitions,
   computeObservables,
@@ -181,6 +183,63 @@ describe('F04 mixed time semantics and parameter reset contracts',()=>{
       expect(r.maxPositionErrorFm).toBeLessThan(1e-5);
       expect(Math.abs(r.minDistanceFm-r.numericalClosestFm)).toBeLessThan(1e-5);
       expect(r.trajectoryFm.every((q,i)=>Math.abs(q.x-mirror.trajectoryFm[i]!.x)<1e-7&&Math.abs(q.y+mirror.trajectoryFm[i]!.y)<1e-7)).toBe(true);
+    }
+  });
+});
+
+describe('N02 responsive Bohr canvas framing',()=>{
+  it('keeps spectrum, probe rail, and explanation labels distinct after the host automatic fit',()=>{
+    const viewports=[
+      {width:342,height:756,dpr:2,safe:{left:24,right:326,top:24,bottom:660}},
+      {width:972,height:509,dpr:1,safe:{left:24,right:672,top:24,bottom:413}},
+      {width:1822,height:963,dpr:1,safe:{left:24,right:1400,top:24,bottom:867}}
+    ];
+    for(const presetIndex of [1,2]){
+      const p=getPreset(presetIndex),s=createInitialState(p);
+      for(const {width,height,dpr,safe} of viewports){
+        const initial=resolveInitialCameraTransform(modernRutherfordBohrPlugin,p,width,height);
+        const content:AtomicCameraContent[]=[];
+        const cameraMeasure=(text:string,fontPx=12)=>Array.from(text).reduce((sum,char)=>sum+(char.codePointAt(0)!>255?fontPx:fontPx*.58),0);
+        for(const {primitive} of atomicGeometry(s,p).marks){
+          if(primitive.kind!=='text')continue;
+          const textWidth=cameraMeasure(primitive.text),align=primitive.align??'middle';
+          content.push({x:primitive.x,y:primitive.y,leftPx:align==='start'?0:align==='end'?-textWidth:-textWidth/2,
+            rightPx:align==='start'?textWidth:align==='end'?0:textWidth/2,topPx:-6,bottomPx:6});
+        }
+        const hostHandle=modernRutherfordBohrPlugin.getControlHandles!(s,p)[0]!;
+        const hostHandleWidth=cameraMeasure(hostHandle.label,11);
+        content.push({x:hostHandle.position.x,y:hostHandle.position.y,leftPx:-15,rightPx:10+hostHandleWidth,topPx:-15,bottomPx:15});
+        for(const energy of [PROBE_RAIL.min,PROBE_RAIL.max]){
+          const x=PROBE_RAIL.x+(energy-PROBE_RAIL.min)/(PROBE_RAIL.max-PROBE_RAIL.min)*PROBE_RAIL.w;
+          const width=cameraMeasure(`E=${energy.toFixed(2)} eV`,11);
+          content.push({x,y:PROBE_RAIL.y,leftPx:-15,rightPx:10+width,topPx:-15,bottomPx:15});
+        }
+        const fit=fitAtomicCamera({width,height,dpr,scale:initial.scale,offsetX:initial.offsetX,offsetY:initial.offsetY},ATOMIC_BOUNDS,content,safe as AtomicCameraSafeRect);
+        expect(fit,`${width}x${height}: host camera fit`).not.toBeNull();
+        const mapper=createWorldMapper(fit!.camera);
+        const fontPx=Math.round(12*classroomMarkScale(width,height)),font=`${fontPx}px sans-serif`;
+        const measure=(text:string)=>cameraMeasure(text,fontPx);
+        const labels=atomicGeometry(s,p).marks.flatMap(({primitive},index)=>{
+          if(primitive.kind!=='text')return [];
+          const point=mapper.toScreen(primitive.x,primitive.y),textWidth=measure(primitive.text);
+          return [{id:`${presetIndex}-${width}-${index}`,x:point.x+(primitive.align==='start'?textWidth/2:primitive.align==='end'?-textWidth/2:0),y:point.y,text:primitive.text,color:'#000',font,height:fontPx+6}];
+        });
+        const handle=modernRutherfordBohrPlugin.getControlHandles!(s,p)[0]!;
+        const handlePoint=mapper.toScreen(handle.position.x,handle.position.y),handleWidth=measure(handle.label);
+        const handleBox={x:handlePoint.x+10+handleWidth/2,y:handlePoint.y+2,width:handleWidth+24,height:30};
+        const placed=resolveLabelBoxes(labels,measure,width,height,[handleBox]);
+        expect(placed).toHaveLength(labels.length);
+        const separated=(a:{x:number;y:number;width:number;height:number},b:{x:number;y:number;width:number;height:number})=>
+          Math.abs(a.x-b.x)*2>=a.width+b.width||Math.abs(a.y-b.y)*2>=a.height+b.height;
+        for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++){
+          const a=placed[i]!,b=placed[j]!;
+          expect(separated(a,b),`${width}x${height}: overlapping labels: ${a.text} / ${b.text}`).toBe(true);
+        }
+        for(const label of placed)expect(separated(label,handleBox),`${width}x${height}: label overlaps probe handle: ${JSON.stringify({label,handleBox})}`).toBe(true);
+        expect(placed.some(label=>label.text.includes(`n=${p.excitedLevelN}`))).toBe(true);
+        expect(placed.some(label=>label.text.includes('实际选中谱线'))).toBe(true);
+        expect(placed.some(label=>label.text.includes('探针与左侧'))).toBe(true);
+      }
     }
   });
 });

@@ -1,8 +1,8 @@
-import { resolvePluginParams } from '@physforge/sim-sdk';
+import { createWorldMapper, resolvePluginParams, type Viewport } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { comptonMomentumVectors, modernPhotoelectricComptonPlugin } from './plugin.js';
 import { photoelectricComptonPresets } from './presets.js';
-import {photoelectricCurves,quantumGeometry,IV_PLOT,graphX,graphY} from './sceneGeometry.js';
+import {photoelectricCurves,quantumGeometry,IV_PLOT,EK_PLOT,graphX,graphY} from './sceneGeometry.js';
 import {
   E_CHARGE,
   H_PLANCK,
@@ -24,6 +24,20 @@ function getPreset(idx: number): PhotoelectricComptonParams {
 }
 
 describe('modern-photoelectric-compton physics invariants (N01)', () => {
+  it('keeps the two photoelectric graph captions on separate responsive rows', () => {
+    const p=getPreset(0),s=createInitialState(p),marks=quantumGeometry(s,p).marks;
+    const caption=(text:string)=>marks.find(({primitive})=>primitive.kind==='text'&&primitive.text===text)!.primitive;
+    const topCaption=caption('U_AK（V） · 实点为当前值');
+    const lowerTitle=caption('最大初动能–频率（eV）');
+    for(const [width,height,dpr] of [[342,756,2],[972,509,1],[1822,963,1]] as const){
+      const viewport:Viewport={width,height,dpr,scale:1,offsetX:0,offsetY:0},mapper=createWorldMapper(viewport);
+      const upper=mapper.toScreen(topCaption.x,topCaption.y),lower=mapper.toScreen(lowerTitle.x,lowerTitle.y);
+      expect(lower.y-upper.y,`${width}x${height}: graph caption row clearance`).toBeGreaterThanOrEqual(14);
+      const lowerAxis=mapper.toScreen(EK_PLOT.x,EK_PLOT.y-.10),bottomCaption=mapper.toScreen(EK_PLOT.x,-1.98);
+      expect(bottomCaption.y-lowerAxis.y,`${width}x${height}: lower x-axis label clearance`).toBeGreaterThanOrEqual(14);
+    }
+  });
+
   it('distinguishes applied voltage from stopping voltage and uses the correct threshold formula', () => {
     const p = {...getPreset(0), wavelengthNm:400, anodeVoltageV:0};
     const s = createInitialState(p);

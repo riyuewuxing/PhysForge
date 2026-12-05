@@ -1,5 +1,5 @@
 import { fusionStoryDecks } from './storyDecks.js';
-import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type LiveFormulaSpec, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type LiveFormulaSpec, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { tokamakMirrorPresets } from './presets.js';
 import {
   buildTokamakMirrorSegments,
@@ -121,10 +121,10 @@ export function fitFusionFlatViewport(points:readonly Point3[],vp:Viewport,safe:
   const ppm=Math.min(base*1.32,Math.max(1,safe.right-safe.left-56)/Math.max(1,maxX-minX+.20),Math.max(1,safe.bottom-safe.top-56)/Math.max(1,maxY-minY+.20));
   return {...vp,scale:ppm/base,offsetX:(safe.left+safe.right)/2-.45*vp.width-cx*ppm,offsetY:(safe.top+safe.bottom)/2-.5*vp.height+cy*ppm};
 }
-function fusionCanvasArrow(ctx:CanvasRenderingContext2D,a:{x:number;y:number},b:{x:number;y:number},color:string){
+function fusionCanvasArrow(ctx:CanvasRenderingContext2D,a:{x:number;y:number},b:{x:number;y:number},color:string,strokeScale=1){
   const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<.5)return;
-  const ux=dx/len,uy=dy/len,head=Math.min(10,len*.28);
-  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.1;
+  const ux=dx/len,uy=dy/len,head=Math.min(10*strokeScale,len*.28);
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=2.1*strokeScale;
   ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
   ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-head*ux+head*.45*uy,b.y-head*uy-head*.45*ux);
   ctx.lineTo(b.x-head*ux-head*.45*uy,b.y-head*uy+head*.45*ux);ctx.closePath();ctx.fill();
@@ -334,13 +334,17 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
   },
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {
     const m = createWorldMapper(viewport);
+    const mark = classroomMarkScale(viewport.width, viewport.height);
+    const strokeScale = Math.max(1, mark * 0.85);
+    const hudPx = Math.round(12 * mark);
+    const hudStep = Math.round(18 * mark);
     const proj=(p:Point3)=>{const v=fusionDisplayPoint(p,params.mode);return m.toScreen(v.x,v.y);};
     const paper=viewport.theme==='projector',geometry=fusionDisplayGeometry(params);
     const copper=paper?'#92400e':'#f6b66d',field=paper?'#0369a1':'#75e5f1';
     const colors=[paper?'#92400e':'#ffcf78',paper?'#0369a1':'#38bdf8',paper?'#9d174d':'#f472b6'];
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
     if (activeLayers.has('conductors')) {
-      ctx.strokeStyle=copper;ctx.lineWidth=paper?2:3.4;
+      ctx.strokeStyle=copper;ctx.lineWidth=(paper?2:3.4)*strokeScale;
       if(!paper){ctx.shadowColor='#df8d53';ctx.shadowBlur=5;}
       ctx.beginPath();
       for (const seg of geometry.segments) {
@@ -352,7 +356,7 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
       ctx.stroke();ctx.shadowBlur=0;
     }
     if (activeLayers.has('fieldLines3d')) {
-      ctx.strokeStyle=field;ctx.lineWidth=1.45;ctx.globalAlpha=.72;
+      ctx.strokeStyle=field;ctx.lineWidth=1.45*strokeScale;ctx.globalAlpha=.72;
       if(!paper){ctx.shadowColor='#38bdf8';ctx.shadowBlur=4;}
       for (const line of geometry.lines) {
         if (line.length < 2) continue;
@@ -364,12 +368,12 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
         });
         ctx.stroke();
         const j=Math.floor(line.length*.62);
-        fusionCanvasArrow(ctx,proj(line[j-2]!),proj(line[j]!),field);
+        fusionCanvasArrow(ctx,proj(line[j-2]!),proj(line[j]!),field,strokeScale);
       }
       ctx.shadowBlur=0;ctx.globalAlpha=1;
     }
     if(state.trail.length>1){
-      ctx.strokeStyle=paper?'#166534':'#ffcb75';ctx.lineWidth=2.6;
+      ctx.strokeStyle=paper?'#166534':'#ffcb75';ctx.lineWidth=2.6*strokeScale;
       if(!paper){ctx.shadowColor='#ffad45';ctx.shadowBlur=7;}
       ctx.beginPath();
       state.trail.forEach((p, idx) => {
@@ -382,12 +386,12 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     const sp = proj(state.position);
     ctx.fillStyle=state.escaped?(paper?'#b91c1c':'#fb7185'):(paper?'#92400e':'#fff0bd');
     if(!paper){ctx.shadowColor=state.escaped?'#fb7185':'#fbbf24';ctx.shadowBlur=10;}
-    ctx.beginPath();ctx.arc(sp.x,sp.y,Math.max(3.2,m.len(.028)),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
-    if(activeLayers.has('velocityComponents'))fusionVelocityVectors(state,params).forEach((v,i)=>fusionCanvasArrow(ctx,m.toScreen(v.a.x,v.a.y),m.toScreen(v.b.x,v.b.y),colors[i]!));
+    ctx.beginPath();ctx.arc(sp.x,sp.y,Math.max(3.5*mark,m.len(.028)),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+    if(activeLayers.has('velocityComponents'))fusionVelocityVectors(state,params).forEach((v,i)=>fusionCanvasArrow(ctx,m.toScreen(v.a.x,v.a.y),m.toScreen(v.b.x,v.b.y),colors[i]!,strokeScale));
     if(activeLayers.has('eventPins'))for(const ev of fusionEventPoints(state,params)){
       const q=m.toScreen(ev.point.x,ev.point.y);
-      ctx.strokeStyle=ev.id==='fusion-escape'?(paper?'#b91c1c':'#fb7185'):(paper?'#166534':'#4ade80');ctx.lineWidth=2.3;
-      ctx.beginPath();ctx.arc(q.x,q.y,7,0,Math.PI*2);ctx.stroke();
+      ctx.strokeStyle=ev.id==='fusion-escape'?(paper?'#b91c1c':'#fb7185'):(paper?'#166534':'#4ade80');ctx.lineWidth=2.3*strokeScale;
+      ctx.beginPath();ctx.arc(q.x,q.y,7*mark,0,Math.PI*2);ctx.stroke();
     }
 
     const radiusGuideEnd = params.mode === 'magnetic-mirror'
@@ -396,8 +400,8 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     const radiusGuideStart = m.toScreen(0, 0);
     const radiusGuide = m.toScreen(radiusGuideEnd.x, radiusGuideEnd.y);
     ctx.strokeStyle = 'rgba(245,158,11,0.5)';
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([3, 3]);
+    ctx.lineWidth = 1.2 * strokeScale;
+    ctx.setLineDash([3 * strokeScale, 3 * strokeScale]);
     ctx.beginPath();
     ctx.moveTo(radiusGuideStart.x, radiusGuideStart.y);
     ctx.lineTo(radiusGuide.x, radiusGuide.y);
@@ -405,16 +409,17 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     ctx.setLineDash([]);
 
     // HUD is a screen-space readout away from title, formula card and scene.
-    ctx.fillStyle=paper?'#334155':'#cbd5e1';ctx.font='600 12px system-ui,sans-serif';ctx.textAlign='left';
-    const y=viewport.height-112;
-    ctx.fillText(params.mode==='magnetic-mirror'?'轴向 z · 线圈为位形示意':'XY 投影 · 非真实等离子体模拟',12,y);
-    ctx.fillText(fusionStatus(state,params),12,y+18);
-    ctx.fillText(params.mode==='magnetic-mirror'?'θ₀='+params.pitchAngleDeg+'° · θc≈'+computeMirrorLossConeDeg(params).toFixed(1)+'°':'q*='+params.safetyFactorQ.toFixed(2)+' · ρ='+fusionMinorRadius(state.position,params).toFixed(3)+' m',12,y+36);
+    ctx.fillStyle=paper?'#334155':'#cbd5e1';ctx.font=`600 ${hudPx}px system-ui,sans-serif`;ctx.textAlign='left';
+    const leftX=Math.round(12*mark);
+    const y=viewport.height-Math.max(112,hudStep*6+6);
+    ctx.fillText(params.mode==='magnetic-mirror'?'轴向 z · 线圈为位形示意':'XY 投影 · 非真实等离子体模拟',leftX,y);
+    ctx.fillText(fusionStatus(state,params),leftX,y+hudStep);
+    ctx.fillText(params.mode==='magnetic-mirror'?'θ₀='+params.pitchAngleDeg+'° · θc≈'+computeMirrorLossConeDeg(params).toFixed(1)+'°':'q*='+params.safetyFactorQ.toFixed(2)+' · ρ='+fusionMinorRadius(state.position,params).toFixed(3)+' m',leftX,y+hudStep*2);
     if(activeLayers.has('velocityComponents')){
-      ctx.fillStyle=colors[0]!;ctx.fillText('v',12,y-17);
-      ctx.fillStyle=colors[1]!;ctx.fillText('v∥',38,y-17);
-      ctx.fillStyle=colors[2]!;ctx.fillText('v⊥',72,y-17);
-      ctx.fillStyle=paper?'#334155':'#cbd5e1';ctx.fillText('速度分解',105,y-17);
+      ctx.fillStyle=colors[0]!;ctx.fillText('v',leftX,y-hudStep);
+      ctx.fillStyle=colors[1]!;ctx.fillText('v∥',leftX+Math.round(26*mark),y-hudStep);
+      ctx.fillStyle=colors[2]!;ctx.fillText('v⊥',leftX+Math.round(60*mark),y-hudStep);
+      ctx.fillStyle=paper?'#334155':'#cbd5e1';ctx.fillText('速度分解',leftX+Math.round(93*mark),y-hudStep);
     }
     ctx.restore();
   },

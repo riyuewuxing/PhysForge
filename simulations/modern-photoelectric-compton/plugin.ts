@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { photoelectricComptonPresets } from './presets.js';
 import {quantumGeometry,QUANTUM_BOUNDS,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors} from './sceneGeometry.js';
 export {comptonMomentumVectors} from './sceneGeometry.js';
@@ -85,6 +85,8 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
   exportDiagramIR:(s,p)=>({width:1080,height:780,viewBox:QUANTUM_BOUNDS,title:p.mode==='photoelectric'?'光电管电路、伏安曲线与最大初动能频率图':'康普顿动量闭合与能量账本',primitives:quantumGeometry(s,p).marks.map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,viewport,layers)=>{
     const m=createWorldMapper(viewport),paper=viewport.theme==='projector';
+    const mark=classroomMarkScale(viewport.width,viewport.height);
+    const strokeScale=Math.max(1,mark*0.85);
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',beam:p.wavelengthNm<380?'#7e22ce':s.beamHex,cathode:'#1d4ed8',anode:'#b91c1c',electron:'#0369a1',current:'#0369a1',reference:'#475569',active:'#92400e',incident:'#0369a1',scattered:'#7e22ce',recoil:'#92400e',alert:'#be123c'}:
       {ink:'#e2e8f0',grid:'#64748b',beam:s.beamHex,cathode:'#60a5fa',anode:'#fb7185',electron:'#67e8f9',current:'#22d3ee',reference:'#94a3b8',active:'#fbbf24',incident:'#38bdf8',scattered:'#c084fc',recoil:'#fbbf24',alert:'#fb7185'};
     const labels:Array<()=>void>=[];ctx.save();
@@ -95,23 +97,25 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
       if(!layers.has(layer))return;
       const color=palette[tone];ctx.strokeStyle=color;ctx.fillStyle=color;
       if(v.kind==='text'){
-        labels.push(()=>drawAnchoredDiagramText(ctx,m,v,textSlot??{widthWorld:2},color));
+        const baseSlot=textSlot??{widthWorld:2};
+        const fontPx=baseSlot.fontPx??(m.ppm<95?10:Math.round(12*mark));
+        labels.push(()=>drawAnchoredDiagramText(ctx,m,v,{...baseSlot,fontPx},color));
       }else if(v.kind==='line'){
-        ctx.setLineDash(v.dashed?[4,4]:[]);line(v.x1,v.y1,v.x2,v.y2,tone==='grid'?1.1:1.8);ctx.setLineDash([]);
+        ctx.setLineDash(v.dashed?[4*strokeScale,4*strokeScale]:[]);line(v.x1,v.y1,v.x2,v.y2,(tone==='grid'?1.1:1.8)*strokeScale);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){
         const a=m.toScreen(v.x1,v.y1),b=m.toScreen(v.x2,v.y2),theta=Math.atan2(b.y-a.y,b.x-a.x),l=Math.hypot(b.x-a.x,b.y-a.y);
-        if(l>0){line(v.x1,v.y1,v.x2,v.y2,2);const tip=Math.min(8,l*.32);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(theta-.48),b.y-tip*Math.sin(theta-.48));ctx.lineTo(b.x-tip*Math.cos(theta+.48),b.y-tip*Math.sin(theta+.48));ctx.closePath();ctx.fill();}
+        if(l>0){line(v.x1,v.y1,v.x2,v.y2,2*strokeScale);const tip=Math.min(8*strokeScale,l*.32);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(theta-.48),b.y-tip*Math.sin(theta-.48));ctx.lineTo(b.x-tip*Math.cos(theta+.48),b.y-tip*Math.sin(theta+.48));ctx.closePath();ctx.fill();}
       }else if(v.kind==='circle'){
-        const q=m.toScreen(v.cx,v.cy);ctx.beginPath();ctx.arc(q.x,q.y,m.len(v.r),0,Math.PI*2);ctx.lineWidth=1.7;if(v.fill)ctx.fill();else ctx.stroke();
+        const q=m.toScreen(v.cx,v.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(2*mark,m.len(v.r)),0,Math.PI*2);ctx.lineWidth=1.7*strokeScale;if(v.fill)ctx.fill();else ctx.stroke();
       }else if(v.kind==='rect'){
         const a=m.toScreen(v.x,v.y+v.height),w=m.len(v.width),h=m.len(v.height);
         if(p.mode==='compton'){ctx.globalAlpha=.55;ctx.fillRect(a.x,a.y,w,h);ctx.globalAlpha=1;}
         ctx.strokeRect(a.x,a.y,w,h);
       }else if(v.kind==='polyline'){
-        ctx.setLineDash(v.dashed?[5,4]:[]);ctx.lineWidth=tone==='current'?2.5:1.8;ctx.beginPath();
+        ctx.setLineDash(v.dashed?[5*strokeScale,4*strokeScale]:[]);ctx.lineWidth=(tone==='current'?2.5:1.8)*strokeScale;ctx.beginPath();
         v.points.forEach((q,j)=>{const a=m.toScreen(q.x,q.y);if(j===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);});ctx.stroke();ctx.setLineDash([]);
       }else if(v.kind==='arc'){
-        const q=m.toScreen(v.cx,v.cy);ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(q.x,q.y,m.len(v.r),-v.startAngle,-v.endAngle,true);ctx.stroke();
+        const q=m.toScreen(v.cx,v.cy);ctx.lineWidth=1.4*strokeScale;ctx.beginPath();ctx.arc(q.x,q.y,m.len(v.r),-v.startAngle,-v.endAngle,true);ctx.stroke();
       }
     });
     for(const draw of labels)draw();ctx.restore();

@@ -5,7 +5,7 @@ export const gridX=(i:number)=>(i-WALL_I)*DX;
 export const gridY=(j:number)=>(CENTER_J-j)*DX;
 const tank={minX:gridX(0)-DX/2,maxX:gridX(GRID_NX-1)+DX/2,minY:gridY(GRID_NY-1)-DX/2,maxY:gridY(0)+DX/2};
 const profile={minX:tank.maxX+.38,maxX:tank.maxX+2.45,minY:tank.minY,maxY:tank.maxY};
-export function rippleDiagramBounds(){return {minX:tank.minX-.52,maxX:profile.maxX+.35,minY:tank.minY-.7,maxY:tank.maxY+.88};}
+export function rippleDiagramBounds(){return {minX:tank.minX-.52,maxX:profile.maxX+.35,minY:tank.minY-.7,maxY:tank.maxY+1.18};}
 type Tone='ink'|'axis'|'wall'|'sponge'|'source'|'screen'|'profile'|'medium'|'muted';
 type Mark={primitive:DiagramPrimitive;tone:Tone};
 const allLayers=new Set(['waveField','screenProfile']);
@@ -22,11 +22,17 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
   poly=(points:{x:number;y:number}[],tone:Tone)=>{if(points.length>1)add({kind:'polyline',points},tone);};
   rect(tank.minX,tank.minY,tank.maxX-tank.minX,tank.maxY-tank.minY,'axis');
   if(!g.valid){
-    const mid=(tank.minX+tank.maxX)/2;
-    text(mid,tank.maxY+.62,'二维波动池 · 无效双缝请求','ink');
-    text(mid,.69,'缝宽必须小于中心间距','source');
-    text(mid,0,'请求：缝宽 '+g.requestedWidth+' 格 · 中心距 '+g.requestedSeparation+' 格','ink');
-    text(mid,-.72,'请调整缝宽或间距；未启动求解','muted');
+    const mid=(tank.minX+tank.maxX)/2,wallX=gridX(WALL_I);
+    line(wallX,tank.minY,wallX,tank.maxY,'wall',true);
+    const halfSep=.5*g.requestedSeparation*DX,halfW=.5*g.requestedWidth*DX;
+    for(const sign of [-1,1]){
+      const yc=sign*halfSep;
+      line(wallX-.18,yc-halfW,wallX+.18,yc-halfW,'source',true);
+      line(wallX-.18,yc+halfW,wallX+.18,yc+halfW,'source',true);
+      line(wallX+sign*.12,yc-halfW,wallX+sign*.12,yc+halfW,'source');
+    }
+    text(mid,tank.maxY+.95,'二维波动池 · 无效双缝请求','ink');
+    text(mid,tank.maxY+.32,'缝宽 '+g.requestedWidth+' 格 > 中心距 '+g.requestedSeparation+' 格 · 未启动求解','source');
     return out;
   }
   rect(gridX(SPONGE_CELLS)-DX/2,gridY(GRID_NY-SPONGE_CELLS-1)-DX/2,(GRID_NX-2*SPONGE_CELLS)*DX,(GRID_NY-2*SPONGE_CELLS)*DX,'sponge',true);

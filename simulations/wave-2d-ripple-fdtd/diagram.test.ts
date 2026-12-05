@@ -1,10 +1,63 @@
 import {describe,it,expect} from 'vitest';
-import {resolvePluginParams,type Viewport} from '@physforge/sim-sdk';
+import {createWorldMapper,resolvePluginParams,type Viewport} from '@physforge/sim-sdk';
 import {wave2dRippleFdtdPlugin} from './plugin.js';
-import {createInitialState,stepWaveFdtd,DX,SPONGE_CELLS} from './engine.js';
-import {gridX,gridY,screenProfilePoints,rippleScene,fitRippleViewport,rippleBoundsFit,fitSingleSlitLegend,rippleColor,renderRipple} from './diagram.js';
+import {createInitialState,stepWaveFdtd,DX,SPONGE_CELLS,WALL_I} from './engine.js';
+import {gridX,gridY,screenProfilePoints,rippleScene,fitRippleViewport,rippleBoundsFit,rippleDiagramBounds,fitSingleSlitLegend,rippleColor,renderRipple} from './diagram.js';
 const p=(mode:string)=>resolvePluginParams(wave2dRippleFdtdPlugin.paramSchema,wave2dRippleFdtdPlugin.presets.find(x=>x.id===mode)!.params);
 describe('W02 physical screen and mask mapping',()=>{
+  it('draws an invalid overlap request against the physical wall coordinates without opening or solving it',()=>{
+    const q=p('fdtd-overlap-invalid'),initial=createInitialState(q),g=initial.geometry;
+    expect(g.valid).toBe(false);
+    expect(g.requestedWidth).toBe(20);
+    expect(g.requestedSeparation).toBe(14);
+    expect(g.apertures).toEqual([]);
+    expect(g.blockedRuns).toEqual([]);
+
+    const halted=stepWaveFdtd(initial,q,.25);
+    expect(halted.halt).toBe(true);
+    expect(halted.advancedTime).toBe(0);
+    expect(halted.nextState).toBe(initial);
+    expect(halted.nextState.stepsRun).toBe(0);
+    expect(halted.nextState.t).toBe(0);
+
+    const marks=rippleScene(initial,q),wallX=gridX(WALL_I),halfSeparation=g.requestedSeparation*DX/2,halfWidth=g.requestedWidth*DX/2;
+    const invalidTexts=marks.flatMap(({primitive})=>primitive.kind==='text'?[primitive]:[]);
+    const tankTop=gridY(0)+DX/2;
+    expect(invalidTexts.map(({text})=>text)).toEqual([
+      '二维波动池 · 无效双缝请求',
+      '缝宽 20 格 > 中心距 14 格 · 未启动求解'
+    ]);
+    expect(invalidTexts.every(({y})=>y>tankTop)).toBe(true);
+    const wall=marks.filter(({tone,primitive})=>tone==='wall'&&primitive.kind==='line');
+    expect(wall).toHaveLength(1);
+    expect(wall[0]!.primitive).toMatchObject({kind:'line',x1:wallX,x2:wallX,dashed:true});
+    const outlines=marks.filter(({tone,primitive})=>tone==='source'&&primitive.kind==='line'
+      &&primitive.dashed&&primitive.x1===wallX-.18&&primitive.x2===wallX+.18);
+    expect(outlines).toHaveLength(4);
+    const requestedCenters=[-halfSeparation,halfSeparation];
+    const expectedBounds=requestedCenters.flatMap(center=>[center-halfWidth,center+halfWidth]).sort((a,b)=>a-b);
+    expect(outlines.map(({primitive})=>primitive.kind==='line'?primitive.y1:NaN).sort((a,b)=>a-b)
+      .map(y=>Number(y.toFixed(12)))).toEqual(expectedBounds.map(y=>Number(y.toFixed(12))));
+    const overlapLow=Math.max(-halfSeparation-halfWidth,halfSeparation-halfWidth);
+    const overlapHigh=Math.min(-halfSeparation+halfWidth,halfSeparation+halfWidth);
+    expect(overlapHigh-overlapLow).toBeCloseTo(.3,12);
+
+    const viewport:Viewport={width:1440,height:900,dpr:1,scale:1,offsetX:0,offsetY:0};
+    const safe={left:30,right:1090,top:30,bottom:700};
+    const fitted=fitRippleViewport(viewport,safe)!;
+    expect(rippleBoundsFit(fitted,safe)).toBe(true);
+    const mapper=createWorldMapper(fitted),wallPixel=mapper.toScreen(wallX,0);
+    expect(wallPixel.x).toBeCloseTo(mapper.toX(gridX(WALL_I)),12);
+    const expectedEdgePixels=requestedCenters.flatMap(center=>[center-halfWidth,center+halfWidth])
+      .map(y=>mapper.toScreen(wallX,y).y).sort((a,b)=>a-b);
+    const actualEdgePixels=outlines.map(({primitive})=>primitive.kind==='line'?mapper.toScreen(primitive.x1,primitive.y1).y:NaN)
+      .sort((a,b)=>a-b);
+    expect(actualEdgePixels).toEqual(expectedEdgePixels);
+    expect(marks.some(({tone})=>tone==='screen')).toBe(false);
+    expect(marks.some(({tone})=>tone==='profile')).toBe(false);
+    expect(marks.some(({primitive})=>primitive.kind==='rect'&&primitive.hatch)).toBe(false);
+  });
+
   it('uses actual aperture runs, physical screen and equal y coordinates for all measured rows',()=>{
     const q=p('fdtd-double-slit-fast'),i=createInitialState(q);
     expect(screenProfilePoints(i)).toEqual([]);
