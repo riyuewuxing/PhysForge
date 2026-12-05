@@ -284,3 +284,9 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 ## 会话簇010（2026-12-05）
 ### 簇010 Turn1 · N03原生矢量与断网视觉（开工）
 - 新会话从Turn1编号。已读簇009 Turn4完整交接、6b008dea产品及同分支L0回执，公开仓可写。CL1/2/3状态文件均自报RUNNING，时间分别12:42:02Z、12:53:30Z、13:06:37Z；未见STOPPED，不重派或接管独占11模型。严格155/258，定向物理255/258，优先复核现有N03原生SVG与真实断网视觉，不重复无影响构建。禁止私库runner、本地MCP/凭据、main合并/部署。未完成本轮验收。
+
+#### 簇010 Turn1 增量检查点：N03 原生印刷与离线取景
+- 产品提交 `de259335ac1bb3fef937df550d66a7ef1cc5179f`，隔离分支 `cloud/v4-c010-t01-n03-native-readability`。四套预设原生 SVG 改为 580×440，实际文本 14/16/18 px（原 12 px），仅 opt-in SVG/PNG 字号，不改 TikZ 或其他模型默认字号；离线相机采用实际 canvas 的 .88W/.82H 内边界拟合，不改物理参数及轨迹。旧八份制品已下载、CRC/SHA 核对并看实图对照。
+- 公开 Actions [47525113999](https://github.com/riyuewuxing/PhysForge/actions/runs/47525113999) 7/7 jobs success；75/75 定向 tests，另 1/1 N03 坐标门禁（42 intentionally skipped），web typecheck/build 成功。dist 15934433849，tree SHA256 06060ef3e1141beb418970795fd02cf798bb462f7ee1dc6ba620c5d7536ee297，入口 gzip 332283 B。build evidence 15934802834。
+- 实际 Chromium 五环境 N03 20/20 rows，62 PNG 逐个 SHA；Story 20/20 frames 逐个 SHA；native 四套 × 3 phases=12/12（实际两尺寸 file:// 断网、原生 SVG 下载/图层切换复位），17 PNG 中 13 报告照片+4 SVG 预览逐个 SHA，四 HTML 和四 SVG 内容 SHA 核对。native artifacts: alpha 15933993716、beta 15934678081、half 15934344323、static 15934683349；direct 15934409286，Story 15935081592。实际 SVG 文本共 31 个 bbox 无重叠/越界；四 HTML 约 2.159 MB。真实离线 1280×800 彩色主体横占比 alpha .3500、beta .3479、half .5394、static .7851；1024×800 分别 .4211/.4196/.6608/.7851，皆通过本轮定向门禁。静态柱状图物理高度仍按实际比值，无人为夸张。实际比较图目检有改善，非全局视觉签收。
+- 并行中检：CL1 HEAD 1e0906cd，状态 RUNNING（13:25:12 UTC），自报 N01 完成（产品 35ca161f、21 tests、45/45 captures；尚未独立验收）；CL2 HEAD 4bae546f，RUNNING（旧状态 12:53:30）；CL3 HEAD 48ed8eda，RUNNING（13:26:24），已修 M07 5 项公式溢出并纠正 provenance 排序，待复测；不重派，不接管，不合并。strict 155/258，focused physics 255/258 不变；继续 S02 原生/断网缺口。
