@@ -409,22 +409,34 @@ async function verifyDirectPortraitTitle(page) {
   }
   return result;
 }
-async function verifyM11FormulaRows(page, selector) {
+async function verifyFormulaRows(page, selector, model, firstScreen=false) {
   const host=page.locator(selector);
-  await host.locator('.pf-katex-row .katex-html').first().waitFor({state:'attached'});
-  const rows=await host.evaluate(async h=>{
+  await host.locator('.pf-katex-row .katex-html, .pf-live-formula-markup .katex-html').first().waitFor({state:'attached'});
+  const receipt=await host.evaluate(async h=>{
     await document.fonts.ready;
     await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);
-    return [...h.querySelectorAll('.pf-katex-row')].filter(r=>r.clientWidth>0).map(r=>{
+    const outer=h.getBoundingClientRect();
+    const values=h.querySelector('[data-testid="stage-formula-values"]');
+    const rows=[...h.querySelectorAll('.pf-katex-row,.pf-live-formula-markup')].filter(r=>r.clientWidth>0).map(r=>{
       const k=r.querySelector('.katex'),ink=k?.querySelector('.katex-html');
       const range=document.createRange();if(ink)range.selectNodeContents(ink);
       const b=r.getBoundingClientRect(),rects=ink?[...range.getClientRects()].filter(x=>x.width>0&&x.height>0):[];
-      return {latex:k?.querySelector('annotation')?.textContent??null,clientWidth:r.clientWidth,scrollWidth:r.scrollWidth,fontSize:k?parseFloat(getComputedStyle(k).fontSize):0,error:!!r.querySelector('.katex-error'),inkLeft:rects.length?Math.min(...rects.map(x=>x.left))-b.left:null,inkRight:rects.length?Math.max(...rects.map(x=>x.right))-b.left:null};
+      return {latex:k?.querySelector('annotation')?.textContent??null,live:r.matches('.pf-live-formula-markup'),text:ink?.textContent??'',readout:!!r.closest('[data-testid="stage-formula-values"]'),clientWidth:r.clientWidth,scrollWidth:r.scrollWidth,fontSize:k?parseFloat(getComputedStyle(k).fontSize):0,error:!!r.querySelector('.katex-error'),inkLeft:rects.length?Math.min(...rects.map(x=>x.left))-b.left:null,inkRight:rects.length?Math.max(...rects.map(x=>x.right))-b.left:null,inkTop:rects.length?Math.min(...rects.map(x=>x.top)):null,inkBottom:rects.length?Math.max(...rects.map(x=>x.bottom)):null};
     });
+    return {rows,card:{top:outer.top,bottom:outer.bottom,left:outer.left,right:outer.right,clientHeight:h.clientHeight,scrollHeight:h.scrollHeight},readouts:values?{clientHeight:values.clientHeight,scrollHeight:values.scrollHeight}:null,viewport:{width:innerWidth,height:innerHeight}};
   });
-  assert.ok(rows.length>=3,'missing M11 formula rows');
-  for(const r of rows)assert.ok(r.latex&&!r.error&&r.fontSize>=10.9&&r.scrollWidth<=r.clientWidth+1&&r.inkLeft>=-1&&r.inkRight<=r.clientWidth+1,'M11 formula overflow or illegibility '+JSON.stringify(r));
-  return rows;
+  const {rows,card,readouts,viewport}=receipt;
+  assert.ok(rows.length>=(model==='M11'?3:1),'missing actual formula rows '+model);
+  for(const r of rows){
+    const min=model==='S02'&&selector.includes('fullscreen-formula')&&viewport.width<500&&!r.readout?14:10.9;
+    assert.ok((r.latex||(r.live&&r.text))&&!r.error&&r.fontSize>=min&&r.scrollWidth<=r.clientWidth+1&&r.inkLeft!==null&&r.inkRight!==null&&r.inkLeft>=-1&&r.inkRight<=r.clientWidth+1,model+' formula overflow or illegibility '+JSON.stringify(r));
+    if(firstScreen)assert.ok(r.inkTop>=card.top-1&&r.inkBottom<=card.bottom+1,model+' ink outside first screen '+JSON.stringify({r,card}));
+  }
+  if(firstScreen){
+    assert.ok(card.scrollHeight<=card.clientHeight+1&&card.top>=0&&card.bottom<=viewport.height+1,model+' first screen card scroll '+JSON.stringify(card));
+    assert.ok(readouts&&readouts.scrollHeight<=readouts.clientHeight+1,model+' first screen readouts scroll '+JSON.stringify(readouts));
+  }
+  return receipt;
 }
 let browser, server;
 try {
@@ -480,7 +492,7 @@ try {
           const actualOptions=await select.locator('option[value]:not([value=""])').evaluateAll(es=>es.map(e=>e.value));
           assert.deepEqual([...actualOptions].sort(),[...mod.presets].sort(),'stock preset inventory mismatch '+mod.code);
           row.selectedPreset=await select.inputValue();row.actualTheme=await page.locator('html').getAttribute('data-theme');
-          if(mod.code==='M11')row.formulaStudio=await verifyM11FormulaRows(page,'[data-testid="right-control-panel"]');
+          if(['M11','S02'].includes(mod.code))row.formulaStudio=await verifyFormulaRows(page,'[data-testid="right-control-panel"]',mod.code);
           if(vp.width<900)await page.getByTestId('btn-close-parameter-panel').click();
           const basePrefix = `${mod.code}_${presetId}_${vp.tag}`;
           row.frames.studio = await captureFrame(page, `${basePrefix}__studio`, vp.theme);
@@ -554,7 +566,7 @@ try {
               await page.getByTestId('btn-exit-fullscreen-speech').waitFor({ state: 'visible' });
               row.frames.fullscreen = await captureFrame(page, `${basePrefix}__fullscreen`, vp.theme);
               if(vp.tag==="390x844"&&["M11","N03","S02"].includes(mod.code))row.titleReadability=await verifyDirectPortraitTitle(page);
-              if(mod.code==="M11")row.formulaFullscreen=await verifyM11FormulaRows(page,'[data-testid="fullscreen-formula"]');
+              if(['M11','S02'].includes(mod.code))row.formulaFullscreen=await verifyFormulaRows(page,'[data-testid="fullscreen-formula"]',mod.code,vp.width>=1000&&vp.height>=500);
               if(measured){
                 row.measuredFullscreen=verifyMeasuredLane(row.frames.fullscreen,mod.id);
                 assert.equal(row.measuredFullscreen.t,row.measuredStudio.t,'fullscreen changed paused physical time');
