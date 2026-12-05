@@ -1,0 +1,52 @@
+name: V4 W02 real oblique wave refraction raster and measured phase angles
+on:
+  push:
+    branches: ['cloud/v4-dot-w02-refraction-native-angle']
+    paths: ['.github/workflows/v4-w02-refraction-native-angle.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  w01-stock-causal-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Build only exact isolated Pages dist, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Actual short wavefront, native controls, and stock file
+        run: |
+          node --check scripts/dot-w02-refraction-native-angle.mjs
+          node scripts/dot-w02-refraction-native-angle.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w02-refraction-native-angle
+          path: artifacts/w02-refraction-native-angle/
+          if-no-files-found: warn
+          retention-days: 30
