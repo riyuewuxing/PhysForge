@@ -1,0 +1,50 @@
+{
+  "model": "em-lc-rlc-oscillation",
+  "preset": "lc-lossless-resonance",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "integrationParents": {
+    "prior": "4a716e089860c2135a6d8e115dbb1d4e555f8bd4",
+    "sharedComposition": "7d3b845042f25f4b2a412c3a99a3ea28c66152e6",
+    "pluginProof": "32c100b4fc74d7026540cd505b854ab28b5d6e2e",
+    "verifiedCombinedHostBlob": "d94435d3f3af6b9fa2d46e0d2fcb01b0e1d66b91"
+  },
+  "modelBlobs": [
+    {
+      "path": "simulations/em-lc-rlc-oscillation/plugin.ts",
+      "sha": "7ff2f9e92fd423e012d0f76459c0ec62ab68e5ed"
+    },
+    {
+      "path": "simulations/em-lc-rlc-oscillation/losslessResonanceClassroom.ts",
+      "sha": "72595a3e48ebe584efd1750eeefc844da926c1df"
+    },
+    {
+      "path": "simulations/em-lc-rlc-oscillation/losslessResonanceClassroom.test.ts",
+      "sha": "232a4ab34deea91af59120508cf23a15f7652aa1"
+    }
+  ],
+  "agentEvidence": "https://github.com/riyuewuxing/PhysForge/blob/a1af0369ef85c741d81f5587f91e9fc20e3dfc3d/docs/v4-luna-b-e09-lossless-resonance-receipt.md",
+  "verifiedStoryZip": "b8344b54acf9ff0acf23fcf7e65302fe379b414a961327623ae11509de24eef6",
+  "artifacts": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47472268455/artifacts/15911244744",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47472874617/artifacts/15912662345",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47473255113/artifacts/15911609764",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47473002934/artifacts/15912801670",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47473002934/artifacts/15912203108",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100"
+  ],
+  "gates": {
+    "A": "R=0, exact natural frequency and zero initial state. Actual analog quantities are finite at measured times.",
+    "B": "Three true Story7 widths 1024/1920/UHD clear; independent reading ordinary Web, compact 11 px and native UHD q 20 px.",
+    "C": "Reference Q_env distinguished from instant q, i and actual |Z|, with separate signed A/V rails that remain free to grow; shared J/J still same axis.",
+    "D": "155 genuine VP9 frames including nonmoving UI, only ~.53s running with actual source/current sign reversals; independent active synchronous time series 46 distinct samples, long finite actual windows 189 states, no claim that the growing waveform is periodic.",
+    "E": "Analytic q=Q_env sin; currents change sign, no Joule heat, actual E=W. No finite periodic steady state under exact ideal assumptions, not infinite physical current.",
+    "F": "10→8→10V actual native interaction, expected ratio .8, two model layers restore actual held raster; generated Step7 and original SVG verified.",
+    "G": "Real offline file .05s, Q_env .158 C, q .049 C, i1.934A, three clocks agree, zero HTTP, genuine original SVG."
+  },
+  "unclaimed": [
+    "global L3",
+    "real devices/hardware",
+    "BYOK",
+    "release"
+  ]
+}
