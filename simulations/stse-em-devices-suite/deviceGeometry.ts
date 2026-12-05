@@ -184,3 +184,33 @@ export function deviceClassroomGeometry(p:EmDevicesParams){
   return {bounds:{minX:Math.min(...points.map(q=>q.x))-.035,maxX:Math.max(...points.map(q=>q.x))+.035,
     minY:Math.min(...points.map(q=>q.y))-.035,maxY:Math.max(...points.map(q=>q.y))+.035},captions};
 }
+
+/** CSS-pixel ink metrics from the actual Canvas font, not estimated CJK
+ * character counts. This layout changes only Canvas caption placement. */
+export type CaptionInk = {left:number;right:number;ascent:number;descent:number};
+export type CaptionPoint = {x:number;y:number};
+export function placeMhdLoadCaption(anchor:CaptionPoint,ink:CaptionInk,geometry:{
+  arrowY:number|null;loadTop:number;loadBottom:number;leadRight:number;
+  upperTerminalLeft:number;gap:number
+}):CaptionPoint{
+  const {arrowY,loadTop,loadBottom,leadRight,upperTerminalLeft,gap}=geometry;
+  const aboveY=arrowY===null?anchor.y:Math.max(anchor.y,arrowY+gap+ink.ascent);
+  if(aboveY+ink.descent<=loadTop-gap)return {x:anchor.x,y:aboveY};
+  // Between the resistor and electrode, place the caption in the left
+  // interior of the circuit, keeping the upper polarity label to its right.
+  const x=leadRight+gap+ink.left;
+  return {x:Math.min(x,upperTerminalLeft-gap-ink.right),y:loadBottom+gap+ink.ascent};
+}
+export function placeMhdDuctCaption(anchor:CaptionPoint,ink:CaptionInk,geometry:{
+  ductLeft:number;electrodeBottom:number;terminalLeft:number;terminalBottom:number;
+  terminalBaseline:number;gap:number
+}):CaptionPoint{
+  const {ductLeft,electrodeBottom,terminalLeft,terminalBottom,terminalBaseline,gap}=geometry;
+  const belowElectrode=Math.max(anchor.y,electrodeBottom+gap+ink.ascent);
+  if(belowElectrode-ink.ascent>=terminalBottom+gap||anchor.x+ink.right<=terminalLeft-gap)
+    return {x:anchor.x,y:belowElectrode};
+  const x=ductLeft+gap+ink.left;
+  if(x+ink.right<=terminalLeft-gap)
+    return {x,y:Math.max(terminalBaseline,electrodeBottom+gap+ink.ascent)};
+  return {x:anchor.x,y:terminalBottom+gap+ink.ascent};
+}
