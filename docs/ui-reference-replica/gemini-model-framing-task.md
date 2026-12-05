@@ -1,0 +1,9 @@
+# Gemini 第二批：模型取景与可读性专项（2026-12-05）
+状态：ASSIGNED（尚未观察启动）。基线 3ba3fe374433816424d27cb4d5a805cd1a17bdaf，产品 260f58fc63967db307083a3376bbb4dc6ad6de66。独立分支 assist/v4-reference-model-framing-gemini。旧二级界面 23 文件已集成，不重做。
+## 任务
+1. 先同步 origin，核实工作区、HEAD、当前状态，另建隔离 worktree，保留旧分支与未提交用户文件。读 CHAT_SESSION_HANDOFF.md 簇006 Turn4、docs/V4_UI_REFERENCE_REPLICA_MISSION.md、AGENTS.md。
+2. 使用既有全目录截图 172 张（run 47496481859；四 artifact 15922543680 /15922342771 /15922482509 /15922054653）及最终 M05/M08 run 47497612178 作为历史诊断。若不能取得旧 artifact，记录缺口，仅对负责模块重新采图；不得假装已看。以真实画面逐模块列出物理装置/曲线占据可用 stage 比例、字号、标签、图例、遮挡、实际场景跨度与动态风险。前景像素统计仅辅助，不把背景/坐标网格当物体。原图为设计权威，非物理数据来源。
+3. 第一批独占生产目录：simulations/builder-custom-ode-lab（B5）、simulations/comp-chaos-normal-coriolis（C02）、simulations/comp-relativity-quantum-tunneling（C03）、simulations/exp-electrical-error-lab（X02）、simulations/thermo-piston-gas-laws（T01）、simulations/thermo-cycles-kinetic-md（T02）。B5 优先，随后按实际缺陷严重性推进其余五个，不强行制造无缺陷改动。若需公共组件改动，提交问题证据和建议，不编辑公共文件。不得修改旗舰 B3/E10、B1/B2/E04、M05/M08 或任何公共 CSS/App/stage/camera/physics engine；Sol 并行负责。允许新增独立 scripts/ui-reference-gemini-model-*、docs/ui-reference-replica/gemini-model-*、本地专用测试；不得修改他人任务书/账本。
+4. 只修真实视图问题：按有效 lane 取景，适配设备像素、局部曲线图、公式可读性、物理物体比例和标签；不改物理方程、物体实际尺寸、时间、默认参数、实验数据、求解器、用户交互和坐标映射，不全局 CSS transform、不假造轨迹。必要时明确标注局部放大；用户拖拽/缩放后不能被自动镜头强行抢回。Story 原著镜头、暂停、单步、重置、全屏退出、导出及离线须保留。
+5. 每修一个独立模块，先保存实证前后图与变化理由，定向单测/类型/构建，真实浏览器 1024×571、1920×1080、3840×2160、390×844 及白底（适用）；默认及受影响 stock 预设在起始、晚态/事件前后、用户交互、工作台/直接演说/Story 模式检查，真实动态状态和公式/读数一致性；至少记录实际 viewport、DPR、装置 bbox/标签尺寸、截图路径和哈希、源 SHA、失败与重试。不能把单测绿视为视觉通过。重复任务用共享构建和分批测试，不降低既有 gate。不存在精确原图对应的模型只能称设计语言一致，不能宣称逐像素复刻。
+6. 分批提交并推送独立分支；报告已修/未修/无缺陷/待验、具体源文件、证据位置、每项限制。用 docs/ui-reference-replica/gemini-model-framing-handoff.md 写 RUNNING/STOPPED、实际产品 SHA 与交接 SHA。STOPPED 只在交付结束。禁止 main 合并、部署、发布、强推、清理用户文件；不泄露密钥。完成该批后停止并交 Sol 验收，不自行扩大生产目录。
