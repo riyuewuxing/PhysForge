@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "agent": "Luna CL6",
+  "branch": "assist/v4-dot-overnight-cl6-teaching",
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-05T15:52:09.830Z",
+  "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "product_state": "UNVERIFIED_SHARED_CANDIDATE",
+  "last_evidence": [],
+  "completed": [],
+  "remaining": [
+    {
+      "model": "builder-custom-ode-lab",
+      "presets": 4
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "presets": 3
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "presets": 3
+    },
+    {
+      "model": "stse-em-launch-regen-brake",
+      "presets": 2,
+      "scope": "civilian regenerative braking only"
+    }
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Read the existing scope-specific evidence and exact product dependency differences. Prepare closed-allowlist browser probes; wait for CL1's same-source public dist before running them. No duplicate build.",
+  "watchdog": {
+    "check_after_utc": "2026-12-05T16:07:09.830Z",
+    "on_dependency_or_queue_delay": "continue allowed source/receipt review; do not claim a public runner started or duplicate the product build; checkpoint any true blocker"
+  }
+}
