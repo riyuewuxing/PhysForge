@@ -1,0 +1,189 @@
+{
+  "source": "53972e5ac91bc1ec20034e3d047c91a7735e61b5",
+  "product": "e68ea18ff46fed4c22b6830b650922d51bcaf62c",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-series-resonance-peak",
+  "scope": "file",
+  "seal": null,
+  "phases": {
+    "actual-file-only": "NATIVE_ASSERTED_PENDING_VISUAL"
+  },
+  "red": [],
+  "holds": [],
+  "images": {
+    "file-actual-exact-resonant-stock.png": {
+      "bytes": 172033,
+      "sha256": "c647531512332748424271f5744c90f851b8f0fb43a6c0432f473901f9fab375",
+      "viewport": {
+        "width": 1280,
+        "height": 760
+      },
+      "origin": "native viewport original"
+    },
+    "file-six-actual-series-steps.png": {
+      "bytes": 192896,
+      "sha256": "d488cc738926c8ade27e1bd1258aad58e551ed5302a07b3440108a64a1f64a22",
+      "viewport": {
+        "width": 1280,
+        "height": 760
+      },
+      "origin": "native viewport original"
+    }
+  },
+  "errors": [],
+  "network": [],
+  "browser": "159.0.8154.6",
+  "file": {
+    "scheme": "file:",
+    "bytes": 2159087,
+    "sha256": "dc1507cda407c233e5f5a6610dbebf6c4720e4b388b06e313c2afdc617803a44",
+    "start": {
+      "s": {
+        "t": 0,
+        "mode": "rlc-ac-resonance",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 2,
+        "initialChargeC": 0,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.324555320336758,
+        "chargeQ": 0,
+        "currentI": 0,
+        "energyElectricJ": 0,
+        "energyMagneticJ": 0,
+        "initialEnergyJ": 0,
+        "totalEmEnergyJ": 0,
+        "jouleHeatJ": 0,
+        "sourceWorkJ": 0,
+        "energyResidualJ": 0,
+        "uCapV": 0,
+        "uResV": 0,
+        "uIndV": 10,
+        "uDriveV": 10,
+        "lossPowerW": 0,
+        "drivePowerW": 0,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 1,
+        "dampedPeriod": 1.282549830161864,
+        "impedanceR": 2,
+        "reactanceL": 1.5811388300841895,
+        "reactanceC": 1.5811388300841895,
+        "impedanceMag": 2,
+        "referenceCurrentPeak": 5,
+        "referencePhaseRad": 0
+      },
+      "reference": {
+        "xl": 1.5811388300841895,
+        "xc": 1.5811388300841895,
+        "dx": 0,
+        "Z": 2,
+        "im": 5,
+        "phase": 0,
+        "particularI": 5,
+        "particularQ": 0,
+        "transientI": -5,
+        "transientQ": 0
+      }
+    },
+    "formula": [
+      "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+      "X_L-X_C=0.000\\,\\Omega,\\;|Z|=2.000\\,\\Omega,\\;I_m=5.000\\,\\mathrm A",
+      "u_L+Ri+q/C=u_s",
+      "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+      "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+      "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+    ],
+    "png": "file-actual-exact-resonant-stock.png",
+    "held": {
+      "s": {
+        "t": 0.09999999999999999,
+        "mode": "rlc-ac-resonance",
+        "inductanceH": 0.25,
+        "capacitanceF": 0.1,
+        "resistanceR": 2,
+        "initialChargeC": 0,
+        "driveVoltAmpUm": 10,
+        "driveOmega": 6.324555320336758,
+        "chargeQ": 0.14541343661841052,
+        "currentI": 2.3631584127785565,
+        "energyElectricJ": 0.10572533774588247,
+        "energyMagneticJ": 0.6980647104857584,
+        "initialEnergyJ": 0,
+        "totalEmEnergyJ": 0.8037900482316408,
+        "jouleHeatJ": 0.5187424016328395,
+        "sourceWorkJ": 1.322532448228852,
+        "energyResidualJ": 1.6356280774232346e-9,
+        "uCapV": 1.454134366184105,
+        "uResV": 4.726316825557113,
+        "uIndV": 1.8853329071095377,
+        "uDriveV": 8.065784098850756,
+        "lossPowerW": 11.169035367772134,
+        "drivePowerW": 19.060725548854673,
+        "naturalPeriod": 0.9934588265796102,
+        "dampingRegime": 1,
+        "responseKind": 1,
+        "dampedPeriod": 1.282549830161864,
+        "impedanceR": 2,
+        "reactanceL": 1.5811388300841895,
+        "reactanceC": 1.5811388300841895,
+        "impedanceMag": 2,
+        "referenceCurrentPeak": 5,
+        "referencePhaseRad": 0
+      },
+      "reference": {
+        "xl": 1.5811388300841895,
+        "xc": 1.5811388300841895,
+        "dx": 0,
+        "Z": 2,
+        "im": 5,
+        "phase": 0,
+        "particularI": 4.032892049425378,
+        "particularQ": 0.4673270192724142,
+        "transientI": -1.6697336367605908,
+        "transientQ": -0.32191358266973696
+      },
+      "labels": {
+        "chargeQ": "0.145 C",
+        "currentI": "2.363 A",
+        "energyElectricJ": "0.106 J",
+        "energyMagneticJ": "0.698 J",
+        "jouleHeatJ": "0.519 J"
+      },
+      "clocks": {
+        "canvas": 0.09999999999999999,
+        "readout": 0.09999999999999999,
+        "chart": 0.09999999999999999
+      },
+      "formula": [
+        "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+        "X_L-X_C=0.000\\,\\Omega,\\;|Z|=2.000\\,\\Omega,\\;I_m=5.000\\,\\mathrm A",
+        "u_L+Ri+q/C=u_s",
+        "i=2.363\\,\\mathrm A,\\;q=0.145\\,\\mathrm C",
+        "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+        "Q_{\\rm heat}=0.519\\,\\mathrm J,\\;W_s=1.323\\,\\mathrm J"
+      ],
+      "sign": {
+        "arrow": [
+          {
+            "x": 297.4890510948905,
+            "y": 86.13868613138683
+          },
+          {
+            "x": 259.9124087591241,
+            "y": 86.13868613138683
+          }
+        ],
+        "physicalI": 2.3631584127785565,
+        "physicalQ": 0.14541343661841052,
+        "plateColors": [
+          "#fb7185",
+          "#38bdf8"
+        ]
+      },
+      "png": "file-six-actual-series-steps.png"
+    },
+    "resetExact": true
+  },
+  "status": "NATIVE_SCOPED_NOT_STRICT"
+}

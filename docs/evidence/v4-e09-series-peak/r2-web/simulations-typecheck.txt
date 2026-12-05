@@ -1,0 +1,4 @@
+
+> @physforge/simulations@0.1.0 typecheck /home/runner/work/PhysForge/PhysForge/simulations
+> tsc --noEmit
+
