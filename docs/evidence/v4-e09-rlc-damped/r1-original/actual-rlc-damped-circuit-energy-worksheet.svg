@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530">
+  <title>LC/RLC 自由振荡与能量</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="960" height="530" fill="#ffffff"/>
+  <text x="301.241" y="32.613" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">自由 LC/RLC · 欠阻尼</text>
+  <line x1="165.153" y1="98.35" x2="165.153" y2="200.993" stroke="#111827" stroke-width="1.5"/>
+  <line x1="165.153" y1="221.752" x2="165.153" y2="301.328" stroke="#111827" stroke-width="1.5"/>
+  <rect x="135.168" y="198.109" width="59.971" height="5.766" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <rect x="135.168" y="218.869" width="59.971" height="5.766" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <text x="208.978" y="197.533" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">+</text>
+  <text x="208.978" y="225.212" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">−</text>
+  <line x1="165.153" y1="98.35" x2="262.029" y2="98.35" stroke="#111827" stroke-width="1.5"/>
+  <rect x="262.029" y="87.971" width="78.423" height="20.759" fill="url(#pf-hatch)" stroke="#111827" stroke-width="1.5"/>
+  <line x1="340.453" y1="98.35" x2="437.328" y2="98.35" stroke="#111827" stroke-width="1.5"/>
+  <text x="301.241" y="69.518" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">R=0.80 Ω</text>
+  <line x1="437.328" y1="98.35" x2="437.328" y2="121.416" stroke="#111827" stroke-width="1.5"/>
+  <line x1="437.328" y1="275.956" x2="437.328" y2="301.328" stroke="#111827" stroke-width="1.5"/>
+  <polyline points="437.328,121.416 440.928,123.348 444.39,125.28 447.58,127.211 450.376,129.143 452.671,131.075 454.376,133.007 455.426,134.938 455.781,136.87 455.426,138.802 454.376,140.734 452.671,142.665 450.376,144.597 447.58,146.529 444.39,148.461 440.928,150.392 437.328,152.324 433.729,154.256 430.267,156.188 427.077,158.119 424.281,160.051 421.986,161.983 420.281,163.915 419.23,165.846 418.876,167.778 419.23,169.71 420.281,171.642 421.986,173.573 424.281,175.505 427.077,177.437 430.267,179.369 433.729,181.3 437.328,183.232 440.928,185.164 444.39,187.096 447.58,189.027 450.376,190.959 452.671,192.891 454.376,194.823 455.426,196.754 455.781,198.686 455.426,200.618 454.376,202.55 452.671,204.481 450.376,206.413 447.58,208.345 444.39,210.277 440.928,212.208 437.328,214.14 433.729,216.072 430.267,218.004 427.077,219.935 424.281,221.867 421.986,223.799 420.281,225.731 419.23,227.662 418.876,229.594 419.23,231.526 420.281,233.458 421.986,235.389 424.281,237.321 427.077,239.253 430.267,241.185 433.729,243.116 437.328,245.048 440.928,246.98 444.39,248.912 447.58,250.843 450.376,252.775 452.671,254.707 454.376,256.639 455.426,258.57 455.781,260.502 455.426,262.434 454.376,264.366 452.671,266.297 450.376,268.229 447.58,270.161 444.39,272.093 440.928,274.024 437.328,275.956" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <line x1="165.153" y1="301.328" x2="437.328" y2="301.328" stroke="#111827" stroke-width="1.5"/>
+  <line x1="196.292" y1="82.204" x2="247.036" y2="82.204" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="244.73" y="151.401" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">i=-1.600 A</text>
+  <text x="255.109" y="183.693" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">q=0.413 C</text>
+  <text x="255.109" y="215.985" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">uC=4.128 V</text>
+  <text x="362.365" y="237.898" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">uL=-2.848 V</text>
+  <text x="258.569" y="267.883" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">C=0.10 F</text>
+  <text x="370.438" y="267.883" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">L=0.25 H</text>
+  <text x="301.241" y="342.847" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">正向：流入上板 · 电流随符号反向</text>
+  <text x="655.299" y="32.613" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">电磁储能与耗散 · 同一标尺</text>
+  <line x1="496.146" y1="266.73" x2="819.066" y2="266.73" stroke="#111827" stroke-width="1.5"/>
+  <line x1="496.146" y1="101.81" x2="819.066" y2="101.81" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="655.299" y="69.518" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">标尺 1.250 J</text>
+  <rect x="516.905" y="101.81" width="59.971" height="164.92" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <rect x="516.905" y="154.337" width="59.971" height="112.393" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <text x="546.891" y="288.642" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">电场能</text>
+  <text x="546.891" y="315.168" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.852 J</text>
+  <rect x="620.701" y="101.81" width="59.971" height="164.92" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <rect x="620.701" y="224.515" width="59.971" height="42.215" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <text x="650.686" y="288.642" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">磁场能</text>
+  <text x="650.686" y="315.168" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.320 J</text>
+  <rect x="724.496" y="101.81" width="59.971" height="164.92" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <rect x="724.496" y="256.418" width="59.971" height="10.312" fill="url(#pf-hatch)" stroke="#111827" stroke-width="1.5"/>
+  <text x="754.482" y="288.642" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">焦耳热</text>
+  <text x="754.482" y="315.168" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.078 J</text>
+  <text x="655.299" y="345.153" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">实测周期：等待两次向上过零</text>
+  <rect x="157.08" y="377.445" width="440.14" height="13.839" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <rect x="597.221" y="377.445" width="165.317" height="13.839" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <rect x="762.538" y="377.445" width="40.382" height="13.839" fill="url(#pf-hatch)" stroke="#111827" stroke-width="1.5"/>
+  <rect x="157.08" y="377.445" width="645.839" height="13.839" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <line x1="802.92" y1="395.321" x2="802.92" y2="373.409" stroke="#111827" stroke-width="1.5"/>
+  <text x="480" y="427.036" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">储能 1.172 + 热 0.078 = 1.250 J · 初始+源功 1.250 J</text>
+  <text x="480" y="462.788" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">初始 1.250 J · 账本残差 4.6e-11 J</text>
+</svg>
