@@ -1,0 +1,21 @@
+{
+  "status": "NATIVE_R1_PENDING",
+  "scope": "only X01 af-ideal-compensated-origin",
+  "base": "45169bf10411736f5af8ffaf1783eafcec52c824",
+  "strictLedgerAdmission": false,
+  "sourceSealed": [
+    47475230298,
+    15914320697
+  ],
+  "prior": [
+    [
+      46932343808,
+      15634319301
+    ],
+    [
+      47079997898,
+      15706476857
+    ]
+  ],
+  "next": "True native origin/finite mass/actual mapped Story4 and before user SVG + scene, no other preset/release."
+}
