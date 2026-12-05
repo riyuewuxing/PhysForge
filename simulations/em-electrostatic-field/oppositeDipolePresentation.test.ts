@@ -30,4 +30,28 @@ describe('E01 opposite-charge source presentation',()=>{
     expect(handles).toHaveLength(2);
     expect(handles.every(h=>h.showWhenIdle===undefined)).toBe(true);
   });
+
+  it('puts the signed stock print values above the field without moving their source columns',()=>{
+    const p=parameters('dipole-opposite-charges');
+    const ir=plugin.exportDiagramIR(createInitialState(p),p);
+    const marks=ir.primitives.filter(x=>x.kind==='mathLabel');
+    expect(marks.map(x=>[x.x,x.text,x.fontSize])).toEqual([[-1.2,'+3 μC',14],[1.2,'-3 μC',14]]);
+    expect(marks.every(x=>x.y>ir.viewBox.maxY)).toBe(true);
+    expect(ir.primitives.filter(x=>x.kind==='polyline')).toHaveLength(18);
+    expect(ir.primitives.filter(x=>x.kind==='arrow')).toHaveLength(18);
+    expect(ir.primitives.filter(x=>x.kind==='line'&&x.dashed)).toHaveLength(1308);
+    expect(ir.primitives.slice(0,2)).toEqual([
+      {kind:'circle',cx:-1.2,cy:0,r:.10},{kind:'circle',cx:1.2,cy:0,r:.10}
+    ]);
+  });
+
+  it('does not reposition another dipole family’s worksheet captions',()=>{
+    const p=parameters('equal-same-sign-charges');
+    const ir=plugin.exportDiagramIR(createInitialState(p),p);
+    const labels=ir.primitives.filter(x=>x.kind==='text');
+    expect(labels.map(x=>[x.x,x.y,x.text])).toEqual([
+      [p.x1,-.22,'+'+p.q1MicroC+' μC'],[p.x2,-.22,'+'+p.q2MicroC+' μC']
+    ]);
+    expect(ir.primitives.every(x=>x.kind!=='mathLabel')).toBe(true);
+  });
 });
