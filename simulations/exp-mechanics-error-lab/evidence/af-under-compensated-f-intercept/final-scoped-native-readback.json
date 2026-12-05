@@ -1,0 +1,928 @@
+{
+  "releaseCandidate": false,
+  "strictLedgerAdmission": false,
+  "visualIndependentReadback": true,
+  "physicalEngineUnchanged": "cc25a8ac0a2cff64a3c2811b90aaedc7a150f247",
+  "modelPlugin": "484d7a9f3e303049b21358fa2fce2c34b2d80a83",
+  "scopedTest": "adedf272bf7b746ba97f453582e233ddfb6f87f6",
+  "nativeWeb": {
+    "run": 47473158843,
+    "artifact": 15912841875,
+    "archive": [
+      1807353,
+      "cf029acf147448d22efacc6ed48d796485338835486763398b6a4bb47e047dc6",
+      4
+    ],
+    "dist": {
+      "source": "49dc0c087955f4e2f9577c857fce6f2b08666103",
+      "productTreePreimage": "267dcf91da3caab0dc66f3fd2b1b9b4d6ace288d",
+      "files": 646,
+      "manifest": "336bd4bbe7b60f43cbf574e1e82f2442ab2718901086a4e0de8b1efed2fe4f7e",
+      "index": "0f260a909ae7c4a9de6a70aea499e2553d77849342ab5a0042ad8065574a42fd"
+    },
+    "scope": [
+      {
+        "label": "actual-ordinary-1024",
+        "status": "WITNESSED",
+        "baselineComparison": {
+          "minReadingPx": 12,
+          "plotPx": [
+            323.2352941176464,
+            225.34117647058775
+          ],
+          "fitVsTheory": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+          "criticalCollision": 0,
+          "legend": [
+            "实线：理论",
+            "虚线：OLS",
+            "圆点：模拟逐差",
+            "方点：CSV 教学样例（非实测）"
+          ],
+          "genericHandleTextSize": 11,
+          "readingRows": 2,
+          "canvas": [
+            49,
+            49,
+            1025,
+            577
+          ]
+        },
+        "shot": {
+          "file": "71-actual-1024-ordinary-readable.png",
+          "bytes": 328785,
+          "sha256": "22f469f9587d08c8e92623fc8be8f1eafa7bc3180c82fd63e02c8869055f6176"
+        }
+      },
+      {
+        "label": "actual-direct-UHD",
+        "status": "WITNESSED",
+        "baselineComparison": {
+          "minReadingPx": 16.14,
+          "plotPx": [
+            1269.1224000000002,
+            884.759616
+          ],
+          "fitVsTheory": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+          "criticalCollision": 0,
+          "legend": [
+            "实线：理论",
+            "虚线：OLS",
+            "圆点：模拟逐差",
+            "方点：CSV 教学样例（非实测）"
+          ],
+          "genericHandleTextSize": 11,
+          "readingRows": 1,
+          "canvas": [
+            1,
+            122.65625,
+            2980,
+            2059.65625
+          ]
+        },
+        "shot": {
+          "file": "72-actual-UHD-direct-readable.png",
+          "bytes": 1408103,
+          "sha256": "8f5030aaf048af1f9c65e95baa24a2345cf226a71f94c3b93f1c7432f9e5659c"
+        }
+      }
+    ],
+    "stoppedDownloadProbe": "page.waitForEvent: Timeout 13500ms exceeded while waiting for event \"download\"\n=========================== logs ===========================\nwaiting for event \"download\"\n============================================================\n    at download (/home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-web-delta.mjs:134:67)\n    at realSvg (/home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-web-delta.mjs:183:17)\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-web-delta.mjs:110:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/dot-x01-under-compensated-web-delta.mjs:214:2",
+    "meaning": "Preview reached, but wrong test argument; no native download click occurred. Corrected using same sealed producer."
+  },
+  "actualSvg": {
+    "run": 47473307178,
+    "artifact": 15911809375,
+    "archive": [
+      30963,
+      "095a260bdcad3042de14cf73c247544f41c2cfa6adf387d1fba786149292f171",
+      3
+    ],
+    "files": {
+      "74-actual-teaching-af-worksheet-native.png": [
+        28476,
+        "ba8862ebf7c14936bafb834cc12d1033ef486b1fa86973c324913a8a721678d4",
+        [
+          760,
+          460
+        ]
+      ],
+      "report.json": [
+        3798,
+        "0c97a9e3a6907e753b75a1ac0968dde7c970a7253a080d83184d5d92d0fe2270",
+        null
+      ],
+      "73-actual-teaching-af-worksheet.svg": [
+        7432,
+        "0b7f6fd2b9af7ccab7aa525946396a7d29d0c01b0900abaa3be07a9da8d24f61",
+        null
+      ]
+    },
+    "report": {
+      "source": "82ed19d5ec33a87d1fdfa3dd0e7093baaaff0be6",
+      "base": "85d4f6c73c5d49d7c30d0dab63e494a6900420e6",
+      "run": "47473307178",
+      "scope": "only actual SVG download of already observed X01 worksheet after correcting the button argument in the witness, exact sealed product; no repeated visual modes or tests",
+      "prior": {
+        "t07": [
+          46932343808,
+          15634368991
+        ],
+        "matchingF08": [
+          47079997898,
+          15706476857
+        ]
+      },
+      "rows": [
+        {
+          "label": "actual-worksheet-added-theory-vs-fit-label",
+          "viewport": [
+            1280,
+            720
+          ],
+          "errors": [],
+          "outside": [],
+          "original": {
+            "file": "74-actual-teaching-af-worksheet-native.png",
+            "bytes": 28476,
+            "sha256": "ba8862ebf7c14936bafb834cc12d1033ef486b1fa86973c324913a8a721678d4"
+          },
+          "added": {
+            "text": "理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+            "b": [
+              244.52691650390625,
+              34.15700149536133,
+              531.2086791992188,
+              49.15700149536133
+            ]
+          },
+          "sameNativeGeometry": true,
+          "dl": {
+            "name": "exp-mechanics-error-lab-diagram.svg",
+            "file": "73-actual-teaching-af-worksheet.svg",
+            "bytes": 7432,
+            "sha256": "0b7f6fd2b9af7ccab7aa525946396a7d29d0c01b0900abaa3be07a9da8d24f61"
+          },
+          "status": "WITNESSED",
+          "events": [
+            [
+              "input",
+              "preset-select",
+              false,
+              null,
+              null,
+              null
+            ],
+            [
+              "pointerdown",
+              "btn-export-studio",
+              true,
+              null,
+              1123.969970703125,
+              23.5
+            ],
+            [
+              "pointerup",
+              "btn-export-studio",
+              true,
+              null,
+              1123.969970703125,
+              23.5
+            ],
+            [
+              "click",
+              "btn-export-studio",
+              true,
+              null,
+              1123,
+              23
+            ],
+            [
+              "pointerdown",
+              "tab-export-svg",
+              true,
+              null,
+              323.3999938964844,
+              137
+            ],
+            [
+              "pointerup",
+              "tab-export-svg",
+              true,
+              null,
+              323.3999938964844,
+              137
+            ],
+            [
+              "click",
+              "tab-export-svg",
+              true,
+              null,
+              323,
+              137
+            ],
+            [
+              "pointerdown",
+              "btn-download-svg",
+              true,
+              null,
+              292.6400146484375,
+              196
+            ],
+            [
+              "pointerup",
+              "btn-download-svg",
+              true,
+              null,
+              292.6400146484375,
+              196
+            ],
+            [
+              "click",
+              "btn-download-svg",
+              true,
+              null,
+              292,
+              196
+            ]
+          ]
+        }
+      ],
+      "holds": [],
+      "stops": [],
+      "blobs": {
+        "apps/web/src/components/SimulationStage.tsx": "2fbdae0a05b07b89f89001bb8b2833a9b31d9f9f",
+        "simulations/exp-mechanics-error-lab/plugin.ts": "484d7a9f3e303049b21358fa2fce2c34b2d80a83",
+        "simulations/exp-mechanics-error-lab/engine.ts": "cc25a8ac0a2cff64a3c2811b90aaedc7a150f247"
+      },
+      "sealedProducer": {
+        "source": "5efc880ec771d8fded6cb75e12e5ed1d04eaccc6",
+        "run": 47472967938,
+        "artifact": 15912307716,
+        "sha256": "051841204841fb8b30bc3bcc4ad77237c90d4095302cfa582060ae69a3c7a737"
+      },
+      "dist": {
+        "source": "82ed19d5ec33a87d1fdfa3dd0e7093baaaff0be6",
+        "productTreePreimage": "267dcf91da3caab0dc66f3fd2b1b9b4d6ace288d",
+        "files": 646,
+        "manifest": "336bd4bbe7b60f43cbf574e1e82f2442ab2718901086a4e0de8b1efed2fe4f7e",
+        "index": "0f260a909ae7c4a9de6a70aea499e2553d77849342ab5a0042ad8065574a42fd"
+      },
+      "browser": "158.0.8127.88",
+      "status": "ACTUAL_WEB_DELTA_NOT_STRICT"
+    }
+  },
+  "finalFile": {
+    "run": 47472868984,
+    "artifact": 15912651522,
+    "archive": [
+      1289424,
+      "e085e1ecf4fbdd22d751b1b561c5c59c166e1f95e4f7806dfae6a3af6f3fd4ce",
+      4
+    ],
+    "html": {
+      "file": "x01-actual-under-compensated.html",
+      "bytes": 2157064,
+      "sha256": "b759da3e96adbdfd604b558e594668e62c117855e126a4899fb9ad27c347770a",
+      "sourceSha256": "5dc4949d49fa35cb6e4b96e7374efc3545fe915182b47c1c02110d9155f28a35"
+    },
+    "fig": {
+      "81-final-1024-offline-all-labels.png": [
+        120951,
+        "fdda3e2e2c9bb1e7217e2eefbcdad092a432c43c4567e5ffde636dfb81efdbe4",
+        [
+          1024,
+          576
+        ]
+      ],
+      "report.json": [
+        24498,
+        "9aa50e219534e9b0e5b190df22cda4bdaa3f99d0e91596e9a48cc41740104b8c",
+        null
+      ],
+      "export-file.log": [
+        188,
+        "9363da53ebfba8499f186ae46004df4716b10ba8044cd76f85811cb4493254d6",
+        null
+      ],
+      "x01-actual-under-compensated.html": [
+        2157064,
+        "b759da3e96adbdfd604b558e594668e62c117855e126a4899fb9ad27c347770a",
+        null
+      ]
+    },
+    "proof": {
+      "caption": {
+        "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+        "px": 13,
+        "rect": [
+          89.41348266601562,
+          129.28844,
+          615.8619079589844,
+          142.28844
+        ]
+      },
+      "layout": {
+        "nativeSheetPxMin": 12,
+        "wholeLabelPxMin": 12,
+        "nativeSweepPointError": 2.842170943040401e-14,
+        "graph": [
+          246.728,
+          168.91343999999998,
+          390.872,
+          269.4024
+        ],
+        "overlap": {
+          "fullscreen-title": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-formula": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-controls": {
+            "apparatus": 0,
+            "text": []
+          },
+          "story-hud": {
+            "apparatus": 0,
+            "text": []
+          },
+          "sf-parameter-panel": {
+            "apparatus": 0,
+            "text": []
+          }
+        },
+        "overflow": [],
+        "labelCount": 31,
+        "ppm": 41.184000000000005,
+        "graphSized": [
+          144.144,
+          100.48896000000002
+        ],
+        "captureCanvas": [
+          11,
+          124,
+          695,
+          344
+        ]
+      },
+      "threeDifferences": 7,
+      "measuredRole": "圆点：模拟逐差",
+      "readingOverlap": 0,
+      "markerCount": 6
+    },
+    "ink": {
+      "readingRows": 3,
+      "sideClearance": 54.900801041666625,
+      "headerCenterY": 135.78844,
+      "noteCenterY": 151.03844,
+      "cross": 0,
+      "fullLabelCollision": 0,
+      "forceAxisClearance": 7.874999999999972
+    },
+    "samePhysicalOracle": {
+      "a": 0.7545454545454546,
+      "firstInterval": 0.018772727272727274,
+      "lastInterval": 0.056500000000000127,
+      "v0": 0.15,
+      "vEnd": 0.6027272727272728,
+      "fitF": 0.04725729928036964,
+      "fitA": -0.10169706468949369,
+      "F0": 0.06,
+      "sampleForces": [
+        0.098,
+        0.196,
+        0.294,
+        0.392,
+        0.49000000000000005,
+        0.588
+      ],
+      "measuredA": [
+        0.09268292682926829,
+        0.3238095238095237,
+        0.5441860465116282,
+        0.7545454545454552,
+        0.9555555555555557,
+        1.1478260869565218
+      ]
+    },
+    "network": []
+  },
+  "rootStage": {
+    "compact": {
+      "run": 47472986992,
+      "artifact": 15911574453,
+      "archive": [
+        225398,
+        "059adaf00549266a40f3a21bfbe3e8d26dbec1a178334f12a68ce65f085c0845",
+        2
+      ],
+      "source": "a0ed0de3782049fd734c6a3fe3a9e0c4fa21520a",
+      "blobs": {
+        "simulations/exp-mechanics-error-lab/engine.ts": "cc25a8ac0a2cff64a3c2811b90aaedc7a150f247",
+        "simulations/exp-mechanics-error-lab/geometry.ts": "0450d558e836ffcc4dc975bb89ffe142400f135b",
+        "simulations/exp-mechanics-error-lab/plugin.ts": "484d7a9f3e303049b21358fa2fce2c34b2d80a83",
+        "simulations/exp-mechanics-error-lab/presets.ts": "24f0766836160077886ee757713c97a3c09e9261",
+        "apps/web/src/components/SimulationStage.tsx": "f4e64639267665824e6150ad2ce5c45e54cf95d7",
+        "apps/singlefile-exporter/src/SingleFileApp.tsx": "b4cf238af6f336e013e9d91efe95bb89457eeb84"
+      },
+      "rows": [
+        {
+          "label": "generated-Story1-1024",
+          "status": "WITNESSED",
+          "viewport": [
+            1024,
+            576
+          ],
+          "progress": "1/4",
+          "visual": {
+            "nativeSheetPxMin": 12,
+            "wholeLabelPxMin": 11,
+            "nativeSweepPointError": 1.1718571004216928e-13,
+            "graph": [
+              205.2745901639349,
+              137.0000000000003,
+              490.72540983606507,
+              335.99999999999966
+            ],
+            "overlap": {
+              "fullscreen-title": {
+                "apparatus": 0,
+                "text": []
+              },
+              "fullscreen-formula": {
+                "apparatus": 0,
+                "text": []
+              },
+              "fullscreen-controls": {
+                "apparatus": 0,
+                "text": []
+              },
+              "story-hud": {
+                "apparatus": 0,
+                "text": []
+              },
+              "sf-parameter-panel": {
+                "apparatus": 0,
+                "text": []
+              }
+            },
+            "overflow": [],
+            "labelCount": 32,
+            "ppm": 81.55737704918003,
+            "graphSized": [
+              285.45081967213014,
+              198.99999999999935
+            ],
+            "captureCanvas": [
+              1,
+              77,
+              691,
+              434
+            ]
+          },
+          "original": {
+            "file": "actual-Story1-1024.png",
+            "bytes": 221018,
+            "sha256": "9b8435e6eeb59f42fdae9a777d0b9d083ffd2df2af4d8ee85f5456876ad81864"
+          },
+          "paper": [
+            205.27459016393487,
+            137.00000000000034,
+            490.725409836065,
+            174.51639344262315
+          ],
+          "header": [
+            {
+              "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+              "px": 13,
+              "rect": [
+                82.41348266601562,
+                83,
+                608.8619079589844,
+                96
+              ]
+            },
+            {
+              "t": "预先正向运动 · 恒阻力 · 50 Hz 每5点取样 · T=0.10 s · x/cm",
+              "px": 12,
+              "rect": [
+                180.38417053222656,
+                101,
+                510.92637634277344,
+                115
+              ]
+            }
+          ]
+        }
+      ],
+      "stops": [],
+      "files": {
+        "actual-Story1-1024.png": [
+          221018,
+          "9b8435e6eeb59f42fdae9a777d0b9d083ffd2df2af4d8ee85f5456876ad81864",
+          [
+            1024,
+            576
+          ]
+        ],
+        "report.json": [
+          27026,
+          "4cf65cb439ac2e84f257ffda8fa68a3128955a59db9368c0840bd68f99efcfa3",
+          null
+        ]
+      }
+    },
+    "wide": {
+      "artifact": 15912197637,
+      "archive": [
+        2238750,
+        "ea28938bc105f6c8dbf2d48b913df1a5ab19df7b897de47da5793f5e37945bbe",
+        5
+      ],
+      "source": "969aa4715882c0f90bd9d1988fa53ef7d6349931",
+      "blobs": {
+        "simulations/exp-mechanics-error-lab/engine.ts": "cc25a8ac0a2cff64a3c2811b90aaedc7a150f247",
+        "simulations/exp-mechanics-error-lab/geometry.ts": "0450d558e836ffcc4dc975bb89ffe142400f135b",
+        "simulations/exp-mechanics-error-lab/plugin.ts": "63aa01ac3fc4d5d4d6a18f91f556b3ae1b5e89cc",
+        "simulations/exp-mechanics-error-lab/presets.ts": "24f0766836160077886ee757713c97a3c09e9261",
+        "apps/web/src/components/SimulationStage.tsx": "1da8d948f19eed2fe1ab63d5ae18fc541b90b906",
+        "apps/singlefile-exporter/src/SingleFileApp.tsx": "b4cf238af6f336e013e9d91efe95bb89457eeb84"
+      },
+      "rows": [
+        {
+          "label": "generated-Story1-1024",
+          "status": "FIRST_STOP",
+          "viewport": [
+            1024,
+            576
+          ],
+          "progress": "1/4",
+          "visual": {
+            "nativeSheetPxMin": 12,
+            "wholeLabelPxMin": 11,
+            "nativeSweepPointError": 6.355287432313019e-14,
+            "graph": [
+              206.70901639344387,
+              127.00000000000087,
+              489.2909836065561,
+              323.9999999999991
+            ],
+            "overlap": {
+              "fullscreen-title": {
+                "apparatus": 0,
+                "text": []
+              },
+              "fullscreen-formula": {
+                "apparatus": 0,
+                "text": []
+              },
+              "fullscreen-controls": {
+                "apparatus": 0,
+                "text": []
+              },
+              "story-hud": {
+                "apparatus": 0,
+                "text": []
+              },
+              "sf-parameter-panel": {
+                "apparatus": 0,
+                "text": []
+              }
+            },
+            "overflow": [],
+            "labelCount": 32,
+            "ppm": 80.73770491803205,
+            "graphSized": [
+              282.5819672131122,
+              196.99999999999824
+            ],
+            "captureCanvas": [
+              1,
+              77,
+              691,
+              434
+            ]
+          },
+          "original": {
+            "file": "actual-Story1-1024.png",
+            "bytes": 219289,
+            "sha256": "4c3edd701c30bbfe21378f6c43a8e4c321624b26f23d529b42975edff11278f2"
+          },
+          "paper": [
+            206.7090163934439,
+            127.00000000000088,
+            489.29098360655604,
+            164.13934426229562
+          ],
+          "header": [
+            {
+              "t": "预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm",
+              "px": 12,
+              "rect": [
+                184.29139709472656,
+                99.5553278688535,
+                511.01914978027344,
+                113.5553278688535
+              ]
+            },
+            {
+              "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+              "px": 13,
+              "rect": [
+                29.568756103515625,
+                148.375,
+                592.5513610839844,
+                163.375
+              ]
+            }
+          ]
+        },
+        {
+          "label": "generated-Story1-1920",
+          "status": "WITNESSED",
+          "viewport": [
+            1920,
+            1080
+          ],
+          "progress": "1/4",
+          "visual": {
+            "nativeSheetPxMin": 12,
+            "wholeLabelPxMin": 11,
+            "nativeSweepPointError": 1.1368683772161603e-13,
+            "graph": [
+              284.1209016393461,
+              178.52125000000126,
+              1183.8790983606539,
+              805.7812499999987
+            ],
+            "overlap": {
+              "fullscreen-title": {
+                "apparatus": 0,
+                "text": []
+              },
+              "fullscreen-formula": {
+                "apparatus": 0,
+                "text": []
+              },
+              "fullscreen-controls": {
+                "apparatus": 0,
+                "text": []
+              },
+              "story-hud": {
+                "apparatus": 0,
+                "text": []
+              },
+              "sf-parameter-panel": {
+                "apparatus": 0,
+                "text": []
+              }
+            },
+            "overflow": [],
+            "labelCount": 32,
+            "ppm": 257.07377049180224,
+            "graphSized": [
+              899.7581967213077,
+              627.2599999999975
+            ],
+            "captureCanvas": [
+              1,
+              93.78125,
+              1463,
+              915.78125
+            ]
+          },
+          "original": {
+            "file": "actual-Story1-1920.png",
+            "bytes": 524120,
+            "sha256": "f8c50d3e2203cf6e233bc4d8d8346a761b720603756ba63f89d63893d3d6990d"
+          },
+          "paper": [
+            284.1209016393461,
+            178.52125000000132,
+            1183.8790983606539,
+            296.77518442623034
+          ],
+          "header": [
+            {
+              "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+              "px": 13,
+              "rect": [
+                468.4134826660156,
+                99.78125,
+                994.8619079589844,
+                112.78125
+              ]
+            },
+            {
+              "t": "预先正向运动 · 恒阻力 · 50 Hz 每5点取样 · T=0.10 s · x/cm",
+              "px": 12,
+              "rect": [
+                566.3841705322266,
+                117.78125,
+                896.9263763427734,
+                131.78125
+              ]
+            }
+          ]
+        },
+        {
+          "label": "generated-Story1-3840",
+          "status": "WITNESSED",
+          "viewport": [
+            3840,
+            2160
+          ],
+          "progress": "1/4",
+          "visual": {
+            "nativeSheetPxMin": 16.14,
+            "wholeLabelPxMin": 11,
+            "nativeSweepPointError": 9.374856803373542e-13,
+            "graph": [
+              352.0755635245939,
+              230.65625000000273,
+              2632.924436475406,
+              1820.7337499999976
+            ],
+            "overlap": {
+              "fullscreen-title": {
+                "apparatus": 0,
+                "text": []
+              },
+              "fullscreen-formula": {
+                "apparatus": 0,
+                "text": []
+              },
+              "fullscreen-controls": {
+                "apparatus": 0,
+                "text": []
+              },
+              "story-hud": {
+                "apparatus": 0,
+                "text": []
+              },
+              "sf-parameter-panel": {
+                "apparatus": 0,
+                "text": []
+              }
+            },
+            "overflow": [],
+            "labelCount": 32,
+            "ppm": 651.6711065573747,
+            "graphSized": [
+              2280.8488729508117,
+              1590.0774999999949
+            ],
+            "captureCanvas": [
+              1,
+              122.65625,
+              2980,
+              1968.65625
+            ]
+          },
+          "original": {
+            "file": "actual-Story1-3840.png",
+            "bytes": 1332823,
+            "sha256": "1e3ad5f991012d30bfa59e6ea04277839ecebbafd90a0e001a411a6bdf5d17b2"
+          },
+          "paper": [
+            352.0755635245939,
+            230.65625000000284,
+            2632.924436475406,
+            530.4249590163954
+          ],
+          "header": [
+            {
+              "t": "a 真/逐差=0.7545/0.7545 m/s² · 理论 F₀=0.060 N（未采点） · OLS 外推 F=0.0473 N",
+              "px": 16.14,
+              "rect": [
+                1163.5516357421875,
+                128.65625,
+                1816.3861083984375,
+                144.65625
+              ]
+            },
+            {
+              "t": "预先正向运动 · 恒阻力 · 50 Hz 每5点取样 · T=0.10 s · x/cm",
+              "px": 16.14,
+              "rect": [
+                1267.9547271728516,
+                149.65625,
+                1712.3375701904297,
+                166.65625
+              ]
+            }
+          ]
+        }
+      ],
+      "stops": [
+        "generated-Story1-1024"
+      ],
+      "files": {
+        "actual-Story1-1024.png": [
+          219289,
+          "4c3edd701c30bbfe21378f6c43a8e4c321624b26f23d529b42975edff11278f2",
+          [
+            1024,
+            576
+          ]
+        ],
+        "actual-Story1-1920.png": [
+          524120,
+          "f8c50d3e2203cf6e233bc4d8d8346a761b720603756ba63f89d63893d3d6990d",
+          [
+            1920,
+            1080
+          ]
+        ],
+        "actual-Story1-3840.png": [
+          1332823,
+          "1e3ad5f991012d30bfa59e6ea04277839ecebbafd90a0e001a411a6bdf5d17b2",
+          [
+            3840,
+            2160
+          ]
+        ],
+        "generated-Story1-1024-stop.png": [
+          219289,
+          "4c3edd701c30bbfe21378f6c43a8e4c321624b26f23d529b42975edff11278f2",
+          [
+            1024,
+            576
+          ]
+        ],
+        "report.json": [
+          78208,
+          "3954bbe2e492b25214709416f69e89d96f965cf86347e9f4237c7613c576ad81",
+          null
+        ]
+      }
+    }
+  },
+  "standaloneHostLineage": {
+    "old": "db97773b950e30cb870636fcaf7ae8172156f570",
+    "root": "b4cf238af6f336e013e9d91efe95bb89457eeb84",
+    "onlyOld": [
+      "Math.min(-1,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)]}: {}) },",
+      "...(split ? { y2: { auto: true } } : {})",
+      "}, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,antiPhaseNodeScale]);"
+    ],
+    "onlyRoot": [
+      "const zeroExcitationScope=lcSlice&&params.mode==='rlc-ac-resonance'&&params.inductanceH===.25&&params.capacitanceF===.1&&",
+      "params.resistanceR===0&&params.driveVoltAmpUm===0&&typeof params.driveOmega==='number'&&",
+      "Math.abs(params.driveOmega-1/Math.sqrt(.25*.1))<=1e-12;",
+      "const zeroSignedRails=zeroExcitationScope&&split&&[channelA,channelB].includes('currentI')&&[channelA,channelB].includes('uDriveV');",
+      "const zeroEnergyRail=zeroExcitationScope&&!split&&[channelA,channelB].every(k=>k==='totalEmEnergyJ'||k==='jouleHeatJ');",
+      "const makeZeroRange=(signed:boolean)=>(_u:uPlot,min:number,max:number):[number,number]=>[",
+      "Math.min(signed?-1:0,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)];",
+      "Math.min(-1,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },",
+      "...(split ? { y2: { auto: true,...(zeroSignedRails?{range:makeZeroRange(true)}:{}) } } : {})",
+      "}, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,antiPhaseNodeScale,zeroExcitationScope]);"
+    ]
+  },
+  "persisted": [
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/final-compact-file-original/81-final-1024-offline-all-labels.png",
+      "blob": "ea9c543a21b4a4b747be4e3f33a5bb3dc9c64a14",
+      "sha256": "fdda3e2e2c9bb1e7217e2eefbcdad092a432c43c4567e5ffde636dfb81efdbe4",
+      "bytes": 120951
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/final-compact-file-original/export-file.log",
+      "blob": "d87794f2c1126e5746eaa5fa321d62cf418e288b",
+      "sha256": "9363da53ebfba8499f186ae46004df4716b10ba8044cd76f85811cb4493254d6",
+      "bytes": 188
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/web-after-original/real-1024-ordinary-after.png",
+      "blob": "7244f37b7788436357a52c5e51143544258d38e6",
+      "sha256": "22f469f9587d08c8e92623fc8be8f1eafa7bc3180c82fd63e02c8869055f6176",
+      "bytes": 328785
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/web-after-original/real-svg-preview-before-download-probe-fix.png",
+      "blob": "ddc6de31acc73cf8e07a6bd5905311107d1b5d94",
+      "sha256": "fb24bfea0b49659b188120e72ea787c88a5754255be602b4330c489da64be079",
+      "bytes": 119859
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/final-native-svg-original/73-actual-teaching-af-worksheet.svg",
+      "blob": "6af7e033b14df130c9cb7e71b4454670d55a050a",
+      "sha256": "0b7f6fd2b9af7ccab7aa525946396a7d29d0c01b0900abaa3be07a9da8d24f61",
+      "bytes": 7432
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/final-native-svg-original/74-actual-teaching-af-worksheet-native.png",
+      "blob": "acae29948a82d693656912784f082151c75f8478",
+      "sha256": "ba8862ebf7c14936bafb834cc12d1033ef486b1fa86973c324913a8a721678d4",
+      "bytes": 28476
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-under-compensated-f-intercept/root-final-story-original/actual-Story1-1024.png",
+      "blob": "dc5d35add6dc43d6d9a2661f7e604d5e41241dff",
+      "sha256": "9b8435e6eeb59f42fdae9a777d0b9d083ffd2df2af4d8ee85f5456876ad81864",
+      "bytes": 221018
+    }
+  ]
+}

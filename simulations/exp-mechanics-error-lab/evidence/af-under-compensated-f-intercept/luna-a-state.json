@@ -1,5 +1,5 @@
 {
-  "status": "IN_PROGRESS_EXACT_SINGLE_NATIVE_SCOPE",
+  "status": "STOPPED",
   "base": "85d4f6c73c5d49d7c30d0dab63e494a6900420e6",
   "branch": "cloud/v4-dot-luna-a-f-mechanics-under-compensated",
   "stock": "af-under-compensated-f-intercept",
@@ -16,5 +16,16 @@
     ]
   },
   "strictLedgerAdmission": false,
-  "scope": "No current code/motion change, verify actual measurements and scoped layouts. Avoid repeating historical seeded data."
+  "scope": "No current code/motion change, verify actual measurements and scoped layouts. Avoid repeating historical seeded data.",
+  "finalPlugin": "484d7a9f3e303049b21358fa2fce2c34b2d80a83",
+  "scopedCandidate": true,
+  "final": {
+    "web": 15912841875,
+    "svg": 15911809375,
+    "offline": 15912651522,
+    "rootCompact": 15911574453,
+    "rootWide": 15912197637
+  },
+  "receipt": "../../V4_X01_UNDER_COMPENSATED_LUNA_A_RECEIPT.md",
+  "stopBoundary": "Only exact under-compensated stock; no other X01 task begun. Root owns integration and strict applicability; no shared file edit."
 }
