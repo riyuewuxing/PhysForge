@@ -130,6 +130,10 @@ function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):
   return modelId==='mech-vertical-circular'||modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }
 
+function isExactM11Damped(p:ParamRecord):boolean{
+  return p.mode==='damped-free'&&p.lengthL===1&&p.gravityG===9.8&&p.massM===1&&
+    p.initialAngleDeg===45&&p.dampingGamma===.25&&p.driveAccelAmp===0&&p.driveOmega===3;
+}
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
 
 function isM11StockComparisonBeat(
@@ -1140,11 +1144,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     // real Canvas height; re-use the same full pendulum envelope in its lane.
     const m11Deck = p.meta.id === 'mech-shm-resonance' ? requestedStoryDeckRef.current : undefined;
     const m11Beat = m11Deck && m11Deck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
-    const m11StockView = m11Deck && m11Beat && pm.mode === 'pendulum-compare' &&
+    const m11DampedStory=m11Beat?.id==='damped-phase-spiral'&&m11Deck?.id===M11_STOCK_STORY&&
+      m11Beat.simAction==='reset-pause'&&!m11Beat.camera&&isExactM11Damped(pm);
+    const m11StockView = m11Deck && m11Beat &&
+      (m11DampedStory||(pm.mode==='pendulum-compare'&&isM11StockComparisonBeat(m11Deck,m11Beat,p.presets)))&&
       latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' && scrub === null &&
       !showThreeRef.current && !storyCameraTweenRef.current && !userTransformedViewRef.current &&
-      (m11Beat.id !== 'zero-angle-equilibrium' || pm.initialAngleDeg === 0) &&
-      isM11StockComparisonBeat(m11Deck, m11Beat, p.presets);
+      (m11Beat.id !== 'zero-angle-equilibrium' || pm.initialAngleDeg === 0);
     const previousM11Story = m11StockStoryCameraRef.current;
     const applyM11StoryCamera = (camera: CameraTransform, zoomBase: number) => {
       cameraRef.current = camera;
@@ -1180,7 +1186,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const seeded = { ...v, ...original };
           // The compact repair already fits; the wider stationary beat
           // uses the full safe fit rather than leaving a tiny but nonclipped rig.
-          const fit = m11Beat.id === 'zero-angle-equilibrium' && v.height >= 800
+          const fit = m11DampedStory
+            ? fitPendulumPresentation(seeded,Number(pm.lengthL),'damped-free',safe)?.camera ?? null
+            : m11Beat.id === 'zero-angle-equilibrium' && v.height >= 800
             ? fitPendulumPresentation(seeded, Number(pm.lengthL), 'pendulum-compare', safe)?.camera ?? null
             : fitM11StockStoryViewport(seeded, Number(pm.lengthL), safe);
           const applied = fit ?? original;
@@ -3758,7 +3766,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           pm.wavelengthCells===10&&pm.slitWidthCells===5&&pm.slitSepCells===30&&pm.amplitude===1&&latestRef.current.scrubTime==null;
         const alignedImmediateRelease=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&
           pm.springK===30&&pm.inclineDeg===30&&pm.initialComp===.4&&pm.externalForce===30&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease) {
+        const alignedDampedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Damped(pm)&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedDampedPendulum) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);
