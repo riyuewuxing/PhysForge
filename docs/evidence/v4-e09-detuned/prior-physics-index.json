@@ -1,0 +1,159 @@
+{
+  "state": "REUSED_EXACT_PHYSICS_ONLY_NOT_A_NATIVE_VIDEO",
+  "currentBase": "8db53ff40ffd87d1fe312c8cb7d8cf50276f0836",
+  "sameModel": "rlc-detuned-driven",
+  "source": "6c40e5a0cc5c3523953a531597c49dadc5adb45f",
+  "build": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "zipSha256": "cc06fa1f6c50085bedd1568b37849d2f456256af6e62295657ed3b8ddced3cb4",
+  "n": 391,
+  "t": [
+    0,
+    6.495833333333285
+  ],
+  "maxSimGap": 0.02083333333333437,
+  "independentModelResidual": {
+    "q": 1.4369572198802416e-10,
+    "i": 8.318234989701523e-10,
+    "energyLedgerJ": 3.337376597301045e-9
+  },
+  "pointValues": [
+    {
+      "t": 0.49999999999999944,
+      "chargeQ": 0.6411584901077985,
+      "currentI": -4.292306380762331,
+      "uDriveV": -4.1614683654714035,
+      "energyElectricJ": 2.0554210471865595,
+      "energyMagneticJ": 2.3029867582916275,
+      "totalEmEnergyJ": 4.358407805478187,
+      "jouleHeatJ": 2.9484937948961427,
+      "sourceWorkJ": 7.3069015993676745,
+      "referenceCurrentPeak": 5.882352941176471,
+      "measuredPeriod": null
+    },
+    {
+      "t": 2.145833333333335,
+      "chargeQ": -0.3977568366309324,
+      "currentI": -5.631371369425334,
+      "uDriveV": -6.663863978541789,
+      "energyElectricJ": 0.7910525054332312,
+      "energyMagneticJ": 3.9640429375479194,
+      "totalEmEnergyJ": 4.75509544298115,
+      "jouleHeatJ": 35.17557648409506,
+      "sourceWorkJ": 39.930671924849555,
+      "referenceCurrentPeak": 5.882352941176471,
+      "measuredPeriod": null
+    },
+    {
+      "t": 6.495833333333285,
+      "chargeQ": 1.375986435457116,
+      "currentI": -2.0754060822353133,
+      "uDriveV": 6.595381936250465,
+      "energyElectricJ": 9.466693352809902,
+      "energyMagneticJ": 0.5384138007724165,
+      "totalEmEnergyJ": 10.005107153582317,
+      "jouleHeatJ": 92.87329173625784,
+      "sourceWorkJ": 102.87839888650278,
+      "referenceCurrentPeak": 5.882352941176471,
+      "measuredPeriod": 1.570783433235265
+    }
+  ],
+  "nativePngs": {
+    "rlc-detuned-driven-1.png": {
+      "size": 607222,
+      "sha256": "dc81e10bf16d81568fa5a0849c64b1cd8f2d877e7a9fded23b1c5059fc6c7fee"
+    },
+    "rlc-detuned-driven-2.png": {
+      "size": 607982,
+      "sha256": "13061994ce4aea4be63b3c3dd1dea4d4506967254d17e762258999a64f2e88b4"
+    },
+    "rlc-detuned-driven-3.png": {
+      "size": 614256,
+      "sha256": "5d4990d0344241bdcfe3db7b6c3b5301d7b3cdc88000d7c2099e5539d42e14da"
+    }
+  },
+  "nativeVideoFiles": [],
+  "lastCycle": {
+    "n": 95,
+    "maxAbsTransientA": 0.003611000425686406,
+    "peakSampleA": 5.881747045729463
+  },
+  "unexpectedRequests": [],
+  "errors": [],
+  "sourceEvidence": {
+    "run": 47109686651,
+    "artifact": 15721521100
+  },
+  "physicsClosure": {
+    "rk4": {
+      "path": "packages/physics-core/src/integrators/index.ts",
+      "priorBuilt": "4a757f50ff702a9ac848de6d7c960b6388e71890",
+      "current": "4a757f50ff702a9ac848de6d7c960b6388e71890"
+    },
+    "engine": {
+      "path": "simulations/em-lc-rlc-oscillation/engine.ts",
+      "priorBuilt": "a8f99131f3406ce4553772c87db94c72e5d14386",
+      "current": "a8f99131f3406ce4553772c87db94c72e5d14386"
+    },
+    "presets": {
+      "path": "simulations/em-lc-rlc-oscillation/presets.ts",
+      "priorBuilt": "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9",
+      "current": "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+    }
+  },
+  "signedChargeCrossings": [
+    [
+      0.612499999999999,
+      0.6291666666666657,
+      0.011439344168137312,
+      -0.09912411291452483
+    ],
+    [
+      1.2999999999999967,
+      1.3124999999999967,
+      -0.08559659856597905,
+      0.0025916294900267586
+    ],
+    [
+      2.066666666666664,
+      2.079166666666665,
+      0.06383605703032387,
+      -0.010343031715347653
+    ],
+    [
+      2.862500000000037,
+      2.8791666666667046,
+      -0.04746438950890385,
+      0.04893577482237896
+    ],
+    [
+      3.6458333333334094,
+      3.662500000000077,
+      0.06871095961446047,
+      -0.0293397623942451
+    ],
+    [
+      4.4291666666667355,
+      4.445833333333401,
+      -0.07669998606361261,
+      0.021434442095637683
+    ],
+    [
+      5.212500000000024,
+      5.22916666666669,
+      0.08827472750734945,
+      -0.009701805740896486
+    ],
+    [
+      6.012499999999979,
+      6.029166666666645,
+      -0.002808798389416653,
+      0.09515426778262177
+    ]
+  ]
+}
