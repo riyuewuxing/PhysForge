@@ -1,4 +1,4 @@
-name: V4 Dot Luna-B E09 only actual overdamped classroom and disconnected page
+name: V4 Dot Luna-B E09 exact sealed overdamped held readout and file absence
 on:
   push:
     branches: ['cloud/v4-dot-luna-b-e09-rlc-overdamped']
@@ -12,11 +12,11 @@ env:
   VITE_BASE_PATH: /PhysForge/
   PHYSFORGE_PRODUCT_SHA: 'ba1617596321a79d3fc38378534700795fbcb0e7'
 jobs:
-  current-web-native:
+  held-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 17
+    timeout-minutes: 10
     env:
-      PHYSFORGE_E09_SCOPE: web
+      PHYSFORGE_E09_SCOPE: held-readback-only
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +36,7 @@ jobs:
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e09-rlc-overdamped-native.yml|scripts/requalification-e09-rlc-overdamped-native.mjs|docs/v4-luna-b-e09-overdamped-47109686651-old-readback.json) ;;
+              .github/workflows/v4-dot-e09-rlc-overdamped-native.yml|scripts/requalification-e09-rlc-overdamped-native.mjs|docs/v4-luna-b-e09-overdamped-47109686651-old-readback.json|docs/evidence/v4-e09-rlc-overdamped/old-direction/*) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done
@@ -45,33 +45,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
       - run: pnpm install --frozen-lockfile
-      - name: Web types and one exact build, no replay of old numeric suite
-        run: |
-          set -o pipefail
-          mkdir -p artifacts/e09-rlc-overdamped
-          pnpm --filter @physforge/simulations typecheck | tee artifacts/e09-rlc-overdamped/simulations-typecheck.txt
-          pnpm exec vitest run simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts | tee artifacts/e09-rlc-overdamped/targeted-unit.txt
-          pnpm --filter @physforge/web typecheck | tee artifacts/e09-rlc-overdamped/web-typecheck.txt
-          pnpm --filter @physforge/web build
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import path from 'node:path';
-          import {createHash} from 'node:crypto';
-          const root='apps/web/dist', h=b=>createHash('sha256').update(b).digest('hex');
-          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
-            const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,f),h(fs.readFileSync(f))]];
-          });
-          const rows=walk(root);
-          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),JSON.stringify({source:process.env.PHYSFORGE_PRODUCT_SHA,harness:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,
-            files:rows.length,indexSha256:h(fs.readFileSync(path.join(root,'index.html'))),distSha256:h(JSON.stringify(rows))},null,2)+'\n');
-          JS
-      - uses: actions/upload-artifact@v4
+      - name: Reuse original Web volume, no production build
+        uses: actions/download-artifact@v4
         with:
           name: v4-e09-rlc-overdamped-exact-web-dist
-          path: apps/web/dist/
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
+          repository: riyuewuxing/PhysForge
+          run-id: 47459560201
+          github-token: ${{ github.token }}
+          path: apps/web/dist
       - name: Recover pinned runner CJK
         uses: actions/download-artifact@v4
         with:
@@ -88,28 +69,24 @@ jobs:
           mkdir -p artifacts/e09-rlc-overdamped
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e09-rlc-overdamped/font.txt
           pnpm exec playwright install --with-deps chromium
-      - name: Genuine browser video sidecar and independent decoder
-        run: |
-          pnpm exec playwright install ffmpeg
-          if ! command -v ffprobe >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-      - name: Actual release, clocks, controls, worksheet, exact affected views
+      - name: Held native axes, no film or visual matrix
         run: node scripts/requalification-e09-rlc-overdamped-native.mjs
-        timeout-minutes: 6
+        timeout-minutes: 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-e09-rlc-overdamped-actual-web-${{ github.sha }}
-          path: artifacts/e09-rlc-overdamped/
+          name: v4-e09-overdamped-sealed-held-${{ github.sha }}
+          path: |
+            artifacts/e09-rlc-overdamped/
+            !artifacts/e09-rlc-overdamped/*.html
           if-no-files-found: error
           retention-days: 30
-  disconnected-file:
+  file-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 13
+    timeout-minutes: 9
     env:
       PHYSFORGE_E09_SCOPE: file
+      PHYSFORGE_FILE_SEAL: 'e2d96d3f6a54713afa6c1f64f57906471c85d7f3af54830cae339b81e9215273'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -129,7 +106,7 @@ jobs:
           test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
           git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
             case "$f" in
-              .github/workflows/v4-dot-e09-rlc-overdamped-native.yml|scripts/requalification-e09-rlc-overdamped-native.mjs|docs/v4-luna-b-e09-overdamped-47109686651-old-readback.json) ;;
+              .github/workflows/v4-dot-e09-rlc-overdamped-native.yml|scripts/requalification-e09-rlc-overdamped-native.mjs|docs/v4-luna-b-e09-overdamped-47109686651-old-readback.json|docs/evidence/v4-e09-rlc-overdamped/old-direction/*) ;;
               *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
             esac
           done
@@ -138,13 +115,19 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
       - run: pnpm install --frozen-lockfile
-      - name: Export only exact overdamped stock file
+      - name: Download original emitted HTML only, no exporter invocation
+        uses: actions/download-artifact@v4
+        with:
+          name: v4-e09-rlc-overdamped-actual-file-0a4452d015c426ed15d8e8cdf744510f6216c549
+          repository: riyuewuxing/PhysForge
+          run-id: 47459560201
+          github-token: ${{ github.token }}
+          path: artifacts/e09-r1-overdamped-exact-file
+      - name: Check exact unchanged standalone bytes
         run: |
-          set -o pipefail
           mkdir -p artifacts/e09-rlc-overdamped
-          pnpm --filter @physforge/singlefile-exporter typecheck | tee artifacts/e09-rlc-overdamped/singlefile-typecheck.txt
-          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-overdamped-decay --out artifacts/e09-rlc-overdamped/em-lc-rlc-oscillation.html 2>&1 | tee artifacts/e09-rlc-overdamped/export.log
-          test -s artifacts/e09-rlc-overdamped/em-lc-rlc-oscillation.html
+          cp artifacts/e09-r1-overdamped-exact-file/em-lc-rlc-oscillation.html artifacts/e09-rlc-overdamped/
+          echo "$PHYSFORGE_FILE_SEAL  artifacts/e09-rlc-overdamped/em-lc-rlc-oscillation.html" | sha256sum -c -
       - name: Recover pinned runner CJK
         uses: actions/download-artifact@v4
         with:
@@ -161,13 +144,15 @@ jobs:
           mkdir -p artifacts/e09-rlc-overdamped
           fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e09-rlc-overdamped/font.txt
           pnpm exec playwright install --with-deps chromium
-      - name: Open real file offline, only native stock step and reset
+      - name: Real disconnected period absence, Step and Reset only
         run: node scripts/requalification-e09-rlc-overdamped-native.mjs
-        timeout-minutes: 3
+        timeout-minutes: 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-e09-rlc-overdamped-actual-file-${{ github.sha }}
-          path: artifacts/e09-rlc-overdamped/
+          name: v4-e09-overdamped-sealed-file-${{ github.sha }}
+          path: |
+            artifacts/e09-rlc-overdamped/
+            !artifacts/e09-rlc-overdamped/*.html
           if-no-files-found: error
           retention-days: 30

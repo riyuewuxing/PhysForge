@@ -193,18 +193,25 @@ async function synchronized(p,f=false){
  await p.waitForFunction(({id,pre,u})=>{const s=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.lcRendered??'null');
   const t=Number(document.querySelector('[data-testid="'+pre+'lc-readouts"]')?.dataset.sampleTime),p=Number(document.querySelector('[data-testid="'+u+'"]')?.dataset.lastSampleT);
   return s&&Number.isFinite(t)&&Number.isFinite(p)&&Math.abs(t-s.t)<1e-9&&Math.abs(p-s.t)<1e-9;},{id,pre,u},{timeout:16000});
- const s=physical(await read(p,f)),find=async k=>(await by(p,pre+'lc-'+k).textContent()??'').trim(),labels={};
+ const s=physical(await read(p,f)),labels={},optionalRendered={};
  for(const k of ['chargeQ','currentI','energyElectricJ','energyMagneticJ','totalEmEnergyJ','jouleHeatJ','naturalPeriod','dampedPeriod','measuredPeriod']){
-  const val=await find(k);labels[k]=val;const want=k==='totalEmEnergyJ'?s.energyElectricJ+s.energyMagneticJ:s[k];
-  if(want===undefined||want===null)assert.equal(val,'—');
-  else need(boxOfStr(val),want,.00051,'at same chart/renderer clock '+k);
+  const loc=by(p,pre+'lc-'+k),want=k==='totalEmEnergyJ'?s.energyElectricJ+s.energyMagneticJ:s[k],count=await loc.count();
+  if(want===undefined||want===null){
+   assert.ok(count<=1,'undefined period cannot have duplicate readouts');
+   const val=count?(await loc.textContent()??'').trim():null;
+   assert.ok(val===null||val==='—','no actual oscillation period: absent or dashes, never zero/finite '+k+' '+val);
+   labels[k]=val;optionalRendered[k]={count,val,actualAvailable:false};
+  }else{
+   assert.equal(count,1,'applicable numeric readout '+k);
+   const val=(await loc.textContent()??'').trim();labels[k]=val;need(boxOfStr(val),want,.00051,'at same chart/renderer clock '+k);
+  }
  }
  const clocks=await p.evaluate(({id,pre,u})=>{
   const c=JSON.parse(document.querySelector('[data-testid="'+id+'"]').dataset.lcRendered);
   return {canvas:c.t,readouts:Number(document.querySelector('[data-testid="'+pre+'lc-readouts"]').dataset.sampleTime),
      chart:Number(document.querySelector('[data-testid="'+u+'"]').dataset.lastSampleT)};
  },{id,pre,u});
- return {state:s,labels,clocks};
+ return {state:s,labels,optionalRendered,clocks};
 }
 const notes=(p,selector)=>p.locator(selector).evaluateAll(nodes=>nodes.flatMap(c=>[...c.querySelectorAll('annotation')].map(n=>n.textContent)));
 
@@ -292,7 +299,7 @@ async function axes(p){
   const left=Math.min(...all.map(p=>p.x)),right=Math.max(...all.map(p=>p.x));
   const ticks=d.plot?.ticks.filter(x=>/^[-−]?\d+(\.\d+)?$/.test(x.s))??[];
   const rails={left:ticks.filter(x=>x.at.x<=left+1.5),right:ticks.filter(x=>x.at.x>=right-1.5)};
-  const here=report.axes[kind]={a,b,units,clocks:sync.clocks,n,titles,paths,rails,photo:await photo(p,'04-actual-'+kind+'-axes')};
+  const here=report.axes[kind]={a,b,units,clocks:sync.clocks,n,titles,paths,rails,optionalRendered:sync.optionalRendered,photo:await photo(p,'04-actual-'+kind+'-axes')};
   assert.deepEqual(sync.state,first.state);assert.ok(n>40&&titles.every((v,i)=>v.includes('('+units[i]+')')));
   assert.ok(paths.every(p=>p?.points.length>20),'both native plotted path geometries present');
   if(kind==='shared'){
@@ -411,6 +418,10 @@ async function file(p){
  const start=await open(p,true),b=fs.readFileSync(path.join(out,model+'.html')),tile=p.locator('[data-formula-id=lc-overdamped-roots]');
  await tile.scrollIntoViewIfNeeded();await settle(p);
  const a=await notes(p,'[data-formula-id]');verifyFormula(a,start);
+ if(process.env.PHYSFORGE_FILE_SEAL){
+  assert.equal(sha(b),process.env.PHYSFORGE_FILE_SEAL);
+  report.sealedInput={artifact:15905208698,sha256:'a57be4e22e06b640afd32b206fd12471b7d834ccd31738bfd148569e3e794cb8'};
+ }
  report.file={scheme:'file:',bytes:b.length,sha256:sha(b),start,a,initial:await photo(p,'file-true-rlc-overdamped-stock')};
  const single=p.getByRole('button',{name:'单步',exact:true});
  for(let i=0;i<6;i++)await single.click();await tile.scrollIntoViewIfNeeded();await settle(p);
@@ -424,9 +435,16 @@ async function file(p){
 }
 try{
  assert.match(product??'',/^[0-9a-f]{40}$/);
- if(scope==='web'){
+ if(scope==='web'||scope==='held-readback-only'){
   const b=JSON.parse(fs.readFileSync(path.join(dist,'t02-build-provenance.json'),'utf8'));report.build=b;
-  assert.equal(b.source,product);assert.equal(b.harness,source);assert.equal(b.run,process.env.GITHUB_RUN_ID);
+  assert.equal(b.source,product);
+  if(scope==='held-readback-only'){
+   assert.equal(b.harness,'0a4452d015c426ed15d8e8cdf744510f6216c549');assert.equal(b.run,'47459560201');
+   assert.equal(b.indexSha256,'b35801c7566802527a91b56c76ffa1d164a894064d79d2a1947b29b2cf2e1f4b');
+   assert.equal(b.distSha256,'8a5d6ce6fbb2c81405c869897cfbb20d7b00eec4d13f8b0e9ec6bde8db5ed8e8');
+   assert.equal(b.files,646);assert.equal(files(dist).length,646);
+   report.sealedInput={artifact:15905792555,sha256:'cf30e42db805acce08a8598967d6d64028c49caa1a4bf690fe5f68d91fdf790e'};
+  }else{assert.equal(b.harness,source);assert.equal(b.run,process.env.GITHUB_RUN_ID);}
   assert.equal(b.indexSha256,sha(fs.readFileSync(path.join(dist,'index.html'))));
   assert.equal(b.distSha256,sha(JSON.stringify(files(dist))));
   ({origin,server}=await startDistServer());
@@ -435,6 +453,26 @@ try{
  if(scope==='file'){
   const v=await context({width:1280,height:760},true);
   try{await phase('true-overdamped-file-only',v.p,()=>file(v.p));}finally{await v.c.close();}
+ }else if(scope==='held-readback-only'){
+  const {p,c}=await context({width:1280,height:720});
+  try{
+   await phase('only-exact-native-held-readouts-and-axes',p,async()=>{
+    const s=await open(p),num=by(p,'btn-toggle-formula-values');
+    if(await num.getAttribute('aria-pressed')!=='true')await num.click();
+    await p.evaluate(()=>{
+     window.__actualOverSteps=[];
+     document.addEventListener('click',e=>{if(e.target?.closest('[data-testid=topbar] [data-testid=btn-step]'))
+      window.__actualOverSteps.push(e.isTrusted);},true);
+    });
+    for(let j=0;j<66;j++)await step(p).click();
+    const events=await p.evaluate(()=>window.__actualOverSteps.slice()),pose=await synchronized(p),d=await painted(p);
+    const a=await notes(p,'[data-testid=formula-card]');
+    report.heldMissing={initial:s,events,...pose,actual:coverage(d,'new Step-held readout only'),formula:a,photo:await photo(p,'01-real-overdamped-step-held-absence')};
+    assert.equal(events.length,66);assert.ok(events.every(Boolean));need(pose.state.t,1.1,2e-8,'real held Steps, not a new continuous run');
+    assert.ok(pose.state.chargeQ>0&&pose.state.currentI<0&&pose.state.jouleHeatJ>0);verifyFormula(a,pose.state);
+    await axes(p);
+   });
+  }finally{await c.close();}
  }else{
   const q=await context({width:1280,height:720},false,true),v=q.p.video();
   try{
