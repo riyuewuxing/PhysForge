@@ -212,7 +212,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     { id: 'equipotentials', label: '等势线（虚线）', defaultVisible: true },
     { id: 'fieldLines', label: '电场线及电场方向', defaultVisible: true },
     { id: 'particle', label: '试探粒子及轨迹', defaultVisible: true },
-    { id: 'profileCurve', label: 'y=0.25 m 电势剖面', defaultVisible: true }
+    { id: 'profileCurve', label: '电势剖面（坐标见图）', defaultVisible: true }
   ],
   telemetryChannels:allChannels,
   getTelemetryChannels:p=>{
@@ -509,7 +509,8 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       // The standalone host can put the world-anchored top slightly outside
       // the backing Canvas. Move only that inset, not its scale or samples.
       const halfBorder = u / 2;
-      const profileTop = stockCaptions && a.y < halfBorder ? 6 + halfBorder : a.y;
+      const profile=pointChargePotentialProfile(params);
+      const profileTop = (stockCaptions||profile.axis==='y') && a.y < halfBorder ? 6 + halfBorder : a.y;
       // Keep the optional trial marker visible next to the stock scene's
       // inset in the one compact generated lesson. Use the initial trial
       // coordinate for a stable rail; don't move the plot while it plays.
@@ -522,7 +523,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       const profileLeft=compactStory&&crossing&&rightInsetX>home.x+20?rightInsetX:a.x;
       if (captionObstacles) avoid(profileLeft,profileTop,profileLeft+200*u,profileTop+114*u,3);
       ctx.save();ctx.translate(profileLeft,profileTop);ctx.scale(u,u);
-      const profile=pointChargePotentialProfile(params),samples=profile.samples;
+      const samples=profile.samples;
       const max=Math.max(1,...samples.map(Math.abs));
       ctx.fillStyle=paper?'rgba(248,250,252,.96)':'rgba(15,23,42,.90)';ctx.strokeStyle=guide;ctx.lineWidth=1;
       ctx.beginPath();ctx.roundRect(0,0,200,114,8);ctx.fill();ctx.stroke();
