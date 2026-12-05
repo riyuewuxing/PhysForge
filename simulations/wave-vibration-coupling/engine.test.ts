@@ -34,13 +34,12 @@ describe('W01 live and substituted equation layout',()=>{
   it('stacks the retarded-distance relation and keeps each Doppler branch condition explicit',()=>{
     const q={...baseParams,mode:'doppler' as const,sourceSpeedRatio:1.15};
     const rows=formulas(q),retarded=rows.find(row=>row.id==='retarded-wave'),doppler=rows.find(row=>row.id==='doppler-formula');
-    expect(retarded?.latex).toContain('c(t-\\tau)&=d(\\tau)');
-    expect(retarded?.latex).toContain('\\Delta x&=x_P-x_S(\\tau)');
-    expect(retarded?.latex).toContain('\\Delta y&=y_P-y_S(\\tau)');
-    expect(retarded?.latex).toContain('d(\\tau)^2&=\\Delta x^2');
-    expect(retarded?.latex).toContain('&+\\Delta y^2');
-    expect(retarded?.latex).toContain('d(\\tau)&\\ge0');
-    expect(retarded?.latex).toContain('\\tau&\\le t');
+    expect(retarded?.latex).toContain('c(t-\\tau)=d(\\tau)');
+    expect(retarded?.latex).toContain('\\Delta x=x_P-x_S(\\tau)');
+    expect(retarded?.latex).toContain('\\Delta y=y_P-y_S(\\tau)');
+    expect(retarded?.latex).toContain('d(\\tau)^2=\\Delta x^2+\\Delta y^2');
+    expect(retarded?.latex).toContain('d(\\tau)\\ge0');
+    expect(retarded?.latex).toContain('\\tau\\le t');
     expect(retarded?.substitutedLatex).toContain('N_{\\rm branch}');
     expect(doppler?.latex).toContain('\\beta&<1');
     expect(doppler?.latex).toContain('f_{\\rm front}&=\\frac{f}{1-\\beta}');
@@ -49,11 +48,10 @@ describe('W01 live and substituted equation layout',()=>{
     const live=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='retarded-wave');
     const sonic=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='sonic-arrival-wave');
     expect(live?.latex).toContain('\\begin{aligned}');
-    expect(live?.latex).toContain('\\Delta x&=x_P-x_S(\\tau)');
-    expect(sonic?.latex).toContain('d(\\tau)^2&=\\Delta x^2');
-    expect(sonic?.latex).toContain('&+\\Delta y^2');
-    expect(sonic?.latex).toContain('d(\\tau)&\\ge0');
-    expect(sonic?.latex).toContain('\\beta&=1');
+    expect(live?.latex).toContain('\\Delta x=x_P-x_S(\\tau)');
+    expect(sonic?.latex).toContain('d(\\tau)^2=\\Delta x^2+\\Delta y^2');
+    expect(sonic?.latex).toContain('d(\\tau)\\ge0');
+    expect(sonic?.latex).toContain('\\beta=1');
   });
 
   it('stacks signed interference phase rows and retains the two-arrivals amplitude condition',()=>{
